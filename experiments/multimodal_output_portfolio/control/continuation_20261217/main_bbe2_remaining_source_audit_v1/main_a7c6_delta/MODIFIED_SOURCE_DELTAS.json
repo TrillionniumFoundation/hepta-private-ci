@@ -1,0 +1,364 @@
+[
+  {
+    "path": "codex-rs/hepta-infer-core/src/lib.rs",
+    "before_blob": "df0e09201549ab71c53836979b8c17927957900d",
+    "after_blob": "2d5036446a6bc926436d626d63365e03908310dd",
+    "changes": [
+      {
+        "tag": "insert",
+        "old_line_start0": 28,
+        "old_line_end0": 28,
+        "new_line_start0": 28,
+        "new_line_end0": 29,
+        "old_text": "",
+        "new_text": "pub use neuron_feature::neuron_feature_runtime_tuple_digest_v1;\n"
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+    "before_blob": "cb8fb7f2e75d134b6fc55272daadf850f779a147",
+    "after_blob": "f3725c47ea2e9fc0847a119698699f6f654f4857",
+    "changes": [
+      {
+        "tag": "insert",
+        "old_line_start0": 141,
+        "old_line_end0": 141,
+        "new_line_start0": 141,
+        "new_line_end0": 152,
+        "old_text": "",
+        "new_text": "/// Validate a complete request/runtime binding and compute the existing V1\n/// runtime identity without constructing a hypothetical execution receipt.\npub fn neuron_feature_runtime_tuple_digest_v1(\n    request: &NeuronFeatureRequestViewV1<'_>,\n    runtime: &NeuronModelRuntimeTupleV1,\n) -> Result<Digest32, NeuronFeatureContractError> {\n    validate_request_view(request)?;\n    validate_runtime_tuple(request, runtime)?;\n    digest_runtime_tuple(runtime)\n}\n\n"
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 183,
+        "old_line_end0": 184,
+        "new_line_start0": 194,
+        "new_line_end0": 195,
+        "old_text": "    validate_runtime_tuple(request, &runtime_tuple)?;\n",
+        "new_text": "    let runtime_tuple_digest = neuron_feature_runtime_tuple_digest_v1(request, &runtime_tuple)?;\n"
+      },
+      {
+        "tag": "delete",
+        "old_line_start0": 185,
+        "old_line_end0": 186,
+        "new_line_start0": 196,
+        "new_line_end0": 196,
+        "old_text": "    let runtime_tuple_digest = digest_runtime_tuple(&runtime_tuple)?;\n",
+        "new_text": ""
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 228,
+        "old_line_end0": 230,
+        "new_line_start0": 238,
+        "new_line_end0": 240,
+        "old_text": "    validate_runtime_tuple(request, &receipt.runtime_tuple)?;\n    let runtime_tuple_digest = digest_runtime_tuple(&receipt.runtime_tuple)?;\n",
+        "new_text": "    let runtime_tuple_digest =\n        neuron_feature_runtime_tuple_digest_v1(request, &receipt.runtime_tuple)?;\n"
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+    "before_blob": "b203d2be5461869c0526a602b6f8aee60e33dbfa",
+    "after_blob": "3c1d637fa85df0845611299f0ee9f5a88908c04d",
+    "changes": [
+      {
+        "tag": "insert",
+        "old_line_start0": 4,
+        "old_line_end0": 4,
+        "new_line_start0": 4,
+        "new_line_end0": 10,
+        "old_text": "",
+        "new_text": "    compile_data = [\n        \"src/model_worker_sequence_v3.rs\",\n        \"src/sequence_reader_artifact_v1.rs\",\n        \"src/sequence_reader_provider_v1.rs\",\n        \"src/sequence_reader_runtime_v1.rs\",\n    ],\n"
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+    "before_blob": "1a59a211111a8cc62743ee505384f942116c5fcc",
+    "after_blob": "1c640f31418d65092ec2132d37c3e27e98032259",
+    "changes": [
+      {
+        "tag": "insert",
+        "old_line_start0": 6,
+        "old_line_end0": 6,
+        "new_line_start0": 6,
+        "new_line_end0": 8,
+        "old_text": "",
+        "new_text": "//! Feature V2 uses a distinct acquisition protocol and leaves the claim to its\n//! existing authorized worker; it never consumes a turn/start token.\n"
+      },
+      {
+        "tag": "insert",
+        "old_line_start0": 34,
+        "old_line_end0": 34,
+        "new_line_start0": 36,
+        "new_line_end0": 48,
+        "old_text": "",
+        "new_text": "\n#[path = \"final_use_feature_grant_v2.rs\"]\nmod feature_grant_v2;\npub use feature_grant_v2::NeuronFeatureGrantAcquisitionErrorV2;\npub use feature_grant_v2::NeuronFeatureGrantOutcomeV2;\npub use feature_grant_v2::NeuronFeatureGrantRequestV2;\npub use feature_grant_v2::NeuronFeatureGrantResponseV2;\npub use feature_grant_v2::UnclaimedNeuronFeatureGrantV2;\n\n#[cfg(all(test, unix))]\n#[path = \"final_use_feature_issuer_test_support.rs\"]\npub(crate) mod feature_issuer_test_support;\n"
+      },
+      {
+        "tag": "insert",
+        "old_line_start0": 169,
+        "old_line_end0": 169,
+        "new_line_start0": 183,
+        "new_line_end0": 197,
+        "old_text": "",
+        "new_text": "        let request = IssuerRequest {\n            schema_version: AUTHORITY_PORT_SCHEMA_VERSION,\n            operation: AUTHORITY_PORT_OPERATION.to_string(),\n            binding: binding.clone(),\n        };\n        let request_bytes = serde_json::to_vec(&request)?;\n        let response = self.exchange(&request_bytes).await?;\n        Ok(serde_json::from_slice(&response)?)\n    }\n\n    // The transport has no operation default and never claims a grant. Each\n    // typed protocol separately constructs and checks its complete exchange.\n    #[cfg(unix)]\n    async fn exchange(&self, request_bytes: &[u8]) -> Result<Vec<u8>> {\n"
+      },
+      {
+        "tag": "delete",
+        "old_line_start0": 178,
+        "old_line_end0": 184,
+        "new_line_start0": 206,
+        "new_line_end0": 206,
+        "old_text": "        let request = IssuerRequest {\n            schema_version: AUTHORITY_PORT_SCHEMA_VERSION,\n            operation: AUTHORITY_PORT_OPERATION.to_string(),\n            binding: binding.clone(),\n        };\n        let request_bytes = serde_json::to_vec(&request)?;\n",
+        "new_text": ""
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 203,
+        "old_line_end0": 204,
+        "new_line_start0": 225,
+        "new_line_end0": 226,
+        "old_text": "            stream.write_all(&request_bytes).await?;\n",
+        "new_text": "            stream.write_all(request_bytes).await?;\n"
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 225,
+        "old_line_end0": 226,
+        "new_line_start0": 247,
+        "new_line_end0": 248,
+        "old_text": "        Ok(serde_json::from_slice(&response)?)\n",
+        "new_text": "        Ok(response)\n"
+      },
+      {
+        "tag": "insert",
+        "old_line_start0": 231,
+        "old_line_end0": 231,
+        "new_line_start0": 253,
+        "new_line_end0": 258,
+        "old_text": "",
+        "new_text": "    }\n\n    #[cfg(not(unix))]\n    async fn exchange(&self, _request_bytes: &[u8]) -> Result<Vec<u8>> {\n        Err(\"feature final-use Unix authority port is unsupported on this platform\".into())\n"
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+    "before_blob": "fcc7792a30203bf81758667513f74167345631d9",
+    "after_blob": "b7b8ec852f1c98b870187de0e4c09a6301fd68fb",
+    "changes": [
+      {
+        "tag": "insert",
+        "old_line_start0": 21,
+        "old_line_end0": 21,
+        "new_line_start0": 21,
+        "new_line_end0": 41,
+        "old_text": "",
+        "new_text": "\nmod sequence_reader_artifact_v1;\npub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;\npub use sequence_reader_artifact_v1::SequenceArtifactErrorV1;\n\nmod sequence_reader_runtime_v1;\npub use sequence_reader_runtime_v1::SequenceReaderRuntimeV1;\npub use sequence_reader_runtime_v1::SequenceRuntimeErrorV1;\n\nmod sequence_reader_provider_v1;\npub use sequence_reader_provider_v1::SequenceProviderErrorV1;\npub use sequence_reader_provider_v1::SequenceReaderDispatchV1;\npub use sequence_reader_provider_v1::SequenceReaderHostConfigV1;\npub use sequence_reader_provider_v1::SequenceReaderPlanContextV1;\npub use sequence_reader_provider_v1::SequenceReaderProviderV1;\n\npub use neuron_microbatch::NeuronFeatureAcquisitionFenceErrorV2;\npub use neuron_microbatch::SequenceReaderHostErrorV2;\npub use neuron_microbatch::SequenceReaderHostOutcomeV2;\npub use neuron_microbatch::SequenceReaderHostV2;\n"
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+    "before_blob": "ff31386c185bd3d7001d00680dbc79ad796f527b",
+    "after_blob": "6b90f174070b53816e1a98a77970d9df65e46b2c",
+    "changes": [
+      {
+        "tag": "insert",
+        "old_line_start0": 25,
+        "old_line_end0": 25,
+        "new_line_start0": 25,
+        "new_line_end0": 47,
+        "old_text": "",
+        "new_text": "\n#[path = \"neuron_feature_grant_proposal_v2.rs\"]\nmod feature_grant_proposal_v2;\n#[path = \"neuron_feature_plan_v2.rs\"]\nmod feature_plan_v2;\npub use feature_grant_proposal_v2::NeuronFeatureGrantProposalV2;\npub use feature_plan_v2::NeuronFeaturePlanV2;\n\n#[path = \"neuron_feature_control_v2.rs\"]\nmod feature_control_v2;\npub use feature_control_v2::NeuronFeatureBackendV2;\npub use feature_control_v2::NeuronFeatureControlErrorV2;\npub use feature_control_v2::NeuronFeatureDispatchV2;\npub use feature_control_v2::NeuronFeatureObservedV2;\npub use feature_control_v2::recover_neuron_feature_v2;\n\n#[path = \"sequence_reader_host_v2.rs\"]\nmod sequence_host_v2;\npub use sequence_host_v2::NeuronFeatureAcquisitionFenceErrorV2;\npub use sequence_host_v2::SequenceReaderHostErrorV2;\npub use sequence_host_v2::SequenceReaderHostOutcomeV2;\npub use sequence_host_v2::SequenceReaderHostV2;\n"
+      },
+      {
+        "tag": "insert",
+        "old_line_start0": 169,
+        "old_line_end0": 169,
+        "new_line_start0": 191,
+        "new_line_end0": 198,
+        "old_text": "",
+        "new_text": "    binding_profile: BindingProfile,\n}\n\n#[derive(Clone, Copy, Debug)]\nenum BindingProfile {\n    LegacyV1,\n    FeatureV2,\n"
+      },
+      {
+        "tag": "insert",
+        "old_line_start0": 209,
+        "old_line_end0": 209,
+        "new_line_start0": 238,
+        "new_line_end0": 239,
+        "old_text": "",
+        "new_text": "            binding_profile: BindingProfile::LegacyV1,\n"
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 222,
+        "old_line_end0": 223,
+        "new_line_start0": 252,
+        "new_line_end0": 266,
+        "old_text": "        let mut scope = b\"hepta.neuron.microbatch-scope.v1\\0\".to_vec();\n",
+        "new_text": "        let (scope_domain, payload_domain, destination): (&[u8], &[u8], &str) =\n            match self.binding_profile {\n                BindingProfile::LegacyV1 => (\n                    b\"hepta.neuron.microbatch-scope.v1\\0\",\n                    b\"hepta.neuron.microbatch-payload.v1\\0\",\n                    \"neuron.microbatch.worker.v1\",\n                ),\n                BindingProfile::FeatureV2 => (\n                    b\"hepta.neuron.feature-scope.v2\\0\",\n                    b\"hepta.neuron.feature-payload.v2\\0\",\n                    \"neuron.feature.worker.v2\",\n                ),\n            };\n        let mut scope = scope_domain.to_vec();\n"
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 227,
+        "old_line_end0": 228,
+        "new_line_start0": 270,
+        "new_line_end0": 271,
+        "old_text": "        let mut payload = b\"hepta.neuron.microbatch-payload.v1\\0\".to_vec();\n",
+        "new_text": "        let mut payload = payload_domain.to_vec();\n"
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 233,
+        "old_line_end0": 234,
+        "new_line_start0": 276,
+        "new_line_end0": 277,
+        "old_text": "            destination_id: \"neuron.microbatch.worker.v1\".to_owned(),\n",
+        "new_text": "            destination_id: destination.to_owned(),\n"
+      },
+      {
+        "tag": "delete",
+        "old_line_start0": 477,
+        "old_line_end0": 479,
+        "new_line_start0": 520,
+        "new_line_end0": 520,
+        "old_text": "        let mut digest_bytes = b\"hepta.neuron.microbatch-execution.v1\\0\".to_vec();\n        digest_bytes.extend_from_slice(plan.digest.as_array());\n",
+        "new_text": ""
+      },
+      {
+        "tag": "delete",
+        "old_line_start0": 493,
+        "old_line_end0": 501,
+        "new_line_start0": 534,
+        "new_line_end0": 534,
+        "old_text": "            add_name(&mut digest_bytes, output.request_id.as_str());\n            digest_bytes.extend_from_slice(output.head_digest.as_array());\n            for array in [&output.drive_q24, &output.prediction_q24] {\n                digest_bytes.extend_from_slice(&(array.len() as u64).to_be_bytes());\n                for value in array {\n                    digest_bytes.extend_from_slice(&value.to_be_bytes());\n                }\n            }\n",
+        "new_text": ""
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 503,
+        "old_line_end0": 504,
+        "new_line_start0": 536,
+        "new_line_end0": 537,
+        "old_text": "        let digest = Digest32::of_bytes(&digest_bytes);\n",
+        "new_text": "        let digest = execution_digest(plan.digest, &observed);\n"
+      },
+      {
+        "tag": "insert",
+        "old_line_start0": 541,
+        "old_line_end0": 541,
+        "new_line_start0": 574,
+        "new_line_end0": 590,
+        "old_text": "",
+        "new_text": "fn execution_digest(plan_digest: Digest32, outputs: &[NeuronBatchHeadResultV1]) -> Digest32 {\n    let mut bytes = b\"hepta.neuron.microbatch-execution.v1\\0\".to_vec();\n    bytes.extend_from_slice(plan_digest.as_array());\n    for output in outputs {\n        add_name(&mut bytes, output.request_id.as_str());\n        bytes.extend_from_slice(output.head_digest.as_array());\n        for array in [&output.drive_q24, &output.prediction_q24] {\n            bytes.extend_from_slice(&(array.len() as u64).to_be_bytes());\n            for value in array {\n                bytes.extend_from_slice(&value.to_be_bytes());\n            }\n        }\n    }\n    Digest32::of_bytes(&bytes)\n}\n\n"
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/lib.rs",
+    "before_blob": "d598abf4962a4f2d9c4d998d4219cb1c5151c6e5",
+    "after_blob": "4863574793fca8c0d0fae7d333af082a0583e9dd",
+    "changes": [
+      {
+        "tag": "insert",
+        "old_line_start0": 153,
+        "old_line_end0": 153,
+        "new_line_start0": 153,
+        "new_line_end0": 154,
+        "old_text": "",
+        "new_text": "pub use metrics::NeuronRecordedExecutionV1;\n"
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/metrics.rs",
+    "before_blob": "b8a7cb59d4cb0f1e773f55b9e176ceef3f06f847",
+    "after_blob": "5e39980894a45f84ecc03a858859c2d5dffef5d3",
+    "changes": [
+      {
+        "tag": "insert",
+        "old_line_start0": 68,
+        "old_line_end0": 68,
+        "new_line_start0": 68,
+        "new_line_end0": 76,
+        "old_text": "",
+        "new_text": "/// Read-only facts already present in the metrics WAL. An intent predecessor\n/// is a durability witness, not a grant or independent proof of authorization.\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub struct NeuronRecordedExecutionV1 {\n    pub execution_digest: Digest32,\n    pub after_dispatch_intent: bool,\n}\n\n"
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 71,
+        "old_line_end0": 72,
+        "new_line_start0": 79,
+        "new_line_end0": 80,
+        "old_text": "    Complete,\n",
+        "new_text": "    Complete(NeuronRecordedExecutionV1),\n"
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 75,
+        "old_line_end0": 80,
+        "new_line_start0": 83,
+        "new_line_end0": 93,
+        "old_text": "    fn may_follow(self, previous: Option<&Self>, request_count: u32) -> bool {\n        match previous {\n            None => true,\n            Some(Self::Intent(expected)) => self == Self::Complete && request_count == *expected,\n            Some(Self::Complete) => false,\n",
+        "new_text": "    fn following(self, previous: Option<&Self>, request_count: u32) -> Option<Self> {\n        match (self, previous) {\n            (record, None) => Some(record),\n            (Self::Complete(mut execution), Some(Self::Intent(expected)))\n                if request_count == *expected =>\n            {\n                execution.after_dispatch_intent = true;\n                Some(Self::Complete(execution))\n            }\n            _ => None,\n"
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 95,
+        "old_line_end0": 96,
+        "new_line_start0": 108,
+        "new_line_end0": 112,
+        "old_text": "            return Ok(PlanRecord::Complete);\n",
+        "new_text": "            return Ok(PlanRecord::Complete(NeuronRecordedExecutionV1 {\n                execution_digest: self.execution_digest,\n                after_dispatch_intent: false,\n            }));\n"
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 265,
+        "old_line_end0": 269,
+        "new_line_start0": 281,
+        "new_line_end0": 286,
+        "old_text": "            let record = event.record().map_err(|_| NeuronMetricsErrorV1::Corrupt)?;\n            if !record.may_follow(plans.get(&event.plan_digest), event.request_count) {\n                return Err(NeuronMetricsErrorV1::Corrupt);\n            }\n",
+        "new_text": "            let record = event\n                .record()\n                .map_err(|_| NeuronMetricsErrorV1::Corrupt)?\n                .following(plans.get(&event.plan_digest), event.request_count)\n                .ok_or(NeuronMetricsErrorV1::Corrupt)?;\n"
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 340,
+        "old_line_end0": 343,
+        "new_line_start0": 357,
+        "new_line_end0": 361,
+        "old_text": "            if !record.may_follow(self.plans.get(&event.plan_digest), event.request_count)\n                || batch_plans.insert(event.plan_digest, record).is_some()\n            {\n",
+        "new_text": "            let record = record\n                .following(self.plans.get(&event.plan_digest), event.request_count)\n                .ok_or(NeuronMetricsErrorV1::DuplicatePlan)?;\n            if batch_plans.insert(event.plan_digest, record).is_some() {\n"
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 446,
+        "old_line_end0": 447,
+        "new_line_start0": 464,
+        "new_line_end0": 481,
+        "old_text": "        self.plans.get(&plan_digest) == Some(&PlanRecord::Complete)\n",
+        "new_text": "        matches!(self.plans.get(&plan_digest), Some(PlanRecord::Complete(_)))\n    }\n\n    /// Query the exact committed numerical execution identity without appending\n    /// or dispatching. An unresolved intent returns None. A poisoned writer must\n    /// be reopened before it can supply facts for recovery.\n    pub fn recorded_execution(\n        &self,\n        plan_digest: Digest32,\n    ) -> Result<Option<NeuronRecordedExecutionV1>, NeuronMetricsErrorV1> {\n        if self.poisoned {\n            return Err(NeuronMetricsErrorV1::Poisoned);\n        }\n        Ok(match self.plans.get(&plan_digest) {\n            Some(PlanRecord::Complete(execution)) => Some(*execution),\n            Some(PlanRecord::Intent(_)) | None => None,\n        })\n"
+      },
+      {
+        "tag": "replace",
+        "old_line_start0": 456,
+        "old_line_end0": 457,
+        "new_line_start0": 490,
+        "new_line_end0": 491,
+        "old_text": "            .filter(|record| **record == PlanRecord::Complete)\n",
+        "new_text": "            .filter(|record| matches!(record, PlanRecord::Complete(_)))\n"
+      },
+      {
+        "tag": "insert",
+        "old_line_start0": 474,
+        "old_line_end0": 474,
+        "new_line_start0": 508,
+        "new_line_end0": 512,
+        "old_text": "",
+        "new_text": "\n#[cfg(test)]\n#[path = \"metrics_recovery_tests.rs\"]\nmod recovery_tests;\n"
+      }
+    ]
+  }
+]

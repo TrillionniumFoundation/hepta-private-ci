@@ -1,0 +1,2158 @@
+{
+  "schema": "hepta.bbe2-to-a7c6-complete-tree-delta.v1",
+  "from_commit": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+  "from_tree": "620a80deab45f92a0787461bcfd299b4ef337e26",
+  "to_commit": "a7c6c37848ffaddba8f4addd808c4a97945b3975",
+  "to_tree": "fcf92c91d8d27e13aba7c1133f7d129dd71f424c",
+  "entries": 14299,
+  "files": 12628,
+  "directories_excluding_root": 1671,
+  "gitlinks": 0,
+  "tree_hashes_reconstructed": 1672,
+  "path_changes_including_tree_nodes": 39,
+  "changed_file_count": 32,
+  "added_files": 24,
+  "modified_files": 8,
+  "deleted_files": 0,
+  "prior208_unchanged": 202,
+  "prior208_changed": 6,
+  "prior230_unchanged": 224,
+  "prior230_changed": 6,
+  "identity_only_current_files": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/lib.rs",
+      "status": "modified",
+      "bytes": 9406,
+      "lines": 282,
+      "git_blob": "2d5036446a6bc926436d626d63365e03908310dd",
+      "sha256": "b0aa5f0af9f73b7ab4cca27b4dad17be9082fa09ed4ba469407dbd02a314a40b",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "status": "modified",
+      "bytes": 15733,
+      "lines": 424,
+      "git_blob": "f3725c47ea2e9fc0847a119698699f6f654f4857",
+      "sha256": "27dcf5c83deefc1b6968410cd318b0d09d32dc5f9f5ccaef8706e6c09737bb17",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+      "status": "modified",
+      "bytes": 737,
+      "lines": 18,
+      "git_blob": "3c1d637fa85df0845611299f0ee9f5a88908c04d",
+      "sha256": "9719fa9a1d964694e1d442ee966be48c6b0b6b249755904f403a05f8289e16b5",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/NEURON_FEATURE_GRANT_V2.md",
+      "status": "added",
+      "bytes": 6247,
+      "lines": 115,
+      "git_blob": "3b6bcd75fd79cb00cf39b8e34699ab44a8cf9a7f",
+      "sha256": "f1111522e68acfbf4975e8b74bb865a190ac7a12fec18fc26056bfdb7b685cd0",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/SEQUENCE_READER_HOST_V2.md",
+      "status": "added",
+      "bytes": 5838,
+      "lines": 95,
+      "git_blob": "509d1a6b9856514d6aaf1d1b3d0bb75792e9395d",
+      "sha256": "8c1b5ede89a64275cb6bcfeb9b06b83eea03cacb11fd86d77873da376ae09af0",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+      "status": "modified",
+      "bytes": 21355,
+      "lines": 574,
+      "git_blob": "1c640f31418d65092ec2132d37c3e27e98032259",
+      "sha256": "8b1e46d047a6804b4e97f6a5c2ad4a5624980bb842d04f83e78117fc1804a699",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2.rs",
+      "status": "added",
+      "bytes": 7502,
+      "lines": 191,
+      "git_blob": "d3ccd7ac0948c3fdac464ba7a817f3df2df5a55f",
+      "sha256": "7d5de81194a0cbeaa284e729dbe40034a191de92daef789951e4fb700928e5ff",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2_tests.rs",
+      "status": "added",
+      "bytes": 7559,
+      "lines": 190,
+      "git_blob": "9a57cd0b32b948a35db3635de526d72f77faddce",
+      "sha256": "c74b8e148c6d271ddd846b40047f5f1d050bf60fe9087052db0924d3164ec94a",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_issuer_test_support.rs",
+      "status": "added",
+      "bytes": 3930,
+      "lines": 97,
+      "git_blob": "74fb085f3df4d9741f4fb217a98ef8fb48d69a87",
+      "sha256": "38c0b851eea27d8d6ad74e1dfa6b884c08867026fe68ebf05ebb148749cc6414",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "status": "modified",
+      "bytes": 9159,
+      "lines": 296,
+      "git_blob": "b7b8ec852f1c98b870187de0e4c09a6301fd68fb",
+      "sha256": "059c4690da685d8fd080ca240146ffe47cecec58e4f458bb087b4d424e603390",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_acquisition_fence_v2.rs",
+      "status": "added",
+      "bytes": 3678,
+      "lines": 112,
+      "git_blob": "c5f8eabcba1582ccf3ce4c7f7fe77bc136409a3f",
+      "sha256": "30f9e00d7b2376b92b0e736e4eb264c3564c08325d99ee8c888d0bff4c44c410",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+      "status": "added",
+      "bytes": 10876,
+      "lines": 275,
+      "git_blob": "5c9d45924ffa8696f64413b750213ce3d37c0068",
+      "sha256": "928eea38bc41288f259503bc4183c24ff32158fdc446fee9cdb900eaa66e0362",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs",
+      "status": "added",
+      "bytes": 10636,
+      "lines": 310,
+      "git_blob": "aacc2875c967f9d808cf1ca1dee8eaa42ef22b60",
+      "sha256": "0754c35026d506d6e2edd3aa9014bd85e04f3d9d4515c1fb5cd2805b2b8b8aed",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
+      "status": "added",
+      "bytes": 11893,
+      "lines": 355,
+      "git_blob": "48bcff908ced989ab29e875470db44ac20b8bcad",
+      "sha256": "41c971766a97622dfc1b5d5b9f8c68722595c60f6cd893161bda2550b33aaeab",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_grant_proposal_v2.rs",
+      "status": "added",
+      "bytes": 6302,
+      "lines": 138,
+      "git_blob": "7ce8e717b48fa95354f099b8e318abf1fc8e5611",
+      "sha256": "cbdf5c4ec76967517618fc23207c8914c16b3ba932ad37e399b3b92b106ab192",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_issuer_integration_tests.rs",
+      "status": "added",
+      "bytes": 4454,
+      "lines": 107,
+      "git_blob": "5f4d67f031aeb98c233f6bfa364589d5150c9ab9",
+      "sha256": "53188c0fa68b4f5019809ae4d10147a283e5a1c9d51b39593206eda6fa8ea5df",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_plan_v2.rs",
+      "status": "added",
+      "bytes": 3865,
+      "lines": 97,
+      "git_blob": "e1c5431eb1f8a18ea827578d2463bb05fea0e089",
+      "sha256": "33cecb88fb0a928c29402c4145f58e4507a4e13aaa8b3ec5c41408ebefebe220",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_plan_v2_tests.rs",
+      "status": "added",
+      "bytes": 7686,
+      "lines": 234,
+      "git_blob": "160c8bf7a876560523af0842cb7c6db080da558d",
+      "sha256": "01945dc702c89d36feae692baa05fcc6c026fdc73d10beb68a4b2c775a3651a4",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_sequence_integration_tests.rs",
+      "status": "added",
+      "bytes": 9695,
+      "lines": 239,
+      "git_blob": "5e9f989b2bb964e8139a0e58ae90c2d448d19455",
+      "sha256": "838f21eb1c353c70dd0485b6856d0a40832bdf8c44f3b606b41a2448cd82f1ca",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "status": "modified",
+      "bytes": 22460,
+      "lines": 600,
+      "git_blob": "6b90f174070b53816e1a98a77970d9df65e46b2c",
+      "sha256": "fdf26ec63bc6a4e583011f1ff459e040e585146dd9de1117554baf19194ee0d0",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1.rs",
+      "status": "added",
+      "bytes": 5774,
+      "lines": 174,
+      "git_blob": "e43151b177892914b9c1c00534ba3678431ac7ba",
+      "sha256": "ce21efd02e2cd96afbddb334ef9db9ab43a797a7240178c0330b99df5df9b8af",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1_tests.rs",
+      "status": "added",
+      "bytes": 4248,
+      "lines": 107,
+      "git_blob": "3cd807bbde4ab8ed20a1077b9b24b4a4461dc7be",
+      "sha256": "495ec06b36b3e67369c8e24f87a610d9017b85ccc68e190cc082fa4f29f5476f",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs",
+      "status": "added",
+      "bytes": 6667,
+      "lines": 164,
+      "git_blob": "0f94c219f9a24d3d2008ed045879b0137807019b",
+      "sha256": "edc8fc95ba8c374a7be8bcc29dbcf394976127e52536350c6f06c4b83d374e40",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs",
+      "status": "added",
+      "bytes": 16859,
+      "lines": 463,
+      "git_blob": "25f3d7d1dab2c0084f055abe5dff8660e4c167e4",
+      "sha256": "91f99913d49e0421ecf8be12ad1daf6122da62adb3f3ca76c20a1acb15a7167e",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs",
+      "status": "added",
+      "bytes": 10653,
+      "lines": 311,
+      "git_blob": "6082e934ac4377773f6ad574ce5b0797493bf358",
+      "sha256": "5099b840f5ac19faa5de747701bd0e18d96112663e9d54eb3dde117662106e66",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs",
+      "status": "added",
+      "bytes": 12269,
+      "lines": 318,
+      "git_blob": "e00f4fd191bcf01d9d75db04d95ac43da0f40a1e",
+      "sha256": "1c18c6f689497c09bee273eb7f22788f1bc001d413d7562d0ddd1cd387802993",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
+      "status": "added",
+      "bytes": 12639,
+      "lines": 304,
+      "git_blob": "9cefcf15c0cf4ed951e02dc5561139cbdd4379b7",
+      "sha256": "7c77640314331d9a643d49a2989a001c5ee7ecb0fd9f41b514a43a979737c211",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1_tests.rs",
+      "status": "added",
+      "bytes": 391,
+      "lines": 14,
+      "git_blob": "ebb897f3b0978a78aff5044370b5a28a9bbae01a",
+      "sha256": "0e64abe93b3693d9a7d0dcbe9f8740c70a44ae5550baafb98f914bc97e042314",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_runtime_v1.rs",
+      "status": "added",
+      "bytes": 6761,
+      "lines": 168,
+      "git_blob": "cd59c029b49bb5b0e27ceda8bd9ca86d881b762e",
+      "sha256": "59b806e1003bbd0846463ef889cbd0a9748594c0fc94bfb697b38c0a3d2d78ef",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "status": "modified",
+      "bytes": 16918,
+      "lines": 452,
+      "git_blob": "4863574793fca8c0d0fae7d333af082a0583e9dd",
+      "sha256": "4f0d1d13014b6ae84594832c51893b1039020086517ef8b951134f91e18279e6",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics.rs",
+      "status": "modified",
+      "bytes": 17871,
+      "lines": 512,
+      "git_blob": "5e39980894a45f84ecc03a858859c2d5dffef5d3",
+      "sha256": "2c8154eab6eb97e47bc8b02a60539cd44beb46bcac5b0e0e5c0a27c6c2f26b87",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs",
+      "status": "added",
+      "bytes": 5313,
+      "lines": 181,
+      "git_blob": "7fc94260ea822ad2d46335da958f24552ccb069f",
+      "sha256": "4b54d296065a7190964e2fecbace01a945dd173c357b915abfccc7bd0852f247",
+      "source_executed": false
+    }
+  ],
+  "read_coverage_recheck": [
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "prior_blob": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+      "current_blob": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+      "current_bytes": 10737,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": ".github/workflows/hepta-architecture-convergence.yml",
+      "prior_blob": "6164b484aea89ecaf735da406907b7fc43ab43fc",
+      "current_blob": "6164b484aea89ecaf735da406907b7fc43ab43fc",
+      "current_bytes": 21388,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": ".github/workflows/hepta-consolidated-source.yml",
+      "prior_blob": "c7d7e7acbec213f2380ca2457737bf2e8aae9087",
+      "current_blob": "c7d7e7acbec213f2380ca2457737bf2e8aae9087",
+      "current_bytes": 33612,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": ".github/workflows/hepta-converged-learning.yml",
+      "prior_blob": "612b8821d7ff64fb547017845dbed540f838f868",
+      "current_blob": "612b8821d7ff64fb547017845dbed540f838f868",
+      "current_bytes": 10196,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": ".github/workflows/hepta-development-docs.yml",
+      "prior_blob": "7aab1401243b47d5cd08d91173e477dcc63647c3",
+      "current_blob": "7aab1401243b47d5cd08d91173e477dcc63647c3",
+      "current_bytes": 5530,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": ".github/workflows/hepta-ndu-recursion.yml",
+      "prior_blob": "2d4d44b3e920bc0e025704ddae82054103a8688f",
+      "current_blob": "2d4d44b3e920bc0e025704ddae82054103a8688f",
+      "current_bytes": 6186,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": ".github/workflows/postmerge-ci.yml",
+      "prior_blob": "9e2754d6bc9fa7330ccb2925b83cc647aaa886b1",
+      "current_blob": "9e2754d6bc9fa7330ccb2925b83cc647aaa886b1",
+      "current_bytes": 1567,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": ".github/workflows/README.md",
+      "prior_blob": "fc12b78ae36d6b14baecf4b188490f85f3c59bdc",
+      "current_blob": "fc12b78ae36d6b14baecf4b188490f85f3c59bdc",
+      "current_bytes": 2329,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": ".github/workflows/repo-checks.yml",
+      "prior_blob": "5bef4cdb1721deb0a2997ba982bba427ca642260",
+      "current_blob": "5bef4cdb1721deb0a2997ba982bba427ca642260",
+      "current_bytes": 4504,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": ".github/workflows/rust-ci.yml",
+      "prior_blob": "21f1393d5e1ab6b22d64977edf580c6018dac6db",
+      "current_blob": "21f1393d5e1ab6b22d64977edf580c6018dac6db",
+      "current_bytes": 12377,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "AGENTS.md",
+      "prior_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "current_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "current_bytes": 22519,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "prior_blob": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+      "current_blob": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+      "current_bytes": 2221,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "prior_blob": "50621d381ddb58eb795039694fb776761f164855",
+      "current_blob": "50621d381ddb58eb795039694fb776761f164855",
+      "current_bytes": 5128,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "prior_blob": "cf41ee70b14473f8c590e3b593b0021642268709",
+      "current_blob": "cf41ee70b14473f8c590e3b593b0021642268709",
+      "current_bytes": 21017,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_pen_runtime.rs",
+      "prior_blob": "386c54de16c9e6f07522199755b71b60f5386fd5",
+      "current_blob": "386c54de16c9e6f07522199755b71b60f5386fd5",
+      "current_bytes": 3595,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "prior_blob": "6a265ec0890e4b8abc2e9facfd485a4b05428c58",
+      "current_blob": "6a265ec0890e4b8abc2e9facfd485a4b05428c58",
+      "current_bytes": 19217,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+      "prior_blob": "91a5172d41ccb264aaaadb3875d64cc8a82ede9f",
+      "current_blob": "91a5172d41ccb264aaaadb3875d64cc8a82ede9f",
+      "current_bytes": 12845,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/ndu_snapshot.rs",
+      "prior_blob": "38346e0c8da4aef70f136e6d6d3180db02053e97",
+      "current_blob": "38346e0c8da4aef70f136e6d6d3180db02053e97",
+      "current_bytes": 10175,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission_tests.rs",
+      "prior_blob": "b59bde57c494c2f4990e82d1250f0b28a8f8eec4",
+      "current_blob": "b59bde57c494c2f4990e82d1250f0b28a8f8eec4",
+      "current_bytes": 21822,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs",
+      "prior_blob": "64ce0c612f4212fa0465177a74036b1cf3667e22",
+      "current_blob": "64ce0c612f4212fa0465177a74036b1cf3667e22",
+      "current_bytes": 12277,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/neuron_observation.rs",
+      "prior_blob": "219b550851dbcdd239498a89af268b749d00471d",
+      "current_blob": "219b550851dbcdd239498a89af268b749d00471d",
+      "current_bytes": 1989,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/BUILD.bazel",
+      "prior_blob": "61062234fe806ebb92fef76eb2f0d598295eed35",
+      "current_blob": "61062234fe806ebb92fef76eb2f0d598295eed35",
+      "current_bytes": 121,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "prior_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "current_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "current_bytes": 470,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "prior_blob": "e1999faac139dee3d3ca8a44a218250fe7a767e9",
+      "current_blob": "e1999faac139dee3d3ca8a44a218250fe7a767e9",
+      "current_bytes": 218,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "prior_blob": "5131aa8155846acaa848fadbb985afeddaf9216a",
+      "current_blob": "5131aa8155846acaa848fadbb985afeddaf9216a",
+      "current_bytes": 8744,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "prior_blob": "2a4eb100ac0b362735e20f1afac3dbea98be55b2",
+      "current_blob": "2a4eb100ac0b362735e20f1afac3dbea98be55b2",
+      "current_bytes": 4915,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "prior_blob": "84c474e0f398d33b3a99d194059fa2b73adb45fc",
+      "current_blob": "84c474e0f398d33b3a99d194059fa2b73adb45fc",
+      "current_bytes": 348,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "prior_blob": "78e07d7096c91ce87e5723e35d34a119d0b3d622",
+      "current_blob": "78e07d7096c91ce87e5723e35d34a119d0b3d622",
+      "current_bytes": 15672,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "prior_blob": "274029ed1b0d86e4f3ff172e57db56b6d6d9e8a3",
+      "current_blob": "274029ed1b0d86e4f3ff172e57db56b6d6d9e8a3",
+      "current_bytes": 5149,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "prior_blob": "6643f52aee0c689142323d967f976b76395c7c8b",
+      "current_blob": "6643f52aee0c689142323d967f976b76395c7c8b",
+      "current_bytes": 7871,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "prior_blob": "b0ab72d328508013f07aa915e7ab258924d43d7e",
+      "current_blob": "b0ab72d328508013f07aa915e7ab258924d43d7e",
+      "current_bytes": 4962,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "prior_blob": "4c288a14e6f1763515a325d9d7bf21deb7a0c12a",
+      "current_blob": "4c288a14e6f1763515a325d9d7bf21deb7a0c12a",
+      "current_bytes": 3483,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "prior_blob": "a0288c9c1f732b51b0f8594c15679cf7d2e532cb",
+      "current_blob": "a0288c9c1f732b51b0f8594c15679cf7d2e532cb",
+      "current_bytes": 10932,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/covariance.rs",
+      "prior_blob": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+      "current_blob": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+      "current_bytes": 8695,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/error.rs",
+      "prior_blob": "4bbfd280d1e686cc153e528caac6bbc95df9531f",
+      "current_blob": "4bbfd280d1e686cc153e528caac6bbc95df9531f",
+      "current_bytes": 9607,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "prior_blob": "ac945746587aa1afa97957ed2f4d44ce3270204c",
+      "current_blob": "ac945746587aa1afa97957ed2f4d44ce3270204c",
+      "current_bytes": 5383,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "prior_blob": "305bd25fee5ec59e2fd1708e88562d40af40ddb8",
+      "current_blob": "305bd25fee5ec59e2fd1708e88562d40af40ddb8",
+      "current_bytes": 12843,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluator.rs",
+      "prior_blob": "072b84f7abd0cd4276092b0afd24af22a49f4032",
+      "current_blob": "072b84f7abd0cd4276092b0afd24af22a49f4032",
+      "current_bytes": 26365,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "prior_blob": "1be2be0b3df960012025d8f7871afa2631d977c9",
+      "current_blob": "1be2be0b3df960012025d8f7871afa2631d977c9",
+      "current_bytes": 6028,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "prior_blob": "6a6d653afb660d48dd4e89dee78c326c66486bdf",
+      "current_blob": "6a6d653afb660d48dd4e89dee78c326c66486bdf",
+      "current_bytes": 7936,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "prior_blob": "bcd8beeacbada65810c9d2addbf37dcac64e1449",
+      "current_blob": "bcd8beeacbada65810c9d2addbf37dcac64e1449",
+      "current_bytes": 8175,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "prior_blob": "a4e660d61a95ce55718f257cdd7b586a8c166797",
+      "current_blob": "a4e660d61a95ce55718f257cdd7b586a8c166797",
+      "current_bytes": 814,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/fixed.rs",
+      "prior_blob": "eb6b1fe339c7ebdfc2d647cebebd899e7a0a507a",
+      "current_blob": "eb6b1fe339c7ebdfc2d647cebebd899e7a0a507a",
+      "current_bytes": 935,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout_tests.rs",
+      "prior_blob": "3573a3563a4d01de6092816b9402c446bb48f23c",
+      "current_blob": "3573a3563a4d01de6092816b9402c446bb48f23c",
+      "current_bytes": 6654,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+      "prior_blob": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+      "current_blob": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+      "current_bytes": 12646,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/group_tests.rs",
+      "prior_blob": "46fd76801fb62cd1a3e286ee7ece7e5f54b0e091",
+      "current_blob": "46fd76801fb62cd1a3e286ee7ece7e5f54b0e091",
+      "current_bytes": 16851,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/group.rs",
+      "prior_blob": "5557036931785474c250d74253cac1226d8104fe",
+      "current_blob": "5557036931785474c250d74253cac1226d8104fe",
+      "current_bytes": 19485,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/hardening.rs",
+      "prior_blob": "e5363eb2691586eaa34233625e8144a0ebef275e",
+      "current_blob": "e5363eb2691586eaa34233625e8144a0ebef275e",
+      "current_bytes": 51608,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "prior_blob": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81",
+      "current_blob": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81",
+      "current_bytes": 14658,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/information_action.rs",
+      "prior_blob": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+      "current_blob": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+      "current_bytes": 17267,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "prior_blob": "77b4d9f9e90c3753cfcc231222f067044e41d8fd",
+      "current_blob": "77b4d9f9e90c3753cfcc231222f067044e41d8fd",
+      "current_bytes": 9051,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "prior_blob": "3fc51623d313ef41292e631a7a2849a205249270",
+      "current_blob": "3fc51623d313ef41292e631a7a2849a205249270",
+      "current_bytes": 7187,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "prior_blob": "0d89ce9470f767dfe45441e0326c16b062f799fb",
+      "current_blob": "0d89ce9470f767dfe45441e0326c16b062f799fb",
+      "current_bytes": 7842,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "prior_blob": "b106714aca75459fa1be694c174dca7b829f4d83",
+      "current_blob": "b106714aca75459fa1be694c174dca7b829f4d83",
+      "current_bytes": 6869,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "prior_blob": "a2413234dc0a53a63b200120699e0f002a4ae126",
+      "current_blob": "a2413234dc0a53a63b200120699e0f002a4ae126",
+      "current_bytes": 9455,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/model.rs",
+      "prior_blob": "aa09d1b00bd62f484f95a464f1523edb009fa9a2",
+      "current_blob": "aa09d1b00bd62f484f95a464f1523edb009fa9a2",
+      "current_bytes": 5862,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/owner_tests.rs",
+      "prior_blob": "10e11464f64cc4cf9cb0a99046aed31bc0131f8d",
+      "current_blob": "10e11464f64cc4cf9cb0a99046aed31bc0131f8d",
+      "current_bytes": 9738,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/owner.rs",
+      "prior_blob": "b178fa45920c465d038d57569c4f6556a2dabc84",
+      "current_blob": "b178fa45920c465d038d57569c4f6556a2dabc84",
+      "current_bytes": 12890,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/preference_tests.rs",
+      "prior_blob": "c6eb235e319f531fae6f5aa6c592d07a95e791fe",
+      "current_blob": "c6eb235e319f531fae6f5aa6c592d07a95e791fe",
+      "current_bytes": 9494,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/preference.rs",
+      "prior_blob": "e26a97ba4b9063bc85e5daa491a917b7fcc608b2",
+      "current_blob": "e26a97ba4b9063bc85e5daa491a917b7fcc608b2",
+      "current_bytes": 15865,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "prior_blob": "7f5bd279f4f3553947bc29b13132e1798453081c",
+      "current_blob": "7f5bd279f4f3553947bc29b13132e1798453081c",
+      "current_bytes": 8527,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/projection_journal.rs",
+      "prior_blob": "4e71c9bb2a127d356994ac1bb82740bd8489e59f",
+      "current_blob": "4e71c9bb2a127d356994ac1bb82740bd8489e59f",
+      "current_bytes": 18144,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "prior_blob": "105341840e6d7e8b82df0b240868df650bb5499e",
+      "current_blob": "105341840e6d7e8b82df0b240868df650bb5499e",
+      "current_bytes": 11330,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "prior_blob": "08ed68e418632da9a50ebac1b2ceff9bce5c847d",
+      "current_blob": "08ed68e418632da9a50ebac1b2ceff9bce5c847d",
+      "current_bytes": 501,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/projection_store.rs",
+      "prior_blob": "4fb64e91b45e3653b77a59f6f5ed3e2650929b0e",
+      "current_blob": "4fb64e91b45e3653b77a59f6f5ed3e2650929b0e",
+      "current_bytes": 14110,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "prior_blob": "86bdb3d959a1600b020943bd9d3350fc85492582",
+      "current_blob": "86bdb3d959a1600b020943bd9d3350fc85492582",
+      "current_bytes": 2967,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/protocol.rs",
+      "prior_blob": "d00981d06b3cc5242cd8220109b240dd8d32a090",
+      "current_blob": "d00981d06b3cc5242cd8220109b240dd8d32a090",
+      "current_bytes": 7838,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "prior_blob": "e16311c89ed05083a4d477d8fe8f88ecd4a3ac18",
+      "current_blob": "e16311c89ed05083a4d477d8fe8f88ecd4a3ac18",
+      "current_bytes": 6118,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "prior_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "current_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "current_bytes": 5219,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "prior_blob": "663121b9069a581b9c9429ef66f68862e7a6a450",
+      "current_blob": "663121b9069a581b9c9429ef66f68862e7a6a450",
+      "current_bytes": 7633,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/scoring.rs",
+      "prior_blob": "f47a251bdfc46bf2294bc18049c73b322f47808c",
+      "current_blob": "f47a251bdfc46bf2294bc18049c73b322f47808c",
+      "current_bytes": 5450,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "prior_blob": "610959d2f83986ec036d667aad1da814437a15f6",
+      "current_blob": "610959d2f83986ec036d667aad1da814437a15f6",
+      "current_bytes": 6522,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "prior_blob": "745b6943c1b649d05848df60306d61fcf1aff540",
+      "current_blob": "745b6943c1b649d05848df60306d61fcf1aff540",
+      "current_bytes": 14096,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "prior_blob": "0b84ac0eac2871d9fc404200479271de01f90241",
+      "current_blob": "0b84ac0eac2871d9fc404200479271de01f90241",
+      "current_bytes": 7795,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "prior_blob": "10100ae1139fa19d983398f7e0354be80de91335",
+      "current_blob": "10100ae1139fa19d983398f7e0354be80de91335",
+      "current_bytes": 9217,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "prior_blob": "5f57f32d5d7a5b0d1ffca941024dd76c18229087",
+      "current_blob": "5f57f32d5d7a5b0d1ffca941024dd76c18229087",
+      "current_bytes": 9498,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "prior_blob": "b6d10c1645f6d66546bfe89e3530a5bdb4132471",
+      "current_blob": "b6d10c1645f6d66546bfe89e3530a5bdb4132471",
+      "current_bytes": 12588,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "prior_blob": "69664c267c19eb7c0204367a949e45e66b033f1b",
+      "current_blob": "69664c267c19eb7c0204367a949e45e66b033f1b",
+      "current_bytes": 5835,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/z_conversion.rs",
+      "prior_blob": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6",
+      "current_blob": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6",
+      "current_bytes": 12441,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_evidence.rs",
+      "prior_blob": "de7c0f047710bf11de08c7b8a83d2b700667d682",
+      "current_blob": "de7c0f047710bf11de08c7b8a83d2b700667d682",
+      "current_bytes": 6678,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "prior_blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "current_blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "current_bytes": 11391,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "prior_blob": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a",
+      "current_blob": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a",
+      "current_bytes": 10643,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "prior_blob": "c2cbf00fb7d6ff5fb0e9af64d1962ff7c3b85691",
+      "current_blob": "c2cbf00fb7d6ff5fb0e9af64d1962ff7c3b85691",
+      "current_bytes": 7384,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "prior_blob": "712fe850d16abeea3dc859827e0082bf3343c780",
+      "current_blob": "712fe850d16abeea3dc859827e0082bf3343c780",
+      "current_bytes": 12226,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "prior_blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+      "current_blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+      "current_bytes": 11657,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/continuous_time.rs",
+      "prior_blob": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+      "current_blob": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+      "current_bytes": 17052,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "prior_blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+      "current_blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+      "current_bytes": 7863,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "prior_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "current_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "current_bytes": 18313,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs",
+      "prior_blob": "a7baf65fc51e0bf8e1920d0521c825bc3541e1a0",
+      "current_blob": "a7baf65fc51e0bf8e1920d0521c825bc3541e1a0",
+      "current_bytes": 11766,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "prior_blob": "591b360f9a251b9a7965cecd6afcc26879241e76",
+      "current_blob": "591b360f9a251b9a7965cecd6afcc26879241e76",
+      "current_bytes": 8921,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/population_v2.rs",
+      "prior_blob": "d175fdffadc49a3084962e6ebe67f742cca88c35",
+      "current_blob": "d175fdffadc49a3084962e6ebe67f742cca88c35",
+      "current_bytes": 23906,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime.rs",
+      "prior_blob": "2495a6f7ade8534c8a144e592d83171d78194311",
+      "current_blob": "2495a6f7ade8534c8a144e592d83171d78194311",
+      "current_bytes": 15566,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "justfile",
+      "prior_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "current_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "current_bytes": 7838,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "scripts/hepta-ndu-source-policy.py",
+      "prior_blob": "6806f4c07f3009bc3f44b6110e7ffb022b7bed2c",
+      "current_blob": "6806f4c07f3009bc3f44b6110e7ffb022b7bed2c",
+      "current_bytes": 1050,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_prepared.rs",
+      "prior_blob": "108f8ba75c2ed18ff796aac36a2448db46676bec",
+      "current_blob": "108f8ba75c2ed18ff796aac36a2448db46676bec",
+      "current_bytes": 9329,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_bound.rs",
+      "prior_blob": "a1aae857d0d33c4263945cbfcc323fddea5c2ca2",
+      "current_blob": "a1aae857d0d33c4263945cbfcc323fddea5c2ca2",
+      "current_bytes": 5943,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_binding.rs",
+      "prior_blob": "53cd320f74c8d448b6c00beadc36d07c82c8be95",
+      "current_blob": "53cd320f74c8d448b6c00beadc36d07c82c8be95",
+      "current_bytes": 10654,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_output.rs",
+      "prior_blob": "c3e48797c098c0cfae913e13d009e6d46f3fb22a",
+      "current_blob": "c3e48797c098c0cfae913e13d009e6d46f3fb22a",
+      "current_bytes": 3492,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/inference_control.rs",
+      "prior_blob": "4a18bed8ebb8299de2e23001f89924a14a6ecf03",
+      "current_blob": "4a18bed8ebb8299de2e23001f89924a14a6ecf03",
+      "current_bytes": 5438,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_binding.rs",
+      "prior_blob": "669e52b01affd89b954d8ed099f8b097cf8ea488",
+      "current_blob": "669e52b01affd89b954d8ed099f8b097cf8ea488",
+      "current_bytes": 8124,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+      "prior_blob": "71b69648a67b768e62dd9321e9ec14a43c4651a2",
+      "current_blob": "71b69648a67b768e62dd9321e9ec14a43c4651a2",
+      "current_bytes": 14980,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch.rs",
+      "prior_blob": "ed84aa1f01093b3236f4a9ca6037b233765c63d6",
+      "current_blob": "ed84aa1f01093b3236f4a9ca6037b233765c63d6",
+      "current_bytes": 10464,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+      "prior_blob": "98450a43ac2306f79dfe309628be23108f020094",
+      "current_blob": "98450a43ac2306f79dfe309628be23108f020094",
+      "current_bytes": 5895,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "prior_blob": "d598abf4962a4f2d9c4d998d4219cb1c5151c6e5",
+      "current_blob": "4863574793fca8c0d0fae7d333af082a0583e9dd",
+      "current_bytes": 16918,
+      "unchanged_full_read_inheritable": false,
+      "semantic_status": "changed_needs_exact_delta_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "prior_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "current_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "current_bytes": 11146,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+      "prior_blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+      "current_blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+      "current_bytes": 21603,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
+      "prior_blob": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4",
+      "current_blob": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4",
+      "current_bytes": 21476,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/task_head_native.rs",
+      "prior_blob": "de86c6716dc495f257f16b3f17fea66d13f7b232",
+      "current_blob": "de86c6716dc495f257f16b3f17fea66d13f7b232",
+      "current_bytes": 12910,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model.rs",
+      "prior_blob": "c56f0e472acdc7568bbb7776a7c528cddbc29997",
+      "current_blob": "c56f0e472acdc7568bbb7776a7c528cddbc29997",
+      "current_bytes": 13769,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs",
+      "prior_blob": "a2a5186c2a4fc03a3f6c7e979c0031f9e2773905",
+      "current_blob": "a2a5186c2a4fc03a3f6c7e979c0031f9e2773905",
+      "current_bytes": 2512,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs",
+      "prior_blob": "f8ccc8057eb200f8be88d5607e53005ccb2312cd",
+      "current_blob": "f8ccc8057eb200f8be88d5607e53005ccb2312cd",
+      "current_bytes": 6342,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/store.rs",
+      "prior_blob": "5aa52e4aea72ee2d660841d832ec1a32351415ca",
+      "current_blob": "5aa52e4aea72ee2d660841d832ec1a32351415ca",
+      "current_bytes": 11257,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/plasticity.rs",
+      "prior_blob": "e8918cea2b8eee409bbdc122c0fa4fdd42a2edca",
+      "current_blob": "e8918cea2b8eee409bbdc122c0fa4fdd42a2edca",
+      "current_bytes": 15268,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs",
+      "prior_blob": "67bdf0779194abe5e56d394a61fb02a584bfc402",
+      "current_blob": "67bdf0779194abe5e56d394a61fb02a584bfc402",
+      "current_bytes": 10700,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs",
+      "prior_blob": "4fa8526ddc0de488366f243de065049d5e11c4aa",
+      "current_blob": "4fa8526ddc0de488366f243de065049d5e11c4aa",
+      "current_bytes": 20772,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/deletion.rs",
+      "prior_blob": "4c7d8a6d22b7daabc65e80e2d4f39b03737c6bf5",
+      "current_blob": "4c7d8a6d22b7daabc65e80e2d4f39b03737c6bf5",
+      "current_bytes": 4726,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/qualification.rs",
+      "prior_blob": "9c2933b9979599796e7ba2b4ca68b372cc00661a",
+      "current_blob": "9c2933b9979599796e7ba2b4ca68b372cc00661a",
+      "current_bytes": 8684,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_bootstrap.rs",
+      "prior_blob": "dd6b516375baa40a68fd77e3a1b5ef78c12a8bb7",
+      "current_blob": "dd6b516375baa40a68fd77e3a1b5ef78c12a8bb7",
+      "current_bytes": 1859,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_lock.rs",
+      "prior_blob": "9907afef716cfb3379efdc7a1c7608463d8fd7c4",
+      "current_blob": "9907afef716cfb3379efdc7a1c7608463d8fd7c4",
+      "current_bytes": 2047,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/weight_edit.rs",
+      "prior_blob": "3deb8df3bb722d27858d9dd0929b35af0ba8ed06",
+      "current_blob": "3deb8df3bb722d27858d9dd0929b35af0ba8ed06",
+      "current_bytes": 12185,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "prior_blob": "1eec6d5e67f94876f723ca91bf37b13986aa5f5a",
+      "current_blob": "1eec6d5e67f94876f723ca91bf37b13986aa5f5a",
+      "current_bytes": 18921,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics.rs",
+      "prior_blob": "b8a7cb59d4cb0f1e773f55b9e176ceef3f06f847",
+      "current_blob": "5e39980894a45f84ecc03a858859c2d5dffef5d3",
+      "current_bytes": 17871,
+      "unchanged_full_read_inheritable": false,
+      "semantic_status": "changed_needs_exact_delta_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/protocol.rs",
+      "prior_blob": "1c5b783f268c8ad5c14f723cb065d318b1d0d217",
+      "current_blob": "1c5b783f268c8ad5c14f723cb065d318b1d0d217",
+      "current_bytes": 38832,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/witness.rs",
+      "prior_blob": "e9e4e7301a7a244c54afc681befd8796b23e496b",
+      "current_blob": "e9e4e7301a7a244c54afc681befd8796b23e496b",
+      "current_bytes": 8556,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split.rs",
+      "prior_blob": "8bb63c98841c35f1c387c7a96cfca5c1280f87bc",
+      "current_blob": "8bb63c98841c35f1c387c7a96cfca5c1280f87bc",
+      "current_bytes": 15676,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "prior_blob": "279897dd1d2bb5a719f8aa265d984f0daa868aa8",
+      "current_blob": "279897dd1d2bb5a719f8aa265d984f0daa868aa8",
+      "current_bytes": 17386,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+      "prior_blob": "ea797a9a92e0f24b3321c9f3789e3173c1b51c0a",
+      "current_blob": "ea797a9a92e0f24b3321c9f3789e3173c1b51c0a",
+      "current_bytes": 16961,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_export.rs",
+      "prior_blob": "a8de8f7d9b01636cac8ae78f7a410cb79578b15f",
+      "current_blob": "a8de8f7d9b01636cac8ae78f7a410cb79578b15f",
+      "current_bytes": 4408,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+      "prior_blob": "19b1a46ddd506833227eaa7ba29de728ab7893f2",
+      "current_blob": "19b1a46ddd506833227eaa7ba29de728ab7893f2",
+      "current_bytes": 3452,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+      "prior_blob": "eda8f661def69fe931227b99c3385b467e049437",
+      "current_blob": "eda8f661def69fe931227b99c3385b467e049437",
+      "current_bytes": 12097,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal.rs",
+      "prior_blob": "37222cef754551cd0434effbeb86feaba460e708",
+      "current_blob": "37222cef754551cd0434effbeb86feaba460e708",
+      "current_bytes": 29166,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+      "prior_blob": "507dc9a4e89399a3a67dc48c8f8b12f2a1a46a67",
+      "current_blob": "507dc9a4e89399a3a67dc48c8f8b12f2a1a46a67",
+      "current_bytes": 1875,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+      "prior_blob": "d1c57448d9c344171ae85d0abe888fe990e7a021",
+      "current_blob": "d1c57448d9c344171ae85d0abe888fe990e7a021",
+      "current_bytes": 12753,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_host.rs",
+      "prior_blob": "163677cb0b6320b7d027597d85bb8aa9dfbf232f",
+      "current_blob": "163677cb0b6320b7d027597d85bb8aa9dfbf232f",
+      "current_bytes": 49395,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "prior_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "current_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "current_bytes": 9303,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+      "prior_blob": "9916ec5ab7751b981738d993bd441480fd672b29",
+      "current_blob": "9916ec5ab7751b981738d993bd441480fd672b29",
+      "current_bytes": 34348,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs",
+      "prior_blob": "c3db02b42db094556889774b40306198292dc27e",
+      "current_blob": "c3db02b42db094556889774b40306198292dc27e",
+      "current_bytes": 52605,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "prior_blob": "bc691719ebbd1af7747814e41fc3cd668a647624",
+      "current_blob": "bc691719ebbd1af7747814e41fc3cd668a647624",
+      "current_bytes": 16220,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "prior_blob": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+      "current_blob": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+      "current_bytes": 21991,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "prior_blob": "3f95e32841ce326f80be77dac9e0279d1602351b",
+      "current_blob": "3f95e32841ce326f80be77dac9e0279d1602351b",
+      "current_bytes": 38461,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/lib.rs",
+      "prior_blob": "ba10c760be1c448cb68b14b024ae2dde57e44601",
+      "current_blob": "ba10c760be1c448cb68b14b024ae2dde57e44601",
+      "current_bytes": 8452,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/types.rs",
+      "prior_blob": "f72b6cd4fbe265db171c14cf0e16eb46ed76dd30",
+      "current_blob": "f72b6cd4fbe265db171c14cf0e16eb46ed76dd30",
+      "current_bytes": 8994,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/legacy.rs",
+      "prior_blob": "4afa2547eeecc3249d57d9ffb044c2515e2c0ece",
+      "current_blob": "4afa2547eeecc3249d57d9ffb044c2515e2c0ece",
+      "current_bytes": 2332,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/registry.rs",
+      "prior_blob": "615ce01e246ff284ae6378c9638a8d4b8dd5cc11",
+      "current_blob": "615ce01e246ff284ae6378c9638a8d4b8dd5cc11",
+      "current_bytes": 4624,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/parameter_v2.rs",
+      "prior_blob": "bfbfc27f8f4210ced8eee4210c6120e7cb8a2d00",
+      "current_blob": "bfbfc27f8f4210ced8eee4210c6120e7cb8a2d00",
+      "current_bytes": 17709,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/generator_v3.rs",
+      "prior_blob": "afb384276cc0b0deeed6d160e7c1390535d482ad",
+      "current_blob": "afb384276cc0b0deeed6d160e7c1390535d482ad",
+      "current_bytes": 42388,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+      "prior_blob": "80a21bf5b5c235eaa3fd9230550b1ec4f36188b9",
+      "current_blob": "80a21bf5b5c235eaa3fd9230550b1ec4f36188b9",
+      "current_bytes": 33201,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs",
+      "prior_blob": "263844f4dc23082ffa2d521ed281402c256db00a",
+      "current_blob": "263844f4dc23082ffa2d521ed281402c256db00a",
+      "current_bytes": 11455,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_chain_recovery.rs",
+      "prior_blob": "3a491a3a4a5ecc69acc25f6756a066adabaecc67",
+      "current_blob": "3a491a3a4a5ecc69acc25f6756a066adabaecc67",
+      "current_bytes": 5465,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "prior_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "current_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "current_bytes": 24990,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "prior_blob": "cb8fb7f2e75d134b6fc55272daadf850f779a147",
+      "current_blob": "f3725c47ea2e9fc0847a119698699f6f654f4857",
+      "current_bytes": 15733,
+      "unchanged_full_read_inheritable": false,
+      "semantic_status": "changed_needs_exact_delta_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "prior_blob": "fcc7792a30203bf81758667513f74167345631d9",
+      "current_blob": "b7b8ec852f1c98b870187de0e4c09a6301fd68fb",
+      "current_bytes": 9159,
+      "unchanged_full_read_inheritable": false,
+      "semantic_status": "changed_needs_exact_delta_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "prior_blob": "7404e20f3871aee3540f78aa822352a93d28b121",
+      "current_blob": "7404e20f3871aee3540f78aa822352a93d28b121",
+      "current_bytes": 37574,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+      "prior_blob": "591df9049a51f1ea54a2acbff58fa6e3d5064d2f",
+      "current_blob": "591df9049a51f1ea54a2acbff58fa6e3d5064d2f",
+      "current_bytes": 17383,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+      "prior_blob": "898bca71741669dd388f1b8bf5bd68297c3509e9",
+      "current_blob": "898bca71741669dd388f1b8bf5bd68297c3509e9",
+      "current_bytes": 16517,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs",
+      "prior_blob": "8592ed601e6cd70f1cc61b021c30c0f5ab036462",
+      "current_blob": "8592ed601e6cd70f1cc61b021c30c0f5ab036462",
+      "current_bytes": 49095,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+      "prior_blob": "1830ff2ead109637e9995b0f81b0b32e29cdc860",
+      "current_blob": "1830ff2ead109637e9995b0f81b0b32e29cdc860",
+      "current_bytes": 19589,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "prior_blob": "de71aa4a4b75b46cff0f95a9adfd69dd6704bab6",
+      "current_blob": "de71aa4a4b75b46cff0f95a9adfd69dd6704bab6",
+      "current_bytes": 33550,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime_tasks.rs",
+      "prior_blob": "8d083db1da3d9473e67012b2f661e3ea4b3d0ee6",
+      "current_blob": "8d083db1da3d9473e67012b2f661e3ea4b3d0ee6",
+      "current_bytes": 17929,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "prior_blob": "e1722f4f219ef60c0672159508239531c106be58",
+      "current_blob": "e1722f4f219ef60c0672159508239531c106be58",
+      "current_bytes": 4046,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "prior_blob": "c8d43e5469dacbe094a7ef40f7d0c2132dfe4586",
+      "current_blob": "c8d43e5469dacbe094a7ef40f7d0c2132dfe4586",
+      "current_bytes": 5076,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "prior_blob": "3fa347b310b5f00655d8ae0f0d83679763de0732",
+      "current_blob": "3fa347b310b5f00655d8ae0f0d83679763de0732",
+      "current_bytes": 8723,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "prior_blob": "9879a974af05c094450fe4fe3c02335035fd23b1",
+      "current_blob": "9879a974af05c094450fe4fe3c02335035fd23b1",
+      "current_bytes": 67440,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/runtime_codex_attempt.rs",
+      "prior_blob": "c0d2b1a1e5c2d81166e56bbe9d23d0f91e90bfd5",
+      "current_blob": "c0d2b1a1e5c2d81166e56bbe9d23d0f91e90bfd5",
+      "current_bytes": 10926,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "prior_blob": "01f5f2095c414e8f56b011d017ba0af92b96394b",
+      "current_blob": "01f5f2095c414e8f56b011d017ba0af92b96394b",
+      "current_bytes": 15134,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "prior_blob": "53336447ef0547710f0dcde66e888f95e2b49f1e",
+      "current_blob": "53336447ef0547710f0dcde66e888f95e2b49f1e",
+      "current_bytes": 21167,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "prior_blob": "a09659a2811107415306935ea6bb054d839289a2",
+      "current_blob": "a09659a2811107415306935ea6bb054d839289a2",
+      "current_bytes": 11046,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+      "prior_blob": "df8ca60a751af7112044f2049ff8a23a9eb11884",
+      "current_blob": "df8ca60a751af7112044f2049ff8a23a9eb11884",
+      "current_bytes": 8608,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+      "prior_blob": "fca0482148b41d9d6ed9d580578c7b12312b55d3",
+      "current_blob": "fca0482148b41d9d6ed9d580578c7b12312b55d3",
+      "current_bytes": 5489,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+      "prior_blob": "ddb47127755547b6f964e838f5a37ce503bf690a",
+      "current_blob": "ddb47127755547b6f964e838f5a37ce503bf690a",
+      "current_bytes": 9475,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_terminal_capture_protocol.rs",
+      "prior_blob": "1ba49ba3a0a7cf900d2cd43cdfd460a2e131b3e4",
+      "current_blob": "1ba49ba3a0a7cf900d2cd43cdfd460a2e131b3e4",
+      "current_bytes": 11574,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_terminal_capture_wire.rs",
+      "prior_blob": "cf976e4c33659f5b0ebee9b3abb7202baa2736b8",
+      "current_blob": "cf976e4c33659f5b0ebee9b3abb7202baa2736b8",
+      "current_bytes": 14939,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "prior_blob": "3ba1e4ceaf696293b124931baeb001e7accae34e",
+      "current_blob": "3ba1e4ceaf696293b124931baeb001e7accae34e",
+      "current_bytes": 11636,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "prior_blob": "e0c0e264320d166ecc1d90fba2ab394e95baa24c",
+      "current_blob": "e0c0e264320d166ecc1d90fba2ab394e95baa24c",
+      "current_bytes": 9801,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "prior_blob": "4874812018a376e582a6644accd0a3924ccd7c43",
+      "current_blob": "4874812018a376e582a6644accd0a3924ccd7c43",
+      "current_bytes": 10136,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-inferd/src/lib.rs",
+      "prior_blob": "a149b745e7eb2d40c93fe312ea95070c119ddb7b",
+      "current_blob": "a149b745e7eb2d40c93fe312ea95070c119ddb7b",
+      "current_bytes": 3555,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "prior_blob": "248ae352a5738d5091c80ff4e6b3a9d1243310a1",
+      "current_blob": "248ae352a5738d5091c80ff4e6b3a9d1243310a1",
+      "current_bytes": 649,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_capture_journal.rs",
+      "prior_blob": "92a50ff703961ec3f454c9351d5bc96109d63929",
+      "current_blob": "92a50ff703961ec3f454c9351d5bc96109d63929",
+      "current_bytes": 14755,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+      "prior_blob": "075e1fccc8f57b58cc6e1279f2f0fbe752cb5e4e",
+      "current_blob": "075e1fccc8f57b58cc6e1279f2f0fbe752cb5e4e",
+      "current_bytes": 11131,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+      "prior_blob": "75046549cfaf19475dcca8740bdde83433fca52b",
+      "current_blob": "75046549cfaf19475dcca8740bdde83433fca52b",
+      "current_bytes": 10269,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+      "prior_blob": "0422f822665e95a08b9eee1e2e170cedfda8edec",
+      "current_blob": "0422f822665e95a08b9eee1e2e170cedfda8edec",
+      "current_bytes": 7069,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "prior_blob": "f4e4ebdf30e5df9b0a806e483aceac5b86475e78",
+      "current_blob": "f4e4ebdf30e5df9b0a806e483aceac5b86475e78",
+      "current_bytes": 18430,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_observer.rs",
+      "prior_blob": "4a9163cae3069816ebaf548a58ad0d383eef7e6a",
+      "current_blob": "4a9163cae3069816ebaf548a58ad0d383eef7e6a",
+      "current_bytes": 5286,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "prior_blob": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+      "current_blob": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+      "current_bytes": 4856,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "prior_blob": "758c2aed704a8a71b5f4514a010d0deb5add0790",
+      "current_blob": "758c2aed704a8a71b5f4514a010d0deb5add0790",
+      "current_bytes": 1694,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-inferd/Cargo.toml",
+      "prior_blob": "4b7d6a9e0a775e3da69a873d3d92ff643662731a",
+      "current_blob": "4b7d6a9e0a775e3da69a873d3d92ff643662731a",
+      "current_bytes": 290,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/composition.rs",
+      "prior_blob": "4bcd105edea9d89dd68500c935cfac0f214f872c",
+      "current_blob": "4bcd105edea9d89dd68500c935cfac0f214f872c",
+      "current_bytes": 23363,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "prior_blob": "ff31386c185bd3d7001d00680dbc79ad796f527b",
+      "current_blob": "6b90f174070b53816e1a98a77970d9df65e46b2c",
+      "current_bytes": 22460,
+      "unchanged_full_read_inheritable": false,
+      "semantic_status": "changed_needs_exact_delta_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-neuron-microbatch-qualification.rs",
+      "prior_blob": "03c889d20fbf55bfae52e9bb5b8679613cab71a3",
+      "current_blob": "03c889d20fbf55bfae52e9bb5b8679613cab71a3",
+      "current_bytes": 9445,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "prior_blob": "6015026bfd07cb98a3cb62f9da044921f9e73065",
+      "current_blob": "6015026bfd07cb98a3cb62f9da044921f9e73065",
+      "current_bytes": 13785,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/canonical.rs",
+      "prior_blob": "c2c55e42fd4045bba7727f4546349aaf8ddc4238",
+      "current_blob": "c2c55e42fd4045bba7727f4546349aaf8ddc4238",
+      "current_bytes": 26286,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_circuit_route.rs",
+      "prior_blob": "fb5986c9de97e1a3f2b24b7363a44b9e8cd76d3e",
+      "current_blob": "fb5986c9de97e1a3f2b24b7363a44b9e8cd76d3e",
+      "current_bytes": 10511,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
+      "prior_blob": "d8ec317e73cf73b8e971654d977ca436053a018f",
+      "current_blob": "d8ec317e73cf73b8e971654d977ca436053a018f",
+      "current_bytes": 975,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/pipeline.rs",
+      "prior_blob": "1230d9b7c5ce8882451eb4c04065534e987863c5",
+      "current_blob": "1230d9b7c5ce8882451eb4c04065534e987863c5",
+      "current_bytes": 30121,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/pipeline_v2.rs",
+      "prior_blob": "0dbc20e5eb0dbee8775d8cc2a74577db13bf05b4",
+      "current_blob": "0dbc20e5eb0dbee8775d8cc2a74577db13bf05b4",
+      "current_bytes": 6409,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/pipeline_v3.rs",
+      "prior_blob": "15c1e916832d014c70feaadfca899fb842580a03",
+      "current_blob": "15c1e916832d014c70feaadfca899fb842580a03",
+      "current_bytes": 3048,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/objective_run.rs",
+      "prior_blob": "e06168476c00792fa1780cb0443e30042b0a2d84",
+      "current_blob": "e06168476c00792fa1780cb0443e30042b0a2d84",
+      "current_bytes": 9167,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/capability_snapshot.rs",
+      "prior_blob": "af2d79364efe346ec58aaff7aac3dc60031e457a",
+      "current_blob": "af2d79364efe346ec58aaff7aac3dc60031e457a",
+      "current_bytes": 7904,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+      "prior_blob": "1a59a211111a8cc62743ee505384f942116c5fcc",
+      "current_blob": "1c640f31418d65092ec2132d37c3e27e98032259",
+      "current_bytes": 21355,
+      "unchanged_full_read_inheritable": false,
+      "semantic_status": "changed_needs_exact_delta_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "prior_blob": "1781996175ec7f16f44b9f58ac3e2c2bd41358af",
+      "current_blob": "1781996175ec7f16f44b9f58ac3e2c2bd41358af",
+      "current_bytes": 28456,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+      "prior_blob": "d287cb7a77a06cf906252e1311bfd3f53fb74114",
+      "current_blob": "d287cb7a77a06cf906252e1311bfd3f53fb74114",
+      "current_bytes": 18121,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+      "prior_blob": "ffbe3b17e4dd1926ba87dfeea7764c9b30ff08e4",
+      "current_blob": "ffbe3b17e4dd1926ba87dfeea7764c9b30ff08e4",
+      "current_bytes": 6023,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_evaluation.rs",
+      "prior_blob": "4f749517724ed408ee7b089f061f8e9224cbaef6",
+      "current_blob": "4f749517724ed408ee7b089f061f8e9224cbaef6",
+      "current_bytes": 6483,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+      "prior_blob": "1bbc54f28975f1939e280148407cb366ef4408ff",
+      "current_blob": "1bbc54f28975f1939e280148407cb366ef4408ff",
+      "current_bytes": 26298,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_host.rs",
+      "prior_blob": "478d3320838dd4b099613348785e4f7ff7b1a145",
+      "current_blob": "478d3320838dd4b099613348785e4f7ff7b1a145",
+      "current_bytes": 2740,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": ".github/workflows/hepta-inference-maintenance.yml",
+      "prior_blob": "f260bd655d0efc9b67daebb3ab24541482caff68",
+      "current_blob": "f260bd655d0efc9b67daebb3ab24541482caff68",
+      "current_bytes": 8025,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": ".github/workflows/hepta-gap-agentd-process.yml",
+      "prior_blob": "18a6d4e1108482653ff7560d9e64d91649e41236",
+      "current_blob": "18a6d4e1108482653ff7560d9e64d91649e41236",
+      "current_bytes": 8794,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": ".github/workflows/hepta-browser-agentd-composition.yml",
+      "prior_blob": "1c856bc9231633413cadb9b7f70e8fcfdb14d8d8",
+      "current_blob": "1c856bc9231633413cadb9b7f70e8fcfdb14d8d8",
+      "current_bytes": 2333,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/neural_circuit.rs",
+      "prior_blob": "e9a492aad2a5caf4d72ea73cee3f947f4c505843",
+      "current_blob": "e9a492aad2a5caf4d72ea73cee3f947f4c505843",
+      "current_bytes": 22208,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/circuit_v2.rs",
+      "prior_blob": "1af219b59df6fdcf75aba2f89ade93fa162520b9",
+      "current_blob": "1af219b59df6fdcf75aba2f89ade93fa162520b9",
+      "current_bytes": 71300,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/circuit_v2_recovery.rs",
+      "prior_blob": "e515b3827963c4dc82c3f2390347711e18de0da6",
+      "current_blob": "e515b3827963c4dc82c3f2390347711e18de0da6",
+      "current_bytes": 6498,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/lib.rs",
+      "prior_blob": "8426af206280fa2963e0553d26ba510c3fd183a3",
+      "current_blob": "8426af206280fa2963e0553d26ba510c3fd183a3",
+      "current_bytes": 8787,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_split_owner.rs",
+      "prior_blob": "60e66fe5b1ecbbd8e2b63f137fa645f56c17771f",
+      "current_blob": "60e66fe5b1ecbbd8e2b63f137fa645f56c17771f",
+      "current_bytes": 35896,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/topology_plasticity_host.rs",
+      "prior_blob": "a21aeb28e95cfaf19c1440ee4f32584f07c6ce36",
+      "current_blob": "a21aeb28e95cfaf19c1440ee4f32584f07c6ce36",
+      "current_bytes": 21494,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/topology_product.rs",
+      "prior_blob": "e4d71ed863344823e5dcf4522375ad4cf1f1dd38",
+      "current_blob": "e4d71ed863344823e5dcf4522375ad4cf1f1dd38",
+      "current_bytes": 21819,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/topology_governance.rs",
+      "prior_blob": "760922b6a6f259bc71c454ac42f98d0668efcc76",
+      "current_blob": "760922b6a6f259bc71c454ac42f98d0668efcc76",
+      "current_bytes": 12858,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/topology_v2.rs",
+      "prior_blob": "f851a53968d499748404bc2020e553556aef30ab",
+      "current_blob": "f851a53968d499748404bc2020e553556aef30ab",
+      "current_bytes": 28020,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/src/cell_split.rs",
+      "prior_blob": "7f376c82a3d8d36344ba67254244b6ad797c0811",
+      "current_blob": "7f376c82a3d8d36344ba67254244b6ad797c0811",
+      "current_bytes": 30886,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/src/cell_split_persistence.rs",
+      "prior_blob": "68dee33f6eb57f89dcfbb6fbea08619838835079",
+      "current_blob": "68dee33f6eb57f89dcfbb6fbea08619838835079",
+      "current_bytes": 13321,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_production_runtime.rs",
+      "prior_blob": "e6d9f48cb97cd8cdbd02f8d4890fc9653dd69b2e",
+      "current_blob": "e6d9f48cb97cd8cdbd02f8d4890fc9653dd69b2e",
+      "current_bytes": 12933,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_production_contract.rs",
+      "prior_blob": "886fc06285e42f0b5535187a52f4fe581b0672eb",
+      "current_blob": "886fc06285e42f0b5535187a52f4fe581b0672eb",
+      "current_bytes": 24402,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_production_steps.rs",
+      "prior_blob": "8dafc0b992bddfa3ee683845d8bf1d7ccc5828e7",
+      "current_blob": "8dafc0b992bddfa3ee683845d8bf1d7ccc5828e7",
+      "current_bytes": 30277,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/src/topology_execution.rs",
+      "prior_blob": "892ed29b7c4be52d2fe6654b4e8b196e276dbefd",
+      "current_blob": "892ed29b7c4be52d2fe6654b4e8b196e276dbefd",
+      "current_bytes": 13456,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/src/lib.rs",
+      "prior_blob": "96c74d042d205ce8dfac8b495b2ecfa047e8833c",
+      "current_blob": "96c74d042d205ce8dfac8b495b2ecfa047e8833c",
+      "current_bytes": 44361,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/lib.rs",
+      "prior_blob": "f04a40e3d8bcb2d45334dc89317bb210bd34d83a",
+      "current_blob": "f04a40e3d8bcb2d45334dc89317bb210bd34d83a",
+      "current_bytes": 20560,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/native_driver.rs",
+      "prior_blob": "ae59d9947f79eefc1ebe8099a15f39f90c6b8da9",
+      "current_blob": "ae59d9947f79eefc1ebe8099a15f39f90c6b8da9",
+      "current_bytes": 13135,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0021_neural_circuit_v2.sql",
+      "prior_blob": "8e2dbcc138ba16dceb6de78e805533b1fa7d1b88",
+      "current_blob": "8e2dbcc138ba16dceb6de78e805533b1fa7d1b88",
+      "current_bytes": 3175,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/src/organs.rs",
+      "prior_blob": "0950be6088f669be5d00837646e624190efa0e5e",
+      "current_blob": "0950be6088f669be5d00837646e624190efa0e5e",
+      "current_bytes": 15726,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/native_profile.rs",
+      "prior_blob": "5305246590f1b171cd9820de32d2543aff62d9ee",
+      "current_blob": "5305246590f1b171cd9820de32d2543aff62d9ee",
+      "current_bytes": 11015,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/native_graph.rs",
+      "prior_blob": "82124dc1bd87823de58730fb0463e968a3bc2c65",
+      "current_blob": "82124dc1bd87823de58730fb0463e968a3bc2c65",
+      "current_bytes": 8049,
+      "unchanged_full_read_inheritable": true,
+      "semantic_status": "unchanged_prior_full_read"
+    }
+  ],
+  "scope": "Full tree identity/delta and saved text hashes. New files are not semantically read merely by this reader. Commit message test claims are not checked CI results.",
+  "git_compare_used": false,
+  "repository_source_executed": false,
+  "tests_run": false,
+  "ref_updated": false
+}

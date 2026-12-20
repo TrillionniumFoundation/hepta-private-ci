@@ -1,0 +1,213 @@
+{
+  "schema": "hepta.a7c6.incremental-semantic-read-ledger.v1",
+  "fixed_commit": "a7c6c37848ffaddba8f4addd808c4a97945b3975",
+  "fixed_tree": "fcf92c91d8d27e13aba7c1133f7d129dd71f424c",
+  "prior_fixed_commit": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+  "prior_full_count": 230,
+  "full_new_files": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/lib.rs",
+      "git_blob": "2d5036446a6bc926436d626d63365e03908310dd",
+      "bytes": 9406,
+      "lines": 282,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Full module/export plus legacy inference request/reservation state machine. No model dispatch in this crate. New runtime_tuple_digest export; standalone tests module not read."
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/sequence_feature_v3.rs",
+      "git_blob": "685d53563195dcee0db482c67fbc1c15c4ffc6b2",
+      "bytes": 21976,
+      "lines": 624,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Full unchanged dependency: immutable ordered Q24 rows, mask and spatial/time coordinates, complete identity, logical payload accounting and scoped cache. Build validates supplied tensor; it does not call an Encoder. Inline tests read but not run. Exact same blob at bbe2 and a7c6."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+      "git_blob": "3c1d637fa85df0845611299f0ee9f5a88908c04d",
+      "bytes": 737,
+      "lines": 18,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Full build definition: new compile_data binds four include_bytes source files; not a compilation/test result."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/NEURON_FEATURE_GRANT_V2.md",
+      "git_blob": "3b6bcd75fd79cb00cf39b8e34699ab44a8cf9a7f",
+      "bytes": 6247,
+      "lines": 115,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Full interface contract; explicit independent issuer, current source/owner admission and deployment limitations; test qualification descriptions not treated as observed results."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/SEQUENCE_READER_HOST_V2.md",
+      "git_blob": "509d1a6b9856514d6aaf1d1b3d0bb75792e9395d",
+      "bytes": 5838,
+      "lines": 95,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Full async host contract; original file/owner mapping, cancellation/reconciliation and timing/measurement limits. Not a default Agentd activation or synchronous Cell port."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2.rs",
+      "git_blob": "d3ccd7ac0948c3fdac464ba7a817f3df2df5a55f",
+      "bytes": 7502,
+      "lines": 191,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Complete distinct protocol validates reconstructed proposal and bounded response, synchronizes existing revocations, returns unclaimed signed value; only existing worker claims. No turn_start fallback or implicit retry."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_acquisition_fence_v2.rs",
+      "git_blob": "c5f8eabcba1582ccf3ce4c7f7fe77bc136409a3f",
+      "bytes": 3678,
+      "lines": 112,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Full original-file exclusive lock and 40-byte attempt record, fsync before issuer contact, partial/mismatched records reject. Requires host-owned durable directory mapping; not an anti-rollback oracle."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+      "git_blob": "5c9d45924ffa8696f64413b750213ce3d37c0068",
+      "bytes": 10876,
+      "lines": 275,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Complete owner/reservation/assignment/full-request/runtime binding, existing authorized worker bridge, intent before computation, immediate deadline check, exact observed receipt and two-journal result-only recovery. No token settlement."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_grant_proposal_v2.rs",
+      "git_blob": "7ce8e717b48fa95354f099b8e318abf1fc8e5611",
+      "bytes": 6302,
+      "lines": 138,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Complete non-authorizing DTO preserves source tokenizer/normalizer versus model runtime fields; reconstructs existing constructors and does not reconstruct original sequence/mask/history from digests."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_plan_v2.rs",
+      "git_blob": "e1c5431eb1f8a18ea827578d2463bb05fea0e089",
+      "bytes": 3865,
+      "lines": 97,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Complete V2 plan over exact single request/runtime and principal/scope/NDU/epoch/worker/reservation/deadline; private legacy-shaped inner plan and separate binding profile. No current host/source admission implied."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1.rs",
+      "git_blob": "e43151b177892914b9c1c00534ba3678431ac7ba",
+      "bytes": 5774,
+      "lines": 174,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Full bounded64KiB original-file read/hash/parse of host-selected immutable Q24 head. Modality/preprocessing/adapter and weights bound; content integrity not source admission."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs",
+      "git_blob": "0f94c219f9a24d3d2008ed045879b0137807019b",
+      "bytes": 6667,
+      "lines": 164,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Full async run_existing: recover exact two-journal result or reconcile-only; otherwise preflight, durable acquisition fence, one issuer await, same-plan rebuild and existing provider/worker execution. Explicitly no Agentd activation, synchronous Cell port or budget settlement."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
+      "git_blob": "9cefcf15c0cf4ed951e02dc5561139cbdd4379b7",
+      "bytes": 12639,
+      "lines": 304,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Full actual numerical consumer: selected immutable sequence/artifact/runtime, total values<=512, attention-work bound, exact freeze and authorized execute. Calls existing Q24 sequence kernel once; drive=[score], prediction=[0], actual one RSS sample and kernel time. No Encoder, media decoder or full-law generation."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_runtime_v1.rs",
+      "git_blob": "cd59c029b49bb5b0e27ceda8bd9ca86d881b762e",
+      "bytes": 6761,
+      "lines": 168,
+      "read_ranges": "entire file",
+      "scope": "full_text_static_semantics_no_execution",
+      "note": "Full Linux selected executable /proc/self/exe byte identity, source fingerprint and software device profile; bounded /proc RSS sample. Not remote hardware attestation or cgroup/memory-limit proof."
+    }
+  ],
+  "updated_prior_files": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "prior_blob": "cb8fb7f2e75d134b6fc55272daadf850f779a147",
+      "current_blob": "f3725c47ea2e9fc0847a119698699f6f654f4857",
+      "scope": "Prior fixed full-body semantic read plus all exact changed blocks and context; full forward/reverse source-byte reconstruction. Not claimed as another fresh complete-body read.",
+      "delta_file": "MODIFIED_SOURCE_DELTAS.json",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+      "prior_blob": "1a59a211111a8cc62743ee505384f942116c5fcc",
+      "current_blob": "1c640f31418d65092ec2132d37c3e27e98032259",
+      "scope": "Prior fixed full-body semantic read plus all exact changed blocks and context; full forward/reverse source-byte reconstruction. Not claimed as another fresh complete-body read.",
+      "delta_file": "MODIFIED_SOURCE_DELTAS.json",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "prior_blob": "fcc7792a30203bf81758667513f74167345631d9",
+      "current_blob": "b7b8ec852f1c98b870187de0e4c09a6301fd68fb",
+      "scope": "Prior fixed full-body semantic read plus all exact changed blocks and context; full forward/reverse source-byte reconstruction. Not claimed as another fresh complete-body read.",
+      "delta_file": "MODIFIED_SOURCE_DELTAS.json",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "prior_blob": "ff31386c185bd3d7001d00680dbc79ad796f527b",
+      "current_blob": "6b90f174070b53816e1a98a77970d9df65e46b2c",
+      "scope": "Prior fixed full-body semantic read plus all exact changed blocks and context; full forward/reverse source-byte reconstruction. Not claimed as another fresh complete-body read.",
+      "delta_file": "MODIFIED_SOURCE_DELTAS.json",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "prior_blob": "d598abf4962a4f2d9c4d998d4219cb1c5151c6e5",
+      "current_blob": "4863574793fca8c0d0fae7d333af082a0583e9dd",
+      "scope": "Prior fixed full-body semantic read plus all exact changed blocks and context; full forward/reverse source-byte reconstruction. Not claimed as another fresh complete-body read.",
+      "delta_file": "MODIFIED_SOURCE_DELTAS.json",
+      "source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics.rs",
+      "prior_blob": "b8a7cb59d4cb0f1e773f55b9e176ceef3f06f847",
+      "current_blob": "5e39980894a45f84ecc03a858859c2d5dffef5d3",
+      "scope": "Prior fixed full-body semantic read plus all exact changed blocks and context; full forward/reverse source-byte reconstruction. Not claimed as another fresh complete-body read.",
+      "delta_file": "MODIFIED_SOURCE_DELTAS.json",
+      "source_executed": false
+    }
+  ],
+  "changed_file_identity_scope": "All32 current files fetched/hash-checked;13 new test/support files are metadata+symbol-scan only and NOT full-read.",
+  "inherited_caller_excerpts": [
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "git_blob": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+      "scope": "same old94 full body; current caller excerpt refetched, no count increment"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "git_blob": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a",
+      "scope": "same old94 full body; current caller excerpt refetched, no count increment"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+      "git_blob": "898bca71741669dd388f1b8bf5bd68297c3509e9",
+      "scope": "same batch02 full body; existing kernel caller excerpt reused"
+    }
+  ],
+  "execution": {
+    "repository_source": false,
+    "tests": false,
+    "models": false,
+    "AST": false,
+    "H": false,
+    "HIA": false,
+    "CI": false,
+    "ref_update": false
+  }
+}

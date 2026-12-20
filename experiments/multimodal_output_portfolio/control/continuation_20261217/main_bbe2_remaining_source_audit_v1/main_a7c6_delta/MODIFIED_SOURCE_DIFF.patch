@@ -1,0 +1,562 @@
+--- bbe2/codex-rs/hepta-infer-core/src/lib.rs
++++ a7c6/codex-rs/hepta-infer-core/src/lib.rs
+@@ -24,10 +24,11 @@
+ pub use neuron_feature::NeuronModelRuntimeTupleV1;
+ pub use neuron_feature::build_neuron_feature_receipt_v1;
+ pub use neuron_feature::build_neuron_feature_receipt_view_v1;
+ pub use neuron_feature::neuron_feature_request_digest_v1;
+ pub use neuron_feature::neuron_feature_request_view_digest_v1;
++pub use neuron_feature::neuron_feature_runtime_tuple_digest_v1;
+ pub use neuron_feature::verify_neuron_feature_receipt_v1;
+ pub use neuron_feature::verify_neuron_feature_receipt_view_v1;
+ 
+ pub use shared_feature_snapshot::FeatureSnapshotBindingV1;
+ pub use shared_feature_snapshot::FeatureSnapshotError;
+--- bbe2/codex-rs/hepta-infer-core/src/neuron_feature.rs
++++ a7c6/codex-rs/hepta-infer-core/src/neuron_feature.rs
+@@ -137,10 +137,21 @@
+     request: &NeuronFeatureRequestV1,
+ ) -> Result<Digest32, NeuronFeatureContractError> {
+     neuron_feature_request_view_digest_v1(&NeuronFeatureRequestViewV1::from(request))
+ }
+ 
++/// Validate a complete request/runtime binding and compute the existing V1
++/// runtime identity without constructing a hypothetical execution receipt.
++pub fn neuron_feature_runtime_tuple_digest_v1(
++    request: &NeuronFeatureRequestViewV1<'_>,
++    runtime: &NeuronModelRuntimeTupleV1,
++) -> Result<Digest32, NeuronFeatureContractError> {
++    validate_request_view(request)?;
++    validate_runtime_tuple(request, runtime)?;
++    digest_runtime_tuple(runtime)
++}
++
+ /// Compute the exact V1 digest directly from a borrowed, read-only Q24 slice.
+ /// No intermediate Vec or change to the V1 domain separator is introduced.
+ pub fn neuron_feature_request_view_digest_v1(
+     request: &NeuronFeatureRequestViewV1<'_>,
+ ) -> Result<Digest32, NeuronFeatureContractError> {
+@@ -179,13 +190,12 @@
+     request: &NeuronFeatureRequestViewV1<'_>,
+     runtime_tuple: NeuronModelRuntimeTupleV1,
+     observation: NeuronFeatureObservationV1,
+ ) -> Result<NeuronFeatureReceiptV1, NeuronFeatureContractError> {
+     let request_digest = neuron_feature_request_view_digest_v1(request)?;
+-    validate_runtime_tuple(request, &runtime_tuple)?;
++    let runtime_tuple_digest = neuron_feature_runtime_tuple_digest_v1(request, &runtime_tuple)?;
+     validate_observation(request, &observation)?;
+-    let runtime_tuple_digest = digest_runtime_tuple(&runtime_tuple)?;
+     let output_digest = digest_output(&runtime_tuple, &observation)?;
+     let mut receipt = NeuronFeatureReceiptV1 {
+         request_digest,
+         runtime_tuple,
+         runtime_tuple_digest,
+@@ -224,12 +234,12 @@
+         return Err(NeuronFeatureContractError::AuthorityGranted);
+     }
+     if receipt.request_digest != neuron_feature_request_view_digest_v1(request)? {
+         return Err(NeuronFeatureContractError::RuntimeBindingMismatch);
+     }
+-    validate_runtime_tuple(request, &receipt.runtime_tuple)?;
+-    let runtime_tuple_digest = digest_runtime_tuple(&receipt.runtime_tuple)?;
++    let runtime_tuple_digest =
++        neuron_feature_runtime_tuple_digest_v1(request, &receipt.runtime_tuple)?;
+     if receipt.runtime_tuple_digest != runtime_tuple_digest {
+         return Err(NeuronFeatureContractError::RuntimeBindingMismatch);
+     }
+     let observation = NeuronFeatureObservationV1 {
+         encoder_digest: receipt.encoder_digest,
+--- bbe2/codex-rs/hepta-infer-worker-host/BUILD.bazel
++++ a7c6/codex-rs/hepta-infer-worker-host/BUILD.bazel
+@@ -1,9 +1,15 @@
+ load("//:defs.bzl", "codex_rust_crate")
+ 
+ codex_rust_crate(
+     name = "hepta-infer-worker-host",
++    compile_data = [
++        "src/model_worker_sequence_v3.rs",
++        "src/sequence_reader_artifact_v1.rs",
++        "src/sequence_reader_provider_v1.rs",
++        "src/sequence_reader_runtime_v1.rs",
++    ],
+     crate_name = "codex_hepta_infer_worker_host",
+     integration_compile_data_extra = ["src/final_use_issuer_test_support.rs"],
+     test_data_extra = ["//codex-rs/cli:codex"],
+     unit_test_dependency_replacements = {
+         "//codex-rs/app-server-client": "//codex-rs/app-server-client:app-server-client-test-lib",
+--- bbe2/codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs
++++ a7c6/codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs
+@@ -2,10 +2,12 @@
+ //! kernel.authority final-use verifier.
+ //!
+ //! The worker never owns a signing key. It asks an independently operated Unix
+ //! authority endpoint for a signed grant, synchronizes the trusted revocation
+ //! head supplied by that endpoint, and then verifies/claims the grant locally.
++//! Feature V2 uses a distinct acquisition protocol and leaves the claim to its
++//! existing authorized worker; it never consumes a turn/start token.
+ 
+ use std::collections::BTreeSet;
+ use std::error::Error as StdError;
+ #[cfg(unix)]
+ use std::io::Read;
+@@ -30,10 +32,22 @@
+ use tokio::time::timeout;
+ 
+ use crate::native_app_server::TurnStartAuthorityFuture;
+ use crate::native_app_server::TurnStartAuthorizer;
+ use crate::neuron_microbatch::NeuronMicrobatchPlanV1;
++
++#[path = "final_use_feature_grant_v2.rs"]
++mod feature_grant_v2;
++pub use feature_grant_v2::NeuronFeatureGrantAcquisitionErrorV2;
++pub use feature_grant_v2::NeuronFeatureGrantOutcomeV2;
++pub use feature_grant_v2::NeuronFeatureGrantRequestV2;
++pub use feature_grant_v2::NeuronFeatureGrantResponseV2;
++pub use feature_grant_v2::UnclaimedNeuronFeatureGrantV2;
++
++#[cfg(all(test, unix))]
++#[path = "final_use_feature_issuer_test_support.rs"]
++pub(crate) mod feature_issuer_test_support;
+ 
+ /// Use this host's existing final-use claim boundary with the batch's exact
+ /// binding; no token can escape the effect fence or authorize another operation.
+ pub(crate) fn with_authorized_neuron_batch<T>(
+     authority: &FinalUseAuthority,
+@@ -165,25 +179,33 @@
+         }
+     }
+ 
+     #[cfg(unix)]
+     async fn request_grant(&self, binding: &FinalUseBinding) -> Result<IssuerResponse> {
++        let request = IssuerRequest {
++            schema_version: AUTHORITY_PORT_SCHEMA_VERSION,
++            operation: AUTHORITY_PORT_OPERATION.to_string(),
++            binding: binding.clone(),
++        };
++        let request_bytes = serde_json::to_vec(&request)?;
++        let response = self.exchange(&request_bytes).await?;
++        Ok(serde_json::from_slice(&response)?)
++    }
++
++    // The transport has no operation default and never claims a grant. Each
++    // typed protocol separately constructs and checks its complete exchange.
++    #[cfg(unix)]
++    async fn exchange(&self, request_bytes: &[u8]) -> Result<Vec<u8>> {
+         validate_issuer_socket(&self.issuer_socket, self.issuer_uid)?;
+         #[cfg(target_os = "linux")]
+         if self.issuer_process_identity.is_some() {
+             let parent = self
+                 .issuer_socket
+                 .parent()
+                 .ok_or("issuer socket has no parent directory")?;
+             validate_pinned_issuer_ancestors(parent, self.issuer_uid)?;
+         }
+-        let request = IssuerRequest {
+-            schema_version: AUTHORITY_PORT_SCHEMA_VERSION,
+-            operation: AUTHORITY_PORT_OPERATION.to_string(),
+-            binding: binding.clone(),
+-        };
+-        let request_bytes = serde_json::to_vec(&request)?;
+         if request_bytes.is_empty() || request_bytes.len() > MAX_REQUEST_BYTES {
+             return Err("final-use authority request exceeds its bound".into());
+         }
+         let request_len = u32::try_from(request_bytes.len())?;
+         let exchange = async {
+@@ -199,11 +221,11 @@
+                 .await??
+             } else {
+                 None
+             };
+             stream.write_all(&request_len.to_be_bytes()).await?;
+-            stream.write_all(&request_bytes).await?;
++            stream.write_all(request_bytes).await?;
+             stream.flush().await?;
+ 
+             let mut length = [0_u8; 4];
+             stream.read_exact(&mut length).await?;
+             let response_len = usize::try_from(u32::from_be_bytes(length))?;
+@@ -221,16 +243,21 @@
+             Ok(response)
+         };
+         let response = timeout(self.issuer_timeout, exchange)
+             .await
+             .map_err(|_| "final-use authority request timed out")??;
+-        Ok(serde_json::from_slice(&response)?)
++        Ok(response)
+     }
+ 
+     #[cfg(not(unix))]
+     async fn request_grant(&self, _binding: &FinalUseBinding) -> Result<IssuerResponse> {
+         Err("runtime.codex final-use Unix authority port is unsupported on this platform".into())
++    }
++
++    #[cfg(not(unix))]
++    async fn exchange(&self, _request_bytes: &[u8]) -> Result<Vec<u8>> {
++        Err("feature final-use Unix authority port is unsupported on this platform".into())
+     }
+ }
+ 
+ impl TurnStartAuthorizer for UnixFinalUseAuthorizer {
+     fn claim<'a>(&'a self, binding: FinalUseBinding) -> TurnStartAuthorityFuture<'a> {
+--- bbe2/codex-rs/hepta-infer-worker-host/src/lib.rs
++++ a7c6/codex-rs/hepta-infer-worker-host/src/lib.rs
+@@ -17,10 +17,30 @@
+ pub mod native_app_server;
+ pub mod neuron_microbatch;
+ pub mod runtime_codex_attempt;
+ pub mod runtime_codex_quarantine;
+ pub mod runtime_codex_thread_lifecycle;
++
++mod sequence_reader_artifact_v1;
++pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;
++pub use sequence_reader_artifact_v1::SequenceArtifactErrorV1;
++
++mod sequence_reader_runtime_v1;
++pub use sequence_reader_runtime_v1::SequenceReaderRuntimeV1;
++pub use sequence_reader_runtime_v1::SequenceRuntimeErrorV1;
++
++mod sequence_reader_provider_v1;
++pub use sequence_reader_provider_v1::SequenceProviderErrorV1;
++pub use sequence_reader_provider_v1::SequenceReaderDispatchV1;
++pub use sequence_reader_provider_v1::SequenceReaderHostConfigV1;
++pub use sequence_reader_provider_v1::SequenceReaderPlanContextV1;
++pub use sequence_reader_provider_v1::SequenceReaderProviderV1;
++
++pub use neuron_microbatch::NeuronFeatureAcquisitionFenceErrorV2;
++pub use neuron_microbatch::SequenceReaderHostErrorV2;
++pub use neuron_microbatch::SequenceReaderHostOutcomeV2;
++pub use neuron_microbatch::SequenceReaderHostV2;
+ 
+ use std::error::Error as StdError;
+ use std::fmt;
+ 
+ use codex_hepta_types::AuthorityPosture;
+--- bbe2/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs
++++ a7c6/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs
+@@ -21,10 +21,32 @@
+ use codex_hepta_types::Digest32;
+ use codex_hepta_types::Generation;
+ use codex_hepta_types::StableId;
+ 
+ use crate::final_use_authorizer::with_authorized_neuron_batch;
++
++#[path = "neuron_feature_grant_proposal_v2.rs"]
++mod feature_grant_proposal_v2;
++#[path = "neuron_feature_plan_v2.rs"]
++mod feature_plan_v2;
++pub use feature_grant_proposal_v2::NeuronFeatureGrantProposalV2;
++pub use feature_plan_v2::NeuronFeaturePlanV2;
++
++#[path = "neuron_feature_control_v2.rs"]
++mod feature_control_v2;
++pub use feature_control_v2::NeuronFeatureBackendV2;
++pub use feature_control_v2::NeuronFeatureControlErrorV2;
++pub use feature_control_v2::NeuronFeatureDispatchV2;
++pub use feature_control_v2::NeuronFeatureObservedV2;
++pub use feature_control_v2::recover_neuron_feature_v2;
++
++#[path = "sequence_reader_host_v2.rs"]
++mod sequence_host_v2;
++pub use sequence_host_v2::NeuronFeatureAcquisitionFenceErrorV2;
++pub use sequence_host_v2::SequenceReaderHostErrorV2;
++pub use sequence_host_v2::SequenceReaderHostOutcomeV2;
++pub use sequence_host_v2::SequenceReaderHostV2;
+ 
+ const MAX_BATCH: usize = 256;
+ const MAX_DIM: usize = 4096;
+ const MAX_WIDTH: usize = 512;
+ // Match the canonical NeuronFeatureRequest/Observation Q24 saturation boundary.
+@@ -165,10 +187,17 @@
+     worker_id: StableId,
+     snapshot: Arc<NeuronFrozenFeatureV1>,
+     deadline_unix_ms: u64,
+     heads: Vec<NeuronBatchHeadV1>,
+     digest: Digest32,
++    binding_profile: BindingProfile,
++}
++
++#[derive(Clone, Copy, Debug)]
++enum BindingProfile {
++    LegacyV1,
++    FeatureV2,
+ }
+ 
+ impl NeuronMicrobatchPlanV1 {
+     pub fn freeze(
+         worker_id: StableId,
+@@ -205,10 +234,11 @@
+             worker_id,
+             snapshot,
+             deadline_unix_ms,
+             heads,
+             digest: Digest32::of_bytes(&bytes),
++            binding_profile: BindingProfile::LegacyV1,
+         })
+     }
+ 
+     pub fn digest(&self) -> Digest32 {
+         self.digest
+@@ -218,22 +248,35 @@
+         self.heads.len()
+     }
+ 
+     /// Issuer request only. It cannot be consumed as authority on its own.
+     pub fn final_use_binding(&self) -> FinalUseBinding {
+-        let mut scope = b"hepta.neuron.microbatch-scope.v1\0".to_vec();
++        let (scope_domain, payload_domain, destination): (&[u8], &[u8], &str) =
++            match self.binding_profile {
++                BindingProfile::LegacyV1 => (
++                    b"hepta.neuron.microbatch-scope.v1\0",
++                    b"hepta.neuron.microbatch-payload.v1\0",
++                    "neuron.microbatch.worker.v1",
++                ),
++                BindingProfile::FeatureV2 => (
++                    b"hepta.neuron.feature-scope.v2\0",
++                    b"hepta.neuron.feature-payload.v2\0",
++                    "neuron.feature.worker.v2",
++                ),
++            };
++        let mut scope = scope_domain.to_vec();
+         scope.extend_from_slice(self.snapshot.identity.scope_digest.as_array());
+         scope.extend_from_slice(self.snapshot.identity.ndu_snapshot_digest.as_array());
+         scope.extend_from_slice(&self.snapshot.identity.generation.get().to_be_bytes());
+         scope.extend_from_slice(&self.snapshot.identity.authority_epoch.to_be_bytes());
+-        let mut payload = b"hepta.neuron.microbatch-payload.v1\0".to_vec();
++        let mut payload = payload_domain.to_vec();
+         payload.extend_from_slice(self.snapshot.semantic_digest.as_array());
+         payload.extend_from_slice(self.digest.as_array());
+         payload.extend_from_slice(&self.deadline_unix_ms.to_be_bytes());
+         FinalUseBinding {
+             subject_id: self.snapshot.identity.subject_id.as_str().to_owned(),
+-            destination_id: "neuron.microbatch.worker.v1".to_owned(),
++            destination_id: destination.to_owned(),
+             request_sha256: self.digest.into_array(),
+             scope_sha256: Digest32::of_bytes(&scope).into_array(),
+             payload_sha256: Digest32::of_bytes(&payload).into_array(),
+         }
+     }
+@@ -473,12 +516,10 @@
+         let began = Instant::now();
+         let observed = backend.execute_batch(&plan.snapshot, &plan.heads)?;
+         if observed.len() != plan.heads.len() {
+             return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
+         }
+-        let mut digest_bytes = b"hepta.neuron.microbatch-execution.v1\0".to_vec();
+-        digest_bytes.extend_from_slice(plan.digest.as_array());
+         let mut latencies = Vec::with_capacity(observed.len());
+         for (head, output) in plan.heads.iter().zip(&observed) {
+             if output.request_id != head.request_id
+                 || output.head_digest != head.head_digest
+                 || output.drive_q24.len() != head.expected_width
+@@ -489,21 +530,13 @@
+                     .chain(&output.prediction_q24)
+                     .any(|value| !(-Q24_STATE_LIMIT..=Q24_STATE_LIMIT).contains(value))
+             {
+                 return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
+             }
+-            add_name(&mut digest_bytes, output.request_id.as_str());
+-            digest_bytes.extend_from_slice(output.head_digest.as_array());
+-            for array in [&output.drive_q24, &output.prediction_q24] {
+-                digest_bytes.extend_from_slice(&(array.len() as u64).to_be_bytes());
+-                for value in array {
+-                    digest_bytes.extend_from_slice(&value.to_be_bytes());
+-                }
+-            }
+             latencies.push(output.elapsed_micros);
+         }
+-        let digest = Digest32::of_bytes(&digest_bytes);
++        let digest = execution_digest(plan.digest, &observed);
+         latencies.sort_unstable();
+         let percentile = |ppm: usize| -> u64 {
+             let index = (latencies.len() * ppm).div_ceil(100).saturating_sub(1);
+             latencies[index]
+         };
+@@ -537,10 +570,26 @@
+             authority: AuthorityPosture::DENY_ALL,
+         })
+     }
+ }
+ 
++fn execution_digest(plan_digest: Digest32, outputs: &[NeuronBatchHeadResultV1]) -> Digest32 {
++    let mut bytes = b"hepta.neuron.microbatch-execution.v1\0".to_vec();
++    bytes.extend_from_slice(plan_digest.as_array());
++    for output in outputs {
++        add_name(&mut bytes, output.request_id.as_str());
++        bytes.extend_from_slice(output.head_digest.as_array());
++        for array in [&output.drive_q24, &output.prediction_q24] {
++            bytes.extend_from_slice(&(array.len() as u64).to_be_bytes());
++            for value in array {
++                bytes.extend_from_slice(&value.to_be_bytes());
++            }
++        }
++    }
++    Digest32::of_bytes(&bytes)
++}
++
+ fn system_unix_ms() -> Result<u64, NeuronMicrobatchErrorV1> {
+     let duration = std::time::SystemTime::now()
+         .duration_since(std::time::UNIX_EPOCH)
+         .map_err(|_| NeuronMicrobatchErrorV1::ClockUnavailable)?;
+     u64::try_from(duration.as_millis()).map_err(|_| NeuronMicrobatchErrorV1::ClockUnavailable)
+--- bbe2/codex-rs/hepta-neuron/src/lib.rs
++++ a7c6/codex-rs/hepta-neuron/src/lib.rs
+@@ -149,10 +149,11 @@
+ pub use memory_model::MemoryCellReadoutV1;
+ pub use metrics::NeuronBatchMetricV1;
+ pub use metrics::NeuronMetricsCommitV1;
+ pub use metrics::NeuronMetricsErrorV1;
+ pub use metrics::NeuronMetricsGroupCommitWriterV1;
++pub use metrics::NeuronRecordedExecutionV1;
+ pub use multimodal_stem::MAX_MULTIMODAL_FEATURES_V1;
+ pub use multimodal_stem::MAX_MULTIMODAL_INPUT_WIDTH_V1;
+ pub use multimodal_stem::MAX_MULTIMODAL_MODALITIES_V1;
+ pub use multimodal_stem::MAX_MULTIMODAL_OUTPUT_WIDTH_V1;
+ pub use multimodal_stem::MAX_MULTIMODAL_PROJECTOR_PARAMS_V1;
+--- bbe2/codex-rs/hepta-neuron/src/metrics.rs
++++ a7c6/codex-rs/hepta-neuron/src/metrics.rs
+@@ -64,22 +64,35 @@
+     /// Bit 0=CPU, bit 1=RSS, bit 2=lock wait were really sampled.
+     /// Unset means unavailable; the corresponding numeric field must be zero.
+     pub measurements_mask: u8,
+ }
+ 
++/// Read-only facts already present in the metrics WAL. An intent predecessor
++/// is a durability witness, not a grant or independent proof of authorization.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct NeuronRecordedExecutionV1 {
++    pub execution_digest: Digest32,
++    pub after_dispatch_intent: bool,
++}
++
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+ enum PlanRecord {
+     Intent(u32),
+-    Complete,
++    Complete(NeuronRecordedExecutionV1),
+ }
+ 
+ impl PlanRecord {
+-    fn may_follow(self, previous: Option<&Self>, request_count: u32) -> bool {
+-        match previous {
+-            None => true,
+-            Some(Self::Intent(expected)) => self == Self::Complete && request_count == *expected,
+-            Some(Self::Complete) => false,
++    fn following(self, previous: Option<&Self>, request_count: u32) -> Option<Self> {
++        match (self, previous) {
++            (record, None) => Some(record),
++            (Self::Complete(mut execution), Some(Self::Intent(expected)))
++                if request_count == *expected =>
++            {
++                execution.after_dispatch_intent = true;
++                Some(Self::Complete(execution))
++            }
++            _ => None,
+         }
+     }
+ }
+ 
+ fn dispatch_intent_digest(plan: Digest32) -> Digest32 {
+@@ -91,11 +104,14 @@
+ 
+ impl NeuronBatchMetricV1 {
+     fn record(&self) -> Result<PlanRecord, NeuronMetricsErrorV1> {
+         self.validate()?;
+         if self.execution_digest != dispatch_intent_digest(self.plan_digest) {
+-            return Ok(PlanRecord::Complete);
++            return Ok(PlanRecord::Complete(NeuronRecordedExecutionV1 {
++                execution_digest: self.execution_digest,
++                after_dispatch_intent: false,
++            }));
+         }
+         if self.elapsed_micros != 0
+             || self.p95_micros != 0
+             || self.p99_micros != 0
+             || self.measurements_mask != 0
+@@ -261,14 +277,15 @@
+                 p95_micros: number(132)?,
+                 p99_micros: number(140)?,
+                 lock_wait_micros: number(148)?,
+                 measurements_mask: body[156],
+             };
+-            let record = event.record().map_err(|_| NeuronMetricsErrorV1::Corrupt)?;
+-            if !record.may_follow(plans.get(&event.plan_digest), event.request_count) {
+-                return Err(NeuronMetricsErrorV1::Corrupt);
+-            }
++            let record = event
++                .record()
++                .map_err(|_| NeuronMetricsErrorV1::Corrupt)?
++                .following(plans.get(&event.plan_digest), event.request_count)
++                .ok_or(NeuronMetricsErrorV1::Corrupt)?;
+             plans.insert(event.plan_digest, record);
+             sequence = stored_sequence;
+             head = checksum;
+             offset += FRAME_LEN;
+         }
+@@ -336,13 +353,14 @@
+         for event in events {
+             let record = event.record()?;
+             if matches!(record, PlanRecord::Intent(_)) != dispatch_intent {
+                 return Err(NeuronMetricsErrorV1::InvalidEvent);
+             }
+-            if !record.may_follow(self.plans.get(&event.plan_digest), event.request_count)
+-                || batch_plans.insert(event.plan_digest, record).is_some()
+-            {
++            let record = record
++                .following(self.plans.get(&event.plan_digest), event.request_count)
++                .ok_or(NeuronMetricsErrorV1::DuplicatePlan)?;
++            if batch_plans.insert(event.plan_digest, record).is_some() {
+                 return Err(NeuronMetricsErrorV1::DuplicatePlan);
+             }
+         }
+         let bytes_needed = self.next_group_length(events.len())?;
+         let mut buffer = Vec::with_capacity(events.len() * FRAME_LEN);
+@@ -442,21 +460,37 @@
+     pub fn recorded_sequence(&self) -> u64 {
+         self.sequence
+     }
+ 
+     pub fn contains_committed_plan(&self, plan_digest: Digest32) -> bool {
+-        self.plans.get(&plan_digest) == Some(&PlanRecord::Complete)
++        matches!(self.plans.get(&plan_digest), Some(PlanRecord::Complete(_)))
++    }
++
++    /// Query the exact committed numerical execution identity without appending
++    /// or dispatching. An unresolved intent returns None. A poisoned writer must
++    /// be reopened before it can supply facts for recovery.
++    pub fn recorded_execution(
++        &self,
++        plan_digest: Digest32,
++    ) -> Result<Option<NeuronRecordedExecutionV1>, NeuronMetricsErrorV1> {
++        if self.poisoned {
++            return Err(NeuronMetricsErrorV1::Poisoned);
++        }
++        Ok(match self.plans.get(&plan_digest) {
++            Some(PlanRecord::Complete(execution)) => Some(*execution),
++            Some(PlanRecord::Intent(_)) | None => None,
++        })
+     }
+ 
+     pub fn contains_recorded_plan(&self, plan_digest: Digest32) -> bool {
+         self.plans.contains_key(&plan_digest)
+     }
+ 
+     pub fn completed_execution_count(&self) -> usize {
+         self.plans
+             .values()
+-            .filter(|record| **record == PlanRecord::Complete)
++            .filter(|record| matches!(record, PlanRecord::Complete(_)))
+             .count()
+     }
+ 
+     pub fn recovered_partial_tail(&self) -> bool {
+         self.recovered_partial_tail
+@@ -470,5 +504,9 @@
+ }
+ 
+ #[cfg(test)]
+ #[path = "metrics_tests.rs"]
+ mod tests;
++
++#[cfg(test)]
++#[path = "metrics_recovery_tests.rs"]
++mod recovery_tests;

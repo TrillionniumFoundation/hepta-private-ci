@@ -58,29 +58,37 @@
 
 [有限递归到连续NDU](continuation_20261217/finite_recursive_to_continuous_ndu_v1/FINITE_TO_CONTINUOUS_ZH.md)已补条件driver与STOP尺度推导：固定1/16停止底票在h趋零时导致瞬停，须另定hazard、自由停止或半Markov模型，并处理jump-risk、费用及数值精度缩放。H2结果保持原有限事件范围。事件promise桥的原canonical_rational失败已定位并按原producer的[4,64]字段格式窄修复。新实际运行完成hidden-J两catalog、44replay/5588事件/768aggregate，在35.0063 CPU秒触原预算，正常exit2、16件2825248B全收；当时完整4catalog/88replay未完成。[随后 prepared-reuse 实际](continuation_20261217/recursive_event_promise_bridge_prepared_reuse_v1/ROOT_REPORT_ZH.md)完成一次准备、两catalog、43replay/5461事件，在35.0061 CPU秒截停；15文件2160523B正常收齐，三个已完成bulk物理原字与前版相同。此为早期35秒运行边界；后续4catalogue及66+22列完整保存的进展见下方最新实际增量。三次独立运行均保留。25原件47311025B私有包已在原资源限内完整生成2896152B并CRC/原字回读；此前CPU和尺寸失败保留。
 
-共享policy的[结构冗余与公平对照](continuation_20261217/shared_policy_gauge_v1/THEORY_AND_FAIR_COMPARISON_ZH.md)已推导：全mask=1时每行动作最多18个有效仿射系数；原box的像要求|c|≤8、|d|≤24、|c+d|≤24。[精确特征秩与独立复核](continuation_20261217/continuous_policy_exact_span_v1/ROOT_REPORT_ZH.md)现已实际完成：39个普通特征组秩18，例外组属于其张成空间，18个精确残差全零。这排除当前共享仿射/tanh头精确表示该连续基线表；其他满足32质量线的共享策略仍未知。不能把原115参数Adam直接改为90维普通Adam并称同轨迹。
+共享policy的[结构冗余与公平对照](continuation_20261217/shared_policy_gauge_v1/THEORY_AND_FAIR_COMPARISON_ZH.md)已推导：全mask=1时每行动作最多18个有效仿射系数；原box的像要求|c|≤8、|d|≤24、|c+d|≤24。[精确特征秩与独立复核](continuation_20261217/continuous_policy_exact_span_v1/ROOT_REPORT_ZH.md)现已实际完成：39个普通特征组秩18，例外组属于其张成空间，18个精确残差全零。这排除当前共享仿射/tanh头精确表示该连续基线表；该基线表不可精确表示的结论保持；后续两阶段构造已经给出另一张通过全部32质量门的共享表。不能把原115参数Adam直接改为90维普通Adam并称同轨迹。
 
 
 完整tree已按固定root复算1672个Git tree，清点12604文件；[覆盖库存](continuation_20261217/main_bbe2_remaining_source_audit_v1/inventory/INVENTORY_STATUS_ZH.md)明确区分元数据和语义阅读。[Neuron补充审阅](continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_01_neuron_implementation/REPORT_ZH.md)新增37实现文件12622行，使Neuron实现50/50全文覆盖，51测试和4examples仍未读；本轮后续累计230全文文件不代表全仓功能验证。实际Cell V1持久策略是one-hot，输入missing mask不代表requested outputs，下一步沿plasticity owner及worker消费者继续核对。
 
-[连续策略外层约束](continuation_20261217/continuous_policy_feasibility_v1/THEORY_AND_METHOD_ZH.md)的360变量、232等式、1832固定不等式与24活跃质量行已经正常生成并验证，原κ基线占用见证有效；[实际严格余量LP](continuation_20261217/continuous_policy_slack_highs_v1/ROOT_REPORT_ZH.md)已完成：原外松弛下界0.008494442287792248，加入280条共享头根差异必要条件后的全局下界0.008494442287787427；两者上界均约0.008494442289766936。原LP另通过独立精确复核；根耦合独立核验已正常完成54395检查/3文件100306B；无solver调用。共享115参数及浮点门仍待完成。
+[连续策略外层约束](continuation_20261217/continuous_policy_feasibility_v1/THEORY_AND_METHOD_ZH.md)的360变量、232等式、1832固定不等式与24活跃质量行已经正常生成并验证，原κ基线占用见证有效；[实际严格余量LP](continuation_20261217/continuous_policy_slack_highs_v1/ROOT_REPORT_ZH.md)已完成：原外松弛下界0.008494442287792248，加入280条共享头根差异必要条件后的全局下界0.008494442287787427；两者上界均约0.008494442289766936。原LP另通过独立精确复核；根耦合独立核验已正常完成54395检查/3文件100306B；无solver调用。原115参数类已有两阶段严格质量可行实数构造，见下方正见证；实际F32/整数门仍待完成。
 
 ## 最新实际增量
 
 [八上下文复用及序列化](continuation_20261217/recursive_event_promise_replay_adapter_reuse_v1/ROOT_REPORT_ZH.md)保留两次原35秒预算负结果：复用版3catalogue/44replay/5588事件，17件3552485B；序列化版2catalogue/38replay/4826事件，15件2171639B。后一版只有22列完整回放bulk落盘，返回计数不等于全部制品。随后80CPU/90wall作业已正常exit2，4catalogue和66列完整回放bulk已保存；另独立suffix作业正常exit0，最后22列完成，并核两个重算catalogue与旧字节一致。完整88列跨作业独立核验正在准备。
 
-[塑性owner与worker](continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_02_plasticity_owner_worker/REPORT_ZH.md)新增28全文，[原生provider与terminal learning](continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_03_native_provider_terminal_learning/REPORT_ZH.md)新增27全文。这两批当时累计186文件。随后composition/topology两批增至230全文文件，Neuron50/50实现；固定bbe2的49Hepta crates仍有697implementation、585tests/support、24examples未全文覆盖。后继main a7c6共32变更、其中6处影响已读文件，正在补审增量。真实显式owner启动、proposal、Text TurnStart、durable settle和可选learning capture均存在；尚未组成四模态32-floor及shared-NN更新闭环。本批未执行Rust测试、未确认新产品补丁。
+[塑性owner与worker](continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_02_plasticity_owner_worker/REPORT_ZH.md)新增28全文，[原生provider与terminal learning](continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_03_native_provider_terminal_learning/REPORT_ZH.md)新增27全文。这两批当时累计186文件。随后composition/topology两批增至230全文文件，Neuron50/50实现；固定bbe2的49Hepta crates仍有697implementation、585tests/support、24examples未全文覆盖。后继main a7c6共32变更，6处旧全文增量及14新全文已审；当前244审阅路径，Hepta实现尚余695、test/support598、examples24，Neuron未读独立test/support为52。真实显式owner启动、proposal、Text TurnStart、durable settle和可选learning capture均存在；尚未组成四模态32-floor及shared-NN更新闭环。本批未执行Rust测试、未确认新产品补丁。
 
 HIA已从原任务完整取回objective/cost/target/compiler/proof契约，成功保存objective/cost；动作Core保存请求bf84仍UNKNOWN，未重派。512案例workload80713B超过65536字符inline上限，请求准入拒绝，未进入编译或原生验证。原件与负记录保留在[HIA当前观察](continuation_20261217/hia_action_ticket64_v1/NATIVE_ATTEMPT_OBSERVATION.json)。
 
-[最新实际增量](continuation_20261217/publication_staged_replay_v1/PROGRESS_ZH.md)：根耦合LP已独立精确复核；常数真实共享头三固定起点的有限搜索完成，6个候选均未过原质量门，best normalized tau=-0.008845825946068699，保持未采用。依赖剩余步数的两阶段共享头正在准备。事件桥最后22列正常完成，分阶段保存菜单待独立统一核验。源码累计230全文；最新main的32文件增量继续补审。
+[最新实际增量](continuation_20261217/publication_staged_replay_v1/PROGRESS_ZH.md)：根耦合LP已独立精确复核；常数真实共享头三固定起点的有限搜索完成，6个候选均未过原质量门，best normalized tau=-0.008845825946068699，保持未采用。依赖剩余步数的两阶段共享头现已正常搜索并独立核验，三个返回值均32/32，best normalized tau=0.0032644809296489595。事件桥最后22列正常完成，分阶段保存菜单待独立统一核验。最新main a7c6的32文件变化已完整差分，224旧同字继承、6旧全文加完整增量、14新全文，共244当前审阅路径。
+
+## 两阶段共享头已得到严格可行见证
+
+[完整构造与执行误差推导](continuation_20261217/continuous_policy_two_stage_head_v1/TWO_STAGE_FEASIBILITY_AND_EXECUTION_MARGIN_ZH.md)：root/child各P15概率，用剩余步数构造同一box4共享头，全部原32质量约束及binary64严格余量层通过。唯一搜索814c88→56289→8c9138 exit0，7件243555B；独立只读0e578a→93371→0a12dc exit0，40921检查/3件23285B。选定index3的最小归一化余量约0.0032644809296489595。它解决本固定树上的共享类可行性；F32实现、fine64/Hamilton区别和递归NDU改进仍须实际验证。
+
+[最新main完整增量](continuation_20261217/main_bbe2_remaining_source_audit_v1/main_a7c6_delta/REPORT_ZH.md)确认真实opt-in Q24 sequence-head consumer已经存在；它仍消费已有sequence，未新接物理encoder或默认Agentd/Cell，完整tensor上限512词。当前244路径审阅不表示全仓功能验证，未执行本批Rust测试。
+
+完整事件菜单仍待独立统一成功终态。assembler v1发现合法TERMINAL remaining=0被错误拒绝，保留9件/exit2；v2只修该状态判定与版本身份，随后正常工具报告exit137、stdout空，留下4catalog+3replay及source/input共9件，没有REPORT/RECEIPT/manifest。原因未定，不能称OOM事实或全菜单通过；正在优化逐组对象生命周期并保留原预算。
 
 ## 接下来闭合的具体项
 
 1. 真实事件图全56件接收/独立复核和promise fee格式修复已完成；分阶段66+22列完整保存现已完成，继续独立核验4catalogue/88列/11176事件。
 2. 将质量promise与递归NDU安装到实际生成状态，保持明确的信息语义。
 3. A/B/C诊断已完成；按训练内约束另立条件表示/方向修改与新的独立验证。
-4. raw和normalized本地参考优化均已运行且未满足原约束。先判定严格余量与共享类可行性，再推进新的合格候选与实际Torch验证；Colab新原任务继续原身份核对。
+4. raw和normalized本地参考优化均已运行且未满足原约束。严格余量与共享类实数可行性现已闭合；继续F32/fine64/旧Hamilton独立比较及实际Torch验证；Colab新原任务继续原身份核对。
 5. 测量真实成本、条件状态充分性、critic/转移误差；再扩大策略族和模型。
 6. 新自然任务、独立测试及同预算强基线下的encoder/共享stem/decoder联合训练。
 

@@ -1,0 +1,201 @@
+{
+  "schema": "hepta.exact-source-substitutions.v1",
+  "base": {
+    "git_blob": "b9f3c4f8b6a69d6c152b065bcfc36cdfd6beb948",
+    "sha256": "3fe6e922874d521e4dd0795f60734a1b36c340e5598d5027108bbcf558b247b6",
+    "bytes": 25089
+  },
+  "post": {
+    "git_blob": "e850355bd5fd934de04ade4cad41d7e9adb2a806",
+    "sha256": "b6e57c94cfb953a7966a78c328c6a4262a7195d382e1979b884c9f04f8ac7365",
+    "bytes": 26717
+  },
+  "ordered_replacements": [
+    {
+      "before": "\"\"\"Fixed W=0 subclass: bounded numerical proposals, exact saved-law checks.\"\"\"",
+      "after": "\"\"\"Remaining-dependent shared head: bounded proposals and exact saved-law checks.\"\"\"",
+      "occurrences": 1,
+      "current_offsets": [
+        0
+      ]
+    },
+    {
+      "before": "MONOMIALS = [()] + [(i,) for i in range(4)] + [(i, j) for i in range(4) for j in range(i, 4)]",
+      "after": "MONOMIALS = [()] + [(i,) for i in range(8)] + [(i, j) for i in range(4) for j in range(4, 8)]",
+      "occurrences": 1,
+      "current_offsets": [
+        977
+      ]
+    },
+    {
+      "before": "def occupancy(q):\n    require(len(q) == 5 and total(q) == 1 and all(v > 0 for v in q), \"probability_simplex\")\n    one = list(q)\n    for n in range(1, 9):\n        a = (n - 1) // 2\n        one.extend(mul(F(1, 2), mul(q[a], q[b])) for b in range(5))\n    require(len(one) == 45, \"occupancy_length\")\n    return one * 8\n",
+      "after": "def occupancy(q_root, q_child):\n    require(len(q_root) == len(q_child) == 5 and total(q_root) == total(q_child) == 1 and all(v > 0 for v in q_root + q_child), \"two_probability_simplexes\")\n    one = list(q_root)\n    for n in range(1, 9):\n        a = (n - 1) // 2\n        one.extend(mul(F(1, 2), mul(q_root[a], q_child[b])) for b in range(5))\n    require(len(one) == 45, \"occupancy_length\")\n    return one * 8",
+      "occurrences": 1,
+      "current_offsets": [
+        4512
+      ]
+    },
+    {
+      "before": "def linear_forms():\n    return [{(i,): F(1)} for i in range(4)] + [{(): F(1), **{(i,): F(-1) for i in range(4)}}]\n",
+      "after": "def linear_forms():\n    root = [{(i,): F(1)} for i in range(4)] + [{(): F(1), **{(i,): F(-1) for i in range(4)}}]\n    child = [{(i,): F(1)} for i in range(4, 8)] + [{(): F(1), **{(i,): F(-1) for i in range(4, 8)}}]\n    return root, child",
+      "occurrences": 1,
+      "current_offsets": [
+        4922
+      ]
+    },
+    {
+      "before": "def occupancy_polynomial(index, forms):\n    _, local = divmod(index, 45)\n    node, action = divmod(local, 5)\n    if node == 0:\n        return forms[action]\n    first_action = (node - 1) // 2\n    poly = {}\n    for a, va in forms[first_action].items():\n        for b, vb in forms[action].items():\n            monomial = tuple(sorted(a + b))\n            poly[monomial] = add(poly.get(monomial, F(0)), mul(F(1, 2), mul(va, vb)))\n    return poly\n",
+      "after": "def occupancy_polynomial(index, forms):\n    _, local = divmod(index, 45)\n    node, action = divmod(local, 5)\n    root, child = forms\n    if node == 0:\n        return root[action]\n    first_action = (node - 1) // 2\n    poly = {}\n    for a, va in root[first_action].items():\n        for b, vb in child[action].items():\n            monomial = tuple(sorted(a + b))\n            poly[monomial] = add(poly.get(monomial, F(0)), mul(F(1, 2), mul(va, vb)))\n    return poly",
+      "occurrences": 1,
+      "current_offsets": [
+        5161
+      ]
+    },
+    {
+      "before": "def p19_slacks(q):\n    return [add(add(mul(F(304), q[j]), -mul(F(16), q[i])), F(-18)) for i in range(5) for j in range(5) if i != j]\n",
+      "after": "def p15_slacks(q):\n    return [add(add(mul(F(240), q[j]), -mul(F(16), q[i])), F(-14)) for i in range(5) for j in range(5) if i != j]",
+      "occurrences": 1,
+      "current_offsets": [
+        6287
+      ]
+    },
+    {
+      "before": "def into_p19(q):\n    require(len(q) == 5 and total(q) == 1, \"proposal_normalization\")\n    uniform = [F(1, 5)] * 5\n    g0, g1 = p19_slacks(uniform), p19_slacks(q)\n    t = F(1)\n    for a, b in zip(g0, g1):\n        if b < 0:\n            t = min(t, bound(a / (a - b)))\n    if t < 1:\n        t = mul(t, F((1 << 40) - 1, 1 << 40))\n    repaired = [add(a, mul(t, b - a)) for a, b in zip(uniform, q)]\n    require(total(repaired) == 1 and all(v >= 0 for v in p19_slacks(repaired)), \"p19_repair\")\n    p = [bound((16 * v - 1) / 11, 512) for v in repaired]\n    require(total(p) == 1 and all(v > 0 for v in p) and max(p) <= 19 * min(p), \"p19_probability_domain\")\n    return [bound(v, 512) for v in repaired], t\n",
+      "after": "def into_p15(q):\n    require(len(q) == 5 and total(q) == 1, \"proposal_normalization\")\n    uniform = [F(1, 5)] * 5\n    g0, g1 = p15_slacks(uniform), p15_slacks(q)\n    t = F(1)\n    for a, b in zip(g0, g1):\n        if b < 0:\n            t = min(t, bound(a / (a - b)))\n    if t < 1:\n        t = mul(t, F((1 << 40) - 1, 1 << 40))\n    repaired = [add(a, mul(t, b - a)) for a, b in zip(uniform, q)]\n    require(total(repaired) == 1 and all(v >= 0 for v in p15_slacks(repaired)), \"p15_repair\")\n    p = [bound((16 * v - 1) / 11, 512) for v in repaired]\n    require(total(p) == 1 and all(v > 0 for v in p) and max(p) <= 15 * min(p), \"p15_probability_domain\")\n    return [bound(v, 512) for v in repaired], t\n",
+      "occurrences": 1,
+      "current_offsets": [
+        6421
+      ]
+    },
+    {
+      "before": "require(words[-4:] == (0x3f800000,) * 4 and len(node[\"counts\"]) == 5, \"five_actions_available\")",
+      "after": "require(words[-4:] == (0x3f800000,) * 4 and len(node[\"counts\"]) == 5, \"five_actions_available\")\n        require(words[16:18] == ((0x3f800000, 0) if node[\"node\"] == 0 else (0x3f000000, 0x3f000000)), \"two_actual_remaining_stages\")",
+      "occurrences": 1,
+      "current_offsets": [
+        8143
+      ]
+    },
+    {
+      "before": "    average = [mul(F(1, 8), total(teacher_u[45 * c + j] for c in range(8))) for j in range(5)]\n    seeds = [(\"uniform\", [F(1, 5)] * 5), (\"common_saved_node_table_not_full_baseline\", [F(v, 16) for v in common]), (\"coupled_root_average\", average)]",
+      "after": "    average_root = [mul(F(1, 8), total(teacher_u[45 * c + j] for c in range(8))) for j in range(5)]\n    child_sums = [total(teacher_u[45 * c + 5 * n + j] for c in range(8) for n in range(1, 9)) for j in range(5)]\n    child_mass = total(child_sums)\n    require(child_mass > 0, \"positive_teacher_child_reach\")\n    average_child = [bound(v / child_mass, 512) for v in child_sums]\n    seeds = [(\"uniform\", [F(1, 5)] * 5, [F(1, 5)] * 5),\n             (\"common_saved_node_table_not_full_baseline\", [F(v, 16) for v in common], [F(v, 16) for v in common]),\n             (\"coupled_root_and_reach_weighted_child_average\", average_root, average_child)]",
+      "occurrences": 1,
+      "current_offsets": [
+        9944
+      ]
+    },
+    {
+      "before": "def exact_candidate(problem, name, raw_q):\n    require(COUNTS[\"exact_candidates\"] < 6, \"six_candidate_cap\")\n    q, repair = into_p19(raw_q)\n    u = occupancy(q)\n    er = [add(dot(c, u), -rhs) for c, rhs in problem[\"E\"]]\n    gs = [add(dot(c, u), -rhs) for c, rhs in problem[\"F\"]]\n    av = [add(dot(c, u), -rhs) for c, rhs in problem[\"A\"]]\n    require(all(v == 0 for v in er) and all(v >= 0 for r, v in zip(problem[\"matrix\"][\"F\"], gs) if r[\"kind\"] != \"quality\"), \"structural_occupancy_constraints\")\n    margins = [add(dot(c, u), -rhs) for _, (c, rhs) in problem[\"quality\"]]\n    require(margins == [evaluate_polynomial(poly, q[:4]) for poly in problem[\"quality_polys\"]], \"direct_32_rows_equal_polynomials\")\n    require(av == [evaluate_polynomial(poly, q[:4]) for poly in problem[\"A_polys\"]], \"direct_24_rows_equal_polynomials\")\n    for j, r in enumerate(problem[\"matrix\"][\"A\"]):\n        require(mul(av[j], frac(r[\"scale\"])) == margins[4 * r[\"context\"] + r[\"modality\"]], \"normalization_exact\")\n        require(mul(problem[\"d\"][j], frac(r[\"scale\"])) == frac(problem[\"matrix\"][\"binary64_margin\"]), \"margin_layer_exact\")\n    residuals = [add(v, -d) for v, d in zip(av, problem[\"d\"])]\n    p = [(16 * v - 1) / 11 for v in q]\n    result = {\"name\": name, \"raw_q\": pairs(raw_q), \"p19_uniform_ray_factor\": pair(repair), \"q\": pairs(q), \"p\": pairs(p),\n              \"occupancy\": pairs(u), \"all_232_E_zero\": True, \"all_1800_nonquality_F_nonnegative\": True,\n              \"all_32_original_quality_margins\": pairs(margins), \"all_24_normalized_margins\": pairs(av),\n              \"binary64_margin_layer_residuals\": pairs(residuals), \"tau\": pair(min(residuals)),\n              \"original_floor_feasible\": all(v >= 0 for v in margins), \"exact_binary64_margin_feasible\": all(v >= 0 for v in residuals),\n              \"minimum_F_slack\": pair(min(gs)), \"box4_constant_bias_exists_in_exact_reals\": True,\n              \"actual_F32_bias_or_Torch_law\": None, \"actual_float_margin_error_bound\": None}\n    CANDIDATES.append(result)\n    COUNTS[\"exact_candidates\"] += 1\n    return q, min(residuals)\n",
+      "after": "def exact_candidate(problem, name, raw_root, raw_child):\n    require(COUNTS[\"exact_candidates\"] < 6, \"six_candidate_cap\")\n    q_root, repair_root = into_p15(raw_root)\n    q_child, repair_child = into_p15(raw_child)\n    u = occupancy(q_root, q_child)\n    x = q_root[:4] + q_child[:4]\n    er = [add(dot(c, u), -rhs) for c, rhs in problem[\"E\"]]\n    gs = [add(dot(c, u), -rhs) for c, rhs in problem[\"F\"]]\n    av = [add(dot(c, u), -rhs) for c, rhs in problem[\"A\"]]\n    require(all(v == 0 for v in er) and all(v >= 0 for r, v in zip(problem[\"matrix\"][\"F\"], gs) if r[\"kind\"] != \"quality\"), \"structural_occupancy_constraints\")\n    margins = [add(dot(c, u), -rhs) for _, (c, rhs) in problem[\"quality\"]]\n    require(margins == [evaluate_polynomial(poly, x) for poly in problem[\"quality_polys\"]], \"direct_32_rows_equal_polynomials\")\n    require(av == [evaluate_polynomial(poly, x) for poly in problem[\"A_polys\"]], \"direct_24_rows_equal_polynomials\")\n    for j, r in enumerate(problem[\"matrix\"][\"A\"]):\n        require(mul(av[j], frac(r[\"scale\"])) == margins[4 * r[\"context\"] + r[\"modality\"]], \"normalization_exact\")\n        require(mul(problem[\"d\"][j], frac(r[\"scale\"])) == frac(problem[\"matrix\"][\"binary64_margin\"]), \"margin_layer_exact\")\n    residuals = [add(v, -d) for v, d in zip(av, problem[\"d\"])]\n    p_root = [(16 * v - 1) / 11 for v in q_root]\n    p_child = [(16 * v - 1) / 11 for v in q_child]\n    result = {\"name\": name, \"raw_root_q\": pairs(raw_root), \"raw_child_q\": pairs(raw_child),\n              \"p15_uniform_ray_factors\": [pair(repair_root), pair(repair_child)], \"root_q\": pairs(q_root), \"child_q\": pairs(q_child),\n              \"root_p\": pairs(p_root), \"child_p\": pairs(p_child), \"occupancy\": pairs(u),\n              \"all_232_E_zero\": True, \"all_1800_nonquality_F_nonnegative\": True,\n              \"all_32_original_quality_margins\": pairs(margins), \"all_24_normalized_margins\": pairs(av),\n              \"binary64_margin_layer_residuals\": pairs(residuals), \"tau\": pair(min(residuals)),\n              \"original_floor_feasible\": all(v >= 0 for v in margins), \"exact_binary64_margin_feasible\": all(v >= 0 for v in residuals),\n              \"minimum_F_slack\": pair(min(gs)), \"box4_remaining_head_exists_in_exact_reals\": True,\n              \"actual_F32_weights_or_Torch_law\": None, \"actual_float_margin_error_bound\": None}\n    CANDIDATES.append(result)\n    COUNTS[\"exact_candidates\"] += 1\n    return q_root, q_child, min(residuals)",
+      "occurrences": 1,
+      "current_offsets": [
+        10730
+      ]
+    },
+    {
+      "before": "        value, grad = 0.0, [0.0] * 4",
+      "after": "        value, grad = 0.0, [0.0] * 8",
+      "occurrences": 1,
+      "current_offsets": [
+        13261
+      ]
+    },
+    {
+      "before": "def numerical_search(problem, prepared_seeds, np, minimize):\n    coefficients = [[float(v) for v in poly] for poly in problem[\"A_polys\"]]\n    deltas = [float(v) for v in problem[\"d\"]]\n    require(all(math.isfinite(v) for poly in coefficients for v in poly) and all(math.isfinite(v) for v in deltas), \"finite_fixed_polynomial_coefficients\")\n    derivative_q = [[float(i == j) for j in range(4)] for i in range(4)] + [[-1.0] * 4]\n    ratio_grad = [[304.0 * derivative_q[j][k] - 16.0 * derivative_q[i][k] for k in range(4)] + [0.0]\n                  for i in range(5) for j in range(5) if i != j]\n\n    def finite_vector(z):\n        clock()\n        values = [float(v) for v in z]\n        if len(values) != 5 or not all(math.isfinite(v) for v in values):\n            raise Limited(\"nonfinite_numeric_iterate\")\n        return values\n\n    def objective(z):\n        tick(\"objective_calls\", 1200)\n        return -finite_vector(z)[4]\n\n    def objective_jac(z):\n        finite_vector(z)\n        return np.array([0.0, 0.0, 0.0, 0.0, -1.0])\n\n    def constraints(z):\n        tick(\"constraint_calls\", 1600)\n        x = finite_vector(z)\n        values, _ = float_polynomials(coefficients, x[:4])\n        q = x[:4] + [1.0 - sum(x[:4])]\n        return np.array([v - d - x[4] for v, d in zip(values, deltas)] +\n                        [304.0 * q[j] - 16.0 * q[i] - 18.0 for i in range(5) for j in range(5) if i != j])\n\n    def constraint_jac(z):\n        tick(\"constraint_calls\", 1600)\n        x = finite_vector(z)\n        _, gradients = float_polynomials(coefficients, x[:4])\n        return np.array([g + [-1.0] for g in gradients] + ratio_grad)\n\n    for name, q, tau in prepared_seeds:\n        clock()\n        require(COUNTS[\"SLSQP_entered\"] < 3, \"three_SLSQP_cap\")\n        record = {\"seed\": name, \"entered\": True, \"returned\": False, \"trace\": [], \"candidate_index\": None}\n        NUMERICAL.append(record)\n        initial = [float(v) for v in q[:4]] + [max(-2.0, min(2.0, float(tau) - 1e-8))]\n\n        def callback(z):\n            tick(\"iteration_callbacks\", 240)\n            values = finite_vector(z)\n            record[\"trace\"].append(values)\n\n        COUNTS[\"SLSQP_entered\"] += 1\n        returned = minimize(objective, np.array(initial), method=\"SLSQP\", jac=objective_jac,\n                            bounds=[(1.0 / 14.0, 29.0 / 46.0)] * 4 + [(-2.0, 2.0)],\n                            constraints={\"type\": \"ineq\", \"fun\": constraints, \"jac\": constraint_jac},\n                            callback=callback, options={\"maxiter\": 80, \"ftol\": 1e-12, \"disp\": False})\n        COUNTS[\"SLSQP_returned\"] += 1\n        x = finite_vector(returned.x)\n        require(math.isfinite(float(returned.fun)) and float(returned.fun) == -x[4], \"returned_objective_identity\")\n        record.update({\"returned\": True, \"success_flag\": bool(returned.success), \"status\": int(returned.status),\n                       \"message\": str(returned.message)[:512], \"nit\": int(returned.nit), \"nfev\": int(returned.nfev),\n                       \"njev\": int(returned.njev), \"x\": x, \"fun\": float(returned.fun)})\n        require(record[\"nit\"] <= 80, \"iteration_bound\")\n        raw_q = [bound(F.from_float(v), 512) for v in x[:4]]\n        raw_q.append(add(F(1), -total(raw_q)))\n        exact_candidate(problem, name + \":returned\", raw_q)\n        record[\"candidate_index\"] = len(CANDIDATES) - 1\n",
+      "after": "def numerical_search(problem, prepared_seeds, np, minimize):\n    coefficients = [[float(v) for v in poly] for poly in problem[\"A_polys\"]]\n    deltas = [float(v) for v in problem[\"d\"]]\n    require(all(math.isfinite(v) for poly in coefficients for v in poly) and all(math.isfinite(v) for v in deltas), \"finite_fixed_polynomial_coefficients\")\n    derivative_q = [[float(i == j) for j in range(4)] for i in range(4)] + [[-1.0] * 4]\n    ratio_grad = []\n    for stage in range(2):\n        for i in range(5):\n            for j in range(5):\n                if i != j:\n                    g = [0.0] * 9\n                    for k in range(4):\n                        g[4 * stage + k] = 240.0 * derivative_q[j][k] - 16.0 * derivative_q[i][k]\n                    ratio_grad.append(g)\n\n    def finite_vector(z):\n        clock()\n        values = [float(v) for v in z]\n        if len(values) != 9 or not all(math.isfinite(v) for v in values):\n            raise Limited(\"nonfinite_numeric_iterate\")\n        return values\n\n    def objective(z):\n        tick(\"objective_calls\", 1200)\n        return -finite_vector(z)[8]\n\n    def objective_jac(z):\n        finite_vector(z)\n        return np.array([0.0] * 8 + [-1.0])\n\n    def constraints(z):\n        tick(\"constraint_calls\", 1600)\n        x = finite_vector(z)\n        values, _ = float_polynomials(coefficients, x[:8])\n        stages = [x[:4] + [1.0 - sum(x[:4])], x[4:8] + [1.0 - sum(x[4:8])]]\n        return np.array([v - d - x[8] for v, d in zip(values, deltas)] +\n                        [240.0 * q[j] - 16.0 * q[i] - 14.0 for q in stages for i in range(5) for j in range(5) if i != j])\n\n    def constraint_jac(z):\n        tick(\"constraint_calls\", 1600)\n        x = finite_vector(z)\n        _, gradients = float_polynomials(coefficients, x[:8])\n        return np.array([g + [-1.0] for g in gradients] + ratio_grad)\n\n    for name, q_root, q_child, tau in prepared_seeds:\n        clock()\n        require(COUNTS[\"SLSQP_entered\"] < 3, \"three_SLSQP_cap\")\n        record = {\"seed\": name, \"entered\": True, \"returned\": False, \"trace\": [], \"candidate_index\": None}\n        NUMERICAL.append(record)\n        initial = [float(v) for v in q_root[:4] + q_child[:4]] + [max(-2.0, min(2.0, float(tau) - 1e-8))]\n\n        def callback(z):\n            tick(\"iteration_callbacks\", 240)\n            values = finite_vector(z)\n            record[\"trace\"].append(values)\n\n        COUNTS[\"SLSQP_entered\"] += 1\n        returned = minimize(objective, np.array(initial), method=\"SLSQP\", jac=objective_jac,\n                            bounds=[(9.0 / 122.0, 23.0 / 38.0)] * 8 + [(-2.0, 2.0)],\n                            constraints={\"type\": \"ineq\", \"fun\": constraints, \"jac\": constraint_jac},\n                            callback=callback, options={\"maxiter\": 80, \"ftol\": 1e-12, \"disp\": False})\n        COUNTS[\"SLSQP_returned\"] += 1\n        x = finite_vector(returned.x)\n        require(math.isfinite(float(returned.fun)) and float(returned.fun) == -x[8], \"returned_objective_identity\")\n        record.update({\"returned\": True, \"success_flag\": bool(returned.success), \"status\": int(returned.status),\n                       \"message\": str(returned.message)[:512], \"nit\": int(returned.nit), \"nfev\": int(returned.nfev),\n                       \"njev\": int(returned.njev), \"x\": x, \"fun\": float(returned.fun)})\n        require(record[\"nit\"] <= 80, \"iteration_bound\")\n        raw_root = [bound(F.from_float(v), 512) for v in x[:4]]\n        raw_child = [bound(F.from_float(v), 512) for v in x[4:8]]\n        raw_root.append(add(F(1), -total(raw_root)))\n        raw_child.append(add(F(1), -total(raw_child)))\n        exact_candidate(problem, name + \":returned\", raw_root, raw_child)\n        record[\"candidate_index\"] = len(CANDIDATES) - 1",
+      "occurrences": 1,
+      "current_offsets": [
+        13837
+      ]
+    },
+    {
+      "before": "\"subclass\": \"one common q at all 72 nodes; W=0, exact-real box4 constant bias\"",
+      "after": "\"subclass\": \"one shared root q and one shared child q; remaining-dependent exact-real box4 head\"",
+      "occurrences": 1,
+      "current_offsets": [
+        17872
+      ]
+    },
+    {
+      "before": "\"fixed_starts\": [name for name, _ in problem[\"seeds\"]]",
+      "after": "\"fixed_starts\": [seed[0] for seed in problem[\"seeds\"]]",
+      "occurrences": 1,
+      "current_offsets": [
+        18016
+      ]
+    },
+    {
+      "before": "\"d\": pairs(problem[\"d\"]), \"root_occupancy\": \"q_b\", \"child_occupancy\": \"q_a*q_b/2\", \"parameter_coordinates\": \"q0,q1,q2,q3; q4=1-sum(first4)\",\n            \"bias_construction\": \"W=0; p=(16q-1)/11; ell_j=log(p_j)-(log(max p)+log(min p))/2; b_j=atanh(ell_j/1.5)\",",
+      "after": "\"d\": pairs(problem[\"d\"]), \"root_occupancy\": \"root_q_b\", \"child_occupancy\": \"root_q_a*child_q_b/2\", \"parameter_coordinates\": \"root_q0..3,child_q0..3; each q4=1-sum(own first4)\",\n            \"bias_construction\": \"per stage ell=centered log((16q-1)/11); R,C=atanh(ell/1.5); W16=R-C; W17=-(R-C); b=C; all other W=0\",",
+      "occurrences": 1,
+      "current_offsets": [
+        18446
+      ]
+    },
+    {
+      "before": "    seeds = [(name, *exact_candidate(problem, name + \":seed\", q)) for name, q in problem[\"seeds\"]]",
+      "after": "    seeds = [(name, *exact_candidate(problem, name + \":seed\", qr, qc)) for name, qr, qc in problem[\"seeds\"]]",
+      "occurrences": 1,
+      "current_offsets": [
+        18808
+      ]
+    },
+    {
+      "before": "\"shared115_exact_real_constant_subclass\": True",
+      "after": "\"shared115_exact_real_two_stage_subclass\": True",
+      "occurrences": 1,
+      "current_offsets": [
+        19757
+      ]
+    },
+    {
+      "before": "status, exit_code = \"BOUNDED_CONSTANT_HEAD_MENU_COMPLETE\", 0",
+      "after": "status, exit_code = \"BOUNDED_TWO_STAGE_HEAD_MENU_COMPLETE\", 0",
+      "occurrences": 1,
+      "current_offsets": [
+        23750
+      ]
+    },
+    {
+      "before": "hepta.constant-head-search",
+      "after": "hepta.two-stage-head-search",
+      "occurrences": 9,
+      "current_offsets": [
+        7260,
+        17772,
+        18180,
+        19314,
+        24530,
+        24841,
+        24962,
+        25191,
+        25924
+      ]
+    }
+  ],
+  "groups": 19,
+  "occurrences": 27,
+  "forward_exact": true,
+  "reverse_exact": true,
+  "unchanged_top_level_function_bodies": [
+    "require",
+    "clock",
+    "bound",
+    "tick",
+    "add",
+    "mul",
+    "total",
+    "frac",
+    "pair",
+    "pairs",
+    "canonical",
+    "decode",
+    "read_pin",
+    "row",
+    "dot",
+    "polynomial",
+    "evaluate_polynomial",
+    "publish",
+    "limits"
+  ],
+  "no_AST_or_source_execution": true
+}

@@ -1,0 +1,70 @@
+{
+  "CPU_sealing_seconds": 28,
+  "CPU_work_seconds": 25,
+  "Python": "CPython 3.12.16",
+  "RLIMIT_AS": 536870912,
+  "RLIMIT_CPU": [
+    30,
+    31
+  ],
+  "RLIMIT_FSIZE": 1048576,
+  "RLIMIT_NOFILE": 64,
+  "ROOT_sole_launcher": true,
+  "SLSQP_calls_maximum": 3,
+  "actual_execution": null,
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-u",
+    "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_two_stage_head_v1/search_two_stage_head.py"
+  ],
+  "cgroup": false,
+  "constraint_fun_plus_jac_calls_cap": 1600,
+  "default_OS_alarm_seconds": 45,
+  "exact_candidates_maximum": 6,
+  "exec_command_request": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -B -u /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_two_stage_head_v1/search_two_stage_head.py < /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_two_stage_head_v1/INPUT.json",
+    "login": false,
+    "max_output_tokens": 3500,
+    "shell": "bash",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "yield_time_ms": 1000
+  },
+  "explicit_fraction_add_mul_cap": 750000,
+  "external_watchdog": false,
+  "finite_search_no_witness_is_not_infeasibility": true,
+  "iteration_callbacks_cap": 240,
+  "maxiter_per_call": 80,
+  "new_model_or_old_solver_imports": 0,
+  "new_neural_forward_backward_exp_log_atanh_rank_LP_DP_calls": 0,
+  "nice_minimum": 15,
+  "normalized_fraction_bits": 4096,
+  "objective_calls_cap": 1200,
+  "output": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_two_stage_head_v1/actual_one",
+  "output_file_count_maximum": 7,
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "schema": "hepta.two-stage-head-search.process.v1",
+  "single_CPU_affinity": true,
+  "single_output_bytes_maximum": 1048576,
+  "source": {
+    "bytes": 26717,
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_two_stage_head_v1/search_two_stage_head.py",
+    "sha256": "b6e57c94cfb953a7966a78c328c6a4262a7195d382e1979b884c9f04f8ac7365"
+  },
+  "status": "PREPARED_NOT_EXECUTED",
+  "stdin_file": {
+    "bytes": 1265,
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_two_stage_head_v1/INPUT.json",
+    "sha256": "a8b75bdc0e489acc65ad56eea378ef5eb50c08706a759f07ca1b1a4ed199e7e3"
+  },
+  "subclass": "remaining-dependent, root and child each P15; 8 probability coordinates plus tau",
+  "temporary_integer_bits": 8192,
+  "thread_environment_count": "six standard BLAS/runtime environment variables set to 1 before numpy import; not an observed thread count",
+  "total_output_bytes_maximum": 4194304,
+  "wall_sealing_seconds": 43,
+  "wall_work_seconds": 40
+}
