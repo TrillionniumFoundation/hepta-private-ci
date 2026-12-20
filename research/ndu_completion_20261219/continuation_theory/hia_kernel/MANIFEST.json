@@ -1,0 +1,71 @@
+{
+  "all_input_native_proof_from_tests": false,
+  "baseline_policy": "If permitted, compare the exact same emitted native artifact against the fixed expected values; unchanged allowed, no optimization/adoption claim.",
+  "blocks": 1,
+  "budget": {
+    "max_candidates": 1,
+    "max_memory_bytes": "268435456",
+    "max_model_tokens": 100000,
+    "max_native_wall_ms": 60000,
+    "max_total_wall_ms": 300000
+  },
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "cost_units": "Caller chooses one common exact integer unit; experiment uses arbitrary synthetic u64 units",
+  "entry": "ndu_terminal_gate",
+  "files": [
+    {
+      "bytes": 17649,
+      "path": "source.core.json",
+      "sha256": "e1204353cc5afd132b595ffa7f33632dce9315dc0ba4207f2e2c2b2281201ea2"
+    },
+    {
+      "bytes": 147762,
+      "path": "workload.json",
+      "sha256": "5988e4588331228464150c7e2b0d1c3807b546345f7af5cdeac61181dddd0250"
+    },
+    {
+      "bytes": 237,
+      "path": "objective.json",
+      "sha256": "b456d7c48a237462f6f4cebaad2440e98a750837bb4abab5114f64f323169b3a"
+    },
+    {
+      "bytes": 226,
+      "path": "cost_policy.json",
+      "sha256": "3328f66d01cd28c1e51444dcc69c7e4750c431dbd64765c3401c526172d323ef"
+    }
+  ],
+  "fixture_seed": 20261219,
+  "float_or_matrix_or_exp_log_supported_by_this_kernel": false,
+  "functions": 1,
+  "generator_sha256": "771cfcf4f4839b1ed724167ff5f5708ecb5ac15c031445d20cfe47fe4b26d265",
+  "independent_native_refinement": "Known unsupported by the disclosed Safe Core operation list: this kernel uses shifts. Required claims stay admission and encoding; actual workload evidence is finite.",
+  "integer_parameters": [
+    "qualities:u64",
+    "floors:u64",
+    "cost:u64",
+    "budget:u64"
+  ],
+  "integer_result": "u64: low bits0..3 are q_i<floor_i, bit4 is cost>budget; higher bits encode utility numerator",
+  "lane_order": "text,image,audio,video occupy low-to-high unsigned 16-bit lanes",
+  "local_core_is_authoritative_hia_verifier": false,
+  "local_reference_agreements": 512,
+  "maximum_result_exclusive": 16777216,
+  "native_target": "x86_64-unknown-linux-gnu; SysV scalar ABI",
+  "old_unknown_job_reused_or_relaunched": false,
+  "operations": 51,
+  "performance_or_deployment_winner_claimed": false,
+  "quality_rounding": "Caller supplies floor(65535*quality); conservative floor cutoff is ceil(65535*required_quality)",
+  "quality_scale": 65535,
+  "schema": "ndu-terminal-gate-hia-plan-v1",
+  "scope": "New independent terminal utility and quality-floor/budget gate; no neural training or policy selection",
+  "source_schema": "hepta.hia.program.v1",
+  "utility": "(sum(q_i)+4*min(q_i))/(8*65535)",
+  "workload_cases": 512,
+  "workload_groups": {
+    "all_five_failure_bit_patterns": 32,
+    "cost_equal_adjacent_and_unsigned_max": 8,
+    "lane_equal_adjacent_and_max": 16,
+    "quality_grid_and_cost_extremes": 324,
+    "seeded_fixed_cases": 132
+  }
+}

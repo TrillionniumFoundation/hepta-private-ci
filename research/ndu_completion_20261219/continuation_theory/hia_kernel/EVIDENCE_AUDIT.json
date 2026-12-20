@@ -1,0 +1,190 @@
+{
+  "all_32_failure_bit_patterns_covered": true,
+  "auditor_sha256": "a8a72c08e611c61bf7181d61c41e93f94adef3d6f773b5c323d956a27f3a54cf",
+  "full_evidence_closed": false,
+  "local_expected_reference_checks": 512,
+  "native_semantic_proof_claimed": false,
+  "new_remote_calls_by_auditor": 0,
+  "partition_reconstructs_original_bytes": true,
+  "parts": [
+    {
+      "adopted": false,
+      "build_receipt": {
+        "id": "a-acb746aefc594d46b4e00058f0bc8d6e",
+        "sha256": "445f6b85a36b42d58bd2ddba82eb72741573cc3fc069afa85caeb85c989b23ef",
+        "uri": "hia://artifacts/e26f3b196d4d4bb5b7737dd96299041a"
+      },
+      "context": {
+        "id": "ctx-4523b148fa014b84805d53bd9d082581",
+        "sha256": "3be7b8db1478c9dd9c8f15e3716ff7e435f12129c1096bc98beb182f673b91af"
+      },
+      "evaluation_outcome": "unchanged",
+      "evaluation_receipt": {
+        "id": "a-9d294be7df184a06ab6fbde90765af6f",
+        "sha256": "38e4d558b070574614aa5b121af4a519426751ffcc657103073b957fed736742",
+        "uri": "hia://artifacts/78bf1bae1f184528a138f04f015ef039"
+      },
+      "evaluation_terminal": true,
+      "external_costs_known": false,
+      "full_cost_ledger": {
+        "id": "a-ee2083aba617411fb7018df07c120007",
+        "sha256": "693ac04601dbf14be941749450785769f1775a575a60b662e9be48b6c787b451",
+        "uri": "hia://artifacts/0fcbf26d0f0b491cac6a7819651b4281"
+      },
+      "full_cost_ledger_locally_verified": false,
+      "measurement_recovery": {
+        "available_prefix_bytes": 90112,
+        "complete_top_level_fields": [
+          "baseline_artifact",
+          "baseline_value",
+          "candidate_artifact",
+          "candidate_value",
+          "context",
+          "improvement_ratio",
+          "measurement_scope",
+          "metric",
+          "native_correctness_scope",
+          "native_runs",
+          "objective"
+        ],
+        "next_cursor": "page-b447129589f4b6fbb645779eecf8bf95015d78484c2fc98f76a7f243a710792f",
+        "pages": [
+          {
+            "bytes": 74806,
+            "path": "measurements_part0_page0.json",
+            "sha256": "b2bcbd959632a098cff059b13860313047ad1d501320936daa14eb0a56423ed0"
+          },
+          {
+            "bytes": 9500,
+            "path": "measurements_part0_page1.json",
+            "sha256": "b2fbd948fa465e772af7b37423a273677728d29a7fbda45d420bd330754bcded"
+          },
+          {
+            "bytes": 9503,
+            "path": "measurements_part0_page2.json",
+            "sha256": "b80b9297727f0165bcd009258d517b980f8013ad59231910c3afa60f3b09ce1c"
+          },
+          {
+            "bytes": 9491,
+            "path": "measurements_part0_page3.json",
+            "sha256": "4f9c68a471f9163af145434ec18259cf7ccd2507d76c4f702d78aa75e2624e75"
+          }
+        ],
+        "retained_artifact": {
+          "id": "a-7d0eb87a7f214638af16be22138c2577",
+          "sha256": "b4931f9b04ced107896bf372461aa2abf8b982adbc5cc9c65ebfe7b79f57a2ab",
+          "uri": "hia://artifacts/5c12451617a4410a9964e28a7eef0c85"
+        },
+        "whole_artifact_sha256_verified": false
+      },
+      "native_artifact": {
+        "id": "a-4953a66aba764d4b99a1014353931f93",
+        "sha256": "b61cdc6a7f6826a7d1904dfd7ae35730383dc42dbb61518c8bf85d2d5dcedfdd",
+        "uri": "hia://artifacts/9bb79ca2d3924a018b7045bee31acf34"
+      },
+      "native_checks": {
+        "baseline": {
+          "cases_independently_compared": 256,
+          "mismatches": 0,
+          "native_ns_including_ffi": 590443,
+          "timing_scope": "ctypes scalar call including FFI overhead"
+        },
+        "candidate": {
+          "cases_independently_compared": 256,
+          "mismatches": 0,
+          "native_ns_including_ffi": 640064,
+          "timing_scope": "ctypes scalar call including FFI overhead"
+        }
+      },
+      "part": 0,
+      "planned_cases": 256,
+      "proof_checks": {
+        "core_admission": {
+          "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+          "receipt": {
+            "id": "a-3709145af99748a3912add1bfa4ae768",
+            "sha256": "fe10a06f0de1872d0880ff0fb64aff591d925920e48cdb7639bf17a49dea9e2b",
+            "uri": "hia://artifacts/e19ef0508f084a4e8a8b0f429edbf23d"
+          }
+        },
+        "encoding_check": {
+          "domain": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim",
+          "receipt": {
+            "id": "a-0137914f4d9a43c3a30a88a1f747aa57",
+            "sha256": "a1b85d32a545ff9173ef2a3d59d4f14ca4cc57e15aa526a405116220d390707e",
+            "uri": "hia://artifacts/3800c0fe1a074732a8ca2bf695e7055b"
+          }
+        }
+      },
+      "vm_cases_independently_compared": 0
+    },
+    {
+      "adopted": false,
+      "build_receipt": {
+        "id": "a-5b4d55b04a5442c8b4f8969a022ea3ec",
+        "sha256": "92236c8856b9d7eda96279e644fa75bf8416ffd374c38338930bfa7a562a644e",
+        "uri": "hia://artifacts/cce4beae627b485d94dc948fcecf6171"
+      },
+      "context": {
+        "id": "ctx-178f138dbbad475185e26ce7cd652641",
+        "sha256": "14f905ef39af21b729bea15a4d837ca23c728b65e919ffaaa3158c4a9d2c2f84"
+      },
+      "evaluation_outcome": "unchanged",
+      "evaluation_receipt": {
+        "id": "a-ef37b37e6782485fb104db47421b447d",
+        "sha256": "cf9a0f0b58bdb0848c5430a8a3c49cb20b921370ce0a06fbc2d72c08ca5f7198",
+        "uri": "hia://artifacts/39baed70d1a342d4ad1317d31d3be285"
+      },
+      "evaluation_terminal": true,
+      "external_costs_known": false,
+      "full_cost_ledger": {
+        "id": "a-1e6bcd4dada143f982310936507a8e7d",
+        "sha256": "1c2a307546a8978b75fa55330ba833569a2b5aaff4905de0bd3e06804a9b463d",
+        "uri": "hia://artifacts/29bf7fd2a09f4f42ad82a8eed4bfdf88"
+      },
+      "full_cost_ledger_locally_verified": false,
+      "measurement_recovery": {
+        "available_prefix_bytes": 0,
+        "complete_top_level_fields": [],
+        "next_cursor": null,
+        "pages": [],
+        "retained_artifact": {
+          "id": "a-3e2347d577bf4a5a90fa4e509fbae647",
+          "sha256": "338f4dfdc7774414fe17b57f746ac72b5722d1c886fff4fe46c4146cf6f1120f",
+          "uri": "hia://artifacts/c9a55af43dbc448c814cd8119930425a"
+        },
+        "whole_artifact_sha256_verified": false
+      },
+      "native_artifact": {
+        "id": "a-97c4e795d2444d738f76f217bff468d1",
+        "sha256": "b61cdc6a7f6826a7d1904dfd7ae35730383dc42dbb61518c8bf85d2d5dcedfdd",
+        "uri": "hia://artifacts/951e3942cb6341dc91f8514809709802"
+      },
+      "native_checks": {},
+      "part": 1,
+      "planned_cases": 256,
+      "proof_checks": {
+        "core_admission": {
+          "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+          "receipt": {
+            "id": "a-5306a1a0014042929472213cac5f85f6",
+            "sha256": "ea63100ec1c19131151ac00c456345822ac5fc1217ff41e0385bae385ca18bdd",
+            "uri": "hia://artifacts/54ef3a05f72c41e3a9450d2d87867d25"
+          }
+        },
+        "encoding_check": {
+          "domain": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim",
+          "receipt": {
+            "id": "a-96d8484e86b44a97be8478b3b6194769",
+            "sha256": "b82441c31d5d175ff8cbdac7093c2d8c6bc7faf3bd243bc7aeacbeb4b953a273",
+            "uri": "hia://artifacts/96c861702eaa47bba9b3515511e06df5"
+          }
+        }
+      },
+      "vm_cases_independently_compared": 0
+    }
+  ],
+  "performance_improvement_claimed": false,
+  "schema": "hepta.ndu.hia-retained-evidence-audit.v1",
+  "unique_argument_tuples": 509
+}
