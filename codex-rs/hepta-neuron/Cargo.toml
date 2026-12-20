@@ -12,6 +12,8 @@ doctest = false
 
 [features]
 default = []
+# Local qualification only; ordinary product dispatch uses inference.control.
+memory-cell-qualification = []
 hia-native = [
     "codex-hepta-types/hia-native",
     "dep:codex-utils-hia-native",
@@ -20,6 +22,11 @@ hia-native = [
     "codex-utils-hia-native/neuron-temporal-credit",
     "codex-utils-hia-native/memory-cell-q12",
 ]
+
+[[example]]
+name = "memory_cell_operation"
+path = "examples/memory_cell_operation.rs"
+required-features = ["memory-cell-qualification"]
 
 [lints]
 workspace = true
