@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.owned-kernel-cleanup-review.v1",
+  "source_sha256": "a19135f2671d5834d4c2bc7c0a107896d3c7e53bcdc8c10b1e7e773e610d3a27",
+  "tests_sha256": "3ffe71cf5a3370de357b8e1f0fd46999ab9e12c51795514aaa47528af1498f51",
+  "private_plan_sha256": "6eae09183875fb89ddae4760df25b489e60c63873e1445cedd811e1c711e2120",
+  "offline_validation": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "python": "3.12.16"
+  },
+  "documented_operation": {
+    "method": "DELETE",
+    "route": "/api/kernels/{exact_owned_kernel_id}",
+    "source": "https://jupyter-server.readthedocs.io/en/latest/developers/rest-api.html#delete--api-kernels-kernel_id"
+  },
+  "live_validation": {
+    "original_provisioning_ownership_matched": true,
+    "original_profile_matched": true,
+    "original_single_job_matched": true,
+    "matching_job_state": "succeeded",
+    "cloud_process_group_stopped": true,
+    "retained_result_sha256_verified": true,
+    "original_journal_lock_held": true,
+    "original_sqlite_write_lock_held": true,
+    "dedicated_remote_session_identity_matched": true,
+    "kernel_execution_state": "idle",
+    "kernel_client_connections": 1,
+    "client_connection_owner_identified": false
+  },
+  "first_inspection": {
+    "state": "blocked",
+    "error_code": "CLEANUP_EXCEPTION_SSLERROR"
+  },
+  "subsequent_read_only_inspection": {
+    "state": "blocked",
+    "error_code": "OWNED_KERNEL_HAS_CLIENTS_OR_UNKNOWN_CONNECTIONS"
+  },
+  "cloud_mutation_attempts": 0,
+  "owned_kernel_released": false,
+  "shared_runtime_unassigned": false,
+  "status": "blocked_by_live_unidentified_kernel_connection",
+  "existing_runtime_configuration_changed": false,
+  "existing_manager_release_guard_changed": false,
+  "tls_verification_disabled": false,
+  "prior_whole_runtime_release_refusal": "RELEASE_REQUIRES_TASK_OWNED_RUNTIME",
+  "source_and_read_only_probe_only": true,
+  "helper_execution_modes_observed": [
+    "inspect"
+  ],
+  "cloud_cleanup_execution_qualified": false,
+  "mutation_receipt_created": false,
+  "client_lifecycle_review_file": "CLIENT_CONNECTION_LIFECYCLE.json",
+  "remaining_connection_attributed_to_original_task": false,
+  "fresh_original_client_process_observation": "blocked_by_ssh_deadline"
+}

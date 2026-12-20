@@ -70,3 +70,24 @@ the dedicated kernel belongs to this task; the shared runtime is preserved.
 Any subsequent kernel-only cleanup has its own receipt and does not alter
 the numerical execution evidence. Payload times omit orchestration and
 transport, and do not establish training speedup.
+
+## Physical owners and resource lifecycle
+
+The separately frozen [two-owner experiment](../two_owner_replay/README.zh-CN.md)
+completed actual Gram and action computations on two physical hosts. It checks
+ten archived stages and thirty global RHS using the actual returned actions.
+It reuses frozen next-step value matrices; it is not a distributed backward
+recursion or new model-quality experiment. Its transfer accounting includes
+the action vectors returned for independent verification.
+
+[COLAB_RECEIPT.json](COLAB_RECEIPT.json) retains the latest resource observations
+without rewriting the original execution result. The last confirmed dedicated
+kernel observation was idle with one unidentified client connection. No DELETE
+was submitted. A later read-only lifecycle probe has an unresolved original
+launch identity after SSH deadlines; it was not replayed under a new key.
+
+The [independently reviewed cleanup helper](KERNEL_CLEANUP_INDEPENDENT_REVIEW.md)
+passes 22 local mock tests and preserves monotone no-replay state. The earlier
+live inspection binds an older source and plan. The new source is not live
+qualified, and correctly rejects the old plan's source hash. Source repair and
+actual resource release are separate outcomes.
