@@ -28,6 +28,14 @@ use crate::final_use_authorizer::with_authorized_neuron_batch;
 mod feature_plan_v2;
 pub use feature_plan_v2::NeuronFeaturePlanV2;
 
+#[path = "neuron_feature_control_v2.rs"]
+mod feature_control_v2;
+pub use feature_control_v2::NeuronFeatureBackendV2;
+pub use feature_control_v2::NeuronFeatureControlErrorV2;
+pub use feature_control_v2::NeuronFeatureDispatchV2;
+pub use feature_control_v2::NeuronFeatureObservedV2;
+pub use feature_control_v2::recover_neuron_feature_v2;
+
 const MAX_BATCH: usize = 256;
 const MAX_DIM: usize = 4096;
 const MAX_WIDTH: usize = 512;
@@ -500,8 +508,6 @@ impl NeuronMicrobatchWorkerV1 {
         if observed.len() != plan.heads.len() {
             return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
         }
-        let mut digest_bytes = b"hepta.neuron.microbatch-execution.v1\0".to_vec();
-        digest_bytes.extend_from_slice(plan.digest.as_array());
         let mut latencies = Vec::with_capacity(observed.len());
         for (head, output) in plan.heads.iter().zip(&observed) {
             if output.request_id != head.request_id
@@ -516,17 +522,9 @@ impl NeuronMicrobatchWorkerV1 {
             {
                 return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
             }
-            add_name(&mut digest_bytes, output.request_id.as_str());
-            digest_bytes.extend_from_slice(output.head_digest.as_array());
-            for array in [&output.drive_q24, &output.prediction_q24] {
-                digest_bytes.extend_from_slice(&(array.len() as u64).to_be_bytes());
-                for value in array {
-                    digest_bytes.extend_from_slice(&value.to_be_bytes());
-                }
-            }
             latencies.push(output.elapsed_micros);
         }
-        let digest = Digest32::of_bytes(&digest_bytes);
+        let digest = execution_digest(plan.digest, &observed);
         latencies.sort_unstable();
         let percentile = |ppm: usize| -> u64 {
             let index = (latencies.len() * ppm).div_ceil(100).saturating_sub(1);
@@ -562,6 +560,22 @@ impl NeuronMicrobatchWorkerV1 {
             authority: AuthorityPosture::DENY_ALL,
         })
     }
+}
+
+fn execution_digest(plan_digest: Digest32, outputs: &[NeuronBatchHeadResultV1]) -> Digest32 {
+    let mut bytes = b"hepta.neuron.microbatch-execution.v1\0".to_vec();
+    bytes.extend_from_slice(plan_digest.as_array());
+    for output in outputs {
+        add_name(&mut bytes, output.request_id.as_str());
+        bytes.extend_from_slice(output.head_digest.as_array());
+        for array in [&output.drive_q24, &output.prediction_q24] {
+            bytes.extend_from_slice(&(array.len() as u64).to_be_bytes());
+            for value in array {
+                bytes.extend_from_slice(&value.to_be_bytes());
+            }
+        }
+    }
+    Digest32::of_bytes(&bytes)
 }
 
 fn system_unix_ms() -> Result<u64, NeuronMicrobatchErrorV1> {
