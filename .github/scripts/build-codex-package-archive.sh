@@ -212,4 +212,5 @@ if ((${#resource_args[@]} > 0)); then
 fi
 python_args+=(--force)
 
-"$python_bin" "${python_args[@]}"
+# Bind version and resource discovery to the repository used by this helper.
+CODEX_REPO_ROOT="$repo_root" "$python_bin" "${python_args[@]}"
