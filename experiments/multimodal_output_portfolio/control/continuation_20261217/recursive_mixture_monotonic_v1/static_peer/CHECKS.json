@@ -1,0 +1,279 @@
+{
+  "schema": "hepta.recursive-mixture-monotonic.static-delta-peer.v1",
+  "old_source": {
+    "bytes": 15675,
+    "git_blob": "37f1285dbcd068e8d5d916e04cfc10b00513cbdb",
+    "sha256": "f6ce615e6e47f5f8efc9a7c9993695022c1f58eb863ed746fd77ddeb009eafa1"
+  },
+  "new_source": {
+    "name": "verify_mixture.py",
+    "bytes": 16095,
+    "sha256": "efe91f1951d82f2951920b22a4a0f03b6822a79762152e0f8835e97aa9bbe17f",
+    "git_blob": "4ac47870d2a8e6890ee9a21ef946bff1126232f7"
+  },
+  "replacements": [
+    {
+      "before": "            conditions.append(established)\n            lipschitz =",
+      "after": "            conditions.append(established)\n            gap_established = established and quality_valid and selected_matches\n            lipschitz ="
+    },
+    {
+      "before": "                \"continuous_optimum_minus_dyadic_value_upper_bound\": pair(gap)}",
+      "after": "                \"frozen_controller_dyadic_optimum_established\": gap_established,\n                \"candidate_rounding_expression\": pair(gap),\n                \"continuous_optimum_minus_dyadic_value_upper_bound\": pair(gap) if gap_established else None}"
+    },
+    {
+      "before": "                    \"cohort_continuous_to_dyadic_optimality_gap_upper_bound\": pair(totals[domain, name])})",
+      "after": "                    \"optimality_gap_established\": established,\n                    \"candidate_rounding_expression\": pair(totals[domain, name]),\n                    \"cohort_continuous_to_dyadic_optimality_gap_upper_bound\": pair(totals[domain, name]) if established else None})"
+    }
+  ],
+  "checks": [
+    {
+      "label": "single_forward_0",
+      "passed": true
+    },
+    {
+      "label": "single_forward_1",
+      "passed": true
+    },
+    {
+      "label": "single_forward_2",
+      "passed": true
+    },
+    {
+      "label": "entire_forward_equal",
+      "passed": true
+    },
+    {
+      "label": "single_reverse_2",
+      "passed": true
+    },
+    {
+      "label": "single_reverse_1",
+      "passed": true
+    },
+    {
+      "label": "single_reverse_0",
+      "passed": true
+    },
+    {
+      "label": "entire_reverse_equal",
+      "passed": true
+    },
+    {
+      "label": "process_only_identity_cascade_forward",
+      "passed": true
+    },
+    {
+      "label": "process_only_identity_cascade_reverse",
+      "passed": true
+    },
+    {
+      "label": "input_unchanged_identity",
+      "passed": true
+    },
+    {
+      "label": "theory_unchanged_identity",
+      "passed": true
+    },
+    {
+      "label": "isolated_frozen_argv",
+      "passed": true
+    },
+    {
+      "label": "source_arg_identity",
+      "passed": true
+    }
+  ],
+  "finite_math_checks": {
+    "schema": "hepta.two-column-recursive-monotonicity.finite-fraction-checks.v1",
+    "checks": [
+      {
+        "name": "same_marginal_mean",
+        "lhs": [
+          "1",
+          "2"
+        ],
+        "rhs": [
+          "1",
+          "2"
+        ],
+        "passed": true
+      },
+      {
+        "name": "same_marginal_second",
+        "lhs": [
+          "3",
+          "8"
+        ],
+        "rhs": [
+          "3",
+          "8"
+        ],
+        "passed": true
+      },
+      {
+        "name": "hidden_value",
+        "lhs": [
+          "15",
+          "32"
+        ],
+        "rhs": [
+          "15",
+          "32"
+        ],
+        "passed": true
+      },
+      {
+        "name": "A_child",
+        "lhs": [
+          "1",
+          "2"
+        ],
+        "rhs": [
+          "1",
+          "2"
+        ],
+        "passed": true
+      },
+      {
+        "name": "B_child",
+        "lhs": [
+          "7",
+          "16"
+        ],
+        "rhs": [
+          "7",
+          "16"
+        ],
+        "passed": true
+      },
+      {
+        "name": "visible_child_variance",
+        "lhs": [
+          "1",
+          "1024"
+        ],
+        "rhs": [
+          "1",
+          "1024"
+        ],
+        "passed": true
+      },
+      {
+        "name": "visible_value",
+        "lhs": [
+          "1919",
+          "4096"
+        ],
+        "rhs": [
+          "1919",
+          "4096"
+        ],
+        "passed": true
+      },
+      {
+        "name": "information_difference",
+        "lhs": [
+          "-1",
+          "4096"
+        ],
+        "rhs": [
+          "-1",
+          "4096"
+        ],
+        "passed": true
+      },
+      {
+        "name": "N_mod3",
+        "lhs": 1,
+        "rhs": 1,
+        "passed": true
+      },
+      {
+        "name": "ceil_grid_error",
+        "lhs": [
+          "1",
+          "27670116110564327424"
+        ],
+        "rhs": [
+          "1",
+          "27670116110564327424"
+        ],
+        "passed": true
+      },
+      {
+        "name": "singleton_dyadic_infeasible",
+        "lhs": true,
+        "rhs": true,
+        "passed": true
+      },
+      {
+        "name": "rounding_error_strict_bound",
+        "lhs": true,
+        "rhs": true,
+        "passed": true
+      },
+      {
+        "name": "error_feasibility_endpoint",
+        "lhs": [
+          "3",
+          "4"
+        ],
+        "rhs": [
+          "3",
+          "4"
+        ],
+        "passed": true
+      },
+      {
+        "name": "all_error_outside_U",
+        "lhs": true,
+        "rhs": true,
+        "passed": true
+      },
+      {
+        "name": "root_strict_factor",
+        "lhs": [
+          "1",
+          "2"
+        ],
+        "rhs": [
+          "1",
+          "2"
+        ],
+        "passed": true
+      },
+      {
+        "name": "root_upper_factor",
+        "lhs": [
+          "3",
+          "2"
+        ],
+        "rhs": [
+          "3",
+          "2"
+        ],
+        "passed": true
+      },
+      {
+        "name": "implicit_K_factor",
+        "lhs": [
+          "32",
+          "27"
+        ],
+        "rhs": [
+          "32",
+          "27"
+        ],
+        "passed": true
+      }
+    ],
+    "checks_total": 17,
+    "all_passed": true,
+    "frozen_actual_inputs_evaluated": false,
+    "new_optimizer_or_scientific_source_execution": false
+  },
+  "all_passed": true,
+  "source_execution": false,
+  "ast": false,
+  "new_derivative_condition_evaluation": false
+}

@@ -1,0 +1,238 @@
+{
+  "no_source_execution": true,
+  "schema": "hepta.preparation.exact-text-deltas.v1",
+  "stager": {
+    "base": {
+      "bytes": 13058,
+      "git_blob": "30e78e00e575d073ca50ed6c7d7fac4410584118",
+      "sha256": "0c47025d03e7be10ab7db87d187a94764d76ebf1ebe61dd11109e5c93c17a4f1"
+    },
+    "changes": [
+      {
+        "after": "",
+        "before": "import lzma\n",
+        "new_end": 152,
+        "new_start": 152,
+        "old_end": 164,
+        "old_start": 152
+      },
+      {
+        "after": "import zlib\n",
+        "before": "",
+        "new_end": 279,
+        "new_start": 267,
+        "old_end": 279,
+        "old_start": 279
+      },
+      {
+        "after": "TASK = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-p50-dyadic64-real-tree-677d-v1')\n",
+        "before": "TASK = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1')\n",
+        "new_end": 362,
+        "new_start": 280,
+        "old_end": 376,
+        "old_start": 280
+      },
+      {
+        "after": "    'failed59': '/home/qian-qi/HeptaRuntimeTasks/ndu-audio-bias-inverse-failed59-xz-20261218-v1/originals_59_failed_prefix.zip.xz'}\n",
+        "before": "    'failed59': '/home/qian-qi/HeptaRuntimeTasks/ndu-audio-bias-inverse-failed59-xz-20261218-v1/originals_59_failed_prefix.zip.xz',\n    'recovery44': '/home/qian-qi/HeptaRuntimeTasks/ndu-audio-bias-inverse-recovery44-xz-20261218-v1/originals_44_recovery.zip.xz'}\n",
+        "new_end": 779,
+        "new_start": 647,
+        "old_end": 924,
+        "old_start": 661
+      },
+      {
+        "after": "REPORT = {'schema': 'hepta.fixed677d.episode-tree-desktop-staging.v1', 'complete': False,\n",
+        "before": "REPORT = {'schema': 'hepta.shared-audio-fixed55-desktop-staging.v1', 'complete': False,\n",
+        "new_end": 931,
+        "new_start": 841,
+        "old_end": 1074,
+        "old_start": 986
+      },
+      {
+        "after": "    need(sum(x['bytes'] for x in WRITES.values())+len(body) <= 16 << 20, 'staging total file budget')\n",
+        "before": "    need(sum(x['bytes'] for x in WRITES.values())+len(body) <= 40 << 20, 'staging total file budget')\n",
+        "new_end": 3551,
+        "new_start": 3449,
+        "old_end": 3694,
+        "old_start": 3592
+      },
+      {
+        "after": "def unpack_wire(raw):\n    wire = parse(raw)\n    need(set(wire) == {'schema','compression','compressed','expanded','payload_base64'}\n         and wire['schema'] == 'hepta.fixed677d.episode-tree-stage-wire.v1'\n         and wire['compression'] == 'zlib-single-stream', 'explicit bounded normal-stdin envelope')\n    compressed = base64.b64decode(wire['payload_base64'], validate=True)\n    pin = wire['compressed']\n    need(type(pin['bytes']) is int and len(compressed) == pin['bytes'] <= 1 << 20\n         and sha(compressed) == pin['sha256']\n         and hashlib.sha1(b'blob '+str(len(compressed)).encode()+b'\\0'+compressed).hexdigest() == pin['git_blob'],\n         'complete compressed input identity')\n    decoder = zlib.decompressobj()\n    expanded = decoder.decompress(compressed, (2 << 20)+1)\n    pin = wire['expanded']\n    need(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail\n         and type(pin['bytes']) is int and len(expanded) == pin['bytes'] <= 2 << 20\n         and sha(expanded) == pin['sha256']\n         and hashlib.sha1(b'blob '+str(len(expanded)).encode()+b'\\0'+expanded).hexdigest() == pin['git_blob'],\n         'single complete bounded expanded input identity')\n    REPORT.update(wire_input_bytes=len(raw), wire_input_sha256=sha(raw),\n                  expanded_staging_input=pin, staged_input_original_is_expanded=True)\n    return expanded\n",
+        "before": "def extract_failed(spec, compressed):\n    item = spec['archives']['failed59']\n    decoder = lzma.LZMADecompressor(format=lzma.FORMAT_XZ, memlimit=64 << 20)\n    raw = decoder.decompress(compressed, max_length=item['zip_bytes']+1)\n    need(decoder.eof and not decoder.unused_data and len(raw) == item['zip_bytes']\n         and sha(raw) == item['zip_sha256'], 'fixed59 XZ single stream and whole ZIP SHA')\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        infos = archive.infolist()\n        need(len(infos) == len({i.filename for i in infos}) == 59 and not archive.comment\n             and {i.filename for i in infos} == set(item['files']), 'exact failed59 namespace')\n        for info in infos:\n            clock(); name = info.filename; pin = item['files'][name]\n            need(not info.is_dir() and not name.startswith('/') and '..' not in Path(name).parts\n                 and '\\\\' not in name and not info.flag_bits & 1 and not info.extra and not info.comment\n                 and not stat.S_ISLNK(info.external_attr >> 16) and info.compress_type == zipfile.ZIP_STORED\n                 and info.file_size == pin['bytes'] <= 4 << 20, 'bounded regular stored member')\n            body = archive.read(info)\n            need(len(body) == pin['bytes'] and sha(body) == pin['sha256'], 'original59 CRC/SHA')\n            write('failed59/'+name, body)\n    need(sum(x['bytes'] for x in item['files'].values()) == item['business_bytes'], 'all59 total')\n",
+        "new_end": 5825,
+        "new_start": 4445,
+        "old_end": 6046,
+        "old_start": 4588
+      },
+      {
+        "after": "    need(config['schema'] == 'hepta.fixed677d.episode-tree-desktop-stage-input.v1'\n",
+        "before": "    need(config['schema'] == 'hepta.shared-audio-fixed55-desktop-stage-input.v1'\n",
+        "new_end": 6153,
+        "new_start": 6070,
+        "old_end": 6372,
+        "old_start": 6291
+      },
+      {
+        "after": "    write('STAGING_INPUT.original.json', input_raw, 2 << 20)\n    for name in ('tmp', 'home', 'archives', 'evidence', 'sources', 'bank', 'data'):\n",
+        "before": "    write('STAGING_INPUT.original.json', input_raw, 1 << 20)\n    for name in ('tmp', 'home', 'archives', 'evidence', 'sources', 'bank'):\n",
+        "new_end": 6840,
+        "new_start": 6695,
+        "old_end": 7051,
+        "old_start": 6914
+      },
+      {
+        "after": "    need(len(payloads) == len({x['name'] for x in payloads}) == 14, 'fourteen frozen payloads')\n",
+        "before": "    need(len(payloads) == len({x['name'] for x in payloads}) == 23, 'twenty-three frozen small payloads')\n",
+        "new_end": 7023,
+        "new_start": 6927,
+        "old_end": 7244,
+        "old_start": 7138
+      },
+      {
+        "after": "        cap = (1 << 20) if item['name'] == 'archives/controller_data.zip' else 131072\n        need(len(body) == item['bytes'] <= cap and sha(body) == item['sha256']\n             and hashlib.sha1(b'blob '+str(len(body)).encode()+b'\\0'+body).hexdigest() == item['git_blob'],\n             'complete inline byte identity')\n        write(item['name'], body, cap)\n",
+        "before": "        need(len(body) == item['bytes'] <= 131072 and sha(body) == item['sha256'], 'complete inline byte identity')\n        write(item['name'], body, 131072)\n",
+        "new_end": 7470,
+        "new_start": 7112,
+        "old_end": 7491,
+        "old_start": 7333
+      },
+      {
+        "after": "    read(TASK/'runner.py', config['runner'], 65536)\n",
+        "before": "    read(TASK/'runner.py', config['runner'], 98304)\n",
+        "new_end": 7596,
+        "new_start": 7544,
+        "old_end": 7617,
+        "old_start": 7565
+      },
+      {
+        "after": "                'evidence/runtime_lock.original.json', 'archives/controller_data.zip'}\n    expected |= {'sources/'+name+'.py' for name in spec['sources']}\n    need(set(x['name'] for x in payloads) == expected and len(spec['sources']) == 7,\n         'only authorized seven-module staging namespace')\n",
+        "before": "                'sources/audio_bias_exact.py', 'evidence/runtime_lock.original.json'}\n    expected |= {str(Path(x['path']).relative_to(TASK)) for x in spec['roles'].values()\n                 if x['carrier'] == 'engineering'}\n    need(set(x['name'] for x in payloads) == expected, 'only the exact authorized staging namespace')\n",
+        "new_end": 7982,
+        "new_start": 7683,
+        "old_end": 8031,
+        "old_start": 7704
+      },
+      {
+        "after": "         and spec['bank_root'] == str(TASK/'bank')\n         and set(spec['data']) == {'controller','public_mapping','feature_mapping','exp_cache','archive'},\n         'fixed train-only task/data roles')\n    for name, item in spec['sources'].items():\n        need(item['path'] == str(TASK/'sources'/(name+'.py')), 'fixed module path')\n        body = read(item['path'], item, 65536)\n        need(hashlib.sha1(b'blob '+str(len(body)).encode()+b'\\0'+body).hexdigest() == item['git_blob'],\n             'every staged module has original full Git identity')\n    item = spec['data']['archive']\n    need(item['path'] == str(TASK/'archives/originals_59_failed_prefix.zip.xz')\n         and item['bytes'] == 3961184\n         and item['sha256'] == '27a5632dddea320ed38e48bc64d1fa57162f48482e750319930e97e25a82b130',\n         'only original failed59 transport is copied')\n    compressed = read(ARCHIVES['failed59'], item, 4 << 20)\n    write('archives/originals_59_failed_prefix.zip.xz', compressed)\n    bundle = spec['metadata_bundle']\n    need(bundle['path'] == str(TASK/'archives/controller_data.zip') and bundle['bytes'] == 551281\n         and bundle['sha256'] == '7a6978477e8756eb8ac333cc77d059357c688a3f2a50aa3f806f3b977e1b0067',\n         'fixed four-original metadata bundle')\n    body = read(bundle['path'], bundle, 1 << 20)\n    selected = {key: spec['data'][key] for key in ('controller','public_mapping','feature_mapping','exp_cache')}\n    need(sum(x['bytes'] for x in selected.values()) == 2605046, 'four original expanded byte count')\n    with zipfile.ZipFile(io.BytesIO(body)) as archive:\n        infos = archive.infolist()\n        need(len(infos) == len({x.filename for x in infos}) == 4 and not archive.comment\n             and {x.filename for x in infos} == {'data/'+key+'.json' for key in selected},\n             'exact four-file metadata namespace')\n        for info in infos:\n            key = info.filename[len('data/'):-len('.json')]\n            pin = selected[key]\n            need(pin['path'] == str(TASK/info.filename) and not info.is_dir()\n                 and not info.flag_bits & 1 and not info.extra and not info.comment\n                 and not stat.S_ISLNK(info.external_attr >> 16)\n                 and info.compress_type == zipfile.ZIP_DEFLATED and info.file_size == pin['bytes'] <= 4 << 20,\n                 'bounded original metadata member')\n            raw = archive.read(info)\n            need(len(raw) == pin['bytes'] and sha(raw) == pin['sha256']\n                 and hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\\0'+raw).hexdigest() == pin['git_blob'],\n                 'complete metadata CRC/SHA/Git identity')\n            write(info.filename, raw)\n",
+        "before": "         and len(spec['roles']) == 68 and sum(x['bytes'] for x in spec['roles'].values()) == 20294471,\n         'fixed55 original64 plus four saved-data evidence roles')\n    for key, item in spec['archives'].items():\n        compressed = read(ARCHIVES[key], item, 8 << 20)\n        write(str(Path(item['path']).relative_to(TASK)), compressed, 8 << 20)\n        if key == 'failed59': extract_failed(spec, compressed)\n",
+        "new_end": 10746,
+        "new_start": 8068,
+        "old_end": 8531,
+        "old_start": 8117
+      },
+      {
+        "after": "    need(len(bank) == 73 and sum(x['bytes'] for x in bank.values()) == 925649\n         and bank['BANK_MANIFEST.json']['sha256'] == '909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c',\n         'original train-only73 bank bytes')\n",
+        "before": "    need(len(bank) == 145 and sum(x['bytes'] for x in bank.values()) == 1789527, 'original145 bank bytes')\n",
+        "new_end": 11090,
+        "new_start": 10846,
+        "old_end": 8738,
+        "old_start": 8631
+      },
+      {
+        "after": "        read(TASK/item['name'], item, 1 << 20)\n",
+        "before": "        read(TASK/item['name'], item, 131072)\n",
+        "new_end": 11654,
+        "new_start": 11607,
+        "old_end": 9301,
+        "old_start": 9255
+      },
+      {
+        "after": "    environment = {'schema': 'hepta.fixed677d.episode-tree-existing-desktop-runtime.v1', 'complete': True,\n",
+        "before": "    environment = {'schema': 'hepta.shared-audio-fixed55-existing-desktop-runtime.v1', 'complete': True,\n",
+        "new_end": 11800,
+        "new_start": 11693,
+        "old_end": 9445,
+        "old_start": 9340
+      },
+      {
+        "after": "        'fresh_complete_conditional_column_laws_still_required': True}\n",
+        "before": "        'fresh_full_baseline_required_before_saved_word_installation': True}\n",
+        "new_end": 12295,
+        "new_start": 12224,
+        "old_end": 9946,
+        "old_start": 9869
+      },
+      {
+        "after": "            need(rel in WRITES, 'no extra staged files'); read(path, WRITES[rel], 4 << 20)\n    need(len(WRITES) == 95 and sum(x['bytes'] for x in WRITES.values()) < 16 << 20,\n         '95 observed files before final staging report, no extracted59 or dev inputs')\n",
+        "before": "            need(rel in WRITES, 'no extra staged files'); read(path, WRITES[rel], 8 << 20)\n    need(len(WRITES) < 256 and sum(x['bytes'] for x in WRITES.values()) < 40 << 20, 'bounded staged inventory')\n",
+        "new_end": 12881,
+        "new_start": 12618,
+        "old_end": 10472,
+        "old_start": 10269
+      },
+      {
+        "after": "        need(len(raw) <= 1 << 20 and sha(raw) == args.input_sha256, 'full frozen normal stdin')\n        prepare(args, unpack_wire(raw)); code = 0\n",
+        "before": "        need(len(raw) <= 1 << 20 and sha(raw) == args.input_sha256, 'full frozen staging stdin')\n        prepare(args, raw); code = 0\n",
+        "new_end": 14478,
+        "new_start": 14332,
+        "old_end": 12057,
+        "old_start": 11923
+      }
+    ],
+    "postimage": {
+      "bytes": 15479,
+      "git_blob": "53fea8dd139fe8192bf011896e157dbb06ff7932",
+      "sha256": "c3aeeae8bf7538949194ad9086fe55188004a92be64fa4bbbe80db929e343e45"
+    }
+  },
+  "tree_append": {
+    "base": {
+      "bytes": 24665,
+      "git_blob": "ae8ae423f7811f6b896e9da2039fe07a426b9b0f",
+      "sha256": "d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d"
+    },
+    "changes": [
+      {
+        "after": "\n\n# Separate policy profile. All preceding 474 lines retain their original bytes.\nfrom episode_policy_adapter import EpisodePolicyAdapter, PROFILE as EPISODE_PROFILE\n\n\n@torch.no_grad()\ndef build_tree_episode_column(model, embedding, mask, adapter, source_result,\n                              shared_reference, shared_counts):\n    # Targets, context labels, promises and hidden chance signs are not adapter inputs.\n    codec.need(type(adapter) is EpisodePolicyAdapter, \"fixed episode adapter\")\n    payloads, nodes, leaves, branches, events = [], [], [], [], []\n    h0 = model.initial(embedding, mask)\n    c = h0.detach().clone()\n    c_words = tensor_words(c)\n    codec.need(len(c_words) == 64 and bool(torch.isfinite(c).all()), \"finite persistent encoder memory\")\n    requested = tuple(bool(v) for v in mask.tolist())\n    root_key = (tensor_words(h0), tensor_words(mask))\n\n    def output(index):\n        p = payloads[index]\n        return (p[\"mode\"], p[\"raw\"], p[\"decoded\"][0], p[\"decoded\"][2], p[\"complete\"])\n\n    def event(kind, before, after, current, history, action=None, parent_action=None):\n        meta = adapter.metadata(after)\n        record = {k: meta[k] for k in (\n            \"profile\", \"plan_id\", \"domain\", \"private_column_id\", \"phase\",\n            \"remaining_refines\", \"pending_action\", \"public_event_schema\",\n            \"public_event_sha256\", \"preaction_source_outcome\", \"preaction_source_call_cap\")}\n        record.update({\"kind\": kind, \"before_phase\": None if before is None else before.phase,\n                       \"before_public_event_sha256\": None if before is None else\n                           codec.digest(before.event_frame),\n                       \"action\": action, \"parent_action_event\": parent_action,\n                       \"initial_payload_ids\": [0, 1, 2, 3],\n                       \"history_action_payload_ids\": [list(v) for v in history],\n                       \"current_payload_ids\": list(current),\n                       \"terminal_kind\": (\"STOP\" if action == 4 else \"BUDGET_EXHAUSTED\")\n                           if kind == \"TERMINAL\" else None,\n                       \"promise_value\": None, \"promise_value_not_yet_installed\": True})\n        events.append(record)\n        return len(events) - 1\n\n    def emission(h, mode, sigma):\n        codec.need(tensor_words(c) == c_words, \"persistent encoder memory unchanged\")\n        decoder_state = c if mode == 0 else h\n        head = model.head(decoder_state, mode, sigma)\n        codec.need(bool(torch.isfinite(head).all()), \"finite actual head\")\n        values = codec.utf8_tokens((head[i].tolist() for i in range(64))) if mode == 0 else head.tolist()\n        raw = codec.emit(mode, values)\n        decoded = codec.decode(mode, raw)\n        observation = codec.feedback(mode, decoded)\n        index = len(payloads)\n        payloads.append({\"mode\": mode, \"raw\": raw, \"decoded\": decoded,\n                         \"complete\": codec.output_complete(mode, decoded),\n                         \"feedback\": observation, \"sha256\": codec.digest(raw),\n                         \"head_sha256\": codec.digest(tensor_words(head)),\n                         \"emission_public_state_f32_hex\": tensor_words(h).hex(),\n                         \"model_head_argument_state_f32_hex\": tensor_words(decoder_state).hex(),\n                         \"text_uses_encoder_memory\": mode == 0})\n        return index\n\n\n    def node(h, remaining, key, current, state, observed_event):\n        complete = tuple(payloads[i][\"complete\"] for i in current)\n        legal = legal_actions(requested, complete, remaining)\n        codec.need(legal, \"nonterminal public menu is nonempty\")\n        # Original NN call is a reference observation, never the operative column counts.\n        p = model.policy(h, remaining, mask)\n        reference_counts, reference_probabilities = integer_policy(p, legal)\n        actual = (tensor_words(h), tensor_words(p), tuple(reference_counts), legal, complete)\n        previous = shared_reference.setdefault(key, actual)\n        codec.need(previous == actual, \"same public history has same reference NN actor\")\n        counts = adapter.counts(state, actual[0], remaining, tensor_words(mask), complete, legal)\n        meta = adapter.metadata(state)\n        actor_key = state.public_key if adapter.domain == \"public_history\" else state.feature_key\n        control_key = (meta[\"plan_id\"], adapter.domain, meta[\"private_column_id\"], actor_key)\n        old_counts = shared_counts.setdefault(control_key, counts)\n        codec.need(old_counts == counts, \"one column and observation have one count row\")\n        nodes.append({\"public_history_sha256\": public_digest(key),\n                      \"state_f32_hex\": actual[0].hex(),\n                      \"reference_policy_f32_hex\": actual[1].hex(),\n                      \"reference_normalized_probabilities\": reference_probabilities,\n                      \"reference_integer_counts\": reference_counts,\n                      \"policy_source\": \"persistent_episode_column\",\n                      \"integer_counts\": list(counts),\n                      \"exact_action_probabilities\": [pair(F(v, 16)) for v in counts],\n                      \"remaining_refines\": remaining, \"legal_actions\": list(legal),\n                      \"completed_modalities\": list(complete),\n                      \"encoder_memory_f32_sha256\": codec.digest(c_words),\n                      \"actor_feature_key_hex\": state.feature_key,\n                      \"private_column_id\": meta[\"private_column_id\"],\n                      \"observation_event\": observed_event,\n                      \"action_events\": [None] * 5})\n        return counts, legal, len(nodes) - 1\n\n    def action_state(state, h, remaining, current, history, action, node_index):\n        complete = tuple(payloads[i][\"complete\"] for i in current)\n        legal = legal_actions(requested, complete, remaining)\n        pending = adapter.branch(state, tensor_words(h), remaining, tensor_words(mask),\n                                 complete, legal, action)\n        index = event(\"ACTION\", state, pending, current, history, action)\n        nodes[node_index][\"action_events\"][action] = index\n        return pending, index\n\n    def terminal(pending, current, history, action, action_event, last,\n                 count, depth, audit_path):\n        done = adapter.observe_terminal(pending, tuple(output(i) for i in current),\n                                        None if last is None else output(last))\n        index = event(\"TERMINAL\", pending, done, current, history, action, action_event)\n        leaves.append({\"payload_ids\": list(current), \"count\": count, \"depth\": depth,\n                       \"path\": audit_path, \"path_is_hidden_enumeration_not_observation\": True,\n                       \"terminal_event\": index})\n        return len(leaves) - 1\n\n    initial = [emission(h0, m, 0) for m in range(4)]\n    root_state = adapter.begin(tensor_words(h0), tensor_words(mask),\n                               tuple(output(i) for i in initial), source_result)\n    begin_event = event(\"BEGIN\", None, root_state, initial, ())\n    k, root_legal, root_node = node(h0, 2, root_key, initial, root_state, begin_event)\n    pending, act_event = action_state(root_state, h0, 2, initial, (), 4, root_node)\n    terminal(pending, initial, (), 4, act_event, None, 64*k[4], 0, [\"STOP\"])\n    for a in range(4):\n        first_pending, first_action_event = action_state(\n            root_state, h0, 2, initial, (), a, root_node)\n        for s in (-1, 1):\n            first = emission(h0, a, s)\n            current = list(initial)\n            current[a] = first\n            observation = h0.new_tensor(payloads[first][\"feedback\"])\n            h1 = model.advance(h0, a, observation, 1, mask)\n            key = root_key + (a, payloads[first][\"raw\"])\n            history = ((a, first),)\n            child_state = adapter.observe(first_pending, tensor_words(h1),\n                                          tensor_words(mask), output(first))\n            observed_event = event(\"OBSERVE\", first_pending, child_state, current,\n                                   history, a, first_action_event)\n            ell, next_legal, child_node = node(h1, 1, key, current, child_state, observed_event)\n            pending, act_event = action_state(child_state, h1, 1, current, history, 4, child_node)\n            stop_index = terminal(pending, current, history, 4, act_event, None,\n                                  2*k[a]*ell[4], 1, [a, s, \"STOP\"])\n            continuation = []\n            for b in range(4):\n                last_pending, last_action_event = action_state(\n                    child_state, h1, 1, current, history, b, child_node)\n                indices = []\n                for t in (-1, 1):\n                    last = emission(h1, b, t)\n                    final_media = list(current)\n                    final_media[b] = last\n                    indices.append(terminal(last_pending, final_media, history + ((b, last),),\n                                            b, last_action_event, last, k[a]*ell[b],\n                                            2, [a, s, b, t]))\n                continuation.append(indices)\n            branches.append({\"first_action\": a, \"public_key\": key,\n                             \"legal_actions\": list(next_legal), \"policy_node\": child_node,\n                             \"first_payload_id\": first, \"observation_event\": observed_event,\n                             \"stop_leaf\": stop_index, \"refine_leaves\": continuation})\n    codec.need(len(payloads) == 76 and len(nodes) == 9 and len(leaves) == 73\n               and len(events) == 127 and sum(x[\"count\"] for x in leaves) == 1024\n               and all(all(type(v) is int for v in n[\"action_events\"]) for n in nodes),\n               \"complete conditional-column tree and events\")\n    for leaf in leaves:\n        complete = all(not requested[m] or payloads[i][\"complete\"]\n                       for m, i in enumerate(leaf[\"payload_ids\"]))\n        leaf[\"structural_complete\"] = complete\n        leaf[\"terminal_status\"] = (\"complete\" if complete else\n                                   \"horizon_failure\" if leaf[\"depth\"] == 2 else \"illegal_stop\")\n        codec.need(leaf[\"depth\"] == 2 or not leaf[\"count\"] or complete,\n                   \"positive STOP requires all requested content complete\")\n    codec.need(tensor_words(c) == c_words, \"persistent encoder memory final equality\")\n    return {\"decoder_route\": \"text-initial-memory-v1\", \"policy_route\": EPISODE_PROFILE,\n            \"encoder_memory\": {\"f32_hex\": c_words.hex(), \"sha256\": codec.digest(c_words),\n                               \"source\": \"same tree model.initial output before actions\",\n                               \"policy_reads_memory_as_extra_feature\": False},\n            \"root_key\": root_key, \"root_legal_actions\": root_legal,\n            \"requested_modalities\": requested, \"payloads\": payloads, \"nodes\": nodes,\n            \"leaves\": leaves, \"branches\": branches, \"controller_events\": events,\n            \"controller\": adapter.metadata(root_state)}\n\n\ndef episode_column_tree_record(tree):\n    codec.need(tree[\"policy_route\"] == EPISODE_PROFILE, \"explicit episode-column route\")\n    record = text_memory_tree_record(tree)\n    record.update({\"schema\": \"neural-media-episode-column-tree-v1\",\n                   \"policy_route\": EPISODE_PROFILE, \"controller\": tree[\"controller\"],\n                   \"markov_state\": \"encoder c/current h plus complete public events and persistent private J; counts use the declared public_history or actor_feature domain; only the reference NN is h-based\",\n                   \"controller_events\": tree[\"controller_events\"],\n                   \"payloads_fully_saved\": True, \"payload_storage\": \"inline_raw_hex\",\n                   \"root_mask_f32_hex\": tensor_words_mask(tree),\n                   \"private_column_conditioned_law\": True,\n                   \"public_observation_uses_full_framed_bytes\": True,\n                   \"public_event_hash_is_only_an_index\": True,\n                   \"phase_is_not_a_positive_time_utility_step\": True,\n                   \"new_recursive_utility_evaluations\": 0,\n                   \"new_entropy_calls\": 0, \"reference_policy_calls\": 9,\n                   \"column_act_calls_for_enumeration\": 45,\n                   \"economic_fee_schedule\": {\"startup_left\": [\"10\", \"64\"],\n                                             \"first_generation_right\": [\"5\", \"64\"],\n                                             \"second_generation_right\": [\"4\", \"64\"]},\n                   \"physical_elapsed_time_measured\": None,\n                   \"promise_values_installed\": False})\n    for actual, saved in zip(tree[\"payloads\"], record[\"payloads\"]):\n        saved[\"raw_hex\"] = actual[\"raw\"].hex()\n    decision_edges, physical_edges = [], []\n    events = tree[\"controller_events\"]\n    for node in tree[\"nodes\"]:\n        for action, action_event in enumerate(node[\"action_events\"]):\n            decision_edges.append({\"from_observation_event\": node[\"observation_event\"],\n                                   \"to_action_event\": action_event, \"action\": action,\n                                   \"physical_probability\": pair(F(node[\"integer_counts\"][action], 16))})\n            outcomes = [i for i, event in enumerate(events)\n                        if event[\"parent_action_event\"] == action_event]\n            codec.need(len(outcomes) == (1 if action == 4 else 2),\n                       \"explicit_complete_action_conditional_outcomes\")\n            for outcome in outcomes:\n                physical_edges.append({\n                    \"from_action_event\": action_event, \"to_observation_or_terminal_event\": outcome,\n                    \"physical_probability\": pair(F(1, len(outcomes))),\n                    \"action_step\": \"STOP\" if action == 4 else \"GENERATION\",\n                    \"right_fee\": [\"0\", \"1\"] if action == 4 else\n                        ([\"5\", \"64\"] if node[\"remaining_refines\"] == 2 else [\"4\", \"64\"]),\n                    \"duration_seconds_measured\": None})\n    codec.need(len(decision_edges) == 45 and len(physical_edges) == 81,\n               \"complete_decision_and_physical_event_edges\")\n    record[\"event_graph\"] = {\n        \"schema\": \"hepta.fixed677d.public-event-graph.v1\",\n        \"root_observation_event\": 0, \"conditional_on_private_column\": True,\n        \"decision_edges\": decision_edges, \"physical_edges\": physical_edges,\n        \"terminal_leaf_links\": [{\"terminal_event\": leaf[\"terminal_event\"], \"leaf\": i}\n                                for i, leaf in enumerate(tree[\"leaves\"])],\n        \"public_event_identity\": \"full typed framing reconstructed from raw payloads and descriptors\",\n        \"canonical_event_indices_and_leaf_paths_are_not_public_observations\": True,\n        \"phase_events_do_not_add_recursive_aggregation_or_physical_time\": True,\n        \"terminal_values\": \"leaves contain separate gross quality, total fee, net reward and Q32\",\n        \"unknown_or_exception_has_no_invented_terminal_payoff\": True}\n    return record\n\n\ndef tensor_words_mask(tree):\n    # Kept as bytes from the actual root; no reconstruction from a hidden context ID.\n    return tree[\"root_key\"][1].hex()\n",
+        "before": "",
+        "new_end": 39755,
+        "new_start": 24665,
+        "old_end": 24665,
+        "old_start": 24665
+      }
+    ],
+    "postimage": {
+      "bytes": 39755,
+      "git_blob": "a9c4e497b6122a04097b6d2d5dee30fe85f50ab9",
+      "sha256": "1f369db1f00f9113a44fbe33b9e7587744809214357b2ffbdc7f7ff31ca1dc6e"
+    }
+  },
+  "wire_correction": {
+    "base": {
+      "bytes": 14073,
+      "git_blob": "5bea047cb72bc07ba781e65e36d879924fba744c",
+      "sha256": "4105be41ea9366a3c0405d41edd49dc2ffc20964bd918a1d2d790be58aabd716"
+    },
+    "changes": [
+      {
+        "after": "import zlib\n",
+        "before": "",
+        "new_end": 279,
+        "new_start": 267,
+        "old_end": 267,
+        "old_start": 267
+      },
+      {
+        "after": "\n\ndef unpack_wire(raw):\n    wire = parse(raw)\n    need(set(wire) == {'schema','compression','compressed','expanded','payload_base64'}\n         and wire['schema'] == 'hepta.fixed677d.episode-tree-stage-wire.v1'\n         and wire['compression'] == 'zlib-single-stream', 'explicit bounded normal-stdin envelope')\n    compressed = base64.b64decode(wire['payload_base64'], validate=True)\n    pin = wire['compressed']\n    need(type(pin['bytes']) is int and len(compressed) == pin['bytes'] <= 1 << 20\n         and sha(compressed) == pin['sha256']\n         and hashlib.sha1(b'blob '+str(len(compressed)).encode()+b'\\0'+compressed).hexdigest() == pin['git_blob'],\n         'complete compressed input identity')\n    decoder = zlib.decompressobj()\n    expanded = decoder.decompress(compressed, (2 << 20)+1)\n    pin = wire['expanded']\n    need(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail\n         and type(pin['bytes']) is int and len(expanded) == pin['bytes'] <= 2 << 20\n         and sha(expanded) == pin['sha256']\n         and hashlib.sha1(b'blob '+str(len(expanded)).encode()+b'\\0'+expanded).hexdigest() == pin['git_blob'],\n         'single complete bounded expanded input identity')\n    REPORT.update(wire_input_bytes=len(raw), wire_input_sha256=sha(raw),\n                  expanded_staging_input=pin, staged_input_original_is_expanded=True)\n    return expanded\n",
+        "before": "",
+        "new_end": 5825,
+        "new_start": 4443,
+        "old_end": 4431,
+        "old_start": 4431
+      },
+      {
+        "after": "        raw = sys.stdin.buffer.read((1 << 20)+1)\n        need(len(raw) <= 1 << 20 and sha(raw) == args.input_sha256, 'full frozen normal stdin')\n        prepare(args, unpack_wire(raw)); code = 0\n",
+        "before": "        raw = sys.stdin.buffer.read((2 << 20)+1)\n        need(len(raw) <= 2 << 20 and sha(raw) == args.input_sha256, 'full frozen staging stdin')\n        prepare(args, raw); code = 0\n",
+        "new_end": 14478,
+        "new_start": 14283,
+        "old_end": 13072,
+        "old_start": 12889
+      }
+    ],
+    "postimage": {
+      "bytes": 15479,
+      "git_blob": "53fea8dd139fe8192bf011896e157dbb06ff7932",
+      "sha256": "c3aeeae8bf7538949194ad9086fe55188004a92be64fa4bbbe80db929e343e45"
+    }
+  }
+}

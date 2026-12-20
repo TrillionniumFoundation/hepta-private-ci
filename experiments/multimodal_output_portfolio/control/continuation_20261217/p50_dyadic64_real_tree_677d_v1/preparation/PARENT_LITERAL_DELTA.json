@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.literal-replay.v1",
+  "base_git": "f81365d0c62b07cefb77cc7641f4c6893510f0b7",
+  "postimage_git": "78bdec2d6fa938b94bac397d4eabc97734a30ab3",
+  "changes": [
+    {
+      "before": "ndu-shared-audio-fixed55-f32-desktop-20261218-v1",
+      "after": "ndu-p50-dyadic64-real-tree-677d-v1",
+      "occurrences": 1
+    },
+    {
+      "before": "hepta-shared-audio-fixed55-f32-desktop-20261218-v1.service",
+      "after": "hepta-p50-dyadic64-real-tree-677d-v1.service",
+      "occurrences": 1
+    },
+    {
+      "before": "hepta.shared-audio-fixed55-desktop-",
+      "after": "hepta.fixed677d.episode-tree-desktop-",
+      "occurrences": 3
+    },
+    {
+      "before": "hepta-fixed55-desktop:",
+      "after": "hepta-episode-tree-desktop:",
+      "occurrences": 1
+    },
+    {
+      "before": "need(len(caps) == 87 and sum(caps.values()) == 77898596, 'fixed55 87 success schedule')",
+      "after": "need(len(caps) == 38 and sum(caps.values()) == 94896128, 'fixed38 real-column output schedule')",
+      "occurrences": 1
+    },
+    {
+      "before": "'all87 success files'",
+      "after": "'all38 success files'",
+      "occurrences": 1
+    },
+    {
+      "before": "            decision = parse(read(root/'decision.json', caps['decision.json']))\n            need(verification['complete'] is True and verification['program_exit_code'] == 0\n                 and receipt['complete'] is True and receipt['program_exit_code'] == 0\n                 and verification['committed'] == receipt['committed'] == decision['committed'], 'saved normal success agreement')\n            result.update(complete=True, committed=decision['committed'], decision=decision['decision'])",
+      "after": "            science = parse(read(root/'RESULT.json', caps['RESULT.json']))\n            need(verification['complete'] is True and verification['program_exit_code'] == 0\n                 and receipt['complete'] is True and receipt['program_exit_code'] == 0\n                 and science['status'] == 'COMPLETE_FIXED_COLUMN_FORWARD_LAWS'\n                 and science['full_trees'] == 22 and len(science['graphs']) == 22\n                 and len(science['root_laws']) == 16 and science['weights_updated'] is False\n                 and science['deployment_accepted'] is False\n                 and verification['deployment_accepted'] is False\n                 and receipt['deployment_accepted'] is False, 'saved normal forward-law success')\n            result.update(complete=True, status=science['status'], deployment_accepted=False,\n                          actual_entropy_or_deployment_verified=False)",
+      "occurrences": 1
+    },
+    {
+      "before": "read(TASK/'runner.py', 98304, CONFIG['runner'])",
+      "after": "read(TASK/'runner.py', 65536, CONFIG['runner'])",
+      "occurrences": 1
+    }
+  ],
+  "meaning": "ordered full-text replacements; inverse in reverse order"
+}

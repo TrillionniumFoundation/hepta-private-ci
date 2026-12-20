@@ -1,0 +1,22 @@
+{
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-p50-dyadic64-real-tree-677d-v1/launch.py",
+    "--source-sha256",
+    "a7def3f53e1bcf84511ff40af71ed13beb37317e46543bc260e7a24341a53a7b",
+    "--input-sha256",
+    "1741936376caf1a6482929216c04f8a939c6b4e51e8456226c278a57314c853d"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-p50-dyadic64-real-tree-677d-v1",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+  "host": "desktop",
+  "idempotency_key": "ndu-p50-dyadic64-real-tree-677d-science-v1",
+  "memory_max_bytes": 134217728,
+  "nice": 15,
+  "stdin": "{\n  \"actual_entropy_calls\": 0,\n  \"carrier_caps\": {\n    \"COLLECTION.json\": 262144,\n    \"RECEIPT.json\": 131072,\n    \"ctl_version.stderr\": 32768,\n    \"ctl_version.stdout\": 32768,\n    \"input.original.json\": 32768,\n    \"run_version.stderr\": 32768,\n    \"run_version.stdout\": 32768,\n    \"science.stderr\": 2097152,\n    \"science.stdout\": 2097152,\n    \"source.original.py\": 65536,\n    \"unit_cleanup_final.stderr\": 32768,\n    \"unit_cleanup_final.stdout\": 32768,\n    \"unit_cleanup_probe.stderr\": 32768,\n    \"unit_cleanup_probe.stdout\": 32768,\n    \"unit_final.stderr\": 32768,\n    \"unit_final.stdout\": 32768,\n    \"unit_initial_0.stderr\": 32768,\n    \"unit_initial_0.stdout\": 32768,\n    \"unit_initial_1.stderr\": 32768,\n    \"unit_initial_1.stdout\": 32768,\n    \"unit_initial_2.stderr\": 32768,\n    \"unit_initial_2.stdout\": 32768,\n    \"unit_initial_3.stderr\": 32768,\n    \"unit_initial_3.stdout\": 32768,\n    \"unit_initial_4.stderr\": 32768,\n    \"unit_initial_4.stdout\": 32768,\n    \"unit_preflight.stderr\": 32768,\n    \"unit_preflight.stdout\": 32768,\n    \"unit_stop.stderr\": 32768,\n    \"unit_stop.stdout\": 32768\n  },\n  \"deployment_accepted\": false,\n  \"execute_now\": false,\n  \"fresh_complete_law_not_presumed\": true,\n  \"launcher\": {\n    \"bytes\": 22721,\n    \"git_blob\": \"78bdec2d6fa938b94bac397d4eabc97734a30ab3\",\n    \"sha256\": \"a7def3f53e1bcf84511ff40af71ed13beb37317e46543bc260e7a24341a53a7b\"\n  },\n  \"outer_h_timeout_seconds\": 660,\n  \"properties\": [\n    \"Restart=no\",\n    \"MemoryAccounting=yes\",\n    \"CPUAccounting=yes\",\n    \"MemoryMax=1073741824\",\n    \"MemorySwapMax=0\",\n    \"CPUQuota=100%\",\n    \"CPUQuotaPeriodSec=100ms\",\n    \"RuntimeMaxSec=595s\",\n    \"TimeoutStartSec=10s\",\n    \"TimeoutStopSec=5s\",\n    \"KillMode=control-group\",\n    \"SendSIGKILL=yes\",\n    \"NoNewPrivileges=yes\",\n    \"Nice=15\"\n  ],\n  \"runner\": {\n    \"bytes\": 23361,\n    \"git_blob\": \"6fe365a82f69dec4e9f0139f25d591c85fab1192\",\n    \"sha256\": \"abfaf5648ff45131ba85e6ea1f72cba9fbc387b52236d3c5459873493742b7cd\"\n  },\n  \"schema\": \"hepta.fixed677d.episode-tree-desktop-carrier-run.v1\",\n  \"science_evaluation_schedule\": {\n    \"advance_calls\": 176,\n    \"conditional_column_trees\": 22,\n    \"controller_act_calls\": 990,\n    \"controller_observe_calls\": 176,\n    \"generation_decodes\": 1672,\n    \"generation_head_calls\": 1672,\n    \"initial_calls\": 22,\n    \"input_target_decodes\": 64,\n    \"new_entropy_calls\": 0,\n    \"new_exp_log_DP_LP_calls\": 0,\n    \"recursive_evaluator_calls\": 0,\n    \"reference_policy_calls\": 198,\n    \"terminal_calls\": 1606\n  },\n  \"science_input\": {\n    \"bytes\": 7753,\n    \"git_blob\": \"7f7cd381ca0b36065aecefe1b96a0027a6ff5ac5\",\n    \"sha256\": \"5c7b12d2c76b1d9d1ce28ed471bdf8bd4c16e3116566be384fcf835325058b33\"\n  },\n  \"science_resources\": {\n    \"cpu_hard_seconds\": 481,\n    \"cpu_quota_percent\": 100,\n    \"cpu_soft_seconds\": 480,\n    \"memory_bytes\": 1073741824,\n    \"nice\": 15,\n    \"output_bytes\": 100663296,\n    \"publication_alarm_seconds\": 590,\n    \"reserve_bytes\": 524288,\n    \"service_runtime_seconds\": 595,\n    \"swap_bytes\": 0,\n    \"work_wall_seconds\": 576\n  },\n  \"task_root\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-p50-dyadic64-real-tree-677d-v1\",\n  \"unit\": \"hepta-p50-dyadic64-real-tree-677d-v1.service\",\n  \"unset_environment\": [\n    \"ATEN_CPU_CAPABILITY\",\n    \"DNNL_DEFAULT_FPMATH_MODE\",\n    \"MKL_CBWR\",\n    \"MKL_DEBUG_CPU_TYPE\",\n    \"MKL_NUM_THREADS\",\n    \"OMP_NUM_THREADS\",\n    \"ONEDNN_DEFAULT_FPMATH_MODE\",\n    \"OPENBLAS_NUM_THREADS\",\n    \"LD_LIBRARY_PATH\",\n    \"LD_PRELOAD\",\n    \"PYTHONPATH\",\n    \"PYTHONHOME\"\n  ]\n}\n",
+  "timeout_seconds": 660
+}

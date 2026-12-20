@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.recursive-mixture-monotonic.root-normal.v1",
+  "request": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S -B -u /workspace/scratch/722d298732ac/.audit_tmp/recursive_mixture_monotonic_v1/verify_mixture.py efe91f1951d82f2951920b22a4a0f03b6822a79762152e0f8835e97aa9bbe17f 0f07849363895b95a53b72430ca9fdbce44aa7f915d529d968f9a6a7fda12a4c /workspace/scratch/722d298732ac/.audit_tmp/recursive_mixture_monotonic_v1/actual_local_one",
+    "login": false,
+    "max_output_tokens": 2000,
+    "shell": "bash",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "yield_time_ms": 1000
+  },
+  "result": {
+    "chunk_id": "a0d56a",
+    "wall_time_seconds": 0.21270161,
+    "exit_code": 0,
+    "original_token_count": 27,
+    "output": "{\"complete\": true, \"established\": true, \"roots\": 16, \"two_column_roots\": 6, \"files\": 5, \"checks\": 56312}\n"
+  },
+  "identities_and_numeric_read": {
+    "chunk_id": "2efcb2",
+    "wall_time_seconds": 0.000028823,
+    "exit_code": 0,
+    "original_token_count": 1189,
+    "output": "{\"name\": \"ARTIFACT_MANIFEST.json\", \"bytes\": 767, \"sha256\": \"ff3d0971dea675f69082fa92377e07b196c3e6f0100622a5bd2d92c497da9146\", \"git_blob\": \"24c62b8b1e7e40e5bc09d9324ecafc0e6bb1e3d5\"}\n{\"name\": \"INPUT.original.json\", \"bytes\": 2719, \"sha256\": \"0f07849363895b95a53b72430ca9fdbce44aa7f915d529d968f9a6a7fda12a4c\", \"git_blob\": \"e8e5e7979a28acf6923b4f4c6e26f159090df95c\"}\n{\"name\": \"RECEIPT.json\", \"bytes\": 1008, \"sha256\": \"e09a6c6a565b55c8fd451426dbefdb3df20f45766cdcbacd841c3e1176e57a0e\", \"git_blob\": \"4c063d8e8151eefd43add4a5966bcc9d06d10f9f\"}\n{\"name\": \"RESULT.json\", \"bytes\": 82226, \"sha256\": \"55e063ee9bd206523203d91606b10ab0df98e6e4650991bdc97b15c2239ab2b2\", \"git_blob\": \"70cdc192a8db428cfeb1748d09fa0daa8c813209\"}\n{\"name\": \"SOURCE.original.py\", \"bytes\": 16095, \"sha256\": \"efe91f1951d82f2951920b22a4a0f03b6822a79762152e0f8835e97aa9bbe17f\", \"git_blob\": \"4ac47870d2a8e6890ee9a21ef946bff1126232f7\"}\nestablished True\nactor_feature 1 feasible [['1786', '2513'], ['1', '1']] threshold 13110181024928475602 matching True\nimplicit_cubic_q8over9 strict_groups 2 K 0.00029046358215141564 gap_bound 1.0338640215165199e-23\nmean strict_groups 2 K 0.00024412526818196056 gap_bound 8.689293495830786e-24\nrecursive_mean_variance strict_groups 2 K 0.0003676179711603854 gap_bound 1.3084841522318455e-23\nactor_feature 2 feasible [['47049', '53192'], ['1', '1']] threshold 16316379566926618552 matching True\nimplicit_cubic_q8over9 strict_groups 2 K 0.002899071891750367 gap_bound 1.0872784026805596e-22\nmean strict_groups 2 K 0.00244132498437466 gap_bound 9.156033477432601e-23\nrecursive_mean_variance strict_groups 2 K 0.003669137862996558 gap_bound 1.3760867283925832e-22\nactor_feature 3 feasible [['3511', '4156'], ['1', '1']] threshold 15583859105580903688 matching True\nimplicit_cubic_q8over9 strict_groups 1 K 0.00029046981178700335 gap_bound 1.3457943449040475e-23\nmean strict_groups 1 K 0.0002441304659441812 gap_bound 1.1310965448188777e-23\nrecursive_mean_variance strict_groups 1 K 0.0003676258555429261 gap_bound 1.703270967769185e-23\npublic_history 1 feasible [['45791', '49018'], ['1', '1']] threshold 17232340321498920357 matching True\nimplicit_cubic_q8over9 strict_groups 1 K 0.0001451958944721362 gap_bound 1.7936272758651727e-24\nmean strict_groups 1 K 0.00012203286951262271 gap_bound 1.507490856443878e-24\nrecursive_mean_variance strict_groups 1 K 0.00018376355394129738 gap_bound 2.270059521016859e-24\npublic_history 2 feasible [['8163', '13298'], ['1', '1']] threshold 11323565338674317179 matching True\nimplicit_cubic_q8over9 strict_groups 1 K 0.001449535944077789 gap_bound 2.9155606696597003e-23\nmean strict_groups 1 K 0.0012206624910504615 gap_bound 2.4552102791074863e-23\nrecursive_mean_variance strict_groups 1 K 0.0018345689292234516 gap_bound 3.6900064725380583e-23\npublic_history 3 feasible [['1193', '9357'], ['1', '1']] threshold 2351925369235384748 matching True\nimplicit_cubic_q8over9 strict_groups 1 K 0.001449516152074397 gap_bound 7.682328308878128e-23\nmean strict_groups 1 K 0.0012206459427943628 gap_bound 6.469333141287457e-23\nrecursive_mean_variance strict_groups 1 K 0.0018345438799691586 gap_bound 9.722946765923881e-23\ncohort public_history implicit_cubic_q8over9 gain_min 0.047020088637141515 gap_max 1.3471564632655434e-23\ncohort public_history mean gain_min 0.03447036284998717 gap_max 1.1344115632549164e-23\ncohort public_history recursive_mean_variance gain_min 0.03470434176417418 gap_max 1.7049948988204532e-23\ncohort actor_feature implicit_cubic_q8over9 gain_min 0.047007589719688186 gap_max 1.6565552991532703e-23\ncohort actor_feature mean gain_min 0.03445509367796262 gap_max 1.3945074214793196e-23\ncohort actor_feature recursive_mean_variance gain_min 0.034688471286500856 gap_max 2.0965778004908578e-23\nreceipt {\"checks\":56300,\"complete\":true,\"cpu_seconds_before_publication\":0.20718081900000002,\"files\":{\"INPUT.original.json\":{\"bytes\":2719,\"git_blob\":\"e8e5e7979a28acf6923b4f4c6e26f159090df95c\",\"sha256\":\"0f07849363895b95a53b72430ca9fdbce44aa7f915d529d968f9a6a7fda12a4c\"},\"RESULT.json\":{\"bytes\":82226,\"git_blob\":\"70cdc192a8db428cfeb1748d09fa0daa8c813209\",\"sha256\":\"55e063ee9bd206523203d91606b10ab0df98e6e4650991bdc97b15c2239ab2b2\"},\"SOURCE.original.py\":{\"bytes\":16095,\"git_blob\":\"4ac47870d2a8e6890ee9a21ef946bff1126232f7\",\"sha256\":\"efe91f1951d82f2951920b22a4a0f03b6822a79762152e0f8835e97aa9bbe17f\"}},\"input\":{\"bytes\":2719,\"git_blob\":\"e8e5e7979a28acf6923b4f4c6e26f159090df95c\",\"sha256\":\"0f07849363895b95a53b72430ca9fdbce44aa7f915d529d968f9a6a7fda12a4c\"},\"schema\":\"hepta.recursive-mixture-monotonic.receipt.v1\",\"source\":{\"bytes\":16095,\"git_blob\":\"4ac47870d2a8e6890ee9a21ef946bff1126232f7\",\"sha256\":\"efe91f1951d82f2951920b22a4a0f03b6822a79762152e0f8835e97aa9bbe17f\"},\"wall_seconds_before_publication\":0.21269225400101277}\n\n"
+  },
+  "source_syntax_only_preparation": {
+    "chunk_id": "c67a91",
+    "wall_time_seconds": 0.853956464,
+    "exit_code": 0,
+    "original_token_count": 452,
+    "output": "{\n  \"source\": {\n    \"path\": \"/workspace/scratch/722d298732ac/.audit_tmp/recursive_mixture_monotonic_v1/verify_mixture.py\",\n    \"bytes\": 15675,\n    \"sha256\": \"f6ce615e6e47f5f8efc9a7c9993695022c1f58eb863ed746fd77ddeb009eafa1\",\n    \"git_blob\": \"37f1285dbcd068e8d5d916e04cfc10b00513cbdb\"\n  },\n  \"input\": {\n    \"path\": \"/workspace/scratch/722d298732ac/.audit_tmp/recursive_mixture_monotonic_v1/INPUT.json\",\n    \"bytes\": 2719,\n    \"sha256\": \"0f07849363895b95a53b72430ca9fdbce44aa7f915d529d968f9a6a7fda12a4c\",\n    \"git_blob\": \"e8e5e7979a28acf6923b4f4c6e26f159090df95c\"\n  },\n  \"input_bytes\": 2697978,\n  \"AST_only\": true,\n  \"candidate_executed\": false,\n  \"files\": [\n    {\n      \"path\": \"/workspace/scratch/722d298732ac/.audit_tmp/recursive_mixture_monotonic_v1/INPUT.json\",\n      \"bytes\": 2719,\n      \"sha256\": \"0f07849363895b95a53b72430ca9fdbce44aa7f915d529d968f9a6a7fda12a4c\",\n      \"git_blob\": \"e8e5e7979a28acf6923b4f4c6e26f159090df95c\"\n    },\n    {\n      \"path\": \"/workspace/scratch/722d298732ac/.audit_tmp/recursive_mixture_monotonic_v1/PROCESS.json\",\n      \"bytes\": 1878,\n      \"sha256\": \"7576a6c0dcf58c2dc9aadaf5c763c006450fc24f80bb829fe3a514e2428c4752\",\n      \"git_blob\": \"3425c94d4494fc46a9554b358900edbf58918e5d\"\n    },\n    {\n      \"path\": \"/workspace/scratch/722d298732ac/.audit_tmp/recursive_mixture_monotonic_v1/THEORY_AND_SCOPE_ZH.md\",\n      \"bytes\": 5655,\n      \"sha256\": \"7daed788b99f360ffa9d22f63b5b3a089d1c7d12492d72cd21a6427c27eb0949\",\n      \"git_blob\": \"f085bdbbd9788cc03293b6558ebb5b1d93e68076\"\n    },\n    {\n      \"path\": \"/workspace/scratch/722d298732ac/.audit_tmp/recursive_mixture_monotonic_v1/verify_mixture.py\",\n      \"bytes\": 15675,\n      \"sha256\": \"f6ce615e6e47f5f8efc9a7c9993695022c1f58eb863ed746fd77ddeb009eafa1\",\n      \"git_blob\": \"37f1285dbcd068e8d5d916e04cfc10b00513cbdb\"\n    }\n  ]\n}\n"
+  },
+  "preexecution_guard": {
+    "chunk_id": "e15f5b",
+    "wall_time_seconds": 0.268120719,
+    "exit_code": 0,
+    "original_token_count": 222,
+    "output": "{\n  \"schema\": \"hepta.recursive-mixture-monotonic.preexecution-gap-guard.v1\",\n  \"old_source\": {\n    \"bytes\": 15675,\n    \"git_blob\": \"37f1285dbcd068e8d5d916e04cfc10b00513cbdb\",\n    \"path\": \"/workspace/scratch/722d298732ac/.audit_tmp/recursive_mixture_monotonic_v1/verify_mixture.py\",\n    \"sha256\": \"f6ce615e6e47f5f8efc9a7c9993695022c1f58eb863ed746fd77ddeb009eafa1\"\n  },\n  \"new_source\": {\n    \"path\": \"/workspace/scratch/722d298732ac/.audit_tmp/recursive_mixture_monotonic_v1/verify_mixture.py\",\n    \"bytes\": 16095,\n    \"sha256\": \"efe91f1951d82f2951920b22a4a0f03b6822a79762152e0f8835e97aa9bbe17f\",\n    \"git_blob\": \"4ac47870d2a8e6890ee9a21ef946bff1126232f7\"\n  },\n  \"old_source_executed\": false,\n  \"new_source_executed\": false,\n  \"change\": \"Guard optimum-named fields by actual sufficient conditions; retain arithmetic expression separately. No profile, input, value or schedule change.\"\n}\n"
+  },
+  "files": [
+    {
+      "name": "RESULT.json",
+      "sha": "70cdc192a8db428cfeb1748d09fa0daa8c813209"
+    },
+    {
+      "name": "RECEIPT.json",
+      "sha": "4c063d8e8151eefd43add4a5966bcc9d06d10f9f"
+    },
+    {
+      "name": "ARTIFACT_MANIFEST.json",
+      "sha": "24c62b8b1e7e40e5bc09d9324ecafc0e6bb1e3d5"
+    },
+    {
+      "name": "SOURCE.original.py",
+      "sha": "4ac47870d2a8e6890ee9a21ef946bff1126232f7"
+    },
+    {
+      "name": "INPUT.original.json",
+      "sha": "e8e5e7979a28acf6923b4f4c6e26f159090df95c"
+    }
+  ],
+  "scientific_start_attempts": 1,
+  "automatic_retry": false
+}
