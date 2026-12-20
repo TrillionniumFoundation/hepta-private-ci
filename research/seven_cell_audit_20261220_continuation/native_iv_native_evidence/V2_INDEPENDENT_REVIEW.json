@@ -1,0 +1,110 @@
+{
+  "candidate_v2_sha256": "537533bab7269edd99951a8a04ee33546ab2fe0e891ba3c48f5ea5a0d56e1c9d",
+  "changed_from_v1": [
+    "README.md",
+    "build.py",
+    "native_runtime.py",
+    "protocol.json",
+    "verify_native.py"
+  ],
+  "files": {
+    "CONTRACT.md": {
+      "bytes": 8064,
+      "lines": 154,
+      "sha256": "663224be93651d4e5035ef2a15a8592043572e20a0f33a7799b34f212164eb4d"
+    },
+    "README.md": {
+      "bytes": 6351,
+      "lines": 109,
+      "sha256": "a51b0843113c7a0910c0a4d4adf2cf7a16c5fe6e38126602c93e3602c36898c7"
+    },
+    "build.py": {
+      "bytes": 16225,
+      "lines": 395,
+      "sha256": "ce4b4355f5dd2a2347b7ab26a5ebce7cf7921d95a143d0416818cc498c6fc3b2"
+    },
+    "compiler_gate.py": {
+      "bytes": 3640,
+      "lines": 94,
+      "sha256": "a650cb95f37b8c848df20bb4d12b9351165bfd3dccb98c28140f34dc6f7037f0"
+    },
+    "emitter_ops.py": {
+      "bytes": 3351,
+      "lines": 100,
+      "sha256": "17b4a5fd8d8cc7eaf6b918f72d077956cc318309d75023ef5305997e6f9d98d1"
+    },
+    "generate_source.py": {
+      "bytes": 2055,
+      "lines": 63,
+      "sha256": "9b9ada33b849890f50a8cb788d3019cd88bb447800c398e78b1501232f8592cd"
+    },
+    "iv_entry.py": {
+      "bytes": 9214,
+      "lines": 270,
+      "sha256": "5c0c193d5a55f44fefb93d2ca8cd827ac683b6669effb3c49faac52d4ec0e729"
+    },
+    "native_runtime.py": {
+      "bytes": 9018,
+      "lines": 219,
+      "sha256": "9aec28330a8ace2923db5110b8769beb91fc182fa4df929ce3ad3a788b78b0ce"
+    },
+    "protocol.json": {
+      "bytes": 2736,
+      "lines": 50,
+      "sha256": "fd01813425689fa39e4df92960570b6fbe429ee33657c97ca60a754efd56c771"
+    },
+    "small_limbs.py": {
+      "bytes": 8533,
+      "lines": 241,
+      "sha256": "2fee411cb5e21d319e214de90cd9c1475e991bd01c20d8e9e63ba198a439e5f2"
+    },
+    "source_capsule.py": {
+      "bytes": 3290,
+      "lines": 106,
+      "sha256": "c96fa5059dc5486594a213da5f50a5f3bbafe8f74d3b14b17fd94e101da13edd"
+    },
+    "temporal_iv_w_q8.hepta": {
+      "bytes": 154808,
+      "lines": 4085,
+      "sha256": "d2b2d79b7452c02bd170ecafed3c581b6298ea100741a6f87d4ab958a08a37eb"
+    },
+    "verify_native.py": {
+      "bytes": 15633,
+      "lines": 367,
+      "sha256": "38888ed1435d30c5c9b3c689ca8e529c48366522c235fee1772208cbd23d1377"
+    },
+    "wide_products.py": {
+      "bytes": 4653,
+      "lines": 109,
+      "sha256": "04754b40bb5b8738ccf741172e975d20980fa68aab539cd02de2e4d151eb98d9"
+    }
+  },
+  "limitations": [
+    "Generated HIA hash identity verified; no re-render or actual execution in this review. Actual build must re-render byte-identically.",
+    "Hard process loss may leave only an intent; no successful completion or zero-cost claim follows.",
+    "Rejected prefix work is unobserved by this ABI; its measured call interval is retained.",
+    "Compiler/link phase costs are subsets of whole-build cost; do not add twice.",
+    "Exact IV arithmetic does not establish instrument exogeneity, learning benefit, owner adoption, or RSI."
+  ],
+  "new_B3_builds": 0,
+  "new_fixture_constructions": 0,
+  "new_native_calls": 0,
+  "new_study_samples": 0,
+  "numeric_HIA_sha256": "d2b2d79b7452c02bd170ecafed3c581b6298ea100741a6f87d4ab958a08a37eb",
+  "numeric_HIA_unchanged": true,
+  "reviewed_components": [
+    "26-byte separate actual U and instrument W input",
+    "complete read-only validation and signed high/low32 cancellation preflight",
+    "12-u16 signed-magnitude moment accumulations and Comba products",
+    "zero-write HOLD/reject and nearest-half-positive rounding",
+    "240-byte canonical output and bounded decode",
+    "external source/build/reference pins and actual compiler origins",
+    "actual compiler child Git blob and returned runner identity",
+    "FFI intent/attempt/return/status/validated-ledger and exception timing",
+    "compiler/link intent/terminal receipt/parent+child cost",
+    "source/build/library postcheck and original failure retention"
+  ],
+  "source_files": 14,
+  "source_unchanged_after": true,
+  "status": "PASS_READONLY_SOURCE_REVIEW"
+}

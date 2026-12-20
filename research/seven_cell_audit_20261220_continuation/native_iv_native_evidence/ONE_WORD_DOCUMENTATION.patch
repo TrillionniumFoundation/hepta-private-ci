@@ -1,0 +1,11 @@
+--- v2/build.py
++++ v3/build.py
+@@ -39,7 +39,7 @@
+ 
+ 
+ def compile_once(compile_stage, output, label, bootstrap, prepared, child_pin):
+-    """A durable driver intent; missing terminal receipt remains unknown."""
++    """A retained driver intent; missing terminal receipt remains unknown."""
+     intent = {
+         "driver_entry": "tools.qualify_hia_selfhost.compile_stage",
+         "label": label,
