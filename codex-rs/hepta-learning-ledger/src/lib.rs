@@ -18,11 +18,16 @@ mod durable;
 mod durable_codec;
 mod durable_lock;
 mod error;
+mod input_reservation;
+#[cfg(test)]
+#[path = "input_reservation_tests.rs"]
+mod input_reservation_tests;
 mod journal;
 mod ledger;
 mod model;
 mod production;
 mod protocol;
+mod reserved_decision;
 mod retrieval_assignment;
 mod run_start;
 mod segment_codec;
@@ -85,6 +90,8 @@ pub use durable::LedgerAnchor;
 pub use durable::LedgerRecovery;
 pub use durable::inspect_ledger;
 pub use error::LedgerError;
+pub use input_reservation::AuthenticatedInputReservationRecordV1;
+pub use input_reservation::InputReservationContextV1;
 pub use journal::DurableLearningJournal;
 pub use ledger::LearningLedger;
 pub use model::AppendDisposition;
@@ -145,6 +152,18 @@ pub use protocol::encode_dataset_snapshot_v1;
 pub use protocol::encode_learning_decision_v1;
 pub use protocol::encode_learning_episode_v1;
 pub use protocol::encode_outcome_receipt_v1;
+
+// Authenticated reservations and the Decision profile that binds to them.
+pub use production::FreshAcknowledgedInputReservationV1;
+pub use production::InputReservationAppendOutcomeV1;
+pub use production::ProductionInputReservationV1;
+pub use production::ProductionReservedDecisionV3;
+pub use production::input_reservation_signing_payload_v1;
+pub use production::reserved_decision_signing_payload_v3;
+pub use reserved_decision::AuthenticatedDecisionRecordV3;
+pub use reserved_decision::DecisionReservationBindingV1;
+pub use reserved_decision::input_reservation_context_digest_v1;
+
 pub use retrieval_assignment::RetrievalAssignmentBridgeError;
 pub use retrieval_assignment::retrieval_assignment_event;
 pub use retrieval_assignment::retrieval_assignment_event_with_delivery;

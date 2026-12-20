@@ -4,6 +4,9 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
+#[path = "input_reservation_writer_tests.rs"]
+mod input_reservation_writer_tests;
+
 struct Episode {
     decision: ProductionDecisionV2,
     decision_evidence: SignedLearningEvidenceV1,
