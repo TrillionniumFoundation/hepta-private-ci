@@ -9,9 +9,10 @@ from learning_core import (
     Ledger,
     digest_array,
     fit_linear,
-    prepare_batch,
     public_features,
 )
+from reg_barriers import fit_phase_registry, require_final
+from reg_cost import absorb_failure, generate_panel, prepare
 from reg_io import (
     add,
     arrays,
@@ -25,7 +26,6 @@ from reg_io import (
     verify,
     write,
 )
-from study_data import make_panel
 
 MODELS = {
     "zero_frozen",
@@ -138,26 +138,21 @@ def fit_case(root, p, case, source_pin):
     )
     models, traces = {}, {}
     try:
-        old = make_panel(p, case, "warmup", 0, 0, 64)
-        new = make_panel(p, case, "train", 1, 0, 24, clock=2)
-        add(
-            cost,
-            "information",
-            {"generated_training_labels": 88, "training_panel_calls": 2},
+        old = generate_panel(p, case, "warmup", 0, 0, 64, cost, "training_information")
+        panels = [retain_panel(directory / "panels", "old", old)]
+        write(directory / "OLD_PANEL.json", panels[0])
+        new = generate_panel(
+            p, case, "train", 1, 0, 24, cost, "training_information", clock=2
         )
-        panels = [
-            retain_panel(directory / "panels", "old", old),
-            retain_panel(directory / "panels", "new", new),
-        ]
-        prep = Ledger()
-        warm = prepare_batch(old["episodes"], old["labels"], {0: 1.0}, ledger=prep)
-        replay = prepare_batch(
+        panels.append(retain_panel(directory / "panels", "new", new))
+        write(directory / "NEW_PANEL.json", panels[1])
+        warm = prepare(old["episodes"], old["labels"], {0: 1.0}, cost)
+        replay = prepare(
             np.concatenate((old["episodes"], new["episodes"])),
             np.concatenate((old["labels"], new["labels"])),
             {0: 0.5, 1: 0.5},
-            ledger=prep,
+            cost,
         )
-        add(cost, "preprocessing", prep.totals())
         initial_id = None
         for label, strength in (("zero", 0.0), ("reg", 0.1)):
             initial = neural.initial_pair(case["seed"], l2=strength)
@@ -219,12 +214,19 @@ def fit_case(root, p, case, source_pin):
             "trace_summary": summaries,
             "costs": cost,
             "timing": timing(start),
+            "cost_scope": "Declared algorithmic counters; CPU includes unitemized copies, hashes and IO.",
             "calibration_labels_generated": False,
             "confirmation_labels_generated": False,
         }
-        write(directory / "RECORD.json", record)
-        return {"case": case, "index_pin": seal(directory), "costs": cost}
+        record_pin = write(directory / "RECORD.json", record)
+        return {
+            "case": case,
+            "index_pin": seal(directory),
+            "record_pin": record_pin,
+            "costs": cost,
+        }
     except Exception as error:
+        partial = absorb_failure(cost, error, "training")
         write(
             directory / "FAILURE.json.gz",
             {
@@ -232,7 +234,8 @@ def fit_case(root, p, case, source_pin):
                 "error": repr(error),
                 "costs": cost,
                 "timing": timing(start),
-                "partial_operator_receipt": getattr(error, "receipt", None),
+                "partial_operator_receipt": partial,
+                "cost_scope": "Declared algorithmic counters; incomplete calls remain bounded separately; CPU includes unmetered copying, hashing and IO.",
                 "automatic_retry": False,
             },
         )
@@ -242,18 +245,28 @@ def fit_case(root, p, case, source_pin):
 def seal_fits(root, p, source_pin):
     root = Path(root)
     registry = cases(p)
+    bindings = fit_phase_registry(root, p, source_pin)
     if {x.name for x in (root / "fit").iterdir()} != {c["name"] for c in registry}:
         raise ValueError("exact complete fit registry required")
     rows, cost = [], {}
     for case in registry:
         directory = root / "fit" / case["name"]
         pin = sha(directory / "INDEX.json")
+        binding = bindings[case["index"]]
+        original = binding["case_result"]
+        if original["index_pin"] != pin or original["record_pin"] != sha(
+            directory / "RECORD.json"
+        ):
+            raise ValueError("case artifacts differ from original successful fit phase")
         verify(directory, pin)
         record = read(directory / "RECORD.json")
         models, model_rows = restore_models(directory)
         if (
             record["case"] != case
+            or record["status"] != "completed"
             or record["source_pin"] != source_pin
+            or record["protocol_sha256"] != sha(root / "PROTOCOL.json")
+            or record["costs"] != original["costs"]
             or record["models"] != model_rows
         ):
             raise ValueError("case source or full model records differ")
@@ -270,10 +283,11 @@ def seal_fits(root, p, source_pin):
                 "case": case,
                 "index_pin": pin,
                 "record_pin": sha(directory / "RECORD.json"),
+                "fit_phase": binding,
             }
         )
     body = {
-        "status": "completed",
+        "status": "prepared",
         "source_pin": source_pin,
         "cases": rows,
         "protocol_sha256": sha(root / "PROTOCOL.json"),
@@ -281,18 +295,22 @@ def seal_fits(root, p, source_pin):
         "calibration_labels_generated": False,
         "confirmation_labels_generated": False,
     }
-    return write(root / "FIT_SEAL.json", body)
+    name = "PROPOSED_FIT_SEAL.json"
+    return {"prepared_path": name, "prepared_pin": write(root / name, body)}
 
 
 def load_fits(root, p, source_pin, fit_pin):
     root = Path(root)
-    sealed = pinned(root / "FIT_SEAL.json", fit_pin)
+    sealed = require_final(root, "FIT_SEAL.json", fit_pin, "seal-fit", source_pin)
+    bindings = fit_phase_registry(root, p, source_pin)
     if sealed["source_pin"] != source_pin or [
         r["case"] for r in sealed["cases"]
     ] != cases(p):
         raise ValueError("complete external fit seal differs")
     result = {}
     for row in sealed["cases"]:
+        if row["fit_phase"] != bindings[row["case"]["index"]]:
+            raise ValueError("original successful fit phase changed")
         directory = root / "fit" / row["case"]["name"]
         verify(directory, row["index_pin"])
         record = pinned(directory / "RECORD.json", row["record_pin"])
