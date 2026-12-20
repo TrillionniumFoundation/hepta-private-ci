@@ -9,7 +9,6 @@ from dataclasses import asdict, dataclass, fields
 
 from .component_types import Budget, CellError, Partition, _hex, _token, digest
 
-
 LINEAGES = ("PERC", "MEM", "PRED", "CTRL", "VERIFY", "ACT", "LEARN")
 SCHEMA = "hepta.cell.population-plan.v1"
 
@@ -75,7 +74,7 @@ class CellSpec:
             ),
             "stateful_temporal": (
                 ("PRED", "CTRL", "ACT"),
-                ("gru", "diag_ssm"),
+                ("gru", "diag_ssm", "hia_rot2_be"),
                 ("frozen", "kernel_and_heads"),
             ),
             "deterministic": (
@@ -91,6 +90,7 @@ class CellSpec:
             self.lineage not in lineages
             or self.kernel not in kernels
             or self.trainable not in parts
+            or (self.kernel == "hia_rot2_be" and self.trainable != "frozen")
         ):
             raise CellError("lineage, kernel and trainable scope are incompatible")
         if self.plastic:

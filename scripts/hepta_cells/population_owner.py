@@ -5,16 +5,16 @@ consistency, not source authentication, scientific benefit or native authority.
 All writes below run in the caller's existing owner transaction.
 """
 
-from dataclasses import asdict
 import json
+from dataclasses import asdict
 
 from .bundle import Bundle, validate_local_update
 from .component_types import CellError, ComponentIdentity, _bounded_json
 from .population import PopulationPlan
 from .population_session import (
+    annotate_session,
     initialize_sessions,
     reject_session_transition,
-    annotate_session,
 )
 
 
@@ -89,9 +89,10 @@ class PopulationPolicy:
             RuleVerifier,
             ToolCell,
         )
+        from .native_temporal_component import NativeTemporalComponent
+        from .population_timed import PopulationTimedComponent
         from .semantic_component import SemanticComponent
         from .temporal_component import TemporalComponent
-        from .population_timed import PopulationTimedComponent
 
         spec = self.plan.spec(partition)
         bundle = None
@@ -100,6 +101,15 @@ class PopulationPolicy:
             if component._cell.cell_id != spec.cell_id:
                 raise CellError("semantic component belongs to another logical cell")
             bundle = component.bundle
+        elif type(component) is NativeTemporalComponent:
+            family, kernel = "stateful_temporal", "hia_rot2_be"
+            if (
+                component.cell_id != spec.cell_id
+                or component.episode_id != partition.run_id
+            ):
+                raise CellError(
+                    "native temporal component belongs to another cell or run"
+                )
         elif type(component) in (TemporalComponent, PopulationTimedComponent):
             family, kernel = "stateful_temporal", component.kernel.config.kind
             if (
@@ -187,9 +197,13 @@ class PopulationPolicy:
         if self.plan is None:
             return
         spec, identity, bundle = self.describe(partition, component)
+        from .native_temporal_component import IMPLEMENTATION as NATIVE_IMPLEMENTATION
         from .population_timed import IMPLEMENTATION, execution_binding
 
-        if IMPLEMENTATION in (current.implementation, identity.implementation):
+        if {IMPLEMENTATION, NATIVE_IMPLEMENTATION} & {
+            current.implementation,
+            identity.implementation,
+        }:
             state = json.loads(
                 self.db.execute(
                     "SELECT state FROM cells WHERE partition=?", (partition.digest,)
