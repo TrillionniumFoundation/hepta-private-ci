@@ -1,0 +1,60 @@
+{
+  "actual_result_read": false,
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/1d6dbe589671/.tooling/ruff-process-v2/bin/ruff",
+        "format",
+        "continuation_20261220/native_iv_migration_independent_review/offline_source_v1"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "2 files reformatted, 1 file left unchanged\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d6dbe589671/.tooling/ruff-process-v2/bin/ruff",
+        "check",
+        "continuation_20261220/native_iv_migration_independent_review/offline_source_v1"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d6dbe589671/.tooling/ruff-process-v2/bin/ruff",
+        "format",
+        "--check",
+        "continuation_20261220/native_iv_migration_independent_review/offline_source_v1"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "3 files already formatted\n"
+    }
+  ],
+  "files": {
+    "review_inputs.py": {
+      "bytes": 8042,
+      "lines": 213,
+      "sha256": "9a9ad8af9f75185bb3bd1e3d0fb8894f09a0c1a4ca072166ffdb77e629d00de2"
+    },
+    "review_math.py": {
+      "bytes": 4633,
+      "lines": 139,
+      "sha256": "59daf07601347d0dcb67c45e37793655bcb2ba61618f992470ada21e5edca45c"
+    },
+    "review_migration.py": {
+      "bytes": 11058,
+      "lines": 312,
+      "sha256": "cabdbd2389459a669027ea53804bf024c1475edb0d3c540d9577350230f7a235"
+    }
+  },
+  "new_fixture_frames": 0,
+  "new_native_calls": 0,
+  "new_study_samples": 0,
+  "preparation": "Source/AST/Ruff only; no module import or checker execution.",
+  "schema": "hepta.iv-migration.offline-review.source.v1",
+  "source_execution": false,
+  "status": "FROZEN_AWAITING_ACTUAL_RESULT_PIN"
+}
