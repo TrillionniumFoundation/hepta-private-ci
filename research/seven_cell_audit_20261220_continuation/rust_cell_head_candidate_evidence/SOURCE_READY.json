@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.rust-head-candidate-source-ready.v1",
+  "status": "SOURCE_READY_REVIEW_PENDING_EXECUTION_NOT_STARTED",
+  "files": [
+    {
+      "path": "research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/CONTRACT_ZH.md",
+      "bytes": 5669,
+      "lines": 37,
+      "sha256": "50727deff012ac7fb46e4dffc6c98a7b51df0cff2c78ff3da839c5274a3e0c7b"
+    },
+    {
+      "path": "research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/Cargo.lock",
+      "bytes": 5952,
+      "lines": 240,
+      "sha256": "0176e9cb9441044d45ed2f686714d9f63f5be733fb6ab7d301072bb6301d861c"
+    },
+    {
+      "path": "research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/Cargo.toml",
+      "bytes": 314,
+      "lines": 16,
+      "sha256": "05d1192c1a88370f009771a9c70db0b216fa2bb050b78e05c9be30cd5dc14f15"
+    },
+    {
+      "path": "research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/README_ZH.md",
+      "bytes": 2142,
+      "lines": 23,
+      "sha256": "ff0759edcb833576df3d3095e4a34bc7d0cc4577d9e3590217415db420cd3151"
+    },
+    {
+      "path": "research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/Workspace.toml",
+      "bytes": 449,
+      "lines": 25,
+      "sha256": "bc91b96214180d929ff0f4a9dcaa96531d08d49c711c65cbe647067494fb5337"
+    },
+    {
+      "path": "research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/attempt.rs",
+      "bytes": 1391,
+      "lines": 40,
+      "sha256": "20a229120a6d22f4be57565b34f61b2f57e1af3796ddfbf1f85e9d6c56e90252"
+    },
+    {
+      "path": "research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/candidate.rs",
+      "bytes": 5608,
+      "lines": 166,
+      "sha256": "5161c2199c40ba7631da0452b37aa3b16b06dfdf918b33901fad617e515884f1"
+    },
+    {
+      "path": "research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/candidate_tests.rs",
+      "bytes": 10702,
+      "lines": 365,
+      "sha256": "df262ef62a2f7366858522dc3bcd1f1b77955844753a650ae38b96226bb2ecca"
+    },
+    {
+      "path": "research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/codec.rs",
+      "bytes": 4957,
+      "lines": 138,
+      "sha256": "262a7594360143e828b56d3ce255e99ed3e5c2a9b03cd91af7047899f0129aef"
+    },
+    {
+      "path": "research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/justfile",
+      "bytes": 275,
+      "lines": 6,
+      "sha256": "829a71b3b710336bbdf6dcf5456dbd9e3e36c9548daff2aff0ef86d30ebba674"
+    },
+    {
+      "path": "research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/lib.rs",
+      "bytes": 581,
+      "lines": 21,
+      "sha256": "6c372af3243e9e1e2fdb76bd321a538c71f3d6cb36741b05f8dc46c8ac5f144d"
+    },
+    {
+      "path": "research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/prepare_harness.py",
+      "bytes": 3100,
+      "lines": 89,
+      "sha256": "9b8d809899da0eabd4a6f13a55dd9729e320c6fa8b6f1be48de804ab0b46b0a4"
+    },
+    {
+      "path": "research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/product_sources.json",
+      "bytes": 42794,
+      "lines": 1051,
+      "sha256": "dc789641130466bd750a779a43a96e5fd161b8a9c17f4d8f835bc89a4b74096b"
+    }
+  ],
+  "product_source_files": 174,
+  "product_source_bytes": 1880825,
+  "cargo_lock_sha256": "0176e9cb9441044d45ed2f686714d9f63f5be733fb6ab7d301072bb6301d861c",
+  "checks": {
+    "rustfmt": "PASS",
+    "ruff": "PASS",
+    "python_ast": "PASS",
+    "offline_dependency_resolution": "PASS_V2_V1_FAILURE_RETAINED",
+    "rust_compile": "NOT_RUN",
+    "functional_tests": "NOT_RUN",
+    "native_calls": 0,
+    "new_scientific_labels": 0
+  },
+  "test_count": 9,
+  "tests": [
+    "payload_round_trip_uses_real_type_and_canonical_digest",
+    "only_actual_action_changes_survive_and_source_is_immutable",
+    "no_update_retains_generation_even_when_successor_would_overflow",
+    "ordered_mask_binding_is_not_silently_sorted",
+    "pins_and_semantic_digest_both_reject_corruption",
+    "malformed_payloads_are_rejected_without_unbounded_allocation",
+    "forbidden_coordinates_ranges_and_profile_are_rejected",
+    "maximum_profile_has_a_bounded_exact_change_set",
+    "actual_product_forward_preserves_readouts_and_rejects_old_generation"
+  ],
+  "publication_batches": {
+    "core": [
+      "lib.rs",
+      "candidate.rs",
+      "codec.rs",
+      "attempt.rs",
+      "CONTRACT_ZH.md"
+    ],
+    "validation": [
+      "candidate_tests.rs",
+      "prepare_harness.py",
+      "Cargo.toml",
+      "Workspace.toml",
+      "justfile",
+      "README_ZH.md"
+    ],
+    "mechanical": [
+      "product_sources.json",
+      "Cargo.lock"
+    ]
+  },
+  "scope": "real default-feature Rust product crate constructor/digest/forward; no CellUpdatePort implementation or daemon integration",
+  "source_preparation": "source-preparation",
+  "prepare_command": "python prepare_harness.py --repository /path/to/hepta-private-ci --output /path/to/absent-harness",
+  "validation_command": "just test in independently pinned isolated harness, after root publication/review/freeze"
+}
