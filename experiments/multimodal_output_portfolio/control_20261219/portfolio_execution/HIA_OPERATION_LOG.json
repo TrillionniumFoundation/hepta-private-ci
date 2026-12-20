@@ -1,6 +1,6 @@
 {
-  "schema": "hepta.ndu.hia-root-lottery.operation-log.v2",
-  "observation_utc": "2026-12-20 00:53:14 UTC",
+  "schema": "hepta.ndu.hia-root-lottery.operation-log.v3",
+  "observation_utc": "2026-12-20 01:54:20 UTC",
   "freeze_commit": "e6088cb385322e0189b71b57d2429af900f0b726",
   "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
   "operations": [
@@ -1301,9 +1301,9 @@
   "native_bridge_actual_calls": 131072,
   "original_hia_evaluation_reported_complete": true,
   "original_hia_evaluation_outcome": "unchanged",
-  "original_workload_case_details_fully_received": false,
+  "original_workload_case_details_fully_received": true,
   "adopted": false,
-  "interpretation": "Original evaluation completion, exact executable bytes, and local native portfolio conformance have distinct evidence. Unknown reads remain unknown and do not authorize replacement requests.",
+  "interpretation": "Original evaluation completed unchanged. Complete measurements received and all 60 frozen cases independently checked; original unknown observations preserved. Full cost ledger and native proof receipt remain incomplete. No replacement evaluation, no performance gain claim, no adopt.",
   "previous_snapshot": {
     "schema": "hepta.ndu.hia-root-lottery.operation-log.v1",
     "observation_utc": "2026-12-20 00:22:34 UTC",
@@ -2293,5 +2293,31 @@
     },
     "native_execution_confirmed": false,
     "adopted": false
-  }
+  },
+  "prior_log_sha256": "f0e4ef4edda97a6e221c7bc4b481ff5fae2ea5c5d14d6ba4e506b254063c5049",
+  "measurements_reception": {
+    "path": "hia_actual/MEASUREMENTS_RECEPTION.json",
+    "measurements_path": "hia_actual/measurements.json",
+    "sha256": "f0ba8c8105f1beed0a15c90fda6a2f3a7e49a9a5517a52260dfc7660be3ff34e",
+    "bytes": 193986,
+    "native_observations": 120,
+    "VM_observations": 120,
+    "unique_workload_cases": 60,
+    "new_executions": 0,
+    "original_process_status": "hia_actual/ORIGINAL_PROCESS_STATUS.json",
+    "last_page_process": "x230/1a2910263f5-774e-a6d2"
+  },
+  "remaining_artifact_gaps": [
+    {
+      "artifact": "full_cost_ledger",
+      "received_prefix_bytes": 65536,
+      "next_page_original_job": "x230/1a290f78e63-774e-a666",
+      "latest_observation": "original job directory not found; historical terminal state unknown"
+    },
+    {
+      "artifact": "native_proof_receipt",
+      "original_job": "x230/1a290d9b3af-774e-a4aa",
+      "latest_observation": "original job directory not found; historical terminal state unknown"
+    }
+  ]
 }
