@@ -243,12 +243,12 @@ impl CognitiveTestHost {
                 if host
                     .app_server_task
                     .as_ref()
-                    .is_some_and(|task| task.is_finished())
+                    .is_some_and(tokio::task::JoinHandle::is_finished)
                 {
                     let outcome = host
                         .app_server_task
                         .take()
-                        .expect("registered App Server task")
+                        .ok_or("registered App Server task is missing")?
                         .await?;
                     return Err(format!(
                         "Agentd test App Server exited before readiness: {outcome:?}"

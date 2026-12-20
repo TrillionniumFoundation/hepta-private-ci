@@ -116,9 +116,9 @@ fn readiness_error() -> Box<dyn std::error::Error + Send + Sync> {
     std::io::Error::new(std::io::ErrorKind::TimedOut, "readiness fixture cause").into()
 }
 
-fn retained_startup_cause(
-    error: &(dyn std::error::Error + Send + Sync + 'static),
-) -> &StartupFailure {
+fn retained_startup_cause<'a>(
+    error: &'a (dyn std::error::Error + Send + Sync + 'static),
+) -> &'a StartupFailure {
     let failure = error
         .downcast_ref::<StartupFailure>()
         .expect("startup failure retains cleanup diagnostics");
