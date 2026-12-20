@@ -129,31 +129,41 @@ pub async fn attach_root_production_operation_host_with_startup(
     )
     .await?;
     let host = Arc::new(host);
-    operations.validate_recovered_host(&host).await?;
-    let (operations, observer) = match notes_bootstrap {
-        Some(channel) => {
-            if let Some(release) = &release {
-                crate::notes_bootstrap::activate_startup(&channel, release)?;
+    let result = async {
+        operations.validate_recovered_host(&host).await?;
+        let (operations, observer) = match notes_bootstrap {
+            Some(channel) => {
+                if let Some(release) = &release {
+                    crate::notes_bootstrap::activate_startup(&channel, release)?;
+                }
+                let (operations, _identity, observer) = operations
+                    .with_notes_from_session_expected(
+                        config,
+                        &host,
+                        channel,
+                        notes,
+                        release.as_ref().map(|release| &release.target),
+                    )
+                    .await?;
+                let operations = operations.with_notes_receipt_recovery(observer.clone())?;
+                (operations, Some(observer))
             }
-            let (operations, _identity, observer) = operations
-                .with_notes_from_session_expected(
-                    config,
-                    &host,
-                    channel,
-                    notes,
-                    release.as_ref().map(|release| &release.target),
-                )
-                .await?;
-            let operations = operations.with_notes_receipt_recovery(observer.clone())?;
-            (operations, Some(observer))
+            None => (operations, None),
+        };
+        // This existing atomic installer performs the final live verifier check
+        // after every earlier await and metadata callback, then publishes both
+        // handles without another fallible operation. Failure preserves the real
+        // protected store state and never falls back to an unprotected open.
+        config.install_production_hosts(Arc::clone(&host), operations)?;
+        Ok::<_, AgentdError>(observer)
+    }
+    .await;
+    let observer = match result {
+        Ok(observer) => observer,
+        Err(error) => {
+            return Err(AgentdProductionWriterHost::close_failed_initialization(host, error).await);
         }
-        None => (operations, None),
     };
-    // This existing atomic installer performs the final live verifier check
-    // after every earlier await and metadata callback, then publishes both
-    // handles without another fallible operation. Failure preserves the real
-    // protected store state and never falls back to an unprotected open.
-    config.install_production_hosts(host, operations)?;
     Ok(AgentdRootProductionAttachment {
         root_session,
         checkpoint,
@@ -235,27 +245,38 @@ pub async fn attach_root_notes_operation_host_with_startup(
         checkpoint,
     )
     .await?;
-    if let Some(release) = &release {
-        host.writer().verify_current_authority().await?;
-        crate::notes_bootstrap::activate_startup(&notes_bootstrap, release)?;
+    let host = Arc::new(host);
+    let result = async {
+        if let Some(release) = &release {
+            host.writer().verify_current_authority().await?;
+            crate::notes_bootstrap::activate_startup(&notes_bootstrap, release)?;
+        }
+        let operation_grants: Arc<dyn AgentdFinalUseGrantProvider> = grants.clone();
+        let (operations, observer) = crate::notes_bootstrap::primary_notes_runtime(
+            config,
+            &host,
+            notes_bootstrap,
+            crate::notes_bootstrap::PrimaryNotesAuthority {
+                final_use: notes,
+                grants: operation_grants,
+                verifier,
+            },
+            reconcile_interval,
+            release.as_ref().map(|release| &release.target),
+        )
+        .await?;
+        let operations = operations.with_notes_receipt_recovery(observer.clone())?;
+        // The same final live verifier and atomic installer as the joint profile.
+        config.install_production_hosts(Arc::clone(&host), operations)?;
+        Ok::<_, AgentdError>(observer)
     }
-    let operation_grants: Arc<dyn AgentdFinalUseGrantProvider> = grants.clone();
-    let (operations, observer) = crate::notes_bootstrap::primary_notes_runtime(
-        config,
-        &host,
-        notes_bootstrap,
-        crate::notes_bootstrap::PrimaryNotesAuthority {
-            final_use: notes,
-            grants: operation_grants,
-            verifier,
-        },
-        reconcile_interval,
-        release.as_ref().map(|release| &release.target),
-    )
-    .await?;
-    let operations = operations.with_notes_receipt_recovery(observer.clone())?;
-    // The same final live verifier and atomic installer as the joint profile.
-    config.install_production_hosts(Arc::new(host), operations)?;
+    .await;
+    let observer = match result {
+        Ok(observer) => observer,
+        Err(error) => {
+            return Err(AgentdProductionWriterHost::close_failed_initialization(host, error).await);
+        }
+    };
     Ok(AgentdRootProductionAttachment {
         root_session,
         checkpoint,

@@ -656,6 +656,19 @@ impl fmt::Debug for ProductionDurableWriter {
 }
 
 impl ProductionDurableWriter {
+    /// Close the original shared pool before releasing its writer/store fences.
+    /// Shared writer clones must first be released. This refuses to close a
+    /// pool still owned by another writer clone; Drop alone is no close barrier.
+    pub async fn close(self) -> Result<(), ProductionWriterError> {
+        if Arc::strong_count(&self._writer_lock) != 1 {
+            return Err(ProductionWriterError::Invalid(
+                "cannot close a shared original writer".to_string(),
+            ));
+        }
+        self.store.clone().close().await;
+        Ok(())
+    }
+
     /// Open a writer only after external authority verification and a WAL/FULL
     /// durability check. Acquisition/reopen is CAS-protected by the
     /// append-only lease chain.

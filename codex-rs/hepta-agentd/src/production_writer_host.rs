@@ -297,6 +297,59 @@ impl fmt::Debug for AgentdProductionWriterHost {
 }
 
 impl AgentdProductionWriterHost {
+    /// Close this sole original host before releasing its writer/store fences.
+    /// Shared hosts or outstanding mutation users are refused. Await completion:
+    /// cancelling this future or dropping a host is not a pool shutdown barrier.
+    pub async fn close(self) -> Result<(), AgentdError> {
+        let Self {
+            spawn_generation: _,
+            writer,
+            dispatchers,
+            grants,
+            previous_notes,
+            previous_calculator,
+            cognitive_runtime,
+            mutation,
+            recovered_source_anchor: _,
+        } = self;
+        drop((
+            dispatchers,
+            grants,
+            previous_notes,
+            previous_calculator,
+            cognitive_runtime,
+            mutation,
+        ));
+        let writer = Arc::try_unwrap(writer).map_err(|_| {
+            AgentdError::Invalid("cannot close a shared original writer host".into())
+        })?;
+        writer.close().await.map_err(AgentdError::from)
+    }
+
+    /// Failed assembly has not published either handle. Keep the primary
+    /// failure intact when closing succeeds; retain both typed errors if an
+    /// unexpected shared owner prevents the original shutdown barrier.
+    #[cfg(target_os = "linux")]
+    pub(crate) async fn close_failed_initialization(
+        host: Arc<Self>,
+        original: AgentdError,
+    ) -> AgentdError {
+        let shutdown = match Arc::try_unwrap(host) {
+            Ok(host) => host.close().await,
+            Err(_retained) => Err(AgentdError::Invalid(
+                "failed initialization retained a shared original writer host".into(),
+            )),
+        };
+        match shutdown {
+            Ok(()) => original,
+            Err(shutdown) => AgentdError::ProductionOwnerShutdown {
+                original: Box::new(original),
+                shutdown: Box::new(shutdown),
+            },
+        }
+    }
+
+
     pub(crate) fn spawn_generation(&self) -> u64 {
         self.spawn_generation
     }
@@ -382,30 +435,51 @@ impl AgentdProductionWriterHost {
         let spawn_generation = config.identity().spawn_generation;
         // Capture the actual recovered state before opening the writer appends
         // its host-bound lease. This is distinct from the subsequent live cut.
-        let recovered_source_anchor = store.recovery_anchor().await.map_err(|error| {
-            AgentdError::Protocol(format!("observe recovered cognitive store: {error}"))
-        })?;
+        let recovered_source_anchor = match store.recovery_anchor().await {
+            Ok(anchor) => anchor,
+            Err(error) => {
+                store.close().await;
+                return Err(AgentdError::Protocol(format!(
+                    "observe recovered cognitive store: {error}"
+                )));
+            }
+        };
         let runtime_store = store.clone();
-        let writer = Arc::new(
-            ProductionDurableWriter::open_with_live_verifier(
-                store,
-                authority,
-                Arc::clone(&verifier),
-                lease_id,
-                lease_generation,
-            )
-            .await?,
-        );
-        verifier
-            .verify_sender_process_binding(
-                writer.authority(),
-                writer.owner_agent_id(),
-                writer.lease_id(),
-                writer.generation(),
-                spawn_generation,
-            )
-            .map_err(AgentdError::GenerationFenced)?;
-        let mutation = Arc::new(writer.cognitive_mutation_capability()?);
+        let writer = match ProductionDurableWriter::open_with_live_verifier(
+            store,
+            authority,
+            Arc::clone(&verifier),
+            lease_id,
+            lease_generation,
+        )
+        .await
+        {
+            Ok(writer) => Arc::new(writer),
+            Err(error) => {
+                // Keep the original recovery fence through SQLx's close barrier.
+                runtime_store.close().await;
+                return Err(error.into());
+            }
+        };
+        if let Err(reason) = verifier.verify_sender_process_binding(
+            writer.authority(),
+            writer.owner_agent_id(),
+            writer.lease_id(),
+            writer.generation(),
+            spawn_generation,
+        ) {
+            // The local writer remains alive, including its writer File, until
+            // this exact shared pool has finished closing.
+            runtime_store.close().await;
+            return Err(AgentdError::GenerationFenced(reason));
+        }
+        let mutation = match writer.cognitive_mutation_capability() {
+            Ok(mutation) => Arc::new(mutation),
+            Err(error) => {
+                runtime_store.close().await;
+                return Err(error.into());
+            }
+        };
         Ok(Self {
             spawn_generation,
             writer,
@@ -718,3 +792,7 @@ impl AgentdProductionWriterHost {
             .await?)
     }
 }
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "production_writer_close_tests.rs"]
+mod close_tests;

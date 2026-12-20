@@ -447,3 +447,6 @@ mod notes_fence_tests;
 
 #[path = "cognitive_checkpoint_gate_interleaving_tests.rs"]
 mod gate_interleaving_tests;
+
+#[path = "cognitive_checkpoint_binding_tests.rs"]
+mod binding_tests;
