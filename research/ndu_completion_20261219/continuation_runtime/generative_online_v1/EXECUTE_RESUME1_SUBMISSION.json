@@ -1,0 +1,13 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-c",
+    "import json,sqlite3,subprocess,sys\nfrom pathlib import Path\nrid='ndu-online-control-ec2b-20261219-v1'\ncon=sqlite3.connect('file:/home/qian-qi/.local/state/hepta-compute/router.sqlite3?mode=ro',uri=True,timeout=10)\ncon.execute('PRAGMA query_only=ON')\nrow=con.execute('SELECT data FROM jobs WHERE request_id=?',(rid,)).fetchone();con.close()\nassert row is not None\nr=json.loads(row[0]);assert r['request_id']==rid and r['intent']['source_sha256']=='02ab09e45fd80a384a30e456102179c78d181aa90378668fa5e3618a224d4902'\nassert r['state']=='PLANNED' and not r['effects'], 'Original router state advanced; observe instead'\nassert r['provider']=='colab' and r['account']=='sunfo' and r['intent']['accelerator']=='T4' and r['intent']['timeout']==600\nroot=Path('/home/qian-qi/HeptaRuntimeTasks/'+rid)\n(root/'RESUME_PRECONDITION.json').write_text(json.dumps({'prior_operator_job':'1a2913171fc-774e-a8fa','historical_operator_execution':'unknown','future_original_launch_fenced':True,'fence_sha256':'893366ca3326142cb3fc08a64cbab50532acec30276a03acc5a91a699ea32a84','same_compute_request_id':rid,'observed_router_state':r['state'],'observed_effects':r['effects'],'source_sha256':r['intent']['source_sha256'],'router_execute_preserves_request_lock_and_no_unknown_effect_replay':True},indent=2)+'\\n')\nresult=subprocess.run(['/home/qian-qi/.local/bin/hepta-compute','execute','--request-id',rid],capture_output=True,timeout=840)\n(root/'execute.resume1.stdout').write_bytes(result.stdout);(root/'execute.resume1.stderr').write_bytes(result.stderr)\nsys.stdout.buffer.write(result.stdout);sys.stderr.buffer.write(result.stderr)\nraise SystemExit(result.returncode)\n"
+  ],
+  "env": {
+    "PYTHONUNBUFFERED": "1"
+  },
+  "timeout_seconds": 900,
+  "idempotency_key": "ndu-online-control-ec2b-20261219-v1-router-resume1"
+}

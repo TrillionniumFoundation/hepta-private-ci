@@ -1,0 +1,60 @@
+{
+  "arithmetic_contract": "binary64 products in feature order 0..6; math.fsum reduction; clip; strict compare; no deadband",
+  "arithmetic_source_sha256": "2dd2d1ca1a815432d921b7d1ffb977b58fbfd909a2601893bc6a82a27d91759e",
+  "candidate": "ndu/known_projected/eta_1_256/lambda_1",
+  "critic_plan_sha256": "522f1c246f57149b8f28da6e713218c727ed193cc7fc4d8856b59a91983164da",
+  "critic_sha256": "824f6652cae82001172eeb386b76794b5e51350fa64fa66132c6e301ee847cd3",
+  "eta": "1/256",
+  "family": "ndu/known_projected/eta_1_256",
+  "features": [
+    "intercept",
+    "input_length/63",
+    "clip(initial_length_minus_input_length,-63,63)/63",
+    "initial_known_violation_fraction",
+    "initial_missing_unresolved_fraction",
+    "initial_ascii_valid",
+    "initial_output_tokens/64"
+  ],
+  "heads": {
+    "refine": {
+      "weights": [
+        -0.1242700125344913,
+        -0.03226034826322055,
+        0.0068969879143178,
+        -0.05849851967452731,
+        -0.08412315505135644,
+        -0.12427001253449128,
+        -0.015349466588586236
+      ]
+    },
+    "stop": {
+      "weights": [
+        -0.1300251540692082,
+        -0.03519068496478989,
+        0.007391509804206952,
+        -0.06157170838186844,
+        -0.08879497034263355,
+        -0.1300251540692082,
+        -0.01667776455451318
+      ]
+    }
+  },
+  "log_moment_clips": {
+    "refine": [
+      "-1",
+      "64*eta"
+    ],
+    "stop": [
+      "-1",
+      "0"
+    ]
+  },
+  "method": "ndu",
+  "refinement_reservation": 64,
+  "regularization": "1",
+  "schema": "hepta.ndu.online-conditional-moment-gate.v1",
+  "sealed_targets_read": false,
+  "tie_rule": "strict comparison; equality stops",
+  "token_budget": 128,
+  "variant": "known_projected"
+}

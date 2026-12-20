@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "import json,sqlite3\nrequest_id='ndu-online-control-ec2b-20261219-v1'\ncon=sqlite3.connect('file:/home/qian-qi/.local/state/hepta-compute/router.sqlite3?mode=ro',uri=True,timeout=10)\ncon.execute('PRAGMA query_only=ON')\nrow=con.execute('SELECT data FROM jobs WHERE request_id=?',(request_id,)).fetchone()\nassert row is not None\nrecord=json.loads(row[0]);assert record['request_id']==request_id\nprint(json.dumps(record,sort_keys=True))\ncon.close()\n"
+    ],
+    "created_unix_ms": 1797732298523,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a29131ef1b-774e-a902",
+    "idempotency_key": "ndu-online-control-ec2b-20261219-v1-router-observe01",
+    "launch_error": "Remote launch outcome unavailable",
+    "launch_state": "launch_unknown",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29131ef1b-774e-a902",
+    "request_digest": "d227db8c5a7973f60c5f089db9db2c22721dfd67dd084548bc0df696b8a3bd9b",
+    "request_fingerprint": 15143313667916394000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a29131ef1b-774e-a902"
+  },
+  "launch": {
+    "automatic_retry": false,
+    "job_id": "1a29131ef1b-774e-a902",
+    "outcome": "unknown",
+    "reconcile_via": "process_status",
+    "state": "launch_unknown",
+    "status_authoritative": false
+  },
+  "local_record_pending": false,
+  "reused": false
+}

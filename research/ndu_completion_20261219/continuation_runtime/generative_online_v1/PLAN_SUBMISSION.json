@@ -1,0 +1,14 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-c",
+    "import hashlib,json,os,subprocess,sys\nfrom pathlib import Path\nos.umask(0o077)\ndata=json.load(sys.stdin)\nsource=data[\"source\"].encode()\nassert len(source)==51559 and hashlib.sha256(source).hexdigest()==data[\"sha256\"]\nroot=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-online-control-ec2b-20261219-v1\")\nroot.mkdir(parents=True,exist_ok=False)\npath=root/\"cloud_task.py\";path.write_bytes(source)\n(root/\"SOURCE_ADMISSION.json\").write_text(json.dumps({k:v for k,v in data.items() if k!=\"source\"},indent=2)+\"\\n\")\nargs=[\"/home/qian-qi/.local/bin/hepta-compute\",\"plan\",\"--request-id\",\"ndu-online-control-ec2b-20261219-v1\",\"--source\",str(path),\"--provider\",\"colab\",\"--account\",\"sunfo\",\"--accelerator\",\"T4\",\"--timeout\",\"600\",\"--json\"]\nfor name in [\"INPUTS.json\",\"PLAN.json\",\"dependencies.log\",\"MODEL_MANIFEST.json\",\"OUTPUTS.json\",\"RUN_MANIFEST.json\",\"PREDICTIONS_FIXED_BEFORE_SCORING.json\",\"ONLINE_GATE.json\",\"CRITICS_FIXED_BEFORE_TEST_SCORING.json\",\"DECISIONS.json\",\"POLICY_RUNS.json\",\"ORIGINAL_ARTIFACT_MANIFEST.json\",\"ORIGINAL_ARTIFACTS.tar.gz\"]:\n args.extend([\"--artifact\",\"ndu_online_control/\"+name])\nresult=subprocess.run(args,capture_output=True,timeout=210)\n(root/\"plan.stdout\").write_bytes(result.stdout);(root/\"plan.stderr\").write_bytes(result.stderr)\n(root/\"PLAN_EXIT.json\").write_text(json.dumps({\"exit_code\":result.returncode,\"allocation_executed\":False})+\"\\n\")\nsys.stdout.buffer.write(result.stdout);sys.stderr.buffer.write(result.stderr)\nraise SystemExit(result.returncode)\n"
+  ],
+  "stdin": "Source bytes are the exact frozen GitHub payload identified by SOURCE_ADMISSION.json; omission here avoids a duplicate embedded source.",
+  "env": {
+    "PYTHONUNBUFFERED": "1"
+  },
+  "timeout_seconds": 240,
+  "idempotency_key": "ndu-online-control-ec2b-20261219-v1-plan"
+}
