@@ -5,7 +5,7 @@ usage() {
   cat <<'EOF'
 Usage: build-codex-package-archive.sh \
   --target <rust-target> \
-  --bundle <primary|app-server> \
+  --bundle <primary|hepta|app-server> \
   --entrypoint-dir <dir> \
   --archive-dir <dir> \
   [--bwrap-bin <path>] \
@@ -119,6 +119,11 @@ case "$bundle" in
     variant="codex"
     entrypoint="codex"
     archive_stem="codex-package"
+    ;;
+  hepta)
+    variant="hepta"
+    entrypoint="hepta"
+    archive_stem="hepta-package"
     ;;
   app-server)
     variant="codex-app-server"
