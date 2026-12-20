@@ -20,11 +20,23 @@ pub enum Currentness {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "state", rename_all = "snake_case", deny_unknown_fields)]
 pub enum FinalUse {
+    #[serde(deserialize_with = "deserialize_not_granted")]
     NotGranted,
     Verified {
         grant_digest: String,
         verifier_receipt_digest: String,
     },
+}
+
+fn deserialize_not_granted<'de, D>(deserializer: D) -> Result<(), D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct NotGrantedFields {}
+
+    NotGrantedFields::deserialize(deserializer).map(|_| ())
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
