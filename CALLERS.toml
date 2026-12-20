@@ -181,7 +181,7 @@ symbol = "FinalUseAuthority::claim"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
 definition_markers = ["pub fn claim(", "ControlRequired", "verify_exact_grant", "candidate.key.verify(&input, &signed.signature)", "claim_verified", "used_nonces"]
-product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-memory/src/production_streaming_effect_entry.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs"]
+product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs"]
 caller_markers = ["authority", "binding"]
 
 [[boundary]]
@@ -900,12 +900,11 @@ caller_markers = ["apply_or_confirm_current", "FinalUseAuthenticationProfile::Ml
 # An owned wrapper retains the same live active-effect guard across real streaming.
 [[boundary]]
 id = "final_use_owned_effect"
-symbol = "FinalUseAuthority::enter_verified_effect_guard"
-receiver_type = "FinalUseAuthority"
+symbol = "claim_streaming_final_use_guard"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
-definition_markers = ["pub fn enter_verified_effect_guard(", "self.enter_verified_effect(token, expected)", "Arc::ptr_eq", "ensure_current_effect_state", "token.validate_entry(&state.head, self.now_unix_ms()?)?", "active_dispatches.fetch_add", "struct ActiveDispatchGuard"]
+definition_markers = ["pub fn claim_streaming_final_use_guard(", "authority.claim(signed, expected)?", "authority.enter_verified_effect_guard(token, expected)", "fn enter_verified_effect_guard(", "self.enter_verified_effect(token, expected)", "Arc::ptr_eq", "ensure_current_effect_state", "token.validate_entry(&state.head, self.now_unix_ms()?)?", "active_dispatches.fetch_add", "struct ActiveDispatchGuard"]
 product_callers = ["codex-rs/hepta-memory/src/production_streaming_effect_entry.rs"]
-caller_markers = ["currentness.enter", "entry.signed.take()", "enter_verified_effect_guard", "effect_entry_live_check", "entry.phase.enter()"]
+caller_markers = ["currentness.enter", "entry.signed.take()", "claim_streaming_final_use_guard", "effect_entry_live_check", "entry.phase.enter()"]
 
 [[protected_file]]
 path = "codex-rs/hepta-memory/src/production_streaming_effect_entry.rs"
@@ -919,8 +918,7 @@ required = [
   "entry\n                .writer\n                .live_verifier\n                .as_ref()",
   "entry.writer.effect_entry_live_check(&entry.claim)?",
   "let final_use: &FinalUseAuthority = &entry.final_use;",
-  "final_use.claim(&signed, &entry.expected)?",
-  "final_use.enter_verified_effect_guard",
+  "claim_streaming_final_use_guard(final_use, &signed, &entry.expected)?",
   "entry.phase.enter()?",
   "StreamingBoundEffectEntry::open(",
   "pub async fn complete_entry_boundary(",
@@ -930,7 +928,7 @@ required = [
   "bound.refuse_completion().await?",
   "require_original_streaming_request(&request)?",
 ]
-forbidden = ["unsafe impl Send", "unsafe impl Sync", "permit_all"]
+forbidden = ["unsafe impl Send", "unsafe impl Sync", "permit_all", "enter_verified_effect_guard"]
 
 [[protected_file]]
 path = "codex-rs/hepta-memory/src/production_writer_lifecycle.rs"

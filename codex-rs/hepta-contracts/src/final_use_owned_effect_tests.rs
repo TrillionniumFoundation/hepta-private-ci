@@ -6,10 +6,8 @@ use pretty_assertions::assert_eq;
 fn owned_effect_guard_survives_unpolled_and_pending_futures() {
     for poll_once in [false, true] {
         let (authority, signed, _directory) = fixture().unwrap();
-        let token = authority.claim(&signed, &signed.grant.binding).unwrap();
-        let guard = authority
-            .enter_verified_effect_guard(token, &signed.grant.binding)
-            .unwrap();
+        let guard =
+            claim_streaming_final_use_guard(&authority, &signed, &signed.grant.binding).unwrap();
         let mut future = Box::pin(async move {
             let _guard = guard;
             std::future::pending::<()>().await;
@@ -64,10 +62,8 @@ fn owned_effect_guard_rechecks_same_owner_binding_and_live_revocation() {
 #[test]
 fn owned_effect_guard_releases_active_count_on_unwind_without_refunding_nonce() {
     let (authority, signed, _directory) = fixture().unwrap();
-    let token = authority.claim(&signed, &signed.grant.binding).unwrap();
-    let guard = authority
-        .enter_verified_effect_guard(token, &signed.grant.binding)
-        .unwrap();
+    let guard =
+        claim_streaming_final_use_guard(&authority, &signed, &signed.grant.binding).unwrap();
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
         let _guard = guard;
         panic!("fixture unwind after actual entry");

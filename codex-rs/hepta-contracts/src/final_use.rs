@@ -750,7 +750,7 @@ impl FinalUseAuthority {
     /// effect observation and durable settlement finish. Dropping it only
     /// releases the FinalUse active count; it does not complete an effect,
     /// acknowledge a storage cut or authorize another entry.
-    pub fn enter_verified_effect_guard(
+    fn enter_verified_effect_guard(
         &self,
         token: VerifiedUseToken,
         expected: &FinalUseBinding,
@@ -915,6 +915,16 @@ pub fn claim_final_use(
 ) -> Result<VerifiedUseToken, FinalUseError> {
     let _boundary = HEPTA_PRIVILEGED_BOUNDARY_FINAL_USE_CLAIM;
     authority.claim(signed, expected)
+}
+
+/// Claim exactly one signed streaming grant and retain its active-effect guard.
+pub fn claim_streaming_final_use_guard(
+    authority: &FinalUseAuthority,
+    signed: &SignedFinalUseGrant,
+    expected: &FinalUseBinding,
+) -> Result<FinalUseEffectGuard, FinalUseError> {
+    let token = authority.claim(signed, expected)?;
+    authority.enter_verified_effect_guard(token, expected)
 }
 
 /// Closed-world B4 entrypoint for the final synchronous effect boundary.

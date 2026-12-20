@@ -106,6 +106,7 @@ pub use final_use::RootFinalUseObserverV1;
 pub use final_use::SignedFinalUseGrant;
 pub use final_use::VerifiedUseToken;
 pub use final_use::claim_final_use;
+pub use final_use::claim_streaming_final_use_guard;
 pub use final_use::deliver_final_use;
 pub use final_use::deliver_final_use_with_witness;
 pub use final_use::dispatch_final_use;

@@ -5,6 +5,7 @@
       "sourcePath": "codex-rs/hepta-contracts/src/final_use.rs",
       "privilegedFunctions": {
         "claim_final_use": "final_use_claim",
+        "claim_streaming_final_use_guard": "final_use_owned_effect",
         "deliver_final_use": "final_use_delivery",
         "dispatch_final_use": "final_use_dispatch",
         "deliver_final_use_with_witness": "final_use_delivery_witness",
@@ -208,6 +209,17 @@
         "codex-rs/hepta-prompt-registry/src/admission.rs",
         "codex-rs/hepta-prompt-registry/src/durable.rs",
         "codex-rs/hepta-runtime/src/organs.rs"
+      ]
+    },
+    {
+      "id": "final_use_owned_effect",
+      "typeMarker": "claim_streaming_final_use_guard",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use.rs",
+      "callPatterns": [
+        "\\bclaim_streaming_final_use_guard\\s*\\("
+      ],
+      "allowedCallers": [
+        "codex-rs/hepta-memory/src/production_streaming_effect_entry.rs"
       ]
     },
     {

@@ -6,6 +6,7 @@
 //! indeterminate; a transport acknowledgement never makes it committed.
 
 use codex_hepta_contracts::FinalUseEffectGuard;
+use codex_hepta_contracts::claim_streaming_final_use_guard;
 use std::sync::Arc;
 
 use super::effect_observation::EffectEntryPhase;
@@ -170,8 +171,7 @@ impl ProductionReadyEffectEntry {
                 ProductionWriterError::Invalid("entry callback was invoked twice".to_owned())
             })?;
             let final_use: &FinalUseAuthority = &entry.final_use;
-            let token = final_use.claim(&signed, &entry.expected)?;
-            let entered = final_use.enter_verified_effect_guard(token, &entry.expected)?;
+            let entered = claim_streaming_final_use_guard(final_use, &signed, &entry.expected)?;
             entry.writer.effect_entry_live_check(&entry.claim)?;
             entry.phase.enter()?;
             *active = Some(entered);
