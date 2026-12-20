@@ -1,0 +1,142 @@
+{
+  "checks": [
+    "all frozen policies retained",
+    "actual full batch charged",
+    "initial prefix retains initial cost",
+    "refinement retains both call costs",
+    "copy is separately labelled empty prefix",
+    "constraint gate 0",
+    "unknown gate 0",
+    "token reserve 0",
+    "constraint gate 1",
+    "unknown gate 1",
+    "token reserve 1",
+    "constraint gate 2",
+    "unknown gate 2",
+    "token reserve 2",
+    "constraint gate 3",
+    "unknown gate 3",
+    "token reserve 3",
+    "constraint gate 4",
+    "unknown gate 4",
+    "token reserve 4",
+    "constraint gate 5",
+    "unknown gate 5",
+    "token reserve 5",
+    "constraint gate 6",
+    "unknown gate 6",
+    "token reserve 6",
+    "constraint gate 7",
+    "unknown gate 7",
+    "token reserve 7",
+    "constraint gate 8",
+    "unknown gate 8",
+    "token reserve 8",
+    "constraint gate 9",
+    "unknown gate 9",
+    "token reserve 9",
+    "constraint gate 10",
+    "unknown gate 10",
+    "token reserve 10",
+    "constraint gate 11",
+    "unknown gate 11",
+    "token reserve 11",
+    "constraint gate 12",
+    "unknown gate 12",
+    "token reserve 12",
+    "constraint gate 13",
+    "unknown gate 13",
+    "token reserve 13",
+    "constraint gate 14",
+    "unknown gate 14",
+    "token reserve 14",
+    "constraint gate 15",
+    "unknown gate 15",
+    "token reserve 15",
+    "actual selected token budget",
+    "future payload and cost cannot change selection",
+    "alternative hidden targets change quality",
+    "score never changes frozen choices",
+    "long UTF8 legacy contract remains zero",
+    "byte metric is separate from codepoint metric",
+    "known constraint independent of hidden accuracy",
+    "CE deterministic translation",
+    "all numeric comparator paths scored",
+    "CLI scorer cannot mutate selected payloads",
+    "CLI target-read order marker"
+  ],
+  "passed": true,
+  "positive_checks": 64,
+  "real_gpu_calls": 0,
+  "rejections": [
+    {
+      "case": "unknown physical effect",
+      "reason": "durable completion counts",
+      "rejected": true
+    },
+    {
+      "case": "failed runtime",
+      "reason": "incomplete or failed runtime",
+      "rejected": true
+    },
+    {
+      "case": "missing branch",
+      "reason": "record count",
+      "rejected": true
+    },
+    {
+      "case": "bad response hash",
+      "reason": "response identity",
+      "rejected": true
+    },
+    {
+      "case": "unobserved refine conditioning",
+      "reason": "unobserved refinement conditioning",
+      "rejected": true
+    },
+    {
+      "case": "token bound violation",
+      "reason": "output token bound",
+      "rejected": true
+    },
+    {
+      "case": "unknown completion",
+      "reason": "unknown physical effect",
+      "rejected": true
+    },
+    {
+      "case": "forged observable",
+      "reason": "observable recomputation",
+      "rejected": true
+    },
+    {
+      "case": "negative measured time",
+      "reason": "invalid measured cost",
+      "rejected": true
+    },
+    {
+      "case": "nonfinite measured time",
+      "reason": "invalid measured cost",
+      "rejected": true
+    },
+    {
+      "case": "target receipt",
+      "reason": "target or training contamination",
+      "rejected": true
+    },
+    {
+      "case": "changed model revision",
+      "reason": "model identity",
+      "rejected": true
+    }
+  ],
+  "schema": "hepta.ndu.controller-functional-verification.v1",
+  "source_sha256": {
+    "freeze_decisions.py": "a09468ee45c35c87e2174e109156ce311c032a842072ed911b5d0d60b19184be",
+    "score_decisions.py": "2c95806e7254c14a7828b1efa8cd2592210c0f618091f53b5a7ff1163dfade29",
+    "verify_controller.py": "099561f0558f311465ea4775bba9851de53407f0ff9478b9d8e1835e4de36f9d"
+  },
+  "synthetic_fixture_is_scientific_model_result": false,
+  "synthetic_generation_rows": 32,
+  "synthetic_packets": 16
+}
