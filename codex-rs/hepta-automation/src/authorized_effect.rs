@@ -625,7 +625,7 @@ pub enum AuthorizedEffectError {
 }
 
 impl AutomationStore {
-    pub(crate) async fn taskflow_provider_effect_intent(
+    pub async fn taskflow_provider_effect_intent(
         &self,
         intent: &AuthorizedEffectIntent,
         wire_payload: &[u8],

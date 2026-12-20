@@ -4,6 +4,9 @@ codex_rust_crate(
     name = "hepta-agent-loop",
     # rules_rust does not expand Cargo feature relationships.
     crate_features = [
+        "automation-effects",
+        "context-v2",
+        "taskflow-owner",
         "managed-responses",
         "responses-api",
     ],

@@ -180,7 +180,7 @@ impl CellQ24DatasetFreezePreparationV1 {
                 .lock()
                 .map_err(|_| Error::Binding("ledger lock"))?;
             self.require_frozen_cut(&owner)?;
-            owner.freeze_dataset(self.plan()?, &authorization, now()?)?
+            LedgerWriter::freeze_dataset(&owner, self.plan()?, &authorization, now()?)?
         };
         CellQ24PreparedLearningV1::from_original(
             self.config,

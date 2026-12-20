@@ -429,7 +429,12 @@ impl SharedTerminalRuntimeOwnerV1 {
                 let dataset = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
                         Self::require_admission(state, cancellation)?;
-                        Ok(writer.freeze_dataset(plan, &evidence, clock.now()?)?)
+                        Ok(codex_hepta_learning_ledger::LedgerWriter::freeze_dataset(
+                            writer,
+                            plan,
+                            &evidence,
+                            clock.now()?,
+                        )?)
                     },
                 )??;
                 Reply::Dataset(Box::new(dataset))

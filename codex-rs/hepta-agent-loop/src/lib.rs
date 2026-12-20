@@ -10,6 +10,8 @@
 #[cfg(feature = "context-v2")]
 mod context;
 mod runner;
+#[cfg(feature = "taskflow-owner")]
+mod taskflow_serde;
 mod types;
 
 pub use runner::run;
@@ -88,3 +90,41 @@ pub use managed_responses::ManagedResponsesAttempt;
 pub use managed_responses::ManagedResponsesClient;
 #[cfg(feature = "managed-responses")]
 pub use managed_responses::ManagedResponsesObservation;
+
+#[cfg(feature = "taskflow-owner")]
+mod taskflow_owner;
+#[cfg(feature = "taskflow-owner")]
+pub use taskflow_owner::ObservedTaskFlowTurn;
+#[cfg(feature = "taskflow-owner")]
+pub use taskflow_owner::RetainedObservation;
+#[cfg(feature = "taskflow-owner")]
+pub use taskflow_owner::TaskFlowContextPreparer;
+#[cfg(feature = "taskflow-owner")]
+pub use taskflow_owner::TaskFlowTurnOwner;
+
+#[cfg(feature = "automation-effects")]
+mod automation_effects;
+#[cfg(feature = "automation-effects")]
+pub use automation_effects::AUTOMATION_STATUS_TOOL_NAME;
+#[cfg(feature = "automation-effects")]
+pub use automation_effects::AutomationStatusEffectOwner;
+#[cfg(feature = "automation-effects")]
+pub use automation_effects::PreboundAutomationStatusEffect;
+#[cfg(feature = "automation-effects")]
+pub use automation_effects::PreboundRuntimeProcessEffect;
+#[cfg(feature = "automation-effects")]
+pub use automation_effects::RUNTIME_PROCESS_TOOL_NAME;
+#[cfg(feature = "automation-effects")]
+pub use automation_effects::RuntimeProcessEffectOwner;
+#[cfg(feature = "automation-effects")]
+pub use automation_effects::RuntimeProcessObservation;
+#[cfg(feature = "automation-effects")]
+pub use automation_effects::RuntimeProcessOwner;
+#[cfg(feature = "automation-effects")]
+pub use automation_effects::RuntimeProcessResult;
+#[cfg(feature = "automation-effects")]
+pub use automation_effects::RuntimeProcessStatus;
+#[cfg(feature = "automation-effects")]
+pub use automation_effects::automation_status_effect_run_id;
+#[cfg(feature = "automation-effects")]
+pub use automation_effects::runtime_process_effect_run_id;

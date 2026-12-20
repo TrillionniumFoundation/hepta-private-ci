@@ -107,3 +107,32 @@ crate explicitly enables both named features, because rules_rust does not
 expand Cargo feature relationships. Both build systems still require their
 original dependency generation and integrated test gates. The controlled
 fixtures do not establish live-provider authorization or qualification.
+
+## Existing TaskFlow and effect owners
+
+The optional `taskflow-owner` feature adds `TaskFlowTurnOwner`, which retains a
+bounded frame and its complete observations in the caller's existing
+AutomationStore cursor. It takes the original fence, initial request and limits;
+it creates no store, run or lease. Read-only recovery preserves the exact
+initial request, model usage, continuation receipts and prepared successor.
+Cancellation can read a live waiting, retry or indeterminate owner without
+authorizing another model or tool dispatch.
+
+`automation-effects` also enables `taskflow-owner`. It adds the separately
+admitted status and runtime-process effect adapters described in
+[AUTOMATION_EFFECTS.md](AUTOMATION_EFFECTS.md). These call the existing
+FinalUse and TaskFlow owners, including their one-unfinished-effect and pending
+cancellation rules. The runtime port supplies terminal output evidence; this
+crate itself starts no process. A stop reply alone cannot complete cancellation.
+
+The adapters resolve provider occurrence identity through the same
+AutomationStore before dispatch, observation or runtime cancellation. A new
+logical step uses the current V2 identity. A retained first attempt keeps its
+original V1 or V2 identity, including a keyless legacy row. Reconnection never
+turns a historical effect into a fresh occurrence.
+
+Run `just test -p codex-hepta-agent-loop --features taskflow-owner,context-v2,automation-effects,managed-responses`
+for the combined source features. The Bazel crate lists each feature explicitly
+because it does not expand Cargo feature dependencies. The controlled SQLite,
+file-provider and process-port fixtures do not establish production activation,
+physical process cancellation, provider capability or native gate success.

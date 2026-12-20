@@ -376,7 +376,7 @@ impl OriginalDataset {
         {
             return Err(Error::Binding("authenticated original Dataset freeze"));
         }
-        let records = ledger.read_dataset_records(&self.receipt, observed_at)?;
+        let records = LedgerWriter::read_dataset_records(&ledger, &self.receipt, observed_at)?;
         let selected: Vec<_> = records.iter().map(|r| r.event_digest).collect();
         let records: Vec<_> = records.into_iter().cloned().collect();
         let tasks = self
@@ -402,8 +402,7 @@ impl OriginalDataset {
         }
         if ledger.witness_frontier()? != frontier
             || ledger.snapshot()? != current
-            || ledger
-                .read_dataset_records(&self.receipt, now()?)?
+            || LedgerWriter::read_dataset_records(&ledger, &self.receipt, now()?)?
                 .iter()
                 .map(|r| r.event_digest)
                 .collect::<Vec<_>>()

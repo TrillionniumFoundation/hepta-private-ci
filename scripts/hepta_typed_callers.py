@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import re
 
+from hepta_nominal_types import NominalTypeError, NominalTypes
+
 
 class UnresolvedTypedReceiver(ValueError):
     pass
@@ -18,6 +20,8 @@ class AuthorityFields(dict[tuple[str, str], str]):
     def __init__(self, aliases: frozenset[str]):
         super().__init__()
         self.aliases = aliases
+        self.original_sources: dict[str, str] | None = None
+        self.normalized_sources: dict[str, str] | None = None
 
 
 def _end(code: str, start: int, opening: str, closing: str) -> int:
@@ -62,9 +66,46 @@ def authority_fields(source_index: dict[str, str], target: str) -> AuthorityFiel
         if discovered <= aliases:
             break
         aliases.update(discovered)
-    fields = AuthorityFields(frozenset(aliases - {target}))
+    return _field_index(source_index, target, frozenset(aliases - {target}), True)
+
+
+def nominal_authority_fields(
+    source_index: dict[str, str],
+    raw_sources: dict[str, str],
+    target: str,
+    *,
+    crate_name: str,
+    crate_root: str,
+    definition_path: str,
+) -> AuthorityFields:
+    try:
+        nominal = NominalTypes(
+            source_index,
+            raw_sources,
+            crate_name=crate_name,
+            crate_root=crate_root,
+            definition_path=definition_path,
+            target=target,
+        )
+        normalized = {path: nominal.normalize(path) for path in source_index}
+    except NominalTypeError as error:
+        raise UnresolvedTypedReceiver(str(error)) from error
+    fields = _field_index(normalized, target, frozenset(), False)
+    fields.original_sources = source_index
+    fields.normalized_sources = normalized
+    return fields
+
+
+def _field_index(
+    source_index: dict[str, str],
+    target: str,
+    aliases: frozenset[str],
+    normalize: bool,
+) -> AuthorityFields:
+    fields = AuthorityFields(aliases)
     for code in source_index.values():
-        code = _normalize_aliases(code, target, fields.aliases)
+        if normalize:
+            code = _normalize_aliases(code, target, fields.aliases)
         if target not in code:
             continue
         for declaration in re.finditer(r"\bstruct\s+(\w+)(?:\s*<[^{};]*>)?\s*\{", code):
@@ -99,13 +140,43 @@ def _impl_owner(code: str, position: int) -> str | None:
     return owner
 
 
+def _function_parameters(code: str, start: int) -> tuple[int, int] | None:
+    name = re.match(r"fn\s+\w+", code[start:])
+    if name is None:
+        return None
+    cursor = start + name.end()
+    while cursor < len(code) and code[cursor].isspace():
+        cursor += 1
+    if cursor < len(code) and code[cursor] == "<":
+        depth = 1
+        cursor += 1
+        while cursor < len(code) and depth:
+            char = code[cursor]
+            if char == "{":
+                # Const generic expressions may contain comparisons or shifts.
+                cursor = _end(code, cursor, "{", "}") + 1
+                continue
+            if char == "<":
+                depth += 1
+            elif char == ">" and code[cursor - 1] != "-":
+                depth -= 1
+            cursor += 1
+        if depth:
+            raise UnresolvedTypedReceiver("unbalanced generic function parameters")
+        while cursor < len(code) and code[cursor].isspace():
+            cursor += 1
+    if cursor >= len(code) or code[cursor] != "(":
+        raise UnresolvedTypedReceiver("missing Rust function parameters")
+    return cursor, _end(code, cursor, "(", ")")
+
+
 def _function_start(code: str, position: int) -> int:
     start = 0
     for match in re.finditer(r"\bfn\s+\w+", code[:position]):
-        opening = code.find("(", match.end())
-        if opening < 0:
+        parameters = _function_parameters(code, match.start())
+        if parameters is None:
             continue
-        closing = _end(code, opening, "(", ")")
+        _, closing = parameters
         brace = code.find("{", closing)
         semicolon = code.find(";", closing)
         if (
@@ -137,7 +208,12 @@ def _bindings(
     owner: str | None,
     fields: dict[tuple[str, str], str],
 ) -> dict[str, str | None]:
-    scope = code[_function_start(code, position) : position]
+    function_start = _function_start(code, position)
+    parameters = _function_parameters(code, function_start)
+    # A generic bound (including Fn(...)) is not a function parameter. Keep
+    # the actual parameter list and the original subsequent local bindings.
+    scope_start = parameters[0] + 1 if parameters is not None else function_start
+    scope = code[scope_start:position]
     bindings = {}
     for parameter in re.finditer(r"\b(\w+)\s*:\s*([^,;={}]+)", scope):
         bindings[parameter.group(1)] = _type(parameter.group(2), target)
@@ -183,9 +259,23 @@ def _bindings(
 
 
 def has_authority_call(
-    code: str, target: str, method: str, fields: AuthorityFields
+    code: str,
+    target: str,
+    method: str,
+    fields: AuthorityFields,
+    *,
+    source_path: str | None = None,
 ) -> bool:
-    code = _normalize_aliases(code, target, fields.aliases)
+    if fields.normalized_sources is None:
+        code = _normalize_aliases(code, target, fields.aliases)
+    else:
+        if (
+            source_path not in fields.normalized_sources
+            or fields.original_sources is None
+            or fields.original_sources.get(source_path) != code
+        ):
+            raise UnresolvedTypedReceiver("nominal call source is not the indexed body")
+        code = fields.normalized_sources[source_path]
     # The field index is derived from type declarations, including declarations
     # in a parent module. A typed variable/impl must name either the authority
     # or an indexed field owner. Avoid parsing unrelated crates' homonyms.

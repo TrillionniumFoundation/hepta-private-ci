@@ -18,6 +18,10 @@ as ``authority.claim(...)`` where a fully-qualified symbol does not appear at
 the call site. ``receiver_type`` instead derives receivers from explicit type,
 binding and field declarations, refusing unresolved possible authority calls.
 Rows without either option retain the original exact-symbol behavior.
+``receiver_nominal = true`` additionally binds a typed row to the declaration
+in its definition file through that package's actual library module tree.
+It separates proved homonyms, preserves aliases/reexports and refuses ambiguous
+or unsupported shadowing; it does not supply a product-caller allowlist.
 """
 
 from __future__ import annotations
@@ -41,6 +45,7 @@ from hepta_typed_callers import (
     UnresolvedTypedReceiver,
     authority_fields,
     has_authority_call,
+    nominal_authority_fields,
 )
 
 RAW_STRING_START = re.compile(r'r(#{0,255})"')
@@ -61,6 +66,7 @@ class Boundary:
     call_pattern: str | None
     receiver_type: str | None = None
     receiver_methods: tuple[str, ...] = ()
+    receiver_nominal: bool = False
 
 
 def _load_manifest(path: Path) -> dict[str, Any]:
@@ -123,6 +129,11 @@ def _boundary_rows(data: dict[str, Any]) -> tuple[Boundary, ...]:
             or not re.fullmatch(r"[A-Za-z_]\w*", receiver_type)
         ):
             raise VerificationFailure(f"{identifier}: invalid receiver_type")
+        receiver_nominal = row.get("receiver_nominal", False)
+        if not isinstance(receiver_nominal, bool) or (
+            receiver_nominal and receiver_type is None
+        ):
+            raise VerificationFailure(f"{identifier}: invalid receiver_nominal")
         receiver_methods = (
             _string_tuple(row, "receiver_methods") if "receiver_methods" in row else ()
         )
@@ -146,6 +157,7 @@ def _boundary_rows(data: dict[str, Any]) -> tuple[Boundary, ...]:
                 call_pattern=call_pattern,
                 receiver_type=receiver_type,
                 receiver_methods=receiver_methods,
+                receiver_nominal=receiver_nominal,
             )
         )
     return tuple(boundaries)
@@ -491,11 +503,72 @@ def _is_ignored(relative: str, fragments: tuple[str, ...]) -> bool:
     return any(fragment in normalized for fragment in fragments)
 
 
+def _nominal_fields(
+    root: Path,
+    boundary: Boundary,
+    source_index: dict[str, str],
+    ignored_fragments: tuple[str, ...],
+    raw_source_index: dict[str, str] | None,
+):
+    """Resolve opt-in homonyms from actual declarations, never caller names."""
+    relative = Path(boundary.definition_path)
+    if relative.is_absolute() or ".." in relative.parts:
+        raise VerificationFailure("nominal definition must be repository-relative")
+    parent = relative.parent
+    manifest = None
+    while parent != Path("."):
+        candidate = root / parent / "Cargo.toml"
+        if candidate.is_file():
+            manifest = candidate
+            break
+        parent = parent.parent
+    if manifest is None:
+        raise VerificationFailure("nominal authority crate manifest is missing")
+    try:
+        cargo = tomllib.loads(manifest.read_text(encoding="utf-8"))
+        package = cargo["package"]["name"]
+        library = cargo.get("lib", {})
+        crate_name = library.get("name", package.replace("-", "_"))
+        library_path = Path(library.get("path", "src/lib.rs"))
+    except (OSError, KeyError, TypeError, AttributeError, tomllib.TOMLDecodeError) as error:
+        raise VerificationFailure("invalid nominal authority crate manifest") from error
+    if library_path.is_absolute() or ".." in library_path.parts:
+        raise VerificationFailure("nominal library must remain within its package")
+    crate_root = (parent / library_path).as_posix()
+    selected = {
+        path: code
+        for path, code in source_index.items()
+        if not _is_ignored(path, ignored_fragments)
+    }
+    raw = {}
+    for path, code in selected.items():
+        if raw_source_index is not None:
+            if path not in raw_source_index:
+                raise VerificationFailure("nominal raw source body is missing")
+            raw[path] = raw_source_index[path]
+        else:
+            # Finite mutation fixtures may add a source only in memory. The
+            # ordinary whole-source verifier always supplies its same-read raw
+            # index, including the original #[path] attribute literals.
+            original = root / path
+            raw[path] = original.read_text(encoding="utf-8") if original.is_file() else code
+    return nominal_authority_fields(
+        selected,
+        raw,
+        boundary.receiver_type,
+        crate_name=crate_name,
+        crate_root=crate_root,
+        definition_path=boundary.definition_path,
+    )
+
+
 def _verify_boundary(
     root: Path,
     boundary: Boundary,
     source_index: dict[str, str],
     ignored_fragments: tuple[str, ...],
+    *,
+    raw_source_index: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     definition = root / boundary.definition_path
     if not definition.is_file():
@@ -513,9 +586,15 @@ def _verify_boundary(
         call_pattern = re.compile(boundary.call_pattern)
     try:
         fields = (
-            authority_fields(source_index, boundary.receiver_type)
-            if boundary.receiver_type
-            else {}
+            _nominal_fields(
+                root, boundary, source_index, ignored_fragments, raw_source_index
+            )
+            if boundary.receiver_nominal
+            else (
+                authority_fields(source_index, boundary.receiver_type)
+                if boundary.receiver_type
+                else {}
+            )
         )
     except UnresolvedTypedReceiver as error:
         raise VerificationFailure(f"{boundary.identifier}: {error}") from error
@@ -531,7 +610,13 @@ def _verify_boundary(
                     boundary.symbol.rsplit("::", 1)[-1],
                 )
                 matched = any(
-                    has_authority_call(code, boundary.receiver_type, method, fields)
+                    has_authority_call(
+                        code,
+                        boundary.receiver_type,
+                        method,
+                        fields,
+                        source_path=relative,
+                    )
                     for method in methods
                 )
             except UnresolvedTypedReceiver as error:
@@ -739,14 +824,18 @@ def verify(root: Path = ROOT, manifest_path: Path | None = None) -> dict[str, An
     boundaries = _boundary_rows(data)
     inventory = _verify_privileged_inventory(data, boundaries)
     source_index: dict[str, str] = {}
+    raw_source_index: dict[str, str] = {}
     for source_path in files:
         raw = source_path.read_text(encoding="utf-8")
+        raw_source_index[source_path.relative_to(root).as_posix()] = raw
         code = _strip_rust_non_code(raw)
         source_index[source_path.relative_to(root).as_posix()] = _strip_cfg_test_items(
             code
         )
     results = [
-        _verify_boundary(root, boundary, source_index, ignored)
+        _verify_boundary(
+            root, boundary, source_index, ignored, raw_source_index=raw_source_index
+        )
         for boundary in boundaries
     ]
     protected = _verify_protected_files(root, data)
