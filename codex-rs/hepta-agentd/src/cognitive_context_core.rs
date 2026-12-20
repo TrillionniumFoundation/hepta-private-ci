@@ -777,3 +777,7 @@ pub(super) fn now_seconds() -> Result<i64, CognitiveStoreError> {
 #[cfg(test)]
 #[path = "cognitive_context_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cognitive_context_owner_engram_tests.rs"]
+mod owner_engram_tests;
