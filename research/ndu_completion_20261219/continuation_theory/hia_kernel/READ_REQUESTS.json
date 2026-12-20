@@ -18,7 +18,7 @@
         "phase": "runtime_observation",
         "retry_action": "observe_original"
       },
-      "latest_local_response": "cost_ledger_part0_observation6.json",
+      "latest_local_response": "cost_ledger_part0_page0_recovered.json",
       "operation": {
         "host": "x230",
         "job_id": "1a290c97a6a-774e-a3a0",
@@ -27,7 +27,7 @@
       },
       "part": 0,
       "purpose": "full_cost_ledger",
-      "status": "unknown",
+      "status": "completed-page0",
       "tool": "hia_read"
     },
     {
@@ -47,7 +47,7 @@
         "phase": "runtime_observation",
         "retry_action": "observe_original"
       },
-      "latest_local_response": "measurements_part1_page0_observation3.json",
+      "latest_local_response": "measurements_part1_page0_observation6.json",
       "operation": {
         "host": "x230",
         "job_id": "1a290d088d1-774e-a45d",
@@ -76,7 +76,7 @@
         "phase": "runtime_observation",
         "retry_action": "observe_original"
       },
-      "latest_local_response": "cost_ledger_part1_page0_observation3.json",
+      "latest_local_response": "cost_ledger_part1_page0_observation6.json",
       "operation": {
         "host": "x230",
         "job_id": "1a290d08bfd-774e-a45e",
@@ -99,7 +99,7 @@
         "cursor": "page-b447129589f4b6fbb645779eecf8bf95015d78484c2fc98f76a7f243a710792f",
         "max_bytes": 8192
       },
-      "delegated_to": "runtime_continuation",
+      "delegated_to": "repo_integration",
       "error": {
         "code": "HIA_OPERATION_UNKNOWN",
         "details_artifact": null,
@@ -107,7 +107,7 @@
         "phase": "runtime_observation",
         "retry_action": "observe_original"
       },
-      "latest_local_response": "measurements_part0_page4_unknown.json",
+      "latest_local_response": "measurements_part0_page4_observation4.json",
       "operation": {
         "host": "x230",
         "job_id": "1a290cefe72-774e-a443",
@@ -116,6 +116,36 @@
       },
       "part": 0,
       "purpose": "measurements_page4",
+      "status": "unknown",
+      "tool": "hia_read"
+    },
+    {
+      "arguments": {
+        "artifact": {
+          "id": "a-ee2083aba617411fb7018df07c120007",
+          "sha256": "693ac04601dbf14be941749450785769f1775a575a60b662e9be48b6c787b451",
+          "uri": "hia://artifacts/0fcbf26d0f0b491cac6a7819651b4281"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "cursor": "page-ef390ec4482e094b22f370a30157638f1ef7cfe645da9f5dac3426e1b780edc3",
+        "max_bytes": 16384
+      },
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "latest_local_response": "cost_ledger_part0_page2_observation2.json",
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2910921eb-774e-a71e",
+        "report_artifact": null,
+        "request_sha256": "00cc09ff982d77d0028880b5a9d9365ddc5d5e2f4ce5108e40cfca262c5493d2"
+      },
+      "part": 0,
+      "purpose": "full_cost_ledger_page2",
       "status": "unknown",
       "tool": "hia_read"
     }

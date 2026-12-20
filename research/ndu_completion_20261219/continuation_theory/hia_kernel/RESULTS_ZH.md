@@ -2,7 +2,7 @@
 
 两个独立上下文的 Core admission、direct emit、encoding check 和 evaluate 均已取得 completed 终态。两次发射得到相同 SHA256 的 13,728-byte x86-64 原生文件；两次评测都报告固定工作负载完整完成、终止已确认、outcome 为 unchanged、未 adopt。本轮不是性能优化，也没有替换公共 runtime。
 
-完整证据回收仍有一个明确阻断：part1 首个 measurements 页面、两份 cost ledger 的只读请求目前为 UNKNOWN；part0 已回收的前 90,112 bytes 尚未覆盖整份 VM ledger。因此不能把下列阶段混成“512 例全部独立复核且总成本已闭合”。
+完整证据回收仍有明确阻断：part1 首个 measurements 页面、part1 首个 cost ledger 页面、part0 measurements 第 4 页和 part0 cost ledger 第 2 页的原始只读请求均为 UNKNOWN。part0 measurements 已回收 90,112 bytes，cost ledger 已回收 73,728 bytes，均未到达整份 artifact 的末页。因此不能把下列阶段混成“512 例全部独立复核且总成本已闭合”。
 
 | 项目 | part0 | part1 |
 |---|---|---|
@@ -12,7 +12,7 @@
 | 原生返回值独立核对 | 256/256；baseline 和 candidate 各核对一次 | 尚待 measurements 回收 |
 | 整份 measurements SHA 本地核验 | 未完成 | 未完成 |
 | 完整 VM 逐行核对 | 未完成 | 未完成 |
-| 完整成本账本回收 | 原只读请求 UNKNOWN | 原只读请求 UNKNOWN |
+| 完整成本账本回收 | 前 73,728 bytes 已回收；第 2 页原请求 UNKNOWN | 首页原请求 UNKNOWN |
 
 ## 1. 已核验的功能结果
 
@@ -21,6 +21,8 @@
 part0 的首批页面已包含完整的 `native_runs` 顶层对象；该对象本身是完整 JSON，后续不完整的是另一顶层字段中的 VM 账本。审计器只解析已经完整结束的字段，不补括号或修复截断 JSON。baseline 和 candidate 各有 256 个实际 returned observation，所有数值与固定 expected 完全一致，mismatch 均为 false。
 
 这两次原生调用的记录时间分别合计 590,443 ns 和 640,064 ns，均包含 ctypes FFI 开销、无 warmup、每行一次。这只是 part0 调用观测，不是编译加评测的全成本，不支持速度提升或性能稳定性结论。两个候选本来就是同一个文件。
+
+part0 成本账本的前缀包含 333 个已完整结束的历史条目。审计器逐项检查严格递增的 sequence 和无符号十进制 wall_ns，保留重复 request_id 对应的不同条目，并按精确 context_id 分账。当前这些已完整回收条目的 context_id 都不是本次 context；前缀中相应分账为零只表示尚未回收到这些条目，不能当作本次执行成本为零。账本头部报告的 `context_tool_wall_ns_before_evaluation=678679554` 也仍待完整条目核对。外部模型与发现成本在原 cost policy 中明确为未知，未被补成零。
 
 ## 2. 身份和执行边界
 
@@ -50,3 +52,7 @@ Core admission 只证明当前检查器接受这些精确 Core 字节。encoding
 新的 UNKNOWN 均属于原始只读回收请求。已经完成的 compile/evaluate 不会因回收断线而被重新执行；未知请求只观察同一 tool/arguments/身份。旧 `x230/1a28d8f5230-774e-7fa8` 没有被这个新任务重启或替代。
 
 `READ_REQUESTS.json` 保留当前回收请求与原 job 身份；`EVIDENCE_AUDIT.json` 明确标记 `full_evidence_closed=false`。可在新增已完成页面落盘后重跑 `python -B audit_evidence.py`：它不产生远程调用，会重新检查原件、分区和每个已完整回收的字段。只有全部页面拼接 SHA 与服务器保留 artifact 一致后，才标记整份 measurement 已闭合；成本回收也必须另行核验。完整本地 SHA 闭合与服务器的 completed 终态是两个不同事实，当前都予以保留。
+
+v2 审计器同时处理 measurements 与 cost ledger 的分页，拒绝相互冲突的重复页、末页之后的多余页和整份 SHA 不匹配；缺少中间页时，只保留连续前缀。被截断的数字和缺少合法分隔符的数组元素不计为完整值。11 个本地完整性用例已经通过，覆盖这些拒绝条件、精确整数成本、重复请求和跨 context 分账。这些用例只测试本地证据读取器，不会执行 HIA 内核或重复原生包测试。原 v1 审计源码和报告保存在 `audit_history/v1/`，新观察没有重写旧 UNKNOWN 结果。
+
+`process_status_observations_v1.json` 是此前对不适用 HIA job namespace 的 process-status 查询的原始失败记录；其中的 file missing 或 SSH 错误不构成 HIA 请求已终止的证据。后续只按 `READ_REQUESTS.json` 中的原始 h_hia_read 参数观察，没有替换 workload、context 或原计算。
