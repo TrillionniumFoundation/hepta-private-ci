@@ -2734,6 +2734,176 @@
       "abi_contract": "hia/intuition_request_admission.buffer_contract.json",
       "source_sha256": "027eef8f1631715b17b87c6ac4f76cf3bc792db4bb8f06f9a3b4dabe40c98838",
       "source_git_blob": "d0e0d12bcf0ddaf5a494265d34bc0f374f13560c"
+    },
+    {
+      "module": "objective_timestamp",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/objective_timestamp.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing admit_objective_v1 UTC-to-microsecond parsing at its two original observedAt/deadline call sites. HIA owns the complete Gregorian date, clock and 1..6 fraction parser. Source authentication, trusted time, future/stale/deadline error ordering, canonical digests, Objective compilation and every journal/write remain with their existing owners. Native boundary errors are OBJ-E010 and never select a Rust parser fallback.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-objective",
+          "path": "codex-rs/hepta-objective"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-objective",
+              "path": "codex-rs/hepta-objective"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-objective",
+              "path": "codex-rs/hepta-objective"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_objective_timestamp_abi.py",
+      "source_revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "source_git_blob": "fca41eb88bc2f0be566b20e8f115d6225187b5da",
+      "source_sha256": "252888b2e0918e071998f7c9327cceedcc354ed7bdbb9ad936551fc2b7f2b787",
+      "integration_parent": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+      "abi_contract": "hia/objective_timestamp.buffer_contract.json"
+    },
+    {
+      "module": "tabular_statistics",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/tabular_statistics.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing fit_tabular_operator_inner under hia-native delegates only per-cell count, full signed i128 sum, signed FixedQ32 extrema and ties-to-even mean. The typed boundary checks exact unrounded state bounds and validates a complete reply before updating the caller-owned accumulator. Original sample limits, grid and evidence admission, operation checkpoints, evidence ordering, artifact digests and all authoritative writers remain with their existing owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-bellman-operator",
+          "path": "codex-rs/hepta-bellman-operator"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-bellman-operator",
+              "path": "codex-rs/hepta-bellman-operator"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_tabular_statistics_abi.py",
+      "source_revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "source_git_blob": "2b5ee5dc064fa4b72a19e5e994b6951526795c15",
+      "source_sha256": "52b9d76ac23002d1b066880f12746e6bf59ce401b6e726097eea18d63d5b7484",
+      "integration_parent": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+      "abi_contract": "hia/tabular_statistics.buffer_contract.json"
+    },
+    {
+      "module": "tabular_cell_bounds",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/tabular_cell_bounds.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing validate_tabular_artifact under hia-native delegates only per-cell count/extrema/attainable ties-to-even mean admission. Direct prediction, encoding and pinned loading retain their original authority, digest, grid, evidence, budget and writer owners. False or malformed native replies return the existing Grid error.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-bellman-operator",
+          "path": "codex-rs/hepta-bellman-operator"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-bellman-operator",
+              "path": "codex-rs/hepta-bellman-operator"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_tabular_cell_bounds_abi.py",
+      "source_revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "source_git_blob": "f3a9739186d54ae40602c5eb4291075974225ca0",
+      "source_sha256": "72be10896e1d32691e576ef91cb765c0787eec76533a38f916aa10996b07ba3b",
+      "integration_parent": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+      "abi_contract": "hia/tabular_cell_bounds.buffer_contract.json"
+    },
+    {
+      "module": "cognitive_learned_order",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_learned_order.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing PinnedCognitiveRanker::rank under hia-native: descending full signed FixedQ32 prediction values with stable original candidate index ties, after original model support checks. The typed adapter validates the exact frame and complete permutation before updating context items. Signed CURRENT revalidation, artifact/model admission, authority, original whole-ranking abstention, learning and all writers remain with their existing owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_learned_order_abi.py",
+      "source_revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "source_git_blob": "62ddb785cae214647aeaa5d850bfe3dcb1ccb619",
+      "source_sha256": "ea941d12e63d13a2a0a44c9bd6e082fdfdde30b15a601a07b4ce6fea962cd4d1",
+      "integration_parent": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+      "abi_contract": "hia/cognitive_learned_order.buffer_contract.json"
+    },
+    {
+      "module": "tabular_grid_lookup",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/tabular_grid_lookup.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing LoadedTabularOperatorV1::predict under hia-native delegates both searches and cell index to HIA. Agentd retains the original per-item loop and first-error/whole-ranking abstention, with at most1024 one-query calls. No predict_batch/evaluated authority. Existing owners retain pin/artifact validation, values/evidence, CURRENT lifetime, metrics, final ordering and state writers.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-bellman-operator",
+          "path": "codex-rs/hepta-bellman-operator"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-bellman-operator",
+              "path": "codex-rs/hepta-bellman-operator"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_tabular_grid_lookup_abi.py",
+      "source_revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "source_git_blob": "28c2779b767c555d34a27d7de5451eff3ae7e41c",
+      "source_sha256": "759985d4848a71cb45c75065406cedef71103444b0580a9c496034e7be45cf84",
+      "integration_parent": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+      "abi_contract": "hia/tabular_grid_lookup.buffer_contract.json"
     }
   ],
   "platform_components": [
