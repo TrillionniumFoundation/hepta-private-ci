@@ -1,0 +1,206 @@
+{
+  "schema": "hepta-main-followup-read-only-v1",
+  "observed_time_utc": "2026-12-20 05:56:42 UTC",
+  "user_timezone": "America/New_York",
+  "research_baseline": "aa7b639acd3b3708f004fc6ee0c9791af3797a39",
+  "previous_main": "e0385bd113d27568abcb475562941a243409f9c0",
+  "observed_main": "e793edc221216de8916d17c0db8ed7bd7458cb2d",
+  "observed_main_tree": "7bc155b676a438c8a7e04e439441bdba0b2b4f34",
+  "compare_status": "ahead",
+  "ahead_by": 5,
+  "behind_by": 0,
+  "commits": [
+    {
+      "sha": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+      "subject": "hepta-infer: persist complete bounded neuron feature requests and receipts"
+    },
+    {
+      "sha": "fe1649dfdc3f0d9c296f33de3e13e1b565cc08da",
+      "subject": "infer: freeze complete neuron feature plans with distinct V2 binding and preserve V1 identities"
+    },
+    {
+      "sha": "5294d3be9e7344a47bc346810c97cbf3241a9b62",
+      "subject": "neuron: retain exact durable completion facts for read-only worker recovery"
+    },
+    {
+      "sha": "b9bfd323634d2cd3f6a8dff77208c0f308453ba8",
+      "subject": "infer: execute complete feature plans through existing FinalUse and durable owners"
+    },
+    {
+      "sha": "e793edc221216de8916d17c0db8ed7bd7458cb2d",
+      "subject": "infer: verify dual-journal recovery and existing Sequence Reader numerical execution"
+    }
+  ],
+  "files": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "git_blob_sha": "e44544bf6b43173e500e767c278ecaafdedee7ca",
+      "status": "modified",
+      "additions": 28,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/lib.rs",
+      "git_blob_sha": "2d5036446a6bc926436d626d63365e03908310dd",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "git_blob_sha": "f3725c47ea2e9fc0847a119698699f6f654f4857",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 5
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "git_blob_sha": "bcb764cdb9f11c27fc81d9cc573af25e17850294",
+      "status": "added",
+      "additions": 237,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_codec.rs",
+      "git_blob_sha": "b392ec531b4744a5eecd9c96962e52d547edf6b3",
+      "status": "added",
+      "additions": 187,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs",
+      "git_blob_sha": "15aafb7539ff6b48d1e2f81a22165b116ff48260",
+      "status": "added",
+      "additions": 325,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+      "git_blob_sha": "5c9d45924ffa8696f64413b750213ce3d37c0068",
+      "status": "added",
+      "additions": 275,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs",
+      "git_blob_sha": "aacc2875c967f9d808cf1ca1dee8eaa42ef22b60",
+      "status": "added",
+      "additions": 310,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
+      "git_blob_sha": "48bcff908ced989ab29e875470db44ac20b8bcad",
+      "status": "added",
+      "additions": 355,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_plan_v2.rs",
+      "git_blob_sha": "e1c5431eb1f8a18ea827578d2463bb05fea0e089",
+      "status": "added",
+      "additions": 97,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_plan_v2_tests.rs",
+      "git_blob_sha": "160c8bf7a876560523af0842cb7c6db080da558d",
+      "status": "added",
+      "additions": 234,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_sequence_integration_tests.rs",
+      "git_blob_sha": "891f589c9e58699c15c217160b5b2f31b0bf7e9b",
+      "status": "added",
+      "additions": 235,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "git_blob_sha": "e61af4d317e08ebab99ba8404b9af4f8a94db145",
+      "status": "modified",
+      "additions": 53,
+      "deletions": 14
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "git_blob_sha": "4863574793fca8c0d0fae7d333af082a0583e9dd",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics.rs",
+      "git_blob_sha": "5e39980894a45f84ecc03a858859c2d5dffef5d3",
+      "status": "modified",
+      "additions": 54,
+      "deletions": 16
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs",
+      "git_blob_sha": "7fc94260ea822ad2d46335da958f24552ccb069f",
+      "status": "added",
+      "additions": 181,
+      "deletions": 0
+    }
+  ],
+  "review": {
+    "complete_sources_read": [
+      "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "codex-rs/hepta-infer-core/src/neuron_feature_journal_codec.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_feature_plan_v2.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_feature_sequence_integration_tests.rs"
+    ],
+    "modified_module_diffs_read": [
+      "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "codex-rs/hepta-neuron/src/metrics.rs"
+    ],
+    "additional_test_sources_fetched_and_test_names_inspected": [
+      "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
+      "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs",
+      "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs"
+    ],
+    "fresh_rust_tests_executed_by_root": false,
+    "main_activation_claim": false,
+    "full_multimodal_training_claim": false,
+    "exact_research_paths_still_absent": {
+      "paths": [
+        "codex-rs/hepta-infer-worker-host/src/native_generation.rs",
+        "codex-rs/hepta-ndu/src/generation_completion.rs"
+      ],
+      "basis": "Previously inspected e0385bd1 Git tree absent; complete 16-file ahead-only delta through e793edc2 adds or modifies neither path."
+    }
+  },
+  "read_source_identities": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "bytes": 8624,
+      "sha256": "56eca2396d58759232d0af86cd05a16ce68d928f66efbf22f308d0b47d667f70"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_codec.rs",
+      "bytes": 6778,
+      "sha256": "c141b1cadcdaa2dfe86f8435d99929bb165fd571953169fc03996956a2fbbb1d"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_plan_v2.rs",
+      "bytes": 3865,
+      "sha256": "33cecb88fb0a928c29402c4145f58e4507a4e13aaa8b3ec5c41408ebefebe220"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+      "bytes": 10876,
+      "sha256": "928eea38bc41288f259503bc4183c24ff32158fdc446fee9cdb900eaa66e0362"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_sequence_integration_tests.rs",
+      "bytes": 9602,
+      "sha256": "2a42b8983d23eb07c4e63aec9122fa77dae37401ad457c201a74b004ef816169"
+    }
+  ]
+}
