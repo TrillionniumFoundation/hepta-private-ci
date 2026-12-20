@@ -135,15 +135,30 @@ def train(model_cache, output, seeds, additional_model_cache=None):
                         ),
                         flush=True,
                     )
-        winner = max(candidates, key=lambda item: item["selection_key"])
-        shutil.copytree(folder / winner["name"], folder / "selected")
+        # Retain every attempted fit before enforcing the selection release gate.
+        (folder / "CANDIDATES.json").write_bytes(canonical(candidates) + b"\n")
+        eligible = [
+            item for item in candidates
+            if item["metrics"]["ood_acceptance_rate"] <= 0.05
+            and item["metrics"]["known_wrong_rate"] <= 0.02
+        ]
+        if not eligible:
+            (folder / "SELECTION_FAILED.json").write_bytes(canonical({
+                "schema": "hepta.memory.v6.routing-selection-failure.v1",
+                "reason": "no_candidate_meets_selection_error_limits",
+                "candidate_count": len(candidates),
+                "limits": {"ood_acceptance_rate": 0.05, "known_wrong_rate": 0.02},
+                "population_guarantee": False,
+            }) + b"\n")
+            raise ValueError("no router candidate meets selection error limits")
+        winner = max(eligible, key=lambda item: item["selection_key"])
         # Check an actual save/load boundary using the same admitted encoder.
         encoder, _, selected_dense = bases[winner["base"] or "base0"]
-        restored = Router.load(folder / "selected", encoder, winner["artifact"]["manifest_sha256"])
+        restored = Router.load(folder / winner["name"], encoder, winner["artifact"]["manifest_sha256"])
         scores = restored.scores([row["text"] for row in selection], dense=selected_dense)
         if measure(selection, restored.decisions([row["text"] for row in selection], scores)) != winner["metrics"]:
             raise ValueError("saved selected model changed decisions")
-        (folder / "CANDIDATES.json").write_bytes(canonical(candidates) + b"\n")
+        shutil.copytree(folder / winner["name"], folder / "selected")
         (folder / "SELECTED.json").write_bytes(canonical(winner) + b"\n")
         all_receipts.append(
             {

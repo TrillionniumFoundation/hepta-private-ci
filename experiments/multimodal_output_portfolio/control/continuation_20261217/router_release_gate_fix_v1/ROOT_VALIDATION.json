@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.router-release-validation.v1",
+  "base_commit": "60010c023e838ad98f7354da5013a6a4f6ee459a",
+  "original_source_blob": "f3d971516a966c0edd5c3870353d83f01e52b793",
+  "original_source_sha256": "a866d93dcbf655d29df6fa330c59eb3fa8ed8603588962ba70faf4539007f71d",
+  "patched_source_sha256": "4a8831527335be06a04189850b67e843b9fcdc9a41ef0d56cd9e2a31e39a03e0",
+  "tests_request": {
+    "cmd": "python -I -B -c 'import os,resource,runpy,sys; resource.setrlimit(resource.RLIMIT_CPU,(10,11)); resource.setrlimit(resource.RLIMIT_AS,(536870912,536870912)); [os.environ.__setitem__(k,'\\''1'\\'') for k in ('\\''OMP_NUM_THREADS'\\'','\\''OPENBLAS_NUM_THREADS'\\'','\\''MKL_NUM_THREADS'\\'')]; sys.argv=[sys.argv[1],'\\''-v'\\'']; runpy.run_path(sys.argv[0],run_name='\\''__main__'\\'')' '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/router_release_gate_fix_v1/product/qualification/memory-cell-v6/test_train_router_release.py'",
+    "shell": "/bin/bash",
+    "workdir": "/",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3000
+  },
+  "tests_result": {
+    "chunk_id": "24fba6",
+    "wall_time_seconds": 0.549245556,
+    "exit_code": 0,
+    "original_token_count": 133,
+    "output": "test_all_ineligible_retains_attempts_without_selection (__main__.ReleaseTests.test_all_ineligible_retains_attempts_without_selection) ... ok\ntest_highest_ranked_eligible_wins_and_boundary_is_inclusive (__main__.ReleaseTests.test_highest_ranked_eligible_wins_and_boundary_is_inclusive) ... ok\ntest_reload_decision_mismatch_cannot_publish_selection (__main__.ReleaseTests.test_reload_decision_mismatch_cannot_publish_selection) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.121s\n\nOK\n"
+  },
+  "formatter_attempt": {
+    "chunk_id": "88e650",
+    "wall_time_seconds": 0.000031648,
+    "exit_code": 127,
+    "original_token_count": 11,
+    "output": "/bin/bash: line 1: just: command not found\n"
+  },
+  "formatter_completed": false,
+  "formatter_limitation": "just is absent and local product workspace contains only changed qualification sources, not the codex-rs formatting workspace",
+  "test_scope": "Production train() control flow and real filesystem with deterministic encoder/classifier doubles; no model download, classifier fitting, population-quality claim or full Rust tests.",
+  "test_file_absent_at_base": true,
+  "root_instructions_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+}
