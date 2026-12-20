@@ -1,0 +1,110 @@
+{
+  "argv": [
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue_hia_review/review_tissue.py",
+    "--root",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1",
+    "--source-manifest",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/SOURCE_MANIFEST.json",
+    "--source-root",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source",
+    "--output",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue_hia_review/offline-v1"
+  ],
+  "checked_cell_updates": 896,
+  "checked_native_calls": 128,
+  "checked_output_coordinates": 1792,
+  "checker_sources": {
+    "independent_tissue.py": "1b486826524ff6db637dcf3786ac350c77ca7f4e460e793f994766aa8bedd9d9",
+    "review_tissue.py": "4d06e015be5ca55520e856b1c7c84a4ebaf262cfcf92e1dfe37620390e08ced0"
+  },
+  "exact_initial_to_final_reconstruction": true,
+  "final_clock_ticks": 19964,
+  "final_paired_gap_squared_q48": "0",
+  "limits": [
+    "Offline replay of one existing functional fixture, not new independent samples.",
+    "Raw guard bytes are absent from this original runtime journal; only its retained guard-check flag is available.",
+    "A zero observed terminal gap does not prove strict contraction of every quantized trajectory."
+  ],
+  "maxrss_kib": 14464,
+  "new_native_calls": 0,
+  "new_scientific_samples": 0,
+  "original_native_ns": 3053164,
+  "paired_bound_checks": 64,
+  "process_cpu_seconds": 0.83254251,
+  "process_identities": {
+    "cold": {
+      "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+      "pid": 5,
+      "pid_namespace_device": 4,
+      "pid_namespace_inode": 4026532591,
+      "schema": "hepta.linux-process-identity.v1",
+      "starttime_ticks": 2147720
+    },
+    "warm": {
+      "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+      "pid": 5,
+      "pid_namespace_device": 4,
+      "pid_namespace_inode": 4026532654,
+      "schema": "hepta.linux-process-identity.v1",
+      "starttime_ticks": 2144562
+    }
+  },
+  "production_imports": 0,
+  "publication": "5cdbfedbeba55f6c60e84c6c16e2898bc121ab3e",
+  "retained_bytes_unchanged": true,
+  "schema": "hepta.native-tissue-independent-review.v1",
+  "source_pin": "631ea1f9d18211d969660bc3dfd006cdcaefd3ff418b1cb24b85dde4bb98f8a7",
+  "stages": {
+    "cold": {
+      "cell_updates": 448,
+      "final_paired_gap_squared_q48": "0",
+      "maximum_paired_gap_squared_q48": "2",
+      "maximum_radius_squared_q48": "409142714434",
+      "native_calls": 64,
+      "native_ns": 1089636,
+      "output_coordinates": 896,
+      "paired_bound_checks": 32
+    },
+    "warm": {
+      "cell_updates": 448,
+      "final_paired_gap_squared_q48": "2",
+      "maximum_paired_gap_squared_q48": "506626440833530",
+      "maximum_radius_squared_q48": "129969954915349",
+      "native_calls": 64,
+      "native_ns": 1963528,
+      "output_coordinates": 896,
+      "paired_bound_checks": 32
+    }
+  },
+  "status": "PASS",
+  "wall_seconds": 0.8702857549978944,
+  "watched_files": {
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1/COLD_PROCESS.json": "7bbbfcf1e5546bcad3ae120a283431e1dfca40b15e507895982d54e80f5fdf23",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1/FINAL_STATE.json": "e339f06bab53ff3fbf32bd9bb4b80939afaa36ee1671b4b09c4df0aab721de76",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1/INPUTS.json": "6b8cb3aee2f507bbedc8421aed757eabf7e79fc25b925ee37b7aaa314d1b735c",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1/PROTOCOL.json": "bf6f79a106dc24616e81e0650d64f025dc8802f9b7c8ebd6af6bd3e47e375f19",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1/SNAPSHOT.json": "34692b6066beddfc8fc9a5da0aceb9911a2410c02a570f265b15e9de33bcd107",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1/WARM_PROCESS.json": "c869f24beb7d78e453d3a89717d48115e9c35b88b6194d52e148fe0a061f5a66",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1/build/BUILD_RESULT.json": "f63c23d0f07144559730853f084514f938f333da9a687a4a8cf6b0c6ce0b89af",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1/build/libtemporal_be_q24.so": "d3147671163fc34e17f01646d11fc86b1c4702577c0654951e647fa52ef5d9e3",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1/build/temporal_be_q24.hepta": "a9e74e318b19f5c6c8ee0367184856069dc51935781194e6713c212ac009eba2",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1/cold/FRAMES.jsonl": "60f4a8f4c238473d31dc13d74237ea9a06695634711451898f449b9419e781ff",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1/cold/NATIVE_TRACE.jsonl": "1711798f839cad132589aa3383c22589b65870fa5df3368c5e386cf2f9f8fbe1",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1/warm/FRAMES.jsonl": "3a83bfa986db8da030a390c5f40b980f8859e15d0ec8ed034dd990956e37998e",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/result-v1/warm/NATIVE_TRACE.jsonl": "eb7e01077ce070f20dfd17413ae26da4199630232caf844e67a76554f33e0cb5",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/SOURCE_MANIFEST.json": "631ea1f9d18211d969660bc3dfd006cdcaefd3ff418b1cb24b85dde4bb98f8a7",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source/research/seven_cell_audit_20261219/hia_diagonal_state/generate_source.py": "1cab72dd0314e202b3c242a1d53ece9263fe5247e5073494154a3bee0aa1c189",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source/research/seven_cell_audit_20261220_continuation/hia_temporal/CONTRACT.md": "a340970a3aa1621b8cdb370629782d47da78a2ebef2090b78d4de50abf822a3b",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source/research/seven_cell_audit_20261220_continuation/hia_temporal/build.py": "2e2a18a59cf56f31ae4486f6760febfe5d90f87e45c73b6f3ec391da18357df9",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source/research/seven_cell_audit_20261220_continuation/hia_temporal/generate_source.py": "c4ecd23309d2fc03d1f6124be5fb54033b1b02713c3f26a798faa877bb353ad5",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source/research/seven_cell_audit_20261220_continuation/hia_temporal/native_runtime.py": "4336414f48fafc38b313f95798203cf6e63b5272e523fde6e5d8fec6123f0e04",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source/research/seven_cell_audit_20261220_continuation/hia_temporal/reference.py": "1628124e054d536e5cc3955e73658bc48b0c500d22e3ed9165f86a46de10a0c7",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source/research/seven_cell_audit_20261220_continuation/native_parameter_owner/loop_process.py": "64d290eebfc07056d3adf50a2cd1bdacd1fe2d4e83be65234052c5ac4fb816ce",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source/research/seven_cell_audit_20261220_continuation/native_tissue/CONTRACT_ZH.md": "3f1891847e288647043ff3d7060478b6971ae3392405fca4747a6baea03b32ab",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source/research/seven_cell_audit_20261220_continuation/native_tissue/protocol.json": "ae7a28454279cd81787d7ee4a6fc619278e9ba9d81247d457a00f4d2518d4acc",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source/research/seven_cell_audit_20261220_continuation/native_tissue/run_tissue.py": "3e73a666f51494221c9f20145434bdf69cd786d4420b172cb7a7c8f8f8519447",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source/research/seven_cell_audit_20261220_continuation/native_tissue/tissue_execute.py": "7f127c5cc368aa854a98bf232386a290511b79c8a3fbcc22288656a982ca3ca0",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source/research/seven_cell_audit_20261220_continuation/native_tissue/tissue_io.py": "f703f6d42fd4c6264e182fff75336e277e3fae2352074086e8cd3113ad718c50",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_tissue/source-v1/source/research/seven_cell_audit_20261220_continuation/native_tissue/tissue_model.py": "50f816df8c1fc19f0da13c372a632442892d6cc59946322b20de85af631552dc"
+  }
+}
