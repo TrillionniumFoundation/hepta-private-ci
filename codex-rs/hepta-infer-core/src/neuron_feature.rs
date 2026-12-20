@@ -139,6 +139,17 @@ pub fn neuron_feature_request_digest_v1(
     neuron_feature_request_view_digest_v1(&NeuronFeatureRequestViewV1::from(request))
 }
 
+/// Validate a complete request/runtime binding and compute the existing V1
+/// runtime identity without constructing a hypothetical execution receipt.
+pub fn neuron_feature_runtime_tuple_digest_v1(
+    request: &NeuronFeatureRequestViewV1<'_>,
+    runtime: &NeuronModelRuntimeTupleV1,
+) -> Result<Digest32, NeuronFeatureContractError> {
+    validate_request_view(request)?;
+    validate_runtime_tuple(request, runtime)?;
+    digest_runtime_tuple(runtime)
+}
+
 /// Compute the exact V1 digest directly from a borrowed, read-only Q24 slice.
 /// No intermediate Vec or change to the V1 domain separator is introduced.
 pub fn neuron_feature_request_view_digest_v1(
@@ -181,9 +192,8 @@ pub fn build_neuron_feature_receipt_view_v1(
     observation: NeuronFeatureObservationV1,
 ) -> Result<NeuronFeatureReceiptV1, NeuronFeatureContractError> {
     let request_digest = neuron_feature_request_view_digest_v1(request)?;
-    validate_runtime_tuple(request, &runtime_tuple)?;
+    let runtime_tuple_digest = neuron_feature_runtime_tuple_digest_v1(request, &runtime_tuple)?;
     validate_observation(request, &observation)?;
-    let runtime_tuple_digest = digest_runtime_tuple(&runtime_tuple)?;
     let output_digest = digest_output(&runtime_tuple, &observation)?;
     let mut receipt = NeuronFeatureReceiptV1 {
         request_digest,
@@ -226,8 +236,8 @@ pub fn verify_neuron_feature_receipt_view_v1(
     if receipt.request_digest != neuron_feature_request_view_digest_v1(request)? {
         return Err(NeuronFeatureContractError::RuntimeBindingMismatch);
     }
-    validate_runtime_tuple(request, &receipt.runtime_tuple)?;
-    let runtime_tuple_digest = digest_runtime_tuple(&receipt.runtime_tuple)?;
+    let runtime_tuple_digest =
+        neuron_feature_runtime_tuple_digest_v1(request, &receipt.runtime_tuple)?;
     if receipt.runtime_tuple_digest != runtime_tuple_digest {
         return Err(NeuronFeatureContractError::RuntimeBindingMismatch);
     }

@@ -661,40 +661,112 @@ fn backend_output_extremes_fail_closed_without_metrics_ack() {
     }
 }
 
+// Build the capacity precondition, not an append-throughput benchmark.
+// A real durable group supplies the canonical frame template. The suffix is
+// written and synced under an exclusive file lock, then the production owner
+// independently replays every frame before the capacity-denial assertion.
+fn full_metrics_capacity_fixture(fixture: &Fixture) -> (NeuronMetricsGroupCommitWriterV1, u64) {
+    use std::io::Read;
+    use std::io::Seek;
+    use std::io::SeekFrom;
+    use std::io::Write;
+
+    const HEADER_BYTES: usize = 48;
+    const BODY_BYTES: usize = 157;
+    const CHECKSUM_BYTES: usize = 32;
+    const CAPACITY_BYTES: usize = 64 * 1024 * 1024;
+    let group_size = 256_usize;
+    let mut sequence = 0_u64;
+    let mut metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
+        .expect("metrics");
+    let events = (0..group_size)
+        .map(|index| NeuronBatchMetricV1 {
+            plan_digest: Digest32::of_bytes(&(sequence + index as u64 + 1).to_be_bytes()),
+            execution_digest: Digest32::of_bytes(b"capacity-test-observed-execution"),
+            request_count: 1,
+            elapsed_micros: 1,
+            observed_cpu_micros: 0,
+            observed_rss_bytes: 0,
+            p95_micros: 1,
+            p99_micros: 1,
+            lock_wait_micros: 0,
+            measurements_mask: 0,
+        })
+        .collect::<Vec<_>>();
+    let commit = metrics
+        .append_group(&events)
+        .expect("durable canonical prefix");
+    sequence += group_size as u64;
+    assert_eq!(commit.final_sequence, sequence);
+    assert_eq!(commit.committed_events, group_size);
+    assert_eq!(commit.data_syncs, 1);
+    drop(metrics);
+
+    let mut file = fixture.open();
+    file.try_lock().expect("exclusive fixture writer");
+    let mut prefix = Vec::new();
+    file.read_to_end(&mut prefix)
+        .expect("read canonical prefix");
+    let frame_bytes = 4 + BODY_BYTES + CHECKSUM_BYTES;
+    assert_eq!(prefix.len(), HEADER_BYTES + group_size * frame_bytes);
+    assert_eq!(&prefix[..8], b"HNMTV001");
+    assert_eq!(&prefix[8..40], scope().as_array());
+    assert_eq!(&prefix[40..48], &generation().get().to_be_bytes());
+    assert_eq!(
+        &prefix[HEADER_BYTES..HEADER_BYTES + 4],
+        &(BODY_BYTES as u32).to_be_bytes()
+    );
+    let template: [u8; BODY_BYTES] = prefix[HEADER_BYTES + 4..HEADER_BYTES + 4 + BODY_BYTES]
+        .try_into()
+        .expect("canonical metric body");
+    let record_count = (CAPACITY_BYTES - HEADER_BYTES) / frame_bytes;
+    let mut bytes = Vec::with_capacity(HEADER_BYTES + record_count * frame_bytes);
+    bytes.extend_from_slice(&prefix[..HEADER_BYTES]);
+    let mut previous = Digest32::ZERO;
+    for index in 0..record_count {
+        let next_sequence = index as u64 + 1;
+        let mut body = template;
+        body[..8].copy_from_slice(&next_sequence.to_be_bytes());
+        body[8..40].copy_from_slice(previous.as_array());
+        body[40..72].copy_from_slice(Digest32::of_bytes(&next_sequence.to_be_bytes()).as_array());
+        let checksum = Digest32::of_parts(&[b"hepta.neuron.metrics.frame.v1\0", &body]);
+        bytes.extend_from_slice(&(BODY_BYTES as u32).to_be_bytes());
+        bytes.extend_from_slice(&body);
+        bytes.extend_from_slice(checksum.as_array());
+        previous = checksum;
+    }
+    // Every byte of all 256 frames emitted by the real API must agree with
+    // the fixture encoder. The remaining events differ only in sequence,
+    // predecessor digest and their original sequence-derived plan identity.
+    assert_eq!(&bytes[..prefix.len()], prefix.as_slice());
+    assert!(bytes.len() <= CAPACITY_BYTES);
+    assert!(bytes.len() + frame_bytes > CAPACITY_BYTES);
+    file.seek(SeekFrom::End(0))
+        .expect("seek canonical prefix end");
+    file.write_all(&bytes[prefix.len()..])
+        .expect("write complete capacity suffix");
+    file.sync_data().expect("persist complete capacity suffix");
+    assert_eq!(
+        file.metadata().expect("persisted metadata").len(),
+        bytes.len() as u64
+    );
+    drop(file);
+
+    let metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
+        .expect("validate complete canonical capacity ledger");
+    assert!(!metrics.recovered_partial_tail());
+    assert_eq!(metrics.completed_execution_count(), record_count);
+    assert_eq!(
+        metrics.preflight_group_append(/*event_count*/ 1),
+        Err(NeuronMetricsErrorV1::Capacity)
+    );
+    (metrics, record_count as u64)
+}
+
 #[test]
 fn full_metrics_wal_rejects_batch_before_backend() {
     let fixture = Fixture::new();
-    let mut metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
-        .expect("metrics");
-    let mut sequence = 0_u64;
-    // Fill the real ledger through its public, durable group-append API.
-    // Large groups keep fsync bounded; single events fill the final tail.
-    for group_size in [256_usize, 1] {
-        loop {
-            let events = (0..group_size)
-                .map(|index| NeuronBatchMetricV1 {
-                    plan_digest: Digest32::of_bytes(&(sequence + index as u64 + 1).to_be_bytes()),
-                    execution_digest: Digest32::of_bytes(b"capacity-test-observed-execution"),
-                    request_count: 1,
-                    elapsed_micros: 1,
-                    observed_cpu_micros: 0,
-                    observed_rss_bytes: 0,
-                    p95_micros: 1,
-                    p99_micros: 1,
-                    lock_wait_micros: 0,
-                    measurements_mask: 0,
-                })
-                .collect::<Vec<_>>();
-            match metrics.append_group(&events) {
-                Ok(commit) => {
-                    sequence += group_size as u64;
-                    assert_eq!(commit.final_sequence, sequence);
-                }
-                Err(NeuronMetricsErrorV1::Capacity) => break,
-                Err(error) => panic!("unexpected ledger failure: {error:?}"),
-            }
-        }
-    }
+    let (metrics, sequence) = full_metrics_capacity_fixture(&fixture);
     assert!(sequence > 256, "fixture did not fill the production ledger");
     assert_eq!(metrics.recorded_sequence(), sequence);
     // Release the ledger lock before reading the raw fixture through another handle.
