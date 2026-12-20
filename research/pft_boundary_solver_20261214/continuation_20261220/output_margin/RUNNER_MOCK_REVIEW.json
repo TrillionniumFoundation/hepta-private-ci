@@ -1,0 +1,46 @@
+{
+  "schema": "pft.runner-contract-mock-review.v1",
+  "real_model_loads": 0,
+  "real_model_forwards": 0,
+  "fake_model_fixture_runs": 4,
+  "observations": [
+    {
+      "check": "greedy_first_error_stop_eos_f32_readback_parent_restore",
+      "passed": true
+    },
+    {
+      "check": "retention_panel_does_not_gate_or_select",
+      "passed": true,
+      "retention_top1_changes_while_joint_passes": 3
+    },
+    {
+      "check": "literal_backbone_and_torch_head_counts",
+      "passed": true,
+      "counts": {
+        "backbone_calls": 18,
+        "head_calls": 16,
+        "design_f64_full_head_products": 2,
+        "prompts": 33,
+        "input_tokens": 70
+      },
+      "unclassified_numpy_head_products": 0
+    },
+    {
+      "check": "forward_failure_restores_every_parameter_and_buffer",
+      "passed": true,
+      "recorded_cases_on_failure": 1
+    },
+    {
+      "check": "tied_head_rejected_before_installation",
+      "passed": true
+    },
+    {
+      "check": "source_tamper_rejected_before_model_factory",
+      "passed": true
+    }
+  ],
+  "sources": {
+    "run_model_experiment.py": "505e5fea45dab4aeb7254e980489a5777929148396f11017cc6eabeb0140dbb8",
+    "prepare_inputs.py": "ddc11a7304aaefa43072336d76596fed98e6ba43c92ea79ccbe8363613ce129f"
+  }
+}
