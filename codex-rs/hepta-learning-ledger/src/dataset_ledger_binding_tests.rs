@@ -159,6 +159,8 @@ fn product_receipt_rebinds_to_its_causal_ledger() -> TestResult {
         verify_dataset_snapshot_receipt_against_ledger_v3(&receipt, &writer.snapshot()?, 50),
         Ok(())
     );
+    append_retrieval(&mut writer)?;
+    writer.revalidate_dataset_snapshot(&receipt, 50)?;
     Ok(())
 }
 
@@ -201,6 +203,10 @@ fn product_receipts_rebind_each_objective_in_a_shared_ledger() -> TestResult {
         verify_dataset_snapshot_receipt_against_ledger_v3(&other, &writer.snapshot()?, 50);
 
     rotate_objective(&mut writer, original_objective)?;
+    assert!(matches!(
+        writer.revalidate_dataset_snapshot(&other, 50),
+        Err(ProductionLedgerError::Binding("dataset objective"))
+    ));
     let original = freeze_current(&writer)?;
     assert_eq!(original.snapshot.source_record_digests, original_sources);
     assert_eq!(original.snapshot.eligible_frontier, 4);
@@ -298,5 +304,172 @@ fn ledger_binding_rejects_a_truncated_frontier_and_matching_prefix() -> TestResu
         verify_dataset_snapshot_receipt_against_ledger_v3(&changed, &writer.snapshot()?, 50)
             .is_err()
     );
+    Ok(())
+}
+
+type DatasetOwnerState = (Vec<u8>, Vec<u8>, LedgerSnapshot, LedgerWitnessFrontier);
+
+fn dataset_owner_state(
+    fixture: &Fixture,
+    writer: &LedgerWriter,
+) -> Result<DatasetOwnerState, Box<dyn std::error::Error>> {
+    Ok((
+        fs::read(fixture.root.join("ledger"))?,
+        fs::read(fixture.root.join("witness"))?,
+        writer.snapshot()?,
+        writer.witness_frontier()?,
+    ))
+}
+
+#[test]
+fn credit_batch_rejects_cross_objective_after_rotation_then_accepts_restored_objective()
+-> TestResult {
+    let fixture = Fixture::new();
+    let mut writer = fixture.writer();
+    let original_objective = writer.verifier().objective_digest();
+    append_episode(&mut writer, "original")?;
+    let mut batch = credit_batch();
+    batch.batch_id = id("cross-objective-credit");
+    batch.episode_id = id("episode-original");
+    batch.outcome_id = id("outcome-original");
+    let finalized = finalize_credit_batch(batch.clone(), 50)?;
+    let payload = credit_batch_signing_payload_v2(&batch, finalized.batch_digest);
+
+    rotate_objective(&mut writer, digest("other-objective"))?;
+    let before = dataset_owner_state(&fixture, &writer)?;
+    let evidence = sign_current(
+        &writer,
+        "allocator",
+        LearningEvidenceRoleV1::CreditAllocator,
+        &payload,
+    );
+    assert!(matches!(
+        writer.append_credit_batch(before.2.head_digest, batch.clone(), &evidence, 50),
+        Err(ProductionLedgerError::Binding("credit objective"))
+    ));
+    assert_eq!(dataset_owner_state(&fixture, &writer)?, before);
+
+    rotate_objective(&mut writer, original_objective)?;
+    let evidence = sign_current(
+        &writer,
+        "allocator",
+        LearningEvidenceRoleV1::CreditAllocator,
+        &payload,
+    );
+    writer.append_credit_batch(before.2.head_digest, batch, &evidence, 50)?;
+    assert_eq!(
+        (
+            writer.snapshot()?.records().len(),
+            writer.witness_frontier()?.anchor.sequence
+        ),
+        (3, 3)
+    );
+    Ok(())
+}
+
+#[test]
+fn dataset_freeze_rejects_another_objective_without_changing_owner_state() -> TestResult {
+    let fixture = Fixture::new();
+    let mut writer = fixture.writer();
+    let original_objective = writer.verifier().objective_digest();
+    append_episode(&mut writer, "original")?;
+    rotate_objective(&mut writer, digest("other-objective"))?;
+    append_episode(&mut writer, "other")?;
+    let plan = DatasetFreezePlanV2 {
+        snapshot_id: id("original-objective-dataset"),
+        objective_digest: original_objective,
+        inclusion_policy_digest: digest("inclusion-policy"),
+    };
+    let payload = dataset_freeze_signing_payload_v2(&writer.snapshot()?, &plan)?;
+    let evidence = sign_current(
+        &writer,
+        "evaluator",
+        LearningEvidenceRoleV1::Evaluator,
+        &payload,
+    );
+    let before = dataset_owner_state(&fixture, &writer)?;
+    assert!(matches!(
+        writer.freeze_dataset(plan.clone(), &evidence, 50),
+        Err(ProductionLedgerError::Binding("dataset objective"))
+    ));
+    assert_eq!(dataset_owner_state(&fixture, &writer)?, before);
+    writer.revalidate_dataset_snapshot(&freeze_current(&writer)?, 50)?;
+
+    rotate_objective(&mut writer, original_objective)?;
+    let evidence = sign_current(
+        &writer,
+        "evaluator",
+        LearningEvidenceRoleV1::Evaluator,
+        &payload,
+    );
+    let receipt = writer.freeze_dataset(plan, &evidence, 50)?;
+    writer.revalidate_dataset_snapshot(&receipt, 50)?;
+    assert_eq!(dataset_owner_state(&fixture, &writer)?, before);
+    Ok(())
+}
+
+#[test]
+fn dataset_revalidation_checks_receipt_before_rotated_objective() -> TestResult {
+    let fixture = Fixture::new();
+    let mut writer = fixture.writer();
+    append_episode(&mut writer, "original")?;
+    let mut receipt = freeze_current(&writer)?;
+    receipt.snapshot.dataset_digest = digest("changed-dataset-identity");
+    assert!(verify_dataset_snapshot_receipt_v3(&receipt, 50).is_err());
+    rotate_objective(&mut writer, digest("other-objective"))?;
+    let before = dataset_owner_state(&fixture, &writer)?;
+    assert!(matches!(
+        writer.revalidate_dataset_snapshot(&receipt, 50),
+        Err(ProductionLedgerError::Dataset(_))
+    ));
+    assert_eq!(dataset_owner_state(&fixture, &writer)?, before);
+    Ok(())
+}
+
+#[test]
+fn dataset_revalidation_rejects_unwitnessed_frontier_and_wrong_prefix_head() -> TestResult {
+    let fixture = Fixture::new();
+    let mut writer = fixture.writer();
+    append_episode(&mut writer, "original")?;
+    let receipt = freeze_current(&writer)?;
+    let before = dataset_owner_state(&fixture, &writer)?;
+    let mut future = freeze_request(&receipt);
+    future.eligible_frontier = 3;
+    let mut wrong_head = freeze_request(&receipt);
+    wrong_head.ledger_head_digest = digest("another-ledger-prefix");
+    for request in [future, wrong_head] {
+        let changed = freeze_dataset_receipt_v3(request, 50)?;
+        verify_dataset_snapshot_receipt_v3(&changed, 50)?;
+        assert!(matches!(
+            writer.revalidate_dataset_snapshot(&changed, 50),
+            Err(ProductionLedgerError::Binding(
+                "dataset unwitnessed or invalid prefix"
+            ))
+        ));
+        assert_eq!(dataset_owner_state(&fixture, &writer)?, before);
+    }
+    Ok(())
+}
+
+#[test]
+fn dataset_revalidation_rejects_active_source_after_its_frozen_frontier() -> TestResult {
+    let fixture = Fixture::new();
+    let mut writer = fixture.writer();
+    append_episode(&mut writer, "original")?;
+    let receipt = freeze_current(&writer)?;
+    let later = append_episode(&mut writer, "later")?;
+    writer.revalidate_dataset_snapshot(&receipt, 50)?;
+    let mut request = freeze_request(&receipt);
+    request.source_record_digests = vec![later[1]];
+    let changed = freeze_dataset_receipt_v3(request, 50)?;
+    verify_dataset_snapshot_receipt_v3(&changed, 50)?;
+    let before = dataset_owner_state(&fixture, &writer)?;
+    assert!(matches!(
+        writer.revalidate_dataset_snapshot(&changed, 50),
+        Err(ProductionLedgerError::Binding(
+            "dataset source revoked, corrected or unavailable"
+        ))
+    ));
+    assert_eq!(dataset_owner_state(&fixture, &writer)?, before);
     Ok(())
 }
