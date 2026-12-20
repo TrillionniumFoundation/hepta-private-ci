@@ -687,12 +687,13 @@ impl DriverHost {
         // otherwise idle external authorization endpoint retains no new work.
         self.issuer.abort();
         let _ = self.issuer.await;
-        require_runtime_owner_locks_released(&self.identity)?;
         // This replay donor belongs to the fixture, not the cold Agentd owner.
-        // Await its SQLite workers before the caller freezes the cold write set.
+        // Keep sole-owner admission and await its SQLite workers before either
+        // the original lock probe or the caller's cold filesystem snapshot.
         let replay_source = Arc::try_unwrap(self.replay_source)
             .map_err(|_| "retired runtime still retains the replay source owner")?;
         replay_source.close().await;
+        require_runtime_owner_locks_released(&self.identity)?;
         Ok(self.root.keep())
     }
 

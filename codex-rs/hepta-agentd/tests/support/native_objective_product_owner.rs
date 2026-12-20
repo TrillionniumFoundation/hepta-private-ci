@@ -146,7 +146,7 @@ impl ObjectiveOwner {
         .with_evaluation_trust(evaluation::trust_fixture(
             self.source.objective_digest,
             self.evaluator_now_ms,
-        ))?;
+        )?)?;
         Ok(config
             .with_intelligence_product_runner(Arc::new(runner))?
             .with_intelligence_invocation_provider(
@@ -202,7 +202,7 @@ impl ObjectiveOwner {
             candidate_set_digest: legal.candidate_set_digest,
             selected_candidate_id: StableId::new("action.read")?,
         };
-        let (_, signed) = evaluation::evidence_fixture(&binding, self.evaluator_now_ms);
+        let (_, signed) = evaluation::evidence_fixture(&binding, self.evaluator_now_ms)?;
         value.inputs.signed_evaluation = Some(signed);
         let profile = policy::profile()?;
         let request = &value.inputs.intuition_request;
