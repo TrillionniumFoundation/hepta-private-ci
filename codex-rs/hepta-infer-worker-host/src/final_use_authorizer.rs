@@ -43,6 +43,10 @@ pub use feature_grant_v2::NeuronFeatureGrantRequestV2;
 pub use feature_grant_v2::NeuronFeatureGrantResponseV2;
 pub use feature_grant_v2::UnclaimedNeuronFeatureGrantV2;
 
+#[cfg(all(test, unix))]
+#[path = "final_use_feature_issuer_test_support.rs"]
+pub(crate) mod feature_issuer_test_support;
+
 /// Use this host's existing final-use claim boundary with the batch's exact
 /// binding; no token can escape the effect fence or authorize another operation.
 pub(crate) fn with_authorized_neuron_batch<T>(

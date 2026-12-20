@@ -185,3 +185,7 @@ impl UnixFinalUseAuthorizer {
         }
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "final_use_feature_grant_v2_tests.rs"]
+mod tests;
