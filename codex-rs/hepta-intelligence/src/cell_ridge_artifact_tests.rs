@@ -324,6 +324,179 @@ fn request(
     }
 }
 
+fn files(
+    config: &LearningArtifactOwnerServiceConfigV1,
+    owner: &LearningArtifactOwnerService,
+    request: &LearningArtifactPublishRequestV1,
+) -> (File, File) {
+    let receipt = checked(owner.current_registry_view(/*now*/ 20)).receipt();
+    let m = &request.admission.validated_manifest.manifest;
+    (
+        checked(File::open(config.root.join("registries").join(format!(
+            "{}-{}.snapshot",
+            receipt.head_digest, receipt.file_digest
+        )))),
+        checked(File::open(
+            config
+                .root
+                .join("payloads")
+                .join(format!("{}-{}.bin", m.artifact_id, m.bytes_digest)),
+        )),
+    )
+}
+
+#[test]
+fn fitted_candidate_uses_real_owner_retry_and_cold_payload_readback() {
+    assert_cold_readback_preserves_sources(vec![]);
+    assert_cold_readback_preserves_sources(vec![d("ancestor dataset")]);
+}
+
+fn assert_cold_readback_preserves_sources(parent_sources: Vec<Digest32>) {
+    let (prior, artifact) =
+        fitted_artifact_with_parent_sources(/*generation*/ 1, parent_sources.clone());
+    let directory = checked(tempfile::tempdir());
+    let key = SigningKey::from_bytes(&[37; 32]);
+    let mut config = configuration(directory.path(), &key);
+    let mut owner = checked(LearningArtifactOwnerService::open(config.clone()));
+    let parent = request(
+        &owner,
+        &config,
+        &key,
+        artifact.pin().parent_manifest.manifest.clone(),
+        encode_cell_head_payload_v1(&prior),
+        /*sequence*/ 1,
+    );
+    checked(owner.publish(parent));
+    let request = request(
+        &owner,
+        &config,
+        &key,
+        child_manifest(&prior, &artifact),
+        artifact.payload().to_vec(),
+        /*sequence*/ 2,
+    );
+    let pin = artifact.pin().clone();
+    let mut expected_sources = parent_sources.clone();
+    expected_sources.push(pin.update.dataset_digest);
+    expected_sources.sort_unstable();
+    expected_sources.dedup();
+    assert_eq!(
+        request
+            .admission
+            .validated_manifest
+            .manifest
+            .source_dataset_digests,
+        expected_sources
+    );
+    let expected = checked(decode_cell_head_payload_v1(
+        artifact.payload(),
+        pin.head_digest,
+    ));
+    let receipt = checked(publish_cell_ridge_artifact_v1(
+        &artifact,
+        &mut owner,
+        request.clone(),
+    ));
+    assert!(!receipt.authority.grants_any());
+    assert_eq!(
+        checked(publish_cell_ridge_artifact_v1(
+            &artifact,
+            &mut owner,
+            request.clone()
+        )),
+        receipt
+    );
+    // Retain immutable publication bytes for ACK retry. The new owner/consumer
+    // below decodes parameters from opened files, without receiving this object.
+    drop(owner);
+    config.required_current_head = Some(request.signed_current_head.clone());
+    let mut owner = checked(LearningArtifactOwnerService::open(config.clone()));
+    let (snapshot, payload) = files(&config, &owner, &request);
+    let mut loaded = checked(load_cell_ridge_artifact_v1(
+        &pin, &owner, &request, snapshot, payload, /*now*/ 20,
+    ));
+    assert_eq!(
+        checked(loaded.with_head(&owner, /*now*/ 20, Clone::clone)),
+        expected
+    );
+    let (snapshot, payload) = files(&config, &owner, &request);
+    let mut withdrawal_consumer = checked(load_cell_ridge_artifact_v1(
+        &pin, &owner, &request, snapshot, payload, /*now*/ 20,
+    ));
+    assert!(
+        loaded
+            .with_head(
+                &owner,
+                /*now*/ 1001,
+                |_| panic!("expired artifact must not run")
+            )
+            .is_err()
+    );
+    assert!(
+        loaded
+            .with_head(
+                &owner,
+                /*now*/ 20,
+                |_| panic!("closed consumer must not reopen")
+            )
+            .is_err()
+    );
+    let mut wrong_pin = pin.clone();
+    wrong_pin.definition_digest = d("different definition");
+    let (snapshot, payload) = files(&config, &owner, &request);
+    assert!(
+        load_cell_ridge_artifact_v1(
+            &wrong_pin, &owner, &request, snapshot, payload, /*now*/ 20
+        )
+        .is_err()
+    );
+    let mut withdrawals = owner.withdrawal_registry().clone();
+    checked(
+        withdrawals.append(DatasetWithdrawalNoticeV1 {
+            notice_id: id("withdraw-numeric-snapshot"),
+            dataset_digest: parent_sources
+                .first()
+                .copied()
+                .unwrap_or(pin.update.dataset_digest),
+            source_tombstone_digest: d("tombstone"),
+            authority_id: id("authority"),
+            credential_chain_digest: d("credential"),
+            signing_key_digest: d("withdrawal key"),
+            authority_epoch: 1,
+            issued_at: 21,
+        }),
+    );
+    // Authenticated distribution of this frontier is an embedding-host duty.
+    checked(owner.install_withdrawal_frontier(withdrawals));
+    assert!(matches!(
+        withdrawal_consumer.with_head(&owner, /*now*/ 21, |_| {
+            panic!("withdrawn snapshot must not run")
+        }),
+        Err(CellRidgeArtifactErrorV1::Manifest(
+            ArtifactClosureError::WithdrawnDataset
+        ))
+    ));
+    let (snapshot, payload) = files(&config, &owner, &request);
+    assert!(matches!(
+        load_cell_ridge_artifact_v1(&pin, &owner, &request, snapshot, payload, /*now*/ 21),
+        Err(CellRidgeArtifactErrorV1::Manifest(
+            ArtifactClosureError::WithdrawnDataset
+        ))
+    ));
+    assert_eq!(
+        checked(publish_cell_ridge_artifact_v1(
+            &artifact,
+            &mut owner,
+            request.clone()
+        )),
+        receipt
+    );
+    assert_eq!(
+        checked(owner.acknowledged_publication_receipt(&request)),
+        Some(receipt)
+    );
+}
+
 #[test]
 fn prepared_owner_transaction_resumes_exact_candidate_after_restart() {
     let (prior, artifact) = fitted_artifact(/*generation*/ 1);
@@ -447,4 +620,69 @@ fn parent_generation_bytes_and_provenance_must_match_actual_registered_parent() 
         assert_eq!(actual, expected_error);
         assert_eq!(owner.registry().snapshot(), before);
     }
+}
+
+#[test]
+fn successor_generation_is_checked_even_with_consistent_payload_and_manifest_hashes() {
+    let (_, artifact) = fitted_artifact(/*generation*/ 1);
+    let mut pin = artifact.pin().clone();
+    let old = checked(decode_cell_head_payload_v1(
+        artifact.payload(),
+        pin.head_digest,
+    ));
+    let generation = checked(old.generation().next());
+    let digest = canonical_cell_head_digest_v1(
+        old.cell_id(),
+        generation,
+        old.encoder_digest(),
+        old.input_width(),
+        old.action_width(),
+        old.weights_q24(),
+        old.bias_q24(),
+        old.abstain_threshold_q24(),
+    );
+    let changed = checked(CellHeadV1::new(
+        old.cell_id().clone(),
+        generation,
+        old.encoder_digest(),
+        digest,
+        old.input_width(),
+        old.action_width(),
+        old.weights_q24().to_vec(),
+        old.bias_q24().to_vec(),
+        old.abstain_threshold_q24(),
+    ));
+    pin.head_digest = digest;
+    let changed = CellRidgeArtifactV1 {
+        pin,
+        payload: encode_cell_head_payload_v1(&changed),
+    };
+    let (prior, _) = fitted_artifact(/*generation*/ 1);
+    let directory = checked(tempfile::tempdir());
+    let key = SigningKey::from_bytes(&[39; 32]);
+    let config = configuration(directory.path(), &key);
+    let mut owner = checked(LearningArtifactOwnerService::open(config.clone()));
+    let parent = request(
+        &owner,
+        &config,
+        &key,
+        parent_manifest(&prior),
+        encode_cell_head_payload_v1(&prior),
+        /*sequence*/ 1,
+    );
+    checked(owner.publish(parent));
+    let candidate = request(
+        &owner,
+        &config,
+        &key,
+        child_manifest(&prior, &changed),
+        changed.payload().to_vec(),
+        /*sequence*/ 2,
+    );
+    assert!(matches!(
+        publish_cell_ridge_artifact_v1(&changed, &mut owner, candidate),
+        Err(CellRidgeArtifactErrorV1::Binding(
+            "candidate manifest binding"
+        ))
+    ));
 }

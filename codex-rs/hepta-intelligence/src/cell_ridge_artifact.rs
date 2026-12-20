@@ -5,9 +5,11 @@
 //! not a complete encoder/router/runtime/release bundle or a useful-work proof.
 
 use std::fmt;
+use std::fs::File;
 
 use codex_hepta_learning_artifacts::ArtifactClosureError;
 use codex_hepta_learning_artifacts::ArtifactKind;
+use codex_hepta_learning_artifacts::ArtifactManifest;
 use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
 use codex_hepta_learning_artifacts::ArtifactRegistry;
 use codex_hepta_learning_artifacts::DatasetWithdrawalRegistry;
@@ -15,13 +17,17 @@ use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerServiceError;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
 use codex_hepta_learning_artifacts::PinnedCandidateLoadError;
+use codex_hepta_learning_artifacts::PinnedCandidateSpec;
 use codex_hepta_learning_artifacts::ProvenanceModeV1;
+use codex_hepta_learning_artifacts::RevalidatingCandidate;
 use codex_hepta_learning_artifacts::ValidatedArtifactManifestV2;
 use codex_hepta_learning_artifacts::VerifiedCurrentRegistryViewV1;
+use codex_hepta_learning_artifacts::load_pinned_candidate;
 use codex_hepta_learning_artifacts::validate_artifact_manifest_v2;
 use codex_hepta_neuron::CellExecutionError;
 use codex_hepta_neuron::CellHeadPayloadErrorV1;
 use codex_hepta_neuron::CellHeadRidgeLearnerV1;
+use codex_hepta_neuron::CellHeadV1;
 use codex_hepta_neuron::CellUpdateRequestV1;
 use codex_hepta_neuron::decode_cell_head_payload_v1;
 use codex_hepta_neuron::encode_cell_head_payload_v1;
@@ -239,6 +245,145 @@ pub fn publish_cell_ridge_artifact_v1(
     owner
         .publish(request)
         .map_err(CellRidgeArtifactErrorV1::Owner)
+}
+
+/// Decode actual owner-published bytes after restart using retained expected
+/// metadata and the original publication request. An old acknowledgement alone
+/// is insufficient: the current registry must still admit the exact artifact.
+/// Both manifest windows and all declared parent/source dependencies are checked.
+pub fn load_cell_ridge_artifact_v1(
+    pin: &CellRidgeArtifactPinV1,
+    owner: &LearningArtifactOwnerService,
+    request: &LearningArtifactPublishRequestV1,
+    snapshot: File,
+    payload: File,
+    now: u64,
+) -> Result<LoadedCellRidgeArtifactV1, CellRidgeArtifactErrorV1> {
+    validate_request(pin, request, now)?;
+    owner
+        .withdrawal_registry()
+        .admit_manifest(request.admission.validated_manifest.manifest.clone(), now)
+        .map_err(CellRidgeArtifactErrorV1::Manifest)?;
+    let acknowledged = owner
+        .acknowledged_publication_receipt(request)
+        .map_err(CellRidgeArtifactErrorV1::Owner)?
+        .ok_or(CellRidgeArtifactErrorV1::Binding(
+            "publication not acknowledged",
+        ))?;
+    let current = owner
+        .current_registry_view(now)
+        .map_err(CellRidgeArtifactErrorV1::Owner)?;
+    validate_parent(pin, current.registry(), owner.withdrawal_registry(), now)?;
+    if !current
+        .registry()
+        .records()
+        .iter()
+        .any(|record| record.chain_digest == acknowledged.registry_head_digest)
+    {
+        return Err(CellRidgeArtifactErrorV1::Binding(
+            "acknowledged history absent",
+        ));
+    }
+    let validated = &request.admission.validated_manifest;
+    let m = &validated.manifest;
+    let manifest = ArtifactManifest {
+        artifact_id: m.artifact_id.clone(),
+        kind: m.kind,
+        generation: m.generation,
+        predecessor_id: Some(pin.parent_artifact_id.clone()),
+        content_digest: m.bytes_digest,
+        objective_digest: m.objective_class_digest,
+        support_digest: validated.manifest_digest,
+        producer_id: m.producer_id.clone(),
+        compatibility_digest: m.compatibility_digest,
+        encoded_size_bytes: m.encoded_size_bytes,
+    };
+    let loaded = load_pinned_candidate(
+        snapshot,
+        payload,
+        PinnedCandidateSpec {
+            registry_receipt: current.receipt(),
+            manifest,
+        },
+    )
+    .map_err(CellRidgeArtifactErrorV1::Pin)?;
+    let head = decode_cell_head_payload_v1(loaded.bytes(), pin.head_digest)
+        .map_err(CellRidgeArtifactErrorV1::Payload)?;
+    if loaded.bytes() != request.payload {
+        return Err(CellRidgeArtifactErrorV1::Binding("owner payload readback"));
+    }
+    owner
+        .revalidate_current_registry_view(&current, now)
+        .map_err(CellRidgeArtifactErrorV1::Owner)?;
+    let trust_digest = current.trust_digest();
+    let storage_binding = current.receipt().binding;
+    let mut cache = RevalidatingCandidate::new(loaded);
+    cache
+        .with_current(current, |_| ())
+        .map_err(CellRidgeArtifactErrorV1::Pin)?;
+    Ok(LoadedCellRidgeArtifactV1 {
+        pin: pin.clone(),
+        head,
+        manifest: validated.clone(),
+        cache: Some(cache),
+        trust_digest,
+        storage_binding,
+    })
+}
+
+pub struct LoadedCellRidgeArtifactV1 {
+    pin: CellRidgeArtifactPinV1,
+    head: CellHeadV1,
+    manifest: ValidatedArtifactManifestV2,
+    cache: Option<RevalidatingCandidate>,
+    trust_digest: Digest32,
+    storage_binding: Digest32,
+}
+
+impl LoadedCellRidgeArtifactV1 {
+    /// Bounded read-only use after current registry validation. An error closes
+    /// this consumer. Effects still require the existing FinalUse owner guard.
+    pub fn with_head<T>(
+        &mut self,
+        owner: &LearningArtifactOwnerService,
+        now: u64,
+        consume: impl FnOnce(&CellHeadV1) -> T,
+    ) -> Result<T, CellRidgeArtifactErrorV1> {
+        let mut cache = self
+            .cache
+            .take()
+            .ok_or(CellRidgeArtifactErrorV1::Binding("consumer closed"))?;
+        if owner
+            .withdrawal_registry()
+            .admit_manifest(self.manifest.manifest.clone(), now)
+            .map_err(CellRidgeArtifactErrorV1::Manifest)?
+            != self.manifest
+        {
+            return Err(CellRidgeArtifactErrorV1::Binding("manifest changed"));
+        }
+        let current = owner
+            .current_registry_view(now)
+            .map_err(CellRidgeArtifactErrorV1::Owner)?;
+        if current.trust_digest() != self.trust_digest
+            || current.receipt().binding != self.storage_binding
+        {
+            return Err(CellRidgeArtifactErrorV1::Binding("artifact owner changed"));
+        }
+        validate_parent(
+            &self.pin,
+            current.registry(),
+            owner.withdrawal_registry(),
+            now,
+        )?;
+        owner
+            .revalidate_current_registry_view(&current, now)
+            .map_err(CellRidgeArtifactErrorV1::Owner)?;
+        let value = cache
+            .with_current(current, |_| consume(&self.head))
+            .map_err(CellRidgeArtifactErrorV1::Pin)?;
+        self.cache = Some(cache);
+        Ok(value)
+    }
 }
 
 fn validate_request(
