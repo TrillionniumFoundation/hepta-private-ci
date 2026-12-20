@@ -1,11 +1,17 @@
 {
-  "id": "pft-physical-ce-owners-20261219-v1",
-  "status": "implementation_prepared_before_real_packet_preparation_or_owner_execution",
+  "id": "pft-physical-ce-owners-20261219-v2",
+  "status": "numerical_preparation_revision_registered_before_first_v2_preparation_or_owner_execution",
   "training": {
     "filename": "TRAINING_OBSERVATIONS.npz",
     "sha256": "ce7a47f71ab6ff97e147ae10d0ed4d7c53205776b85554256b7eb366b6f37fa4",
     "bytes": 9389444,
-    "dimensions": {"training_rows": 2048, "protection_rows": 256, "features": 128, "classes": 846, "vocabulary": 50304}
+    "dimensions": {
+      "training_rows": 2048,
+      "protection_rows": 256,
+      "features": 128,
+      "classes": 846,
+      "vocabulary": 50304
+    }
   },
   "problems": {
     "full_cache": {
@@ -25,8 +31,11 @@
   "tail_semantics": "When reducing writable columns, merge discarded original selected logits into the immutable tail with logsumexp/logaddexp. Keep the complete 50304-class normalization and original target logits. Targets outside writable coordinates remain valid.",
   "rho": 1e-06,
   "beta": 16,
-  "proposal": "Freshly recompute this declared problem's parent CE gradient and lambda=rho*float(trace(H.T@H/N)/d); D=-solve(lambda*I+beta*P.T@P/M,g0). Central preparation performs no alpha solve and uses no saved ray solution.",
-  "alpha_domain": [0.0, 1.0],
+  "proposal": "Freshly recompute the same declared parent CE gradient and lambda=rho*float(trace(H.T@H/N)/d); start with D=-np.linalg.solve(Q,g0), Q=lambda I+beta P.T@P/M. If this finite direct result fails the original F64 residual gate, use the same materialized F64 Q for a single SciPy LU factorization and at most five longdouble-residual corrections. Accept the first iterate passing the unchanged original F64 gate. No alpha solution or saved ray candidate is read.",
+  "alpha_domain": [
+    0.0,
+    1.0
+  ],
   "gap_tolerance": 1e-12,
   "max_iterations": 64,
   "optimizer": "Request alpha=0, then alpha=1 when the lower derivative is negative. Subsequent midpoints are determined only by fresh globally aggregated owner derivatives. Retained prefix reconstruction does not execute new owner work or import an old optimum.",
@@ -35,8 +44,14 @@
   "numerical_semantics": "Floating-point diagnostic only. No outward-rounding enclosure, whole-head/global optimum certificate, or FBSDE inversion claim.",
   "reference_ce_ray_sha256": "7b3e1add59ba2c88106da8586b6564cd080934ae13fbd81b7e07a9d9e2cc9a32",
   "owner_pairs": [
-    ["rog", "colab:pft-ce-ray-53fa14228509-cloud-v1"],
-    ["rog", "x230"]
+    [
+      "rog",
+      "colab:pft-ce-ray-53fa14228509-cloud-v1"
+    ],
+    [
+      "rog",
+      "x230"
+    ]
   ],
   "owner_threads": 1,
   "suggested_owner_timeout_seconds": 120,
@@ -48,5 +63,25 @@
   "scope": "Fixed-cache regularized CE ray optimization with actual separate-owner execution required. No calibration, final/test or model file is opened. No preservation-interval guarantee, production installation, fresh holdout, communication privacy or decentralized-autonomy claim.",
   "cost_scope": "Report central preparation, initial source/data staging, every process/cloud job including failures, per-round application request/response bytes, worker wall/CPU and end-to-end elapsed time. Saved application-byte counts are not TCP-wire measurements. Logical partitions and parallel dispatch do not establish a distributed speedup.",
   "physical_evidence": "Bind every response to exact request/run/round/alpha/packet/source. Retain original runtime or vendor status and read receipts plus submitted request evidence. Require distinct registered origins and observed OS node identities. Operator review of authentic tool receipt semantics remains necessary; self-reported node hashes are not hardware attestation.",
-  "freeze_scope": "Freeze all six runtime/preparation sources before launch and use -B with private task directories. NumPy is the sole worker numerical dependency and its actual version must remain fixed per owner across rounds. This implementation does not install dependencies or modify shared environments."
+  "freeze_scope": "Freeze the same six runtime/preparation sources before launch and use -B with private task directories. NumPy is the sole owner numerical dependency; central preparation conditionally requires installed SciPy and longdouble precision beyond F64 only after direct gate failure. Record actual versions. Do not install or modify dependencies in this code. The four owner/controller/wire/builder sources are byte-identical to v1.",
+  "proposal_refinement": {
+    "original_F64_gate": "float(norm(Q @ D + g0)) <= 1e-8 * max(1.0, float(norm(g0)))",
+    "trigger": "finite original direct solve fails that exact gate",
+    "maximum_steps": 5,
+    "matrix": "same materialized F64 Q; no recomputation from a changed structured operator",
+    "factorization": "scipy.linalg.lu_factor(Q, check_finite=True), once, with singular-matrix warnings rejected",
+    "correction": "r=longdouble(Q)@longdouble(D)+longdouble(g0); c=lu_solve(LU,-F64(r)); D=F64(D+c)",
+    "selection": "first iterate satisfying the original F64 gate, never the best later iterate",
+    "rejection": "no extra longdouble precision, any failed/nonfinite operation, or five failed gate evaluations; no alternate solver or relaxed tolerance",
+    "retention": "central create-only Q_PROPOSAL.json plus Q_PROPOSAL_INPUTS_AND_ITERATES.npz containing exact Q/g0 and every completed direction/correction; retain failure trace and PREPARATION_FAILED.json before propagating failure; never issue owner packets after a failed proposal",
+    "cost": "original solve, gate checks, conditional SciPy import/LU, every correction and trace copying are timed; artifact serialization and input formation remain in full preparation cost",
+    "scope": "numerical refinement of a fixed linear system only, not alpha optimization or quality-based direction selection; no rigorous forward-error bound"
+  },
+  "previous_scientific_freeze_sha256": "2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4",
+  "previous_version_preserved_at": "version_history/v1",
+  "revision_evidence": {
+    "known_failed_preparation_stop_sha256": "1d666f22aff63b335fefbeb37e60b533a893e8471ca8db49e0112eb80f135fe1",
+    "fixed_diagnostic_result_sha256": "4533532b11f1c408f337b165d15c8d7735d3128bdc136e322403af445e51917b",
+    "reason": "The registered materialized-Q direct residual narrowly failed its unchanged gate. A separately registered bounded read-only diagnostic found the first same-Q longdouble-residual LU correction passed. This repair changes only numerical linear-system accuracy, not rho/beta/data/coordinates/CE normalization/alpha optimizer."
+  }
 }
