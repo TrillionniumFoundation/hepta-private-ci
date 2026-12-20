@@ -17,6 +17,7 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
 use super::NeuronFeatureControlErrorV2;
+use super::NeuronFeaturePlanV2;
 use super::NeuronHostResourceSampleV1;
 use super::NeuronMicrobatchErrorV1;
 use super::NeuronMicrobatchWorkerV1;
@@ -33,6 +34,36 @@ use crate::final_use_authorizer::UnixFinalUseAuthorizer;
 mod acquisition_fence;
 use acquisition_fence::AcquisitionFenceV2;
 pub use acquisition_fence::NeuronFeatureAcquisitionFenceErrorV2;
+
+/// Internal selected material reconstructs its complete plan and enters the
+/// original authorized worker. This trait is not an external backend API.
+pub(crate) trait SequenceHostMaterialV1 {
+    fn freeze_plan(
+        &self,
+        context: &SequenceReaderPlanContextV1,
+    ) -> Result<NeuronFeaturePlanV2, SequenceProviderErrorV1>;
+    fn run_authorized(
+        &mut self,
+        dispatch: SequenceReaderDispatchV1<'_>,
+    ) -> Result<NeuronFeatureReceiptV1, SequenceProviderErrorV1>;
+}
+
+struct ScalarMaterial<'a>(&'a SequenceReaderProviderV1);
+
+impl SequenceHostMaterialV1 for ScalarMaterial<'_> {
+    fn freeze_plan(
+        &self,
+        context: &SequenceReaderPlanContextV1,
+    ) -> Result<NeuronFeaturePlanV2, SequenceProviderErrorV1> {
+        self.0.freeze_plan(context)
+    }
+    fn run_authorized(
+        &mut self,
+        dispatch: SequenceReaderDispatchV1<'_>,
+    ) -> Result<NeuronFeatureReceiptV1, SequenceProviderErrorV1> {
+        self.0.run_authorized(dispatch)
+    }
+}
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum SequenceReaderHostOutcomeV2 {
@@ -98,7 +129,25 @@ impl SequenceReaderHostV2 {
         attempt_file: File,
         resources: NeuronHostResourceSampleV1,
     ) -> Result<SequenceReaderHostOutcomeV2, SequenceReaderHostErrorV2> {
-        let plan = provider
+        self.run_existing_material(
+            &mut ScalarMaterial(provider),
+            context,
+            control,
+            attempt_file,
+            resources,
+        )
+        .await
+    }
+
+    async fn run_existing_material<M: SequenceHostMaterialV1>(
+        &mut self,
+        material: &mut M,
+        context: &SequenceReaderPlanContextV1,
+        control: &mut DurableInferenceControl,
+        attempt_file: File,
+        resources: NeuronHostResourceSampleV1,
+    ) -> Result<SequenceReaderHostOutcomeV2, SequenceReaderHostErrorV2> {
+        let plan = material
             .freeze_plan(context)
             .map_err(SequenceReaderHostErrorV2::Provider)?;
         let mut fence = AcquisitionFenceV2::open(attempt_file, plan.digest())
@@ -139,7 +188,7 @@ impl SequenceReaderHostV2 {
             .acquire_neuron_feature_v2(&plan)
             .await
             .map_err(SequenceReaderHostErrorV2::Acquisition)?;
-        let rebuilt = provider
+        let rebuilt = material
             .freeze_plan(context)
             .map_err(SequenceReaderHostErrorV2::Provider)?;
         if rebuilt.digest() != plan.digest() {
@@ -149,7 +198,7 @@ impl SequenceReaderHostV2 {
         }
         // C reconstructs again; B checks the ordinary owner and the original
         // worker owns the sole claim, current revocation fence and both WALs.
-        let receipt = provider
+        let receipt = material
             .run_authorized(SequenceReaderDispatchV1 {
                 worker: &mut self.worker,
                 control,
