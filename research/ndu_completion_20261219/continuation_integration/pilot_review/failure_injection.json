@@ -1,0 +1,42 @@
+{
+  "source_sha256": "34f1e6058c6c44ba8b8603ce8893e74683ea3e4529773658338ab776a78532cc",
+  "tests": [
+    {
+      "case": "dependency_failure",
+      "passed": true,
+      "exit_code": 1,
+      "actual_model_calls": 0,
+      "actual_dependency_subprocesses": 0,
+      "simulated_prior_calls": 0,
+      "manifest_failure_type": "RuntimeError",
+      "retained_artifacts": [
+        "INPUTS.json",
+        "MODEL_MANIFEST.json",
+        "OUTPUTS.json",
+        "PLAN.json",
+        "PREDICTIONS_FIXED_BEFORE_SCORING.json",
+        "RUN_MANIFEST.json",
+        "dependencies.log"
+      ]
+    },
+    {
+      "case": "completion_marker_write_failure",
+      "passed": true,
+      "exit_code": 1,
+      "actual_model_calls": 0,
+      "actual_dependency_subprocesses": 0,
+      "simulated_prior_calls": 32,
+      "manifest_failure_type": "OSError",
+      "retained_artifacts": [
+        "INPUTS.json",
+        "MODEL_MANIFEST.json",
+        "OUTPUTS.json",
+        "PLAN.json",
+        "PREDICTIONS_FIXED_BEFORE_SCORING.json",
+        "RUN_MANIFEST.json",
+        "dependencies.log"
+      ]
+    }
+  ],
+  "claim": "Failure bookkeeping only; no provider, GPU or model execution evidence."
+}
