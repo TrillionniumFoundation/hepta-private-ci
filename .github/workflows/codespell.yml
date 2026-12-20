@@ -23,6 +23,11 @@ jobs:
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version: "3.13"
+      - name: Test archived source spelling boundary
+        run: python3 -B -m unittest discover -s .github/scripts -p test_codespell_custody.py -v
+      - name: Verify exact archived source bytes
+        id: custody
+        run: python3 -B .github/scripts/codespell_custody.py --github-output "$GITHUB_OUTPUT"
       - name: Install Codespell
         shell: bash
         run: |
@@ -39,10 +44,14 @@ jobs:
         shell: bash
         env:
           # Exact compressed archives and hash-bound fixture payloads are binary evidence.
-          CODESPELL_SKIP: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704,./qualification/rust_consolidation_20261209/context_lease_validation/complete-evidence.tar.gz.b64,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00003.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00004.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00005.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00008.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00019.bin
+          CODESPELL_SKIP: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704,./qualification/rust_consolidation_20261209/context_lease_validation/complete-evidence.tar.gz.b64,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00003.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00004.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00005.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00008.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00019.bin,${{ steps.custody.outputs.skip }}
         run: |
           "$RUNNER_TEMP/codespell-venv/bin/codespell" --count \
             --ignore-words .codespellignore --skip "$CODESPELL_SKIP"
+
+      - name: Recheck excluded archived source bytes
+        if: always() && !cancelled() && steps.custody.outcome == 'success'
+        run: python3 -B .github/scripts/codespell_custody.py
 
       - name: Check for a clean worktree
         if: always() && !cancelled()
