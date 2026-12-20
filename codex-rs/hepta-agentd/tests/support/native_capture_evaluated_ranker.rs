@@ -248,7 +248,7 @@ pub(super) fn prepare(
         samples,
     })?;
     let (_qualification, selected) =
-        evaluation::qualify_published_payload(root, &model, &dataset, &snapshot, &signing);
+        evaluation::qualify_published_payload(root, &model, &dataset, &snapshot, &signing)?;
     let bytes = encode_tabular_payload_v1(&model)?;
     let model_pin = TabularPayloadPinV1 {
         payload_digest: Digest32::of_bytes(&bytes),
