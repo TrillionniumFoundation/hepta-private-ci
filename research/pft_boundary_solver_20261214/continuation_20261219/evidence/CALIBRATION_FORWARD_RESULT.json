@@ -1,0 +1,339 @@
+{
+  "canonical_forward_counts": {
+    "N_rho1e-06_beta16/adaptation_calibration": {
+      "canonical_calls": 32,
+      "cpu_seconds": 4.817144689000003,
+      "input_token_visits": 65536,
+      "prompts": 512,
+      "wall_seconds": 1.241586678661406
+    },
+    "N_rho1e-06_beta16/protection_calibration": {
+      "canonical_calls": 8,
+      "cpu_seconds": 1.341331953000001,
+      "input_token_visits": 16384,
+      "prompts": 128,
+      "wall_seconds": 0.33572941552847624
+    },
+    "Q_parent_gradient/adaptation_calibration": {
+      "canonical_calls": 32,
+      "cpu_seconds": 4.492813765999998,
+      "input_token_visits": 65536,
+      "prompts": 512,
+      "wall_seconds": 1.1288397640455514
+    },
+    "Q_parent_gradient/protection_calibration": {
+      "canonical_calls": 8,
+      "cpu_seconds": 1.3994603550000022,
+      "input_token_visits": 16384,
+      "prompts": 128,
+      "wall_seconds": 0.34957741224206984
+    },
+    "parent/adaptation_calibration": {
+      "canonical_calls": 32,
+      "cpu_seconds": 6.187338529,
+      "input_token_visits": 65536,
+      "prompts": 512,
+      "wall_seconds": 1.7206137110479176
+    },
+    "parent/protection_calibration": {
+      "canonical_calls": 8,
+      "cpu_seconds": 1.1201958700000016,
+      "input_token_visits": 16384,
+      "prompts": 128,
+      "wall_seconds": 0.2887483690865338
+    }
+  },
+  "complete": true,
+  "cost": {
+    "admitted_file_bytes": 32278426,
+    "cpu_seconds": 40.170302966,
+    "scope": "fresh parent plus two installed candidates on complete exposed calibration, including admission, loader probes, installation readback, restoration, artifacts and final hashes",
+    "wall_seconds": 24.069165603956208
+  },
+  "deployment_claim": false,
+  "final_data_loaded": false,
+  "fresh_holdout_claim": false,
+  "input_and_source_identities": {
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/cache_run_v3_f16/N_rho1e-06_beta16_RAY_CANDIDATE.npz": {
+      "bytes": 1608750,
+      "sha256": "db00e7bed07a57e5e7dea1178c627eeb08fc23a4545ccffac59c578e7f5e7710"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/cache_run_v3_f16/Q_parent_gradient_RAY_CANDIDATE.npz": {
+      "bytes": 1608785,
+      "sha256": "d2e0bdc1989880eec1153d40247d554684e394697fc44b1ae15be5a95d1c2c79"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/cache_run_v3_f16/RESULT.json": {
+      "bytes": 35524,
+      "sha256": "d9973491917be4c25519be0db87f7565db82ec373d47eaf7153183e5ee638a57"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/calibration_forward_v1/PROTOCOL.json": {
+      "bytes": 5586,
+      "sha256": "882d14bc747c2c87a1621510c661e68ec91cc24517bd1d7edfa11d15a9e4086a"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/calibration_forward_v1/SOURCE_FREEZE.json": {
+      "bytes": 484,
+      "sha256": "65381d1db50aa5512a346908f8d8c197dda63110f135e529730c7e02d7fdec0d"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/calibration_forward_v1/calibration_forward.py": {
+      "bytes": 22725,
+      "sha256": "87bbdf7f03dabb21d4a4c9d5af870c2c06da5027cef7e80106c1677aa92f6612"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/calibration_forward_v1/original_worker/natural_protocol.py": {
+      "bytes": 1251,
+      "sha256": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/calibration_forward_v1/original_worker/natural_runtime.py": {
+      "bytes": 15233,
+      "sha256": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/models/pythia-14m/config.json": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs/INPUT_MANIFEST.json": {
+      "bytes": 4010,
+      "sha256": "793add3cdab303f79082c033ebb512a5d89e3cd78492c9f42db59b79f14e8e74"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs/adaptation_calibration.npz": {
+      "bytes": 664562,
+      "sha256": "7f97e09c155f0c45370581bb16e01e316a4cd54b9f8dcc58f57013b728d58497"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs/protection_calibration.npz": {
+      "bytes": 166898,
+      "sha256": "5a63f2e4032bd771eb004d140c98b277a4d9ea9342bb0e0ddea9502e2964fa25"
+    },
+    "/home/qian-qi/models/116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1__model.safetensors": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    }
+  },
+  "loader_probe": {
+    "backbone_calls": 2,
+    "input_token_visits": 32,
+    "maximum_abs_error": 6.67572021484375e-06,
+    "relative_frobenius": 3.8371154824518617e-07,
+    "synthetic_loader_probe_only": true,
+    "top1_equal": true
+  },
+  "model": {
+    "attention": "eager",
+    "canonical_last_readout_parity": {
+      "backbone_calls": 2,
+      "input_token_visits": 32,
+      "maximum_abs_error": 6.67572021484375e-06,
+      "relative_frobenius": 3.8371154824518617e-07,
+      "synthetic_loader_probe_only": true,
+      "top1_equal": true
+    },
+    "device": "cpu",
+    "dtype": "float32",
+    "head_shape": [
+      50304,
+      128
+    ],
+    "historical_runtime_qualification_transferred": false,
+    "historical_torch_build": "2.13.0+rocm10.0.0",
+    "immutable_parameters_sha256": "89f6f7eaf75bf1eca207ee5774d386fec1ffeb2463e88b33f4ad30bf2da122ad",
+    "interop_threads": 1,
+    "load_hash_qualification_seconds": 0.6540894869249314,
+    "numpy": "2.3.5",
+    "parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590",
+    "parent_parameter_sha256": "edeca2746be8839e6938fefa033d682dfc03768bcffd29b87adf602fcac4af09",
+    "python": "3.12.3",
+    "safetensors": "0.7.0",
+    "stored_model_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "threads": 4,
+    "torch": "2.13.0+cpu",
+    "transformers": "4.57.3"
+  },
+  "model_files_modified": false,
+  "parent": {
+    "adaptation_calibration": {
+      "fresh_holdout_claim": false,
+      "full_vocabulary": 50304,
+      "labels_source": "previously exposed calibration",
+      "logits_sha256": "e315507750f1fcd086ae45546b32f3be7c60260d3b47db0918f7a6412c6137d6",
+      "nll": 4.367015839963982,
+      "rows": 512,
+      "top1_accuracy": 0.24609375
+    },
+    "protection_calibration": {
+      "fresh_holdout_claim": false,
+      "full_vocabulary": 50304,
+      "labels_source": "previously exposed calibration",
+      "logits_sha256": "9372450da3329d5b0612ad2989899d66e1f8e43ef345a84127cc0d93385e22d5",
+      "nll": 4.803513812102774,
+      "rows": 128,
+      "top1_accuracy": 0.2421875
+    }
+  },
+  "parent_artifact": {
+    "file_bytes": 118644209,
+    "filename": "PARENT_CALIBRATION_FORWARD.npz",
+    "numpy_array_bytes": 129116160,
+    "sha256": "54237828dfa9298b228ea7d19c5e07e2033e86fef695b8ba426c49b07110ecd7"
+  },
+  "parent_restored": true,
+  "proposals": {
+    "N_rho1e-06_beta16": {
+      "artifact": {
+        "file_bytes": 119426598,
+        "filename": "N_rho1e-06_beta16_CALIBRATION_FORWARD.npz",
+        "numpy_array_bytes": 130438384,
+        "sha256": "50cfacc3576a968fd26662532eb546d6cd8a44f965ee159456e9263edee60bc2"
+      },
+      "fresh_holdout_claim": false,
+      "installation": {
+        "immutable_head_complement_sha256": "abec7806d2f099d7d021468fbe1a7ac41406d36b54ef4c54617e36b4fab90de8",
+        "immutable_parameters_sha256": "89f6f7eaf75bf1eca207ee5774d386fec1ffeb2463e88b33f4ad30bf2da122ad",
+        "installation_verification_seconds": 0.08094045799225569,
+        "installed_delta_frobenius": 0.02816315362598209,
+        "installed_delta_sha256": "7ea4d7a573ccc1d62158124c0a9a2476af4228710d8dad7d226fdf172f08315a",
+        "installed_rows_sha256": "3a45d9b8e3a511817c3bb21b04085fbc7ca063f602e90bf02b3abfa280b1665a",
+        "parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590",
+        "restoration_verification_seconds": 0.06455304613336921,
+        "restored_parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590"
+      },
+      "panels": {
+        "adaptation_calibration": {
+          "fresh_holdout_claim": false,
+          "full_vocabulary": 50304,
+          "kl_candidate_to_parent_max": 0.0005346715658647532,
+          "kl_candidate_to_parent_mean": 2.182018465072397e-05,
+          "kl_parent_to_candidate_max": 0.000533670977192116,
+          "kl_parent_to_candidate_mean": 2.174282942822312e-05,
+          "labels_source": "previously exposed calibration",
+          "logits_sha256": "f3fcb3f3a7b987b05f948075016d1eb85f12ea6881dfa85b16a0ec0ad169d7c5",
+          "maximum_logit_change": 0.09096336364746094,
+          "minimum_parent_winner_margin": -0.03534412384033203,
+          "nll": 4.364508352066292,
+          "nll_change": -0.002507487897689842,
+          "prediction": {
+            "maximum_actual_vs_affine_prediction_error": 7.414149409745718e-06,
+            "maximum_hidden_difference": 0.0,
+            "maximum_unwritable_logit_change": 0.0,
+            "parent_hidden_words_unchanged": true,
+            "scope": "measured at these calibration rows and this candidate only",
+            "uniform_alpha_rounding_bound_claim": false,
+            "unseen_input_guarantee": false
+          },
+          "rows": 512,
+          "strict_parent_margin_tau_satisfied": false,
+          "top1_accuracy": 0.24609375,
+          "top1_changes": 3
+        },
+        "protection_calibration": {
+          "fresh_holdout_claim": false,
+          "full_vocabulary": 50304,
+          "kl_candidate_to_parent_max": 0.00027549155158783107,
+          "kl_candidate_to_parent_mean": 1.3954716586383717e-05,
+          "kl_parent_to_candidate_max": 0.00027640397636760714,
+          "kl_parent_to_candidate_mean": 1.3955186426985155e-05,
+          "labels_source": "previously exposed calibration",
+          "logits_sha256": "e14d90688cd0b176d6dfb1b30085415a1d6b9a6d1d7a204bb38fb01e15022f0e",
+          "maximum_logit_change": 0.06220722198486328,
+          "minimum_parent_winner_margin": 0.010571479797363281,
+          "nll": 4.802566230480792,
+          "nll_change": -0.000947581621981719,
+          "prediction": {
+            "maximum_actual_vs_affine_prediction_error": 5.341575903372586e-06,
+            "maximum_hidden_difference": 0.0,
+            "maximum_unwritable_logit_change": 0.0,
+            "parent_hidden_words_unchanged": true,
+            "scope": "measured at these calibration rows and this candidate only",
+            "uniform_alpha_rounding_bound_claim": false,
+            "unseen_input_guarantee": false
+          },
+          "rows": 128,
+          "strict_parent_margin_tau_satisfied": true,
+          "top1_accuracy": 0.2421875,
+          "top1_changes": 0
+        }
+      },
+      "protection_top1_preserved_on_exposed_calibration": true,
+      "restoration_verified": true
+    },
+    "Q_parent_gradient": {
+      "artifact": {
+        "file_bytes": 119426784,
+        "filename": "Q_parent_gradient_CALIBRATION_FORWARD.npz",
+        "numpy_array_bytes": 130438384,
+        "sha256": "415f2ab8c62d7532085e6695f90cae917023cb3a565d90eadf35f91fdcd11c65"
+      },
+      "fresh_holdout_claim": false,
+      "installation": {
+        "immutable_head_complement_sha256": "abec7806d2f099d7d021468fbe1a7ac41406d36b54ef4c54617e36b4fab90de8",
+        "immutable_parameters_sha256": "89f6f7eaf75bf1eca207ee5774d386fec1ffeb2463e88b33f4ad30bf2da122ad",
+        "installation_verification_seconds": 0.06643752986565232,
+        "installed_delta_frobenius": 0.028205106997741338,
+        "installed_delta_sha256": "198c5fa68ebaee6c3b16908767b39e5c0144ffd4e37b96d59964b271bb8be578",
+        "installed_rows_sha256": "c2c91174bab5382f9e87ea47658f8559eb89fd8063432fd69afb2e3894e74c70",
+        "parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590",
+        "restoration_verification_seconds": 0.06402649194933474,
+        "restored_parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590"
+      },
+      "panels": {
+        "adaptation_calibration": {
+          "fresh_holdout_claim": false,
+          "full_vocabulary": 50304,
+          "kl_candidate_to_parent_max": 0.0005544636697952246,
+          "kl_candidate_to_parent_mean": 2.2325026568484257e-05,
+          "kl_parent_to_candidate_max": 0.0005534647582614866,
+          "kl_parent_to_candidate_mean": 2.224681187076547e-05,
+          "labels_source": "previously exposed calibration",
+          "logits_sha256": "9de0df6e4c35b8c71178a219160654f64c95c099cf3dfd0fb8d7c59b3f329724",
+          "maximum_logit_change": 0.09192991256713867,
+          "minimum_parent_winner_margin": -0.03589439392089844,
+          "nll": 4.364498827505585,
+          "nll_change": -0.002517012458397083,
+          "prediction": {
+            "maximum_actual_vs_affine_prediction_error": 6.061711832927585e-06,
+            "maximum_hidden_difference": 0.0,
+            "maximum_unwritable_logit_change": 0.0,
+            "parent_hidden_words_unchanged": true,
+            "scope": "measured at these calibration rows and this candidate only",
+            "uniform_alpha_rounding_bound_claim": false,
+            "unseen_input_guarantee": false
+          },
+          "rows": 512,
+          "strict_parent_margin_tau_satisfied": false,
+          "top1_accuracy": 0.24609375,
+          "top1_changes": 3
+        },
+        "protection_calibration": {
+          "fresh_holdout_claim": false,
+          "full_vocabulary": 50304,
+          "kl_candidate_to_parent_max": 0.00028873610885366344,
+          "kl_candidate_to_parent_mean": 1.434919891785833e-05,
+          "kl_parent_to_candidate_max": 0.0002897164721477243,
+          "kl_parent_to_candidate_mean": 1.435017090486849e-05,
+          "labels_source": "previously exposed calibration",
+          "logits_sha256": "ae6b78b673d53cc9fdbd2bb76f6ed49b00cc49524577bcd77676225ca8dbb90e",
+          "maximum_logit_change": 0.06226158142089844,
+          "minimum_parent_winner_margin": 0.010571479797363281,
+          "nll": 4.802553502937866,
+          "nll_change": -0.0009603091649079687,
+          "prediction": {
+            "maximum_actual_vs_affine_prediction_error": 4.8711566718040444e-06,
+            "maximum_hidden_difference": 0.0,
+            "maximum_unwritable_logit_change": 0.0,
+            "parent_hidden_words_unchanged": true,
+            "scope": "measured at these calibration rows and this candidate only",
+            "uniform_alpha_rounding_bound_claim": false,
+            "unseen_input_guarantee": false
+          },
+          "rows": 128,
+          "strict_parent_margin_tau_satisfied": true,
+          "top1_accuracy": 0.2421875,
+          "top1_changes": 0
+        }
+      },
+      "protection_top1_preserved_on_exposed_calibration": true,
+      "restoration_verified": true
+    }
+  },
+  "protocol_id": "pft-calibration-forward-20261219-v1",
+  "ray_result_sha256": "d9973491917be4c25519be0db87f7565db82ec373d47eaf7153183e5ee638a57",
+  "source_manifest_sha256": "65381d1db50aa5512a346908f8d8c197dda63110f135e529730c7e02d7fdec0d",
+  "winner_selected": false
+}

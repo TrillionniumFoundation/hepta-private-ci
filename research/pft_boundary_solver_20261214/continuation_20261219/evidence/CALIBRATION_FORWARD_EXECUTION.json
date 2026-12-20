@@ -1,0 +1,43 @@
+{
+  "address_space_limit_bytes": 8589934592,
+  "child_cpu_seconds": 41.430036,
+  "child_peak_rss_bytes": 956588032,
+  "command": [
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/forward_venv/bin/python",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/calibration_forward_v1/calibration_forward.py",
+    "--model",
+    "/home/qian-qi/models/116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1__model.safetensors",
+    "--config",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/models/pythia-14m/config.json",
+    "--inputs",
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs",
+    "--source-manifest",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/calibration_forward_v1/SOURCE_FREEZE.json",
+    "--source-manifest-sha256",
+    "65381d1db50aa5512a346908f8d8c197dda63110f135e529730c7e02d7fdec0d",
+    "--ray-result",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/cache_run_v3_f16/RESULT.json",
+    "--ray-result-sha256",
+    "d9973491917be4c25519be0db87f7565db82ec373d47eaf7153183e5ee638a57",
+    "--out",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/calibration_forward_run_v1"
+  ],
+  "complete": true,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cpu_limit_seconds": 3600,
+  "environment_receipt_sha256": "91704c850084225424fa02ca2b9f1679d43badd62dd13f64591fbcc89ae17b59",
+  "launch_transport": "existing operator-owned PTY; first scientific execution",
+  "result_sha256": "45e4ed0b034def5d75fad94daaa85e05dac4ddcd4650cd27dac57904fa95cedb",
+  "returncode": 0,
+  "schema": "pft.registered-calibration-forward.execution.v1",
+  "source_checked_before_import": true,
+  "source_freeze_sha256": "65381d1db50aa5512a346908f8d8c197dda63110f135e529730c7e02d7fdec0d",
+  "wall_seconds": 25.167146580060944,
+  "wall_timeout_seconds": 900
+}
