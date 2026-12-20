@@ -82,7 +82,9 @@ def build(root, output, compiler, source, checked, compile_stage, inspect_object
         del commands[0]
     executed = []
     for command in commands:
-        if naming_builder is not None and command[:2] == ["objcopy", "--redefine-sym=hia_fd_transfer_v1=" + ENTRY]:
+        if naming_builder is not None and command[0] == "as":
+            extra["adapter_object_recipe_sha256"] = naming_builder.remainders.emit_fd_object(raw_adapter)
+        elif naming_builder is not None and command[:2] == ["objcopy", "--redefine-sym=hia_fd_transfer_v1=" + ENTRY]:
             extra["adapter_naming_recipe_sha256"] = naming_builder.remainders.emit_fd_adapter(raw_adapter, adapter)
         else:
             subprocess.run(command, check=True, capture_output=True, timeout=60)
