@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.native-iv-migration.protocol.v1",
+  "purpose": "Implementation migration replay of every already sealed known-noise host-IV fit case; no new learning-quality experiment",
+  "case_count": 32,
+  "rows_per_case": 128,
+  "total_original_observation_rows": 4096,
+  "seed_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+  "amplitudes_q24": [0, 83886, 838861, 3355443],
+  "prior_q8": [64, 0],
+  "original_study": {
+    "source_pin": "29fa42ece419d348843e5467317f7a89734ec44594bdf39d6475313b84d5a524",
+    "root_files": {
+      "FIT_SEAL.json": "4e790efd254b7dbf8ccd4282c603ee8a6758787095bfc81187cd2627626571d5",
+      "PROTOCOL.json": "24862179ffe42f080af75df64678b1b43f0b7836d966d7e071d56cfb31c79dd7",
+      "SOURCE_MANIFEST.json": "29fa42ece419d348843e5467317f7a89734ec44594bdf39d6475313b84d5a524",
+      "RESULT.json": "5312d40fe5df88dbff22384f99dc0f5c82fd4ac7a69391ce8581a5be0494d45e",
+      "ARTIFACT_MANIFEST.json": "d85f4831889a882b5591e2b81c61ccebdba8ee053f0f3e8433c88067debef598"
+    }
+  },
+  "native": {
+    "publication_commit": "a829eecefb3886373224d4b115897469798cc3fc",
+    "source_pin": "3e8ee56b34180e1198ecb4d89f75139ad8278da8235aa8e69a39834880ae63cb",
+    "runtime_pin": "9aec28330a8ace2923db5110b8769beb91fc182fa4df929ce3ad3a788b78b0ce",
+    "build_pin": "33c6c6150461baaa6a478e16323529991f8d1df1bb57cbfe046a691e418944d6",
+    "library_pin": "39ef2699d0be455e915990f2dbe2d55601f2ae2153890a6455311cb1fca8dfb9",
+    "qualification_files": {
+      "RESULT.json": "1b587a8a70ffbc4bf298ffaf603e6bdb29a27698a211b57afc7169d068f840f2",
+      "NATIVE_TRACE.jsonl": "985691186a6e79cae962182daf6b2d51e8d8737ae3aabde7f14a98ac89dfb446",
+      "VALID_CASES.jsonl": "2e6e3eea37cc099fad31fc188a1d1e509b19521817849a57e206f551174cb077",
+      "REJECTION_CASES.jsonl": "050c9b4a473fce200884feb84d775a509b220c9dec71110488119534214f3da2"
+    }
+  },
+  "input_mapping": {
+    "source_row": "<iiiiHhhhh>: original Hx,Hy,Zx,Zy,T,Ux,Uy and Wx=Ux,Wy=Uy",
+    "workspace": "<QHhI>: original n=128, source prior L=64,O=0, version=1",
+    "initial_output": "240 bytes of 0xa5",
+    "residual": "Native R uses actual U; W is separately supplied equal to U only for this original study specialization",
+    "prohibited_inputs": ["clean states", "teacher coefficients", "new targets", "amplitude as estimator input", "expected moments as estimator input"]
+  },
+  "comparison": {
+    "candidate": "All 240 output bytes equal mechanical ABI encoding of the original stored host A,B,C,E,instrument_energy,determinant,numerators,coefficients and n",
+    "coefficient_binding": "Original MODELS.json coefficients must equal original instrument_u_host.bin",
+    "HOLD": "Return 0 and all original buffers unchanged; original host disposition HOLD and prior coefficients remain fixed",
+    "native_statistics": "Computed entirely by the already qualified HIA kernel; host never refits or recomputes a moment in this runner"
+  },
+  "execution": {
+    "order": "seed ascending, each amplitude in its original declared order",
+    "source_gate": "External full migration source manifest before any project helper; full native source/build/library identity before caller exec",
+    "data_gate": "Restore all 32 complete original case capsules and eight original successful fit run receipts before the first native call",
+    "calls": "Exactly one new native call per case, no cache or subset selection",
+    "failure": "Retain original attempt and partial cost; stop on first mismatch; no automatic retry or replacement case",
+    "postcheck": "Re-read all consumed original inputs and snapshots, all new source bytes, and actual imported module origins on success and failure"
+  },
+  "costs": {
+    "planned_new_native_calls": 32,
+    "planned_native_input_rows": 4096,
+    "new_study_samples": 0,
+    "new_teacher_steps": 0,
+    "new_forward_rollouts": 0,
+    "new_host_moment_or_fit_computations": 0,
+    "record": ["all case starts and completions", "all native attempted/returned/validated counters", "completed input versus candidate fold rows", "native elapsed intervals", "original-file reads and snapshots", "mechanical encodings", "whole runner CPU/wall/UTC", "partial failure work"],
+    "scope": "New replay overhead is added to prior work; original data and native qualification costs are not relabeled as free or rerun"
+  },
+  "limits": [
+    "This is a replay of 32 already evaluated cases, not independent replication or additional statistical units.",
+    "Only the original W=U specialization is replayed; general separate-instrument functional coverage belongs to the earlier 58-frame qualification.",
+    "Original study scores, seed selection and conclusions remain unchanged; this replay does not compute new scores.",
+    "Instrument exogeneity, weak-instrument reliability, unknown-noise robustness, online serving, owner admission and RSI remain outside this test.",
+    "Hard loss without a terminal record remains unknown; a missing completion never licenses an automatic second native call."
+  ]
+}
