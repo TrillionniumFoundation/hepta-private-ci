@@ -1,9 +1,19 @@
 # Original App composition for a fixed external workspace
 
-`native-presentation` adds an observation-only composition mode to the existing
+`native-presentation` adds an external-workspace composition mode to the existing
 Robrix-derived Makepad `App`. It is a candidate Linux development interface. It
-does not install a `NativeHost`, a Chat owner, a signer or an Objective writer.
-The original `PresentationCommand::RequestSend` still returns `SendUnavailable`.
+does not itself install a `NativeHost`, a Chat owner, a signer or an Objective
+writer. The default composition advertises no operation capability. An
+independently authenticated host may implement the bounded `poll_chat`,
+`request_send` and `request_interrupt` ports; socket connectivity and runtime
+health never enable these controls.
+
+A trusted host may also install its independently authorized Objective port
+into the same workspace. Its exact owner, draft and presentation epoch remain
+bound at installation and dispatch. An installed Objective owns that room's
+Send route even when unavailable, so a refusal never falls through to the
+other host port. Without an installed Objective, the original
+`PresentationCommand::RequestSend` retains its `SendUnavailable` result.
 
 The intended caller is Desktop's existing Session projection. That caller moves
 its one `DraftBook`, reducer and Bridge into a `NativeChatComposition`; the
@@ -42,20 +52,35 @@ three-slot Desktop UI.
 The original App owns exactly one `ImeRouter`. Event dispatch, pointer gating,
 composing state, focus synchronization and adaptive-layout holding remain in
 the original modules. The client does not normalize keys in parallel or install
-another input route. Native IME, accessibility and mobile acceptance still need
-their own implementation and device tests.
+another input route. Native IME and mobile acceptance require their own device
+tests. On Linux, the composition includes an AccessKit Unix adapter for AT-SPI.
+It walks the SDK's active widget visitor after Draw, so cached inactive layout
+branches are omitted. Text fields, original buttons, room choices and labels are
+projected with their actual focus, enabled state and clipped bounds. Caret and
+selection offsets follow the same pinned SDK grapheme segmentation as TextInput.
+Assistive actions enter a bounded mailbox, then use original widget actions or
+TextInput edits on the UI thread. The current RoomKey and IME guard are checked
+again; stale node identities cannot act on a different room. This bridge still
+requires real AT-SPI/Orca execution against the selected binary.
 
-The original native editor visibly reports rejected over-limit/NUL edits and
-keeps the last valid text. After composition ends, its current reconciliation
-resets the editor state when the widget text differs from that valid draft.
-Selection/undo preservation therefore differs from Desktop's egui transaction
-rollback. This interface does not claim that those editing behaviors are equal.
+The original native editor snapshots the SDK's complete valid editor state before
+input. A rejected over-limit/NUL edit restores that text, selection and undo
+history as one transaction. A checkpoint is never retained across a room or
+principal epoch; it is never taken from active IME preedit. The original focus,
+composition and adaptive-layout router remains the sole event path.
+
+The host's advertised chat availability is bound to the exact rendered room.
+Original Send/Stop widgets emit typed intents after IME dispatch; the receiver
+revalidates the room and capability before queuing host work. The host must still
+revalidate its authenticated scope and original signed envelope at dispatch.
+The signed-input limit is separate from the larger local-draft limit. No
+optimistic transcript, runtime owner or signing key is introduced in the UI.
 
 ## Original lifecycle, two launch modes
 
 `run_native` retains the existing `NativeHost` mode. Its owner, draw witness,
 invalidation and safe-close callbacks remain in `native_host/render.rs`.
-`run_native_presentation` selects the new observation-only mode. Both call the
+`run_native_presentation` selects the external-workspace mode. Both call the
 same original `app::app_main` through `native_launch` and share its thread-local
 admission guard. Reentry on that thread cannot replace a pending launch. This
 is not a cross-thread lock or proof of the operating system's permitted UI
@@ -73,9 +98,10 @@ worker may notify the UI when a response is available. A 250 ms UI timer covers
 coalesced signals and reevaluates silent observations. A timer or signal never
 renews the recorded receipt age of an old response.
 
-`OwnedComposition` invokes client cleanup once on window close or Shutdown;
-drop also covers failed adoption and abnormal loop exit. It marks the callback
-as consumed before calling it, so unwinding cannot invoke it twice. The callback
+`OwnedComposition` closes any installed workspace Objective port and invokes
+client cleanup once on window close or Shutdown; drop also covers failed adoption
+and abnormal loop exit. It marks cleanup as consumed before either callback,
+so unwinding cannot invoke it twice. The client cleanup callback
 must release only its client channels without waiting for blocking I/O. This is
 not Session, Agentd or run cancellation. An existing request already in flight
 can still complete. No total transport deadline is introduced by this API.
@@ -138,7 +164,7 @@ independent acceptance gates.
 
 The product workflow retains its existing source/base-merge browser lanes. The
 separate `native-presentation` job runs both source-head and base-merge with the
-original Rust 1.95.0 and locked Cargo graph. It explicitly tests the headless
+pinned Rust 1.96.0 and locked Cargo graph. It explicitly tests the headless
 `--no-default-features --features native-presentation` and the Linux package
 with `--features ui,native-host,native-presentation`, then runs Clippy with
 warnings denied. It records source/tree, lock, tool versions and raw output.
@@ -168,5 +194,9 @@ generation, default/shared/native gates, original Session socket/reducer tests,
 and a complete resource bundle. Earlier egui-only evidence cannot qualify this
 composition. A real native window, actual font use, physical IME, assistive
 technology, Web integration, mobile devices, bare metal and full Desktop
-workspace navigation each remain separate gates. Chat Send remains unavailable
-until its independent original authority and durable owner are connected.
+workspace navigation each remain separate gates. The default Chat Send remains
+unavailable until its independent original authority and durable owner are
+connected. The current smoke script uses supported AT-SPI focus, text, selection
+and actions together with a caller-owned X11 clipboard and keyboard; it explicitly
+leaves the EditableText interface unqualified. Source restoration does not turn
+these separate device and interface gates into passed results.

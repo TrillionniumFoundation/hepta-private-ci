@@ -407,7 +407,7 @@ async fn wait_for_responses_request_count(
 }
 
 #[tokio::test]
-async fn thread_resume_rejects_unmaterialized_thread() -> Result<()> {
+async fn thread_resume_rejects_unmaterialized_thread_without_a_live_owner() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
     let codex_home = TempDir::new()?;
     mock_responses_config(&server.uri()).write(codex_home.path())?;
@@ -417,7 +417,7 @@ async fn thread_resume_rejects_unmaterialized_thread() -> Result<()> {
         .build_initialized()
         .await?;
 
-    // Start a thread.
+    // Start a thread, retaining its original live owner in this server.
     let start_id = mcp
         .send_thread_start_request_with_auto_env(ThreadStartParams {
             model: Some("gpt-5.4".to_string()),
@@ -426,28 +426,141 @@ async fn thread_resume_rejects_unmaterialized_thread() -> Result<()> {
         .await?;
     let ThreadStartResponse { thread, .. } =
         timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(start_id)).await??;
+    // A different App Server has no live Core or writer for this id. A missing
+    // rollout cannot be materialized by cold resume or by an unknown id.
+    let mut cold = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .build_initialized()
+        .await?;
+    for thread_id in [thread.id.clone(), Uuid::new_v4().to_string()] {
+        let resume_id = cold
+            .send_thread_resume_request(ThreadResumeParams {
+                thread_id,
+                ..Default::default()
+            })
+            .await?;
+        let resume_err: JSONRPCError = timeout(
+            DEFAULT_READ_TIMEOUT,
+            cold.read_stream_until_error_message(RequestId::Integer(resume_id)),
+        )
+        .await??;
+        assert!(
+            resume_err
+                .error
+                .message
+                .contains("no rollout found for thread id"),
+            "unexpected resume error: {}",
+            resume_err.error.message
+        );
+    }
+    let loaded: ThreadLoadedListResponse = timeout(
+        DEFAULT_READ_TIMEOUT,
+        cold.request(|request_id| ClientRequest::ThreadLoadedList {
+            request_id,
+            params: ThreadLoadedListParams::default(),
+        }),
+    )
+    .await??;
+    assert_eq!(loaded.data, Vec::<String>::new());
+    wait_for_responses_request_count(&server, /*expected_count*/ 0).await?;
+    Ok(())
+}
 
-    // Resume should fail before the first user message materializes rollout storage.
-    let resume_id = mcp
-        .send_thread_resume_request(ThreadResumeParams {
-            thread_id: thread.id.clone(),
+#[tokio::test]
+async fn thread_resume_materializes_live_thread_without_starting_a_turn() -> Result<()> {
+    let server = create_mock_responses_server_repeating_assistant("Done").await;
+    let codex_home = TempDir::new()?;
+    mock_responses_config(&server.uri()).write(codex_home.path())?;
+    let mut mcp = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .build_initialized()
+        .await?;
+    let start_id = mcp
+        .send_thread_start_request_with_auto_env(ThreadStartParams {
+            model: Some("gpt-5.4".to_string()),
             ..Default::default()
         })
         .await?;
-    let resume_err: JSONRPCError = timeout(
+    let started: ThreadStartResponse =
+        timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(start_id)).await??;
+    let rollout_path = started
+        .thread
+        .path
+        .clone()
+        .ok_or_else(|| anyhow::anyhow!("started thread has no deferred rollout path"))?;
+    let mut observer = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .build_initialized()
+        .await?;
+    let read_id = observer
+        .send_thread_read_request(ThreadReadParams {
+            thread_id: started.thread.id.clone(),
+            include_turns: true,
+        })
+        .await?;
+    let read_err: JSONRPCError = timeout(
         DEFAULT_READ_TIMEOUT,
-        mcp.read_stream_until_error_message(RequestId::Integer(resume_id)),
+        observer.read_stream_until_error_message(RequestId::Integer(read_id)),
     )
     .await??;
-    assert!(
-        resume_err
-            .error
-            .message
-            .contains("no rollout found for thread id"),
-        "unexpected resume error: {}",
-        resume_err.error.message
+    assert_eq!(
+        read_err.error.message,
+        format!("thread not loaded: {}", started.thread.id)
     );
-
+    // The native seed and authenticated text client first exclude turns; the
+    // ordinary resume shape must also work once that same writer is persisted.
+    for exclude_turns in [true, false] {
+        let resume_id = mcp
+            .send_thread_resume_request(ThreadResumeParams {
+                thread_id: started.thread.id.clone(),
+                exclude_turns,
+                ..Default::default()
+            })
+            .await?;
+        let resumed: ThreadResumeResponse =
+            timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(resume_id)).await??;
+        assert_eq!(resumed.thread.id, started.thread.id);
+        assert_eq!(resumed.thread.session_id, started.thread.session_id);
+        assert_eq!(resumed.thread.path.as_ref(), Some(&rollout_path));
+        assert_eq!(resumed.model, started.model);
+        assert_eq!(resumed.model_provider, started.model_provider);
+        assert_eq!(resumed.cwd, started.cwd);
+        assert!(!resumed.thread.ephemeral);
+        assert!(resumed.thread.turns.is_empty());
+    }
+    // This observer has no loaded thread or writer. Its read must obtain the
+    // persisted record, without relying on the first server's live summary or
+    // assuming that a target-native rollout path is local to this test runner.
+    let read_id = observer
+        .send_thread_read_request(ThreadReadParams {
+            thread_id: started.thread.id.clone(),
+            include_turns: true,
+        })
+        .await?;
+    let stored: ThreadReadResponse =
+        timeout(DEFAULT_READ_TIMEOUT, observer.read_response(read_id)).await??;
+    assert_eq!(stored.thread.id, started.thread.id);
+    assert_eq!(stored.thread.path.as_ref(), Some(&rollout_path));
+    assert!(stored.thread.turns.is_empty());
+    let observed_loaded: ThreadLoadedListResponse = timeout(
+        DEFAULT_READ_TIMEOUT,
+        observer.request(|request_id| ClientRequest::ThreadLoadedList {
+            request_id,
+            params: ThreadLoadedListParams::default(),
+        }),
+    )
+    .await??;
+    assert!(observed_loaded.data.is_empty());
+    let loaded: ThreadLoadedListResponse = timeout(
+        DEFAULT_READ_TIMEOUT,
+        mcp.request(|request_id| ClientRequest::ThreadLoadedList {
+            request_id,
+            params: ThreadLoadedListParams::default(),
+        }),
+    )
+    .await??;
+    assert_eq!(loaded.data, vec![started.thread.id]);
+    wait_for_responses_request_count(&server, /*expected_count*/ 0).await?;
     Ok(())
 }
 

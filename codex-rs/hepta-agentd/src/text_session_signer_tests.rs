@@ -122,3 +122,66 @@ async fn recovery_rejects_another_namespace_or_a_number_above_hello_watermark() 
         server.await.unwrap();
     }
 }
+
+#[tokio::test]
+async fn root_text_sign_then_lookup_keeps_original_generation_and_signature_identity()
+-> anyhow::Result<()> {
+    let directory = tempfile::tempdir()?;
+    let socket_path = directory.path().join("original-text-protocol.sock");
+    let listener = tokio::net::UnixListener::bind(&socket_path)?;
+    let mut route = owner()?.route;
+    route.spawn_generation = 1;
+    route.thread_id = "existing-thread".into();
+    let original = crate::AuthBusTextIngress {
+        issuer_id: "protocol-fixture-only".into(),
+        key_epoch: 1,
+        message_id: "protocol-fixture-only:text:1:2".into(),
+        sequence: 2,
+        expires_at_ms: 60_000,
+        signature_hex: "11".repeat(/*n*/ 64),
+        body: crate::AuthBusTextBody {
+            spawn_generation: 1,
+            thread_id: "existing-thread".into(),
+            text: "原身份".into(),
+        },
+    };
+    let expected = original.clone();
+    let agent_id = route.agent_id.clone();
+    let server = tokio::spawn(async move {
+        for (operation, generation) in [("sign", 1), ("lookup", 2)] {
+            let request = response(
+                &listener,
+                serde_json::json!({
+                    "schema_version": 1,
+                    "request_id": "original:1",
+                    "envelope": original.clone(),
+                }),
+            )
+            .await?;
+            assert_eq!(request["operation"], operation);
+            assert_eq!(request["request_id"], "original:1");
+            assert_eq!(request["spawn_generation"], generation);
+            assert_eq!(request["agent_id"], agent_id.as_str());
+            assert_eq!(request["thread_id"], "existing-thread");
+            assert_eq!(request["text"], "原身份");
+        }
+        Ok::<(), anyhow::Error>(())
+    });
+    let endpoint = TextSignerEndpoint {
+        socket_path,
+        // SAFETY: geteuid reads this protocol fixture process identity.
+        owner_uid: unsafe { libc::geteuid() },
+        owner_pid: std::process::id(),
+    };
+    assert_eq!(
+        signed_input(&endpoint, &route, "original:1", &expected.body.text, /*lookup*/ false).await?,
+        expected
+    );
+    route.spawn_generation = 2;
+    assert_eq!(
+        signed_input(&endpoint, &route, "original:1", &expected.body.text, /*lookup*/ true).await?,
+        expected
+    );
+    server.await??;
+    Ok(())
+}

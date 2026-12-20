@@ -498,6 +498,15 @@ async fn notes_recovered_writer_persists_lost_reply_and_retires_without_replay()
     Ok(())
 }
 
+#[path = "notes_objective_tests.rs"]
+mod objective_tests;
+
+#[path = "notes_objective_composition_tests.rs"]
+mod objective_composition_tests;
+
+#[path = "notes_previous_host_tests.rs"]
+mod previous_host_tests;
+
 #[path = "production_notes_gui_tests.rs"]
 mod gui_tests;
 

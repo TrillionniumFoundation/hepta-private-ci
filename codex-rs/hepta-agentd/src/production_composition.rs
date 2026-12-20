@@ -96,6 +96,25 @@ impl ProductionAuthorityVerifier for ProtectedClockVerifier {
         // The external verifier may itself block. Recheck after it returns.
         self.verify_clock(authority)
     }
+
+    fn verify_sender_process_binding(
+        &self,
+        authority: &ProductionAuthorityLease,
+        expected_agent: &AgentId,
+        local_lease_id: &str,
+        local_generation: u64,
+        spawn_generation: u64,
+    ) -> Result<(), String> {
+        self.verify_clock(authority)?;
+        self.inner.verify_sender_process_binding(
+            authority,
+            expected_agent,
+            local_lease_id,
+            local_generation,
+            spawn_generation,
+        )?;
+        self.verify_clock(authority)
+    }
 }
 
 impl AgentdConfig {
@@ -114,14 +133,18 @@ impl AgentdConfig {
             .ok_or(AgentdError::CognitiveWriteRuntimeUnavailable)?;
         let writer = host.writer();
         if writer.owner_agent_id() != &self.identity().agent_id
-            || writer.generation() != self.identity().spawn_generation
+            || host.spawn_generation() != self.identity().spawn_generation
         {
             return Err(AgentdError::GenerationFenced(
                 "Objective sender owner differs from installed Agentd identity".to_string(),
             ));
         }
         writer
-            .objective_sender(checkpoint, deadline)
+            .objective_sender_for_spawn_generation(
+                checkpoint,
+                deadline,
+                self.identity().spawn_generation,
+            )
             .map_err(|error| {
                 AgentdError::Invalid(format!("original Objective sender unavailable: {error}"))
             })
@@ -158,14 +181,13 @@ pub async fn attach_production_operation_host<C: ObjectiveSenderCheckpoint>(
         }
         CognitiveRecoveryRequirement::ExactCurrentCut(_) => {}
     }
-    if inputs.lease_generation != config.identity().spawn_generation
-        || inputs.lease_generation == 0
+    if inputs.lease_generation == 0
         || inputs.lease_id.trim().is_empty()
         || inputs.reconcile_interval.is_zero()
         || inputs.target.destination_id().is_empty()
     {
         return Err(AgentdError::Invalid(
-            "production composition requires exact generation and non-empty lease/destination/interval"
+            "production composition requires a non-zero generation and non-empty lease/destination/interval"
                 .to_string(),
         ));
     }
@@ -185,6 +207,15 @@ pub async fn attach_production_operation_host<C: ObjectiveSenderCheckpoint>(
     });
     verifier
         .verify(&inputs.authority, &config.identity().agent_id)
+        .map_err(AgentdError::GenerationFenced)?;
+    verifier
+        .verify_sender_process_binding(
+            &inputs.authority,
+            &config.identity().agent_id,
+            &inputs.lease_id,
+            inputs.lease_generation,
+            config.identity().spawn_generation,
+        )
         .map_err(AgentdError::GenerationFenced)?;
     let grants = AgentdUnixFinalUseGrantProvider::from_stream(
         inputs.issuer_stream,
@@ -233,16 +264,20 @@ pub async fn attach_production_operation_host<C: ObjectiveSenderCheckpoint>(
     // The lease acquired by the original recovered writer changes its exact
     // cut. Publish that live cut without creating a synthetic Objective. Notes
     // attached is a descriptor ACK, not a CognitiveStore row in this cut.
-    writer
-        .checkpoint_current(inputs.checkpoint.as_ref(), inputs.checkpoint_deadline)
+    let original_sender = writer
+        .objective_sender_for_spawn_generation(
+            inputs.checkpoint,
+            inputs.checkpoint_deadline,
+            config.identity().spawn_generation,
+        )
+        .map_err(|error| {
+            AgentdError::Invalid(format!("original Objective sender unavailable: {error}"))
+        })?;
+    original_sender
+        .acknowledge_owner_cut()
         .await
         .map_err(|error| {
             AgentdError::Invalid(format!("production current-cut checkpoint: {error}"))
-        })?;
-    let original_sender = writer
-        .objective_sender(inputs.checkpoint, inputs.checkpoint_deadline)
-        .map_err(|error| {
-            AgentdError::Invalid(format!("original Objective sender unavailable: {error}"))
         })?;
     config.install_production_hosts(recovered_host, operations)?;
     // A handoff ACK can precede a final live-authority refusal. Only return

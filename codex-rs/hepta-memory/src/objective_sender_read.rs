@@ -47,7 +47,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
     pub async fn retained_owner_requests(
         &self,
     ) -> Result<Vec<ObjectiveSenderRequest>, ObjectiveSenderError> {
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         self.writer.verify_authority().await?;
         let mut transaction = self
             .writer
@@ -59,7 +59,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         let requests =
             store::retained_owner_requests(&mut transaction, self.writer.owner_agent_id()).await?;
         transaction.rollback().await.map_err(unavailable)?;
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         self.writer.verify_authority().await?;
         Ok(requests)
     }
@@ -70,7 +70,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         &self,
         request: ObjectiveSenderRequest,
     ) -> Result<ObjectiveSenderTicket, ObjectiveSenderError> {
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         self.writer.verify_authority().await?;
         if request.origin.agent_id != *self.writer.owner_agent_id() {
             return Err(ObjectiveSenderError::IdentityMismatch);
@@ -84,7 +84,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
             .map_err(unavailable)?;
         store::require_request(&mut transaction, &request).await?;
         transaction.rollback().await.map_err(unavailable)?;
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         Ok(ObjectiveSenderTicket {
             request,
             local: AtomicU8::new(RECOVERED),
@@ -100,7 +100,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         &self,
         position: ObjectiveSenderRetainedPosition,
     ) -> Result<ObjectiveSenderRetainedPage, ObjectiveSenderError> {
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         self.writer.verify_authority().await?;
         let after = match position {
             ObjectiveSenderRetainedPosition::Beginning => String::new(),
@@ -136,7 +136,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
             None
         };
         transaction.rollback().await.map_err(unavailable)?;
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         Ok(ObjectiveSenderRetainedPage { requests, next })
     }
 
@@ -170,7 +170,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         &self,
         run_id: &str,
     ) -> Result<Option<ObjectiveSenderRequest>, ObjectiveSenderError> {
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         self.writer.verify_authority().await?;
         let mut transaction = self
             .writer
@@ -183,7 +183,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
             store::retained_request_for_run(&mut transaction, self.writer.owner_agent_id(), run_id)
                 .await?;
         transaction.rollback().await.map_err(unavailable)?;
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         Ok(request)
     }
 
@@ -192,7 +192,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         ticket: &ObjectiveSenderTicket,
     ) -> Result<ObjectiveSenderSnapshot, ObjectiveSenderError> {
         self.require_ticket_owner(ticket)?;
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         self.writer.verify_authority().await?;
         let mut transaction = self
             .writer
@@ -204,7 +204,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         store::require_request(&mut transaction, &ticket.request).await?;
         let snapshot = store::snapshot(&mut transaction, &ticket.request).await?;
         transaction.rollback().await.map_err(unavailable)?;
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         Ok(snapshot)
     }
 
@@ -215,7 +215,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         &self,
         request: &ObjectiveSenderRequest,
     ) -> Result<(), ObjectiveSenderError> {
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         self.writer.verify_authority().await?;
         let mut transaction = self
             .writer
@@ -227,7 +227,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         self.writer.current_fence(&mut transaction).await?;
         let result = store::require_unretained(&mut transaction, request).await;
         transaction.rollback().await.map_err(unavailable)?;
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         result
     }
 
@@ -246,7 +246,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         F: FnOnce(&ObjectiveSenderSnapshot) -> Result<(), ObjectiveSenderError> + Send,
     {
         self.require_ticket_owner(ticket)?;
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         self.writer.verify_authority().await?;
         if ticket.request.origin.agent_id != *self.writer.owner_agent_id() {
             return Err(ObjectiveSenderError::IdentityMismatch);
@@ -265,7 +265,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         let writer = self.writer.current_fence(&mut transaction).await?;
         let current =
             capture_recovery_anchor(&mut transaction, self.writer.owner_agent_id()).await?;
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         let acknowledged = tokio::time::timeout(
             self.deadline,
             self.checkpoint.confirm_retained_current(&current, &writer),
@@ -276,10 +276,10 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         if acknowledged != current {
             return Err(ObjectiveSenderError::AcknowledgementUnknown);
         }
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         attempt.acknowledge();
         transaction.rollback().await.map_err(unavailable)?;
-        self.writer.sender_live_check()?;
+        self.verify_process_binding()?;
         Ok(())
     }
 }

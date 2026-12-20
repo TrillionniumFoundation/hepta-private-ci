@@ -246,19 +246,35 @@ async fn reconcile_operations(
         // Readiness is checked before the batch, not atomically across its
         // awaits. The current writer returns no reauthorization entries for
         // Notes destinations; unknown effects use only the observer below.
-        if state.objective_admission_ready()? {
-            host.reauthorize_pending_for_destination(&destination, /*limit*/ 256)
-                .await?;
-        }
-        state.check_notes_organ_authority()?;
-        host.reconcile_for_destination(&destination, /*limit*/ 256)
-            .await?;
-        state.check_notes_organ_authority()?;
+        let admission_ready = state.objective_admission_ready()?;
+        reconcile_operations_batch(&host, &destination, admission_ready, || {
+            state.check_notes_organ_authority()
+        })
+        .await?;
         tokio::select! {
             () = cancellation.cancelled() => return Ok(()),
             () = tokio::time::sleep(interval) => {}
         }
     }
+}
+
+/// Run the same destination-scoped batch used by the live Notes owner.
+/// The production caller supplies its current Root/writer checks; the explicit
+/// fixture tests only the owner scope and does not establish Root admission.
+pub(crate) async fn reconcile_operations_batch(
+    host: &crate::AgentdProductionWriterHost,
+    destination: &str,
+    admission_ready: bool,
+    check_current: impl Fn() -> Result<(), AgentdError>,
+) -> Result<(), AgentdError> {
+    if admission_ready {
+        host.reauthorize_pending_for_destination(destination, /*limit*/ 256)
+            .await?;
+    }
+    check_current()?;
+    host.reconcile_for_destination(destination, /*limit*/ 256)
+        .await?;
+    check_current()
 }
 
 async fn monitor(

@@ -233,6 +233,21 @@ impl ProcessRecoveryChannel {
     }
 
     #[cfg(test)]
+    pub(crate) fn kill_and_reap_for_test(&self, budget: Duration) -> io::Result<()> {
+        let mut state = self
+            .state
+            .lock()
+            .map_err(|_| io::Error::other("Notes helper state is poisoned"))?;
+        if let Some(running) = &mut state.running {
+            running.child.terminate_and_reap_for_test(budget)?;
+        }
+        // Only a confirmed reap reaches removal. Errors retain the same Child;
+        // an unconfirmed wait or timeout permanently closes its channel.
+        drop(state.running.take());
+        Ok(())
+    }
+
+    #[cfg(test)]
     pub(crate) fn starts_for_test(&self) -> u64 {
         self.state.lock().expect("helper state").starts
     }
