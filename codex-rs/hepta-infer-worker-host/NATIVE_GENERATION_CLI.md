@@ -1,0 +1,41 @@
+# Running the native generation contract
+
+The existing `hepta-infer-worker` executable installs the finite generation
+controller when both flags are supplied:
+
+```text
+--output-generation-profile /absolute/path/profile.json
+--output-generation-session-id 9
+```
+
+All ordinary native configuration remains required, including the existing
+Agentd identity/generation, model, absolute journal, request identity, local
+capacity and independent final-use authority configuration. The task is read
+from stdin. The profile format and its structural scope are documented in
+[NATIVE_GENERATION.md](NATIVE_GENERATION.md).
+
+The profile file is read once, with a 128 KiB limit. JSON parsing and structural
+errors are rejected before opening the final-use authority or durable journal.
+Numerical model validity and feasible completion are checked later, during
+execution-owner admission and before native reservation or model execution.
+Partial flag groups, relative profile paths, zero
+session IDs and duplicate generation flags are rejected. The profile is owned
+by the invocation for every later action and output validation.
+
+The CLI prints a JSON report with attempted actions, logical costs, observed
+native outputs and the final output digest. An attempt without a native
+observation has `execution: null`; its identity and cost are retained alongside
+the report's stop reason. It exits successfully only when the
+declared output structure is completed. A failed/indeterminate report is emitted
+before the unsuccessful exit. Preserve the exact task, profile, request identity
+and journal for recovery; an unresolved native step is never automatically
+replayed.
+
+The profile's output byte limit is an acceptance check after a native response.
+Logical budget units constrain the admitted finite actions; they do not impose
+provider token, billing or device-memory limits.
+
+`--context-query` and `--intelligence-*` cannot currently be combined with this
+mode. A multi-step intelligence integration needs independently admitted owner
+bindings for each step. The generation profile does not mint those bindings or
+install an `AgentdIntelligenceInvocationProviderV1`.
