@@ -31,6 +31,7 @@ pub use admission::SignedAdmissionGrantV1;
 pub use admission::VerifiedAdmission;
 pub use admission::final_use_admission_binding;
 pub use admission::final_use_realization_binding;
+pub use admission::final_use_register_relation_binding;
 pub use admission::final_use_retire_binding;
 pub use admission::final_use_revoke_binding;
 pub use delivery::MAX_REALIZATION_PAYLOAD_BYTES;
@@ -1040,12 +1041,16 @@ fn push_relation(bytes: &mut Vec<u8>, relation: &PromptFactorRelation) {
     push_id(bytes, &relation.relation_id);
     push_id(bytes, &relation.left_factor_id);
     push_id(bytes, &relation.right_factor_id);
-    bytes.push(match relation.kind {
+    bytes.push(relation_kind_code(relation.kind));
+    bytes.extend_from_slice(relation.evidence_digest.as_array());
+}
+
+const fn relation_kind_code(kind: PromptFactorRelationKind) -> u8 {
+    match kind {
         PromptFactorRelationKind::Complements => 0,
         PromptFactorRelationKind::Substitutes => 1,
         PromptFactorRelationKind::Conflicts => 2,
-    });
-    bytes.extend_from_slice(relation.evidence_digest.as_array());
+    }
 }
 
 fn push_id(bytes: &mut Vec<u8>, value: &StableId) {

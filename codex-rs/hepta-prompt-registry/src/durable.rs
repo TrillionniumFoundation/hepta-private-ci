@@ -32,6 +32,8 @@ use crate::Lifecycle;
 use crate::LifecycleEvent;
 use crate::LifecycleEventKind;
 use crate::PromptFactor;
+use crate::PromptFactorRelation;
+use crate::PromptFactorRelationKind;
 use crate::PromptModelTupleV2;
 use crate::PromptRealization;
 use crate::PromptRealizationBindingV2;
@@ -45,11 +47,13 @@ use crate::RegistryReceipt;
 use crate::VerifiedAdmission;
 use crate::admission::map_final_use_error;
 use crate::final_use_realization_binding;
+use crate::final_use_register_relation_binding;
 use crate::final_use_retire_binding;
 use crate::final_use_revoke_binding;
 use crate::protocol::LEGACY_UNRESOLVED_FACTOR_PURPOSE;
 use crate::protocol::LEGACY_UNRESOLVED_MODEL_ID;
 use crate::protocol::LEGACY_UNRESOLVED_MODEL_VERSION;
+use crate::relation_kind_code;
 
 #[path = "durable_payloads.rs"]
 mod payloads;
@@ -58,6 +62,7 @@ mod payloads;
 mod windows;
 
 const STORE_SCHEMA: u32 = 2;
+const LEGACY_RELATION_STORE_SCHEMA: u32 = 4;
 const MAX_STATE_BYTES: u64 = 32 * 1024 * 1024;
 const LEGACY_CONTEXT_PROFILE_DOMAIN: &[u8] = b"hepta.prompt-registry.legacy-context-profile.v1";
 const MIGRATION_REASON_DOMAIN: &[u8] = b"hepta.prompt-registry.migration.v1-v2";
@@ -141,6 +146,30 @@ impl DurablePromptRegistry {
         factor: PromptFactor,
     ) -> Result<RegistryReceipt, DurableRegistryError> {
         self.commit(|registry| registry.register_factor(factor))
+    }
+
+    /// Persist one relation only after the independent authority signs its exact binding.
+    pub fn register_factor_relation_final_use(
+        &mut self,
+        authority: &FinalUseAuthority,
+        signed: &SignedFinalUseGrant,
+        actor_id: &StableId,
+        scope_digest: Digest32,
+        relation: PromptFactorRelation,
+    ) -> Result<RegistryReceipt, DurableRegistryError> {
+        self.ensure_available()?;
+        let expected = final_use_register_relation_binding(&relation, actor_id, scope_digest)
+            .map_err(DurableRegistryError::Admission)?;
+        let token = authority
+            .claim(signed, &expected)
+            .map_err(map_final_use_error)
+            .map_err(DurableRegistryError::Admission)?;
+        authority
+            .with_verified_use(token, &expected, || {
+                self.commit(|registry| registry.register_factor_relation(relation))
+            })
+            .map_err(map_final_use_error)
+            .map_err(DurableRegistryError::Admission)?
     }
 
     #[cfg(all(test, unix))]
@@ -426,6 +455,14 @@ impl DurablePromptRegistry {
     }
 }
 
+fn deserialize_present<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+    T: Deserialize<'de>,
+{
+    T::deserialize(deserializer).map(Some)
+}
+
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct StoredV2 {
@@ -439,6 +476,12 @@ struct StoredV2 {
     realizations: Vec<StoredRealization>,
     bindings: Vec<StoredBindingV2>,
     payloads: Vec<StoredPayload>,
+    #[serde(
+        default,
+        deserialize_with = "deserialize_present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    relations: Option<Vec<StoredRelation>>,
     supersessions: Vec<StoredSupersession>,
     lifecycle_events: Vec<StoredLifecycleEvent>,
 }
@@ -524,6 +567,16 @@ struct StoredBindingV1 {
 struct StoredPayload {
     realization_id: String,
     payload: Vec<u8>,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct StoredRelation {
+    relation_id: String,
+    left_factor_id: String,
+    right_factor_id: String,
+    kind: u8,
+    evidence_digest: [u8; 32],
 }
 
 #[derive(Deserialize, Serialize)]
@@ -624,6 +677,19 @@ fn stored_metadata(registry: &PromptRegistry) -> StoredV2 {
             })
             .collect(),
         payloads: Vec::new(),
+        relations: (!registry.relations.is_empty()).then(|| {
+            registry
+                .relations
+                .values()
+                .map(|relation| StoredRelation {
+                    relation_id: relation.relation_id.to_string(),
+                    left_factor_id: relation.left_factor_id.to_string(),
+                    right_factor_id: relation.right_factor_id.to_string(),
+                    kind: relation_kind_code(relation.kind),
+                    evidence_digest: relation.evidence_digest.into_array(),
+                })
+                .collect()
+        }),
         supersessions: registry
             .realization_supersessions
             .iter()
@@ -665,6 +731,15 @@ fn validate_stored_v2_header(
     if stored.maximum_records != configured_maximum {
         return Err(DurableRegistryError::ConfigurationMismatch);
     }
+    if stored
+        .factors
+        .len()
+        .saturating_add(stored.realizations.len())
+        .saturating_add(stored.relations.as_ref().map_or(0, Vec::len))
+        > configured_maximum
+    {
+        return Err(DurableRegistryError::CapacityExceeded);
+    }
     Ok((revision, configured_maximum))
 }
 
@@ -690,10 +765,6 @@ fn restore_v2(
             return Err(DurableRegistryError::Corrupt);
         }
     }
-    if factors.len().saturating_add(realizations.len()) > configured_maximum {
-        return Err(DurableRegistryError::CapacityExceeded);
-    }
-
     let mut realization_bindings = BTreeMap::new();
     for stored_binding in stored.bindings {
         let binding = decode_binding_v2(stored_binding)?;
@@ -716,6 +787,17 @@ fn restore_v2(
             || realization_payloads
                 .insert(realization_id, stored_payload.payload.into())
                 .is_some()
+        {
+            return Err(DurableRegistryError::Corrupt);
+        }
+    }
+
+    let mut relations = BTreeMap::new();
+    for stored_relation in stored.relations.unwrap_or_default() {
+        let relation = decode_relation(stored_relation)?;
+        if relations
+            .insert(relation.relation_id.clone(), relation)
+            .is_some()
         {
             return Err(DurableRegistryError::Corrupt);
         }
@@ -749,7 +831,7 @@ fn restore_v2(
         realization_bindings,
         realization_payloads,
         realization_supersessions,
-        relations: BTreeMap::new(),
+        relations,
         lifecycle_events,
         revision,
         lifecycle_frontier: stored.lifecycle_frontier,
@@ -893,6 +975,7 @@ fn validate_restored(registry: &PromptRegistry) -> Result<(), DurableRegistryErr
             .factors
             .len()
             .saturating_add(registry.realizations.len())
+            .saturating_add(registry.relations.len())
             > registry.maximum_records
     {
         return Err(DurableRegistryError::Corrupt);
@@ -905,6 +988,7 @@ fn validate_restored(registry: &PromptRegistry) -> Result<(), DurableRegistryErr
     // lifecycle byte. Imported migration events may share one revision; native
     // lifecycle mutations are strictly revision ordered.
     let mut replayed = BTreeMap::<StableId, Lifecycle>::new();
+    let mut ever_admitted = BTreeSet::new();
     let mut last_event_revision = 0_u64;
     let mut last_native_revision = 0_u64;
     let mut latest_revocation_revision = 0_u64;
@@ -978,6 +1062,9 @@ fn validate_restored(registry: &PromptRegistry) -> Result<(), DurableRegistryErr
                 Lifecycle::Revoked
             }
         };
+        if next == Lifecycle::Admitted {
+            ever_admitted.insert(&event.factor_id);
+        }
         replayed.insert(event.factor_id.clone(), next);
     }
     if replayed.len() != registry.factors.len()
@@ -989,6 +1076,31 @@ fn validate_restored(registry: &PromptRegistry) -> Result<(), DurableRegistryErr
         if replayed.get(factor_id) != Some(&factor.lifecycle)
             || (factor.source == FactorSource::ExternalUntrusted
                 && factor.lifecycle == Lifecycle::Admitted)
+        {
+            return Err(DurableRegistryError::Corrupt);
+        }
+    }
+
+    // A relation is retained as history after retirement or revocation, even
+    // though the live graph no longer exposes it. Both endpoints must have
+    // been admitted by the authenticated lifecycle before the relation can exist.
+    let mut relation_semantics = BTreeSet::new();
+    for relation in registry.relations.values() {
+        let endpoints = [&relation.left_factor_id, &relation.right_factor_id];
+        if relation.evidence_digest.is_zero()
+            || relation.left_factor_id >= relation.right_factor_id
+            || !endpoints.into_iter().all(|id| {
+                ever_admitted.contains(id)
+                    && registry
+                        .factors
+                        .get(id)
+                        .is_some_and(|factor| factor.source == FactorSource::GovernedInternal)
+            })
+            || !relation_semantics.insert((
+                &relation.left_factor_id,
+                &relation.right_factor_id,
+                relation.kind,
+            ))
         {
             return Err(DurableRegistryError::Corrupt);
         }
@@ -1077,6 +1189,22 @@ fn validate_restored(registry: &PromptRegistry) -> Result<(), DurableRegistryErr
         }
     }
     Ok(())
+}
+
+fn decode_relation(stored: StoredRelation) -> Result<PromptFactorRelation, DurableRegistryError> {
+    let kind = match stored.kind {
+        0 => PromptFactorRelationKind::Complements,
+        1 => PromptFactorRelationKind::Substitutes,
+        2 => PromptFactorRelationKind::Conflicts,
+        _ => return Err(DurableRegistryError::Corrupt),
+    };
+    Ok(PromptFactorRelation {
+        relation_id: parse_id(stored.relation_id)?,
+        left_factor_id: parse_id(stored.left_factor_id)?,
+        right_factor_id: parse_id(stored.right_factor_id)?,
+        kind,
+        evidence_digest: Digest32::from_array(stored.evidence_digest),
+    })
 }
 
 fn decode_factor(mut stored: StoredFactor) -> Result<PromptFactor, DurableRegistryError> {
@@ -1297,7 +1425,7 @@ impl Store {
             2 => StoredAny::V2(
                 serde_json::from_value(value).map_err(|_| DurableRegistryError::Corrupt)?,
             ),
-            3 => {
+            3..=5 => {
                 let manifest =
                     serde_json::from_value(value).map_err(|_| DurableRegistryError::Corrupt)?;
                 let (payloads, state) =
@@ -1312,10 +1440,20 @@ impl Store {
 
     fn persist(&mut self, registry: &PromptRegistry) -> Result<(), DurableRegistryError> {
         let successor = self.payloads.successor(registry)?;
-        let bytes = serde_json::to_vec(&payloads::StoredV3 {
-            schema: 3,
-            state: stored_metadata(registry),
+        let mut state = stored_metadata(registry);
+        let payload_slot = successor.manifest_slot();
+        let schema = if payload_slot.is_some() {
+            state.schema = LEGACY_RELATION_STORE_SCHEMA;
+            state.relations.get_or_insert_with(Vec::new);
+            5
+        } else {
+            3
+        };
+        let bytes = serde_json::to_vec(&payloads::StoredManifest {
+            schema,
+            state,
             payload_references: successor.references(),
+            payload_slot,
         })
         .map_err(|_| DurableRegistryError::Unavailable)?;
         if u64::try_from(bytes.len()).unwrap_or(u64::MAX) > MAX_STATE_BYTES {
@@ -1846,6 +1984,139 @@ mod tests {
             )
             .must("payload remains dereferenceable after reopen");
         assert_eq!(delivery.payload, payload);
+    }
+
+    #[test]
+    fn durable_factor_relations_survive_reopen() {
+        let temp = tempfile::tempdir().must("tempdir");
+        let root = temp.path().join("registry");
+        let mut durable = DurablePromptRegistry::open_state_dir(&root, 64).must("open registry");
+        let left = id("factor:relation-left");
+        let right = id("factor:relation-right");
+        for factor_id in [&left, &right] {
+            durable
+                .register_factor(PromptFactor {
+                    factor_id: factor_id.clone(),
+                    proposer_id: id("proposer:relation"),
+                    semantic_version: id("v1"),
+                    semantic_purpose: "Relation fixture".to_owned(),
+                    authority_class: "registered_prompt_factor".to_owned(),
+                    eligible_objective_dimensions: vec![id("dimension:truth")],
+                    content_digest: digest(factor_id.as_str()),
+                    source: FactorSource::GovernedInternal,
+                    lifecycle: Lifecycle::Draft,
+                })
+                .must("register factor");
+            durable
+                .registry
+                .admit_factor(
+                    factor_id,
+                    &id("reviewer:relation"),
+                    digest("admission evidence"),
+                )
+                .must("admit fixture factor");
+        }
+        let relation = PromptFactorRelation {
+            relation_id: id("relation:left-right"),
+            left_factor_id: left,
+            right_factor_id: right,
+            kind: PromptFactorRelationKind::Conflicts,
+            evidence_digest: digest("verified fixture relation"),
+        };
+        let signing_key = SigningKey::from_bytes(&[43; 32]);
+        let authority = FinalUseAuthority::open_state_dir(
+            &temp.path().join("authority"),
+            "security-owner".to_owned(),
+            signing_key.verifying_key().to_bytes(),
+            FinalUseRevocations {
+                authority_epoch: 7,
+                revision: 1,
+                revoked_grant_ids: BTreeSet::new(),
+            },
+        )
+        .must("relation authority");
+        let actor = id("reviewer:relation");
+        let scope = digest("scope:relation");
+        let now = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .must("clock")
+            .as_millis() as u64;
+        let grant = FinalUseGrant {
+            schema_version: 1,
+            signer_id: "security-owner".to_owned(),
+            authority_epoch: 7,
+            grant_id: "relation-final-use-1".to_owned(),
+            nonce: [17; 32],
+            binding: final_use_register_relation_binding(&relation, &actor, scope)
+                .must("relation binding"),
+            not_before_unix_ms: now.saturating_sub(1_000),
+            expires_at_unix_ms: now + 30_000,
+        };
+        let signed = SignedFinalUseGrant {
+            signature: signing_key
+                .sign(&grant.signing_bytes().must("signing bytes"))
+                .to_bytes()
+                .to_vec(),
+            grant,
+        };
+        let mut changed = relation.clone();
+        changed.kind = PromptFactorRelationKind::Substitutes;
+        assert!(matches!(
+            durable.register_factor_relation_final_use(&authority, &signed, &actor, scope, changed),
+            Err(DurableRegistryError::Admission(_))
+        ));
+        durable
+            .register_factor_relation_final_use(
+                &authority,
+                &signed,
+                &actor,
+                scope,
+                relation.clone(),
+            )
+            .must("commit relation");
+        assert!(matches!(
+            durable.register_factor_relation_final_use(
+                &authority,
+                &signed,
+                &actor,
+                scope,
+                relation.clone()
+            ),
+            Err(DurableRegistryError::Admission(AdmissionError::AlreadyUsed))
+        ));
+        let expected = durable.registry().must("after write").snapshot_digest();
+        drop(durable);
+
+        let mut reopened = DurablePromptRegistry::open_state_dir(&root, 64).must("reopen relation");
+        let current = reopened.registry().must("reopened registry");
+        assert_eq!(current.snapshot_digest(), expected);
+        assert_eq!(
+            current.factor_graph_source_v1().relations(),
+            std::slice::from_ref(&relation)
+        );
+
+        reopened
+            .revoke_factor(
+                &relation.right_factor_id,
+                &actor,
+                digest("revocation reason"),
+                1,
+            )
+            .must("revoke relation endpoint");
+        let revoked_digest = reopened
+            .registry()
+            .must("revoked registry")
+            .snapshot_digest();
+        drop(reopened);
+        let reopened =
+            DurablePromptRegistry::open_state_dir(&root, 64).must("reopen revoked relation");
+        let current = reopened.registry().must("reopened registry");
+        assert_eq!(current.snapshot_digest(), revoked_digest);
+        assert_eq!(
+            current.relations.get(&relation.relation_id),
+            Some(&relation)
+        );
+        assert!(current.factor_graph_source_v1().relations().is_empty());
     }
 
     #[test]
