@@ -489,6 +489,8 @@ for invalid or unavailable paths. Native absolute path strings are rejected;
 callers must convert them to `file:` URIs before sending requests:
 
 - `fs/readFile`
+- `fs/readFileAuthorized` (bounded reads with a required sandbox and the
+  `stableHandleAuthorizedRead` capability)
 - `fs/open`, `fs/readBlock`, and `fs/close` (internal transport for
   `ExecutorFileSystem::read_file_stream`)
 - `fs/writeFile`
@@ -499,11 +501,26 @@ callers must convert them to `file:` URIs before sending requests:
 - `fs/remove`
 - `fs/copy`
 
-Each filesystem request accepts an optional `sandbox` object. When `sandbox`
-contains a `ReadOnly` or `WorkspaceWrite` policy, the operation runs in a
+Ordinary filesystem requests accept an optional `sandbox` object; authorized
+reads require one. When an ordinary request contains a `ReadOnly` or
+`WorkspaceWrite` policy, the operation runs in a
 hidden helper process launched from the top-level `codex` executable and
 prepared through the shared sandbox transform path. Helper requests and
 responses are passed over stdin/stdout.
+
+Authorized reads keep the initial file descriptor alive while admitting a
+second descriptor against the resolved physical path and permission policy.
+The Linux implementation uses `O_PATH` for both path opens without opening an
+unchecked object for I/O. Only a private descriptor already proved regular is
+converted through its kernel proc link to a readable handle and checked again;
+the conversion never falls back to opening the caller's path.
+Linux requires a successful runtime probe of `openat2` link-resolution flags,
+descriptor paths, mount identity, and single-link regular-file checks; a kernel
+without these primitives advertises no capability and rejects the operation.
+Namespace, mount, device/inode and physical-path mismatches reject admission.
+Reads after admission use only the admitted descriptor, so later replacement or
+hardlink creation does not redirect an authorized read. Linux checks link count
+after opening; this does not provide Darwin's atomic `O_UNIQUE` semantics.
 
 ## Errors
 
@@ -512,6 +529,17 @@ The server returns JSON-RPC errors with these codes:
 - `-32600`: invalid request
 - `-32602`: invalid params
 - `-32603`: internal error
+
+Authorized-read permission and bound failures retain these existing codes and
+carry version-1 metadata identifying `fs/readFileAuthorized` and the failure
+kind (`permissionDenied` or `boundExceeded`). Clients recognize that metadata
+only when its method, version, kind, and error code agree, then return a fixed
+redacted error. Unrecognized metadata keeps the legacy error handling.
+
+For compatibility with older authorized-read peers, clients also accept the
+legacy `-32012` bound code as a fixed `InvalidData` error. Current servers do
+not emit that code. The existing exact-message `-32603` bound fallback remains;
+neither compatibility path forwards arbitrary remote error messages.
 
 Typical error cases:
 

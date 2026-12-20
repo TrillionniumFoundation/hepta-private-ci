@@ -25,6 +25,7 @@ use crate::RemoveOptions;
 use crate::WalkOptions;
 use crate::WalkOutcome;
 use crate::WriteFileOptions;
+use crate::authorized_read_error::AuthorizedReadFailure;
 use crate::authorized_read_error::AuthorizedReadRpcError;
 use crate::client::LazyRemoteExecServerClient;
 use crate::protocol::FsCanonicalizeParams;
@@ -41,6 +42,8 @@ use crate::protocol::FsWriteFileParams;
 const INVALID_REQUEST_ERROR_CODE: i64 = -32600;
 const METHOD_NOT_FOUND_ERROR_CODE: i64 = -32601;
 const NOT_FOUND_ERROR_CODE: i64 = -32004;
+// Older authorized-read peers used this method-specific bound error code.
+const LEGACY_AUTHORIZED_READ_BOUND_EXCEEDED_ERROR_CODE: i64 = -32012;
 const INVALID_READ_BOUND: &str =
     "authorized file read bound must leave room for an overflow sentinel";
 const READ_EXCEEDED: &str = "remote authorized file read exceeded its bound";
@@ -518,6 +521,10 @@ fn map_classified_authorized_read_remote_error(error: AuthorizedReadRpcError) ->
 
 fn map_authorized_read_remote_error(error: ExecServerError) -> io::Error {
     match error {
+        ExecServerError::Server {
+            code: LEGACY_AUTHORIZED_READ_BOUND_EXCEEDED_ERROR_CODE,
+            ..
+        } => AuthorizedReadFailure::BoundExceeded.into_io_error(),
         ExecServerError::Server {
             code: -32603,
             message,

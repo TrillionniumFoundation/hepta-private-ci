@@ -210,6 +210,10 @@ async fn authorized_reads_fail_closed_for_explicit_false_capability_on_fresh_con
 #[tokio::test]
 async fn authorized_read_redacts_all_remote_server_errors() {
     let cases = [
+        (
+            LEGACY_AUTHORIZED_READ_BOUND_EXCEEDED_ERROR_CODE,
+            std::io::ErrorKind::InvalidData,
+        ),
         (INVALID_REQUEST_ERROR_CODE, std::io::ErrorKind::InvalidInput),
         (-32602, std::io::ErrorKind::InvalidInput),
         (NOT_FOUND_ERROR_CODE, std::io::ErrorKind::NotFound),
