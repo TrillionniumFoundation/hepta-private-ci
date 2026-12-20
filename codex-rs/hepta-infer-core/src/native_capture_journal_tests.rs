@@ -431,3 +431,135 @@ fn uncertain_append_poison_fences_both_query_and_further_capture() -> TestResult
     assert_eq!(recovered.response, None);
     Ok(())
 }
+
+#[test]
+fn pending_neuron_receipt_keeps_capture_dispatch_headroom() -> TestResult {
+    use super::super::Assignment;
+    use super::super::InferenceRequest;
+    use super::super::Reservation;
+    use crate::NeuronFeatureObservationV1;
+    use crate::NeuronFeatureRequestV1;
+    use crate::NeuronFeatureTerminalStatusV1;
+    use crate::NeuronModelRuntimeTupleV1;
+    use crate::neuron_feature_request_digest_v1;
+    use codex_hepta_types::Generation;
+    use codex_hepta_types::StableId;
+
+    let directory = Directory::new()?;
+    let mut owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 3)?;
+    let feature = NeuronFeatureRequestV1 {
+        request_id: StableId::new("feature")?,
+        generation: Generation::new(/*value*/ 1)?,
+        model_id: StableId::new("selected-model")?,
+        encoder_digest: digest("encoder"),
+        head_digest: digest("head"),
+        weights_digest: digest("weights"),
+        input_digest: digest("source-bound-input"),
+        feature_vector_q24: vec![1 << 24],
+        expected_output_width: 1,
+    };
+    let runtime = NeuronModelRuntimeTupleV1 {
+        model_id: StableId::new("selected-model")?,
+        model_manifest_digest: digest("manifest"),
+        weights_digest: digest("weights"),
+        tokenizer_digest: digest("tokenizer"),
+        preprocessor_digest: digest("preprocessor"),
+        quantization_digest: digest("quantization"),
+        runtime_digest: digest("runtime"),
+        device_digest: digest("device"),
+    };
+    let submitted = owner.submit(
+        /*now_ms*/ 10,
+        InferenceRequest {
+            request_id: feature.request_id.to_string(),
+            principal_id: "principal".into(),
+            model_digest: runtime.model_manifest_digest.to_string(),
+            payload_digest: neuron_feature_request_digest_v1(&feature)?.to_string(),
+            maximum_tokens: 1,
+            deadline_ms: 100,
+            semantic_digest: digest("feature-request").to_string(),
+        },
+    )?;
+    let reserved = owner.reserve(
+        /*now_ms*/ 10,
+        feature.request_id.as_str(),
+        submitted.revision,
+        Reservation {
+            reservation_id: "feature-reservation".into(),
+            quota_units: 1,
+            maximum_tokens: 1,
+            authority_epoch: 1,
+            valid_until_ms: 100,
+        },
+    )?;
+    owner.assign(
+        feature.request_id.as_str(),
+        reserved.revision,
+        Assignment {
+            worker_id: "worker".into(),
+            worker_generation: 1,
+            assignment_digest: digest("assignment").to_string(),
+        },
+    )?;
+    owner.begin_neuron_feature(/*now_ms*/ 10, feature.clone(), runtime.clone())?;
+    let capture = request(&physical(&mut owner, "capture")?)?;
+    let encoded = encode(&Event::Begin {
+        request: capture.clone(),
+    })?;
+    let pending_feature = owner.neuron_feature_record(&feature)?.cloned();
+    let original_bytes = fs::read(directory.path())?;
+    let pending_receipt_bytes = owner.neuron.pending_receipt_bytes();
+    assert!(pending_receipt_bytes > 0);
+
+    // As in the original capture-capacity regression, charge an earlier history
+    // without constructing a large unrelated fixture. The remaining half-receipt
+    // is insufficient while this independently persisted Neuron intent is pending.
+    owner.journal_bytes = MAX_JOURNAL_BYTES
+        - encoded.len() as u64
+        - RESPONSE_RESERVE_BYTES
+        - 2 * MAX_JOURNAL_LINE_BYTES as u64
+        - pending_receipt_bytes / 2;
+    assert_eq!(
+        owner.begin_native_capture(capture.clone()),
+        Err(Error::CapacityExceeded)
+    );
+    assert_eq!(owner.native_capture_record("capture")?, None);
+    assert_eq!(
+        owner.neuron_feature_record(&feature)?.cloned(),
+        pending_feature
+    );
+    assert_eq!(fs::read(directory.path())?, original_bytes);
+
+    let receipt = owner.record_neuron_feature_observation(
+        &feature,
+        runtime,
+        NeuronFeatureObservationV1 {
+            encoder_digest: feature.encoder_digest,
+            head_digest: feature.head_digest,
+            drive_q24: vec![1 << 23],
+            prediction_q24: vec![0],
+            observed_memory_bytes: 4096,
+            transient_allocation_bytes: 64,
+            queue_age_micros: 7,
+            latency_micros: 19,
+            status: NeuronFeatureTerminalStatusV1::Succeeded,
+        },
+    )?;
+    assert_eq!(owner.neuron.pending_receipt_bytes(), 0);
+    let accepted = owner.begin_native_capture(capture.clone())?;
+    assert_eq!(accepted.request, capture);
+    assert_eq!(accepted.response, None);
+    let bytes = fs::read(directory.path())?;
+    drop(owner);
+
+    let reopened = DurableInferenceControl::open(directory.path(), /*capacity*/ 3)?;
+    assert_eq!(reopened.native_capture_record("capture")?, Some(&accepted));
+    assert_eq!(
+        reopened
+            .neuron_feature_record(&feature)?
+            .and_then(|record| record.receipt.as_ref()),
+        Some(&receipt)
+    );
+    assert_eq!(fs::read(directory.path())?, bytes);
+    Ok(())
+}
