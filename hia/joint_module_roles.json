@@ -2932,6 +2932,53 @@
       "source_revision": "8802ad12424e9f388365d06720add00b8db88036",
       "source_git_blob": "79e1b66db3405489d91b54731693c0dd1d21e3d0",
       "source_sha256": "8300f41bd0045ea6d808ff9241c0f6c92812aefd8b8d669b88788f79e26bb335"
+    },
+    {
+      "module": "intuition_calibrated",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_calibrated.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing calibrated Intuition numeric reduction after unchanged validate_request: legal/veto, OOD and confidence screening; exact signed Q32 utility/confidence/canonical tie order; counter probability and draw admission; original risk/disposition precedence; complete candidate, abstain and slow-path propensities. Intelligence and Agentd forward their opt-in feature to the existing Intuition call chain. Identity, artifact verification, canonical receipt bytes, random stream source and DENY_ALL authority stay in the host. No persistent owner or new external effect is claimed.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-calibrated"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-calibrated"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-calibrated"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_calibrated_abi.py",
+      "source_revision": null,
+      "source_git_blob": "6ac683dcf4ce4c9db24eb8b0d971b95301f9253d",
+      "source_sha256": "2d4a39094fd4932ba769f77e4b7e6ae4861788c2dc75806da09b10f7a77edc39",
+      "authored_from_revision": "c9aecced79779485e57883d3e967137e7a887612",
+      "abi_contract": "hia/intuition_calibrated.buffer_contract.json"
     }
   ],
   "platform_components": [

@@ -203,6 +203,50 @@ pub(crate) fn decide_calibrated_with_routing(
 ) -> Result<CalibratedIntuitionReceiptV1, CalibratedError> {
     validate_request(&request)?;
 
+    #[cfg(feature = "hia-native")]
+    let (disposition, propensities, abstain_probability, slow_path_probability) =
+        native::reduce(&request, routing)?;
+    #[cfg(not(feature = "hia-native"))]
+    let (disposition, propensities, abstain_probability, slow_path_probability) =
+        reduce_rust(&request, routing)?;
+    let receipt_digest = digest_receipt(
+        &request,
+        &disposition,
+        &propensities,
+        abstain_probability,
+        slow_path_probability,
+    )?;
+
+    Ok(CalibratedIntuitionReceiptV1 {
+        decision_id: request.decision_id,
+        disposition,
+        propensities,
+        abstain_probability,
+        slow_path_probability,
+        completeness_receipt_digest: request.completeness.receipt_digest,
+        calibration_artifact_digest: request.calibration.artifact_digest,
+        ood_artifact_digest: request.ood.artifact_digest,
+        receipt_digest,
+        authority: AuthorityPosture::DENY_ALL,
+    })
+}
+
+type Reduction = (
+    CalibratedDispositionV1,
+    Vec<CalibratedCandidatePropensityV1>,
+    ProbabilityQ32,
+    ProbabilityQ32,
+);
+
+#[cfg(feature = "hia-native")]
+#[path = "calibrated_native.rs"]
+mod native;
+
+#[cfg(any(test, not(feature = "hia-native")))]
+fn reduce_rust(
+    request: &CalibratedDecisionRequestV1,
+    routing: KernelRiskRouting,
+) -> Result<Reduction, CalibratedError> {
     let mut legal_count = 0usize;
     let mut ood_count = 0usize;
     let mut low_confidence_count = 0usize;
@@ -224,7 +268,7 @@ pub(crate) fn decide_calibrated_with_routing(
         eligible.push(candidate);
     }
 
-    validate_assignment(&request, &eligible)?;
+    validate_assignment(request, &eligible)?;
 
     let disposition =
         if request.risk_class == RiskClass::High || routing == KernelRiskRouting::ProfileSlowPath {
@@ -238,31 +282,17 @@ pub(crate) fn decide_calibrated_with_routing(
         } else if eligible.is_empty() {
             CalibratedDispositionV1::SlowPath(SlowPathReasonV1::Unsupported)
         } else {
-            select(&request, &eligible)?
+            select(request, &eligible)?
         };
 
     let (propensities, abstain_probability, slow_path_probability) =
-        output_distribution(&request, &disposition)?;
-    let receipt_digest = digest_receipt(
-        &request,
-        &disposition,
-        &propensities,
-        abstain_probability,
-        slow_path_probability,
-    )?;
-
-    Ok(CalibratedIntuitionReceiptV1 {
-        decision_id: request.decision_id,
+        output_distribution(request, &disposition)?;
+    Ok((
         disposition,
         propensities,
         abstain_probability,
         slow_path_probability,
-        completeness_receipt_digest: request.completeness.receipt_digest,
-        calibration_artifact_digest: request.calibration.artifact_digest,
-        ood_artifact_digest: request.ood.artifact_digest,
-        receipt_digest,
-        authority: AuthorityPosture::DENY_ALL,
-    })
+    ))
 }
 
 fn validate_request(request: &CalibratedDecisionRequestV1) -> Result<(), CalibratedError> {
@@ -362,6 +392,7 @@ fn validate_request(request: &CalibratedDecisionRequestV1) -> Result<(), Calibra
     Ok(())
 }
 
+#[cfg(any(test, not(feature = "hia-native")))]
 fn validate_assignment(
     request: &CalibratedDecisionRequestV1,
     eligible: &[&CalibratedActionCandidateV1],
@@ -404,6 +435,7 @@ fn validate_assignment(
     Ok(())
 }
 
+#[cfg(any(test, not(feature = "hia-native")))]
 fn select(
     request: &CalibratedDecisionRequestV1,
     eligible: &[&CalibratedActionCandidateV1],
@@ -446,6 +478,7 @@ fn select(
     }
 }
 
+#[cfg(any(test, not(feature = "hia-native")))]
 fn output_distribution(
     request: &CalibratedDecisionRequestV1,
     disposition: &CalibratedDispositionV1,

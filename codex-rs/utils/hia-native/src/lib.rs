@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "intuition-calibrated",
     feature = "objective-timestamp",
     feature = "artifact-lifecycle",
     feature = "ledger-validation",
@@ -426,3 +427,8 @@ pub use artifact_lifecycle::artifact_lifecycle;
 mod objective_timestamp;
 #[cfg(feature = "objective-timestamp")]
 pub use objective_timestamp::objective_timestamp;
+
+#[cfg(feature = "intuition-calibrated")]
+mod intuition_calibrated;
+#[cfg(feature = "intuition-calibrated")]
+pub use intuition_calibrated::intuition_calibrated;
