@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.native-iv-reference.root-source-review.v1",
+  "status": "PASS_SOURCE_ONLY_EXECUTION_PENDING",
+  "reviewed_utc": "2026-12-20T18:22:14.686020+00:00",
+  "source_ready_sha256": "32996e21d04d619ffc1c228017f9b33727a53153e2d31e3f5c1adf0496bec22e",
+  "files": {
+    "CONTRACT_ZH.md": {
+      "bytes": 4594,
+      "lines": 60,
+      "sha256": "97595bf589d1b1ed8a472e8cf0cd23cde3b3208293e705a1c06511c6483fd311"
+    },
+    "README.md": {
+      "bytes": 2204,
+      "lines": 38,
+      "sha256": "1a37cbb49436aceb72a1949238e77538249d25b2c840d8097cd4c6a6b3369038"
+    },
+    "fixture_cases.py": {
+      "bytes": 7826,
+      "lines": 206,
+      "sha256": "e6e13dbc3c50ca0e7b4641ec6da16a0233fcbaed06a9a478edda4dcfe0835fb8"
+    },
+    "fraction_oracle.py": {
+      "bytes": 4908,
+      "lines": 126,
+      "sha256": "80ca7f63ab0aee1febf0231ed07b7b38a3417e8a28a64bdb9dd8160546ca189c"
+    },
+    "freeze.py": {
+      "bytes": 2288,
+      "lines": 73,
+      "sha256": "03f74202286b5b9b026847abe4c682afe476b6854a81d5d7884bf6098e4f1970"
+    },
+    "protocol.json": {
+      "bytes": 3182,
+      "lines": 62,
+      "sha256": "27556ddf70db5f1e795aaf765bd1dff6d0ff8a8b5a92fedd4fd23e806590a497"
+    },
+    "reference_iv.py": {
+      "bytes": 3906,
+      "lines": 116,
+      "sha256": "3173043aedad07b4ebe06d29273a3c5dfb9f5a0258d06fdf97c43397ebbdf2b0"
+    },
+    "verify_reference.py": {
+      "bytes": 13005,
+      "lines": 344,
+      "sha256": "58db62446a54e3a9724d90809a8f4b5cf357196b07563e92c069282c7b1be755"
+    }
+  },
+  "reviewed_by": "root, independent of reference author",
+  "checked": [
+    "All eight source files read; v1 to v2 three-file publication contract delta read separately.",
+    "Physical-unit Fraction design and 2x2 elimination independent of integer fold and HIA code.",
+    "Actual U enters residual only; W enters moments and energy; Q-unit scale factors and signs agree.",
+    "Exact26 source and240 output offsets; version/prior/count checks; validation before output mutation.",
+    "Cancellation HOLD, W distinct from U, late-invalid data, old22 rejection, and >128-bit reachable witness present.",
+    "Driver plans44 fixed ratio comparisons between signed half-up box search and Fraction floor; not executed during source review.",
+    "Source and external manifest pinned before helper execution and rechecked after success/failure.",
+    "No constructor/numeric verifier executed in source review; no arithmetic/native PASS claimed."
+  ],
+  "planned_counts": {
+    "valid_cases": 24,
+    "candidate_cases": 18,
+    "hold_cases": 6,
+    "rejection_cases": 34,
+    "native_calls_if_one_per_frame": 58,
+    "valid_input_rows": 3091,
+    "candidate_fold_rows": 2575,
+    "ratio_cases": 22,
+    "ratio_box_checks": 44
+  },
+  "new_native_calls": 0,
+  "new_reference_abi_calls": 0,
+  "new_samples": 0
+}
