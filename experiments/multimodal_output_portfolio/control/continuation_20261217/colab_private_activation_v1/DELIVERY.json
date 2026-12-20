@@ -1,0 +1,318 @@
+{
+  "schema": "hepta-colab-sdk-readiness-controlled-activation-prepared-delivery-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "local_root": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/colab_private_activation_v1",
+  "fixed_product_package": "74a4871feadf3584ee14bcf3b920feefa710d03b",
+  "published_reference_commit": "4e766dbb77b9ec98efcc86e82bbca6c2cce31c1a",
+  "status": "PREPARED_NOT_EXECUTED",
+  "author_actions": {
+    "local_saved_byte_json_ast_review": true,
+    "static_check_count": 110,
+    "reviewed_source_runs": 0,
+    "H_calls": 0,
+    "SDK_calls": 0,
+    "cloud_allocations": 0,
+    "live_writes": 0,
+    "ref_writes": 0
+  },
+  "actual_completed_prior_operation": {
+    "job_id": "1a291eeff84-774e-b56d",
+    "normal_terminal": "succeeded",
+    "exit_code": 0,
+    "preserved_release_files": 9,
+    "created_release_files": 37,
+    "staged_activation_payloads": 3,
+    "live_writes": 0,
+    "completion_task_namespace_verified": true,
+    "old_failed_job": "1a2918f56ee-774e-af35",
+    "old_failed_exit_code": 124,
+    "old_failed_job_reclassified": false,
+    "scope": "Saved normal receipt, terminal and complete stdout bytes independently checked; no current remote reread."
+  },
+  "new_prepared_operation": {
+    "source_git": "36e3f8dde379cde8b47d6c3bcc149f016706cf62",
+    "source_sha256": "d0f569ca5cd84028cb26c0e02142e030d48b1f3e7e0f12957cbd73ae227a8964",
+    "input_git": "6060401a15baf255005cb3811fd01c80fd3e3786",
+    "create_git": "39b95211ea9512b24cac3e2d35c306c36258c0c7",
+    "process_git": "892bf27d106071fafde785ac23b27788257e21b2",
+    "purpose": "Read the existing SDK contents.py/config as bytes and inspect static method signatures without importing SDK/auth/network.",
+    "normal_request": {
+      "wall_seconds": 60,
+      "memory_bytes": 268435456,
+      "cpu_percent": 100,
+      "nice": 15
+    },
+    "single_process_limits": {
+      "self_alarm_seconds": 45,
+      "CPU_soft_hard": [
+        20,
+        21
+      ],
+      "AS_bytes": 268435456,
+      "FSIZE_bytes": 1048576,
+      "NOFILE": 64,
+      "CORE": 0
+    },
+    "five_output_cap_bytes": 1368064,
+    "actual_readiness": null,
+    "actual_runtime_interoperability": null,
+    "actual_account_readiness": null
+  },
+  "unchanged_activation": {
+    "renderer_git": "ee24039acbe5d55f35e18156d3d4d76635ab7cd5",
+    "renderer_bytes": 5521,
+    "renderer_sha256": "47b84fb24c47da1c50566db36974c9ccd433299436dd4bb9952e7d789b6d6aa4",
+    "binding_git": "83f5331236f0859ba4849fa6ba014175aa5b9ac2",
+    "old_wrong_export_bytes": 5136,
+    "wrong_export_preserved": true,
+    "fresh_live_versions": null,
+    "rendered_actual_requests": null,
+    "normal_terminal_and_final_stdout_are_external_prerequisites": true,
+    "three_separate_expected_version_writes_not_atomic": true
+  },
+  "unchanged_original_probe": {
+    "source_git": "c9e5880facab2e0e23bf2174ffe79178bb0496a6",
+    "manifest_git": "46c5ecd7b5f4855115021cba1aa857e81cd66012",
+    "plan_git": "7229ffe098b36ec815f9af170ea8af884b2c7b21",
+    "request_id": "ndu-colab-private-roundtrip-v1",
+    "explicit_account": "sunfo",
+    "fixture_bytes": 4096,
+    "normal_plan_readiness_still_required": true,
+    "actual_execution": null,
+    "scope": "One private upload + same bound kernel process + before/after attestation and normal output collection; no Torch/model/scientific or aggregate cgroup claim."
+  },
+  "files": [
+    {
+      "name": "sdk_source_readiness.py",
+      "git_blob": "36e3f8dde379cde8b47d6c3bcc149f016706cf62",
+      "bytes": 8563,
+      "sha256": "d0f569ca5cd84028cb26c0e02142e030d48b1f3e7e0f12957cbd73ae227a8964",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "SDK_INPUT.json",
+      "git_blob": "6060401a15baf255005cb3811fd01c80fd3e3786",
+      "bytes": 472,
+      "sha256": "0cb591331cb7a66fadf8b3e05941d8dc9e4029c2dd49669b79805a211eb668e1",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "SDK_CREATE.json",
+      "git_blob": "39b95211ea9512b24cac3e2d35c306c36258c0c7",
+      "bytes": 11558,
+      "sha256": "b1087f58aa7f34b2d9040a0299bd19c98c131297903d4a8e97ec2a545c015109",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "SDK_PROCESS.json",
+      "git_blob": "892bf27d106071fafde785ac23b27788257e21b2",
+      "bytes": 970,
+      "sha256": "f6123973b1009250416c0fb974edb26af1d3a1f60254706672ad8b315e6d2b07",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "CONTRACT_ZH.md",
+      "git_blob": "ccaebccf111086d0e2b2e02011e8b73eb2471303",
+      "bytes": 8615,
+      "sha256": "a0d8a4e62dd4cfccd49aa4c8b2bc8f32c119b5d213ed4eae7f16bbf1fbb45cbb",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "BUDGET.json",
+      "git_blob": "06a1dd069203a7018be276ac172bfeadbafd641c",
+      "bytes": 2019,
+      "sha256": "2077dab63dd3e92d7bd8ada3bdd0ff95cf41d1c3af671462dab6c55f24deef3f",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "ACTIVATION_FILE_INFO_REQUESTS.json",
+      "git_blob": "790908784fd3e50a1b9a892755293cba98194164",
+      "bytes": 209,
+      "sha256": "aca7b27ca6ae03de091cc714f67616b3d79a81a98c31ef3b6cdca7625c545bd2",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "ACTIVATION_PREREQUISITES.json",
+      "git_blob": "d6366b6317e1264c896fb9b230b25618026a5a50",
+      "bytes": 1438,
+      "sha256": "e5e479a2569acda525fd62b4699f26dbb8dcf4868e2b7b10e145c47ecf6fc973",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "STATIC_REVIEW.json",
+      "git_blob": "82e4a7a4731f0a8d4a704028474d9a4ffbeea4a7",
+      "bytes": 13594,
+      "sha256": "ca0057245e9cbed05db87928c1c593599d0791bbfde789b3479a667104b01e55",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "review_saved_preparation.py",
+      "git_blob": "f64b58529d6b4281d093d91f6ed4fad95acfecda",
+      "bytes": 7603,
+      "sha256": "3f11424afb618c32e912bec071fb9d53c1170b4152031b2f174a9182caa45a24",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "REUSED_REFERENCES.json",
+      "git_blob": "15770830d0256cbfd7e10c9f2444a2219c54c967",
+      "bytes": 5501,
+      "sha256": "ed9e5ced0bbba7c3d89ef3f740f254f7d06885eb975968d5f933bc215052659a",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "NORMAL_TOOL_SCHEMAS.json",
+      "git_blob": "d3ae8b5672efa731212b497aeb4d7746e6278663",
+      "bytes": 4349,
+      "sha256": "12b294088985d2d8f3458a2234d7f5cf9249c6624ea5cb29193db1f123a56e0f",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "reference/EXTRACTION_IDENTITIES.json",
+      "git_blob": "99a08b0bafd03646d14e03506b6fb7f6a79e55bb",
+      "bytes": 2939,
+      "sha256": "51ea61e3ee17e976f93a366149e8d78be5b5d92c64559a86dc994290e706fcb6",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "reference/completion_actual/COMPLETION_RECEIPT.json",
+      "git_blob": "f2b7d2769a7ec7dccc18215e5d3c0a69b4b65bb5",
+      "bytes": 33638,
+      "sha256": "498965fd7fa6ee9ae3c33937d6a2205036b5c964d6e6d622bd6e0e25b0090b22",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "reference/completion_actual/NORMAL_TERMINAL.json",
+      "git_blob": "6082099653d91e5a012870a7ce8c7fe00c89a6f0",
+      "bytes": 734,
+      "sha256": "ef6f5c8084650dccafe6973abb6ac4356325cffc1968d88ccc42537c8f5a31c8",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "reference/completion_actual/STDOUT.original.txt",
+      "git_blob": "42ba92dfd01801daa19468f4a5f475ef0f428215",
+      "bytes": 18605,
+      "sha256": "abab217b47c681ed8aceb79ab2544f9bf7f4c9de235c2116dd52fd0e69c38709",
+      "normal_create_confirmed": true,
+      "normal_full_readback_equal": true
+    }
+  ],
+  "file_count": 16,
+  "file_bytes": 120807,
+  "reused_references": [
+    {
+      "role": "completion_renderer",
+      "blob": "ee24039acbe5d55f35e18156d3d4d76635ab7cd5",
+      "local": "reference/render_activation_requests.py",
+      "state": "normal Git full content read; unchanged"
+    },
+    {
+      "role": "activation_binding",
+      "blob": "83f5331236f0859ba4849fa6ba014175aa5b9ac2",
+      "local": "reference/ACTIVATION_BINDING.json",
+      "state": "normal Git full content read; unchanged"
+    },
+    {
+      "role": "completion_renderer_delta",
+      "blob": "34310cdbc2c8ea5fac9de9fd951cbcb3e1a672d2",
+      "local": "reference/RENDERER_DELTA.json",
+      "state": "normal Git full content read; unchanged"
+    },
+    {
+      "role": "fresh_info_template",
+      "blob": "3f064ad180f3dfefcf23aa796695c6e5e1bd4c90",
+      "local": "reference/ACTIVATION_OBSERVATIONS.template.json",
+      "state": "template only; no current versions"
+    },
+    {
+      "role": "probe_source",
+      "blob": "c9e5880facab2e0e23bf2174ffe79178bb0496a6",
+      "local": "reference/probe/private_roundtrip_probe.py",
+      "state": "normal Git full content read; unchanged"
+    },
+    {
+      "role": "probe_manifest",
+      "blob": "46c5ecd7b5f4855115021cba1aa857e81cd66012",
+      "local": "reference/probe/PROBE_PRIVATE_MANIFEST.json",
+      "state": "normal Git full content read; unchanged"
+    },
+    {
+      "role": "probe_source_create",
+      "blob": "9b10bcae733280b19494390e108760810025fd61",
+      "local": "reference/probe/PROBE_CREATE_SOURCE.json",
+      "state": "prepared normal request; not submitted"
+    },
+    {
+      "role": "probe_input_create",
+      "blob": "8815d2ff49c9c94761569e90736528cc188b78f0",
+      "local": "reference/probe/PROBE_CREATE_INPUT.json",
+      "state": "prepared normal request; not submitted"
+    },
+    {
+      "role": "probe_manifest_create",
+      "blob": "8923535db634a3e5403582750a72b8d320b42b73",
+      "local": "reference/probe/PROBE_CREATE_MANIFEST.json",
+      "state": "prepared normal request; not submitted"
+    },
+    {
+      "role": "probe_plan",
+      "blob": "7229ffe098b36ec815f9af170ea8af884b2c7b21",
+      "local": "reference/probe/PROBE_PLAN_PROCESS.json",
+      "state": "sunfo original prepared request; not submitted"
+    },
+    {
+      "role": "probe_execute",
+      "blob": "c5daac6fd09a6dc22bc7274ecc4c3c31874f2eb3",
+      "local": "reference/probe/PROBE_EXECUTE_PROCESS.json",
+      "state": "prepared normal request; not submitted"
+    },
+    {
+      "role": "probe_inspect",
+      "blob": "876ebdd23c6a0fdef765308749e3550311ef81cb",
+      "local": "reference/probe/PROBE_INSPECT_PROCESS.json",
+      "state": "prepared normal request; not submitted"
+    },
+    {
+      "role": "probe_collect",
+      "blob": "07d874d75581466864e6822889acbac85ce19565",
+      "local": "reference/probe/PROBE_COLLECT_PROCESS.json",
+      "state": "prepared normal request; not submitted"
+    },
+    {
+      "role": "probe_original_contract",
+      "blob": "c70a701a0b79adb8d82a65b06fc49225b9792292",
+      "local": "reference/INSTALL_CONTRACT.md",
+      "state": "original prepared context; original installer later failed124, not reused"
+    },
+    {
+      "role": "product_contract",
+      "blob": "ca1985cc325845b0bf03efb37ed0831dc876df64",
+      "local": "reference/PRODUCT_CONTRACT.md",
+      "state": "frozen product scope unchanged"
+    },
+    {
+      "role": "product_interface",
+      "blob": "c1846730ed00d999dd171e7c1aa2a9dba7f3baac",
+      "local": "reference/PRODUCT_INTERFACE.md",
+      "state": "frozen product call chain unchanged"
+    }
+  ],
+  "historical_negative_records_preserved": true,
+  "actual_activation": null,
+  "actual_probe": null,
+  "ROOT_is_sole_launcher_and_live_ref_writer": true
+}

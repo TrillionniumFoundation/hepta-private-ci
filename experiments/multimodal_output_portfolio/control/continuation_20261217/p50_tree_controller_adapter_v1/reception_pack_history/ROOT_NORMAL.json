@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.real-t.full56-pack.root-history.v1",
+  "copy_only": true,
+  "scientific_job": "1a291f7459b-774e-b5fc",
+  "scientific_terminal": {
+    "at_unix_ms": 1797745284136,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a291f7459b-774e-b5fc",
+    "launch_nonce": "d157f4a27af1c523fd634e588353b3c2",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 159,
+        "stored": 159
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "create": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"0845cd2a3f0138ba4c37d84a59d11281197efe2fbe4d8d8ea9d98bd9657ac9f5\",\"size\":18901,\"version\":\"2050:56758116:18901:1797745670949497820:1797745670984636040\",\"written\":18901}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "source_full_readback_equal": true,
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-p50-real-tree-full56-pack-v1.py\",\n      \"0845cd2a3f0138ba4c37d84a59d11281197efe2fbe4d8d8ea9d98bd9657ac9f5\",\n      \"b9a3e1226b6f6b92c00695a02fb624b11d4c1aed89a77169e88e2ed079a7113f\"\n    ],\n    \"created_unix_ms\": 1797745706509,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a291fe860d-774e-b658\",\n    \"idempotency_key\": \"ndu-p50-real-tree-full56-pack-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a291fe860d-774e-b658\",\n    \"request_digest\": \"db608c5d93091c4f16dc7b52d9d68f97ae6452c36f9ade6033b8ebbf3a919c84\",\n    \"request_fingerprint\": 15807789025597135951,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a291fe860d-774e-b658\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a291fe860d-774e-b658\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status_reads": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "direct SSH original deadline expired; no automatic retry"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a291fe860d-774e-b658'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a291fe860d-774e-b658'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  ],
+  "output_receipt_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'ndu-p50-real-tree-full56-preservation-v1'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "same_request_reconciliation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-p50-real-tree-full56-pack-v1.py\",\n      \"0845cd2a3f0138ba4c37d84a59d11281197efe2fbe4d8d8ea9d98bd9657ac9f5\",\n      \"b9a3e1226b6f6b92c00695a02fb624b11d4c1aed89a77169e88e2ed079a7113f\"\n    ],\n    \"created_unix_ms\": 1797745706509,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a291fe860d-774e-b658\",\n    \"idempotency_key\": \"ndu-p50-real-tree-full56-pack-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a291fe860d-774e-b658\",\n    \"request_digest\": \"db608c5d93091c4f16dc7b52d9d68f97ae6452c36f9ade6033b8ebbf3a919c84\",\n    \"request_fingerprint\": 15807789025597135951,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a291fe860d-774e-b658\"\n  },\n  \"launch\": null,\n  \"retried_launch\": false,\n  \"reused\": true,\n  \"status\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a291fe860d-774e-b658\",\n    \"outcome\": \"unknown\",\n    \"state\": \"status_unavailable\",\n    \"status_authoritative\": false\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "retirement_request": {
+    "host": "desktop",
+    "job_id": "1a291fe860d-774e-b658",
+    "expected_request_digest": "db608c5d93091c4f16dc7b52d9d68f97ae6452c36f9ade6033b8ebbf3a919c84",
+    "acknowledge_historical_unknown": true
+  },
+  "retirement": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"business_effects_reverted\": false,\n  \"created_unix_ms\": 1797745924862,\n  \"current_process_quiescence_verified\": false,\n  \"directory_identity\": {\n    \"device\": 2050,\n    \"inode\": 17570743,\n    \"uid\": 1000\n  },\n  \"fence_bytes\": 820,\n  \"fence_sha256\": \"8bdea0b54053518adba4ae329e2c319e700b1f264cc9b3f4f25f789ca2283825\",\n  \"future_original_launch_fenced\": true,\n  \"historical_execution_outcome\": \"unknown\",\n  \"job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a291fe860d-774e-b658\",\n  \"job_id\": \"1a291fe860d-774e-b658\",\n  \"launch_lock_identity\": {\n    \"device\": 2050,\n    \"inode\": 17570744,\n    \"uid\": 1000\n  },\n  \"old_start_helper_sha256\": \"b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec\",\n  \"original_request_must_not_be_replayed\": true,\n  \"request_digest\": \"db608c5d93091c4f16dc7b52d9d68f97ae6452c36f9ade6033b8ebbf3a919c84\",\n  \"retirement_observed_unix_ms\": 1797745924873,\n  \"retirement_publication_confirmed\": true,\n  \"reused_retirement\": false,\n  \"schema\": \"hepta.process-retire-unobserved-result.v1\",\n  \"state\": \"retired_unobserved\",\n  \"unit\": \"hepta-runtime-job-1a291fe860d-774e-b658\"\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fresh_pack_not_started": true,
+  "direct_binary_reception_selected": true,
+  "historical_execution_and_business_effects": "unknown",
+  "current_process_quiescence": "not established; first host_processes page is incomplete and is not evidence of absence"
+}
