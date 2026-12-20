@@ -144,7 +144,9 @@ fixed55 一次实际修改了 110 个 F32 参数词，得到 583913b2…；完�
 
 [有限递归到连续NDU](finite_recursive_to_continuous_ndu_v1/FINITE_TO_CONTINUOUS_ZH.md)已补条件driver与STOP尺度推导：固定1/16停止底票在h趋零时导致瞬停，须另定hazard、自由停止或半Markov模型，并处理jump-risk、费用及数值精度缩放。H2结果保持原有限事件范围。事件promise桥v3完整源码/合同已准备，Python3.13及adapter缺字段已修；待全22图才打包并正常执行。
 
-共享115参数首次Colab在public/actor域错误等式处失败，0policy/梯度/Adam；修版分别核两域，保持数学、96步配方及32κ，ROOT本地admission-only 45380项通过。修复不是训练收益证据，新的正常Colab运行尚未执行。
+共享115参数首次Colab在public/actor域错误等式处失败，0policy/梯度/Adam；修版分别核两域，保持数学、96步配方及32κ，ROOT本地admission-only 45380项通过。随后[独立本地参考训练](shared_policy_ndu_local_reference_v1/ROOT_REPORT_ZH.md)正常完成192次Adam与227cohort；八项方向导数最大差3.26e−12，mean与implicit目标均上升。但两组全部97个迭代均未过原质量门，参考F32/Hamilton候选均29/32。三条违反行的原baseline余量恰为零，任意正候选episode混合仍违约；因此先检验不改可行集的约束尺度预条件，不能把目标改善称为合格模型。
+
+[共享policy的gauge与公平对照](shared_policy_gauge_v1/THEORY_AND_FAIR_COMPARISON_ZH.md)给出全mask=1下每行动作18个有效仿射系数的结构上界，以及原box像|c|≤8、|d|≤24、|c+d|≤24。实际数据rank尚未计算；改成90参数普通Adam会改变gradient-cap、moment和projection几何，不能作为同轨迹性能优化。
 
 ## 6. HIA 的实际用处
 

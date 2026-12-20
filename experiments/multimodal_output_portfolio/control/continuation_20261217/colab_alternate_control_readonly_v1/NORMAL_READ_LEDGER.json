@@ -1,0 +1,344 @@
+{
+  "schema": "hepta-colab-alternate-control-readonly-ledger-v1",
+  "scope": "Configured host list/health and nonsecret installation metadata/program source; no processes started.",
+  "calls": 22,
+  "process_start_count": 0,
+  "account_login_or_auth_calls": 0,
+  "credential_files_read": 0,
+  "configuration_writes": 0,
+  "old_pending_operation_replay_count": 0,
+  "records": [
+    {
+      "sequence": 1,
+      "key": "host_list",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"hosts\": [\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"ai395\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"desktop\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"mac\",\n      \"operator_tools\": true,\n      \"platform\": \"macos\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"main\",\n      \"operator_tools\": true,\n      \"platform\": \"macos\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"pocket4\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"rog\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"x230\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    }\n  ]\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "sequence": 2,
+      "key": "health_mac",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"authenticated\": true,\n  \"diagnostics_redacted\": true,\n  \"host\": \"mac\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"macos\",\n  \"reachable\": true,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 91.026708,\n  \"status\": \"healthy\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "sequence": 3,
+      "key": "health_main",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"authenticated\": true,\n  \"diagnostics_redacted\": true,\n  \"host\": \"main\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"macos\",\n  \"reachable\": true,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 91.08187500000001,\n  \"status\": \"healthy\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "sequence": 4,
+      "key": "home_mac",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote file access requires an absolute target path"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "sequence": 5,
+      "key": "home_main",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote file access requires an absolute target path"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "sequence": 6,
+      "key": "users_mac",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on hepta-mac-local failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 67, in <module>\nPermissionError: [Errno 13] Permission denied: 'hepta-runtime'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "sequence": 7,
+      "key": "users_main",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on hepta-mac-local failed with 1\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nControlSocket /Users/qianqi/.ssh/hepta-runtime-aa7dcfe46c7a4bc644681a7541fa9039e1efd15b already exists, disabling multiplexing\r\nTraceback (most recent call last):\n  File \"<string>\", line 67, in <module>\nPermissionError: [Errno 13] Permission denied: 'hepta-runtime'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "sequence": 8,
+      "key": "own_home",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on hepta-mac-local failed with 1\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nControlSocket /Users/qianqi/.ssh/hepta-runtime-aa7dcfe46c7a4bc644681a7541fa9039e1efd15b already exists, disabling multiplexing\r\nTraceback (most recent call last):\n  File \"<string>\", line 72, in <module>\nValueError: directory exceeds 10000 entries"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "sequence": 9,
+      "key": "bin",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "__pycache__/hepta-mac-tunnel-provisioncpython-314.pyc\t8KB\nagent\t80B\nbash (kiro-cli-term)\t(large: 82MB)\nbuf\t(large: 41MB)\ncargo-packager\t39B\ncursor-agent\t80B\nfish (kiro-cli-term)\t(large: 82MB)\nh3-film\t2KB\nhepta-kaggle-authorize\t181B\nhepta-mac-tunnel-provision\t4KB\nhepta-retired-artifacts.py\t67KB\nhepta-safe-artifact-cleanup.py\t435B\nhepta-safe-prune.py\t433B\nhf\t54B\nhuggingface-cli\t38B\nignite\t(large: 125MB)\nkimi\t53B\nkimi-cli\t57B\nkiro-cli\t50B\nkiro-cli-chat\t55B\nkiro-cli-term\t55B\nnano-pdf\t57B\nnu (kiro-cli-term)\t(large: 82MB)\nopenclaw-authbus-restart-when-idle-macos\t800B\nxpert-wifi\t3KB\nxpert-workspace\t4KB\nzsh (kiro-cli-term)\t(large: 82MB)"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "sequence": 10,
+      "key": "release_map",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on hepta-mac-local failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'hepta-colab'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "sequence": 11,
+      "key": "kaggle_authorize_launcher",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/Users/qianqi/.local/bin/hepta-kaggle-authorize\",\"sha256\":\"472985a33c5bc49ac004cd9051deba3fbb48a67e8e3c5bfcc6d664de1663a8d4\",\"size\":181,\"text\":\"#!/bin/sh\\nexec /Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python -I -B /Users/qianqi/.hepta-kaggle-adoption-releases/v1/bootstrap_fixed.py mac-sign \\\"$@\\\"\\n\",\"version\":\"16777232:598300169:181:1794252043999885031:1794252088947851545\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "sequence": 12,
+      "key": "kaggle_installed_release_roots",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "v1/bootstrap_fixed.py\t4KB\nv1/hepta_compute_adoption.py\t20KB\nv1/hepta_compute_base.py\t69KB\nv1/runtime-files.json\t1KB"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "sequence": 13,
+      "key": "kaggle_v1_fixed_metadata",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "sequence": 14,
+      "key": "kaggle_v1_release_metadata",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/Users/qianqi/.hepta-kaggle-adoption-releases/v1/bootstrap_fixed.py\",\"sha256\":\"f99eb51cddbc027a7ebbe1d8f1725dae0d187f76d87ee2a8f8f8f2d71053245b\",\"size\":4178,\"text\":\"#!/usr/bin/env python3\\n\\\"\\\"\\\"Fixed private entry for the reviewed isolated adoption release.\\n\\nInvoke with the qualified host interpreter and -I -B. No current working\\ndirectory, PYTHONPATH, user-site, caller-selected code root or dynamic plugin\\nis an import source. Same-uid/root compromise is outside this local boundary.\\n\\\"\\\"\\\"\\nfrom __future__ import annotations\\nimport hashlib\\nimport importlib\\nimport json\\nimport os\\nfrom pathlib import Path\\nimport pwd\\nimport stat\\nimport sys\\n\\nMODULES = {\\\"compute\\\":\\\"hepta_compute_adoption\\\", \\\"adoption\\\":\\\"hepta_kaggle_adoption\\\",\\n           \\\"mac-sign\\\":\\\"mac_sign_adoption\\\", \\\"register-authority\\\":\\\"register_mac_authority\\\"}\\n\\n\\ndef refuse(code):\\n    print(json.dumps({\\\"ok\\\":False,\\\"error\\\":{\\\"code\\\":code}}))\\n    raise SystemExit(2)\\n\\n\\ndef checked_file(path, *, limit=4*1024*1024):\\n    fd=os.open(\\\"/\\\",os.O_RDONLY|os.O_DIRECTORY)\\n    try:\\n        info=os.fstat(fd)\\n        if info.st_uid not in (0,os.geteuid()) or info.st_mode&0o022:refuse(\\\"ADOPTION_RELEASE_ANCESTOR_UNSAFE\\\")\\n        for part in path.parts[1:-1]:\\n            next_fd=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)\\n            os.close(fd);fd=next_fd\\n            info=os.fstat(fd)\\n            if info.st_uid not in (0,os.geteuid()) or info.st_mode&0o022:refuse(\\\"ADOPTION_RELEASE_ANCESTOR_UNSAFE\\\")\\n        child=os.open(path.name,os.O_RDONLY|os.O_NOFOLLOW,dir_fd=fd)\\n        try:\\n            info=os.fstat(child)\\n            if (not stat.S_ISREG(info.st_mode) or info.st_uid!=os.geteuid() or\\n                    info.st_nlink!=1 or info.st_mode&0o022 or info.st_size>limit):refuse(\\\"ADOPTION_RELEASE_FILE_UNSAFE\\\")\\n            with os.fdopen(child,\\\"rb\\\",closefd=False) as stream:body=stream.read(limit+1)\\n            if len(body)>limit:refuse(\\\"ADOPTION_RELEASE_FILE_UNSAFE\\\")\\n            return body\\n        finally:os.close(child)\\n    finally:os.close(fd)\\n\\n\\ndef main():\\n    os.umask(0o077)\\n    if not sys.flags.isolated or not sys.dont_write_bytecode:refuse(\\\"ADOPTION_ISOLATED_INTERPRETER_REQUIRED\\\")\\n    if len(sys.argv)<2 or sys.argv[1] not in MODULES:refuse(\\\"ADOPTION_FIXED_ENTRY_REQUIRED\\\")\\n    mode=sys.argv[1]\\n    expected=Path(\\\"/Users/qianqi\\\") if mode==\\\"mac-sign\\\" else Path(\\\"/home/qian-qi\\\")\\n    if Path(pwd.getpwuid(os.geteuid()).pw_dir)!=expected:refuse(\\\"ADOPTION_CONFIGURED_HOST_REQUIRED\\\")\\n    release=expected/\\\".hepta-kaggle-adoption-releases/v1\\\"\\n    environment=expected/\\\".hepta-kaggle-adoption-releases/sdk-20261109-v1/venv\\\"\\n    if Path(sys.prefix)!=environment or Path(__file__).absolute()!=release/\\\"bootstrap_fixed.py\\\":\\n        refuse(\\\"ADOPTION_FIXED_RELEASE_REQUIRED\\\")\\n    try:\\n        body=checked_file(release/\\\"runtime-files.json\\\",limit=65536)\\n        def unique(items):\\n            result={}\\n            for key,value in items:\\n                if key in result:raise ValueError()\\n                result[key]=value\\n            return result\\n        manifest=json.loads(body,object_pairs_hook=unique)\\n        if manifest.get(\\\"schema\\\")!=\\\"hepta-kaggle-adoption-runtime-files-v1\\\" or not isinstance(manifest.get(\\\"files\\\"),dict):\\n            refuse(\\\"ADOPTION_RELEASE_MANIFEST_INVALID\\\")\\n        required={\\\"adoption_security.py\\\",\\\"adoption_controller.py\\\",\\\"kaggle_adoption_target.py\\\",\\\"kaggle_bound_target.py\\\",\\n            \\\"kaggle_jobs.py\\\",\\\"kaggle_transport.py\\\",\\\"hepta_compute_base.py\\\",\\\"hepta_compute_adoption.py\\\",\\n            \\\"hepta_kaggle_adoption.py\\\",\\\"mac_sign_adoption.py\\\",\\\"cpu08_registered_target.json\\\",\\n            \\\"register_mac_authority.py\\\",\\\"trusted/account_launcher.py\\\"}\\n        if set(manifest[\\\"files\\\"])!=required:refuse(\\\"ADOPTION_RELEASE_MANIFEST_INVALID\\\")\\n        for name,expected_hash in manifest[\\\"files\\\"].items():\\n            if hashlib.sha256(checked_file(release/name)).hexdigest()!=expected_hash:\\n                refuse(\\\"ADOPTION_RELEASE_HASH_MISMATCH\\\")\\n    except (OSError,ValueError,TypeError):refuse(\\\"ADOPTION_RELEASE_EVIDENCE_UNAVAILABLE\\\")\\n    # All added paths are fixed, private and verified above; -I omitted the\\n    # script directory, user-site and ambient PYTHONPATH before this point.\\n    sys.path.insert(0,str(release))\\n    module=importlib.import_module(MODULES[mode])\\n    raise SystemExit(module.main(sys.argv[2:]))\\n\\n\\nif __name__==\\\"__main__\\\":main()\\n\",\"version\":\"16777232:598293316:4178:1794249829744375399:1794249829744375399\"},{\"eof\":true,\"path\":\"/Users/qianqi/.hepta-kaggle-adoption-releases/v1/runtime-files.json\",\"sha256\":\"a84082f222053580f159e1f0aee46384aa9231b85190c9596596f9a04ab09a15\",\"size\":1264,\"text\":\"{\\\"files\\\":{\\\"adoption_controller.py\\\":\\\"ec9e06f78918eb693baba96ab70054144eab5e028a9bcfc57ecdfb1167cda231\\\",\\\"adoption_security.py\\\":\\\"dda6481d27311a609de03c54860f4111afbcf0d16dbe5c9a0981db3d65e9e295\\\",\\\"cpu08_registered_target.json\\\":\\\"7ffa1a9190f961b50e7ad95c3c70981eb7298e16a8c490f95ba1c34d044451ea\\\",\\\"hepta_compute_adoption.py\\\":\\\"668620ecc88c9464fbef8ea99bb5a47962233bb08f58eb8c8b49f28e11151976\\\",\\\"hepta_compute_base.py\\\":\\\"e54d1078ae64dec2cf1337c4bca52d7904eb37004f2450a3128a12936691b1ca\\\",\\\"hepta_kaggle_adoption.py\\\":\\\"6d7be23d39f7379636ba8e231bae71c1587958d3b2febc7f67580bc3d863ae14\\\",\\\"kaggle_adoption_target.py\\\":\\\"0e9463facb2ec917bf862876a21d4a3f6bc12fb9e1708f600c643750a359773a\\\",\\\"kaggle_bound_target.py\\\":\\\"e108eb4de3f1387f2ebd9d5f058af627be18936640917b08883ec4bb444315ab\\\",\\\"kaggle_jobs.py\\\":\\\"b3611eeef6624952ac0ec6b655e08dcb2ef9b757f12229dc16e060dcd4a14931\\\",\\\"kaggle_transport.py\\\":\\\"99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c\\\",\\\"mac_sign_adoption.py\\\":\\\"b5ddaa97bafd3250405feca9b635005dfdd42aa7f5dba776165acc956c38b753\\\",\\\"register_mac_authority.py\\\":\\\"28e1288be7ec1157112c13381073465d4485b9ba2b7f12f4f7de980a9e96ef4e\\\",\\\"trusted/account_launcher.py\\\":\\\"4ac7d361f11f7712154f39d23ae924b1e4805238afd084cf477f436e443bb5f4\\\"},\\\"schema\\\":\\\"hepta-kaggle-adoption-runtime-files-v1\\\"}\\n\",\"version\":\"16777232:598293327:1264:1794249829746079301:1794249829746079301\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "sequence": 15,
+      "key": "kaggle_sdk_cfg_info",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on hepta-mac-local failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'venv'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "sequence": 16,
+      "key": "colab_releases_directory",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Path not found: ssh://mac/Users/qianqi/.hepta-colab-releases (resolved to ssh://mac/Users/qianqi/.hepta-colab-releases)"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "sequence": 17,
+      "key": "kaggle_sdk_directory",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "qualification.stderr\t0B\nqualification.stdout\t1KB\nsource-manifest.json\t99KB\nstage-receipt.json\t2KB"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "sequence": 18,
+      "key": "kaggle_sdk_receipt_and_command_source",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/stage-receipt.json\",\"sha256\":\"a69bd30d3865df726a7fc2297f402adee690778f556c116653185f3a3727250f\",\"size\":2402,\"text\":\"{\\\"authority_registered\\\":false,\\\"copied_bytes\\\":22876888,\\\"copied_files\\\":170,\\\"copied_hashes_verified\\\":true,\\\"destination\\\":\\\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1\\\",\\\"provider_calls\\\":0,\\\"qualification\\\":{\\\"account_credentials_read\\\":false,\\\"invalid_signature_rejected\\\":true,\\\"isolated\\\":true,\\\"modules\\\":{\\\"_cffi_backend\\\":{\\\"path\\\":\\\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/lib/python3.9/site-packages/_cffi_backend.cpython-39-darwin.so\\\",\\\"sha256\\\":\\\"c6a40bac9fb5325237fe2ecba85bad7f9a80f6c73d5a79e46e2a9d92884957b0\\\"},\\\"cffi\\\":{\\\"path\\\":\\\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/lib/python3.9/site-packages/cffi/__init__.py\\\",\\\"sha256\\\":\\\"fa4b0143b31f0f356f6c1955fdfb5805602612a7c0f3a963233331cda65e0252\\\"},\\\"cryptography\\\":{\\\"path\\\":\\\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/lib/python3.9/site-packages/cryptography/__init__.py\\\",\\\"sha256\\\":\\\"9ad86e52b4dde0544e0a9518ad322a863cfab3a4fd763019ad5ee7675a0c9b6a\\\"},\\\"cryptography.hazmat.bindings._rust\\\":{\\\"path\\\":\\\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/lib/python3.9/site-packages/cryptography/hazmat/bindings/_rust.abi3.so\\\",\\\"sha256\\\":\\\"1702b86fd71a32f4e2c0b2d3a3693b18ea065f4c0fd1fbc9f8cf8d3022a61ac6\\\"},\\\"pycparser\\\":{\\\"path\\\":\\\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/lib/python3.9/site-packages/pycparser/__init__.py\\\",\\\"sha256\\\":\\\"150165e57bb15d98981eb06e37510494dd423a547c93868249d1bb87b6bbccbc\\\"},\\\"typing_extensions\\\":{\\\"path\\\":\\\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/lib/python3.9/site-packages/typing_extensions.py\\\",\\\"sha256\\\":\\\"433d11d170d3a24d2eb065ebc1bfe848cea7e3d7ce68567ab52bea2d4c2f7ed8\\\"}},\\\"network_events\\\":{},\\\"packages\\\":{\\\"cffi\\\":\\\"2.0.0\\\",\\\"cryptography\\\":\\\"46.0.5\\\",\\\"pycparser\\\":\\\"2.23\\\",\\\"typing_extensions\\\":\\\"4.15.0\\\"},\\\"public_fixture_sign_verify_passed\\\":true,\\\"real_keys_created\\\":false,\\\"schema\\\":\\\"hepta.private-environment-offline-qualification.v1\\\",\\\"version\\\":\\\"3.9.6\\\"},\\\"qualification_stderr_sha256\\\":\\\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\\\",\\\"qualification_stdout_sha256\\\":\\\"b2c5088d87e36c83b1cd6b830b9169234ca1119dd605de0e55ab9e40e1c82ee2\\\",\\\"real_keys_created\\\":false,\\\"schema\\\":\\\"hepta.private-environment-stage.v1\\\",\\\"source_manifest_sha256\\\":\\\"fb17ba06479bb9d94459b6154bcdf0b1312e1a97b719c2ebda2ccc509d11202c\\\",\\\"source_preserved\\\":true,\\\"status\\\":\\\"STAGED_OFFLINE_QUALIFIED_NOT_ACTIVATED\\\",\\\"wrappers_activated\\\":false}\\n\",\"version\":\"16777232:598286230:2402:1794247620442541190:1794247620442541190\"},{\"eof\":true,\"path\":\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/qualification.stdout\",\"sha256\":\"b2c5088d87e36c83b1cd6b830b9169234ca1119dd605de0e55ab9e40e1c82ee2\",\"size\":1781,\"text\":\"{\\\"account_credentials_read\\\": false, \\\"invalid_signature_rejected\\\": true, \\\"isolated\\\": true, \\\"modules\\\": {\\\"_cffi_backend\\\": {\\\"path\\\": \\\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/lib/python3.9/site-packages/_cffi_backend.cpython-39-darwin.so\\\", \\\"sha256\\\": \\\"c6a40bac9fb5325237fe2ecba85bad7f9a80f6c73d5a79e46e2a9d92884957b0\\\"}, \\\"cffi\\\": {\\\"path\\\": \\\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/lib/python3.9/site-packages/cffi/__init__.py\\\", \\\"sha256\\\": \\\"fa4b0143b31f0f356f6c1955fdfb5805602612a7c0f3a963233331cda65e0252\\\"}, \\\"cryptography\\\": {\\\"path\\\": \\\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/lib/python3.9/site-packages/cryptography/__init__.py\\\", \\\"sha256\\\": \\\"9ad86e52b4dde0544e0a9518ad322a863cfab3a4fd763019ad5ee7675a0c9b6a\\\"}, \\\"cryptography.hazmat.bindings._rust\\\": {\\\"path\\\": \\\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/lib/python3.9/site-packages/cryptography/hazmat/bindings/_rust.abi3.so\\\", \\\"sha256\\\": \\\"1702b86fd71a32f4e2c0b2d3a3693b18ea065f4c0fd1fbc9f8cf8d3022a61ac6\\\"}, \\\"pycparser\\\": {\\\"path\\\": \\\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/lib/python3.9/site-packages/pycparser/__init__.py\\\", \\\"sha256\\\": \\\"150165e57bb15d98981eb06e37510494dd423a547c93868249d1bb87b6bbccbc\\\"}, \\\"typing_extensions\\\": {\\\"path\\\": \\\"/Users/qianqi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/lib/python3.9/site-packages/typing_extensions.py\\\", \\\"sha256\\\": \\\"433d11d170d3a24d2eb065ebc1bfe848cea7e3d7ce68567ab52bea2d4c2f7ed8\\\"}}, \\\"network_events\\\": {}, \\\"packages\\\": {\\\"cffi\\\": \\\"2.0.0\\\", \\\"cryptography\\\": \\\"46.0.5\\\", \\\"pycparser\\\": \\\"2.23\\\", \\\"typing_extensions\\\": \\\"4.15.0\\\"}, \\\"public_fixture_sign_verify_passed\\\": true, \\\"real_keys_created\\\": false, \\\"schema\\\": \\\"hepta.private-environment-offline-qualification.v1\\\", \\\"version\\\": \\\"3.9.6\\\"}\\n\",\"version\":\"16777232:598286228:1781:1794247620442183232:1794247620442183232\"},{\"eof\":true,\"path\":\"/Users/qianqi/.hepta-kaggle-adoption-releases/v1/mac_sign_adoption.py\",\"sha256\":\"b5ddaa97bafd3250405feca9b635005dfdd42aa7f5dba776165acc956c38b753\",\"size\":10430,\"text\":\"#!/usr/bin/env python3\\n\\\"\\\"\\\"Mac-only dedicated key enrollment and exact-intent, one-request authorization.\\n\\nNo SSH or other existing key is opened. Enrollment is create-only. A signing\\ncommand must name the exact SHA-256 of the reviewed intent bytes; the signed\\nscope contains one new request, one registered target and finite budgets.\\nThe private key remains in this fixed Mac directory and is never exported.\\n\\\"\\\"\\\"\\nfrom __future__ import annotations\\n\\nimport argparse\\nimport datetime as dt\\nimport os\\nfrom pathlib import Path\\nimport re\\nimport subprocess\\nimport sys\\n\\nfrom adoption_security import (AUTHORITY_SCHEMA, GRANT_SCHEMA, CONTROLLER_ID, MAC_CONFIG,\\n    MAC_CONFIG_SHA256, MAC_STATE, canonical, sha, failure, valid_id, read_private,\\n    json_private, create_private, mkdir_private, load_authority, verify_signed_grant)\\nfrom kaggle_adoption_target import registered_cpu08, validate_grant_scope\\nfrom kaggle_transport import AdapterError\\n\\nKEY_ROOT = Path(\\\"/Users/qianqi/.config/hepta-kaggle-adoption\\\")\\nKEY_PATH = KEY_ROOT / \\\"dedicated-ed25519-private.key\\\"\\nAUTHORITY_PATH = KEY_ROOT / \\\"authority.json\\\"\\nISSUED_ROOT = KEY_ROOT / \\\"issued-authorizations\\\"\\nTARGET_BINDINGS = KEY_ROOT / \\\"permanent-target-bindings\\\"\\n\\n\\ndef dependency():\\n    try:\\n        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey\\n        from cryptography.hazmat.primitives import serialization\\n        import cryptography\\n    except ImportError:\\n        failure(\\\"ADOPTION_SIGNATURE_DEPENDENCY_MISSING\\\")\\n    return Ed25519PrivateKey, serialization, cryptography\\n\\n\\ndef mac_context():\\n    if sys.platform != \\\"darwin\\\" or os.geteuid() != 501:\\n        failure(\\\"ADOPTION_CURRENT_MAC_CONTROLLER_REQUIRED\\\")\\n    if sha(read_private(Path(MAC_CONFIG), limit=4 * 1024 * 1024)) != MAC_CONFIG_SHA256:\\n        failure(\\\"ADOPTION_MAC_CONTROLLER_CONFIG_CHANGED\\\")\\n    try:\\n        observed = subprocess.run([\\\"/bin/launchctl\\\", \\\"print\\\", CONTROLLER_ID],\\n            capture_output=True, text=True, timeout=5, check=False)\\n    except (OSError, subprocess.TimeoutExpired):\\n        failure(\\\"ADOPTION_MAC_CONTROLLER_UNAVAILABLE\\\")\\n    running = re.search(r\\\"(?m)^\\\\s*state\\\\s*=\\\\s*running\\\\s*$\\\", observed.stdout)\\n    pid = re.search(r\\\"(?m)^\\\\s*pid\\\\s*=\\\\s*([1-9][0-9]*)\\\\s*$\\\", observed.stdout)\\n    if observed.returncode != 0 or not running or not pid:\\n        failure(\\\"ADOPTION_MAC_CONTROLLER_UNAVAILABLE\\\")\\n    return {\\\"controller_id\\\":CONTROLLER_ID, \\\"runtime_pid\\\":int(pid.group(1)),\\n            \\\"config_sha256\\\":MAC_CONFIG_SHA256, \\\"identity_scope\\\":\\\"current_controller_authorization_not_historical_creator\\\"}\\n\\n\\ndef initialize_authority():\\n    context = mac_context()\\n    Ed25519PrivateKey, serialization, library = dependency()\\n    mkdir_private(KEY_ROOT)\\n    if KEY_PATH.exists() or AUTHORITY_PATH.exists():\\n        failure(\\\"ADOPTION_AUTHORITY_ALREADY_EXISTS_OR_PARTIAL\\\")\\n    key = Ed25519PrivateKey.generate()\\n    secret = key.private_bytes(serialization.Encoding.Raw, serialization.PrivateFormat.Raw,\\n                               serialization.NoEncryption())\\n    public = key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)\\n    authority = {\\\"schema\\\":AUTHORITY_SCHEMA, \\\"controller_id\\\":CONTROLLER_ID,\\n        \\\"public_key_hex\\\":public.hex(), \\\"mac_config_path\\\":MAC_CONFIG,\\n        \\\"mac_config_sha256\\\":MAC_CONFIG_SHA256, \\\"mac_state_path\\\":MAC_STATE,\\n        \\\"purpose\\\":\\\"single-request-completed-test-target-adoption\\\"}\\n    create_private(KEY_PATH, secret)\\n    authority_bytes = canonical(authority) + b\\\"\\\\n\\\"\\n    create_private(AUTHORITY_PATH, authority_bytes)\\n    mkdir_private(ISSUED_ROOT)\\n    mkdir_private(TARGET_BINDINGS)\\n    return {\\\"schema\\\":\\\"hepta-kaggle-adoption-authority-enrollment-v1\\\", \\\"context\\\":context,\\n            \\\"authority_public_file\\\":str(AUTHORITY_PATH), \\\"authority_sha256\\\":sha(authority_bytes),\\n            \\\"public_key_sha256\\\":sha(public), \\\"private_key_exported\\\":False,\\n            \\\"authorization_issued\\\":False, \\\"cryptography_version\\\":library.__version__}\\n\\n\\ndef sign_exact_intent(intent_path, expected_intent_sha256, grant_id, *, lifetime_seconds=900):\\n    context = mac_context()\\n    if not valid_id(grant_id) or not re.fullmatch(r\\\"[0-9a-f]{64}\\\", expected_intent_sha256 or \\\"\\\"):\\n        failure(\\\"ADOPTION_EXACT_AUTHORIZATION_INPUT_REQUIRED\\\")\\n    if type(lifetime_seconds) is not int or not 60 <= lifetime_seconds <= 3600:\\n        failure(\\\"ADOPTION_AUTHORIZATION_TIME_INVALID\\\")\\n    raw = read_private(Path(intent_path), limit=65536)\\n    if sha(raw) != expected_intent_sha256:\\n        failure(\\\"ADOPTION_REVIEWED_INTENT_HASH_MISMATCH\\\")\\n    from adoption_security import strict_json\\n    intent = strict_json(raw)\\n    if (not isinstance(intent, dict) or set(intent) != {\\\"schema\\\", \\\"controller_id\\\", \\\"authority_sha256\\\",\\n            \\\"request_id\\\", \\\"target\\\", \\\"intent\\\", \\\"router_binding\\\", \\\"authorization_issued\\\"} or\\n            intent.get(\\\"schema\\\") != \\\"hepta-kaggle-adoption-signing-intent-v1\\\" or\\n            intent.get(\\\"authorization_issued\\\") is not False):\\n        failure(\\\"ADOPTION_SIGNING_INTENT_INVALID\\\")\\n    authority = load_authority(AUTHORITY_PATH)\\n    if intent.get(\\\"controller_id\\\") != authority.controller_id or intent.get(\\\"authority_sha256\\\") != authority.record_sha256:\\n        failure(\\\"ADOPTION_SIGNING_AUTHORITY_MISMATCH\\\")\\n    now = int(dt.datetime.now(dt.timezone.utc).timestamp())\\n    grant = {\\\"schema\\\":GRANT_SCHEMA, \\\"controller_id\\\":authority.controller_id,\\n             \\\"authority_sha256\\\":authority.record_sha256,\\n             \\\"purpose\\\":\\\"adopt-one-completed-hepta-test-target-for-one-frozen-request\\\",\\n             \\\"grant_id\\\":grant_id, \\\"request_id\\\":intent.get(\\\"request_id\\\"),\\n             \\\"issued_unix\\\":now, \\\"expires_unix\\\":now + lifetime_seconds,\\n             \\\"target\\\":intent.get(\\\"target\\\"), \\\"intent\\\":intent.get(\\\"intent\\\"),\\n             \\\"router_binding\\\":intent.get(\\\"router_binding\\\")}\\n    validate_grant_scope(grant, registered_cpu08())\\n    if not valid_id(grant[\\\"request_id\\\"]): failure(\\\"ADOPTION_NEW_REQUEST_REQUIRED\\\")\\n    issued = ISSUED_ROOT / (grant_id + \\\".json\\\")\\n    binding_path = TARGET_BINDINGS / (\\\"kernel-\\\" + str(grant[\\\"target\\\"][\\\"notebook_id\\\"]) + \\\".json\\\")\\n    binding = {\\\"schema\\\":\\\"hepta-kaggle-mac-permanent-target-authorization-v1\\\",\\n        \\\"controller_id\\\":authority.controller_id, \\\"authority_sha256\\\":authority.record_sha256,\\n        \\\"notebook_id\\\":grant[\\\"target\\\"][\\\"notebook_id\\\"], \\\"request_id\\\":grant[\\\"request_id\\\"],\\n        \\\"grant_id\\\":grant_id, \\\"reviewed_intent_sha256\\\":expected_intent_sha256,\\n        \\\"intent_sha256\\\":sha(canonical(grant[\\\"intent\\\"])), \\\"registration_sha256\\\":grant[\\\"target\\\"][\\\"registration_sha256\\\"]}\\n    if binding_path.exists() or binding_path.is_symlink():\\n        previous, _ = json_private(binding_path)\\n        if previous != binding:\\n            failure(\\\"ADOPTION_MAC_TARGET_PERMANENTLY_ASSIGNED\\\")\\n        if not issued.exists():\\n            failure(\\\"ADOPTION_MAC_ISSUED_EVIDENCE_MISSING\\\")\\n        original, original_sha = json_private(issued)\\n        original_grant = verify_signed_grant(original, authority, allow_expired=True)\\n        if (original_grant[\\\"request_id\\\"] != grant[\\\"request_id\\\"] or original_grant[\\\"grant_id\\\"] != grant_id or\\n                original_grant[\\\"target\\\"] != grant[\\\"target\\\"] or original_grant[\\\"intent\\\"] != grant[\\\"intent\\\"]):\\n            failure(\\\"ADOPTION_MAC_ISSUED_EVIDENCE_MISMATCH\\\")\\n        return {\\\"schema\\\":\\\"hepta-kaggle-adoption-authorization-issued-v1\\\", \\\"context\\\":context,\\n                \\\"grant_id\\\":grant_id, \\\"request_id\\\":original_grant[\\\"request_id\\\"],\\n                \\\"reviewed_intent_sha256\\\":expected_intent_sha256, \\\"authorization_file\\\":str(issued),\\n                \\\"authorization_sha256\\\":original_sha, \\\"expires_unix\\\":original_grant[\\\"expires_unix\\\"],\\n                \\\"private_key_exported\\\":False, \\\"scope\\\":\\\"one_target_one_new_frozen_request\\\",\\n                \\\"reused_original_authorization\\\":True, \\\"authorization_renewed\\\":False}\\n    if ISSUED_ROOT.is_symlink() or TARGET_BINDINGS.is_symlink():\\n        failure(\\\"ADOPTION_MAC_AUTHORIZATION_PATH_UNSAFE\\\")\\n    # V1 registers one target. Any issued residue with a missing independent\\n    # target record is evidence loss, including a caller choosing a new ID.\\n    if issued.exists() or any(ISSUED_ROOT.iterdir()):\\n        failure(\\\"ADOPTION_MAC_TARGET_BINDING_MISSING\\\")\\n    Ed25519PrivateKey, serialization, _ = dependency()\\n    secret = read_private(KEY_PATH, limit=32)\\n    if len(secret) != 32: failure(\\\"ADOPTION_DEDICATED_KEY_INVALID\\\")\\n    key = Ed25519PrivateKey.from_private_bytes(secret)\\n    public = key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)\\n    if public.hex() != authority.data[\\\"public_key_hex\\\"]:\\n        failure(\\\"ADOPTION_DEDICATED_KEY_MISMATCH\\\")\\n    envelope = {\\\"payload\\\":grant, \\\"signature_hex\\\":key.sign(canonical(grant)).hex()}\\n    verify_signed_grant(envelope, authority)\\n    # This independent Mac record prevents cross-request reauthorization when\\n    # an ROG claim is lost. A partial issue is never silently recreated.\\n    create_private(binding_path, canonical(binding) + b\\\"\\\\n\\\")\\n    create_private(issued, canonical(envelope) + b\\\"\\\\n\\\")\\n    return {\\\"schema\\\":\\\"hepta-kaggle-adoption-authorization-issued-v1\\\", \\\"context\\\":context,\\n            \\\"grant_id\\\":grant_id, \\\"request_id\\\":grant[\\\"request_id\\\"],\\n            \\\"reviewed_intent_sha256\\\":expected_intent_sha256,\\n            \\\"authorization_file\\\":str(issued), \\\"authorization_sha256\\\":sha(canonical(envelope) + b\\\"\\\\n\\\"),\\n            \\\"expires_unix\\\":grant[\\\"expires_unix\\\"], \\\"private_key_exported\\\":False,\\n            \\\"scope\\\":\\\"one_target_one_new_frozen_request\\\"}\\n\\n\\ndef main(argv=None):\\n    parser = argparse.ArgumentParser(description=__doc__)\\n    sub = parser.add_subparsers(dest=\\\"command\\\", required=True)\\n    sub.add_parser(\\\"initialize-authority\\\")\\n    cmd = sub.add_parser(\\\"authorize\\\")\\n    cmd.add_argument(\\\"--intent-file\\\", required=True, type=Path)\\n    cmd.add_argument(\\\"--intent-sha256\\\", required=True)\\n    cmd.add_argument(\\\"--grant-id\\\", required=True)\\n    cmd.add_argument(\\\"--lifetime-seconds\\\", type=int, default=900)\\n    args = parser.parse_args(argv)\\n    try:\\n        out = initialize_authority() if args.command == \\\"initialize-authority\\\" else sign_exact_intent(\\n            args.intent_file, args.intent_sha256, args.grant_id, lifetime_seconds=args.lifetime_seconds)\\n        print(canonical({\\\"ok\\\":True, \\\"result\\\":out}).decode())\\n        return 0\\n    except AdapterError as exc:\\n        print(canonical({\\\"ok\\\":False, \\\"error\\\":exc.as_dict()}).decode())\\n        return 1\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    raise SystemExit(main())\\n\",\"version\":\"16777232:598293325:10430:1794249829745809095:1794249829745809095\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "sequence": 19,
+      "key": "missing_hepta-compute",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on hepta-mac-local failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'hepta-compute'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "sequence": 20,
+      "key": "missing_hepta-colab-account",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on hepta-mac-local failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'hepta-colab-account'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "sequence": 21,
+      "key": "main_same_bootstrap_info",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":20,\"link_count\":1,\"metadata_platform\":\"darwin\",\"mode\":384,\"uid\":501,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/Users/qianqi/.hepta-kaggle-adoption-releases/v1/bootstrap_fixed.py\",\"sha256\":\"f99eb51cddbc027a7ebbe1d8f1725dae0d187f76d87ee2a8f8f8f2d71053245b\",\"size\":4178,\"version\":\"16777232:598293316:4178:1794249829744375399:1794249829744375399\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "sequence": 22,
+      "key": "mac_required_sdk_python_info",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on hepta-mac-local failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'venv'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ]
+}

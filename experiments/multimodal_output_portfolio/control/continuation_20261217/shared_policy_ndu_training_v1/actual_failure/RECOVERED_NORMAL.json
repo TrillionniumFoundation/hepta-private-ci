@@ -1,0 +1,277 @@
+{
+  "schema": "hepta.shared-policy-v1.failure-original-reception-and-cleanup.v1",
+  "science_failure_unchanged": true,
+  "original_fetches_replayed": false,
+  "original_fetch_requests": [
+    {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+      "args": [
+        "sunfo",
+        "--provision-key",
+        "hc-0e32d0cc52e801ba44a9497a31bc82b28401e825",
+        "run",
+        "fetch",
+        "--job-id",
+        "ce8558fc-d5b4-4a52-93cc-59835f98b3a6",
+        "--artifact",
+        "RESULT.json",
+        "--destination",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-policy-v1.failed.RESULT.json"
+      ],
+      "timeout_seconds": 150,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "nice": 15,
+      "idempotency_key": "ndu-shared-policy-failed-v1-fetch-RESULT-json"
+    },
+    {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+      "args": [
+        "sunfo",
+        "--provision-key",
+        "hc-0e32d0cc52e801ba44a9497a31bc82b28401e825",
+        "run",
+        "fetch",
+        "--job-id",
+        "ce8558fc-d5b4-4a52-93cc-59835f98b3a6",
+        "--artifact",
+        "hepta-input-attestation.json",
+        "--destination",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-policy-v1.failed.hepta-input-attestation.json"
+      ],
+      "timeout_seconds": 150,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "nice": 15,
+      "idempotency_key": "ndu-shared-policy-failed-v1-fetch-hepta-input-attestation-json"
+    },
+    {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+      "args": [
+        "sunfo",
+        "--provision-key",
+        "hc-0e32d0cc52e801ba44a9497a31bc82b28401e825",
+        "run",
+        "fetch",
+        "--job-id",
+        "ce8558fc-d5b4-4a52-93cc-59835f98b3a6",
+        "--artifact",
+        "hepta-process-resources.json",
+        "--destination",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-policy-v1.failed.hepta-process-resources.json"
+      ],
+      "timeout_seconds": 150,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "nice": 15,
+      "idempotency_key": "ndu-shared-policy-failed-v1-fetch-hepta-process-resources-json"
+    }
+  ],
+  "resumed_original_statuses": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1797750856999,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2924cdeba-774e-ba6b\",\n  \"launch_nonce\": \"82f38e740890ba3943b34f751c0ae069\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 297,\n      \"stored\": 297\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1797750871640,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2924d3bf1-774e-ba71\",\n  \"launch_nonce\": \"b825f5cdd0d58d7a5aff641431ba2523\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 331,\n      \"stored\": 331\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797750893150,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2924d69c6-774e-ba72\",\n  \"launch_nonce\": \"0fd72e83c56a27391ef48f8b3771ca8f\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 332,\n      \"stored\": 332\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ],
+  "normal_original_file_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-policy-v1.failed.RESULT.json\",\"sha256\":\"203392ac7d13c53920907bf4619012d581e39e99a5d59adc37063a6350ff00d8\",\"size\":546,\"text\":\"{\\\"adopted\\\":false,\\\"complete\\\":false,\\\"completed_output_pins\\\":{},\\\"counters\\\":{\\\"adam_updates\\\":0,\\\"checks\\\":13693,\\\"cohort_evaluations\\\":0,\\\"dual_row_updates\\\":0,\\\"finite_difference_evaluations\\\":0,\\\"integer_node_allocations\\\":0,\\\"recursive_root_evaluations\\\":0,\\\"shared_policy_node_forwards\\\":0},\\\"cpu_seconds\\\":0.166219764,\\\"error_type\\\":\\\"ValueError\\\",\\\"process_wall_seconds\\\":0.173922851000043,\\\"reason\\\":\\\"full_public_observation_lookup\\\",\\\"retry_or_extra_optimizer_steps\\\":false,\\\"schema\\\":\\\"hepta.shared-policy-ndu-training.v1.result\\\",\\\"status\\\":\\\"FAILED_INPUT_OR_NUMERIC_CHECK\\\"}\\n\",\"version\":\"66306:45411030:546:1797750856878107744:1797750856900866460\"},{\"eof\":true,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-policy-v1.failed.hepta-input-attestation.json\",\"sha256\":\"18bb40b7ef461470285756211c991596a516b3375630acaf3f5b59decf465411\",\"size\":982,\"text\":\"{\\\"all_file_bytes_unchanged_after_child\\\":true,\\\"all_file_bytes_verified_before_child\\\":true,\\\"endpoint\\\":\\\"m-s-use4a10-2oh1xbzwwfdpg\\\",\\\"files\\\":[{\\\"bytes\\\":670503,\\\"name\\\":\\\"original_inputs_v2.zip\\\",\\\"sha256\\\":\\\"74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d\\\"}],\\\"input_root\\\":\\\"/content/hepta_jobs/ce8558fc-d5b4-4a52-93cc-59835f98b3a6/inputs\\\",\\\"job_id\\\":\\\"ce8558fc-d5b4-4a52-93cc-59835f98b3a6\\\",\\\"kernel_id\\\":\\\"454ced93-c0cd-42ba-9ef2-4756b52fe461\\\",\\\"manifest_sha256\\\":\\\"bf2319b7ad85d7b94aca7327c8bd8ea48929a6fa4e45d5ff92ed90509bee8882\\\",\\\"payload_sha256\\\":\\\"92e808aad12a5f86c0dee9c7d60ee71437d727aee420bce9f9b0662bc08df5b6\\\",\\\"router_binding\\\":{\\\"account_identity_sha256\\\":\\\"1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9\\\",\\\"intent_sha256\\\":\\\"af6becde4179cb8b88675c94c310141d6de247191bdfcc9a9c15f6518c5c2149\\\",\\\"task_id\\\":\\\"ndu-colab-shared-policy-ndu-training-v1\\\"},\\\"schema\\\":\\\"hepta-colab-private-input-attestation-v1\\\",\\\"session_id\\\":\\\"6bbd3f30-f4bd-4cc1-83fe-2dfe365cdc66\\\",\\\"total_bytes\\\":670503}\",\"version\":\"66306:45411031:982:1797750871530217208:1797750871531701934\"},{\"eof\":true,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-policy-v1.failed.hepta-process-resources.json\",\"sha256\":\"58333303199ef6ac1aee509381476febd457b183ab416a7ff3a0bf139ec5521a\",\"size\":1060,\"text\":\"{\\\"actual_rlimits\\\":{\\\"AS\\\":[1073741824,1073741824],\\\"CORE\\\":[0,0],\\\"CPU\\\":[45,46],\\\"FSIZE\\\":[4194304,4194304],\\\"NOFILE\\\":[64,64]},\\\"affinity\\\":[0],\\\"cgroup_enforced\\\":false,\\\"code_sha256\\\":\\\"40488038f1dd91926a5f76f0ee9a8dcc6667aba3d7820327de88e7bfeb4769b7\\\",\\\"identity\\\":{\\\"endpoint\\\":\\\"m-s-use4a10-2oh1xbzwwfdpg\\\",\\\"job_id\\\":\\\"ce8558fc-d5b4-4a52-93cc-59835f98b3a6\\\",\\\"kernel_id\\\":\\\"454ced93-c0cd-42ba-9ef2-4756b52fe461\\\",\\\"payload_sha256\\\":\\\"92e808aad12a5f86c0dee9c7d60ee71437d727aee420bce9f9b0662bc08df5b6\\\",\\\"session_id\\\":\\\"6bbd3f30-f4bd-4cc1-83fe-2dfe365cdc66\\\"},\\\"nice\\\":15,\\\"pid\\\":1316,\\\"profile\\\":{\\\"address_space_bytes\\\":1073741824,\\\"affinity_count\\\":1,\\\"aggregate_memory_or_CPU_quota_claimed\\\":false,\\\"cgroup_enforced\\\":false,\\\"core_bytes\\\":0,\\\"cpu_hard_seconds\\\":46,\\\"cpu_soft_seconds\\\":45,\\\"file_bytes\\\":4194304,\\\"name\\\":\\\"private-cpu-process-60-v1\\\",\\\"nice\\\":15,\\\"nofile\\\":64,\\\"scope\\\":\\\"scientific-child-process\\\",\\\"wall_seconds\\\":60},\\\"python\\\":\\\"3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\\\",\\\"python_executable\\\":\\\"/usr/bin/python3\\\",\\\"schema\\\":\\\"hepta-colab-private-process-resource-v1\\\",\\\"source_imports_before_limits\\\":false}\",\"version\":\"66306:45411032:1060:1797750893062570598:1797750893071593770\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "normal_original_fetch_reads": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2924d3bf1-774e-ba71\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226172746966616374223a2268657074612d696e7075742d6174746573746174696f6e2e6a736f6e222c226a6f625f6964223a2263653835353866632d643562342d346135322d393363632d353938333566393862336136222c2270617468223a222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d7368617265642d706f6c6963792d76312e6661696c65642e68657074612d696e7075742d6174746573746174696f6e2e6a736f6e222c22736861323536223a2231386262343062376566343631343730323835373536323131633939313539366135313662333337353633306163616633663562353964656366343635343131222c2273697a65223a3938322c22736f75726365223a2272657461696e65645f76657269666965645f6172746966616374222c227665726966696564223a747275657d0a\",\n    \"eof\": true,\n    \"next_offset\": 331,\n    \"offset\": 0,\n    \"size\": 331,\n    \"text\": \"{\\\"artifact\\\":\\\"hepta-input-attestation.json\\\",\\\"job_id\\\":\\\"ce8558fc-d5b4-4a52-93cc-59835f98b3a6\\\",\\\"path\\\":\\\"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-policy-v1.failed.hepta-input-attestation.json\\\",\\\"sha256\\\":\\\"18bb40b7ef461470285756211c991596a516b3375630acaf3f5b59decf465411\\\",\\\"size\\\":982,\\\"source\\\":\\\"retained_verified_artifact\\\",\\\"verified\\\":true}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2924cdeba-774e-ba6b\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226172746966616374223a22524553554c542e6a736f6e222c226a6f625f6964223a2263653835353866632d643562342d346135322d393363632d353938333566393862336136222c2270617468223a222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d7368617265642d706f6c6963792d76312e6661696c65642e524553554c542e6a736f6e222c22736861323536223a2232303333393261633764313363353339323039303762663436313930313264353831653339653939613564353961646333373036336136333530666630306438222c2273697a65223a3534362c22736f75726365223a2272657461696e65645f76657269666965645f6172746966616374222c227665726966696564223a747275657d0a\",\n    \"eof\": true,\n    \"next_offset\": 297,\n    \"offset\": 0,\n    \"size\": 297,\n    \"text\": \"{\\\"artifact\\\":\\\"RESULT.json\\\",\\\"job_id\\\":\\\"ce8558fc-d5b4-4a52-93cc-59835f98b3a6\\\",\\\"path\\\":\\\"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-policy-v1.failed.RESULT.json\\\",\\\"sha256\\\":\\\"203392ac7d13c53920907bf4619012d581e39e99a5d59adc37063a6350ff00d8\\\",\\\"size\\\":546,\\\"source\\\":\\\"retained_verified_artifact\\\",\\\"verified\\\":true}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2924d69c6-774e-ba72\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226172746966616374223a2268657074612d70726f636573732d7265736f75726365732e6a736f6e222c226a6f625f6964223a2263653835353866632d643562342d346135322d393363632d353938333566393862336136222c2270617468223a222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d7368617265642d706f6c6963792d76312e6661696c65642e68657074612d70726f636573732d7265736f75726365732e6a736f6e222c22736861323536223a2235383333333330333139396566366163316165653530393338313437366665626434353762313833616234313661376666336130626631333965633535323161222c2273697a65223a313036302c22736f75726365223a2272657461696e65645f76657269666965645f6172746966616374222c227665726966696564223a747275657d0a\",\n    \"eof\": true,\n    \"next_offset\": 332,\n    \"offset\": 0,\n    \"size\": 332,\n    \"text\": \"{\\\"artifact\\\":\\\"hepta-process-resources.json\\\",\\\"job_id\\\":\\\"ce8558fc-d5b4-4a52-93cc-59835f98b3a6\\\",\\\"path\\\":\\\"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-policy-v1.failed.hepta-process-resources.json\\\",\\\"sha256\\\":\\\"58333303199ef6ac1aee509381476febd457b183ab416a7ff3a0bf139ec5521a\\\",\\\"size\\\":1060,\\\"source\\\":\\\"retained_verified_artifact\\\",\\\"verified\\\":true}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ],
+  "owned_release": {
+    "request": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+      "args": [
+        "sunfo",
+        "manage",
+        "release",
+        "--key",
+        "hc-0e32d0cc52e801ba44a9497a31bc82b28401e825"
+      ],
+      "timeout_seconds": 180,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "nice": 15,
+      "idempotency_key": "ndu-shared-policy-v1-release-owned-runtime-after-original-reception"
+    },
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"sunfo\",\n      \"manage\",\n      \"release\",\n      \"--key\",\n      \"hc-0e32d0cc52e801ba44a9497a31bc82b28401e825\"\n    ],\n    \"created_unix_ms\": 1797752422268,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-colab-account\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29264ff7c-774e-bb86\",\n    \"idempotency_key\": \"ndu-shared-policy-v1-release-owned-runtime-after-original-reception\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29264ff7c-774e-bb86\",\n    \"request_digest\": \"88f66d96089578b7f62749767a41f2ca97909d44a92ca41ff9bbb8449985705d\",\n    \"request_fingerprint\": 9869196124585556151,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29264ff7c-774e-bb86\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29264ff7c-774e-bb86\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "status": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797752430903,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 2,\n  \"job_id\": \"1a29264ff7c-774e-bb86\",\n  \"launch_nonce\": \"3862b67896c6c3e96e87a41b7c1f7461\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 60,\n      \"stored\": 60\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "read": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29264ff7c-774e-bb86\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226572726f725f636f6465223a2246495845445f52554e54494d455f4e4f545f464f554e44222c22737461747573223a22626c6f636b6564227d0a\",\n    \"eof\": true,\n    \"next_offset\": 60,\n    \"offset\": 0,\n    \"size\": 60,\n    \"text\": \"{\\\"error_code\\\":\\\"FIXED_RUNTIME_NOT_FOUND\\\",\\\"status\\\":\\\"blocked\\\"}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "owned_reconcile": {
+    "request": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+      "args": [
+        "sunfo",
+        "manage",
+        "reconcile",
+        "--key",
+        "hc-0e32d0cc52e801ba44a9497a31bc82b28401e825"
+      ],
+      "timeout_seconds": 180,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "nice": 15,
+      "idempotency_key": "ndu-shared-policy-v1-reconcile-owned-runtime-after-not-found"
+    },
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"sunfo\",\n      \"manage\",\n      \"reconcile\",\n      \"--key\",\n      \"hc-0e32d0cc52e801ba44a9497a31bc82b28401e825\"\n    ],\n    \"created_unix_ms\": 1797752510291,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-colab-account\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a292665753-774e-bb96\",\n    \"idempotency_key\": \"ndu-shared-policy-v1-reconcile-owned-runtime-after-not-found\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a292665753-774e-bb96\",\n    \"request_digest\": \"f7992e82092796364ff1dbf9bbb1a0d5e5211adc6960f7e1e6bc9b384cf037d9\",\n    \"request_fingerprint\": 17841342534839146038,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a292665753-774e-bb96\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a292665753-774e-bb96\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "state": "retirement_unknown_historical_and_future_effects_unconfirmed",
+    "original_status": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n    _bound_job = private_job_directory(_original_query[\"job_dir\"])\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a292665753-774e-bb96'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "future_fence": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"future_original_launch_fenced\": null,\n  \"historical_execution_outcome\": \"unknown\",\n  \"job_id\": \"1a292665753-774e-bb96\",\n  \"original_request_must_not_be_replayed\": true,\n  \"outcome\": \"unknown\",\n  \"reconcile_via\": \"process_status or same-identity process_retire_unobserved\",\n  \"state\": \"retirement_unknown\",\n  \"status_authoritative\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "old_collect_and_inspect_fence_history_preserved": true,
+  "router_collected_or_resource_release_success_claimed": false
+}
