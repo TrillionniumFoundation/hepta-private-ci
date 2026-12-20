@@ -150,3 +150,36 @@ async fn read_only_adapter_rejects_guarded_begin_without_fencing_its_owner()
     store.close().await;
     Ok(())
 }
+
+#[tokio::test]
+async fn deferred_owned_acquisition_preserves_concurrent_reader_behavior()
+-> Result<(), Box<dyn std::error::Error>> {
+    let temp = TempDir::new()?;
+    let owner = agent_id(/*suffix*/ 96);
+    let store = CognitiveStore::open(&layout(&temp, &owner)).await?;
+    let before: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM cognitive_meta")
+        .fetch_one(&store.pool)
+        .await?;
+    let held = store.pool.begin_with("BEGIN IMMEDIATE").await?;
+    let mut deferred = store.begin_deferred_write_transaction().await?;
+    let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM cognitive_meta")
+        .fetch_one(deferred.connection())
+        .await?;
+    assert_eq!(count, before);
+    deferred.rollback().await?;
+    assert!(store.commit_gate.commit_allowed());
+    held.rollback().await?;
+    store
+        .append_source(
+            &CognitiveAccess::agent_private(owner),
+            &source(
+                CognitiveScope::AgentPrivate,
+                "after-deferred",
+                "ordinary source",
+            ),
+        )
+        .await?;
+    assert!(store.commit_gate.commit_allowed());
+    store.close().await;
+    Ok(())
+}
