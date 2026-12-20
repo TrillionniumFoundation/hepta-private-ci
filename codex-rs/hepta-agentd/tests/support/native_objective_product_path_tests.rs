@@ -144,6 +144,8 @@ async fn published_objective_memory_kg_ndu_context_output_and_learning_reach_nex
     let generator = verified_generator.principal();
     let mut authentication_bytes = evidence.signing_bytes();
     authentication_bytes.extend_from_slice(&evidence.signature);
+    // Persisted candidate identities use the ledger's canonical set order.
+    // The original request order is asserted separately above.
     let expected_decision = AuthenticatedDecisionRecordV2 {
         record_id: decision.record_id.clone(),
         episode_id: decision.episode_id.clone(),
@@ -156,7 +158,7 @@ async fn published_objective_memory_kg_ndu_context_output_and_learning_reach_nex
         generator_signing_key_digest: generator.signing_key_digest,
         generator_scope_digest: generator.scope_digest,
         generator_authority_epoch: generator.authority_epoch,
-        candidate_ids: decision.candidate_ids.clone(),
+        candidate_ids: vec![owners::id("abstain")?, owners::id("action.read")?],
         selected_candidate_id: decision.selected_candidate_id.clone(),
         selected_propensity: decision.selected_propensity,
         candidate_completeness_digest: validate_candidate_set_completeness(&decision.completeness)
