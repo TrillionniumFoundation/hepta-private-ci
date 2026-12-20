@@ -1,0 +1,144 @@
+{
+  "after": {
+    "error_codes": [],
+    "exit_code": 0,
+    "metadata_sha256": "19e01a960f14e187e0f05d5b40b9dd97dd045a0eff54cca944efb5cf0873bbfe"
+  },
+  "before": {
+    "error_codes": [
+      {
+        "code": "E0432",
+        "explanation": "An import was unresolved.\n\nErroneous code example:\n\n```compile_fail,E0432\nuse something::Foo; // error: unresolved import `something::Foo`.\n```\n\nIn Rust 2015, paths in `use` statements are relative to the crate root. To\nimport items relative to the current and parent modules, use the `self::` and\n`super::` prefixes, respectively.\n\nIn Rust 2018 or later, paths in `use` statements are relative to the current\nmodule unless they begin with the name of a crate or a literal `crate::`, in\nwhich case they start from the crate root. As in Rust 2015 code, the `self::`\nand `super::` prefixes refer to the current and parent modules respectively.\n\nAlso verify that you didn't misspell the import name and that the import exists\nin the module from where you tried to import it. Example:\n\n```\nuse self::something::Foo; // Ok.\n\nmod something {\n    pub struct Foo;\n}\n# fn main() {}\n```\n\nIf you tried to use a module from an external crate and are using Rust 2015,\nyou may have missed the `extern crate` declaration (which is usually placed in\nthe crate root):\n\n```edition2015\nextern crate core; // Required to use the `core` crate in Rust 2015.\n\nuse core::any;\n# fn main() {}\n```\n\nSince Rust 2018 the `extern crate` declaration is not required and\nyou can instead just `use` it:\n\n```edition2018\nuse core::any; // No extern crate required in Rust 2018.\n# fn main() {}\n```\n"
+      },
+      null
+    ],
+    "exit_code": 1
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "apply",
+        "--check",
+        "/home/qian-qi/.hepta-cell-continuation-1d6d-20261220/hia_feature_cfg_probe_v1/result-v1/proposed.patch"
+      ],
+      "cwd": "/home/qian-qi/.hepta-cell-continuation-1d6d-20261220/hia_feature_cfg_probe_v1/result-v1/after",
+      "exit_code": 0,
+      "name": "patch-check",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 1558487
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "apply",
+        "/home/qian-qi/.hepta-cell-continuation-1d6d-20261220/hia_feature_cfg_probe_v1/result-v1/proposed.patch"
+      ],
+      "cwd": "/home/qian-qi/.hepta-cell-continuation-1d6d-20261220/hia_feature_cfg_probe_v1/result-v1/after",
+      "exit_code": 0,
+      "name": "patch-apply",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 678235
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/home/qian-qi/.hepta-cell-continuation-1d6d-20261220/hia_feature_cfg_probe_v1/result-v1",
+      "exit_code": 0,
+      "name": "rustc-version",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6",
+      "wall_ns": 67887361
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--crate-name",
+        "codex_utils_hia_native",
+        "--crate-type",
+        "lib",
+        "--edition=2024",
+        "--emit=metadata",
+        "--target=x86_64-unknown-linux-gnu",
+        "--error-format=json",
+        "--cfg",
+        "feature=\"hia-native\"",
+        "--cfg",
+        "feature=\"neuron-temporal-credit\"",
+        "/home/qian-qi/.hepta-cell-continuation-1d6d-20261220/hia_feature_cfg_probe_v1/result-v1/before/codex-rs/utils/hia-native/src/lib.rs",
+        "-o",
+        "/home/qian-qi/.hepta-cell-continuation-1d6d-20261220/hia_feature_cfg_probe_v1/result-v1/before.rmeta"
+      ],
+      "cwd": "/home/qian-qi/.hepta-cell-continuation-1d6d-20261220/hia_feature_cfg_probe_v1/result-v1",
+      "exit_code": 1,
+      "name": "before",
+      "stderr_sha256": "01d8e56340ce7cb839f1d1cd18c8895bb64520e6a5947a47c2f1a5ca359d80b2",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 197332879
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--crate-name",
+        "codex_utils_hia_native",
+        "--crate-type",
+        "lib",
+        "--edition=2024",
+        "--emit=metadata",
+        "--target=x86_64-unknown-linux-gnu",
+        "--error-format=json",
+        "--cfg",
+        "feature=\"hia-native\"",
+        "--cfg",
+        "feature=\"neuron-temporal-credit\"",
+        "/home/qian-qi/.hepta-cell-continuation-1d6d-20261220/hia_feature_cfg_probe_v1/result-v1/after/codex-rs/utils/hia-native/src/lib.rs",
+        "-o",
+        "/home/qian-qi/.hepta-cell-continuation-1d6d-20261220/hia_feature_cfg_probe_v1/result-v1/after.rmeta"
+      ],
+      "cwd": "/home/qian-qi/.hepta-cell-continuation-1d6d-20261220/hia_feature_cfg_probe_v1/result-v1",
+      "exit_code": 0,
+      "name": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 52298255
+    }
+  ],
+  "full_cargo_build": false,
+  "hia_native_execution": false,
+  "hia_native_link": false,
+  "input_pins": {
+    "Cargo.toml": {
+      "bytes": 1587,
+      "git_blob": "162b2d0c7247bceb3aa6f0fc9a63dc5833e13ef7",
+      "sha256": "f3fc519e871262802575e0dd7fe09e31902b7fc68463c7561343711834411f0c"
+    },
+    "src/borrowed.rs": {
+      "bytes": 1583,
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a",
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    "src/lib.rs": {
+      "bytes": 8605,
+      "git_blob": "7df959da3ba75289a257f1dc1e53c63887239e49",
+      "sha256": "d75b5c09ced0f6c88e69b7a9f54c6882ab219978eb05fbe96ae4010d506cdf21"
+    },
+    "src/neuron_temporal_credit.rs": {
+      "bytes": 606,
+      "git_blob": "2b9f713d6c673651079ce4268007f85d7f0ce4bf",
+      "sha256": "c33fc9802c9786c223dce8f6c541434a40b6936b2c054d39c048170c25ea7f96"
+    }
+  },
+  "original_branch_changes": false,
+  "patch_sha256": "2b1bcca8aa23a087ea6811c14eedae48f9509181a1b5471dc86e37d4f633a7c4",
+  "production_qualification": false,
+  "repository_head": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+  "rustc_version": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n",
+  "schema": "hia-isolated-feature-rustc-metadata-v1",
+  "script_sha256": "df98c9de4f7fdabc5125fafab975d7ebe425350493d6da1324cb84df47261384",
+  "status": "PASS_CFG_METADATA_ONLY"
+}
