@@ -492,129 +492,125 @@ impl LocalLeaseOutbox {
                 "host-bound lease requires an explicit authority/owner/expiry binding".to_string(),
             ));
         }
-        let mut transaction = store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        let (latest, _) =
-            load_lease_chain(&mut transaction, &lease_id, store.owner_agent_id()).await?;
-        let (state, replay) = match latest {
-            None => {
-                if generation != 1 {
-                    return Err(LocalLeaseOutboxError::CasConflict(
-                        "first lease generation must be 1".to_string(),
-                    ));
-                }
-                let lease = append_lease(
-                    &mut transaction,
-                    &lease_id,
-                    store.owner_agent_id(),
-                    generation,
-                    &fencing_token,
-                    LocalLeaseState::Active,
-                    /*previous*/ None,
-                    binding.as_ref(),
-                )
-                .await?;
-                (lease, false)
-            }
-            Some(previous) => {
-                if previous.state == LocalLeaseState::Active
-                    && previous.owner_agent_id == *store.owner_agent_id()
-                    && previous.generation == generation
-                    && previous.fencing_token == fencing_token
-                    && previous.authority_epoch
-                        == binding.as_ref().map(|value| value.authority_epoch)
-                    && previous.owner_epoch == binding.as_ref().map(|value| value.owner_epoch)
-                    && previous.lease_expires_at_unix_seconds
-                        == binding
-                            .as_ref()
-                            .map(|value| value.lease_expires_at_unix_seconds)
-                {
-                    // Replaying an active acquisition is a reopen boundary:
-                    // do not hand a caller a writable handle until the
-                    // historical event and outbox journals have both been
-                    // verified under this same write transaction.  Otherwise
-                    // a damaged child chain can be hidden behind a successful
-                    // `Replay` result until a later operation (or, worse,
-                    // mistaken as a fresh writer by a host).
-                    let events =
-                        verify_event_chain(&mut transaction, &lease_id, store.owner_agent_id())
-                            .await?;
-                    let outbox =
-                        verify_outbox_chain(&mut transaction, &lease_id, store.owner_agent_id())
-                            .await?;
-                    verify_event_outbox_pairing(&events, &outbox)?;
-                    (previous, true)
-                } else {
-                    if generation <= previous.generation {
-                        return Err(LocalLeaseOutboxError::StaleFence(format!(
-                            "requested generation {} is not newer than {}",
-                            generation, previous.generation
-                        )));
-                    }
-                    if generation != previous.generation + 1 {
-                        return Err(LocalLeaseOutboxError::CasConflict(format!(
-                            "generation must advance from {} to {}",
-                            previous.generation,
-                            previous.generation + 1
-                        )));
-                    }
-                    if previous.state == LocalLeaseState::Active {
+        let mut transaction = store.begin_write_transaction().await?;
+        let result: Result<_, LocalLeaseOutboxError> = async {
+            let (latest, _) =
+                load_lease_chain(transaction.transaction(), &lease_id, store.owner_agent_id()).await?;
+            let (state, replay) = match latest {
+                None => {
+                    if generation != 1 {
                         return Err(LocalLeaseOutboxError::CasConflict(
-                            "cannot advance an active lease before release or rollback".to_string(),
+                            "first lease generation must be 1".to_string(),
                         ));
                     }
-                    if fencing_token_seen(&mut transaction, &lease_id, &fencing_token).await? {
-                        return Err(LocalLeaseOutboxError::CasConflict(
-                            "fencing token was already used by this lease".to_string(),
-                        ));
-                    }
-                    if enforce_host_epoch_cas {
-                        let binding = binding.as_ref().ok_or_else(|| {
-                            LocalLeaseOutboxError::Invalid(
-                                "host-bound lease requires an explicit authority/owner/expiry binding"
-                                    .to_string(),
-                            )
-                        })?;
-                        let previous_binding = prior_binding(&previous).ok_or_else(|| {
-                            LocalLeaseOutboxError::CasConflict(
-                                "host-bound lease cannot advance from an unbound head".to_string(),
-                            )
-                        })?;
-                        binding.validate_host_successor(Some(&previous_binding))?;
-                    }
-                    // A successor generation carries the same append-only
-                    // child journals under this lease id.  Validate them
-                    // before appending a new head so takeover cannot bury a
-                    // corrupt historical event/outbox chain.
-                    let events =
-                        verify_event_chain(&mut transaction, &lease_id, store.owner_agent_id())
-                            .await?;
-                    let outbox =
-                        verify_outbox_chain(&mut transaction, &lease_id, store.owner_agent_id())
-                            .await?;
-                    verify_event_outbox_pairing(&events, &outbox)?;
                     let lease = append_lease(
-                        &mut transaction,
+                        transaction.transaction(),
                         &lease_id,
                         store.owner_agent_id(),
                         generation,
                         &fencing_token,
                         LocalLeaseState::Active,
-                        Some(&previous),
+                        /*previous*/ None,
                         binding.as_ref(),
                     )
                     .await?;
                     (lease, false)
                 }
-            }
-        };
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+                Some(previous) => {
+                    if previous.state == LocalLeaseState::Active
+                        && previous.owner_agent_id == *store.owner_agent_id()
+                        && previous.generation == generation
+                        && previous.fencing_token == fencing_token
+                        && previous.authority_epoch
+                            == binding.as_ref().map(|value| value.authority_epoch)
+                        && previous.owner_epoch == binding.as_ref().map(|value| value.owner_epoch)
+                        && previous.lease_expires_at_unix_seconds
+                            == binding
+                                .as_ref()
+                                .map(|value| value.lease_expires_at_unix_seconds)
+                    {
+                        // Replaying an active acquisition is a reopen boundary:
+                        // do not hand a caller a writable handle until the
+                        // historical event and outbox journals have both been
+                        // verified under this same write transaction.  Otherwise
+                        // a damaged child chain can be hidden behind a successful
+                        // `Replay` result until a later operation (or, worse,
+                        // mistaken as a fresh writer by a host).
+                        let events =
+                            verify_event_chain(transaction.transaction(), &lease_id, store.owner_agent_id())
+                                .await?;
+                        let outbox =
+                            verify_outbox_chain(transaction.transaction(), &lease_id, store.owner_agent_id())
+                                .await?;
+                        verify_event_outbox_pairing(&events, &outbox)?;
+                        (previous, true)
+                    } else {
+                        if generation <= previous.generation {
+                            return Err(LocalLeaseOutboxError::StaleFence(format!(
+                                "requested generation {} is not newer than {}",
+                                generation, previous.generation
+                            )));
+                        }
+                        if generation != previous.generation + 1 {
+                            return Err(LocalLeaseOutboxError::CasConflict(format!(
+                                "generation must advance from {} to {}",
+                                previous.generation,
+                                previous.generation + 1
+                            )));
+                        }
+                        if previous.state == LocalLeaseState::Active {
+                            return Err(LocalLeaseOutboxError::CasConflict(
+                                "cannot advance an active lease before release or rollback".to_string(),
+                            ));
+                        }
+                        if fencing_token_seen(transaction.transaction(), &lease_id, &fencing_token).await? {
+                            return Err(LocalLeaseOutboxError::CasConflict(
+                                "fencing token was already used by this lease".to_string(),
+                            ));
+                        }
+                        if enforce_host_epoch_cas {
+                            let binding = binding.as_ref().ok_or_else(|| {
+                                LocalLeaseOutboxError::Invalid(
+                                    "host-bound lease requires an explicit authority/owner/expiry binding"
+                                        .to_string(),
+                                )
+                            })?;
+                            let previous_binding = prior_binding(&previous).ok_or_else(|| {
+                                LocalLeaseOutboxError::CasConflict(
+                                    "host-bound lease cannot advance from an unbound head".to_string(),
+                                )
+                            })?;
+                            binding.validate_host_successor(Some(&previous_binding))?;
+                        }
+                        // A successor generation carries the same append-only
+                        // child journals under this lease id.  Validate them
+                        // before appending a new head so takeover cannot bury a
+                        // corrupt historical event/outbox chain.
+                        let events =
+                            verify_event_chain(transaction.transaction(), &lease_id, store.owner_agent_id())
+                                .await?;
+                        let outbox =
+                            verify_outbox_chain(transaction.transaction(), &lease_id, store.owner_agent_id())
+                                .await?;
+                        verify_event_outbox_pairing(&events, &outbox)?;
+                        let lease = append_lease(
+                            transaction.transaction(),
+                            &lease_id,
+                            store.owner_agent_id(),
+                            generation,
+                            &fencing_token,
+                            LocalLeaseState::Active,
+                            Some(&previous),
+                            binding.as_ref(),
+                        )
+                        .await?;
+                        (lease, false)
+                    }
+                }
+            };
+            Ok((state, replay))
+        }.await;
+        let (state, replay) = transaction.finish(result).await?;
         let handle = Self::from_lease(store, &state)?;
         Ok(if replay {
             LocalLeaseAcquire::Replay(handle)
@@ -778,64 +774,63 @@ impl LocalLeaseOutbox {
             ));
         }
 
-        let mut transaction = store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        let (latest, _) =
-            load_lease_chain(&mut transaction, &lease_id, store.owner_agent_id()).await?;
-        let Some(previous) = latest else {
-            return Err(LocalLeaseOutboxError::CasConflict(
-                "cannot advance a missing lease".to_string(),
-            ));
-        };
-        if previous.lease_sequence != expected_head.lease_sequence
-            || previous.owner_agent_id != expected_head.owner_agent_id
-            || previous.generation != expected_head.generation
-            || previous.fencing_token != expected_head.fencing_token
-            || previous.state != expected_head.state
-            || previous.previous_sha256 != expected_head.previous_sha256
-            || previous.lease_sha256 != expected_head.lease_sha256
-        {
-            return Err(LocalLeaseOutboxError::CasConflict(
-                "expected lease head no longer matches the current append-only head".to_string(),
-            ));
-        }
-        if fencing_token_seen(&mut transaction, &lease_id, &fencing_token).await? {
-            return Err(LocalLeaseOutboxError::CasConflict(
-                "fencing token was already used by this lease".to_string(),
-            ));
-        }
-        if enforce_host_epoch_cas {
-            let binding = binding.as_ref().ok_or_else(|| {
-                LocalLeaseOutboxError::Invalid(
-                    "host-bound lease requires an explicit authority/owner/expiry binding"
+        let mut transaction = store.begin_write_transaction().await?;
+        let result: Result<_, LocalLeaseOutboxError> = async {
+            let (latest, _) =
+                load_lease_chain(transaction.transaction(), &lease_id, store.owner_agent_id())
+                    .await?;
+            let Some(previous) = latest else {
+                return Err(LocalLeaseOutboxError::CasConflict(
+                    "cannot advance a missing lease".to_string(),
+                ));
+            };
+            if previous.lease_sequence != expected_head.lease_sequence
+                || previous.owner_agent_id != expected_head.owner_agent_id
+                || previous.generation != expected_head.generation
+                || previous.fencing_token != expected_head.fencing_token
+                || previous.state != expected_head.state
+                || previous.previous_sha256 != expected_head.previous_sha256
+                || previous.lease_sha256 != expected_head.lease_sha256
+            {
+                return Err(LocalLeaseOutboxError::CasConflict(
+                    "expected lease head no longer matches the current append-only head"
                         .to_string(),
-                )
-            })?;
-            let previous_binding = prior_binding(&previous).ok_or_else(|| {
-                LocalLeaseOutboxError::CasConflict(
-                    "host-bound lease cannot advance from an unbound head".to_string(),
-                )
-            })?;
-            binding.validate_host_successor(Some(&previous_binding))?;
+                ));
+            }
+            if fencing_token_seen(transaction.transaction(), &lease_id, &fencing_token).await? {
+                return Err(LocalLeaseOutboxError::CasConflict(
+                    "fencing token was already used by this lease".to_string(),
+                ));
+            }
+            if enforce_host_epoch_cas {
+                let binding = binding.as_ref().ok_or_else(|| {
+                    LocalLeaseOutboxError::Invalid(
+                        "host-bound lease requires an explicit authority/owner/expiry binding"
+                            .to_string(),
+                    )
+                })?;
+                let previous_binding = prior_binding(&previous).ok_or_else(|| {
+                    LocalLeaseOutboxError::CasConflict(
+                        "host-bound lease cannot advance from an unbound head".to_string(),
+                    )
+                })?;
+                binding.validate_host_successor(Some(&previous_binding))?;
+            }
+            let lease = append_lease(
+                transaction.transaction(),
+                &lease_id,
+                store.owner_agent_id(),
+                generation,
+                &fencing_token,
+                LocalLeaseState::Active,
+                Some(&previous),
+                binding.as_ref(),
+            )
+            .await?;
+            Ok(lease)
         }
-        let lease = append_lease(
-            &mut transaction,
-            &lease_id,
-            store.owner_agent_id(),
-            generation,
-            &fencing_token,
-            LocalLeaseState::Active,
-            Some(&previous),
-            binding.as_ref(),
-        )
-        .await?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        .await;
+        let lease = transaction.finish(result).await?;
         Ok(LocalLeaseAcquire::Acquired(Self::from_lease(
             store, &lease,
         )?))
