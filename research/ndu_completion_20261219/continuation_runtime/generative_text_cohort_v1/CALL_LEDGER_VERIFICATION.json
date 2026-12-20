@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.ndu.cohort96-original-call-ledger-verification.v1",
+  "passed": true,
+  "source_commit": "4e64578318ccb55bbe2b5f2a1a1d719148a93ae3",
+  "original_request_id": "ndu-independent-text-ec2b-20261219-v1",
+  "original_adapter_job_id": "be06ba52-f7e1-4214-be10-fdf1157b9a75",
+  "records_joined_to_attempts": 192,
+  "duplicate_packet_action_pairs": 0,
+  "missing_packet_action_pairs": 0,
+  "raw_text_digests_verified": 192,
+  "predeclared_seeds_verified": 192,
+  "records_per_split": {
+    "train": 64,
+    "calibration": 64,
+    "sealed_test": 64
+  },
+  "attempt_counts": {
+    "dispatch_intents": 192,
+    "synchronized_completed_calls": 192,
+    "output_retained_calls": 192
+  },
+  "unknown_calls": 0,
+  "actual_call_costs": {
+    "calls": 192,
+    "input_tokens": 15631,
+    "output_tokens": 1518,
+    "generation_call_wall_seconds": 69.32523697200043,
+    "cuda_event_span_milliseconds": 67316.13509368896
+  },
+  "by_split": {
+    "train": {
+      "calls": 64,
+      "input_tokens": 5207,
+      "output_tokens": 513,
+      "generation_call_wall_seconds": 27.561704900000336,
+      "cuda_event_span_milliseconds": 26926.727966308594
+    },
+    "calibration": {
+      "calls": 64,
+      "input_tokens": 5205,
+      "output_tokens": 492,
+      "generation_call_wall_seconds": 20.341254965000303,
+      "cuda_event_span_milliseconds": 19685.266006469727
+    },
+    "sealed_test": {
+      "calls": 64,
+      "input_tokens": 5219,
+      "output_tokens": 513,
+      "generation_call_wall_seconds": 21.422277106999786,
+      "cuda_event_span_milliseconds": 20704.141120910645
+    }
+  },
+  "by_action": {
+    "initial": {
+      "calls": 96,
+      "input_tokens": 6693,
+      "output_tokens": 767,
+      "generation_call_wall_seconds": 37.9595151179999,
+      "cuda_event_span_milliseconds": 36932.475662231445
+    },
+    "refine": {
+      "calls": 96,
+      "input_tokens": 8938,
+      "output_tokens": 751,
+      "generation_call_wall_seconds": 31.365721854000526,
+      "cuda_event_span_milliseconds": 30383.65943145752
+    }
+  },
+  "runtime_wall_seconds": 118.46279860300007,
+  "runtime_download_seconds": 14.588635371999999,
+  "runtime_model_load_seconds": 13.242731147000029,
+  "peak_cuda_allocated_bytes": 1224882688,
+  "runtime_released": true,
+  "release_submit_attempts": 1,
+  "targets_read_by_this_verifier": false,
+  "model_calls_performed_by_this_verifier": 0,
+  "quality_metrics_computed": false,
+  "outputs_identity": {
+    "bytes": 250596,
+    "sha256": "71d4ebc88a51671a96ed7595f736778dc0b633d9c5e06e5f25ed56df2b327067"
+  },
+  "runtime_identity": {
+    "bytes": 90913,
+    "sha256": "50c297211658ccb409e660589c7b349ad23573e6c883d37700cafd8f3ff3c844"
+  },
+  "verifier_identity": {
+    "bytes": 7370,
+    "sha256": "2453cc2a23cb731a2a1115c873a9a56270b906323f83e18f33064eb001717eed"
+  }
+}
