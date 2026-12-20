@@ -9,6 +9,7 @@ mod generation_bound;
 mod generator;
 mod memory_cell;
 mod memory_cell_shadow;
+mod meta_network;
 mod v2;
 
 pub use memory_cell::MemorySourceVerifierV1;
@@ -97,6 +98,18 @@ pub use generator::build_candidate_union_from_generated;
 pub use generator::compile_cue;
 pub use generator::recall_generated;
 pub use generator::recall_generated_with_engram;
+pub use meta_network::MemoryMetaBatchErrorV1;
+pub use meta_network::MemoryMetaCellTickSpecV1;
+pub use meta_network::MemoryMetaEvidenceLookupV1;
+pub use meta_network::MemoryMetaPreTickPlanV1;
+pub use meta_network::MemoryMetaPreselectedShadowV1;
+pub use meta_network::MemoryMetaRecordLookupV1;
+pub use meta_network::MemoryMetaShadowBatchV1;
+pub use meta_network::plan_memory_meta_pre_ticks_shadow_v1;
+pub use meta_network::run_memory_meta_batch_shadow_v1;
+pub use meta_network::run_memory_meta_preselected_evidence_checked_shadow_v1;
+pub use meta_network::run_memory_meta_preselected_record_checked_shadow_v1;
+pub use meta_network::run_memory_meta_preselected_shadow_v1;
 pub use v2::RetrievalReceiptV2;
 pub use v2::retrieve_v2;
 

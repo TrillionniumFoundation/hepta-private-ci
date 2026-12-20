@@ -520,3 +520,64 @@ pub(crate) fn revoke_registry(
         )
         .expect("final-use revocation");
 }
+
+#[test]
+fn prompt_compilation_diagnostics_use_stable_categories() {
+    let error = PromptRegistryCompilationErrorV2::Pipeline(PromptPipelineErrorV1::Registry(
+        "an opaque nested diagnostic".to_owned(),
+    ));
+    assert_eq!(format!("{error}"), "Pipeline");
+    assert_eq!(format!("{error:?}"), "Pipeline");
+    assert_eq!(format!("{error:#?}"), "Pipeline");
+}
+
+#[test]
+fn qualified_prompt_compilation_diagnostics_redact_extended_variants() {
+    let detail = "opaque admission detail supplied by a component";
+    for (error, category) in [
+        (
+            PromptRegistryCompilationErrorV2::Optimizer(detail.to_owned()),
+            "Optimizer",
+        ),
+        (
+            PromptRegistryCompilationErrorV2::ExerciseRejected(PromptExerciseActionV1::Wait),
+            "ExerciseRejected",
+        ),
+        (
+            PromptRegistryCompilationErrorV2::EmptySelection,
+            "EmptySelection",
+        ),
+        (
+            PromptRegistryCompilationErrorV2::IncompleteRegistryRead(17),
+            "IncompleteRegistryRead",
+        ),
+        (
+            PromptRegistryCompilationErrorV2::DuplicateAdmission(detail.to_owned()),
+            "DuplicateAdmission",
+        ),
+        (
+            PromptRegistryCompilationErrorV2::MissingAdmission(detail.to_owned()),
+            "MissingAdmission",
+        ),
+        (
+            PromptRegistryCompilationErrorV2::AdmissionSetMismatch,
+            "AdmissionSetMismatch",
+        ),
+        (
+            PromptRegistryCompilationErrorV2::AdmissionBindingMismatch(detail.to_owned()),
+            "AdmissionBindingMismatch",
+        ),
+        (
+            PromptRegistryCompilationErrorV2::UnsupportedPromptRole(detail.to_owned()),
+            "UnsupportedPromptRole",
+        ),
+        (
+            PromptRegistryCompilationErrorV2::SerializedPayloadNotUtf8,
+            "SerializedPayloadNotUtf8",
+        ),
+    ] {
+        assert_eq!(format!("{error}"), category);
+        assert_eq!(format!("{error:?}"), category);
+        assert_eq!(format!("{error:#?}"), category);
+    }
+}

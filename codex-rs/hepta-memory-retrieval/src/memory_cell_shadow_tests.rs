@@ -407,3 +407,6 @@ fn shadow_runtime_preserves_ood_evidence_on_abstention() {
     assert_eq!(result.receipt.ood_ppm, 1_000_000);
     assert!(result.receipt.successor_checkpoint_digest.is_none());
 }
+
+#[path = "memory_meta_network_tests.rs"]
+mod meta_network;

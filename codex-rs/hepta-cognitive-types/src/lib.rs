@@ -17,6 +17,7 @@ mod memory_cell_shadow;
 mod memory_cell_values;
 mod memory_inventory;
 mod memory_inventory_values;
+pub mod memory_meta_network;
 pub mod meta_network;
 pub mod meta_network_evidence;
 pub mod registry;

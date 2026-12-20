@@ -763,6 +763,7 @@ fn cancellation_deadline_overflow_preserves_dispatched_run() {
         Err(AgentRunError::ArithmeticOverflow)
     );
     assert_eq!(coordinator.run("run.1"), before);
+    assert!(coordinator.admissions_open());
     assert_eq!(
         coordinator.begin_drain(now_ms, "agentd_draining"),
         Err(AgentRunError::ArithmeticOverflow)

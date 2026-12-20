@@ -4,6 +4,162 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
+fn historical_credit_inputs(
+    writer: &LedgerWriter,
+    episode: &Episode,
+) -> (CreditAllocationBatchV1, SignedLearningEvidenceV1) {
+    let mut batch = credit_batch();
+    batch.outcome_id = episode.outcome.outcome_id.clone();
+    batch.terminal_outcome = must(episode.outcome.value.ok_or("terminal fixture"));
+    batch.allocations[1].credit = FixedQ32::from_raw(/*raw*/ 30);
+    let canonical = must(finalize_credit_batch(batch.clone(), /*now*/ 50));
+    let evidence = sign(
+        writer.verifier(),
+        "allocator",
+        LearningEvidenceRoleV1::CreditAllocator,
+        &credit_batch_signing_payload_v2(&batch, canonical.batch_digest),
+    );
+    (batch, evidence)
+}
+
+#[test]
+fn historical_credit_survives_expiry_and_cold_owner_reopen_without_writes() {
+    let fixture = Fixture::new();
+    let mut writer = fixture.writer();
+    let episode = append_episode(&mut writer);
+    let (batch, evidence) = historical_credit_inputs(&writer, &episode);
+    let predecessor = episode.outcome_receipt.chain_digest;
+    let absent = persistent_state(&mut writer);
+    assert_eq!(
+        must(writer.historical_credit_batch_receipt(predecessor, &batch, &evidence)),
+        None
+    );
+    assert_eq!(persistent_state(&mut writer), absent);
+    let appended =
+        must(writer.append_credit_batch(predecessor, batch.clone(), &evidence, /*now*/ 50));
+    let expected = expected_history(
+        &writer,
+        &appended,
+        HistoricalAppendStateV1::WitnessAcknowledged,
+    );
+    let before = persistent_state(&mut writer);
+    assert!(matches!(
+        writer.append_credit_batch(predecessor, batch.clone(), &evidence, /*now*/ 101),
+        Err(ProductionLedgerError::Causal(
+            CausalV2Error::AuthenticationWindow
+        ))
+    ));
+    assert_eq!(
+        must(writer.historical_credit_batch_receipt(predecessor, &batch, &evidence)),
+        Some(expected.clone())
+    );
+    assert_eq!(persistent_state(&mut writer), before);
+    drop(writer);
+    let mut writer = reopen(&fixture, /*readonly_witness*/ false);
+    assert_eq!(persistent_state(&mut writer), before);
+    assert_eq!(
+        must(writer.historical_credit_batch_receipt(predecessor, &batch, &evidence)),
+        Some(expected)
+    );
+    assert_eq!(persistent_state(&mut writer), before);
+}
+
+#[test]
+fn historical_credit_preserves_canonical_order_and_complete_original_evidence() {
+    let fixture = Fixture::new();
+    let mut writer = fixture.writer();
+    let episode = append_episode(&mut writer);
+    let (batch, evidence) = historical_credit_inputs(&writer, &episode);
+    let predecessor = episode.outcome_receipt.chain_digest;
+    let appended =
+        must(writer.append_credit_batch(predecessor, batch.clone(), &evidence, /*now*/ 50));
+    let before = persistent_state(&mut writer);
+    let expected = expected_history(
+        &writer,
+        &appended,
+        HistoricalAppendStateV1::WitnessAcknowledged,
+    );
+    let mut permuted = batch.clone();
+    permuted.allocations.reverse();
+    assert_eq!(
+        must(writer.historical_credit_batch_receipt(predecessor, &permuted, &evidence)),
+        Some(expected)
+    );
+    assert!(
+        writer
+            .historical_credit_batch_receipt(digest("different-predecessor"), &batch, &evidence)
+            .is_err()
+    );
+    let mut changed = batch.clone();
+    changed.allocator.expires_at += 1;
+    assert!(
+        writer
+            .historical_credit_batch_receipt(predecessor, &changed, &evidence)
+            .is_err()
+    );
+    changed = batch.clone();
+    changed.allocations[0].credit = FixedQ32::from_raw(/*raw*/ 61);
+    changed.allocations[1].credit = FixedQ32::from_raw(/*raw*/ 29);
+    assert!(
+        writer
+            .historical_credit_batch_receipt(predecessor, &changed, &evidence)
+            .is_err()
+    );
+    let mut altered_evidence = evidence.clone();
+    altered_evidence.signature[0] ^= 1;
+    assert!(
+        writer
+            .historical_credit_batch_receipt(predecessor, &batch, &altered_evidence)
+            .is_err()
+    );
+    assert_eq!(persistent_state(&mut writer), before);
+}
+
+#[cfg(unix)]
+#[test]
+fn historical_credit_keeps_post_commit_witness_failure_unacknowledged_after_reopen() {
+    let fixture = Fixture::new();
+    let mut writer = fixture.writer();
+    let episode = append_episode(&mut writer);
+    let (batch, evidence) = historical_credit_inputs(&writer, &episode);
+    let predecessor = episode.outcome_receipt.chain_digest;
+    drop(writer);
+    let mut writer = reopen(&fixture, /*readonly_witness*/ true);
+    let committed =
+        match writer.append_credit_batch(predecessor, batch.clone(), &evidence, /*now*/ 50) {
+            Err(ProductionLedgerError::IndeterminateAfterLedgerCommit { receipt, .. }) => receipt,
+            other => panic!("readonly witness must refuse after credit commit: {other:?}"),
+        };
+    let poisoned = persistent_state(&mut writer);
+    assert!(matches!(
+        writer.historical_credit_batch_receipt(predecessor, &batch, &evidence),
+        Err(ProductionLedgerError::Durable(DurableLedgerError::Poisoned))
+    ));
+    assert_eq!(persistent_state(&mut writer), poisoned);
+    drop(writer);
+    let mut writer = reopen(&fixture, /*readonly_witness*/ false);
+    let before = persistent_state(&mut writer);
+    assert_eq!(must(writer.witness_frontier()).anchor.sequence, 2);
+    assert_eq!(must(writer.snapshot()).records().len(), 3);
+    assert_eq!(
+        must(writer.historical_credit_batch_receipt(predecessor, &batch, &evidence)),
+        Some(expected_history(
+            &writer,
+            &committed,
+            HistoricalAppendStateV1::LedgerCommittedUnacknowledged,
+        ))
+    );
+    assert!(matches!(
+        writer.append_credit_batch(predecessor, batch, &evidence, /*now*/ 101),
+        Err(ProductionLedgerError::Causal(
+            CausalV2Error::AuthenticationWindow
+        ))
+    ));
+    assert_eq!(persistent_state(&mut writer), before);
+    assert_eq!(before.0, poisoned.0);
+    assert_eq!(before.1, poisoned.1);
+}
+
 struct Episode {
     decision: ProductionDecisionV2,
     decision_evidence: SignedLearningEvidenceV1,

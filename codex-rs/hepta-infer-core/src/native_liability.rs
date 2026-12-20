@@ -65,6 +65,7 @@ impl DurableInferenceControl {
         self.journal_bytes
             .checked_add(self.capture.pending_response_bytes())
             .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.neuron.pending_receipt_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
             .ok_or(Error::ArithmeticOverflow)
     }
@@ -74,6 +75,7 @@ impl DurableInferenceControl {
         (encoded.len() as u64)
             .checked_add(self.capture.pending_response_bytes())
             .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.neuron.pending_receipt_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
             .and_then(|bytes| bytes.checked_add(native_reserved))
             .ok_or(Error::ArithmeticOverflow)
@@ -97,6 +99,25 @@ impl DurableInferenceControl {
         generation_reserved: u64,
         native_reserved: u64,
     ) -> Result<bool, Error> {
+        self.append_fits_with_complete_liabilities(
+            encoded,
+            pending_response_bytes,
+            pending_material_bytes,
+            generation_reserved,
+            native_reserved,
+            self.neuron.pending_receipt_bytes(),
+        )
+    }
+
+    pub(super) fn append_fits_with_complete_liabilities(
+        &self,
+        encoded: &str,
+        pending_response_bytes: u64,
+        pending_material_bytes: u64,
+        generation_reserved: u64,
+        native_reserved: u64,
+        pending_neuron_bytes: u64,
+    ) -> Result<bool, Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
@@ -111,6 +132,7 @@ impl DurableInferenceControl {
             .checked_add(pending_response_bytes)
             .and_then(|bytes| bytes.checked_add(pending_material_bytes))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
+            .and_then(|bytes| bytes.checked_add(pending_neuron_bytes))
             .ok_or(Error::ArithmeticOverflow)?;
         let required = other_required
             .checked_add(native_reserved)
@@ -127,12 +149,14 @@ impl DurableInferenceControl {
             self.material.pending_completion_bytes(),
             self.generation.reserved_bytes()?,
             self.native.required_headroom_bytes()?,
+            self.neuron.pending_receipt_bytes(),
         ];
         let next = [
             pending_response_bytes,
             pending_material_bytes,
             generation_reserved,
             native_reserved,
+            pending_neuron_bytes,
         ];
         let mut released = 0_u64;
         for (before, after) in previous.into_iter().zip(next) {

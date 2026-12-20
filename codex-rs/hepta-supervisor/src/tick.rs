@@ -424,3 +424,7 @@ impl<D: ProcessDriver> Supervisor<D> {
 #[cfg(all(test, not(unix)))]
 #[path = "exit_finalization_tests.rs"]
 mod exit_finalization_tests;
+
+#[cfg(all(test, unix))]
+#[path = "exit_finalization_unix_tests.rs"]
+mod exit_finalization_unix_tests;

@@ -47,12 +47,18 @@ def binary_plan(packages):
     return [grouped[name] for name in sorted(grouped)]
 
 
-def build_commands(plan):
+def build_commands(plan, *, target=None, profile=None):
+    options = []
+    if target is not None:
+        options.extend(["--target", target])
+    if profile is not None:
+        options.extend(["--profile", profile])
     return [
         [
             "cargo",
             "build",
             "--locked",
+            *options,
             "-p",
             entry["package"],
             *[arg for name in entry["binaries"] for arg in ("--bin", name)],
@@ -70,7 +76,7 @@ def file_digest(path):
     return digest.hexdigest()
 
 
-def build_binaries(workspace, plan, record_output=None):
+def build_binaries(workspace, plan, record_output=None, *, target=None, profile=None):
     metadata = subprocess.run(
         ["cargo", "metadata", "--no-deps", "--format-version=1", "--locked"],
         cwd=workspace,
@@ -92,7 +98,7 @@ def build_binaries(workspace, plan, record_output=None):
     packages = {package["name"]: package for package in metadata["packages"]}
     artifacts = []
     for index, (entry, command) in enumerate(
-        zip(plan, build_commands(plan), strict=True)
+        zip(plan, build_commands(plan, target=target, profile=profile), strict=True)
     ):
         package = packages[entry["package"]]
         if (

@@ -8,6 +8,7 @@ impl DurableInferenceControl {
             .capture
             .pending_response_bytes()
             .saturating_add(self.material.pending_completion_bytes())
+            .saturating_add(self.neuron.pending_receipt_bytes())
             .saturating_add(self.generation.reserved_bytes().unwrap_or(u64::MAX))
             .saturating_add(self.native.required_headroom_bytes().unwrap_or(u64::MAX));
         JournalCapacityStatus {
@@ -37,7 +38,12 @@ impl DurableInferenceControl {
         }
         // These records authenticate earlier native cuts; preserve the current
         // refusal before creating either kind of maintenance artifact.
-        if !self.capture.records.is_empty() || !self.material.records.is_empty() {
+        // Feature records retain full facts but have no inline checkpoint form.
+        // Keep their original stream before creating maintenance artifacts.
+        if !self.capture.records.is_empty()
+            || !self.material.records.is_empty()
+            || !self.neuron.records.is_empty()
+        {
             return Err(Error::InvalidTransition);
         }
         let before_bytes = self.journal_bytes;

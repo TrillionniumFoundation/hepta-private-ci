@@ -66,18 +66,31 @@ pub struct NeuronBatchMetricV1 {
     pub measurements_mask: u8,
 }
 
+/// Read-only facts already present in the metrics WAL. An intent predecessor
+/// is a durability witness, not a grant or independent proof of authorization.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct NeuronRecordedExecutionV1 {
+    pub execution_digest: Digest32,
+    pub after_dispatch_intent: bool,
+}
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum PlanRecord {
     Intent(u32),
-    Complete,
+    Complete(NeuronRecordedExecutionV1),
 }
 
 impl PlanRecord {
-    fn may_follow(self, previous: Option<&Self>, request_count: u32) -> bool {
-        match previous {
-            None => true,
-            Some(Self::Intent(expected)) => self == Self::Complete && request_count == *expected,
-            Some(Self::Complete) => false,
+    fn following(self, previous: Option<&Self>, request_count: u32) -> Option<Self> {
+        match (self, previous) {
+            (record, None) => Some(record),
+            (Self::Complete(mut execution), Some(Self::Intent(expected)))
+                if request_count == *expected =>
+            {
+                execution.after_dispatch_intent = true;
+                Some(Self::Complete(execution))
+            }
+            _ => None,
         }
     }
 }
@@ -93,7 +106,10 @@ impl NeuronBatchMetricV1 {
     fn record(&self) -> Result<PlanRecord, NeuronMetricsErrorV1> {
         self.validate()?;
         if self.execution_digest != dispatch_intent_digest(self.plan_digest) {
-            return Ok(PlanRecord::Complete);
+            return Ok(PlanRecord::Complete(NeuronRecordedExecutionV1 {
+                execution_digest: self.execution_digest,
+                after_dispatch_intent: false,
+            }));
         }
         if self.elapsed_micros != 0
             || self.p95_micros != 0
@@ -175,7 +191,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
             header.extend_from_slice(&generation.get().to_be_bytes());
             file.seek(SeekFrom::Start(0))?;
             file.write_all(&header)?;
-            file.sync_data()?;
+            sync_metrics_file(&file)?;
             return Ok(Self {
                 file,
                 scope_digest,
@@ -263,10 +279,11 @@ impl NeuronMetricsGroupCommitWriterV1 {
                 lock_wait_micros: number(148)?,
                 measurements_mask: body[156],
             };
-            let record = event.record().map_err(|_| NeuronMetricsErrorV1::Corrupt)?;
-            if !record.may_follow(plans.get(&event.plan_digest), event.request_count) {
-                return Err(NeuronMetricsErrorV1::Corrupt);
-            }
+            let record = event
+                .record()
+                .map_err(|_| NeuronMetricsErrorV1::Corrupt)?
+                .following(plans.get(&event.plan_digest), event.request_count)
+                .ok_or(NeuronMetricsErrorV1::Corrupt)?;
             plans.insert(event.plan_digest, record);
             sequence = stored_sequence;
             head = checksum;
@@ -276,8 +293,11 @@ impl NeuronMetricsGroupCommitWriterV1 {
         let recovered = offset < size;
         if recovered {
             file.set_len(offset as u64)?;
-            file.sync_data()?;
         }
+        // A complete tail may have survived an uncertain previous sync.
+        // Confirm the replayed bytes through this same locked File before a
+        // healthy owner can expose durable execution facts. Errors return no owner.
+        sync_metrics_file(&file)?;
         file.seek(SeekFrom::End(0))?;
         Ok(Self {
             file,
@@ -338,9 +358,10 @@ impl NeuronMetricsGroupCommitWriterV1 {
             if matches!(record, PlanRecord::Intent(_)) != dispatch_intent {
                 return Err(NeuronMetricsErrorV1::InvalidEvent);
             }
-            if !record.may_follow(self.plans.get(&event.plan_digest), event.request_count)
-                || batch_plans.insert(event.plan_digest, record).is_some()
-            {
+            let record = record
+                .following(self.plans.get(&event.plan_digest), event.request_count)
+                .ok_or(NeuronMetricsErrorV1::DuplicatePlan)?;
+            if batch_plans.insert(event.plan_digest, record).is_some() {
                 return Err(NeuronMetricsErrorV1::DuplicatePlan);
             }
         }
@@ -387,7 +408,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
                 return Err(std::io::Error::other("metrics length drift"));
             }
             self.file.write_all(&buffer)?;
-            self.file.sync_data()
+            sync_metrics_file(&self.file)
         })();
         if result.is_err() {
             self.poisoned = true;
@@ -444,7 +465,23 @@ impl NeuronMetricsGroupCommitWriterV1 {
     }
 
     pub fn contains_committed_plan(&self, plan_digest: Digest32) -> bool {
-        self.plans.get(&plan_digest) == Some(&PlanRecord::Complete)
+        matches!(self.plans.get(&plan_digest), Some(PlanRecord::Complete(_)))
+    }
+
+    /// Query the exact committed numerical execution identity without appending
+    /// or dispatching. An unresolved intent returns None. A poisoned writer must
+    /// be reopened before it can supply facts for recovery.
+    pub fn recorded_execution(
+        &self,
+        plan_digest: Digest32,
+    ) -> Result<Option<NeuronRecordedExecutionV1>, NeuronMetricsErrorV1> {
+        if self.poisoned {
+            return Err(NeuronMetricsErrorV1::Poisoned);
+        }
+        Ok(match self.plans.get(&plan_digest) {
+            Some(PlanRecord::Complete(execution)) => Some(*execution),
+            Some(PlanRecord::Intent(_)) | None => None,
+        })
     }
 
     pub fn contains_recorded_plan(&self, plan_digest: Digest32) -> bool {
@@ -454,12 +491,58 @@ impl NeuronMetricsGroupCommitWriterV1 {
     pub fn completed_execution_count(&self) -> usize {
         self.plans
             .values()
-            .filter(|record| **record == PlanRecord::Complete)
+            .filter(|record| matches!(record, PlanRecord::Complete(_)))
             .count()
     }
 
     pub fn recovered_partial_tail(&self) -> bool {
         self.recovered_partial_tail
+    }
+}
+
+fn sync_metrics_file(file: &File) -> std::io::Result<()> {
+    #[cfg(test)]
+    sync_faults::reject_if_armed()?;
+    file.sync_data()
+}
+
+// This one-shot thread-local refusal is absent from production. It exercises
+// the real write/replay boundary without claiming an OS or power-loss failure.
+#[cfg(test)]
+mod sync_faults {
+    use std::cell::Cell;
+
+    std::thread_local! {
+        static REJECT_NEXT: Cell<bool> = const { Cell::new(false) };
+    }
+
+    pub(super) struct RejectNext;
+
+    impl RejectNext {
+        pub(super) fn arm() -> Self {
+            REJECT_NEXT.with(|state| {
+                assert!(!state.replace(true), "metrics sync refusal already armed");
+            });
+            Self
+        }
+
+        pub(super) fn was_consumed(&self) -> bool {
+            REJECT_NEXT.with(|state| !state.get())
+        }
+    }
+
+    impl Drop for RejectNext {
+        fn drop(&mut self) {
+            REJECT_NEXT.with(|state| state.set(false));
+        }
+    }
+
+    pub(super) fn reject_if_armed() -> std::io::Result<()> {
+        if REJECT_NEXT.with(|state| state.replace(false)) {
+            Err(std::io::Error::other("controlled metrics sync rejection"))
+        } else {
+            Ok(())
+        }
     }
 }
 
@@ -472,3 +555,7 @@ impl Drop for NeuronMetricsGroupCommitWriterV1 {
 #[cfg(test)]
 #[path = "metrics_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "metrics_recovery_tests.rs"]
+mod recovery_tests;

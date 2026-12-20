@@ -285,7 +285,6 @@ const fn prompt_role_code(role: PromptRoleV2) -> u8 {
     }
 }
 
-#[derive(Debug)]
 pub enum PromptRegistryCompilationErrorV2 {
     Registry(DurableRegistryError),
     Pipeline(PromptPipelineErrorV1),
@@ -304,9 +303,32 @@ pub enum PromptRegistryCompilationErrorV2 {
     Integrity,
 }
 
+impl fmt::Debug for PromptRegistryCompilationErrorV2 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Display::fmt(self, formatter)
+    }
+}
+
 impl fmt::Display for PromptRegistryCompilationErrorV2 {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(formatter, "{self:?}")
+        // Callers can match typed variants; diagnostics never render opaque details.
+        formatter.write_str(match self {
+            Self::Registry(_) => "Registry",
+            Self::Pipeline(_) => "Pipeline",
+            Self::Context(_) => "Context",
+            Self::Optimizer(_) => "Optimizer",
+            Self::ExerciseRejected(_) => "ExerciseRejected",
+            Self::EmptySelection => "EmptySelection",
+            Self::IncompleteRegistryRead(_) => "IncompleteRegistryRead",
+            Self::DuplicateAdmission(_) => "DuplicateAdmission",
+            Self::MissingAdmission(_) => "MissingAdmission",
+            Self::AdmissionSetMismatch => "AdmissionSetMismatch",
+            Self::AdmissionBindingMismatch(_) => "AdmissionBindingMismatch",
+            Self::UnsupportedPromptRole(_) => "UnsupportedPromptRole",
+            Self::SerializedPayloadNotUtf8 => "SerializedPayloadNotUtf8",
+            Self::ProfileMismatch => "ProfileMismatch",
+            Self::Integrity => "Integrity",
+        })
     }
 }
 

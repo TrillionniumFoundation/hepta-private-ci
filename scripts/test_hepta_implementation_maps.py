@@ -370,9 +370,7 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
             self.verify()
         result = self.migrate(["alpha"])
         self.assertEqual(result["migrated"], 1)
-        self.assertEqual(
-            result["maps"], ["docs/modules/alpha/IMPLEMENTATION_MAP.json"]
-        )
+        self.assertEqual(result["maps"], ["docs/modules/alpha/IMPLEMENTATION_MAP.json"])
         expected = copy.deepcopy(before_row)
         expected["exactSourceEvidence"]["entries"][1]["blobSha"] = self.git(
             "rev-parse", f"HEAD:{manifest_path}"

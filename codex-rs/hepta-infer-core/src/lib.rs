@@ -42,6 +42,7 @@ pub use neuron_feature::build_neuron_feature_receipt_v1;
 pub use neuron_feature::build_neuron_feature_receipt_view_v1;
 pub use neuron_feature::neuron_feature_request_digest_v1;
 pub use neuron_feature::neuron_feature_request_view_digest_v1;
+pub use neuron_feature::neuron_feature_runtime_tuple_digest_v1;
 pub use neuron_feature::verify_neuron_feature_receipt_v1;
 pub use neuron_feature::verify_neuron_feature_receipt_view_v1;
 

@@ -4,19 +4,19 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'scripts/tests/test_hepta_ci_dependencies.py'
-      - 'scripts/hepta_ci_dependencies.py'
-      - 'scripts/hepta_ci_scope.py'
-      - 'scripts/hepta_ci_runtime_binaries.py'
-      - 'scripts/hepta_ci_module_paths.py'
-      - 'scripts/hepta_ci_exec.py'
-      - 'codex-rs/Cargo.toml'
-      - 'codex-rs/Cargo.lock'
-      - 'codex-rs/rust-toolchain.toml'
-      - 'codex-rs/core/src/client.rs'
-      - 'codex-rs/core/src/client_tests.rs'
-      - 'codex-rs/core/src/client_provider_policy_tests.rs'
-      - '.github/workflows/hepta-p0-global-ci-regression.yml'
+      - "scripts/tests/test_hepta_ci_dependencies.py"
+      - "scripts/hepta_ci_dependencies.py"
+      - "scripts/hepta_ci_scope.py"
+      - "scripts/hepta_ci_runtime_binaries.py"
+      - "scripts/hepta_ci_module_paths.py"
+      - "scripts/hepta_ci_exec.py"
+      - "codex-rs/Cargo.toml"
+      - "codex-rs/Cargo.lock"
+      - "codex-rs/rust-toolchain.toml"
+      - "codex-rs/core/src/client.rs"
+      - "codex-rs/core/src/client_tests.rs"
+      - "codex-rs/core/src/client_provider_policy_tests.rs"
+      - ".github/workflows/hepta-p0-global-ci-regression.yml"
 
 permissions:
   contents: read
@@ -47,7 +47,7 @@ jobs:
       run:
         working-directory: codex-rs
     env:
-      CARGO_INCREMENTAL: '0'
+      CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:

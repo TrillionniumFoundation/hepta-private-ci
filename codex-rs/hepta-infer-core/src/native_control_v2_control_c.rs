@@ -255,6 +255,25 @@ impl DurableInferenceControl {
         if next_active.len() as u64 > super::MAX_JOURNAL_BYTES {
             return Err(Error::CapacityExceeded);
         }
+        // A checkpoint reference can grow an otherwise retained non-native
+        // stream. Preserve exactly the pending budgets enforced by cold replay
+        // before opening or replacing the active generation. Historical native
+        // overcommit remains governed by its existing component rules.
+        let generation_reserved = self.generation.reserved_bytes()?;
+        let reserved = self
+            .capture
+            .pending_response_bytes()
+            .checked_add(self.material.pending_completion_bytes())
+            .and_then(|bytes| bytes.checked_add(self.neuron.pending_receipt_bytes()))
+            .and_then(|bytes| bytes.checked_add(generation_reserved))
+            .ok_or(Error::ArithmeticOverflow)?;
+        if (next_active.len() as u64)
+            .checked_add(reserved)
+            .ok_or(Error::ArithmeticOverflow)?
+            > super::MAX_JOURNAL_BYTES
+        {
+            return Err(Error::CapacityExceeded);
+        }
 
         failpoint.hit(NativeMaintenanceStage::BeforeGenerationWrite)?;
         let temp_path = temporary_generation_path(&self.path, generation, now_unix_ms);

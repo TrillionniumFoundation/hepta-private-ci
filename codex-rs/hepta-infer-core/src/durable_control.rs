@@ -40,6 +40,9 @@ pub mod capture;
 pub mod material;
 #[path = "native_control.rs"]
 pub mod native;
+#[path = "neuron_feature_journal.rs"]
+mod neuron;
+pub use neuron::NeuronFeatureJournalRecordV1;
 
 const MAX_RECORDS: usize = 16_384;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
@@ -229,6 +232,7 @@ pub struct DurableInferenceControl {
     native: native::NativeJournal,
     generation: generation::GenerationJournal,
     capture: capture::NativeCaptureJournal,
+    neuron: neuron::NeuronFeatureJournal,
     material: material::NativeTurnMaterialJournal,
     capacity: usize,
     journal_bytes: u64,
@@ -305,6 +309,7 @@ impl DurableInferenceControl {
         let mut native = native::NativeJournal::default();
         let mut generation = generation::GenerationJournal::default();
         let mut capture = capture::NativeCaptureJournal::default();
+        let mut neuron = neuron::NeuronFeatureJournal::default();
         let mut material = material::NativeTurnMaterialJournal::default();
         let mut reader = BufReader::new(file.try_clone()?);
         let mut journal_bytes = 0_u64;
@@ -347,6 +352,8 @@ impl DurableInferenceControl {
                 native.replay(json)?;
             } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
                 capture.replay(json, &native.records)?;
+            } else if let Some(json) = line.strip_prefix(neuron::JOURNAL_PREFIX) {
+                neuron.replay(json, &records)?;
             } else if let Some(json) = line.strip_prefix(material::JOURNAL_PREFIX) {
                 material.replay(json, &native.records)?;
             } else {
@@ -354,6 +361,7 @@ impl DurableInferenceControl {
             }
             if records.len() + native.records.len() + generation.records.len() > capacity
                 || capture.records.len() > capacity
+                || neuron.records.len() > capacity
                 || material.records.len() > capacity
                 || records.keys().any(|id| {
                     native.records.contains_key(id) || generation.records.contains_key(id)
@@ -369,6 +377,7 @@ impl DurableInferenceControl {
             let reserved = capture
                 .pending_response_bytes()
                 .checked_add(material.pending_completion_bytes())
+                .and_then(|bytes| bytes.checked_add(neuron.pending_receipt_bytes()))
                 .and_then(|bytes| bytes.checked_add(generation_reserved))
                 .ok_or(Error::ArithmeticOverflow)?;
             if journal_bytes
@@ -384,6 +393,7 @@ impl DurableInferenceControl {
         let reserved = capture
             .pending_response_bytes()
             .checked_add(material.pending_completion_bytes())
+            .and_then(|bytes| bytes.checked_add(neuron.pending_receipt_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
             .ok_or(Error::ArithmeticOverflow)?;
         if journal_bytes
@@ -393,6 +403,9 @@ impl DurableInferenceControl {
         {
             return Err(Error::CapacityExceeded);
         }
+        // A complete visible tail can follow a write whose sync failed. Only
+        // this same locked File can confirm durability before a healthy owner.
+        sync_journal_file(&file)?;
         Ok(Self {
             path,
             file,
@@ -401,6 +414,7 @@ impl DurableInferenceControl {
             native,
             generation,
             capture,
+            neuron,
             material,
             capacity,
             journal_bytes,
@@ -638,6 +652,7 @@ impl DurableInferenceControl {
         next_bytes
             .checked_add(self.capture.pending_response_bytes())
             .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.neuron.pending_receipt_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
             .and_then(|bytes| bytes.checked_add(native_reserved))
             .ok_or(Error::ArithmeticOverflow)
@@ -720,6 +735,25 @@ impl DurableInferenceControl {
         generation_reserved: u64,
         native_reserved: u64,
     ) -> Result<(), Error> {
+        self.append_with_complete_liabilities(
+            encoded,
+            pending_response_bytes,
+            pending_material_bytes,
+            generation_reserved,
+            native_reserved,
+            self.neuron.pending_receipt_bytes(),
+        )
+    }
+
+    fn append_with_complete_liabilities(
+        &mut self,
+        encoded: &str,
+        pending_response_bytes: u64,
+        pending_material_bytes: u64,
+        generation_reserved: u64,
+        native_reserved: u64,
+        pending_neuron_bytes: u64,
+    ) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
@@ -727,12 +761,13 @@ impl DurableInferenceControl {
             .journal_bytes
             .checked_add(encoded.len() as u64)
             .ok_or(Error::ArithmeticOverflow)?;
-        if !self.append_fits_with_liabilities(
+        if !self.append_fits_with_complete_liabilities(
             encoded,
             pending_response_bytes,
             pending_material_bytes,
             generation_reserved,
             native_reserved,
+            pending_neuron_bytes,
         )? {
             return Err(Error::CapacityExceeded);
         }
@@ -740,7 +775,7 @@ impl DurableInferenceControl {
             .file
             .write_all(encoded.as_bytes())
             .and_then(|()| self.file.flush())
-            .and_then(|()| self.file.sync_all());
+            .and_then(|()| sync_journal_file(&self.file));
         if let Err(error) = persisted {
             // A partial write or failed sync has an unknown durable outcome.
             // Keep this owner fenced until explicit inspection and reopen.
@@ -749,6 +784,54 @@ impl DurableInferenceControl {
         }
         self.journal_bytes = next_bytes;
         Ok(())
+    }
+}
+
+fn sync_journal_file(file: &File) -> std::io::Result<()> {
+    #[cfg(test)]
+    sync_faults::reject_if_armed()?;
+    file.sync_all()
+}
+
+// A thread-local, one-shot refusal exercises the real file's sync boundary.
+// It is absent from production and does not simulate an OS or power-loss fault.
+#[cfg(test)]
+mod sync_faults {
+    use std::cell::Cell;
+
+    pub(super) const MESSAGE: &str = "controlled journal sync rejection";
+
+    std::thread_local! {
+        static REJECT_NEXT: Cell<bool> = const { Cell::new(false) };
+    }
+
+    pub(super) struct RejectNext;
+
+    impl RejectNext {
+        pub(super) fn arm() -> Self {
+            REJECT_NEXT.with(|state| {
+                assert!(!state.replace(true), "journal sync refusal already armed");
+            });
+            Self
+        }
+
+        pub(super) fn was_consumed(&self) -> bool {
+            REJECT_NEXT.with(|state| !state.get())
+        }
+    }
+
+    impl Drop for RejectNext {
+        fn drop(&mut self) {
+            REJECT_NEXT.with(|state| state.set(false));
+        }
+    }
+
+    pub(super) fn reject_if_armed() -> std::io::Result<()> {
+        if REJECT_NEXT.with(|state| state.replace(false)) {
+            Err(std::io::Error::other(MESSAGE))
+        } else {
+            Ok(())
+        }
     }
 }
 

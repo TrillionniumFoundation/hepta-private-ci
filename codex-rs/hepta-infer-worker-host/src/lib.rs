@@ -34,6 +34,21 @@ pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
 
+mod sequence_reader_artifact_v1;
+pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;
+pub use sequence_reader_artifact_v1::SequenceArtifactErrorV1;
+
+mod sequence_reader_runtime_v1;
+pub use sequence_reader_runtime_v1::SequenceReaderRuntimeV1;
+pub use sequence_reader_runtime_v1::SequenceRuntimeErrorV1;
+
+mod sequence_reader_provider_v1;
+pub use sequence_reader_provider_v1::SequenceProviderErrorV1;
+pub use sequence_reader_provider_v1::SequenceReaderDispatchV1;
+pub use sequence_reader_provider_v1::SequenceReaderHostConfigV1;
+pub use sequence_reader_provider_v1::SequenceReaderPlanContextV1;
+pub use sequence_reader_provider_v1::SequenceReaderProviderV1;
+
 mod actor_latency;
 mod actor_mailbox;
 mod actor_observation;
