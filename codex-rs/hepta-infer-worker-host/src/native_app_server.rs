@@ -75,12 +75,20 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_generation.rs"]
+mod generation;
 pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+pub use generation::NativeGenerationActionV1;
+pub use generation::NativeGenerationAdmissionV1;
+pub use generation::NativeGenerationProfileV1;
+pub use generation::NativeGenerationRunOutputV1;
+pub use generation::NativeGenerationStatusV1;
+pub use generation::NativeGenerationStepV1;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;
