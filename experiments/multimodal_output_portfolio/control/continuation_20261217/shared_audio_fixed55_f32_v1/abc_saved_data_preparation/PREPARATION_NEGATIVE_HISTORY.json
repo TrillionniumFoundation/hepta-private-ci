@@ -1,0 +1,17 @@
+{
+  "preparation_negative_records": [
+    {
+      "candidate_executed": false,
+      "cause": "prep reader initially accessed packet.targets as mapping; actual BANK targets is ordered list and audio is index2",
+      "error": "TypeError: list indices must be integers or slices, not str",
+      "kind": "reader_schema_assumption",
+      "resolution": "read actual packet, corrected only preparation reader; all sixteen raw target hashes then matched"
+    },
+    {
+      "cell": "g3:485",
+      "error": "exec cell 485 not found",
+      "kind": "expired_tool_cell",
+      "resolution": "all eight raw WAV and per-target receipt were already present; full hashes rechecked locally, no repeated transfer"
+    }
+  ]
+}

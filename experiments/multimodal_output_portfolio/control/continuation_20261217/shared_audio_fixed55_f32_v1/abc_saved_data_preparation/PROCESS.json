@@ -1,0 +1,55 @@
+{
+  "arguments": [
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/workspace/scratch/722d298732ac/.audit_tmp/fixed55_abc_saved_data_v1/abc_saved_pcm.py",
+    "b4a503928c0fbd7267ceb704eab76dafa23daffae1c069c19396231a3272fddd",
+    "/workspace/scratch/722d298732ac/.audit_tmp/fixed55_abc_saved_data_v1/INPUT.json",
+    "4ff3d544ed89bbb64844f43ec6fbd858e88d5f5ba5b755621ab7065ec8b31e19",
+    "/workspace/scratch/722d298732ac/.audit_tmp/fixed55_abc_saved_data_v1/output_01"
+  ],
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+  "input": {
+    "bytes": 46832,
+    "computed_git_blob": "e011688dfc069a693b13739747c434775ceeb096",
+    "name": "INPUT.json",
+    "sha256": "4ff3d544ed89bbb64844f43ec6fbd858e88d5f5ba5b755621ab7065ec8b31e19"
+  },
+  "invocations": 1,
+  "no_model_codec_forward_solver_exp_log": true,
+  "no_network_or_H": true,
+  "normal_exec_command": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S -B -u /workspace/scratch/722d298732ac/.audit_tmp/fixed55_abc_saved_data_v1/abc_saved_pcm.py b4a503928c0fbd7267ceb704eab76dafa23daffae1c069c19396231a3272fddd /workspace/scratch/722d298732ac/.audit_tmp/fixed55_abc_saved_data_v1/INPUT.json 4ff3d544ed89bbb64844f43ec6fbd858e88d5f5ba5b755621ab7065ec8b31e19 /workspace/scratch/722d298732ac/.audit_tmp/fixed55_abc_saved_data_v1/output_01",
+    "login": false,
+    "max_output_tokens": 3000,
+    "shell": "bash",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "yield_time_ms": 1000
+  },
+  "outer_process_group_hard_wall": null,
+  "resource_scope": "One Python process; no child processes and no cgroup claim. Internal wall/CPU limits; hard interruption can leave unknown publication.",
+  "root_only_execution": true,
+  "schema": "hepta.saved-data.local-process-preparation.v1",
+  "self_limits": {
+    "address_space_bytes": 268435456,
+    "affinity_CPUs": 1,
+    "alarm_seconds": 110,
+    "core_bytes": 0,
+    "cpu_hard_seconds": 101,
+    "cpu_soft_seconds": 100,
+    "nice_at_least": 15,
+    "open_files": 32,
+    "per_file_RLIMIT_FSIZE": 4194304,
+    "publication_cooperative_wall_seconds": 108,
+    "work_wall_seconds": 100
+  },
+  "source": {
+    "bytes": 30170,
+    "computed_git_blob": "bb4007a84f63693938292bf6b09ee2ef1ff8adec",
+    "sha256": "b4a503928c0fbd7267ceb704eab76dafa23daffae1c069c19396231a3272fddd"
+  },
+  "status": "PREPARED_NOT_EXECUTED",
+  "working_directory": "/workspace/scratch/722d298732ac"
+}

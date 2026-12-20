@@ -1,0 +1,89 @@
+{
+  "RLIMIT_AS_is_not_RSS_or_cgroup": true,
+  "byte_reads": "Whole role hashes at admission and postprocessing; per-use read also checks full SHA and observed fd/path identity. No atomic global snapshot claim.",
+  "count_semantics": "checks counts need() predicates, not all arithmetic operations; 4864000 is complete A/B/C sample correspondences, not model calls.",
+  "datasets": {
+    "A_trees": 16,
+    "C_trees": 16,
+    "audio_occurrences_total": 304,
+    "contexts_dev": 8,
+    "contexts_train": 8,
+    "full_checkpoints": 2,
+    "paired_PCM_samples": 4864000,
+    "payloads_per_tree": 76,
+    "samples_per_audio": 16000,
+    "targets": 16
+  },
+  "input": {
+    "bytes": 46832,
+    "computed_git_blob": "e011688dfc069a693b13739747c434775ceeb096",
+    "name": "INPUT.json",
+    "sha256": "4ff3d544ed89bbb64844f43ec6fbd858e88d5f5ba5b755621ab7065ec8b31e19"
+  },
+  "input_bytes": 39907284,
+  "input_regular_files": 95,
+  "output_bound_scope": "Each declared file is create-only and checked before write; failed partial file remains raw. A hard stop or publication failure is UNKNOWN, never a complete 22-file result.",
+  "output_caps": {
+    "ARTIFACT_MANIFEST.json": 131072,
+    "INPUT.original.json": 131072,
+    "INPUT_ADMISSION.json": 262144,
+    "RECEIPT.json": 131072,
+    "RESULT.json": 262144,
+    "SOURCE.original.py": 65536,
+    "contexts/dev_00.json": 262144,
+    "contexts/dev_01.json": 262144,
+    "contexts/dev_02.json": 262144,
+    "contexts/dev_03.json": 262144,
+    "contexts/dev_04.json": 262144,
+    "contexts/dev_05.json": 262144,
+    "contexts/dev_06.json": 262144,
+    "contexts/dev_07.json": 262144,
+    "contexts/train_00.json": 262144,
+    "contexts/train_01.json": 262144,
+    "contexts/train_02.json": 262144,
+    "contexts/train_03.json": 262144,
+    "contexts/train_04.json": 262144,
+    "contexts/train_05.json": 262144,
+    "contexts/train_06.json": 262144,
+    "contexts/train_07.json": 262144
+  },
+  "output_count_on_success": 22,
+  "process": {
+    "bytes": 2467,
+    "computed_git_blob": "04724faee573f7c6ae6d898cd7b58224b1a41f8b",
+    "name": "PROCESS.json",
+    "sha256": "bb4e160cecd1aee91cd8574d62b3d60bea149dd5d68d1976d3f4be4267da0524"
+  },
+  "resources": {
+    "address_space_bytes": 268435456,
+    "affinity_CPUs": 1,
+    "alarm_seconds": 110,
+    "core_bytes": 0,
+    "cpu_hard_seconds": 101,
+    "cpu_soft_seconds": 100,
+    "nice_at_least": 15,
+    "open_files": 32,
+    "per_file_RLIMIT_FSIZE": 4194304,
+    "publication_cooperative_wall_seconds": 108,
+    "work_wall_seconds": 100
+  },
+  "schema": "hepta.fixed55.abc-saved-pcm.budget.v1",
+  "source": {
+    "bytes": 30170,
+    "computed_git_blob": "bb4007a84f63693938292bf6b09ee2ef1ff8adec",
+    "sha256": "b4a503928c0fbd7267ceb704eab76dafa23daffae1c069c19396231a3272fddd"
+  },
+  "source_and_INPUT_additional_bytes": 77002,
+  "sum_output_caps": 5177344,
+  "zero_operations": [
+    "model forward",
+    "decoder import/call",
+    "encoder",
+    "optimizer",
+    "new inverse query",
+    "LP/DP",
+    "exp/log",
+    "parameter selection",
+    "checkpoint write"
+  ]
+}

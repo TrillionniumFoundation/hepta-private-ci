@@ -11,7 +11,7 @@
 | 真实生成 | b5fc 正常 succeeded/exit0；22 条完整条件列、1672 次 head 和 decode、16 个根 law | 原677d权重与95899质量底线；未更新权重/调用实际entropy/安装一般R或promise |
 | 生成原件 | 已全收九件主原件137604 B；完整56件预期45965732 B | 22张完整事件图仍在正常接收，未把报告通过当全量独立复核 |
 | 固定55权重修改 | 完整105原件35181602 B已收齐；844433项独立保存检查通过 | 110个F32词，一次共同安装；训练PCM精确实现；开发集负向结果保留 |
-| Colab私有输入通路 | b56d正常 succeeded/exit0；9件保留+37件补全，三activation候选就绪 | live入口尚未切换；SDK、账号、同kernel往返仍须实际验证 |
+| Colab私有输入通路 | 三入口切换成功；私有4096B同kernel往返COLLECTED，所属runtime释放，6原件7787B全收 | 本次CPU文件通路；Torch/GPU及扩规模尚未验证 |
 | HIA | 已有整数控制和U/Z有限原生对照证据 | 未完成全模态张量后端/联合训练；a97f原任务仍UNKNOWN |
 
 检查项数量包括字节、结构与算术谓词，不是独立数据样本数量。该表不宣告所有 blocker 闭合。
@@ -23,6 +23,8 @@
 在固定 evaluator filtration、完整来源条件 law 下，任意输入条件错误率 epsilon∈[0,1] 对应 p_eff=epsilon+(1−epsilon)p64，仍在原可行区间；三种目标相对 incumbent 的保守八输入平均增益下界均为正。这个结果不覆盖额外披露票字/私有J、实际随机源费用、全部P50策略或共享NN参数空间最优性。[最新独立复核](continuation_20261217/recursive_mixture_monotonic_v1/actual_peer/PEER_ZH.md) 保留完整限定。
 
 质量 promise 的有限树等价证明已成立；动态 Bellman 还要求可观察分支拼接封闭及递归算子条件。当前继续把 promise 和递归值接到真实事件接口，不能以文档定义替代执行。
+
+[四模态encoder输入审阅](continuation_20261217/encoder_input_audit_v1/READOUT_ZH.md)已经核对64个保存forward的真实数值媒体分支与下游4×768→16路径；完整中间tensor原词未保存，语义贡献和表示充分性仍待实验。
 
 ## 真实 T 的已运行结果
 
@@ -36,11 +38,11 @@
 
 [fixed55全量接收及独审](continuation_20261217/shared_audio_fixed55_f32_v1/full_reception/REPORT_ZH.md) 已完成。训练2432000个PCM样本逐项满足 C=A+z55，456个非音频输出保持，原32质量线通过，严格训练CE增益下界为正；19个负occurrence、D_min=−1415790和开发下降均保留。当前仍未作部署接受。
 
-正在准备并审阅304个训练/开发音频occurrence的 A/B/C 精确分解：A为旧输出，B为A加原固定整数残差，C为实际新输出。B不是模型生成结果；越域不clamp。分解同时列出实现误差和law漂移，不用已观察开发数据选择新方向。
+[A/B/C实际分解](continuation_20261217/shared_audio_fixed55_f32_v1/abc_saved_data/ROOT_REPORT_ZH.md)已正常exit0：16context、304发生、4864000对应样本，22原件390194B。开发理想SSE改善−3857543202/1024，实际−3857552423/1024，净修正−9221/1024且law-shift=0；原固定方向本身导致退化。32开发发生有34个PCM词差1并改变feedback，保存h/head与policy仍相同。独立2697项保存核已完成。没有根据这些开发结果改方向或部署。
 
 ## 计算通路与主仓整合
 
-[Colab补全实际回执](continuation_20261217/colab_private_release_completion_v1/actual_reception) 确认complete及最终namespace。原af35 failed124保留；b56d是独立已完成操作。当前只读SDK检查与受控入口切换按冻结74a4871产品准备，随后使用原sunfo/4096B私有roundtrip request检验实际通道；未声称GPU或训练已可用。Kaggle此前认证失败是已观察状态，不推定永久不可用。
+[Colab补全实际回执](continuation_20261217/colab_private_release_completion_v1/actual_reception) 确认complete及最终namespace。原af35 failed124保留；b56d是独立已完成操作。三入口现已按冻结74a4871产品正常切换并全字读回；原sunfo/4096B私有roundtrip已COLLECTED、全收并释放所属runtime。[完整正常记录](continuation_20261217/colab_private_activation_v1/roundtrip_actual/ROOT_REPORT_ZH.md)保存实际输入、输出、资源与身份；未声称GPU或Torch训练已可用。Kaggle此前认证失败是已观察状态，不推定永久不可用。
 
 主仓本轮固定审阅版本bbe2f802c42748a3fbc53ad04937058f0dc459d9，与本研究分支并非已合并的同一版本。NDU规范、模块技术文档、recursive.rs、modality_portfolio.rs、generation_rollout.rs、lib.rs及数值说明已新增语义审阅；全仓清单覆盖不等于每个文件全文审完。普通标量Q32递推、事后rollout评分与研究FBSDE/在线生成仍应按真实消费者区分。
 
@@ -48,8 +50,8 @@
 
 1. 完整真实事件图接收和独立law/状态/输出复核。
 2. 将质量promise与递归NDU安装到实际生成状态，保持明确的信息语义。
-3. 执行已冻结A/B/C诊断，解释开发下降；随后另立训练修改与独立验证。
-4. 激活并实际验证Colab私有输入和同kernel执行通路。
+3. A/B/C诊断已完成；按训练内约束另立条件表示/方向修改与新的独立验证。
+4. Colab私有输入通路已闭合；继续验证实际科学程序及其资源配置。
 5. 测量真实成本、条件状态充分性、critic/转移误差；再扩大策略族和模型。
 6. 新自然任务、独立测试及同预算强基线下的encoder/共享stem/decoder联合训练。
 
