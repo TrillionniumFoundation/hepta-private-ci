@@ -1,6 +1,6 @@
 {
-  "id": "pft-physical-ce-transport-20261219-v2",
-  "status": "local_implementation_and_synthetic_validation_only_before_first_transport_execution",
+  "id": "pft-physical-ce-transport-20261219-v3",
+  "status": "new_transport_revision_after_proven_zero_command_v2_stop_not_yet_executed",
   "scientific_freeze_sha256": "2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4",
   "problem": "colab_bounded",
   "dimensions": {
@@ -18,12 +18,13 @@
   "account_alias": "qiqian",
   "provision_key": "pft-ce-ray-53fa14228509-cloud-v1",
   "runtime_repository": "TrillionniumFoundation/hepta-runtime",
-  "runtime_commit": "818d86257d05f859e81ceff25f2f86e8f78e9d4c",
   "runtime_source_sha256": {
-    "account_launcher.py": "4aefcd9de4c14afef56b5fe252d241c513aa847315b911b94a16378eafdb4bd7",
-    "hepta_colab.py": "df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e",
-    "remote_runner.py": "74be4f734c2e10d03ed76a9f5b35985b680bcbcc4e33a5dc7b78c83d75bb6d1e",
-    "release_dispatcher.py": "0eeba60aa2e67edda47cf6cf1f6645848b0d399acb70cb3b1264ab4aeb0ceb99"
+    "account_launcher.py": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+    "hepta_colab.py": "906eb5d98e44274c1f2638aa90203293cb11ffc63c919eee7be942ace716f594",
+    "remote_runner.py": "c9f2abbcb97d77735fe5a811a80d61669a8e34cf27591e877469e9bf34097ec0",
+    "release_dispatcher.py": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba",
+    "resource_profiles.py": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1",
+    "colab_private_protocol.py": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae"
   },
   "bounds": {
     "overall_wall_seconds": 1800,
@@ -41,14 +42,41 @@
     "owner_response_bytes": 16384
   },
   "entry": "Root first launches this supervisor from its confirmed owned PTY after verifying TRANSPORT_SOURCE_FREEZE.json and the supervisor bytes. No scheduler, new runtime, account authorization, environment install, or existing process_start is invoked.",
-  "source_rule": "The six scientific files are unchanged. The stdlib supervisor verifies all six before each verified_entry subprocess; verified_entry recompiles only SHA-checked bytes before any scientific import and checks them again on completion. The installed CLI must resolve to the fixed release_dispatcher.py hash; that dispatcher verifies its operator-managed adapter source manifest and interpreter before import. Installed NumPy/SDK dependencies remain existing trusted dependencies with observed versions, not newly byte-pinned wheels. The supervisor compiles that pinned dispatcher from verified bytes, calls its read-only make_plan, additionally pins the selected account_launcher.py/hepta_colab.py/remote_runner.py to this reviewed commit, then starts the returned original isolated command once. Both logical CLI argv and effective argv are retained; no installed adapter file is changed.",
-  "execution_rule": "Sequential original executions: create-only output and STARTED, preparation, controller init, ROG owner0, controller ingest, generated owner1 source, read-only fresh-key inspection, one submit, one run, one fetch, controller ingest. Every later alpha comes only from the frozen controller after both accepted responses. This is a new first transport execution.",
-  "colab_rule": "Use only the existing provision key. Read-only inspect-key must prove ledger-present key absence and bind profile/endpoint/kernel/session. Submit must be a new queued zero-attempt job with independently recomputed payload and source hashes. Run requires a fresh successful receipt, exit 0, one attempt, execution started, stopped process group, matching identity, and matching reconstructed artifact manifest. Fetch requires matching job/artifact/path/size/hash and verified true. No retries, resume, polling, cancellation, replacement provision key, or alternate host are automatic.",
+  "source_rule": "The unchanged six scientific files are SHA-verified before import and after each scientific subprocess. The actual executable shell wrapper, its fixed system interpreter, and dispatcher are each pinned separately and must be regular non-symlink paths. The supervisor compiles verified dispatcher bytes only for read-only make_plan; that plan verifies the operator-managed release closure, ledger route, and SDK interpreter. The selected release name/path and five reviewed modules including the two newly imported standard-library-only support modules are additionally byte-pinned before SDK/provider execution. The subprocess executes the original wrapper argv, never a substitute direct account_launcher command; planned effective argv is recorded separately. The wrapper rechecks its interpreter and dispatcher, then executes the unchanged dispatcher. Sources are rechecked after the command. No installed file or release map is changed. Existing NumPy/SDK/system shell dependencies remain trusted installed dependencies, not newly wheel-pinned artifacts.",
+  "execution_rule": "Create-only new output and STARTED. Before any command, verify and copy the fixed predecessor STOPPED/three-event ledger proving zero local commands, zero keys, empty original identity and exact source-mismatch stop. Preserve old output and v2 source history. Then preparation, controller init, ROG owner0, ingest, generated owner1 source, original-wrapper inspect-key, one submit/run/fetch and ingest proceed sequentially. Every later alpha comes only from both fresh accepted owner responses. This is an independently identified first cloud/owner execution, not resumption or retry of an unknown job.",
+  "colab_rule": "Use only the existing provision key. Read-only inspect-key must prove ledger-present key absence and bind profile/endpoint/kernel/session. Submit must be a new queued zero-attempt job with independently recomputed payload and source hashes. Run requires a fresh successful receipt, exit 0, one attempt, execution started, stopped process group, matching identity, and matching reconstructed artifact manifest. Fetch requires matching job/artifact/path/size/hash and verified true. No retries, resume, polling, cancellation, replacement provision key, or alternate host are automatic. The installed newer adapter must explicitly report private_inputs=null in submit/run public_job outputs. No private-input flags are permitted; schema-1 six-field payload hashing remains unchanged. Resource-profile validation retains the existing legacy-600s-32m-v1 bound profile; it does not allocate or authorize a new runtime.",
   "resource_rule": "Local owner/preparation/controller commands have bounded fresh subprocesses, one BLAS thread, 1 GiB address space, CPU and wall bounds. A transport-only resource prefix enforces the same 1 GiB/120 CPU seconds before the unchanged embedded Colab scientific source imports NumPy; the official adapter enforces 120 wall seconds. The CLI itself has 2 GiB and 60/180 wall seconds. Cleanup reserves 6 seconds within the global budget; measured deadlines are operating-system diagnostics, not hard real-time guarantees.",
   "failure_rule": "Any failed command, timeout, incomplete or unknown provider state, malformed JSON, identity/byte mismatch, or non-converged terminal controller result persists STOPPED with original key/job identity and stops. A submit intent with no returned job ID remains keyed by that exact original key. Existing output is never resumed or overwritten.",
-  "cost_rule": "A fsynced hash-chained ledger retains every command intent, PID, argv, raw stdout/stderr hashes and byte counts, return code, per-child wait4 CPU/RSS and whole-command wall time including imports. It retains preparation, every request/packet/source, wrapper bytes, all CLI outputs, failed attempts, controller overhead, and local session totals. Cloud receipt start/finish covers remote process/import wall time; worker CPU excludes cloud startup. Initial external deployment is a separate optional root receipt and is marked missing until supplied. Application bytes are not TCP bytes and no speedup claim is made.",
+  "cost_rule": "A fsynced hash-chained ledger retains every command intent, PID, argv, raw stdout/stderr hashes and byte counts, return code, per-child wait4 CPU/RSS and whole-command wall time including imports. It retains preparation, every request/packet/source, wrapper bytes, all CLI outputs, failed attempts, controller overhead, and local session totals. Cloud receipt start/finish covers remote process/import wall time; worker CPU excludes cloud startup. Initial external deployment is a separate optional root receipt and is marked missing until supplied. Application bytes are not TCP bytes and no speedup claim is made. Source admission includes the original wrapper/interpreter/dispatcher checks and read-only plan; command wall includes the original wrapper hashing and dispatch overhead. Prior zero-command stop cost and prior deployment remain separate records and are never silently counted as scientific work.",
   "scope": "The fixed reduced objective is distinct from the full 2048/256/846 problem. No model, calibration, old final, held-out evaluation, installation, privacy or full-field optimality claim is made. An observed OS node hash is not physical attestation.",
   "previous_transport_freeze_sha256": "cfc3970c5a8ebfef3ce66d1ddae8bd6dec75ab940cdae9bf38381d0796762844",
   "previous_version_preserved_at": "version_history/v1",
-  "lifecycle_rule": "Linux waitid(WEXITED|WNOHANG|WNOWAIT) preserves the process-group leader PID through every observation and signal. /proc group scans exclude zombies and fail closed when namespace or membership observation is unavailable. The sole wait4 reaps the leader only after cleanup; no PGID observation or signal occurs afterwards. If leader reservation is lost, no further numeric-PGID action is allowed. SIGTERM/SIGINT/SIGHUP handlers only record pending flags; the execution loop stops, but cleanup and receipt fsync finish before pending stop is raised in ordinary control flow."
+  "lifecycle_rule": "Linux waitid(WEXITED|WNOHANG|WNOWAIT) preserves the process-group leader PID through every observation and signal. /proc group scans exclude zombies and fail closed when namespace or membership observation is unavailable. The sole wait4 reaps the leader only after cleanup; no PGID observation or signal occurs afterwards. If leader reservation is lost, no further numeric-PGID action is allowed. SIGTERM/SIGINT/SIGHUP handlers only record pending flags; the execution loop stops, but cleanup and receipt fsync finish before pending stop is raised in ordinary control flow.",
+  "runtime_reference_commit": "818d86257d05f859e81ceff25f2f86e8f78e9d4c",
+  "runtime_source_origin": "Exact installed ROG source readback audited against the reference commit; selected private-inputs-process-v1 release, not a claim that installed bytes equal the reference commit.",
+  "runtime_bootstrap": {
+    "wrapper": {
+      "path": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "sha256": "783869c4188386b38a798d1eadf37dfb55fd56a921cb154934ae91592849d95a"
+    },
+    "interpreter": {
+      "path": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "dispatcher": {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-inputs-process-dispatch-v1/release_dispatcher.py",
+      "sha256": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba"
+    }
+  },
+  "runtime_release": "private-inputs-process-v1",
+  "runtime_release_root": "/home/qian-qi/.hepta-colab-releases/private-inputs-process-v1",
+  "predecessor_zero_command_stop": {
+    "run_id": "pft-phys-twoowners-53fa-v1",
+    "transport_freeze_sha256": "9fdcbde242a6b091a38d55f4bc39c76ba37789d9cb96cfbba77b80690f2402d1",
+    "stop_path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v1/STOPPED.json",
+    "stop_sha256": "a6af56a58ae21e3076aa6f9b56b047b06300d08bdd21be00b11f38070b165c46",
+    "ledger_path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v1/LEDGER.jsonl",
+    "ledger_sha256": "e819031a27646405485b47951836903e32f5aed279bdb0c36bd610a18c9bfc8b"
+  },
+  "revision_reason": "v2 first real attempt stopped before any command because the actual CLI is a 17-line shell bootstrap, not the previously assumed dispatcher symlink. v3 independently audits and pins that actual chain and selected release; no weakened hash gate, no installed-file modification, no original job replay."
 }

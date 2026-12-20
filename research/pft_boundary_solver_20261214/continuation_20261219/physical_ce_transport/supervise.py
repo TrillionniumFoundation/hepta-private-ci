@@ -155,6 +155,43 @@ def bootstrap_argv(python, script, expected, args):
             "-c", BOOTSTRAP, str(script), pin(expected), *map(str, args)]
 
 
+def verify_zero_command_predecessor(stop_raw, ledger_raw, predecessor):
+    need(sha(stop_raw) == pin(predecessor["stop_sha256"])
+         and sha(ledger_raw) == pin(predecessor["ledger_sha256"]),
+         "predecessor_evidence_hash_mismatch")
+    stopped = parse_json(stop_raw)
+    need(stopped.get("status") == "stopped"
+         and stopped.get("run_id") == predecessor["run_id"]
+         and stopped.get("reason") == "installed_dispatcher_differs_from_reviewed_contract"
+         and stopped.get("original_identity") == {} and stopped.get("original_keys") == []
+         and stopped.get("last_command_receipt") is None
+         and stopped.get("cost", {}).get("local_commands") == 0
+         and stopped["cost"].get("known_successful_cloud_jobs") == 0,
+         "predecessor_execution_absence_not_proven")
+    lines = ledger_raw.splitlines(keepends=True)
+    need(len(lines) == 3, "predecessor_ledger_extent")
+    expected_kinds = ("supervisor_started", "initial_deployment_attached", "session_stopped")
+    previous, events = None, []
+    for index, raw in enumerate(lines):
+        event = parse_json(raw)
+        need(raw == canonical(event) and event.get("sequence") == index
+             and event.get("previous_sha256") == previous
+             and event.get("kind") == expected_kinds[index], "predecessor_ledger_chain_mismatch")
+        previous = sha(raw)
+        events.append(event)
+    initial = events[0]["data"]
+    need(initial.get("run_id") == predecessor["run_id"]
+         and initial.get("transport_freeze_sha256") == predecessor["transport_freeze_sha256"]
+         and initial.get("scientific_freeze_sha256") == SCIENCE_SHA
+         and stopped.get("last_ledger_event_sha256") == previous
+         and events[-1]["data"] == {k: v for k, v in stopped.items() if k != "last_ledger_event_sha256"},
+         "predecessor_ledger_stop_binding_mismatch")
+    return {"run_id": predecessor["run_id"], "stop_sha256": sha(stop_raw),
+            "ledger_sha256": sha(ledger_raw), "local_commands": 0,
+            "original_keys": [], "original_identity": {},
+            "scope": "this fixed predecessor stopped before any local command or cloud key/job"}
+
+
 def verify_absence(observed, key, previous_binding=None):
     need(observed.get("idempotency_key") == key
          and observed.get("found") is False
@@ -177,6 +214,8 @@ def expected_payload(binding, code, runner_sha):
 
 
 def verify_submit(observed, binding, code, runner_sha):
+    need("private_inputs" in observed and observed["private_inputs"] is None,
+         "unexpected_private_input_branch")
     need(observed.get("state") == "queued" and type(observed.get("submit_attempts")) is int
          and observed["submit_attempts"] == 0 and observed.get("cloud_receipt") is None
          and observed.get("cloud_execution_stopped") is False
@@ -196,6 +235,8 @@ def verify_submit(observed, binding, code, runner_sha):
 
 
 def verify_success(observed, submitted, response_limit=16384):
+    need("private_inputs" in observed and observed["private_inputs"] is None,
+         "unexpected_private_input_branch")
     need(observed.get("state") == "succeeded" and observed.get("cloud_observation") == "fresh"
          and observed.get("refresh_error") is None and observed.get("error_code") is None
          and type(observed.get("submit_attempts")) is int and observed["submit_attempts"] == 1
@@ -545,20 +586,33 @@ class Supervisor:
         return value, receipt
 
     def cli_source(self):
-        cli = Path(self.protocol["colab_cli"])
-        resolved = cli.resolve(strict=True)
-        record = file_record(resolved, 262144)
-        need(record["sha256"] == self.protocol["runtime_source_sha256"]["release_dispatcher.py"],
-             "installed_dispatcher_differs_from_reviewed_contract")
-        need(os.access(cli, os.X_OK), "colab_cli_not_executable")
-        return {**record, "invoked_path": str(cli)}
+        pins = self.protocol["runtime_bootstrap"]
+        need(self.protocol["colab_cli"] == pins["wrapper"]["path"]
+             and self.local_python == pins["interpreter"]["path"], "bootstrap_path_identity_mismatch")
+        records = {}
+        for name in ("wrapper", "interpreter", "dispatcher"):
+            spec = pins[name]
+            limit = 134217728 if name == "interpreter" else 262144
+            record = file_record(Path(spec["path"]), limit)
+            need(record["sha256"] == pin(spec["sha256"]), "installed_bootstrap_" + name + "_hash_mismatch")
+            if name in ("wrapper", "interpreter"):
+                need(os.access(spec["path"], os.X_OK), "bootstrap_" + name + "_not_executable")
+            records[name] = record
+        need(records["dispatcher"]["sha256"] == self.protocol["runtime_source_sha256"]["release_dispatcher.py"],
+             "bootstrap_dispatcher_protocol_mismatch")
+        return records
 
     def cloud_call(self, stage, tail):
         require_running()
         self.sources()
-        dispatcher = self.cli_source()
+        chain = self.cli_source()
+        dispatcher = chain["dispatcher"]
         logical_argv = [self.protocol["colab_cli"], self.protocol["account_alias"], "--provision-key",
                 self.protocol["provision_key"], "run", *tail]
+        need(tail and tail[0] in {"inspect-key", "submit", "run", "fetch"}
+             and not any(str(value).split("=", 1)[0] in
+                         {"--private-input-manifest", "--private-input-context"} for value in tail),
+             "unregistered_colab_command_branch")
         # Resolve the exact public CLI plan without dispatching it. The fixed
         # dispatcher checks its private allowlist, ledger and every adapter
         # source. Pin the reviewed adapter semantics too, before SDK import.
@@ -582,13 +636,18 @@ class Supervisor:
                  and argv[6:] == logical_argv[1:], "adapter_plan_command_mismatch")
             need(os.environ.get("HOME") == plan.home, "adapter_plan_home_identity_mismatch")
             release_root = Path(argv[5]).parent
+            need(plan.release == self.protocol["runtime_release"]
+                 and str(release_root) == self.protocol["runtime_release_root"],
+                 "adapter_plan_release_identity_mismatch")
             admitted = {name: file_record(release_root / name, 262144)
-                        for name in ("account_launcher.py", "hepta_colab.py", "remote_runner.py")}
+                        for name in ("account_launcher.py", "hepta_colab.py", "remote_runner.py",
+                                     "resource_profiles.py", "colab_private_protocol.py")}
             need(all(item["sha256"] == self.protocol["runtime_source_sha256"][name]
                      for name, item in admitted.items()), "installed_adapter_differs_from_reviewed_contract")
             self.ledger.event("adapter_plan_verified", {"logical_cli_argv": logical_argv,
-                "effective_argv": argv, "release": plan.release, "route_reason": plan.reason,
-                "reviewed_contract_sources": admitted, "dispatcher": dispatcher,
+                "planned_effective_argv": argv, "executed_argv": logical_argv,
+                "release": plan.release, "route_reason": plan.reason,
+                "reviewed_contract_sources": admitted, "bootstrap_chain": chain,
                 "wall_seconds": time.monotonic() - plan_started,
                 "cpu_seconds": time.process_time() - plan_cpu,
                 "scope": "read-only local dispatch plan and source admission; no provider execution"})
@@ -596,11 +655,13 @@ class Supervisor:
             sys.modules.pop(module.__name__, None)
         bounds = self.protocol["bounds"]
         wall = bounds["cli_run_wall_seconds"] if stage.endswith("_run") else bounds["cli_metadata_wall_seconds"]
-        value, receipt = self.runner.run(stage, argv,
-            {**self.current_identity, "dispatcher": dispatcher, "logical_cli_argv": logical_argv,
+        need(self.cli_source() == chain, "bootstrap_changed_before_command")
+        value, receipt = self.runner.run(stage, logical_argv,
+            {**self.current_identity, "bootstrap_chain": chain, "logical_cli_argv": logical_argv,
+             "planned_effective_argv": argv,
              "reviewed_contract_sources": admitted}, wall,
             bounds["cli_address_space_bytes"], int(wall))
-        need(self.cli_source() == dispatcher, "dispatcher_changed_during_command")
+        need(self.cli_source() == chain, "bootstrap_changed_during_command")
         need(all(file_record(Path(item["path"]), 262144) == item for item in admitted.values()),
              "adapter_contract_changed_during_command")
         return value, receipt
@@ -608,8 +669,15 @@ class Supervisor:
     def prepare(self):
         require_running()
         self.sources()
+        prior = self.protocol["predecessor_zero_command_stop"]
+        stop_raw = regular_bytes(Path(prior["stop_path"]), 32768)
+        ledger_raw = regular_bytes(Path(prior["ledger_path"]), 32768)
+        admission = verify_zero_command_predecessor(stop_raw, ledger_raw, prior)
+        write_new(self.root / "PREDECESSOR_STOPPED.json", stop_raw)
+        write_new(self.root / "PREDECESSOR_LEDGER.jsonl", ledger_raw)
+        self.ledger.event("predecessor_zero_command_stop_verified", admission)
         self.ledger.event("source_admission", {"science": self.science, "transport": self.transport_manifest,
-            "dispatcher": self.cli_source(), "local_interpreter": file_record(Path(self.local_python).resolve(), 134217728)})
+            "bootstrap_chain": self.cli_source(), "local_interpreter": file_record(Path(self.local_python), 134217728)})
         training = file_record(Path(self.protocol["training_path"]), 9389444)
         need(training["sha256"] == self.protocol["training_sha256"] and training["bytes"] == 9389444,
              "training_identity_mismatch")

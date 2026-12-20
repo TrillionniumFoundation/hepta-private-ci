@@ -10,7 +10,7 @@
     "-c",
     "import hashlib,pathlib,sys;p=sys.argv[1];b=pathlib.Path(p).read_bytes();h=sys.argv[2];\nif hashlib.sha256(b).hexdigest()!=h: raise SystemExit('entry_source_changed')\nsys.argv=[p,*sys.argv[3:]];exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})",
     "__TRANSPORT_DIRECTORY__/supervise.py",
-    "2e128b81769410c5326591de01a169b8cd169bb29ee8ed9d8d72a993696ed018",
+    "ac31344f71e1df82aa8c2568d79cdb7e550f4f8c7e9e0f23ae4ddbd53cb52857",
     "--science-root",
     "__SCIENTIFIC_SOURCE_DIRECTORY__",
     "--out",
@@ -18,7 +18,7 @@
     "--run-id",
     "__NEW_RUN_ID__",
     "--transport-freeze-sha256",
-    "9fdcbde242a6b091a38d55f4bc39c76ba37789d9cb96cfbba77b80690f2402d1"
+    "1e52423959fb605a44be305dddef285961a6907a1b941304f99fbb8776ea1ca5"
   ],
   "shell": false,
   "replace_markers_only_after_confirming_real_deployment_and_output_absence": true
