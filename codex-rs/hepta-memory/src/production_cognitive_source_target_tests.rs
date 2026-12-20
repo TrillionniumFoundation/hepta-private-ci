@@ -318,6 +318,19 @@ async fn predecessor_mismatch_is_deterministic_not_applied_inside_destination_tr
         target.observe_terminal(&request).await,
         CognitiveSourceTerminalObservation::NotApplied
     );
+    let next = operation(
+        &owner,
+        operation_id,
+        &request.payload_json,
+        &draft,
+        /*predecessor*/ None,
+    );
+    assert!(matches!(
+        target
+            .dispatch(direct_request(&next, request.payload_json))
+            .await,
+        ProductionTargetOutcome::Committed { .. }
+    ));
 }
 
 #[tokio::test]
@@ -410,3 +423,6 @@ mod terminal_journal_tests;
 
 #[path = "production_cognitive_source_target_native_boundary_tests.rs"]
 mod native_boundary_tests;
+
+#[path = "production_source_cancellation_tests.rs"]
+mod cancellation_tests;

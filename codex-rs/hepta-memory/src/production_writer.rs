@@ -1593,28 +1593,21 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
                 /*expected_predecessor_revision*/ None,
                 &(draft, facts),
             )?;
-            let mut transaction = self
-                .writer
-                .store()
-                .pool
-                .begin_with("BEGIN IMMEDIATE")
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
-            let queued = self
-                .admit_prepared_mutation(&mut transaction, &prepared)
-                .await?;
-            let write = self
-                .writer
-                .store()
-                .remember_with_kg_tx(&mut transaction, access, source, draft, facts)
-                .await?;
-            let receipt = self
-                .finish_prepared_mutation(&mut transaction, prepared, queued, write)
-                .await?;
-            transaction
-                .commit()
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
+            let mut transaction = self.writer.store().begin_write_transaction().await?;
+            let result: Result<_, ProductionCognitiveMutationError> = async {
+                let queued = self
+                    .admit_prepared_mutation(transaction.transaction(), &prepared)
+                    .await?;
+                let write = self
+                    .writer
+                    .store()
+                    .remember_with_kg_tx(transaction.transaction(), access, source, draft, facts)
+                    .await?;
+                self.finish_prepared_mutation(transaction.transaction(), prepared, queued, write)
+                    .await
+            }
+            .await;
+            let receipt = transaction.finish(result).await?;
             receipt.validate()?;
             Ok(receipt)
         })
@@ -1637,38 +1630,31 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
                 Some(expected_revision),
                 &(memory_id.as_str(), draft, facts),
             )?;
-            let mut transaction = self
-                .writer
-                .store()
-                .pool
-                .begin_with("BEGIN IMMEDIATE")
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
-            let queued = self
-                .admit_prepared_mutation(&mut transaction, &prepared)
-                .await?;
-            let write = self
-                .writer
-                .store()
-                .correct_with_kg_tx(
-                    &mut transaction,
-                    access,
-                    CorrectionTarget {
-                        memory_id,
-                        expected_revision,
-                    },
-                    source,
-                    draft,
-                    facts,
-                )
-                .await?;
-            let receipt = self
-                .finish_prepared_mutation(&mut transaction, prepared, queued, write)
-                .await?;
-            transaction
-                .commit()
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
+            let mut transaction = self.writer.store().begin_write_transaction().await?;
+            let result: Result<_, ProductionCognitiveMutationError> = async {
+                let queued = self
+                    .admit_prepared_mutation(transaction.transaction(), &prepared)
+                    .await?;
+                let write = self
+                    .writer
+                    .store()
+                    .correct_with_kg_tx(
+                        transaction.transaction(),
+                        access,
+                        CorrectionTarget {
+                            memory_id,
+                            expected_revision,
+                        },
+                        source,
+                        draft,
+                        facts,
+                    )
+                    .await?;
+                self.finish_prepared_mutation(transaction.transaction(), prepared, queued, write)
+                    .await
+            }
+            .await;
+            let receipt = transaction.finish(result).await?;
             receipt.validate()?;
             Ok(receipt)
         })
@@ -1690,35 +1676,28 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
                 Some(expected_revision),
                 &(memory_id.as_str(), draft),
             )?;
-            let mut transaction = self
-                .writer
-                .store()
-                .pool
-                .begin_with("BEGIN IMMEDIATE")
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
-            let queued = self
-                .admit_prepared_mutation(&mut transaction, &prepared)
-                .await?;
-            let write = self
-                .writer
-                .store()
-                .forget_with_kg_tx(
-                    &mut transaction,
-                    access,
-                    memory_id,
-                    expected_revision,
-                    source,
-                    draft,
-                )
-                .await?;
-            let receipt = self
-                .finish_prepared_mutation(&mut transaction, prepared, queued, write)
-                .await?;
-            transaction
-                .commit()
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
+            let mut transaction = self.writer.store().begin_write_transaction().await?;
+            let result: Result<_, ProductionCognitiveMutationError> = async {
+                let queued = self
+                    .admit_prepared_mutation(transaction.transaction(), &prepared)
+                    .await?;
+                let write = self
+                    .writer
+                    .store()
+                    .forget_with_kg_tx(
+                        transaction.transaction(),
+                        access,
+                        memory_id,
+                        expected_revision,
+                        source,
+                        draft,
+                    )
+                    .await?;
+                self.finish_prepared_mutation(transaction.transaction(), prepared, queued, write)
+                    .await
+            }
+            .await;
+            let receipt = transaction.finish(result).await?;
             receipt.validate()?;
             Ok(receipt)
         })

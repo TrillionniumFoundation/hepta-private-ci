@@ -167,54 +167,59 @@ impl CognitiveStore {
                 "snapshot clock regressed".to_string(),
             ));
         }
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
-        let current = self
-            .lane_c_snapshot_tx(&mut transaction, &scope, now_unix_seconds)
-            .await?;
-        if current.cut_digest() != expected.cut_digest() {
-            return Err(CognitiveStoreError::Conflict(
-                "Engram source predecessor changed".to_string(),
-            ));
-        }
-        let write = match mutation {
-            CognitiveEngramMutationV1::Remember {
-                source,
-                draft,
-                facts,
-            } => {
-                self.remember_with_kg_tx(&mut transaction, access, source, draft, facts)
-                    .await?
+        let mut transaction = self.begin_write_transaction().await?;
+        let result: Result<_, CognitiveStoreError> = async {
+            let current = self
+                .lane_c_snapshot_tx(transaction.transaction(), &scope, now_unix_seconds)
+                .await?;
+            if current.cut_digest() != expected.cut_digest() {
+                return Err(CognitiveStoreError::Conflict(
+                    "Engram source predecessor changed".to_string(),
+                ));
             }
-            CognitiveEngramMutationV1::Correct {
-                memory_id,
-                expected_revision,
-                source,
-                draft,
-                facts,
-            } => {
-                self.correct_with_kg_tx(
-                    &mut transaction,
-                    access,
-                    CorrectionTarget {
-                        memory_id,
-                        expected_revision,
-                    },
+            let write = match mutation {
+                CognitiveEngramMutationV1::Remember {
                     source,
                     draft,
                     facts,
-                )
-                .await?
-            }
-        };
-        let source = self
-            .current_engram_source_tx(&mut transaction, &scope, now_unix_seconds)
-            .await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(CognitiveEngramPublicationV1 { write, source })
+                } => {
+                    self.remember_with_kg_tx(
+                        transaction.transaction(),
+                        access,
+                        source,
+                        draft,
+                        facts,
+                    )
+                    .await?
+                }
+                CognitiveEngramMutationV1::Correct {
+                    memory_id,
+                    expected_revision,
+                    source,
+                    draft,
+                    facts,
+                } => {
+                    self.correct_with_kg_tx(
+                        transaction.transaction(),
+                        access,
+                        CorrectionTarget {
+                            memory_id,
+                            expected_revision,
+                        },
+                        source,
+                        draft,
+                        facts,
+                    )
+                    .await?
+                }
+            };
+            let source = self
+                .current_engram_source_tx(transaction.transaction(), &scope, now_unix_seconds)
+                .await?;
+            Ok(CognitiveEngramPublicationV1 { write, source })
+        }
+        .await;
+        transaction.finish(result).await
     }
 
     /// Reconstruct CURRENT from actual owner rows and publication receipts in
