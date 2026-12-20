@@ -2,7 +2,7 @@
 
 状态快照：2026-12-17，用户时区 America/New_York。沿用原入口文件名，以本文和所链原件为准。
 
-**固定生成核的连续 NDU 策略已经取得严格改进、新的切线上界和独立验证；实际 22 列 forward/承诺接线正常完成。全仓语义覆盖已到 494 路径。** 原始四模态联合训练、实际 F32 候选、完整原件接收及全仓审阅继续推进。[本轮详细进展](continuation_20261217/publication_tangent_runtime_audit_v1/PROGRESS_ZH.md)。
+**固定生成核的连续 NDU 策略已经取得严格改进、新的切线上界、独立验证与解析方差扣减；实际 22 列 forward/承诺接线正常完成。全仓语义覆盖已到 494 路径。** 原始四模态联合训练、实际 F32 候选、完整原件接收及全仓审阅继续推进。[本轮详细进展](continuation_20261217/publication_tangent_runtime_audit_v1/PROGRESS_ZH.md)。
 
 ## 当前数值结果
 
@@ -16,9 +16,10 @@
 | v2 NDU 训练候选 | 0.6233118889699965 | 原负排序保留 |
 | v3 精确前缀候选 | 0.6269311477944751 | 当前最强已验证可行值 |
 | Jensen 上界 | 0.6452427158919136 | 前批正常验证 |
-| K16 切线上界 | 0.6442542103922975 | 本批 producer/独立 checker 均正常 |
+| K16 切线上界 | 0.6442542103922975 | producer/独立 checker 均正常 |
+| P21 方差扣减上界 | 0.644242546748229 | 1920 个精确案例及解析联接正常 |
 
-当前最优性差距区间为 `[0, 0.017323062597822386…]`；不宣称全局最优。K16 使用 1088 条新切线，原 32 κ 未放松；精确有理对偶修复后得到有效全局上界。producer 正常产生 8 件 598,164 B，独立 checker 正常产生 8 件 132,621 B、完成 263,324 项检查。ROOT 已核验完整产物字节和正常终态。[producer](continuation_20261217/continuous_policy_recursive_cubic_tangent_v1/ROOT_NORMAL.json)、[独立实现](continuation_20261217/continuous_policy_recursive_cubic_tangent_independent_v1/ROOT_NORMAL.json)。
+当前最优性差距区间为 `[0, 0.017311398953753953…]`；不宣称全局最优。K16 使用 1088 条新切线，原 32 κ 未放松；精确有理对偶修复后得到有效全局上界。producer 正常产生 8 件 598,164 B，独立 checker 正常产生 8 件 132,621 B、完成 263,324 项检查。ROOT 已核验完整产物字节和正常终态。[producer](continuation_20261217/continuous_policy_recursive_cubic_tangent_v1/ROOT_NORMAL.json)、[独立实现](continuation_20261217/continuous_policy_recursive_cubic_tangent_independent_v1/ROOT_NORMAL.json)。
 
 mean/MV 的原上界 0.7577288734572907 及三 profile 各候选的区间分别保留。全局界针对上述固定精确实数类，不自动覆盖 Hamilton16、实际 F32/fine64、新 encoder/decoder 或完整大模型类。v3 的 64 步精确前缀二分只给出参数边界精度，不能充当 NDU 最优性误差。此前 v2/v3、独立 checker、Jensen 推导和所有负排序原件均保留。[前批结果](continuation_20261217/publication_ndu_phase2_v1/PROGRESS_ZH.md)、[Jensen 联接](continuation_20261217/publication_gap_link_v1/PROGRESS_ZH.md)。
 
@@ -41,3 +42,7 @@ T 原科学 job `1a293377fff-774e-c30e` 正常 exit0，unit 已停止。已完�
 继续收紧固定类最优性间距；取得实际F32/fine64候选与随机源成本证据；收齐T全部原件；把原始文字/声音/图片/视频encoder、共享生成状态、动态控制、decoder、NDU和权重更新/重载接成同一条执行链；继续剩余源码审阅及默认入口集成。HIA应以实际状态推进、采样、合同与机器码执行的对照结果证明价值。原HIA和Colab未知任务仅追踪原身份，未重复提交；本批没有声称取得云GPU结果。
 
 本入口只按正常执行与完整证据更新，不把源码提案、任务已提交或单个flag当作blocker闭合。
+
+## 后续解析方差加强已完成
+
+原可行域P的64个物理child各核30个ratio21顶点，1920个精确案例全部正常；64个方差下界皆正。两层逆函数导数下界和原reach下界给出统一扣减D约0.000011663644068434716，将已证去方差K16界收紧至0.644242546748229。原32κ、费用、三个profile保持。执行d61ac8→44025→214aaa exit0，8件1088114B已全字节核验；没有新增LP或模型调用。[完整本批结果](continuation_20261217/publication_variance_floor_v1/PROGRESS_ZH.md)。

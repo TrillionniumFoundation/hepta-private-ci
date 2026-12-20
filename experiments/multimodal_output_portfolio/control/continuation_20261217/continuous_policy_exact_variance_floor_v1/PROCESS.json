@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.exact-variance-floor-analytic-bound.process-preparation.v1",
+  "status": "READY_FOR_ROOT_FULL_REVIEW_NOT_EXECUTED",
+  "executed": false,
+  "ROOT_only_launcher": true,
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_exact_variance_floor_v1/certify_variance_floor.py",
+    "bytes": 42282,
+    "sha256": "6dd16185b627054fe9c53473515b82b1764e56acd744df9950b98968930df016"
+  },
+  "input": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_exact_variance_floor_v1/INPUT.json",
+    "bytes": 13097,
+    "sha256": "9d7c3e4b1a336388d831c1b0958493b08a976be615efcfc057fb20c50050f2d2"
+  },
+  "exec_command_request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' -I -S -B -u '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_exact_variance_floor_v1/certify_variance_floor.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_exact_variance_floor_v1/INPUT.json'",
+    "login": false,
+    "shell": "/bin/bash",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 4000
+  },
+  "resources": {
+    "work_CPU_seconds": 25,
+    "work_wall_seconds": 40,
+    "sealing_CPU_seconds": 28,
+    "sealing_wall_seconds": 43,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": 536870912,
+    "RLIMIT_FSIZE": 1048576,
+    "RLIMIT_NOFILE": 64,
+    "RLIMIT_CORE": 0,
+    "alarm_seconds": 45,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "cgroup": false,
+    "external_watchdog": false
+  },
+  "required_normal_status": "COMPLETE_1920_EXACT_VARIANCE_FLOORS_AND_ANALYTIC_BOUND",
+  "required_complete_outputs": 8,
+  "exact_variance_cases": 1920,
+  "new_solver_R_inverse_model_or_project_imports": 0,
+  "new_upper_is_analytic_not_LP_success": true,
+  "prepared952_cuts_are_not_solved": true,
+  "no_automatic_retry": true
+}
