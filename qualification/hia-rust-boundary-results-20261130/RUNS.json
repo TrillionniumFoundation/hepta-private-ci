@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.research.rust-hia-published-runs.v1",
+  "subject_commit": "a8e9eebbdf37ce9c2d6f0edd4b23f7f536f395b9",
+  "prior_commit": "844f2272620510b06f08fdc9d5551bb8a65e6fc9",
+  "hia_compiler_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "runs": [
+    {
+      "key": "first",
+      "head": "46bb863d6ba61e710b2b57f831c5969fd5bdd233",
+      "run_id": 46536199963,
+      "job_id": 142262673201,
+      "artifact_id": 15433853054,
+      "zip_sha256": "16212718adec2d1b32859b73978a211dbf9ae8036efed36d01d324a06e16c6bf",
+      "zip_bytes": 80152,
+      "job_result": "failure (research caller formatting only)",
+      "raw_files": 91,
+      "manifest_files": 90,
+      "started_at": "2026-11-30T23:27:38Z",
+      "completed_at": "2026-11-30T23:28:36Z",
+      "job_wall_seconds": 58,
+      "queue_seconds": 242,
+      "protocol_sha256": "238c2f8b68b218f7e390e5abfc7b67057921d6827c7105bbb33e671a58c2da84",
+      "archive_file": "first/EVIDENCE.zip.base64",
+      "manifest_file": "first/MANIFEST.json",
+      "checks": {
+        "binding_refusals": 4,
+        "codec_refusals": 4,
+        "exact_first_scalar_returns": 51,
+        "negative_native_traps": 7,
+        "warm_measured_scalar_calls": 255
+      },
+      "crate_summary": "Summary [   0.764s] 244 tests run: 244 passed, 0 skipped",
+      "encoded_bytes": 106873,
+      "costs": {
+        "semantic_wall_seconds": 24.533134801999978,
+        "including_crate_and_format_wall_seconds": 35.95365184399998,
+        "cargo_build_wall_seconds": 21.765086765000007,
+        "cargo_build_child_cpu_seconds": 33.02254,
+        "hia_source_prepare_wall_seconds": 0.8467518169999835,
+        "crate_tests_wall_seconds": 10.540053112999999,
+        "crate_tests_child_cpu_seconds": 20.294314999999997,
+        "rust_13_valid_owner_first_evaluate_total_ns": "5830",
+        "rust_65_valid_owner_repeat_evaluate_total_ns": "25209",
+        "rust_13_valid_encoder_total_ns": "14469",
+        "programs": {
+          "primary": {
+            "build_and_link_wall_seconds": 0.11653418500000612,
+            "link_child_cpu_seconds": 0.011330999999998426,
+            "artifact_sha256": "044c3ba9caddd981fc33883df34d36acad2b82e447cf7e38b5c107d8ef201b92",
+            "first_pass_child_wall_ns": "75975998",
+            "first_pass_ffi_total_ns": "40088",
+            "repeated_child_wall_ns": "77108125",
+            "repeated_ffi_total_ns": "159509",
+            "rust_cold_decode_ns": "13771",
+            "first_scalar_calls": 48,
+            "repeated_scalar_calls": 240
+          },
+          "cancellation": {
+            "build_and_link_wall_seconds": 0.04931113700001788,
+            "link_child_cpu_seconds": 0.01046200000000308,
+            "artifact_sha256": "fb8122dd912322148ec9e3400c9e96b8ef7114852e43608be4d87f711533429d",
+            "first_pass_child_wall_ns": "74114799",
+            "first_pass_ffi_total_ns": "9133",
+            "repeated_child_wall_ns": "73709697",
+            "repeated_ffi_total_ns": "10598",
+            "rust_cold_decode_ns": "9835",
+            "first_scalar_calls": 3,
+            "repeated_scalar_calls": 15
+          }
+        }
+      }
+    },
+    {
+      "key": "second",
+      "head": "115d42f85b4a8f9d5ad4312446ebf2c6fe18e2dd",
+      "run_id": 46537566144,
+      "job_id": 142267449721,
+      "artifact_id": 15434452855,
+      "zip_sha256": "90c342422a614b927712c1783182a3daa2dfa468e3be1266199ac06e70223aaf",
+      "zip_bytes": 79778,
+      "job_result": "success",
+      "raw_files": 90,
+      "manifest_files": 89,
+      "started_at": "2026-11-30T23:33:07Z",
+      "completed_at": "2026-11-30T23:34:16Z",
+      "job_wall_seconds": 69,
+      "queue_seconds": 16,
+      "protocol_sha256": "238c2f8b68b218f7e390e5abfc7b67057921d6827c7105bbb33e671a58c2da84",
+      "archive_file": "second/EVIDENCE.zip.base64",
+      "manifest_file": "second/MANIFEST.json",
+      "checks": {
+        "binding_refusals": 4,
+        "codec_refusals": 4,
+        "exact_first_scalar_returns": 51,
+        "negative_native_traps": 7,
+        "warm_measured_scalar_calls": 255
+      },
+      "crate_summary": "Summary [   0.939s] 244 tests run: 244 passed, 0 skipped",
+      "encoded_bytes": 106373,
+      "costs": {
+        "semantic_wall_seconds": 30.355472070999994,
+        "including_crate_and_format_wall_seconds": 44.944489309000005,
+        "cargo_build_wall_seconds": 27.482530505999996,
+        "cargo_build_child_cpu_seconds": 42.939931,
+        "hia_source_prepare_wall_seconds": 0.8020172759999866,
+        "crate_tests_wall_seconds": 13.904006961999997,
+        "crate_tests_child_cpu_seconds": 26.93734599999999,
+        "rust_13_valid_owner_first_evaluate_total_ns": "7133",
+        "rust_65_valid_owner_repeat_evaluate_total_ns": "31630",
+        "rust_13_valid_encoder_total_ns": "16441",
+        "programs": {
+          "primary": {
+            "build_and_link_wall_seconds": 0.14282512500000166,
+            "link_child_cpu_seconds": 0.013603000000005139,
+            "artifact_sha256": "044c3ba9caddd981fc33883df34d36acad2b82e447cf7e38b5c107d8ef201b92",
+            "first_pass_child_wall_ns": "101962512",
+            "first_pass_ffi_total_ns": "55558",
+            "repeated_child_wall_ns": "100876850",
+            "repeated_ffi_total_ns": "208243",
+            "rust_cold_decode_ns": "12784",
+            "first_scalar_calls": 48,
+            "repeated_scalar_calls": 240
+          },
+          "cancellation": {
+            "build_and_link_wall_seconds": 0.06975609399999882,
+            "link_child_cpu_seconds": 0.013752000000000209,
+            "artifact_sha256": "fb8122dd912322148ec9e3400c9e96b8ef7114852e43608be4d87f711533429d",
+            "first_pass_child_wall_ns": "98789225",
+            "first_pass_ffi_total_ns": "12452",
+            "repeated_child_wall_ns": "94371589",
+            "repeated_ffi_total_ns": "14056",
+            "rust_cold_decode_ns": "14838",
+            "first_scalar_calls": 3,
+            "repeated_scalar_calls": 15
+          }
+        }
+      }
+    }
+  ],
+  "historical_execution_relabelled_as_fresh": false,
+  "training_executed": false,
+  "whole_model_equivalence": false,
+  "runtime_adoption": false,
+  "timing_limit": "Finite correctness runs, no statistical performance claim. Rust includes full owner result allocation/hash and equality/black_box in repeated loops; HIA FFI timings exclude native child startup and snapshot work, which are separately included in child wall. Job time includes setup at one-second resolution. Code authoring, operator review and model-token costs are not measured."
+}

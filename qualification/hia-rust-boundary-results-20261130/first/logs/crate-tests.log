@@ -1,0 +1,282 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+[1m[33mwarning[0m: patch `imbl v6.1.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+[1m[96mhelp[0m: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+[1m[92m   Compiling[0m version_check v0.9.5
+[1m[92m   Compiling[0m typenum v1.20.0
+[1m[92m   Compiling[0m generic-array v0.14.7
+[1m[92m   Compiling[0m proc-macro2 v1.0.106
+[1m[92m   Compiling[0m quote v1.0.45
+[1m[92m   Compiling[0m unicode-ident v1.0.22
+[1m[92m   Compiling[0m serde_core v1.0.229
+[1m[92m   Compiling[0m crypto-common v0.1.7
+[1m[92m   Compiling[0m block-buffer v0.10.4
+[1m[92m   Compiling[0m zmij v1.0.19
+[1m[92m   Compiling[0m digest v0.10.7
+[1m[92m   Compiling[0m syn v3.0.3
+[1m[92m   Compiling[0m serde v1.0.229
+[1m[92m   Compiling[0m serde_json v1.0.154
+[1m[92m   Compiling[0m cfg-if v1.0.4
+[1m[92m   Compiling[0m cpufeatures v0.2.17
+[1m[92m   Compiling[0m sha2 v0.10.9
+[1m[92m   Compiling[0m serde_derive v1.0.229
+[1m[92m   Compiling[0m itoa v1.0.17
+[1m[92m   Compiling[0m memchr v2.8.1
+[1m[92m   Compiling[0m codex-hepta-types v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-types)
+[1m[92m   Compiling[0m diff v0.1.13
+[1m[92m   Compiling[0m yansi v1.0.1
+[1m[92m   Compiling[0m codex-hepta-infer-core v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-infer-core)
+[1m[92m   Compiling[0m pretty_assertions v1.4.1
+[1m[92m   Compiling[0m codex-hepta-neuron v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-neuron)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 9.44s
+────────────
+[32;1m Nextest run[0m ID [1m5f23eb9b-dcdb-4ae8-8b29-efb25797e430[0m with nextest profile: [1mlocal[0m
+[32;1m    Starting[0m [1m244[0m tests across [1m1[0m binary
+[32;1m        PASS[0m [   0.006s] (  1/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mactual_over_budget_inference_is_recorded_and_abstains[0m
+[32;1m        PASS[0m [   0.006s] (  2/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mbatch_dispatch_rechecks_queue_age_and_rejects_clock_rollback_after_admission[0m
+[32;1m        PASS[0m [   0.007s] (  3/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1ma_request_valid_receipt_must_still_match_the_entire_frozen_runtime_tuple[0m
+[32;1m        PASS[0m [   0.007s] (  4/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mbatch_error_retains_each_admission_and_does_not_repeat_dispatch[0m
+[32;1m        PASS[0m [   0.006s] (  5/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mcomplete_mask_is_checked_and_masked_maximum_cannot_win[0m
+[32;1m        PASS[0m [   0.007s] (  6/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mbatch_routing_digest_cannot_relabel_a_receipt_for_another_cell[0m
+[32;1m        PASS[0m [   0.009s] (  7/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests::batch_scope[0m[36m::[0m[34;1mone_prepared_transition_per_scope_preserves_independent_batch_and_next_state[0m
+[32;1m        PASS[0m [   0.009s] (  8/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mcompeting_prepared_writers_and_frontier_reset_are_fenced[0m
+[32;1m        PASS[0m [   0.006s] (  9/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mdeadlines_and_changed_bundle_reject_before_backend_dispatch[0m
+[32;1m        PASS[0m [   0.006s] ( 10/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mcomplete_native_path_commits_policy_and_state_only_at_owner_boundary[0m
+[32;1m        PASS[0m [   0.007s] ( 11/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mentry_replays_before_encoding_and_new_snapshot_cannot_reidentify_an_operation[0m
+[32;1m        PASS[0m [   0.007s] ( 12/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mincomplete_microbatch_cannot_publish_any_state[0m
+[32;1m        PASS[0m [   0.007s] ( 13/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1minference_control_rejects_receipts_from_a_different_source_or_request[0m
+[32;1m        PASS[0m [   0.007s] ( 14/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mshared_inference_ids_are_partitioned_but_do_not_change_with_owner_revision[0m
+[32;1m        PASS[0m [   0.007s] ( 15/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mshared_microbatch_matches_reordered_outputs_to_isolated_requests[0m
+[32;1m        PASS[0m [   0.008s] ( 16/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mstate_and_exact_operation_identity_are_partitioned_by_run[0m
+[32;1m        PASS[0m [   0.006s] ( 17/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1muncertain_commit_reconciles_exact_persisted_decision_without_new_inference[0m
+[32;1m        PASS[0m [   0.006s] ( 18/244) [35;1mcodex-hepta-neuron[0m [36mcell::tests[0m[36m::[0m[34;1mupdates_are_next_generation_bounded_candidates_and_do_not_mutate_live_state[0m
+[32;1m        PASS[0m [   0.005s] ( 19/244) [35;1mcodex-hepta-neuron[0m [36mcell_head::tests[0m[36m::[0m[34;1mbinding_generation_cell_and_width_fences_fail_closed[0m
+[32;1m        PASS[0m [   0.005s] ( 20/244) [35;1mcodex-hepta-neuron[0m [36mcell_head::tests[0m[36m::[0m[34;1meach_cell_gets_private_head_outputs_from_one_shared_feature_artifact[0m
+[32;1m        PASS[0m [   0.005s] ( 21/244) [35;1mcodex-hepta-neuron[0m [36mcell_head::tests[0m[36m::[0m[34;1mhead_definition_is_digest_and_shape_bound[0m
+[32;1m        PASS[0m [   0.006s] ( 22/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_artifact::tests[0m[36m::[0m[34;1martifact_rejects_tampering_shape_profile_identity_and_noncanonical_bytes[0m
+[32;1m        PASS[0m [   0.005s] ( 23/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_artifact::tests[0m[36m::[0m[34;1mdense_artifact_cold_load_evaluates_fresh_shared_encoder_inputs[0m
+[32;1m        PASS[0m [   0.005s] ( 24/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_retention::tests[0m[36m::[0m[34;1manchor_weight_provenance_and_actual_compute_are_bound[0m
+[32;1m        PASS[0m [   0.006s] ( 25/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_retention::tests[0m[36m::[0m[34;1manchors_are_training_data_and_cannot_reappear_as_holdout[0m
+[32;1m        PASS[0m [   0.005s] ( 26/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_retention::tests[0m[36m::[0m[34;1minvalid_or_relabelled_anchors_fail_without_mutating_parent[0m
+[32;1m        PASS[0m [   0.005s] ( 27/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_retention::tests[0m[36m::[0m[34;1mretained_objective_solves_known_tradeoff_and_preserves_native_uncertainty[0m
+[32;1m        PASS[0m [   0.005s] ( 28/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_retention::tests[0m[36m::[0m[34;1munit_anchor_weight_matches_explicit_parent_targets_but_has_distinct_plan[0m
+[32;1m        PASS[0m [   0.005s] ( 29/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_ridge::tests[0m[36m::[0m[34;1mcoefficients_outside_q24_bounds_fail_without_clipping[0m
+[32;1m        PASS[0m [   0.005s] ( 30/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_ridge::tests[0m[36m::[0m[34;1mcorrelated_equal_diagonals_fail_the_full_matrix_condition_check[0m
+[32;1m        PASS[0m [   0.005s] ( 31/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_ridge::tests[0m[36m::[0m[34;1mheldout_rejects_training_identity_or_input_and_wrong_candidate[0m
+[32;1m        PASS[0m [   0.006s] ( 32/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_ridge::tests[0m[36m::[0m[34;1mexact_solver_budget_boundaries_and_parameter_delta_are_enforced[0m
+[32;1m        PASS[0m [   0.005s] ( 33/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_ridge::tests[0m[36m::[0m[34;1mnonfinite_plans_bad_targets_duplicates_and_oversized_samples_fail[0m
+[32;1m        PASS[0m [   0.005s] ( 34/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_ridge::tests[0m[36m::[0m[34;1mridge_learns_cross_coordinate_bias_and_value_then_cold_loads_on_unseen_inputs[0m
+[32;1m        PASS[0m [   0.006s] ( 35/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_ridge::tests[0m[36m::[0m[34;1mprovenance_binds_caller_source_even_when_the_frozen_model_is_identical[0m
+[32;1m        PASS[0m [   0.005s] ( 36/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_ridge::tests[0m[36m::[0m[34;1mridge_uses_the_parent_prior_and_regularizes_bias_on_rank_deficient_data[0m
+[32;1m        PASS[0m [   0.005s] ( 37/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_ridge::tests[0m[36m::[0m[34;1msample_encoder_generation_cell_width_and_overflow_are_bound[0m
+[32;1m        PASS[0m [   0.009s] ( 38/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_update::tests[0m[36m::[0m[34;1manchor_objective_weight_and_source_are_bound_before_proposal[0m
+[32;1m        PASS[0m [   0.012s] ( 39/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_update::tests[0m[36m::[0m[34;1manchor_identities_and_inputs_are_excluded_from_the_retention_holdout[0m
+[32;1m        PASS[0m [   0.008s] ( 40/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_update::tests[0m[36m::[0m[34;1manchored_admission_charges_weighted_solver_parent_forward_and_owned_payload[0m
+[32;1m        PASS[0m [   0.007s] ( 41/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_update::tests[0m[36m::[0m[34;1manchored_fit_still_refuses_retention_regression_and_replays_without_weights[0m
+[32;1m        PASS[0m [   0.007s] ( 42/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_update::tests[0m[36m::[0m[34;1manchored_owner_uses_retained_fit_cold_bytes_and_exact_replay[0m
+[32;1m        PASS[0m [   0.007s] ( 43/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_update::tests[0m[36m::[0m[34;1mdense_update_uses_real_owner_trait_and_cold_candidate_without_changing_parent[0m
+[32;1m        PASS[0m [   0.012s] ( 44/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_update::tests[0m[36m::[0m[34;1mconstructor_binds_parent_plan_source_and_generation_without_relabeling_features[0m
+[32;1m        PASS[0m [   0.007s] ( 45/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_update::tests[0m[36m::[0m[34;1mexact_replay_fingerprint_preserves_the_original_budget_and_proposal_identity[0m
+[32;1m        PASS[0m [   0.006s] ( 46/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_update::tests[0m[36m::[0m[34;1mexpired_stage_never_returns_weights_and_timeout_replays[0m
+[32;1m        PASS[0m [   0.014s] ( 47/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_update::tests[0m[36m::[0m[34;1mdirect_trait_refuses_wrong_identity_mask_generation_and_each_budget[0m
+[32;1m        PASS[0m [   0.006s] ( 48/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_update::tests[0m[36m::[0m[34;1mretention_regression_refuses_and_replays_the_failure_without_a_candidate[0m
+[32;1m        PASS[0m [   0.007s] ( 49/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_update::tests[0m[36m::[0m[34;1mlower_logit_loss_cannot_hide_an_originally_correct_action_becoming_wrong[0m
+[32;1m        PASS[0m [   0.010s] ( 50/244) [35;1mcodex-hepta-neuron[0m [36mcell_inference::tests[0m[36m::[0m[34;1many_backend_error_retains_admission_and_duplicate_prepared_work_cannot_execute[0m
+[32;1m        PASS[0m [   0.006s] ( 51/244) [35;1mcodex-hepta-neuron[0m [36mcell_inference::tests[0m[36m::[0m[34;1mcrossing_deadline_after_decision_also_forces_abstention_at_commit[0m
+[32;1m        PASS[0m [   0.006s] ( 52/244) [35;1mcodex-hepta-neuron[0m [36mcell_inference::tests[0m[36m::[0m[34;1mlate_recovery_preserves_usage_and_settles_pending_as_abstention[0m
+[32;1m        PASS[0m [   0.007s] ( 53/244) [35;1mcodex-hepta-neuron[0m [36mcell_inference::tests[0m[36m::[0m[34;1moutput_lost_before_commit_is_recovered_by_reading_the_original_request_only[0m
+[32;1m        PASS[0m [   0.008s] ( 54/244) [35;1mcodex-hepta-neuron[0m [36mcell_inference::tests[0m[36m::[0m[34;1mnative_stage_clocks_cannot_move_before_admission_or_decision[0m
+[32;1m        PASS[0m [   0.013s] ( 55/244) [35;1mcodex-hepta-neuron[0m [36mcell_inference::tests[0m[36m::[0m[34;1mmissing_and_unsuccessful_readbacks_never_release_the_pending_request[0m
+[32;1m        PASS[0m [   0.006s] ( 56/244) [35;1mcodex-hepta-neuron[0m [36mcell_inference::tests[0m[36m::[0m[34;1mtimed_inference_borrows_original_features_and_preserves_queue_accounting[0m
+[32;1m        PASS[0m [   0.006s] ( 57/244) [35;1mcodex-hepta-neuron[0m [36mcell_inference::tests[0m[36m::[0m[34;1mreceipt_capacity_is_checked_before_spending_compute[0m
+[32;1m        PASS[0m [   0.007s] ( 58/244) [35;1mcodex-hepta-neuron[0m [36mcell_inference::tests[0m[36m::[0m[34;1mtimed_view_failure_preserves_measured_admission_for_read_only_recovery[0m
+[32;1m        PASS[0m [   0.007s] ( 59/244) [35;1mcodex-hepta-neuron[0m [36mcell_inference::tests[0m[36m::[0m[34;1mtimed_view_rejects_expired_queue_and_backward_clocks_before_contact[0m
+[32;1m        PASS[0m [   0.008s] ( 60/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests[0m[36m::[0m[34;1madmission_reserves_room_for_its_eventual_atomic_state_commit[0m
+[32;1m        PASS[0m [   0.014s] ( 61/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests[0m[36m::[0m[34;1macknowledged_rollback_is_rejected_before_any_tail_repair[0m
+[32;1m        PASS[0m [   0.084s] ( 62/244) [35;1mcodex-hepta-neuron[0m [36mcell_head_ridge::tests[0m[36m::[0m[34;1mlargest_admitted_feature_and_row_counts_work_but_wider_heads_reject[0m
+[32;1m        PASS[0m [   0.012s] ( 63/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests[0m[36m::[0m[34;1mbatch_admission_sync_crossing_deadline_never_dispatches_and_reopens_pending[0m
+[32;1m        PASS[0m [   0.012s] ( 64/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests[0m[36m::[0m[34;1mbatch_dispatch_filters_expired_members_and_counts_durable_admission_queue_time[0m
+[32;1m        PASS[0m [   0.012s] ( 65/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests[0m[36m::[0m[34;1mincomplete_unacknowledged_tail_is_trimmed_after_witness_validation[0m
+[32;1m        PASS[0m [   0.009s] ( 66/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests::inference_clock[0m[36m::[0m[34;1msingle_uncertain_admission_never_contacts_native_or_invents_queue_cost[0m
+[32;1m        PASS[0m [   0.020s] ( 67/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests::inference_clock[0m[36m::[0m[34;1msingle_admission_sync_rechecks_deadline_clock_and_queue_before_contact[0m
+[32;1m        PASS[0m [   0.017s] ( 68/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests[0m[36m::[0m[34;1mjournal_lock_excludes_a_second_owner_before_it_reads_or_repairs[0m
+[32;1m        PASS[0m [   0.035s] ( 69/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests[0m[36m::[0m[34;1mlost_witness_ack_fences_new_work_until_original_log_is_read_back[0m
+[32;1m        PASS[0m [   0.070s] ( 70/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests::batch_cost_recovery[0m[36m::[0m[34;1mbatch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack[0m
+[32;1m        PASS[0m [   0.014s] ( 71/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests[0m[36m::[0m[34;1mpending_dispatch_survives_reopen_and_recovery_only_reads_original_model_result[0m
+[32;1m        PASS[0m [   0.067s] ( 72/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests::inference_clock[0m[36m::[0m[34;1msingle_queue_cost_and_policy_survive_errors_and_lost_measurement_ack[0m
+[32;1m        PASS[0m [   0.010s] ( 73/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests[0m[36m::[0m[34;1mpersisted_frontier_fence_resets_state_and_rejects_prepared_writer[0m
+[32;1m        PASS[0m [   0.013s] ( 74/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests::representation[0m[36m::[0m[34;1mcommitted_representation_recovers_exact_original_channels_without_inference[0m
+[32;1m        PASS[0m [   0.016s] ( 75/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests::queue_cost[0m[36m::[0m[34;1munmeasured_admission_reserves_measurement_and_commit_and_measurement_is_bound[0m
+[32;1m        PASS[0m [   0.023s] ( 76/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests::queue_cost[0m[36m::[0m[34;1mlegacy_committed_history_replays_but_all_unmeasured_pending_history_holds[0m
+[32;1m        PASS[0m [   0.009s] ( 77/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests[0m[36m::[0m[34;1muncertain_admission_never_dispatches_and_recovery_does_not_assume_no_contact[0m
+[32;1m        PASS[0m [   0.018s] ( 78/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests::representation[0m[36m::[0m[34;1mrepresentation_substitution_is_rejected_before_any_commit_bytes[0m
+[32;1m        PASS[0m [   0.016s] ( 79/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests[0m[36m::[0m[34;1mshared_file_recovers_independent_checkpoints_and_exact_policy_receipts[0m
+[32;1m        PASS[0m [   0.005s] ( 80/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout::tests[0m[36m::[0m[34;1mindependent_cold_readout_preserves_signed_half_ties_and_rejects_bad_identity[0m
+[32;1m        PASS[0m [   0.005s] ( 81/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout::tests[0m[36m::[0m[34;1mcanonical_data_binds_numeric_rows_and_disjoint_retention_probes[0m
+[32;1m        PASS[0m [   0.006s] ( 82/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_learner::tests[0m[36m::[0m[34;1mcold_loader_rejects_rehashed_noncanonical_or_invalid_artifacts[0m
+[32;1m        PASS[0m [   0.007s] ( 83/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_learner::tests[0m[36m::[0m[34;1madmitted_overreserved_buffers_do_not_escape_the_working_bound[0m
+[32;1m        PASS[0m [   0.006s] ( 84/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_learner::tests[0m[36m::[0m[34;1mdata_shape_extremes_and_train_probe_overlap_are_rejected[0m
+[32;1m        PASS[0m [   0.006s] ( 85/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_learner::tests[0m[36m::[0m[34;1mpartial_mask_preserves_other_channel_and_counts_full_width_retention[0m
+[32;1m        PASS[0m [   0.006s] ( 86/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_learner::tests[0m[36m::[0m[34;1mreal_ridge_proposal_changes_numbers_and_cold_load_without_adopting[0m
+[32;1m        PASS[0m [   0.103s] ( 87/244) [35;1mcodex-hepta-neuron[0m [36mcell_journal::tests[0m[36m::[0m[34;1mmismatched_admission_cannot_write_unreplayable_history[0m
+[32;1m        PASS[0m [   0.008s] ( 88/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_learner::tests[0m[36m::[0m[34;1mrequest_fingerprint_frames_ids_and_never_owns_request_reservations[0m
+[32;1m        PASS[0m [   0.041s] ( 89/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout::tests[0m[36m::[0m[34;1martifacts_require_bounded_named_weights_and_successor_lineage[0m
+[32;1m        PASS[0m [   0.007s] ( 90/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_learner::tests[0m[36m::[0m[34;1msigned_half_ties_and_unsupported_features_have_explicit_results[0m
+[32;1m        PASS[0m [   0.008s] ( 91/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_learner::tests[0m[36m::[0m[34;1mretention_drift_weight_limits_and_out_of_range_solution_leave_no_artifact[0m
+[32;1m        PASS[0m [   0.022s] ( 92/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_learner::tests[0m[36m::[0m[34;1mrequest_binding_and_budgets_fail_before_retaining_any_decision[0m
+[32;1m        PASS[0m [   0.006s] ( 93/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_model::tests[0m[36m::[0m[34;1mactual_output_boundary_rejects_without_clipping_or_clearing_pending[0m
+[32;1m        PASS[0m [   0.007s] ( 94/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_model::tests[0m[36m::[0m[34;1mcold_load_requires_exact_pin_mapping_schema_and_generation[0m
+[32;1m        PASS[0m [   0.011s] ( 95/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_learner::tests[0m[36m::[0m[34;1msuccessful_and_no_update_decisions_replay_only_the_exact_request[0m
+[32;1m        PASS[0m [   0.006s] ( 96/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_model::tests[0m[36m::[0m[34;1mcold_port_uses_its_exact_coordinate_weights[0m
+[32;1m        PASS[0m [   0.006s] ( 97/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_model::tests[0m[36m::[0m[34;1mrequest_binding_rejection_never_starts_forward[0m
+[32;1m        PASS[0m [   0.008s] ( 98/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_model::tests[0m[36m::[0m[34;1mhost_observed_runtime_tuple_must_match_frozen_binding[0m
+[32;1m        PASS[0m [   0.010s] ( 99/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_model::tests[0m[36m::[0m[34;1mexisting_owner_deadline_and_resource_guards_remain_effective[0m
+[32;1m        PASS[0m [   0.010s] (100/244) [35;1mcodex-hepta-neuron[0m [36mcell_readout_model::tests[0m[36m::[0m[34;1mtrained_cold_weights_change_real_reconstruction_and_owner_decision[0m
+[32;1m        PASS[0m [   0.007s] (101/244) [35;1mcodex-hepta-neuron[0m [36mcontinuous_time::tests[0m[36m::[0m[34;1mcoarse_batch_uses_one_real_anchor_and_commits_only_its_final_state[0m
+[32;1m        PASS[0m [   0.005s] (102/244) [35;1mcodex-hepta-neuron[0m [36mcontinuous_time::tests[0m[36m::[0m[34;1melapsed_time_is_computed_as_integer_before_conversion_to_seconds[0m
+[32;1m        PASS[0m [   0.005s] (103/244) [35;1mcodex-hepta-neuron[0m [36mcontinuous_time::tests[0m[36m::[0m[34;1mexhausted_sequence_is_rejected_before_backend_execution[0m
+[32;1m        PASS[0m [   0.005s] (104/244) [35;1mcodex-hepta-neuron[0m [36mcontinuous_time::tests[0m[36m::[0m[34;1midentities_and_prediction_horizon_cannot_silently_reuse_old_state[0m
+[32;1m        PASS[0m [   0.005s] (105/244) [35;1mcodex-hepta-neuron[0m [36mcontinuous_time::tests[0m[36m::[0m[34;1minvalid_clock_intervals_never_advance_checkpoint[0m
+[32;1m        PASS[0m [   0.005s] (106/244) [35;1mcodex-hepta-neuron[0m [36mcontinuous_time::tests[0m[36m::[0m[34;1minvalid_profile_and_empty_backend_state_are_not_admitted[0m
+[32;1m        PASS[0m [   0.005s] (107/244) [35;1mcodex-hepta-neuron[0m [36mcontinuous_time::tests[0m[36m::[0m[34;1mpopulation_plan_preserves_the_fixed_refractory_grid_and_bounds_work[0m
+[32;1m        PASS[0m [   0.007s] (108/244) [35;1mcodex-hepta-neuron[0m [36mcontinuous_time::tests[0m[36m::[0m[34;1mpopulation_age_admits_non_grid_intervals_and_preserves_event_budget[0m
+[32;1m        PASS[0m [   0.005s] (109/244) [35;1mcodex-hepta-neuron[0m [36mcontinuous_time::tests[0m[36m::[0m[34;1mresumed_plan_matches_uninterrupted_plan_and_uses_last_committed_timestamp[0m
+[32;1m        PASS[0m [   0.005s] (110/244) [35;1mcodex-hepta-neuron[0m [36mcontinuous_time::tests[0m[36m::[0m[34;1mtampered_plan_checkpoint_and_unsupported_schema_are_rejected[0m
+[32;1m        PASS[0m [   0.005s] (111/244) [35;1mcodex-hepta-neuron[0m [36mdeletion::tests[0m[36m::[0m[34;1mdeletion_rebuild_rejects_skipped_generation_and_missing_deletion[0m
+[32;1m        PASS[0m [   0.005s] (112/244) [35;1mcodex-hepta-neuron[0m [36mdeletion::tests[0m[36m::[0m[34;1mdeletion_rebuild_is_fresh_generation_and_never_reuses_state[0m
+[32;1m        PASS[0m [   0.005s] (113/244) [35;1mcodex-hepta-neuron[0m [36minference_control::tests[0m[36m::[0m[34;1mcorrupted_or_indeterminate_control_receipt_fails_closed[0m
+[32;1m        PASS[0m [   0.005s] (114/244) [35;1mcodex-hepta-neuron[0m [36minference_control::tests[0m[36m::[0m[34;1minference_control_receipt_maps_to_exact_local_runtime_evidence[0m
+[32;1m        PASS[0m [   0.005s] (115/244) [35;1mcodex-hepta-neuron[0m [36minference_control::tests[0m[36m::[0m[34;1mopt_in_borrowed_control_receives_original_feature_buffer[0m
+[32;1m        PASS[0m [   0.006s] (116/244) [35;1mcodex-hepta-neuron[0m [36minference_control::tests[0m[36m::[0m[34;1mopted_in_borrowed_backend_still_rejects_tampered_receipt[0m
+[32;1m        PASS[0m [   0.007s] (117/244) [35;1mcodex-hepta-neuron[0m [36mjournal::anchor_tests[0m[36m::[0m[34;1mearlier_anchor_accepts_later_complete_frames_and_repairs_only_the_tail[0m
+[32;1m        PASS[0m [   0.008s] (118/244) [35;1mcodex-hepta-neuron[0m [36mjournal::anchor_tests[0m[36m::[0m[34;1manchored_reopen_preserves_the_exact_receipt_and_all_bytes[0m
+[32;1m        PASS[0m [   0.007s] (119/244) [35;1mcodex-hepta-neuron[0m [36mjournal::anchor_tests[0m[36m::[0m[34;1mempty_replacement_is_not_initialized_when_history_was_acknowledged[0m
+[32;1m        PASS[0m [   0.008s] (120/244) [35;1mcodex-hepta-neuron[0m [36mjournal::anchor_tests[0m[36m::[0m[34;1mfully_rehashed_alternate_history_cannot_satisfy_the_trusted_anchor[0m
+[32;1m        PASS[0m [   0.011s] (121/244) [35;1mcodex-hepta-neuron[0m [36mjournal::anchor_tests[0m[36m::[0m[34;1mexact_chain_leaves_incomplete_predecessor_untouched[0m
+[32;1m        PASS[0m [   0.013s] (122/244) [35;1mcodex-hepta-neuron[0m [36mjournal::anchor_tests[0m[36m::[0m[34;1mexact_chain_repairs_only_the_active_tail_after_verification[0m
+[32;1m        PASS[0m [   0.007s] (123/244) [35;1mcodex-hepta-neuron[0m [36mjournal::anchor_tests[0m[36m::[0m[34;1mlost_complete_acknowledged_frame_is_rejected_without_repair[0m
+[32;1m        PASS[0m [   0.007s] (124/244) [35;1mcodex-hepta-neuron[0m [36mjournal::anchor_tests[0m[36m::[0m[34;1mmalformed_anchor_rejects_before_file_mutation[0m
+[32;1m        PASS[0m [   0.008s] (125/244) [35;1mcodex-hepta-neuron[0m [36mjournal::anchor_tests[0m[36m::[0m[34;1mmatching_anchor_does_not_hide_corruption_in_a_later_full_frame[0m
+[32;1m        PASS[0m [   0.006s] (126/244) [35;1mcodex-hepta-neuron[0m [36mjournal::anchor_tests[0m[36m::[0m[34;1mwrong_anchor_does_not_truncate_an_unacknowledged_tail[0m
+[32;1m        PASS[0m [   0.009s] (127/244) [35;1mcodex-hepta-neuron[0m [36mjournal::segment_tests[0m[36m::[0m[34;1mmissing_acknowledged_successor_frame_is_rejected_without_repair[0m
+[32;1m        PASS[0m [   0.008s] (128/244) [35;1mcodex-hepta-neuron[0m [36mjournal::segment_tests[0m[36m::[0m[34;1mplasticity_anchor_queries_preserve_global_sequence_across_rollover[0m
+[32;1m        PASS[0m [   0.009s] (129/244) [35;1mcodex-hepta-neuron[0m [36mjournal::segment_tests[0m[36m::[0m[34;1msuccessor_reopen_requires_exact_predecessor_seed_and_acknowledged_suffix[0m
+[32;1m        PASS[0m [   0.006s] (130/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mchanged_retry_and_stale_compare_and_swap_do_not_mutate_file[0m
+[32;1m        PASS[0m [   0.009s] (131/244) [35;1mcodex-hepta-neuron[0m [36mjournal::segment_tests[0m[36m::[0m[34;1msuccessor_segment_preserves_state_and_allows_exact_retry[0m
+[32;1m        PASS[0m [   0.005s] (132/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mchild_process_commit_and_exit[0m
+[32;1m        PASS[0m [   0.006s] (133/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mcommitted_checkpoint_and_receipt_survive_reopen[0m
+[32;1m        PASS[0m [   0.008s] (134/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mcomplete_corruption_is_rejected_without_truncation[0m
+[32;1m        PASS[0m [   0.007s] (135/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mcomplete_unacknowledged_frame_is_reconciled_on_reopen[0m
+[32;1m        PASS[0m [   0.006s] (136/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mequal_retry_after_later_commit_does_not_append[0m
+[32;1m        PASS[0m [   0.007s] (137/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mfailed_recovery_releases_acquired_lock_before_journal_exists[0m
+[32;1m        PASS[0m [   0.006s] (138/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mincomplete_header_and_excess_file_size_are_not_repaired[0m
+[32;1m        PASS[0m [   0.006s] (139/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mindependent_writer_is_fenced_and_lock_releases_on_drop[0m
+[32;1m        PASS[0m [   0.006s] (140/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1minvalid_tick_and_record_cap_do_not_append[0m
+[32;1m        PASS[0m [   0.006s] (141/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mowner_drop_releases_lock_with_a_transient_duplicate_alive[0m
+[32;1m        PASS[0m [   0.008s] (142/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mprocess_exit_without_destructors_releases_lock_and_keeps_committed_frame[0m
+[32;1m        PASS[0m [   0.007s] (143/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mvalid_frame_checksum_cannot_hide_invalid_checkpoint_chain[0m
+[32;1m        PASS[0m [   0.006s] (144/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mwrite_error_requires_reopen_and_reconciliation[0m
+[32;1m        PASS[0m [   0.007s] (145/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mwrong_generation_and_scope_do_not_reinitialize_journal[0m
+[32;1m        PASS[0m [   0.006s] (146/244) [35;1mcodex-hepta-neuron[0m [36mmetrics::tests[0m[36m::[0m[34;1mgroup_commit_and_reopen_preserve_sequence_chain[0m
+[32;1m        PASS[0m [   0.006s] (147/244) [35;1mcodex-hepta-neuron[0m [36mmetrics::tests[0m[36m::[0m[34;1mpartial_tail_is_recovered_but_complete_corruption_is_not[0m
+[32;1m        PASS[0m [   0.005s] (148/244) [35;1mcodex-hepta-neuron[0m [36mmetrics::tests[0m[36m::[0m[34;1mscope_mismatch_and_competing_writer_fail_closed[0m
+[32;1m        PASS[0m [   0.005s] (149/244) [35;1mcodex-hepta-neuron[0m [36mmultimodal_stem::tests[0m[36m::[0m[34;1mduplicate_and_unknown_modalities_are_rejected[0m
+[32;1m        PASS[0m [   0.005s] (150/244) [35;1mcodex-hepta-neuron[0m [36mmultimodal_stem::tests[0m[36m::[0m[34;1mordered_projection_appends_missing_mask_and_provenance[0m
+[32;1m        PASS[0m [   0.005s] (151/244) [35;1mcodex-hepta-neuron[0m [36mmultimodal_stem::tests[0m[36m::[0m[34;1mprojector_digest_and_manifest_order_are_bound[0m
+[32;1m        PASS[0m [   0.005s] (152/244) [35;1mcodex-hepta-neuron[0m [36mmultimodal_stem::tests[0m[36m::[0m[34;1mprovenance_and_shape_fences_fail_closed[0m
+[32;1m        PASS[0m [   0.005s] (153/244) [35;1mcodex-hepta-neuron[0m [36mmultimodal_stem::tests[0m[36m::[0m[34;1msource_digest_is_independent_of_present_input_order[0m
+[32;1m        PASS[0m [   0.005s] (154/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mdrift_in_model_owner_generation_source_or_checkpoint_fails_closed[0m
+[32;1m        PASS[0m [   0.005s] (155/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mduplicate_actions_targets_and_receipts_are_refused[0m
+[32;1m        PASS[0m [   0.005s] (156/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mexpired_but_available_feedback_counts_as_observed_without_training_credit[0m
+[32;1m        PASS[0m [   0.005s] (157/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mexpired_lag_cannot_train[0m
+[32;1m        PASS[0m [   0.005s] (158/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mfeedback_order_and_group_order_do_not_affect_digest[0m
+[32;1m        PASS[0m [   0.005s] (159/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mfeedback_preceding_action_is_always_rejected[0m
+[32;1m        PASS[0m [   0.005s] (160/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mfrozen_evaluation_labels_are_never_eligible_for_training[0m
+[32;1m        PASS[0m [   0.005s] (161/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mfrozen_native_prefix_matches_visible_reference_and_canonical_order[0m
+[32;1m        PASS[0m [   0.005s] (162/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mfrozen_native_prefix_no_feedback_is_explicitly_unobserved_and_deny_all[0m
+[32;1m        PASS[0m [   0.006s] (163/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mfrozen_native_prefix_preserves_owner_drift_and_eval_split_refusal[0m
+[32;1m        PASS[0m [   0.004s] (164/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mfrozen_native_prefix_rejects_post_cutoff_receipts_before_returning_candidate[0m
+[32;1m        PASS[0m [   0.005s] (165/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mglobal_trust_region_is_enforced_after_timed_update[0m
+[32;1m        PASS[0m [   0.005s] (166/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mfuture_labels_neither_observe_past_actions_nor_change_frozen_training_digest[0m
+[32;1m        PASS[0m [   0.005s] (167/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1minput_traces_are_not_mutated_by_shadow_qualification[0m
+[32;1m        PASS[0m [   0.005s] (168/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1minvalid_group_projection_and_modulator_are_rejected[0m
+[32;1m        PASS[0m [   0.005s] (169/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mno_feedback_is_an_explicit_missing_outcome_not_an_implicit_success[0m
+[32;1m        PASS[0m [   0.005s] (170/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mpartly_missing_feedback_is_counted_not_imputed[0m
+[32;1m        PASS[0m [   0.005s] (171/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mscalar_projection_is_declared_different_from_matched_shuffled_control[0m
+[32;1m        PASS[0m [   0.005s] (172/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mq24_time_aligned_credit_has_exact_lag_three_and_shuffled_control[0m
+[32;1m        PASS[0m [   0.005s] (173/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mwithheld_future_does_not_change_numerical_candidate[0m
+[32;1m        PASS[0m [   0.005s] (174/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::temporal_credit::tests[0m[36m::[0m[34;1mstale_action_and_unknown_feedback_are_rejected[0m
+[32;1m        PASS[0m [   0.005s] (175/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::tests[0m[36m::[0m[34;1mglobal_l1_trust_region_projects_without_changing_inputs[0m
+[32;1m        PASS[0m [   0.005s] (176/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::tests[0m[36m::[0m[34;1mexplicit_group_mapping_applies_positive_and_negative_modulation[0m
+[32;1m        PASS[0m [   0.004s] (177/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::tests[0m[36m::[0m[34;1mzero_modulator_produces_zero_candidate_delta[0m
+[32;1m        PASS[0m [   0.005s] (178/244) [35;1mcodex-hepta-neuron[0m [36mplasticity::tests[0m[36m::[0m[34;1mimplicit_broadcast_and_overweight_rows_are_rejected[0m
+[32;1m        PASS[0m [   0.005s] (179/244) [35;1mcodex-hepta-neuron[0m [36mpopulation_v2::tests[0m[36m::[0m[34;1ma_projection_cannot_be_reinterpreted_as_inhibition_on_resume[0m
+[32;1m        PASS[0m [   0.005s] (180/244) [35;1mcodex-hepta-neuron[0m [36mpopulation_v2::tests[0m[36m::[0m[34;1mdistinct_temporal_and_activation_dimensions_use_population_then_global_competition[0m
+[32;1m        PASS[0m [   0.005s] (181/244) [35;1mcodex-hepta-neuron[0m [36mpopulation_v2::tests[0m[36m::[0m[34;1medge_order_does_not_change_parameter_identity_or_execution[0m
+[32;1m        PASS[0m [   0.005s] (182/244) [35;1mcodex-hepta-neuron[0m [36mpopulation_v2::tests[0m[36m::[0m[34;1mevery_activation_requires_a_registered_temporal_projection[0m
+[32;1m        PASS[0m [   0.005s] (183/244) [35;1mcodex-hepta-neuron[0m [36mpopulation_v2::tests[0m[36m::[0m[34;1mpopulation_partition_must_be_complete_and_non_overlapping[0m
+[32;1m        PASS[0m [   0.005s] (184/244) [35;1mcodex-hepta-neuron[0m [36mpopulation_v2::tests[0m[36m::[0m[34;1mpopulation_profile_is_deterministic_and_supports_recurrent_successors[0m
+[32;1m        PASS[0m [   0.004s] (185/244) [35;1mcodex-hepta-neuron[0m [36mpopulation_v2::tests[0m[36m::[0m[34;1munframed_v2_checkpoint_requires_explicit_migration[0m
+[32;1m        PASS[0m [   0.005s] (186/244) [35;1mcodex-hepta-neuron[0m [36mpopulation_v2::tests[0m[36m::[0m[34;1mprojection_and_inhibition_parameters_have_distinct_identities[0m
+[32;1m        PASS[0m [   0.005s] (187/244) [35;1mcodex-hepta-neuron[0m [36mprotocol::tests[0m[36m::[0m[34;1mcanonical_runtime_config_roundtrip_rejects_unknown_fields[0m
+[32;1m        PASS[0m [   0.005s] (188/244) [35;1mcodex-hepta-neuron[0m [36mprotocol::tests[0m[36m::[0m[34;1mcanonical_signal_roundtrip_rejects_unknown_fields[0m
+[32;1m        PASS[0m [   0.005s] (189/244) [35;1mcodex-hepta-neuron[0m [36mprotocol::tests[0m[36m::[0m[34;1mcanonical_tick_input_roundtrip_rejects_unknown_fields[0m
+[32;1m        PASS[0m [   0.005s] (190/244) [35;1mcodex-hepta-neuron[0m [36mprotocol::tests[0m[36m::[0m[34;1mcanonical_tick_receipt_projects_only_registered_resource_fields[0m
+[32;1m        PASS[0m [   0.193s] (191/244) [35;1mcodex-hepta-neuron[0m [36mjournal::anchor_tests[0m[36m::[0m[34;1mevery_partial_acknowledged_frame_is_preserved_as_failure_evidence[0m
+[32;1m        PASS[0m [   0.005s] (192/244) [35;1mcodex-hepta-neuron[0m [36mprotocol::tests[0m[36m::[0m[34;1mcheckpoint_publication_rejects_forged_owner_summary[0m
+[32;1m        PASS[0m [   0.005s] (193/244) [35;1mcodex-hepta-neuron[0m [36mprotocol::tests[0m[36m::[0m[34;1mcheckpoint_is_derived_from_committed_state_and_roundtrips[0m
+[32;1m        PASS[0m [   0.005s] (194/244) [35;1mcodex-hepta-neuron[0m [36mqualification::tests[0m[36m::[0m[34;1mconfig_ablations_remove_only_the_named_mechanism[0m
+[32;1m        PASS[0m [   0.005s] (195/244) [35;1mcodex-hepta-neuron[0m [36mqualification::tests[0m[36m::[0m[34;1meligibility_and_modulator_ablations_are_explicit_and_deterministic[0m
+[32;1m        PASS[0m [   0.006s] (196/244) [35;1mcodex-hepta-neuron[0m [36mqualification::tests[0m[36m::[0m[34;1mresource_summary_rejects_mixed_host_profiles[0m
+[32;1m        PASS[0m [   0.006s] (197/244) [35;1mcodex-hepta-neuron[0m [36mqualification::tests[0m[36m::[0m[34;1msupplied_resource_samples_have_deterministic_percentiles_without_claiming_authority[0m
+[32;1m        PASS[0m [   0.007s] (198/244) [35;1mcodex-hepta-neuron[0m [36mruntime::tests[0m[36m::[0m[34;1mcanonical_runtime_commits_model_bound_calibrated_signal_and_recovers[0m
+[32;1m        PASS[0m [   0.007s] (199/244) [35;1mcodex-hepta-neuron[0m [36mruntime::tests[0m[36m::[0m[34;1mcollapse_or_ood_forces_abstention_without_granting_authority[0m
+[32;1m        PASS[0m [   0.007s] (200/244) [35;1mcodex-hepta-neuron[0m [36mruntime::tests[0m[36m::[0m[34;1mdeletion_rebuild_starts_fresh_successor_generation_without_old_state[0m
+[32;1m        PASS[0m [   0.007s] (201/244) [35;1mcodex-hepta-neuron[0m [36mruntime::tests[0m[36m::[0m[34;1mfull_neuron_journal_never_invokes_model_again[0m
+[32;1m        PASS[0m [   0.007s] (202/244) [35;1mcodex-hepta-neuron[0m [36mruntime::tests[0m[36m::[0m[34;1mexpired_calibration_advances_state_but_forces_fail_closed_abstention[0m
+[32;1m        PASS[0m [   0.005s] (203/244) [35;1mcodex-hepta-neuron[0m [36mruntime::tests[0m[36m::[0m[34;1mmodel_identity_drift_rejects_before_checkpoint_mutation[0m
+[32;1m        PASS[0m [   0.012s] (204/244) [35;1mcodex-hepta-neuron[0m [36mruntime::tests[0m[36m::[0m[34;1minterrupted_first_publication_requires_the_independent_exact_anchor[0m
+[32;1m        PASS[0m [   0.007s] (205/244) [35;1mcodex-hepta-neuron[0m [36mruntime::tests[0m[36m::[0m[34;1minvalid_successor_sequence_or_clock_never_reaches_model_port[0m
+[32;1m        PASS[0m [   0.006s] (206/244) [35;1mcodex-hepta-neuron[0m [36mruntime::tests[0m[36m::[0m[34;1mwitness_failure_after_commit_reconciles_without_reinvoking_model[0m
+[32;1m        PASS[0m [   0.007s] (207/244) [35;1mcodex-hepta-neuron[0m [36mruntime::tests[0m[36m::[0m[34;1mwrong_journal_context_or_body_never_reaches_model_port[0m
+[32;1m        PASS[0m [   0.010s] (208/244) [35;1mcodex-hepta-neuron[0m [36mruntime::tests[0m[36m::[0m[34;1mruntime_rollover_and_chain_recovery_preserve_latest_witness[0m
+[32;1m        PASS[0m [   0.004s] (209/244) [35;1mcodex-hepta-neuron[0m [36mshared_encoder::tests[0m[36m::[0m[34;1mduplicate_cells_and_bad_output_are_rejected_before_sharing[0m
+[32;1m        PASS[0m [   0.004s] (210/244) [35;1mcodex-hepta-neuron[0m [36mshared_encoder::tests[0m[36m::[0m[34;1mgeneration_and_digest_fences_fail_closed[0m
+[32;1m        PASS[0m [   0.004s] (211/244) [35;1mcodex-hepta-neuron[0m [36mshared_encoder::tests[0m[36m::[0m[34;1mone_forward_is_shared_by_all_cells[0m
+[32;1m        PASS[0m [   0.005s] (212/244) [35;1mcodex-hepta-neuron[0m [36msparse::body_scope_tests[0m[36m::[0m[34;1msuccessor_rejects_body_scope_drift[0m
+[32;1m        PASS[0m [   0.006s] (213/244) [35;1mcodex-hepta-neuron[0m [36msparse::body_scope_tests[0m[36m::[0m[34;1mreopened_checkpoint_retains_body_scope_and_rejects_before_write[0m
+[32;1m        PASS[0m [   0.008s] (214/244) [35;1mcodex-hepta-neuron[0m [36msparse::cell_preflight_tests[0m[36m::[0m[34;1mcell_preflight_preserves_legal_successor_readback_and_exact_replay[0m
+[32;1m        PASS[0m [   0.005s] (215/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1mchanged_config_is_rejected[0m
+[32;1m        PASS[0m [   0.010s] (216/244) [35;1mcodex-hepta-neuron[0m [36msparse::cell_preflight_tests[0m[36m::[0m[34;1mcell_preflight_rejects_stale_time_and_objective_before_encoding_or_dispatch[0m
+[32;1m        PASS[0m [   0.005s] (217/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1mchanged_scope_or_objective_is_rejected[0m
+[32;1m        PASS[0m [   0.014s] (218/244) [35;1mcodex-hepta-neuron[0m [36msparse::cell_preflight_tests[0m[36m::[0m[34;1mcell_preflight_rejects_incompatible_or_exhausted_checkpoint_before_encoding[0m
+[32;1m        PASS[0m [   0.005s] (219/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1mclock_regression_is_rejected[0m
+[32;1m        PASS[0m [   0.005s] (220/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1mduplicate_edges_and_row_norm_overflow_are_rejected[0m
+[32;1m        PASS[0m [   0.005s] (221/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1mdamaged_checkpoint_is_rejected[0m
+[32;1m        PASS[0m [   0.005s] (222/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1medge_order_does_not_change_config_or_output[0m
+[32;1m        PASS[0m [   0.004s] (223/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1minvalid_dimensions_and_extreme_top_k_fail_without_overflow[0m
+[32;1m        PASS[0m [   0.005s] (224/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1minvalid_inhibition_is_rejected[0m
+[32;1m        PASS[0m [   0.005s] (225/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1mlateral_inhibition_changes_winner[0m
+[32;1m        PASS[0m [   0.004s] (226/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1mmissing_digest_invalid_width_and_unbounded_input_are_rejected[0m
+[32;1m        PASS[0m [   0.005s] (227/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1mproduction_sparse_width_and_top_k_ratio_are_exact_at_split_boundaries[0m
+[32;1m        PASS[0m [   0.005s] (228/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1mreplay_or_skipped_sequence_is_rejected[0m
+[32;1m        PASS[0m [   0.005s] (229/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1msaturation_and_eligibility_l1_projection_are_counted[0m
+[32;1m        PASS[0m [   0.004s] (230/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1msigned_multiply_rounds_half_to_even[0m
+[32;1m        PASS[0m [   0.005s] (231/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1msilent_input_has_zero_activation_with_nonnegative_thresholds[0m
+[32;1m        PASS[0m [   0.005s] (232/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1msupplied_numeric_values_are_bound_not_just_caller_digest[0m
+[32;1m        PASS[0m [   0.005s] (233/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1mtick_is_replay_deterministic_and_inputs_are_immutable[0m
+[32;1m        PASS[0m [   0.005s] (234/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1mticks_advance_sequence_without_changing_artifact_generation[0m
+[32;1m        PASS[0m [   0.005s] (235/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1mtie_uses_canonical_unit_and_homeostasis_is_exact[0m
+[32;1m        PASS[0m [   0.005s] (236/244) [35;1mcodex-hepta-neuron[0m [36mtests[0m[36m::[0m[34;1mgeneration_must_advance[0m
+[32;1m        PASS[0m [   0.004s] (237/244) [35;1mcodex-hepta-neuron[0m [36mtests[0m[36m::[0m[34;1mmodel_drift_is_rejected[0m
+[32;1m        PASS[0m [   0.005s] (238/244) [35;1mcodex-hepta-neuron[0m [36mtests[0m[36m::[0m[34;1mstep_is_deterministic_and_authority_free[0m
+[32;1m        PASS[0m [   0.005s] (239/244) [35;1mcodex-hepta-neuron[0m [36mtests[0m[36m::[0m[34;1mwidth_drift_is_rejected[0m
+[32;1m        PASS[0m [   0.006s] (240/244) [35;1mcodex-hepta-neuron[0m [36mwitness::tests[0m[36m::[0m[34;1mwitness_capacity_and_independent_writer_are_bounded[0m
+[32;1m        PASS[0m [   0.006s] (241/244) [35;1mcodex-hepta-neuron[0m [36mwitness::tests[0m[36m::[0m[34;1mwitness_history_survives_reopen_and_fences_stale_cas[0m
+[32;1m        PASS[0m [   0.005s] (242/244) [35;1mcodex-hepta-neuron[0m [36mwitness::tests[0m[36m::[0m[34;1mwrong_scope_generation_and_corruption_never_reinitialize_history[0m
+[32;1m        PASS[0m [   0.308s] (243/244) [35;1mcodex-hepta-neuron[0m [36mjournal::tests[0m[36m::[0m[34;1mevery_partial_frame_boundary_recovers_only_the_predecessor[0m
+[32;1m        PASS[0m [   0.180s] (244/244) [35;1mcodex-hepta-neuron[0m [36msparse::tests[0m[36m::[0m[34;1mlong_replay_remains_bounded_and_immutable[0m
+────────────
+[32;1m     Summary[0m [   0.764s] [1m244[0m tests run: [1m244[0m [32;1mpassed[0m, [1m0[0m [33;1mskipped[0m
