@@ -1,0 +1,326 @@
+{
+  "adapter": {
+    "A_generator_device": "CPU",
+    "A_std": 0.02,
+    "B_initial": "exact_zero",
+    "backbone_eval_mode": true,
+    "base_lm_head_training": false,
+    "base_transformer_training": false,
+    "dtype": "float32",
+    "initialization_seed": 2026124800,
+    "only_trainable_names": [
+      "lm_head.A",
+      "lm_head.B"
+    ],
+    "rank": 4,
+    "scale_alpha_over_rank": 1.0
+  },
+  "arms": [
+    "warm_frozen",
+    "conditional_nll",
+    "ndu_self_normalized",
+    "ndu_unbiased_m"
+  ],
+  "binding": {
+    "every_output": "same admitted object identity, FSA replay, ordinary raw decode and terminal skip-special decode all equal",
+    "full_live_contract_checks": "after preprocessing; before/after each training branch; evaluation every 32 outputs; end phase",
+    "full_tokenizer_admission_each_phase": true,
+    "independent_original_token_byte_reconstruction_required": true,
+    "tokenizer_mutations_in_source": false
+  },
+  "claim_scope": "A fixed neural output-head training experiment, no learned encoder, multimodal training, exact Qwen Doob law, global convergence or global output-portfolio optimality claim.",
+  "evaluation": {
+    "all_comparisons_are_development": true,
+    "calls": 384,
+    "calls_per_arm": 96,
+    "no_selection_of_checkpoint_or_parameters_from_results": true,
+    "packet_order": "packet index ascending then fixed arms",
+    "primary_metrics": [
+      "raw mask validity",
+      "missing-character accuracy",
+      "exact-caption accuracy",
+      "rho=2 empirical CE",
+      "full compute ledger"
+    ],
+    "reused_previously_scored_cohort": true,
+    "same_seed_per_packet_across_arms": true,
+    "seed_base": 2026124700,
+    "target_content_included": false
+  },
+  "intent": "Train a rank-four output-head adapter on a frozen Qwen backbone using train-only labels; compare four fixed checkpoints on reused development inputs.",
+  "libraries": {
+    "huggingface-hub": "0.30.2",
+    "numpy": "2.4.6",
+    "safetensors": "0.5.3",
+    "tokenizers": "0.21.4",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.51.3"
+  },
+  "model": {
+    "dtype": "float16",
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "training": false,
+    "trust_remote_code": false,
+    "weight": {
+      "bytes": 1503300328,
+      "path": "model.safetensors",
+      "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+    }
+  },
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "continuation_state": "fresh_empty_state_for_each_branch",
+    "epsilon": 1e-08,
+    "global_gradient_clip_norm": 1.0,
+    "learning_rate": 0.01,
+    "name": "Adam",
+    "raw_unbiased_gradient_not_claimed_for_clipping_or_Adam_update": true,
+    "same_optimizer_config_all_branches": true,
+    "warm_momentum_inherited": false,
+    "weight_decay": 0
+  },
+  "physical_cost": {
+    "estimate_basis": "v3 actual 288 generation wall 129.241390204s and repeated preparation 151.134595057s; v4 removes per-call full binding serialization, but adds adapter/autograd costs",
+    "estimated_actor_seconds_per_phase": [
+      300,
+      500
+    ],
+    "hard_limit_is_not_a_duration_guarantee": true,
+    "ledger": "separate sampled generation, teacher-feature backbone forwards/tokens, cached adapter forward/backward exposure, setup, hashes, IO, checkpoint/archive and release",
+    "phase1_hard_sampled_output_token_bound": 4556,
+    "phase1_optimizer_updates": 56,
+    "phase1_sampled_generation_calls": 256,
+    "phase1_teacher_forced_feature_paths": 32,
+    "phase2_generation_calls": 384,
+    "phase2_hard_output_token_bound": 7136,
+    "same_update_and_context_counts_not_compute_matching": true,
+    "unknown_interrupted_physical_effects_never_zero": true
+  },
+  "policy": {
+    "eos_ids": [
+      151643,
+      151645
+    ],
+    "generation_config_inheritance": "none; model.model forwards and explicit full legal softmax",
+    "manual_incremental_sampler": true,
+    "max_new_tokens": "public mask byte length+1",
+    "normalizer_dtype": "float64",
+    "prompt": "unchanged v2 chat template enable_thinking=False",
+    "support": "all admitted FSA-legal tokens",
+    "temperature": 1.0,
+    "top_k": null,
+    "top_p": null,
+    "underflow_policy": "fail if any legal probability is numerically zero"
+  },
+  "publication": {
+    "not_claimed_phase2_materialized_source_predates_training": true,
+    "phase1_source_and_both_stage_protocols_frozen_before_training": true,
+    "phase2_materialized_source": "produced only after all four original checkpoints and manifest are externally retained at immutable commit; final binding/source externally frozen before eval",
+    "phase2_template_frozen_before_training": true,
+    "publish_all_checkpoints_including_zero_updates_and_negative_results": true
+  },
+  "runtime": {
+    "accelerator": "T4",
+    "account": "sunfo",
+    "failure_policy": "retain journal, partials, checkpoint placeholders, costs and first error; no hidden retry, arm reduction, checkpoint selection or hyperparameter revision",
+    "phases": [
+      "train",
+      "eval"
+    ],
+    "provider": "colab",
+    "timeout_seconds_per_phase": 600,
+    "torch_cuda_version": "13.0",
+    "torch_policy": "require installed version exactly; do not install Torch",
+    "two_distinct_allocations_and_setups": true
+  },
+  "schema": "hepta.ndu.neural-adapter-two-phase-plan.v4",
+  "training": {
+    "M_coefficient_has_no_extra_n_or_rho_divisor": true,
+    "M_estimator": "raw preclip score is unbiased for grad M by leave-one-out baseline under stated on-policy group law; optimizer trajectory is not an unbiased gradient and no convergence guarantee",
+    "M_loss": "sum_i ((exp(-rho*R_i)-mean_j exp(-rho*R_j))/7).detach * logq_i",
+    "M_target": "M(theta)=E_uniform_context,q_theta exp(-rho*R); same global optima as entropic CE, different gradient scale",
+    "NLL": "mean of four negative complete-path log probabilities of canonical tokenizer.encode(target,add_special_tokens=False)+[151645]; no token-length normalization; not byte-marginal NLL",
+    "all_legal_normalizers_differentiable": true,
+    "all_rewards_equal_policy": "record exact-zero score gradients; do not force updates, extend steps or choose checkpoints",
+    "complete_path_logq_includes_terminal_EOS": true,
+    "contexts_per_step": 4,
+    "continuation_arms": [
+      "conditional_nll",
+      "ndu_self_normalized",
+      "ndu_unbiased_m"
+    ],
+    "continuation_schedule": [
+      [
+        7,
+        11,
+        14,
+        24
+      ],
+      [
+        12,
+        1,
+        11,
+        18
+      ],
+      [
+        5,
+        28,
+        4,
+        29
+      ],
+      [
+        15,
+        10,
+        30,
+        20
+      ],
+      [
+        15,
+        17,
+        17,
+        8
+      ],
+      [
+        10,
+        6,
+        18,
+        21
+      ],
+      [
+        4,
+        11,
+        16,
+        15
+      ],
+      [
+        6,
+        15,
+        28,
+        30
+      ],
+      [
+        10,
+        1,
+        24,
+        25
+      ],
+      [
+        2,
+        3,
+        2,
+        22
+      ],
+      [
+        8,
+        17,
+        24,
+        25
+      ],
+      [
+        13,
+        31,
+        23,
+        2
+      ],
+      [
+        18,
+        1,
+        2,
+        14
+      ],
+      [
+        25,
+        20,
+        13,
+        5
+      ],
+      [
+        19,
+        25,
+        31,
+        24
+      ],
+      [
+        22,
+        23,
+        24,
+        17
+      ]
+    ],
+    "continuation_schedule_seed": 2026124802,
+    "continuation_steps_per_arm": 16,
+    "new_on_policy_rollouts_each_step": true,
+    "no_update_until_all_eight_paths_fixed": true,
+    "paths_per_context_per_NDU_step": 2,
+    "reward": "fraction of missing characters matching the train target only",
+    "rho": 2.0,
+    "rollout_seed_base": 2026124900,
+    "rollout_seed_formula": "base+step_index*8+context_group*2+replicate",
+    "same_schedule_and_rollout_seeds_for_both_NDU_arms": true,
+    "sample_score_graph": "sample from detached realized adapter logits; once paths fixed recompute full legal log-softmax from same retained logits graph; no gradient through sample choices",
+    "sampling": "uniform over 32 contexts with replacement, precomputed schedule",
+    "self_normalized_estimator": "finite-batch biased; consistent as independent context-group count grows; 4 independent groups, 2 conditional independent paths each",
+    "self_normalized_loss": "sum_i ((exp(-rho*R_i)/sum_j exp(-rho*R_j)-1/8)/rho).detach * logq_i",
+    "teacher_features": "32 canonical paths computed once with frozen incremental backbone; reused only for NLL adapter gradients",
+    "total_optimizer_steps": 56,
+    "train_context_count": 32,
+    "warmup_arm": "conditional_nll",
+    "warmup_schedule": [
+      [
+        24,
+        30,
+        31,
+        27
+      ],
+      [
+        0,
+        6,
+        4,
+        7
+      ],
+      [
+        16,
+        23,
+        13,
+        9
+      ],
+      [
+        25,
+        16,
+        18,
+        20
+      ],
+      [
+        26,
+        14,
+        22,
+        30
+      ],
+      [
+        19,
+        24,
+        10,
+        24
+      ],
+      [
+        10,
+        18,
+        23,
+        8
+      ],
+      [
+        26,
+        30,
+        10,
+        9
+      ]
+    ],
+    "warmup_schedule_seed": 2026124801,
+    "warmup_steps": 8,
+    "within_branch_adam_momentum_can_move_parameters_after_a_zero_gradient": true
+  }
+}
