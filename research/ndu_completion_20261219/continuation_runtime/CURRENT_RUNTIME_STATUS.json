@@ -1,0 +1,170 @@
+{
+  "ci": {
+    "latest_observed_required_ci": "queued/pending; not passed",
+    "live_research_branch": "research/ndu-resource-control-20261219-ec2b",
+    "prior_run_50566251748": "cancelled after subsequent head updates; not a passing test",
+    "stable_head": "aa7b639acd3b3708f004fc6ee0c9791af3797a39",
+    "stable_pr": 8660
+  },
+  "conditional_critic": {
+    "actual_candidates_fitted": 36,
+    "all_candidates_and_originals_retained": true,
+    "new_constrained_comparison_plan_commit": "4cc7effc228c30db9fc5c4b1a67898d7ba214248",
+    "primary_offline_and_actual_online_refines": 0,
+    "sealed_quality_scored": false,
+    "selected_families": 12,
+    "source_freeze_commit": "d014fb09db7b343b37bb929e0ae13965861287e1",
+    "test_policies_frozen": 23
+  },
+  "generative_execution": {
+    "fresh_online": {
+      "actual_model_calls": 128,
+      "originals_library_retained": true,
+      "provider": "colab",
+      "runtime_released": true,
+      "source_directory": "generative_online_v1",
+      "target_labels_read": false
+    },
+    "historical_pilot_v2": {
+      "actual_model_calls": 32,
+      "originals_library_retained": true,
+      "provider": "colab",
+      "runtime_released": true,
+      "source_directory": "generative_text_pilot_v2",
+      "target_labels_read": true
+    },
+    "independent_cohort96": {
+      "actual_model_calls": 192,
+      "originals_library_retained": true,
+      "provider": "colab",
+      "runtime_released": true,
+      "source_directory": "generative_text_cohort_v1",
+      "target_labels_read": false
+    }
+  },
+  "hia_read_only": {
+    "all_four_exact_original_read_requests_still_unknown": true,
+    "artifact_sha256": "b4931f9b04ced107896bf372461aa2abf8b982adbc5cc9c65ebfe7b79f57a2ab",
+    "full_sha_and_rows_verified": false,
+    "host": "x230",
+    "job_id": "1a290cefe72-774e-a443",
+    "latest_exact_read_reconciliation": "../continuation_theory/hia_kernel/LATEST_READ_ONLY_RECONCILIATION.json",
+    "next_cursor": "page-b447129589f4b6fbb645779eecf8bf95015d78484c2fc98f76a7f243a710792f",
+    "next_page": 4,
+    "pages_saved": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "request_id": "hia_2b5a9bda5999b62a2653529217e0e368d570b872ad28043896e7a2dfffecbfd4",
+    "state": "unknown"
+  },
+  "native_gate": {
+    "final_source_manifest_sha256": "48e4304d4c772b87c01605431996eb5f368fb55879b3fd3e39cd441b322f681c",
+    "gate_receipt": "native_capacity_v1/GATE_RECEIPT.json",
+    "host": "mac",
+    "idempotency_key": "ndu-continuation-ec2b-capacity-native-flat-source-e4c33d43-v1",
+    "job_id": "1a290ebcafe-774e-a5ad",
+    "last_successful_observation": "CLI build, all 166 package tests, scoped fix/fmt and actual bazel-lock-update passed; final mechanical source readback reviewed",
+    "library_retained": true,
+    "post_fix_or_fmt_retest_performed": false,
+    "preparation_recovery": {
+      "cause": "Git alternate object-store nesting depth hid previously cached base blobs; exact base fetch timed out",
+      "existing_object_stores_changed": false,
+      "frozen_source_changed": false,
+      "original_job_id": "1a290e46f9f-774e-a543",
+      "original_terminal_state": "failed",
+      "original_tests_started": false,
+      "repair": "Flattened only new checkout read-only alternate references; required 10837 base blobs verified present"
+    },
+    "request_digest": "b863256549f2afc40f3e2f5e71cdb3f5d05fcd5090591e67992d297f7c7bc592",
+    "temporary_directory": {
+      "canonical": true,
+      "mode": "0700",
+      "owner_uid": 501,
+      "path": "/private/tmp/hnv_mqh4_g"
+    },
+    "terminal_outcome_confirmed": true,
+    "terminal_state": "succeeded",
+    "tests_failed": 0,
+    "tests_passed": 166,
+    "tests_skipped": 0
+  },
+  "prior_native_gate": {
+    "bazel_lock_update_exit": 0,
+    "evidence_manifest": "native_stage34/COLLECTION_READBACK.json",
+    "failed": 3,
+    "fix_exit": 0,
+    "fmt_exit": 0,
+    "full_readback_files": 88,
+    "host": "mac",
+    "job_id": "1a290ce0f91-774e-a434",
+    "passed": 158,
+    "post_fix_or_fmt_retest_performed": false,
+    "same_source_cli_exit": 0,
+    "terminal_state": "failed",
+    "tests_run": 161
+  },
+  "prior_snapshot": "status_history/pre_cohort_v3.json",
+  "projection_science": {
+    "archive_bytes": 17463108,
+    "archive_sha256": "07d314f96a2cfddad8fd8b6a16475ad8f4594745273a7e0267b57a5de6c1710d",
+    "archive_transfer_complete": true,
+    "canonical_payloads": 1920,
+    "exit_code": 0,
+    "host": "desktop",
+    "job_id": "1a290de178a-774e-a4f8",
+    "library_retained": true,
+    "library_upload_started": true,
+    "new_encoder_forward_calls": 0,
+    "new_model_training_calls": 0,
+    "results_bytes": 622102,
+    "results_path": "projection_run_v1/RESULTS.json",
+    "results_sha256": "de224e86dc48c4651e686edf3880d605a3109a221f4e2577db035a5afe438220",
+    "source_bank_parent_archive_unchanged": true,
+    "source_commit": "0e1f2e4d8387eba93733bc8174a37781c46157a4",
+    "terminal_publication_confirmed": true,
+    "terminal_state": "succeeded"
+  },
+  "resume_order": [
+    "Finish constrained actor preflight/source freeze and actual generation on one owned runtime",
+    "Fit both frozen raw7/uncertainty10 families and freeze all sealed decisions before scoring",
+    "Score every predeclared policy/rate only after compared outputs and decisions are fixed",
+    "Observe stable PR mandatory CI without cancelling it through subsequent research pushes",
+    "Reconcile original HIA read identities; no substitute workload for missing evidence"
+  ],
+  "schema": "hepta.ndu.runtime-continuation-status.v3",
+  "scientific_original": {
+    "archive_bytes": 25430323,
+    "archive_sha256": "b57c2d4868530dca345c76f3e7f16823e8b04b6673188ef815a01254e427c390",
+    "archive_transfer_complete": true,
+    "computation_confirmed": "succeeded exit 0; terminal publication confirmed",
+    "host": "desktop",
+    "job_id": "1a290bc5218-774e-a232",
+    "library_retained": true,
+    "library_upload_started": true,
+    "recovered_archive_bytes": 25430323,
+    "source_commit": "3994addd91595c2f2f0b4b9498ae3e8e2d5ceb50"
+  },
+  "source_admission": {
+    "base_commit": "3994addd91595c2f2f0b4b9498ae3e8e2d5ceb50",
+    "combined_manifest_sha256": "e4c33d433ea2c46435604d28bebaa4735488d46aafae94d6527aec330055984f",
+    "confirmed_frozen_bytes_unchanged": true,
+    "files": 22
+  },
+  "transport": {
+    "affected_hosts_observed": [
+      "desktop",
+      "mac",
+      "x230"
+    ],
+    "capabilities_still_configured": true,
+    "capability_listing_is_reachability_proof": false,
+    "current_observation": "Mac and desktop reads again succeed but desktop remains intermittent; x230 original HIA read still unknown",
+    "observed_errors": [
+      "direct SSH original deadline expired; no automatic retry",
+      "remote helper on desktop-ts failed with 255: Connection closed"
+    ]
+  }
+}
