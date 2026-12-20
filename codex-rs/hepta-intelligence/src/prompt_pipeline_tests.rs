@@ -324,3 +324,42 @@ fn revocation_after_compilation_blocks_attachment_preparation() {
         )
     );
 }
+
+#[test]
+fn prompt_pipeline_diagnostics_do_not_render_opaque_source_details() {
+    let detail = "an opaque registry diagnostic supplied by a component";
+    for (error, category) in [
+        (
+            PromptPipelineErrorV1::Registry(detail.to_owned()),
+            "Registry",
+        ),
+        (
+            PromptPipelineErrorV1::Optimizer(detail.to_owned()),
+            "Optimizer",
+        ),
+        (
+            PromptPipelineErrorV1::ContextCompiler(detail.to_owned()),
+            "ContextCompiler",
+        ),
+        (
+            PromptPipelineErrorV1::DuplicateContextItem(detail.to_owned()),
+            "DuplicateContextItem",
+        ),
+        (
+            PromptPipelineErrorV1::SelectedRealizationMissing(detail.to_owned()),
+            "SelectedRealizationMissing",
+        ),
+        (
+            PromptPipelineErrorV1::SerializedPayloadMissing(detail.to_owned()),
+            "SerializedPayloadMissing",
+        ),
+        (
+            PromptPipelineErrorV1::TokenCostMismatch(detail.to_owned()),
+            "TokenCostMismatch",
+        ),
+    ] {
+        assert_eq!(format!("{error}"), category);
+        assert_eq!(format!("{error:?}"), category);
+        assert_eq!(format!("{error:#?}"), category);
+    }
+}
