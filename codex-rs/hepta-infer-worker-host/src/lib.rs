@@ -20,6 +20,10 @@ pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
 
+mod sequence_reader_artifact_v1;
+pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;
+pub use sequence_reader_artifact_v1::SequenceArtifactErrorV1;
+
 use std::error::Error as StdError;
 use std::fmt;
 
