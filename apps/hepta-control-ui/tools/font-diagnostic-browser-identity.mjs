@@ -16,19 +16,24 @@ function browserPid(processInfo){
  if(browsers.length!==1||!Number.isSafeInteger(browsers[0].id)||browsers[0].id<=0)throw new Error('Expected one positive diagnostic browser PID');
  return browsers[0].id;
 }
-const identityIO={platform:process.platform,open,readlink,writeFile,getPlaywrightVersion:()=>createRequire(import.meta.url)('playwright-core/package.json').version};
-export async function recordDiagnosticBrowser(browser,testInfo,io=identityIO){
+const defaultIo={platform:process.platform,open,readlink,writeFile,getPlaywrightVersion:()=>createRequire(import.meta.url)('playwright-core/package.json').version};
+export async function recordDiagnosticBrowser(browser,testInfo,io=defaultIo){
  if(!testInfo.project.metadata.diagnosticOnly)return;
- return recordBrowserIdentity(browser,testInfo,io,'diagnostic');
+ return recordBrowser(browser,testInfo,io,{diagnosticOnly:true,expectedBrowser:testInfo.project.metadata.expectedBrowser,verifyFixed:testInfo.project.name.startsWith('fixed-')});
 }
-export async function recordProductBrowser(browser,testInfo,io=identityIO){
+// This records the test browser process. It does not inspect or instrument the application.
+export async function recordPinnedChromium(browser,testInfo,io=defaultIo){
+ if(testInfo.project.metadata.diagnosticOnly||!testInfo.project.metadata.pinnedChromium)return;
+ return recordBrowser(browser,testInfo,io,{diagnosticOnly:false,expectedBrowser:FIXED_BROWSER_VERSION,verifyFixed:true});
+}
+export async function recordProductBrowser(browser,testInfo,io=defaultIo){
  if(testInfo.project.metadata.diagnosticOnly)return recordDiagnosticBrowser(browser,testInfo,io);
  if(testInfo.project.metadata.productBrowserQualification!==true||testInfo.project.metadata.expectedBrowser!==FIXED_BROWSER_VERSION)throw new Error('Product transport requires the reviewed fixed browser profile');
- return recordBrowserIdentity(browser,testInfo,io,'product');
+ return recordBrowser(browser,testInfo,io,{diagnosticOnly:false,expectedBrowser:FIXED_BROWSER_VERSION,verifyFixed:true,productBrowserQualification:true});
 }
-async function recordBrowserIdentity(browser,testInfo,io,scope){
+async function recordBrowser(browser,testInfo,io,contract){
  const session=await browser.newBrowserCDPSession();
- const record={diagnosticOnly:scope==='diagnostic',verified:false,identityMethod:'cdp-browser-pid/proc-exe-fd',...(scope==='product'?{productBrowserQualification:true}:{})};
+ const record={diagnosticOnly:contract.diagnosticOnly,verified:false,identityMethod:'cdp-browser-pid/proc-exe-fd',...(contract.productBrowserQualification?{productBrowserQualification:true}:{})};
  try{
   if(io.platform!=='linux')throw new Error('Diagnostic executable identity requires Linux procfs');
   const version=await session.send('Browser.getVersion');
@@ -55,11 +60,11 @@ async function recordBrowserIdentity(browser,testInfo,io,scope){
   }finally{await executable.close();}
   if(browserPid((await session.send('SystemInfo.getProcessInfo')).processInfo)!==pid)throw new Error('Diagnostic browser PID changed');
   record.playwrightVersion=io.getPlaywrightVersion();
-  if(browser.version()!==testInfo.project.metadata.expectedBrowser)throw new Error('Diagnostic runtime version mismatch');
-  if(scope==='product'||testInfo.project.name.startsWith('fixed-')){
+  if(browser.version()!==contract.expectedBrowser)throw new Error('Diagnostic runtime version mismatch');
+  if(contract.verifyFixed){
    if(record.executableSha256!==FIXED_BINARY_SHA)throw new Error('Running diagnostic executable digest mismatch');
    if(!['@94bcda4759263b9a241f5008a68e753c2ebe3081','@3cdad9004f922728bfc61639d120b2ef4bddaf72'].includes(version.revision))throw new Error('Diagnostic runtime revision is outside verified release provenance');
-   if(scope==='product'&&!['Chrome/'+FIXED_BROWSER_VERSION,'HeadlessChrome/'+FIXED_BROWSER_VERSION].includes(version.product))throw new Error('Product CDP runtime version mismatch');
+   if(contract.productBrowserQualification&&!['Chrome/'+FIXED_BROWSER_VERSION,'HeadlessChrome/'+FIXED_BROWSER_VERSION].includes(version.product))throw new Error('Product CDP runtime version mismatch');
   }
   record.verified=true;
   return record;

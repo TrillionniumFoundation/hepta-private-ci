@@ -2,12 +2,12 @@
 import {test,expect} from '@playwright/test';
 import {observeFontDelivery} from '../tools/font-delivery-diagnostic.mjs';
 import {recordProductBrowser} from '../tools/font-diagnostic-browser-identity.mjs';
-import {holdOwnerResponse} from '../tools/hold-owner-response.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {robrixSourceIdentity} from '../tools/robrix-source-identity.mjs';
 import {createHash} from 'node:crypto';
 import {readProductStatusPixels} from '../tools/product-status-pixels.mjs';
 import {auditProductConsole} from '../tools/product-console-audit.mjs';
+import {holdOwnerResponse} from '../tools/hold-original-owner-response.mjs';
 import {execFileSync} from 'node:child_process';
 import {readScreenshotText,screenshotConversationTabs,screenshotWordCenter} from '../tools/verify-robrix-pixels.mjs';
 for(const width of [1280,640])for(const scenario of ['timeout','navigation','background'])test(`actual missing-owner status ${width} ${scenario}`,async({page,baseURL,browser},testInfo)=>{
@@ -27,7 +27,6 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
  await writeFile(testInfo.outputPath('binding.json'),JSON.stringify(binding,null,2)+'\n');
  await writeFile(testInfo.outputPath('ui-build-manifest.json'),manifestBytes);
  const faults=[],responses=[],requests=[],errors=[],faultCases=[],networkFailures=[],finishedResponses=[];const pendingFonts=new Set();
- const ownerHoldDiagnostics=[];
  // Diagnostic observers only: do not consume bodies, cancel requests, alter cache,
  // replace SDK APIs, or waive any existing font/console/lifecycle assertion.
  const diagnosticStart=performance.now(),fontRequests=[],fontEvents=[],fontResponseFinished=[],consoleEvents=[],cdpFontEvents=[],diagnosticWaits=[];
@@ -122,7 +121,7 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   if(!requestRecords.has(request)){const record={id:++nextRequestId,url:request.url(),method:request.method(),phase};requestRecords.set(request,record);requests.push(record);}
   return requestRecords.get(request);
  }
- function rawAudit(){return {binding,scenario,errors,requests,responses,failures:networkFailures,cancellations,proofs,sdkUrl,runtimeUrl,ownerUrl,faults,ownerHoldDiagnostics,apiDiagnostics:{network:apiNetworkEvents,waits:apiWaits},fontDiagnostics:{fontRequests,fontEvents,cdpFontEvents,consoleEvents,browserLifecycle,diagnosticOverflow,diagnosticWaits}};}
+ function rawAudit(){return {binding,scenario,errors,requests,responses,failures:networkFailures,cancellations,proofs,sdkUrl,runtimeUrl,ownerUrl,faults,faultCases,apiDiagnostics:{network:apiNetworkEvents,waits:apiWaits},fontDiagnostics:{fontRequests,fontEvents,cdpFontEvents,consoleEvents,browserLifecycle,diagnosticOverflow,diagnosticWaits}};}
  async function audit(name){
   await Promise.all(finishedResponses);
   await settleFontObservations(name);
@@ -195,22 +194,11 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   await writeFile(testInfo.outputPath(name+'-ocr.json'),JSON.stringify(observation,null,2)+'\n');
   return {path,...observation};
  }
- const ownerHolds=new Set();
+ const pendingHolds=new Set();
  async function holdOwner(name){
-  const hold=await holdOwnerResponse(page,'**/api/hepta/owner-status',request=>requestRecord(request).id,name,{
-   verifyResponse:async response=>{
-    expect(response.status()).toBe(200);
-    expect(await response.json()).toEqual({schema:'hepta.owner-lease-observation.v1',observation:{status:'not_attached'}});
-   },
-   onRecord:record=>ownerHoldDiagnostics.push(record),
-  });
-  ownerHolds.add(hold);
-  let published=false;
-  return {ready:hold.ready,get requestId(){return hold.requestId;},async finish(){
-   const record=await hold.finish();ownerHolds.delete(hold);
-   if(!published){published=true;faultCases.push(record);}
-   return record;
-  }};
+  const held=await holdOwnerResponse(page,ownerUrl,request=>requestRecord(request).id,name,record=>faultCases.push(record));
+  pendingHolds.add(held);
+  return {ready:held.ready,get requestId(){return held.requestId;},async finish(){try{return await held.finish();}finally{pendingHolds.delete(held);}}};
  }
  let ownerScenarioFailure,ownerScenarioFailed=false;
  // Hold a real response, then exercise the actual Rust five-second timeout and
@@ -226,18 +214,16 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   await settle();expect(ownerCount()).toBe(beforeCancellation+1);
   await expect.poll(async()=> (await observedText('timed-out','timedOut')).passed,{timeout:15000,intervals:[250]}).toBe(true);
   const timeoutReply=await timeoutLegacy;expect(timeoutReply.status()).toBe(503);
-  // Release the held real owner response only after timeout and single-flight
-  // are confirmed, before requiring the runtime response to finish.
+  // Release the fault injector after the real owner timeout. Only the owner
+  // request may be cancelled; the runtime response must complete successfully.
   apiWait('held-owner.finish','start');await held.finish();apiWait('held-owner.finish','done');
+  const timeoutRequestId=requestRecord(timeoutReply.request()).id;
   apiWait('timeout-runtime.finished','start');
-  let runtimeCompletionTimer;
-  try{
-   const finished=await Promise.race([
-    timeoutReply.finished(),
-    new Promise((_,reject)=>{runtimeCompletionTimer=setTimeout(()=>reject(new Error('runtime response did not finish within 5000 ms')),5000);}),
-   ]);
-   expect(finished).toBeNull();
-  }finally{clearTimeout(runtimeCompletionTimer);}
+  await expect.poll(
+   () => responses.some(event => event.id === timeoutRequestId && event.url === runtimeUrl && event.phase === 'timeout' && event.status === 503 && event.finished === true),
+   {timeout:5000,intervals:[100]}
+  ).toBe(true);
+  expect(await timeoutReply.finished()).toBeNull();
   apiWait('timeout-runtime.finished','done');await timeoutSdk503;
   expectedState='timedOut';
  }else if(scenario==='navigation'){
@@ -252,19 +238,18 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
   expectedState='noObservation';
  }
- if(scenario!=='timeout'){apiWait('held-owner.finish','start');await held.finish();apiWait('held-owner.finish','done');}
- expect(ownerCount()).toBe(beforeCancellation+1);
+ apiWait('held-owner.finish','start');await held.finish();apiWait('held-owner.finish','done');expect(ownerCount()).toBe(beforeCancellation+1);
  const late=await observedText('late-after-'+scenario,expectedState);expect(late.passed).toBe(true);
  await expect.poll(()=>networkFailures.filter(f=>f.id===held.requestId).length).toBe(1);
  cancellations.push({requestId:held.requestId,phase:scenario});
  proofs[scenario]={ownerState:expectedState,ownerVerified:late.passed,transportVerified:/runtime unavailable\s*\(Transport\)/i.test(late.text)};
  }catch(error){ownerScenarioFailure=error;ownerScenarioFailed=true;throw error;}finally{
-  const cleanup=await Promise.allSettled([...ownerHolds].map(hold=>hold.finish()));ownerHolds.clear();
+  const cleanup=await Promise.allSettled([...pendingHolds].map(held=>held.finish()));pendingHolds.clear();
   const cleanupErrors=cleanup.filter(result=>result.status==='rejected').map(result=>result.reason);
   if(cleanupErrors.length){
    const failures=[...new Set([...(ownerScenarioFailed?[ownerScenarioFailure]:[]),...cleanupErrors])];
    if(failures.length===1)throw failures[0];
-   throw new AggregateError(failures,'Owner scenario and bounded route cleanup failed');
+   throw new AggregateError(failures,'Owner scenario and bounded response cleanup failed');
   }
  }
  await Promise.all(finishedResponses);

@@ -74,7 +74,7 @@ staging. A new source identity does not inherit any historical screenshot,
 browser, compiler or hosted result.
 
 The current JavaScript compatibility entrypoints and their test command remain
-in place. Restoration of the old UI workflow is not automatic. Its toolchain,
+in place. Both shared chat public types and the `robrix_chat` alias are retained. Restoration of the old UI workflow is not automatic. Its toolchain,
 mixed SDK probes and browser diagnostics need an explicit current execution
 plan; the existing font-diagnostic structural test also consumes that workflow.
 The historical Makepad probe paths must be rebound to the actual generated
@@ -90,7 +90,7 @@ remain separate obligations.
 
 ## CI and package follow-up
 
-[CI_BOUNDARY.md](CI_BOUNDARY.md) records the exact current selectors and the retained historical assertions. The compatibility test command selects the same three current JavaScript files as Lane B. The original Robrix Rust command is named `test:robrix:rust`; historical mixed diagnostics are not silently included in that compatibility selector. The old product-foundation workflow remains inactive, with its bytes retained as a hashed text fixture. The normal independent UI lock update retained serde 1.0.230, serde_json 1.0.157 and the exact Makepad revision. The backend update added only the three gateway dependency edges while preserving all 1530 resolved package identities and checksums. Both complete locked metadata commands passed. Compilation and UI acceptance remain pending.
+[CI_BOUNDARY.md](CI_BOUNDARY.md) retains the restoration checkpoint selectors and historical assertions. The current manual command additions are listed below. At that checkpoint the compatibility test command selected the same three JavaScript files as Lane B; the existing test glob is retained. The original Robrix Rust command is named `test:robrix:rust`; historical mixed diagnostics are not silently included in that compatibility selector. The old product-foundation workflow remains inactive, with its bytes retained as a hashed text fixture. The normal independent UI lock update retained serde 1.0.230, serde_json 1.0.157 and the exact Makepad revision. The backend update added only the three gateway dependency edges while preserving all 1530 resolved package identities and checksums. Both complete locked metadata commands passed for that recorded checkpoint. This is not a validation receipt for the new composition; its compilation and UI acceptance require fresh evidence.
 
 ## Source-bound Linux browser profile
 
@@ -126,3 +126,144 @@ This is source restoration, not a new browser, Windows, native or production
 qualification. Previous browser-regression descriptions and CI results remain
 historical. A fresh source-bound execution plan is required before using these
 checks as current acceptance evidence.
+
+## Current manual validation and optional composition
+
+Stable host commands use Rust 1.99.0. The WASM packager independently retains
+`nightly-2026-10-02` and its exact compiler, SDK, source and resource guards.
+The archived automatic UI workflow remains inactive; no command below is a pass
+receipt or a new browser/native/product qualification.
+
+From this application directory:
+
+```sh
+npm test
+npm run test:robrix:rust
+npm run test:rust
+npm run build
+npm run test:tooling
+npm run test:python
+```
+
+The existing `test:robrix:rust` name runs the complete graphics-free core/renderer
+library selection through repository `just test`. `test:rust` adds the standalone
+workspace and all targets with its explicit nextest configuration, a 60-second
+case budget and zero retries. Tooling and Python suites remain explicit entries;
+`npm run check` includes both old and new checks. Compilation is separate from
+actual graphics, font, physical IME and accessibility acceptance.
+
+The original App adopts exactly one standalone workspace or caller-owned native
+presentation composition before its first event. The optional Objective port is
+installed only against an existing matching authenticated owner session, window,
+presentation epoch, room and draft. It does not create a grant or signer. The
+default bundle remains unattached. Closing or replacing a workspace retires its
+callbacks; queue admission is never a completed transcript message.
+
+The shared Linux Chromium pin accepts `HEPTA_CHROMIUM_EXECUTABLE` and retains
+`HEPTA_PRODUCT_BROWSER` as a compatibility alias. Different explicit paths fail;
+missing or changed binaries cannot select a bundled fallback. Every product case
+still checks the actual opened browser process image and version/revision. The
+optional baseline comparison removes inherited launch options and remains
+diagnostic evidence only.
+
+The product test uses `tools/hold-original-owner-response.mjs` to pause and then
+continue the original bounded owner response without replacing it. All owned
+callbacks drain before detachment, and cleanup errors propagate. The runtime
+request remains unintercepted and must finish fully. The old Page.Route helper
+and its original contract test remain available separately.
+
+## Build and preview lifetime
+
+The owned browser build/preview wrappers currently require POSIX `flock` and
+Python 3. The kernel lock descriptor is inherited by mutating compiler children;
+parent interruption cannot permit a second writer while a child is still alive.
+The last descriptor closing releases ownership automatically. The persistent
+lock file is not an ownership sentinel and must never be removed to unlock it.
+
+Preview startup recovers any interrupted publication, briefly holds a shared
+lock while checking every manifest hash and loading bounded immutable buffers,
+then releases the lock before listening. Existing previews keep their selected
+snapshot through rebuilds; a second preview may start on another port. Restart a
+preview to display a newly built version.
+
+Builds clear only their internal generated package under exclusive ownership,
+then verify unique same-filesystem staging against `patches/web-asset-paths.json`.
+An fsynced journal pins the new and previous manifests before either rename.
+Startup recovery verifies retained resources and completes only recognized
+publication states; unknown paths, symlinks or changed pins fail closed.
+Interrupted cleanup may leave an inert owned backup, without blocking later
+builds. Journal initialization failure leaves the previous artifact usable.
+The unused Lunar archive retains immutable provenance but is not packaged.
+
+## Read-only product entry and completion ledger
+
+Build the owning Rust UI, then use a source-built product executable:
+
+```sh
+python3 tools/run-product.py --hepta /absolute/path/to/hepta --state-root /absolute/state/directory
+```
+
+The wrapper prepares the current bundle and derives its digest automatically;
+`--no-build` reuses only a source-current bundle. This does not initialize state,
+create keys, attach a writer, or qualify the old release/install handshake.
+The task-only `ui_product_preview` Rust example invokes the same gateway entry;
+`tools/run-product-preview.py` supplies an empty temporary state directory for
+honest missing-owner browser tests. It creates no SQL/HMAC fixture or owner.
+
+- Implemented Rust views: responsive conversations, local drafts, theme/input
+  controls, and a read-only Console. Refresh observations is an explicit GET-only
+  action; opening/resizing Console does not initiate owner scans or polling.
+- Legacy observation: the existing schema-v5 runtime DTO is still supported, with
+  a 256 KiB client cap. Oversize/malformed data is unavailable, never truncated.
+- Modern owner observation: `hepta.owner-lease-observation.v1` carries only
+  `not_attached`, a generation/disposition observation, or a fixed failure enum.
+  Its client cap is 4 KiB. JSON integer generations stay unsigned64 through raw
+  bytes and Rust serde; JavaScript Number conversion is unsupported. This wire
+  range is not a claim that SQLite accepts every u64 generation.
+- Actual owner composition: a higher-level adapter must supply a weak link to an
+  already-open host. The gateway adds no Agentd dependency and does not bootstrap
+  one. Idle providers retain no strong host reference. An active async inspection
+  temporarily retains its upgrade; its two-second response deadline is not SQL
+  cancellation or owner-shutdown proof. A timed-out scan retains its single-flight
+  permit until completion, returning Busy to further requests instead of spawning
+  additional scans. Dispositions are point-in-time metadata, not current authority.
+- HTTP boundary: loopback Host/optional Origin checks cover assets and APIs. They
+  prevent browser-origin confusion and are not user authentication. Commands,
+  signing, principal admission and production chat remain unavailable.
+- Font transport: only manifest-verified static TTF/OTF assets permit private
+  caching with mandatory origin validation (`private, no-cache`). Every
+  revalidation receives this gateway's selected bytes with HTTP 200; stable font
+  paths do not prove a cached bundle generation. Other assets, API observations,
+  errors and rejected/unlisted font paths retain `no-store`. This avoids
+  [Chromium's no-store stream completion regression](https://issues.chromium.org/issues/568852319),
+  also reproduced in [Playwright #42742](https://github.com/microsoft/playwright/issues/42742),
+  without changing bounded SDK reads or the strict original-request audit.
+- Product HTTP acceptance uses the reviewed Linux Chrome Headless Shell
+  `157.0.8099.0` pin. Chromium `153.0.8010.12` can report a completed bounded
+  `no-store` API stream as `ERR_ABORTED`; the original request audit continues to
+  reject that terminal state. API responses retain `no-store`, and SDK byte
+  limits, cancellation, and truncation checks remain required. An explicitly selected qualification run
+  verifies the downloaded archive and executable, then each of the six original
+  product cases hashes its actual browser process through `/proc/<pid>/exe` and
+  records its version/revision alongside the exact UI/gateway source identity.
+  The same acceptance run also executes the ten existing SDK transport controls,
+  including complete, truncated, explicit-abort and both response-size limits.
+  The optional diagnostic comparison keeps its original bundled baseline; a
+  baseline observation is not product acceptance. Qualification is scoped to that
+  Linux browser environment and does not establish compatibility with old Chromium
+  releases or native/mobile device readiness. To run the product suite, install
+  the pin with `python3 tools/install-font-diagnostic-browser.py <fresh-directory>`
+  and set `HEPTA_CHROMIUM_EXECUTABLE` (or the compatibility alias) to the returned executable path; an absent or
+  different running executable fails qualification.
+- Optional font diagnostics bind the SDK's transport request ID to the actual
+  public request ID observed inside the Rust Web shim before response emission.
+  Snapshot version 2 then requires adoption, parsing and natural glyph emission
+  to retain that mapping and the selected font digest. Missing, late, reused or
+  mismatched IDs fail the diagnostic. The recorder stays disabled during normal
+  product operation; it does not load fonts or grant product acceptance.
+- Fixture demonstrations: rendered fixture transcripts are not live owner wiring.
+  A real NotAttached response is not a fixture success-state or production readiness.
+- Platform/evidence limits: bundle loading is currently Unix-only; Windows needs
+  its own anchored reader. The new status view requires current source/merge
+  browser captures. Physical IME/accessibility, native product closure, installed
+  packaging and room caret/selection retention remain open.

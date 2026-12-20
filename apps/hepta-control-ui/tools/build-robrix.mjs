@@ -18,7 +18,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const provenance = JSON.parse(await readFile(join(workspace, 'robrix-ui/UPSTREAM.json'), 'utf8'));
 const sourceIdentity=await robrixSourceIdentity(root);
 const cjkFonts=JSON.parse(execFileSync('python3',[join(root,'tools/prepare-fonts.py'),...(process.env.HEPTA_FONTS_OFFLINE==='1'?['--offline']:[])],{encoding:'utf8'}));
-const metadata=JSON.parse(execFileSync('cargo',['+1.95.0','metadata','--locked','--format-version','1','--manifest-path',join(workspace,'Cargo.toml')],{encoding:'utf8',maxBuffer:16*1024*1024}));
+const metadata=JSON.parse(execFileSync('cargo',['+1.99.0','metadata','--locked','--format-version','1','--manifest-path',join(workspace,'Cargo.toml')],{encoding:'utf8',maxBuffer:16*1024*1024}));
 const widgets=metadata.packages.find(p=>p.name==='makepad-widgets');
 if(!widgets?.source?.endsWith('#'+provenance.makepad.revision)) throw new Error('Makepad lock does not match provenance');
 const makepadRoot=dirname(dirname(widgets.manifest_path));
@@ -50,7 +50,7 @@ const packagerLock=await readFile(join(workspace,'robrix-ui/patches/cargo-makepa
 await writeFile(join(toolSource,'Cargo.lock'),packagerLock);
 const toolEnv={...process.env,CARGO_BUILD_JOBS:'1',CARGO_INCREMENTAL:'0',CARGO_PROFILE_DEV_DEBUG:'0'};
 for(const name of ['CARGO_BUILD_TARGET','CARGO_ENCODED_RUSTFLAGS','RUSTFLAGS']) delete toolEnv[name];
-execFileSync('cargo',['+1.95.0','build','--locked','--manifest-path',join(toolSource,'tools/cargo_makepad/Cargo.toml'),'--bin','cargo-makepad','--target-dir',toolTarget],{stdio:'inherit',env:toolEnv});
+execFileSync('cargo',['+1.99.0','build','--locked','--manifest-path',join(toolSource,'tools/cargo_makepad/Cargo.toml'),'--bin','cargo-makepad','--target-dir',toolTarget],{stdio:'inherit',env:toolEnv});
 if(sha(await readFile(join(toolSource,'Cargo.lock')))!==sha(packagerLock)) throw new Error('Packager lock changed');
 const packager=join(toolTarget,'debug',process.platform==='win32'?'cargo-makepad.exe':'cargo-makepad');
 const overlay=await preparePlatform(workspace,makepadRoot,provenance.makepad.revision);

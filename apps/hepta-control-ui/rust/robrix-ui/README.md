@@ -1,6 +1,6 @@
 # Hepta Robrix-derived UI
 
-This is the canonical UI implementation under development. It adapts runtime-used
+This is a retained Rust/Makepad renderer under development. It adapts runtime-used
 Robrix source at `f2208f16184e1b2d8307dc9f98375e47b1fcd677`, using its pinned
 Makepad `337566c8b25d47f7e4fff6a202157b65bf183330`. See `UPSTREAM.json` for exact
 source regions, hashes and modifications, and `licenses/ROBRIX-MIT.txt` for the
@@ -29,9 +29,10 @@ unqualified nightly instead of silently claiming reproducible output. Current
 recorded compile input is nightly `1.101.0-nightly (c36f14571 2026-10-01)`;
 this is a build input record, not host qualification.
 
-Native: `cargo +1.95.0 run --manifest-path rust/Cargo.toml -p hepta-robrix-ui
---bin hepta-robrix`. Linux requires the official Wayland/X11/ALSA development
-libraries. This cloud's native check stopped at missing `wayland-client.pc`;
+Native development: `python3 tools/run-desktop.py --offline` from the application
+directory uses Rust 1.99.0 and a per-invocation source/resource tree after font
+preparation. Direct unprepared Cargo execution is not resource-complete. Linux requires the official Wayland/X11/ALSA development
+libraries. The historical cloud native check stopped at missing `wayland-client.pc`;
 package installation was not permitted by its filesystem/root environment.
 
 Pure presentation tests use repository `just test`, package `hepta-robrix-ui`,
@@ -90,3 +91,26 @@ International fonts currently contribute about 49.5 MB of the package; first
 qualification preserves them. Font coverage/loading optimization and complete
 third-party font notices remain review items. No production deployment is
 qualified by a compile or by old egui/DOM screenshots.
+
+## Original-App composition in this source candidate
+
+The optional `native-host` and `native-presentation` modes share one event-loop
+admission guard. The original App adopts one `ChatSource`; an embedded caller's
+existing draft/history owner is never shadowed by a fresh default workspace.
+The native presentation adapter observes the caller's composition and does not
+construct a runtime, signer or alternative message ledger. See
+[NATIVE_COMPOSITION.md](NATIVE_COMPOSITION.md) for that retained contract.
+Its historical source observations are not results for this new composition.
+
+Existing `hepta_control_core::robrix_chat` callers and the new `chat` path refer
+to the same renderer model; the original shared-chat types are reexported with
+their existing identity. Optional Objective actions require the host-installed
+exact session/window/draft-bound port. Local-only workspaces still refuse send.
+Accepted tab selection retains the navigation-closing regression, and stale or
+composing actions do not close it.
+
+Use `npm run test:robrix:rust` for the graphics-free library selection and
+`npm run test:rust` for the standalone all-target workspace entry. Both use
+Rust 1.99.0 and repository `just test`. Neither command qualifies a native window,
+browser pixels or physical input. The automatic UI workflow remains archived;
+current explicit source/merge evidence is still required for acceptance.

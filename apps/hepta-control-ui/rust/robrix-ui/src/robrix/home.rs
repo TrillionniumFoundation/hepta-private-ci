@@ -7,8 +7,8 @@ use crate::presentation::PresentationAction;
 use crate::presentation::PresentationCommand;
 use crate::presentation::RoomKey;
 use crate::presentation::apply_action;
-use hepta_control_core::robrix_chat::ChatWorkspace;
-use hepta_control_core::robrix_chat::WorkspaceTab;
+use hepta_control_core::chat::ChatWorkspace;
+use hepta_control_core::chat::WorkspaceTab;
 use makepad_widgets::*;
 script_mod! {
  use mod.prelude.widgets.*
@@ -139,7 +139,9 @@ impl Widget for MainConversationUI {
             .global::<crate::runtime_status::RuntimeDisplay>()
             .text
             .clone();
-        let enabled = cfg!(target_arch = "wasm32")
+        let enabled = cx
+            .global::<crate::runtime_status::RuntimeDisplay>()
+            .refresh_available
             && !cx.global::<crate::runtime_status::RuntimeDisplay>().busy;
         let button = self.view.widget(cx, ids!(owner_refresh));
         let key = (button.widget_uid(), enabled);
@@ -168,6 +170,8 @@ pub struct HomeScreen {
     view: View,
     #[rust]
     mobile_page: Option<(LiveId, [WidgetUid; 3])>,
+    #[rust]
+    composition_controls_rendered: Option<([WidgetUid; 2], bool)>,
     #[rust]
     owner_refresh_rendered: Option<(WidgetUid, bool)>,
     #[rust]
@@ -362,19 +366,32 @@ impl Widget for HomeScreen {
                 }
                 self.mobile_page = Some((page, identities));
             }
-            self.view
-                .button(cx, ids!(conversations))
-                .set_enabled(cx, !workspace.composing);
-            self.view
-                .button(cx, ids!(mobile_theme_switch))
-                .set_enabled(cx, !workspace.composing);
+            let controls = [
+                self.view.widget(cx, ids!(conversations)),
+                self.view.widget(cx, ids!(mobile_theme_switch)),
+            ];
+            let identities = controls.each_ref().map(|button| button.widget_uid());
+            let enabled = !workspace.composing;
+            // ButtonRef::set_enabled redraws even when its value is unchanged.
+            // Apply once per live pair and composition state, including a new
+            // compact host created after the previous controls were detached.
+            if !controls.iter().any(WidgetRef::is_empty)
+                && self.composition_controls_rendered != Some((identities, enabled))
+            {
+                for control in controls {
+                    control.as_button().set_enabled(cx, enabled);
+                }
+                self.composition_controls_rendered = Some((identities, enabled));
+            }
         }
         let step = self.view.draw_walk(cx, scope, walk);
         let status = cx
             .global::<crate::runtime_status::RuntimeDisplay>()
             .text
             .clone();
-        let enabled = cfg!(target_arch = "wasm32")
+        let enabled = cx
+            .global::<crate::runtime_status::RuntimeDisplay>()
+            .refresh_available
             && !cx.global::<crate::runtime_status::RuntimeDisplay>().busy;
         let button = self.view.widget(cx, ids!(mobile_owner_refresh));
         let key = (button.widget_uid(), enabled);
