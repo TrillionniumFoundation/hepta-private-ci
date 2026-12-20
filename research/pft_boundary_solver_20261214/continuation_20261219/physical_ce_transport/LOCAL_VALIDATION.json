@@ -1,0 +1,51 @@
+{
+  "schema": "pft.physical-ce.transport-local-validation.v1",
+  "client_date": "2026-12-19",
+  "scope": "local synthetic only; no remote tool or Colab CLI invocation; no real TRAIN/model/calibration/final opened",
+  "tests": 18,
+  "final_result": "passed",
+  "unittest_reported_seconds": 4.635,
+  "outer_exec_seconds": 4.97346225,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "science_freeze_sha256": "2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4",
+  "transport_freeze_sha256": "9fdcbde242a6b091a38d55f4bc39c76ba37789d9cb96cfbba77b80690f2402d1",
+  "test_source_sha256": "5f2552efe2ac777f4d355cc3728782def4cb9c62e54ea24c5805e9e1bece8aa4",
+  "runtime_entry_sha256": {
+    "supervise.py": "2e128b81769410c5326591de01a169b8cd169bb29ee8ed9d8d72a993696ed018",
+    "verified_entry.py": "c13b1ae812e79a2056175389a3020f565dbc173ead711f733dd5034bddc9d9bb",
+    "PROTOCOL.json": "0cab27c4fccf5d0446329b0628bc4de9687ed5e57c7e1a6eb35c2352cc25d35e"
+  },
+  "prior_failure": {
+    "test": "test_unchanged_embedded_owner_runs_under_real_local_resource_prefix",
+    "reason": "test used RLIMIT_CPU hard 15 and resource prefix correctly refused raising it to 120",
+    "correction": "test parent hard limit changed to protocol 120; wall remains 15; no production source relaxation"
+  },
+  "observed_cases": [
+    "fresh local PID and no shell",
+    "CPU/wall/RSS and raw stdout/stderr SHA retained",
+    "single timeout with owned group stopped and no retry",
+    "unknown original identity preserved without another round",
+    "frozen controller feedback chooses 0.25 versus 0.75",
+    "pinned full wrapped synthetic owner source executes under 1 GiB / 120 CPU limit",
+    "SHA and symlink source tamper refused before scientific import",
+    "provider exit 0 alone never accepted",
+    "fetch content and reconstructed manifest checked",
+    "leader remains a waitable zombie immediately before sole final wait4",
+    "no group observation after reap",
+    "repeated real signals during TERM/KILL cleanup do not interrupt receipt",
+    "repeated real signals during receipt fsync are deferred",
+    "lost leader reservation never signals or observes numeric group"
+  ],
+  "not_claimed": [
+    "remote runtime compatibility",
+    "actual Colab work",
+    "real reduced problem result",
+    "cloud full-process CPU",
+    "speedup",
+    "full-field gap"
+  ],
+  "independent_review_findings_fixed": [
+    "reserve leader PID using waitid WNOWAIT until final wait4 after all group cleanup",
+    "signal handlers defer stop until cleanup and receipt persistence complete"
+  ]
+}
