@@ -495,7 +495,7 @@ impl<D: ModelDriver> InferenceWorker<D> {
                 self.poisoned = true;
                 return Err(Error::PayloadMismatch);
             }
-            let features = batch_result.feature;
+            let mut features = batch_result.feature;
             if features.encoder_digest != request.snapshot.identity.encoder_digest.to_string()
                 || features.head_digest != request.head_digest
             {
@@ -535,6 +535,8 @@ impl<D: ModelDriver> InferenceWorker<D> {
                 .identity
                 .digest()
                 .map_err(|_| Error::FeatureContract)?;
+            features.observed_memory_bytes =
+                loaded_selected_bytes.max(features.observed_memory_bytes);
             let observation_digest =
                 observation_digest_v3(request, &features, status, self.generation, identity_digest);
             outputs.push(SharedNeuronFeatureResultV3 {
@@ -1021,7 +1023,7 @@ mod tests {
                         head_digest: request.head_digest.clone(),
                         drive_q24: vec![0; request.expected_output_width],
                         prediction_q24: vec![0; request.expected_output_width],
-                        observed_memory_bytes: 1024,
+                        observed_memory_bytes: 512,
                         transient_allocation_bytes: self.transient,
                         queue_age_micros: 0,
                         latency_micros: 0,
@@ -1054,10 +1056,7 @@ mod tests {
             device_digest: "2".repeat(64),
             maximum_tokens: 128,
         };
-        // 1024 resident + one 16-byte input + 64 output + 2*(1528-32) = 4096.
-        // A larger report breaches the cohort grant even with the shared input.
-        // Less than 32 bytes cannot represent one row's outputs.
-        for (transient, permitted) in [(1528_u64, true), (1529_u64, false), (31, false)] {
+        let load_worker = |transient, maximum_memory_bytes| {
             let grant = super::super::ResourceGrant {
                 grant_id: "grant.shared".into(),
                 authority_epoch: 2,
@@ -1066,7 +1065,7 @@ mod tests {
                 revoked: false,
                 maximum_models: 1,
                 maximum_active_requests: 4,
-                maximum_memory_bytes: 4096,
+                maximum_memory_bytes,
                 semantic_digest: "1".repeat(64),
             };
             let mut worker = InferenceWorker::new(
@@ -1083,13 +1082,53 @@ mod tests {
             worker
                 .load_model_for_batch(1, manifest.clone(), identity.normalizer_digest)
                 .expect("load");
+            worker
+        };
+
+        // A tight grant fits one shared input but not two equal-content
+        // allocations. The latter must fail before invoking the driver.
+        let mut distinct = requests.clone();
+        let snapshot = Arc::make_mut(&mut distinct[1].snapshot);
+        snapshot.features_q24 = Arc::from(snapshot.features_q24.as_ref());
+        assert!(!Arc::ptr_eq(
+            &distinct[0].snapshot.features_q24,
+            &distinct[1].snapshot.features_q24
+        ));
+        let mut tight_worker = load_worker(32, 1024 + 16 + 64);
+        assert_eq!(
+            tight_worker.run_shared_neuron_features_batch_v2(100, "model.shared", distinct),
+            Err(Error::ModelCapacity)
+        );
+        assert_eq!(tight_worker.driver.calls, 0);
+        assert!(tight_worker.active_requests.is_empty());
+        assert!(!tight_worker.poisoned);
+        assert_eq!(
+            tight_worker
+                .run_shared_neuron_features_batch_v2(100, "model.shared", requests.clone())
+                .expect("one physical Arc fits the tight grant")
+                .len(),
+            2
+        );
+        assert_eq!(tight_worker.driver.calls, 1);
+
+        // 1024 resident + one 16-byte input + 64 output + 2*(1528-32) = 4096.
+        // A larger report breaches the cohort grant even with the shared input.
+        // Less than 32 bytes cannot represent one row's outputs.
+        for (transient, permitted) in [(1528_u64, true), (1529_u64, false), (31, false)] {
+            let mut worker = load_worker(transient, 4096);
             let result =
                 worker.run_shared_neuron_features_batch_v2(100, "model.shared", requests.clone());
             assert_eq!(worker.driver.calls, 1);
             assert!(worker.active_requests.is_empty());
             assert_eq!(worker.models["model.shared"].active_requests, 0);
             if permitted {
-                assert_eq!(result.expect("one physical Arc under grant").len(), 2);
+                let rows = result.expect("one physical Arc under grant");
+                assert_eq!(
+                    rows.iter()
+                        .map(|row| row.observed_memory_bytes)
+                        .collect::<Vec<_>>(),
+                    [1024, 1024]
+                );
                 assert!(!worker.poisoned);
             } else {
                 assert_eq!(result, Err(Error::ModelCapacity));

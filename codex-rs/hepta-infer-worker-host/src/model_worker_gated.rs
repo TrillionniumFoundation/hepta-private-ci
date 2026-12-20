@@ -1033,6 +1033,25 @@ mod tests {
             Err(Error::FeatureContract)
         ));
         assert_eq!(worker.driver.batch_calls(), 0);
+        // The same feature bytes are not reusable under a different worker
+        // generation or authority epoch, even if the request digest is current.
+        for (generation, authority_epoch) in [(4, 2), (3, 3)] {
+            let mut mismatched = b.clone();
+            let mut snapshot = (*mismatched.snapshot).clone();
+            snapshot.identity.generation = Generation::new(generation).expect("generation");
+            snapshot.identity.authority_epoch = authority_epoch;
+            mismatched.snapshot = std::sync::Arc::new(snapshot);
+            let payload = super::super::canonical_shared_neuron_payload_digest_v3(&mismatched)
+                .expect("mismatched snapshot payload");
+            mismatched.authorization.payload_digest = payload.clone();
+            mismatched.authorization.lease_payload_digest = payload;
+            assert_eq!(
+                worker.run_shared_neuron_features_batch_v2(100, "model.gated", vec![mismatched]),
+                Err(Error::FeatureContract)
+            );
+            assert_eq!(worker.driver.batch_calls(), 0);
+            assert!(worker.active_requests.is_empty());
+        }
         // A well-formed row from another principal or purpose must not
         // enter the same *physical* backend invocation. Recompute its payload
         // and lease digests so the denial cannot be attributed to stale bytes.
