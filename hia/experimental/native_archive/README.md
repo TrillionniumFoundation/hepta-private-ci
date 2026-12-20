@@ -27,9 +27,10 @@ not an extra product module counted in the locked inventory.
 The two profiles are:
 
 - pure: one hia.o member, exporting one codex_hia_ name.
-- fd: adapter.o followed by policy.o, exporting codex_hia_fd_transfer and
-  codex_hia_fd_transfer_policy_v1 in that order. The adapter's sole undefined
-  symbol must be its hidden policy import.
+- fd: adapter.o followed by policy.o, exporting either codex_hia_fd_transfer /
+  codex_hia_fd_transfer_policy_v1 or codex_hia_fd_sync /
+  codex_hia_fd_sync_policy_v1 in that order. The adapter's sole undefined
+  symbol must match its paired hidden policy import; mixed pairs are rejected.
 
 The production bridge contains no subprocess call. The rebuild entry invokes
 only its recorded GNU ld command. It uses --undefined to force normal index
