@@ -22,6 +22,10 @@ use fixture::now_ms;
 use owners::digest;
 use owners::id;
 
+#[cfg(unix)]
+#[path = "cross_owner_terminal_use_tests.rs"]
+mod final_use;
+
 fn resign(f: &Fixture, request: &mut CrossOwnerTerminalReuseRequestV1) {
     let payload =
         cross_owner_terminal_reuse_payload_v1(&request.relation.binding).expect("payload");
