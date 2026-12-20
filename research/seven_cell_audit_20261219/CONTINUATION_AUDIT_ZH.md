@@ -1,8 +1,10 @@
 # Hepta 七细胞持续审计：完整确认、原生接入与下一阶段开发
 
-日期：**2026-12-19**（用户日期）。本报告承接 [STEM_LEARNING_AND_RSI_V2_ZH.md](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6d54066fd5e8d0833f493859e4f60e82cfef3ae7/research/seven_cell_audit_20261219/STEM_LEARNING_AND_RSI_V2_ZH.md)，复核七类研究实现、相关 Rust owner/worker/provider、HIA 数值资格与完整持续学习实验。范围盘点不等于逐行审完整个仓库；各阶段时长不能拼成“连续 20 小时已完成”。目前没有通用 RSI 或全面超越现存 agent 范式的证据。
+日期：**2026-12-19**（用户日期）。本轮已把七细胞研究推进到完整持续学习确认、主线 feature 获取接口、实际 HIA 数值内核和真实学习后 head 的有界导出。**D 获取接口与 E 异步 host 已发布，当前 main 为 a7c6c37848ffaddba8f4addd808c4a97945b3975，E 合并整套 172 项行为门通过、0 skipped、0 retries；两个新 HIA 范数内核已编译运行；identity 与列缩放两种导出均已在真实 HIA 内核上通过预冻结功能验证；研究风险账本也已完成冷进程与并发验证。**[S25–S28][S30][S31]
 
-**最新状态：两片 Colab fit 已正式 COLLECTED、资源 release confirmed；科学 v2 的 24 case、8 个新 seed 全部完成确认。主比较 joint−enumeration 为 +0.013620199774550298，6/8 seed 的 joint 较差。独立冷复核重算 1,440 个 gate panel 并 VERIFIED。C provider 已发布 main 2ac92f4bc93dca813b7954177371a08df951ebb1，最终 161 项通过、0 skipped、0 retries。** 这些具体工作不再列为待办；普通产品 caller、真实 feature issuer 与 Cell/Circuit currentness 仍须接通。[S6][S10]
+科学 v2 的两片 Colab fit 已正式 COLLECTED、资源 release confirmed，24 case、8 个新 seed 全部完成确认。主比较 **joint−enumeration 为 +0.013620199774550298，6/8 seed 的 joint 较差**；独立冷复核重算 1,440 个 gate panel 并 VERIFIED。这一负结果与新增功能进展分别保留，联合采纳正确不能替代学习效果。[S6]
+
+本报告承接 [STEM_LEARNING_AND_RSI_V2_ZH.md](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6d54066fd5e8d0833f493859e4f60e82cfef3ae7/research/seven_cell_audit_20261219/STEM_LEARNING_AND_RSI_V2_ZH.md)，覆盖七类研究实现、相关 Rust owner/worker/provider、HIA 数值资格及上述实验。普通产品 caller、真实 feature issuer、Cell/Circuit currentness 与学习后模型的产品 next-use 仍须接通。范围盘点不是逐行审完整个仓库，各阶段时长也不拼成“连续 20 小时已完成”；目前没有通用 RSI 或全面超越现存 agent 范式的证据。
 
 
 ## 1. 对原来三个问题的直接回答
@@ -58,15 +60,15 @@ C_i=(F_i,U_i,h_i,w_i,o_i,M_i,\sigma_i),
 
 初期数值 fixture 的 PERC 是二维固定 identity、MEM 是 6 参数线性头（64 步交叉熵更新）、PRED 是 hidden=4 GRU（64 步 Adam），CTRL 固定 dot、VERIFY 规则、ACT 为零外部效果的本地 ledger、LEARN 为固定 workflow。六个 cue 曾使 NLL 从 0.763306085722319 降至 0.00007566185991748826、错误从 5/6 降至 0/6；这是六个 cue 的证据，不是七类通用能力。初期有限改进研究中 promoted 与 ordinary search 的程序、模型、损失、成本相同，不能据此支持 RSI 超越。[S11]
 
-下表把已执行事实与建议区分。原始七类数值 fixture 的任务很小；持续学习 v1/v2 已扩大任务流，但仍为合成机制实验。原生 HIA 切片只覆盖冻结 MEM 数值算子，不能外推为七类均已 HIA 原生学习。[S4–S7]
+下表把已执行事实与建议区分。原始七类数值 fixture 的任务很小；持续学习 v1/v2 已扩大任务流，但仍为合成机制实验。HIA 证据现已包括冻结 MEM 数值算子、两个实际范数内核，以及一份真实学习后 direct head 的有界导出；训练本身仍在 Python，不能外推为七类均已 HIA 原生学习。[S4–S7][S26][S27][S30]
 
 | 类别 | 当前有证据的能力 | 下一项研究与开发 | 必须获得的闭合证据 |
 |---|---|---|---|
 | PERC | 数值 fixture 的固定 identity head；主线有有界表示投影和共享 features 契约 | 接一个真实冻结 encoder；记录模态、缺失值、时间标记、量化和 provider 身份；逐项替换投影算子 | 相同任务和底座下的真实感知收益；输入与表示漂移可定位；重启后使用同一 provider |
-| MEM | 私有线性 head 的真实更新；原生 Q12 冻结算子、结果保存及冷读回已有验证 | 事件绑定、干扰下检索、上下文隔离；比较固定检索、head 更新、局部重放 | 旧查询保持与新事件检索共同改善；新请求使用已采纳权重；完整存储和服务成本 |
+| MEM | 私有 head 的真实更新；Q12 算子及冷读回；11×2 学习后 head 的 identity/列缩放导出均通过有界功能验证 | 将域、adapter、导出工件与原 owner 接为 next-use；再测事件绑定、干扰与上下文隔离，保留固定检索/head 更新/replay 对照 | 新请求实际使用已采纳产物，旧请求保持原结果；域外有明确处理；新旧查询质量及全部服务成本共同验收 |
 | PRED | GRU/Adam 的真实训练、时序状态、全模型保存；v2 保留完整训练/门控数组 | 扩展动作条件预测、延迟和多步预测；对照固定历史窗口与状态空间模型；再推进 HIA 时序算子 | 多步误差、校准、下游控制收益及完整状态恢复同时通过 |
 | CTRL | 当前回路以固定 dot 合并 MEM/PRED margin | 固定任务效用与成本约束后，学习预算内动作或更新选择；保留简单策略对照 | 同信息与预算下的任务收益，包含延迟反馈、错误归因和无贡献组件误更新 |
-| VERIFY | 规则、身份和数值回执检查；新鲜独立评价的有限样本界已推导并做离散核算 | 将确定性契约检查与结果预测分开；评价数据、候选和损失范围先冻结；单独研究校准 | 同时报告误接受和过度拒绝；独立确认确实满足统计假设；评价成本被计入 |
+| VERIFY | 规则、身份、数值回执；新鲜评价界与精确预算核算；风险账本 19 子进程、20 拒绝、12 轮支出已验证 | 接入真实独立数据 owner，把候选、目标、panel 与额度领取绑定；结果预测/校准仍作为单独模型 | 失败/未决不退回支出，重启不重置；数据来源和独立性另证；同时量度误接受、过度拒绝及评价成本 |
 | ACT | 本地 action ledger、operation 记录与多种原生故障恢复切片 | 接普通授权工具调用；先完成执行/读回/结算，再研究可学习技能 | 同一请求的故障恢复不重复外部效果；新请求使用正确版本；实际任务完成率 |
 | LEARN | 固定 workflow、有限候选与训练回执；两点联合和顺序更新已经比较 | 同起始 checkpoint、同数据和总预算下比较候选生成器与更新规则；再评价学习规则的变化 | 新改进器在新任务族上持续优于旧改进器和匹配的普通搜索，并计入失败候选及全部评价 |
 
@@ -74,7 +76,7 @@ EVAL 是独立评价责任，无须因此增加第八个可训练 lineage。独�
 
 先接全实际推理与恢复链，再让一个可塑组件进入普通请求；随后逐个扩大真实反馈和可塑性点。规则验证和请求授权继续由确定性边界负责。学习组件可以提出候选，不能自行将提议当成执行许可。
 
-新增 [七类细胞 HIA 工作计划 v3](SEVEN_LINEAGE_HIA_WORKPLAN_V3_ZH.md) 已逐类列明最小算子与宿主合同、任务与强基线、消融及可观察验收。顺序是 ordinary 接线、单点 next-use、局部更新、时序、组合、元改进；第三可塑点在 PERC 私有 adapter、CTRL 或 VERIFY 校准头中按已测任务缺口选择，不同时开放七处更新。计划中的函数形状是拟议端口，不冒称既有 HIA ABI。[S23]
+新增 [七类细胞 HIA 工作计划 v3](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/df4a611e56b451c4eae3f0afb4c0255660bfd6ec/research/seven_cell_audit_20261219/SEVEN_LINEAGE_HIA_WORKPLAN_V3_ZH.md) 已逐类列明最小算子与宿主合同、任务与强基线、消融及可观察验收。顺序是 ordinary 接线、单点 next-use、局部更新、时序、组合、元改进；第三可塑点在 PERC 私有 adapter、CTRL 或 VERIFY 校准头中按已测任务缺口选择，不同时开放七处更新。计划中的函数形状是拟议端口，不冒称既有 HIA ABI。[S23]
 
 ## 5. 完整持续学习：结果、执行与成本
 
@@ -307,7 +309,11 @@ n_t=\left\lceil\frac{4[U(1/\alpha_t)+U(1/\beta)]}{(g-m)^2}\right\rceil.
 
 跨轮16项核算wall3.41030秒、CPU2.70635秒；功效4项核算wall0.05675秒、CPU0.05560秒，均截止于最终JSONL写出前。逐轮额度、原始概率、重置反例和源码身份完整保留。`results/sequential_gate_budget_summary_v1.jsonl`明确是完整逐轮文件的摘要；完整文件及SHA保留在研究证据归档。功效原始结果为`results/sequential_gate_power_v1.jsonl`。
 
-下一步需要将风险额度消耗与实际候选、目标、数据领取绑定，使未决和失败保留历史支出；目前没有产品统计预算账本。数据独立保管、真实issuer、Cell/Circuit当前许可是另外的接入层。数学gate不授予执行权限，冻结v1/v2的raw NLL仍按原描述性口径报告。
+研究级风险账本已实际实现并发布。其固定 family 记录目标、数值 profile、评价单位和声明的数据 owner；每轮 plan 绑定 source freeze、候选集合、panel、sample count、claim 与 request。额度按 \(\alpha_t=\alpha/[t(t+1)]\) 精确分配，多 claim 再分摊；领取时即支出，HOLD、FAILED 或提交后丢失回复都不退款。[S28]
+
+首跑 PASS：**19 个子进程由 17 个账本子进程和 2 个日志收集负控组成**，其中一次受控退出模拟已提交但丢失回复，不能称 19 个进程都正常退出。8 路同请求并发只得到同一轮次，8 路不同请求得到不同轮次；20 个非法变更/复用/容量操作被拒绝。最终 12 轮精确支出 \(3/65\)，总额度 \(1/20\) 的剩余为 \(1/260\)。原 RESULT、stdio、SQLite 及受控中断的 WAL/SHM 已保存；wall 为 1.127534573 秒，未调用模型或读取标签。[S28]
+
+它关闭的是额度持久化、去重、失败不退还及有限并发的功能缺口。声明 `data_owner_id` 不证明标签独立，ticket 不验证研究决定、不释放数据，也不授予执行许可。下一步仍须由真实独立数据 owner 将领取事实与实际面板绑定，接入生产评价；冻结 v1/v2 的无界 raw NLL 继续保持原描述性口径。[S28]
 
 ### 6.5 PRED 状态导数和完整谱
 
@@ -367,6 +373,73 @@ E_k=\sum_j|v_{jk}|d_j
 
 Q24 样本不是穷举全部 33,554,433 个合法输入；全域结论来自舍入周期性及误差传播证明。运行 wall 0.945084926 秒、CPU 0.939455498 秒。该检查没有新增完整 Rust 行为门，也没有把认证 NLL、误差裕量或统计预算接入生产 VERIFY；MEM 局部界不能直接替代下游 GRU/全局 NDU 的误差分析。[S20]
 
+#### 6.6.1 参数范数界已成为两个实际 HIA 内核
+
+两个新内核在固定旧 compiler `ef784f65c50bcc3c72ffffbb715caadcf0f96b44` 的 B3 上实际编译成原生库。第一阶段从不含 bias 行的整数权重计算 \(N_j=Q+\sum_i|W_{ij}|\)；第二阶段输出两种参考下的整数分子，分别除以 \(2Q^3\) 与 \(2Q^2\)：
+
+\[
+E_k^{\rm Q24}=\frac{\sum_j|V_{jk}|N_j}{2Q^3},\qquad
+E_k^{\rm Q12}=\frac{\sum_j|V_{jk}|}{2Q^2}.
+\]
+
+第一项参照同一量化工件在原 Q24 输入上的连续 hard-tanh，包含输入舍入；第二项参照已舍入 Q12 输入，输入误差已经不在该目标中。bias 使用相同精确字节。它们是该冻结结构的保守 raw-logit 界，不能自动认证任意 Python checkpoint 或产品 NLL。[S26]
+
+实际首跑为 **8 个矩阵案例、56 次新内核调用，其中 16 次合法调用和 40 次拒绝；另调用旧 dot/clip/logits 各 6 次，共 18 次**。覆盖最大 n=512、h=1024、b=32 和 int16 边界，最大 \(N_j=16,781,312\)，加权分子为 \(563,087,392,374,784=2^{49}+2^{37}<2^{50}\)。全部检查在写结果前完成，拒绝路径保留原 buffer，源与工件前后无漂移。构建 wall 0.155105801 秒，检查 wall 0.476129552 秒；这是两个新组件构建，没有重新运行或重复计算此前 83-module 自举资格。[S26]
+
+phase packet 及其范围检查只提供算术合同。host 仍须保持同一不可变 artifact 的 W、V、packet 与不别名 buffer；packet 不证明这些数据来源相同。本次未接生产 gate、独立 data owner 或学习更新，调用数量也不是任务效用实验数量。
+
+#### 6.6.2 学习后 affine head 的 identity 导出已实测
+
+新增 exporter 仅接受 `LocalHead.second is None` 的 direct head，n≤512、b≤32，并在有限正半径 \(R_i\) 给出的 \(|x_i|\le R_i\) 上解释原 binary64 系数 \(A,\beta\) 的精确有理数值。设 \(\operatorname{rnd}(t)=\lfloor t+1/2\rfloor\)，使用 exact Fraction 构造
+
+\[
+h=n,\quad W=QI,\quad B=0,\quad
+V_{ik}=\operatorname{rnd}(QR_iA_{ik}),\quad C_k=\operatorname{rnd}(Q\beta_k),
+\quad F_i=\operatorname{rnd}(Qx_i/R_i),\quad q_i=QF_i.
+\]
+
+输入域外或 int16 参数溢出明确拒绝，不饱和、不缩小声明的域。由整数恒等式，原 HIA 输入转换及隐藏层都精确得到 \(H_i=F_i\)，没有隐藏层舍入或截断误差。对原有理仿射目标，完整端到端界为
+
+\[
+E_k^{\rm id}=\left|\beta_k-\frac{C_k}{Q}\right|
++\sum_i\left|R_iA_{ik}-\frac{V_{ik}}Q\right|
++\sum_i\frac{|V_{ik}|}{2Q^2}.
+\]
+
+这已经覆盖该结构的 bias、系数与输入量化，**不再叠加一般 MEM 范数公式里的隐藏舍入项**。后续 source/candidate 配对 gate 的误差应由两端各自的 loss 转移界相加，不能把单坐标 \(E_k\) 与配对总裕量混用。若两侧同用 ±8 clip，则继承 \(\min(E_k,16)\)；本次没有执行生产 owner clip，也没有证明任意 BLAS 路径的机器误差为零。[S27]
+
+首跑 **11 个案例、2,139 行输入、6,417 次实际 HIA phase 调用，33 个拒绝案例新增 native 调用为 0**。其中一例取科学 v2 原封存的 post-warmup 11×2 MEM checkpoint，按事先选择的 \(R_i=1\) 和 2,093 个固定输入验证，没有读取确认标签。两个输出的界同为 \(38448290481745/72057594037927936\)，观测 rational 最大误差同为 \(28533358478929/72057594037927936\)；观测 BLAS 与有理目标之差最多 \(15/72057594037927936\)，该观测不是普遍机器误差证明。[S27]
+
+该学习后 head 的工件为 **336 字节**；不含 bias 的 dense 乘积项由原头 **22 增到 143**，dense 算术量增加，尚无等条件加速证据。资格检查 wall 18.380060493 秒、process CPU 17.386850943 秒，包含多种形状和最大形状的功能验证。完整 artifact/manifest 落盘后由 `load_bundle` 重推导再调用内核；这是同进程读回，不是独立冷进程或生产 custody 证明。原 Gaussian/Laplace 任务分布无界，所以此有界导出并未接管原任务的全部输入。[S27]
+
+#### 6.6.3 列缩放导出：更小工件与更大误差的实测取舍
+
+第二个独立冻结方案令 h=b。记 \(a_{ik}=R_iA_{ik}\)、\(L_k=\sum_i|a_{ik}|\)，在 \(2^{-12},\ldots,2^2\) 中选覆盖 \(L_k\) 的最小 dyadic \(S_k\)；\(L_k>4\) 明确不支持。它使用 \(W_{ik}=\operatorname{rnd}(Qa_{ik}/S_k)\)、B=0、\(V_{jk}=QS_k\mathbf1_{j=k}\)，C 与输入 adapter 沿用相同精确规则。理想隐藏值处于 [-1,1]，量化后允许跨过 clip 边界；hard-tanh 的 1-Lipschitz 性质给出
+
+\[
+E_k^{\rm col}=\left|\beta_k-\frac{C_k}{Q}\right|
++S_k\left[\sum_i\left|\frac{a_{ik}}{S_k}-\frac{W_{ik}}Q\right|
++\sum_i\frac{|W_{ik}|}{2Q^2}+\frac1{2Q}\right].
+\]
+
+输出层的 dyadic 对角精确表示，所以无需添加 S/V 量化项。全部整数前缀、最大形状、canonical manifest 和错误拒绝已纳入冻结合同；原 identity 源码只是固定纯函数依赖，本次没有构造 n×n identity 工件。[S30]
+
+首跑 **10 个案例、2,140 行、6,420 次实际 HIA phase 调用；40 个拒绝案例增加 native 调用为 0**。镜像边界例实际出现一次 −4097→−4096 和一次 +4097→+4096 的隐藏裁剪，均满足界。最大 512×32 支持案例产生 34,968 字节工件。源、输入、依赖与库身份无漂移；没有新训练、新 native build、确认标签或产品 manifest/owner 修改。[S30]
+
+下表只比较同一个学习后 11×2 head、同一半径和同一组 2,093 个固定输入。它是数值与工件工作量对照，不是任务效用或吞吐实验。
+
+| 项目 | Identity | 列缩放 |
+| --- | ---: | ---: |
+| 隐藏维度 | 11 | 2 |
+| 工件字节 | 336 | 84 |
+| 每行 dense 乘积项，不含 bias | 143 | 26 |
+| 每输出统一误差界，公共分母 \(2^{56}\) | 38,448,290,481,745 | 61,793,404,108,039 |
+| 每输出观测最大误差，公共分母 \(2^{56}\) | 28,533,358,478,929 | 34,288,433,544,455 |
+
+列缩放将这份工件的字节减少 3/4、dense 项减少 9/11，代价是较大的误差界与观测误差；原 affine head 本来只需 22 个 dense 项。固定 n=1、b=32 反例中，列缩放反而需要 1,056 项，identity 为 33 项、原头为 32 项，因此不能声称该布局处处更优。自动选择两种导出方案的策略尚未实现。[S30]
+
+column 全套资格检查 wall 4.363437537 秒、process CPU 4.289660042 秒；两套不同案例集合的总 wall 不能作为等条件加速比较。adapter、Fraction 重推导、导出、持久化与加载成本须另记，物理能耗未测。两种导出都只认证各自声明的有界目标，不自动带来无界原任务的 NLL 改善、生产 next-use 或 RSI。
+
 ### 6.7 数值不确定性与评价样本成本
 
 数值门还需要检出能力。令 E 已是 source/candidate 两端的总误差界，g 是目标实现的真实改善（含条件固定的成本差），并认证均值上界比精确样本均值至多宽 \(\eta_{\rm eval}\)。主 gate 至少 \(1-\beta\) 功效的一个充分条件为
@@ -414,11 +487,11 @@ e_{t+1}\le\rho_t e_t+\kappa_t\delta_t+\nu_t.
 | 正式研究 | 有用的观察或机制 | 本项目的具体推断与对照 |
 |---|---|---|
 | Cone、Clopath、Costa，Nature Communications，2026-11-14 | gBTSP 研究行为时间尺度可塑性如何参与前馈和递归网络学习 | MEM/PRED 的 eligibility 应明确时间与作用范围；将短迹、长迹、明确局部反馈和 BP 参照放在相同延迟任务中比较。[R1] |
-| Rossbroich、Zenke，Nature Communications，2026-12-08 | 定向改变兴奋/抑制平衡可编码局部带符号误差信号 | 前向状态、局部学习反馈和稳态调节应是不同端口；先验证同一目标下的方向与成本。[R2] |
+| Rossbroich、Zenke，Nature Communications，2026-12-08 | 定向改变兴奋/抑制平衡可编码局部带符号误差信号；默认最优 top-down feedback 由 network Jacobian 构造，需要完整前向权重 | 将前向状态、局部学习反馈和稳态调节分开；它隔离误差编码，不等于消除 BP 或解决生物可信的全局信用分配。[R2] |
 | Perks 等，Nature，2026-09-02 | 连接组、记录和计算模型揭示多处可塑性在特定感觉预测回路中协同 | 用联合反事实和连接消融检验协同；单点学习通过不足以推定回路改善。[R3] |
 | Bowler 等，Nature Neuroscience，2026-09-03 | RNN 与小鼠单任务研究显示早期经验结构影响后续策略与概括，未证明多任务遗忘已解决 | 除更长训练外，还要控制课程顺序和任务提示；跨任务复用应在新组合上测量。[R4] |
 | Rosseau 等，ICML 2026 | 通过动力等距研究持续学习的可塑性维护 | 同时记录新任务学习速度、有效秩和休眠单元；把维护计算纳入总成本。[R5] |
-| Vock、Meisel，Nature Communications，2026-12-18 | CritL 在所研究任务中调节网络动力学并改善持续学习；最大奇异值不描述完整谱 | 已完成本项目开发 GRU 的状态导数/完整谱诊断；与论文的输入输出 CritL 目标区分，后续以实际重新学习质量作对照。[R7] |
+| Vock、Meisel，Nature Communications，2026-12-18 | CritL 使用交叉熵加 \(\alpha L_\lambda\)，α 需要调参；大模型用 power iteration 估计相关指标 | 当前 GRU 状态 Jacobian 不是论文的输入输出 CritL 复现；未来对照实际重新学习质量、完整谱及维护/调参成本。[R7] |
 | Zhao 等，ICML 2026 | 经验因果干预显示，部分自演化代理可能忽略或误用压缩经验 | MEM/LEARN 应加入删除、打乱、替换经验的干预；版本变化或答案改善不足以证明真正使用了经验。[R6] |
 
 细胞类型特异的更新规则、多时间尺度反馈和结构化连接值得研究，但它们尚未提供一个可直接搬入产品、并保证通用智能持续增长的完整算法。把这些机制转化为带对照的可执行变化，才是本项目需要完成的工作。
@@ -429,7 +502,7 @@ e_{t+1}\le\rho_t e_t+\kappa_t\delta_t+\nu_t.
 
 当前主线实际可见的是 `AuthorityLeaseVerifier`、不透明 `LeaseVerifiedUseToken` 和 worker 的 FinalUse 校验路径。`SharedComputePermit`、`CellExecutionLease`、`CircuitExecutionLease` 不是此次精确基线里可以直接调用的既有类型，不应为了完成图示而制造宽松替代许可。[S3]
 
-`bbe2f802` 已将完整 feature 请求、选定 runtime、数值结果及测量放入同一个独占 journal；待定操作为终态回执预留空间，重启时从实际数组重建摘要。后续 A/B 接线已经将完整 FeaturePlanV2 与实际 FinalUse worker、ordinary control 和 worker metrics 两份持久日志连接；C provider 在 main `2ac92f4` 实际加载固定 Sequence Reader 参数、观察 executable 映像并执行真实 Q24 算子。最终库门 161/161、0 skipped、retries 0，fix/fmt 后九文件与测试源码一致。冷恢复覆盖同一测试进程中的 drop/open；测试发行方仍为明确 fixture。普通 Agentd bootstrap、真实未消费 feature grant issuer、Cell/Circuit 当前 admission 仍需接通。旧 microbatch V1 摘要语义保持独立。[S10]
+`bbe2f802` 已将完整 feature 请求、选定 runtime、数值结果及测量放入同一个独占 journal；后续 A/B 接线连接了完整 FeaturePlanV2、实际 FinalUse worker、ordinary control 与 worker metrics 两份持久日志。C provider 实际加载固定参数、观察 executable 映像并执行 CPU Q24 Sequence Reader。D 随后补齐 `neuron.feature.acquire.v2` 的严格 typed 客户端，已在 main `e833fb6` 发布并通过合并后的 167 项门。C 的历史 161 项包含在新整套门中，不累加成独立测试数。普通 Agentd bootstrap、真实 issuer 和 Cell/Circuit admission 仍须接通；旧 V1 摘要与旧 turn-start 消费语义保持独立。[S10][S25]
 
 HIA 开发顺序应为：冻结 MEM kernel 的功能与恢复一致性 → 真正可消费的 ordinary inference 路径 → 一个局部更新器及其完整状态 → 时序 kernel → 多组件共同版本发布。每一步都同时保留参照实现与任务质量评价。Q12/Q24 数值正确、HIA 机器码被实际调用、任务质量改善和产品使用新模型，是四个各自需要证据的事项。
 
@@ -444,7 +517,7 @@ HIA 开发顺序应为：冻结 MEM kernel 的功能与恢复一致性 → 真�
 | e793edc221216de8916d17c0db8ed7bd7458cb2d | B 授权 feature adapter、ordinary binding、双 WAL 对应恢复 | 151 项通过，8 项新增含真实 Sequence 数值 |
 | 1f4a9247e34b44d96d28b24deae7c8a5a678e124 | C1 有界参数工件 | 285 变动行；纳入最终合并门 |
 | ea37bd298e87543c78c5d5758bd3c140d1ed981b | C2 executable/provider/私有 bridge | 500 变动行；纳入最终合并门 |
-| **2ac92f4bc93dca813b7954177371a08df951ebb1** | C3 provider 边界及实际数值/双 WAL 验证；main 最终 tip | 631 变动行；**161 pass、0 skipped、0 retries、34.099 秒** |
+| **2ac92f4bc93dca813b7954177371a08df951ebb1** | C3 provider 边界及实际数值/双 WAL 验证；C 阶段已测试 tip | 631 变动行；**161 pass、0 skipped、0 retries、34.099 秒** |
 
 三个 C 补丁依次重建，main 最后移到完整已测试 tip，不声称三个中间提交各跑过整套门。最终 fix/fmt/diff-check 均 exit0，九文件与测试前冻结源码字节相同，无后续测试。指定测试和发布回执不能替代最新 GitHub CI 的独立状态。[S10]
 
@@ -457,6 +530,16 @@ OnceLock 只缓存本进程实际映像观测，expected pin 每次仍核；不�
 B 保留既有 FinalUse 栅栏及唯一 claim：worker intent→control intent→实际 backend→完整数值 control receipt→terminal worker metric。两 WAL 满足才成功；恢复同时核原 request/runtime、实际数组、execution digest。一方不完整保持 reconcile-only，不重模型、不重 claim，也不自行释放原 reservation。文件重开是同一测试进程 drop/open，不是独立 OS crash 测试；原 Agentd 测试通过也不激活新的普通 C caller。[S10]
 
 首次 C 门 160/161 通过，runtime identity 反复未优化 hash 约 1.3 GB debug image 超过原 60 秒；另两项曾自动重试后通过。失败原日志保留。修复仅缓存实际映像观测，最终整套显式 retries=0；没有加 timeout、跳过、strip 或缩小范围。成功 executable **1,299,607,392 bytes**、SHA-256 **0b9b0b948d32c9c37cde0f19487dc14e15821e1449de80697cdb41a3ac6b3a26**；source fingerprint **d70fae6b6fd7e67d53d9fc5d29c8f7faad17078e5f6efea2e8fad830c3a84fac**。成功日志 SHA 290fc70239d4a5629f98b0d2e59778fef54495d5b5eb3763d9a88dd27ed66d64；零漂移回执 SHA 04b0de42eee77cc77a9f29ced97728823ed4b6f849c066e7575f0736f629ec95。[S10]
+
+#### 8.1.1 D：完整 feature 获取客户端已发布
+
+D 从 C tip 分三批发布：`d8d0efe0ac3ef1559998d9402c51514c234a8673`（471 变动行）、`89aa19e891dd5349c3a53029554551f42b39832e`（295 行）、最终 **`e833fb60650dc4c79dd7c9b68e11ccc27fa62494`**（122 行）。合并源码实际完成 **167/167、0 skipped、0 retries**；九个最终文件在远端逐字回读，与测试源码一致。构建同源 CLI 的阶段 wall 为 278.359072 秒，整个 test 命令阶段 wall 为 323.885506 秒，二者不冒称单个模型的执行成本。[S25]
+
+新增 schema=2、operation=`neuron.feature.acquire.v2` 请求完整冻结的 FeaturePlanV2，返回未消费的 `SignedFinalUseGrant`；旧 schema=1、`runtime.codex.turn_start` 及其 `claim_exact` 路径仍按原语义消费。两者没有回退或互换。acquisition 不验签为执行 token、不 claim，仍由原 worker 在最终效果边界完成唯一 claim、freshness、撤销和执行验证；工厂共享原 revocation/nonce store，不创建新的授权状态。[S25]
+
+新增六项行为覆盖完整 proposal 字段绑定、真实 Unix 往返且 nonce 未消费、明确拒绝 unsupported/denied/旧 schema、错 grant/response 拒绝、实际 Q24 数值只执行一次且读回不重新获取，以及已创建 worker 能看到后续撤销。这里使用 fixture issuer 和已有真实数值/账本，冷读回仍是测试进程内 drop/open；它证明客户端与 worker 接口，没有证明外部发行方或 ordinary 产品启动已经部署。[S25]
+
+发布后的 GitHub CI 是另一份证据。当次观察两个 run 仍 queued；所读取的前 25 个 postmerge job 中两个 Windows ARM lint 已成功、23 个 queued，不能据本地 167 门宣称整套远端 CI 成功。原构建修正、检查日志和发布回执均保留。[S25]
 
 ### 8.2 HIA 冻结 MEM 的实际资格
 
@@ -481,27 +564,47 @@ Python LocalHead.predict 是 **float64 线性/低秩仿射头，无 tanh**；HMC
 
 Core v9 / borrowed-buffers-u32-v1，每 buffer 上限 1 MiB；n≤512、h≤1024、b≤32 时三阶段 source/output/workspace 最大 bytes 为 dot **1,048,576/8,200/1,024**，clip **2,048/8,200/0**，logits **65,600/256/8,200**。完整最大 artifact 1,116,248 bytes 超过单 buffer；三阶段是实际边界需要。[S17]
 
-整数 parity 不证明 float checkpoint 无损导出，也不证明 GRU/optimizer/浮点 ABI 已存在。后续先接合法 ordinary next-use，再冻结一个 head exporter、误差与任务对照；然后迁一个局部更新器及完整 optimizer/state，再扩时序 kernel，最后处理共享表示依赖闭包/共同发布。[S7][S17]
+整数 parity 本身不证明 float checkpoint 无损导出。现已新增两种有界 direct-affine exporter，完成真实学习后 head→adapter→HMCELL3→实际 Q12 内核的数值资格，并分别给出完整误差与成本；详见 6.6.2–6.6.3。它们不支持 low-rank `second`，也没有接生产 manifest、ordinary next-use 或新的梯度/optimizer。后续须先把合法模型使用链接通，再迁一个局部更新器及完整状态，之后才扩时序 kernel 和共享表示的依赖闭包发布。[S27][S30]
 
 ### 8.4 真实 issuer 与当前许可
 
-已核 private-ci 的 final_use_authorizer.rs 有受保护 Unix socket client，但现 operation 是 runtime.codex.turn_start，claim_exact 已消费 grant。B 需要尚未消费、完整 feature V2 绑定的 SignedFinalUseGrant；不能复用 turn_start 或先 client claim 再 worker claim。[S10]
+private-ci 现在同时保留旧 `runtime.codex.turn_start` 和已发布 D 的新 `neuron.feature.acquire.v2`。前者的 `claim_exact` 会消费自己的 grant；后者返回完整 feature V2 绑定、尚未消费的值，供原 worker 唯一 claim。新客户端源码已经闭合，不能再写成只有旧 operation，也不能把这两类 grant 互用。[S25]
 
-已核该源码的 server 能力由 fixture 提供，实际 AgentdFinalUseGrantProvider 仍需宿主注入；尚未核实部署 feature operation。仓库 signer 工具不授权 adapter 给自己签许可。这个结论只限已经检查的源码/配置，**不能由 private-ci 单仓检查推断所有外部 hepta-runtime/Hepta 服务都不存在**；外部实际 capability 仍需非敏感 schema/config 与 owner 证据。[S10]
+该源码的测试 server 仍是 fixture，实际宿主需要注入独立 issuer；尚无正式部署该 feature operation 的证据。仓库 signer 工具不授权 adapter 给自己签许可。这个结论只限已检查的源码/配置，**不能由 private-ci 单仓检查推断所有外部 hepta-runtime/Hepta 服务都不存在**；实际 capability 仍需非敏感 schema/config 与 owner 证据。[S25]
 
 最小合法链：host 选择 admitted artifact/sequence→C 冻结 full V2 plan→ordinary control 绑定 semantic/payload/model digest 并真实 reserve/assign→独立 issuer 给未消费精确 grant→原 worker 唯一 claim→双 WAL 结果→原 owner 读回。需要 subject、neuron.feature.worker.v2 destination、完整 plan、scope/NDU/generation/authority epoch、snapshot/payload/deadline、资源/runtime。现 native-app-server reserve_native 不是此 ordinary assignment；版本向量不代替 Cell/Circuit currentness。
 
 外部只读核查进一步固定到 hepta-runtime `818d86257d05f859e81ceff25f2f86e8f78e9d4c` 与 Hepta `e3ff51605c1bb3cdfce11f734d9b73096b1fa20b`。前者的原生 library 要求 embedding host 独立验证 final-use，canonical execution 只提供 `NotGranted`、`executable=false` 的 shadow 记录；后者的 prepared-artifact lease 限于 checksum 研究 profile，保持 `DENY_ALL`。这些具体接口不能填上 feature issuer，但没有据此断言一切外部服务都不存在。[S18]
 
-待开发模块与部署依赖应分别验收。typed feature acquisition、完整 binding、受保护传输、服务端不支持版本的明确拒绝，以及 ordinary composition 都可以继续实现；真实 issuer 的 socket/process/key/epoch/revocation/policy、Cell/Circuit 当前许可和 ordinary assignment 则必须来自实际 owner 状态。测试签名、通用 operator 权限或客户端新增字符串不能替代后一层。[S18]
+待开发模块与部署依赖分别验收。typed feature acquisition、完整 binding、受保护传输和不支持版本的明确拒绝已有 D 的实际证据；ordinary composition 是其后继工作。真实 issuer 的配置/策略、Cell/Circuit 当前许可和 ordinary assignment 必须来自实际 owner 状态。测试签名、通用 operator 权限或客户端新增字符串不能替代这一层。[S18][S25]
 
 ### 8.5 当前跨仓候选与本轮固定资格
 
-已读取 `HIA_Integration_Progress_20261219_b90ab_ZH.md` 的 Library v4，并独立从 GitHub 回读四个 ref：`integration/hia-product-chain-b90ab0bc-r7` 上 Runtime 为 `9e4f7c6eb062388a777c09129d7af339cf2fec29`，Hepta 为 `efbeb39027b18b8ac28270306b69e5f94f89b881`；main 仍分别为 `818d86257d05f859e81ceff25f2f86e8f78e9d4c` 和 `e3ff51605c1bb3cdfce11f734d9b73096b1fa20b`。Library 报告记录两仓同一 451,039 字节 HIA catalog，SHA-256 为 `6b6800f9033d8f1e54438b241be86f747f9cb2597258a14fbc478f0eec5b5e18`；这是该跨仓工作已有证据，不是本轮重新运行。[S24]
+已读取 `HIA_Integration_Progress_20261219_b90ab_ZH.md` 的 Library v4，并独立从 GitHub 回读四个 ref：`integration/hia-product-chain-b90ab0bc-r7` 上 Runtime 为 `9e4f7c6eb062388a777c09129d7af339cf2fec29`，Hepta 为 `efbeb39027b18b8ac28270306b69e5f94f89b881`；该次回读的两仓 main 分别为 `818d86257d05f859e81ceff25f2f86e8f78e9d4c` 和 `e3ff51605c1bb3cdfce11f734d9b73096b1fa20b`，与 private-ci 本轮 D 提交是不同仓库。Library 报告记录两仓同一 451,039 字节 HIA catalog，SHA-256 为 `6b6800f9033d8f1e54438b241be86f747f9cb2597258a14fbc478f0eec5b5e18`；这是该跨仓工作已有证据，不是本轮重新运行。[S24]
 
 报告中的 Hepta 146 项原门、109 项 source/preflight 和 Runtime 340 项组件门也分别归于其原 source/owner。实际 producer、Worker、ARM、安装与恢复尚有开放门，生产安装没有切换。上述源码候选、本轮 main Q24 Reader，以及 compiler `ef784f65c50bcc3c72ffffbb715caadcf0f96b44`／83-module build 的 MEM 切片是三套明确的版本范围；新源不能自动继承旧编译器和算子的资格。
 
-本轮另有 typed feature acquisition 的隔离实现和两个参数范数界 HIA 内核正在开发验证；当前不计为已通过。后者只拟提供既定 Q12/Q24 参考目标下的整数误差上界，仍需实际编译、原生调用、同一 artifact 的宿主管理及独立 oracle。它不能直接完成 NLL 评价、学习更新或生产采纳门。
+本轮 D typed acquisition、两个参数范数 HIA 内核、identity/列缩放导出，以及研究风险账本均已各自完成规定的功能验证并发布；它们没有改变上述跨仓安装状态。范数内核与导出器的原生证据对应本轮固定 compiler/library profile，不能随其他仓的 candidate 更新自动继承。E 异步 host 编排已通过 172 项功能门及最终源码核对；已发布 main `a7c6c37848ffaddba8f4addd808c4a97945b3975` 并完成七文件远端回读，ordinary 产品部署仍是后续依赖。[S25–S28][S30][S31]
+
+### 8.6 ordinary caller 的实际接线位置
+
+D 发布后的 69 行接口映射逐项读回 15 个关键文件，并在 Rust 定义/调用检索中区分测试 fixture。现 Agentd 的 run admission 负责 AuthBus/Fleet generation 与 fence，已有 shared-terminal bootstrap 可提供异步 owner 注入的结构参照；但它们不自动选择 feature source、参数或 Cell/Circuit 准入。普通 control 的 submit/reserve/assign 是持久生命周期，`native-app-server` 的 `reserve_native` 是另一条路径，不能改名冒充同一 assignment。[S29]
+
+下一层 ordinary feature owner 至少要取得三份真实依赖：**已准入的 artifact/sequence owner、实时 Cell/Circuit currentness、实际批准 reservation/assignment 的 owner**。C 负责从实际参数与 sequence 冻结计划，D 获取未消费 grant，B/原 worker 唯一 claim 并留下双账本事实。源码里的 plan 重建只验证字段一致，不能从 digest 反推出真实 sequence/mask/coordinates 的来源资格。
+
+已完成功能资格的 async host 在首次 await issuer 前持久记录 acquisition fence，处理“请求可能已经发出、执行账本尚未有 intent”的取消或断连窗口。它只编排既有 Assigned 请求，不 submit/reserve/assign、不签名、不结算，也不启动 Agentd。fence 是调用事实，不是新权限；缺记录或不明结果不能自动重新获取。`CellPopulationRunV1::step` 的同步接口与 D 的 async 之间仍需真实 prepare/pending→await→原 readback/recover 编排及正确等待成本，不能用假 receipt 或临时 `block_on` 填空。[S29][S31]
+
+#### 8.6.1 E：异步 host 的功能门与原请求恢复
+
+E 首次整 crate 门实际为 **172/172 passed、0 skipped、显式 retries=0**，不把前一阶段 167 项与其相加。nextest 汇总为 77.859 秒，包含编译的 `just test` 命令 wall 为 272.225091 秒；二者嵌套，不能相加。其后 fix、fmt、两项 diff check 全部 exit0，七个最终源码文件与测试前冻结版本逐字相同，没有再次运行测试。源码/lock/toolchain 与原 C/D 映像分别保全；发布后当次 GitHub 两个 workflow 仍 queued。[S31]
+
+该 host 将已经存在的 Assigned 普通请求与 D/C/B 组合：完整双 WAL 数值事实可直接 Recovered；已有 acquisition fence、孤立 intent 或不明执行记录保持 ReconcileOnly；只有全部 fresh、Assigned 且原 worker preflight 通过，才 fsync 40 字节的完整计划 fence，再首次 await issuer。一次获取后重建同一计划，进入原 worker 的唯一 claim 与执行边界。取消、断连、拒绝或不明持久化不清除 fence，也不自动换请求重试。fence 与两份 WAL 不是一个三存储原子事务；只有 fence 而无完整结果时，即使未发生计算，也有意保持 reconcile-only。
+
+实际测试覆盖服务端已收到获取请求、两个执行 WAL 仍未改变时取消，然后重新打开 host 与原文件，确认没有再次联系 socket 或运行模型。它使用真实 Unix 传输和 CPU Q24 Reader，但 admission/issuer 仍是 fixture，恢复仍是同一测试进程的 drop/open，未资格化跨 executable 的恢复或真实 OS 崩溃。文件锁互斥测试只覆盖独立打开同一原文件；descriptor 别名不能据此扩张为同等并发保证。[S31]
+
+E 不选择或准入 source、不 submit/reserve/assign、不发行许可、不结算 token，也没有激活 Agentd 或实现同步 CellPopulation control port。返回的是原模型回执，不包含 issuer 等待、整个 host 队列/调用 wall、全 allocator 内存或能耗；await 前传入的资源样本不能代表后续整个调用。剩余 ordinary owner、真实授权与模型 next-use 依赖仍按前述边界接通。
+
+本轮镜像 fetch 失败后采用固定树等价的本地 snapshot：实际 local HEAD 为 `8d59ea742233a1d21b944c3fc3821adc1e96c4f5`，测试及最终完整 source tree 为 `fcf92c91d8d27e13aba7c1133f7d129dd71f424c`，canonical base 是 D 的 e833。原失败与树身份核对保留，不表述为成功 checkout 了 e833；正式 main 已分两批发布为 `3cd4e1f2494f2d4b2355feec68bb5c68c5612776`、`a7c6c37848ffaddba8f4addd808c4a97945b3975`；最终 tree 与受测 tree 完全相同，七个文件远端逐字回读匹配。[S31]
 
 ## 9. RSI 应怎样成为可验收目标
 
@@ -517,16 +620,16 @@ Core v9 / borrowed-buffers-u32-v1，每 buffer 上限 1 MiB；n≤512、h≤1024
 
 | 优先级 | 尚未闭合 | 最小验收 |
 | --- | --- | --- |
-| P0 普通 caller | C 库 consumer 已完成，普通 Agentd/serve 未整链消费 | 原 ordinary request/reservation 实际加载 admitted artifact/sequence 并调用 C/B，不伪造 assignment |
+| P0 普通 caller | C/D/E 库编排功能已完成；普通 Agentd/serve 未整链消费 | 原 ordinary request/reservation 实际加载 admitted artifact/sequence 并调用 C/D/B，不伪造 assignment |
 | P0 真实 feature issuer | 未核实部署独立 feature operation | 真实服务 typed acquisition 返回精确未消费 grant，worker 唯一 claim，不由 adapter 自签 |
 | P0 Cell/Circuit currentness | 版本向量和 fixture 不是当前许可 | 真实 lease/freshness/deadline/source admission；撤销拒绝，原读回不重执行 |
-| P1 产品模型 next-use | 研究采用与产品加载未统一 | 一个 MEM/head 从真实反馈到评价/采用；新请求用新模型，原请求保留旧工件/结果/成本 |
-| P1 统计预算账本 | 推导/工具未接 owner | 数据领取绑定冻结候选/目标/范围；失败/UNKNOWN 保留支出，重启不重置，标签保管另证 |
-| P1 HIA 更新 | 冻结推理不等于量化学习 | exporter/误差/任务对照，再迁一个完整 optimizer/state 的局部更新器 |
+| P1 产品模型 next-use | 两种有界学习后 head 导出已验证，研究采用与产品加载未统一 | 绑定真实域/adapter/artifact，产品独立 admission；新请求使用新工件，原请求保留旧结果/成本 |
+| P1 统计预算与数据 owner | 研究账本已通过，真实独立面板领取与生产 owner 未接通 | 将已持久支出的 ticket 与实际数据领取绑定；未决/失败不退款，标签来源、独立性与评价决定另验 |
+| P1 HIA 更新 | 范数与导出资格已完成；训练/optimizer 仍非 HIA | 保留误差与成本对照，先迁一个有完整 optimizer/state 的局部更新器，再验证有界任务收益与保持 |
 | P2 共享/组合发布 | 单 writer 研究不证明全部多 writer serving | 评价依赖闭包、共同发布、原请求完整 cohort，顺序加载不混代 |
 | P2 第三点与 RSI | 通用七类能力/改进器跨代优势未建立 | 第三点先补明确任务；新任务族同起点/数据/总预算胜旧改进器与搜索，保留失败和旧能力 |
 
-两片 fit、global seal、完整 v2 冷确认与 C provider 构建已完成，不再列为待办。[S6][S10]
+两片 fit、global seal、完整 v2 冷确认、C/D/E 功能门、两个范数内核、两种导出器及研究风险账本均已完成各自已声明的验收，不再列为未实现。产品接线、真实数据与许可来源、任务收益和元改进是剩余的不同层级，不能由这些功能通过自动推出全部 blocker 闭合。[S6][S25–S28][S30][S31]
 
 ## 固定源码和结果
 
@@ -572,15 +675,29 @@ Core v9 / borrowed-buffers-u32-v1，每 buffer 上限 1 MiB；n≤512、h≤1024
 
 [S22] [时序和闭环误差组合](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/80b2f6e4de52ebe11bbc02051b71df32b6272fdb/research/seven_cell_audit_20261219/HIA_TEMPORAL_ERROR_COMPOSITION.md)及[独立审查记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/80b2f6e4de52ebe11bbc02051b71df32b6272fdb/research/seven_cell_audit_20261219/results/hia_temporal_independent_review_v1.json)。正文 SHA-256 af2f2f78bf2d5df5107f4801a3996ac13ffd7c73797895ba2605ca026c1034ff；固定 models.py 已从科学源 423817d64e5f07251c0dc9d9bf4f0b75506e46af 逐字回读匹配。
 
-[S23] [七类细胞 HIA 工作计划 v3](SEVEN_LINEAGE_HIA_WORKPLAN_V3_ZH.md)，列出七类独立工作包、共享表示变更的依赖闭包、第三可塑点的对照要求与分阶段验收。
+[S23] [七类细胞 HIA 工作计划 v3](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/df4a611e56b451c4eae3f0afb4c0255660bfd6ec/research/seven_cell_audit_20261219/SEVEN_LINEAGE_HIA_WORKPLAN_V3_ZH.md)，列出七类独立工作包、共享表示变更的依赖闭包、第三可塑点的对照要求与分阶段验收。
 
 [S24] [HIA 跨仓整合进度 Library v4](https://chatgpt.com/library?file_id=libfile_fde3_f-8dc27de721c88191bd4e15f8100b6339_8da960a3c0b48191a74898256d846263&account_id=personal)。本轮的 `upstream-hia-context-v4.json` 分别记录该报告及配套 JSON v6 的读取范围、四个独立回读 ref 和固定 MEM 资格边界，没有复跑其跨仓原门。
+
+[S25] D 主线 [e833fb60650dc4c79dd7c9b68e11ccc27fa62494](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/e833fb60650dc4c79dd7c9b68e11ccc27fa62494)，[完整协议与资格范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e833fb60650dc4c79dd7c9b68e11ccc27fa62494/codex-rs/hepta-infer-worker-host/NEURON_FEATURE_GRANT_V2.md)。原发布与九文件远端回读分别保留于 `feature-acquisition-v2-publication-receipt.json`、`feature-acquisition-v2-remote-readback.json`；CI 状态取当次 `seven-cell-ci-observation-d-latest.json`。完整原件：[Hepta_Feature_Acquisition_V2_Evidence_20261219.tar.xz](https://chatgpt.com/library?file_id=libfile_fde3_f-fe08f275bec081919bb980e7fd023f37_8da960a3c0b48191a74898256d846263&account_id=personal)，Library v0，233,432 字节。
+
+[S26] 两个新 HIA 范数内核：[a63bcbae70b1b1e6bfcf40ac25dd4c97f961369d 下的合同、源码与复现说明](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a63bcbae70b1b1e6bfcf40ac25dd4c97f961369d/research/seven_cell_audit_20261219/hia_gate_numeric_norm)。原 BUILD/CHECK SHA-256 分别为 `2a8a30801c357b3cf53c77174505c2926d7372d691e552d66e3c0e369537cad5`、`e1689eca3847ce9ca1cb010b8782c0baf09ba30e772a4acdd3a102d2edbf3709`；仓库结果是明确的发布摘要。完整原件：[Hepta_HIA_MEM_Norm_Qualification_Evidence_20261219.tar.xz](https://chatgpt.com/library?file_id=libfile_fde3_f-3effc07bc2fc81918932df1c2b486341_8da960a3c0b48191a74898256d846263&account_id=personal)，Library v0，175,692 字节。
+
+[S27] Identity exporter：[7d81172b5c2e718a8ba7e945abcc99e4272ee4f5 的证明、冻结、实现及完整结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7d81172b5c2e718a8ba7e945abcc99e4272ee4f5/research/seven_cell_audit_20261219/affine_export)。原 RESULT SHA-256 `7a1e0df6fbc68ffd51bf16117922ff16f39e3ba1dce1ce6a144d8f18853a3e72`，source freeze `cc0e4500a7a491c23bd311da618649290799ab11827baac3b520ed6d1b4ae53e`。完整原件：[Hepta_Affine_Identity_Export_Evidence_20261219.tar.xz](https://chatgpt.com/library?file_id=libfile_fde3_f-19d9daf30f548191a7ba72772ba81ed9_8da960a3c0b48191a74898256d846263&account_id=personal)，Library v0，192,468 字节。
+
+[S28] 研究风险账本：[aa218b199ff07ab1327b0d919cbdb242716eb8ce 的六个源码/结果文件](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/aa218b199ff07ab1327b0d919cbdb242716eb8ce/research/seven_cell_audit_20261219/eval_risk_ledger)。14 行 `RESULT_V1.jsonl` 可无损重构原结果，原 SHA-256 `a3b9c6673d8e9ebb745b37f8159c90b71f9ebe4acec3215bbb57640e0863d70c`。完整原件：[Hepta_Evaluation_Risk_Ledger_Evidence_20261219.tar.xz](https://chatgpt.com/library?file_id=libfile_fde3_f-30367a49a83c81919bcd95f73a3642d4_8da960a3c0b48191a74898256d846263&account_id=personal)，Library v0，26,428 字节，SHA-256 `47ad16b1c81c485bef6665edf3b9ea7dd98e90dac87f1a97ea507a6af3d9009f`。
+
+[S29] D 后固定源码的 ordinary 映射已逐字发布为 [ORDINARY_CALLER_MAP_V1_ZH.md](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/df4a611e56b451c4eae3f0afb4c0255660bfd6ec/research/seven_cell_audit_20261219/ORDINARY_CALLER_MAP_V1_ZH.md)，保留 e833 历史快照的 69 行，SHA-256 `581894b00a3cbf32103b43c04a2bcfc728e4c91466f4ca6d7d82d04fb23457a9`；其源包括 [Agentd runtime](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e833fb60650dc4c79dd7c9b68e11ccc27fa62494/codex-rs/hepta-agentd/src/runtime.rs)、[普通 control](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e833fb60650dc4c79dd7c9b68e11ccc27fa62494/codex-rs/hepta-infer-core/src/durable_control.rs)及 [D acquisition](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e833fb60650dc4c79dd7c9b68e11ccc27fa62494/codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2.rs)。映射不冒称部署观察。
+
+[S30] 列缩放 exporter：[348e337f1f03db9daa5d67dc9f6e19f0331b0fe2 的冻结源码、12 行无损结果与复现说明](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/348e337f1f03db9daa5d67dc9f6e19f0331b0fe2/research/seven_cell_audit_20261219/affine_column_export)。原 RESULT SHA-256 `03d5e6e9ab55f5b49e979ca9c4ed3d7d3b99afd371a29ac548e0759b167ca7c0`，source freeze `b10ec13dfac073748fe8c79bf25c056c434ca619c66111130d6d86630a1b29b4`；原逐行数据、工件、独立审查与首次日志完整保留。发布分两批 559/795 行，八个远端文件逐字回读匹配。完整原件：[Hepta_Affine_Column_Export_Evidence_20261219.tar.xz](https://chatgpt.com/library?file_id=libfile_fde3_f-c558456613cc8191ab38b1e65c38b6dc_8da960a3c0b48191a74898256d846263&account_id=personal)，Library v0，141,972 字节，SHA-256 `735ce35b12161becf109db63673b28b302e1b29f8b9c4e689bc11d9891b8d3ed`。只读归档检查的首次字段解析错误与后续同包通过回执均保留。
+
+[S31] E 异步 host 原件位于本轮 `sequence-reader-host-v2/evidence-v1/`：`test-v1.json` SHA-256 `4e0fa00d2778f770e0e97a9a5a5442b2810d0e062b799ea5cc17c0c2f84faa49`，原 log `7654029d0e448e4ef429dbe408f75740634d72666248da952d62b785c02250a5`，`final-v1.json` `eb212ebceaf7ef5cf18f0cc52c95cf5843b87e4886c90bd34b83226d5b38c069`。实际测试 executable 为 1,292,579,280 字节、SHA-256 `ed78475ecd86db9877987ee53bf6b8133ccc04ebb876458ae8ffa83658a767f7`。固定源码及合同见 [main a7c6c37848ffaddba8f4addd808c4a97945b3975](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-infer-worker-host/SEQUENCE_READER_HOST_V2.md)；原发布/回读回执确认最终 tree 与受测 tree 相同。完整已发布原件：[Hepta_Sequence_Reader_Host_V2_Published_20261219.tar.gz](https://chatgpt.com/library?file_id=libfile_fde3_f-1c79411d66c08191bee1d86df2ca4f89_8da960a3c0b48191a74898256d846263&account_id=personal)，Library v0，473,975 字节，SHA-256 `16874cc0048fd29acb9c193556683687c136fb2f069eb89ee6282ed2ee88a525`。E workflow 状态取本轮 `seven-cell-ci-observation-e.json` 的当次尝试与首屏观察。
 
 ## 正式研究来源
 
 [R1] Cone, Clopath, Costa. *Theoretical frameworks for credit assignment via behavioral timescale synaptic plasticity*. Nature Communications, 2026-11-14. https://www.nature.com/articles/s41467-026-79000-y
 
-[R2] Rossbroich, Zenke. *Encoding local error signals by breaking the balance of excitation and inhibition*. Nature Communications, 2026-12-08. https://www.nature.com/articles/s41467-026-79423-7
+[R2] Rossbroich, Zenke. *Encoding local error signals by breaking the balance of excitation and inhibition*. Nature Communications, 2026-12-08. https://www.nature.com/articles/s41467-026-79423-7 。默认最优反馈及完整前向权重的限定见[原文 PDF 第 4 页](https://www.nature.com/articles/s41467-026-79423-7_reference.pdf#page=4)。
 
 [R3] Perks et al. *Connectome analysis of a cerebellum-like circuit for sensory prediction*. Nature, 2026-09-02. https://www.nature.com/articles/s41586-026-10690-6
 
