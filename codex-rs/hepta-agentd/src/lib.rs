@@ -325,6 +325,8 @@ pub use prompt_runtime::AgentdPromptPipelineError;
 pub use prompt_runtime::AgentdPromptPipelineOwner;
 pub use prompt_runtime::AgentdPromptRuntimeError;
 pub use prompt_runtime::AgentdPromptRuntimeOwner;
+pub use prompt_runtime::PromptBoundRetrievalContext;
+pub use prompt_runtime::PromptRegistryCurrentV1;
 pub use prompt_runtime::PromptRuntimeStageDisposition;
 pub use runtime::run;
 pub use runtime_tasks::RuntimeTaskFailure;
