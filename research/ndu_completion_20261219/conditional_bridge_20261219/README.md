@@ -99,6 +99,8 @@ NDU 实际改变 370,852 个 logits，conditional NLL 改变 370,851 个。训�
 
 预注册主指标 NDU − NLL 为 +0.0016776562，明显小于开发测试切分的 +0.0104481534。三个参与者 CE 上升，三个下降；实际抽样缺字正确率和 MAP 缺字正确率也出现下降。这支持在固定有限模型上进一步研究该目标，不支持所有指标或所有参与者稳定占优。推理必须匹配训练的完整条件分布；NDU 在局部 mask 推理下也未优于 NLL。
 
+评分后另做的 [六人组成敏感性分析](followup_48/PARTICIPANT_SENSITIVITY_ZH.md) 保留原 48 例主比较：逐次省去一人，6 个 40 例子集中有 2 个 CE 差变为负值（省去 P01 或 P19）。这是固定 cohort 的描述性稳定性检查，不是新的预注册结果或总体显著性检验。
+
 ![Prospective participant follow-up](followup_48/RESULTS_FIGURE.svg)
 
 全部 144 个模型/上下文组合由第二套 DP 独立复核，1,008 条输出用独立编辑距离复核，所有 CE 分组用 80 位 decimal 复核。生成含输入核验和权重加载 wall 为 4.842791 秒，评分与独立核验另为 2.515319 秒。完整六人结果、逐例配对及复现入口见 [followup_48/README.md](followup_48/README.md) 和 [RESULTS_ZH.md](followup_48/scores/RESULTS_ZH.md)。
@@ -139,6 +141,8 @@ python3 -B verify_theory.py
 HIA 可承担有明确边界的预算状态机、动作筛选、定点效用比较、事务执行和小型动态规划内核。现有 HIA 证据还不能替代大张量算子、GPU/NPU 后端、自动微分和分布式训练。本轮 NumPy 参考实现给出了今后 HIA 内核必须逐项匹配的数学与数值行为。
 
 尚未闭合的主要交付为：内容敏感的部署状态、至少两个真实同步输出通道的联合训练、真实 decoder 的条件生成验证、完整计时/费用模型、普通入口的一体化调用和具有足够独立样本的新评估。研究分支上的有限生成器结果不应被标记成这些交付全部完成。
+
+具体初态、联合动作核、参数更新与现有 Rust 接口的连接见 [MULTIMODAL_IMPLEMENTATION_ZH.md](MULTIMODAL_IMPLEMENTATION_ZH.md)，其中补充核对了 ICML 2026 的表征/生成联合学习与 latent policy 工作。工作期间主线新增 Cell 群体版本表与持久执行的核查另见 [MAIN_REFRESH_ZH.md](../online_scoring_followup_20261219/MAIN_REFRESH_ZH.md)；本研究分支、最新主线和普通 Agentd 启用状态分别记录。
 
 ## 相关已发表研究
 
