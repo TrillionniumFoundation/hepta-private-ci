@@ -1,0 +1,741 @@
+{
+  "status": "SOURCE_AUDIT_WITH_SCOPED_FEATURE_FINDING",
+  "scope": "Fixed-head selected source and manifest consistency; not current native-build or product qualification.",
+  "native_calls": 0,
+  "training_or_confirmation_samples_generated": 0,
+  "foreign_project_code_imported": false,
+  "branch_heads_modified": false,
+  "verified_source_files": [
+    {
+      "snapshot": "product/codex-rs/hepta-neuron/src/lib.rs",
+      "repository_path": "codex-rs/hepta-neuron/src/lib.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "3aefbb428544b6f13044ea00329d2535e8e50711",
+      "sha256": "87d13c8da6d190ca2ec3ccafab03963c91a3ee5093b34c06ebd223b5770a3cd0",
+      "bytes": 16807
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-neuron/Cargo.toml",
+      "repository_path": "codex-rs/hepta-neuron/Cargo.toml",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "9598eb3572dc2189188154ee36a79b723126a742",
+      "sha256": "a626247a557ec5663516ca6c966dbb3c8804fb3bb4d1dd32025185d2f9ac1895",
+      "bytes": 873
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-agentd/Cargo.toml",
+      "repository_path": "codex-rs/hepta-agentd/Cargo.toml",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "9b3ee97b20afc4325400906e21355a85ead1b6c9",
+      "sha256": "83a4c2c655fd53a2b6b60b22469790689f12cbe0d3cf0082dd4394a24d1a74b5",
+      "bytes": 5627
+    },
+    {
+      "snapshot": "product/codex-rs/utils/hia-native/Cargo.toml",
+      "repository_path": "codex-rs/utils/hia-native/Cargo.toml",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "162b2d0c7247bceb3aa6f0fc9a63dc5833e13ef7",
+      "sha256": "f3fc519e871262802575e0dd7fe09e31902b7fc68463c7561343711834411f0c",
+      "bytes": 1587
+    },
+    {
+      "snapshot": "product/codex-rs/utils/hia-native/src/lib.rs",
+      "repository_path": "codex-rs/utils/hia-native/src/lib.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "7df959da3ba75289a257f1dc1e53c63887239e49",
+      "sha256": "d75b5c09ced0f6c88e69b7a9f54c6882ab219978eb05fbe96ae4010d506cdf21",
+      "bytes": 8605
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-ndu/src/lib.rs",
+      "repository_path": "codex-rs/hepta-ndu/src/lib.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "507ee2d2a09563db8d877ae26d0eed2c4421cbfd",
+      "sha256": "21bbf481fd7891d4d74e9557e3caf3e25fcc7817b853357418ed1950fb5f32f8",
+      "bytes": 9351
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-neuron/src/plasticity.rs",
+      "repository_path": "codex-rs/hepta-neuron/src/plasticity.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "855387b8f851bace69d7265cc0af5d145de9a3f5",
+      "sha256": "fe9729b96cde48384f5d9669b1365bda8cbffd485f49091251e5f75fb683b27f",
+      "bytes": 16115
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-neuron/src/sparse.rs",
+      "repository_path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "59761ef047348cce033fe760ba00bb341367a9ff",
+      "sha256": "98dc2a474a7953a39c2e3ad8b8279efb58e37fc3dc821a27fa8a1f2da0a6c7fe",
+      "bytes": 19937
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-neuron/src/memory_model.rs",
+      "repository_path": "codex-rs/hepta-neuron/src/memory_model.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "afaf97f02274a261917eb6caa5f5d70bddbe9ded",
+      "sha256": "3e8e2dcaf2d0bcdaf68ecb33585bf0e8df16ee7846a219de710637951c9d3259",
+      "bytes": 14994
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-agentd/src/lib.rs",
+      "repository_path": "codex-rs/hepta-agentd/src/lib.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "8706448151d94adf047a4db7323dd51112e8eeb5",
+      "sha256": "08f72cf4c963a0aa6257eada590f23585aa33eb9ed47b066db7b01e1f3cd44cd",
+      "bytes": 16763
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-agentd/src/objective_frozen_credit.rs",
+      "repository_path": "codex-rs/hepta-agentd/src/objective_frozen_credit.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "01b9fe97bd4fe77ac47c669e3fae41b8db8b8f28",
+      "sha256": "f13a749bf00e32e6acb2c7e1d9fc267a14194bad0d940f435364cc17d3670c06",
+      "bytes": 7655
+    },
+    {
+      "snapshot": "product/codex-rs/utils/hia-native/src/neuron_temporal_credit.rs",
+      "repository_path": "codex-rs/utils/hia-native/src/neuron_temporal_credit.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "2b9f713d6c673651079ce4268007f85d7f0ce4bf",
+      "sha256": "c33fc9802c9786c223dce8f6c541434a40b6936b2c054d39c048170c25ea7f96",
+      "bytes": 606
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-ndu/src/evaluator.rs",
+      "repository_path": "codex-rs/hepta-ndu/src/evaluator.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "f87e6d7c139f33e62b3bd57836d3043df64bae36",
+      "sha256": "f6dd21bf5825e4d50cc73a92376ef9f87264fa7abaf71e0092b58768cf0eb462",
+      "bytes": 26753
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-neuron/src/plasticity_native.rs",
+      "repository_path": "codex-rs/hepta-neuron/src/plasticity_native.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "f2fe0fbbe597d377bf4e6e210b3a3cfb4e6f2316",
+      "sha256": "818dd82654431bd934a0e17124a1e8f974b3480e1334cf3fe86aa3012909e088",
+      "bytes": 8699
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs",
+      "repository_path": "codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "4d0cfe37469befc35d201944bad09afbb08a9015",
+      "sha256": "d878a9ccee516afca6dd0c3c0c48877454946a946d0d27419804f9445101cffd",
+      "bytes": 23451
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-neuron/src/plasticity/temporal_credit_native.rs",
+      "repository_path": "codex-rs/hepta-neuron/src/plasticity/temporal_credit_native.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "d0d8b101913d2f610ca9d30d698e7004122cd311",
+      "sha256": "2980e29c990d690e88ee175a1ce1f2317a310af8408104a4919b9daacaccd679",
+      "bytes": 9674
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-neuron/src/memory_model_native.rs",
+      "repository_path": "codex-rs/hepta-neuron/src/memory_model_native.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "92577778ee7142f7cebbe40be3338f198723a486",
+      "sha256": "f2b3e5489a8502201bf3ebc7fbc8b2c51b143a2cd9ae9ad4f681d5e40f5d43d2",
+      "bytes": 5580
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "repository_path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "1781996175ec7f16f44b9f58ac3e2c2bd41358af",
+      "sha256": "1414950ed26915503f4a3bb1bf75f356129cb1ed594ce67d45aeca481a949fae",
+      "bytes": 28456
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-agentd/src/objective_runtime.rs",
+      "repository_path": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "1bbc54f28975f1939e280148407cb366ef4408ff",
+      "sha256": "e4af7c80ead6152025df10e25032d26620f4fec85697ec46f683f952d6fc0780",
+      "bytes": 26298
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+      "repository_path": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "d1c57448d9c344171ae85d0abe888fe990e7a021",
+      "sha256": "925e2fc780b4dc7ba6b5188076e33ba0aabde1c18471d3098c559ca5d8133df9",
+      "bytes": 12753
+    },
+    {
+      "snapshot": "product/codex-rs/utils/hia-native/build.rs",
+      "repository_path": "codex-rs/utils/hia-native/build.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "c7ce731f0c90377929528c47917b52af71f4a946",
+      "sha256": "ea1f5e891b5b225502eef62789a6e612a5902d9e8db8d3121baa0e38f4167233",
+      "bytes": 4651
+    },
+    {
+      "snapshot": "rewrite/codex-rs/hepta-neuron/src/memory_model_native.rs",
+      "repository_path": "codex-rs/hepta-neuron/src/memory_model_native.rs",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "8ca7a421f1d7fbcf1fdbc89e997fa6a91a158c42",
+      "sha256": "b016370a56505a7fac48fff56c94cf0f2df410c4c165a2a87d170d0331a95ed6",
+      "bytes": 5467
+    },
+    {
+      "snapshot": "rewrite/codex-rs/hepta-neuron/Cargo.toml",
+      "repository_path": "codex-rs/hepta-neuron/Cargo.toml",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "7e99fc75c2fba2262e298a1d5ff8920fb7bb6156",
+      "sha256": "f83036cd803ade0de131751573e14c944c739f9268188fc293b1b939e6a3838f",
+      "bytes": 772
+    },
+    {
+      "snapshot": "rewrite/codex-rs/hepta-memory-retrieval/src/lib.rs",
+      "repository_path": "codex-rs/hepta-memory-retrieval/src/lib.rs",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "ecc628ae97d59c7c1f11889a1c7d890e229e305a",
+      "sha256": "40bd54eacfc6d3584dd891cdf1d623d20a60621a2f1213692de9c11f19cb178f",
+      "bytes": 9179
+    },
+    {
+      "snapshot": "rewrite/codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "repository_path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "7087436d7ee35b01ab58c87dba22937e76a1dc22",
+      "sha256": "d1f669af4e37437ca6f85ef2201d626df933ac1885c321596274c144f34d7845",
+      "bytes": 598
+    },
+    {
+      "snapshot": "rewrite/codex-rs/hepta-memory/src/lib.rs",
+      "repository_path": "codex-rs/hepta-memory/src/lib.rs",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "e745e3c35405c8f3c6415ad6f9156aba76ce54c1",
+      "sha256": "e1a131df825b74bf9ec013ff7dd4fbdf564a2bd5c1aff5658c080070cea9e508",
+      "bytes": 24714
+    },
+    {
+      "snapshot": "rewrite/codex-rs/hepta-memory/src/recall.rs",
+      "repository_path": "codex-rs/hepta-memory/src/recall.rs",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "f34831915a98a987ce06e9f74460c1f58bd180bf",
+      "sha256": "6c0b359078b15e5bf9e52e35effc9f96569672decc6fe543116bb870c8c2811b",
+      "bytes": 49484
+    },
+    {
+      "snapshot": "rewrite/codex-rs/hepta-ndu/src/evaluator.rs",
+      "repository_path": "codex-rs/hepta-ndu/src/evaluator.rs",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "fbc13b5fe1c3f3ae50895a6d07346a7b5208f5d8",
+      "sha256": "a58435217aa1c36cd67472b611bf5c240c09a134868b5c55342b1ee3ad149a24",
+      "bytes": 27766
+    },
+    {
+      "snapshot": "rewrite/codex-rs/hepta-ndu/src/preference.rs",
+      "repository_path": "codex-rs/hepta-ndu/src/preference.rs",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "fc5bc581a20017ac5749139773900a58c32351e0",
+      "sha256": "a53d61caa8274b2b53026ac0260b63677c9334fceb312f10f46b86ce3ad0bb95",
+      "bytes": 16900
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+      "repository_path": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "507dc9a4e89399a3a67dc48c8f8b12f2a1a46a67",
+      "sha256": "edeaa5f185988dc4b33c6ebf9892b3fa0490d2fee09a4653dca857c6934af312",
+      "bytes": 1875
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-neuron/src/sparse_native.rs",
+      "repository_path": "codex-rs/hepta-neuron/src/sparse_native.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "eca13ed48906e1d95b49602421a1b73bc1c1c888",
+      "sha256": "73e48635b73e9d790ea82ee3e2421694e0c5be0edf56a2607ef11f5ffdb8bea9",
+      "bytes": 6204
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-neuron/src/multimodal_stem.rs",
+      "repository_path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+      "sha256": "94806c0e0cc3321089d3b4fb874dab95ac7f8eaa2432646f77d937d84c83c176",
+      "bytes": 21603
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "repository_path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "sha256": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886",
+      "bytes": 11146
+    },
+    {
+      "snapshot": "rewrite/codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+      "repository_path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "ef993a398c57815dd6c1d25319b85c808472bc3e",
+      "sha256": "ad60f349ad8de0533e6f7af81882016543dd041026e88d3b64618fc89afd7ccd",
+      "bytes": 48369
+    },
+    {
+      "snapshot": "rewrite/codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "repository_path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "0344917d920ec870e8e34402971f20d5e361d242",
+      "sha256": "27444f31b61114e821b0ae97f990cddd6f0163ecaab5842011fc0e9f50c457fd",
+      "bytes": 58837
+    },
+    {
+      "snapshot": "rewrite/codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
+      "repository_path": "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "c189154d12d4e457b4b2e82a439faed154c64bbe",
+      "sha256": "459b5e2c121614fe01909fc7a0038ec5954d86b5d12a55e24f2292e402258a63",
+      "bytes": 3813
+    },
+    {
+      "snapshot": "rewrite/codex-rs/hepta-ndu/src/preference_native.rs",
+      "repository_path": "codex-rs/hepta-ndu/src/preference_native.rs",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "2d1f92b5b07a98c096dc0aad79308adfcb7fca88",
+      "sha256": "3d9dde42716270a20560ecae27bc4c1f1f7ee53b2f0af430f9881734db7b88dd",
+      "bytes": 9373
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-intelligence/src/lib.rs",
+      "repository_path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "6015026bfd07cb98a3cb62f9da044921f9e73065",
+      "sha256": "e458d0f212b2377b76e3bb33404863fa7c15cc07a0e5c7a9f2efa87fbe0898e8",
+      "bytes": 13785
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-plasticity/src/lib.rs",
+      "repository_path": "codex-rs/hepta-plasticity/src/lib.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "ba10c760be1c448cb68b14b024ae2dde57e44601",
+      "sha256": "8d9bc85d713a982e1eaf72a5936fb79a176c66047112c954b66dfbfd9a6dc6d7",
+      "bytes": 8452
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-agentd/src/plasticity_host.rs",
+      "repository_path": "codex-rs/hepta-agentd/src/plasticity_host.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "4ec24008b950e9c00846f5e08a356e46bbe9c915",
+      "sha256": "a205c32412fa4985d77048bb5c313e5083e68bb758eaf48f5352a6fe23a70fba",
+      "bytes": 49406
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-neuron/src/continuous_time.rs",
+      "repository_path": "codex-rs/hepta-neuron/src/continuous_time.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+      "sha256": "5111f3de3aeb7e943c6c1449d679db0405fa61e906666f216ac66518a29d2d74",
+      "bytes": 17052
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-intelligence/src/plasticity_product.rs",
+      "repository_path": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "80a21bf5b5c235eaa3fd9230550b1ec4f36188b9",
+      "sha256": "c104e196ad70daf70577a8bf93551c7341539e68c752b94aff4e37ee32f5934f",
+      "bytes": 33201
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-plasticity/src/generator_v3.rs",
+      "repository_path": "codex-rs/hepta-plasticity/src/generator_v3.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "afb384276cc0b0deeed6d160e7c1390535d482ad",
+      "sha256": "fc8534e24299d4aaa3a3281e720ebe1764c6db4d2f3819a071c1e70e3a0a327e",
+      "bytes": 42388
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-ndu/src/pareto_native.rs",
+      "repository_path": "codex-rs/hepta-ndu/src/pareto_native.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "fc4368c110ada7f9fd2d83fb4185575a779fb3ac",
+      "sha256": "6f524b6882ee2d94c41f16adb6bac7bacf6fc5716007ab56233547577212dddb",
+      "bytes": 3707
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-ndu/src/scalarization_native.rs",
+      "repository_path": "codex-rs/hepta-ndu/src/scalarization_native.rs",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "5f243f2d75ddb9f5495d861e1bf79606edae766e",
+      "sha256": "a62fe422e577a293f9aadda5805d2fbea4f4bc2042887c3ae452ba39f8cb8252",
+      "bytes": 8934
+    },
+    {
+      "snapshot": "product/codex-rs/hepta-ndu/Cargo.toml",
+      "repository_path": "codex-rs/hepta-ndu/Cargo.toml",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "07f0984bb374efb785e70230a6b29fb85402bb47",
+      "sha256": "8b94b119e2fe29e093d8dc0e34d750adff21750f97211508d7c08ff6aa7fa471",
+      "bytes": 777
+    },
+    {
+      "snapshot": "product/joint_module_roles.json",
+      "repository_path": "hia/joint_module_roles.json",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "d481d872de630e4425c025abc8c34d11877a3bb4",
+      "sha256": "47446cb542f7ab08174643d4254cd63656feab83194d66c004ece2600046ea9f",
+      "bytes": 89031
+    },
+    {
+      "snapshot": "rewrite/joint_module_roles.json",
+      "repository_path": "hia/joint_module_roles.json",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "04a7c61e091d542e5a5fa6aef62535895972de03",
+      "sha256": "c34b2397e6c6a28b6527eba7a7701f9f640a7c6f6c9c6d52d6969ee6bc31a1db",
+      "bytes": 87743
+    },
+    {
+      "snapshot": "product/toolchain.json",
+      "repository_path": "hia/toolchain.json",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "0d57aa9f0a1ea8fa1ff5836d452fb4c3294be0ae",
+      "sha256": "30f556fdef7793c31b96032cd5950c45ef7afe30b092b40a58461a0890548573",
+      "bytes": 2697
+    },
+    {
+      "snapshot": "rewrite/toolchain.json",
+      "repository_path": "hia/toolchain.json",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "95a736ece7872e5a11249dd5b728997237836e2b",
+      "sha256": "d9f557bdb9c4d5defa995cc1cad1e9c0a10dbe2830445c3f3fd301eee77baf9a",
+      "bytes": 2563
+    },
+    {
+      "snapshot": "product/neuron_plasticity.contract.json",
+      "repository_path": "hia/neuron_plasticity.contract.json",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "ce167dd3daeeb7f314e88e5fe9f9c2436cbff3a2",
+      "sha256": "0c6f53795be8a58f700394302aaa3c84b43d4232929ba21ab0ca358035b04fb5",
+      "bytes": 2703
+    },
+    {
+      "snapshot": "product/neuron_temporal_credit.contract.json",
+      "repository_path": "hia/neuron_temporal_credit.contract.json",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "3e4685baf2e8f10f6db4399269cd1d970a06aa3e",
+      "sha256": "e113e73d8e5837538db5729b0da997626b934e4ed20fc30280cfb66bde0475e0",
+      "bytes": 6970
+    },
+    {
+      "snapshot": "product/memory_cell_q12_staged.buffer_contract.json",
+      "repository_path": "hia/memory_cell_q12_staged.buffer_contract.json",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "84ea3d3444a7956e70216b5f4d2eb59869dbecdf",
+      "sha256": "04a20ba8f3f5c264008ecfec6297bdf2d88911425ecc9c0501d19f3a42dd4a1c",
+      "bytes": 1543
+    },
+    {
+      "snapshot": "product/neuron_plasticity.hepta",
+      "repository_path": "hia/neuron_plasticity.hepta",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "d8ab5e0efa65afbc06f3fac2fcd44d7e5e49a3f5",
+      "sha256": "d21618a76bb6b30fa500154dd717107b3e133c41c3a1af49deafced0974c5293",
+      "bytes": 29598
+    },
+    {
+      "snapshot": "product/neuron_temporal_credit.hepta",
+      "repository_path": "hia/neuron_temporal_credit.hepta",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "d7e45630c0585df2106767c3f0105cc51502880f",
+      "sha256": "389c41cea43b19fec5c21b5a16d0f1a728a29aaeaa2700fae2eb551bd051d4af",
+      "bytes": 46167
+    },
+    {
+      "snapshot": "product/neuron_sparse.hepta",
+      "repository_path": "hia/neuron_sparse.hepta",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "ba9607bbfd602a985e4afa94c40c58e1536664c9",
+      "sha256": "db6d4370ff078e5c0879dcfa477cb307dff0c338489f926162bd860da52805ae",
+      "bytes": 45355
+    },
+    {
+      "snapshot": "product/memory_cell_q12_dot.hepta",
+      "repository_path": "hia/memory_cell_q12_dot.hepta",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "d0d61370940d67243e8ff58880ed2f2951384f98",
+      "sha256": "1a23bff0c3f29894794950cae4b3f4bd0257ac400059103c90cd079b9e33430d",
+      "bytes": 9215
+    },
+    {
+      "snapshot": "rewrite/ndu_preference.hepta",
+      "repository_path": "hia/ndu_preference.hepta",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "834ddeb92d3e70066f4b9871b60ea16dc70c950a",
+      "sha256": "fb937c63f0f0c08b437e1fc2a9a3078cd371b95d6b16e5a376ca0e83fb0292e5",
+      "bytes": 22181
+    },
+    {
+      "snapshot": "rewrite/ndu_aggregation.hepta",
+      "repository_path": "hia/ndu_aggregation.hepta",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "515e89a47cd324e1af5b6f7561206764d13bf54f",
+      "sha256": "787a46bf0ed80d12879da9a3ec5c4ce3adeb4af45bd46d9ff6ce968e4947cfec",
+      "bytes": 18479
+    },
+    {
+      "snapshot": "rewrite/memory_candidate_admission.hepta",
+      "repository_path": "hia/memory_candidate_admission.hepta",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "e04482fcd066ff632deae41050cd954a48c0c6b8",
+      "sha256": "a1d32fee739e585e6b0741872fc4a07a9933adf69b5e36409861dadfed5f67b7",
+      "bytes": 6063
+    },
+    {
+      "snapshot": "product/README.md",
+      "repository_path": "hia/README.md",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "c9a8bed028008a476174546fe69ecbd2da89911a",
+      "sha256": "fac93266486dd97949a04243160d09f2dde0651a38b400defdda18baec81903e",
+      "bytes": 25547
+    },
+    {
+      "snapshot": "rewrite/README.md",
+      "repository_path": "hia/README.md",
+      "repository_ref": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "branch": "rewrite",
+      "git_blob": "5eb9378641d4ea3276739a6e207ff37beab0a3ce",
+      "sha256": "fecc6ac8e508cc0a7568de71165708ca65e316f0a2a83035a280f316fa8fb30c",
+      "bytes": 10235
+    },
+    {
+      "snapshot": "product/codex-rs/Cargo.toml",
+      "repository_path": "codex-rs/Cargo.toml",
+      "repository_ref": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "branch": "product",
+      "git_blob": "596fef86a32d78399764e9b621ec1a86c96383c2",
+      "sha256": "984023b4f6e06cdc2b43f3cbb697351a7ebf0b93855c418710d8136c2de8450a",
+      "bytes": 23399
+    },
+    {
+      "snapshot": "shared/consumer_manifest.py",
+      "repository_path": "hia/consumer_manifest.py",
+      "repository_refs": {
+        "product": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+        "rewrite": "0f3d844e0a8caa475af0a57076681a194d5a02e7"
+      },
+      "git_blob": "797058a2a7fb143d909dae6c16be4f501b43e828",
+      "sha256": "5f66263e37854bf6a1a7e16cccb88f954bab1290031f68d244429dfe90dc59a7",
+      "bytes": 6270,
+      "binding_scope": "same blob in both parent-supplied HIA trees"
+    }
+  ],
+  "branches": {
+    "product": {
+      "head": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+      "hia_tree": "b32a8b32c6565f1c635be993eef948a70ac5fc18",
+      "tree_record_sha256": "f49f6b5b28f56654768670acf95cd9ee4bec7e9dc31ee4f50d0c99e1765b9714",
+      "tree_entries": 783,
+      "tree_blob_entries": 748,
+      "pure_modules": 83,
+      "module_role_counts": {
+        "current_opt_in_production": 78,
+        "retained_oracle_only": 5
+      },
+      "platform_components": [
+        "fd_transfer"
+      ],
+      "all_module_blob_declarations_match_tree": true,
+      "historical_qualification_transferred": false,
+      "compiler_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+      "bootstrap_sha256": "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a",
+      "target": "x86_64-unknown-linux-gnu",
+      "buffer_capacity": 1048576,
+      "selected_kernel_source_checks": [
+        {
+          "module": "neuron_sparse",
+          "sha256": "db6d4370ff078e5c0879dcfa477cb307dff0c338489f926162bd860da52805ae",
+          "declared_functions": 23,
+          "all_named_calls_resolve_inside_this_source": true,
+          "contains_integer_arithmetic": true,
+          "contains_buffer_stores": true
+        },
+        {
+          "module": "memory_cell_q12_dot",
+          "sha256": "1a23bff0c3f29894794950cae4b3f4bd0257ac400059103c90cd079b9e33430d",
+          "declared_functions": 8,
+          "all_named_calls_resolve_inside_this_source": true,
+          "contains_integer_arithmetic": true,
+          "contains_buffer_stores": true
+        },
+        {
+          "module": "neuron_plasticity",
+          "sha256": "d21618a76bb6b30fa500154dd717107b3e133c41c3a1af49deafced0974c5293",
+          "declared_functions": 18,
+          "all_named_calls_resolve_inside_this_source": true,
+          "contains_integer_arithmetic": true,
+          "contains_buffer_stores": true
+        },
+        {
+          "module": "neuron_temporal_credit",
+          "sha256": "389c41cea43b19fec5c21b5a16d0f1a728a29aaeaa2700fae2eb551bd051d4af",
+          "declared_functions": 31,
+          "all_named_calls_resolve_inside_this_source": true,
+          "contains_integer_arithmetic": true,
+          "contains_buffer_stores": true
+        }
+      ]
+    },
+    "rewrite": {
+      "head": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "hia_tree": "affb1e0c530c4478bc7f7679027a11168aaf23fb",
+      "tree_record_sha256": "171a2b4a7457c8aacd3a8ea7c2f806e9c32bdfead394d2dd28391f11536760a0",
+      "tree_entries": 685,
+      "tree_blob_entries": 657,
+      "pure_modules": 79,
+      "module_role_counts": {
+        "current_opt_in_production": 76,
+        "retained_oracle_only": 3
+      },
+      "platform_components": [
+        "fd_transfer"
+      ],
+      "all_module_blob_declarations_match_tree": true,
+      "historical_qualification_transferred": false,
+      "compiler_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+      "bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+      "target": "x86_64-unknown-linux-gnu",
+      "buffer_capacity": 1048576,
+      "selected_kernel_source_checks": [
+        {
+          "module": "ndu_preference",
+          "sha256": "fb937c63f0f0c08b437e1fc2a9a3078cd371b95d6b16e5a376ca0e83fb0292e5",
+          "declared_functions": 8,
+          "all_named_calls_resolve_inside_this_source": true,
+          "contains_integer_arithmetic": true,
+          "contains_buffer_stores": true
+        },
+        {
+          "module": "ndu_aggregation",
+          "sha256": "787a46bf0ed80d12879da9a3ec5c4ce3adeb4af45bd46d9ff6ce968e4947cfec",
+          "declared_functions": 6,
+          "all_named_calls_resolve_inside_this_source": true,
+          "contains_integer_arithmetic": true,
+          "contains_buffer_stores": true
+        },
+        {
+          "module": "memory_candidate_admission",
+          "sha256": "a1d32fee739e585e6b0741872fc4a07a9933adf69b5e36409861dadfed5f67b7",
+          "declared_functions": 1,
+          "all_named_calls_resolve_inside_this_source": true,
+          "contains_integer_arithmetic": true,
+          "contains_buffer_stores": true
+        }
+      ]
+    }
+  },
+  "product_only_modules": [
+    "agent_run_deadline",
+    "agent_run_transition",
+    "app_thread_status",
+    "artifact_registry_decision",
+    "exec_noise_framing",
+    "learning_ledger_append",
+    "learning_ledger_envelope",
+    "learning_ledger_event",
+    "learning_ledger_retrieval",
+    "memory_cell_q12_clip",
+    "memory_cell_q12_dot",
+    "memory_cell_q12_logits",
+    "ndu_fixed",
+    "neuron_plasticity",
+    "neuron_temporal_credit",
+    "operations_terminal_transition",
+    "prompt_lifecycle_revision"
+  ],
+  "rewrite_only_modules": [
+    "artifact_lifecycle",
+    "cognitive_learned_order",
+    "cognitive_revalidation",
+    "knowledge_query_rules",
+    "ledger_validation",
+    "memory_candidate_admission",
+    "memory_recall_decision",
+    "ndu_aggregation",
+    "ndu_preference",
+    "objective_timestamp",
+    "tabular_cell_bounds",
+    "tabular_grid_lookup",
+    "tabular_statistics"
+  ],
+  "common_module_names": 66,
+  "selected_product_cargo_route_source_check": "Agentd -> Neuron -> optional HIA bridge and NDU workspace bridge paths match the fixed manifests.",
+  "feature_finding": {
+    "module": "neuron-temporal-credit",
+    "isolated_bridge_feature_closure": [
+      "hia-native",
+      "neuron-temporal-credit"
+    ],
+    "borrowed_cfg_enabled_by_isolated_closure": false,
+    "rust_module_imports_borrowed": true,
+    "neuron_hia_native_combination_enables_borrowed": true,
+    "cargo_build_executed": false,
+    "interpretation": "Standalone bridge feature lacks the borrowed module cfg arm; the ordinary Neuron hia-native combination includes other features and is not shown broken by this finding."
+  }
+}
