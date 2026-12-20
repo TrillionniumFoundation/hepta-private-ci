@@ -1,0 +1,2112 @@
+{
+  "schema": "hepta.reserve-admission.cases.v1",
+  "seed": 3179,
+  "cases": [
+    {
+      "name": "zero_budget",
+      "budget": 0,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        1
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "exact_reserve",
+      "budget": 2,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        1
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "current_emit_unaffordable",
+      "budget": 2,
+      "current_emit_cost": 3,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        1
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "subtraction_underflow",
+      "budget": 2,
+      "current_emit_cost": 1,
+      "refine_cost": 3,
+      "successor_emit_costs": [
+        1
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "empty_remaining",
+      "budget": 4,
+      "current_emit_cost": 1,
+      "refine_cost": 4,
+      "successor_emit_costs": [
+        1
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "multi_all_fit",
+      "budget": 5,
+      "current_emit_cost": 2,
+      "refine_cost": 2,
+      "successor_emit_costs": [
+        1,
+        3
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "multi_one_fails",
+      "budget": 5,
+      "current_emit_cost": 2,
+      "refine_cost": 2,
+      "successor_emit_costs": [
+        1,
+        4
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "multi_permuted_failure",
+      "budget": 5,
+      "current_emit_cost": 2,
+      "refine_cost": 2,
+      "successor_emit_costs": [
+        4,
+        1
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "ceiling_exact",
+      "budget": 4096,
+      "current_emit_cost": 4096,
+      "refine_cost": 4095,
+      "successor_emit_costs": [
+        1
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "ceiling_no_reserve",
+      "budget": 4096,
+      "current_emit_cost": 1,
+      "refine_cost": 4096,
+      "successor_emit_costs": [
+        1
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "below_emit_boundary",
+      "budget": 4095,
+      "current_emit_cost": 4096,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        1
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "budget_above_profile",
+      "budget": 4097,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        1
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "u32_budget_max",
+      "budget": 4294967295,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        1
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "u32_refine_max",
+      "budget": 2,
+      "current_emit_cost": 1,
+      "refine_cost": 4294967295,
+      "successor_emit_costs": [
+        1
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "u32_successor_max",
+      "budget": 2,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        4294967295
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "zero_emit",
+      "budget": 2,
+      "current_emit_cost": 0,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        1
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "zero_refine",
+      "budget": 2,
+      "current_emit_cost": 1,
+      "refine_cost": 0,
+      "successor_emit_costs": [
+        1
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "zero_successor",
+      "budget": 2,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        0
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "empty_support",
+      "budget": 2,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "support_over_capacity",
+      "budget": 2,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "support_1_fit",
+      "budget": 17,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        16
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "support_1_last_fails",
+      "budget": 17,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        17
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "support_2_fit",
+      "budget": 17,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        16,
+        16
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "support_2_last_fails",
+      "budget": 17,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        16,
+        17
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "support_3_fit",
+      "budget": 17,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        16,
+        16,
+        16
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "support_3_last_fails",
+      "budget": 17,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        16,
+        16,
+        17
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "support_8_fit",
+      "budget": 17,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "support_8_last_fails",
+      "budget": 17,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        17
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "support_16_fit",
+      "budget": 17,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "support_16_last_fails",
+      "budget": 17,
+      "current_emit_cost": 1,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        17
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_000",
+      "budget": 39,
+      "current_emit_cost": 1,
+      "refine_cost": 10,
+      "successor_emit_costs": [
+        6,
+        2,
+        29,
+        26,
+        23
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_001",
+      "budget": 47,
+      "current_emit_cost": 9,
+      "refine_cost": 16,
+      "successor_emit_costs": [
+        15,
+        20,
+        21,
+        31,
+        31,
+        23,
+        31,
+        12,
+        18,
+        30
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_002",
+      "budget": 36,
+      "current_emit_cost": 13,
+      "refine_cost": 8,
+      "successor_emit_costs": [
+        2,
+        12,
+        11,
+        7,
+        10,
+        21,
+        27,
+        11,
+        29,
+        16,
+        27,
+        12,
+        29
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_003",
+      "budget": 40,
+      "current_emit_cost": 2,
+      "refine_cost": 10,
+      "successor_emit_costs": [
+        1,
+        29,
+        22,
+        21,
+        25
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_004",
+      "budget": 35,
+      "current_emit_cost": 1,
+      "refine_cost": 6,
+      "successor_emit_costs": [
+        17,
+        19,
+        28,
+        3,
+        30,
+        8,
+        23,
+        14,
+        3,
+        13,
+        20,
+        15,
+        22
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_005",
+      "budget": 29,
+      "current_emit_cost": 19,
+      "refine_cost": 5,
+      "successor_emit_costs": [
+        23,
+        15,
+        19,
+        10,
+        24,
+        13
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_006",
+      "budget": 40,
+      "current_emit_cost": 36,
+      "refine_cost": 11,
+      "successor_emit_costs": [
+        29,
+        18,
+        22,
+        21,
+        13,
+        18,
+        4
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_007",
+      "budget": 40,
+      "current_emit_cost": 18,
+      "refine_cost": 9,
+      "successor_emit_costs": [
+        32,
+        3,
+        4,
+        12,
+        24,
+        14,
+        31,
+        6,
+        2,
+        13,
+        2,
+        16,
+        25,
+        2,
+        32,
+        31
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_008",
+      "budget": 26,
+      "current_emit_cost": 21,
+      "refine_cost": 11,
+      "successor_emit_costs": [
+        12,
+        14
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_009",
+      "budget": 44,
+      "current_emit_cost": 15,
+      "refine_cost": 11,
+      "successor_emit_costs": [
+        31,
+        9,
+        2,
+        31,
+        30,
+        32,
+        19,
+        4,
+        1,
+        14,
+        10
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_010",
+      "budget": 44,
+      "current_emit_cost": 27,
+      "refine_cost": 15,
+      "successor_emit_costs": [
+        1,
+        27,
+        13,
+        20,
+        4,
+        18,
+        30,
+        13,
+        21,
+        8,
+        30,
+        25,
+        26
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_011",
+      "budget": 25,
+      "current_emit_cost": 1,
+      "refine_cost": 6,
+      "successor_emit_costs": [
+        9,
+        19
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_012",
+      "budget": 30,
+      "current_emit_cost": 10,
+      "refine_cost": 2,
+      "successor_emit_costs": [
+        16,
+        24,
+        25,
+        28,
+        17,
+        9,
+        6,
+        12,
+        3,
+        16,
+        26,
+        16
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_013",
+      "budget": 25,
+      "current_emit_cost": 23,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        1,
+        25,
+        9
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_014",
+      "budget": 32,
+      "current_emit_cost": 24,
+      "refine_cost": 6,
+      "successor_emit_costs": [
+        12,
+        27,
+        15
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_015",
+      "budget": 27,
+      "current_emit_cost": 12,
+      "refine_cost": 5,
+      "successor_emit_costs": [
+        14,
+        19,
+        21,
+        9,
+        17
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_016",
+      "budget": 37,
+      "current_emit_cost": 12,
+      "refine_cost": 9,
+      "successor_emit_costs": [
+        5,
+        28,
+        25,
+        20
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_017",
+      "budget": 36,
+      "current_emit_cost": 34,
+      "refine_cost": 6,
+      "successor_emit_costs": [
+        24,
+        15,
+        24,
+        16,
+        31,
+        5,
+        25,
+        25,
+        31,
+        25
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_018",
+      "budget": 19,
+      "current_emit_cost": 6,
+      "refine_cost": 6,
+      "successor_emit_costs": [
+        2,
+        14
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_019",
+      "budget": 19,
+      "current_emit_cost": 8,
+      "refine_cost": 6,
+      "successor_emit_costs": [
+        14,
+        4
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_020",
+      "budget": 48,
+      "current_emit_cost": 39,
+      "refine_cost": 16,
+      "successor_emit_costs": [
+        30,
+        26,
+        19,
+        15,
+        24,
+        20,
+        31,
+        13,
+        3,
+        10,
+        11,
+        8,
+        31,
+        3,
+        32,
+        25
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_021",
+      "budget": 32,
+      "current_emit_cost": 14,
+      "refine_cost": 2,
+      "successor_emit_costs": [
+        8,
+        7,
+        29
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_022",
+      "budget": 49,
+      "current_emit_cost": 4,
+      "refine_cost": 16,
+      "successor_emit_costs": [
+        30,
+        32,
+        27,
+        32,
+        2,
+        26,
+        8,
+        32,
+        1,
+        20,
+        25,
+        32,
+        7,
+        5
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_023",
+      "budget": 14,
+      "current_emit_cost": 9,
+      "refine_cost": 9,
+      "successor_emit_costs": [
+        4,
+        3
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_024",
+      "budget": 36,
+      "current_emit_cost": 34,
+      "refine_cost": 4,
+      "successor_emit_costs": [
+        27,
+        15,
+        22,
+        30,
+        13,
+        12,
+        31
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_025",
+      "budget": 38,
+      "current_emit_cost": 25,
+      "refine_cost": 16,
+      "successor_emit_costs": [
+        22
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_026",
+      "budget": 31,
+      "current_emit_cost": 2,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        5,
+        13,
+        6,
+        10,
+        8,
+        11,
+        16,
+        5,
+        10,
+        29,
+        21
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_027",
+      "budget": 34,
+      "current_emit_cost": 23,
+      "refine_cost": 5,
+      "successor_emit_costs": [
+        23,
+        16,
+        10,
+        25,
+        4,
+        8,
+        13,
+        1,
+        30,
+        16,
+        7,
+        5,
+        29
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_028",
+      "budget": 49,
+      "current_emit_cost": 1,
+      "refine_cost": 16,
+      "successor_emit_costs": [
+        16,
+        10,
+        5,
+        13,
+        4,
+        32,
+        17,
+        26,
+        25,
+        18,
+        1,
+        19,
+        16,
+        8,
+        28
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_029",
+      "budget": 36,
+      "current_emit_cost": 31,
+      "refine_cost": 5,
+      "successor_emit_costs": [
+        23,
+        12,
+        8,
+        31,
+        10,
+        5
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_030",
+      "budget": 34,
+      "current_emit_cost": 11,
+      "refine_cost": 3,
+      "successor_emit_costs": [
+        25,
+        3,
+        7,
+        16,
+        19,
+        5,
+        29,
+        2,
+        23,
+        31,
+        28
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_031",
+      "budget": 26,
+      "current_emit_cost": 7,
+      "refine_cost": 12,
+      "successor_emit_costs": [
+        6,
+        10,
+        1,
+        2,
+        10,
+        6,
+        10,
+        1,
+        14,
+        9,
+        8,
+        11
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_032",
+      "budget": 35,
+      "current_emit_cost": 11,
+      "refine_cost": 8,
+      "successor_emit_costs": [
+        28,
+        2
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_033",
+      "budget": 40,
+      "current_emit_cost": 27,
+      "refine_cost": 14,
+      "successor_emit_costs": [
+        3,
+        15,
+        2,
+        12,
+        10,
+        18,
+        8,
+        25,
+        7,
+        6,
+        22
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_034",
+      "budget": 37,
+      "current_emit_cost": 14,
+      "refine_cost": 15,
+      "successor_emit_costs": [
+        14,
+        21,
+        4
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_035",
+      "budget": 22,
+      "current_emit_cost": 17,
+      "refine_cost": 3,
+      "successor_emit_costs": [
+        17,
+        3,
+        15,
+        18,
+        16,
+        12,
+        20,
+        17,
+        17,
+        20,
+        12
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_036",
+      "budget": 32,
+      "current_emit_cost": 11,
+      "refine_cost": 8,
+      "successor_emit_costs": [
+        19,
+        1,
+        24,
+        22,
+        10,
+        13
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_037",
+      "budget": 40,
+      "current_emit_cost": 35,
+      "refine_cost": 16,
+      "successor_emit_costs": [
+        24,
+        22,
+        12
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_038",
+      "budget": 28,
+      "current_emit_cost": 28,
+      "refine_cost": 8,
+      "successor_emit_costs": [
+        21,
+        12
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_039",
+      "budget": 29,
+      "current_emit_cost": 24,
+      "refine_cost": 2,
+      "successor_emit_costs": [
+        15,
+        2,
+        28,
+        17
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_040",
+      "budget": 27,
+      "current_emit_cost": 2,
+      "refine_cost": 3,
+      "successor_emit_costs": [
+        6,
+        2,
+        14,
+        23,
+        5,
+        25,
+        16,
+        19,
+        25
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_041",
+      "budget": 45,
+      "current_emit_cost": 6,
+      "refine_cost": 14,
+      "successor_emit_costs": [
+        8,
+        4,
+        26,
+        26,
+        28,
+        18,
+        30,
+        1,
+        26,
+        9,
+        17,
+        5,
+        29,
+        19
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_042",
+      "budget": 37,
+      "current_emit_cost": 21,
+      "refine_cost": 5,
+      "successor_emit_costs": [
+        25,
+        21,
+        18,
+        21,
+        32,
+        10,
+        30
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_043",
+      "budget": 43,
+      "current_emit_cost": 33,
+      "refine_cost": 14,
+      "successor_emit_costs": [
+        28,
+        1,
+        30,
+        16,
+        2,
+        23,
+        21,
+        29,
+        7,
+        1,
+        22,
+        4,
+        18
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_044",
+      "budget": 46,
+      "current_emit_cost": 1,
+      "refine_cost": 14,
+      "successor_emit_costs": [
+        1,
+        32,
+        8,
+        20,
+        23
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_045",
+      "budget": 24,
+      "current_emit_cost": 22,
+      "refine_cost": 15,
+      "successor_emit_costs": [
+        10
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_046",
+      "budget": 38,
+      "current_emit_cost": 14,
+      "refine_cost": 10,
+      "successor_emit_costs": [
+        24,
+        29
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_047",
+      "budget": 43,
+      "current_emit_cost": 4,
+      "refine_cost": 16,
+      "successor_emit_costs": [
+        6,
+        11,
+        7,
+        8,
+        28,
+        28,
+        14,
+        26,
+        20
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_048",
+      "budget": 41,
+      "current_emit_cost": 32,
+      "refine_cost": 8,
+      "successor_emit_costs": [
+        17,
+        15,
+        11,
+        23,
+        32,
+        14,
+        30,
+        6,
+        7,
+        7,
+        12
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_049",
+      "budget": 37,
+      "current_emit_cost": 6,
+      "refine_cost": 6,
+      "successor_emit_costs": [
+        24,
+        7,
+        30,
+        3,
+        14
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_050",
+      "budget": 37,
+      "current_emit_cost": 13,
+      "refine_cost": 7,
+      "successor_emit_costs": [
+        12,
+        12,
+        13,
+        13,
+        22,
+        25,
+        10,
+        16,
+        16,
+        11,
+        14,
+        17,
+        2,
+        22,
+        29
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_051",
+      "budget": 32,
+      "current_emit_cost": 21,
+      "refine_cost": 2,
+      "successor_emit_costs": [
+        31,
+        24,
+        12,
+        19
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_052",
+      "budget": 35,
+      "current_emit_cost": 10,
+      "refine_cost": 5,
+      "successor_emit_costs": [
+        28,
+        10,
+        4,
+        25,
+        29,
+        27,
+        10,
+        13,
+        20,
+        8,
+        25,
+        5,
+        21,
+        24
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_053",
+      "budget": 42,
+      "current_emit_cost": 21,
+      "refine_cost": 14,
+      "successor_emit_costs": [
+        26,
+        26,
+        27,
+        17,
+        6,
+        2,
+        17,
+        27,
+        9,
+        19,
+        16
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_054",
+      "budget": 27,
+      "current_emit_cost": 13,
+      "refine_cost": 13,
+      "successor_emit_costs": [
+        14
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_055",
+      "budget": 43,
+      "current_emit_cost": 26,
+      "refine_cost": 10,
+      "successor_emit_costs": [
+        3,
+        7,
+        32,
+        24,
+        15,
+        26,
+        10
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_056",
+      "budget": 31,
+      "current_emit_cost": 5,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        3,
+        29,
+        18,
+        26,
+        26,
+        15,
+        28,
+        10,
+        13,
+        29,
+        13,
+        10,
+        7,
+        2,
+        28
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_057",
+      "budget": 38,
+      "current_emit_cost": 29,
+      "refine_cost": 5,
+      "successor_emit_costs": [
+        3,
+        4,
+        30,
+        10,
+        30,
+        19,
+        7,
+        21,
+        22,
+        32,
+        7,
+        20,
+        13,
+        16,
+        24
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_058",
+      "budget": 34,
+      "current_emit_cost": 2,
+      "refine_cost": 7,
+      "successor_emit_costs": [
+        28
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_059",
+      "budget": 39,
+      "current_emit_cost": 5,
+      "refine_cost": 8,
+      "successor_emit_costs": [
+        23,
+        31,
+        12,
+        26,
+        16,
+        30,
+        7,
+        5,
+        16,
+        8,
+        15
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_060",
+      "budget": 39,
+      "current_emit_cost": 2,
+      "refine_cost": 7,
+      "successor_emit_costs": [
+        13,
+        32,
+        31,
+        30
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_061",
+      "budget": 38,
+      "current_emit_cost": 18,
+      "refine_cost": 13,
+      "successor_emit_costs": [
+        11,
+        17,
+        11,
+        6,
+        1,
+        7,
+        11,
+        24,
+        15,
+        18
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_062",
+      "budget": 37,
+      "current_emit_cost": 8,
+      "refine_cost": 13,
+      "successor_emit_costs": [
+        23,
+        18,
+        17,
+        14,
+        13,
+        21,
+        18,
+        18
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_063",
+      "budget": 48,
+      "current_emit_cost": 31,
+      "refine_cost": 15,
+      "successor_emit_costs": [
+        19,
+        31,
+        29,
+        32
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_064",
+      "budget": 31,
+      "current_emit_cost": 5,
+      "refine_cost": 2,
+      "successor_emit_costs": [
+        13,
+        28,
+        13,
+        30,
+        16,
+        5,
+        6,
+        28,
+        3,
+        11,
+        5,
+        20,
+        30,
+        16,
+        8
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_065",
+      "budget": 41,
+      "current_emit_cost": 39,
+      "refine_cost": 11,
+      "successor_emit_costs": [
+        5,
+        30,
+        17,
+        20,
+        12,
+        31,
+        5,
+        30,
+        26,
+        5
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_066",
+      "budget": 30,
+      "current_emit_cost": 23,
+      "refine_cost": 3,
+      "successor_emit_costs": [
+        19,
+        9,
+        26,
+        16
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_067",
+      "budget": 38,
+      "current_emit_cost": 38,
+      "refine_cost": 16,
+      "successor_emit_costs": [
+        9,
+        21,
+        13
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_068",
+      "budget": 39,
+      "current_emit_cost": 12,
+      "refine_cost": 10,
+      "successor_emit_costs": [
+        6,
+        17,
+        7,
+        30,
+        19,
+        14,
+        23
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_069",
+      "budget": 35,
+      "current_emit_cost": 1,
+      "refine_cost": 8,
+      "successor_emit_costs": [
+        7,
+        23,
+        23,
+        28,
+        21,
+        23,
+        6,
+        26
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_070",
+      "budget": 26,
+      "current_emit_cost": 16,
+      "refine_cost": 4,
+      "successor_emit_costs": [
+        6,
+        20,
+        19,
+        23,
+        20,
+        18,
+        17,
+        12,
+        12,
+        9,
+        21,
+        4,
+        20,
+        15,
+        21
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_071",
+      "budget": 43,
+      "current_emit_cost": 5,
+      "refine_cost": 16,
+      "successor_emit_costs": [
+        8,
+        8,
+        2,
+        10,
+        27,
+        5,
+        27,
+        5,
+        25,
+        17
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_072",
+      "budget": 46,
+      "current_emit_cost": 23,
+      "refine_cost": 14,
+      "successor_emit_costs": [
+        27,
+        7,
+        17,
+        21,
+        11,
+        12,
+        14,
+        6,
+        1,
+        30,
+        9,
+        31,
+        15,
+        2,
+        10,
+        19
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_073",
+      "budget": 36,
+      "current_emit_cost": 10,
+      "refine_cost": 11,
+      "successor_emit_costs": [
+        12,
+        26
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_074",
+      "budget": 41,
+      "current_emit_cost": 35,
+      "refine_cost": 11,
+      "successor_emit_costs": [
+        11,
+        7,
+        8,
+        25,
+        14,
+        30,
+        30,
+        3,
+        23,
+        2,
+        2,
+        15,
+        21,
+        22
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_075",
+      "budget": 40,
+      "current_emit_cost": 5,
+      "refine_cost": 13,
+      "successor_emit_costs": [
+        2,
+        17,
+        25,
+        27,
+        15
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_076",
+      "budget": 39,
+      "current_emit_cost": 23,
+      "refine_cost": 9,
+      "successor_emit_costs": [
+        27,
+        7,
+        22,
+        19,
+        10,
+        12,
+        26,
+        28,
+        31
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_077",
+      "budget": 38,
+      "current_emit_cost": 37,
+      "refine_cost": 9,
+      "successor_emit_costs": [
+        16,
+        9,
+        19,
+        29,
+        10,
+        21
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_078",
+      "budget": 39,
+      "current_emit_cost": 40,
+      "refine_cost": 9,
+      "successor_emit_costs": [
+        29,
+        20,
+        2,
+        14,
+        29,
+        30,
+        1,
+        22,
+        26,
+        9,
+        17,
+        8,
+        6
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_079",
+      "budget": 46,
+      "current_emit_cost": 42,
+      "refine_cost": 14,
+      "successor_emit_costs": [
+        15,
+        29,
+        27,
+        32,
+        21,
+        6,
+        20,
+        3,
+        4
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_080",
+      "budget": 40,
+      "current_emit_cost": 39,
+      "refine_cost": 11,
+      "successor_emit_costs": [
+        30,
+        17,
+        27,
+        27,
+        29,
+        25,
+        24,
+        2,
+        10,
+        26,
+        19,
+        14,
+        5,
+        6,
+        9
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_081",
+      "budget": 28,
+      "current_emit_cost": 3,
+      "refine_cost": 13,
+      "successor_emit_costs": [
+        15
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_082",
+      "budget": 31,
+      "current_emit_cost": 3,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        20,
+        16,
+        26,
+        5,
+        26,
+        21,
+        30,
+        20,
+        21,
+        12,
+        27,
+        8,
+        25,
+        17,
+        17,
+        12
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_083",
+      "budget": 33,
+      "current_emit_cost": 32,
+      "refine_cost": 1,
+      "successor_emit_costs": [
+        1,
+        24,
+        5,
+        19,
+        18,
+        30,
+        27,
+        32,
+        32
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_084",
+      "budget": 39,
+      "current_emit_cost": 23,
+      "refine_cost": 14,
+      "successor_emit_costs": [
+        26,
+        5,
+        14,
+        15
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_085",
+      "budget": 39,
+      "current_emit_cost": 38,
+      "refine_cost": 11,
+      "successor_emit_costs": [
+        11,
+        29,
+        16,
+        25
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_086",
+      "budget": 36,
+      "current_emit_cost": 15,
+      "refine_cost": 9,
+      "successor_emit_costs": [
+        21,
+        28,
+        12
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_087",
+      "budget": 10,
+      "current_emit_cost": 5,
+      "refine_cost": 4,
+      "successor_emit_costs": [
+        6
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_088",
+      "budget": 34,
+      "current_emit_cost": 31,
+      "refine_cost": 12,
+      "successor_emit_costs": [
+        22,
+        22,
+        6,
+        17,
+        13
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_089",
+      "budget": 35,
+      "current_emit_cost": 11,
+      "refine_cost": 6,
+      "successor_emit_costs": [
+        9,
+        30,
+        8,
+        7,
+        6,
+        14
+      ],
+      "padding": 4294967295,
+      "expected": false
+    },
+    {
+      "name": "seeded_090",
+      "budget": 45,
+      "current_emit_cost": 40,
+      "refine_cost": 12,
+      "successor_emit_costs": [
+        27,
+        2,
+        29,
+        16,
+        26,
+        10,
+        24,
+        29,
+        29,
+        31,
+        12,
+        29,
+        19,
+        21,
+        32,
+        3
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_091",
+      "budget": 43,
+      "current_emit_cost": 33,
+      "refine_cost": 12,
+      "successor_emit_costs": [
+        1,
+        28,
+        5,
+        18,
+        31,
+        4
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_092",
+      "budget": 33,
+      "current_emit_cost": 29,
+      "refine_cost": 2,
+      "successor_emit_costs": [
+        19,
+        26,
+        22,
+        18,
+        20,
+        26,
+        14,
+        4,
+        18,
+        27,
+        31,
+        19
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_093",
+      "budget": 37,
+      "current_emit_cost": 10,
+      "refine_cost": 6,
+      "successor_emit_costs": [
+        17,
+        13,
+        9,
+        31,
+        19,
+        5,
+        28,
+        8,
+        30
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_094",
+      "budget": 23,
+      "current_emit_cost": 2,
+      "refine_cost": 4,
+      "successor_emit_costs": [
+        9,
+        18
+      ],
+      "padding": 4294967295,
+      "expected": true
+    },
+    {
+      "name": "seeded_095",
+      "budget": 22,
+      "current_emit_cost": 9,
+      "refine_cost": 8,
+      "successor_emit_costs": [
+        13
+      ],
+      "padding": 4294967295,
+      "expected": true
+    }
+  ]
+}

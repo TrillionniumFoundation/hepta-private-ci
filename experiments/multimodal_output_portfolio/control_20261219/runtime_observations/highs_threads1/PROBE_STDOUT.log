@@ -1,0 +1,18 @@
+HEPTA_HIGHS_THREAD_PROBE_BEFORE={"native_threads": {"after_import": 1, "before_import": 1, "before_solve": 1}, "options": {"disp": true, "dual_feasibility_tolerance": 1e-09, "presolve": false, "primal_feasibility_tolerance": 1e-09, "threads": 1, "time_limit": 20.0}, "resource_limits": {"cpu.max": "100000 100000", "memory.max": "2147483648"}}
+Running HiGHS 1.8.0 (git hash: unknown): Copyright (c) 2024 HiGHS under MIT licence terms
+Coefficient ranges:
+  Matrix [1e+00, 3e+00]
+  Cost   [1e+00, 2e+00]
+  Bound  [0e+00, 0e+00]
+  RHS    [3e+00, 5e+00]
+Solving LP without presolve, or with basis, or unconstrained
+Using EKK dual simplex solver - serial
+  Iteration        Objective     Infeasibilities num(sum)
+          0    -2.9999962323e+00 Ph1: 2(6); Du: 2(3) 0s
+          2    -4.0000000000e+00 Pr: 0(0) 0s
+Model status        : Optimal
+Simplex   iterations: 2
+Objective value     : -4.0000000000e+00
+Relative P-D gap    :  0.0000000000e+00
+HiGHS run time      :          0.00
+HEPTA_HIGHS_THREAD_PROBE_RESULT={"cpu_seconds": 0.002899078999999999, "lp": {"A_ub": [[1, 1], [1, 3]], "b_ub": [3, 5], "c": [-1, -2], "expected_objective": -4, "expected_x": [2, 1]}, "maxrss_kib": 71932, "native_threads": {"after_import": 1, "after_solve": 1, "before_import": 1, "before_solve": 1}, "numpy": "2.3.5", "options": {"disp": true, "dual_feasibility_tolerance": 1e-09, "presolve": false, "primal_feasibility_tolerance": 1e-09, "threads": 1, "time_limit": 20.0}, "python": "3.14.4", "resource_limits": {"cpu.max": "100000 100000", "memory.max": "2147483648"}, "result": {"iterations": 2, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "objective": -4.0, "status": 0, "success": true, "x": [2.0, 1.0]}, "schema": "hepta-highs-one-thread-probe.v1", "scipy": "1.16.3", "scope": "one fresh-process tiny LP; not continuous thread monitoring or a rerun of calibration", "single_native_thread_observed_before_and_after": true, "solver_calls": 1, "source_sha256": {"/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py": "c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303", "/usr/lib/python3/dist-packages/scipy/optimize/_linprog_highs.py": "e3dd49b7bf9809018a3346109d681d32961854a67cb4100f0c509d5fdfb5bc63"}, "thread_environment": {"BLIS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1"}, "wall_seconds": 0.0069267828948795795}

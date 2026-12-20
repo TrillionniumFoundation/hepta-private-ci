@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.portable-independent-replay.v1",
+  "status": "PASS",
+  "scope": "Unchanged independent mathematics relocated to current checkout; original training and review records retained.",
+  "records": [
+    {
+      "recheck": "LEARNING_RECHECK.json",
+      "status": "PASS_WITH_REPORTING_QUALIFICATIONS",
+      "maximum_metric_error": 2.6645352591003757e-15,
+      "execution": {
+        "method": "Independent transitions, MLP forward, full forward path-mass and charge propagation, recursive optimal baseline. No policy_values or measure calls for replay metrics.",
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "training_updates": 0,
+        "policy_context_replays": 1920,
+        "inputs_unchanged": true,
+        "wall_seconds": 0.5101770110013604,
+        "process_cpu_seconds": 0.552284846
+      },
+      "relocation": {
+        "original_reviewer_sha256": "d0ed70957a550467ac75409612f395124ae582072e96a87f9c64a33bf8169853",
+        "relocated_reviewer_sha256": "f120d6b02c2b27ea07ec71625493d834ebb5063bd28e14945b63148aba992f2e",
+        "substitutions": [
+          "artifact directory",
+          "new output filename"
+        ],
+        "original_record_unchanged": true
+      },
+      "recheck_sha256": "6597801801d7be74fd825e2722e0575736854979808ae023ab1327943c970ca8"
+    },
+    {
+      "recheck": "RISK_RECHECK.json",
+      "status": "PASS_WITH_PROVENANCE_AND_REPORTING_NOTES",
+      "maximum_metric_error": 2.6645352591003757e-15,
+      "execution": {
+        "training_updates": 0,
+        "policy_context_replays": 3456,
+        "initial_checkpoint_context_replays": 288,
+        "finite_difference_directions": 28,
+        "finite_difference_objective_evaluations": 56,
+        "contexts_per_gradient_check": 4,
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "wall_seconds": 0.42154876199856517,
+        "process_cpu_seconds": 0.45426896199999994
+      },
+      "relocation": {
+        "original_reviewer_sha256": "2e3698ee13ae52d80e56d144f58818e89cabaee15f3fdeca1801054614bd19cd",
+        "relocated_reviewer_sha256": "300ebde593043c2da8a2ede567a592d5b85d2e10356cb78a90cb82c28c7f606b",
+        "substitutions": [
+          "artifact directory",
+          "new output filename"
+        ],
+        "original_record_unchanged": true
+      },
+      "recheck_sha256": "6c6c835de06190c04cf356a07e05ebdffc7dab26932ad1dd2255338482755b13"
+    },
+    {
+      "recheck": "CONSTRAINED_RECHECK.json",
+      "status": "PASS_WITH_SCOPE_LIMITS",
+      "maximum_metric_error": 4.440892098500626e-15,
+      "execution": {
+        "training_updates": 0,
+        "LP_solves": 0,
+        "saved_policies_replayed": 22,
+        "complete_raw_terminal_histories": 7136,
+        "contexts_with_independent_reachability_bound": 128,
+        "dual_potentials_reconstructed_at_saved_multipliers": 22,
+        "wall_seconds": 0.345448858999589,
+        "process_cpu_seconds": 0.574897274
+      },
+      "relocation": {
+        "original_reviewer_sha256": "e9c60f70f92c0fb2f2634e218aedef0306a1c34f452c9b498e91475e960031e8",
+        "relocated_reviewer_sha256": "4b534b7ebb1fd083b5bf7b2f7b1f8170894692e33ce105e0b7a78ad8b0776de3",
+        "substitutions": [
+          "artifact directory",
+          "new output filename"
+        ],
+        "original_record_unchanged": true
+      },
+      "recheck_sha256": "fefa0cffa5986136962100eac2f361e95e2820a4fc1f86b0622b8b9c2843ef94"
+    }
+  ]
+}

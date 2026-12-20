@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.generation-control.feedback-test-status.v2",
+  "status": "PASS",
+  "integration_test": "codex-rs/hepta-ndu/tests/generation_control_feedback.rs",
+  "rust_compilation_executed": true,
+  "evidence": "RUST_GATE_RESULTS.json",
+  "scoped_fix_evidence": "RUST_FIX_RESULTS.json",
+  "scope": "166 crate tests including the public feedback integration passed in the actual isolated remote workspace. This does not assert GitHub required CI.",
+  "solver_source_sha256": "dc4aa49722d0e759ceb362167825c777d5c9e180bfbef557771fa074e79fe7d8",
+  "integration_test_sha256": "e612630bded80107f6e18a954a370c082531a91f7ea8610418b6a606c337c539",
+  "historical_attempts": [
+    {
+      "schema": "hepta.generation-control.feedback-test-status.v1",
+      "status": "BLOCKED",
+      "integration_test": "codex-rs/hepta-ndu/tests/generation_control_feedback.rs",
+      "commands": [
+        {
+          "command": "just fmt",
+          "cwd": "codex-rs",
+          "exit_code": 127,
+          "output": "/bin/bash: line 1: just: command not found\n"
+        },
+        {
+          "command": "just test -p codex-hepta-ndu --test generation_control_feedback",
+          "cwd": "codex-rs",
+          "exit_code": 127,
+          "output": "/bin/bash: line 1: just: command not found\n"
+        }
+      ],
+      "rust_compilation_executed": false,
+      "reason": "just, rustc, cargo and rustfmt were absent from PATH at this check. The native differential report separately records zero executed Rust queries.",
+      "solver_source_sha256": "b5f960e189ce8e7bfa3821c6cce874a1b3b547b7676dc11cffb8c7be81998bbb",
+      "integration_test_sha256": "06734e2caf1d3441630bdf1e98fd235db0362ab8ad1c2171338e79be07929daa"
+    }
+  ]
+}

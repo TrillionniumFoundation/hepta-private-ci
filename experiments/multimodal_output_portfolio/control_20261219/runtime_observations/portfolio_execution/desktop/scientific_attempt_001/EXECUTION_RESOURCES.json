@@ -1,0 +1,46 @@
+{
+  "schema": "hepta-bounded-scientific-launcher.v1",
+  "freeze_commit": "7ea0c36bad9d9b03d8369236a8f0a104df85f22c",
+  "source_preparation_receipt_sha256": "ca8d66d3c38a5339f1c1a4e2de1d4856aab75b70e10002cf11d32319809ecaea",
+  "scientific_timeout_seconds": 300,
+  "outer_job_timeout_seconds": 330,
+  "external_startup_and_collection_allowance_seconds": 30,
+  "timeout_scope": "one complete scientific child, including imports and source checks",
+  "resource_limits": {
+    "memory.max": "2147483648",
+    "cpu.max": "100000 100000"
+  },
+  "launcher_python": "3.12.3",
+  "launcher_native_threads_before": 1,
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "scientific_argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-execution-7ea0c36b-20261219-desktop-v1/experiments/multimodal_output_portfolio/control_20261219/portfolio_execution/verify_execution.py",
+    "--freeze-commit",
+    "7ea0c36bad9d9b03d8369236a8f0a104df85f22c"
+  ],
+  "scientific_retry_count": 0,
+  "completed": true,
+  "scientific_timed_out": false,
+  "scientific_pid": 2326087,
+  "scientific_returncode": 0,
+  "scientific_wait_wall_seconds": 7.535154580138624,
+  "launcher_wall_seconds": 7.535312911029905,
+  "launcher_native_threads_after": 1,
+  "stdout": {
+    "file": "SCIENTIFIC_STDOUT.log",
+    "bytes": 2048,
+    "sha256": "0c2bbe5bbf230061d00baf048c5c96a5e8ee6d0582f516df3b06e288203cea3e"
+  },
+  "stderr": {
+    "file": "SCIENTIFIC_STDERR.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

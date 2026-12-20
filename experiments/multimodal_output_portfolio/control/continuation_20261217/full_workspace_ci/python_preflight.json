@@ -1,0 +1,59 @@
+{
+  "schema": "hepta-full-workspace-partition-preflight-v1",
+  "status": "passed",
+  "base_sha": "65e8125f14742f2a3685ec012a3c0c842cbc7a1e",
+  "python": "3.12.16",
+  "started_at": "2026-12-17T05:44:59.005288+00:00",
+  "finished_at": "2026-12-17T05:45:03.728262+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "-v",
+    "scripts.tests.test_hepta_ci_dependencies",
+    "scripts.test_run_nextest.FilterMetadataStrategyTests"
+  ],
+  "cwd": "/tmp/hepta-ci-partition-final-20261217",
+  "exit_code": 0,
+  "tests": 53,
+  "unittest_seconds": 4.492,
+  "wall_seconds": 4.722365073001129,
+  "ast_checks": 4,
+  "sources": {
+    "format_receipt.json": {
+      "sha256": "f490af80d60831059f37774ac2fd12d9c15a746a33a75d4de4c9bacd56afb73e",
+      "git_blob": "a6a2644bf3c94104c78e452278c779befe7fa0ad",
+      "bytes": 2513
+    },
+    "scripts/hepta_ci_dependencies.py": {
+      "sha256": "a8656b48e8446fbefaea9d08248d521c85f7373fc5d2191214d623bfa73d1053",
+      "git_blob": "e4a3bfb4696529d24812dcd2a77d189eb4a7c7a1",
+      "bytes": 34370
+    },
+    "scripts/tests/test_hepta_ci_dependencies.py": {
+      "sha256": "f0b80cc05545d2f9af65723d7e7456f2a0899642b30e030686d35fd4072ec3d6",
+      "git_blob": "8b6a5d6d4a4d7b4f303e9c94da86271b42358d0a",
+      "bytes": 40016
+    },
+    "scripts/test_run_nextest.py": {
+      "sha256": "8f5990cad7e3e232870a169466d095521b75bd0b007bef1003dc9841cc084e4e",
+      "git_blob": "cf991a6f9627866e19534f0fb4192c5c1f44906e",
+      "bytes": 12502
+    },
+    "scripts/tests/verify_hepta_full_workspace_partition.py": {
+      "sha256": "b2b085544d714cf6ed407b21e2e626ba7908ae777ab8878739a8859cf4245869",
+      "git_blob": "5bdbc5579334b23eed7f6cee1d0a49bae99e059c",
+      "bytes": 7363
+    }
+  },
+  "unit_log_sha256": "3874a7a866c734d5359e06f5876c91ddcfd4bdc74098c142632b57795af94a84",
+  "formatter_receipt_sha256": "f490af80d60831059f37774ac2fd12d9c15a746a33a75d4de4c9bacd56afb73e",
+  "formatter": "ruff 0.15.13",
+  "formatter_wheel_sha256": "cc411dfebe5eebe55ce041c6ae080eb7668955e866daa2fbb16692a784f1c4ca",
+  "native_fixture_executed": false,
+  "native_fixture_pending_reason": "cargo, cargo-nextest and just absent from this primary executor; nextest absent on ROG; actual CI gate has been added",
+  "full_repository_native_tests_executed": false,
+  "old_timeout_receipt_blob": "203922a70cb1191421408226b0f651a6345816c9",
+  "command_timeout_seconds": 3600,
+  "scientific_experiment_executed": false
+}

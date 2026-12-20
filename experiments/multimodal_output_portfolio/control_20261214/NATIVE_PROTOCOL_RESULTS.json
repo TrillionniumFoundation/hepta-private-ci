@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.generation-control.native-protocol-checks.v1",
+  "status": "PASS",
+  "binary_sha256": "799bda90cf2a7749f9400d208a2f73d69fcd959c2fb544c93126186bfc4eebbb",
+  "case_count": 12,
+  "cases": [
+    {
+      "case": "empty",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "stderr": "native_control: missing state count\n",
+      "passed": true
+    },
+    {
+      "case": "extra_token",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "stderr": "native_control: unexpected trailing token\n",
+      "passed": true
+    },
+    {
+      "case": "invalid_utf8",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "stderr": "native_control: input is not UTF-8\n",
+      "passed": true
+    },
+    {
+      "case": "over_input_limit",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "stderr": "native_control: input exceeds 1 MiB\n",
+      "passed": true
+    },
+    {
+      "case": "negative_budget",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "stderr": "native_control: invalid budget\n",
+      "passed": true
+    },
+    {
+      "case": "nonfinite_utility",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "stderr": "native_control: model: InvalidBounds\n",
+      "passed": true
+    },
+    {
+      "case": "probability_sum",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "stderr": "native_control: model: InvalidTransition\n",
+      "passed": true
+    },
+    {
+      "case": "invalid_successor",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "stderr": "native_control: model: InvalidTransition\n",
+      "passed": true
+    },
+    {
+      "case": "zero_states",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "stderr": "native_control: header exceeds model bounds\n",
+      "passed": true
+    },
+    {
+      "case": "missing_outcome",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "stderr": "native_control: missing next state\n",
+      "passed": true
+    },
+    {
+      "case": "valid_complete_table",
+      "exit_code": 0,
+      "rows": 16,
+      "passed": true
+    },
+    {
+      "case": "closed_stdout_pipe",
+      "exit_code": 2,
+      "stderr": "native_control: stdout: Broken pipe (os error 32)\n",
+      "passed": true
+    }
+  ],
+  "runtime_job_id": "1a27809b9fd-10ced-1c6cf",
+  "execution_host_alias": "desktop"
+}

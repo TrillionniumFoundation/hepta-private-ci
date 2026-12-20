@@ -17,6 +17,7 @@ use codex_hepta_types::StableId;
 pub mod canonical;
 mod graph;
 pub mod local_shadow;
+mod resource_covariance;
 pub mod resource_portfolio;
 pub mod verified;
 

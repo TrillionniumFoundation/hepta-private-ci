@@ -1,0 +1,136 @@
+{
+  "schema": "hepta-highs-thread-probe-receipts.v1",
+  "source_inspection": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3",
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "import hashlib,importlib,inspect,json,platform,re\nfrom pathlib import Path\nimport scipy\nm=importlib.import_module('scipy.optimize._linprog_highs')\npaths=[Path(inspect.getsourcefile(m))]\nwrapped=inspect.getsourcefile(m._highs_wrapper)\nif wrapped and Path(wrapped) not in paths:paths.append(Path(wrapped))\nrecords=[]\npattern=re.compile(r'unknown_options|options.update|threads|parallel|setOptionValue|check_option|_highs_wrapper')\nfor path in paths:\n raw=path.read_bytes();lines=raw.decode().splitlines();selected=set()\n for i,line in enumerate(lines):\n  if pattern.search(line):selected.update(range(max(0,i-3),min(len(lines),i+5)))\n records.append({'path':str(path),'sha256':hashlib.sha256(raw).hexdigest(),'line_count':len(lines),'selected_lines':[{'line':i+1,'text':lines[i]} for i in sorted(selected)]})\nprint(json.dumps({'schema':'hepta-highs-options-source-inspection.v1','scipy':scipy.__version__,'python':platform.python_version(),'solver_calls':0,'sources':records},sort_keys=True))"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1"
+      },
+      "idempotency_key": "ndu-3179-highs-thread-interface-source-20261219-v1",
+      "timeout_seconds": 30,
+      "memory_max_bytes": 2147483648,
+      "cpu_quota_percent": 100,
+      "nice": 15
+    },
+    "status": {
+      "at_unix_ms": 1797725568025,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a290cb35d4-774e-a3d8",
+      "launch_nonce": "16268dcabc56af05cac66bb179801813",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 5577,
+          "stored": 5577
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"python\": \"3.14.4\", \"schema\": \"hepta-highs-options-source-inspection.v1\", \"scipy\": \"1.16.3\", \"solver_calls\": 0, \"sources\": [{\"line_count\": 422, \"path\": \"/usr/lib/python3/dist-packages/scipy/optimize/_linprog_highs.py\", \"selected_lines\": [{\"line\": 17, \"text\": \"import numpy as np\"}, {\"line\": 18, \"text\": \"from ._optimize import OptimizeWarning, OptimizeResult\"}, {\"line\": 19, \"text\": \"from warnings import warn\"}, {\"line\": 20, \"text\": \"from ._highspy._highs_wrapper import _highs_wrapper\"}, {\"line\": 21, \"text\": \"from ._highspy._core import(\"}, {\"line\": 22, \"text\": \"    kHighsInf,\"}, {\"line\": 23, \"text\": \"    HighsDebugLevel,\"}, {\"line\": 24, \"text\": \"    ObjSense,\"}, {\"line\": 94, \"text\": \"                   simplex_dual_edge_weight_strategy=None,\"}, {\"line\": 95, \"text\": \"                   mip_rel_gap=None,\"}, {\"line\": 96, \"text\": \"                   mip_max_nodes=None,\"}, {\"line\": 97, \"text\": \"                   **unknown_options):\"}, {\"line\": 98, \"text\": \"    r\\\"\\\"\\\"\"}, {\"line\": 99, \"text\": \"    Solve the following linear programming problem using one of the HiGHS\"}, {\"line\": 100, \"text\": \"    solvers:\"}, {\"line\": 101, \"text\": \"\"}, {\"line\": 162, \"text\": \"        The maximum number of nodes allotted to solve the problem; default is\"}, {\"line\": 163, \"text\": \"        the largest possible value for a ``HighsInt`` on the platform.\"}, {\"line\": 164, \"text\": \"        Ignored if not using the MIP solver.\"}, {\"line\": 165, \"text\": \"    unknown_options : dict\"}, {\"line\": 166, \"text\": \"        Optional arguments not used by this particular solver. If\"}, {\"line\": 167, \"text\": \"        ``unknown_options`` is non-empty, a warning is issued listing all\"}, {\"line\": 168, \"text\": \"        unused options.\"}, {\"line\": 169, \"text\": \"\"}, {\"line\": 170, \"text\": \"    Returns\"}, {\"line\": 171, \"text\": \"    -------\"}, {\"line\": 283, \"text\": \"    .. [16] Goldfarb, Donald, and John Ker Reid. \\\"A practicable steepest-edge\"}, {\"line\": 284, \"text\": \"            simplex algorithm.\\\" Mathematical Programming 12.1 (1977): 361-371.\"}, {\"line\": 285, \"text\": \"    \\\"\\\"\\\"\"}, {\"line\": 286, \"text\": \"    if unknown_options:\"}, {\"line\": 287, \"text\": \"        message = (f\\\"Unrecognized options detected: {unknown_options}. \\\"\"}, {\"line\": 288, \"text\": \"                   \\\"These will be passed to HiGHS verbatim.\\\")\"}, {\"line\": 289, \"text\": \"        warn(message, OptimizeWarning, stacklevel=3)\"}, {\"line\": 290, \"text\": \"\"}, {\"line\": 291, \"text\": \"    # Map options to HiGHS enum values\"}, {\"line\": 339, \"text\": \"        'simplex_iteration_limit': maxiter,\"}, {\"line\": 340, \"text\": \"        'mip_rel_gap': mip_rel_gap,\"}, {\"line\": 341, \"text\": \"    }\"}, {\"line\": 342, \"text\": \"    options.update(unknown_options)\"}, {\"line\": 343, \"text\": \"\"}, {\"line\": 344, \"text\": \"    # np.inf doesn't work; use very large constant\"}, {\"line\": 345, \"text\": \"    rhs = _replace_inf(rhs)\"}, {\"line\": 346, \"text\": \"    lhs = _replace_inf(lhs)\"}, {\"line\": 352, \"text\": \"    else:\"}, {\"line\": 353, \"text\": \"        integrality = np.array(integrality)\"}, {\"line\": 354, \"text\": \"\"}, {\"line\": 355, \"text\": \"    res = _highs_wrapper(c, A.indptr, A.indices, A.data, lhs, rhs,\"}, {\"line\": 356, \"text\": \"                         lb, ub, integrality.astype(np.uint8), options)\"}, {\"line\": 357, \"text\": \"\"}, {\"line\": 358, \"text\": \"    # HiGHS represents constraints as lhs/rhs, so\"}, {\"line\": 359, \"text\": \"    # Ax + s = b => Ax = b - s\"}], \"sha256\": \"e3dd49b7bf9809018a3346109d681d32961854a67cb4100f0c509d5fdfb5bc63\"}, {\"line_count\": 338, \"path\": \"/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py\", \"selected_lines\": [{\"line\": 6, \"text\": \"from scipy.optimize import OptimizeWarning\"}, {\"line\": 7, \"text\": \"\"}, {\"line\": 8, \"text\": \"\"}, {\"line\": 9, \"text\": \"def _highs_wrapper(c, indptr, indices, data, lhs, rhs, lb, ub, integrality, options):\"}, {\"line\": 10, \"text\": \"    '''Solve linear programs using HiGHS [1]_.\"}, {\"line\": 11, \"text\": \"\"}, {\"line\": 12, \"text\": \"    Assume problems of the form:\"}, {\"line\": 13, \"text\": \"\"}, {\"line\": 150, \"text\": \"            )\"}, {\"line\": 151, \"text\": \"            continue\"}, {\"line\": 152, \"text\": \"        else:\"}, {\"line\": 153, \"text\": \"            if key in (\\\"presolve\\\", \\\"parallel\\\"):\"}, {\"line\": 154, \"text\": \"                # handle fake bools (require bool -> str conversions)\"}, {\"line\": 155, \"text\": \"                if isinstance(val, bool):\"}, {\"line\": 156, \"text\": \"                    val = \\\"on\\\" if val else \\\"off\\\"\"}, {\"line\": 157, \"text\": \"                else:\"}, {\"line\": 163, \"text\": \"                    )\"}, {\"line\": 164, \"text\": \"                    continue\"}, {\"line\": 165, \"text\": \"            opt_type = _h.HighsOptionType(opt_type)\"}, {\"line\": 166, \"text\": \"            status, msg = check_option(highs, key, val)\"}, {\"line\": 167, \"text\": \"            if opt_type == _h.HighsOptionType.kBool:\"}, {\"line\": 168, \"text\": \"                if not isinstance(val, bool):\"}, {\"line\": 169, \"text\": \"                    warn(\"}, {\"line\": 170, \"text\": \"                        f'Option f\\\"{key}\\\" is \\\"{val}\\\", but only True or False is '\"}, {\"line\": 303, \"text\": \"    return res\"}, {\"line\": 304, \"text\": \"\"}, {\"line\": 305, \"text\": \"\"}, {\"line\": 306, \"text\": \"def check_option(highs_inst, option, value):\"}, {\"line\": 307, \"text\": \"    status, option_type = highs_inst.getOptionType(option)\"}, {\"line\": 308, \"text\": \"    hoptmanager = hopt.HighsOptionsManager()\"}, {\"line\": 309, \"text\": \"\"}, {\"line\": 310, \"text\": \"    if status != _h.HighsStatus.kOk:\"}], \"sha256\": \"c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303\"}]}\n",
+    "stderr": "",
+    "solver_calls": 0
+  },
+  "small_lp_probe": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3",
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "\"\"\"One fresh-process HiGHS threads=1 diagnostic; exactly one tiny LP.\"\"\"\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport resource\nimport time\nimport warnings\n\ndef threads():\n    return len(list(Path(\"/proc/self/task\").iterdir()))\n\nsnapshots = {\"before_import\": threads()}\nrow = next(x for x in Path(\"/proc/self/cgroup\").read_text().splitlines() if x.startswith(\"0::\"))\ngroup = Path(\"/sys/fs/cgroup\") / row.split(\"::\", 1)[1].lstrip(\"/\")\nlimits = {name: (group / name).read_text().strip() for name in (\"memory.max\", \"cpu.max\")}\nassert limits[\"memory.max\"] == \"2147483648\"\nquota, period = map(int, limits[\"cpu.max\"].split())\nassert quota == period\nimport numpy as np\nimport scipy\nfrom scipy.optimize import linprog\nsnapshots[\"after_import\"] = threads()\nassert scipy.__version__ == \"1.16.3\"\nsource_identities = {\n    \"/usr/lib/python3/dist-packages/scipy/optimize/_linprog_highs.py\":\n        \"e3dd49b7bf9809018a3346109d681d32961854a67cb4100f0c509d5fdfb5bc63\",\n    \"/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py\":\n        \"c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303\",\n}\nfor path, expected in source_identities.items():\n    assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected\noptions = {\n    \"threads\": 1,\n    \"presolve\": False,\n    \"disp\": True,\n    \"time_limit\": 20.0,\n    \"primal_feasibility_tolerance\": 1e-9,\n    \"dual_feasibility_tolerance\": 1e-9,\n}\nwarnings.simplefilter(\"always\")\nsnapshots[\"before_solve\"] = threads()\nprint(\"HEPTA_HIGHS_THREAD_PROBE_BEFORE=\" + json.dumps({\n    \"native_threads\": snapshots, \"resource_limits\": limits, \"options\": options,\n}, sort_keys=True), flush=True)\nwall, cpu = time.monotonic(), time.process_time()\nresult = linprog([-1.0, -2.0], A_ub=[[1.0, 1.0], [1.0, 3.0]],\n                 b_ub=[3.0, 5.0], bounds=(0.0, None),\n                 method=\"highs-ds\", options=options)\nsnapshots[\"after_solve\"] = threads()\nrecord = {\n    \"schema\": \"hepta-highs-one-thread-probe.v1\",\n    \"python\": platform.python_version(), \"numpy\": np.__version__, \"scipy\": scipy.__version__,\n    \"source_sha256\": source_identities, \"solver_calls\": 1,\n    \"resource_limits\": limits,\n    \"thread_environment\": {name: os.environ.get(name) for name in\n        (\"OMP_NUM_THREADS\", \"OPENBLAS_NUM_THREADS\", \"MKL_NUM_THREADS\",\n         \"VECLIB_MAXIMUM_THREADS\", \"NUMEXPR_NUM_THREADS\", \"BLIS_NUM_THREADS\")},\n    \"options\": options, \"native_threads\": snapshots,\n    \"lp\": {\"c\": [-1, -2], \"A_ub\": [[1, 1], [1, 3]], \"b_ub\": [3, 5],\n           \"expected_x\": [2, 1], \"expected_objective\": -4},\n    \"result\": {\"success\": bool(result.success), \"status\": int(result.status),\n               \"message\": result.message, \"x\": result.x.tolist() if result.x is not None else None,\n               \"objective\": float(result.fun) if result.fun is not None else None,\n               \"iterations\": int(result.nit)},\n    \"wall_seconds\": time.monotonic() - wall, \"cpu_seconds\": time.process_time() - cpu,\n    \"maxrss_kib\": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\n    \"single_native_thread_observed_before_and_after\": all(v == 1 for v in snapshots.values()),\n    \"scope\": \"one fresh-process tiny LP; not continuous thread monitoring or a rerun of calibration\",\n}\nprint(\"HEPTA_HIGHS_THREAD_PROBE_RESULT=\" + json.dumps(record, sort_keys=True), flush=True)\nassert result.success and np.allclose(result.x, [2., 1.], rtol=0, atol=1e-12)\nassert abs(result.fun + 4) <= 1e-12\nassert record[\"single_native_thread_observed_before_and_after\"]\n"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1"
+      },
+      "idempotency_key": "ndu-3179-highs-threads-one-small-lp-20261219-v1",
+      "timeout_seconds": 30,
+      "memory_max_bytes": 2147483648,
+      "cpu_quota_percent": 100,
+      "nice": 15
+    },
+    "status": {
+      "at_unix_ms": 1797725694042,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a290cd1a14-774e-a415",
+      "launch_nonce": "b37b6c558cb3ad108438819ea941413b",
+      "log_bytes": {
+        "stderr": {
+          "seen": 117,
+          "stored": 117
+        },
+        "stdout": {
+          "seen": 2482,
+          "stored": 2482
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout_bytes": 2482,
+    "stderr_bytes": 117,
+    "solver_calls": 1
+  },
+  "calibration_reexecuted": false,
+  "original_calibration_outputs_modified": false,
+  "scientific_sources_modified": false
+}

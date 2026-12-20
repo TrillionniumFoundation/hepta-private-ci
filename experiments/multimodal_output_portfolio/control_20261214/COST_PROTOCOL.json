@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.research.finite-cost-frontier.protocol.v1",
+  "protocol_date": "2026-12-14",
+  "freeze_state": "written_and_hashed_before_first_cost_sweep_execution",
+  "purpose": "Descriptive expected-work comparison of frozen finite-model policies. No retraining, new generalization confidence interval, or physical-compute efficiency claim.",
+  "input_sha256": {
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+    "LEARNING_RESULTS.json": "b237c7bc914b1fb3c067a78bfe4e32e00cc5ea862340d57d29a52c030b68c1f0"
+  },
+  "saved_attempt_index": 0,
+  "seeds": [11, 29, 47],
+  "saved_parameter_rule": "Use every final saved stochastic policy and its registered greedy version. Never update parameters, choose a checkpoint, or discard an unfavorable seed.",
+  "contexts": {
+    "split": "original_heldout_reused_for_descriptive_diagnosis",
+    "count": 128,
+    "seed": 202612142,
+    "expected_sha256": "dc7ecb46903907fe65d2f0223292faba818a352b4e5b4c033cedae189bd4d2de",
+    "inference_scope": "These contexts were already evaluated. Frontier selection on them is descriptive and does not create a fresh held-out claim."
+  },
+  "budget_sweep": {
+    "caps": [1, 2, 3, 4, 5],
+    "refinement_horizon": "H = B - 1",
+    "work": "Each refinement costs one modeled unit and one final emission costs one modeled unit. At H=0 emission is compulsory.",
+    "learned_feature_rule": "Use the original four-layer policy array at indices h-1 for remaining h in 1..H. Preserve h/4 and (h+1)/5 feature normalization; never re-normalize by the new cap.",
+    "fixed_round_robin_rule": "For each cap, use the prefix text, audio, image, video until H refinements have occurred, then emit. Thus a smaller cap truncates the original chronological schedule rather than starting with its suffix.",
+    "myopic_rule": "Receding one-step lookahead: at every decision compare immediate emission with one refinement followed by emission, then replan if refinement was selected.",
+    "uniform_rule": "At each nonterminal decision, assign probability 1/5 to emission and each refinement. At H=0 force emission.",
+    "oracle_rule": "Exact finite Bellman optimization of registered net utility for the current cap; it is not a raw-quality-at-exact-work oracle."
+  },
+  "base_policy_labels": [
+    "exact_bellman", "myopic_then_emit", "fixed_round_robin", "uniform_including_emit",
+    "seed11_stochastic", "seed11_greedy", "seed29_stochastic", "seed29_greedy", "seed47_stochastic", "seed47_greedy"
+  ],
+  "derived_policy_labels": ["seed_uniform_stochastic", "seed_uniform_greedy"],
+  "seed_uniform_rule": "Choose one of the three complete same-cap policies uniformly once per episode. Average per-context metrics, not logits or per-step action distributions.",
+  "metrics": [
+    "expected_net_utility", "expected_terminal_joint_utility", "expected_registered_utility_cost",
+    "expected_modeled_work", "modeled_budget_violation_probability", "maximum_supported_work"
+  ],
+  "retention": "Retain every cap, base policy, seed-uniform derived point, and per-context net/terminal/cost/work result, including negative differences.",
+  "frontier": {
+    "x": "expected_modeled_work averaged over the fixed 128 contexts",
+    "y_objectives": ["expected_net_utility", "expected_terminal_joint_utility"],
+    "constraint": "Exact expected work, not an upper bound on expected work. Compare only the intersection of achievable work intervals.",
+    "randomization": "Context-independent episode-level mixing between complete candidate policies and their caps. Weights are fitted descriptively from the evaluated points; they are not a preregistered deployed policy.",
+    "geometry": "Upper boundary of the convex hull of all prespecified candidate points in a family. Each segment is a two-policy mixture. No smoothing or point removal based on unfavorable performance.",
+    "families": {
+      "oracle": ["exact_bellman"],
+      "classical_baseline_pool": ["myopic_then_emit", "fixed_round_robin", "uniform_including_emit"],
+      "myopic": ["myopic_then_emit"],
+      "fixed": ["fixed_round_robin"],
+      "uniform": ["uniform_including_emit"],
+      "seed_uniform_greedy": ["seed_uniform_greedy"],
+      "seed_uniform_stochastic": ["seed_uniform_stochastic"],
+      "seed11_greedy": ["seed11_greedy"],
+      "seed29_greedy": ["seed29_greedy"],
+      "seed47_greedy": ["seed47_greedy"],
+      "seed11_stochastic": ["seed11_stochastic"],
+      "seed29_stochastic": ["seed29_stochastic"],
+      "seed47_stochastic": ["seed47_stochastic"],
+      "learned_greedy_pool": ["seed11_greedy", "seed29_greedy", "seed47_greedy"],
+      "learned_stochastic_pool": ["seed11_stochastic", "seed29_stochastic", "seed47_stochastic"],
+      "learned_all_pool": ["seed11_greedy", "seed29_greedy", "seed47_greedy", "seed11_stochastic", "seed29_stochastic", "seed47_stochastic"]
+    },
+    "primary_comparisons": ["seed_uniform_greedy", "seed_uniform_stochastic"],
+    "secondary_comparisons": ["seed11_greedy", "seed29_greedy", "seed47_greedy", "seed11_stochastic", "seed29_stochastic", "seed47_stochastic", "learned_greedy_pool", "learned_stochastic_pool", "learned_all_pool"],
+    "comparator": "classical_baseline_pool",
+    "fixed_work_targets": [1.0, 2.0, 3.0, 4.0, 4.5, 4.75, 5.0],
+    "comparison_tolerance": 1e-12,
+    "summaries": "Use all common piecewise-linear knots to compute min/max gain, integral of gain over the common work interval, crossings, and positive/negative/tie interval lengths. This is a deterministic descriptive calculation."
+  },
+  "checks": {
+    "original_cap5_replay_tolerance": 1e-12,
+    "probability_mass_and_accounting_tolerance": 1e-12,
+    "input_integrity": "Verify source/protocol/results, final parameter bytes, and context hashes; preserve originals byte-for-byte.",
+    "failure_policy": "Write a failed attempt with error details and retain it. Do not replace failed results silently."
+  }
+}

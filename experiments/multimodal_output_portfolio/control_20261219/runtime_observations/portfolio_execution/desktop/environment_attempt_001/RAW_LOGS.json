@@ -1,0 +1,44 @@
+[
+  {
+    "filename": "ENVIRONMENT_RECEIPT.json",
+    "text": "{\n  \"schema\": \"hepta.portfolio.private-environment-preparation.v1\",\n  \"destination\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1\",\n  \"resource_limits\": {\n    \"memory.max\": \"2147483648\",\n    \"cpu.max\": \"100000 100000\"\n  },\n  \"bootstrap_python\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\",\n  \"status\": \"failed\",\n  \"scientific_execution\": false,\n  \"shared_torch_venv_modified\": false,\n  \"commands\": [\n    {\n      \"label\": \"create_venv\",\n      \"argv\": [\n        \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\",\n        \"-I\",\n        \"-B\",\n        \"-m\",\n        \"venv\",\n        \"--copies\",\n        \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv\"\n      ],\n      \"timeout_seconds\": 60,\n      \"returncode\": 0,\n      \"timed_out\": false,\n      \"stdout_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n      \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n    },\n    {\n      \"label\": \"install\",\n      \"argv\": [\n        \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python\",\n        \"-I\",\n        \"-B\",\n        \"-m\",\n        \"pip\",\n        \"--isolated\",\n        \"--disable-pip-version-check\",\n        \"install\",\n        \"--no-input\",\n        \"--no-cache-dir\",\n        \"--only-binary=:all:\",\n        \"--require-hashes\",\n        \"--no-deps\",\n        \"--index-url\",\n        \"https://pypi.org/simple\",\n        \"--requirement\",\n        \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/requirements.txt\",\n        \"--report\",\n        \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/PIP_REPORT.json\"\n      ],\n      \"timeout_seconds\": 180,\n      \"returncode\": -9,\n      \"timed_out\": true,\n      \"stdout_sha256\": \"9904b393f643c82f05fd072fed6a87b0abbaee0465b7c64863092cceda543baa\",\n      \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n    }\n  ],\n  \"error\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-desktop-ops-d85e1ddd-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/prepare_portfolio_environment.py\\\", line 83, in main\\n    command(\\\"install\\\", [python, \\\"-I\\\", \\\"-B\\\", \\\"-m\\\", \\\"pip\\\", \\\"--isolated\\\",\\n  File \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-desktop-ops-d85e1ddd-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/prepare_portfolio_environment.py\\\", line 73, in command\\n    raise RuntimeError(label + \\\" returned \\\" + str(process.returncode) + \\\"; timed_out=\\\" + str(timed_out))\\nRuntimeError: install returned -9; timed_out=True\\n\",\n  \"wall_seconds\": 185.43082860810682\n}\n",
+    "sha256": "b371c32d268e8d2bc2752d32da2e9f15010a4dd0bf7ca0ecf8249060225da7a8",
+    "size": 2863,
+    "version": "2050:59573416:2863:1797728437982573381:1797728437982573381"
+  },
+  {
+    "filename": "requirements.txt",
+    "text": "numpy==2.3.5 --hash=sha256:0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28\nscipy==1.16.3 --hash=sha256:72d1717fd3b5e6ec747327ce9bda32d5463f472c9dce9f54499e81fbd50245a1\n",
+    "sha256": "d33dface82e49ab16a1295ccf8fd908a17bb66bbfa23be786e6c12e401d036a9",
+    "size": 185,
+    "version": "2050:59566064:185:1797728257841988031:1797728257841988031"
+  },
+  {
+    "filename": "create_venv.stdout.log",
+    "text": "",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "version": "2050:59566062:0:1797728257840505316:1797728257840505316"
+  },
+  {
+    "filename": "create_venv.stderr.log",
+    "text": "",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "version": "2050:59566063:0:1797728257840505316:1797728257840505316"
+  },
+  {
+    "filename": "install.stderr.log",
+    "text": "",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "version": "2050:59573415:0:1797728437926425187:1797728437926425187"
+  },
+  {
+    "filename": "install.stdout.log",
+    "text": "Collecting numpy==2.3.5 (from -r /home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/requirements.txt (line 1))\n  Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)\n",
+    "sha256": "9904b393f643c82f05fd072fed6a87b0abbaee0465b7c64863092cceda543baa",
+    "size": 233,
+    "version": "2050:59573414:233:1797728437926425187:1797728437926425187"
+  }
+]

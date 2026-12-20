@@ -292,6 +292,8 @@ jobs:
 
       - name: Smoke test staged artifact with Cargo
         env:
+          # Check release and sandbox artifacts independently of Cargo feature unification.
+          CODEX_V8_EXPECT_SANDBOX: ${{ matrix.sandbox }}
           SANDBOX: ${{ matrix.sandbox }}
           TARGET: ${{ matrix.target }}
         shell: bash

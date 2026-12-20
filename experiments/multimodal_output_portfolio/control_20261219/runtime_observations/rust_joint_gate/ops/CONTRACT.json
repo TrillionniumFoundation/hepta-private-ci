@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.rust-joint-gate.contract.v1",
+  "source_commit": "c22c7301579ee360afff8e56850d63ab02e43f5a",
+  "source_tree": "326b5a33ff7daa958c32da9058acc8adf6c7b2d0",
+  "base_commit": "2d81f01bba8f38a687b600fe700addb8d5622686",
+  "host": "desktop",
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-c22c7301-20261219-v1",
+  "resource_limits": {
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "phase_outer_deadlines_seconds": {
+    "operations_staging": 180,
+    "prepare": 900,
+    "gates": 1800,
+    "collect": 120
+  },
+  "stable_keys": {
+    "operations_staging": "ndu-3179-joint-world-model-rust-operations-20261219-v1",
+    "prepare": "ndu-3179-joint-world-model-rust-source-c22c7301-20261219-v1",
+    "gates": "ndu-3179-joint-world-model-rust-gates-c22c7301-20261219-v1",
+    "collect": "ndu-3179-joint-world-model-rust-collect-c22c7301-20261219-v1"
+  },
+  "source_checkout": {
+    "public_repository": "https://github.com/TrillionniumFoundation/hepta-private-ci.git",
+    "depth": 2,
+    "filter": "blob:none",
+    "full_prefixes": [
+      "codex-rs/",
+      "docs/",
+      "scripts/",
+      ".cargo/"
+    ],
+    "all_root_files": true,
+    "extra_files": [
+      "experiments/multimodal_output_portfolio/control_20261219/joint_world_model_v1/DESIGN_ZH.md",
+      "experiments/multimodal_output_portfolio/control_20261219/joint_world_model_v1/PEER_REVIEW_ZH.md"
+    ],
+    "verification": "exact commit, parent, tree, eight changed paths, and all materialized Git blob identities including symlink bytes; SHA256 manifest"
+  },
+  "commands": [
+    [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-bellman-operator"
+    ],
+    [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-bellman-operator"
+    ],
+    [
+      "just",
+      "fmt",
+      "--base",
+      "2d81f01bba8f38a687b600fe700addb8d5622686"
+    ]
+  ],
+  "execution": {
+    "toolchain": "1.96.0-x86_64-unknown-linux-gnu",
+    "toolchain_installation": false,
+    "isolated_target": true,
+    "cargo_build_jobs": 1,
+    "nextest_test_threads": 1,
+    "rust_test_threads": 1,
+    "repo_profile_and_retry_defaults_preserved": true,
+    "orchestrator_test_reruns": 0,
+    "gates_attempted_in_sequence_even_after_nonzero_exit": true,
+    "no_tests_after_fix_or_fmt": true,
+    "rust_pid_manual_termination": false,
+    "timeout_implementation": "normal process_start supervisor enforces each entire phase outer deadline; no invented per-command deadlines",
+    "normal_cargo_dependency_fetches_allowed": true,
+    "scientific_portfolio_or_model_execution": false
+  },
+  "required_new_test_names": [
+    "joint_law_distinguishes_equal_marginals_with_different_nonlinear_value",
+    "joint_law_preserves_reward_dispersion_even_for_one_next_state",
+    "joint_fit_is_permutation_invariant_and_keeps_exact_thirds",
+    "joint_prediction_partitions_actions_and_abstains_on_unsupported_pairs",
+    "joint_fit_extends_the_operation_budget_and_observes_cancellation",
+    "joint_fit_preserves_existing_row_validation",
+    "verified_joint_fit_preserves_the_receipt_bound_rows"
+  ],
+  "evidence": [
+    "full checked-out source identity manifest",
+    "eight original changed file bytes",
+    "immediate pre-test full source manifest",
+    "all original command stdout and stderr",
+    "original unfiltered JUnit XML and testcase inventory",
+    "post-test, post-fix, post-fmt source manifests, binary diffs, status and changed file bytes",
+    "real cgroup before and after each command",
+    "all normal process_start/status/read receipts retained by controller",
+    "tar.xz artifact bundle with independent SHA256"
+  ],
+  "acceptance": "All three normal commands return zero; original JUnit contains all seven required new cases with no final failure/error/skipped testcase; test leaves checkout clean. Mechanical post-test edits are reported separately and are not retroactively covered by the original test run.",
+  "unknown_or_timeout_handling": "Recover only the original durable identity. Do not redispatch another key. Missing finish records do not mean not run. Collect only after authoritative terminal status; a supervisor timeout is a recorded failed/incomplete gate, not a test assertion failure.",
+  "documentation_sources": [
+    "https://nexte.st/docs/configuration/env-vars/",
+    "https://nexte.st/docs/running/"
+  ]
+}

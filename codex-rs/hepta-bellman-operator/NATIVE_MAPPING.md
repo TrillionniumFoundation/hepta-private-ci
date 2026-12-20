@@ -33,6 +33,8 @@ interpreted as the Hölder/operator qualification profile.
 | fit action-conditioned tabular dynamics | `fit_transition_model` | `src/world_model.rs` | implemented; evidence uniqueness canonical |
 | bind frozen dataset to world-model training | `verify_world_model_dataset_v2` / `fit_transition_model_verified_v2` | `src/dataset_bound.rs` | implemented |
 | predict supported transition distribution | `predict_transition` | `src/world_model.rs` | implemented |
+| fit a joint empirical outcome/next-state law | `fit_joint_transition_model_verified_v1` | `src/dataset_bound.rs`, `src/joint_world_model.rs` | source implemented; engineering qualification pending |
+| predict exact joint rows with mass 1/n | `predict_joint_transition_v1` | `src/joint_world_model.rs` | source implemented; engineering qualification pending |
 
 ## Applicability and sensor core
 
@@ -100,6 +102,22 @@ exactly to one. `predict_transition` rejects unsupported pairs rather than
 extrapolating and marks every prediction synthetic with deny-all authority.
 Synthetic predictions cannot become independent factual outcomes.
 
+`fit_joint_transition_model_verified_v1` preserves each original outcome and
+next-state pair in an immutable model. `predict_joint_transition_v1` returns
+borrowed canonical rows and an exact shared probability denominator; each row
+has numerator one. This supports empirical nonlinear joint expectations without
+re-pairing outcomes or rounding row probabilities to Q32. Equal means and equal
+next-state marginals can have different nonlinear joint values. The existing
+marginal model digests already bind the original pairs; the added interface
+exposes their numerical joint law.
+
+The verified dataset wrapper checks frozen evidence-set membership and its
+receipt. It does not rederive caller-supplied state/action/outcome fields from
+owner records. Joint fitting reuses the existing row validation and adds n
+retained-row work units to the marginal fitter's n+g units. Cancellation and the
+original deadline apply throughout. No online selection, model activation,
+Brownian innovation, physical cost or quality-vector fields are inferred.
+
 ## Authenticated qualification admission
 
 The V1 applicability and regularity functions are deterministic structural validators. They do not authenticate the caller merely because an evaluator ID or credential digest is non-zero. Qualification uses `validate_applicability_with_signed_evidence_v2` and `admit_operator_regularity_with_signed_evidence_v2`, which reuse the ledger-owned `LearningEvidenceVerifierV1`. The host supplies immutable trust state; both generator and evaluator sign the exact structural digest; principal/credential identity and controller separation are checked. The signature proves who attested exact bytes, not that the mathematical or empirical conclusion is scientifically correct.
@@ -127,7 +145,9 @@ Focused tests live in:
 - `src/lib_tests.rs`;
 - `src/reference_tests.rs`;
 - `src/learned_tests.rs`;
-- `src/world_model_tests.rs`.
+- `src/world_model_tests.rs`;
+- `src/joint_world_model_tests.rs`;
+- `src/dataset_bound_tests.rs`.
 
 Cross-crate composition is exercised by
 `../hepta-shadow-qualification/src/lane_e_closure_tests.rs`. Exact dossier IDs,

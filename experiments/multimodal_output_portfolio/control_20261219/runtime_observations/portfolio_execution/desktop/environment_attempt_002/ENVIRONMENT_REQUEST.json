@@ -1,0 +1,23 @@
+{
+  "host": "desktop",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python",
+  "args": [
+    "-I",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-direct-deps-ops-ab96da32-20261219-v2/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/prepare_portfolio_environment_v2.py",
+    "{\"destination\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2\"}"
+  ],
+  "idempotency_key": "ndu-3179-portfolio-direct-deps-prepare-20261219-v2",
+  "timeout_seconds": 330,
+  "memory_max_bytes": 2147483648,
+  "cpu_quota_percent": 100,
+  "nice": 15,
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  }
+}

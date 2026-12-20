@@ -1,0 +1,25 @@
+{
+  "host": "desktop",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python",
+  "args": [
+    "-I",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-ops-0ccc8d62-20261219-v2/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/rust_joint_gate/ops_v2/rust_gate_ops.py",
+    "collect",
+    "--operations-commit",
+    "0ccc8d62e47f3678f22cfd8ddf027ab009373cfe"
+  ],
+  "idempotency_key": "ndu-3179-joint-world-model-rust-collect-55b334de-20261219-v2",
+  "timeout_seconds": 120,
+  "memory_max_bytes": 2147483648,
+  "cpu_quota_percent": 100,
+  "nice": 15,
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "hepta-scientific-execution-resource.v1",
+  "freeze_commit": "3514fefbcb70a39af19fe09799ebb30636a2cd86",
+  "python": "3.12.3",
+  "executable": "/usr/bin/python3",
+  "source_preparation_receipt_sha256": "9ff913706084335496a1d8334d4487811429e10bbe668df60d8f6bbf33a1071f",
+  "resource_limits": {
+    "memory.max": "2147483648",
+    "cpu.max": "100000 100000"
+  },
+  "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "native_threads_before": 1,
+  "scientific_argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-actor-realizability-3514fefb-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/actor_realizability/check_actor_realizability.py",
+    "--frozen-commit",
+    "3514fefbcb70a39af19fe09799ebb30636a2cd86",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-actor-realizability-3514fefb-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/actor_realizability/RESULT_DESKTOP_V1.json"
+  ],
+  "completed": true,
+  "launcher_wall_seconds": 3.525478119030595,
+  "peak_rss_kib": 22372,
+  "native_threads_after": 1
+}

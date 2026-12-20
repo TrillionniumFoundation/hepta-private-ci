@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.ndu.episode-calibration.protocol.v1",
+  "freeze_state": "written before first scientific execution",
+  "baseline_commit": "1d09b070c5e15400890483171d53275154f5d289",
+  "scope": "Existing finite contexts, fixed complete candidates and fresh simulated episodes; no new-input generalization or media training",
+  "inputs": {
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "constrained_generation.py": "3b25d38fdd6b3cd99a9bd04ddb5477ee93c8a6f4d1cc8e33e2185a9619dac041",
+    "CONSTRAINED_RESULTS.json": "f14260050044e147c5b4212b80a29c4e7b5782e0d39f6f06fbb3e2209bb520ef",
+    "ROBUSTNESS_RESULTS.json": "b454ae926656babdf624c284aca35a37f9615b884f648b8a42e843c1c522fda3"
+  },
+  "core_sha256": "cced9180d53ac5c7a2615deb6e3f6ea97eb08e0978d76328f9c556ec86d8db56",
+  "source_files": [
+    "calibration_core.py",
+    "run_calibration.py",
+    "PROTOCOL.json",
+    "THEORY_ZH.md"
+  ],
+  "context_count": 128,
+  "context_seed": 202612142,
+  "context_sha256": "dc7ecb46903907fe65d2f0223292faba818a352b4e5b4c033cedae189bd4d2de",
+  "node_count": 321,
+  "horizon": 4,
+  "modeled_budget": 5,
+  "quality_integer_threshold": 40,
+  "maximum_failure_probability": "1/10",
+  "eta": 2,
+  "candidate_count": 150,
+  "candidate_order": "Saved expected, saved entropic when originally optimal, then nominal-quality policy; unavailable candidates retained explicitly",
+  "sample_sizes": [
+    8192,
+    32768
+  ],
+  "sample_plan": "One 32768-by-4-by-2 integer draw block per candidate; first 8192 is the registered shared prefix, no adaptive stopping",
+  "episode_seed": 2026121941,
+  "generator": "NumPy PCG64 SeedSequence([episode_seed, context_index, within_context_candidate_index])",
+  "cdf_bits": 40,
+  "cdf_law": "Represent each original float64 word as an exact rational, normalize with a common power-of-two integer denominator, then floor cumulative mass times 2^40. The last CDF is exactly 2^40 and structural zero counts remain zero.",
+  "reward": "quality integer /100 minus integer action counts times exact rationals of original float64 prices, minus exact rational of original float64 emission price",
+  "reward_bounds": [
+    "-2/5",
+    "1"
+  ],
+  "moment_proxy_bounds": [
+    "13/100",
+    "223/100"
+  ],
+  "exp_bits": 128,
+  "exp_terms": 48,
+  "exp_method": "Integer outward Taylor partial sum, geometric tail and reciprocal for negative arguments; gates use exact rational upper proxy",
+  "alpha": "1/20",
+  "simultaneous_one_sided_bounds": 900,
+  "hoeffding_log_upper": 10,
+  "radius_decimal_grid": 1000000000000,
+  "coverage": "Three one-sided bounds per candidate per predetermined look. Use union bound; independence required within each candidate, not between looks/candidates",
+  "mixture": "Root randomization over fixed complete policies; exact rational LP vertex enumeration; selection uses confidence bounds alone",
+  "population": "Integer forward mass with terminal denominator 2^(cdf_bits*(2*horizon+1)); not used to choose candidates or weights",
+  "lp_tolerance": 1e-09,
+  "lp_method": "highs-ds",
+  "limits": {
+    "wall_seconds": 300,
+    "process_memory_bytes": 2147483648,
+    "expected_artifact_max_bytes": 33554432
+  },
+  "retention": "All 128 contexts, 150 candidates, both looks, terminal histograms, exact populations/bounds/weights, all LP statuses and failed attempts; lossless gzip",
+  "reporting": "Confidence violations recorded, not hidden or used for rerunning. CE logarithms are display only. Means refer to each look qualified subset",
+  "execution_priority": "hepta-runtime Colab CPU, Kaggle if usable, available CPU fallback with actual runtime identity",
+  "source_binding": "Before scientific execution compare every source_files byte sequence with git show freeze_commit:path; all original inputs also have frozen SHA256."
+}

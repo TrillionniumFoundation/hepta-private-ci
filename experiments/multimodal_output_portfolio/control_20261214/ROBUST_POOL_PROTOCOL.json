@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.research.public-lottery-robust-pool.protocol.v1",
+  "date": "2026-12-14",
+  "freeze_state": "written_and_hashed_before_first_execution",
+  "followup": "Proposed after observing transition-robustness diagnostics. Same original contexts; not a fresh generalization evaluation.",
+  "dependencies": {
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+    "constrained_generation.py": "3b25d38fdd6b3cd99a9bd04ddb5477ee93c8a6f4d1cc8e33e2185a9619dac041",
+    "CONSTRAINED_RESULTS.json": "f14260050044e147c5b4212b80a29c4e7b5782e0d39f6f06fbb3e2209bb520ef",
+    "transition_robustness.py": "3b2aea3dd0acaf83714eb8b1121ad52301cad14bb70f44d88d5c0e84a31cfbb0",
+    "ROBUSTNESS_RESULTS.json": "b454ae926656babdf624c284aca35a37f9615b884f648b8a42e843c1c522fda3"
+  },
+  "contexts": {
+    "count": 128,
+    "seed": 202612142,
+    "sha256": "dc7ecb46903907fe65d2f0223292faba818a352b4e5b4c033cedae189bd4d2de"
+  },
+  "deltas": [
+    0.0,
+    0.001,
+    0.01,
+    0.05
+  ],
+  "cap": 5,
+  "horizon": 4,
+  "quality_percent_threshold": 40,
+  "failure_budget": 0.1,
+  "eta": 2.0,
+  "candidate_order": [
+    "saved_expected",
+    "saved_entropic",
+    "robust_quality"
+  ],
+  "candidate_refs": {
+    "saved_expected": "CONSTRAINED_RESULTS.json attempts[0] contexts[index].profiles.expected.policy",
+    "saved_entropic": "CONSTRAINED_RESULTS.json attempts[0] contexts[index].profiles.entropic.policy",
+    "robust_quality": "ROBUSTNESS_RESULTS.json attempts[0] reachability[matching delta].actions[context index], indexed by remaining horizon minus one and current quality state"
+  },
+  "availability": "Original 117 infeasible contexts have no executable saved expected/entropic controller: mark those candidates unavailable, never replace them or fabricate zero values. The robust-quality controller is available in every context/delta. Retain all 128*4 pool records.",
+  "uncertainty": "Same closed fixed-original-support TV balls, rectangular in time/augmented state/action and revealed candidate id. Nature sees the root lottery outcome and later realized actions. Root sampling distribution is fixed, independent of nature, and not itself perturbed.",
+  "candidate_metrics": {
+    "F": "Maximum terminal quality failure probability.",
+    "L": "Minimum expected complete net return R=quality/100-counts dot prices-emission price.",
+    "M": "Maximum expected exp(-2R), computed on the cumulative-count augmented state.",
+    "nature": "Each criterion has its own worst-case kernel; do not assert a shared joint extremizer."
+  },
+  "pool_problem": {
+    "constraints": "w>=0, sum w=1 over available candidates, sum w*F<=0.1",
+    "expected": "Maximize sum w*L",
+    "entropic": "Minimize sum w*M, then CE=-log(sum w*M)/2; do not average candidate CEs.",
+    "meaning": "Optimal only within this fixed public-lottery candidate pool. Every selected full controller keeps the original pathwise cap. Lottery/runtime routing overhead is outside modeled work."
+  },
+  "enumeration": {
+    "vertices": "All feasible single candidates and all feasible two-candidate intersections F dot w=0.1; equal-F pairs need no new vertex.",
+    "tie_rule": "First maximizing/minimizing enumerated candidate within objective tolerance 1e-12; singles in registered candidate order, pairs lexicographic.",
+    "feasibility_tolerance": 1e-10
+  },
+  "independent_solver": {
+    "method": "scipy.optimize.linprog highs-ds",
+    "problems": "Every context*delta*both objectives, including infeasible pools.",
+    "options": {
+      "primal_feasibility_tolerance": 1e-09,
+      "dual_feasibility_tolerance": 1e-09
+    },
+    "objective_tolerance": 1e-08,
+    "saved_certificates": "Save primal weights, inequality/equality duals, reduced costs, stationarity, primal/dual feasibility, complementary slackness and gap for every optimal small LP; retain infeasible and unknown statuses."
+  },
+  "verification": {
+    "numeric_tolerance": 1e-10,
+    "nominal_tolerance": 1e-12,
+    "checks": [
+      "candidate backward versus independent adversarial forward for F/L/M",
+      "original candidate F/L replay against robustness results",
+      "quality candidate F replay against robust reachability guarantee",
+      "delta0 original expected and entropic optimal objectives",
+      "vertex enumeration versus LP including dual residual",
+      "mixed failure budget and complete-root-lottery expected/moment accounting",
+      "pool feasibility versus robust-quality feasibility",
+      "unchanged pathwise cap and input bytes"
+    ]
+  },
+  "output": "Save candidate availability, F/L/M, profile-specific optimal weights, immutable candidate refs, robust metrics and signed utility costs of repair and total loss from nominal. Preserve all 117 original infeasible contexts, all negative and unknown results, and failed attempts. No new CI.",
+  "limits": {
+    "source_lines": 300,
+    "results_bytes_per_blob": 512000,
+    "training_updates": 0,
+    "original_LP_resolves": 0
+  },
+  "entropic_scope": "The old fixed eta=2 complete-terminal exponential-moment profile, with policy randomness inside the initial CE. This is not the later variable-eta/discount MONOTONE recursive profile."
+}

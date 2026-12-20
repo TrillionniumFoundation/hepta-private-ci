@@ -51,7 +51,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies
+          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.test_run_nextest.FilterMetadataStrategyTests
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
           python3 .github/scripts/test_hepta_blocking_ci_fanin.py
           python3 .github/scripts/test_hepta_runner_disk.py
@@ -140,9 +140,10 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
     runs-on: ubuntu-24.04
-    # The full-workspace fallback retains one feature-unified test run on shard 0.
-    # Allow its cold helper and test compilation without changing per-test limits.
-    timeout-minutes: ${{ matrix.shard == 0 && 120 || 40 }}
+    # Every fallback shard preserves the full Cargo feature graph before
+    # partitioning test cases. Keep the existing 3600s command deadline;
+    # allow the same checkout/preparation/artifact budget on all four runners.
+    timeout-minutes: 120
     env:
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"
@@ -178,6 +179,13 @@ jobs:
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
           tool: just@1.51.0,nextest@0.9.103
+      - name: Prepare the pinned toolchain before the bounded partition fixture
+        if: matrix.shard == 0
+        working-directory: codex-rs
+        run: rustup show active-toolchain
+      - name: Verify real nextest workspace partitions and empty buckets
+        if: matrix.shard == 0
+        run: python3 scripts/tests/verify_hepta_full_workspace_partition.py
       - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
       - run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
       - name: Resolve verified V8 artifacts for affected host crates
@@ -188,6 +196,8 @@ jobs:
 
       - name: Test this shard of the exact affected owners and reverse consumers
         env:
+          # hepta_ci_v8 resolves the verified ptrcomp_sandbox_release pair.
+          CODEX_V8_EXPECT_SANDBOX: "true"
           SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}

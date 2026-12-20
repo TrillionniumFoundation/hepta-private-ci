@@ -1,0 +1,248 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (<runtime-task>/crate-workspace-v1/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling typenum v1.20.0
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.22
+   Compiling version_check v0.9.5
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+   Compiling cfg-if v1.0.4
+   Compiling zeroize v1.9.1
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+   Compiling generic-array v0.14.7
+   Compiling shlex v1.3.0
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+   Compiling find-msvc-tools v0.1.9
+   Compiling const-oid v0.10.2
+   Compiling cc v1.2.55
+   Compiling semver v1.0.27
+   Compiling hybrid-array v0.4.15
+   Compiling rustc_version v0.4.1
+   Compiling der v0.8.2
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.0
+   Compiling serde_core v1.0.229
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling curve25519-dalek v5.1.0
+   Compiling sha2-asm v0.6.4
+   Compiling syn v2.0.117
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#sha2-asm@0.6.4` which wasn't produced by cargo metadata
+   Compiling digest v0.11.3
+   Compiling spki v0.8.1
+   Compiling rustix v1.1.6
+   Compiling cpufeatures v0.3.0
+   Compiling zmij v1.0.19
+   Compiling pkcs8 v0.11.0
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata
+   Compiling digest v0.10.7
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@5.1.0` which wasn't produced by cargo metadata
+   Compiling syn v3.0.3
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.157
+   Compiling subtle v2.6.1
+   Compiling signature v3.0.0
+   Compiling linux-raw-sys v0.12.1
+   Compiling cpufeatures v0.2.17
+   Compiling bitflags v2.13.2
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.229
+   Compiling ed25519 v3.0.0
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+   Compiling sha2 v0.11.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling itoa v1.0.17
+   Compiling memchr v2.8.1
+   Compiling ed25519-dalek v3.0.0
+   Compiling codex-hepta-types v0.0.0 (<runtime-task>/crate-workspace-v1/codex-rs/hepta-types)
+   Compiling codex-hepta-contracts v0.0.0 (<runtime-task>/crate-workspace-v1/codex-rs/hepta-contracts)
+   Compiling libc v0.2.186
+   Compiling getrandom v0.4.3
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.3` which wasn't produced by cargo metadata
+   Compiling yansi v1.0.1
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+   Compiling fastrand v2.5.0
+   Compiling diff v0.1.13
+   Compiling once_cell v1.21.4
+   Compiling pretty_assertions v1.4.1
+   Compiling tempfile v3.27.0
+   Compiling codex-hepta-ndu v0.0.0 (<runtime-task>/crate-workspace-v1/codex-rs/hepta-ndu)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 29.18s
+────────────
+ Nextest run ID b52ac2e4-6709-4843-92a8-a6299c88decc with nextest profile: local
+    Starting 166 tests across 7 binaries
+        PASS [   0.008s] (  1/166) codex-hepta-ndu covariance::tests::zero_cross_moment_returns_zero_sensitivity
+        PASS [   0.008s] (  2/166) codex-hepta-ndu covariance::tests::rejects_singular_indefinite_ill_conditioned_and_collapsed_covariance
+        PASS [   0.008s] (  3/166) codex-hepta-ndu coefficient_profile::tests::expired_coefficient_profile_rejects_projection
+        PASS [   0.008s] (  4/166) codex-hepta-ndu covariance::tests::admission_binds_units_convention_and_bounds_without_silent_migration
+        PASS [   0.008s] (  5/166) codex-hepta-ndu evaluator::tests::candidate_support_digest_binds_organ_and_contribution_semantics
+        PASS [   0.008s] (  6/166) codex-hepta-ndu evaluator::tests::registered_scalarization_produces_advisory_recommendation
+        PASS [   0.009s] (  7/166) codex-hepta-ndu evaluator::tests::infeasible_abstain_is_rejected_before_any_recommendation
+        PASS [   0.009s] (  8/166) codex-hepta-ndu coefficient_profile::tests::coefficient_profile_binds_covariance_conversion_units_and_dimensions
+        PASS [   0.010s] (  9/166) codex-hepta-ndu covariance::tests::scaled_covariance_recovers_three_instead_of_six_and_converts_microseconds
+        PASS [   0.014s] ( 10/166) codex-hepta-ndu evaluator::tests::pareto_tolerance_is_digest_bound_and_changes_dominance
+        PASS [   0.009s] ( 11/166) codex-hepta-ndu evaluator::tests::policy_digest_is_permutation_invariant
+        PASS [   0.022s] ( 12/166) codex-hepta-ndu generation_control::tests::rare_infeasible_successor_is_not_hidden_by_mean_budget
+        PASS [   0.022s] ( 13/166) codex-hepta-ndu feedback_generation::tests::reserve_and_depth_limits_override_higher_refinement_values
+        PASS [   0.022s] ( 14/166) codex-hepta-ndu generation_control::tests::malformed_laws_and_unbounded_work_fail_before_solving
+        PASS [   0.023s] ( 15/166) codex-hepta-ndu evaluator::tests::non_dominated_candidates_without_scalarization_require_slow_path
+        PASS [   0.023s] ( 16/166) codex-hepta-ndu feedback_generation::tests::finite_values_fixed_costs_and_snapshots_are_checked_before_mutation
+        PASS [   0.023s] ( 17/166) codex-hepta-ndu generation_control::tests::entropic_utility_changes_action_and_has_stable_mean_limit
+        PASS [   0.024s] ( 18/166) codex-hepta-ndu evaluator::tests::policy_selects_axis_specific_aggregation_instead_of_implicit_sum
+        PASS [   0.024s] ( 19/166) codex-hepta-ndu evaluator::tests::hard_violation_is_filtered_before_utility
+        PASS [   0.024s] ( 20/166) codex-hepta-ndu feedback_generation::tests::bounded_protocol_rejects_oversized_and_unfinished_sessions
+        PASS [   0.024s] ( 21/166) codex-hepta-ndu evaluator::tests::missing_uncertainty_axis_is_unavailable
+        PASS [   0.024s] ( 22/166) codex-hepta-ndu evaluator::tests::missing_required_contribution_is_not_treated_as_zero
+        PASS [   0.024s] ( 23/166) codex-hepta-ndu fixed::tests::multiplication_rounds_half_to_even_for_positive_and_negative_values
+        PASS [   0.024s] ( 24/166) codex-hepta-ndu covariance::tests::identity_covariance_reduces_to_cross_moment_over_dt
+        PASS [   0.011s] ( 25/166) codex-hepta-ndu covariance::tests::sample_preflight_rejects_nonfinite_shape_overflow_and_mixed_conditioning
+        PASS [   0.012s] ( 26/166) codex-hepta-ndu feedback_generation::tests::observed_feedback_drives_charged_actions_and_terminal_sealing
+        PASS [   0.025s] ( 27/166) codex-hepta-ndu generation_control::tests::two_step_complementarity_overcomes_negative_immediate_gain
+        PASS [   0.012s] ( 28/166) codex-hepta-ndu covariance::tests::centers_both_terms_and_recovers_correlated_goldens
+        PASS [   0.012s] ( 29/166) codex-hepta-ndu evaluator::tests::require_equal_aggregation_rejects_conflicting_owners
+        PASS [   0.026s] ( 30/166) codex-hepta-ndu feedback_generation::tests::persistent_protocol_executes_feedback_before_next_choice
+        PASS [   0.026s] ( 31/166) codex-hepta-ndu coefficient_profile::tests::q24_projection_requires_exact_covariance_provenance
+        PASS [   0.014s] ( 32/166) codex-hepta-ndu feedback_generation::tests::emission_wins_small_ties_independent_of_table_order
+        PASS [   0.033s] ( 33/166) codex-hepta-ndu evaluator::tests::scalarization_digest_is_computed_from_canonical_inputs
+        PASS [   0.020s] ( 34/166) codex-hepta-ndu generation_rollout::tests::modeled_units_and_physical_time_have_independent_hard_ceilings
+        PASS [   0.010s] ( 35/166) codex-hepta-ndu group::tests::trace_identity_and_generation_mismatch_fail_closed
+        PASS [   0.010s] ( 36/166) codex-hepta-ndu group::tests::stable_group_ids_reject_control_and_noncanonical_tokens
+        PASS [   0.010s] ( 37/166) codex-hepta-ndu hardening::tests::authoritative_hierarchy_allows_siblings_from_one_snapshot
+        PASS [   0.010s] ( 38/166) codex-hepta-ndu hardening::tests::learned_promotion_contract_is_explicitly_evidence_gated
+        PASS [   0.010s] ( 39/166) codex-hepta-ndu information_action::tests::original_graph_solver_agrees_on_fee_placement
+        PASS [   0.013s] ( 40/166) codex-hepta-ndu group::tests::owner_bound_advisory_rejects_different_owner_fields
+        PASS [   0.011s] ( 41/166) codex-hepta-ndu generation_rollout::tests::exact_abstain_is_required_and_cannot_be_a_hidden_generation
+        PASS [   0.022s] ( 42/166) codex-hepta-ndu generation_rollout::tests::high_utility_cannot_override_missing_required_output_or_hard_violation
+        PASS [   0.012s] ( 43/166) codex-hepta-ndu generation_rollout::tests::fabricated_zero_time_and_duplicate_support_are_not_admitted
+        PASS [   0.023s] ( 44/166) codex-hepta-ndu generation_rollout::tests::transport_rejects_ambiguous_numbers_extra_fields_and_empty_rows
+        PASS [   0.012s] ( 45/166) codex-hepta-ndu group::tests::bound_preflight_rejects_mismatched_current_owner_or_decision
+        PASS [   0.012s] ( 46/166) codex-hepta-ndu hardening::tests::v1_migration_requires_durable_artifact_resolution
+        PASS [   0.011s] ( 47/166) codex-hepta-ndu information_action::tests::overflowing_utility_difference_is_unknown_and_not_a_plan
+        PASS [   0.013s] ( 48/166) codex-hepta-ndu hardening::tests::catalog_replay_precedes_current_revocation_state
+        PASS [   0.023s] ( 49/166) codex-hepta-ndu generation_rollout::tests::completed_joint_rollout_reaches_actual_policy_bound_owner
+        PASS [   0.017s] ( 50/166) codex-hepta-ndu group::tests::positive_continuation_is_selected
+        PASS [   0.027s] ( 51/166) codex-hepta-ndu group::tests::missing_abstain_and_zero_digest_fail_closed
+        PASS [   0.027s] ( 52/166) codex-hepta-ndu group::tests::non_positive_continuation_abstains
+        PASS [   0.027s] ( 53/166) codex-hepta-ndu generation_control::tests::values_are_monotone_in_budget_and_horizon
+        PASS [   0.017s] ( 54/166) codex-hepta-ndu information_action::tests::certain_fee_is_not_scaled_by_stored_branch_mass
+        PASS [   0.027s] ( 55/166) codex-hepta-ndu group::tests::duplicate_cell_observations_fail_closed
+        PASS [   0.019s] ( 56/166) codex-hepta-ndu information_action::tests::no_implicit_multi_axis_scalarization_or_law_average
+        PASS [   0.029s] ( 57/166) codex-hepta-ndu group::tests::legal_abstain_with_higher_net_prevents_worse_positive_continuation
+        PASS [   0.018s] ( 58/166) codex-hepta-ndu generation_rollout::tests::replay_is_deterministic_but_changed_execution_changes_native_receipt
+        PASS [   0.017s] ( 59/166) codex-hepta-ndu information_action::tests::same_policy_two_law_keep_is_gross_only_and_gain_must_cover_every_law
+        PASS [   0.017s] ( 60/166) codex-hepta-ndu group::tests::bound_preflight_accepts_only_a_positive_fitting_continuation_quote
+        PASS [   0.020s] ( 61/166) codex-hepta-ndu hardening::tests::authoritative_hierarchy_rejects_non_adjacent_ancestor_updates
+        PASS [   0.021s] ( 62/166) codex-hepta-ndu hardening::tests::projection_kind_scopes_selection_and_revocation
+        PASS [   0.019s] ( 63/166) codex-hepta-ndu information_action::tests::positive_planning_fee_breaks_single_state_free_keep_guarantee
+        PASS [   0.031s] ( 64/166) codex-hepta-ndu group::tests::exhausted_budget_is_aggregated_across_distinct_cells
+        PASS [   0.021s] ( 65/166) codex-hepta-ndu information_action::tests::exact_backup_does_not_round_away_half_a_q32_unit
+        PASS [   0.021s] ( 66/166) codex-hepta-ndu information_action::tests::phase_cannot_mix_new_model_or_units_under_the_original_intent
+        PASS [   0.033s] ( 67/166) codex-hepta-ndu group::tests::malformed_abstain_net_cannot_hide_behind_positive_continuation
+        PASS [   0.023s] ( 68/166) codex-hepta-ndu information_action::tests::missing_units_normalization_or_price_never_becomes_zero_cost
+        PASS [   0.021s] ( 69/166) codex-hepta-ndu information_action::tests::stale_theta_or_accounting_contract_abstains_before_spending
+        PASS [   0.024s] ( 70/166) codex-hepta-ndu group::tests::bound_preflight_at_the_ceiling_accepts_only_zero_cost_abstention
+        PASS [   0.020s] ( 71/166) codex-hepta-ndu information_action::tests::successful_inverse_adds_its_cost_and_does_not_erase_failed_plan
+        PASS [   0.036s] ( 72/166) codex-hepta-ndu covariance::tests::external_moments_are_revalidated_and_actual_values_are_digest_bound
+        PASS [   0.011s] ( 73/166) codex-hepta-ndu preference::tests::already_converged_solve_is_revision_stable_no_op
+        PASS [   0.010s] ( 74/166) codex-hepta-ndu projection_journal::tests::live_selection_and_revocation_require_a_recorded_projection
+        PASS [   0.036s] ( 75/166) codex-hepta-ndu group::tests::candidate_set_digest_is_bound_and_deterministic
+        PASS [   0.010s] ( 76/166) codex-hepta-ndu preference::tests::one_subject_cannot_select_two_artifacts_in_one_generation
+        PASS [   0.011s] ( 77/166) codex-hepta-ndu projection_journal::tests::truncation_and_tampering_fail_closed
+        PASS [   0.012s] ( 78/166) codex-hepta-ndu projection_journal::tests::identity_replay_is_idempotent_and_drift_conflicts
+        PASS [   0.011s] ( 79/166) codex-hepta-ndu projection_journal::tests::reopen_rejects_well_hashed_selection_without_projection
+        PASS [   0.039s] ( 80/166) codex-hepta-ndu generation_control::tests::tied_refinement_keeps_emit_and_queries_do_not_extrapolate
+        PASS [   0.039s] ( 81/166) codex-hepta-ndu group::tests::owner_bound_advisory_preserves_the_existing_v1_receipt
+        PASS [   0.028s] ( 82/166) codex-hepta-ndu group::tests::equal_net_preference_fails_closed_to_abstain
+        PASS [   0.039s] ( 83/166) codex-hepta-ndu covariance::tests::full_pilot_dimensions_solve_multiple_utilities
+        PASS [   0.039s] ( 84/166) codex-hepta-ndu group::tests::existing_resource_use_at_the_ceiling_only_advises_abstention
+        PASS [   0.039s] ( 85/166) codex-hepta-ndu generation_rollout::tests::frozen_scope_pins_and_per_row_scope_digest_reject_transplants
+        PASS [   0.014s] ( 86/166) codex-hepta-ndu preference::tests::damped_preference_update_emits_local_solver_receipts
+        PASS [   0.011s] ( 87/166) codex-hepta-ndu projection_journal::tests::revocation_is_scoped_to_objective_and_subject
+        PASS [   0.011s] ( 88/166) codex-hepta-ndu projection_journal::tests::revocation_prevents_projection_resurrection
+        PASS [   0.015s] ( 89/166) codex-hepta-ndu preference::tests::unrelated_hierarchy_updates_can_share_generation
+        PASS [   0.015s] ( 90/166) codex-hepta-ndu preference::tests::impossible_local_receipt_invariants_are_rejected
+        PASS [   0.017s] ( 91/166) codex-hepta-ndu preference::tests::eta_outside_registered_bounds_fails
+        PASS [   0.011s] ( 92/166) codex-hepta-ndu protocol::tests::zero_context_digest_rejects_before_protocol_publication
+        PASS [   0.018s] ( 93/166) codex-hepta-ndu information_action::tests::unknown_outcome_is_not_refunded_replayed_or_called_free_abstain
+        PASS [   0.012s] ( 94/166) codex-hepta-ndu recursive::tests::actual_numbers_and_preference_revision_are_digest_bound
+        PASS [   0.018s] ( 95/166) codex-hepta-ndu projection_journal::tests::reopen_rejects_well_hashed_revocation_without_projection
+        PASS [   0.017s] ( 96/166) codex-hepta-ndu preference::tests::iteration_exhaustion_is_unavailable
+        PASS [   0.015s] ( 97/166) codex-hepta-ndu projection_journal::tests::successful_selection_replay_survives_later_revocation
+        PASS [   0.011s] ( 98/166) codex-hepta-ndu recursive::tests::horizon_is_bounded
+        PASS [   0.011s] ( 99/166) codex-hepta-ndu recursive::tests::malformed_numerical_domain_is_rejected
+        PASS [   0.018s] (100/166) codex-hepta-ndu preference::tests::preference_dimension_and_value_bounds_fail_at_boundary
+        PASS [   0.014s] (101/166) codex-hepta-ndu recursive::tests::missing_outcome_or_context_never_becomes_zero_reward
+        PASS [   0.014s] (102/166) codex-hepta-ndu recursive::tests::order_and_event_identity_are_validated
+        PASS [   0.020s] (103/166) codex-hepta-ndu preference::tests::parent_and_child_updates_cannot_share_generation
+        PASS [   0.014s] (104/166) codex-hepta-ndu recursive::tests::replay_is_exact_and_input_is_immutable
+        PASS [   0.015s] (105/166) codex-hepta-ndu recursive::tests::negative_utility_uses_signed_rounding
+        PASS [   0.018s] (106/166) codex-hepta-ndu protocol::tests::solver_receipt_cannot_be_rebound_to_another_subject
+        PASS [   0.013s] (107/166) codex-hepta-ndu recursive::tests::reproduces_ndu_gv_001_exact_q32_backward_values
+        PASS [   0.025s] (108/166) codex-hepta-ndu projection_journal::tests::projection_journal_round_trips_and_restores_selection
+        PASS [   0.041s] (109/166) codex-hepta-ndu information_action::tests::cost_overrun_is_observed_not_clipped_and_fences_new_reservations
+        PASS [   0.021s] (110/166) codex-hepta-ndu protocol::tests::local_step_requires_complete_context_before_protocol_publication
+        PASS [   0.009s] (111/166) codex-hepta-ndu shadow_system2::tests::safe_request_holds_without_spending_budget
+        PASS [   0.010s] (112/166) codex-hepta-ndu shadow_system2::tests::depth_projection_never_emits_negative_risk_or_uncertainty
+        PASS [   0.010s] (113/166) codex-hepta-ndu sngr_affine_shadow::tests::negative_slope_and_intercept_keep_interface_continuity
+        PASS [   0.012s] (114/166) codex-hepta-ndu recursive::tests::unit_discount_is_allowed_only_as_finite_horizon_arithmetic
+        PASS [   0.011s] (115/166) codex-hepta-ndu sngr_affine_shadow::tests::native_conditional_z_regression_matches_affine_diffusion_sensitivity
+        PASS [   0.011s] (116/166) codex-hepta-ndu shadow_system2::tests::receipt_digest_is_replayable_and_policy_bound
+        PASS [   0.012s] (117/166) codex-hepta-ndu recursive::tests::wide_intermediate_projection_does_not_overflow_i64
+        PASS [   0.012s] (118/166) codex-hepta-ndu shadow_system2::tests::exhausted_budget_abstains_when_threshold_remains_unsafe
+        PASS [   0.011s] (119/166) codex-hepta-ndu shadow_system2::tests::exhausted_depth_abstains_without_budget_mutation
+        PASS [   0.013s] (120/166) codex-hepta-ndu shadow_system2::tests::high_uncertainty_spends_one_bounded_step
+        PASS [   0.013s] (121/166) codex-hepta-ndu recursive::tests::utility_projection_is_explicit_and_counted
+        PASS [   0.013s] (122/166) codex-hepta-ndu recursive::tests::zero_discount_discards_continuation
+        PASS [   0.014s] (123/166) codex-hepta-ndu shadow_system2::tests::shadow_identifiers_reject_controls_separators_and_unicode
+        PASS [   0.013s] (124/166) codex-hepta-ndu sngr_affine_shadow::tests::fail_closed_on_bad_inputs_instead_of_nan_receipts
+        PASS [   0.014s] (125/166) codex-hepta-ndu scoring::tests::mixed_direction_dominance_is_irreflexive_transitive_and_has_maximal_elements
+        PASS [   0.016s] (126/166) codex-hepta-ndu sngr_affine_shadow::tests::local_existence_does_not_certify_global_existence
+        PASS [   0.016s] (127/166) codex-hepta-ndu sngr_affine_shadow::tests::local_terminal_reset_has_zero_terminal_error_but_fails_gluing
+        PASS [   0.017s] (128/166) codex-hepta-ndu sngr_affine_shadow::tests::one_shot_and_ten_short_slices_agree_with_nonzero_intercept
+        PASS [   0.010s] (129/166) codex-hepta-ndu z_conversion::tests::coordinate_profile_digest_binds_transform_and_convention
+        PASS [   0.010s] (130/166) codex-hepta-ndu sngr_graph_shadow::tests::rejects_cycle_even_through_ignored_branch
+        PASS [   0.011s] (131/166) codex-hepta-ndu sngr_graph_shadow::tests::malformed_illegal_actions_are_rejected_before_scoring
+        PASS [   0.010s] (132/166) codex-hepta-ndu z_conversion::tests::conversion_rejects_wrong_shape_nonfinite_bound_and_missing_source_identity
+        PASS [   0.011s] (133/166) codex-hepta-ndu sngr_graph_shadow::tests::rejects_malformed_chance_even_for_zero_probability_missing_target
+        PASS [   0.011s] (134/166) codex-hepta-ndu sngr_graph_shadow::tests::maximize_legal_controls_but_integrate_chance
+        PASS [   0.011s] (135/166) codex-hepta-ndu sngr_graph_shadow::tests::receipts_are_deterministic_data_only_and_bind_policy_revision
+        PASS [   0.011s] (136/166) codex-hepta-ndu sngr_graph_shadow::tests::reject_missing_root_broken_edges_and_node_limit
+        PASS [   0.020s] (137/166) codex-hepta-ndu sngr_affine_shadow::tests::correct_continuation_recovers_global_two_slice_solution
+        PASS [   0.013s] (138/166) codex-hepta-ndu sngr_graph_shadow::tests::value_graph_depth_is_explicitly_bounded
+        PASS [   0.020s] (139/166) codex-hepta-ndu shadow_system2::tests::malformed_provenance_fails_closed
+        PASS [   0.012s] (140/166) codex-hepta-ndu sngr_affine_shadow::tests::synthetic_receipts_replay_without_runtime_authority
+        PASS [   0.014s] (141/166) codex-hepta-ndu sngr_graph_shadow::tests::mask_and_order_do_not_allow_illegal_policies
+        PASS [   0.013s] (142/166) codex-hepta-ndu z_conversion::tests::original_coordinates_quantize_q24_with_nearest_ties_even
+        PASS [   0.013s] (143/166) codex-hepta-ndu z_conversion::tests::whitened_head_is_converted_back_to_original_increment_coordinates
+        PASS [   0.014s] (144/166) codex-hepta-ndu sngr_affine_shadow::tests::rejects_zero_and_crossed_decoupling_denominators
+        PASS [   0.014s] (145/166) codex-hepta-ndu sngr_graph_shadow::tests::exact_dag_sharing_memoizes_one_descendant
+        PASS [   0.009s] (146/166) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio::tests::finite_complete_tables_and_order_independent_ties
+        PASS [   0.015s] (147/166) codex-hepta-ndu sngr_graph_shadow::tests::tie_breaks_by_name_even_when_edge_order_reverses
+        PASS [   0.014s] (148/166) codex-hepta-ndu sngr_graph_shadow::tests::cached_unreachable_branches_still_count_towards_the_depth_limit
+        PASS [   0.009s] (149/166) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio_protocol::tests::profiles_and_committed_action_order_cannot_be_replaced
+        PASS [   0.014s] (150/166) codex-hepta-ndu z_conversion::tests::profile_admission_rejects_ambiguous_or_singular_coordinate_conventions
+        PASS [   0.009s] (151/166) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio::tests::native_selects_each_modality_and_requires_isolated_feedback
+        PASS [   0.009s] (152/166) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio::tests::committed_plan_is_immutable_and_emission_seals
+        PASS [   0.011s] (153/166) codex-hepta-ndu::generation_control_feedback solved_complementary_refinements_charge_before_feedback_and_seal_joint_outputs
+        PASS [   0.011s] (154/166) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio_protocol::tests::bounded_and_unfinished_protocols_fail
+        PASS [   0.011s] (155/166) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio_protocol::tests::persistent_protocol_binds_updates_budget_outputs_and_sequence
+        PASS [   0.029s] (156/166) codex-hepta-ndu scoring::tests::cyclic_tolerance_counterexample_retains_frontier_in_every_input_order
+        PASS [   0.072s] (157/166) codex-hepta-ndu projection_store::tests::symlinked_root_lock_and_journal_paths_fail_closed
+        PASS [   0.081s] (158/166) codex-hepta-ndu projection_store::tests::concurrent_writer_is_rejected_while_owner_lock_is_live
+        PASS [   0.093s] (159/166) codex-hepta-ndu projection_store::tests::stale_uncommitted_temp_image_is_discarded_before_recovery
+        PASS [   0.145s] (160/166) codex-hepta-ndu owner::tests::owner_freezes_policy_and_evaluates_without_caller_supplied_relaxations
+        PASS [   0.213s] (161/166) codex-hepta-ndu projection_store::tests::older_valid_backup_cannot_remove_a_later_revocation
+        PASS [   0.213s] (162/166) codex-hepta-ndu projection_store::tests::durable_writer_round_trips_selected_and_revoked_state
+        PASS [   0.227s] (163/166) codex-hepta-ndu owner::tests::exact_signed_binding_is_required_for_durable_mutation
+        PASS [   0.233s] (164/166) codex-hepta-ndu projection_store::tests::backup_restore_is_validated_before_replacing_live_state
+        PASS [   0.235s] (165/166) codex-hepta-ndu projection_store::tests::persistence_failpoints_reconcile_at_real_durability_boundaries
+        PASS [   0.257s] (166/166) codex-hepta-ndu owner::tests::live_revocation_frontier_blocks_previously_signed_write
+────────────
+     Summary [   0.298s] 166 tests run: 166 passed, 0 skipped

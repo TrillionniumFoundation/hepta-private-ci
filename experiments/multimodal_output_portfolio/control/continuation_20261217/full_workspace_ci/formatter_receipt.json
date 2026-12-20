@@ -1,0 +1,56 @@
+{
+  "schema": "hepta-ci-partition-formatter-v1",
+  "status": "passed",
+  "python": "3.14.4",
+  "formatter": "ruff 0.15.13",
+  "formatter_binary_sha256": "e7fe044c1215edf671c497dc77312d329237f827e50ecfcb7266a662a110dc97",
+  "wheel": {
+    "url": "https://files.pythonhosted.org/packages/e8/31/bf1a0803d077e679cfeee5f2f67290a0fa79c7385b5d9a8c17b9db2c48f0/ruff-0.15.13-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "cc411dfebe5eebe55ce041c6ae080eb7668955e866daa2fbb16692a784f1c4ca",
+    "size": 11434486
+  },
+  "input_sha256": "a017504b2ea13851c7707fb6a837ee2919a5efaafb0a8e6316287a11e5ff59e7",
+  "command": [
+    "/home/qian-qi/.local/share/hepta-research/ci-partition-format-20261217-v1/ruff",
+    "format",
+    "scripts/hepta_ci_dependencies.py",
+    "scripts/tests/test_hepta_ci_dependencies.py",
+    "scripts/test_run_nextest.py",
+    "scripts/tests/verify_hepta_full_workspace_partition.py"
+  ],
+  "cwd": "/home/qian-qi/.local/share/hepta-research/ci-partition-format-20261217-v1",
+  "stdout": "2 files reformatted, 2 files left unchanged\n",
+  "stderr": "",
+  "exit_code": 0,
+  "files": {
+    "scripts/hepta_ci_dependencies.py": {
+      "sha256": "a8656b48e8446fbefaea9d08248d521c85f7373fc5d2191214d623bfa73d1053",
+      "git_blob": "e4a3bfb4696529d24812dcd2a77d189eb4a7c7a1",
+      "bytes": 34370,
+      "original_git_blob": "e4a3bfb4696529d24812dcd2a77d189eb4a7c7a1"
+    },
+    "scripts/tests/test_hepta_ci_dependencies.py": {
+      "sha256": "f0b80cc05545d2f9af65723d7e7456f2a0899642b30e030686d35fd4072ec3d6",
+      "git_blob": "8b6a5d6d4a4d7b4f303e9c94da86271b42358d0a",
+      "bytes": 40016,
+      "original_git_blob": "e8a166952fa73a2a2559565161e5c1536afeded1"
+    },
+    "scripts/test_run_nextest.py": {
+      "sha256": "8f5990cad7e3e232870a169466d095521b75bd0b007bef1003dc9841cc084e4e",
+      "git_blob": "cf991a6f9627866e19534f0fb4192c5c1f44906e",
+      "bytes": 12502,
+      "original_git_blob": "cf991a6f9627866e19534f0fb4192c5c1f44906e"
+    },
+    "scripts/tests/verify_hepta_full_workspace_partition.py": {
+      "sha256": "b2b085544d714cf6ed407b21e2e626ba7908ae777ab8878739a8859cf4245869",
+      "git_blob": "5bdbc5579334b23eed7f6cee1d0a49bae99e059c",
+      "bytes": 7363,
+      "original_git_blob": "c2d8b0cfba52e4f7094267e706d6ad3a6ac56827"
+    }
+  },
+  "wall_seconds": 0.2890981090022251,
+  "global_install": false,
+  "dependency_install": false,
+  "execution_scope": "verified wheel executable used only in this isolated task directory",
+  "quota_changed": false
+}

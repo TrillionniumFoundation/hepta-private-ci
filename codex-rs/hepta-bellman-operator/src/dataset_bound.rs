@@ -14,10 +14,12 @@ use codex_hepta_learning_ledger::verify_dataset_snapshot_receipt_v3;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+use crate::JointWorldModelV1;
 use crate::StrictLearnedOperatorError;
 use crate::TabularOperatorArtifactV1;
 use crate::TabularOperatorPlanV1;
 use crate::TabularWorldModelV1;
+use crate::WorkControlV1;
 use crate::WorldModelError;
 use crate::WorldModelSampleV1;
 use crate::fit_tabular_operator_strict_v2;
@@ -31,7 +33,10 @@ pub struct VerifiedTabularOperatorPlanV2 {
     plan: TabularOperatorPlanV1,
 }
 
-/// Opaque proof that world-model rows are exactly the frozen dataset rows.
+/// Opaque binding of world-model evidence digests to the exact frozen set.
+///
+/// This verifies membership, uniqueness and the dataset receipt; it does not
+/// rederive caller-supplied state, action or outcome fields from source records.
 #[derive(Clone, Debug)]
 pub struct VerifiedWorldModelDatasetV2 {
     model_id: StableId,
@@ -102,6 +107,20 @@ pub fn fit_transition_model_verified_v2(
 ) -> Result<TabularWorldModelV1, OperatorDatasetBindingError> {
     fit_transition_model(verified.model_id, verified.dataset_digest, verified.samples)
         .map_err(OperatorDatasetBindingError::WorldModel)
+}
+
+/// Fit an immutable joint empirical law with cancellation and bounded work.
+pub fn fit_joint_transition_model_verified_v1(
+    verified: VerifiedWorldModelDatasetV2,
+    control: &WorkControlV1,
+) -> Result<JointWorldModelV1, OperatorDatasetBindingError> {
+    crate::joint_world_model::fit_joint_transition_model_v1(
+        verified.model_id,
+        verified.dataset_digest,
+        verified.samples,
+        control,
+    )
+    .map_err(OperatorDatasetBindingError::WorldModel)
 }
 
 fn verify_evidence_membership(

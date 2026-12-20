@@ -1,0 +1,354 @@
+{
+  "python": "3.14.4",
+  "schema": "hepta-highs-options-source-inspection.v1",
+  "scipy": "1.16.3",
+  "solver_calls": 0,
+  "sources": [
+    {
+      "line_count": 422,
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_linprog_highs.py",
+      "selected_lines": [
+        {
+          "line": 17,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 18,
+          "text": "from ._optimize import OptimizeWarning, OptimizeResult"
+        },
+        {
+          "line": 19,
+          "text": "from warnings import warn"
+        },
+        {
+          "line": 20,
+          "text": "from ._highspy._highs_wrapper import _highs_wrapper"
+        },
+        {
+          "line": 21,
+          "text": "from ._highspy._core import("
+        },
+        {
+          "line": 22,
+          "text": "    kHighsInf,"
+        },
+        {
+          "line": 23,
+          "text": "    HighsDebugLevel,"
+        },
+        {
+          "line": 24,
+          "text": "    ObjSense,"
+        },
+        {
+          "line": 94,
+          "text": "                   simplex_dual_edge_weight_strategy=None,"
+        },
+        {
+          "line": 95,
+          "text": "                   mip_rel_gap=None,"
+        },
+        {
+          "line": 96,
+          "text": "                   mip_max_nodes=None,"
+        },
+        {
+          "line": 97,
+          "text": "                   **unknown_options):"
+        },
+        {
+          "line": 98,
+          "text": "    r\"\"\""
+        },
+        {
+          "line": 99,
+          "text": "    Solve the following linear programming problem using one of the HiGHS"
+        },
+        {
+          "line": 100,
+          "text": "    solvers:"
+        },
+        {
+          "line": 101,
+          "text": ""
+        },
+        {
+          "line": 162,
+          "text": "        The maximum number of nodes allotted to solve the problem; default is"
+        },
+        {
+          "line": 163,
+          "text": "        the largest possible value for a ``HighsInt`` on the platform."
+        },
+        {
+          "line": 164,
+          "text": "        Ignored if not using the MIP solver."
+        },
+        {
+          "line": 165,
+          "text": "    unknown_options : dict"
+        },
+        {
+          "line": 166,
+          "text": "        Optional arguments not used by this particular solver. If"
+        },
+        {
+          "line": 167,
+          "text": "        ``unknown_options`` is non-empty, a warning is issued listing all"
+        },
+        {
+          "line": 168,
+          "text": "        unused options."
+        },
+        {
+          "line": 169,
+          "text": ""
+        },
+        {
+          "line": 170,
+          "text": "    Returns"
+        },
+        {
+          "line": 171,
+          "text": "    -------"
+        },
+        {
+          "line": 283,
+          "text": "    .. [16] Goldfarb, Donald, and John Ker Reid. \"A practicable steepest-edge"
+        },
+        {
+          "line": 284,
+          "text": "            simplex algorithm.\" Mathematical Programming 12.1 (1977): 361-371."
+        },
+        {
+          "line": 285,
+          "text": "    \"\"\""
+        },
+        {
+          "line": 286,
+          "text": "    if unknown_options:"
+        },
+        {
+          "line": 287,
+          "text": "        message = (f\"Unrecognized options detected: {unknown_options}. \""
+        },
+        {
+          "line": 288,
+          "text": "                   \"These will be passed to HiGHS verbatim.\")"
+        },
+        {
+          "line": 289,
+          "text": "        warn(message, OptimizeWarning, stacklevel=3)"
+        },
+        {
+          "line": 290,
+          "text": ""
+        },
+        {
+          "line": 291,
+          "text": "    # Map options to HiGHS enum values"
+        },
+        {
+          "line": 339,
+          "text": "        'simplex_iteration_limit': maxiter,"
+        },
+        {
+          "line": 340,
+          "text": "        'mip_rel_gap': mip_rel_gap,"
+        },
+        {
+          "line": 341,
+          "text": "    }"
+        },
+        {
+          "line": 342,
+          "text": "    options.update(unknown_options)"
+        },
+        {
+          "line": 343,
+          "text": ""
+        },
+        {
+          "line": 344,
+          "text": "    # np.inf doesn't work; use very large constant"
+        },
+        {
+          "line": 345,
+          "text": "    rhs = _replace_inf(rhs)"
+        },
+        {
+          "line": 346,
+          "text": "    lhs = _replace_inf(lhs)"
+        },
+        {
+          "line": 352,
+          "text": "    else:"
+        },
+        {
+          "line": 353,
+          "text": "        integrality = np.array(integrality)"
+        },
+        {
+          "line": 354,
+          "text": ""
+        },
+        {
+          "line": 355,
+          "text": "    res = _highs_wrapper(c, A.indptr, A.indices, A.data, lhs, rhs,"
+        },
+        {
+          "line": 356,
+          "text": "                         lb, ub, integrality.astype(np.uint8), options)"
+        },
+        {
+          "line": 357,
+          "text": ""
+        },
+        {
+          "line": 358,
+          "text": "    # HiGHS represents constraints as lhs/rhs, so"
+        },
+        {
+          "line": 359,
+          "text": "    # Ax + s = b => Ax = b - s"
+        }
+      ],
+      "sha256": "e3dd49b7bf9809018a3346109d681d32961854a67cb4100f0c509d5fdfb5bc63"
+    },
+    {
+      "line_count": 338,
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py",
+      "selected_lines": [
+        {
+          "line": 6,
+          "text": "from scipy.optimize import OptimizeWarning"
+        },
+        {
+          "line": 7,
+          "text": ""
+        },
+        {
+          "line": 8,
+          "text": ""
+        },
+        {
+          "line": 9,
+          "text": "def _highs_wrapper(c, indptr, indices, data, lhs, rhs, lb, ub, integrality, options):"
+        },
+        {
+          "line": 10,
+          "text": "    '''Solve linear programs using HiGHS [1]_."
+        },
+        {
+          "line": 11,
+          "text": ""
+        },
+        {
+          "line": 12,
+          "text": "    Assume problems of the form:"
+        },
+        {
+          "line": 13,
+          "text": ""
+        },
+        {
+          "line": 150,
+          "text": "            )"
+        },
+        {
+          "line": 151,
+          "text": "            continue"
+        },
+        {
+          "line": 152,
+          "text": "        else:"
+        },
+        {
+          "line": 153,
+          "text": "            if key in (\"presolve\", \"parallel\"):"
+        },
+        {
+          "line": 154,
+          "text": "                # handle fake bools (require bool -> str conversions)"
+        },
+        {
+          "line": 155,
+          "text": "                if isinstance(val, bool):"
+        },
+        {
+          "line": 156,
+          "text": "                    val = \"on\" if val else \"off\""
+        },
+        {
+          "line": 157,
+          "text": "                else:"
+        },
+        {
+          "line": 163,
+          "text": "                    )"
+        },
+        {
+          "line": 164,
+          "text": "                    continue"
+        },
+        {
+          "line": 165,
+          "text": "            opt_type = _h.HighsOptionType(opt_type)"
+        },
+        {
+          "line": 166,
+          "text": "            status, msg = check_option(highs, key, val)"
+        },
+        {
+          "line": 167,
+          "text": "            if opt_type == _h.HighsOptionType.kBool:"
+        },
+        {
+          "line": 168,
+          "text": "                if not isinstance(val, bool):"
+        },
+        {
+          "line": 169,
+          "text": "                    warn("
+        },
+        {
+          "line": 170,
+          "text": "                        f'Option f\"{key}\" is \"{val}\", but only True or False is '"
+        },
+        {
+          "line": 303,
+          "text": "    return res"
+        },
+        {
+          "line": 304,
+          "text": ""
+        },
+        {
+          "line": 305,
+          "text": ""
+        },
+        {
+          "line": 306,
+          "text": "def check_option(highs_inst, option, value):"
+        },
+        {
+          "line": 307,
+          "text": "    status, option_type = highs_inst.getOptionType(option)"
+        },
+        {
+          "line": 308,
+          "text": "    hoptmanager = hopt.HighsOptionsManager()"
+        },
+        {
+          "line": 309,
+          "text": ""
+        },
+        {
+          "line": 310,
+          "text": "    if status != _h.HighsStatus.kOk:"
+        }
+      ],
+      "sha256": "c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303"
+    }
+  ]
+}

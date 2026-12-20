@@ -1,0 +1,131 @@
+{
+  "request": {
+    "host": "desktop",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-desktop-ops-d85e1ddd-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/prepare_frozen_sources.py",
+      "{\"destination\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-direct-deps-ops-ab96da32-20261219-v2\",\"freeze_commit\":\"ab96da3219c1ff138423da61da8fda31ef1ae8ee\",\"require_scipy\":false,\"files\":[\"experiments/multimodal_output_portfolio/control_20261219/runtime_observations/prepare_portfolio_environment_v2.py\",\"experiments/multimodal_output_portfolio/control_20261219/runtime_observations/portfolio_execution/desktop/ENVIRONMENT_V2_PLAN.json\"]}"
+    ],
+    "idempotency_key": "ndu-3179-portfolio-direct-deps-operations-20261219-v2",
+    "timeout_seconds": 180,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1"
+    }
+  },
+  "start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-desktop-ops-d85e1ddd-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/prepare_frozen_sources.py",
+        "{\"destination\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-direct-deps-ops-ab96da32-20261219-v2\",\"freeze_commit\":\"ab96da3219c1ff138423da61da8fda31ef1ae8ee\",\"require_scipy\":false,\"files\":[\"experiments/multimodal_output_portfolio/control_20261219/runtime_observations/prepare_portfolio_environment_v2.py\",\"experiments/multimodal_output_portfolio/control_20261219/runtime_observations/portfolio_execution/desktop/ENVIRONMENT_V2_PLAN.json\"]}"
+      ],
+      "created_unix_ms": 1797732209112,
+      "cwd": null,
+      "env_keys": [
+        "BLIS_NUM_THREADS",
+        "MKL_NUM_THREADS",
+        "NUMEXPR_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "VECLIB_MAXIMUM_THREADS"
+      ],
+      "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python",
+      "execution_mode": "operator",
+      "host": "desktop",
+      "id": "1a2913091d8-774e-a8ec",
+      "idempotency_key": "ndu-3179-portfolio-direct-deps-operations-20261219-v2",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2913091d8-774e-a8ec",
+      "request_digest": "03bfa996eef5a0dbe6a295a28aba24af2de2ae3dc7e5766b4fe6de76fd961759",
+      "request_fingerprint": 270120968384782560,
+      "ssh_target": "desktop-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2913091d8-774e-a8ec"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2913091d8-774e-a8ec"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1797732239144,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2913091d8-774e-a8ec",
+    "launch_nonce": "4fa39674994e1a76d6ae2724bda31e8a",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1061,
+        "stored": 1061
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "output": {
+    "audit_recorded": true,
+    "job_id": "1a2913091d8-774e-a8ec",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b2264657374696e6174696f6e223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d333137392d706f7274666f6c696f2d6469726563742d646570732d6f70732d61623936646133322d32303236313231392d7632222c202265786563757461626c65223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d333137392d706f7274666f6c696f2d646570732d37656130633336622d32303236313231392d76312f76656e762f62696e2f707974686f6e222c202266696c6573223a207b226578706572696d656e74732f6d756c74696d6f64616c5f6f75747075745f706f7274666f6c696f2f636f6e74726f6c5f32303236313231392f72756e74696d655f6f62736572766174696f6e732f706f7274666f6c696f5f657865637574696f6e2f6465736b746f702f454e5649524f4e4d454e545f56325f504c414e2e6a736f6e223a207b226279746573223a20333039312c20226769745f626c6f62223a202263356535653932373539313461613831643464306663626232396230346431383436613531393664222c2022736861323536223a202264333537346666366536313862653166343161316430353661336262653961636439393231613537373163306665323861316137353737313262646132363737227d2c20226578706572696d656e74732f6d756c74696d6f64616c5f6f75747075745f706f7274666f6c696f2f636f6e74726f6c5f32303236313231392f72756e74696d655f6f62736572766174696f6e732f707265706172655f706f7274666f6c696f5f656e7669726f6e6d656e745f76322e7079223a207b226279746573223a2031303330322c20226769745f626c6f62223a202262316439333563623537373163666234653637633738623631613434643461623666636537306634222c2022736861323536223a202261363234636361303637393437363362666131646364643539656338366430326237613166656539306663323139643130646631393236396362376562376662227d7d2c2022667265657a655f636f6d6d6974223a202261623936646133323139633166663133383432336461363164613866646133316566316165386565222c2022676974223a20222f7573722f62696e2f676974222c2022707974686f6e223a2022332e31322e33222c20227265736f757263655f6c696d697473223a207b226370752e6d6178223a202231303030303020313030303030222c20226d656d6f72792e6d6178223a202232313437343833363438227d2c2022736368656d61223a202268657074612d66726f7a656e2d736f757263652d7072657061726174696f6e2e7631222c2022736369656e74696669635f657865637574696f6e223a2066616c73652c2022737461747573223a20227265616479227d0a",
+      "eof": true,
+      "next_offset": 1061,
+      "offset": 0,
+      "size": 1061,
+      "text": "{\"destination\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-direct-deps-ops-ab96da32-20261219-v2\", \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python\", \"files\": {\"experiments/multimodal_output_portfolio/control_20261219/runtime_observations/portfolio_execution/desktop/ENVIRONMENT_V2_PLAN.json\": {\"bytes\": 3091, \"git_blob\": \"c5e5e9275914aa81d4d0fcbb29b04d1846a5196d\", \"sha256\": \"d3574ff6e618be1f41a1d056a3bbe9acd9921a5771c0fe28a1a757712bda2677\"}, \"experiments/multimodal_output_portfolio/control_20261219/runtime_observations/prepare_portfolio_environment_v2.py\": {\"bytes\": 10302, \"git_blob\": \"b1d935cb5771cfb4e67c78b61a44d4ab6fce70f4\", \"sha256\": \"a624cca06794763bfa1dcdd59ec86d02b7a1fee90fc219d10df19269cb7eb7fb\"}}, \"freeze_commit\": \"ab96da3219c1ff138423da61da8fda31ef1ae8ee\", \"git\": \"/usr/bin/git\", \"python\": \"3.12.3\", \"resource_limits\": {\"cpu.max\": \"100000 100000\", \"memory.max\": \"2147483648\"}, \"schema\": \"hepta-frozen-source-preparation.v1\", \"scientific_execution\": false, \"status\": \"ready\"}\n"
+    }
+  },
+  "file_metadata": {
+    "eof": true,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-direct-deps-ops-ab96da32-20261219-v2/SOURCE_PREPARATION_RECEIPT.json",
+    "sha256": "08884ea50315b5fc7b4b55a6c1b0f3b34d4d9e8e31d472eeec0d1448d09d4b5a",
+    "size": 1155,
+    "version": "2050:1715254:1155:1797732239001781934:1797732239001781934"
+  }
+}

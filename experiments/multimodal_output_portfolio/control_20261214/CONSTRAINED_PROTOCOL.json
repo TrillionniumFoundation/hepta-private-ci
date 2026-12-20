@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.research.chance-constrained-generation.protocol.v1",
+  "protocol_date": "2026-12-14",
+  "freeze_state": "written_and_hashed_before_first_constrained_experiment",
+  "scope": "Known finite-model descriptive optimization; no retraining, new contexts, new confidence intervals, real-media efficacy, arbitrary NDU, or nonlinear parameter global-optimality claim.",
+  "dependencies": {
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+    "LEARNING_RESULTS.json": "b237c7bc914b1fb3c067a78bfe4e32e00cc5ea862340d57d29a52c030b68c1f0",
+    "quality_feasibility.py": "142041ef1a966c5f68ba86ddb1d07ccf288c13f3606ca32e0f2bf77b12c2033b",
+    "QUALITY_PROTOCOL.json": "926ecca53bbbfea7314c1f6455145f7ac5264d757d2276490de38f1c4fbb7231",
+    "QUALITY_RESULTS.json": "d5966724a57194671a0d064930e60432f7e2fc1673185582b7cb3aef12ea5d0a"
+  },
+  "contexts": {
+    "count": 128,
+    "seed": 202612142,
+    "expected_sha256": "dc7ecb46903907fe65d2f0223292faba818a352b4e5b4c033cedae189bd4d2de",
+    "reuse": "The same already-evaluated contexts; retain all contexts including infeasible and unknown results."
+  },
+  "cap": 5,
+  "horizon": 4,
+  "initial_quality_state": 0,
+  "quality_integer_percent_threshold": 40,
+  "minimum_success_probability": 0.9,
+  "risk_aversion": 2.0,
+  "quality_integer_formula": "8*sum(bits)+16*(bit0*bit1+bit2*bit3)+36*product(bits)",
+  "state": {
+    "coordinates": "(integer counts of the four refinement actions, current four-bit quality state)",
+    "reason": "Sum counts is elapsed refinement horizon; counts dot fixed context prices is accumulated registered utility charge. Equal current quality with different charges must not be merged for the entropic objective.",
+    "initial": "counts=(0,0,0,0), quality state=0",
+    "terminal": "Emit is available at every state and compulsory when sum(counts)=4. Model work is sum(counts)+1 <=5."
+  },
+  "flow_LP": {
+    "variables": "Nonnegative occupation x(node,action) on all structurally reachable augmented states.",
+    "flow": "Outgoing mass minus incoming controlled transition mass equals one at the initial node and zero elsewhere.",
+    "quality": "Sum terminal emit occupations with integer quality >=40 is at least 0.9.",
+    "net_return": "R=integer_quality/100 - counts dot context refinement prices - one emission price 0.02.",
+    "profiles": {
+      "expected": "Minimize sum emit occupations * (-R), equivalent to maximizing expected net utility.",
+      "entropic": "Minimize sum emit occupations * exp(-2 R); recover CE=-log(optimal moment)/2. The whole trajectory, including policy lottery and all action-dependent charges, is inside the risk operator."
+    },
+    "profiles_solved": "Run both registered LPs for every one of the 128 contexts; do not drop the 117 contexts previously found infeasible."
+  },
+  "solver": {
+    "implementation": "scipy.optimize.linprog",
+    "method": "highs-ds",
+    "options": {
+      "primal_feasibility_tolerance": 1e-09,
+      "dual_feasibility_tolerance": 1e-09,
+      "time_limit": 30.0
+    },
+    "status_rule": "Only successful optimal solves with passed validation receive optimal status. Preserve infeasible, unknown, exception and validation-failed statuses; no heuristic fallback."
+  },
+  "policy": {
+    "extraction": "Normalize nonnegative occupation at each node; zero-occupation nodes default to emit. Clamp only tiny negative occupation artifacts and record their size.",
+    "serialization": "A shared augmented-state catalogue plus sparse action overrides defines each complete random feedback policy; emit is the default, and deterministic overrides are encoded as action integers.",
+    "validation": "Decode the serialized policy and propagate raw hit/erase branches forward without using the LP flow matrix.",
+    "commitment": "The chance constraint is imposed at the initial context on a complete policy. Replanning with a fresh 0.9 constraint is a different problem; preserve the commitment or augment with the corresponding risk/failure budget."
+  },
+  "verification": {
+    "tolerance": 5e-08,
+    "reachability_tolerance": 1e-12,
+    "flow_and_KKT": [
+      "flow equality",
+      "nonnegative occupations",
+      "chance inequality",
+      "dual signs",
+      "stationarity",
+      "dual objective gap",
+      "complementary slackness"
+    ],
+    "independent_forward": [
+      "quality success probability",
+      "expected return",
+      "full path exponential moment",
+      "terminal mass",
+      "action occupations",
+      "modeled work distribution and cap"
+    ],
+    "prior_feasibility": "Compare every LP status with the independently recorded quality reachability oracle for the same context hash and integer threshold.",
+    "unconstrained": "Compare constrained optimum with separate unconstrained state-only Bellman expected-value and exponential-moment values."
+  },
+  "enumeration_fixture": {
+    "horizon": 1,
+    "complete_deterministic_policies": [
+      "emit immediately: return 0, success probability 0",
+      "refine once then emit: success probability 0.8, terminal raw quality 1 on success or 0 on failure, refinement utility charge 0.9"
+    ],
+    "emit_price": 0.0,
+    "quality_requirement": 0.6,
+    "analytic_mixture": "Refine with probability 0.75 and emit immediately with probability 0.25. Both expected and eta=2 entropic objectives select this endpoint; expected return -0.075, moment 0.25+0.6*exp(-0.2)+0.15*exp(1.8).",
+    "infeasible_fixture_probability": 0.9,
+    "purpose": "Independent complete-policy enumeration and exact two-support mixture verify both LP objectives and an infeasible case, not a new efficacy experiment."
+  },
+  "retention": "All 128 contexts, both profiles, all infeasible/unknown/failure statuses and complete sparse policies are retained. Earlier attempts remain in the results.",
+  "limits": {
+    "source_lines": 400,
+    "target_results_bytes": 512000,
+    "training_updates": 0
+  }
+}

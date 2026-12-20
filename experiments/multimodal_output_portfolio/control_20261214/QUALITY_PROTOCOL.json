@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.research.quality-feasibility.protocol.v1",
+  "protocol_date": "2026-12-14",
+  "freeze_state": "written_and_hashed_before_first_quality_diagnostic_execution",
+  "scope": "Descriptive exact finite-model reachability and saved-policy evaluation. No retraining, new held-out sample, new generalization interval, physical-media quality claim, or utility-constrained NDU optimum.",
+  "dependencies": {
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+    "LEARNING_RESULTS.json": "b237c7bc914b1fb3c067a78bfe4e32e00cc5ea862340d57d29a52c030b68c1f0"
+  },
+  "contexts": {
+    "count": 128,
+    "seed": 202612142,
+    "expected_sha256": "dc7ecb46903907fe65d2f0223292faba818a352b4e5b4c033cedae189bd4d2de",
+    "use": "Original held-out contexts already used in learning and cost diagnostics; this analysis is descriptive."
+  },
+  "caps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "resource_rule": "For cap B, H=B-1 refinements at most, each costing one modeled unit, plus one mandatory unit for final emit. Emission is allowed in every state and mandatory at H=0.",
+  "initial_state": 0,
+  "quality": {
+    "units": "integer percent of the registered terminal joint utility, before all action and emission utility prices",
+    "formula": "8*sum(bits)+16*(bit0*bit1+bit2*bit3)+36*product(bits)",
+    "single_bit": 8,
+    "pair": 16,
+    "all_four": 36,
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "thresholds": [
+      {
+        "label": "positive",
+        "minimum_integer_percent": 1,
+        "meaning": "G>0, equivalent to integer percent >=1 for this state space"
+      },
+      {
+        "label": "0.16",
+        "minimum_integer_percent": 16
+      },
+      {
+        "label": "0.32",
+        "minimum_integer_percent": 32
+      },
+      {
+        "label": "0.4",
+        "minimum_integer_percent": 40
+      },
+      {
+        "label": "1.0",
+        "minimum_integer_percent": 100
+      }
+    ]
+  },
+  "chance_probability_thresholds": [
+    0.5,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "chance_comparison": "Use p >= target. Numerical values within comparison_tolerance of a target are reported separately as boundary cases, not silently counted feasible or infeasible.",
+  "oracle": {
+    "objective": "Maximize probability that quality at final emission meets the registered threshold, for each context and cap separately. No utility-price penalty in this reachability objective.",
+    "recursion": "V_0(s)=indicator(quality(s)>=q); V_h(s)=max(indicator(quality(s)>=q), max_a sum_s_next K_a(s,s_next)*V_(h-1)(s_next)).",
+    "tie_rule": "First action: emit, refine text, audio, image, video.",
+    "policy_scope": "Finite fully observed state-feedback policies. Bellman maximization is also optimal over randomized/history-dependent policies in this Markov model."
+  },
+  "saved_policies": {
+    "source_attempt": 0,
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "parameter_rule": "Every corresponding final expected-utility checkpoint, with no selection or update.",
+    "deployment": "Greedy argmax with the registered first-action tie rule.",
+    "reduced_cap_features": "Use the original full-horizon forward output at indices h-1 for remaining h=1..B-1. Preserve h/4 and (h+1)/5 feature normalization; do not normalize by the reduced cap."
+  },
+  "verification": {
+    "comparison_tolerance": 1e-12,
+    "numeric_tolerance": 1e-12,
+    "backward_forward": "Independently propagate all surviving state masses and final-emission distributions, then compare success probability with policy-evaluation DP.",
+    "monotonicity": "Oracle success probability is nondecreasing in cap and nonincreasing in quality threshold.",
+    "full_quality_bound": "For initial zero bits and H<=4, reaching all four bits requires four successful target-setting events; success probabilities <=0.95 imply P(G=1)<=0.95^4=0.81450625, with probability zero if H<4. Interference cannot improve this upper bound.",
+    "positive_quality_bound": "All target-setting attempts can fail with probability at least 0.05^H. Thus P(G>0)<=1-0.05^H<1 for every finite H<=4; forced/early emission cannot defeat this bound.",
+    "exact_thresholds": "Compute and compare terminal predicates using integer percent, never floating-point comparison to 0.4.",
+    "budget": "Verify all terminal probability mass and modeled work distribution; no path may exceed the selected cap.",
+    "failure_action": "Preserve failed attempts and stop; do not discard thresholds, contexts, policies, or unfavorable results."
+  },
+  "output": {
+    "probabilities": "Retain per-context success probabilities and numerical boundary counts for every cap, threshold, and policy; no new confidence intervals.",
+    "maximum_results_bytes": 512000,
+    "source_line_limit": 250,
+    "training_updates": 0
+  }
+}

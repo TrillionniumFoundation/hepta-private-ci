@@ -1,0 +1,25 @@
+hia-asm.v1 hepta.hia.program.v6 calibrated_root_lottery
+exports(choose)
+fn choose(draw:u64,first_count:u64,first_id:u32,second_id:u32) -> (u32) effects() entry(entry)
+block entry(draw:u64,first_count:u64,first_id:u32,second_id:u32)
+  denominator:u64 = const() {"value":1099511627776}
+  draw_valid:bool = compare.lt(draw,denominator)
+  count_valid:bool = compare.le(first_count,denominator)
+  ids_limit:u32 = const() {"value":3}
+  first_valid:bool = compare.lt(first_id,ids_limit)
+  second_valid:bool = compare.lt(second_id,ids_limit)
+  valid_domain:bool = bool.and(draw_valid,count_valid)
+  valid_ids:bool = bool.and(first_valid,second_valid)
+  valid:bool = bool.and(valid_domain,valid_ids)
+  branch valid select(draw,first_count,first_id,second_id) reject()
+block select(u:u64,k:u64,a:u32,b:u32)
+  choose_first:bool = compare.lt(u,k)
+  branch choose_first first(a) second(b)
+block first(first_value:u32)
+  ret(first_value)
+block second(second_value:u32)
+  ret(second_value)
+block reject()
+  invalid:u32 = const() {"value":4294967295}
+  ret(invalid)
+end

@@ -1,0 +1,20 @@
+{
+  "schema": "hepta-highs-thread-interface-sources.v1",
+  "primary_runtime": "SOURCE_INSPECTION.json",
+  "official_documents": [
+    {
+      "url": "https://docs.scipy.org/doc/scipy-1.16.2/reference/optimize.linprog-highs-ds.html",
+      "scope": "nearby-version public SciPy options documentation, not byte-identical deployed 1.16.3 source"
+    },
+    {
+      "url": "https://ergo-code.github.io/HiGHS/dev/options/definitions/",
+      "scope": "official threads integer option; 0 means automatic"
+    },
+    {
+      "url": "https://ergo-code.github.io/HiGHS/dev/parallel/",
+      "scope": "official threads=1 explanation; current docs can describe newer scheduler details"
+    }
+  ],
+  "actual_native_banner": "Running HiGHS 1.8.0 (git hash: unknown)",
+  "source_confirmation": "Deployed SciPy 1.16.3 Python source verifies forwarding unknown_options, native option validation, and passOptions before solve."
+}

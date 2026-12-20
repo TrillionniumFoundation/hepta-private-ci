@@ -198,6 +198,7 @@ pub enum ResourcePortfolioError {
     InvalidVariance(String),
     InvalidDownside(String),
     InvalidCovariance(String, String),
+    NonPositiveSemidefiniteCovariance,
     InvalidSupport(&'static str),
     ResourceBudgetExceeded(String),
     Arithmetic,
@@ -335,7 +336,7 @@ pub fn validate_action_risk_profile_v1(
     if canonical_action_risk_profile_digest(profile) != profile.profile_digest {
         return Err(ResourcePortfolioError::ProfileDigestMismatch);
     }
-    Ok(())
+    crate::resource_covariance::validate_covariance(profile)
 }
 
 pub fn select_resource_portfolio_shadow_v1(
@@ -750,10 +751,13 @@ mod tests {
     }
 
     #[test]
-    fn positive_covariance_prevents_second_action_when_budget_allows_only_one() {
-        let mut request = input();
+    fn positive_covariance_prevents_second_action_when_budget_allows_both() {
+        let mut request = input_with_prices([
+            FixedQ32::from_raw(1_i64 << 32),
+            FixedQ32::from_raw(5_i64 << 29),
+        ]);
         request.budget.limits.tokens = 8;
-        request.profile.covariance[0].covariance_q32 = FixedQ32::from_raw(8_i64 << 32);
+        request.profile.covariance[0].covariance_q32 = FixedQ32::from_raw(1_i64 << 30);
         request.profile.profile_digest = canonical_action_risk_profile_digest(&request.profile);
         let result = select_resource_portfolio_shadow_v1(request)
             .unwrap_or_else(|error| panic!("selection: {error}"));

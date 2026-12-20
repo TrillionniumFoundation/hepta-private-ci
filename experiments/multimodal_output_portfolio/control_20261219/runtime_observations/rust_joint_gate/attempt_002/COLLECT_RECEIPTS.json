@@ -1,0 +1,76 @@
+{
+  "request": {
+    "host": "desktop",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-ops-0ccc8d62-20261219-v2/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/rust_joint_gate/ops_v2/rust_gate_ops.py",
+      "collect",
+      "--operations-commit",
+      "0ccc8d62e47f3678f22cfd8ddf027ab009373cfe"
+    ],
+    "idempotency_key": "ndu-3179-joint-world-model-rust-collect-55b334de-20261219-v2",
+    "timeout_seconds": 120,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1"
+    }
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-ops-0ccc8d62-20261219-v2/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/rust_joint_gate/ops_v2/rust_gate_ops.py\",\n      \"collect\",\n      \"--operations-commit\",\n      \"0ccc8d62e47f3678f22cfd8ddf027ab009373cfe\"\n    ],\n    \"created_unix_ms\": 1797731982307,\n    \"cwd\": null,\n    \"env_keys\": [\n      \"BLIS_NUM_THREADS\",\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"VECLIB_MAXIMUM_THREADS\"\n    ],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2912d1be3-774e-a8c2\",\n    \"idempotency_key\": \"ndu-3179-joint-world-model-rust-collect-55b334de-20261219-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2912d1be3-774e-a8c2\",\n    \"request_digest\": \"3c31f5d7baf2c57caafb21cf0300fb272af7212fc29927ea8be74953fc429d77\",\n    \"request_fingerprint\": 4337518223037744508,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2912d1be3-774e-a8c2\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2912d1be3-774e-a8c2\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "authoritative_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797731986119,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2912d1be3-774e-a8c2\",\n  \"launch_nonce\": \"89c32fd1bc12326133cf68ac076f1a68\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 316,\n      \"stored\": 316\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "raw_streams": {
+    "audit_recorded": true,
+    "job_id": "1a2912d1be3-774e-a8c2",
+    "stderr": {
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "eof": true,
+      "next_offset": 316,
+      "offset": 0,
+      "size": 316,
+      "text": "{\"archive\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-55b334de-20261219-v2/RUST_GATE_ARTIFACTS.tar.xz\", \"bytes\": 4480084, \"mode\": \"100644\", \"sha256\": \"2b94328d40e25803f53fcbee085ae383796f178d561157e4b35c9e4a998f36e1\", \"git_blob\": \"baa27df446d0c03e087ea639d41e3be6d5e8207b\", \"file_count\": 109}\n"
+    }
+  },
+  "archive_file_info": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-55b334de-20261219-v2/RUST_GATE_ARTIFACTS.tar.xz\",\"sha256\":\"2b94328d40e25803f53fcbee085ae383796f178d561157e4b35c9e4a998f36e1\",\"size\":4480084,\"version\":\"2050:879387:4480084:1797731986015257775:1797731986015257775\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "archive_locally_retrieved": false
+}

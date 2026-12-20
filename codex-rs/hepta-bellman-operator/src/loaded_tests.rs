@@ -185,7 +185,9 @@ fn loaded_process_predicts_only_the_host_pinned_candidate() {
             .value
             .raw();
         assert_eq!(actual, expected);
-        println!("tabular-observation:{}:{actual}", std::process::id());
+        // Single-threaded libtest may leave its progress prefix on this line.
+        // Frame the child observation independently of the harness output.
+        println!("\ntabular-observation:{}:{actual}", std::process::id());
     } else {
         actual_fit_serializes_and_predicts_with_no_mutable_loaded_surface();
     }
@@ -244,7 +246,7 @@ fn distinct_process_load_changes_prediction_and_rolls_back_without_retraining() 
         let observed = stdout
             .lines()
             .find(|line| line.starts_with("tabular-observation:"))
-            .expect("observed prediction");
+            .unwrap_or_else(|| panic!("missing child observation in stdout: {stdout:?}"));
         let pid: u32 = observed
             .split(':')
             .nth(1)

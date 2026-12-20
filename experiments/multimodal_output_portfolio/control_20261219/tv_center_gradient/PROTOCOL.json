@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.research.tv-center-gradient.protocol.v1",
+  "status": "freeze_before_first_scientific_execution",
+  "scope": "Fixed known allowed alphabet; local TV row derivatives, independent LPs and kink counterexamples. No global neural optimum or serialized-generator gradient claim.",
+  "source_files": ["tv_center_gradient.py", "verify_tv_center_gradient.py", "PROTOCOL.json", "THEORY_ZH.md"],
+  "dependency": {
+    "path": "experiments/multimodal_output_portfolio/control_20261219/full_alphabet_tv/full_alphabet_tv.py",
+    "sha256": "b975a2910016fb03e6fa3c502f132adc9dae590d8637c3769b466a60390d6fa7",
+    "original_freeze_commit": "5766f8cabf8a00b12a5f2063a57123fbdcac96ae"
+  },
+  "work_limit_seconds": 300,
+  "cases": {
+    "dimension": 4,
+    "values": ["-3/4", "-1/4", "1/4", "3/4"],
+    "permutations": "all 24, Python itertools lexicographic index order",
+    "objectives": ["max", "min"],
+    "logits": "z_i=((7*case_id+5*i)%13-6)/8, case_id=2*permutation_index+objective_index",
+    "softmax_decimal_precision": 80,
+    "softmax_evaluation": "Decimal exp, exact Fraction conversion and exact rational normalization",
+    "partial_donor_sorted_index": "1+(case_id%2), zero based in ascending oriented values",
+    "partial_donor_fraction": "(case_id%3+1)/4",
+    "radius": "sum of masses below partial donor plus partial_donor_fraction*partial_donor_mass; fixed during every finite difference",
+    "central_step": "1/1000000",
+    "central_difference_tolerance": 1e-8,
+    "negative_control_minimum_error": 1e-5,
+    "supergradient_radii": ["0", "1/4", "1/2", "1"],
+    "expected_cases": 48,
+    "expected_finite_difference_pairs": 432,
+    "expected_supergradient_checks": 768
+  },
+  "lp": {"method": "highs", "feasibility_tolerance": 1e-9, "comparison_tolerance": 1e-8, "per_solve_seconds": 10, "expected_solves": 98},
+  "degenerate_cases": {"step": "1/1000000", "center_kink_theta": "3/4", "radius": "1/4", "value_tie_nominal": ["1/2", "1/2"], "dual_lambdas": ["0", "1/4", "1/2"]},
+  "preservation": "Retain all attempts and all partial failures; immutable gzip artifact plus atomic ATTEMPTS.json index; no case or seed selection.",
+  "interpretation": "Exact rational primal/dual and inequalities; LP and softmax finite differences are numerical checks at the registered finite cases. Nondifferentiable examples must reject the ordinary-gradient API."
+}

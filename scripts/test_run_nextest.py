@@ -66,6 +66,14 @@ class FilterMetadataStrategyTests(unittest.TestCase):
             ["test(actual_test)", "deps(opaque)"],
         )
 
+    def test_workspace_partition_keeps_full_metadata_and_exact_arguments(self):
+        args = ["--locked", "--workspace", "--partition", "hash:2/4"]
+        with patch.object(RUNNER.subprocess, "call", return_value=4) as call:
+            self.assertEqual(RUNNER.run(args), 4)
+        call.assert_called_once_with(
+            ["cargo", "nextest", "run", "--no-fail-fast", *args]
+        )
+
 
 @unittest.skipUnless(
     shutil.which("cargo") and shutil.which("cargo-nextest"),

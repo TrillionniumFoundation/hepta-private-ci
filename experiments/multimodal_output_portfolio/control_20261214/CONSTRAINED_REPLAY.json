@@ -1,0 +1,314 @@
+{
+  "schema": "hepta.research.constrained-generation.independent-review.v1",
+  "status": "PASS_WITH_SCOPE_LIMITS",
+  "input_sha256": {
+    "CONSTRAINED_PROTOCOL.json": "21ef3354eb110aaf297635c61eb06e551742c4e6b85d9cfee153941fbafe5cca",
+    "constrained_generation.py": "3b25d38fdd6b3cd99a9bd04ddb5477ee93c8a6f4d1cc8e33e2185a9619dac041",
+    "CONSTRAINED_RESULTS.json": "f14260050044e147c5b4212b80a29c4e7b5782e0d39f6f06fbb3e2209bb520ef"
+  },
+  "dependency_hashes_verified": {
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+    "LEARNING_RESULTS.json": "b237c7bc914b1fb3c067a78bfe4e32e00cc5ea862340d57d29a52c030b68c1f0",
+    "quality_feasibility.py": "142041ef1a966c5f68ba86ddb1d07ccf288c13f3606ca32e0f2bf77b12c2033b",
+    "QUALITY_PROTOCOL.json": "926ecca53bbbfea7314c1f6455145f7ac5264d757d2276490de38f1c4fbb7231",
+    "QUALITY_RESULTS.json": "d5966724a57194671a0d064930e60432f7e2fc1673185582b7cb3aef12ea5d0a"
+  },
+  "original_inputs_unchanged": true,
+  "execution": {
+    "training_updates": 0,
+    "LP_solves": 0,
+    "saved_policies_replayed": 22,
+    "complete_raw_terminal_histories": 7136,
+    "contexts_with_independent_reachability_bound": 128,
+    "dual_potentials_reconstructed_at_saved_multipliers": 22,
+    "wall_seconds": 0.3167455990005692,
+    "process_cpu_seconds": 0.3104498779999999
+  },
+  "catalogue": {
+    "states": 321,
+    "occupation_variables": 837,
+    "independent_structural_reachability_matches": true
+  },
+  "classification": {
+    "feasible": 11,
+    "infeasible": 117
+  },
+  "recorded_solver_status_counts": {
+    "2": 234,
+    "0": 22
+  },
+  "reachability_max_error": 2.220446049250313e-16,
+  "maximum_metric_or_flow_error": 4.440892098500626e-15,
+  "maximum_reconstructed_dual_or_KKT_error": 3.335890383216885e-15,
+  "maximum_original_clipped_negative_l1": 0.0,
+  "randomized_policy_counts": {
+    "expected": 7,
+    "entropic": 8
+  },
+  "precommitment_witness": {
+    "context": 15,
+    "profile": "expected",
+    "node": 7,
+    "counts": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "quality_state": 0,
+    "reach_probability": 0.056765819850223886,
+    "initial_success_probability": 0.8999999999999995,
+    "stored_policy_conditional_success": 0.6874492176865441,
+    "maximum_fresh_success_with_remaining_steps": 0.6874492176865441
+  },
+  "fixture_scalar_max_error": 1.3877787807814457e-17,
+  "policies": [
+    {
+      "context": 15,
+      "profile": "expected",
+      "maximum_metric_error": 4.440892098500626e-15,
+      "flow_error": 1.1102230246251565e-16,
+      "reconstructed_dual_gap": 4.996003610813204e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 3.335890383216885e-15,
+      "quality_success_probability": 0.8999999999999995,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 15,
+      "profile": "entropic",
+      "maximum_metric_error": 4.440892098500626e-15,
+      "flow_error": 1.1102230246251565e-16,
+      "reconstructed_dual_gap": 4.440892098500626e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 3.2342125162334263e-15,
+      "quality_success_probability": 0.8999999999999992,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 27,
+      "profile": "expected",
+      "maximum_metric_error": 3.552713678800501e-15,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 3.3306690738754696e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 0.0,
+      "quality_success_probability": 0.9406329940665258,
+      "random_decision_nodes": 0
+    },
+    {
+      "context": 27,
+      "profile": "entropic",
+      "maximum_metric_error": 3.552713678800501e-15,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 1.6653345369377348e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 0.0,
+      "quality_success_probability": 0.9406329940665258,
+      "random_decision_nodes": 0
+    },
+    {
+      "context": 37,
+      "profile": "expected",
+      "maximum_metric_error": 1.7763568394002505e-15,
+      "flow_error": 1.1102230246251565e-16,
+      "reconstructed_dual_gap": 5.551115123125783e-17,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 1.1367728928791179e-15,
+      "quality_success_probability": 0.8999999999999999,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 37,
+      "profile": "entropic",
+      "maximum_metric_error": 1.7763568394002505e-15,
+      "flow_error": 1.1102230246251565e-16,
+      "reconstructed_dual_gap": 1.4432899320127035e-15,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 7.305859441874525e-16,
+      "quality_success_probability": 0.8999999999999999,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 64,
+      "profile": "expected",
+      "maximum_metric_error": 2.6645352591003757e-15,
+      "flow_error": 1.1102230246251565e-16,
+      "reconstructed_dual_gap": 7.216449660063518e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 1.0815902719437391e-15,
+      "quality_success_probability": 0.8999999999999998,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 64,
+      "profile": "entropic",
+      "maximum_metric_error": 2.6645352591003757e-15,
+      "flow_error": 1.1102230246251565e-16,
+      "reconstructed_dual_gap": 7.771561172376096e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 7.881820614356251e-16,
+      "quality_success_probability": 0.8999999999999998,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 79,
+      "profile": "expected",
+      "maximum_metric_error": 8.881784197001252e-16,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 0.0,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 0.0,
+      "quality_success_probability": 0.9008463973191976,
+      "random_decision_nodes": 0
+    },
+    {
+      "context": 79,
+      "profile": "entropic",
+      "maximum_metric_error": 2.220446049250313e-16,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 0.0,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 6.364926113015989e-18,
+      "quality_success_probability": 0.9000000000000001,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 89,
+      "profile": "expected",
+      "maximum_metric_error": 1.7763568394002505e-15,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 7.216449660063518e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 1.7628803728018037e-15,
+      "quality_success_probability": 0.9000000000000005,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 89,
+      "profile": "entropic",
+      "maximum_metric_error": 1.7763568394002505e-15,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 1.4432899320127035e-15,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 1.2075880190120593e-15,
+      "quality_success_probability": 0.9000000000000005,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 98,
+      "profile": "expected",
+      "maximum_metric_error": 2.6645352591003757e-15,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 1.6653345369377348e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 0.0,
+      "quality_success_probability": 0.9048722325756297,
+      "random_decision_nodes": 0
+    },
+    {
+      "context": 98,
+      "profile": "entropic",
+      "maximum_metric_error": 2.6645352591003757e-15,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 5.551115123125783e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 0.0,
+      "quality_success_probability": 0.9048722325756297,
+      "random_decision_nodes": 0
+    },
+    {
+      "context": 104,
+      "profile": "expected",
+      "maximum_metric_error": 5.551115123125783e-16,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 2.220446049250313e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 0.0,
+      "quality_success_probability": 0.9191975257140975,
+      "random_decision_nodes": 0
+    },
+    {
+      "context": 104,
+      "profile": "entropic",
+      "maximum_metric_error": 5.551115123125783e-16,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 5.551115123125783e-17,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 0.0,
+      "quality_success_probability": 0.9191975257140975,
+      "random_decision_nodes": 0
+    },
+    {
+      "context": 109,
+      "profile": "expected",
+      "maximum_metric_error": 3.552713678800501e-15,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 2.7755575615628914e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 2.5616947851085447e-16,
+      "quality_success_probability": 0.9000000000000005,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 109,
+      "profile": "entropic",
+      "maximum_metric_error": 1.7763568394002505e-15,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 2.220446049250313e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 3.5094171255847424e-16,
+      "quality_success_probability": 0.9000000000000004,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 112,
+      "profile": "expected",
+      "maximum_metric_error": 8.881784197001252e-16,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 1.6653345369377348e-15,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 1.1066633606315872e-15,
+      "quality_success_probability": 0.9000000000000001,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 112,
+      "profile": "entropic",
+      "maximum_metric_error": 8.881784197001252e-16,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 0.0,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 7.168391465143066e-16,
+      "quality_success_probability": 0.9000000000000001,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 119,
+      "profile": "expected",
+      "maximum_metric_error": 4.440892098500626e-16,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 3.3306690738754696e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 4.378043362364422e-17,
+      "quality_success_probability": 0.9,
+      "random_decision_nodes": 1
+    },
+    {
+      "context": 119,
+      "profile": "entropic",
+      "maximum_metric_error": 8.881784197001252e-16,
+      "flow_error": 0.0,
+      "reconstructed_dual_gap": 7.771561172376096e-16,
+      "dual_feasibility_error": 0.0,
+      "complementarity_error": 2.0121296860360975e-16,
+      "quality_success_probability": 0.8999999999999999,
+      "random_decision_nodes": 1
+    }
+  ],
+  "certificate_method": "Use each saved nonnegative quality multiplier to reconstruct independent Bellman dual potentials on all augmented states; check every reduced cost, complementarity, and primal-dual equality. No solver rerun or original LP matrix is used.",
+  "scope": "Known finite model, initial-context chance constraint and randomized augmented-state policies; not per-state restart guarantees, new generalization evidence, arbitrary NDU or media generation.",
+  "replay_program_sha256": "e9c60f70f92c0fb2f2634e218aedef0306a1c34f452c9b498e91475e960031e8",
+  "replay_program": "\nimport hashlib,json,math,sys,time\nfrom pathlib import Path\nfrom functools import lru_cache\nimport numpy as np\nsys.dont_write_bytecode=True\nroot=Path(\"/workspace/scratch/3179aefbacba/hepta-private-ci/experiments/multimodal_output_portfolio/control_20261214\")\nsha=lambda b:hashlib.sha256(b).hexdigest()\nclock,cpu=time.perf_counter(),time.process_time()\ninputs=[\"CONSTRAINED_PROTOCOL.json\",\"constrained_generation.py\",\"CONSTRAINED_RESULTS.json\"]\nbefore={n:sha((root/n).read_bytes()) for n in inputs}\np=json.loads((root/inputs[0]).read_text());archive=json.loads((root/inputs[2]).read_text())\nassert len(archive[\"attempts\"])==1\na=archive[\"attempts\"][0];assert a[\"status\"]==\"complete\"\nassert a[\"protocol_sha256\"]==before[inputs[0]] and a[\"source_sha256\"]==before[inputs[1]]\nfor n,want in p[\"dependencies\"].items():assert sha((root/n).read_bytes())==want\nbp=json.loads((root/\"LEARNING_PROTOCOL.json\").read_text())\nrng=np.random.default_rng(p[\"contexts\"][\"seed\"])\ncontexts=np.concatenate([rng.uniform(*bp[\"contexts\"][k],size=(128,4)) for k in (\"success_range\",\"interference_range\",\"refine_utility_price_range\")],axis=1)\nassert sha(contexts.tobytes())==p[\"contexts\"][\"expected_sha256\"]==a[\"context_sha256\"]\nnodes=[(tuple(v[:4]),v[4]) for v in a[\"catalogue\"][\"states\"]]\nindex={node:i for i,node in enumerate(nodes)};assert len(index)==len(nodes)==321\nassert sum(1 if sum(counts)==4 else 5 for counts,s in nodes)==a[\"catalogue\"][\"lp_variable_count\"]==837\nassert nodes[0]==((0,0,0,0),0)\ndef quality(s):\n    b=[(s>>j)&1 for j in range(4)]\n    return 8*sum(b)+16*(b[0]*b[1]+b[2]*b[3])+36*math.prod(b)\ndef raw_edges(counts,s,j,c):\n    nxt=list(counts);nxt[j]+=1;nxt=tuple(nxt)\n    for hit in (False,True):\n        for erase in (False,True):\n            target=s|(1<<j) if hit else s\n            if erase:target&=~(1<<((j+1)%4))\n            probability=(c[j] if hit else 1-c[j])*(c[4+j] if erase else 1-c[4+j])\n            yield (nxt,target),float(probability)\n# Independently build the complete structural reachability set.\nreachable={nodes[0]}\nfor depth in range(4):\n    for counts,s in list(reachable):\n        if sum(counts)==depth:\n            for j in range(4):\n                reachable.update(node for node,_ in raw_edges(counts,s,j,contexts[0]))\nassert reachable==set(nodes)\nassert [r[\"context_index\"] for r in a[\"contexts\"]]==list(range(128))\neta,rho,emit=p[\"risk_aversion\"],p[\"minimum_success_probability\"],bp[\"emit_utility_price\"]\nreplayed=[];reach_error=0.;global_error=0.;global_dual=0.;branch_leaves=0;witness=None\nclass_counts={\"feasible\":0,\"infeasible\":0};solver_counts={};max_clip=0.;random_counts={\"expected\":0,\"entropic\":0}\nfor row in a[\"contexts\"]:\n    context_id=row[\"context_index\"];c=contexts[context_id]\n    @lru_cache(None)\n    def maximum_success(h,s):\n        stop=float(quality(s)>=40)\n        if h==0:return stop\n        return max([stop]+[sum(prob*maximum_success(h-1,nxt[1]) for nxt,prob in raw_edges((0,0,0,0),s,j,c)) for j in range(4)])\n    bound=maximum_success(4,0);reach_error=max(reach_error,abs(bound-row[\"maximum_quality_probability\"]))\n    expected_class=\"feasible\" if bound>=rho else \"infeasible\"\n    assert row[\"classification\"]==expected_class\n    class_counts[expected_class]+=1\n    assert set(row[\"profiles\"])=={\"expected\",\"entropic\"}\n    for label,record in row[\"profiles\"].items():\n        solver_counts[str(record[\"solver_status\"])]=solver_counts.get(str(record[\"solver_status\"]),0)+1\n        if expected_class==\"infeasible\":\n            assert record[\"status\"]==\"infeasible\" and record[\"solver_status\"]==2\n            continue\n        assert record[\"status\"]==\"optimal\" and record[\"solver_status\"]==0\n        encoded=record[\"policy\"];assert encoded[\"default_action\"]==0\n        policy=np.zeros((321,5));policy[:,0]=1;seen=set()\n        for nid,item in encoded[\"overrides\"]:\n            assert nid not in seen and 0<=nid<321;seen.add(nid)\n            if isinstance(item,int):\n                assert 0<=item<=4;policy[nid]=np.eye(5)[item]\n            else:policy[nid]=item\n        assert np.all(np.isfinite(policy)) and np.min(policy)>=0 and np.max(abs(policy.sum(1)-1))<1e-12\n        assert all(policy[i,0]==1 for i,(counts,s) in enumerate(nodes) if sum(counts)==4)\n        random_nodes=int(sum(np.count_nonzero(v)>1 for v in policy))\n        if random_nodes:random_counts[label]+=1\n        occupations=np.zeros((321,5));incoming=np.zeros(321);visits=np.zeros(321);work=np.zeros(6)\n        sums={\"success\":0.,\"net\":0.,\"moment\":0.,\"raw\":0.,\"cost\":0.,\"leaves\":0}\n        # Enumerate complete raw histories and add action charges sequentially.\n        def visit(counts,s,probability,paid):\n            nid=index[counts,s];visits[nid]+=probability\n            for action,choice in enumerate(policy[nid]):\n                mass=probability*choice\n                if mass==0:continue\n                occupations[nid,action]+=mass\n                if action==0:\n                    reward=quality(s)/100-paid-emit\n                    sums[\"success\"]+=mass*(quality(s)>=40);sums[\"net\"]+=mass*reward\n                    sums[\"moment\"]+=mass*math.exp(-eta*reward);sums[\"raw\"]+=mass*quality(s)/100\n                    sums[\"cost\"]+=mass*(paid+emit);sums[\"leaves\"]+=1;work[sum(counts)+1]+=mass\n                else:\n                    assert sum(counts)<4\n                    for nxt,prob in raw_edges(counts,s,action-1,c):\n                        incoming[index[nxt]]+=mass*prob\n                        visit(*nxt,mass*prob,paid+c[8+action-1])\n        visit((0,0,0,0),0,1.,0.)\n        branch_leaves+=sums[\"leaves\"]\n        metrics={\"quality_success_probability\":sums[\"success\"],\"expected_net_utility\":sums[\"net\"],\n            \"full_path_exponential_moment\":sums[\"moment\"],\"entropic_utility\":-math.log(sums[\"moment\"])/eta,\n            \"expected_terminal_quality\":sums[\"raw\"],\"expected_registered_charge\":sums[\"cost\"],\n            \"expected_modeled_work\":float(work@np.arange(6))}\n        error=max(abs(value-record[\"metrics\"][key]) for key,value in metrics.items())\n        error=max(error,float(np.max(abs(work-record[\"metrics\"][\"work_distribution\"]))))\n        initial=np.zeros(321);initial[0]=1\n        flow_error=float(np.max(abs(occupations.sum(1)-incoming-initial)))\n        assert max(error,flow_error,abs(work.sum()-1))<5e-12\n        assert metrics[\"quality_success_probability\"]>=rho-5e-12 and np.flatnonzero(work)[-1]<=5\n        # Reconstruct a dual potential at the SAVED multiplier. No linprog call.\n        mu=record[\"dual\"][\"quality_multiplier_in_min_objective_units\"];assert mu>=0\n        potentials=np.zeros(321);conditional=np.zeros(321)\n        for nid in sorted(range(321),key=lambda i:sum(nodes[i][0]),reverse=True):\n            counts,s=nodes[nid];reward=quality(s)/100-sum(counts[j]*c[8+j] for j in range(4))-emit\n            terminal=-reward if label==\"expected\" else math.exp(-eta*reward)\n            qs=[terminal-mu*(quality(s)>=40)];successes=[float(quality(s)>=40)]\n            if sum(counts)<4:\n                for j in range(4):\n                    edges=list(raw_edges(counts,s,j,c))\n                    qs.append(sum(prob*potentials[index[nxt]] for nxt,prob in edges))\n                    successes.append(sum(prob*conditional[index[nxt]] for nxt,prob in edges))\n            potentials[nid]=min(qs)\n            conditional[nid]=sum(policy[nid,j]*v for j,v in enumerate(successes))\n        dual=float(potentials[0]+mu*rho)\n        primal=-sums[\"net\"] if label==\"expected\" else sums[\"moment\"]\n        dual_gap=abs(primal-dual);reduced_violation=0.;complementarity=abs(mu*(sums[\"success\"]-rho))\n        for nid,(counts,s) in enumerate(nodes):\n            reward=quality(s)/100-sum(counts[j]*c[8+j] for j in range(4))-emit\n            terminal=-reward if label==\"expected\" else math.exp(-eta*reward)\n            reduced=[terminal-mu*(quality(s)>=40)-potentials[nid]]\n            if sum(counts)<4:\n                reduced += [sum(prob*potentials[index[nxt]] for nxt,prob in raw_edges(counts,s,j,c))-potentials[nid] for j in range(4)]\n            reduced_violation=max(reduced_violation,max(0.,-min(reduced)))\n            complementarity=max(complementarity,max(abs(occupations[nid,j]*value) for j,value in enumerate(reduced)))\n        assert max(dual_gap,reduced_violation,complementarity,abs(dual-record[\"dual\"][\"dual_objective\"]),abs(primal-record[\"lp_minimum\"]))<5e-12\n        if witness is None:\n            for nid,(counts,s) in enumerate(nodes):\n                if sum(counts)==1 and visits[nid]>1e-12 and maximum_success(3,s)<rho-1e-12:\n                    witness={\"context\":context_id,\"profile\":label,\"node\":nid,\"counts\":counts,\"quality_state\":s,\n                        \"reach_probability\":float(visits[nid]),\"initial_success_probability\":sums[\"success\"],\n                        \"stored_policy_conditional_success\":float(conditional[nid]),\"maximum_fresh_success_with_remaining_steps\":maximum_success(3,s)}\n                    break\n        clip=record[\"clipped_negative_occupation_l1\"];max_clip=max(max_clip,clip)\n        global_error=max(global_error,error,flow_error);global_dual=max(global_dual,dual_gap,reduced_violation,complementarity)\n        replayed.append({\"context\":context_id,\"profile\":label,\"maximum_metric_error\":error,\"flow_error\":flow_error,\n            \"reconstructed_dual_gap\":dual_gap,\"dual_feasibility_error\":reduced_violation,\"complementarity_error\":complementarity,\n            \"quality_success_probability\":sums[\"success\"],\"random_decision_nodes\":random_nodes})\nassert class_counts=={\"feasible\":11,\"infeasible\":117} and len(replayed)==22\nassert reach_error<5e-12\nfixture=a[\"enumeration_fixture\"]\nfixture_errors=[]\nfor label,r in fixture[\"profiles\"].items():\n    correct=.075 if label==\"expected\" else .25+.6*math.exp(-.2)+.15*math.exp(1.8)\n    fixture_errors.append(abs(correct-r[\"objective\"]))\nassert max(fixture_errors)<1e-12 and fixture[\"infeasible_case_solver_status\"]==2\nassert before=={n:sha((root/n).read_bytes()) for n in inputs}\nfor n,want in p[\"dependencies\"].items():assert sha((root/n).read_bytes())==want\nresult={\"schema\":\"hepta.research.constrained-generation.independent-review.v1\",\"status\":\"PASS_WITH_SCOPE_LIMITS\",\n    \"input_sha256\":before,\"dependency_hashes_verified\":p[\"dependencies\"],\"original_inputs_unchanged\":True,\n    \"execution\":{\"training_updates\":0,\"LP_solves\":0,\"saved_policies_replayed\":22,\"complete_raw_terminal_histories\":branch_leaves,\n        \"contexts_with_independent_reachability_bound\":128,\"dual_potentials_reconstructed_at_saved_multipliers\":22,\n        \"wall_seconds\":time.perf_counter()-clock,\"process_cpu_seconds\":time.process_time()-cpu},\n    \"catalogue\":{\"states\":321,\"occupation_variables\":837,\"independent_structural_reachability_matches\":True},\n    \"classification\":class_counts,\"recorded_solver_status_counts\":solver_counts,\"reachability_max_error\":reach_error,\n    \"maximum_metric_or_flow_error\":global_error,\"maximum_reconstructed_dual_or_KKT_error\":global_dual,\n    \"maximum_original_clipped_negative_l1\":max_clip,\"randomized_policy_counts\":random_counts,\n    \"precommitment_witness\":witness,\"fixture_scalar_max_error\":max(fixture_errors),\"policies\":replayed,\n    \"certificate_method\":\"Use each saved nonnegative quality multiplier to reconstruct independent Bellman dual potentials on all augmented states; check every reduced cost, complementarity, and primal-dual equality. No solver rerun or original LP matrix is used.\",\n    \"scope\":\"Known finite model, initial-context chance constraint and randomized augmented-state policies; not per-state restart guarantees, new generalization evidence, arbitrary NDU or media generation.\",\n    \"replay_program_sha256\":sha(__review_code__),\"replay_program\":__review_code__.decode()}\n(root/\"CONSTRAINED_REPLAY.json\").write_text(json.dumps(result,indent=2,allow_nan=False)+\"\\n\")\nprint(json.dumps({k:result[k] for k in (\"status\",\"execution\",\"classification\",\"reachability_max_error\",\"maximum_metric_or_flow_error\",\"maximum_reconstructed_dual_or_KKT_error\",\"maximum_original_clipped_negative_l1\",\"randomized_policy_counts\",\"precommitment_witness\")},indent=2))\n"
+}

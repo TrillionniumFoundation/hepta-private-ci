@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.research.recursive-entropic-gradient.protocol.v1",
+  "protocol_date": "2026-12-14",
+  "freeze_state": "frozen_before_first_execution",
+  "scope": "Exact adjoints and policy learning for a finite scalar constant-risk-aversion entropic profile; not arbitrary NDU or a learned FBSDE.",
+  "dependencies": {
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+    "LEARNING_RESULTS.json": "b237c7bc914b1fb3c067a78bfe4e32e00cc5ea862340d57d29a52c030b68c1f0"
+  },
+  "reviewed_repository_sources": {
+    "codex-rs/hepta-ndu/src/recursive.rs": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb",
+    "codex-rs/hepta-ndu/src/generation_control.rs": "75ebe07dffb3cfec782953d7ed4a38eb87949f6cc554806638c062f12946499f"
+  },
+  "environment": "Reuse the frozen sixteen-state environment, costs, horizon four, budget five, utility, features and MLP architecture from LEARNING_PROTOCOL.json without modification.",
+  "profile": {
+    "name": "finite_nested_entropic_full_randomness_v1",
+    "risk_aversion": 2.0,
+    "risk_aversion_status": "Fixed external coefficient; not learned.",
+    "terminal": "g(s) = fixed joint utility minus exactly one emission utility price.",
+    "action_value": "Q_h(s,a) = -c_a -(1/eta) log sum_s' K_a(s,s') exp(-eta U_(h-1)(s')); Q_emit=g(s).",
+    "policy_aggregation": "U_h(s)=-(1/eta) log sum_a pi(a|s,h) exp(-eta Q_h(s,a)). Both action sampling and environment randomness enter this risk operator.",
+    "outer_context_objective": "Arithmetic mean of each context's conditional U_H(initial state); context sampling itself is outside the risk operator.",
+    "stopping": "At zero remaining refinement steps emit deterministically; resource costs follow the previous protocol exactly.",
+    "comparison_profile": "environment_only: U_h=sum_a pi_a Q_a with entropic environment continuation. Its gradient uses tilted transition adjoints but un-tilted action weights. This is a distinct preference convention, tested but not used for training."
+  },
+  "contexts": {
+    "train_count": 48,
+    "heldout_count": 96,
+    "train_seed": 202612151,
+    "heldout_seed": 202612152,
+    "distribution": "Same declared ranges as the frozen base environment; independent context seeds. No distribution-shift claim."
+  },
+  "training": {
+    "seeds": [11, 29, 47],
+    "initializations": ["cold", "expected_pretrained"],
+    "cold": "Use the exact base initialization for the registered seed.",
+    "expected_pretrained": "Use that seed's final 581 parameters from completed attempt zero of the hash-pinned LEARNING_RESULTS.json. Report this prior training separately; do not present it as free computation.",
+    "iterations": 800,
+    "learning_rate": 0.02,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-8,
+    "trace_every": 100,
+    "regularization": "No entropy bonus, weight decay, oracle-label imitation, or reward learning.",
+    "gradient": "Exact recursive certainty-equivalent adjoint with risk-tilted action and successor weights, followed by ordinary MLP parameter derivatives.",
+    "selection": "Fixed final iteration for every initialization and seed; do not select a best initialization using held-out outcomes.",
+    "heldout_access": "Generate and evaluate held-out contexts only after all six prescribed runs complete."
+  },
+  "verification": {
+    "finite_difference_contexts": 4,
+    "finite_difference_seed": 202612153,
+    "coordinate_count_by_block": [8, 4, 8, 4],
+    "direction_count": 8,
+    "central_step": 1e-5,
+    "absolute_tolerance": 1e-7,
+    "relative_tolerance": 1e-4,
+    "phases": ["cold_seed11_initial_full", "cold_seed11_initial_environment_only", "cold_seed11_final_full", "pretrained_seed11_final_full"],
+    "full_path_identity": "Compare recursive full-risk values with a separate linear DP of E exp(-eta cumulative net return), including sampled-action costs.",
+    "identity_tolerance": 2e-12,
+    "mean_limit_eta": 1e-7,
+    "mean_limit_tolerance": 1e-6,
+    "policy_randomness_fixture": "Two deterministic action values [0,1], probabilities [0.5,0.5], eta=2; full-risk utility differs from the environment-only value 0.5 and its local logit gradient differs from the expected-value gradient.",
+    "deterministic_policy_identity": "Full-risk and environment-only recursive evaluation agree for deterministic policies.",
+    "failure_action": "Record and stop; preserve failed and incomplete attempts."
+  },
+  "evaluation": {
+    "baselines": ["entropic_oracle", "entropic_myopic", "expected_oracle", "expected_myopic", "uniform_including_emit", "fixed_round_robin", "all_three_expected_pretrained_policies"],
+    "learned": "All six final policies, both stochastic and greedy, under the same eta=2 full-risk profile.",
+    "metrics": ["conditional_entropic_utility", "entropic_oracle_gap", "expected_net_utility", "risk_premium", "expected_modeled_work", "modeled_budget_violation_probability", "full_path_identity_error", "actual_wall_seconds", "actual_process_cpu_seconds"],
+    "bootstrap_seed": 202612154,
+    "bootstrap_replicates": 1000,
+    "bootstrap_scope": "For each initialization, paired held-out contexts for the across-seed mean greedy improvement over entropic myopic; no training-seed population claim.",
+    "unfavorable_results": "Retain every run, seed, context, non-improvement, stochastic-to-greedy loss, and residual oracle gap."
+  }
+}

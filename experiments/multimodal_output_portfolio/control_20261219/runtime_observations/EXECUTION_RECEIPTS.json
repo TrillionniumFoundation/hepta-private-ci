@@ -1,0 +1,224 @@
+{
+  "schema": "hepta-two-authorized-scientific-executions.v1",
+  "execution_count": 2,
+  "automatic_retry": false,
+  "execution_requests": [
+    {
+      "host": "rog",
+      "job_id": "1a290c10c1c-774e-a29f",
+      "idempotency_key": "ndu-3179-episode-calibration-ec995054-rog-v1",
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-I",
+          "-B",
+          "-c",
+          "import hashlib,json,os,platform,resource,runpy,sys,time\nfrom pathlib import Path\nconfig=json.loads(sys.argv[1])\nroot=Path(config[\"root\"])\nscript=root/config[\"script\"]\nprep=root/\"SOURCE_PREPARATION_RECEIPT.json\"\nprepared=json.loads(prep.read_text())\nassert prepared[\"status\"]==\"ready\" and prepared[\"freeze_commit\"]==config[\"freeze_commit\"]\nfor name,identity in prepared[\"files\"].items():\n assert hashlib.sha256((root/name).read_bytes()).hexdigest()==identity[\"sha256\"]\nrow=next(x for x in Path(\"/proc/self/cgroup\").read_text().splitlines() if x.startswith(\"0::\"))\ngroup=Path(\"/sys/fs/cgroup\")/row.split(\"::\",1)[1].lstrip(\"/\")\nlimits={name:(group/name).read_text().strip() for name in (\"memory.max\",\"cpu.max\")}\nassert limits[\"memory.max\"]==\"2147483648\"\nquota,period=map(int,limits[\"cpu.max\"].split());assert quota==period\nrecord={\"schema\":\"hepta-scientific-execution-resource.v1\",\"freeze_commit\":config[\"freeze_commit\"],\"python\":platform.python_version(),\"executable\":sys.executable,\"source_preparation_receipt_sha256\":hashlib.sha256(prep.read_bytes()).hexdigest(),\"resource_limits\":limits,\"thread_env\":{k:os.environ.get(k) for k in (\"OMP_NUM_THREADS\",\"OPENBLAS_NUM_THREADS\",\"MKL_NUM_THREADS\",\"VECLIB_MAXIMUM_THREADS\",\"NUMEXPR_NUM_THREADS\",\"BLIS_NUM_THREADS\")},\"native_threads_before\":len(list(Path(\"/proc/self/task\").iterdir())),\"scientific_argv\":[str(script),*config[\"args\"]],\"completed\":False}\nreceipt=root/\"EXECUTION_RESOURCES.json\"\nwith receipt.open(\"x\") as f:json.dump(record,f,indent=2)\nsys.path.insert(0,str(script.parent))\nsys.argv=[str(script),*config[\"args\"]]\nstarted=time.monotonic()\ntry:\n runpy.run_path(str(script),run_name=\"__main__\")\nfinally:\n record.update(completed=True,launcher_wall_seconds=time.monotonic()-started,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,native_threads_after=len(list(Path(\"/proc/self/task\").iterdir())))\n temporary=root/\"EXECUTION_RESOURCES.json.tmp\"\n temporary.write_text(json.dumps(record,indent=2)+\"\\n\")\n os.replace(temporary,receipt)\n",
+          "{\"root\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-episode-calibration-ec995054-20261219-v1\",\"freeze_commit\":\"ec995054fcc3cdcdcc688d0960f32468be135769\",\"script\":\"experiments/multimodal_output_portfolio/control_20261219/episode_calibration/run_calibration.py\",\"args\":[\"--freeze-commit\",\"ec995054fcc3cdcdcc688d0960f32468be135769\"]}"
+        ],
+        "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-episode-calibration-ec995054-20261219-v1",
+        "env": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "BLIS_NUM_THREADS": "1",
+          "GIT_TERMINAL_PROMPT": "0"
+        },
+        "idempotency_key": "ndu-3179-episode-calibration-ec995054-rog-v1",
+        "timeout_seconds": 300,
+        "memory_max_bytes": 2147483648,
+        "cpu_quota_percent": 100,
+        "nice": 15
+      },
+      "status": {
+        "at_unix_ms": 1797724914889,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a290c10c1c-774e-a29f",
+        "launch_nonce": "cb5c9f8a36b95365b2cf34389b24a234",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 687,
+            "stored": 687
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\"status\": \"complete\", \"evaluated_candidates\": 150, \"unique_episodes\": 4915200, \"lp_checks\": 512, \"coverage_violations\": 0, \"selected_quality_violations\": 0, \"summaries\": [{\"n\": 8192, \"qualified_contexts\": 7, \"expected_bound_mean\": 0.27375234497181544, \"expected_population_mean\": 0.3081094455122339, \"entropic_bound_mean_display\": 0.22007788956583121, \"entropic_population_mean_display\": 0.26260536028899656}, {\"n\": 32768, \"qualified_contexts\": 8, \"expected_bound_mean\": 0.33749617191773357, \"expected_population_mean\": 0.3538850236501778, \"entropic_bound_mean_display\": 0.26516684527511464, \"entropic_population_mean_display\": 0.28727214071523366}], \"wall_seconds\": 3.421360878041014}\n",
+      "stderr": "",
+      "stdout_bytes": 687,
+      "stderr_bytes": 0,
+      "retrieval": {
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true
+      }
+    },
+    {
+      "host": "desktop",
+      "job_id": "1a290c0e2b0-774e-a29c",
+      "idempotency_key": "ndu-3179-actor-realizability-3514fefb-desktop-v1",
+      "request": {
+        "host": "desktop",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-I",
+          "-B",
+          "-c",
+          "import hashlib,json,os,platform,resource,runpy,sys,time\nfrom pathlib import Path\nconfig=json.loads(sys.argv[1])\nroot=Path(config[\"root\"])\nscript=root/config[\"script\"]\nprep=root/\"SOURCE_PREPARATION_RECEIPT.json\"\nprepared=json.loads(prep.read_text())\nassert prepared[\"status\"]==\"ready\" and prepared[\"freeze_commit\"]==config[\"freeze_commit\"]\nfor name,identity in prepared[\"files\"].items():\n assert hashlib.sha256((root/name).read_bytes()).hexdigest()==identity[\"sha256\"]\nrow=next(x for x in Path(\"/proc/self/cgroup\").read_text().splitlines() if x.startswith(\"0::\"))\ngroup=Path(\"/sys/fs/cgroup\")/row.split(\"::\",1)[1].lstrip(\"/\")\nlimits={name:(group/name).read_text().strip() for name in (\"memory.max\",\"cpu.max\")}\nassert limits[\"memory.max\"]==\"2147483648\"\nquota,period=map(int,limits[\"cpu.max\"].split());assert quota==period\nrecord={\"schema\":\"hepta-scientific-execution-resource.v1\",\"freeze_commit\":config[\"freeze_commit\"],\"python\":platform.python_version(),\"executable\":sys.executable,\"source_preparation_receipt_sha256\":hashlib.sha256(prep.read_bytes()).hexdigest(),\"resource_limits\":limits,\"thread_env\":{k:os.environ.get(k) for k in (\"OMP_NUM_THREADS\",\"OPENBLAS_NUM_THREADS\",\"MKL_NUM_THREADS\",\"VECLIB_MAXIMUM_THREADS\",\"NUMEXPR_NUM_THREADS\",\"BLIS_NUM_THREADS\")},\"native_threads_before\":len(list(Path(\"/proc/self/task\").iterdir())),\"scientific_argv\":[str(script),*config[\"args\"]],\"completed\":False}\nreceipt=root/\"EXECUTION_RESOURCES.json\"\nwith receipt.open(\"x\") as f:json.dump(record,f,indent=2)\nsys.path.insert(0,str(script.parent))\nsys.argv=[str(script),*config[\"args\"]]\nstarted=time.monotonic()\ntry:\n runpy.run_path(str(script),run_name=\"__main__\")\nfinally:\n record.update(completed=True,launcher_wall_seconds=time.monotonic()-started,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,native_threads_after=len(list(Path(\"/proc/self/task\").iterdir())))\n temporary=root/\"EXECUTION_RESOURCES.json.tmp\"\n temporary.write_text(json.dumps(record,indent=2)+\"\\n\")\n os.replace(temporary,receipt)\n",
+          "{\"root\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-actor-realizability-3514fefb-20261219-v1\",\"freeze_commit\":\"3514fefbcb70a39af19fe09799ebb30636a2cd86\",\"script\":\"experiments/multimodal_output_portfolio/control_20261219/actor_realizability/check_actor_realizability.py\",\"args\":[\"--frozen-commit\",\"3514fefbcb70a39af19fe09799ebb30636a2cd86\",\"--output\",\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-actor-realizability-3514fefb-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/actor_realizability/RESULT_DESKTOP_V1.json\"]}"
+        ],
+        "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-actor-realizability-3514fefb-20261219-v1",
+        "env": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "BLIS_NUM_THREADS": "1",
+          "GIT_TERMINAL_PROMPT": "0"
+        },
+        "idempotency_key": "ndu-3179-actor-realizability-3514fefb-desktop-v1",
+        "timeout_seconds": 75,
+        "memory_max_bytes": 2147483648,
+        "cpu_quota_percent": 100,
+        "nice": 15
+      },
+      "status": {
+        "at_unix_ms": 1797724900538,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a290c0e2b0-774e-a29c",
+        "launch_nonce": "82418e45a1f1734276298902c1dbe290",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 250,
+            "stored": 250
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\"status\": \"PASS\", \"output\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-actor-realizability-3514fefb-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/actor_realizability/RESULT_DESKTOP_V1.json\", \"wall_seconds\": 3.4770739511586726}\n",
+      "stderr": "",
+      "stdout_bytes": 250,
+      "stderr_bytes": 0,
+      "retrieval": {
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true
+      }
+    }
+  ],
+  "calibration_resource_qualification": {
+    "single_cpu_quota": true,
+    "memory_2gib_enforced": true,
+    "thread_environment_all_one": true,
+    "observed_native_threads_before": 1,
+    "observed_native_threads_after": 16,
+    "strict_single_native_thread_satisfied": false,
+    "scientific_process_succeeded": true,
+    "limitation": "Native thread count differs from requested strict single-thread execution; retain full results and do not relabel as strict single-thread or silently rerun."
+  },
+  "actor_resource_qualification": {
+    "single_cpu_quota": true,
+    "memory_2gib_enforced": true,
+    "observed_native_threads_before": 1,
+    "observed_native_threads_after": 1,
+    "cooperative_gate_seconds": 60,
+    "external_supervisor_seconds": 75,
+    "protocol_unchanged": true,
+    "prior_local_failure_preserved": "actor_realizability/RESULT_V1.json"
+  },
+  "collected_files": [
+    {
+      "eof": true,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-episode-calibration-ec995054-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/episode_calibration/RECEIPT.json",
+      "sha256": "42be0993540e20de0b9c8ee81d4ada5dce24a043b7ce297ad112d9f7720debb4",
+      "size": 291,
+      "destination": "/workspace/scratch/3179aefbacba/hepta-private-ci/experiments/multimodal_output_portfolio/control_20261219/episode_calibration/RECEIPT.json"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-episode-calibration-ec995054-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/episode_calibration/REPORT_ZH.md",
+      "sha256": "2d13bb54aa5ae8997f6e0bcd6b1ad2a7806a3b0daa941f86204c7512c20d8a9e",
+      "size": 1897,
+      "destination": "/workspace/scratch/3179aefbacba/hepta-private-ci/experiments/multimodal_output_portfolio/control_20261219/episode_calibration/REPORT_ZH.md"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-episode-calibration-ec995054-20261219-v1/EXECUTION_RESOURCES.json",
+      "sha256": "f5d33ba4d59cd6220162daa6a3c6a04e745b5ef0dda9694f09ee62d9ac121755",
+      "size": 1019,
+      "destination": "/workspace/scratch/3179aefbacba/hepta-private-ci/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/EPISODE_ROG_RESOURCES.json"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-actor-realizability-3514fefb-20261219-v1/EXECUTION_RESOURCES.json",
+      "sha256": "1535b6402c61308ab9ca12e0e7d100485ebe4c0785aa2d73e7c0e11446a0e22e",
+      "size": 1232,
+      "destination": "/workspace/scratch/3179aefbacba/hepta-private-ci/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/ACTOR_DESKTOP_RESOURCES.json"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-actor-realizability-3514fefb-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/actor_realizability/RESULT_DESKTOP_V1.json",
+      "sha256": "4b15a4a883bd91cd0cd4afd183564395c62261ab1ca06a2cdb7fc388b3548384",
+      "size": 34605,
+      "destination": "/workspace/scratch/3179aefbacba/hepta-private-ci/experiments/multimodal_output_portfolio/control_20261219/actor_realizability/RESULT_DESKTOP_V1.json"
+    }
+  ],
+  "gzip_artifact": {
+    "bytes": 244773,
+    "sha256": "d033fd886369f6c3a271d90cee53800891ca6df78e40f19d9ab61e5f12ee5562",
+    "raw_bytes": 905352,
+    "raw_sha256": "3530f49307ceb2990fcce33bdd6c2780ca7be4d224a5ab433f1e5f400f2dfb3f"
+  }
+}

@@ -166,3 +166,34 @@ fn verified_inputs_reject_relabelled_duplicates_before_fitting() {
         Err(OperatorDatasetBindingError::EvidenceSetMismatch)
     ));
 }
+
+#[test]
+fn verified_joint_fit_preserves_the_receipt_bound_rows() {
+    let records = [digest("joint-record-a"), digest("joint-record-b")];
+    let receipt = receipt(records.to_vec());
+    let rows: Vec<_> = records
+        .into_iter()
+        .enumerate()
+        .map(|(index, evidence_digest)| WorldModelSampleV1 {
+            sample_id: id(&format!("joint-sample-{index}")),
+            state_id: id("state"),
+            action_id: id("action"),
+            next_state_id: id(&format!("next-{index}")),
+            outcome: FixedQ32::from_raw(10 * index as i64),
+            evidence_digest,
+        })
+        .collect();
+    let verified =
+        verify_world_model_dataset_v2(id("joint-model"), rows.clone(), &receipt, /*now*/ 50)
+            .expect("bind the complete evidence set");
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 10_000, /*max_operations*/ 5,
+    )
+    .expect("bounded two-row fit");
+    let model = fit_joint_transition_model_verified_v1(verified, &control).expect("joint fit");
+    let prediction = crate::predict_joint_transition_v1(&model, &id("state"), &id("action"))
+        .expect("supported pair");
+    assert_eq!(prediction.dataset_digest, receipt.snapshot.dataset_digest);
+    assert_eq!(prediction.samples, rows.as_slice());
+    assert_eq!(prediction.probability_denominator, 2);
+}

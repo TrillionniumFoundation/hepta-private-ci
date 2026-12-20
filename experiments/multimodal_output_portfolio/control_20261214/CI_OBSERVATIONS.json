@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.ci-observations.v1",
+  "status": "FAILURE_STEP_CONFIRMED_ROOT_CAUSE_UNAVAILABLE",
+  "pr": 8583,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "historical_run": {
+    "id": 49466419732,
+    "head_sha": "e45292bbdfdab7be3e715c49623222d19271c7ae",
+    "conclusion": "cancelled",
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49466419732"
+  },
+  "historical_job": {
+    "id": 152279718341,
+    "name": "cargo-deny / cargo-deny",
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "e45292bbdfdab7be3e715c49623222d19271c7ae",
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49466419732/job/152279718341",
+    "started_at": "2026-12-15T05:12:39Z",
+    "completed_at": "2026-12-15T05:14:08Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-15T05:12:40Z",
+        "completed_at": "2026-12-15T05:12:41Z"
+      },
+      {
+        "name": "Build EmbarkStudios/cargo-deny-action@82eb9f621fbc699dd0918f3ea06864c14cc84246",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-15T05:12:41Z",
+        "completed_at": "2026-12-15T05:12:52Z"
+      },
+      {
+        "name": "Checkout",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-15T05:12:52Z",
+        "completed_at": "2026-12-15T05:12:59Z"
+      },
+      {
+        "name": "Run ./.github/actions/setup-ci-build",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-15T05:12:59Z",
+        "completed_at": "2026-12-15T05:12:59Z"
+      },
+      {
+        "name": "Install Rust toolchain",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-15T05:12:59Z",
+        "completed_at": "2026-12-15T05:13:07Z"
+      },
+      {
+        "name": "Check tracked RustSec advisory policy",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-15T05:13:07Z",
+        "completed_at": "2026-12-15T05:13:08Z"
+      },
+      {
+        "name": "Run cargo-deny",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 7,
+        "started_at": "2026-12-15T05:13:08Z",
+        "completed_at": "2026-12-15T05:14:05Z"
+      },
+      {
+        "name": "Check for a clean worktree",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-15T05:14:05Z",
+        "completed_at": "2026-12-15T05:14:05Z"
+      },
+      {
+        "name": "Post Checkout",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-15T05:14:05Z",
+        "completed_at": "2026-12-15T05:14:06Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-15T05:14:06Z",
+        "completed_at": "2026-12-15T05:14:06Z"
+      }
+    ]
+  },
+  "raw_log_observation": {
+    "connector_tool": "fetch_workflow_job_logs",
+    "result": "Transport closed",
+    "raw_log_recovered": false,
+    "generic_fetch_logs": "Endpoint not supported; returned HTTP 400 INVALID_ARGUMENT",
+    "generic_fetch_check_run": "Endpoint not supported; returned HTTP 400 INVALID_ARGUMENT",
+    "retained_run_artifacts": 0,
+    "browser_page": {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49466419732/job/152279718341",
+      "job_failure_visible": true,
+      "requires_sign_in_to_view_logs": true,
+      "public_annotations": "Seven cancellation notices for a higher-priority waiting blocking-ci request; no cargo-deny diagnostic available.",
+      "authentication_attempted": false
+    }
+  },
+  "latest_observed_head": "7e61853a8c9622bfffeee67a9d5035adeb786f17",
+  "latest_observed_blocking_run": {
+    "id": 49476958467,
+    "status": "queued",
+    "conclusion": null,
+    "head_sha": "7e61853a8c9622bfffeee67a9d5035adeb786f17",
+    "observation_scope": "Historical snapshot at this recorded head; not a result for later commits."
+  },
+  "interpretation": [
+    "The Run cargo-deny step failed. Toolchain installation, tracked RustSec advisory policy and clean-worktree steps succeeded.",
+    "The workflow run was subsequently reported cancelled, while the recorded cargo-deny job itself is failure.",
+    "The available evidence does not identify an advisory, license, ban, dependency-resolution error, network error, or other root cause.",
+    "No deny configuration, ignored advisory list, lockfile, dependency, permission or workflow gate was changed during this investigation."
+  ],
+  "codespell": {
+    "historical_job_id": 152275863036,
+    "historical_run_id": 49466419732,
+    "historical_conclusion": "failure",
+    "failed_step": "Codespell",
+    "source_fix": {
+      "commit": "7e61853a8c9622bfffeee67a9d5035adeb786f17",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7e61853a8c9622bfffeee67a9d5035adeb786f17",
+      "message": "Use standard short author citation in risk reference",
+      "files": [
+        {
+          "path": "experiments/multimodal_output_portfolio/control_20261214/THEORY.md",
+          "status": "modified"
+        }
+      ],
+      "change": "Reference R8 uses standard short author citation, Aviv Tamar et al. (2015).",
+      "source_change_verified_from_commit_diff": true,
+      "codespell_source_fix_reported_by_root": true,
+      "new_ci_pass_observed": false,
+      "allowlist_changed": false,
+      "deny_configuration_changed": false,
+      "workflow_gate_changed": false
+    }
+  },
+  "latest_published_psd_source_head_reported_by_root": "9b3539edc4b239a52e261375917d257dd1748d1a"
+}

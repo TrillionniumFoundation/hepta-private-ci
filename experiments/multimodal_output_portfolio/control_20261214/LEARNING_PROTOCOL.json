@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.research.finite-policy-learning.protocol.v1",
+  "protocol_date": "2026-12-14",
+  "freeze_state": "frozen_before_first_execution",
+  "claim_scope": "Synthetic finite-state expected-utility policy parameter learning; not media generation, large-model training, or general recursive NDU.",
+  "profile": "finite_expected_joint_utility_v1",
+  "modalities": ["text", "audio", "image", "video"],
+  "quality_state_bits": 4,
+  "state_count": 16,
+  "initial_state": 0,
+  "horizon": 4,
+  "modeled_budget": 5,
+  "modeled_refine_cost": 1,
+  "modeled_emit_cost": 1,
+  "emit_utility_price": 0.02,
+  "terminal_utility": {
+    "single_bit_weight": 0.08,
+    "pairs": [[0, 1], [2, 3]],
+    "pair_weight": 0.16,
+    "all_four_weight": 0.36,
+    "range": [0.0, 1.0]
+  },
+  "transition": {
+    "refine": "Action j independently sets quality bit j to one with success probability p_j; a failed refinement preserves it.",
+    "interference": "Independently, bit (j+1) modulo 4 is reset to zero with probability d_j. The four event outcomes are enumerated and merged exactly.",
+    "already_good_target": "Refinement remains allowed; interference can still lower a neighboring bit.",
+    "emit": "Every state permits a terminal bundle; quality bits do not represent missing modalities. Emission charges one modeled unit and its fixed utility price exactly once.",
+    "horizon_boundary": "At zero remaining refinement steps, emission is compulsory.",
+    "cost_scope": "Modeled work is a count of research transitions, not MACs, GPU work, or measured latency. Runtime costs are reported separately."
+  },
+  "contexts": {
+    "train_count": 64,
+    "heldout_count": 128,
+    "train_seed": 202612141,
+    "heldout_seed": 202612142,
+    "success_range": [0.45, 0.95],
+    "interference_range": [0.0, 0.25],
+    "refine_utility_price_range": [0.02, 0.09],
+    "distribution": "Independent continuous uniforms for each of the twelve parameters. Held-out contexts use the same distribution and a separate seed; this is not an out-of-distribution claim.",
+    "features": "Known transition parameters and prices, four current quality bits, remaining steps, remaining budget. No future outcomes or optimal action labels.",
+    "feature_normalization": "Context coordinates centered and scaled using the declared range endpoints only; bits mapped to [-1,1]; remaining steps divided by four and remaining budget divided by five."
+  },
+  "policy": {
+    "input_dimension": 18,
+    "hidden_dimension": 24,
+    "activation": "tanh",
+    "action_order": ["emit", "refine_text", "refine_audio", "refine_image", "refine_video"],
+    "output": "softmax",
+    "numeric_dtype": "float64",
+    "initialization": "W1 standard normal / sqrt(input dimension); W2 standard normal times 0.05; all hidden biases zero; output biases [-1,0,0,0,0].",
+    "seeds": [11, 29, 47],
+    "greedy_tie_rule": "First action in the registered order."
+  },
+  "training": {
+    "objective": "Exact expectation of fixed terminal joint utility minus every selected refinement price and one emission price.",
+    "algorithm": "Full-batch Adam ascent using exact finite policy-evaluation DP and occupancy/adjoint policy gradients; no imitation of Bellman labels.",
+    "iterations": 1200,
+    "learning_rate": 0.02,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-8,
+    "weight_decay": 0.0,
+    "entropy_bonus": 0.0,
+    "trace_every": 100,
+    "selection": "Use the final fixed-iteration parameters for every seed. No early stopping or selection using held-out outcomes.",
+    "environment_and_critic": "The environment transition law and utility are immutable. Continuation values are exact evaluations of the current policy, not a trainable external reward or fitted dynamics model."
+  },
+  "gradient_check": {
+    "seed": 202612143,
+    "training_contexts": 4,
+    "phases": ["first_seed_initial", "first_seed_final"],
+    "coordinate_count_by_block": [8, 4, 8, 4],
+    "direction_count": 8,
+    "central_step": 1e-5,
+    "absolute_tolerance": 1e-7,
+    "relative_tolerance": 1e-4,
+    "failure_action": "Record failure and stop the run; retain unsuccessful attempts."
+  },
+  "evaluation": {
+    "baselines": ["exact_bellman", "myopic_then_emit", "uniform_including_emit", "fixed_round_robin"],
+    "learned_policies": ["final_stochastic", "final_greedy"],
+    "metrics": ["expected_net_utility", "expected_terminal_joint_utility", "expected_registered_utility_cost", "expected_modeled_work", "gap_to_oracle", "modeled_budget_violation_probability", "objective_accounting_error", "actual_wall_seconds", "actual_process_cpu_seconds"],
+    "heldout_access": "Held-out evaluation begins only after all three fixed-seed training runs finish.",
+    "bootstrap_context_replicates": 1000,
+    "bootstrap_seed": 202612144,
+    "bootstrap_scope": "Paired contexts for the across-seed mean learned greedy value minus myopic. This interval does not quantify broad model uncertainty or large-model performance."
+  },
+  "failure_retention": "LEARNING_RESULTS.json retains an attempts array, including incomplete or failed attempts. No unfavorable seed or context is removed."
+}
