@@ -1,0 +1,74 @@
+{
+  "schema": "typed-contract-two-coordinate-weight-program-v1",
+  "created_utc": "2026-12-07T16:13:16.288640+00:00",
+  "source_root": "/workspace/scratch/7846dfab265e/hepta-decentralized-research/qualification/decentralized_cell_learning_20261207/typed_port_study",
+  "source_sha256": {
+    "typed_policy.py": "04bc607a33f964081b590345e94ca776132ca22455d5b033076391cd6fb23573",
+    "reference/environment.py": "2c63983fb75bb51fd657d4e85e1cc087bf5639019a90fec95f5225fb1f0ffdc9",
+    "reference/trace_inputs.py": "197368ca4dec0b798adacdf18c3c9400bf857068b92c231c5ecd1e7f5093b3fc",
+    "reference/PUBLIC_TRAJECTORY.json": "af2798355fc2e2181d02d2b830fbca0d1249db10abafbd07cc69e06540435cde",
+    "results_run1/MODELS.json": "a4958add26692f448c61fcf28ac752826b3e38a7a89d325623b1ba62f2585aba",
+    "results_run1/CANDIDATE_FREEZE.json": "ccf36eaeb791322b15d8f872e768868cd77b948a1f5fd126f6b6deded9f317d0"
+  },
+  "parent_model": "typed_global",
+  "specification": "Existing public ACTION_CONTRACT and execute priority: pending->D; denied->F; granted follows stage and validation",
+  "declared_state_pairs": [
+    [
+      "start",
+      null
+    ],
+    [
+      "snapshot_ready",
+      null
+    ],
+    [
+      "validated",
+      false
+    ],
+    [
+      "validated",
+      true
+    ],
+    [
+      "committed",
+      true
+    ]
+  ],
+  "permissions": [
+    "pending",
+    "granted",
+    "denied"
+  ],
+  "sources": [
+    "quota_adjustment",
+    "bounded_transfer"
+  ],
+  "all_cases_count": 30,
+  "old_unique_feature_patterns_expected": 7,
+  "new_unique_patterns_expected": 8,
+  "extension": "Permission is externally changed after snapshot/validation/commit; this is a synthetic contract extension, not a newly observed user trajectory.",
+  "editable_coordinates": [
+    {
+      "feature_row": 1,
+      "action_column": 3,
+      "semantic": "pending->D"
+    },
+    {
+      "feature_row": 3,
+      "action_column": 5,
+      "semantic": "denied->F"
+    }
+  ],
+  "minimum_specified_margin_q24": 16777216,
+  "edit_rule": "For each permission, max(0,max over all declared states and competitors of oldscore_b-oldscore_expected+Q). Add the result only to its declared coordinate. This is the minimal nonnegative increment within this two-coordinate family.",
+  "frozen_channels": "All other action weights fixed; independent numerical guard appends identical zero value/uncertainty channels.",
+  "evaluate": "All 30 specification states plus all original 30 protected trace rows; preserve every failure. Freeze candidate before record/report. Run actual environment.execute from each declared state until terminal/horizon without oracle action calls.",
+  "prohibitions": [
+    "No new teacher call",
+    "No gradient",
+    "No use of root fresh evaluation seeds or results",
+    "No edit to root frozen source or model",
+    "No relabeling these generated cases as independently held out data"
+  ],
+  "if_failure": "Retain failure and parent; do not tune candidate or margin after evaluation."
+}

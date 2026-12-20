@@ -1,0 +1,141 @@
+{
+  "schema": "q24-protected-guard-checks-v1",
+  "records": [
+    {
+      "name": "identity",
+      "result": {
+        "schema": "q24-protected-action-guard-v1",
+        "accepted": true,
+        "minimum_margin_q24": 1,
+        "scope": "supplied fixed feature panel; no generalization or utility claim",
+        "records": [
+          {
+            "row_id": "protected-old",
+            "protected_action": 1,
+            "parent_margin_q24": 1,
+            "candidate_margin_q24": 1,
+            "all_competitor_margins_q24": [
+              1
+            ],
+            "parent_scores_q24": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "candidate_scores_q24": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "accepted": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "naive-rounding",
+      "result": {
+        "schema": "q24-protected-action-guard-v1",
+        "accepted": false,
+        "minimum_margin_q24": 1,
+        "scope": "supplied fixed feature panel; no generalization or utility claim",
+        "records": [
+          {
+            "row_id": "protected-old",
+            "protected_action": 1,
+            "parent_margin_q24": 1,
+            "candidate_margin_q24": -1,
+            "all_competitor_margins_q24": [
+              -1
+            ],
+            "parent_scores_q24": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "candidate_scores_q24": [
+              2,
+              1,
+              0,
+              0
+            ],
+            "accepted": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "integer-repair",
+      "result": {
+        "schema": "q24-protected-action-guard-v1",
+        "accepted": true,
+        "minimum_margin_q24": 1,
+        "scope": "supplied fixed feature panel; no generalization or utility claim",
+        "records": [
+          {
+            "row_id": "protected-old",
+            "protected_action": 1,
+            "parent_margin_q24": 1,
+            "candidate_margin_q24": 1,
+            "all_competitor_margins_q24": [
+              1
+            ],
+            "parent_scores_q24": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "candidate_scores_q24": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "accepted": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "new-key-improvement-retained",
+      "scores": [
+        4,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "rejected_contracts": [
+    {
+      "name": "nonaction-mutated",
+      "reason": "NONACTION_CHANNEL_CHANGE"
+    },
+    {
+      "name": "parent-tie",
+      "reason": "PARENT_ACTION_IS_NOT_STRICT"
+    },
+    {
+      "name": "duplicate-panel",
+      "reason": "NONEMPTY_UNIQUE_PANEL_REQUIRED"
+    },
+    {
+      "name": "no-panel",
+      "reason": "NONEMPTY_UNIQUE_PANEL_REQUIRED"
+    },
+    {
+      "name": "float-features",
+      "reason": "INTEGER_Q24_RANGE_REQUIRED"
+    }
+  ],
+  "requested_margin_enforced": true,
+  "freeze_error_integer_bound": 2,
+  "sufficient_margin_checks": 3,
+  "signed_interval_boundary_checks": 20,
+  "native_production_runtime_executed": false,
+  "source_sha256": "ae54238e4ee6c0c5440cb59dbfff210734c59f13366a87c00ab1521bbf7be707"
+}

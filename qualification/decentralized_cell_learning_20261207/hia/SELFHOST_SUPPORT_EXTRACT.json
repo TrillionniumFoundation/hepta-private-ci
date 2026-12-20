@@ -1,0 +1,308 @@
+{
+  "profile": "selfhost-core-linux-x86_64-v92p-native-closed-output-before-exec",
+  "target": {
+    "endianness": "little",
+    "isa": "x86-64",
+    "pointer_bits": 64,
+    "system": "Linux",
+    "triple": "x86_64-unknown-linux-gnu"
+  },
+  "syntax": {
+    "block_names": "unique ASCII [A-Za-z_][A-Za-z_0-9]{0,127}; 256 declarations per function; declared entry at any source position; Core __hia_ prefix rejected",
+    "core": "hepta.hia.program.v8",
+    "effect_clauses": "any ordered duplicate-free subset of alloc,read,write,trap, including effects()",
+    "executable_module": "selfhost_exec",
+    "function_names": "unique ASCII [A-Za-z_][A-Za-z_0-9]{0,127}; Core reserved function names and __hia_ prefix rejected",
+    "function_results": "zero to three scalar, owned buffer/chain or parameter-bound borrowed values internally; public f0 remains exactly u32",
+    "header": "hia-asm.v1",
+    "instruction_results": "zero or one; internal calls have zero to three scalar, owned or parameter-bound borrowed results; buffer.try_new has exactly (buffer,bool); chain.try_push/chain.pop have exactly (chain,buffer,bool)",
+    "module": "ASCII [A-Za-z_][A-Za-z_0-9]{0,127}; Core __hia_ prefix rejected; ordinary module labels without explicit exports select flat output",
+    "object_module": "selfhost_elf",
+    "value_names": "unique ASCII [A-Za-z_][A-Za-z_0-9]{0,127}; 2048 distinct interned names per function including signature; Core __hia_ prefix rejected",
+    "whitespace": "ASCII space and LF; shared assembly adjacency rules"
+  },
+  "claims": {
+    "compiler_correctness_formally_proved": false,
+    "native_execution_is_security_sandboxed": false,
+    "support_declaration_is_execution_evidence": false,
+    "whole_HIA_language_self_hosted": false
+  },
+  "agent_binary64_application": {
+    "discarded_nonzero_sticky_bit": true,
+    "foreign_float_boxing_is_hosted": true,
+    "native_decimal_conversion_and_ties_even_rounding": true,
+    "native_float_printing": false,
+    "private_big_integers": "three 128-limb base-2^32 values; 4096-byte private workspace",
+    "selection": "explicit HEPTA_HIA_AGENT_BINARY64_MANIFEST; default unchanged; no fallback",
+    "significant_digits_retained": 800,
+    "source": "examples/hia_bootstrap/agent_binary64.hepta",
+    "whole_native_delivery_qualified": false,
+    "wire_bytes": 8388608
+  },
+  "agent_binary64_format_application": {
+    "JSON_object_traversal_string_integer_encoding_is_hosted": true,
+    "foreign_float_bit_transport_is_hosted": true,
+    "native_Agent_persistence": false,
+    "native_shortest_roundtrip_printing": "exact integer intervals; ties-to-even; full finite IEEE binary64 bit domain",
+    "nonfinite": "refused without output",
+    "selection": "explicit HEPTA_HIA_AGENT_BINARY64_FORMAT_MANIFEST; default unchanged; no fallback",
+    "source": "examples/hia_bootstrap/agent_binary64_format.hepta",
+    "whole_native_delivery_qualified": false,
+    "workspace_bytes": 8192
+  },
+  "support": [
+    {
+      "area": "scalar_types",
+      "items": [
+        "u64",
+        "usize",
+        "u32",
+        "u8",
+        "u16",
+        "bool",
+        "i8",
+        "i16",
+        "i32",
+        "i64",
+        "isize",
+        "unit"
+      ],
+      "status": "supported"
+    },
+    {
+      "area": "resources",
+      "items": [
+        "borrowed readbuf/mutbuf parameters",
+        "buffer.len",
+        "buffer.load",
+        "buffer.store",
+        "buffer.swap with both bounds before access",
+        "buffer.fill",
+        "buffer.fill_range",
+        "buffer.copy",
+        "buffer.copy_range",
+        "buffer.move_within with overlap handling",
+        "borrow.read from readbuf/mutbuf",
+        "borrow.mut from mutbuf",
+        "loan.end for live local childless loans",
+        "nested loan parent suspension and shared/exclusive root checks",
+        "exact capability graph joins and closed loop/edge transfers",
+        "linear edge transfers",
+        "readonly call aliases",
+        "mutable alias rejection"
+      ],
+      "status": "bounded_subset"
+    },
+    {
+      "area": "integer_operations",
+      "items": [
+        "const",
+        "int.add.wrap",
+        "int.sub.wrap",
+        "int.mul.wrap",
+        "int.add.checked",
+        "int.sub.checked",
+        "int.mul.checked",
+        "int.div.checked",
+        "int.rem.checked",
+        "int.neg.checked",
+        "bit.not",
+        "bit.and",
+        "bit.or",
+        "bit.xor",
+        "int.shl.checked",
+        "int.shr.checked",
+        "int.cast wrap and checked",
+        "signed and unsigned comparisons",
+        "boolean compare.eq and compare.ne",
+        "bool.and",
+        "bool.or",
+        "bool.not",
+        "select (bool condition, matching scalars including unit)",
+        "signed decimal literals with exact width bounds",
+        "unit null literal"
+      ],
+      "status": "bounded_subset"
+    },
+    {
+      "area": "control_flow",
+      "items": [
+        "typed ret",
+        "typed jump",
+        "typed branch",
+        "loops",
+        "explicit trap with one of the five Core error codes",
+        "block reachability",
+        "no inbound entry edges"
+      ],
+      "status": "supported"
+    },
+    {
+      "area": "effects",
+      "items": [
+        "empty, partial and complete declared effect sets in any order",
+        "duplicate and unknown effect rejection",
+        "every input instruction's required effect mask",
+        "conditional trap effect for checked int.cast",
+        "full callee-declaration subset check at every call",
+        "exact structural-node accounting for declared effects"
+      ],
+      "status": "supported"
+    },
+    {
+      "area": "calls",
+      "items": [
+        "zero to three scalar, owned or parameter-bound borrowed results",
+        "exact signatures",
+        "forward direct calls",
+        "backward direct calls",
+        "HIA-checked non-self acyclic call graph"
+      ],
+      "status": "bounded_subset"
+    },
+    {
+      "area": "recursion",
+      "items": [
+        "direct self call immediately returning its exact zero-to-three scalar/owner/loan result tuple in order",
+        "parallel argument staging and same-frame entry jump",
+        "non-tail self calls and mutual recursion rejected",
+        "non-tail cycles in non-entry-reachable functions rejected"
+      ],
+      "limits": {
+        "additional_frames_per_self_tail_call": 0,
+        "iteration_bound": "external CPU/wall budget, as for accepted loops",
+        "pending_result_workspace_offset": 256,
+        "runtime_termination_proved": false
+      },
+      "status": "bounded_subset"
+    },
+    {
+      "allocation": {
+        "assumptions": [
+          "ordinary libc allocator contract",
+          "Linux SysV AMD64 linkage and loader"
+        ],
+        "drop": "free valid nonnull pointer; empty owner consumed without call",
+        "imports": [
+          "calloc",
+          "free"
+        ],
+        "mandatory_failure": "Core allocation trap represented by UD2",
+        "maximum_size": 9223372036854776000,
+        "try_failure": "live empty owner and false for oversize or null calloc result",
+        "workspace_is_heap": false,
+        "zero_length": "live logical owner with null pointer and zero length; try_new succeeds"
+      },
+      "area": "owned_resources",
+      "chains": {
+        "descriptor": "head pointer with zero spare word",
+        "drop": "single internal iterative helper frees payloads and nodes with constant 16-byte local frame",
+        "head": "shared or exclusive local loan; empty chain traps for bounds",
+        "node_bytes": 24,
+        "pop": "consume chain; nonempty returns tail and owned payload after freeing node; empty returns empty chain, empty buffer, false",
+        "push": "consume chain and buffer; success returns extended chain, empty buffer, true; null allocation returns both inputs in fresh owner names and false",
+        "scratch_is_heap": false
+      },
+      "excluded": [
+        "more than three results"
+      ],
+      "items": [
+        "buffer.new",
+        "buffer.try_new",
+        "owner.move",
+        "owner.drop",
+        "chain.empty",
+        "chain.try_push",
+        "chain.pop",
+        "chain.is_empty",
+        "chain.head_read",
+        "chain.head_mut",
+        "owned buffer and chain parameters and results on internal calls",
+        "owner root and live-descendant checks before move, drop or call",
+        "parameter-bound returned loans: exact formal origin, external/direct-child provenance, descriptor transfer and CFG origin joins",
+        "borrow.read/borrow.mut from owned buffers",
+        "head loans retain chain root and parent across nested loans and exact CFG joins",
+        "linear owner transfers through exact capability graph edges"
+      ],
+      "output_format": "selfhost_elf or explicit scalar-export ELF only",
+      "status": "bounded_subset"
+    },
+    {
+      "area": "general_core_checker",
+      "items": [
+        "unbounded result arities and composite resource-bearing results",
+        "module graph",
+        "general module grammar",
+        "all resource combinations"
+      ],
+      "status": "not_implemented"
+    },
+    {
+      "area": "successor_output",
+      "items": [
+        "flat position-independent x86-64 image",
+        "HIA-written relative call and branch relocations"
+      ],
+      "status": "bounded_subset"
+    },
+    {
+      "area": "successor_object_output",
+      "items": [
+        "HIA-written ELF64 ET_REL",
+        "legacy borrowed f0 SysV entry symbol or explicit exports(name,...) scalar wrappers",
+        "explicit export list selects ELF independently of ordinary module name",
+        "exact-byte export resolution; private functions checked but not published",
+        "SysV register and stack arguments normalized to declared scalar widths",
+        "loader lifecycle-hook and reserved libc-import symbols refused; no empty or duplicate exports",
+        "position-independent .text with resolved internal relocations",
+        "nonexecuting stack note",
+        "legacy object has no external symbols or relocations",
+        "owned object has closed calloc/free imports and R_X86_64_PLT32 call relocations"
+      ],
+      "owned_profile": "hepta.hia.selfhost.elf64-allocator-relocatable.v1",
+      "profile": "hepta.hia.selfhost.elf64-relocatable.v1",
+      "status": "bounded_subset"
+    },
+    {
+      "area": "general_object_linking",
+      "items": [
+        "arbitrary external symbols and relocations",
+        "resource-bearing public signatures",
+        "general linker",
+        "additional ELF targets"
+      ],
+      "status": "not_implemented"
+    }
+  ],
+  "abi": {
+    "caller_obligations": [
+      "live private source allocation",
+      "live disjoint output and workspace allocations",
+      "no concurrent input modification",
+      "entry buffers do not escape"
+    ],
+    "calling_convention": "SysV AMD64",
+    "core_return": "u32",
+    "core_types": [
+      "readbuf",
+      "mutbuf",
+      "mutbuf"
+    ],
+    "entry": "f0",
+    "insufficient_capacity": 4294967294,
+    "invalid_source": 4294967295,
+    "native_runtime_trap": "UD2 for failed bounds, checked shift, signed/unsigned checked arithmetic/cast, zero divisor or mandatory allocation",
+    "parameters": [
+      "source_ptr",
+      "source_len_u64",
+      "output_ptr",
+      "output_len_u64",
+      "workspace_ptr",
+      "workspace_len_u64"
+    ],
+    "seed_return": "u64: ABI status in high 32 bits, Core u32 in low 32 bits",
+    "source_entry": "first defined function; emitted public symbol stays f0",
+    "success": "positive generated flat-image or ELF object byte count",
+    "successor_return": "zero-extended Core u32"
+  }
+}
