@@ -1,0 +1,75 @@
+{
+  "normal": true,
+  "head": "29d8fb2963000e9821b079a9f504d7c5429024db",
+  "status": " M codex-rs/hepta-memory/src/compact_capacity_tests.rs\n",
+  "pins": [
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "bytes": 208591,
+      "sha256": "c99c772d7a45277d356e8697714b43d20ed29c631ec192a9a826c7a84870d1fd",
+      "git_blob": "b8cc260f0b50ef8a0f119da2d6af6b992d01e570"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/logical_turn_registry.rs",
+      "bytes": 75361,
+      "sha256": "0e183d786c1783e664ca9217f2a594abf2db558cc932816f85029a66c762d762",
+      "git_blob": "f84f3beaab57d95e1e88463c30aecb6848826718"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_capacity_tests.rs",
+      "bytes": 5777,
+      "sha256": "177ebf84dd91faaabf9b8ae653eec19d1492b8a02dca49b0677a6912c3f606c5",
+      "git_blob": "051cb0502f8fa2ed28800449eef77912e8c74b33"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/logical_turn_capacity_tests.rs",
+      "bytes": 16247,
+      "sha256": "423d631b30fefafd7b0f33cb57ae1eec785444b48e76e5ef050a27f69f515899",
+      "git_blob": "90b542d12a3ff552ad03005aa2a84ad81e89e940"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "bytes": 159272,
+      "sha256": "2ae746fb8fec706d76d17aeace8966a5d65d6c905d18add0f7e568db6c726e1e",
+      "git_blob": "f626280b6ee3242a0d457d5653963e1bfd1d79c4"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
+      "bytes": 104524,
+      "sha256": "b7044eaa1ca0f9244f821ef487499c6bba833e8d5eeff59affce309a4b6caaf7",
+      "git_blob": "8e81c157ba355482662bd2cbec64e950e4b238e1"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/lib.rs",
+      "bytes": 24590,
+      "sha256": "336355225a4df52e69d041fdde2d49b36b0f69a518dbc8783c8183f2c362ffb8",
+      "git_blob": "69d5e131c80fe69c881e7ae4f68efdc59c1d769d"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_compact_executor.rs",
+      "bytes": 49222,
+      "sha256": "d8a7cf05971b2f83a7abbf48c81694e37e01e2f39ef3f1e22f5d54601751d85a",
+      "git_blob": "1de06ff66066ee748e7120e4efa0fa744616d938"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_atomic_witness.rs",
+      "bytes": 15301,
+      "sha256": "8fdc51660ef4e0fefc9fc0e0451254aaa4ed3217b572eb75c633aa5d1c5a19a5",
+      "git_blob": "d3630c76af042e567ef0be2f12c12ef6f3b9a20b"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/compact_capacity.rs",
+      "bytes": 3026,
+      "sha256": "20593cd70f3b08be8ab24173aef8509d45f383fe15432f1c5983bcfbf50355cd",
+      "git_blob": "afd9ac74ce86442c2e1a9f352f64af684184fd34"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/compact_capacity_tests.rs",
+      "bytes": 17360,
+      "sha256": "519dedef1053deaf1077dbb37bd6d9e6b0667c369a1c8531c62c33ec80090169",
+      "git_blob": "b225e8b97e8a38d8a247d750129e3d0693fbf92f"
+    }
+  ],
+  "diff": "diff --git a/codex-rs/hepta-memory/src/compact_capacity_tests.rs b/codex-rs/hepta-memory/src/compact_capacity_tests.rs\nindex 40aea7e..b225e8b 100644\n--- a/codex-rs/hepta-memory/src/compact_capacity_tests.rs\n+++ b/codex-rs/hepta-memory/src/compact_capacity_tests.rs\n@@ -125,8 +125,8 @@ impl Fixture {\n         completed_count: usize,\n         opened_operations: &[(&str, CompactPersistenceState)],\n     ) {\n-        let mut journal = CompactPersistenceJournal::new(self.current.fence.clone())\n-            .expect(\"fixture journal\");\n+        let mut journal =\n+            CompactPersistenceJournal::new(self.current.fence.clone()).expect(\"fixture journal\");\n         let digest = checkpoint_digest(&self.checkpoint).expect(\"checkpoint digest\");\n         for index in 0..completed_count {\n             let operation = format!(\"capacity:seed:{index}\");\n@@ -173,7 +173,10 @@ impl Fixture {\n         }\n         transaction.commit().await.expect(\"fixture commit\");\n         assert_eq!(\n-            self.executor.snapshot().await.expect(\"full original reader\"),\n+            self.executor\n+                .snapshot()\n+                .await\n+                .expect(\"full original reader\"),\n             expected\n         );\n     }\n@@ -211,7 +214,10 @@ impl Fixture {\n             .await\n             .expect(\"normal executor reopen\");\n         assert_eq!(\n-            reopened_executor.snapshot().await.expect(\"reopened full journal\"),\n+            reopened_executor\n+                .snapshot()\n+                .await\n+                .expect(\"reopened full journal\"),\n             expected\n         );\n         drop(reopened_executor);\n@@ -223,7 +229,10 @@ impl Fixture {\n fn assert_capacity(error: LocalCompactExecutorError) {\n     match error {\n         LocalCompactExecutorError::Invalid(message) => {\n-            assert!(message.starts_with(\"compact journal capacity exhausted\"), \"{message}\");\n+            assert!(\n+                message.starts_with(\"compact journal capacity exhausted\"),\n+                \"{message}\"\n+            );\n         }\n         other => panic!(\"expected a capacity rejection, got {other:?}\"),\n     }\n@@ -249,7 +258,10 @@ async fn reserves_every_pending_operation_and_keeps_the_final_completion_slots()\n             .await\n             .expect_err(\"third admission must preserve both completion reserves\"),\n     );\n-    assert_eq!(fixture.executor.snapshot().await.expect(\"unchanged\"), two_pending);\n+    assert_eq!(\n+        fixture.executor.snapshot().await.expect(\"unchanged\"),\n+        two_pending\n+    );\n \n     fixture\n         .executor\n@@ -264,7 +276,10 @@ async fn reserves_every_pending_operation_and_keeps_the_final_completion_slots()\n             .await\n             .expect_err(\"repeated observation must not consume completion reserve\"),\n     );\n-    assert_eq!(fixture.executor.snapshot().await.expect(\"unchanged\"), first_unknown);\n+    assert_eq!(\n+        fixture.executor.snapshot().await.expect(\"unchanged\"),\n+        first_unknown\n+    );\n     fixture\n         .executor\n         .reconcile(OP_A, CompactReconcileOutcome::Committed)\n@@ -272,7 +287,11 @@ async fn reserves_every_pending_operation_and_keeps_the_final_completion_slots()\n         .expect(\"first commit uses its reserve\");\n     fixture\n         .executor\n-        .rehydrate(OP_A, &fixture.checkpoint, fixture.checkpoint.checkpoint_revision)\n+        .rehydrate(\n+            OP_A,\n+            &fixture.checkpoint,\n+            fixture.checkpoint.checkpoint_revision,\n+        )\n         .await\n         .expect(\"ordinary witness uses its reserve\");\n     fixture\n@@ -298,7 +317,11 @@ async fn reserves_every_pending_operation_and_keeps_the_final_completion_slots()\n         .expect(\"atomic writer can use the final row\");\n     assert!(!witness.is_replay());\n     assert_eq!(witness.receipt().witness_sequence, 4_096);\n-    let full = fixture.executor.snapshot().await.expect(\"full valid journal\");\n+    let full = fixture\n+        .executor\n+        .snapshot()\n+        .await\n+        .expect(\"full valid journal\");\n     assert_eq!(full.entries.len(), MAX_JOURNAL_EVENTS);\n     assert_eq!(\n         fixture\n@@ -320,7 +343,10 @@ async fn reserves_every_pending_operation_and_keeps_the_final_completion_slots()\n         .await\n         .expect(\"exact atomic witness replay at capacity\");\n     assert!(replay.is_replay());\n-    assert_eq!(replay.receipt().witness_sequence, witness.receipt().witness_sequence);\n+    assert_eq!(\n+        replay.receipt().witness_sequence,\n+        witness.receipt().witness_sequence\n+    );\n     assert_capacity(\n         fixture\n             .executor\n@@ -328,7 +354,14 @@ async fn reserves_every_pending_operation_and_keeps_the_final_completion_slots()\n             .await\n             .expect_err(\"new work remains rejected at the unchanged reader cap\"),\n     );\n-    assert_eq!(fixture.executor.snapshot().await.expect(\"unchanged full journal\"), full);\n+    assert_eq!(\n+        fixture\n+            .executor\n+            .snapshot()\n+            .await\n+            .expect(\"unchanged full journal\"),\n+        full\n+    );\n     fixture.assert_reopen(full).await;\n }\n \n@@ -344,12 +377,20 @@ async fn both_writers_refuse_overflow_without_reclassifying_old_committed_record\n             ],\n         )\n         .await;\n-    let before = fixture.executor.snapshot().await.expect(\"old valid full journal\");\n+    let before = fixture\n+        .executor\n+        .snapshot()\n+        .await\n+        .expect(\"old valid full journal\");\n     assert_eq!(before.entries.len(), MAX_JOURNAL_EVENTS);\n     assert_capacity(\n         fixture\n             .executor\n-            .rehydrate(OP_A, &fixture.checkpoint, fixture.checkpoint.checkpoint_revision)\n+            .rehydrate(\n+                OP_A,\n+                &fixture.checkpoint,\n+                fixture.checkpoint.checkpoint_revision,\n+            )\n             .await\n             .expect_err(\"ordinary writer must preserve the reader cap\"),\n     );\n@@ -368,14 +409,25 @@ async fn both_writers_refuse_overflow_without_reclassifying_old_committed_record\n         LocalAtomicWitnessError::Compact(error) => assert_capacity(error),\n         other => panic!(\"expected the compact capacity error, got {other:?}\"),\n     }\n-    assert_eq!(fixture.executor.snapshot().await.expect(\"unchanged history\"), before);\n+    assert_eq!(\n+        fixture\n+            .executor\n+            .snapshot()\n+            .await\n+            .expect(\"unchanged history\"),\n+        before\n+    );\n     for operation in [OP_A, OP_B] {\n         assert_eq!(\n             fixture.executor.state(operation).await.expect(\"old state\"),\n             Some(CompactPersistenceState::Committed)\n         );\n         assert_eq!(\n-            fixture.executor.rehydration(operation).await.expect(\"old witness state\"),\n+            fixture\n+                .executor\n+                .rehydration(operation)\n+                .await\n+                .expect(\"old witness state\"),\n             None\n         );\n     }\n@@ -403,7 +455,11 @@ async fn old_reserve_debt_can_complete_without_admitting_more_obligations() {\n             ],\n         )\n         .await;\n-    let before = fixture.executor.snapshot().await.expect(\"old pending journal\");\n+    let before = fixture\n+        .executor\n+        .snapshot()\n+        .await\n+        .expect(\"old pending journal\");\n     assert_eq!(before.entries.len(), 4_094);\n     assert_capacity(\n         fixture\n@@ -412,13 +468,20 @@ async fn old_reserve_debt_can_complete_without_admitting_more_obligations() {\n             .await\n             .expect_err(\"old debt cannot authorize another obligation\"),\n     );\n-    assert_eq!(fixture.executor.snapshot().await.expect(\"unchanged\"), before);\n+    assert_eq!(\n+        fixture.executor.snapshot().await.expect(\"unchanged\"),\n+        before\n+    );\n     fixture\n         .executor\n         .mark_indeterminate(OP_A, \"first-observation-of-old-pending\")\n         .await\n         .expect(\"old debt may make non-increasing completion progress\");\n-    let unknown = fixture.executor.snapshot().await.expect(\"old unknown state\");\n+    let unknown = fixture\n+        .executor\n+        .snapshot()\n+        .await\n+        .expect(\"old unknown state\");\n     assert_eq!(unknown.entries.len(), 4_095);\n     assert_capacity(\n         fixture\n@@ -427,18 +490,29 @@ async fn old_reserve_debt_can_complete_without_admitting_more_obligations() {\n             .await\n             .expect_err(\"an extra observation cannot increase old debt\"),\n     );\n-    assert_eq!(fixture.executor.snapshot().await.expect(\"unchanged\"), unknown);\n+    assert_eq!(\n+        fixture.executor.snapshot().await.expect(\"unchanged\"),\n+        unknown\n+    );\n     fixture\n         .executor\n         .reconcile(OP_A, CompactReconcileOutcome::Rejected)\n         .await\n         .expect(\"caller-supplied rejection is an original legal completion\");\n     assert_eq!(\n-        fixture.executor.state(OP_A).await.expect(\"completed old operation\"),\n+        fixture\n+            .executor\n+            .state(OP_A)\n+            .await\n+            .expect(\"completed old operation\"),\n         Some(CompactPersistenceState::Rejected)\n     );\n     assert_eq!(\n-        fixture.executor.state(OP_B).await.expect(\"other old operation\"),\n+        fixture\n+            .executor\n+            .state(OP_B)\n+            .await\n+            .expect(\"other old operation\"),\n         Some(CompactPersistenceState::Pending)\n     );\n     assert_eq!(\n@@ -449,7 +523,11 @@ async fn old_reserve_debt_can_complete_without_admitting_more_obligations() {\n             .expect(\"pending replay does not grow debt\"),\n         CompactPersistenceAppend::Replay { sequence: 4_094 }\n     );\n-    let final_snapshot = fixture.executor.snapshot().await.expect(\"old debt remains explicit\");\n+    let final_snapshot = fixture\n+        .executor\n+        .snapshot()\n+        .await\n+        .expect(\"old debt remains explicit\");\n     assert_eq!(final_snapshot.entries.len(), MAX_JOURNAL_EVENTS);\n     // OP_B remains Pending. A finite append-only cap cannot erase old reserve debt.\n     fixture.assert_reopen(final_snapshot).await;\n",
+  "project_execution": false
+}

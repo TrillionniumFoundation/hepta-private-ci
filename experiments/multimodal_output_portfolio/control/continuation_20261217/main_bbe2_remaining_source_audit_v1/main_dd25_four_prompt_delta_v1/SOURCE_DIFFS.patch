@@ -1,0 +1,139 @@
+--- a/codex-rs/hepta-intelligence/src/prompt_delivery.rs
++++ b/codex-rs/hepta-intelligence/src/prompt_delivery.rs
+@@ -284,7 +284,6 @@
+     }
+ }
+ 
+-#[derive(Debug)]
+ pub enum PromptRegistryCompilationErrorV2 {
+     Registry(DurableRegistryError),
+     Pipeline(PromptPipelineErrorV1),
+@@ -293,9 +292,22 @@
+     Integrity,
+ }
+ 
++impl fmt::Debug for PromptRegistryCompilationErrorV2 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        fmt::Display::fmt(self, formatter)
++    }
++}
++
+ impl fmt::Display for PromptRegistryCompilationErrorV2 {
+     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+-        write!(formatter, "{self:?}")
++        // Callers can match typed variants; diagnostics never render opaque details.
++        formatter.write_str(match self {
++            Self::Registry(_) => "Registry",
++            Self::Pipeline(_) => "Pipeline",
++            Self::Context(_) => "Context",
++            Self::ProfileMismatch => "ProfileMismatch",
++            Self::Integrity => "Integrity",
++        })
+     }
+ }
+ 
+--- a/codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs
++++ b/codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs
+@@ -520,3 +520,13 @@
+         )
+         .expect("final-use revocation");
+ }
++
++#[test]
++fn prompt_compilation_diagnostics_use_stable_categories() {
++    let error = PromptRegistryCompilationErrorV2::Pipeline(PromptPipelineErrorV1::Registry(
++        "an opaque nested diagnostic".to_owned(),
++    ));
++    assert_eq!(format!("{error}"), "Pipeline");
++    assert_eq!(format!("{error:?}"), "Pipeline");
++    assert_eq!(format!("{error:#?}"), "Pipeline");
++}
+--- a/codex-rs/hepta-intelligence/src/prompt_pipeline.rs
++++ b/codex-rs/hepta-intelligence/src/prompt_pipeline.rs
+@@ -158,7 +158,7 @@
+     pub serialized_payload: Vec<u8>,
+ }
+ 
+-#[derive(Clone, Debug, Eq, PartialEq)]
++#[derive(Clone, Eq, PartialEq)]
+ pub enum PromptPipelineErrorV1 {
+     ModelTupleMismatch,
+     ExerciseRejected(PromptExerciseActionV1),
+@@ -176,9 +176,31 @@
+     Arithmetic,
+ }
+ 
++impl fmt::Debug for PromptPipelineErrorV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        fmt::Display::fmt(self, formatter)
++    }
++}
++
+ impl fmt::Display for PromptPipelineErrorV1 {
+     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+-        write!(formatter, "{self:?}")
++        // Callers can match typed variants; diagnostics never render opaque details.
++        formatter.write_str(match self {
++            Self::ModelTupleMismatch => "ModelTupleMismatch",
++            Self::ExerciseRejected(_) => "ExerciseRejected",
++            Self::Optimizer(_) => "Optimizer",
++            Self::ContextCompiler(_) => "ContextCompiler",
++            Self::DuplicateContextItem(_) => "DuplicateContextItem",
++            Self::PortfolioContextBindingMismatch => "PortfolioContextBindingMismatch",
++            Self::SelectedRealizationMissing(_) => "SelectedRealizationMissing",
++            Self::Registry(_) => "Registry",
++            Self::PayloadMaterializationDrift => "PayloadMaterializationDrift",
++            Self::SerializedPayloadMissing(_) => "SerializedPayloadMissing",
++            Self::SerializationProofDrift => "SerializationProofDrift",
++            Self::ProviderEvidenceRequired => "ProviderEvidenceRequired",
++            Self::TokenCostMismatch(_) => "TokenCostMismatch",
++            Self::Arithmetic => "Arithmetic",
++        })
+     }
+ }
+ 
+--- a/codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs
++++ b/codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs
+@@ -324,3 +324,42 @@
+         )
+     );
+ }
++
++#[test]
++fn prompt_pipeline_diagnostics_do_not_render_opaque_source_details() {
++    let detail = "an opaque registry diagnostic supplied by a component";
++    for (error, category) in [
++        (
++            PromptPipelineErrorV1::Registry(detail.to_owned()),
++            "Registry",
++        ),
++        (
++            PromptPipelineErrorV1::Optimizer(detail.to_owned()),
++            "Optimizer",
++        ),
++        (
++            PromptPipelineErrorV1::ContextCompiler(detail.to_owned()),
++            "ContextCompiler",
++        ),
++        (
++            PromptPipelineErrorV1::DuplicateContextItem(detail.to_owned()),
++            "DuplicateContextItem",
++        ),
++        (
++            PromptPipelineErrorV1::SelectedRealizationMissing(detail.to_owned()),
++            "SelectedRealizationMissing",
++        ),
++        (
++            PromptPipelineErrorV1::SerializedPayloadMissing(detail.to_owned()),
++            "SerializedPayloadMissing",
++        ),
++        (
++            PromptPipelineErrorV1::TokenCostMismatch(detail.to_owned()),
++            "TokenCostMismatch",
++        ),
++    ] {
++        assert_eq!(format!("{error}"), category);
++        assert_eq!(format!("{error:?}"), category);
++        assert_eq!(format!("{error:#?}"), category);
++    }
++}

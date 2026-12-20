@@ -1,0 +1,93 @@
+{
+  "schema": "f21-test-host-startup-owner-v1",
+  "baseline_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "changed_paths": [
+    {
+      "path": "codex-rs/hepta-agentd/src/test_support.rs",
+      "pre": {
+        "bytes": 12749,
+        "sha256": "bfb74f04b83fae7c30f96b2d3d24a1a4d2a76122a092207a26d273fa2340c76b",
+        "git_blob": "ac7ba596d49ed5fad98f7a33a9066e71a6ffddef"
+      },
+      "post": {
+        "bytes": 16730,
+        "sha256": "9ce62748682c4a76359b1a95ae460fa9e627e5a4eeefab951570304c8ff7c5d5",
+        "git_blob": "6063b4a98fd317b281cbd54c004326b535c7c160"
+      },
+      "pre_lines": 351,
+      "post_lines": 460,
+      "added": 168,
+      "removed": 59
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/test_support_startup_tests.rs",
+      "pre": null,
+      "post": {
+        "bytes": 10603,
+        "sha256": "24b94fc61c2f6399017deb3e215d49fb6bbb41a31a9c27f86cb647fa0770f346",
+        "git_blob": "41d7823e6334adf6969b68b5b2660d4af6b690b8"
+      },
+      "pre_lines": 0,
+      "post_lines": 280,
+      "added": 280,
+      "removed": 0
+    }
+  ],
+  "unchanged_segments": [
+    {
+      "name": "startup_preparation",
+      "bytes": 3018,
+      "sha256": "c12e39fb8b05db46c75bd989d101c27a1784954f47f5bc51bf00d1c7e2678c47",
+      "git_blob": "0bb49f449046340140f7b6a82c88e02e3e451594",
+      "byte_equal": true
+    },
+    {
+      "name": "cognitive_access_and_mutation_helpers",
+      "bytes": 3307,
+      "sha256": "b463ef7bac3456a91249ddf3122161789393629c4c75c64573547a40a9ad32da",
+      "git_blob": "4fd4a0e7dbe6cd67a701cdc954dd4c78d7070543",
+      "byte_equal": true
+    },
+    {
+      "name": "configuration_helpers",
+      "bytes": 940,
+      "sha256": "bf1cc944d8d37ba09ebfbe2a93e9b26dc521d35f20983a0c0878234b1d039c4d",
+      "git_blob": "de8e0b6a1e0ae8bf3ffb9aebea0aed26cb405746",
+      "byte_equal": true
+    }
+  ],
+  "dependencies": {
+    "codex-rs/hepta-agentd/src/lib.rs": {
+      "bytes": 16220,
+      "sha256": "6f07892fb301027aea18a9cd9b2eb7d3aedee847b4c857f80adb5656cda8c05b",
+      "git_blob": "bc691719ebbd1af7747814e41fc3cd668a647624"
+    },
+    "codex-rs/hepta-agentd/Cargo.toml": {
+      "bytes": 4856,
+      "sha256": "35ac40d3a3a82f3c5cc7ed104caf6ecdd2325b02862b867f74ea6f039bc5ec16",
+      "git_blob": "75b207828f8d29d9eab70aed62ece44ddbf05337"
+    },
+    "codex-rs/hepta-agentd/BUILD.bazel": {
+      "bytes": 5902,
+      "sha256": "997cc497f51b4ee9646f78a56e94c52475ecef667c73eb2506d355340622fadb",
+      "git_blob": "214cf7e4816da92da7bf18a8a49f78a056791fdd"
+    },
+    "codex-rs/hepta-agentd/src/runtime_task_outcome_tests.rs": {
+      "bytes": 8484,
+      "sha256": "cc0bfb6c06c5eb1424c3569df0fe4af7c4ba2006bc49c782bcff4d7453441734",
+      "git_blob": "54a6af6f38de7b4863a067bfae5c0c3385d18862"
+    }
+  },
+  "discovery_design": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_21_terminal_cell_training_consumers_9b849/F21_MINIMAL_STARTUP_CLEANUP_DESIGN_ZH.md",
+    "bytes": 4772,
+    "sha256": "8a07f79bbba7614fc8012b1bf2409e32e9e2b5fb5eae29e70ace3a65e6afe09b",
+    "git_blob": "23ab3f117f43ac50a76672d02c6967ac391d48d6"
+  },
+  "source_directory": {
+    "ref": "9b849ab60cb26677831b3fcac409317093e9585e",
+    "crate_nested_agents_present": false,
+    "src_nested_agents_present": false,
+    "new_test_path_previously_absent": true
+  }
+}

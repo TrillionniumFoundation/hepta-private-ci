@@ -1,0 +1,62 @@
+diff --git a/receive_identity.py b/receive_identity.py
+index e114fa1425b8b428feffcdc13aedff48992f2bc9..a929d590a4715c1296c3b91cab47be314437656c 100644
+--- a/receive_identity.py
++++ b/receive_identity.py
+@@ -317,7 +317,9 @@
+         gradient = raw(f"gradients/{label}.f64le")
+         need(len(gradient) == 8 * PARAMETERS and get(f"gradients/{label}.layout.json") == layout64,
+              "complete ordered F64 gradient")
+-        record = pair_record["candidates"][arm]
++        wrapper = pair_record["candidates"][arm]
++        need(set(wrapper) == {"checkpoint", "layout", "gradient", "gradient_layout", "proposal"}, "actual saved-pair wrapper")
++        record = wrapper["proposal"]
+         need(record["objective"] == arm and record["baseline_sha256"] == pair_record["baseline_sha256"]
+              and record["gradient_accumulation"] == "F32 VJP -> F64 ordered sum / 8"
+              and record["checkpoint_bytes"] == 4 * PARAMETERS
+@@ -601,8 +603,8 @@
+         row = result["checkpoint_pins"][arm]
+         expected = {"checkpoint": files[f"checkpoints/{label}.f32le"], "layout": files[f"checkpoints/{label}.layout.json"],
+                     "gradient": files[f"gradients/{label}.f64le"], "gradient_layout": files[f"gradients/{label}.layout.json"],
+-                    "proposal": pair_record["candidates"][arm]}
+-        need(row == expected, "published checkpoint and gradient records are actual complete artifacts")
++                    "proposal": pair_record["candidates"][arm]["proposal"]}
++        need(row == expected == pair_record["candidates"][arm], "published checkpoint and gradient records are actual complete artifacts")
+     counters = result["counters"]
+     for name, count in expected_soft.items():
+         need(trace["counters"][name] == count, "original soft count retained")
+@@ -628,7 +630,8 @@
+     need(decision["selection_used_eval"] is False and decision["automatic_adoption"] is False
+          and result["training_selected"] == decision["selected"], "saved selection linkage, not gate recomputation")
+     progress = get("PROGRESS_FINAL.json")
+-    need(progress["proposal_progress"]["completed_candidates"] == pair_record["candidates"], "final pair unchanged")
++    proposals = {arm: item["proposal"] for arm, item in pair_record["candidates"].items()}
++    need(progress["proposal_progress"]["completed_candidates"] == proposals, "final pair unchanged")
+     need(all(progress["counters"][k] == v for k, v in counters.items() if k != "checks")
+          and progress["counters"]["checks"] <= counters["checks"], "original final counters, separate receiver checks")
+     runtime = get("RUNTIME.json")
+@@ -651,14 +654,14 @@
+     signal.alarm(155)
+     contract_raw = read(contract_path, cap=65536)
+     contract = parse(contract_raw)
+-    need(contract["schema"] == "full-theta-identity-reception-input.v1"
++    need(contract["schema"] == "full-theta-identity-reception-input.v2"
+          and contract["actual_root"] == str(ACTUAL), "fixed new independent reception identity")
+     need(contract["prepared_statically"] is True and contract["execute_now"] is False,
+          "preparation metadata is retained; ROOT dispatch is the execution authorization")
+     read(Path(__file__), contract["receiver_source"], cap=65536)
+     producer_sha = contract["producer_input"]["sha256"]
+     output = Path(contract["output_root"])
+-    need(output == BASE / "full_theta_identity_receiver_v1/actual_one", "one new receiver output identity")
++    need(output == BASE / "full_theta_identity_receiver_v2/actual_one", "one new receiver output identity")
+     output.mkdir(parents=True, exist_ok=False)
+     try:
+         files = manifest(contract)
+@@ -699,7 +702,7 @@
+             read(ACTUAL / name, pin)
+         read(ACTUAL / "ARTIFACT_MANIFEST.json", contract["actual_manifest"])
+         budget()
+-        answer = {"schema": "independent-full-theta-identity-reception.v1", "normal": True,
++        answer = {"schema": "independent-full-theta-identity-reception.v2", "normal": True,
+                   "contract_sha256": sha(contract_raw), "receiver_source": contract["receiver_source"],
+                   "actual_manifest": contract["actual_manifest"], "original_file_count": 111,
+                   "original_total_bytes": contract["actual_total_bytes"], "checkpoint_updates": updates,

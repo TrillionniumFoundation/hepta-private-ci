@@ -1,0 +1,25 @@
+{
+  "request": {
+    "cmd": "python3 '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_identity_receiver_v1/receive_identity.py' '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_identity_receiver_v1/INPUT.json'",
+    "workdir": "/",
+    "login": false,
+    "max_output_tokens": 1600,
+    "yield_time_ms": 1000
+  },
+  "start": {
+    "chunk_id": "5a9551",
+    "wall_time_seconds": 1.001506765,
+    "session_id": 24322,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal": {
+    "chunk_id": "358f6e",
+    "wall_time_seconds": 0.000030676,
+    "exit_code": 1,
+    "original_token_count": 205,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_identity_receiver_v1/receive_identity.py\", line 732, in <module>\n    main(sys.argv[1])\n  File \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_identity_receiver_v1/receive_identity.py\", line 674, in main\n    checkpoint_data, updates = checkpoint_and_update(get, raw, frozen, trace)\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_identity_receiver_v1/receive_identity.py\", line 321, in checkpoint_and_update\n    need(record[\"objective\"] == arm and record[\"baseline_sha256\"] == pair_record[\"baseline_sha256\"]\n         ~~~~~~^^^^^^^^^^^^^\nKeyError: 'objective'\n"
+  },
+  "normal": false,
+  "science_rerun": false
+}

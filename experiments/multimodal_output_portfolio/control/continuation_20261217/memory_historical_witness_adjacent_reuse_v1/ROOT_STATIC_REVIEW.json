@@ -1,0 +1,21 @@
+{
+  "schema": "root-memory-adjacent-historical-witness-review.v1",
+  "normal": true,
+  "checks": 48,
+  "target_commit": "e8e75fcf670855d6c44f027782327fd627abde2b",
+  "target": "codex-rs/hepta-memory/src/logical_turn_registry.rs",
+  "preimage": "f84f3beaab57d95e1e88463c30aecb6848826718",
+  "postimage": "c8e16dc44654698d86565d2f06360716c7502a26",
+  "payload_files": 7,
+  "payload_bytes": 170071,
+  "root_read": [
+    "PRODUCTION.diff",
+    "REVIEW_ZH.md",
+    "original verifier and complete load_attempt_chain/same_physical_attempt closure"
+  ],
+  "reasoning": "Only a Superseded exact adjacent copy can reuse. Every preceding accepted Active necessarily called the complete verifier and returned Active; the read-only transaction has no intervening write. All registry row/transition/head checks remain, and new calls/Active rows/current head/CAS use original paths.",
+  "accepted_for_original_native_gates": true,
+  "native_gate_pass_claimed": false,
+  "capacity_or_timeout_changed": false,
+  "project_execution_in_this_receiver": false
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.ndu_allocation_merton_structure.independent_static_review.v1",
+  "status": "CORE_FORMULAS_ACCEPTED_WITH_EXPLICIT_SCOPE_CLARIFICATIONS",
+  "reviewed_source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/ndu_allocation_merton_structure_v1/THEORY_ZH.md",
+    "bytes": 8779,
+    "sha256": "5f56810396682eeeaa0fdfc5636c9777e0a7f6c6579e932d2f4d56767c2e25cb",
+    "git_blob": "0f36fe87f33368619266c7379ee579bb172ce78b",
+    "normal_full_read": true
+  },
+  "review_sections": [
+    "categorical probability Hessian and maximum value distinction",
+    "simultaneous fixed-law covariance objective",
+    "uniform controlled Itô consistency and jump/mode limits",
+    "d/G expansion and symmetry",
+    "KKT signs and global concavity on lin(P-P)",
+    "interior inverse and bordered KKT system",
+    "shared-theta and joint-noise identification boundaries"
+  ],
+  "required_clarification": "max_i v_i is the CE maximum, while the NDU maximum is F^{-1}(max_i v_i).",
+  "additional_conditions": [
+    "probability/continuation/profile fixed for the categorical Hessian statement",
+    "mu and Sigma fixed in the simultaneous linear aggregation comparison",
+    "G positive semidefinite on the entire feasible difference space for global QP concavity",
+    "standard Brownian coordinates or covariance absorbed in sigma",
+    "Taylor remainders uniform over available controls",
+    "continuous-state derivatives within each discrete mode",
+    "shared theta does not inherit arbitrary pointwise control attainability"
+  ],
+  "original_source_changed": false,
+  "scientific_execution": {
+    "models": 0,
+    "solvers": 0,
+    "tests": 0,
+    "candidate_ast_import_compile": 0,
+    "h": 0,
+    "hia": 0,
+    "git_refs": 0
+  },
+  "primary_sources": [
+    {
+      "url": "https://doi.org/10.1016/0022-0531(71)90038-X",
+      "retrieval": "turn558034574view0",
+      "purpose": "original publication bibliographic record"
+    },
+    {
+      "url": "https://www.sfu.ca/~kkasa/Merton_71.pdf",
+      "retrieval": "turn558034574view1",
+      "purpose": "original paper model and budget assumptions; not a substitute for the new derivation"
+    }
+  ]
+}

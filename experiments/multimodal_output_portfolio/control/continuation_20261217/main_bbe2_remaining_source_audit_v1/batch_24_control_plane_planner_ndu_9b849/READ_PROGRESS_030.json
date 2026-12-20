@@ -1,0 +1,1566 @@
+{
+  "schema": "hepta.static-source-progress.v1",
+  "selection_git_blob": "0c5e1cc4f0cd1f1c8e6d9ec80ac01a544d49845e",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "formal_prior": {
+    "fixed_paths": 1143,
+    "prior_batch_candidate_paths": 1143,
+    "prior_root_review_git_blob": "50ba98b0c411c6353b500b5776dbc04878a52e3f",
+    "batch23_acceptance_pending": false,
+    "live_dd25_paths": 1145,
+    "live_root_review_git_blob": "56eaa4c30c85a927964bbd09b02c83390dfc5be8",
+    "fixed_prior_execution": "ebacb6",
+    "fixed_prior_checks": 1104,
+    "live_transfer_execution": "1d2c6a",
+    "live_transfer_checks": 164
+  },
+  "completed_source_notes": [
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib.rs",
+      "git_blob": "5196046d210eacae05712ccaa8fcd0d02be75a34",
+      "summary": "Default crate wires planner/NDU/WSP/control-runtime/organ/embodiment modules and exports their typed ports. Crate-level contract makes planning and grant construction advisory/deny-all rather than effect execution. apply validates nonzero payload/configuration, epoch/revision, legal Ready→Quarantined→Recovering→Ready or rollback transitions, increments only desired control revision and returns DENY_ALL. No model loading or optimizer is implemented here.",
+      "references": [
+        {
+          "start": 1,
+          "end": 44
+        },
+        {
+          "start": 156,
+          "end": 280
+        },
+        {
+          "start": 352,
+          "end": 418
+        }
+      ],
+      "semantic_read_complete": true
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu.rs",
+      "git_blob": "9ed0897a941bed8b1a688a7733271c9644bf40f9",
+      "summary": "Real composition adapter calls codex_hepta_ndu::evaluate_candidates_with_policy (142–148), not a caller-provided score. It binds full utility/policy/scalarization identity before planning; enforces ≤4096 contributions, objective/body generation, exact feasible candidate coverage and per-candidate observed required owners; projects all five NDU dispositions and seals finalize_plan. Inputs are owner contributions from a trusted host by contract, not authenticated arbitrary callers. This file performs no encoder/checkpoint load, gradient or network update, and its receipt remains advisory.",
+      "references": [
+        {
+          "start": 1,
+          "end": 40
+        },
+        {
+          "start": 65,
+          "end": 148
+        },
+        {
+          "start": 149,
+          "end": 200
+        }
+      ],
+      "semantic_read_complete": true
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+      "git_blob": "9d1f732af608c58bb4d4590d2ec93d384211aef3",
+      "semantic_read_complete": true,
+      "summary": "Tests construct a real coherent snapshot and bounded prepared plan, freeze NDU policy, and invoke the genuine composition API. The two candidate utilities/costs are manually zero/one; coverage/read-context recommendation, bound evaluation identity, DENY_ALL and empty read-only grant requests are assertions over this fixture, not raw-media inference or a trained model. Additional cases mutate policy after preparation, omit candidate/owner coverage, and advance beyond snapshot expiry. Test definitions only, not executed.",
+      "references": [
+        {
+          "start": 32,
+          "end": 145
+        },
+        {
+          "start": 147,
+          "end": 212
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight.rs",
+      "git_blob": "e5771d11c1d9d130e2082a105d04b6d8cded7d20",
+      "semantic_read_complete": true,
+      "summary": "Actual read-only two-candidate WSP→NDU adapter. Missing context/pricing/observations returns Unpriced with no evaluation. With verified inputs it binds objective/generation/policy/measure, current scopes, candidate/base artifact pins, no effect payloads, required owner sets, observed owner frontier and absolute normalized resource sums. Independently normalizes absolute baseline/candidate quality, submits candidate-worst vs baseline-best utility bounds, upper risk/resource and uncertainty widths, charges physical work once per registered accounting/owner/axis after owner clip, then invokes genuine NDU planner composition. Conditional pricing remains ConditionalScenario; otherwise only ProfileBoundAdvisory. all_state_net_noninferiority and global_weight_space_optimum remain false. No numeric weights loaded, optimized or activated here; relative/unsupported normalization rejected.",
+      "references": [
+        {
+          "start": 140,
+          "end": 258
+        },
+        {
+          "start": 259,
+          "end": 389
+        },
+        {
+          "start": 392,
+          "end": 557
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+      "git_blob": "b0d142e3d95dff6c122810f9a84895151ccdef3d",
+      "semantic_read_complete": true,
+      "summary": "Actual WSP→NDU composition tests use synthetic full_fixture evidence, prices and costs, preserve advisory/conditional/unpriced distinctions and false all-state/global-optimum claims. Functional cases cover absent inputs despite declared zero edit cost, scenario vs registered zero pricing, positive incremental work making zero-gross candidate abstain, full content/measure scope matching, missing absolute bands, existing-accounting double-charge rejection, owner/generation binding, conservative resource ceiling, Pareto/tie slow paths and expiry. Later tests preserve binary64 words/outward Q32 widths, require all ten measure dimensions, normalize baseline/candidate absolutely before differencing, clip positive or negative bands, and reject unsupported relative/per-world/cost-placement conventions. These test definitions are not observed training or native execution.",
+      "references": [
+        {
+          "start": 15,
+          "end": 168
+        },
+        {
+          "start": 170,
+          "end": 448
+        },
+        {
+          "start": 450,
+          "end": 680
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+      "semantic_read_complete": true,
+      "summary": "Finite advisory planning kernel with sealed private snapshot/prepared/evaluation/receipt fields. Collects up to 32 required owners and detects missing/stale/unready/mixed scope, checking maximum owner age at snapshot collection and min declared expiry; later checks frozen consistency, no backward clock and expiry. Prepares at most128 supplied candidates, preserves source vs feasible set, enforces exact resource axes, nonnegative endowment/floors/costs and feasible payload-free abstain. Binds an opaque owner NDU projection with exact evaluated/rejected union, disposition consistency and bounded-set disclosures, then constructs only DENY_ALL grant requests. No candidate search outside supplied set, model loading, NDU arithmetic, weight update, capability issuance or effect execution here. Current owner authentication/revocation revalidation is a separate runtime responsibility.",
+      "references": [
+        {
+          "start": 13,
+          "end": 18
+        },
+        {
+          "start": 636,
+          "end": 823
+        },
+        {
+          "start": 825,
+          "end": 1050
+        },
+        {
+          "start": 1052,
+          "end": 1255
+        },
+        {
+          "start": 1280,
+          "end": 1467
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+      "git_blob": "3a7236dc33f68d079229ca4aded4db5a9fac18f2",
+      "semantic_read_complete": true,
+      "summary": "Planner-only protocol tests inject opaque NDU evaluation digest and manually selected Pareto/disposition; unlike planner_ndu_tests they do not execute the NDU evaluator. They cover coherent snapshots, authority-free grant request assembly, undeclared/duplicate owners or payloads, missing/stale required owners, essential floors, configuration/policy bindings, complete candidate projection and ordinary sealed-field mutation rejection. Supplied observed time950/maxage100 with finalize1100/grants1200 confirms owner age is checked at collection, not asserted as a current-time freshness bound. Test definitions only.",
+      "references": [
+        {
+          "start": 53,
+          "end": 169
+        },
+        {
+          "start": 171,
+          "end": 319
+        },
+        {
+          "start": 321,
+          "end": 484
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_checkpoint.rs",
+      "git_blob": "23c41d6cf7dccfcc513554e1d84778aa58b44f81",
+      "semantic_read_complete": true,
+      "summary": "Planner history checkpoint contains store_id, sequence, head_digest and retired flag; it is not a tensor/model checkpoint. Standard pinned Ed25519 verify_strict authenticates serialized fields only. Trait requires a separate owner monotonic durable/idempotent CAS outside the backup domain, with errors indeterminate and real owner/service qualification a host gate. Ordinary integration contract review only; no cryptographic weakness analysis or execution.",
+      "references": [
+        {
+          "start": 1,
+          "end": 63
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context.rs",
+      "git_blob": "8526bf8b9afcd46c25c66fe173d341c222212999",
+      "semantic_read_complete": true,
+      "summary": "Real request-local read/abstain producer composes actual NDU/planner from a completed host-authenticated cognitive read. Utility is count≤4 of verified records; cost is encoded bytes≤24KiB; snapshot revision1 and generation-derived fence explicitly do not claim database revision/global revocation frontier. It removes resource-infeasible read candidates before constructing contribution coverage, then evaluates remaining set, so budget excess can abstain. Host must authenticate scope and separately bound final envelope; there is no learned future-quality reward, raw encoder, global capacity or effect authority.",
+      "references": [
+        {
+          "start": 1,
+          "end": 50
+        },
+        {
+          "start": 59,
+          "end": 146
+        },
+        {
+          "start": 147,
+          "end": 223
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context_tests.rs",
+      "git_blob": "4afd136d85362dc98613a12085eec82444382cc1",
+      "semantic_read_complete": true,
+      "summary": "Synthetic observed bytes/count/source/generation call the genuine read/abstain composition. Assertions cover positive count under budget, resource-excess abstain, zero-count no read, invalid expiry and count>4 rejection, deterministic replay and receipt changes for bytes/source/generation. The fixture is explicitly hand-constructed and does not perform a cognitive DB read or model inference. Tests not executed.",
+      "references": [
+        {
+          "start": 1,
+          "end": 87
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_envelope.rs",
+      "git_blob": "873e38ebb08b4f47913438dda1d6cdeb00dd5b9e",
+      "semantic_read_complete": true,
+      "summary": "Encodes owner-local immutable archival snapshot/prepared/NDU-projection/receipt bodies, max2MiB, only after recomputing finalize_plan and exact receipt equality at supplied current time. Retains candidate payload/resource fields and upstream utility by digest. validate_archive intentionally checks magic, receipt and four bounded nonempty section lengths after authenticated checkpoint validation; it does not deserialize a live grant or claim live decision semantics. Reopening historical bytes is distinct from present dispatch revalidation. No model weights or executable activation payload loaded.",
+      "references": [
+        {
+          "start": 1,
+          "end": 109
+        },
+        {
+          "start": 112,
+          "end": 238
+        },
+        {
+          "start": 241,
+          "end": 301
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ingress.rs",
+      "git_blob": "af9c828dbee746e1ffe6bf987d510ae031fae294",
+      "semantic_read_complete": true,
+      "summary": "Public wrappers preserve V1 pre-normalization error semantics, bound owners/candidates/payloads/resources/NDU projection, reject undeclared owners and duplicate payloads rather than silently normalizing, enforce payload-free abstain and no backward clock, then call private planner kernel. These are advisory input correctness checks, not authority creation or NDU arithmetic. Differences from direct private-kernel error variants in planner_tests are deliberate public API compatibility.",
+      "references": [
+        {
+          "start": 1,
+          "end": 79
+        },
+        {
+          "start": 82,
+          "end": 113
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ingress_tests.rs",
+      "git_blob": "6f5974ade7911ee25ae0b7d5c96f5b8ce4c70c68",
+      "semantic_read_complete": true,
+      "summary": "Ordinary public-wrapper fixtures verify unrequested owner rejection independent of readiness, duplicate payload handling, abstain effect prohibition, backward clock rejection and resource-axis bound before sorting. Uses synthetic digest/snapshot/request, no actual NDU evaluation or model. Tests only read, no execution/reproduction.",
+      "references": [
+        {
+          "start": 18,
+          "end": 82
+        },
+        {
+          "start": 85,
+          "end": 151
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+      "git_blob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21",
+      "semantic_read_complete": true,
+      "summary": "Bounded 4096-record historical journal serializes Snapshot/Decision/SelectedPlan/Revocation with exact identity idempotency and sequential predecessor integrity. Reopen checks total framing, count, unique serialized identities and replays lifecycle semantics; selection/revocation require a recorded decision, current selection excludes permanently revoked targets. Identical old operation returns original record without reapplying it; that is history replay, not live dispatch authorization. It stores receipt digests, not numerical weights or effect grants. Capacity applies to all newly appended kinds; no compaction/terminal reserve is implemented in this module (downstream lifecycle use still to be read).",
+      "references": [
+        {
+          "start": 11,
+          "end": 13
+        },
+        {
+          "start": 160,
+          "end": 325
+        },
+        {
+          "start": 327,
+          "end": 429
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+      "git_blob": "1ceb026d14128abcabd0e5ac857ac6749d3a0a87",
+      "semantic_read_complete": true,
+      "summary": "Synthetic planner receipts inject an opaque NDU evaluation. Ordinary journal unit tests cover byte roundtrip, selected pointer, identity replay/conflict, malformed/truncated record rejection, revocation clearing current selection and preventing reselection, and lifecycle validation on reopen. No actual NDU computation, disk checkpoint/recovery run, full-capacity lifecycle case or model update is observed here; tests were read only.",
+      "references": [
+        {
+          "start": 51,
+          "end": 158
+        },
+        {
+          "start": 160,
+          "end": 296
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "git_blob": "96f4f186493ad17fd096fb2ff165280907849ffd",
+      "semantic_read_complete": true,
+      "summary": "Legacy durable journal wrappers supply memory/file CAS stores, independent head anchor, backup+rename+file sync and exact predecessor recovery when store commits before anchor advancement. commit publishes locally durable staged journal before anchor call and returns its error; no automatic same-instance reconciliation/poison flag is present, so later authority consumers must not infer success from the in-memory view. File lock is create_new marker removed only in Drop, not an OS lifetime lock; normal process death can leave a marker and no stale-lock recovery exists in this module. Non-Unix sync_parent is explicitly a no-op, so Unix durability qualification cannot be projected to all platforms. These are source-defined legacy boundaries; current consumer selection, process behavior and fixes have not been executed or yet established.",
+      "references": [
+        {
+          "start": 62,
+          "end": 84
+        },
+        {
+          "start": 163,
+          "end": 293
+        },
+        {
+          "start": 328,
+          "end": 436
+        },
+        {
+          "start": 494,
+          "end": 573
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_tests.rs",
+      "git_blob": "ea7187860fdcf436cbff04b2f9e4bbcf7b067a49",
+      "semantic_read_complete": true,
+      "summary": "Legacy durable journal tests define graceful file-store+anchor close/reopen, in-memory anchor catch-up along exact stored prefix, behind-anchor rejection and stale writer CAS rejection. The file roundtrip drops owner normally; recovery scenarios do not observe abrupt process death or stale marker release, and do not qualify a separate physical backup domain. NDU evaluation is an opaque synthetic fixture. No tests executed.",
+      "references": [
+        {
+          "start": 45,
+          "end": 130
+        },
+        {
+          "start": 132,
+          "end": 214
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store.rs",
+      "git_blob": "fa6e2d89ad605ed53259bda6e934c96181db01ec",
+      "semantic_read_complete": true,
+      "summary": "New owner-local archive store has external signed monotonic checkpoint, bounded records/bytes/segments, full decision envelopes and separate observed receipts. Open selects only externally acknowledged exact prefix, replays lifecycle and preserves discarded tail identity; append fsyncs before CAS and poisons instance on uncertain append/checkpoint results. selected_plan_digest revalidates current anchor; records/checkpoint accessors are explicitly historical. Compaction only rotates immutable segments, does not free identities/revocations or reset record cap; backpressure is documented. Backup restores only exact current checkpoint into empty root, migration retains original digest-only journal plus required complete decision bodies in one publication. No model tensor checkpoints, automatic grant reconstruction or numerical weight loader. Revocation replay can tombstone a target before selection; preserve this stronger denial behavior rather than assume legacy identical transition requirements.",
+      "references": [
+        {
+          "start": 1,
+          "end": 57
+        },
+        {
+          "start": 201,
+          "end": 318
+        },
+        {
+          "start": 320,
+          "end": 515
+        },
+        {
+          "start": 517,
+          "end": 697
+        },
+        {
+          "start": 700,
+          "end": 766
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_codec.rs",
+      "git_blob": "2da4810be1df83c072664b45aeb44bafd6efe3c4",
+      "semantic_read_complete": true,
+      "summary": "Bounded versioned archival codec: 148-byte header, fixed frame prefix and complemented length, bounded body, 4096 per-segment cap, exact sequence/predecessor and standard digest identity checks. Header binds store/genesis/archive chain. Incomplete final prefix/body is left as an unacknowledged tail for caller recovery, while a complete malformed frame is rejected. Cursor uses checked bounds and decoding supplies complete-byte offset. Pure archive framing, no model deserialization or recovery authority; no cryptanalytic objective or code execution.",
+      "references": [
+        {
+          "start": 7,
+          "end": 69
+        },
+        {
+          "start": 72,
+          "end": 213
+        },
+        {
+          "start": 216,
+          "end": 266
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+      "git_blob": "c81041f37d5d052d0e86d97b84265e8c4b31e5e1",
+      "semantic_read_complete": true,
+      "summary": "New store filesystem uses retained File::try_lock cooperative writer lock and samples anchor while holding it; persistent lock-file existence alone is not ownership. Loads bounded active/immutable archived segments with exact chain and total quotas. Unacknowledged tail is retained as an orphan before prefix truncation; compaction retains full segment bytes. Replacing active file closes it while retaining writer lock for Windows compatibility; Unix publication syncs parent, Windows delegates replace_synced_file, other platforms explicitly Unsupported. Private-root/ancestor-control contract, ordinary permission/link checks and bounded reads preserve host qualification limits. No native filesystem/durability claim is inferred from this static read.",
+      "references": [
+        {
+          "start": 1,
+          "end": 82
+        },
+        {
+          "start": 84,
+          "end": 172
+        },
+        {
+          "start": 180,
+          "end": 249
+        },
+        {
+          "start": 252,
+          "end": 371
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_tests.rs",
+      "git_blob": "3776d2921cca504d7db65cb1bc2ca8b836bbb71f",
+      "semantic_read_complete": true,
+      "summary": "New-store unit suite uses a clearly labeled in-memory signed FixtureAnchor, synthetic sealed abstain receipt and actual temporary archive APIs. It covers full bodies/selection reopen, OS writer contention before anchor sampling, exact identity replay, revocation across segment rotation, simulated partial/fsync/anchor failure boundaries with poisoned current instance and prefix/orphan recovery, retained complete-record errors, exact-current backup restore, bounded quota backpressure and body-preserving legacy migration. The final finite loop defines every incomplete byte cut of one frame; no external service durability, actual process kill/power loss, NDU/model work or executed tests are claimed.",
+      "references": [
+        {
+          "start": 37,
+          "end": 187
+        },
+        {
+          "start": 190,
+          "end": 332
+        },
+        {
+          "start": 335,
+          "end": 490
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/authenticated_context.rs",
+      "git_blob": "cefd24aed885a8586235988117653af35871ca22",
+      "semantic_read_complete": true,
+      "summary": "Stronger host composition derives ≤4 verified item count from exact unique (record_id,revision) records rather than independent count, requires nonzero source/read/request bindings, sorts and commits record content identities plus request/query/retrieval/ranker binding into support, then calls existing real read/abstain planner. Authentication and canonical record-to-byte provenance are upstream host preconditions explicitly described, not performed merely by accepting this public struct. It does not load the selected ranker or verify semantic model quality. One embedded duplicate-identity regression is defined, not executed.",
+      "references": [
+        {
+          "start": 1,
+          "end": 45
+        },
+        {
+          "start": 47,
+          "end": 117
+        },
+        {
+          "start": 119,
+          "end": 157
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/trusted_clock.rs",
+      "git_blob": "79f39fd3d7683f13ef92afdf1d6c29f7e9f5ea75",
+      "semantic_read_complete": true,
+      "summary": "System clock anchors Unix microseconds once and advances using Instant, checked overflow and no process-local regression; source explicitly states restart freshness still requires persisted expiry/attempt state. Manual clock permits set but rejects subsequent values below last returned and supports checked advance. Embedded two fixture tests cover monotonicity/regression only. No wall-clock source execution or distributed freshness/lease guarantee inferred.",
+      "references": [
+        {
+          "start": 20,
+          "end": 67
+        },
+        {
+          "start": 69,
+          "end": 137
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed.rs",
+      "git_blob": "8de8e98730dfc9ba7a49b9d8ab9b8beba28b666d",
+      "semantic_read_complete": true,
+      "summary": "Finite IEEE-754 binary64 endpoints are decoded as integer mantissa/exponent and converted outward to signed Q32; sign-aware remainder rounding preserves subnormals, signed zero, exact i64 minimum, and rejects nonfinite/out-of-range values rather than saturating. Interval affine products use i128 directed division with endpoint reversal for negative scale; checked composition and positive division preserve outward bounds. This is interval arithmetic for pricing, not a neural weight or forward loader.",
+      "references": [
+        {
+          "start": 1,
+          "end": 164
+        },
+        {
+          "start": 172,
+          "end": 213
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed_tests.rs",
+      "git_blob": "3639a052fdb17ddf893f1dd5be8320d21ead8932",
+      "semantic_read_complete": true,
+      "summary": "Ordinary fixed-point fixtures cover signed zero, subnormal and half-grid outward conversion, exact negative i64 limit, nonfinite/inverted/overflow rejection, a frozen binary64 interval, distinction from ties-even and floor point multiplication, exhaustive small signed rational product enclosure, and absolute clipping before differences. These are static test declarations, not executed verification or learned weight behavior.",
+      "references": [
+        {
+          "start": 14,
+          "end": 104
+        },
+        {
+          "start": 106,
+          "end": 182
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_context.rs",
+      "git_blob": "6a9460dc158b135ff689fecb3e9056b22d44eaa9",
+      "semantic_read_complete": true,
+      "summary": "Host-selected utility source resolves complete scoped profile, units/axis registry, normalization and optional pricing contents; it checks exact measure identity and accepted absolute aggregated gross-quality semantics. Supported normalization is nonnegative affine absolute, with clipping only on the quality utility axis; relative/per-world/cost-before-normalization semantics and non-Sum cross-owner aggregation are rejected. Scope expiry and canonical policy digest bind the resolved object. The source trait is a trusted host precondition, not authentication or a deployed owner implementation by itself; this module neither invents missing prices nor loads neural weights.",
+      "references": [
+        {
+          "start": 100,
+          "end": 126
+        },
+        {
+          "start": 226,
+          "end": 367
+        },
+        {
+          "start": 369,
+          "end": 449
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_evidence.rs",
+      "git_blob": "8a156ce4f918997d9f0281c6489ffcf31f794c47",
+      "semantic_read_complete": true,
+      "summary": "A bounded immutable host evidence port admits one ≤4096-byte canonical WSP record with exact scope, qualification gate, all twenty binding pins, measure population, exact binary64 interval words, and distinct base-model/base-container/candidate/restoration identities. Gross noninferiority and structural no-parameter-edit fields are admission assertions supplied by the trusted qualified source; this adapter does not rerun scientific proofs or authenticate arbitrary trait implementations. Optional absolute quality only receives necessary overlap consistency with the paired delta. Accounting IDs are sorted/unique and costs finite nonnegative. No model loading or numerical parameter update occurs.",
+      "references": [
+        {
+          "start": 19,
+          "end": 106
+        },
+        {
+          "start": 173,
+          "end": 216
+        },
+        {
+          "start": 218,
+          "end": 318
+        },
+        {
+          "start": 321,
+          "end": 425
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_evidence_tests.rs",
+      "git_blob": "f73958d8d954f9a28064d40a9bea5066ff67ff16",
+      "semantic_read_complete": true,
+      "summary": "Static fixtures check twenty independent pins, exact binary64 words, expiry/generation binding, qualification and bounded canonical records, changed bytes, structural no-original-word-edit accounting, nonfinite/double accounting, v2 measure identity and legacy-v1 refusal, plus necessary absolute/paired interval overlap. They do not run the qualified scientific verifier or load a model.",
+      "references": [
+        {
+          "start": 7,
+          "end": 160
+        },
+        {
+          "start": 163,
+          "end": 212
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_measure.rs",
+      "git_blob": "64e9ef0d194d3b816afb31af7b814db92625211a",
+      "semantic_read_complete": true,
+      "summary": "Defines and canonically encodes the complete scientific-measure-to-registered-utility contract: metric, raw-native versus row-normalized law, root-mean versus decision-state aggregation, normalization order, cost placement, unit definition and registry/normalization identities. Strict bounded decode re-encodes for canonical equality; it authenticates no host and computes no measurement or utility conversion itself.",
+      "references": [
+        {
+          "start": 11,
+          "end": 60
+        },
+        {
+          "start": 76,
+          "end": 203
+        },
+        {
+          "start": 210,
+          "end": 237
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_pricing.rs",
+      "git_blob": "6e2fa11344de0de0b4af39f93bc780286e0a951e",
+      "semantic_read_complete": true,
+      "summary": "Separates observed physical work from registered utility prices. Requires explicit inference, dispatch and amortized one-time categories (including properly registered zero), complete baseline/candidate rows for every owner and axis, real resource/risk baseline values, fresh scope/support identity and exact accounting/unit coverage. Double subtraction IDs are refused. Any declared-scenario price marks the result conditional; a declared zero edit scalar is not calibrated zero cost. No resource probing, cost calibration or deployment activation occurs in this source.",
+      "references": [
+        {
+          "start": 22,
+          "end": 83
+        },
+        {
+          "start": 107,
+          "end": 186
+        },
+        {
+          "start": 188,
+          "end": 333
+        }
+      ]
+    }
+  ],
+  "complete_visible_read_segments": [
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib.rs",
+      "git_blob": "5196046d210eacae05712ccaa8fcd0d02be75a34",
+      "source_bytes": 16299,
+      "file_lines": 426,
+      "start": 1,
+      "end": 160,
+      "id": "b24r001",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib.rs",
+      "git_blob": "5196046d210eacae05712ccaa8fcd0d02be75a34",
+      "source_bytes": 16299,
+      "file_lines": 426,
+      "start": 161,
+      "end": 320,
+      "id": "b24r002",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib.rs",
+      "git_blob": "5196046d210eacae05712ccaa8fcd0d02be75a34",
+      "source_bytes": 16299,
+      "file_lines": 426,
+      "start": 321,
+      "end": 426,
+      "id": "b24r003",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu.rs",
+      "git_blob": "9ed0897a941bed8b1a688a7733271c9644bf40f9",
+      "source_bytes": 7826,
+      "file_lines": 205,
+      "start": 1,
+      "end": 160,
+      "id": "b24r004",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu.rs",
+      "git_blob": "9ed0897a941bed8b1a688a7733271c9644bf40f9",
+      "source_bytes": 7826,
+      "file_lines": 205,
+      "start": 161,
+      "end": 205,
+      "id": "b24r005",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+      "git_blob": "9d1f732af608c58bb4d4590d2ec93d384211aef3",
+      "source_bytes": 7938,
+      "file_lines": 212,
+      "start": 1,
+      "end": 160,
+      "id": "b24r006",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+      "git_blob": "9d1f732af608c58bb4d4590d2ec93d384211aef3",
+      "source_bytes": 7938,
+      "file_lines": 212,
+      "start": 161,
+      "end": 212,
+      "id": "b24r007",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight.rs",
+      "git_blob": "e5771d11c1d9d130e2082a105d04b6d8cded7d20",
+      "source_bytes": 20378,
+      "file_lines": 562,
+      "start": 1,
+      "end": 160,
+      "id": "b24r008",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight.rs",
+      "git_blob": "e5771d11c1d9d130e2082a105d04b6d8cded7d20",
+      "source_bytes": 20378,
+      "file_lines": 562,
+      "start": 161,
+      "end": 320,
+      "id": "b24r009",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight.rs",
+      "git_blob": "e5771d11c1d9d130e2082a105d04b6d8cded7d20",
+      "source_bytes": 20378,
+      "file_lines": 562,
+      "start": 321,
+      "end": 480,
+      "id": "b24r010",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight.rs",
+      "git_blob": "e5771d11c1d9d130e2082a105d04b6d8cded7d20",
+      "source_bytes": 20378,
+      "file_lines": 562,
+      "start": 481,
+      "end": 562,
+      "id": "b24r011",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+      "git_blob": "b0d142e3d95dff6c122810f9a84895151ccdef3d",
+      "source_bytes": 22889,
+      "file_lines": 680,
+      "start": 1,
+      "end": 160,
+      "id": "b24r012",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+      "git_blob": "b0d142e3d95dff6c122810f9a84895151ccdef3d",
+      "source_bytes": 22889,
+      "file_lines": 680,
+      "start": 161,
+      "end": 320,
+      "id": "b24r013",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+      "git_blob": "b0d142e3d95dff6c122810f9a84895151ccdef3d",
+      "source_bytes": 22889,
+      "file_lines": 680,
+      "start": 321,
+      "end": 480,
+      "id": "b24r014",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+      "git_blob": "b0d142e3d95dff6c122810f9a84895151ccdef3d",
+      "source_bytes": 22889,
+      "file_lines": 680,
+      "start": 481,
+      "end": 640,
+      "id": "b24r015",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+      "git_blob": "b0d142e3d95dff6c122810f9a84895151ccdef3d",
+      "source_bytes": 22889,
+      "file_lines": 680,
+      "start": 641,
+      "end": 680,
+      "id": "b24r016",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+      "source_bytes": 53282,
+      "file_lines": 1471,
+      "start": 1,
+      "end": 160,
+      "id": "b24r017",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+      "source_bytes": 53282,
+      "file_lines": 1471,
+      "start": 161,
+      "end": 320,
+      "id": "b24r018",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+      "source_bytes": 53282,
+      "file_lines": 1471,
+      "start": 321,
+      "end": 480,
+      "id": "b24r019",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+      "source_bytes": 53282,
+      "file_lines": 1471,
+      "start": 481,
+      "end": 640,
+      "id": "b24r020",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+      "source_bytes": 53282,
+      "file_lines": 1471,
+      "start": 641,
+      "end": 800,
+      "id": "b24r021",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+      "source_bytes": 53282,
+      "file_lines": 1471,
+      "start": 801,
+      "end": 960,
+      "id": "b24r022",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+      "source_bytes": 53282,
+      "file_lines": 1471,
+      "start": 961,
+      "end": 1120,
+      "id": "b24r023",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+      "source_bytes": 53282,
+      "file_lines": 1471,
+      "start": 1121,
+      "end": 1280,
+      "id": "b24r024",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+      "source_bytes": 53282,
+      "file_lines": 1471,
+      "start": 1281,
+      "end": 1429,
+      "id": "b24r025",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+      "source_bytes": 53282,
+      "file_lines": 1471,
+      "start": 1430,
+      "end": 1471,
+      "id": "b24r026",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+      "git_blob": "3a7236dc33f68d079229ca4aded4db5a9fac18f2",
+      "source_bytes": 16298,
+      "file_lines": 484,
+      "start": 1,
+      "end": 160,
+      "id": "b24r027",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+      "git_blob": "3a7236dc33f68d079229ca4aded4db5a9fac18f2",
+      "source_bytes": 16298,
+      "file_lines": 484,
+      "start": 161,
+      "end": 320,
+      "id": "b24r028",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+      "git_blob": "3a7236dc33f68d079229ca4aded4db5a9fac18f2",
+      "source_bytes": 16298,
+      "file_lines": 484,
+      "start": 321,
+      "end": 480,
+      "id": "b24r029",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+      "git_blob": "3a7236dc33f68d079229ca4aded4db5a9fac18f2",
+      "source_bytes": 16298,
+      "file_lines": 484,
+      "start": 481,
+      "end": 484,
+      "id": "b24r030",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_checkpoint.rs",
+      "git_blob": "23c41d6cf7dccfcc513554e1d84778aa58b44f81",
+      "source_bytes": 2295,
+      "file_lines": 63,
+      "start": 1,
+      "end": 63,
+      "id": "b24r031",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context.rs",
+      "git_blob": "8526bf8b9afcd46c25c66fe173d341c222212999",
+      "source_bytes": 9256,
+      "file_lines": 228,
+      "start": 1,
+      "end": 160,
+      "id": "b24r032",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context.rs",
+      "git_blob": "8526bf8b9afcd46c25c66fe173d341c222212999",
+      "source_bytes": 9256,
+      "file_lines": 228,
+      "start": 161,
+      "end": 228,
+      "id": "b24r033",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context_tests.rs",
+      "git_blob": "4afd136d85362dc98613a12085eec82444382cc1",
+      "source_bytes": 3010,
+      "file_lines": 87,
+      "start": 1,
+      "end": 87,
+      "id": "b24r034",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_envelope.rs",
+      "git_blob": "873e38ebb08b4f47913438dda1d6cdeb00dd5b9e",
+      "source_bytes": 11066,
+      "file_lines": 301,
+      "start": 1,
+      "end": 160,
+      "id": "b24r035",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_envelope.rs",
+      "git_blob": "873e38ebb08b4f47913438dda1d6cdeb00dd5b9e",
+      "source_bytes": 11066,
+      "file_lines": 301,
+      "start": 161,
+      "end": 301,
+      "id": "b24r036",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ingress.rs",
+      "git_blob": "af9c828dbee746e1ffe6bf987d510ae031fae294",
+      "source_bytes": 4125,
+      "file_lines": 113,
+      "start": 1,
+      "end": 113,
+      "id": "b24r037",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ingress_tests.rs",
+      "git_blob": "6f5974ade7911ee25ae0b7d5c96f5b8ce4c70c68",
+      "source_bytes": 5150,
+      "file_lines": 151,
+      "start": 1,
+      "end": 151,
+      "id": "b24r038",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+      "git_blob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21",
+      "source_bytes": 15639,
+      "file_lines": 485,
+      "start": 1,
+      "end": 160,
+      "id": "b24r039",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+      "git_blob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21",
+      "source_bytes": 15639,
+      "file_lines": 485,
+      "start": 161,
+      "end": 320,
+      "id": "b24r040",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+      "git_blob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21",
+      "source_bytes": 15639,
+      "file_lines": 485,
+      "start": 321,
+      "end": 480,
+      "id": "b24r041",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+      "git_blob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21",
+      "source_bytes": 15639,
+      "file_lines": 485,
+      "start": 481,
+      "end": 485,
+      "id": "b24r042",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+      "git_blob": "1ceb026d14128abcabd0e5ac857ac6749d3a0a87",
+      "source_bytes": 9913,
+      "file_lines": 296,
+      "start": 1,
+      "end": 160,
+      "id": "b24r043",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+      "git_blob": "1ceb026d14128abcabd0e5ac857ac6749d3a0a87",
+      "source_bytes": 9913,
+      "file_lines": 296,
+      "start": 161,
+      "end": 296,
+      "id": "b24r044",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "git_blob": "96f4f186493ad17fd096fb2ff165280907849ffd",
+      "source_bytes": 17465,
+      "file_lines": 577,
+      "start": 1,
+      "end": 160,
+      "id": "b24r045",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "git_blob": "96f4f186493ad17fd096fb2ff165280907849ffd",
+      "source_bytes": 17465,
+      "file_lines": 577,
+      "start": 161,
+      "end": 320,
+      "id": "b24r046",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "git_blob": "96f4f186493ad17fd096fb2ff165280907849ffd",
+      "source_bytes": 17465,
+      "file_lines": 577,
+      "start": 321,
+      "end": 480,
+      "id": "b24r047",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "git_blob": "96f4f186493ad17fd096fb2ff165280907849ffd",
+      "source_bytes": 17465,
+      "file_lines": 577,
+      "start": 481,
+      "end": 577,
+      "id": "b24r048",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_tests.rs",
+      "git_blob": "ea7187860fdcf436cbff04b2f9e4bbcf7b067a49",
+      "source_bytes": 7457,
+      "file_lines": 214,
+      "start": 1,
+      "end": 160,
+      "id": "b24r049",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_tests.rs",
+      "git_blob": "ea7187860fdcf436cbff04b2f9e4bbcf7b067a49",
+      "source_bytes": 7457,
+      "file_lines": 214,
+      "start": 161,
+      "end": 214,
+      "id": "b24r050",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store.rs",
+      "git_blob": "fa6e2d89ad605ed53259bda6e934c96181db01ec",
+      "source_bytes": 26352,
+      "file_lines": 778,
+      "start": 1,
+      "end": 160,
+      "id": "b24r051",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store.rs",
+      "git_blob": "fa6e2d89ad605ed53259bda6e934c96181db01ec",
+      "source_bytes": 26352,
+      "file_lines": 778,
+      "start": 161,
+      "end": 320,
+      "id": "b24r052",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store.rs",
+      "git_blob": "fa6e2d89ad605ed53259bda6e934c96181db01ec",
+      "source_bytes": 26352,
+      "file_lines": 778,
+      "start": 321,
+      "end": 480,
+      "id": "b24r053",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store.rs",
+      "git_blob": "fa6e2d89ad605ed53259bda6e934c96181db01ec",
+      "source_bytes": 26352,
+      "file_lines": 778,
+      "start": 481,
+      "end": 640,
+      "id": "b24r054",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store.rs",
+      "git_blob": "fa6e2d89ad605ed53259bda6e934c96181db01ec",
+      "source_bytes": 26352,
+      "file_lines": 778,
+      "start": 641,
+      "end": 778,
+      "id": "b24r055",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_codec.rs",
+      "git_blob": "2da4810be1df83c072664b45aeb44bafd6efe3c4",
+      "source_bytes": 8659,
+      "file_lines": 266,
+      "start": 1,
+      "end": 160,
+      "id": "b24r056",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_codec.rs",
+      "git_blob": "2da4810be1df83c072664b45aeb44bafd6efe3c4",
+      "source_bytes": 8659,
+      "file_lines": 266,
+      "start": 161,
+      "end": 266,
+      "id": "b24r057",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+      "git_blob": "c81041f37d5d052d0e86d97b84265e8c4b31e5e1",
+      "source_bytes": 12825,
+      "file_lines": 371,
+      "start": 1,
+      "end": 160,
+      "id": "b24r058",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+      "git_blob": "c81041f37d5d052d0e86d97b84265e8c4b31e5e1",
+      "source_bytes": 12825,
+      "file_lines": 371,
+      "start": 161,
+      "end": 320,
+      "id": "b24r059",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+      "git_blob": "c81041f37d5d052d0e86d97b84265e8c4b31e5e1",
+      "source_bytes": 12825,
+      "file_lines": 371,
+      "start": 321,
+      "end": 371,
+      "id": "b24r060",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_tests.rs",
+      "git_blob": "3776d2921cca504d7db65cb1bc2ca8b836bbb71f",
+      "source_bytes": 16867,
+      "file_lines": 490,
+      "start": 1,
+      "end": 160,
+      "id": "b24r061",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_tests.rs",
+      "git_blob": "3776d2921cca504d7db65cb1bc2ca8b836bbb71f",
+      "source_bytes": 16867,
+      "file_lines": 490,
+      "start": 161,
+      "end": 320,
+      "id": "b24r062",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_tests.rs",
+      "git_blob": "3776d2921cca504d7db65cb1bc2ca8b836bbb71f",
+      "source_bytes": 16867,
+      "file_lines": 490,
+      "start": 321,
+      "end": 480,
+      "id": "b24r063",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_tests.rs",
+      "git_blob": "3776d2921cca504d7db65cb1bc2ca8b836bbb71f",
+      "source_bytes": 16867,
+      "file_lines": 490,
+      "start": 481,
+      "end": 490,
+      "id": "b24r064",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/authenticated_context.rs",
+      "git_blob": "cefd24aed885a8586235988117653af35871ca22",
+      "source_bytes": 6013,
+      "file_lines": 157,
+      "start": 1,
+      "end": 157,
+      "id": "b24r065",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/trusted_clock.rs",
+      "git_blob": "79f39fd3d7683f13ef92afdf1d6c29f7e9f5ea75",
+      "source_bytes": 3861,
+      "file_lines": 137,
+      "start": 1,
+      "end": 137,
+      "id": "b24r066",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed.rs",
+      "git_blob": "8de8e98730dfc9ba7a49b9d8ab9b8beba28b666d",
+      "source_bytes": 7032,
+      "file_lines": 218,
+      "start": 1,
+      "end": 160,
+      "id": "b24r067",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed.rs",
+      "git_blob": "8de8e98730dfc9ba7a49b9d8ab9b8beba28b666d",
+      "source_bytes": 7032,
+      "file_lines": 218,
+      "start": 161,
+      "end": 218,
+      "id": "b24r072",
+      "replacement_of": "b24r068",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed_tests.rs",
+      "git_blob": "3639a052fdb17ddf893f1dd5be8320d21ead8932",
+      "source_bytes": 5654,
+      "file_lines": 182,
+      "start": 1,
+      "end": 160,
+      "id": "b24r073",
+      "replacement_of": "b24r069",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed_tests.rs",
+      "git_blob": "3639a052fdb17ddf893f1dd5be8320d21ead8932",
+      "source_bytes": 5654,
+      "file_lines": 182,
+      "start": 161,
+      "end": 182,
+      "id": "b24r074",
+      "replacement_of": "b24r070",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_context.rs",
+      "git_blob": "6a9460dc158b135ff689fecb3e9056b22d44eaa9",
+      "source_bytes": 16924,
+      "file_lines": 476,
+      "start": 1,
+      "end": 160,
+      "id": "b24r075",
+      "replacement_of": "b24r071",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_context.rs",
+      "git_blob": "6a9460dc158b135ff689fecb3e9056b22d44eaa9",
+      "source_bytes": 16924,
+      "file_lines": 476,
+      "start": 161,
+      "end": 320,
+      "id": "b24r076",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_context.rs",
+      "git_blob": "6a9460dc158b135ff689fecb3e9056b22d44eaa9",
+      "source_bytes": 16924,
+      "file_lines": 476,
+      "start": 321,
+      "end": 476,
+      "id": "b24r077",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_evidence.rs",
+      "git_blob": "8a156ce4f918997d9f0281c6489ffcf31f794c47",
+      "source_bytes": 14194,
+      "file_lines": 429,
+      "start": 1,
+      "end": 160,
+      "id": "b24r078",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_evidence.rs",
+      "git_blob": "8a156ce4f918997d9f0281c6489ffcf31f794c47",
+      "source_bytes": 14194,
+      "file_lines": 429,
+      "start": 161,
+      "end": 320,
+      "id": "b24r079",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_evidence.rs",
+      "git_blob": "8a156ce4f918997d9f0281c6489ffcf31f794c47",
+      "source_bytes": 14194,
+      "file_lines": 429,
+      "start": 321,
+      "end": 429,
+      "id": "b24r080",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_evidence_tests.rs",
+      "git_blob": "f73958d8d954f9a28064d40a9bea5066ff67ff16",
+      "source_bytes": 6376,
+      "file_lines": 212,
+      "start": 1,
+      "end": 160,
+      "id": "b24r081",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_evidence_tests.rs",
+      "git_blob": "f73958d8d954f9a28064d40a9bea5066ff67ff16",
+      "source_bytes": 6376,
+      "file_lines": 212,
+      "start": 161,
+      "end": 212,
+      "id": "b24r082",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_measure.rs",
+      "git_blob": "64e9ef0d194d3b816afb31af7b814db92625211a",
+      "source_bytes": 8459,
+      "file_lines": 237,
+      "start": 1,
+      "end": 160,
+      "id": "b24r083",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_measure.rs",
+      "git_blob": "64e9ef0d194d3b816afb31af7b814db92625211a",
+      "source_bytes": 8459,
+      "file_lines": 237,
+      "start": 161,
+      "end": 237,
+      "id": "b24r084",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_pricing.rs",
+      "git_blob": "6e2fa11344de0de0b4af39f93bc780286e0a951e",
+      "source_bytes": 13080,
+      "file_lines": 333,
+      "start": 1,
+      "end": 160,
+      "id": "b24r085",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_pricing.rs",
+      "git_blob": "6e2fa11344de0de0b4af39f93bc780286e0a951e",
+      "source_bytes": 13080,
+      "file_lines": 333,
+      "start": 161,
+      "end": 320,
+      "id": "b24r086",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_pricing.rs",
+      "git_blob": "6e2fa11344de0de0b4af39f93bc780286e0a951e",
+      "source_bytes": 13080,
+      "file_lines": 333,
+      "start": 321,
+      "end": 333,
+      "id": "b24r087",
+      "truncated": false,
+      "credit": "complete visible source segment"
+    }
+  ],
+  "rejected_zero_credit_segments": [
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed.rs",
+      "git_blob": "8de8e98730dfc9ba7a49b9d8ab9b8beba28b666d",
+      "source_bytes": 7032,
+      "file_lines": 218,
+      "start": 161,
+      "end": 218,
+      "id": "b24r068",
+      "truncated": true,
+      "credit": 0,
+      "reason": "previous tool output exceeded available model context; none of the four source segments was visible"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed_tests.rs",
+      "git_blob": "3639a052fdb17ddf893f1dd5be8320d21ead8932",
+      "source_bytes": 5654,
+      "file_lines": 182,
+      "start": 1,
+      "end": 160,
+      "id": "b24r069",
+      "truncated": true,
+      "credit": 0,
+      "reason": "previous tool output exceeded available model context; none of the four source segments was visible"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed_tests.rs",
+      "git_blob": "3639a052fdb17ddf893f1dd5be8320d21ead8932",
+      "source_bytes": 5654,
+      "file_lines": 182,
+      "start": 161,
+      "end": 182,
+      "id": "b24r070",
+      "truncated": true,
+      "credit": 0,
+      "reason": "previous tool output exceeded available model context; none of the four source segments was visible"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_context.rs",
+      "git_blob": "6a9460dc158b135ff689fecb3e9056b22d44eaa9",
+      "source_bytes": 16924,
+      "file_lines": 476,
+      "start": 1,
+      "end": 160,
+      "id": "b24r071",
+      "truncated": true,
+      "credit": 0,
+      "reason": "previous tool output exceeded available model context; none of the four source segments was visible"
+    }
+  ],
+  "project_or_science_execution": false,
+  "root_acceptance_of_batch24": false
+}

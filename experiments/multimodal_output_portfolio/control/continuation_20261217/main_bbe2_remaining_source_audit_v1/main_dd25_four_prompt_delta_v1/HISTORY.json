@@ -1,0 +1,42 @@
+{
+  "schema": "hepta-dd25-static-history-v1",
+  "nondispatch_events": [
+    {
+      "operation": "fetch old four blobs and prepare materialization",
+      "status": "aborted before dispatch",
+      "reason": "ROOT receipt arrived",
+      "new_semantic_credit": 0,
+      "new_source_fetches": 0
+    },
+    {
+      "operation": "accept d25r008 and emit prompt_delivery_tests 361-532",
+      "status": "aborted before dispatch",
+      "reason": "ROOT Batch22 acceptance arrived",
+      "new_semantic_credit": 0
+    }
+  ],
+  "root_batch22_acceptance": {
+    "root_job": "7442c8",
+    "exit_code": 0,
+    "checks": 993,
+    "accepted_fixed_9b849": 1093,
+    "root_review_git_blob": "6c0c427403ac4417a4441f5f4d389a1697f78207",
+    "normal_full_fetch_pending": false,
+    "normal_full_fetch": true
+  },
+  "fixed_prior_delivery_unchanged": "6b4d9bd11b4974dd52b2edfe0b3ee24ef7ceac2d",
+  "new_source_fetch_method": "Normal GitHub fetch_file with explicit dd25 commit and blob identity; old files normal Git fetch_blob. Whole text retained, hash-verified local copies.",
+  "full_read_new_files": 4,
+  "full_visible_segments": 11,
+  "rejected_segments": 0,
+  "project_or_test_execution": false,
+  "H_or_native": false,
+  "tree_commit_ref_mutation": false,
+  "metadata_preparation_errors": [
+    {
+      "operation": "stage delta coverage document and metadata verifier",
+      "status": "JavaScript parse SyntaxError before execution",
+      "reason": "Missing closing array bracket in store call; no files/store edits from that call, no source semantic credit"
+    }
+  ]
+}

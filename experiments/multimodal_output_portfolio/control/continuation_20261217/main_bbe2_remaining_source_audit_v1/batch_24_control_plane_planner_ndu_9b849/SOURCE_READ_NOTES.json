@@ -1,0 +1,1006 @@
+[
+  {
+    "path": "codex-rs/hepta-control-plane/src/lib.rs",
+    "git_blob": "5196046d210eacae05712ccaa8fcd0d02be75a34",
+    "semantic_read_complete": true,
+    "finding": "Default crate wires planner/NDU/WSP/control-runtime/organ/embodiment modules and exports their typed ports. Crate-level contract makes planning and grant construction advisory/deny-all rather than effect execution. apply validates nonzero payload/configuration, epoch/revision, legal Ready→Quarantined→Recovering→Ready or rollback transitions, increments only desired control revision and returns DENY_ALL. No model loading or optimizer is implemented here.",
+    "references": [
+      {
+        "start": 1,
+        "end": 44
+      },
+      {
+        "start": 156,
+        "end": 280
+      },
+      {
+        "start": 352,
+        "end": 418
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_ndu.rs",
+    "git_blob": "9ed0897a941bed8b1a688a7733271c9644bf40f9",
+    "semantic_read_complete": true,
+    "finding": "Real composition adapter calls codex_hepta_ndu::evaluate_candidates_with_policy (142–148), not a caller-provided score. It binds full utility/policy/scalarization identity before planning; enforces ≤4096 contributions, objective/body generation, exact feasible candidate coverage and per-candidate observed required owners; projects all five NDU dispositions and seals finalize_plan. Inputs are owner contributions from a trusted host by contract, not authenticated arbitrary callers. This file performs no encoder/checkpoint load, gradient or network update, and its receipt remains advisory.",
+    "references": [
+      {
+        "start": 1,
+        "end": 40
+      },
+      {
+        "start": 65,
+        "end": 148
+      },
+      {
+        "start": 149,
+        "end": 200
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+    "git_blob": "9d1f732af608c58bb4d4590d2ec93d384211aef3",
+    "semantic_read_complete": true,
+    "finding": "Tests construct a real coherent snapshot and bounded prepared plan, freeze NDU policy, and invoke the genuine composition API. The two candidate utilities/costs are manually zero/one; coverage/read-context recommendation, bound evaluation identity, DENY_ALL and empty read-only grant requests are assertions over this fixture, not raw-media inference or a trained model. Additional cases mutate policy after preparation, omit candidate/owner coverage, and advance beyond snapshot expiry. Test definitions only, not executed.",
+    "references": [
+      {
+        "start": 32,
+        "end": 145
+      },
+      {
+        "start": 147,
+        "end": 212
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_weight.rs",
+    "git_blob": "e5771d11c1d9d130e2082a105d04b6d8cded7d20",
+    "semantic_read_complete": true,
+    "finding": "Actual read-only two-candidate WSP→NDU adapter. Missing context/pricing/observations returns Unpriced with no evaluation. With verified inputs it binds objective/generation/policy/measure, current scopes, candidate/base artifact pins, no effect payloads, required owner sets, observed owner frontier and absolute normalized resource sums. Independently normalizes absolute baseline/candidate quality, submits candidate-worst vs baseline-best utility bounds, upper risk/resource and uncertainty widths, charges physical work once per registered accounting/owner/axis after owner clip, then invokes genuine NDU planner composition. Conditional pricing remains ConditionalScenario; otherwise only ProfileBoundAdvisory. all_state_net_noninferiority and global_weight_space_optimum remain false. No numeric weights loaded, optimized or activated here; relative/unsupported normalization rejected.",
+    "references": [
+      {
+        "start": 140,
+        "end": 258
+      },
+      {
+        "start": 259,
+        "end": 389
+      },
+      {
+        "start": 392,
+        "end": 557
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+    "git_blob": "b0d142e3d95dff6c122810f9a84895151ccdef3d",
+    "semantic_read_complete": true,
+    "finding": "Actual WSP→NDU composition tests use synthetic full_fixture evidence, prices and costs, preserve advisory/conditional/unpriced distinctions and false all-state/global-optimum claims. Functional cases cover absent inputs despite declared zero edit cost, scenario vs registered zero pricing, positive incremental work making zero-gross candidate abstain, full content/measure scope matching, missing absolute bands, existing-accounting double-charge rejection, owner/generation binding, conservative resource ceiling, Pareto/tie slow paths and expiry. Later tests preserve binary64 words/outward Q32 widths, require all ten measure dimensions, normalize baseline/candidate absolutely before differencing, clip positive or negative bands, and reject unsupported relative/per-world/cost-placement conventions. These test definitions are not observed training or native execution.",
+    "references": [
+      {
+        "start": 15,
+        "end": 168
+      },
+      {
+        "start": 170,
+        "end": 448
+      },
+      {
+        "start": 450,
+        "end": 680
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner.rs",
+    "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+    "semantic_read_complete": true,
+    "finding": "Finite advisory planning kernel with sealed private snapshot/prepared/evaluation/receipt fields. Collects up to 32 required owners and detects missing/stale/unready/mixed scope, checking maximum owner age at snapshot collection and min declared expiry; later checks frozen consistency, no backward clock and expiry. Prepares at most128 supplied candidates, preserves source vs feasible set, enforces exact resource axes, nonnegative endowment/floors/costs and feasible payload-free abstain. Binds an opaque owner NDU projection with exact evaluated/rejected union, disposition consistency and bounded-set disclosures, then constructs only DENY_ALL grant requests. No candidate search outside supplied set, model loading, NDU arithmetic, weight update, capability issuance or effect execution here. Current owner authentication/revocation revalidation is a separate runtime responsibility.",
+    "references": [
+      {
+        "start": 13,
+        "end": 18
+      },
+      {
+        "start": 636,
+        "end": 823
+      },
+      {
+        "start": 825,
+        "end": 1050
+      },
+      {
+        "start": 1052,
+        "end": 1255
+      },
+      {
+        "start": 1280,
+        "end": 1467
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+    "git_blob": "3a7236dc33f68d079229ca4aded4db5a9fac18f2",
+    "semantic_read_complete": true,
+    "finding": "Planner-only protocol tests inject opaque NDU evaluation digest and manually selected Pareto/disposition; unlike planner_ndu_tests they do not execute the NDU evaluator. They cover coherent snapshots, authority-free grant request assembly, undeclared/duplicate owners or payloads, missing/stale required owners, essential floors, configuration/policy bindings, complete candidate projection and ordinary sealed-field mutation rejection. Supplied observed time950/maxage100 with finalize1100/grants1200 confirms owner age is checked at collection, not asserted as a current-time freshness bound. Test definitions only.",
+    "references": [
+      {
+        "start": 53,
+        "end": 169
+      },
+      {
+        "start": 171,
+        "end": 319
+      },
+      {
+        "start": 321,
+        "end": 484
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_checkpoint.rs",
+    "git_blob": "23c41d6cf7dccfcc513554e1d84778aa58b44f81",
+    "semantic_read_complete": true,
+    "finding": "Planner history checkpoint contains store_id, sequence, head_digest and retired flag; it is not a tensor/model checkpoint. Standard pinned Ed25519 verify_strict authenticates serialized fields only. Trait requires a separate owner monotonic durable/idempotent CAS outside the backup domain, with errors indeterminate and real owner/service qualification a host gate. Ordinary integration contract review only; no cryptographic weakness analysis or execution.",
+    "references": [
+      {
+        "start": 1,
+        "end": 63
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_context.rs",
+    "git_blob": "8526bf8b9afcd46c25c66fe173d341c222212999",
+    "semantic_read_complete": true,
+    "finding": "Real request-local read/abstain producer composes actual NDU/planner from a completed host-authenticated cognitive read. Utility is count≤4 of verified records; cost is encoded bytes≤24KiB; snapshot revision1 and generation-derived fence explicitly do not claim database revision/global revocation frontier. It removes resource-infeasible read candidates before constructing contribution coverage, then evaluates remaining set, so budget excess can abstain. Host must authenticate scope and separately bound final envelope; there is no learned future-quality reward, raw encoder, global capacity or effect authority.",
+    "references": [
+      {
+        "start": 1,
+        "end": 50
+      },
+      {
+        "start": 59,
+        "end": 146
+      },
+      {
+        "start": 147,
+        "end": 223
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_context_tests.rs",
+    "git_blob": "4afd136d85362dc98613a12085eec82444382cc1",
+    "semantic_read_complete": true,
+    "finding": "Synthetic observed bytes/count/source/generation call the genuine read/abstain composition. Assertions cover positive count under budget, resource-excess abstain, zero-count no read, invalid expiry and count>4 rejection, deterministic replay and receipt changes for bytes/source/generation. The fixture is explicitly hand-constructed and does not perform a cognitive DB read or model inference. Tests not executed.",
+    "references": [
+      {
+        "start": 1,
+        "end": 87
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_envelope.rs",
+    "git_blob": "873e38ebb08b4f47913438dda1d6cdeb00dd5b9e",
+    "semantic_read_complete": true,
+    "finding": "Encodes owner-local immutable archival snapshot/prepared/NDU-projection/receipt bodies, max2MiB, only after recomputing finalize_plan and exact receipt equality at supplied current time. Retains candidate payload/resource fields and upstream utility by digest. validate_archive intentionally checks magic, receipt and four bounded nonempty section lengths after authenticated checkpoint validation; it does not deserialize a live grant or claim live decision semantics. Reopening historical bytes is distinct from present dispatch revalidation. No model weights or executable activation payload loaded.",
+    "references": [
+      {
+        "start": 1,
+        "end": 109
+      },
+      {
+        "start": 112,
+        "end": 238
+      },
+      {
+        "start": 241,
+        "end": 301
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_ingress.rs",
+    "git_blob": "af9c828dbee746e1ffe6bf987d510ae031fae294",
+    "semantic_read_complete": true,
+    "finding": "Public wrappers preserve V1 pre-normalization error semantics, bound owners/candidates/payloads/resources/NDU projection, reject undeclared owners and duplicate payloads rather than silently normalizing, enforce payload-free abstain and no backward clock, then call private planner kernel. These are advisory input correctness checks, not authority creation or NDU arithmetic. Differences from direct private-kernel error variants in planner_tests are deliberate public API compatibility.",
+    "references": [
+      {
+        "start": 1,
+        "end": 79
+      },
+      {
+        "start": 82,
+        "end": 113
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_ingress_tests.rs",
+    "git_blob": "6f5974ade7911ee25ae0b7d5c96f5b8ce4c70c68",
+    "semantic_read_complete": true,
+    "finding": "Ordinary public-wrapper fixtures verify unrequested owner rejection independent of readiness, duplicate payload handling, abstain effect prohibition, backward clock rejection and resource-axis bound before sorting. Uses synthetic digest/snapshot/request, no actual NDU evaluation or model. Tests only read, no execution/reproduction.",
+    "references": [
+      {
+        "start": 18,
+        "end": 82
+      },
+      {
+        "start": 85,
+        "end": 151
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+    "git_blob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21",
+    "semantic_read_complete": true,
+    "finding": "Bounded 4096-record historical journal serializes Snapshot/Decision/SelectedPlan/Revocation with exact identity idempotency and sequential predecessor integrity. Reopen checks total framing, count, unique serialized identities and replays lifecycle semantics; selection/revocation require a recorded decision, current selection excludes permanently revoked targets. Identical old operation returns original record without reapplying it; that is history replay, not live dispatch authorization. It stores receipt digests, not numerical weights or effect grants. Capacity applies to all newly appended kinds; no compaction/terminal reserve is implemented in this module (downstream lifecycle use still to be read).",
+    "references": [
+      {
+        "start": 11,
+        "end": 13
+      },
+      {
+        "start": 160,
+        "end": 325
+      },
+      {
+        "start": 327,
+        "end": 429
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+    "git_blob": "1ceb026d14128abcabd0e5ac857ac6749d3a0a87",
+    "semantic_read_complete": true,
+    "finding": "Synthetic planner receipts inject an opaque NDU evaluation. Ordinary journal unit tests cover byte roundtrip, selected pointer, identity replay/conflict, malformed/truncated record rejection, revocation clearing current selection and preventing reselection, and lifecycle validation on reopen. No actual NDU computation, disk checkpoint/recovery run, full-capacity lifecycle case or model update is observed here; tests were read only.",
+    "references": [
+      {
+        "start": 51,
+        "end": 158
+      },
+      {
+        "start": 160,
+        "end": 296
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+    "git_blob": "96f4f186493ad17fd096fb2ff165280907849ffd",
+    "semantic_read_complete": true,
+    "finding": "Legacy durable journal wrappers supply memory/file CAS stores, independent head anchor, backup+rename+file sync and exact predecessor recovery when store commits before anchor advancement. commit publishes locally durable staged journal before anchor call and returns its error; no automatic same-instance reconciliation/poison flag is present, so later authority consumers must not infer success from the in-memory view. File lock is create_new marker removed only in Drop, not an OS lifetime lock; normal process death can leave a marker and no stale-lock recovery exists in this module. Non-Unix sync_parent is explicitly a no-op, so Unix durability qualification cannot be projected to all platforms. These are source-defined legacy boundaries; current consumer selection, process behavior and fixes have not been executed or yet established.",
+    "references": [
+      {
+        "start": 62,
+        "end": 84
+      },
+      {
+        "start": 163,
+        "end": 293
+      },
+      {
+        "start": 328,
+        "end": 436
+      },
+      {
+        "start": 494,
+        "end": 573
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_journal_store_tests.rs",
+    "git_blob": "ea7187860fdcf436cbff04b2f9e4bbcf7b067a49",
+    "semantic_read_complete": true,
+    "finding": "Legacy durable journal tests define graceful file-store+anchor close/reopen, in-memory anchor catch-up along exact stored prefix, behind-anchor rejection and stale writer CAS rejection. The file roundtrip drops owner normally; recovery scenarios do not observe abrupt process death or stale marker release, and do not qualify a separate physical backup domain. NDU evaluation is an opaque synthetic fixture. No tests executed.",
+    "references": [
+      {
+        "start": 45,
+        "end": 130
+      },
+      {
+        "start": 132,
+        "end": 214
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_store.rs",
+    "git_blob": "fa6e2d89ad605ed53259bda6e934c96181db01ec",
+    "semantic_read_complete": true,
+    "finding": "New owner-local archive store has external signed monotonic checkpoint, bounded records/bytes/segments, full decision envelopes and separate observed receipts. Open selects only externally acknowledged exact prefix, replays lifecycle and preserves discarded tail identity; append fsyncs before CAS and poisons instance on uncertain append/checkpoint results. selected_plan_digest revalidates current anchor; records/checkpoint accessors are explicitly historical. Compaction only rotates immutable segments, does not free identities/revocations or reset record cap; backpressure is documented. Backup restores only exact current checkpoint into empty root, migration retains original digest-only journal plus required complete decision bodies in one publication. No model tensor checkpoints, automatic grant reconstruction or numerical weight loader. Revocation replay can tombstone a target before selection; preserve this stronger denial behavior rather than assume legacy identical transition requirements.",
+    "references": [
+      {
+        "start": 1,
+        "end": 57
+      },
+      {
+        "start": 201,
+        "end": 318
+      },
+      {
+        "start": 320,
+        "end": 515
+      },
+      {
+        "start": 517,
+        "end": 697
+      },
+      {
+        "start": 700,
+        "end": 766
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_store_codec.rs",
+    "git_blob": "2da4810be1df83c072664b45aeb44bafd6efe3c4",
+    "semantic_read_complete": true,
+    "finding": "Bounded versioned archival codec: 148-byte header, fixed frame prefix and complemented length, bounded body, 4096 per-segment cap, exact sequence/predecessor and standard digest identity checks. Header binds store/genesis/archive chain. Incomplete final prefix/body is left as an unacknowledged tail for caller recovery, while a complete malformed frame is rejected. Cursor uses checked bounds and decoding supplies complete-byte offset. Pure archive framing, no model deserialization or recovery authority; no cryptanalytic objective or code execution.",
+    "references": [
+      {
+        "start": 7,
+        "end": 69
+      },
+      {
+        "start": 72,
+        "end": 213
+      },
+      {
+        "start": 216,
+        "end": 266
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+    "git_blob": "c81041f37d5d052d0e86d97b84265e8c4b31e5e1",
+    "semantic_read_complete": true,
+    "finding": "New store filesystem uses retained File::try_lock cooperative writer lock and samples anchor while holding it; persistent lock-file existence alone is not ownership. Loads bounded active/immutable archived segments with exact chain and total quotas. Unacknowledged tail is retained as an orphan before prefix truncation; compaction retains full segment bytes. Replacing active file closes it while retaining writer lock for Windows compatibility; Unix publication syncs parent, Windows delegates replace_synced_file, other platforms explicitly Unsupported. Private-root/ancestor-control contract, ordinary permission/link checks and bounded reads preserve host qualification limits. No native filesystem/durability claim is inferred from this static read.",
+    "references": [
+      {
+        "start": 1,
+        "end": 82
+      },
+      {
+        "start": 84,
+        "end": 172
+      },
+      {
+        "start": 180,
+        "end": 249
+      },
+      {
+        "start": 252,
+        "end": 371
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/planner_store_tests.rs",
+    "git_blob": "3776d2921cca504d7db65cb1bc2ca8b836bbb71f",
+    "semantic_read_complete": true,
+    "finding": "New-store unit suite uses a clearly labeled in-memory signed FixtureAnchor, synthetic sealed abstain receipt and actual temporary archive APIs. It covers full bodies/selection reopen, OS writer contention before anchor sampling, exact identity replay, revocation across segment rotation, simulated partial/fsync/anchor failure boundaries with poisoned current instance and prefix/orphan recovery, retained complete-record errors, exact-current backup restore, bounded quota backpressure and body-preserving legacy migration. The final finite loop defines every incomplete byte cut of one frame; no external service durability, actual process kill/power loss, NDU/model work or executed tests are claimed.",
+    "references": [
+      {
+        "start": 37,
+        "end": 187
+      },
+      {
+        "start": 190,
+        "end": 332
+      },
+      {
+        "start": 335,
+        "end": 490
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/authenticated_context.rs",
+    "git_blob": "cefd24aed885a8586235988117653af35871ca22",
+    "semantic_read_complete": true,
+    "finding": "Stronger host composition derives ≤4 verified item count from exact unique (record_id,revision) records rather than independent count, requires nonzero source/read/request bindings, sorts and commits record content identities plus request/query/retrieval/ranker binding into support, then calls existing real read/abstain planner. Authentication and canonical record-to-byte provenance are upstream host preconditions explicitly described, not performed merely by accepting this public struct. It does not load the selected ranker or verify semantic model quality. One embedded duplicate-identity regression is defined, not executed.",
+    "references": [
+      {
+        "start": 1,
+        "end": 45
+      },
+      {
+        "start": 47,
+        "end": 117
+      },
+      {
+        "start": 119,
+        "end": 157
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/trusted_clock.rs",
+    "git_blob": "79f39fd3d7683f13ef92afdf1d6c29f7e9f5ea75",
+    "semantic_read_complete": true,
+    "finding": "System clock anchors Unix microseconds once and advances using Instant, checked overflow and no process-local regression; source explicitly states restart freshness still requires persisted expiry/attempt state. Manual clock permits set but rejects subsequent values below last returned and supports checked advance. Embedded two fixture tests cover monotonicity/regression only. No wall-clock source execution or distributed freshness/lease guarantee inferred.",
+    "references": [
+      {
+        "start": 20,
+        "end": 67
+      },
+      {
+        "start": 69,
+        "end": 137
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/wsp_fixed.rs",
+    "git_blob": "8de8e98730dfc9ba7a49b9d8ab9b8beba28b666d",
+    "semantic_read_complete": true,
+    "finding": "Finite IEEE-754 binary64 endpoints are decoded as integer mantissa/exponent and converted outward to signed Q32; sign-aware remainder rounding preserves subnormals, signed zero, exact i64 minimum, and rejects nonfinite/out-of-range values rather than saturating. Interval affine products use i128 directed division with endpoint reversal for negative scale; checked composition and positive division preserve outward bounds. This is interval arithmetic for pricing, not a neural weight or forward loader.",
+    "references": [
+      {
+        "start": 1,
+        "end": 164
+      },
+      {
+        "start": 172,
+        "end": 213
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/wsp_fixed_tests.rs",
+    "git_blob": "3639a052fdb17ddf893f1dd5be8320d21ead8932",
+    "semantic_read_complete": true,
+    "finding": "Ordinary fixed-point fixtures cover signed zero, subnormal and half-grid outward conversion, exact negative i64 limit, nonfinite/inverted/overflow rejection, a frozen binary64 interval, distinction from ties-even and floor point multiplication, exhaustive small signed rational product enclosure, and absolute clipping before differences. These are static test declarations, not executed verification or learned weight behavior.",
+    "references": [
+      {
+        "start": 14,
+        "end": 104
+      },
+      {
+        "start": 106,
+        "end": 182
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/wsp_context.rs",
+    "git_blob": "6a9460dc158b135ff689fecb3e9056b22d44eaa9",
+    "semantic_read_complete": true,
+    "finding": "Host-selected utility source resolves complete scoped profile, units/axis registry, normalization and optional pricing contents; it checks exact measure identity and accepted absolute aggregated gross-quality semantics. Supported normalization is nonnegative affine absolute, with clipping only on the quality utility axis; relative/per-world/cost-before-normalization semantics and non-Sum cross-owner aggregation are rejected. Scope expiry and canonical policy digest bind the resolved object. The source trait is a trusted host precondition, not authentication or a deployed owner implementation by itself; this module neither invents missing prices nor loads neural weights.",
+    "references": [
+      {
+        "start": 100,
+        "end": 126
+      },
+      {
+        "start": 226,
+        "end": 367
+      },
+      {
+        "start": 369,
+        "end": 449
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/wsp_evidence.rs",
+    "git_blob": "8a156ce4f918997d9f0281c6489ffcf31f794c47",
+    "semantic_read_complete": true,
+    "finding": "A bounded immutable host evidence port admits one ≤4096-byte canonical WSP record with exact scope, qualification gate, all twenty binding pins, measure population, exact binary64 interval words, and distinct base-model/base-container/candidate/restoration identities. Gross noninferiority and structural no-parameter-edit fields are admission assertions supplied by the trusted qualified source; this adapter does not rerun scientific proofs or authenticate arbitrary trait implementations. Optional absolute quality only receives necessary overlap consistency with the paired delta. Accounting IDs are sorted/unique and costs finite nonnegative. No model loading or numerical parameter update occurs.",
+    "references": [
+      {
+        "start": 19,
+        "end": 106
+      },
+      {
+        "start": 173,
+        "end": 216
+      },
+      {
+        "start": 218,
+        "end": 318
+      },
+      {
+        "start": 321,
+        "end": 425
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/wsp_evidence_tests.rs",
+    "git_blob": "f73958d8d954f9a28064d40a9bea5066ff67ff16",
+    "semantic_read_complete": true,
+    "finding": "Static fixtures check twenty independent pins, exact binary64 words, expiry/generation binding, qualification and bounded canonical records, changed bytes, structural no-original-word-edit accounting, nonfinite/double accounting, v2 measure identity and legacy-v1 refusal, plus necessary absolute/paired interval overlap. They do not run the qualified scientific verifier or load a model.",
+    "references": [
+      {
+        "start": 7,
+        "end": 160
+      },
+      {
+        "start": 163,
+        "end": 212
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/wsp_measure.rs",
+    "git_blob": "64e9ef0d194d3b816afb31af7b814db92625211a",
+    "semantic_read_complete": true,
+    "finding": "Defines and canonically encodes the complete scientific-measure-to-registered-utility contract: metric, raw-native versus row-normalized law, root-mean versus decision-state aggregation, normalization order, cost placement, unit definition and registry/normalization identities. Strict bounded decode re-encodes for canonical equality; it authenticates no host and computes no measurement or utility conversion itself.",
+    "references": [
+      {
+        "start": 11,
+        "end": 60
+      },
+      {
+        "start": 76,
+        "end": 203
+      },
+      {
+        "start": 210,
+        "end": 237
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/wsp_pricing.rs",
+    "git_blob": "6e2fa11344de0de0b4af39f93bc780286e0a951e",
+    "semantic_read_complete": true,
+    "finding": "Separates observed physical work from registered utility prices. Requires explicit inference, dispatch and amortized one-time categories (including properly registered zero), complete baseline/candidate rows for every owner and axis, real resource/risk baseline values, fresh scope/support identity and exact accounting/unit coverage. Double subtraction IDs are refused. Any declared-scenario price marks the result conditional; a declared zero edit scalar is not calibrated zero cost. No resource probing, cost calibration or deployment activation occurs in this source.",
+    "references": [
+      {
+        "start": 22,
+        "end": 83
+      },
+      {
+        "start": 107,
+        "end": 186
+      },
+      {
+        "start": 188,
+        "end": 333
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/wsp_test_support.rs",
+    "git_blob": "ff7a9000a8da0852bcf4a845dca19bb9baac3120",
+    "semantic_read_complete": true,
+    "finding": "Explicitly synthetic capability implementation: qualification is a boolean, immutable records use fabricated identities and a manually assigned +0.25 quality band; registered profiles, prices, costs and refreshed bindings are test fixtures. freeze composes actual evidence/context/cost admission, snapshot collection and plan preparation, but does not provide a deployed source, calibrated resource measurement, encoder invocation, training update or real artifact activation.",
+    "references": [
+      {
+        "start": 1,
+        "end": 135
+      },
+      {
+        "start": 158,
+        "end": 173
+      },
+      {
+        "start": 175,
+        "end": 387
+      },
+      {
+        "start": 389,
+        "end": 521
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/control_runtime_owner.rs",
+    "git_blob": "74ab3ba9582ec19f30a1ae325592b5de5d022331",
+    "semantic_read_complete": true,
+    "finding": "Owner wrapper uses established strict-signature verification for trusted producer summary admission, trusted time, the legacy DurablePlannerJournalV1<S,A>, durable publication and recovered execution attempts. Selection rereads time before grants and creates a GrantRequested attempt; authorization/dispatch/terminal observations remain separate inputs. Journal snapshots, decisions and selection are committed before publication; an in-memory pending record permits same-process publication retry, while cold open rejects any unpublished journal tail. Embedded recovery test transfers in-memory store/publisher and hand-binds the NDU recommendation; it is not actual numerical evaluation or cold disk failure recovery. Modern PlannerStoreV1 is not the journal type in this owner. No encoder/weights or training consumer is implemented.",
+    "references": [
+      {
+        "start": 169,
+        "end": 261
+      },
+      {
+        "start": 358,
+        "end": 434
+      },
+      {
+        "start": 461,
+        "end": 557
+      },
+      {
+        "start": 610,
+        "end": 746
+      },
+      {
+        "start": 853,
+        "end": 900
+      },
+      {
+        "start": 1028,
+        "end": 1117
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/control_runtime_publication.rs",
+    "git_blob": "077d3880aede9a8ee437f96b16fda6bccae12c6c",
+    "semantic_read_complete": true,
+    "finding": "Defines bounded chained owner publications with exact last-record idempotence and compare-and-publish, memory and file adapters. File adapter writes backup then sync/rename/current full readback; its lock is a create_new marker deleted only by Drop, with non-Unix parent sync a no-op. Both publishers cap history at4096 without terminal reserve/compaction here; file tests cover normal roundtrip and stale-head conflict only. Publication stores attempt/decision data, not model parameters; marker lifecycle and cross-log cold recovery need separate qualification before production closure.",
+    "references": [
+      {
+        "start": 14,
+        "end": 164
+      },
+      {
+        "start": 208,
+        "end": 379
+      },
+      {
+        "start": 381,
+        "end": 556
+      },
+      {
+        "start": 636,
+        "end": 716
+      },
+      {
+        "start": 750,
+        "end": 786
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/execution_attempt.rs",
+    "git_blob": "1412ed76b1fb7ea8378cbffcc278ea1254c757a2",
+    "semantic_read_complete": true,
+    "finding": "Explicit per-attempt lifecycle preserves authorization/dispatch uncertainty: authorized or dispatched timeout/revocation becomes Indeterminate and forbids retry; a real dispatched terminal observation can settle the same identity late. Prepared/grant-request timeout or revocation requires a new attempt. Exact codec and ordinary fixtures cover these distinctions. Several public transition methods assign digest/late fields before transition checks nondecreasing time, so a rejected regressed-clock call can mutate the object and leave its prior state digest stale; the ControlRuntimeOwnerV1 clone-before-transition wrapper discards that failed candidate, but the public standalone API lacks this error-atomicity protection. No external job was observed or reconciled by this source read.",
+    "references": [
+      {
+        "start": 206,
+        "end": 320
+      },
+      {
+        "start": 324,
+        "end": 438
+      },
+      {
+        "start": 440,
+        "end": 509
+      },
+      {
+        "start": 636,
+        "end": 733
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/scope_lane_wal.rs",
+    "git_blob": "f5097319a95a770c8a9e1dd4b945e0017bef54d1",
+    "semantic_read_complete": true,
+    "finding": "Authority-free typed per-scope WAL implements bounded owner/generation-preserving idempotent append. File path uses an OS-held exclusive file lock and fsyncs before projection advance; failed append poisons the handle and locked reopen truncates only incomplete tail frames while complete invalid frames fail. Its memory export has lane/count fields whereas incremental disk format has only magic+frames, so they are distinct formats. This implementation offers an existing ordinary recovery pattern for the legacy create-new marker paths; it does not persist tensor values or confer runtime/effect authority.",
+    "references": [
+      {
+        "start": 1,
+        "end": 44
+      },
+      {
+        "start": 128,
+        "end": 285
+      },
+      {
+        "start": 289,
+        "end": 478
+      },
+      {
+        "start": 480,
+        "end": 615
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/module_runtime.rs",
+    "git_blob": "4bb70b74e774a90858606d6e17322acc0c22db13",
+    "semantic_read_complete": true,
+    "finding": "Pure in-memory module ABI/lifecycle registry with separate selected and pending quotas. It records implementation/candidate identities and host-supplied selection/canary/handoff evidence; it does not load code/weights or verify scientific evidence. Quiescing/quarantined selected generations retain writer and dependency reservations; dispatch snapshots omit them. Promotion is staged through shadow/canary, rollback copies stateless predecessor content into a fresh generation with transactional extra rollback capacity. Compact terminal payloads retain immediate rollback targets and permanent generation fences, explicitly absent from dispatch-only snapshots, so a snapshot is not a recovery checkpoint.",
+    "references": [
+      {
+        "start": 1,
+        "end": 131
+      },
+      {
+        "start": 194,
+        "end": 295
+      },
+      {
+        "start": 324,
+        "end": 512
+      },
+      {
+        "start": 515,
+        "end": 698
+      },
+      {
+        "start": 769,
+        "end": 851
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/module_runtime_safety_tests.rs",
+    "git_blob": "d17390bc784f9ec85a210036f316745212385235",
+    "semantic_read_complete": true,
+    "finding": "Ordinary lifecycle tests assert that suppressing dispatch during drain/quarantine retains writer reservations until completed retirement; unselected quarantine creates none; retirement cannot rewind generation or reopen bootstrap; effectful/stateful modules require handoff. Selection/canary/handoff values are synthetic identities. No host effects, drain observation or durable restoration is executed here.",
+    "references": [
+      {
+        "start": 32,
+        "end": 173
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/module_runtime_retention_tests.rs",
+    "git_blob": "c2ebb3bcd9f98476375f862c3dcb6e9d63023982",
+    "semantic_read_complete": true,
+    "finding": "Static working-set tests distinguish selected/pending/history capacity over a thousand synthetic upgrade/rollback or rejected-candidate cycles, reserve transactional rollback capacity at a full pending queue, retain writer reservations and monotone generation fences, preserve all state on invalid rollback, and pin pending predecessors until no longer needed. The source explicitly excludes target-host durability measurement; these tests were not run in this audit.",
+    "references": [
+      {
+        "start": 1,
+        "end": 147
+      },
+      {
+        "start": 149,
+        "end": 320
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/organ_graph.rs",
+    "git_blob": "dea55ec638231b6ecf1ad0d604068bf91cfbd862",
+    "semantic_read_complete": true,
+    "finding": "Bounded graph validation separates initialization DAG, runtime dataflow/SCC feedback, fallback DAG and correlated failure-domain membership. It checks typed ports, complete unique input wiring, local-safety separation from synchronous cognitive dependency, feedback generation/timing/bounds/evidence references and a reachable terminal exit, and nonexpanding fallback effects. Stability/perturbation digests are structurally required references, not executed control proofs or admission. No learned neuron graph, encoder, optimizer or NDU trajectory is evaluated.",
+    "references": [
+      {
+        "start": 66,
+        "end": 110
+      },
+      {
+        "start": 127,
+        "end": 294
+      },
+      {
+        "start": 297,
+        "end": 336
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/organ_hierarchy.rs",
+    "git_blob": "8bbae94bd5a83fff9c5fa8b76a4e52af510a99a4",
+    "semantic_read_complete": true,
+    "finding": "Immutable CNS/system/organ/driver hierarchy validates graph-generation and independent compiled catalog bindings before callbacks, with unique full membership and route identity. Facade retains a read-only single-generation OrganHost; normal replacement, inactive recovery and migration call distinct host APIs, advancing routes only after success. dispatch_once compares the entire cached route before forwarding existing bytes and attaching hierarchy provenance. Catalog digest is expressly not machine-code attestation; no dynamic loader, worker, numerical encoder/weights, durable owner state or external effect path is added.",
+    "references": [
+      {
+        "start": 1,
+        "end": 89
+      },
+      {
+        "start": 113,
+        "end": 231
+      },
+      {
+        "start": 240,
+        "end": 347
+      },
+      {
+        "start": 349,
+        "end": 404
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/organ_registry.rs",
+    "git_blob": "7718ed885f09716db403fcea9fa1b6fcdd4502b8",
+    "semantic_read_complete": true,
+    "finding": "Bounded trusted compiled-in factory catalog validates complete graph/identity/digest bindings before any construction, supports several instances sharing a driver, contains factory panics, and checks returned handler identity. replace_host first requires a healthy exact-successor predecessor and uses contained lifecycle cutover. Factory contract expressly forbids I/O, spawned work, model invocation and effect crossing; this is not a model/encoder loader or a production training compute port.",
+    "references": [
+      {
+        "start": 1,
+        "end": 45
+      },
+      {
+        "start": 103,
+        "end": 228
+      },
+      {
+        "start": 230,
+        "end": 248
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/organ_registry_lifecycle.rs",
+    "git_blob": "eb2a909ac0c289e7133cfa0f1a1f9074b663c1e9",
+    "semantic_read_complete": true,
+    "finding": "Registry-only healthy replacement prevalidates and starts the candidate, then drains predecessor in reverse initialization order before publishing. Start/stop callbacks are catch_unwind-contained; stop ownership is consumed before callback to prevent Drop from retrying a panicking hook. Failed predecessor cleanup keeps old identity/state visible and reports candidate cleanup faults. Shared migration/recovery helpers remain separate, so containment semantics are intentionally scoped, not a sandbox or process guarantee.",
+    "references": [
+      {
+        "start": 1,
+        "end": 6
+      },
+      {
+        "start": 26,
+        "end": 100
+      },
+      {
+        "start": 102,
+        "end": 134
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/organ_runtime.rs",
+    "git_blob": "b237ab3595f89070cbf81693ba728430a8ea0a9d",
+    "semantic_read_complete": true,
+    "finding": "Validated in-process read-only organ host routes a supplied bounded byte payload exactly one graph hop, requires current generation and ready source/all targets, bounds output and reports partial deliveries; output authority remains DENY_ALL. Trusted handler contract explicitly prohibits model calls/I/O/spawn/effects and is not a sandbox. Healthy replacement starts candidate then drains predecessor, while inactive recovery and owner-provided bounded state migration are distinct exact-successor paths. Failed restoration/cleanup leaves stopped/quarantined state visible. Generic handlers are not a neural encoder or weight loader, migration bytes have no numeric-model schema, and callback panic containment remains limited to the separate registry path.",
+    "references": [
+      {
+        "start": 16,
+        "end": 66
+      },
+      {
+        "start": 238,
+        "end": 310
+      },
+      {
+        "start": 327,
+        "end": 478
+      },
+      {
+        "start": 481,
+        "end": 696
+      },
+      {
+        "start": 698,
+        "end": 886
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/organ_runtime_tests.rs",
+    "git_blob": "bdffe2d2f5083f1d309835c48daa181a00a81708",
+    "semantic_read_complete": true,
+    "finding": "Synthetic handlers return fixed-size bytes, and migration fixtures copy literal state-v1 or a17-byte(schema,value,retired) tuple. Tests specify current-generation routing, exact handler sets, partial delivery quarantine, reverse cleanup, healthy replacement, candidate/rollback/cleanup failure visibility and repeated topology changes. A Unix async integration fixture separately exercises DurableOperationStore with a local file effect, exact final-use binding, unknown outcome surviving close/reopen, explicit reconciliation and retired identity; it is source coverage, not an executed test or learned-model checkpoint. No raw-modality encoder, numerical training or model restore occurs.",
+    "references": [
+      {
+        "start": 54,
+        "end": 241
+      },
+      {
+        "start": 243,
+        "end": 925
+      },
+      {
+        "start": 927,
+        "end": 1022
+      },
+      {
+        "start": 1024,
+        "end": 1355
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/organ_wire.rs",
+    "git_blob": "bb1d2224f9f9f02b3c946fb81f79df73d29ca0a0",
+    "semantic_read_complete": true,
+    "finding": "Versioned native compiled-body projection has independent protocol/profile/schema admission and host-supplied payload/generation/placement bindings. Full graph, manifest/ports, initialization/fallback and exact single-process placement checks precede construction; accepted receipt remains DENY_ALL and resulting host Registered. V1 snapshot digest is provenance, not recomputed semantics; trusted catalog identities are not machine-code attestations. It transfers graph/handler metadata, not native model tensors, encoder computation or trained weights.",
+    "references": [
+      {
+        "start": 1,
+        "end": 147
+      },
+      {
+        "start": 149,
+        "end": 213
+      },
+      {
+        "start": 223,
+        "end": 298
+      },
+      {
+        "start": 301,
+        "end": 390
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/organ_wire_codec.rs",
+    "git_blob": "eb60483d698e8444c0657ac9f677173b9f52178d",
+    "semantic_read_complete": true,
+    "finding": "Nonrecursive fixed-schema V2 body/organ codec encodes all graph/manifest/placement/feedback metadata and a fixed compiled-stateless-read-only profile with no authority flags. Decoder bounds total bytes, counts, identities and profile before allocation/interpretation, requires sorted feedback members and rejects trailing fields. It serializes no model weights or learned forward state; source protocol metadata remains distinct from native execution admission.",
+    "references": [
+      {
+        "start": 25,
+        "end": 106
+      },
+      {
+        "start": 108,
+        "end": 223
+      },
+      {
+        "start": 225,
+        "end": 345
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/embodiment/cart.rs",
+    "git_blob": "dc85f232368dc726708625ed905b82fe27ca2b8b",
+    "semantic_read_complete": true,
+    "finding": "Explicitly synthetic one-dimensional unit-mass cart uses exact bounded Q24 state,10ms explicit Euler with ties-even increments, a sufficient stopping-margin check and local PD/emergency braking. Commands bind profile/generation/sample/state, stop latches, stale/future/duplicate clock rejection, and controller mutation occurs only after validation. It has no model/RPC/hardware adapter, real calibration or actuation authority and is not a multimodal NDU generation process.",
+    "references": [
+      {
+        "start": 1,
+        "end": 55
+      },
+      {
+        "start": 161,
+        "end": 250
+      },
+      {
+        "start": 252,
+        "end": 335
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/embodiment/io.rs",
+    "git_blob": "ed01d5f091aadd015b4ae341d414c0a8beedb3d6",
+    "semantic_read_complete": true,
+    "finding": "Native typed simulator seam admits sensor identity/time, wraps a bounded CartController command and advances the synthetic plant once with a terminal simulated receipt. Identities/profile are fixed for its lifetime, all authority is DENY_ALL, and no credentials/hardware calibration or external success is claimed. Embedded fixtures specify ordinary one-step controller/actuator flow and unchanged state on wrong identity/stale samples; they were not executed.",
+    "references": [
+      {
+        "start": 1,
+        "end": 143
+      },
+      {
+        "start": 145,
+        "end": 259
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/embodiment/timing.rs",
+    "git_blob": "7e5bb75e232581d93bd2a70739b8b1f0c764a99d",
+    "semantic_read_complete": true,
+    "finding": "Pure bounded fixed-priority response-time iteration for one preemptive processor, zero release jitter and constrained deadlines. It uses supplied execution/blocking/WCET inputs and higher-priority interference with u128 arithmetic, returning deadline miss or bounded-iteration uncertainty. It does not measure runtime latency, validate multicore/Colab/Kaggle resources, or prove NDU service budgets.",
+    "references": [
+      {
+        "start": 1,
+        "end": 69
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/src/lib_tests.rs",
+    "git_blob": "7fc0c8af8e34d917a97c9dfcee7baf2df877bf92",
+    "semantic_read_complete": true,
+    "finding": "Four ordinary pure-ControlState fixtures specify quarantine without effect authority, stale revision/authority epoch rejection and invalid mode transition. They test desired-state metadata only, not process control, training or actual execution; not run in this audit.",
+    "references": [
+      {
+        "start": 1,
+        "end": 65
+      }
+    ]
+  }
+]

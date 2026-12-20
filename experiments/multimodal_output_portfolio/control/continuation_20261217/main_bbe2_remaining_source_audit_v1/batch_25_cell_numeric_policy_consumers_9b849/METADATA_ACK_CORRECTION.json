@@ -1,0 +1,44 @@
+{
+  "schema": "hepta-batch25-final-visible-ack-correction-v1",
+  "cause": "The final full visible source segment b25r117 (lines481–616) was read and its full-file semantic note recorded. A metadata acknowledgement loop mutated one load() result but then appended a second fresh load() result, losing three acknowledgement flag changes. The original finalizer correctly rejected this incomplete ledger; no validation PASS or new ROOT credit was claimed.",
+  "source_display": {
+    "id": "b25r117",
+    "path": "codex-rs/hepta-agentd/tests/intuition_policy_product_v3.rs",
+    "git_blob": "0bb0f5337d528167aa4af1b88fa84cabaf2b7f0d",
+    "start_line": 481,
+    "end_line": 616,
+    "tool_return_complete": true,
+    "truncated": false
+  },
+  "change": {
+    "display_complete": [
+      false,
+      true
+    ],
+    "model_read_complete": [
+      false,
+      true
+    ],
+    "read_credit": [
+      0,
+      1
+    ]
+  },
+  "unchanged": "Original source bytes, ranges, all other segment flags, all semantic notes, all five truncated zero-credit/replacement records and all frozen prior artifacts",
+  "preserved_preimages": [
+    {
+      "file": "READ_SEGMENTS.preack.json",
+      "bytes": 40355,
+      "sha256": "e298d338079c4cdff258949b57008cf406f7c204166fad3f136d7d657e373dff",
+      "git_blob": "de4ec105da597e5946940be3bd73e869660a5f15"
+    },
+    {
+      "file": "READ_PROGRESS_050.preack.json",
+      "bytes": 90308,
+      "sha256": "6771298cb34db8e2b01f1ae601c0dded119466025d54cbf138c1854758943b1e",
+      "git_blob": "44a12963377c1fc64f2e34a3b27730b0b0c71765"
+    }
+  ],
+  "failed_metadata_execution": "4db6b4 exit1; ValueError complete range; retained METADATA_EXECUTION.failed01.json",
+  "source_project_tests_science_H_execution": false
+}

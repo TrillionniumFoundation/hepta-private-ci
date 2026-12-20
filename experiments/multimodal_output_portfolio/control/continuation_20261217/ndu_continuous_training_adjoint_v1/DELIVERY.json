@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.static_delivery.continuous_ndu_training_adjoint.v1",
+  "status": "COMPLETE_STATIC_CONDITIONAL_THEORY_NO_SCIENTIFIC_EXECUTION",
+  "directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/ndu_continuous_training_adjoint_v1",
+  "payload_files": [
+    {
+      "name": "THEORY_ZH.md",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/ndu_continuous_training_adjoint_v1/THEORY_ZH.md",
+      "local_fullread_chunk": "36066b",
+      "bytes": 18247,
+      "sha256": "ff0b3af7b4baabb4ba42f288eb617c855599b4e7d0e8650e0e4a2a84b864bcc8",
+      "git_blob": "01b47dbc9d22e13a306c2c2788db104e94237c2f",
+      "normal_create": true,
+      "normal_full_fetch": true,
+      "full_text_equal": true
+    },
+    {
+      "name": "ASSUMPTIONS_ZH.md",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/ndu_continuous_training_adjoint_v1/ASSUMPTIONS_ZH.md",
+      "local_fullread_chunk": "603c2b",
+      "bytes": 8300,
+      "sha256": "c74267087fa782dd11f4c45c9851b9239c57c5707eed7bcf4d1f3aaaeb70cd3c",
+      "git_blob": "815307905f5ea80bce379b7623c7af31069c26fd",
+      "normal_create": true,
+      "normal_full_fetch": true,
+      "full_text_equal": true
+    },
+    {
+      "name": "IMPLEMENTATION_MAP_ZH.md",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/ndu_continuous_training_adjoint_v1/IMPLEMENTATION_MAP_ZH.md",
+      "local_fullread_chunk": "868543",
+      "bytes": 9215,
+      "sha256": "36c5f42738b6185ef4981c243b9b9d608eb100c59cdcc1037b332fcde7a5bb35",
+      "git_blob": "6a4a4266783b360fe95fa7c2a458c09c22f23653",
+      "normal_create": true,
+      "normal_full_fetch": true,
+      "full_text_equal": true
+    },
+    {
+      "name": "SCOPE.json",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/ndu_continuous_training_adjoint_v1/SCOPE.json",
+      "local_fullread_chunk": "ad9d30",
+      "bytes": 3537,
+      "sha256": "e1151528f58b3d82d18162ef8fb9c245e27b7f8fcd791ee59b491920b08f1a6e",
+      "git_blob": "bc73135e062c6a15bd844115ae5bca586166ead7",
+      "normal_create": true,
+      "normal_full_fetch": true,
+      "full_text_equal": true
+    }
+  ],
+  "payload_count": 4,
+  "payload_total_bytes": 39299,
+  "metadata_receipts": {
+    "full_text": [
+      {
+        "name": "THEORY_ZH.md",
+        "chunk_id": "36066b",
+        "exit_code": 0
+      },
+      {
+        "name": "ASSUMPTIONS_ZH.md",
+        "chunk_id": "603c2b",
+        "exit_code": 0
+      },
+      {
+        "name": "IMPLEMENTATION_MAP_ZH.md",
+        "chunk_id": "868543",
+        "exit_code": 0
+      },
+      {
+        "name": "SCOPE.json",
+        "chunk_id": "ad9d30",
+        "exit_code": 0
+      }
+    ],
+    "sizes": "c696a0",
+    "sha256": "6d1991",
+    "operations": [
+      "cat",
+      "wc -c",
+      "sha256sum"
+    ],
+    "python_programs": 0,
+    "mathematical_programs": 0
+  },
+  "derivations": {
+    "local_consistency": "diffusion plus bounded finite-activity jump, uniform o(h) over admissible control when supremum is used",
+    "fixed_policy_linearization": "deltaV_t+(b-2alpha*A*gradV)·grad(deltaV)+0.5A:Hess(deltaV)-(beta+3eta*V²)deltaV+source=0",
+    "diffusion_source": "delta r+delta b·grad V+0.5 delta A:(Hess V-2alpha gradV gradV^T)",
+    "terminal_and_encoder": "delta g; plus grad V(t0,x0)·delta E(input)",
+    "jump_kernel": "(1-2alpha*DeltaV)nu",
+    "jump_source": "integral w*grad V(R)·delta R nu + integral (DeltaV-alpha*DeltaV²) delta nu",
+    "zero_boundary": "bounded predictable density has uniform L2 bound; Q absolutely continuous wrt P, not necessarily equivalent",
+    "interpretation": "risk-adjusted killed occupancy represents the linearized sensitivity only"
+  },
+  "prerequisites": "Exact list and proof-layer dependencies are in ASSUMPTIONS_ZH.md; existence/differentiability of the nonlinear solution family and actual kernel embedding are assumed, not proved.",
+  "boundary_limit": "first-passage, boundary reset, moving boundaries and optimal STOP require their own boundary/shape/active-set conditions",
+  "preserved": {
+    "all_frozen_sources": true,
+    "all_checkpoints": true,
+    "all_quality_thresholds": true,
+    "all_prior_success_and_failure_receipts": true
+  },
+  "execution": {
+    "solver": 0,
+    "model": 0,
+    "scientific_test": 0,
+    "python": 0,
+    "math_program": 0,
+    "candidate_ast_import_compile": 0,
+    "h": 0,
+    "hia": 0,
+    "git_refs": 0
+  },
+  "root_sole_science_and_ref_dispatcher": true
+}

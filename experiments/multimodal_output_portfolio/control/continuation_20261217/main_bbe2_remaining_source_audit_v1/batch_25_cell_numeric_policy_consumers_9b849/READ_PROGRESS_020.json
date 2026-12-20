@@ -1,0 +1,938 @@
+{
+  "schema": "hepta-batch25-static-source-progress-v1",
+  "selection_git_blob": "128964ecd0078bf08b013af891d89038b1987c60",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "formal_prior": {
+    "fixed_paths": 1143,
+    "prior_batch_candidate_paths": 1193,
+    "prior_root_review_git_blob": "50ba98b0c411c6353b500b5776dbc04878a52e3f",
+    "batch24_acceptance_pending": true,
+    "live_dd25_paths": 1145
+  },
+  "complete_file_count": 20,
+  "complete_file_notes": [
+    {
+      "path": "codex-rs/hepta-types/src/numeric_profile.rs",
+      "git_blob": "9fed9828bcd2c1534b2971c6bb87770034a0f1ed",
+      "semantic_read_complete": true,
+      "finding": "Defines three explicit engineering numeric conventions and immutable registered definitions; identity/version/scale/rounding cannot silently drift. Signed Q32 shares the legacy raw scale but deliberately reports arithmetic incompatibility with FixedQ32 toward-zero methods. Signal schemas require an admitted normalization/profile, explicit units/range and scalar-or-rank≤4 shape with ≤4096 elements; these are contracts, not encoders or model execution.",
+      "references": [
+        {
+          "start": 16,
+          "end": 86
+        },
+        {
+          "start": 88,
+          "end": 170
+        },
+        {
+          "start": 202,
+          "end": 274
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/numeric_profile_tests.rs",
+      "git_blob": "87f2a3388516610ac96da38fb2e1c36feba41a72",
+      "semantic_read_complete": true,
+      "finding": "Two ordinary unit-test definitions bind profile fields/version/zero-scale/rounding rejection and distinguish same Q32 scale from arithmetic semantics. Source reviewed only; no tests executed.",
+      "references": [
+        {
+          "start": 10,
+          "end": 42
+        },
+        {
+          "start": 44,
+          "end": 58
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/numeric_conversion.rs",
+      "git_blob": "b7fb413b4ad7b17ab554802f67a8e3a6a422ace4",
+      "semantic_read_complete": true,
+      "finding": "Implements actual bounded integer signal rescaling with i128 arithmetic and target-profile toward-zero or signed nearest-ties-even rounding. Units, normalization and shape must match; overflow/out-of-range rejects without input mutation. Receipt carries exact maximum absolute error numerator over source_scale×target_scale and DENY_ALL. Registered variant checks both immutable profile/normalization definitions; authenticating the supplied registry remains the product owner's duty. It does not normalize, project, encode media or load neural weights.",
+      "references": [
+        {
+          "start": 19,
+          "end": 46
+        },
+        {
+          "start": 47,
+          "end": 152
+        },
+        {
+          "start": 154,
+          "end": 255
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/numeric_conversion_tests.rs",
+      "git_blob": "dcaadc76f2563010e955cc5a61e64909bd3b7312",
+      "semantic_read_complete": true,
+      "finding": "Eight ordinary tests specify signed half-ties-even, exact roundtrip error accounting without pretending byte equality, exact Q24→Q32, legacy arithmetic semantics, nonmutating overflow, units/normalization/shape/range rejection, receipt field binding and registered-definition requirements. No tests executed.",
+      "references": [
+        {
+          "start": 26,
+          "end": 150
+        },
+        {
+          "start": 152,
+          "end": 254
+        },
+        {
+          "start": 256,
+          "end": 309
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/fixed.rs",
+      "git_blob": "3c2674dce405fd20f254f5f1816654aae99d7c13",
+      "semantic_read_complete": true,
+      "finding": "Provides checked legacy Q32 add/subtract and i128 multiply/divide toward zero, distinct from nearest-ties-even profile semantics; final i64 overflow and zero divisor reject. ProbabilityQ32 admits exactly [0,2^32]. These are deterministic scalar arithmetic primitives, not an optimizer or tensor/model engine.",
+      "references": [
+        {
+          "start": 6,
+          "end": 78
+        },
+        {
+          "start": 80,
+          "end": 98
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/fixed_tests.rs",
+      "git_blob": "0b6194dd7ec6f14c966faa951abbbc8289e3ffdb",
+      "semantic_read_complete": true,
+      "finding": "Ordinary scalar tests cover multiply/divide values, inclusive probability endpoints, inverted clamp, overflow/zero divisor and explicit toward-zero compatibility. They define expected behavior only; not run.",
+      "references": [
+        {
+          "start": 3,
+          "end": 43
+        },
+        {
+          "start": 45,
+          "end": 69
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/bounded.rs",
+      "git_blob": "5b8afd7be362d5383283d03b785b57b6128fa28d",
+      "semantic_read_complete": true,
+      "finding": "BoundedText/BoundedBytes enforce a positive maximum, nonempty values and byte-count limits; text also rejects NUL. Borrowed constructors validate before copying, owned constructors consume existing allocation. UTF-8 byte bounds do not constitute tokenizer/encoder semantics.",
+      "references": [
+        {
+          "start": 4,
+          "end": 28
+        },
+        {
+          "start": 42,
+          "end": 86
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/bounded_tests.rs",
+      "git_blob": "b82714a659ef1bc0505a9aa2fb1ebd2f443a9589",
+      "semantic_read_complete": true,
+      "finding": "Three ordinary tests define exact bounds, empty/NUL/zero-limit rejection and UTF-8 encoded byte counting plus borrowed-copy behavior. Source only, no execution.",
+      "references": [
+        {
+          "start": 3,
+          "end": 58
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/execution_contract.rs",
+      "git_blob": "e704520b165782d04a32d3d3795ec1c62157d3b7",
+      "semantic_read_complete": true,
+      "finding": "Shared execution DTOs and NativeExecutionAdapter trait carry no model client, runtime handle or execution authority themselves. Cell intent validates kind/binding, nonzero deadline and exact payload scope/generation. Receipts bind operation, intent, generation and payload; RuntimeReceipt additionally binds observed outcome, Completed terminal/nonfailure consistency and pre-admission retry agreement. Rejected receipts cannot contain observed tool results, and reconciliation does not admit a new operation. Current deadline/fence truth and backend invocation remain adapter/owner responsibilities; no backend implementation or model execution occurs in this file.",
+      "references": [
+        {
+          "start": 1,
+          "end": 7
+        },
+        {
+          "start": 135,
+          "end": 204
+        },
+        {
+          "start": 230,
+          "end": 349
+        },
+        {
+          "start": 368,
+          "end": 379
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "git_blob": "5dd1c69efc956909c17662932ce08daf973c178c",
+      "semantic_read_complete": true,
+      "finding": "Provides bounded explicit identifier grammars, namespace qualification and nonzero checked monotonic counters. Legacy StableId grammar remains compatible while module/namespaced/prefixed profiles enforce their own canonical forms. AuthorityPosture and NonAuthorizingPosture are sealed DENY_ALL values; all ingress grant bits reject, so numerical conversion or record construction cannot create execution/model authority. Counter values and supplied identities still require current owner context externally.",
+      "references": [
+        {
+          "start": 7,
+          "end": 98
+        },
+        {
+          "start": 100,
+          "end": 220
+        },
+        {
+          "start": 228,
+          "end": 374
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity_tests.rs",
+      "git_blob": "a51092759c8ac8da9d494f920637a291ef1a38a1",
+      "semantic_read_complete": true,
+      "finding": "Ordinary tests specify stable and stricter ID grammars, owned/borrowed validation agreement over a deterministic input corpus, exact byte bounds and checked counter overflow, and denial of every authority bit at ingress. They exercise contracts only; no source/tests run.",
+      "references": [
+        {
+          "start": 3,
+          "end": 112
+        },
+        {
+          "start": 114,
+          "end": 164
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/registry.rs",
+      "git_blob": "54e86afe44e7844bf3e7399a01759c7f494f0774",
+      "semantic_read_complete": true,
+      "finding": "Immutable explicit registry generation admits at most 256 schema/normalization/numeric-profile entries and 256 KiB aggregate textual definitions. Definitions bind kind/id/version/content; entries are sorted, exact duplicate identities or profiles reject and lookups resolve immutable content. registry_digest documents that freshness and current-generation policy remain the product owner's duty. No singleton mutation, model loading, normalization execution or automatic scientific admission is implemented.",
+      "references": [
+        {
+          "start": 18,
+          "end": 20
+        },
+        {
+          "start": 44,
+          "end": 116
+        },
+        {
+          "start": 118,
+          "end": 175
+        },
+        {
+          "start": 185,
+          "end": 270
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/registry_tests.rs",
+      "git_blob": "08761314b3fc782bbcc721fd7aa695d01b852396",
+      "semantic_read_complete": true,
+      "finding": "Ordinary registry tests cover exact lookup/profile binding, insertion-order-independent immutable identity, repeated cached digest reads, kind/id/version isolation and duplicate/version/entry/aggregate-byte rejection. Fixtures define schema and normalization text; they do not execute normalization or establish production currentness. Not run.",
+      "references": [
+        {
+          "start": 20,
+          "end": 138
+        },
+        {
+          "start": 140,
+          "end": 194
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/topology.rs",
+      "git_blob": "5043686985c553152743c201330d96fa388d8670",
+      "semantic_read_complete": true,
+      "finding": "Authority-free structural proposal validation requires exact generation successor, rollback predecessor equal to selected topology, bounded unique deltas and operation-specific shapes. Split participants need individual Add entries; merge participants need individual Retire entries. Runtime boundary recomputes ordered candidate content identity, but this does not select or install topology or prove evaluation quality/currentness. Embedded ordinary tests define participant/binding/bounds checks and were not executed.",
+      "references": [
+        {
+          "start": 69,
+          "end": 195
+        },
+        {
+          "start": 197,
+          "end": 241
+        },
+        {
+          "start": 244,
+          "end": 354
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/lib.rs",
+      "git_blob": "388287159b3052df9311f670b6e1cb7db396d5d1",
+      "semantic_read_complete": true,
+      "finding": "Default crate module declarations and public exports expose numeric conversion/profile/registry, role/split/metric policy, execution DTOs, prompt observations and topology contracts. unsafe code is forbidden; foundational values carry no runtime handle, credentials or product writer. This export surface does not supply any native model execution backend or mutable parameter consumer.",
+      "references": [
+        {
+          "start": 1,
+          "end": 26
+        },
+        {
+          "start": 41,
+          "end": 104
+        },
+        {
+          "start": 108,
+          "end": 172
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_role.rs",
+      "git_blob": "b199071fc551314263d1904c537c83bae3e5084b",
+      "semantic_read_complete": true,
+      "finding": "Defines 11 semantic roles, retention/update descriptions, capability/definition bindings and immutable step receipts. Validation checks role, state-schema, owner and fallback agreement plus nonzero bundle/evidence fields and ppm bounds; no parameter bundle bytes are loaded and no gradient/store/runtime command runs. Definition objective and capability objective are distinct fields: the stable fixture deliberately uses different digests (7 versus14), so equality cannot be assumed as a missing validation bug. Embedded tests are fixtures only and were not executed.",
+      "references": [
+        {
+          "start": 24,
+          "end": 112
+        },
+        {
+          "start": 144,
+          "end": 303
+        },
+        {
+          "start": 351,
+          "end": 449
+        },
+        {
+          "start": 510,
+          "end": 562
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_role_gates.rs",
+      "git_blob": "0975d6140e558e8a8ba49f7c93726876831b724a",
+      "semantic_read_complete": true,
+      "finding": "Role-transition records require explicit same-role versus cross-role mode, witnessed state-transform specification and matching schemas for Copy; information-loss budget is bounded in ppm. Contracts bind parent/child definitions, port ABI, evaluation and lineage but do not install an artifact, execute migration, change routing or grant promotion. Metric profile/receipt types are re-exported from separately reviewed modules.",
+      "references": [
+        {
+          "start": 1,
+          "end": 24
+        },
+        {
+          "start": 29,
+          "end": 101
+        },
+        {
+          "start": 120,
+          "end": 190
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs",
+      "git_blob": "d149c7690b505884f50baa2c1823c328c65c684d",
+      "semantic_read_complete": true,
+      "finding": "Defines complete role-specific metric menus with explicit wire tags and exact units. Latency is microseconds, representation memory bytes, horizon count, losses/costs/regret/drift Q32 and bounded rates ppm; only ValueBias permits negative values. Policy still defines semantic variants such as Brier convention and utility units. These names and units specify acceptance inputs, not actual metric producers or observed model quality.",
+      "references": [
+        {
+          "start": 3,
+          "end": 65
+        },
+        {
+          "start": 67,
+          "end": 222
+        },
+        {
+          "start": 224,
+          "end": 330
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs",
+      "git_blob": "0f6701c1ff594f4462c3134f2510888ac0e7f308",
+      "semantic_read_complete": true,
+      "finding": "Actual structural validation enforces metric sample count, exact unit, signedness/range, full role menu, nonzero objective/baseline/policy/window bindings and matching receipt profile/baseline/future window. Receipt has no accepted flag. Different proposer/evaluator identifiers are only a structural condition; authenticated independent observations and policy execution remain learning/evaluator owner responsibilities before retention/activation.",
+      "references": [
+        {
+          "start": 14,
+          "end": 43
+        },
+        {
+          "start": 45,
+          "end": 130
+        },
+        {
+          "start": 132,
+          "end": 215
+        },
+        {
+          "start": 218,
+          "end": 250
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_role_gates/tests.rs",
+      "git_blob": "c8d1e3b107017629a2b0a18193bdf83464f9fbf6",
+      "semantic_read_complete": true,
+      "finding": "Ordinary fixtures test explicit cross-role versus same-role transitions, complete canonical role metrics, missing observations, signed bias/nonnegative losses and unit mismatch. Metric values are manually constructed fixtures, not model observations or running evaluation; tests not executed.",
+      "references": [
+        {
+          "start": 12,
+          "end": 64
+        },
+        {
+          "start": 66,
+          "end": 143
+        },
+        {
+          "start": 145,
+          "end": 182
+        }
+      ]
+    }
+  ],
+  "accepted_segments": [
+    {
+      "id": "b25r001",
+      "path": "codex-rs/hepta-types/src/numeric_profile.rs",
+      "git_blob": "9fed9828bcd2c1534b2971c6bb87770034a0f1ed",
+      "source_bytes": 9382,
+      "total_file_lines": 301,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r002",
+      "path": "codex-rs/hepta-types/src/numeric_profile.rs",
+      "git_blob": "9fed9828bcd2c1534b2971c6bb87770034a0f1ed",
+      "source_bytes": 9382,
+      "total_file_lines": 301,
+      "start_line": 161,
+      "end_line": 301,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r003",
+      "path": "codex-rs/hepta-types/src/numeric_profile_tests.rs",
+      "git_blob": "87f2a3388516610ac96da38fb2e1c36feba41a72",
+      "source_bytes": 1969,
+      "total_file_lines": 58,
+      "start_line": 1,
+      "end_line": 58,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r004",
+      "path": "codex-rs/hepta-types/src/numeric_conversion.rs",
+      "git_blob": "b7fb413b4ad7b17ab554802f67a8e3a6a422ace4",
+      "source_bytes": 9561,
+      "total_file_lines": 260,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r005",
+      "path": "codex-rs/hepta-types/src/numeric_conversion.rs",
+      "git_blob": "b7fb413b4ad7b17ab554802f67a8e3a6a422ace4",
+      "source_bytes": 9561,
+      "total_file_lines": 260,
+      "start_line": 161,
+      "end_line": 260,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r006",
+      "path": "codex-rs/hepta-types/src/numeric_conversion_tests.rs",
+      "git_blob": "dcaadc76f2563010e955cc5a61e64909bd3b7312",
+      "source_bytes": 11101,
+      "total_file_lines": 309,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r007",
+      "path": "codex-rs/hepta-types/src/numeric_conversion_tests.rs",
+      "git_blob": "dcaadc76f2563010e955cc5a61e64909bd3b7312",
+      "source_bytes": 11101,
+      "total_file_lines": 309,
+      "start_line": 161,
+      "end_line": 309,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r008",
+      "path": "codex-rs/hepta-types/src/fixed.rs",
+      "git_blob": "3c2674dce405fd20f254f5f1816654aae99d7c13",
+      "source_bytes": 3717,
+      "total_file_lines": 125,
+      "start_line": 1,
+      "end_line": 125,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r009",
+      "path": "codex-rs/hepta-types/src/fixed_tests.rs",
+      "git_blob": "0b6194dd7ec6f14c966faa951abbbc8289e3ffdb",
+      "source_bytes": 2115,
+      "total_file_lines": 69,
+      "start_line": 1,
+      "end_line": 69,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r010",
+      "path": "codex-rs/hepta-types/src/bounded.rs",
+      "git_blob": "5b8afd7be362d5383283d03b785b57b6128fa28d",
+      "source_bytes": 3413,
+      "total_file_lines": 116,
+      "start_line": 1,
+      "end_line": 116,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r011",
+      "path": "codex-rs/hepta-types/src/bounded_tests.rs",
+      "git_blob": "b82714a659ef1bc0505a9aa2fb1ebd2f443a9589",
+      "source_bytes": 1642,
+      "total_file_lines": 58,
+      "start_line": 1,
+      "end_line": 58,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r012",
+      "path": "codex-rs/hepta-types/src/execution_contract.rs",
+      "git_blob": "e704520b165782d04a32d3d3795ec1c62157d3b7",
+      "source_bytes": 14878,
+      "total_file_lines": 427,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r013",
+      "path": "codex-rs/hepta-types/src/execution_contract.rs",
+      "git_blob": "e704520b165782d04a32d3d3795ec1c62157d3b7",
+      "source_bytes": 14878,
+      "total_file_lines": 427,
+      "start_line": 161,
+      "end_line": 320,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r014",
+      "path": "codex-rs/hepta-types/src/execution_contract.rs",
+      "git_blob": "e704520b165782d04a32d3d3795ec1c62157d3b7",
+      "source_bytes": 14878,
+      "total_file_lines": 427,
+      "start_line": 321,
+      "end_line": 427,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r015",
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "git_blob": "5dd1c69efc956909c17662932ce08daf973c178c",
+      "source_bytes": 13353,
+      "total_file_lines": 432,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r016",
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "git_blob": "5dd1c69efc956909c17662932ce08daf973c178c",
+      "source_bytes": 13353,
+      "total_file_lines": 432,
+      "start_line": 161,
+      "end_line": 320,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r017",
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "git_blob": "5dd1c69efc956909c17662932ce08daf973c178c",
+      "source_bytes": 13353,
+      "total_file_lines": 432,
+      "start_line": 321,
+      "end_line": 432,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r018",
+      "path": "codex-rs/hepta-types/src/identity_tests.rs",
+      "git_blob": "a51092759c8ac8da9d494f920637a291ef1a38a1",
+      "source_bytes": 5482,
+      "total_file_lines": 164,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r019",
+      "path": "codex-rs/hepta-types/src/identity_tests.rs",
+      "git_blob": "a51092759c8ac8da9d494f920637a291ef1a38a1",
+      "source_bytes": 5482,
+      "total_file_lines": 164,
+      "start_line": 161,
+      "end_line": 164,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r020",
+      "path": "codex-rs/hepta-types/src/registry.rs",
+      "git_blob": "54e86afe44e7844bf3e7399a01759c7f494f0774",
+      "source_bytes": 10254,
+      "total_file_lines": 317,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r021",
+      "path": "codex-rs/hepta-types/src/registry.rs",
+      "git_blob": "54e86afe44e7844bf3e7399a01759c7f494f0774",
+      "source_bytes": 10254,
+      "total_file_lines": 317,
+      "start_line": 161,
+      "end_line": 317,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r022",
+      "path": "codex-rs/hepta-types/src/registry_tests.rs",
+      "git_blob": "08761314b3fc782bbcc721fd7aa695d01b852396",
+      "source_bytes": 6786,
+      "total_file_lines": 194,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r023",
+      "path": "codex-rs/hepta-types/src/registry_tests.rs",
+      "git_blob": "08761314b3fc782bbcc721fd7aa695d01b852396",
+      "source_bytes": 6786,
+      "total_file_lines": 194,
+      "start_line": 161,
+      "end_line": 194,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r024",
+      "path": "codex-rs/hepta-types/src/topology.rs",
+      "git_blob": "5043686985c553152743c201330d96fa388d8670",
+      "source_bytes": 14155,
+      "total_file_lines": 354,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r025",
+      "path": "codex-rs/hepta-types/src/topology.rs",
+      "git_blob": "5043686985c553152743c201330d96fa388d8670",
+      "source_bytes": 14155,
+      "total_file_lines": 354,
+      "start_line": 161,
+      "end_line": 320,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r026",
+      "path": "codex-rs/hepta-types/src/topology.rs",
+      "git_blob": "5043686985c553152743c201330d96fa388d8670",
+      "source_bytes": 14155,
+      "total_file_lines": 354,
+      "start_line": 321,
+      "end_line": 354,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r027",
+      "path": "codex-rs/hepta-types/src/lib.rs",
+      "git_blob": "388287159b3052df9311f670b6e1cb7db396d5d1",
+      "source_bytes": 7350,
+      "total_file_lines": 172,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r028",
+      "path": "codex-rs/hepta-types/src/lib.rs",
+      "git_blob": "388287159b3052df9311f670b6e1cb7db396d5d1",
+      "source_bytes": 7350,
+      "total_file_lines": 172,
+      "start_line": 161,
+      "end_line": 172,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r029",
+      "path": "codex-rs/hepta-types/src/cell_role.rs",
+      "git_blob": "b199071fc551314263d1904c537c83bae3e5084b",
+      "source_bytes": 22522,
+      "total_file_lines": 632,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r030",
+      "path": "codex-rs/hepta-types/src/cell_role.rs",
+      "git_blob": "b199071fc551314263d1904c537c83bae3e5084b",
+      "source_bytes": 22522,
+      "total_file_lines": 632,
+      "start_line": 161,
+      "end_line": 320,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r031",
+      "path": "codex-rs/hepta-types/src/cell_role.rs",
+      "git_blob": "b199071fc551314263d1904c537c83bae3e5084b",
+      "source_bytes": 22522,
+      "total_file_lines": 632,
+      "start_line": 321,
+      "end_line": 480,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r032",
+      "path": "codex-rs/hepta-types/src/cell_role.rs",
+      "git_blob": "b199071fc551314263d1904c537c83bae3e5084b",
+      "source_bytes": 22522,
+      "total_file_lines": 632,
+      "start_line": 481,
+      "end_line": 632,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r033",
+      "path": "codex-rs/hepta-types/src/cell_role_gates.rs",
+      "git_blob": "0975d6140e558e8a8ba49f7c93726876831b724a",
+      "source_bytes": 8491,
+      "total_file_lines": 252,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r034",
+      "path": "codex-rs/hepta-types/src/cell_role_gates.rs",
+      "git_blob": "0975d6140e558e8a8ba49f7c93726876831b724a",
+      "source_bytes": 8491,
+      "total_file_lines": 252,
+      "start_line": 161,
+      "end_line": 252,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r035",
+      "path": "codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs",
+      "git_blob": "d149c7690b505884f50baa2c1823c328c65c684d",
+      "source_bytes": 12531,
+      "total_file_lines": 330,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r036",
+      "path": "codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs",
+      "git_blob": "d149c7690b505884f50baa2c1823c328c65c684d",
+      "source_bytes": 12531,
+      "total_file_lines": 330,
+      "start_line": 161,
+      "end_line": 320,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r037",
+      "path": "codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs",
+      "git_blob": "d149c7690b505884f50baa2c1823c328c65c684d",
+      "source_bytes": 12531,
+      "total_file_lines": 330,
+      "start_line": 321,
+      "end_line": 330,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r038",
+      "path": "codex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs",
+      "git_blob": "0f6701c1ff594f4462c3134f2510888ac0e7f308",
+      "source_bytes": 9758,
+      "total_file_lines": 250,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r039",
+      "path": "codex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs",
+      "git_blob": "0f6701c1ff594f4462c3134f2510888ac0e7f308",
+      "source_bytes": 9758,
+      "total_file_lines": 250,
+      "start_line": 161,
+      "end_line": 250,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r040",
+      "path": "codex-rs/hepta-types/src/cell_role_gates/tests.rs",
+      "git_blob": "c8d1e3b107017629a2b0a18193bdf83464f9fbf6",
+      "source_bytes": 5946,
+      "total_file_lines": 182,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b25r041",
+      "path": "codex-rs/hepta-types/src/cell_role_gates/tests.rs",
+      "git_blob": "c8d1e3b107017629a2b0a18193bdf83464f9fbf6",
+      "source_bytes": 5946,
+      "total_file_lines": 182,
+      "start_line": 161,
+      "end_line": 182,
+      "display_complete": true,
+      "model_read_complete": true,
+      "truncated": false,
+      "read_credit": 1
+    }
+  ],
+  "rejected_segments": [],
+  "project_science_tests_H_or_native_executed": false,
+  "new_root_coverage_credit": 0
+}

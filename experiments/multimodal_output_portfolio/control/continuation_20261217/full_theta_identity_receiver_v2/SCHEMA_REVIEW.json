@@ -1,0 +1,57 @@
+{
+  "schema": "full-theta-identity-receiver-schema-correction.v2",
+  "original_pair": {
+    "bytes": 12589,
+    "sha256": "3327a759b33eb691e82d5444563f0526a3308a345cecc3ac5326781a3ff37056",
+    "full_read_chunk": "598dc0"
+  },
+  "observed_wrapper_fields": [
+    "checkpoint",
+    "gradient",
+    "gradient_layout",
+    "layout",
+    "proposal"
+  ],
+  "observed_proposal_fields": [
+    "baseline_sha256",
+    "checkpoint_bytes",
+    "checkpoint_sha256",
+    "exact_f32_edit",
+    "fixed_steps",
+    "gradient_accumulation",
+    "gradient_ascent",
+    "gradient_f64le_bytes",
+    "gradient_f64le_sha256",
+    "gradient_l2",
+    "gradient_layout",
+    "nominal_norm_cap",
+    "nominal_step",
+    "objective",
+    "parameter_projection",
+    "parameters",
+    "post_step_repairs",
+    "scale",
+    "selected_or_adopted",
+    "shared_forward_with_other_arm",
+    "trainable_blocks"
+  ],
+  "proposal_field_count": 21,
+  "normal_metadata_observation_chunk": "9ba9bd",
+  "source_read": "fixed original driver lines546–585, including saved_pair 565–574",
+  "affected_v1_lines": [
+    320,
+    604,
+    631
+  ],
+  "metadata_only": true,
+  "source_diff_forward_and_reverse_exact": true,
+  "AST_import_compile": false,
+  "receiver_v2_executed": false,
+  "original_producer_outputs_changed": false,
+  "budget_source_blob": "5b4107c7b846495a0beac53dce25f93f63458c96",
+  "v1_failure_pin": {
+    "bytes": 167,
+    "sha256": "17e9505738f6f0bd709f098bb8883da4ac9ddfba70e09db7c3637e5ce7240369",
+    "git_blob": "8e98e4aec388d311c565b3661930d8f3b3e18688"
+  }
+}

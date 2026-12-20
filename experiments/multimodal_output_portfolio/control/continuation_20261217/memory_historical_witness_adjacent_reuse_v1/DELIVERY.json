@@ -1,0 +1,132 @@
+{
+  "schema": "memory-historical-witness-adjacent-reuse.delivery.v1",
+  "status": "STATIC_MINIMAL_SOURCE_CANDIDATE_NOT_APPLIED_OR_TESTED",
+  "author_task": "/root/torch_finalize_v3",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "1acf68aa9fef32a5ef275920cb805ee3314452ff",
+  "local_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/memory_historical_witness_adjacent_reuse_v1",
+  "files": {
+    "preimages/codex-rs/hepta-memory/src/logical_turn_registry.rs": {
+      "bytes": 75361,
+      "sha256": "0e183d786c1783e664ca9217f2a594abf2db558cc932816f85029a66c762d762",
+      "git_blob": "f84f3beaab57d95e1e88463c30aecb6848826718",
+      "normal_existing_commit_full_fetch": true,
+      "complete_content_equal": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/memory_historical_witness_adjacent_reuse_v1/preimages/codex-rs/hepta-memory/src/logical_turn_registry.rs"
+    },
+    "postimages/codex-rs/hepta-memory/src/logical_turn_registry.rs": {
+      "bytes": 76288,
+      "sha256": "4526f19ef37ec1cff8566f1727d1153b744346de3f633a826cc5854b82b58de1",
+      "git_blob": "c8e16dc44654698d86565d2f06360716c7502a26",
+      "normal_create": true,
+      "normal_full_fetch": true,
+      "complete_content_equal": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/memory_historical_witness_adjacent_reuse_v1/postimages/codex-rs/hepta-memory/src/logical_turn_registry.rs"
+    },
+    "PRODUCTION.diff": {
+      "bytes": 1747,
+      "sha256": "83c2200aa8ceeb0b39b5fa5ce54bf8e3b285f1ed4a8deaae97c8a879ed4f9667",
+      "git_blob": "3296b7106f171b59aabf54cb2a81455a56fa3210",
+      "normal_create": true,
+      "normal_full_fetch": true,
+      "complete_content_equal": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/memory_historical_witness_adjacent_reuse_v1/PRODUCTION.diff"
+    },
+    "REVIEW_ZH.md": {
+      "bytes": 9329,
+      "sha256": "109f6bdeb652e63c1cfb7d30e375dada16fa53eb8e90e3fe437e94722182d9c4",
+      "git_blob": "c56a5fe8463877de051d990be2eea927b3d28555",
+      "normal_create": true,
+      "normal_full_fetch": true,
+      "complete_content_equal": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/memory_historical_witness_adjacent_reuse_v1/REVIEW_ZH.md"
+    },
+    "REGRESSION_PLAN.md": {
+      "bytes": 1941,
+      "sha256": "c1ea12d33dd56023441771202e69a3a26ad77b89115e21f0989d379901e5e1e5",
+      "git_blob": "b8800eda7540e35d82ceb0e1bf4c204fa022ece9",
+      "normal_create": true,
+      "normal_full_fetch": true,
+      "complete_content_equal": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/memory_historical_witness_adjacent_reuse_v1/REGRESSION_PLAN.md"
+    },
+    "SOURCE_READ_LEDGER.json": {
+      "bytes": 4145,
+      "sha256": "005ed7cad030d4166c0d9b9763df53a4b41c9c850ba9aa4bbe31c5ebe1c4c0f0",
+      "git_blob": "9d6b4449dd8baf99acea6e99cbf790a6a0731532",
+      "normal_create": true,
+      "normal_full_fetch": true,
+      "complete_content_equal": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/memory_historical_witness_adjacent_reuse_v1/SOURCE_READ_LEDGER.json"
+    },
+    "STATIC_CHECKS.json": {
+      "bytes": 1260,
+      "sha256": "9ae69165ec84ac4264c8488b139441ad191efd790220df73370a9f3ab1904da2",
+      "git_blob": "d881479527cb5b397f396d656403afff8098b762",
+      "normal_create": true,
+      "normal_full_fetch": true,
+      "complete_content_equal": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/memory_historical_witness_adjacent_reuse_v1/STATIC_CHECKS.json"
+    }
+  },
+  "payload_file_count": 7,
+  "payload_bytes": 170071,
+  "local_metadata_results": [
+    {
+      "chunk_id": "395ff9",
+      "exit_code": 0
+    },
+    {
+      "chunk_id": "2f72f8",
+      "exit_code": 0
+    },
+    {
+      "chunk_id": "b63791",
+      "exit_code": 0
+    }
+  ],
+  "target": "codex-rs/hepta-memory/src/logical_turn_registry.rs",
+  "preimage": "f84f3beaab57d95e1e88463c30aecb6848826718",
+  "postimage": "c8e16dc44654698d86565d2f06360716c7502a26",
+  "diff": "3296b7106f171b59aabf54cb2a81455a56fa3210",
+  "changed_lines": {
+    "added": 17,
+    "removed": 1
+  },
+  "scope": "reuse only immediately preceding fully verified Active historical witness for exact adjacent Superseded copy within one load_attempt_chain call and transaction",
+  "invariants": [
+    "all original row and transition validations retained",
+    "all physical witness fields and owner/logical/attempt identity equal",
+    "every new Active and mismatching tuple uses original complete verifier",
+    "current-head/CAS always fresh",
+    "no writes inside reader, no cross-transaction cache",
+    "cold outbox and other chain verification not skipped"
+  ],
+  "static_query_counts": {
+    "physical_attempts": 8192,
+    "registry_rows": 16383,
+    "old_closure_SELECTs": 32767,
+    "new_closure_SELECTs": 16385,
+    "queries_removed_per_completed_read": 16382,
+    "measurement": false,
+    "excludes_outer_and_other_chain_queries": true
+  },
+  "tests": {
+    "new_test_source": 0,
+    "existing_test_sources_unchanged": true,
+    "original_full_capacity_case_and_public_cold_reopen_retained": true,
+    "timeout_seconds_unchanged": 60,
+    "native_result": "not_run_by_author",
+    "original_full_crate_gate_still_required": true
+  },
+  "schema_changes": 0,
+  "cap_changes": 0,
+  "authority_changes": 0,
+  "Rust_SQLite_or_project_execution": 0,
+  "H_calls": 0,
+  "AST_or_compile": 0,
+  "Git_ref_mutations": 0,
+  "prior_failures_preserved": true,
+  "blocker_closed": false,
+  "suggested_repository_prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/memory_historical_witness_adjacent_reuse_v1"
+}

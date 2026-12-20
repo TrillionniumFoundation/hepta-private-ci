@@ -1,0 +1,396 @@
+{
+  "schema": "hepta-batch24-cross-chain-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "new_functional_gaps": 2,
+  "functional_gap_runtime_verifications": 0,
+  "findings": [
+    {
+      "id": "F24-01",
+      "title": "Legacy file-backed journal and publication locks have no automatic ordinary cold-restart release",
+      "new_functional_gap": true,
+      "status": "static functional availability finding; no production incident or reproduction claimed",
+      "scope": "Only these two exported legacy file adapters; modern PlannerStoreV1 and ScopeLaneFileWalV1 have OS-held locks",
+      "reason": "Both guards create_new a marker and remove it only in Drop. Ordinary process termination before Drop leaves the marker, and the next acquire returns Busy. The owner is parameterized over the legacy DurablePlannerJournal but examined owner tests use memory adapters; deployed file wiring has not been established.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+          "git_blob": "96f4f186493ad17fd096fb2ff165280907849ffd",
+          "ranges": [
+            [
+              157,
+              253
+            ],
+            [
+              546,
+              577
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/control_runtime_publication.rs",
+          "git_blob": "077d3880aede9a8ee437f96b16fda6bccae12c6c",
+          "ranges": [
+            [
+              303,
+              379
+            ],
+            [
+              691,
+              716
+            ],
+            [
+              765,
+              786
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/control_runtime_owner.rs",
+          "git_blob": "74ab3ba9582ec19f30a1ae325592b5de5d022331",
+          "ranges": [
+            [
+              365,
+              392
+            ],
+            [
+              1028,
+              1090
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+          "git_blob": "c81041f37d5d052d0e86d97b84265e8c4b31e5e1",
+          "ranges": [
+            [
+              1,
+              116
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/scope_lane_wal.rs",
+          "git_blob": "f5097319a95a770c8a9e1dd4b945e0017bef54d1",
+          "ranges": [
+            [
+              459,
+              478
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F24-02",
+      "title": "Standalone execution-attempt rejected transitions can mutate fields before monotone-clock validation",
+      "new_functional_gap": true,
+      "status": "static public-API error-atomicity finding; owner clone wrapper already limits its impact",
+      "reason": "Digest/late fields are assigned before transition checks the caller clock. If transition rejects a regressed timestamp, these fields remain changed while phase/state_digest remain prior. ControlRuntimeOwner transition_attempt stages a clone and does not install a failed candidate. No UNKNOWN/revocation retry relaxation is proposed.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/execution_attempt.rs",
+          "git_blob": "1412ed76b1fb7ea8378cbffcc278ea1254c757a2",
+          "ranges": [
+            [
+              300,
+              398
+            ],
+            [
+              401,
+              438
+            ],
+            [
+              493,
+              509
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/control_runtime_owner.rs",
+          "git_blob": "74ab3ba9582ec19f30a1ae325592b5de5d022331",
+          "ranges": [
+            [
+              674,
+              697
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B24-NDU",
+      "title": "Actual finite candidate NDU evaluation exists; recursive research objective and training are not automatically implemented",
+      "new_functional_gap": false,
+      "references": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_ndu.rs",
+          "git_blob": "9ed0897a941bed8b1a688a7733271c9644bf40f9",
+          "ranges": [
+            [
+              86,
+              200
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_weight.rs",
+          "git_blob": "e5771d11c1d9d130e2082a105d04b6d8cded7d20",
+          "ranges": [
+            [
+              140,
+              383
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/wsp_test_support.rs",
+          "git_blob": "ff7a9000a8da0852bcf4a845dca19bb9baac3120",
+          "ranges": [
+            [
+              49,
+              135
+            ],
+            [
+              175,
+              304
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B24-WSP",
+      "title": "Qualified evidence and registered observed cost are explicit host seams, not an in-module scientific verifier",
+      "new_functional_gap": false,
+      "references": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/wsp_evidence.rs",
+          "git_blob": "8a156ce4f918997d9f0281c6489ffcf31f794c47",
+          "ranges": [
+            [
+              82,
+              106
+            ],
+            [
+              173,
+              216
+            ],
+            [
+              272,
+              318
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/wsp_context.rs",
+          "git_blob": "6a9460dc158b135ff689fecb3e9056b22d44eaa9",
+          "ranges": [
+            [
+              226,
+              367
+            ],
+            [
+              369,
+              449
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/wsp_pricing.rs",
+          "git_blob": "6e2fa11344de0de0b4af39f93bc780286e0a951e",
+          "ranges": [
+            [
+              107,
+              186
+            ],
+            [
+              188,
+              333
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B24-RECOVERY",
+      "title": "Cross-log cold recovery refuses unpublished journal tails; pending publication is only in-memory",
+      "new_functional_gap": false,
+      "status": "deployment closure requirement; preserve fail-closed behavior until durable exact recovery exists",
+      "references": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/control_runtime_owner.rs",
+          "git_blob": "74ab3ba9582ec19f30a1ae325592b5de5d022331",
+          "ranges": [
+            [
+              358,
+              434
+            ],
+            [
+              461,
+              557
+            ],
+            [
+              610,
+              746
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_checkpoint.rs",
+          "git_blob": "23c41d6cf7dccfcc513554e1d84778aa58b44f81",
+          "ranges": [
+            [
+              1,
+              63
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_store.rs",
+          "git_blob": "fa6e2d89ad605ed53259bda6e934c96181db01ec",
+          "ranges": [
+            [
+              1,
+              155
+            ],
+            [
+              565,
+              778
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B24-ENCODER",
+      "title": "Read-only organ host expressly excludes model invocation and is not the numerical checkpoint loader",
+      "new_functional_gap": false,
+      "references": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/organ_runtime.rs",
+          "git_blob": "b237ab3595f89070cbf81693ba728430a8ea0a9d",
+          "ranges": [
+            [
+              18,
+              66
+            ],
+            [
+              238,
+              310
+            ],
+            [
+              738,
+              813
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/organ_registry.rs",
+          "git_blob": "7718ed885f09716db403fcea9fa1b6fcdd4502b8",
+          "ranges": [
+            [
+              24,
+              33
+            ],
+            [
+              129,
+              228
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/organ_hierarchy.rs",
+          "git_blob": "8bbae94bd5a83fff9c5fa8b76a4e52af510a99a4",
+          "ranges": [
+            [
+              240,
+              347
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/module_runtime.rs",
+          "git_blob": "4bb70b74e774a90858606d6e17322acc0c22db13",
+          "ranges": [
+            [
+              194,
+              203
+            ],
+            [
+              515,
+              591
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B24-FIXTURE",
+      "title": "Fixtures and deterministic cart simulation preserve their narrow scope",
+      "new_functional_gap": false,
+      "references": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/wsp_test_support.rs",
+          "git_blob": "ff7a9000a8da0852bcf4a845dca19bb9baac3120",
+          "ranges": [
+            [
+              1,
+              119
+            ],
+            [
+              158,
+              173
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/organ_runtime_tests.rs",
+          "git_blob": "bdffe2d2f5083f1d309835c48daa181a00a81708",
+          "ranges": [
+            [
+              113,
+              241
+            ],
+            [
+              927,
+              1022
+            ],
+            [
+              1082,
+              1355
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/embodiment/cart.rs",
+          "git_blob": "dc85f232368dc726708625ed905b82fe27ca2b8b",
+          "ranges": [
+            [
+              1,
+              5
+            ],
+            [
+              219,
+              249
+            ],
+            [
+              252,
+              335
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/embodiment/timing.rs",
+          "git_blob": "7e5bb75e232581d93bd2a70739b8b1f0c764a99d",
+          "ranges": [
+            [
+              1,
+              69
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

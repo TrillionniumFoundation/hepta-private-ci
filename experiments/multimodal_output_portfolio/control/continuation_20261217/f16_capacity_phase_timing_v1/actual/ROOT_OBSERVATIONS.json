@@ -1,0 +1,39 @@
+{
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-c",
+      "import pathlib,subprocess,hashlib,json,os\nROOT=pathlib.Path('/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/memory-capacity')\ndef git(*a):\n r=subprocess.run(['git',*a],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE);assert r.returncode==0\n return r.stdout.decode()\nassert git('rev-parse','HEAD').strip()=='e8e75fcf670855d6c44f027782327fd627abde2b'\nassert not git('status','--porcelain=v1','--untracked-files=all')\nraw=(ROOT/'codex-rs/hepta-memory/src/logical_turn_capacity_tests.rs').read_bytes()\nassert len(raw)==17331 and hashlib.sha256(raw).hexdigest()=='4a9b95e28262ac6b4e1038e5e0180c50927a8613792825829226783883e7bbfb'\nprint(json.dumps({'normal_source_admission':True,'head':'e8e75fcf670855d6c44f027782327fd627abde2b','test_phase_markers_only':True,'original_watchdog_unchanged':True}),flush=True)\nos.chdir(ROOT/'codex-rs')\nos.execv('/home/qian-qi/.cargo/bin/just',['just','test','-p','codex-hepta-memory','-E','test(full_registry_refuses_two_row_takeover_but_keeps_physical_terminal_path)','--test-threads','1'])\n"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/memory-capacity",
+    "env": {
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_TARGET_DIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs/target"
+    },
+    "idempotency_key": "ndu-memory-capacity-original-watchdog-phase-diagnostic-v1",
+    "cpu_quota_percent": 400,
+    "memory_max_bytes": 12884901888,
+    "nice": 15
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import pathlib,subprocess,hashlib,json,os\\nROOT=pathlib.Path('/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/memory-capacity')\\ndef git(*a):\\n r=subprocess.run(['git',*a],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE);assert r.returncode==0\\n return r.stdout.decode()\\nassert git('rev-parse','HEAD').strip()=='e8e75fcf670855d6c44f027782327fd627abde2b'\\nassert not git('status','--porcelain=v1','--untracked-files=all')\\nraw=(ROOT/'codex-rs/hepta-memory/src/logical_turn_capacity_tests.rs').read_bytes()\\nassert len(raw)==17331 and hashlib.sha256(raw).hexdigest()=='4a9b95e28262ac6b4e1038e5e0180c50927a8613792825829226783883e7bbfb'\\nprint(json.dumps({'normal_source_admission':True,'head':'e8e75fcf670855d6c44f027782327fd627abde2b','test_phase_markers_only':True,'original_watchdog_unchanged':True}),flush=True)\\nos.chdir(ROOT/'codex-rs')\\nos.execv('/home/qian-qi/.cargo/bin/just',['just','test','-p','codex-hepta-memory','-E','test(full_registry_refuses_two_row_takeover_but_keeps_physical_terminal_path)','--test-threads','1'])\\n\"\n    ],\n    \"created_unix_ms\": 1797794310739,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/memory-capacity\",\n    \"env_keys\": [\n      \"CARGO_BUILD_JOBS\",\n      \"CARGO_TARGET_DIR\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a294e42a53-d253-855\",\n    \"idempotency_key\": \"ndu-memory-capacity-original-watchdog-phase-diagnostic-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a294e42a53-d253-855\",\n    \"request_digest\": \"a6a20b3063030919e8d9dbae7eb0ae11e4b3708070142d6fdf28cf29389aedda\",\n    \"request_fingerprint\": 12007171858970642713,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a294e42a53-d253-855\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a294e42a53-d253-855\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797794546189,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 100,\n  \"job_id\": \"1a294e42a53-d253-855\",\n  \"launch_nonce\": \"f4ac8d57aa2da31a3ffb27d9ee2f0352\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 27052,\n      \"stored\": 27052\n    },\n    \"stdout\": {\n      \"seen\": 156,\n      \"stored\": 156\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

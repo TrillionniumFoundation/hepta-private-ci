@@ -1,0 +1,359 @@
+{
+  "schema": "hepta-batch23-cross-chain-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "new_functional_gaps": 1,
+  "functional_gap_runtime_verifications": 0,
+  "findings": [
+    {
+      "id": "F23-01",
+      "title": "Target-host measurement example lacks the repository's Windows directory-handle path",
+      "new_functional_gap": true,
+      "classification": "ordinary measurement-harness portability; static source inconsistency, native Windows result unobserved",
+      "status": "STATIC_DESIGN_ONLY_NOT_EXECUTED_NOT_APPLIED",
+      "fact": "Five directory-handle opens use unconditional File::open; existing evaluated-shadow helpers instead use Windows OpenOptions read/write plus FILE_FLAG_BACKUP_SEMANTICS. Ledger crate has Windows dependencies and example has no Unix-only gate.",
+      "implication": "On supported Windows measurement targets the current handle-open path is expected to fail before usable ledger measurements. No current Windows failure, power-loss test, model run or production outage is asserted.",
+      "minimal_design": "Single cfg-specific open_ledger_directory helper and replacement of exactly five directory opens. Preserve sync gates, owner/fence/trust, resource limits, output schema, measurements-only false qualification flags and optional RSS. Require native Windows ordinary rotation/reopen regression through repository just test gate.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/examples/target_host_qualification.rs",
+          "git_blob": "61c2527e300ca4a828e7d78903864b3916c2a72b",
+          "ranges": [
+            [
+              81,
+              125
+            ],
+            [
+              133,
+              141
+            ],
+            [
+              162,
+              181
+            ],
+            [
+              190,
+              221
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+          "git_blob": "75d1029a2af9e87dd55aa0eb2297e0a1aea02f26",
+          "ranges": [
+            [
+              113,
+              130
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_segment_tests.rs",
+          "git_blob": "d5bb2fcd262feead81536add997f5dd66917b90a",
+          "ranges": [
+            [
+              20,
+              36
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/Cargo.toml",
+          "git_blob": "ffa6b061fda885aabe867895814c98ff1b3f4092",
+          "ranges": [
+            [
+              1,
+              38
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C23-01",
+      "title": "Numeric fit and cold loader exist, separately from multimodal encoder training",
+      "new_functional_gap": false,
+      "classification": "positive existing numerical test-call chain with bounded scope",
+      "fact": "Bellman loaded tests call fitting/encoding/pinned loading/prediction and distinct-process baseline→candidate→baseline. Cell route tests construct numeric heads and evaluate logits; its encoder driver echoes already encoded feature input.",
+      "remaining": "No source evidence in these files that raw text/audio/image/video encoder outputs, learned head updates, qualification selection and cold-restored same weights are composed into one consumer.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+          "git_blob": "629b36757ff16637cd85030418afead577849dc5",
+          "ranges": [
+            [
+              19,
+              77
+            ],
+            [
+              157,
+              258
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+          "git_blob": "168102c901d183f2485810f7f2c22bf02a38d55d",
+          "ranges": [
+            [
+              39,
+              79
+            ],
+            [
+              111,
+              204
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/neuron_runtime_tests.rs",
+          "git_blob": "fde4f1da35b01f75af6b1b0a876249b94b906e8d",
+          "ranges": [
+            [
+              64,
+              97
+            ],
+            [
+              195,
+              246
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C23-02",
+      "title": "Numerical evaluation and durable Decision append are composed in a synthetic product fixture",
+      "new_functional_gap": false,
+      "classification": "positive integration source; fixture boundary",
+      "fact": "ProductEvaluationRunner consumes temporal training/OPE rows and qualifies; evaluated-shadow appends authenticated Decisions and cold-replays exact history. Qualification sink is digest-only and candidate bytes explicitly are not a model; probabilities are manually chosen.",
+      "remaining": "Numerical candidate-policy probabilities are not demonstrated as output of a loaded policy head in this chain. Decision append is distinct from terminal Outcome, Credit and optimizer update.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-intelligence-eval/src/temporal_fold_tests.rs",
+          "git_blob": "b084eeb081040db2ade99357d80846267c8334e7",
+          "ranges": [
+            [
+              15,
+              64
+            ],
+            [
+              142,
+              189
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_test_support.rs",
+          "git_blob": "aab3858ede613482b869f0684315068c6f13f20b",
+          "ranges": [
+            [
+              19,
+              51
+            ],
+            [
+              209,
+              275
+            ],
+            [
+              277,
+              304
+            ],
+            [
+              500,
+              576
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+          "git_blob": "75d1029a2af9e87dd55aa0eb2297e0a1aea02f26",
+          "ranges": [
+            [
+              29,
+              108
+            ],
+            [
+              178,
+              270
+            ],
+            [
+              483,
+              522
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C23-03",
+      "title": "Boundary candidate and plasticity publication validate contracts without executing supplied solver evidence",
+      "new_functional_gap": false,
+      "classification": "research-goal boundary; no new production defect inferred",
+      "fact": "PFT default solver/forward/receipt records are literal fixture bytes; plasticity generator receives fixed numerical signals and evaluation intervals. Publication/proposal persistence does not apply weight changes or independently measure learning efficacy.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/pft_boundary_candidate_tests.rs",
+          "git_blob": "fc3ca7705e2ed80ff54fd585be85df8572a83378",
+          "ranges": [
+            [
+              12,
+              15
+            ],
+            [
+              83,
+              176
+            ],
+            [
+              262,
+              305
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs",
+          "git_blob": "0a6b33e90532f4490fa1249e942e3bd485954a64",
+          "ranges": [
+            [
+              88,
+              162
+            ],
+            [
+              208,
+              243
+            ],
+            [
+              392,
+              503
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C23-04",
+      "title": "Current-view, holdout-budget and unknown-write boundaries are preserved",
+      "new_functional_gap": false,
+      "classification": "positive lifecycle and resource-contract test source",
+      "fact": "Current signer/role/clock/revocation checks retain historical evidence; holdout alpha stays spent through provider failure and committed-unknown recovery. Raw journal exact replay and budgeted policy replay rejection are different intended contracts.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/signed_evidence_tests.rs",
+          "git_blob": "436b42ee783f50028c9210bb1f5774e0ec0c1926",
+          "ranges": [
+            [
+              414,
+              547
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence-eval/src/durable_holdout_tests.rs",
+          "git_blob": "9c0f17040b4bac480f58b991f614f714f3ec62f1",
+          "ranges": [
+            [
+              375,
+              475
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence-eval/src/risk_budget_tests.rs",
+          "git_blob": "97f9d8920e3f13e44e7ed9434ab95319187c4008",
+          "ranges": [
+            [
+              79,
+              154
+            ],
+            [
+              156,
+              220
+            ],
+            [
+              299,
+              338
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/pinned_tests.rs",
+          "git_blob": "8ce2ae590be530c886f2f9c78884e01bc079208d",
+          "ranges": [
+            [
+              1,
+              376
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C23-05",
+      "title": "Statistical labels and authenticated fixture records do not establish assumptions or global NDU optimality",
+      "new_functional_gap": false,
+      "classification": "claim boundary",
+      "fact": "Cluster common-shock tests explicitly distinguish asserted labels from independence; signed/longitudinal tests use synthetic credentials and virtual times. Applicability metrics are supplied data, not proved PDE hypotheses; sequential OPE is a finite-horizon estimator, not recursive NDU optimization.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-intelligence-eval/src/ope_confidence_tests.rs",
+          "git_blob": "50d35f65931eeea7b3d69d4ef9e7b49ff6d2e4e3",
+          "ranges": [
+            [
+              78,
+              107
+            ],
+            [
+              229,
+              237
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence-eval/src/longitudinal_time_tests.rs",
+          "git_blob": "a0475e5638f7602ed235b49c911e3341583dfb1f",
+          "ranges": [
+            [
+              1,
+              126
+            ],
+            [
+              187,
+              230
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/authenticated_tests.rs",
+          "git_blob": "c7ef304ad2cb5223c8379312e6764b908466632b",
+          "ranges": [
+            [
+              114,
+              159
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence-eval/src/sequential_tests.rs",
+          "git_blob": "aacfd9ea2cf55815991097cd06c9e9ca2990e431",
+          "ranges": [
+            [
+              38,
+              124
+            ],
+            [
+              126,
+              188
+            ],
+            [
+              483,
+              517
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "old_finding_relation": "F23-01 is a measurement-example portability design, independent of F16 capacity, F18 supervisor/roster, F19 recovery, F21 task ownership and F22 cancellation findings. Consumer boundaries refine prior coverage and do not re-label those findings as new.",
+  "repository_code_executed": false,
+  "tests_executed": false
+}

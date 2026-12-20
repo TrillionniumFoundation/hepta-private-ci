@@ -1,0 +1,124 @@
+{
+  "schema": "full-theta-recursive-one-step.fixed-work-budget.v1",
+  "scope": "one shared work/resource cap for both arms and all assessments; not a separate 180-second allocation per arm",
+  "budget": {
+    "work_cpu_seconds": 180,
+    "work_wall_seconds": 240,
+    "publication_cpu_deadline": 189,
+    "publication_wall_deadline": 250,
+    "rlimit_cpu_soft": 189,
+    "rlimit_cpu_hard": 190,
+    "service_runtime_max_seconds": 255,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "cpu_affinity": [
+      0
+    ],
+    "nice": 15,
+    "file_cap_bytes": 8388608,
+    "total_output_cap_bytes": 268435456,
+    "source_file_cap_bytes": 65536,
+    "no_rlimit_as_override": true
+  },
+  "menu": {
+    "train_contexts": 8,
+    "eval_contexts": 8,
+    "parameter_words": 827123,
+    "policy_words": 115,
+    "objective_arms": [
+      "mean",
+      "implicit_cubic_q8over9"
+    ],
+    "steps_per_arm": 1,
+    "step": "1/8",
+    "gradient_norm_cap": "1",
+    "actual_trees": 80,
+    "soft_graphs": 8,
+    "Torch_VJP_calls": 16,
+    "exact_hot_or_baseline_cohorts": 6,
+    "cold_context_reconstructions": 32,
+    "original_train_quality_rows": 32,
+    "heldout_nonregression_rows_per_law": 32,
+    "law_names": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "profile_names": [
+      "mean",
+      "recursive_mean_variance",
+      "implicit_cubic_q8over9"
+    ],
+    "repair_steps": 0,
+    "line_search": 0,
+    "new_encoder_forwards": 0,
+    "RNG_draws": 0
+  },
+  "actual_calls": {
+    "complete_trees": 80,
+    "model_initial": 80,
+    "model_advance": 640,
+    "model_policy": 720,
+    "model_head": 6080,
+    "codec_emit": 6080,
+    "codec_decode": 6080,
+    "codec_feedback": 6080,
+    "codec_quality": 6080,
+    "data_input_and_target_decodes": 128
+  },
+  "differentiable_calls": {
+    "shared_train_context_graphs": 8,
+    "model_initial": 8,
+    "model_advance": 64,
+    "model_policy": 72,
+    "model_head": 608,
+    "soft_quality": 608,
+    "original_core_graph_evaluations": 24,
+    "Torch_VJP_calls": 16,
+    "update_steps": 2,
+    "parameter_words_per_update": 827123
+  },
+  "exact_assessment": {
+    "complete_hot_or_baseline_cohorts": 6,
+    "cohort_law_profile_combinations": 54,
+    "quality_rows": 576,
+    "reconstructed_actual_node_laws": 720,
+    "leaf_snapshots": 5840,
+    "local_evaluation_cap": 4032,
+    "implicit_inverse_cap": 1440,
+    "inverse_grid_bits": 80,
+    "exact_inverse_comparison_cap": 115200,
+    "legacy_entropic_calls": 6,
+    "legacy_core_unchanged": true,
+    "cold_R_recomputation": 0,
+    "cold_full_context_byte_comparisons": 32,
+    "all_cold_inputs_must_be_exactly_equal_before_reusing_hot_scores": true
+  },
+  "artifacts": {
+    "full_checkpoint_bytes": 3308492,
+    "full_F64_gradient_bytes": 6616984,
+    "gradient_files": 2,
+    "checkpoint_files": 3,
+    "actual_tree_archives": 80,
+    "archive_compression": "ZIP_STORED, fixed timestamps/order/permissions",
+    "all_serialized_media_bytes_saved": true,
+    "all_raw_head_arrays_saved": false,
+    "all_raw_head_array_hashes_saved": true,
+    "output_reserve_bytes": 8388608
+  },
+  "failure": {
+    "resource_failure_does_not_reduce_menu": true,
+    "no_automatic_retry": true,
+    "no_fallback_checkpoint_substitution": true,
+    "known_prefix_preserved": true,
+    "source_or_admission_failure_is_not_training_success": true
+  },
+  "preparation": {
+    "science_runs": 0,
+    "Torch_imports": 0,
+    "AST_or_compile_calls": 0,
+    "H_calls": 0,
+    "Git_ref_writes": 0
+  }
+}

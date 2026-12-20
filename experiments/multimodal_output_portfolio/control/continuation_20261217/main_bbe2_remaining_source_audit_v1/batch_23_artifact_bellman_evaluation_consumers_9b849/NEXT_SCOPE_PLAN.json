@@ -1,0 +1,327 @@
+{
+  "schema": "hepta-batch24-fixed-next-scope-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "status": "identity preparation only; source semantics unread",
+  "previous_paths_after_batch23_candidate": 1143,
+  "previous_paths_formally_root_accepted": 1093,
+  "batch23_root_review_pending": true,
+  "file_count": 50,
+  "total_bytes": 728233,
+  "class_counts": {
+    "implementation_candidate": 35,
+    "test_or_test_support_source": 15
+  },
+  "priorities": [
+    "real control-plane planner/NDU/weight consumers and persistent planner state",
+    "runtime owner/publication, organ/module lifetime and body interfaces",
+    "matched ordinary regression tests and fixed-point measure/pricing contracts"
+  ],
+  "source_semantics_unread": true,
+  "files": [
+    {
+      "path": "codex-rs/hepta-control-plane/src/authenticated_context.rs",
+      "git_blob": "cefd24aed885a8586235988117653af35871ca22",
+      "bytes": 6013,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/control_runtime_owner.rs",
+      "git_blob": "74ab3ba9582ec19f30a1ae325592b5de5d022331",
+      "bytes": 38637,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/control_runtime_publication.rs",
+      "git_blob": "077d3880aede9a8ee437f96b16fda6bccae12c6c",
+      "bytes": 26893,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart.rs",
+      "git_blob": "dc85f232368dc726708625ed905b82fe27ca2b8b",
+      "bytes": 11939,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/io.rs",
+      "git_blob": "ed01d5f091aadd015b4ae341d414c0a8beedb3d6",
+      "bytes": 9134,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/timing.rs",
+      "git_blob": "7e5bb75e232581d93bd2a70739b8b1f0c764a99d",
+      "bytes": 2492,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/execution_attempt.rs",
+      "git_blob": "1412ed76b1fb7ea8378cbffcc278ea1254c757a2",
+      "bytes": 26001,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib.rs",
+      "git_blob": "5196046d210eacae05712ccaa8fcd0d02be75a34",
+      "bytes": 16299,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/module_runtime.rs",
+      "git_blob": "4bb70b74e774a90858606d6e17322acc0c22db13",
+      "bytes": 33598,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_graph.rs",
+      "git_blob": "dea55ec638231b6ecf1ad0d604068bf91cfbd862",
+      "bytes": 10994,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_hierarchy.rs",
+      "git_blob": "8bbae94bd5a83fff9c5fa8b76a4e52af510a99a4",
+      "bytes": 14289,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_registry.rs",
+      "git_blob": "7718ed885f09716db403fcea9fa1b6fcdd4502b8",
+      "bytes": 8912,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_registry_lifecycle.rs",
+      "git_blob": "eb2a909ac0c289e7133cfa0f1a1f9074b663c1e9",
+      "bytes": 5063,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_runtime.rs",
+      "git_blob": "b237ab3595f89070cbf81693ba728430a8ea0a9d",
+      "bytes": 30317,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_wire.rs",
+      "git_blob": "bb1d2224f9f9f02b3c946fb81f79df73d29ca0a0",
+      "bytes": 13955,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_wire_codec.rs",
+      "git_blob": "eb60483d698e8444c0657ac9f677173b9f52178d",
+      "bytes": 11385,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+      "bytes": 53282,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_checkpoint.rs",
+      "git_blob": "23c41d6cf7dccfcc513554e1d84778aa58b44f81",
+      "bytes": 2295,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context.rs",
+      "git_blob": "8526bf8b9afcd46c25c66fe173d341c222212999",
+      "bytes": 9256,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_envelope.rs",
+      "git_blob": "873e38ebb08b4f47913438dda1d6cdeb00dd5b9e",
+      "bytes": 11066,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ingress.rs",
+      "git_blob": "af9c828dbee746e1ffe6bf987d510ae031fae294",
+      "bytes": 4125,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+      "git_blob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21",
+      "bytes": 15639,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "git_blob": "96f4f186493ad17fd096fb2ff165280907849ffd",
+      "bytes": 17465,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu.rs",
+      "git_blob": "9ed0897a941bed8b1a688a7733271c9644bf40f9",
+      "bytes": 7826,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store.rs",
+      "git_blob": "fa6e2d89ad605ed53259bda6e934c96181db01ec",
+      "bytes": 26352,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_codec.rs",
+      "git_blob": "2da4810be1df83c072664b45aeb44bafd6efe3c4",
+      "bytes": 8659,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+      "git_blob": "c81041f37d5d052d0e86d97b84265e8c4b31e5e1",
+      "bytes": 12825,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight.rs",
+      "git_blob": "e5771d11c1d9d130e2082a105d04b6d8cded7d20",
+      "bytes": 20378,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/scope_lane_wal.rs",
+      "git_blob": "f5097319a95a770c8a9e1dd4b945e0017bef54d1",
+      "bytes": 26047,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/trusted_clock.rs",
+      "git_blob": "79f39fd3d7683f13ef92afdf1d6c29f7e9f5ea75",
+      "bytes": 3861,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_context.rs",
+      "git_blob": "6a9460dc158b135ff689fecb3e9056b22d44eaa9",
+      "bytes": 16924,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_evidence.rs",
+      "git_blob": "8a156ce4f918997d9f0281c6489ffcf31f794c47",
+      "bytes": 14194,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed.rs",
+      "git_blob": "8de8e98730dfc9ba7a49b9d8ab9b8beba28b666d",
+      "bytes": 7032,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_measure.rs",
+      "git_blob": "64e9ef0d194d3b816afb31af7b814db92625211a",
+      "bytes": 8459,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_pricing.rs",
+      "git_blob": "6e2fa11344de0de0b4af39f93bc780286e0a951e",
+      "bytes": 13080,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+      "git_blob": "3a7236dc33f68d079229ca4aded4db5a9fac18f2",
+      "bytes": 16298,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+      "git_blob": "9d1f732af608c58bb4d4590d2ec93d384211aef3",
+      "bytes": 7938,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+      "git_blob": "b0d142e3d95dff6c122810f9a84895151ccdef3d",
+      "bytes": 22889,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context_tests.rs",
+      "git_blob": "4afd136d85362dc98613a12085eec82444382cc1",
+      "bytes": 3010,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ingress_tests.rs",
+      "git_blob": "6f5974ade7911ee25ae0b7d5c96f5b8ce4c70c68",
+      "bytes": 5150,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+      "git_blob": "1ceb026d14128abcabd0e5ac857ac6749d3a0a87",
+      "bytes": 9913,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_tests.rs",
+      "git_blob": "ea7187860fdcf436cbff04b2f9e4bbcf7b067a49",
+      "bytes": 7457,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_tests.rs",
+      "git_blob": "3776d2921cca504d7db65cb1bc2ca8b836bbb71f",
+      "bytes": 16867,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_evidence_tests.rs",
+      "git_blob": "f73958d8d954f9a28064d40a9bea5066ff67ff16",
+      "bytes": 6376,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed_tests.rs",
+      "git_blob": "3639a052fdb17ddf893f1dd5be8320d21ead8932",
+      "bytes": 5654,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_test_support.rs",
+      "git_blob": "ff7a9000a8da0852bcf4a845dca19bb9baac3120",
+      "bytes": 19121,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/module_runtime_safety_tests.rs",
+      "git_blob": "d17390bc784f9ec85a210036f316745212385235",
+      "bytes": 5707,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/module_runtime_retention_tests.rs",
+      "git_blob": "c2ebb3bcd9f98476375f862c3dcb6e9d63023982",
+      "bytes": 11656,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib_tests.rs",
+      "git_blob": "7fc0c8af8e34d917a97c9dfcee7baf2df877bf92",
+      "bytes": 1719,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_runtime_tests.rs",
+      "git_blob": "bdffe2d2f5083f1d309835c48daa181a00a81708",
+      "bytes": 43792,
+      "read_credit": 0
+    }
+  ],
+  "execution_forbidden": [
+    "project/tests/science/models/H/native/ref changes",
+    "cryptanalysis or offensive reproduction"
+  ]
+}

@@ -1,0 +1,262 @@
+diff --git a/codex-rs/hepta-memory/src/compact_capacity_tests.rs b/codex-rs/hepta-memory/src/compact_capacity_tests.rs
+index 40aea7e..b225e8b 100644
+--- a/codex-rs/hepta-memory/src/compact_capacity_tests.rs
++++ b/codex-rs/hepta-memory/src/compact_capacity_tests.rs
+@@ -125,8 +125,8 @@ impl Fixture {
+         completed_count: usize,
+         opened_operations: &[(&str, CompactPersistenceState)],
+     ) {
+-        let mut journal = CompactPersistenceJournal::new(self.current.fence.clone())
+-            .expect("fixture journal");
++        let mut journal =
++            CompactPersistenceJournal::new(self.current.fence.clone()).expect("fixture journal");
+         let digest = checkpoint_digest(&self.checkpoint).expect("checkpoint digest");
+         for index in 0..completed_count {
+             let operation = format!("capacity:seed:{index}");
+@@ -173,7 +173,10 @@ impl Fixture {
+         }
+         transaction.commit().await.expect("fixture commit");
+         assert_eq!(
+-            self.executor.snapshot().await.expect("full original reader"),
++            self.executor
++                .snapshot()
++                .await
++                .expect("full original reader"),
+             expected
+         );
+     }
+@@ -211,7 +214,10 @@ impl Fixture {
+             .await
+             .expect("normal executor reopen");
+         assert_eq!(
+-            reopened_executor.snapshot().await.expect("reopened full journal"),
++            reopened_executor
++                .snapshot()
++                .await
++                .expect("reopened full journal"),
+             expected
+         );
+         drop(reopened_executor);
+@@ -223,7 +229,10 @@ impl Fixture {
+ fn assert_capacity(error: LocalCompactExecutorError) {
+     match error {
+         LocalCompactExecutorError::Invalid(message) => {
+-            assert!(message.starts_with("compact journal capacity exhausted"), "{message}");
++            assert!(
++                message.starts_with("compact journal capacity exhausted"),
++                "{message}"
++            );
+         }
+         other => panic!("expected a capacity rejection, got {other:?}"),
+     }
+@@ -249,7 +258,10 @@ async fn reserves_every_pending_operation_and_keeps_the_final_completion_slots()
+             .await
+             .expect_err("third admission must preserve both completion reserves"),
+     );
+-    assert_eq!(fixture.executor.snapshot().await.expect("unchanged"), two_pending);
++    assert_eq!(
++        fixture.executor.snapshot().await.expect("unchanged"),
++        two_pending
++    );
+ 
+     fixture
+         .executor
+@@ -264,7 +276,10 @@ async fn reserves_every_pending_operation_and_keeps_the_final_completion_slots()
+             .await
+             .expect_err("repeated observation must not consume completion reserve"),
+     );
+-    assert_eq!(fixture.executor.snapshot().await.expect("unchanged"), first_unknown);
++    assert_eq!(
++        fixture.executor.snapshot().await.expect("unchanged"),
++        first_unknown
++    );
+     fixture
+         .executor
+         .reconcile(OP_A, CompactReconcileOutcome::Committed)
+@@ -272,7 +287,11 @@ async fn reserves_every_pending_operation_and_keeps_the_final_completion_slots()
+         .expect("first commit uses its reserve");
+     fixture
+         .executor
+-        .rehydrate(OP_A, &fixture.checkpoint, fixture.checkpoint.checkpoint_revision)
++        .rehydrate(
++            OP_A,
++            &fixture.checkpoint,
++            fixture.checkpoint.checkpoint_revision,
++        )
+         .await
+         .expect("ordinary witness uses its reserve");
+     fixture
+@@ -298,7 +317,11 @@ async fn reserves_every_pending_operation_and_keeps_the_final_completion_slots()
+         .expect("atomic writer can use the final row");
+     assert!(!witness.is_replay());
+     assert_eq!(witness.receipt().witness_sequence, 4_096);
+-    let full = fixture.executor.snapshot().await.expect("full valid journal");
++    let full = fixture
++        .executor
++        .snapshot()
++        .await
++        .expect("full valid journal");
+     assert_eq!(full.entries.len(), MAX_JOURNAL_EVENTS);
+     assert_eq!(
+         fixture
+@@ -320,7 +343,10 @@ async fn reserves_every_pending_operation_and_keeps_the_final_completion_slots()
+         .await
+         .expect("exact atomic witness replay at capacity");
+     assert!(replay.is_replay());
+-    assert_eq!(replay.receipt().witness_sequence, witness.receipt().witness_sequence);
++    assert_eq!(
++        replay.receipt().witness_sequence,
++        witness.receipt().witness_sequence
++    );
+     assert_capacity(
+         fixture
+             .executor
+@@ -328,7 +354,14 @@ async fn reserves_every_pending_operation_and_keeps_the_final_completion_slots()
+             .await
+             .expect_err("new work remains rejected at the unchanged reader cap"),
+     );
+-    assert_eq!(fixture.executor.snapshot().await.expect("unchanged full journal"), full);
++    assert_eq!(
++        fixture
++            .executor
++            .snapshot()
++            .await
++            .expect("unchanged full journal"),
++        full
++    );
+     fixture.assert_reopen(full).await;
+ }
+ 
+@@ -344,12 +377,20 @@ async fn both_writers_refuse_overflow_without_reclassifying_old_committed_record
+             ],
+         )
+         .await;
+-    let before = fixture.executor.snapshot().await.expect("old valid full journal");
++    let before = fixture
++        .executor
++        .snapshot()
++        .await
++        .expect("old valid full journal");
+     assert_eq!(before.entries.len(), MAX_JOURNAL_EVENTS);
+     assert_capacity(
+         fixture
+             .executor
+-            .rehydrate(OP_A, &fixture.checkpoint, fixture.checkpoint.checkpoint_revision)
++            .rehydrate(
++                OP_A,
++                &fixture.checkpoint,
++                fixture.checkpoint.checkpoint_revision,
++            )
+             .await
+             .expect_err("ordinary writer must preserve the reader cap"),
+     );
+@@ -368,14 +409,25 @@ async fn both_writers_refuse_overflow_without_reclassifying_old_committed_record
+         LocalAtomicWitnessError::Compact(error) => assert_capacity(error),
+         other => panic!("expected the compact capacity error, got {other:?}"),
+     }
+-    assert_eq!(fixture.executor.snapshot().await.expect("unchanged history"), before);
++    assert_eq!(
++        fixture
++            .executor
++            .snapshot()
++            .await
++            .expect("unchanged history"),
++        before
++    );
+     for operation in [OP_A, OP_B] {
+         assert_eq!(
+             fixture.executor.state(operation).await.expect("old state"),
+             Some(CompactPersistenceState::Committed)
+         );
+         assert_eq!(
+-            fixture.executor.rehydration(operation).await.expect("old witness state"),
++            fixture
++                .executor
++                .rehydration(operation)
++                .await
++                .expect("old witness state"),
+             None
+         );
+     }
+@@ -403,7 +455,11 @@ async fn old_reserve_debt_can_complete_without_admitting_more_obligations() {
+             ],
+         )
+         .await;
+-    let before = fixture.executor.snapshot().await.expect("old pending journal");
++    let before = fixture
++        .executor
++        .snapshot()
++        .await
++        .expect("old pending journal");
+     assert_eq!(before.entries.len(), 4_094);
+     assert_capacity(
+         fixture
+@@ -412,13 +468,20 @@ async fn old_reserve_debt_can_complete_without_admitting_more_obligations() {
+             .await
+             .expect_err("old debt cannot authorize another obligation"),
+     );
+-    assert_eq!(fixture.executor.snapshot().await.expect("unchanged"), before);
++    assert_eq!(
++        fixture.executor.snapshot().await.expect("unchanged"),
++        before
++    );
+     fixture
+         .executor
+         .mark_indeterminate(OP_A, "first-observation-of-old-pending")
+         .await
+         .expect("old debt may make non-increasing completion progress");
+-    let unknown = fixture.executor.snapshot().await.expect("old unknown state");
++    let unknown = fixture
++        .executor
++        .snapshot()
++        .await
++        .expect("old unknown state");
+     assert_eq!(unknown.entries.len(), 4_095);
+     assert_capacity(
+         fixture
+@@ -427,18 +490,29 @@ async fn old_reserve_debt_can_complete_without_admitting_more_obligations() {
+             .await
+             .expect_err("an extra observation cannot increase old debt"),
+     );
+-    assert_eq!(fixture.executor.snapshot().await.expect("unchanged"), unknown);
++    assert_eq!(
++        fixture.executor.snapshot().await.expect("unchanged"),
++        unknown
++    );
+     fixture
+         .executor
+         .reconcile(OP_A, CompactReconcileOutcome::Rejected)
+         .await
+         .expect("caller-supplied rejection is an original legal completion");
+     assert_eq!(
+-        fixture.executor.state(OP_A).await.expect("completed old operation"),
++        fixture
++            .executor
++            .state(OP_A)
++            .await
++            .expect("completed old operation"),
+         Some(CompactPersistenceState::Rejected)
+     );
+     assert_eq!(
+-        fixture.executor.state(OP_B).await.expect("other old operation"),
++        fixture
++            .executor
++            .state(OP_B)
++            .await
++            .expect("other old operation"),
+         Some(CompactPersistenceState::Pending)
+     );
+     assert_eq!(
+@@ -449,7 +523,11 @@ async fn old_reserve_debt_can_complete_without_admitting_more_obligations() {
+             .expect("pending replay does not grow debt"),
+         CompactPersistenceAppend::Replay { sequence: 4_094 }
+     );
+-    let final_snapshot = fixture.executor.snapshot().await.expect("old debt remains explicit");
++    let final_snapshot = fixture
++        .executor
++        .snapshot()
++        .await
++        .expect("old debt remains explicit");
+     assert_eq!(final_snapshot.entries.len(), MAX_JOURNAL_EVENTS);
+     // OP_B remains Pending. A finite append-only cap cannot erase old reserve debt.
+     fixture.assert_reopen(final_snapshot).await;

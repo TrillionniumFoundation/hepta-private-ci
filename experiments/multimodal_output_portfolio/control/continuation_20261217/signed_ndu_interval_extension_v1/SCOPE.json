@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.signed_ndu_interval_extension.static.v1",
+  "status": "STATIC_MATHEMATICAL_PROOF_AND_IMPLEMENTATION_SPECIFICATION_ONLY",
+  "purpose": "Extend the original recursive NDU to the common signed interval without changing any frozen experiment or positive score.",
+  "intended_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/signed_ndu_interval_extension_v1",
+  "profile": {
+    "alpha": "1/4",
+    "beta": "1",
+    "cubic_eta": "1/8",
+    "dt": "1/8",
+    "inverse_linear_a": "9/8",
+    "inverse_cubic_b": "1/64",
+    "interval": [
+      "-1",
+      "1"
+    ],
+    "zero_rate_invariance": true,
+    "uniform_rate_interval": [
+      "-9/8",
+      "9/8"
+    ]
+  },
+  "files": [
+    "THEORY_ZH.md",
+    "INTEGER_SPEC_ZH.md",
+    "IMPLEMENTATION_PLAN_ZH.md",
+    "SCOPE.json"
+  ],
+  "dependencies": [
+    {
+      "name": "recursive_ndu_adjoint.py",
+      "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f",
+      "bytes": 8999,
+      "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+      "read": "normal immutable Git full text"
+    },
+    {
+      "name": "running_reward_bridge.py",
+      "git_blob": "49ec2125edba831eaa923f46b477a40ae8b0c887",
+      "bytes": 13569,
+      "sha256": "a7d743d1158fd9fc670f52d1c5dd902d48eca8af7c08bdb99b29890cdd040508",
+      "read": "normal immutable Git full text and local metadata 3e5684"
+    },
+    {
+      "name": "interval_kernel.py",
+      "git_blob": "23acc5a0836c30f120d49f42b137cc8a1a41783b",
+      "bytes": 22994,
+      "sha256": "4d99b028963a3be3fa3b4618c036770d6e104c338300b83607328dd631e3da02",
+      "read": "previous normal local full text 4ac7d4; identical immutable blob created and full-fetched; local metadata 3e5684"
+    }
+  ],
+  "mathematical_results": [
+    "For fixed p on [l,u], 2*alpha*(u-l)<=1 gives nonnegative child derivatives; at equality derivative>=p_i^2.",
+    "alpha*(u-l)<=1 gives CE interval invariance; the fixed implicit inverse is globally 8/9-Lipschitz.",
+    "Deterministic rates require the actual RHS in F(I); uniform rate bounds are sufficient and sharp for all laws, not necessary at each particular node.",
+    "Signed interval moment products, divisions and squares require sign-aware enclosures and variance cap 1 on [-1,1].",
+    "The three output cotangent formulas and same-theta contraction retain the signed law exactly at fixed graph/profile.",
+    "Fixed-law Q32 terminal error propagation remains nonexpansive; signed inverse floor is -ceil of the positive inverse.",
+    "The Q16 variance numerator can equal 2^64; exact quotient-remainder splitting avoids forming it.",
+    "Positive-domain Jensen and inverse tangent upper bounds do not automatically extend to negative values."
+  ],
+  "peer_review_scope": {
+    "agent": "/root/promise_finalize_v3",
+    "scope": [
+      "child derivative lower bound p_i^2",
+      "Q16 numerator quotient-remainder identity and stated intermediate upper bounds"
+    ],
+    "mode": "paper algebra only",
+    "not_full_document_review": true,
+    "not_execution": true
+  },
+  "execution": {
+    "candidate_import": 0,
+    "candidate_ast": 0,
+    "candidate_compile": 0,
+    "solver_calls": 0,
+    "models": 0,
+    "scientific_oracle_calls": 0,
+    "tests": 0,
+    "hia_native_calls": 0,
+    "h_calls": 0,
+    "git_ref_updates": 0
+  },
+  "implementation_status": {
+    "new_signed_source": false,
+    "new_scientific_process": false,
+    "old_sources_modified": false,
+    "old_results_modified": false
+  },
+  "constraints": {
+    "root_sole_scientific_dispatcher": true,
+    "negative_payoffs_preserved": true,
+    "no_point_clipping": true,
+    "no_affine_shift_equivalence_claim": true,
+    "old_positive_scores_preserved": true,
+    "no_new_lower_or_upper": true,
+    "no_native_full_domain_verification_claim": true
+  },
+  "known_unimplemented": [
+    "signed numerical and rational kernels",
+    "signed interval width budget proof",
+    "signed native lowering",
+    "fixed functional run and independent receiver",
+    "any actual candidate signed reevaluation"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "request": {
+    "host": "desktop",
+    "executable": "/home/qian-qi/.cargo/bin/just",
+    "args": [
+      "fix",
+      "-p",
+      "codex-hepta-agentd"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/agentd-startup",
+    "env": {
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_TARGET_DIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs/target"
+    },
+    "idempotency_key": "ndu-agentd-startup-owner-scoped-fix-722d2987-v1",
+    "cpu_quota_percent": 400,
+    "memory_max_bytes": 12884901888,
+    "nice": 15
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"fix\",\n      \"-p\",\n      \"codex-hepta-agentd\"\n    ],\n    \"created_unix_ms\": 1797793803419,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/agentd-startup\",\n    \"env_keys\": [\n      \"CARGO_BUILD_JOBS\",\n      \"CARGO_TARGET_DIR\"\n    ],\n    \"executable\": \"/home/qian-qi/.cargo/bin/just\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a294dc6c9b-d253-7d3\",\n    \"idempotency_key\": \"ndu-agentd-startup-owner-scoped-fix-722d2987-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a294dc6c9b-d253-7d3\",\n    \"request_digest\": \"b7c5668bc15a79b13ee7b796799f7b44f922f8662253ef65374cb643adecec7d\",\n    \"request_fingerprint\": 13242103029783230897,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a294dc6c9b-d253-7d3\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a294dc6c9b-d253-7d3\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797794207332,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 101,\n  \"job_id\": \"1a294dc6c9b-d253-7d3\",\n  \"launch_nonce\": \"b8da1fbd9b277a11b94c32492fc6be7c\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 83260,\n      \"stored\": 83260\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

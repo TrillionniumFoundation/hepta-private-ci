@@ -1,0 +1,137 @@
+{
+  "schema": "full-theta-recursive-one-step.ROOT-execution-contract.v1",
+  "prepared_only": true,
+  "scientific_dispatches_by_author": 0,
+  "ROOT_is_unique_launcher": true,
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1",
+  "unit": "hepta-full-theta-recursive-one-step-v1.service",
+  "idempotency_key": "ndu-full-theta-recursive-one-step-science-v1",
+  "input": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/INPUT.json",
+    "bytes": 8579,
+    "sha256": "401b4bec281944a47590ddbcd53b07a56daabf1f9fb61bdaa3d27f1623e5d69a",
+    "git_blob": "4b2ff676adb7845fbf51e4bb12a1091f53c8fdc5"
+  },
+  "driver": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/source/run_full_theta_pair.py",
+    "bytes": 44736,
+    "sha256": "fac6779400d7e3511755d6723f346f703ad3c6be2c446423c9ea7b190ec3767b",
+    "git_blob": "c15b0e2cb483a6f1932d2d1f3ed611daeec93a3f"
+  },
+  "scientific_command": {
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/source/run_full_theta_pair.py",
+      "--input",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/INPUT.json",
+      "--input-sha256",
+      "401b4bec281944a47590ddbcd53b07a56daabf1f9fb61bdaa3d27f1623e5d69a"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1",
+    "stdin": ""
+  },
+  "systemd_properties": [
+    "Restart=no",
+    "MemoryAccounting=yes",
+    "CPUAccounting=yes",
+    "MemoryMax=1073741824",
+    "MemorySwapMax=0",
+    "CPUQuota=100%",
+    "CPUQuotaPeriodSec=100ms",
+    "RuntimeMaxSec=255s",
+    "CPUAffinity=0",
+    "TimeoutStartSec=10s",
+    "TimeoutStopSec=5s",
+    "KillMode=control-group",
+    "SendSIGKILL=yes",
+    "NoNewPrivileges=yes",
+    "Nice=15"
+  ],
+  "unset_environment": [
+    "ATEN_CPU_CAPABILITY",
+    "DNNL_DEFAULT_FPMATH_MODE",
+    "MKL_CBWR",
+    "MKL_DEBUG_CPU_TYPE",
+    "MKL_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "ONEDNN_DEFAULT_FPMATH_MODE",
+    "OPENBLAS_NUM_THREADS",
+    "LD_LIBRARY_PATH",
+    "LD_PRELOAD",
+    "PYTHONPATH",
+    "PYTHONHOME"
+  ],
+  "set_before_torch_import": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "stage": {
+    "scientific_code_must_not_be_executed": true,
+    "create_task_exclusively": true,
+    "copy_ten_pinned_sources": true,
+    "copy_INPUT_verbatim": true,
+    "copy_complete_original_677d_checkpoint": true,
+    "copy_original_inputs_v2_zip": true,
+    "copy_ROOT_BANK_BYTES_original": true,
+    "read_full_original_bank_in_place": true,
+    "verify_all_paths_sizes_and_SHA_before_science": true,
+    "actual_one_must_not_exist": true,
+    "no_install_or_download": true
+  },
+  "control_plane": {
+    "not_an_executed_H_request": true,
+    "ROOT_must_use_actual_read_H_profile": true,
+    "no_guessed_API_arguments": true,
+    "new_unit_must_be_absent_before_launch": true,
+    "cgroup_observed_in_scientific_source": true,
+    "retain_original_start_response_terminal_stdout_stderr_and_unit_stop_evidence": true,
+    "known_unknown_or_failed_original_jobs_not_replayed": true,
+    "no_auto_retry": true,
+    "carrier_limits_are_separate_from_science_cgroup": true
+  },
+  "required_normal_work": {
+    "actual_context_trees": 80,
+    "real_media_payloads": 6080,
+    "complete_tree_archives": 80,
+    "raw_head_commitments": 6080,
+    "soft_heads": 608,
+    "actual_policy_calls": 720,
+    "soft_policy_calls": 72,
+    "Torch_VJP_calls": 16,
+    "complete_parameter_updates": 2,
+    "quality_rows": 576,
+    "exact_hot_cohorts": 6,
+    "legacy_CE_calls": 6,
+    "cold_context_byte_matches": 32,
+    "expected_output_files_in_success_path": 111
+  },
+  "acceptance": {
+    "root_source_review_before_dispatch": true,
+    "normal_terminal_and_complete_artifact_manifest_required": true,
+    "exit0_means_complete_fixed_experiment_not_scientific_success": true,
+    "check_all_train_quality_domain_and_heldout_gates": true,
+    "mean_stronger_results_must_be_reported": true,
+    "old_CE_and_uniform_content_B_not_relabelled": true,
+    "automatic_adoption": false,
+    "global_optimality_claimed": false
+  },
+  "failure": {
+    "exit1_and_publication_complete_true": "normally packaged incomplete scientific prefix",
+    "missing_or_truncated_manifest": "unknown publication; retain original observations",
+    "resource_limit": "no smaller-menu fallback or second run",
+    "target_or_domain_failure": "retain exact values and codec outputs; do not clip",
+    "cold_mismatch": "retain hot and cold bytes and reject equivalence"
+  },
+  "post_execution": {
+    "independent_ROOT_reception_plan": "RECEPTION_PLAN.md",
+    "actual_pins": null,
+    "ROOT_NORMAL": null
+  }
+}

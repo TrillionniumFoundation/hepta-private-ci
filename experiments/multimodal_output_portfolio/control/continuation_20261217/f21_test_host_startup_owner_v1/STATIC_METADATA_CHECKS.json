@@ -1,0 +1,73 @@
+{
+  "kind": "static_only",
+  "patch_roundtrips": [
+    {
+      "path": "codex-rs/hepta-agentd/src/test_support.rs",
+      "forward_equal": true,
+      "reverse_equal": true,
+      "forward_checks": 107,
+      "reverse_checks": 216
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/test_support_startup_tests.rs",
+      "forward_equal": true,
+      "reverse_equal": true,
+      "forward_checks": 2,
+      "reverse_checks": 282
+    }
+  ],
+  "source_lines": 460,
+  "test_lines": 280,
+  "added": 448,
+  "removed": 59,
+  "tests_defined": 5,
+  "tests_run": 0,
+  "execution": {
+    "rust": 0,
+    "sqlite": 0,
+    "project_tests": 0,
+    "ast_or_import": 0,
+    "h": 0,
+    "science": 0,
+    "ref_mutations": 0
+  },
+  "original_ready_seconds": 10,
+  "new_failure_cleanup_shared_tokio_seconds": 1,
+  "cleanup_wall_clock_hard_guarantee": false,
+  "drop_terminal_observation_claim": false,
+  "owner_before_first_spawn": true,
+  "no_await_between_spawn_and_registration": true,
+  "timeout_retains_handle": true,
+  "typed_original_error_preserved_through_source": true,
+  "successful_startup_transfers_same_owner": true,
+  "production_runtime_tasks_or_authority_changed": false,
+  "dependency_changes": false,
+  "protected_segments": [
+    {
+      "name": "startup_preparation",
+      "bytes": 3018,
+      "sha256": "c12e39fb8b05db46c75bd989d101c27a1784954f47f5bc51bf00d1c7e2678c47",
+      "git_blob": "0bb49f449046340140f7b6a82c88e02e3e451594",
+      "byte_equal": true
+    },
+    {
+      "name": "cognitive_access_and_mutation_helpers",
+      "bytes": 3307,
+      "sha256": "b463ef7bac3456a91249ddf3122161789393629c4c75c64573547a40a9ad32da",
+      "git_blob": "4fd4a0e7dbe6cd67a701cdc954dd4c78d7070543",
+      "byte_equal": true
+    },
+    {
+      "name": "configuration_helpers",
+      "bytes": 940,
+      "sha256": "bf1cc944d8d37ba09ebfbe2a93e9b26dc521d35f20983a0c0878234b1d039c4d",
+      "git_blob": "de8e0b6a1e0ae8bf3ffb9aebea0aed26cb405746",
+      "byte_equal": true
+    }
+  ],
+  "peer": {
+    "requested_from": "/root/promise_finalize_v3",
+    "draft_source_blob": "6063b4a98fd317b281cbd54c004326b535c7c160",
+    "status": "pending_at_package_preparation"
+  }
+}

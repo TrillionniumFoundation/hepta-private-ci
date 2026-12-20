@@ -1,0 +1,84 @@
+--- a/codex-rs/hepta-memory/src/logical_turn_capacity_tests.rs
++++ b/codex-rs/hepta-memory/src/logical_turn_capacity_tests.rs
+@@ -316,6 +316,7 @@
+ 
+ #[tokio::test]
+ async fn full_registry_refuses_two_row_takeover_but_keeps_physical_terminal_path() {
++    let phase_clock = std::time::Instant::now();
+     let temp = TempDir::new().expect("temporary store");
+     let owner_number = 203;
+     let owner = agent_id(owner_number);
+@@ -323,6 +324,10 @@
+     let store = CognitiveStore::open(&store_layout)
+         .await
+         .expect("open store");
++    eprintln!(
++        "capacity phase opened elapsed_seconds={:.6}",
++        phase_clock.elapsed().as_secs_f64()
++    );
+     let request = LogicalTurnRequest::new(
+         "logical-turn:capacity",
+         "scope:capacity",
+@@ -330,10 +335,18 @@
+     )
+     .expect("logical request");
+     let head = seed_reader_valid_history(&store, &request).await;
++    eprintln!(
++        "capacity phase seeded elapsed_seconds={:.6}",
++        phase_clock.elapsed().as_secs_f64()
++    );
+     let before = store
+         .inspect_logical_turn(request.clone())
+         .await
+         .expect("verify full history");
++    eprintln!(
++        "capacity phase first_full_inspection elapsed_seconds={:.6}",
++        phase_clock.elapsed().as_secs_f64()
++    );
+     assert_eq!(before.head, Some(head.clone()));
+     assert_eq!(
+         before.disposition,
+@@ -356,6 +369,10 @@
+     let result = store
+         .reserve_or_replay_logical_turn(request.clone(), fresh.clone())
+         .await;
++    eprintln!(
++        "capacity phase capacity_refusal elapsed_seconds={:.6}",
++        phase_clock.elapsed().as_secs_f64()
++    );
+     assert!(matches!(
+         result,
+         Err(LogicalTurnRegistryError::Lease(
+@@ -402,16 +419,32 @@
+         .expire_lease()
+         .await
+         .expect("explicit expired lease terminalization");
++    eprintln!(
++        "capacity phase physical_terminal elapsed_seconds={:.6}",
++        phase_clock.elapsed().as_secs_f64()
++    );
+     assert_eq!(terminal.state, LocalLeaseState::RolledBack);
+     drop(lease);
+     store.close().await;
++    eprintln!(
++        "capacity phase closed_before_reload elapsed_seconds={:.6}",
++        phase_clock.elapsed().as_secs_f64()
++    );
+     let reopened = CognitiveStore::open(&store_layout)
+         .await
+         .expect("reopen bounded store");
++    eprintln!(
++        "capacity phase cold_open elapsed_seconds={:.6}",
++        phase_clock.elapsed().as_secs_f64()
++    );
+     let after = reopened
+         .inspect_logical_turn(request)
+         .await
+         .expect("read complete retained history");
++    eprintln!(
++        "capacity phase cold_full_inspection elapsed_seconds={:.6}",
++        phase_clock.elapsed().as_secs_f64()
++    );
+     let mut expected = before;
+     expected.lease_head = Some(terminal);
+     expected.disposition = LogicalTurnInspectionDisposition::TerminalPhysicalLease;

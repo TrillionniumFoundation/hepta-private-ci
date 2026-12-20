@@ -1,0 +1,209 @@
+{
+  "schema": "hepta-batch24-preparation-history-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "normal_original_fetches": 50,
+  "source_fetch_errors": [],
+  "materialization": [
+    {
+      "group": 0,
+      "chunk_id": "bfd3c2",
+      "files": 2,
+      "bytes": 44650
+    },
+    {
+      "group": 1,
+      "chunk_id": "ac3dbe",
+      "files": 4,
+      "bytes": 50458
+    },
+    {
+      "group": 2,
+      "chunk_id": "fd7ba0",
+      "files": 2,
+      "bytes": 42300
+    },
+    {
+      "group": 3,
+      "chunk_id": "d3f88f",
+      "files": 3,
+      "bytes": 58881
+    },
+    {
+      "group": 4,
+      "chunk_id": "fac155",
+      "files": 4,
+      "bytes": 58247
+    },
+    {
+      "group": 5,
+      "chunk_id": "9eb2ef",
+      "files": 1,
+      "bytes": 11385
+    },
+    {
+      "group": 6,
+      "chunk_id": "8185e9",
+      "files": 2,
+      "bytes": 55577
+    },
+    {
+      "group": 7,
+      "chunk_id": "d55549",
+      "files": 5,
+      "bytes": 57551
+    },
+    {
+      "group": 8,
+      "chunk_id": "fb520b",
+      "files": 4,
+      "bytes": 55662
+    },
+    {
+      "group": 9,
+      "chunk_id": "157dfe",
+      "files": 3,
+      "bytes": 50286
+    },
+    {
+      "group": 10,
+      "chunk_id": "a49a6b",
+      "files": 5,
+      "bytes": 59689
+    },
+    {
+      "group": 11,
+      "chunk_id": "1ffef4",
+      "files": 5,
+      "bytes": 55285
+    },
+    {
+      "group": 12,
+      "chunk_id": "76e5e4",
+      "files": 5,
+      "bytes": 46267
+    },
+    {
+      "group": 13,
+      "chunk_id": "277f28",
+      "files": 4,
+      "bytes": 38203
+    },
+    {
+      "group": 14,
+      "chunk_id": "a37324",
+      "files": 1,
+      "bytes": 43792
+    }
+  ],
+  "nondispatch_events": [
+    {
+      "operation": "ack prior visible segments and display next source ranges",
+      "result": "aborted before dispatch by incoming ROOT update",
+      "state_change_or_source_credit": false
+    },
+    {
+      "operation": "write five review documents to functions store",
+      "result": "aborted before dispatch by incoming peer message",
+      "state_change_or_source_credit": false
+    },
+    {
+      "operation": "metadata-only document inspection after context restore",
+      "result": "aborted before dispatch by incoming ROOT environment update",
+      "state_change_or_source_credit": false
+    }
+  ],
+  "display_failures": [
+    {
+      "id": "b24r068",
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed.rs",
+      "git_blob": "8de8e98730dfc9ba7a49b9d8ab9b8beba28b666d",
+      "source_bytes": 7032,
+      "total_file_lines": 218,
+      "start_line": 161,
+      "end_line": 218,
+      "display_complete": false,
+      "model_read_complete": false,
+      "truncated": true,
+      "read_credit": 0,
+      "reason": "previous tool output exceeded available model context; none of the four source segments was visible",
+      "replacement_ids": [
+        "b24r072"
+      ]
+    },
+    {
+      "id": "b24r069",
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed_tests.rs",
+      "git_blob": "3639a052fdb17ddf893f1dd5be8320d21ead8932",
+      "source_bytes": 5654,
+      "total_file_lines": 182,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": false,
+      "model_read_complete": false,
+      "truncated": true,
+      "read_credit": 0,
+      "reason": "previous tool output exceeded available model context; none of the four source segments was visible",
+      "replacement_ids": [
+        "b24r073"
+      ]
+    },
+    {
+      "id": "b24r070",
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed_tests.rs",
+      "git_blob": "3639a052fdb17ddf893f1dd5be8320d21ead8932",
+      "source_bytes": 5654,
+      "total_file_lines": 182,
+      "start_line": 161,
+      "end_line": 182,
+      "display_complete": false,
+      "model_read_complete": false,
+      "truncated": true,
+      "read_credit": 0,
+      "reason": "previous tool output exceeded available model context; none of the four source segments was visible",
+      "replacement_ids": [
+        "b24r074"
+      ]
+    },
+    {
+      "id": "b24r071",
+      "path": "codex-rs/hepta-control-plane/src/wsp_context.rs",
+      "git_blob": "6a9460dc158b135ff689fecb3e9056b22d44eaa9",
+      "source_bytes": 16924,
+      "total_file_lines": 476,
+      "start_line": 1,
+      "end_line": 160,
+      "display_complete": false,
+      "model_read_complete": false,
+      "truncated": true,
+      "read_credit": 0,
+      "reason": "previous tool output exceeded available model context; none of the four source segments was visible",
+      "replacement_ids": [
+        "b24r075"
+      ]
+    }
+  ],
+  "display_failure_credit": 0,
+  "all_replacements_complete": true,
+  "source_science_or_tests_executed": false,
+  "root_prior_acceptance": {
+    "fixed_paths": 1143,
+    "prior_batch_candidate_paths": 1143,
+    "prior_root_review_git_blob": "50ba98b0c411c6353b500b5776dbc04878a52e3f",
+    "batch23_acceptance_pending": false,
+    "live_dd25_paths": 1145,
+    "live_root_review_git_blob": "56eaa4c30c85a927964bbd09b02c83390dfc5be8",
+    "fixed_prior_execution": "ebacb6",
+    "fixed_prior_checks": 1104,
+    "live_transfer_execution": "1d2c6a",
+    "live_transfer_checks": 164
+  },
+  "prior_frozen_packages_modified": false,
+  "environment_interruption": {
+    "local_offline_reported_by_ROOT": true,
+    "project_or_science_call_attempted": false,
+    "continued_work": "Cached metadata and normal immutable Git reads only; metadata hashing self-check against existing pinned source identities",
+    "local_restored_reported_by_ROOT": true,
+    "source_reading_complete_before_interruption": true
+  }
+}

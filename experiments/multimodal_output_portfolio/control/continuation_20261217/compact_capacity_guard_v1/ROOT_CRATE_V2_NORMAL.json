@@ -1,0 +1,34 @@
+{
+  "normal_reception": true,
+  "checks": 52,
+  "job_id": "1a294c93eda-d253-6dd",
+  "tested_published_source_commit": "1acf68aa9fef32a5ef275920cb805ee3314452ff",
+  "remote_HEAD": "29d8fb2963000e9821b079a9f504d7c5429024db",
+  "working_format_only_change_equals_published_commit": true,
+  "exit_code": 100,
+  "suite_passed": false,
+  "run": 311,
+  "passed": 310,
+  "timed_out": 1,
+  "skipped": 8,
+  "original_timeout_attempts": [
+    60.022,
+    60.036
+  ],
+  "remaining_case": "logical_turn_registry::capacity_tests::full_registry_refuses_two_row_takeover_but_keeps_physical_terminal_path",
+  "compact_success_records": [
+    "        PASS [  22.715s] (119/311) codex-hepta-memory compact_capacity::tests::both_writers_refuse_overflow_without_reclassifying_old_committed_records",
+    "        PASS [  23.741s] (124/311) codex-hepta-memory compact_capacity::tests::old_reserve_debt_can_complete_without_admitting_more_obligations",
+    "        PASS [  26.147s] (141/311) codex-hepta-memory compact_capacity::tests::reserves_every_pending_operation_and_keeps_the_final_completion_slots"
+  ],
+  "reader_fixture_records": {
+    "compact_capacity::tests::both_writers_refuse_overflow": [
+      "        PASS [  22.715s] (119/311) codex-hepta-memory compact_capacity::tests::both_writers_refuse_overflow_without_reclassifying_old_committed_records"
+    ],
+    "lease_history_read_accepts_limit_and_rejects_overflow": [
+      "        PASS [   2.293s] (182/311) codex-hepta-memory local_lease_outbox_tests::lease_history_read_accepts_limit_and_rejects_overflow"
+    ]
+  },
+  "no_cap_timeout_or_assertion_change": true,
+  "science_or_model_execution_by_receiver": false
+}

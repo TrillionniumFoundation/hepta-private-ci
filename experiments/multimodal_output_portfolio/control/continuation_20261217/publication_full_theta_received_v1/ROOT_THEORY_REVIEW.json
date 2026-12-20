@@ -1,0 +1,64 @@
+{
+  "normal": true,
+  "identity_rows": [
+    {
+      "folder": "signed_ndu_interval_extension_v1",
+      "delivery_git": "c6ba3c5f0eae458bcb59661515e0adcca5d761fd",
+      "payloads_checked": 4
+    },
+    {
+      "folder": "ndu_continuous_training_adjoint_v1",
+      "delivery_git": "0b67f54711bd345db44ad802c5cda16028391f33",
+      "payloads_checked": 4
+    },
+    {
+      "folder": "nonlinear_ndu_partition_change_append_v1",
+      "delivery_git": "54f048b115e239d7b71c83f37ff685253fe1915c",
+      "payloads_checked": 2
+    },
+    {
+      "folder": "nonlinear_ndu_policy_difference_peer_v1",
+      "delivery_git": "995d15b51467d8fdd12e252c662146b28f0b0a62",
+      "payloads_checked": 5
+    },
+    {
+      "folder": "ndu_allocation_merton_structure_peer_v1",
+      "delivery_git": "3d2b2e0938f33b4847477cd754cdfe4a6b679f8a",
+      "payloads_checked": 2
+    },
+    {
+      "folder": "ndu_continuous_training_adjoint_peer_v1",
+      "delivery_git": "78698457dc61e194ed89434a9bdc717b545f4900",
+      "payloads_checked": 3
+    },
+    {
+      "folder": "nonlinear_ndu_policy_difference_v1",
+      "current_theory_sha256": "7ff20f216bb4f65ce0deb347278189cac8fb4c8eabfabd06f55c0bd5ecdf821b",
+      "current_theory_git": "72be141e57962410e39805ca45099da1a4921b15",
+      "original_draft_preserved": true,
+      "root_full_original_plus_exact_correction_read": true
+    },
+    {
+      "folder": "ndu_allocation_merton_structure_v1",
+      "current_theory_sha256": "4980977b77d8945db8909da5856d2a40fe45d70c75255c8d4d1bce964d98ad64",
+      "current_theory_git": "07781f9364fb7f28fd1f676697194fde6d30350e",
+      "original_draft_preserved": true,
+      "root_full_original_plus_exact_correction_read": true
+    }
+  ],
+  "root_full_read_scopes": {
+    "signed": "THEORY, INTEGER_SPEC, IMPLEMENTATION_PLAN",
+    "continuous": "THEORY, ASSUMPTIONS, IMPLEMENTATION_MAP, complete independent peer REVIEW",
+    "partition": "complete appendix",
+    "policy_difference": "corrected main and peer REVIEW; independent companion derivation not claimed root full read",
+    "merton": "corrected main and full peer REVIEW"
+  },
+  "scientific_execution": false,
+  "proof_boundaries": "Conditional local consistency and adjoints; no nonlinear PDE existence or neural global-optimum claim; no signed/native implementation execution.",
+  "peer_read_reconciliation": {
+    "first_expected_filename_READ_ZH_missing_in_combined_cat": "927765 exit1; implementation map complete, peer not read in that call",
+    "correct_actual_filename": "ndu_continuous_training_adjoint_peer_v1/PEER_REVIEW_ZH.md",
+    "complete_root_peer_read": "baa574 exit0 complete5484B source",
+    "all_read_claims_validated_before_publication": true
+  }
+}

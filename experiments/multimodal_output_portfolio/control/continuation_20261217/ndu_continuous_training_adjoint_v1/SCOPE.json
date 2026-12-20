@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.continuous_ndu_training_adjoint.static.v1",
+  "status": "STATIC_CONDITIONAL_THEOREMS_AND_IMPLEMENTATION_MAPPING_NO_SCIENCE",
+  "directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/ndu_continuous_training_adjoint_v1",
+  "payload_files": [
+    "THEORY_ZH.md",
+    "ASSUMPTIONS_ZH.md",
+    "IMPLEMENTATION_MAP_ZH.md",
+    "SCOPE.json"
+  ],
+  "previous_frozen_objects": [
+    {
+      "name": "Merton structure",
+      "git_blob": "0f36fe87f33368619266c7379ee579bb172ce78b"
+    },
+    {
+      "name": "Merton independent review",
+      "git_blob": "23cc1a6d581ae784446df316eeb06d09f42f5540"
+    },
+    {
+      "name": "Signed NDU theory",
+      "git_blob": "c33637aa10d99fb35adb7b242b56bbd767a9edd4"
+    }
+  ],
+  "claims": [
+    "Uniform controlled diffusion and finite-activity jump local consistency with o(h), not convergence.",
+    "Conditional linearization of an assumed differentiable bounded classical solution family for a fixed policy parameter direction.",
+    "Risk drift b-2*alpha*A*grad(V), discount beta+3*eta*V^2, and the stated drift/covariance/rate/terminal/encoder sources.",
+    "Finite-activity jump kernel (1-2*alpha*DeltaV)*nu, moving-map and signed-measure intensity sources.",
+    "Bounded predictable stochastic exponential has a uniform L2 bound; zero jump tilt permits absolute continuity without equivalence.",
+    "Feynman-Kac and positive adjoint occupancy are analytic representations of the sensitivity, not a new implementable policy.",
+    "Fixed-step child adjoint has the same risk-kernel and discount local limit."
+  ],
+  "explicit_assumptions_document": "ASSUMPTIONS_ZH.md",
+  "unresolved": [
+    "actual public sufficient state/kernel embedding",
+    "nonlinear solution existence and differentiability",
+    "viscosity comparison and convergence",
+    "moving first-passage/free-boundary derivatives",
+    "actual continuous neural training and HIA implementation"
+  ],
+  "peer_review": {
+    "agent": "/root/promise_finalize_v3",
+    "scope": "paper check of bounded finite-activity zero-w stochastic-exponential L2 argument and moving-map/measure derivative conditions",
+    "full_document_review": false,
+    "execution": false
+  },
+  "references": [
+    {
+      "url": "https://doi.org/10.1137/1105027",
+      "retrievals": [
+        "turn934043153search0",
+        "turn934043153search1",
+        "turn978280538view1"
+      ],
+      "read_status": "normal original publisher/MathNet record and abstract; no claim of full original article read"
+    },
+    {
+      "url": "https://doi.org/10.1137/1122033",
+      "retrieval": "turn978280538view0",
+      "read_status": "normal original publisher record; paper full text access restricted"
+    },
+    {
+      "url": "https://www.jstor.org/stable/i308291",
+      "doi": "10.1090/S0002-9947-1949-0027960-X",
+      "retrieval": "turn978280538search1",
+      "read_status": "original journal issue TOC search result for bibliographic verification; AMS PDF inaccessible; proof supplied directly"
+    }
+  ],
+  "allowed_operations": "static text preparation, local byte/metadata reading and checksums, immutable Git blob create/full-fetch",
+  "execution": {
+    "python_programs": 0,
+    "mathematical_programs": 0,
+    "candidate_import_ast_compile": 0,
+    "models": 0,
+    "solvers": 0,
+    "scientific_tests": 0,
+    "h": 0,
+    "hia": 0,
+    "git_ref_mutations": 0
+  },
+  "frozen_sources_or_results_changed": false,
+  "new_scientific_process_or_budget": false,
+  "root_sole_scientific_dispatcher": true
+}
