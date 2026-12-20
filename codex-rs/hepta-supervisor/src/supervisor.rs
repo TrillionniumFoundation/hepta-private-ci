@@ -554,6 +554,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         now: Instant,
     ) -> Result<ProductionMutationReceipt, SupervisorError> {
         self.with_slot(agent_id, |supervisor, slot| {
+            crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
             let record = supervisor.record(agent_id)?;
             let current = slot.active_release.as_ref().ok_or_else(|| {
                 SupervisorError::Invalid(format!(
