@@ -2967,6 +2967,34 @@
         "hia/fd_transfer.contract.json": "52c0d1f33fee4c6dc0161b4685dbcb7b3221f120ffb960081ced55880b8f0e9f",
         "hia/fd_transfer.provenance.json": "e9e80ba5366edbe416f3a2f2ced57f4f525e6892020f027b1cd7b7c76a29141c"
       }
+    },
+    {
+      "module": "fd_sync",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "inherited-fd-sync-v1",
+      "hia_source": "hia/fd_sync.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Supervisor restart journal staging file sync, unchanged-record file/parent confirmation and post-rename directory acknowledgement; HIA owns fsync outcome and EINTR retry. Descriptor lifetime, serialization, rename, recovery and clock remain with the existing Rust owner.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "link_feature": "fd-sync"
+        }
+      ],
+      "raw_abi_gate": "test_fd_sync_abi.py",
+      "source_revision": "fbe899af444e49824d53cee2b0a0b4c7862c4b50",
+      "source_git_blob": "0ef1eb8e8cdc4416ec1f3aa31754fc57b90eb26f",
+      "source_sha256": "1fd2618a12e3ce58199775aa83236539c714b76535eb87546ea16bc5f634a58b",
+      "additional_sources": {
+        "hia/fd_sync_syscalls.S": "d476ac6e16af3effeccf964af2d7c37aad51b41aed70535fc2d9aed78c4bcec2",
+        "hia/fd_sync.contract.json": "58d308f3045f009b48f78391283b08f318e0bacda8c7c47e4e3b172a6ce29f34",
+        "hia/fd_sync.provenance.json": "aad6565bbf70cb3d781b1b7f7fc5e5a359a4af0581109a129361f91c796ac3fe"
+      }
     }
   ]
 }

@@ -151,7 +151,10 @@ def admit(directory, build, source_root=HIA):
         platform = name in lock.get("platform_components", [])
         row = build["platform_components" if platform else "modules"][name]
         abi = row["fd_link_abi" if platform else "codex_link_abi"]
-        symbol = "codex_hia_fd_transfer_policy_v1" if platform else "codex_hia_" + name
+        platform_symbols = {"fd_transfer": "codex_hia_fd_transfer_policy_v1",
+                            "fd_sync": "codex_hia_fd_sync_policy_v1"}
+        require(not platform or name in platform_symbols, "ELF naming platform profile differs")
+        symbol = platform_symbols[name] if platform else "codex_hia_" + name
         profile = "borrowed-buffers-u32-v1" if platform else row["entry_profile"]
         profiles = {"borrowed-buffers-u32-v1": 1, "u64-pair-to-u64-v1": 2}
         require(profile in profiles and isinstance(symbol, str) and 11 <= len(symbol) <= 127 and

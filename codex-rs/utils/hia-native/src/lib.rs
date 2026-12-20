@@ -233,6 +233,9 @@ pub use exec_noise_framing::exec_noise_framing;
 #[cfg(feature = "fd-transfer")]
 pub mod fd_transfer;
 
+#[cfg(feature = "fd-sync")]
+pub mod fd_sync;
+
 #[cfg(feature = "neuron-sparse")]
 mod neuron_sparse;
 #[cfg(feature = "neuron-sparse")]
