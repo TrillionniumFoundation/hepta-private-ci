@@ -17,6 +17,9 @@ use std::path::PathBuf;
 pub mod capture;
 #[path = "native_control.rs"]
 pub mod native;
+#[path = "neuron_feature_journal.rs"]
+mod neuron;
+pub use neuron::NeuronFeatureJournalRecordV1;
 
 const MAX_RECORDS: usize = 16_384;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
@@ -176,6 +179,7 @@ pub struct DurableInferenceControl {
     records: BTreeMap<String, RequestRecord>,
     native: native::NativeJournal,
     capture: capture::NativeCaptureJournal,
+    neuron: neuron::NeuronFeatureJournal,
     capacity: usize,
     journal_bytes: u64,
     poisoned: bool,
@@ -215,6 +219,7 @@ impl DurableInferenceControl {
         let mut records = BTreeMap::new();
         let mut native = native::NativeJournal::default();
         let mut capture = capture::NativeCaptureJournal::default();
+        let mut neuron = neuron::NeuronFeatureJournal::default();
         let mut reader = BufReader::new(file.try_clone()?);
         let mut journal_bytes = 0_u64;
         let mut line = Vec::new();
@@ -246,15 +251,26 @@ impl DurableInferenceControl {
                 native.replay(json)?;
             } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
                 capture.replay(json, &native.records)?;
+            } else if let Some(json) = line.strip_prefix(neuron::JOURNAL_PREFIX) {
+                neuron.replay(json, &records)?;
             } else {
                 apply_event(&mut records, &decode_event(line)?, /*replay*/ true)?;
             }
             if records.len() + native.records.len() > capacity
                 || capture.records.len() > capacity
+                || neuron.records.len() > capacity
                 || records.keys().any(|id| native.records.contains_key(id))
             {
                 return Err(Error::CapacityExceeded);
             }
+        }
+        let reserved = capture
+            .pending_response_bytes()
+            .checked_add(neuron.pending_receipt_bytes())
+            .and_then(|bytes| bytes.checked_add(journal_bytes))
+            .ok_or(Error::ArithmeticOverflow)?;
+        if reserved > MAX_JOURNAL_BYTES {
+            return Err(Error::CapacityExceeded);
         }
         #[cfg(unix)]
         {
@@ -270,6 +286,7 @@ impl DurableInferenceControl {
             records,
             native,
             capture,
+            neuron,
             capacity,
             journal_bytes,
             poisoned: false,
@@ -473,6 +490,17 @@ impl DurableInferenceControl {
     }
 
     fn append_with_capture_budget(
+        &mut self,
+        encoded: &str,
+        pending_response_bytes: u64,
+    ) -> Result<(), Error> {
+        let reserved = pending_response_bytes
+            .checked_add(self.neuron.pending_receipt_bytes())
+            .ok_or(Error::ArithmeticOverflow)?;
+        self.append_with_reserved_bytes(encoded, reserved)
+    }
+
+    fn append_with_reserved_bytes(
         &mut self,
         encoded: &str,
         pending_response_bytes: u64,
