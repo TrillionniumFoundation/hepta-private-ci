@@ -63,6 +63,11 @@ impl Error for NativeAbiError {}
     feature = "cognitive-learned-order",
     feature = "tabular-grid-lookup",
     feature = "memory-candidate-admission",
+    feature = "intuition-distribution",
+    feature = "intuition-selection",
+    feature = "intuition-assignment",
+    feature = "prompt-portfolio-selection",
+    feature = "prompt-request-admission",
     feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
     feature = "inference-admission",
@@ -426,3 +431,27 @@ pub use artifact_lifecycle::artifact_lifecycle;
 mod objective_timestamp;
 #[cfg(feature = "objective-timestamp")]
 pub use objective_timestamp::objective_timestamp;
+#[cfg(feature = "prompt-request-admission")]
+mod prompt_request_admission;
+#[cfg(feature = "prompt-request-admission")]
+pub use prompt_request_admission::prompt_request_admission;
+
+#[cfg(feature = "prompt-portfolio-selection")]
+mod prompt_portfolio_selection;
+#[cfg(feature = "prompt-portfolio-selection")]
+pub use prompt_portfolio_selection::prompt_portfolio_selection;
+
+#[cfg(feature = "intuition-selection")]
+mod intuition_selection;
+#[cfg(feature = "intuition-selection")]
+pub use intuition_selection::intuition_selection;
+
+#[cfg(feature = "intuition-assignment")]
+mod intuition_assignment;
+#[cfg(feature = "intuition-assignment")]
+pub use intuition_assignment::intuition_assignment;
+
+#[cfg(feature = "intuition-distribution")]
+mod intuition_distribution;
+#[cfg(feature = "intuition-distribution")]
+pub use intuition_distribution::intuition_distribution;

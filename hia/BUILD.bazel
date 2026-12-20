@@ -259,3 +259,38 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-memory:__pkg__"],
 )
+
+filegroup(
+    name = "prompt_request_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/prompt_request_admission/original_constants.rs.txt",
+        "tests/fixtures/prompt_request_admission/original_optimizer.rs.txt",
+        "tests/fixtures/prompt_request_admission/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-prompt-optimizer:__pkg__"],
+)
+
+filegroup(
+    name = "intuition_selection_original_fixture",
+    srcs = [
+        "tests/fixtures/intuition_selection/original_decide_calibrated_v2.rs.txt",
+        "tests/fixtures/intuition_selection/original_decide_calibrated_with_routing.rs.txt",
+        "tests/fixtures/intuition_selection/original_select.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-intuition:__pkg__"],
+)
+
+filegroup(
+    name = "intuition_assignment_original_fixture",
+    srcs = ["tests/fixtures/intuition_assignment/original_validate_assignment.rs.txt"],
+    visibility = ["//codex-rs/hepta-intuition:__pkg__"],
+)
+
+filegroup(
+    name = "intuition_distribution_original_fixture",
+    srcs = [
+        "tests/fixtures/intuition_distribution/original_decide_calibrated_with_routing.rs.txt",
+        "tests/fixtures/intuition_distribution/original_output_distribution.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-intuition:__pkg__"],
+)

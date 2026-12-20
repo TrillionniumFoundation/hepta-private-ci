@@ -200,6 +200,21 @@ def positive_report(path, count):
             and value.get("status", "passed") == "passed", f"report did not pass: {path}")
     require(value.get("skipped", 0) == 0, f"report contains skipped checks: {path}")
     observed = value.get(count)
+    if (count == "native_calls"
+            and value.get("schema") == "codex.hia.prompt-portfolio-selection-abi.v1"):
+        # This producer preserves per-domain evidence and a separate total.
+        # Admit that existing schema without rewriting its report or allowing
+        # an arbitrary nonempty mapping to stand in for executed native calls.
+        groups = {"case", "continuation", "cross-page", "irrelevant-order",
+                  "large-capacity", "malformed", "negative-setup", "short"}
+        require(type(observed) is dict and set(observed) == groups,
+                f"invalid portfolio native call groups: {path}")
+        require(all(type(number) is int and number > 0 for number in observed.values()),
+                f"zero or invalid portfolio native call count: {path}")
+        total = value.get("native_call_total")
+        require(type(total) is int and total == sum(observed.values()),
+                f"missing or inconsistent portfolio native call total: {path}")
+        observed = total
     if count == "checks" and isinstance(observed, list):
         # Current build admission records both accepted inputs and successful
         # rejection cases. accepted=False is an expected outcome, not a failure.
@@ -756,6 +771,11 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_native_event_admission_abi.py",
                           "test_native_observation_admission_abi.py",
                           "test_knowledge_query_rules_abi.py",
+                          "test_prompt_request_admission_abi.py",
+                          "test_prompt_portfolio_selection_abi.py",
+                          "test_intuition_selection_abi.py",
+                          "test_intuition_assignment_abi.py",
+                          "test_intuition_distribution_abi.py",
                           "test_agent_run_transition_abi.py",
                           "test_cognitive_context_lease_abi.py",
                           "test_ndu_fixed_abi.py", "test_automation_interval_math_abi.py",

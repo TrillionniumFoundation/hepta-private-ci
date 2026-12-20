@@ -19,6 +19,18 @@ use codex_hepta_types::StableId;
 #[path = "calibrated_binding.rs"]
 mod binding;
 
+#[cfg(any(feature = "hia-native", test))]
+#[path = "calibrated_selection.rs"]
+mod selection;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "calibrated_assignment.rs"]
+mod assignment;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "calibrated_distribution.rs"]
+mod distribution;
+
 pub use binding::canonical_calibrated_request_digest_v1;
 pub(crate) use binding::canonical_request_digest_with_risk;
 pub use binding::decide_calibrated_v2;
@@ -362,6 +374,15 @@ fn validate_request(request: &CalibratedDecisionRequestV1) -> Result<(), Calibra
     Ok(())
 }
 
+#[cfg(feature = "hia-native")]
+fn validate_assignment(
+    request: &CalibratedDecisionRequestV1,
+    eligible: &[&CalibratedActionCandidateV1],
+) -> Result<(), CalibratedError> {
+    assignment::validate_assignment(request, eligible)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn validate_assignment(
     request: &CalibratedDecisionRequestV1,
     eligible: &[&CalibratedActionCandidateV1],
@@ -404,6 +425,15 @@ fn validate_assignment(
     Ok(())
 }
 
+#[cfg(feature = "hia-native")]
+fn select(
+    request: &CalibratedDecisionRequestV1,
+    eligible: &[&CalibratedActionCandidateV1],
+) -> Result<CalibratedDispositionV1, CalibratedError> {
+    selection::select(request, eligible)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn select(
     request: &CalibratedDecisionRequestV1,
     eligible: &[&CalibratedActionCandidateV1],
@@ -446,6 +476,22 @@ fn select(
     }
 }
 
+#[cfg(feature = "hia-native")]
+fn output_distribution(
+    request: &CalibratedDecisionRequestV1,
+    disposition: &CalibratedDispositionV1,
+) -> Result<
+    (
+        Vec<CalibratedCandidatePropensityV1>,
+        ProbabilityQ32,
+        ProbabilityQ32,
+    ),
+    CalibratedError,
+> {
+    distribution::output_distribution(request, disposition)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn output_distribution(
     request: &CalibratedDecisionRequestV1,
     disposition: &CalibratedDispositionV1,

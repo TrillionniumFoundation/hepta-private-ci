@@ -2932,6 +2932,219 @@
       "source_revision": "8802ad12424e9f388365d06720add00b8db88036",
       "source_git_blob": "79e1b66db3405489d91b54731693c0dd1d21e3d0",
       "source_sha256": "8300f41bd0045ea6d808ff9241c0f6c92812aefd8b8d669b88788f79e26bb335"
+    },
+    {
+      "module": "prompt_request_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/prompt_request_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing Prompt Optimizer validate_request admission runs before candidate framing or selection, after any original outer graph admission. The hia-native selection caller invokes it through native_portfolio_selection::execute_public; the default Rust constraints implementation retains its original call. The existing configured Agentd ObjectiveStart canonical composition reaches AgentdOwnerPortsV1::build_prompt_portfolio through canonical_continuation, then calls optimize. The host supplies its runner and invocation provider. Candidate count, selection limit, budget and both empty-digest errors retain their original priority. The separate prompt_portfolio_selection module handles the opt-in pure selection computation. Receipt assembly, currentness, durable writers and the enclosing resource budget retain their existing owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-prompt-optimizer",
+          "path": "codex-rs/hepta-prompt-optimizer",
+          "link_feature": "prompt-request-admission"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-prompt-optimizer",
+              "path": "codex-rs/hepta-prompt-optimizer"
+            }
+          ],
+          "link_feature": "prompt-request-admission"
+        }
+      ],
+      "raw_abi_gate": "test_prompt_request_admission_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "feea324da4e46b22af16614e10872a248b11800a",
+      "abi_contract": "hia/prompt_request_admission.buffer_contract.json",
+      "source_sha256": "582151bc504e543ffc2fde2d4530129093921c7bccca11fca86c1c3b2ce96c4f",
+      "source_git_blob": "00fddc900fd5000edb481713a3ad995a2737b054"
+    },
+    {
+      "module": "prompt_portfolio_selection",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/prompt_portfolio_selection.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing optimize and optimize_with_factor_graph public entries route the original pure portfolio selection into HIA under hia-native after their unchanged outer admission. HIA performs stable signed-gain/cost/full-identifier ordering, candidate validation, conflict and substitute lookup, selection, checked gain accumulation, cost and marginal-budget accounting. The configured Agentd request reaches optimize through its existing owner port; factor-graph selection remains an independent library/test entry. Typed Rust transport serializes bounded frames and reconstructs the unchanged receipt digest. The existing complete-call Agentd budget still encloses serialization, all pages, selection and receipt assembly. Default Rust remains an independent reference; no persistence or writer authority is introduced.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-prompt-optimizer",
+          "path": "codex-rs/hepta-prompt-optimizer",
+          "link_feature": "prompt-portfolio-selection"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-prompt-optimizer",
+              "path": "codex-rs/hepta-prompt-optimizer"
+            }
+          ],
+          "link_feature": "prompt-portfolio-selection"
+        }
+      ],
+      "raw_abi_gate": "test_prompt_portfolio_selection_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "feea324da4e46b22af16614e10872a248b11800a",
+      "abi_contract": "hia/prompt_portfolio_selection.buffer_contract.json",
+      "source_sha256": "2b5ae4bdd9af4d7e872e42e27bbdd7b520805f149c4d3bcee68039c822819034",
+      "source_git_blob": "2c221aa0781af99bee7ad6277560c39a2fe910b2"
+    },
+    {
+      "module": "intuition_selection",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_selection.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing calibrated::select call after request validation, stable eligible filtering, assignment validation and risk routing. Deterministic score/confidence/ID ties and CounterBased cumulative selection retain the original semantics; host validation, randomness, distribution and complete receipt assembly remain in place. Configured Agentd canonical composition reaches AgentdOwnerPortsV1::decide_intuition through canonical_continuation and preserves its objective guard, budget and receipt binding. Intelligence shadow/qualification APIs also reach the same selector through their existing V2/V3/V4 calls. No runner/provider default or durable writer is changed.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-selection"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-selection"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-selection"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_selection_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "b28db7b3f34155bb0a78eccde992d699ff9600e9",
+      "abi_contract": "hia/intuition_selection.buffer_contract.json",
+      "source_sha256": "5a2cbb1bfb9a08dc233bc50798c1576024e51e99a1ece775e102fdb342cfc0c1",
+      "source_git_blob": "2b8b274b85fe1e9a9c58049b1d7ba5be9e0e7043"
+    },
+    {
+      "module": "intuition_assignment",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_assignment.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing calibrated::validate_assignment call after validate_request and the stable eligible filter, before risk and empty-eligible routing. HIA preserves deterministic early success and CounterBased full-stream/draw/first-ineligible-candidate/normalization error order. The host transports bounded original probabilities and membership flags, then maps an admitted error index to the original StableId string. Configured Agentd canonical_continuation reaches AgentdOwnerPortsV1::decide_intuition with its unchanged objective guard, budget and receipt binding; existing Intelligence shadow/qualification V2/V3/V4 paths retain their position. No randomness generation, provider default, authoritative owner or durable writer changes.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-assignment"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-assignment"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-assignment"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_assignment_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "cc314288b34383e0f1a16e958c566d3fb789bdff",
+      "abi_contract": "hia/intuition_assignment.buffer_contract.json",
+      "source_sha256": "68dcb92bba8b05f48b8854487aa2c64f435676a3aacca8bbfae3f500c36c6ee3",
+      "source_git_blob": "38c7909b2baae2c391ec5c2c2d5ce4cd640eec5d"
+    },
+    {
+      "module": "intuition_distribution",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_distribution.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing calibrated::output_distribution call after request/assignment validation and disposition routing. HIA preserves original candidate order and complete StableId equality, deterministic matches, CounterBased unmodified masses and slow-path dominance. The typed host transports the bounded source and admits its complete echo/result. Existing Agentd canonical owner and Intelligence shadow/qualification call paths retain their guards, budget, receipt binding, authority and single writer. Provider defaults are unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-distribution"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-distribution"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-distribution"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_distribution_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "f17cc3907ca5c059cfe6311326e08b9b87607048",
+      "abi_contract": "hia/intuition_distribution.buffer_contract.json",
+      "source_sha256": "4ffefb3cc53d86e384fc4810c8529749b6d55484b6cd91b3d0f6f0d7745d35c8",
+      "source_git_blob": "078ac86d9b6d4759d7a0fcee56768aacbc4060af"
     }
   ],
   "platform_components": [
