@@ -8,7 +8,12 @@ The complete population must still have the adoption's resulting versions.
 import json
 
 from .component_types import (
-    CellError, GroupQualification, Partition, _bounded_json, _hex, digest,
+    CellError,
+    GroupQualification,
+    Partition,
+    _bounded_json,
+    _hex,
+    digest,
 )
 from .group_adoption import _population_snapshot
 
@@ -22,9 +27,13 @@ def rollback_group(owner, members, adoption_digest, expected_population_digest):
     """
     _hex(adoption_digest)
     _hex(expected_population_digest)
-    if type(members) is not tuple or not 2 <= len(members) <= 3 or any(
-        type(item) is not tuple or len(item) != 2 or type(item[0]) is not Partition
-        for item in members
+    if (
+        type(members) is not tuple
+        or not 2 <= len(members) <= 3
+        or any(
+            type(item) is not tuple or len(item) != 2 or type(item[0]) is not Partition
+            for item in members
+        )
     ):
         raise CellError("group rollback requires two or three explicit members")
     identities = tuple(owner._identity(component) for _, component in members)
@@ -66,11 +75,16 @@ def rollback_group(owner, members, adoption_digest, expected_population_digest):
             tuple(tuple(member) for member in record["members"]),
             record["evaluation_digest"],
         )
-        if qualification.digest != adoption_digest or adopted["group_digest"] != adoption_digest:
+        if (
+            qualification.digest != adoption_digest
+            or adopted["group_digest"] != adoption_digest
+        ):
             raise CellError("retained group adoption identity differs")
         bound = {member[0]: member for member in qualification.members}
         if target_members != sorted([key, member[1]] for key, member in bound.items()):
-            raise CellError("rollback targets differ from the original source combination")
+            raise CellError(
+                "rollback targets differ from the original source combination"
+            )
         current = _population_snapshot(owner)
         if current["digest"] != expected_population_digest:
             raise CellError("group rollback belongs to a stale population snapshot")
@@ -82,29 +96,48 @@ def rollback_group(owner, members, adoption_digest, expected_population_digest):
             if member is not None:
                 if version["identity"] != member[2] or version["logical_epoch"] < 1:
                     raise CellError("adopted member is no longer current")
-                original.update(identity=member[1], logical_epoch=version["logical_epoch"] - 1)
-                target.update(identity=member[1], logical_epoch=version["logical_epoch"] + 1)
+                original.update(
+                    identity=member[1], logical_epoch=version["logical_epoch"] - 1
+                )
+                target.update(
+                    identity=member[1], logical_epoch=version["logical_epoch"] + 1
+                )
             source_versions.append(original)
             target_versions.append(target)
-        reconstructed = dict(population_digest=current["population_digest"], versions=source_versions)
+        reconstructed = dict(
+            population_digest=current["population_digest"], versions=source_versions
+        )
         if digest(reconstructed) != qualification.source_population_digest:
             raise CellError("population has changed since the original group adoption")
         checkpoints = {}
         for (part, component), identity in zip(members, identities):
             checkpoints[part.digest] = owner._transition(
-                part, component, identity, bound[part.digest][2], "rollback",
+                part,
+                component,
+                identity,
+                bound[part.digest][2],
+                "rollback",
                 _transaction_open=True,
             )
-        if any(owner._identity(component) != identity
-               for (_, component), identity in zip(members, identities)):
+        if any(
+            owner._identity(component) != identity
+            for (_, component), identity in zip(members, identities)
+        ):
             raise CellError("rollback component changed during transition")
-        expected = dict(population_digest=current["population_digest"], versions=target_versions)
+        expected = dict(
+            population_digest=current["population_digest"], versions=target_versions
+        )
         after = _population_snapshot(owner)
         if after["digest"] != digest(expected):
-            raise CellError("rollback did not preserve the complete population combination")
+            raise CellError(
+                "rollback did not preserve the complete population combination"
+            )
         receipt = dict(
-            schema="hepta.cell.group-rollback.v1", rollback_digest=rollback_digest,
-            request=request, population_after=after, checkpoints=checkpoints,
+            schema="hepta.cell.group-rollback.v1",
+            rollback_digest=rollback_digest,
+            request=request,
+            population_after=after,
+            checkpoints=checkpoints,
             state_semantics="reset; budgets and consumed observations retained",
         )
         # Each successful rollback consumes at least two bounded history rows.

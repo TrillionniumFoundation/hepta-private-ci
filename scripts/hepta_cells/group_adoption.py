@@ -8,7 +8,12 @@ or turn individual rollback into a group rollback.
 import json
 
 from .component_types import (
-    CellError, ComponentIdentity, GroupQualification, Partition, _bounded_json, digest,
+    CellError,
+    ComponentIdentity,
+    GroupQualification,
+    Partition,
+    _bounded_json,
+    digest,
 )
 
 
@@ -107,12 +112,19 @@ def adopt_group(owner, members, qualification: GroupQualification):
         if previous is not None:
             owner.db.commit()
             return previous
-        if _population_snapshot(owner)["digest"] != expected["source_population_digest"]:
+        if (
+            _population_snapshot(owner)["digest"]
+            != expected["source_population_digest"]
+        ):
             raise CellError("joint evaluation belongs to a stale population snapshot")
         checkpoints = {}
         for (partition, component), identity in zip(members, identities):
             checkpoints[partition.digest] = owner._transition(
-                partition, component, identity, bound[partition.digest][1], "adopt",
+                partition,
+                component,
+                identity,
+                bound[partition.digest][1],
+                "adopt",
                 _transaction_open=True,
             )
         if any(
@@ -121,8 +133,10 @@ def adopt_group(owner, members, qualification: GroupQualification):
         ):
             raise CellError("group candidate changed during transition")
         receipt = dict(
-            schema="hepta.cell.group-adoption.v1", group_digest=group_digest,
-            qualification=expected, checkpoints=checkpoints,
+            schema="hepta.cell.group-adoption.v1",
+            group_digest=group_digest,
+            qualification=expected,
+            checkpoints=checkpoints,
         )
         # Each retained group consumes at least two bounded history rows.
         owner.db.execute(
@@ -134,4 +148,3 @@ def adopt_group(owner, members, qualification: GroupQualification):
     except BaseException:
         owner.db.rollback()
         raise
-
