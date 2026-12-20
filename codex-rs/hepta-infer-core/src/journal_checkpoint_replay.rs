@@ -221,13 +221,13 @@ pub(super) fn read(
             material.replay(json, &native.records)?;
             None
         } else if let Some(json) = line.strip_prefix(neuron::JOURNAL_PREFIX) {
-            if count as u64 > neuron::MAX_FRAME_BYTES {
-                return Err(Error::CapacityExceeded);
-            }
             if feature::is_legacy_event(json)? {
                 features.replay(json, &records)?;
                 None
             } else {
+                if count as u64 > neuron::MAX_FRAME_BYTES {
+                    return Err(Error::CapacityExceeded);
+                }
                 Some((ReplayFamily::Neuron, neuron.replay(json)?))
             }
         } else if let Some(json) = line.strip_prefix(generation::JOURNAL_PREFIX) {
@@ -251,7 +251,7 @@ pub(super) fn read(
         if let Some((family, request_id)) = changed {
             conflicts.check(family, &request_id, &records, &native, &neuron, &generation)?;
         }
-        if !features.records.is_empty() || !generation.records.is_empty() {
+        if !features.is_empty() || !generation.records.is_empty() {
             let committed_and_reserved = budget_io::combined_bytes(
                 journal_bytes,
                 capture
@@ -267,8 +267,7 @@ pub(super) fn read(
             }
         }
     }
-    if !features.records.is_empty() || !neuron.records.is_empty() || !generation.records.is_empty()
-    {
+    if !features.is_empty() || !neuron.records.is_empty() || !generation.records.is_empty() {
         let committed_and_reserved = budget_io::combined_bytes(
             journal_bytes,
             capture

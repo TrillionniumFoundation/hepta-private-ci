@@ -183,7 +183,7 @@ impl DurableInferenceControl {
             if !self.capture.records.is_empty()
                 || !self.material.records.is_empty()
                 || !self.neuron.records.is_empty()
-                || !self.features.records.is_empty()
+                || !self.features.is_empty()
             {
                 self.poisoned = true;
                 return Err(Error::CorruptJournal(
@@ -222,6 +222,7 @@ impl DurableInferenceControl {
             && self.material.pending_completion_bytes()
                 == replayed.material.pending_completion_bytes()
             && self.features.records == replayed.features.records
+            && self.features.complete.records == replayed.features.complete.records
             && self.features.pending_response_bytes() == replayed.features.pending_response_bytes()
             && self.neuron.records == replayed.neuron.records
             && self.neuron.reservation_owners == replayed.neuron.reservation_owners

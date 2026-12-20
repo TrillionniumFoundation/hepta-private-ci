@@ -98,7 +98,7 @@ fn deterministic_and_shadow_only_with_v2_competition() {
 #[test]
 fn full_gate_matches_v2_with_zero_temporal_decay() {
     let mut cfg = config();
-    &mut cfg.gates.fill(TemporalGateV3 {
+    cfg.gates.fill(TemporalGateV3 {
         bias_q24: Q,
         input_gain_q24: 0,
         change_gain_q24: 0,
@@ -119,7 +119,7 @@ fn full_gate_matches_v2_with_zero_temporal_decay() {
 #[test]
 fn zero_gate_retains_temporal_state_but_binds_original_input() {
     let mut cfg = config();
-    &mut cfg.gates.fill(TemporalGateV3 {
+    cfg.gates.fill(TemporalGateV3 {
         bias_q24: 0,
         input_gain_q24: 0,
         change_gain_q24: 0,

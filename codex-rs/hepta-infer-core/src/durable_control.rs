@@ -48,6 +48,8 @@ pub mod generation;
 
 #[path = "native_capture_journal.rs"]
 pub mod capture;
+#[path = "neuron_feature_request_journal.rs"]
+mod complete_feature;
 #[path = "neuron_feature_journal.rs"]
 pub mod feature;
 #[path = "neuron_feature_readback.rs"]
@@ -58,6 +60,7 @@ pub mod material;
 pub mod native;
 #[path = "neuron_control.rs"]
 pub mod neuron;
+pub use complete_feature::NeuronFeatureJournalRecordV1;
 pub use feature_readback::NeuronFeatureRecordQuery;
 
 #[cfg(feature = "qualification-owned-file-read")]

@@ -14,6 +14,7 @@ use super::Error;
 use super::RequestRecord;
 use super::RequestState;
 use super::TerminalObservation;
+use super::complete_feature;
 use crate::NeuronFeatureReceiptV1;
 use crate::NeuronFeatureRequestV1;
 use crate::NeuronFeatureRequestViewV1;
@@ -53,6 +54,7 @@ pub struct NeuronFeatureRecordV1 {
 #[derive(Debug, Default)]
 pub(super) struct NeuronFeatureJournal {
     pub(super) records: BTreeMap<String, NeuronFeatureRecordV1>,
+    pub(super) complete: complete_feature::NeuronFeatureJournal,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -124,6 +126,14 @@ impl DurableInferenceControl {
     ) -> Result<Option<&NeuronFeatureRecordV1>, Error> {
         self.require_feature_writer()?;
         neuron_feature_request_digest_v1(request).map_err(|_| Error::FeatureContract)?;
+        if self
+            .features
+            .complete
+            .records
+            .contains_key(request.request_id.as_str())
+        {
+            return Err(Error::Conflict);
+        }
         let Some(record) = self.features.records.get(request.request_id.as_str()) else {
             return Ok(None);
         };
@@ -178,8 +188,8 @@ impl DurableInferenceControl {
     }
 }
 
-/// The two retained V1 encodings share a prefix. Probe only their discriminator;
-/// the selected complete decoder still rejects duplicate and unknown fields.
+/// The retained feature profiles and Neuron owner share a prefix. Probe only
+/// their discriminator; the selected decoder rejects duplicate and unknown fields.
 pub(super) fn is_legacy_event(json: &str) -> Result<bool, Error> {
     #[derive(Deserialize)]
     struct Format {
@@ -191,12 +201,17 @@ pub(super) fn is_legacy_event(json: &str) -> Result<bool, Error> {
 }
 
 impl NeuronFeatureJournal {
+    pub(super) fn is_empty(&self) -> bool {
+        self.records.is_empty() && self.complete.records.is_empty()
+    }
+
     pub(super) fn pending_response_bytes(&self) -> u64 {
         self.records
             .values()
             .filter(|record| record.receipt.is_none())
             .count() as u64
             * MAX_EVENT_BYTES as u64
+            + self.complete.pending_receipt_bytes()
     }
 
     pub(super) fn replay(
@@ -204,6 +219,9 @@ impl NeuronFeatureJournal {
         json: &str,
         controls: &BTreeMap<String, RequestRecord>,
     ) -> Result<(), Error> {
+        if complete_feature::is_event(json)? {
+            return self.complete.replay(json, controls, &self.records);
+        }
         if json.len() + JOURNAL_PREFIX.len() + 1 > MAX_EVENT_BYTES {
             return Err(Error::CapacityExceeded);
         }
@@ -242,7 +260,7 @@ impl NeuronFeatureJournal {
                     admitted_at_ms: *admitted_at_ms,
                 };
                 let id = dispatch.request.request_id.as_str().to_string();
-                if self.records.contains_key(&id) {
+                if self.records.contains_key(&id) || self.complete.records.contains_key(&id) {
                     return Err(Error::Conflict);
                 }
                 let control = controls.get(&id).ok_or(Error::RequestNotFound)?;
@@ -310,6 +328,12 @@ impl NeuronFeatureJournal {
             .records
             .get(request_id)
             .and_then(|record| record.receipt.as_ref())
+            .or_else(|| {
+                self.complete
+                    .records
+                    .get(request_id)
+                    .and_then(|record| record.receipt.as_ref())
+            })
         else {
             return Ok(());
         };
