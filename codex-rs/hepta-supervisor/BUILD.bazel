@@ -3,6 +3,7 @@ load("@crates//:defs.bzl", "RESOLVED_PLATFORMS", "all_crate_deps")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
 load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS", "codex_rust_crate", "workspace_root_test")
 load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
+load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
 
 codex_rust_crate(
     name = "hepta-supervisor",
@@ -65,6 +66,31 @@ _CRATE_DATA = DEP_DATA[package_name()]
 _LIB_SOURCES = glob(
     ["src/**/*.rs"],
     exclude = _CRATE_DATA["binaries"].values(),
+)
+
+# Agentd's read-only journal fixtures must keep the Eval/Neuron crate identity.
+# Keep this separate from the Supervisor unit/authority qualification variants:
+# the ordinary Supervisor's own features remain empty on this dependency edge.
+_OWNED_FILE_READ_TEST_DEPENDENCIES = {
+    "//codex-rs/hepta-intelligence-eval": "//codex-rs/hepta-intelligence-eval:hepta-intelligence-eval-test-lib",
+}
+
+rust_library(
+    name = "hepta-supervisor-owned-file-read-test-lib",
+    testonly = True,
+    srcs = _LIB_SOURCES,
+    aliases = crate_aliases(
+        _CRATE_DATA,
+        RESOLVED_PLATFORMS,
+        replacements = _OWNED_FILE_READ_TEST_DEPENDENCIES,
+    ),
+    crate_features = [],
+    crate_name = "codex_hepta_supervisor",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    rustc_env = {"BAZEL_PACKAGE": package_name()},
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+    deps = rust_test_dependencies(_OWNED_FILE_READ_TEST_DEPENDENCIES),
 )
 
 _QUALIFICATION_FEATURES = [

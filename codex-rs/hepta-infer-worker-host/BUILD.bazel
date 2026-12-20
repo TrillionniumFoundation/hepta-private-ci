@@ -1,4 +1,9 @@
+load("@crates//:data.bzl", "DEP_DATA")
+load("@crates//:defs.bzl", "RESOLVED_PLATFORMS")
+load("@rules_rust//rust:defs.bzl", "rust_library")
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
+load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
 
 codex_rust_crate(
     name = "hepta-infer-worker-host",
@@ -14,6 +19,38 @@ codex_rust_crate(
         "//codex-rs/cli:codex",
         "//codex-rs/linux-sandbox:codex-linux-sandbox",
     ],
+)
+
+# Agentd's fixtures need the same Neuron/InferCore types through this dev edge.
+# Do not reuse this crate's unit-test library: its separate client test-support
+# dependency is not part of Agentd's ordinary client graph.
+_OWNED_FILE_READ_TEST_DEPENDENCIES = {
+    "//codex-rs/hepta-agentd": "//codex-rs/hepta-agentd:hepta-agentd-test-lib",
+    "//codex-rs/hepta-infer-core": "//codex-rs/hepta-infer-core:hepta-infer-core-test-lib",
+    "//codex-rs/hepta-neuron": "//codex-rs/hepta-neuron:hepta-neuron-test-lib",
+}
+
+_OWNED_FILE_READ_CRATE_DATA = DEP_DATA[package_name()]
+
+rust_library(
+    name = "hepta-infer-worker-host-owned-file-read-test-lib",
+    testonly = True,
+    srcs = glob(
+        ["src/**/*.rs"],
+        exclude = _OWNED_FILE_READ_CRATE_DATA["binaries"].values(),
+    ),
+    aliases = crate_aliases(
+        _OWNED_FILE_READ_CRATE_DATA,
+        RESOLVED_PLATFORMS,
+        replacements = _OWNED_FILE_READ_TEST_DEPENDENCIES,
+    ),
+    crate_features = [],
+    crate_name = "codex_hepta_infer_worker_host",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    rustc_env = {"BAZEL_PACKAGE": package_name()},
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+    deps = rust_test_dependencies(_OWNED_FILE_READ_TEST_DEPENDENCIES),
 )
 
 # The Agentd MEM15 test parent uses the same retained-child implementation.
