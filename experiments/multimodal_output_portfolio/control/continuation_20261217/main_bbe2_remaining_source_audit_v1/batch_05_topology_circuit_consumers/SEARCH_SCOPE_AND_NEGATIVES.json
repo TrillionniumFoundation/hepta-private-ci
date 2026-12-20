@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.bbe2.topology-circuit-search-scope.v1",
+  "fixed_commit": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+  "indexed_search_commit": "a7c6c37848ffaddba8f4addd808c4a97945b3975",
+  "search_use": "path discovery only; all new files fetched at fixed bbe2",
+  "queries": [
+    "CellSplitExecutionOwnerV1",
+    "propose_agentd_topology_plasticity_v1",
+    "CellSplitMigrationOwnerV1",
+    "ProductionTargetHostRuntime",
+    "start_circuit_run_v2",
+    "RuntimeTopologyMigrationOwnerV1"
+  ],
+  "resolved_reader_negatives": [
+    {
+      "kind": "incorrect_symbol_query",
+      "before": "start_circuit_v2_run",
+      "after": "start_circuit_run_v2",
+      "absence_not_inferred": true
+    },
+    {
+      "kind": "large_search_display_truncated",
+      "source": {
+        "query_batch": [
+          "CellSplitMigrationOwnerV1",
+          "ProductionTargetHostRuntime",
+          "start_circuit_run_v2",
+          "RuntimeTopologyMigrationOwnerV1"
+        ],
+        "scope": "discovery_only_not_fixed_source_semantic_coverage",
+        "corrected_by": "path-only output of preserved structured responses"
+      },
+      "resolution": "Preserved structured response and printed paths only; fixed full files read independently."
+    },
+    {
+      "kind": "tool_aborted_before_dispatch",
+      "action": "first attempt to prepare batch05 ledger and source copies",
+      "resolution": "Recreated from preserved original strings, then complete saved-text identity reader verified all22 against fixed tree; no repository execution."
+    }
+  ],
+  "no_new_product_patch": true,
+  "tests_executed": false,
+  "ref_updated": false
+}

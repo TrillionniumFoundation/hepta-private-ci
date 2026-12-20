@@ -1,0 +1,38 @@
+{
+  "request": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -B -u /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_constant_head_v1/search_constant_head.py < /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_constant_head_v1/INPUT.json",
+    "login": false,
+    "max_output_tokens": 3500,
+    "shell": "bash",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "yield_time_ms": 1000
+  },
+  "root_review": {
+    "source_full_read_lines": 488,
+    "source_input_and_three_saved_input_pins": 5,
+    "output_absent_before_launch": true,
+    "P19_box4_exact_real_construction_reviewed": true
+  },
+  "start": {
+    "chunk_id": "c405ec",
+    "wall_time_seconds": 1.001419792,
+    "session_id": 11770,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal": {
+    "chunk_id": "063a6e",
+    "wall_time_seconds": 0.000019549,
+    "exit_code": 0,
+    "original_token_count": 109,
+    "output": "{\"bytes\": 217065, \"exit_code\": 0, \"files\": 7, \"primary\": {\"counts\": {\"SLSQP_entered\": 3, \"SLSQP_returned\": 3, \"checks\": 42867, \"constraint_calls\": 68, \"exact_candidates\": 6, \"fraction_operations\": 159442, \"iteration_callbacks\": 31, \"objective_calls\": 34}, \"exit_code\": 0, \"reason\": null, \"status\": \"BOUNDED_CONSTANT_HEAD_MENU_COMPLETE\"}, \"publication_complete\": true, \"reason\": null, \"status\": \"BOUNDED_CONSTANT_HEAD_MENU_COMPLETE\"}\n"
+  },
+  "postcheck": {
+    "chunk_id": "fe7256",
+    "wall_time_seconds": 0.263877348,
+    "exit_code": 0,
+    "original_token_count": 1066,
+    "output": "{\"result\": {\"counts\": {\"SLSQP_entered\": 3, \"SLSQP_returned\": 3, \"checks\": 42867, \"constraint_calls\": 68, \"exact_candidates\": 6, \"fraction_operations\": 159442, \"iteration_callbacks\": 31, \"objective_calls\": 34}, \"exit_code\": 0, \"no_witness_means_infeasibility\": false, \"normal_exit0_full_seven_required\": true, \"reason\": null, \"result\": {\"SLSQP_proposal_calls\": 3, \"actual_F32_or_deployed_policy\": null, \"actual_float_gate\": null, \"best_exact_tau_index\": 3, \"exact_binary64_margin_feasible_indices\": [], \"infeasibility_or_global_optimum\": null, \"kappa_or_generator_modified\": false, \"new_exp_log_atanh_rank_LP_DP_calls\": 0, \"new_neural_or_saved_tree_forward_backward_calls\": 0, \"original_floor_feasible_indices\": [], \"schema\": \"hepta.constant-head-search.result.v1\", \"shared115_exact_real_constant_subclass\": true}, \"schema\": \"hepta.constant-head-search.final-result.v1\", \"status\": \"BOUNDED_CONSTANT_HEAD_MENU_COMPLETE\"}, \"files\": 7, \"bytes\": 217065, \"CPU_seconds\": 4.814472185, \"wall_seconds\": 4.675481218997447, \"runtime\": {\"affinity_effective\": [0], \"affinity_is_not_observed_thread_count\": true, \"alarm_seconds\": 45, \"cgroup\": false, \"executable\": \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3\", \"external_watchdog\": false, \"limits\": {\"AS\": {\"effective\": [536870912, 536870912], \"inherited\": [-1, -1]}, \"CPU\": {\"effective\": [30, 31], \"inherited\": [-1, -1]}, \"FSIZE\": {\"effective\": [1048576, 1048576], \"inherited\": [-1, -1]}, \"NOFILE\": {\"effective\": [64, 64], \"inherited\": [16384, 16384]}}, \"nice\": 15, \"numpy\": \"2.3.5\", \"python\": \"3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]\", \"scipy\": \"1.17.0\", \"thread_environment_before\": {\"BLIS_NUM_THREADS\": null, \"MKL_NUM_THREADS\": null, \"NUMEXPR_NUM_THREADS\": null, \"OMP_NUM_THREADS\": null, \"OPENBLAS_NUM_THREADS\": null, \"VECLIB_MAXIMUM_THREADS\": null}, \"thread_environment_effective\": {\"BLIS_NUM_THREADS\": \"1\", \"MKL_NUM_THREADS\": \"1\", \"NUMEXPR_NUM_THREADS\": \"1\", \"OMP_NUM_THREADS\": \"1\", \"OPENBLAS_NUM_THREADS\": \"1\", \"VECLIB_MAXIMUM_THREADS\": \"1\"}, \"work_wall_clock_begins_at_source_module_entry\": true}, \"table\": [{\"index\": 0, \"name\": \"uniform:seed\", \"q\": [0.2, 0.2, 0.2, 0.2, 0.2], \"tau\": -0.09982283742010084, \"tau_exact\": [\"-249488757124394270430588915747767\", \"2499315422927017785190086030131200\"], \"quality_pass\": 11, \"feasible\": false, \"margin_min\": -3.3122307976499424e-06}, {\"index\": 1, \"name\": \"common_saved_node_table_not_full_baseline:seed\", \"q\": [0.1875, 0.125, 0.125, 0.1875, 0.375], \"tau\": -0.04312865467759327, \"tau_exact\": [\"-3777658423101858612987835\", \"87590453524266179423633408\"], \"quality_pass\": 31, \"feasible\": false, \"margin_min\": -7.507664476253124e-07}, {\"index\": 2, \"name\": \"coupled_root_average:seed\", \"q\": [0.09144816804415948, 0.1045082486426526, 0.10008022243235266, 0.09144816804415432, 0.612515192836681], \"tau\": -0.07000748086269351, \"tau_exact\": [\"-52119088583763297067357762859814844132312184674521055167213870173\", \"744478846281943427649482001575011004853686331169167513148509388800\"], \"quality_pass\": 29, \"feasible\": false, \"margin_min\": -1.6256128761164552e-06}, {\"index\": 3, \"name\": \"uniform:returned\", \"q\": [0.5579935153844735, 0.10682137498603704, 0.1166396842642489, 0.12996681929237308, 0.08857860607286748], \"tau\": -0.008845825946068699, \"tau_exact\": [\"-26632312890527826942464943940247651\", \"3010720881566053957730729980896215040\"], \"quality_pass\": 19, \"feasible\": false, \"margin_min\": -3.681660139408197e-07}, {\"index\": 4, \"name\": \"common_saved_node_table_not_full_baseline:returned\", \"q\": [0.5579935153844627, 0.10682137498604818, 0.11663968426424615, 0.129966819292365, 0.08857860607287793], \"tau\": -0.008845825946075747, \"tau_exact\": [\"-106529251562196188824670072722103693\", \"12042883526264215830922919923584860160\"], \"quality_pass\": 19, \"feasible\": false, \"margin_min\": -3.681660139410819e-07}, {\"index\": 5, \"name\": \"coupled_root_average:returned\", \"q\": [0.5579935153841472, 0.10682137498612213, 0.1166396842643249, 0.12996681929243745, 0.08857860607296833], \"tau\": -0.008845825946160053, \"tau_exact\": [\"-66377967077778467563978375495792455573251950831313350925978739719869\", \"7503874424139324751804229306978625570153351195532770235616098621849600\"], \"quality_pass\": 19, \"feasible\": false, \"margin_min\": -3.6816601394283347e-07}]}\n"
+  }
+}
+

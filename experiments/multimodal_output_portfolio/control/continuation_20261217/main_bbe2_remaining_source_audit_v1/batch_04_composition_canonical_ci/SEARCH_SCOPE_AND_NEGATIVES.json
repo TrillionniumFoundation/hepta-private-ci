@@ -1,0 +1,285 @@
+{
+  "schema": "hepta.bbe2.composition-canonical-ci-search-scope.v1",
+  "source_commit": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+  "searches": [
+    {
+      "query": "AgentdIntelligenceInvocationProviderV1",
+      "results": [
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-agentd/src/config.rs",
+          "path": "codex-rs/hepta-agentd/src/config.rs",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-agentd/src/config.rs",
+          "display_title": "codex-rs/hepta-agentd/src/config.rs",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "    intelligence_invocation_provider:\n        Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,\n}",
+              "matches": [
+                {
+                  "text": "AgentdIntelligenceInvocationProviderV1",
+                  "indices": [
+                    79,
+                    117
+                  ]
+                }
+              ]
+            },
+            {
+              "property": "content",
+              "fragment": "        mut self,\n        provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,\n    ) -> Result<Self, AgentdError> {",
+              "matches": [
+                {
+                  "text": "AgentdIntelligenceInvocationProviderV1",
+                  "indices": [
+                    62,
+                    100
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-agentd/src/lib.rs",
+          "path": "codex-rs/hepta-agentd/src/lib.rs",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-agentd/src/lib.rs",
+          "display_title": "codex-rs/hepta-agentd/src/lib.rs",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "pub use evidence_frontier::EvidenceRecoveryFrontierV1;\npub use evidence_frontier::evidence_recovery_frontier_signing_bytes;\npub use evidence_host::kernel_evidence_claims;\npub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;\npub use intelligence_ingress::AgentdIntelligenceInvocationV1;\npub use intelligence_ingress::AgentdIntuitionProductInvocationV1;\npub use intelligence_product::AgentdEvaluationBindingV1;",
+              "matches": [
+                {
+                  "text": "AgentdIntelligenceInvocationProviderV1",
+                  "indices": [
+                    201,
+                    239
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-agentd/src/state.rs",
+          "path": "codex-rs/hepta-agentd/src/state.rs",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-agentd/src/state.rs",
+          "display_title": "codex-rs/hepta-agentd/src/state.rs",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "    pub(crate) intelligence_product:\n        std::sync::OnceLock<Arc<crate::AgentdIntelligenceProductRunnerV1>>,\n    pub(crate) intelligence_invocation:\n        std::sync::OnceLock<Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,\n    pub(crate) cognitive_ranker: std::sync::OnceLock<Arc<crate::PinnedCognitiveRanker>>,\n    pub(crate) cognitive_retrieval_context:\n        std::sync::OnceLock<Arc<dyn crate::CurrentMemoryRetrievalContext>>,",
+              "matches": [
+                {
+                  "text": "AgentdIntelligenceInvocationProviderV1",
+                  "indices": [
+                    196,
+                    234
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+          "path": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+          "display_title": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "/// their authoritative owners. Request/wire callers cannot provide this object\n/// and therefore cannot substitute policy, model, artifact, trust, currentness,\n/// signer evidence, or learning-ledger predecessor inputs.\npub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {\n    fn build(\n        &self,\n        identity: &AgentdIdentity,",
+              "matches": [
+                {
+                  "text": "AgentdIntelligenceInvocationProviderV1",
+                  "indices": [
+                    231,
+                    269
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/docs/modules/intelligence.control/IMPLEMENTATION_MAP.json",
+          "path": "docs/modules/intelligence.control/IMPLEMENTATION_MAP.json",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/docs/modules/intelligence.control/IMPLEMENTATION_MAP.json",
+          "display_title": "docs/modules/intelligence.control/IMPLEMENTATION_MAP.json",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "    \"currentnessVerifier\": \"IntelligenceAuthorityVerifierV1\"\n  },\n  \"repositoryControlledGaps\": [\n    \"Provision a host-owned AgentdIntelligenceInvocationProviderV1 through AgentdConfig::with_intelligence_invocation_provider. config.rs defaults this provider to None and main.rs installs only the optional runner. The existing source route is state_control.rs::ObjectiveStart -> objective_runtime.rs::submit -> state.rs::start_canonical_intelligence -> intelligence_product_runner.rs::prepare_for_run_start; it does not establish default CLI execution or production qualification.\",\n    \"Complete durable product Decision/Outcome append and process-loss reconciliation, then exercise the daemon-prepared binding through the physical App Server caller; the authenticated ObjectiveStart-to-canonical-run route is now source-wired.\",\n    \"Make ambiguous Decision/Outcome append recovery survive Agentd process loss; PendingIntelligenceLedgerAppendV1 is currently only an in-memory replay object.\",\n    \"Obtain current exact-head and deterministic synthetic-merge green receipts for this candidate; prior candidate receipts are provenance only.\",",
+              "matches": [
+                {
+                  "text": "AgentdIntelligenceInvocationProviderV1",
+                  "indices": [
+                    126,
+                    164
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "discovery only; indexed revision is not fixed bbe2; empty results do not prove absence"
+    },
+    {
+      "query": "run_authorized NeuronMicrobatchHost",
+      "results": [],
+      "scope": "discovery only; indexed revision is not fixed bbe2; empty results do not prove absence"
+    },
+    {
+      "query": "SharedEncoderPoolV1",
+      "results": [],
+      "scope": "discovery only; indexed revision is not fixed bbe2; empty results do not prove absence"
+    },
+    {
+      "query": "CellCircuitRoutePolicyV1",
+      "results": [
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/qualification/cell_circuit_route_20261208/native_profile.rs",
+          "path": "qualification/cell_circuit_route_20261208/native_profile.rs",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/qualification/cell_circuit_route_20261208/native_profile.rs",
+          "display_title": "qualification/cell_circuit_route_20261208/native_profile.rs",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "use codex_hepta_intelligence::CellCircuitBranchV1;\nuse codex_hepta_intelligence::CellCircuitRoutePolicyV1;\nuse codex_hepta_neuron::canonical_cell_head_digest_v1;",
+              "matches": [
+                {
+                  "text": "CellCircuitRoutePolicyV1",
+                  "indices": [
+                    81,
+                    105
+                  ]
+                }
+              ]
+            },
+            {
+              "property": "content",
+              "fragment": "    pub branches: Vec<CellCircuitBranchV1>,\n    pub policy: CellCircuitRoutePolicyV1,\n    pub abstain_edge: StableId,",
+              "matches": [
+                {
+                  "text": "CellCircuitRoutePolicyV1",
+                  "indices": [
+                    60,
+                    84
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-intelligence/src/lib.rs",
+          "path": "codex-rs/hepta-intelligence/src/lib.rs",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-intelligence/src/lib.rs",
+          "display_title": "codex-rs/hepta-intelligence/src/lib.rs",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "pub use cell_circuit_route::CellCircuitBranchV1;\npub use cell_circuit_route::CellCircuitDecisionV1;\npub use cell_circuit_route::CellCircuitRouteErrorV1;\npub use cell_circuit_route::CellCircuitRoutePolicyV1;\npub use evaluated_shadow::EvaluatedShadowError;\npub use evaluated_shadow::EvaluatedShadowReceiptV1;\npub use evaluated_shadow::EvaluatedShadowRequestV1;",
+              "matches": [
+                {
+                  "text": "CellCircuitRoutePolicyV1",
+                  "indices": [
+                    181,
+                    205
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-intelligence/src/cell_circuit_route.rs",
+          "path": "codex-rs/hepta-intelligence/src/cell_circuit_route.rs",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-intelligence/src/cell_circuit_route.rs",
+          "display_title": "codex-rs/hepta-intelligence/src/cell_circuit_route.rs",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "#[derive(Clone, Debug)]\npub struct CellCircuitRoutePolicyV1 {\n    router: CellHeadV1,",
+              "matches": [
+                {
+                  "text": "CellCircuitRoutePolicyV1",
+                  "indices": [
+                    35,
+                    59
+                  ]
+                }
+              ]
+            },
+            {
+              "property": "content",
+              "fragment": "\nimpl CellCircuitRoutePolicyV1 {\n    pub fn new(",
+              "matches": [
+                {
+                  "text": "CellCircuitRoutePolicyV1",
+                  "indices": [
+                    6,
+                    30
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+          "path": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c6c37848ffaddba8f4addd808c4a97945b3975/codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+          "display_title": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "use codex_hepta_intelligence::CellCircuitRouteErrorV1;\nuse codex_hepta_intelligence::CellCircuitRoutePolicyV1;\nuse codex_hepta_neuron::CellHeadError;",
+              "matches": [
+                {
+                  "text": "CellCircuitRoutePolicyV1",
+                  "indices": [
+                    85,
+                    109
+                  ]
+                }
+              ]
+            },
+            {
+              "property": "content",
+              "fragment": "\nfn policy(router: CellHeadV1, child_b: CellHeadV1) -> CellCircuitRoutePolicyV1 {\n    CellCircuitRoutePolicyV1::new(",
+              "matches": [
+                {
+                  "text": "CellCircuitRoutePolicyV1",
+                  "indices": [
+                    55,
+                    79
+                  ]
+                },
+                {
+                  "text": "CellCircuitRoutePolicyV1",
+                  "indices": [
+                    86,
+                    110
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "discovery only; indexed revision is not fixed bbe2; empty results do not prove absence"
+    }
+  ],
+  "product_failure_claimed": false,
+  "repository_execution": false,
+  "limitations": [
+    "Current Agentd lib/main roots do not attach old objective_host.rs; no global absence or compile failure inferred.",
+    "19 implementation-candidate classifications do not certify default target inclusion.",
+    "CI definitions read; no CI outcomes retrieved or execution.",
+    "Inherited source excerpts used for callers are not counted again.",
+    "Cryptographic APIs inspected only for defensive caller binding; no cryptanalysis or attack reproduction."
+  ]
+}

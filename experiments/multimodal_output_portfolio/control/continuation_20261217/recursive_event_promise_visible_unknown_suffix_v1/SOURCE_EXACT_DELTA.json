@@ -1,0 +1,319 @@
+{
+  "after": {
+    "bytes": 38357,
+    "git_blob": "4eecbdb7b057b8f150cb04b6604682e49b668452",
+    "sha256": "da2c497a0d912efaf2257bdf64f20cf619f14ea1cb1dd1ae07a5e1b210d5b72c"
+  },
+  "before": {
+    "bytes": 31716,
+    "git_blob": "341c3f19fcc418f8364ecb9c146b7dcec7cf8065",
+    "sha256": "1a616504247017af1a3c927cb546d6af1645beba56f03f376395313b493fc1a0"
+  },
+  "groups": [
+    {
+      "after": "MODES = (\"declared_exact\", \"unknown_preaction_error_rate\")\nSUFFIX_PROFILE = \"hepta.fixed677d.promise-visible-unknown-suffix.v1\"\nRUN_VISIBILITIES = (\"J_visible_at_first_continuation\",)\nRUN_MODES = (\"unknown_preaction_error_rate\",)\n",
+      "before": "MODES = (\"declared_exact\", \"unknown_preaction_error_rate\")\n",
+      "byte_offset": 1415,
+      "label": "suffix_scope_constants",
+      "postimage": {
+        "bytes": 31887,
+        "git_blob": "98e26bea1a7055222b601d4010a3aa54a59f2dc1",
+        "sha256": "fc1be27786cb40b8b6cf1fdbfbfa67871e43bb0624b0c95c688d6f148bcaa259"
+      },
+      "preimage": {
+        "bytes": 31716,
+        "git_blob": "341c3f19fcc418f8364ecb9c146b7dcec7cf8065",
+        "sha256": "1a616504247017af1a3c927cb546d6af1645beba56f03f376395313b493fc1a0"
+      }
+    },
+    {
+      "after": "CAPS[\"prior_catalog_comparison.json\"] = 65536\nfor _v in RUN_VISIBILITIES:\n",
+      "before": "for _v in VISIBILITIES:\n",
+      "byte_offset": 2508,
+      "label": "suffix_output_namespace",
+      "postimage": {
+        "bytes": 31937,
+        "git_blob": "bb4095b22b2397c6971c4e2e1bb3a0fdc3e98012",
+        "sha256": "0500f334ad48fd8953f96f73cba85e0786a1332e979e9e70a4e1efac728214ba"
+      },
+      "preimage": {
+        "bytes": 31887,
+        "git_blob": "98e26bea1a7055222b601d4010a3aa54a59f2dc1",
+        "sha256": "fc1be27786cb40b8b6cf1fdbfbfa67871e43bb0624b0c95c688d6f148bcaa259"
+      }
+    },
+    {
+      "after": "    for _m in RUN_MODES:\n        CAPS[\"replay_\" + _v + \"_\" + _m + \".json.gz\"] = 4 << 20\n",
+      "before": "    for _m in MODES:\n        CAPS[\"replay_\" + _v + \"_\" + _m + \".json.gz\"] = 4 << 20\n",
+      "byte_offset": 2678,
+      "label": "only_requested_replay_bulk",
+      "postimage": {
+        "bytes": 31941,
+        "git_blob": "6a680662ba00034a612e119cf2dd278b9f2b7081",
+        "sha256": "b71b502f915431684735289280def7e9d492a32d4825d4dbf4a3a199f2dacb4d"
+      },
+      "preimage": {
+        "bytes": 31937,
+        "git_blob": "bb4095b22b2397c6971c4e2e1bb3a0fdc3e98012",
+        "sha256": "0500f334ad48fd8953f96f73cba85e0786a1332e979e9e70a4e1efac728214ba"
+      }
+    },
+    {
+      "after": "         \"adapter_after_checks\": 0, \"catalog_byte_comparisons\": 0, \"phase_timings\": {},\n",
+      "before": "         \"adapter_after_checks\": 0, \"phase_timings\": {},\n",
+      "byte_offset": 3298,
+      "label": "prior_catalog_comparison_counter",
+      "postimage": {
+        "bytes": 31972,
+        "git_blob": "c6ff51cad837cb14f4bc6c9c97dd0c933a8e9806",
+        "sha256": "fd24ad7a212a63d7e5faf4137c1b97a9ca4c1899cd46574e96fa8ab9318b6c47"
+      },
+      "preimage": {
+        "bytes": 31941,
+        "git_blob": "6a680662ba00034a612e119cf2dd278b9f2b7081",
+        "sha256": "b71b502f915431684735289280def7e9d492a32d4825d4dbf4a3a199f2dacb4d"
+      }
+    },
+    {
+      "after": "name.endswith(\".json.gz\") and STATE[\"bulk_files_written\"] < 3, \"three_suffix_bulk_outputs\"",
+      "before": "name.endswith(\".json.gz\") and STATE[\"bulk_files_written\"] < 8, \"eight_bulk_outputs\"",
+      "byte_offset": 9223,
+      "label": "only_three_suffix_bulk_files",
+      "postimage": {
+        "bytes": 31979,
+        "git_blob": "b1968d6cf194c013692871422d44140213ddeb9c",
+        "sha256": "63c45a5adb782bfb1837447c055af25f36a3ebcf15165c50cec6666ad3551567"
+      },
+      "preimage": {
+        "bytes": 31972,
+        "git_blob": "c6ff51cad837cb14f4bc6c9c97dd0c933a8e9806",
+        "sha256": "fd24ad7a212a63d7e5faf4137c1b97a9ca4c1899cd46574e96fa8ab9318b6c47"
+      }
+    },
+    {
+      "after": "            \"schema\": SCHEMA + \".manifest\", \"complete\": complete,\n            \"execution_unit_profile\": SUFFIX_PROFILE, \"complete_scope\": \"suffix_unit_only\",\n            \"original_one_shot_status_changed\": False,\n",
+      "before": "            \"schema\": SCHEMA + \".manifest\", \"complete\": complete,\n",
+      "byte_offset": 10984,
+      "label": "manifest_suffix_scope",
+      "postimage": {
+        "bytes": 32126,
+        "git_blob": "bf9cbd2014a2ae2349df2c32e236dec8d98bce79",
+        "sha256": "c9942a22282e83db3d8317a15c3bc343fd03cd03da17886e171bc55b41ba7eeb"
+      },
+      "preimage": {
+        "bytes": 31979,
+        "git_blob": "b1968d6cf194c013692871422d44140213ddeb9c",
+        "sha256": "63c45a5adb782bfb1837447c055af25f36a3ebcf15165c50cec6666ad3551567"
+      }
+    },
+    {
+      "after": "def admit_prior_prefix(spec, originals, observed):\n    \"\"\"Only immutable comparison/provenance input; no old partial state is resumed.\"\"\"\n    old = spec[\"prior_prefix\"]\n    root = Path(old[\"root\"])\n    need(root.is_absolute() and root.resolve() == root and root.is_dir()\n         and old[\"normal_exit_code_as_observed_by_ROOT\"] == 2,\n         \"fixed_terminated_prior_prefix\")\n    pins = old[\"files\"]\n    need(type(pins) is list and len(pins) == 19\n         and len({p[\"path\"] for p in pins}) == 19\n         and sum(p[\"bytes\"] for p in pins) == 5087709, \"prior_exact19_originals\")\n    files, directories = set(), set()\n    for parent, dirs, names in os.walk(root, followlinks=False):\n        for name in dirs:\n            path = Path(parent)/name\n            need(not path.is_symlink(), \"prior_namespace_no_symlink\")\n            directories.add(str(path.relative_to(root)))\n        for name in names:\n            files.add(str((Path(parent)/name).relative_to(root)))\n    need(files == {p[\"path\"] for p in pins} and directories == {\"source_originals\"},\n         \"prior_exact_terminated_namespace\")\n    kept, all_pins = {}, {p[\"path\"]: p for p in pins}\n    for pin in pins:\n        name = pin[\"path\"]\n        need(not Path(name).is_absolute() and \"..\" not in Path(name).parts, \"prior_relative_member\")\n        path = root/name\n        raw, before = read_pin(path, pin, 4 << 20)\n        originals.append((path, pin, 4 << 20, before))\n        observed.append({\"role\": \"prior_prefix/\"+name, **identity(raw)})\n        if name in (\"ARTIFACT_MANIFEST.json\", \"RESULT.json\", \"RECEIPT.json\", \"input.original.json\") or name.startswith(\"catalog_J_visible_\"):\n            kept[name] = raw\n    manifest = parse(kept[\"ARTIFACT_MANIFEST.json\"])\n    rows = {r[\"name\"]: r for r in manifest[\"files\"]}\n    need(manifest[\"complete\"] is False and len(rows) == len(manifest[\"files\"]) == 18\n         and set(rows) == files-{\"ARTIFACT_MANIFEST.json\"}\n         and manifest[\"total_before_manifest\"]+len(kept[\"ARTIFACT_MANIFEST.json\"]) == 5087709,\n         \"prior_failed_manifest_not_relabelled_success\")\n    for name, row in rows.items():\n        need({k: row[k] for k in (\"bytes\", \"sha256\", \"git_blob\")} ==\n             {k: all_pins[name][k] for k in (\"bytes\", \"sha256\", \"git_blob\")}, \"prior_all_manifest_pins\")\n    need(all_pins[\"ARTIFACT_MANIFEST.json\"][\"git_blob\"] == \"c2e4e4f635a9d52035c7241863426337fc8593cf\"\n         and all_pins[\"source.original.py\"][\"git_blob\"] == \"341c3f19fcc418f8364ecb9c146b7dcec7cf8065\"\n         and all_pins[\"input.original.json\"][\"git_blob\"] == \"ab8ace9687676d934b7f893ddfbc0a56e3733175\",\n         \"exact_completed_partial_source_input_manifest\")\n    previous = parse(kept[\"input.original.json\"])\n    comparable = dict(spec)\n    comparable.pop(\"prior_prefix\")\n    comparable.pop(\"suffix_profile\")\n    comparable[\"output_caps\"] = previous[\"output_caps\"]\n    need(comparable == previous, \"same_scientific_data_six_modules_and_resource_profile\")\n    for name, pin in spec[\"modules\"].items():\n        need({k: all_pins[\"source_originals/\"+name+\".py\"][k] for k in (\"bytes\", \"sha256\", \"git_blob\")} ==\n             {k: pin[k] for k in (\"bytes\", \"sha256\", \"git_blob\")}, \"same_six_executed_module_bytes\")\n    result, receipt = parse(kept[\"RESULT.json\"]), parse(kept[\"RECEIPT.json\"])\n    need(result[\"complete\"] is False and result[\"status\"] == \"UNKNOWN_PARTIAL\"\n         and result[\"error\"] == {\"type\": \"Limited\", \"message\": \"shared_work_or_publication_budget\"}\n         and receipt[\"complete\"] is False and receipt[\"program_exit_code\"] == 2,\n         \"old_exit2_and_resource_partial_preserved\")\n    counts = result[\"counters\"]\n    need(counts[\"catalogs_returned\"] == 4 and counts[\"replays_returned\"] == 70\n         and counts[\"replayed_events\"] == 8890 and counts[\"bulk_files_written\"] == 7\n         and counts[\"public_alias_comparisons\"] == 8382, \"old70_returned_only66_published\")\n    names = {\"catalog_J_visible_at_first_continuation_\"+p+\".json.gz\" for p in (\"p64\", \"all_A\")}\n    need(names <= kept.keys(), \"both_original_visible_catalog_bytes\")\n    return {name: kept[name] for name in names}, rows\n\n\ndef verify_catalog_postimage(writer, name, prior_raw, prior_rows):\n    raw = (writer.path/name).read_bytes()\n    need(raw == prior_raw[name], \"recomputed_visible_catalog_complete_bytes_equal_prior\")\n    need(writer.rows[name] == {k: v for k, v in prior_rows[name].items() if k != \"name\"},\n         \"recomputed_catalog_physical_decoded_identity_and_encoding_equal\")\n    STATE[\"catalog_byte_comparisons\"] += 1\n    return {\"name\": name, \"complete_physical_bytes_equal\": True,\n            \"physical\": identity(raw), \"decoded\": writer.rows[name][\"decoded\"],\n            \"fresh_full_roundtrip_passed\": True}\n\n\ndef main():\n",
+      "before": "def main():\n",
+      "byte_offset": 16983,
+      "label": "fixed_prefix_admission_and_exact_catalog_comparison_helpers",
+      "postimage": {
+        "bytes": 36831,
+        "git_blob": "c1105284fd8e4e60cf289fcff87292bbfa7224c9",
+        "sha256": "07698c67b59d7b01d009d7f1d6d6fc34eeba6d877d6c0f11ded70f372eb0b8a7"
+      },
+      "preimage": {
+        "bytes": 32126,
+        "git_blob": "bf9cbd2014a2ae2349df2c32e236dec8d98bce79",
+        "sha256": "c9942a22282e83db3d8317a15c3bc343fd03cd03da17886e171bc55b41ba7eeb"
+      }
+    },
+    {
+      "after": "             and spec[\"runtime_profile\"] == \"local_cpython31216\"\n             and spec[\"suffix_profile\"] == SUFFIX_PROFILE,\n",
+      "before": "             and spec[\"runtime_profile\"] == \"local_cpython31216\",\n",
+      "byte_offset": 23263,
+      "label": "frozen_suffix_input",
+      "postimage": {
+        "bytes": 36889,
+        "git_blob": "fcf12d0755eae76866f0ce3fec316edc2b2b6f3f",
+        "sha256": "cd7870ac5a2268217a9b4d71b03c03c9afa3dcd52ab95ce3e50bdd5c234a44b8"
+      },
+      "preimage": {
+        "bytes": 36831,
+        "git_blob": "c1105284fd8e4e60cf289fcff87292bbfa7224c9",
+        "sha256": "07698c67b59d7b01d009d7f1d6d6fc34eeba6d877d6c0f11ded70f372eb0b8a7"
+      }
+    },
+    {
+      "after": "        writer.save(\"input.original.json\", input_raw)\n        prior_catalog_raw, prior_rows = admit_prior_prefix(spec, originals, observed)\n        module_raw = {}\n",
+      "before": "        writer.save(\"input.original.json\", input_raw)\n        module_raw = {}\n",
+      "byte_offset": 24046,
+      "label": "read_prior_before_science",
+      "postimage": {
+        "bytes": 36975,
+        "git_blob": "53c9f6a5e0963669d2e5ae3353d9569efc13ef23",
+        "sha256": "32e837dcf808474fdc51799ac5945aa814a9f9c7d51c7b35ddb02b59635422d5"
+      },
+      "preimage": {
+        "bytes": 36889,
+        "git_blob": "fcf12d0755eae76866f0ce3fec316edc2b2b6f3f",
+        "sha256": "cd7870ac5a2268217a9b4d71b03c03c9afa3dcd52ab95ce3e50bdd5c234a44b8"
+      }
+    },
+    {
+      "after": "        catalog_comparisons = []\n        for visibility in RUN_VISIBILITIES:\n",
+      "before": "        for visibility in VISIBILITIES:\n",
+      "byte_offset": 29995,
+      "label": "only_visible_catalog_pair",
+      "postimage": {
+        "bytes": 37012,
+        "git_blob": "4739ea612db946823c39a884692b03af035f339f",
+        "sha256": "e76a7a0397c2f2be5cf7f400d5db07c2987c019d995c281d862c0805ba45fb97"
+      },
+      "preimage": {
+        "bytes": 36975,
+        "git_blob": "53c9f6a5e0963669d2e5ae3353d9569efc13ef23",
+        "sha256": "32e837dcf808474fdc51799ac5945aa814a9f9c7d51c7b35ddb02b59635422d5"
+      }
+    },
+    {
+      "after": "                        timed_phase(\"catalog_serialization\", C.catalog_record, lower))\n            catalog_comparisons.append(timed_phase(\"catalog_postimage_comparison\",\n                verify_catalog_postimage, writer, \"catalog_\"+visibility+\"_p64.json.gz\",\n                prior_catalog_raw, prior_rows))\n            high_probabilities",
+      "before": "                        timed_phase(\"catalog_serialization\", C.catalog_record, lower))\n            high_probabilities",
+      "byte_offset": 30368,
+      "label": "p64_fullbyte_comparison",
+      "postimage": {
+        "bytes": 37231,
+        "git_blob": "26d832be027bcec3f171e2bd1fd60d8cab436946",
+        "sha256": "e6f6d7b46cd86074717dd159da2e2eda4749e8324f133b7c0d16b1d0ae62719e"
+      },
+      "preimage": {
+        "bytes": 37012,
+        "git_blob": "4739ea612db946823c39a884692b03af035f339f",
+        "sha256": "e76a7a0397c2f2be5cf7f400d5db07c2987c019d995c281d862c0805ba45fb97"
+      }
+    },
+    {
+      "after": "                        timed_phase(\"catalog_serialization\", C.catalog_record, high))\n            catalog_comparisons.append(timed_phase(\"catalog_postimage_comparison\",\n                verify_catalog_postimage, writer, \"catalog_\"+visibility+\"_all_A.json.gz\",\n                prior_catalog_raw, prior_rows))\n            writer.json(\"prior_catalog_comparison.json\", {\n                \"schema\": SUFFIX_PROFILE+\".catalog-comparison\", \"complete\": True,\n                \"prior_manifest_git\": \"c2e4e4f635a9d52035c7241863426337fc8593cf\",\n                \"rows\": catalog_comparisons, \"prior_one_shot_exit_code\": 2,\n                \"prior_prefix_used_only_as_comparison_not_replay_state\": True})\n            catalog_summaries",
+      "before": "                        timed_phase(\"catalog_serialization\", C.catalog_record, high))\n            catalog_summaries",
+      "byte_offset": 31099,
+      "label": "allA_fullbyte_comparison_and_proof_output",
+      "postimage": {
+        "bytes": 37831,
+        "git_blob": "9a1f9e8e9edf412098f9af98be7ff35848cd4ff5",
+        "sha256": "ebe936659a1530d25ffd3dd24d68fa8e9e63efbc465f54fc795fa53d92660b27"
+      },
+      "preimage": {
+        "bytes": 37231,
+        "git_blob": "26d832be027bcec3f171e2bd1fd60d8cab436946",
+        "sha256": "e6f6d7b46cd86074717dd159da2e2eda4749e8324f133b7c0d16b1d0ae62719e"
+      }
+    },
+    {
+      "after": "            for mode in RUN_MODES:\n",
+      "before": "            for mode in MODES:\n",
+      "byte_offset": 31865,
+      "label": "only_unknown_rate_replay",
+      "postimage": {
+        "bytes": 37835,
+        "git_blob": "2ab2a0805f551312db3ec1f74491d3d7414a4bcd",
+        "sha256": "9fe59affcc0cb328ee24c8ae74e2fa1ec504492a1ac01b0c7e23303fb5cd0315"
+      },
+      "preimage": {
+        "bytes": 37831,
+        "git_blob": "9a1f9e8e9edf412098f9af98be7ff35848cd4ff5",
+        "sha256": "ebe936659a1530d25ffd3dd24d68fa8e9e63efbc465f54fc795fa53d92660b27"
+      }
+    },
+    {
+      "after": "STATE[\"adapter_preparations_entered\"] <= 2, \"two_suffix_adapter_keys\"",
+      "before": "STATE[\"adapter_preparations_entered\"] <= 8, \"eight_fixed_adapter_keys\"",
+      "byte_offset": 32098,
+      "label": "two_adapters_cap",
+      "postimage": {
+        "bytes": 37834,
+        "git_blob": "8ed38dae88cd8a8f61cd35d53cdd46dabb61adc6",
+        "sha256": "e3b67de44c0ea86224b46e22b54823d94ee9340e5aa58e17ce0a83ad29534216"
+      },
+      "preimage": {
+        "bytes": 37835,
+        "git_blob": "2ab2a0805f551312db3ec1f74491d3d7414a4bcd",
+        "sha256": "9fe59affcc0cb328ee24c8ae74e2fa1ec504492a1ac01b0c7e23303fb5cd0315"
+      }
+    },
+    {
+      "after": "STATE[\"replays_entered\"] <= 22, \"finite_suffix_replay_menu\"",
+      "before": "STATE[\"replays_entered\"] <= 88, \"finite_replay_menu\"",
+      "byte_offset": 32624,
+      "label": "22_replays_cap",
+      "postimage": {
+        "bytes": 37841,
+        "git_blob": "eb66027a28d50a1a513bf4c14d5c845e8a000ff8",
+        "sha256": "e1e9351b9e986f1139322bc4306a46cd1099f55e4362d279f0c8f2711da3ec06"
+      },
+      "preimage": {
+        "bytes": 37834,
+        "git_blob": "8ed38dae88cd8a8f61cd35d53cdd46dabb61adc6",
+        "sha256": "e3b67de44c0ea86224b46e22b54823d94ee9340e5aa58e17ce0a83ad29534216"
+      }
+    },
+    {
+      "after": "             and STATE[\"catalogs_returned\"] == 2 and STATE[\"replays_returned\"] == 22\n             and STATE[\"replayed_events\"] == 2794 and STATE[\"bulk_files_written\"] == 3\n             and STATE[\"adapter_preparations_entered\"] == STATE[\"adapter_preparations_returned\"] == 2\n             and STATE[\"adapter_after_checks\"] == len(adapter_records) == 2\n             and STATE[\"catalog_byte_comparisons\"] == 2\n             and STATE[\"public_alias_comparisons\"] == 2794,\n             \"complete_suffix_menu_only\")",
+      "before": "             and STATE[\"catalogs_returned\"] == 4 and STATE[\"replays_returned\"] == 88\n             and STATE[\"replayed_events\"] == 11176 and STATE[\"bulk_files_written\"] == 8\n             and STATE[\"adapter_preparations_entered\"] == STATE[\"adapter_preparations_returned\"] == 8\n             and STATE[\"adapter_after_checks\"] == len(adapter_records) == 8,\n             \"complete_frozen_menu\")",
+      "byte_offset": 34200,
+      "label": "complete_suffix_gate",
+      "postimage": {
+        "bytes": 37960,
+        "git_blob": "6958204ddec9a468934cbe835353001dc5b1d125",
+        "sha256": "47bef19c8592e7bdeeb221cc004cf55c8b638b5ef907228d4262a6c8890191ab"
+      },
+      "preimage": {
+        "bytes": 37841,
+        "git_blob": "eb66027a28d50a1a513bf4c14d5c845e8a000ff8",
+        "sha256": "e1e9351b9e986f1139322bc4306a46cd1099f55e4362d279f0c8f2711da3ec06"
+      }
+    },
+    {
+      "after": "        result = {\"catalogs\": catalog_summaries, \"replays\": replay_summaries,\n                  \"catalog_byte_comparisons\": catalog_comparisons,\n",
+      "before": "        result = {\"catalogs\": catalog_summaries, \"replays\": replay_summaries,\n",
+      "byte_offset": 35119,
+      "label": "result_comparison_details",
+      "postimage": {
+        "bytes": 38027,
+        "git_blob": "6c0758125e572d2174d609eb20937b7151527270",
+        "sha256": "8651163e82c91222dc11a5c110ba6b4c7446b11bbe1fa26e4a581bf6486fa5c6"
+      },
+      "preimage": {
+        "bytes": 37960,
+        "git_blob": "6958204ddec9a468934cbe835353001dc5b1d125",
+        "sha256": "47bef19c8592e7bdeeb221cc004cf55c8b638b5ef907228d4262a6c8890191ab"
+      }
+    },
+    {
+      "after": "            \"status\": \"SUFFIX_SAVED_EVENT_BRIDGE_VERIFIED\" if complete else \"UNKNOWN_PARTIAL\",\n            \"execution_unit_profile\": SUFFIX_PROFILE, \"complete_scope\": \"suffix_unit_only\",\n            \"original_one_shot_status_changed\": False,\n            \"original_prefix_plus_suffix_menu_requires_independent_assembly\": True,\n",
+      "before": "            \"status\": \"SAVED_EVENT_BRIDGE_VERIFIED\" if complete else \"UNKNOWN_PARTIAL\",\n",
+      "byte_offset": 35905,
+      "label": "distinct_success_scope",
+      "postimage": {
+        "bytes": 38265,
+        "git_blob": "c58c7009dd55d40bf17fadc9a2f7f10be49daef1",
+        "sha256": "2f344b37197ef26693e98b534cbd093dcd9b766445722e16ac57d3afa557c417"
+      },
+      "preimage": {
+        "bytes": 38027,
+        "git_blob": "6c0758125e572d2174d609eb20937b7151527270",
+        "sha256": "8651163e82c91222dc11a5c110ba6b4c7446b11bbe1fa26e4a581bf6486fa5c6"
+      }
+    },
+    {
+      "after": "            \"schema\": SCHEMA + \".receipt\", \"complete\": complete,\n            \"execution_unit_profile\": SUFFIX_PROFILE, \"complete_scope\": \"suffix_unit_only\",\n",
+      "before": "            \"schema\": SCHEMA + \".receipt\", \"complete\": complete,\n",
+      "byte_offset": 37138,
+      "label": "receipt_scope",
+      "postimage": {
+        "bytes": 38357,
+        "git_blob": "4eecbdb7b057b8f150cb04b6604682e49b668452",
+        "sha256": "da2c497a0d912efaf2257bdf64f20cf619f14ea1cb1dd1ae07a5e1b210d5b72c"
+      },
+      "preimage": {
+        "bytes": 38265,
+        "git_blob": "c58c7009dd55d40bf17fadc9a2f7f10be49daef1",
+        "sha256": "2f344b37197ef26693e98b534cbd093dcd9b766445722e16ac57d3afa557c417"
+      }
+    }
+  ],
+  "schema": "hepta.promise-visible-unknown-suffix.exact-delta.v1"
+}

@@ -1,0 +1,111 @@
+{
+  "after": {
+    "bytes": 31716,
+    "git_blob": "341c3f19fcc418f8364ecb9c146b7dcec7cf8065",
+    "sha256": "1a616504247017af1a3c927cb546d6af1645beba56f03f376395313b493fc1a0"
+  },
+  "before": {
+    "bytes": 31096,
+    "git_blob": "fb380d14d9fbf92f4045f87c506521a40811d141",
+    "sha256": "16bd3e9ed0b1876a6f775770b986784be0c5aa838169c32be6fdbd8270c77338"
+  },
+  "groups": [
+    {
+      "after": "ADAPTER_REUSE_PROFILE = \"hepta.fixed677d.promise-replay-adapter-reuse.v1\"\nCOMPLETION_RESOURCE_PROFILE = {'id': 'hepta.fixed677d.promise-local-completion-budget.v1', 'work_cpu_seconds': 80, 'work_wall_seconds': 90, 'publication_cpu_seconds_from_same_start': 85, 'publication_wall_seconds_from_same_start': 96, 'cpu_rlimit_seconds': [90, 91], 'self_hard_exit_seconds': 98, 'unchanged_D_and_R_wall_guard_seconds': 100, 'allowed_execution_profile': 'local_cpython31216'}\n",
+      "before": "ADAPTER_REUSE_PROFILE = \"hepta.fixed677d.promise-replay-adapter-reuse.v1\"\n",
+      "byte_offset": 629,
+      "label": "explicit_local_completion_resource_profile",
+      "postimage": {
+        "bytes": 31489,
+        "git_blob": "48be97d40281327cd0e659a8f9bb1749802435c1",
+        "sha256": "1cd1b956f9b736fb2b8a16dbfe8e8a3fc4c63c0d558d55666083ca8b4908c7e7"
+      },
+      "preimage": {
+        "bytes": 31096,
+        "git_blob": "fb380d14d9fbf92f4045f87c506521a40811d141",
+        "sha256": "16bd3e9ed0b1876a6f775770b986784be0c5aa838169c32be6fdbd8270c77338"
+      }
+    },
+    {
+      "after": "    maximum_wall, maximum_cpu = (96, 85) if STATE[\"phase\"] == \"publication\" else (90, 80)\n",
+      "before": "    maximum_wall, maximum_cpu = (54, 39) if STATE[\"phase\"] == \"publication\" else (45, 35)\n",
+      "byte_offset": 3412,
+      "label": "authorized_work_and_seal_shared_windows",
+      "postimage": {
+        "bytes": 31489,
+        "git_blob": "8ecda88bf83d0ee7c934af0711548f2fdade3e0d",
+        "sha256": "ac6af5bc06a5f723a5159c67356b174a3df9f4e8bbcecec87fb8bbf9cb35dfd6"
+      },
+      "preimage": {
+        "bytes": 31489,
+        "git_blob": "48be97d40281327cd0e659a8f9bb1749802435c1",
+        "sha256": "1cd1b956f9b736fb2b8a16dbfe8e8a3fc4c63c0d558d55666083ca8b4908c7e7"
+      }
+    },
+    {
+      "after": "    signal.alarm(98)\n",
+      "before": "    signal.alarm(58)\n",
+      "byte_offset": 6244,
+      "label": "explicit_alarm_98",
+      "postimage": {
+        "bytes": 31489,
+        "git_blob": "3bf0a801c5d6d633a4869e1a1f342d9522828cca",
+        "sha256": "f78d68cc4dc39f0c58ebfdae620c67230ad81cc9842703147c7e1ef3dcbf342f"
+      },
+      "preimage": {
+        "bytes": 31489,
+        "git_blob": "8ecda88bf83d0ee7c934af0711548f2fdade3e0d",
+        "sha256": "ac6af5bc06a5f723a5159c67356b174a3df9f4e8bbcecec87fb8bbf9cb35dfd6"
+      }
+    },
+    {
+      "after": "        (\"CPU\", resource.RLIMIT_CPU, 90, 91),\n",
+      "before": "        (\"CPU\", resource.RLIMIT_CPU, 40, 41),\n",
+      "byte_offset": 6466,
+      "label": "explicit_CPU90_91",
+      "postimage": {
+        "bytes": 31489,
+        "git_blob": "02b0f85181e2f51ab9402da3fdbe7c9a0bddb1a5",
+        "sha256": "7cd3e1a2ced888ee22b5399cfac4dcbd470a9d16cf73552f28f2d6a3944e7401"
+      },
+      "preimage": {
+        "bytes": 31489,
+        "git_blob": "3bf0a801c5d6d633a4869e1a1f342d9522828cca",
+        "sha256": "f78d68cc4dc39f0c58ebfdae620c67230ad81cc9842703147c7e1ef3dcbf342f"
+      }
+    },
+    {
+      "after": "            \"self_hard_exit_seconds\": 98, \"parent_or_cloud_resources_not_claimed\": True,\n            \"completion_resource_profile\": dict(COMPLETION_RESOURCE_PROFILE),\n",
+      "before": "            \"self_hard_exit_seconds\": 58, \"parent_or_cloud_resources_not_claimed\": True,\n",
+      "byte_offset": 7488,
+      "label": "runtime_alarm_identity",
+      "postimage": {
+        "bytes": 31567,
+        "git_blob": "006be0eb78e8262a86ac8dff5d0e2d7fec46a036",
+        "sha256": "c5c7dbd6b7a6b31d20cfc7bed3aa18ee195e68c26c63aff206c14838f7784eb3"
+      },
+      "preimage": {
+        "bytes": 31489,
+        "git_blob": "02b0f85181e2f51ab9402da3fdbe7c9a0bddb1a5",
+        "sha256": "7cd3e1a2ced888ee22b5399cfac4dcbd470a9d16cf73552f28f2d6a3944e7401"
+      }
+    },
+    {
+      "after": "             and spec[\"replay_adapter_profile\"] == ADAPTER_REUSE_PROFILE\n             and spec[\"completion_resource_profile\"] == COMPLETION_RESOURCE_PROFILE\n             and spec[\"runtime_profile\"] == \"local_cpython31216\",\n",
+      "before": "             and spec[\"replay_adapter_profile\"] == ADAPTER_REUSE_PROFILE,\n",
+      "byte_offset": 17991,
+      "label": "input_explicit_budget_and_local_only",
+      "postimage": {
+        "bytes": 31716,
+        "git_blob": "341c3f19fcc418f8364ecb9c146b7dcec7cf8065",
+        "sha256": "1a616504247017af1a3c927cb546d6af1645beba56f03f376395313b493fc1a0"
+      },
+      "preimage": {
+        "bytes": 31567,
+        "git_blob": "006be0eb78e8262a86ac8dff5d0e2d7fec46a036",
+        "sha256": "c5c7dbd6b7a6b31d20cfc7bed3aa18ee195e68c26c63aff206c14838f7784eb3"
+      }
+    }
+  ],
+  "schema": "hepta.promise-completion-budget.exact-delta.v1"
+}

@@ -1,0 +1,267 @@
+{
+  "schema": "hepta.bbe2.composition-canonical-ci-read-ledger.v1",
+  "fixed_commit": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+  "fixed_tree": "620a80deab45f92a0787461bcfd299b4ef337e26",
+  "batch": "04_composition_canonical_ci",
+  "files": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/composition.rs",
+      "git_blob": "4bcd105edea9d89dd68500c935cfac0f214f872c",
+      "bytes": 23363,
+      "lines": 656,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Logical residency accounting only: exact eight-field CompositionKey, claimed encoder/head bytes with checked arithmetic, refcounts and frozen fanout. encoder_loaded marks first logical registration, not a physical model load; sums are not RSS/cgroup enforcement.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "git_blob": "ff31386c185bd3d7001d00680dbc79ad796f527b",
+      "bytes": 20797,
+      "lines": 551,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Bounded Q24 feature/plan/head schemas and durable execution intent/terminal metric journal. Public unsigned path accepts only ReferenceNeuronBatchBackendV1; custom run_authorized uses the existing final-use effect fence, exact plan binding and replay prevention. Optional resource fields retain measurement-mask semantics. NDU digest is bound identity, not recomputed quality law.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-neuron-microbatch-qualification.rs",
+      "git_blob": "03c889d20fbf55bfae52e9bb5b8679613cab71a3",
+      "bytes": 9445,
+      "lines": 229,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Explicit reference-only qualification binary for 64/256/1024/4096 logical cells in bounded batches. Constant features/reference backend and memory/CPU observations are not learned model accuracy; model accuracy and production acceptance remain unclaimed. Read, not run.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "git_blob": "6015026bfd07cb98a3cb62f9da044921f9e73065",
+      "bytes": 13785,
+      "lines": 361,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Exports canonical product facade and separately labelled compatibility/shadow interfaces. compose validates bounded supplied candidates, chooses maximum exact Q32 score with stable tie ordering, and grants no effects; it does not enumerate full generator support or own utility facts.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/canonical.rs",
+      "git_blob": "c2c55e42fd4045bba7727f4546349aaf8ddc4238",
+      "bytes": 26286,
+      "lines": 773,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Seven-owner product coordinator with exact snapshot/currentness, bounded legal candidates and per-stage budget declarations. Utility precedes neural signal in the inherited continuation; advisory selection/context/evaluation are not physical dispatch or a four-modality probability law.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_circuit_route.rs",
+      "git_blob": "fb5986c9de97e1a3f2b24b7363a44b9e8cd76d3e",
+      "bytes": 10511,
+      "lines": 297,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Actual immutable native Q24 router and selected-child evaluation, not caller logits. Children share encoder/generation/input width; schema digests remain explicit contracts, not learned semantic equivalence. Margin or stable-first greedy rule with abstention; durable route publication and effects remain host responsibilities.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
+      "git_blob": "d8ec317e73cf73b8e971654d977ca436053a018f",
+      "bytes": 975,
+      "lines": 29,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Named real wrapper run_neuron_tick_v1 delegates a bound InferenceControlModelPort tick. It creates no owner evidence or authorization itself.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/pipeline.rs",
+      "git_blob": "1230d9b7c5ce8882451eb4c04065534e987863c5",
+      "bytes": 30121,
+      "lines": 901,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Eight-stage compatibility shadow engine with exact predecessor/producers/receipt verification and typed failures; optional neural/prompt fallback is explicit, required failures terminal. Synchronous ports must enforce budgets; dispatch is a proposal and no model is invoked by this engine.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/pipeline_v2.rs",
+      "git_blob": "0dbc20e5eb0dbee8775d8cc2a74577db13bf05b4",
+      "bytes": 6409,
+      "lines": 191,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Capability snapshot adapter validates six required owner bindings and two optional adapters; missing optional providers are not called and produce configuration-absence evidence. Reuses the shadow engine, not canonical product evaluation.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/pipeline_v3.rs",
+      "git_blob": "15c1e916832d014c70feaadfca899fb842580a03",
+      "bytes": 3048,
+      "lines": 103,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Additive digest-only NDU snapshot reference is validated against the V2 snapshot and declared time before delegating; no numerical NDU solve, model use, or new authority is introduced.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/objective_run.rs",
+      "git_blob": "e06168476c00792fa1780cb0443e30042b0a2d84",
+      "bytes": 9167,
+      "lines": 219,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Real authenticated objective admission/compile to sealed destination RunStartJournal append. Native semantic/protocol bytes checked; conflicts and explicit abstention retain durable identity. Successful return establishes publication within journal contract, not downstream inference authority.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/capability_snapshot.rs",
+      "git_blob": "af2d79364efe346ec58aaff7aac3dc60031e457a",
+      "bytes": 7904,
+      "lines": 222,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Bounded required/optional capability identity map, exact owner/contract/implementation/generation digest, missing required rejection. compose_plan uses existing composer; external host still authenticates/currently validates those facts.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+      "git_blob": "1a59a211111a8cc62743ee505384f942116c5fcc",
+      "bytes": 20205,
+      "lines": 547,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Actual final-use bridge for exact native turn start and microbatch: claim plus existing verified-effect fence. Independent Unix issuer owns grant decision, bounded protected configuration/response, optional Linux executable/cgroup/boot/process revalidation, revocation synchronization. No utility quality-law computation or cryptographic research.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "git_blob": "1781996175ec7f16f44b9f58ac3e2c2bd41358af",
+      "bytes": 28456,
+      "lines": 743,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Actual canonical owner port implementations call objective/NDU candidate evaluator/sparse neuron/prompt/intuition/context/signed evaluation. Inputs prebuilt by host, utility receipt becomes predecessor digest before sparse tick; utility scores are not synthesized into a new multimodal law. Seven-owner computation is isolated and grants no dispatch/ledger capability.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+      "git_blob": "d287cb7a77a06cf906252e1311bfd3f53fb74114",
+      "bytes": 18121,
+      "lines": 411,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Real bounded four-slot blocking-owner execution, permit stays with timed-out work, snapshot freshness before publication and exact run/context admission. Legacy ledger writers feature-gated qualification only; timed out computation may continue without effects. End-to-end model/multimodal producer remains a separate host input contract.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+      "git_blob": "ffbe3b17e4dd1926ba87dfeea7764c9b30ff08e4",
+      "bytes": 6023,
+      "lines": 134,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Host-only invocation provider seam binds durable RunStart/Agentd generation/fence and optional intuition product evidence. Request wire cannot install internal profiles/owner keys/predecessors. Existence of trait does not assert a default concrete provider.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_evaluation.rs",
+      "git_blob": "4f749517724ed408ee7b089f061f8e9224cbaef6",
+      "bytes": 6483,
+      "lines": 161,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Request-bound signed evaluator consumption checks run/objective/snapshot/context/candidate-set/current evaluator and independent metric-role bundle. Eligibility is not deployment, nor raw observed media quality/complete law.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+      "git_blob": "1bbc54f28975f1939e280148407cb366ef4408ff",
+      "bytes": 26298,
+      "lines": 652,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Actual authenticated ObjectiveStart: bounded signed structured objective, durable RunStart/conflict with replay frontier, revalidates trust after append, optional typed input observation, then calls state.start_canonical_intelligence. Startup reconciliation does not bypass an attached canonical composition; partial configuration fails rather than silently falling back.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_host.rs",
+      "git_blob": "478d3320838dd4b099613348785e4f7ff7b1a145",
+      "bytes": 2740,
+      "lines": 76,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Legacy envelope-projection source fully read. Current reviewed Agentd lib/main roots do not attach this file as the actual ObjectiveStart module; the production path inspected here is objective_runtime plus state plus canonical runner. No whole-repository orphan or compilation-failure claim is made from this fact.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/hepta-inference-maintenance.yml",
+      "git_blob": "f260bd655d0efc9b67daebb3ab24541482caff68",
+      "bytes": 8025,
+      "lines": 164,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Reusable/manual pinned owner regression workflow; source-head and PR base-merge identities, bounded native test/format/check scope, optional filesystem-history qualification, unchanged source and retained evidence. Its helper scripts are not all semantically reviewed in this batch; no execution result inferred.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/hepta-gap-agentd-process.yml",
+      "git_blob": "18a6d4e1108482653ff7560d9e64d91649e41236",
+      "bytes": 8794,
+      "lines": 199,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Reusable/manual four-job qualification definition; exact tested/merge tree, explicit library/lifecycle/plasticity/process suites, conditional cognitive-write qualification feature, lint and unchanged checkout gates. Static workflow definition only, no assertion that fixed bbe2 ran or passed.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/hepta-browser-agentd-composition.yml",
+      "git_blob": "1c856bc9231633413cadb9b7f70e8fcfdb14d8d8",
+      "bytes": 2333,
+      "lines": 74,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Reusable/manual exact-Git-sha browser composition workflow runs declared JS protocol tests and Agentd browser test/check/lint then cleanliness. It targets browser handoff correctness, not learned NDU quality or full multimodal law; no workflow execution performed.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    }
+  ],
+  "inherited_coverage": {
+    "old94": "61bc04ed6c1e6cde25ba8a00258bbd526156215c",
+    "batch01": "9feee46818f955c52448b19474df3ee152663b6f",
+    "batch02": "7a691f0e1a37a2a72c5d574ae198a94df017828d",
+    "batch03": "3f9ae976991de38cef6cfc534cb9084c6948ba69",
+    "combined_full_before": 186
+  },
+  "execution": {
+    "repository_source": false,
+    "tests": false,
+    "models": false,
+    "AST": false,
+    "solvers": false,
+    "H": false,
+    "CI": false,
+    "Git_refs": false
+  }
+}

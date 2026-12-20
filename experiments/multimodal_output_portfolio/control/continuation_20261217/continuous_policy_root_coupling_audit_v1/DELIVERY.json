@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.root-coupling-independent-audit.delivery.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_coupling_audit_v1",
+  "ROOT_sole_launcher_and_ref_writer": true,
+  "source_lines": 370,
+  "payloads": [
+    {
+      "name": "check_saved.py",
+      "bytes": 20202,
+      "sha256": "0e20c95f4341a80465140249d274dee6f015eb390ca7bc08171fc3606c051f0a",
+      "git_blob": "cce8b8d75c3223359df25930fb1524209153d4cd",
+      "normal_git_create": true,
+      "full_text_readback": true
+    },
+    {
+      "name": "INPUT.json",
+      "bytes": 4311,
+      "sha256": "f4ad5e56b3389b1503ff7c5d09c104afd3043fbea63adae6027c53474afa2341",
+      "git_blob": "cb42cb231f7fdffc21667b84540e5dec57efb9bc",
+      "normal_git_create": true,
+      "full_text_readback": true
+    },
+    {
+      "name": "PROCESS.json",
+      "bytes": 2211,
+      "sha256": "f71ed1039c321ae8ff10db93d148945a69d9bc790292e262a62348d4b137df0d",
+      "git_blob": "c51c7ecfce02cf5fd2dbb20097edc236d473fc10",
+      "normal_git_create": true,
+      "full_text_readback": true
+    },
+    {
+      "name": "CONTRACT_ZH.md",
+      "bytes": 4315,
+      "sha256": "f2bdb6afc61eaeccef9d4918d708faa85420dbaa66ea5a543bc32439ce9f1a5f",
+      "git_blob": "fce517ca085cf8fdec70856860080dc41387fec7",
+      "normal_git_create": true,
+      "full_text_readback": true
+    },
+    {
+      "name": "WORK_BUDGET.json",
+      "bytes": 1650,
+      "sha256": "7a7dd0e19d96d5f7c1a55978937ec1fafa18d44fc1cd0592950cd1977fbc0630",
+      "git_blob": "de98d01b807a5f652578bf06b43d14354ea32378",
+      "normal_git_create": true,
+      "full_text_readback": true
+    }
+  ],
+  "total_payload_bytes": 32689,
+  "verification_scope": [
+    "independent binary32 word decoding and 280 root Lipschitz rows",
+    "complete canonical reconstruction preserving all original matrix fields",
+    "232 E, 2112 F including 32 original quality floors, 24 A",
+    "360 exact dual columns and one global lambda normalization",
+    "weak-duality residual identity and repair increments",
+    "eight actual original files, full manifest, source/input, actual normal argv/terminal"
+  ],
+  "author_actions": {
+    "metadata_and_saved_JSON_reads": true,
+    "source_written": true,
+    "source_executed": false,
+    "source_imported": false,
+    "AST_or_compile": false,
+    "new_LP_DP_or_model_calls": 0,
+    "new_exp_log_rank_calls": 0,
+    "remote_process_calls": 0,
+    "refs_written": 0
+  },
+  "not_claimed": [
+    "shared115 feasibility",
+    "Torch F32 gate",
+    "exact LP optimum equality when upper exceeds lower"
+  ],
+  "actual_checker_result": null
+}

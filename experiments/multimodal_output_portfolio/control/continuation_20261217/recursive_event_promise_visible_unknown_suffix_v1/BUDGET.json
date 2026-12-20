@@ -1,0 +1,134 @@
+{
+  "actual": null,
+  "finite_menu": {
+    "adapter_after_checks": 2,
+    "adapter_preparations": 2,
+    "aggregate_call_upper_bound_unchanged": 2304,
+    "bulk_files": 3,
+    "catalog_full_byte_comparisons": 2,
+    "catalogs": 2,
+    "column_replays": 22,
+    "complete_public_view_checks": 2794,
+    "dataset_preparations": 1,
+    "events": 2794,
+    "maximum_counted_checks_unchanged": 5000000,
+    "original_column_decodes": 22,
+    "prior_four_unpublished_replays_reused": false,
+    "replay_bulks": 1,
+    "source_modes_and_visibility_parameters_unchanged": true
+  },
+  "inputs": {
+    "all_source_input_data_prior_bytes_and_stats_checked_before_after": true,
+    "dependency_modules": 6,
+    "full_raw_bytes": 52592233,
+    "graph_bytes": 45538452,
+    "original_data_files": 25,
+    "original_graphs": 22,
+    "prior_bytes": 5087709,
+    "prior_terminated_files": 19,
+    "roles": 52,
+    "unchanged_dependencies": {
+      "dyadic64_controller": {
+        "bytes": 52681,
+        "git_blob": "88071665c31c0f1c77e2c75dcc09503e9dd40dff",
+        "path": "dyadic64_controller.py",
+        "sha256": "3b4e9e492288d4d59d9b156cdf6ba38e4a9a2d271748810f6a9983616cd55610"
+      },
+      "episode_policy_adapter": {
+        "bytes": 11179,
+        "git_blob": "6523f1269da702d8f3be54c7b53662bae7cb89f9",
+        "path": "episode_policy_adapter.py",
+        "sha256": "7de76a97eae5eb3028bbd5c328f8547a2d3b3064f29abffc9d3c945cad797224"
+      },
+      "promise_event_adapter": {
+        "bytes": 14208,
+        "git_blob": "459c96582a1faddd9a2072043dc7dccdbcd9aa6c",
+        "path": "promise_event_adapter.py",
+        "sha256": "188dee19710d4b5d9dbf3f53f28a951c741fab4822caaacd2fdbe6e180b5aaa6"
+      },
+      "promise_event_compiler": {
+        "bytes": 39718,
+        "git_blob": "c1842a6aa47b61d03f1e9844023b4b50406f6932",
+        "path": "promise_event_compiler.py",
+        "sha256": "60c53165aa365e449a0d82159231750f4880715aee82431d3a3ae4ab65c72dfe"
+      },
+      "promise_event_replay": {
+        "bytes": 9610,
+        "git_blob": "f43a6ee3ddc401b8b4ec5a20f591c96139d4219d",
+        "path": "promise_event_replay.py",
+        "sha256": "726c683ae789984529773908f3b37b1e5355ef83fd083683d8a3e0d55d50937e"
+      },
+      "recursive_event_ndu": {
+        "bytes": 15300,
+        "git_blob": "b46b2c5f8a9c17018ce0b915d0dccca0d517f8cf",
+        "path": "recursive_event_ndu.py",
+        "sha256": "f87083eece5133520afb3303d1007e59ccd2bd54ae4973ca0412ef67393fe14a"
+      }
+    }
+  },
+  "new_model_optimizer_entropy_exp_log_or_remote_calls": 0,
+  "outputs": {
+    "caps": {
+      "ARTIFACT_MANIFEST.json": 65536,
+      "RECEIPT.json": 65536,
+      "RESULT.json": 262144,
+      "catalog_J_visible_at_first_continuation_all_A.json.gz": 4194304,
+      "catalog_J_visible_at_first_continuation_p64.json.gz": 4194304,
+      "input.original.json": 65536,
+      "input_admission.json": 131072,
+      "prior_catalog_comparison.json": 65536,
+      "replay_J_visible_at_first_continuation_unknown_preaction_error_rate.json.gz": 4194304,
+      "source.original.py": 65536,
+      "source_originals/dyadic64_controller.py": 65536,
+      "source_originals/episode_policy_adapter.py": 32768,
+      "source_originals/promise_event_adapter.py": 32768,
+      "source_originals/promise_event_compiler.py": 65536,
+      "source_originals/promise_event_replay.py": 16384,
+      "source_originals/recursive_event_ndu.py": 32768
+    },
+    "complete_crc_single_member_full_byte_roundtrip_fsync_readback": true,
+    "each_gzip_decoded_cap": 12582912,
+    "each_gzip_physical_cap": 4194304,
+    "gzip_level": 1,
+    "joint_physical_cap": 29360128,
+    "mtime": 0,
+    "namespace_count": 16,
+    "sum_individual_caps": 13549568
+  },
+  "preparation_only_no_source_AST_import_or_execution": true,
+  "provenance": {
+    "new_normal_terminal_and_stdout_required_for_acceptance": true,
+    "old_complete": false,
+    "old_exit": 2,
+    "old_normal_termination_observed_by_ROOT": true,
+    "source_receipt_is_not_synthesized_tool_terminal": true,
+    "suffix_complete_does_not_mean_original_one_shot_succeeded": true,
+    "whole_menu_requires_separate_saved_assembly": true
+  },
+  "resources": {
+    "AS_bytes": 1073741824,
+    "CORE": 0,
+    "FSIZE_bytes": 4194304,
+    "NOFILE": 48,
+    "affinity_CPUs": 1,
+    "allowed_execution_profile": "local_cpython31216",
+    "application_processes": 1,
+    "cgroup_enforced": false,
+    "child_processes": 0,
+    "cpu_rlimit_seconds": [
+      90,
+      91
+    ],
+    "external_watchdog_enforced": false,
+    "id": "hepta.fixed677d.promise-local-completion-budget.v1",
+    "inherited_stricter_limits_remain": true,
+    "nice_min": 15,
+    "publication_cpu_seconds_from_same_start": 85,
+    "publication_wall_seconds_from_same_start": 96,
+    "self_hard_exit_seconds": 98,
+    "unchanged_D_and_R_wall_guard_seconds": 100,
+    "work_cpu_seconds": 80,
+    "work_wall_seconds": 90
+  },
+  "schema": "hepta.promise-visible-unknown-suffix.budget.v1"
+}
