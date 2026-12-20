@@ -1,0 +1,102 @@
+{
+  "claim_scope": "Constraint-correct text-restoration action for a frozen decoder; not model-weight training, global conditional sampling, multimodal semantic validation or global portfolio optimality.",
+  "cohort": {
+    "historical_results_informed_method": true,
+    "inputs": [
+      {
+        "bytes": 6445,
+        "name": "INPUTS_train.json",
+        "sha256": "c98f47d78e2a9b16335af11dd2c44181ad5b34468d710e18758df66a3e9a6777"
+      },
+      {
+        "bytes": 6480,
+        "name": "INPUTS_calibration.json",
+        "sha256": "6179e12ca650714b93a47c103c01f3502ac92df49f3decd1df752cd0e40b404e"
+      },
+      {
+        "bytes": 6477,
+        "name": "INPUTS_sealed_test.json",
+        "sha256": "71d85b63fedbcfea805ff58ed082494ad43ad7f835c8407a76e43d23d68a3f59"
+      }
+    ],
+    "new_independent_test_claimed": false,
+    "packets": 96,
+    "pretraining_contamination_known": false,
+    "reuse_of_previously_scored_inputs": true,
+    "scoring_targets_read_by_this_builder": false,
+    "split_order": [
+      "train",
+      "calibration",
+      "sealed_test"
+    ],
+    "targets_exported_to_actor": false
+  },
+  "date": "2026-12-19",
+  "evaluation_after_retention": {
+    "comparison": "Frozen existing copy/free generation baselines on the same inputs; label this a reused-cohort follow-up.",
+    "metrics": [
+      "raw exact match",
+      "missing-character accuracy",
+      "all visible-byte agreement",
+      "completion fraction",
+      "actual model calls, tokens and latency",
+      "empirical entropic certainty equivalent"
+    ],
+    "test_outcomes_must_not_select_new_hyperparameters": true
+  },
+  "failure_policy": "Stop on failed admission or first invalid/incomplete generation; retain all attempted identities, raw generated IDs when available and costs. No unconstrained fallback, target projection or automatic retry of unknown cloud effects.",
+  "frozen_before_new_model_outputs": true,
+  "generation": {
+    "batch_size": 1,
+    "calls": 96,
+    "calls_per_packet": 1,
+    "do_sample": true,
+    "enable_thinking": false,
+    "max_new_tokens": "ASCII mask length plus terminal EOS, at most 64",
+    "num_beams": 1,
+    "postprocessing": "none; retain exact verified raw output bytes",
+    "processing_order": "FSA legality then temperature/top-k/top-p",
+    "seed_base": 2026124700,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+  },
+  "intent": "One new constrained generation per fixed target-free actor input.",
+  "libraries": {
+    "huggingface-hub": "0.30.2",
+    "safetensors": "0.5.3",
+    "tokenizers": "0.21.4",
+    "torch": "provider-installed; exact version recorded",
+    "transformers": "4.51.3"
+  },
+  "model": {
+    "dtype": "float16",
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "training": false,
+    "trust_remote_code": false,
+    "weight": {
+      "bytes": 1503300328,
+      "path": "model.safetensors",
+      "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+    }
+  },
+  "physical_cost": {
+    "actual_input_and_output_tokens_retained": true,
+    "gpu_generation_wall_and_cuda_events_retained": true,
+    "hard_output_token_bound": 6144,
+    "model_weight_file_written": false,
+    "tokenizer_admission_model_setup_and_FSA_preparation_reported_separately": true
+  },
+  "runtime": {
+    "accelerator": "T4",
+    "account": "sunfo",
+    "account_rotation": false,
+    "allocation_attempts": 1,
+    "provider": "colab",
+    "timeout_is_ceiling_not_requested_compute_duration": true,
+    "timeout_seconds": 600
+  },
+  "schema": "hepta.ndu.constrained96-plan.v1",
+  "tokenizer_admission": "Pinned file identities and libraries, full ASCII token inspection, every admitted singleton and bounded concatenation, all one-byte pairs, terminal EOS and each whole completion."
+}
