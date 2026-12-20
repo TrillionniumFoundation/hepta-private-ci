@@ -1,0 +1,150 @@
+{
+  "schema": "hepta.ndu.fixed-main-ci-coverage.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+  "workflows": [
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "blob": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+      "sha256": "191292fc761c1e276446c1d09bf72733c8cfa7c6d00a909e45c8639051b420f0",
+      "bytes": 10737,
+      "lines": 297,
+      "triggers": "pull_request; push main",
+      "role": "Actual automatic aggregate; exact candidate scope and four native dependency/reverse-consumer shards; full_repo controls broad reusable jobs; skipped applicability checked by fan-in.",
+      "limit": "hepta_ci_scope.py; hepta_ci_dependencies.py; hepta_blocking_ci_fanin.py internals not re-executed or fully audited here.",
+      "full_read": true,
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/postmerge-ci.yml",
+      "blob": "9e2754d6bc9fa7330ccb2925b83cc647aaa886b1",
+      "sha256": "7a06d46dba9081e2306a38fb54eced6fe8fe4d2c875f19580d8b3723a84615a9",
+      "bytes": 1567,
+      "lines": 52,
+      "triggers": "push main",
+      "role": "Actual automatic broad postmerge caller: rust-ci-full and v8-canary, then result fan-in.",
+      "limit": "Their presence here is an invocation, not full read of those downstream workflow bodies or actual run results.",
+      "full_read": true,
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/hepta-architecture-convergence.yml",
+      "blob": "6164b484aea89ecaf735da406907b7fc43ab43fc",
+      "sha256": "57b2f6f41c2c4f5a2b40fea2a620261720fb106621e2780cc5e5d685fcd816cf",
+      "bytes": 21388,
+      "lines": 324,
+      "triggers": "pull_request; workflow_dispatch",
+      "role": "Separate source-head/base-merge qualification, exact source/base/merge/tree checks, real owner/lifecycle/control/evaluation tests and retained records.",
+      "limit": "Only the declared source/scope qualifies; source-head success alone does not certify a later merge.",
+      "full_read": true,
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/hepta-ndu-recursion.yml",
+      "blob": "2d4d44b3e920bc0e025704ddae82054103a8688f",
+      "sha256": "669497f104c4b0da94122d9427ef8d8d7d75a1a6d020483b0fb38e95f21a780c",
+      "bytes": 6186,
+      "lines": 152,
+      "triggers": "workflow_call; workflow_dispatch",
+      "role": "Dedicated NDU source+merge compile/test/clippy/source-policy/named-host qualification definitions.",
+      "limit": "A reusable/manual entry is not claimed to auto-run on every PR merely by existing.",
+      "full_read": true,
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/hepta-converged-learning.yml",
+      "blob": "612b8821d7ff64fb547017845dbed540f838f868",
+      "sha256": "036a29631f8ed4a508085deed537ebd105ce6f2487b429760efd1ccce2c9c88f",
+      "bytes": 10196,
+      "lines": 222,
+      "triggers": "workflow_call; workflow_dispatch",
+      "role": "Actual component and cross-crate durable learning/ledger/source+merge qualification definitions.",
+      "limit": "No inference that a configured default runtime adopted a learned model.",
+      "full_read": true,
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/hepta-consolidated-source.yml",
+      "blob": "c7d7e7acbec213f2380ca2457737bf2e8aae9087",
+      "sha256": "769b27482d6466d2bbf2a8a82b8f2945df9576f0098a8a8324d416906c598593",
+      "bytes": 33612,
+      "lines": 726,
+      "triggers": "workflow_call; workflow_dispatch",
+      "role": "Cargo dependency selection, imported-owner tests/clippy, clean-tree checks and concrete engineering receipts.",
+      "limit": "Full qualification and development profiles differ; helper-defined impact graph is not fabricated from workflow names.",
+      "full_read": true,
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/hepta-development-docs.yml",
+      "blob": "7aab1401243b47d5cd08d91173e477dcc63647c3",
+      "sha256": "6622d6b75446f70a30a90f3a9f34a7f047b134feadffb7b9ebb33b80ea0d0a43",
+      "bytes": 5530,
+      "lines": 131,
+      "triggers": "workflow_call; workflow_dispatch",
+      "role": "Exact source and synthetic-merge document/source receipt profiles.",
+      "limit": "Document/status generation does not certify model behavior.",
+      "full_read": true,
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/repo-checks.yml",
+      "blob": "5bef4cdb1721deb0a2997ba982bba427ca642260",
+      "sha256": "8b8aec88b1a0a7017d357dfdf212df2d74782a79bdcb4f28dc3e863db933db33",
+      "bytes": 4504,
+      "lines": 129,
+      "triggers": "workflow_call",
+      "role": "Repository contracts, source/lint/workspace/native path checks and formatting.",
+      "limit": "Not the whole NDU test suite by itself.",
+      "full_read": true,
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/rust-ci.yml",
+      "blob": "21f1393d5e1ab6b22d64977edf580c6018dac6db",
+      "sha256": "9fb6bc4376b6771ab098e8a1751c4aa26a7e6a0961eb298a1372a5f8d775b910",
+      "bytes": 12377,
+      "lines": 282,
+      "triggers": "workflow_call; workflow_dispatch",
+      "role": "Fast Cargo manifest/format/benchmark/dependency and optional argument-comment checks.",
+      "limit": "Not the full Cargo nextest matrix.",
+      "full_read": true,
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/README.md",
+      "blob": "fc12b78ae36d6b14baecf4b188490f85f3c59bdc",
+      "sha256": "0f6147ff47ac74f286c077d5fee1ce2456bc6bb2ff1f262372d9de87cc3c98db",
+      "bytes": 2329,
+      "lines": 45,
+      "triggers": "documentation",
+      "role": "Explains source-vs-merge and fast-vs-postmerge conventions, checked against the read entry definitions.",
+      "limit": "Not execution evidence.",
+      "full_read": true,
+      "executed": false
+    }
+  ],
+  "normal_engineering_entry": {
+    "path": "justfile",
+    "blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+    "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+    "bytes": 7838,
+    "lines": 214,
+    "test": "scripts/run-nextest.py through normal just test",
+    "fix": "cargo clippy --fix --tests --allow-dirty through normal just fix",
+    "fmt": "scripts/format.py through normal just fmt",
+    "default_working_directory": "codex-rs",
+    "executed": false
+  },
+  "source_policy": {
+    "path": "scripts/hepta-ndu-source-policy.py",
+    "blob": "6806f4c07f3009bc3f44b6110e7ffb022b7bed2c",
+    "sha256": "21f4f342f707daf8a846a54fe3c4278eff1f1986cd49664459553402ac2ac247",
+    "bytes": 1050,
+    "lines": 37,
+    "role": "Reject new evaluate_candidates legacy-call sites except evaluator.rs/evaluator_tests.rs; prefer evaluate_candidates_with_policy.",
+    "executed": false
+  },
+  "all_actual_run_results_in_this_audit": "not fetched or executed; no source-definition-to-PASS inference",
+  "unread_workflow_inventory_preserved": true
+}

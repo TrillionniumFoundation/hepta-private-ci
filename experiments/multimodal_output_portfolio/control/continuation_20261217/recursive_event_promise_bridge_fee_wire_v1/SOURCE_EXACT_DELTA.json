@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.promise-bridge.fixed-fee-wire.exact-delta.v1",
+  "original_compiler_git": "ef1791ec696c41886d6d10f9f07357332d48a440",
+  "original_source_sha256": "40a210c495613f793fedf4c567437e4f001b35c82654ca873ceef086d25a8330",
+  "producer_git": "a9c4e497b6122a04097b6d2d5dee30fe85f50ab9",
+  "producer_exact_lines_694_695": "\"right_fee\": [\"0\", \"1\"] if action == 4 else ([\"5\", \"64\"] if node[\"remaining_refines\"] == 2 else [\"4\", \"64\"])",
+  "groups": [
+    {
+      "before": "        fee = F() if action == 4 else F(5 if remaining == 2 else 4, 64)\n",
+      "after": "        # Match the original T wire format: second-refine fee is deliberately [4,64].\n        fee_words = [\"0\", \"1\"] if action == 4 else [str(5 if remaining == 2 else 4), \"64\"]\n"
+    },
+    {
+      "before": "        need(rat(entry[\"physical_probability\"]) == mass and rat(entry[\"right_fee\"]) == fee\n",
+      "after": "        need(rat(entry[\"physical_probability\"]) == mass and entry[\"right_fee\"] == fee_words\n"
+    }
+  ],
+  "forward_reverse_whole_source": true,
+  "generic_canonical_rational_checks_unchanged": true,
+  "input_originals_or_numerical_fees_changed": false,
+  "physical_laws_or_profile_or_filtration_changed": false,
+  "scientific_execution": false
+}

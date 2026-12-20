@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.literal-source-delta.v1",
+  "source_before": {
+    "git_blob": "62e9af39437dfe6192a0c6cb78d252f7f903659e",
+    "bytes": 20659,
+    "sha256": "297bd17d0ac10c21a39dde3a2c23ef9f4139daac7a565be1105ce6da40e24877"
+  },
+  "source_after": {
+    "git_blob": "ea782dc50ca0e561ec80d9a82f93299774c39bea",
+    "bytes": 36910,
+    "sha256": "3b77759a9c85cf423062bf533fb1c8aa8f5c7efde8b0cb00265b5122cd5f6e77"
+  },
+  "groups": 19,
+  "changes": [
+    {
+      "label": "scope_docstring",
+      "offset": 0,
+      "before": "\"\"\"Saved-data audit only: no scientific import, forward, gradient or optimization.\"\"\"",
+      "after": "\"\"\"Two frozen local results: saved-data audit, no source import or scientific calls.\nMissing normalized TRACE residuals are an explicit evidence gap, never fabricated.\n\"\"\"",
+      "pre_sha256": "297bd17d0ac10c21a39dde3a2c23ef9f4139daac7a565be1105ce6da40e24877",
+      "post_sha256": "2825cce2a1e43df7375926207d1982380fd8053f367457f7e7ff273d82e8a381"
+    },
+    {
+      "label": "time_import",
+      "offset": 312,
+      "before": "import sys\nimport zipfile",
+      "after": "import sys\nimport time\nimport zipfile",
+      "pre_sha256": "2825cce2a1e43df7375926207d1982380fd8053f367457f7e7ff273d82e8a381",
+      "post_sha256": "4809b24873c127ac78572a908c53a9b2035cbdc0d596c417da1c238a00ad65da"
+    },
+    {
+      "label": "shared_clock",
+      "offset": 382,
+      "before": "CHECKS = 0\nMODES",
+      "after": "CHECKS = 0\nSTART_CPU = time.process_time()\nSTART_WALL = time.monotonic()\nMODES",
+      "pre_sha256": "4809b24873c127ac78572a908c53a9b2035cbdc0d596c417da1c238a00ad65da",
+      "post_sha256": "92a495f8452bc39f648feeed72b6eea546c4386840a1de5f3677b199dbef9b07"
+    },
+    {
+      "label": "bounded_check_clock",
+      "offset": 681,
+      "before": "    CHECKS += 1\n    if not ok:",
+      "after": "    CHECKS += 1\n    if CHECKS % 1024 == 0 and (time.process_time() - START_CPU > 18\n                             or time.monotonic() - START_WALL > 25):\n        raise TimeoutError(\"saved_audit_work_budget\")\n    if not ok:",
+      "pre_sha256": "92a495f8452bc39f648feeed72b6eea546c4386840a1de5f3677b199dbef9b07",
+      "post_sha256": "fcf790228018ae6ae5a0ce555dcf1b9344b87a7e28c9729084b8b36cdfd79b4a"
+    },
+    {
+      "label": "separate_two_run_audit_from_single_resource_entry",
+      "offset": 4584,
+      "before": "def main():\n    signal.signal(signal.SIGALRM, lambda *_: (_ for _ in ()).throw(TimeoutError(\"audit_alarm20\")))\n    signal.alarm(20)\n    for kind, desired in ((resource.RLIMIT_CPU, (10, 11)), (resource.RLIMIT_AS, (256 << 20, 256 << 20)),\n                          (resource.RLIMIT_FSIZE, (1 << 20, 1 << 20)), (resource.RLIMIT_CORE, (0, 0))):\n        old = resource.getrlimit(kind)\n        hard = desired[1] if old[1] == resource.RLIM_INFINITY else min(old[1], desired[1])\n        soft = min(desired[0], hard) if old[0] == resource.RLIM_INFINITY else min(old[0], desired[0], hard)\n        resource.setrlimit(kind, (soft, hard))\n    ck(len(sys.argv) == 4, \"input_sha_output_arguments\")\n    config_raw = read(sys.argv[1], 16384)\n    ck(sha(config_raw) == sys.argv[2], \"frozen_audit_input\")\n    cfg = parse(config_raw)\n    ck(cfg[\"schema\"] == \"hepta.shared-policy.saved-audit-input.v1\", \"audit_schema\")\n    own = read(__file__, 32768)\n    ck(sha(own) == cfg[\"reader_sha256\"], \"reader_identity\")\n",
+      "after": "def audit_run(cfg):\n    normalized = cfg[\"constraint_units\"] == \"exact-complete-support-range-normalized\"\n    ck(normalized or cfg[\"constraint_units\"] == \"raw-quality\", \"frozen_constraint_units\")\n    check_start = CHECKS\n",
+      "pre_sha256": "fcf790228018ae6ae5a0ce555dcf1b9344b87a7e28c9729084b8b36cdfd79b4a",
+      "post_sha256": "26d47d9150938bdbca9a5830de79b0f10f0453d83be97d5dc02e21ae8f86ca3c"
+    },
+    {
+      "label": "zip_bounds",
+      "offset": 5789,
+      "before": "        ck(len(infos) == len({x.filename for x in infos}) == 16\n           and sum(x.file_size for x in infos) == 2903455, \"original_zip_namespace_and_size\")",
+      "after": "        ck(len(infos) == len({x.filename for x in infos}) == 16\n           and sum(x.file_size for x in infos) == 2903455\n           and all(not x.is_dir() and x.file_size <= 2 << 20\n                   and not x.flag_bits & 1 for x in infos), \"original_zip_namespace_and_size\")",
+      "pre_sha256": "26d47d9150938bdbca9a5830de79b0f10f0453d83be97d5dc02e21ae8f86ca3c",
+      "post_sha256": "9a62acaba3ce66038028c4bfdc91582f307fde4194032748c672d8f88681296b"
+    },
+    {
+      "label": "original_result_metadata",
+      "offset": 5148,
+      "before": "    ck(all(x[\"complete\"] is True for x in data.values()), \"complete_original_five_files\")",
+      "after": "    ck(all(x[\"complete\"] is True for x in data.values()), \"complete_original_five_files\")\n    ck(result[\"local_run_id\"] == cfg[\"local_run_id\"]\n       and result[\"status\"] == \"COMPLETED_SHARED_POLICY_REFERENCE_TRAINING_LOCAL\"\n       and result[\"input_unchanged_after_work\"] is True\n       and result[\"sources_and_contract_unchanged_after_work\"] is True,\n       \"frozen_completed_producer_identity_and_postread_claims\")",
+      "pre_sha256": "9a62acaba3ce66038028c4bfdc91582f307fde4194032748c672d8f88681296b",
+      "post_sha256": "7d84eeab86ade1805def812e04dfd270b842f7a9a96cc66eae290f49812c748d"
+    },
+    {
+      "label": "scale_and_centered_coefficients",
+      "offset": 9425,
+      "before": "    incumbent = assessment(candidates[\"actual_saved_D16_baseline\"], counts, qualities, kappas, videos)",
+      "after": "    scale_evidence, coefficient_digest = [], hashlib.sha256()\n    for c in range(8):\n        for m, mode in enumerate(MODES):\n            scale = scales[c][m]\n            active = scale > 0\n            ck(active or constants[c][m] is not None and constants[c][m] >= kappas[c][m],\n               \"zero_range_exactly_feasible\")\n            coefficients = ([Fraction(0)] * 73 if not active else\n                            [(q[m] - kappas[c][m]) / scale for q in qualities[c]])\n            payload = {\"context\": c, \"mode\": mode, \"coefficients\": [pair(v) for v in coefficients]}\n            encoded = (json.dumps(payload, sort_keys=True, separators=(\",\", \":\")) + \"\\n\").encode()\n            coefficient_digest.update(encoded)\n            scale_evidence.append({\"context_for_audit_only\": c, \"mode\": mode,\n                \"range\": pair(scale), \"normalized_active\": active,\n                \"raw_equivalent_dual_cap\": pair(Fraction(128) / scale) if active else None,\n                \"raw_equivalent_residual_step\": pair(Fraction(4) / scale ** 2) if active else None})\n    if normalized:\n        ck(result[\"constraint_scales\"] == admission[\"problem\"][\"constraint_scales\"] == scale_evidence,\n           \"all_32_exact_saved_normalization_scales\")\n        ck(result[\"method\"] == admission[\"method\"] == trace[\"method\"] == candidates[\"method\"]\n           == grad[\"method\"] and result[\"method\"][\"normalized_dual_cap\"] == 128.0\n           and result[\"method\"][\"dual_per_request_normalized_residual_step\"] == 4.0,\n           \"normalized_method_headers\")\n        ck(trace[\"duals_and_lagrangian_use_normalized_constraint_units\"] is True\n           and trace[\"roots_quality_margins_and_feasibility_use_original_raw_units\"] is True\n           and result[\"cohort_entry_attempts\"] == 227, \"normalized_local_scope\")\n    incumbent = assessment(candidates[\"actual_saved_D16_baseline\"], counts, qualities, kappas, videos)",
+      "pre_sha256": "7d84eeab86ade1805def812e04dfd270b842f7a9a96cc66eae290f49812c748d",
+      "post_sha256": "f67a2b764680dad064f3805a0866e0d99c85edbe8f188786f3cbbe06d026e7ff"
+    },
+    {
+      "label": "trace_report_counters",
+      "offset": 13481,
+      "before": "        max_dual, cap_hits, gradient_cap_hits, feasible_rows = 0.0, 0, 0, []",
+      "after": "        max_dual, cap_hits, gradient_cap_hits, feasible_rows = 0.0, 0, 0, []\n        exact_updates, missing_updates, exact_lagrangians = 0, 0, 0\n        preimage_digest = hashlib.sha256()\n        anchored = {}\n        normalized_observations = []\n        if normalized:\n            initial = candidates[\"continuous_initial_reference_distinct_from_actual_baseline\"][name]\n            selected = candidate[\"continuous_selected_float_profiles\"][name]\n            anchored[0] = initial\n            chosen_index = candidate[\"selected_iteration\"]\n            ck(type(chosen_index) is int and 0 <= chosen_index <= 96, \"selected_index_domain\")\n            if chosen_index in anchored:\n                ck(anchored[chosen_index] == selected, \"coincident_anchor_identity\")\n            anchored[chosen_index] = selected\n            for anchor_index, anchor in anchored.items():\n                ck(anchor[\"roots\"] == rows[anchor_index][\"roots\"]\n                   and anchor[\"objective\"] == rows[anchor_index][\"objective\"]\n                   and anchor[\"feasible\"] == rows[anchor_index][\"feasible\"], \"saved_anchor_binding\")\n                normalized_observations.append(normalized_cohort_record(\n                    anchor, scales, kappas, constants, label=\"trace_anchor_\" + str(anchor_index)))\n            for label, entries in ((\"selected\", candidate[\"continuous_selected_float_profiles\"]),\n                                   (\"rounded\", candidate[\"rounded_theta_continuous_float_profiles\"])):\n                ck(set(entries) == {\"mean\", \"recursive_mean_variance\", \"implicit_cubic_q8over9\"},\n                   \"all_three_saved_candidate_profiles\")\n                shared = None\n                for profile, record in entries.items():\n                    normalized_observations.append(normalized_cohort_record(\n                        record, scales, kappas, constants, label=label + \":\" + profile))\n                    if shared is None:\n                        shared = record[\"normalized_constraint_residuals\"]\n                    else:\n                        ck(shared == record[\"normalized_constraint_residuals\"],\n                           \"same_saved_policy_normalized_residual_across_profiles\")\n        row_stats = [[{\"minimum\": None, \"maximum\": None, \"negative_iterates\": 0,\n                       \"failed_gate_iterates\": 0, \"max_dual\": 0.0,\n                       \"first_transition_preimage\": None, \"last_transition_preimage\": None}\n                      for _ in range(4)] for _ in range(8)]",
+      "pre_sha256": "f67a2b764680dad064f3805a0866e0d99c85edbe8f188786f3cbbe06d026e7ff",
+      "post_sha256": "343084dec9f2eb195b3014eedd45ddf78eeefc83edcc8d7dae51c1bda4074fc6"
+    },
+    {
+      "label": "dual_recurrence_scope",
+      "offset": 17219,
+      "before": "                    if k < 96:\n                        expected = min(128.0, max(0.0, multiplier - 4.0 * margin))\n                        ck(rows[k+1][\"duals\"][c][m] == expected, \"saved_dual_recurrence\")",
+      "after": "                    stats = row_stats[c][m]\n                    stats[\"minimum\"] = margin if stats[\"minimum\"] is None else min(stats[\"minimum\"], margin)\n                    stats[\"maximum\"] = margin if stats[\"maximum\"] is None else max(stats[\"maximum\"], margin)\n                    stats[\"negative_iterates\"] += margin < 0\n                    stats[\"failed_gate_iterates\"] += not root[\"feasible_rows\"][m]\n                    stats[\"max_dual\"] = max(stats[\"max_dual\"], multiplier)\n                    if k < 96:\n                        target = rows[k+1][\"duals\"][c][m]\n                        ck(type(target) in (int, float) and math.isfinite(target) and 0 <= target <= 128,\n                           \"next_dual_domain\")\n                        if not normalized or scales[c][m] == 0 or k in anchored:\n                            residual = (margin if not normalized else 0.0 if scales[c][m] == 0 else\n                                        anchored[k][\"normalized_constraint_residuals\"][c][m])\n                            expected = min(128.0, max(0.0, multiplier - 4.0 * residual))\n                            ck(target == expected, \"saved_residual_exact_dual_recurrence\")\n                            exact_updates += 1\n                        else:\n                            missing_updates += 1\n                        if normalized:\n                            preimage = residual_preimage(multiplier, target)\n                            item = {\"iteration\": k, \"context\": c, \"mode\": MODES[m], \"interval\": preimage}\n                            encoded = (json.dumps(item, sort_keys=True, separators=(\",\", \":\")) + \"\\n\").encode()\n                            preimage_digest.update(encoded)\n                            if k == 0:\n                                stats[\"first_transition_preimage\"] = preimage\n                            if k == 95:\n                                stats[\"last_transition_preimage\"] = preimage",
+      "pre_sha256": "343084dec9f2eb195b3014eedd45ddf78eeefc83edcc8d7dae51c1bda4074fc6",
+      "post_sha256": "efc59475bfdf4e31b16bcce57bb80cd07f69d1fcd561d615bdfed2e40cfeef9d"
+    },
+    {
+      "label": "lagrangian_evidence_boundary",
+      "offset": 19150,
+      "before": "                root_lagrangians.append(root[\"utility\"] + math.fsum(row[\"duals\"][c][m] *\n                                         root[\"margins\"][m] for m in range(4)))\n            feasible = all(all(r[\"feasible_rows\"]) for r in row[\"roots\"])\n            ck(row[\"feasible\"] == feasible\n               and row[\"objective\"] == math.fsum(r[\"utility\"] for r in row[\"roots\"]) / 8\n               and row[\"lagrangian\"] == math.fsum(root_lagrangians) / 8, \"trace_feasibility_and_aggregation\")",
+      "after": "                residuals = (root[\"margins\"] if not normalized else\n                             anchored[k][\"normalized_constraint_residuals\"][c] if k in anchored else None)\n                if residuals is not None:\n                    root_lagrangians.append(root[\"utility\"] + math.fsum(row[\"duals\"][c][m] *\n                                             residuals[m] for m in range(4)))\n            feasible = all(all(r[\"feasible_rows\"]) for r in row[\"roots\"])\n            ck(row[\"feasible\"] == feasible\n               and row[\"objective\"] == math.fsum(r[\"utility\"] for r in row[\"roots\"]) / 8,\n               \"trace_feasibility_and_objective_aggregation\")\n            ck(math.isfinite(row[\"lagrangian\"]), \"saved_finite_lagrangian\")\n            if root_lagrangians:\n                ck(len(root_lagrangians) == 8 and row[\"lagrangian\"] == math.fsum(root_lagrangians) / 8,\n                   \"saved_residual_lagrangian_exact_aggregation\")\n                exact_lagrangians += 1",
+      "pre_sha256": "efc59475bfdf4e31b16bcce57bb80cd07f69d1fcd561d615bdfed2e40cfeef9d",
+      "post_sha256": "a265da9d4431ac46a9ba73ddd936594c076feae3a0f1bf9788f73cd7d4125391"
+    },
+    {
+      "label": "integer_centering_identity",
+      "offset": 22132,
+      "before": "        cm = assessment(candidate[\"reference_integer_assessment\"], count_rows, qualities, kappas, videos)\n        t_roots",
+      "after": "        cm = assessment(candidate[\"reference_integer_assessment\"], count_rows, qualities, kappas, videos)\n        integer_centered = []\n        for c in range(8):\n            law = masses(count_rows[c])\n            for m in range(4):\n                scale = scales[c][m]\n                value = (sum(law[i] * (qualities[c][i][m] - kappas[c][m]) / scale\n                             for i in range(73)) if scale else Fraction(0))\n                ck(value == (cm[c][m] / scale if scale else 0), \"exact_integer_centered_residual_identity\")\n                integer_centered.append({\"context\": c, \"mode\": MODES[m], \"residual\": pair(value),\n                    \"raw_margin\": pair(cm[c][m]), \"incumbent_margin\": pair(incumbent[c][m]),\n                    \"relative_to_incumbent\": pair(cm[c][m] - incumbent[c][m]),\n                    \"at_original_floor\": cm[c][m] == 0, \"strictly_above_original_floor\": cm[c][m] > 0})\n        t_roots",
+      "pre_sha256": "a265da9d4431ac46a9ba73ddd936594c076feae3a0f1bf9788f73cd7d4125391",
+      "post_sha256": "e97392cab4005c5e50c061d3cc028bee70fae7fe707e9a26cb03c2d1b0358aa9"
+    },
+    {
+      "label": "rounding_cells_and_saved_residual_reader_helpers",
+      "offset": 4584,
+      "before": "def audit_run(cfg):",
+      "after": "def residual_preimage(multiplier, target):\n    \"\"\"Invert only the saved rounded/clamped subtraction, not the missing law.\n    Multiplication of finite bounded binary64 C by 4 is exact here. Endpoints\n    use real arithmetic and explicit ties-to-even; this is a necessary cell.\n    \"\"\"\n    lam, y = Fraction(multiplier), float(target)\n    if y == 0.0:\n        lower = (lam - Fraction(1, 1 << 1075)) / 4\n        return {\"lower\": pair(lower), \"upper\": None,\n                \"lower_inclusive\": True, \"upper_inclusive\": False}\n    previous = Fraction(math.nextafter(y, -math.inf))\n    if y == 128.0:\n        upper = (lam - (previous + Fraction(y)) / 2) / 4\n        return {\"lower\": None, \"upper\": pair(upper),\n                \"lower_inclusive\": False, \"upper_inclusive\": True}\n    following = Fraction(math.nextafter(y, math.inf))\n    even = struct.unpack(\"<Q\", struct.pack(\"<d\", y))[0] % 2 == 0\n    lower = (lam - (Fraction(y) + following) / 2) / 4\n    upper = (lam - (previous + Fraction(y)) / 2) / 4\n    return {\"lower\": pair(lower), \"upper\": pair(upper),\n            \"lower_inclusive\": even, \"upper_inclusive\": even}\n\n\ndef normalized_cohort_record(record, scales, kappas, constants, label):\n    saved = record[\"normalized_constraint_residuals\"]\n    ck(len(saved) == len(record[\"roots\"]) == 8 and all(len(row) == 4 for row in saved),\n       \"saved_normalized_residual_shape\")\n    differences = []\n    for c in range(8):\n        for m in range(4):\n            value = saved[c][m]\n            ck(type(value) in (int, float) and math.isfinite(value), \"saved_normalized_residual_finite\")\n            if scales[c][m] == 0:\n                ck(value == 0.0 and constants[c][m] is not None\n                   and constants[c][m] >= kappas[c][m], \"saved_inactive_constant_residual\")\n                from_quality = from_margin = Fraction(0)\n            else:\n                from_quality = (Fraction(record[\"roots\"][c][\"quality\"][m]) - kappas[c][m]) / scales[c][m]\n                from_margin = Fraction(record[\"roots\"][c][\"margins\"][m]) / scales[c][m]\n            differences.append({\"context\": c, \"mode\": MODES[m], \"saved_centered_float\": value,\n                \"raw_saved_quality_affine_fraction\": pair(from_quality),\n                \"raw_saved_margin_scaled_fraction\": pair(from_margin),\n                \"saved_minus_raw_quality_expression\": pair(Fraction(value) - from_quality),\n                \"equality_required\": False})\n    ck(record[\"objective\"] == math.fsum(r[\"utility\"] for r in record[\"roots\"]) / 8,\n       \"saved_cohort_objective_aggregation\")\n    return {\"label\": label, \"rows\": differences,\n            \"raw_quality_scaled_not_substituted_for_centered_float\": True,\n            \"continuous_mass_and_exact_residual_not_independently_reconstructed\": True}\n\n\ndef audit_run(cfg):",
+      "pre_sha256": "e97392cab4005c5e50c061d3cc028bee70fae7fe707e9a26cb03c2d1b0358aa9",
+      "post_sha256": "d157c180979647f4ad116d9d950c5718386ab22d118c25c426e9bd1d72788564"
+    },
+    {
+      "label": "bounded_centered_coefficients",
+      "offset": 12660,
+      "before": "            payload = {\"context\": c, \"mode\": mode, \"coefficients\": [pair(v) for v in coefficients]}",
+      "after": "            ck(max(map(abs, coefficients)) <= 1 << 32, \"finite_bounded_centered_coefficient_domain\")\n            payload = {\"context\": c, \"mode\": mode, \"coefficients\": [pair(v) for v in coefficients]}",
+      "pre_sha256": "d157c180979647f4ad116d9d950c5718386ab22d118c25c426e9bd1d72788564",
+      "post_sha256": "1e99d26bd77eee81d99081801dce894b23d39e82b8074600e8bb436c94f6500e"
+    },
+    {
+      "label": "profile_scope_report",
+      "offset": 28054,
+      "before": "            \"candidate_f32_sha256\": sha(expected_f32)})",
+      "after": "            \"candidate_f32_sha256\": sha(expected_f32),\n            \"constraint_units\": cfg[\"constraint_units\"],\n            \"saved_objective_initial\": rows[0][\"objective\"],\n            \"saved_objective_selected\": chosen[\"objective\"],\n            \"saved_objective_difference\": chosen[\"objective\"] - rows[0][\"objective\"],\n            \"all_iteration_row_statistics\": [dict(v, context=c, mode=MODES[m],\n                initial_raw_margin=rows[0][\"roots\"][c][\"margins\"][m],\n                selected_raw_margin=chosen[\"roots\"][c][\"margins\"][m],\n                raw_equivalent_max_dual=pair(Fraction(v[\"max_dual\"]) / scales[c][m])\n                    if normalized and scales[c][m] else None)\n                for c, group in enumerate(row_stats) for m, v in enumerate(group)],\n            \"integer_centered_residuals_and_incumbent_comparison\": integer_centered,\n            \"worst_selected_raw_margin\": min(r[\"margins\"][m] for r in chosen[\"roots\"] for m in range(4)),\n            \"worst_integer_margin\": pair(min(v for group in cm for v in group)),\n            \"dual_replay\": {\"total_transitions\": 96 * 32, \"exact_from_saved_residual_or_constant\": exact_updates,\n                \"not_independently_reconstructible\": missing_updates,\n                \"missing_residual_trajectory_is_not_validated_by_inverting_duals\": True,\n                \"derived_preimages_sha256\": preimage_digest.hexdigest() if normalized else None,\n                \"preimage_semantics\": \"Necessary real residual interval from saved duals and binary64 RNE clamp; not evidence of actual residual\"},\n            \"lagrangians_exactly_reaggregated_from_saved_residuals\": exact_lagrangians,\n            \"other_lagrangians_only_saved_finite\": 97 - exact_lagrangians,\n            \"saved_normalized_residual_observations\": normalized_observations})",
+      "pre_sha256": "1e99d26bd77eee81d99081801dce894b23d39e82b8074600e8bb436c94f6500e",
+      "post_sha256": "7f06058a8449e5a1ded17c735f8efc81d45ebbb4f81ccf2933450a7f81f24f80"
+    },
+    {
+      "label": "return_run_report",
+      "offset": 30609,
+      "before": "    report = {\"schema\": \"hepta.shared-policy.saved-audit-report.v1\", \"complete\": True,\n        \"status\": \"SAVED_DATA_VERIFIED_ORIGINAL_TRAINING_FAILURE_RETAINED\", \"checks\": CHECKS,",
+      "after": "    report = {\"schema\": \"hepta.shared-policy.saved-comparison-run.v1\", \"complete\": True,\n        \"status\": \"SAVED_DATA_CHECKS_COMPLETED_WITH_EXPLICIT_EVIDENCE_LIMITS\",\n        \"checks\": CHECKS - check_start, \"local_run_id\": cfg[\"local_run_id\"],\n        \"constraint_units\": cfg[\"constraint_units\"],\n        \"exact_scale_evidence\": scale_evidence,\n        \"exact_centered_73_by32_coefficients_sha256\": coefficient_digest.hexdigest(),",
+      "pre_sha256": "7f06058a8449e5a1ded17c735f8efc81d45ebbb4f81ccf2933450a7f81f24f80",
+      "post_sha256": "fe839ee8627d266c19f691eff520e348651c7aa6c69085ec4f0439a965ca2812"
+    },
+    {
+      "label": "single_combined_publication",
+      "offset": 31762,
+      "before": "    body = (json.dumps(report, sort_keys=True, separators=(\",\", \":\"), allow_nan=False)+\"\\n\").encode()\n    ck(len(body) <= 1 << 20, \"audit_report_cap\")\n    target = Path(sys.argv[3]).resolve(strict=False)\n    fd = os.open(target, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600)\n    with os.fdopen(fd, \"wb\") as f:\n        ck(f.write(body) == len(body), \"complete_report_write\")\n        f.flush(); os.fsync(f.fileno())\n    ck(read(target, 1 << 20) == body, \"report_readback\")\n    signal.alarm(0)\n    print(json.dumps({\"complete\": True, \"checks_after_publication\": CHECKS,\n                      \"bytes\": len(body), \"sha256\": sha(body)}, sort_keys=True), flush=True)\n",
+      "after": "    report[\"independent_complete_normalized_transition_replay\"] = False if normalized else True\n    report[\"no_missing_centered_residual_was_reconstructed_from_policy\"] = True\n    return report\n\n\ndef main():\n    signal.signal(signal.SIGALRM, lambda *_: (_ for _ in ()).throw(TimeoutError(\"audit_alarm30\")))\n    signal.alarm(30)\n    for kind, desired in ((resource.RLIMIT_CPU, (20, 21)), (resource.RLIMIT_AS, (256 << 20, 256 << 20)),\n                          (resource.RLIMIT_FSIZE, (1 << 20, 1 << 20)), (resource.RLIMIT_NOFILE, (64, 64)),\n                          (resource.RLIMIT_CORE, (0, 0))):\n        old = resource.getrlimit(kind)\n        hard = desired[1] if old[1] == resource.RLIM_INFINITY else min(old[1], desired[1])\n        soft = min(desired[0], hard) if old[0] == resource.RLIM_INFINITY else min(old[0], desired[0], hard)\n        resource.setrlimit(kind, (soft, hard))\n    ck(len(sys.argv) == 4, \"input_sha_output_arguments\")\n    config_raw = read(sys.argv[1], 32768)\n    ck(sha(config_raw) == sys.argv[2], \"frozen_audit_input\")\n    cfg = parse(config_raw)\n    ck(cfg[\"schema\"] == \"hepta.shared-policy.raw-normalized-saved-audit-input.v1\", \"audit_schema\")\n    own = read(__file__, 65536)\n    ck(sha(own) == cfg[\"reader_sha256\"] and len(cfg[\"runs\"]) == 2, \"reader_and_two_runs\")\n    ck([r[\"constraint_units\"] for r in cfg[\"runs\"]] ==\n       [\"raw-quality\", \"exact-complete-support-range-normalized\"], \"fixed_comparison_order\")\n    ck(cfg[\"runs\"][0][\"files\"][\"bundle\"] == cfg[\"runs\"][1][\"files\"][\"bundle\"], \"same_frozen_bundle\")\n    reports = [audit_run(run) for run in cfg[\"runs\"]]\n    ck(reports[0][\"quality_scale_rows\"] == reports[1][\"quality_scale_rows\"], \"same_32_floors_ranges_incumbent\")\n    comparisons = []\n    for old, new in zip(reports[0][\"profiles\"], reports[1][\"profiles\"]):\n        ck(old[\"profile\"] == new[\"profile\"], \"profile_comparison_order\")\n        comparisons.append({\"profile\": old[\"profile\"],\n            \"raw_feasible_iterates\": old[\"feasible_iterates\"],\n            \"normalized_feasible_iterates\": new[\"feasible_iterates\"],\n            \"raw_selected_failed_rows\": old[\"selected_continuous_failed_rows\"],\n            \"normalized_selected_failed_rows\": new[\"selected_continuous_failed_rows\"],\n            \"raw_integer_negative_rows\": old[\"integer_negative_rows\"],\n            \"normalized_integer_negative_rows\": new[\"integer_negative_rows\"],\n            \"raw_worst_margin\": old[\"worst_selected_raw_margin\"],\n            \"normalized_worst_margin\": new[\"worst_selected_raw_margin\"],\n            \"raw_dual_cap_hits\": old[\"dual_cap_hits\"], \"normalized_dual_cap_hits\": new[\"dual_cap_hits\"],\n            \"raw_gradient_cap_hits\": old[\"gradient_cap_hits\"], \"normalized_gradient_cap_hits\": new[\"gradient_cap_hits\"],\n            \"raw_common_episode_weight_max\": old[\"common_episode_candidate_weight_max\"],\n            \"normalized_common_episode_weight_max\": new[\"common_episode_candidate_weight_max\"],\n            \"saved_data_no_causal_hardware_equivalence_claim\": True})\n    ck(read(sys.argv[1], 32768) == config_raw and read(__file__, 65536) == own,\n       \"reader_and_config_postidentity\")\n    report = {\"schema\": \"hepta.shared-policy.raw-normalized-saved-audit-report.v1\",\n        \"complete\": True, \"all_available_checks_pass\": True, \"checks_before_publication\": CHECKS,\n        \"status\": \"SAVED_ONLY_COMPARISON_COMPLETE_WITH_MISSING_TRACE_RESIDUALS_EXPLICIT\",\n        \"runs\": reports, \"comparisons\": comparisons,\n        \"scientific_source_import_or_execution\": False, \"model_optimizer_exp_log_calls\": 0,\n        \"normal_training_exit_external_to_this_reader\": True,\n        \"new_adoption_or_reselection\": False, \"continuous_class_feasibility_decided\": False,\n        \"missing_normalized_trace_residuals_cannot_be_exactly_replayed\": True,\n        \"cpu_seconds_before_publication\": time.process_time() - START_CPU,\n        \"wall_seconds_before_publication\": time.monotonic() - START_WALL}\n    body = (json.dumps(report, sort_keys=True, separators=(\",\", \":\"), allow_nan=False)+\"\\n\").encode()\n    ck(len(body) <= 1 << 20, \"audit_report_cap\")\n    target = Path(sys.argv[3]).resolve(strict=False)\n    fd = os.open(target, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600)\n    with os.fdopen(fd, \"wb\") as f:\n        ck(f.write(body) == len(body), \"complete_report_write\")\n        f.flush(); os.fsync(f.fileno())\n    ck(read(target, 1 << 20) == body, \"report_readback\")\n    signal.alarm(0)\n    print(json.dumps({\"complete\": True, \"checks_after_publication\": CHECKS,\n                      \"bytes\": len(body), \"sha256\": sha(body)}, sort_keys=True), flush=True)\n",
+      "pre_sha256": "fe839ee8627d266c19f691eff520e348651c7aa6c69085ec4f0439a965ca2812",
+      "post_sha256": "377109d8c661071927dfef3ab7212aff1611f43f22a1a985fcf675cb6f7e5455"
+    },
+    {
+      "label": "fixed_saved_arithmetic_runtime",
+      "offset": 32646,
+      "before": "    ck(len(sys.argv) == 4, \"input_sha_output_arguments\")",
+      "after": "    ck(sys.implementation.name == \"cpython\" and sys.version_info[:3] == (3, 12, 16),\n       \"fixed_saved_arithmetic_python31216\")\n    ck(len(sys.argv) == 4, \"input_sha_output_arguments\")",
+      "pre_sha256": "377109d8c661071927dfef3ab7212aff1611f43f22a1a985fcf675cb6f7e5455",
+      "post_sha256": "133c6e512cf2385a62ce7ae38eb5b9d82b69f508fa384b387c766326d3cade22"
+    },
+    {
+      "label": "observed_reader_runtime",
+      "offset": 35491,
+      "before": "        \"new_adoption_or_reselection\": False, \"continuous_class_feasibility_decided\": False,",
+      "after": "        \"new_adoption_or_reselection\": False, \"continuous_class_feasibility_decided\": False,\n        \"reader_runtime\": {\"python\": sys.version, \"executable\": sys.executable},",
+      "pre_sha256": "133c6e512cf2385a62ce7ae38eb5b9d82b69f508fa384b387c766326d3cade22",
+      "post_sha256": "3b77759a9c85cf423062bf533fb1c8aa8f5c7efde8b0cb00265b5122cd5f6e77"
+    }
+  ],
+  "forward_full_equal": true,
+  "reverse_full_equal": true,
+  "AST_or_source_execution": false
+}

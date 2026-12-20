@@ -110,7 +110,7 @@ fixed55 一次实际修改了 110 个 F32 参数词，得到 583913b2…；完�
 
 ## 4. 主仓代码与研究线的关系
 
-本轮全文阅读主仓固定 bbe2f8 下的 NDU_FBSDE_SPEC、utility.ndu/TECHNICAL，以及 hepta-ndu 的 lib.rs、recursive.rs、modality_portfolio.rs、generation_rollout.rs、两个对应bin入口和两份数值说明，另已取得完整 src 清单。该范围是本轮新增语义审阅，不等同于全部仓库文件都已经全文审完。
+固定bbe2f8的NDU 51个直接源码与5个bin已完成逐项全文审阅，连同明确Cell/Agentd/Intelligence/CI共94文件，详见[完整源码审阅](main_bbe2_ndu_source_audit_v1/REPORT_ZH.md)。其余清点条目仍为metadata-only，不称全仓语义闭合。已核真实Cell/native请求、Cell→Group observation、Agentd训练/发布/预测、portfolio/path-module bin与rollout evaluator的调用；已有系统能力与完整未来law仍有明确接口边界。Z坐标投影在研究分支已有窄修复，固定main尚有整合差距；本批不重复修补，不声称未执行的Rust测试通过。
 
 | 源码/文档 | 实际职责 | 与本目标的距离 |
 |---|---|---|
@@ -142,9 +142,9 @@ fixed55 一次实际修改了 110 个 F32 参数词，得到 583913b2…；完�
 
 ### 新执行与连续尺度
 
-[有限递归到连续NDU](finite_recursive_to_continuous_ndu_v1/FINITE_TO_CONTINUOUS_ZH.md)已补条件driver与STOP尺度推导：固定1/16停止底票在h趋零时导致瞬停，须另定hazard、自由停止或半Markov模型，并处理jump-risk、费用及数值精度缩放。H2结果保持原有限事件范围。事件promise桥v3已实际开始完整保存图编译，首catalog在canonical_rational处失败，0aggregate/0replay。已定位为原T第二次生成right_fee的[4,64]编码与桥的约分规范错配；保持原数据和普通有理数门，按原producer字段格式准备窄修复。25原件47311025B的私有包已在同资源限内完整生成2896152B并CRC/原字回读；此前CPU和文件尺寸失败都保留。
+[有限递归到连续NDU](finite_recursive_to_continuous_ndu_v1/FINITE_TO_CONTINUOUS_ZH.md)已补条件driver与STOP尺度推导：固定1/16停止底票在h趋零时导致瞬停，须另定hazard、自由停止或半Markov模型，并处理jump-risk、费用及数值精度缩放。H2结果保持原有限事件范围。事件promise桥的原canonical_rational失败已定位并按原producer的[4,64]字段格式窄修复。新实际运行完成hidden-J两catalog、44replay/5588事件/768aggregate，在35.0063 CPU秒触原预算，正常exit2、16件2825248B全收；完整4catalog/88replay仍待完成。两次失败分别保留，优化固定图的重复解析/准备。25原件47311025B私有包已在原资源限内完整生成2896152B并CRC/原字回读；此前CPU和尺寸失败保留。
 
-共享115参数首次Colab在public/actor域错误等式处失败，0policy/梯度/Adam；修版分别核两域，保持数学、96步配方及32κ，ROOT本地admission-only 45380项通过。随后[独立本地参考训练](shared_policy_ndu_local_reference_v1/ROOT_REPORT_ZH.md)正常完成192次Adam与227cohort；八项方向导数最大差3.26e−12，mean与implicit目标均上升。但两组全部97个迭代均未过原质量门，参考F32/Hamilton候选均29/32。三条违反行的原baseline余量恰为零，任意正候选episode混合仍违约；随后range-normalized对照在同CPython3.12.16正常完成192更新，梯度最大差5.04e−12；两个目标各97个迭代仍无可行，reference整数通过21/32与24/32，保持未采用。下一步区分严格余量门和共享参数类可行性，不能把优化未找到当作数学不可行。
+共享115参数首次Colab在public/actor域错误等式处失败，0policy/梯度/Adam；修版分别核两域，保持数学、96步配方及32κ，ROOT本地admission-only 45380项通过。随后[独立本地参考训练](shared_policy_ndu_local_reference_v1/ROOT_REPORT_ZH.md)正常完成192次Adam与227cohort；八项方向导数最大差3.26e−12，mean与implicit目标均上升。但两组全部97个迭代均未过原质量门，参考F32/Hamilton候选均29/32。三条违反行的原baseline余量恰为零，任意正候选episode混合仍违约；随后range-normalized对照在同CPython3.12.16正常完成192更新，梯度最大差5.04e−12；两个目标各97个迭代仍无可行，reference整数通过21/32与24/32，保持未采用。[150785项独立保存核验](shared_policy_normalized_saved_audit_v1/ROOT_REPORT_ZH.md)已正常完成并确认负结果；normalized每profile2280个转换缺原Cn且95个L缺独立重算依据，报告明确保留。下一步区分严格余量门和共享参数类可行性，不能把优化未找到当作数学不可行。
 
 [共享policy的gauge与公平对照](shared_policy_gauge_v1/THEORY_AND_FAIR_COMPARISON_ZH.md)给出全mask=1下每行动作18个有效仿射系数的结构上界，以及原box像|c|≤8、|d|≤24、|c+d|≤24。实际数据rank尚未计算；改成90参数普通Adam会改变gradient-cap、moment和projection几何，不能作为同轨迹性能优化。
 
@@ -156,14 +156,14 @@ HIA 不会替代缺失的终端评价、状态充分性、随机控制假设或�
 
 ## 7. 正在推进的具体缺口
 
-* 完整接收22真实事件图，并以独立保存数据检查核对law、公开信息和实际输出身份。
+* 22真实事件图/56原件全收及53420项独立保存复核已完成；继续完成完整两种可见性的promise消费与事件回放。
 * 将递归NDU与质量承诺安装到实际事件执行接口，分别固定hidden-J和revealed-J信息语义。
 * A/B/C分解已定位到理想修改方向的开发退化；接下来冻结训练内方向/条件表示修改与新的独立验证方案。
 * Colab三入口已经正常切换，私有4096B同kernel往返已COLLECTED且所属runtime释放；正常输入/输出/资源原件全收。Torch/GPU与更大科学任务仍需实际验证，Kaggle通路仍按独立原状态处理。
 * 建立实际计算成本、critic误差和状态/转移误差的测量，将有限族证明扩到明确的新策略族；充分标记每次扩大的假设。
 * 使用独立自然任务评价与同预算强基线，扩大encoder/decoder/共享stem的联合训练，才检验基础模型方向的收益。
 
-复制传输作业 b658 的历史启动结果仍为 UNKNOWN。正常运行时已对原身份发布 future-launch fence，未重放原请求；这与成功的科学作业b5fc是两个身份。科学原件通过正常读取继续接收，传输异常不改写已有科学结果。
+复制传输作业 b658 的历史启动结果仍为 UNKNOWN。正常运行时已对原身份发布 future-launch fence，未重放原请求；这与成功的科学作业b5fc是两个身份。科学原件已通过正常读取全收，传输异常不改写已有科学结果。
 
 ## 文献与固定源码
 

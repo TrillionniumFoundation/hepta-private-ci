@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.normalized-saved-audit.budget.v1",
+  "single_process": true,
+  "children": 0,
+  "network_calls": 0,
+  "scientific_imports": 0,
+  "model_optimizer_exp_log_calls": 0,
+  "expected_runtime": "CPython3.12.16",
+  "hard_limits": {
+    "CPU": [
+      20,
+      21
+    ],
+    "AS": [
+      268435456,
+      268435456
+    ],
+    "FSIZE": [
+      1048576,
+      1048576
+    ],
+    "NOFILE": [
+      64,
+      64
+    ],
+    "CORE": [
+      0,
+      0
+    ]
+  },
+  "cooperative_work_limits": {
+    "cpu_seconds": 18,
+    "wall_seconds": 25,
+    "check_every_ck_entries": 1024
+  },
+  "alarm_seconds": 30,
+  "external_watchdog_enforced": false,
+  "cgroup_claimed": false,
+  "inputs": {
+    "logical": 18,
+    "logical_bytes": 3389389,
+    "physical": 17,
+    "physical_bytes": 2718886,
+    "config_bytes": 6033,
+    "source_bytes": 36910,
+    "per_original_read_cap_bytes": 2097152,
+    "config_cap_bytes": 32768,
+    "source_cap_bytes": 65536,
+    "zip_members": 16,
+    "zip_expanded_bytes": 2903455,
+    "zip_single_member_cap_bytes": 2097152
+  },
+  "output": {
+    "files": 1,
+    "name": "REPORT.json",
+    "bytes_cap": 1048576,
+    "create_only": true,
+    "full_readback": true,
+    "raw_producer_files_never_written": true
+  },
+  "fixed_work": {
+    "runs": 2,
+    "training_profiles_each": 2,
+    "trace_rows_each_profile": 97,
+    "trace_row_mode_entries": 12416,
+    "transitions_each_run": 6144,
+    "normalized_preimage_records": 6144,
+    "exact_integer_qualities_each_run": 96,
+    "centered_integer_identities_each_run": 64,
+    "independently_executed_scientific_calls": 0
+  },
+  "bit_scope": {
+    "parsed_input_rationals": 512,
+    "inverse_zero_clamp_denominator_bits": 1078,
+    "preimages_not_solver_constraints": true
+  },
+  "failure": "Normal reader nonzero/partial stdout, no adoption or altered training result; REPORT only follows all available checks and capped serialization.",
+  "actual_reader_result": null
+}

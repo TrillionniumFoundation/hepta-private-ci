@@ -1,0 +1,359 @@
+{
+  "schema": "hepta.ndu.fixed-main-call-chain.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+  "statement": "Edges below are calls or typed handoffs read in the exact sources. They are not an observed end-to-end execution, not proof of automatic deployment, and not proof that one receipt authenticates a full chance law.",
+  "chains": [
+    {
+      "name": "bounded_multimodal_research_transport",
+      "nodes": [
+        {
+          "path": "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+          "blob": "84c474e0f398d33b3a99d194059fa2b73adb45fc",
+          "sha256": "251ea20883d47ac46249d69a94674c23bfbdf0970077d464b9f6a52f1a0c0f92",
+          "bytes": 348,
+          "lines": 10,
+          "functions": [
+            "main"
+          ],
+          "behavior": "Includes the portfolio and protocol source by explicit path; actual executable consumer, not an orphan inferred from lib exports."
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+          "blob": "0d89ce9470f767dfe45441e0326c16b062f799fb",
+          "sha256": "48506cff5ee50ee36d24f765ee3a766a22001c27252ba50d347480c6121c3819",
+          "bytes": 7842,
+          "lines": 215,
+          "functions": [
+            "run"
+          ],
+          "behavior": "Versioned MP1 session transport invokes portfolio choose/refinement/emission methods."
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+          "blob": "a2413234dc0a53a63b200120699e0f002a4ae126",
+          "sha256": "4cd4df2a91c6a488ac8d8d400aa9f796ddbecc8c90413210320a51980890d63d",
+          "bytes": 9455,
+          "lines": 309,
+          "functions": [
+            "choose",
+            "confirm_refinement",
+            "confirm_emission"
+          ],
+          "behavior": "Frozen snapshot/action table and observed feedback/emission identities, modeled cost accounting; no model execution inside this module."
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+          "blob": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+          "sha256": "cd1425743a005ebb1d6667d80239a30f66a9db59606bb27dba2aec7691396243",
+          "bytes": 12646,
+          "lines": 335,
+          "functions": [
+            "evaluate_generation_rollout_v1"
+          ],
+          "behavior": "Separate completed joint-rollout TSV adapter: exact requested output mask, supplied quality/risk/cost observations and DENY_ALL evaluation; no prospective probability-tree synthesis."
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/evaluator.rs",
+          "blob": "072b84f7abd0cd4276092b0afd24af22a49f4032",
+          "sha256": "910644ee9c4e90e6859dc746c8a441424909fff68e55a070b7827724a0c3df81",
+          "bytes": 26365,
+          "lines": 758,
+          "functions": [
+            "evaluate_candidates_with_policy"
+          ],
+          "behavior": "Real vector/profile/aggregation/Pareto/scalarization owner arithmetic, separate from scalar recursive utility."
+        }
+      ],
+      "edges": [
+        [
+          "main",
+          "protocol::run",
+          "direct source inclusion/call"
+        ],
+        [
+          "protocol::run",
+          "choose/confirm_*",
+          "actual protocol methods"
+        ],
+        [
+          "evaluate_generation_rollout_v1",
+          "evaluate_candidates_with_policy",
+          "direct evaluator call"
+        ]
+      ],
+      "not_claimed": "No direct portfolio-to-rollout producer edge was established merely by these two APIs being available."
+    },
+    {
+      "name": "stateful_cell_inference",
+      "nodes": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+          "blob": "c2cbf00fb7d6ff5fb0e9af64d1962ff7c3b85691",
+          "sha256": "b440d8f168f8ea82b12f4fd10fb9120c5541b01ef5aebf1f8d9bd77accf3073c",
+          "bytes": 7384,
+          "lines": 186,
+          "functions": [
+            "step"
+          ],
+          "behavior": "Run-level owner enters/replays Cell, performs clocked inference, decides and commits."
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell.rs",
+          "blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+          "sha256": "6054b63cc1e7387ce171881eab753db0b9c893f4075b982443d1d78bd00454ea",
+          "bytes": 11657,
+          "lines": 311,
+          "functions": [
+            "enter_cell_step",
+            "prepare_cell_step",
+            "decide_cell",
+            "commit_cell_step"
+          ],
+          "behavior": "Encoder and exact owner snapshot prepare a bounded feature request; mask/legal action and sparse state decision; owner commit."
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+          "blob": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a",
+          "sha256": "a5d7bdff12681240ee31469681190a6bfefbb469a68d8a1c3885d1d589db59c2",
+          "bytes": 10643,
+          "lines": 248,
+          "functions": [
+            "infer_cell_with_clock",
+            "recover_cell_inference",
+            "feature_request"
+          ],
+          "behavior": "Durable pending admission and concrete feature-control call; sampled host wait plus native queue cost; read-only recovery rejects missing cost."
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+          "blob": "712fe850d16abeea3dc859827e0082bf3343c780",
+          "sha256": "04e0d7e973103f79275d1b552f60394b697c45402a9c3452d029a934090961c6",
+          "bytes": 12226,
+          "lines": 376,
+          "functions": [
+            "CellInputEncoderV1",
+            "CellStateOwnerV1"
+          ],
+          "behavior": "Actual raw input/feature/owner/clock types; not a complete four-modality decoder law."
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+          "blob": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+          "sha256": "d97993fc823d4167a4d2f1b9e89187a0b8b33915008c857d98f3d66639ef4342",
+          "bytes": 2221,
+          "lines": 70,
+          "functions": [
+            "tick"
+          ],
+          "behavior": "Existing Agentd owner wraps its concrete control adapter and runtime; a constructor is not activation evidence."
+        }
+      ],
+      "not_claimed": "The Cell path is feature inference and advisory action/state, not evidence that all four decoded media outputs and 32 conditional floors are produced."
+    },
+    {
+      "name": "observed_signal_to_advisory_ndu",
+      "nodes": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+          "blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+          "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+          "bytes": 11391,
+          "lines": 362,
+          "functions": [
+            "CellHeadV1"
+          ],
+          "behavior": "Bounded Q24 action/value/uncertainty affine head with version and encoder binding."
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_evidence.rs",
+          "blob": "de7c0f047710bf11de08c7b8a83d2b700667d682",
+          "sha256": "1a1c52415b2722f23fcfaa893b3da53182d5c253101c4878188df1b6349787b2",
+          "bytes": 6678,
+          "lines": 167,
+          "functions": [
+            "bind_cell_evidence_v1"
+          ],
+          "behavior": "Binds head output and runtime/cost measurements; explicitly diagnostic, not source attestation."
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/neuron_observation.rs",
+          "blob": "219b550851dbcdd239498a89af268b749d00471d",
+          "sha256": "a48760b4f120fd0fed5625a3a5aff0e1ad045af633ddb153edb3df9a7b55fc2a",
+          "bytes": 1989,
+          "lines": 54,
+          "functions": [
+            "group_cell_observation_from_evidence_v1"
+          ],
+          "behavior": "Exact Q24-to-Q32 widening and execution+queue micros; no future branch or calibration generated."
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/group.rs",
+          "blob": "5557036931785474c250d74253cac1226d8104fe",
+          "sha256": "e2bc6e2415d43b3dc15cd6e898e158dd7dfa8149ef1e0dd121614d552d5b73a8",
+          "bytes": 19485,
+          "lines": 540,
+          "functions": [
+            "decide_group_continuation_v1",
+            "decide_bound_group_continuation_v1",
+            "preflight_bound_group_future_cost_v1"
+          ],
+          "behavior": "Uses separately supplied continuation candidates and prospective quote while retaining actual spent observations and abstain."
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+          "blob": "91a5172d41ccb264aaaadb3875d64cc8a82ede9f",
+          "sha256": "8ede8d5378c1b6ee333ae46402a97035bacb6daabb1b016c9cfd1a6e3f210898",
+          "bytes": 12845,
+          "lines": 377,
+          "functions": [
+            "prefix",
+            "finish",
+            "suspend_after_ndu"
+          ],
+          "behavior": "Utility owner stage precedes neural collection; suspended continuation preserves original deadline; no reorder proposed."
+        }
+      ],
+      "not_claimed": "Availability of diagnostic conversion does not establish that a default current-round utility owner has already consumed a newly generated future law."
+    },
+    {
+      "name": "actual_terminal_training_publication",
+      "nodes": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+          "blob": "6a265ec0890e4b8abc2e9facfd485a4b05428c58",
+          "sha256": "269458ee7bf70ce8232f177a72dab8dc28a177e3d3ef5b525ba3e684920f2f8e",
+          "bytes": 19217,
+          "lines": 492,
+          "functions": [
+            "run",
+            "execute"
+          ],
+          "behavior": "Configured actor dispatches actual Train/TrainBound/Publish/Load/Predict/PenPhase paths and current owner checks."
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+          "blob": "50621d381ddb58eb795039694fb776761f164855",
+          "sha256": "5eb7176389c41cfee63c6ffc41c8cf2dfe712b31e6a226fc10d3f21110c53fd7",
+          "bytes": 5128,
+          "lines": 139,
+          "functions": [
+            "train_bound",
+            "fit_bound_from_source"
+          ],
+          "behavior": "Reads owner source, freezes actual profile, verifies supplied original Decision relationships, fits and revalidates."
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+          "blob": "cf41ee70b14473f8c590e3b593b0021642268709",
+          "sha256": "922161f7e21e82a2034423b5b20081dffa30e853086baaab4ec1e49b9b95bb66",
+          "bytes": 21017,
+          "lines": 541,
+          "functions": [
+            "train",
+            "fit_from_source",
+            "publish",
+            "load_published",
+            "predict_published"
+          ],
+          "behavior": "Concrete ledger-backed fitting and durable owner publication/prediction; domain-specific tabular operator rather than a general multimodal policy law."
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_pen_runtime.rs",
+          "blob": "386c54de16c9e6f07522199755b71b60f5386fd5",
+          "sha256": "b9afe18aa4c2cbf4551c14a40003d4a1ac2e8cf824b13bf51abe8b5b29cdb59a",
+          "bytes": 3595,
+          "lines": 103,
+          "functions": [
+            "load_pen_phase",
+            "predict_pen_phase"
+          ],
+          "behavior": "Pinned PenPhase numeric inference path; authority/current source checks are retained."
+        }
+      ],
+      "not_claimed": "No new automatic default model adoption or full multimodal recursive-g training is inferred."
+    }
+  ],
+  "semantic_boundaries": [
+    {
+      "area": "recursive scalar",
+      "source": {
+        "path": "codex-rs/hepta-ndu/src/recursive.rs",
+        "blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+        "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb",
+        "bytes": 5219,
+        "lines": 143
+      },
+      "contract": "U_k=clamp(instant_k+RNE_Q32(discount_k*U_{k+1})); supplied terminal; 1..512 events; no stochastic generator g or raw full law."
+    },
+    {
+      "area": "conditional regression",
+      "source": {
+        "path": "codex-rs/hepta-ndu/src/covariance.rs",
+        "blob": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+        "sha256": "0a21f79764ffa6d6d7f4ed5f16fb092b7f4f189145ed7e6fd0c1e11fa32eb150",
+        "bytes": 8695,
+        "lines": 241
+      },
+      "contract": "Native-f64 centered conditional-moment regression Z*Sigma=B (rate normalization supported), original-increment Z and diagnostic residuals; not complete BSDE solve."
+    },
+    {
+      "area": "information cost",
+      "source": {
+        "path": "codex-rs/hepta-ndu/src/information_action.rs",
+        "blob": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+        "sha256": "d6dbc8dbdd11af470781903e7cd92dacd6722d0a613ce9fac0fd000f87fe97a2",
+        "bytes": 17267,
+        "lines": 484
+      },
+      "contract": "Exact represented-Q32 products over denominator2^64; certain cost outside sum and outcome fee inside branch; unknown cannot become zero; declared full-law/cost provenance remains external."
+    },
+    {
+      "area": "general-g shadow",
+      "source": {
+        "path": "codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+        "blob": "10100ae1139fa19d983398f7e0354be80de91335",
+        "sha256": "6c8d224e5d18efd2ee53a903c068708285c5775dc716143f2ca973cedf31e57b",
+        "bytes": 9217,
+        "lines": 271
+      },
+      "contract": "Specified deterministic affine reference and gluing only; not a general stochastic owner kernel."
+    },
+    {
+      "area": "legal decision/chance graph",
+      "source": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+        "blob": "b6d10c1645f6d66546bfe89e3530a5bdb4132471",
+        "sha256": "d7e922f0d3315c349ffc68f21b1453866e87a045595bcee772b33b9d2a7caa68",
+        "bytes": 12588,
+        "lines": 371
+      },
+      "contract": "Specified additive chance/max-action DAG; main/research menu-cap difference already known, not new here."
+    },
+    {
+      "area": "HCSN finite-law dynamics",
+      "source": {
+        "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+        "blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+        "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28",
+        "bytes": 18313,
+        "lines": 541
+      },
+      "contract": "Specified native-f64 research CPU 166-parameter/8-cell finite active/age/escape QVI model; explicit Euler/FIFO/reset mass checks; no general production adoption."
+    },
+    {
+      "area": "physical time",
+      "source": {
+        "path": "codex-rs/hepta-neuron/src/continuous_time.rs",
+        "blob": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+        "sha256": "5111f3de3aeb7e943c6c1449d679db0405fa61e906666f216ac66518a29d2d74",
+        "bytes": 17052,
+        "lines": 492
+      },
+      "contract": "Clock epochs/physical duration/financial maturity and owner commits are distinct; planning alone is not model execution or stochastic-law validation."
+    }
+  ],
+  "source_execution": false,
+  "models_executed": false,
+  "ref_updated": false
+}

@@ -1,0 +1,2422 @@
+{
+  "schema": "hepta.ndu.fixed-main-source-coverage.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+  "source_tree": "620a80deab45f92a0787461bcfd299b4ef337e26",
+  "scope": "Complete fixed-main NDU direct src and bins, plus explicitly listed adjacent implementation/contract/CI files; not whole-repository semantic completion.",
+  "counts": {
+    "own_full_files": 86,
+    "own_full_lines": 25356,
+    "root_inherited_full_files": 8,
+    "root_inherited_lines": 1443,
+    "ndu_direct_files": 51,
+    "ndu_direct_own": 45,
+    "ndu_direct_root": 6,
+    "ndu_bins": 5,
+    "ndu_bin_own": 3,
+    "ndu_bin_root": 2
+  },
+  "files": [
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "blob": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+      "bytes": 10737,
+      "sha256": "191292fc761c1e276446c1d09bf72733c8cfa7c6d00a909e45c8639051b420f0",
+      "lines": 297,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full actual pull_request/main-push aggregate: exact-source scope, four affected-owner/reverse-consumer native shards, conditional full-repository checks and applicability-aware fan-in. Definition only; dependency helper internals/actual test results not newly executed."
+      },
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/hepta-architecture-convergence.yml",
+      "blob": "6164b484aea89ecaf735da406907b7fc43ab43fc",
+      "bytes": 21388,
+      "sha256": "57b2f6f41c2c4f5a2b40fea2a620261720fb106621e2780cc5e5d685fcd816cf",
+      "lines": 324,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full PR/manual architecture CI entry and source/merge identity, scope/dependency selection, normal owner/lifecycle/control/adoption/eval tests and artifacts; no actual workflow result fetched or executed in this audit."
+      },
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/hepta-consolidated-source.yml",
+      "blob": "c7d7e7acbec213f2380ca2457737bf2e8aae9087",
+      "bytes": 33612,
+      "sha256": "769b27482d6466d2bbf2a8a82b8f2945df9576f0098a8a8324d416906c598593",
+      "lines": 726,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full reusable/manual CI entry: exact source/merge identities, Cargo dependency-driven tests/clippy, read-only formatting, normal engineering/cognitive owner qualification and separately bound product/reviewer receipts; definition only, not evidence of execution or automatic standalone triggering."
+      },
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/hepta-converged-learning.yml",
+      "blob": "612b8821d7ff64fb547017845dbed540f838f868",
+      "bytes": 10196,
+      "sha256": "036a29631f8ed4a508085deed537ebd105ce6f2487b429760efd1ccce2c9c88f",
+      "lines": 222,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full222 incl corrected omitted105-132: pinned read-only ARM source/merge lanes, component and durable cross-crate tests, execution selector+ledger measurement; definition is not run evidence."
+      },
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/hepta-development-docs.yml",
+      "blob": "7aab1401243b47d5cd08d91173e477dcc63647c3",
+      "bytes": 5530,
+      "sha256": "6622d6b75446f70a30a90f3a9f34a7f047b134feadffb7b9ebb33b80ea0d0a43",
+      "lines": 131,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full reusable/manual document/source receipt workflow; exact source and deterministic merge checks, distinct development/qualification profiles, no automatic execution inferred."
+      },
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/hepta-ndu-recursion.yml",
+      "blob": "2d4d44b3e920bc0e025704ddae82054103a8688f",
+      "bytes": 6186,
+      "sha256": "669497f104c4b0da94122d9427ef8d8d7d75a1a6d020483b0fb38e95f21a780c",
+      "lines": 152,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full152: read-only source-head+synthetic-merge check/test/clippy/host qualification; no actual run outcomes reviewed."
+      },
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/postmerge-ci.yml",
+      "blob": "9e2754d6bc9fa7330ccb2925b83cc647aaa886b1",
+      "bytes": 1567,
+      "sha256": "7a06d46dba9081e2306a38fb54eced6fe8fe4d2c875f19580d8b3723a84615a9",
+      "lines": 52,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full actual main-push aggregate invokes rust-ci-full and v8-canary and checks their results; downstream full workflow internals are not counted as read solely from this call."
+      },
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/README.md",
+      "blob": "fc12b78ae36d6b14baecf4b188490f85f3c59bdc",
+      "bytes": 2329,
+      "sha256": "0f6147ff47ac74f286c077d5fee1ce2456bc6bb2ff1f262372d9de87cc3c98db",
+      "lines": 45,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full workflow strategy: PR exact source versus synthetic merge, fast Cargo versus broad postmerge verification; documentation checked against actual blocking/postmerge workflow definitions."
+      },
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/repo-checks.yml",
+      "blob": "5bef4cdb1721deb0a2997ba982bba427ca642260",
+      "bytes": 4504,
+      "sha256": "8b8aec88b1a0a7017d357dfdf212df2d74782a79bdcb4f28dc3e863db933db33",
+      "lines": 129,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full reusable repository-contract gate; workspace/lint/native-path boundaries and source-clean checks defined, not executed in this audit."
+      },
+      "executed": false
+    },
+    {
+      "path": ".github/workflows/rust-ci.yml",
+      "blob": "21f1393d5e1ab6b22d64977edf580c6018dac6db",
+      "bytes": 12377,
+      "sha256": "9fb6bc4376b6771ab098e8a1751c4aa26a7e6a0961eb298a1372a5f8d775b910",
+      "lines": 282,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full reusable/manual fast Rust gate: exact changed-area detection, workspace/format/benchmark/dependency and argument-comment conditions, fail-closed gatherer; not an all-crate nextest result."
+      },
+      "executed": false
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "lines": 322,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Repository engineering/style instructions read; task-specific prohibition on executing source/AST/tests preserved."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "blob": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+      "bytes": 2221,
+      "sha256": "d97993fc823d4167a4d2f1b9e89187a0b8b33915008c857d98f3d66639ef4342",
+      "lines": 70,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full named Agentd owner composes stateful runtime and actual inference-control adapter; its constructor is not by itself daemon startup activation."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "blob": "50621d381ddb58eb795039694fb776761f164855",
+      "bytes": 5128,
+      "sha256": "5eb7176389c41cfee63c6ffc41c8cf2dfe712b31e6a226fc10d3f21110c53fd7",
+      "lines": 139,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Actual bound training: read owner source, freeze profile, verify original Decision attestation relations, fit from ledger, revalidate before return."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "blob": "cf41ee70b14473f8c590e3b593b0021642268709",
+      "bytes": 21017,
+      "sha256": "922161f7e21e82a2034423b5b20081dffa30e853086baaab4ec1e49b9b95bb66",
+      "lines": 541,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full actual shared Replay terminal-cell train/freeze/fit/publish/load/predict chain and current owner/source validation; one support-root tabular baseline, no default live selection."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_pen_runtime.rs",
+      "blob": "386c54de16c9e6f07522199755b71b60f5386fd5",
+      "bytes": 3595,
+      "sha256": "b9afe18aa4c2cbf4551c14a40003d4a1ac2e8cf824b13bf51abe8b5b29cdb59a",
+      "lines": 103,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Actual terminal actor PenPhase load/predict, owner-resident handles, remove-before-check and post-await admission; prediction is numeric evidence, not NDU law."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "blob": "6a265ec0890e4b8abc2e9facfd485a4b05428c58",
+      "bytes": 19217,
+      "sha256": "269458ee7bf70ce8232f177a72dab8dc28a177e3d3ef5b525ba3e684920f2f8e",
+      "lines": 492,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Actual configured Agentd owner loop dispatches bounded Train/TrainBound/Publish/Load/Predict and PenPhase; source and ledger revalidation, retained durable acknowledgements on admission change; no default adoption."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+      "blob": "91a5172d41ccb264aaaadb3875d64cc8a82ede9f",
+      "bytes": 12845,
+      "sha256": "8ede8d5378c1b6ee333ae46402a97035bacb6daabb1b016c9cfd1a6e3f210898",
+      "lines": 377,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Objective and utility run before neural collection; continuation retains owner borrows and original deadlines, resumes without reevaluating utility; no reordering proposed."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/ndu_snapshot.rs",
+      "blob": "38346e0c8da4aef70f136e6d6d3180db02053e97",
+      "bytes": 10175,
+      "sha256": "4c9972c26a2b013cda75b96a59a617c52e645cbd6b3db9d3ade4f0b2e0b91e13",
+      "lines": 293,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full digest-only owner-local snapshot shape and three inline tests; expiry/current lane checks do not certify numeric law."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission_tests.rs",
+      "blob": "b59bde57c494c2f4990e82d1250f0b28a8f8eec4",
+      "bytes": 21822,
+      "sha256": "9fe8bb834876ccff47b98299cbbfccb15ac16610f5a3245c1c2cd93e024ce275",
+      "lines": 549,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Both actual tests and complete fixtures read; OriginalIncrement-only coefficient fixture, independent evidence/withdrawal bindings; tests not executed."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs",
+      "blob": "64ce0c612f4212fa0465177a74036b1cf3667e22",
+      "bytes": 12277,
+      "sha256": "25dae8d7a9df819a9bb1ffb5516339c5554c01e514f4e18cde9beb8abdf3b25a",
+      "lines": 316,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Admission binds existing profile/projection identities and external accepted reports; it does not inspect source coordinate convention."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/neuron_observation.rs",
+      "blob": "219b550851dbcdd239498a89af268b749d00471d",
+      "bytes": 1989,
+      "sha256": "a48760b4f120fd0fed5625a3a5aff0e1ad045af633ddb153edb3df9a7b55fc2a",
+      "lines": 54,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Actual CellEvidence-to-Group advisory conversion, Q24 widening and observed execution+queue cost; no source authority or future-law synthesis."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/BUILD.bazel",
+      "blob": "61062234fe806ebb92fef76eb2f0d598295eed35",
+      "bytes": 121,
+      "sha256": "f2d1b5135da40059f000209620f1a206162b77204d5faab580836c1bb3a7d756",
+      "lines": 6,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full6: standard codex_rust_crate declaration."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "bytes": 470,
+      "sha256": "92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7",
+      "lines": 23,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full23: only contracts/types production deps; automatic bin discovery."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "blob": "e1999faac139dee3d3ca8a44a218250fe7a767e9",
+      "bytes": 218,
+      "sha256": "206117e7ab1f6c721aae9d14950f0036d6ca3e30e86844bd5b5feb430a3df1e1",
+      "lines": 7,
+      "read": {
+        "scope": "full_inherited",
+        "reader": "ROOT",
+        "note": "ROOT full-read declaration of path-module CLI entry; exact source identity retained."
+      },
+      "executed_by_this_agent": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "blob": "5131aa8155846acaa848fadbb985afeddaf9216a",
+      "bytes": 8744,
+      "sha256": "8cc8cf199cba3004c52aa156138f4b3d9c85b025b0b6d29b078d145940a674e7",
+      "lines": 196,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full bounded scenario control CLI uses real recursive utility arithmetic, exact conservative rounding and explicit positive-probability cost/feasibility checks; marks forecast/zero boundary/support uncertified and production_owner_integrated false."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "blob": "2a4eb100ac0b362735e20f1afac3dbea98be55b2",
+      "bytes": 4915,
+      "sha256": "4936dd8d2cda927500d43b3280a799faddb8feb34c6c63d06a3be48f6d7877bd",
+      "lines": 120,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full bounded immutable-context offline scalar utility replay CLI with complete event/outcome references; explicitly DENY_ALL/no owner/general-FBSDE claim."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "blob": "84c474e0f398d33b3a99d194059fa2b73adb45fc",
+      "bytes": 348,
+      "sha256": "251ea20883d47ac46249d69a94674c23bfbdf0970077d464b9f6a52f1a0c0f92",
+      "lines": 10,
+      "read": {
+        "scope": "full_inherited",
+        "reader": "ROOT",
+        "note": "ROOT full-read declaration of path-module CLI entry; exact source identity retained."
+      },
+      "executed_by_this_agent": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "blob": "78e07d7096c91ce87e5723e35d34a119d0b3d622",
+      "bytes": 15672,
+      "sha256": "a02565788d40d30c287a39b880091a0dcf4bd71f28d9984b4bf7265ae297782e",
+      "lines": 452,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full declared named-host synthetic evaluator/journal/durable-store benchmark entry, input env/latency/RSS/CPU/receipt code; source is not evidence that any qualification ran."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "blob": "274029ed1b0d86e4f3ff172e57db56b6d6d9e8a3",
+      "bytes": 5149,
+      "sha256": "3a8fbc5b41cf2b89112ce4f9bdb76e265bdfdc1a0dadb6550a81788d28818475",
+      "lines": 146,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full fixed-main three OriginalIncrement test definitions. Fixed research has two additional real regression/conversion-contract tests; their source is read, execution is not claimed."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "blob": "6643f52aee0c689142323d967f976b76395c7c8b",
+      "bytes": 7871,
+      "sha256": "3eeb9d065538d5a385c1b3e55924f352adc6dfab15ac457a417555b4ad81640a",
+      "lines": 223,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full fixed-main original-coordinate Z projection; fixed research 757a69d already rejects a whitened conversion at this consumer. Classification corrected to main/research integration difference, no unpatched-research claim or duplicate admission repair."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "blob": "b0ab72d328508013f07aa915e7ab258924d43d7e",
+      "bytes": 4962,
+      "sha256": "ce48afe1ce6bfc0e5cea2f0fe7c93c1a8bba55c2918a5ff6c75bc05638fa734a",
+      "lines": 133,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Centered online population moments on same declared conditioning digest/duration; n denominator not n−1; increment/rate covariance separate; future-feature exclusion is external."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "blob": "4c288a14e6f1763515a325d9d7bf21deb7a0c12a",
+      "bytes": 3483,
+      "sha256": "ca81bae981a10f60c61c98b4b8a4324f26e88130fde8f1ac4da04188b48fa6fe",
+      "lines": 108,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Private admitted profile with d≤32,u≤8 bounded finite constants; increment or rate conventions only."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "blob": "a0288c9c1f732b51b0f8594c15679cf7d2e532cb",
+      "bytes": 10932,
+      "sha256": "b4eb83f3a3acd7e9de165fc864355e6f1a2cde3abeaee0a8618fe6833249386a",
+      "lines": 323,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Nine centered/rate/correlated/dimension/bounds and provenance regression tests read, including 32x8 pilot; no execution or statistical certification."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/covariance.rs",
+      "blob": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+      "bytes": 8695,
+      "sha256": "0a21f79764ffa6d6d7f4ed5f16fb092b7f4f189145ed7e6fd0c1e11fa32eb150",
+      "lines": 241,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Scaled Cholesky ZΣ=B, rate ZQ=B/dt; bounded native-f64 diagnostics and DENY_ALL; no regularization/statistical certificate/gradient or FBSDE backward recursion."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/error.rs",
+      "blob": "4bbfd280d1e686cc153e528caac6bbc95df9531f",
+      "bytes": 9607,
+      "sha256": "9d5f4518d2506bfad811a8d7196d6ccc024a2f9174f1e1acc682883b2ac424e7",
+      "lines": 240,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Complete stable error definitions and categories; no numerical implementation."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "blob": "ac945746587aa1afa97957ed2f4d44ce3270204c",
+      "bytes": 5383,
+      "sha256": "9c22395f12e5882be7107a5ac21fd6356a7165ea825373819007e020db065d10",
+      "lines": 151,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Canonical profile/evaluation framing and scalarization optional fields; digest does not certify measurements."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "blob": "305bd25fee5ec59e2fd1708e88562d40af40ddb8",
+      "bytes": 12843,
+      "sha256": "cdac3c1b9ce0825d46ef94d8d24d52eb196a2ab9bfa2a490bb66cf2f44193ac5",
+      "lines": 452,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full feasibility/abstention/contribution/Pareto/scalarization/axis aggregation/tolerance/digest fixtures; source only."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluator.rs",
+      "blob": "072b84f7abd0cd4276092b0afd24af22a49f4032",
+      "bytes": 26365,
+      "sha256": "910644ee9c4e90e6859dc746c8a441424909fff68e55a070b7827724a0c3df81",
+      "lines": 758,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "evaluate_candidates_with_policy: profile/envelope/complete axis rule admission→cross-organ aggregation→hard/risk/resource gates→Pareto→optional scalarization; always advisory. bounded 4096 contributions/128 candidates; digest does not authenticate origin or establish stochastic law."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "blob": "1be2be0b3df960012025d8f7871afa2631d977c9",
+      "bytes": 6028,
+      "sha256": "40ef09bcc845c94b5be0112d8af0fbdbf1049aa7392603c9cc6c521f94b025b0",
+      "lines": 174,
+      "read": {
+        "scope": "full_inherited",
+        "reader": "ROOT",
+        "note": "ROOT full-read declaration; exact source version retained."
+      },
+      "executed_by_this_agent": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "blob": "6a6d653afb660d48dd4e89dee78c326c66486bdf",
+      "bytes": 7936,
+      "sha256": "3ae374998d29f2ec876b1506ea764f5a66f28eaccfdeb656cce62bc75938f376",
+      "lines": 256,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full feedback/emission ledger/state/depth/budget/order/finiteness/transport fixtures; source only."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "blob": "bcd8beeacbada65810c9d2addbf37dcac64e1449",
+      "bytes": 8175,
+      "sha256": "520f53dcbf8abf015602f0eaeb2835b5a300787b815716e33ba340e8c4fa5e47",
+      "lines": 255,
+      "read": {
+        "scope": "full_inherited",
+        "reader": "ROOT",
+        "note": "ROOT full-read declaration; exact source version retained."
+      },
+      "executed_by_this_agent": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "blob": "a4e660d61a95ce55718f257cdd7b586a8c166797",
+      "bytes": 814,
+      "sha256": "29bbe1e29961b908ef334ea067d71607c20c38c989e2a4724b730f87f25a6324",
+      "lines": 30,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Exact positive/negative Q32 tie-even multiplication test read, not executed."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/fixed.rs",
+      "blob": "eb6b1fe339c7ebdfc2d647cebebd899e7a0a507a",
+      "bytes": 935,
+      "sha256": "f400db811f757422339f5800de2451a7250bc582726c70c617138461ea52ead2",
+      "lines": 25,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "mul_q32_ties_even uses i128 signed product, magnitude tie-even then checked i64; not interval outward bound."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout_tests.rs",
+      "blob": "3573a3563a4d01de6092816b9402c446bb48f23c",
+      "bytes": 6654,
+      "sha256": "812f745043f3e6eb08265884a555f29324501c18760e234068cfb34bc46655a9",
+      "lines": 182,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full completed-rollout→NDU-owner tests, requested modality gates, distinct MAC/physical-time costs, source pins, transport and abstention; source only."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+      "blob": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+      "bytes": 12646,
+      "sha256": "cd1425743a005ebb1d6667d80239a30f66a9db59606bb27dba2aec7691396243",
+      "lines": 335,
+      "read": {
+        "scope": "full_inherited",
+        "reader": "ROOT",
+        "note": "ROOT full-read declaration; actual completed generation rollout adapter into scalar NDU evaluator."
+      },
+      "executed_by_this_agent": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/group_tests.rs",
+      "blob": "46fd76801fb62cd1a3e286ee7ece7e5f54b0e091",
+      "bytes": 16851,
+      "sha256": "a973f960b439e0f04f566e825917ae50873fdc299376395a5dca5120947b97f8",
+      "lines": 524,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full supplied-candidate selection, owner binding, observed cumulative cost, future quote and abstention tests; no generated continuation law."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/group.rs",
+      "blob": "5557036931785474c250d74253cac1226d8104fe",
+      "bytes": 19485,
+      "sha256": "e2bc6e2415d43b3dc15cd6e898e158dd7dfa8149ef1e0dd121614d552d5b73a8",
+      "lines": 540,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Bounded deterministic continuation comparison: delta value−cost−risk, legal abstain baseline retained; sums observed cell micros for remaining budget; separate prospective quote, DENY_ALL. Cell values are evidence only, not used to synthesize continuation."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/hardening.rs",
+      "blob": "e5363eb2691586eaa34233625e8144a0ebef275e",
+      "bytes": 51608,
+      "sha256": "62abcf39a352642400381acb89127b67d416f5f5e97371fdc55ee052700a0ead",
+      "lines": 1618,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full1618: durable binding/catalog, authoritative hierarchy, narrow capability ports, training/filtration/promotion structural contracts and six inline tests; actual provenance/time/availability/evaluation must come from production owners."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "blob": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81",
+      "bytes": 14658,
+      "sha256": "417a02d09cb58194ae57c036d96d64d36e94aef3bedb0cfa186cf0b8c820d812",
+      "lines": 470,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full exact Q64 cost-placement, multi-law strict gain, unknown cost, current context, pending reservation, overrun and overflow correctness fixtures; no execution."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/information_action.rs",
+      "blob": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+      "bytes": 17267,
+      "sha256": "d6dbc8dbdd11af470781903e7cd92dacd6722d0a613ce9fac0fd000f87fe97a2",
+      "lines": 484,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Exact Q64 raw-weight backup/certain vs branch fees; pre-spend worst across laws with same KEEP identity, unknown fail-closed; owner intent phase in-memory reservation and observed-overrun retained, no durable owner integration in this file."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "blob": "77b4d9f9e90c3753cfcc231222f067044e41d8fd",
+      "bytes": 9051,
+      "sha256": "2d573c827491d39eea9ff77e8ffc62b6e42d22b86f812148e65948b2fa6597dc",
+      "lines": 210,
+      "read": {
+        "scope": "full_inherited",
+        "reader": "ROOT",
+        "note": "ROOT full-read declaration; exact fixed-main bytes re-fetched for identity only."
+      },
+      "executed_by_this_agent": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "blob": "3fc51623d313ef41292e631a7a2849a205249270",
+      "bytes": 7187,
+      "sha256": "85ad8a0f421c5472bc5fec382e2b533e7ed4c3e1ae14971bffca65cfa2f33765",
+      "lines": 217,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full protocol ordering/sealing/budget/unrelated-update fixtures; source only, not executed."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "blob": "0d89ce9470f767dfe45441e0326c16b062f799fb",
+      "bytes": 7842,
+      "sha256": "48506cff5ee50ee36d24f765ee3a766a22001c27252ba50d347480c6121c3819",
+      "lines": 215,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full bounded MP1 TSV transport, fixed four-modality cost/configuration and five-action tables, session/order/version identities; choose→feedback→emit acknowledgements; no kernel execution."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "blob": "b106714aca75459fa1be694c174dca7b829f4d83",
+      "bytes": 6869,
+      "sha256": "09ddb545190eb3ea70205d75bfaf7c9d134cec53923a04a81bea5d559fcbf2d0",
+      "lines": 215,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full modality-specific feedback/immutable plan/complete action table/cost/order fixtures; no raw multimedia production asserted."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "blob": "a2413234dc0a53a63b200120699e0f002a4ae126",
+      "bytes": 9455,
+      "sha256": "4cd4df2a91c6a488ac8d8d400aa9f796ddbecc8c90413210320a51980890d63d",
+      "lines": 309,
+      "read": {
+        "scope": "full_inherited",
+        "reader": "ROOT",
+        "note": "ROOT full-read declaration; actual refinement/emit session implementation, not treated as orphan merely because binary includes a source module."
+      },
+      "executed_by_this_agent": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/model.rs",
+      "blob": "aa09d1b00bd62f484f95a464f1523edb009fa9a2",
+      "bytes": 5862,
+      "sha256": "591fffc141af50e5a4e7a184484603545c0208f2f075277b5ce204244f333cd8",
+      "lines": 201,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Contribution/profile/policy and V1/V2 receipts; no recursion/law or measurements generated here."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/owner_tests.rs",
+      "blob": "10e11464f64cc4cf9cb0a99046aed31bc0131f8d",
+      "bytes": 9738,
+      "sha256": "6e927dc3bdb58a6c543ce62e64b8d41879a690ccd3501f3f9fd3541ac73ed1b7",
+      "lines": 298,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full fixed production policy and FinalUse/current owner/revocation correctness fixtures; no crypto analysis or execution."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/owner.rs",
+      "blob": "b178fa45920c465d038d57569c4f6556a2dabc84",
+      "bytes": 12890,
+      "sha256": "0bdc23a30bce3e600fdc3bac78fe2b68e0814b4a6898fdbedd821eebacbe7d69",
+      "lines": 400,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "NduAuthenticatedOwnerV1 freezes production policy; evaluate uses plain evaluator; final-use authority gates durable mutation only; no automatic recursive/generator integration."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/preference_tests.rs",
+      "blob": "c6eb235e319f531fae6f5aa6c592d07a95e791fe",
+      "bytes": 9494,
+      "sha256": "18371e5cd93b3cda3309cd60eb2eb891f95f1c15d95f090ed288f8ba201899a0",
+      "lines": 323,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full bounded target damping/availability/noop revision/hierarchy/generation/receipt tests; source only."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/preference.rs",
+      "blob": "e26a97ba4b9063bc85e5daa491a917b7fcc608b2",
+      "bytes": 15865,
+      "sha256": "aef065bbf686589e1e5542d57da5495c9fa3e150281e4499f66b523eb8dd9839",
+      "lines": 476,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Deterministic damped target update eta1/16..1/4,64 steps,tolerance2^-20,explicit immutable revisions; not general FBSDE solve. Parent/child batch guard follows actual parent IDs."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "blob": "7f5bd279f4f3553947bc29b13132e1798453081c",
+      "bytes": 8527,
+      "sha256": "f1da233e96d0bf7c865cc2e85e73426179b5432ef17e0bb5e59e682b6d87e4fa",
+      "lines": 278,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full canonical journal round-trip, current-selection/revocation, identity-idempotence and bounded malformed/truncated data rejection fixtures; no execution or attack reproduction."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/projection_journal.rs",
+      "blob": "4e71c9bb2a127d356994ac1bb82740bd8489e59f",
+      "bytes": 18144,
+      "sha256": "4a7f0a7d9dba3679c1a204af34970dde4c73d93caeff18ac632c18185cb1d8bf",
+      "lines": 544,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Bounded V1 journal, exact record serialization/replay, revocation and selection; hashes are identity checks, not source authentication."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "blob": "105341840e6d7e8b82df0b240868df650bb5499e",
+      "bytes": 11330,
+      "sha256": "88d09c3a68ea6bc38bea6e8a3539fd1a43352508f0b4e8ea774782f90a731b1f",
+      "lines": 361,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full durable store backup/current revocation/idempotent writer and I/O durability boundary fixtures; source only. No old fault reproduction or duplicate 415-line finding."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "blob": "08ed68e418632da9a50ebac1b2ceff9bce5c847d",
+      "bytes": 501,
+      "sha256": "4c39e468fe42050c321e0f12fc5a5e808714da095cea2cc1cbe3a779e42efedf",
+      "lines": 16,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full unsupported-platform no-touch contract fixture; source only."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/projection_store.rs",
+      "blob": "4fb64e91b45e3653b77a59f6f5ed3e2650929b0e",
+      "bytes": 14110,
+      "sha256": "a23c6b23ebaaeaeb8079d7405c69f7bf29637ecb23b9d04210cfa8614863d705",
+      "lines": 415,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Atomic Unix write/fsync/rename/parent-fsync and uncertain-publication poisoning; no replay execution. Previously known 415-line bounded-read issue is not re-presented as a new finding."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "blob": "86bdb3d959a1600b020943bd9d3350fc85492582",
+      "bytes": 2967,
+      "sha256": "27732009c02a1fc444072d3c0ddcca366a735b2c7a793e36f32661964038907d",
+      "lines": 97,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full local preference/context/iteration receipt-binding fixtures; source only."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/protocol.rs",
+      "blob": "d00981d06b3cc5242cd8220109b240dd8d32a090",
+      "bytes": 7838,
+      "sha256": "1f31b30168967d321583f25f6c4d39052b9474776f3856494e774908a11b08e4",
+      "lines": 251,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Private canonical iteration receipt binds externally frozen subject/objective/generation/event/coefficient to valid local step; DENY_ALL; independent convergence/evaluator evidence remains external."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "blob": "e16311c89ed05083a4d477d8fe8f88ecd4a3ac18",
+      "bytes": 6118,
+      "sha256": "485d0ffd50141e69e656d584270a626a562c876e9e1d52e22f98be8a1df73187",
+      "lines": 207,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full exact Q32 additive continuation/discount, explicit clipping and finite-horizon/resource fixtures; not general-g implementation."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "bytes": 5219,
+      "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb",
+      "lines": 143,
+      "read": {
+        "scope": "full_inherited",
+        "reader": "ROOT",
+        "note": "ROOT full-read declaration of actual recursive library; source identity verified, not repeated as my full read."
+      },
+      "executed_by_this_agent": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "blob": "663121b9069a581b9c9429ef66f68862e7a6a450",
+      "bytes": 7633,
+      "sha256": "8ef7a48bd1ed0cb0de30d95104d40db38ca5bf1f44aa0e56f417742afd9d291b",
+      "lines": 217,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full cyclic tolerance and all-orders exact mixed-direction dominance fixtures; source only."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/scoring.rs",
+      "blob": "f47a251bdfc46bf2294bc18049c73b322f47808c",
+      "bytes": 5450,
+      "sha256": "84b3d8c6ba7daefd67b6676ffebe5234a125c5bdbc38def9e38a7d175202d9a7",
+      "lines": 160,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Tolerance is non-deteriorating strict dominance; scalarization nonnegative weights sumONE and tie slowpath; each weighted axis RNE Q32."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "blob": "610959d2f83986ec036d667aad1da814437a15f6",
+      "bytes": 6522,
+      "sha256": "1f0784beb1ebbede3f8a300a656c6e1c5a8cd18c3e5f5318b413588a9e192bbd",
+      "lines": 202,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full explicit fixture deepen/hold/abstain budget/depth/risk/uncertainty and receipt/identifier binding tests; source only, not learned critic coverage."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "blob": "745b6943c1b649d05848df60306d61fcf1aff540",
+      "bytes": 14096,
+      "sha256": "1bf80e85606b35b64209f9ddb6d370237806bc64556586da12c4199336a0c48e",
+      "lines": 404,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Deterministic bounded-depth suggestion with declared fixed risk/uncertainty decay and value gain; DENY_ALL fixture, not learned critic or measured benefit."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "blob": "0b84ac0eac2871d9fc404200479271de01f90241",
+      "bytes": 7795,
+      "sha256": "861b2333a39d29105f9eaf7a13bd0f1376d2266011c9f6e7ac0926a3284c4cf9",
+      "lines": 245,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full deterministic affine decoupling/gluing counterexample/domain and manufactured native conditional Z regression fixtures; does not establish general stochastic FBSDE."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "blob": "10100ae1139fa19d983398f7e0354be80de91335",
+      "bytes": 9217,
+      "sha256": "6c8d224e5d18efd2ee53a903c068708285c5775dc716143f2ca973cedf31e57b",
+      "lines": 271,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Positive-denominator zero-noise affine multiple-shooting reference with forward/interface/terminal residuals; deliberate reset negative control, no general stochastic production claim."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "blob": "5f57f32d5d7a5b0d1ffca941024dd76c18229087",
+      "bytes": 9498,
+      "sha256": "e487e8e9fc828f798ef094a3ca428f6a3e2db9231fbc5b02e2558b6041ba74cb",
+      "lines": 292,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full legal-action versus chance integration, DAG memoization, total graph validity/depth and deterministic receipt fixtures; source only, known legal-menu-cap integration item not reopened."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "blob": "b6d10c1645f6d66546bfe89e3530a5bdb4132471",
+      "bytes": 12588,
+      "sha256": "d7e922f0d3315c349ffc68f21b1453866e87a045595bcee772b33b9d2a7caa68",
+      "lines": 371,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Additive expected-chance DAG with max legal decisions, complete shape/depth preflight and per-call identity memo. Main retains old unbounded legal_actions cardinality, already addressed separately on research branch; not a new discovery."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "blob": "69664c267c19eb7c0204367a949e45e66b033f1b",
+      "bytes": 5835,
+      "sha256": "e7b016e37ffa4fcf9e7760f21eb5e680a48457b286c1b82ba3e1b248076dbc65",
+      "lines": 159,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Five original/whitened input conversion, quantization and profile-bound tests read; no execution."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/z_conversion.rs",
+      "blob": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6",
+      "bytes": 12441,
+      "sha256": "634634d71ec56da240fb89449705d6334cb3b78fa62a694969f6cc6872a450b1",
+      "lines": 353,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "General original/whitened row solve Z_m L=Z_xi; ties-even Q24 within2^53 scaled bound, private receipt + validation; transform valid only if source coordinates match profile."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_evidence.rs",
+      "blob": "de7c0f047710bf11de08c7b8a83d2b700667d682",
+      "bytes": 6678,
+      "sha256": "1a1c52415b2722f23fcfaa893b3da53182d5c253101c4878188df1b6349787b2",
+      "lines": 167,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full diagnostic CellHead/runtime evidence binding with calibration/resources and digest; provenance explicitly external."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "bytes": 11391,
+      "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+      "lines": 362,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full immutable bounded Q24 affine action/value/uncertainty head: encoder/generation/feature-width bindings, action+2 rows and checked i128 accumulation with truncating Q24 division; no four-modality quality calibration inferred."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "blob": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a",
+      "bytes": 10643,
+      "sha256": "a5d7bdff12681240ee31469681190a6bfefbb469a68d8a1c3885d1d589db59c2",
+      "lines": 248,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full durable admission→feature call→actual queue record, read-only recovery and exact feature-request binding; no redispatch on unknown."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "blob": "c2cbf00fb7d6ff5fb0e9af64d1962ff7c3b85691",
+      "bytes": 7384,
+      "sha256": "b440d8f168f8ea82b12f4fd10fb9120c5541b01ef5aebf1f8d9bd77accf3073c",
+      "lines": 186,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full witnessed run-level Cell table owner: exact completed replay, current inference-control dispatch, read-only recovery, explicit source-frontier reset, no parameter adoption or ordinary Agentd activation."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "blob": "712fe850d16abeea3dc859827e0082bf3343c780",
+      "bytes": 12226,
+      "sha256": "04e0d7e973103f79275d1b552f60394b697c45402a9c3452d029a934090961c6",
+      "lines": 376,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full typed scope/encoding/representation/owner admission/clock/cost contracts; unknown queue measurement remains None; no four-modality payload quality law."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+      "bytes": 11657,
+      "sha256": "6054b63cc1e7387ce171881eab753db0b9c893f4075b982443d1d78bd00454ea",
+      "lines": 311,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full actual prepare→encoder→bounded feature request→sparse state→masked deterministic policy→owner commit path; costs preserved, late result abstains."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/continuous_time.rs",
+      "blob": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+      "bytes": 17052,
+      "sha256": "5111f3de3aeb7e943c6c1449d679db0405fa61e906666f216ac66518a29d2d74",
+      "lines": 492,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Separate physical duration/target/financial clocks, bounded interval plans and owner-committed checkpoints; planning is not a numerical kernel."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+      "bytes": 7863,
+      "sha256": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69",
+      "lines": 219,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Pinned 24-cell HCSNPD01 scalar f32 inference and analytic spike/reset timing; table normalization and exact payload identity; no training or authority."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "bytes": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28",
+      "lines": 541,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Research-only CPU finite-law QVI, analytic call/risk/reset age-FIFO, fixed 166 parameters; explicit Euler step and bounded mass validation; no training/owner permission."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs",
+      "blob": "a7baf65fc51e0bf8e1920d0521c825bc3541e1a0",
+      "bytes": 11766,
+      "sha256": "f580062ee509682709c399e2ccdf1b4219e2c55bbbe848a3f4c56677391e0ec6",
+      "lines": 372,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full seven-feature f64 ridge shadow readout with frozen artifact/contract/source identities and LegacyStepInitialActiveRisk profile; not PhysicalStepFullPopulationRisk, predict remains DENY_ALL and does not adopt a policy."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "blob": "591b360f9a251b9a7965cecd6afcc26879241e76",
+      "bytes": 8921,
+      "sha256": "2b10e80da3b26b8acf289000f3717c326a3d6e6e3f3673fe857c22399d8eb7c9",
+      "lines": 248,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Q24 mergeable head statistics, bounds, action permutation and contract identity; no full-tree quality-law producer."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/population_v2.rs",
+      "blob": "d175fdffadc49a3084962e6ebe67f742cca88c35",
+      "bytes": 23906,
+      "sha256": "e238852d5ed9756b02b28c03d0c73f93cfeecf58fbbf89dd10044c9f92dba137",
+      "lines": 659,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full separate temporal/activation Q24 population mechanism: bounded sparse projection/inhibition/local/global competition, activity/threshold/eligibility and committed checkpoint/split; pure calibration-required signal, not general recursive utility."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime.rs",
+      "blob": "2495a6f7ade8534c8a144e592d83171d78194311",
+      "bytes": 15566,
+      "sha256": "eb83a9458ab100a12ef6154f21cc59ec7b7f5b4d580d692e9edc0f9328517a5a",
+      "lines": 419,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full durable runtime bootstrap/anchored recovery/current witness/owner tick paths, deletion successor and reference memory route; actual model calls delegated to prepared/control modules, not synthesized vector inputs."
+      },
+      "executed": false
+    },
+    {
+      "path": "justfile",
+      "blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "lines": 214,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full actual normal repository entry: codex-rs working directory, just test via run-nextest, scoped clippy --fix --tests and formatter scripts; source definition is not an execution result."
+      },
+      "executed": false
+    },
+    {
+      "path": "scripts/hepta-ndu-source-policy.py",
+      "blob": "6806f4c07f3009bc3f44b6110e7ffb022b7bed2c",
+      "bytes": 1050,
+      "sha256": "21f4f342f707daf8a846a54fe3c4278eff1f1986cd49664459553402ac2ac247",
+      "lines": 37,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Source regex guard against new legacy evaluator callers; workflow definition/source read, not run evidence."
+      },
+      "executed": false
+    }
+  ],
+  "remaining_neuron_top_level": [
+    {
+      "path": "codex-rs/hepta-neuron/src/bin",
+      "blob": "86fa439ab643aaf92377913f647ae7611640e4ff",
+      "bytes": 0,
+      "type": "dir",
+      "status": "directory_locator_only"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+      "bytes": 11657,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch.rs",
+      "blob": "ed84aa1f01093b3236f4a9ca6037b233765c63d6",
+      "bytes": 10464,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs",
+      "blob": "0a8b4dd6a2015905376a17096361016b72e2be4b",
+      "bytes": 7791,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch_scope_tests.rs",
+      "blob": "ec23bc3c027fc7800b3ce844788ad5d5b5d9763e",
+      "bytes": 2141,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_binding.rs",
+      "blob": "669e52b01affd89b954d8ed099f8b097cf8ea488",
+      "bytes": 8124,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_evidence.rs",
+      "blob": "de7c0f047710bf11de08c7b8a83d2b700667d682",
+      "bytes": 6678,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_evidence_tests.rs",
+      "blob": "82b19b66d7e2fba63c99b25e6b65f060071a2d53",
+      "bytes": 5709,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "bytes": 11391,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+      "blob": "a2b43bd976247aed846924d00aab0d5090d033d1",
+      "bytes": 6921,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "blob": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a",
+      "bytes": 10643,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs",
+      "blob": "06574acb8f2b6a4bbfb410e669210f32e9ea93a4",
+      "bytes": 10626,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference_tests.rs",
+      "blob": "698d4db4bea6153ec5ccc768196693bebeea3d18",
+      "bytes": 17021,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "blob": "279897dd1d2bb5a719f8aa265d984f0daa868aa8",
+      "bytes": 17386,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+      "blob": "ea797a9a92e0f24b3321c9f3789e3173c1b51c0a",
+      "bytes": 16961,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_export.rs",
+      "blob": "a8de8f7d9b01636cac8ae78f7a410cb79578b15f",
+      "bytes": 4408,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_export_tests.rs",
+      "blob": "f96727c63a60781ab37849f59a709dd56049df02",
+      "bytes": 11358,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+      "blob": "eda8f661def69fe931227b99c3385b467e049437",
+      "bytes": 12097,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs",
+      "blob": "151c25e4c205afd1bfcf565723aa6d67ff68b542",
+      "bytes": 5031,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_history_tests.rs",
+      "blob": "0cfc547c32214f7e2c4194d8173e1c7c43104cfd",
+      "bytes": 12662,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+      "blob": "19b1a46ddd506833227eaa7ba29de728ab7893f2",
+      "bytes": 3452,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_readback_tests.rs",
+      "blob": "592d6c61e92e4dfa9b4a16e9b3a62cf6b86d22d7",
+      "bytes": 4722,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+      "blob": "cdeebf66897a4c717f153ff5ab6c09e01574ee74",
+      "bytes": 24132,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+      "blob": "71b69648a67b768e62dd9321e9ec14a43c4651a2",
+      "bytes": 14980,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "blob": "c2cbf00fb7d6ff5fb0e9af64d1962ff7c3b85691",
+      "bytes": 7384,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_tests.rs",
+      "blob": "9e440194aee9b812809a2c13eb874b24f00deb2d",
+      "bytes": 14611,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_preflight_tests.rs",
+      "blob": "03c1eec46846d7f78b1def642f2d5ef4b5544ce7",
+      "bytes": 7762,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs",
+      "blob": "801d81a5a150ad6982da583b5529d2d7b8c9dc6f",
+      "bytes": 10198,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_representation_journal_tests.rs",
+      "blob": "70ec6856bc228e7c3545d24449a560c24ce03d00",
+      "bytes": 4595,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split.rs",
+      "blob": "8bb63c98841c35f1c387c7a96cfca5c1280f87bc",
+      "bytes": 15676,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split_tests.rs",
+      "blob": "c01a9bb3b001f17d5d657004c5e3baf96da703d0",
+      "bytes": 5822,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_test_support.rs",
+      "blob": "c80938fd9c5d3cef972cb1d44ed56b8da99b3926",
+      "bytes": 8570,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_tests.rs",
+      "blob": "d37d24f5ea99b60cf07cd32aca91870665fc26f1",
+      "bytes": 25914,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "blob": "712fe850d16abeea3dc859827e0082bf3343c780",
+      "bytes": 12226,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+      "blob": "98450a43ac2306f79dfe309628be23108f020094",
+      "bytes": 5895,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/continuous_time.rs",
+      "blob": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+      "bytes": 17052,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/continuous_time_tests.rs",
+      "blob": "6b8ab65535810169df152de2aefefd3f4248702f",
+      "bytes": 13438,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/deletion.rs",
+      "blob": "4c7d8a6d22b7daabc65e80e2d4f39b03737c6bf5",
+      "bytes": 4726,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/deletion_tests.rs",
+      "blob": "e2c5d133a305a6c29fa1aa3d020606600d1ede76",
+      "bytes": 1862,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+      "bytes": 7863,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "bytes": 18313,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs",
+      "blob": "a7baf65fc51e0bf8e1920d0521c825bc3541e1a0",
+      "bytes": 11766,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "blob": "591b360f9a251b9a7965cecd6afcc26879241e76",
+      "bytes": 8921,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract_tests.rs",
+      "blob": "0e0a7d44f9473f8b260e01bb3b6189de6043879d",
+      "bytes": 6786,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/inference_control.rs",
+      "blob": "4a18bed8ebb8299de2e23001f89924a14a6ecf03",
+      "bytes": 5438,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/inference_control_tests.rs",
+      "blob": "05d3b3c415341c0f9655cafc6011e1ab5489f425",
+      "bytes": 7630,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal.rs",
+      "blob": "37222cef754551cd0434effbeb86feaba460e708",
+      "bytes": 29166,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_anchor_tests.rs",
+      "blob": "d7d78af7b43adff2c4a52c6b49dd9150cda5af65",
+      "bytes": 11998,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_bootstrap.rs",
+      "blob": "dd6b516375baa40a68fd77e3a1b5ef78c12a8bb7",
+      "bytes": 1859,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_lock.rs",
+      "blob": "9907afef716cfb3379efdc7a1c7608463d8fd7c4",
+      "bytes": 2047,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_segment_tests.rs",
+      "blob": "889bb72e88c90e4da0b00c8030f9ae980964f5f2",
+      "bytes": 8944,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_tests.rs",
+      "blob": "3cecd1ccfc52d7f498b3d84897678f0791b3b387",
+      "bytes": 15094,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "blob": "d598abf4962a4f2d9c4d998d4219cb1c5151c6e5",
+      "bytes": 16874,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib_tests.rs",
+      "blob": "4465317bc7d681527759d8f3af648ad9cd613e79",
+      "bytes": 1975,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model.rs",
+      "blob": "c56f0e472acdc7568bbb7776a7c528cddbc29997",
+      "bytes": 13769,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model_tests.rs",
+      "blob": "ca3056722c8187c5bd785c713b6af4db364a66a0",
+      "bytes": 11467,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics.rs",
+      "blob": "b8a7cb59d4cb0f1e773f55b9e176ceef3f06f847",
+      "bytes": 16379,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics_tests.rs",
+      "blob": "27505d9fcde1b3ec444e15996c19bece6821fa3e",
+      "bytes": 6800,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+      "blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+      "bytes": 21603,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/multimodal_stem_tests.rs",
+      "blob": "9ec9351626d5ddb0714da3dffe469e16aa2c27a7",
+      "bytes": 6358,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/plasticity.rs",
+      "blob": "e8918cea2b8eee409bbdc122c0fa4fdd42a2edca",
+      "bytes": 15268,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/plasticity",
+      "blob": "a2c2fc4bfdec04fd7df059043a3abfe59effd67e",
+      "bytes": 0,
+      "type": "dir",
+      "status": "directory_locator_only"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/plasticity_tests.rs",
+      "blob": "5c9a3d33895e647b3666b12f27c0239ad150d6fe",
+      "bytes": 3939,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/population_v2.rs",
+      "blob": "d175fdffadc49a3084962e6ebe67f742cca88c35",
+      "bytes": 23906,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/population_v2_tests.rs",
+      "blob": "5960103375642bda383ab7ee2033a92722cc861d",
+      "bytes": 9975,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/protocol.rs",
+      "blob": "1c5b783f268c8ad5c14f723cb065d318b1d0d217",
+      "bytes": 38832,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/protocol_tests.rs",
+      "blob": "d962e83b1ed3581145533cb0d03ce30c5bebcc31",
+      "bytes": 12135,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/qualification.rs",
+      "blob": "9c2933b9979599796e7ba2b4ca68b372cc00661a",
+      "bytes": 8684,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/qualification_tests.rs",
+      "blob": "fbcdc46522e47b55476786ca09b88cc8c262c1ed",
+      "bytes": 5700,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime.rs",
+      "blob": "2495a6f7ade8534c8a144e592d83171d78194311",
+      "bytes": 15566,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_binding.rs",
+      "blob": "53cd320f74c8d448b6c00beadc36d07c82c8be95",
+      "bytes": 10654,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_binding_tests.rs",
+      "blob": "5afd4b1f33b843ee191a246a99fd0e2acb5ab6b7",
+      "bytes": 6923,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_bound.rs",
+      "blob": "a1aae857d0d33c4263945cbfcc323fddea5c2ca2",
+      "bytes": 5943,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_bound_tests.rs",
+      "blob": "53223ae4b44559dd5358367a8b22432e48d9d2dd",
+      "bytes": 16420,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_export_tests.rs",
+      "blob": "d90e5913acc19a87cef229a826ffbe1f7c349619",
+      "bytes": 8108,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_output.rs",
+      "blob": "c3e48797c098c0cfae913e13d009e6d46f3fb22a",
+      "bytes": 3492,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_prepared.rs",
+      "blob": "108f8ba75c2ed18ff796aac36a2448db46676bec",
+      "bytes": 9329,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_prepared_tests.rs",
+      "blob": "55ff2baae3872e3413e06c17498fbe08a16962d0",
+      "bytes": 11846,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_tests.rs",
+      "blob": "903c681bf5d7821bfbd8ad0c81e6324b6d32807c",
+      "bytes": 32323,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
+      "blob": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4",
+      "bytes": 21476,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "bytes": 11146,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+      "blob": "552ec9130c3202a8ad8b6d531449ddafbd9590f9",
+      "bytes": 9631,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "blob": "1eec6d5e67f94876f723ca91bf37b13986aa5f5a",
+      "bytes": 18921,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_body_scope_tests.rs",
+      "blob": "3ca0f21747eb4bcea83cbc3d54f8d008b60a831d",
+      "bytes": 3818,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_tests.rs",
+      "blob": "2724f18dcffc795cf234d272453cd960ae6ad12d",
+      "bytes": 17882,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/task_head_native.rs",
+      "blob": "de86c6716dc495f257f16b3f17fea66d13f7b232",
+      "bytes": 12910,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/task_head_native_tests.rs",
+      "blob": "6d244ef0d48c2c3278aa93e6af63625fa8060346",
+      "bytes": 12689,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/weight_edit.rs",
+      "blob": "3deb8df3bb722d27858d9dd0929b35af0ba8ed06",
+      "bytes": 12185,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/weight_edit_tests.rs",
+      "blob": "fc013de6dff8a8e464867bf64ce8b0998ba770e4",
+      "bytes": 10386,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/witness.rs",
+      "blob": "e9e4e7301a7a244c54afc681befd8796b23e496b",
+      "bytes": 8556,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/witness_tests.rs",
+      "blob": "3929ffb851bae4aae25afd3d094aab642e911cbe",
+      "bytes": 4789,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    }
+  ],
+  "workflow_inventory": [
+    {
+      "path": ".github/workflows/Dockerfile.bazel",
+      "blob": "51c199dcc3d8928d742e6b9a75ed55c7cee7aa25",
+      "bytes": 751,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/README.md",
+      "blob": "fc12b78ae36d6b14baecf4b188490f85f3c59bdc",
+      "bytes": 2329,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": ".github/workflows/automation-taskflow-focused.yml",
+      "blob": "43269479125e8e8b660cee1ad80666fe017205b8",
+      "bytes": 1691,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/bazel.yml",
+      "blob": "da1e9a49afde2bed77b226d65c0d24927e8df1cc",
+      "bytes": 28305,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/blob-size-policy.yml",
+      "blob": "7859e75ecb0b1de71d0131363a32f6ad6bb1512b",
+      "bytes": 1682,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "blob": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+      "bytes": 10737,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": ".github/workflows/cargo-deny.yml",
+      "blob": "3b7a31910653acafaefd73a1ad3d6733e9578474",
+      "bytes": 1136,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/cla.yml",
+      "blob": "8316a3562fb2adeda5deb36a94d7aafa3fc5a8df",
+      "bytes": 2060,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/close-stale-contributor-prs.yml",
+      "blob": "cbda37e3105bd47fc22dcd46b3edc47db676162f",
+      "bytes": 3615,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/codespell.yml",
+      "blob": "013e23e9910de00fa35efd884b9d05e498e976c9",
+      "bytes": 1317,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-algorithm-docs.yml",
+      "blob": "c324bb5be80d978289ed54fb25d6cf4f2b594acd",
+      "bytes": 4258,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-architecture-convergence.yml",
+      "blob": "6164b484aea89ecaf735da406907b7fc43ab43fc",
+      "bytes": 21388,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": ".github/workflows/hepta-artifact-storage.yml",
+      "blob": "b6e05d76c3ee4b5e94994937bef77278bb6a1c22",
+      "bytes": 2706,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-assimilation-discovery.yml",
+      "blob": "12c4ffb399949abd6d0f2cf99fd68d7bbd7dfecf",
+      "bytes": 2439,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-audit-remediation.yml",
+      "blob": "05b56cd3c6dfff68641a5c9b5e7036140ea760a7",
+      "bytes": 3495,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-browser-agentd-composition.yml",
+      "blob": "1c856bc9231633413cadb9b7f70e8fcfdb14d8d8",
+      "bytes": 2333,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-browser-servo-deployment-qualification.yml",
+      "blob": "73db9f4a62ab3027c81363c33f1846f99f6dd8f9",
+      "bytes": 7643,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-browser-servo-worker-dev.yml",
+      "blob": "f36e53e91ca31b16d5e9202a433f1c7b2ed0a749",
+      "bytes": 8546,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-cns-embodiment.yml",
+      "blob": "fdd4c690d2c46d858c93960a738fc72282a35d2e",
+      "bytes": 5864,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-consolidated-source.yml",
+      "blob": "c7d7e7acbec213f2380ca2457737bf2e8aae9087",
+      "bytes": 33612,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": ".github/workflows/hepta-contract-gate.yml",
+      "blob": "fbb94dec6ee59cb9172b6c379f6bb19576f75096",
+      "bytes": 3137,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-converged-learning.yml",
+      "blob": "612b8821d7ff64fb547017845dbed540f838f868",
+      "bytes": 10196,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": ".github/workflows/hepta-deployment-handoff.yml",
+      "blob": "484ddf80b8547212f3bfab73cca8249599f9a772",
+      "bytes": 2938,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-development-docs.yml",
+      "blob": "7aab1401243b47d5cd08d91173e477dcc63647c3",
+      "bytes": 5530,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": ".github/workflows/hepta-diagnostic-source-export.yml",
+      "blob": "857fd9a97f62c880ff9c13360501dd34f8276b01",
+      "bytes": 9236,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-durable-learning-roundtrip.yml",
+      "blob": "02d7d00321cf2531e3bd21f7cc0c69b15ba172ca",
+      "bytes": 3104,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-gap-agentd-process.yml",
+      "blob": "18a6d4e1108482653ff7560d9e64d91649e41236",
+      "bytes": 8794,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-implementation-readiness.yml",
+      "blob": "d79bb1fb105a7ef5258a9c5735abd898845dbe40",
+      "bytes": 3404,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-inference-maintenance.yml",
+      "blob": "f260bd655d0efc9b67daebb3ab24541482caff68",
+      "bytes": 8025,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-integration-diagnostics.yml",
+      "blob": "fa58a00ef075c620d8d3b682f0656dcc4e7fcd57",
+      "bytes": 7034,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-intuition-qualification.yml",
+      "blob": "be6988be378481a9c55c221d56e1816dd29ce2a5",
+      "bytes": 5245,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-kernel-evidence-qualification.yml",
+      "blob": "9a6d90596c82be73e87fc8a2bab0fe8d3e45a4e4",
+      "bytes": 6479,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-knowledge-graph-qualification.yml",
+      "blob": "08147efcdd975e662e6268add84af966c5c6ae1d",
+      "bytes": 6684,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-lane-b-truth.yml",
+      "blob": "3f9021acb3fd9ec98c6593bbd45bcc6b92c97ec0",
+      "bytes": 6738,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-lane-d-semantic-conformance.yml",
+      "blob": "4756be76b745582520ff66d07fa103048fc6ec5c",
+      "bytes": 4604,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-lane-e-gap-closure.yml",
+      "blob": "d1e1015574c8673d418570ddbfd1dd090758d5ad",
+      "bytes": 22924,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-lane-f-shadow-qualification.yml",
+      "blob": "f70c4a3a1f35b1e1e81956d066ff096c42b2e42e",
+      "bytes": 5762,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-learning-ledger-durable.yml",
+      "blob": "30de1cf1befb1a16a412fa0ba91163db88040824",
+      "bytes": 3570,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-memory-retrieval-qualification-host.yml",
+      "blob": "8d91832441db0cf8f064e27ed8193f9cadbbf462",
+      "bytes": 3798,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-ndu-recursion.yml",
+      "blob": "2d4d44b3e920bc0e025704ddae82054103a8688f",
+      "bytes": 6186,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": ".github/workflows/hepta-objective-admission.yml",
+      "blob": "ef98ab5c6918c38949583ecdb4b089a31cb4ceac",
+      "bytes": 2830,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-objective-product-composition.yml",
+      "blob": "cb8ccf4b403aef6aef4825930e4a4a1c5d67cc1c",
+      "bytes": 4712,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-offline-build-inputs.yml",
+      "blob": "0cc0026516340a27f041af48e01cf3e835140701",
+      "bytes": 9453,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-organ-implementation.yml",
+      "blob": "8c9850af7a5816a1895dcaaa6ebfe848071569a6",
+      "bytes": 5293,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-repository-integrity.yml",
+      "blob": "0a2115eac94a7f25bead86e3859fd3a2b9ec90e8",
+      "bytes": 4796,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-self-iteration-activation.yml",
+      "blob": "ef8fbdbbe33eb1da199df244a86d6a3708130839",
+      "bytes": 1574,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-vnext-qualification.yml",
+      "blob": "14be5067e636184be159b380684a14f65fd78d05",
+      "bytes": 6636,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hepta-windows-scope-lane-wal.yml",
+      "blob": "788a79c88b483730c93407cb214bf992d327bc68",
+      "bytes": 2138,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/hnmf-qualification.yml",
+      "blob": "178e47acc1f35b21bda334345f71e95e784481d3",
+      "bytes": 4522,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/issue-deduplicator.yml",
+      "blob": "05ef554988de56a6ecb9d033243d7df401227f24",
+      "bytes": 16557,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/issue-labeler.yml",
+      "blob": "c9f1a8f1281f9af1dc7998d5d47b604617f4bca9",
+      "bytes": 9404,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/issue-translator.yml",
+      "blob": "8fe85ba0d51bdea3e087f9ce874d82bde887fadd",
+      "bytes": 5761,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/lane-a-foundation.yml",
+      "blob": "a3bd267880a6faf81f4b83af4bb5d54765074851",
+      "bytes": 7148,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/memory-federation-v2-final-verify.yml",
+      "blob": "5e08c0d7d19c4df1e87b2cae7db83c8a1d4c236b",
+      "bytes": 6628,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/openbao-compatibility.yml",
+      "blob": "bb6875c2a0213e6dfe3e8c73eaee4ed843bee9d4",
+      "bytes": 1194,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/postmerge-ci.yml",
+      "blob": "9e2754d6bc9fa7330ccb2925b83cc647aaa886b1",
+      "bytes": 1567,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": ".github/workflows/python-runtime-build.yml",
+      "blob": "aa8d6d891daf76b5f13a03db92e2e2c8fc7ca1f4",
+      "bytes": 3986,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/python-runtime-release.yml",
+      "blob": "8316bf911c3e383a54ec7417ec72b035cb32ec73",
+      "bytes": 3393,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/python-sdk-release.yml",
+      "blob": "a322c87c5bc250f7026e2700f92b6edfd45ef6be",
+      "bytes": 8551,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/r2-release.yml",
+      "blob": "96a07685cfc41a0383a14fc7bf99d8584d10f865",
+      "bytes": 1553,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/repo-checks.yml",
+      "blob": "5bef4cdb1721deb0a2997ba982bba427ca642260",
+      "bytes": 4504,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": ".github/workflows/rust-ci-full-nextest-platform.yml",
+      "blob": "d00f2278b722a7b0fadc81d5972700e1bbdff830",
+      "bytes": 18825,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/rust-ci-full.yml",
+      "blob": "eba0ce1e7f04c98d11fc9057805c16349608f505",
+      "bytes": 22057,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/rust-ci.yml",
+      "blob": "21f1393d5e1ab6b22d64977edf580c6018dac6db",
+      "bytes": 12377,
+      "type": "file",
+      "status": "own_full_read"
+    },
+    {
+      "path": ".github/workflows/rust-release-argument-comment-lint.yml",
+      "blob": "dba949eccf7f29bc222bb861a56a6589688b42c1",
+      "bytes": 4716,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/rust-release-prepare.yml",
+      "blob": "fbdcb2e43f2bae3ce34645a6f5d1556069cd8756",
+      "bytes": 1889,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/rust-release-windows.yml",
+      "blob": "cd6ad04c8a7c36b5fcc6d8d4e39942a1677f3c8a",
+      "bytes": 17202,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/rust-release-zsh.yml",
+      "blob": "7c0eab9ee115e68be98202b845d19967fec45b93",
+      "bytes": 5651,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/rust-release.yml",
+      "blob": "3896b366205f769799dc44712d8b7fbd2c5d140c",
+      "bytes": 64085,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/rusty-v8-release.yml",
+      "blob": "4e79880fb5a4bb348216bb43d3b36c10e52d42eb",
+      "bytes": 16682,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/sdk.yml",
+      "blob": "9a303aa13102dcf434fbdcae6e62cd3ad104c4d2",
+      "bytes": 7030,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/self-hosted-desktop-availability.yml",
+      "blob": "b0f1099a82476fd914ea225912fa78a0eeb0820a",
+      "bytes": 1807,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/self-hosted-fleet-availability.yml",
+      "blob": "09d77076acd3a231a3b0245bc946349d7cff2188",
+      "bytes": 3346,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/trillionnium-os-attestation-handoff-check.yml",
+      "blob": "811964e6d542e70b7dd4cae955f80af76e4f411c",
+      "bytes": 2266,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/v8-canary.yml",
+      "blob": "f6d15a951696607b4a7b03b8dc9e58c74334e2f4",
+      "bytes": 17710,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    },
+    {
+      "path": ".github/workflows/zstd",
+      "blob": "7c601a5a99a3c05d18d7dc6372588b83fb47bc43",
+      "bytes": 1329,
+      "type": "file",
+      "status": "metadata_only_not_counted_full"
+    }
+  ],
+  "tests_executed": false,
+  "models_executed": false,
+  "ast_executed": false,
+  "solver_executed": false,
+  "hia_executed": false,
+  "ref_updated": false
+}
