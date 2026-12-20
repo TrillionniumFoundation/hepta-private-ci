@@ -24,6 +24,10 @@ use codex_hepta_types::StableId;
 
 use crate::final_use_authorizer::with_authorized_neuron_batch;
 
+#[path = "neuron_feature_plan_v2.rs"]
+mod feature_plan_v2;
+pub use feature_plan_v2::NeuronFeaturePlanV2;
+
 const MAX_BATCH: usize = 256;
 const MAX_DIM: usize = 4096;
 const MAX_WIDTH: usize = 512;
@@ -167,6 +171,13 @@ pub struct NeuronMicrobatchPlanV1 {
     deadline_unix_ms: u64,
     heads: Vec<NeuronBatchHeadV1>,
     digest: Digest32,
+    binding_profile: BindingProfile,
+}
+
+#[derive(Clone, Copy, Debug)]
+enum BindingProfile {
+    LegacyV1,
+    FeatureV2,
 }
 
 impl NeuronMicrobatchPlanV1 {
@@ -207,6 +218,7 @@ impl NeuronMicrobatchPlanV1 {
             deadline_unix_ms,
             heads,
             digest: Digest32::of_bytes(&bytes),
+            binding_profile: BindingProfile::LegacyV1,
         })
     }
 
@@ -220,18 +232,31 @@ impl NeuronMicrobatchPlanV1 {
 
     /// Issuer request only. It cannot be consumed as authority on its own.
     pub fn final_use_binding(&self) -> FinalUseBinding {
-        let mut scope = b"hepta.neuron.microbatch-scope.v1\0".to_vec();
+        let (scope_domain, payload_domain, destination): (&[u8], &[u8], &str) =
+            match self.binding_profile {
+                BindingProfile::LegacyV1 => (
+                    b"hepta.neuron.microbatch-scope.v1\0",
+                    b"hepta.neuron.microbatch-payload.v1\0",
+                    "neuron.microbatch.worker.v1",
+                ),
+                BindingProfile::FeatureV2 => (
+                    b"hepta.neuron.feature-scope.v2\0",
+                    b"hepta.neuron.feature-payload.v2\0",
+                    "neuron.feature.worker.v2",
+                ),
+            };
+        let mut scope = scope_domain.to_vec();
         scope.extend_from_slice(self.snapshot.identity.scope_digest.as_array());
         scope.extend_from_slice(self.snapshot.identity.ndu_snapshot_digest.as_array());
         scope.extend_from_slice(&self.snapshot.identity.generation.get().to_be_bytes());
         scope.extend_from_slice(&self.snapshot.identity.authority_epoch.to_be_bytes());
-        let mut payload = b"hepta.neuron.microbatch-payload.v1\0".to_vec();
+        let mut payload = payload_domain.to_vec();
         payload.extend_from_slice(self.snapshot.semantic_digest.as_array());
         payload.extend_from_slice(self.digest.as_array());
         payload.extend_from_slice(&self.deadline_unix_ms.to_be_bytes());
         FinalUseBinding {
             subject_id: self.snapshot.identity.subject_id.as_str().to_owned(),
-            destination_id: "neuron.microbatch.worker.v1".to_owned(),
+            destination_id: destination.to_owned(),
             request_sha256: self.digest.into_array(),
             scope_sha256: Digest32::of_bytes(&scope).into_array(),
             payload_sha256: Digest32::of_bytes(&payload).into_array(),
