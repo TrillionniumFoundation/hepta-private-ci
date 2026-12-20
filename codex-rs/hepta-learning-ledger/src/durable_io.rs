@@ -1,4 +1,4 @@
-//! Write encoded durable bytes through the selected descriptor implementation.
+//! Transfer encoded durable bytes through the selected descriptor implementation.
 //! The caller retains its file, lock, synchronization and publication ordering.
 
 use std::fs::File;

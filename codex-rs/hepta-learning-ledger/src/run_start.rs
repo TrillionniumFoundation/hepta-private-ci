@@ -11,9 +11,11 @@ use std::fmt;
 use std::fs::File;
 use std::fs::TryLockError;
 use std::io;
+#[cfg(test)]
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
+#[cfg(test)]
 use std::io::Write;
 
 use codex_hepta_types::AuthorityFlagsV1;
@@ -263,8 +265,7 @@ impl DurableRunStartJournal {
         let checksum = Digest32::of_bytes(&header);
         header.extend_from_slice(checksum.as_array());
         file.0.seek(SeekFrom::Start(0))?;
-        file.0
-            .write_all(&header)
+        crate::durable_io::write_all(&mut file.0, &header)
             .and_then(|()| file.0.sync_all())
             .map_err(|_| RunStartStoreError::Indeterminate)?;
         Ok(Self {
@@ -359,9 +360,7 @@ impl DurableRunStartJournal {
         if self.file.0.seek(SeekFrom::End(0))? != self.durable_length {
             return Err(RunStartStoreError::Corrupt);
         }
-        self.file
-            .0
-            .write_all(&frame)
+        crate::durable_io::write_all(&mut self.file.0, &frame)
             .and_then(|()| self.file.0.sync_all())
             .map_err(|_| RunStartStoreError::Indeterminate)?;
         let index = self.records.len();
@@ -900,7 +899,7 @@ fn replay_frames(
     }
     file.seek(SeekFrom::Start(0))?;
     let mut header = [0_u8; HEADER];
-    file.read_exact(&mut header)?;
+    crate::durable_io::read_exact(file, &mut header)?;
     if &header[..8] != MAGIC || Digest32::of_bytes(&header[..40]).as_array() != &header[40..] {
         return Err(RunStartStoreError::Corrupt);
     }
@@ -916,7 +915,7 @@ fn replay_frames(
             break;
         }
         let mut prefix = [0_u8; 8];
-        file.read_exact(&mut prefix)?;
+        crate::durable_io::read_exact(file, &mut prefix)?;
         let size = u32::from_be_bytes(
             prefix[..4]
                 .try_into()
@@ -939,7 +938,7 @@ fn replay_frames(
         }
         let mut frame = vec![0_u8; total];
         frame[..8].copy_from_slice(&prefix);
-        file.read_exact(&mut frame[8..])?;
+        crate::durable_io::read_exact(file, &mut frame[8..])?;
         if Digest32::of_bytes(&frame[..total - 32]).as_array() != &frame[total - 32..] {
             return Err(RunStartStoreError::Corrupt);
         }
