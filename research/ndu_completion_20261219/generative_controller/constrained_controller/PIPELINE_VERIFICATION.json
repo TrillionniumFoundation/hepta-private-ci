@@ -1,0 +1,42 @@
+{
+  "all_label_strings_artificial": true,
+  "check_count": 19,
+  "checks": [
+    "actual ArtifactStore multipart gzip round-trip through independent parser",
+    "reject transport compressed_sha256=0000000000000000000000000000000000000000000000000000000000000000",
+    "reject transport decoded_sha256=0000000000000000000000000000000000000000000000000000000000000000",
+    "reject transport decoded_bytes=2078",
+    "reject transport decoded_bytes=536870913",
+    "reject part path traversal",
+    "reject part permutation",
+    "reject record/index split mismatch",
+    "reject part/original-manifest disagreement",
+    "fitting API rejects synthetic sealed label role",
+    "36 candidates, 12 selected families and primary 10-coordinate gate survive JSON serialization",
+    "all 15 x 32 decisions rederived; portable gate exactly matches offline primary",
+    "reject semantic cost mutation even with refreshed decision checksum",
+    "synthetic scoring retains 15 policies, all 3 rates, 4 clusters and separates replay from physical cost",
+    "train path cannot be read as sealed targets",
+    "synthetic label role and checksum validated before JSON parsing",
+    "fit real CLI rejects missing originals before any missing label access",
+    "predict real CLI rejects missing originals before any missing label access",
+    "score real CLI rejects missing originals before any missing label access"
+  ],
+  "complete_real_tokenizer_and_runtime_admission_executed": false,
+  "gpu_calls": 0,
+  "model_calls": 0,
+  "passed": true,
+  "real_labels_read": false,
+  "remaining_live_gate": "Production admission must verify the real pinned tokenizer, CPU receipt and 192 recovered raw records before fitting.",
+  "schema": "hepta.ndu.raw-controller-pipeline-verification.v1",
+  "source_sha256": {
+    "artifact_io.py": "2eb85c1396acb63ebe91ca76f1ffac2b0eddf0b079844154dc1d3b0086647c86",
+    "contracts.py": "9ee8e8cbe8e5b1d7975fa3bffba42479bfa945d7d3890f5ccf8d3b7aa0f8f984",
+    "data.py": "dad5533a5422579a71c852f2c9638cb6b2c0dee83811b2417da6657524e8c7c2",
+    "fit.py": "a5653e744b500d09022454a1f21c82b65a979e5c64dacbcb77818a720ee8d68f",
+    "predict.py": "56a6f71731a34d199d618308f7766515eef9cbb97a7dd3513ece55208c0704cb",
+    "score.py": "f711514e5729b35d0b8aac68fd4bf9a1a7f1dd93d26119d80a9d4bfd799bae02",
+    "tokenizer_evidence.py": "512a7420ea64eae845919467881a31ea1f01945feceee6342dc36ab8236b78c3",
+    "verify_pipeline.py": "a9a95c3d2732554864a3914bb489a4fad7ade66ecf36178618bdf6826ae8f3b3"
+  }
+}
