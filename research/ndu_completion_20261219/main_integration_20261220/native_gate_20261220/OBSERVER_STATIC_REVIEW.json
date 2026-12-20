@@ -1,0 +1,27 @@
+{
+  "interpretation_limit": "If interrupted or terminated before a return, the absence of a call_returned record does not establish the original child exit code.",
+  "mechanism": "Copy observer outside the checkout; override only just variable python with /usr/bin/python3 followed by that observer path; execute the original SHA-bound run-nextest.py unchanged.",
+  "observer": {
+    "bytes": 4130,
+    "executed": false,
+    "sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b"
+  },
+  "original_launcher_sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+  "previous_prepared_version": {
+    "bytes": 3930,
+    "exact_source_retained_privately": true,
+    "executed": false,
+    "sha256": "27442c7c294ed81e4dbde0d51a9f88cb719abd1e9cdf2d36c8e331bdb39dd477"
+  },
+  "properties": [
+    "Original argv[1:] and subprocess.call positional/keyword parameters are preserved.",
+    "Integer returncode is returned unchanged; ordinary child exceptions are re-raised unchanged.",
+    "Diagnostic event construction, serialization and writes are protected against ordinary Exception; diagnostic close is protected against OSError.",
+    "KeyboardInterrupt and SystemExit are not caught; no new signal handlers, watchdogs, test filters or retries.",
+    "The unchanged repository launcher continues to produce its original SystemExit behavior."
+  ],
+  "review_result": "No remaining substantive blocker identified in reviewed observer",
+  "review_type": "independent read-only source semantics; no tests or native job executed by reviewer",
+  "reviewer": "ndu_theory",
+  "schema": "hepta.ndu.child-return-observer-static-review.v1"
+}

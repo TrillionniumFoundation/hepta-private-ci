@@ -1,0 +1,103 @@
+{
+  "conclusion": "CAUSE_UNDETERMINED",
+  "interpretation_limits": [
+    "A raw POSIX subprocess return of -2 may be wrapped into shell exit 254 by the unchanged Python launcher; original inner child return and signal sender were not recorded. This is a compatible explanation, not an established cause.",
+    "Broken pipe appeared after the recipe failure in complete stderr and does not independently establish a source or environment defect.",
+    "No scoped Rust test pass is claimed for this 7fc job; successful helper builds and four Python CLI cases remain separate observed results.",
+    "The original failure remains preserved even if a later fixed-source qualification succeeds."
+  ],
+  "observations": {
+    "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+    "complete_stderr_bytes": 87704,
+    "complete_stderr_sha256": "2c08b67f549755379b2c2d57b2c03528d392afc5cc429a86f56c675675981e19",
+    "earlier_rustc_error_or_panic_observed": false,
+    "earliest_error": "error: recipe `test` failed on line 89 with exit code 254",
+    "earliest_error_line": 1118,
+    "four_python_cli_cases": "PASS; actual child processes; 4 cases are not claimed to equal 4 physical child invocations",
+    "next_line": "error: Broken pipe (os error 32)",
+    "nextest_exit_code": 254,
+    "nextest_suite_summary_observed": false,
+    "source_changed_paths": [],
+    "source_files_checked_before_and_after": 243,
+    "supervisor_cancelled": false,
+    "supervisor_timed_out": false
+  },
+  "original_job_id": "1a292a3f816-774e-be92",
+  "original_terminal_file_sha256": "24ffbcd118daecf3aa45e7c334ec2c77e4f3660649b656e14542243cc29a3a4c",
+  "own_unit_diagnostic": {
+    "entries_derived_selected_fields": [
+      {
+        "MESSAGE": "Started hepta-runtime-job-1a292a3f816-774e-be92.service - Hepta Runtime job 1a292a3f816-774e-be92 2062a76e2adef6a31952fe8497d773d3.",
+        "USER_INVOCATION_ID": "e7202bd898164ce191f800999d84d1ca",
+        "USER_UNIT": "hepta-runtime-job-1a292a3f816-774e-be92.service",
+        "__REALTIME_TIMESTAMP": "1797756555107888"
+      },
+      {
+        "EXIT_CODE": "exited",
+        "EXIT_STATUS": "254",
+        "MESSAGE": "hepta-runtime-job-1a292a3f816-774e-be92.service: Main process exited, code=exited, status=254/n/a",
+        "USER_INVOCATION_ID": "e7202bd898164ce191f800999d84d1ca",
+        "USER_UNIT": "hepta-runtime-job-1a292a3f816-774e-be92.service",
+        "__REALTIME_TIMESTAMP": "1797756939821859"
+      },
+      {
+        "MESSAGE": "hepta-runtime-job-1a292a3f816-774e-be92.service: Failed with result 'exit-code'.",
+        "UNIT_RESULT": "exit-code",
+        "USER_INVOCATION_ID": "e7202bd898164ce191f800999d84d1ca",
+        "USER_UNIT": "hepta-runtime-job-1a292a3f816-774e-be92.service",
+        "__REALTIME_TIMESTAMP": "1797756939822551"
+      },
+      {
+        "CPU_USAGE_NSEC": "949455239000",
+        "MEMORY_PEAK": "8343666688",
+        "MEMORY_SWAP_PEAK": "0",
+        "MESSAGE": "hepta-runtime-job-1a292a3f816-774e-be92.service: Consumed 15min 49.455s CPU time, 7.7G memory peak, 0B memory swap peak.",
+        "USER_INVOCATION_ID": "e7202bd898164ce191f800999d84d1ca",
+        "USER_UNIT": "hepta-runtime-job-1a292a3f816-774e-be92.service",
+        "__REALTIME_TIMESTAMP": "1797756939823161"
+      }
+    ],
+    "entry_count": 4,
+    "exit_code": 0,
+    "job_id": "1a292b47072-774e-bf51",
+    "journal_return_code": 0,
+    "journal_scope": [
+      "journalctl",
+      "--user",
+      "--unit",
+      "hepta-runtime-job-1a292a3f816-774e-be92.service",
+      "--since=@1797756500",
+      "--until=@1797757000",
+      "--lines=200",
+      "--no-pager",
+      "--output=json"
+    ],
+    "new_build_or_test_started": false,
+    "signal_kill_timeout_oom_event_observed_in_this_bounded_journal": false,
+    "stdout_original_bytes": 7876,
+    "stdout_original_sha256": "0a2677baf44803f9deac8ee294148194fd725498ee72d21acb60ea9033cf596a",
+    "supervisor_source_original_identity": {
+      "bytes": 40463,
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    "unit_show_caveat": "Transient unit was already unloaded. Default Result=success, MemoryMax=infinity and other show defaults are NOT evidence of its historical success or limits.",
+    "unit_show_load_state": "not-found",
+    "unit_show_return_code": 0
+  },
+  "result_file_identities": [
+    {
+      "bytes": 930,
+      "filename": "REQUIRED_BUILDS_RESULT.json",
+      "representation": "exact original native file bytes",
+      "sha256": "3bca65a02fff9bcc8d5c1ae3f52967f44f3655933c36f9bf9c520278948e1203"
+    },
+    {
+      "bytes": 1605,
+      "filename": "MERGED_GATES_7FC_RESULT.json",
+      "representation": "exact original native file bytes",
+      "sha256": "6da8427208dab04a7a598c2e93a3f8ccbf030f90f595734073053ded7d74a9eb"
+    }
+  ],
+  "schema": "hepta.ndu.native-failure-investigation.v1",
+  "source_commit": "7fc137fc80b118c100da7fd0e87f6930f23cc8c1"
+}

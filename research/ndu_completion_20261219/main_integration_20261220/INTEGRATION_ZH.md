@@ -43,6 +43,8 @@ J+\lvert e\rvert+C+L+N\le M.
 
 已完成的旧最终研究源两包测试为 285 passed / 1 skipped，它不包含本文主线增量。合并后需在另一隔离 checkout 以固定源码执行 core、worker-host、neuron 的必要 scoped 测试，先后记录源码及锁文件身份，保留全部失败和跳过项。未取得这一结果前，不将旧成功移作新源码的通过证明。
 
+该验证随后在 `7fc137fc` 实际执行：两个正常 helper 构建通过，四项 CLI 子进程用例全部通过；三包 Rust 门在构建阶段以 254 退出，没有 nextest suite 汇总，故不报告任何 Rust 测试通过数。输入 243 文件、Git 树和 Cargo.lock 门前后保持一致。完整日志及同一任务监督器记录已收回，未观察到更早的 rustc error、超时、取消或 OOM，内层退出根因仍未确定。详见 [NATIVE_7FC_GATE_ZH.md](native_gate_20261220/NATIVE_7FC_GATE_ZH.md)。
+
 ## 后续异步 Reader 主线增量
 
 主线随后新增两个提交 `3cd4e1f2`、`a7c6c378`，共七个 worker-host 文件。本轮以 e833fb6 为明确 merge base，正常双亲合并到研究源 `7fc137fc`，发布为 [1cf39ef5](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1cf39ef572ec7566698754a333c91690277c19f4)，树为 `303d13d3978e584cd3037f9523f3c809c06f5dd9`。七个文件与 main a7c6c378 逐字节相同，无文字冲突，前述三类恢复预留代码保持不变。

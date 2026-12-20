@@ -32,3 +32,9 @@ SELECT data FROM jobs WHERE request_id = ?
 本轮没有 provision、submit、reconcile、release，没有改变原业务状态或分配新云资源。新只读 observer 的实际查询执行同样保留为 unknown，不能通过换操作 key 隐藏其不确定性。后续若继续回读，必须保留这个原 observer 身份并与原训练业务身份区分。
 
 公开文件仅保留脱敏派生事实、身份和源摘要。私有原始工具返回表示另行保留；`private_receipt_representations` 中的 SHA 是这些 JSON 表示文件的身份，不是新云训练产物或新 provider 执行成功的证据。
+
+## 同一 observer 的后续限定回读
+
+2026-12-20 **08:49:39.826 UTC**，仅对现存 `rog/1a292899d7e-774e-bd35` 各执行一次 native status/read。status 于 **08:50:18.578 UTC** 返回原 SSH 截止时间耗尽，read 于 **08:50:25.808 UTC** 返回连接关闭。未取得原业务行或 observer 权威终态；observer 与原训练的当前状态仍为 unknown，不能据连接错误推断未运行、训练失败或资源已释放。
+
+脱敏补充见 [FOLLOWUP_SAME_OBSERVER.json](FOLLOWUP_SAME_OBSERVER.json)。本次未另起 observer、换 key、重发原训练或执行 provision/submit/reconcile/release；回读已停止。原 `STATUS.json` 与 observer 源摘要保持原字节，历史 `RECONCILIATION_REQUIRED` 观察没有被改写为本次的新查询结果。

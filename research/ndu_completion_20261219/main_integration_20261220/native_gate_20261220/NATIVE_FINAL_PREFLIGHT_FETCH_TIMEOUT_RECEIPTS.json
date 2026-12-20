@@ -1,0 +1,320 @@
+{
+  "entries": [
+    {
+      "derived_payload": {
+        "args": [
+          "-c",
+          "import hashlib,json,pathlib,shutil,subprocess,sys\nbase=pathlib.Path(\"<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55\")\nroot=base/\"worktree\"\nold=\"2b55a58b305c3ade03786d8e1d0f8602ba96d284\"\ncommit=\"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\"\nexpected_tree=\"aa7abf4ff1ca3e6a5af1ee832d3c3fc70500baf2\"\ndef run(stage,argv,timeout=120):\n p=subprocess.run(argv,cwd=root,capture_output=True,text=True,timeout=timeout)\n print(json.dumps({\"stage\":stage,\"exit_code\":p.returncode,\"stdout\":p.stdout,\"stderr\":p.stderr},sort_keys=True),flush=True)\n if p.returncode: raise SystemExit(p.returncode)\n return p.stdout.strip()\nassert subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],cwd=root,text=True).strip()==old\npatch=subprocess.check_output([\"git\",\"diff\",\"--binary\",\"HEAD\",\"--\"],cwd=root)\nassert hashlib.sha256(patch).hexdigest()==\"2847ec0835269f43ae5806b7500fd8039819835adce14e458c596688c99f6e78\"\nrun(\"fetch-fixed-formatted-source\",[\"git\",\"fetch\",\"--depth=1\",\"--no-tags\",\"origin\",commit],180)\nrun(\"native-source-equals-formatted-worktree\",[\"git\",\"diff\",\"--quiet\",commit,\"--\",\"codex-rs\",\"scripts\",\"justfile\"])\nrun(\"reverse-own-format-patch-check\",[\"git\",\"apply\",\"--reverse\",\"--check\",str(base/\"format.patch\")])\nrun(\"reverse-own-format-patch\",[\"git\",\"apply\",\"--reverse\",str(base/\"format.patch\")])\nassert not subprocess.check_output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"],cwd=root,text=True).strip()\nrun(\"checkout-fixed-final-source\",[\"git\",\"-c\",\"advice.detachedHead=false\",\"checkout\",\"--detach\",commit])\nhead=run(\"head\",[\"git\",\"rev-parse\",\"HEAD\"])\ntree=run(\"tree\",[\"git\",\"rev-parse\",\"HEAD^{tree}\"])\nstatus=run(\"status\",[\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"])\nassert head==commit and tree==expected_tree and not status\nscope=[\"codex-rs/hepta-infer-core\",\"codex-rs/hepta-infer-worker-host\",\"codex-rs/hepta-neuron\",\"codex-rs/Cargo.toml\",\"codex-rs/Cargo.lock\",\"codex-rs/.config/nextest.toml\",\"justfile\",\"scripts/run-nextest.py\",\"scripts/just-shell.py\",\"scripts/test_hepta_cell_population.py\"]\npaths=subprocess.check_output([\"git\",\"ls-files\",\"-z\",\"--\",*scope],cwd=root).decode().strip(\"\\0\").split(\"\\0\")\nrows=[]\nfor path in paths:\n raw=(root/path).read_bytes()\n rows.append({\"path\":path,\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()})\nmanifest={\"schema\":\"hepta.ndu.merged-native-source-manifest.v1\",\"commit\":head,\"tree\":tree,\"scope\":scope,\"files\":rows}\nraw=(json.dumps(manifest,sort_keys=True,indent=2)+\"\\n\").encode()\n(base/\"preflight_source_manifest.json\").write_bytes(raw)\ntarget=pathlib.Path(\"<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target\")\nprereq=target/\"debug/codex\"\nprereq_raw=prereq.read_bytes()\nlock=hashlib.sha256((root/\"codex-rs/Cargo.lock\").read_bytes()).hexdigest()\nassert lock==\"6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997\"\nsummary={\"schema\":\"hepta.ndu.merged-native-preflight.v1\",\"source_commit\":head,\"source_tree\":tree,\"source_file_count\":len(rows),\"source_manifest_bytes\":len(raw),\"source_manifest_sha256\":hashlib.sha256(raw).hexdigest(),\"cargo_lock_sha256\":lock,\"rustc\":run(\"rustc\",[\"<DESKTOP_HOME>/.cargo/bin/rustc\",\"--version\"]),\"nextest\":run(\"nextest\",[\"<DESKTOP_HOME>/.cargo/bin/cargo\",\"nextest\",\"--version\"]),\"just\":run(\"just\",[\"<DESKTOP_HOME>/.cargo/bin/just\",\"--version\"]),\"target_free_bytes\":shutil.disk_usage(target).free,\"cached_codex_prerequisite\":{\"bytes\":len(prereq_raw),\"sha256\":hashlib.sha256(prereq_raw).hexdigest(),\"rebuilt_by_this_preflight\":False},\"formatted_native_source_exactly_matches_published\":True,\"old_checkout_mutated\":False,\"tests_started\":False}\n(base/\"preflight.json\").write_text(json.dumps(summary,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(summary,sort_keys=True),flush=True)\n"
+        ],
+        "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+        "env": {
+          "CARGO_BUILD_JOBS": "4",
+          "CARGO_PROFILE_DEV_DEBUG": "0",
+          "CARGO_TARGET_DIR": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+          "GCM_INTERACTIVE": "Never",
+          "GIT_TERMINAL_PROMPT": "0",
+          "PATH": "<DESKTOP_HOME>/.local/bin:<DESKTOP_HOME>/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+          "RUSTUP_TOOLCHAIN": "1.96.0"
+        },
+        "executable": "/usr/bin/python3",
+        "host": "desktop",
+        "idempotency_key": "hepta-42f4deba94c4-main-final-preflight-7fc137fc-20261220-v1",
+        "timeout_seconds": 480
+      },
+      "label": "preflight_request",
+      "original_representation": "assistant-serialized-request-object.v1",
+      "original_sha256": "97012ef1e82edbb8f3bc0a6b6f8cebd0f6d26296d3b721ad93af1d356d799c7f",
+      "original_utf8_bytes": 4637
+    },
+    {
+      "derived_payload": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-c",
+            "import hashlib,json,pathlib,shutil,subprocess,sys\nbase=pathlib.Path(\"<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55\")\nroot=base/\"worktree\"\nold=\"2b55a58b305c3ade03786d8e1d0f8602ba96d284\"\ncommit=\"7fc137fc80b118c100da7fd0e87f6930f23cc8c1\"\nexpected_tree=\"aa7abf4ff1ca3e6a5af1ee832d3c3fc70500baf2\"\ndef run(stage,argv,timeout=120):\n p=subprocess.run(argv,cwd=root,capture_output=True,text=True,timeout=timeout)\n print(json.dumps({\"stage\":stage,\"exit_code\":p.returncode,\"stdout\":p.stdout,\"stderr\":p.stderr},sort_keys=True),flush=True)\n if p.returncode: raise SystemExit(p.returncode)\n return p.stdout.strip()\nassert subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],cwd=root,text=True).strip()==old\npatch=subprocess.check_output([\"git\",\"diff\",\"--binary\",\"HEAD\",\"--\"],cwd=root)\nassert hashlib.sha256(patch).hexdigest()==\"2847ec0835269f43ae5806b7500fd8039819835adce14e458c596688c99f6e78\"\nrun(\"fetch-fixed-formatted-source\",[\"git\",\"fetch\",\"--depth=1\",\"--no-tags\",\"origin\",commit],180)\nrun(\"native-source-equals-formatted-worktree\",[\"git\",\"diff\",\"--quiet\",commit,\"--\",\"codex-rs\",\"scripts\",\"justfile\"])\nrun(\"reverse-own-format-patch-check\",[\"git\",\"apply\",\"--reverse\",\"--check\",str(base/\"format.patch\")])\nrun(\"reverse-own-format-patch\",[\"git\",\"apply\",\"--reverse\",str(base/\"format.patch\")])\nassert not subprocess.check_output([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"],cwd=root,text=True).strip()\nrun(\"checkout-fixed-final-source\",[\"git\",\"-c\",\"advice.detachedHead=false\",\"checkout\",\"--detach\",commit])\nhead=run(\"head\",[\"git\",\"rev-parse\",\"HEAD\"])\ntree=run(\"tree\",[\"git\",\"rev-parse\",\"HEAD^{tree}\"])\nstatus=run(\"status\",[\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"])\nassert head==commit and tree==expected_tree and not status\nscope=[\"codex-rs/hepta-infer-core\",\"codex-rs/hepta-infer-worker-host\",\"codex-rs/hepta-neuron\",\"codex-rs/Cargo.toml\",\"codex-rs/Cargo.lock\",\"codex-rs/.config/nextest.toml\",\"justfile\",\"scripts/run-nextest.py\",\"scripts/just-shell.py\",\"scripts/test_hepta_cell_population.py\"]\npaths=subprocess.check_output([\"git\",\"ls-files\",\"-z\",\"--\",*scope],cwd=root).decode().strip(\"\\0\").split(\"\\0\")\nrows=[]\nfor path in paths:\n raw=(root/path).read_bytes()\n rows.append({\"path\":path,\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()})\nmanifest={\"schema\":\"hepta.ndu.merged-native-source-manifest.v1\",\"commit\":head,\"tree\":tree,\"scope\":scope,\"files\":rows}\nraw=(json.dumps(manifest,sort_keys=True,indent=2)+\"\\n\").encode()\n(base/\"preflight_source_manifest.json\").write_bytes(raw)\ntarget=pathlib.Path(\"<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target\")\nprereq=target/\"debug/codex\"\nprereq_raw=prereq.read_bytes()\nlock=hashlib.sha256((root/\"codex-rs/Cargo.lock\").read_bytes()).hexdigest()\nassert lock==\"6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997\"\nsummary={\"schema\":\"hepta.ndu.merged-native-preflight.v1\",\"source_commit\":head,\"source_tree\":tree,\"source_file_count\":len(rows),\"source_manifest_bytes\":len(raw),\"source_manifest_sha256\":hashlib.sha256(raw).hexdigest(),\"cargo_lock_sha256\":lock,\"rustc\":run(\"rustc\",[\"<DESKTOP_HOME>/.cargo/bin/rustc\",\"--version\"]),\"nextest\":run(\"nextest\",[\"<DESKTOP_HOME>/.cargo/bin/cargo\",\"nextest\",\"--version\"]),\"just\":run(\"just\",[\"<DESKTOP_HOME>/.cargo/bin/just\",\"--version\"]),\"target_free_bytes\":shutil.disk_usage(target).free,\"cached_codex_prerequisite\":{\"bytes\":len(prereq_raw),\"sha256\":hashlib.sha256(prereq_raw).hexdigest(),\"rebuilt_by_this_preflight\":False},\"formatted_native_source_exactly_matches_published\":True,\"old_checkout_mutated\":False,\"tests_started\":False}\n(base/\"preflight.json\").write_text(json.dumps(summary,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(summary,sort_keys=True),flush=True)\n"
+          ],
+          "created_unix_ms": 1797754920872,
+          "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+          "env_keys": [
+            "CARGO_BUILD_JOBS",
+            "CARGO_PROFILE_DEV_DEBUG",
+            "CARGO_TARGET_DIR",
+            "GCM_INTERACTIVE",
+            "GIT_TERMINAL_PROMPT",
+            "PATH",
+            "RUSTUP_TOOLCHAIN"
+          ],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "desktop",
+          "id": "1a2928b1fa8-774e-bd43",
+          "idempotency_key": "hepta-42f4deba94c4-main-final-preflight-7fc137fc-20261220-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a2928b1fa8-774e-bd43",
+          "request_digest": "2f69938e58bf063677f4013d81a04e3da6a2f65dbbf5aad76ea022ac9340345b",
+          "request_fingerprint": 3416424031920784950,
+          "ssh_target": "<CONFIGURED_DESKTOP_TARGET>",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2928b1fa8-774e-bd43"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2928b1fa8-774e-bd43"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "label": "preflight_start",
+      "original_representation": "exact-native-text-block",
+      "original_sha256": "167c35a96b38561c1eea0af82ce051f5e6ea47c7f1c4f44b0de574a9256bd6b2",
+      "original_utf8_bytes": 5230
+    },
+    {
+      "derived_payload": {
+        "audit_recorded": true,
+        "backend": "systemd",
+        "job_id": "1a2928b1fa8-774e-bd43",
+        "state": "running",
+        "systemd": {
+          "ActiveState": "active",
+          "Description": "Hepta Runtime job 1a2928b1fa8-774e-bd43 da9ceb0009a592dd0221c8522d5888a3",
+          "ExecMainCode": "0",
+          "ExecMainPID": "3949444",
+          "ExecMainStatus": "0",
+          "InvocationID": "1f9ffcfd3da849f79c71fd893a083bde",
+          "LoadState": "loaded",
+          "Result": "success",
+          "SubState": "running"
+        }
+      },
+      "label": "initial_status",
+      "original_representation": "exact-native-text-block",
+      "original_sha256": "51074645cc54c0beb2d9f11b9cd288587831b0f2d28ef474a9c87e5d0a1e9332",
+      "original_utf8_bytes": 471
+    },
+    {
+      "derived_payload": {
+        "audit_recorded": true,
+        "job_id": "1a2928b1fa8-774e-bd43",
+        "stderr": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        }
+      },
+      "label": "initial_read",
+      "original_representation": "exact-native-text-block",
+      "original_sha256": "c30334ba16cb5235e4be098563b86a1f7af8473d0db75c207292e6fc5c0daafd",
+      "original_stream_identities": {
+        "stderr": {
+          "original_chunk_bytes": 0,
+          "original_chunk_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_eof": true,
+          "original_next_offset": 0,
+          "original_offset": 0,
+          "original_size": 0
+        },
+        "stdout": {
+          "original_chunk_bytes": 0,
+          "original_chunk_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_eof": true,
+          "original_next_offset": 0,
+          "original_offset": 0,
+          "original_size": 0
+        }
+      },
+      "original_utf8_bytes": 317
+    },
+    {
+      "derived_payload": {
+        "audit_recorded": true,
+        "backend": "systemd",
+        "job_id": "1a2928b1fa8-774e-bd43",
+        "state": "running",
+        "systemd": {
+          "ActiveState": "active",
+          "Description": "Hepta Runtime job 1a2928b1fa8-774e-bd43 da9ceb0009a592dd0221c8522d5888a3",
+          "ExecMainCode": "0",
+          "ExecMainPID": "3949444",
+          "ExecMainStatus": "0",
+          "InvocationID": "1f9ffcfd3da849f79c71fd893a083bde",
+          "LoadState": "loaded",
+          "Result": "success",
+          "SubState": "running"
+        }
+      },
+      "label": "running_status_2",
+      "original_representation": "exact-native-text-block",
+      "original_sha256": "51074645cc54c0beb2d9f11b9cd288587831b0f2d28ef474a9c87e5d0a1e9332",
+      "original_utf8_bytes": 471
+    },
+    {
+      "derived_payload": {
+        "audit_recorded": true,
+        "job_id": "1a2928b1fa8-774e-bd43",
+        "stderr": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        }
+      },
+      "label": "running_read_2",
+      "original_representation": "exact-native-text-block",
+      "original_sha256": "c30334ba16cb5235e4be098563b86a1f7af8473d0db75c207292e6fc5c0daafd",
+      "original_stream_identities": {
+        "stderr": {
+          "original_chunk_bytes": 0,
+          "original_chunk_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_eof": true,
+          "original_next_offset": 0,
+          "original_offset": 0,
+          "original_size": 0
+        },
+        "stdout": {
+          "original_chunk_bytes": 0,
+          "original_chunk_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_eof": true,
+          "original_next_offset": 0,
+          "original_offset": 0,
+          "original_size": 0
+        }
+      },
+      "original_utf8_bytes": 317
+    },
+    {
+      "derived_payload": {
+        "audit_recorded": true,
+        "backend": "systemd",
+        "job_id": "1a2928b1fa8-774e-bd43",
+        "state": "running",
+        "systemd": {
+          "ActiveState": "active",
+          "Description": "Hepta Runtime job 1a2928b1fa8-774e-bd43 da9ceb0009a592dd0221c8522d5888a3",
+          "ExecMainCode": "0",
+          "ExecMainPID": "3949444",
+          "ExecMainStatus": "0",
+          "InvocationID": "1f9ffcfd3da849f79c71fd893a083bde",
+          "LoadState": "loaded",
+          "Result": "success",
+          "SubState": "running"
+        }
+      },
+      "label": "running_status_3",
+      "original_representation": "exact-native-text-block",
+      "original_sha256": "51074645cc54c0beb2d9f11b9cd288587831b0f2d28ef474a9c87e5d0a1e9332",
+      "original_utf8_bytes": 471
+    },
+    {
+      "derived_payload": {
+        "at_unix_ms": 1797755114443,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2928b1fa8-774e-bd43",
+        "launch_nonce": "da9ceb0009a592dd0221c8522d5888a3",
+        "log_bytes": {
+          "stderr": {
+            "seen": 893,
+            "stored": 893
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "label": "failed_terminal",
+      "original_representation": "exact-native-text-block",
+      "original_sha256": "c8f23a2e357834d224abdb43160aab8b5515a0418f2273d06652e362415968fe",
+      "original_utf8_bytes": 726
+    },
+    {
+      "derived_payload": {
+        "audit_recorded": true,
+        "job_id": "1a2928b1fa8-774e-bd43",
+        "stderr": {
+          "eof": true,
+          "next_offset": 893,
+          "offset": 0,
+          "size": 893,
+          "text": "Traceback (most recent call last):\n  File \"<string>\", line 15, in <module>\n  File \"<string>\", line 8, in run\n  File \"/usr/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 2116, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/usr/lib/python3.12/subprocess.py\", line 1253, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['git', 'fetch', '--depth=1', '--no-tags', 'origin', '7fc137fc80b118c100da7fd0e87f6930f23cc8c1']' timed out after 180 seconds\n"
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        }
+      },
+      "label": "failed_terminal_read",
+      "original_representation": "exact-native-text-block",
+      "original_sha256": "0c7a870c901599ec8833423b39a61d27b5952137783b4683bc7074804cde3880",
+      "original_stream_identities": {
+        "stderr": {
+          "original_chunk_bytes": 893,
+          "original_chunk_sha256": "b239937dc7f6393a8785d8f1b742ec2bd4042ad204d4026c5abbe3e7ccf7833c",
+          "original_eof": true,
+          "original_next_offset": 893,
+          "original_offset": 0,
+          "original_size": 893
+        },
+        "stdout": {
+          "original_chunk_bytes": 0,
+          "original_chunk_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_eof": true,
+          "original_next_offset": 0,
+          "original_offset": 0,
+          "original_size": 0
+        }
+      },
+      "original_utf8_bytes": 3026
+    }
+  ],
+  "original_job_id": "1a2928b1fa8-774e-bd43",
+  "representation": "DERIVED: parsed/reserialized; private home, configured SSH target and emails redacted; duplicate bytes_hex omitted. Original payload and stream SHA256 identities refer to complete originals retained outside the repository.",
+  "result": "First final-source preflight failed: git fetch child timed out after 180 seconds; Python exited 1. The remote supervisor did not time out. No final checkout or tests were reached.",
+  "schema": "hepta.ndu.main-gate-derived-receipts.v1",
+  "tests_started": false
+}

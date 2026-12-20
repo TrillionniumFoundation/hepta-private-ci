@@ -22,6 +22,7 @@
 | [2b55a58b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/2b55a58b305c3ade03786d8e1d0f8602ba96d284) | 正常双亲合并 main e833fb6 的 13 个提交，统一三类 journal 的恢复预留，补组合回归并修正 CLI fixture 顺序 |
 | [7fc137fc](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7fc137fc80b118c100da7fd0e87f6930f23cc8c1) | 发布真实 Qwen CPU 接口通过结果、原生格式化结果、主线特性审阅及六个固定历史原件的精确路径说明 |
 | [1cf39ef5](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1cf39ef572ec7566698754a333c91690277c19f4) | 正常合并 main 新增的异步 Sequence Reader host 两提交，原样保留七文件及两条提交历史 |
+| [3ccca6dd](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3ccca6ddcc52382d29dfa4d3090305cc02983a68) | 修复零概率后继求值、通用 NDU 非负贡献域及 canonical 入口的 generation / 候选覆盖一致性，新增九个回归函数 |
 
 两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。已发布源码快照 7fc137fc 的 Git 树有 14,251 个文件、6,927 个 Rust 文件和 239 个 Cargo manifests，见[固定快照盘点](main_integration_20261220/publication_gate_20261220/FINAL_TREE_OBSERVATION.json)。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
 
@@ -32,6 +33,8 @@
 主线新增完整 Cell 参数表固定、Sequence Reader 的 Q24 score、feature grant 与双 journal 恢复入口。它们已整合进研究分支，可以承接参数版本和执行身份；具体 encoder、联合生成与普通产品调用仍须装配。见[主线研究关联审阅](main_integration_20261220/MAIN_FEATURE_REVIEW_ZH.md)和[持久化整合](main_integration_20261220/INTEGRATION_ZH.md)。
 
 后续异步 host 将已有 Assigned control、Unix acquisition、原 provider 与 worker 串接；首次等待前持久化 acquisition 尝试，取消后保留未决状态。其实际数值仍为 score-only Q24 Reader；普通 Agentd、encoder、token settlement 和完整调用成本仍由后续宿主集成负责。七个文件的独立静态审阅及五个新测试的范围见[异步 host 增量](main_integration_20261220/ASYNC_HOST_FOLLOWUP_ZH.md)。
+
+本轮继续审阅了数值决策与普通产品入口，新增三项功能修复。SNGR 在完整图结构预检之后只对正概率后继求值，零质量不再触发无关决策失败，最小正 subnormal 仍必须有合法后继。通用 evaluator 在聚合前拒绝负的 risk、resource、uncertainty，保留有号 utility 和注册单位，不额外施加数值 1 上界。canonical runner 在任何 owner 工作前核对 ContributionSet 的 generation 与当前 body generation，以及贡献覆盖与合法候选集合；保留原 intuition 顺序要求和同一候选多个 organ 的贡献。九个新回归函数已随固定源码发布，是否实际通过由后续原生门单独记录。
 
 ## 2. Encoder 应形成可更新的控制初态
 
@@ -241,6 +244,14 @@ M(\vartheta)=E_{x\sim\mu,\,\tau\sim p_\vartheta(\cdot\mid x)}[e^{-\rho R_\varthe
 
 若只使用缓存 encoder 表示而不重建计算图，encoder 参数 \(\phi\) 在该轮保持冻结。联合更新 encoder 时须让输入重新通过实际 encoder，并让缓存的来源版本和失效条件与新参数一致。
 
+### 风险尺度和约束的实现条件
+
+entropic 路线还必须固定净收益的单位、任务时域和风险系数。若 \(R\in[R_{\min},R_{\max}]\)，其指数权重的最大可能比值不超过 \(\exp(\rho(R_{\max}-R_{\min}))\)。稳定的 log-domain 运算可以避免数值溢出，却不能消除稀有轨迹带来的统计困难；按输出长度重新归一化 reward、裁剪指数权重或改变 \(\rho\) 都须明确它们对目标与估计量的影响。把多个 token 合成一个决策步也会改变每步收益范围，不能仅凭步数减少便宣称风险学习的样本难度下降。
+
+Essakine 与 Vernade 的 COLT 2026 正式论文研究有限时域 entropic 最优策略识别，给出的匹配样本复杂度仍带风险参数与时域的指数依赖；这是其有限 MDP 设定的结果，不能直接作为当前神经模型的下界或上界。它支持在本项目中把风险尺度、收益范围、独立轨迹数和估计误差一并报告，而不把数值稳定等同于统计充分。[正式论文](https://proceedings.mlr.press/v336/essakine26a.html)
+
+同样，资源的逐路径硬预算与 entropic 风险阈值属于不同约束。前者可进入已定义的剩余预算状态；后者通常不能直接并入一个普通加性 reward 后继承风险中性的 primal-dual 保证。Ghosh 与 Moharrami 的 ICML 2025 工作通过扩展预算状态处理其“期望回报目标、entropic 效用约束”问题。本项目若采用类似风险阈值，需另行写明状态和约束递推；该论文的目标并不等于本项目的原始 NDU 或当前直接最大化 CE 的试验。[正式论文](https://proceedings.mlr.press/v267/ghosh25c.html)
+
 ## 6. 实验实际说明什么
 
 ### 早期 S32 四模态重建
@@ -294,6 +305,14 @@ v3 有 20,079 个输入 token、2,804 个输出 token；生成 129.2414 秒、�
 
 见[完整执行与源码身份](continuation_audit_20261220/NATIVE_FINAL_SOURCE_GATE_ZH.md)。这次新成功不追溯证明旧失败的原因。仓库结构、跨分支增量和原始评分的独立核对见[审计目录](continuation_audit_20261220/REPOSITORY_AUDIT_ZH.md)。
 
+### 主线合并快照 7fc 的实际验证
+
+在另一个隔离 checkout 固定 `7fc137fc` 后，正常构建 `codex` 与 `hepta-cell-population` 均退出 0，分别耗时 902.786 秒与 30.824 秒。实际 CellPopulation Python 子进程 suite 的四项用例全部通过，用例汇总 0.850 秒。这些是必要 helper 构建和 CLI 行为验证，不能计作 Rust suite 已通过。
+
+同一快照随后执行 core、worker-host、neuron 三包 `just test`，单线程、重试 0，313.036 秒后退出 254。完整日志没有测试启动或汇总，因此没有可报告的 nextest 通过数。完整 stderr 的第一条错误是包装器返回 254，下一条为 Broken pipe；此前没有记录更早的 rustc error。原监督器确认未超时、未取消。该任务自己的 systemd 历史窗口也没有 signal、kill、timeout 或 OOM 记录，内层退出原因仍未确定，不能把一种相容解释写成根因。
+
+243 项输入源码和 Cargo.lock 在门前后逐字节不变。完整原始日志身份、公开脱敏日志、失败定位和所有准备记录见 [7fc 原生门](main_integration_20261220/native_gate_20261220/NATIVE_7FC_GATE_ZH.md)。后续异步 host 与新功能修复需要以其自己的固定源码另行验证；先前的 285 项成功和这里的四项 CLI 成功均不自动转移。
+
 ### 原 v4 神经训练仍需对账
 
 v4 冻结 rank-4 输出头四臂协议。原请求确认 T4 分配和绑定，最后可引用的 router 历史观察为 RECONCILIATION_REQUIRED，更新时间为 2026-12-20 05:39:09.390622 UTC。没有收回合格 checkpoint，实际历史更新、GPU 工作量、费用和释放状态仍 unknown；它不是可赋零分的模型负结果。
@@ -322,7 +341,7 @@ HIA 适合边界明确的预算检查、候选可行性、定点效用比较、�
 | 动态精修收益 | 旧 gate 停止，guide 增益不等于 refine 策略收益 | 独立新批次、同一初始候选的动作比较、冻结费用和特征 |
 | v4 原请求 | 历史效果、checkpoint、费用和释放未决 | 原身份权威终态、原件及历史效果核对 |
 | 普通产品入口 | 本地完成为 opt-in，普通入口未统一 | 相同状态、候选、权限、预算和 owner 的完整调用与恢复 |
-| 原生最终源码与主线整合 | 最终研究源两包已 285 passed / 1 skipped；main e833fb6 已正常合并，合并源码另行验证中 | 三包必要 scoped suite、两个组合回归与四个真实 CLI 子进程用例均须有固定源码实测 |
+| 原生最终源码与主线整合 | 旧研究源两包 285 passed / 1 skipped；7fc 的两个 helper 构建及四项 CLI 用例通过，三包 Rust 门退出 254 且根因未定；main a7c6c378 的异步增量已正常合并 | 后续固定修复源的必要 scoped suite、组合回归和相关 CLI 行为各自有实际执行与身份记录 |
 | 实际费用 | guide、验证、控制、IO、准备和未知成本未统一 | 明确包含关系和部署分布，不重复加总 |
 | 泛化及性能 | 新参与者规模小、Qwen cohort 已复用、无 HIA 加速证据 | 独立数据、足够独立任务单位及匹配成本对照 |
 
@@ -338,3 +357,4 @@ HIA 适合边界明确的预算检查、候选可行性、定点效用比较、�
 4. Wu et al. (2024), NExT-GPT: Any-to-Any Multimodal LLM, ICML。[正式论文集](https://proceedings.mlr.press/v235/wu24e.html)
 5. Transfusion: Predict the Next Token and Diffuse Images with One Multi-Modal Model, ICLR 2025。[正式论文集](https://proceedings.iclr.cc/paper_files/paper/2025/hash/12678c3948153f4bc391f51e2082bd6e-Abstract-Conference.html)
 6. Ghosh and Moharrami (2025), Online Learning in Risk Sensitive constrained MDP, ICML。[正式论文集](https://proceedings.mlr.press/v267/ghosh25c.html)
+7. Essakine and Vernade (2026), Tight Sample Complexity Bounds for Entropic Best Policy Identification, COLT。[正式论文集](https://proceedings.mlr.press/v336/essakine26a.html)
