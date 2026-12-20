@@ -64,7 +64,7 @@ fn pending_replay_preserves_attempt_and_saturates_elapsed_delay() {
 }
 
 #[test]
-fn exact_expiry_resets_pending_before_consuming_a_new_attempt() {
+fn pending_claim_survives_exact_window_expiry() {
     let original = RestartBudgetState {
         pending: true,
         ..state()
@@ -74,9 +74,9 @@ fn exact_expiry_resets_pending_before_consuming_a_new_attempt() {
             &original, /* maximum */ 2, /* now */ 200, /* window_ms */ 100
         )
         .expect("expired"),
-        ClaimPlan::Start {
-            attempt: 1,
-            window_started: 200
+        ClaimPlan::Replay {
+            attempt: 2,
+            remaining_ms: 0
         }
     );
     assert_eq!(
@@ -84,9 +84,9 @@ fn exact_expiry_resets_pending_before_consuming_a_new_attempt() {
             &original, /* maximum */ 2, /* now */ 100, /* window_ms */ 0
         )
         .expect("zero window"),
-        ClaimPlan::Start {
-            attempt: 1,
-            window_started: 100
+        ClaimPlan::Replay {
+            attempt: 2,
+            remaining_ms: 50
         }
     );
 }
@@ -131,28 +131,19 @@ fn invalid_bounds_and_clock_rollback_keep_original_error_order() {
 }
 
 #[test]
-fn zero_maximum_and_full_width_attempts_preserve_original_limits() {
+fn zero_pending_attempt_is_invalid_and_full_width_attempts_keep_limits() {
     let original = RestartBudgetState {
         attempts: 0,
         pending: true,
         ..state()
     };
-    assert_eq!(
-        claim_plan(
-            &original, /* maximum */ 0, /* now */ 100, /* window_ms */ 1
-        )
-        .expect("pending zero"),
-        ClaimPlan::Replay {
-            attempt: 0,
-            remaining_ms: 50
-        }
-    );
-    assert!(matches!(
-        claim_plan(
-            &original, /* maximum */ 0, /* now */ 101, /* window_ms */ 1
-        ),
-        Err(RestartBudgetError::Exhausted)
-    ));
+    for now in [100, 101] {
+        invalid(
+            claim_plan(&original, /* maximum */ 0, now, /* window_ms */ 1)
+                .expect_err("invalid pending state"),
+            "restart budget state is outside configured bounds",
+        );
+    }
     let original = RestartBudgetState {
         attempts: u32::MAX - 1,
         ..state()

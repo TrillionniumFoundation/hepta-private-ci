@@ -29,7 +29,7 @@ def sha(path):
 
 
 def cases():
-    rows = []
+    rows = [(1, 1, 1000, 1, 3, now, 100, 1, 1010) for now in [1100, 1101, 10000]]
     pairs = [(0, 0), (0, 1), (1, 0), (1, 1), (2, 1), (U32 - 1, U32), (U32, U32)]
     for schema, start, (attempt, maximum) in itertools.product([0, 1, 2, U32], [0, 1, U64 - 1, U64], pairs):
         for now, window, pending in itertools.product(sorted({0, max(0, start - 1), start, min(U64, start + 1), U64}), [0, 1, 10, U64], [0, 1]):
@@ -187,7 +187,7 @@ def main():
     assert not args.report.exists(), "original report must not be overwritten"
     started = time.monotonic()
     report = {"schema": "codex.hia.supervisor-restart-abi.v1", "passed": False,
-              "semantic_reference": "Unmodified claim decision and Duration checked-multiply blocks extracted from retained 4bd Rust source; inputs generated independently of answers.",
+              "semantic_reference": "Unmodified state validation, pending-first claim and Duration checked-multiply blocks extracted from retained 0fc06 Rust source; inputs generated independently of answers.",
               "journal_clock_product_qualification": False, "skipped": 0, "retries": 0}
     try:
         run(args, report)

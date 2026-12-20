@@ -524,6 +524,11 @@ remain required for the current tree.
 
 ## Supervisor restart calculations
 
+The restart claim follows the retained `0fc06cae1e521eb71c55a3556e6d2ccfa4b9721a`
+owner: a pending restart keeps its original window and attempt after expiry.
+The canonical journal already rejects a pending zero attempt or eligibility before
+its window; the native calculator now enforces the same state bounds.
+
 The `supervisor_restart` module computes the pure claim decision at the existing
 journal observation point and the exact exponential backoff. The supervisor
 continues to own clock reads, journal decoding, publication and recovery. Pending
