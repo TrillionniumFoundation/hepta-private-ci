@@ -694,6 +694,10 @@ fn command_packaged_zsh_path(codex_home: &Path) -> PathBuf {
 }
 
 fn copy_with_permissions(source: &Path, destination: &Path) -> std::io::Result<()> {
+    // As in TestAppServer's staged install, reuse the immutable executable inode when possible.
+    if std::fs::hard_link(source, destination).is_ok() {
+        return Ok(());
+    }
     std::fs::copy(source, destination)?;
     std::fs::set_permissions(destination, std::fs::metadata(source)?.permissions())
 }

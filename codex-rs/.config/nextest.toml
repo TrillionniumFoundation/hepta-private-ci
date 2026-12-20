@@ -79,6 +79,13 @@ filter = 'kind(test) & ((package(=codex-app-server) & (test(=suite::v2::account:
 test-group = 'app_server_integration'
 
 [[profile.local.overrides]]
+# App-server and zsh-fork fixtures share cold process startup resources on macOS.
+# Serialize their existing waits instead of relaxing any handshake deadline.
+platform = 'cfg(target_os = "macos")'
+filter = '(package(codex-app-server) & kind(test)) | (package(=codex-core) & (test(zsh_fork) | test(persisted_remote_plugin_command_attribution_flows_through_turn_context) | test(saved_prefix_only_bypasses_guardian_for_general_models)))'
+test-group = 'app_server_integration'
+
+[[profile.local.overrides]]
 # Use up to four app-server subprocesses locally. The global nextest pool still
 # limits this to the machine's logical CPU count.
 filter = 'package(codex-app-server) & kind(test)'

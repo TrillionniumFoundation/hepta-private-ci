@@ -289,11 +289,11 @@ impl BaoClient {
             .await?;
 
         // Re-sample authenticated time immediately before the irreversible
-        // boundary. Once this transition commits, timeout/transport uncertainty
-        // can never refund quota without signed terminal evidence.
+        // boundary. Only the first durable claim may contact the provider;
+        // later callers may reconcile the existing reservation.
         let dispatch_time = observe_provider_time(authbus, evidence).await?;
         let dispatched = authbus
-            .mark_dispatch_attempted(
+            .claim_dispatch_attempt(
                 &reservation.reservation_id,
                 reservation.revision,
                 effect_digest,
@@ -538,31 +538,27 @@ async fn settle_observed<E: BaoAuthBusEvidenceProvider>(
     terminal_evidence_digest: Digest32,
     receipt: Option<BaoSecretReceipt>,
 ) -> Result<Option<BaoSecretReceipt>, BaoAuthBusError> {
-    let time = match observe_provider_time(authbus, evidence).await {
-        Ok(time) => time,
-        Err(error) => {
-            return Err(BaoAuthBusError::SettlementPending {
-                reservation_id: reservation.reservation_id.clone(),
-                receipt,
-                control_error: error.to_string(),
-            });
-        }
-    };
-    let signed = evidence.settlement_evidence(
-        reservation,
-        status,
-        observed_cost,
-        terminal_evidence_digest,
-        time.wall_time_ms(),
-    )?;
-    if let Err(error) = authbus.settle(&signed, time).await {
-        return Err(BaoAuthBusError::SettlementPending {
+    let settlement = async {
+        let time = observe_provider_time(authbus, evidence).await?;
+        let signed = evidence.settlement_evidence(
+            reservation,
+            status,
+            observed_cost,
+            terminal_evidence_digest,
+            time.wall_time_ms(),
+        )?;
+        authbus.settle(&signed, time).await?;
+        Ok::<(), BaoAuthBusError>(())
+    }
+    .await;
+    match settlement {
+        Ok(()) => Ok(receipt),
+        Err(error) => Err(BaoAuthBusError::SettlementPending {
             reservation_id: reservation.reservation_id.clone(),
             receipt,
             control_error: error.to_string(),
-        });
+        }),
     }
-    Ok(receipt)
 }
 
 async fn observe_provider_time<E: BaoAuthBusEvidenceProvider>(

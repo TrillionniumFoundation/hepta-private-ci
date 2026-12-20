@@ -32,6 +32,16 @@ impl ZshForkRuntime {
         config.zsh_path = Some(self.zsh_path.clone());
         config.main_execve_wrapper_exe = Some(self.main_execve_wrapper_exe.clone());
         config.permissions.allow_login_shell = false;
+        // Only the fixture command should enter the exec approval flow, not host zsh startup.
+        let zdotdir = config.codex_home.join("zsh-fork-zdotdir");
+        std::fs::create_dir_all(&zdotdir).expect("create fixture ZDOTDIR");
+        config.permissions.shell_environment_policy.r#set.insert(
+            "ZDOTDIR".to_string(),
+            zdotdir
+                .to_str()
+                .expect("fixture ZDOTDIR should be valid UTF-8")
+                .to_string(),
+        );
         config.permissions.approval_policy = Constrained::allow_any(approval_policy);
     }
 }

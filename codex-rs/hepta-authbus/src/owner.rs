@@ -431,6 +431,25 @@ impl AuthBusEffectPort<'_> {
         )
     }
 
+    /// Claim only the first durable dispatch under the current owner lease.
+    pub async fn claim_dispatch_attempt(
+        &self,
+        reservation_id: &StableId,
+        expected_revision: u64,
+        dispatch_digest: Digest32,
+        time: TrustedTimeSample,
+    ) -> Result<QuotaReservation, AuthBusAuthorityError> {
+        serialized_mutation!(
+            self,
+            self.owner.host.claim_dispatch_attempt(
+                reservation_id,
+                expected_revision,
+                dispatch_digest,
+                time
+            )
+        )
+    }
+
     pub async fn mark_indeterminate(
         &self,
         reservation_id: &StableId,
@@ -534,6 +553,15 @@ impl AuthBusReadPort<'_> {
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
         self.owner.lease.assert_current()?;
         self.owner.host.reservation(reservation_id).await
+    }
+
+    /// Read existing live or archived reservation evidence without renewing it.
+    pub async fn reservation_by_operation(
+        &self,
+        operation_id: &StableId,
+    ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
+        self.owner.lease.assert_current()?;
+        self.owner.host.reservation_by_operation(operation_id).await
     }
 }
 

@@ -1677,6 +1677,7 @@ fn create_seatbelt_args_with_read_only_git_and_codex_subpaths() {
     // Seatbelt policy.
     let config_toml = dot_codex_canonical.join("config.toml");
     let output = Command::new(MACOS_PATH_TO_SEATBELT_EXECUTABLE)
+        .env("LC_ALL", "C")
         .args(&args)
         .current_dir(&cwd)
         .output()
@@ -1689,7 +1690,7 @@ fn create_seatbelt_args_with_read_only_git_and_codex_subpaths() {
     assert!(
         !output.status.success(),
         "command to write {} should fail under seatbelt",
-        &config_toml.display()
+        config_toml.display()
     );
     assert_seatbelt_denied(&output.stderr, &config_toml);
 
@@ -1715,6 +1716,7 @@ fn create_seatbelt_args_with_read_only_git_and_codex_subpaths() {
     )
     .unwrap();
     let output = Command::new(MACOS_PATH_TO_SEATBELT_EXECUTABLE)
+        .env("LC_ALL", "C")
         .args(&write_hooks_file_args)
         .current_dir(&cwd)
         .output()
@@ -1727,7 +1729,7 @@ fn create_seatbelt_args_with_read_only_git_and_codex_subpaths() {
     assert!(
         !output.status.success(),
         "command to write {} should fail under seatbelt",
-        &pre_commit_hook.display()
+        pre_commit_hook.display()
     );
     assert_seatbelt_denied(&output.stderr, &pre_commit_hook);
 
@@ -1752,6 +1754,7 @@ fn create_seatbelt_args_with_read_only_git_and_codex_subpaths() {
     )
     .unwrap();
     let output = Command::new(MACOS_PATH_TO_SEATBELT_EXECUTABLE)
+        .env("LC_ALL", "C")
         .args(&write_allowed_file_args)
         .current_dir(&cwd)
         .output()
@@ -1765,7 +1768,7 @@ fn create_seatbelt_args_with_read_only_git_and_codex_subpaths() {
     assert!(
         output.status.success(),
         "command to write {} should succeed under seatbelt",
-        &allowed_file.display()
+        allowed_file.display()
     );
     assert_eq!(
         "this is allowed\n",
@@ -2348,6 +2351,7 @@ fn create_seatbelt_args_with_read_only_git_pointer_file() {
     .unwrap();
 
     let output = Command::new(MACOS_PATH_TO_SEATBELT_EXECUTABLE)
+        .env("LC_ALL", "C")
         .args(&args)
         .current_dir(&cwd)
         .output()
@@ -2384,6 +2388,7 @@ fn create_seatbelt_args_with_read_only_git_pointer_file() {
     )
     .unwrap();
     let output = Command::new(MACOS_PATH_TO_SEATBELT_EXECUTABLE)
+        .env("LC_ALL", "C")
         .args(&gitdir_args)
         .current_dir(&cwd)
         .output()

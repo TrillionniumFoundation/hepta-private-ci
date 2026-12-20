@@ -374,6 +374,48 @@ async fn wait_for_recorded_user_message(thread: &CodexThread, needle: &str) {
     .expect("timed out waiting for user message recording");
 }
 
+async fn wait_for_recorded_tree_turn_completion(thread: &CodexThread, needle: &str) {
+    let turn_id = timeout(Duration::from_secs(/*secs*/ 5), async {
+        loop {
+            let event = thread
+                .next_event()
+                .await
+                .expect("event stream should stay open");
+            if let EventMsg::ItemCompleted(ItemCompletedEvent {
+                turn_id,
+                item: TurnItem::UserMessage(item),
+                ..
+            }) = event.msg
+                && item.content.iter().any(
+                    |input| matches!(input, UserInput::Text { text, .. } if text.contains(needle)),
+                )
+            {
+                return turn_id;
+            }
+        }
+    })
+    .await
+    .expect("timed out waiting for user message recording");
+    timeout(Duration::from_secs(/*secs*/ 10), async {
+        loop {
+            let event = thread
+                .next_event()
+                .await
+                .expect("event stream should stay open");
+            if let EventMsg::TurnComplete(completed) = event.msg
+                && completed.turn_id == turn_id
+            {
+                if let Some(completion) = thread.pending_normal_turn_finish_completion(&turn_id) {
+                    completion.await;
+                }
+                return;
+            }
+        }
+    })
+    .await
+    .expect("tree fixture turn should finish normally before persistence");
+}
+
 fn history_contains_assistant_inter_agent_communication<'a>(
     history_items: impl IntoIterator<Item = &'a ResponseItem>,
     expected: &InterAgentCommunication,
@@ -2487,7 +2529,8 @@ async fn spawn_agent_fork_flushes_parent_rollout_before_loading_history() {
 
 #[tokio::test]
 async fn spawn_agent_fork_last_n_turns_keeps_only_recent_turns() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let harness = AgentControlHarness::new_with_mock_model(&server).await;
     let (parent_thread_id, parent_thread) = harness.start_thread().await;
 
     parent_thread
@@ -4173,8 +4216,8 @@ async fn shutdown_agent_tree_closes_descendants_when_started_at_child() {
         .get_thread(grandchild_thread_id)
         .await
         .expect("grandchild thread should exist");
-    wait_for_recorded_user_message(&child_thread, "hello child").await;
-    wait_for_recorded_user_message(&grandchild_thread, "hello grandchild").await;
+    wait_for_recorded_tree_turn_completion(&child_thread, "hello child").await;
+    wait_for_recorded_tree_turn_completion(&grandchild_thread, "hello grandchild").await;
     persist_thread_for_tree_resume(&child_thread, "child persisted").await;
     persist_thread_for_tree_resume(&grandchild_thread, "grandchild persisted").await;
     wait_for_live_thread_spawn_children(&harness.control, parent_thread_id, &[child_thread_id])
@@ -4368,8 +4411,8 @@ async fn resume_closed_child_reopens_open_descendants() {
         .await
         .expect("grandchild thread should exist");
     persist_thread_for_tree_resume(&parent_thread, "parent persisted").await;
-    wait_for_recorded_user_message(&child_thread, "hello child").await;
-    wait_for_recorded_user_message(&grandchild_thread, "hello grandchild").await;
+    wait_for_recorded_tree_turn_completion(&child_thread, "hello child").await;
+    wait_for_recorded_tree_turn_completion(&grandchild_thread, "hello grandchild").await;
     persist_thread_for_tree_resume(&child_thread, "child persisted").await;
     persist_thread_for_tree_resume(&grandchild_thread, "grandchild persisted").await;
     wait_for_live_thread_spawn_children(&harness.control, parent_thread_id, &[child_thread_id])

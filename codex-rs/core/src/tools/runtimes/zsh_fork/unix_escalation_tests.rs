@@ -975,3 +975,67 @@ host_executable(name = "git", paths = ["{allowed_git_literal}"])
         evaluation.decision
     ));
 }
+
+#[test]
+fn approved_parent_denied_reads_preserve_intercepted_policy_boundaries() {
+    let permission_profile = PermissionProfile::from_runtime_permissions(
+        &denied_read_file_system_sandbox_policy(),
+        NetworkSandboxPolicy::Restricted,
+    );
+    let program = AbsolutePathBuf::try_from(host_absolute_path(&["usr", "bin", "cat"])).unwrap();
+    let argv = ["cat".to_string(), "/tmp/secret.env".to_string()];
+    let sandbox_permissions = super::approval_sandbox_permissions(
+        crate::tools::sandboxing::sandbox_permissions_preserving_denied_reads(
+            SandboxPermissions::RequireEscalated,
+            &permission_profile.file_system_sandbox_policy(),
+        ),
+        /*additional_permissions_preapproved*/ false,
+    );
+
+    assert_eq!(sandbox_permissions, SandboxPermissions::UseDefault);
+    assert!(
+        permission_profile
+            .file_system_sandbox_policy()
+            .has_denied_read_restrictions()
+    );
+    assert_eq!(
+        CoreShellActionProvider::shell_request_escalation_execution(
+            SandboxPermissions::RequireEscalated,
+            &permission_profile,
+            /*additional_permissions*/ None,
+        ),
+        EscalationExecution::TurnDefault,
+    );
+
+    for (rule, expected) in [
+        ("", Decision::Allow),
+        ("prompt", Decision::Prompt),
+        ("forbidden", Decision::Forbidden),
+    ] {
+        let mut parser = PolicyParser::new();
+        if !rule.is_empty() {
+            let program_literal = starlark_string(&program.to_string_lossy());
+            parser
+                .parse(
+                    "test.rules",
+                    &format!(
+                        r#"prefix_rule(pattern = ["{program_literal}"], decision = "{rule}")"#
+                    ),
+                )
+                .unwrap();
+        }
+        let evaluation = evaluate_intercepted_exec_policy(
+            &parser.build(),
+            &program,
+            &argv,
+            InterceptedExecPolicyContext {
+                approval_policy: AskForApproval::OnRequest,
+                permission_profile: permission_profile.clone(),
+                windows_sandbox_level: WindowsSandboxLevel::Disabled,
+                sandbox_permissions,
+                enable_shell_wrapper_parsing: false,
+            },
+        );
+        assert_eq!(evaluation.decision, expected);
+    }
+}

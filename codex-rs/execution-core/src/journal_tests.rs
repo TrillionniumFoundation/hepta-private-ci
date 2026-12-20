@@ -1,3 +1,5 @@
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 fn digest(index: u64) -> String {
@@ -306,4 +308,121 @@ fn crash_after_start_reconciles_but_indeterminate_never_authorizes_effect() {
             "cannot attest an effect after no-effect or indeterminate reconciliation"
         ))
     );
+}
+
+#[test]
+fn canonical_record_and_final_use_envelopes_deny_unknown_fields() {
+    let original = ExecutionRecord::ExecutionIntent(ExecutionIntent {
+        binding: binding(ExecutionClass::ReadOnlyInspection),
+        class: ExecutionClass::ReadOnlyInspection,
+        payload_digest: digest(/*index*/ 6),
+    });
+    let mut record = serde_json::to_value(&original).unwrap();
+    record["unexpected_authority"] = serde_json::json!("forged");
+    assert!(serde_json::from_value::<ExecutionRecord>(record).is_err());
+
+    let mut final_use = serde_json::to_value(&original).unwrap();
+    final_use["record"]["binding"]["final_use"]["grant_digest"] =
+        serde_json::json!(digest(/*index*/ 7));
+    assert!(serde_json::from_value::<ExecutionRecord>(final_use).is_err());
+
+    // A syntactically well-formed Verified claim with an unknown extension
+    // is not valid authority; lossless canonical parsing must reject it.
+    let verified_claim = ExecutionRecord::ExecutionIntent(ExecutionIntent {
+        binding: binding(ExecutionClass::DurableProcess),
+        class: ExecutionClass::DurableProcess,
+        payload_digest: digest(/*index*/ 6),
+    });
+    let mut verified = serde_json::to_value(verified_claim).unwrap();
+    verified["record"]["binding"]["final_use"]["extra_grant"] = serde_json::json!("hidden");
+    assert!(serde_json::from_value::<ExecutionRecord>(verified).is_err());
+}
+
+fn started_file_read_journal() -> (ExecutionJournal, ExecutionBinding, String) {
+    let (mut journal, binding, reservation_digest) = prepared(ExecutionClass::FileRead);
+    let reservation_head = journal.events().last().unwrap().digest().unwrap();
+    let head = journal
+        .append_started(
+            ExecutionStarted {
+                binding: successor(binding.clone(), &reservation_head),
+                reservation_digest,
+                approval_receipt_digest: None,
+                started_at_unix_ms: 100,
+            },
+            &Allow,
+        )
+        .unwrap();
+    (journal, binding, head)
+}
+
+#[test]
+fn output_chunk_cap_denies_extra_append_without_poisoning_terminal_transition() {
+    let (mut journal, binding, mut head) = started_file_read_journal();
+    for sequence in 1..=u32::try_from(MAX_EXECUTION_OUTPUT_CHUNKS).unwrap() {
+        head = journal
+            .append(ExecutionRecord::ExecutionOutputChunk(
+                ExecutionOutputChunk {
+                    binding: successor(binding.clone(), &head),
+                    sequence,
+                    byte_count: 1,
+                    content_digest: digest(/*index*/ 30),
+                },
+            ))
+            .unwrap();
+    }
+    let accepted = journal.events().to_vec();
+    let rejected = ExecutionRecord::ExecutionOutputChunk(ExecutionOutputChunk {
+        binding: successor(binding.clone(), &head),
+        sequence: u32::try_from(MAX_EXECUTION_OUTPUT_CHUNKS + 1).unwrap(),
+        byte_count: 1,
+        content_digest: digest(/*index*/ 30),
+    });
+    assert_eq!(journal.append(rejected), Err(ExecutionError::Oversized));
+    assert_eq!(journal.events(), accepted.as_slice());
+    journal
+        .append(ExecutionRecord::ExecutionCompleted(ExecutionCompleted {
+            binding: successor(binding, &head),
+            status: CompletionStatus::Succeeded,
+            output_digest: digest(/*index*/ 31),
+        }))
+        .unwrap();
+}
+
+#[test]
+fn total_output_byte_cap_rejects_overflow_without_discarding_prior_receipts() {
+    let (mut journal, binding, mut head) = started_file_read_journal();
+    let chunk_bytes = 16 * 1024_u32;
+    let count = u32::try_from(MAX_EXECUTION_OUTPUT_BYTES / u64::from(chunk_bytes)).unwrap();
+    for sequence in 1..=count {
+        head = journal
+            .append(ExecutionRecord::ExecutionOutputChunk(
+                ExecutionOutputChunk {
+                    binding: successor(binding.clone(), &head),
+                    sequence,
+                    byte_count: chunk_bytes,
+                    content_digest: digest(/*index*/ 32),
+                },
+            ))
+            .unwrap();
+    }
+    let accepted = journal.events().to_vec();
+    assert_eq!(
+        journal.append(ExecutionRecord::ExecutionOutputChunk(
+            ExecutionOutputChunk {
+                binding: successor(binding.clone(), &head),
+                sequence: count + 1,
+                byte_count: 1,
+                content_digest: digest(/*index*/ 32),
+            }
+        )),
+        Err(ExecutionError::Oversized)
+    );
+    assert_eq!(journal.events(), accepted.as_slice());
+    journal
+        .append(ExecutionRecord::ExecutionCompleted(ExecutionCompleted {
+            binding: successor(binding, &head),
+            status: CompletionStatus::Succeeded,
+            output_digest: digest(/*index*/ 33),
+        }))
+        .unwrap();
 }
