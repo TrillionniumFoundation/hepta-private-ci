@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.ndu.entropic-occupied-margin-check.v1",
+  "date": "2026-12-19",
+  "models": 64,
+  "seed": 2026121917,
+  "states": 2,
+  "horizon": 3,
+  "actions": 2,
+  "frozen_action": 0,
+  "arithmetic": "fractions.Fraction for all model, value, occupancy and residual identities",
+  "transition_denominator": 8,
+  "terminal_exponential_values": ["1/2", "2/3", "3/4", "1"],
+  "nonnegative_cost_exponential_factors": ["1", "9/8", "5/4"],
+  "initial_probability": ["1/2", "1/2"],
+  "independent_full_policy_enumeration": 64,
+  "checks": ["full DP equals independently enumerated minimum", "cost-weighted greedy-policy telescoping identity", "single-time frozen-prefix improvement identity", "full improvement dominates each feasible single-time improvement", "retain explicit failure of adding frozen-prefix margins"],
+  "model_generation_calls": 0,
+  "real_data_or_sealed_targets_read": false,
+  "claim_scope": "Exact finite-model algebra and implementation; not semantic generation or learned-critic performance."
+}
