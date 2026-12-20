@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 
 #[cfg(unix)]
 use std::collections::BTreeSet;
@@ -41,7 +42,9 @@ async fn prepare_is_atomic_and_survives_reopen() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
     let operation = intent(b"payload");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     let prepared = store.prepare_intent(&operation).await.expect("prepare");
     assert_eq!(prepared.disposition, PrepareDisposition::Inserted);
     let counts: (i64, i64) = sqlx::query_as(
@@ -54,7 +57,9 @@ async fn prepare_is_atomic_and_survives_reopen() {
     assert_eq!(counts, (1, 1));
     store.close().await;
 
-    let reopened = DurableOperationStore::open(&path).await.expect("reopen");
+    let reopened = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("reopen");
     let record = reopened
         .operation(&operation.scope_id, &operation.operation_id)
         .await
@@ -77,8 +82,12 @@ async fn prepare_is_atomic_and_survives_reopen() {
 async fn exact_multiwriter_prepare_is_idempotent_and_payload_drift_conflicts() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let first = DurableOperationStore::open(&path).await.expect("open one");
-    let second = DurableOperationStore::open(&path).await.expect("open two");
+    let first = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open one");
+    let second = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open two");
     let operation = intent(b"payload");
     let a = operation.clone();
     let b = operation.clone();
@@ -109,8 +118,12 @@ async fn exact_multiwriter_prepare_is_idempotent_and_payload_drift_conflicts() {
 async fn expired_safe_lease_can_be_taken_over_by_higher_generation() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let first = DurableOperationStore::open(&path).await.expect("open one");
-    let second = DurableOperationStore::open(&path).await.expect("open two");
+    let first = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open one");
+    let second = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open two");
     let operation = intent(b"payload");
     first.prepare_intent(&operation).await.expect("prepare");
     let stale = first
@@ -203,7 +216,9 @@ async fn crash_after_dispatch_admission_recovers_as_indeterminate_not_retryable(
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
     let operation = intent(b"payload");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     let claim = store
         .claim_next(
@@ -236,7 +251,9 @@ async fn crash_after_dispatch_admission_recovers_as_indeterminate_not_retryable(
     .expect("expire admitted dispatch fixture");
     store.close().await;
 
-    let reopened = DurableOperationStore::open(&path).await.expect("reopen");
+    let reopened = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("reopen");
     let record = reopened
         .operation(&operation.scope_id, &operation.operation_id)
         .await
@@ -263,7 +280,9 @@ async fn acknowledgement_loss_stays_indeterminate_until_terminal_observer() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
     let operation = intent(b"payload");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     let (authority, signed, _authority_dir) = authority_fixture(&operation, /*nonce*/ 6);
     let claim = store
@@ -327,7 +346,9 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
     let operation = intent(b"owner-handoff-payload");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     let stale_claim = store
         .claim_next(
@@ -434,7 +455,9 @@ async fn newer_generation_handoff_before_effect_entry_keeps_old_effect_count_zer
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
     let operation = intent(b"handoff-before-entry");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     let stale_claim = store
         .claim_next(
@@ -488,7 +511,9 @@ async fn revocation_before_effect_entry_keeps_effect_count_zero_and_requeues() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
     let operation = intent(b"revoked-before-entry");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     let claim = store
         .claim_next(
@@ -551,7 +576,9 @@ async fn proven_not_dispatched_requeues_with_a_new_fence() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
     let operation = intent(b"payload");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     let (authority, signed, _authority_dir) = authority_fixture(&operation, /*nonce*/ 7);
     let claim = store
@@ -595,7 +622,9 @@ async fn terminal_gc_writes_tombstone_and_prevents_resurrection() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
     let operation = intent(b"payload");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     let claim = store
         .claim_next(
@@ -655,7 +684,9 @@ async fn retirement_never_discards_an_unreconciled_external_effect() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
     let operation = intent(b"retirement-payload");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     let claim = store
         .claim_next(
@@ -728,7 +759,9 @@ async fn retirement_never_discards_an_unreconciled_external_effect() {
 async fn migration_checksum_tamper_fails_reopen() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.close().await;
     let pool = crate::sqlite::open_durable_pool(&path)
         .await
@@ -739,7 +772,7 @@ async fn migration_checksum_tamper_fails_reopen() {
         .expect("tamper");
     pool.close().await;
     assert!(matches!(
-        DurableOperationStore::open(&path).await,
+        StandaloneSqliteOperationStore::open(&path).await,
         Err(DurableOperationError::Corrupt(_))
     ));
 }
@@ -748,7 +781,9 @@ async fn migration_checksum_tamper_fails_reopen() {
 async fn future_migration_lineage_blocks_old_binary_reopen() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.close().await;
     let pool = crate::sqlite::open_durable_pool(&path)
         .await
@@ -764,7 +799,7 @@ async fn future_migration_lineage_blocks_old_binary_reopen() {
     pool.close().await;
 
     assert!(matches!(
-        DurableOperationStore::open(&path).await,
+        StandaloneSqliteOperationStore::open(&path).await,
         Err(DurableOperationError::Corrupt(_))
     ));
 }
@@ -773,10 +808,12 @@ async fn future_migration_lineage_blocks_old_binary_reopen() {
 async fn corrupt_database_fails_closed() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.close().await;
     std::fs::write(&path, b"not a sqlite database").expect("corrupt");
-    assert!(DurableOperationStore::open(&path).await.is_err());
+    assert!(StandaloneSqliteOperationStore::open(&path).await.is_err());
 }
 
 #[tokio::test]
@@ -784,7 +821,9 @@ async fn retirement_cutoff_range_never_retires_pending_work_or_relaxes_batch_lim
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
     let operation = intent(b"pending cutoff boundary");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     for cutoff in [0, 1, i64::MAX as u64, (i64::MAX as u64) + 1, u64::MAX] {
         assert_eq!(
@@ -834,7 +873,7 @@ fn named_intent(
 }
 
 async fn terminalize_not_applied(
-    store: &DurableOperationStore,
+    store: &StandaloneSqliteOperationStore,
     operation: &OperationIntentV1,
     worker: &str,
 ) -> Result<DurableOperationRecord, DurableOperationError> {
@@ -904,7 +943,9 @@ async fn terminalize_not_applied(
 async fn predecessor_requires_existing_same_scope_and_survives_compaction() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     let pending = named_intent(
         "operation:test:pending-predecessor",
         b"pending",
@@ -971,7 +1012,7 @@ async fn predecessor_requires_existing_same_scope_and_survives_compaction() {
         .await
         .expect("tombstone predecessor accepted");
     store.close().await;
-    DurableOperationStore::open(&path)
+    StandaloneSqliteOperationStore::open(&path)
         .await
         .expect("reopen exact predecessor graph")
         .close()
@@ -983,7 +1024,9 @@ async fn reopen_recomputes_operation_semantics_after_trigger_preserving_tamper()
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
     let operation = intent(b"semantic tamper");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     store.close().await;
 
@@ -1022,7 +1065,7 @@ async fn reopen_recomputes_operation_semantics_after_trigger_preserving_tamper()
     .expect("restore exact guard");
     pool.close().await;
     assert!(matches!(
-        DurableOperationStore::open(&path).await,
+        StandaloneSqliteOperationStore::open(&path).await,
         Err(DurableOperationError::Corrupt(_))
     ));
 }
@@ -1032,7 +1075,9 @@ async fn reopen_rejects_ledger_outbox_parity_loss() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
     let operation = intent(b"parity tamper");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     store.close().await;
 
@@ -1059,7 +1104,7 @@ async fn reopen_rejects_ledger_outbox_parity_loss() {
     .expect("restore delete guard");
     pool.close().await;
     assert!(matches!(
-        DurableOperationStore::open(&path).await,
+        StandaloneSqliteOperationStore::open(&path).await,
         Err(DurableOperationError::Corrupt(_))
     ));
 }
@@ -1068,7 +1113,9 @@ async fn reopen_rejects_ledger_outbox_parity_loss() {
 async fn reopen_rejects_missing_schema_trigger() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.close().await;
     let pool = crate::sqlite::open_durable_pool(&path)
         .await
@@ -1079,7 +1126,7 @@ async fn reopen_rejects_missing_schema_trigger() {
         .expect("drop required trigger");
     pool.close().await;
     assert!(matches!(
-        DurableOperationStore::open(&path).await,
+        StandaloneSqliteOperationStore::open(&path).await,
         Err(DurableOperationError::Corrupt(_))
     ));
 }
@@ -1088,7 +1135,9 @@ async fn reopen_rejects_missing_schema_trigger() {
 async fn tombstone_archive_is_bounded_deterministic_and_verified_on_reopen() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     let first = named_intent(
         "operation:test:archive-one",
         b"archive one",
@@ -1126,7 +1175,7 @@ async fn tombstone_archive_is_bounded_deterministic_and_verified_on_reopen() {
             .is_none()
     );
     store.close().await;
-    let reopened = DurableOperationStore::open(&path)
+    let reopened = StandaloneSqliteOperationStore::open(&path)
         .await
         .expect("reopen verified archive");
     let stored: Vec<u8> =
@@ -1144,7 +1193,9 @@ async fn tombstone_archive_is_bounded_deterministic_and_verified_on_reopen() {
 async fn reopen_rejects_archive_metadata_tamper_with_schema_restored() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     let first = named_intent(
         "operation:test:archive-tamper-one",
         b"one",
@@ -1195,7 +1246,7 @@ async fn reopen_rejects_archive_metadata_tamper_with_schema_restored() {
     .expect("restore segment guard");
     pool.close().await;
     assert!(matches!(
-        DurableOperationStore::open(&path).await,
+        StandaloneSqliteOperationStore::open(&path).await,
         Err(DurableOperationError::Corrupt(_))
     ));
 }
@@ -1206,13 +1257,15 @@ async fn verified_backup_reopens_with_the_exact_operation_snapshot() {
     let path = directory.path().join("operations.sqlite3");
     let backup = directory.path().join("operations.backup.sqlite3");
     let operation = intent(b"backup payload");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     store
         .checkpoint_and_backup(&backup)
         .await
         .expect("verified backup");
-    let restored = DurableOperationStore::open(&backup)
+    let restored = StandaloneSqliteOperationStore::open(&backup)
         .await
         .expect("reopen backup");
     let record = restored
@@ -1222,4 +1275,97 @@ async fn verified_backup_reopens_with_the_exact_operation_snapshot() {
         .expect("backed-up operation");
     assert_eq!(record.semantic_digest, operation.semantic_digest());
     assert_eq!(record.state, DurableOperationState::Prepared);
+}
+
+#[tokio::test]
+async fn terminal_observation_requires_outbox_before_ledger_mutation() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("operations.sqlite3");
+    let operation = intent(b"missing-outbox terminal observation");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
+    store.prepare_intent(&operation).await.expect("prepare");
+    sqlx::query(
+        "UPDATE operation_ledger SET state = 'indeterminate', indeterminate_digest = ?
+         WHERE scope_id = ? AND operation_id = ?",
+    )
+    .bind(
+        Digest32::of_bytes(b"unknown-dispatch")
+            .as_array()
+            .as_slice(),
+    )
+    .bind(operation.scope_id.as_str())
+    .bind(operation.operation_id.as_str())
+    .execute(&store.pool)
+    .await
+    .expect("create indeterminate fault fixture");
+    let before = store
+        .operation(&operation.scope_id, &operation.operation_id)
+        .await
+        .expect("read before")
+        .expect("prepared row");
+    // Model parity loss in this private fixture while leaving the actual
+    // production schema and guard restored before the owner is observed.
+    let mut fault = store
+        .pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .expect("fault transaction");
+    let guard_sql: String = sqlx::query_scalar(
+        "SELECT sql FROM sqlite_master
+         WHERE type = 'trigger' AND name = 'cross_owner_outbox_active_no_delete'",
+    )
+    .fetch_one(&mut *fault)
+    .await
+    .expect("save exact delete guard");
+    sqlx::query("DROP TRIGGER cross_owner_outbox_active_no_delete")
+        .execute(&mut *fault)
+        .await
+        .expect("remove fixture delete guard");
+    let deleted =
+        sqlx::query("DELETE FROM cross_owner_outbox WHERE scope_id = ? AND operation_id = ?")
+            .bind(operation.scope_id.as_str())
+            .bind(operation.operation_id.as_str())
+            .execute(&mut *fault)
+            .await
+            .expect("remove exact outbox fault fixture");
+    assert_eq!(deleted.rows_affected(), 1);
+    sqlx::query(sqlx::AssertSqlSafe(guard_sql.clone()))
+        .execute(&mut *fault)
+        .await
+        .expect("restore complete original delete guard");
+    let restored: String = sqlx::query_scalar(
+        "SELECT sql FROM sqlite_master
+         WHERE type = 'trigger' AND name = 'cross_owner_outbox_active_no_delete'",
+    )
+    .fetch_one(&mut *fault)
+    .await
+    .expect("read restored guard");
+    assert_eq!(restored, guard_sql);
+    fault
+        .commit()
+        .await
+        .expect("commit private parity-loss fixture");
+    let receipt = ReconciliationReceiptV1 {
+        outcome: ReconciliationOutcome::Applied,
+        evidence_digest: Digest32::of_bytes(b"observed-terminal"),
+        observer_id: stable_id("observer:terminal"),
+        observer_generation: operation.owner_generation,
+    };
+    assert!(matches!(
+        store
+            .observe_terminal(&operation.scope_id, &operation.operation_id, &receipt)
+            .await,
+        Err(DurableOperationError::Missing(id)) if id == operation.operation_id
+    ));
+    let after = store
+        .operation(&operation.scope_id, &operation.operation_id)
+        .await
+        .expect("read after")
+        .expect("unchanged row");
+    assert_eq!(
+        after, before,
+        "missing outbox must not commit a terminal ledger state"
+    );
 }

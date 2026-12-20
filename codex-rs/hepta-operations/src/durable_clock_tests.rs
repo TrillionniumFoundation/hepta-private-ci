@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 use std::future::Future;
 use std::pin::Pin;
 use std::task::Poll;
@@ -14,7 +15,7 @@ async fn poll_waiter(mut future: Pin<&mut impl Future>) {
 #[tokio::test]
 async fn claim_waiter_uses_the_clock_after_the_preceding_writer() {
     let directory = tempfile::tempdir().expect("tempdir");
-    let store = DurableOperationStore::open(&directory.path().join("operations.sqlite3"))
+    let store = StandaloneSqliteOperationStore::open(&directory.path().join("operations.sqlite3"))
         .await
         .expect("open");
     let operation = intent(b"clock writer queue");
@@ -47,7 +48,7 @@ async fn claim_waiter_uses_the_clock_after_the_preceding_writer() {
 #[tokio::test]
 async fn exact_claim_waiter_observes_current_eligibility() {
     let directory = tempfile::tempdir().expect("tempdir");
-    let store = DurableOperationStore::open(&directory.path().join("operations.sqlite3"))
+    let store = StandaloneSqliteOperationStore::open(&directory.path().join("operations.sqlite3"))
         .await
         .expect("open");
     let operation = intent(b"exact queued clock");
@@ -84,7 +85,7 @@ async fn exact_claim_waiter_observes_current_eligibility() {
 #[tokio::test]
 async fn current_clock_still_rejects_a_future_durable_frontier() {
     let directory = tempfile::tempdir().expect("tempdir");
-    let store = DurableOperationStore::open(&directory.path().join("operations.sqlite3"))
+    let store = StandaloneSqliteOperationStore::open(&directory.path().join("operations.sqlite3"))
         .await
         .expect("open");
     let operation = intent(b"actual clock rollback");
@@ -124,7 +125,7 @@ async fn current_clock_still_rejects_a_future_durable_frontier() {
 #[tokio::test]
 async fn dispatch_waiter_rejects_a_lease_that_expired_behind_the_writer() {
     let directory = tempfile::tempdir().expect("tempdir");
-    let store = DurableOperationStore::open(&directory.path().join("operations.sqlite3"))
+    let store = StandaloneSqliteOperationStore::open(&directory.path().join("operations.sqlite3"))
         .await
         .expect("open");
     let operation = intent(b"expired while waiting");

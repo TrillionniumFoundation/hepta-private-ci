@@ -23,7 +23,6 @@ use crate::DestinationApplyReceipt;
 use crate::DispatchClaim;
 use crate::DispatchEffect;
 use crate::DurableOperationError;
-use crate::DurableOperationIntentV1 as OperationIntentV1;
 use crate::DurableOperationRecord;
 use crate::DurableOperationState;
 use crate::DurableOutboxState;
@@ -38,6 +37,7 @@ use crate::PrepareDisposition;
 use crate::PreparedIntent;
 use crate::ReconciliationOutcome;
 use crate::ReconciliationReceiptV1;
+use crate::StandaloneSqliteOperationIntentV1 as OperationIntentV1;
 
 use crate::durable_model::standalone_semantic_digest;
 use crate::schema_manifest::verify_source_schema;
@@ -72,12 +72,12 @@ const OWNER_HANDOFF_UNKNOWN_DIGEST_DOMAIN: &[u8] =
     b"hepta.kernel.operations.owner-handoff-unknown-effect.v1\0";
 
 #[derive(Clone)]
-pub struct DurableOperationStore {
+pub struct StandaloneSqliteOperationStore {
     pub(crate) pool: SqlitePool,
     path: PathBuf,
 }
 
-impl DurableOperationStore {
+impl StandaloneSqliteOperationStore {
     pub async fn open(path: &Path) -> Result<Self, DurableOperationError> {
         let pool = crate::sqlite::open_durable_pool(path).await?;
         if let Err(error) = verify_quick_check(&pool).await {
@@ -501,7 +501,7 @@ impl DurableOperationStore {
         authority: &FinalUseAuthority,
         signed: &SignedFinalUseGrant,
         claim: &DispatchClaim,
-    ) -> Result<AuthorizedDispatch, DurableOperationError> {
+    ) -> Result<StandaloneAuthorizedDispatch, DurableOperationError> {
         let binding = claim.intent.final_use_binding();
         let signing_bytes = signed.grant.signing_bytes()?;
         let authority_digest = Digest32::of_bytes(&signing_bytes);
@@ -540,7 +540,7 @@ impl DurableOperationStore {
         .await
         .map_err(sqlx_error)?;
         tx.commit().await.map_err(sqlx_error)?;
-        Ok(AuthorizedDispatch {
+        Ok(StandaloneAuthorizedDispatch {
             authority: authority.clone(),
             binding,
             claim: claim.clone(),
@@ -557,7 +557,7 @@ impl DurableOperationStore {
     /// to an owner runtime) and reconcile later uncertainty via terminal proof.
     pub async fn execute_authorized<T>(
         &self,
-        authorized: AuthorizedDispatch,
+        authorized: StandaloneAuthorizedDispatch,
         effect: impl FnOnce(&OperationIntentV1) -> DispatchEffect<T>,
     ) -> Result<T, DurableOperationError> {
         let claim = authorized.claim.clone();
@@ -794,6 +794,14 @@ impl DurableOperationStore {
                 to: "terminal_observation",
             });
         }
+        let status = load_outbox_tx(
+            &mut tx,
+            &operation.intent.destination,
+            scope_id,
+            operation_id,
+        )
+        .await?
+        .ok_or_else(|| DurableOperationError::Missing(operation_id.clone()))?;
         let state = match receipt.outcome {
             ReconciliationOutcome::Applied => DurableOperationState::Applied,
             ReconciliationOutcome::NotApplied => DurableOperationState::NotApplied,
@@ -819,15 +827,7 @@ impl DurableOperationStore {
         .execute(&mut *tx)
         .await
         .map_err(sqlx_error)?;
-        if let Some(status) = load_outbox_tx(
-            &mut tx,
-            &operation.intent.destination,
-            scope_id,
-            operation_id,
-        )
-        .await?
-            && status.state != DurableOutboxState::Acknowledged
-        {
+        if status.state != DurableOutboxState::Acknowledged {
             let fence = status
                 .fence
                 .checked_add(1)
@@ -1326,14 +1326,14 @@ impl DurableOperationStore {
     }
 }
 
-pub struct AuthorizedDispatch {
+pub struct StandaloneAuthorizedDispatch {
     authority: FinalUseAuthority,
     binding: FinalUseBinding,
     claim: DispatchClaim,
     token: Option<VerifiedUseToken>,
 }
 
-impl AuthorizedDispatch {
+impl StandaloneAuthorizedDispatch {
     pub fn claim(&self) -> &DispatchClaim {
         &self.claim
     }

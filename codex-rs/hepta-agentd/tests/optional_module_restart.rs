@@ -22,12 +22,12 @@ use std::time::Instant;
 use codex_hepta_agentd::AgentdError;
 use codex_hepta_agentd::RuntimeTasks;
 use codex_hepta_automation::AutomationError;
-use codex_hepta_automation::AutomationOperationReceipt;
 use codex_hepta_automation::AutomationSchedule;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_automation::AutomationTaskDraft;
+use codex_hepta_automation::StandaloneAutomationOperationReceipt;
 use codex_hepta_automation::TimerPhase;
-use codex_hepta_automation::automation_task_operation_intent;
+use codex_hepta_automation::standalone_automation_task_operation_intent;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
@@ -56,20 +56,20 @@ enum Fault {
 struct Request {
     draft: AutomationTaskDraft,
     fault: Fault,
-    reply: oneshot::Sender<Result<AutomationOperationReceipt, AutomationError>>,
+    reply: oneshot::Sender<Result<StandaloneAutomationOperationReceipt, AutomationError>>,
 }
 
 type CoreRequest = (u64, oneshot::Sender<u64>);
 
 async fn apply(store: &AutomationStore, request: Request) {
-    let intent = automation_task_operation_intent(
+    let intent = standalone_automation_task_operation_intent(
         store.owner_agent_id(),
         &request.draft,
         Generation::new(/*value*/ 1).expect("stable original operation generation"),
     )
     .expect("exact task intent");
     let result = store
-        .create_task_from_operation(&intent, &request.draft)
+        .create_task_from_standalone_qualification_operation(&intent, &request.draft)
         .await;
     match request.fault {
         Fault::None => {
@@ -131,7 +131,8 @@ async fn ask(
     send: &mpsc::Sender<Request>,
     draft: AutomationTaskDraft,
     fault: Fault,
-) -> Result<Result<AutomationOperationReceipt, AutomationError>, oneshot::error::RecvError> {
+) -> Result<Result<StandaloneAutomationOperationReceipt, AutomationError>, oneshot::error::RecvError>
+{
     let (reply, result) = oneshot::channel();
     send.send(Request {
         draft,
@@ -248,14 +249,16 @@ async fn worker(root: &Path, stage: &str) {
                 .await
                 .expect("publish compatible successor");
             let fresh = new_draft("stale writer cannot create a new effect");
-            let intent = automation_task_operation_intent(
+            let intent = standalone_automation_task_operation_intent(
                 store.owner_agent_id(),
                 &fresh,
                 Generation::new(/*value*/ 1).expect("original generation"),
             )
             .expect("intent");
             assert_eq!(
-                store.create_task_from_operation(&intent, &fresh).await,
+                store
+                    .create_task_from_standalone_qualification_operation(&intent, &fresh)
+                    .await,
                 Err(AutomationError::TimerFenced)
             );
             let next_name = format!("optional.timer.{}", initial.writer_epoch + 1);
@@ -307,14 +310,16 @@ async fn worker(root: &Path, stage: &str) {
             assert_eq!(cutover.phase, TimerPhase::Draining);
             assert_eq!(cutover.writer_epoch, initial.writer_epoch + 1);
             let fresh = new_draft("fenced even before successor publication");
-            let intent = automation_task_operation_intent(
+            let intent = standalone_automation_task_operation_intent(
                 store.owner_agent_id(),
                 &fresh,
                 Generation::new(/*value*/ 1).expect("original generation"),
             )
             .expect("intent");
             assert_eq!(
-                store.create_task_from_operation(&intent, &fresh).await,
+                store
+                    .create_task_from_standalone_qualification_operation(&intent, &fresh)
+                    .await,
                 Err(AutomationError::TimerFenced)
             );
             // Deliberately lose the process after durable cutover but before

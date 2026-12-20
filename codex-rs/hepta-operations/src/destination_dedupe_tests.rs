@@ -192,3 +192,10 @@ async fn reopen_recomputes_destination_receipt_semantics() {
         Err(DurableOperationError::Corrupt(_))
     ));
 }
+
+#[test]
+fn destination_receipt_retention_has_no_process_lifetime_count_gate() {
+    let source = include_str!("destination_dedupe.rs");
+    assert!(!source.contains("COUNT(*) FROM destination_operation_dedupe"));
+    assert!(!source.contains("MAX_DESTINATION_RECEIPTS"));
+}

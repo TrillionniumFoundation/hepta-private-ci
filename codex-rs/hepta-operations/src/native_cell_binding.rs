@@ -1,6 +1,6 @@
 //! Exact Cell intent binding for the standalone durable qualification store.
 //!
-//! This module constructs the record shape used by `DurableOperationStore`.
+//! This module constructs the record shape used by `StandaloneSqliteOperationStore`.
 //! Agentd product operations remain owned by the CognitiveStore-backed
 //! `ProductionDurableWriter` and must not dual-write through this bridge.
 //! These checks do not grant FinalUse authority or establish terminal host truth.
@@ -14,9 +14,9 @@ use codex_hepta_types::RuntimeToolIntentV1;
 use codex_hepta_types::StableId;
 
 use crate::DispatchClaim;
-use crate::DurableOperationIntentV1;
 use crate::MAX_DURABLE_LEASE_MS;
 use crate::MAX_DURABLE_OUTBOX_ATTEMPTS;
+use crate::StandaloneSqliteOperationIntentV1;
 
 const NATIVE_DESTINATION: &str = "hepta.runtime.native-tool.v1";
 
@@ -43,7 +43,7 @@ pub fn bind_native_cell_to_durable_outbox_v1(
     now_unix_ms: u64,
     intent: &RuntimeToolIntentV1,
     final_argument_bytes: &[u8],
-) -> Result<DurableOperationIntentV1, NativeCellBindingError> {
+) -> Result<StandaloneSqliteOperationIntentV1, NativeCellBindingError> {
     intent
         .validate()
         .map_err(NativeCellBindingError::InvalidIntent)?;
@@ -56,7 +56,7 @@ pub fn bind_native_cell_to_durable_outbox_v1(
     // Intent digest covers idempotency key, host, tool, argument digest,
     // generation, logical cell and owner scope. The durable outbox continues
     // to own replay denial, writer fences and independent FinalUse.
-    Ok(DurableOperationIntentV1 {
+    Ok(StandaloneSqliteOperationIntentV1 {
         scope_id: intent.host_scope.clone(),
         operation_id: intent.cell.operation_id.clone(),
         expected_predecessor: None,
@@ -67,7 +67,7 @@ pub fn bind_native_cell_to_durable_outbox_v1(
     })
 }
 
-/// Preflight one purported claim before entering DurableDispatcher. This is a
+/// Preflight one purported claim before entering StandaloneSqliteDispatcher. This is a
 /// supplemental negative check, not proof that a lease was actually issued.
 pub fn check_native_cell_outbox_claim_v1(
     now_unix_ms: u64,

@@ -9,7 +9,7 @@ use codex_hepta_automation::AutomationError;
 use codex_hepta_automation::AutomationSchedule;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_automation::AutomationTaskDraft;
-use codex_hepta_automation::automation_task_operation_intent;
+use codex_hepta_automation::standalone_automation_task_operation_intent;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
@@ -62,7 +62,7 @@ async fn kernel_destination_rejects_new_schedule_while_timer_is_draining() {
     let fixture = Fixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
     let draft = draft();
-    let intent = automation_task_operation_intent(
+    let intent = standalone_automation_task_operation_intent(
         store.owner_agent_id(),
         &draft,
         Generation::new(/*value*/ 1).expect("epoch"),
@@ -70,12 +70,14 @@ async fn kernel_destination_rejects_new_schedule_while_timer_is_draining() {
     .expect("intent");
     store.quiesce_timer().await.expect("quiesce");
     assert_eq!(
-        store.create_task_from_operation(&intent, &draft).await,
+        store
+            .create_task_from_standalone_qualification_operation(&intent, &draft)
+            .await,
         Err(AutomationError::Conflict)
     );
     assert!(
         store
-            .observe_task_operation(&intent)
+            .observe_standalone_qualification_operation(&intent)
             .await
             .expect("observation")
             .is_none()
@@ -84,7 +86,7 @@ async fn kernel_destination_rejects_new_schedule_while_timer_is_draining() {
     // A denied request must not consume the operation identity.
     store.resume_timer().await.expect("resume");
     let applied = store
-        .create_task_from_operation(&intent, &draft)
+        .create_task_from_standalone_qualification_operation(&intent, &draft)
         .await
         .expect("apply");
     assert_eq!(applied.disposition, DestinationApplyDisposition::Applied);
@@ -96,7 +98,7 @@ async fn predecessor_kernel_destination_cannot_write_after_timer_handoff() {
     let fixture = Fixture::new();
     let old = AutomationStore::open(&fixture.layout).await.expect("store");
     let draft = draft();
-    let intent = automation_task_operation_intent(
+    let intent = standalone_automation_task_operation_intent(
         old.owner_agent_id(),
         &draft,
         Generation::new(/*value*/ 1).expect("epoch"),
@@ -106,18 +108,19 @@ async fn predecessor_kernel_destination_cannot_write_after_timer_handoff() {
     let successor = old.handoff_timer().await.expect("handoff");
     successor.resume_timer().await.expect("resume successor");
     assert_eq!(
-        old.create_task_from_operation(&intent, &draft).await,
+        old.create_task_from_standalone_qualification_operation(&intent, &draft)
+            .await,
         Err(AutomationError::TimerFenced)
     );
     assert!(
         successor
-            .observe_task_operation(&intent)
+            .observe_standalone_qualification_operation(&intent)
             .await
             .expect("no stolen receipt")
             .is_none()
     );
     let applied = successor
-        .create_task_from_operation(&intent, &draft)
+        .create_task_from_standalone_qualification_operation(&intent, &draft)
         .await
         .expect("successor apply");
     assert_eq!(applied.disposition, DestinationApplyDisposition::Applied);
@@ -130,14 +133,14 @@ async fn retirement_blocks_new_effects_after_restart_but_preserves_old_receipts(
     let fixture = Fixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
     let original = draft();
-    let intent = automation_task_operation_intent(
+    let intent = standalone_automation_task_operation_intent(
         store.owner_agent_id(),
         &original,
         Generation::new(/*value*/ 1).expect("epoch"),
     )
     .expect("intent");
     let first = store
-        .create_task_from_operation(&intent, &original)
+        .create_task_from_standalone_qualification_operation(&intent, &original)
         .await
         .expect("original apply");
     store.quiesce_timer().await.expect("quiesce");
@@ -147,25 +150,27 @@ async fn retirement_blocks_new_effects_after_restart_but_preserves_old_receipts(
         .await
         .expect("reopen");
     let new = draft();
-    let next = automation_task_operation_intent(
+    let next = standalone_automation_task_operation_intent(
         recovered.owner_agent_id(),
         &new,
         Generation::new(/*value*/ 2).expect("epoch"),
     )
     .expect("new intent");
     assert_eq!(
-        recovered.create_task_from_operation(&next, &new).await,
+        recovered
+            .create_task_from_standalone_qualification_operation(&next, &new)
+            .await,
         Err(AutomationError::TimerFenced)
     );
     assert!(
         recovered
-            .observe_task_operation(&next)
+            .observe_standalone_qualification_operation(&next)
             .await
             .expect("no receipt")
             .is_none()
     );
     let replay = recovered
-        .create_task_from_operation(&intent, &original)
+        .create_task_from_standalone_qualification_operation(&intent, &original)
         .await
         .expect("historical read-only replay");
     assert_eq!(
@@ -235,19 +240,21 @@ async fn interrupted_retirement_fences_live_handles_and_reopened_database() {
         Err(AutomationError::TimerFenced)
     );
     let new = draft();
-    let intent = automation_task_operation_intent(
+    let intent = standalone_automation_task_operation_intent(
         owner.owner_agent_id(),
         &new,
         Generation::new(/*value*/ 1).expect("generation"),
     )
     .expect("intent");
     assert_eq!(
-        owner.create_task_from_operation(&intent, &new).await,
+        owner
+            .create_task_from_standalone_qualification_operation(&intent, &new)
+            .await,
         Err(AutomationError::TimerFenced)
     );
     assert!(
         owner
-            .observe_task_operation(&intent)
+            .observe_standalone_qualification_operation(&intent)
             .await
             .expect("no new receipt")
             .is_none()

@@ -5,10 +5,10 @@
 The current candidate has three deliberately separated roles across two persistence surfaces:
 
 1. `OperationLedger` and `Outbox` in `codex-rs/hepta-operations` are deterministic bounded in-memory reference oracles.
-2. `DurableOperationStore` in the same crate is a standalone durability/fault-matrix qualification owner. It is not an Agentd product owner.
+2. `standalone_sqlite_qualification::StandaloneSqliteOperationStore` in the same crate is a standalone durability/fault-matrix qualification owner. It is not an Agentd product owner.
 3. The product durable owner reuses the existing per-Agent CognitiveStore SQLite owner in `codex-rs/hepta-memory` through `ProductionDurableWriter`.
 
-One logical operation selects exactly one persistence owner. There is no implicit conversion or dual-write bridge between `DurableOperationIntentV1` and the product path; migration must enter a canonical `OperationIntentV1` as an explicit new migration operation.
+One logical operation selects exactly one persistence owner. There is no implicit conversion or dual-write bridge between `standalone_sqlite_qualification::StandaloneSqliteOperationIntentV1` and the product path; migration must enter a canonical `OperationIntentV1` as an explicit new migration operation.
 
 The canonical authority-free contract is `OperationIntentV1`. Its semantic digest binds operation id, subject id, destination id, exact payload digest, scope digest, policy generation and optional expected predecessor. Exact semantic replay is idempotent; reusing an operation id with changed semantics conflicts.
 
@@ -22,7 +22,7 @@ The canonical authority-free contract is `OperationIntentV1`. Its semantic diges
 
 ### Standalone durable qualification owner
 
-- `DurableOperationStore`, its fenced source outbox and synchronous effect-entry qualification: `codex-rs/hepta-operations/src/durable_store.rs`;
+- `standalone_sqlite_qualification::StandaloneSqliteOperationStore`, its fenced source outbox and synchronous effect-entry qualification: `codex-rs/hepta-operations/src/durable_store.rs`;
 - repository SQLite-shim composition: `codex-rs/hepta-operations/src/sqlite.rs`;
 - standalone destination dedupe helper: `codex-rs/hepta-operations/src/destination_dedupe.rs`.
 

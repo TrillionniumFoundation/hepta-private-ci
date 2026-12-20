@@ -12,7 +12,6 @@ use crate::DestinationApplyDisposition;
 use crate::DestinationApplyReceipt;
 use crate::DestinationOperationIdentity;
 use crate::DurableOperationError;
-use crate::MAX_DURABLE_PENDING_OPERATIONS;
 use crate::schema_manifest::verify_destination_schema;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -101,13 +100,6 @@ impl DestinationDedupeStore {
             }
             tx.commit().await.map_err(sqlx_error)?;
             return Ok(DestinationApplyStart::AlreadyApplied(receipt));
-        }
-        let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM destination_operation_dedupe")
-            .fetch_one(&mut *tx)
-            .await
-            .map_err(sqlx_error)?;
-        if count >= MAX_DURABLE_PENDING_OPERATIONS {
-            return Err(DurableOperationError::Capacity);
         }
         Ok(DestinationApplyStart::Apply(DestinationApplyTransaction {
             tx: Some(tx),

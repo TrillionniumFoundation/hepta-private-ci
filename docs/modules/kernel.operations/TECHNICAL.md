@@ -37,7 +37,7 @@ Durable implementation/evidence roots used by the current candidate:
 - `codex-rs/hepta-agentd`
 - `codex-rs/hepta-automation` (current-main consumer evidence)
 
-The exclusive root owns canonical `OperationIntentV1`, deterministic in-memory reference oracles and a standalone `DurableOperationStore` used only for durability/fault-matrix qualification. The named Agentd product path deliberately reuses the existing CognitiveStore SQLite owner through `ProductionDurableWriter`. These two persistence surfaces never co-own or dual-write one logical operation: standalone-store records have an explicit qualification/migration role, while product callers must enter the CognitiveStore-backed owner.
+The exclusive root owns canonical `OperationIntentV1`, deterministic in-memory reference oracles and a standalone `standalone_sqlite_qualification::StandaloneSqliteOperationStore` used only for durability/fault-matrix qualification. The named Agentd product path deliberately reuses the existing CognitiveStore SQLite owner through `ProductionDurableWriter`. These two persistence surfaces never co-own or dual-write one logical operation: standalone-store records have an explicit qualification/migration role, while product callers must enter the CognitiveStore-backed owner.
 
 ### Current claim levels
 
@@ -74,7 +74,7 @@ Explicitly denied capabilities:
 
 - `domain_schema_ownership`
 
-The module accepts only registered, bounded, versioned inputs. It rejects unknown critical fields and treats missing authority, stale revisions, scope mismatch and digest mismatch as hard failures. It never directly writes another owner's store. Cross-owner mutation follows local transaction, durable intent, outbox, destination deduplication, acknowledgement and fenced reconciliation. One logical operation selects exactly one source persistence owner; no compatibility adapter may mirror it into both `DurableOperationStore` and CognitiveStore.
+The module accepts only registered, bounded, versioned inputs. It rejects unknown critical fields and treats missing authority, stale revisions, scope mismatch and digest mismatch as hard failures. It never directly writes another owner's store. Cross-owner mutation follows local transaction, durable intent, outbox, destination deduplication, acknowledgement and fenced reconciliation. One logical operation selects exactly one source persistence owner; no compatibility adapter may mirror it into both `standalone_sqlite_qualification::StandaloneSqliteOperationStore` and CognitiveStore.
 
 Non-goals include becoming a general state store, bypassing the Codex execution spine, interpreting model prose as authority, minting an authority consumed by the same component, or converting qualification evidence into deployment authority. A façade may sequence modules but may not own their facts.
 
@@ -254,7 +254,7 @@ Source implementation completes only when the declared target root exists, publi
 
 Activation composes a named product caller through registered ports and verifies authority, configuration, resource and failure behavior. Shadow and qualification callers are not production callers. Source-complete modules remain inactive until activation predecessors and evidence gates pass.
 
-Compatibility adapters are temporary. `DurableOperationIntentV1` is the standalone-store record shape and has no implicit product conversion. Migration into the product owner must replay one canonical `OperationIntentV1` through `ProductionDurableWriter` under a new, explicit migration operation; direct row copying or dual writing is forbidden. Retirement requires all named callers migrated, no old-path use, oracle parity where required, rehearsed rollback and independent acceptance. Retirement preserves historical evidence and durable-record interpretability.
+Compatibility adapters are temporary. `standalone_sqlite_qualification::StandaloneSqliteOperationIntentV1` is the standalone-store record shape and has no implicit product conversion. Migration into the product owner must replay one canonical `OperationIntentV1` through `ProductionDurableWriter` under a new, explicit migration operation; direct row copying or dual writing is forbidden. Retirement requires all named callers migrated, no old-path use, oracle parity where required, rehearsed rollback and independent acceptance. Retirement preserves historical evidence and durable-record interpretability.
 
 ## 15. Definition of module completion
 
@@ -365,7 +365,7 @@ This receipt is source-navigation evidence for the current durable candidate; ru
 | Operation | Native symbol | Source path | Evidence |
 |---|---|---|---|
 | canonical intent | `OperationIntentV1` | `codex-rs/hepta-operations/src/model.rs` | semantic-field binding tests |
-| standalone qualification owner | `DurableOperationStore` | `codex-rs/hepta-operations/src/durable_store.rs` | generation/effect-entry, crash and SQLite fault tests; not a product caller |
+| standalone qualification owner | `standalone_sqlite_qualification::StandaloneSqliteOperationStore` | `codex-rs/hepta-operations/src/durable_store.rs` | generation/effect-entry, crash and SQLite fault tests; not a product caller |
 | durable prepare | `ProductionDurableWriter::prepare_operation` | `codex-rs/hepta-memory/src/production_writer.rs` | atomic prepare/fault tests |
 | durable claim | `operation_claims::claim/renew` | `codex-rs/hepta-memory/src/operation_claims.rs` | attempt/lease/backoff tests |
 | final-use dispatch | `ProductionFinalUseOutboxDispatcher::dispatch` | `codex-rs/hepta-memory/src/production_writer.rs` | final-use tests |

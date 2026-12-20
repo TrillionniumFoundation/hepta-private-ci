@@ -5,8 +5,8 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
 use crate::DurableOperationError;
-use crate::DurableOperationIntentV1 as OperationIntentV1;
-use crate::DurableOperationStore;
+use crate::StandaloneSqliteOperationIntentV1 as OperationIntentV1;
+use crate::StandaloneSqliteOperationStore;
 
 fn id(value: &str) -> StableId {
     StableId::new(value).expect("stable id")
@@ -31,7 +31,9 @@ fn intent(operation_id: &str) -> OperationIntentV1 {
 async fn exact_claim_never_consumes_an_older_queued_operation() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     let older = intent("operation:0001");
     let requested = intent("operation:9999");
     store.prepare_intent(&older).await.expect("prepare older");
@@ -65,7 +67,9 @@ async fn exact_claim_never_consumes_an_older_queued_operation() {
 async fn exact_claim_fences_lower_generation_and_allows_current_takeover() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     let operation = intent("operation:takeover");
     store.prepare_intent(&operation).await.expect("prepare");
     let first = store

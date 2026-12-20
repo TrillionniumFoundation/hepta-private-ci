@@ -1095,7 +1095,7 @@ impl OrganStateMigrationV1 for StatefulAcceptanceOwner {
 
 #[cfg(unix)]
 fn acceptance_authority(
-    operation: &codex_hepta_operations::DurableOperationIntentV1,
+    operation: &codex_hepta_operations::standalone_sqlite_qualification::StandaloneSqliteOperationIntentV1,
     nonce: u8,
 ) -> (
     codex_hepta_contracts::FinalUseAuthority,
@@ -1154,14 +1154,14 @@ fn acceptance_authority(
 #[cfg(unix)]
 #[tokio::test]
 async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempotency() {
-    use codex_hepta_operations::DispatchEffect;
     use codex_hepta_operations::DurableOperationError;
-    use codex_hepta_operations::DurableOperationIntentV1 as OperationIntentV1;
-    use codex_hepta_operations::DurableOperationState;
-    use codex_hepta_operations::DurableOperationStore;
-    use codex_hepta_operations::PrepareDisposition;
     use codex_hepta_operations::ReconciliationOutcome;
-    use codex_hepta_operations::ReconciliationReceiptV1;
+    use codex_hepta_operations::standalone_sqlite_qualification::DispatchEffect;
+    use codex_hepta_operations::standalone_sqlite_qualification::DurableOperationState;
+    use codex_hepta_operations::standalone_sqlite_qualification::PrepareDisposition;
+    use codex_hepta_operations::standalone_sqlite_qualification::ReconciliationReceiptV1;
+    use codex_hepta_operations::standalone_sqlite_qualification::StandaloneSqliteOperationIntentV1 as OperationIntentV1;
+    use codex_hepta_operations::standalone_sqlite_qualification::StandaloneSqliteOperationStore;
     use std::time::Duration;
 
     let events = Arc::new(Mutex::new(Vec::new()));
@@ -1253,7 +1253,7 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
         payload_digest: Digest32::of_bytes(b"state-value-256"),
         owner_generation: generation(/*value*/ 9),
     };
-    let store = DurableOperationStore::open(&path)
+    let store = StandaloneSqliteOperationStore::open(&path)
         .await
         .expect("operation store");
     let prepared = store
@@ -1332,7 +1332,7 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
     );
     store.close().await;
 
-    let reopened = DurableOperationStore::open(&path)
+    let reopened = StandaloneSqliteOperationStore::open(&path)
         .await
         .expect("reopen after unknown effect");
     assert!(
