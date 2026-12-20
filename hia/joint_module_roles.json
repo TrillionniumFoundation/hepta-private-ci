@@ -2981,7 +2981,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "exec-server no-follow Unix write_file final descriptor write after existing open, regular-file check and truncation; HIA owns transfer progress and syscall outcomes; Inference shared-journal append writes the admitted encoded record through HIA before existing Rust flush/sync, poison fencing and publication. Descriptor acquisition, lease, replay, durability acknowledgement and owner lifecycle remain Rust.",
+      "production_entry": "ExecServer descriptor forwarding, Inference capture-journal encoded append, and ordinary Ledger journal plus independent witness header/append writes call the strict inherited-fd-transfer-v1 HIA implementation. Rust retains descriptor admission, locking, leases, replay, synchronization, poisoning, publication and lifecycle; segmented Ledger, run-start and nonce journal writes remain separate migration work.",
       "consumer_packages": [
         {
           "package": "codex-exec-server",
@@ -2991,6 +2991,11 @@
         {
           "package": "codex-hepta-infer-core",
           "path": "codex-rs/hepta-infer-core",
+          "link_feature": "fd-transfer"
+        },
+        {
+          "package": "codex-hepta-learning-ledger",
+          "path": "codex-rs/hepta-learning-ledger",
           "link_feature": "fd-transfer"
         }
       ],
