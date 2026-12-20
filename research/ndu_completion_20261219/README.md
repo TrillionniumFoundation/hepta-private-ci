@@ -1,10 +1,15 @@
 # Completion-aware NDU control
 
-The current consolidated report is [RESULTS_ZH.md](RESULTS_ZH.md). It includes
-the completed S32 and pre-frozen pure-supervised control, exact output/cost
-diagnostics, native Rust results, and remaining integration work.
+The current consolidated report is
+[CURRENT_RESEARCH_STATUS_20261220_ZH.md](CURRENT_RESEARCH_STATUS_20261220_ZH.md).
+It covers the merged resource-control and adaptive-generation work, actual
+Qwen results, recursive utility, HIA evidence, the new CPU tokenizer/autograd
+checks, and remaining training and product integration work.
 
-Current evidence:
+The earlier [RESULTS_ZH.md](RESULTS_ZH.md) and the observations below retain
+their historical snapshots. They are not the current project's full status.
+
+Earlier evidence:
 
 - The completion solver, owner and CHOOSE_COMPLETION process protocol passed
   185 native tests at c00e737b, with zero skipped tests. Later formatting was

@@ -1,0 +1,243 @@
+# Encoder、联合生成过程与全局 NDU：合并后的研究状态
+
+更新日期：2026-12-20，America/New_York。本文统一说明原目标、当前代码、实际实验与剩余工作。
+
+## 1. 判断及本轮实际工作
+
+**方向可行：将多模态输入编码成联合生成过程的初态，在共享预算下动态决定生成、精修、切换通道、验证与停止，用完整任务的递归效用训练和评价。** 组合的对象是实际生成操作及其资源分配。文字、音频、图像和视频本身不能按金融资产权重直接相加。
+
+仓库已有有限条件生成训练、真实冻结 Qwen 的约束与引导生成、一般递归推导、原生执行接口和 HIA 控制核。真实四模态神经模型、共享状态、原始 NDU 偏好形成、资源控制与普通产品入口尚未全部连通，不能标记为原目标全部闭合。
+
+本轮核对 aa7b639a 基线后，发现并正常合并两条更晚的独有研究线，保留双亲与原件：
+
+| 已发布提交 | 实际内容 |
+| --- | --- |
+| [d3a255a7](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d3a255a772679ec15acc583e0cf3e8652eb97834) | 恢复三个原始归档，重现冻结评分，复算资源二次子问题 |
+| [08e867b7](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/08e867b7e8d5bcc6e2830b0900eab9de59e29186) | 合并 resource-control 的 42 个后续提交，分别保留两次 QP 执行 |
+| [da3f05d4](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/da3f05d402d6946f52cc1aab73c442e5a0a50633) | 合并 adaptive-generation 的 45 个后续提交，包含生成、递归理论、HIA 和候选本地完成接口 |
+| [0e7efa3b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0e7efa3b065d373d460e8558f753dafd0a2a0b27) | 新增生成机会、可用信息与 critic 误判损失分解，精确核对 35,638 个策略 |
+
+两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
+
+成果位于[研究分支](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/ndu-completion-control-20261219-ec2b)，由既有 [PR #8660](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8660) 承接。研究分支推送与保护主线合并分别核对。
+
+## 2. Encoder 应形成可更新的控制初态
+
+输入可用模态与要求输出的模态需要分别表示：
+
+\[
+s_0=E_\phi(x^{\rm text},x^{\rm audio},x^{\rm image},x^{\rm video};
+            m_{\rm in},m_{\rm out},q,b_0,u_0).
+\]
+
+q 是任务要求，b 是资源，u 是偏好状态。之后的状态必须吸收实际输出、观测、费用和缓存更新，不能永久依赖一次编码的同一向量。
+
+| 状态部分 | 控制中的用途 |
+| --- | --- |
+| 共享语义、公开输入与任务 | 区分已知内容和待生成内容 |
+| token 前缀、各通道 latent、音视频时间轴 | 表达真实候选内容 |
+| KV / decoder cache、模型和工具版本 | 绑定实际转移律 |
+| 已交付且不可修改的片段 | 正确处理重写与交付代价 |
+| token、计算、内存、延迟与设备预算 | 定义实际可行动作 |
+| 内容不确定性、跨模态一致性、验证结果 | 决定继续、精修、检查或停止 |
+| 偏好状态与固定外部任务指标 | 区分改善结果与仅改变内部评价 |
+
+可以先采用离散事件，而无需预设连续 SDE：
+
+\[
+s_{k+1}\sim K_\theta(\cdot\mid s_k,a_k),\quad
+a_k\in{\cal A}(s_k),\quad b_{k+1}=b_k-c_k.
+\]
+
+动作包括下一段生成、扩散细化、重写、一致性检查与完成当前候选。并行输出需要实际联合核；随机路由和同时生成不是同一过程。生成事件索引、扩散内部时间与真实墙钟也必须分开。
+
+## 3. 必须明确 NDU 的目标
+
+原 NDU 同时涉及外部状态和偏好形成：
+
+\[
+dc_t=\mu(c_t,a_t)dt+\sigma_c(c_t,a_t)dW_t,\qquad
+du_t=h(c_t,u_t,a_t,\nu_t)dt+\sigma_u(c_t,u_t,a_t)dW_t,
+\]
+\[
+dY_t=-f(t,s_t,a_t,Y_t,Z_t)dt+Z_t^\top dW_t,\qquad
+Y_T=G(s_T,q).
+\]
+
+训练和推理提高初始价值 Y_0，同时满足预算、任务完成与输出约束。原主文的仿射 driver 与加入熵风险项的 driver 是不同目标；偏好形成 u 也不是给 reward 换名字。
+
+当前多数生成实验采用固定风险系数的 entropic certainty equivalent：
+
+\[
+J_\rho(\theta,\pi)=
+-\rho^{-1}\log {\mathbb E}_{x,\tau\sim P_{\theta,\pi}}
+\exp[-\rho R(x,\tau)],\qquad
+R=G(\text{联合输出},q)-\text{资源费用}.
+\]
+
+它可以严谨研究，但不能自动证明一般递归 NDU 或主动偏好形成已实现。见 [NDU 语义连接](continuation_theory/NDU_SEMANTIC_BRIDGE_ZH.md)、[一般递归推导](conditional_bridge_20261219/GENERAL_RECURSIVE_NDU_ZH.md)和[动态组合](conditional_bridge_20261219/DYNAMIC_PORTFOLIO_ZH.md)。
+
+“全局”要求固定任务混合与评价尺度。先对整个任务分布求指数矩再取对数，与逐 prompt 算 CE 后平均，通常不是同一目标。各模态单独最优也不保证联合最优；字幕、语音、口型和时序之间的关系应进入联合效用或硬约束。
+
+偏好形成必须保留固定外部评价。仓库的有限反例已经说明，内部价值上升时外部任务表现仍可能下降，因此需要同时检验输出、形成费用与可观察动态。
+
+## 4. Merton 类比怎样成为实际控制
+
+在适当的 Markov 性、可积性、比较性和正则性条件下，一般递归问题满足
+
+\[
+0=V_t+\sup_{a\in{\cal A}(s)}
+\left\{b^a\!\cdot\nabla V+
+\tfrac12{\rm tr}(A^a\nabla^2V)+
+f(t,s,a,V,(\sigma^a)^\top\nabla V)\right\}.
+\]
+
+固定 entropic 扩展还含 \(-\rho\nabla V^\top A^a\nabla V/2\)。Merton 思想提供状态、风险、资源与续接价值共同决定分配的结构；自然生成过程的动力学仍须建立。
+
+资源权重的真实含义决定解的形态：
+
+* 独立通道按时间份额运行时，漂移和协方差可能对份额线性。在 simplex 上最大化线性 Hamiltonian，通常得到集中运行、切换或空闲。
+* 幅度控制改变噪声暴露，或局部收益严格凹时，才可能出现带二次风险项的内部组合。
+* 共享 cache、通道相关和跨模态质量相互作用，需要联合核及共享预算。
+
+既有局部二次子问题为
+
+\[
+\max_{a\ge0,\ {\bf1}^{\top}a\le1}
+\left(\mu^\top a-\tfrac12a^\top Qa\right),\qquad Q\succ0.
+\]
+
+它是 Q 度量下的约束投影，一般不能逐元素截断 \(Q^{-1}\mu\)。本轮实际执行 33 个四通道数学模型、2,112 项精确有理数 gap 核对，并与独立 SLSQP 比较，最大坐标差约 \(1.88\times10^{-7}\)。见[本轮结果](sealed_evaluation_20261220/results/RESOURCE_QP_RESULTS.json)。
+
+这些 \(\mu,Q\) 是已知数学输入。真实生成器仍需从轨迹估计内容敏感的转移与续接价值，并验证误差范围；四个数学通道不构成真实四模态生成。
+
+### 本轮补上的两类理论结果
+
+**控制信息。** 令停止和精修的指数净损失为 \(F_0,F_1\)，\(L=F_0-F_1\)，推理可见信息为 \({\cal G}\)。可执行精修机会为
+
+\[
+I_{\cal G}={\mathbb E}[({\mathbb E}[L\mid{\cal G}])_+].
+\]
+
+更丰富的可见信息 \({\cal H}\supseteq{\cal G}\) 带来的机会差恰为
+
+\[
+I_{\cal H}-I_{\cal G}
+=\tfrac12\{
+{\mathbb E}|{\mathbb E}[L\mid{\cal H}]|
+-{\mathbb E}|{\mathbb E}[L\mid{\cal G}]|\}.
+\]
+
+critic 的额外损失只在判错处积分真实条件差。它区分生成器没有改善能力、状态遗漏可识别信息、critic 估计错误三个问题。未来输出 oracle 不能用于在线选择。[精修信息分解](continuation_theory/REFINEMENT_IDENTIFIABILITY_ZH.md)已用 128 个有限模型、5 个反例和 35,638 个策略精确核对。
+
+**从二元事件扩展到全结果。** 对完整噪声基，证明
+
+\[
+\|B_i\|^2=h(1-p_i)/p_i,\qquad
+hL_z^2\le p_{\min}/(1-p_{\min})
+\]
+
+给出覆盖所有指定导数范数 driver 的单调性保证，且在这种统一意义下 sharp。固定 driver 仍应检查逐边条件，不能由该统一界失败直接判断它非单调。均匀 N 结果时阈值是 \(1/(N-1)\)，二元条件不能原样用于完整词表。
+
+精确三结果反例的边权为 \((-1/15,8/15,8/15)\)：子值提高反而降低父值，破坏依赖单调比较的 Bellman 替换。另推导了递归误差放大及一种不同目标的全结果 CE 反馈算子；后者明确不冒充原 tanh 算子的等价实现。见[递归组合复核](continuation_theory/RECURSIVE_PORTFOLIO_REVIEW_20261220_ZH.md)。
+
+## 5. 训练与推理的实现顺序
+
+以可用 encoder / decoder 建立统一轨迹，先接通至少两个真实同步输出通道，核对共享条件、联合输出和一致性，再扩展四模态。这是实现依赖顺序，最终目标保持四模态。
+
+当前 native completion profile 主要以字段完成 mask 为状态，同样字段下的不同内容可能合并。部署状态需要实际候选内容、质量相关信息、模型版本和被评价载荷。
+
+生成参数、控制策略和递归价值分别训练并记录更新。任务完成与质量下界独立存在，不能靠少调用掩盖无法完成任务。离散 token 使用包含竞争项和 EOS 的完整路径 score；可重参数化 latent 可用相应路径导数，避免重复计算同一参数依赖。
+
+局部合法 token softmax 与基础模型在完整合法输出事件上的条件分布不同。后者若可精确计算，转移是
+
+\[
+q_\theta(a\mid p,x)=
+p_\theta(a\mid p,x)\frac{h_\theta(pa,x)}{h_\theta(p,x)}.
+\]
+
+训练必须对归一化项求导。有限二阶生成器能精确算后向 h，真实 Transformer 前缀不能自动压成二阶字符状态。Qwen guide 实验保留近似与精确条件律的区别。一般递归 driver 还需要局部伴随与概率律导数，见[有限递归模型](conditional_bridge_20261219/discrete_recursive_20261220/THEORY_ZH.md)和[连续极限](conditional_bridge_20261219/continuous_limit_20261220/THEORY_ZH.md)。
+
+每次实际观测后重新规划：核对预算与动作，比较当前候选完成价值和续接价值，保存决策与执行身份，观察输出、费用和终态，再更新状态。停止应完成被评价的候选；若停止会重新生成，就必须把该随机核和费用写入模型。
+
+已有 opt-in 本地完成接口可保存并完成实际观察过的字节，不再调用 decoder。默认 CLI / Agentd / AppServer 尚未全部切换。见[核心完成记录](../../codex-rs/hepta-infer-core/src/local_candidate_completion.rs)和[worker 接口](../../codex-rs/hepta-infer-worker-host/src/model_worker_local_candidate.rs)。
+
+## 6. 实验实际说明什么
+
+### 旧 free-generation 控制
+
+本轮恢复原件后，online NDU 与 always-initial 在 32 / 32 个上下文的初始 token、最终输出及质量上完全相同：均 32 次调用、261 个输出 token。always-refine 为 64 次调用、513 个输出 token，逐样本质量仍相同。三者整句正确 0 / 32，缺字正确率为 0。
+
+离线 23 策略中，11 个 known-projected 策略逐样本质量等于零调用 input-copy。在这些样本、声明质量和任何正输出-token 费用下，input-copy 严格支配它们；结论不扩展到后续不同的生成器。
+
+adaptive 分支此前已完成同一旧 online 评分。本轮是恢复后的独立再现，不是全项目首次评分。见[评分复现](sealed_evaluation_20261220/README.md)。
+
+### 有限条件生成器
+
+真实参数分别做 conditional NLL 与全局 entropic 训练。开发测试完整条件分布 CE 从 0.3926659619 提高到 0.4031141153，期望缺字正确率从 44.8508% 到 45.9431%。固定 checkpoint 后新增 6 名参与者、48 个上下文，主 CE 差 +0.0016776562；参与者 3 增 3 减，实际三次抽样缺字正确率略低。
+
+完整分布积分、实际抽样、参与者差异需要共同报告。见[训练与新增参与者评估](conditional_bridge_20261219/README.md)。
+
+### 真实冻结 Qwen
+
+| 已复用开发测试切分，32 个上下文 | 缺字正确率 | CE，rho=2、fee=0 | 整句正确 |
+| --- | ---: | ---: | ---: |
+| v2 局部 FSA，跨运行参考 | 5.7705% | 0.0465536924 | 0 / 32 |
+| v3 初始计数 guide | 16.1392% | 0.1308021076 | 0 / 32 |
+| v3 NLL guide | 18.3498% | 0.1437236204 | 0 / 32 |
+| v3 NDU guide | 20.3215% | 0.1607816788 | 0 / 32 |
+
+v2 完成 96 次 Colab T4 生成，v3 三臂完成 288 次。v3 NDU−NLL 差 +1.9717 个百分点，32 例为 2 胜、29 平、1 负，全部输出整句正确仍为零。这是训练有限 guide 改变冻结 Qwen 行为的证据；Qwen 权重未更新，也不是新盲测。
+
+v3 有 20,079 个输入 token、2,804 个输出 token；生成 129.2414 秒、准备 151.1346 秒、完整 actor 497.9732 秒。阶段包含在总量内，固定臂顺序的墙钟差不能证明加速。执行、收回与 runtime release 均有原件。见[v3 执行](generative_controller/guided_generation_v3/RESULTS_ZH.md)和[完整评分](generative_controller/guided_generation_v3/semantic_scores/results/RESULTS_ZH.md)。
+
+### 本轮补齐的实际 CPU 运算
+
+在固定 Transformers 4.51.3、tokenizers 0.21.4、Torch 2.14.1+cpu、NumPy 2.4.6 环境，使用回收的真实 tokenizer，corrected resource v3 的完整 tokenizer 与 processor 检查退出 0。它覆盖 85,170 个 ordinary token、333 组全表拼接、8,836 个单字节有序对，以及 NFC 的 16,384 个 ASCII pair；processor 覆盖 96 输入、75 位置、3 条最长路径和 5 个拒绝检查。真实上游配置继承的阳性对照及显式隔离也通过。
+
+同一隔离环境实际执行既有冻结 v4 生产函数 autograd 资格：4 条固定路径 × 60 参数坐标、8 条生产 sampler 路径、4,096 个分组联合 batch、4 次 optimizer step 全部通过。真实 Torch 图使用原代码、容差与 seed；冻结特征为明确标记的小型 fixture，没有加载公有 Qwen 权重或调用 GPU，不等同于 v4 神经训练完成。
+
+第一次 tokenizer 检查的临时原件随 executor 重连丢失；第二次是单独命名的新执行并完整保留。恢复观察与新结果分别记录，见[CPU 检查目录](tokenizer_cpu_validation_20261220/)。
+
+### 原 v4 神经训练仍需对账
+
+v4 冻结 rank-4 输出头四臂协议。原请求确认 T4 分配和绑定，随后进入 RECONCILIATION_REQUIRED。没有收回合格 checkpoint，实际历史更新、GPU 工作量、费用和释放状态仍 unknown；它不是可赋零分的模型负结果。
+
+56 更新、256 训练采样、384 评价是协议计数，不能当实测。第二阶段未物化。原身份未决期间，不能换 key 重复提交同一业务操作。见[原请求对账](generative_controller/neural_adapter_v4/runtime_train/recovery_20261220/RECOVERY_REPORT_ZH.md)。
+
+## 7. HIA 的作用
+
+HIA 适合边界明确的预算检查、候选可行性、定点效用比较、平局规则、有限动作选择、状态机和可恢复完成。
+
+已有四候选核的 376 个唯一输入实际 ABI 调用全部匹配独立整数参考；另一个 17 状态求解器到 HIA 接口保持有限 Bellman 模型的精确最优值。后者恰好零量化误差，不能推出其他模型也如此。见[原生复核](hia_portfolio_requalification_20261220/RESULTS_ZH.md)与[组合接口](hia_portfolio_bridge_20261220/README_ZH.md)。
+
+这些结果不证明 critic 校准、encoder 充分性或真实联合生成核。376 调用含日志和 fsync 的总时长不是微基准；同一原件作为 baseline / candidate 不能证明加速。远端历史 measurements 分页的 unknown 与完整新本地结果分别保留。
+
+大张量算子、自动微分、GPU / NPU、分布式训练和权重更新需要各自的真实实现。HIA 不会让 NDU 自动替代反向传播。可先在已有张量框架验证数学和数据，再把明确的算子与控制逐项迁移。
+
+## 8. 剩余工作和完成判断
+
+| 工作 | 具体缺口 | 完成判断 |
+| --- | --- | --- |
+| 联合状态与 encoder | 内容、跨模态状态、cache、预算、偏好未形成统一部署状态 | 同一真实任务逐事件对应联合输出与观测 |
+| 四模态生成与训练 | 已有真实文本和有限生成器，尚无四模态联合神经训练 | 两通道同步输出和联合指标打通，再扩展四模态并计全成本 |
+| 原始递归 NDU | 熵风险、仿射 driver、偏好形成尚未统一实际训练 | 固定目标、形成动态、外部评价和离散算子，实际更新参数 |
+| 动态精修收益 | 旧 gate 停止，guide 增益不等于 refine 策略收益 | 独立新批次、同一初始候选的动作比较、冻结费用和特征 |
+| v4 原请求 | 历史效果、checkpoint、费用和释放未决 | 原身份权威终态、原件及历史效果核对 |
+| 普通产品入口 | 本地完成为 opt-in，普通入口未统一 | 相同状态、候选、权限、预算和 owner 的完整调用与恢复 |
+| 原生最终源码 | 旧 scoped suite 未整轮全绿，最终源需要独立验证 | 固定最终源码的必要 scoped 测试与失败诊断 |
+| 实际费用 | guide、验证、控制、IO、准备和未知成本未统一 | 明确包含关系和部署分布，不重复加总 |
+| 泛化及性能 | 新参与者规模小、Qwen cohort 已复用、无 HIA 加速证据 | 独立数据、足够独立任务单位及匹配成本对照 |
+
+更多数学核对不能代替真实媒体输出；更多模型调用也不能代替正确目标、梯度和状态推导。报告随实际结果更新，历史失败、未决状态和已完成原件分别保留。
+
+## 9. 相关已发表研究
+
+以下说明方法背景，不替代仓库实现和实验：
+
+1. Merton (1971), Optimum Consumption and Portfolio Rules in a Continuous-Time Model, Journal of Economic Theory。[论文](https://www.sfu.ca/~kkasa/Merton_71.pdf)
+2. Duffie and Epstein (1992), Stochastic Differential Utility, Econometrica。[作者版本](https://people.bu.edu/lepstein/files-research/SDU1992.pdf)
+3. Zhang et al. (2023), Tractable Control for Autoregressive Language Generation, ICML。[正式论文集](https://proceedings.mlr.press/v202/zhang23g.html)
+4. Wu et al. (2024), NExT-GPT: Any-to-Any Multimodal LLM, ICML。[正式论文集](https://proceedings.mlr.press/v235/wu24e.html)
+5. Transfusion: Predict the Next Token and Diffuse Images with One Multi-Modal Model, ICLR 2025。[正式论文集](https://proceedings.iclr.cc/paper_files/paper/2025/hash/12678c3948153f4bc391f51e2082bd6e-Abstract-Conference.html)
+6. Ghosh and Moharrami (2025), Online Learning in Risk Sensitive constrained MDP, ICML。[正式论文集](https://proceedings.mlr.press/v267/ghosh25c.html)

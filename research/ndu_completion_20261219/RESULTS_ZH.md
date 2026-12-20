@@ -1,5 +1,12 @@
 # Hepta 全局 NDU 多模态输出组合：审计与实际结果
 
+**2026-12-20 合并后入口：** 请先阅读
+[当前研究状态](CURRENT_RESEARCH_STATUS_20261220_ZH.md)。
+resource-control 和 adaptive-generation 两条后续线已经正常合并，旧 online
+与 offline 评分已复现，真实 Qwen 引导、递归理论、HIA 及新 CPU 检查均纳入当前入口。
+以下记录保留各自发生时的基线与结果；旧“未评分”“尚未验证”和冻结候选状态不能
+覆盖后续已发布成果。
+
 2026-12-19（America/New_York）。主线审计固定于45f4d808197b04a6a68ba4b2ac3d6f0c80944573，候选分支为research/ndu-completion-control-20261219-ec2b，[PR #8660](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8660)。
 
 ## 当前接续状态（2026-12-19）
