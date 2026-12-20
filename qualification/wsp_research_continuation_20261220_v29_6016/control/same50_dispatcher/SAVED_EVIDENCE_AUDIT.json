@@ -1,0 +1,99 @@
+{
+  "adapter_job_id": "ab80efec-96c6-4b2a-9c42-36138ec86ce6",
+  "all_pins_verified": true,
+  "database_corruption_proved": false,
+  "exact_original_sqlite_or_validation_cause": "UNKNOWN: public code collapses explicit validation and sqlite3.Error branches",
+  "failure_layer_supported": "normal post-run status routing metadata observation",
+  "full_object_equalities": {
+    "execute_effects_equals_inspect_effects": true,
+    "execute_run_equals_collect_observation": true,
+    "execute_run_equals_collect_run": true,
+    "execute_run_equals_inspect_observation": true,
+    "execute_run_equals_inspect_run": true,
+    "original_effects_preserved_in_collect": true
+  },
+  "input_pins": [
+    {
+      "bytes": 5457,
+      "name": "execute_stdout.log",
+      "original_path": "/workspace/scratch/601614ff46a5/research_resume21/belief49_head50_colab_execution_v1/controller_evidence/execute_stdout.log",
+      "sha256": "3fa313c3d7ddbf78d73f85d4a450aee1635f71f36fd608dff079e94299818f6a"
+    },
+    {
+      "bytes": 6793,
+      "name": "inspect_stdout.log",
+      "original_path": "/workspace/scratch/601614ff46a5/research_resume21/belief49_head50_colab_execution_v1/controller_evidence/inspect_stdout.log",
+      "sha256": "7d369a173a0aaa5fc4daf543211f6304004af9ca0fdc88f066255c551aed4fce"
+    },
+    {
+      "bytes": 9235,
+      "name": "collect_stdout.log",
+      "original_path": "/workspace/scratch/601614ff46a5/research_resume21/belief49_head50_colab_execution_v1/controller_evidence/collect_stdout.log",
+      "sha256": "1cd3388ff117d16beaf771fb1865dbd9819ae5eda700df7b254011a1b745cec8"
+    },
+    {
+      "bytes": 26443,
+      "name": "EXECUTE_TERMINAL_AND_INSPECT_REQUEST.json",
+      "original_path": "/workspace/scratch/601614ff46a5/research_resume21/belief49_head50_colab_execution_v1/controller_evidence/EXECUTE_TERMINAL_AND_INSPECT_REQUEST.json",
+      "sha256": "828f96f0fc2a0d6cbd7e33c8cc8d1a154b26c0c415dbeabe7f6d3ca68c4b3db1"
+    },
+    {
+      "bytes": 42585,
+      "name": "COLLECT_TERMINAL.json",
+      "original_path": "/workspace/scratch/601614ff46a5/research_resume21/belief49_head50_colab_execution_v1/controller_evidence/COLLECT_TERMINAL.json",
+      "sha256": "908a2a26fd0b3303e9d6a98fccf8ecd5cae745485654439c6a968fc7f59a8075"
+    },
+    {
+      "bytes": 25699,
+      "name": "release_dispatcher.py",
+      "original_path": "/workspace/scratch/601614ff46a5/research_resume21/current_v14/adapter/release_dispatcher.py",
+      "sha256": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba"
+    },
+    {
+      "bytes": 122251,
+      "name": "hepta_compute_base.py",
+      "original_path": "/workspace/scratch/601614ff46a5/research_resume21/current_v14/hepta_compute_base.py",
+      "sha256": "c2c52489b929e8a516c6fd04880fa9ab2711ba8f218ebd020147a966716607ee"
+    }
+  ],
+  "next_route_must_preserve_native_refusal_and_no_retry": true,
+  "observation_timeline": [
+    {
+      "observation_error": "DISPATCH_LEDGER_INVALID",
+      "run_state": "succeeded",
+      "run_submit_attempts": 1,
+      "source": "execute_stdout.log",
+      "state": "RECONCILIATION_REQUIRED",
+      "updated_at": "2026-12-20T18:29:28.820950+00:00"
+    },
+    {
+      "outcome": {
+        "accelerator_execution_verification": "requires_task_specific_artifact",
+        "accelerator_requested": "cpu",
+        "compute_succeeded": true,
+        "provider_terminal_state": "succeeded"
+      },
+      "seconds_after_initial_observation": 74.434898,
+      "source": "inspect_stdout.log",
+      "state": "REMOTE_TERMINAL",
+      "updated_at": "2026-12-20T18:30:43.255848+00:00"
+    },
+    {
+      "release_phase": "released",
+      "release_status": "confirmed",
+      "release_submit_attempts": 1,
+      "source": "collect_stdout.log",
+      "state": "COLLECTED",
+      "updated_at": "2026-12-20T18:32:45.287572+00:00"
+    }
+  ],
+  "original_science_failure_proved_by_observation_error": false,
+  "request_id": "wsp601614-belief49-head50-colab-20261220-v1",
+  "schema": "hepta-same50-saved-controller-observation-review-v1",
+  "scope": "read-only already saved controller metadata and pinned source; no head values or scientific artifacts read",
+  "separate_from_previous_private_stage_ConnectionError_and_runtime_absence": true,
+  "this_review_ledger_registry_account_writes": 0,
+  "this_review_live_calls": 0,
+  "this_review_tests_or_scientific_executions": 0,
+  "transient_lock_proved": false
+}
