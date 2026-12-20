@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.hia-gate-numeric.v1",
+  "started_utc": "2026-12-20T06:45:01.065508+00:00",
+  "passed": true,
+  "failures": [],
+  "research_only": true,
+  "production_gate_integrated": false,
+  "new_full_rust_gate_run": false,
+  "confirmation_data_read": false,
+  "models_trained": 0,
+  "checker_sha256": "ada9dd83d1cf43d18b83b55f9b09188951c5be63d379a81f812219aa267adcbe",
+  "freeze_sha256": "21728d21412e5988fd2ef7d7538f3e8e586f769ac916e42e6a5d20076f87915e",
+  "bounds": {
+    "dot_abs": 68719476736,
+    "first_with_bias_abs": 68853694464,
+    "logit_abs": 137573171200,
+    "biased_u64_max_plus_half": 1237084801024,
+    "uniform_error_upper_q12_input_reference": "1",
+    "uniform_error_upper_q24_input_reference": "4097",
+    "uniform_error_upper_same_clip_reference": "16"
+  },
+  "rounding": {
+    "hidden_residue_cases": 24576,
+    "input_residue_cases": 16385,
+    "worst_hidden_error": "1/8192"
+  },
+  "signed_weights": {
+    "int16_weights_per_feature": 65536,
+    "feature_extremes_and_zero": 3,
+    "dot_products": 196608,
+    "logit_products": 196608
+  },
+  "propagation": {
+    "exact_scalar_logit_comparisons": 1215,
+    "worst_observed_q24_error": "32769/4194304"
+  },
+  "rejections": {
+    "range_or_phase_rejections_without_mutation": 8
+  },
+  "counterexamples": {
+    "equal_reference_logit": "-65535/8192",
+    "source_candidate_fixed_logits": [
+      "-8",
+      "-32767/4096"
+    ],
+    "each_endpoint_bound": "1/8192",
+    "fixed_binary_nll_delta_interval": [
+      "-0.000244058742417880379539391",
+      "-0.000244058742417880379539311"
+    ],
+    "candidate_only_margin_false_accepts": true,
+    "both_endpoint_margin_holds": true,
+    "softmax_delta_interval": [
+      "0.000488280844079564665013749",
+      "0.000488280844079565121873121"
+    ],
+    "softmax_coordinate_bound": "1/4096",
+    "unmatched_clip_logit_gap": "32767/4096",
+    "threshold_reference_negative_actual_zero": true
+  },
+  "gate_transfers": {
+    "exact_bounded_transfer_cases": 2646,
+    "accepted_cases": 653,
+    "false_numerical_acceptances": 0,
+    "probability_simulation": false
+  },
+  "native_phase_calls": {
+    "dot": 605,
+    "clip": 438,
+    "logits": 6558
+  },
+  "finished_utc": "2026-12-20T06:45:02.010592+00:00",
+  "wall_seconds": 0.9450849259992538,
+  "process_cpu_seconds": 0.9394554979999999
+}
