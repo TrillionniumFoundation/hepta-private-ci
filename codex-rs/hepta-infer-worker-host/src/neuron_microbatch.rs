@@ -24,8 +24,11 @@ use codex_hepta_types::StableId;
 
 use crate::final_use_authorizer::with_authorized_neuron_batch;
 
+#[path = "neuron_feature_grant_proposal_v2.rs"]
+mod feature_grant_proposal_v2;
 #[path = "neuron_feature_plan_v2.rs"]
 mod feature_plan_v2;
+pub use feature_grant_proposal_v2::NeuronFeatureGrantProposalV2;
 pub use feature_plan_v2::NeuronFeaturePlanV2;
 
 #[path = "neuron_feature_control_v2.rs"]

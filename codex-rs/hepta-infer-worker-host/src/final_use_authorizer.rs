@@ -4,6 +4,8 @@
 //! The worker never owns a signing key. It asks an independently operated Unix
 //! authority endpoint for a signed grant, synchronizes the trusted revocation
 //! head supplied by that endpoint, and then verifies/claims the grant locally.
+//! Feature V2 uses a distinct acquisition protocol and leaves the claim to its
+//! existing authorized worker; it never consumes a turn/start token.
 
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
@@ -32,6 +34,14 @@ use tokio::time::timeout;
 use crate::native_app_server::TurnStartAuthorityFuture;
 use crate::native_app_server::TurnStartAuthorizer;
 use crate::neuron_microbatch::NeuronMicrobatchPlanV1;
+
+#[path = "final_use_feature_grant_v2.rs"]
+mod feature_grant_v2;
+pub use feature_grant_v2::NeuronFeatureGrantAcquisitionErrorV2;
+pub use feature_grant_v2::NeuronFeatureGrantOutcomeV2;
+pub use feature_grant_v2::NeuronFeatureGrantRequestV2;
+pub use feature_grant_v2::NeuronFeatureGrantResponseV2;
+pub use feature_grant_v2::UnclaimedNeuronFeatureGrantV2;
 
 /// Use this host's existing final-use claim boundary with the batch's exact
 /// binding; no token can escape the effect fence or authorize another operation.
@@ -167,6 +177,20 @@ impl UnixFinalUseAuthorizer {
 
     #[cfg(unix)]
     async fn request_grant(&self, binding: &FinalUseBinding) -> Result<IssuerResponse> {
+        let request = IssuerRequest {
+            schema_version: AUTHORITY_PORT_SCHEMA_VERSION,
+            operation: AUTHORITY_PORT_OPERATION.to_string(),
+            binding: binding.clone(),
+        };
+        let request_bytes = serde_json::to_vec(&request)?;
+        let response = self.exchange(&request_bytes).await?;
+        Ok(serde_json::from_slice(&response)?)
+    }
+
+    // The transport has no operation default and never claims a grant. Each
+    // typed protocol separately constructs and checks its complete exchange.
+    #[cfg(unix)]
+    async fn exchange(&self, request_bytes: &[u8]) -> Result<Vec<u8>> {
         validate_issuer_socket(&self.issuer_socket, self.issuer_uid)?;
         #[cfg(target_os = "linux")]
         if self.issuer_process_identity.is_some() {
@@ -176,12 +200,6 @@ impl UnixFinalUseAuthorizer {
                 .ok_or("issuer socket has no parent directory")?;
             validate_pinned_issuer_ancestors(parent, self.issuer_uid)?;
         }
-        let request = IssuerRequest {
-            schema_version: AUTHORITY_PORT_SCHEMA_VERSION,
-            operation: AUTHORITY_PORT_OPERATION.to_string(),
-            binding: binding.clone(),
-        };
-        let request_bytes = serde_json::to_vec(&request)?;
         if request_bytes.is_empty() || request_bytes.len() > MAX_REQUEST_BYTES {
             return Err("final-use authority request exceeds its bound".into());
         }
@@ -201,7 +219,7 @@ impl UnixFinalUseAuthorizer {
                 None
             };
             stream.write_all(&request_len.to_be_bytes()).await?;
-            stream.write_all(&request_bytes).await?;
+            stream.write_all(request_bytes).await?;
             stream.flush().await?;
 
             let mut length = [0_u8; 4];
@@ -223,12 +241,17 @@ impl UnixFinalUseAuthorizer {
         let response = timeout(self.issuer_timeout, exchange)
             .await
             .map_err(|_| "final-use authority request timed out")??;
-        Ok(serde_json::from_slice(&response)?)
+        Ok(response)
     }
 
     #[cfg(not(unix))]
     async fn request_grant(&self, _binding: &FinalUseBinding) -> Result<IssuerResponse> {
         Err("runtime.codex final-use Unix authority port is unsupported on this platform".into())
+    }
+
+    #[cfg(not(unix))]
+    async fn exchange(&self, _request_bytes: &[u8]) -> Result<Vec<u8>> {
+        Err("feature final-use Unix authority port is unsupported on this platform".into())
     }
 }
 
