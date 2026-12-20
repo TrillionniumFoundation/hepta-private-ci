@@ -10,3 +10,9 @@
 固定设计结论不变：原 36,364 约束通过，原 Actor 13,452 次与 66 law DAG 完整完成；reference／R3 的 26,904 个 state-law 值中 20 改善、其余相同、零下降；选定根增量约 0.0125。Belief 等固定通道逐位不变。这里只验收归档 33-world 设计，没有 fresh OOS、live Trader 或全局 NDU 最优结论。
 
 原 LP 的独立超时事件及 accepted=false 保留在相邻 wsp_q147_linf_lp_20261220_4e1f_r1 目录；本目录成功属于其已冻结点的新验证事件。所有失败和成本仍累计。
+
+## 保存结果的追加审计
+
+[逐世界与完整成本说明](WORLD_AND_COST_ACCOUNTING_ZH.md) 确认两个改善 root-law 来自同一世界，10 个独立状态在两套 law 下改善。十个研究事件保留全部失败后的记录 wall 合计 756.851031524998689 秒；本次只读审计另记。完整数字分别见 [世界聚合](WORLD_GAIN_ACCOUNTING_PUBLIC.json) 与 [成本账本](RECORDED_COST_LEDGER_PUBLIC.json)。
+
+[并发 49d 范围审阅](PARALLEL_49D_SCOPE_REVIEW_ZH.md) 区分固定 BP4/H/2288 标签的顺序 F32 排除、50 状态一维共同偏移空集、24 次 HIA 功能资格，以及本目录的 F64 价值安全成功点。这些结果的域与合同不同，不互相替代。审阅未重跑任何模型或科学程序。
