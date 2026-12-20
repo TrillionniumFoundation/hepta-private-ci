@@ -153,6 +153,13 @@ impl<A: NativeObservedOutcomeAuthorityV1> UnixNativeTerminalObserverServerV1<A> 
             .await?;
         stream.write_all(response.as_bytes()).await?;
         stream.flush().await?;
+        // Keep the authenticated peer alive until the caller has checked the
+        // completed response and closed its one-frame connection. The enclosing
+        // serve timeout and cancellation still bound an unresponsive caller.
+        let mut trailing = [0_u8; 1];
+        if stream.read(&mut trailing).await? != 0 {
+            return Err("Observer connection accepts exactly one request frame".into());
+        }
         Ok(())
     }
 
