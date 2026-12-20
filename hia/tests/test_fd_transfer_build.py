@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 from fd_admission import HIA, admit, unchanged
-from fd_build import INPUTS
+from fd_build import inputs
 from test_build_receipt import update_field
 from native_producer_admission import fixture_inputs
 from native_archive_admission import mutation_paths, selected as archive_selected
@@ -23,7 +23,7 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def main():
+def main(module="fd_transfer"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts", type=Path, required=True)
     parser.add_argument("--rustc", default=os.environ.get("RUSTC") or shutil.which("rustc"))
@@ -32,29 +32,30 @@ def main():
     if not args.rustc:
         parser.error("the real Rust compiler is required")
     report = {"schema": "codex.hia.fd-build-receipt-test.v1", "passed": False,
-              "skipped": 0, "checks": 0, "cases": []}
+              "skipped": 0, "checks": 0, "cases": [], "module": module}
     try:
-        custody = admit(args.artifacts)
+        custody = admit(args.artifacts, module)
         with tempfile.TemporaryDirectory(prefix="hia-fd-admission-") as temp:
             base = Path(temp); source = base / "source/hia"; source.mkdir(parents=True)
             manifest = base / "source/codex-rs/utils/hia-native"; manifest.mkdir(parents=True)
             native = base / "native"; (native / "bootstrap").mkdir(parents=True)
             saved = {}
-            for name in ("build.py", "cargo_build.rs", "toolchain.json", "fd_transfer.hepta", *INPUTS.values()):
+            for name in ("build.py", "cargo_build.rs", "toolchain.json", f"{module}.hepta", *inputs(module).values()):
                 saved[source / name] = (HIA / name).read_bytes()
-            for name in ("build.json", "fd_transfer.link", "fd_transfer.namespaced.o", "fd_transfer.adapter.o",
-                         "libcodex_hia_fd_transfer.a", *(f"bootstrap/B{i}.image.bin" for i in (1, 2, 3))):
+            for name in ("build.json", f"{module}.link", f"{module}.namespaced.o", f"{module}.adapter.o",
+                         f"libcodex_hia_{module}.a", *(f"bootstrap/B{i}.image.bin" for i in (1, 2, 3))):
                 saved[native / name] = (args.artifacts / name).read_bytes()
             saved.update(fixture_inputs(args.artifacts, source, native))
             for path, raw in saved.items():
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(raw)
             driver = base / "helper.rs"
-            driver.write_text('include!("source/hia/cargo_build.rs");\ninclude!("source/hia/cargo_fd_build.rs");\nfn main(){link_native_fd("fd_transfer");}\n')
+            driver.write_text('include!("source/hia/cargo_build.rs");\ninclude!("source/hia/cargo_fd_build.rs");\nfn main(){link_native_fd("' + module + '");}\n')
             executable = base / "helper"
             subprocess.run([args.rustc, "--edition=2024", "-O", str(driver), "-o", str(executable)],
                            check=True, capture_output=True, timeout=120)
-            env = {**os.environ, "CARGO_FEATURE_HIA_NATIVE": "1", "CARGO_FEATURE_FD_TRANSFER": "1", "CARGO_MANIFEST_DIR": str(manifest),
+            feature = "CARGO_FEATURE_" + module.upper()
+            env = {**os.environ, "CARGO_FEATURE_HIA_NATIVE": "1", feature: "1", "CARGO_MANIFEST_DIR": str(manifest),
                    "CODEX_HIA_NATIVE_LIB_DIR": str(native), "OUT_DIR": str(base / "out"),
                    "CARGO_CFG_TARGET_OS": "linux", "CARGO_CFG_TARGET_ARCH": "x86_64",
                    "CARGO_CFG_TARGET_ENV": "gnu", "CARGO_CFG_TARGET_POINTER_WIDTH": "64",
@@ -81,17 +82,17 @@ def main():
                     restore()
 
             run("admit-exact-native", True)
-            if (base / "out/libcodex_hia_fd_transfer.a").read_bytes() != saved[native / "libcodex_hia_fd_transfer.a"]:
+            if (base / f"out/libcodex_hia_{module}.a").read_bytes() != saved[native / f"libcodex_hia_{module}.a"]:
                 raise AssertionError("Cargo changed the captured archive")
             run("disabled-feature", True, {"CARGO_MANIFEST_DIR": "/nonexistent", "CARGO_CFG_TARGET_OS": "windows"},
                 ("CARGO_FEATURE_HIA_NATIVE", "CODEX_HIA_NATIVE_LIB_DIR", "OUT_DIR"))
-            for path in mutation_paths(saved, "fd_transfer"):
+            for path in mutation_paths(saved, module):
                 raw = saved[path]
-                if path.name != "fd_transfer.link":
+                if path.name != f"{module}.link":
                     path.write_bytes(raw + b"\n"); run("changed-" + path.name)
-            receipt = native / "fd_transfer.link"
+            receipt = native / f"{module}.link"
             for key, value in (("mode", "seed-only"), ("module", "wire_frame"), ("profile", "borrowed-buffers-u32-v1"),
-                               ("symbol", "hia_fd_transfer_v1"), ("policy_symbol", "other_policy"),
+                               ("symbol", f"hia_{module}_v1"), ("policy_symbol", "other_policy"),
                                ("policy_object", "../policy.o"), ("adapter_object", "../adapter.o"),
                                ("archive", "../other.a"), ("adapter_member", "policy.o"), ("revision", "0" * 40)):
                 update_field(receipt, key, value); run("wrong-field-" + key)
@@ -109,8 +110,8 @@ def main():
                                ("CARGO_CFG_TARGET_ENDIAN", "big")):
                 run("unsupported-" + key, overrides={key: value})
             run("missing-libdir", remove=("CODEX_HIA_NATIVE_LIB_DIR",))
-            run("missing-fd-feature", remove=("CARGO_FEATURE_FD_TRANSFER",))
-            adapter = native / "fd_transfer.adapter.o"; original = saved[adapter]
+            run("missing-fd-feature", remove=(feature,))
+            adapter = native / f"{module}.adapter.o"; original = saved[adapter]
             table = struct.unpack_from("<Q", original, 40)[0]
             sections = [struct.unpack_from("<IIQQQQIIQQ", original, table + i * 64) for i in range(9)]
             sym, relocation = sections[6][4], sections[2][4]
@@ -120,14 +121,14 @@ def main():
                        ("relocation-kind", relocation + 8, struct.pack("<Q", (2 << 32) | 1)),
                        ("relocation-offset", relocation, struct.pack("<Q", 0)),
                        ("relocation-addend", relocation + 16, struct.pack("<q", 0))]
-            archive = native / "libcodex_hia_fd_transfer.a"
+            archive = native / f"libcodex_hia_{module}.a"
             for label, at, change in changes:
                 altered = bytearray(original); altered[at:at + len(change)] = change
                 adapter.write_bytes(altered); archive.write_bytes(saved[archive].replace(original, altered))
                 update_field(receipt, "adapter_object_sha256", digest(altered))
                 update_field(receipt, "archive_sha256", digest(archive.read_bytes()))
                 run("rehashed-adapter-" + label)
-            policy = native / "fd_transfer.namespaced.o"; raw = saved[policy]
+            policy = native / f"{module}.namespaced.o"; raw = saved[policy]
             table = struct.unpack_from("<Q", raw, 40)[0]; count = struct.unpack_from("<H", raw, 60)[0]
             entries = []
             for i in range(count):
@@ -148,9 +149,9 @@ def main():
             update_field(receipt, "archive_sha256", digest(archive.read_bytes()))
             run("rehashed-extra-archive-member")
             if archive_selected(json.loads(saved[native / "build.json"])):
-                rejected_archive_cases(native, "fd_transfer", lambda label: run(label))
+                rejected_archive_cases(native, module, lambda label: run(label))
             if naming_selected(json.loads(saved[native / "build.json"])):
-                rejected_naming_cases(native, "fd_transfer", lambda label: run(label))
+                rejected_naming_cases(native, module, lambda label: run(label))
             report["helper_executable_sha256"] = digest(executable.read_bytes())
         unchanged(custody); report["passed"] = True
     finally:

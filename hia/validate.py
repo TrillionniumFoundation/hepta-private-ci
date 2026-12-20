@@ -717,6 +717,9 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         if "fd_transfer" in data["platform_components"]:
             checks.append(("fd-build-receipt", "test_fd_transfer_build.py",
                            ["--artifacts", native], "checks"))
+        if "fd_sync" in data["platform_components"]:
+            checks.append(("fd-sync-build-receipt", "test_fd_sync_build.py",
+                           ["--artifacts", native], "checks"))
         domain_modules = list(run.summary["raw_abi_modules"][2:])
         if "learning_ledger_envelope" in domain_modules:
             require("learning_ledger_event" in domain_modules,
@@ -745,7 +748,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             command = [sys.executable, repo / "hia/tests" / script, *arguments, "--report", report]
             if script in ("test_hia_bridge_feature_routes.py",
                           "test_build_receipt.py", "test_seek_sequence.py",
-                          "test_fd_transfer_build.py", "test_supervisor_restart_abi.py",
+                          "test_fd_transfer_build.py", "test_fd_sync_build.py", "test_supervisor_restart_abi.py",
                           "test_agent_run_deadline_abi.py",
                           "test_neuron_plasticity_abi.py",
                           "test_neuron_temporal_credit_abi.py",
@@ -843,6 +846,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             native_gates = (checked_gates["current-admission"],)
             if "fd_transfer" in data["platform_components"]:
                 native_gates += (checked_gates["fd-build-receipt"],)
+            if "fd_sync" in data["platform_components"]:
+                native_gates += (checked_gates["fd-sync-build-receipt"],)
             claims["native"] = run.stage("native-target-origin",
                 depends=(source, rust, bound, build, *native_gates),
                 check=lambda _: claim("native", native_env))
