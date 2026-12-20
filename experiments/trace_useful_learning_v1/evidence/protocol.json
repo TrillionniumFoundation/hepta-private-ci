@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.synthetic-trace-learning.v1",
+  "population": "independent synthetic problems; users are generated groups",
+  "target_semantics": "three explicitly observed numeric action outputs in a simulator; not hidden teacher logits",
+  "development_seeds": [
+    11,
+    13
+  ],
+  "fit_roles": "non-IID train users; disjoint validation/test streams; independent changed-task stress test",
+  "seeds": [
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137,
+    139,
+    149,
+    151,
+    157,
+    163,
+    167,
+    173,
+    179,
+    181,
+    191,
+    193,
+    197
+  ],
+  "features": 12,
+  "actions": 3,
+  "client_rows": [
+    12,
+    24,
+    36,
+    48,
+    60,
+    72,
+    84,
+    96
+  ],
+  "validation_users": 4,
+  "test_users": 12,
+  "heldout_rows_per_user": 64,
+  "regularization": 1.0,
+  "prior": "nonzero frozen Q24 affine prior; bias regularized",
+  "adam_learning_rates": [
+    0.003,
+    0.01,
+    0.03,
+    0.1
+  ],
+  "adam_epoch_checkpoints": [
+    8,
+    32,
+    128,
+    512
+  ],
+  "adam_minibatch": 32,
+  "optimizer_selection": "lowest validation MSE, then objective, then grid order",
+  "lbfgs": {
+    "maxiter": 2000,
+    "ftol": 2.220446049250313e-16,
+    "gtol": 1e-10
+  },
+  "timing": "one BLAS thread; CPU/wall; optimizer search cost retained",
+  "routing_rtt_ms_scenarios": [
+    0.0,
+    1.0,
+    10.0,
+    50.0
+  ],
+  "latency_penalty_per_ms": 0.002,
+  "head_compute_ms_assumption": 0.2,
+  "router_compute_ms_assumption": 0.1,
+  "authority": "research_only_no_selection_no_reward_no_model_release"
+}

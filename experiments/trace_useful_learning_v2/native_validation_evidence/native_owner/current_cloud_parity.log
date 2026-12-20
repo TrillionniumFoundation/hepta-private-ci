@@ -1,0 +1,49 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: in config file .config/nextest.toml, ignoring unknown configuration keys:  profile.local.inherits
+warning: patch `imbl v6.1.0 (/workspace/scratch/5f90a61e491c/hepta-private-ci/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Finished `test` profile [unoptimized] target(s) in 45.69s
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#sha2-asm@0.6.4` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.230` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.230` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@5.1.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.3` which wasn't produced by cargo metadata
+────────────
+ Nextest run ID b2c06345-7e70-465d-91f8-f7acb460bf11 with nextest profile: local
+    Starting 1 test across 1 binary (9 binaries skipped)
+  TRY 1 SLOW [> 30.000s] (───) codex-hepta-neuron::hcsn_qvi_trained_predictions frozen_actual_training_predictions_are_measured_after_native_export
+TRY 1 TRMNTG [> 60.000s] (───) codex-hepta-neuron::hcsn_qvi_trained_predictions frozen_actual_training_predictions_are_measured_after_native_export
+   TRY 1 TMT [  60.060s] (───) codex-hepta-neuron::hcsn_qvi_trained_predictions frozen_actual_training_predictions_are_measured_after_native_export
+  stdout ───
+
+    running 1 test
+    test frozen_actual_training_predictions_are_measured_after_native_export has been running for over 60 seconds
+
+    (test timed out)
+
+   RETRY 2/2 [         ] (───) codex-hepta-neuron::hcsn_qvi_trained_predictions frozen_actual_training_predictions_are_measured_after_native_export
+  TRY 2 SLOW [> 30.000s] (───) codex-hepta-neuron::hcsn_qvi_trained_predictions frozen_actual_training_predictions_are_measured_after_native_export
+TRY 2 TRMNTG [> 60.000s] (───) codex-hepta-neuron::hcsn_qvi_trained_predictions frozen_actual_training_predictions_are_measured_after_native_export
+   TRY 2 TMT [  60.072s] (1/1) codex-hepta-neuron::hcsn_qvi_trained_predictions frozen_actual_training_predictions_are_measured_after_native_export
+  stdout ───
+
+    running 1 test
+    HCSN_TRAINED_PARITY {"model":"trained_raw","examples":1495,"max_logit_error":0.000020798746762640263,"rms_logit_error":0.000003003749288207244,"argmax_disagreements":0,"native_correct":1135,"torch_correct":1135,"maximum_mass_error":0.0000000000000033306690738754696,"seconds":55.822555943,"precision":"native-f64-versus-retained-torch-f32"}
+
+    (test timed out)
+
+────────────
+     Summary [ 120.174s] 1 test run: 0 passed, 1 timed out, 0 skipped
+   TRY 2 TMT [  60.072s] (1/1) codex-hepta-neuron::hcsn_qvi_trained_predictions frozen_actual_training_predictions_are_measured_after_native_export
+error: test run failed
+error: recipe `test` failed on line 89 with exit code 100

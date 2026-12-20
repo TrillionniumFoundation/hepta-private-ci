@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.cross-host-q48-manifest.v1",
+  "source": "../evidence/native_input.json, synthetic problem seed 101",
+  "source_native_input_sha256": "dbbabf4bef6aa7ac76def263a40766978075f08f1f494989faff62361183b3eb",
+  "worker_source_sha256": "fd24c00b87caa8689b23f3699e4a34d24ba6b4377760bcb4c0ab52a499326513",
+  "reference_source_sha256": "c30d736db53ccb2e2f72a45fc9543d3f980cb156fc8c22f1e0bee80f4accce24",
+  "contract_sha256": "52eabb4d4cf42d1180cebab8622da614b6c87b006950812549b67ffe18bd40ae",
+  "partition": "original flattened row index modulo two; even main, odd desktop",
+  "total_rows": 432,
+  "feature_width": 12,
+  "action_count": 3,
+  "executable": "/usr/bin/python3",
+  "argv_before_worker_source": [
+    "-I",
+    "-S",
+    "-c"
+  ],
+  "timeout_seconds": 60,
+  "shell": false,
+  "workload": "single-thread Python integers; no native BLAS or worker threads",
+  "hosts": {
+    "main": {
+      "input_file": "main_input.json",
+      "input_sha256": "85d638dcd59d4ab63d57354db77f41d4c36006b1bc2eda282b3726872dc15f22",
+      "input_bytes": 53424,
+      "rows": 216,
+      "idempotency_key": "hepta-q48-v1-main-9d7661b29a9a49c9a691d88b"
+    },
+    "desktop": {
+      "input_file": "desktop_input.json",
+      "input_sha256": "6478d9492234f4d6877bb24825d9c1221bf954b0ed75bb931294a0f3d3ec8203",
+      "input_bytes": 53488,
+      "rows": 216,
+      "idempotency_key": "hepta-q48-v1-desktop-2b7210dca0e1fa38ddcdd4d7"
+    }
+  }
+}

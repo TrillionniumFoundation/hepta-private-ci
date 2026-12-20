@@ -1,0 +1,92 @@
+{
+  "all_production_sources_identical_to_tested_sources": true,
+  "cargo_build_jobs": 2,
+  "cargo_profile": "unoptimized dev/test; debug info disabled",
+  "current_cloud_parity": {
+    "attempts": 2,
+    "command": "just test -p codex-hepta-neuron -p codex-hepta-intelligence --locked --test-threads 1 -E \"binary(=hcsn_qvi_trained_predictions)\" --success-output immediate",
+    "exit_code": 100,
+    "passed": 0,
+    "run_id": "b2c06345-7e70-465d-91f8-f7acb460bf11",
+    "seconds": 120.174,
+    "tests": 1,
+    "timed_out": 1,
+    "unchanged_timeout_seconds": 60
+  },
+  "current_cloud_subset": {
+    "command": "just test -p codex-hepta-neuron -p codex-hepta-intelligence --locked --test-threads 2 -E \"not binary(=hcsn_qvi_trained_predictions)\"",
+    "exit_code": 0,
+    "explicitly_excluded_binary": "hcsn_qvi_trained_predictions",
+    "passed": 434,
+    "run_id": "d56acf41-c338-48d3-8ee2-d0cf1c234e8b",
+    "seconds": 63.47,
+    "tests": 434
+  },
+  "desktop_identical_binary_parity": {
+    "attempts": 1,
+    "binary_sha256": "c894702ff920dafba90d476a19f93029a7b7098e16a379994ff24b7cda593960",
+    "exit_code": 0,
+    "full_hosted_matrix_rerun": false,
+    "nextest_runner_used": false,
+    "result": "PASS",
+    "seconds": 19.51134639326483,
+    "unchanged_timeout_seconds": 60
+  },
+  "diff_check": {
+    "command": "git diff --check",
+    "exit_code": 0
+  },
+  "evidence_sha256": {
+    "current_cloud_junit.xml": "7408f613af3f9d8eee990acd8caa93342b556aed87c5f402644d0df99d09535c",
+    "current_cloud_parity.log": "72abb6d042a0a3d7052a3851146d7a3f5fb2a7e490ee6bc402bc710cd804948a",
+    "current_cloud_parity_junit.xml": "c7392fe96ee1570faf082dbe09c99b877fb856a5659612e94d0e31f4e715ee95",
+    "current_cloud_test.log": "5838a5280570c19761b9a5b1532485597ee1733635e683abd0cad1056b1750e4",
+    "current_fix.log": "8586645ce28da0016b53bc7a225d42193632bea8d5bb379d5f0822867b0ea86b",
+    "desktop_parity_control.json": "e0a865838ecffd3686f2748906e68d79207fc3f4d73a2fa47ea26fc39ebb74bb",
+    "initial_debug_junit.xml": "4c916fb3b4aef50618c05e616505374e69559d9a538640aa534d10a25288cb98",
+    "remote_runner.py": "5991a3c6423aff1609cd27d407f065f48844fab5cc196ed01dec33fef7f0736e",
+    "remote_transfer.py": "5a1c944933631816a1ac01d841d49a1fae0b82182ae79b64e8b54ba9481f2a93"
+  },
+  "final_source_manifest_sha256": "2b8f3278b370a1dfa6e9d5d48ca2084666ea19a6dc545d211e91698130b8593e",
+  "format": {
+    "command": "just fmt",
+    "exit_code": 0
+  },
+  "frozen_source_manifest_sha256": "b3c3b571f70194c0f8095df824672633dc4bf55d3193a1dc5e141b994b4cc09f",
+  "independent_efficacy_qualification_complete": false,
+  "initial_full_cloud": {
+    "exit_code": 100,
+    "passed": 434,
+    "run_id": "65710e22-084d-4109-94b3-fbfc11ca4df4",
+    "seconds": 205.824,
+    "tests": 435,
+    "timed_out": 1
+  },
+  "model_selection_or_install_authority": false,
+  "new_test_families": {
+    "exact_payload_codec": 2,
+    "native_context_filter_separate_module": 6,
+    "native_ridge_adapter": 6,
+    "owner_publication_and_readback": 4
+  },
+  "post_test_changes": [
+    "codex-rs/hepta-intelligence/src/cell_ridge_artifact_tests.rs"
+  ],
+  "production_activation": false,
+  "production_text_encoder_complete": false,
+  "raw_source_replay_binding_complete": false,
+  "rust_toolchain": "1.96.0",
+  "schema": "native-ridge-owner-validation-v1",
+  "scoped_fix": {
+    "automatic_test_file_fixes": 1,
+    "command": "just fix -p codex-hepta-neuron -p codex-hepta-intelligence --locked -- -D warnings",
+    "evidence": "current_fix.log",
+    "exit_code": 0,
+    "production_source_changes": false,
+    "seconds": 323
+  },
+  "serde_locked_version": "1.0.230",
+  "source_dataset_limit": 64,
+  "task_date": "2026-12-19 America/New_York",
+  "unbounded_online_generation_claim": false
+}

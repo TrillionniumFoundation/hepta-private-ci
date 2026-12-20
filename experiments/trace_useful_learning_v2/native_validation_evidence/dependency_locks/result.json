@@ -1,0 +1,64 @@
+{
+  "schema": "hepta-native-dependency-lock-validation-v1",
+  "recorded_at_utc": "2026-12-20T00:30:12.549665+00:00",
+  "base_commit": "c466dbdc0cd4c2c0ce5921732fd4bcc5fbd363eb",
+  "change": "serde/serde_core/serde_derive 1.0.229 to 1.0.230; regenerated Bazel lock",
+  "input_sha256": {
+    "codex-rs/Cargo.lock": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c",
+    "codex-rs/Cargo.toml": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+    "MODULE.bazel": "35c6ff1f5d8cade380a289d44358104a6feeedda75ee4b5eb7c03d0cd55fb421",
+    "MODULE.bazel.lock": "471f3b552bc4957b79bcce3fce9dc4891ca321dae5a86c64f642cbd776cb58dd",
+    "scripts/check-module-bazel-lock.sh": "a6c3842bb9c884ebd31dd79b99949e7c66b0f82a594dda87797013db572dc180"
+  },
+  "bazel_version": "9.0.0",
+  "update": {
+    "argv": [
+      "bazel",
+      "--batch",
+      "--host_jvm_args=-Djavax.net.ssl.trustStore=<task-truststore>",
+      "--host_jvm_args=-Djavax.net.ssl.trustStorePassword=changeit",
+      "mod",
+      "deps",
+      "--lockfile_mode=update"
+    ],
+    "exit_code": 0
+  },
+  "check": {
+    "argv": [
+      "just",
+      "bazel-lock-check"
+    ],
+    "task_bazel_wrapper_uses_same_trusted_batch_settings": true,
+    "exit_code": 0
+  },
+  "transport": "Copied the embedded JDK trust store and imported the configured environment CA; TLS validation retained. No repository trust configuration was changed.",
+  "earlier_attempts": "Initial normal invocation and batch invocation had a server startup delay and a certificate-chain error. Exact logs are retained; the trusted batch run and repository check completed successfully.",
+  "original_remote_ci_executed": false,
+  "cargo_policy": "Recorded separately; this result makes only a lock-consistency claim.",
+  "logs": {
+    "bazel-lock-update.log.gz": {
+      "original_bytes": 3469,
+      "original_sha256": "2f06bbeacc6d384749598a642094bfa9d95230cd2082e4ca29512975261ccf0a",
+      "stored_bytes": 885,
+      "stored_sha256": "be83d0fe0733f6cf9ff3096d80f368e3fc75273997ff8c0fb016e95ef3d8e541"
+    },
+    "bazel-lock-batch.log.gz": {
+      "original_bytes": 2731,
+      "original_sha256": "ad86a03e41db2ad432f626cd6d5ef2b7ce78c8e995e83a8b4c92e087461611e3",
+      "stored_bytes": 900,
+      "stored_sha256": "2bac12401413b8d0cadd6730e37b2ce45f510fa86ac0e67b5dbb32fc2900b221"
+    },
+    "bazel-lock-trusted.log.gz": {
+      "original_bytes": 5498,
+      "original_sha256": "20738375588ffeddd70fa369dd463cb46b7288f3f2b5d2e8095c7d9ed26c1ac7",
+      "stored_bytes": 755,
+      "stored_sha256": "463d6c1c673f878c57b627513c253edbf2840635d008c16ca3f808f331a94f36"
+    },
+    "bazel-lock-check.log.gz": {
+      "original_bytes": 940,
+      "original_sha256": "6f4a1fd0d2a6b0f6b2512d051522c8e5e3a31ea17d32efa547bbecad0a92ac98",
+      "stored_bytes": 478,
+      "stored_sha256": "4415395066edaa640552ce561f447b8058f3ba23e78da7aee30b01ccfed45ed6"
+    }
+  }
+}

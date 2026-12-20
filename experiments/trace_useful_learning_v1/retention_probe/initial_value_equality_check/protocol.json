@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.context-retention-probe.v1",
+  "seeds": [
+    2003,
+    2011,
+    2017,
+    2027,
+    2029,
+    2039,
+    2053,
+    2063,
+    2069,
+    2081,
+    2083,
+    2087,
+    2089,
+    2099,
+    2111,
+    2113,
+    2129,
+    2131,
+    2137,
+    2141
+  ],
+  "saved_old_model": "circuit_growth/evidence/study_SEED_piecewise_to_linear.json:round4_models.adaptive_split_prune",
+  "frozen_growth_source_sha256": "1a36b6b1c8cd4f42c87359587fe07ad52bac5f4390c579463a52a7985bda04d5",
+  "encoder": "unchanged six numeric coordinates, float64, clip[-1,1]; context is outside encoder",
+  "context": "explicit observed 0=old,1=new; fixed router prior; unknown labels rejected",
+  "old_training": "original role2 rounds3,4",
+  "new_training": "original role2 rounds7,8",
+  "test_roles": {
+    "old": 101,
+    "new": 102
+  },
+  "test_round": 0,
+  "test_users_each": 256,
+  "rows_per_user": 8,
+  "ridge_lambda": 1,
+  "selection": "no hyperparameter selection; test is never used for fitting",
+  "scope": "conditional noninterference under known context, unchanged encoder and frozen old route/head",
+  "authority": "offline_synthetic_research_no_native_adoption_no_automatic_task_identification"
+}

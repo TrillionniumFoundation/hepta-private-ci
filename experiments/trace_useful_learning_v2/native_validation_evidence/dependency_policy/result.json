@@ -1,0 +1,525 @@
+{
+  "schema": "hepta-native-cargo-policy-v1",
+  "result": "PASS",
+  "recorded_at_utc": "2026-12-20T00:38:05.932549+00:00",
+  "tool": "cargo-deny 0.20.2",
+  "initial_frozen_attempt": {
+    "argv": [
+      "/workspace/scratch/5f90a61e491c/.toolchain/ci-tools/deny-0.20.2/bin/cargo-deny",
+      "--manifest-path",
+      "codex-rs/Cargo.toml",
+      "--config",
+      "codex-rs/deny.toml",
+      "--all-features",
+      "--frozen",
+      "--format",
+      "json",
+      "check",
+      "advisories",
+      "licenses",
+      "bans",
+      "sources"
+    ],
+    "exit_code": 1,
+    "seconds": 47.35629381400031,
+    "inputs_before": {
+      "codex-rs/Cargo.toml": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "codex-rs/Cargo.lock": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c",
+      "codex-rs/deny.toml": "5ca53961a7d44e05471a34ccb62b260e2f304724e9631e039966d4312825c91a"
+    },
+    "inputs_unchanged": true,
+    "original_ci_wrapper_executed": false
+  },
+  "recovery_commands": [
+    {
+      "argv": [
+        "cargo",
+        "fetch",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "seconds": 134.39367194199986
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/check_hepta_rustsec_advisories.py",
+        "--repo-root",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 1.6657896070000788
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "scripts.tests.test_hepta_rustsec_guard"
+      ],
+      "exit_code": 0,
+      "seconds": 2.733000391999667
+    },
+    {
+      "argv": [
+        "/workspace/scratch/5f90a61e491c/.toolchain/ci-tools/deny-0.20.2/bin/cargo-deny",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "--config",
+        "codex-rs/deny.toml",
+        "--all-features",
+        "--frozen",
+        "--format",
+        "json",
+        "check",
+        "advisories",
+        "licenses",
+        "bans",
+        "sources"
+      ],
+      "exit_code": 0,
+      "seconds": 313.0589428399999
+    }
+  ],
+  "input_unchanged": true,
+  "source_lock_commit": "8a786fdabb635bf9cacde83fe41c22f83c2b119c",
+  "original_remote_ci_executed": false,
+  "advisory_database": {
+    "commit": "c5d0516f42507460e57f18636b3dccc07e4344cb",
+    "origin": "https://github.com/RustSec/advisory-db",
+    "tree": "2c64a2ae782e2c42d238bcc867704dcf2101ec20"
+  },
+  "logs": {
+    "command.log.gz": {
+      "original_bytes": 1467,
+      "original_sha256": "0fbd6040c23165370ec2326ec6611985a636c8eaab52b8fbb1ec365558102d09",
+      "stored_bytes": 545,
+      "stored_sha256": "1828298b1c681a49021110fbe20120b3085dadc4dd450585fa928ad3bac8c6a5"
+    },
+    "recovery-0.log.gz": {
+      "original_bytes": 37005,
+      "original_sha256": "b84bdd0563345412e71af6767ba5a656c8fb744a232ed042bbc964d6ddfdd558",
+      "stored_bytes": 9300,
+      "stored_sha256": "28369f6c6cf5711718b0d211c79bc643540021e15df143ec78ceb1d1cf47ad9f"
+    },
+    "recovery-1.log.gz": {
+      "original_bytes": 55,
+      "original_sha256": "39f5697dfcd129e3c20c87c5fc203a77198b37126d50eab99f30ba83cf764df2",
+      "stored_bytes": 75,
+      "stored_sha256": "573e58e321f35169a94af25e3c9d88c5d83f24580029675edb99e5f1a075dd5e"
+    },
+    "recovery-2.log.gz": {
+      "original_bytes": 360,
+      "original_sha256": "f316a38404bc4f4470d6cf8425aca612145b70618209a0844bd98cc65b675c19",
+      "stored_bytes": 238,
+      "stored_sha256": "a0b3200b9fe496352d3d4e3b92bbb52e8208f6104f371cafba0682965bfe2bbd"
+    },
+    "recovery-3.log": {
+      "original_bytes": 12830426,
+      "original_sha256": "c338f0177290838b99df306a1ac3a85a72ffd4f7d10019d074fdb957d3766f44",
+      "parts": [
+        {
+          "file": "recovery-3.log.part0000.gz",
+          "raw_offset": 0,
+          "raw_bytes": 262144,
+          "raw_sha256": "c87db73863e0d1708b77afb5f28b2a696bc49ba718a573bb02aa1ea43ea901f1",
+          "stored_bytes": 7381,
+          "stored_sha256": "9b42534eadfedb62af8297499ccfe026cccafa3092d0595b28efaeba4f3a4005"
+        },
+        {
+          "file": "recovery-3.log.part0001.gz",
+          "raw_offset": 262144,
+          "raw_bytes": 262144,
+          "raw_sha256": "6243ff9a0ec3e29477d59519a1e2e429160923e130b099c1a88aae5c10ab62e2",
+          "stored_bytes": 13019,
+          "stored_sha256": "196d26afb483781c34e402551b149cfd83f4d3accc6c5ce29525aee679a17221"
+        },
+        {
+          "file": "recovery-3.log.part0002.gz",
+          "raw_offset": 524288,
+          "raw_bytes": 262144,
+          "raw_sha256": "4dd120a9a856f92f66140dc0dea3cd9dc809998cdf74b3384d2cdc6fc217e155",
+          "stored_bytes": 13783,
+          "stored_sha256": "baa5cbafa84050f802048aa10d4a4f55c2e9377fdb9ce2e4ed3a9fcdc94a7008"
+        },
+        {
+          "file": "recovery-3.log.part0003.gz",
+          "raw_offset": 786432,
+          "raw_bytes": 262144,
+          "raw_sha256": "cbaf3ad5d9a8fb473b1defb33074ab95154a9b3b675bccc3f56ee868b03ad6d3",
+          "stored_bytes": 10081,
+          "stored_sha256": "9a70f489f03db9dc4e8b3d39d73dff185c3f1045a704779b5d599d6c02fb33ff"
+        },
+        {
+          "file": "recovery-3.log.part0004.gz",
+          "raw_offset": 1048576,
+          "raw_bytes": 262144,
+          "raw_sha256": "c434690ab85c9cc714cb1322c82a00fb6d2af56cdb0d503ce2255dacd899c9e4",
+          "stored_bytes": 11828,
+          "stored_sha256": "de56aeb97883efb78261a789a709bcd59b3224ac8d40b84a5585b7312c603bb8"
+        },
+        {
+          "file": "recovery-3.log.part0005.gz",
+          "raw_offset": 1310720,
+          "raw_bytes": 262144,
+          "raw_sha256": "4edece1072a36392024c38642632da82cbb7c8d4c0e92c21fd17b283d3d0ee91",
+          "stored_bytes": 13432,
+          "stored_sha256": "c4da9da5bcdce7681516d8689dc9e4e5379b9d8b0350aa818719263c3af5ce87"
+        },
+        {
+          "file": "recovery-3.log.part0006.gz",
+          "raw_offset": 1572864,
+          "raw_bytes": 262144,
+          "raw_sha256": "715d7a73e2eb9ca8221a5db6c72c21188b98b2d094cf65b0008bb93b019090b7",
+          "stored_bytes": 8759,
+          "stored_sha256": "b9070d50f63cf947f4bc84006257afea62f4bde703438d7cb6421d0a86884b99"
+        },
+        {
+          "file": "recovery-3.log.part0007.gz",
+          "raw_offset": 1835008,
+          "raw_bytes": 262144,
+          "raw_sha256": "86748050f26c1257c3628d0edd649b18be6bdd45782b2c35b19227f73e306ede",
+          "stored_bytes": 9340,
+          "stored_sha256": "3f48a838ed8903b2f518a5c4218c522bc90b18fee3bff77fc66ea0a85cb58525"
+        },
+        {
+          "file": "recovery-3.log.part0008.gz",
+          "raw_offset": 2097152,
+          "raw_bytes": 262144,
+          "raw_sha256": "4c308c19ad840143683d2be81385086ba7b96cf56e82e204e885d889e8677ce9",
+          "stored_bytes": 12293,
+          "stored_sha256": "82ef2931aa826e92af7bf14082d55d183b8900327cf7f905e1a7c5c441cdb7c1"
+        },
+        {
+          "file": "recovery-3.log.part0009.gz",
+          "raw_offset": 2359296,
+          "raw_bytes": 262144,
+          "raw_sha256": "d98d41d718183b9f931e86d3d7d3a84f1a3cdc8ac42f3cc8735432a41ab2df88",
+          "stored_bytes": 10904,
+          "stored_sha256": "c8de6d531f22da46a2a77d9ba3a59ac6538de63fc5143f4d50ec7d913c15d821"
+        },
+        {
+          "file": "recovery-3.log.part0010.gz",
+          "raw_offset": 2621440,
+          "raw_bytes": 262144,
+          "raw_sha256": "fe37bd63239cd9112fd6c8c56b77eaedbe3d75cd02ef523fe8847828d09f2e2d",
+          "stored_bytes": 13899,
+          "stored_sha256": "cdf7af98f688d835f91296118e6190aeff9d377fd9eac48c1853114fc37d83ff"
+        },
+        {
+          "file": "recovery-3.log.part0011.gz",
+          "raw_offset": 2883584,
+          "raw_bytes": 262144,
+          "raw_sha256": "a7180558dbbe90a30c7be9cb88e1fc720dea00348b8c04045b5cea75a344f52c",
+          "stored_bytes": 13339,
+          "stored_sha256": "63fd3ee8916b862e3c606eea90f4ec345c463731178923719d8fcebfe7e1d5c7"
+        },
+        {
+          "file": "recovery-3.log.part0012.gz",
+          "raw_offset": 3145728,
+          "raw_bytes": 262144,
+          "raw_sha256": "676ce541b88d9ea2f6daf605b3a4fba83a5735c8e22354cb5da01d39159fe38a",
+          "stored_bytes": 11158,
+          "stored_sha256": "036de9ac39406bdaff63bc40c28b0edbb33e8b5bc661e19fd225302db0302ca0"
+        },
+        {
+          "file": "recovery-3.log.part0013.gz",
+          "raw_offset": 3407872,
+          "raw_bytes": 262144,
+          "raw_sha256": "dd608571096db6e5a23ff2b37e912f6c652c85d8f3803ff2ab589c99ff6237e2",
+          "stored_bytes": 10933,
+          "stored_sha256": "2eb3ae69aea3cd7dca8807dc88eb7f3e1d7f29d000f483d7e5f321a5bd2e6881"
+        },
+        {
+          "file": "recovery-3.log.part0014.gz",
+          "raw_offset": 3670016,
+          "raw_bytes": 262144,
+          "raw_sha256": "ed1506c512f5f6e906a686731442fb9fc8430b6d955b50b447b1e364016bb2c2",
+          "stored_bytes": 12437,
+          "stored_sha256": "ac0a70368e02f07624a1c5af2ee7fd19a6a96c043239cee35dd0bd2230d02623"
+        },
+        {
+          "file": "recovery-3.log.part0015.gz",
+          "raw_offset": 3932160,
+          "raw_bytes": 262144,
+          "raw_sha256": "1122c1c8d6328bc1d9eeddaa5d507ecd553c08aabb4cb04c2f9745f13f146698",
+          "stored_bytes": 10930,
+          "stored_sha256": "8cbb2acc31984cdf10f2f67b569a2a826f4cd50fc85380cc93ebc0ae97729841"
+        },
+        {
+          "file": "recovery-3.log.part0016.gz",
+          "raw_offset": 4194304,
+          "raw_bytes": 262144,
+          "raw_sha256": "14de33863154e52d640d4d0a30055c4e3648f735e00c416fc99bd9fca46f3c64",
+          "stored_bytes": 10858,
+          "stored_sha256": "b44cd806b7616144d75a0149589edaf126e401535c8e9966fefb35e22834b43a"
+        },
+        {
+          "file": "recovery-3.log.part0017.gz",
+          "raw_offset": 4456448,
+          "raw_bytes": 262144,
+          "raw_sha256": "541ff58eb0fa512f69854417fac466729d0d0fd9df6fad21f63b47f0ea09dd13",
+          "stored_bytes": 13524,
+          "stored_sha256": "79ed003e90091f958c69502a898dd411d0cab07deaf392461fb7e73712c837c0"
+        },
+        {
+          "file": "recovery-3.log.part0018.gz",
+          "raw_offset": 4718592,
+          "raw_bytes": 262144,
+          "raw_sha256": "f3a11145606f0b732822f2e637d300913ba591ba086916201765233cc65e2fb0",
+          "stored_bytes": 10969,
+          "stored_sha256": "3b1d07d99aa182831ce9188451def98cb18a47d2c28bca9260d0446690a1e15d"
+        },
+        {
+          "file": "recovery-3.log.part0019.gz",
+          "raw_offset": 4980736,
+          "raw_bytes": 262144,
+          "raw_sha256": "daa25f1d3e6d0a802e44f1bf0512474a89e22ea130d2e5cf29ae7a5e73602463",
+          "stored_bytes": 13344,
+          "stored_sha256": "3f1b08bdcb8c712daee62084d24c1ce93e07fe808dd830b6c07a8bc05690d059"
+        },
+        {
+          "file": "recovery-3.log.part0020.gz",
+          "raw_offset": 5242880,
+          "raw_bytes": 262144,
+          "raw_sha256": "8174d05fd227f590a503175232fedc5284ee44dd72c55ae4dcc2e630d89fe2b4",
+          "stored_bytes": 12999,
+          "stored_sha256": "ae4c4bf4c7155869b8115bf6b8d33d27f5e34702269cbd075711aa128de7433c"
+        },
+        {
+          "file": "recovery-3.log.part0021.gz",
+          "raw_offset": 5505024,
+          "raw_bytes": 262144,
+          "raw_sha256": "45364862661a5a56564dffd48292c3e7e64e232c5ff634358559231d03f817f6",
+          "stored_bytes": 11927,
+          "stored_sha256": "ca3ddd909dc2c175035fce0977ca662a80700563ea0fcc04349e366dab577baf"
+        },
+        {
+          "file": "recovery-3.log.part0022.gz",
+          "raw_offset": 5767168,
+          "raw_bytes": 262144,
+          "raw_sha256": "021f955677be235da9cc2f89a54775b4af32a516007967510cb62dbba77fc2ff",
+          "stored_bytes": 9797,
+          "stored_sha256": "9786d63de429613c9201f5e5703f2bc3996b533581e6b9813e2a3762d91f64a2"
+        },
+        {
+          "file": "recovery-3.log.part0023.gz",
+          "raw_offset": 6029312,
+          "raw_bytes": 262144,
+          "raw_sha256": "b3fcfe6ea9daaf1b866ff2c1dece51da32a08665acf60e1f3425dfd676df1778",
+          "stored_bytes": 11946,
+          "stored_sha256": "7e29c1c844f2dc90b742dc88e374f18f8606044d46f51a999343fa2aa0d7784a"
+        },
+        {
+          "file": "recovery-3.log.part0024.gz",
+          "raw_offset": 6291456,
+          "raw_bytes": 262144,
+          "raw_sha256": "fc1b6d29414c4537c30642e370bf92ef47292b7a4a8e3d95108de3c4c95c8ca1",
+          "stored_bytes": 11828,
+          "stored_sha256": "81fbfc742dd3205d1837be9c7f8941f18a78544ccf3d19dfc9e580000067eaa6"
+        },
+        {
+          "file": "recovery-3.log.part0025.gz",
+          "raw_offset": 6553600,
+          "raw_bytes": 262144,
+          "raw_sha256": "5c0308b7237c4cf46502470279db56f98e9f02a7d7caf79076c98adf8b82970a",
+          "stored_bytes": 11326,
+          "stored_sha256": "832903726988b616090251b21f1f0d6fe7ca4e566c0308a5f54ae7cbb651eae1"
+        },
+        {
+          "file": "recovery-3.log.part0026.gz",
+          "raw_offset": 6815744,
+          "raw_bytes": 262144,
+          "raw_sha256": "db8b4876e0d7dd7d39cd2daba0087c08139885689251c209596fba146e5ed9e3",
+          "stored_bytes": 15650,
+          "stored_sha256": "035a247f75e80dc0e668165e5369e927e30d1af629191331a316348c0fe0ffb9"
+        },
+        {
+          "file": "recovery-3.log.part0027.gz",
+          "raw_offset": 7077888,
+          "raw_bytes": 262144,
+          "raw_sha256": "5f5a47fe76eba00818435ac48c65d9330e9a7a909319a1e0d7427c12e8db3cae",
+          "stored_bytes": 16906,
+          "stored_sha256": "7b4beca690b50fd12b79f3597c8cd1b2f4bf6b5a5896634bdc3d2863d87856e0"
+        },
+        {
+          "file": "recovery-3.log.part0028.gz",
+          "raw_offset": 7340032,
+          "raw_bytes": 262144,
+          "raw_sha256": "725e809bebaa352a02cea6d1a9bc70220218ed6d874f2fcbfdd756b924f12201",
+          "stored_bytes": 12540,
+          "stored_sha256": "a4ef274bb66a86551f8a6d8a125a323ad4a79ec3f32d36a431d81f5b5485c58a"
+        },
+        {
+          "file": "recovery-3.log.part0029.gz",
+          "raw_offset": 7602176,
+          "raw_bytes": 262144,
+          "raw_sha256": "24ace33b0c75b30ab00333fc2e250219ec9611be602fac6534db9101e9e4f610",
+          "stored_bytes": 11203,
+          "stored_sha256": "bd35e3f85f6b6e715b271e0fbbad7ad220438eed92939a7ed87c24107dafe48c"
+        },
+        {
+          "file": "recovery-3.log.part0030.gz",
+          "raw_offset": 7864320,
+          "raw_bytes": 262144,
+          "raw_sha256": "6b84099a77c97a62f1bcbd36ca2719ce27e8853ca3f54eb533371f05f89da39a",
+          "stored_bytes": 9985,
+          "stored_sha256": "0c352770479c7b7abab6fe55bb810f3af8049e1c6d4c1879753a18780c9a3542"
+        },
+        {
+          "file": "recovery-3.log.part0031.gz",
+          "raw_offset": 8126464,
+          "raw_bytes": 262144,
+          "raw_sha256": "51a772cc088ed3c92ed412817282d54319ad3668446b81fb307ef9a2047bb480",
+          "stored_bytes": 11134,
+          "stored_sha256": "6d4cd0e905aa7db3f5eef7227cec5512bd006c586547578fa53272a39976277b"
+        },
+        {
+          "file": "recovery-3.log.part0032.gz",
+          "raw_offset": 8388608,
+          "raw_bytes": 262144,
+          "raw_sha256": "ef70933891ba00515b4560e14eba2d7f73a76a63587915832e8e1a130fe3e1a4",
+          "stored_bytes": 9359,
+          "stored_sha256": "4532914a6e481eb54d098359faf53629fd72470c1efc4989c4abefbc3f36b1b7"
+        },
+        {
+          "file": "recovery-3.log.part0033.gz",
+          "raw_offset": 8650752,
+          "raw_bytes": 262144,
+          "raw_sha256": "45eac76cdd2c2c964c038f872bcb13f3e2b4ea5a77a0947862d3536c6eef2f81",
+          "stored_bytes": 11381,
+          "stored_sha256": "e20f2aea67805efd08917035c199d2fb83a596c01c6dda0d4b39d0eff87e5691"
+        },
+        {
+          "file": "recovery-3.log.part0034.gz",
+          "raw_offset": 8912896,
+          "raw_bytes": 262144,
+          "raw_sha256": "8e545cb3061174f0ef087986a670c37a7d953b2c3c5f578883c84e8218f67ad1",
+          "stored_bytes": 12591,
+          "stored_sha256": "768243bfcfe69428102009eec9aa11ada11aa3f95d59bec51c3ae5a0fe42ad4d"
+        },
+        {
+          "file": "recovery-3.log.part0035.gz",
+          "raw_offset": 9175040,
+          "raw_bytes": 262144,
+          "raw_sha256": "8f6a01a1c4220e98d672cc307029736ed641d12dbe8fe272808a404b85e8c362",
+          "stored_bytes": 13247,
+          "stored_sha256": "e90a52d61d61ef03a2eb520154bfdd8ddc73da77adbc28d8f665d1060b3230be"
+        },
+        {
+          "file": "recovery-3.log.part0036.gz",
+          "raw_offset": 9437184,
+          "raw_bytes": 262144,
+          "raw_sha256": "2ca0bc726acbf97dd8461e71c54e959b07cbe25caf0e720f55d505c9ef0ce1e1",
+          "stored_bytes": 13159,
+          "stored_sha256": "9ae4f6dfaa07496082f3477a3c74f9819017a3bab91c3a53c84322412bbe39a2"
+        },
+        {
+          "file": "recovery-3.log.part0037.gz",
+          "raw_offset": 9699328,
+          "raw_bytes": 262144,
+          "raw_sha256": "c0dc0077f99b2086fe49e047ef8b937a3f6f04edac29f164d67d9517d9edfa09",
+          "stored_bytes": 13400,
+          "stored_sha256": "868e5f50efcf4e1415dd281317d29e137c3281ce8f44a524934dbc2c9d508817"
+        },
+        {
+          "file": "recovery-3.log.part0038.gz",
+          "raw_offset": 9961472,
+          "raw_bytes": 262144,
+          "raw_sha256": "3fdfb360f01beb9bc0cf5ee69657c297db2b00d8b61d3119eb0a5270046f8843",
+          "stored_bytes": 13539,
+          "stored_sha256": "eb9d882ee89cda7fd721533012c344c5bd59f3e3d73c174d8f21042b78b31267"
+        },
+        {
+          "file": "recovery-3.log.part0039.gz",
+          "raw_offset": 10223616,
+          "raw_bytes": 262144,
+          "raw_sha256": "d4b9832ed4e216ffa2ac3c364d977e7d0cdae3654ba618ff662ac5e748dc6b8e",
+          "stored_bytes": 13522,
+          "stored_sha256": "2b4c22be5df734d2f909f68b9f4b9032d329057f7247e69a5f332b4f265cf677"
+        },
+        {
+          "file": "recovery-3.log.part0040.gz",
+          "raw_offset": 10485760,
+          "raw_bytes": 262144,
+          "raw_sha256": "1b3cc5daac6584218659d97527b34401bb317817c98a8f706d9398fcb4de00e6",
+          "stored_bytes": 13280,
+          "stored_sha256": "841e7a5148ef9838cdb09cbfaedca0a02e73906e739aeaa1f16837fe60804c18"
+        },
+        {
+          "file": "recovery-3.log.part0041.gz",
+          "raw_offset": 10747904,
+          "raw_bytes": 262144,
+          "raw_sha256": "f6ba24be43cdbf7740bef2bc3d63961c84bd9eb763cc984f3bf077cab745ff3f",
+          "stored_bytes": 13004,
+          "stored_sha256": "b3b32f2c2a37131d8b147cea20d6d76615ebd1d71fd9bc4df1edcbf0ac60e893"
+        },
+        {
+          "file": "recovery-3.log.part0042.gz",
+          "raw_offset": 11010048,
+          "raw_bytes": 262144,
+          "raw_sha256": "bb3444b3175b3586e665ab64fab9f2cf515a47559ebf299228380f219c86f6d3",
+          "stored_bytes": 13359,
+          "stored_sha256": "71632024ecaaee136dfabaa1844427f8f2d2788159a03fe9a9729a888e0b4acf"
+        },
+        {
+          "file": "recovery-3.log.part0043.gz",
+          "raw_offset": 11272192,
+          "raw_bytes": 262144,
+          "raw_sha256": "eb4a098a2af103de6b97b0bbef57581e6faf749c6f05b0496b9a628946b8bc81",
+          "stored_bytes": 13475,
+          "stored_sha256": "e90a3ccb85ce2f7c34b6f3911b2e776819efea8826be27238212d66f379bfb76"
+        },
+        {
+          "file": "recovery-3.log.part0044.gz",
+          "raw_offset": 11534336,
+          "raw_bytes": 262144,
+          "raw_sha256": "ce8f9d0d8aee04ff796022ac18e892d9166f79253aae86a23dad6ae6fda0469b",
+          "stored_bytes": 13546,
+          "stored_sha256": "fe9c18f647197ad1ce4eb0c56e2daee38f834cbf1ab1a70eb09cb46d13d559a8"
+        },
+        {
+          "file": "recovery-3.log.part0045.gz",
+          "raw_offset": 11796480,
+          "raw_bytes": 262144,
+          "raw_sha256": "631bb14aaba90cf148aa54a691c968737b4a777e7701e9aa98d5507c836bc095",
+          "stored_bytes": 10749,
+          "stored_sha256": "d7094f34b4ee1821f88790fbe5dc3f35897fac3f187313c13596171de2ea3904"
+        },
+        {
+          "file": "recovery-3.log.part0046.gz",
+          "raw_offset": 12058624,
+          "raw_bytes": 262144,
+          "raw_sha256": "46db3603901864a5e072f0b51d81fc3e218c3c7a58f28a3e5a1dbef38cbd60fa",
+          "stored_bytes": 11317,
+          "stored_sha256": "a317cef6a16851c017684354f59bc52a6da172eaf71498b40cab4b1f62c0064d"
+        },
+        {
+          "file": "recovery-3.log.part0047.gz",
+          "raw_offset": 12320768,
+          "raw_bytes": 262144,
+          "raw_sha256": "e0c8badb2f570e6624aa49451fc88adb0ff3b18cb490f211bf561b4b90ffb151",
+          "stored_bytes": 11579,
+          "stored_sha256": "e7dd15e939ce4ace2eae4272993cc0e8c3c8489aee88203a8bb3b18e82304d3d"
+        },
+        {
+          "file": "recovery-3.log.part0048.gz",
+          "raw_offset": 12582912,
+          "raw_bytes": 247514,
+          "raw_sha256": "8a5a66e97b3c3165122017dd14fdfa44307317344d8dc5293c853bb1bdfb2c00",
+          "stored_bytes": 14006,
+          "stored_sha256": "0c086b0b62865dcb00262211fe50e448969e776e99c44b4e0dced87785a6ede8"
+        }
+      ],
+      "reconstruction": "Concatenate individually decompressed parts in ascending raw_offset order."
+    }
+  },
+  "advisory_database_after_check": {
+    "commit": "c5d0516f42507460e57f18636b3dccc07e4344cb",
+    "tree": "2c64a2ae782e2c42d238bcc867704dcf2101ec20"
+  }
+}

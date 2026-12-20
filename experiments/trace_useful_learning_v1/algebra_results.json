@@ -1,0 +1,49 @@
+{
+  "absolute_tolerance": 1e-09,
+  "alpha_spending_arithmetic": {
+    "finite_spent": 0.04999500049995001,
+    "hoeffding_radius_n100_alpha005": 0.24477468306808164,
+    "remaining_infinite_tail": 4.999500049995001e-06,
+    "schedule": "alpha_t = delta / (t * (t + 1)), t >= 1",
+    "scope": "Arithmetic only; no evaluation independence or empirical calibration claim",
+    "total_risk_budget": 0.05,
+    "trials": 10000
+  },
+  "derived_extension": "Weighted real-valued RLS; not an added V1 wire behavior",
+  "exact_q48_shard_and_action_permutation_equalities": "pass",
+  "max_abs_residuals": {
+    "new_key_residual": 1.4876988529977098e-14,
+    "protected_key_residual": 3.763593582101457e-14,
+    "q48_decoded_solver_difference": 4.996003610813204e-16,
+    "unregularized_bias_merge_difference": 0.0,
+    "weighted_rls_batch_difference": 9.992007221626409e-16,
+    "weighted_rls_permutation_difference": 1.27675647831893e-15
+  },
+  "mean_weights_counterexample": {
+    "absolute_difference": 0.41414141414141437,
+    "client_a_slope": 0.6666666666666666,
+    "client_b_slope": 1.7777777777777777,
+    "equal_sample_mean_slope": 1.222222222222222,
+    "pooled_single_prior_slope": 1.6363636363636365
+  },
+  "native_contract": "HeadStatisticsV1: Q24 inputs, Q48 unit-weight moments, appended Q24(1) bias",
+  "normal_residual_bound": {
+    "gap_equals_residual_inverse_quadratic_form": true,
+    "integer_bound_denominator": "Q24**5 * lambda_q24",
+    "objective_gap": 4.652533813706773,
+    "q72_residual": [
+      "-24890806857775406120960",
+      "-12051873193579790729216"
+    ],
+    "requires": "Positive ridge on every coefficient, including bias",
+    "scope": "Exact rational scalar-action oracle; not a call to the native solver",
+    "upper_gap_f64_outward": 137.17925687175662
+  },
+  "numpy_version": "2.3.5",
+  "python_version": "3.12.16",
+  "schema": "hepta.trace-useful-learning.algebra.v1",
+  "scope": "Offline algebra sanity checks, not native execution, learning efficacy, or speed evidence",
+  "script_sha256": "98ebcef889ea2e759f953148cff11c76483a627d60acd7629ef40ca722f56769",
+  "seed_count": 32,
+  "status": "pass"
+}

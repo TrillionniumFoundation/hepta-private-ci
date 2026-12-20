@@ -6,6 +6,14 @@
 
 #![forbid(unsafe_code)]
 
+mod cell_ridge_artifact;
+pub use cell_ridge_artifact::CellRidgeArtifactErrorV1;
+pub use cell_ridge_artifact::CellRidgeArtifactPinV1;
+pub use cell_ridge_artifact::CellRidgeArtifactV1;
+pub use cell_ridge_artifact::LoadedCellRidgeArtifactV1;
+pub use cell_ridge_artifact::load_cell_ridge_artifact_v1;
+pub use cell_ridge_artifact::publish_cell_ridge_artifact_v1;
+
 // `CanonicalRunOutcomeV1` intentionally keeps its bounded ready envelope inline.
 // Boxing that public product boundary would add heap allocation and break the
 // stable API solely to satisfy a size heuristic; the enum is constructed once

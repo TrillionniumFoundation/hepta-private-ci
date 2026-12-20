@@ -1,0 +1,282 @@
+{
+  "all_1495_examples_for_both_models_preserved": true,
+  "assertions_or_fixture_bytes_changed": false,
+  "binary_sha256": "c894702ff920dafba90d476a19f93029a7b7098e16a379994ff24b7cda593960",
+  "binary_unchanged": true,
+  "build_source_sha256": "b3c3b571f70194c0f8095df824672633dc4bf55d3193a1dc5e141b994b4cc09f",
+  "executor_clock_utc": "2026-12-20T00:53:11.988806+00:00",
+  "full_hosted_matrix_rerun": false,
+  "host_alias": "desktop",
+  "maximum_attempts": 2,
+  "nextest_runner_used": false,
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "production_activation": false,
+  "python_version": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "result": "PASS",
+  "schema": "frozen-native-parity-execution-v1",
+  "task_date": "2026-12-19 America/New_York",
+  "test_timeout_seconds": 60,
+  "tests": [
+    {
+      "attempt": 1,
+      "child_system_seconds": 0.014999,
+      "child_user_seconds": 19.49471,
+      "command": [
+        "/tmp/hepta-native-parity-20261219-5f90a61e/hcsn-qvi-trained-predictions",
+        "frozen_actual_training_predictions_are_measured_after_native_export",
+        "--exact",
+        "--nocapture",
+        "--test-threads",
+        "1"
+      ],
+      "exactly_one_test_passed": true,
+      "exit_code": 0,
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "\nrunning 1 test\ntest frozen_actual_training_predictions_are_measured_after_native_export ... HCSN_TRAINED_PARITY {\"model\":\"trained_raw\",\"examples\":1495,\"max_logit_error\":0.000020798746762640263,\"rms_logit_error\":0.000003003749288207244,\"argmax_disagreements\":0,\"native_correct\":1135,\"torch_correct\":1135,\"maximum_mass_error\":0.0000000000000033306690738754696,\"seconds\":9.795944808,\"precision\":\"native-f64-versus-retained-torch-f32\"}\nHCSN_TRAINED_PARITY {\"model\":\"trained_anchored_folded\",\"examples\":1495,\"max_logit_error\":0.0001210438408669745,\"rms_logit_error\":0.000023288104643926707,\"argmax_disagreements\":0,\"native_correct\":1357,\"torch_correct\":1357,\"maximum_mass_error\":0.0000000000000033306690738754696,\"seconds\":9.71117901,\"precision\":\"native-f64-versus-retained-torch-f32\"}\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.51s\n\n",
+      "stdout_sha256": "04cdee21733b792d10fe29cd23dfcff116914fc9e55f27a88668f78ecf0917d8",
+      "wall_seconds": 19.51134639326483
+    }
+  ],
+  "process_status": {
+    "at_unix_ms": 1797727992056,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a290efd004-774e-a5e8",
+    "launch_nonce": "049411839996bb061e151ea170251b60",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 2294,
+        "stored": 2294
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "transfer_manifest": {
+    "binary_sha256": "c894702ff920dafba90d476a19f93029a7b7098e16a379994ff24b7cda593960",
+    "binary_size": 2178824,
+    "compressed_sha256": "6f2a5f0265dd6852e2cd839c8514d1850d1ce12777341c7133ca3eb4b6101108",
+    "compressed_size": 665956,
+    "part_sha256": [
+      "91a0ca70f6d5938229f33d6a33e684754b3f3038fe4472a9bdcf8985a9105f36",
+      "8ad69ffe3993edbc8922a06750e4ce4fa68a20f75846db7ae696f3712f06b47c",
+      "1180157dd816e911608be80c868fa56f424bb62676055e2f5e7fb48529e8debf",
+      "ad6a03f5e2e602d46c1dd12e412e81b799fd64f8b9ce510a58f255f2e7ba9ad7",
+      "f5e4bde05163e4fc8a5cf0061e523df4d87905d991008f3a84519ba2c0ba6225",
+      "8ebb240fc30a969a60491ad2eb3a51ba8364fcbe593f22c4d4fb69552072694d",
+      "98c3330c58dd5dac389b4b8792cd32f7304ddb3cbd8900bdc37f51d647c2b261",
+      "b3105c12869944ba46c0377fdac422346d3c6eb0ab6b0671a0527cc3f036fc8c",
+      "e047a8671e3d75503507dddb6fd6d5111dddc1e449713befd28966453703bb5e",
+      "076520956c7287a48947cf50457e62663d11f74b5227ab6c38676ac7dfdf746e",
+      "af4fb827bb5f76374a586e1c1b82e122f7dfad814c88c3aafb5b3dbb75cbaf1a",
+      "990cee7b9faec7b1accdf641e07b15e9b7e3360d1c6745437d71aa654b094ac2",
+      "ae8e112793551b85765eb078c88744be43a67f44526cfa540a1a24616d6cd1b9",
+      "213bc4b6b564fe3bc42a1f7528c584d7f9b008fcf323a15b031589c3adeed0ca",
+      "d15a506b48870a8024e64710106eb1987c18390bc860760fd351a0c221c2c285",
+      "d9091b90813bef86446c46ee0875090a6a84bc296ae1089f86c483f3ce6ba644",
+      "6a0bda25c6247789cf9c2a95d9a98db0fd8db5c392bcfbc3318f3f5f6a9aa07b",
+      "f8c6311e596109cd1a1e8c0bfb7d4156234000aa99c0c19c9636dafeee8e1942",
+      "77ea1d13fbd9121d8405b2481afb2a1e57018697335363ad24d2f4197f5ea970",
+      "e658e10955dcae88d80f38033e917a4e14b297ecbafa25542d395bbc6dc10107",
+      "924ae2d06cc9f006f0ecc86aa6402002eb0210797fe74ac5a4593a95420dcb7e"
+    ],
+    "build_source_sha256": "b3c3b571f70194c0f8095df824672633dc4bf55d3193a1dc5e141b994b4cc09f",
+    "source_binary": "/workspace/scratch/5f90a61e491c/.toolchain/target-native-learning/debug/deps/hcsn_qvi_trained_predictions-c5b0349ef7575592"
+  },
+  "transfer_reconciliation": {
+    "original_part_1_launch_state": "launch_unknown",
+    "verification_before_reconciliation": {
+      "all_verified": false,
+      "parts": [
+        {
+          "actual": "91a0ca70f6d5938229f33d6a33e684754b3f3038fe4472a9bdcf8985a9105f36",
+          "index": 0,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": null,
+          "index": 1,
+          "matches": false,
+          "present": false
+        },
+        {
+          "actual": "1180157dd816e911608be80c868fa56f424bb62676055e2f5e7fb48529e8debf",
+          "index": 2,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "ad6a03f5e2e602d46c1dd12e412e81b799fd64f8b9ce510a58f255f2e7ba9ad7",
+          "index": 3,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "f5e4bde05163e4fc8a5cf0061e523df4d87905d991008f3a84519ba2c0ba6225",
+          "index": 4,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "8ebb240fc30a969a60491ad2eb3a51ba8364fcbe593f22c4d4fb69552072694d",
+          "index": 5,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "98c3330c58dd5dac389b4b8792cd32f7304ddb3cbd8900bdc37f51d647c2b261",
+          "index": 6,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "b3105c12869944ba46c0377fdac422346d3c6eb0ab6b0671a0527cc3f036fc8c",
+          "index": 7,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "e047a8671e3d75503507dddb6fd6d5111dddc1e449713befd28966453703bb5e",
+          "index": 8,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "076520956c7287a48947cf50457e62663d11f74b5227ab6c38676ac7dfdf746e",
+          "index": 9,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "af4fb827bb5f76374a586e1c1b82e122f7dfad814c88c3aafb5b3dbb75cbaf1a",
+          "index": 10,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "990cee7b9faec7b1accdf641e07b15e9b7e3360d1c6745437d71aa654b094ac2",
+          "index": 11,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "ae8e112793551b85765eb078c88744be43a67f44526cfa540a1a24616d6cd1b9",
+          "index": 12,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "213bc4b6b564fe3bc42a1f7528c584d7f9b008fcf323a15b031589c3adeed0ca",
+          "index": 13,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "d15a506b48870a8024e64710106eb1987c18390bc860760fd351a0c221c2c285",
+          "index": 14,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "d9091b90813bef86446c46ee0875090a6a84bc296ae1089f86c483f3ce6ba644",
+          "index": 15,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "6a0bda25c6247789cf9c2a95d9a98db0fd8db5c392bcfbc3318f3f5f6a9aa07b",
+          "index": 16,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "f8c6311e596109cd1a1e8c0bfb7d4156234000aa99c0c19c9636dafeee8e1942",
+          "index": 17,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "77ea1d13fbd9121d8405b2481afb2a1e57018697335363ad24d2f4197f5ea970",
+          "index": 18,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "e658e10955dcae88d80f38033e917a4e14b297ecbafa25542d395bbc6dc10107",
+          "index": 19,
+          "matches": true,
+          "present": true
+        },
+        {
+          "actual": "924ae2d06cc9f006f0ecc86aa6402002eb0210797fe74ac5a4593a95420dcb7e",
+          "index": 20,
+          "matches": true,
+          "present": true
+        }
+      ]
+    },
+    "repair_process_status": {
+      "at_unix_ms": 1797727858737,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a290ee29c9-774e-a5d0",
+      "launch_nonce": "d29a930acb375260113aa68beb5938d5",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 176,
+          "stored": 176
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "repair_stdout": "{\"bytes\": 32768, \"index\": 1, \"schema\": \"native-parity-binary-transfer-part-v1\", \"sha256\": \"8ad69ffe3993edbc8922a06750e4ce4fa68a20f75846db7ae696f3712f06b47c\", \"verified\": true}\n",
+    "final_full_compressed_and_binary_identity_verified_by_runner": true
+  }
+}

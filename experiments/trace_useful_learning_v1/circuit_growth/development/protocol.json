@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.controlled-circuit-growth.v1",
+  "seeds": [
+    7011,
+    7013
+  ],
+  "development_seeds": [
+    7011,
+    7013
+  ],
+  "scenarios": [
+    "piecewise_stationary",
+    "piecewise_to_linear",
+    "linear_noise_control"
+  ],
+  "rounds": 8,
+  "change_after_round": 4,
+  "max_leaves": 4,
+  "features": 6,
+  "outputs": 2,
+  "train_users_per_round": 24,
+  "rolling_train_rounds": 2,
+  "rows_per_user": 8,
+  "validation_users_per_window": 2048,
+  "final_users_per_panel": 256,
+  "split_axes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "split_training_quantiles": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "minimum_child_training_rows": 24,
+  "ridge_lambda_each_leaf": 1.0,
+  "maximum_training_candidates_per_policy_round": 64,
+  "complexity_penalty_per_extra_leaf": 0.025,
+  "penalty_units": "dimensionless design proxy, not seconds, energy or currency",
+  "loss": "mean coordinatewise squared error clipped to [0,1], then mean within user",
+  "study_delta": 0.05,
+  "maximum_gated_proposals_per_study": 24,
+  "gate_alpha": 0.0020833333333333333,
+  "gate_acceptance_margin": 1e-10,
+  "gate": "paired empirical-Bernstein LCB; unbiased user variance; width 2; fresh windows",
+  "gate_scope": "candidate vs current-round refitted baseline; one seed/scenario only",
+  "retention_gate": false,
+  "refit_is_gated": false,
+  "final_panels": [
+    "current_task",
+    "old_piecewise_task",
+    "new_axis_task"
+  ],
+  "comparison_budget": "same rolling training rows and at most four leaves; actual costs retained",
+  "test_selection": "no test observations used until all eight rounds finish",
+  "authority": "offline_synthetic_research_no_chain_gate_no_publication_permission"
+}
