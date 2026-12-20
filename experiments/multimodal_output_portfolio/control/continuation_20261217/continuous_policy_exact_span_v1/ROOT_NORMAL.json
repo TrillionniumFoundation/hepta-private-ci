@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.exact-span.root-normal.v1",
+  "request": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -S -B -u /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_exact_span_v1/solve_span.py /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_exact_span_v1/INPUT.json 884f167c7585db813d6277d57e428ca534fddfa39e213dbdf0f9ca8c256ffd71",
+    "workdir": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_exact_span_v1",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 4000
+  },
+  "terminal": {
+    "chunk_id": "1a1253",
+    "wall_time_seconds": 0.652946131,
+    "exit_code": 0,
+    "original_token_count": 42,
+    "output": "{\"complete\": true, \"rank\": 18, \"span_proved\": true, \"bytes\": 5655, \"sha256\": \"28857ad6b9bfc491e81378325f2b0b912f71a30e223ab948c0563f7e92f7f5d3\", \"operations\": 26622}\n"
+  },
+  "environment_metadata": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "a17c15",
+      "wall_time_seconds": 0.109497257,
+      "exit_code": 0,
+      "original_token_count": 105,
+      "output": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]\nnumpy 2.3.5 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/__init__.py\nscipy 1.17.0 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/__init__.py\nsympy 1.14.0 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/sympy/__init__.py\n"
+    }
+  },
+  "scientific_scope": "Finite exact rational span and original-coordinate equality check only"
+}

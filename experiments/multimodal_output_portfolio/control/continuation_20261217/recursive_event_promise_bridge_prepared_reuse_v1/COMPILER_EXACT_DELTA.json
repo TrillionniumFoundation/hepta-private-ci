@@ -1,0 +1,150 @@
+{
+  "schema": "hepta.promise-prepared-reuse.exact-delta.v1",
+  "before": {
+    "bytes": 33118,
+    "sha256": "90e8188ec6ff6d9e7a893e72c7d09bb2dafc43b0571a90e13c442bf300743eec",
+    "git_blob": "d497427a7212ad777859c058e8edf7d24b91065d"
+  },
+  "after": {
+    "bytes": 39576,
+    "sha256": "7fba0ec3197ac458424a39f7aadd47df491e1b2d5abc78b05690880423bfbe19",
+    "git_blob": "cbe39d26a1f4d3c6ed4c7586ba6036fca156ef52"
+  },
+  "groups": [
+    {
+      "label": "preparation_identity_separate_from_unchanged_scientific_schema",
+      "before": "SCHEMA = \"hepta.fixed677d.recursive-promise-catalog.v2\"\n",
+      "after": "SCHEMA = \"hepta.fixed677d.recursive-promise-catalog.v2\"\nPREPARATION_SCHEMA = \"hepta.fixed677d.promise-dataset-preparation.v1\"\n",
+      "preimage": {
+        "bytes": 33118,
+        "sha256": "90e8188ec6ff6d9e7a893e72c7d09bb2dafc43b0571a90e13c442bf300743eec",
+        "git_blob": "d497427a7212ad777859c058e8edf7d24b91065d"
+      },
+      "postimage": {
+        "bytes": 33188,
+        "sha256": "3def0320b917ca3cd3739d08fd550722073d147fa858cf93ccd932308c9386b3",
+        "git_blob": "c22792ffffe6ffc13fbe1bb071e16c9be78697e6"
+      }
+    },
+    {
+      "label": "one_immutable_family_preparation_and_visibility_keyed_public_paths",
+      "before": "def compile_family(columns, domain, root, probability_A, floors, visibility):\n    need(visibility in VISIBILITIES and 1 <= len(columns) <= 2\n         and len({c.column_id for c in columns}) == len(columns)\n         and len({c.root_frame for c in columns}) == 1\n         and all(c.physical_record == columns[0].physical_record for c in columns),\n         \"one_observed_family_and_same_physical_kernel\")\n    need(0 <= probability_A <= 1 and len(floors) == 4 and all(0 <= x <= 1 for x in floors),\n         \"declared_physical_probability_and_original_floors\")\n",
+      "after": "@dataclass(frozen=True)\nclass PreparedFamily:\n    preparation_id: str\n    domain: str\n    root: str\n    columns: tuple\n    original_kappa: tuple\n    probability_A_min: F\n    public_paths: tuple\n    private: object\n\n\ndef prepare_family(columns, domain, root, floors, p64, preparation_id):\n    \"\"\"The sole family constructor: exact private flow has no mixture/visibility input.\"\"\"\n    columns = tuple(columns)\n    need(1 <= len(columns) <= 2\n         and len({c.column_id for c in columns}) == len(columns)\n         and len({c.root_frame for c in columns}) == 1\n         and all(c.physical_record == columns[0].physical_record for c in columns),\n         \"one_observed_family_and_same_physical_kernel\")\n    need(0 < p64 <= 1 and (len(columns) == 2 or p64 == 1)\n         and len(floors) == 4 and all(0 <= x <= 1 for x in floors),\n         \"declared_physical_probability_and_original_floors\")\n    totals, edges = {}, {}\n    for column in columns:\n        for atom in column.atoms:\n            path = keyed_path(column, atom, VISIBILITIES[0], True)\n            add_path(totals, edges, path, atom.mass, atom.quality, atom.reward, column.column_id)\n    private = freeze(finish_rows(totals, edges))\n    public_paths = tuple((visibility, tuple(\n        tuple(keyed_path(column, atom, visibility) for atom in column.atoms)\n        for column in columns)) for visibility in VISIBILITIES)\n    return PreparedFamily(preparation_id, domain, root, columns, tuple(floors), p64,\n                          public_paths, private)\n\n\ndef compile_family(prepared, probability_A, visibility):\n    need(type(prepared) is PreparedFamily and visibility in VISIBILITIES,\n         \"prepared_family_and_exact_visibility_cache_key\")\n    columns, domain, root, floors = (prepared.columns, prepared.domain,\n                                     prepared.root, prepared.original_kappa)\n    need(prepared.probability_A_min <= probability_A <= 1\n         and (len(columns) == 2 or probability_A == 1), \"declared_error_to_A_family\")\n    paths_by_column = dict(prepared.public_paths)[visibility]\n",
+      "preimage": {
+        "bytes": 33188,
+        "sha256": "3def0320b917ca3cd3739d08fd550722073d147fa858cf93ccd932308c9386b3",
+        "git_blob": "c22792ffffe6ffc13fbe1bb071e16c9be78697e6"
+      },
+      "postimage": {
+        "bytes": 34690,
+        "sha256": "a2205cf5d0d2960079398d8b7b0af03d9af3973ed4bcfcb877f225d69d9e0fcf",
+        "git_blob": "daf315d1cfbfbbc406004f39d95a26b3ce48e85e"
+      }
+    },
+    {
+      "label": "public_accumulators_remain_fresh_per_law",
+      "before": "    public_totals, public_edges, private_totals, private_edges = {}, {}, {}, {}\n",
+      "after": "    public_totals, public_edges = {}, {}\n",
+      "preimage": {
+        "bytes": 34690,
+        "sha256": "a2205cf5d0d2960079398d8b7b0af03d9af3973ed4bcfcb877f225d69d9e0fcf",
+        "git_blob": "daf315d1cfbfbbc406004f39d95a26b3ce48e85e"
+      },
+      "postimage": {
+        "bytes": 34651,
+        "sha256": "16e762cdb99f76febba49b1f9f0bc8c09038641474580a3535e6c6abd4bd704b",
+        "git_blob": "04a23d93eb36ab027b23ee8748569e65570ae8b0"
+      }
+    },
+    {
+      "label": "same_order_public_atom_flow_with_prepared_paths",
+      "before": "    for column, weight in zip(columns, weights):\n        for atom in column.atoms:\n            private_path = keyed_path(column, atom, visibility, True)\n            add_path(private_totals, private_edges, private_path, atom.mass,\n                     atom.quality, atom.reward, column.column_id)\n            if not weight:\n                continue\n            path = keyed_path(column, atom, visibility)\n",
+      "after": "    for column, weight, paths in zip(columns, weights, paths_by_column):\n        need(len(paths) == len(column.atoms), \"prepared_complete_atom_paths\")\n        for atom, path in zip(column.atoms, paths):\n            if not weight:\n                continue\n",
+      "preimage": {
+        "bytes": 34651,
+        "sha256": "16e762cdb99f76febba49b1f9f0bc8c09038641474580a3535e6c6abd4bd704b",
+        "git_blob": "04a23d93eb36ab027b23ee8748569e65570ae8b0"
+      },
+      "postimage": {
+        "bytes": 34502,
+        "sha256": "c845713392a899cbe88ce940fbd85c5b6b1616979179330020647aa4165df884",
+        "git_blob": "c96e55a6b8f6e323466e303429ee17b11746e6eb"
+      }
+    },
+    {
+      "label": "reuse_validated_private_flow_independent_of_p_and_visibility",
+      "before": "    private = finish_rows(private_totals, private_edges)\n",
+      "after": "    private = prepared.private\n",
+      "preimage": {
+        "bytes": 34502,
+        "sha256": "c845713392a899cbe88ce940fbd85c5b6b1616979179330020647aa4165df884",
+        "git_blob": "c96e55a6b8f6e323466e303429ee17b11746e6eb"
+      },
+      "postimage": {
+        "bytes": 34476,
+        "sha256": "c5ef4a1789399fcd5cf1ccd56c31a74b4352ab9e6849be6ac0bbf960a3842716",
+        "git_blob": "1a6bdb84421a7b9475b256522319c37165a69187"
+      }
+    },
+    {
+      "label": "immutable_private_mapping_is_shared_without_mutable_backing_alias",
+      "before": "tuple(floors), visibility, freeze(public), freeze(private),\n",
+      "after": "tuple(floors), visibility, freeze(public), private,\n",
+      "preimage": {
+        "bytes": 34476,
+        "sha256": "c5ef4a1789399fcd5cf1ccd56c31a74b4352ab9e6849be6ac0bbf960a3842716",
+        "git_blob": "1a6bdb84421a7b9475b256522319c37165a69187"
+      },
+      "postimage": {
+        "bytes": 34468,
+        "sha256": "7552bf85f09c16ab103ed7d26cf8704f381e448c301ea9e9619ecea890d24067",
+        "git_blob": "4e71cb148e23219be4603577bbb4fb850a34ae8b"
+      }
+    },
+    {
+      "label": "split_dataset_admission_from_four_law_specific_catalog_compilations",
+      "before": "def compile_catalog(plan_raw, audit_raw, graph_inputs, visibility, probabilities=None):\n    \"\"\"Pure saved-data entry; the independent carrier supplies frozen full graph pins.\n    probabilities=None means the predeclared p64 endpoint; a supplied exact map is not fitted here.\n    This function never declares random-source uniformity or terminal truth established.\n    \"\"\"\n    need(visibility in VISIBILITIES and type(graph_inputs) is list and len(graph_inputs) == 22,\n         \"frozen_information_and_22_columns\")\n    need(type(audit_raw) is bytes and len(audit_raw) == 189110\n         and A.digest(audit_raw) == AUDIT_SHA256, \"original_actual_audit\")\n    audit = A.D.parse(audit_raw)\n    need(audit[\"status\"] == \"VERIFIED_DYADIC64_SAVED_LAWS\" and audit[\"deployment\"] is False,\n         \"saved_law_not_deployment\")\n    adapters = {d: A.EpisodePolicyAdapter(plan_raw, d) for d in (\"public_history\", \"actor_feature\")}\n    floor_rows = {(r[\"domain\"], r[\"root_public_key\"]): tuple(map(rat, r[\"original_kappa\"]))\n                  for r in audit[\"roots\"]}\n    need(len(floor_rows) == 16 and len(audit[\"roots\"]) == 16, \"all_original_32_per_domain_rows\")\n    if probabilities is not None:\n        need(type(probabilities) is dict and set(probabilities) == set(floor_rows),\n             \"one_predeclared_exact_probability_per_family\")\n    need(sum(len(raw) for raw, _ in graph_inputs) <= 88 << 20, \"all_graph_raw_bytes_cap\")\n    pool, grouped, identities = BytePool(), {}, []\n    for raw, pin in graph_inputs:\n        wrapper = pinned(raw, pin, 4 << 20)\n        domain, root = wrapper[\"domain\"], wrapper[\"policy_root_key_hex\"]\n        need((domain, root) in floor_rows, \"observed_public_root_not_context_oracle\")\n        row = adapters[domain].controller.roots[root]\n        column = decode_column(wrapper, identity(raw), row, domain, root, pool)\n        grouped.setdefault((domain, root), []).append(column)\n        identities.append(identity(raw))\n    need(set(grouped) == set(floor_rows), \"complete_two_domains_eight_roots\")\n    families, lookup, summary = {}, {}, []\n    for key in sorted(floor_rows):\n        domain, root = key\n        row = adapters[domain].controller.roots[root]\n        saved = {c.column_id: c for c in grouped[key]}\n        need(len(saved) == len(grouped[key]) == len(row[\"columns\"])\n             and set(saved) == {c[\"id\"] for c in row[\"columns\"]}, \"complete_original_support\")\n        columns = [saved[c[\"id\"]] for c in row[\"columns\"]]\n        p64 = rat(row[\"success_probability_A\"])\n        p = p64 if probabilities is None else rat(probabilities[key])\n        need(0 < p64 <= p <= 1 and (len(columns) == 2 or p == 1), \"declared_error_to_A_family\")\n        family = compile_family(columns, domain, root, p, floor_rows[key], visibility)\n        families[key] = family\n        observed_key = (domain, family.root_frame)\n        need(observed_key not in lookup, \"full_observed_root_unique\")\n        lookup[observed_key] = key\n        summary.append({\"domain\": domain, \"policy_root_key_hex\": root, \"family_id\": family.identity,\n            \"probability_A\": pair(p), \"original_kappa\": list(map(pair, family.original_kappa)),\n            \"root_quality\": list(map(pair, family.public[family.root_key].quality)),\n            \"root_values\": {name: list(map(pair, interval)) for name, interval in family.root_values},\n            \"public_states\": len(family.public), \"private_states\": len(family.private)})\n    binding = {\"schema\": SCHEMA, \"visibility\": visibility, \"plan_id\": A.PLAN_ID,\n               \"families\": [families[k].identity for k in sorted(families)]}\n    cid = A.digest(A.D.canonical(binding))\n    cohort = {}\n    for domain in (\"public_history\", \"actor_feature\"):\n        cohort[domain] = {}\n        for name in PROFILES:\n            vals = [dict(f.root_values)[name] for (d, _), f in families.items() if d == domain]\n            need(len(vals) == 8, \"eight_input_conditional_recursive_values\")\n            cohort[domain][name] = [pair(sum((v[side] for v in vals), F())/8) for side in (0, 1)]\n    record = {\"schema\": SCHEMA, \"catalog_id\": cid, \"families\": summary,\n              \"cohort_arithmetic_one_eighth_no_extra_R\": cohort,\n              \"input_graphs\": identities, \"global_prior\": [\"1\", \"8\"],\n              \"source_uniformity_verified\": False, \"terminal_truth_observed\": False,\n              \"saved_quality_provenance_only\": True, \"physical_clock_or_source_cost_measured\": False,\n              \"new_policy_optimization_or_adoption\": False, \"permissions\": \"DENY_ALL\",\n               \"catalog_identity_is_not_complete_runtime_or_source_identity\": True,\n               \"source_status_and_source_word_are_not_evaluator_observations\": True,\n              \"error_terms\": {\"model\": None, \"critic\": None, \"population\": None, \"owner\": None}}\n    return Catalog(cid, visibility, freeze(families), freeze(lookup), freeze(record))\n",
+      "after": "@dataclass(frozen=True)\nclass CatalogPreparation:\n    identity: str\n    original_bindings: tuple\n    carrier_bindings: tuple\n    graph_identities: tuple\n    families: object\n    public_frame_pool_bytes: int\n\n\ndef prepare_catalog_inputs(plan_raw, audit_raw, graph_inputs, carrier_bindings=None):\n    \"\"\"Validate all original bytes once; no evaluation, probability selection or replay.\n    All retained fields are frozen dataclasses, tuples, bytes, Fractions or private\n    mapping copies. No mutable decoded JSON/controller/BytePool is retained.\n    \"\"\"\n    need(type(graph_inputs) is list and len(graph_inputs) == 22, \"all_22_columns_once\")\n    need(type(audit_raw) is bytes and len(audit_raw) == 189110\n         and A.digest(audit_raw) == AUDIT_SHA256, \"original_actual_audit\")\n    audit = A.D.parse(audit_raw)\n    need(audit[\"status\"] == \"VERIFIED_DYADIC64_SAVED_LAWS\" and audit[\"deployment\"] is False,\n         \"saved_law_not_deployment\")\n    adapters = {d: A.EpisodePolicyAdapter(plan_raw, d) for d in (\"public_history\", \"actor_feature\")}\n    floor_rows = {(r[\"domain\"], r[\"root_public_key\"]): tuple(map(rat, r[\"original_kappa\"]))\n                  for r in audit[\"roots\"]}\n    need(len(floor_rows) == 16 and len(audit[\"roots\"]) == 16, \"all_original_32_per_domain_rows\")\n    need(sum(len(raw) for raw, _ in graph_inputs) <= 88 << 20, \"all_graph_raw_bytes_cap\")\n    original_bindings = [(\"controller\", tuple(sorted(identity(plan_raw).items()))),\n                         (\"audit\", tuple(sorted(identity(audit_raw).items())))]\n    for index, (raw, pin) in enumerate(graph_inputs):\n        need(pin[\"path\"] == \"graphs/column_\"+str(index).zfill(2)+\".json\", \"ordered_original_graph_path\")\n        original_bindings.append((pin[\"path\"], tuple(sorted(identity(raw).items()))))\n    context = ()\n    if carrier_bindings is not None:\n        expected = {\"driver\", \"input\", \"real_tree_manifest\", \"dyadic64_controller\",\n                    \"episode_policy_adapter\", \"recursive_event_ndu\", \"promise_event_compiler\",\n                    \"promise_event_adapter\", \"promise_event_replay\"}\n        need(type(carrier_bindings) is dict and set(carrier_bindings) == expected,\n             \"all_admitted_carrier_and_manifest_identities\")\n        for role, pin in carrier_bindings.items():\n            need(type(pin) is dict and set(pin) == {\"bytes\", \"sha256\", \"git_blob\"}\n                 and type(pin[\"bytes\"]) is int and 0 < pin[\"bytes\"] <= 2 << 20\n                 and all(type(pin[field]) is str and len(pin[field]) == size\n                         and all(c in \"0123456789abcdef\" for c in pin[field])\n                         for field, size in ((\"sha256\", 64), (\"git_blob\", 40))),\n                 \"complete_carrier_identity_words\")\n        need(all(carrier_bindings[name][\"git_blob\"] == git\n                 for name, git in DEPENDENCY_GITS.items()), \"same_pinned_semantic_dependencies\")\n        context = tuple((name, tuple(sorted(pin.items())))\n                        for name, pin in sorted(carrier_bindings.items()))\n    original_bindings = tuple(original_bindings)\n    key = {\"schema\": PREPARATION_SCHEMA, \"semantic_profile\": PROFILE,\n           \"original_bindings\": [[role, dict(pin)] for role, pin in original_bindings],\n           \"carrier_bindings\": [[role, dict(pin)] for role, pin in context],\n           \"dependencies\": DEPENDENCY_GITS, \"public_path_visibilities\": list(VISIBILITIES)}\n    preparation_id = A.digest(A.D.canonical(key))\n    pool, grouped, identities = BytePool(), {}, []\n    for raw, pin in graph_inputs:\n        wrapper = pinned(raw, pin, 4 << 20)\n        domain, root = wrapper[\"domain\"], wrapper[\"policy_root_key_hex\"]\n        need((domain, root) in floor_rows, \"observed_public_root_not_context_oracle\")\n        raw_identity = identity(raw)\n        row = adapters[domain].controller.roots[root]\n        column = decode_column(wrapper, raw_identity, row, domain, root, pool)\n        grouped.setdefault((domain, root), []).append(column)\n        identities.append(tuple(sorted(raw_identity.items())))\n    need(set(grouped) == set(floor_rows), \"complete_two_domains_eight_roots\")\n    prepared = {}\n    for key in sorted(floor_rows):\n        domain, root = key\n        row = adapters[domain].controller.roots[root]\n        saved = {c.column_id: c for c in grouped[key]}\n        need(len(saved) == len(grouped[key]) == len(row[\"columns\"])\n             and set(saved) == {c[\"id\"] for c in row[\"columns\"]}, \"complete_original_support\")\n        columns = tuple(saved[c[\"id\"]] for c in row[\"columns\"])\n        prepared[key] = prepare_family(columns, domain, root, floor_rows[key],\n                                       rat(row[\"success_probability_A\"]), preparation_id)\n    return CatalogPreparation(preparation_id, original_bindings, context, tuple(identities),\n                              freeze(prepared), pool.size)\n\n\ndef prepared_record(prepared):\n    need(type(prepared) is CatalogPreparation and len(prepared.families) == 16,\n         \"complete_immutable_preparation\")\n    need(all(type(family) is PreparedFamily and family.preparation_id == prepared.identity\n             and (family.domain, family.root) == key for key, family in prepared.families.items()),\n         \"all_family_cache_keys_include_same_dataset_identity\")\n    return {\"schema\": PREPARATION_SCHEMA, \"preparation_id\": prepared.identity,\n            \"original_bindings\": [[role, dict(pin)] for role, pin in prepared.original_bindings],\n            \"carrier_bindings\": [[role, dict(pin)] for role, pin in prepared.carrier_bindings],\n            \"columns\": sum(len(f.columns) for f in prepared.families.values()),\n            \"families\": len(prepared.families), \"public_path_visibilities\": list(VISIBILITIES),\n            \"private_flow_probability_or_visibility_parameter\": None,\n            \"private_states\": sum(len(f.private) for f in prepared.families.values()),\n            \"public_frame_pool_bytes\": prepared.public_frame_pool_bytes,\n            \"retained_decoded_mutable_JSON_or_controller\": False,\n            \"immutability_basis\": \"frozen dataclasses, immutable values, private mapping copies\",\n            \"prior_partial_output_used_as_input\": False}\n\n\ndef compile_prepared_catalog(prepared, visibility, probabilities=None):\n    \"\"\"Each law gets fresh public flow, floors and all original recursive evaluations.\"\"\"\n    need(type(prepared) is CatalogPreparation and visibility in VISIBILITIES,\n         \"prepared_dataset_and_exact_visibility\")\n    if probabilities is not None:\n        need(type(probabilities) is dict and set(probabilities) == set(prepared.families),\n             \"one_predeclared_exact_probability_per_family\")\n    families, lookup, summary = {}, {}, []\n    for key, item in prepared.families.items():\n        domain, root = key\n        need(item.preparation_id == prepared.identity, \"dataset_owned_prepared_family\")\n        p = item.probability_A_min if probabilities is None else rat(probabilities[key])\n        family = compile_family(item, p, visibility)\n        families[key] = family\n        observed_key = (domain, family.root_frame)\n        need(observed_key not in lookup, \"full_observed_root_unique\")\n        lookup[observed_key] = key\n        summary.append({\"domain\": domain, \"policy_root_key_hex\": root, \"family_id\": family.identity,\n            \"probability_A\": pair(p), \"original_kappa\": list(map(pair, family.original_kappa)),\n            \"root_quality\": list(map(pair, family.public[family.root_key].quality)),\n            \"root_values\": {name: list(map(pair, interval)) for name, interval in family.root_values},\n            \"public_states\": len(family.public), \"private_states\": len(family.private)})\n    binding = {\"schema\": SCHEMA, \"visibility\": visibility, \"plan_id\": A.PLAN_ID,\n               \"families\": [families[k].identity for k in sorted(families)]}\n    cid = A.digest(A.D.canonical(binding))\n    cohort = {}\n    for domain in (\"public_history\", \"actor_feature\"):\n        cohort[domain] = {}\n        for name in PROFILES:\n            vals = [dict(f.root_values)[name] for (d, _), f in families.items() if d == domain]\n            need(len(vals) == 8, \"eight_input_conditional_recursive_values\")\n            cohort[domain][name] = [pair(sum((v[side] for v in vals), F())/8) for side in (0, 1)]\n    record = {\"schema\": SCHEMA, \"catalog_id\": cid, \"families\": summary,\n              \"cohort_arithmetic_one_eighth_no_extra_R\": cohort,\n              \"input_graphs\": [dict(pin) for pin in prepared.graph_identities], \"global_prior\": [\"1\", \"8\"],\n              \"source_uniformity_verified\": False, \"terminal_truth_observed\": False,\n              \"saved_quality_provenance_only\": True, \"physical_clock_or_source_cost_measured\": False,\n              \"new_policy_optimization_or_adoption\": False, \"permissions\": \"DENY_ALL\",\n               \"catalog_identity_is_not_complete_runtime_or_source_identity\": True,\n               \"source_status_and_source_word_are_not_evaluator_observations\": True,\n              \"error_terms\": {\"model\": None, \"critic\": None, \"population\": None, \"owner\": None}}\n    return Catalog(cid, visibility, freeze(families), freeze(lookup), freeze(record))\n\n\ndef compile_catalog(plan_raw, audit_raw, graph_inputs, visibility, probabilities=None):\n    \"\"\"Compatibility entry; fresh preparation each call. The new driver prepares once.\"\"\"\n    prepared = prepare_catalog_inputs(plan_raw, audit_raw, graph_inputs)\n    return compile_prepared_catalog(prepared, visibility, probabilities)\n",
+      "preimage": {
+        "bytes": 34468,
+        "sha256": "7552bf85f09c16ab103ed7d26cf8704f381e448c301ea9e9619ecea890d24067",
+        "git_blob": "4e71cb148e23219be4603577bbb4fb850a34ae8b"
+      },
+      "postimage": {
+        "bytes": 39047,
+        "sha256": "8899b2f441e1ec4ffb9a64a5256f276ce55cf5919935bc60cadf8c4c53ac401b",
+        "git_blob": "471d9dfbad7ac799a8097876376766aeac149ef8"
+      }
+    },
+    {
+      "label": "explicit_nested_immutability_before_sharing",
+      "before": "def prepare_family(columns, domain, root, floors, p64, preparation_id):\n    \"\"\"The sole family constructor: exact private flow has no mixture/visibility input.\"\"\"\n    columns = tuple(columns)\n",
+      "after": "def immutable_tuple_value(value):\n    if type(value) is tuple:\n        return all(immutable_tuple_value(item) for item in value)\n    return type(value) in (F, bytes, str, int, bool, type(None))\n\n\ndef prepare_family(columns, domain, root, floors, p64, preparation_id):\n    \"\"\"The sole constructor; private accumulation excludes mixture and visibility.\"\"\"\n    columns = tuple(columns)\n    need(all(type(c) is Column and immutable_tuple_value((\n        c.column_id, c.frames, c.events, c.root_frame, c.input_identity, c.physical_record,\n        tuple((a.mass, a.path, a.quality, a.reward) for a in c.atoms))) for c in columns),\n        \"prepared_columns_have_no_mutable_nested_payload_or_JSON_alias\")\n",
+      "preimage": {
+        "bytes": 39047,
+        "sha256": "8899b2f441e1ec4ffb9a64a5256f276ce55cf5919935bc60cadf8c4c53ac401b",
+        "git_blob": "471d9dfbad7ac799a8097876376766aeac149ef8"
+      },
+      "postimage": {
+        "bytes": 39553,
+        "sha256": "4aaa0d9f3f5a51a6eff7cc7a123013402ff17b1ae885e9445b112df1d3fc43dd",
+        "git_blob": "fc06826b1695dc3e7381f29ac36d9716016fb924"
+      }
+    },
+    {
+      "label": "legacy_triple_pin_compatibility_driver_still_requires_exact_graph_paths",
+      "before": "        need(pin[\"path\"] == \"graphs/column_\"+str(index).zfill(2)+\".json\", \"ordered_original_graph_path\")\n        original_bindings.append((pin[\"path\"], tuple(sorted(identity(raw).items()))))\n",
+      "after": "        name = \"graphs/column_\"+str(index).zfill(2)+\".json\"\n        need(pin.get(\"path\", name) == name, \"ordered_original_graph_path\")\n        original_bindings.append((name, tuple(sorted(identity(raw).items()))))\n",
+      "preimage": {
+        "bytes": 39553,
+        "sha256": "4aaa0d9f3f5a51a6eff7cc7a123013402ff17b1ae885e9445b112df1d3fc43dd",
+        "git_blob": "fc06826b1695dc3e7381f29ac36d9716016fb924"
+      },
+      "postimage": {
+        "bytes": 39576,
+        "sha256": "7fba0ec3197ac458424a39f7aadd47df491e1b2d5abc78b05690880423bfbe19",
+        "git_blob": "cbe39d26a1f4d3c6ed4c7586ba6036fca156ef52"
+      }
+    }
+  ]
+}

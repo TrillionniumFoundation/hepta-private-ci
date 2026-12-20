@@ -142,11 +142,11 @@ fixed55 一次实际修改了 110 个 F32 参数词，得到 583913b2…；完�
 
 ### 新执行与连续尺度
 
-[有限递归到连续NDU](finite_recursive_to_continuous_ndu_v1/FINITE_TO_CONTINUOUS_ZH.md)已补条件driver与STOP尺度推导：固定1/16停止底票在h趋零时导致瞬停，须另定hazard、自由停止或半Markov模型，并处理jump-risk、费用及数值精度缩放。H2结果保持原有限事件范围。事件promise桥的原canonical_rational失败已定位并按原producer的[4,64]字段格式窄修复。新实际运行完成hidden-J两catalog、44replay/5588事件/768aggregate，在35.0063 CPU秒触原预算，正常exit2、16件2825248B全收；完整4catalog/88replay仍待完成。两次失败分别保留，优化固定图的重复解析/准备。25原件47311025B私有包已在原资源限内完整生成2896152B并CRC/原字回读；此前CPU和尺寸失败保留。
+[有限递归到连续NDU](finite_recursive_to_continuous_ndu_v1/FINITE_TO_CONTINUOUS_ZH.md)已补条件driver与STOP尺度推导：固定1/16停止底票在h趋零时导致瞬停，须另定hazard、自由停止或半Markov模型，并处理jump-risk、费用及数值精度缩放。H2结果保持原有限事件范围。事件promise桥的原canonical_rational失败已定位并按原producer的[4,64]字段格式窄修复。新实际运行完成hidden-J两catalog、44replay/5588事件/768aggregate，在35.0063 CPU秒触原预算，正常exit2、16件2825248B全收；完整4catalog/88replay仍待完成。[随后 prepared-reuse 实际](recursive_event_promise_bridge_prepared_reuse_v1/ROOT_REPORT_ZH.md)完成一次准备、两catalog、43replay/5461事件，在35.0061 CPU秒截停；15文件2160523B正常收齐，三个已完成bulk物理原字与前版相同。完整四catalog仍未完成，继续消除每replay重复构造controller。三次独立运行均保留。25原件47311025B私有包已在原资源限内完整生成2896152B并CRC/原字回读；此前CPU和尺寸失败保留。
 
 共享115参数首次Colab在public/actor域错误等式处失败，0policy/梯度/Adam；修版分别核两域，保持数学、96步配方及32κ，ROOT本地admission-only 45380项通过。随后[独立本地参考训练](shared_policy_ndu_local_reference_v1/ROOT_REPORT_ZH.md)正常完成192次Adam与227cohort；八项方向导数最大差3.26e−12，mean与implicit目标均上升。但两组全部97个迭代均未过原质量门，参考F32/Hamilton候选均29/32。三条违反行的原baseline余量恰为零，任意正候选episode混合仍违约；随后range-normalized对照在同CPython3.12.16正常完成192更新，梯度最大差5.04e−12；两个目标各97个迭代仍无可行，reference整数通过21/32与24/32，保持未采用。[150785项独立保存核验](shared_policy_normalized_saved_audit_v1/ROOT_REPORT_ZH.md)已正常完成并确认负结果；normalized每profile2280个转换缺原Cn且95个L缺独立重算依据，报告明确保留。下一步区分严格余量门和共享参数类可行性，不能把优化未找到当作数学不可行。
 
-[共享policy的gauge与公平对照](shared_policy_gauge_v1/THEORY_AND_FAIR_COMPARISON_ZH.md)给出全mask=1下每行动作18个有效仿射系数的结构上界，以及原box像|c|≤8、|d|≤24、|c+d|≤24。实际数据rank尚未计算；改成90参数普通Adam会改变gradient-cap、moment和projection几何，不能作为同轨迹性能优化。
+[共享policy的gauge与公平对照](shared_policy_gauge_v1/THEORY_AND_FAIR_COMPARISON_ZH.md)给出全mask=1下每行动作18个有效仿射系数的结构上界，以及原box像|c|≤8、|d|≤24、|c+d|≤24。[精确秩和张成验证](continuous_policy_exact_span_v1/ROOT_REPORT_ZH.md)现正常完成：39个普通组秩18、例外组在其张成空间，独立程序验证全部18坐标。这证明当前共享仿射/tanh头不能精确表示该连续基线表，而非证明32质量约束对整个共享类无解。改成90参数普通Adam仍会改变gradient-cap、moment和projection几何。
 
 ## 6. HIA 的实际用处
 
@@ -176,3 +176,9 @@ HIA 不会替代缺失的终端评价、状态充分性、随机控制假设或�
 固定主仓源码：https://github.com/TrillionniumFoundation/hepta-private-ci/tree/bbe2f802c42748a3fbc53ad04937058f0dc459d9/codex-rs/hepta-ndu 。
 
 已发布研究原件：https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4e766dbb77b9ec98efcc86e82bbca6c2cce31c1a/experiments/multimodal_output_portfolio/control/continuation_20261217 。
+
+## 精确函数类与全仓覆盖更新
+
+完整tree已按固定root复算1672个Git tree，清点12604文件；[覆盖库存](main_bbe2_remaining_source_audit_v1/inventory/INVENTORY_STATUS_ZH.md)明确区分元数据和语义阅读。[Neuron补充审阅](main_bbe2_remaining_source_audit_v1/batch_01_neuron_implementation/REPORT_ZH.md)新增37实现文件12622行，使Neuron实现50/50全文覆盖，51测试和4examples仍未读；累计131全文文件不代表全仓功能验证。实际Cell V1持久策略是one-hot，输入missing mask不代表requested outputs，下一步沿plasticity owner及worker消费者继续核对。
+
+[连续策略外层约束](continuous_policy_feasibility_v1/THEORY_AND_METHOD_ZH.md)的360变量、232等式、1832固定不等式与24活跃质量行已经正常生成并验证，原κ基线占用见证有效；严格余量LP与共享参数构造仍待实际完成。

@@ -1,0 +1,150 @@
+{
+  "schema": "hepta.promise-prepared-reuse.exact-delta.v1",
+  "before": {
+    "bytes": 26460,
+    "sha256": "74942a4a9e5386714f34914f51d22bd879926c0b322d5c1f2988414b47982f56",
+    "git_blob": "fabc2652645e64eb0e4a186f75703db0047f0b28"
+  },
+  "after": {
+    "bytes": 27644,
+    "sha256": "6779eaaf5100a016d457b5af6be91bba9570a8608b6b3777d06267b3e6d606ed",
+    "git_blob": "d54dfdad1ee5e1c080de7d726a87de0927ba82e1"
+  },
+  "groups": [
+    {
+      "label": "distinct_execution_preparation_profile_keeps_scientific_bulk_schema",
+      "before": "SCHEMA = \"hepta.fixed677d.promise-saved-driver.v3\"\n",
+      "after": "SCHEMA = \"hepta.fixed677d.promise-saved-driver.v3\"\nPREPARATION_PROFILE = \"hepta.fixed677d.promise-dataset-preparation.v1\"\n",
+      "preimage": {
+        "bytes": 26460,
+        "sha256": "74942a4a9e5386714f34914f51d22bd879926c0b322d5c1f2988414b47982f56",
+        "git_blob": "fabc2652645e64eb0e4a186f75703db0047f0b28"
+      },
+      "postimage": {
+        "bytes": 26531,
+        "sha256": "d1c08e7896ef2722ff5e4b98d41fc6dec0c65b5b2b3b29c3e708e7cfb04bd9f1",
+        "git_blob": "8f9c5ccd43b5d313a40f2b9f48541d581f8a0ddd"
+      }
+    },
+    {
+      "label": "explicit_single_preparation_counters",
+      "before": "         \"source_start\": None, \"cpu_start\": None}\n",
+      "after": "         \"dataset_preparations_entered\": 0, \"dataset_preparations_returned\": 0,\n         \"source_start\": None, \"cpu_start\": None}\n",
+      "preimage": {
+        "bytes": 26531,
+        "sha256": "d1c08e7896ef2722ff5e4b98d41fc6dec0c65b5b2b3b29c3e708e7cfb04bd9f1",
+        "git_blob": "8f9c5ccd43b5d313a40f2b9f48541d581f8a0ddd"
+      },
+      "postimage": {
+        "bytes": 26611,
+        "sha256": "2d73dd041a1c105b0baa3d756a36f5b78ef9d392d35901539e5ae07295943870",
+        "git_blob": "97294bdfb9b0edbee18e4dd36446408943ec3dcd"
+      }
+    },
+    {
+      "label": "require_new_input_profile_without_relaxing_admission",
+      "before": "             and spec[\"source_files_are_data_except_six_pinned_modules\"] is True,\n",
+      "after": "             and spec[\"source_files_are_data_except_six_pinned_modules\"] is True\n             and spec[\"preparation_profile\"] == PREPARATION_PROFILE,\n",
+      "preimage": {
+        "bytes": 26611,
+        "sha256": "2d73dd041a1c105b0baa3d756a36f5b78ef9d392d35901539e5ae07295943870",
+        "git_blob": "97294bdfb9b0edbee18e4dd36446408943ec3dcd"
+      },
+      "postimage": {
+        "bytes": 26679,
+        "sha256": "8f31af6476cdefb8747ac683eaa1b1f546c6d3602dbd61df621bf7a31039eca3",
+        "git_blob": "c3e741fdbbbabf64456a98f7bf56650ebb74a879"
+      }
+    },
+    {
+      "label": "one_authoritative_preparation_after_all_raw_admission",
+      "before": "        catalog_summaries, replay_summaries = [], []\n        for visibility in VISIBILITIES:\n",
+      "after": "        catalog_summaries, replay_summaries = [], []\n        carrier_bindings = {\"driver\": identity(source), \"input\": identity(input_raw),\n                            \"real_tree_manifest\": identity(metadata[\"real_tree_manifest\"])}\n        carrier_bindings.update({name: identity(raw) for name, raw in module_raw.items()})\n        STATE[\"dataset_preparations_entered\"] += 1\n        prepared = C.prepare_catalog_inputs(metadata[\"controller\"], metadata[\"audit\"],\n                                             graph_inputs, carrier_bindings)\n        STATE[\"dataset_preparations_returned\"] += 1\n        preparation_record = C.prepared_record(prepared)\n        need(preparation_record[\"schema\"] == PREPARATION_PROFILE\n             and preparation_record[\"columns\"] == 22\n             and len(preparation_record[\"carrier_bindings\"]) == 9, \"complete_bound_preparation\")\n        for visibility in VISIBILITIES:\n",
+      "preimage": {
+        "bytes": 26679,
+        "sha256": "8f31af6476cdefb8747ac683eaa1b1f546c6d3602dbd61df621bf7a31039eca3",
+        "git_blob": "c3e741fdbbbabf64456a98f7bf56650ebb74a879"
+      },
+      "postimage": {
+        "bytes": 27487,
+        "sha256": "653a1749ca6d872bd045b080e1e644f50351b71ba35d9f83785b4f55829d1938",
+        "git_blob": "15a4b24fad927e1303168979d35893912be1f9b8"
+      }
+    },
+    {
+      "label": "fresh_p64_public_law_from_same_immutable_preparation",
+      "before": "            lower = C.compile_catalog(metadata[\"controller\"], metadata[\"audit\"], graph_inputs, visibility)\n",
+      "after": "            lower = C.compile_prepared_catalog(prepared, visibility)\n",
+      "preimage": {
+        "bytes": 27487,
+        "sha256": "653a1749ca6d872bd045b080e1e644f50351b71ba35d9f83785b4f55829d1938",
+        "git_blob": "15a4b24fad927e1303168979d35893912be1f9b8"
+      },
+      "postimage": {
+        "bytes": 27449,
+        "sha256": "3897f4fba8b350744298baf598804fc0151859ceebd7799c35adf633e9ee0d20",
+        "git_blob": "43c0a9dd9ee57f283ac518db5905c8cf8855f443"
+      }
+    },
+    {
+      "label": "fresh_all_A_public_law_from_same_immutable_preparation",
+      "before": "            high = C.compile_catalog(metadata[\"controller\"], metadata[\"audit\"], graph_inputs,\n                                     visibility, high_probabilities)\n",
+      "after": "            high = C.compile_prepared_catalog(prepared, visibility, high_probabilities)\n",
+      "preimage": {
+        "bytes": 27449,
+        "sha256": "3897f4fba8b350744298baf598804fc0151859ceebd7799c35adf633e9ee0d20",
+        "git_blob": "43c0a9dd9ee57f283ac518db5905c8cf8855f443"
+      },
+      "postimage": {
+        "bytes": 27374,
+        "sha256": "181a4d32e606372b040c2e3b0768757d4ad549c19f79966da6e70bfde4ec7567",
+        "git_blob": "776ee9462513b9d1707de78e9aa11b9e0cbd0cd5"
+      }
+    },
+    {
+      "label": "success_requires_single_complete_preparation_and_all_original_work",
+      "before": "        need(STATE[\"catalogs_returned\"] == 4 and STATE[\"replays_returned\"] == 88\n",
+      "after": "        need(STATE[\"dataset_preparations_entered\"] == STATE[\"dataset_preparations_returned\"] == 1\n             and STATE[\"catalogs_returned\"] == 4 and STATE[\"replays_returned\"] == 88\n",
+      "preimage": {
+        "bytes": 27374,
+        "sha256": "181a4d32e606372b040c2e3b0768757d4ad549c19f79966da6e70bfde4ec7567",
+        "git_blob": "776ee9462513b9d1707de78e9aa11b9e0cbd0cd5"
+      },
+      "postimage": {
+        "bytes": 27476,
+        "sha256": "019b0bebe3d8ebe9f8549e589a709dda4b29ea81bb6e42693009c1e187374cc7",
+        "git_blob": "124c60c9bc593023f296c22cd75ae18a8ec2ca9a"
+      }
+    },
+    {
+      "label": "postconsumer_identity_shape_check_without_weakening_all_original_after_reads",
+      "before": "        for path, pin, cap, before in originals:\n",
+      "after": "        need(C.prepared_record(prepared) == preparation_record, \"prepared_identity_and_shape_after_all_consumers\")\n        for path, pin, cap, before in originals:\n",
+      "preimage": {
+        "bytes": 27476,
+        "sha256": "019b0bebe3d8ebe9f8549e589a709dda4b29ea81bb6e42693009c1e187374cc7",
+        "git_blob": "124c60c9bc593023f296c22cd75ae18a8ec2ca9a"
+      },
+      "postimage": {
+        "bytes": 27591,
+        "sha256": "fe1ed83d58862ccceed837d0ff69019379dc1f342a1ffd576e07097d036983a8",
+        "git_blob": "bf8fcfaa76c017ce917fe9d4f97b8af536ff369e"
+      }
+    },
+    {
+      "label": "publish_actual_cache_provenance_separate_from_scientific_bulk",
+      "before": "        result = {\"catalogs\": catalog_summaries, \"replays\": replay_summaries,\n",
+      "after": "        result = {\"catalogs\": catalog_summaries, \"replays\": replay_summaries,\n                  \"preparation\": preparation_record,\n",
+      "preimage": {
+        "bytes": 27591,
+        "sha256": "fe1ed83d58862ccceed837d0ff69019379dc1f342a1ffd576e07097d036983a8",
+        "git_blob": "bf8fcfaa76c017ce917fe9d4f97b8af536ff369e"
+      },
+      "postimage": {
+        "bytes": 27644,
+        "sha256": "6779eaaf5100a016d457b5af6be91bba9570a8608b6b3777d06267b3e6d606ed",
+        "git_blob": "d54dfdad1ee5e1c080de7d726a87de0927ba82e1"
+      }
+    }
+  ]
+}

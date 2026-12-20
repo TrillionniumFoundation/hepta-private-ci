@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.bbe2.neuron-search-boundary.v1",
+  "fixed_commit": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+  "observed_search_index_commit": "e833fb60650dc4c79dd7c9b68e11ccc27fa62494",
+  "use": "Path discovery only; returned snippets are not fixed-bbe2 full reads, and no result is not an absence proof.",
+  "queries": [
+    "MemoryCellModelPortV1",
+    "TaskHeadNativeV1",
+    "LoadedTaskHeadV1",
+    "propose_cell_update",
+    "accumulate_plasticity",
+    "apply_parameter_edits"
+  ],
+  "corrected_query": "TaskHeadNativeV1 returned empty because the actual type is LoadedTaskHeadV1; the corrected query located examples and tests.",
+  "local_read_negatives": [
+    {
+      "kind": "rg_missing_directory",
+      "meaning": "Earlier old Agentd cache was absent; no caller absence inferred."
+    },
+    {
+      "kind": "rg_no_paths",
+      "scope": "old .audit_tmp source filename discovery",
+      "exit_code": 1,
+      "meaning": "No local cache path found, not repository absence."
+    }
+  ],
+  "future_action_hypothesis": {
+    "status": "resolved_not_a_bug",
+    "evidence": "real_time_credit forwards all actions but accumulate_credit_with_decay explicitly rejects sequence/action_us beyond cutoff at temporal_credit.rs272-274; no future-action digest leak is claimed."
+  },
+  "source_execution": false
+}

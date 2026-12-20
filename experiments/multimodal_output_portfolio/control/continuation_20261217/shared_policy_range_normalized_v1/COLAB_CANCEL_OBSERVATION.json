@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.colab.normal-cancel-observation.v1",
+  "invalid_router_cancel": {
+    "request": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+      "args": [
+        "cancel",
+        "--request-id",
+        "ndu-colab-shared-policy-range-normalized-v1"
+      ],
+      "timeout_seconds": 180,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "nice": 15,
+      "idempotency_key": "ndu-colab-shared-policy-range-normalized-v1-cancel-original"
+    },
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"cancel\",\n      \"--request-id\",\n      \"ndu-colab-shared-policy-range-normalized-v1\"\n    ],\n    \"created_unix_ms\": 1797755795676,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2929878dc-774e-bdf8\",\n    \"idempotency_key\": \"ndu-colab-shared-policy-range-normalized-v1-cancel-original\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2929878dc-774e-bdf8\",\n    \"request_digest\": \"382941b9859599981611c8b951663cb9f9df8f6d71dbba710f594f20e5b80b94\",\n    \"request_fingerprint\": 4046838005235030424,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2929878dc-774e-bdf8\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2929878dc-774e-bdf8\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "status": {
+      "content": [
+        {
+          "type": "text",
+          "text": "direct SSH original deadline expired; no automatic retry"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "stdout": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1797755799542,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 2,\n  \"job_id\": \"1a2929878dc-774e-bdf8\",\n  \"launch_nonce\": \"f4171dca317212da92db69c12ca4c010\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 421,\n      \"stored\": 421\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "stderr": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2929878dc-774e-bdf8\",\n  \"stderr\": {\n    \"bytes_hex\": \"75736167653a20626f6f7473747261705f66697865642e7079205b2d685d205b2d2d76657273696f6e5d0a20202020202020202020202020202020202020202020202020207b6576616c756174652c706c616e2c657865637574652c696e73706563742c636f6c6c6563742c61646f7074696f6e2d696e74656e742c617574686f72697a652d61646f7074696f6e2c62617463682d706c616e2c62617463682d657865637574652c62617463682d696e73706563742c62617463682d636f6c6c6563747d202e2e2e0a626f6f7473747261705f66697865642e70793a206572726f723a20617267756d656e7420636f6d6d616e643a20696e76616c69642063686f6963653a202763616e63656c27202863686f6f73652066726f6d206576616c756174652c20706c616e2c20657865637574652c20696e73706563742c20636f6c6c6563742c2061646f7074696f6e2d696e74656e742c20617574686f72697a652d61646f7074696f6e2c2062617463682d706c616e2c2062617463682d657865637574652c2062617463682d696e73706563742c2062617463682d636f6c6c656374290a\",\n    \"eof\": true,\n    \"next_offset\": 421,\n    \"offset\": 0,\n    \"size\": 421,\n    \"text\": \"usage: bootstrap_fixed.py [-h] [--version]\\n                          {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,batch-plan,batch-execute,batch-inspect,batch-collect} ...\\nbootstrap_fixed.py: error: argument command: invalid choice: 'cancel' (choose from evaluate, plan, execute, inspect, collect, adoption-intent, authorize-adoption, batch-plan, batch-execute, batch-inspect, batch-collect)\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  },
+  "account_cancel": {
+    "request": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+      "args": [
+        "sunfo",
+        "--provision-key",
+        "hc-aa42f71f55c589f1036d031d48a9890dc35832e7",
+        "run",
+        "cancel",
+        "--job-id",
+        "d49efbb8-9350-4a08-a9d5-4756bb240227"
+      ],
+      "timeout_seconds": 180,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "nice": 15,
+      "idempotency_key": "ndu-colab-shared-policy-range-normalized-v1-account-cancel-original"
+    },
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"sunfo\",\n      \"--provision-key\",\n      \"hc-aa42f71f55c589f1036d031d48a9890dc35832e7\",\n      \"run\",\n      \"cancel\",\n      \"--job-id\",\n      \"d49efbb8-9350-4a08-a9d5-4756bb240227\"\n    ],\n    \"created_unix_ms\": 1797756160614,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-colab-account\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2929e0a66-774e-be44\",\n    \"idempotency_key\": \"ndu-colab-shared-policy-range-normalized-v1-account-cancel-original\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2929e0a66-774e-be44\",\n    \"request_digest\": \"56cfa6b1b9d5a7a99a1320855040ce84fe62dc5f6fad9a1ecb76ad9efec6eba7\",\n    \"request_fingerprint\": 6255401689698117545,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2929e0a66-774e-be44\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a2929e0a66-774e-be44\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "status": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n    _bound_job = private_job_directory(_original_query[\"job_dir\"])\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a2929e0a66-774e-be44'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  },
+  "conclusion": "Account cancellation launch outcome remains unknown; original cloud science remains unknown. No retry or replacement dispatched. Missing durable remote job directory is not proof of no side effects."
+}

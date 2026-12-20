@@ -1,0 +1,637 @@
+{
+  "schema": "hepta.bbe2.neuron-implementation-full-read.v1",
+  "source_commit": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+  "source_tree": "620a80deab45f92a0787461bcfd299b4ef337e26",
+  "inherited_94_coverage_blob": "61bc04ed6c1e6cde25ba8a00258bbd526156215c",
+  "initial_inventory_delivery": "6d00add70beef7a0e2258eb89669409d20d9a34e",
+  "new_full_files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_prepared.rs",
+      "blob": "108f8ba75c2ed18ff796aac36a2448db46676bec",
+      "bytes": 9329,
+      "lines": 239,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Single-model prepare then journal commit and witness CAS; failed post-commit CAS leaves pending reconciliation, not model rerun. Costs exclude ready wait/CAS retry.",
+      "sha256": "5207cc5ef390b5c06c30a571417528cb2155874e03e14e20ba907becfc4419e4"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_bound.rs",
+      "blob": "a1aae857d0d33c4263945cbfcc323fddea5c2ca2",
+      "bytes": 5943,
+      "lines": 155,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Bound bootstrap/recovery requires independently supplied anchor, locks and persisted binding; no serving authority is inferred from bytes.",
+      "sha256": "7484fbc07eefc214a4d8276cc1951a8ad952b5f35f6766b326ee3c0d2f1b84b7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_binding.rs",
+      "blob": "53cd320f74c8d448b6c00beadc36d07c82c8be95",
+      "bytes": 10654,
+      "lines": 300,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "V2 configuration tuple/record are length-bounded and fully bound; generic digest identity is not source authorization.",
+      "sha256": "11a09af20181648eccb5e94bd7e6a91609c5ea1a8701fe6003b0b320f8e59d66"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_output.rs",
+      "blob": "c3e48797c098c0cfae913e13d009e6d46f3fb22a",
+      "bytes": 3492,
+      "lines": 82,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Preview resource projection and calibration create DENY_ALL signal; projected journal bytes are distinct from actual commit evidence.",
+      "sha256": "48dbb58c88153f7f1407a971f76e4015b593466816d8b9c33aa7e9710d9b413c"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/inference_control.rs",
+      "blob": "4a18bed8ebb8299de2e23001f89924a14a6ecf03",
+      "bytes": 5438,
+      "lines": 128,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Concrete feature control receipt verification precedes model-port conversion; Succeeded/Indeterminate/Failed are separate.",
+      "sha256": "9034e220b6481a4051cfecb65de88bdfa55c39f3755ad4f1b57906ce521125d5"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_binding.rs",
+      "blob": "669e52b01affd89b954d8ed099f8b097cf8ea488",
+      "bytes": 8124,
+      "lines": 224,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Definition, candidate mask, owner revision/epoch and semantic retry bindings preserve request identity; exactly one abstain candidate.",
+      "sha256": "07db14f3ce1fe981d46a81aee03012517070f4b4934487d41560cfe2969d87df"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+      "blob": "71b69648a67b768e62dd9321e9ec14a43c4651a2",
+      "bytes": 14980,
+      "lines": 411,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Per-partition owner enforces pending operation, clock and exact commit bindings; unknown queue cannot be treated as zero.",
+      "sha256": "e0e6d804ef3e728fbdfeaec6b921b461f1ebe8769e16a44ef4517c2d4e6b3851"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch.rs",
+      "blob": "ed84aa1f01093b3236f4a9ca6037b233765c63d6",
+      "bytes": 10464,
+      "lines": 259,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Bounded batching independently admits cells and preserves pre-dispatch queue age; compute batching does not adopt joint state.",
+      "sha256": "6a36afaf72c24d3e4257aa1729173eb7d697e2cae0fefa7ae6992ad998aed5a5"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+      "blob": "98450a43ac2306f79dfe309628be23108f020094",
+      "bytes": 5895,
+      "lines": 148,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Bounded learning proposal validates dataset/mask/generation/resources and DENY_ALL; proposal is not live adoption.",
+      "sha256": "046d541e513435ed010194920a25cba8919d1862562361776ce2eacb7dd1349a"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "blob": "d598abf4962a4f2d9c4d998d4219cb1c5151c6e5",
+      "bytes": 16874,
+      "lines": 451,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Module exports and legacy Q32 step fully read; absence of an export is not inferred, and legacy step is not full default deployment.",
+      "sha256": "0ff256d52a4e301861184cae576fa2656c1b96c31444ff9f7aae12a5e1e61d32"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "bytes": 11146,
+      "lines": 361,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "One selected driver call produces a validated feature vector shared via Arc; backend authority and upstream stem provenance remain caller responsibilities.",
+      "sha256": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+      "blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+      "bytes": 21603,
+      "lines": 638,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Deterministic Q24 affine projections and missing-input mask; missing input availability is not requested-output mask; truncation profile differs from RNE/F32 profiles.",
+      "sha256": "94806c0e0cc3321089d3b4fb874dab95ac7f8eaa2432646f77d937d84c83c176"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
+      "blob": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4",
+      "bytes": 21476,
+      "lines": 610,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Exact native input/output/config bounds and calibration/receipt contracts; model port must authenticate the actual runtime.",
+      "sha256": "e9d8f982810b4f76bcc000644acaa596af2dfd369ffb2ff371ec17f41f1b097b"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/task_head_native.rs",
+      "blob": "de86c6716dc495f257f16b3f17fea66d13f7b232",
+      "bytes": 12910,
+      "lines": 376,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Bounded loaded F32/F64 native task classifier requires text+image and SHADOW_ONLY/DENY_ALL; not a four-modality quality law.",
+      "sha256": "a75cdad0fbcb4e99141e1b35d6525f595b06a1759e56e32fe0f4df7f3986c227"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model.rs",
+      "blob": "c56f0e472acdc7568bbb7776a7c528cddbc29997",
+      "bytes": 13769,
+      "lines": 363,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Bounded HMCELL3 int16 Q12 execution is an actual NeuronModelPort; source authority is external and zero forecasting/owned-byte estimates are explicitly scoped.",
+      "sha256": "60f6a7be5f80ff60fa04e8433b29a395be4220f3cd3eebb8429a856690c8cc65"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs",
+      "blob": "a2a5186c2a4fc03a3f6c7e979c0031f9e2773905",
+      "bytes": 2512,
+      "lines": 73,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Bounded JSON CLI explicitly remains a native Q24 reference consumer; no Agentd activation or exactly-once compute claim.",
+      "sha256": "fb0e7ef17f39753c0c44213d4b6c31e76e43b8c87f8426eaa5611c85e35ebdb6"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs",
+      "blob": "f8ccc8057eb200f8be88d5607e53005ccb2312cd",
+      "bytes": 6342,
+      "lines": 183,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Concrete Population.evaluate calls IdentityEncoder through SharedEncoderOwner and then CellHead; names do not add memory/tool semantics.",
+      "sha256": "78ba455f0890a698eee813446b9d8c04f059513b37c6f223d66cf961dcdc6e4e"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/store.rs",
+      "blob": "5aa52e4aea72ee2d660841d832ec1a32351415ca",
+      "bytes": 11257,
+      "lines": 325,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Local locked bounded journal pins retained cohorts and requests; complete mutations are replayed and only newline-less tails are discarded.",
+      "sha256": "82d242d33fbd3b537943344b90d2f0083850fb787fe29a7d5fb4ceb53cda1513"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/plasticity.rs",
+      "blob": "e8918cea2b8eee409bbdc122c0fa4fdd42a2edca",
+      "bytes": 15268,
+      "lines": 458,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Three-factor Q24 sufficient statistics with explicit projections and group/global trust regions; actual weight mutation/adoption belongs to learning.plasticity.",
+      "sha256": "2675fd4f54a24996e68635f305cfc3ba18bcdca2aab3d183c6b21ec97bbfdb4e"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs",
+      "blob": "67bdf0779194abe5e56d394a61fb02a584bfc402",
+      "bytes": 10700,
+      "lines": 319,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Four clock roles are distinct; timestamp/source declarations are consistency-only and returned comparison stays DENY_ALL.",
+      "sha256": "2f93b90f5c104e25e2333ab1338c7068412811fe2057c1de384ce19a0e3ba767"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs",
+      "blob": "4fa8526ddc0de488366f243de065049d5e11c4aa",
+      "bytes": 20772,
+      "lines": 547,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Research comparator pairs action/feedback, rejects future actions, splits forensic from causal digests, and frozen wrapper rejects future feedback.",
+      "sha256": "6b075518a5821a2590dd230339be64a6fcde369d54af09dabfe24e25697186ae"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/deletion.rs",
+      "blob": "4c7d8a6d22b7daabc65e80e2d4f39b03737c6bf5",
+      "bytes": 4726,
+      "lines": 128,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Validates exact-successor rebuild declarations and emits non-reused-state/DENY_ALL plan receipt; does not itself authenticate deletion or retrain.",
+      "sha256": "3df225977b194e17909a73127f298d84a983e074f3a8aef950dfdabf8c88d417"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/qualification.rs",
+      "blob": "9c2933b9979599796e7ba2b4ca68b372cc00661a",
+      "bytes": 8684,
+      "lines": 253,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Summarizes supplied host/candidate samples and bounded lesion helpers; passed_for_supplied_samples is not release or population efficacy.",
+      "sha256": "328406fc84bba043d26dcb45a192d8ff4097463cb7b36466f4c3834c49b5a09d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_bootstrap.rs",
+      "blob": "dd6b516375baa40a68fd77e3a1b5ef78c12a8bb7",
+      "bytes": 1859,
+      "lines": 71,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Holds exclusive empty journal ownership across binding publication and initialization; uncertain write/sync is Indeterminate.",
+      "sha256": "c9c93875729ba0f8b130b0de109afbb5b83a6eb3b3f9ebab50c91b947f781e12"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_lock.rs",
+      "blob": "9907afef716cfb3379efdc7a1c7608463d8fd7c4",
+      "bytes": 2047,
+      "lines": 74,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "RAII file-lock ownership for constructor and recovery failure; cooperating same-open-description assumptions are explicit.",
+      "sha256": "0cd0d1c1ad1daba27f6cdab16035c2167309e1aed693fd87a8c864537bcf8b71"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/weight_edit.rs",
+      "blob": "3deb8df3bb722d27858d9dd0929b35af0ba8ed06",
+      "bytes": 12185,
+      "lines": 368,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Bounded F64 frozen-feature row-QR candidate compiler checks event/decoder family, represented norm and residual; no actual decoder quality/adoption.",
+      "sha256": "fe20f12d3c77cbca9cc50e135cbeb3811aad9a0bb355f2e581a7fb9b4b049461"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "blob": "1eec6d5e67f94876f723ca91bf37b13986aa5f5a",
+      "bytes": 18921,
+      "lines": 551,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Native Q24 RNE temporal/inhibition/top-k/homeostasis/eligibility kernel with private checkpoints and strict frontier; not stochastic BSDE or model execution.",
+      "sha256": "c6784f36825e0376d7e6a105ec47ba88de3d42fc0c757d568d245f99d408042d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics.rs",
+      "blob": "b8a7cb59d4cb0f1e773f55b9e176ceef3f06f847",
+      "bytes": 16379,
+      "lines": 474,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Bounded durable group ledger preserves dispatch intent, measurement-availability mask and poisoned uncertain writes; no anti-rollback or release authority.",
+      "sha256": "b53c70f3c36a29ff9d1dd208d680251423dea121e67f59439015ca76d43f7131"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/protocol.rs",
+      "blob": "1c5b783f268c8ad5c14f723cb065d318b1d0d217",
+      "bytes": 38832,
+      "lines": 992,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Full 992-line strict JSON adapters and runtime-bound checkpoint projection; decoding consistency does not authenticate a witnessed live commit.",
+      "sha256": "1d85c787f8cb262904d15de7bfd5d3be9f9bb1139754eeacf611bca65a6e4260"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/witness.rs",
+      "blob": "e9e4e7301a7a244c54afc681befd8796b23e496b",
+      "bytes": 8556,
+      "lines": 269,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Independent append-only checkpoint acknowledgement store with strict successor CAS, fixed bounds and poisoned uncertain writes.",
+      "sha256": "14539dd8fac058287d06a978c10320a8ca950de41789b5f5e70ae0ae70f3ac33"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split.rs",
+      "blob": "8bb63c98841c35f1c387c7a96cfca5c1280f87bc",
+      "bytes": 15676,
+      "lines": 449,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Exact partition projection of committed state with separate temporal/activation maps and optimizer Reset requirement; migration payload is not owner publication.",
+      "sha256": "8ef492a194835a20d1b9c5442f0ef0fc2035e8c41167d61c53a78efd6708967e"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "blob": "279897dd1d2bb5a719f8aa265d984f0daa868aa8",
+      "bytes": 17386,
+      "lines": 516,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Actual durable Cell owner persists inference admission, queue age, commit/reset and independent witness; recovery never executes a model.",
+      "sha256": "1c7058445b490f1c70ad4cb0afba6f46e18ad194f758ae31419cd62d9d65a1a2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+      "blob": "ea797a9a92e0f24b3321c9f3789e3173c1b51c0a",
+      "bytes": 16961,
+      "lines": 500,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Canonical record replay rechecks model identity, Q24 state and one-hot selected policy; legacy admission queue age remains unknown rather than zero.",
+      "sha256": "a6b091f4eca175cd4d964c727557245c023915136e1885089acd880074bf65f8"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_export.rs",
+      "blob": "a8de8f7d9b01636cac8ae78f7a410cb79578b15f",
+      "bytes": 4408,
+      "lines": 99,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Live current Cell export rechecks independent witness after exact receipt/checkpoint/frontier lookup; data is not a continuing capability.",
+      "sha256": "0d0c6739bda01d7a67fb27e4d4eea33815355454418c98cd10b32600fc596bdd"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+      "blob": "19b1a46ddd506833227eaa7ba29de728ab7893f2",
+      "bytes": 3452,
+      "lines": 104,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Shared-locked immutable view requires complete witnessed journal and final witness equality; no repair or inference.",
+      "sha256": "d06f805405b5c122635dee13179e2ea347151590299ce0fbdf768f78bc8e80db"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+      "blob": "eda8f661def69fe931227b99c3385b467e049437",
+      "bytes": 12097,
+      "lines": 280,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Up to64 historical commits recovered through complete current suffix, with material budget and cursor restoration; historical data does not grant current training permission.",
+      "sha256": "6f96847647d8d46e47b2254c27177f8d12f2488fa95843c22993e3948b6da1ef"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal.rs",
+      "blob": "37222cef754551cd0434effbeb86feaba460e708",
+      "bytes": 29166,
+      "lines": 844,
+      "read_ranges": "entire file",
+      "status": "full_semantic_read",
+      "reader": "repo_audit_v2",
+      "note": "Full844-line sparse journal covers bounded root/successor chains, anchored recovery, exact lost-ack retries and poisoned write boundaries; unanchored open explicitly lacks rollback detection.",
+      "sha256": "439b74ceef55a58645667923a3361f3337263c296740beeb0e0e779c80f99a6a"
+    }
+  ],
+  "new_full_count": 37,
+  "new_full_lines": 12622,
+  "new_full_bytes": 450283,
+  "inherited_neuron_implementation": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+      "bytes": 11657,
+      "sha256": "6054b63cc1e7387ce171881eab753db0b9c893f4075b982443d1d78bd00454ea",
+      "lines": 311,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full actual prepare→encoder→bounded feature request→sparse state→masked deterministic policy→owner commit path; costs preserved, late result abstains."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_evidence.rs",
+      "blob": "de7c0f047710bf11de08c7b8a83d2b700667d682",
+      "bytes": 6678,
+      "sha256": "1a1c52415b2722f23fcfaa893b3da53182d5c253101c4878188df1b6349787b2",
+      "lines": 167,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full diagnostic CellHead/runtime evidence binding with calibration/resources and digest; provenance explicitly external."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "bytes": 11391,
+      "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+      "lines": 362,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full immutable bounded Q24 affine action/value/uncertainty head: encoder/generation/feature-width bindings, action+2 rows and checked i128 accumulation with truncating Q24 division; no four-modality quality calibration inferred."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "blob": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a",
+      "bytes": 10643,
+      "sha256": "a5d7bdff12681240ee31469681190a6bfefbb469a68d8a1c3885d1d589db59c2",
+      "lines": 248,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full durable admission→feature call→actual queue record, read-only recovery and exact feature-request binding; no redispatch on unknown."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "blob": "c2cbf00fb7d6ff5fb0e9af64d1962ff7c3b85691",
+      "bytes": 7384,
+      "sha256": "b440d8f168f8ea82b12f4fd10fb9120c5541b01ef5aebf1f8d9bd77accf3073c",
+      "lines": 186,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full witnessed run-level Cell table owner: exact completed replay, current inference-control dispatch, read-only recovery, explicit source-frontier reset, no parameter adoption or ordinary Agentd activation."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "blob": "712fe850d16abeea3dc859827e0082bf3343c780",
+      "bytes": 12226,
+      "sha256": "04e0d7e973103f79275d1b552f60394b697c45402a9c3452d029a934090961c6",
+      "lines": 376,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full typed scope/encoding/representation/owner admission/clock/cost contracts; unknown queue measurement remains None; no four-modality payload quality law."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/continuous_time.rs",
+      "blob": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+      "bytes": 17052,
+      "sha256": "5111f3de3aeb7e943c6c1449d679db0405fa61e906666f216ac66518a29d2d74",
+      "lines": 492,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Separate physical duration/target/financial clocks, bounded interval plans and owner-committed checkpoints; planning is not a numerical kernel."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+      "bytes": 7863,
+      "sha256": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69",
+      "lines": 219,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Pinned 24-cell HCSNPD01 scalar f32 inference and analytic spike/reset timing; table normalization and exact payload identity; no training or authority."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "bytes": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28",
+      "lines": 541,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Research-only CPU finite-law QVI, analytic call/risk/reset age-FIFO, fixed 166 parameters; explicit Euler step and bounded mass validation; no training/owner permission."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs",
+      "blob": "a7baf65fc51e0bf8e1920d0521c825bc3541e1a0",
+      "bytes": 11766,
+      "sha256": "f580062ee509682709c399e2ccdf1b4219e2c55bbbe848a3f4c56677391e0ec6",
+      "lines": 372,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full seven-feature f64 ridge shadow readout with frozen artifact/contract/source identities and LegacyStepInitialActiveRisk profile; not PhysicalStepFullPopulationRisk, predict remains DENY_ALL and does not adopt a policy."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "blob": "591b360f9a251b9a7965cecd6afcc26879241e76",
+      "bytes": 8921,
+      "sha256": "2b10e80da3b26b8acf289000f3717c326a3d6e6e3f3673fe857c22399d8eb7c9",
+      "lines": 248,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Q24 mergeable head statistics, bounds, action permutation and contract identity; no full-tree quality-law producer."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/population_v2.rs",
+      "blob": "d175fdffadc49a3084962e6ebe67f742cca88c35",
+      "bytes": 23906,
+      "sha256": "e238852d5ed9756b02b28c03d0c73f93cfeecf58fbbf89dd10044c9f92dba137",
+      "lines": 659,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full separate temporal/activation Q24 population mechanism: bounded sparse projection/inhibition/local/global competition, activity/threshold/eligibility and committed checkpoint/split; pure calibration-required signal, not general recursive utility."
+      },
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime.rs",
+      "blob": "2495a6f7ade8534c8a144e592d83171d78194311",
+      "bytes": 15566,
+      "sha256": "eb83a9458ab100a12ef6154f21cc59ec7b7f5b4d580d692e9edc0f9328517a5a",
+      "lines": 419,
+      "read": {
+        "scope": "full",
+        "reader": "repo_audit_v2",
+        "note": "Full durable runtime bootstrap/anchored recovery/current witness/owner tick paths, deletion successor and reference memory route; actual model calls delegated to prepared/control modules, not synthesized vector inputs."
+      },
+      "executed": false
+    }
+  ],
+  "neuron_implementation_total": 50,
+  "combined_full_file_count": 131,
+  "remaining_repository_class_counts": {
+    "other_data_or_unclassified": 1125,
+    "build_configuration_or_interface_definition": 501,
+    "documentation_or_license": 890,
+    "implementation_candidate": 4167,
+    "test_or_test_support_source": 2042,
+    "workflow": 64,
+    "data_fixture_or_saved_output": 1027,
+    "example_source": 57,
+    "archived_source_copy_or_reference": 42,
+    "path_marked_generated": 27,
+    "external_or_vendor": 2373,
+    "qualification_source": 158
+  },
+  "remaining_hepta_class_counts": {
+    "build_configuration_or_interface_definition": 100,
+    "implementation_candidate": 781,
+    "test_or_test_support_source": 590,
+    "documentation_or_license": 50,
+    "example_source": 24,
+    "other_data_or_unclassified": 76,
+    "data_fixture_or_saved_output": 43,
+    "path_marked_generated": 3
+  },
+  "remaining_priority16_class_counts": {
+    "documentation_or_license": 30,
+    "build_configuration_or_interface_definition": 31,
+    "example_source": 9,
+    "implementation_candidate": 286,
+    "test_or_test_support_source": 279,
+    "data_fixture_or_saved_output": 29,
+    "other_data_or_unclassified": 1
+  },
+  "semantic_scope": "Exact fixed-source full reads only; inventory, examples, tests, caller searches and dynamic activation are separately scoped.",
+  "execution": {
+    "rust_or_repository_code": false,
+    "tests": false,
+    "ast": false,
+    "models": false,
+    "solvers": false,
+    "h": false,
+    "hia": false,
+    "refs": false,
+    "this_metadata_reader": true
+  }
+}

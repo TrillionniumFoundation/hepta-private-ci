@@ -56,9 +56,14 @@
 
 主仓本轮固定审阅版本bbe2f802c42748a3fbc53ad04937058f0dc459d9，与研究分支不是已合并的同一版本。[NDU完整源码与调用链审阅](continuation_20261217/main_bbe2_ndu_source_audit_v1/REPORT_ZH.md)已覆盖51个直接src、5个bin及明确邻接/CI，共94文件；其余清单条目仍按未全文区分。真实Cell/native、Cell→Group、Agentd训练/发布/预测和portfolio bin调用均存在，但不能直接等同完整四模态未来law或一般recursive g。固定main的Z坐标投影问题在研究分支已有窄消费点修复，保留通用whitened转换；不应用重复admission候选。本批未执行Rust测试。
 
-[有限递归到连续NDU](continuation_20261217/finite_recursive_to_continuous_ndu_v1/FINITE_TO_CONTINUOUS_ZH.md)已补条件driver与STOP尺度推导：固定1/16停止底票在h趋零时导致瞬停，须另定hazard、自由停止或半Markov模型，并处理jump-risk、费用及数值精度缩放。H2结果保持原有限事件范围。事件promise桥的原canonical_rational失败已定位并按原producer的[4,64]字段格式窄修复。新实际运行完成hidden-J两catalog、44replay/5588事件/768aggregate，在35.0063 CPU秒触原预算，正常exit2、16件2825248B全收；完整4catalog/88replay仍待完成。两次失败分别保留，优化固定图的重复解析/准备。25原件47311025B私有包已在原资源限内完整生成2896152B并CRC/原字回读；此前CPU和尺寸失败保留。
+[有限递归到连续NDU](continuation_20261217/finite_recursive_to_continuous_ndu_v1/FINITE_TO_CONTINUOUS_ZH.md)已补条件driver与STOP尺度推导：固定1/16停止底票在h趋零时导致瞬停，须另定hazard、自由停止或半Markov模型，并处理jump-risk、费用及数值精度缩放。H2结果保持原有限事件范围。事件promise桥的原canonical_rational失败已定位并按原producer的[4,64]字段格式窄修复。新实际运行完成hidden-J两catalog、44replay/5588事件/768aggregate，在35.0063 CPU秒触原预算，正常exit2、16件2825248B全收；完整4catalog/88replay仍待完成。[随后 prepared-reuse 实际](continuation_20261217/recursive_event_promise_bridge_prepared_reuse_v1/ROOT_REPORT_ZH.md)完成一次准备、两catalog、43replay/5461事件，在35.0061 CPU秒截停；15文件2160523B正常收齐，三个已完成bulk物理原字与前版相同。完整四catalog仍未完成，继续消除每replay重复构造controller。三次独立运行均保留。25原件47311025B私有包已在原资源限内完整生成2896152B并CRC/原字回读；此前CPU和尺寸失败保留。
 
-共享policy的[结构冗余与公平对照](continuation_20261217/shared_policy_gauge_v1/THEORY_AND_FAIR_COMPARISON_ZH.md)已推导：全mask=1时每行动作最多18个有效仿射系数；原box的像要求|c|≤8、|d|≤24、|c+d|≤24。没有声称实际rank=18，也不能把原115参数Adam直接改为90维普通Adam并称同轨迹。
+共享policy的[结构冗余与公平对照](continuation_20261217/shared_policy_gauge_v1/THEORY_AND_FAIR_COMPARISON_ZH.md)已推导：全mask=1时每行动作最多18个有效仿射系数；原box的像要求|c|≤8、|d|≤24、|c+d|≤24。[精确特征秩与独立复核](continuation_20261217/continuous_policy_exact_span_v1/ROOT_REPORT_ZH.md)现已实际完成：39个普通特征组秩18，例外组属于其张成空间，18个精确残差全零。这排除当前共享仿射/tanh头精确表示该连续基线表；其他满足32质量线的共享策略仍未知。不能把原115参数Adam直接改为90维普通Adam并称同轨迹。
+
+
+完整tree已按固定root复算1672个Git tree，清点12604文件；[覆盖库存](continuation_20261217/main_bbe2_remaining_source_audit_v1/inventory/INVENTORY_STATUS_ZH.md)明确区分元数据和语义阅读。[Neuron补充审阅](continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_01_neuron_implementation/REPORT_ZH.md)新增37实现文件12622行，使Neuron实现50/50全文覆盖，51测试和4examples仍未读；累计131全文文件不代表全仓功能验证。实际Cell V1持久策略是one-hot，输入missing mask不代表requested outputs，下一步沿plasticity owner及worker消费者继续核对。
+
+[连续策略外层约束](continuation_20261217/continuous_policy_feasibility_v1/THEORY_AND_METHOD_ZH.md)的360变量、232等式、1832固定不等式与24活跃质量行已经正常生成并验证，原κ基线占用见证有效；严格余量LP与共享参数构造仍待实际完成。
 
 ## 接下来闭合的具体项
 

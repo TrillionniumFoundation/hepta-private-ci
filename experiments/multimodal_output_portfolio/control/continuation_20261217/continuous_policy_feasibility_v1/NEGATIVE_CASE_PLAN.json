@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "case": "changed_input_byte",
+      "expected": "REJECTED_INPUT_OR_CERTIFICATE before matrix use"
+    },
+    {
+      "case": "duplicate_zip_member",
+      "expected": "REJECTED_INPUT_OR_CERTIFICATE"
+    },
+    {
+      "case": "wrong_matrix_sha",
+      "expected": "REJECTED_INPUT_OR_CERTIFICATE"
+    },
+    {
+      "case": "float_fraction_token",
+      "expected": "REJECTED_INPUT_OR_CERTIFICATE"
+    },
+    {
+      "case": "zero_or_negative_denominator",
+      "expected": "REJECTED_INPUT_OR_CERTIFICATE"
+    },
+    {
+      "case": "baseline_root_one_action_mass_plus_1_over_16",
+      "expected": "Rejected root flow, no infeasibility conclusion"
+    },
+    {
+      "case": "baseline_tau_1_in_original_floor_layer",
+      "expected": "Rejected exact active floor slack"
+    },
+    {
+      "case": "all_zero_dual_vectors",
+      "expected": "Rejected lambda sum must equal 1"
+    },
+    {
+      "case": "negative_z_or_lambda",
+      "expected": "Rejected dual sign"
+    },
+    {
+      "case": "wrong_360_232_1832_24_vector_length",
+      "expected": "Rejected shape"
+    },
+    {
+      "case": "span_coefficients_all_zero",
+      "expected": "Rejected last constant coordinate 0 versus 1"
+    },
+    {
+      "case": "input_fraction_over_512_bits",
+      "expected": "UNKNOWN_RESOURCE_LIMIT, not infeasible"
+    },
+    {
+      "case": "controlled_arithmetic_or_output_cap_exceeded",
+      "expected": "UNKNOWN_RESOURCE_LIMIT or UNKNOWN_PUBLICATION_PREFIX"
+    },
+    {
+      "case": "existing_output_directory",
+      "expected": "No ownership and no file writes there; UNKNOWN_PUBLICATION_PREFIX after rejected admission"
+    },
+    {
+      "case": "partial_write_or_failed_readback",
+      "expected": "Mark unsealed prefix, do not continue publication; UNKNOWN_PUBLICATION_PREFIX"
+    }
+  ],
+  "no_monte_carlo_or_scientific_tests_planned": true,
+  "positive_control": "Current baseline occupancy with original_floor tau=0, after compiled matrix SHA exists.",
+  "schema": "hepta.continuous-policy-feasibility.negative-case-plan.v1",
+  "state": "PREPARED_NOT_RUN"
+}

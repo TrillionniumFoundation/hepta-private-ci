@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.scaled-colab.stage-diagnostic.v1",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "import json,sqlite3,resource,signal,os,stat\nfrom pathlib import Path\nsignal.alarm(8)\nresource.setrlimit(resource.RLIMIT_CPU,(3,4))\nresource.setrlimit(resource.RLIMIT_AS,(134217728,134217728))\np=Path(\"/home/qian-qi/.local/state/hepta-colab/accounts/sunfo/jobs/jobs.sqlite3\")\ns=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_uid==os.geteuid() and s.st_nlink==1 and not s.st_mode&63\njob_id='d49efbb8-9350-4a08-a9d5-4756bb240227'\ndb=sqlite3.connect(p.as_uri()+'?mode=ro',uri=True,timeout=2,isolation_level=None)\ndb.row_factory=sqlite3.Row;db.execute('PRAGMA query_only=ON');db.execute('BEGIN')\nrow=db.execute('SELECT job_id,endpoint,kernel_id,session_id,submit_attempts,state,error_code FROM jobs WHERE job_id=?',(job_id,)).fetchone()\nassert row is not None\nassert row['endpoint']=='m-s-ase1a3-29lmcxs9xraf2' and row['kernel_id']=='78b57f64-1ae7-4e93-82d5-ff36489cb8c4' and row['session_id']=='18404cec-1097-4057-ae10-20abb7b34490'\nrows=db.execute('SELECT event,at,details_json FROM events WHERE job_id=? ORDER BY rowid LIMIT 129',(job_id,)).fetchall();assert len(rows)<=128\nout={'schema':'hepta.colab.original-job-readonly-events.v1','job':dict(row),'events':[dict(x) for x in rows],'query_only':True,'scientific_dispatches':0}\nbody=json.dumps(out,sort_keys=True);assert len(body.encode())<=16000\nprint(body);db.close()\n"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "timeout_seconds": 15,
+    "memory_max_bytes": 134217728,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "idempotency_key": "ndu-shared-policy-scaled-ledger-events-read-v1"
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-c\",\n      \"import json,sqlite3,resource,signal,os,stat\\nfrom pathlib import Path\\nsignal.alarm(8)\\nresource.setrlimit(resource.RLIMIT_CPU,(3,4))\\nresource.setrlimit(resource.RLIMIT_AS,(134217728,134217728))\\np=Path(\\\"/home/qian-qi/.local/state/hepta-colab/accounts/sunfo/jobs/jobs.sqlite3\\\")\\ns=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_uid==os.geteuid() and s.st_nlink==1 and not s.st_mode&63\\njob_id='d49efbb8-9350-4a08-a9d5-4756bb240227'\\ndb=sqlite3.connect(p.as_uri()+'?mode=ro',uri=True,timeout=2,isolation_level=None)\\ndb.row_factory=sqlite3.Row;db.execute('PRAGMA query_only=ON');db.execute('BEGIN')\\nrow=db.execute('SELECT job_id,endpoint,kernel_id,session_id,submit_attempts,state,error_code FROM jobs WHERE job_id=?',(job_id,)).fetchone()\\nassert row is not None\\nassert row['endpoint']=='m-s-ase1a3-29lmcxs9xraf2' and row['kernel_id']=='78b57f64-1ae7-4e93-82d5-ff36489cb8c4' and row['session_id']=='18404cec-1097-4057-ae10-20abb7b34490'\\nrows=db.execute('SELECT event,at,details_json FROM events WHERE job_id=? ORDER BY rowid LIMIT 129',(job_id,)).fetchall();assert len(rows)<=128\\nout={'schema':'hepta.colab.original-job-readonly-events.v1','job':dict(row),'events':[dict(x) for x in rows],'query_only':True,'scientific_dispatches':0}\\nbody=json.dumps(out,sort_keys=True);assert len(body.encode())<=16000\\nprint(body);db.close()\\n\"\n    ],\n    \"created_unix_ms\": 1797755643214,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29296254e-774e-bdd8\",\n    \"idempotency_key\": \"ndu-shared-policy-scaled-ledger-events-read-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29296254e-774e-bdd8\",\n    \"request_digest\": \"fb0145bf75e95f95dabc07376ee1366e150ba2eeb0a1aa4946b65418c8d5303d\",\n    \"request_fingerprint\": 18086814267115921301,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29296254e-774e-bdd8\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29296254e-774e-bdd8\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797755644023,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29296254e-774e-bdd8\",\n  \"launch_nonce\": \"a6cd86c8277e224b1c78b13d8e1f648d\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1225,\n      \"stored\": 1225\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29296254e-774e-bdd8\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226576656e7473223a205b7b226174223a20313739373735333939332e323931313335382c202264657461696c735f6a736f6e223a20227b7d222c20226576656e74223a2022717565756564227d2c207b226174223a20313739373735333939352e383032383738362c202264657461696c735f6a736f6e223a20227b7d222c20226576656e74223a202264697370617463685f636c61696d6564227d2c207b226174223a20313739373735333939372e343431323332342c202264657461696c735f6a736f6e223a20227b7d222c20226576656e74223a2022707269766174655f73746167655f64697370617463685f696e74656e74227d2c207b226174223a20313739373735343032312e373932353436332c202264657461696c735f6a736f6e223a20227b5c226572726f725f636f64655c223a5c2252756e74696d654572726f725c227d222c20226576656e74223a20226f62736572766174696f6e5f70726f626c656d227d2c207b226174223a20313739373735343032332e363330343738392c202264657461696c735f6a736f6e223a20227b5c226572726f725f636f64655c223a5c2246696c654e6f74466f756e644572726f725c227d222c20226576656e74223a20226f62736572766174696f6e5f70726f626c656d227d2c207b226174223a20313739373735343032392e373333333436372c202264657461696c735f6a736f6e223a20227b5c226572726f725f636f64655c223a5c2246696c654e6f74466f756e644572726f725c227d222c20226576656e74223a20226f62736572766174696f6e5f70726f626c656d227d2c207b226174223a20313739373735343137312e393837393736362c202264657461696c735f6a736f6e223a20227b5c226572726f725f636f64655c223a5c2246696c654e6f74466f756e644572726f725c227d222c20226576656e74223a20226f62736572766174696f6e5f70726f626c656d227d2c207b226174223a20313739373735353236312e3333313239372c202264657461696c735f6a736f6e223a20227b5c226572726f725f636f64655c223a5c2246696c654e6f74466f756e644572726f725c227d222c20226576656e74223a20226f62736572766174696f6e5f70726f626c656d227d5d2c20226a6f62223a207b22656e64706f696e74223a20226d2d732d6173653161332d32396c6d637873397872616632222c20226572726f725f636f6465223a202246696c654e6f74466f756e644572726f72222c20226a6f625f6964223a202264343965666262382d393335302d346130382d613964352d343735366262323430323237222c20226b65726e656c5f6964223a202237386235376636342d316165372d346539332d383264352d666633363438396362386334222c202273657373696f6e5f6964223a202231383430346365632d313039372d343035372d616531302d323061626237623334343930222c20227374617465223a2022756e6b6e6f776e222c20227375626d69745f617474656d707473223a20317d2c202271756572795f6f6e6c79223a20747275652c2022736368656d61223a202268657074612e636f6c61622e6f726967696e616c2d6a6f622d726561646f6e6c792d6576656e74732e7631222c2022736369656e74696669635f64697370617463686573223a20307d0a\",\n    \"eof\": true,\n    \"next_offset\": 1225,\n    \"offset\": 0,\n    \"size\": 1225,\n    \"text\": \"{\\\"events\\\": [{\\\"at\\\": 1797753993.2911358, \\\"details_json\\\": \\\"{}\\\", \\\"event\\\": \\\"queued\\\"}, {\\\"at\\\": 1797753995.8028786, \\\"details_json\\\": \\\"{}\\\", \\\"event\\\": \\\"dispatch_claimed\\\"}, {\\\"at\\\": 1797753997.4412324, \\\"details_json\\\": \\\"{}\\\", \\\"event\\\": \\\"private_stage_dispatch_intent\\\"}, {\\\"at\\\": 1797754021.7925463, \\\"details_json\\\": \\\"{\\\\\\\"error_code\\\\\\\":\\\\\\\"RuntimeError\\\\\\\"}\\\", \\\"event\\\": \\\"observation_problem\\\"}, {\\\"at\\\": 1797754023.6304789, \\\"details_json\\\": \\\"{\\\\\\\"error_code\\\\\\\":\\\\\\\"FileNotFoundError\\\\\\\"}\\\", \\\"event\\\": \\\"observation_problem\\\"}, {\\\"at\\\": 1797754029.7333467, \\\"details_json\\\": \\\"{\\\\\\\"error_code\\\\\\\":\\\\\\\"FileNotFoundError\\\\\\\"}\\\", \\\"event\\\": \\\"observation_problem\\\"}, {\\\"at\\\": 1797754171.9879766, \\\"details_json\\\": \\\"{\\\\\\\"error_code\\\\\\\":\\\\\\\"FileNotFoundError\\\\\\\"}\\\", \\\"event\\\": \\\"observation_problem\\\"}, {\\\"at\\\": 1797755261.331297, \\\"details_json\\\": \\\"{\\\\\\\"error_code\\\\\\\":\\\\\\\"FileNotFoundError\\\\\\\"}\\\", \\\"event\\\": \\\"observation_problem\\\"}], \\\"job\\\": {\\\"endpoint\\\": \\\"m-s-ase1a3-29lmcxs9xraf2\\\", \\\"error_code\\\": \\\"FileNotFoundError\\\", \\\"job_id\\\": \\\"d49efbb8-9350-4a08-a9d5-4756bb240227\\\", \\\"kernel_id\\\": \\\"78b57f64-1ae7-4e93-82d5-ff36489cb8c4\\\", \\\"session_id\\\": \\\"18404cec-1097-4057-ae10-20abb7b34490\\\", \\\"state\\\": \\\"unknown\\\", \\\"submit_attempts\\\": 1}, \\\"query_only\\\": true, \\\"schema\\\": \\\"hepta.colab.original-job-readonly-events.v1\\\", \\\"scientific_dispatches\\\": 0}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "iopub_info": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'd49efbb8-9350-4a08-a9d5-4756bb240227.iopub.jsonl'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "manage_source_transport": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "scope": "Read-only original job ledger events; no scientific dispatch or rewritten cloud history.",
+  "finding": "Private-stage dispatch intent preceded RuntimeError; later FileNotFoundError observations. No iopub file observed. Overall cloud science remains unknown."
+}

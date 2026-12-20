@@ -1,0 +1,7 @@
+# Exact feature-span computation
+
+One finite exact rational Gaussian elimination on the already verified 39 equal-target feature vectors and one exceptional vector, each in 18 reduced coordinates. Fixed pivot order, 39 columns, at most 18 pivots; free coefficients are zero. Independent dot products against the immutable original vectors check all 18 coordinates. It computes rank and a span witness only. No LP, fitting, model, exp/log, random samples, network or subprocess.
+
+If the special vector lies in their span, the original baseline continuous target table cannot be represented by any shared affine/tanh-softmax head: equality of probabilities of actions 1 and 2 on 39 states forces the affine difference to vanish there; linearity and the exact span identity force it to vanish at the special state, contradicting its unequal target ratio. This excludes only that exact real-valued target table. It does not exclude other tables satisfying the 32 original quality floors, and does not contradict the executable Hamilton baseline.
+
+Input/source SHA and bytes are fixed in INPUT.json and checked before/after. CPU work10s, RLIMIT12/13s, wall15s, alarm18s, AS256MiB, FSIZE1MiB, NOFILE32, CORE0; at most100000 bounded rational operations, input512bit, normalized intermediate4096bit. One create-only SPAN_WITNESS.json and full readback. Any resource/input/algebra error is nonzero and not a rank/infeasibility claim. Successful status requires normal zero exit and actual output identity.

@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.metadata-reader.negatives.v1",
+  "events": [
+    {
+      "operation": "normal github.fetch whole root recursively",
+      "root_tree": "620a80deab45f92a0787461bcfd299b4ef337e26",
+      "result": "Transport closed; no parsed tree retained",
+      "reader_error": "First reader attempted JSON.parse of tool text and raised SyntaxError",
+      "resolution": "All 23 top-level subtrees were independently fetched recursive, each truncated=false, then joined to normal shallow root. No source was executed."
+    },
+    {
+      "operation": "local source cache identity check",
+      "scope": "Nine original API strings were full-read before local cache repair; original Git bytes unchanged.",
+      "rows": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_batch.rs",
+          "local_before_bytes": 10465,
+          "local_before_git": "5f6553129bd51b4a73403d1d5c3d47ea0ab93d98",
+          "expected_git": "ed84aa1f01093b3236f4a9ca6037b233765c63d6",
+          "cause": "apply_patch added one extra terminal LF to local cache only",
+          "corrected_bytes": 10464
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_binding.rs",
+          "local_before_bytes": 8125,
+          "local_before_git": "5ad1fcaf39e51abe6e2d55105aa111d62bb64a18",
+          "expected_git": "669e52b01affd89b954d8ed099f8b097cf8ea488",
+          "cause": "apply_patch added one extra terminal LF to local cache only",
+          "corrected_bytes": 8124
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+          "local_before_bytes": 14981,
+          "local_before_git": "0957dc54ce5bac6c9954115b29f7641e5d04894c",
+          "expected_git": "71b69648a67b768e62dd9321e9ec14a43c4651a2",
+          "cause": "apply_patch added one extra terminal LF to local cache only",
+          "corrected_bytes": 14980
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+          "local_before_bytes": 5896,
+          "local_before_git": "fd21c7ec5d4fc693ea314a09a5573877be9825d6",
+          "expected_git": "98450a43ac2306f79dfe309628be23108f020094",
+          "cause": "apply_patch added one extra terminal LF to local cache only",
+          "corrected_bytes": 5895
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/inference_control.rs",
+          "local_before_bytes": 5439,
+          "local_before_git": "1f1a90333d7e0624d16d7c6cc5ef4d29c22337e5",
+          "expected_git": "4a18bed8ebb8299de2e23001f89924a14a6ecf03",
+          "cause": "apply_patch added one extra terminal LF to local cache only",
+          "corrected_bytes": 5438
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/runtime_binding.rs",
+          "local_before_bytes": 10655,
+          "local_before_git": "83496d9b0ef57d398c71d45c20d28aaa9635abad",
+          "expected_git": "53cd320f74c8d448b6c00beadc36d07c82c8be95",
+          "cause": "apply_patch added one extra terminal LF to local cache only",
+          "corrected_bytes": 10654
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/runtime_bound.rs",
+          "local_before_bytes": 5944,
+          "local_before_git": "04cf95aa16b7abbf09269cea153f2023c7429893",
+          "expected_git": "a1aae857d0d33c4263945cbfcc323fddea5c2ca2",
+          "cause": "apply_patch added one extra terminal LF to local cache only",
+          "corrected_bytes": 5943
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/runtime_output.rs",
+          "local_before_bytes": 3493,
+          "local_before_git": "8da61e15da74396530a5424e2674d6efd7031d01",
+          "expected_git": "c3e48797c098c0cfae913e13d009e6d46f3fb22a",
+          "cause": "apply_patch added one extra terminal LF to local cache only",
+          "corrected_bytes": 3492
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/runtime_prepared.rs",
+          "local_before_bytes": 9330,
+          "local_before_git": "c3d1e7e0187f7fd8666fdaec1052921b280ebf5d",
+          "expected_git": "108f8ba75c2ed18ff796aac36a2448db46676bec",
+          "cause": "apply_patch added one extra terminal LF to local cache only",
+          "corrected_bytes": 9329
+        }
+      ],
+      "resolution": "Removed exactly one terminal LF only after complete expected Git blob identity matched."
+    },
+    {
+      "operation": "local whole INVENTORY.json stdout read",
+      "requested_output_tokens": 3000000,
+      "observed_parse_offset": 524289,
+      "result": "exec stdout was capped before complete JSON; not used or published",
+      "resolution": "bounded 240000-character reads with exact lengths, whole JSON parse and normal Git byte readback"
+    }
+  ]
+}
