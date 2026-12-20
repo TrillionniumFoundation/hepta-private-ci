@@ -2981,11 +2981,16 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "exec-server no-follow Unix write_file final descriptor write after existing open, regular-file check and truncation; HIA owns transfer progress and syscall outcomes",
+      "production_entry": "exec-server no-follow Unix write_file final descriptor write after existing open, regular-file check and truncation; HIA owns transfer progress and syscall outcomes; Inference shared-journal append writes the admitted encoded record through HIA before existing Rust flush/sync, poison fencing and publication. Descriptor acquisition, lease, replay, durability acknowledgement and owner lifecycle remain Rust.",
       "consumer_packages": [
         {
           "package": "codex-exec-server",
           "path": "codex-rs/exec-server",
+          "link_feature": "fd-transfer"
+        },
+        {
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core",
           "link_feature": "fd-transfer"
         }
       ],
