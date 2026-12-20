@@ -63,7 +63,10 @@ async fn finite_notes_reconciler_excludes_device_grants_dispatch_and_observation
     // original FinalUse directories and nonce/frontier state.
     let notes_final_use_path = directory.path().join("notes-scope-final-use");
     fs::create_dir(&notes_final_use_path)?;
-    fs::set_permissions(&notes_final_use_path, fs::Permissions::from_mode(/*mode*/ 0o700))?;
+    fs::set_permissions(
+        &notes_final_use_path,
+        fs::Permissions::from_mode(/*mode*/ 0o700),
+    )?;
     let notes_final_use = FinalUseAuthority::open_state_dir(
         &notes_final_use_path,
         "hos2-host-external-fixture".into(),
@@ -97,7 +100,9 @@ async fn finite_notes_reconciler_excludes_device_grants_dispatch_and_observation
     host.writer()
         .claim_dispatch_lease(&rejected, /*lease_duration_ms*/ 5_000)
         .await?;
-    issuer.invalid_first_signature.store(/*val*/ true, Ordering::SeqCst);
+    issuer
+        .invalid_first_signature
+        .store(/*val*/ true, Ordering::SeqCst);
     let first_dispatch = host
         .dispatch_to_with_grant_provider(HOS2_DESTINATION_V1, rejected.clone())
         .await;

@@ -280,7 +280,18 @@ async fn process_binding_change_during_ack_fences_the_same_owner_before_return()
         writer.verify_current_authority().await,
         Err(ProductionWriterError::CheckpointFenced)
     ));
-    assert_eq!(store.recovery_anchor().await.expect("same retained cut"), before);
-    assert!(writer.admit("after-process-change", "test", "{}").await.is_err());
-    assert_eq!(store.recovery_anchor().await.expect("no new mutation"), before);
+    assert_eq!(
+        store.recovery_anchor().await.expect("same retained cut"),
+        before
+    );
+    assert!(
+        writer
+            .admit("after-process-change", "test", "{}")
+            .await
+            .is_err()
+    );
+    assert_eq!(
+        store.recovery_anchor().await.expect("no new mutation"),
+        before
+    );
 }

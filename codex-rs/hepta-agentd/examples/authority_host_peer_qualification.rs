@@ -71,10 +71,8 @@ mod qualification {
                     assert_eq!(result, 0);
                     assert_eq!(length as usize, std::mem::size_of::<libc::ucred>());
                     assert_eq!((peer.uid, peer.pid), (0, root_pid as i32));
-                    stream
-                        .set_read_timeout(Some(Duration::from_secs(/*secs*/ 10)))?;
-                    stream
-                        .set_write_timeout(Some(Duration::from_secs(/*secs*/ 10)))?;
+                    stream.set_read_timeout(Some(Duration::from_secs(/*secs*/ 10)))?;
+                    stream.set_write_timeout(Some(Duration::from_secs(/*secs*/ 10)))?;
                     return Ok(stream);
                 }
                 Err(_) => {
@@ -91,8 +89,7 @@ mod qualification {
         bound: usize,
     ) -> Result<serde_json::Value, Box<dyn std::error::Error>> {
         let bytes = serde_json::to_vec(request)?;
-        stream
-            .write_all(&(bytes.len() as u32).to_be_bytes())?;
+        stream.write_all(&(bytes.len() as u32).to_be_bytes())?;
         stream.write_all(&bytes)?;
         let mut length = [0; 4];
         stream.read_exact(&mut length)?;
@@ -136,7 +133,10 @@ mod qualification {
         }
         let state = std::env::var_os("HEPTA_SERVICE_STATE").ok_or("missing fixture state path")?;
         assert_eq!(
-            std::fs::read_dir(state).err().ok_or("fixture private state unexpectedly readable")?.kind(),
+            std::fs::read_dir(state)
+                .err()
+                .ok_or("fixture private state unexpectedly readable")?
+                .kind(),
             std::io::ErrorKind::PermissionDenied
         );
         let mut trusted_bootstrap = None;
@@ -283,7 +283,12 @@ mod qualification {
                 .signature_hex
                 .as_bytes()
                 .chunks_exact(/*chunk_size*/ 2)
-                .map(|chunk| Ok(u8::from_str_radix(std::str::from_utf8(chunk)?, /*radix*/ 16)?))
+                .map(|chunk| {
+                    Ok(u8::from_str_radix(
+                        std::str::from_utf8(chunk)?,
+                        /*radix*/ 16,
+                    )?)
+                })
                 .collect::<Result<Vec<_>, Box<dyn std::error::Error>>>()?;
             key.verify(
                 &read.proof.claims.signing_bytes()?,
@@ -399,7 +404,12 @@ mod qualification {
                 .signature_hex
                 .as_bytes()
                 .chunks_exact(/*chunk_size*/ 2)
-                .map(|chunk| Ok(u8::from_str_radix(std::str::from_utf8(chunk)?, /*radix*/ 16)?))
+                .map(|chunk| {
+                    Ok(u8::from_str_radix(
+                        std::str::from_utf8(chunk)?,
+                        /*radix*/ 16,
+                    )?)
+                })
                 .collect::<Result<Vec<_>, Box<dyn std::error::Error>>>()?;
             key.verify(
                 &authbus_objective_claims(&identity, &ingress)?.signing_bytes(),

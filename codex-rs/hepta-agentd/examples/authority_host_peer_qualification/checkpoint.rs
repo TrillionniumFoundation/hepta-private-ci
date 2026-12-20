@@ -18,7 +18,11 @@ pub(super) fn qualify(stream: &mut UnixStream) -> Result<(), Box<dyn std::error:
     assert_eq!(current.phase, CognitiveCheckpointPhase::Current);
     assert_eq!(current.counter, 1);
     let original_cut = current.last_current.clone();
-    let begin = request(/*sequence*/ 2, "begin_writes", serde_json::to_value(read.token)?);
+    let begin = request(
+        /*sequence*/ 2,
+        "begin_writes",
+        serde_json::to_value(read.token)?,
+    );
     let dirty: CognitiveCheckpointResponse =
         serde_json::from_value(exchange(stream, &begin, /*bound*/ 32 * 1024)?)?;
     assert_eq!(dirty.status, CognitiveCheckpointStatus::Ack);
@@ -32,13 +36,21 @@ pub(super) fn qualify(stream: &mut UnixStream) -> Result<(), Box<dyn std::error:
     // A fresh request cannot reuse the previous full-head token.
     let stale: CognitiveCheckpointResponse = serde_json::from_value(exchange(
         stream,
-        &request(/*sequence*/ 3, "fence_publisher", begin["expected"].clone()),
+        &request(
+            /*sequence*/ 3,
+            "fence_publisher",
+            begin["expected"].clone(),
+        ),
         /*bound*/ 32 * 1024,
     )?)?;
     assert_eq!(stale.status, CognitiveCheckpointStatus::Refused);
     let fenced: CognitiveCheckpointResponse = serde_json::from_value(exchange(
         stream,
-        &request(/*sequence*/ 4, "fence_publisher", serde_json::to_value(dirty.token)?),
+        &request(
+            /*sequence*/ 4,
+            "fence_publisher",
+            serde_json::to_value(dirty.token)?,
+        ),
         /*bound*/ 32 * 1024,
     )?)?;
     assert_eq!(fenced.status, CognitiveCheckpointStatus::Ack);
@@ -48,7 +60,11 @@ pub(super) fn qualify(stream: &mut UnixStream) -> Result<(), Box<dyn std::error:
     assert_eq!(head.last_current, original_cut);
     let refused: CognitiveCheckpointResponse = serde_json::from_value(exchange(
         stream,
-        &request(/*sequence*/ 5, "begin_writes", serde_json::to_value(fenced.token)?),
+        &request(
+            /*sequence*/ 5,
+            "begin_writes",
+            serde_json::to_value(fenced.token)?,
+        ),
         /*bound*/ 32 * 1024,
     )?)?;
     assert_eq!(refused.status, CognitiveCheckpointStatus::Refused);

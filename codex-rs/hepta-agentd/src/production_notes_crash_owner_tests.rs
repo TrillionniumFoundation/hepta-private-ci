@@ -116,7 +116,9 @@ fn retained_app_pidfd(
     }
     let pid = i32::try_from(tasks[0]["pid"].as_u64().ok_or("original Notes pid")?)?;
     // SAFETY: pidfd_open opens a process handle and does not signal it.
-    let fd = unsafe { libc::syscall(libc::SYS_pidfd_open, pid, /*flags*/ 0) };
+    let fd = unsafe {
+        libc::syscall(libc::SYS_pidfd_open, pid, /*flags*/ 0)
+    };
     if fd < 0 {
         return Err(std::io::Error::last_os_error().into());
     }
@@ -257,7 +259,9 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
         .writer()
         .prepare_operation(intent, NOTES_REPLACE_TOPIC_V1, payload.clone())
         .await?;
-    effect_probe.lose_next_reply.store(/*val*/ true, Ordering::SeqCst);
+    effect_probe
+        .lose_next_reply
+        .store(/*val*/ true, Ordering::SeqCst);
     let lost = host
         .dispatch_to_with_grant_provider(&old.destination_id(), queued.clone())
         .await?;

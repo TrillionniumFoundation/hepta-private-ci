@@ -174,12 +174,26 @@ async fn root_text_sign_then_lookup_keeps_original_generation_and_signature_iden
         owner_pid: std::process::id(),
     };
     assert_eq!(
-        signed_input(&endpoint, &route, "original:1", &expected.body.text, /*lookup*/ false).await?,
+        signed_input(
+            &endpoint,
+            &route,
+            "original:1",
+            &expected.body.text,
+            /*lookup*/ false
+        )
+        .await?,
         expected
     );
     route.spawn_generation = 2;
     assert_eq!(
-        signed_input(&endpoint, &route, "original:1", &expected.body.text, /*lookup*/ true).await?,
+        signed_input(
+            &endpoint,
+            &route,
+            "original:1",
+            &expected.body.text,
+            /*lookup*/ true
+        )
+        .await?,
         expected
     );
     server.await??;

@@ -156,7 +156,11 @@ impl ColdFixture {
             WorkspaceBinding::new(workspace.clone(), &fleet)?,
             ResourceBudget::local_default(),
         )?)?;
-        registry.compare_and_transition(&owner, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+        registry.compare_and_transition(
+            &owner,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )?;
         let config = AgentdConfig::load(
             fleet_path,
             owner.clone(),
@@ -184,7 +188,8 @@ impl ColdFixture {
         .await?;
         let host = Arc::new(host);
         let config = config.with_production_writer_host(host.clone())?;
-        let sender = config.original_objective_sender(protected, Duration::from_secs(/*secs*/ 2))?;
+        let sender =
+            config.original_objective_sender(protected, Duration::from_secs(/*secs*/ 2))?;
         let writer = host.writer();
         writer.admit("pending-handoff", "test", "{}").await?;
         writer.admit("unknown-handoff", "test", "{}").await?;
@@ -202,7 +207,9 @@ impl ColdFixture {
                 .requests
                 .is_empty()
         );
-        let _lost_ticket = sender.retain_before_send(request(&owner, /*spawn*/ 1)).await?;
+        let _lost_ticket = sender
+            .retain_before_send(request(&owner, /*spawn*/ 1))
+            .await?;
         assert_eq!(
             peer.receipt.lock().unwrap().head.phase,
             CognitiveCheckpointPhase::Current
@@ -252,13 +259,21 @@ impl ColdFixture {
         // Real Fleet API; each lifecycle transition increments its own generation.
         assert_eq!(
             registry
-                .compare_and_transition(&identity.agent_id, /*expected_generation*/ 1, AgentLifecycle::Failed)?
+                .compare_and_transition(
+                    &identity.agent_id,
+                    /*expected_generation*/ 1,
+                    AgentLifecycle::Failed
+                )?
                 .generation,
             2
         );
         assert_eq!(
             registry
-                .compare_and_transition(&identity.agent_id, /*expected_generation*/ 2, AgentLifecycle::Starting)?
+                .compare_and_transition(
+                    &identity.agent_id,
+                    /*expected_generation*/ 2,
+                    AgentLifecycle::Starting
+                )?
                 .generation,
             3
         );
@@ -328,7 +343,11 @@ async fn notes_local_handoff_real_clock_preserves_unknown_with_distinct_spawn_an
     // A caller holding the public writer cannot invent a different process binding.
     assert!(
         writer
-            .objective_sender_for_spawn_generation(protected.clone(), Duration::from_secs(/*secs*/ 2), /*spawn_generation*/ 4)
+            .objective_sender_for_spawn_generation(
+                protected.clone(),
+                Duration::from_secs(/*secs*/ 2),
+                /*spawn_generation*/ 4
+            )
             .is_err()
     );
     assert!(
@@ -347,10 +366,14 @@ async fn notes_local_handoff_real_clock_preserves_unknown_with_distinct_spawn_an
     let recovered = sender.recover_pending(request(&owner, /*spawn*/ 1)).await?;
     assert!(sender.mark_send_started(&recovered).await.is_err());
     assert!(matches!(
-        sender.retain_before_send(request(&owner, /*spawn*/ 1)).await,
+        sender
+            .retain_before_send(request(&owner, /*spawn*/ 1))
+            .await,
         Err(ObjectiveSenderError::IdentityMismatch)
     ));
-    let ticket = sender.retain_before_send(request(&owner, /*spawn*/ 3)).await?;
+    let ticket = sender
+        .retain_before_send(request(&owner, /*spawn*/ 3))
+        .await?;
     let same_generation_recovered = sender.recover_pending(request(&owner, /*spawn*/ 3)).await?;
     assert!(matches!(
         sender.mark_send_started(&same_generation_recovered).await,
