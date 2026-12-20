@@ -223,6 +223,20 @@ class MatrixTests(unittest.TestCase):
             with self.subTest(mutation=mutation), self.assertRaises(ValueError):
                 self.admit()
 
+    def test_missing_cli_refresh_fails_native_owner_stage_coverage(self):
+        self.data["owners"] = [{"package": package, "modules": []} for package in
+                               (matrix.agentd.PACKAGE, "codex-hepta-infer-worker-host")]
+        self.write_pair()
+        for summary in self.summaries:
+            matrix.coverage(summary, summary["plan"])
+        native = self.summaries[1]
+        for consumer in ("agentd", "worker"):
+            broken = copy.deepcopy(native)
+            stage = "native-" + consumer + "-codex-policy-defining-crate-refresh"
+            broken["stages"] = [row for row in broken["stages"] if row["name"] != stage]
+            with self.subTest(consumer=consumer), self.assertRaisesRegex(ValueError, "missing"):
+                matrix.coverage(broken, native["plan"])
+
     def test_commit_tree_lock_and_source_receipt_mismatches_fail(self):
         original = copy.deepcopy(self.summaries)
         for field in ("revision", "tree", "lock", "source", "manifest"):

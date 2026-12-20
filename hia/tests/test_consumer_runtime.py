@@ -317,7 +317,7 @@ print(json.dumps(report))
         self.assertNotEqual(env["RUSTC"], str(self.rustup_shim))
         self.assertNotIn("RUSTC_WORKSPACE_WRAPPER", env)
         trace = [json.loads(line) for line in Path(env["NATIVE_POLICY_TRACE"]).read_text().splitlines()]
-        self.assertEqual([row["stage"] for row in trace], ["configure", "verify"])
+        self.assertEqual([row["stage"] for row in trace], ["configure", "refresh", "verify"])
         built = next(row for row in run.summary["stages"] if row["name"] == "native-agentd-codex-build")
         self.assertEqual(built["command"], codex_cli_command(True))
         self.assertEqual(trace[-1]["cargo_log"], built["stdout"])
@@ -326,10 +326,53 @@ print(json.dumps(report))
         self.assertTrue(admit_codex_cli(stage["result"], True)["unchanged"])
         self.assertEqual(run.finish(), 0)
 
+    def test_native_cli_refreshes_warm_defining_artifact_for_fresh_receipts(self):
+        run, env, _ = self.worker_runner()
+        target = Path(run.summary["cargo_targets"]["native"])
+        target.mkdir(parents=True, exist_ok=True)
+        defining = target / "libsimilar_fixture.rlib"
+        defining.write_bytes(b"cached before the policy wrapper was configured")
+        env["CARGO_TARGET_DIR"] = str(target)
+        prepared, stage = prepare_codex_cli(run, self.repo, True, env, ())
+        self.assertEqual(stage["status"], "passed", run.summary)
+        trace = [json.loads(row) for row in Path(env["NATIVE_POLICY_TRACE"]).read_text().splitlines()]
+        self.assertEqual(trace[1], {"stage": "refresh", "target": str(target),
+                                   "removed_cached_artifact": True})
+        self.assertEqual(defining.read_bytes(), b"actual fixture defining artifact")
+        self.assertTrue(admit_codex_cli(stage["result"], True)["unchanged"])
+        self.assertEqual(prepared[CLI_ENVIRONMENT], stage["result"]["executable"])
+        self.assertEqual(run.finish(), 0)
+
+    def test_failed_native_refresh_blocks_cli_and_dependent_owner(self):
+        run, _, env, stage = self.native_cli({"FAIL_NATIVE_REFRESH": "1"})
+        self.assertEqual([(row["status"], row.get("returncode")) for row in run.summary["stages"]],
+                         [("passed", 0), ("passed", 0), ("failed", 71),
+                          ("blocked", None), ("blocked", None)])
+        self.assertNotIn(CLI_ENVIRONMENT, env)
+        self.assertFalse((run.output / "agentd-codex/native/codex").exists())
+        dependent = run.stage("agentd-tests", [sys.executable, "-c", "raise SystemExit(99)"],
+                              cwd=self.repo, depends=(stage,))
+        self.assertEqual(dependent["status"], "blocked")
+        self.assertEqual(run.finish(), 1)
+
+    def test_default_cli_preserves_warm_native_policy_cache(self):
+        run, env, _ = self.worker_runner()
+        target = Path(run.summary["cargo_targets"]["default"])
+        target.mkdir(parents=True, exist_ok=True)
+        defining = target / "libsimilar_fixture.rlib"
+        original = b"existing default artifact must remain untouched"
+        defining.write_bytes(original)
+        env["CARGO_TARGET_DIR"] = str(target)
+        _, stage = prepare_codex_cli(run, self.repo, False, env, ())
+        self.assertEqual(stage["status"], "passed", run.summary)
+        self.assertEqual(defining.read_bytes(), original)
+        self.assertFalse(Path(env["NATIVE_POLICY_TRACE"]).exists())
+        self.assertEqual(run.finish(), 0)
+
     def test_native_configuration_failure_blocks_build_and_real_consumers(self):
         run, _, env, stage = self.native_cli({"FAIL_NATIVE_CONFIG": "1"})
         self.assertEqual([row["status"] for row in run.summary["stages"]],
-                         ["passed", "failed", "blocked", "blocked"])
+                         ["passed", "failed", "blocked", "blocked", "blocked"])
         self.assertNotIn(CLI_ENVIRONMENT, env)
         consumer = run.stage("worker-tests", [sys.executable, "-c", "raise SystemExit(99)"],
                              cwd=self.repo, depends=(stage,))
@@ -394,11 +437,21 @@ print(json.dumps(report))
 import json, os, sys
 from pathlib import Path
 assert "HEPTA_COGNITIVE_TEST_CODEX_EXE" not in os.environ
+target = Path(os.environ["CARGO_TARGET_DIR"])
+target.mkdir(parents=True, exist_ok=True)
+if sys.argv[1] == "clean":
+    assert sys.argv[1:] == ["clean", "--locked", "-p", "similar", "--target-dir", str(target)]
+    if os.environ.get("FAIL_NATIVE_REFRESH") == "1": raise SystemExit(71)
+    defining = target / "libsimilar_fixture.rlib"
+    was_cached = defining.exists()
+    defining.unlink(missing_ok=True)
+    with Path(os.environ["NATIVE_POLICY_TRACE"]).open("a") as output:
+        output.write(json.dumps({"stage": "refresh", "target": str(target),
+                                 "removed_cached_artifact": was_cached}) + "\n")
+    raise SystemExit(0)
 if os.environ.get("FAIL_CLI_BUILD") == "1":
     raise SystemExit(27)
 native = "--features" in sys.argv
-target = Path(os.environ["CARGO_TARGET_DIR"])
-target.mkdir(parents=True, exist_ok=True)
 binary = target / "codex"
 binary.write_text("#!" + sys.executable + "\nprint(" + repr("native" if native else "default") + ")\n")
 binary.chmod(0o755)
@@ -406,8 +459,17 @@ if native:
     config = Path(os.environ["CODEX_HIA_SIMILAR_POLICY_CONFIG"])
     assert json.loads(config.read_text())["rustc"] == os.environ["RUSTC"]
     assert Path(os.environ["RUSTC_WRAPPER"]).name == "similar_policy.py"
+    defining = target / "libsimilar_fixture.rlib"
+    receipts = Path(json.loads(config.read_text())["receipt_root"])
+    receipt = receipts / "fixture-defining-receipt.json"
+    if defining.exists() and not receipt.exists():
+        print("missing defining-crate policy receipt", file=sys.stderr)
+        raise SystemExit(74)
+    if not defining.exists():
+        defining.write_bytes(b"actual fixture defining artifact")
+        receipts.mkdir(parents=True, exist_ok=True)
+        receipt.write_text("fixture subprocess receipt; not Rust qualification\n")
     (target / "libcodex_apply_patch_fixture.rlib").write_bytes(b"actual fixture native consumer")
-    (target / "libsimilar_fixture.rlib").write_bytes(b"actual fixture defining artifact")
 artifact = {"reason": "compiler-artifact", "manifest_path": str(Path.cwd() / "cli/Cargo.toml"),
             "target": {"name": "codex", "kind": ["bin"]}, "profile": {"test": False},
             "features": ["hia-native"] if native else [], "fresh": False,
