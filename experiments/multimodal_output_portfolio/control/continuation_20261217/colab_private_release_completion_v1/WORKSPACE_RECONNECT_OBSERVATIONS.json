@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.workspace-reconnect-observations.v1",
+  "previous_migration_request": {
+    "cmd": "python - <<'PY'\nfrom pathlib import Path\nimport os,stat,shutil,hashlib,json,time\nsrc=Path('/workspace/scratch/722d298732ac/.audit_tmp')\nparent=Path('/home/agent/.codex/tmp/ndu-722d298732ac')\ndst=parent/'audit_tmp'\nold=src.parent/'.audit_tmp.migration-source'\nassert src.is_dir() and not src.is_symlink() and not old.exists() and not dst.exists()\nparent.mkdir(mode=0o700,exist_ok=False)\ndef inventory(root):\n rows=[]\n for d,ds,fs in os.walk(root,followlinks=False):\n  for n in ds:\n   q=Path(d)/n;assert stat.S_ISDIR(q.lstat().st_mode),(q,'nonregular-dir')\n  for n in fs:\n   q=Path(d)/n;s=q.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1,(q,'nonregular-file')\n   h=hashlib.sha256()\n   with q.open('rb') as f:\n    while b:=f.read(1<<20):h.update(b)\n   rows.append({'path':str(q.relative_to(root)),'bytes':s.st_size,'sha256':h.hexdigest(),'mode':stat.S_IMODE(s.st_mode),'mtime_ns':s.st_mtime_ns})\n return sorted(rows,key=lambda x:x['path'])\na=inventory(src)\nshutil.copytree(src,dst,copy_function=shutil.copy2)\nb=inventory(dst)\nassert a==b\nassert inventory(src)==a,'source changed during copy'\nsrc.rename(old)\ntry:src.symlink_to(dst,target_is_directory=True)\nexcept BaseException:\n old.rename(src);raise\nassert inventory(src)==a\nreceipt={'schema':'hepta.task-scratch-relocation.v1','logical_path':str(src),'new_physical_path':str(dst),'file_count':len(a),'total_bytes':sum(x['bytes'] for x in a),'full_content_mode_mtime_verified':True,'inode_and_device_changed':True,'source_payloads_unchanged':True,'source_originals_copied_before_removal':True,'reason':'shared workspace filesystem exhausted; task-owned directory only','files':a}\nwith (parent/'MIGRATION_RECEIPT.json').open('x') as f:json.dump(receipt,f,ensure_ascii=False,indent=2);f.write('\\n')\nshutil.rmtree(old)\ns=os.statvfs(src);w=os.statvfs(src.parent)\nprint(json.dumps({k:v for k,v in receipt.items() if k!='files'}|{'task_free_bytes':s.f_bavail*s.f_frsize,'shared_workspace_free_bytes':w.f_bavail*w.f_frsize}))\nPY",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "login": false,
+    "max_output_tokens": 2000,
+    "yield_time_ms": 1000
+  },
+  "previous_migration_start": {
+    "chunk_id": "28dc85",
+    "wall_time_seconds": 1.001121954,
+    "session_id": 6844,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "previous_migration_completion": {
+    "chunk_id": "60bea1",
+    "wall_time_seconds": 0.000024316,
+    "exit_code": 0,
+    "original_token_count": 135,
+    "output": "{\"schema\": \"hepta.task-scratch-relocation.v1\", \"logical_path\": \"/workspace/scratch/722d298732ac/.audit_tmp\", \"new_physical_path\": \"/home/agent/.codex/tmp/ndu-722d298732ac/audit_tmp\", \"file_count\": 2445, \"total_bytes\": 161787637, \"full_content_mode_mtime_verified\": true, \"inode_and_device_changed\": true, \"source_payloads_unchanged\": true, \"source_originals_copied_before_removal\": true, \"reason\": \"shared workspace filesystem exhausted; task-owned directory only\", \"task_free_bytes\": 5057671168, \"shared_workspace_free_bytes\": 448356352}\n"
+  },
+  "after_reconnect_readonly": {
+    "chunk_id": "4dcd2e",
+    "wall_time_seconds": 0.000030215,
+    "exit_code": 0,
+    "original_token_count": 55,
+    "output": "{\"logical_exists\": false, \"is_symlink\": true, \"target\": \"/home/agent/.codex/tmp/ndu-722d298732ac/audit_tmp\", \"controller_exists\": false, \"controller_sha256\": null, \"free_bytes\": null, \"completion_source_exists\": false}\n"
+  },
+  "logical_task_path": "/workspace/scratch/722d298732ac/.audit_tmp",
+  "current_local_git_working_scratch": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac",
+  "source_of_truth": "normal Git objects and original remote artifacts",
+  "previous_temp_tree_unavailable": true,
+  "previous_full_manifest_file_unavailable": true,
+  "unpublished_local_data_not_claimed_recovered": true,
+  "new_scientific_experiments_started_for_recovery": 0,
+  "durable_prior_head": "86aec748640b3f15edbdc906c30ad55c1004b7c7"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "reader-negative-recovered.v1",
+  "original_local_name": "READER_NEGATIVE_001.json",
+  "recovered_from": "actual tool transcript and exact edit",
+  "original_byte_identity_not_claimed": true,
+  "scientific_source_changed": false,
+  "model_or_science_executed": false,
+  "first_run": {
+    "exit_code": 1,
+    "tool_chunk": "75f822",
+    "error": "ValueError: full law occurrence multiplicity",
+    "output_files_written_by_reader": false
+  },
+  "correction": {
+    "before": "        need(leaf_indices == o[\"leaf_indices\"] and count == o[\"count\"], \"full law occurrence multiplicity\")",
+    "after": "        need([73*ci+li for li in leaf_indices] == o[\"leaf_indices\"] and count == o[\"count\"], \"global leaf indices and full law multiplicity\")"
+  },
+  "corrected_run": {
+    "exit_code": 0,
+    "tool_chunk": "eff354",
+    "checks": 38702,
+    "wall_seconds_observed": 5.46669805,
+    "report_bytes": 124109,
+    "report_sha256": "3803590b4e7aecb167933492a0b9eb9971a8d9206199f36b572a7bb6113a7239",
+    "words_bytes": 27738,
+    "words_sha256": "0e889fd7873dbb72ac13ae50556eda37549a49ebf4af256b66f1f16100469369",
+    "candidate_checkpoint_bytepatch_sha256": "583913b24b215bbd8e1ddf2d618f58926f23b46d60dfb6ff3b0f85ff276496d5"
+  },
+  "local_read_after_success_failed": "exec-server 502; full two output bodies not retained in tool memory"
+}

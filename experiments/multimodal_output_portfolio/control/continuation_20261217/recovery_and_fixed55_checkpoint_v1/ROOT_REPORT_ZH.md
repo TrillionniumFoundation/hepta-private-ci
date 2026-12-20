@@ -1,0 +1,29 @@
+# 保存证据恢复、固定55对候选与Colab续接状态
+
+## 已完成的实质进展
+
+原desktop完整64对候选继续保持HOLD。其正常科学任务在desktop执行，job 1a29182775d-774e-ae38，exit0；业务结果与进程退出码分开。保存逆探测显示55对的两个坐标均在152个occurrence一致，另外9对失败。原程序因此没有进入完整2,432,000音频PCM验证；不能把55个局部探测称为旧64对门通过。
+
+新方法只取固定55对完整整数残差，失败9对回到原677d偏置。保存原始PCM的独立reader已完成38,702核，8原音频floor通过；其他24项须依赖完整生成law保持。19/152 occurrence的SSE收益为负，全部保留。P06_02的音频均值低于当前677d但高于原95899 floor；没有移动原κ。拟议110词补丁SHA256为583913b24b215bbd8e1ddf2d618f58926f23b46d60dfb6ff3b0f85ff276496d5，尚非已接受checkpoint。参数R8未强制，严格CE和实际完整PCM仍待新冻结任务。详见[保存数据方法](../shared_audio_fixed55_f32_v1/saved_preflight/PREFLIGHT_PROTOCOL_ZH.md)。
+
+这次挂接45个正常接收且全Git读回的文本原件和9份接收/保存数据材料。105件完整交付仍未闭合；历史接收账明确保留旧10/61块的中断和丢失。后续已通过Git的base64接口恢复已发表的旧44二进制包与训练目标，不把恢复视为新模型运行。负责接收的代理早期将共享H通道口头称ROG；原正常请求明确host=desktop。本次以原请求为准。
+
+## Colab安装与续接是两个不同操作
+
+旧安装job 1a2918f56ee-774e-af35正常终态failed、exit124，九件新增release文件共176,568B核同，三live入口未变。新续接仅补37件release缺项及新task内的暂存/回执，不覆盖旧九件。ROOT已全文审445行源码、renderer与功能范围，核原49载荷及三切换后像，16件准备包正常Git全字读回。
+
+新source路径一次create-only发布返回SSH255；紧随的正常file_info/read/view未确认其存在或缺失，最后明确ROG各配置端点不可达。故source发布状态为UNKNOWN。ROOT没有重复写、换名、启动新completion process或切换live入口。参见[ROOT完整正常操作记录](../colab_private_release_completion_v1/ROOT_NORMAL_OPERATIONS.json)与[启动条件](../colab_private_release_completion_v1/ROOT_READINESS.json)。正常路径恢复后应先核该source原路径；只有字节核同并满足冻结条件才发已准备process。实际SDK探针尚未执行。
+
+desktop正常file_info仍可返回固定python身份；其可达性与ROG分别判断。因此55对后继可继续在原desktop环境准备，优先云资源的要求不被解释成无限等待失联主机。
+
+## 工作区事件及恢复边界
+
+共享/workspace卷耗尽时，本任务约161MB被逐文件核同后移到RAM临时目录；随后执行环境离线重连，该临时实体消失，原逻辑链接悬空。Git对象与工具内存保留，部分尚未上传的本地报告正文丢失。特别是旧固定55的124,109B reader报告含原inode/stat，不能用恢复后的新stat冒称重现相同原件。
+
+现逻辑路径/workspace/scratch/722d298732ac/.audit_tmp指向持久workspace盘的任务scratch。通过固定commit下github_fetch_file的base64返回，ROOT恢复旧59压缩包3,961,184B/SHA256 27a5632dddea320ed38e48bc64d1fa57162f48482e750319930e97e25a82b130及共享16件压缩包199,040B/SHA256 501d92e5376278eebefb2b024e900bf35aef260372b48b1295ab925ceedf28b9。两者Git blob身份核同，64MiB限额单流XZ解压、ZIP CRC、全部manifest成员长度/SHA通过。旧59含58manifest成员及manifest自身；共享16含15成员及manifest。内容恢复不声称原inode恢复。
+
+另外十个P50输入文本与1,572,905B实际CONTROLLER从固定Git/已读工具内存恢复，11文本3,263,253B，逐长度/SHA256/Git blob核同。这些都没有导入科学源码、运行模型、LP、DP、exp/log或采样。正常恢复记录与各原件见本目录。
+
+## 数学工作继续
+
+固定64位ceil阈值及错误选A的方案，在保存六个两列根的可行区间[p*,1]上保原32floor和原1/8先验。完整预动作源结果之后，原动作票和physical核必须保持声明条件law；实际费用尚未实测。有限树promise证明另外明确了根信息条件、隐藏终值、共享NN拼接限制和一般递归目标的信息时点。它们不是55新kernel的上界，也不是已部署的大模型结论；两条后继均在独审和实现准备中。
