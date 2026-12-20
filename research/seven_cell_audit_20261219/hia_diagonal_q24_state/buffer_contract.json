@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.hia-diagonal-q24-state-buffer-contract.v1",
+  "module": "temporal_diag_q24_state_step",
+  "entry": "f0",
+  "parameters": ["readbuf", "mutbuf", "mutbuf"],
+  "return": "u32",
+  "coefficient_scale": 4096,
+  "state_input_scale": 16777216,
+  "width": {"minimum": 1, "maximum": 1024},
+  "source": {
+    "length": "4*width bytes",
+    "encoding": "signed int16 little-endian",
+    "layout": ["a[width]", "b[width]"],
+    "a_range": [-4095, 4095],
+    "b_range": [-4096, 4096],
+    "mutation": "none"
+  },
+  "output": {
+    "length": "4*width bytes",
+    "encoding": "signed int32 little-endian",
+    "layout": ["next_state[width]"],
+    "range": [-16777216, 16777216]
+  },
+  "workspace": {
+    "length": "16+8*width bytes",
+    "header": "uint64 little-endian mode, uint64 little-endian width",
+    "body": "signed int32 little-endian state[width], input[width]",
+    "state_range": [-16777216, 16777216],
+    "input_range": [-16777216, 16777216],
+    "mutation": "none"
+  },
+  "modes": {
+    "0": "step: clip(floor((a*state+b*input+2048)/4096), -16777216, 16777216)",
+    "1": "reset: exact zero after complete validation"
+  },
+  "rounding": "half ties toward positive infinity; exact integer arithmetic",
+  "validation": "all header/length/range checks before the first store",
+  "success": {"status": "4*width", "source_and_workspace": "unchanged"},
+  "rejection": {"status": 4294967295, "all_three_buffers": "unchanged"},
+  "preconditions": ["valid disjoint buffers", "source/workspace stable during the call", "no concurrent mutation"],
+  "host_responsibilities": ["artifact/profile identity", "previous state/input identity", "version/epoch/cursor/reset", "permissions", "persistent commit and original costs"],
+  "reference_scope": "same Q12 coefficients and Q24-quantized input; no other model export error"
+}
