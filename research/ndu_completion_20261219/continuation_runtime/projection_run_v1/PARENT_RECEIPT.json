@@ -1,0 +1,175 @@
+{
+  "schema": "hepta.ndu.observed-boundary-projection-parent.v1",
+  "source_commit": "0e1f2e4d8387eba93733bc8174a37781c46157a4",
+  "source_tree": "5506a5a6832cf84c746d7e5c32953f66b9011fad",
+  "started_unix": 1797726809.4681315,
+  "projection_or_scoring_started": true,
+  "automatic_retry": false,
+  "large_models_copied": false,
+  "new_encoder_forward_calls": 0,
+  "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-observation-projection-ec2b-20261219-v1/calculation",
+  "source_admission_identity": {
+    "bytes": 2711,
+    "sha256": "3f9549374df5f37a4b3f8c98e3d76bb1a749682c291428d2f600042068e5fdc5"
+  },
+  "source_before": {
+    "research/ndu_completion_20261219/observation_projection/PLAN.json": {
+      "bytes": 3240,
+      "sha256": "cb461e22947dc6888a6816965e135a5410b232daea19a70d0a2a3273d0e7058e"
+    },
+    "research/ndu_completion_20261219/observation_projection/projection.py": {
+      "bytes": 4107,
+      "sha256": "300d9be22320637dc709d2c536995b624be461301b95311eec078073d6243f34"
+    },
+    "research/ndu_completion_20261219/observation_projection/run.py": {
+      "bytes": 11984,
+      "sha256": "f4c1cb27f2d7e0b1c9f40e56958249e7d9c29e9208d66e0e5633e3688af583fa"
+    },
+    "research/ndu_completion_20261219/observation_projection/verify_projection.py": {
+      "bytes": 3100,
+      "sha256": "aea9cb3b33c0baed0706a67d29d42c975360b447271755cc95dc88e8cec05964"
+    },
+    "research/ndu_completion_20261219/observation_projection/verify_projection_independent.py": {
+      "bytes": 4052,
+      "sha256": "58ef0f4511de1a039252240f8dc235b8ddb59e970a79e1e9267c8a980af3362d"
+    },
+    "research/ndu_completion_20261219/convex_readout/independent_review.py": {
+      "bytes": 10593,
+      "sha256": "9ac14dd98f236c25221b1a85e008eb7749fb33c6ad7d275fb737f413918e8e62"
+    },
+    "research/ndu_completion_20261219/persistent_s32/task/sources/neural_media_codecs.py": {
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"
+    },
+    "research/ndu_completion_20261219/scientific_results/independent_review/audit_s32.py": {
+      "bytes": 58035,
+      "sha256": "108c3b898b8bd813f4cdd1b3e0a953964646a5e61187bbdfedbd415e1a7bf702"
+    },
+    "research/ndu_completion_20261219/continuation_runtime/epic_original_source/epic_media_windows.py": {
+      "bytes": 14653,
+      "sha256": "2af49e70d84bd9806bd1a181c76af956bc2f6fbd7ce275edf5686c2b04eb5adc"
+    },
+    "research/ndu_completion_20261219/continuation_runtime/epic_original_source/TARGET_CONTRACT.md": {
+      "bytes": 13950,
+      "sha256": "492a6cc7f1965f3c91aacad0c8abe0f79e09dce2a32eff526c3f72b64cd27715"
+    },
+    "research/ndu_completion_20261219/observation_projection/SOURCE_MANIFEST.json": {
+      "bytes": 1921,
+      "sha256": "be2941171c765a88434e09b414bea0895f3ffd755c1381807f273c519380cea0"
+    }
+  },
+  "bank_manifest_before": {
+    "bytes": 61803,
+    "sha256": "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c"
+  },
+  "parent_archive_before": {
+    "bytes": 25430323,
+    "sha256": "b57c2d4868530dca345c76f3e7f16823e8b04b6673188ef815a01254e427c390"
+  },
+  "new_model_training_calls": 0,
+  "command": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-observation-projection-ec2b-20261219-v1/source/research/ndu_completion_20261219/observation_projection/run.py",
+    "--archive",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-convex-readout-ec2b-20261219-v1/FULL_ORIGINAL_ARTIFACTS.tar.gz",
+    "--bank",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/bank_01",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-observation-projection-ec2b-20261219-v1/calculation",
+    "--source-commit",
+    "0e1f2e4d8387eba93733bc8174a37781c46157a4"
+  ],
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "wall_seconds": 30.48599669802934,
+  "child_exit_code": 0,
+  "stdout": {
+    "bytes": 2976,
+    "sha256": "29708c3ef6824af1f57a70088811d3d0b0741fed94296979290985f7b23b9119"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "parent_archive_after": {
+    "bytes": 25430323,
+    "sha256": "b57c2d4868530dca345c76f3e7f16823e8b04b6673188ef815a01254e427c390"
+  },
+  "parent_archive_unchanged": true,
+  "source_after": {
+    "research/ndu_completion_20261219/observation_projection/PLAN.json": {
+      "bytes": 3240,
+      "sha256": "cb461e22947dc6888a6816965e135a5410b232daea19a70d0a2a3273d0e7058e"
+    },
+    "research/ndu_completion_20261219/observation_projection/projection.py": {
+      "bytes": 4107,
+      "sha256": "300d9be22320637dc709d2c536995b624be461301b95311eec078073d6243f34"
+    },
+    "research/ndu_completion_20261219/observation_projection/run.py": {
+      "bytes": 11984,
+      "sha256": "f4c1cb27f2d7e0b1c9f40e56958249e7d9c29e9208d66e0e5633e3688af583fa"
+    },
+    "research/ndu_completion_20261219/observation_projection/verify_projection.py": {
+      "bytes": 3100,
+      "sha256": "aea9cb3b33c0baed0706a67d29d42c975360b447271755cc95dc88e8cec05964"
+    },
+    "research/ndu_completion_20261219/observation_projection/verify_projection_independent.py": {
+      "bytes": 4052,
+      "sha256": "58ef0f4511de1a039252240f8dc235b8ddb59e970a79e1e9267c8a980af3362d"
+    },
+    "research/ndu_completion_20261219/convex_readout/independent_review.py": {
+      "bytes": 10593,
+      "sha256": "9ac14dd98f236c25221b1a85e008eb7749fb33c6ad7d275fb737f413918e8e62"
+    },
+    "research/ndu_completion_20261219/persistent_s32/task/sources/neural_media_codecs.py": {
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"
+    },
+    "research/ndu_completion_20261219/scientific_results/independent_review/audit_s32.py": {
+      "bytes": 58035,
+      "sha256": "108c3b898b8bd813f4cdd1b3e0a953964646a5e61187bbdfedbd415e1a7bf702"
+    },
+    "research/ndu_completion_20261219/continuation_runtime/epic_original_source/epic_media_windows.py": {
+      "bytes": 14653,
+      "sha256": "2af49e70d84bd9806bd1a181c76af956bc2f6fbd7ce275edf5686c2b04eb5adc"
+    },
+    "research/ndu_completion_20261219/continuation_runtime/epic_original_source/TARGET_CONTRACT.md": {
+      "bytes": 13950,
+      "sha256": "492a6cc7f1965f3c91aacad0c8abe0f79e09dce2a32eff526c3f72b64cd27715"
+    },
+    "research/ndu_completion_20261219/observation_projection/SOURCE_MANIFEST.json": {
+      "bytes": 1921,
+      "sha256": "be2941171c765a88434e09b414bea0895f3ffd755c1381807f273c519380cea0"
+    }
+  },
+  "source_unchanged": true,
+  "bank_manifest_after": {
+    "bytes": 61803,
+    "sha256": "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c"
+  },
+  "bank_manifest_unchanged": true,
+  "artifact_manifest": {
+    "bytes": 368570,
+    "sha256": "5349716b3881f59b2c076c8a3b1fe9f18e43be26a156a61b30579d4a32713be1"
+  },
+  "full_original_archive": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-observation-projection-ec2b-20261219-v1/FULL_ORIGINAL_ARTIFACTS.tar.gz",
+    "bytes": 17463108,
+    "sha256": "07d314f96a2cfddad8fd8b6a16475ad8f4594745273a7e0267b57a5de6c1710d"
+  },
+  "passed": true,
+  "result_index": {
+    "bytes": 622102,
+    "sha256": "de224e86dc48c4651e686edf3880d605a3109a221f4e2577db035a5afe438220"
+  },
+  "finished_unix": 1797726839.9537702,
+  "launcher": {
+    "bytes": 6042,
+    "sha256": "7edf798fa80640b9dfb172198b64af8c9172c5c28c3b3146ed89756c0bf97d1f"
+  }
+}
