@@ -107,6 +107,237 @@ def verified_verbatim_fixture_paths() -> frozenset[str]:
     return frozenset(VERBATIM_FIXTURES)
 
 
+# This checkpoint records a partial, immutable view of an older Rust tree.
+# Its Cargo manifests intentionally inherit metadata from a workspace that was
+# not copied. Verify its reviewed manifest and exact source bytes; do not invent
+# a workspace or rewrite historical evidence with today's rustfmt.
+FROZEN_SOURCE_SNAPSHOTS = {
+    "qualification/hcsn_implicit_control_20261208/CHECKPOINT_MANIFEST.json": (
+        "4485f1680b898f8bcbf19c32256b6c423d989e4042e5275f403d1a0adfe4e561",
+        154174,
+        "repo_audit/main_src",
+    ),
+}
+
+
+# The original research execution record binds this exact standalone Rust
+# source. Preserve both the failed first attempt and the recorded final bytes;
+# this is an integrity check, not a claim of new execution qualification.
+FROZEN_EXECUTION_SOURCE_RECORDS = {
+    "qualification/hcsn_continuous_flow_20261209/math/dual_contact/RUST_TEST.json": (
+        "fe7a9187f7f404968107ebc0af6b17dcf08a2b591db72bead402f92442815ad5",
+        737,
+        "operator.rs",
+        4887,
+    ),
+}
+
+
+def _frozen_snapshot_bytes(
+    relative: str, expected_sha256: str, expected_size: int
+) -> bytes:
+    root = REPO_ROOT.resolve()
+    path = Path(relative)
+    if (
+        path.is_absolute()
+        or ".." in path.parts
+        or "\\" in relative
+        or path.as_posix() != relative
+    ):
+        raise ValueError(f"frozen snapshot path is not canonical: {relative!r}")
+    source = root / path
+    try:
+        resolved = source.resolve(strict=True)
+        if not resolved.is_relative_to(root) or any(
+            parent.is_symlink()
+            for parent in (source, *source.parents)
+            if parent.is_relative_to(root)
+        ):
+            raise ValueError(f"frozen snapshot path escapes or aliases: {relative!r}")
+        if not source.is_file() or source.stat().st_size != expected_size:
+            raise ValueError(f"frozen snapshot bytes changed: {relative!r}")
+        data = source.read_bytes()
+        if (
+            len(data) != expected_size
+            or hashlib.sha256(data).hexdigest() != expected_sha256
+        ):
+            raise ValueError(f"frozen snapshot bytes changed: {relative!r}")
+        return data
+    except OSError as error:
+        raise ValueError(
+            f"cannot verify frozen snapshot {relative!r}: {error}"
+        ) from error
+
+
+# These existing publication/source manifests preserve exact historical Rust.
+# Their paths, sizes and bytes are reviewed individually; this is not a directory
+# exemption. New files remain normal formatter inputs, and changed or missing
+# recorded evidence fails before either formatting or check mode starts.
+# Values are: manifest SHA256, bytes, source root, records key, filename key.
+# A None filename key means that the original records are a path-keyed mapping.
+FROZEN_RUST_SOURCE_CATALOGS = {
+    "qualification/hcsn_continuous_flow_20261209/SOURCE_MANIFEST.json": (
+        "572386c4e27b13cd538954baed98a51bd34823502df4a8cc8b912848b4fc3af1",
+        275873,
+        "qualification/hcsn_continuous_flow_20261209",
+        "files",
+        "path",
+    ),
+    "qualification/hcsn_reset_identification_20261204/fit53_encoder_contract/DELIVERY_MANIFEST.json": (
+        "3cb0fc5b69ebc948fd7049a74a9294b57116ec88b30d7a21d39ed0c3215cb3f4",
+        3342,
+        "qualification/hcsn_reset_identification_20261204/fit53_encoder_contract",
+        "files",
+        "path",
+    ),
+    "qualification/hcsn_reset_identification_20261204/fit53_observability/DELIVERY_MANIFEST.json": (
+        "291c2d3d54d03dae3c8a729151f7575f63e3b2d297d0a4bd08db5a59a921a30b",
+        3181,
+        "qualification/hcsn_reset_identification_20261204/fit53_observability",
+        "files",
+        "path",
+    ),
+    "qualification/pft-anchored-head-20261210/continuation/manifest.json": (
+        "83baa50b9d1a6f77a0421a64b0d992c2fdd1ec103022cc960614dd7b5a6c4a55",
+        15941,
+        "qualification/pft-anchored-head-20261210/continuation",
+        "files",
+        None,
+    ),
+    "qualification/rust-consolidation/historical-diagnostics/7d321397fda8b06afda8f29d7ef71520995d5f12/manifest.json": (
+        "845f67ba581f1864de4fffc1d50230f9bd4baac2cf0fc0a608e4e681ef310644",
+        17676,
+        "qualification/rust-consolidation/historical-diagnostics/7d321397fda8b06afda8f29d7ef71520995d5f12",
+        "archived",
+        "source_path",
+    ),
+    "qualification/wsp-ndu-cost-contract-20261204/bundle/MANIFEST.json": (
+        "494fa8f3853bc59c19353b169862511528aa80ff696aa13363eb50c62e043ab9",
+        25554,
+        "qualification/wsp-ndu-cost-contract-20261204/bundle",
+        "files",
+        "path",
+    ),
+    "qualification/wsp_fit53_fixed64_reference_20261204/qualified_support/COMPILED_SOURCE_MANIFEST_V1.json": (
+        "a293d5aca43aaeebfff5991d7986743d8b967d3bf062219042d6ea71dacb8f58",
+        3879,
+        "qualification/wsp_fit53_fixed64_reference_20261204/reader_source",
+        "files",
+        "path",
+    ),
+    "qualification/wsp_joint_q91_blind256_20261205/FILE_MANIFEST.json": (
+        "6f646f5b7a40ea5c260a9101c8a178b810ad6af40745898dbc8f8a495913db1e",
+        35968,
+        "qualification/wsp_joint_q91_blind256_20261205",
+        "files",
+        "path",
+    ),
+    "qualification/wsp_ndu_cost_only_20261204/MANIFEST.json": (
+        "f332dff60d425975581352d2fafcd4ad87edf3ae2490d5fa1bda8ec23f464749",
+        8923,
+        "qualification/wsp_ndu_cost_only_20261204",
+        "files",
+        None,
+    ),
+    "qualification/wsp_physics_factorial_train64_20261205/MANIFEST.json": (
+        "7fca61074567894feb8dd8fccad6cf3534a01fc1b6bac0478b84f9e807aad520",
+        47819,
+        "qualification/wsp_physics_factorial_train64_20261205",
+        "files",
+        "path",
+    ),
+    "qualification/wsp_safe_q_blind256_20261205/FILE_MANIFEST.json": (
+        "14f33770fddbc604b48b6db1f5813b8fe7beb205aac7df0dd29aa197e73cffef",
+        15870,
+        "qualification/wsp_safe_q_blind256_20261205",
+        "files",
+        "path",
+    ),
+    "qualification/wsp_structured_weight_research_20261203/CONTINUATION_MANIFEST.json": (
+        "7b7509a949f33d7240f6f19755953f59e36162b92d21fe2fa3aed17c1c17a9bb",
+        199874,
+        "qualification/wsp_structured_weight_research_20261203",
+        "files",
+        "path",
+    ),
+}
+
+
+def _verified_frozen_catalog_paths() -> set[str]:
+    verified = set()
+    for relative, (
+        digest,
+        size,
+        source_root,
+        records_key,
+        filename_key,
+    ) in FROZEN_RUST_SOURCE_CATALOGS.items():
+        manifest = json.loads(_frozen_snapshot_bytes(relative, digest, size))
+        prefix = Path(source_root)
+        if not prefix.is_relative_to(Path("qualification")):
+            raise ValueError(
+                f"frozen source catalog escapes qualification: {relative!r}"
+            )
+        records = manifest[records_key]
+        entries = (
+            records.items()
+            if filename_key is None
+            else ((entry[filename_key], entry) for entry in records)
+        )
+        seen = set()
+        for name, expected in entries:
+            if not isinstance(name, str):
+                raise ValueError(f"invalid frozen source name in {relative!r}")
+            if not name.endswith(".rs"):
+                continue
+            path = (prefix / name).as_posix()
+            if path in seen:
+                raise ValueError(f"duplicate frozen source path: {path!r}")
+            seen.add(path)
+            _frozen_snapshot_bytes(path, expected["sha256"], expected["bytes"])
+            verified.add(path)
+        if not seen:
+            raise ValueError(f"frozen source catalog contains no Rust: {relative!r}")
+        verified.add(relative)
+    return verified
+
+
+def verified_frozen_snapshot_paths() -> frozenset[str]:
+    """Keep exact historical source under its existing checkpoint integrity gate."""
+    verified = _verified_frozen_catalog_paths()
+    for relative, (
+        digest,
+        size,
+        source,
+        source_size,
+    ) in FROZEN_EXECUTION_SOURCE_RECORDS.items():
+        record = json.loads(_frozen_snapshot_bytes(relative, digest, size))
+        path = (Path(relative).parent / source).as_posix()
+        _frozen_snapshot_bytes(path, record["final_source_hash"], source_size)
+        verified.update((relative, path))
+    for relative, (digest, size, prefix) in FROZEN_SOURCE_SNAPSHOTS.items():
+        manifest = json.loads(_frozen_snapshot_bytes(relative, digest, size))
+        if manifest["schema"] != "hcsn.research-checkpoint.v1":
+            raise ValueError(f"unexpected frozen snapshot schema: {relative!r}")
+        verified.add(relative)
+        directory = Path(relative).parent
+        for name, expected in manifest["files"].items():
+            if not Path(name).is_relative_to(Path(prefix)):
+                continue
+            path = (directory / name).as_posix()
+            if expected["storage"] != "browsable":
+                if expected["storage"] not in manifest["bundles"]:
+                    raise ValueError(f"unknown frozen snapshot storage: {path!r}")
+                # Numeric evidence and oversized source can remain bundled.
+                # A restored source still has to match the same original bytes.
+                source = REPO_ROOT / path
+                if not source.exists() and not source.is_symlink():
+                    continue
+            _frozen_snapshot_bytes(path, expected["sha256"], expected["bytes"])
+            verified.add(path)
+    return frozenset(verified)
+
+
 def just_formatter_group(*, check: bool) -> FormatterGroup:
     args = ["just", "--unstable", "--fmt"]
     if check:
@@ -225,6 +456,7 @@ def python_scripts_formatter_group(
 
 def formatter_groups(*, check: bool) -> tuple[FormatterGroup, ...]:
     verified_verbatim_fixture_paths()
+    verified_frozen_snapshot_paths()
     return (
         just_formatter_group(check=check),
         rust_formatter_group(check=check),
@@ -470,7 +702,9 @@ def rust_configuration_scope(paths: list[str]) -> list[str]:
                 raise ValueError(f"Rust format input escapes repository: {value!r}")
             if target.is_file():
                 selected.add(value)
-    return sorted(selected - verified_verbatim_fixture_paths())
+    return sorted(
+        selected - verified_verbatim_fixture_paths() - verified_frozen_snapshot_paths()
+    )
 
 
 def scoped_formatter_groups(
