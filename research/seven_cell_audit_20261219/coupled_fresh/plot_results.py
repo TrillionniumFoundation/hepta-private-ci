@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 import matplotlib
@@ -21,14 +22,14 @@ def main():
         raise ValueError("expected the frozen study result")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     arms = ["frozen", "independent8", "independent36", "coupled8"]
-    labels = ["Frozen", "Independent 8", "Independent 36", "Coupled 8"]
-    colors = ["#ADB5BD", "#8198B0", "#385C7D", "#178F82"]
+    labels = ["Frozen", "Independent 8", "Independent 36", "Coupled 8", "Uniform 0.5"]
+    colors = ["#ADB5BD", "#8198B0", "#385C7D", "#178F82", "#C18A34"]
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11})
     fig, axes = plt.subplots(
         1, 2, figsize=(12, 5.2), gridspec_kw={"width_ratios": [1, 1.18]}
     )
     fig.patch.set_facecolor("#FAFBFC")
-    values = [result["mean_nll"][a] for a in arms]
+    values = [result["mean_nll"][a] for a in arms] + [math.log(2)]
     axes[0].barh(labels, values, color=colors, height=0.55)
     axes[0].invert_yaxis()
     axes[0].set_xlim(0, max(values) * 1.18)
@@ -67,7 +68,7 @@ def main():
     fig.text(
         0.06,
         0.025,
-        "24 cases nested within 8 seeds; matched selection; training dense MAC differs by 0.0369%.\nDescriptive synthetic study. No significance, long-term superiority, or RSI claim.",
+        "24 cases within 8 seeds; primary training dense MAC differs by 0.0369%. Uniform is a post-hoc reference.\nAll raw methods have worse mean NLL than uniform; relative improvement is not predictive adequacy.",
         fontsize=10,
         color="#4E5963",
     )
