@@ -1,0 +1,239 @@
+{
+  "actual_experiment_started": false,
+  "adaptation_calibration_sha256": "7f97e09c155f0c45370581bb16e01e316a4cd54b9f8dcc58f57013b728d58497",
+  "approved_plan_sha256": "3c0322e26c51aab46573de7a430b056b68c63c214786d7a85afe6fdd291f923b",
+  "architecture_admission": {
+    "actual_dtype_must_be_float32_despite_config_torch_dtype_float16": true,
+    "config_max_position_embeddings": 2048,
+    "config_tie_word_embeddings": false,
+    "full_parameter_elements": 14067712,
+    "full_parameter_tensors": 76,
+    "head_bias_must_be_none": true,
+    "head_parameter": "embed_out.weight",
+    "hidden_size": 128,
+    "required_max_position_embeddings_at_least": 129,
+    "untied_head_required": true,
+    "vocabulary": 50304
+  },
+  "arithmetic_claim": "Numerical fixed-execution validation only; F64 solve is not an exact-real or directed-rounding proof.",
+  "automatic_retry": false,
+  "best_selection": false,
+  "calibration_splits": {
+    "adaptation_calibration": {
+      "rows": 512,
+      "sha256": "7f97e09c155f0c45370581bb16e01e316a4cd54b9f8dcc58f57013b728d58497"
+    },
+    "protection_calibration": {
+      "rows": 128,
+      "sha256": "5a63f2e4032bd771eb004d140c98b277a4d9ea9342bb0e0ddea9502e2964fa25"
+    }
+  },
+  "completion": "Protocol completion and full parent restoration are independent from target success and diagnostic protection preservation; a registered Gram rejection is a completed unsolved protocol with no candidate or protection forwards.",
+  "config_sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+  "configuration_fields_observed": true,
+  "construction": {
+    "acceptance_margin": 0.5,
+    "candidate_installations": 1,
+    "cross_prefix_logit_changes": 0,
+    "design_margin": 1,
+    "equality_residual_relative_tolerance": 1e-08,
+    "equality_residual_scale": "max(1, Frobenius(C))",
+    "gram_condition_max": 100000000,
+    "gram_solves": 1,
+    "installation": "RN64(original parent F32 rows + F64 proposal), then RN32",
+    "metric": "identity",
+    "physical_classes": "sorted unique [first_token,eos] with explicit token-to-column mapping",
+    "require_positive_gram_min_eigenvalue": true,
+    "solver": "one F64 direct solve on the 2x2 Gram; no fallback, regularization or refinement"
+  },
+  "construction_proof_document_sha256": "ed75ce5f6cbf75009bd24d47246400b61987347c323c1c2a1d9c1b16863ca989",
+  "context": 128,
+  "core_output_bytes": 50331648,
+  "data_scope": "One original adaptation row and the same first 16 previously exposed protection rows; no final/test/holdout files or additional rows evaluated.",
+  "date": "2026-12-19",
+  "exact_config_fields": {
+    "architectures": [
+      "GPTNeoXForCausalLM"
+    ],
+    "bos_token_id": 0,
+    "eos_token_id": 0,
+    "hidden_size": 128,
+    "max_position_embeddings": 2048,
+    "num_attention_heads": 4,
+    "num_hidden_layers": 6,
+    "rope_scaling": null,
+    "tie_word_embeddings": false,
+    "vocab_size": 50304
+  },
+  "expected_buffer_tensors": 1,
+  "extra_reference_readout": {
+    "factors_per_dot_product": 128,
+    "logical_dot_product_outputs": 100608,
+    "logical_multiplications": 12877824,
+    "matrix_products": 1,
+    "prefix_vectors": 2
+  },
+  "forward_semantics": {
+    "attention": "eager",
+    "attention_mask": "explicit all ones",
+    "cache_position": "explicit arange(prefix_length)",
+    "dtype": "float32",
+    "logits_processors": false,
+    "logits_to_keep": 1,
+    "mode": "inference",
+    "output_hidden_states": true,
+    "padding": false,
+    "past_key_values": null,
+    "position_ids": "explicit arange(prefix_length)",
+    "sampling": false,
+    "tools": false,
+    "use_cache": false
+  },
+  "future_source_freeze_required_before_first_execution": true,
+  "gram_feasibility_observed": false,
+  "greedy_acceptance": "Actual full-model full-vocabulary argmax from x, stop failure immediately if token1 differs; only then append actual token1 and require token2 EOS; both observed margins at least 0.5",
+  "h2_observed": false,
+  "harness_auxiliary_bytes": 3145728,
+  "id": "pft-two-token-head-boundary-20261219-v1",
+  "input_manifest_sha256": "793add3cdab303f79082c033ebb512a5d89e3cd78492c9f42db59b79f14e8e74",
+  "installed_transformers_sources": [
+    {
+      "bytes": 34516,
+      "module": "transformers.models.gpt_neox.modeling_gpt_neox",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/forward_venv/lib/python3.12/site-packages/transformers/models/gpt_neox/modeling_gpt_neox.py",
+      "sha256": "340a7b5beabde6b5531c3557a3340289f584966d99c6bf6df1a06409b66b0d98"
+    },
+    {
+      "bytes": 43192,
+      "module": "transformers.modeling_rope_utils",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/forward_venv/lib/python3.12/site-packages/transformers/modeling_rope_utils.py",
+      "sha256": "55cc0c8cb76f592ab178b4662adcbdf4ad5012bb0b4249c0a96603141f18e9ac"
+    }
+  ],
+  "loader_probes": "record original loader's two actual probes separately",
+  "maximum_file_bytes": 4194304,
+  "maximum_normal_forwards": 6,
+  "maximum_output_bytes": 67108864,
+  "model_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+  "new_full_parameter_or_head_arrays_saved": false,
+  "new_jvp_calls": 0,
+  "new_reverse_autograd_calls": 0,
+  "normal_forwards_if_first_greedy_token_wrong": 5,
+  "normal_input_token_visits_if_first_greedy_token_wrong": 4481,
+  "normal_input_token_visits_on_complete_two_step_path": 4610,
+  "normal_prompt_count_if_first_greedy_token_wrong": 35,
+  "normal_prompt_count_on_complete_two_step_path": 36,
+  "old_logprob_success_inferred": false,
+  "old_logprob_tolerance_changed": false,
+  "original_full_parameter_J_loaded": false,
+  "original_helper_sha256": {
+    "calibration_forward/PROTOCOL.json": "882d14bc747c2c87a1621510c661e68ec91cc24517bd1d7edfa11d15a9e4086a",
+    "calibration_forward/calibration_forward.py": "87bbdf7f03dabb21d4a4c9d5af870c2c06da5027cef7e80106c1677aa92f6612",
+    "full_parameter_inverse/deployment/supervise_full_parameter.py": "cfe9ab2665204ff7854792c924442dd70e2f9d724e31838f9129ab23f2e60f27",
+    "full_parameter_inverse/inverse_math.py": "0625c242acf8362330483adc72bc03862c760e909e96a50ab76f52fa1828c7eb",
+    "full_parameter_inverse/parameter_identity.py": "f9101a4de5443b852e964d0147c224cde5905bb13aba4c7b7affab71c24d9244"
+  },
+  "original_worker_sha256": {
+    "natural_protocol.py": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad",
+    "natural_runtime.py": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450"
+  },
+  "parent_full_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+  "parent_model_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+  "prompt": {
+    "alternate_rows_allowed": false,
+    "expected_label": 285,
+    "expected_length": 128,
+    "row": 0,
+    "split": "adaptation_calibration"
+  },
+  "protection": {
+    "batch": 16,
+    "metrics": [
+      "correct_label_NLL",
+      "full_vocabulary_top1_change",
+      "old_winner_margin",
+      "EOS_top1_count"
+    ],
+    "raw_logits_bytes_per_stage": 3219456,
+    "raw_protection_full_logits_persisted": true,
+    "retained": "Both complete 16x50304 F32 logits arrays in separate artifacts, all per-row metrics, SHA/dtype/shape, counts and source/input identities",
+    "role": "diagnostic only; never selection, repair or equality constraint",
+    "rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "split": "protection_calibration",
+    "stages": [
+      "original_parent",
+      "installed_candidate"
+    ]
+  },
+  "protection_calibration_sha256": "5a63f2e4032bd771eb004d140c98b277a4d9ea9342bb0e0ddea9502e2964fa25",
+  "reference_logits": "Promote saved H32 and W0_32 exactly to F64 before one H@W.T reference readout; save difference from canonical parent F32 logits",
+  "reference_result_filename": "FULL_PARAMETER_INVERSE_RESULT.json",
+  "reference_result_sha256": "ad2d6ba62ba031f6e453c173a59c5c66a91a7ee8adf5100bcb343652cbfb831d",
+  "reference_run_directory": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/full_parameter_inverse_run_v1",
+  "repair_loop": false,
+  "required_costs": [
+    "source/input admission",
+    "loader",
+    "all started/completed full-model forwards",
+    "full-vocabulary reference readout",
+    "Gram construction and solve",
+    "all byte/hash audits",
+    "installation",
+    "restoration",
+    "panel metrics",
+    "all artifact I/O",
+    "outer supervision"
+  ],
+  "required_torch": "2.13.0+cpu",
+  "required_transformers": "4.57.3",
+  "restoration": "Original full parameters, all named buffers, gradient flags/slots and module training flags verified before and in finally; failures retain partial evidence and never declare complete",
+  "result_booleans_separate": [
+    "protocol_completed",
+    "target_boundary_solved",
+    "protected_top1_preserved",
+    "parent_restored"
+  ],
+  "runtime_proposal": {
+    "address_space_bytes_per_process": 8589934592,
+    "cpu_affinity": 4,
+    "full_model_or_head_copies_saved": false,
+    "interop": 1,
+    "intra_op": 4,
+    "maximum_artifact_file_bytes": 4194304,
+    "new_output_budget_bytes": 67108864,
+    "sampled_group_rss_bytes": 8589934592,
+    "torch": "2.13.0+cpu",
+    "transformers": "4.57.3",
+    "wall_seconds": 900
+  },
+  "schema": "pft.two-token-head-boundary.executable-protocol.v1",
+  "status": "candidate-source-before-first-execution",
+  "target": {
+    "eos_id": 0,
+    "eos_resolution": "Require explicit integer eos_token_id=0 from admitted exact config; reject any mismatch; no inferred tokenizer text",
+    "first_token": 285,
+    "generated_tokens": 2,
+    "max_new_tokens": 2,
+    "stop_only_on_newly_emitted_eos": true
+  },
+  "tokenizer_admitted": false,
+  "visible_decoded_text_claim": false,
+  "vocabulary": 50304
+}
