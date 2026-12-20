@@ -392,11 +392,17 @@ impl CognitiveStore {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(unavailable)?;
-        let source = self
-            .append_source_tx(&mut transaction, access, draft)
-            .await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(source)
+        let source = self.append_source_tx(&mut transaction, access, draft).await;
+        match source {
+            Ok(source) => {
+                transaction.commit().await.map_err(unavailable)?;
+                Ok(source)
+            }
+            Err(error) => {
+                transaction.rollback().await.map_err(unavailable)?;
+                Err(error)
+            }
+        }
     }
 
     pub(crate) async fn append_source_tx(
