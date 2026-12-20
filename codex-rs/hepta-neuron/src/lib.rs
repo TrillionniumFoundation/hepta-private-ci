@@ -46,6 +46,7 @@ mod cell_inference;
 mod cell_journal;
 mod cell_journal_codec;
 mod cell_owner;
+mod cell_population;
 mod cell_readout;
 mod cell_readout_learner;
 mod cell_readout_model;
@@ -279,6 +280,7 @@ pub use cell_journal::CellWitnessedHistoryV1;
 #[cfg(target_os = "linux")]
 pub use cell_journal::observe_original_guarded_cell_v1;
 pub use cell_owner::CellPartitionOwnerV1;
+pub use cell_population::CellPopulationRunV1;
 pub use cell_readout::CellReadoutArtifactV1;
 pub use cell_readout::CellReadoutDatasetV1;
 pub use cell_readout::CellReadoutLineageV1;
