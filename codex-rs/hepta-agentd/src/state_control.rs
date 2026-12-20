@@ -464,24 +464,45 @@ impl AgentdState {
                 if let Some(source) = &source {
                     source.revalidate_native().await?;
                 }
-                let result = crate::cognitive_context::read_with_retrieval_context_and_learning(
-                    &self.context_plans,
-                    &store,
-                    &self.identity.agent_id,
-                    self.identity.spawn_generation,
-                    &query,
-                    limit,
-                    self.cognitive_ranker.get(),
-                    self.cognitive_retrieval_mode
-                        .get()
-                        .copied()
-                        .unwrap_or(crate::CognitiveRetrievalMode::Compatibility)
-                        .application(request_id),
-                    self.cognitive_retrieval_context.get(),
-                    self.cognitive_retrieval_learning.get(),
-                    Some(request_id),
-                )
-                .await;
+                let result = match self.memory_cell_persistence.get() {
+                    None => crate::cognitive_context::read_with_retrieval_context_and_learning(
+                        &self.context_plans,
+                        &store,
+                        &self.identity.agent_id,
+                        self.identity.spawn_generation,
+                        &query,
+                        limit,
+                        self.cognitive_ranker.get(),
+                        self.cognitive_retrieval_mode
+                            .get()
+                            .copied()
+                            .unwrap_or(crate::CognitiveRetrievalMode::Compatibility)
+                            .application(request_id),
+                        self.cognitive_retrieval_context.get(),
+                        self.cognitive_retrieval_learning.get(),
+                        Some(request_id),
+                    )
+                    .await,
+                    Some(persistence) => crate::cognitive_context::read_with_retrieval_context_learning_and_persistence(
+                        &self.context_plans,
+                        &store,
+                        &self.identity.agent_id,
+                        self.identity.spawn_generation,
+                        &query,
+                        limit,
+                        self.cognitive_ranker.get(),
+                        self.cognitive_retrieval_mode
+                            .get()
+                            .copied()
+                            .unwrap_or(crate::CognitiveRetrievalMode::Compatibility)
+                            .application(request_id),
+                        self.cognitive_retrieval_context.get(),
+                        self.cognitive_retrieval_learning.get(),
+                        Some(persistence),
+                        Some(request_id),
+                    )
+                    .await,
+                };
                 if result.is_ok()
                     && let Some(source) = source
                 {
@@ -530,6 +551,12 @@ impl AgentdState {
                         AgentdPayload::Error {
                             code: "cognitive_retrieval_learning_unavailable".to_string(),
                             message: "retrieval assignment could not be durably recorded by the learning ledger owner".to_string(),
+                        }
+                    }
+                    Err(CognitiveContextError::MemoryCellPersistenceUnavailable) => {
+                        AgentdPayload::Error {
+                            code: "memory_cell_persistence_unavailable".to_string(),
+                            message: "MemoryCell checkpoint or its independent host witness is unavailable; explicit recovery required".to_string(),
                         }
                     }
                 }
@@ -634,6 +661,12 @@ impl AgentdState {
                         AgentdPayload::Error {
                             code: "cognitive_retrieval_learning_unavailable".to_string(),
                             message: "retrieval assignment could not be durably recorded by the learning ledger owner".to_string(),
+                        }
+                    }
+                    Err(CognitiveContextError::MemoryCellPersistenceUnavailable) => {
+                        AgentdPayload::Error {
+                            code: "memory_cell_persistence_unavailable".to_string(),
+                            message: "MemoryCell checkpoint or its independent host witness is unavailable; explicit recovery required".to_string(),
                         }
                     }
                 }

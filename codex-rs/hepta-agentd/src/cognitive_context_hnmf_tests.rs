@@ -41,6 +41,9 @@ mod lease;
 #[path = "cognitive_context_modes_tests.rs"]
 mod modes;
 
+#[path = "memory_cell_persistence_tests.rs"]
+mod persistence;
+
 #[derive(Clone)]
 struct SwitchingContext {
     owner: AgentId,

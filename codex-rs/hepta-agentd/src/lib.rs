@@ -265,6 +265,7 @@ mod cognitive_context;
 mod cognitive_ranker;
 mod cognitive_retrieval_context;
 mod cognitive_retrieval_learning;
+mod memory_cell_persistence;
 mod cognitive_retrieval_provider;
 pub mod compaction_checkpoint_host;
 mod compaction_recovery_runtime;
@@ -565,6 +566,8 @@ pub use cognitive_ranker::cognitive_action_id;
 pub use cognitive_ranker::cognitive_sensor_id;
 pub use cognitive_retrieval_context::CurrentMemoryRetrievalContext;
 pub use cognitive_retrieval_learning::CognitiveRetrievalLearningSink;
+pub use memory_cell_persistence::AgentdMemoryCellPersistenceHostV1;
+pub use memory_cell_persistence::PendingMemoryCellCheckpointV1;
 pub use cognitive_retrieval_provider::MemoryRetrievalContextSnapshotV1;
 pub use cognitive_retrieval_provider::ProductMemoryRetrievalContextV1;
 pub use compaction_recovery_runtime::AgentdCompactionRecoveryRuntimeConfigV1;
@@ -1736,6 +1739,17 @@ mod cell_temporal_q24;
 mod production_q24_retained_learning;
 
 mod cell_q24_dataset;
+mod cell_q24_profile_dataset;
+pub use cell_q24_profile_dataset::CellQ24DatasetEpisodeV1;
+pub use cell_q24_profile_dataset::CellQ24DatasetProfileV1;
+pub use cell_q24_profile_dataset::receipts::OriginalCellQ24SourcePredecessorV1 as ProfiledCellQ24SourcePredecessorV1;
+pub use cell_q24_profile_dataset::receipts::OriginalCellQ24SourceReceiptErrorV1 as ProfiledCellQ24SourceReceiptErrorV1;
+pub use cell_q24_profile_dataset::receipts::OriginalCellQ24SourceReceiptOwnerV1 as ProfiledCellQ24SourceReceiptOwnerV1;
+pub use cell_q24_profile_dataset::receipts::OriginalCellQ24SourceSigningConfigV1 as ProfiledCellQ24SourceSigningConfigV1;
+pub use cell_q24_profile_dataset::OriginalCellQ24DatasetErrorV1 as ProfiledCellQ24DatasetErrorV1;
+pub use cell_q24_profile_dataset::OriginalCellQ24DatasetV1 as ProfiledCellQ24DatasetV1;
+pub use cell_q24_profile_dataset::recovery::OriginalCellQ24DatasetRecoveryErrorV1;
+pub use cell_q24_profile_dataset::recovery::OriginalCellQ24DatasetRecoveryOwnerV1;
 
 #[cfg(target_os = "linux")]
 mod cell_q24_task_ledger;
@@ -2033,6 +2047,8 @@ pub use neuron_cell_evaluation::CellSelectiveUpdateV1;
 pub use neuron_cell_evaluation::CellTrainingBudgetV1;
 
 pub use neuron_cell_evaluation::CellTrainingObservationV1;
+pub use neuron_cell_evaluation::OriginalCellQualificationErrorV1;
+pub use neuron_cell_evaluation::OriginalCellQualificationSourceV1;
 
 pub use neuron_cell_evaluation::freeze_cell_evaluation_plan_v1;
 
@@ -2213,6 +2229,7 @@ mod neuron_cell_evaluation_receipt_owner;
 mod neuron_cell_evaluation_training_source;
 
 mod neuron_cell_learning_evaluation;
+mod product_qualification_owner;
 
 pub use cell_q24_model_proposal::CellQ24ModelProposalErrorV1;
 
@@ -2254,6 +2271,10 @@ pub use cell_q24_training_receipt_owner::OriginalCellQ24TrainingSigningConfigV1;
 pub use cell_q24_training_receipt_owner::OriginalCellQ24TrainingStageErrorV1;
 
 pub use cell_q24_training_receipt_owner::OriginalCellQ24TrainingStageV1;
+
+pub use cell_q24_training_receipt_owner::ProfiledCellQ24TrainingSourceV1;
+
+pub use cell_q24_training_receipt_owner::ProfiledCellQ24TrainingStageErrorV1;
 
 #[cfg(target_os = "linux")]
 pub use cell_q24_training_receipt_owner::SourceBoundCellQ24TrainingStageV1;
@@ -2330,6 +2351,11 @@ pub use neuron_cell_evaluation_execution_store::OriginalCellEvaluationExecutionS
 pub use neuron_cell_evaluation_owner::OriginalCellEvaluationExecutionOwnerV1;
 
 pub use neuron_cell_evaluation_owner::OriginalCellEvaluationSigningConfigV1;
+pub use product_qualification_owner::OriginalProductQualificationErrorV1;
+pub use product_qualification_owner::OriginalProductQualificationOwnerV1;
+pub use product_qualification_owner::OriginalProductQualificationSourceV1;
+pub use product_qualification_owner::LegacyProductQualificationReadbackV1;
+pub use product_qualification_owner::OriginalLegacyProductQualificationSourceV1;
 
 #[cfg(target_os = "linux")]
 pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationPanelErrorV1;

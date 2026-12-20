@@ -29,6 +29,11 @@ use crate::learning_owner_journal::LearningOriginalOwnerErrorV1;
 #[path = "cell_q24_training_stage_construction.rs"]
 mod construction;
 
+#[path = "cell_q24_profile_training_stage.rs"]
+mod profiled;
+pub use profiled::ProfiledCellQ24TrainingSourceV1;
+pub use profiled::ProfiledCellQ24TrainingStageErrorV1;
+
 #[cfg(target_os = "linux")]
 #[path = "cell_q24_training_stage_operation.rs"]
 mod operation;

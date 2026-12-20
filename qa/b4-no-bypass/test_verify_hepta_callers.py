@@ -250,5 +250,274 @@ class CallerProofTests(unittest.TestCase):
             MODULE._strip_cfg_test_items("#![cfg(test)\nfn fixture() { Gate::enter(); }")
 
 
+class RequiredCodeOrderTests(unittest.TestCase):
+    def check(self, source: str, order=None) -> list[str]:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "rotation.rs").write_text(source)
+            row = {
+                "path": "rotation.rs",
+                "required": [],
+                "forbidden": [],
+                "required_order": order
+                if order is not None
+                else [
+                    [
+                        "predecessor.validate_successor(successor)?",
+                        ".put_lease(",
+                    ]
+                ],
+            }
+            return MODULE._verify_protected_files(root, {"protected_file": [row]})
+
+    def test_original_pre_cas_shape_order_passes(self):
+        self.assertEqual(
+            self.check(
+                "fn rotate() { predecessor.validate_successor(successor)?; leases.put_lease(next); }"
+            ),
+            ["rotation.rs"],
+        )
+
+    def test_late_validation_keeps_both_markers_but_is_rejected(self):
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "required code order"):
+            self.check(
+                "fn rotate() { leases.put_lease(next); predecessor.validate_successor(successor)?; }"
+            )
+
+    def test_comment_or_string_cannot_supply_pre_cas_validation(self):
+        for fake in (
+            "// predecessor.validate_successor(successor)?\n",
+            'let fake = "predecessor.validate_successor(successor)?"; ',
+        ):
+            with self.subTest(fake=fake), self.assertRaises(MODULE.VerificationFailure):
+                self.check(
+                    fake
+                    + "fn rotate() { leases.put_lease(next); predecessor.validate_successor(successor)?; }"
+                )
+
+    def test_malformed_or_missing_code_order_is_rejected(self):
+        for order in (
+            "invalid",
+            ["invalid"],
+            [["only-one"]],
+            [[1, 2]],
+            [["", "second"]],
+        ):
+            with (
+                self.subTest(order=order),
+                self.assertRaises(MODULE.VerificationFailure),
+            ):
+                self.check("fn rotate() {}", order)
+        with self.assertRaises(MODULE.VerificationFailure):
+            self.check("fn rotate() { predecessor.validate_successor(successor)?; }")
+
+
+class FunctionOrderTests(unittest.TestCase):
+    def verify(self, source, *, top_level=()):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "source.rs").write_text(source)
+            return MODULE._verify_protected_files(
+                root,
+                {
+                    "protected_file": [
+                        {
+                            "path": "source.rs",
+                            "required": [],
+                            "forbidden": [],
+                            "required_function_order": [
+                                {
+                                    "function": "fn bind(",
+                                    "sequence": ["listen()?", "ready()?", "finish()"],
+                                    "top_level": list(top_level),
+                                }
+                            ],
+                        }
+                    ]
+                },
+            )
+
+    def test_original_order_inside_one_function(self):
+        self.verify("fn bind(ready: impl FnOnce()) { listen()?; ready()?; finish() }")
+
+    def test_functions_cannot_supply_each_others_markers(self):
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "required code order"):
+            self.verify(
+                "fn bind() { listen()?; } fn unrelated() { ready()?; finish() }"
+            )
+
+    def test_early_ready_is_rejected(self):
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "required code order"):
+            self.verify("fn bind() { ready()?; listen()?; finish() }")
+
+    def test_comments_and_strings_cannot_supply_the_missing_order(self):
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "required code order"):
+            self.verify(
+                'fn bind() { ready()?; listen()?; /* ready()? */ "ready()?"; finish() }'
+            )
+
+    def test_test_only_function_cannot_supply_production_body(self):
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "unique code function"):
+            self.verify("#[cfg(test)] fn bind() { listen()?; ready()?; finish() }")
+
+    def test_duplicate_function_is_not_an_unambiguous_guard(self):
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "unique code function"):
+            self.verify("fn bind() { listen()?; } fn bind() { ready()?; finish() }")
+
+    def test_function_declaration_cannot_borrow_a_later_body(self):
+        with self.assertRaisesRegex(
+            MODULE.VerificationFailure, "function body required"
+        ):
+            self.verify(
+                "trait A { fn bind(); } fn other() { listen()?; ready()?; finish() }"
+            )
+
+    def test_unused_nested_function_cannot_supply_the_outer_order(self):
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "required code order"):
+            self.verify("fn bind() { fn unused() { listen()?; ready()?; finish() } }")
+
+    def test_nested_raw_identifier_function_cannot_supply_the_outer_order(self):
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "required code order"):
+            self.verify("fn bind() { fn r#unused() { listen()?; ready()?; finish() } }")
+
+    def test_nested_unicode_function_cannot_supply_the_outer_order(self):
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "required code order"):
+            self.verify("fn bind() { fn 未调用() { listen()?; ready()?; finish() } }")
+
+    def test_registered_closure_keeps_its_actual_call_markers(self):
+        self.verify("fn bind() { register(|| { listen()?; ready()?; finish() }); }")
+
+    def test_callback_and_return_are_in_the_outer_function_body(self):
+        self.verify(
+            "fn bind() { listen()?; ready()?; finish() }", top_level=("ready()?;",)
+        )
+
+    def test_uncalled_closure_cannot_hide_the_outer_ready_callback(self):
+        with self.assertRaisesRegex(
+            MODULE.VerificationFailure, "top-level function code"
+        ):
+            self.verify(
+                "fn bind() { listen()?; let unused = || { ready()?; }; finish() }",
+                top_level=("ready()?;",),
+            )
+
+    def test_conditional_branch_cannot_hide_the_outer_ready_callback(self):
+        with self.assertRaisesRegex(
+            MODULE.VerificationFailure, "top-level function code"
+        ):
+            self.verify(
+                "fn bind() { listen()?; if condition { ready()?; } finish() }",
+                top_level=("ready()?;",),
+            )
+
+
+class LiteralCallOrderTests(unittest.TestCase):
+    begin = '.begin_with("BEGIN IMMEDIATE")'
+    query = 'sqlx::query("UPDATE tasks SET retired = 1 WHERE owner = ? AND run = ?")'
+    source = f"fn retire() {{ pool{begin}; read(); check(); {query}; commit(); }}"
+
+    def verify(self, source, *, literal_calls=None):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "source.rs").write_text(source)
+            row = {
+                "path": "source.rs",
+                "required": [],
+                "forbidden": [],
+                "required_function_order": [
+                    {
+                        "function": "fn retire(",
+                        "sequence": [
+                            self.begin,
+                            "read()",
+                            "check()",
+                            self.query,
+                            "commit()",
+                        ],
+                        "literal_calls": [self.begin, self.query]
+                        if literal_calls is None
+                        else literal_calls,
+                        "top_level": [".begin_with(", "sqlx::query(", "commit()"],
+                    }
+                ],
+            }
+            return MODULE._verify_protected_files(root, {"protected_file": [row]})
+
+    def test_exact_literal_calls_in_original_function_pass(self):
+        self.assertEqual(self.verify(self.source), ["source.rs"])
+
+    def test_changed_or_removed_transaction_sql_is_rejected(self):
+        for old, new in (
+            ("BEGIN IMMEDIATE", "BEGIN DEFERRED"),
+            ("retired = 1", "retired = 0"),
+            (" WHERE owner = ? AND run = ?", ""),
+            (self.query, ""),
+        ):
+            with self.subTest(new=new), self.assertRaises(MODULE.VerificationFailure):
+                self.verify(self.source.replace(old, new))
+
+    def test_comments_or_quoted_examples_cannot_supply_sql(self):
+        for replacement in (
+            f"/* {self.query} */",
+            f"// {self.query}\n",
+            f'let example = r#"{self.query}"#',
+        ):
+            with (
+                self.subTest(replacement=replacement),
+                self.assertRaises(MODULE.VerificationFailure),
+            ):
+                self.verify(self.source.replace(self.query, replacement))
+
+    def test_nested_or_conditional_sql_is_rejected(self):
+        for replacement in (
+            f"fn unused() {{ {self.query}; }}",
+            f"let unused = || {{ {self.query}; }}",
+            f"if false {{ {self.query}; }}",
+        ):
+            with (
+                self.subTest(replacement=replacement),
+                self.assertRaises(MODULE.VerificationFailure),
+            ):
+                self.verify(self.source.replace(self.query, replacement))
+
+    def test_update_before_identity_checks_and_duplicate_queries_are_rejected(self):
+        early = self.source.replace(self.query + "; ", "").replace(
+            "read();", self.query + "; read();"
+        )
+        duplicate = self.source.replace(self.query, self.query + "; " + self.query)
+        for source in (early, duplicate):
+            with (
+                self.subTest(source=source),
+                self.assertRaises(MODULE.VerificationFailure),
+            ):
+                self.verify(source)
+
+    def test_other_quoted_code_cannot_supply_an_ordinary_guard(self):
+        with self.assertRaises(MODULE.VerificationFailure):
+            self.verify(self.source.replace("read();", 'let example = "read()";'))
+
+    def test_configured_literal_cannot_supply_an_ordinary_guard(self):
+        extra = 'inspect("read()")'
+        with self.assertRaises(MODULE.VerificationFailure):
+            self.verify(
+                self.source.replace("read();", extra + ";"),
+                literal_calls=[self.begin, self.query, extra],
+            )
+
+    def test_literal_call_configuration_requires_actual_literal_call_syntax(self):
+        for markers in (
+            "bad",
+            ["read()"],
+            ['"literal"'],
+            ["/* comment */ read()"],
+            [self.begin, self.begin],
+        ):
+            with (
+                self.subTest(markers=markers),
+                self.assertRaises(MODULE.VerificationFailure),
+            ):
+                self.verify(self.source, literal_calls=markers)
+
+
 if __name__ == "__main__":
     unittest.main()

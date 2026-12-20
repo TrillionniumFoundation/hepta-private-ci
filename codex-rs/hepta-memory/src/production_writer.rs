@@ -58,6 +58,15 @@ use crate::local_lease_outbox::legacy_dispatch_operation_digest;
 use crate::operation_claims;
 use crate::operation_claims::DurableDispatchClaim;
 
+#[path = "memory_cell_state_store.rs"]
+mod memory_cell_state_store;
+pub use memory_cell_state_store::ProductionMemoryCellStateCapability;
+
+#[path = "production_typed_memory.rs"]
+mod production_typed_memory;
+pub use production_typed_memory::ProductionTypedMemoryCapabilityV1;
+pub use production_typed_memory::TypedMemoryAdmissionReceiptV1;
+
 #[path = "production_retained_operation.rs"]
 mod retained_operation;
 pub use retained_operation::ProductionRetainedOperation;

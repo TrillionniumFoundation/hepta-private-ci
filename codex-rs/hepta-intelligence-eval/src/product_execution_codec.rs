@@ -372,3 +372,6 @@ impl<'a> Reader<'a> {
 
 #[path = "product_paired_codec.rs"]
 mod paired_codec;
+
+#[path = "product_qualification_legacy.rs"]
+pub(super) mod legacy;

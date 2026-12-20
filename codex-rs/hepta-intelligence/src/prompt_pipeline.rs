@@ -217,6 +217,11 @@ pub enum PromptPipelineErrorV1 {
     SerializedPayloadMissing(String),
     SerializationProofDrift,
     ProviderEvidenceRequired,
+    SelectedTokenCountMismatch {
+        realization_id: String,
+        registered: u64,
+        observed: u64,
+    },
     TokenCostMismatch(String),
     Arithmetic,
 }
@@ -243,6 +248,7 @@ impl fmt::Display for PromptPipelineErrorV1 {
             Self::SerializedPayloadMissing(_) => "SerializedPayloadMissing",
             Self::SerializationProofDrift => "SerializationProofDrift",
             Self::ProviderEvidenceRequired => "ProviderEvidenceRequired",
+            Self::SelectedTokenCountMismatch { .. } => "SelectedTokenCountMismatch",
             Self::TokenCostMismatch(_) => "TokenCostMismatch",
             Self::Arithmetic => "Arithmetic",
         })
@@ -510,6 +516,13 @@ pub fn prepare_prompt_delivery_v1(
     let serialization_proof =
         prove_prompt_serialization(&prepared.compiled, &materialization, &serialized_payload)?;
 
+    if tokenizer.tokenizer_digest() != prepared.model_profile.tokenizer_digest {
+        return Err(PromptPipelineErrorV1::ContextCompiler(format!(
+            "{:?}",
+            ContextCompilerV2Error::TokenizerProfileMismatch
+        )));
+    }
+
     let by_id = materialization
         .payloads
         .iter()
@@ -526,6 +539,17 @@ pub fn prepare_prompt_delivery_v1(
             | PromptRoleV2::DeveloperInstruction
             | PromptRoleV2::UserTemplate => ContextRoleV2::TrustedInstruction,
         };
+        let registered = u64::from(payload.binding.token_cost);
+        let observed = tokenizer
+            .count_tokens(&payload.payload)
+            .map_err(|error| PromptPipelineErrorV1::ContextCompiler(format!("{error:?}")))?;
+        if observed != registered {
+            return Err(PromptPipelineErrorV1::SelectedTokenCountMismatch {
+                realization_id: item_id.to_string(),
+                registered,
+                observed,
+            });
+        }
         realizations.push(ContextRealizedItemV2 {
             item_id: item_id.clone(),
             role,

@@ -50,7 +50,7 @@ async fn schema_inventory(pool: &SqlitePool) -> Vec<(String, String, String, Opt
 
 async fn assert_complete_compiled_ledger(pool: &SqlitePool) {
     let ledger = migration_ledger(pool).await;
-    assert_eq!(MIGRATOR.migrations.len(), 21, "the reviewed migration set");
+    assert_eq!(MIGRATOR.migrations.len(), 23, "the reviewed migration set");
     assert_eq!(ledger.len(), MIGRATOR.migrations.len());
     for (row, migration) in ledger.iter().zip(MIGRATOR.iter()) {
         assert_eq!(row.version, migration.version);
@@ -125,11 +125,11 @@ async fn failed_late_migration_preserves_committed_prefix_without_partial_schema
         .expect("real committed version-two store");
     assert_eq!(
         MIGRATOR.iter().last().expect("compiled migrations").version,
-        21
+        23
     );
-    // The real twenty-first script executes before SQLx inserts its ledger row.
-    // An actual SQLite trigger aborts that final insertion, after all earlier
-    // pending scripts have run. No migration SQL or checksum is substituted.
+    // Keep the original twenty-first-script failure point before SQLx inserts
+    // its ledger row. The compiled 22/23 successors must also remain unapplied.
+    // No migration SQL or checksum is substituted.
     sqlx::raw_sql(
         "CREATE TABLE migration_atomicity_fixture (value TEXT NOT NULL);
          INSERT INTO migration_atomicity_fixture(value) VALUES ('retained owner data');

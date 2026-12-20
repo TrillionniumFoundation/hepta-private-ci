@@ -16,6 +16,8 @@ pub(crate) mod learning;
 mod original_owner;
 #[path = "neuron_cell_evaluation_readback_tests.rs"]
 mod readback;
+#[path = "product_qualification_owner_tests.rs"]
+mod original_qualification;
 
 struct FileSink {
     file: std::fs::File,

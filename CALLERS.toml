@@ -58,7 +58,11 @@ required_boundary_ids = [
   "authority_lease_dispatch_witness",
   "final_use_async_dispatch_fence",
   "automation_taskflow_provider_effect_bridge",
-  "final_use_guarded_effect"
+  "final_use_guarded_effect",
+  "cell_q24_model_material_owner_create",
+  "cell_q24_model_material_owner_recover",
+  "cell_q24_model_material_owner_commit",
+  "cell_q24_model_material_owner_readback"
 ]
 
 [[boundary]]
@@ -652,3 +656,145 @@ forbidden = ["AllowVerifier", "permit_all", "AuthorityPosture::ALLOW_ALL"]
 path = "codex-rs/hepta-contracts/src/authority_lease_replace.rs"
 required = ["pub fn replace_existing_lease(", "replacement.revision != next_revision(expected.revision)?", "self.lock_state()?", "state.authority_epoch != expected.authority_epoch", "state.revocations.contains_key(&expected.lease_id)", "ok_or(AuthorityLeaseError::LeaseNotFound)", "if current == &replacement", "if current != expected", "self.persist_or_fence(&mut state, next)?"]
 forbidden = ["put_lease(", "put_lease_selected("]
+
+# Restored original Q24 Model checks follow the current retained Trainer lane,
+# Root factory, split projection, and physical witness implementation.
+
+[[boundary]]
+id = "cell_q24_model_material_owner_create"
+symbol = "CellQ24ModelProposalOwnerV1::create"
+receiver_type = "CellQ24ModelProposalOwnerV1"
+definition_path = "codex-rs/hepta-agentd/src/cell_q24_model_proposal.rs"
+definition_markers = ["pub fn create<"]
+product_callers = ["codex-rs/hepta-agentd/src/cell_q24_training_model_lane.rs", "codex-rs/hepta-agentd/src/root_q24_model_factory.rs"]
+caller_markers = ["CellQ24ModelProposalOwnerV1", "CellQ24TrainingOwnerV1"]
+
+[[boundary]]
+id = "cell_q24_model_material_owner_recover"
+symbol = "CellQ24ModelProposalOwnerV1::recover"
+receiver_type = "CellQ24ModelProposalOwnerV1"
+definition_path = "codex-rs/hepta-agentd/src/cell_q24_model_proposal.rs"
+definition_markers = ["pub fn recover<"]
+product_callers = ["codex-rs/hepta-agentd/src/cell_q24_training_model_lane.rs", "codex-rs/hepta-agentd/src/root_q24_model_factory.rs"]
+caller_markers = ["CellQ24ModelProposalOwnerV1", "CellQ24TrainingOwnerV1"]
+
+[[boundary]]
+id = "cell_q24_model_material_owner_commit"
+symbol = "CellQ24ModelProposalOwnerV1::commit_or_readback"
+receiver_type = "CellQ24ModelProposalOwnerV1"
+definition_path = "codex-rs/hepta-agentd/src/cell_q24_model_proposal.rs"
+definition_markers = ["pub fn commit_or_readback<"]
+product_callers = ["codex-rs/hepta-agentd/src/cell_q24_training_model_lane.rs", "codex-rs/hepta-agentd/src/root_q24_model_factory.rs"]
+caller_markers = ["CellQ24ModelProposalOwnerV1", "CellQ24TrainingOwnerV1"]
+
+[[boundary]]
+id = "cell_q24_model_material_owner_readback"
+symbol = "CellQ24ModelProposalOwnerV1::readback"
+receiver_type = "CellQ24ModelProposalOwnerV1"
+definition_path = "codex-rs/hepta-agentd/src/cell_q24_model_proposal.rs"
+definition_markers = ["pub fn readback<"]
+product_callers = ["codex-rs/hepta-agentd/src/cell_q24_training_model_lane.rs", "codex-rs/hepta-agentd/src/root_q24_model_factory.rs"]
+caller_markers = ["CellQ24ModelProposalOwnerV1", "CellQ24TrainingOwnerV1"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_q24_model_proposal.rs"
+required = ["AuthorityPosture::DENY_ALL", "self.journal.read_current_anchor()?", "before != Some(physical) || after != Some(physical)", "self.fenced = true"]
+forbidden = ["SigningKey", ".sign(", "File::open", "with_root_learning_stage_owners(", "ResearchExternalTrainedArtifact", "inputs.request.now"]
+required_order = [["fn create<", "admission::owner_binding(trainer, &dataset_cut)?", "Self::create_bound(file, witness, dataset_cut, scope, binding)"], ["fn recover<", "admission::owner_binding(trainer, &dataset_cut)?", "Self::recover_bound(file, witness, dataset_cut, scope, binding)"], ["fn commit_or_readback<", "let now = self.now()?", "self.admit(trainer, inputs, now)?", "self.commit_admitted(&admission, now)"], ["fn readback<", "self.admit(trainer, inputs, self.now()?)?", "self.read_admitted(&admission)"], ["fn admit<", "self.require_current()?", "admission::validate(", "&self.dataset_cut", "self.scope", "self.binding", "inputs", "now", "self.require_current()?", "Ok(admission)"]]
+
+[[protected_file.required_function_order]]
+function = "fn create_bound("
+sequence = ["witness.current()?.is_some()", "return Err(Error::Binding(", "Self::create_empty_original(file, witness, dataset_cut, scope, binding)"]
+
+[[protected_file.required_function_order]]
+function = "fn create_empty_original("
+sequence = ["LockedFileProductEvaluationExecutionStoreV1::create(file, binding)?", "compare_and_swap(None, anchor(journal.anchor())?)", "Ok(Self"]
+
+[[protected_file.required_function_order]]
+function = "fn recover_bound("
+sequence = [".current()?", ".ok_or(Error::Binding(", "Self::recover_existing_original(file, witness, dataset_cut, scope, binding, minimum)"]
+
+[[protected_file.required_function_order]]
+function = "fn recover_existing_original("
+sequence = ["LockedFileProductEvaluationExecutionStoreV1::recover(", "minimum", ".checked_sub(1)", "minimum.checkpoint_digest", "let current = anchor(journal.anchor())?", "if current != minimum", "compare_and_swap(Some(minimum), current)", "Ok(Self"]
+
+[[protected_file.required_function_order]]
+function = "fn commit_admitted("
+sequence = ["self.journal.readback(&key)", "self.decode_current(admission, state)", "ProductEvaluationExecutionStoreErrorV1::Missing", "let payload = admission.encode(now)?", "self.require_current()?", "self.complete_admitted(admission, &key, &payload)"]
+
+[[protected_file.required_function_order]]
+function = "fn complete_admitted("
+sequence = ["self.journal.claim(key)", "self.anchor_append(before)?", "ProductEvaluationExecutionClaimV1::Existing(state)", "self.decode_current(admission, state)", "self.fenced = true", "self.journal.complete(key, payload)", "self.fenced = true", "self.anchor_append(before)?", "self.journal.readback(key)?", "self.decode_current(admission, state)"]
+
+[[protected_file.required_function_order]]
+function = "fn read_admitted("
+sequence = ["self.journal.readback(&admission.key(self.binding))?", "self.decode_current(admission, state)"]
+
+[[protected_file.required_function_order]]
+function = "fn require_current("
+sequence = ["if self.fenced", "return Err(Error::CommitUncertain)", "let before = self.witness.current()?", "let physical = anchor(self.journal.read_current_anchor()?)?", "let after = self.witness.current()?", "before != Some(physical) || after != Some(physical)", "return Err(Error::CommitUncertain)", "if result.is_err()", "self.fenced = true", "result"]
+
+[[protected_file.required_function_order]]
+function = "fn now("
+sequence = ["SystemTime::now()", ".duration_since(UNIX_EPOCH)", ".as_secs()"]
+
+[[protected_file.required_function_order]]
+function = "fn decode_current("
+sequence = ["admission.decode(state)?", "self.require_current()?", "Ok(receipt)"]
+
+[[protected_file.required_function_order]]
+function = "fn anchor_append("
+sequence = ["compare_and_swap(Some(before), anchor(self.journal.anchor())?)", ".is_err()", "self.fenced = true", "return Err(Error::CommitUncertain)", "Ok(())"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_q24_model_proposal_admission.rs"
+required = ["NoUpdate has no model proposal", "original.scope_binding() != scope", "original_binding(dataset_cut, &original) != owner_binding", "original.observation() != &training.observation"]
+forbidden = ["SigningKey", ".sign(", "File::open", "with_root_learning_stage_owners(", "permit_all", "inputs.request.now"]
+required_order = [["fn owner_binding<", "CellQ24TrainingOwnerV1::read_learning_observation(trainer, dataset_cut)?", "original.observation()", "LearningIterationObservationV1::Training", "return Err(Error::Binding(", "original.scope_binding()", "original_binding(dataset_cut, &original)"], ["fn validate<", "LearningIterationCoordinatorV1::from_snapshot(inputs.training_cut.clone())?", "CellQ24TrainingOwnerV1::read_learning_observation(trainer, dataset_cut)?", "cut.request != dataset_cut.request", "cut.owners != dataset_cut.owners", "cut.receipts.len() != dataset_cut.receipts.len() + 1", "!cut.receipts.starts_with(&dataset_cut.receipts)", "coordinator.next_stage() != Some(LearningIterationStageV1::Evaluation)", "original.scope_binding() != scope", "original_binding(dataset_cut, &original) != owner_binding", "original.iteration_head() != training.predecessor", "original.evidence_digest() != training.evidence_digest", "original.observation() != &training.observation", "return Err(Error::Binding(", "projection::project_original_qualified_model(inputs, now)"]]
+
+[[protected_file.required_function_order]]
+function = "fn encode("
+sequence = ["observed_unix_seconds", "at < lower || at >= self.cut.request.envelope.expiry_unix_seconds", "return Err(Error::Binding(", "let mut bytes =", "bytes.extend_from_slice(&at.to_le_bytes())"]
+
+[[protected_file.required_function_order]]
+function = "fn decode("
+sequence = ["ProductEvaluationExecutionStateV1::Completed(bytes)", "Error::Pending", "self.encode(at)? != bytes", "return Err(Error::Binding(", "LearningProposalDispositionV1::UpdateCandidates", "coordinator.record(receipt.clone(), at)?"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_q24_model_projection.rs"
+required = ["NoUpdate has no model proposal", "verified.principal() != &inputs.qualification.product().generator", "complete Q24 generation manifest"]
+forbidden = ["SigningKey", ".sign(", "File::open", "with_root_learning_stage_owners(", "permit_all", "inputs.request.now"]
+required_order = [["fn project_original_qualified_model<", "LearningIterationCoordinatorV1::from_snapshot(inputs.training_cut.clone())?", "coordinator.next_stage() != Some(LearningIterationStageV1::Evaluation)", "return Err(Error::Binding(", "let training = cut", "inputs.request.verifier.verify(", "LearningEvidenceRoleV1::Generator", "inputs.training_attestation", "learning_iteration_receipt_signing_bytes_v1(training)?", "now,", "verified.principal().principal_id != cut.owners.trainer", "verified.principal() != &inputs.qualification.product().generator", "verified.trust_digest() != cut.owners.evidence_trust_digest", "verified.objective_digest() != cut.request.envelope.objective_digest", "validate_manifest(bundle, manifest)", "let request = CellEvaluationQualificationRequestV1 {", "verifier: inputs.request.verifier", "now,", "prepare_cell_learning_evaluation_v1(", "&request", "LearningEvaluationDispositionV1::Qualified", "original_model_material_digest(", "training.evidence_digest", "&comparison.candidate.manifest", "&comparison.fixed_expert.manifest", "comparison.candidate.journal_cut", "comparison.fixed_expert.journal_cut", "inputs.qualification.product().evidence_digest", "coordinator.record(evaluation.clone(), evaluation.observed_unix_seconds)?", "Ok(Admission"]]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_q24_model_material.rs"
+required = ["hepta.cell.q24.model-proposal-material.v1"]
+forbidden = ["SigningKey", ".sign(", "File::open", "with_root_learning_stage_owners(", "permit_all"]
+
+[[protected_file.required_function_order]]
+function = "fn original_model_material_digest("
+sequence = ["Digest32::of_parts(", "training_evidence.as_array()", "serde_json::to_vec(candidate)", "serde_json::to_vec(fixed)", "candidate_cut.as_array()", "fixed_cut.as_array()", "plan.as_array()", "qualification.as_array()"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_q24_training_model_lane.rs"
+required = ["same original trainer lane", "OriginalCellQ24TrainingStageV1", "self.in_model_lane("]
+forbidden = ["SigningKey", ".sign(", "File::open", "permit_all"]
+required_order = [["fn create_model_owner<", "self.in_model_lane(", "CellQ24ModelProposalOwnerV1::create(file, witness, training, self.dataset.clone())"], ["fn recover_model_owner<", "self.in_model_lane(", "CellQ24ModelProposalOwnerV1::recover(file, witness, training, self.dataset.clone())"], ["fn commit_model_or_readback<", "self.in_model_lane(", "require_original_training(inputs, completed)?", "CellQ24ModelProposalOwnerV1::commit_or_readback(model, training, inputs)"], ["fn read_model_proposal<", "self.in_model_lane(", "require_original_training(inputs, completed)?", "CellQ24ModelProposalOwnerV1::readback(model, training, inputs)"], ["fn in_model_lane<", ".try_acquire_owned()", ".try_lock()", "owners.source_fenced", "self\n                .source_abandoned", "require_original_dataset_scope(&receipts.config.dataset, &receipts.config.scope)?", "training.original_source_for_operation()?", "begin_source_operation", "owners.read_original_completion()?", "work(&mut owners.training, &original, &proof)", "OriginalCellQ24TrainingSourceOperationV1::read_after_native(", "owners.read_original_completion()", "require_retained_attestation_current(&current)", "current.receipt != original.receipt || current.attestation != original.attestation", "OriginalCellQ24TrainingSourceOperationV1::finish(operation, source)", "result"]]
+
+[[protected_file.required_function_order]]
+function = "fn require_original_training("
+sequence = ["inputs.training_cut.receipts.last() != Some(&completed.receipt)", "inputs.training_attestation != &completed.attestation", "return Err(Error::Binding(", "Ok(())"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/root_q24_model_factory.rs"
+required = ["transport: Option<RootObservationStream>", "files: Option<(File, File)>", "owner: Option<CellQ24ModelProposalOwnerV1<FileAnchorWitnessStore>>", "self.fenced = true"]
+forbidden = ["SigningKey", ".sign(", "File::open", "permit_all"]
+required_order = [["fn operate<", "if self.fenced", "self.fenced = true", "self.require_snapshot(dataset_cut)?", "self.require_snapshot(inputs.training_cut)?", "require_original_dataset_provenance()", "self.exchange(Command::Observe)", "prepare_original_q24_model_material(", "&self.scope", "Operation::CommitOrReadback", "Command::Bind", "Operation::Readback", "before.material.as_ref() != Some(&material)", "Command::Confirm { expected: before }", "bound.lease.material.as_ref() != Some(&material)", "self.owner.is_none()", "self\n                .files\n                .take()", "self.profile.require_files(&journal, &witness_file)?", "FileAnchorWitnessStore::open(", "if bound.newly_bound", "SystemTime::now()", "self.profile.expiry()", "CellQ24ModelProposalOwnerV1::create(", "CellQ24ModelProposalOwnerV1::recover(", "else if bound.newly_bound", "owner.commit_or_readback(trainer, inputs)", "owner.readback(trainer, inputs)", "require_original_dataset_provenance()", "expected: bound.lease.clone()", "after.lease != bound.lease || after.newly_bound", "self.fenced = false", "Ok(receipt)"]]
+
+[[protected_file.required_function_order]]
+function = "fn from_original_handoff("
+sequence = ["profile.require_files(&journal, &witness)?", "LiveFactoryProfile::witness_generation(&profile, spawn_generation)", "files: Some((journal, witness))", "factory.exchange(Command::Observe).await?", "Ok(factory)"]
+
+[[protected_file.required_function_order]]
+function = "fn exchange("
+sequence = [".transport\n            .take()", "let request_id = self.next_request_id", ".checked_add(1)", "transport.read(&request).await", "response.schema != self.profile.wire_schema()", "response.operation != self.profile.purpose()", "response.request_id != request_id", "response.binding != self.profile.binding()", "validate_reply(&request.command, &response.reply)?", "self.transport = Some(transport)", "Ok(response.reply)"]

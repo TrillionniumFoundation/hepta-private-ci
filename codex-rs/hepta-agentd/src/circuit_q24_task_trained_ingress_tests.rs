@@ -117,7 +117,85 @@ pub(super) fn training_cut(
     Ok((coordinator.snapshot().clone(), batch))
 }
 
-fn plan(
+pub(super) fn training_prefix(
+    publication: &CircuitTaskSourcePublicationV1,
+    bundle: CellCompatibilityBundleV1,
+    batch: &CellQ24TrainingBatchV1,
+    dataset: Digest32,
+    withdrawal_frontier: Digest32,
+    principal_id: StableId,
+) -> anyhow::Result<LearningIterationSnapshotV1> {
+    let input = publication.input();
+    let episode = publication.publication_digest();
+    let completed = publication.history_digest().as_str().parse::<Digest32>()?;
+    let request = LearningIterationRequestV1 {
+        operation_id: cell::id("ordinary-q24-original-training"),
+        principal_id,
+        agent_id: input.scope.agent_id.clone(),
+        cell_id: input.scope.cell_id.clone(),
+        source_run_id: input.scope.run_id.clone(),
+        completed_task_receipt: completed,
+        selected_artifact_digest: bundle.components.base,
+        selected_bundle: bundle,
+        evaluation_profile: cell::d("fixture-future-evaluation-profile"),
+        envelope: IterationEnvelopeV1 {
+            envelope_id: cell::id("ordinary-q24-frozen-envelope"),
+            base_commit: cell::d("engineering-source-candidate"),
+            base_tree: cell::d("engineering-source-tree"),
+            objective_digest: input.objective_digest,
+            grammar_digest: cell::d("fixture-single-row-grammar"),
+            maximum_files: 1,
+            maximum_diff_bytes: 4_096,
+            maximum_candidates: 1,
+            maximum_parallel_sandboxes: 1,
+            expiry_unix_seconds: SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs() + 60,
+        },
+        budget: LearningIterationBudgetV1 {
+            maximum_dataset_rows: 1,
+            maximum_dataset_bytes: 16_384,
+            maximum_training_steps: 2,
+            maximum_training_milliseconds: 10_000,
+            maximum_artifact_bytes: 4_096,
+        },
+    };
+    let owners = LearningIterationOwnersV1 {
+        evidence_trust_digest: cell::d("explicit-fixture-stage-credentials"),
+        experience: cell::id("fixture-experience"),
+        dataset: cell::id("fixture-dataset"),
+        trainer: cell::id("fixture-trainer"),
+        evaluator: cell::id("unused-fixture-evaluator"),
+        proposal: cell::id("unused-fixture-proposal"),
+        selector: cell::id("unused-fixture-selector"),
+        next_use_observer: cell::id("unused-fixture-observer"),
+    };
+    let mut coordinator = LearningIterationCoordinatorV1::new(request, owners)?;
+    for observation in [
+        LearningIterationObservationV1::Experience {
+            episode_digest: episode,
+            completed_task_receipt: completed,
+        },
+        LearningIterationObservationV1::Dataset {
+            snapshot_digest: dataset,
+            episode_digest: episode,
+            withdrawal_frontier,
+            rows: batch.rows(),
+            bytes: batch.encoded().len() as u64,
+        },
+    ] {
+        coordinator.record(
+            learning_test_receipt(&coordinator, observation),
+            /*now_unix_seconds*/ 20,
+        )?;
+    }
+    assert_eq!(
+        coordinator.next_stage(),
+        Some(LearningIterationStageV1::Training)
+    );
+    assert_eq!(coordinator.snapshot().receipts.len(), 2);
+    Ok(coordinator.snapshot().clone())
+}
+
+pub(super) fn plan(
     baseline: Arc<LoadedCellQ24ModelV1>,
     prefix: &LearningIterationSnapshotV1,
     batch: &CellQ24TrainingBatchV1,
@@ -140,7 +218,7 @@ fn plan(
     )?)
 }
 
-fn file(root: &Path, name: &str) -> anyhow::Result<File> {
+pub(super) fn file(root: &Path, name: &str) -> anyhow::Result<File> {
     Ok(OpenOptions::new()
         .read(true)
         .write(true)
@@ -149,7 +227,7 @@ fn file(root: &Path, name: &str) -> anyhow::Result<File> {
         .open(root.join(name))?)
 }
 
-fn witness(
+pub(super) fn witness(
     root: &Path,
     prefix: &LearningIterationSnapshotV1,
 ) -> anyhow::Result<FileAnchorWitnessStore> {

@@ -24,6 +24,8 @@ mod support;
 mod task_ledger;
 #[path = "circuit_q24_task_trained_ingress_tests.rs"]
 mod trained;
+#[path = "cell_q24_dataset_training_ingress_tests.rs"]
+mod dataset_training;
 
 use support::Q;
 

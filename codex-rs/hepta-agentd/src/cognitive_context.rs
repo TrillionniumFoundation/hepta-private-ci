@@ -145,6 +145,42 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
     request_id: Option<u64>,
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
+    read_with_retrieval_context_learning_and_persistence(
+        context_plans,
+        store,
+        owner,
+        body_generation,
+        query,
+        limit,
+        ranker,
+        retrieval_application,
+        current_retrieval,
+        learning_sink,
+        /*memory_cell_persistence*/ None,
+        request_id,
+    )
+    .await
+}
+
+/// The persistence option is installed by the host; it never comes from wire input.
+#[expect(
+    clippy::too_many_arguments,
+    reason = "preserve the established canonical context inputs and explicit optional persistence owner"
+)]
+pub(crate) async fn read_with_retrieval_context_learning_and_persistence(
+    context_plans: &ContextPlanningHostV1,
+    store: &CognitiveStore,
+    owner: &AgentId,
+    body_generation: u64,
+    query: &str,
+    limit: u16,
+    ranker: Option<&Arc<PinnedCognitiveRanker>>,
+    retrieval_application: CognitiveRetrievalApplication,
+    current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
+    learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
+    memory_cell_persistence: Option<&Arc<crate::AgentdMemoryCellPersistenceHostV1>>,
+    request_id: Option<u64>,
+) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
     let (response, cut) = core::read_with_retrieval_context_and_learning(
         store,
         owner,
@@ -156,6 +192,7 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
             retrieval_application,
             current_retrieval,
             learning_sink,
+            memory_cell_persistence,
             request_id,
         },
     )

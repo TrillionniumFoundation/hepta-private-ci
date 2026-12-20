@@ -112,6 +112,8 @@ pub(crate) struct AgentdState {
         std::sync::OnceLock<Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     pub(crate) cognitive_retrieval_learning:
         std::sync::OnceLock<Arc<crate::CognitiveRetrievalLearningSink>>,
+    pub(crate) memory_cell_persistence:
+        std::sync::OnceLock<Arc<crate::AgentdMemoryCellPersistenceHostV1>>,
     pub(crate) intuition_policy: std::sync::OnceLock<Arc<crate::AgentdIntuitionPolicyHostV1>>,
     pub(crate) intuition_serving_profile: crate::intuition_policy_serving::ServingProfile,
     pub(crate) authbus: std::sync::OnceLock<Arc<crate::authbus_ingress::TextIngress>>,
@@ -311,6 +313,7 @@ impl AgentdState {
             cognitive_retrieval_mode: std::sync::OnceLock::new(),
             cognitive_retrieval_context: std::sync::OnceLock::new(),
             cognitive_retrieval_learning: std::sync::OnceLock::new(),
+            memory_cell_persistence: std::sync::OnceLock::new(),
             plasticity_runtime: std::sync::OnceLock::new(),
             neuron_generation: Mutex::new(None),
             intuition_policy: std::sync::OnceLock::new(),

@@ -19,6 +19,9 @@ use crate::CircuitCellExecutionV1;
 #[cfg(test)]
 #[path = "cell_q24_dataset_source_test_support.rs"]
 pub(crate) mod cell_q24_dataset_source_test_support;
+#[cfg(all(test, unix))]
+#[path = "cell_q24_profile_source_test_support.rs"]
+pub(crate) mod profile_dataset_test_support;
 #[path = "circuit_task_driver.rs"]
 mod driver;
 #[path = "circuit_task_runtime.rs"]

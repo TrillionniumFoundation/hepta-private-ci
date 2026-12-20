@@ -81,6 +81,10 @@ pub use recovery::CognitiveCheckpointImage;
 pub use recovery::CognitiveRecoveryAnchor;
 pub use recovery::CognitiveRecoveryError;
 pub use recovery::CognitiveRecoveryRequirement;
+pub use recovery::CognitiveSchemaUpgradeHostV1;
+pub use recovery::CognitiveSchemaUpgradeTransitionV1;
+pub use recovery::CognitiveSchemaUpgradeWitnessV1;
+pub use recovery::PreparedCognitiveSchemaUpgradeV1;
 #[cfg(target_os = "linux")]
 pub use recovery::InstalledRootCheckpointImage;
 pub use recovery::RecoveredCognitiveReadOnly;
@@ -263,11 +267,18 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
         "trigger",
     ),
     ("cognitive_local_outbox_hos2_delivery", "index"),
+    ("cognitive_memory_cell_checkpoints", "table"),
+    ("cognitive_memory_cell_checkpoints_no_update", "trigger"),
+    ("cognitive_memory_cell_checkpoints_no_delete", "trigger"),
+    ("cognitive_memory_cell_heads", "table"),
+    ("cognitive_memory_cell_heads_no_delete", "trigger"),
+    ("cognitive_memory_cell_heads_monotonic", "trigger"),
+    ("memory_revisions_kind_predecessor", "trigger"),
 ];
-// Exact persisted definitions after migration 0021, with the same 146 required
-// object identities and the rebuilt append-only event journal.
+// Exact persisted definitions after migrations 0022/0023. The current 1..21
+// migrations remain unchanged; seven checkpoint/type objects extend the registry.
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "9aba39d2c5eebd144332806cd0307fc64bf357003056cd3a955a88884abd9f44";
+    "465eeb72ba75c01b76d811bc716ca52026fe0045c5f813f520d4be370f4bb37b";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {

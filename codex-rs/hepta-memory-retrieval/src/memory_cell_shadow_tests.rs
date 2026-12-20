@@ -410,3 +410,9 @@ fn shadow_runtime_preserves_ood_evidence_on_abstention() {
 
 #[path = "memory_meta_network_tests.rs"]
 mod meta_network;
+
+#[path = "checkpoint_codec_roundtrip_tests.rs"]
+mod checkpoint_roundtrip;
+
+#[path = "checkpoint_codec_version_tests.rs"]
+mod checkpoint_versions;

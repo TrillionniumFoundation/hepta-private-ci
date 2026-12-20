@@ -105,6 +105,18 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
         self.require_current_with_source(source)
     }
 
+    /// Equality with a sealed compatibility profile does not confer HQ24T002
+    /// provenance. Retain the current physical native-owner validation.
+    pub(crate) fn require_profiled_batch(
+        &mut self,
+        batch: &CellQ24TrainingBatchV1,
+    ) -> Result<(), Error> {
+        if self.batch.digest() != batch.digest() || self.batch.encoded() != batch.encoded() {
+            return Err(Error::Binding("exact original source-derived batch"));
+        }
+        self.require_current_with_source(&OriginalQ24OwnerReadV1)
+    }
+
     /// Read-only preflight for the original typed training/signature pair.
     pub(crate) fn require_original_dataset_scope(
         &mut self,

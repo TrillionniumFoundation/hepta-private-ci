@@ -40,6 +40,11 @@ use serde::Serialize;
 mod contract;
 pub use contract::*;
 
+#[path = "neuron_cell_qualification_owner.rs"]
+mod original_qualification;
+pub use original_qualification::OriginalCellQualificationErrorV1;
+pub use original_qualification::OriginalCellQualificationSourceV1;
+
 #[cfg(target_os = "linux")]
 #[path = "neuron_cell_evaluation_original_observers.rs"]
 mod original_observers;

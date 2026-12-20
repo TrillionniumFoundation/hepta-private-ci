@@ -17,6 +17,9 @@ struct ProtocolPeer {
     receipt: Mutex<CognitiveCheckpointReceipt>,
     commands: Mutex<Vec<CognitiveCheckpointCommand>>,
     hold_current_reply: AtomicBool,
+    hold_prepare_reply: AtomicBool,
+    prepared: Notify,
+    resume_prepare: Notify,
     hold_dirty_reply: AtomicBool,
     dirty_reply_waiting: Notify,
     release_dirty_reply: Notify,
@@ -91,6 +94,12 @@ impl CognitiveCheckpointTransport for ProtocolPeer {
         {
             self.dirty_reply_waiting.notify_one();
             self.release_dirty_reply.notified().await;
+        }
+        if request.command == CognitiveCheckpointCommand::PreparePublication
+            && self.hold_prepare_reply.load(Ordering::SeqCst)
+        {
+            self.prepared.notify_one();
+            self.resume_prepare.notified().await;
         }
         if request.command == CognitiveCheckpointCommand::CommitPublication
             && self.revoke_after_publication.load(Ordering::SeqCst)
@@ -205,6 +214,9 @@ impl ManagedFixture {
             receipt: Mutex::new(receipt.clone()),
             commands: Mutex::new(Vec::new()),
             hold_current_reply: AtomicBool::new(false),
+            hold_prepare_reply: AtomicBool::new(false),
+            prepared: Notify::new(),
+            resume_prepare: Notify::new(),
             hold_dirty_reply: AtomicBool::new(false),
             dirty_reply_waiting: Notify::new(),
             release_dirty_reply: Notify::new(),
@@ -439,3 +451,6 @@ mod replay_control_tests;
 #[cfg(unix)]
 #[path = "cognitive_checkpoint_android_entry_tests.rs"]
 mod android_entry_tests;
+
+#[path = "cognitive_checkpoint_serialization_tests.rs"]
+mod serialization_tests;
