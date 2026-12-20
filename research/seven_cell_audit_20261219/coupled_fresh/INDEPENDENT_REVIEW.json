@@ -1,0 +1,350 @@
+{
+  "adoption_masks": {
+    "coupled8": {
+      "0": 8,
+      "1": 3,
+      "2": 3,
+      "3": 10
+    },
+    "independent36": {
+      "0": 7,
+      "1": 5,
+      "2": 7,
+      "3": 5
+    },
+    "independent8": {
+      "0": 5,
+      "1": 8,
+      "2": 4,
+      "3": 7
+    }
+  },
+  "adoption_modes": {
+    "coupled8": {
+      "HOLD": 8,
+      "atomic_group": 10,
+      "single": 6
+    },
+    "independent36": {
+      "HOLD": 7,
+      "atomic_group": 5,
+      "single": 12
+    },
+    "independent8": {
+      "HOLD": 5,
+      "atomic_group": 7,
+      "single": 12
+    }
+  },
+  "artifacts": {
+    "checkpoint_bytes": 2521815,
+    "checkpoint_files": 336,
+    "confirmation_panel_bytes": 809696,
+    "confirmation_panel_files": 96,
+    "fit_evidence_bytes": 91523,
+    "fit_evidence_files": 24,
+    "fit_sealed_bytes": 42780570,
+    "fit_sealed_files": 552,
+    "original_result_tree_bytes": 45994649,
+    "original_result_tree_files": 700,
+    "sqlite_bytes": 37568512
+  },
+  "by_seed": [
+    {
+      "nll": {
+        "coupled8": 0.9357683795828476,
+        "frozen": 1.0494658185143984,
+        "independent36": 0.9531775200320868,
+        "independent8": 1.00424950235618
+      },
+      "primary_delta": -0.017409140449239136,
+      "secondary_delta": -0.06848112277333229,
+      "seed": 2026122071
+    },
+    {
+      "nll": {
+        "coupled8": 0.9599581798586986,
+        "frozen": 0.9804327692129967,
+        "independent36": 0.9900374305056246,
+        "independent8": 0.9633199650610659
+      },
+      "primary_delta": -0.03007925064692607,
+      "secondary_delta": -0.0033617852023672956,
+      "seed": 2026122072
+    },
+    {
+      "nll": {
+        "coupled8": 0.9118779051663478,
+        "frozen": 0.9758704930600884,
+        "independent36": 0.9246644191716437,
+        "independent8": 0.9271959132279767
+      },
+      "primary_delta": -0.012786514005295846,
+      "secondary_delta": -0.015318008061628863,
+      "seed": 2026122073
+    },
+    {
+      "nll": {
+        "coupled8": 1.0915993117704381,
+        "frozen": 1.4666986311255947,
+        "independent36": 1.247196282970919,
+        "independent8": 1.3034307657039725
+      },
+      "primary_delta": -0.15559697120048077,
+      "secondary_delta": -0.21183145393353442,
+      "seed": 2026122074
+    },
+    {
+      "nll": {
+        "coupled8": 1.5569981723940975,
+        "frozen": 1.6370375489678264,
+        "independent36": 1.5881868962839034,
+        "independent8": 1.5558454818719358
+      },
+      "primary_delta": -0.03118872388980587,
+      "secondary_delta": 0.0011526905221617145,
+      "seed": 2026122075
+    },
+    {
+      "nll": {
+        "coupled8": 1.4080534425288465,
+        "frozen": 1.7630269559017526,
+        "independent36": 1.4044547593845536,
+        "independent8": 1.4130224959299031
+      },
+      "primary_delta": 0.0035986831442929024,
+      "secondary_delta": -0.004969053401056689,
+      "seed": 2026122076
+    },
+    {
+      "nll": {
+        "coupled8": 0.8137621711537363,
+        "frozen": 1.0078203292200019,
+        "independent36": 0.8608530910800889,
+        "independent8": 0.863723336385914
+      },
+      "primary_delta": -0.047090919926352615,
+      "secondary_delta": -0.04996116523217775,
+      "seed": 2026122077
+    },
+    {
+      "nll": {
+        "coupled8": 1.1308817852430988,
+        "frozen": 1.195329271162047,
+        "independent36": 1.126547127521486,
+        "independent8": 1.1287740116490854
+      },
+      "primary_delta": 0.004334657721612789,
+      "secondary_delta": 0.0021077735940133735,
+      "seed": 2026122078
+    }
+  ],
+  "complete_cases": 24,
+  "confirmation_panels": 96,
+  "confirmations_per_seed": 12,
+  "costs": {
+    "arm_fit_counts": {
+      "coupled8": {
+        "gate_dense_mac": 3883008,
+        "mem_steps": 192,
+        "observation_dense_mac": 696960,
+        "owner_work_units": 1031616,
+        "pred_steps": 192,
+        "training_dense_mac": 15629184,
+        "training_examples_per_cell": 576,
+        "training_reserved_dense_mac": 15629184
+      },
+      "independent36": {
+        "gate_dense_mac": 3883008,
+        "mem_steps": 864,
+        "observation_dense_mac": 696960,
+        "owner_work_units": 1031616,
+        "pred_steps": 192,
+        "training_dense_mac": 15623424,
+        "training_examples_per_cell": 576
+      },
+      "independent8": {
+        "gate_dense_mac": 3883008,
+        "mem_steps": 192,
+        "observation_dense_mac": 696960,
+        "owner_work_units": 1031616,
+        "pred_steps": 192,
+        "training_dense_mac": 14913792,
+        "training_examples_per_cell": 576
+      }
+    },
+    "candidate_training_coupled_extra_vs_primary_per_case": 240,
+    "confirmation_dense_mac": 31064064,
+    "confirmation_scoring_process_cpu_seconds": 0.47035762199999986,
+    "confirmation_scoring_wall_seconds": 0.5441282669999055,
+    "confirmation_timer_scope": "source validation and restoring all checkpoints happen before the confirmation timer starts; reported confirmation time covers generation/scoring, not cold-start restoration",
+    "counter_scope": "actual declared dense products; excludes scalar nonlinearities/optimizer operations, I/O, hashing and scheduling; no energy measurement",
+    "cpu_aggregation": "use one global fit process span; overlapping per-arm/per-case process CPU spans were not summed",
+    "fit_process_cpu_seconds": 66.752481745,
+    "fit_wall_seconds": 105.886726469,
+    "padding_operations_found": false,
+    "shared_fit_dense_mac": {
+      "anchor_dense_mac": 970752,
+      "mem_steps": 1536,
+      "pred_steps": 1536,
+      "training_dense_mac": 317687808,
+      "training_examples_per_cell": 1536
+    },
+    "total_declared_dense_mac": 409628928
+  },
+  "elapsed_review_seconds": 2.295472810000092,
+  "external_fit_pin": "587917d0c96020134aec511b768acd6cfe172304c8e1a0f8a04d00c7aba66104",
+  "failed_cases": 0,
+  "failed_training_arms": 0,
+  "fit_combination_scores_recomputed": 576,
+  "frozen_files_verified": 94,
+  "independent_gru_forward": true,
+  "labels_scored_per_arm": 6144,
+  "limitations": [
+    "Eight seed units; correlations and task/family panels are repeated observations within seeds, not independent sample size 96 or 6144.",
+    "Descriptive NLL only; no significance, confidence-bound, long-term or RSI conclusion.",
+    "Independent forward reconstructs recorded models, not training gradients or optimizer updates; no training was rerun.",
+    "Timing values are retained execution observations, not independently remeasured original runs.",
+    "Confirmation timer excludes pre-scoring cold restoration/validation; full cold-process end-to-end latency requires the external process span.",
+    "All arms use the same ordinary four-combination selector; this experiment compares proposal training, not a unique cell selection advantage.",
+    "Old- and new-task changes are separately reported; a finite old guard does not guarantee confirmation retention.",
+    "Raw MAC is a declared matrix-product workload measure, not full FLOPs, elapsed time, memory usage, energy or matched total optimizer cost."
+  ],
+  "maximum_metric_absolute_error": 8.881784197001252e-16,
+  "mean_nll": {
+    "coupled8": 1.101112418462264,
+    "frozen": 1.2594602271455881,
+    "independent36": 1.1368896908687882,
+    "independent8": 1.1449451840232543
+  },
+  "new_training_or_labels": false,
+  "original_files_modified": false,
+  "owner_records": {
+    "committed_intents": 10440,
+    "consumed": 5222,
+    "group_records": 22,
+    "owner_work_units": 3094848
+  },
+  "panel_arm_scores_recomputed": 384,
+  "primary_delta": -0.03577727240652433,
+  "primary_improved_seeds": 6,
+  "primary_worse_seeds": 2,
+  "sampling_units": 8,
+  "schema": "hepta.coupled-independent-review.v1",
+  "secondary_delta": -0.04383276556099028,
+  "source_files_verified": 88,
+  "source_imported": false,
+  "status": "PASS",
+  "subgroup_metrics": {
+    "gaussian": {
+      "mean_nll": {
+        "coupled8": 1.0713111680993141,
+        "frozen": 1.2266685048850197,
+        "independent36": 1.1004701439060762,
+        "independent8": 1.1193906861779714
+      },
+      "primary_delta": -0.029158975806762077,
+      "secondary_delta": -0.04807951807865729
+    },
+    "new_task_1": {
+      "mean_nll": {
+        "coupled8": 1.225308743388271,
+        "frozen": 1.5180449238312865,
+        "independent36": 1.2760214780395116,
+        "independent8": 1.2905747220019552
+      },
+      "primary_delta": -0.0507127346512406,
+      "secondary_delta": -0.06526597861368422
+    },
+    "old_task_0": {
+      "mean_nll": {
+        "coupled8": 0.9769160935362565,
+        "frozen": 1.0008755304598902,
+        "independent36": 0.9977579036980649,
+        "independent8": 0.9993156460445531
+      },
+      "primary_delta": -0.020841810161808416,
+      "secondary_delta": -0.022399552508296616
+    },
+    "rho_-0.6": {
+      "mean_nll": {
+        "coupled8": 1.1579414209675831,
+        "frozen": 1.2660180338564342,
+        "independent36": 1.1808582099686882,
+        "independent8": 1.184771874122889
+      },
+      "primary_delta": -0.022916789001105053,
+      "secondary_delta": -0.026830453155305856
+    },
+    "rho_0.0": {
+      "mean_nll": {
+        "coupled8": 1.1172720824051332,
+        "frozen": 1.3324523862506379,
+        "independent36": 1.145591676874838,
+        "independent8": 1.158516601964042
+      },
+      "primary_delta": -0.02831959446970478,
+      "secondary_delta": -0.04124451955890884
+    },
+    "rho_0.6": {
+      "mean_nll": {
+        "coupled8": 1.0281237520140754,
+        "frozen": 1.1799102613296926,
+        "independent36": 1.084219185762838,
+        "independent8": 1.0915470759828314
+      },
+      "primary_delta": -0.05609543374876269,
+      "secondary_delta": -0.06342332396875605
+    },
+    "shifted_laplace": {
+      "mean_nll": {
+        "coupled8": 1.1309136688252135,
+        "frozen": 1.2922519494061566,
+        "independent36": 1.1733092378315,
+        "independent8": 1.170499681868537
+      },
+      "primary_delta": -0.04239556900628649,
+      "secondary_delta": -0.03958601304332343
+    },
+    "task_0_family_0": {
+      "mean_nll": {
+        "coupled8": 0.962577177215671,
+        "frozen": 1.010722230288374,
+        "independent36": 0.9823059987959282,
+        "independent8": 0.9929716870057078
+      },
+      "primary_delta": -0.019728821580257128,
+      "secondary_delta": -0.030394509790036772
+    },
+    "task_0_family_1": {
+      "mean_nll": {
+        "coupled8": 0.9912550098568419,
+        "frozen": 0.9910288306314065,
+        "independent36": 1.0132098086002017,
+        "independent8": 1.0056596050833986
+      },
+      "primary_delta": -0.021954798743359816,
+      "secondary_delta": -0.014404595226556682
+    },
+    "task_1_family_0": {
+      "mean_nll": {
+        "coupled8": 1.1800451589829568,
+        "frozen": 1.4426147794816657,
+        "independent36": 1.2186342890162245,
+        "independent8": 1.245809685350235
+      },
+      "primary_delta": -0.03858913003326769,
+      "secondary_delta": -0.06576452636727814
+    },
+    "task_1_family_1": {
+      "mean_nll": {
+        "coupled8": 1.2705723277935854,
+        "frozen": 1.593475068180907,
+        "independent36": 1.3334086670627983,
+        "independent8": 1.3353397586536753
+      },
+      "primary_delta": -0.06283633926921284,
+      "secondary_delta": -0.06476743086008985
+    }
+  }
+}
