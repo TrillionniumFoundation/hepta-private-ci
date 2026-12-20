@@ -113,6 +113,8 @@ NDU 实际改变 370,852 个 logits，conditional NLL 改变 370,851 个。训�
 
 [HIA_TRANSFER_ZH.md](HIA_TRANSFER_ZH.md) 给出概率量化、value 误差和实际算术误差如何传到动作比较。当每个动作价值误差不超过 ε、唯一最优间隙严格大于 2ε 时，最优动作保持不变。近似 CE 的有限期误差和部署政策损失也有明确递推界。该补充没有声称新的 HIA 编译、全模型训练或加速结果。
 
+[MODEL_AND_STATE_ERROR_ZH.md](MODEL_AND_STATE_ERROR_ZH.md) 进一步分开 encoder 信息损失、学得联合核误差和 critic 误差。在有限时域、共同硬合约和有界净收益等明确假设下，推导真实完整公开历史最优与编码策略之间的闭环损失界；9 个已知合成核分别枚举 96 个编码政策和 784 对完整信息条件计划。一个公开输入 bit 被编码丢失的反例中，压缩 critic 可以完全校准，CE 仍只有 0.3798854930，保留该公开信息的策略为 1。另有遗漏 1% 失败尾部、边际正确而联合分布错误、以及小 TV 不能保证硬预算的反例。现有自然媒体/Qwen 实验尚未验证这些统一误差假设。
+
 真实文本 decoder 的另一条执行证据见 [Colab T4 96 次约束生成](../generative_controller/constrained_generation_v2/RESULTS_ZH.md)：96 条原始 token/字节输出全部满足公开 mask，模型权重未更新；生成、准备和 actor 总成本分别保留。[独立语义评分](../generative_controller/constrained_generation_v2/semantic_scores/RESULTS_ZH.md) 得到整句正确 0/96、开发测试切分缺字正确率 5.7705%。约 0.60 的 byte edit quality 含已知输入字符的贡献，不能解释为 60% 的缺字恢复。该实验使用此前的 96 个开发输入，与本节新增参与者的有限模型检验分开；其局部 FSA 也不等同于完整条件桥。
 
 ## 复现与原始权重
