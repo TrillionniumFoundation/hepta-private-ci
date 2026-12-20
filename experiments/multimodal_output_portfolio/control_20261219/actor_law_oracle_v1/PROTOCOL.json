@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.fixed677d.actor-law-oracle.protocol.v1",
+  "status": "frozen-design-only-before-parent-publishes-source",
+  "source_files": [
+    "run_oracle.py",
+    "oracle_math.py",
+    "oracle_problem.py",
+    "PROTOCOL.json",
+    "METHOD_ZH.md"
+  ],
+  "upstream_commit": "ad814ad712698feffc099425c1bbc8e79be32475",
+  "upstream": {
+    "MAPPING.json": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/MAPPING.json",
+      "bytes": 261403,
+      "sha256": "f01eab5190e4ce0cb02c93e6f3cdd02776dae1f02f566969fc92e2e2d05067e5"
+    },
+    "PROBLEM_IDENTITY.json": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/PROBLEM_IDENTITY.json",
+      "bytes": 21813,
+      "sha256": "72b0e6853dd5fe69ee38b3f94699781916d42ac3741851c87557296ee43ab5ed"
+    }
+  },
+  "asset_contract": {
+    "path": "experiments/multimodal_output_portfolio/control_20261219/actor_budget_boundary_v1/INPUT_CONTRACT.json",
+    "bytes": 59139,
+    "sha256": "34aa0d820be9c6f8ba677e422ab4e13e241c6f5e7cce3cb621ed00f82d28be97"
+  },
+  "assets": [
+    "sources/interval.py",
+    "sources/legacy_model.py",
+    "train/floors.json",
+    "train/current/interval_input.json",
+    "train/current/interval.json",
+    "train/current/tree_00.json",
+    "train/current/tree_00.payloads.bin",
+    "train/current/tree_01.json",
+    "train/current/tree_01.payloads.bin",
+    "train/current/tree_02.json",
+    "train/current/tree_02.payloads.bin",
+    "train/current/tree_03.json",
+    "train/current/tree_03.payloads.bin",
+    "train/current/tree_04.json",
+    "train/current/tree_04.payloads.bin",
+    "train/current/tree_05.json",
+    "train/current/tree_05.payloads.bin",
+    "train/current/tree_06.json",
+    "train/current/tree_06.payloads.bin",
+    "train/current/tree_07.json",
+    "train/current/tree_07.payloads.bin"
+  ],
+  "variants": [
+    "free_root_public_history",
+    "fixed_root_public_history",
+    "fixed_root_actor_input"
+  ],
+  "unchanged_problem": {
+    "generator": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+    "original_floor_checkpoint": "95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2",
+    "conditional_quality_floors": 32,
+    "root_prior": "1/8",
+    "eta": 1,
+    "continuation": 0,
+    "minimum_action_mass": "1/16",
+    "variables": 360,
+    "original_equalities": 112,
+    "original_inequalities": 392,
+    "leaves": 584
+  },
+  "linprog_options": {
+    "presolve": true,
+    "primal_feasibility_tolerance": 1e-09,
+    "dual_feasibility_tolerance": 1e-09,
+    "time_limit": 30,
+    "maxiter": 10000,
+    "threads": 1,
+    "disp": true
+  },
+  "fixed_work": {
+    "solver_calls": 3,
+    "rational_bits": 4096,
+    "baseline_interval_recomputations": 1,
+    "unique_exp_coefficients_at_most": 584,
+    "interval_grid_bits": 192,
+    "exp_degree": 40,
+    "log_terms": 96,
+    "primal_recovery_variant": "fixed_root_public_history",
+    "active_normalized_row_absolute_threshold": 1e-08,
+    "exact_block_rref_attempts_at_most": 8,
+    "D16_rounding_attempts_if_exact_primal_passes": 1,
+    "finite_analytic_fixture_tables": 1365,
+    "corrupt_dual_controls": 2,
+    "automatic_retries": 0
+  },
+  "resource_limits": {
+    "platform": "Linux",
+    "total_wall_seconds": 300,
+    "external_launcher_timeout_seconds": 330,
+    "address_space_bytes": 2147483648,
+    "cpu_soft_seconds": 300,
+    "cpu_hard_seconds": 301,
+    "affinity_cpus": 1,
+    "thread_environment": "all six explicitly set to 1 before SciPy import",
+    "thread_observations": "before/after import and after each solve; not peak proof",
+    "file_bytes": 16777216,
+    "total_output_bytes": 67108864
+  },
+  "resource_preference": {
+    "first": "normal Colab/Kaggle discovery",
+    "observed_colab": "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING; ownership/idle unproven; no bind/reset/release",
+    "observed_kaggle": "three configured accounts HTTP_ERROR",
+    "evidence": [
+      "../runtime_observations/COLAB_BINDING_FOLLOWUP.json",
+      "../runtime_observations/OBSERVATIONS.json"
+    ],
+    "fallback": "already available local NumPy/SciPy; no new ROG/Torch setup"
+  },
+  "artifact_directory": "actual_local_v1",
+  "rerun_policy": "directory creation is exclusive; retain all failed/unknown originals, no scientific retry",
+  "interpretation": {
+    "A": "upper bound for feasible fixed-generator shared actor-only 115-parameter class",
+    "B": "fixed-root lawful-public-history oracle isolates root restriction",
+    "C": "fixed-root actual-22-F32-input oracle only; not a free-root 115-parameter upper bound",
+    "alias_gap": "requires a verified B primal cost upper strictly below C dual cost lower; upper-bound differences alone prove no loss",
+    "D16_witness": "abstract legal count table only, never a shared-weight or actual F32 forward claim",
+    "unknown_primal": "keep strict dual upper bound; do not relax floors or retry recovery"
+  },
+  "excluded": [
+    "dev reads",
+    "new NN candidate search",
+    "actor/model/codec forward",
+    "checkpoint writes/adoption",
+    "generator changes",
+    "floor reset/epsilon relaxation",
+    "generic FBSDE or shared-NN global optimum claims"
+  ]
+}
