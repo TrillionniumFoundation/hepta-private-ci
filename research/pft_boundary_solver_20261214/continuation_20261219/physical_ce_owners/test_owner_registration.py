@@ -11,7 +11,7 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 TRANSPORT = HERE.parent / "physical_ce_transport"
-NEW_OWNER = "colab:pft-ce-ray-53fa14228509-cloud-v2"
+NEW_OWNER = "colab:pft-ce-ray-53fa14228509-cloud-v3"
 
 
 def canonical(value):
@@ -72,18 +72,18 @@ class OwnerRegistrationTests(unittest.TestCase):
             self.assertEqual(set(path.name for path in output.iterdir()),
                              {"RUN.json", "PROBLEM.json", "round_000_request.json"})
 
-    def test_old_v2_rejects_same_new_pair_before_creating_controller(self):
+    def test_old_v3_rejects_same_new_pair_before_creating_controller(self):
         with tempfile.TemporaryDirectory(prefix="pft_owner_old_contract_") as temporary:
             completed, output = invoke_init(Path(temporary).resolve(),
-                HERE / "version_history/v2",
-                TRANSPORT / "version_history/v5/verified_entry.py", NEW_OWNER)
+                HERE / "version_history/v3",
+                TRANSPORT / "version_history/v6/verified_entry.py", NEW_OWNER)
             self.assertEqual(completed.returncode, 1)
             self.assertTrue(completed.stderr.endswith(b"ValueError: unregistered owner pair\n"))
             self.assertFalse(output.exists())
 
     def test_new_protocol_does_not_alias_old_or_unknown_cloud_origins(self):
-        for owner in ("colab:pft-ce-ray-53fa14228509-cloud-v1",
-                      "colab:pft-ce-ray-53fa14228509-cloud-v3"):
+        for owner in ("colab:pft-ce-ray-53fa14228509-cloud-v2",
+                      "colab:pft-ce-ray-53fa14228509-cloud-v4"):
             with self.subTest(owner=owner), tempfile.TemporaryDirectory(prefix="pft_owner_bad_contract_") as temporary:
                 completed, output = invoke_init(Path(temporary).resolve(), HERE,
                                                  TRANSPORT / "verified_entry.py", owner)
