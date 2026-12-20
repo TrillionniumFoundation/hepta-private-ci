@@ -117,6 +117,25 @@ NDU 实际改变 370,852 个 logits，conditional NLL 改变 370,851 个。训�
 
 真实文本 decoder 的另一条执行证据见 [Colab T4 96 次约束生成](../generative_controller/constrained_generation_v2/RESULTS_ZH.md)：96 条原始 token/字节输出全部满足公开 mask，模型权重未更新；生成、准备和 actor 总成本分别保留。[独立语义评分](../generative_controller/constrained_generation_v2/semantic_scores/RESULTS_ZH.md) 得到整句正确 0/96、开发测试切分缺字正确率 5.7705%。约 0.60 的 byte edit quality 含已知输入字符的贡献，不能解释为 60% 的缺字恢复。该实验使用此前的 96 个开发输入，与本节新增参与者的有限模型检验分开；其局部 FSA 也不等同于完整条件桥。
 
+### 已完成的 Qwen 前视引导对照
+
+随后保持同一 Qwen 权重、96 个公开输入、prompt、每例 seed 和采样配置，用三个固定有限生成器的绝对后向 log h 引导实际 token logits。全部 288 条原始输出在评分前推送封存到 `b6792d5e9a3eb80d05230905e84bbeba87567fb0`。每步把候选 token 的完整字节推进位置和上下文，使用 `T log h` 后再应用温度与 top-k/top-p；它近似未来约束信息，不是 Qwen 自身的精确条件律。
+
+| 开发测试切分，32 个上下文 | 平均缺字正确率 | 经验 CE，rho=2、fee=0 | 整句正确 |
+|---|---:|---:|---:|
+| v2 局部 FSA，跨运行参考 | 5.7705% | 0.0465536924 | 0 / 32 |
+| v3 初始计数 guide | 16.1392% | 0.1308021076 | 0 / 32 |
+| v3 NLL guide | 18.3498% | 0.1437236204 | 0 / 32 |
+| v3 NDU guide | 20.3215% | 0.1607816788 | 0 / 32 |
+
+同一次 v3 运行的 NDU−NLL 缺字正确率差为 +1.9717 个百分点，CE 差 +0.0170580584；32 例只有 2 胜、29 平、1 负，P17 下降、P29 不变。全三臂 288 条输出整句正确数仍为零。该增益来自已训练有限 guide 对冻结神经 decoder 的引导，Qwen 权重没有更新；一次已复用开发 cohort 的输出不能提供未知总体优势。
+
+真实 T4 gate 通过；独立重建全部原始 token 字节及 5,608 个路径上的 current/selected-next log h，最大差 4.27e−14。共 20,079 个输入 token、2,804 个输出 token；generation wall 129.2414 秒，preparation wall 151.1346 秒，完整 actor wall 497.9732 秒。前两者是 actor 总量中的阶段，不能再次相加到总量；固定臂执行顺序的 wall 差不能作为算法速度因果结论。云计算和收回均成功，所分配 runtime 已释放。
+
+![Guided Qwen quality, participant tradeoffs and observed work](../generative_controller/guided_generation_v3/plots/Guided_Qwen_Results_20261219.svg)
+
+见 [v3 执行及成本](../generative_controller/guided_generation_v3/RESULTS_ZH.md)、[完整语义评分](../generative_controller/guided_generation_v3/semantic_scores/results/RESULTS_ZH.md) 与 [最终成本对账](../generative_controller/guided_generation_v3/semantic_scores/results/COST_RECONCILIATION.json)。actor 指标在执行前冻结；独立评分细则在 dispatch 后、读取新输出之前冻结，后者明确属于 pre-read。
+
 ## 复现与原始权重
 
 核心依赖 Python 3 和 NumPy 2.3.5；绘图另需 Matplotlib。所有模型和输出身份由 [run/FIXED_BEFORE_SCORING.json](run/FIXED_BEFORE_SCORING.json) 固定，最初源文件身份由 [SOURCE_FREEZE.json](SOURCE_FREEZE.json) 固定。
