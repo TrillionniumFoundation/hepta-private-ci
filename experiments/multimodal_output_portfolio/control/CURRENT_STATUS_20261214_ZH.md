@@ -94,6 +94,8 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 
 18. [原有理32底线的精确分母桥](continuation_20261217/rational32_denominator_bridge_v1/RATIONAL32_DENOMINATOR_BRIDGE_ZH.md)及[独立数学/保存数据审阅](continuation_20261217/rational32_denominator_bridge_v1/PEER.md)完成：每行D≤2^96、i128分子配原物理Q16，E=Σp a、N=E−65536b、分母65536D精确保留，不舍回Q32。当前两目录的实际全部suffix集合共用62位最小D，固定H2/D16加1/8初态混合有75位充分D；当前16个image/video等号的逐叶Q32误拒反例已精确复算。作者302项与独立13763项/140组全部保存，ROOT核完整账与边界；该域不覆盖任意连续策略/隐藏后验/改生成器。[Rational32新Rust局部接口](continuation_20261217/rational32_monotone_step_v1/ROOT_REVIEW_ZH.md)已在全文双审后应用：226行core、383行十叶测试、lib六行导出；原native先验、原receipt/四None/DENY_ALL、公共别名与原continuation、μ0/Γ0义务均保留。ROOT18项文本/整数核和peer132项核完成；新工程门待实际运行，将保旧55+新10共65必需叶，旧194测试不扩大到新接口。
 
+19. [固定677d同CE公共历史组合松弛](continuation_20261217/fixed677d_same_ce_occupancy_v1/SAME_CE_OCCUPANCY_PROTOCOL.md)完成183行推导与完整固定映射：360变量、72flow+40公共别名等式、360最小概率质量+32原质量底线不等式，全部73叶/context及原Q32共同中心保留。ROOT直接原XZ八树独立5606核、作者5167核、peer2877结构核及原baseline全行验算均通过；24等号/8audio正余量不变。还发现72决策发生只有40组保存actor输入，少于64组公共history，已另行源级审阅更紧松弛；原矩阵不静默修改。当前exp/log/优化上界与新actor尚未执行，不能把已建矩阵叫全局最优解。
+
 ## 云资源与执行事实
 
 本次终端消元V2已通过HeptaRuntime实际分配并运行Colab标准CPU：request `ndu-public-history-flow-lp-colab-20261218-v2`，adapter `511718f4-6b56-4ee3-a195-95c2fd890c1f`，COLLECTED且release confirmed。旧Colab/Kaggle失败各保留当时原件，不能用旧状态代替新的可用性事实。

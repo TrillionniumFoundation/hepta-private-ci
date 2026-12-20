@@ -1,0 +1,317 @@
+{
+  "schema": "hepta.fixed677d-occupancy-lp.independent-peer-checks.v1",
+  "scope": "Static mathematics and exact saved-matrix arithmetic; no model, codec, exp/log, optimizer, H, AST, CI, ref.",
+  "sources": {
+    "proof": {
+      "git_blob": "3f26c003ecdcfe0d1599a4c59582eb2316082b94",
+      "bytes": 12763,
+      "sha256": "9c21d2bab85cb1ffecb13f6c31b41128c3214c5aa757bd227d2c4299e856c566",
+      "lf_lines": 183
+    },
+    "matrix": {
+      "git_blob": "65a2eaf2c33de1966550cf7c0e3637001e1339d6",
+      "bytes": 261403,
+      "sha256": "f01eab5190e4ce0cb02c93e6f3cdd02776dae1f02f566969fc92e2e2d05067e5",
+      "lines": 1
+    },
+    "actual_interval": {
+      "git_blob": "ea858d5db9ee87d40e69c72cdadef427bd39c784",
+      "bytes": 1400,
+      "sha256": "3169ae2efc665aa76467292fe8291ed5e1195bceb935cfdf9d11cc0920555bd1",
+      "lf_lines": 1
+    },
+    "original_floors": {
+      "git_blob": "9f25a11a0e0d1a8afb095de0cc92a9ab815aa225",
+      "bytes": 5042,
+      "sha256": "ccbb363e927a6c771618995072bc3577791f3097e1ef7e072ff5de5c4c5ad273",
+      "lf_lines": 1
+    },
+    "recovery_quality": {
+      "git_blob": "781de3db4ea14e23226ce5e933656cdaec16e2c9",
+      "bytes": 31780,
+      "sha256": "b71d16562c59a7ada34b606ce1b22bd86027080c37c50abc5aa395c7644cb252",
+      "lf_lines": 1
+    },
+    "reconstructed_strict_input": {
+      "bytes": 48597,
+      "git_blob": "8b2609eb5a586fafda07e3a815b60faf3ea3606c",
+      "sha256": "138fa8452e2f35806d531aaf98e0a0739331de7cea5a91dd17b6d6edcea5aed6"
+    },
+    "proof_original": {
+      "git_blob": "8f374f8efeffd11b7037cd6cf05f01d0a7f926da",
+      "bytes": 12688,
+      "sha256": "4659e481db812c2b20b1aaf8360bf7aaad3f62385e87d1fd4f976d28ad88131d",
+      "lf_lines": 183
+    },
+    "proof_delta": {
+      "git_blob": "882a3c641388ae3edb09876a898066ec265b707d",
+      "bytes": 843,
+      "sha256": "df6af48af453012752dc1ab5b7cf53c7ab6045797097165d9c1a019bc5343996",
+      "lf_lines": 23
+    }
+  },
+  "structural": {
+    "passed": 2877,
+    "failed": 0,
+    "variables": 360,
+    "flow_rows": 72,
+    "alias_rows": 40,
+    "minmass_rows": 360,
+    "quality_rows": 32,
+    "quality_rows_rebuilt_from_leaf_coefficients": 32,
+    "leaves": 584,
+    "layer_counts": {
+      "root": 8,
+      "first": 64,
+      "second": 512
+    },
+    "baseline_integer_count_total": 8192,
+    "objective_exp_symbol_terms": 584
+  },
+  "baseline": "{\n  \"schema\": \"hepta.fixed677d-LP.peer-baseline-data-checks.v1\",\n  \"matrix_pin\": {\n    \"git_blob\": \"65a2eaf2c33de1966550cf7c0e3637001e1339d6\",\n    \"bytes\": 261403,\n    \"sha256\": \"f01eab5190e4ce0cb02c93e6f3cdd02776dae1f02f566969fc92e2e2d05067e5\",\n    \"lines\": 1\n  },\n  \"exact_equalities_passed\": 112,\n  \"exact_greater_equal_passed\": 392,\n  \"quality_rows_compared_to_original_kappa_and_recovery\": 32,\n  \"leaf_conditioned_mass_one\": 8,\n  \"leaf_quality_means_compared\": 32,\n  \"exp_symbol_chance_prior_terms\": 584,\n  \"E_nonzero\": 504,\n  \"F_nonzero\": 1992,\n  \"quality_slacks\": [\n    {\n      \"context\": 0,\n      \"modality\": 0,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 0,\n      \"modality\": 1,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 0,\n      \"modality\": 2,\n      \"slack\": [\n        \"879073\",\n        \"91623172800000\"\n      ]\n    },\n    {\n      \"context\": 0,\n      \"modality\": 3,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 1,\n      \"modality\": 0,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 1,\n      \"modality\": 1,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 1,\n      \"modality\": 2,\n      \"slack\": [\n        \"54555673\",\n        \"1759164917760000\"\n      ]\n    },\n    {\n      \"context\": 1,\n      \"modality\": 3,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 2,\n      \"modality\": 0,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 2,\n      \"modality\": 1,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 2,\n      \"modality\": 2,\n      \"slack\": [\n        \"86918653\",\n        \"4397912294400000\"\n      ]\n    },\n    {\n      \"context\": 2,\n      \"modality\": 3,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 3,\n      \"modality\": 0,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 3,\n      \"modality\": 1,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 3,\n      \"modality\": 2,\n      \"slack\": [\n        \"15436913\",\n        \"549739036800000\"\n      ]\n    },\n    {\n      \"context\": 3,\n      \"modality\": 3,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 4,\n      \"modality\": 0,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 4,\n      \"modality\": 1,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 4,\n      \"modality\": 2,\n      \"slack\": [\n        \"178246453\",\n        \"2931941529600000\"\n      ]\n    },\n    {\n      \"context\": 4,\n      \"modality\": 3,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 5,\n      \"modality\": 0,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 5,\n      \"modality\": 1,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 5,\n      \"modality\": 2,\n      \"slack\": [\n        \"14083037\",\n        \"195462768640000\"\n      ]\n    },\n    {\n      \"context\": 5,\n      \"modality\": 3,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 6,\n      \"modality\": 0,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 6,\n      \"modality\": 1,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 6,\n      \"modality\": 2,\n      \"slack\": [\n        \"182505007\",\n        \"2931941529600000\"\n      ]\n    },\n    {\n      \"context\": 6,\n      \"modality\": 3,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 7,\n      \"modality\": 0,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 7,\n      \"modality\": 1,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    },\n    {\n      \"context\": 7,\n      \"modality\": 2,\n      \"slack\": [\n        \"246280667\",\n        \"8795824588800000\"\n      ]\n    },\n    {\n      \"context\": 7,\n      \"modality\": 3,\n      \"slack\": [\n        \"0\",\n        \"1\"\n      ]\n    }\n  ],\n  \"model_codec_exp_log_solver_calls\": 0,\n  \"scope\": \"Provided frozen sparse matrix and fixed saved recovery/floor records only; no optimizer, no re-score or full public-byte regrouping.\"\n}\n",
+  "strict_input": {
+    "independently_rebuilt_bytes": 48597,
+    "hash_matches_actual_interval_input_sha256": true,
+    "computed_git_matches_paper": true,
+    "center_raw": 2662452046,
+    "center_matches_actual_interval": true,
+    "ce_lower_quoted_matches_actual": true,
+    "actual_input_provenance_verified": false,
+    "actual_interval_for_declared_exact_inputs": true,
+    "source_raw_file_retrieved_in_this_peer": false
+  },
+  "mathematical_checks": [
+    {
+      "name": "SAME_CE",
+      "passed": true,
+      "reason": "Fixed eta1/continuation0; global partition mixture before -log; common center once."
+    },
+    {
+      "name": "ALIAS_PROPORTION",
+      "passed": true,
+      "reason": "Complete action/history plus fixed chance and independent policy randomization cancels shared likelihood. Current equal1/2 text branches admit equal raw u; unequal reaches require nu-ratios."
+    },
+    {
+      "name": "ROOT_MASS",
+      "passed": true,
+      "reason": "Each root conditional flow mass1. Prior1/8 is objective only; aliased hidden contexts cannot choose separate policies."
+    },
+    {
+      "name": "MINMASS",
+      "passed": true,
+      "reason": "Root1/16 and child root_action/32 are reach/16, the positive five-action D16 local convex hull."
+    },
+    {
+      "name": "PRIMAL_POLICY",
+      "passed": true,
+      "reason": "Positive reach allows pi=u/reach; equal-reach aliases preserve common policy and full leaf law."
+    },
+    {
+      "name": "QUALITY",
+      "passed": true,
+      "reason": "Original32 rational conditional floors; current24 nonaudio ties and8 positive audio slacks; no Q32quality/canonical-uniform substitution."
+    },
+    {
+      "name": "DUAL",
+      "passed": true,
+      "reason": "lambda>=0, Fu>=f, E^T y+F^T lambda<=cminus imply lowercost b.y+f.lambda."
+    },
+    {
+      "name": "LOG",
+      "passed": true,
+      "reason": "Positive cost lower plus lower log endpoint gives CE upper; subtract current feasible CE lower."
+    },
+    {
+      "name": "POSITIVE_BOUND",
+      "passed": true,
+      "reason": "Every final leaf global mass>=1/(8*16*2*16*2)=1/8192; minimumreward scaled exponential1."
+    },
+    {
+      "name": "SEPARATION",
+      "passed": true,
+      "reason": "Distinct complete roots permit rectangular cost decomposition, not shared115 parameter or averageCE decomposition."
+    },
+    {
+      "name": "QUANTIZATION",
+      "passed": true,
+      "reason": "Two <=2^-33 CE errors give unquantized gain upper enlargement2^-32, unchanged acceptance gate."
+    },
+    {
+      "name": "ATTAINMENT",
+      "passed": true,
+      "reason": "Closed bounded nonempty linear domain attains continuous optimum, not integer/NN guarantee."
+    },
+    {
+      "name": "SCOPE",
+      "passed": true,
+      "reason": "No exp/log/optimizer/candidate/cross-decoder bound; numerical new upper unknown."
+    }
+  ],
+  "negative_reader_history": [
+    {
+      "step": "Fetch strict-input computed Git",
+      "outcome": "GitHub404: first reader missing-content assertion, second explicit NOT_FOUND. Subsequent independent reconstruction matched48597B/computedGit/actual interval SHA. Not source/science failure."
+    },
+    {
+      "step": "Independent root-count follow-up initially guessed P08_25 index2",
+      "outcome": "Assertion rejected own guessed index. Replaced with actual recovery video_id lookup; P08_25 is index3, all eight matrix counts equal saved root_counts and final text. No source/data change."
+    }
+  ],
+  "inherited_not_reperformed": [
+    "Author complete608raw slices/64 full-byte history grouping. We check its conditional-law assumptions and all resulting matrix alias rows, original floor/interval binding; no raw-bundle regrouping or target scoring."
+  ],
+  "unresolved_mathematical_blockers": [],
+  "actual_optimized_upper_bound": null,
+  "actual_new_policy": null,
+  "production_adoption": false,
+  "root_count_narrowing": {
+    "exact_forward_reverse": true,
+    "formula_matrix_unchanged": true,
+    "actual_saved_roots": [
+      {
+        "context": 0,
+        "video_id": "P06_02",
+        "counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ],
+        "saved_counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ]
+      },
+      {
+        "context": 1,
+        "video_id": "P09_01",
+        "counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ],
+        "saved_counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ]
+      },
+      {
+        "context": 2,
+        "video_id": "P14_03",
+        "counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ],
+        "saved_counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ]
+      },
+      {
+        "context": 3,
+        "video_id": "P08_25",
+        "counts": [
+          3,
+          2,
+          3,
+          2,
+          6
+        ],
+        "saved_counts": [
+          3,
+          2,
+          3,
+          2,
+          6
+        ]
+      },
+      {
+        "context": 4,
+        "video_id": "P15_11",
+        "counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ],
+        "saved_counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ]
+      },
+      {
+        "context": 5,
+        "video_id": "P16_02",
+        "counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ],
+        "saved_counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ]
+      },
+      {
+        "context": 6,
+        "video_id": "P12_05",
+        "counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ],
+        "saved_counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ]
+      },
+      {
+        "context": 7,
+        "video_id": "P22_105",
+        "counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ],
+        "saved_counts": [
+          3,
+          2,
+          2,
+          3,
+          6
+        ]
+      }
+    ]
+  }
+}

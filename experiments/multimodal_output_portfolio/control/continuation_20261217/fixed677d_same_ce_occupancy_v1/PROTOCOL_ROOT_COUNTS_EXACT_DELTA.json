@@ -1,0 +1,23 @@
+{
+  "schema": "exact-text-replacement.v1",
+  "before": {
+    "bytes": 12688,
+    "sha256": "4659e481db812c2b20b1aaf8360bf7aaad3f62385e87d1fd4f976d28ad88131d",
+    "git_blob": "8f374f8efeffd11b7037cd6cf05f01d0a7f926da",
+    "lines": 183
+  },
+  "after": {
+    "bytes": 12763,
+    "sha256": "9c21d2bab85cb1ffecb13f6c31b41128c3214c5aa757bd227d2c4299e856c566",
+    "git_blob": "3f26c003ecdcfe0d1599a4c59582eb2316082b94",
+    "lines": 183
+  },
+  "replacements": [
+    {
+      "before": "当前根counts=[3,2,2,3,6]，STOP概率6/16=384/1024。",
+      "after": "tree_00的根counts=[3,2,2,3,6]；八根中P08_25为[3,2,3,2,6]，其余七根为前者，所有根的STOP概率均6/16=384/1024。",
+      "count": 1
+    }
+  ],
+  "reason": "Scope one reported root-count example; frozen matrices, all source data and mathematical formulas unchanged."
+}

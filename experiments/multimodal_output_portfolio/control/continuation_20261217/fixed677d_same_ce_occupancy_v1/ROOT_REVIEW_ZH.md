@@ -1,0 +1,27 @@
+# ROOT审阅：固定677d同CE组合上界的完整矩阵
+
+## 已完成的连接
+
+本包固定677d/c836的生成器、encoder与codec，只把115个共享actor词的策略类放松到完整公共历史上的D16连续凸包。保留H2、每动作最小概率1/16、原32个95899来源有理κ、实际Q32 reward、原费用和八context先验1/8。目标是同一J=a−log Z，先平均指数成本，不能平均八个CE。新F32候选即使后来接受也不会自动改变本包问题。
+
+ROOT全文阅读183行证明、唯一根counts范围修正与独立数学审阅9af446b2502995f74a2c21299e48ebf8fd18d865。原证明只将一个根的counts例句细化为P08_25的不同排列，全部公式/矩阵不变；正逆全字核通过。公开history的比例约束、当前text±等reach特例、连续策略重构、紧可行域和弱对偶方向成立。
+
+## ROOT独立原件复核
+
+另写stdlib/Fraction reader audit_saved_mapping_root.py，直接读完整原failed59 XZ及ZIP的八棵train_candidate树，没有运行作者reader、模型或codec。原XZ/ZIP/逐树SHA、360个occupancy与真实D16 counts逐项相等。全部584叶的路径、chance、reward、四个有理quality、原count/1024质量及全局1/8符号指数项都从原树重新构造。
+
+全部72 flow+40 public-alias等式、360 minmass+32quality不等式的系数/右端与冻结矩阵完整相等；baseline全部112/392行通过，32κ逐项等于原95899文件。当前24个非audio等号、8个audio正余量保留。共5606项独立保存数据检查通过，完整382992B记录与reader保存。它们是数据检查，不是新模型或优化试验。
+
+成员计算Git哈希不表示该成员已经单独create_blob。一次正常成员blob读取404后改从原archive取回；一次字段探查误用nodes，实际字段policy_nodes。这两个读入负记录保留，未改原科学状态。ROOT没有重新读取全部608raw payload以重做公共history字节归并，该项范围来自作者原件核；peer的2877结构核、作者5167检查也分别保留，不与ROOT重复计算成科学样本。
+
+## 新发现与后继
+
+ROOT按原state_f32_hex、remaining_refines和completed_modalities分组，72次decision发生只有40组输入：每context四个首动作各自的± sibling输入相同。公开history则有64组，只有text±原history相同。因此原public-history松弛可能允许现有actor无法区分的策略。这不会使其上界失效，但提示可另建更紧的actor-input松弛。
+
+该新发现已交独立源级/数学审阅，原public-history矩阵不改。须确认实际policy只依赖这些固定输入且没有额外状态/RNG，再利用各sibling在任何策略下reach同为u_root/2增加相等约束。共享115词仍跨输入耦合，不能把任意40行表当作已实现神经策略。
+
+## 数值上界尚待执行
+
+本包没有求exp/log、没有新LP/DP优化、没有新权重或新CE上界。下一冻结程序会先计算严格指数区间，用有限有理非负质量乘子及minmass DP构造原矩阵逐列可验的对偶下界，再由严格log给同CE上界；八根共享累计资源预算。只报告已核的弱界，不能以solver状态宣称全局共享权重最优。
+
+当前真实NN下界与最终上界必须同677d、同目标、同32κ；未量化改善的两侧误差另加2^-32。新encoder/decoder改变时需重建目录或独立模型误差。用户优先Colab/Kaggle的要求保持；现有正常私有输入/远端硬资源接口缺口不能通过改标public绕过。所有新科学执行须有实际回执，队列不算结果。
