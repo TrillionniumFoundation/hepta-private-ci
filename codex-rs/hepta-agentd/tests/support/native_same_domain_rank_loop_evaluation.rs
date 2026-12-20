@@ -44,7 +44,7 @@ pub(super) fn clock() -> TestResult<SelfEvolutionSelectionClockV1> {
         SystemTime::now(),
     )?)
 }
-fn id(value: &str) -> StableId {
+fn id(value: &str) -> TestResult<StableId> {
     evaluation_owners::id(value)
 }
 fn digest(value: &str) -> Digest32 {
@@ -200,11 +200,11 @@ struct Window {
 fn temporal(name: &str, objective: Digest32, before: u64) -> TestResult<TemporalEvaluationPlan> {
     let mut plan = TemporalEvaluationPlan {
         plan_digest: Digest32::ZERO,
-        evaluation_id: id(name),
+        evaluation_id: id(name)?,
         objective_digest: objective,
         fold: TemporalFoldPlan {
             plan_digest: digest(&format!("{name}.fold")),
-            fold_id: id(&format!("{name}.fold")),
+            fold_id: id(&format!("{name}.fold"))?,
             training_watermark: before,
             evaluation_start: before.checked_add(1).ok_or("clock overflow")?,
             minimum_per_action: 2,
@@ -246,7 +246,7 @@ fn window(
         .map(cognitive_action_id)
         .collect::<Result<Vec<_>, _>>()?;
     let mut actions = rank_actions.clone();
-    actions.push(id("abstain"));
+    actions.push(id("abstain")?);
     let reward_action = rank_actions
         .get(reward_index)
         .ok_or("reward outside original context")?
@@ -266,10 +266,10 @@ fn window(
         for replicate in 0..2 {
             let key = format!("{name}.nuisance-{index}-{replicate}");
             training.push(OutcomeTrainingSample {
-                decision_id: id(&format!("{key}.decision")),
-                principal_lineage: id(&format!("{key}.principal")),
-                episode_lineage: id(&format!("{key}.episode")),
-                window_id: id(&format!("{key}.past")),
+                decision_id: id(&format!("{key}.decision"))?,
+                principal_lineage: id(&format!("{key}.principal"))?,
+                episode_lineage: id(&format!("{key}.episode"))?,
+                window_id: id(&format!("{key}.past"))?,
                 action_id: action.clone(),
                 outcome: if action == &reward_action {
                     FixedQ32::ONE
@@ -322,12 +322,12 @@ fn window(
     let zero = ProbabilityQ32::from_raw(0)?;
     for index in 0..ROWS {
         let key = format!("{name}.holdout-{index}");
-        let decision_id = id(&format!("{key}.decision"));
+        let decision_id = id(&format!("{key}.decision"))?;
         targets.push(HeldOutTarget {
             decision_id: decision_id.clone(),
-            principal_lineage: id(&format!("{key}.principal")),
-            episode_lineage: id(&format!("{key}.episode")),
-            window_id: id(name),
+            principal_lineage: id(&format!("{key}.principal"))?,
+            episode_lineage: id(&format!("{key}.episode"))?,
+            window_id: id(name)?,
             decision_at: 0,
             actions: actions.clone(),
         });
@@ -363,7 +363,7 @@ fn window(
         baseline_observations.push(row);
         assignments.push(ClusterAssignment {
             decision_id: decision_id.clone(),
-            cluster_id: id(&format!("{key}.cluster")),
+            cluster_id: id(&format!("{key}.cluster"))?,
         });
         contexts.push(CognitiveRankEvaluationContextV1 {
             decision_id,
@@ -373,7 +373,7 @@ fn window(
     }
     let contexts_digest = cognitive_rank_context_digest_v1(&contexts)?;
     let cross_fold = CrossFoldPlanV1 {
-        plan_id: id(&format!("{name}.plan")),
+        plan_id: id(&format!("{name}.plan"))?,
         claim_scope: EvaluationClaimScopeV1::SystemLongitudinal,
         candidate_id: candidate.artifact_id.clone(),
         baseline_id: baseline.artifact_id.clone(),
@@ -381,7 +381,7 @@ fn window(
         dataset_digest: dataset.snapshot.dataset_digest,
         estimand_digest: digest("same-query-exact-memory-first-context-independent-label.v1"),
         metric_contracts: vec![MetricContractV1 {
-            metric_id: id("first-context-choice"),
+            metric_id: id("first-context-choice")?,
             direction: EvaluationDirectionV1::Maximize,
             safety_floor: Some(FixedQ32::ZERO),
         }],
@@ -389,7 +389,7 @@ fn window(
         simultaneous_comparisons: 1,
         folds: vec![
             CrossFoldPartitionV1 {
-                fold_id: id(&format!("{name}.fold-a")),
+                fold_id: id(&format!("{name}.fold-a"))?,
                 training_principals: training
                     .iter()
                     .map(|r| r.principal_lineage.clone())
@@ -401,23 +401,23 @@ fn window(
                     .map(|r| r.principal_lineage.clone())
                     .collect(),
                 holdout_episodes: targets.iter().map(|r| r.episode_lineage.clone()).collect(),
-                holdout_windows: vec![id(name)],
+                holdout_windows: vec![id(name)?],
                 model_digest: pin(candidate)?.payload_digest,
                 predictions_digest: contexts_digest,
             },
             CrossFoldPartitionV1 {
-                fold_id: id(&format!("{name}.fold-b")),
-                training_principals: vec![id(&format!("{name}.other-trainer"))],
-                training_episodes: vec![id(&format!("{name}.other-past-episode"))],
-                training_windows: vec![id(&format!("{name}.other-past-window"))],
-                holdout_principals: vec![id(&format!("{name}.other-observer"))],
-                holdout_episodes: vec![id(&format!("{name}.other-future-episode"))],
-                holdout_windows: vec![id(other)],
+                fold_id: id(&format!("{name}.fold-b"))?,
+                training_principals: vec![id(&format!("{name}.other-trainer"))?],
+                training_episodes: vec![id(&format!("{name}.other-past-episode"))?],
+                training_windows: vec![id(&format!("{name}.other-past-window"))?],
+                holdout_principals: vec![id(&format!("{name}.other-observer"))?],
+                holdout_episodes: vec![id(&format!("{name}.other-future-episode"))?],
+                holdout_windows: vec![id(other)?],
                 model_digest: pin(candidate)?.payload_digest,
                 predictions_digest: contexts_digest,
             },
         ],
-        final_holdout_window_id: id(name),
+        final_holdout_window_id: id(name)?,
         final_holdout_digest: Digest32::ZERO,
     };
     let timing = Arc::new(Mutex::new(None));
@@ -443,11 +443,11 @@ fn window(
                 baseline_observations,
                 assignments,
                 snapshot_ids: vec![
-                    id("rank-window-a-snapshot"),
-                    id("rank-window-b-snapshot"),
+                    id("rank-window-a-snapshot")?,
+                    id("rank-window-b-snapshot")?,
                     dataset.snapshot.snapshot_id.clone(),
                 ],
-                future_window_ids: vec![id(name), id(other)],
+                future_window_ids: vec![id(name)?, id(other)?],
             },
             contexts,
         }),
@@ -464,13 +464,13 @@ fn window(
     Ok(Window {
         cross_fold,
         roles: vec![MetricRoleContractV2 {
-            metric_id: id("first-context-choice"),
+            metric_id: id("first-context-choice")?,
             role: MetricRoleV2::PrimarySuperiority {
                 minimum_improvement: FixedQ32::ZERO,
             },
         }],
         sources: vec![ProductMetricSourceContractV1 {
-            metric_id: id("first-context-choice"),
+            metric_id: id("first-context-choice")?,
             source: ProductMetricSourceV1::DoublyRobust,
         }],
         candidate_plan,
@@ -612,7 +612,7 @@ pub(super) fn qualify(
         store,
         binding,
         HoldoutWriterFenceV1 {
-            owner_id: id("independent-context-evaluation-owner"),
+            owner_id: id("independent-context-evaluation-owner")?,
             generation: 1,
             lease_digest: digest("same-domain-independent-holdout-lease"),
         },
@@ -715,16 +715,16 @@ pub(super) fn qualify(
         frozen_unix_micros: frozen_at,
         windows: vec![
             ObservedFutureWindowV1 {
-                window_id: id("rank-window-a"),
-                snapshot_id: id("rank-window-a-snapshot"),
+                window_id: id("rank-window-a")?,
+                snapshot_id: id("rank-window-a-snapshot")?,
                 starts_unix_micros: first_times.0,
                 ends_unix_micros: first_times.1,
                 observation_count: ROWS as u64,
                 observed_source_cut: temporal_first.execution_digest,
             },
             ObservedFutureWindowV1 {
-                window_id: id("rank-window-b"),
-                snapshot_id: id("rank-window-b-snapshot"),
+                window_id: id("rank-window-b")?,
+                snapshot_id: id("rank-window-b-snapshot")?,
                 starts_unix_micros: second_times.0,
                 ends_unix_micros: second_times.1,
                 observation_count: ROWS as u64,
@@ -776,7 +776,7 @@ pub(super) fn qualify(
         minimum_future_window_micros: MIN_WINDOW_MICROS,
     };
     let request = SelfEvolutionSelectionRequestV1 {
-        selection_id: id("same-domain-independent-selection"),
+        selection_id: id("same-domain-independent-selection")?,
         predecessor_id: baseline.artifact_id.clone(),
         predecessor_generation: baseline.generation,
         predecessor_artifact_digest: Digest32::of_bytes(&baseline_bytes),

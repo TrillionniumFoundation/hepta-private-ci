@@ -1,5 +1,7 @@
 //! Qualification-only credentials. Reuses native owner fixtures from commit
 //! 0a8153d938270adf6b1c07f272894ce1cae32fd2, with explicit ms/us owner domains.
+use super::TestResult;
+
 use codex_hepta_learning_ledger::*;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::ProbabilityQ32;
@@ -11,8 +13,8 @@ use std::fs::OpenOptions;
 use std::path::Path;
 use std::sync::Arc;
 
-pub(super) fn id(value: &str) -> StableId {
-    StableId::new(value).expect("qualification ID")
+pub(super) fn id(value: &str) -> TestResult<StableId> {
+    Ok(StableId::new(value)?)
 }
 pub(super) fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
@@ -23,6 +25,7 @@ pub(super) struct Signing {
     pub verifier: Arc<LearningEvidenceVerifierV1>,
     pub principals: Vec<AuthenticatedPrincipalV1>,
     keys: [SigningKey; 4],
+    evidence_ids: Vec<StableId>,
     unit: u64,
     pub root: LearningTrustRootV1,
     pub distribution: SignedLearningTrustDistributionV1,
@@ -48,7 +51,7 @@ impl Signing {
         };
         let principal = &self.principals[index];
         let mut evidence = SignedLearningEvidenceV1 {
-            evidence_id: id(&format!("native-evidence-{role:?}")),
+            evidence_id: self.evidence_ids[index].clone(),
             principal_id: principal.principal_id.clone(),
             role,
             trust_digest: self.verifier.trust_digest(),
@@ -65,25 +68,24 @@ impl Signing {
     }
 }
 
-pub(super) fn open_directory(path: &Path) -> File {
+pub(super) fn open_directory(path: &Path) -> TestResult<File> {
     #[cfg(windows)]
     {
         use std::os::windows::fs::OpenOptionsExt;
-        OpenOptions::new()
+        Ok(OpenOptions::new()
             .read(true)
             .write(true)
             .custom_flags(0x0200_0000 | 0x0020_0000)
-            .open(path)
-            .expect("directory")
+            .open(path)?)
     }
     #[cfg(not(windows))]
     {
-        File::open(path).expect("directory")
+        Ok(File::open(path)?)
     }
 }
 
 /// Only independent signing/trust setup. This opens no Ledger or witness.
-pub(super) fn signing(now: u64, unit: u64) -> (ActivatedLearningTrustV1, Signing) {
+pub(super) fn signing(now: u64, unit: u64) -> TestResult<(ActivatedLearningTrustV1, Signing)> {
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
         SigningKey::from_bytes(&[22; 32]),
@@ -97,19 +99,25 @@ pub(super) fn signing(now: u64, unit: u64) -> (ActivatedLearningTrustV1, Signing
         LearningEvidenceRoleV1::Evaluator,
         LearningEvidenceRoleV1::Selector,
     ];
+    let evidence_ids = roles
+        .iter()
+        .map(|role| id(&format!("native-evidence-{role:?}")))
+        .collect::<TestResult<Vec<_>>>()?;
     let principals: Vec<_> = names
         .iter()
         .zip(&keys)
-        .map(|(name, key)| AuthenticatedPrincipalV1 {
-            principal_id: id(name),
-            credential_chain_digest: digest(&format!("{name}-credential")),
-            signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()),
-            scope_digest: digest("native-scope"),
-            authority_epoch: 7,
-            authenticated_at: now - 1_000 * unit,
-            expires_at: now + 600_000 * unit,
+        .map(|(name, key)| {
+            Ok(AuthenticatedPrincipalV1 {
+                principal_id: id(name)?,
+                credential_chain_digest: digest(&format!("{name}-credential")),
+                signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()),
+                scope_digest: digest("native-scope"),
+                authority_epoch: 7,
+                authenticated_at: now - 1_000 * unit,
+                expires_at: now + 600_000 * unit,
+            })
         })
-        .collect();
+        .collect::<TestResult<_>>()?;
     let trust = LearningEvidenceTrustV1 {
         scope_digest: digest("native-scope"),
         objective_digest: digest("native-objective"),
@@ -118,18 +126,20 @@ pub(super) fn signing(now: u64, unit: u64) -> (ActivatedLearningTrustV1, Signing
             .iter()
             .zip(&keys)
             .zip(roles)
-            .map(|((principal, key), role)| TrustedLearningSignerV1 {
-                principal: principal.clone(),
-                controller_id: id(&format!("{}-controller", principal.principal_id.as_str())),
-                verifying_key: key.verifying_key().to_bytes(),
-                roles: vec![role],
-                revoked_at: None,
+            .map(|((principal, key), role)| {
+                Ok(TrustedLearningSignerV1 {
+                    principal: principal.clone(),
+                    controller_id: id(&format!("{}-controller", principal.principal_id.as_str()))?,
+                    verifying_key: key.verifying_key().to_bytes(),
+                    roles: vec![role],
+                    revoked_at: None,
+                })
             })
-            .collect(),
+            .collect::<TestResult<_>>()?,
     };
     let root_key = SigningKey::from_bytes(&[99; 32]);
     let root = LearningTrustRootV1 {
-        root_id: id("native-learning-root"),
+        root_id: id("native-learning-root")?,
         scope_digest: digest("native-scope"),
         verifying_key: root_key.verifying_key().to_bytes(),
         valid_from: now - 10_000 * unit,
@@ -138,7 +148,7 @@ pub(super) fn signing(now: u64, unit: u64) -> (ActivatedLearningTrustV1, Signing
     };
     let mut distribution = SignedLearningTrustDistributionV1 {
         distribution: LearningTrustDistributionV1 {
-            distribution_id: id("native-learning-distribution"),
+            distribution_id: id("native-learning-distribution")?,
             generation: 1,
             effective_at: now - 500 * unit,
             trust,
@@ -148,45 +158,41 @@ pub(super) fn signing(now: u64, unit: u64) -> (ActivatedLearningTrustV1, Signing
         expires_at: now + 600_000 * unit,
         signature: [0; 64],
     };
-    distribution.signature = root_key
-        .sign(&distribution.signing_bytes().expect("distribution"))
-        .to_bytes();
-    let activated =
-        activate_learning_trust(&root, distribution.clone(), None, now).expect("activated trust");
+    distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
+    let activated = activate_learning_trust(&root, distribution.clone(), None, now)?;
     let verifier = Arc::new(activated.verifier().clone());
-    (
+    Ok((
         activated,
         Signing {
             now,
             verifier,
             principals,
             keys,
+            evidence_ids,
             unit,
             root,
             distribution,
         },
-    )
+    ))
 }
 
-pub(super) fn learning(path: &Path, now: u64, unit: u64) -> (LedgerWriter, Signing) {
-    std::fs::create_dir(path).expect("ledger directory");
-    let (activated, signing) = signing(now, unit);
+pub(super) fn learning(path: &Path, now: u64, unit: u64) -> TestResult<(LedgerWriter, Signing)> {
+    std::fs::create_dir(path)?;
+    let (activated, signing) = signing(now, unit)?;
     let create = |name: &str| {
         OpenOptions::new()
             .create_new(true)
             .read(true)
             .write(true)
             .open(path.join(name))
-            .expect("owned file")
     };
     let binding = digest("native-ledger-binding");
-    let ledger = DurableLedger::create(create("ledger"), binding, 64).expect("ledger");
-    let writable = LedgerWitnessStore::create(create("witness"), binding).expect("witness");
+    let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
+    let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
     let witness = writable;
-    let parent = open_directory(path);
-    let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)
-        .expect("sole writer");
-    (writer, signing)
+    let parent = open_directory(path)?;
+    let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
+    Ok((writer, signing))
 }
 
 impl Signing {
@@ -210,21 +216,21 @@ impl Signing {
     }
 }
 
-pub(super) fn decision(name: &str) -> ProductionDecisionV2 {
-    let candidates = vec![id("read"), id("abstain")];
-    ProductionDecisionV2 {
-        record_id: id(&format!("{name}.decision")),
-        episode_id: id(&format!("{name}.episode")),
+pub(super) fn decision(name: &str) -> TestResult<ProductionDecisionV2> {
+    let candidates = vec![id("read")?, id("abstain")?];
+    Ok(ProductionDecisionV2 {
+        record_id: id(&format!("{name}.decision"))?,
+        episode_id: id(&format!("{name}.episode"))?,
         run_snapshot_digest: digest("native-run-snapshot"),
         objective_digest: digest("native-objective"),
         policy_digest: digest("native-policy"),
         candidate_ids: candidates.clone(),
-        selected_candidate_id: id("read"),
+        selected_candidate_id: id("read")?,
         selected_propensity: ProbabilityQ32::ONE,
         completeness: CandidateSetCompletenessReceiptV1 {
-            set_id: id(&format!("{name}.candidate-set")),
+            set_id: id(&format!("{name}.candidate-set"))?,
             state_digest: digest("native-state"),
-            generator_id: id("generator"),
+            generator_id: id("generator")?,
             generator_code_digest: digest("native-generator-code"),
             grammar_digest: digest("native-grammar"),
             hard_filter_digest: digest("native-hard-filter"),
@@ -236,5 +242,5 @@ pub(super) fn decision(name: &str) -> ProductionDecisionV2 {
             complete_for_generator: true,
         },
         support_digest: digest("original-production-support"),
-    }
+    })
 }

@@ -75,8 +75,8 @@ fn current_view(
     let now = crate::now_pair()?.0;
     let key = SigningKey::from_bytes(&[23; 32]);
     let verifying_key = key.verifying_key().to_bytes();
-    let signer_id = owners::id("evaluated-read-ranker-current-signer");
-    let registry_id = owners::id("evaluated-read-ranker-registry");
+    let signer_id = owners::id("evaluated-read-ranker-current-signer")?;
+    let registry_id = owners::id("evaluated-read-ranker-registry")?;
     let scope = owners::digest("evaluated-read-ranker-current-scope");
     let signer = TrustedArtifactSignerV1 {
         signer_id: signer_id.clone(),
@@ -161,15 +161,15 @@ pub(super) fn prepare(
     assert_ne!(actions[0], actions[1]);
     let (_, micros) = crate::now_pair()?;
     let (mut writer, signing) =
-        owners::learning(&root.join("historical-training-owner"), micros, 1_000);
+        owners::learning(&root.join("historical-training-owner"), micros, 1_000)?;
     let mut predecessor = Digest32::ZERO;
     let mut samples = Vec::new();
     for (index, action) in actions.iter().enumerate() {
         for replicate in 0..2 {
             let name = format!("ranked-memory-{index}-{replicate}");
-            let mut decision = owners::decision(&name);
+            let mut decision = owners::decision(&name)?;
             decision.candidate_ids = actions.clone();
-            decision.candidate_ids.push(owners::id("abstain"));
+            decision.candidate_ids.push(owners::id("abstain")?);
             decision.selected_candidate_id = action.clone();
             decision.completeness.candidate_count = decision.candidate_ids.len().try_into()?;
             decision.completeness.candidates_digest =
@@ -188,8 +188,8 @@ pub(super) fn prepare(
                 FixedQ32::ONE
             };
             let outcome = AuthenticatedOutcomeV1 {
-                record_id: owners::id(&format!("{name}.outcome-record")),
-                outcome_id: owners::id(&format!("{name}.outcome")),
+                record_id: owners::id(&format!("{name}.outcome-record"))?,
+                outcome_id: owners::id(&format!("{name}.outcome"))?,
                 episode_id: decision.episode_id,
                 observer: signing.principals[1].clone(),
                 observed_at: Some(micros - 20_000),
@@ -213,7 +213,7 @@ pub(super) fn prepare(
                 writer.append_outcome(appended.chain_digest, outcome, &signed, micros)?;
             predecessor = observed.chain_digest;
             samples.push(TabularOperatorSampleV1 {
-                sample_id: owners::id(&format!("{name}.sample")),
+                sample_id: owners::id(&format!("{name}.sample"))?,
                 sensor_id: sensor.clone(),
                 action_id: action.clone(),
                 target: value,
@@ -222,7 +222,7 @@ pub(super) fn prepare(
         }
     }
     let plan = DatasetFreezePlanV2 {
-        snapshot_id: owners::id("evaluated-read-ranker-dataset"),
+        snapshot_id: owners::id("evaluated-read-ranker-dataset")?,
         objective_digest: owners::digest("native-objective"),
         inclusion_policy_digest: owners::digest("ranked-memory-independent-control"),
     };
@@ -235,8 +235,8 @@ pub(super) fn prepare(
     // either physical request. It never writes either live product ledger.
     drop(writer);
     let model = fit_tabular_operator_strict_v2(TabularOperatorPlanV1 {
-        artifact_id: owners::id("physical-evaluated-memory-ranker"),
-        producer_id: owners::id("ranked-memory-fixture-trainer"),
+        artifact_id: owners::id("physical-evaluated-memory-ranker")?,
+        producer_id: owners::id("ranked-memory-fixture-trainer")?,
         generation: Generation::new(body_generation)?,
         objective_digest: owners::digest("native-objective"),
         dataset_digest: dataset.snapshot.dataset_digest,
@@ -272,7 +272,7 @@ pub(super) fn prepare(
         content_digest: Digest32::of_bytes(baseline_bytes),
         objective_digest: model.objective_digest,
         support_digest: model.dataset_digest,
-        producer_id: owners::id("independent-baseline-fixture"),
+        producer_id: owners::id("independent-baseline-fixture")?,
         compatibility_digest: owners::digest("ranker-consumer-v1"),
         encoded_size_bytes: u64::try_from(baseline_bytes.len())?,
     };
@@ -290,7 +290,7 @@ pub(super) fn prepare(
     };
     let mut registry = ArtifactRegistry::new();
     registry.append(ArtifactEvent::Register {
-        event_id: owners::id("register-ranker-baseline"),
+        event_id: owners::id("register-ranker-baseline")?,
         manifest: baseline.clone(),
     })?;
     write_candidate_payload(
@@ -301,7 +301,7 @@ pub(super) fn prepare(
     )?;
     let predecessor_head = registry.snapshot().head_digest;
     registry.append(ArtifactEvent::Register {
-        event_id: owners::id("register-evaluated-ranker"),
+        event_id: owners::id("register-evaluated-ranker")?,
         manifest: manifest.clone(),
     })?;
     let payload_path = root.join("ranker-payload");
