@@ -1404,6 +1404,85 @@ async fn verify_store(pool: &SqlitePool) -> Result<(), DurableOperationError> {
             "foreign key check failed".to_owned(),
         ));
     }
+    let mut tx = pool.begin().await.map_err(sqlx_error)?;
+    verify_ledger_outbox_parity(&mut tx).await?;
+    tx.commit().await.map_err(sqlx_error)
+}
+
+async fn verify_ledger_outbox_parity(
+    tx: &mut Transaction<'_, Sqlite>,
+) -> Result<(), DurableOperationError> {
+    let missing_outbox = sqlx::query(
+        "SELECT l.scope_id, l.operation_id
+         FROM operation_ledger l
+         LEFT JOIN cross_owner_outbox o
+           ON o.scope_id = l.scope_id AND o.operation_id = l.operation_id
+         WHERE o.operation_id IS NULL
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = missing_outbox {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {scope}/{operation} has no outbox row"
+        )));
+    }
+    let orphan_outbox = sqlx::query(
+        "SELECT o.scope_id, o.operation_id
+         FROM cross_owner_outbox o
+         LEFT JOIN operation_ledger l
+           ON l.scope_id = o.scope_id AND l.operation_id = o.operation_id
+         WHERE l.operation_id IS NULL
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = orphan_outbox {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "outbox {scope}/{operation} has no operation row"
+        )));
+    }
+    let duplicate_outbox = sqlx::query(
+        "SELECT scope_id, operation_id, COUNT(*) AS row_count
+         FROM cross_owner_outbox
+         GROUP BY scope_id, operation_id
+         HAVING COUNT(*) != 1
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = duplicate_outbox {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        let count: i64 = row.try_get("row_count").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {scope}/{operation} has {count} outbox rows"
+        )));
+    }
+    let active_tombstone_collision = sqlx::query(
+        "SELECT l.scope_id, l.operation_id
+         FROM operation_ledger l
+         JOIN operation_tombstones t
+           ON t.scope_id = l.scope_id AND t.operation_id = l.operation_id
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = active_tombstone_collision {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {scope}/{operation} exists in both active and retired identity sets"
+        )));
+    }
     Ok(())
 }
 

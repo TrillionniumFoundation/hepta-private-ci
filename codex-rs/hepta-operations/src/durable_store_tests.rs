@@ -683,3 +683,40 @@ async fn retirement_cutoff_range_never_retires_pending_work_or_relaxes_batch_lim
 #[cfg(unix)]
 #[path = "durable_dispatch_tests.rs"]
 mod final_entry;
+
+#[tokio::test]
+async fn reopen_rejects_ledger_outbox_parity_loss() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("operations.sqlite3");
+    let operation = intent(b"parity tamper");
+    let store = DurableOperationStore::open(&path).await.expect("open");
+    store.prepare_intent(&operation).await.expect("prepare");
+    store.close().await;
+
+    let pool = crate::sqlite::open_durable_pool(&path)
+        .await
+        .expect("raw open");
+    sqlx::query("DROP TRIGGER cross_owner_outbox_active_no_delete")
+        .execute(&pool)
+        .await
+        .expect("drop delete guard");
+    sqlx::query("DELETE FROM cross_owner_outbox")
+        .execute(&pool)
+        .await
+        .expect("delete outbox");
+    sqlx::query(concat!(
+        "CREATE TRIGGER cross_owner_outbox_active_no_delete BEFORE DELETE ON cross_owner_outbox\n",
+        "WHEN OLD.state IN ('queued', 'leased')\n",
+        "BEGIN\n",
+        "    SELECT RAISE(ABORT, 'active outbox rows cannot be deleted');\n",
+        "END",
+    ))
+    .execute(&pool)
+    .await
+    .expect("restore delete guard");
+    pool.close().await;
+    assert!(matches!(
+        DurableOperationStore::open(&path).await,
+        Err(DurableOperationError::Corrupt(_))
+    ));
+}
