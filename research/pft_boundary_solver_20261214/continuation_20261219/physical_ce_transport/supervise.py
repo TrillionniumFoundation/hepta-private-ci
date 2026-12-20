@@ -21,10 +21,12 @@ MODULE_CPU = time.process_time()
 PENDING_SIGNAL = None
 PENDING_SIGNAL_COUNT = 0
 HERE = Path(__file__).resolve().parent
-SCIENCE_SHA = "20d94a790c94888dcfd78dd29d7181190499d096ea7f19e5e8f029165d8ae7a6"
+SCIENCE_SHA = "9461236022f28011553490237d133b4f1e342e062c7bc1176f2687f175e95a63"
 SCIENCE_FILES = {"PROTOCOL.json", "build_colab_task.py", "coordinator.py",
                  "owner_worker.py", "prepare_problem.py", "wire.py"}
-TRANSPORT_FILES = {"supervise.py", "verified_entry.py", "PROTOCOL.json"}
+TRANSPORT_FILES = {"supervise.py", "verified_entry.py", "PROTOCOL.json", "v7_history.py",
+                   "history_v6/PROTOCOL.json", "history_v6/SCIENCE_PROTOCOL.json",
+                   "history_v6/RETIREMENT_MANIFEST.json"}
 IDENTITY_FIELDS = ("job_id", "payload_sha256", "endpoint", "kernel_id", "session_id")
 BINDING_FIELDS = ("profile_hash", "endpoint", "kernel_id", "session_id")
 THREADS = {k: "1" for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS")}
@@ -712,6 +714,26 @@ def verify_registered_cpu_binding(create_raw, bind_raw, spec, protocol, predeces
         "bind_wall_seconds": bound["wall_seconds"], "automatic_runtime_replacement": False}
 
 
+def load_registration_history(protocol, expected_source):
+    raw = regular_bytes(HERE / "v7_history.py", 262144)
+    need(sha(raw) == pin(expected_source), "v7_history_source_changed")
+    module = types.ModuleType("_pft_v7_history")
+    module.__file__ = str(HERE / "v7_history.py")
+    exec(compile(raw, module.__file__, "exec"), module.__dict__)
+    return module.admit_history(types.SimpleNamespace(**globals()), protocol, HERE)
+
+
+def verify_current_cpu_binding(create_raw, bind_raw, spec, protocol, history):
+    # Legacy admission is reused with an explicit, immutable previous origin.
+    previous = history["v6"]
+    shadow = {**protocol, "retired_queued_predecessor": {
+        "provision_key": history["v6_spec"]["provision_key"]}}
+    result = verify_registered_cpu_binding(create_raw, bind_raw, spec, shadow, previous)
+    need(all(result["binding"][key] != previous["original_binding"][key]
+             for key in BINDING_FIELDS), "new_cpu_reuses_retired_binding_field")
+    return result
+
+
 def verify_absence(observed, key, previous_binding=None):
     need(observed.get("idempotency_key") == key
          and observed.get("found") is False
@@ -815,8 +837,9 @@ def colab_resource_wrapper(base, source_limit=262144):
 
 
 class Ledger:
-    def __init__(self, root, started):
+    def __init__(self, root, started, cpu_started=None):
         self.root, self.started, self.sequence, self.previous = root, started, 0, None
+        self.cpu_started = MODULE_CPU if cpu_started is None else cpu_started
         self.path = root / "LEDGER.jsonl"
         write_new(self.path, b"")
         (root / "events").mkdir(mode=0o700)
@@ -825,7 +848,7 @@ class Ledger:
         event = {"schema": "pft.physical-ce.transport-event.v1", "sequence": self.sequence,
             "previous_sha256": self.previous, "kind": kind,
             "elapsed_wall_seconds": time.monotonic() - self.started,
-            "supervisor_cpu_seconds": time.process_time() - MODULE_CPU, "data": data}
+            "supervisor_cpu_seconds": time.process_time() - self.cpu_started, "data": data}
         raw = canonical(event)
         write_new(self.root / "events" / ("%05d_%s.json" % (self.sequence, kind)), raw)
         with self.path.open("ab") as stream:
@@ -1068,12 +1091,15 @@ class CommandRunner:
 
 
 class Supervisor:
-    def __init__(self, root, science_root, protocol, transport_manifest, freeze_sha, run_id, runner=None):
+    def __init__(self, root, science_root, protocol, transport_manifest, freeze_sha, run_id, runner=None, chain_clock=None):
         self.root, self.science_root, self.protocol = root, science_root, protocol
         self.transport_manifest, self.freeze_sha, self.run_id = transport_manifest, freeze_sha, run_id
-        self.started = MODULE_STARTED
+        self.started = MODULE_STARTED if chain_clock is None else chain_clock["science_started"]
+        self.cpu_started = MODULE_CPU if chain_clock is None else chain_clock["science_cpu_started"]
         self.deadline = self.started + protocol["bounds"]["overall_wall_seconds"]
-        self.ledger = Ledger(root, self.started)
+        if chain_clock is not None:
+            self.deadline = min(self.deadline, chain_clock["chain_deadline"])
+        self.ledger = Ledger(root, self.started, self.cpu_started)
         self.runner = runner or CommandRunner(root, self.ledger, protocol["bounds"], self.deadline)
         self.binding, self.current_identity, self.cloud_receipts = None, {}, []
         self.nonce = uuid.uuid4().hex
@@ -1189,52 +1215,30 @@ class Supervisor:
     def prepare(self):
         require_running()
         self.sources()
-        prior = self.protocol["retired_queued_predecessor"]
-        failed = self.protocol["failed_controller_predecessor"]
+        history = load_registration_history(self.protocol, self.transport_manifest["files"]["v7_history.py"])
         need(self.run_id == self.protocol["registered_run_id"]
              and str(self.root) == self.protocol["registered_output"]
-             and self.run_id not in (prior["run_id"], failed["run_id"])
-             and str(self.root) not in (prior["run_path"], failed["run_path"]),
+             and self.run_id not in (history["v4"]["run_id"], history["v5"]["run_id"], history["v6"]["run_id"])
+             and str(self.root) != history["v6_spec"]["run_path"],
              "predecessor_run_or_output_reuse")
-        evidence_root = safe_path(prior["evidence_root"])
-        raw = {}
-        for filename in prior["files"]:
-            relative = Path(filename)
-            need(not relative.is_absolute() and ".." not in relative.parts,
-                 "predecessor_evidence_path_unsafe")
-            raw[filename] = regular_bytes(evidence_root / relative, 1048576)
-        admission = verify_retired_queued_predecessor(raw, prior, self.protocol)
         registered = self.protocol["registered_cpu"]
         create_raw = regular_bytes(Path(registered["create"]["path"]), 32768)
         bind_raw = regular_bytes(Path(registered["bind"]["path"]), 32768)
-        registered_admission = verify_registered_cpu_binding(create_raw, bind_raw,
-            registered, self.protocol, admission)
-        failed_root = safe_path(failed["evidence_root"])
-        failed_raw = {}
-        for filename in failed["files"]:
-            relative = Path(filename)
-            need(not relative.is_absolute() and ".." not in relative.parts,
-                 "failed_controller_evidence_path_unsafe")
-            failed_raw[filename] = regular_bytes(failed_root / relative, 1048576)
-        failed_admission = verify_failed_controller_predecessor(failed_raw, failed,
-            self.protocol, admission, registered_admission)
+        registered_admission = verify_current_cpu_binding(create_raw, bind_raw,
+            registered, self.protocol, history)
         owner_registration = verify_science_owner_registration(
             regular_bytes(self.science_root / "PROTOCOL.json", 262144),
             self.science["files"]["PROTOCOL.json"], self.protocol)
         self.registered_binding = registered_admission["binding"]
-        for filename, payload in raw.items():
-            target = self.root / "PREDECESSOR_V4_EVIDENCE" / filename
-            target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-            write_new(target, payload)
-        for filename, payload in failed_raw.items():
-            target = self.root / "PREDECESSOR_V5_EVIDENCE" / filename
+        for filename, payload in history["evidence"].items():
+            target = self.root / "PREDECESSOR_V6_EVIDENCE" / filename
             target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
             write_new(target, payload)
         write_new(self.root / "REGISTERED_CPU_CREATE.json", create_raw)
         write_new(self.root / "REGISTERED_CPU_BIND.json", bind_raw)
-        self.ledger.event("predecessor_undispatched_job_retirement_verified", admission)
-        self.ledger.event("registered_cpu_binding_verified", registered_admission)
-        self.ledger.event("predecessor_failed_controller_stop_verified", failed_admission)
+        self.ledger.event("predecessor_v6_local_retirement_verified", history["v6"])
+        self.ledger.event("historical_cpu_v2_preserved", history["cpu_v2"])
+        self.ledger.event("registered_cpu_v3_binding_verified", registered_admission)
         self.ledger.event("science_owner_registration_verified", owner_registration)
         self.ledger.event("source_admission", {"science": self.science, "transport": self.transport_manifest,
             "bootstrap_chain": self.cli_source(), "local_interpreter": file_record(Path(self.local_python), 134217728)})
@@ -1429,7 +1433,7 @@ class Supervisor:
     def totals(self):
         receipts = self.runner.receipts
         return {"supervisor_session_wall_seconds": time.monotonic() - self.started,
-            "supervisor_cpu_seconds": time.process_time() - MODULE_CPU,
+            "supervisor_cpu_seconds": time.process_time() - self.cpu_started,
             "sum_local_command_wall_seconds": sum(r["cost"]["wall_seconds"] for r in receipts),
             "sum_local_command_cpu_seconds": sum((r["cost"]["cpu_user_seconds"] or 0)
                                                   + (r["cost"]["cpu_system_seconds"] or 0) for r in receipts),
@@ -1474,7 +1478,13 @@ class Supervisor:
             return 2
 
 
-def main():
+def main(argv=None, chain_clock=None):
+    require_running()
+    if chain_clock is not None:
+        need(set(chain_clock) == {"science_started", "science_cpu_started", "chain_deadline"}
+             and all(type(x) in (int, float) and math.isfinite(x) for x in chain_clock.values())
+             and chain_clock["science_started"] <= time.monotonic() < chain_clock["chain_deadline"]
+             and 0 <= chain_clock["science_cpu_started"] <= time.process_time(), "invalid_chain_clock")
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--science-root", required=True)
     parser.add_argument("--out", required=True)
@@ -1482,7 +1492,7 @@ def main():
     parser.add_argument("--transport-freeze-sha256", required=True)
     parser.add_argument("--initial-deployment-receipt")
     parser.add_argument("--initial-deployment-sha256")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     os.umask(0o077)
     for signum in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
         signal.signal(signum, request_stop)
@@ -1501,7 +1511,7 @@ def main():
         need(protocol["scientific_freeze_sha256"] == SCIENCE_SHA
              and Path(protocol["task_root"]) in root.parents, "unregistered_transport_output_or_science")
         supervisor = Supervisor(root, safe_path(args.science_root), protocol, manifest,
-                                args.transport_freeze_sha256, args.run_id)
+                                args.transport_freeze_sha256, args.run_id, chain_clock=chain_clock)
         if args.initial_deployment_receipt or args.initial_deployment_sha256:
             need(args.initial_deployment_receipt and args.initial_deployment_sha256, "deployment_pin_pair_required")
             raw = regular_bytes(args.initial_deployment_receipt, 4194304)
