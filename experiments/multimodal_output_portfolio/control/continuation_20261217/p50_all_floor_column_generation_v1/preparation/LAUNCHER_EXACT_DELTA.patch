@@ -1,0 +1,88 @@
+--- launcher.py
++++ launcher.py
+@@ -11,7 +11,7 @@
+ import sys
+ import time
+ 
+-SCHEMA = 'hepta.fixed677d.cached-breakpoint.local-carrier.v2'
++SCHEMA = 'hepta.fixed677d.p50-all-floor.local-carrier.v1'
+ PYTHON = '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12'
+ FLAGS = ['-I', '-S', '-B', '-u']
+ CHILD_SECONDS, TERM_GRACE, KILL_GRACE, PARENT_SECONDS = 180, 2, 3, 200
+@@ -87,7 +87,7 @@
+ def parent_limits():
+     # The inherited hard limits permit the child to set its separately frozen limits.
+     resource.setrlimit(resource.RLIMIT_AS, (128 << 20, 256 << 20))
+-    resource.setrlimit(resource.RLIMIT_CPU, (20, 161))
++    resource.setrlimit(resource.RLIMIT_CPU, (20, 151))
+     resource.setrlimit(resource.RLIMIT_FSIZE, (2 << 20, 4 << 20))
+     resource.setrlimit(resource.RLIMIT_NOFILE, (32, 32))
+     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+@@ -222,7 +222,9 @@
+     need(names <= set(caps) and 'ARTIFACT_MANIFEST.json' in names, 'declared child prefix')
+     manifest_raw = read_file(root / 'ARTIFACT_MANIFEST.json', caps['ARTIFACT_MANIFEST.json'])
+     manifest = parsed(manifest_raw)
+-    need(manifest['manifest_excludes_itself'] is True, 'child manifest self boundary')
++    need(manifest['schema'] == 'hepta.fixed677d.p50-all-floor-column-generation.v1.artifacts'
++         and manifest['manifest_excludes_itself'] is True
++         and manifest['complete_publication'] is True, 'child manifest schema/self boundary')
+     rows = manifest['files']
+     need(len(rows) == len({r['name'] for r in rows}), 'unique child records')
+     need({r['name'] for r in rows} | {'ARTIFACT_MANIFEST.json'} == names, 'all actual child files')
+@@ -234,18 +236,25 @@
+         need(identity(raw) == {k: row[k] for k in ('bytes', 'sha256', 'computed_git_object')},
+              'child full identity')
+         total += len(raw)
+-    need(total == manifest['total_before_manifest'] and total+len(manifest_raw) <= 4 << 20,
++    need(total == manifest['total_before_manifest'] and total+len(manifest_raw) <= 16 << 20,
+          'child total bytes')
+     result = parsed(read_file(root / 'RESULT.json', caps['RESULT.json']))
+     receipt = parsed(read_file(root / 'RECEIPT.json', caps['RECEIPT.json']))
+-    need(receipt['argv'] == argv[5:] and receipt['exit_code'] == CHILD.returncode, 'actual child argv/exit')
++    need(receipt['argv'] == argv[5:] and receipt['exit_code'] == CHILD.returncode
++         and receipt['source_sha256'] == argv[6] and receipt['input_sha256'] == argv[8],
++         'actual child argv/exit and source/input identity')
++    need(result['status'] == receipt['status'] == manifest['status'], 'same child status')
+     complete = names == set(caps)
+-    if result['status'] == 'BOUNDED_CACHED_BREAKPOINT_MENU_COMPLETE':
+-        need(complete, 'complete scientific menu requires20 originals')
++    if result['status'] == 'EXACT_ALL_ROOTS_CLOSED':
++        need(complete and result['all_roots_exact'] is True and CHILD.returncode == 0,
++             'exact closure requires all21 originals and zero exit')
++    else:
++        need(result['all_roots_exact'] is False and CHILD.returncode != 0,
++             'unknown/invalid is not exact closure')
+     return {'manifest': identity(manifest_raw), 'files': len(names), 'bytes': total+len(manifest_raw),
+-            'all_present_files_SHA_verified': True, 'complete20': complete,
++            'all_present_files_SHA_verified': True, 'complete21': complete,
+             'scientific_status': result['status'], 'all_rational_lower_LPs_closed':
+-            result['all_rational_lower_LPs_closed'], 'not_neural_adoption': True}
++            result['all_roots_exact'], 'not_neural_adoption': True}
+ 
+ 
+ def main():
+@@ -271,7 +280,7 @@
+     spec = parsed(child_input)
+     need(spec['source_sha256'] == run['source']['sha256'] and spec['python'] == PYTHON, 'child binding')
+     caps = spec['output_caps']
+-    need(len(caps) == 20 and sum(caps.values()) <= 4 << 20, 'child declared output budgets')
++    need(len(caps) == 21 and sum(caps.values()) <= 16 << 20, 'child declared output budgets')
+     data = safe_path(run['data_root'])
+     child_out, root = safe_path(run['child_out']), safe_path(run['parent_out'])
+     cwd = safe_path(run['cwd'])
+@@ -287,6 +296,7 @@
+               'parent_self_hard_exit_seconds': PARENT_SECONDS, 'child_wall_timeout': False,
+               'log_overflow': None, 'cleanup_deadline_reached': False,
+               'child_reaped': False, 'child_returncode': None,
++              'child_semantic_status': 'UNKNOWN_UNTIL_COMPLETE_CHILD_MANIFEST',
+               'receipt_precedes_manifest_and_normal_terminal': True}
+     code = 1
+     try:
+@@ -296,6 +306,7 @@
+         report['child_processes_created'] = 1
+         if report['child_reaped']:
+             report['child_artifacts'] = inspect_child(child_out, caps, argv)
++            report['child_semantic_status'] = report['child_artifacts']['scientific_status']
+         code = 0 if (report['child_returncode'] == 0 and report['logs_complete']
+                      and not report['child_wall_timeout'] and not report['cleanup_deadline_reached']) else 1
+     except Exception as exc:

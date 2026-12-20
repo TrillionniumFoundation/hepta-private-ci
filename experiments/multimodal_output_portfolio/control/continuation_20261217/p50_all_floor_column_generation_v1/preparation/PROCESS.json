@@ -1,0 +1,70 @@
+{
+  "actual_child_python_argv_required": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/workspace/scratch/722d298732ac/.audit_tmp/p50_all_floor_column_generation_v1/p50_all_floor_solver.py",
+    "0f127f9bef0c671330e53d48eb0bdc2742a29ba206870f9acce86b25477b5a9b",
+    "/workspace/scratch/722d298732ac/.audit_tmp/p50_all_floor_column_generation_v1/INPUT.json",
+    "f2600d9042a9836479b7f7529fe2d2835e173297a796c71f5526046cbaa9f2d6",
+    "/workspace/scratch/722d298732ac/.audit_tmp",
+    "/workspace/scratch/722d298732ac/.audit_tmp/p50_all_floor_column_generation_v1/actual_local_one"
+  ],
+  "actual_parent_python_argv_required": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/workspace/scratch/722d298732ac/.audit_tmp/p50_all_floor_column_generation_v1/launcher.py",
+    "336fbec150d6cf67e32f8b02144e19ec74a39c51a889c23322bead331ae406f0",
+    "/workspace/scratch/722d298732ac/.audit_tmp/p50_all_floor_column_generation_v1/RUN.json",
+    "a67caf78c9206759039bd34f1550f81eab6127bea235b20047dca60e9a6db026",
+    "one-child"
+  ],
+  "arguments": {
+    "cmd": "exec /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S -B -u /workspace/scratch/722d298732ac/.audit_tmp/p50_all_floor_column_generation_v1/launcher.py 336fbec150d6cf67e32f8b02144e19ec74a39c51a889c23322bead331ae406f0 /workspace/scratch/722d298732ac/.audit_tmp/p50_all_floor_column_generation_v1/RUN.json a67caf78c9206759039bd34f1550f81eab6127bea235b20047dca60e9a6db026 one-child",
+    "login": false,
+    "max_output_tokens": 2000,
+    "shell": "bash",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "yield_time_ms": 1000
+  },
+  "author_executed_candidate": false,
+  "child_phase_wall_seconds": 180,
+  "cleanup_seconds": 5,
+  "input": {
+    "bytes": 6426,
+    "git_blob": "1f228a7e63e9d468874104504a033b0b79709fb0",
+    "path": "/workspace/scratch/722d298732ac/.audit_tmp/p50_all_floor_column_generation_v1/INPUT.json",
+    "sha256": "f2600d9042a9836479b7f7529fe2d2835e173297a796c71f5526046cbaa9f2d6"
+  },
+  "launcher_source": {
+    "bytes": 16165,
+    "git_blob": "be71809d535ae5835b1ba8d7d4a1bd18b795dc11",
+    "path": "/workspace/scratch/722d298732ac/.audit_tmp/p50_all_floor_column_generation_v1/launcher.py",
+    "sha256": "336fbec150d6cf67e32f8b02144e19ec74a39c51a889c23322bead331ae406f0"
+  },
+  "no_cgroup_group_limit_claim": true,
+  "one_parent_plus_one_child": true,
+  "parent_self_hard_exit_seconds": 200,
+  "publication_requires_normal_terminal_and_both_manifests": true,
+  "root_is_only_launcher_and_ref_writer": true,
+  "run": {
+    "bytes": 1752,
+    "git_blob": "e3c0850621a9cee0600db2fb39ab312f88dd90d5",
+    "path": "/workspace/scratch/722d298732ac/.audit_tmp/p50_all_floor_column_generation_v1/RUN.json",
+    "sha256": "a67caf78c9206759039bd34f1550f81eab6127bea235b20047dca60e9a6db026"
+  },
+  "schema": "hepta.fixed677d.p50-all-floor.proposed-local-process.v1",
+  "source": {
+    "bytes": 48415,
+    "git_blob": "b380a46fa9b45a1baf5db4a183c8d9bcb2c85ccd",
+    "path": "/workspace/scratch/722d298732ac/.audit_tmp/p50_all_floor_column_generation_v1/p50_all_floor_solver.py",
+    "sha256": "0f127f9bef0c671330e53d48eb0bdc2742a29ba206870f9acce86b25477b5a9b"
+  },
+  "status": "PREPARED_NOT_EXECUTED",
+  "tool": "exec_command"
+}

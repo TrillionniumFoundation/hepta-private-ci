@@ -1,0 +1,25 @@
+{
+  "base": {
+    "bytes": 48317,
+    "git_blob": "67601167e29f5178ddaeeceb79cc870763a8c827",
+    "lines": 971,
+    "sha256": "e84c6243c49ce1384fa53df177699cea854561f7c1499ed84677ee93e0cb00e4"
+  },
+  "candidate": {
+    "bytes": 48415,
+    "git_blob": "b380a46fa9b45a1baf5db4a183c8d9bcb2c85ccd",
+    "lines": 973,
+    "sha256": "0f127f9bef0c671330e53d48eb0bdc2742a29ba206870f9acce86b25477b5a9b"
+  },
+  "candidate_executed": false,
+  "changes": [
+    {
+      "new": "            self.stream_tails[name] = {\"ends_at_record_boundary\": actual == 0 or tail == b\"\\n\"}\n            if actual and tail != b\"\\n\":\n                raise Unknown(\"incomplete_jsonl_record\")\n",
+      "old": "            self.stream_tails[name] = {\"ends_at_record_boundary\": actual == 0 or tail == b\"\\n\"}\n"
+    }
+  ],
+  "full_forward_reverse_equal": true,
+  "negative_history": "676011 stored a false record-termination flag but did not yet reject it; no version was executed",
+  "schema": "hepta.unique-literal-delta.v1",
+  "scope": "two-line publication guard, all numerical functions unchanged"
+}

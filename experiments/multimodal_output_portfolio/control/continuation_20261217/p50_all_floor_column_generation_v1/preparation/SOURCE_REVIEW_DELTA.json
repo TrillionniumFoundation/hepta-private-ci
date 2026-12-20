@@ -1,0 +1,220 @@
+{
+  "AST_used": false,
+  "base": {
+    "bytes": 43425,
+    "git_blob": "bbcdf48872a6a3a77697693730dccceb4aa855b6",
+    "lines": 893,
+    "sha256": "8797465b8ce3ffdca0c77735669db7bfef360cc4e3637df3dc60f9abc9895b95"
+  },
+  "candidate": {
+    "bytes": 48415,
+    "git_blob": "b380a46fa9b45a1baf5db4a183c8d9bcb2c85ccd",
+    "lines": 973,
+    "sha256": "0f127f9bef0c671330e53d48eb0bdc2742a29ba206870f9acce86b25477b5a9b"
+  },
+  "candidate_executed": false,
+  "changes": [
+    {
+      "new": "import errno\n",
+      "new_end_line0": 2,
+      "new_start_line0": 1,
+      "old": "",
+      "old_end_line0": 1,
+      "old_start_line0": 1
+    },
+    {
+      "new": "    \"checked_fraction_results_total\": 2000000, \"root_fraction_bits\": 1024,\n",
+      "new_end_line0": 22,
+      "new_start_line0": 21,
+      "old": "    \"arithmetic_total\": 2000000, \"root_fraction_bits\": 1024,\n",
+      "old_end_line0": 21,
+      "old_start_line0": 20
+    },
+    {
+      "new": "COUNTERS = {\"pricing_admission_attempts\": 0, \"pricing_verified_saved\": 0,\n            \"pivot_admission_attempts\": 0, \"pivots_verified_saved\": 0, \"new_columns\": 0}\n",
+      "new_end_line0": 32,
+      "new_start_line0": 30,
+      "old": "COUNTERS = {\"pricing_entered\": 0, \"pricing_verified_saved\": 0,\n            \"pivots_entered\": 0, \"pivots_verified_saved\": 0, \"new_columns\": 0}\n",
+      "old_end_line0": 31,
+      "old_start_line0": 29
+    },
+    {
+      "new": "    if OPS > LIMITS[\"checked_fraction_results_total\"]:\n        raise Unknown(\"checked_fraction_result_limit\")\n",
+      "new_end_line0": 61,
+      "new_start_line0": 59,
+      "old": "    if OPS > LIMITS[\"arithmetic_total\"]:\n        raise Unknown(\"arithmetic_limit\")\n",
+      "old_end_line0": 60,
+      "old_start_line0": 58
+    },
+    {
+      "new": "        self.stream_tails = {}\n",
+      "new_end_line0": 179,
+      "new_start_line0": 178,
+      "old": "",
+      "old_end_line0": 177,
+      "old_start_line0": 177
+    },
+    {
+      "new": "        self.meta[name] = {\"bytes\": len(raw), \"sha256\": sha(raw),\n                           \"computed_git_object\": hashlib.sha1(\n                               b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest()}\n",
+      "new_end_line0": 192,
+      "new_start_line0": 189,
+      "old": "        self.meta[name] = {\"bytes\": len(raw), \"sha256\": sha(raw)}\n",
+      "old_end_line0": 188,
+      "old_start_line0": 187
+    },
+    {
+      "new": "        self.meta[name][\"computed_git_object\"] = None\n",
+      "new_end_line0": 207,
+      "new_start_line0": 206,
+      "old": "",
+      "old_end_line0": 202,
+      "old_start_line0": 202
+    },
+    {
+      "new": "        actual_names = {p.name for p in self.root.iterdir()}\n        if actual_names != set(self.meta):\n            raise Unknown(\"unaccounted_output_prefix\")\n",
+      "new_end_line0": 212,
+      "new_start_line0": 209,
+      "old": "",
+      "old_end_line0": 204,
+      "old_start_line0": 204
+    },
+    {
+      "new": "            fd = os.open(self.root / name, os.O_RDONLY | os.O_NOFOLLOW)\n",
+      "new_end_line0": 216,
+      "new_start_line0": 215,
+      "old": "",
+      "old_end_line0": 207,
+      "old_start_line0": 207
+    },
+    {
+      "new": "            try:\n                before = os.fstat(fd)\n                need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1, \"regular own stream\")\n                if before.st_size > self.caps[name]:\n                    raise Unknown(\"actual_stream_cap\")\n                git_digest = hashlib.sha1(b\"blob \"+str(before.st_size).encode()+b\"\\0\")\n                actual, tail = 0, b\"\"\n                while True:\n                    chunk = os.read(fd, 65536)\n                    if not chunk:\n                        break\n                    actual += len(chunk)\n                    if actual > self.caps[name]:\n                        raise Unknown(\"actual_stream_cap\")\n",
+      "new_end_line0": 231,
+      "new_start_line0": 217,
+      "old": "            with (self.root / name).open(\"rb\") as handle:\n                for chunk in iter(lambda: handle.read(65536), b\"\"):\n",
+      "old_end_line0": 210,
+      "old_start_line0": 208
+    },
+    {
+      "new": "                    git_digest.update(chunk)\n                    tail = chunk[-1:]\n                need(actual == before.st_size and stat_key(before) == stat_key(os.fstat(fd)),\n                     \"stream actual bytes and same-fd seven-stat\")\n            finally:\n                os.close(fd)\n            self.meta[name][\"bytes\"] = actual\n",
+      "new_end_line0": 239,
+      "new_start_line0": 232,
+      "old": "",
+      "old_end_line0": 211,
+      "old_start_line0": 211
+    },
+    {
+      "new": "            self.meta[name][\"computed_git_object\"] = git_digest.hexdigest()\n            self.stream_tails[name] = {\"ends_at_record_boundary\": actual == 0 or tail == b\"\\n\"}\n            if actual and tail != b\"\\n\":\n                raise Unknown(\"incomplete_jsonl_record\")\n        self.total = sum(v[\"bytes\"] for v in self.meta.values())\n        if self.total > LIMITS[\"total_output_bytes\"]:\n            raise Unknown(\"actual_total_output_cap\")\n",
+      "new_end_line0": 247,
+      "new_start_line0": 240,
+      "old": "",
+      "old_end_line0": 212,
+      "old_start_line0": 212
+    },
+    {
+      "new": "    prior_manifest = json.loads(raw[\"prior_manifest\"])\n    need(prior_manifest[\"manifest_excludes_itself\"] is True, \"saved prior manifest self boundary\")\n    prior_rows = prior_manifest[\"files\"]\n    need(len(prior_rows) == len({r[\"name\"] for r in prior_rows}), \"unique prior original names\")\n    prior = {r[\"name\"]: r for r in prior_rows}\n    selected = {\"public_mapping\": \"mapping.original.json\", \"exp_cache\": \"exp_cache.original.json\",\n                \"saved_certificates\": \"CERTIFICATES.json\", \"baseline_interval\": \"baseline_interval.original.json\",\n                \"prior_admission\": \"ADMISSION.json\", \"prior_receipt\": \"RECEIPT.json\",\n                \"operator_source\": \"operator.original.py\", \"prior_solver_source\": \"source.original.py\"}\n    for role, name in selected.items():\n        need(name in prior and len(raw[role]) == prior[name][\"bytes\"]\n             and sha(raw[role]) == prior[name][\"sha256\"], \"eight selected originals match prior manifest\")\n    saved_admission = json.loads(raw[\"prior_admission\"])\n    need(saved_admission[\"D\"] == str(D) and saved_admission[\"H\"] == str(H)\n         and saved_admission[\"S\"] == str(S), \"saved denominator identity\")\n    saved_receipt = json.loads(raw[\"prior_receipt\"])\n    need(saved_receipt[\"exit_code\"] == 0\n         and saved_receipt[\"source\"][\"sha256\"] == sha(raw[\"prior_solver_source\"]),\n         \"prior completed carrier/source binding, not a new optimum certificate\")\n",
+      "new_end_line0": 376,
+      "new_start_line0": 357,
+      "old": "",
+      "old_end_line0": 322,
+      "old_start_line0": 322
+    },
+    {
+      "new": "        \"prior_manifest_selected_files_reverified\": 8,\n        \"prior_manifest_all_files_read_here\": False,\n",
+      "new_end_line0": 511,
+      "new_start_line0": 509,
+      "old": "",
+      "old_end_line0": 455,
+      "old_start_line0": 455
+    },
+    {
+      "new": "    if COUNTERS[\"pivot_admission_attempts\"] >= LIMITS[\"pivot_total\"]:\n",
+      "new_end_line0": 659,
+      "new_start_line0": 658,
+      "old": "    if COUNTERS[\"pivots_entered\"] >= LIMITS[\"pivot_total\"]:\n",
+      "old_end_line0": 603,
+      "old_start_line0": 602
+    },
+    {
+      "new": "    COUNTERS[\"pivot_admission_attempts\"] += 1\n    identifier = COUNTERS[\"pivot_admission_attempts\"]\n",
+      "new_end_line0": 662,
+      "new_start_line0": 660,
+      "old": "    COUNTERS[\"pivots_entered\"] += 1\n    identifier = COUNTERS[\"pivots_entered\"]\n",
+      "old_end_line0": 606,
+      "old_start_line0": 604
+    },
+    {
+      "new": "            if COUNTERS[\"pricing_admission_attempts\"] >= LIMITS[\"pricing_total\"]:\n",
+      "new_end_line0": 764,
+      "new_start_line0": 763,
+      "old": "            if COUNTERS[\"pricing_entered\"] >= LIMITS[\"pricing_total\"]:\n",
+      "old_end_line0": 708,
+      "old_start_line0": 707
+    },
+    {
+      "new": "            COUNTERS[\"pricing_admission_attempts\"] += 1\n            query_id = COUNTERS[\"pricing_admission_attempts\"]\n",
+      "new_end_line0": 767,
+      "new_start_line0": 765,
+      "old": "            COUNTERS[\"pricing_entered\"] += 1\n            query_id = COUNTERS[\"pricing_entered\"]\n",
+      "old_end_line0": 711,
+      "old_start_line0": 709
+    },
+    {
+      "new": "        need(sys.version_info[:3] == (3, 12, 16)\n             and Path(sys.executable).resolve() == Path(spec[\"python\"]).resolve()\n             and sys.flags.isolated and sys.flags.no_site\n             and sys.dont_write_bytecode and sys.stdout.write_through,\n             \"fixed Python 3.12.16 isolated no-site no-bytecode unbuffered executable\")\n",
+      "new_end_line0": 865,
+      "new_start_line0": 860,
+      "old": "        need(sys.version_info[:2] == (3, 12) and Path(sys.executable).resolve() == Path(spec[\"python\"]).resolve(),\n             \"fixed Python 3.12 executable\")\n",
+      "old_end_line0": 806,
+      "old_start_line0": 804
+    },
+    {
+      "new": "    except MemoryError:\n        status, reason, exit_code = \"UNKNOWN\", \"resource_memory_exhausted\", 2\n    except OSError as exc:\n        resource_errors = {errno.ENOMEM, errno.EMFILE, errno.ENFILE, errno.EFBIG,\n                           errno.ENOSPC, errno.EDQUOT}\n        if exc.errno in resource_errors:\n            status, reason, exit_code = \"UNKNOWN\", \"resource_OS_error_\"+str(exc.errno), 2\n        else:\n            status, reason, exit_code = \"UNKNOWN\", \"OS_error_\"+str(exc.errno)+\": \"+str(exc)[:384], 2\n    except Invalid as exc:\n        status, reason, exit_code = \"INVALID_INPUT_OR_CERTIFICATE\", str(exc)[:512], 1\n",
+      "new_end_line0": 914,
+      "new_start_line0": 903,
+      "old": "",
+      "old_end_line0": 844,
+      "old_start_line0": 844
+    },
+    {
+      "new": "        status, reason, exit_code = \"UNKNOWN\", type(exc).__name__+\": \"+str(exc)[:512], 2\n",
+      "new_end_line0": 916,
+      "new_start_line0": 915,
+      "old": "        status, reason, exit_code = \"INVALID_INPUT_OR_CERTIFICATE\", type(exc).__name__+\": \"+str(exc)[:512], 1\n",
+      "old_end_line0": 846,
+      "old_start_line0": 845
+    },
+    {
+      "new": "                    \"checked_fraction_results\": OPS, \"explicit_need_calls\": CHECKS, \"current\": CURRENT,\n                    \"counter_excludes_comparisons_constructors_negation_and_IO\": True,\n                    \"saved_jsonl_record_termination\": out.stream_tails,\n",
+      "new_end_line0": 933,
+      "new_start_line0": 930,
+      "old": "                    \"arithmetic_operations\": OPS, \"checks\": CHECKS, \"current\": CURRENT,\n",
+      "old_end_line0": 861,
+      "old_start_line0": 860
+    },
+    {
+      "new": "                    \"completed_roots_with_same_primal_upper_cost\": len(certificates),\n                    \"all_16_same_primal_upper_cost_evaluated\": len(certificates) == 16,\n                    \"new_exp\": 0, \"new_log\": 0,\n",
+      "new_end_line0": 937,
+      "new_start_line0": 934,
+      "old": "                    \"same_primal_upper_cost_evaluated\": True, \"new_exp\": 0, \"new_log\": 0,\n",
+      "old_end_line0": 863,
+      "old_start_line0": 862
+    },
+    {
+      "new": "                    \"argv\": list(sys.argv),\n                    \"complete_before_receipt\": dict(out.meta), \"program_writes_input_files\": False,\n                    \"whole_task_input_postimages_rechecked\": False,\n                    \"input_identity_check_scope\": \"full SHA and same-fd seven-stat at each intake\",\n",
+      "new_end_line0": 951,
+      "new_start_line0": 947,
+      "old": "                    \"complete_before_receipt\": dict(out.meta), \"input_files_modified\": False,\n",
+      "old_end_line0": 874,
+      "old_start_line0": 873
+    },
+    {
+      "new": "                    \"status\": status, \"complete_publication\": True,\n                    \"manifest_excludes_itself\": True,\n                    \"files\": [{\"name\": k, **v} for k, v in sorted(out.meta.items())],\n                    \"total_before_manifest\": sum(v[\"bytes\"] for v in out.meta.values())}, final=True)\n",
+      "new_end_line0": 957,
+      "new_start_line0": 953,
+      "old": "                    \"status\": status, \"complete_publication\": True, \"files\": dict(out.meta)}, final=True)\n",
+      "old_end_line0": 877,
+      "old_start_line0": 876
+    }
+  ],
+  "full_forward_reverse_equal": true,
+  "schema": "hepta.exact-line-slice-delta.v1"
+}

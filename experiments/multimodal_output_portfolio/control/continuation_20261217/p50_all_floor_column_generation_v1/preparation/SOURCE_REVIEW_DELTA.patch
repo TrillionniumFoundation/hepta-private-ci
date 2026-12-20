@@ -1,0 +1,241 @@
+--- reviewed/bbcdf/p50_all_floor_solver.py
++++ candidate/p50_all_floor_solver.py
+@@ -1,4 +1,5 @@
+ """Prepared P50 all-floor exact column generator. No model, exp/log or source imports."""
++import errno
+ import hashlib
+ import json
+ import os
+@@ -18,7 +19,7 @@
+ DOMAINS = ("public_history", "actor_feature")
+ LIMITS = {
+     "pricing_total": 128, "pivot_total": 512, "new_columns_total": 128,
+-    "arithmetic_total": 2000000, "root_fraction_bits": 1024,
++    "checked_fraction_results_total": 2000000, "root_fraction_bits": 1024,
+     "global_fraction_bits": 4096, "temporary_integer_bits": 8192,
+     "active_cpu_seconds": 140, "cpu_soft_seconds": 150, "cpu_hard_seconds": 151,
+     "active_wall_seconds": 170, "alarm_seconds": 175, "outer_wall_seconds": 180,
+@@ -27,8 +28,8 @@
+ }
+ START, CPU_START = time.monotonic(), time.process_time()
+ OPS, CHECKS = 0, 0
+-COUNTERS = {"pricing_entered": 0, "pricing_verified_saved": 0,
+-            "pivots_entered": 0, "pivots_verified_saved": 0, "new_columns": 0}
++COUNTERS = {"pricing_admission_attempts": 0, "pricing_verified_saved": 0,
++            "pivot_admission_attempts": 0, "pivots_verified_saved": 0, "new_columns": 0}
+ 
+ 
+ class Unknown(Exception):
+@@ -56,8 +57,8 @@
+ def tick():
+     global OPS
+     OPS += 1
+-    if OPS > LIMITS["arithmetic_total"]:
+-        raise Unknown("arithmetic_limit")
++    if OPS > LIMITS["checked_fraction_results_total"]:
++        raise Unknown("checked_fraction_result_limit")
+     if OPS % 128 == 0:
+         clock()
+ 
+@@ -175,6 +176,7 @@
+         self.root, self.caps, self.meta = Path(path), caps, {}
+         self.root.mkdir(mode=0o700)
+         self.total = 0
++        self.stream_tails = {}
+ 
+     def put(self, name, raw, final=False):
+         need(name in self.caps and "/" not in name, "output exact namespace")
+@@ -185,7 +187,9 @@
+         with (self.root / name).open("xb") as handle:
+             handle.write(raw)
+         self.total += len(raw)
+-        self.meta[name] = {"bytes": len(raw), "sha256": sha(raw)}
++        self.meta[name] = {"bytes": len(raw), "sha256": sha(raw),
++                           "computed_git_object": hashlib.sha1(
++                               b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()}
+ 
+     def json(self, name, value, final=False):
+         self.put(name, encoded(value), final)
+@@ -200,16 +204,47 @@
+         self.total += len(raw)
+         self.meta[name]["bytes"] += len(raw)
+         self.meta[name]["sha256"] = None
++        self.meta[name]["computed_git_object"] = None
+ 
+     def seal_streams(self):
++        actual_names = {p.name for p in self.root.iterdir()}
++        if actual_names != set(self.meta):
++            raise Unknown("unaccounted_output_prefix")
+         for name in ("QUERIES.jsonl", "PIVOTS.jsonl"):
+             if name not in self.meta:
+                 continue
++            fd = os.open(self.root / name, os.O_RDONLY | os.O_NOFOLLOW)
+             digest = hashlib.sha256()
+-            with (self.root / name).open("rb") as handle:
+-                for chunk in iter(lambda: handle.read(65536), b""):
++            try:
++                before = os.fstat(fd)
++                need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1, "regular own stream")
++                if before.st_size > self.caps[name]:
++                    raise Unknown("actual_stream_cap")
++                git_digest = hashlib.sha1(b"blob "+str(before.st_size).encode()+b"\0")
++                actual, tail = 0, b""
++                while True:
++                    chunk = os.read(fd, 65536)
++                    if not chunk:
++                        break
++                    actual += len(chunk)
++                    if actual > self.caps[name]:
++                        raise Unknown("actual_stream_cap")
+                     digest.update(chunk)
++                    git_digest.update(chunk)
++                    tail = chunk[-1:]
++                need(actual == before.st_size and stat_key(before) == stat_key(os.fstat(fd)),
++                     "stream actual bytes and same-fd seven-stat")
++            finally:
++                os.close(fd)
++            self.meta[name]["bytes"] = actual
+             self.meta[name]["sha256"] = digest.hexdigest()
++            self.meta[name]["computed_git_object"] = git_digest.hexdigest()
++            self.stream_tails[name] = {"ends_at_record_boundary": actual == 0 or tail == b"\n"}
++            if actual and tail != b"\n":
++                raise Unknown("incomplete_jsonl_record")
++        self.total = sum(v["bytes"] for v in self.meta.values())
++        if self.total > LIMITS["total_output_bytes"]:
++            raise Unknown("actual_total_output_cap")
+ 
+ 
+ def row(terms, rhs, kind):
+@@ -320,6 +355,25 @@
+ 
+ 
+ def admission(raw, out):
++    prior_manifest = json.loads(raw["prior_manifest"])
++    need(prior_manifest["manifest_excludes_itself"] is True, "saved prior manifest self boundary")
++    prior_rows = prior_manifest["files"]
++    need(len(prior_rows) == len({r["name"] for r in prior_rows}), "unique prior original names")
++    prior = {r["name"]: r for r in prior_rows}
++    selected = {"public_mapping": "mapping.original.json", "exp_cache": "exp_cache.original.json",
++                "saved_certificates": "CERTIFICATES.json", "baseline_interval": "baseline_interval.original.json",
++                "prior_admission": "ADMISSION.json", "prior_receipt": "RECEIPT.json",
++                "operator_source": "operator.original.py", "prior_solver_source": "source.original.py"}
++    for role, name in selected.items():
++        need(name in prior and len(raw[role]) == prior[name]["bytes"]
++             and sha(raw[role]) == prior[name]["sha256"], "eight selected originals match prior manifest")
++    saved_admission = json.loads(raw["prior_admission"])
++    need(saved_admission["D"] == str(D) and saved_admission["H"] == str(H)
++         and saved_admission["S"] == str(S), "saved denominator identity")
++    saved_receipt = json.loads(raw["prior_receipt"])
++    need(saved_receipt["exit_code"] == 0
++         and saved_receipt["source"]["sha256"] == sha(raw["prior_solver_source"]),
++         "prior completed carrier/source binding, not a new optimum certificate")
+     public = json.loads(raw["public_mapping"])
+     feature = json.loads(raw["feature_mapping"])
+     cache = json.loads(raw["exp_cache"])
+@@ -453,6 +507,8 @@
+         "source_rows_per_root": [14, 29, 45, 4], "lifted_inequalities_per_root": 274,
+         "saved_cache_rows": 408, "conditional_root_mass": F(1), "global_prior": F(1, 8),
+         "D": str(D), "H": str(H), "S": str(S), "raw_media_rescored": False,
++        "prior_manifest_selected_files_reverified": 8,
++        "prior_manifest_all_files_read_here": False,
+         "raw_public_history_revalidated_here": False, "fixed_matrix_alias_binding_verified": True,
+         "new_exp_log_model_codec_actor_HIA_calls": 0})
+     return blocks
+@@ -600,10 +656,10 @@
+ 
+ 
+ def pivot(block, pool, basis, state, initial, b, entering, out):
+-    if COUNTERS["pivots_entered"] >= LIMITS["pivot_total"]:
++    if COUNTERS["pivot_admission_attempts"] >= LIMITS["pivot_total"]:
+         raise Unknown("pivot_limit")
+-    COUNTERS["pivots_entered"] += 1
+-    identifier = COUNTERS["pivots_entered"]
++    COUNTERS["pivot_admission_attempts"] += 1
++    identifier = COUNTERS["pivot_admission_attempts"]
+     rc = reduced(pool[entering], state["dual"])
+     need(rc < 0 and entering not in basis, "strict negative nonbasic entering")
+     out.event("PIVOTS.jsonl", {"kind": "BEGIN", "id": identifier, "domain": block["domain"],
+@@ -705,10 +761,10 @@
+             _, entering = min(negatives)
+         else:
+             need(all(v >= 0 for v in state["dual"][1:]), "slack reduced costs force all lambda nonnegative")
+-            if COUNTERS["pricing_entered"] >= LIMITS["pricing_total"]:
++            if COUNTERS["pricing_admission_attempts"] >= LIMITS["pricing_total"]:
+                 raise Unknown("pricing_limit")
+-            COUNTERS["pricing_entered"] += 1
+-            query_id = COUNTERS["pricing_entered"]
++            COUNTERS["pricing_admission_attempts"] += 1
++            query_id = COUNTERS["pricing_admission_attempts"]
+             out.event("QUERIES.jsonl", {"kind": "BEGIN", "id": query_id,
+                       "domain": block["domain"], "context": block["context"], "basis": basis,
+                       "lambda": state["dual"][1:], "v": state["dual"][0],
+@@ -802,8 +858,11 @@
+              and spec["current"] == CURRENT and spec["floor_center"] == FLOOR_CENTER
+              and spec["limits"] == LIMITS and spec["new_exp_log_model_calls"] == 0,
+              "frozen input identities and limits")
+-        need(sys.version_info[:2] == (3, 12) and Path(sys.executable).resolve() == Path(spec["python"]).resolve(),
+-             "fixed Python 3.12 executable")
++        need(sys.version_info[:3] == (3, 12, 16)
++             and Path(sys.executable).resolve() == Path(spec["python"]).resolve()
++             and sys.flags.isolated and sys.flags.no_site
++             and sys.dont_write_bytecode and sys.stdout.write_through,
++             "fixed Python 3.12.16 isolated no-site no-bytecode unbuffered executable")
+         runtime = install_limits()
+         caps = spec["output_caps"]
+         need(sum(caps.values()) <= LIMITS["total_output_bytes"]
+@@ -842,8 +901,19 @@
+         status, exit_code = "EXACT_ALL_ROOTS_CLOSED", 0
+     except Unknown as exc:
+         status, reason, exit_code = "UNKNOWN", str(exc)[:512], 2
++    except MemoryError:
++        status, reason, exit_code = "UNKNOWN", "resource_memory_exhausted", 2
++    except OSError as exc:
++        resource_errors = {errno.ENOMEM, errno.EMFILE, errno.ENFILE, errno.EFBIG,
++                           errno.ENOSPC, errno.EDQUOT}
++        if exc.errno in resource_errors:
++            status, reason, exit_code = "UNKNOWN", "resource_OS_error_"+str(exc.errno), 2
++        else:
++            status, reason, exit_code = "UNKNOWN", "OS_error_"+str(exc.errno)+": "+str(exc)[:384], 2
++    except Invalid as exc:
++        status, reason, exit_code = "INVALID_INPUT_OR_CERTIFICATE", str(exc)[:512], 1
+     except Exception as exc:
+-        status, reason, exit_code = "INVALID_INPUT_OR_CERTIFICATE", type(exc).__name__+": "+str(exc)[:512], 1
++        status, reason, exit_code = "UNKNOWN", type(exc).__name__+": "+str(exc)[:512], 2
+     finally:
+         if out is not None:
+             try:
+@@ -858,9 +928,13 @@
+                 result = {"schema": SCHEMA+".result", "status": status, "reason": reason,
+                     "all_roots_exact": status == "EXACT_ALL_ROOTS_CLOSED",
+                     "records": records, "global_cost_bounds": bounds, "counters": dict(COUNTERS),
+-                    "arithmetic_operations": OPS, "checks": CHECKS, "current": CURRENT,
++                    "checked_fraction_results": OPS, "explicit_need_calls": CHECKS, "current": CURRENT,
++                    "counter_excludes_comparisons_constructors_negation_and_IO": True,
++                    "saved_jsonl_record_termination": out.stream_tails,
+                     "floor_center": FLOOR_CENTER, "quality_floor_count_per_domain": 32,
+-                    "same_primal_upper_cost_evaluated": True, "new_exp": 0, "new_log": 0,
++                    "completed_roots_with_same_primal_upper_cost": len(certificates),
++                    "all_16_same_primal_upper_cost_evaluated": len(certificates) == 16,
++                    "new_exp": 0, "new_log": 0,
+                     "new_model_actor_codec_HIA": 0, "actor_F32_ratio_guard_verified": False,
+                     "old_unguarded_F32_class_retroactively_certified": False,
+                     "wall_seconds_before_publication": time.monotonic()-START,
+@@ -871,10 +945,16 @@
+                 out.json("RESULT.json", result, final=True)
+                 out.json("RECEIPT.json", {"schema": SCHEMA+".receipt", "exit_code": exit_code,
+                     "status": status, "input_sha256": sha(input_raw), "source_sha256": sha(source),
+-                    "complete_before_receipt": dict(out.meta), "input_files_modified": False,
++                    "argv": list(sys.argv),
++                    "complete_before_receipt": dict(out.meta), "program_writes_input_files": False,
++                    "whole_task_input_postimages_rechecked": False,
++                    "input_identity_check_scope": "full SHA and same-fd seven-stat at each intake",
+                     "outer_supervision_claimed_by_child": False}, final=True)
+                 out.json("ARTIFACT_MANIFEST.json", {"schema": SCHEMA+".artifacts",
+-                    "status": status, "complete_publication": True, "files": dict(out.meta)}, final=True)
++                    "status": status, "complete_publication": True,
++                    "manifest_excludes_itself": True,
++                    "files": [{"name": k, **v} for k, v in sorted(out.meta.items())],
++                    "total_before_manifest": sum(v["bytes"] for v in out.meta.values())}, final=True)
+                 print(json.dumps({"status": status, "exit_code": exit_code,
+                     "manifest": out.meta["ARTIFACT_MANIFEST.json"], "files": len(out.meta),
+                     "bytes": out.total, "new_exp_log_model_calls": 0}, separators=(",", ":")), flush=True)

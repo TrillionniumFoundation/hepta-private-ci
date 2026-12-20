@@ -1,0 +1,108 @@
+{
+  "AST_used": false,
+  "base": {
+    "bytes": 15430,
+    "git_blob": "9e2db537e39d1b316dfd6641a58b9093ef7066de",
+    "lines": 331,
+    "sha256": "755fbfcbccd5bfde0e9f240207f5eef9a6f7bb4510f17e0ec5d43984ffcd2e69"
+  },
+  "candidate": {
+    "bytes": 16165,
+    "git_blob": "be71809d535ae5835b1ba8d7d4a1bd18b795dc11",
+    "lines": 342,
+    "sha256": "336fbec150d6cf67e32f8b02144e19ec74a39c51a889c23322bead331ae406f0"
+  },
+  "candidate_executed": false,
+  "changes": [
+    {
+      "new": "SCHEMA = 'hepta.fixed677d.p50-all-floor.local-carrier.v1'\n",
+      "new_end_line0": 14,
+      "new_start_line0": 13,
+      "old": "SCHEMA = 'hepta.fixed677d.cached-breakpoint.local-carrier.v2'\n",
+      "old_end_line0": 14,
+      "old_start_line0": 13
+    },
+    {
+      "new": "    resource.setrlimit(resource.RLIMIT_CPU, (20, 151))\n",
+      "new_end_line0": 90,
+      "new_start_line0": 89,
+      "old": "    resource.setrlimit(resource.RLIMIT_CPU, (20, 161))\n",
+      "old_end_line0": 90,
+      "old_start_line0": 89
+    },
+    {
+      "new": "    need(manifest['schema'] == 'hepta.fixed677d.p50-all-floor-column-generation.v1.artifacts'\n         and manifest['manifest_excludes_itself'] is True\n         and manifest['complete_publication'] is True, 'child manifest schema/self boundary')\n",
+      "new_end_line0": 227,
+      "new_start_line0": 224,
+      "old": "    need(manifest['manifest_excludes_itself'] is True, 'child manifest self boundary')\n",
+      "old_end_line0": 225,
+      "old_start_line0": 224
+    },
+    {
+      "new": "    need(total == manifest['total_before_manifest'] and total+len(manifest_raw) <= 16 << 20,\n",
+      "new_end_line0": 239,
+      "new_start_line0": 238,
+      "old": "    need(total == manifest['total_before_manifest'] and total+len(manifest_raw) <= 4 << 20,\n",
+      "old_end_line0": 237,
+      "old_start_line0": 236
+    },
+    {
+      "new": "    need(receipt['argv'] == argv[5:] and receipt['exit_code'] == CHILD.returncode\n         and receipt['source_sha256'] == argv[6] and receipt['input_sha256'] == argv[8],\n         'actual child argv/exit and source/input identity')\n    need(result['status'] == receipt['status'] == manifest['status'], 'same child status')\n",
+      "new_end_line0": 246,
+      "new_start_line0": 242,
+      "old": "    need(receipt['argv'] == argv[5:] and receipt['exit_code'] == CHILD.returncode, 'actual child argv/exit')\n",
+      "old_end_line0": 241,
+      "old_start_line0": 240
+    },
+    {
+      "new": "    if result['status'] == 'EXACT_ALL_ROOTS_CLOSED':\n        need(complete and result['all_roots_exact'] is True and CHILD.returncode == 0,\n             'exact closure requires all21 originals and zero exit')\n    else:\n        need(result['all_roots_exact'] is False and CHILD.returncode != 0,\n             'unknown/invalid is not exact closure')\n",
+      "new_end_line0": 253,
+      "new_start_line0": 247,
+      "old": "    if result['status'] == 'BOUNDED_CACHED_BREAKPOINT_MENU_COMPLETE':\n        need(complete, 'complete scientific menu requires20 originals')\n",
+      "old_end_line0": 244,
+      "old_start_line0": 242
+    },
+    {
+      "new": "            'all_present_files_SHA_verified': True, 'complete21': complete,\n",
+      "new_end_line0": 255,
+      "new_start_line0": 254,
+      "old": "            'all_present_files_SHA_verified': True, 'complete20': complete,\n",
+      "old_end_line0": 246,
+      "old_start_line0": 245
+    },
+    {
+      "new": "            result['all_roots_exact'], 'not_neural_adoption': True}\n",
+      "new_end_line0": 257,
+      "new_start_line0": 256,
+      "old": "            result['all_rational_lower_LPs_closed'], 'not_neural_adoption': True}\n",
+      "old_end_line0": 248,
+      "old_start_line0": 247
+    },
+    {
+      "new": "    need(len(caps) == 21 and sum(caps.values()) <= 16 << 20, 'child declared output budgets')\n",
+      "new_end_line0": 283,
+      "new_start_line0": 282,
+      "old": "    need(len(caps) == 20 and sum(caps.values()) <= 4 << 20, 'child declared output budgets')\n",
+      "old_end_line0": 274,
+      "old_start_line0": 273
+    },
+    {
+      "new": "              'child_semantic_status': 'UNKNOWN_UNTIL_COMPLETE_CHILD_MANIFEST',\n",
+      "new_end_line0": 299,
+      "new_start_line0": 298,
+      "old": "",
+      "old_end_line0": 289,
+      "old_start_line0": 289
+    },
+    {
+      "new": "            report['child_semantic_status'] = report['child_artifacts']['scientific_status']\n",
+      "new_end_line0": 309,
+      "new_start_line0": 308,
+      "old": "",
+      "old_end_line0": 298,
+      "old_start_line0": 298
+    }
+  ],
+  "full_forward_reverse_equal": true,
+  "schema": "hepta.exact-line-slice-delta.v1"
+}
