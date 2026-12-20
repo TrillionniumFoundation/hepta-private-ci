@@ -1,0 +1,213 @@
+{
+  "schema": "hepta.recursive-ndu-adjoint.validation.v1",
+  "complete": true,
+  "shared_parameter_cases": [
+    {
+      "theta": -0.4,
+      "profile": {
+        "alpha": 0.1,
+        "beta": 0.0,
+        "cubic": 0.0,
+        "dt": 0.125
+      },
+      "adjoint": 0.06538885444803673,
+      "central_difference_errors": [
+        5.853498241670252e-12,
+        1.5105361406142492e-11
+      ],
+      "implicit_residual": 0.0
+    },
+    {
+      "theta": 0.0,
+      "profile": {
+        "alpha": 0.1,
+        "beta": 0.0,
+        "cubic": 0.0,
+        "dt": 0.125
+      },
+      "adjoint": -0.012630253281250016,
+      "central_difference_errors": [
+        8.809480922522539e-13,
+        6.4320649501015126e-12
+      ],
+      "implicit_residual": 0.0
+    },
+    {
+      "theta": 0.3,
+      "profile": {
+        "alpha": 0.1,
+        "beta": 0.0,
+        "cubic": 0.0,
+        "dt": 0.125
+      },
+      "adjoint": -0.07036225748360139,
+      "central_difference_errors": [
+        4.794858954326742e-12,
+        1.6893431098452538e-13
+      ],
+      "implicit_residual": 0.0
+    },
+    {
+      "theta": 0.7,
+      "profile": {
+        "alpha": 0.1,
+        "beta": 0.0,
+        "cubic": 0.0,
+        "dt": 0.125
+      },
+      "adjoint": -0.10519538584517585,
+      "central_difference_errors": [
+        9.643300047379455e-12,
+        1.4589440766599182e-12
+      ],
+      "implicit_residual": 0.0
+    },
+    {
+      "theta": -0.4,
+      "profile": {
+        "alpha": 0.25,
+        "beta": 0.0,
+        "cubic": 0.0,
+        "dt": 0.125
+      },
+      "adjoint": 0.060924189508606404,
+      "central_difference_errors": [
+        6.952063924536844e-12,
+        9.727614547205832e-12
+      ],
+      "implicit_residual": 0.0
+    },
+    {
+      "theta": 0.0,
+      "profile": {
+        "alpha": 0.25,
+        "beta": 0.0,
+        "cubic": 0.0,
+        "dt": 0.125
+      },
+      "adjoint": -0.016868514648437548,
+      "central_difference_errors": [
+        5.557568294456416e-13,
+        2.923651945541117e-11
+      ],
+      "implicit_residual": 0.0
+    },
+    {
+      "theta": 0.3,
+      "profile": {
+        "alpha": 0.25,
+        "beta": 0.0,
+        "cubic": 0.0,
+        "dt": 0.125
+      },
+      "adjoint": -0.07280033874075144,
+      "central_difference_errors": [
+        5.61641011476155e-12,
+        1.915662073415092e-12
+      ],
+      "implicit_residual": 0.0
+    },
+    {
+      "theta": 0.7,
+      "profile": {
+        "alpha": 0.25,
+        "beta": 0.0,
+        "cubic": 0.0,
+        "dt": 0.125
+      },
+      "adjoint": -0.10366589351879185,
+      "central_difference_errors": [
+        7.718395367284359e-12,
+        1.726163656456947e-11
+      ],
+      "implicit_residual": 0.0
+    },
+    {
+      "theta": -0.4,
+      "profile": {
+        "alpha": 0.25,
+        "beta": 1,
+        "cubic": 0.125,
+        "dt": 0.125
+      },
+      "adjoint": 0.04743322880978311,
+      "central_difference_errors": [
+        3.9343459046214946e-12,
+        2.983954749957718e-11
+      ],
+      "implicit_residual": 5.551115123125783e-17
+    },
+    {
+      "theta": 0.0,
+      "profile": {
+        "alpha": 0.25,
+        "beta": 1,
+        "cubic": 0.125,
+        "dt": 0.125
+      },
+      "adjoint": -0.013124683408651689,
+      "central_difference_errors": [
+        4.676144887971745e-12,
+        3.7509578776351304e-12
+      ],
+      "implicit_residual": 5.551115123125783e-17
+    },
+    {
+      "theta": 0.3,
+      "profile": {
+        "alpha": 0.25,
+        "beta": 1,
+        "cubic": 0.125,
+        "dt": 0.125
+      },
+      "adjoint": -0.05668788192120126,
+      "central_difference_errors": [
+        1.037940566828155e-11,
+        4.423572619316474e-12
+      ],
+      "implicit_residual": 5.551115123125783e-17
+    },
+    {
+      "theta": 0.7,
+      "profile": {
+        "alpha": 0.25,
+        "beta": 1,
+        "cubic": 0.125,
+        "dt": 0.125
+      },
+      "adjoint": -0.08093442339614547,
+      "central_difference_errors": [
+        5.179565110147166e-12,
+        7.773032217883724e-12
+      ],
+      "implicit_residual": 1.1102230246251565e-16
+    }
+  ],
+  "law_only_derivative": -0.4,
+  "incorrect_frozen_law_derivative": 0,
+  "rejected_cases": [
+    "zero_mass",
+    "negative_weight",
+    "nonfinite",
+    "shape",
+    "utility_domain",
+    "profile_domain",
+    "cycle",
+    "missing_child",
+    "unrepresentable_weight_derivative",
+    "unrepresentable_positive_implicit_root",
+    "overflowing_weight_mass"
+  ],
+  "scope": "double-precision functional verification on explicit analytic fixtures",
+  "model_training_runs": 0,
+  "actual_integer_policy_differentiated": false,
+  "information_structure_equivalence_established_by_this_test": false,
+  "numeric_repair_cases": {
+    "tiny_positive_root": 6.223015277861142e-61,
+    "minimum_subnormal_root": 5e-324,
+    "large_weights_large_slope_derivative": 2.5e-313,
+    "independent_decimal_reference": 2.5e-313
+  },
+  "source_sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+  "validation_sha256": "d503ed223ae5d05d07b457c91bd2d951fcf095aa98425c48f2c89a2f6391e8f8"
+}

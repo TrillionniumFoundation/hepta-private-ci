@@ -108,13 +108,13 @@ fixed55 一次实际修改了 110 个 F32 参数词，得到 583913b2…；完�
 
 ## 4. 主仓代码与研究线的关系
 
-本轮全文阅读主仓固定 bbe2f8 下的 NDU_FBSDE_SPEC、utility.ndu/TECHNICAL，以及 hepta-ndu 的 lib.rs、recursive.rs、modality_portfolio.rs、generation_rollout.rs 和两份数值说明，另已取得完整 src 清单。该范围是本轮新增语义审阅，不等同于全部仓库文件都已经全文审完。
+本轮全文阅读主仓固定 bbe2f8 下的 NDU_FBSDE_SPEC、utility.ndu/TECHNICAL，以及 hepta-ndu 的 lib.rs、recursive.rs、modality_portfolio.rs、generation_rollout.rs、两个对应bin入口和两份数值说明，另已取得完整 src 清单。该范围是本轮新增语义审阅，不等同于全部仓库文件都已经全文审完。
 
 | 源码/文档 | 实际职责 | 与本目标的距离 |
 |---|---|---|
 | recursive.rs | 1..512步、标量、确定性、Q32 的反向递推与投影 | 还不是随机递归效用或学习到的 FBSDE |
 | covariance / 条件矩说明 | 同一条件层内中心化，解 Z Sigma=B，支持白化坐标到Q24 | 线性代数正确性还需要条件识别、系数与真实消费者 |
-| modality_portfolio.rs | 固定8输入profile、最多2次refine，比较外部提供的5个动作值并核成本 | 自身不学习critic或求解全局Bellman；源码出现不能推出普通library已导出该研究入口 |
+| modality_portfolio.rs | 固定8输入profile、最多2次refine，比较外部提供的5个动作值并核成本 | 自身不学习critic或求解全局Bellman；独立bin通过#[path]接入并运行其protocol；普通library未导出不等于不可达 |
 | generation_rollout.rs | 已完成联合rollout的有界输入转接，测得总wall成本只计一次 | 事后评价接口，不执行encoder/生成器，不产生动态策略 |
 | NDU_FBSDE_SPEC | 联合state/动作/参数、协方差约定和训练边界 | 明确需要状态充分性、非制造奖励、真实未来收益和实现证据 |
 
@@ -129,6 +129,8 @@ fixed55 一次实际修改了 110 个 F32 参数词，得到 583913b2…；完�
 1. 冻结 encoder/decoder，学习或验证全局 continuation-value 与预算分配。必须与固定预算、固定顺序、普通门控和相同动作空间基线比较，控制模型容量与总计算量。
 2. 联合更新共享 Hepta 动力学和模态输出头。可用有依据的展开梯度、隐式微分、adjoint或score-function估计；后向效用值 U 和 martingale 系数 Z 本身不等于参数梯度。直接权重编辑是可比较的更新算子，其质量/成本与泛化须独立验证。
 3. 再放开 encoder 与共享stem，评估真正端到端的跨模态迁移、长时间依赖、模态缺失与停止行为。新数据、独立测试和扩规模证据不可由8个训练实例替代。
+
+固定可微事件图上的[递归伴随模块](recursive_ndu_adjoint_v1/ROOT_REPORT_ZH.md)现已实现，包括终值、归一化law、logit及profile导数和共享节点累加。两项首次数值缺陷已修复；12个共享参数案例×2步长的最大保存差为2.98e−11，独立数学/静态peer完成。它还需真实模型Jacobian，不能直接作为硬counts/codec的精确梯度；原负历史保留。
 
 一个合理的动态质量状态是“承诺的剩余终端质量”。对固定受控 law，若 B0≥κ、E[B_{t+1}|F_t]≥B_t，且 B_T≤Q，就能通过塔式条件期望得到 E[Q|F_0]≥κ。这里是条件期望质量约束，不是每一条随机路径都达到κ。要通过Bellman局部优化，需要允许的策略族对分支拼接封闭；共享神经网络一般不自动具有这个性质。当前固定列族的最优性不能跳过这项集成条件。
 

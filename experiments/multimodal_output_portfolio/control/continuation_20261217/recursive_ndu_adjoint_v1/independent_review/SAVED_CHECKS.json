@@ -1,0 +1,308 @@
+{
+  "schema": "hepta.recursive-ndu-adjoint.independent-saved-text-review.v1",
+  "scope": "Read existing UTF-8 source and saved validation JSON only; no import, AST, model, solver, finite differences, source execution, or test execution.",
+  "initial_issues": [
+    "N1: positive 2^-200 RHS fixed-unit-scale bisection",
+    "N2: weight denominator intermediate overflow and unrepresentable raw-weight gradient"
+  ],
+  "initial_originals": [
+    {
+      "name": "recursive_ndu_adjoint.py",
+      "bytes": 7595,
+      "sha256": "1259910708acad1a3a667177bc125ea4de7950a98ddd8616b0403888b538c1bc",
+      "git_blob": "258fca370aaff1d25c67a1b7a2171e7db66b2bcc",
+      "lines": 195
+    },
+    {
+      "name": "validate_adjoint.py",
+      "bytes": 5336,
+      "sha256": "583f093a530eb3a39cecc8152bfaab89351a9a217d9f815efe85c593591881fa",
+      "git_blob": "49766290976c27c77ea3a68abcd3c075d55df00a",
+      "lines": 95
+    },
+    {
+      "name": "VALIDATION.json",
+      "bytes": 4720,
+      "sha256": "01c45fb42297691b1f95c2d196dcb28f40087dd204accde8d070c0ae9e43d56b",
+      "git_blob": "bfda92f503bf8960ccc2f1e7d97e160b6c35e5dd",
+      "lines": 204
+    }
+  ],
+  "reviewed": [
+    {
+      "name": "recursive_ndu_adjoint.py",
+      "bytes": 8999,
+      "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+      "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f",
+      "lines": 229
+    },
+    {
+      "name": "validate_adjoint.py",
+      "bytes": 6885,
+      "sha256": "d503ed223ae5d05d07b457c91bd2d951fcf095aa98425c48f2c89a2f6391e8f8",
+      "git_blob": "4853f6b4fd6ee89c31b2bfc00c041d5cb4ecc2b2",
+      "lines": 118
+    },
+    {
+      "name": "VALIDATION.json",
+      "bytes": 4720,
+      "sha256": "01c45fb42297691b1f95c2d196dcb28f40087dd204accde8d070c0ae9e43d56b",
+      "git_blob": "bfda92f503bf8960ccc2f1e7d97e160b6c35e5dd",
+      "lines": 204
+    },
+    {
+      "name": "VALIDATION_AFTER_NUMERIC_REPAIR.json",
+      "bytes": 5074,
+      "sha256": "36c1368febdb827c8ba44e5dc2502f47dca0e9343f85c1db5f2047ecf00a5b29",
+      "git_blob": "00c8d535c7fc8959a29728b829c21fdf3fa04897",
+      "lines": 213
+    },
+    {
+      "name": "THEORY_AND_TRAINING_ZH.md",
+      "bytes": 5314,
+      "sha256": "873cb67568565e0bf25db5578f6f57cd9177a24f16966f183e384d533d2e8223",
+      "git_blob": "aeb8d4138c60654e17a82b7ddb59134a1b1385b9",
+      "lines": 87
+    }
+  ],
+  "checks": [
+    {
+      "name": "old_original_report_preserved_bytes",
+      "passed": true
+    },
+    {
+      "name": "old_source_hash_binding",
+      "passed": true
+    },
+    {
+      "name": "old_validator_hash_binding",
+      "passed": true
+    },
+    {
+      "name": "new_source_hash_binding",
+      "passed": true
+    },
+    {
+      "name": "new_validator_hash_binding",
+      "passed": true
+    },
+    {
+      "name": "same_report_schema",
+      "passed": true
+    },
+    {
+      "name": "recorded_complete_both",
+      "passed": true
+    },
+    {
+      "name": "twelve_cases_each",
+      "passed": true
+    },
+    {
+      "name": "case_schedule_unchanged",
+      "passed": true
+    },
+    {
+      "name": "twenty_four_saved_difference_errors",
+      "passed": true
+    },
+    {
+      "name": "all_saved_errors_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "saved_errors_under_validator_tolerance",
+      "passed": true
+    },
+    {
+      "name": "new_saved_max_error",
+      "passed": true
+    },
+    {
+      "name": "saved_adjoints_finite",
+      "passed": true
+    },
+    {
+      "name": "saved_residuals_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "old_eight_rejections_preserved",
+      "passed": true
+    },
+    {
+      "name": "three_specific_new_rejections",
+      "passed": true
+    },
+    {
+      "name": "eleven_unique_saved_rejections",
+      "passed": true
+    },
+    {
+      "name": "law_sensitivity_saved",
+      "passed": true
+    },
+    {
+      "name": "tiny_saved_root_dyadic",
+      "passed": true
+    },
+    {
+      "name": "minimum_saved_root",
+      "passed": true
+    },
+    {
+      "name": "positive_saved_large_weight_gradient",
+      "passed": true
+    },
+    {
+      "name": "saved_decimal_reference_same_word",
+      "passed": true
+    },
+    {
+      "name": "reported_model_runs_zero",
+      "passed": true
+    },
+    {
+      "name": "reported_hard_integer_gradient_false",
+      "passed": true
+    },
+    {
+      "name": "reported_information_equivalence_false",
+      "passed": true
+    },
+    {
+      "name": "fixed_scale_removed",
+      "passed": true
+    },
+    {
+      "name": "zero_rhs_branch_preserved",
+      "passed": true
+    },
+    {
+      "name": "nextafter_upper_present",
+      "passed": true
+    },
+    {
+      "name": "endpoint_residual_selection_present",
+      "passed": true
+    },
+    {
+      "name": "positive_represented_rhs_zero_rejected",
+      "passed": true
+    },
+    {
+      "name": "stable_division_used_for_every_weight",
+      "passed": true
+    },
+    {
+      "name": "local_gradient_finite_gate_present",
+      "passed": true
+    },
+    {
+      "name": "dag_tail_unchanged",
+      "passed": true
+    },
+    {
+      "name": "old_source_and_validator_already_normal_git_readback",
+      "passed": true
+    },
+    {
+      "name": "theory_not_machine_error_certificate",
+      "passed": true
+    }
+  ],
+  "total": 36,
+  "all_passed": true,
+  "reader_negative_history": [
+    {
+      "operation": "independent saved-text/JSON checker",
+      "error": "TypeError: src.text.index is not a function",
+      "cause": "Reviewer JavaScript used index instead of indexOf when comparing unchanged DAG text suffix.",
+      "effect": "Script stopped before report storage or Git fetch; no candidate/source/model execution or original-file mutation.",
+      "correction": "Replace only string lookup method with indexOf and rerun saved-data checker."
+    }
+  ],
+  "saved_original_max_error": 2.923651945541117e-11,
+  "saved_repaired_max_error": 2.983954749957718e-11,
+  "saved_repaired_max_residual": 1.1102230246251565e-16,
+  "author_terminal_observation": {
+    "original_chunk": "2e5c88",
+    "repaired_chunk": "504454",
+    "exit_code": 0,
+    "independently_retrieved_raw_terminal": false
+  },
+  "counterexamples_executed": false,
+  "reviewer_candidate_executions": 0,
+  "repaired_original_git_fetch_status": [
+    {
+      "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f",
+      "computed_from_complete_local_bytes": true,
+      "normal_fetch_succeeded": false,
+      "normal_fetch_error_details_retained": false,
+      "not_retried": true
+    },
+    {
+      "git_blob": "4853f6b4fd6ee89c31b2bfc00c041d5cb4ecc2b2",
+      "computed_from_complete_local_bytes": true,
+      "normal_fetch_succeeded": false,
+      "normal_fetch_error_details_retained": false,
+      "not_retried": true
+    },
+    {
+      "git_blob": "00c8d535c7fc8959a29728b829c21fdf3fa04897",
+      "computed_from_complete_local_bytes": true,
+      "normal_fetch_succeeded": false,
+      "normal_fetch_error_details_retained": false,
+      "not_retried": true
+    },
+    {
+      "git_blob": "aeb8d4138c60654e17a82b7ddb59134a1b1385b9",
+      "computed_from_complete_local_bytes": true,
+      "normal_fetch_succeeded": false,
+      "normal_fetch_error_details_retained": false,
+      "not_retried": true
+    }
+  ],
+  "local_publication": {
+    "attempted_directory": "/workspace/scratch/722d298732ac/.audit_tmp/recursive_ndu_adjoint_independent_review_v1",
+    "completed": false,
+    "error": "apply_patch: Failed to write file .../INITIAL_NUMERIC_REVIEW_ZH.md; next environment update status offline",
+    "partial_files_unknown": true,
+    "retried": false,
+    "author_files_modified": false
+  },
+  "repaired_snapshot_preservation_after_offline": [
+    {
+      "name": "recursive_ndu_adjoint.py",
+      "bytes": 8999,
+      "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+      "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f",
+      "source": "complete pre-offline read-only local snapshot; no source modification or rerun",
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "validate_adjoint.py",
+      "bytes": 6885,
+      "sha256": "d503ed223ae5d05d07b457c91bd2d951fcf095aa98425c48f2c89a2f6391e8f8",
+      "git_blob": "4853f6b4fd6ee89c31b2bfc00c041d5cb4ecc2b2",
+      "source": "complete pre-offline read-only local snapshot; no source modification or rerun",
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "VALIDATION_AFTER_NUMERIC_REPAIR.json",
+      "bytes": 5074,
+      "sha256": "36c1368febdb827c8ba44e5dc2502f47dca0e9343f85c1db5f2047ecf00a5b29",
+      "git_blob": "00c8d535c7fc8959a29728b829c21fdf3fa04897",
+      "source": "complete pre-offline read-only local snapshot; no source modification or rerun",
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "THEORY_AND_TRAINING_ZH.md",
+      "bytes": 5314,
+      "sha256": "873cb67568565e0bf25db5578f6f57cd9177a24f16966f183e384d533d2e8223",
+      "git_blob": "aeb8d4138c60654e17a82b7ddb59134a1b1385b9",
+      "source": "complete pre-offline read-only local snapshot; no source modification or rerun",
+      "normal_full_readback_equal": true
+    }
+  ]
+}

@@ -6,6 +6,7 @@
 
 | 层次 | 当前正常结果 | 精确范围 |
 |---|---|---|
+| 递归梯度 | 固定可微DAG伴随已实现；修后12案例×2步长，最大差2.98e−11；独立peer完成 | 包含law/归一化/profile导数；真实整数策略与模型Jacobian另需接入 |
 | 递归目标 | 288 条实际评价；独立保存数据复核 296727 项 | mean、逐层 mean−Var/4、隐式三次目标；明确 hidden-J / revealed-J |
 | 组合最优性 | 16 根、6 个双列根、56312 项实际检查；独立 reader 64350 项 | 冻结一列/两列策略族内；质量可行区间 [L,1]，当前 dyadic64 是最小可行格点 |
 | 真实生成 | b5fc 正常 succeeded/exit0；22 条完整条件列、1672 次 head 和 decode、16 个根 law | 原677d权重与95899质量底线；未更新权重/调用实际entropy/安装一般R或promise |
@@ -21,6 +22,8 @@
 [递归评价原件](continuation_20261217/recursive_event_ndu_v1) 和 [两列单调性原件](continuation_20261217/recursive_mixture_monotonic_v1) 已发布。对于六个双列根，组内 F(p)=m(p)−alpha(s2(p)−m(p)^2) 满足实际 F'(1)≤0，外层递归保持单调；原质量约束形成 [L,1]，故连续族最优为 L，整数格点最优为 ceil(2^64 L)/2^64，恰等于已有控制器。平均连续至格点差界约1.13e−23到2.10e−23。
 
 在固定 evaluator filtration、完整来源条件 law 下，任意输入条件错误率 epsilon∈[0,1] 对应 p_eff=epsilon+(1−epsilon)p64，仍在原可行区间；三种目标相对 incumbent 的保守八输入平均增益下界均为正。这个结果不覆盖额外披露票字/私有J、实际随机源费用、全部P50策略或共享NN参数空间最优性。[最新独立复核](continuation_20261217/recursive_mixture_monotonic_v1/actual_peer/PEER_ZH.md) 保留完整限定。
+
+[递归伴随实现与数值修复](continuation_20261217/recursive_ndu_adjoint_v1/ROOT_REPORT_ZH.md)已发布，首次两项数值负记录与修后11类拒绝分开保留。真实模型训练仍需完整Jacobian和离散接口处理。
 
 质量 promise 的有限树等价证明已成立；动态 Bellman 还要求可观察分支拼接封闭及递归算子条件。当前继续把 promise 和递归值接到真实事件接口，不能以文档定义替代执行。
 
@@ -44,7 +47,7 @@
 
 [Colab补全实际回执](continuation_20261217/colab_private_release_completion_v1/actual_reception) 确认complete及最终namespace。原af35 failed124保留；b56d是独立已完成操作。三入口现已按冻结74a4871产品正常切换并全字读回；原sunfo/4096B私有roundtrip已COLLECTED、全收并释放所属runtime。[完整正常记录](continuation_20261217/colab_private_activation_v1/roundtrip_actual/ROOT_REPORT_ZH.md)保存实际输入、输出、资源与身份；未声称GPU或Torch训练已可用。Kaggle此前认证失败是已观察状态，不推定永久不可用。
 
-主仓本轮固定审阅版本bbe2f802c42748a3fbc53ad04937058f0dc459d9，与本研究分支并非已合并的同一版本。NDU规范、模块技术文档、recursive.rs、modality_portfolio.rs、generation_rollout.rs、lib.rs及数值说明已新增语义审阅；全仓清单覆盖不等于每个文件全文审完。普通标量Q32递推、事后rollout评分与研究FBSDE/在线生成仍应按真实消费者区分。
+主仓本轮固定审阅版本bbe2f802c42748a3fbc53ad04937058f0dc459d9，与本研究分支并非已合并的同一版本。NDU规范、模块技术文档、recursive.rs、modality_portfolio.rs、generation_rollout.rs、lib.rs及数值说明已新增语义审阅；全仓清单覆盖不等于每个文件全文审完。普通标量Q32递推、事后rollout评分与研究FBSDE/在线生成仍应按真实消费者区分。两个bin入口已全文核对：MP1通过#[path]显式接入研究modality模块，feedback入口调用已导出的protocol；普通lib未导出MP1不代表该研究模块不可达。
 
 ## 接下来闭合的具体项
 

@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.recursive-ndu-adjoint.independent-review-delivery.v1",
+  "conclusion": "NO_REMAINING_BLOCKER_IN_STATED_FIXED_GRAPH_ANALYTIC_AND_FUNCTIONAL_REFERENCE_SCOPE",
+  "author_numeric_source": {
+    "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f",
+    "bytes": 8999,
+    "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71"
+  },
+  "independent_review": [
+    {
+      "name": "PEER_ZH.md",
+      "git_blob": "57bc98249051b23024786deb6fc91eb840f6d85d",
+      "bytes": 9010,
+      "lines": 68,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "SAVED_CHECKS.json",
+      "git_blob": "a1414565a5f31c6a8fdf40924a4bae6fe44f11ab",
+      "bytes": 9162,
+      "lines": 308,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "PEER_PUBLICATION_DELTA.json",
+      "git_blob": "c5613405fb0f211c3f3c04d2ac0914836d2bc672",
+      "bytes": 1048,
+      "lines": 11,
+      "normal_full_readback_equal": true
+    }
+  ],
+  "first_negative_review": {
+    "name": "INITIAL_NUMERIC_REVIEW_ZH.md",
+    "git_blob": "997b211b9f8ffbe639a03ffccb4d5a03db916472",
+    "normal_full_readback_equal": true
+  },
+  "author_repaired_originals": [
+    {
+      "name": "recursive_ndu_adjoint.py",
+      "bytes": 8999,
+      "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+      "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f",
+      "source": "complete pre-offline read-only local snapshot; no source modification or rerun",
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "validate_adjoint.py",
+      "bytes": 6885,
+      "sha256": "d503ed223ae5d05d07b457c91bd2d951fcf095aa98425c48f2c89a2f6391e8f8",
+      "git_blob": "4853f6b4fd6ee89c31b2bfc00c041d5cb4ecc2b2",
+      "source": "complete pre-offline read-only local snapshot; no source modification or rerun",
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "VALIDATION_AFTER_NUMERIC_REPAIR.json",
+      "bytes": 5074,
+      "sha256": "36c1368febdb827c8ba44e5dc2502f47dca0e9343f85c1db5f2047ecf00a5b29",
+      "git_blob": "00c8d535c7fc8959a29728b829c21fdf3fa04897",
+      "source": "complete pre-offline read-only local snapshot; no source modification or rerun",
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "THEORY_AND_TRAINING_ZH.md",
+      "bytes": 5314,
+      "sha256": "873cb67568565e0bf25db5578f6f57cd9177a24f16966f183e384d533d2e8223",
+      "git_blob": "aeb8d4138c60654e17a82b7ddb59134a1b1385b9",
+      "source": "complete pre-offline read-only local snapshot; no source modification or rerun",
+      "normal_full_readback_equal": true
+    }
+  ],
+  "author_initial_originals": [
+    {
+      "name": "recursive_ndu_adjoint.py",
+      "bytes": 7595,
+      "sha256": "1259910708acad1a3a667177bc125ea4de7950a98ddd8616b0403888b538c1bc",
+      "git_blob": "258fca370aaff1d25c67a1b7a2171e7db66b2bcc",
+      "lines": 195,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "validate_adjoint.py",
+      "bytes": 5336,
+      "sha256": "583f093a530eb3a39cecc8152bfaab89351a9a217d9f815efe85c593591881fa",
+      "git_blob": "49766290976c27c77ea3a68abcd3c075d55df00a",
+      "lines": 95,
+      "normal_full_readback_equal": true
+    },
+    {
+      "name": "VALIDATION.json",
+      "bytes": 4720,
+      "sha256": "01c45fb42297691b1f95c2d196dcb28f40087dd204accde8d070c0ae9e43d56b",
+      "git_blob": "bfda92f503bf8960ccc2f1e7d97e160b6c35e5dd",
+      "lines": 204,
+      "normal_full_readback_equal": true
+    }
+  ],
+  "saved_data_checks": {
+    "count": 36,
+    "all_passed": true,
+    "new_report_cases": 12,
+    "saved_difference_errors": 24,
+    "maximum_saved_error": 2.983954749957718e-11,
+    "saved_rejections": 11,
+    "maximum_saved_implicit_residual": 1.1102230246251565e-16
+  },
+  "important_limits": [
+    "Exact real derivatives on a fixed observable DAG; floating implementation is a functional reference, not correctly-rounded or interval-certified.",
+    "Do not differentiate integer Hamilton counts, discrete codec, changing public partitions or float rounding by relabeling these analytic derivatives.",
+    "Hidden-J normalization and parent reach derivatives both belong to the caller's complete Jacobian.",
+    "Tree gradients already include node adjoints; shared parameters require summing all Jacobian contractions.",
+    "Profile/cost/state/encoder derivatives are not supplied automatically; same-law per-input quality floors remain separate.",
+    "Original two numeric failures and first validation retained; repaired functional validation performed solely by ROOT.",
+    "No candidate/library import, AST, test rerun, model, optimizer, H, CI, ref change, or author source modification by reviewer."
+  ],
+  "publication": {
+    "local_directory_intended": "/workspace/scratch/722d298732ac/.audit_tmp/recursive_ndu_adjoint_independent_review_v1",
+    "local_write_completed": false,
+    "local_environment": "offline after apply_patch failed on first review file",
+    "partial_local_state": "unknown; no retry",
+    "git_preservation": "all final review texts and four author repaired snapshots normally created and fully read back from immutable Git objects",
+    "historical_read_error": "First fetch attempts for four repaired objects returned isError; error details not retained and no success inferred. Objects subsequently preserved from complete prior local snapshots through normal create.",
+    "earlier_review_version_before_preservation": "7c6386d38d8fa33ce2cac27ab19a3eaac70740ce",
+    "earlier_checks_version_before_preservation": "b2a81581f813bead76534124abffe2f56c46ce72"
+  }
+}

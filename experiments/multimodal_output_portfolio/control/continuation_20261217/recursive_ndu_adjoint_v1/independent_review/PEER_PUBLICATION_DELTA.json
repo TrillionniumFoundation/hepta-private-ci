@@ -1,0 +1,11 @@
+{
+  "schema": "hepta.exact-literal-delta.v1",
+  "before_git_blob": "7c6386d38d8fa33ce2cac27ab19a3eaac70740ce",
+  "changes": [
+    {
+      "before": "修后四件表列 Git 为从本地完整原字计算的内容身份，本次查询返回工具 isError，未据此声称已远端取回，亦未重试这些查询；文件 SHA 与两个验证报告的绑定已独立核对。",
+      "after": "修后四件表列 Git 先由完整本地原字计算；首轮查询返回工具 isError，原因未保存，不将其算作成功读取。随后环境 offline，本地 review 写入失败；为保全已读原件，将此前完整内存快照经正常 Git create 保存到相同内容身份，再逐件完整读回相等。没有重试本地写入或执行。文件 SHA 与两个验证报告的绑定已独立核对，首轮查询和本地写入失败均保留。"
+    }
+  ],
+  "scope": "Only update publication state after complete pre-offline original snapshots were normally created and fully read back; mathematical review and 36 checks unchanged."
+}

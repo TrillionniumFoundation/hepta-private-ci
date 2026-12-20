@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.recursive-ndu-adjoint.root-normal-record.v1",
+  "initial": {
+    "chunk_id": "2e5c88",
+    "wall_time_seconds": 0.109278181,
+    "exit_code": 0,
+    "original_token_count": 67,
+    "output": "{\"complete\": true, \"max_finite_difference_error\": 2.923651945541117e-11, \"model_training_runs\": 0, \"rejected_cases\": [\"zero_mass\", \"negative_weight\", \"nonfinite\", \"shape\", \"utility_domain\", \"profile_domain\", \"cycle\", \"missing_child\"], \"shared_parameter_cases\": 12}\n"
+  },
+  "repaired": {
+    "chunk_id": "504454",
+    "wall_time_seconds": 0.335131922,
+    "exit_code": 0,
+    "original_token_count": 93,
+    "output": "{\"complete\": true, \"max_finite_difference_error\": 2.983954749957718e-11, \"model_training_runs\": 0, \"rejected_cases\": [\"zero_mass\", \"negative_weight\", \"nonfinite\", \"shape\", \"utility_domain\", \"profile_domain\", \"cycle\", \"missing_child\", \"unrepresentable_weight_derivative\", \"unrepresentable_positive_implicit_root\", \"overflowing_weight_mass\"], \"shared_parameter_cases\": 12}\n"
+  },
+  "repaired_identity_read": {
+    "chunk_id": "49fb39",
+    "wall_time_seconds": 0.149268096,
+    "exit_code": 0,
+    "original_token_count": 94,
+    "output": "{\"source_sha256\": \"25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71\", \"validation_sha256\": \"d503ed223ae5d05d07b457c91bd2d951fcf095aa98425c48f2c89a2f6391e8f8\", \"numeric_repair_cases\": {\"tiny_positive_root\": 6.223015277861142e-61, \"minimum_subnormal_root\": 5e-324, \"large_weights_large_slope_derivative\": 2.5e-313, \"independent_decimal_reference\": 2.5e-313}}\n"
+  },
+  "root_originals_full_read": true,
+  "root_final_peer_full_read": true,
+  "initial_negative_history_retained": true,
+  "model_training_runs": 0,
+  "scope": "Functional validation on a fixed observable differentiable DAG. No integer policy/codec differentiation or actual model parameter Jacobian supplied."
+}
