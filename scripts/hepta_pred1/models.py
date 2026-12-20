@@ -236,9 +236,22 @@ class Model:
     def predict_proba(self, x, action, **kwargs):
         return softmax(self.forward(x, action, **kwargs))
 
-    def loss_and_grads(self, x, action, allowed_mask, sample_weights=None, **kwargs):
-        """Coarsened NLL: unknown/all-allowed targets contribute zero information."""
+    def loss_and_grads(
+        self, x, action, allowed_mask, sample_weights=None, *, logit_offset=None, **kwargs
+    ):
+        """Coarsened NLL conditioned on optional fixed peer logits.
+
+        The peer affects the loss derivative, never the recurrent state or cache.
+        No derivative is taken with respect to the peer.
+        """
+        if logit_offset is not None:
+            logit_offset = np.asarray(logit_offset, dtype=np.float64)
+            if logit_offset.shape != (len(x), self.k) or not np.isfinite(logit_offset).all():
+                raise ValueError("fixed peer logits must be finite [batch,output_dim]")
         logits = self.forward(x, action, cache=True, **kwargs)
+        if logit_offset is not None:
+            with np.errstate(over="ignore", invalid="ignore"):
+                logits = logits + logit_offset
         loss, dl = coarsened_nll_and_gradient(logits, allowed_mask, sample_weights)
         p = self.params
         g = {key: np.zeros_like(value) for key, value in p.items()}

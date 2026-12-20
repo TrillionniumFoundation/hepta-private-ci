@@ -225,7 +225,11 @@ def combinations(source, candidate, data, p, meter, scope):
 
 
 class StudyOwner:
-    def __init__(self, path, pair, p):
+    def __init__(self, path, pair, p, *, update_rules=None):
+        if update_rules is not None and (
+            type(update_rules) is not dict or set(update_rules) != {"mem", "pred"}
+        ):
+            raise ValueError("an explicit learning rule is required for each plastic cell")
         self.p = p
         self.meter = defaultdict(int)
         components = {
@@ -269,7 +273,9 @@ class StudyOwner:
                     components[name].identity.digest,
                     "joint:" + name,
                     trainable=route[2],
-                    update_rule=rule if name in ("mem", "pred") else None,
+                    update_rule=(update_rules or {}).get(name, rule)
+                    if name in ("mem", "pred")
+                    else None,
                     evaluation_profile=digest(p) if name in ("mem", "pred") else None,
                     min_observations=p["train_rows"] * p["episode_length"]
                     if name == "pred"
