@@ -24,6 +24,21 @@ use codex_hepta_types::StableId;
 
 use crate::final_use_authorizer::with_authorized_neuron_batch;
 
+#[path = "neuron_feature_grant_proposal_v2.rs"]
+mod feature_grant_proposal_v2;
+#[path = "neuron_feature_plan_v2.rs"]
+mod feature_plan_v2;
+pub use feature_grant_proposal_v2::NeuronFeatureGrantProposalV2;
+pub use feature_plan_v2::NeuronFeaturePlanV2;
+
+#[path = "neuron_feature_control_v2.rs"]
+mod feature_control_v2;
+pub use feature_control_v2::NeuronFeatureBackendV2;
+pub use feature_control_v2::NeuronFeatureControlErrorV2;
+pub use feature_control_v2::NeuronFeatureDispatchV2;
+pub use feature_control_v2::NeuronFeatureObservedV2;
+pub use feature_control_v2::recover_neuron_feature_v2;
+
 const MAX_BATCH: usize = 256;
 const MAX_DIM: usize = 4096;
 const MAX_WIDTH: usize = 512;
@@ -167,6 +182,13 @@ pub struct NeuronMicrobatchPlanV1 {
     deadline_unix_ms: u64,
     heads: Vec<NeuronBatchHeadV1>,
     digest: Digest32,
+    binding_profile: BindingProfile,
+}
+
+#[derive(Clone, Copy, Debug)]
+enum BindingProfile {
+    LegacyV1,
+    FeatureV2,
 }
 
 impl NeuronMicrobatchPlanV1 {
@@ -207,6 +229,7 @@ impl NeuronMicrobatchPlanV1 {
             deadline_unix_ms,
             heads,
             digest: Digest32::of_bytes(&bytes),
+            binding_profile: BindingProfile::LegacyV1,
         })
     }
 
@@ -220,18 +243,31 @@ impl NeuronMicrobatchPlanV1 {
 
     /// Issuer request only. It cannot be consumed as authority on its own.
     pub fn final_use_binding(&self) -> FinalUseBinding {
-        let mut scope = b"hepta.neuron.microbatch-scope.v1\0".to_vec();
+        let (scope_domain, payload_domain, destination): (&[u8], &[u8], &str) =
+            match self.binding_profile {
+                BindingProfile::LegacyV1 => (
+                    b"hepta.neuron.microbatch-scope.v1\0",
+                    b"hepta.neuron.microbatch-payload.v1\0",
+                    "neuron.microbatch.worker.v1",
+                ),
+                BindingProfile::FeatureV2 => (
+                    b"hepta.neuron.feature-scope.v2\0",
+                    b"hepta.neuron.feature-payload.v2\0",
+                    "neuron.feature.worker.v2",
+                ),
+            };
+        let mut scope = scope_domain.to_vec();
         scope.extend_from_slice(self.snapshot.identity.scope_digest.as_array());
         scope.extend_from_slice(self.snapshot.identity.ndu_snapshot_digest.as_array());
         scope.extend_from_slice(&self.snapshot.identity.generation.get().to_be_bytes());
         scope.extend_from_slice(&self.snapshot.identity.authority_epoch.to_be_bytes());
-        let mut payload = b"hepta.neuron.microbatch-payload.v1\0".to_vec();
+        let mut payload = payload_domain.to_vec();
         payload.extend_from_slice(self.snapshot.semantic_digest.as_array());
         payload.extend_from_slice(self.digest.as_array());
         payload.extend_from_slice(&self.deadline_unix_ms.to_be_bytes());
         FinalUseBinding {
             subject_id: self.snapshot.identity.subject_id.as_str().to_owned(),
-            destination_id: "neuron.microbatch.worker.v1".to_owned(),
+            destination_id: destination.to_owned(),
             request_sha256: self.digest.into_array(),
             scope_sha256: Digest32::of_bytes(&scope).into_array(),
             payload_sha256: Digest32::of_bytes(&payload).into_array(),
@@ -475,8 +511,6 @@ impl NeuronMicrobatchWorkerV1 {
         if observed.len() != plan.heads.len() {
             return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
         }
-        let mut digest_bytes = b"hepta.neuron.microbatch-execution.v1\0".to_vec();
-        digest_bytes.extend_from_slice(plan.digest.as_array());
         let mut latencies = Vec::with_capacity(observed.len());
         for (head, output) in plan.heads.iter().zip(&observed) {
             if output.request_id != head.request_id
@@ -491,17 +525,9 @@ impl NeuronMicrobatchWorkerV1 {
             {
                 return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
             }
-            add_name(&mut digest_bytes, output.request_id.as_str());
-            digest_bytes.extend_from_slice(output.head_digest.as_array());
-            for array in [&output.drive_q24, &output.prediction_q24] {
-                digest_bytes.extend_from_slice(&(array.len() as u64).to_be_bytes());
-                for value in array {
-                    digest_bytes.extend_from_slice(&value.to_be_bytes());
-                }
-            }
             latencies.push(output.elapsed_micros);
         }
-        let digest = Digest32::of_bytes(&digest_bytes);
+        let digest = execution_digest(plan.digest, &observed);
         latencies.sort_unstable();
         let percentile = |ppm: usize| -> u64 {
             let index = (latencies.len() * ppm).div_ceil(100).saturating_sub(1);
@@ -537,6 +563,22 @@ impl NeuronMicrobatchWorkerV1 {
             authority: AuthorityPosture::DENY_ALL,
         })
     }
+}
+
+fn execution_digest(plan_digest: Digest32, outputs: &[NeuronBatchHeadResultV1]) -> Digest32 {
+    let mut bytes = b"hepta.neuron.microbatch-execution.v1\0".to_vec();
+    bytes.extend_from_slice(plan_digest.as_array());
+    for output in outputs {
+        add_name(&mut bytes, output.request_id.as_str());
+        bytes.extend_from_slice(output.head_digest.as_array());
+        for array in [&output.drive_q24, &output.prediction_q24] {
+            bytes.extend_from_slice(&(array.len() as u64).to_be_bytes());
+            for value in array {
+                bytes.extend_from_slice(&value.to_be_bytes());
+            }
+        }
+    }
+    Digest32::of_bytes(&bytes)
 }
 
 fn system_unix_ms() -> Result<u64, NeuronMicrobatchErrorV1> {
