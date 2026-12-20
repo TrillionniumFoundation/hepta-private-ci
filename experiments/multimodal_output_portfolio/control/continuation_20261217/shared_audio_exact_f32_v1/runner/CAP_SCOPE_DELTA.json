@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.exact-f32.artifact-cap-scope-correction.v1",
+  "source_changed": false,
+  "workflow_changed": false,
+  "reason": "ROOT clarified accepted-success artifact cap versus rejected exceptional prefix; command log cap is checked after return and always-upload preserves failures.",
+  "files": [
+    {
+      "name": "CONTRACT.md",
+      "before": {
+        "bytes": 11732,
+        "sha256": "dae7c59945b0b89e6a83a86a068dbbf7e5581abf57e38827c75ebb461a26ac8b",
+        "git_blob": "a9e1afa75d0ca7b91dacc0721e2b5e05a8135d19"
+      },
+      "after": {
+        "bytes": 12022,
+        "sha256": "43cc1aaa788d485c4bb3e523ba45d4f2d045f2e52dc84f0f2730df4cbb5156ee",
+        "git_blob": "57445c99243b38e1024dff7c90fa2c926cb34b6e"
+      },
+      "replacements": [
+        {
+          "before": "uccess. Unpersisted in-memory proposals and arbitrary prefixes are not complete candidates.\n31. Normal artifact additionally preserves13 carrier files with declared caps; total raw-cap97,067,940<96MiB. Collector validates saved files/manifest and available carrier sizes/SHA, no codec/model resco",
+          "after": "uccess. Unpersisted in-memory proposals and arbitrary prefixes are not complete candidates.\n31. Successful, accepted normal artifact additionally preserves13 carrier files with declared caps; total raw-cap97,067,940<96MiB. This is a success/collection admission bound, not an unconditional filesystem or failed-upload quota: preparation command logs are checked against2MiB only after each command exits, and always-upload may preserve an oversized failed prefix after collection rejects it. Collector validates saved files/manifest and available carrier sizes/SHA, no codec/model resco"
+        }
+      ],
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "BUDGET.json",
+      "before": {
+        "bytes": 2721,
+        "sha256": "24d3feeb014ac5e101ab38a16d0a36b2ab79230eaedc22a7d7e4e42cc3807a83",
+        "git_blob": "d6f84db22a5b77cf430708dbfacd85ee947d4adf"
+      },
+      "after": {
+        "bytes": 3054,
+        "sha256": "f0043411e5a9066a6b07fadd3726467c540afe06f88799fc9953276aab2dc217",
+        "git_blob": "211dad9f1f1431cb69dc5997ca950e27ae8582cd"
+      },
+      "replacements": [
+        {
+          "before": "4,\n  \"normal_artifact_total_raw_cap\": 97067940,\n  \"normal_artifact_total_under_96MiB\": true,\n  \"scientific_cgroup\": {\n    \"MemoryMax\": 1073741824,\n    \"MemorySwapMax\": 0,\n    \"CPUQuota\": \"100%",
+          "after": "4,\n  \"normal_artifact_total_raw_cap\": 97067940,\n  \"normal_artifact_total_under_96MiB\": true,\n  \"artifact_cap_scope\": \"successfully collected and accepted artifacts; not an unconditional filesystem or failed-upload quota\",\n  \"unconditional_failed_prefix_artifact_cap_claimed\": false,\n  \"preparation_command_log_caps_checked_after_command_exit\": true,\n  \"always_upload_may_preserve_failed_prefix_exceeding_accepted_caps\": true,\n  \"scientific_cgroup\": {\n    \"MemoryMax\": 1073741824,\n    \"MemorySwapMax\": 0,\n    \"CPUQuota\": \"100%"
+        }
+      ],
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "PROCESS.json",
+      "before": {
+        "bytes": 2076,
+        "sha256": "abf5aaae7b1190ee51b2268b6e034ad78ba287d7d1ee2cac3958ff57021c8d78",
+        "git_blob": "6eee004d292b9f738321a9b5751550375a46507c"
+      },
+      "after": {
+        "bytes": 2076,
+        "sha256": "a7bbbab78e22b43de413acc2e3e8504a6ef088324dd03600d0597fe4a1012ae3",
+        "git_blob": "36ab936ba495a5bcdb9c12d227f5d20ae71a47fc"
+      },
+      "replacements": [
+        {
+          "before": "  \"no_RLIMIT_AS_substitute\": true,\n  \"parameter_R8_enforced\": false,\n  \"budget\": {\n    \"bytes\": 2721,\n    \"sha256\": \"24d3feeb014ac5e101ab38a16d0a36b2ab79230eaedc22a7d7e4e42cc3807a83\",\n    \"git_blob\": \"d6f84db22a5b77cf430708dbfacd85ee947d4adf\"\n  }\n}\n",
+          "after": "  \"no_RLIMIT_AS_substitute\": true,\n  \"parameter_R8_enforced\": false,\n  \"budget\": {\n    \"bytes\": 3054,\n    \"sha256\": \"f0043411e5a9066a6b07fadd3726467c540afe06f88799fc9953276aab2dc217\",\n    \"git_blob\": \"211dad9f1f1431cb69dc5997ca950e27ae8582cd\"\n  }\n}\n"
+        }
+      ],
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "RUN.json",
+      "before": {
+        "bytes": 2287,
+        "sha256": "8abc23fcc78249f147836368039a1062e748f8d0a9c7bca97e3df49a1b1de8d1",
+        "git_blob": "a2a6cb925497b4ea4319fa8f0bdd29eada737b3f"
+      },
+      "after": {
+        "bytes": 2287,
+        "sha256": "24ecf83a6f224be4fcb8b3f66c18ac6d658e8a38b40e49066e8d101671f19359",
+        "git_blob": "43762f0f62542c05347a0fd2f047efff66296986"
+      },
+      "replacements": [
+        {
+          "before": "4866cb2ff3b88f825b591cafda557c8cb83ecd8\"\n  },\n  \"process\": {\n    \"bytes\": 2076,\n    \"sha256\": \"abf5aaae7b1190ee51b2268b6e034ad78ba287d7d1ee2cac3958ff57021c8d78\",\n    \"git_blob\": \"6eee004d292b9f738321a9b5751550375a46507c\"\n  },\n  \"candidate_core\": {\n    \"git_blob\": \"24d78de93ed90d6de1df95518d6c5b1cf6493497\",\n    \"s",
+          "after": "4866cb2ff3b88f825b591cafda557c8cb83ecd8\"\n  },\n  \"process\": {\n    \"bytes\": 2076,\n    \"sha256\": \"a7bbbab78e22b43de413acc2e3e8504a6ef088324dd03600d0597fe4a1012ae3\",\n    \"git_blob\": \"36ab936ba495a5bcdb9c12d227f5d20ae71a47fc\"\n  },\n  \"candidate_core\": {\n    \"git_blob\": \"24d78de93ed90d6de1df95518d6c5b1cf6493497\",\n    \"s"
+        }
+      ],
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ]
+}

@@ -1,0 +1,824 @@
+--- a/inverse_worker.py
++++ b/shared_audio_exact_runner.py
+@@ -1,11 +1,16 @@
+-"""Bounded original-head2_b inverse experiment over a fixed training menu.
+-No optimizer, encoder, policy search, autograd, initializer or old main/propose.
+-Twenty-four fresh full trees; development read only after the training decision.
++"""One exact-only audio-bias proposal from the accepted 677d checkpoint.
++The fixed shared residual may lower individual audio scores. Acceptance requires
++full realization/invariants, fresh strict CE and all original 32 own-law floors.
++No optimizer, encoder, policy search, initializer, retry or radius acceptance gate.
+ """
+ import argparse
+ import array
+ from fractions import Fraction as F
+ import hashlib
++import io
++import lzma
++import platform
++import zipfile
+ import json
+ import math
+ import os
+@@ -21,8 +26,12 @@
+ 
+ START, CPU_START = time.monotonic(), time.process_time()
+ LIMIT, RESERVE = 96*1024*1024, 512*1024
+-CHECKPOINT = "95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2"
+-FUNCTIONAL = "6d982f3218a6da6edd5dc5d185b3fd4f2d3aa05f74a6b5d64e25d139dca6c664"
++CHECKPOINT = "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
++FUNCTIONAL = "c836a1be573d0fca8623ee02feaba025ad17cb27e0d7ecae7c19ef24e26cfca1"
++FLOOR_CHECKPOINT = "95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2"
++FLOOR_FUNCTIONAL = "6d982f3218a6da6edd5dc5d185b3fd4f2d3aa05f74a6b5d64e25d139dca6c664"
++TASK = "/tmp/hepta-audio-exact-realization-v1"
++UNIT = "hepta-audio-exact-realization-v1.service"
+ POLICY_SHA = "dc100bc72193e2615e83e28b01e9ea1767b5ca745df17eab45087453cc52965d"
+ BIAS_START, BIAS_END = 2408908, 2472908
+ N_AUDIO, QUALITY_DEN = 16000, 16000*65535**2
+@@ -34,9 +43,9 @@
+     "tree": "d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d",
+     "interval": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+     "worker_helpers": "069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165",
+-    "audio_bias_inverse": "a3f82bcc1a54949f61cd7e04344521b89e6e04c7978a11df4f8d94c4e55b7414",
++    "audio_bias_exact": "807522648f78fbc9a107cb256c11be9396032b88bb2de0c26eb0041558d36339",
+ }
+-REPORT = {"schema": "neural-media-audio-bias-inverse-verification.v1",
++REPORT = {"schema": "hepta.shared-audio-exact-f32-verification.v1",
+           "complete": False, "committed": False, "deployment_accepted": False,
+           "inverse_calls": 0, "inverse_returned": False,
+           "inverse_head_entries": 0, "inverse_head_returns": 0,
+@@ -47,6 +56,7 @@
+           "parameter_R8_constraint_applied": False}
+ READS = {}
+ DECIDED = False
++QUERY_PROGRESS = {}
+ 
+ 
+ def need(ok, message):
+@@ -134,17 +144,33 @@
+     return list(resource.getrlimit(kind))
+ 
+ 
++def cgroup_snapshot():
++    rows = Path("/proc/self/cgroup").read_text().splitlines()
++    groups = [x[3:] for x in rows if x.startswith("0::/")]
++    need(len(groups) == 1 and ".." not in Path(groups[0]).parts
++         and Path(groups[0]).name == UNIT, "observed dedicated cgroup-v2 service")
++    cg = Path("/sys/fs/cgroup")/groups[0].lstrip("/")
++    memory = (cg/"memory.max").read_text().strip()
++    swap = (cg/"memory.swap.max").read_text().strip()
++    cpu = (cg/"cpu.max").read_text().split()
++    need(memory.isdecimal() and 0 < int(memory) <= 1 << 30, "hard cgroup memory limit <=1GiB")
++    need(swap == "0", "observed zero additional swap")
++    need(len(cpu) == 2 and all(x.isdecimal() for x in cpu)
++         and 0 < int(cpu[0]) <= int(cpu[1]), "hard cgroup CPU quota <=1 CPU")
++    result = {"path": groups[0], "memory_max_bytes": int(memory), "swap_max_bytes": 0,
++              "cpu_max": cpu, "control_group_is_not_RLIMIT_AS": True}
++    for name in ("memory.current", "memory.peak", "memory.events", "cpu.stat", "cgroup.procs"):
++        path = cg/name
++        if path.exists():
++            result[name] = path.read_text()[:8192]
++    return result
++
++
+ def resource_state():
+     need(sys.platform == "linux" and sys.version_info[:3] == (3, 12, 3)
+-         and sys.byteorder == "little", "fixed Linux CPython3.12.3 little-endian")
+-    groups = [x[3:] for x in Path("/proc/self/cgroup").read_text().splitlines() if x.startswith("0::/")]
+-    need(len(groups) == 1 and ".." not in Path(groups[0]).parts, "cgroup v2 identity")
+-    cg = Path("/sys/fs/cgroup")/groups[0].lstrip("/")
+-    memory = (cg/"memory.max").read_text().strip()
+-    cpu = (cg/"cpu.max").read_text().split()
+-    need(memory.isdecimal() and 0 < int(memory) <= 1 << 30, "observed hard MemoryMax <=1GiB")
+-    need(len(cpu) == 2 and all(x.isdecimal() for x in cpu)
+-         and 0 < int(cpu[0]) <= int(cpu[1]), "observed <= one CPU quota")
++         and sys.byteorder == "little" and platform.machine() == "x86_64",
++         "new explicit Linux CPython3.12.3 x86_64 little-endian environment")
++    group = cgroup_snapshot()  # Before every scientific dependency import.
+     need(os.nice(0) <= 15, "nice cannot be raised")
+     os.nice(15-os.nice(0))
+     os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+@@ -155,16 +181,18 @@
+               "address_space_unchanged": list(resource.getrlimit(resource.RLIMIT_AS))}
+     signal.signal(signal.SIGALRM, alarm)
+     signal.setitimer(signal.ITIMER_REAL, max(0.001, 590-(time.monotonic()-START)))
+-    return {"memory_max_bytes": int(memory), "cpu_max": cpu,
+-            "affinity": sorted(os.sched_getaffinity(0)), "nice": os.nice(0),
+-            "rlimits": limits, "python": sys.version, "platform": sys.platform}
+-
++    return {"cgroup_initial": group, "memory_max_bytes": group["memory_max_bytes"],
++            "cpu_max": group["cpu_max"], "affinity": sorted(os.sched_getaffinity(0)),
++            "nice": os.nice(0), "rlimits": limits, "python": sys.version,
++            "platform": platform.platform(), "libc": platform.libc_ver(),
++            "same_version_does_not_prove_old_backend_bit_identity": True}
+ 
+ def output_caps():
+-    caps = {"source.original.py": 65536, "input.original.json": 65536, "source_manifest.json": 65536,
+-            "input_admission.json": 131072, "runtime_resources.json": 16384,
++    caps = {"source.original.py": 98304, "input.original.json": 65536, "source_manifest.json": 65536,
++            "input_admission.json": 131072, "runtime_resources.json": 65536,
++            "baseline_admission.json": 131072, "cgroup_final.json": 16384,
+             "functional_models.json": 32768, "occurrence_binding.json": 131072,
+-            "inverse_queries.json": 524288, "head2_bias_changes.json": 131072,
++            "inverse_queries.json": 262144, "head2_bias_changes.json": 131072,
+             "quality_measures.json": 131072, "method_invariants.json": 262144,
+             "decision.json": 65536, "development_observation.json": 131072,
+             "verification.json": 262144, "process_receipt.json": 131072,
+@@ -182,7 +210,8 @@
+         caps[cohort+"/interval_input.json"] = 196608
+         caps[cohort+"/interval.json"] = 65536
+         caps[cohort+"/content.json"] = 4096
+-    need(len(caps) == 85 and sum(caps.values()) == 77931364 < LIMIT, "exact output schedule")
++    need(len(caps) == 87 and sum(caps.values()) == 77898596
++         and sum(caps.values())+RESERVE < LIMIT, "exact output schedule plus final reserve")
+     return caps
+ 
+ 
+@@ -227,7 +256,7 @@
+     names = {"codec": "neural_media_codecs", "legacy_model": "neural_media_model",
+              "tree": "neural_media_tree", "interval": "empirical_entropic_interval",
+              "worker_helpers": "frozen_audio_inverse_worker_helpers",
+-             "audio_bias_inverse": "audio_bias_inverse"}
++             "audio_bias_exact": "audio_bias_exact"}
+     need(set(spec["sources"]) == set(SOURCE_SHA), "six frozen dependencies")
+     loaded, bodies = {}, {}
+     for key, name in names.items():
+@@ -262,101 +291,135 @@
+ 
+ 
+ def admit(spec):
+-    need(spec["schema"] == "hepta.audio-bias-inverse-run.v1"
++    need(spec["schema"] == "hepta.shared-audio-exact-f32-run.v1"
+          and spec["accepted_checkpoint_sha256"] == CHECKPOINT
+          and spec["accepted_functional_id"] == FUNCTIONAL
+-         and tuple(spec["train_contexts"]) == TRAIN
+-         and spec["output_caps"] == output_caps(), "fixed input scientific domain")
++         and spec["task_root"] == TASK and spec["output_root"] == TASK+"/run_01"
++         and spec["source_path"] == TASK+"/runner.py" and spec["bank_root"] == TASK+"/bank"
++         and tuple(spec["train_contexts"]) == TRAIN and spec["output_caps"] == output_caps()
++         and spec["parameter_R8_enforced"] is False, "fixed current center and exact domain")
+     need(spec["limits"] == {
+         "whole_seconds": 600, "work_wall_seconds": 576, "cpu_soft_seconds": 480,
+         "cpu_hard_seconds": 481, "memory_bytes": 1073741824, "cpu_quota_percent": 100,
+         "nice": 15, "output_bytes": 100663296, "reserve_bytes": 524288,
+         "per_file_bytes": 4194304, "inverse_absolute_wall_offset": 480,
+-        "inverse_absolute_cpu_offset": 400, "head_call_cap": 57152}, "fixed finite resources")
++        "inverse_absolute_cpu_offset": 400, "head_call_cap": 5472}, "fixed finite resources")
++    need(spec["science_evaluation_schedule"] == {
++        "fresh_baseline_trees": 8, "fresh_candidate_trees": 8, "postdecision_dev_trees": 8,
++        "fresh_head_calls": 1824, "exact_query_head_calls_max": 5472, "combined_head_calls_max": 7296,
++        "policy_calls": 216, "advance_calls": 192, "initial_calls": 24}, "one finite proposal schedule")
+     roles = spec["roles"]
+-    expected = {"outer_manifest", "parent_receipt", "normal_terminal", "bank_manifest", "run_bound",
+-                "incumbent_checkpoint", "incumbent_layout", "selector_result", "selector_search",
+-                "selector_admission", "selector_manifest", "selector_sse", "selector_residual",
+-                "selector_terminal"}
+-    expected |= {f"{kind}_{i:02d}" for kind in ("tree", "bundle", "target", "dev_tree") for i in range(8)}
++    expected = {"failed_manifest", "failed_verification", "failed_receipt", "bank_manifest", "run_bound",
++        "incumbent_checkpoint", "incumbent_layout", "recovery_manifest", "recovery_decision",
++        "recovery_quality", "recovery_functional", "recovery_terminal", "shared_candidate",
++        "shared_coefficients", "shared_baseline", "shared_result", "shared_admission", "shared_residual"}
++    expected |= {f"{kind}_{i:02d}" for kind in ("tree", "bundle", "target", "dev_tree", "dev_bundle") for i in range(8)}
+     expected |= {p+"_"+n for p in ("baseline", "dev") for n in ("interval_input", "interval", "content")}
+-    need(set(roles) == expected and len(roles) == 52
+-         and sum(r["bytes"] for r in roles.values()) == 12817650, "52 pinned original roles")
+-    out_path = plain_path(spec["output_root"])
+-    for item in list(roles.values())+list(spec["sources"].values()):
++    need(set(roles) == expected and len(roles) == 64
++         and sum(x["bytes"] for x in roles.values()) == 20108943, "all64 fixed original roles")
++    for item in list(roles.values())+list(spec["sources"].values())+list(spec["archives"].values()):
+         path = plain_path(item["path"])
+-        need(path != out_path and out_path not in path.parents and path not in out_path.parents,
+-             "output separated from every input/source")
+-    incoming = {}
++        out_path = Path(spec["output_root"])
++        need(Path(TASK) in path.parents and out_path not in path.parents and path != out_path,
++             "fixed private task inputs separated from output")
++    incoming = {key: read_fixed(item, "role:"+key) for key, item in roles.items()
++                if not key.startswith("dev_")}
++    # Hashing the compressed transport does not inspect development bodies.
++    for key, item in spec["archives"].items():
++        read_fixed(item, "archive:"+key, 8 << 20)
++    terminal_ok(parse(incoming["recovery_terminal"]), "1a29038a7a0-774e-9d1a")
++    failed = parse(incoming["failed_manifest"])
++    need(failed["complete"] is False and len(failed["files"]) == 58
++         and parse(incoming["failed_verification"])["complete"] is False
++         and parse(incoming["failed_receipt"])["program_exit_code"] == 1,
++         "old failed59 remains an immutable failed prefix")
++    oldmap = {x["name"]: {"bytes": x["bytes"], "sha256": x["sha256"]} for x in failed["files"]}
++    recovered = parse(incoming["recovery_manifest"])
++    need(recovered["complete"] is True and recovered["manifest_excludes_itself"] is True
++         and len(recovered["files"]) == 43, "separate completed44 recovery")
++    recmap = {x["name"]: {"bytes": x["bytes"], "sha256": x["sha256"]} for x in recovered["files"]}
+     for key, item in roles.items():
+-        if not key.startswith("dev_"):
+-            incoming[key] = read_fixed(item, "role:"+key)
+-    terminal_ok(parse(incoming["normal_terminal"]), "1a28ff2e54b-774e-9a10")
+-    terminal_ok(parse(incoming["selector_terminal"]), "1a2900ec013-774e-9b43")
+-    parent = parse(incoming["parent_receipt"])
+-    need(parent["passed"] is True and parent["child_started"] is True
+-         and parent["group_absent"] is True and parent["all_admitted_originals_after_verified"] is True
+-         and parent["child_result"]["committed"] is False, "latest completed scientific HOLD")
++        if item["carrier"] in ("failed59", "recovery44") and item["member"] != "ARTIFACT_MANIFEST.json":
++            mapping = oldmap if item["carrier"] == "failed59" else recmap
++            need(mapping[item["member"]] == {"bytes": item["bytes"], "sha256": item["sha256"]},
++                 "each consumed original tied to its own actual manifest")
++    for key, name in (("recovery_decision", "decision.json"), ("recovery_quality", "quality_measures.json"),
++                      ("recovery_functional", "functional_models.json")):
++        need(recmap[name] == {"bytes": roles[key]["bytes"], "sha256": roles[key]["sha256"]},
++             "copied recovery training metadata matches recovery44")
+     identity = functional(CHECKPOINT)
+-    models = parent["child_result"]["complete_functional_models"]
+-    need(identity["identity_sha256"] == FUNCTIONAL
+-         and models["incumbent"] == models["retained"] == identity, "full original incumbent identity")
+-    outer = parse(incoming["outer_manifest"])
+-    need(outer["schema"] == "hepta.neural-media.memory-generator-law-floor.parent-artifacts.v1"
+-         and outer["manifest_excludes_itself"] is True and len(outer["files"]) == 100,
+-         "fixed original101 manifest")
+-    prefix = spec["original_run_root"]+"/"
+-    for key, item in roles.items():
+-        if item["path"].startswith(prefix) and key != "outer_manifest":
+-            name = item["path"][len(prefix):]
+-            need(outer["files"][name] == {"bytes": item["bytes"], "sha256": item["sha256"]},
+-                 "every run original including future dev bound by actual manifest")
++    decision, models = parse(incoming["recovery_decision"]), parse(incoming["recovery_functional"])
++    need(identity["identity_sha256"] == FUNCTIONAL and decision["committed"] is True
++         and decision["decision"] == "COMMIT" and decision["source_failed_job_remains_failed"] is True
++         and decision["candidate"] == decision["retained"] == models["candidate"] == models["retained"] == identity,
++         "accepted complete677d weights/class/route inherited from completed recovery")
+     run = parse(incoming["run_bound"])
+-    need(run["bank_root"] == spec["bank_root"]
+-         and run["bank_manifest"]["sha256"] == roles["bank_manifest"]["sha256"],
+-         "same frozen bank and run")
++    need(run["bank_manifest"]["sha256"] == roles["bank_manifest"]["sha256"], "original frozen bank identity")
+     floor = run["generator_continuation"]["quality_floors"]
+-    need(floor["checkpoint_sha256"] == CHECKPOINT
+-         and floor["accepted_functional_identity"] == FUNCTIONAL and len(floor["rows"]) == 8,
+-         "same predeclared32 conditional floors")
+-    selector = parse(incoming["selector_result"])
+-    search, admission = parse(incoming["selector_search"]), parse(incoming["selector_admission"])
+-    manifest = parse(incoming["selector_manifest"])
+-    need(selector["complete"] is True and selector["postread_complete"] is True
+-         and selector["scan_complete"] is True and selector["complete_pairs"] == 82110
+-         and selector["selected_pairs"] == 64 and selector["scientific_adoption"] is False
+-         and selector["old_accepted_checkpoint_sha256"] == CHECKPOINT
+-         and selector["old_accepted_functional_id"] == FUNCTIONAL, "fixed successful selector output")
+-    need(manifest["complete"] is True and manifest["manifest_excludes_itself"] is True
+-         and len(manifest["files"]) == 7, "selector full8 original manifest")
+-    for role, name in (("selector_result", "RESULT.json"), ("selector_search", "SEARCH.json"),
+-                       ("selector_admission", "ADMISSION.json"), ("selector_sse", "SSE_DELTAS.json"),
+-                       ("selector_residual", "RESIDUAL.i16le")):
+-        need(manifest["files"][name] == {"bytes": roles[role]["bytes"], "sha256": roles[role]["sha256"]},
+-             "consumed selector artifacts bound by actual manifest")
+-    for role, original in admission["roles"].items():
+-        need(original["path"] == roles[role]["path"] and original["bytes"] == roles[role]["bytes"]
+-             and original["sha256"] == roles[role]["sha256"], "identical selector original data")
+-    need(search["complete_scan"] is True and search["development_used"] is False
+-         and search["menu_pairs"] == 82110 and search["occurrence_count"] == 152
+-         and len(search["normalized_pairs"]) == 64, "one original fixed train-only menu")
+-    z = array.array("h")
+-    z.frombytes(incoming["selector_residual"])
++    need(floor["checkpoint_sha256"] == FLOOR_CHECKPOINT
++         and floor["accepted_functional_identity"] == FLOOR_FUNCTIONAL and len(floor["rows"]) == 8
++         and floor == parse(incoming["recovery_quality"])["fixed_floors"],
++         "same predeclared32 floors remain separate from current677d")
++    shared, coeff = parse(incoming["shared_candidate"]), parse(incoming["shared_coefficients"])
++    baseline, result, admission = [parse(incoming["shared_"+k]) for k in ("baseline", "result", "admission")]
++    need(shared["available"] is True and shared["nonempty"] is True and shared["adoption"] is False
++         and shared["baseline_checkpoint"] == CHECKPOINT and shared["actual_bias_realization"] is None
++         and coeff["available"] is True and coeff["normalized_pairs"] == shared["normalized_pairs"]
++         and result["complete"] is True and result["candidate_available"] is True
++         and result["development_payload_reads"] == 0 and admission["passed"] is True
++         and admission["baseline"] == identity and baseline["checkpoint_sha256"] == CHECKPOINT
++         and baseline["functional_identity"] == FUNCTIONAL, "fixed saved train-only shared proposal")
++    pairs = coeff["normalized_pairs"]
++    z = array.array("h"); z.frombytes(incoming["shared_residual"])
+     expected_z, used = [0]*16000, set()
+-    for p in search["normalized_pairs"]:
++    need(len(pairs) == 64 and len(shared["occurrences"]) == 152 and len(z) == 16000, "fixed complete menu")
++    for p in pairs:
+         need(set(p) == {"i", "j", "sign", "d"} and all(type(v) is int for v in p.values())
+              and p["sign"] in (-1, 1) and 1 <= p["d"] <= 1024
+              and any(a <= p["i"] < p["j"] < b for a, b in BINS)
+-             and p["i"] not in used and p["j"] not in used, "64 disjoint same-bin pairs")
++             and p["i"] not in used and p["j"] not in used, "fixed64 disjoint same-bin full amplitudes")
+         used.update((p["i"], p["j"]))
+         expected_z[p["i"]], expected_z[p["j"]] = p["sign"]*p["d"], -p["sign"]*p["d"]
+-    need(list(z) == expected_z and sum(x*x for x in z) == selector["residual_pcm_norm_squared"],
+-         "selector original residual agrees with actual pairs")
++    need(list(z) == expected_z and sha(incoming["shared_residual"]) == shared["PCM_residual_sha256"]
++         and sum(x*x for x in z) == shared["PCM_residual_norm_squared"], "all16000 frozen residual words")
+     need(sha(incoming["incumbent_checkpoint"]) == CHECKPOINT
+          and sha(incoming["incumbent_checkpoint"][57088:57548]) == POLICY_SHA,
+-         "complete checkpoint and115 actual policy words")
+-    return incoming, floor, search["normalized_pairs"], identity
+-
++         "complete current677d checkpoint and115 frozen policy words")
++    return incoming, floor, pairs, identity
++
++
++def load_development_archive(spec):
++    need(DECIDED, "development archive decoded only after durable decision")
++    item = spec["archives"]["recovery44"]
++    compressed = read_fixed(item, "archive:recovery44", 8 << 20)
++    decoder = lzma.LZMADecompressor(format=lzma.FORMAT_XZ, memlimit=64 << 20)
++    raw = decoder.decompress(compressed, max_length=item["zip_bytes"]+1)
++    need(decoder.eof and not decoder.unused_data and len(raw) == item["zip_bytes"]
++         and sha(raw) == item["zip_sha256"], "fixed single-stream44 XZ and complete ZIP")
++    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
++        infos = archive.infolist()
++        need(len(infos) == len({x.filename for x in infos}) == 44
++             and {x.filename for x in infos} == set(item["files"]), "exact44 ZIP namespace")
++        for info in infos:
++            check()
++            name = info.filename
++            need(not info.is_dir() and not name.startswith("/") and ".." not in Path(name).parts
++                 and "\\" not in name and not info.flag_bits & 1
++                 and info.compress_type == zipfile.ZIP_STORED and not info.extra
++                 and not info.comment and not stat.S_ISLNK(info.external_attr >> 16), "regular STORED input")
++            pin = item["files"][name]
++            need(info.file_size == pin["bytes"] <= 4 << 20, "bounded original44 member")
++            body = archive.read(info)  # zipfile checks the stored CRC.
++            need(len(body) == pin["bytes"] and sha(body) == pin["sha256"], "complete44 member identity")
++            for role, target in spec["roles"].items():
++                if role.startswith("dev_") and target["member"] == name:
++                    path = plain_path(target["path"])
++                    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
++                    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
++                    with os.fdopen(fd, "wb") as stream:
++                        stream.write(body); stream.flush(); os.fsync(stream.fileno())
++                    read_fixed(target, "role:"+role)
++    REPORT["development_archive_decoded_after_decision"] = True
+ 
+ def wav_pcm(raw):
+     header = (b"RIFF"+struct.pack("<I", 32036)+b"WAVEfmt "
+@@ -399,7 +462,7 @@
+         schedule.append((b//2, (-1, 1)[b%2]))
+         schedule.extend((m, s) for m in range(4) for s in (-1, 1))
+     occurrences, pcm, evidence, targets = [], [], [], []
+-    selector_rows = parse(incoming["selector_sse"])["rows"]
++    shared_rows = parse(incoming["shared_candidate"])["occurrences"]
+     for k, (record, packet) in enumerate(zip(baseline_records, training)):
+         out.check()
+         old = parse(incoming[f"tree_{k:02d}"])
+@@ -409,6 +472,8 @@
+              and all(l["structural_complete"] for l in old["leaves"]),
+              "fresh complete baseline equals pinned complete tree")
+         bodies = split_payloads(old, incoming[f"bundle_{k:02d}"])
++        fresh = (out.root/f"train_baseline/tree_{k:02d}.payloads.bin").read_bytes()
++        need(fresh == incoming[f"bundle_{k:02d}"], "all76 fresh baseline payload bodies byte-identical")
+         target = wav_pcm(incoming[f"target_{k:02d}"])
+         need(tuple(target) == packet["targets"][2][1], "same exact train target PCM")
+         targets.append(target)
+@@ -429,20 +494,19 @@
+             old_sse = sum((int(t)-int(y))**2 for t, y in zip(target, audio))
+             need(F(*map(int, item["quality"])) == 1-F(old_sse, QUALITY_DEN), "stored audio quality exact")
+             s = len(pcm)
+-            previous = selector_rows[s]
+-            need(previous["occurrence"] == s and previous["context_index"] == k
+-                 and previous["video_id"] == TRAIN[k] and previous["payload_index"] == j
+-                 and previous["old_wav_sha256"] == sha(raw) and previous["old_sse"] == old_sse
+-                 and previous["target_wav_sha256"] == packet["target_sha256"][2],
+-                 "selector and actual inverse occurrence domains identical")
++            previous = shared_rows[s]
++            need(previous["occurrence"] == s and previous["video_id"] == TRAIN[k]
++                 and previous["payload_id"] == j and previous["SSE_before"] == old_sse
++                 and F(*map(int, previous["quality_before"])) == 1-F(old_sse, QUALITY_DEN),
++                 "shared residual uses exactly the current677d training occurrence")
+             occurrences.append((h, sigma)); pcm.append(audio)
+             evidence.append({"occurrence": s, "context_index": k, "video_id": TRAIN[k],
+                 "payload_index": j, "innovation": sigma, "h_before_innovation_f32_hex": words.hex(),
+                 "old_wav_sha256": sha(raw), "target_wav_sha256": packet["target_sha256"][2],
+                 "old_sse": old_sse, "old_bin_sums": [sum(audio[a:b]) for a, b in BINS],
+                 "feedback_f64_hex": item["feedback_f64_hex"]})
+-    need(len(occurrences) == len(pcm) == len(evidence) == len(selector_rows) == 152, "all152 occurrences")
+-    out.json("occurrence_binding.json", {"schema": "audio-bias-fixed-training-occurrences.v1",
++    need(len(occurrences) == len(pcm) == len(evidence) == len(shared_rows) == 152, "all152 occurrences")
++    out.json("occurrence_binding.json", {"schema": "shared-audio-current677d-training-occurrences.v1",
+         "rows": evidence, "targets_used_only_for_training_evaluation": True,
+         "core_inputs_have_no_target_or_context_features": True,
+         "original_private_feature_is_not_reapplied": True}, 131072)
+@@ -510,12 +574,17 @@
+         "candidate_sha256": sha(after), "all_other_parameter_bytes_unchanged": True,
+         "frozen_policy_sha256": sha(after[57088:57548]), "changed_F32_words": len(rows),
+         "rows": rows, "squared_norm_integer": str(squared), "squared_norm_scale_exponent": -298,
+-        "parameter_box": [-4, 4], "R8_enforced": False,
++        "parameter_box": [-4, 4], "R8_enforced": False, "parameter_R8_enforced": False,
++        "norm_center_checkpoint_sha256": CHECKPOINT,
++        "all_parameter_displacements_exact_because_every_other_word_is_unchanged": True,
+         "PCM_residual_norm_is_not_a_parameter_norm": True}
+ 
+ 
+ def verify_method(out, incoming, baseline_records, candidate_records, pcm, targets, evidence, inverse):
+-    z, found = inverse["residual_pcm"], inverse["found_pairs"]
++    saved_residual = array.array("h")
++    saved_residual.frombytes(incoming["shared_residual"])
++    z = list(saved_residual)
++    found = parse(incoming["shared_coefficients"])["normalized_pairs"]
+     need(len(z) == 16000 and all(type(x) is int and abs(x) <= 1024 for x in z)
+          and all(sum(z[a:b]) == 0 for a, b in BINS), "common bounded zero-bin residual")
+     expected, used = [0]*16000, set()
+@@ -526,7 +595,8 @@
+         expected[p["i"]], expected[p["j"]] = p["sign"]*p["d"], -p["sign"]*p["d"]
+     need(expected == z, "realized normalized pairs and residual identical")
+     rows, context_rows, pair_minima = [], [], [None]*len(found)
+-    valid, s = True, 0
++    valid, s = inverse.get("applied") is True, 0
++    shared_rows = parse(incoming["shared_candidate"])["occurrences"]
+     for k, (old, new) in enumerate(zip(baseline_records, candidate_records)):
+         out.check()
+         bundle_path = out.root/f"train_candidate/tree_{k:02d}.payloads.bin"
+@@ -535,10 +605,12 @@
+             raw = stream.read(76*32768+1)
+         need(len(raw) <= 76*32768, "bounded actual candidate bundle read")
+         bodies = split_payloads(new, raw)
++        original_bodies = split_payloads(old, incoming[f"bundle_{k:02d}"])
+         context_ok = (old["video_id"] == new["video_id"] == TRAIN[k]
+             and old["targets_sha256"] == new["targets_sha256"]
+             and old["encoder_memory"] == new["encoder_memory"]
+             and old["requested_modalities"] == new["requested_modalities"]
++            and len(old["first_branches"]) == len(new["first_branches"]) == 8
+             and len(old["policy_nodes"]) == len(new["policy_nodes"]) == 9
+             and len(old["leaves"]) == len(new["leaves"]) == 73)
+         node_same = []
+@@ -557,7 +629,7 @@
+         non_audio, audio = [], []
+         for j, (a, b, body) in enumerate(zip(old["payloads"], new["payloads"], bodies)):
+             if a["mode"] != "audio":
+-                non_audio.append(a == b)
++                non_audio.append(a == b and body == original_bodies[j])
+                 continue
+             observation, old_pcm, target = evidence[s], pcm[s], targets[k]
+             need(observation["context_index"] == k and observation["payload_index"] == j,
+@@ -581,7 +653,9 @@
+                 pair_gains.append(delta)
+                 pair_minima[pi] = delta if pair_minima[pi] is None else min(pair_minima[pi], delta)
+             same = same and gain == sum(pair_gains) and gain % 2 == 0
+-            same = same and all(g > 0 for g in pair_gains) and (gain > 0 if found else gain == 0)
++            previous = shared_rows[s]
++            same = same and new_sse == previous["SSE_after"] and gain == previous["SSE_gain"]
++            # Signed occurrence gains are allowed; only full CE and original floors decide.
+             same = same and F(*map(int, b["quality"])) == 1-F(new_sse, QUALITY_DEN)
+             audio.append(same)
+             rows.append({**observation, "new_wav_sha256": sha(body), "new_sse": new_sse,
+@@ -599,17 +673,21 @@
+     need(s == len(rows) == 152 and len(context_rows) == 8, "full method-check domain")
+     minimum = min(r["old_minus_new_sse"] for r in rows)
+     score_sum = sum(pair_minima)
+-    valid = valid and score_sum <= minimum and all(x > 0 for x in pair_minima)
+-    delta = F(minimum, 8*QUALITY_DEN)
+-    return {"schema": "audio-bias-fresh-tree-method-invariants.v1",
++    valid = valid and score_sum <= minimum
++    # A negative per-occurrence minimum is not a positive CE lower-bound certificate.
++    return {"schema": "shared-audio-exact-fresh-tree-method-invariants.v1",
+         "passed": valid, "contexts": context_rows, "SSE_rows": rows, "D_min": minimum,
++        "actual_fresh_candidate_D_min": minimum,
++        "shared_integer_proposal_D_min": parse(incoming["shared_candidate"])["D_min"],
++        "core_exact_realization_applied": inverse.get("applied") is True,
+         "realized_pair_minima": pair_minima, "sum_realized_pair_minima": score_sum,
+-        "selector_original_D_min_not_inherited": True, "realized_pairs": len(found),
++        "old_selector95899_SSE_not_used": True, "requested_pairs": len(found),
++        "realized_pairs": len(found) if inverse.get("applied") else 0,
++        "every_occurrence_or_pair_positive_gain_required": False,
+         "residual_support": sum(x != 0 for x in z), "residual_PCM_squared_norm": sum(x*x for x in z),
+-        "conditional_unquantized_CE_gain_lower": qpair(delta),
+-        "conditional_Q32_CE_gain_lower": qpair(delta-F(1, 1 << 32)),
+-        "ideal_zero_width_preflight": delta > F(1, 1 << 31),
+-        "bound_requires_all_recorded_method_invariants": True,
++        "conditional_unquantized_CE_gain_lower": None,
++        "conditional_Q32_CE_gain_lower": None, "min_based_positive_CE_gate_used": False,
++        "actual_fresh_strict_interval_is_the_CE_gate": True,
+         "raw_history_digest_identity_claimed": False,
+         "head_weight_realization_rechecked_by_fresh_trees": True,
+         "all_zero_count_and_failure_paths_retained": True}
+@@ -639,7 +717,7 @@
+             names.append(rel)
+     need(set(names) == {x["name"] for x in out.files}, "physical prefix equals completed registry")
+     if complete:
+-        need(set(names) == set(out.caps), "complete exact85 output namespace")
++        need(set(names) == set(out.caps), "complete exact87 output namespace")
+ 
+ 
+ def full_postread(spec, bank_records, W):
+@@ -648,6 +726,8 @@
+         read_fixed(item, "role:"+key)
+     for key, item in spec["sources"].items():
+         read_fixed(item, "source:"+key, 65536)
++    for key, item in spec["archives"].items():
++        read_fixed(item, "archive:"+key, 8 << 20)
+     W.unchanged(Path(spec["bank_root"]), bank_records)
+     REPORT["all_originals_sources_and_bank_payloads_postread"] = True
+     REPORT["input_snapshot_atomicity_claimed"] = False
+@@ -657,13 +737,25 @@
+     global DECIDED
+     incoming, floor, pairs, incumbent_id = admit(spec)
+     need(Path(sys.executable) == Path(spec["python"]["path"]), "fixed executable entry")
+-    executable = {**spec["python"]["resolved_file"], "path": str(Path(sys.executable).resolve())}
+-    read_fixed(executable, "resolved_python", 16*1024*1024)
+-    read_fixed({**spec["runtime_lock"]["identity"], "path": spec["runtime_lock"]["path"]},
+-               "runtime_lock", 65536)
++    resolved = Path(sys.executable).resolve()
++    with resolved.open("rb") as stream:
++        executable_bytes = stream.read((16 << 20)+1)
++    need(len(executable_bytes) <= 16 << 20, "bounded newly installed Python executable")
++    executable = {"path": str(resolved), "bytes": len(executable_bytes), "sha256": sha(executable_bytes)}
++    read_fixed(executable, "resolved_python", 16 << 20)
++    install_path = plain_path(spec["installation_report"])
++    installation_raw = install_path.read_bytes()
++    need(len(installation_raw) <= 65536, "bounded new installation receipt")
++    installation = parse(installation_raw)
++    need(installation["complete"] is True and installation["python_resolved"] == executable
++         and installation["runner_sha256"] == REPORT["source_sha256"]
++         and installation["input_sha256"] == REPORT["input_sha256"],
++         "new installation recorded resolved Python identity")
++    installation_item = {"path": str(install_path), "bytes": len(installation_raw), "sha256": sha(installation_raw)}
++    read_fixed(installation_item, "installation", 65536)
+     modules, source_bytes = import_fixed(spec, out)
+     codec, M, T, core, W, inverse_api = [modules[k] for k in
+-        ("codec", "legacy_model", "tree", "interval", "worker_helpers", "audio_bias_inverse")]
++        ("codec", "legacy_model", "tree", "interval", "worker_helpers", "audio_bias_exact")]
+     torch = M.torch
+     need(M.PARAMETERS == 827123 and torch.__version__ == "2.14.1+cpu"
+          and torch.get_default_dtype() == torch.float32, "fixed actual CPU F32 model runtime")
+@@ -671,9 +763,15 @@
+     torch.use_deterministic_algorithms(True)
+     resources.update(torch_version=torch.__version__, torch_threads=torch.get_num_threads(),
+         torch_interop_threads=torch.get_num_interop_threads(), deterministic_algorithms=True,
+-        numerical_backend_modes_changed=False,
++        old_numeric_backend_modes_not_assumed=True,
+         functional_identity_is_not_cross_environment_float_equivalence=True)
+-    out.json("runtime_resources.json", resources, 16384)
++    cpuinfo = Path("/proc/cpuinfo").read_bytes()
++    need(len(cpuinfo) <= 4 << 20, "bounded CPU identity record")
++    resources.update(installation=installation, torch_build_configuration=torch.__config__.show(),
++        cpuinfo_sha256=sha(cpuinfo), cpuinfo_prefix=cpuinfo[:8192].decode("ascii", "replace"),
++        machine=platform.machine(), kernel=platform.release(),
++        fresh_baseline_required_before_query=True, old_backend_byte_identity_presumed=False)
++    out.json("runtime_resources.json", resources, 65536)
+     rng_before = bytes(torch.get_rng_state().tolist())
+     training, train_inputs, train_bank = W.load_bank(
+         Path(spec["bank_root"]), spec["roles"]["bank_manifest"]["sha256"], codec, torch, "train")
+@@ -701,10 +799,10 @@
+     original, old_layout, old_item = checkpoint(accepted, "incumbent")
+     need(original == incoming["incumbent_checkpoint"] and old_layout == parse(incoming["incumbent_layout"])
+          and candidate.checkpoint()[0] == original, "full original checkpoint loader roundtrip")
+-    out.json("input_admission.json", {"schema": "audio-bias-inverse-admission.v1",
++    out.json("input_admission.json", {"schema": "shared-audio-exact-input-admission.v1",
+         "originals": spec["roles"], "source_originals": spec["sources"],
+-        "before_decision_reads": dict(READS), "original_role_count": 52,
+-        "original_role_bytes": 12817650, "selected_menu": pairs,
++        "before_decision_reads": dict(READS), "original_role_count": 64,
++        "original_role_bytes": 20108943, "selected_menu": pairs,
+         "development_originals_read_before_decision": False, "bank_train_receipt": train_bank,
+         "accepted_functional_model": incumbent_id,
+         "byte_pins_do_not_independently_authenticate_remote_job_provenance": True}, 131072)
+@@ -717,65 +815,78 @@
+              == incoming["baseline_interval_input"], "fresh baseline strict-law and content exact")
+     base_metrics = W.cohort_metrics(base_records)
+     base_floor = W.law_floor_gate(base_metrics, floor)
+-    need(base_floor["passed"] and all(F(*map(int, r["difference"])) == 0 for r in base_floor["rows"])
++    recovered_quality = parse(incoming["recovery_quality"])
++    need(base_metrics == recovered_quality["candidate"]
++         and base_floor == recovered_quality["candidate32_actual_law_floor"] and base_floor["passed"]
++         and sum(F(*map(int, r["difference"])) > 0 for r in base_floor["rows"]) == 8
++         and sum(F(*map(int, r["difference"])) == 0 for r in base_floor["rows"]) == 24
+          and base_content["quality_means"][0] == ["1", "1"],
+-         "fresh32 exact floor equality and old strict-B text saturation")
++         "current677d exact own-law means:8 positive audio margins and24 original ties")
+     occurrences, tensor, pcm, targets, evidence = bind_occurrences(
+         incoming, base_records, training, torch, W, out)
+     REPORT["fresh_baseline_and_floors_verified"] = True
++    out.json("baseline_admission.json", {"schema": "shared-audio-exact-fresh-baseline.v1",
++        "passed": True, "checkpoint_sha256": CHECKPOINT, "functional_identity": FUNCTIONAL,
++        "same608_full_payload_bytes": True, "same152_public_preinnovation_head_arguments": True,
++        "same76_head_output_hashes_per_context": True, "same72_policy_nodes_and584_leaves": True,
++        "same_interval_input_bytes_and_strict_interval": True, "same_original32_floor_computation": True,
++        "original_private_feature_bodies_available": False, "new_cgroup": resources["cgroup_initial"],
++        "no_cross_backend_uniform_error_claim": True, "inverse_calls_so_far": REPORT["inverse_calls"]}, 131072)
+     REPORT["inverse_calls"] += 1
+     inverse_start, inverse_cpu = time.monotonic(), time.process_time()
+-    inverse = inverse_api.invert_audio_pairs(TracedModel(candidate, "inverse"),
+-        occurrences, tensor, pairs, absolute_deadline=START+480)
+-    REPORT["inverse_returned"] = True
+-    REPORT["inverse_wall_seconds"] = time.monotonic()-inverse_start
+-    REPORT["inverse_cpu_seconds"] = time.process_time()-inverse_cpu
+-    need(inverse["actual_head_calls"] == REPORT["inverse_head_returns"] <= 57152
+-         and inverse["all_2432000_PCM_words_checked"] is True
+-         and inverse["all_feedback_integer_sums_zero"] is True
+-         and inverse["nonselected_audio_bias_words_unchanged"] is True,
+-         "one original inverse call with full actual PCM endpoint verification")
+-    for found in inverse["found_pairs"]:
+-        matches = [p for p in pairs if p["i"] == found["i"] and p["j"] == found["j"]]
+-        need(len(matches) == 1 and found["sign"] == matches[0]["sign"]
+-             and found["d"] == max(1, matches[0]["d"] >> found["level"])
+-             and 0 <= found["level"] < 11, "only original fixed pairs and declared shrink levels")
+-    out.json("inverse_queries.json", inverse, 524288)
++    try:
++        inverse = inverse_api.realize_audio_pairs_exact(TracedModel(candidate, "inverse"),
++            occurrences, tensor, pairs, absolute_deadline=START+480, progress=QUERY_PROGRESS)
++        REPORT["inverse_returned"] = True
++    finally:
++        REPORT["inverse_wall_seconds"] = time.monotonic()-inverse_start
++        REPORT["inverse_cpu_seconds"] = time.process_time()-inverse_cpu
++        if QUERY_PROGRESS:
++            out.json("inverse_queries.json", QUERY_PROGRESS, 262144, final=True)
++    need(inverse is QUERY_PROGRESS and inverse["head_attempts"] == REPORT["inverse_head_entries"]
++         and inverse["head_returns"] == REPORT["inverse_head_returns"] <= 5472
++         and inverse["requested_pairs"] == pairs and inverse["amplitude_levels"] == 1,
++         "one exact-only query and fixed attempted/returned call accounting")
++    if inverse["applied"]:
++        need(inverse["all_64_pairs_exact"] and inverse["all_2432000_PCM_words_checked"]
++             and inverse["all_2432000_PCM_words_equal_requested"] and inverse["all_feedback_integer_sums_zero"]
++             and inverse["nonselected_audio_bias_words_unchanged"], "complete exact core realization")
++    else:
++        need(inverse["bias_restored_on_return_or_exception"] and candidate.checkpoint()[0] == original,
++             "normal UNKNOWN restores the whole candidate checkpoint")
+     del occurrences, tensor
+     proposed, proposed_layout, proposed_item = checkpoint(candidate, "proposed")
+-    changes = bias_change(original, proposed, inverse["found_pairs"])
++    changes = bias_change(original, proposed, pairs if inverse["applied"] else [])
+     need(changes["frozen_policy_sha256"] == POLICY_SHA, "policy unchanged through inverse")
+     out.json("head2_bias_changes.json", changes, 131072)
+     new_trees, new_records, new_interval, new_content = W.fresh_batch(
+         TracedModel(candidate, "fresh"), training, "train_candidate", out, T, core, codec, text_memory=True)
+     del new_trees
+     method = verify_method(out, incoming, base_records, new_records, pcm, targets, evidence, inverse)
+-    old_width = F(*map(int, base_interval["ce_interval"]["upper"]))-F(*map(int, base_interval["ce_interval"]["lower"]))
+-    new_width = F(*map(int, new_interval["ce_interval"]["upper"]))-F(*map(int, new_interval["ce_interval"]["lower"]))
++    old_width = T.rational(base_interval["ce_interval"]["upper"])-T.rational(base_interval["ce_interval"]["lower"])
++    new_width = T.rational(new_interval["ce_interval"]["upper"])-T.rational(new_interval["ce_interval"]["lower"])
+     method.update(actual_old_interval_width=qpair(old_width), actual_new_interval_width=qpair(new_width),
+-        actual_width_adjusted_sufficient_preflight=(method["passed"] and
+-            F(*map(int, method["conditional_unquantized_CE_gain_lower"])) >
+-            F(1, 1 << 31)+old_width+new_width))
++                  old_failed59_endpoint_dict_bug_reused=False)
+     out.json("method_invariants.json", method, 262144)
+     new_metrics = W.cohort_metrics(new_records)
+     ce_gate = T.improvement(base_interval, new_interval)
+     floor_gate = W.law_floor_gate(new_metrics, floor)
+     old_B = T.content_improvement(base_content, new_content)
+     need(old_B["content_gate_passed"] is False, "historical strict-all-B not silently relaxed")
+-    realized = bool(inverse["found_pairs"]) and changes["changed_F32_words"] > 0
++    realized = inverse["applied"] is True and changes["changed_F32_words"] > 0
+     committed = bool(realized and method["passed"] and ce_gate["strictly_accepted"] and floor_gate["passed"])
+     candidate_id = functional(proposed_item["sha256"])
+     retained, retained_id = (candidate, candidate_id) if committed else (accepted, incumbent_id)
+-    out.json("quality_measures.json", {"schema": "audio-bias-training-quality.v1",
++    out.json("quality_measures.json", {"schema": "shared-audio-exact-training-quality.v1",
+         "fixed_floors": floor, "baseline": base_metrics, "candidate": new_metrics,
+-        "fresh_baseline_floor_equality": base_floor, "candidate_actual_law_floor_gate": floor_gate,
++        "current677d_baseline_floor_gate": base_floor, "candidate_actual_law_floor_gate": floor_gate,
+         "historical_uniform_strict_B": old_B, "CE_and_floors_share_candidate_own_complete_law": True}, 131072)
+-    decision = {"schema": "audio-bias-inverse-training-decision.v1", "committed": committed,
+-        "decision": "COMMIT" if committed else "HOLD", "nonempty_actual_weight_edit": realized,
+-        "found_pairs": len(inverse["found_pairs"]), "method_invariants_passed": method["passed"],
++    decision = {"schema": "shared-audio-exact-training-decision.v1", "committed": committed,
++        "decision": "COMMIT" if committed else "HOLD", "nonempty_actual_weight_edit": realized, "realization_status": inverse["status"],
++        "requested_pairs": 64, "realized_pairs": 64 if inverse["applied"] else 0, "method_invariants_passed": method["passed"],
+         "strict_CE": ce_gate, "conditional32_floor_passed": floor_gate["passed"],
+         "conditional32_floor": floor_gate, "historical_strict_B": old_B,
+-        "scientific_acceptance_protocol": "actual-audio-invariants-and-strict-CE-and32-law-floors-v1",
++        "scientific_acceptance_protocol": "exact-full64-PCM-feedback-law-and-strict-CE-and32-original-floors-v1",
+         "incumbent": incumbent_id, "candidate": candidate_id, "retained": retained_id,
+         "development_used_for_selection": False, "deployment_accepted": False,
+         "valid_only_with_complete_verification_and_normal_exit_zero": True,
+@@ -784,7 +895,7 @@
+         "query_failure_or_empty_result_is_not_infeasibility": True}
+     out.json("decision.json", decision, 65536)
+     DECIDED = True
+-    REPORT.update(committed=committed, decision=decision["decision"], realized_pairs=len(inverse["found_pairs"]),
++    REPORT.update(committed=committed, decision=decision["decision"], realized_pairs=64 if inverse["applied"] else 0,
+         candidate_checkpoint_sha256=proposed_item["sha256"], realized_D_min=method["D_min"],
+         method_invariants_passed=method["passed"], strict_CE_passed=ce_gate["strictly_accepted"],
+         floor32_passed=floor_gate["passed"], historical_strict_B_passed=False)
+@@ -792,13 +903,14 @@
+     need(retained_raw == (proposed if committed else original), "complete checkpoint COMMIT or rollback")
+     out.json("functional_models.json", {"incumbent": incumbent_id, "candidate": candidate_id,
+         "retained": retained_id, "same_old_M_class_used_for_all_three": True,
+-        "inverse_algorithm_source_sha256": SOURCE_SHA["audio_bias_inverse"],
++        "inverse_algorithm_source_sha256": SOURCE_SHA["audio_bias_exact"],
+         "whole_worker_source_is_an_explicit_new_algorithm_identity": True,
+         "numeric_runtime_and_layout_bound_separately": True}, 32768)
+ 
+ 
+     # Development originals and model-facing targets are opened only after decision.json exists.
+     need(DECIDED, "fixed decision precedes every development read")
++    load_development_archive(spec)
+     dev_raw = {key: read_fixed(item, "role:"+key) for key, item in spec["roles"].items()
+                if key.startswith("dev_")}
+     development, dev_inputs, dev_bank = W.load_bank(
+@@ -814,15 +926,17 @@
+     if not committed:
+         need(all(W.comparable_record(a) == W.comparable_record(b) for a, b in zip(cached_dev, dev_records))
+              and dev_interval == old_dev_interval and dev_content == old_dev_content
+-             and (out.root/"retained_dev/interval_input.json").read_bytes() == dev_raw["dev_interval_input"],
+-             "HOLD retains complete old class/weights/route and reproduces existing dev")
++             and (out.root/"retained_dev/interval_input.json").read_bytes() == dev_raw["dev_interval_input"]
++             and all((out.root/f"retained_dev/tree_{i:02d}.payloads.bin").read_bytes()
++                     == dev_raw[f"dev_bundle_{i:02d}"] for i in range(8)),
++             "HOLD retains current677d class/weights/route and every existing dev payload")
+     def interval_difference(before, after):
+-        low = F(*map(int, after["ce_interval"]["lower"]))-F(*map(int, before["ce_interval"]["upper"]))
+-        high = F(*map(int, after["ce_interval"]["upper"]))-F(*map(int, before["ce_interval"]["lower"]))
++        low = T.rational(after["ce_interval"]["lower"])-T.rational(before["ce_interval"]["upper"])
++        high = T.rational(after["ce_interval"]["upper"])-T.rational(before["ce_interval"]["lower"])
+         return {"quantized_lower": qpair(low), "quantized_upper": qpair(high),
+                 "unquantized_lower": qpair(low-F(1, 1 << 32)),
+                 "unquantized_upper": qpair(high+F(1, 1 << 32))}
+-    out.json("development_observation.json", {"schema": "audio-bias-postdecision-development.v1",
++    out.json("development_observation.json", {"schema": "shared-audio-exact-postdecision-development.v1",
+         "selection_complete_before_any_development_payload_read": True,
+         "retained_functional_model": retained_id, "original_accepted": W.cohort_metrics(cached_dev),
+         "retained": W.cohort_metrics(dev_records), "original_interval": old_dev_interval,
+@@ -836,8 +950,12 @@
+         combined_inputs[key] = value
+     full_postread(spec, combined_inputs, W)
+     read_fixed(executable, "resolved_python", 16*1024*1024)
+-    read_fixed({**spec["runtime_lock"]["identity"], "path": spec["runtime_lock"]["path"]},
+-               "runtime_lock", 65536)
++    read_fixed(installation_item, "installation", 65536)
++    final_group = cgroup_snapshot()
++    need(all(final_group[k] == resources["cgroup_initial"][k]
++             for k in ("path", "memory_max_bytes", "swap_max_bytes", "cpu_max")),
++         "same observed bounded service and limits at completion")
++    out.json("cgroup_final.json", final_group, 16384)
+     need(bytes(torch.get_rng_state().tolist()) == rng_before, "no random-state change")
+     need(accepted.checkpoint()[0] == original and candidate.checkpoint()[0] == proposed
+          and retained.checkpoint()[0] == retained_raw, "all three model objects final exact checkpoint bytes")
+@@ -852,7 +970,7 @@
+         current_accepted_functional_model_before=incumbent_id,
+         current_accepted_functional_model_after=retained_id,
+         train_bank=train_bank, development_bank=dev_bank,
+-        original_role_count=52, original_role_bytes=12817650,
++        original_role_count=64, original_role_bytes=20108943,
+         all_115_policy_words_unchanged=True, all_non_head2_b_words_unchanged=True,
+         all_584_train_paths_present=True, no_RNG_change=True,
+         same_old_model_class=True, parameter_box=[-4, 4], finite_query_menu_only=True,
+@@ -876,18 +994,18 @@
+         source_path = plain_path(spec["source_path"])
+         source_item = {"path": str(source_path), "bytes": source_path.lstat().st_size,
+                        "sha256": args.source_sha256}
+-        source = read_fixed(source_item, "worker_source", 65536)
++        source = read_fixed(source_item, "worker_source", 98304)
+         out = Output(spec["output_root"])
+-        out.write("source.original.py", source, 65536)
++        out.write("source.original.py", source, 98304)
+         out.write("input.original.json", stdin, 65536)
+         REPORT.update(source_sha256=sha(source), input_sha256=sha(stdin),
+                       normal_resources=resources, single_process=True,
+                       old_BP_parent_validator_used=False)
+         run(spec, out, resources)
+-        read_fixed(source_item, "worker_source", 65536)
++        read_fixed(source_item, "worker_source", 98304)
+         need(set(x["name"] for x in out.files) == set(out.caps)-{
+             "verification.json", "process_receipt.json", "ARTIFACT_MANIFEST.json"},
+-            "all82 scientific/source artifacts complete before publication")
++            "all84 scientific/source artifacts complete before publication")
+         check_output_inventory(out, False)
+         REPORT["complete"] = True
+         exit_code = 0
+@@ -895,7 +1013,7 @@
+         REPORT.update(complete=False, exception_type=type(exc).__name__, exception=str(exc)[:2048],
+                       traceback=traceback.format_exc()[-8192:],
+                       incomplete_prefix_is_not_adoption=True,
+-                      inverse_attempt_table_may_be_unavailable_on_exception=True,
++                      query_prefix_saved_when_output_and_publication_budget_allow=True,
+                       in_memory_candidate_is_not_a_persisted_complete_checkpoint=True)
+     finally:
+         REPORT.update(wall_seconds=time.monotonic()-START, cpu_seconds=time.process_time()-CPU_START,
+@@ -905,21 +1023,21 @@
+         try:
+             if out is not None:
+                 out.json("verification.json", REPORT, 262144, final=True)
+-                receipt = {"schema": "audio-bias-inverse-single-process-receipt.v1",
++                receipt = {"schema": "shared-audio-exact-single-process-receipt.v1",
+                     "complete": REPORT["complete"], "program_exit_code": exit_code,
+                     "committed": REPORT["committed"], "normal_outer_terminal_embedded": False,
+                     "deployment_accepted": False, "single_process": True,
+                     "wall_seconds": time.monotonic()-START, "cpu_seconds": time.process_time()-CPU_START,
+                     "peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
+-                    "output_limit_bytes": LIMIT, "expected_success_files_including_manifest": 85,
++                    "output_limit_bytes": LIMIT, "expected_success_files_including_manifest": 87,
+                     "bytes_before_receipt": out.bytes, "completed_before_receipt": list(out.files),
+                     "prefix_is_not_complete_on_any_failure": True, "atomic_snapshot_claimed": False}
+                 out.json("process_receipt.json", receipt, 131072, final=True)
+-                manifest = {"schema": "audio-bias-inverse-artifact-manifest.v1",
++                manifest = {"schema": "shared-audio-exact-artifact-manifest.v1",
+                     "complete": REPORT["complete"], "files": list(out.files),
+                     "manifest_excludes_itself": True, "total_before_manifest": out.bytes,
+                     "verification_sha256": next(x["sha256"] for x in out.files if x["name"] == "verification.json"),
+-                    "expected_success_file_count_including_manifest": 85,
++                    "expected_success_file_count_including_manifest": 87,
+                     "external_originals_excluded": True}
+                 out.json("ARTIFACT_MANIFEST.json", manifest, 131072, final=True)
+                 check_output_inventory(out, REPORT["complete"])
+@@ -930,7 +1048,8 @@
+         signal.setitimer(signal.ITIMER_REAL, 0)
+         print(json.dumps({"schema": REPORT["schema"], "complete": REPORT["complete"] and exit_code == 0,
+                           "committed": REPORT["committed"], "program_exit_code": exit_code,
+-                          "deployment_accepted": False}, sort_keys=True), flush=True)
++                          "deployment_accepted": False, "failure_type": REPORT.get("exception_type"),
++                          "failure_reason": REPORT.get("exception", "")[:1024]}, sort_keys=True), flush=True)
+     raise SystemExit(exit_code)
+ 
+ 

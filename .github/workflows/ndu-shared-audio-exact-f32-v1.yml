@@ -1,0 +1,165 @@
+name: Shared audio exact F32 single candidate v1
+
+on:
+  push:
+    branches: [research/ndu-controlled-generation-20261213]
+    paths:
+      - 'experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/RUN.json'
+      - '.github/workflows/ndu-shared-audio-exact-f32-v1.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shared-audio-exact-f32-v1-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  exact-one:
+    if: github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONNOUSERSITE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - name: Fixed engineering event
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: engineering
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1
+            .github/workflows/ndu-shared-audio-exact-f32-v1.yml
+          sparse-checkout-cone-mode: false
+      - name: Fixed original data checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: fe66932432d7967e2e50e3b19487f3f2a215a502
+          path: data-source
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_v1/full_reception/originals_59_failed_prefix.zip.xz
+            experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_recovery_v1/full_reception/originals_44_recovery.zip.xz
+            experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals
+          sparse-checkout-cone-mode: false
+      - name: Explicit new CPython environment
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        timeout-minutes: 4
+        with:
+          python-version: '3.12.3'
+          architecture: x64
+          check-latest: false
+      - name: Verify fixed source and input bytes
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(id -u)" -ne 0
+          test "$(git -C engineering rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C data-source rev-parse HEAD)" = fe66932432d7967e2e50e3b19487f3f2a215a502
+          python - <<'PY'
+          import hashlib,pathlib,sys
+          assert sys.version_info[:3] == (3,12,3)
+          base=pathlib.Path('engineering/experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner')
+          pins={'runner.py': {'bytes': 63925, 'sha256': '3b63443e67ee889d84872437ee780d6a06a3d6f78d6d95ba43f02cd7b2a3682b'}, 'prepare_ci.py': {'bytes': 13635, 'sha256': '4e7e4b42a007140dac324485bff45d0c5307e102bbe7f25d6c5da2c6ae50a057'}, 'collect_ci.py': {'bytes': 6422, 'sha256': 'd60b632cab326745b9a2a2c6ad81258a62cb4d0846a8fabfd87b631b233d7e00'}, 'INPUT.json': {'bytes': 48378, 'sha256': '2386ce815b8d0905746a463626d033028a310b344860a406c8390d4fdc3fe8c3'}, 'BANK_FILES.json': {'bytes': 20325, 'sha256': '1938364b50456c1ee1417a1b09790fd3ecf395e4dd2f6593255aa7fca0207fe8'}, 'WHEELS.json': {'bytes': 4216, 'sha256': 'a83114f0cd7e601e2e318989285675fbd9e3161ab21b556d0ce273949dd48520'}}
+          for name,pin in pins.items():
+              path=base/name
+              assert path.is_file() and not path.is_symlink()
+              raw=path.read_bytes()
+              assert len(raw)==pin['bytes'] and hashlib.sha256(raw).hexdigest()==pin['sha256'],name
+          core=pathlib.Path('engineering/experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/audio_bias_exact.py').read_bytes()
+          assert len(core)==11820 and hashlib.sha256(core).hexdigest()=='807522648f78fbc9a107cb256c11be9396032b88bb2de0c26eb0041558d36339'
+          PY
+      - name: Stage fixed originals and exact wheel set
+        id: prepare
+        timeout-minutes: 8
+        run: |
+          python engineering/experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/prepare_ci.py \
+            --engineering "$GITHUB_WORKSPACE/engineering" --data-source "$GITHUB_WORKSPACE/data-source" \
+            --input-bytes 48378 --input-sha256 2386ce815b8d0905746a463626d033028a310b344860a406c8390d4fdc3fe8c3 \
+            --runner-bytes 63925 --runner-sha256 3b63443e67ee889d84872437ee780d6a06a3d6f78d6d95ba43f02cd7b2a3682b \
+            --wheels-bytes 4216 --wheels-sha256 a83114f0cd7e601e2e318989285675fbd9e3161ab21b556d0ce273949dd48520 \
+            --bank-files-bytes 20325 --bank-files-sha256 1938364b50456c1ee1417a1b09790fd3ecf395e4dd2f6593255aa7fca0207fe8
+      - name: One bounded scientific cgroup service
+        id: science
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 11
+        run: |
+          set +e
+          sudo systemd-run --unit=hepta-audio-exact-realization-v1 --wait --pipe \
+            --service-type=exec --uid="$(id -u)" --gid="$(id -g)" \
+            --working-directory=/tmp/hepta-audio-exact-realization-v1 \
+            --property=Restart=no --property=MemoryAccounting=yes --property=CPUAccounting=yes \
+            --property=MemoryMax=1073741824 --property=MemorySwapMax=0 \
+            --property=CPUQuota=100% --property=CPUQuotaPeriodSec=100ms \
+            --property=RuntimeMaxSec=595s --property=TimeoutStartSec=10s --property=TimeoutStopSec=5s \
+            --property=KillMode=control-group --property=SendSIGKILL=yes \
+            --property=NoNewPrivileges=yes --property=Nice=15 \
+            --setenv=HOME=/tmp/hepta-audio-exact-realization-v1/home \
+            --setenv=TMPDIR=/tmp/hepta-audio-exact-realization-v1/tmp \
+            --setenv=PATH=/tmp/hepta-audio-exact-realization-v1/venv/bin:/usr/bin:/bin \
+            --setenv="LD_LIBRARY_PATH=$pythonLocation/lib" \
+            --setenv=PYTHONNOUSERSITE=1 --setenv=PYTHONDONTWRITEBYTECODE=1 --setenv=PYTHONHASHSEED=0 \
+            --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 \
+            /tmp/hepta-audio-exact-realization-v1/venv/bin/python \
+            /tmp/hepta-audio-exact-realization-v1/runner.py \
+            --source-sha256 3b63443e67ee889d84872437ee780d6a06a3d6f78d6d95ba43f02cd7b2a3682b --input-sha256 2386ce815b8d0905746a463626d033028a310b344860a406c8390d4fdc3fe8c3 \
+            < /tmp/hepta-audio-exact-realization-v1/INPUT.json \
+            > /tmp/hepta-audio-exact-realization-v1/science.stdout \
+            2> /tmp/hepta-audio-exact-realization-v1/science.stderr
+          status=$?
+          printf '%s\n' "$status" > /tmp/hepta-audio-exact-realization-v1/SERVICE_STATUS.txt
+          printf 'status=%s\n' "$status" >> "$GITHUB_OUTPUT"
+          sudo systemctl show hepta-audio-exact-realization-v1.service \
+            --property=Id,LoadState,ActiveState,SubState,Result,ExecMainCode,ExecMainStatus,MemoryMax,MemorySwapMax,CPUQuotaPerSecUSec,CPUUsageNSec,MemoryPeak,ControlGroup,RuntimeMaxUSec,KillMode,Restart,User,Group \
+            > /tmp/hepta-audio-exact-realization-v1/UNIT_PROPERTIES.txt 2>&1
+          exit "$status"
+      - name: Verify original saved output and bounded log recovery
+        id: collect
+        if: always() && steps.prepare.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          SERVICE_STATUS: ${{ steps.science.outputs.status || '255' }}
+        run: |
+          python engineering/experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/collect_ci.py --service-status "$SERVICE_STATUS"
+      - name: Preserve full scientific originals and carrier receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Shared_Audio_Exact_F32_${{ github.run_id }}_Originals
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 6
+          path: |
+            /tmp/hepta-audio-exact-realization-v1/run_01/
+            /tmp/hepta-audio-exact-realization-v1/runner.py
+            /tmp/hepta-audio-exact-realization-v1/INPUT.json
+            /tmp/hepta-audio-exact-realization-v1/PREPARATION.json
+            /tmp/hepta-audio-exact-realization-v1/installation.json
+            /tmp/hepta-audio-exact-realization-v1/venv.log
+            /tmp/hepta-audio-exact-realization-v1/install.log
+            /tmp/hepta-audio-exact-realization-v1/pip_check.log
+            /tmp/hepta-audio-exact-realization-v1/versions.json
+            /tmp/hepta-audio-exact-realization-v1/science.stdout
+            /tmp/hepta-audio-exact-realization-v1/science.stderr
+            /tmp/hepta-audio-exact-realization-v1/SERVICE_STATUS.txt
+            /tmp/hepta-audio-exact-realization-v1/UNIT_PROPERTIES.txt
+            /tmp/hepta-audio-exact-realization-v1/CI_COLLECTION.json
+      - name: Require complete normal execution and data collection
+        if: always()
+        env:
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          SCIENCE_OUTCOME: ${{ steps.science.outcome }}
+          COLLECT_OUTCOME: ${{ steps.collect.outcome }}
+        run: |
+          test "$PREPARE_OUTCOME" = success
+          test "$SCIENCE_OUTCOME" = success
+          test "$COLLECT_OUTCOME" = success

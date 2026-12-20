@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.exact-f32.source-and-resource-reading-ledger.v1",
+  "repo": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_data_commit": "fe66932432d7967e2e50e3b19487f3f2a215a502",
+  "fixed_core_commit": "6c7b8adfd8470c8162ac7da665708b3c2ba331b0",
+  "current_runner": {
+    "bytes": 63925,
+    "sha256": "3b63443e67ee889d84872437ee780d6a06a3d6f78d6d95ba43f02cd7b2a3682b",
+    "git_blob": "593a6093d08cab0c9c76fedff24104bae4df686c"
+  },
+  "old_worker": {
+    "bytes": 55113,
+    "sha256": "e8162d6aa08baa748a67c63341f9813485f9a09e2b61fd9c3e21a03fbb23c0e1",
+    "git_blob": "7fe646452363a4ba4cc6828d836d6ba19ef671be"
+  },
+  "draft": {
+    "bytes": 63349,
+    "sha256": "822fb08899a51f2025ca5a2f37f45fd44bbe2890b9b11e0925599ba54da980bd",
+    "git_blob": "8280e700f2264dbef38c7e1ee671abb2e4860029"
+  },
+  "reviewed_source_scope": {
+    "final_runner_lines": 1057,
+    "old_worker_lines": 938,
+    "prepare_lines": 269,
+    "collector_lines": 119,
+    "workflow_lines": 165,
+    "core_lines": 232,
+    "unknown_dynamic_feasibility": true,
+    "old_function_text_exact": [
+      "Output",
+      "TracedModel",
+      "alarm",
+      "canonical",
+      "check",
+      "feedback_hex",
+      "functional",
+      "lower_limit",
+      "need",
+      "parse",
+      "plain_path",
+      "qpair",
+      "read_fixed",
+      "sha",
+      "split_payloads",
+      "stamp",
+      "terminal_ok",
+      "wav_pcm"
+    ]
+  },
+  "dependencies": [
+    {
+      "name": "codec",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "bytes_reverified": true,
+      "semantic_scope": "previously reviewed fixed source reused; caller-relevant functions checked, not a new full-repository review"
+    },
+    {
+      "name": "legacy_model",
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+      "bytes_reverified": true,
+      "semantic_scope": "previously reviewed fixed source reused; caller-relevant functions checked, not a new full-repository review"
+    },
+    {
+      "name": "tree",
+      "bytes": 24665,
+      "sha256": "d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d",
+      "git_blob": "ae8ae423f7811f6b896e9da2039fe07a426b9b0f",
+      "bytes_reverified": true,
+      "semantic_scope": "previously reviewed fixed source reused; caller-relevant functions checked, not a new full-repository review"
+    },
+    {
+      "name": "interval",
+      "bytes": 8862,
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+      "bytes_reverified": true,
+      "semantic_scope": "previously reviewed fixed source reused; caller-relevant functions checked, not a new full-repository review"
+    },
+    {
+      "name": "worker_helpers",
+      "bytes": 53465,
+      "sha256": "069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165",
+      "git_blob": "97481871a5e3907985dc8bc9cbfa88364450a4d8",
+      "bytes_reverified": true,
+      "semantic_scope": "previously reviewed fixed source reused; caller-relevant functions checked, not a new full-repository review"
+    },
+    {
+      "name": "audio_bias_exact",
+      "bytes": 11820,
+      "sha256": "807522648f78fbc9a107cb256c11be9396032b88bb2de0c26eb0041558d36339",
+      "git_blob": "24d78de93ed90d6de1df95518d6c5b1cf6493497",
+      "bytes_reverified": true,
+      "semantic_scope": "full232-line final core, plus inherited independent core peer"
+    }
+  ],
+  "cloud_sources": [
+    {
+      "name": "current_colab_runner",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "bytes": 11401,
+      "sha256": "e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7",
+      "git_blob": "c0f712d8144b0636fa3924c79a3f211635e5d627",
+      "scope": "full259 lines",
+      "actual_current_platform_capability_probed": false
+    },
+    {
+      "name": "current_colab_profile",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "bytes": 2591,
+      "sha256": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1",
+      "git_blob": "0f1244b4ad9fc9041b976fa5c521abaad0e75494",
+      "scope": "full71 lines",
+      "actual_current_platform_capability_probed": false
+    },
+    {
+      "name": "prior_runtime_resource_peer",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "bytes": 4554,
+      "sha256": "49bd91cb33bba8898bfb7454da5d1a5f0ff9a53b88ca8ef24672efb800490701",
+      "git_blob": "751d4c5fd26e45ca86a9a0e91c9e27e136276399",
+      "scope": "full prior review record",
+      "actual_current_platform_capability_probed": false
+    },
+    {
+      "name": "kaggle_tool_contract",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "bytes": 5931,
+      "sha256": "5ba0eb5c659b315506bdb473d18a784752ffb8792b7c3fa4b39fe4ebeeab9cf6",
+      "git_blob": "94a3908710d9f9a4ea3dbf25c4bd57fb06a6ebf3",
+      "scope": "full73 lines",
+      "actual_current_platform_capability_probed": false
+    },
+    {
+      "name": "kaggle_entry",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "bytes": 7849,
+      "sha256": "aa9b3951cc67e4453312d286bb4374c4a25e05d66eb03aae470e381ffca2421c",
+      "git_blob": "dd6701ab14e72b2101bc6e9be0db774c8438347b",
+      "scope": "full114 lines",
+      "actual_current_platform_capability_probed": false
+    },
+    {
+      "name": "kaggle_jobs",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "bytes": 57631,
+      "sha256": "44405daa976f741639ca9596ced1e131263e17e90b71b81010b4947c60a4a337",
+      "git_blob": "f72ccdd21fc6d64acfbb59b1f81fab775f38dfcf",
+      "scope": "full bytes; semantic blocks85-129 and371-470 only",
+      "actual_current_platform_capability_probed": false
+    },
+    {
+      "name": "colab_adapter",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "bytes": 48719,
+      "sha256": "df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e",
+      "git_blob": "cecd2673c5976f816f334afce68f6f603a80bd19",
+      "scope": "full bytes; semantic blocks74-114,188-230,431-474 only",
+      "actual_current_platform_capability_probed": false
+    }
+  ],
+  "cloud_conclusion": "Read interfaces did not establish required private input plus hard1CPU/1GiB group contracts; no platform-impossibility or historical-version inference.",
+  "normal_gha_route": "ephemeral transient systemd service with actual before-import and completion cgroup-v2 checks; fail closed if unavailable; ROOT sole dispatch",
+  "wheel_origin": {
+    "bytes": 117709,
+    "sha256": "24c83f92428be7766742f509e88a4274cadc1398ec36c87558de2221b26a7136",
+    "git_blob": "358477faba9bb725d0b38d639e3ab2ef65e094e2"
+  },
+  "package_download_or_install_performed": false,
+  "python_binary_identity_not_transplanted_from_desktop": true,
+  "scientific_acceptance_caps_only": {
+    "raw_artifact_success_limit": 97067940,
+    "not_unconditional_failed_upload_cap": true,
+    "preparation_log_size_checked_after_return": true,
+    "always_upload_preserves_failures": true,
+    "prep_1GiB_cgroup_claim": false
+  },
+  "source_import_AST_compile_execution": false,
+  "refs_or_H_touched": false,
+  "repository_inventory_scope": "No new repository-wide claim. Existing scientific inputs are fixed independently of latest main; ROOT reported main47601b7 drift as a separate Supervisor test-only delta.",
+  "primary_urls": [
+    "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+    "https://www.freedesktop.org/software/systemd/man/255/systemd-run.html",
+    "https://www.freedesktop.org/software/systemd/man/255/systemd.resource-control.html",
+    "https://www.freedesktop.org/software/systemd/man/255/systemd.service.html",
+    "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+    "https://download.pytorch.org/whl/cpu/torch/",
+    "https://docs.pytorch.org/docs/2.14/notes/randomness.html",
+    "https://github.com/actions/python-versions/releases/tag/3.12.3-11057844995"
+  ],
+  "additional_state": "setup-python release metadata observed; Python archive digest unavailable at preparation; actual install/CPU/backend/cgroup/null until one normal run"
+}

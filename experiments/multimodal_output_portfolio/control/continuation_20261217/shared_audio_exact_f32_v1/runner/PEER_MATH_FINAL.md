@@ -1,0 +1,17 @@
+# Exact-only F32 caller 最终六处增量独审
+结论：最终 SOURCE 593a6093d08cab0c9c76fedff24104bae4df686c（1057行/63,925B/SHA256 3b63443e67ee889d84872437ee780d6a06a3d6f78d6d95ba43f02cd7b2a3682b）在完整源码数学/接受接线范围内未见静态阻断。旧6f007aae8e063976a99d14812b49ffd1defda57c及115核保留并按本增量继承；不再把operative源称为未冻结草稿。
+已完整读取最终6替换306494c0c2526b594410203ec612373e657e136e、合同a9e1afa75d0ca7b91dacc0721e2b5e05a8135d19（52行）、PROCESS6eee004d292b9f738321a9b5751550375a46507c（55行）与包997bb85e73003a81548a05485a1354257162f62c。逐唯一替换正反复原8280e7完整63349B，未改部分沿已完整1049行审阅；当前仅+8行/+576B。
+## 六处变化
+1. 方法门在zip比较之前显式核old/new first_branches均8，消除仅由固定T构造保证长度的隐含前提。9node/73leaf及全payload核保留。
+2. 增加 actual_fresh_candidate_D_min、shared_integer_proposal_D_min、core_exact_realization_applied；UNKNOWN恢复当前模型时实际D_min为0，与原共享整数提案负D_min分开。合同也明确旧名realized_pair_minima在UNKNOWN只属请求残差诊断，method=false/realized_pairs=0；不能据这些字段声称发生了输出改善。
+3. 安装receipt额外绑定当前runner SHA与完整INPUT SHA；在科学依赖import前校验，未替换真实fresh基线。
+4. 删除旧numeric_backend_modes_changed=false措辞，改为不假定旧backend modes。具体新环境事实仍记录，原功能SHA不被扩为跨环境float等价。
+5. decision显式记录core的realization_status；原COMMIT布尔交集不变，UNKNOWN无解声明仍禁止。
+6. final cgroup除path外还要求memory/swap/CPU限额与开始实际观测完全同。仍不是整个进程期连续监测证明，原先group实际存在与上界前门保留。
+## 保留的实质门
+中心677d/c836与原95899/6d982的32κ继续分开；INPUT及core24d78de一字未改。fresh677d八树608全字/头SHA/实际law先核，再进行唯一5472上限精确query。完整64原幅/2432000 PCM词和128原bias支持，无shrink/drop、无R8，仅原box。
+候选自己的fresh全部law重新计算strictCE与32行floor；19负发生gain被允许，全z/feedback/path-law不变性仍必须通过。旧dict endpoint错误由T.rational修复的调用保持。仅非空实际编辑∧applied∧method∧strictCE∧32floor接受；旧uniform strictB仍false诊断。
+decision持久保存后才读dev并跑保留模型8树；HOLD为当前677d完整类/route/weights，不能回到95899。任意异常/partial/末端非零/未完整原件不授予adopt，旧failed59失败历史不变。
+PROCESS的source/INPUT/argv SHA与实际final原字全同，prepared execute_now=false、正常ROOT push/attempt1、无H或manual dispatch。它是GHA新环境准备，具体carrier安装、systemd与运行成败由独立载体审和实际回执负责。本peer未重复审核269行prepare、119行collect、165行WF，也不借合同声称这些已执行。
+源码预算仍600s外部要求、576work、480/481CPU，inverse共享START的480wall/400CPU，1GiB/1CPU真实cgroup准入；87science cap77,898,596+reserve524,288<96MiB。没有增加候选次数或预测实际完成时间。
+附29增量纯文本/身份检查全真；前115项独立记录继续保留，当前合144项。Git全字读取/回读；0模型/AST/solver/H/CI/ref，源/INPUT/阈值未改。实际数值结果仍未知。

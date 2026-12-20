@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.shared-audio-exact-runner.draft-to-final-text-delta.v1",
+  "before": {
+    "bytes": 63349,
+    "sha256": "822fb08899a51f2025ca5a2f37f45fd44bbe2890b9b11e0925599ba54da980bd",
+    "git_blob": "8280e700f2264dbef38c7e1ee671abb2e4860029"
+  },
+  "after": {
+    "bytes": 63925,
+    "sha256": "3b63443e67ee889d84872437ee780d6a06a3d6f78d6d95ba43f02cd7b2a3682b",
+    "git_blob": "593a6093d08cab0c9c76fedff24104bae4df686c"
+  },
+  "replacements": [
+    {
+      "before": "            and old[\"requested_modalities\"] == new[\"requested_modalities\"]\n            and len(old[\"policy_nodes\"]) == len(new[\"policy_nodes\"]) == 9\n",
+      "after": "            and old[\"requested_modalities\"] == new[\"requested_modalities\"]\n            and len(old[\"first_branches\"]) == len(new[\"first_branches\"]) == 8\n            and len(old[\"policy_nodes\"]) == len(new[\"policy_nodes\"]) == 9\n",
+      "old_start_line": 612,
+      "new_start_line": 612
+    },
+    {
+      "before": "        \"passed\": valid, \"contexts\": context_rows, \"SSE_rows\": rows, \"D_min\": minimum,\n        \"realized_pair_minima\": pair_minima, \"sum_realized_pair_minima\": score_sum,\n",
+      "after": "        \"passed\": valid, \"contexts\": context_rows, \"SSE_rows\": rows, \"D_min\": minimum,\n        \"actual_fresh_candidate_D_min\": minimum,\n        \"shared_integer_proposal_D_min\": parse(incoming[\"shared_candidate\"])[\"D_min\"],\n        \"core_exact_realization_applied\": inverse.get(\"applied\") is True,\n        \"realized_pair_minima\": pair_minima, \"sum_realized_pair_minima\": score_sum,\n",
+      "old_start_line": 678,
+      "new_start_line": 679
+    },
+    {
+      "before": "    installation = parse(installation_raw)\n    need(installation[\"complete\"] is True and installation[\"python_resolved\"] == executable,\n         \"new installation recorded resolved Python identity\")\n",
+      "after": "    installation = parse(installation_raw)\n    need(installation[\"complete\"] is True and installation[\"python_resolved\"] == executable\n         and installation[\"runner_sha256\"] == REPORT[\"source_sha256\"]\n         and installation[\"input_sha256\"] == REPORT[\"input_sha256\"],\n         \"new installation recorded resolved Python identity\")\n",
+      "old_start_line": 745,
+      "new_start_line": 749
+    },
+    {
+      "before": "        torch_interop_threads=torch.get_num_interop_threads(), deterministic_algorithms=True,\n        numerical_backend_modes_changed=False,\n        functional_identity_is_not_cross_environment_float_equivalence=True)\n",
+      "after": "        torch_interop_threads=torch.get_num_interop_threads(), deterministic_algorithms=True,\n        old_numeric_backend_modes_not_assumed=True,\n        functional_identity_is_not_cross_environment_float_equivalence=True)\n",
+      "old_start_line": 759,
+      "new_start_line": 765
+    },
+    {
+      "before": "    decision = {\"schema\": \"shared-audio-exact-training-decision.v1\", \"committed\": committed,\n        \"decision\": \"COMMIT\" if committed else \"HOLD\", \"nonempty_actual_weight_edit\": realized,\n        \"requested_pairs\": 64, \"realized_pairs\": 64 if inverse[\"applied\"] else 0, \"method_invariants_passed\": method[\"passed\"],\n",
+      "after": "    decision = {\"schema\": \"shared-audio-exact-training-decision.v1\", \"committed\": committed,\n        \"decision\": \"COMMIT\" if committed else \"HOLD\", \"nonempty_actual_weight_edit\": realized, \"realization_status\": inverse[\"status\"],\n        \"requested_pairs\": 64, \"realized_pairs\": 64 if inverse[\"applied\"] else 0, \"method_invariants_passed\": method[\"passed\"],\n",
+      "old_start_line": 878,
+      "new_start_line": 884
+    },
+    {
+      "before": "    final_group = cgroup_snapshot()\n    need(final_group[\"path\"] == resources[\"cgroup_initial\"][\"path\"], \"same bounded service at completion\")\n    out.json(\"cgroup_final.json\", final_group, 16384)\n",
+      "after": "    final_group = cgroup_snapshot()\n    need(all(final_group[k] == resources[\"cgroup_initial\"][k]\n             for k in (\"path\", \"memory_max_bytes\", \"swap_max_bytes\", \"cpu_max\")),\n         \"same observed bounded service and limits at completion\")\n    out.json(\"cgroup_final.json\", final_group, 16384)\n",
+      "old_start_line": 948,
+      "new_start_line": 954
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "source_executed": false,
+  "ast_parsed": false
+}
