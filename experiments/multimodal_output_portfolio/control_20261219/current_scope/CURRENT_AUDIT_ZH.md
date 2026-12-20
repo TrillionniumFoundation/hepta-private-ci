@@ -1,6 +1,6 @@
 # 多模态 NDU 输出组合：固定版本现状与继续实现
 
-观察时间为 2026-12-20 00:22 UTC（纽约时间 2026-12-19）。本轮接续工作从 2026-12-19 23:28 UTC 开始；本文件不把已经完成的工作冒称为连续运行 20 小时。
+main 与现有研究线的基准观察时间为 2026-12-20 00:22 UTC（纽约时间 2026-12-19）；下文已补入随后发布的实际结果。本轮接续工作从 2026-12-19 23:28 UTC 开始；本文件不把已经完成的工作冒称为连续运行 20 小时。
 
 ## 1. 核心判断
 
@@ -35,7 +35,7 @@
 - 新保留 checkpoint 为 `677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8`，functional 身份为 `c836a1be573d0fca8623ee02feaba025ad17cb27e0d7ecae7c19ef24e26cfca1`。原任务末尾格式转换 exit 1 与恢复 exit 0 均保留。dev 音频条件均值是 3 个场景正、5 个负，不能从总体 CE 正推成各场景均改善。
 - 103 份、35,347,143 B 的保存数据已有独立 CI 数据验收，19,565 项通过；它核验保存数据，不重新执行模型。
 
-上述事实源于固定研究分支的状态与其链接原件。本轮新增 actor 记录检查将进一步直接核验已接受 checkpoint 对应的实际 F32 记录，不能预先称完成。
+上述事实源于固定研究分支的状态与其链接原件。本轮后继实际 F32 保存记录检查已经完成，详见第 5 节和 `../actor_records_v2/ACTUAL_V2_REPORT_ZH.md`；它不重新生成模型输出。
 
 ### 3.2 一般 NDU 的进展也须按具体子域判断
 
@@ -65,12 +65,14 @@ Signed32 桥接进一步用物理概率保持 8 context × 4 modality 的 32 条
 | --- | --- | --- |
 | TV 歧义不能只保留 nominal-positive 支持 | 完整 allowed 集合精确极值与稳健有限 Bellman；18,750 精确极值、140 独立 LP、四个完整控制例 | 已知有限 alphabet，非未知语义空间 |
 | 在线校准失败概率不能错误乘成离线独立事件 | 停时覆盖事件推导，保留达到加法上界的反例 | 在声明统计前提与固定目标内 |
-| 共享 actor 的有限动作 law 不是任意树策略 | 理想 `softmax(1.5*tanh(...))` 的比值与 D16 Hamilton 必要界；16,807 格点和 1,340 根/5,360 树检查完成 | 理想实值 actor；实际 F32 逐记录检查接续中 |
+| 共享 actor 的有限动作 law 不是任意树策略 | 理想 `softmax(1.5*tanh(...))` 的比值与 D16 Hamilton 必要界；16,807 格点和 1,340 根/5,360 树检查完成；另完整核对实际 144 节点 | 理想定理与固定实际 F32 记录分别核验，无全域 F32 误差结论 |
 | 用经验最优值代替可部署质量界 | 150 个固定候选、128 个 context、两个固定样本量；4,915,200 个完整 episode、900 个单侧界、512 个 LP 核对 | 冻结有限生成模型与固定候选，非自然总体 |
 | 有利结果筛选掩盖拒绝 | 8,192 样本仅 7/128 context 合格；32,768 样本仅 8/128 合格；完整拒绝及失败原样保留 | 两个合格集合不同，不能拿均值差冒充配对提升 |
-| HIA 只停留在语言设想 | 根彩票 HIA 源已发射 direct native；Core admission 与限定 unsigned scalar acyclic 范围的独立机器码 refinement 已证明 | 原 60 案例实际执行结果仍待确认，未自动 adopt |
+| HIA 根彩票执行接口 | HIA 源已发射 direct native；Core admission 与限定 unsigned scalar acyclic 范围的独立机器码 refinement 已证明；原 evaluation 已恢复 completed/unchanged；另已实际驱动 131,072 条完整 episode，逐条符合参考 | 原工具逐例 measurements 接收中；本地完整组合桥接有独立原件；未自动 adopt |
 
 完整证据分别在 `../full_alphabet_tv/`、`../actor_realizability/`、`../episode_calibration/` 和 `../runtime_observations/`。其中 actor 原本地 60 秒超时保留；同一冻结协议的独立 desktop 运行 3.48 秒完成。校准在 ROG 的真实 2 GiB/1 CPU cgroup 内完成，原生线程数从 1 到 16，不能把一核配额描述为严格单线程。
+
+跨分支复核还确认，`38a12d6` 的 `control/recursive_ndu/belief_robustness.py` 已允许向名义零概率坐标运输质量。因此“完整支持”不是本轮首次在全仓发现的算法；本轮工作是在当前分支用精确 Fraction、显式 allowed 与完整资源预算合同实现并核验。移动中心的对偶/梯度、统计校准及实际执行桥接才应分别计为本轮新增接口。不得将相同功能在两个分支的实现累加成两次研究突破。
 
 ## 5. 正在接续的增量及验收条件
 
@@ -80,7 +82,9 @@ Signed32 桥接进一步用物理概率保持 8 context × 4 modality 的 32 条
 
 校准 LP 的两原子组合按失败上界排序，将高失败端点权重向下量化至 `2^40` 分母，其余质量给低失败端点。这保持原失败界；期望收益损失不超过 `1.4/2^40`，指数矩损失不超过 `2.1/2^40`。原最优条件是相应目标差非负的前提，不能把任意输入组合冒称最优。
 
-执行协议将保留全部 128×2 决策及拒绝；每个合格组合生成 8,192 条新 episode，由独立标量 binary-search 解释器逐条核对 component 与终态。完整人口质量分母为 `2^400`。本文件时该源仍处冻结前审阅，不能预填执行成功。
+单独 Python 执行协议在 `7ea0c36bad9d9b03d8369236a8f0a104df85f22c` 冻结，要求保留全部 128×2 决策及拒绝；每个合格组合生成 8,192 条 episode，由独立标量 binary-search 解释器逐条核对 component 与终态。完整人口质量分母为 `2^400`。两次 ROG 源码准备的历史状态仍未知，已分别经正常接口禁止未来启动；科学程序没有在这两次准备任务中被提交。现转向已验证的 desktop，单独准备 NumPy/SciPy 环境，仍未预填其结果。
+
+另一条实际 HIA 桥接已经完成：科学源冻结 `58d4c8392f7a79ffe93f989ed48267581ca28016`，启动器冻结 `c604f2a039bf32742c5cb7b1b0af3d244d3f0e67`，结果随 `13f73829fe3837974ddda0383e467f4cf3577176` 发布。256 项中 16 合格、240 原样拒绝；对合格项实际调用同一已核验 ELF 共 131,072 次，保持 native 返回的 component 到 episode 结束，与独立向量参考的 component 和 terminal 不一致数均为零。它使用相同 draws 做实现符合性，不能额外算成独立校准样本或质量提升。科学墙时 23.82 秒，CPU 14.80 秒；本地实际 `RLIMIT_AS=2 GiB`、CPU affinity 0，245 次周期观测最大线程数为 1，不声称使用了 cgroup 配额。
 
 ### TV 中心训练导数
 
@@ -96,11 +100,13 @@ R(p,v,\delta)=\max_{q\in\Delta_A,\|q-p\|_1\le2\delta}q^\top v
 dR=q^{*\top}dv+r^{*\top}dp+2\lambda^*d\delta.
 \]
 
-这补上 encoder/transition head 改变名义分布时的中心项；仅对 continuation 值反传会遗漏它。退化点用超梯度和单侧方向导数，原解唯一不能替代可微条件。四份源码/协议已在 `8c2cc3a79f8e1e9a0bf970c81111ab2646572e05` 冻结；48 面、432 对差分、98 LP 与固定负对照待正常执行。半径属于覆盖合同，不能为了提高效用任意减小。
+这补上 encoder/transition head 改变名义分布时的中心项；仅对 continuation 值反传会遗漏它。退化点用超梯度和单侧方向导数，原解唯一不能替代可微条件。四份源码/协议在 `8c2cc3a79f8e1e9a0bf970c81111ab2646572e05` 冻结后，48 面、432 对差分、98 LP、768+48 精确不等式与固定负对照已实际全部完成；最大差分误差约 `1.78e-14`、LP 误差约 `2.22e-16`，原件随 `342e607e997682665de0577b30d616eb1d875597` 发布。半径属于覆盖合同，不能为了提高效用任意减小。
 
 ### 实际共享 actor
 
-理想 actor 单状态必要界只排除一部分不可实现 law。接续工作必须从当前保留模型的 `policy_f32_hex` 与 `state_f32_hex` 出发，独立重建精确 F32 概率比、Hamilton counts 和实际路径质量。跨状态共享 115 个 actor 参数的限制仍需保留；可拼接树最优值不能转写成参数最优。
+理想 actor 单状态必要界只排除一部分不可实现 law。按冻结 V2 已从当前保留模型的 `policy_f32_hex` 与 `state_f32_hex` 出发，完整核对 16 树/144 节点/1,168 叶/1,216 媒体发生，结果 PASS，随 `9a1a8babac6e957bf60f18ca678e26041848efa7` 发布。141 节点 counts 为 `[3,2,2,3,6]`，3 节点为 `[3,2,3,2,6]`，并有 3 个 bonus cutoff 的余数间隔恰为零。实际概率词最大比值 `29895894/9303241`，max count 为 6。80 个不同保存输入和 64 个重复输入组保持同输入同输出。该检查未执行模型 forward；跨状态共享 115 个 actor 参数的限制仍需保留，可拼接树最优值不能转写成参数最优。
+
+后继 `actor_budget_boundary_v1` 已准备固定的 212 个资产、29,678,175 bytes，完整静审通过，尚无科学结果。它只搜索 `policy_w[:,17]` 五个预算特征系数的单字修改，用配额边界构造固定 1,920 个名义槽，全部候选在实际 F32 actor 上评价同一个新 law 的 CE 与原 32 floor。训练选择落盘并 fsync 后才读取本轮开发树；若有获选编辑，还须从完整新 checkpoint 重新生成 16 棵树与 1,216 个真实媒体 occurrence，并逐字段验收。无可行改善时保留 HOLD。此有限族不覆盖所有 F32 cell，也不保证存在改善。
 
 ## 6. 从现有结构到目标模型的实施顺序
 
@@ -123,7 +129,9 @@ dR=q^{*\top}dv+r^{*\top}dp+2\lambda^*d\delta.
 
 本轮优先检查 hepta-runtime Colab/Kaggle。Colab 已登录账户有一个既存 runtime，但普通路由要求显式绑定，且绑定后仍区分外部既存 runtime 与本任务拥有的 runtime；没有修改 ownership guard，也没有占用或释放别人任务。Kaggle 三账户返回 HTTP_ERROR。随后使用正常受限 ROG/desktop 执行，完整 runtime 回执随结果保存。
 
-HIA 原生评估的原 job 为 `x230/1a290ca2320-774e-a3b4`。截至本观察，HIA 返回 unknown，直接原任务状态读取报告 SSH deadline expired。继续沿原身份恢复，不能换一个请求键重跑后覆盖未知结果。
+HIA 原生评估的原 job 为 `x230/1a290ca2320-774e-a3b4`。它先返回 unknown，直接原任务状态读取报告 SSH deadline expired；后续沿原身份恢复为 completed、outcome unchanged、planned_workload_complete/report_complete/termination_confirmed 全为 true。原 unknown 观察保留，逐例 measurements 仍在正常接收；未换请求键重复计算。完整 Core/object/ELF/build receipt/机器码证明 evidence 已随 `d83bc601217e122f26d674f722fa9d285a8e5d6d` 发布。
+
+原工具的四份细节读取仍有 page transport / final publication 的 unknown 观察，见 `../portfolio_execution/HIA_OPERATION_LOG.json`。已有独立本地 native 桥接不能改写这四个读取状态，也不需要等待它们才能推进实际 actor 训练。desktop 已实际确认 Python 3.12.3、Torch 2.14.1+cpu 与固定解释器身份；该 Torch 环境缺少 SciPy，因此组合实验使用单独依赖环境，模型实验保留原 Torch 环境。
 
 已授权的源码与实验增量直接推研究分支。原 `1d09` native 资格不能覆盖新 head；原 CI 的外部 RBE/编译超时等失败仍保留。main 合并门没有被跳过，也未用研究结果把部署状态改成 true。
 
