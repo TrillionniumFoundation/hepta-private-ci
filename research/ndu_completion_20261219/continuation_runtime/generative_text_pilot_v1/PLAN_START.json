@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "import hashlib,json,os,subprocess,sys\nfrom pathlib import Path\nos.umask(0o077)\ndata=json.load(sys.stdin)\nsource=data[\"source\"].encode()\nassert hashlib.sha256(source).hexdigest()==data[\"sha256\"]\nroot=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-generative-text-ec2b-20261219-v1\")\nroot.mkdir(parents=True,exist_ok=False)\npath=root/\"cloud_task.py\";path.write_bytes(source)\n(root/\"SOURCE_ADMISSION.json\").write_text(json.dumps({k:v for k,v in data.items() if k!=\"source\"},indent=2)+\"\\n\")\nargs=[\"/home/qian-qi/.local/bin/hepta-compute\",\"plan\",\"--request-id\",\"ndu-generative-text-ec2b-20261219-v1\",\"--source\",str(path),\"--provider\",\"colab\",\"--account\",\"sunfo\",\"--accelerator\",\"T4\",\"--timeout\",\"600\",\"--json\"]\nfor name in (\"INPUTS.json\",\"PLAN.json\",\"dependencies.log\",\"MODEL_MANIFEST.json\",\"OUTPUTS.json\",\"RUN_MANIFEST.json\",\"PREDICTIONS_FIXED_BEFORE_SCORING.json\"):\n args.extend([\"--artifact\",\"ndu_text_pilot/\"+name])\nresult=subprocess.run(args,capture_output=True,timeout=210)\n(root/\"plan.stdout\").write_bytes(result.stdout);(root/\"plan.stderr\").write_bytes(result.stderr)\n(root/\"PLAN_EXIT.json\").write_text(json.dumps({\"exit_code\":result.returncode,\"allocation_executed\":False})+\"\\n\")\nsys.stdout.buffer.write(result.stdout);sys.stderr.buffer.write(result.stderr)\nraise SystemExit(result.returncode)\n"
+    ],
+    "created_unix_ms": 1797728074896,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "PYTHONUNBUFFERED"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a290f17c90-774e-a603",
+    "idempotency_key": "ndu-generative-text-ec2b-20261219-v1-plan",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a290f17c90-774e-a603",
+    "request_digest": "4c6c25fa83e621645b01f0e8c7204e8f27cd321eb061d21247a67a2375d11d76",
+    "request_fingerprint": 5506818202252222000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a290f17c90-774e-a603"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a290f17c90-774e-a603"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
+
