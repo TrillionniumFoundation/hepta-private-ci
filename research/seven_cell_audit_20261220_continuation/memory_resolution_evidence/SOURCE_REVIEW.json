@@ -1,0 +1,108 @@
+{
+  "limitations": [
+    "This review does not execute cases or establish that any future result or trace is correct.",
+    "Python finally cannot guarantee a final RUN after hard process loss or storage failure; missing final evidence must remain incomplete.",
+    "Binary64 curves are descriptive, not interval proofs. Functional distinguishability is not useful task-memory or generalization evidence.",
+    "No existing native library, owner, integrator or learning algorithm is changed by this six-file diagnostic."
+  ],
+  "native_calls": 0,
+  "open_blockers": [],
+  "resolved_findings": [
+    {
+      "id": "MR-TRACE-01",
+      "previous_source_sha256": "0ec78baafd4dcf186a1681db0a98ecbb95ea7bd9f61ad74a357e3be6b5bab7ed",
+      "resolution": "Pre-call durable dispatch_intent and explicit hard-interruption unknown scope added."
+    },
+    {
+      "id": "MR-COST-02",
+      "previous_source_sha256": "0c136349024108fd7ceb5708881d505b96a472ed47111f4a07688b44c61c7e69",
+      "resolution": "Return/status/ABI counts separated; updates derive from declared successful or validated counts."
+    }
+  ],
+  "review_method": "Full read of current six files; mathematical reasoning and source control-flow review, without importing implementation or executing any scientific case.",
+  "schema": "hepta.memory-resolution.independent-source-review.v1",
+  "scientific_cases_executed": 0,
+  "source_files": [
+    {
+      "bytes": 5986,
+      "lines": 71,
+      "path": "research/seven_cell_audit_20261220_continuation/memory_resolution/MATH_CONTRACT_ZH.md",
+      "sha256": "ea7b0f32fbf847f6600d068bd37b9a9fc4ca93a56443d7adfa02fdd2783763e9"
+    },
+    {
+      "bytes": 861,
+      "lines": 22,
+      "path": "research/seven_cell_audit_20261220_continuation/memory_resolution/protocol.json",
+      "sha256": "5b31c6e29200989321e06ad0599160e349e577fbb53768ed88b5bc3acc8000b5"
+    },
+    {
+      "bytes": 1434,
+      "lines": 14,
+      "path": "research/seven_cell_audit_20261220_continuation/memory_resolution/README.md",
+      "sha256": "449c0c874b7d9e9aa325642fc398ffe5ec45b1820efa6cb936deddaca28df76b"
+    },
+    {
+      "bytes": 2579,
+      "lines": 78,
+      "path": "research/seven_cell_audit_20261220_continuation/memory_resolution/memory_reference.py",
+      "sha256": "c34afa58d7f132e52a9b94a8a28f46b5cc8787949e88cdaa5cf5acf6449e1576"
+    },
+    {
+      "bytes": 3057,
+      "lines": 73,
+      "path": "research/seven_cell_audit_20261220_continuation/memory_resolution/native_trace.py",
+      "sha256": "2bba1a89cca379cf23fa515ebc6b66db8981a1836080f7e6fdc28744cbb99f66"
+    },
+    {
+      "bytes": 11980,
+      "lines": 275,
+      "path": "research/seven_cell_audit_20261220_continuation/memory_resolution/run.py",
+      "sha256": "0021f9373166f3576a8a2a55fde92cd90f0ce511bf04e8c1ff97c53f14230814"
+    }
+  ],
+  "status": "PASS_SOURCE_ONLY_EXECUTION_PENDING",
+  "target_computations": 0,
+  "utc": "2026-12-20T18:07:15.016791+00:00",
+  "verified": [
+    {
+      "evidence": "MATH_CONTRACT_ZH.md:7-25; memory_reference.py:16-32,60-78",
+      "finding": "M^T M=I/D yields q=1/sqrt(D), phase atan2(b,a), lambda_BE=log(D)/(2delta). For omega=0 BE decays slower than the continuous system; abs(omega) increases its effective damping. Equal external drive is required for the pair difference equation.",
+      "subject": "BE operator"
+    },
+    {
+      "evidence": "MATH_CONTRACT_ZH.md:29-41",
+      "finding": "Each coordinate rounding error is at most1/(2S); the difference of two2D rounding errors has norm at most sqrt(2)/S. The geometric-sum interval is valid, and a zero lower bound does not prove an actual collision.",
+      "subject": "Q24 pair bound"
+    },
+    {
+      "evidence": "memory_reference.py:35-57; run.py:76-111",
+      "finding": "isqrt(floor(rational)) gives the exact floor of the rational square root. q_lo/K<=q<q_hi/K; all fixed T>0 yield high<K. Floor lower/ceil upper with3K/2>=sqrt(2)K expands the valid interval. Nonnegative squared bounds can be checked with arbitrary-width integers.",
+      "subject": "Integer enclosure"
+    },
+    {
+      "evidence": "protocol.json:4-19; run.py:70-86,164-170",
+      "finding": "Two rotations times four positive-time settings give2*(512+128+32+16)=1376 two-state batch calls,2752 state updates and5504 coordinate updates. Drive0 and source domain match the Fraction formula. Common physical horizon32; no independent training seeds or labels.",
+      "subject": "Fixed numerical domain"
+    },
+    {
+      "evidence": "MATH_CONTRACT_ZH.md:71",
+      "finding": "The matrices produce(-2171/676,5200/676)=(-167/52,100/13). Squared output norm31753241/456976=14453/208>64, while input norm985/16<64. CN cannot inherit the existing driven BE radius8 qualification.",
+      "subject": "CN radius counterexample"
+    },
+    {
+      "evidence": "native_trace.py:34-70",
+      "finding": "Before full frame with unique call_index is written, flushed and fsynced before f0; completion retains full before/after raw bytes, canaries, native time, status and ABI checks. An unmatched intent means unknown completion, not a zero-call claim.",
+      "subject": "Actual call evidence"
+    },
+    {
+      "evidence": "native_trace.py:49-67; run.py:145-170",
+      "finding": "attempts, returns, successful statuses and ABI-validated frames are distinct; rejected returns cannot count as successful state updates. Success requires all four counts equal the fixed1376 budget. ABI validation is not conflated with independent Fraction semantic verification.",
+      "subject": "Cost separation"
+    },
+    {
+      "evidence": "run.py:30-60,202-237,246-269",
+      "finding": "All helper bytes are checked under the external manifest before compile; verified library copy is loaded and original/copy are checked afterwards. Finally repeats source/library checks and writes final RUN. Future result review must pin and require both RESULT and final RUN PASS.",
+      "subject": "Source/library gates and final evidence"
+    }
+  ]
+}
