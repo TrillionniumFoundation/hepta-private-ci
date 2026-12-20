@@ -18,7 +18,7 @@
   ],
   "sourceRootPresent": true,
   "productionImplementation": false,
-  "productCallerState": "not_composed",
+  "productCallerState": "source_implemented_hia_opt_in_not_product_qualified",
   "productionWriterState": "not_established",
   "operations": [
     {
@@ -27,11 +27,32 @@
       "sourcePath": "codex-rs/hepta-intuition/src/calibrated.rs",
       "state": "source_implemented_not_product_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-intuition/src/calibrated_tests.rs",
+        "codex-rs/hepta-intuition/src/calibrated_native_tests.rs",
+        "hia/tests/test_intuition_calibrated_abi.py"
+      ],
       "sourcePathExists": true,
       "designOperation": "decide_calibrated",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-intuition/src/calibrated_native.rs",
+          "symbol": "pub(super) fn reduce(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/intuition_calibrated.rs",
+          "symbol": "pub fn intuition_calibrated(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "hia/intuition_calibrated.hepta",
+          "symbol": "f0",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "sourceSemantics": "The opt-in hia-native feature replaces only the numeric reduction after the unchanged validate_request. It preserves legal/veto and OOD/confidence eligibility, assignment-error precedence, full signed utility ordering, canonical ties, counter-draw boundaries and all output propensities. The original request admission and canonical receipt encoding remain in the caller. The default implementation and original tests are retained; the opt-in path reports an ABI failure without running the Rust reducer."
     },
     {
       "operation": "decide_calibrated_v2",
@@ -47,8 +68,8 @@
     }
   ],
   "repositoryControlledGaps": [
-    "Bind every operation to an authenticated consumer callsite and owner store.",
-    "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+    "Qualify the complete Intuition default and opt-in native owner tests, raw ABI and actual Intelligence/Agentd consumers at the combined source and merge tree.",
+    "Move remaining policy validation, canonical request/receipt encodings and authenticated host composition into their HIA domain implementations while preserving existing trust, final-use, RNG and writer boundaries."
   ],
   "externalEvidenceGates": [
     "independent semantic review",
@@ -67,5 +88,22 @@
   },
   "sourceRoot": [
     "codex-rs/hepta-intuition"
+  ],
+  "productCallers": [
+    {
+      "state": "existing_numeric_entry_with_opt_in_hia_reduction",
+      "sourcePath": "codex-rs/hepta-intuition/src/production_native.rs",
+      "nativeSymbol": "native_profile_decision"
+    },
+    {
+      "state": "existing_authenticated_consumer_feature_forwarded",
+      "sourcePath": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+      "nativeSymbol": "decide_authenticated_intuition_with_proof_v3"
+    },
+    {
+      "state": "existing_agentd_consumer_feature_forwarded",
+      "sourcePath": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "nativeSymbol": "prepare_v3"
+    }
   ]
 }
