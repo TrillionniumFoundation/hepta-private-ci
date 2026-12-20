@@ -53,17 +53,17 @@ use super::objective_source::ObjectiveSource;
 
 const Q24: i64 = 1 << 24;
 
-fn id(value: &str) -> StableId {
-    StableId::new(value).expect("fixture id")
+fn id(value: &str) -> TestResult<StableId> {
+    Ok(StableId::new(value)?)
 }
 fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
-fn generation(value: u64) -> Generation {
-    Generation::new(value).expect("actual generation")
+fn generation(value: u64) -> TestResult<Generation> {
+    Ok(Generation::new(value)?)
 }
-fn probability(value: u64) -> ProbabilityQ32 {
-    ProbabilityQ32::from_raw(value).expect("fixture probability")
+fn probability(value: u64) -> TestResult<ProbabilityQ32> {
+    Ok(ProbabilityQ32::from_raw(value)?)
 }
 
 #[derive(Clone)]
@@ -99,33 +99,33 @@ pub(super) fn build(
     }
     let objective_context = source.admission_context(now_ms)?;
     let utility_profile = UtilityProfile {
-        profile_id: id("utility.agentd.v1"),
+        profile_id: id("utility.agentd.v1")?,
         axis_registry_digest: digest("utility.agentd.v1-axis-registry"),
         normalization_manifest_digest: digest("utility.agentd.v1-normalization"),
-        dimensions: vec![(id("quality.ratio"), AxisDirection::Maximize)],
+        dimensions: vec![(id("quality.ratio")?, AxisDirection::Maximize)],
         risk_ceilings: Vec::new(),
         resource_ceilings: Vec::new(),
         required_organs: RequiredOrganSet {
-            organ_ids: vec![id("planner")],
+            organ_ids: vec![id("planner")?],
         },
     };
     let mut utility_contributions = ContributionSet {
         objective_digest,
-        generation: generation(record.snapshot.generation),
+        generation: generation(record.snapshot.generation)?,
         contributions: vec![UtilityContribution {
-            candidate_id: id("action.read"),
-            organ_id: id("planner"),
+            candidate_id: id("action.read")?,
+            organ_id: id("planner")?,
             objective_digest,
-            generation: generation(record.snapshot.generation),
+            generation: generation(record.snapshot.generation)?,
             feasibility: FeasibilityPosture::Feasible,
             utility: vec![AxisValue {
-                axis: id("quality.ratio"),
+                axis: id("quality.ratio")?,
                 value: FixedQ32::ONE,
             }],
             risk: Vec::new(),
             resource: Vec::new(),
             uncertainty: vec![AxisValue {
-                axis: id("quality.ratio"),
+                axis: id("quality.ratio")?,
                 value: FixedQ32::ZERO,
             }],
             support_digest: memory.support_digest,
@@ -136,44 +136,44 @@ pub(super) fn build(
     utility_contributions
         .contributions
         .push(UtilityContribution {
-            candidate_id: id("abstain"),
-            organ_id: id("planner"),
+            candidate_id: id("abstain")?,
+            organ_id: id("planner")?,
             objective_digest,
-            generation: generation(record.snapshot.generation),
+            generation: generation(record.snapshot.generation)?,
             feasibility: FeasibilityPosture::Feasible,
             utility: vec![AxisValue {
-                axis: id("quality.ratio"),
+                axis: id("quality.ratio")?,
                 value: FixedQ32::ZERO,
             }],
             risk: Vec::new(),
             resource: Vec::new(),
             uncertainty: vec![AxisValue {
-                axis: id("quality.ratio"),
+                axis: id("quality.ratio")?,
                 value: FixedQ32::ZERO,
             }],
             support_digest: memory.support_digest,
         });
     let utility_policy = EvaluationPolicyV1 {
-        policy_id: id("utility-policy.agentd.v1"),
+        policy_id: id("utility-policy.agentd.v1")?,
         utility_rules: vec![AxisAggregationRule {
-            axis: id("quality.ratio"),
+            axis: id("quality.ratio")?,
             operator: AggregationOperator::Sum,
         }],
         risk_rules: Vec::new(),
         resource_rules: Vec::new(),
         uncertainty_rules: vec![AxisAggregationRule {
-            axis: id("quality.ratio"),
+            axis: id("quality.ratio")?,
             operator: AggregationOperator::Maximum,
         }],
         pareto_absolute_tolerances: vec![AxisValue {
-            axis: id("quality.ratio"),
+            axis: id("quality.ratio")?,
             value: FixedQ32::ZERO,
         }],
     };
     let utility_scalarization = Some(ScalarizationProfile {
-        profile_id: id("scalarization.agentd.v1"),
+        profile_id: id("scalarization.agentd.v1")?,
         weights: vec![AxisValue {
-            axis: id("quality.ratio"),
+            axis: id("quality.ratio")?,
             value: FixedQ32::ONE,
         }],
     });
@@ -182,14 +182,13 @@ pub(super) fn build(
         utility_profile.clone(),
         utility_scalarization.clone(),
         utility_policy.clone(),
-    )
-    .expect("NDU");
+    )?;
 
     let model_digest = record.snapshot.model_tuple_digest;
     let neural_config = SparseConfig {
         model_digest,
         normalization_digest: digest("normalization"),
-        generation: generation(record.snapshot.generation),
+        generation: generation(record.snapshot.generation)?,
         width: 5,
         top_k: 1,
         temporal_decay_q24: Q24 / 2,
@@ -213,19 +212,19 @@ pub(super) fn build(
         drive_q24: vec![Q24, Q24 / 2, 0, 0, 0],
         prediction_q24: vec![0; 5],
     };
-    let (_, neural_receipt) = sparse_tick(&neural_config, &neural_tick, None).expect("neural tick");
+    let (_, neural_receipt) = sparse_tick(&neural_config, &neural_tick, None)?;
 
     let prompt_registry = record.snapshot.prompt_registry_digest;
     let prompt_request = OptimizationRequest {
-        decision_id: id("prompt-decision"),
+        decision_id: id("prompt-decision")?,
         objective_digest,
         registry_snapshot_digest: prompt_registry,
         budget: 64,
         maximum_selected: 1,
         candidates: vec![PromptCandidate {
-            candidate_id: id("prompt.one"),
-            factor_id: id("factor.one"),
-            realization_id: id("realization.one"),
+            candidate_id: id("prompt.one")?,
+            factor_id: id("factor.one")?,
+            realization_id: id("realization.one")?,
             admitted: true,
             legal: true,
             expected_gain: FixedQ32::ONE,
@@ -236,7 +235,7 @@ pub(super) fn build(
     };
 
     let intuition_candidates = vec![CalibratedActionCandidateV1 {
-        candidate_id: id("action.read"),
+        candidate_id: id("action.read")?,
         legal: true,
         hard_veto: false,
         utility: FixedQ32::ONE,
@@ -245,10 +244,8 @@ pub(super) fn build(
         assignment_probability: ProbabilityQ32::ZERO,
         support_digest: memory.support_digest,
     }];
-    let intuition_candidate_digest =
-        canonical_candidate_set_digest_v1(&intuition_candidates).expect("candidate digest");
-    let intuition_order_digest =
-        canonical_candidate_order_digest_v1(&intuition_candidates).expect("order digest");
+    let intuition_candidate_digest = canonical_candidate_set_digest_v1(&intuition_candidates)?;
+    let intuition_order_digest = canonical_candidate_order_digest_v1(&intuition_candidates)?;
     let policy_digest = digest("intuition-policy");
     let objective_class_digest = digest("objective-class");
     let intuition_request = CalibratedDecisionRequestV1 {
@@ -259,7 +256,7 @@ pub(super) fn build(
         policy_digest,
         policy_generation: 7,
         sequence: 1,
-        minimum_confidence: probability(ProbabilityQ32::ONE.raw() / 2),
+        minimum_confidence: probability(ProbabilityQ32::ONE.raw() / 2)?,
         maximum_ece_ppm: 50_000,
         maximum_ood_false_acceptance_ppm: 5_000,
         risk_class: RiskClass::Low,
@@ -292,7 +289,7 @@ pub(super) fn build(
             generation: 7,
             valid_from_sequence: 1,
             expires_after_sequence: 10,
-            maximum_in_domain_score: probability(ProbabilityQ32::ONE.raw() / 4),
+            maximum_in_domain_score: probability(ProbabilityQ32::ONE.raw() / 4)?,
             measured_false_acceptance_ppm: 100,
         },
         assignment: AssignmentModeV1::Deterministic,
@@ -302,20 +299,19 @@ pub(super) fn build(
     let snapshot = CanonicalIntelligenceSnapshotV1::admit(CanonicalSnapshotRequestV1 {
         objective_digest,
         authority_epoch: record.snapshot.authority_epoch,
-        body_generation: generation(record.snapshot.generation),
+        body_generation: generation(record.snapshot.generation)?,
         configuration_digest: digest("agentd-intelligence-config"),
         revocation_frontier_digest: digest("revocation-frontier"),
         owner_bindings: owners.to_vec(),
-    })
-    .expect("canonical snapshot");
+    })?;
 
     let context_request = CompilationRequest {
-        compilation_id: id("context.agentd"),
+        compilation_id: id("context.agentd")?,
         run_snapshot_digest: snapshot.digest(),
         objective_digest,
         token_budget: 16,
         items: vec![ContextItem {
-            item_id: id(&memory.context_item.memory_id),
+            item_id: id(&memory.context_item.memory_id)?,
             role: ContextRole::UntrustedEvidence,
             content_digest: Digest32::of_bytes(memory.context_item.content.as_bytes()),
             source_digest: memory.support_digest,
@@ -325,14 +321,14 @@ pub(super) fn build(
     };
 
     let evaluation_request = EvaluationRequest {
-        evaluation_id: id("evaluation.agentd"),
-        evaluator_id: id("learning.eval"),
-        candidate_id: id("action.read"),
-        candidate_producer_id: id("intuition.policy"),
-        baseline_id: id("baseline.noop"),
+        evaluation_id: id("evaluation.agentd")?,
+        evaluator_id: id("learning.eval")?,
+        candidate_id: id("action.read")?,
+        candidate_producer_id: id("intuition.policy")?,
+        baseline_id: id("baseline.noop")?,
         objective_digest,
         comparisons: vec![codex_hepta_intelligence_eval::MetricComparison {
-            metric_id: id("quality"),
+            metric_id: id("quality")?,
             direction: codex_hepta_intelligence_eval::Direction::Maximize,
             candidate: FixedQ32::ONE,
             baseline: FixedQ32::ZERO,
@@ -354,12 +350,12 @@ pub(super) fn build(
             run_id: record.snapshot.run_id.clone(),
             snapshot,
             legal_candidates: LegalActionCandidateSetRequestV1 {
-                candidate_set_id: id("candidate-set.agentd"),
+                candidate_set_id: id("candidate-set.agentd")?,
                 state_digest: objective_digest,
-                generator_id: id("intelligence.control"),
+                generator_id: id("intelligence.control")?,
                 grammar_digest: digest("legal-grammar"),
                 candidates: vec![LegalActionCandidateV1 {
-                    candidate_id: id("action.read"),
+                    candidate_id: id("action.read")?,
                     support_digest: memory.support_digest,
                 }],
                 support_floor_ppm: 1,
