@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.ndu.hia-finite-portfolio-bridge-plan.v1",
+  "purpose": "Connect an already published exact dynamic NDU finite reference to the retained native HIA four-candidate selector.",
+  "timing": "Source and this protocol are to be published before this new bridge is executed. The finite model and native selector have already been developed and tested; this is an integration check, not a new held-out experiment.",
+  "reference_source_sha256": "2e432321e601a66a74fb6bcda6e79376c72ad8f82e9dc18f1e3f46e1607205c5",
+  "reference_result_sha256": "5bf91c878f52249f31eead05341a87803998cc131e21ac5df5c53abbf757e9a3",
+  "native_image_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+  "hia_source_sha256": "c6f41d014d84b5b2b524846699db262fa78060edd1cb2143fdcf9615f91a40fa",
+  "state_count": 17,
+  "complete_contingent_root_plans": 28,
+  "decision_slots": ["stop", "generate_or_refine_text", "generate_or_refine_audio", "reserved_disabled"],
+  "quantizer": "Exact rational q_i=floor(2^16 * (2-W_i)); W_i is the action exponential moment including current cost and optimal continuation. Compare max q_i. No floating-point log is used to encode the decision.",
+  "range_reason": "Terminal reward is nonnegative and at most three calls remain, so W_i <= (5/4)^3 < 2. Shifted Q16 values fit unsigned u32.",
+  "budget": "Generation and refinement each cost one declared finite-model resource unit; stop costs zero. Host allowed mask also enforces required-output feasibility. Units are not measured GPU time or dollars.",
+  "checks": [
+    "Verify exact source and native artifact identities before execution.",
+    "Compare actual native choice at every reachable state to exact rational action ordering and exhaustive contingent-plan minimum.",
+    "Retain exact quantization errors and every positive best-action gap; check the conservative two-quantum sufficient margin.",
+    "Evaluate the entire native-selected policy and compare with enumeration of all 28 complete root plans.",
+    "Verify that the prior reference result is unchanged after importing the reference module.",
+    "Retain failures without retuning the fixed quantizer or action ordering."
+  ],
+  "execution": "One local Linux x86_64 readback; 17 native calls, no remote allocation, model load or adoption. Fresh output path required.",
+  "exclusions": ["learned state or transition estimation", "natural text/audio generation", "ordinary Agentd integration", "kernel or training speed comparison", "full multimodal optimality"]
+}
