@@ -14,6 +14,7 @@ use crate::LedgerSourceKind;
 use crate::SourceDraft;
 use crate::SourceEventId;
 use crate::SourceRevisionId;
+use crate::cognitive_store::CognitiveWriteTransaction;
 use crate::production_writer::FinalUseProductionOutboxTarget;
 use crate::production_writer::ProductionDispatchFuture;
 use crate::production_writer::ProductionDispatchRequest;
@@ -216,7 +217,7 @@ impl CognitiveSourceOutboxTarget {
     }
 
     async fn complete_append(
-        transaction: sqlx::Transaction<'_, sqlx::Sqlite>,
+        transaction: CognitiveWriteTransaction,
         appended: Result<SourceRevisionId, CognitiveStoreError>,
     ) -> ProductionTargetOutcome {
         let id = match appended {
@@ -264,7 +265,7 @@ impl CognitiveSourceOutboxTarget {
     }
 
     async fn complete_rollback(
-        transaction: sqlx::Transaction<'_, sqlx::Sqlite>,
+        transaction: CognitiveWriteTransaction,
         outcome: ProductionTargetOutcome,
     ) -> ProductionTargetOutcome {
         match transaction.rollback().await {
@@ -358,7 +359,7 @@ impl ProductionOutboxTarget for CognitiveSourceOutboxTarget {
                 Ok(value) => value,
                 Err(reason) => return ProductionTargetOutcome::Rejected { reason },
             };
-            let mut transaction = match self.store.pool.begin_with("BEGIN IMMEDIATE").await {
+            let mut transaction = match self.store.begin_write_transaction().await {
                 Ok(transaction) => transaction,
                 Err(error) => {
                     return ProductionTargetOutcome::Indeterminate {
@@ -398,7 +399,7 @@ impl ProductionOutboxTarget for CognitiveSourceOutboxTarget {
             .bind(&draft.content)
             .bind(content_sha256.as_str())
             .bind(draft.observed_at_unix_seconds)
-            .fetch_one(&mut *transaction)
+            .fetch_one(transaction.connection())
             .await;
             match exact {
                 Ok(1) => {
@@ -427,7 +428,7 @@ impl ProductionOutboxTarget for CognitiveSourceOutboxTarget {
                 "SELECT COUNT(*) FROM source_ledger WHERE source_id = ? AND source_revision = 1",
             )
             .bind(source_id.as_str())
-            .fetch_one(&mut *transaction)
+            .fetch_one(transaction.connection())
             .await;
             match same_identity {
                 Ok(0) => {}
@@ -470,7 +471,7 @@ impl ProductionOutboxTarget for CognitiveSourceOutboxTarget {
 
             let appended = self
                 .store
-                .append_source_tx(&mut transaction, &self.access, &draft)
+                .append_source_tx(transaction.transaction(), &self.access, &draft)
                 .await;
             Self::complete_append(transaction, appended).await
         })
