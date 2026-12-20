@@ -219,6 +219,7 @@ jobs:
           python3 hia/tests/test_cognitive_revision_dependencies.py
           python3 hia/tests/test_validation_paths.py
           python3 hia/tests/test_operations_claim_transition_workspace.py
+          CODEX_REPO_ROOT="$PWD" python3 scripts/codex_package/test_hia.py
 
       - name: Test Linux sandbox library
         id: linux_sandbox
@@ -268,6 +269,25 @@ jobs:
           print(json.dumps(results, sort_keys=True))
           raise SystemExit(0 if all(value == "success" for value in results.values()) else 1)
           PY
+
+      - name: Assemble the qualified CLI package
+        env:
+          CODEX_REPO_ROOT: "${{ github.workspace }}/source"
+          CARGO_TARGET_DIR: "${{ runner.temp }}/hia-package-${{ matrix.consumer_mode }}-target"
+        run: |
+          python3 source/scripts/build_codex_package.py \
+            --target x86_64-unknown-linux-gnu --variant codex --cargo-profile dev \
+            --hia-qualification "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json" \
+            --package-dir "${{ runner.temp }}/hia-package-${{ matrix.consumer_mode }}" \
+            --archive-output "${{ runner.temp }}/hia-package-${{ matrix.consumer_mode }}.tar.gz"
+
+      - name: Retain the qualified installed package
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: "hia-component-package-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: "${{ runner.temp }}/hia-package-${{ matrix.consumer_mode }}.tar.gz"
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Retain compact qualification evidence
         if: always()
@@ -376,3 +396,56 @@ jobs:
             --native-elf-shared \
             --expected-revision "$EXPECTED_REVISION" \
             --job-result "$MATRIX_RESULT"
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: "hia-component-package-*-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: "${{ runner.temp }}/hia-packages"
+          merge-multiple: true
+      - name: Verify packaged native CLI against the packaged Rust reference
+        env:
+          EXPECTED_REVISION: "${{ github.sha }}"
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, tarfile
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          summaries = list((root / "hia-native-matrix-reports").rglob("summary.json"))
+          for mode in ("default", "native"):
+              destination = root / "hia-packages" / mode
+              destination.mkdir()
+              with tarfile.open(root / "hia-packages" / f"hia-package-{mode}.tar.gz") as archive:
+                  archive.extractall(destination, filter="data")
+              record = json.loads((destination / "hia-components.json").read_text())
+              digest = hashlib.sha256((destination / "bin/codex").read_bytes()).hexdigest()
+              matching = [path for path in summaries
+                          if hashlib.sha256(path.read_bytes()).hexdigest() == record["qualification_summary_sha256"]]
+              if len(matching) != 1:
+                  raise ValueError("packaged CLI must identify exactly one admitted qualification")
+              summary = json.loads(matching[0].read_text())
+              stages = {stage["name"]: stage for stage in summary["stages"]}
+              source = stages["source"]["result"]
+              receipt_name = mode + "-agentd-codex-" + ("policy-admission" if mode == "native" else "build")
+              receipt = stages[receipt_name]["result"]
+              if (record["schema"] != "codex.hia.component-package.v1"
+                      or record["mode"] != mode or record["target"] != "x86_64-unknown-linux-gnu"
+                      or record["source_revision"] != os.environ["EXPECTED_REVISION"]
+                      or record["source_revision"] != source["revision"]
+                      or record["source_tree"] != source["tree"]
+                      or record["compiler_revision"] != summary["toolchain"]["revision"]
+                      or record["entrypoint_sha256"] != digest or receipt["sha256"] != digest
+                      or record["whole_product_rewritten"] is not False
+                      or summary["consumer_mode"] != mode):
+                  raise ValueError("packaged CLI is not bound to the admitted matrix source and artifact")
+          PY
+          python3 source/hia/tests/test_installed_codex.py \
+            --binary "${{ runner.temp }}/hia-packages/native/bin/codex" \
+            --reference-binary "${{ runner.temp }}/hia-packages/default/bin/codex" \
+            --report "${{ runner.temp }}/hia-packages/installed-cli.json"
+      - name: Retain installed CLI results
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: "hia-installed-cli-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: "${{ runner.temp }}/hia-packages/installed-cli.json"
+          if-no-files-found: warn
+          retention-days: 14

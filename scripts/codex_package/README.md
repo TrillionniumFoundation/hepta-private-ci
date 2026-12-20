@@ -71,6 +71,34 @@ corresponding resource flags: `--bwrap-bin` for Linux packages, and
 Windows packages. This keeps package archive creation as a pure staging step
 after signing instead of rebuilding resources.
 
+## Qualified HIA component packages
+
+The existing native qualification builds and admits a production CLI with
+`codex-cli/hia-native`, including the actual compiler arithmetic-policy inputs.
+Package that exact executable with:
+
+```bash
+just assemble-codex-package --target x86_64-unknown-linux-gnu \
+  --hia-qualification /absolute/native-validation/summary.json \
+  --package-dir /absolute/installed-hia-cli \
+  --archive-output /absolute/installed-hia-cli.tar.gz
+```
+
+The input must be a successful current `hia/validate.py` run in `native` or
+`default` consumer mode. Default mode produces the Rust reference package.
+The source commit, tree, compiler lock, stage results, executable feature mode
+and retained artifact hashes must match. `--entrypoint-bin` cannot override this
+selection. Helpers and resources use the normal package builder; existing
+prebuilt helper flags remain available. The selected CLI is copied unchanged,
+and the resulting `hia-components.json` binds the installed bytes to that run.
+
+This profile currently supports the GNU Linux x86-64 `codex` variant. It preserves
+the qualified non-LTO CLI instead of rebuilding it with the ordinary release
+profile's unqualified thin LTO. The package still contains the Rust product host
+with HIA components; it does not claim a complete HIA rewrite. Native CI assembles
+both packages and runs the existing relocated installed-CLI differential suite
+on their actual entrypoints, including patch and execution-policy callers.
+
 When the builder source-builds an entrypoint for a Darwin or Linux target, it
 downloads and verifies the matching Codex-built V8 release pair before invoking
 Cargo and sets `RUSTY_V8_ARCHIVE` plus `RUSTY_V8_SRC_BINDING_PATH` for that
