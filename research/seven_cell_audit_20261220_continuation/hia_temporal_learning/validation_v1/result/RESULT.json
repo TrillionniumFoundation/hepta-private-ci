@@ -1,0 +1,38 @@
+{
+  "all_finite_difference_steps_retained": true,
+  "formal_training_or_confirmation_samples": 0,
+  "hia_native_kernel_calls": 0,
+  "limits": [
+    "Finite differences validate the continuous shadow model at interior parameter points, not grid conversion or Q24 rounding.",
+    "The scalar loss centers are fixed mathematical fixture constants, not generated training observations.",
+    "Zero-time steps have identity state Jacobian and zero parameter Jacobian; state-loss adjoints still pass through.",
+    "Drives are exogenous for these partial derivatives; feedback drives require additional chain-rule terms.",
+    "No learned competence, identification, retention, native gradient update, or RSI result is asserted."
+  ],
+  "maximum_primary_absolute_error": 5.820766091346741e-10,
+  "maximum_primary_tolerance_ratio": 0.0001663076026099069,
+  "measured_function_call_counts": {
+    "adjoint_calls": 2,
+    "adjoint_steps": 24,
+    "analytic_linearizations": 45,
+    "double_be_forward_calls": 5721,
+    "objective_evaluations": 338,
+    "parameter_map_calls": 37,
+    "resolvent_constructions": 5745,
+    "rollout_calls": 338,
+    "state_loss_gradient_evaluations": 2
+  },
+  "numpy": "2.3.5",
+  "optimizer_updates": 0,
+  "primary_blocks": 47,
+  "primary_scalar_derivative_entries": 596,
+  "process_cpu_seconds": 0.556599527,
+  "protocol_sha256": "68901fe10adc3c9a40521502696580acea1aeae72260641dfeaaa11bde5adeae",
+  "publication_commit": "c18596922097f12cd3718522adda602947583275",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "source_pin": "5f43f85d5b74a4f063e2d81d2d01272fbca5fac37312fb8ce5206fe3b9f71c23",
+  "status": "PASS",
+  "utc_end": "2026-12-20T14:52:57.712900+00:00",
+  "utc_start": "2026-12-20T14:52:57.154005+00:00",
+  "wall_seconds": 0.5589304830009496
+}
