@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.ndu.conditional-bridge-plan.v1",
+  "base_commit": "aa7b639acd3b3708f004fc6ee0c9791af3797a39",
+  "scope": "Order-two ASCII generator trained on 32 natural captions; finite reference, not a neural foundation model or a four-modality experiment.",
+  "alphabet": "ASCII 32..126 excluding underscore; missing positions also exclude space",
+  "eos": "Observed fixed length, no EOS probability factor",
+  "initialization": {"kind": "hierarchical unigram/bigram/trigram counts", "concentration": 1.0},
+  "arms": ["initial", "conditional_nll", "ndu"],
+  "training": {"steps": 100, "learning_rate": 0.03, "optimizer": "Adam", "beta1": 0.9, "beta2": 0.999, "epsilon": 1e-8, "batch": 32, "risk_aversion": 2.0, "regularization": 0.0},
+  "losses": {"conditional_nll": "mean conditional sequence NLL divided by each input's missing count", "ndu": "log(mean_i[Zrisk_i/Zvalid_i])/rho for missing-character accuracy; both partition derivatives and all row normalizers"},
+  "generation": {"modes": ["local", "bridge", "map"], "sample_seeds": [101, 31337, 20261219], "map_repetitions": 1, "target_inputs": false},
+  "evaluation": {
+    "splits": ["train", "calibration", "sealed_test"],
+    "metrics": ["constraint validity", "missing-character accuracy", "whole-caption equality", "byte edit quality", "exact finite-model conditional entropic accuracy", "generation and training wall/CPU seconds"],
+    "label_access": "Only train labels before all checkpoints and predictions fixed; separate scorer opens calibration/test labels afterwards",
+    "sampling_replicates_are_not_independent_training_runs": true,
+    "no_population_confidence_claim": true,
+    "reused_cohort": "Earlier studies examined this cohort; follow-up is developmental, not fresh-test confirmation. No post-score hyperparameter changes.",
+    "cross_model_comparison": "Qwen prior outcomes are context, not a matched comparison; primary controls use the same finite generator"
+  },
+  "train_target": {"bytes": 7340, "sha256": "62e22283e57d30deadb896faefe2cfd47c086ddf36c9b08bacc941e38effea35"},
+  "compute": {"kind": "local CPU exact dynamic programming", "blas_threads": 1, "gpu": false, "cloud_gpu_reserved_for_real_neural_decoder": true},
+  "failure_policy": "Retain failures; no outcome-selected cohort, target, steps or hyperparameters",
+  "license": "EPIC-KITCHENS annotation-derived text CC BY-NC 4.0; retain ../generative_controller/DATA_ATTRIBUTION.md"
+}
