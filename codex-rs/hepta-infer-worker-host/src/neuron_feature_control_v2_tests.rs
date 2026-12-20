@@ -1,3 +1,4 @@
+use super::super::NeuronMicrobatchPlanV1;
 use super::super::NeuronSnapshotIdentityV1;
 use super::*;
 use codex_hepta_contracts::FinalUseAuthority;
@@ -227,8 +228,20 @@ impl Fixture {
 }
 
 #[derive(Default)]
+enum Fault {
+    #[default]
+    None,
+    Runtime,
+    Numeric,
+    MetricsTail(std::path::PathBuf),
+    #[cfg(unix)]
+    ReceiptPermission(std::path::PathBuf),
+}
+
+#[derive(Default)]
 struct MatrixBackend {
     calls: u64,
+    fault: Fault,
 }
 
 impl NeuronFeatureBackendV2 for MatrixBackend {
@@ -239,7 +252,7 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
     ) -> Result<NeuronFeatureObservedV2, NeuronMicrobatchErrorV1> {
         self.calls += 1;
         let began = std::time::Instant::now();
-        let drive = WEIGHTS
+        let mut drive = WEIGHTS
             .chunks_exact(2)
             .map(|row| {
                 row.iter()
@@ -250,8 +263,29 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
             })
             .map(|value| i64::try_from(value).expect("bounded matrix"))
             .collect::<Vec<_>>();
+        let mut actual_runtime = runtime();
+        match &self.fault {
+            Fault::None => (),
+            Fault::Runtime => actual_runtime.device_digest = d("different-device"),
+            Fault::Numeric => drive[0] = i64::MAX,
+            Fault::MetricsTail(path) => {
+                use std::io::Write;
+                let mut file = OpenOptions::new()
+                    .append(true)
+                    .open(path)
+                    .expect("fixture metrics");
+                file.write_all(&[0]).expect("partial trailing frame");
+                file.sync_all().expect("sync fixture tail");
+            }
+            #[cfg(unix)]
+            Fault::ReceiptPermission(path) => {
+                use std::os::unix::fs::PermissionsExt;
+                fs::set_permissions(path, fs::Permissions::from_mode(0o644))
+                    .expect("change fixture permission");
+            }
+        }
         Ok(NeuronFeatureObservedV2 {
-            runtime: runtime(),
+            runtime: actual_runtime,
             observation: NeuronFeatureObservationV1 {
                 encoder_digest: d("encoder"),
                 head_digest: d("head"),
@@ -313,3 +347,9 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
         bytes
     );
 }
+
+#[path = "neuron_feature_control_v2_failure_tests.rs"]
+mod failure;
+
+#[path = "neuron_feature_sequence_integration_tests.rs"]
+mod sequence_integration;
