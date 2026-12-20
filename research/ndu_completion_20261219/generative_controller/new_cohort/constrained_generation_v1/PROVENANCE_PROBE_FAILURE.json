@@ -1,0 +1,33 @@
+{
+  "command": "python -m unittest test_actor_admission.ActorAdmissionTests.test_valid_inputs_stop_before_any_dependency_install_or_model -v",
+  "exit_code": 1,
+  "fix": "Use platform.system/release/machine provenance without processor subprocess; retain libc_ver",
+  "gpu_calls": 0,
+  "model_calls": 0,
+  "network_calls": 0,
+  "reason": "platform.platform() invokes subprocess.check_output; the deliberate subprocess.run dependency-stop trap intercepted this before initial manifests",
+  "schema": "hepta.ndu.actor-local-probe-failure.v1",
+  "source_files": [
+    {
+      "bytes": 18083,
+      "path": "run_cloud.py",
+      "sha256": "52402c2e728a30cbbdada966238616346df1cc8f6d59642f767fa121e6ad6361"
+    },
+    {
+      "bytes": 110023,
+      "path": "cloud_task.py",
+      "sha256": "393791fdd4383bcf79ee5a042cd93fe0c468641e5b98f55784971d58b75024cf"
+    },
+    {
+      "bytes": 15888,
+      "path": "PLAN.json",
+      "sha256": "30bab5c8816be9633fbfc5afcd4586d37edc252ab1ffa8961b556f275bbf635c"
+    },
+    {
+      "bytes": 2759,
+      "path": "SOURCE_MANIFEST.json",
+      "sha256": "7879b31e79bfd429226f7b5e4eafca329b9aa5d635c9a522193046bcd93f30ff"
+    }
+  ],
+  "tests_failed": 1
+}
