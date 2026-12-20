@@ -24,6 +24,10 @@ SPECS = {
                  "extra": [], "seconds": 600, "summary": "raw/SUMMARY.json", "passed": "overall_passed"},
     "meanfield": {"directory": "qvi_meanfield_v1", "names": ["meanfield.py", "develop.py", "QUALIFICATION_PROTOCOL.json", "run_qualification.py"],
                   "extra": COMMON, "seconds": 2400, "summary": "summary.json", "passed": "passed"},
+    "slope": {"directory": "qvi_numerics_v3", "names": ["boundary_and_slope.py", "run_qualification.py", "QUALIFICATION_PROTOCOL.json"],
+              "extra": [PREFIX + "qvi_numerics_v2/" + name for name in
+                        ("enclosed_boundary.py", "qualification_oracle.py", "run_qualification.py")],
+              "seconds": 600, "summary": "raw/SUMMARY.json", "passed": "overall_passed"},
 }
 
 
@@ -92,7 +96,7 @@ try:
     runner = checkout / payload["runner"]
     output = record / "output"
     arguments = [sys.executable, str(runner), "--output", str(output)]
-    if kind == "numerics":
+    if kind in ("numerics", "slope"):
         arguments += ["--published-commit", commit]
     else:
         arguments += ["--source-manifest", str(manifest_path)]
@@ -144,7 +148,7 @@ raise SystemExit(0 if receipt["scientific_pass"] else 1)
 
 def git(*arguments, input_data=None):
     return subprocess.run(["git", *arguments], cwd=ROOT, input=input_data,
-                          capture_output=True, check=True).stdout
+                          capture_output=True, check=True, timeout=30).stdout
 
 
 def build(kind, commit, destination):
