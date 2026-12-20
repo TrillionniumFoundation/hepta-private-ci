@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.memory-cell-norm-qualification.v1",
+  "target": "linux-x86_64-gnu",
+  "entry": "f0(readbuf,mutbuf,mutbuf)->u32",
+  "success": 0,
+  "invalid": 4294967295,
+  "maximum_each_buffer_bytes": 1048576,
+  "caller_preconditions": [
+    "three buffers are disjoint and stable for the synchronous invocation",
+    "W, V and the phase-1 packet are held from the same immutable artifact",
+    "the phase-1 packet is produced by the input operator, not caller assertions"
+  ],
+  "header": {
+    "encoding": "six little-endian u64 words",
+    "fields": ["magic", "phase", "n", "h", "b", "Q"],
+    "magic_bytes": "HMCNORM1",
+    "magic_u64": 3552586181634116936,
+    "Q": 4096,
+    "n": [1, 512],
+    "h": [1, 1024],
+    "b": [1, 32]
+  },
+  "stage1": {
+    "source": "exactly 2*n*h bytes: row-major signed int16 W, no bias row",
+    "workspace": "exactly 48 bytes: phase-0 header; unchanged",
+    "output": "exactly 48+8*h bytes: phase-1 header and Q+sum_i(abs(W_ij))"
+  },
+  "stage2": {
+    "source": "exactly 2*h*b bytes: row-major signed int16 V, no bias row",
+    "workspace": "exactly 48+8*h bytes: phase-1 packet; unchanged",
+    "norm_range": "every norm between Q and Q+n*32768 inclusive",
+    "output": "exactly 48+16*b bytes: phase-2 header then (Q24 numerator,Q12 numerator) per logit",
+    "Q24_numerator": "sum_j(abs(V_jk)*(Q+sum_i(abs(W_ij))))",
+    "Q24_denominator": 137438953472,
+    "Q12_numerator": "sum_j(abs(V_jk))",
+    "Q12_denominator": 33554432
+  },
+  "mutation": "source/workspace never change; any rejection leaves all three buffers unchanged",
+  "scope": "same-artifact raw-logit error numerators; no NLL, gate, owner, authority or artifact authentication"
+}
