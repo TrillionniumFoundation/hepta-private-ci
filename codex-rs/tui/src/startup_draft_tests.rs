@@ -396,12 +396,13 @@ async fn startup_draft_preserves_deferred_paste_newlines_across_handoff() {
     ));
     let mut tui = crate::tui::test_support::make_test_tui().expect("create test terminal");
 
+    // Establish a paste burst independently of per-character terminal drawing time.
+    let now = std::time::Instant::now();
     for character in "first line".chars() {
-        pump.handle_event(
-            &mut tui,
-            TuiEvent::Key(KeyEvent::new(KeyCode::Char(character), KeyModifiers::NONE)),
-        )
-        .expect("buffer the first non-bracketed paste line");
+        pump.bottom_pane.handle_composer_input_with_time_for_test(
+            KeyEvent::new(KeyCode::Char(character), KeyModifiers::NONE),
+            now,
+        );
     }
     pump.handle_event(
         &mut tui,
@@ -410,19 +411,20 @@ async fn startup_draft_preserves_deferred_paste_newlines_across_handoff() {
     .expect("defer an ambiguous paste newline");
     assert!(pump.pending_paste_newline.is_some());
 
-    let continuation = tokio::spawn(async move {
-        tokio::time::sleep(std::time::Duration::from_millis(/*millis*/ 10)).await;
+    {
+        let handoff = pump.flush_pending_paste_newline(&mut tui);
+        tokio::pin!(handoff);
+        assert!(futures::poll!(handoff.as_mut()).is_pending());
         event_tx
             .send(TuiEvent::Key(KeyEvent::new(
                 KeyCode::Char('s'),
                 KeyModifiers::NONE,
             )))
             .expect("continue the paste during handoff");
-    });
-    pump.flush_pending_paste_newline(&mut tui)
-        .await
-        .expect("finish the deferred paste before startup handoff");
-    continuation.await.expect("join the paste continuation");
+        handoff
+            .await
+            .expect("finish the deferred paste before startup handoff");
+    }
 
     assert_eq!(pump.into_draft().text, "first line\ns");
 }

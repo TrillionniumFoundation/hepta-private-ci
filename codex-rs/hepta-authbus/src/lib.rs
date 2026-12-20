@@ -1,6 +1,7 @@
 //! Signed admission, replay fencing and durable authorization policy state.
 //!
-//! The signed admission API verifies issuer-bound Ed25519 messages. The durable
+//! The signed admission API verifies issuer-bound Ed25519 or ML-DSA-65 messages
+//! in an explicitly selected owner profile. The durable
 //! authority store evaluates revision-bound policy against a persisted trusted-
 //! time floor. Policy decisions and replay receipts do not reserve quota,
 //! dispatch an effect or mint final-use authority. Successful receipts retain
@@ -11,6 +12,8 @@
 mod authority;
 mod authority_schema;
 mod authority_store;
+mod crypto;
+mod crypto_profile;
 mod host;
 mod owner;
 #[cfg(feature = "qualification-issuer-retirement")]
@@ -22,6 +25,7 @@ mod settlement;
 mod settlement_store;
 mod signed;
 mod sqlite;
+mod time_freshness;
 mod trust;
 mod trust_store;
 pub use authority::AuthBusAuthorityError;
@@ -31,6 +35,9 @@ pub use authority::PolicyEffect;
 pub use authority::PolicySpec;
 pub use authority::TrustedTimeSample;
 pub(crate) use authority_store::AuthBusAuthorityStore;
+pub use crypto::AuthBusAlgorithm;
+pub use crypto::AuthBusSignature;
+pub use crypto::AuthBusVerifyingKey;
 pub(crate) use host::AuthBusAuthorityHost;
 pub use owner::AuthBusAdminPort;
 pub use owner::AuthBusAuthorityOwner;
@@ -53,6 +60,7 @@ pub use signed::AuthenticatedMessage;
 pub use signed::IssuerRegistration;
 pub use signed::SignedMessage;
 pub use signed::SignedMessageClaims;
+pub use time_freshness::TrustedTimeChallenge;
 pub use trust::IssuerLifecycleState;
 pub use trust::IssuerPurpose;
 pub use trust::IssuerRecord;

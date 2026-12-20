@@ -138,12 +138,14 @@ fn signed_message(
         .collect::<TestResult<_>>()?;
     Ok(SignedMessage {
         claims: authbus_objective_claims(fixture.config.identity(), request)?,
-        signature: bytes.try_into().map_err(|bytes: Vec<u8>| {
-            io::Error::other(format!(
-                "expected 64-byte original signature, got {} bytes",
-                bytes.len()
-            ))
-        })?,
+        signature: <[u8; 64]>::try_from(bytes)
+            .map_err(|bytes: Vec<u8>| {
+                io::Error::other(format!(
+                    "expected 64-byte original signature, got {} bytes",
+                    bytes.len()
+                ))
+            })?
+            .into(),
     })
 }
 
@@ -156,7 +158,9 @@ fn deployment_authbus_uses_original_signature_and_registered_host_identity() -> 
     let registration = IssuerRegistration {
         issuer_id: message.claims.issuer_id.clone(),
         key_epoch: message.claims.key_epoch,
-        verifying_key: VerifyingKey::from_bytes(&trust.verifying_key).expect("public key"),
+        verifying_key: VerifyingKey::from_bytes(&trust.verifying_key)
+            .expect("public key")
+            .into(),
         revoked: false,
     };
     let authenticated = message

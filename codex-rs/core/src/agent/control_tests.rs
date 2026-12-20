@@ -2487,7 +2487,8 @@ async fn spawn_agent_fork_flushes_parent_rollout_before_loading_history() {
 
 #[tokio::test]
 async fn spawn_agent_fork_last_n_turns_keeps_only_recent_turns() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let harness = AgentControlHarness::new_with_mock_model(&server).await;
     let (parent_thread_id, parent_thread) = harness.start_thread().await;
 
     parent_thread

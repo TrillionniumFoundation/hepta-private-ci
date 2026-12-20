@@ -22,6 +22,7 @@ use serde::Serialize;
 use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 
+use crate::AuthBusAlgorithm;
 use crate::AuthBusAuthorityError;
 use crate::AuthBusAuthorityHost;
 use crate::AuthBusAuthorityStore;
@@ -82,7 +83,32 @@ impl AuthBusAuthorityOwner {
         owner_id: &str,
     ) -> Result<Self, AuthBusAuthorityError> {
         let lease = AuthorityWriterLease::acquire(&checkpoint_path, database_path, owner_id)?;
-        Self::open_with_lease(database_path, checkpoint_path, owner_id, lease).await
+        Self::open_with_lease(
+            database_path,
+            checkpoint_path,
+            owner_id,
+            lease,
+            AuthBusAlgorithm::Ed25519V1,
+        )
+        .await
+    }
+
+    /// Open an already-bootstrapped ML-DSA-65 authority owner.
+    /// Classical owners remain bound to their original profile and cannot upgrade here.
+    pub async fn open_pq(
+        database_path: &Path,
+        checkpoint_path: PathBuf,
+        owner_id: &str,
+    ) -> Result<Self, AuthBusAuthorityError> {
+        let lease = AuthorityWriterLease::acquire(&checkpoint_path, database_path, owner_id)?;
+        Self::open_with_lease(
+            database_path,
+            checkpoint_path,
+            owner_id,
+            lease,
+            AuthBusAlgorithm::MlDsa65V2,
+        )
+        .await
     }
 
     async fn open_with_lease(
@@ -90,10 +116,18 @@ impl AuthBusAuthorityOwner {
         checkpoint_path: PathBuf,
         owner_id: &str,
         lease: AuthorityWriterLease,
+        algorithm: AuthBusAlgorithm,
     ) -> Result<Self, AuthBusAuthorityError> {
         lease.assert_current()?;
         validate_database_files(database_path)?;
-        let host = AuthBusAuthorityHost::open(database_path, checkpoint_path, owner_id).await?;
+        let host = match algorithm {
+            AuthBusAlgorithm::Ed25519V1 => {
+                AuthBusAuthorityHost::open(database_path, checkpoint_path, owner_id).await?
+            }
+            AuthBusAlgorithm::MlDsa65V2 => {
+                AuthBusAuthorityHost::open_pq(database_path, checkpoint_path, owner_id).await?
+            }
+        };
         if let Err(error) =
             validate_database_files(database_path).and_then(|()| lease.assert_current())
         {
@@ -176,6 +210,37 @@ impl AuthBusAuthorityOwner {
         checkpoint_path: PathBuf,
         owner_id: &str,
     ) -> Result<Self, AuthBusAuthorityError> {
+        Self::bootstrap_with_algorithm(
+            database_path,
+            checkpoint_path,
+            owner_id,
+            AuthBusAlgorithm::Ed25519V1,
+        )
+        .await
+    }
+
+    /// Bootstrap a new ML-DSA-65 owner with the same private-file and witness rules.
+    /// Existing databases and checkpoints are refused exactly as in the classical constructor.
+    pub async fn bootstrap_new_pq(
+        database_path: &Path,
+        checkpoint_path: PathBuf,
+        owner_id: &str,
+    ) -> Result<Self, AuthBusAuthorityError> {
+        Self::bootstrap_with_algorithm(
+            database_path,
+            checkpoint_path,
+            owner_id,
+            AuthBusAlgorithm::MlDsa65V2,
+        )
+        .await
+    }
+
+    async fn bootstrap_with_algorithm(
+        database_path: &Path,
+        checkpoint_path: PathBuf,
+        owner_id: &str,
+        algorithm: AuthBusAlgorithm,
+    ) -> Result<Self, AuthBusAuthorityError> {
         let lease = AuthorityWriterLease::acquire(&checkpoint_path, database_path, owner_id)?;
         for path in [
             database_path.to_path_buf(),
@@ -191,7 +256,7 @@ impl AuthBusAuthorityOwner {
         prepare_new_database_file(database_path)?;
         validate_database_files(database_path)?;
         lease.assert_current()?;
-        let store = AuthBusAuthorityStore::open(database_path).await?;
+        let store = AuthBusAuthorityStore::open_with_algorithm(database_path, algorithm).await?;
         let frontier = store.authority_frontier_digest().await;
         store.pool.close().await;
         let frontier = frontier?;
@@ -204,7 +269,7 @@ impl AuthBusAuthorityOwner {
                 digest: frontier,
             },
         )?;
-        Self::open_with_lease(database_path, checkpoint_path, owner_id, lease).await
+        Self::open_with_lease(database_path, checkpoint_path, owner_id, lease, algorithm).await
     }
 
     #[must_use]
@@ -400,6 +465,14 @@ pub struct AuthBusEffectPort<'a> {
 }
 
 impl AuthBusEffectPort<'_> {
+    pub async fn trusted_time_challenge(
+        &self,
+    ) -> Result<Option<crate::TrustedTimeChallenge>, AuthBusAuthorityError> {
+        self.owner
+            .mutate(|| move |host| async move { host.trusted_time_challenge().await })
+            .await
+    }
+
     pub async fn observe_trusted_time_attestation(
         &self,
         attestation: &SignedTrustedTimeAttestation,
@@ -408,7 +481,7 @@ impl AuthBusEffectPort<'_> {
             .mutate(|| {
                 let attestation = SignedTrustedTimeAttestation {
                     claims: attestation.claims.clone(),
-                    signature: attestation.signature,
+                    signature: attestation.signature.clone(),
                 };
                 move |host| async move { host.observe_trusted_time_attestation(&attestation).await }
             })
@@ -532,7 +605,7 @@ impl AuthBusEffectPort<'_> {
             .mutate(|| {
                 let evidence = SignedSettlementEvidence {
                     claims: evidence.claims.clone(),
-                    signature: evidence.signature,
+                    signature: evidence.signature.clone(),
                 };
                 move |host| async move { host.settle(&evidence, time).await }
             })
@@ -546,6 +619,20 @@ pub struct AuthBusReadPort<'a> {
 }
 
 impl AuthBusReadPort<'_> {
+    pub async fn issuer_record(
+        &self,
+        purpose: IssuerPurpose,
+        issuer_id: &StableId,
+        key_epoch: Generation,
+    ) -> Result<IssuerRecord, AuthBusAuthorityError> {
+        self.owner.state.lease.assert_current()?;
+        self.owner
+            .state
+            .host
+            .issuer_record(purpose, issuer_id, key_epoch)
+            .await
+    }
+
     /// Inspect the checkpoint and backlog without reconciling storage.
     /// This cutoff is diagnostic and does not establish trusted time.
     pub async fn operational_snapshot(
@@ -989,3 +1076,15 @@ fn sync_parent(path: &Path) -> Result<(), AuthBusAuthorityError> {
 #[cfg(all(test, unix))]
 #[path = "owner_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_pq_tests.rs"]
+mod pq_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_pq_custody_tests.rs"]
+mod pq_custody_tests;
+
+#[cfg(all(test, windows))]
+#[path = "owner_windows_tests.rs"]
+mod windows_tests;

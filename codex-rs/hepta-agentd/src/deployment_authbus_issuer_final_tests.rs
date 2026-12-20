@@ -102,7 +102,7 @@ fn sign(f: &WriterFixture, route: u8, request: &str) -> TestResult<u64> {
             &IssuerRegistration {
                 issuer_id: message.claims.issuer_id.clone(),
                 key_epoch: message.claims.key_epoch,
-                verifying_key: VerifyingKey::from_bytes(&trust.verifying_key)?,
+                verifying_key: VerifyingKey::from_bytes(&trust.verifying_key)?.into(),
                 revoked: false,
             },
             objective_scope(f.base.config.identity()),

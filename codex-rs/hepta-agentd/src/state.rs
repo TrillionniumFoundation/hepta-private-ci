@@ -1178,7 +1178,7 @@ impl AgentdState {
                 sequence: authentication.sequence,
                 expires_at_ms: authentication.expires_at_ms,
             },
-            signature: authentication.signature,
+            signature: authentication.signature.into(),
         };
         let issuer = trust.issuer()?;
         let now_ms = crate::authbus_ingress::now_ms()?;

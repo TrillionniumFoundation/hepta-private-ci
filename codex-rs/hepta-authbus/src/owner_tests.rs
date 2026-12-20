@@ -93,7 +93,7 @@ async fn concurrent_mutations_are_serialized_through_one_checkpoint_publisher() 
                         issuer_id: StableId::new(format!("issuer:concurrent:{index}"))
                             .expect("issuer id"),
                         key_epoch: Generation::new(/*value*/ 1).expect("generation"),
-                        verifying_key: key.verifying_key(),
+                        verifying_key: key.verifying_key().into(),
                     },
                 )
                 .await
@@ -129,7 +129,7 @@ async fn crash_after_external_publication_is_reconciled_without_replaying_mutati
             IssuerSpec {
                 issuer_id: StableId::new("issuer:crash-window").expect("issuer id"),
                 key_epoch: Generation::new(/*value*/ 1).expect("generation"),
-                verifying_key: key.verifying_key(),
+                verifying_key: key.verifying_key().into(),
             },
         )
         .await;
@@ -286,7 +286,7 @@ async fn accepted_mutation_retains_both_leases_and_finishes_after_caller_cancell
                         IssuerSpec {
                             issuer_id: StableId::new("issuer:cancelled-caller").expect("issuer id"),
                             key_epoch: Generation::new(/*value*/ 1).expect("generation"),
-                            verifying_key: key.verifying_key(),
+                            verifying_key: key.verifying_key().into(),
                         },
                     )
                     .await
@@ -335,5 +335,110 @@ async fn accepted_mutation_retains_both_leases_and_finishes_after_caller_cancell
     drop(reopened);
     assert!(!database_lock.exists());
     assert!(!checkpoint_lock.exists());
+    Ok(())
+}
+
+/// Preserve the old cancelled-waiter/serialized-entry invariant using the
+/// current bounded queue. Cancelling an accepted operation must now retain its
+/// work, so only the controlled worker release permits the next entry.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn mutation_waiter_cancellation_preserves_capacity_and_accepted_worker_order() -> TestResult {
+    use std::future::Future;
+    use std::sync::atomic::AtomicBool;
+    use std::sync::atomic::Ordering;
+    use std::task::Context;
+    use std::task::Waker;
+
+    let (_database_root, _checkpoint_root, _database, _checkpoint, owner) = fixture().await?;
+    let owner = Arc::new(owner);
+    let (entered, waiting) = oneshot::channel();
+    let (release, released) = oneshot::channel();
+    let first_owner = Arc::clone(&owner);
+    let first = tokio::spawn(async move {
+        first_owner
+            .mutate(|| {
+                move |_host| async move {
+                    let _ = entered.send(());
+                    released.await.map_err(|_| {
+                        AuthBusAuthorityError::Storage("test release was dropped".to_owned())
+                    })?;
+                    Ok::<(), AuthBusAuthorityError>(())
+                }
+            })
+            .await
+    });
+    tokio::time::timeout(std::time::Duration::from_secs(5), waiting).await??;
+    assert!(!first.is_finished());
+
+    // The running command is outside the queue. Reserve its exact original
+    // 64-slot capacity so the next real mutate call has not been accepted.
+    let held_capacity = owner.writer.try_reserve_many(MAX_QUEUED_MUTATIONS)?;
+    let waiter_entered = Arc::new(AtomicBool::new(false));
+    let cancelled_entered = Arc::clone(&waiter_entered);
+    let mut cancelled_waiter = Box::pin(owner.mutate(|| {
+        move |_host| async move {
+            cancelled_entered.store(true, Ordering::SeqCst);
+            Ok::<(), AuthBusAuthorityError>(())
+        }
+    }));
+    let mut context = Context::from_waker(Waker::noop());
+    assert!(cancelled_waiter.as_mut().poll(&mut context).is_pending());
+    drop(cancelled_waiter);
+    assert!(!waiter_entered.load(Ordering::SeqCst));
+
+    let next_entered = Arc::clone(&waiter_entered);
+    let mut next = Box::pin(owner.mutate(|| {
+        move |_host| async move {
+            next_entered.store(true, Ordering::SeqCst);
+            Ok::<(), AuthBusAuthorityError>(())
+        }
+    }));
+    assert!(next.as_mut().poll(&mut context).is_pending());
+    assert!(!waiter_entered.load(Ordering::SeqCst));
+    drop(held_capacity);
+    // Releasing capacity admits the next command but cannot run it concurrently
+    // with the first command, even after the first caller stops waiting.
+    assert!(next.as_mut().poll(&mut context).is_pending());
+    first.abort();
+    assert!(matches!(first.await, Err(error) if error.is_cancelled()));
+    assert!(!waiter_entered.load(Ordering::SeqCst));
+    release
+        .send(())
+        .map_err(|_| std::io::Error::other("accepted worker stopped before controlled release"))?;
+    tokio::time::timeout(std::time::Duration::from_secs(5), next).await??;
+    assert!(waiter_entered.load(Ordering::SeqCst));
+    owner.admin().sync_checkpoint().await?;
+    Ok(())
+}
+
+#[tokio::test]
+async fn serialized_mutation_rechecks_lease_and_releases_slot_on_rejection() -> TestResult {
+    use std::sync::atomic::AtomicBool;
+    use std::sync::atomic::Ordering;
+
+    let (_database_root, _checkpoint_root, _database, checkpoint, owner) = fixture().await?;
+    let first = owner
+        .mutate(|| {
+            move |_host| async move {
+                std::fs::remove_file(writer_lock_path(&checkpoint)?)
+                    .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
+                Ok::<(), AuthBusAuthorityError>(())
+            }
+        })
+        .await;
+    assert!(matches!(first, Err(AuthBusAuthorityError::WriterLeaseLost)));
+
+    let entered = Arc::new(AtomicBool::new(false));
+    let next_entered = Arc::clone(&entered);
+    let next = owner
+        .mutate(|| {
+            move |_host| async move {
+                next_entered.store(true, Ordering::SeqCst);
+                Ok::<(), AuthBusAuthorityError>(())
+            }
+        })
+        .await;
+    assert!(matches!(next, Err(AuthBusAuthorityError::WriterLeaseLost)));
+    assert!(!entered.load(Ordering::SeqCst));
     Ok(())
 }

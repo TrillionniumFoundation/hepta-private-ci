@@ -1,9 +1,20 @@
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
+
+use codex_hepta_authbus::AuthBusAlgorithm;
+#[cfg(unix)]
+use codex_hepta_authbus::AuthBusAuthorityOwner;
+use codex_hepta_authbus::AuthBusVerifyingKey;
 use codex_hepta_authbus::Error;
+#[cfg(unix)]
+use codex_hepta_authbus::IssuerPurpose;
 use codex_hepta_authbus::IssuerRegistration;
 use codex_hepta_authbus::IssuerSpec;
 use codex_hepta_authbus::SignedMessage;
 use codex_hepta_authbus::SignedMessageClaims;
 use codex_hepta_authbus::retire_message_issuer_in_isolated_store;
+use codex_hepta_contracts::pq_auth::PqNativeSigningKey;
+use codex_hepta_contracts::pq_auth::ml_dsa_65_key_id_from_spki;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use codex_state::SqliteConfig;
@@ -24,7 +35,7 @@ fn fixture(sequence: u64) -> (SigningKey, IssuerRegistration, SignedMessage) {
     let issuer = IssuerRegistration {
         issuer_id: StableId::new("issuer:rollback").unwrap(),
         key_epoch: Generation::new(/*value*/ 7).unwrap(),
-        verifying_key: key.verifying_key(),
+        verifying_key: key.verifying_key().into(),
         revoked: false,
     };
     let claims = SignedMessageClaims {
@@ -38,7 +49,14 @@ fn fixture(sequence: u64) -> (SigningKey, IssuerRegistration, SignedMessage) {
         expires_at_ms: u64::MAX,
     };
     let signature = key.sign(&claims.signing_bytes()).to_bytes();
-    (key, issuer, SignedMessage { claims, signature })
+    (
+        key,
+        issuer,
+        SignedMessage {
+            claims,
+            signature: signature.into(),
+        },
+    )
 }
 
 async fn admit(
@@ -177,7 +195,7 @@ async fn issuer_retirement_proof_prunes_replay_rows_but_tombstone_prevents_resur
     let retirement = retire_message_issuer_in_isolated_store(IssuerSpec {
         issuer_id: issuer.issuer_id.clone(),
         key_epoch: issuer.key_epoch,
-        verifying_key: key.verifying_key(),
+        verifying_key: key.verifying_key().into(),
     })
     .await
     .unwrap();
@@ -239,4 +257,264 @@ async fn altered_replay_checkpoint_schema_is_rejected_before_recovery() {
             "{table}"
         );
     }
+}
+
+async fn fixture_for_profile(
+    store: &HeptaEvidenceStore,
+    algorithm: AuthBusAlgorithm,
+) -> (IssuerRegistration, SignedMessage) {
+    let (_, mut issuer, mut message) = fixture(1);
+    if algorithm == AuthBusAlgorithm::MlDsa65V2 {
+        let spki = PqNativeSigningKey::public_spki_from_seed(&[97; 32].into());
+        let key = PqNativeSigningKey::from_owned_seed(
+            [97; 32].into(),
+            ml_dsa_65_key_id_from_spki(&spki).unwrap(),
+        )
+        .unwrap();
+        issuer.verifying_key = AuthBusVerifyingKey::from_pq_spki(&spki).unwrap();
+        message.claims.expires_at_ms = now_millis().unwrap() as u64 + 60_000;
+        message.signature = key
+            .sign_exact_message(&message.claims.signing_bytes_for(algorithm))
+            .unwrap()
+            .into();
+        store.bind_authbus_profile(algorithm).await.unwrap();
+        store.pin_authbus_issuer(&issuer).await.unwrap();
+    }
+    (issuer, message)
+}
+
+#[tokio::test]
+async fn unchanged_external_checkpoint_recomputes_clean_and_pending_replay_frontiers() {
+    for algorithm in [AuthBusAlgorithm::Ed25519V1, AuthBusAlgorithm::MlDsa65V2] {
+        for pending in [false, true] {
+            let temp = TempDir::new().unwrap();
+            let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
+            let (issuer, message) = fixture_for_profile(&store, algorithm).await;
+            if !pending {
+                admit(&store, &issuer, &message).await.unwrap();
+            }
+            let external = ReplayCheckpoint {
+                generation: 1,
+                digest: store.authbus_replay_frontier_digest().await.unwrap(),
+            };
+            store
+                .initialize_authbus_restore_checkpoint(external)
+                .await
+                .unwrap();
+            if pending {
+                admit(&store, &issuer, &message).await.unwrap();
+            }
+            sqlx::query("UPDATE authbus_replay_sequences SET sequence = ?")
+                .bind(0_u64.to_be_bytes().as_slice())
+                .execute(&store.pool)
+                .await
+                .unwrap();
+            let pending_before = store.pending_authbus_restore_checkpoint().await.unwrap();
+            let drifted = store.authbus_replay_frontier_digest().await.unwrap();
+            // Reusing the original valid signature must not restore the old
+            // sequence and hide a second acceptance behind an identical digest.
+            assert!(matches!(
+                admit(&store, &issuer, &message).await,
+                Err(AuthBusAdmissionError::Storage(EvidenceError::Corrupt(_)))
+            ));
+            assert!(matches!(
+                store.pin_authbus_issuer(&issuer).await,
+                Err(AuthBusAdmissionError::Storage(EvidenceError::Corrupt(_)))
+            ));
+            assert!(
+                store
+                    .enqueue_authbus_message(
+                        &issuer,
+                        &message,
+                        &message.claims.subject_id,
+                        message.claims.scope_digest,
+                        b"payload"
+                    )
+                    .await
+                    .is_err()
+            );
+            assert!(
+                store
+                    .pending_authbus_deliveries(
+                        &message.claims.subject_id,
+                        message.claims.scope_digest,
+                        1
+                    )
+                    .await
+                    .is_err()
+            );
+            assert_eq!(
+                store.authbus_replay_frontier_digest().await.unwrap(),
+                drifted
+            );
+            assert_eq!(
+                store.pending_authbus_restore_checkpoint().await.unwrap(),
+                pending_before
+            );
+            let queued: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM authbus_outbox")
+                .fetch_one(&store.pool)
+                .await
+                .unwrap();
+            assert_eq!(queued, 0);
+            assert!(matches!(
+                store.reconcile_authbus_restore_checkpoint(external).await,
+                Err(AuthBusRecoveryError::RollbackDetected)
+            ));
+        }
+    }
+}
+
+#[tokio::test]
+async fn rejected_authority_owner_leaves_replay_and_retirement_state_unchanged() {
+    use codex_hepta_authbus::AuthBusAuthorityError;
+    use codex_hepta_authbus::AuthBusAuthorityOwner;
+
+    for algorithm in [AuthBusAlgorithm::Ed25519V1, AuthBusAlgorithm::MlDsa65V2] {
+        let evidence = TempDir::new().unwrap();
+        let store = HeptaEvidenceStore::open(&config(&evidence)).await.unwrap();
+        let (issuer, message) = fixture_for_profile(&store, algorithm).await;
+        admit(&store, &issuer, &message).await.unwrap();
+        let checkpoint = initialize(&store, 1).await;
+
+        let database_root = TempDir::new().unwrap();
+        let checkpoint_root = TempDir::new().unwrap();
+        let database = database_root
+            .path()
+            .canonicalize()
+            .unwrap()
+            .join("authority.sqlite");
+        // Unix must reject shared parents; unsupported platforms must reject
+        // even when the database and checkpoint have separate parents.
+        let checkpoint_parent = if cfg!(unix) {
+            database.parent().unwrap().to_path_buf()
+        } else {
+            checkpoint_root.path().canonicalize().unwrap()
+        };
+        let owner_checkpoint = checkpoint_parent.join("checkpoint.json");
+        let result = match algorithm {
+            AuthBusAlgorithm::Ed25519V1 => {
+                AuthBusAuthorityOwner::bootstrap_new(&database, owner_checkpoint, "retirement-test")
+                    .await
+            }
+            AuthBusAlgorithm::MlDsa65V2 => {
+                AuthBusAuthorityOwner::bootstrap_new_pq(
+                    &database,
+                    owner_checkpoint,
+                    "retirement-test",
+                )
+                .await
+            }
+        };
+
+        assert!(matches!(
+            result,
+            Err(AuthBusAuthorityError::UnsafeCheckpoint)
+        ));
+        assert_eq!(std::fs::read_dir(database_root.path()).unwrap().count(), 0);
+        assert_eq!(
+            std::fs::read_dir(checkpoint_root.path()).unwrap().count(),
+            0
+        );
+        assert_eq!(
+            store.authbus_replay_frontier_digest().await.unwrap(),
+            checkpoint.digest
+        );
+        assert_eq!(
+            store.pending_authbus_restore_checkpoint().await.unwrap(),
+            None
+        );
+    }
+}
+
+// Successful owner-backed retirement uses the documented Unix checkpoint hardening.
+#[cfg(unix)]
+#[tokio::test]
+async fn issuer_retirement_proof_prunes_replay_rows_but_tombstone_prevents_resurrection_using_real_owner()
+ {
+    let temp = TempDir::new().unwrap();
+    let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
+    let mut external = initialize(&store, 1).await;
+    let (key, issuer, message) = fixture(1);
+    admit(&store, &issuer, &message).await.unwrap();
+    let pending = store
+        .pending_authbus_restore_checkpoint()
+        .await
+        .unwrap()
+        .unwrap();
+    store
+        .advance_authbus_restore_checkpoint(external.generation, pending)
+        .await
+        .unwrap();
+    external = pending;
+
+    // Bootstrap the real owner with independently retained private parents.
+    let authority_directories = &mut tempfile::Builder::new();
+    #[cfg(unix)]
+    authority_directories.permissions(std::fs::Permissions::from_mode(0o700));
+    let authority_database = authority_directories.tempdir().unwrap();
+    let authority_checkpoint = authority_directories.tempdir().unwrap();
+    let database_path = authority_database
+        .path()
+        .canonicalize()
+        .unwrap()
+        .join("authbus-authority.sqlite");
+    let checkpoint_path = authority_checkpoint
+        .path()
+        .canonicalize()
+        .unwrap()
+        .join("authbus-checkpoint.json");
+    let authority = AuthBusAuthorityOwner::bootstrap_new(
+        &database_path,
+        checkpoint_path,
+        "evidence-retirement",
+    )
+    .await
+    .unwrap();
+    authority
+        .admin()
+        .enroll_issuer(
+            IssuerPurpose::Message,
+            IssuerSpec {
+                issuer_id: issuer.issuer_id.clone(),
+                key_epoch: issuer.key_epoch,
+                verifying_key: key.verifying_key().into(),
+            },
+        )
+        .await
+        .unwrap();
+    authority
+        .admin()
+        .revoke_issuer(
+            IssuerPurpose::Message,
+            &issuer.issuer_id,
+            issuer.key_epoch,
+            1,
+        )
+        .await
+        .unwrap();
+    let retirement = authority
+        .admin()
+        .retire_issuer_epoch(
+            IssuerPurpose::Message,
+            &issuer.issuer_id,
+            issuer.key_epoch,
+            2,
+        )
+        .await
+        .unwrap();
+
+    let retirement_pending = store
+        .retire_authbus_replay_epoch(&retirement, external)
+        .await
+        .unwrap();
+    store
+        .advance_authbus_restore_checkpoint(external.generation, retirement_pending)
+        .await
+        .unwrap();
+
+    let (_, stale_registration, replacement) = fixture(2);
+    assert!(matches!(
+        admit(&store, &stale_registration, &replacement).await,
+        Err(AuthBusAdmissionError::Authentication(Error::Revoked))
+    ));
 }

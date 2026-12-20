@@ -98,10 +98,8 @@ pub(super) fn append_native_reference(active: &mut Vec<u8>, reference: &[u8]) ->
     for line in active.split_inclusive(|byte| *byte == b'\n') {
         let content = line.strip_suffix(b"\n").unwrap_or(line);
         let content = content.strip_suffix(b"\r").unwrap_or(content);
-        if content == END.as_bytes() {
-            if position.replace(offset).is_some() {
-                return Err(Error::CorruptJournal("duplicate checkpoint end marker"));
-            }
+        if content == END.as_bytes() && position.replace(offset).is_some() {
+            return Err(Error::CorruptJournal("duplicate checkpoint end marker"));
         }
         offset += line.len();
     }

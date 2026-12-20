@@ -744,6 +744,7 @@ async fn remote_tty_process_uses_configured_sandbox_helper_with_hostile_path() -
 
 #[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[serial_test::serial(remote_exec_server)]
 async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
     if let Some(warning) = codex_sandboxing::system_bwrap_warning(&PermissionProfile::read_only()) {
         eprintln!("skipping bwrap test: {warning}");
@@ -764,16 +765,29 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
     let context = create_process_context(/*use_remote*/ true).await?;
     phase("context-ready");
     let tmp = TempDir::new()?;
+    let sandbox_tmp = TempDir::new()?;
     let file = tmp.path().join("withheld.txt");
     std::fs::write(&file, b"excluded")?;
-    let cwd = PathUri::from_host_native_path(tmp.path())?;
-    let policy = FileSystemSandboxPolicy::restricted(vec![FileSystemSandboxEntry {
-        path: FileSystemPath::Special {
-            value: FileSystemSpecialPath::project_roots(/*subpath*/ None),
+    // Keep the command and its working directory runnable independently
+    // of project roots. An accidental fallback to this cwd would expose the
+    // file; a failure to launch cat must not count as a successful denial.
+    let cwd = PathUri::from_host_native_path(std::path::Path::new("/"))?;
+    let policy = FileSystemSandboxPolicy::restricted(vec![
+        FileSystemSandboxEntry {
+            path: FileSystemPath::Special {
+                value: FileSystemSpecialPath::Minimal,
+            },
+            access: FileSystemAccessMode::Read,
+            missing_path_behavior: None,
         },
-        access: FileSystemAccessMode::Read,
-        missing_path_behavior: None,
-    }]);
+        FileSystemSandboxEntry {
+            path: FileSystemPath::Special {
+                value: FileSystemSpecialPath::project_roots(/*subpath*/ None),
+            },
+            access: FileSystemAccessMode::Read,
+            missing_path_behavior: None,
+        },
+    ]);
     let mut sandbox = FileSystemSandboxContext::from_permission_profile_with_cwd(
         PermissionProfile::from_runtime_permissions(&policy, NetworkSandboxPolicy::Restricted),
         cwd.clone(),
@@ -789,7 +803,13 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
             cwd,
             shell_snapshot: None,
             env_policy: None,
-            env: HashMap::from([("PATH".to_string(), std::env::var("PATH")?)]),
+            env: HashMap::from([
+                ("PATH".to_string(), "/usr/bin:/bin".to_string()),
+                (
+                    "TMPDIR".to_string(),
+                    sandbox_tmp.path().to_string_lossy().into_owned(),
+                ),
+            ]),
             tty: false,
             pipe_stdin: false,
             arg0: None,
@@ -814,6 +834,11 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
 
     assert!(!output.contains("excluded"), "unexpected output: {output}");
     assert_ne!(exit_code, Some(0));
+    assert!(
+        output.contains("withheld.txt"),
+        "expected cat error: {output}"
+    );
+    assert_eq!(exit_code, Some(1));
     assert!(closed);
     Ok(())
 }

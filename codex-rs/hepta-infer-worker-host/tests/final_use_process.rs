@@ -34,6 +34,7 @@ async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Resu
     // An explicit private disk root retains the same production ancestry checks.
     let socket_tmp = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR")
         .or_else(|| std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR"))
+        .or_else(|| std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR"))
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("/tmp"));
     if !socket_tmp.is_absolute() {

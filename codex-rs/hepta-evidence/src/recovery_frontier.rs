@@ -225,6 +225,26 @@ impl HeptaEvidenceStore {
             );
         }
 
+        // Classical AuthBus frontier serialization remains unchanged. The
+        // existing migration-set commitment still records schema upgrades.
+        // A PQ domain additionally binds its dedicated owner/retirement
+        // frontier under this same transaction.
+        match crate::authbus_crypto_profile::profile(transaction).await? {
+            None | Some(1) => {}
+            Some(2) => {
+                let owner_frontier =
+                    crate::authbus_recovery::replay_frontier_digest_tx(transaction).await?;
+                replay_frontier = extend_frontier(
+                    b"hepta.evidence.authbus-replay-frontier.pq.v2",
+                    &replay_frontier,
+                    &[owner_frontier.as_array().as_slice()],
+                );
+            }
+            Some(_) => {
+                return Err(EvidenceError::Corrupt("invalid AuthBus profile".into()));
+            }
+        }
+
         Ok(EvidenceRecoverySnapshotV1 {
             schema_version: 1,
             database_lineage: EVIDENCE_DATABASE_LINEAGE.to_string(),
@@ -266,3 +286,7 @@ fn extend_frontier(domain: &[u8], previous: &Sha256Digest, parts: &[&[u8]]) -> S
     }
     Sha256Digest::for_bytes(&bytes)
 }
+
+#[cfg(test)]
+#[path = "authbus_snapshot_profile_tests.rs"]
+mod authbus_profile_tests;

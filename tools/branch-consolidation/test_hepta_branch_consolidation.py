@@ -1,7 +1,9 @@
 """Real local Git remotes exercise backup, ancestry, races and atomic deletion."""
 from pathlib import Path
 import json
+import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -15,6 +17,9 @@ class RetirementTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.home = Path(self.temp.name)
         self.remote = self.home / "remote.git"
+        selected_remote = patch.object(tool, "REMOTE_URL", str(self.remote))
+        selected_remote.start()
+        self.addCleanup(selected_remote.stop)
         self.root = self.home / "work"
         self.remote.mkdir()
         self.root.mkdir()
@@ -697,6 +702,587 @@ class RetirementTests(unittest.TestCase):
         with self.assertRaisesRegex(tool.RefSafetyError, "changed or is absent"):
             self.prepare(selection)
         self.assertEqual(tool.remote_heads(self.root), before)
+
+
+    def test_additional_push_destination_is_rejected_before_planning(self):
+        before = tool.remote_heads(self.root)
+        tool.git(self.root, "remote", "set-url", "--add", "--push", "origin", str(self.remote))
+        tool.git(self.root, "remote", "set-url", "--add", "--push", "origin", str(self.home / "other.git"))
+        with self.assertRaisesRegex(tool.RefSafetyError, "one push URL"):
+            self.prepare()
+        self.assertEqual(tool.remote_heads(self.root), before)
+        self.assertFalse(self.out.exists())
+
+
+    def test_expanded_push_instead_of_destination_is_rejected(self):
+        before = tool.remote_heads(self.root)
+        other = self.home / "rewritten.git"
+        tool.git(self.root, "config", f"url.{other}.pushInsteadOf", str(self.remote))
+        self.assertEqual(
+            tool.git(self.root, "remote", "get-url", "--push", "--all", "origin").stdout.strip(),
+            str(other),
+        )
+        with self.assertRaisesRegex(tool.RefSafetyError, "selected repository"):
+            self.prepare()
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+
+    def test_changed_push_destination_after_plan_is_rejected(self):
+        _, digest = self.prepare()
+        before = tool.remote_heads(self.root)
+        tool.git(self.root, "remote", "set-url", "--push", "origin", str(self.home / "other.git"))
+        with self.assertRaisesRegex(tool.RefSafetyError, "selected repository"):
+            tool.apply_retirement(self.root, self.out, digest)
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+
+    def test_restoration_does_not_follow_a_changed_push_destination(self):
+        plan, digest = self.prepare()
+        replacement = self.remote_commit()
+        original_git = tool.git
+        pushes = []
+
+        def change_destination_after_delete(root, *args, **kwargs):
+            result = original_git(root, *args, **kwargs)
+            if args and args[0] == "push":
+                pushes.append(args)
+                if "--atomic" in args:
+                    original_git(self.remote, "update-ref", "refs/heads/main", replacement)
+                    original_git(self.root, "remote", "set-url", "--push", "origin", str(self.home / "other.git"))
+            return result
+
+        with patch.object(tool, "git", change_destination_after_delete):
+            with self.assertRaisesRegex(tool.RefSafetyError, "retention verification failed"):
+                tool.apply_retirement(self.root, self.out, digest)
+        receipt = json.loads((self.out / "receipt.json").read_text())
+        self.assertEqual(len(pushes), 1)
+        self.assertEqual(receipt["branchesRestored"], [])
+        self.assertFalse(receipt["recoveryComplete"])
+        self.assertIn("selected repository", receipt["restorationAttempts"][0]["error"])
+        self.assertEqual(receipt["branchesUnrestored"][0]["expectedSha"], plan["main"])
+
+
+    def incremental_bundle(self):
+        heads = tool.remote_heads(self.root)
+        tool.git(self.root, "update-ref", "refs/remotes/origin/main", heads["unmerged"])
+        bundle = self.home / "incremental.bundle"
+        tool.git(self.root, "bundle", "create", str(bundle),
+                 "refs/remotes/origin/main", f"^{heads['main']}")
+        tool.git(self.root, "bundle", "verify", str(bundle))
+        return bundle, {"main": heads["unmerged"]}
+
+
+    def test_same_repository_verification_does_not_qualify_an_incremental_backup(self):
+        bundle, heads = self.incremental_bundle()
+        with self.assertRaises(tool.RefSafetyError):
+            tool.verify_independent_backup(self.root, bundle, heads)
+        self.assertFalse(list(self.home.glob("independent-restore-*")))
+
+
+    def test_inherited_alternates_cannot_supply_missing_backup_objects(self):
+        bundle, heads = self.incremental_bundle()
+        env = dict(os.environ, GIT_ALTERNATE_OBJECT_DIRECTORIES=str(self.root / ".git" / "objects"))
+        result = subprocess.run(
+            [sys.executable, "-B", "-c",
+             "import json, sys\nfrom pathlib import Path\n"
+             "import hepta_branch_consolidation as tool\n"
+             "try:\n tool.verify_independent_backup(Path(sys.argv[1]), Path(sys.argv[2]), json.loads(sys.argv[3]))\n"
+             "except tool.RefSafetyError as error:\n print(error)\n raise SystemExit(0)\n"
+             "raise SystemExit(1)\n",
+             str(self.root), str(bundle), json.dumps(heads)],
+            text=True, capture_output=True, env=env, timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("failed", result.stdout)
+        self.assertFalse(list(self.home.glob("independent-restore-*")))
+
+
+    def test_shallow_repository_is_refused_before_backup(self):
+        shallow = self.home / "shallow"
+        tool.git(self.home, "clone", "--depth=1", "--branch=main", self.remote.as_uri(), str(shallow))
+        tool.git(shallow, "remote", "set-url", "origin", str(self.remote))
+        self.assertEqual(tool.git(shallow, "rev-parse", "--is-shallow-repository").stdout.strip(), "true")
+        with self.assertRaisesRegex(tool.RefSafetyError, "shallow repositories are refused"):
+            tool.plan_retirement(shallow, self.out, self.selection())
+        self.assertFalse(self.out.exists())
+
+
+    def test_legacy_backup_without_independent_restore_cannot_be_applied(self):
+        plan, _ = self.prepare()
+        plan.pop("backupVerification")
+        path = self.out / "plan.json"
+        path.write_text(json.dumps(plan))
+        before = tool.remote_heads(self.root)
+        with self.assertRaisesRegex(tool.RefSafetyError, "Independent backup restoration proof"):
+            tool.apply_retirement(self.root, self.out, tool.sha256(path))
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+
+    def test_independent_restore_checks_every_frozen_head(self):
+        plan, _ = self.prepare()
+        heads = tool.remote_heads(self.root)
+        heads["merged"] = heads["unmerged"]
+        with self.assertRaisesRegex(tool.RefSafetyError, "every frozen head"):
+            tool.verify_independent_backup(self.root, self.out / "all-branches.bundle", heads)
+        self.assertEqual(plan["backupVerification"]["frozenHeadCount"], len(heads))
+        self.assertFalse(list(self.out.glob("independent-restore-*")))
+
+
+    def test_push_destination_is_rechecked_immediately_before_deletion(self):
+        _, digest = self.prepare()
+        before = tool.remote_heads(self.root)
+        original_write = tool.write_receipt
+
+        def move_push_destination(output, receipt):
+            original_write(output, receipt)
+            if receipt["batches"] and receipt["batches"][-1]["status"] == "pending":
+                tool.git(self.root, "remote", "set-url", "--push", "origin", str(self.home / "other.git"))
+
+        with patch.object(tool, "write_receipt", move_push_destination):
+            with self.assertRaises(tool.RefSafetyError):
+                tool.apply_retirement(self.root, self.out, digest)
+        receipt = json.loads((self.out / "receipt.json").read_text())
+        self.assertFalse(receipt["batches"][0]["pushAttempted"])
+        self.assertEqual(receipt["batches"][0]["status"], "not_sent")
+        self.assertIn("selected repository", receipt["batches"][0]["error"])
+        self.assertEqual(receipt["branchesDeleted"], [])
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_additional_fetch_destination_is_rejected_before_planning(self):
+        selection = self.selection()
+        before = tool.remote_heads(self.root)
+        tool.git(self.root, "remote", "set-url", "--add", "origin", str(self.home / "other.git"))
+        with self.assertRaisesRegex(tool.RefSafetyError, "one read URL"):
+            tool.plan_retirement(self.root, self.out, selection)
+        self.assertEqual(tool.remote_heads(self.root), before)
+        self.assertFalse(self.out.exists())
+
+    def test_expanded_fetch_instead_of_is_rejected_before_any_remote_access(self):
+        _, digest = self.prepare()
+        other = self.home / "rewritten.git"
+        tool.git(self.root, "config", f"url.{other}.insteadOf", str(self.remote))
+        self.assertEqual(
+            tool.git(self.root, "remote", "get-url", "--all", "origin").stdout.strip(), str(other),
+        )
+        original_git = tool.git
+        commands = []
+
+        def observe(root, *args, **kwargs):
+            commands.append(args)
+            return original_git(root, *args, **kwargs)
+
+        with patch.object(tool, "git", observe):
+            with self.assertRaisesRegex(tool.RefSafetyError, "selected repository"):
+                tool.apply_retirement(self.root, self.out, digest)
+        self.assertFalse(any(args[0] in ("fetch", "push", "ls-remote") for args in commands))
+        self.assertEqual(tool.git(self.remote, "rev-parse", "refs/heads/merged").stdout.strip(), self.baseline)
+
+    def test_rejected_destination_diagnostics_do_not_disclose_url_userinfo(self):
+        # Synthetic credentials: the rejected URL is never contacted or logged.
+        rejected = "https://fixture-user:fixture-secret@github.com/TrillionniumFoundation/hepta-private-ci.git"
+        before = tool.remote_heads(self.root)
+        tool.git(self.root, "remote", "set-url", "--push", "origin", rejected)
+        with self.assertRaises(tool.RefSafetyError) as raised:
+            self.prepare()
+        self.assertNotIn("fixture-user", str(raised.exception))
+        self.assertNotIn("fixture-secret", str(raised.exception))
+        self.assertNotIn(rejected, str(raised.exception))
+        self.assertEqual(tool.remote_heads(self.root), before)
+        self.assertFalse(self.out.exists())
+
+    def test_independent_restore_proof_is_bound_to_the_complete_frozen_map(self):
+        plan, _ = self.prepare()
+        before = tool.remote_heads(self.root)
+        plan["backupVerification"]["frozenHeadsSha256"] = "0" * 64
+        path = self.out / "plan.json"
+        path.write_text(json.dumps(plan))
+        with self.assertRaisesRegex(tool.RefSafetyError, "Independent backup restoration proof"):
+            tool.apply_retirement(self.root, self.out, tool.sha256(path))
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_independent_restore_runs_strict_fsck_and_matches_reachable_objects(self):
+        original_git = tool.git
+        strict_checks = []
+        graphs = []
+
+        def observe(root, *args, **kwargs):
+            result = original_git(root, *args, **kwargs)
+            if args[:1] == ("fsck",):
+                strict_checks.append((root, args, result.returncode, kwargs["env"]))
+            if args[:1] == ("rev-list",):
+                graphs.append((root, set(result.stdout.splitlines())))
+            return result
+
+        with patch.object(tool, "git", observe):
+            plan, _ = self.prepare()
+        self.assertEqual(len(strict_checks), 1)
+        restored, flags, status, env = strict_checks[0]
+        self.assertNotEqual(restored, self.root)
+        self.assertEqual(flags, ("fsck", "--full", "--strict", "--no-reflogs"))
+        self.assertEqual(status, 0)
+        self.assertEqual(env["GIT_ALLOW_PROTOCOL"], "file")
+        self.assertEqual(env["GIT_NO_LAZY_FETCH"], "1")
+        self.assertEqual(env["GIT_CONFIG_GLOBAL"], os.devnull)
+        self.assertEqual(len(graphs), 2)
+        self.assertEqual(graphs[0][0], self.root)
+        self.assertEqual(graphs[1][0], restored)
+        self.assertEqual(graphs[0][1], graphs[1][1])
+        self.assertEqual(plan["backupVerification"]["reachableObjectCount"], len(graphs[0][1]))
+        self.assertGreater(plan["backupVerification"]["reachableObjectCount"], 0)
+        self.assertFalse(restored.exists())
+
+
+    def test_incomplete_object_set_proof_is_refused_without_remote_changes(self):
+        plan, _ = self.prepare()
+        before = tool.remote_heads(self.root)
+        path = self.out / "plan.json"
+        for missing, value in [("reachableObjectCount", 0),
+                               ("reachableObjectCount", True),
+                               ("reachableObjectsSha256", None),
+                               ("reachableObjectsSha256", "not-an-object-set-digest")]:
+            with self.subTest(field=missing, value=value):
+                changed = json.loads(json.dumps(plan))
+                if value is None:
+                    changed["backupVerification"].pop(missing)
+                else:
+                    changed["backupVerification"][missing] = value
+                path.write_text(json.dumps(changed))
+                with self.assertRaisesRegex(tool.RefSafetyError, "Independent backup restoration proof"):
+                    tool.apply_retirement(self.root, self.out, tool.sha256(path))
+                self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_batch_inventory_preserves_complete_rows_hia_history_and_backup(self):
+        tool.git(self.root, "switch", "-c", "merged-side")
+        (self.root / "side.txt").write_text("second-parent source\n")
+        tool.git(self.root, "add", ".")
+        tool.git(self.root, "commit", "-m", "side")
+        tool.git(self.root, "switch", "main")
+        tool.git(self.root, "merge", "--no-ff", "merged-side", "-m", "retain both parents")
+        tool.git(self.root, "push", "origin", "main", "merged-side")
+        tool.git(self.root, "switch", "-c", "ordinary-platform")
+        source = self.root / "program.hia"
+        source.write_text("preserved historical language source\n")
+        tool.git(self.root, "add", ".")
+        tool.git(self.root, "commit", "-m", "add historical source")
+        source.unlink()
+        tool.git(self.root, "add", "-u")
+        tool.git(self.root, "commit", "-m", "remove historical source")
+        tool.git(self.root, "push", "origin", "ordinary-platform")
+        tool.git(self.root, "switch", "main")
+        tool.git(self.root, "merge", "-s", "ours", "--no-ff", "-m", "history only",
+                 "ordinary-platform")
+        tool.git(self.root, "push", "origin", "main")
+        main = tool.remote_heads(self.root)["main"]
+        for name in ("hia/keep", "ordinary-kept"):
+            tool.git(self.remote, "update-ref", f"refs/heads/{name}", main)
+        tool.git(self.remote, "update-ref", "refs/heads/unrelated", self.remote_commit())
+        tool.git(self.root, "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main")
+        tool.git(self.root, "update-ref", "refs/remotes/origin/stale-local", main)
+        selection = self.selection()
+        selection["excludedBranches"]["ordinary-kept"] = selection["branches"].pop("ordinary-kept")
+        normal = tool.plan_retirement(self.root, self.out, selection)
+        original_git = tool.git
+        calls = []
+
+        def observe(root, *args, **kwargs):
+            calls.append((root, args))
+            return original_git(root, *args, **kwargs)
+
+        with patch.object(tool, "git", observe):
+            batched = tool.plan_retirement(self.root, self.home / "batched", selection,
+                                           batch_inventory=True)
+        self.assertEqual(batched["branches"], normal["branches"])
+        self.assertEqual(batched["backupVerification"], normal["backupVerification"])
+        self.assertTrue(batched["backupVerified"])
+        rows = {row["branch"]: row for row in batched["branches"]}
+        self.assertTrue(rows["merged-side"]["ancestorOfMain"])
+        self.assertTrue(rows["ordinary-platform"]["ancestorOfMain"])
+        self.assertEqual(rows["ordinary-platform"]["disposition"], "keep_hia")
+        self.assertEqual(rows["hia/keep"]["disposition"], "keep_hia")
+        self.assertEqual(rows["ordinary-kept"]["disposition"], "keep_excluded")
+        self.assertEqual(rows["unrelated"]["mergeBases"], [])
+        self.assertIn("mergePreview", rows["unmerged"])
+        self.assertNotIn("stale-local", rows)
+        self.assertNotIn("HEAD", rows)
+        source_calls = [args for root, args in calls if root == self.root]
+        self.assertEqual(sum(args[0] == "for-each-ref" for args in source_calls), 1)
+        self.assertEqual(source_calls.count(("rev-list", main)), 1)
+        self.assertFalse(any(args[:2] == ("merge-base", "--is-ancestor") for args in source_calls))
+        self.assertTrue(any("--full-history" in args and "--no-renames" in args for args in source_calls))
+        self.assertIn(("fsck", "--full", "--strict", "--no-reflogs"), [args for _, args in calls])
+
+    def test_batch_inventory_keeps_all_thousand_frozen_heads_and_full_restore(self):
+        selection = self.selection()
+        updates = "".join(f"create refs/heads/batch/{i} {self.baseline}\n" for i in range(1001))
+        tool.git(self.remote, "update-ref", "--stdin", input_text=updates)
+        plan = tool.plan_retirement(self.root, self.out, selection, batch_inventory=True)
+        self.assertEqual(len(plan["branches"]), 1004)
+        self.assertEqual(plan["backupVerification"]["frozenHeadCount"], 1004)
+        self.assertTrue(plan["backupVerification"]["independent"])
+        self.assertEqual(sum(row["disposition"] == "keep_unselected" for row in plan["branches"]), 1001)
+        self.assertIn("mergePreview", next(row for row in plan["branches"] if row["branch"] == "unmerged"))
+
+
+    def test_batch_inventory_rejects_real_tracking_ref_mismatch(self):
+        selection = self.selection()
+        before = tool.remote_heads(self.root)
+        original_git = tool.git
+        changed = False
+
+        def change_tracking(root, *args, **kwargs):
+            nonlocal changed
+            if root == self.root and args[0] == "for-each-ref" and not changed:
+                changed = True
+                original_git(self.root, "update-ref", "refs/remotes/origin/merged", before["unmerged"])
+            return original_git(root, *args, **kwargs)
+
+        with patch.object(tool, "git", change_tracking):
+            with self.assertRaisesRegex(tool.RefSafetyError, "Remote changed during inventory"):
+                tool.plan_retirement(self.root, self.out, selection, batch_inventory=True)
+        self.assertTrue(changed)
+        self.assertFalse((self.out / "all-branches.bundle").exists())
+        self.assertFalse((self.out / "plan.json").exists())
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_batch_inventory_rejects_real_noncommit_heads(self):
+        before = tool.remote_heads(self.root)
+        blob = tool.git(self.remote, "hash-object", "-w", "--stdin", input_text="not a commit\n").stdout.strip()
+        tree = tool.git(self.remote, "rev-parse", "main^{tree}").stdout.strip()
+        for kind, oid in (("blob", blob), ("tree", tree)):
+            with self.subTest(kind=kind):
+                bad_ref = self.remote / "refs" / "heads" / "noncommit"
+                bad_ref.write_text(oid + "\n")
+                output = self.home / f"noncommit-{kind}"
+                with self.assertRaisesRegex(tool.RefSafetyError, "must identify a commit and tree"):
+                    tool.plan_retirement(self.root, output, self.selection(), batch_inventory=True)
+                self.assertFalse((output / "all-branches.bundle").exists())
+                self.assertFalse((output / "plan.json").exists())
+                self.assertEqual(tool.remote_heads(self.root), {**before, "noncommit": oid})
+                bad_ref.unlink()
+
+    def test_batch_inventory_rechecks_live_heads_before_backup(self):
+        selection = self.selection()
+        before = tool.remote_heads(self.root)
+        replacement = self.remote_commit(parent=before["unmerged"])
+        original_git = tool.git
+        reads = 0
+
+        def move_remote(root, *args, **kwargs):
+            nonlocal reads
+            if args == ("ls-remote", "--heads", "origin"):
+                reads += 1
+                if reads == 2:
+                    original_git(self.remote, "update-ref", "refs/heads/unmerged", replacement)
+            return original_git(root, *args, **kwargs)
+
+        with patch.object(tool, "git", move_remote):
+            with self.assertRaisesRegex(tool.RefSafetyError, "Remote changed before backup"):
+                tool.plan_retirement(self.root, self.out, selection, batch_inventory=True)
+        self.assertEqual(reads, 2)
+        self.assertFalse((self.out / "all-branches.bundle").exists())
+        self.assertFalse((self.out / "plan.json").exists())
+        self.assertEqual(tool.remote_heads(self.root), {**before, "unmerged": replacement})
+
+
+    def test_default_budget_stays_300_including_cold_restore_and_push(self):
+        selection = self.selection()
+        observed = []
+        original_run = subprocess.run
+
+        def observe(command, *args, **kwargs):
+            if command[:2] == ["git", "-C"]:
+                observed.append((command[3:], kwargs.get("timeout")))
+            return original_run(command, *args, **kwargs)
+
+        with patch.object(tool.subprocess, "run", observe):
+            plan = tool.plan_retirement(self.root, self.out, selection)
+            receipt = tool.apply_retirement(self.root, self.out, tool.sha256(self.out / "plan.json"))
+        self.assertEqual(plan["longGitTimeoutSeconds"], 300)
+        self.assertFalse(plan["batchInventory"])
+        self.assertEqual(receipt["longGitTimeoutSeconds"], 300)
+        self.assertEqual(receipt["pushTimeoutSeconds"], 300)
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+        self.assertTrue(observed)
+        self.assertTrue(all(timeout == 300 for _, timeout in observed))
+        self.assertTrue(any(command[:2] == ["fsck", "--full"] for command, _ in observed))
+
+    def test_explicit_budget_reaches_full_analysis_backup_and_apply_but_never_push(self):
+        selection = self.selection()
+        observed = []
+        original_run = subprocess.run
+
+        def observe(command, *args, **kwargs):
+            if command[:2] == ["git", "-C"]:
+                observed.append((command[3:], kwargs.get("timeout")))
+            return original_run(command, *args, **kwargs)
+
+        with patch.object(tool.subprocess, "run", observe):
+            plan = tool.plan_retirement(self.root, self.out, selection, batch_inventory=True,
+                                       long_git_timeout_seconds=901)
+            receipt = tool.apply_retirement(self.root, self.out, tool.sha256(self.out / "plan.json"),
+                                            long_git_timeout_seconds=901)
+        self.assertEqual(plan["longGitTimeoutSeconds"], 901)
+        self.assertEqual(receipt["longGitTimeoutSeconds"], 901)
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+        for operation in ("fetch", "bundle", "rev-list", "for-each-ref", "merge-base",
+                          "log", "diff", "merge-tree", "ls-remote", "fsck"):
+            budgets = [timeout for command, timeout in observed if command[0] == operation]
+            self.assertTrue(budgets, operation)
+            self.assertEqual(set(budgets), {901}, operation)
+        self.assertEqual([timeout for command, timeout in observed
+                          if command[:3] == ["-c", "fetch.fsckObjects=true", "fetch"]], [901])
+        self.assertEqual([timeout for command, timeout in observed if command[0] == "push"], [300])
+
+    def test_long_budget_retention_failure_keeps_recovery_push_at_300(self):
+        tool.plan_retirement(self.root, self.out, self.selection(), long_git_timeout_seconds=901)
+        digest = tool.sha256(self.out / "plan.json")
+        observed = []
+        original_run = subprocess.run
+
+        def observe(command, *args, **kwargs):
+            if command[:2] == ["git", "-C"]:
+                observed.append((command[3:], kwargs.get("timeout")))
+            return original_run(command, *args, **kwargs)
+
+        with patch.object(tool.subprocess, "run", observe):
+            receipt = self.apply_with_main_race(digest)
+        self.assertTrue(receipt["recoveryComplete"])
+        self.assertEqual(receipt["branchesRestored"], ["merged"])
+        self.assertEqual(receipt["longGitTimeoutSeconds"], 901)
+        pushes = [(command, budget) for command, budget in observed if command[0] == "push"]
+        self.assertEqual(len(pushes), 2)
+        self.assertTrue(all(budget == 300 for _, budget in pushes))
+        self.assertIn("--atomic", pushes[0][0])
+        self.assertNotIn("--atomic", pushes[1][0])
+        self.assertTrue(any(command[:3] == ["fetch", "--no-tags", "origin"] and budget == 901
+                            for command, budget in observed))
+
+    def test_invalid_or_changed_read_budget_fails_before_remote_access(self):
+        selection = self.selection()
+        before = tool.remote_heads(self.root)
+        for budget in (0, -1, 7201, True, 1.5, "901", None):
+            with self.subTest(budget=budget), patch.object(tool, "validated_remote_url") as validate:
+                with self.assertRaisesRegex(tool.RefSafetyError, "integer from 1 to 7200"):
+                    tool.plan_retirement(self.root, self.out, selection, long_git_timeout_seconds=budget)
+                validate.assert_not_called()
+                self.assertFalse(self.out.exists())
+        tool.plan_retirement(self.root, self.out, selection, long_git_timeout_seconds=7200)
+        digest = tool.sha256(self.out / "plan.json")
+        with patch.object(tool, "validated_remote_url") as validate:
+            with self.assertRaisesRegex(tool.RefSafetyError, "differs from the frozen plan"):
+                tool.apply_retirement(self.root, self.out, digest, long_git_timeout_seconds=901)
+            validate.assert_not_called()
+        self.assertFalse((self.out / "receipt.json").exists())
+        self.assertEqual(tool.remote_heads(self.root), before)
+        with patch.object(tool.subprocess, "run") as run:
+            with self.assertRaisesRegex(tool.RefSafetyError, "Every push"):
+                tool.git(self.root, "push", "origin", ":refs/heads/merged", timeout_seconds=901)
+            run.assert_not_called()
+
+
+    def test_cli_freezes_explicit_budget_and_reuses_it_without_an_apply_override(self):
+        import io
+        from contextlib import redirect_stderr, redirect_stdout
+        selection = self.home / "selection.json"
+        selection.write_text(json.dumps(self.selection()))
+        arguments = ["retirement", "plan", "--root", str(self.root), "--output", str(self.out),
+                     "--selection", str(selection), "--batch-inventory", "--long-git-timeout-seconds", "901"]
+        with patch.object(sys, "argv", arguments), patch.dict(os.environ, {"GITHUB_OUTPUT": ""}):
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(tool.main(), 0)
+        plan = json.loads((self.out / "plan.json").read_text())
+        self.assertTrue(plan["batchInventory"])
+        self.assertEqual(plan["longGitTimeoutSeconds"], 901)
+        self.assertIn("mergePreview", next(row for row in plan["branches"] if row["branch"] == "unmerged"))
+        apply = ["retirement", "apply", "--root", str(self.root), "--output", str(self.out),
+                 "--expected-plan-sha256", tool.sha256(self.out / "plan.json")]
+        with patch.object(sys, "argv", apply + ["--batch-inventory"]):
+            with patch.object(tool, "validated_remote_url") as validate:
+                with self.assertRaisesRegex(tool.RefSafetyError, "only valid for planning"):
+                    tool.main()
+                validate.assert_not_called()
+        for value in ("0", "7201", "nan"):
+            with self.subTest(value=value), patch.object(sys, "argv", apply + [
+                "--long-git-timeout-seconds", value,
+            ]), patch.object(tool, "validated_remote_url") as validate, redirect_stderr(io.StringIO()):
+                with self.assertRaises((tool.RefSafetyError, SystemExit)):
+                    tool.main()
+                validate.assert_not_called()
+        with patch.object(sys, "argv", apply), redirect_stdout(io.StringIO()):
+            self.assertEqual(tool.main(), 0)
+        receipt = json.loads((self.out / "receipt.json").read_text())
+        self.assertEqual(receipt["longGitTimeoutSeconds"], 901)
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+
+    def test_invalid_frozen_budgets_are_rejected_and_older_verified_v2_defaults_to_300(self):
+        plan, _ = self.prepare()
+        before = tool.remote_heads(self.root)
+        path = self.out / "plan.json"
+        for field, value in (("longGitTimeoutSeconds", 0), ("longGitTimeoutSeconds", True),
+                             ("longGitTimeoutSeconds", 7201), ("longGitTimeoutSeconds", "901"),
+                             ("batchInventory", 1)):
+            with self.subTest(field=field, value=value):
+                changed = json.loads(json.dumps(plan))
+                changed[field] = value
+                path.write_text(json.dumps(changed))
+                with patch.object(tool, "validated_remote_url") as validate:
+                    with self.assertRaises(tool.RefSafetyError):
+                        tool.apply_retirement(self.root, self.out, tool.sha256(path))
+                    validate.assert_not_called()
+                self.assertFalse((self.out / "receipt.json").exists())
+                self.assertEqual(tool.remote_heads(self.root), before)
+        plan.pop("longGitTimeoutSeconds")
+        plan.pop("batchInventory")
+        path.write_text(json.dumps(plan))
+        receipt = tool.apply_retirement(self.root, self.out, tool.sha256(path))
+        self.assertEqual(receipt["longGitTimeoutSeconds"], 300)
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+
+    def read_budget_timeout_runner(self, stage):
+        original_run = subprocess.run
+
+        def time_out(command, *args, **kwargs):
+            operation = command[3:] if command[:2] == ["git", "-C"] else []
+            matched = (
+                (stage == "origin-fetch" and operation[:3] == ["fetch", "--no-tags", "origin"])
+                or (stage == "history" and len(operation) == 2 and operation[0] == "rev-list")
+                or (stage == "bundle-create" and operation[:2] == ["bundle", "create"])
+                or (stage == "restore-fetch" and operation[:3] == ["-c", "fetch.fsckObjects=true", "fetch"])
+                or (stage == "strict-fsck" and operation[:2] == ["fsck", "--full"])
+            )
+            if matched:
+                self.assertEqual(kwargs["timeout"], 1)
+                return original_run([sys.executable, "-c", "import time; time.sleep(5)"],
+                                    *args, **kwargs)
+            return original_run(command, *args, **kwargs)
+
+        return time_out
+
+    def test_real_read_stage_timeouts_never_publish_a_plan_or_skip_cold_restore(self):
+        selection = self.selection()
+        before = tool.remote_heads(self.root)
+        for stage in ("origin-fetch", "history", "bundle-create", "restore-fetch", "strict-fsck"):
+            with self.subTest(stage=stage):
+                output = self.home / f"timeout-{stage}"
+                with patch.object(tool.subprocess, "run", self.read_budget_timeout_runner(stage)):
+                    with self.assertRaises(subprocess.TimeoutExpired):
+                        tool.plan_retirement(self.root, output, selection, batch_inventory=True,
+                                             long_git_timeout_seconds=1)
+                self.assertFalse((output / "plan.json").exists())
+                self.assertFalse((output / "SHA256SUMS").exists())
+                self.assertFalse(list(output.glob("independent-restore-*")))
+                self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_real_apply_fetch_timeout_does_not_attempt_any_deletion(self):
+        tool.plan_retirement(self.root, self.out, self.selection(), long_git_timeout_seconds=1)
+        before = tool.remote_heads(self.root)
+        digest = tool.sha256(self.out / "plan.json")
+        with patch.object(tool.subprocess, "run", self.read_budget_timeout_runner("origin-fetch")):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                tool.apply_retirement(self.root, self.out, digest)
+        self.assertFalse((self.out / "receipt.json").exists())
+        self.assertEqual(tool.remote_heads(self.root), before)
+
 
 
 if __name__ == "__main__":

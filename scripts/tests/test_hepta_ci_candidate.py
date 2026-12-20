@@ -1,11 +1,17 @@
+import json
 import os
+import re
+import shutil
 import subprocess
 import tempfile
+import textwrap
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from scripts.hepta_ci_candidate import candidate_plan
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 class CandidatePlanTests(unittest.TestCase):
@@ -19,6 +25,11 @@ class CandidatePlanTests(unittest.TestCase):
         self.git("init", "-q")
         self.git("config", "user.name", "Candidate Test")
         self.git("config", "user.email", "candidate@localhost")
+        (self.root / "scripts").mkdir()
+        shutil.copyfile(
+            ROOT / "scripts/hepta_ci_candidate.py",
+            self.root / "scripts/hepta_ci_candidate.py",
+        )
         (self.root / "source").write_text("base")
         self.git("add", ".")
         self.git("commit", "-qm", "base")
@@ -119,6 +130,186 @@ class CandidatePlanTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     candidate_plan(**args)
                 git.assert_not_called()
+
+    def run_artifact_binding(
+        self, lane, *, event=None, inputs=None, github_sha=None, checkout=None
+    ):
+        workflow = (ROOT / ".github/workflows/hepta-artifact-storage.yml").read_text(
+            encoding="utf-8"
+        )
+        context = {
+            "github": {"sha": github_sha or self.source, "event": event or {}},
+            "inputs": inputs or {},
+        }
+        # Evaluate only the dotted lookup/OR expressions used by this workflow.
+        # Execute its actual shell below against real temporary Git objects.
+        env = dict(os.environ)
+        block = workflow.split("    env:\n", 1)[1].split("    steps:\n", 1)[0]
+        for line in block.splitlines():
+            name, expression = line.strip().split(": ", 1)
+            match = re.fullmatch(r"\$\{\{ ([a-zA-Z0-9_. |]+) \}\}", expression)
+            self.assertIsNotNone(match, expression)
+            value = ""
+            for lookup in match.group(1).split(" || "):
+                value = context
+                for part in lookup.split("."):
+                    value = value.get(part, "") if isinstance(value, dict) else ""
+                if value:
+                    break
+            env[name] = value
+        step = workflow.split("      - name: Bind exact Git candidate\n", 1)[1]
+        step = step.split("      - name:", 1)[0]
+        shell = textwrap.dedent(step.split("        run: |\n", 1)[1])
+        shell = shell.replace("${{ matrix.lane }}", lane)
+        self.assertNotIn("${{", shell)
+        self.git("checkout", "--detach", checkout or self.source)
+        return subprocess.run(
+            ["bash", "-c", shell],
+            cwd=self.root,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+
+    def assert_artifact_binding(self, result, lane):
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        plan = json.loads(result.stdout.splitlines()[-1])
+        tested = self.git("rev-parse", "HEAD")
+        source_tree = self.git("rev-parse", f"{self.source}^{{tree}}")
+        tested_tree = self.git("rev-parse", f"{tested}^{{tree}}")
+        merge_lane = lane == "synthetic-merge"
+        self.assertEqual(
+            plan,
+            {
+                "schema_version": 1,
+                "lane": lane,
+                "source_sha": self.source,
+                "tested_sha": tested,
+                "base_sha": self.base,
+                "source_tree": source_tree,
+                "tested_tree": tested_tree,
+                "native_execution_required": not merge_lane
+                or source_tree != tested_tree,
+                "requires_source_head_success": merge_lane
+                and source_tree == tested_tree,
+            },
+        )
+        if merge_lane:
+            self.assertEqual(
+                self.git("show", "-s", "--format=%P", tested).split(),
+                [self.base, self.source],
+            )
+            self.assertEqual(
+                tested_tree,
+                self.git("merge-tree", "--write-tree", self.base, self.source),
+            )
+        else:
+            self.assertEqual(tested, self.source)
+
+    def test_artifact_manual_dispatch_binds_event_source_and_explicit_base(self):
+        self.git("checkout", "--detach", self.base)
+        (self.root / "base-only").write_text("target advancement")
+        self.git("add", ".")
+        self.git("commit", "-qm", "target advances independently")
+        self.base = self.git("rev-parse", "HEAD")
+        for lane in ("source-head", "synthetic-merge"):
+            with self.subTest(lane=lane):
+                result = self.run_artifact_binding(lane, inputs={"base_sha": self.base})
+                self.assert_artifact_binding(result, lane)
+                self.assertEqual((self.root / "source").read_text(), "candidate")
+                self.assertEqual(
+                    (self.root / "base-only").exists(), lane == "synthetic-merge"
+                )
+
+    def test_artifact_called_pr_uses_event_head_and_target_before_input_override(self):
+        event_merge = self.merge()
+        event = {
+            "pull_request": {
+                "head": {"sha": self.source},
+                "base": {"sha": self.base},
+            }
+        }
+        for lane in ("source-head", "synthetic-merge"):
+            with self.subTest(lane=lane):
+                result = self.run_artifact_binding(
+                    lane,
+                    event=event,
+                    github_sha=event_merge,
+                    inputs={"base_sha": self.source},
+                )
+                self.assert_artifact_binding(result, lane)
+
+    def test_artifact_called_push_uses_exact_predecessor_without_input(self):
+        for lane in ("source-head", "synthetic-merge"):
+            with self.subTest(lane=lane):
+                result = self.run_artifact_binding(lane, event={"before": self.base})
+                self.assert_artifact_binding(result, lane)
+
+    def test_artifact_called_push_without_valid_predecessor_fails(self):
+        for event in ({}, {"before": ""}, {"before": "0" * 40}):
+            for lane in ("source-head", "synthetic-merge"):
+                with self.subTest(event=event, lane=lane):
+                    result = self.run_artifact_binding(lane, event=event)
+                    self.assertNotEqual(result.returncode, 0)
+
+    def test_artifact_distinct_commits_with_identical_trees_remain_valid(self):
+        tree = self.git("rev-parse", f"{self.source}^{{tree}}")
+        self.base = self.git(
+            "commit-tree", tree, "-p", self.base, "-m", "equivalent target history"
+        )
+        self.assertNotEqual(self.base, self.source)
+        for lane in ("source-head", "synthetic-merge"):
+            with self.subTest(lane=lane):
+                result = self.run_artifact_binding(lane, inputs={"base_sha": self.base})
+                self.assert_artifact_binding(result, lane)
+
+    def test_artifact_missing_equal_or_non_commit_base_fails(self):
+        self.git("tag", "-a", "source-tag", "-m", "annotated", self.source)
+        invalid_bases = [
+            "",
+            self.source,
+            self.base[:8],
+            "HEAD",
+            "0" * 40,
+            "f" * 40,
+            self.git("rev-parse", "source-tag"),
+            self.git("rev-parse", f"{self.base}^{{tree}}"),
+        ]
+        for base in invalid_bases:
+            with self.subTest(base=base):
+                result = self.run_artifact_binding(
+                    "source-head", inputs={"base_sha": base}
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(self.git("rev-parse", "HEAD"), self.source)
+
+    def test_artifact_wrong_checkout_fails_before_qualification(self):
+        result = self.run_artifact_binding(
+            "source-head", inputs={"base_sha": self.base}, checkout=self.base
+        )
+        self.assertNotEqual(result.returncode, 0)
+
+    def test_artifact_conflicting_merge_preserves_failure_and_source_checkout(self):
+        self.git("checkout", "--detach", self.base)
+        (self.root / "source").write_text("conflicting target")
+        self.git("commit", "-qam", "conflicting target")
+        self.base = self.git("rev-parse", "HEAD")
+        conflict = subprocess.run(
+            ["git", "merge-tree", "--write-tree", self.base, self.source],
+            cwd=self.root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(conflict.returncode, 1)
+        self.assertIn("CONFLICT", conflict.stdout + conflict.stderr)
+        result = self.run_artifact_binding(
+            "synthetic-merge", inputs={"base_sha": self.base}
+        )
+        self.assertEqual(result.returncode, conflict.returncode)
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.source)
 
 
 if __name__ == "__main__":

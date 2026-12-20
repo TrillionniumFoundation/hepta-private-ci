@@ -8,6 +8,20 @@ The workflow attempts the default-branch change once with its own runtime token.
 A permission refusal is not bypassed. The live default and `main` are never deleted.
 It freezes all branch heads, reports unmerged deltas and real Git merge previews,
 and verifies and uploads a full Git bundle before attempting any deletion.
+The backup is also fetched into a new bare repository with an empty template,
+no inherited Git configuration or object directories, and only local-file
+transport enabled. The restored repository must have no alternates, promisor
+packs or shallow boundary. Every frozen ref must match; strict full fsck must
+succeed; and the complete reachable object set must equal the source set.
+The plan records the frozen-ref and object-set counts and SHA-256 digests.
+Shallow source repositories are refused before creating a backup directory.
+Applying an older v2 plan without this bound restoration proof is refused.
+All Git commands default to 300 seconds, including cold restoration. Large
+read-only operations may use an explicitly requested budget of 1 through 7,200
+seconds per command. The frozen plan binds this budget; applying it cannot
+silently choose a different value. Every deletion and recovery push retains
+its 300-second timeout. A failed verification authorizes no cleanup.
+
 Only an explicitly selected, frozen, unchanged head already retained by `main`
 is eligible. Explicit per-ref leases and atomic pushes of at most 100 refs reject
 candidate-head races and server protection failures. Each batch refreshes live
@@ -17,6 +31,15 @@ before a push and after its result, so an interrupted verification is visible.
 Unmerged, newly created, or advanced branches remain for content-level review.
 The program never replaces source trees, resolves conflicts, changes protection,
 or treats ancestry, a successful cleanup, or a CI job as source qualification.
+
+Planning and applying validate the actual expanded fetch and push URLs,
+including Git `insteadOf` and `pushInsteadOf` rules. Exactly one destination
+of each kind must identify the selected repository. The recorded fetch URL
+is rechecked before each batch, immediately before deletion, after a push,
+and before each recovery push. Rejected URL values are not copied into
+diagnostics. A rejected pre-send check is recorded as `not_sent`, distinct
+from an attempted push with an unknown result. These checks are not a lock
+against concurrent local Git configuration changes.
 
 Before every batch and after each deletion push, the observed live `main` must
 retain the last verified main and all attempted candidate commits. An observed
@@ -89,3 +112,37 @@ settings changes. A detected default change stops further batches; a detected ma
 lineage loss also triggers the absent-ref recovery described above. Server-side
 branch protections or a coordinated maintenance window are needed to prevent
 those separate administrative races. No branch protection is bypassed by this tool.
+
+## Large repository inventory and explicit read budgets
+
+Use `--batch-inventory` on `plan` to read tracking-ref object types and trees
+in one Git invocation and traverse all parents reachable from frozen `main`
+once. Every advertised branch must still match its exact fetched tracking
+ref and identify a commit and tree. Local tracking aliases and stale names do
+not enter the frozen remote inventory. This optimization preserves all row
+dispositions, selected-branch HIA history inspection, unmerged merge-base
+analysis, changed paths, real merge previews, and independent cold restoration.
+It does not offer an analysis-skipping mode.
+
+For a cold repository whose read operations exceed the default, select an
+explicit bounded budget while creating a new plan:
+
+```sh
+python3 hepta_branch_consolidation.py plan --root /path/to/repository \
+  --output /path/to/new-backup --selection /path/to/selection.json \
+  --batch-inventory --long-git-timeout-seconds 7200
+```
+
+The per-command budget covers fetches, remote/ref inventory, ancestry and HIA
+history traversal, merge previews, bundle creation and verification, and the
+strict independent restore. It does not change retry behavior, skip missing
+objects, weaken verification, or increase any push timeout. The plan records
+`batchInventory` and `longGitTimeoutSeconds` under its retained SHA-256.
+
+Apply reuses `longGitTimeoutSeconds` from the hash-verified plan. An optional
+`--long-git-timeout-seconds` at apply must equal that frozen value; a mismatch
+or an invalid value stops before remote access or deletion. `--batch-inventory`
+is plan-only. The receipt records the read budget and the fixed push budget.
+Older v2 plans that already contain the required independent object-set proof
+but omit these optional inventory/budget fields use the original per-operation
+300-second default. They cannot gain a larger apply budget without a new plan.

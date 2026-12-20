@@ -136,9 +136,15 @@ async fn main_v4_issuer_history_and_migration_checksums_survive_upgrade() {
     .await
     .expect("retained issuer tombstone");
     assert_eq!(state, "revoked");
-    let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM _sqlx_migrations")
+    let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM _sqlx_migrations WHERE version <= 5")
         .fetch_one(&checked)
         .await
         .expect("v5 applied");
     assert_eq!(count, 5);
+    let all_versions: Vec<i64> =
+        sqlx::query_scalar("SELECT version FROM _sqlx_migrations ORDER BY version")
+            .fetch_all(&checked)
+            .await
+            .expect("full current migration ledger");
+    assert_eq!(all_versions, vec![1, 2, 3, 4, 5, 6, 7, 8]);
 }

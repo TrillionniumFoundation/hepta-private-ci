@@ -226,6 +226,10 @@ fn complete_frontier_cannot_bypass_the_existing_durable_floor_on_reopen() {
 fn failed_floor_write_fences_original_readers_until_the_same_frontier_is_retried() {
     let mut fixture = Fixture::new();
     let reader = fixture.reader();
+    let view = fixture
+        .service
+        .current_registry_view(/*now*/ 21)
+        .fixture("current view before the controlled floor failure");
     let before = fs::read(fixture.directory.path().join("withdrawal.CURRENT"))
         .fixture("original complete frontier");
     let next = extension(fixture.service.withdrawal_registry());
@@ -269,6 +273,16 @@ fn failed_floor_write_fences_original_readers_until_the_same_frontier_is_retried
         fixture.service.current_registry_view(/*now*/ 21),
         Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown)
     ));
+    assert!(matches!(
+        fixture
+            .service
+            .revalidate_current_registry_view(&view, /*now*/ 21),
+        Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown)
+    ));
+    assert!(matches!(
+        fixture.service.publish(fixture.published.clone()),
+        Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown)
+    ));
 
     // Only remove this deliberately injected obstruction. Production never
     // repairs a truncated floor; the same authenticated input is retried.
@@ -278,6 +292,11 @@ fn failed_floor_write_fences_original_readers_until_the_same_frontier_is_retried
         .install_withdrawal_frontier(next.clone())
         .fixture("retry exactly the retained original target");
     assert!(fixture.service.withdrawal_frontier_is_durable());
+    assert!(fixture.service.status(/*now*/ 21).ready);
+    fixture
+        .service
+        .revalidate_current_registry_view(&view, /*now*/ 21)
+        .fixture("same current view after the exact durable retry");
     assert!(!fixture.directory.path().join("withdrawal.pending").exists());
     assert!(!fixture.directory.path().join("withdrawal.next").exists());
     assert_eq!(

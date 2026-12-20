@@ -16,6 +16,7 @@ use sqlx::SqlitePool;
 use sqlx::Transaction;
 use sqlx::sqlite::SqliteRow;
 
+use crate::AuthBusAdmissionError;
 use crate::EvidenceError;
 use crate::HeptaEvidenceStore;
 use crate::authbus_store::advance_replay;
@@ -279,6 +280,10 @@ impl QualificationEvidenceEnvelopeV1 {
                 }
             }
         }
+        if self.payload.get("payload_type").and_then(Value::as_str) == Some("hepta.verify1.report")
+        {
+            crate::parse_verify1_payload(&self.payload)?;
+        }
         Ok(())
     }
 }
@@ -430,6 +435,25 @@ impl StoredQualificationEvidence {
     }
 }
 
+fn qualification_authbus_admission_error(error: AuthBusAdmissionError) -> EvidenceError {
+    match error {
+        AuthBusAdmissionError::Storage(error) => error,
+        error => {
+            EvidenceError::InvalidRecord(format!("qualification issuer admission failed: {error}"))
+        }
+    }
+}
+
+fn validate_qualification_authbus_deadline(
+    issuer: &IssuerRegistration,
+    expires_at_ms: u64,
+) -> Result<(), EvidenceError> {
+    let now = u64::try_from(now_millis()?)
+        .map_err(|_| EvidenceError::Unavailable("clock predates Unix epoch".into()))?;
+    crate::authbus_issuer_floor::require_bounded_deadline(issuer, expires_at_ms, now)
+        .map_err(qualification_authbus_admission_error)
+}
+
 #[derive(Clone, Copy)]
 pub struct QualificationEvidenceStore<'a> {
     store: &'a HeptaEvidenceStore,
@@ -467,8 +491,17 @@ impl QualificationEvidenceStore<'_> {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(classify_sqlx_error)?;
+        crate::authbus_issuer_floor::require_current_issuer(&mut transaction, issuer)
+            .await
+            .map_err(qualification_authbus_admission_error)?;
         let now = u64::try_from(now_millis()?)
             .map_err(|_| EvidenceError::Unavailable("clock predates Unix epoch".into()))?;
+        crate::authbus_issuer_floor::require_bounded_deadline(
+            issuer,
+            message.claims.expires_at_ms,
+            now,
+        )
+        .map_err(qualification_authbus_admission_error)?;
         let authenticated = message
             .authenticate(
                 issuer,
@@ -512,6 +545,7 @@ impl QualificationEvidenceStore<'_> {
                 && existing.payload_sha256 == payload_sha256
                 && existing.envelope_sha256 == envelope_sha256
             {
+                validate_qualification_authbus_deadline(issuer, message.claims.expires_at_ms)?;
                 transaction.commit().await.map_err(classify_sqlx_error)?;
                 return Ok(envelope.evidence_id.clone());
             }
@@ -603,6 +637,7 @@ impl QualificationEvidenceStore<'_> {
         .execute(&mut *transaction)
         .await
         .map_err(classify_sqlx_error)?;
+        validate_qualification_authbus_deadline(issuer, message.claims.expires_at_ms)?;
         transaction.commit().await.map_err(classify_sqlx_error)?;
         Ok(envelope.evidence_id.clone())
     }
@@ -1250,9 +1285,12 @@ fn roles_have_distinct_authenticated_identities(
             return false;
         };
         for (principal, signing_identity) in candidates {
-            if used_principals.insert(principal.clone())
-                && used_signing_identities.insert(signing_identity.clone())
-            {
+            // A failed insertion belongs to an outer assignment. Only remove
+            // a principal that this level actually reserved.
+            if !used_principals.insert(principal.clone()) {
+                continue;
+            }
+            if used_signing_identities.insert(signing_identity.clone()) {
                 if assign(
                     index + 1,
                     roles,
@@ -1325,3 +1363,7 @@ fn push_part(bytes: &mut Vec<u8>, part: &[u8]) {
     bytes.extend_from_slice(&u64::try_from(part.len()).unwrap_or(u64::MAX).to_be_bytes());
     bytes.extend_from_slice(part);
 }
+
+#[cfg(test)]
+#[path = "qualification_identity_assignment_tests.rs"]
+mod identity_assignment_tests;

@@ -21,6 +21,7 @@ use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
 
+use crate::AuthBusAlgorithm;
 use crate::AuthBusAuthorityError;
 use crate::AuthBusAuthorityStore;
 use crate::AuthPolicy;
@@ -60,9 +61,41 @@ impl AuthBusAuthorityHost {
         checkpoint_path: PathBuf,
         owner_id: &str,
     ) -> Result<Self, AuthBusAuthorityError> {
+        Self::open_with_algorithm(
+            database_path,
+            checkpoint_path,
+            owner_id,
+            AuthBusAlgorithm::Ed25519V1,
+        )
+        .await
+    }
+
+    pub async fn open_pq(
+        database_path: &Path,
+        checkpoint_path: PathBuf,
+        owner_id: &str,
+    ) -> Result<Self, AuthBusAuthorityError> {
+        Self::open_with_algorithm(
+            database_path,
+            checkpoint_path,
+            owner_id,
+            AuthBusAlgorithm::MlDsa65V2,
+        )
+        .await
+    }
+
+    async fn open_with_algorithm(
+        database_path: &Path,
+        checkpoint_path: PathBuf,
+        owner_id: &str,
+        algorithm: AuthBusAlgorithm,
+    ) -> Result<Self, AuthBusAuthorityError> {
         let (checkpoint, external) =
             AuthorityCheckpointFile::open(checkpoint_path, database_path, owner_id)?;
-        let store = AuthBusAuthorityStore::open(database_path).await?;
+        let store = match algorithm {
+            AuthBusAlgorithm::Ed25519V1 => AuthBusAuthorityStore::open(database_path).await?,
+            AuthBusAlgorithm::MlDsa65V2 => AuthBusAuthorityStore::open_pq(database_path).await?,
+        };
         match store.authority_checkpoint().await? {
             None => store.initialize_authority_checkpoint(external).await?,
             Some(_) => {
@@ -192,6 +225,24 @@ impl AuthBusAuthorityHost {
             .observe_trusted_time_attestation(attestation)
             .await;
         self.finish(result).await
+    }
+
+    pub async fn trusted_time_challenge(
+        &self,
+    ) -> Result<Option<crate::TrustedTimeChallenge>, AuthBusAuthorityError> {
+        let result = self.store.trusted_time_challenge().await;
+        self.finish(result).await
+    }
+
+    pub async fn issuer_record(
+        &self,
+        purpose: IssuerPurpose,
+        issuer_id: &StableId,
+        key_epoch: Generation,
+    ) -> Result<IssuerRecord, AuthBusAuthorityError> {
+        self.store
+            .issuer_record(purpose, issuer_id, key_epoch)
+            .await
     }
 
     pub async fn message_issuer(

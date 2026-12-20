@@ -38,7 +38,10 @@ fn fixture() -> anyhow::Result<(AgentdTextSessionConfig, ThreadItem, AuthBusReta
         expires_at_ms: u64::MAX,
     };
     let signature = key.sign(&claims.signing_bytes()).to_bytes();
-    let message = SignedMessage { claims, signature };
+    let message = SignedMessage {
+        claims,
+        signature: signature.into(),
+    };
     let delivery_id = message.delivery_id();
     let original = ThreadItem::UserMessage {
         id: "original-user-item".into(),

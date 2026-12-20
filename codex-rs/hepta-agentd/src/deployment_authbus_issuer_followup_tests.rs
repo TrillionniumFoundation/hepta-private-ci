@@ -37,7 +37,9 @@ fn objective_independent_issuer_revocation_refuses_new_canonical_signature() -> 
             &IssuerRegistration {
                 issuer_id: message.claims.issuer_id.clone(),
                 key_epoch: message.claims.key_epoch,
-                verifying_key: VerifyingKey::from_bytes(&trust.verifying_key).unwrap(),
+                verifying_key: VerifyingKey::from_bytes(&trust.verifying_key)
+                    .unwrap()
+                    .into(),
                 revoked: false,
             },
             objective_scope(f.base.config.identity()),
@@ -120,14 +122,14 @@ fn original_text_body(f: &WriterFixture) -> crate::AuthBusTextBody {
 fn authenticate_original_text(f: &WriterFixture, signed: &crate::AuthBusTextIngress) -> TestResult {
     let message = SignedMessage {
         claims: crate::authbus_text_claims(&f.base.config.identity().agent_id, signed)?,
-        signature: crate::authbus_trust::hex_bytes(&signed.signature_hex)?,
+        signature: crate::authbus_trust::hex_bytes::<64>(&signed.signature_hex)?.into(),
     };
     let trust = f.base.issuer.trust_key()?;
     message.authenticate(
         &IssuerRegistration {
             issuer_id: message.claims.issuer_id.clone(),
             key_epoch: message.claims.key_epoch,
-            verifying_key: VerifyingKey::from_bytes(&trust.verifying_key)?,
+            verifying_key: VerifyingKey::from_bytes(&trust.verifying_key)?.into(),
             revoked: false,
         },
         message.claims.scope_digest,

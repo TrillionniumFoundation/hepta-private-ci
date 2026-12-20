@@ -22,7 +22,7 @@ fn fixture(sequence: u64, expiry: u64) -> (IssuerRegistration, SignedMessage) {
     let issuer = IssuerRegistration {
         issuer_id: StableId::new("issuer:queue").unwrap(),
         key_epoch: Generation::new(/*value*/ 1).unwrap(),
-        verifying_key: key.verifying_key(),
+        verifying_key: key.verifying_key().into(),
         revoked: false,
     };
     let claims = SignedMessageClaims {
@@ -36,7 +36,13 @@ fn fixture(sequence: u64, expiry: u64) -> (IssuerRegistration, SignedMessage) {
         expires_at_ms: expiry,
     };
     let signature = key.sign(&claims.signing_bytes()).to_bytes();
-    (issuer, SignedMessage { claims, signature })
+    (
+        issuer,
+        SignedMessage {
+            claims,
+            signature: signature.into(),
+        },
+    )
 }
 
 fn config(path: &std::path::Path) -> SqliteConfig {
@@ -846,3 +852,6 @@ async fn retained_lookup_rejects_missing_or_corrupt_original_data_without_repair
         assert_eq!(bytes_after, bytes_before);
     }
 }
+
+#[path = "authbus_profile_upgrade_tests.rs"]
+mod profile_upgrade_tests;

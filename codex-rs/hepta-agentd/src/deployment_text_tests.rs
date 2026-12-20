@@ -80,12 +80,16 @@ fn retained_text_signature_uses_original_key_store_and_sequence_after_reopen() -
     let claims = crate::authbus_text_claims(&owner.agent_id, &first).unwrap();
     let message = SignedMessage {
         claims,
-        signature: crate::authbus_trust::hex_bytes(&first.signature_hex).unwrap(),
+        signature: crate::authbus_trust::hex_bytes::<64>(&first.signature_hex)
+            .unwrap()
+            .into(),
     };
     let registration = IssuerRegistration {
         issuer_id: StableId::new(&first.issuer_id).unwrap(),
         key_epoch: Generation::new(first.key_epoch).unwrap(),
-        verifying_key: VerifyingKey::from_bytes(&public.verifying_key).unwrap(),
+        verifying_key: VerifyingKey::from_bytes(&public.verifying_key)
+            .unwrap()
+            .into(),
         revoked: false,
     };
     assert!(
