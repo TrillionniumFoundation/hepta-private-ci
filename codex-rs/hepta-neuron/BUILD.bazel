@@ -5,7 +5,7 @@ codex_rust_crate(
     compile_data = [
         "tests/support/joint_synthetic.rs",
         "tests/fixtures/joint-synthetic-v1.json",
-    ],
+    ] + glob(["tests/fixtures/associative-memory/*.json"]),
     crate_name = "codex_hepta_neuron",
     integration_compile_data_extra = [
         "fixtures/hcsn-pen-phase-v1.bin",
