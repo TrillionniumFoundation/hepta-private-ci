@@ -1,5 +1,7 @@
 # 普通产品入口至 NDU 输出完成的调用链审计
 
+**后继状态索引（2026-12-20）**：本文以下调用链结论固定于所注明的 1cf 审阅基线。后续已经实现独立 native 原候选适配及显式 V2，并在 054cc 的三个新 core 用例和 CLI 主组合中实际通过；两包总 gate 仍含两项组合 fixture 失败和两项容量用例超时。17949 已补组合 fixture 五个来源字段，后继验证另记。最新范围见 [NATIVE_EXACT_CANDIDATE_INTEGRATION_ZH.md](NATIVE_EXACT_CANDIDATE_INTEGRATION_ZH.md) 第 9 节和[主报告](../CURRENT_RESEARCH_STATUS_20261220_ZH.md)。普通入口的真实七 owner provider、联合 encoder 和全程资源结算仍未装配。
+
 ## 1. 审阅范围与结论
 
 调用链审阅固定于 [1cf39ef572ec7566698754a333c91690277c19f4](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/1cf39ef572ec7566698754a333c91690277c19f4)。该提交已正常合入 `a7c6c37848ffaddba8f4addd808c4a97945b3975` 的异步 SequenceReader host 增量。本文另外明确记录本轮尚待原生 gate 的 Agentd 输入一致性修复，不将它归入原始 1cf 源码，也不把静态审阅写成运行验收。

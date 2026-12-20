@@ -1,0 +1,138 @@
+{
+  "artifact_read_errors": [
+    {
+      "error": [
+        "remote helper on <CONFIGURED_DESKTOP_TARGET> failed with 255\nstdout:\n\nstderr:\nConnection closed by <PRIVATE_TRANSPORT_ADDRESS> port 2230"
+      ],
+      "interpretation": "Artifact/read recovery failure only; no test resubmission.",
+      "observation_key": "main_v2_054_signed_regression_read_43034"
+    },
+    {
+      "error": [
+        "direct SSH original deadline expired; no automatic retry"
+      ],
+      "interpretation": "Artifact/read recovery failure only; no test resubmission.",
+      "observation_key": "main_v2_054_signed_regression_read_55799"
+    }
+  ],
+  "complete_private_bundle": {
+    "bytes": 185649,
+    "filename": "V2_054CC_SIGNED_REGRESSION_COMPLETE_RECOVERY_ORIGINALS.json",
+    "sha256": "5ff4d4f4008380bb85c280f07e550e413af97e0894a656828401201274be8321"
+  },
+  "full_stderr_recovered": true,
+  "representation": "Derived redacted selected receipt fields; full original tool-return objects remain private.",
+  "request": {
+    "args": [
+      "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/uninstrumented_gate_driver_896517bf.py",
+      "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/worktree",
+      "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964",
+      "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+      "054cc78a4c32295b627f464f465b5c44ebefd54d",
+      "f060280a92bba94f7b4be2ef5ddb76e6cba2e198",
+      "640908a848a6d68f6238a00f7c29fc7a347016216c63686381e2f95ee65f7d7d",
+      "53c6b2c231d264db40f0b5db82d6da218ebc3f10f10fc96483b2642afccda1de",
+      "signed_regression"
+    ],
+    "cwd": "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/worktree/codex-rs",
+    "env": {
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_TARGET_DIR": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+      "GCM_INTERACTIVE": "Never",
+      "GIT_TERMINAL_PROMPT": "0",
+      "PATH": "<DESKTOP_HOME>/.local/bin:<DESKTOP_HOME>/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "RUSTUP_TOOLCHAIN": "1.96.0"
+    },
+    "executable": "/usr/bin/python3",
+    "host": "desktop",
+    "idempotency_key": "hepta-42f4deba94c4-v2-signed-regression-054cc78a-20261220-v1",
+    "timeout_seconds": 3600
+  },
+  "schema": "hepta.ndu.native-v2-signed-public-receipts.v1",
+  "start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/uninstrumented_gate_driver_896517bf.py",
+        "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/worktree",
+        "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964",
+        "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+        "054cc78a4c32295b627f464f465b5c44ebefd54d",
+        "f060280a92bba94f7b4be2ef5ddb76e6cba2e198",
+        "640908a848a6d68f6238a00f7c29fc7a347016216c63686381e2f95ee65f7d7d",
+        "53c6b2c231d264db40f0b5db82d6da218ebc3f10f10fc96483b2642afccda1de",
+        "signed_regression"
+      ],
+      "created_unix_ms": 1797768571363,
+      "cwd": "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/worktree/codex-rs",
+      "env_keys": [
+        "CARGO_BUILD_JOBS",
+        "CARGO_PROFILE_DEV_DEBUG",
+        "CARGO_TARGET_DIR",
+        "GCM_INTERACTIVE",
+        "GIT_TERMINAL_PROMPT",
+        "PATH",
+        "RUSTUP_TOOLCHAIN"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "desktop",
+      "id": "1a2935b69e3-774e-c408",
+      "idempotency_key": "hepta-42f4deba94c4-v2-signed-regression-054cc78a-20261220-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a2935b69e3-774e-c408",
+      "request_digest": "8a49a88327a938705ac886e830986765dfb18fcdc00e916e03abeb5e9a425bbf",
+      "request_fingerprint": 9964680931793516656,
+      "ssh_target": "<CONFIGURED_DESKTOP_TARGET>",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2935b69e3-774e-c408"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2935b69e3-774e-c408"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal": {
+    "at_unix_ms": 1797769122071,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 100,
+    "job_id": "1a2935b69e3-774e-c408",
+    "launch_nonce": "<LAUNCH_NONCE>",
+    "log_bytes": {
+      "stderr": {
+        "seen": 59140,
+        "stored": 59140
+      },
+      "stdout": {
+        "seen": 6463,
+        "stored": 6463
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

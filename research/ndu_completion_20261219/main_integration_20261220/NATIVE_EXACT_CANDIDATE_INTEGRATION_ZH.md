@@ -2,6 +2,8 @@
 
 ## 1. 结论与身份
 
+第 2–8 节保留最初审阅、实施与测试设计时的范围；固定后继源码的实际运行结果见第 9 节。初始本地工具缺失和当时尚未执行的状态不会替代后来的原生回执。
+
 本次只读审阅以 `60527c7f4e0527443b559866a4ae796894dd85f7` 的仓库为起点；该文档后继中的 Rust 基线为正在独立验证的 `33136ec68171a7a074135ac307884652deda8ee6`。本文后续列出的 native-candidate 新代码属于该基线之后的显式增量，不能继承旧固定源的测试结论。没有在这项审阅中运行模型、云任务、普通入口或权限服务。
 
 仓库已经有实际 AppServer native 生成来源，可以把**同一条已成功结束的真实 native 输出**接入独立的内部候选 prepare/commit；现有普通 `RequestRecord` 候选接口不能直接充当该适配器。最小功能块是保留完整 native 来源，再让显式 opt-in 的宿主选择完成原候选。它不需要伪造普通请求、不可变模型 manifest、token 数或授权回执。
@@ -90,4 +92,21 @@ core 侧使用各自明确命名的普通/native 候选 namespace；新模块不
 
 Committed 回读在验证此次重建 binding 后保留历史 source/revision；后来的 usage 更新只出现在最新 Refine 观察中，不能改写历史 receipt。Prepared 来源改变则拒绝，继续保留未完成状态和预留。commit 尝试后的错误保守报告 Indeterminate；这一分类不表示每一种错误都已证明存在持久化不确定性。
 
-现有 CLI 回归的执行与重开矩阵扩为九次命令进程，另保留超限 profile 的拒绝路径，预期三次 mocked-provider/final-use 调用（V1 两次、V2 一次）：包括重开、Emit 无执行、commit 后受控 usage 更新、双向模式混用，以及 utility-only/task 变化时日志和 provider 调用数不增加。它们是明确使用 mocked provider 的功能回归，并未运行；不能计为线上模型调用或生产权限服务的通过证据。必要的格式化、编译和测试结果将另行绑定到实际新固定源。
+现有 CLI 回归的执行与重开矩阵为九个 generation 命令场景，另有一个超限 profile 的拒绝命令，共十个 worker 子进程。设计要求三次 mocked-provider/final-use 调用（V1 两次、V2 一次）：包括重开、Emit 无执行、commit 后受控 usage 更新、双向模式混用，以及 utility-only/task 变化时日志和 provider 调用数不增加。该矩阵后来已在固定 054cc 的实际运行中通过，范围见第 9 节；mock provider 的功能回归仍不能计为线上模型质量或生产权限服务验证。
+
+## 9. 固定 054cc 的实际验证与后继修复
+
+功能源码为 `054cc78a4c32295b627f464f465b5c44ebefd54d`，tree 为 `f060280a92bba94f7b4be2ef5ddb76e6cba2e198`。前序独立 48964 检出已实际完成三包 `just fix` 和前后 scoped `just fmt`；产生的四处机械排版已成为 054cc。随后 helper 正常构建一次返回 0；493 项输入和 helper 在 gate 前后保持一致。没有以静态阅读或 Clippy 的 test target 检查替代 Rust 测试。
+
+| 实际执行范围 | 结果与含义 |
+| --- | --- |
+| 三个新增 native-candidate core 用例 | 全部 PASS；覆盖原字节与未知 usage、准备/提交/重开、错误来源拒绝、来源更新对 live/replay 的限制及已提交历史回读 |
+| CLI 主组合 | PASS，13.787 秒；九个 generation 场景加一个容量拒绝命令，确实走完三次 mock provider/final-use、V2 Emit null execution 和各冲突/日志断言 |
+| CLI help、缺失 profile schema | 两项均 PASS |
+| 两包整个 gate | 329 项运行：325 PASS、2 FAIL、2 TIMEOUT，另 1 skipped；不能记为整包通过 |
+| 四类 journal 组合两例 | 在共同 fixture 的 native dispatch 前置条件 FAIL，尚未到达组合断言；后继 17949 补五项来源字段，修后结果另记 |
+| 两个既有容量边界用例 | core pending receipt 和 host full metrics WAL 分别在 60.009/60.019 秒 TIMEOUT；没有内部阶段数据，根因未定 |
+
+两项组合失败均为 `InvalidIdentity("native codex extended dispatch binding")`：fixture 已含 witness/frontier，却遗漏同组 admission/home digest、connection、session、deadline。`17949d41a1f1fe599bc1b4571c43574309f7a50a` 仅补齐这些测试输入；生产校验、所有原断言、工作量与时间限制未改。原 054cc 失败保留，不用后继结果重分类。
+
+证据入口：[准备](native_gate_20261220/native_v2_preparation_20261220/REPORT_ZH.md)、[helper](native_gate_20261220/native_v2_helper_20261220/REPORT_ZH.md)、[静态门](native_gate_20261220/native_v2_static_review_20261220/REPORT_ZH.md)、[两包完整结果](native_gate_20261220/native_v2_infer_20261220/REPORT_ZH.md)。普通 canonical provider 的真实七组 owner 输入、encoder 和全程实际费用装配仍需独立完成。

@@ -1,0 +1,219 @@
+diff --git a/codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs b/codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs
+--- a/codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs
++++ b/codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs
+@@ -256,9 +256,26 @@
+ 
+ #[test]
+ fn pending_receipt_budget_is_protected_from_other_appends_and_released_by_result() {
++    use std::io::Write as _;
++
++    let diagnostic_started = std::time::Instant::now();
++    let mark = |phase: &str, event: &str, count: u64, bytes: u64, reserved: u64| {
++        let elapsed_us = diagnostic_started.elapsed().as_micros();
++        let _ = writeln!(
++            std::io::stderr().lock(),
++            "[reservation-metrics-phase] case=pending_receipt_budget_is_protected_from_other_appends_and_released_by_result phase={phase} event={event} elapsed_us={elapsed_us} created_pending={count} journal_bytes={bytes} pending_receipt_bytes={reserved}",
++        );
++    };
+     let fixture = Fixture::new();
+     let mut control = fixture.open();
+     let mut pending = 0;
++    mark(
++        "fill",
++        "begin",
++        pending as u64,
++        control.journal_bytes,
++        control.neuron.pending_receipt_bytes(),
++    );
+     for index in 0..2048 {
+         let req = request(&format!("budget:{index}"));
+         match assign(&mut control, &req) {
+@@ -271,8 +288,31 @@
+             Err(Error::CapacityExceeded) => break,
+             Err(error) => panic!("{error:?}"),
+         }
++        if pending % 128 == 0 {
++            mark(
++                "fill",
++                "progress",
++                pending as u64,
++                control.journal_bytes,
++                control.neuron.pending_receipt_bytes(),
++            );
++        }
+     }
++    mark(
++        "fill",
++        "end",
++        pending as u64,
++        control.journal_bytes,
++        control.neuron.pending_receipt_bytes(),
++    );
+     assert!(pending > 0 && pending < 2048);
++    mark(
++        "growth_rejection",
++        "begin",
++        pending as u64,
++        control.journal_bytes,
++        control.neuron.pending_receipt_bytes(),
++    );
+     let bytes = checked(fs::read(&fixture.0));
+     // Blank lines are valid legacy journal content. The common append path must
+     // reject their growth while complete pending receipts own this space.
+@@ -282,16 +322,72 @@
+     let growth = "\n".repeat(remaining as usize + 1);
+     assert_eq!(control.append(&growth), Err(Error::CapacityExceeded));
+     assert_eq!(checked(fs::read(&fixture.0)), bytes);
++    mark(
++        "growth_rejection",
++        "end",
++        pending as u64,
++        control.journal_bytes,
++        control.neuron.pending_receipt_bytes(),
++    );
+     let req = request("budget:0");
++    mark(
++        "observation",
++        "begin",
++        pending as u64,
++        control.journal_bytes,
++        control.neuron.pending_receipt_bytes(),
++    );
+     checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req)));
++    mark(
++        "observation",
++        "end",
++        pending as u64,
++        control.journal_bytes,
++        control.neuron.pending_receipt_bytes(),
++    );
++    mark(
++        "growth_append",
++        "begin",
++        pending as u64,
++        control.journal_bytes,
++        control.neuron.pending_receipt_bytes(),
++    );
+     checked(control.append(&growth));
++    mark(
++        "growth_append",
++        "end",
++        pending as u64,
++        control.journal_bytes,
++        control.neuron.pending_receipt_bytes(),
++    );
++    mark(
++        "reopen",
++        "begin",
++        pending as u64,
++        control.journal_bytes,
++        control.neuron.pending_receipt_bytes(),
++    );
+     drop(control);
+     let reopened = fixture.open();
++    mark(
++        "reopen",
++        "end",
++        pending as u64,
++        reopened.journal_bytes,
++        reopened.neuron.pending_receipt_bytes(),
++    );
+     assert!(
+         checked(reopened.neuron_feature_record(&req))
+             .expect("record")
+             .receipt
+             .is_some()
++    );
++    mark(
++        "test_body",
++        "end",
++        pending as u64,
++        reopened.journal_bytes,
++        reopened.neuron.pending_receipt_bytes(),
+     );
+ }
+ 
+diff --git a/codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs b/codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs
+--- a/codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs
+@@ -648,13 +648,30 @@
+ 
+ #[test]
+ fn full_metrics_wal_rejects_batch_before_backend() {
++    use std::io::Write as _;
++
++    let diagnostic_started = std::time::Instant::now();
++    let mark = |phase: &str, event: &str, sequence: u64, full_groups: u64| {
++        let elapsed_us = diagnostic_started.elapsed().as_micros();
++        let _ = writeln!(
++            std::io::stderr().lock(),
++            "[reservation-metrics-phase] case=full_metrics_wal_rejects_batch_before_backend phase={phase} event={event} elapsed_us={elapsed_us} sequence={sequence} full_groups={full_groups}",
++        );
++    };
+     let fixture = Fixture::new();
+     let mut metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
+         .expect("metrics");
+     let mut sequence = 0_u64;
++    let mut full_groups = 0_u64;
+     // Fill the real ledger through its public, durable group-append API.
+     // Large groups keep fsync bounded; single events fill the final tail.
+     for group_size in [256_usize, 1] {
++        let phase = if group_size == 256 {
++            "fill_256"
++        } else {
++            "fill_single"
++        };
++        mark(phase, "begin", sequence, full_groups);
+         loop {
+             let events = (0..group_size)
+                 .map(|index| NeuronBatchMetricV1 {
+@@ -674,21 +691,33 @@
+                 Ok(commit) => {
+                     sequence += group_size as u64;
+                     assert_eq!(commit.final_sequence, sequence);
++                    if group_size == 256 {
++                        full_groups += 1;
++                        if full_groups % 128 == 0 {
++                            mark(phase, "progress", sequence, full_groups);
++                        }
++                    }
+                 }
+                 Err(NeuronMetricsErrorV1::Capacity) => break,
+                 Err(error) => panic!("unexpected ledger failure: {error:?}"),
+             }
+         }
++        mark(phase, "end", sequence, full_groups);
+     }
+     assert!(sequence > 256, "fixture did not fill the production ledger");
+     assert_eq!(metrics.recorded_sequence(), sequence);
+     // Release the ledger lock before reading the raw fixture through another handle.
++    mark("first_digest", "begin", sequence, full_groups);
+     drop(metrics);
+     let length_before = std::fs::metadata(&fixture.0).expect("metadata").len();
+     let digest_before = Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes"));
++    mark("first_digest", "end", sequence, full_groups);
++    mark("reopen", "begin", sequence, full_groups);
+     let metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
+         .expect("reopen metrics");
+     assert_eq!(metrics.recorded_sequence(), sequence);
++    mark("reopen", "end", sequence, full_groups);
++    mark("rejection", "begin", sequence, full_groups);
+     let mut worker = NeuronMicrobatchWorkerV1::new(id("worker.1"), generation(), scope(), metrics)
+         .expect("worker");
+     let mut backend = ReferenceNeuronBatchBackendV1::default();
+@@ -718,6 +747,8 @@
+         "known capacity denial became an unknown effect"
+     );
+     assert_eq!(worker.metrics.recorded_sequence(), sequence);
++    mark("rejection", "end", sequence, full_groups);
++    mark("final_digest", "begin", sequence, full_groups);
+     drop(worker);
+     assert_eq!(
+         std::fs::metadata(&fixture.0).expect("metadata").len(),
+@@ -727,4 +758,6 @@
+         Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes")),
+         digest_before,
+     );
++    mark("final_digest", "end", sequence, full_groups);
++    mark("test_body", "end", sequence, full_groups);
+ }
