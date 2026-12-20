@@ -89,10 +89,7 @@ block grid_sensor(grid_sensor_s:readbuf,grid_sensor_o:mutbuf,grid_sensor_sensors
   grid_sensor_query:u64 = const() {"value":32}
   grid_sensor_row:u64 = call(grid_sensor_s,grid_sensor_o,grid_sensor_base,grid_sensor_sensors,grid_sensor_query,grid_sensor_qlength) {"function":"search_keys"}
   grid_sensor_zero:u64 = const() {"value":0}
-  jump grid_loop(grid_sensor_s,grid_sensor_o,grid_sensor_sensors,grid_sensor_actions,grid_sensor_n,grid_sensor_stop,grid_sensor_reply,grid_sensor_row,grid_sensor_zero)
-block grid_loop(grid_loop_s:readbuf,grid_loop_o:mutbuf,grid_loop_sensors:u64,grid_loop_actions:u64,grid_loop_n:u64,grid_loop_stop:u64,grid_loop_reply:u64,grid_loop_row:u64,grid_loop_i:u64)
-  grid_loop_done:bool = compare.eq(grid_loop_i,grid_loop_n)
-  branch grid_loop_done grid_finish(grid_loop_o,grid_loop_reply,grid_loop_i) grid_action(grid_loop_s,grid_loop_o,grid_loop_sensors,grid_loop_actions,grid_loop_n,grid_loop_stop,grid_loop_reply,grid_loop_row,grid_loop_i)
+  jump grid_action(grid_sensor_s,grid_sensor_o,grid_sensor_sensors,grid_sensor_actions,grid_sensor_n,grid_sensor_stop,grid_sensor_reply,grid_sensor_row,grid_sensor_zero)
 block grid_action(grid_action_s:readbuf,grid_action_o:mutbuf,grid_action_sensors:u64,grid_action_actions:u64,grid_action_n:u64,grid_action_stop:u64,grid_action_reply:u64,grid_action_row:u64,grid_action_i:u64)
   grid_action_stride:u64 = const() {"value":144}
   grid_action_head:u64 = const() {"value":160}
@@ -175,7 +172,9 @@ block grid_write(grid_write_s:readbuf,grid_write_o:mutbuf,grid_write_sensors:u64
   grid_write_stop_enabled:bool = compare.eq(grid_write_stop,grid_write_one)
   grid_write_failed:bool = compare.ne(grid_write_code,grid_write_zero)
   grid_write_should_stop_0:bool = bool.and(grid_write_stop_enabled,grid_write_failed)
-  branch grid_write_should_stop_0 grid_finish(grid_write_o,grid_write_reply,grid_write_next_i) grid_loop(grid_write_s,grid_write_o,grid_write_sensors,grid_write_actions,grid_write_n,grid_write_stop,grid_write_reply,grid_write_row,grid_write_next_i)
+  grid_write_completed:bool = compare.eq(grid_write_next_i,grid_write_n)
+  grid_write_should_finish:bool = bool.or(grid_write_should_stop_0,grid_write_completed)
+  branch grid_write_should_finish grid_finish(grid_write_o,grid_write_reply,grid_write_next_i) grid_action(grid_write_s,grid_write_o,grid_write_sensors,grid_write_actions,grid_write_n,grid_write_stop,grid_write_reply,grid_write_row,grid_write_next_i)
 block grid_finish(grid_finish_o:mutbuf,grid_finish_reply:u64,grid_finish_completed:u64)
   grid_finish_at:usize = int.cast(grid_finish_reply) {"mode":"checked"}
   grid_finish_version:u64 = const() {"value":1}
@@ -200,16 +199,18 @@ block grid_short()
 end
 fn search_keys(search_entry_s:readbuf,search_entry_o:mutbuf,search_entry_base:u64,search_entry_count:u64,search_entry_query:u64,search_entry_length:u64) -> (u64) effects(read,trap) entry(search_entry)
 block search_entry(search_entry_s:readbuf,search_entry_o:mutbuf,search_entry_base:u64,search_entry_count:u64,search_entry_query:u64,search_entry_length:u64)
+  search_entry_query_at:usize = int.cast(search_entry_query) {"mode":"checked"}
   search_entry_zero:u64 = const() {"value":0}
-  jump search_loop(search_entry_s,search_entry_o,search_entry_base,search_entry_query,search_entry_length,search_entry_zero,search_entry_count,search_entry_zero)
-block search_loop(search_loop_s:readbuf,search_loop_o:mutbuf,search_loop_base:u64,search_loop_query:u64,search_loop_length:u64,search_loop_left:u64,search_loop_right:u64,search_loop_steps:u64)
+  jump search_loop(search_entry_s,search_entry_o,search_entry_base,search_entry_query_at,search_entry_length,search_entry_zero,search_entry_count,search_entry_zero)
+block search_loop(search_loop_s:readbuf,search_loop_o:mutbuf,search_loop_base:u64,search_loop_query:usize,search_loop_length:u64,search_loop_left:u64,search_loop_right:u64,search_loop_steps:u64)
   search_loop_has_interval:bool = compare.lt(search_loop_left,search_loop_right)
-  branch search_loop_has_interval search_budget(search_loop_s,search_loop_o,search_loop_base,search_loop_query,search_loop_length,search_loop_left,search_loop_right,search_loop_steps) search_missing()
-block search_budget(search_budget_s:readbuf,search_budget_o:mutbuf,search_budget_base:u64,search_budget_query:u64,search_budget_length:u64,search_budget_left:u64,search_budget_right:u64,search_budget_steps:u64)
-  search_budget_limit:u64 = const() {"value":13}
-  search_budget_within_budget:bool = compare.lt(search_budget_steps,search_budget_limit)
-  branch search_budget_within_budget search_probe(search_budget_s,search_budget_o,search_budget_base,search_budget_query,search_budget_length,search_budget_left,search_budget_right,search_budget_steps) search_invalid()
-block search_probe(search_probe_s:readbuf,search_probe_o:mutbuf,search_probe_base:u64,search_probe_query:u64,search_probe_length:u64,search_probe_left:u64,search_probe_right:u64,search_probe_steps:u64)
+  search_loop_limit:u64 = const() {"value":13}
+  search_loop_within_budget:bool = compare.lt(search_loop_steps,search_loop_limit)
+  search_loop_can_probe:bool = bool.and(search_loop_has_interval,search_loop_within_budget)
+  branch search_loop_can_probe search_probe(search_loop_s,search_loop_o,search_loop_base,search_loop_query,search_loop_length,search_loop_left,search_loop_right,search_loop_steps) search_exit(search_loop_has_interval)
+block search_exit(search_exit_has_interval:bool)
+  branch search_exit_has_interval search_invalid() search_missing()
+block search_probe(search_probe_s:readbuf,search_probe_o:mutbuf,search_probe_base:u64,search_probe_query:usize,search_probe_length:u64,search_probe_left:u64,search_probe_right:u64,search_probe_steps:u64)
   search_probe_one_shift:u64 = const() {"value":1}
   search_probe_width:u64 = int.sub.checked(search_probe_right,search_probe_left)
   search_probe_half:u64 = int.shr.checked(search_probe_width,search_probe_one_shift)
@@ -219,12 +220,11 @@ block search_probe(search_probe_s:readbuf,search_probe_o:mutbuf,search_probe_bas
   search_probe_slot:u64 = int.add.checked(search_probe_base,search_probe_relative)
   search_probe_at:usize = int.cast(search_probe_slot) {"mode":"checked"}
   search_probe_probe_length:u64 = buffer.load.u64.le(search_probe_s,search_probe_at)
-  search_probe_eight:u64 = const() {"value":8}
-  search_probe_sixteen:u64 = const() {"value":16}
-  search_probe_reserved_at64:u64 = int.add.checked(search_probe_slot,search_probe_eight)
-  search_probe_reserved_at:usize = int.cast(search_probe_reserved_at64) {"mode":"checked"}
-  search_probe_reserved:u64 = buffer.load.u64.le(search_probe_s,search_probe_reserved_at)
-  search_probe_key:u64 = int.add.checked(search_probe_slot,search_probe_sixteen)
+  search_probe_eight:usize = const() {"value":8}
+  search_probe_sixteen:usize = const() {"value":16}
+  search_probe_reserved_at64:usize = int.add.checked(search_probe_at,search_probe_eight)
+  search_probe_reserved:u64 = buffer.load.u64.le(search_probe_s,search_probe_reserved_at64)
+  search_probe_key:usize = int.add.checked(search_probe_at,search_probe_sixteen)
   search_probe_one:u64 = const() {"value":1}
   search_probe_maximum:u64 = const() {"value":128}
   search_probe_zero:u64 = const() {"value":0}
@@ -234,29 +234,25 @@ block search_probe(search_probe_s:readbuf,search_probe_o:mutbuf,search_probe_bas
   search_probe_valid_0:bool = bool.and(search_probe_nonzero,search_probe_bounded)
   search_probe_valid_1:bool = bool.and(search_probe_valid_0,search_probe_reserved_ok)
   branch search_probe_valid_1 search_compare(search_probe_s,search_probe_o,search_probe_base,search_probe_query,search_probe_length,search_probe_left,search_probe_right,search_probe_steps,search_probe_mid,search_probe_key,search_probe_probe_length) search_invalid()
-block search_compare(search_compare_s:readbuf,search_compare_o:mutbuf,search_compare_base:u64,search_compare_query:u64,search_compare_length:u64,search_compare_left:u64,search_compare_right:u64,search_compare_steps:u64,search_compare_mid:u64,search_compare_key:u64,search_compare_probe_length:u64)
+block search_compare(search_compare_s:readbuf,search_compare_o:mutbuf,search_compare_base:u64,search_compare_query:usize,search_compare_length:u64,search_compare_left:u64,search_compare_right:u64,search_compare_steps:u64,search_compare_mid:u64,search_compare_key:usize,search_compare_probe_length:u64)
   search_compare_shorter:bool = compare.lt(search_compare_length,search_compare_probe_length)
   search_compare_common:u64 = select(search_compare_shorter,search_compare_length,search_compare_probe_length)
   search_compare_prefix_order:u64 = call(search_compare_s,search_compare_o,search_compare_query,search_compare_key,search_compare_common) {"function":"compare_index_query"}
   search_compare_zero:u64 = const() {"value":0}
   search_compare_one:u64 = const() {"value":1}
-  search_compare_two:u64 = const() {"value":2}
   search_compare_lengths_equal:bool = compare.eq(search_compare_probe_length,search_compare_length)
   search_compare_probe_shorter:bool = compare.lt(search_compare_probe_length,search_compare_length)
-  search_compare_length_order_not_equal:u64 = select(search_compare_probe_shorter,search_compare_one,search_compare_two)
-  search_compare_length_order:u64 = select(search_compare_lengths_equal,search_compare_zero,search_compare_length_order_not_equal)
   search_compare_prefix_equal:bool = compare.eq(search_compare_prefix_order,search_compare_zero)
-  search_compare_order:u64 = select(search_compare_prefix_equal,search_compare_length_order,search_compare_prefix_order)
-  search_compare_equal:bool = compare.eq(search_compare_order,search_compare_zero)
-  branch search_compare_equal search_found(search_compare_mid) search_advance(search_compare_s,search_compare_o,search_compare_base,search_compare_query,search_compare_length,search_compare_left,search_compare_right,search_compare_steps,search_compare_mid,search_compare_order)
-block search_advance(search_advance_s:readbuf,search_advance_o:mutbuf,search_advance_base:u64,search_advance_query:u64,search_advance_length:u64,search_advance_left:u64,search_advance_right:u64,search_advance_steps:u64,search_advance_mid:u64,search_advance_order:u64)
+  search_compare_equal:bool = bool.and(search_compare_prefix_equal,search_compare_lengths_equal)
+  search_compare_prefix_less:bool = compare.eq(search_compare_prefix_order,search_compare_one)
+  search_compare_shorter_when_equal:bool = bool.and(search_compare_prefix_equal,search_compare_probe_shorter)
+  search_compare_advance_less:bool = bool.or(search_compare_prefix_less,search_compare_shorter_when_equal)
+  branch search_compare_equal search_found(search_compare_mid) search_advance(search_compare_s,search_compare_o,search_compare_base,search_compare_query,search_compare_length,search_compare_left,search_compare_right,search_compare_steps,search_compare_mid,search_compare_advance_less)
+block search_advance(search_advance_s:readbuf,search_advance_o:mutbuf,search_advance_base:u64,search_advance_query:usize,search_advance_length:u64,search_advance_left:u64,search_advance_right:u64,search_advance_steps:u64,search_advance_mid:u64,search_advance_less:bool)
   search_advance_one:u64 = const() {"value":1}
-  search_advance_less:bool = compare.eq(search_advance_order,search_advance_one)
   search_advance_next_mid:u64 = int.add.checked(search_advance_mid,search_advance_one)
-  search_advance_new_left:u64 = select(search_advance_less,search_advance_next_mid,search_advance_left)
-  search_advance_new_right:u64 = select(search_advance_less,search_advance_right,search_advance_mid)
   search_advance_new_steps:u64 = int.add.checked(search_advance_steps,search_advance_one)
-  jump search_loop(search_advance_s,search_advance_o,search_advance_base,search_advance_query,search_advance_length,search_advance_new_left,search_advance_new_right,search_advance_new_steps)
+  branch search_advance_less search_loop(search_advance_s,search_advance_o,search_advance_base,search_advance_query,search_advance_length,search_advance_next_mid,search_advance_right,search_advance_new_steps) search_loop(search_advance_s,search_advance_o,search_advance_base,search_advance_query,search_advance_length,search_advance_left,search_advance_mid,search_advance_new_steps)
 block search_found(search_found_mid:u64)
   ret(search_found_mid)
 block search_missing()
@@ -266,47 +262,39 @@ block search_invalid()
   search_invalid_code:u64 = const() {"value":18446744073709551614}
   ret(search_invalid_code)
 end
-fn compare_index_query(prefix_entry_s:readbuf,prefix_entry_q:mutbuf,prefix_entry_qo:u64,prefix_entry_po:u64,prefix_entry_n:u64) -> (u64) effects(read,trap) entry(prefix_entry)
-block prefix_entry(prefix_entry_s:readbuf,prefix_entry_q:mutbuf,prefix_entry_qo:u64,prefix_entry_po:u64,prefix_entry_n:u64)
+fn compare_index_query(prefix_entry_s:readbuf,prefix_entry_q:mutbuf,prefix_entry_qo:usize,prefix_entry_po:usize,prefix_entry_n:u64) -> (u64) effects(read,trap) entry(prefix_entry)
+block prefix_entry(prefix_entry_s:readbuf,prefix_entry_q:mutbuf,prefix_entry_qo:usize,prefix_entry_po:usize,prefix_entry_n:u64)
   prefix_entry_width:u64 = const() {"value":32}
   prefix_entry_full_group:bool = compare.ge(prefix_entry_n,prefix_entry_width)
   branch prefix_entry_full_group prefix_quad(prefix_entry_s,prefix_entry_q,prefix_entry_qo,prefix_entry_po,prefix_entry_n) prefix_small_entry(prefix_entry_s,prefix_entry_q,prefix_entry_qo,prefix_entry_po,prefix_entry_n)
-block prefix_small_entry(prefix_small_entry_s:readbuf,prefix_small_entry_q:mutbuf,prefix_small_entry_qo:u64,prefix_small_entry_po:u64,prefix_small_entry_n:u64)
+block prefix_small_entry(prefix_small_entry_s:readbuf,prefix_small_entry_q:mutbuf,prefix_small_entry_qo:usize,prefix_small_entry_po:usize,prefix_small_entry_n:u64)
   prefix_small_entry_eight:u64 = const() {"value":8}
   prefix_small_entry_full_word:bool = compare.ge(prefix_small_entry_n,prefix_small_entry_eight)
   branch prefix_small_entry_full_word prefix_word(prefix_small_entry_s,prefix_small_entry_q,prefix_small_entry_qo,prefix_small_entry_po,prefix_small_entry_n) prefix_tail(prefix_small_entry_s,prefix_small_entry_q,prefix_small_entry_qo,prefix_small_entry_po,prefix_small_entry_n)
-block prefix_quad(prefix_quad_s:readbuf,prefix_quad_q:mutbuf,prefix_quad_qo:u64,prefix_quad_po:u64,prefix_quad_n:u64)
+block prefix_quad(prefix_quad_s:readbuf,prefix_quad_q:mutbuf,prefix_quad_qo:usize,prefix_quad_po:usize,prefix_quad_n:u64)
   prefix_quad_zero:u64 = const() {"value":0}
   prefix_quad_one:u64 = const() {"value":1}
   prefix_quad_two:u64 = const() {"value":2}
-  prefix_quad_qa0:usize = int.cast(prefix_quad_qo) {"mode":"checked"}
-  prefix_quad_pa0:usize = int.cast(prefix_quad_po) {"mode":"checked"}
-  prefix_quad_query0:u64 = buffer.load.u64.be(prefix_quad_q,prefix_quad_qa0)
-  prefix_quad_probe0:u64 = buffer.load.u64.be(prefix_quad_s,prefix_quad_pa0)
+  prefix_quad_query0:u64 = buffer.load.u64.be(prefix_quad_q,prefix_quad_qo)
+  prefix_quad_probe0:u64 = buffer.load.u64.be(prefix_quad_s,prefix_quad_po)
   prefix_quad_same0:bool = compare.eq(prefix_quad_query0,prefix_quad_probe0)
-  prefix_quad_offset1:u64 = const() {"value":8}
-  prefix_quad_qo1:u64 = int.add.checked(prefix_quad_qo,prefix_quad_offset1)
-  prefix_quad_po1:u64 = int.add.checked(prefix_quad_po,prefix_quad_offset1)
-  prefix_quad_qa1:usize = int.cast(prefix_quad_qo1) {"mode":"checked"}
-  prefix_quad_pa1:usize = int.cast(prefix_quad_po1) {"mode":"checked"}
-  prefix_quad_query1:u64 = buffer.load.u64.be(prefix_quad_q,prefix_quad_qa1)
-  prefix_quad_probe1:u64 = buffer.load.u64.be(prefix_quad_s,prefix_quad_pa1)
+  prefix_quad_offset1:usize = const() {"value":8}
+  prefix_quad_qo1:usize = int.add.checked(prefix_quad_qo,prefix_quad_offset1)
+  prefix_quad_po1:usize = int.add.checked(prefix_quad_po,prefix_quad_offset1)
+  prefix_quad_query1:u64 = buffer.load.u64.be(prefix_quad_q,prefix_quad_qo1)
+  prefix_quad_probe1:u64 = buffer.load.u64.be(prefix_quad_s,prefix_quad_po1)
   prefix_quad_same1:bool = compare.eq(prefix_quad_query1,prefix_quad_probe1)
-  prefix_quad_offset2:u64 = const() {"value":16}
-  prefix_quad_qo2:u64 = int.add.checked(prefix_quad_qo,prefix_quad_offset2)
-  prefix_quad_po2:u64 = int.add.checked(prefix_quad_po,prefix_quad_offset2)
-  prefix_quad_qa2:usize = int.cast(prefix_quad_qo2) {"mode":"checked"}
-  prefix_quad_pa2:usize = int.cast(prefix_quad_po2) {"mode":"checked"}
-  prefix_quad_query2:u64 = buffer.load.u64.be(prefix_quad_q,prefix_quad_qa2)
-  prefix_quad_probe2:u64 = buffer.load.u64.be(prefix_quad_s,prefix_quad_pa2)
+  prefix_quad_offset2:usize = const() {"value":16}
+  prefix_quad_qo2:usize = int.add.checked(prefix_quad_qo,prefix_quad_offset2)
+  prefix_quad_po2:usize = int.add.checked(prefix_quad_po,prefix_quad_offset2)
+  prefix_quad_query2:u64 = buffer.load.u64.be(prefix_quad_q,prefix_quad_qo2)
+  prefix_quad_probe2:u64 = buffer.load.u64.be(prefix_quad_s,prefix_quad_po2)
   prefix_quad_same2:bool = compare.eq(prefix_quad_query2,prefix_quad_probe2)
-  prefix_quad_offset3:u64 = const() {"value":24}
-  prefix_quad_qo3:u64 = int.add.checked(prefix_quad_qo,prefix_quad_offset3)
-  prefix_quad_po3:u64 = int.add.checked(prefix_quad_po,prefix_quad_offset3)
-  prefix_quad_qa3:usize = int.cast(prefix_quad_qo3) {"mode":"checked"}
-  prefix_quad_pa3:usize = int.cast(prefix_quad_po3) {"mode":"checked"}
-  prefix_quad_query3:u64 = buffer.load.u64.be(prefix_quad_q,prefix_quad_qa3)
-  prefix_quad_probe3:u64 = buffer.load.u64.be(prefix_quad_s,prefix_quad_pa3)
+  prefix_quad_offset3:usize = const() {"value":24}
+  prefix_quad_qo3:usize = int.add.checked(prefix_quad_qo,prefix_quad_offset3)
+  prefix_quad_po3:usize = int.add.checked(prefix_quad_po,prefix_quad_offset3)
+  prefix_quad_query3:u64 = buffer.load.u64.be(prefix_quad_q,prefix_quad_qo3)
+  prefix_quad_probe3:u64 = buffer.load.u64.be(prefix_quad_s,prefix_quad_po3)
   prefix_quad_selected_query2:u64 = select(prefix_quad_same2,prefix_quad_query3,prefix_quad_query2)
   prefix_quad_selected_query1:u64 = select(prefix_quad_same1,prefix_quad_selected_query2,prefix_quad_query1)
   prefix_quad_selected_query0:u64 = select(prefix_quad_same0,prefix_quad_selected_query1,prefix_quad_query0)
@@ -318,45 +306,43 @@ block prefix_quad(prefix_quad_s:readbuf,prefix_quad_q:mutbuf,prefix_quad_qo:u64,
   prefix_quad_selected_order:u64 = select(prefix_quad_selected_less,prefix_quad_one,prefix_quad_two)
   prefix_quad_first0:u64 = select(prefix_quad_selected_equal,prefix_quad_zero,prefix_quad_selected_order)
   prefix_quad_width:u64 = const() {"value":32}
-  prefix_quad_next_qo:u64 = int.add.checked(prefix_quad_qo,prefix_quad_width)
-  prefix_quad_next_po:u64 = int.add.checked(prefix_quad_po,prefix_quad_width)
+  prefix_quad_byte_width:usize = const() {"value":32}
+  prefix_quad_next_qo:usize = int.add.checked(prefix_quad_qo,prefix_quad_byte_width)
+  prefix_quad_next_po:usize = int.add.checked(prefix_quad_po,prefix_quad_byte_width)
   prefix_quad_remaining:u64 = int.sub.checked(prefix_quad_n,prefix_quad_width)
   prefix_quad_same_group:bool = compare.eq(prefix_quad_first0,prefix_quad_zero)
   prefix_quad_full_group:bool = compare.ge(prefix_quad_remaining,prefix_quad_width)
   prefix_quad_again:bool = bool.and(prefix_quad_same_group,prefix_quad_full_group)
   branch prefix_quad_again prefix_quad(prefix_quad_s,prefix_quad_q,prefix_quad_next_qo,prefix_quad_next_po,prefix_quad_remaining) prefix_quad_exit(prefix_quad_s,prefix_quad_q,prefix_quad_next_qo,prefix_quad_next_po,prefix_quad_remaining,prefix_quad_first0)
-block prefix_quad_exit(prefix_quad_exit_s:readbuf,prefix_quad_exit_q:mutbuf,prefix_quad_exit_qo:u64,prefix_quad_exit_po:u64,prefix_quad_exit_n:u64,prefix_quad_exit_order:u64)
+block prefix_quad_exit(prefix_quad_exit_s:readbuf,prefix_quad_exit_q:mutbuf,prefix_quad_exit_qo:usize,prefix_quad_exit_po:usize,prefix_quad_exit_n:u64,prefix_quad_exit_order:u64)
   prefix_quad_exit_zero:u64 = const() {"value":0}
   prefix_quad_exit_same:bool = compare.eq(prefix_quad_exit_order,prefix_quad_exit_zero)
   branch prefix_quad_exit_same prefix_small_entry(prefix_quad_exit_s,prefix_quad_exit_q,prefix_quad_exit_qo,prefix_quad_exit_po,prefix_quad_exit_n) prefix_result(prefix_quad_exit_order)
-block prefix_word(prefix_word_s:readbuf,prefix_word_q:mutbuf,prefix_word_qo:u64,prefix_word_po:u64,prefix_word_n:u64)
-  prefix_word_qa:usize = int.cast(prefix_word_qo) {"mode":"checked"}
-  prefix_word_pa:usize = int.cast(prefix_word_po) {"mode":"checked"}
-  prefix_word_query:u64 = buffer.load.u64.be(prefix_word_q,prefix_word_qa)
-  prefix_word_probe:u64 = buffer.load.u64.be(prefix_word_s,prefix_word_pa)
+block prefix_word(prefix_word_s:readbuf,prefix_word_q:mutbuf,prefix_word_qo:usize,prefix_word_po:usize,prefix_word_n:u64)
+  prefix_word_query:u64 = buffer.load.u64.be(prefix_word_q,prefix_word_qo)
+  prefix_word_probe:u64 = buffer.load.u64.be(prefix_word_s,prefix_word_po)
   prefix_word_equal:bool = compare.eq(prefix_word_query,prefix_word_probe)
   prefix_word_less:bool = compare.lt(prefix_word_probe,prefix_word_query)
   prefix_word_one:u64 = const() {"value":1}
   prefix_word_two:u64 = const() {"value":2}
   prefix_word_eight:u64 = const() {"value":8}
+  prefix_word_byte_width:usize = const() {"value":8}
   prefix_word_order:u64 = select(prefix_word_less,prefix_word_one,prefix_word_two)
-  prefix_word_next_qo:u64 = int.add.checked(prefix_word_qo,prefix_word_eight)
-  prefix_word_next_po:u64 = int.add.checked(prefix_word_po,prefix_word_eight)
+  prefix_word_next_qo:usize = int.add.checked(prefix_word_qo,prefix_word_byte_width)
+  prefix_word_next_po:usize = int.add.checked(prefix_word_po,prefix_word_byte_width)
   prefix_word_remaining:u64 = int.sub.checked(prefix_word_n,prefix_word_eight)
   prefix_word_full_word:bool = compare.ge(prefix_word_remaining,prefix_word_eight)
   prefix_word_again:bool = bool.and(prefix_word_equal,prefix_word_full_word)
   branch prefix_word_again prefix_word(prefix_word_s,prefix_word_q,prefix_word_next_qo,prefix_word_next_po,prefix_word_remaining) prefix_word_exit(prefix_word_s,prefix_word_q,prefix_word_next_qo,prefix_word_next_po,prefix_word_remaining,prefix_word_equal,prefix_word_order)
-block prefix_word_exit(prefix_word_exit_s:readbuf,prefix_word_exit_q:mutbuf,prefix_word_exit_qo:u64,prefix_word_exit_po:u64,prefix_word_exit_n:u64,prefix_word_exit_equal:bool,prefix_word_exit_order:u64)
+block prefix_word_exit(prefix_word_exit_s:readbuf,prefix_word_exit_q:mutbuf,prefix_word_exit_qo:usize,prefix_word_exit_po:usize,prefix_word_exit_n:u64,prefix_word_exit_equal:bool,prefix_word_exit_order:u64)
   branch prefix_word_exit_equal prefix_tail(prefix_word_exit_s,prefix_word_exit_q,prefix_word_exit_qo,prefix_word_exit_po,prefix_word_exit_n) prefix_result(prefix_word_exit_order)
-block prefix_tail(prefix_tail_s:readbuf,prefix_tail_q:mutbuf,prefix_tail_qo:u64,prefix_tail_po:u64,prefix_tail_n:u64)
+block prefix_tail(prefix_tail_s:readbuf,prefix_tail_q:mutbuf,prefix_tail_qo:usize,prefix_tail_po:usize,prefix_tail_n:u64)
   prefix_tail_zero:u64 = const() {"value":0}
   prefix_tail_empty:bool = compare.eq(prefix_tail_n,prefix_tail_zero)
   branch prefix_tail_empty prefix_result(prefix_tail_zero) prefix_byte(prefix_tail_s,prefix_tail_q,prefix_tail_qo,prefix_tail_po,prefix_tail_n)
-block prefix_byte(prefix_byte_s:readbuf,prefix_byte_q:mutbuf,prefix_byte_qo:u64,prefix_byte_po:u64,prefix_byte_n:u64)
-  prefix_byte_qa:usize = int.cast(prefix_byte_qo) {"mode":"checked"}
-  prefix_byte_pa:usize = int.cast(prefix_byte_po) {"mode":"checked"}
-  prefix_byte_query_word:u64 = buffer.load.u64.be(prefix_byte_q,prefix_byte_qa)
-  prefix_byte_probe_word:u64 = buffer.load.u64.be(prefix_byte_s,prefix_byte_pa)
+block prefix_byte(prefix_byte_s:readbuf,prefix_byte_q:mutbuf,prefix_byte_qo:usize,prefix_byte_po:usize,prefix_byte_n:u64)
+  prefix_byte_query_word:u64 = buffer.load.u64.be(prefix_byte_q,prefix_byte_qo)
+  prefix_byte_probe_word:u64 = buffer.load.u64.be(prefix_byte_s,prefix_byte_po)
   prefix_byte_eight:u64 = const() {"value":8}
   prefix_byte_unused:u64 = int.sub.checked(prefix_byte_eight,prefix_byte_n)
   prefix_byte_shift:u64 = int.mul.checked(prefix_byte_unused,prefix_byte_eight)
