@@ -1,8 +1,13 @@
 use std::fmt::Debug;
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
 
 pub(crate) fn artifact_test_dir() -> tempfile::TempDir {
-    tempfile::Builder::new()
-        .prefix("hepta-a-")
+    let mut builder = tempfile::Builder::new();
+    builder.prefix("hepta-a-");
+    #[cfg(unix)]
+    builder.permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700));
+    builder
         .tempdir()
         .fixture("create isolated artifact test directory")
 }

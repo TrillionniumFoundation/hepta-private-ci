@@ -123,6 +123,7 @@ impl LearningArtifactOwnerService {
                 config.now,
             )?,
         };
+        let draining = host.has_durable_drain(config.storage_binding)?;
         let registry = host.recover_current_registry(config.now)?;
         let recovery = host.recovery_required_operations()?;
         if recovery.len() > 1 {
@@ -140,7 +141,7 @@ impl LearningArtifactOwnerService {
             trust,
             lease,
             last_now: config.now,
-            draining: false,
+            draining,
             successful_requests: 0,
             rejected_requests: 0,
             terminal_replays: 0,
@@ -240,11 +241,22 @@ impl LearningArtifactOwnerService {
         }
     }
 
-    /// Close admission while retaining the writer fence. Publication takes
+    /// Close admission for this process while retaining the writer fence. Publication takes
     /// `&mut self`, so the host serializes drain after an in-flight call. Drop
     /// the drained service only after the transport has stopped admitting work.
     pub fn begin_shutdown(&mut self) {
         self.draining = true;
+    }
+
+    /// Close admission and record the stop across restarts of this store.
+    ///
+    /// Call only after the embedding host has authorized the stop. An I/O
+    /// failure keeps admission closed in this process without acknowledging the
+    /// stop as durable. The writer fence remains held.
+    pub fn begin_drain_durable(&mut self) -> Result<(), LearningArtifactOwnerServiceError> {
+        self.begin_shutdown();
+        self.host.persist_durable_drain(self.storage_binding)?;
+        Ok(())
     }
 
     /// Install a same-scope monotonic prefix extension. Authentication and
