@@ -1,0 +1,121 @@
+{
+  "cases": [
+    "actual_U",
+    "independent_probe"
+  ],
+  "construction": {
+    "base_control": "u0=eta; actual U=eta+probe",
+    "noise_and_probe_q12_amplitude": 25,
+    "selection": "All 64 factorial rows, equal weight; no current-probe/noise/U-based selection or filtering",
+    "teacher_relation": "true Z = 4096*(6I+8J)*(eta_signs+probe_signs), exactly on the Q24 grid",
+    "ticks_q8": 512,
+    "true_parameters_q8": [
+      256,
+      512
+    ],
+    "true_state_q24": [
+      0,
+      0
+    ]
+  },
+  "costs": {
+    "adoptions": 0,
+    "common_input_prefix_rows_compared": 64,
+    "compared_output_bytes": 480,
+    "constructed_true_state_vectors": 64,
+    "fraction_incomplete_rows_upper_bound_at_success": 0,
+    "fraction_oracle_rows": 128,
+    "native_presented_and_fold_rows": 128,
+    "new_native_forward_calls": 0,
+    "new_quality_samples": 0,
+    "new_quality_seeds": 0,
+    "new_study_teacher_experiences": 0,
+    "packed_native_rows": 128,
+    "planned_native_calls": 2,
+    "record": "Completed construction/packing/oracle prefix, partial native attempts/returns/ABI completion, whole-process CPU/wall/UTC, original source snapshots and final checks",
+    "true_relation_rows_checked": 64,
+    "unique_constructed_diagnostic_rows": 64
+  },
+  "failure": "Retain every generated prefix and actual call; stop on mismatch; no automatic retry; hard loss without completion remains unknown",
+  "input_abi": {
+    "fixed_common_fields": "Observed H/Z/T/actual U identical; only W field changes",
+    "initial_output_byte": 165,
+    "output_bytes": 240,
+    "prior_q8": [
+      64,
+      0
+    ],
+    "row": "<iiiiHhhhh>",
+    "version": 1,
+    "workspace": "<QHhI>"
+  },
+  "limits": [
+    "Exact designed factorial witness, not random IID sampling or task-generalization evidence.",
+    "The proposed probe has explicit drive cost; no positive net task utility is claimed.",
+    "Correct instrument validity depends on the causal/noise assumptions and predictable inclusion/weights, not the ABI alone.",
+    "Old 32-case metrics and statistical units remain unchanged.",
+    "No simulation teacher, heldout rollout, stochastic seed, model deployment or RSI result is produced."
+  ],
+  "native": {
+    "build_pin": "33c6c6150461baaa6a478e16323529991f8d1df1bb57cbfe046a691e418944d6",
+    "library_pin": "39ef2699d0be455e915990f2dbe2d55601f2ae2153890a6455311cb1fca8dfb9",
+    "publication_commit": "a829eecefb3886373224d4b115897469798cc3fc",
+    "qualification_files": {
+      "NATIVE_TRACE.jsonl": "985691186a6e79cae962182daf6b2d51e8d8737ae3aabde7f14a98ac89dfb446",
+      "REJECTION_CASES.jsonl": "050c9b4a473fce200884feb84d775a509b220c9dec71110488119534214f3da2",
+      "RESULT.json": "1b587a8a70ffbc4bf298ffaf603e6bdb29a27698a211b57afc7169d068f840f2",
+      "VALID_CASES.jsonl": "2e6e3eea37cc099fad31fc188a1d1e509b19521817849a57e206f551174cb077"
+    },
+    "runtime_pin": "9aec28330a8ace2923db5110b8769beb91fc182fa4df929ce3ad3a788b78b0ce",
+    "source_pin": "3e8ee56b34180e1198ecb4d89f75139ad8278da8235aa8e69a39834880ae63cb"
+  },
+  "oracle": {
+    "after_actual_native_return": true,
+    "expected_coefficients_q8": {
+      "actual_U": [
+        352,
+        640
+      ],
+      "independent_probe": [
+        256,
+        512
+      ]
+    },
+    "method": "Independent physical-unit Fraction equations and complete 240-byte encoding, additionally matched to analytic integer constants",
+    "no_clipping_expected": true
+  },
+  "purpose": "Exact finite functional witness of measurement-feedback instrument bias and independent-probe correction, not a learning-quality study",
+  "rows": 64,
+  "schema": "hepta.exogenous-probe.fixed-witness.v1",
+  "sign_order": [
+    "eta_x",
+    "eta_y",
+    "zeta_x",
+    "zeta_y",
+    "probe_x",
+    "probe_y"
+  ],
+  "sign_values": [
+    -1,
+    1
+  ],
+  "transport_capsule": {
+    "executed_helpers": [
+      "migration_io",
+      "native_dependency"
+    ],
+    "files": [
+      "CONTRACT_ZH.md",
+      "README.md",
+      "migration_io.py",
+      "native_dependency.py",
+      "protocol.json",
+      "run.py",
+      "stored_candidate.py",
+      "study_inputs.py"
+    ],
+    "publication_commit": "513ce215196b315395ee8587d86e29de88e8083c",
+    "schema": "hepta.native-iv-migration.source.v1",
+    "source_pin": "bcefc7c5e930048adc5ee5d43f4127a94c6c57e818cafc510270232825fe3113"
+  }
+}
