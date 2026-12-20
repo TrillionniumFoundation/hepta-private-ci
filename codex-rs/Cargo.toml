@@ -197,6 +197,9 @@ members = [
     "model-provider",
     "third_party/i18n-config-0.4.8",
 ]
+exclude = [
+    "third_party/syntect-5.3.0-maintained-codec",
+]
 resolver = "2"
 
 [workspace.package]
@@ -699,6 +702,8 @@ inherits = "test"
 opt-level = 0
 
 [patch.crates-io]
+# Preserve existing syntax/theme dump bytes with maintained codec and YAML implementations.
+syntect = { path = "third_party/syntect-5.3.0-maintained-codec" }
 # Preserve typed Windows OS errors for strict TLS classification.
 native-tls = { path = "third_party/native-tls-0.2.14-source-chain" }
 # Avoid loading bcrypt.dll inside the restricted Windows filesystem helper.
