@@ -39,3 +39,13 @@ Qualification 精确绑定 source identity、candidate identity、外部 EVALUAT
 旧请求在训练之前打开，捕获训练前沿前不向它追加 serving 观察。采用后才打开新请求，并分别保留一次 warm forward。独立 cold 进程只能按原 session binding 加载参数、时钟、起点及 retained state；先完整重放两次 warm 回执，再分别执行下一 timed step，并完整重放这两份新回执。四次 retry 都必须逐对象相同且 native 调用计数零增量。ADOPT 时新请求使用 candidate；HOLD/NoUpdate 时两个请求均使用 source。
 
 记录每阶段起止时刻、CPU/wall、两内核实际调用数/nanoseconds、训练与评价目标数、实际 state steps、每条完整 receipt。owner IO 在阶段时长内；原生内部耗时是单独子集，不冒充全部成本。exact replay 不产生新的模型调用。此合同不声称任意崩溃下外部效果 exactly-once；pending/unknown 仍依原 owner 处理。
+
+## V2 进程身份修正及确定性重放
+
+V1 冷阶段已实际失败：四次独立工具执行的过程记录都报告进程号 2，旧条件只比较 PID，因而拒绝了冷恢复。不同 PID namespace 可以复用相同 PID，但 V1 没有保存 namespace/starttime，不能事后补认其具体值。原 COLD_PROCESS、V1 源、封存输入、全部成本及失败记录永久保留。失败发生在任一 cold case 目录、owner 或 native runtime 启动前，冷阶段新增 native 调用和目标数均为零。
+
+V2 使用 Linux 内核提供的 boot_id、PID namespace 的设备号/ inode、`/proc/self/stat` field 22 的 starttime ticks 及当前 PID 组成完整进程身份。实际读取失败、旧记录缺字段或与当前真实进程身份相同都拒绝；没有 nonce、随机数或由调用方指定的 current identity 替代。每阶段在源校验后、模型/标签工作前保存完整身份，并在结束时再次核对；admission 及所有 case 保存同一实际身份，cold 必须从外部封存的 admission 身份证明不同进程。这是可信 Linux procfs 下的功能证据，不是对宿主环境的独立认证。
+
+V1 admission 没有这些内核字段，不能事后补造。因此不复制 V1 admission 续跑冷阶段；V2 在新源胶囊和全新输出目录完整重放相同数值协议。`loop_protocol.json`、三个 case、teacher、数据命名空间、拟合算法、阈值与候选选择都保持逐字节不变。V2 的 admission/cold 工件 schema 升为 v2，拒绝缺少完整进程身份的旧工件。
+
+重放计划为 V2 的 844 次 BE forward、3 次 LS、576 次重复目标计算和 12 次零新增 forward 的完整 retry。与 V1 已完成的 838 次 BE、3 次 LS、576 次目标计算合并，预期为 1682 次 BE、6 次 LS、1152 次目标计算，但唯一 case/role/episode/step 目标标识仍只有原 576 个，不能称新增独立确认或把序列内各步当成独立样本。正式执行后必须以实际成本账核对，保留任何新失败。V1/V2 的 H/Z/T/U、拟合 buffer/输出及评价目标应逐字节一致；候选 lineage 绑定真实 owner 回执，重复执行的耗时元数据可能使候选身份不同，不能把身份变化当参数改善。

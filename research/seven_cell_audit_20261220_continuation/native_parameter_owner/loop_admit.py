@@ -1,6 +1,5 @@
 """Use independent native-rollout evidence in the original owner admission."""
 
-import os
 import shutil
 import struct
 
@@ -34,6 +33,7 @@ from loop_owner import (
     version,
 )
 from loop_prepare import logical_sha
+from loop_process import read_process_identity
 
 
 def checked_evaluation(root, protocol, index, evaluation, case, models):
@@ -108,6 +108,7 @@ def reject(target, owner, native, name, operation):
 
 def admit_case(root, protocol, index, evaluation, evaluation_pin, case):
     start = clock()
+    process_identity = read_process_identity()
     target = root / case / "admission"
     target.mkdir()
     models = parameters(root, index, case)
@@ -302,15 +303,21 @@ def admit_case(root, protocol, index, evaluation, evaluation_pin, case):
             "native_forward_calls": native.calls,
             "native_forward_ns": native.native_ns,
             "state_after_warm_sha256": logical_sha(owner),
-            "process_id": os.getpid(),
+            "process_id": process_identity["pid"],
+            "process_identity": process_identity,
             "timing": elapsed(start),
         }
+        require(
+            read_process_identity() == process_identity,
+            "admission process identity changed",
+        )
         write(target / "RESULT.json", result)
         return result
     finally:
         write(
             target / "COST.json",
             {
+                "process_identity": process_identity,
                 "actual_native_calls": native.calls,
                 "actual_native_ns": native.native_ns,
                 "timing": elapsed(start),
@@ -325,6 +332,7 @@ def admit_case(root, protocol, index, evaluation, evaluation_pin, case):
 
 def admit(root, index_pin, evaluation_pin):
     start = clock()
+    process_identity = read_process_identity()
     protocol, index = load_index(root, index_pin)
     evaluation = pinned(root / "EVALUATION.json", evaluation_pin)
     require(
@@ -346,10 +354,17 @@ def admit(root, index_pin, evaluation_pin):
     load_index(root, index_pin)
     pinned(root / "EVALUATION.json", evaluation_pin)
     verify_files(root, evaluation["files"])
+    require(
+        read_process_identity() == process_identity
+        and all(
+            value["process_identity"] == process_identity for value in results.values()
+        ),
+        "admission cases did not retain the actual stage process identity",
+    )
     write(
         root / "ADMISSION.json",
         {
-            "schema": "hepta.native-parameter-owner-admission.v1",
+            "schema": "hepta.native-parameter-owner-admission.v2",
             "status": "COMPLETED",
             "matches_intended_branches": all(
                 value["matches_intended_branch"] for value in results.values()
@@ -362,7 +377,8 @@ def admit(root, index_pin, evaluation_pin):
                 value["native_forward_calls"] for value in results.values()
             ),
             "new_state_targets": 0,
-            "process_id": os.getpid(),
+            "process_id": process_identity["pid"],
+            "process_identity": process_identity,
             "timing": elapsed(start),
         },
     )

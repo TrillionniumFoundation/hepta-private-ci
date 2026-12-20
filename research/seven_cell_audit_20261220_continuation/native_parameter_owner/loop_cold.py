@@ -1,6 +1,5 @@
 """Separate-process restoration of old and new native parameter requests."""
 
-import os
 import shutil
 
 from hepta_cells.lifecycle import CellOwner
@@ -19,15 +18,17 @@ from loop_data import events, require
 from loop_evaluate import parameters
 from loop_owner import Loader, receipt_record, runtime, version
 from loop_prepare import logical_sha
+from loop_process import (
+    read_process_identity,
+    require_distinct_process,
+    validate_process_identity,
+)
 
 
 def cold_case(root, protocol, index, admission, case):
     start = clock()
     prior = admission["cases"][case]
-    require(
-        prior["process_id"] != os.getpid(),
-        "cold validation requires a different real process",
-    )
+    process_identity = require_distinct_process(prior.get("process_identity"))
     target = root / case / "cold"
     target.mkdir()
     native, owner = runtime(root, protocol), None
@@ -138,16 +139,23 @@ def cold_case(root, protocol, index, admission, case):
             "final_version": version(owner, case),
             "final_owner_state_sha256": logical_sha(owner),
             "admission_process_id": prior["process_id"],
-            "cold_process_id": os.getpid(),
+            "cold_process_id": process_identity["pid"],
+            "admission_process_identity": prior["process_identity"],
+            "cold_process_identity": process_identity,
             "new_state_targets": 0,
             "timing": elapsed(start),
         }
+        require(
+            read_process_identity() == process_identity,
+            "cold process identity changed",
+        )
         write(target / "RESULT.json", result)
         return result
     finally:
         write(
             target / "COST.json",
             {
+                "process_identity": process_identity,
                 "actual_native_calls": native.calls,
                 "actual_native_ns": native.native_ns,
                 "timing": elapsed(start),
@@ -172,6 +180,18 @@ def cold(root, index_pin, evaluation_pin, admission_pin):
     )
     verify_files(root, evaluation["files"])
     verify_files(root, admission["files"])
+    previous = validate_process_identity(admission.get("process_identity"))
+    require(
+        admission["schema"] == "hepta.native-parameter-owner-admission.v2"
+        and admission["process_id"] == previous["pid"]
+        and all(
+            row.get("process_identity") == previous
+            and row["process_id"] == previous["pid"]
+            for row in admission["cases"].values()
+        ),
+        "sealed admission cases must bind the complete actual process identity",
+    )
+    process_identity = require_distinct_process(previous)
     results = {
         case: cold_case(root, protocol, index, admission, case)
         for case in protocol["cases"]
@@ -181,6 +201,13 @@ def cold(root, index_pin, evaluation_pin, admission_pin):
     pinned(root / "ADMISSION.json", admission_pin)
     verify_files(root, evaluation["files"])
     verify_files(root, admission["files"])
+    require(
+        read_process_identity() == process_identity
+        and all(
+            row["cold_process_identity"] == process_identity for row in results.values()
+        ),
+        "cold cases did not retain the actual stage process identity",
+    )
     files = [
         file_row(root, path)
         for case in protocol["cases"]
@@ -188,13 +215,15 @@ def cold(root, index_pin, evaluation_pin, admission_pin):
         if path.is_file()
     ]
     result = {
-        "schema": "hepta.native-parameter-owner-cold.v1",
+        "schema": "hepta.native-parameter-owner-cold.v2",
         "status": "PASS"
         if all(row["matches_intended_branch"] for row in results.values())
         else "BRANCH_MISMATCH",
         "index_sha256": index_pin,
         "evaluation_sha256": evaluation_pin,
         "admission_sha256": admission_pin,
+        "admission_process_identity": previous,
+        "cold_process_identity": process_identity,
         "cases": results,
         "files": files,
         "actual_native_forward_calls": sum(

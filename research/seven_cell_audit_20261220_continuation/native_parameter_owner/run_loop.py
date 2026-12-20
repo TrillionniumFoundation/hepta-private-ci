@@ -171,7 +171,7 @@ def main():
         "status": "STARTED",
     }
     save(root / (args.stage.upper() + "_ATTEMPT.json"), record)
-    artifacts = None
+    artifacts, process_reader = None, None
     try:
         for directory in (
             HERE,
@@ -184,6 +184,21 @@ def main():
         manifest = artifacts.verify_source(args.source_manifest, args.source_pin)
         record["publication"] = manifest.get(
             "publication", manifest.get("publication_commit")
+        )
+        from loop_process import read_process_identity
+
+        process_reader = read_process_identity
+        record["process_identity"] = process_reader()
+        if record["process_identity"]["pid"] != record["process_id"]:
+            raise ValueError("stage process changed after bootstrap")
+        save(
+            root / (args.stage.upper() + "_PROCESS_IDENTITY.json"),
+            {
+                "stage": args.stage,
+                "source_pin": args.source_pin,
+                "process_identity": record["process_identity"],
+                "status": "SOURCE_VERIFIED_BEFORE_STAGE",
+            },
         )
         if args.stage == "prepare":
             from loop_prepare import prepare
@@ -239,6 +254,21 @@ def main():
                 status="FAIL",
                 postcheck_error=traceback.format_exc(),
                 source_and_external_inputs_unchanged=False,
+            )
+        try:
+            if process_reader is None:
+                raise ValueError(
+                    "no source-verified process identity reader was loaded"
+                )
+            record["final_process_identity"] = process_reader()
+            if record["final_process_identity"] != record.get("process_identity"):
+                raise ValueError("stage process identity changed")
+            record["process_identity_unchanged"] = True
+        except BaseException:  # noqa: BLE001
+            record.update(
+                status="FAIL",
+                process_identity_postcheck_error=traceback.format_exc(),
+                process_identity_unchanged=False,
             )
         record["timing"] = {
             "started_utc": started["utc"],
