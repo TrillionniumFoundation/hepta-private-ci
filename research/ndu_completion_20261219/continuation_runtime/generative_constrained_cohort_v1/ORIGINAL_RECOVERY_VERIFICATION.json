@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.ndu.constrained96-failed-original-retention.v1",
+  "request_id": "ndu-constrained96-ec2b-20261219-v1",
+  "provider_artifacts": [
+    {
+      "name": "ARCHIVE_MANIFEST.json",
+      "path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_constrained_cohort_v1/ARCHIVE_MANIFEST.json",
+      "bytes": 1755,
+      "sha256": "8cc3aa6c40d43227929ad37663bc8fa6d0e81bfbd898ccf36b16d6fb2415a1a9"
+    },
+    {
+      "name": "ORIGINAL_ARTIFACTS_000.tar.gz",
+      "path": "/workspace/scratch/ec2b5fce1984/ndu-runtime-originals/constrained96/ORIGINAL_ARTIFACTS_000.tar.gz",
+      "bytes": 16764,
+      "sha256": "30a94e4901b8a9fc805743708abe18670718d259ee2db7087a55e1d87ff66216"
+    },
+    {
+      "name": "ORIGINAL_ARTIFACTS_001.tar.gz",
+      "path": "/workspace/scratch/ec2b5fce1984/ndu-runtime-originals/constrained96/ORIGINAL_ARTIFACTS_001.tar.gz",
+      "bytes": 2062324,
+      "sha256": "294383522a6dadbcb0452781383da64d8de0bcce11bf5c3cd72a5cb1c5217335"
+    },
+    {
+      "name": "ORIGINAL_ARTIFACTS_002.tar.gz",
+      "path": "/workspace/scratch/ec2b5fce1984/ndu-runtime-originals/constrained96/ORIGINAL_ARTIFACTS_002.tar.gz",
+      "bytes": 83,
+      "sha256": "185ab245a5cab7a17beeabf975a005a155aec7b6f76402a08b7a81a67a9e6a6d"
+    },
+    {
+      "name": "ORIGINAL_ARTIFACTS_003.tar.gz",
+      "path": "/workspace/scratch/ec2b5fce1984/ndu-runtime-originals/constrained96/ORIGINAL_ARTIFACTS_003.tar.gz",
+      "bytes": 83,
+      "sha256": "7e72ad487707077b309aae92b6a9774c16f878d32d6467fc7d422a4bd1612d90"
+    },
+    {
+      "name": "ORIGINAL_ARTIFACTS_004.tar.gz",
+      "path": "/workspace/scratch/ec2b5fce1984/ndu-runtime-originals/constrained96/ORIGINAL_ARTIFACTS_004.tar.gz",
+      "bytes": 83,
+      "sha256": "c8aedcb845ab43efc8cbfd6d0f62edc852fb5817745b916cca96e2283521b4a3"
+    },
+    {
+      "name": "ORIGINAL_ARTIFACTS_005.tar.gz",
+      "path": "/workspace/scratch/ec2b5fce1984/ndu-runtime-originals/constrained96/ORIGINAL_ARTIFACTS_005.tar.gz",
+      "bytes": 83,
+      "sha256": "72e363b0c5a66fb355af3bbfc6f8e2e948c8dab4f841f1fc4cfdc35a7688bfc4"
+    },
+    {
+      "name": "ORIGINAL_ARTIFACTS_006.tar.gz",
+      "path": "/workspace/scratch/ec2b5fce1984/ndu-runtime-originals/constrained96/ORIGINAL_ARTIFACTS_006.tar.gz",
+      "bytes": 83,
+      "sha256": "b8ac922939fcd6a56f81c846d68847615f8b96fb05c7dc2dee9af3ce002dfb18"
+    },
+    {
+      "name": "ORIGINAL_ARTIFACTS_007.tar.gz",
+      "path": "/workspace/scratch/ec2b5fce1984/ndu-runtime-originals/constrained96/ORIGINAL_ARTIFACTS_007.tar.gz",
+      "bytes": 83,
+      "sha256": "da1e3ee205ae5c137b6f21b4ae8257437207a45cde05e8df1329db102407e3f2"
+    },
+    {
+      "name": "OUTPUTS.json",
+      "path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_constrained_cohort_v1/OUTPUTS.json",
+      "bytes": 82,
+      "sha256": "a602f15eb73013a91ead08d90b62f1fd9d90e94685d679eb5ba84a836f9e9706"
+    },
+    {
+      "name": "PREDICTIONS_FIXED_BEFORE_SCORING.json",
+      "path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_constrained_cohort_v1/PREDICTIONS_FIXED_BEFORE_SCORING.json",
+      "bytes": 40,
+      "sha256": "a170932eee64283247bb6e9ca0a28b45be8b6ef88c59039fdb14e44a9c885f7a"
+    },
+    {
+      "name": "RUN_MANIFEST.json",
+      "path": "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/continuation_runtime/generative_constrained_cohort_v1/RUN_MANIFEST.json",
+      "bytes": 16061,
+      "sha256": "a9d034247cf20e88793cd68a1ab77a71801a52c873ecce5c4191c0d96be26979"
+    }
+  ],
+  "all_12_provider_artifacts_complete": true,
+  "all_8_archive_hashes_match": true,
+  "archive_members_verified_against_original_manifest": 13,
+  "archive_002_through_007_members": 0,
+  "original_manifest_itself_sha256": "abd452f2a930a151d5bcac08a085e07763a80d01aa4ac94dfd54d4ecb6a075de",
+  "execution_passed": false,
+  "failure_stage": "tokenizer_admission",
+  "failure": {
+    "bounded_message_urls_redacted": "the fixed no-normalizer BPE contract is required",
+    "frames": [
+      {
+        "file": "frozen_ndu_constrained_cohort.py",
+        "function": "<module>",
+        "line": 184
+      },
+      {
+        "file": "tokenizer_admission.py",
+        "function": "admit_fixed_tokenizer",
+        "line": 179
+      },
+      {
+        "file": "tokenizer_admission.py",
+        "function": "inspect_bytelevel_definition",
+        "line": 55
+      },
+      {
+        "file": "mask_fsa.py",
+        "function": "require",
+        "line": 16
+      }
+    ],
+    "stage": "tokenizer_admission",
+    "type": "ConstraintError"
+  },
+  "dispatch_intents": 0,
+  "synchronized_completed_calls": 0,
+  "output_retained_calls": 0,
+  "uncertain_physical_call_count": 0,
+  "provider_resources_released": true,
+  "release_submit_attempts": 1,
+  "all_model_weights_loading_complete": false,
+  "original_tokenizer_admission_passed": false,
+  "original_cpu_preflight_passed": false,
+  "recovery_is_original_bytes_not_reconstructed": true,
+  "sealed_targets_read": false,
+  "derived_nfc_probe_is_separate": true,
+  "prior_local_reporting_error": {
+    "type": "KeyError",
+    "key": "released",
+    "reason": "First report writer assumed a top-level release field; original collection uses effects.release and receipts.release.phase. No original artifact was modified."
+  }
+}
