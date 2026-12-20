@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 import numpy as np
+from reg_origins import module_map, validate_imports
 
 REL = Path("research/seven_cell_audit_20261220_continuation/learning_regularization")
 BASE = Path("research/seven_cell_audit_20261220_continuation/learning_method")
@@ -122,9 +123,10 @@ def initialize(repo, output, publication):
     pin = write(
         output / "SOURCE_MANIFEST.json",
         {
-            "schema": "hepta.regularization-source.v1",
+            "schema": "hepta.regularization-source.v2",
             "publication_commit": publication,
             "files": files,
+            "modules": module_map(files),
             "protocol_sha256": protocol_pin,
             "study_data_generated": False,
         },
@@ -141,15 +143,27 @@ def load(root, source_pin):
         p = root / "source" / name
         if Path(name).is_absolute() or ".." in Path(name).parts:
             raise ValueError("source-relative path required")
-        if sha(p) != row["sha256"] or p.stat().st_size != row["bytes"]:
+        if (
+            p.is_symlink()
+            or sha(p) != row["sha256"]
+            or p.stat().st_size != row["bytes"]
+        ):
             raise ValueError("source closure changed")
     actual = {
         str(p.relative_to(root / "source"))
         for p in (root / "source").rglob("*")
-        if p.is_file() and p.suffix in (".py", ".json", ".md")
+        if p.is_file()
     }
     if actual != set(manifest["files"]):
         raise ValueError("unindexed source file")
+    if not sys.dont_write_bytecode or any(
+        p.name == "__pycache__" or p.is_symlink() for p in (root / "source").rglob("*")
+    ):
+        raise ValueError(
+            "fresh python -B and a cache-free regular source tree required"
+        )
+    if manifest["modules"] != module_map(manifest["files"]):
+        raise ValueError("source module registry differs")
     p = pinned(root / "PROTOCOL.json", manifest["protocol_sha256"])
     if p != read(root / "source" / REL / "protocol.json"):
         raise ValueError("protocol changed after publication")
@@ -202,16 +216,5 @@ def verify(directory, pin):
     return index
 
 
-def imported_sources(root):
-    source = Path(root).resolve() / "source"
-    rows = {}
-    for name, module in sorted(sys.modules.items()):
-        value = getattr(module, "__file__", None)
-        if value:
-            path = Path(value).resolve()
-            if path.is_relative_to(source) and path.suffix == ".py":
-                rows[name] = {
-                    "path": str(path.relative_to(source)),
-                    "sha256": sha(path),
-                }
-    return rows
+def imported_sources(root, manifest):
+    return validate_imports(root, manifest)

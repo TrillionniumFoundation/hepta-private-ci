@@ -5,10 +5,10 @@ from pathlib import Path
 import numpy as np
 from calibration_core import metrics
 from reg_calibrate import load_profiles
+from reg_cost import generate_panel
 from reg_io import add, arrays, cases, clock, seal, timing, write
 from reg_report import comparison_rows
 from reg_study import load_fits, margin, retain_panel
-from study_data import make_panel
 
 
 def confirm(root, p, source_pin, fit_pin, cal_pin):
@@ -27,21 +27,18 @@ def confirm(root, p, source_pin, fit_pin, cal_pin):
             for task in (0, 1):
                 for family in (0, 1):
                     name = f"task{task}-family{family}"
-                    panel = make_panel(
+                    panel = generate_panel(
                         p,
                         case,
                         "confirmation",
                         task,
                         0,
                         64,
+                        costs,
+                        "confirmation_information",
                         family=family,
                         clock=9,
                         sealed=True,
-                    )
-                    add(
-                        costs,
-                        "information",
-                        {"confirmation_labels": 64, "panel_calls": 1},
                     )
                     descriptor = retain_panel(directory / "panels", name, panel)
                     predictions = {}
@@ -121,7 +118,7 @@ def confirm(root, p, source_pin, fit_pin, cal_pin):
         ]
         report_pin = write(root / "REPORT.json.gz", report)
         body = {
-            "status": "completed",
+            "status": "prepared",
             "source_pin": source_pin,
             "fit_pin": fit_pin,
             "calibration_pin": cal_pin,
@@ -134,7 +131,8 @@ def confirm(root, p, source_pin, fit_pin, cal_pin):
             "primary": report["primary"],
             "native_calls": 0,
         }
-        return write(root / "RESULT.json", body)
+        name = "PROPOSED_RESULT.json"
+        return {"prepared_path": name, "prepared_pin": write(root / name, body)}
     except Exception as error:
         write(
             root / "CONFIRMATION_FAILURE.json",
