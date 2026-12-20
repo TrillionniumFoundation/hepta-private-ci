@@ -108,8 +108,14 @@ fn queued_write_errors_preserve_recovery_and_live_evidence() -> Result<(), Super
         for (publication, recovery) in [
             (QueuedPublication::NotPublished, RecoveryPersistence::Stored),
             (QueuedPublication::Published, RecoveryPersistence::Stored),
-            (QueuedPublication::NotPublished, RecoveryPersistence::Unavailable),
-            (QueuedPublication::Published, RecoveryPersistence::Unavailable),
+            (
+                QueuedPublication::NotPublished,
+                RecoveryPersistence::Unavailable,
+            ),
+            (
+                QueuedPublication::Published,
+                RecoveryPersistence::Unavailable,
+            ),
         ] {
             let RunningGrant {
                 fleet,
@@ -126,49 +132,77 @@ fn queued_write_errors_preserve_recovery_and_live_evidence() -> Result<(), Super
             let mut writes = Vec::new();
             let mut prepared = None;
             let mut journal_at_queue = None;
-            let error = supervisor.apply_production_grant_with_writer(
-                &fleet.first, &operation.grant, &operation.envelope, &operation.verifier,
-                AUTHORITY_EPOCH, NOW_UNIX_SECONDS, now,
-                |run_root, intent| {
-                    writes.push(intent.status);
-                    match intent.status {
-                        SignedIntentStatus::Prepared => {
-                            prepared = Some(intent.clone());
-                            write_intent(run_root, intent)
-                        }
-                        SignedIntentStatus::Queued => {
-                            assert_eq!(control.counts(&fleet.first), (counts.0 + 1, counts.1, counts.2));
-                            let journal = read_release_transaction(run_root)
-                                .expect("read effect journal").expect("effect journal");
-                            assert_eq!(journal.phase, ReleaseTransactionPhase::Draining);
-                            assert_eq!(journal.grant_sha256.as_ref(), Some(operation.grant.digest()));
-                            journal_at_queue = Some(journal);
-                            if let QueuedPublication::Published = publication {
-                                write_intent(run_root, intent)?;
+            let error = supervisor
+                .apply_production_grant_with_writer(
+                    &fleet.first,
+                    &operation.grant,
+                    &operation.envelope,
+                    &operation.verifier,
+                    AUTHORITY_EPOCH,
+                    NOW_UNIX_SECONDS,
+                    now,
+                    |run_root, intent| {
+                        writes.push(intent.status);
+                        match intent.status {
+                            SignedIntentStatus::Prepared => {
+                                prepared = Some(intent.clone());
+                                write_intent(run_root, intent)
                             }
-                            Err(SignedIntentError::Io(std::io::Error::other("queued fixture error")))
+                            SignedIntentStatus::Queued => {
+                                assert_eq!(
+                                    control.counts(&fleet.first),
+                                    (counts.0 + 1, counts.1, counts.2)
+                                );
+                                let journal = read_release_transaction(run_root)
+                                    .expect("read effect journal")
+                                    .expect("effect journal");
+                                assert_eq!(journal.phase, ReleaseTransactionPhase::Draining);
+                                assert_eq!(
+                                    journal.grant_sha256.as_ref(),
+                                    Some(operation.grant.digest())
+                                );
+                                journal_at_queue = Some(journal);
+                                if let QueuedPublication::Published = publication {
+                                    write_intent(run_root, intent)?;
+                                }
+                                Err(SignedIntentError::Io(std::io::Error::other(
+                                    "queued fixture error",
+                                )))
+                            }
+                            SignedIntentStatus::RecoveryRequired => match recovery {
+                                RecoveryPersistence::Stored => write_intent(run_root, intent),
+                                RecoveryPersistence::Unavailable => Err(SignedIntentError::Io(
+                                    std::io::Error::other("recovery fixture error"),
+                                )),
+                            },
+                            SignedIntentStatus::Committed
+                            | SignedIntentStatus::RolledBack
+                            | SignedIntentStatus::Aborted => panic!("unexpected terminal write"),
                         }
-                        SignedIntentStatus::RecoveryRequired => match recovery {
-                            RecoveryPersistence::Stored => write_intent(run_root, intent),
-                            RecoveryPersistence::Unavailable => Err(SignedIntentError::Io(
-                                std::io::Error::other("recovery fixture error"),
-                            )),
-                        },
-                        SignedIntentStatus::Committed
-                        | SignedIntentStatus::RolledBack
-                        | SignedIntentStatus::Aborted => panic!("unexpected terminal write"),
-                    }
-                },
-            ).expect_err("ambiguous queue persistence must not return an accepted receipt");
-            assert!(matches!(error, SupervisorError::SignedMutationIndeterminate(id) if id == fleet.first));
-            assert_eq!(writes, vec![
-                SignedIntentStatus::Prepared, SignedIntentStatus::Queued, SignedIntentStatus::RecoveryRequired,
-            ]);
+                    },
+                )
+                .expect_err("ambiguous queue persistence must not return an accepted receipt");
+            assert!(
+                matches!(error, SupervisorError::SignedMutationIndeterminate(id) if id == fleet.first)
+            );
+            assert_eq!(
+                writes,
+                vec![
+                    SignedIntentStatus::Prepared,
+                    SignedIntentStatus::Queued,
+                    SignedIntentStatus::RecoveryRequired,
+                ]
+            );
             let prepared = prepared.expect("published Prepared intent");
-            let expected_recovery = prepared.with_status(SignedIntentStatus::RecoveryRequired)
+            let expected_recovery = prepared
+                .with_status(SignedIntentStatus::RecoveryRequired)
                 .expect("valid recovery status");
             assert_eq!(
-                supervisor.slots.get(&fleet.first).expect("slot reinserted").signed_intent,
+                supervisor
+                    .slots
+                    .get(&fleet.first)
+                    .expect("slot reinserted")
+                    .signed_intent,
                 Some(expected_recovery),
             );
             let durable_status = match (publication, recovery) {
@@ -176,12 +210,20 @@ fn queued_write_errors_preserve_recovery_and_live_evidence() -> Result<(), Super
                     QueuedPublication::NotPublished | QueuedPublication::Published,
                     RecoveryPersistence::Stored,
                 ) => SignedIntentStatus::RecoveryRequired,
-                (QueuedPublication::NotPublished, RecoveryPersistence::Unavailable) => SignedIntentStatus::Prepared,
-                (QueuedPublication::Published, RecoveryPersistence::Unavailable) => SignedIntentStatus::Queued,
+                (QueuedPublication::NotPublished, RecoveryPersistence::Unavailable) => {
+                    SignedIntentStatus::Prepared
+                }
+                (QueuedPublication::Published, RecoveryPersistence::Unavailable) => {
+                    SignedIntentStatus::Queued
+                }
             };
             assert_eq!(
                 read_intent(record.layout.run_root()).expect("read retained intent"),
-                Some(prepared.with_status(durable_status).expect("expected durable status")),
+                Some(
+                    prepared
+                        .with_status(durable_status)
+                        .expect("expected durable status")
+                ),
             );
             assert!(supervisor.production_recovery_required(&fleet.first)?);
             assert!(supervisor.any_production_recovery_required());
@@ -191,13 +233,29 @@ fn queued_write_errors_preserve_recovery_and_live_evidence() -> Result<(), Super
             );
             let after = supervisor.snapshot(&fleet.first).expect("slot snapshot");
             assert_eq!(
-                (after.control_revision, after.process_system_id, after.active_release,
-                 after.runtime_phase, after.release_change_pending),
-                (before.control_revision + 1, before.process_system_id, before.active_release,
-                 Some(ControlRuntimePhase::Draining), true),
+                (
+                    after.control_revision,
+                    after.process_system_id,
+                    after.active_release,
+                    after.runtime_phase,
+                    after.release_change_pending
+                ),
+                (
+                    before.control_revision + 1,
+                    before.process_system_id,
+                    before.active_release,
+                    Some(ControlRuntimePhase::Draining),
+                    true
+                ),
             );
-            assert_eq!(supervisor.record(&fleet.first)?.lifecycle.lifecycle, AgentLifecycle::Draining);
-            assert_eq!(control.counts(&fleet.first), (counts.0 + 1, counts.1, counts.2));
+            assert_eq!(
+                supervisor.record(&fleet.first)?.lifecycle.lifecycle,
+                AgentLifecycle::Draining
+            );
+            assert_eq!(
+                control.counts(&fleet.first),
+                (counts.0 + 1, counts.1, counts.2)
+            );
             assert_eq!(control.spawn_count(&fleet.first), spawns);
             assert_eq!(supervisor.snapshot(&fleet.second), Some(peer));
         }
@@ -206,16 +264,26 @@ fn queued_write_errors_preserve_recovery_and_live_evidence() -> Result<(), Super
 }
 
 #[test]
-fn prepared_write_errors_preserve_recovery_without_starting_lifecycle() -> Result<(), SupervisorError> {
+fn prepared_write_errors_preserve_recovery_without_starting_lifecycle()
+-> Result<(), SupervisorError> {
     for transition in [
         H7H89ProductionTransition::Upgrade,
         H7H89ProductionTransition::Rollback,
     ] {
         for (publication, recovery) in [
-            (PreparedPublication::NotPublished, RecoveryPersistence::Stored),
+            (
+                PreparedPublication::NotPublished,
+                RecoveryPersistence::Stored,
+            ),
             (PreparedPublication::Published, RecoveryPersistence::Stored),
-            (PreparedPublication::NotPublished, RecoveryPersistence::Unavailable),
-            (PreparedPublication::Published, RecoveryPersistence::Unavailable),
+            (
+                PreparedPublication::NotPublished,
+                RecoveryPersistence::Unavailable,
+            ),
+            (
+                PreparedPublication::Published,
+                RecoveryPersistence::Unavailable,
+            ),
         ] {
             let RunningGrant {
                 fleet,
@@ -276,7 +344,10 @@ fn prepared_write_errors_preserve_recovery_without_starting_lifecycle() -> Resul
             );
             assert_eq!(
                 writes,
-                vec![SignedIntentStatus::Prepared, SignedIntentStatus::RecoveryRequired],
+                vec![
+                    SignedIntentStatus::Prepared,
+                    SignedIntentStatus::RecoveryRequired
+                ],
             );
             let prepared = prepared.expect("attempted Prepared intent");
             let expected_recovery = Some(
@@ -285,7 +356,11 @@ fn prepared_write_errors_preserve_recovery_without_starting_lifecycle() -> Resul
                     .expect("valid recovery status"),
             );
             assert_eq!(
-                supervisor.slots.get(&fleet.first).expect("reinserted slot").signed_intent,
+                supervisor
+                    .slots
+                    .get(&fleet.first)
+                    .expect("reinserted slot")
+                    .signed_intent,
                 expected_recovery,
             );
             let durable_intent = match (publication, recovery) {
@@ -328,8 +403,11 @@ fn prepared_write_errors_preserve_recovery_without_starting_lifecycle() -> Resul
                 .clone()
                 .expect("retained active release");
             let target_id = ReleaseId::parse(operation.grant.target_release.clone())?;
-            let target =
-                AgentRelease::try_from(supervisor.registry.resolve_release(&fleet.first, &target_id)?)?;
+            let target = AgentRelease::try_from(
+                supervisor
+                    .registry
+                    .resolve_release(&fleet.first, &target_id)?,
+            )?;
             let retry = signed_operation(&supervisor, &fleet.first, &source, &target, transition)?;
             let retry_error = supervisor
                 .apply_production_grant_with_writer(
@@ -352,7 +430,8 @@ fn prepared_write_errors_preserve_recovery_without_starting_lifecycle() -> Resul
                 durable_intent,
             );
             assert_eq!(
-                read_release_transaction(record.layout.run_root()).expect("journal after blocked retry"),
+                read_release_transaction(record.layout.run_root())
+                    .expect("journal after blocked retry"),
                 before_journal,
             );
             assert_eq!(control.counts(&fleet.first), counts);
@@ -372,11 +451,16 @@ fn prepared_write_errors_preserve_recovery_without_starting_lifecycle() -> Resul
                     expected_recovery,
                 );
                 assert_eq!(
-                    recovered.slots.get(&fleet.first).expect("recovered slot").signed_intent,
+                    recovered
+                        .slots
+                        .get(&fleet.first)
+                        .expect("recovered slot")
+                        .signed_intent,
                     expected_recovery,
                 );
                 assert_eq!(
-                    read_release_transaction(record.layout.run_root()).expect("cold retained journal"),
+                    read_release_transaction(record.layout.run_root())
+                        .expect("cold retained journal"),
                     before_journal,
                 );
             }
@@ -386,7 +470,8 @@ fn prepared_write_errors_preserve_recovery_without_starting_lifecycle() -> Resul
 }
 
 #[test]
-fn authority_rejection_before_the_writer_preserves_pre_admission_state() -> Result<(), SupervisorError> {
+fn authority_rejection_before_the_writer_preserves_pre_admission_state()
+-> Result<(), SupervisorError> {
     for transition in [
         H7H89ProductionTransition::Upgrade,
         H7H89ProductionTransition::Rollback,
@@ -419,7 +504,10 @@ fn authority_rejection_before_the_writer_preserves_pre_admission_state() -> Resu
         assert!(matches!(error, SupervisorError::ProductionAuthority(_)));
         assert_eq!(supervisor.snapshot(&fleet.first), Some(before));
         assert_eq!(supervisor.record(&fleet.first)?.lifecycle, record.lifecycle);
-        assert_eq!(read_intent(record.layout.run_root()).expect("retained intent"), before_intent);
+        assert_eq!(
+            read_intent(record.layout.run_root()).expect("retained intent"),
+            before_intent
+        );
         assert_eq!(
             read_release_transaction(record.layout.run_root()).expect("retained journal"),
             before_journal,
@@ -441,39 +529,68 @@ fn revalidation_after_admission_keeps_the_recovery_boundary() -> Result<(), Supe
     } = running_grant(H7H89ProductionTransition::Upgrade)?;
     let before = supervisor.snapshot(&fleet.first).expect("running snapshot");
     let record = supervisor.record(&fleet.first)?;
-    let before_journal = read_release_transaction(record.layout.run_root()).expect("original journal");
+    let before_journal =
+        read_release_transaction(record.layout.run_root()).expect("original journal");
     let counts = control.counts(&fleet.first);
     let mut writes = Vec::new();
-    let error = supervisor.apply_production_grant_with_writer(
-        &fleet.first, &operation.grant, &operation.envelope, &operation.verifier,
-        AUTHORITY_EPOCH, NOW_UNIX_SECONDS, now,
-        |run_root, intent| {
-            writes.push(intent.status);
-            write_intent(run_root, intent)?;
-            if intent.status == SignedIntentStatus::Prepared {
-                fleet.registry.compare_and_transition(
-                    &fleet.first, record.lifecycle.generation, AgentLifecycle::Draining,
-                ).expect("ordinary competing lifecycle transition");
-            }
-            Ok(())
-        },
-    ).expect_err("post-admission revalidation does not erase the admitted intent");
+    let error = supervisor
+        .apply_production_grant_with_writer(
+            &fleet.first,
+            &operation.grant,
+            &operation.envelope,
+            &operation.verifier,
+            AUTHORITY_EPOCH,
+            NOW_UNIX_SECONDS,
+            now,
+            |run_root, intent| {
+                writes.push(intent.status);
+                write_intent(run_root, intent)?;
+                if intent.status == SignedIntentStatus::Prepared {
+                    fleet
+                        .registry
+                        .compare_and_transition(
+                            &fleet.first,
+                            record.lifecycle.generation,
+                            AgentLifecycle::Draining,
+                        )
+                        .expect("ordinary competing lifecycle transition");
+                }
+                Ok(())
+            },
+        )
+        .expect_err("post-admission revalidation does not erase the admitted intent");
     assert!(matches!(error, SupervisorError::SignedMutationIndeterminate(id) if id == fleet.first));
-    assert_eq!(writes, vec![SignedIntentStatus::Prepared, SignedIntentStatus::RecoveryRequired]);
+    assert_eq!(
+        writes,
+        vec![
+            SignedIntentStatus::Prepared,
+            SignedIntentStatus::RecoveryRequired
+        ]
+    );
     assert!(supervisor.production_recovery_required(&fleet.first)?);
-    let durable = read_intent(record.layout.run_root()).expect("read recovery").expect("recovery");
+    let durable = read_intent(record.layout.run_root())
+        .expect("read recovery")
+        .expect("recovery");
     assert_eq!(durable.status, SignedIntentStatus::RecoveryRequired);
     assert_eq!(
-        supervisor.slots.get(&fleet.first).expect("slot reinserted").signed_intent,
+        supervisor
+            .slots
+            .get(&fleet.first)
+            .expect("slot reinserted")
+            .signed_intent,
         Some(durable),
     );
     let after = supervisor.snapshot(&fleet.first).expect("retained slot");
     let mut expected = before;
     expected.control_revision += 1;
     assert_eq!(after, expected);
-    assert_eq!(supervisor.record(&fleet.first)?.lifecycle.lifecycle, AgentLifecycle::Draining);
     assert_eq!(
-        read_release_transaction(record.layout.run_root()).expect("retained journal"), before_journal,
+        supervisor.record(&fleet.first)?.lifecycle.lifecycle,
+        AgentLifecycle::Draining
+    );
+    assert_eq!(
+        read_release_transaction(record.layout.run_root()).expect("retained journal"),
+        before_journal,
     );
     assert_eq!(control.counts(&fleet.first), counts);
     Ok(())

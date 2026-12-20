@@ -64,7 +64,9 @@ fn signed_operation(
         Sha256Digest::for_bytes(b"signed-grant-fixture-fence"),
     )
     .expect("valid trajectory event");
-    runtime.append_trajectory_event(event).expect("append event");
+    runtime
+        .append_trajectory_event(event)
+        .expect("append event");
     runtime
         .evaluate_trajectory("signed-grant-trajectory")
         .expect("evaluate trajectory");
@@ -261,9 +263,14 @@ fn signed_upgrade_and_rollback_use_the_owned_slot() -> Result<(), SupervisorErro
                 .phase,
             expected_phase
         );
-        let terminal = supervisor.snapshot(&fleet.first).expect("terminal snapshot");
+        let terminal = supervisor
+            .snapshot(&fleet.first)
+            .expect("terminal snapshot");
         assert_eq!(terminal.active_release.as_deref(), Some(target.identity()));
-        assert_eq!(terminal.previous_release.as_deref(), Some(source.identity()));
+        assert_eq!(
+            terminal.previous_release.as_deref(),
+            Some(source.identity())
+        );
         assert!(!terminal.release_change_pending);
     }
 
@@ -375,7 +382,11 @@ fn signed_grant_retains_preflight_rejections_before_intent() -> Result<(), Super
                     .generation += 1;
             }
             PreflightBlock::MissingRuntime => {
-                supervisor.slots.get_mut(&fleet.first).expect("slot").runtime = None;
+                supervisor
+                    .slots
+                    .get_mut(&fleet.first)
+                    .expect("slot")
+                    .runtime = None;
             }
         }
         let operation = signed_operation(
@@ -430,10 +441,16 @@ fn signed_grant_retains_preflight_rejections_before_intent() -> Result<(), Super
             supervisor.record(&fleet.first)?.lifecycle.generation,
             record_before.lifecycle.generation
         );
-        assert!(supervisor.production_mutation_state(&fleet.first)?.is_none());
-        assert!(read_intent(record_before.layout.run_root())
-            .expect("read absent intent")
-            .is_none());
+        assert!(
+            supervisor
+                .production_mutation_state(&fleet.first)?
+                .is_none()
+        );
+        assert!(
+            read_intent(record_before.layout.run_root())
+                .expect("read absent intent")
+                .is_none()
+        );
         assert_eq!(
             read_release_transaction(record_before.layout.run_root()).expect("unchanged journal"),
             journal_before

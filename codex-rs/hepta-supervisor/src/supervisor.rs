@@ -591,10 +591,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         expected_authority_epoch: u64,
         now_unix_seconds: u64,
         now: Instant,
-        mut persist_intent: impl FnMut(
-            &Path,
-            &SignedSupervisorIntent,
-        ) -> Result<(), SignedIntentError>,
+        mut persist_intent: impl FnMut(&Path, &SignedSupervisorIntent) -> Result<(), SignedIntentError>,
     ) -> Result<ProductionMutationReceipt, SupervisorError> {
         self.with_slot(agent_id, |supervisor, slot| {
             crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
@@ -633,8 +630,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                     now_unix_seconds,
                 )
                 .map_err(|error| SupervisorError::ProductionAuthority(error.to_string()))?;
-            let transition_target =
-                supervisor.refresh_release_for_transition(agent_id, &target)?;
+            let transition_target = supervisor.refresh_release_for_transition(agent_id, &target)?;
             let transition_record = supervisor.record(agent_id)?;
             Self::preflight_upgrade_for_slot(
                 agent_id,
