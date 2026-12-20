@@ -24,8 +24,6 @@ jobs:
       TESTED_SHA: ${{ github.sha }}
       BASE_SHA: "5294d3be9e7344a47bc346810c97cbf3241a9b62"
       HEPTA_CI_LANE: source-head
-      QUAL_ROOT: ${{ runner.temp }}/neuron-feature-v2-${{ github.run_id }}-${{ github.run_attempt }}
-      CARGO_TARGET_DIR: ${{ runner.temp }}/neuron-feature-v2-${{ github.run_id }}-${{ github.run_attempt }}-target
       CARGO_BUILD_JOBS: "2"
       CARGO_TERM_COLOR: never
       RUST_BACKTRACE: "1"
@@ -35,8 +33,16 @@ jobs:
         timeout-minutes: 10
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
+
+      - name: Define isolated qualification paths
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          set -euo pipefail
+          qualification_root="${RUNNER_TEMP}/neuron-feature-v2-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          printf 'QUAL_ROOT=%s\nCARGO_TARGET_DIR=%s-target\n' "$qualification_root" "$qualification_root" >> "$GITHUB_ENV"
 
       - name: Bind complete exact source and create the one-invocation owner
         timeout-minutes: 3
@@ -69,6 +75,10 @@ jobs:
           BASE = "5294d3be9e7344a47bc346810c97cbf3241a9b62"
           
           BASE_TREE = "ad4c7a88dcef0c4fc375ddbdf459c049a1c60c25"
+          
+          EXPECTED_PARENT = "2aa50941a14eed2b5179cc484379a8273c858d95"
+          
+          EXPECTED_PARENT_TREE = "170b34030f5656ba43a46c290d5fec8637d2f894"
           
           BRANCH = "experiment/neuron-feature-v2-worker-v123"
           
@@ -327,8 +337,12 @@ jobs:
               tree = git(root, "rev-parse", "HEAD^{tree}")
               parents = git(root, "show", "-s", "--format=%P", "HEAD").split()
               need(re.fullmatch(r"[0-9a-f]{40}", head) is not None, "invalid HEAD")
-              need(head == os.environ["SOURCE_SHA"] and parents == [BASE],
-                   "not the one-source-commit child of fixed base")
+              need(head == os.environ["SOURCE_SHA"] and parents == [EXPECTED_PARENT],
+                   "not the one-source-commit child of fixed predecessor")
+              need(git(root, "rev-parse", EXPECTED_PARENT + "^{tree}") == EXPECTED_PARENT_TREE,
+                   "predecessor tree differs")
+              need(git(root, "show", "-s", "--format=%P", EXPECTED_PARENT).split() == [BASE],
+                   "predecessor is not the one-source-commit child of fixed base")
               need(git(root, "rev-parse", BASE + "^{tree}") == BASE_TREE, "base tree differs")
               need(not git(root, "status", "--porcelain", "--untracked-files=normal"),
                    "source checkout is dirty")
@@ -357,9 +371,10 @@ jobs:
               return {
                   "commit": head, "tree": tree, "parents": parents,
                   "base_commit": BASE, "base_tree": BASE_TREE,
+                  "expected_parent": EXPECTED_PARENT, "expected_parent_tree": EXPECTED_PARENT_TREE,
                   "changed_paths": sorted(changed), "bound_leaves": leaves,
                   "workflow": workflow, "git_clean": True,
-                  "whole_checkout_binding": "fresh full Git checkout; one parent; exact five-path delta",
+                  "whole_checkout_binding": "fresh full Git checkout; fixed parent and grandparent; exact five-path delta",
               }
           
           
@@ -454,7 +469,7 @@ jobs:
                    "original command identity differs")
               expected_git = {
                   "commit": original_identity["commit"], "tree": original_identity["tree"],
-                  "parents": [BASE], "dirty": False,
+                  "parents": [EXPECTED_PARENT], "dirty": False,
               }
               need(value["before"] == value["after"] == expected_git,
                    "original command changed Git identity")
@@ -674,7 +689,7 @@ jobs:
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
         with:
           name: hepta-typed-v2-source-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ env.QUAL_ROOT }}/
+          path: ${{ runner.temp }}/neuron-feature-v2-${{ github.run_id }}-${{ github.run_attempt }}/
           if-no-files-found: error
           retention-days: 7
           compression-level: 6
