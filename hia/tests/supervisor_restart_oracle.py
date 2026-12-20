@@ -17,13 +17,16 @@ def source():
     assert (len(raw), digest(raw)) == (manifest["bytes"], manifest["sha256"])
     assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == manifest["git_blob"]
     text = raw.decode()
-    start = text.index("    if state.schema_version != RESTART_BUDGET_SCHEMA_VERSION")
+    start = text.index("fn validate_state(")
+    end = text.index("\nfn claim_restart_at(", start)
+    validation = text[start:end]
+    start = text.index("    validate_state(&state, maximum_attempts, now_ms)?;")
     end = text.index("    state.pending = true;", start)
     claim = text[start:end]
     start = text.index("fn backoff_for(")
     end = text.index("\nfn read_restart_budget", start)
     backoff = text[start:end]
-    for name, block in (("claim", claim), ("backoff", backoff)):
+    for name, block in (("validate_state", validation), ("claim", claim), ("backoff", backoff)):
         assert {"bytes": len(block.encode()), "sha256": digest(block.encode())} == manifest["blocks"][name]
     generated = '''use std::io::{self, BufRead};
 use std::time::Duration;
@@ -34,10 +37,12 @@ struct RestartBudgetState {
     schema_version: u32, window_started_unix_ms: u64, attempts: u32,
     pending: bool, next_eligible_unix_ms: u64,
 }
-struct RestartClaim { attempt: u32, backoff: Duration }
+struct RestartClaim { attempt: u32, backoff: Duration, window_started_unix_ms: u64 }
+''' + validation + '''
 fn original_claim(state: &mut RestartBudgetState, maximum_attempts: u32,
     now_ms: u64, window_ms: u64) -> Result<RestartClaim, RestartBudgetError> {
-''' + claim + '''    Ok(RestartClaim { attempt: state.attempts, backoff: Duration::ZERO })
+''' + claim + '''    Ok(RestartClaim { attempt: state.attempts, backoff: Duration::ZERO,
+        window_started_unix_ms: state.window_started_unix_ms })
 }
 ''' + backoff + MAIN
     return generated, manifest
