@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Prepare one new fixed checkout and run the authorized scoped fmt/fix once.
+
+This is preparation, not test execution. It does not modify the old checkout.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+
+BASE_COMMIT = "33136ec68171a7a074135ac307884652deda8ee6"
+BASE_TREE = "f13a41c519659c42c23bb6c3d8a63e71a83776ab"
+COMMIT = "48964c3c2ae8bf56b2996ece042beb378bd0935d"
+TREE = "8c943dad8fd69ac1a3c1a8b422d57121de2d5589"
+PACK_SHA = "402e701f8d70465ec3d298a7409a5cff675dd5ae4ec5109ca5af507095920b4c"
+PACK_BYTES = 1270885
+LOCK_SHA = "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997"
+OLD_ROOT = Path("<OLD_RUN_ROOT>")
+OLD = OLD_ROOT / "worktree"
+ROOT = Path("<PREPARATION_ROOT>")
+WORK = ROOT / "worktree"
+TARGET = Path("<CARGO_TARGET_DIR>")
+PACK = OLD_ROOT / "source_48964_from_331_402e701f_exact.pack"
+SCOPES = ("hepta-infer-core", "hepta-infer-worker-host", "hepta-neuron", "hepta-ndu", "hepta-agentd")
+EXTRA = {"AGENTS.md", "justfile", "scripts/run-nextest.py", "scripts/just-shell.py", "scripts/format.py", "codex-rs/Cargo.lock", "codex-rs/Cargo.toml", "codex-rs/rust-toolchain.toml", "codex-rs/rustfmt.toml", "codex-rs/.cargo/config.toml", "codex-rs/.config/nextest.toml"}
+
+
+def identity(path):
+    with path.open("rb") as f:
+        before = os.fstat(f.fileno())
+        digest = hashlib.sha256()
+        while chunk := f.read(1048576):
+            digest.update(chunk)
+        after = os.fstat(f.fileno())
+    assert (before.st_ino, before.st_size, before.st_mtime_ns) == (after.st_ino, after.st_size, after.st_mtime_ns), str(path)
+    return {"bytes": after.st_size, "sha256": digest.hexdigest()}
+
+
+def git(where, *args):
+    return subprocess.check_output(["git", *args], cwd=where, text=True).strip()
+
+
+def git_identity(where):
+    return {"head": git(where, "rev-parse", "HEAD"), "tree": git(where, "rev-parse", "HEAD^{tree}"), "status": git(where, "status", "--porcelain=v1", "--untracked-files=normal")}
+
+
+def save(path, data):
+    payload = (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
+    with path.open("xb") as f:
+        f.write(payload)
+    path.chmod(0o600)
+    return identity(path)
+
+
+def manifest(where):
+    paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=where).decode().split("\0")
+    prefixes = tuple("codex-rs/" + name + "/" for name in SCOPES)
+    files = [{"path": p, **identity(where / p)} for p in sorted(paths) if p and (p in EXTRA or p.startswith(prefixes))]
+    return {"source": git_identity(where), "files": files}
+
+
+def main():
+    os.umask(0o077)
+    assert not ROOT.exists(), "new checkout root must not exist"
+    assert Path(os.environ["CARGO_TARGET_DIR"]) == TARGET
+    pack = identity(PACK)
+    assert pack == {"bytes": PACK_BYTES, "sha256": PACK_SHA}
+    old_before = git_identity(OLD)
+    assert old_before == {"head": BASE_COMMIT, "tree": BASE_TREE, "status": ""}
+    ROOT.mkdir(mode=0o700)
+    result = {"source_commit": COMMIT, "source_tree": TREE, "pack": pack, "old_checkout_before": old_before, "steps": [], "tests_executed": False, "helper_build_executed": False, "new_checkout": str(WORK), "shared_target": str(TARGET), "scope": ["codex-hepta-infer-core", "codex-hepta-infer-worker-host", "codex-hepta-agentd"], "driver": identity(Path(__file__))}
+    code = 1
+
+    def step(name, args, cwd, stdin=None):
+        record = {"name": name, "argv": list(args), "cwd": str(cwd), "started_unix_ns": time.time_ns()}
+        print(json.dumps({"step_start": record}), flush=True)
+        start = time.monotonic()
+        try:
+            record["returncode"] = subprocess.call(args, cwd=cwd, stdin=stdin)
+        finally:
+            record["elapsed_seconds"] = time.monotonic() - start
+            record["finished_unix_ns"] = time.time_ns()
+            result["steps"].append(record)
+            print(json.dumps({"step_end": record}), flush=True)
+        if record["returncode"] != 0:
+            raise subprocess.CalledProcessError(record["returncode"], args)
+
+    try:
+        step("local_shared_clone", ["git", "clone", "--shared", "--no-checkout", str(OLD), str(WORK)], ROOT)
+        with PACK.open("rb") as stream:
+            step("strict_exact_pack_import", ["git", "index-pack", "--strict", "--stdin"], WORK, stream)
+        step("fixed_detached_checkout", ["git", "checkout", "--detach", COMMIT], WORK)
+        assert git_identity(WORK) == {"head": COMMIT, "tree": TREE, "status": ""}
+        assert identity(WORK / "codex-rs/Cargo.lock")["sha256"] == LOCK_SHA
+        result["preflight_manifest"] = save(ROOT / "PREPARATION_SOURCE_BEFORE.json", manifest(WORK))
+        just = shutil.which("just")
+        assert just is not None
+        step("initial_scoped_just_fmt", [just, "fmt", "--base", BASE_COMMIT], WORK / "codex-rs")
+        step("three_package_just_fix", [just, "fix", "-p", "codex-hepta-infer-core", "-p", "codex-hepta-infer-worker-host", "-p", "codex-hepta-agentd"], WORK / "codex-rs")
+        step("final_scoped_just_fmt", [just, "fmt", "--base", BASE_COMMIT], WORK / "codex-rs")
+        step("patch_whitespace_check", ["git", "diff", "--check", COMMIT], WORK)
+        code = 0
+    except subprocess.CalledProcessError as exc:
+        result["preparation_failure"] = {"kind": type(exc).__name__, "returncode": exc.returncode, "argv": exc.cmd}
+        code = exc.returncode if exc.returncode > 0 else 1
+        traceback.print_exc()
+    except Exception as exc:
+        result["preparation_failure"] = {"kind": type(exc).__name__, "message": str(exc)}
+        traceback.print_exc()
+    finally:
+        if (WORK / ".git").exists():
+            patch = subprocess.check_output(["git", "diff", "--binary", COMMIT], cwd=WORK)
+            path = ROOT / "PREPARATION_FIX_FMT.patch"
+            with path.open("xb") as f:
+                f.write(patch)
+            path.chmod(0o600)
+            result["patch"] = identity(path)
+            result["postflight_manifest"] = save(ROOT / "PREPARATION_SOURCE_AFTER.json", manifest(WORK))
+            result["changed_paths"] = git(WORK, "diff", "--name-only", COMMIT).splitlines()
+            result["cargo_lock_sha256_after"] = identity(WORK / "codex-rs/Cargo.lock")["sha256"]
+        result["old_checkout_after"] = git_identity(OLD)
+        result["old_checkout_identity_unchanged"] = result["old_checkout_after"] == old_before
+        result["driver_exit_code"] = code
+        result["finished_unix_ns"] = time.time_ns()
+        save(ROOT / "PREPARATION_RESULT.json", result)
+        print(json.dumps(result, sort_keys=True), flush=True)
+    return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

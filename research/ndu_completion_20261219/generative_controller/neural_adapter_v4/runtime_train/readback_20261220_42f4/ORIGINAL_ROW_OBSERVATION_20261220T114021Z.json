@@ -1,0 +1,145 @@
+{
+  "business_mutation": false,
+  "business_request_id": "ndu-adapter-train-cbdf-20261219-v4",
+  "effects": {
+    "allocate": {
+      "at": "2026-12-20T05:33:34.966102+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-20T05:33:49.519258+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-20T05:34:10.810176+00:00",
+      "error_code": "DISPATCH_LEDGER_INVALID",
+      "status": "unknown"
+    }
+  },
+  "expected_artifact_count": 24,
+  "immutable_mode": false,
+  "last_events": [
+    {
+      "at": "2026-12-20T05:34:10.810205+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-20T05:35:06.534811+00:00",
+      "error_code": "DISPATCH_LEDGER_INVALID",
+      "event": "effect_response_unconfirmed",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-20T05:35:06.562913+00:00",
+      "error_code": "DISPATCH_LEDGER_INVALID",
+      "event": "execution_needs_observation"
+    },
+    {
+      "at": "2026-12-20T05:35:17.598783+00:00",
+      "event": "original_local_submit_key_observed"
+    },
+    {
+      "at": "2026-12-20T05:35:17.644408+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-20T05:39:09.390651+00:00",
+      "event": "observed_original_binding"
+    }
+  ],
+  "matched_row": true,
+  "model_calls": 0,
+  "observed_end_utc": "2026-12-20T11:40:21.275430+00:00",
+  "observed_start_utc": "2026-12-20T11:40:21.251786+00:00",
+  "only_original_request_queried": true,
+  "original_identity_verified": true,
+  "outcome": {},
+  "outputs": {
+    "eligible_checkpoint_validation_performed": false,
+    "metadata_entries": [],
+    "metadata_scan_complete": true,
+    "present": false,
+    "representation_type": "NoneType"
+  },
+  "parameterized_query": "SELECT data FROM jobs WHERE request_id = ?",
+  "passed": true,
+  "provider_API_calls": 0,
+  "provider_bindings": {
+    "allocate": {
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "endpoint_sha256": "159ec75e116df9ed0ca0bab503f126bfa124ffa70e021d0b5ded5c8e3e5cca44",
+      "kernel_id_sha256": "23aa3a7d15ee42b6d6f682d4f2af0ccc443e5ec6d5932613aa888fee933e0310",
+      "kernel_submit_attempts": 1,
+      "key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+      "owned_kernel": true,
+      "owned_runtime": true,
+      "phase": "bound",
+      "profile_hash": "44e7ffb3510934fecc52a8ac19edbf9e03996c5e4cfb0d9d75ed3ad5aba2519a",
+      "runtime_submit_attempts": 1,
+      "updated_at": "2026-12-20T05:35:14.236153+00:00"
+    },
+    "bind": {
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "endpoint_sha256": "159ec75e116df9ed0ca0bab503f126bfa124ffa70e021d0b5ded5c8e3e5cca44",
+      "kernel_id_sha256": "23aa3a7d15ee42b6d6f682d4f2af0ccc443e5ec6d5932613aa888fee933e0310",
+      "kernel_submit_attempts": 1,
+      "key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+      "owned_kernel": true,
+      "owned_runtime": true,
+      "phase": "bound",
+      "profile_hash": "44e7ffb3510934fecc52a8ac19edbf9e03996c5e4cfb0d9d75ed3ad5aba2519a",
+      "runtime_submit_attempts": 1,
+      "updated_at": "2026-12-20T05:35:14.236153+00:00"
+    },
+    "provision_observation": {
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "endpoint_sha256": "159ec75e116df9ed0ca0bab503f126bfa124ffa70e021d0b5ded5c8e3e5cca44",
+      "kernel_id_sha256": "23aa3a7d15ee42b6d6f682d4f2af0ccc443e5ec6d5932613aa888fee933e0310",
+      "kernel_submit_attempts": 1,
+      "key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+      "owned_kernel": true,
+      "owned_runtime": true,
+      "phase": "bound",
+      "profile_hash": "44e7ffb3510934fecc52a8ac19edbf9e03996c5e4cfb0d9d75ed3ad5aba2519a",
+      "runtime_submit_attempts": 1,
+      "updated_at": "2026-12-20T05:35:14.236153+00:00"
+    }
+  },
+  "provision_key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+  "query_only": 1,
+  "raw_row_bytes": 6073,
+  "raw_row_sha256": "b6d109244df5a515b4313e1e202ac5a642c710394df1d01979a3ed669c597f9e",
+  "schema": "hepta.ndu.original-v4-readonly-row.v1",
+  "sqlite_version": "3.46.1",
+  "state": {
+    "account": "<ACCOUNT_ALIAS>",
+    "created_at": "2026-12-20T05:32:33.406453+00:00",
+    "last_error": "DISPATCH_LEDGER_INVALID",
+    "observation_error": "BOOTSTRAP_OPERATION_FAILED",
+    "provider": "colab",
+    "state": "RECONCILIATION_REQUIRED",
+    "updated_at": "2026-12-20T05:39:09.390622+00:00"
+  },
+  "submit_lookup": {
+    "absence_verified": true,
+    "found": false,
+    "idempotency_key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+    "ledger_present": true,
+    "profile_hash": "44e7ffb3510934fecc52a8ac19edbf9e03996c5e4cfb0d9d75ed3ad5aba2519a"
+  },
+  "uri_mode": "ro",
+  "wall_seconds": 0.023659962927922606
+}

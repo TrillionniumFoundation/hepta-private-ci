@@ -1,4 +1,6 @@
-# 原 v4 云身份的只读回查：新单行观察仍未获得结果
+# 原 v4 云身份的只读回查：连接恢复后的业务行观察
+
+**更新至 2026-12-20 11:40 UTC：** 新的独立只读观察已读到原业务行；controller 记录仍为 `RECONCILIATION_REQUIRED`，更新时间仍是 05:39 UTC。原 observer 的历史执行继续 unknown，provider 的实际训练、费用及释放尚未取得权威终态。下文各历史观察按当时证据保留，最新结果见末节。
 
 本目录只核对原训练业务 `ndu-adapter-train-cbdf-20261219-v4` 及其原 provision key `hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632`。它与小随机 Qwen CPU 资格是不同工作；CPU 通过不改变这里的云业务状态。
 
@@ -50,3 +52,15 @@ SELECT data FROM jobs WHERE request_id = ?
 2026-12-20 **10:31:12.499 UTC**，仅对同一个 observer 各执行一次 status/read。两项分别于 **10:31:37.783 / 10:31:37.751 UTC** 返回 `INVALID_ARGUMENT` / `connection_closed`。完整原工具表示已独立保存，派生身份与错误类别见 [第四次回读](FOLLOWUP_SAME_OBSERVER_20261220T103112Z.json)。
 
 仍未获得原业务行或权威终态。原训练的实际执行、checkpoint、费用与释放继续未知；本次没有启动 observer 或任何 provision、submit、reconcile、release。连接关闭不改变原业务历史状态，后续回读已停止。
+
+## 主机恢复后的原业务行读取
+
+2026-12-20 11:38 UTC，配置宿主 `rog` 的固定只读健康检查返回 authenticated/reachable。随后对原 `1a292899d7e-774e-bd35` 各作一次 status/read，均返回其绑定 job 目录的 `FileNotFoundError`。旧 observer 没有因此变成已成功或未执行；原历史不确定性继续保留。
+
+基于可达性恢复和旧回读目录缺失，另建一个只读观察身份 `1a29340b1ae-774e-c354`，复用同一 5,507-byte 已审阅程序，仅查询同一个原业务行。新调用采用 `/usr/bin/python3 -c`，30 秒上限；它并未继承旧启动的 `-I -B` 或额外内存参数。最初非绝对可执行名在创建 job 前被明确拒绝，修正绝对路径时保留了同一观察操作 key。没有重放旧 observer、变更训练/provision key，或调用 allocate、submit、reconcile、release。
+
+新观察于 **11:40:21.251786–11:40:21.275430 UTC** 实际完成，查询阶段约 **0.023660 秒**；进程 exit 0，两个流 complete/durable，stdout **4,915 bytes**、stderr 0。SQLite 以 `mode=ro`、`query_only=1` 运行，原业务 ID 与 provision ID 双重校验成功。该进程的成功仅指读取成功。
+
+原行内容的 SHA-256 为 `b6d109244df5a515b4313e1e202ac5a642c710394df1d01979a3ed669c597f9e`，共 6,073 bytes；公开产物只保存程序的有界投影，不导出完整业务行。当前读取到的 controller 状态仍为 `RECONCILIATION_REQUIRED`，行更新时间保持 **2026-12-20 05:39:09.390622 UTC**。其中 allocate/bind 的确认、`submit_local=unknown`、`DISPATCH_LEDGER_INVALID` 和 submit lookup 都是这行已有的历史记录，不是 11:40 的新 provider API 观察。该行的 outcome 为空、outputs 未登记，也未得到可验证 checkpoint。
+
+完整公开投影见 [原业务行观察](ORIGINAL_ROW_OBSERVATION_20261220T114021Z.json)，进程终态、公开/私有身份与解释范围见 [读取恢复记录](READONLY_RECOVERY_20261220T114021Z.json)。新观察的 provider API 调用和模型调用均为 0；原训练的实际更新、GPU 工作量、费用和释放仍未知。此次恢复了对 controller 原行的读取，不证明云端训练已完成或从未运行。

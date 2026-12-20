@@ -1,0 +1,159 @@
+{
+  "cargo_lock_sha256_after": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+  "changed_paths": [
+    "codex-rs/hepta-infer-core/src/native_candidate_completion_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs",
+    "codex-rs/hepta-infer-worker-host/tests/native_generation_cli.rs"
+  ],
+  "driver": {
+    "bytes": 6788,
+    "sha256": "ab01c68b643405837ded91887bca7653cc6e297540e4afeebc4e69e5640dcb34"
+  },
+  "driver_exit_code": 0,
+  "finished_unix_ns": 1797766264910001777,
+  "helper_build_executed": false,
+  "new_checkout": "<NEW_CHECKOUT>",
+  "old_checkout_after": {
+    "head": "33136ec68171a7a074135ac307884652deda8ee6",
+    "status": "",
+    "tree": "f13a41c519659c42c23bb6c3d8a63e71a83776ab"
+  },
+  "old_checkout_before": {
+    "head": "33136ec68171a7a074135ac307884652deda8ee6",
+    "status": "",
+    "tree": "f13a41c519659c42c23bb6c3d8a63e71a83776ab"
+  },
+  "old_checkout_identity_unchanged": true,
+  "pack": {
+    "bytes": 1270885,
+    "sha256": "402e701f8d70465ec3d298a7409a5cff675dd5ae4ec5109ca5af507095920b4c"
+  },
+  "patch": {
+    "bytes": 7958,
+    "sha256": "fc6fd3747b2eead814690a521cc196f8f7815ea8db59d1fcb873a81c01363bd4"
+  },
+  "postflight_manifest": {
+    "bytes": 92430,
+    "sha256": "83de35edfdc58551f05a1bd922740c97b771279b5603ec1ebf6ee2f4b5367e0e"
+  },
+  "preflight_manifest": {
+    "bytes": 92149,
+    "sha256": "fb73ab2f443a8b3aa4fde9badc35973922722153723627a10b563a2e289a3e91"
+  },
+  "scope": [
+    "codex-hepta-infer-core",
+    "codex-hepta-infer-worker-host",
+    "codex-hepta-agentd"
+  ],
+  "shared_target": "<CARGO_TARGET_DIR>",
+  "source_commit": "48964c3c2ae8bf56b2996ece042beb378bd0935d",
+  "source_tree": "8c943dad8fd69ac1a3c1a8b422d57121de2d5589",
+  "steps": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--shared",
+        "--no-checkout",
+        "<OLD_CHECKOUT>",
+        "<NEW_CHECKOUT>"
+      ],
+      "cwd": "<PREPARATION_ROOT>",
+      "elapsed_seconds": 3.376842570025474,
+      "finished_unix_ns": 1797765996247315827,
+      "name": "local_shared_clone",
+      "returncode": 0,
+      "started_unix_ns": 1797765992870348532
+    },
+    {
+      "argv": [
+        "git",
+        "index-pack",
+        "--strict",
+        "--stdin"
+      ],
+      "cwd": "<NEW_CHECKOUT>",
+      "elapsed_seconds": 0.06742845615372062,
+      "finished_unix_ns": 1797765996314951134,
+      "name": "strict_exact_pack_import",
+      "returncode": 0,
+      "started_unix_ns": 1797765996247488085
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "48964c3c2ae8bf56b2996ece042beb378bd0935d"
+      ],
+      "cwd": "<NEW_CHECKOUT>",
+      "elapsed_seconds": 1.6546598933637142,
+      "finished_unix_ns": 1797765997969704679,
+      "name": "fixed_detached_checkout",
+      "returncode": 0,
+      "started_unix_ns": 1797765996315019057
+    },
+    {
+      "argv": [
+        "<CARGO_HOME>/bin/just",
+        "fmt",
+        "--base",
+        "33136ec68171a7a074135ac307884652deda8ee6"
+      ],
+      "cwd": "<NEW_CHECKOUT>/codex-rs",
+      "elapsed_seconds": 1.084719032049179,
+      "finished_unix_ns": 1797766000023167518,
+      "name": "initial_scoped_just_fmt",
+      "returncode": 0,
+      "started_unix_ns": 1797765998938404699
+    },
+    {
+      "argv": [
+        "<CARGO_HOME>/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-core",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-agentd"
+      ],
+      "cwd": "<NEW_CHECKOUT>/codex-rs",
+      "elapsed_seconds": 263.33868560008705,
+      "finished_unix_ns": 1797766263362146099,
+      "name": "three_package_just_fix",
+      "returncode": 0,
+      "started_unix_ns": 1797766000023374369
+    },
+    {
+      "argv": [
+        "<CARGO_HOME>/bin/just",
+        "fmt",
+        "--base",
+        "33136ec68171a7a074135ac307884652deda8ee6"
+      ],
+      "cwd": "<NEW_CHECKOUT>/codex-rs",
+      "elapsed_seconds": 0.9702238137833774,
+      "finished_unix_ns": 1797766264332786340,
+      "name": "final_scoped_just_fmt",
+      "returncode": 0,
+      "started_unix_ns": 1797766263362511482
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "48964c3c2ae8bf56b2996ece042beb378bd0935d"
+      ],
+      "cwd": "<NEW_CHECKOUT>",
+      "elapsed_seconds": 0.015268463641405106,
+      "finished_unix_ns": 1797766264348151264,
+      "name": "patch_whitespace_check",
+      "returncode": 0,
+      "started_unix_ns": 1797766264332862996
+    }
+  ],
+  "tests_executed": false
+}

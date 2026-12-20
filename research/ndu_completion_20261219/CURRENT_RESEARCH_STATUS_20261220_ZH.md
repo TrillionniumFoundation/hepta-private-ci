@@ -32,6 +32,7 @@
 | [1161e21b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1161e21b71a45a087bb614cb9414fc4da6c1772a) | 新增同一 durable owner 下 native 原候选的 prepare/commit、完整来源和历史回读，统一四类 journal 恢复预留 |
 | [f877c747](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f877c747dc56f4b4f795b37d29c000a44b391ca6) | 新增显式 V2 profile、宿主与 CLI 接线，Emit 封存成功 Refine 的原字节，完整配置摘要在首次实际请求中生效 |
 | [48964c3c](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/48964c3c2ae8bf56b2996ece042beb378bd0935d) | 按原 331 gate 的确定失败补三行候选排序，保持目标 signed 回归的可行性、选择前提和全部断言 |
+| [054cc78a](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/054cc78a4c32295b627f464f465b5c44ebefd54d) | 发布实际 fmt/fix 的四文件机械后像，作为 native V2 后继独立构建与测试的固定源码 |
 
 两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。已发布源码快照 7fc137fc 的 Git 树有 14,251 个文件、6,927 个 Rust 文件和 239 个 Cargo manifests，见[固定快照盘点](main_integration_20261220/publication_gate_20261220/FINAL_TREE_OBSERVATION.json)。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
 
@@ -395,13 +396,19 @@ v3 有 20,079 个输入 token、2,804 个输出 token；生成 129.2414 秒、�
 
 HEAD/tree、482 项输入、Cargo.lock、观察器及 codex helper 在原 gate 前后均未变，完整终态、失败和原日志身份见 [331 原生门](main_integration_20261220/native_gate_20261220/NATIVE_331_GATE_ZH.md)。新 V2 与三行 fixture 修复属于 331 之后的后继源码，未包含在该 gate 的固定测试输入中，仍须绑定自己的源码验证。后续诊断会保留原断言、fixture 和时间限制；插桩运行将单独标明，不代称未插桩 331 已通过。
 
+### Native V2 后继源码的实际准备
+
+在独立 48964 检出上完成三包 `just fix`（263.33868560008705 秒）和前后两次 scoped `just fmt`，均返回 0；没有把 Clippy 的 `--tests` 检查目标误计为测试执行。493 项输入的前后路径集合一致，只产生四个 Rust 文件的机械排版变化。完整原流、源清单与退出 witness 已保留，见[准备阶段证据](main_integration_20261220/native_gate_20261220/native_v2_preparation_20261220/REPORT_ZH.md)。
+
+机械后像已发布为 `054cc78a4c32295b627f464f465b5c44ebefd54d` / tree `f060280a92bba94f7b4be2ef5ddb76e6cba2e198`，在原生独立检出重新核对全部 493 输入并保持工作树干净。正常 codex helper 构建已启动；新源码的 helper、两 infer 包、修复后 signed 回归和独立插桩诊断各自需要实际终态，不能继承旧 331 的通过项。
+
 ### 原 v4 神经训练仍需对账
 
 v4 冻结 rank-4 输出头四臂协议。原请求确认 T4 分配和绑定，最后可引用的 router 历史观察为 RECONCILIATION_REQUIRED，更新时间为 2026-12-20 05:39:09.390622 UTC。没有收回合格 checkpoint，实际历史更新、GPU 工作量、费用和释放状态仍 unknown；它不是可赋零分的模型负结果。
 
 56 更新、256 训练采样、384 评价是协议计数，不能当实测。第二阶段未物化。原身份未决期间，不能换 key 重复提交同一业务操作。见[原请求对账](generative_controller/neural_adapter_v4/runtime_train/recovery_20261220/RECOVERY_REPORT_ZH.md)。
 
-本轮取回原 provider observer 的同一历史退出结果，另外提交了仅定位原业务单行的只读 observer。后者启动回执为 launch_unknown；直到本轮第四次同身份 status/read，仍只得到目录或宿主连接错误，没有取得业务行或权威终态。这些观察不能证明训练从未执行或资源已经释放，也不能把旧 router 时间改写成本轮的新状态。没有重新 provision、submit、reconcile 或 release。见[本轮只读回查](generative_controller/neural_adapter_v4/runtime_train/readback_20261220_42f4/README_ZH.md)。
+原 provider observer 的同一历史退出结果已取回；随后原单行 observer 的五次同身份回读只得到目录或宿主连接错误，其历史执行仍 unknown。11:38 UTC 的固定健康检查确认 ROG 恢复连接后，另一次独立只读程序在 11:40:21 UTC 成功读取了同一个原业务行：原 ID/原 provision 双重匹配、query_only=1、进程 exit 0。读到的 controller 状态仍为 RECONCILIATION_REQUIRED，行更新时间仍是 05:39:09.390622 UTC；该行没有 outcome 或 outputs 登记，缓存的 binding/submit lookup 不是新的 provider 查询。这恢复了原行读取，实际云训练及释放仍无权威终态。新程序仅执行 SQL 读取，未调用 provision、submit、reconcile 或 release；旧 observer 的未决历史保持。见[本轮只读回查与恢复记录](generative_controller/neural_adapter_v4/runtime_train/readback_20261220_42f4/README_ZH.md)。
 
 ## 7. HIA 的作用
 
