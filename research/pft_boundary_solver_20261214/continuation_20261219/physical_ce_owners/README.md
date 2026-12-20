@@ -1,213 +1,78 @@
-# Two actual CE owners: frozen implementation, execution pending
+# Two physical CE owners: science v2 numerical preparation repair
 
-**Current evidence is local implementation and synthetic validation only.
-No real TRAIN cache, model, final/test split, cloud task or remote scientific
-owner was executed by this package.** The software is ready for independent
-review and subsequent scheduling once the launch/transport gates are resolved.
+This revision is registered before its first real execution. Previous science v1
+files are preserved byte for byte in version_history/v1. The one real v3
+transport preparation failed the original Q residual gate before any owner,
+cloud job or key; it is retained as a failure, never a successful experiment.
 
-Source freeze SHA-256:
+Source freeze:
 
-    2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4
+e04bdff8aa4a90dd47d51bbb80c9a4baf142c1040de9b864639772b7e5ebc9cd
 
-## Two distinct registered problems
+## Fixed problem and numerical repair
 
-| Name | Training rows | Protected training rows | Writable classes | Features | Vocabulary |
-|---|---:|---:|---:|---:|---:|
-| full_cache | 2048 | 256 | 846 | 128 | 50304 |
-| colab_bounded | first 64 | first 32 | first 16 ordered IDs | 128 | 50304 |
+Profiles remain full_cache (2048 training / 256 protected training / 846 writable
+classes) and colab_bounded (fixed first 64 / 32 / 16). All 128 features and the
+complete 50,304-class softmax normalization remain. The smaller problem is a
+separate objective; physical transport v4 registers only that smaller profile.
+TRAIN SHA, row/class order, rho=1e-6, beta=16, variance scaling and even/odd
+partitions remain unchanged. No model, calibration, final or old solution is read.
 
-Both begin at zero update. Preparation freshly computes this problem's
-trace-scaled lambda and D = -Q^{-1}g0 from the fixed TRAIN cache. It does not
-read any saved ray solution or solve alpha. The complete vocabulary tail is
-retained; in the reduced problem, discarded writable logits are merged into
-that tail. Labels outside the reduced writable set still enter full CE.
-The reduced problem changes rows, writable coordinates and lambda. Its
-results must be reported separately from the full-cache problem.
+Preparation first executes the original D = -np.linalg.solve(Q,g0) on the same
+materialized F64 Q. Its exact original F64 gate remains:
 
-Two owners receive disjoint even/odd original row indices. Each request
-causes a new local projection and evaluation, returning six unnormalized
-sums and two counts. The coordinator divides by global N and M and adds the
-ridge exactly once. Owner means are never averaged.
+    norm(Q @ D + g0) <= 1e-8 * max(1, norm(g0))
 
-Alpha starts at 0, then 1 if needed. Every subsequent midpoint is determined
-by the preceding two fresh owner responses. A missing, unknown, stale,
-wrong-source or wrong-packet response cannot advance the optimizer.
-The coordinator reconstructs its deterministic prefix from immutable local
-records when resumed. That reconstruction does not count as new owner work
-and does not read a previous optimum.
+An original direct pass is returned byte for byte and does not import SciPy.
+Only a finite failing direct result can enter refinement. Factor that same Q
+once with installed SciPy LU. Compute residual Q_LD D_LD + g_LD in longdouble,
+solve its negative using that LU after F64 conversion, and add the correction
+in F64. Stop at the first original-gate pass; at most five corrections. No
+best-later-iterate selection, changed tolerance/ridge/operator/subset, alpha
+solution or quality tuning is involved. Insufficient longdouble precision,
+failed/nonfinite operations or five failing gates reject the proposal.
 
-The domain is [0,1]; there is no calibration preservation interval in this
-experiment. Its reported gap is a floating-point constrained-ray diagnostic,
-not a full-head/global certificate or FBSDE inversion result.
+The prior registered read-only diagnostic result SHA is
+4533532b11f1c408f337b165d15c8d7735d3128bdc136e322403af445e51917b.
+It observed condition number about 8.34e8, direct residual 5.2936711695621166e-8
+against the unchanged gate 4.3195969151363185e-8, and the first same-Q correction
+residual 3.063241491130381e-8. These prior observations motivate this implementation;
+they do not predeclare a successful new run or a rigorous forward-error bound.
 
-## Files
+Q_PROPOSAL_INPUTS_AND_ITERATES.npz retains exact Q, g0, the original direction,
+and every completed correction/direction. Q_PROPOSAL.json retains all residuals,
+array identities, accepted step or failure, actual versions and measured costs.
+PREPARATION.json binds this artifact on success. Rejection writes a partial
+trace and PREPARATION_FAILED.json before raising; no owner packet is written.
+All output files are create-only. The complete preparation timer includes
+input formation, imports, all attempted steps and artifact serialization;
+smaller factorization and per-step timers have explicit scopes.
 
-- wire.py: bounded messages, byte identities and frozen source admission.
-- prepare_problem.py: fixed TRAIN admission, explicit profile selection,
-  tail recompression, fresh Q proposal and two packets.
-- owner_worker.py: one fresh local scalar evaluation per request.
-- coordinator.py: immutable request sequence, response/transport admission,
-  global aggregation and adaptive bisection.
-- build_colab_task.py: bounded self-contained source using the ordinary
-  code-file contract; refuses sources over 262144 bytes.
-- PROTOCOL.json and SOURCE_FREEZE.json: exact problem and source identities.
-- test_owners.py and LOCAL_VALIDATION.json: synthetic checks and receipts.
+## Unchanged fresh owner feedback
 
-## Deployment order
+wire.py, owner_worker.py, coordinator.py and build_colab_task.py are byte-identical
+to v1. NumPy remains the sole owner numerical dependency; only central failing-
+direct preparation conditionally imports SciPy. No environment is installed or
+modified by this package. Six unnormalized sums and counts are aggregated using
+global N/M and one ridge term. Later alpha values depend on two fresh verified
+responses. Missing/stale/duplicate/failed/unknown responses cannot advance them.
+Preparation never computes alpha or loads a saved optimum.
 
-All paths below are operator-selected absolute task paths. Use a fresh task
-directory. Stage the six frozen files and SOURCE_FREEZE.json together for a
-configured-host worker. Do not modify a shared environment. The worker needs
-NumPy; the controller uses only the Python standard library.
+No whole-head/global optimum, new holdout, privacy, autonomous decentralized
+training, distributed speedup or full-LLM inverse conclusion follows here.
 
-Before Python starts, set OMP_NUM_THREADS, MKL_NUM_THREADS and
-OPENBLAS_NUM_THREADS to 1, and use -B. Require the same observed Python and
-NumPy version per owner throughout the run. Suggested per-owner limits are
-120 seconds and 1 GiB, applied by the outer runtime.
+## Validation and deployment
 
-1. Run preparation on the host with the verified original TRAIN cache:
+The final 12 local tests passed: five original objective/normalization/feedback/
+transport checks plus seven numerical-repair checks. New cases cover bitwise
+direct acceptance, first-pass stopping, five-step rejection, no extra LD
+precision, correction exception, nonfinite direct output and failed-main trace
+retention without owner packets. LOCAL_VALIDATION.json and .txt contain the
+final frozen-source receipt. No real cache, model, CLI or remote task was run.
 
-       python -B prepare_problem.py --problem colab_bounded \
-         --training /absolute/task/TRAINING_OBSERVATIONS.npz \
-         --source-freeze-sha256 2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4 \
-         --out /absolute/task/new_problem
-
-   Choosing full_cache is an explicit different invocation. Retain the
-   PREPARATION receipt and hash the resulting PROBLEM.json. Preparation
-   itself is scientific preprocessing and has not been run on real data yet.
-
-2. Start the controller with the exact problem hash and registered origins:
-
-       python -B coordinator.py init --root /absolute/task/new_run \
-         --problem /absolute/task/new_problem/PROBLEM.json \
-         --problem-sha256 ACTUAL_PROBLEM_SHA --run-id UNIQUE_RUN_ID \
-         --owner0 rog --owner1 colab:pft-ce-ray-53fa14228509-cloud-v1 \
-         --source-freeze-sha256 2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4
-
-   The registered alternate pair is rog and x230. The first immutable
-   round_000_request.json is emitted without evaluating either shard.
-
-3. On a configured host, invoke its staged owner through the existing
-   Hepta process_start executable/argv API:
-
-       python -B owner_worker.py --packet /absolute/task/owner_0.npz \
-         --request /absolute/task/round_000_request.json \
-         --request-sha256 ACTUAL_REQUEST_SHA \
-         --source-freeze-sha256 2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4 \
-         --out /absolute/task/new_owner_0_round_000_response.json
-
-   Record the original host/job/request digest. A transient or unknown
-   launch must be observed under that identity; it is not a new launch.
-
-4. For the Colab owner, build the complete request source:
-
-       python -B build_colab_task.py --owner 1 \
-         --packet /absolute/task/owner_1.npz \
-         --request /absolute/task/round_000_request.json \
-         --request-sha256 ACTUAL_REQUEST_SHA \
-         --source-freeze-sha256 2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4 \
-         --out /absolute/task/new_owner_1_round_000.py
-
-   Use the already owned provision key with its already verified account:
-
-       hepta-colab-account ACCOUNT_ALIAS \
-         --provision-key pft-ce-ray-53fa14228509-cloud-v1 run submit \
-         --key UNIQUE_RUN_ID-o1-r000 \
-         --code-file /absolute/task/new_owner_1_round_000.py \
-         --wall-seconds 120 --artifact OWNER_RESPONSE.json
-
-   Run and observe the returned original adapter job ID. Fetch the small
-   declared response artifact and retain the vendor status/download
-   evidence. The account launcher preserves the original provision,
-   endpoint, kernel and session identities. It supports a subsequent job
-   only after the preceding job's state permits it; an unknown job blocks
-   progress. Do not route every round through a new allocator.
-
-   Each Colab job uses a Python subprocess, so no notebook-memory cache is
-   assumed. The entire input packet is resubmitted with each round and its
-   cost must be counted. The builder records exact source and base64 sizes.
-
-5. Retain a transport receipt and the original tool evidence for each
-   response, then ingest it:
-
-       python -B coordinator.py ingest --root /absolute/task/new_run \
-         --round 0 --owner 0 --response /absolute/task/owner_response.json \
-         --transport /absolute/task/transport.json \
-         --evidence /absolute/task/tool_evidence.json \
-         --source-freeze-sha256 2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4
-
-   The evidence object has exactly request_call, status_result and
-   read_result, retaining the original nonempty structured observations.
-   The transport object uses schema pft.physical-ce.transport.v1 and these
-   fields: owner, origin, execution_id, execution_state, unknown_replayed,
-   request_sha256, response_sha256, evidence_sha256,
-   submitted_source_sha256, submitted_source_bytes,
-   application_input_bytes, application_response_bytes and
-   roundtrip_wall_seconds.
-
-   Compute hashes with wire.digest. Hash the canonical evidence bytes.
-   application_input_bytes is the length of wire.canonical(request_call);
-   application_response_bytes is the exact response-file length.
-   submitted_source identity and size must match the actual submitted code
-   and the returned launch-source fields. A successful original runtime or
-   vendor receipt must actually support execution_state=succeeded.
-   The code validates identities and retains the evidence, but operator
-   review of the authentic tool receipt semantics remains necessary.
-   Neither self-reported host hashes nor an operator-written metadata field
-   is an independent hardware attestation.
-
-6. Ingest both owner responses. The controller then emits the next request
-   or RESULT.json. It never guesses a missing response. Preserve failed
-   jobs and slower observations alongside successful ones. Per-owner
-   observed OS identity and runtime metadata must remain stable and the
-   two observed nodes must differ.
-
-## Configured-host binary staging
-
-For an actual packet too large for an inline Colab task, the exposed Hepta
-binary_read and binary_upload APIs provide the configured-host path:
-
-- Read at most 65536 bytes per source chunk; pin the returned source version
-  on every continuation.
-- Forward the exact base64 bytes to binary_upload with the same stable
-  upload ID, destination, expected destination version, offset, final
-  size and SHA-256 contract.
-- Retain every source chunk hash and upload acknowledgement. Commit only
-  with the complete size and hash. Verify the published identity.
-- After uncertain write acknowledgement, reconcile that same upload and
-  offset; do not replace it with a fresh identity.
-- Source and packet staging, including base64 expansion and acknowledgements,
-  is a separate measured cost. It is not represented by a packet file's
-  size alone.
-
-No binary upload or owner staging was executed while preparing this code.
-
-## Validation and present operational gates
-
-Five synthetic tests passed after freezing, in 4.161 seconds. They compare
-fresh owner aggregates to independent full-vocabulary softmax formulas,
-cover unequal partitions and outside-writable targets, compare the adaptive
-solver with the SHA-pinned reference, refuse cancelling per-row NLL errors
-and stale/duplicate/unknown responses, and execute the generated Colab
-program locally on synthetic bytes only.
-
-A separate synthetic capacity check used the actual reduced dimensions
-64/32/128/16/50304. Its two complete source payloads were 107949 and 107921
-UTF-8 bytes, within the 262144-byte cap. These are synthetic capacity
-measurements; the real packet and source sizes must still be measured and
-admitted before dispatch.
-
-Actual runtime readiness, real packet preparation, source/data staging,
-authentic two-owner execution and complete cost accounting remain open.
-The read-only package probes returned launch_unknown; they have not
-qualified either host's Python/NumPy environment. Their original identities
-are retained in CLOUD_INTERFACE_REVIEW.json.
-
-A workspace just fmt attempt could not run because just is unavailable.
-Only Python research code and its protocol/docs were authored; no Rust
-source was changed.
-
-The run reports end-to-end wall time, per-owner work and saved application
-traffic separately. It does not claim parallel speedup, decentralized
-autonomy, communication privacy, fresh model quality or a new holdout gain.
-
+Root deploys the six sources and SOURCE_FREEZE into a new bundle and uses the
+separately frozen physical transport v4. Before any new command it checks the
+original exact nine-event ledger, known preparation exit 1, stopped group,
+fixed stderr and absence of owner/cloud keys/jobs. An unknown job cannot pass.
+Old outputs and bundles are never reused. Detailed v1 CLI examples are retained
+only in the history README; their old science hash is not valid for v2.
