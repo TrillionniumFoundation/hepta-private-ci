@@ -1,0 +1,542 @@
+{
+  "cases": {
+    "adopt": {
+      "candidate_identity": "3105bc2795d21cb499a83628b4238f352da6fd42fc1aaaeb51c940b72687d4fe",
+      "case": "adopt",
+      "costs_by_model": {
+        "candidate": {
+          "native_calls": 128,
+          "native_ns": 43749594
+        },
+        "source": {
+          "native_calls": 128,
+          "native_ns": 13190233
+        }
+      },
+      "dataset_digest": "0e1299f2987ab55528c0f34b71883af351fa9b410335233df1822c423663549e",
+      "decision": {
+        "accepted": true,
+        "tests": {
+          "quarter_sse_reduction": true,
+          "strict_source_improvement": true,
+          "strict_zero_baseline_improvement": true
+        }
+      },
+      "evaluation_state_targets": 128,
+      "kind": "predeclared functional finite-family evaluation",
+      "native_forward_calls": 256,
+      "native_forward_ns": 56939827,
+      "observation_manifest_digest": "853cd378a56058ccd9539ba4a02996b6a7735559aa5d6f7b4738ac329c5cb000",
+      "rollout": "each method retains its own native hidden state from the common zero reset; no teacher forcing",
+      "scores": {
+        "candidate": {
+          "coordinates": 256,
+          "max_abs_error_q24": 0,
+          "mse": 0.0,
+          "sse_q48": "0"
+        },
+        "source": {
+          "coordinates": 256,
+          "max_abs_error_q24": 24180403,
+          "mse": 0.36465744037025116,
+          "sse_q48": "26276337801109471"
+        },
+        "zero": {
+          "coordinates": 256,
+          "max_abs_error_q24": 17562676,
+          "mse": 0.18070478811108132,
+          "sse_q48": "13021152262418083"
+        }
+      },
+      "source_identity": "dd788d1546a901f5903cf68ca9d05cda58aa9bf9e3d91936d7223af9e6f0859b",
+      "timing": {
+        "ended_utc": "2026-12-20T16:09:58.917796+00:00",
+        "process_cpu_seconds": 1.1296557780000003,
+        "started_utc": "2026-12-20T16:09:55.594745+00:00",
+        "wall_seconds": 3.323083991999738
+      }
+    },
+    "hold-shift": {
+      "candidate_identity": "5c5250683a0c6248e07130aed5c2905bb9bc425f8346dea684ca7ce759ed2477",
+      "case": "hold-shift",
+      "costs_by_model": {
+        "candidate": {
+          "native_calls": 128,
+          "native_ns": 12569677
+        },
+        "source": {
+          "native_calls": 128,
+          "native_ns": 10754848
+        }
+      },
+      "dataset_digest": "839378a61605ae1060d82f4ee3221f99054b11e8536f81d7a5fe79f4dbdf4e6c",
+      "decision": {
+        "accepted": false,
+        "tests": {
+          "quarter_sse_reduction": false,
+          "strict_source_improvement": false,
+          "strict_zero_baseline_improvement": true
+        }
+      },
+      "evaluation_state_targets": 128,
+      "kind": "predeclared functional finite-family evaluation",
+      "native_forward_calls": 256,
+      "native_forward_ns": 23324525,
+      "observation_manifest_digest": "62d48462fec8910fc71dcfe0440caf20a1c43f65b5d8fffb2fcf2f5609f1e7d1",
+      "rollout": "each method retains its own native hidden state from the common zero reset; no teacher forcing",
+      "scores": {
+        "candidate": {
+          "coordinates": 256,
+          "max_abs_error_q24": 32168537,
+          "mse": 0.5583360087600311,
+          "sse_q48": "40232349455987297"
+        },
+        "source": {
+          "coordinates": 256,
+          "max_abs_error_q24": 0,
+          "mse": 0.0,
+          "sse_q48": "0"
+        },
+        "zero": {
+          "coordinates": 256,
+          "max_abs_error_q24": 34334879,
+          "mse": 0.6357913268428208,
+          "sse_q48": "45813593322475533"
+        }
+      },
+      "source_identity": "b91bc8f6815f2f6e09e1a510b9b4eac8edee3f30006fc238ad574245c3488271",
+      "timing": {
+        "ended_utc": "2026-12-20T16:10:02.028783+00:00",
+        "process_cpu_seconds": 1.011522629,
+        "started_utc": "2026-12-20T16:09:58.990473+00:00",
+        "wall_seconds": 3.0383140060002916
+      }
+    },
+    "no-information": {
+      "candidate_identity": null,
+      "case": "no-information",
+      "costs_by_model": {
+        "source": {
+          "native_calls": 128,
+          "native_ns": 17058362
+        }
+      },
+      "dataset_digest": "ef4aa5d0118172e458a3430b53c35f3f44c0b564b83dd91f7039d2704de12470",
+      "decision": {
+        "accepted": false,
+        "reason": "NoUpdate: no changed native coefficient candidate"
+      },
+      "evaluation_state_targets": 128,
+      "kind": "predeclared functional finite-family evaluation",
+      "native_forward_calls": 128,
+      "native_forward_ns": 17058362,
+      "observation_manifest_digest": "e3611a1d265fb1266f364633f3e2c925e4b9f592a2ca98c939fe5d2f8812831f",
+      "rollout": "each method retains its own native hidden state from the common zero reset; no teacher forcing",
+      "scores": {
+        "source": {
+          "coordinates": 256,
+          "max_abs_error_q24": 24926081,
+          "mse": 0.2432281549027261,
+          "sse_q48": "17526435644574887"
+        },
+        "zero": {
+          "coordinates": 256,
+          "max_abs_error_q24": 15191930,
+          "mse": 0.13906545065261344,
+          "sse_q48": "10020721787827521"
+        }
+      },
+      "source_identity": "0ba3d0a8a2ed77548092734219d1aab9d8671199c029407b639d44490b25acda",
+      "timing": {
+        "ended_utc": "2026-12-20T16:10:04.297737+00:00",
+        "process_cpu_seconds": 0.6053764609999996,
+        "started_utc": "2026-12-20T16:10:02.140165+00:00",
+        "wall_seconds": 2.157597658002487
+      }
+    }
+  },
+  "evaluation_profile": {
+    "acceptance": "candidate SSE < source SSE AND 4*candidate SSE <= 3*source SSE AND candidate SSE < zero-output SSE",
+    "baseline": "zero-output states on the same 128 nonzero-time targets",
+    "comparison": "exact Python integers over all 256 Q24 state coordinates; no floating gate",
+    "native_prediction": "source and candidate each roll their own actual native hidden state from zero on each new episode",
+    "profile": "fresh-state-rollout-sse-v1",
+    "qualification": "exact source identity, candidate identity and externally pinned independent EVALUATION record; no inherited qualification",
+    "report": [
+      "integer SSE",
+      "MSE in physical units",
+      "maximum absolute Q24 coordinate error",
+      "all native predicted states",
+      "actual native calls and nanoseconds"
+    ]
+  },
+  "files": [
+    {
+      "bytes": 15602,
+      "path": "adopt/evaluation/CANDIDATE_00.json",
+      "sha256": "7a3ae4dba72789babf80f62dac19e453d56a0b7e0a3ba8c865b3a2cc2ff3ad82"
+    },
+    {
+      "bytes": 15586,
+      "path": "adopt/evaluation/CANDIDATE_01.json",
+      "sha256": "afa0c94f28d6cd1574914616ff8a5fd3b0ee5522267e01ffd9965164de03f213"
+    },
+    {
+      "bytes": 15584,
+      "path": "adopt/evaluation/CANDIDATE_02.json",
+      "sha256": "7ba54a168697c811faf1e9f3c1672cf5533712e78722f57934161d4a930dd4a5"
+    },
+    {
+      "bytes": 15593,
+      "path": "adopt/evaluation/CANDIDATE_03.json",
+      "sha256": "fc9f397978b43a0f3d95e48bea8e572bf8a94c33eb27ec2459de433427493dac"
+    },
+    {
+      "bytes": 15579,
+      "path": "adopt/evaluation/CANDIDATE_04.json",
+      "sha256": "254cb75f50349c450cdc5a9352f2a08639e84a44dd3e4eb0fb5350bc98b9cb35"
+    },
+    {
+      "bytes": 15564,
+      "path": "adopt/evaluation/CANDIDATE_05.json",
+      "sha256": "a49ef5768b09446202c275832c1f87d6a50ddd63e0a92632269775b1327e25bb"
+    },
+    {
+      "bytes": 15583,
+      "path": "adopt/evaluation/CANDIDATE_06.json",
+      "sha256": "e76f40a8fd0b6d7e295688d3f7c01d2b733c4e493f6dbea772f66762b9219d8e"
+    },
+    {
+      "bytes": 15578,
+      "path": "adopt/evaluation/CANDIDATE_07.json",
+      "sha256": "81999257731bbe5d235634224ef2057a128c81589ae52e7100edd96785cbf3c6"
+    },
+    {
+      "bytes": 347,
+      "path": "adopt/evaluation/COST.json",
+      "sha256": "e5653ec03bcb67f7d3349b28069b14c9e5d1801746ef4df9d7a12a975d2e71a4"
+    },
+    {
+      "bytes": 1700,
+      "path": "adopt/evaluation/RESULT.json",
+      "sha256": "b514c4848b7552844e10e083d1a0f6cc43074774b1d8d28326eec5fbbbb7da1e"
+    },
+    {
+      "bytes": 15595,
+      "path": "adopt/evaluation/SOURCE_00.json",
+      "sha256": "cccaf9917857aabe07fd6c1d625aa0f01bda9fe0232ba6f3c108076be4a530df"
+    },
+    {
+      "bytes": 15639,
+      "path": "adopt/evaluation/SOURCE_01.json",
+      "sha256": "1ed7c918c3df956c98df652a47205194be8986628f7d401d539bfc19d5b6430f"
+    },
+    {
+      "bytes": 15580,
+      "path": "adopt/evaluation/SOURCE_02.json",
+      "sha256": "ff2cd2c1c263a8aa3ce4bb2ed83be0831c476ea438ab226a4877b98cedef921a"
+    },
+    {
+      "bytes": 15575,
+      "path": "adopt/evaluation/SOURCE_03.json",
+      "sha256": "9bde0946df3aa12a3d7cea5023774643c395da6b2b72191e6c8a170acb833680"
+    },
+    {
+      "bytes": 15604,
+      "path": "adopt/evaluation/SOURCE_04.json",
+      "sha256": "c738db8eb75b22294fcf8227942cd099f63b11654e48a96494d087798e7d29ba"
+    },
+    {
+      "bytes": 15619,
+      "path": "adopt/evaluation/SOURCE_05.json",
+      "sha256": "513ae18fab54de66961ff2932a96091c676e230f44306314e2e6a6c32acf4ea5"
+    },
+    {
+      "bytes": 15656,
+      "path": "adopt/evaluation/SOURCE_06.json",
+      "sha256": "41a6780d359499a46f4b21f3b0c2c8cbeece1229adda631489e62cf846fc1a2f"
+    },
+    {
+      "bytes": 15609,
+      "path": "adopt/evaluation/SOURCE_07.json",
+      "sha256": "3c0b1920567476027567a5d10908d9dd0a666cc23f29d1ef28bbd73501f63982"
+    },
+    {
+      "bytes": 3525,
+      "path": "adopt/evaluation/TARGETS_00.json",
+      "sha256": "ce670cc72fcd7bd8bcfcb580fdd9ab27eb91c9826293d4ceb45720f1ece1cc9d"
+    },
+    {
+      "bytes": 3524,
+      "path": "adopt/evaluation/TARGETS_01.json",
+      "sha256": "b14bd375dad3bc851f1dab1eb73a08c204724676a54979d0066a41a47bd22faf"
+    },
+    {
+      "bytes": 3515,
+      "path": "adopt/evaluation/TARGETS_02.json",
+      "sha256": "50a4b7cb0bace1fa921d190ded205cf5e3113f16c9113680da3b65005a466647"
+    },
+    {
+      "bytes": 3511,
+      "path": "adopt/evaluation/TARGETS_03.json",
+      "sha256": "852b1c230be2c2f7bf4a1482f0883d26e22502617b77083b97972305bbb6bb88"
+    },
+    {
+      "bytes": 3524,
+      "path": "adopt/evaluation/TARGETS_04.json",
+      "sha256": "78df85401dd9ec2e6258fe9af2fcebc97fb554d0a687c0882aeab97809ec233a"
+    },
+    {
+      "bytes": 3510,
+      "path": "adopt/evaluation/TARGETS_05.json",
+      "sha256": "0df6c5accd2f7c942b4e2426dda05b71b2d65d60e01a8de39df2a185f3f12b7d"
+    },
+    {
+      "bytes": 3534,
+      "path": "adopt/evaluation/TARGETS_06.json",
+      "sha256": "ad79333c78912186cd148d84a0ca9ceaaf30a51bc400b28ca174d45e05241433"
+    },
+    {
+      "bytes": 3504,
+      "path": "adopt/evaluation/TARGETS_07.json",
+      "sha256": "c9323a1b018c1f07f90e9afaf818b1bbf0c8e9897bb8b164d0168f260e6d6fa1"
+    },
+    {
+      "bytes": 15637,
+      "path": "hold-shift/evaluation/CANDIDATE_00.json",
+      "sha256": "e6274ded7807672cb8b756dc7c58e9fe7710959b6399fe5d7c22663a893fdddd"
+    },
+    {
+      "bytes": 15661,
+      "path": "hold-shift/evaluation/CANDIDATE_01.json",
+      "sha256": "6c3d5a9f22ae8e36f614fbb3b1adf830726b54fda3ee75d349d1718ebb42d54d"
+    },
+    {
+      "bytes": 15682,
+      "path": "hold-shift/evaluation/CANDIDATE_02.json",
+      "sha256": "78959cee909f06f0730957ead3c0b2502e3ecd135610e8d3a001374e9bc59621"
+    },
+    {
+      "bytes": 15668,
+      "path": "hold-shift/evaluation/CANDIDATE_03.json",
+      "sha256": "539b1a8b81b8d79ed6d16cbabd34d8b3ac713b58a1c68ea9c569883e4ef6bdd2"
+    },
+    {
+      "bytes": 15660,
+      "path": "hold-shift/evaluation/CANDIDATE_04.json",
+      "sha256": "0f790ed2c6bdafd372e3a7412aab650de77938ddde3492f3de4f64552a8e0035"
+    },
+    {
+      "bytes": 15645,
+      "path": "hold-shift/evaluation/CANDIDATE_05.json",
+      "sha256": "df9a223d605863562c76402d6676333ff6ae072174df57f37155b3be8e982456"
+    },
+    {
+      "bytes": 15666,
+      "path": "hold-shift/evaluation/CANDIDATE_06.json",
+      "sha256": "4ea71224a8989f3b2d5dc73b027f424a44291a07c7454d5baeaa2db3c5170899"
+    },
+    {
+      "bytes": 15653,
+      "path": "hold-shift/evaluation/CANDIDATE_07.json",
+      "sha256": "f2ffa3a7c7c72cbabe8de984fe1a1a2961fd1e9938ed468474409434d35a0ced"
+    },
+    {
+      "bytes": 346,
+      "path": "hold-shift/evaluation/COST.json",
+      "sha256": "efab8e0300732b9345335967a5794c5cfa5d2b2fbdf7cf71b0279524d37757ff"
+    },
+    {
+      "bytes": 1700,
+      "path": "hold-shift/evaluation/RESULT.json",
+      "sha256": "eea0886a114b8f89dec8fa6eec260a94b818183040e9fd4d3903a20a8fb312ff"
+    },
+    {
+      "bytes": 15697,
+      "path": "hold-shift/evaluation/SOURCE_00.json",
+      "sha256": "eb179fb6e46b17c5f15b4babd6ea91a1936646deaed020d05d6b0cf9d8073476"
+    },
+    {
+      "bytes": 15718,
+      "path": "hold-shift/evaluation/SOURCE_01.json",
+      "sha256": "7d6a0b017324538f9bc42a34ebac7e7c024ce14857c3f3aa76e0eba06fb4f57e"
+    },
+    {
+      "bytes": 15699,
+      "path": "hold-shift/evaluation/SOURCE_02.json",
+      "sha256": "076c7419557354a0a1bddf5335f21e968e95853fe059d303d2f4c71b8b70cb43"
+    },
+    {
+      "bytes": 15662,
+      "path": "hold-shift/evaluation/SOURCE_03.json",
+      "sha256": "a3a74dd7bc06278880010717558c66c3d43a8decb8da2e28f380060060fbe192"
+    },
+    {
+      "bytes": 15709,
+      "path": "hold-shift/evaluation/SOURCE_04.json",
+      "sha256": "4f658910ed1a9c3c688e3d38b1ef34806878a8e1c19fd82ab4a45b543cca0aba"
+    },
+    {
+      "bytes": 15665,
+      "path": "hold-shift/evaluation/SOURCE_05.json",
+      "sha256": "dbd6b74bb33832c15a1f95f6b3b75e413125c1ddfb0089f76c1106b413706ed7"
+    },
+    {
+      "bytes": 15721,
+      "path": "hold-shift/evaluation/SOURCE_06.json",
+      "sha256": "1cb10e45710d2c2efe47d42be8ead487be57bf5198f9f711c593443b329b9a17"
+    },
+    {
+      "bytes": 15639,
+      "path": "hold-shift/evaluation/SOURCE_07.json",
+      "sha256": "55d3a56e0cfa00b3be13c665da7d801598b8d47e9f2e812eb4de8e83b46c10f2"
+    },
+    {
+      "bytes": 3549,
+      "path": "hold-shift/evaluation/TARGETS_00.json",
+      "sha256": "28b04ee4c6d81fb8c591a26864baba879ccbb5e748651302ff652ca0b754336a"
+    },
+    {
+      "bytes": 3559,
+      "path": "hold-shift/evaluation/TARGETS_01.json",
+      "sha256": "e259b8caf9ddf10c5fb63563d7eaf9be2104f8532e073350a7a8e356080752e3"
+    },
+    {
+      "bytes": 3540,
+      "path": "hold-shift/evaluation/TARGETS_02.json",
+      "sha256": "20115d79412f9d77b47a220b69c01c71f439b782665c29cb4c76e2a415d33211"
+    },
+    {
+      "bytes": 3508,
+      "path": "hold-shift/evaluation/TARGETS_03.json",
+      "sha256": "33eb77e3480ba01614455197cbab4d961d2919e24829987f0e1b6b63f1660033"
+    },
+    {
+      "bytes": 3566,
+      "path": "hold-shift/evaluation/TARGETS_04.json",
+      "sha256": "1ebea91dc386bd67131e28a0a31893be035bb50ee5a17b57ffd433d4ca90333b"
+    },
+    {
+      "bytes": 3515,
+      "path": "hold-shift/evaluation/TARGETS_05.json",
+      "sha256": "3fecc6dc1b7abc07a3d131d68b1b183c280419f17e89f7dce26670d7326574a4"
+    },
+    {
+      "bytes": 3555,
+      "path": "hold-shift/evaluation/TARGETS_06.json",
+      "sha256": "3cd2610b317a07212d354d817ee5f92a3336e281e7a9197f9f6c6280cd9280b2"
+    },
+    {
+      "bytes": 3517,
+      "path": "hold-shift/evaluation/TARGETS_07.json",
+      "sha256": "dfbdd67be29552a4e0acf515c3afb9201f59d30a1955f9fadd62bc465890992d"
+    },
+    {
+      "bytes": 346,
+      "path": "no-information/evaluation/COST.json",
+      "sha256": "a9d3e4b186472a2a8a68635128b48fd0527bb4fcaa001c7c4f90f42013622a24"
+    },
+    {
+      "bytes": 1365,
+      "path": "no-information/evaluation/RESULT.json",
+      "sha256": "b38b0365b4e51010dd0e053f3fea83aeffa8aadcfd7cc48c238769f84c79268d"
+    },
+    {
+      "bytes": 15734,
+      "path": "no-information/evaluation/SOURCE_00.json",
+      "sha256": "40050e9a404011c4fb0d70be5328d9fb2c186707415622e1467f6b87081273f3"
+    },
+    {
+      "bytes": 15762,
+      "path": "no-information/evaluation/SOURCE_01.json",
+      "sha256": "256d336e38133dcd6c4fe742da0d920f8847fe299a2e5c808c40ad9393b4267a"
+    },
+    {
+      "bytes": 15762,
+      "path": "no-information/evaluation/SOURCE_02.json",
+      "sha256": "75ba3e5329736ac1319f0d5dea69eca59802983b32af7f71ef93c05499c137ef"
+    },
+    {
+      "bytes": 15751,
+      "path": "no-information/evaluation/SOURCE_03.json",
+      "sha256": "feee4702f0ba499d89c5dd43dd5187956f1766e54ab83d5c3bb73f54306c10cb"
+    },
+    {
+      "bytes": 15740,
+      "path": "no-information/evaluation/SOURCE_04.json",
+      "sha256": "e2e8932e0a44881bb0402c39f7bda4ddade921158ea64a19305d8c0a638e0c25"
+    },
+    {
+      "bytes": 15765,
+      "path": "no-information/evaluation/SOURCE_05.json",
+      "sha256": "8eb3ac9c4dc41d6d98d905a88c7c5b120f2f11d0c47f7dfe82c472b7abb4e3d4"
+    },
+    {
+      "bytes": 15741,
+      "path": "no-information/evaluation/SOURCE_06.json",
+      "sha256": "359fdec24263eb6adeeb1a5901b70920847a93afa775a45ab1316dc4acd248c1"
+    },
+    {
+      "bytes": 15764,
+      "path": "no-information/evaluation/SOURCE_07.json",
+      "sha256": "3d4c24defa9550e1df791adbd5d0bb19c872d3d3fba903f14981febdf990e55c"
+    },
+    {
+      "bytes": 3503,
+      "path": "no-information/evaluation/TARGETS_00.json",
+      "sha256": "b5018a80f759f0d99e5d79adc703ae66266f42d9abc9f17583b6ffab6b32c7c6"
+    },
+    {
+      "bytes": 3514,
+      "path": "no-information/evaluation/TARGETS_01.json",
+      "sha256": "d4920ee3e4847a2e5828bd50494a7c7c1f30e364dc619253bbcd19b6d20d4488"
+    },
+    {
+      "bytes": 3521,
+      "path": "no-information/evaluation/TARGETS_02.json",
+      "sha256": "432b1e2994924e56d930a2167bbd8bc881730e8f708c21bed5702d065bb57eb8"
+    },
+    {
+      "bytes": 3527,
+      "path": "no-information/evaluation/TARGETS_03.json",
+      "sha256": "de52d36db6dad0fd6da6b175f5b3c53cff4639c973c8d901d8069abb2704a401"
+    },
+    {
+      "bytes": 3515,
+      "path": "no-information/evaluation/TARGETS_04.json",
+      "sha256": "7b85abfc75f489c528383b0be7a4b1837e67c0d7ccc52c22fd511ee7cd791cc9"
+    },
+    {
+      "bytes": 3537,
+      "path": "no-information/evaluation/TARGETS_05.json",
+      "sha256": "f0e4f779f62c1b9d059fe7e1bce8b42e3830621d46019988cd5b0951b72ff51c"
+    },
+    {
+      "bytes": 3526,
+      "path": "no-information/evaluation/TARGETS_06.json",
+      "sha256": "3ef532584c5964294d1e9a04734283f2256bfe50d67225bd6566b014ab8fdea6"
+    },
+    {
+      "bytes": 3514,
+      "path": "no-information/evaluation/TARGETS_07.json",
+      "sha256": "add5034ec4760bbacd487ba1bb92d785eade5f3fec6e5d36490e73f40ebccd19"
+    },
+    {
+      "bytes": 468,
+      "path": "EVALUATION_COST.json",
+      "sha256": "5dade015aa06b5b4954747af4224fdac561491bc66dae999dd2d6f5596ab3d3d"
+    }
+  ],
+  "index_sha256": "c78a457b9b4558ddc4ecf74790ebc4f5e1c2d6b7d25ac7d101d2b41decfcfcb2",
+  "native_forward_calls": 640,
+  "new_evaluation_state_targets": 384,
+  "new_training_state_targets": 0,
+  "schema": "hepta.native-parameter-owner-evaluation.v1",
+  "scope": "finite known-family identification and Python owner integration; not autonomous RSI, Rust Agentd, seven learning cells, or live state migration",
+  "timing": {
+    "ended_utc": "2026-12-20T16:10:04.822290+00:00",
+    "process_cpu_seconds": 3.2646020049999995,
+    "started_utc": "2026-12-20T16:09:55.152705+00:00",
+    "wall_seconds": 9.669586479001737
+  }
+}

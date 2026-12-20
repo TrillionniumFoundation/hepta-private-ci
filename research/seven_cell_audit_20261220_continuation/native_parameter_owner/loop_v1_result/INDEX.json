@@ -1,0 +1,718 @@
+{
+  "actual_estimator_native_calls": 3,
+  "cases": {
+    "adopt": {
+      "candidate": {
+        "coefficients_q8": [
+          192,
+          128
+        ],
+        "identity": "3105bc2795d21cb499a83628b4238f352da6fd42fc1aaaeb51c940b72687d4fe",
+        "path": "candidate.parameters.json",
+        "sha256": "3e7eae66d5d1bc8028544d42284532a0a360b9e963244821a0f3dcc56f92d793"
+      },
+      "dataset_digest": "0e1299f2987ab55528c0f34b71883af351fa9b410335233df1822c423663549e",
+      "no_update": null,
+      "observation_manifest_digest": "853cd378a56058ccd9539ba4a02996b6a7735559aa5d6f7b4738ac329c5cb000",
+      "population": {
+        "agent_id": "adopt",
+        "cells": [
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "act",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "8df1ab139fae00fd9fba234a171c672c73770cb86a23868b3701b1ff9cec24ee",
+            "kernel": "numerical",
+            "lineage": "ACT",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "ctrl",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "656a14f5b1a34e4dd67aba3f10b65589da000b89a5defaafac4dc1658a3fce3d",
+            "kernel": "numerical",
+            "lineage": "CTRL",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "learn",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "63fd09fb30c47c3ca23a9fdde5cfd9f070860056160ff0af5ecb042367515722",
+            "kernel": "numerical",
+            "lineage": "LEARN",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "mem",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "deb2de07008a9528dfabd1b77f566784be36e14bb4c30f6c0a9a087ebe95a511",
+            "kernel": "numerical",
+            "lineage": "MEM",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "perc",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "84838e699836891537a40dfdeee3681590c614b5891f8bb5653699321aba589f",
+            "kernel": "numerical",
+            "lineage": "PERC",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "pred",
+            "evaluation_profile": "785aaddda8520b12dffeb600a9b1058f65a85baf63d15ae800adca22c3f0ce9d",
+            "family": "stateful_temporal",
+            "initial_identity": "dd788d1546a901f5903cf68ca9d05cda58aa9bf9e3d91936d7223af9e6f0859b",
+            "kernel": "hia_rot2_be_parameters",
+            "lineage": "PRED",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "coefficients_q8",
+            "update_rule": "168475408809270e717cd4f13dcd0d226c1bc542add5265fdbef2c0a501cade7"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "verify",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "0f24bbc533cf00e8bae68b7bf6adafbaf4fbfa2fcce9e96cbe086005e700ecf8",
+            "kernel": "numerical",
+            "lineage": "VERIFY",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          }
+        ],
+        "max_plastic_cells": 1,
+        "principal_id": "native-parameter-owner",
+        "schema": "hepta.cell.population-plan.v1"
+      },
+      "prepared_state_sha256": "58d6b586304533595a2ab13eb7680f54831074c914e9f593641afbff6117ed0b",
+      "source": {
+        "coefficients_q8": [
+          64,
+          0
+        ],
+        "identity": "dd788d1546a901f5903cf68ca9d05cda58aa9bf9e3d91936d7223af9e6f0859b",
+        "path": "source.parameters.json",
+        "sha256": "2c41876d46681fe0aba90ec06929d68122bf8db88daf3522c4aa05bdbd2fac11"
+      }
+    },
+    "hold-shift": {
+      "candidate": {
+        "coefficients_q8": [
+          512,
+          -768
+        ],
+        "identity": "5c5250683a0c6248e07130aed5c2905bb9bc425f8346dea684ca7ce759ed2477",
+        "path": "candidate.parameters.json",
+        "sha256": "44907317442e98a8a82c2b4c5af4312afb95db9fbb105c21dd163fb3264fe80d"
+      },
+      "dataset_digest": "839378a61605ae1060d82f4ee3221f99054b11e8536f81d7a5fe79f4dbdf4e6c",
+      "no_update": null,
+      "observation_manifest_digest": "62d48462fec8910fc71dcfe0440caf20a1c43f65b5d8fffb2fcf2f5609f1e7d1",
+      "population": {
+        "agent_id": "hold-shift",
+        "cells": [
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "act",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "8df1ab139fae00fd9fba234a171c672c73770cb86a23868b3701b1ff9cec24ee",
+            "kernel": "numerical",
+            "lineage": "ACT",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "ctrl",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "656a14f5b1a34e4dd67aba3f10b65589da000b89a5defaafac4dc1658a3fce3d",
+            "kernel": "numerical",
+            "lineage": "CTRL",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "learn",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "63fd09fb30c47c3ca23a9fdde5cfd9f070860056160ff0af5ecb042367515722",
+            "kernel": "numerical",
+            "lineage": "LEARN",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "mem",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "deb2de07008a9528dfabd1b77f566784be36e14bb4c30f6c0a9a087ebe95a511",
+            "kernel": "numerical",
+            "lineage": "MEM",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "perc",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "84838e699836891537a40dfdeee3681590c614b5891f8bb5653699321aba589f",
+            "kernel": "numerical",
+            "lineage": "PERC",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "pred",
+            "evaluation_profile": "785aaddda8520b12dffeb600a9b1058f65a85baf63d15ae800adca22c3f0ce9d",
+            "family": "stateful_temporal",
+            "initial_identity": "b91bc8f6815f2f6e09e1a510b9b4eac8edee3f30006fc238ad574245c3488271",
+            "kernel": "hia_rot2_be_parameters",
+            "lineage": "PRED",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "coefficients_q8",
+            "update_rule": "168475408809270e717cd4f13dcd0d226c1bc542add5265fdbef2c0a501cade7"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "verify",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "0f24bbc533cf00e8bae68b7bf6adafbaf4fbfa2fcce9e96cbe086005e700ecf8",
+            "kernel": "numerical",
+            "lineage": "VERIFY",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          }
+        ],
+        "max_plastic_cells": 1,
+        "principal_id": "native-parameter-owner",
+        "schema": "hepta.cell.population-plan.v1"
+      },
+      "prepared_state_sha256": "b92458bd17910e15595f256ae14e88947143ad8b5a92adeea638c6cff30c695a",
+      "source": {
+        "coefficients_q8": [
+          64,
+          0
+        ],
+        "identity": "b91bc8f6815f2f6e09e1a510b9b4eac8edee3f30006fc238ad574245c3488271",
+        "path": "source.parameters.json",
+        "sha256": "f0fd22849d3f9adc429d1783425a221796a87605dac1e882b1a9c4e49a5093e0"
+      }
+    },
+    "no-information": {
+      "candidate": null,
+      "dataset_digest": "ef4aa5d0118172e458a3430b53c35f3f44c0b564b83dd91f7039d2704de12470",
+      "no_update": "native zero-information status",
+      "observation_manifest_digest": "e3611a1d265fb1266f364633f3e2c925e4b9f592a2ca98c939fe5d2f8812831f",
+      "population": {
+        "agent_id": "no-information",
+        "cells": [
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "act",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "8df1ab139fae00fd9fba234a171c672c73770cb86a23868b3701b1ff9cec24ee",
+            "kernel": "numerical",
+            "lineage": "ACT",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "ctrl",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "656a14f5b1a34e4dd67aba3f10b65589da000b89a5defaafac4dc1658a3fce3d",
+            "kernel": "numerical",
+            "lineage": "CTRL",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "learn",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "63fd09fb30c47c3ca23a9fdde5cfd9f070860056160ff0af5ecb042367515722",
+            "kernel": "numerical",
+            "lineage": "LEARN",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "mem",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "deb2de07008a9528dfabd1b77f566784be36e14bb4c30f6c0a9a087ebe95a511",
+            "kernel": "numerical",
+            "lineage": "MEM",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "perc",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "84838e699836891537a40dfdeee3681590c614b5891f8bb5653699321aba589f",
+            "kernel": "numerical",
+            "lineage": "PERC",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "pred",
+            "evaluation_profile": "785aaddda8520b12dffeb600a9b1058f65a85baf63d15ae800adca22c3f0ce9d",
+            "family": "stateful_temporal",
+            "initial_identity": "0ba3d0a8a2ed77548092734219d1aab9d8671199c029407b639d44490b25acda",
+            "kernel": "hia_rot2_be_parameters",
+            "lineage": "PRED",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "coefficients_q8",
+            "update_rule": "168475408809270e717cd4f13dcd0d226c1bc542add5265fdbef2c0a501cade7"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1
+            },
+            "cell_id": "verify",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "0f24bbc533cf00e8bae68b7bf6adafbaf4fbfa2fcce9e96cbe086005e700ecf8",
+            "kernel": "numerical",
+            "lineage": "VERIFY",
+            "min_observations": 64,
+            "objective": "objective:native-parameter-forward-error",
+            "total_work_units": 10000,
+            "trainable": "frozen",
+            "update_rule": null
+          }
+        ],
+        "max_plastic_cells": 1,
+        "principal_id": "native-parameter-owner",
+        "schema": "hepta.cell.population-plan.v1"
+      },
+      "prepared_state_sha256": "87578a8b659e8e9e877c0cff7c1dc502ec9ed8ad43334353dc9c119fa4430c53",
+      "source": {
+        "coefficients_q8": [
+          64,
+          0
+        ],
+        "identity": "0ba3d0a8a2ed77548092734219d1aab9d8671199c029407b639d44490b25acda",
+        "path": "source.parameters.json",
+        "sha256": "c05ec7ad6ca54a63f1cb165d4f9f40c53e98eea46225958ec093a2a48ae82c15"
+      }
+    }
+  },
+  "evaluation_state_targets": 0,
+  "files": [
+    {
+      "bytes": 366,
+      "path": "FIT_COST.json",
+      "sha256": "78da9e49d39185a2fedf7cf46d32029701464b6919eaf4de526d80ae34a2409c"
+    },
+    {
+      "bytes": 605,
+      "path": "LIBRARIES.json",
+      "sha256": "fe46f62c19369fa019c5e716801e2115a1db44fee4b69ab64bcbac9e2437048c"
+    },
+    {
+      "bytes": 20074,
+      "path": "NATIVE_FIT_TRACE.jsonl",
+      "sha256": "18ed6cd8abfb1ea55fe6dff8abd696aba49962a39e5aa3ff7bf2d9871bd7affd"
+    },
+    {
+      "bytes": 5371,
+      "path": "PROTOCOL.json",
+      "sha256": "10212f3a7e1327174cf199e7f97928cf81b8e0008b057688d33d2034cdca2db5"
+    },
+    {
+      "bytes": 17922,
+      "path": "SOURCE.json",
+      "sha256": "1f6c1402b2bf6303c6eaa71c881c1f6fd12766a6d0d70f06eb2c234563688605"
+    },
+    {
+      "bytes": 1269,
+      "path": "adopt/FIT_RESULT.json",
+      "sha256": "179fdc4a335c40e3ef0588791f381e7d4997ccdab5366afe46eaf33ac1c9d1e5"
+    },
+    {
+      "bytes": 7265,
+      "path": "adopt/NATIVE_FIT.json",
+      "sha256": "0f5a466cea6a5cbab1adcb88228fe52ee7351f2d0ed05adf7be758b7af28bd35"
+    },
+    {
+      "bytes": 20881,
+      "path": "adopt/OBSERVATION_MANIFEST.json",
+      "sha256": "cc4140f01b49875127101a6288a780ef1557e693e9c57353aed168fbb974dc2f"
+    },
+    {
+      "bytes": 7259,
+      "path": "adopt/OLD_REQUEST.json",
+      "sha256": "22912fba4feb54e66bef991390e67b9bdc63b42987056ba489a774e10852fdf6"
+    },
+    {
+      "bytes": 450560,
+      "path": "adopt/PREPARED_OWNER.sqlite",
+      "sha256": "1e1451de48e1e9490749f4fe4c76cf7c1b502d032455223a0465690b30f33553"
+    },
+    {
+      "bytes": 385,
+      "path": "adopt/PREPARE_COST.json",
+      "sha256": "6170bdb1fc4075c3b95be9a1dcdc5ad022387f9251675b157fe3d0d84db698cc"
+    },
+    {
+      "bytes": 36379,
+      "path": "adopt/TRAINING_DATASET.json",
+      "sha256": "6c201ffd32e0188728c80b4ccc719251326f6c18cc52fad165e3d9d3c56aa3dc"
+    },
+    {
+      "bytes": 117130,
+      "path": "adopt/TRAINING_RECEIPTS.json",
+      "sha256": "529d587c8a833fb1130336a6e201b332b3f87e1c699c1ffaa70715f3015aaaca"
+    },
+    {
+      "bytes": 1223,
+      "path": "adopt/candidate.parameters.json",
+      "sha256": "3e7eae66d5d1bc8028544d42284532a0a360b9e963244821a0f3dcc56f92d793"
+    },
+    {
+      "bytes": 722,
+      "path": "adopt/source.parameters.json",
+      "sha256": "2c41876d46681fe0aba90ec06929d68122bf8db88daf3522c4aa05bdbd2fac11"
+    },
+    {
+      "bytes": 1263,
+      "path": "hold-shift/FIT_RESULT.json",
+      "sha256": "f5b1169a067868870c9c49d5f461a47881b69be9eea2a5e601866ab33a4871bf"
+    },
+    {
+      "bytes": 7276,
+      "path": "hold-shift/NATIVE_FIT.json",
+      "sha256": "69d76593cd33908a4bbfa24c100f12868870c8161fad79c1cbe64a18c92978f1"
+    },
+    {
+      "bytes": 20881,
+      "path": "hold-shift/OBSERVATION_MANIFEST.json",
+      "sha256": "7ea27707e1be5a5be730fa8ebde7227e0b5304df853e06ea893db7b9d651f493"
+    },
+    {
+      "bytes": 7314,
+      "path": "hold-shift/OLD_REQUEST.json",
+      "sha256": "3042ee3daef3c0491417a1a6b5c11ff328946188274221634b9ac10058f445db"
+    },
+    {
+      "bytes": 450560,
+      "path": "hold-shift/PREPARED_OWNER.sqlite",
+      "sha256": "0b4caaebc37edde81f7167b5f0efce76ac5bf0f23acb820827d4bf6dea02bf54"
+    },
+    {
+      "bytes": 377,
+      "path": "hold-shift/PREPARE_COST.json",
+      "sha256": "59b9b3146836533b9fb29679cd92d40de6c9f432e287f0cdafd8e8a296b5b040"
+    },
+    {
+      "bytes": 36247,
+      "path": "hold-shift/TRAINING_DATASET.json",
+      "sha256": "0dc810d2834a088d10a7131f9e0ee510ecef30bccc01a389be3f9c580774020f"
+    },
+    {
+      "bytes": 117409,
+      "path": "hold-shift/TRAINING_RECEIPTS.json",
+      "sha256": "069907f862235e5ff1ebb1367bf37d26f1fd2485afb7499c6bf26c9dba9159fe"
+    },
+    {
+      "bytes": 1229,
+      "path": "hold-shift/candidate.parameters.json",
+      "sha256": "44907317442e98a8a82c2b4c5af4312afb95db9fbb105c21dd163fb3264fe80d"
+    },
+    {
+      "bytes": 727,
+      "path": "hold-shift/source.parameters.json",
+      "sha256": "f0fd22849d3f9adc429d1783425a221796a87605dac1e882b1a9c4e49a5093e0"
+    },
+    {
+      "bytes": 5925,
+      "path": "libraries/BUILD_RESULT.json",
+      "sha256": "b240cfef9e8af5bcc01396734ac78e7877a9fd0f0a89845ca921fe0b5bf97a99"
+    },
+    {
+      "bytes": 1644,
+      "path": "libraries/LS_SOURCE_MANIFEST.json",
+      "sha256": "9434eecae867f22ae043eff3b5829d9bd1dbc2ed58f6fe0f3140c4d98a3f12ac"
+    },
+    {
+      "bytes": 54056,
+      "path": "libraries/libtemporal_identification_q8.so",
+      "sha256": "7e89c44cc7610a9b27398a2e395bf06cb3e80efa32be7bffc9362e2805501356"
+    },
+    {
+      "bytes": 21288,
+      "path": "libraries/temporal_forward.so",
+      "sha256": "d3147671163fc34e17f01646d11fc86b1c4702577c0654951e647fa52ef5d9e3"
+    },
+    {
+      "bytes": 1028,
+      "path": "no-information/FIT_RESULT.json",
+      "sha256": "be5d9752cedc5f2214a38331d517015ba029637d3bee7b1e58d2111618e3d036"
+    },
+    {
+      "bytes": 7038,
+      "path": "no-information/NATIVE_FIT.json",
+      "sha256": "948da886e76131b9a3dc6b94488927fb2b2624c928d3949e696a2786af87b285"
+    },
+    {
+      "bytes": 20881,
+      "path": "no-information/OBSERVATION_MANIFEST.json",
+      "sha256": "7eea1f1b70a1e962a0f32ddf6bbce2da2e9b890bf845d62d619f765edbfccc8b"
+    },
+    {
+      "bytes": 7356,
+      "path": "no-information/OLD_REQUEST.json",
+      "sha256": "c8acfbcc683a3fea8761b14a043bcaf6b9a28c1b6ae91a9b92e223be928490db"
+    },
+    {
+      "bytes": 442368,
+      "path": "no-information/PREPARED_OWNER.sqlite",
+      "sha256": "e38cb78ab10bde2e207cf68f62bc7d938cebef3e310cfdcf867a43d883e25a8e"
+    },
+    {
+      "bytes": 384,
+      "path": "no-information/PREPARE_COST.json",
+      "sha256": "9be3aafae23a129911d7304e324abceab8f90e4de0524fc2753f3d0bdbfbbf33"
+    },
+    {
+      "bytes": 34551,
+      "path": "no-information/TRAINING_DATASET.json",
+      "sha256": "5ff0d1778b572ad089cf3660a704bebf6049d5a3e708dceb472800ebba602076"
+    },
+    {
+      "bytes": 114454,
+      "path": "no-information/TRAINING_RECEIPTS.json",
+      "sha256": "9aa5c225b67785fc19851d664b969e0533f881ac709f0eb3e1af7f1b4a161dc7"
+    },
+    {
+      "bytes": 731,
+      "path": "no-information/source.parameters.json",
+      "sha256": "c05ec7ad6ca54a63f1cb165d4f9f40c53e98eea46225958ec093a2a48ae82c15"
+    }
+  ],
+  "native_forward_calls": 192,
+  "protocol_sha256": "10212f3a7e1327174cf199e7f97928cf81b8e0008b057688d33d2034cdca2db5",
+  "schema": "hepta.native-parameter-owner-index.v1",
+  "scope": "finite known-family identification and Python owner integration; not autonomous RSI, Rust Agentd, seven learning cells, or live state migration",
+  "source_sha256": "1f6c1402b2bf6303c6eaa71c881c1f6fd12766a6d0d70f06eb2c234563688605",
+  "timing": {
+    "ended_utc": "2026-12-20T16:09:09.077481+00:00",
+    "process_cpu_seconds": 8.668920455,
+    "started_utc": "2026-12-20T16:08:35.798785+00:00",
+    "wall_seconds": 33.27875004499947
+  },
+  "training_state_targets": 192
+}
