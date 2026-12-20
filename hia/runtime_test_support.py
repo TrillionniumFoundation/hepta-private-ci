@@ -227,7 +227,13 @@ def prepare_codex_cli(run, repo, native, environment, dependencies, *, consumer=
                 compiler["result"]["compiler"], config, receipts))
         if configured["status"] == "passed":
             env.update(configured["result"]["environment"])
-        dependencies = (*dependencies, configured)
+        # A fresh receipt root cannot admit an unwrapped defining artifact
+        # reused from the earlier inventory build in this owned target.
+        refreshed = run.stage(prefix + "-policy-defining-crate-refresh",
+            ["cargo", "clean", "--locked", "-p", "similar",
+             "--target-dir", env["CARGO_TARGET_DIR"]],
+            cwd=repo / "codex-rs", env=env, depends=(*dependencies, configured))
+        dependencies = (*dependencies, configured, refreshed)
     built = run.stage(prefix + "-build", codex_cli_command(native),
                       cwd=repo / "codex-rs", env=env, depends=dependencies,
                       check=lambda item: bind_codex_cli(repo, Path(item["stdout"]),

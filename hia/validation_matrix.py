@@ -124,14 +124,16 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
                     names.append(prefix + "-zsh-fixture")
     if "native" in modes and agentd.PACKAGE in packages:
         names += ["native-agentd-codex" + suffix for suffix in
-                  ("-rustc-sysroot", "-policy-configuration", "-policy-admission")]
+                  ("-rustc-sysroot", "-policy-configuration", "-policy-defining-crate-refresh",
+                   "-policy-admission")]
     if "codex-hepta-infer-worker-host" in packages:
         for selected in modes:
             prefix = selected + "-codex-hepta-infer-worker-host"
             names += [selected + "-worker-codex-build", prefix + "-cli-admission"]
             if selected == "native":
                 names += [selected + "-worker-codex" + suffix for suffix in
-                          ("-rustc-sysroot", "-policy-configuration", "-policy-admission")]
+                          ("-rustc-sysroot", "-policy-configuration", "-policy-defining-crate-refresh",
+                           "-policy-admission")]
     if complete_consumers:
         names += ["current-source-retention", "original-full-crate-obligations",
                   "native-artifacts-before-consumers",
