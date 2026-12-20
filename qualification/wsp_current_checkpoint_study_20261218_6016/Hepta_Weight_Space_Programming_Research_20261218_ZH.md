@@ -30,6 +30,8 @@ HIA消费者已完成实际构建、原5项身份测试、数字工具名校验�
 
 最新续接完成了合格F32 Q排除、共同终端偏移的真实50空交集及同ELF原生绑定。Belief点态50/50可行，但整个非降logit校准族有10个顺序冲突，下一步是状态相关权重或安全动作选择。30动作对的正见证使零阈值全局单比较排除扫描不再必要。并行Q147 F64候选在33个已曝光世界通过原Actor/价值核对：10个独立状态的20个state-law提高，1个世界的两个root-law提高，reference全状态零下降。ROG剩余6项功能测试通过。成功F64点另经一次F32舍入后原门出现7条比较失败，原F64成功保持。详见8.34–8.41、9.3–9.5与10.3。
 
+最新量化稳健LP已经得到一个F32可表示Q147候选，通过原36,364精确门、13,452次原F64 Actor和66个law DAG，保存动作及价值与旧F64成功点全同。它解决了这个已曝光33世界设计问题中的直接舍入失败，尚未验证原生F32前向或新环境。独立Fresh16四臂审阅则确认：旧成功F64点相对reference/R3全部根价值不变，仅一个OOD世界的两个状态局部改善；不支持样本外根收益优势。13,452状态的原H来源与8,202组完整成员映射也已核对通过。正常Colab只读入口已安装并实读，两个旧runtime消失，科学unknown保留。详见8.42–8.44、9.6–9.7和10.4。
+
 Pocket4 Laya/ModernBERT、Fit53、HCSNQ001 是不同模型。研究用 Fit53 的改善不能写成当前交易模型已经改善。
 
 ## 二、Pocket4 实际模型和训练收益
@@ -999,6 +1001,45 @@ worker CPU0.027826433秒、wall0.033700372秒、RSS13672 KiB；child总CPU0.1691
 
 实际主事件CPU39.531359471秒、wall42.660242134秒，精确门阶段wall36.680876572秒；退出2为预期拒绝，未超时。既有十事件wall756.851031524998689秒加本次成为799.511273658998109秒，准备/恢复/审阅/传输成本另记。原RESULT6502 B、SHAbbec33db099d566e7eb21f3e234c469dd71775f9e98263b90bba8493dea65887；原报告与白名单源见[22dac151舍入消融](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/22dac151ddfcbac6c9afe0ccd9c0042fb621484f/qualification/wsp_q147_f32_rounding_20261220_4e1f_r1)。该结果加强9.5的dtype约束：原F64身份应直接绑定原生F64路径；若另研究F32，需要在构造候选时为全部比较及半径预留量化余量，并以新冻结协议验证。
 
+### 8.42 将量化格式与执行误差纳入权重规划
+
+根完成了一般量化稳健条件推导及独立静审。固定盒B=∏[l_j,u_j]，M_j=max(|l_j|,|u_j|)≤最大有限F32；非零M的RN32误差界为δ_j=2^max(floor(log2 M_j)−24,−150)，M=0时δ=0。对固定H/B后的仿射行a_i·x≥b_i，令ρ_i=Σ|a_ij|δ_j；精确满足a_i·x≥b_i+ρ_i+τ_i即可保证a_i·RN32(x)≥b_i+τ_i。严格tie行需τ_i>0。完整半径可用逐坐标距离上界加δ后的平方和收紧，或以变量t引入二阶锥条件；后者不再是LP。
+
+执行误差ε_i必须覆盖RN32(B)或扩张盒∏[l_j−δ_j,u_j+δ_j]；只在未扩张B上证明后直接套用可能无效。加入ρ_i+ε_i+τ_i给出实际比较的充分余量。数值LP状态与单点BLAS实测差分别不能代替精确规划前提和全域执行界，保守内域失败也不排除全部F32。原稿、修订与独立审阅均保留；本推导未执行新LP、候选或head。
+
+完整稿Hepta_Quantization_Robust_Weight_Planning_20261220_ZH.md，11,530 B、SHAcf2942b649bcf9af72463fe5de1bef41fd032b2b24d0cb653943d18830c883f8，Library libfile_fde3_f-ede5d31edbc0819181f847ad166ba6f7_8da960a3c0b48191a74898256d846263 v2。独立审阅5,101 B、SHAe5febe4c3d9fafbc15c91947b6aeac2adac69eee915f99a5ea496a8c0ca83095，Library libfile_fde3_f-2ac344b34d6881918991cc060efec220_8da960a3c0b48191a74898256d846263。
+
+### 8.43 量化稳健LP实际保留原F64设计收益
+
+[87928fb量化稳健构造](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/87928fb77bf39317b7ffb37c2059b89ae47bed71/qualification/wsp_q147_quantization_robust_lp_20261220_4e1f_r1)固定原R3 Belief、上游、33世界与16条路径比较，为全部19,959比较加入事前域舍入界，并向内收紧原parent半径4的球内盒。一次HiGHS dual simplex、931次迭代；147坐标各作一次整数RN-even、独立邻格检查和F64精确提升，形成唯一完整模型162,025 B、SHA57645267cdc92df5504804a9bfde44fe4debc46688fd70a45c58b8c591624156。B49及全部非Q字段与R3不变。
+
+原19,959比较、16,404 trust和1半径共36,364条精确门全部通过，最小比较余量约2.0375786177162284e−7。13,452次原F64 Actor和66个law DAG随后通过：reference的20个state-law改善、26,884不变、0下降；两个改善root-law属于同一世界，根增量仍为900719925474099/72057594037927936。相对v1仍有32个state-law下降。只读保存输出比较确认全部13,452动作及26,904精确价值与旧F64成功点相同，因此保留旧收益，没有增加新的收益提升。
+
+147个域界在返回前固定，133个δ=2^-26、14个δ=2^-25；11,094个常数比较精确处理，实际LP为9,159×148。未舍入点全部稳健行的精确验收字段仍false，6条浮点收紧残差为负但在冻结2^-42数值门内。成功依据是舍入后模型的原exact和Actor/DAG，不能把数值Optimal解释成精确全局NDU最优。本点未进入已冻结fresh四臂、未读Fresh16，原生F32算术仍待验证，也不改变8.34不同BP4/H/2288目标的不可行结论。
+
+主事件CPU30.856872438秒、wall31.48281064999901秒；监督器wall31.814271897秒包含主事件。LP阶段约1.59220秒，原exact约13.80125秒，Actor/DAG约5.12741秒。此前11事件wall799.511273658998109秒累加为830.994084308997119秒；另加设计诊断及保存输出比较为832.03551543699723196秒。这不是全项目成本或匹配训练的速度优势。
+
+根恢复186成员私包并核对184份manifest文件、原DISPATCH/RUN_STARTED与exit0终态，没有重复科学计算。原RESULT13,284 B、SHAc63b0baba60161009cb4cd472de1457b080036ceaa31657de9be8362e0846f05。完整包8,187,931 B、SHAae66811a96bcf1bbfb8f7f8ad34689584ef4bd9399de0a67d12c5f3d36a065a0，Library libfile_fde3_f-e4f406a3b67c81918843ef5a7273e634_8da960a3c0b48191a74898256d846263。旧F64成功、直接舍入失败与更早超时均保留。
+
+### 8.44 原成功F64点的Fresh16四臂：根增量为零
+
+独立只读审阅恢复完成包315成员及事前冻结包，314份manifest内容、68份预执行内容、11源码、47输入及四端点全部匹配。四臂为parent、reference、R3和已独立验收的F64点SHA326b49f09f9703e3d15744550abaa09258159da21b1cbb47934777b201d49588，未包含8.43新量化点。16新模拟世界为IID/OOD各8，物理签名与冻结4,080历史签名及彼此不重合；不是6,197个独立样本。learned/independent两law共享世界，也不能当成两倍独立样本。
+
+accepted_lp相对reference和R3全部32个world-law根差精确0；仅一个OOD世界的一个动作变化，两处状态在两law下各增45035996273705/4503599627370496，约0.01。四条相关state-law正值不能当四个独立成功。reference/R3/accepted_lp三编辑端点的所有根效用相同。
+
+| 域／law | 编辑臂相对parent平均根差 | 正／负／平世界 |
+| --- | ---: | ---: |
+| IID learned | −0.048320486593 | 1／2／5 |
+| IID independent | −0.044610664114 | 1／2／5 |
+| OOD learned | +0.004236880998 | 2／0／6 |
+| OOD independent | +0.005540177572 | 2／0／6 |
+
+OOD两law各仍有10个非根状态相对parent退化。没有预声明部署混合权重或显著性检验，此处不任意合并域或追加选择性p值。原quality_admission=false保持；本次没有匹配新训练臂，也不能证明总体根收益优势、原生部署或未来市场收益。
+
+原四臂24,788次Actor、128次策略value pass、49,576状态更新和预声明差值分析均有COMPLETE exit0原件。两原total字段相加CPU22.491657714秒、wall31.980828120秒；较晚component之和22.520089883秒的0.028432169秒差由源码采样顺序解释，原数字未改。此次审阅只核64份NPZ、保存argmax和有理值，CPU2.780055309秒、wall2.807520310秒，新增Actor/DP/RNG/优化器0。结果仅交root，当前其他候选构造未据此调参。
+
+完整审阅包6,643,262 B（含两原ZIP），Library libfile_fde3_f-3781096db9808191bc209b26439487f6_8da960a3c0b48191a74898256d846263；报告10,407 B、SHA94160d345188c708e74796d51a500869022b2da02e3df149341031164c306d02，Library libfile_fde3_f-16f1475d45688191856a462ba58f8176_8da960a3c0b48191a74898256d846263。根已全文阅读报告；完整值、协议、旧成本及独立逐成员核对入口保留在报告与审计源码中。
+
 ## 九、HIA / HeptaRuntime 子系统
 
 目标架构如下；质量准入与事务执行各自有明确证据。
@@ -1153,6 +1194,20 @@ worker CPU0.915442秒包含于wait4 CPU0.950961秒；内部wall6.052518386秒，
 
 原稿8032 B、SHAbaf5a02fae44dde407691fceed829e6eb6460712c7dc3f175bdc2282144c1071与独立审阅6817 B、SHA3e359c1e3ce6bac8cc836123032dd64ec303a0a67aef79d4755763c1a9859bc2分别保全Library libfile_fde3_f-598340062594819197b7771c32aeb4e1_8da960a3c0b48191a74898256d846263、libfile_fde3_f-73a6d2efa3088191a02c67c276dd959b_8da960a3c0b48191a74898256d846263。独立F64 ABI/头/typed patch正在实现，尚未计为构建或候选迁移结果。
 
+### 9.6 独立F64参数ABI、头和typed patch源码已发布
+
+[hepta-runtime a9eac32d](https://github.com/TrillionniumFoundation/hepta-runtime/tree/a9eac32d759048370d84f298e88865252ab2199e/experiments/weight/hia_f64_q147_bridge_20261220_v1/source_preparation_v1)已发布21件源文件并完整回读。13份Python、25,712 B HIA源码及52份原编译器源共同冻结；完整96成员准备包333,707 B、SHA4c144d208320e2099cf53282d184363e023179a71e157b6c394ecc918c77e2ca，Library libfile_fde3_f-f71a0dafc47c8191b4e991505c83790e_8da960a3c0b48191a74898256d846263。根已全文静审ABI、顺序头、typed patch、独立参考和事务核心，核对66件源码pins；这是源级准备，尚未计为构建或原生成功。
+
+F64头读取147个uint64参数字和固定H49，每批最多2,048行；typed patch使用64位before/after，先验证全部原字再写，完整196头快照保留B49。事务核心绑定原R3/候选gzip字节、非Q字段、完整范数与实际输出，逆补丁恢复原始父工件；真实Rust/MCP owner发布仍待完成。冻结资格是13头用例、14patch用例及有限独立参考／事务检查，旧24/59/684项不重复。8.43新点另可评估复用既有F32参数→F64顺序头，须绑定实际模型与输出，不能从参数可表示性直接宣称通过。
+
+### 9.7 原13,452状态的保存输入来源已核对
+
+根唯一冻结核验返回SAVED_ORIGINAL_MAPPING_VERIFIED：33世界、13,452状态与8,202组完整成员顺序、H字节、mask、state/tick和世界来源全一致。原捕获源码使用fit53_A父模型并清零W1第3列；按该规则变换后的非头部字段与reference、R3和旧成功F64候选一致。旧成功点与R3的40,356个固定STOP/Call/Put字全同，Q147改变、B49不变；保存动作合法，本次未重算argmax。
+
+实际CPU1.56195524秒、wall1.5717970350015094秒、最大RSS136,836 KiB，3原归档前后SHA不变。模型前向、H重算、head、Actor、DP、优化器、原生调用及新候选全0。完整H原始字SHA1ad85edbb4a1d95df1403a6e61a6b7eecdfe0d0d77631ea01b92c46ea1747df4，分组H SHAe68c672acd9b4dd363e64b390f4635c0f9a5013ca3229cd9a25bf7a7777e5c76。此结果补齐保存H上的验证来源，不宣称当前平台重新执行body也会逐字相同。
+
+完整8成员包22,294 B、SHA05cbf10b51dc8180f915b1e4bebf9dfb1482c769aeb62ac90b58befac0aa01e8，Library libfile_fde3_f-d59dd8f52718819190b2b3b384712ff8_8da960a3c0b48191a74898256d846263；说明5,644 B、SHAf1605b014ebd5a1e610d8a53a7f3aa7428a9fc273bae07658f8d90a85077f861，Library libfile_fde3_f-aa4fc482a17c8191bc5bb062fb85dda4_8da960a3c0b48191a74898256d846263。原3输入大包按原Library身份引用，未重复科学运行。
+
 ## 十、资源与恢复
 
 05:38 UTC 旧资源检查三 Kaggle 为 HTTP_ERROR，三 Colab 为 AUTH_KEYRING_LOCKED；原任务因此采用隔离 desktop CPU。07:26–07:27 UTC 新检查显示三个 Colab 全部 authenticated/ready=true，Kaggle 仍 HTTP_ERROR。ready 是入口 eligibility，不等于分配成功。
@@ -1211,6 +1266,14 @@ SDK阶段化观察正在定位。没有修改auth、owner、profile、ledger或r
 
 剩余入口功能资格已闭合；旧timeout/unknown原状保留。累计功能覆盖跨Python3.12/3.14，不声称所有旧测试在新解释器重跑。生产安装按14文件create-only完整closure、原dispatcher验证及正常h.binary_write版本CAS准备；六项离线成功不改写旧云科学任务的unknown，也不证明真实SDK可观察到已消失的runtime。
 
+### 10.4 正常只读阶段检查已安装，旧任务科学结果仍未知
+
+一次正常h.binary_write版本CAS已将14件控制闭包登记到ROG，原dispatcher完整校验通过。登记内容14,785 B、SHA2953c8b87965b1856b573e12f855f9e42aa7f7785fb6dbc72ed974ef38c2e73d；mode0600、uid/gid1000、单硬链接保持，原job_registry逐项相同。回读job1a29476b47d-d253-2b0 exit0，复核RESULT1,015 B、SHA33c89f102b45abf13f2913d327b246b5d2bb24423d035879dce3c3e9cb0243b5；登记全文另以原版本binary_read核对。
+
+joint和single-unit原任务各经正常账户launcher实际调用一次manage stage-inspect。控制job1a29478c7b3-d253-2c2和1a2947964f9-d253-2cd均exit0、输出完整，返回fixed_cloud_runtime_no_longer_exists／UNAVAILABLE_NO_REMOTE_OBJECT_READS。远端对象读取0，原local_state仍unknown，未重投／释放或改科学账本。该结果关闭正常只读入口的功能和发布阻塞，没有补齐原claim/input/status或child完成记录，也不能由当前runtime缺失推断其历史执行和消失原因。
+
+完整57成员包1,207,849 B、SHAbbaab9ea56d4b183700ccd9f17945372f7d7a5712a09f4344feee6fb12eb5fae，Library libfile_fde3_f-a482ef4f03788191a59ce8f0e351c979_8da960a3c0b48191a74898256d846263。报告6,980 B、SHA315b6b27ea2f0269adb91c3730b4a894a9573afb9bbf0f3f42a927d2a834c610，Library libfile_fde3_f-2e13fcd9eaac8191883c84b19959996b_8da960a3c0b48191a74898256d846263。根已读登记复核与两项原stdout。此前INVALID_ARGUMENT和显示TypeError保留，未导致再次发布。生产阶段receipt sink还需独立实现，不能补造历史。
+
 ## 十一、交付及尚未闭合的目标
 
 已完成官方复现/消融、实际 checkpoint 和校准拆分、真实首次分歧/单步反事实、旧挑战恢复、固定 B 权重求解与拒绝、同 BP4 起点的直接/训练完整 161 世界验证、一次五端点新 128 检验、其中四世界的保存值因果归因和全部 17 缺口世界的逐状态包络、精确 KKT 同字节与独立复核、Belief49/ACT64 修复边界、4,080 条曝光账本、Pocket 历史 62 行和 ACT394 谱系检查及六次实际模型前向、固定校准与真实 ACT 保存激活分析、原生支持/argmax/浮点头阶段 1 及全 71,433 状态阶段 2、D/T 精确稳定筛查及未决行 HIA 重放、MCP 回滚验证。
@@ -1230,7 +1293,10 @@ SDK阶段化观察正在定位。没有修改auth、owner、profile、ledger或r
 | 当前H下Q-only是否值得继续拟合固定目标 | 已证明合格HIA顺序头的全部允许F32候选均不可行 | Belief、表示或可选安全动作下的新可行共享参数 |
 | 统一终端共同偏移是否解除冲突 | 全50状态190比较的精确全局交集为空 | 状态相关终端能力，且在原支付下验证NDU |
 | HIA新精确区间planner | 24/24合成资格及真实50状态190比较同ELF绑定通过 | MCP消费者与新F64参数ABI资格 |
-| 当前Colab正常只读诊断入口 | observer15/helper7及剩余6项全部通过 | 正常版本CAS安装、原任务stage-inspect及真实SDK核对 |
+| 当前Colab正常只读诊断入口 | 功能资格、正常CAS安装和两项实际stage-inspect均完成 | 旧runtime已消失；原科学unknown保留，生产阶段receipt sink另需实现 |
+| 正收益点的F32存储可实现性 | 一次量化稳健LP的唯一点通过原exact/Actor/DAG，与旧F64动作和值全同 | 同候选原生算术资格及独立未见环境比较 |
+| 原F64候选的13,452状态输入来源 | 完整成员、H、mask、世界顺序及固定终端字已核验 | 原生动作全同后才能继承既有价值结果 |
+| 成功F64点是否已有新环境根增益 | Fresh16全部根相对reference/R3不变，局部状态改善；IID相对parent退化保留 | 新方法与匹配预算训练的独立质量提升 |
 | Pocket4最新状态刷新 | 11:53纽约完整读取成功，权重不变、0训练运行；有内存门槛诊断 | 原未来完整窗口、资源及数据获准后的独立质量结果 |
 
 这些结果已减少下一轮参数搜索范围。另一个33世界候选已通过固定设计的原Actor与reference保留；本报告2288目标的新共享参数、未见环境和未来独立评估仍待完成。失败、不可行与未知终态各自保存。
