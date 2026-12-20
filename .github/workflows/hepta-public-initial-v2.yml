@@ -89,7 +89,9 @@ jobs:
                   environment.write(f"{key}={value}\n")
           PY
           sudo apt-get update
-          sudo apt-get install -y build-essential pkg-config libcap-dev
+          sudo apt-get install -y build-essential pkg-config libcap-dev bubblewrap
+          command -v bwrap
+          bwrap --version > "$RUNNER_TEMP/hepta-public-initial-v2/bubblewrap-version.txt"
       - name: Resolve the existing checksum-verified V8 pair
         env:
           CODEX_REPO_ROOT: ${{ github.workspace }}/hepta
