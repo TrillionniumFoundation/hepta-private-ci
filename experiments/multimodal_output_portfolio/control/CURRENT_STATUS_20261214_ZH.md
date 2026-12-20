@@ -12,11 +12,12 @@
 |---|---|---|
 | P50全四底线LP | 两域16/16根；69 pricing、53 pivot、53新列；27原件2,751,197 B；独立206,847主核＋97来源/包装核 | 固定生成器/原32 κ的c⁻ LP全局最优；同primal的c⁺给真实指数包络 |
 | CE翻译 | 四log trace/384项；独立2,471核；精确宽237/2^192 | public CE∈[0.755394734545757976,0.755394734545757977]；feature∈[0.755223673023510829,0.755223673023510830] |
+| 回合级混合控制器 | 两域原32底线/完整occupancy通过；正常exit0，七原件1,696,172 B，1533边界事件；独立8627＋112核 | 最多两条完整列，回合内保持列号；外部均匀票仍为前提，有限拒绝的UNKNOWN未算成成功 |
 | D16完整最优面 | 1365正表→1320 P50表；34完整候选；独立92,425核；两域context1/2/3无下端等值策略 | 六根L+δ>U精确成立；极小保守分离不代表实际性能损失大小 |
 | 八根F32初值 | desktop正常exit0；25原件3,645,905 B；独立708核；八根逐词同旧树、均异于失败GHA | 初值相同不等于完整law；128 affine中23同/105异于一次舍入精确点积，最大位序44，不是BLAS错误判据 |
 | 完整desktop F32 | 正常exit0、完整基线law/32底线通过；5320 inverse head、24 fresh树/1824媒体；unit停止已观察 | 0/64完整残差实现，HOLD/UNKNOWN；677d/c836保留。87科学＋18载体原件完整接收中；不称数学不可行 |
 | Rational32接口 | run50561642895成功：204测试/65必需叶，657原件；独立26,842核；两格式后像已审后应用 | 原有理底线无需舍回Q32；测试绑定230a源，格式后像未冒称再测 |
-| Colab私有输入 | 23件冻结代码、本地功能验证、138工程原件；原/新ordinary和private模拟传输成功 | 正常部署/真实SDK上传待执行，本地mock不算云成功 |
+| Colab私有输入 | 23件冻结代码、本地功能验证；正常安装job 1a2918f56ee-774e-af35终态failed/124，九新文件完整核同、三live入口未变 | 已知失败前缀续接准备中；真实SDK探针尚未执行 |
 
 [P50独审](continuation_20261217/p50_all_floor_column_generation_v1/independent_control_review/PEER.md)、[CE独审](continuation_20261217/p50_ce_translation_v1/independent_control_review/PEER.md)、[D16独审](continuation_20261217/p50_d16_optimal_face_v1/independent_review/PEER_ZH.md)、[八根独审](continuation_20261217/f32_initial_diagnostic_v1/independent_control_review/PEER.md)、[desktop启动](continuation_20261217/shared_audio_exact_f32_desktop_v1/root_review/ROOT_REVIEW_ZH.md)。
 
@@ -52,9 +53,9 @@ main47601b7增量、integration4e3记忆消费链、三固定源producer/ranker�
 
 ## 当前推进
 
-1. **策略表示：** 已存最优master每输入最多两条完整列。准备回合级精确混合控制器，持久保存列号/种子，核occupancy和后验；原per-input期望floor不偷换为每seed floor，仅以可观测输入路由。源码和预算审完后正常执行。
+1. **策略表示：** [回合级控制器实际结果](continuation_20261217/p50_episode_mixture_controller_v1/ROOT_REPORT_ZH.md)已闭合保存数据编译与功能验收：完整列J回合内保持，原occupancy/后验/质量/CE全通过。实际采样需处理非二次幂分母；有限拒绝UNKNOWN不能删去或当作满足饱和文字floor。继续推导始终返回且保原κ的有限位策略及真实成本，外部均匀票前提不冒称已部署。
 2. **生成器：** 唯一desktop任务1a29182775d-774e-ae38已实际HOLD，完整接收与独审继续。完整基线复现已闭合，有限菜单未实现残差；下一步定位参数可实现域，不重跑相同菜单、不放宽32底线。原失败GHA48原件保留。
-3. **云：** [协议与本地功能审阅](continuation_20261217/colab_private_inputs_v1/ROOT_REVIEW_ZH.md)完成，46新release文件与三live切换分开准备。切换核fullSHA/expected_version，再正常小private stdlib探针、同kernel before/after和collect。child RLIMIT不冒称聚合cgroup。
+3. **云：** [协议与本地功能审阅](continuation_20261217/colab_private_inputs_v1/ROOT_REVIEW_ZH.md)完成。正常安装在文件发布阶段到达预算，原failed/124及[九文件前缀原件](continuation_20261217/colab_private_release_install_v1/FAILED_PREFIX_NORMAL_EVIDENCE.json)保留；新续接仅补已知缺件，不覆盖九旧件和三live入口。全量发布核同后再以新鲜expected_version切换，走正常private stdlib探针与collect。
 4. **全模态模型：** 接语义生成器、独立新数据、实测费用和可训练条件动态；按原NDU/底线比较实际收益/质量/成本。有限支持调度不能创造生成器本不存在的能力。
 
 HeptaRuntime Colab解析LP已有实际COLLECTED/release confirmed；旧v13私有输入拒绝也是实际源码事实，两者分别保留。Kaggle认证失败仅为原观察，不推永久不可用。未创建小时续研任务，未按20小时填充实验；开放项继续保持明确状态。
