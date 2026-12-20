@@ -133,3 +133,96 @@ async fn cancelled_dispatch_claim_fences_without_appending_a_claim_row()
     reopened.close().await;
     Ok(())
 }
+
+#[derive(Clone, Copy)]
+enum ClaimWrite {
+    Renew,
+    Enter,
+    Settle,
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn cancelled_claim_lifecycle_keeps_the_acknowledged_claim_cut()
+-> Result<(), Box<dyn std::error::Error>> {
+    for action in [ClaimWrite::Renew, ClaimWrite::Enter, ClaimWrite::Settle] {
+        let (temp, store, lease) = fixture().await?;
+        let owner_layout = layout(&temp, store.owner_agent_id());
+        let first = claim(
+            &store, OPERATION, /*owner_generation*/ 1, FENCE, /*now_unix_ms*/ 1000,
+            /*lease_duration_ms*/ 100,
+        )
+        .await?;
+        let current = match action {
+            ClaimWrite::Settle => mark_entered(&store, &first, /*now_unix_ms*/ 1001).await?,
+            ClaimWrite::Renew | ClaimWrite::Enter => first,
+        };
+        let stale = DurableDispatchClaim {
+            fencing_token: "wrong-fence".to_string(),
+            ..current.clone()
+        };
+        let before = store.recovery_anchor().await?;
+        let rejected = match action {
+            ClaimWrite::Renew => {
+                renew(
+                    &store, &stale, /*now_unix_ms*/ 1002, /*lease_duration_ms*/ 200,
+                )
+                .await
+            }
+            ClaimWrite::Enter => mark_entered(&store, &stale, /*now_unix_ms*/ 1002).await,
+            ClaimWrite::Settle => mark_settled(&store, &stale, /*now_unix_ms*/ 1002).await,
+        };
+        assert!(matches!(
+            rejected,
+            Err(LocalLeaseOutboxError::StaleFence(_))
+        ));
+        assert!(store.commit_gate.commit_allowed());
+        assert_eq!(store.recovery_anchor().await?, before);
+        let claim_rows: Vec<String> = sqlx::query_scalar(
+            "SELECT claim_sha256 FROM cognitive_operation_dispatch_claims WHERE operation_id = ? ORDER BY claim_sequence",
+        ).bind(OPERATION).fetch_all(&store.pool).await?;
+        let held = store.pool.begin_with("BEGIN IMMEDIATE").await?;
+        let mut pending = Box::pin(async {
+            match action {
+                ClaimWrite::Renew => {
+                    renew(
+                        &store, &current, /*now_unix_ms*/ 1002, /*lease_duration_ms*/ 200,
+                    )
+                    .await
+                }
+                ClaimWrite::Enter => mark_entered(&store, &current, /*now_unix_ms*/ 1002).await,
+                ClaimWrite::Settle => mark_settled(&store, &current, /*now_unix_ms*/ 1002).await,
+            }
+        });
+        std::future::poll_fn(|context| {
+            assert!(pending.as_mut().poll(context).is_pending());
+            Poll::Ready(())
+        })
+        .await;
+        drop(pending);
+        assert!(!store.commit_gate.commit_allowed());
+        held.rollback().await?;
+        assert!(matches!(
+            store
+                .append_source(
+                    &crate::CognitiveAccess::agent_private(store.owner_agent_id().clone()),
+                    &crate::cognitive_test_support::source(
+                        crate::CognitiveScope::AgentPrivate,
+                        "after-cancel",
+                        "must stay unpublished",
+                    ),
+                )
+                .await,
+            Err(crate::CognitiveStoreError::Unavailable(_))
+        ));
+        drop(lease);
+        store.close().await;
+        let reopened = CognitiveStore::open(&owner_layout).await?;
+        assert_eq!(reopened.recovery_anchor().await?, before);
+        let reopened_claim_rows: Vec<String> = sqlx::query_scalar(
+            "SELECT claim_sha256 FROM cognitive_operation_dispatch_claims WHERE operation_id = ? ORDER BY claim_sequence",
+        ).bind(OPERATION).fetch_all(&reopened.pool).await?;
+        assert_eq!(reopened_claim_rows, claim_rows);
+        reopened.close().await;
+    }
+    Ok(())
+}
