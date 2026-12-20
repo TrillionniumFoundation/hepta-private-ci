@@ -24,14 +24,18 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def read(path):
+def decode(raw):
     def unique(pairs):
         value = dict(pairs)
         if len(value) != len(pairs):
             raise ValueError("duplicate JSON key")
         return value
 
-    return json.loads(Path(path).read_text(), object_pairs_hook=unique)
+    return json.loads(raw, object_pairs_hook=unique)
+
+
+def read(path):
+    return decode(Path(path).read_bytes())
 
 
 def write(path, value):
@@ -376,19 +380,48 @@ def confirm_copied(
     study,
     p,
     metadata,
-    global_path,
+    global_bytes,
+    expected_global_sha,
     locations,
     fit_clocks,
     replay_of=None,
 ):
+    core.require(
+        hashlib.sha256(global_bytes).hexdigest() == expected_global_sha,
+        "pinned global seal bytes differ",
+    )
+    seal = decode(global_bytes)
+    seeds = (
+        p["confirmation_seeds"]
+        if metadata["partition"] == "confirmation"
+        else [2026121931]
+    )
+    rhos = [0, 1, 2] if metadata["partition"] == "confirmation" else [1]
+    expected_keys = {(seed, rho) for seed in seeds for rho in rhos}
+    core.require(
+        metadata["partition"] in ("development", "confirmation")
+        and metadata["smoke"] is (metadata["partition"] == "development")
+        and metadata["seeds"] == seeds
+        and metadata["correlation_indices"] == rhos,
+        "cold confirmation sample differs from the frozen partition",
+    )
+    core.require(
+        len(seal["cases"]) == len(seal["fit_artifacts"]) == len(expected_keys)
+        and {(row["seed"], row["rho"]) for row in seal["cases"]}
+        == {(row["seed"], row["rho"]) for row in seal["fit_artifacts"]}
+        == set(locations)
+        == expected_keys,
+        "complete pinned case set required before confirmation",
+    )
     if output.is_relative_to(source) or any(
         output.is_relative_to(root) for root in locations.values()
     ):
         raise ValueError("confirmation output must be outside immutable inputs/source")
     output.mkdir(parents=True, exist_ok=False)
     write(output / "PROTOCOL.json", metadata)
-    shutil.copyfile(global_path, output / "SEALED_MODELS.json")
-    seal, seal_path = read(global_path), output / "SEALED_MODELS.json"
+    seal_path = output / "SEALED_MODELS.json"
+    with seal_path.open("xb") as stream:
+        stream.write(global_bytes)
     fits = {(r["seed"], r["rho"]): r["sha256"] for r in seal["fit_artifacts"]}
     started = study.clock()
     try:
@@ -403,8 +436,13 @@ def confirm_copied(
         for case in cases:
             study.verify_fit(case)
         core.require(
+            len(cases) == len(expected_keys)
+            and {(case["seed"], case["rho"]) for case in cases} == expected_keys,
+            "restored case set differs before any confirmation call",
+        )
+        core.require(
             source_manifest(source) == metadata["source_sha256"]
-            and sha(global_path) == sha(seal_path),
+            and sha(seal_path) == expected_global_sha,
             "frozen source/global seal changed",
         )
         write(
@@ -421,7 +459,13 @@ def confirm_copied(
                 clocks=study.elapsed(started),
             ),
         )
-        reports = [study.confirm_retained(case, p, seal_path) for case in cases]
+        reports = []
+        for case in cases:
+            core.require(
+                sha(seal_path) == expected_global_sha,
+                "pinned seal copy changed before confirmation",
+            )
+            reports.append(study.confirm_retained(case, p, seal_path))
         summary = study.aggregate(
             reports, metadata["seeds"], metadata["correlation_indices"], p
         )
@@ -482,13 +526,18 @@ def confirm_copied(
 
 
 def confirm_global(source, shards, global_path, expected_sha, output):
-    if sha(global_path) != expected_sha:
+    global_bytes = global_path.read_bytes()
+    if hashlib.sha256(global_bytes).hexdigest() != expected_sha:
         raise ValueError("external global seal SHA differs")
     _, core, study, p, expected, locations = gather_shards(source, shards)
-    actual = read(global_path)
+    actual = decode(global_bytes)
     core.require(
         all(actual.get(k) == v for k, v in expected.items()),
         "external global seal does not cover the exact complete fits",
+    )
+    core.require(
+        sha(global_path) == expected_sha,
+        "external global seal changed after validation",
     )
     metadata = dict(
         protocol=p,
@@ -513,7 +562,8 @@ def confirm_global(source, shards, global_path, expected_sha, output):
         study,
         p,
         metadata,
-        global_path,
+        global_bytes,
+        expected_sha,
         locations,
         expected["fit_shards"],
     )
@@ -532,7 +582,9 @@ def replay_development(source, original, output):
         "cold replay is limited to the predeclared development smoke",
     )
     global_path = original / "SEALED_MODELS.json"
-    seal = read(global_path)
+    global_bytes = global_path.read_bytes()
+    expected_global_sha = hashlib.sha256(global_bytes).hexdigest()
+    seal = decode(global_bytes)
     core.require(
         seal["protocol_sha256"] == protocol_sha
         and seal["protocol_digest"] == core.C.digest(p)
@@ -546,6 +598,10 @@ def replay_development(source, original, output):
     verify_case_files(
         replay, core, directory, seal["cases"][0], seal["fit_artifacts"][0]["sha256"], p
     )
+    core.require(
+        sha(global_path) == expected_global_sha,
+        "external development seal changed after validation",
+    )
     return confirm_copied(
         source,
         output,
@@ -553,7 +609,8 @@ def replay_development(source, original, output):
         study,
         p,
         dict(metadata, execution_workers=1, driver_sha256=sha(Path(__file__))),
-        global_path,
+        global_bytes,
+        expected_global_sha,
         {(2026121931, 1): directory},
         [],
         replay_of=sha(original / "RESULT.json"),
