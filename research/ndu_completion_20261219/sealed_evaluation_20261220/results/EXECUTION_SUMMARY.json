@@ -1,0 +1,66 @@
+{
+  "commands": {
+    "offline": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/tmp/hepta-ndu-42f4deba94c4/research/ndu_completion_20261219/generative_controller/score_critic.py",
+        "--critics",
+        "/tmp/ndu-frozen-inputs-42f4deba94c4/critic/actual_fit_v1/CRITICS.json",
+        "--critics-fixed",
+        "/tmp/ndu-frozen-inputs-42f4deba94c4/critic/actual_fit_v1/CRITICS_FIXED_BEFORE_TEST_SCORING.json",
+        "--decisions",
+        "/tmp/ndu-frozen-inputs-42f4deba94c4/critic/actual_decisions_v1/TEST_DECISIONS.json",
+        "--decisions-fixed",
+        "/tmp/ndu-frozen-inputs-42f4deba94c4/critic/actual_decisions_v1/TEST_DECISIONS_FIXED_BEFORE_SCORING.json",
+        "--selection-manifest",
+        "/tmp/ndu-frozen-inputs-42f4deba94c4/cohort/selection/SELECTION_MANIFEST.json",
+        "--targets",
+        "/tmp/ndu-frozen-inputs-42f4deba94c4/cohort/selection/scoring_only/TARGETS_sealed_test.json",
+        "--out",
+        "/tmp/hepta-ndu-42f4deba94c4/research/ndu_completion_20261219/sealed_evaluation_20261220/results/OFFLINE_SCORES.json"
+      ],
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-20T07:33:12.870374+00:00",
+      "started_at_utc": "2026-12-20T07:33:11.625968+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 1.2444206969994411
+    },
+    "online": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/tmp/hepta-ndu-42f4deba94c4/research/ndu_completion_20261219/generative_controller/score_online.py",
+        "--artifacts",
+        "/tmp/ndu-frozen-inputs-42f4deba94c4/online/research/ndu_completion_20261219/continuation_runtime/generative_online_v1",
+        "--bundle",
+        "/tmp/ndu-frozen-inputs-42f4deba94c4/online/research/ndu_completion_20261219/generative_controller/online_v1/frozen_bundle_v2",
+        "--selection-manifest",
+        "/tmp/ndu-frozen-inputs-42f4deba94c4/cohort/selection/SELECTION_MANIFEST.json",
+        "--targets",
+        "/tmp/ndu-frozen-inputs-42f4deba94c4/cohort/selection/scoring_only/TARGETS_sealed_test.json",
+        "--out",
+        "/tmp/hepta-ndu-42f4deba94c4/research/ndu_completion_20261219/sealed_evaluation_20261220/results/online"
+      ],
+      "exit_code": 0,
+      "finished_at_utc": "2026-12-20T07:33:11.625641+00:00",
+      "started_at_utc": "2026-12-20T07:33:11.395408+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.23023078000187525
+    }
+  },
+  "decoder_training_calls": 0,
+  "frozen_commit": "aa7b639acd3b3708f004fc6ee0c9791af3797a39",
+  "new_model_calls": 0,
+  "offline_policy_count": 23,
+  "online_policy_count": 3,
+  "passed": true,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "schema": "hepta.ndu.frozen-score-replay.v1",
+  "source_sha256": "3c9153f68f85a4d9048eed105db35077ccdb2da92dab8043ef356cb4ac95ad59",
+  "target_content_displayed": false,
+  "target_read_by_scorers_after_frozen_identity_checks": true
+}
