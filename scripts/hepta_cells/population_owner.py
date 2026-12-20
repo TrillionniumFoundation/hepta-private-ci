@@ -11,7 +11,11 @@ import json
 from .bundle import Bundle, validate_local_update
 from .component_types import CellError, ComponentIdentity, _bounded_json
 from .population import PopulationPlan
-from .population_session import initialize_sessions, reject_session_transition, annotate_session
+from .population_session import (
+    initialize_sessions,
+    reject_session_transition,
+    annotate_session,
+)
 
 
 class PopulationPolicy:

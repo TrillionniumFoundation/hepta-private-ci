@@ -16,10 +16,7 @@ def create(
     _transaction_open=False,
 ):
     identity = owner._identity(component)
-    if (
-        type(total_work_units) is not int
-        or not 1 <= total_work_units <= 1000000000000
-    ):
+    if type(total_work_units) is not int or not 1 <= total_work_units <= 1000000000000:
         raise CellError("invalid total work budget")
     view, policy = _bounded_json(retrieval_view), _bounded_json(asdict(budget))
     if _transaction_open:
@@ -31,9 +28,7 @@ def create(
         if owner.db.execute(
             "SELECT 1 FROM cells WHERE partition=?", (partition.digest,)
         ).fetchone():
-            raise CellError(
-                "partition already exists; reopen its existing database"
-            )
+            raise CellError("partition already exists; reopen its existing database")
         for resource in ("cells", "epochs", "checkpoints"):
             owner._capacity(resource, partition)
         owner._population.create(partition, component, budget, total_work_units)
@@ -65,4 +60,3 @@ def create(
             owner.db.rollback()
         raise
     return checkpoint
-

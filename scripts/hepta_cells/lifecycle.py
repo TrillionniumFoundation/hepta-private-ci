@@ -201,11 +201,22 @@ class CellOwner:
         return state
 
     def create(
-        self, partition, component, retrieval_view=None, budget=Budget(),
-        total_work_units=1000000, *, _transaction_open=False,
+        self,
+        partition,
+        component,
+        retrieval_view=None,
+        budget=Budget(),
+        total_work_units=1000000,
+        *,
+        _transaction_open=False,
     ):
         return create_partition(
-            self, partition, component, retrieval_view, budget, total_work_units,
+            self,
+            partition,
+            component,
+            retrieval_view,
+            budget,
+            total_work_units,
             _transaction_open=_transaction_open,
         )
 
@@ -694,7 +705,9 @@ class CellOwner:
         return group_adopt(self, members, qualification)
 
     def rollback_group(self, members, adoption_digest, expected_population_digest):
-        return group_rollback(self, members, adoption_digest, expected_population_digest)
+        return group_rollback(
+            self, members, adoption_digest, expected_population_digest
+        )
 
     def adopt(self, partition, component, qualification: Qualification):
         if type(qualification) is not Qualification:
