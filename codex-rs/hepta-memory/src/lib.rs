@@ -61,6 +61,13 @@ pub use lane_c_snapshot::MAX_LANE_C_PAGE_ANCESTRY_REVISIONS;
 pub use lane_c_snapshot::MAX_LANE_C_PAGE_CITATIONS;
 pub use lane_c_snapshot::MAX_LANE_C_SNAPSHOT_PAGE_HEADS;
 
+pub use shared_experience::SharedReplayConsumerBudgetV1;
+pub use shared_experience::SharedReplayConsumerEntryV1;
+pub use shared_experience::SharedReplayConsumerOutcomeV1;
+pub use shared_experience::SharedReplayOwnerV1;
+pub use shared_experience::SharedReplaySourceEvidenceV1;
+pub use shared_experience::with_shared_replay_sources_v1;
+
 pub use codex_hepta_memory_retrieval::RetrievalCandidateIdentityV1;
 pub use cognitive_compact::COGNITIVE_COMPACT_HOOK_NAMESPACE;
 pub use cognitive_compact::COGNITIVE_COMPACT_HOOK_SCHEMA_VERSION;
