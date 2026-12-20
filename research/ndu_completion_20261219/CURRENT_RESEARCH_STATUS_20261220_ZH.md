@@ -6,7 +6,7 @@
 
 **方向可行：将多模态输入编码成联合生成过程的初态，在共享预算下动态决定生成、精修、切换通道、验证与停止，用完整任务的递归效用训练和评价。** 组合的对象是实际生成操作及其资源分配。文字、音频、图像和视频本身不能按金融资产权重直接相加。
 
-仓库已有有限条件生成训练、真实冻结 Qwen 的约束与引导生成、一般递归推导、原生执行接口和 HIA 控制核。真实四模态神经模型、共享状态、原始 NDU 偏好形成、资源控制与普通产品入口尚未全部连通，不能标记为原目标全部闭合。
+仓库已有微型四模态重建训练、有限条件生成训练、真实冻结 Qwen 的约束与引导生成、一般递归推导、原生执行接口和 HIA 控制核。达到任务质量的四模态模型、共享状态、原始 NDU 偏好形成、资源控制与普通产品入口尚未全部连通，不能标记为原目标全部闭合。
 
 本轮核对 aa7b639a 基线后，发现并正常合并两条更晚的独有研究线，保留双亲与原件：
 
@@ -16,6 +16,7 @@
 | [08e867b7](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/08e867b7e8d5bcc6e2830b0900eab9de59e29186) | 合并 resource-control 的 42 个后续提交，分别保留两次 QP 执行 |
 | [da3f05d4](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/da3f05d402d6946f52cc1aab73c442e5a0a50633) | 合并 adaptive-generation 的 45 个后续提交，包含生成、递归理论、HIA 和候选本地完成接口 |
 | [0e7efa3b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0e7efa3b065d373d460e8558f753dafd0a2a0b27) | 新增生成机会、可用信息与 critic 误判损失分解，精确核对 35,638 个策略 |
+| [e45bf2d8](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/e45bf2d8372dd80fb203b633173da53d42a91e5a) | 新增完整 N 分支递归离散化核对、真实 tokenizer / processor 与冻结生产函数 CPU 自动微分验证 |
 
 两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
 
@@ -53,18 +54,19 @@ a_k\in{\cal A}(s_k),\quad b_{k+1}=b_k-c_k.
 
 ## 3. 必须明确 NDU 的目标
 
-原 NDU 同时涉及外部状态和偏好形成：
+原 NDU 同时涉及外部状态和偏好形成。按原稿的控制无关扩散写为：
 
 \[
-dc_t=\mu(c_t,a_t)dt+\sigma_c(c_t,a_t)dW_t,\qquad
-du_t=h(c_t,u_t,a_t,\nu_t)dt+\sigma_u(c_t,u_t,a_t)dW_t,
+dc_t=\mu(c_t,a_t)dt+\sigma_c(c_t)dW_t,\qquad
+du_t=h(c_t,u_t;a_t,\nu_t)dt+\sigma_u(c_t,u_t)dW_t,
 \]
 \[
-dY_t=-f(t,s_t,a_t,Y_t,Z_t)dt+Z_t^\top dW_t,\qquad
+dY_t=-[f_{\rm flow}(t,s_t,a_t,\nu_t)-\lambda L(t,s_t,a_t,\nu_t)-\delta Y_t]dt
+       +Z_t^\top dW_t,\qquad
 Y_T=G(s_T,q).
 \]
 
-训练和推理提高初始价值 Y_0，同时满足预算、任务完成与输出约束。原主文的仿射 driver 与加入熵风险项的 driver 是不同目标；偏好形成 u 也不是给 reward 换名字。
+训练和推理提高初始价值 Y_0，同时满足预算、任务完成与输出约束。原仿射 driver 不依赖 Z；受控扩散和一般 f(t,s,a,Y,Z) 是另行研究的扩展。加入熵风险项会改变目标；偏好形成 u 也不是给 reward 换名字。
 
 当前多数生成实验采用固定风险系数的 entropic certainty equivalent：
 
@@ -92,7 +94,12 @@ R=G(\text{联合输出},q)-\text{资源费用}.
 f(t,s,a,V,(\sigma^a)^\top\nabla V)\right\}.
 \]
 
-固定 entropic 扩展还含 \(-\rho\nabla V^\top A^a\nabla V/2\)。Merton 思想提供状态、风险、资源与续接价值共同决定分配的结构；自然生成过程的动力学仍须建立。
+若选择扩展 driver \(f=r-\delta y-\kappa(t)\|z\|^2/2\)，上式的 f 展开包含
+\(-\kappa(t)\nabla V^\top A^a\nabla V/2\)，不是在 f 外再加一次。
+若目标为固定初始风险 \(\rho_0\) 下的折扣总收益 CE，局部单位应使用
+\(\kappa(t)=\rho_0e^{-\delta t}\)；恒定 \(\kappa\) 的嵌套递归是另一目标。
+当前无折扣实验可取常数风险参数。Merton 思想提供状态、风险、资源与续接价值
+共同决定分配的结构；自然生成过程的动力学仍须建立。
 
 资源权重的真实含义决定解的形态：
 
@@ -113,7 +120,9 @@ f(t,s,a,V,(\sigma^a)^\top\nabla V)\right\}.
 
 ### 本轮补上的两类理论结果
 
-**控制信息。** 令停止和精修的指数净损失为 \(F_0,F_1\)，\(L=F_0-F_1\)，推理可见信息为 \({\cal G}\)。可执行精修机会为
+**控制信息。** 固定同一初始候选的一次 entropic stop/refine 决策，两动作均可行，
+外部评价、风险和费用定义相同。令包含已付及新增费用的指数净损失为 \(F_0,F_1\)，
+\(L=F_0-F_1\)，推理可见信息为 \({\cal G}\)。可执行的指数损失矩改善为
 
 \[
 I_{\cal G}={\mathbb E}[({\mathbb E}[L\mid{\cal G}])_+].
@@ -130,7 +139,12 @@ I_{\cal H}-I_{\cal G}
 
 critic 的额外损失只在判错处积分真实条件差。它区分生成器没有改善能力、状态遗漏可识别信息、critic 估计错误三个问题。未来输出 oracle 不能用于在线选择。[精修信息分解](continuation_theory/REFINEMENT_IDENTIFIABILITY_ZH.md)已用 128 个有限模型、5 个反例和 35,638 个策略精确核对。
 
-**从二元事件扩展到全结果。** 对完整噪声基，证明
+\(I_{\cal G}\) 不是直接的 CE 差：若 \(W_0=E[F_0]\)，CE 改善为
+\(\rho^{-1}\log[W_0/(W_0-I_{\cal G})]\)。精修不可行时需加入可测可行掩码；
+该分解不自动延伸到任意一般递归 NDU。
+
+**从二元事件扩展到全结果。** 在完整噪声基、已存在唯一隐式根及
+\(D=1-hf_y>0\) 的前提下，证明
 
 \[
 \|B_i\|^2=h(1-p_i)/p_i,\qquad
@@ -163,6 +177,14 @@ p_\theta(a\mid p,x)\frac{h_\theta(pa,x)}{h_\theta(p,x)}.
 已有 opt-in 本地完成接口可保存并完成实际观察过的字节，不再调用 decoder。默认 CLI / Agentd / AppServer 尚未全部切换。见[核心完成记录](../../codex-rs/hepta-infer-core/src/local_candidate_completion.rs)和[worker 接口](../../codex-rs/hepta-infer-worker-host/src/model_worker_local_candidate.rs)。
 
 ## 6. 实验实际说明什么
+
+### 早期 S32 四模态重建
+
+S32 使用缓存的真实四塔 encoder 表示，训练 adapter、flow、policy 和四输出
+head，共 827,123 个 F32 参数，实际产生文本、RGB、PCM 和视频。基础 encoder
+没有更新；代表性文本退化为常量、图像 / 视频近灰度，任务质量未达到目标。
+这项实际四模态训练历史不能被抹去，也不能代替有任务质量和真实资源对照的联合模型。
+原始批次与直接监督对照见[历史结果](RESULTS_ZH.md)。
 
 ### 旧 free-generation 控制
 
@@ -199,6 +221,12 @@ v3 有 20,079 个输入 token、2,804 个输出 token；生成 129.2414 秒、�
 
 第一次 tokenizer 检查的临时原件随 executor 重连丢失；第二次是单独命名的新执行并完整保留。恢复观察与新结果分别记录，见[CPU 检查目录](tokenizer_cpu_validation_20261220/)。
 
+### 最终研究源码的实际 Rust 验证
+
+固定最终研究版的 7 个 Rust 文件，在 Desktop 的既有隔离 checkout 实际执行 core 与 worker-host 两包的必要 scoped suite：**285 项运行并通过，1 项 skipped，nextest 61.389 秒**。测试前后 7 个源码及 Cargo.lock 的字节身份相同，断言、watchdog、重试和默认跳过设置均未改变；完整日志的 285 条 PASS 序号和汇总一致。该结果覆盖 aa7 基础与最终研究源码，随后 main e833fb6 的 feature-grant 增量需要合并后另验。
+
+见[完整执行与源码身份](continuation_audit_20261220/NATIVE_FINAL_SOURCE_GATE_ZH.md)。这次新成功不追溯证明旧失败的原因。仓库结构、跨分支增量和原始评分的独立核对见[审计目录](continuation_audit_20261220/REPOSITORY_AUDIT_ZH.md)。
+
 ### 原 v4 神经训练仍需对账
 
 v4 冻结 rank-4 输出头四臂协议。原请求确认 T4 分配和绑定，随后进入 RECONCILIATION_REQUIRED。没有收回合格 checkpoint，实际历史更新、GPU 工作量、费用和释放状态仍 unknown；它不是可赋零分的模型负结果。
@@ -220,12 +248,12 @@ HIA 适合边界明确的预算检查、候选可行性、定点效用比较、�
 | 工作 | 具体缺口 | 完成判断 |
 | --- | --- | --- |
 | 联合状态与 encoder | 内容、跨模态状态、cache、预算、偏好未形成统一部署状态 | 同一真实任务逐事件对应联合输出与观测 |
-| 四模态生成与训练 | 已有真实文本和有限生成器，尚无四模态联合神经训练 | 两通道同步输出和联合指标打通，再扩展四模态并计全成本 |
+| 四模态生成与训练 | 已有微型四模态重建与后续文本实验，尚缺达到任务质量并连接动态组合的联合模型 | 两通道同步输出和联合指标打通，再扩展四模态并计全成本 |
 | 原始递归 NDU | 熵风险、仿射 driver、偏好形成尚未统一实际训练 | 固定目标、形成动态、外部评价和离散算子，实际更新参数 |
 | 动态精修收益 | 旧 gate 停止，guide 增益不等于 refine 策略收益 | 独立新批次、同一初始候选的动作比较、冻结费用和特征 |
 | v4 原请求 | 历史效果、checkpoint、费用和释放未决 | 原身份权威终态、原件及历史效果核对 |
 | 普通产品入口 | 本地完成为 opt-in，普通入口未统一 | 相同状态、候选、权限、预算和 owner 的完整调用与恢复 |
-| 原生最终源码 | 旧 scoped suite 未整轮全绿，最终源需要独立验证 | 固定最终源码的必要 scoped 测试与失败诊断 |
+| 原生最终源码与主线整合 | 最终研究源两包已 285 passed / 1 skipped；main e833fb6 的 feature-grant 增量尚待整合验证 | 同时保留 capture、neuron feature 与 local candidate journal 及共享容量预留，固定合并源码后验证 |
 | 实际费用 | guide、验证、控制、IO、准备和未知成本未统一 | 明确包含关系和部署分布，不重复加总 |
 | 泛化及性能 | 新参与者规模小、Qwen cohort 已复用、无 HIA 加速证据 | 独立数据、足够独立任务单位及匹配成本对照 |
 

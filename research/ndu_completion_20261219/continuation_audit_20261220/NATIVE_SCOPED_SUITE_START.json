@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.ndu.runtime-receipt-redacted-derived.v1",
+  "representation": "Derived parsed and reserialized receipt; not byte-identical to private original.",
+  "original_identity": {
+    "bytes": 1330,
+    "sha256": "af40cb973570f433c52c29cec53205e4051b810bcf12b9ed63eb74d7bbe753fb",
+    "representation": "Exact original native tool text"
+  },
+  "transformations": [
+    "Private desktop home prefix replaced",
+    "Configured SSH destination replaced",
+    "Email addresses redacted",
+    "Redundant raw stream bytes_hex omitted"
+  ],
+  "original_stream_chunk_identities": {},
+  "original_offsets_and_sizes_are_not_derived_text_sizes": true,
+  "data": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "test",
+        "-p",
+        "codex-hepta-infer-core",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "created_unix_ms": 1797753082941,
+      "cwd": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/worktree",
+      "env_keys": [
+        "CARGO_BUILD_JOBS",
+        "CARGO_PROFILE_DEV_DEBUG",
+        "CARGO_TARGET_DIR",
+        "PATH",
+        "RUSTUP_TOOLCHAIN"
+      ],
+      "executable": "<DESKTOP_HOME>/.cargo/bin/just",
+      "execution_mode": "operator",
+      "host": "desktop",
+      "id": "1a2926f143d-774e-bbde",
+      "idempotency_key": "hepta-42f4deba94c4-final-native-scoped-suite-20261220-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a2926f143d-774e-bbde",
+      "request_digest": "5111d5d12df9aff3fc37080f53557ec8dccf87c12a75190f427905b2b8c4d974",
+      "request_fingerprint": 5841685286072463347,
+      "ssh_target": "<CONFIGURED_DESKTOP_TARGET>",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2926f143d-774e-bbde"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2926f143d-774e-bbde"
+    },
+    "local_record_pending": false,
+    "reused": false
+  }
+}

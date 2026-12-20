@@ -1,0 +1,284 @@
+{
+  "schema": "hepta.ndu.recovered-independent-score-review.v2",
+  "created_utc": "2026-12-20T07:55:18.261217+00:00",
+  "provenance": "New post-reconnection independent run; earlier unpublished script/result lost. Not first project scoring; prior adaptive branch already scored this same online batch.",
+  "method": {
+    "edit_distance": "independent full matrix",
+    "ce": "mpmath 110-digit direct negative log mean exp",
+    "project_scorer_imported": false,
+    "admission_rerun": false,
+    "offline_costs": "frozen trace costs, not independent offline physical ledger admission"
+  },
+  "source_identities": {
+    "continuation_runtime/generative_online_v1/OUTPUTS.json": {
+      "bytes": 170541,
+      "sha256": "b27831cfd7783d467910b6186f55fb0b712d10d52537d109869bd1141adc2b9c"
+    },
+    "continuation_runtime/generative_online_v1/INPUTS.json": {
+      "bytes": 7823,
+      "sha256": "0d5d9b9a50d9e9ea36e83a3d18e494b16db40beba67909a297efdcec1d1d8e01"
+    },
+    "continuation_runtime/generative_online_v1/DECISIONS.json": {
+      "bytes": 61061,
+      "sha256": "8faaa0b3704bf5f905dc827b666fcf89a949c4bd2cab4ecdefbe7d468f4879fb"
+    },
+    "continuation_runtime/generative_online_v1/POLICY_RUNS.json": {
+      "bytes": 60531,
+      "sha256": "961ef937ddfe330f8903919afac2cae961be9ac282a2cb9bbf31a1843a0a45fa"
+    },
+    "actual_decisions_v1/TEST_DECISIONS.json": {
+      "bytes": 632100,
+      "sha256": "6d235def1f7b0a9bc3483331cd94d52124e6c25aa6e8ac4a72bcbe0f3de3b505"
+    },
+    "selection/scoring_only/TARGETS_sealed_test.json": {
+      "bytes": 7332,
+      "sha256": "cdad7c12f42d33e22008519ee3df36750a5ecd022f99962ef381665a14806d18"
+    }
+  },
+  "online_report_identity": {
+    "bytes": 49275,
+    "sha256": "2687d31e70d0e53123882c1eac9922abf095c5534a5480a93825ca02f71b63ad"
+  },
+  "offline_report_identity": {
+    "bytes": 310894,
+    "sha256": "e9a8facc2cc558b63b7038275337e66162b70bda404ac30623c2cd64739bfeb3"
+  },
+  "script_identity": {
+    "bytes": 11889,
+    "sha256": "25313406f095a7daa94debed68ef3ef8aef32c279a4b2ddd0dd7fca6224f598e"
+  },
+  "online": {
+    "policies": 3,
+    "packet_metric_vectors": 96,
+    "group_summaries": 15,
+    "ce_values": 45,
+    "max_ce_display_absolute_difference": "4.96856213673876684632972535293e-19",
+    "passed": true
+  },
+  "offline": {
+    "policies": 23,
+    "packet_metric_vectors": 736,
+    "group_summaries": 115,
+    "ce_values": 345,
+    "max_ce_display_absolute_difference": "4.96856213673876684632972535293e-19",
+    "passed": true
+  },
+  "online_pairs": [
+    {
+      "first": "always_initial/known_projected",
+      "second": "always_refine/known_projected",
+      "packets": 32,
+      "identical_initial_raw_texts": 32,
+      "identical_initial_tokens": 32,
+      "identical_selected_texts": 29,
+      "identical_quality_vectors": 32,
+      "identical_output_token_costs": 0
+    },
+    {
+      "first": "always_initial/known_projected",
+      "second": "ndu/known_projected/eta_1_256",
+      "packets": 32,
+      "identical_initial_raw_texts": 32,
+      "identical_initial_tokens": 32,
+      "identical_selected_texts": 32,
+      "identical_quality_vectors": 32,
+      "identical_output_token_costs": 32
+    },
+    {
+      "first": "always_refine/known_projected",
+      "second": "ndu/known_projected/eta_1_256",
+      "packets": 32,
+      "identical_initial_raw_texts": 32,
+      "identical_initial_tokens": 32,
+      "identical_selected_texts": 29,
+      "identical_quality_vectors": 32,
+      "identical_output_token_costs": 0
+    }
+  ],
+  "offline_copy_comparisons": [
+    {
+      "policy": "always_initial/known_projected",
+      "packets": 32,
+      "equal_quality_vectors_to_copy": 32,
+      "equal_texts_to_copy": 21,
+      "more_calls_and_tokens_than_copy": 32
+    },
+    {
+      "policy": "always_refine/known_projected",
+      "packets": 32,
+      "equal_quality_vectors_to_copy": 32,
+      "equal_texts_to_copy": 22,
+      "more_calls_and_tokens_than_copy": 32
+    },
+    {
+      "policy": "expected_value/known_projected/eta_0",
+      "packets": 32,
+      "equal_quality_vectors_to_copy": 32,
+      "equal_texts_to_copy": 21,
+      "more_calls_and_tokens_than_copy": 32
+    },
+    {
+      "policy": "expected_value/known_projected/eta_1_256",
+      "packets": 32,
+      "equal_quality_vectors_to_copy": 32,
+      "equal_texts_to_copy": 21,
+      "more_calls_and_tokens_than_copy": 32
+    },
+    {
+      "policy": "expected_value/known_projected/eta_1_64",
+      "packets": 32,
+      "equal_quality_vectors_to_copy": 32,
+      "equal_texts_to_copy": 21,
+      "more_calls_and_tokens_than_copy": 32
+    },
+    {
+      "policy": "ndu/known_projected/eta_0",
+      "packets": 32,
+      "equal_quality_vectors_to_copy": 32,
+      "equal_texts_to_copy": 21,
+      "more_calls_and_tokens_than_copy": 32
+    },
+    {
+      "policy": "ndu/known_projected/eta_1_256",
+      "packets": 32,
+      "equal_quality_vectors_to_copy": 32,
+      "equal_texts_to_copy": 21,
+      "more_calls_and_tokens_than_copy": 32
+    },
+    {
+      "policy": "ndu/known_projected/eta_1_64",
+      "packets": 32,
+      "equal_quality_vectors_to_copy": 32,
+      "equal_texts_to_copy": 21,
+      "more_calls_and_tokens_than_copy": 32
+    },
+    {
+      "policy": "rule/constraint_gate/known_projected",
+      "packets": 32,
+      "equal_quality_vectors_to_copy": 32,
+      "equal_texts_to_copy": 22,
+      "more_calls_and_tokens_than_copy": 32
+    },
+    {
+      "policy": "rule/constraint_or_unknown_gate/known_projected",
+      "packets": 32,
+      "equal_quality_vectors_to_copy": 32,
+      "equal_texts_to_copy": 22,
+      "more_calls_and_tokens_than_copy": 32
+    },
+    {
+      "policy": "rule/constraint_or_unknown_token96/known_projected",
+      "packets": 32,
+      "equal_quality_vectors_to_copy": 32,
+      "equal_texts_to_copy": 22,
+      "more_calls_and_tokens_than_copy": 32
+    }
+  ],
+  "online_all_test_summaries": {
+    "always_initial/known_projected": {
+      "actual_call_cost_total": {
+        "call_count": 32,
+        "cuda_event_span_milliseconds": 17178.03874206543,
+        "generation_call_wall_seconds": 17.561172245000023,
+        "input_token_count": 2232,
+        "output_token_count": 261
+      },
+      "control_compute_wall_seconds": 0.0002983880000897443,
+      "empirical_net_ce_rho_1": {
+        "0": "0.577527113555138672",
+        "1/256": "0.545571780058600473",
+        "1/64": "0.448556107006981875"
+      },
+      "exact_captions": 0,
+      "legacy_text_valid_count": 32,
+      "mean_quality": {
+        "known_character_accuracy": "1",
+        "legacy_byte_edit_quality": "40239004361/69537811200",
+        "missing_character_accuracy": "0",
+        "unicode_character_edit_quality": "40239004361/69537811200"
+      },
+      "packets": 32,
+      "policy_wall_seconds_including_evidence_writes": 18.0795002320001,
+      "selected_refinements": 0
+    },
+    "always_refine/known_projected": {
+      "actual_call_cost_total": {
+        "call_count": 64,
+        "cuda_event_span_milliseconds": 22152.710563659668,
+        "generation_call_wall_seconds": 22.912416209000355,
+        "input_token_count": 5219,
+        "output_token_count": 513
+      },
+      "control_compute_wall_seconds": 0.0002936390000627398,
+      "empirical_net_ce_rho_1": {
+        "0": "0.577527113555138672",
+        "1/256": "0.514545576196921452",
+        "1/64": "0.320871342415228462"
+      },
+      "exact_captions": 0,
+      "legacy_text_valid_count": 32,
+      "mean_quality": {
+        "known_character_accuracy": "1",
+        "legacy_byte_edit_quality": "40239004361/69537811200",
+        "missing_character_accuracy": "0",
+        "unicode_character_edit_quality": "40239004361/69537811200"
+      },
+      "packets": 32,
+      "policy_wall_seconds_including_evidence_writes": 23.8033550199998,
+      "selected_refinements": 32
+    },
+    "ndu/known_projected/eta_1_256": {
+      "actual_call_cost_total": {
+        "call_count": 32,
+        "cuda_event_span_milliseconds": 11404.857284545898,
+        "generation_call_wall_seconds": 11.792812914000024,
+        "input_token_count": 2232,
+        "output_token_count": 261
+      },
+      "control_compute_wall_seconds": 0.001981784999941283,
+      "empirical_net_ce_rho_1": {
+        "0": "0.577527113555138672",
+        "1/256": "0.545571780058600473",
+        "1/64": "0.448556107006981875"
+      },
+      "exact_captions": 0,
+      "legacy_text_valid_count": 32,
+      "mean_quality": {
+        "known_character_accuracy": "1",
+        "legacy_byte_edit_quality": "40239004361/69537811200",
+        "missing_character_accuracy": "0",
+        "unicode_character_edit_quality": "40239004361/69537811200"
+      },
+      "packets": 32,
+      "policy_wall_seconds_including_evidence_writes": 12.286110808000103,
+      "selected_refinements": 0
+    }
+  },
+  "copy_all_test_summary": {
+    "empirical_net_ce_rho_1": {
+      "0": "0.577527113555138672",
+      "1/256": "0.577527113555138672",
+      "1/64": "0.577527113555138672"
+    },
+    "exact_captions": 0,
+    "legacy_text_valid_count": 32,
+    "mean_quality": {
+      "known_character_accuracy": "1",
+      "legacy_byte_edit_quality": "40239004361/69537811200",
+      "missing_character_accuracy": "0",
+      "unicode_character_edit_quality": "40239004361/69537811200"
+    },
+    "packets": 32,
+    "selected_refinements": 0,
+    "trace_cost_total": {
+      "call_count": 0,
+      "cuda_event_span_milliseconds": 0,
+      "generation_call_wall_seconds": 0,
+      "input_token_count": 0,
+      "output_token_count": 0
+    }
+  },
+  "reference_or_prediction_text_exported": false,
+  "new_model_calls": 0,
+  "new_training": false
+}

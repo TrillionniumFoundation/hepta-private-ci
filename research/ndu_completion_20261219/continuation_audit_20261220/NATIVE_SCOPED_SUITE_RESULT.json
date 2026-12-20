@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.ndu.final-native-scoped-suite-result.v1",
+  "created_utc": "2026-12-20T08:04:01.979882+00:00",
+  "job_id": "1a2926f143d-774e-bbde",
+  "state": "succeeded",
+  "exit_code": 0,
+  "tests_run": 285,
+  "passed": 285,
+  "failed": 0,
+  "timed_out": 0,
+  "skipped": 1,
+  "skipped_lines": [],
+  "nextest_seconds": 61.389,
+  "pass_ordinals_exactly_1_to_285": true,
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-infer-core",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--test-threads",
+    "1",
+    "--retries",
+    "0"
+  ],
+  "watchdog_unchanged": true,
+  "retries": 0,
+  "source_or_assertions_modified": false,
+  "all_seven_sources_identical_before_after": true,
+  "source_files": [
+    {
+      "bytes": 31896,
+      "matches_published_final": true,
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "sha256": "19beaa70db2f5e861435ef05e631d364d554997988b88f2b532a8d9012c9ced2"
+    },
+    {
+      "bytes": 13584,
+      "matches_published_final": true,
+      "path": "codex-rs/hepta-infer-core/src/local_candidate_completion.rs",
+      "sha256": "d3686ca126801a973085befdc7abafe699426e3c46745aa164aa65ef8787d236"
+    },
+    {
+      "bytes": 38291,
+      "matches_published_final": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "sha256": "bbc7c0e2fdb0830bb8c556768eac42ecf34840936e32736e6ace925a520903d6"
+    },
+    {
+      "bytes": 9816,
+      "matches_published_final": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs",
+      "sha256": "6fe0f309a0fe71ff2f1f0385bd212a4de6d19dd038ea106a57b839f9d9815193"
+    },
+    {
+      "bytes": 9970,
+      "matches_published_final": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_local_candidate.rs",
+      "sha256": "e96f1899d4bd2539a18acd56492de3c35ddade6f5c65eac91efc71257ff7d952"
+    },
+    {
+      "bytes": 17042,
+      "matches_published_final": true,
+      "path": "codex-rs/hepta-infer-worker-host/tests/generation_execution.rs",
+      "sha256": "d202430a0db47d62adb9a1a29fca490285150a0e07ac5ec0c500a19804fc0619"
+    },
+    {
+      "bytes": 14219,
+      "matches_published_final": true,
+      "path": "codex-rs/hepta-infer-worker-host/tests/generation_execution/local_candidate_tests.rs",
+      "sha256": "a55dae83750e0ca32c999a9f0a7749eeb7d39fa1ab8422409cbaa95e2b7e4d1c"
+    }
+  ],
+  "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+  "actual_base_commit": "aa7b639acd3b3708f004fc6ee0c9791af3797a39",
+  "published_source_commit": "5030a5af496ca1e9207ce6feb2ac2e4d1d1222e0",
+  "integrated_code_snapshot": "da3f05d402d6946f52cc1aab73c442e5a0a50633",
+  "original_stderr": {
+    "bytes": 84295,
+    "sha256": "c45db89881abff314979ce91a3be0b07a73dfa9e12a852cb5a55af6fa8d9abf2"
+  },
+  "original_stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "public_redacted_stderr": {
+    "bytes": 84303,
+    "sha256": "188d4099fdabc383f1b46a696319e59ab72dff9027c78aee4010c078267892f1"
+  },
+  "public_log_representation": "Derived private-home/SSH-target/email-redacted text. Complete original private bytes retained separately.",
+  "six_original_pages_contiguous_to_eof": true,
+  "preflight_job": "1a2926e17d9-774e-bbd4",
+  "postflight_job": "1a29278a768-774e-bc48",
+  "scope": [
+    "New actual final-source scoped run; original failures remain unchanged.",
+    "Latest main e833 changes were not installed or tested in this run.",
+    "No claim of full-repository correctness, absence of all intermittent failures, media quality or new model training."
+  ]
+}
