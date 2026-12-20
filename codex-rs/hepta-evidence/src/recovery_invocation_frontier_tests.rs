@@ -427,7 +427,8 @@ async fn recovery_snapshot_binds_invocation_sequence_and_recording_time() -> Res
 }
 
 #[tokio::test]
-async fn recovery_snapshot_v3_invocation_change_refuses_stale_atomic_identity_binding() -> Result<()> {
+async fn recovery_snapshot_v3_invocation_change_refuses_stale_atomic_identity_binding() -> Result<()>
+{
     let temp = TempDir::new()?;
     let sqlite = sqlite_config(&temp);
     let store = HeptaEvidenceStore::open(&sqlite).await?;
@@ -438,7 +439,9 @@ async fn recovery_snapshot_v3_invocation_change_refuses_stale_atomic_identity_bi
     assert_ne!(current, old);
     assert_eq!(store.recovery_snapshot().await?, legacy);
     assert!(matches!(
-        store.bind_recovery_store_id_at_snapshot_v3("store:invocations-v3", &old).await,
+        store
+            .bind_recovery_store_id_at_snapshot_v3("store:invocations-v3", &old)
+            .await,
         Err(EvidenceError::InvalidRecord(_))
     ));
     assert_eq!(store.recovery_store_id().await?, None);

@@ -36,7 +36,10 @@ async fn recovery_snapshot_commits_intent_unknown_and_original_operation_receipt
         .append_provider_effect_intent(&intent)
         .await
         .expect("prepare");
-    let prepared = store.recovery_snapshot_v3().await.expect("prepared snapshot");
+    let prepared = store
+        .recovery_snapshot_v3()
+        .await
+        .expect("prepared snapshot");
     assert_ne!(
         prepared, before,
         "prepared effect must participate in recovery admission"
@@ -46,7 +49,10 @@ async fn recovery_snapshot_commits_intent_unknown_and_original_operation_receipt
         .mark_provider_effect_indeterminate(&intent.key, "lost_response")
         .await
         .expect("unknown");
-    let unknown = store.recovery_snapshot_v3().await.expect("unknown snapshot");
+    let unknown = store
+        .recovery_snapshot_v3()
+        .await
+        .expect("unknown snapshot");
     assert_ne!(
         unknown, prepared,
         "uncertainty must not disappear behind the same checkpoint"
@@ -61,7 +67,10 @@ async fn recovery_snapshot_commits_intent_unknown_and_original_operation_receipt
         .append_provider_effect_ack_from_source(&completed, ProviderEffectAckSource::StatusLookup)
         .await
         .expect("reconcile original operation");
-    let resolved = store.recovery_snapshot_v3().await.expect("receipt snapshot");
+    let resolved = store
+        .recovery_snapshot_v3()
+        .await
+        .expect("receipt snapshot");
     assert_ne!(
         resolved, unknown,
         "receipt must be included without changing logical identity"
@@ -210,7 +219,10 @@ async fn recovery_snapshot_commits_effect_history_after_the_first_page() {
         .await
         .expect("next page");
     assert_ne!(
-        store.recovery_snapshot_v3().await.expect("complete snapshot"),
+        store
+            .recovery_snapshot_v3()
+            .await
+            .expect("complete snapshot"),
         first_page,
         "a later page must not be omitted from the recovery commitment"
     );
@@ -290,7 +302,10 @@ async fn recovery_snapshot_refuses_changed_json_with_retained_record_digests() {
             .await
             .expect("restore original bytes");
         assert_eq!(
-            store.recovery_snapshot_v3().await.expect("restored snapshot"),
+            store
+                .recovery_snapshot_v3()
+                .await
+                .expect("restored snapshot"),
             before
         );
     }
@@ -358,7 +373,10 @@ async fn recovery_snapshot_refuses_effect_projection_drift_with_retained_payload
                 .await
                 .expect("restore original projection");
             assert_eq!(
-                store.recovery_snapshot_v3().await.expect("restored snapshot"),
+                store
+                    .recovery_snapshot_v3()
+                    .await
+                    .expect("restored snapshot"),
                 before
             );
         }};
@@ -641,19 +659,36 @@ async fn recovery_snapshot_v3_effect_change_refuses_stale_atomic_identity_bindin
     let sqlite = sqlite_config(&temp);
     let store = HeptaEvidenceStore::open(&sqlite).await.expect("open");
     let legacy = store.recovery_snapshot().await.expect("legacy snapshot");
-    let old = store.recovery_snapshot_v3().await.expect("empty V3 snapshot");
+    let old = store
+        .recovery_snapshot_v3()
+        .await
+        .expect("empty V3 snapshot");
     store
         .append_provider_effect_intent(&intent())
         .await
         .expect("durable effect intent");
-    let current = store.recovery_snapshot_v3().await.expect("current V3 snapshot");
+    let current = store
+        .recovery_snapshot_v3()
+        .await
+        .expect("current V3 snapshot");
     assert_ne!(current, old);
-    assert_eq!(store.recovery_snapshot().await.expect("legacy contract"), legacy);
+    assert_eq!(
+        store.recovery_snapshot().await.expect("legacy contract"),
+        legacy
+    );
     assert!(matches!(
-        store.bind_recovery_store_id_at_snapshot_v3("store:effects-v3", &old).await,
+        store
+            .bind_recovery_store_id_at_snapshot_v3("store:effects-v3", &old)
+            .await,
         Err(EvidenceError::InvalidRecord(_))
     ));
-    assert_eq!(store.recovery_store_id().await.expect("unbound after refusal"), None);
+    assert_eq!(
+        store
+            .recovery_store_id()
+            .await
+            .expect("unbound after refusal"),
+        None
+    );
     store
         .bind_recovery_store_id_at_snapshot_v3("store:effects-v3", &current)
         .await
@@ -663,9 +698,18 @@ async fn recovery_snapshot_v3_effect_change_refuses_stale_atomic_identity_bindin
         .await
         .expect("read-only reopen");
     assert_eq!(
-        reopened.recovery_store_id().await.expect("persisted identity"),
+        reopened
+            .recovery_store_id()
+            .await
+            .expect("persisted identity"),
         Some("store:effects-v3".to_string())
     );
-    assert_eq!(reopened.recovery_snapshot_v3().await.expect("persisted frontier"), current);
+    assert_eq!(
+        reopened
+            .recovery_snapshot_v3()
+            .await
+            .expect("persisted frontier"),
+        current
+    );
     reopened.close().await;
 }

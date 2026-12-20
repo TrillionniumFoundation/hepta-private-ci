@@ -7,7 +7,7 @@ fn private_metrics_dir() -> std::io::Result<tempfile::TempDir> {
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt as _;
-        builder.permissions(std::fs::Permissions::from_mode(0o700));
+        builder.permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700));
     }
     builder.tempdir()
 }

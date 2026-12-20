@@ -63,9 +63,9 @@ impl HeptaEvidenceStore {
     ) -> Result<EvidenceRecoverySnapshotV3, EvidenceError> {
         let base = Self::recovery_snapshot_in_transaction(transaction).await?;
         let (provider_effect_rows, provider_effect_frontier_sha256) =
-            crate::recovery_effect_frontier::snapshot(&mut **transaction).await?;
+            crate::recovery_effect_frontier::snapshot(transaction).await?;
         let (provider_invocation_rows, provider_invocation_frontier_sha256) =
-            crate::recovery_invocation_frontier::snapshot(&mut **transaction).await?;
+            crate::recovery_invocation_frontier::snapshot(transaction).await?;
         Ok(EvidenceRecoverySnapshotV3 {
             schema_version: 3,
             database_lineage: base.database_lineage,

@@ -158,7 +158,10 @@ async fn repeated_status_ack_persists_provenance_and_fences_late_dispatch_after_
         .append_provider_effect_ack(&accepted)
         .await
         .expect("dispatch acceptance");
-    let before = store.recovery_snapshot_v3().await.expect("dispatch snapshot");
+    let before = store
+        .recovery_snapshot_v3()
+        .await
+        .expect("dispatch snapshot");
     assert_eq!(
         store
             .append_provider_effect_ack_observation(
@@ -251,7 +254,10 @@ async fn repeated_unknown_and_status_observations_survive_recovery_without_erasi
             .expect("read quarantine")
             .expect("stored effect");
         assert_eq!(quarantined.state(), ProviderEffectState::Indeterminate);
-        let unknown = store.recovery_snapshot_v3().await.expect("unknown snapshot");
+        let unknown = store
+            .recovery_snapshot_v3()
+            .await
+            .expect("unknown snapshot");
         assert_ne!(unknown, prior);
         assert_eq!(
             store
@@ -353,7 +359,10 @@ async fn exhausted_observation_clock_refuses_new_events_without_forgetting_exact
     .execute(&store.pool)
     .await
     .expect("import exhausted ordering clock");
-    let before = store.recovery_snapshot_v3().await.expect("exhausted snapshot");
+    let before = store
+        .recovery_snapshot_v3()
+        .await
+        .expect("exhausted snapshot");
     assert!(
         matches!(store.append_provider_effect_ack_observation(&completed, ProviderEffectAckSource::StatusLookup).await,
         Err(EvidenceError::Corrupt(detail)) if detail.contains("clock is exhausted"))
@@ -457,7 +466,10 @@ async fn separate_store_writers_preserve_latest_observation_idempotency() {
     }
     assert_eq!(
         first.recovery_snapshot_v3().await.expect("first snapshot"),
-        second.recovery_snapshot_v3().await.expect("second snapshot")
+        second
+            .recovery_snapshot_v3()
+            .await
+            .expect("second snapshot")
     );
 }
 
@@ -547,41 +559,93 @@ async fn terminal_status_reobservation_cannot_hide_an_intervening_imported_uncer
     }
 }
 
-
 #[tokio::test]
 async fn receipt_compatibility_disposition_keeps_new_observation_and_quarantine_history() {
     let temp = TempDir::new().expect("temp dir");
     let sqlite = sqlite_config(&temp);
-    let store = HeptaEvidenceStore::open(&sqlite).await.expect("open evidence");
+    let store = HeptaEvidenceStore::open(&sqlite)
+        .await
+        .expect("open evidence");
     let (intent, accepted, completed) = intent_and_acknowledgements();
-    store.append_provider_effect_intent(&intent).await.expect("intent");
-    store.append_provider_effect_ack(&accepted).await.expect("original dispatch receipt");
-    store.mark_provider_effect_indeterminate(&intent.key, "later_unknown").await.expect("quarantine");
-    let quarantined = store.recovery_snapshot_v3().await.expect("quarantined snapshot");
+    store
+        .append_provider_effect_intent(&intent)
+        .await
+        .expect("intent");
+    store
+        .append_provider_effect_ack(&accepted)
+        .await
+        .expect("original dispatch receipt");
+    store
+        .mark_provider_effect_indeterminate(&intent.key, "later_unknown")
+        .await
+        .expect("quarantine");
+    let quarantined = store
+        .recovery_snapshot_v3()
+        .await
+        .expect("quarantined snapshot");
     assert_eq!(
-        store.append_provider_effect_ack_from_source(
-            &accepted, ProviderEffectAckSource::StatusLookup
-        ).await.expect("legacy receipt-content disposition"),
+        store
+            .append_provider_effect_ack_from_source(
+                &accepted,
+                ProviderEffectAckSource::StatusLookup
+            )
+            .await
+            .expect("legacy receipt-content disposition"),
         AppendDisposition::AlreadyPresent,
     );
-    let observed = store.recovery_snapshot_v3().await.expect("new status observation");
-    assert_ne!(observed, quarantined, "receipt compatibility must not erase provenance");
+    let observed = store
+        .recovery_snapshot_v3()
+        .await
+        .expect("new status observation");
+    assert_ne!(
+        observed, quarantined,
+        "receipt compatibility must not erase provenance"
+    );
     assert_eq!(
-        store.append_provider_effect_ack_observation(
-            &accepted, ProviderEffectAckSource::StatusLookup
-        ).await.expect("strict latest observation replay"),
+        store
+            .append_provider_effect_ack_observation(
+                &accepted,
+                ProviderEffectAckSource::StatusLookup
+            )
+            .await
+            .expect("strict latest observation replay"),
         AppendDisposition::AlreadyPresent,
     );
-    assert_eq!(store.recovery_snapshot_v3().await.expect("unchanged retry"), observed);
+    assert_eq!(
+        store.recovery_snapshot_v3().await.expect("unchanged retry"),
+        observed
+    );
     assert!(matches!(
         store.append_provider_effect_ack(&completed).await,
         Err(EvidenceError::IdempotencyConflict { .. })
     ));
-    let before = store.get_provider_effect(&intent.key).await.expect("read effect").expect("effect");
+    let before = store
+        .get_provider_effect(&intent.key)
+        .await
+        .expect("read effect")
+        .expect("effect");
     assert_eq!(before.state(), ProviderEffectState::Accepted);
-    assert_eq!((before.acknowledgements.len(), before.uncertainties.len()), (2, 1));
+    assert_eq!(
+        (before.acknowledgements.len(), before.uncertainties.len()),
+        (2, 1)
+    );
     store.close().await;
-    let reopened = HeptaEvidenceStore::open(&sqlite).await.expect("reopen physical history");
-    assert_eq!(reopened.get_provider_effect(&intent.key).await.expect("read reopened").expect("effect"), before);
-    assert_eq!(reopened.recovery_snapshot_v3().await.expect("reopened commitment"), observed);
+    let reopened = HeptaEvidenceStore::open(&sqlite)
+        .await
+        .expect("reopen physical history");
+    assert_eq!(
+        reopened
+            .get_provider_effect(&intent.key)
+            .await
+            .expect("read reopened")
+            .expect("effect"),
+        before
+    );
+    assert_eq!(
+        reopened
+            .recovery_snapshot_v3()
+            .await
+            .expect("reopened commitment"),
+        observed
+    );
 }

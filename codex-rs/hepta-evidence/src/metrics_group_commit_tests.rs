@@ -6,7 +6,7 @@ fn private_metrics_dir() -> std::io::Result<tempfile::TempDir> {
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt as _;
-        builder.permissions(std::fs::Permissions::from_mode(0o700));
+        builder.permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700));
     }
     builder.tempdir()
 }
@@ -364,7 +364,10 @@ fn evidence_wal_rejects_symlink_parent_replacement_with_unchanged_file_inode() {
     let parent = root.path().join("live");
     {
         use std::os::unix::fs::DirBuilderExt as _;
-        fs::DirBuilder::new().mode(0o700).create(&parent).expect("private live parent");
+        fs::DirBuilder::new()
+            .mode(0o700)
+            .create(&parent)
+            .expect("private live parent");
     }
     let path = parent.join("journal");
     let mut owner = MetricsGroupCommitV1::open(&path).expect("original owner");
@@ -400,7 +403,10 @@ fn moved_same_evidence_wal_into_new_private_parent_cannot_earn_flush_ack() {
     let parent = root.path().join("live");
     {
         use std::os::unix::fs::DirBuilderExt as _;
-        fs::DirBuilder::new().mode(0o700).create(&parent).expect("original parent");
+        fs::DirBuilder::new()
+            .mode(0o700)
+            .create(&parent)
+            .expect("original parent");
     }
     let path = parent.join("journal");
     let mut owner = MetricsGroupCommitV1::open(&path).expect("original writer");
@@ -412,7 +418,10 @@ fn moved_same_evidence_wal_into_new_private_parent_cannot_earn_flush_ack() {
     fs::rename(&parent, &moved).expect("move original directory");
     {
         use std::os::unix::fs::DirBuilderExt as _;
-        fs::DirBuilder::new().mode(0o700).create(&parent).expect("inject new private directory");
+        fs::DirBuilder::new()
+            .mode(0o700)
+            .create(&parent)
+            .expect("inject new private directory");
     }
     fs::rename(moved.join("journal"), &path).expect("preserve original WAL inode");
     assert_eq!(

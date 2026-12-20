@@ -250,7 +250,11 @@ pub(super) fn empty_frontier(domain: &[u8]) -> Sha256Digest {
     Sha256Digest::for_bytes(&bytes)
 }
 
-pub(super) fn extend_frontier(domain: &[u8], previous: &Sha256Digest, parts: &[&[u8]]) -> Sha256Digest {
+pub(super) fn extend_frontier(
+    domain: &[u8],
+    previous: &Sha256Digest,
+    parts: &[&[u8]],
+) -> Sha256Digest {
     let mut bytes = Vec::with_capacity(
         domain.len()
             + previous.as_str().len()

@@ -493,11 +493,16 @@ impl HeptaEvidenceStore {
         )
         .await?;
         let (seq, dispositions) = match write {
-            AckObservationWrite::Replay { seq } => (seq, AckAppendDispositions {
-                acknowledgement: AppendDisposition::AlreadyPresent,
-                observation: AppendDisposition::AlreadyPresent,
-            }),
-            AckObservationWrite::Append { known_acknowledgement } => {
+            AckObservationWrite::Replay { seq } => (
+                seq,
+                AckAppendDispositions {
+                    acknowledgement: AppendDisposition::AlreadyPresent,
+                    observation: AppendDisposition::AlreadyPresent,
+                },
+            ),
+            AckObservationWrite::Append {
+                known_acknowledgement,
+            } => {
                 let recorded_at_ms = next_effect_recorded_at_ms(&mut transaction, &ack.key).await?;
                 let insert = sqlx::query(
                     "INSERT INTO provider_effect_acknowledgements (
@@ -517,14 +522,17 @@ impl HeptaEvidenceStore {
                 .execute(&mut *transaction)
                 .await
                 .map_err(classify_sqlx_error)?;
-                (insert.last_insert_rowid(), AckAppendDispositions {
-                    acknowledgement: if known_acknowledgement {
-                        AppendDisposition::AlreadyPresent
-                    } else {
-                        AppendDisposition::Inserted
+                (
+                    insert.last_insert_rowid(),
+                    AckAppendDispositions {
+                        acknowledgement: if known_acknowledgement {
+                            AppendDisposition::AlreadyPresent
+                        } else {
+                            AppendDisposition::Inserted
+                        },
+                        observation: AppendDisposition::Inserted,
                     },
-                    observation: AppendDisposition::Inserted,
-                })
+                )
             }
         };
         verify_effect_ack(
@@ -770,7 +778,11 @@ impl HeptaEvidenceStore {
                     // No status-lookup capability exists here. Validate the
                     // already durable terminal receipt without inventing a
                     // new authoritative lookup observation.
-                    if !stored.acknowledgements.last().is_some_and(|retained| retained.ack == *ack) {
+                    if !stored
+                        .acknowledgements
+                        .last()
+                        .is_some_and(|retained| retained.ack == *ack)
+                    {
                         return Err(EvidenceError::IdempotencyConflict {
                             record_id: key.as_str().to_string(),
                         });
@@ -1321,7 +1333,9 @@ async fn validate_ack_transition_in_transaction(
             return Ok(if previous.source == source && !later_uncertainty {
                 AckObservationWrite::Replay { seq: previous.seq }
             } else {
-                AckObservationWrite::Append { known_acknowledgement: true }
+                AckObservationWrite::Append {
+                    known_acknowledgement: true,
+                }
             });
         }
         return Err(EvidenceError::IdempotencyConflict {
@@ -1350,7 +1364,9 @@ async fn validate_ack_transition_in_transaction(
         });
     }
     let Some(previous) = previous else {
-        return Ok(AckObservationWrite::Append { known_acknowledgement: false });
+        return Ok(AckObservationWrite::Append {
+            known_acknowledgement: false,
+        });
     };
     if previous.ack.provider_operation_id_sha256 != next.provider_operation_id_sha256 {
         return Err(EvidenceError::IdempotencyConflict {
@@ -1383,7 +1399,9 @@ async fn validate_ack_transition_in_transaction(
             )
         );
         if source == ProviderEffectAckSource::StatusLookup && legal_after_uncertainty {
-            return Ok(AckObservationWrite::Append { known_acknowledgement: false });
+            return Ok(AckObservationWrite::Append {
+                known_acknowledgement: false,
+            });
         }
         return Err(EvidenceError::IdempotencyConflict {
             record_id: next.key.as_str().to_string(),
@@ -1400,7 +1418,9 @@ async fn validate_ack_transition_in_transaction(
         )
     );
     if legal {
-        Ok(AckObservationWrite::Append { known_acknowledgement: false })
+        Ok(AckObservationWrite::Append {
+            known_acknowledgement: false,
+        })
     } else {
         Err(EvidenceError::IdempotencyConflict {
             record_id: next.key.as_str().to_string(),
