@@ -37,6 +37,11 @@ use crate::engram::EngramRecallReceiptV1;
 #[path = "generation_bound_order_native.rs"]
 mod order_native;
 
+#[cfg(feature = "hia-native")]
+pub(crate) use order_native::order_admitted_scores;
+#[cfg(test)]
+pub(crate) use order_native::order_admitted_scores_with;
+
 pub const MAX_GENERATION_BOUND_CANDIDATES: usize = 512;
 pub const MAX_GENERATION_BOUND_RESULTS: usize = 16;
 const CUE_DOMAIN: &[u8] = b"hepta.memory-cue.v1";

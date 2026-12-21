@@ -190,7 +190,8 @@ fn ranking_fixture_with_outside_support(
 #[test]
 fn ranking_ignores_outside_support_and_other_revisions_without_losing_coverage() {
     let (union, mut policy, receipt) = ranking_fixture_with_outside_support(1, 8);
-    let (eligible, selections) = select_engram_candidates(&union, &policy, &receipt);
+    let (eligible, selections) =
+        select_engram_candidates(&union, &policy, &receipt).expect("valid original ranking");
     assert_eq!(eligible, vec![support(1), support(2)]);
     assert_eq!(
         selections,
@@ -210,7 +211,8 @@ fn ranking_ignores_outside_support_and_other_revisions_without_losing_coverage()
             .collect::<Vec<_>>()
     );
     policy.minimum_total_score = FixedQ32::from_raw(1_i64 << 31);
-    let (eligible, filtered) = select_engram_candidates(&union, &policy, &receipt);
+    let (eligible, filtered) = select_engram_candidates(&union, &policy, &receipt)
+        .expect("valid filtered original ranking");
     assert_eq!(eligible, vec![support(1), support(2)]);
     assert_eq!(filtered, vec![selections[0].clone()]);
     assert_eq!(
@@ -224,7 +226,8 @@ fn ranking_ignores_outside_support_and_other_revisions_without_losing_coverage()
 fn target_host_hnmf_ranking_reports_outside_support_latency() {
     let (union, policy, receipt) =
         ranking_fixture_with_outside_support(MAX_ACTIVE_PER_POPULATION, 512);
-    let expected = select_engram_candidates(&union, &policy, &receipt);
+    let expected =
+        select_engram_candidates(&union, &policy, &receipt).expect("valid original ranking probe");
     assert_eq!(expected.0, vec![support(1), support(2)]);
     let mut micros = Vec::new();
     for _ in 0..20 {
@@ -233,7 +236,8 @@ fn target_host_hnmf_ranking_reports_outside_support_latency() {
             std::hint::black_box(&union),
             std::hint::black_box(&policy),
             std::hint::black_box(&receipt),
-        );
+        )
+        .expect("valid original ranking probe iteration");
         micros.push(started.elapsed().as_micros());
         assert_eq!(result, expected);
     }
@@ -1795,8 +1799,11 @@ mod reference {
             build_admitted_union(&union, &admitted).map_err(EngramErrorV1::Recall)?;
         let engram = settle_engram(cue, &admitted_union, engram_snapshot, dynamics_policy)?;
 
-        let (_, mut selections) =
-            select_engram_candidates(&admitted_union, retrieval_policy, &engram);
+        let (_, mut selections) = crate::engram::order_tests::original_select_engram_candidates(
+            &admitted_union,
+            retrieval_policy,
+            &engram,
+        );
         let contradiction_policy = if dynamics_policy.contradiction_forces_abstention {
             EngramContradictionPolicy::ForceAbstention
         } else {

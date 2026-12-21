@@ -125,6 +125,12 @@ QUALIFICATION_PATHS = (
     'codex-rs/utils/hia-native/Cargo.toml',
     'codex-rs/utils/hia-native/build.rs',
     'codex-rs/utils/hia-native/src/lib.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/engram_order_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/decision.rs',
+    'codex-rs/hepta-memory-retrieval/src/decision_tests.rs',
+    'codex-rs/hepta-types/src/fixed.rs',
 )
 
 

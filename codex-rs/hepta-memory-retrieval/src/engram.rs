@@ -1026,7 +1026,8 @@ pub fn recall_with_engram(
     let admitted_union = build_admitted_union(&union, &admitted).map_err(EngramErrorV1::Recall)?;
     let engram = settle_engram(cue, &admitted_union, engram_snapshot, dynamics_policy)?;
 
-    let (_, mut selections) = select_engram_candidates(&admitted_union, retrieval_policy, &engram);
+    let (_, mut selections) = select_engram_candidates(&admitted_union, retrieval_policy, &engram)
+        .map_err(EngramErrorV1::Recall)?;
     let contradiction_policy = if dynamics_policy.contradiction_forces_abstention {
         EngramContradictionPolicy::ForceAbstention
     } else {
@@ -1120,7 +1121,37 @@ pub(crate) fn select_engram_candidates(
     union: &CandidateUnionV1,
     policy: &RetrievalPolicyV1,
     engram: &EngramRecallReceiptV1,
-) -> (Vec<EngramSupportV1>, Vec<RecallSelectionV1>) {
+) -> Result<(Vec<EngramSupportV1>, Vec<RecallSelectionV1>), RecallErrorV1> {
+    select_engram_candidates_with_order(union, policy, engram, |ranked| {
+        // The validated union and both admission filters preserve descending
+        // weighted score and complete identity/revision order. Retaining these
+        // input positions for equal activation preserves all four original keys.
+        #[cfg(feature = "hia-native")]
+        {
+            crate::generation_bound::order_admitted_scores(ranked, |(_, activation)| {
+                activation.raw()
+            })
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            ranked.sort_by(|(left, left_activation), (right, right_activation)| {
+                right_activation
+                    .cmp(left_activation)
+                    .then_with(|| right.weighted_score.cmp(&left.weighted_score))
+                    .then_with(|| left.record.record_id.cmp(&right.record.record_id))
+                    .then_with(|| left.record.revision.cmp(&right.record.revision))
+            });
+            Ok(())
+        }
+    })
+}
+
+fn select_engram_candidates_with_order<'a>(
+    union: &'a CandidateUnionV1,
+    policy: &RetrievalPolicyV1,
+    engram: &EngramRecallReceiptV1,
+    order: impl FnOnce(&mut [(&'a CandidateUnionEntryV1, FixedQ32)]) -> Result<(), RecallErrorV1>,
+) -> Result<(Vec<EngramSupportV1>, Vec<RecallSelectionV1>), RecallErrorV1> {
     let active_strength = active_support_strength(union, engram);
     let mut eligible_support = union
         .entries
@@ -1137,13 +1168,7 @@ pub(crate) fn select_engram_candidates(
             (entry.weighted_score >= policy.minimum_total_score).then_some((entry, activation))
         })
         .collect::<Vec<_>>();
-    ranked.sort_by(|(left, left_activation), (right, right_activation)| {
-        right_activation
-            .cmp(left_activation)
-            .then_with(|| right.weighted_score.cmp(&left.weighted_score))
-            .then_with(|| left.record.record_id.cmp(&right.record.record_id))
-            .then_with(|| left.record.revision.cmp(&right.record.revision))
-    });
+    order(&mut ranked)?;
     let selections = ranked
         .into_iter()
         .take(usize::try_from(policy.maximum_results).unwrap_or(0))
@@ -1158,7 +1183,7 @@ pub(crate) fn select_engram_candidates(
             contradiction_evidence: entry.contradiction_evidence.clone(),
         })
         .collect();
-    (eligible_support, selections)
+    Ok((eligible_support, selections))
 }
 
 fn empty_receipt(
@@ -1513,3 +1538,7 @@ const fn relation_code(value: SynapseRelationV1) -> u8 {
 #[cfg(test)]
 #[path = "engram_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "engram_order_tests.rs"]
+mod order_tests;

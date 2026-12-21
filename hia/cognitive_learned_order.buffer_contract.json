@@ -137,8 +137,8 @@
     },
     {
       "path": "hia/tests/test_cognitive_learned_order_abi.py",
-      "bytes": 13587,
-      "sha256": "597ee87028f6c442e6143024c6e70265f571366764a49a34eb71211787a327ba"
+      "bytes": 13921,
+      "sha256": "2089f7e7a4ed1be34426180232ed2d2370e7f55481f9a8612ac5b495eb9eeb9b"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
@@ -147,8 +147,8 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
-      "bytes": 47706,
-      "sha256": "b286483b663ed43f12ad5dc9879ec40dcfb5f0d4b9866565bb0a193895515209"
+      "bytes": 47860,
+      "sha256": "a30bccf78b6cbddc5bfc5fcf402e106152f936332e5aeeb4e734a78393346408"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
@@ -157,13 +157,13 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_order_native.rs",
-      "bytes": 3668,
-      "sha256": "9dc2d8ec515a98148aeaf6b4fb555f39d92fd1b46712dda29bbe9967dc1c5393"
+      "bytes": 4937,
+      "sha256": "7dc5a00ead34d74376676f63563a7700071df9989fee3ef7b1d26b3ecd28073f"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_order_native_tests.rs",
-      "bytes": 7143,
-      "sha256": "8c0ee9c845a7faac37fa5069b47532854134e5f87c4e110fd815755cc713539a"
+      "bytes": 10468,
+      "sha256": "94008d5217cfb42151f68799275107ea7ad59a8a7efed9fe73ee24eb4be06916"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
@@ -187,8 +187,8 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "bytes": 147130,
-      "sha256": "dd189e43b153f082263a79537718022bbc3abe15a279e27798427178acda3c0e"
+      "bytes": 147694,
+      "sha256": "828dd4801ee8ad609ff796824faebd182fe9ea377f45715b11e7ca5a7e205da5"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
@@ -214,12 +214,42 @@
       "path": "codex-rs/utils/hia-native/src/lib.rs",
       "bytes": 14279,
       "sha256": "8e19499bc562b4ee007a96115db94de555e1a26e449ed0249d1a272c08e75d27"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "bytes": 59361,
+      "sha256": "45cbcf0638659fedc03a6b5f1f89f08b4ea161a5778a6fe032356e769d5e015c"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+      "bytes": 85127,
+      "sha256": "dfb1fc4ad22186f4e2db8e57183aaf56bc17fcf3f2386969691cf202e5a51bec"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_order_tests.rs",
+      "bytes": 21285,
+      "sha256": "8f1607f8929ea0f3f223b0e116d11a87788728b4bad50414e8180e9f0e65312c"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/decision.rs",
+      "bytes": 16590,
+      "sha256": "ddc771a422716ea61f58cfe7acddd6636a7fb8d65779b4243ff5b301e8d8bb72"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/decision_tests.rs",
+      "bytes": 21612,
+      "sha256": "d692277418c1fafe5822fe4691d752f7c8ad175580543633008444e0b975d8a5"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/fixed.rs",
+      "bytes": 5451,
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc"
     }
   ],
   "validation": {
     "receiving_candidate": "not_executed",
     "historical_qualification_transferred": false,
-    "production_entry": "original per-item prediction loop followed by native ordering only; generation-bound build_candidate_union final union ordering under hia-native"
+    "production_entry": "original per-item prediction loop followed by native ordering only; generation-bound build_candidate_union final union ordering under hia-native; Engram final activation ordering shared by producer and assignment verification under hia-native"
   },
   "generation_bound_consumer": {
     "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
@@ -240,6 +270,44 @@
       "comparator": "entries.sort_by(|left, right| right.weighted_score.cmp(&left.weighted_score).then_with(|| left.record.record_id.cmp(&right.record.record_id)).then_with(|| left.record.revision.cmp(&right.record.revision)));"
     },
     "ordinary_host_tests": "The default-feature owner executes the original public comparator plus the real encoder, reply validation and swap code with explicit reply fixtures. These fixtures do not execute or qualify a native kernel.",
+    "current_native_qualification": "NOT_RUN",
+    "current_owner_qualification": "NOT_RUN",
+    "historical_pass_transferred": false
+  },
+  "engram_consumer": {
+    "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "function": "select_engram_candidates",
+    "callers": [
+      "engram.rs::recall_with_engram",
+      "decision.rs::observe_retrieval_assignment"
+    ],
+    "candidate_limit": 512,
+    "result_limit_unchanged": 16,
+    "score_domain": "Complete FixedQ32 activation.raw(): i64, validated positive through 2^32 inclusive. Active support takes the maximum unchanged valid node activation. No numeric conversion or arithmetic is introduced.",
+    "tie_rank": "The existing ranked vector is an order-preserving filtered subsequence of a validated union: weighted_score descending, full StableId ascending, Revision ascending. Original input position preserves all three secondary keys.",
+    "shared_adapter": "generation_bound_order_native.rs encodes each score once and validates reply ordering against those exact signed bytes. Union canonical identity checks remain in its own entry. Complete permutation validation precedes every swap.",
+    "error_order": "Only the original final sort location changes. The selector returns Result; recall_with_engram maps RecallErrorV1 through EngramErrorV1::Recall and observe_retrieval_assignment maps through InvalidRecall after their original prior validations. Native refusal/malformed replies retain the shared Arithmetic boundary, without fallback or successful empty/abstained results.",
+    "owner_retained": "eligible_support sorting, maximum_results take, original field copies, disposition/omitted/digest/authority and full receipt/assignment validation. Settling, Q32 methods, graph algorithms and persistence are unchanged.",
+    "semantic_reference": {
+      "revision": "a85b1415a6a93d122c90d7605520e5d4707c5b0a",
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "bytes": 58225,
+      "sha256": "ed856992ea23dd5a95c464beac81f9e9955ffa2165a093d81de6db14e38cdf76",
+      "git_blob": "5c142d729393429b278596135c16a770f60793ee",
+      "original_selector_bytes": 1836,
+      "original_selector_sha256": "ae49ce390699b6df578eadd47060a29548a67efefbdd9771e6c43e525929e16b",
+      "frozen_test_path": "codex-rs/hepta-memory-retrieval/src/engram_order_tests.rs",
+      "frozen_test_function": "original_select_engram_candidates",
+      "comparator": "activation descending; weighted_score descending; full StableId ascending; Revision ascending"
+    },
+    "assignment_reference": {
+      "revision": "a85b1415a6a93d122c90d7605520e5d4707c5b0a",
+      "path": "codex-rs/hepta-memory-retrieval/src/decision.rs",
+      "bytes": 16503,
+      "sha256": "3510e9b45bb953974eef2af17ffc1eee2631e8c093819a9b58865e059f05dd72",
+      "git_blob": "abee3e06c64ff468340e928a57ac50dc3bfcda9d"
+    },
+    "ordinary_host_tests": "Frozen original selector and packet construction plus complete expected generated/assignment objects; actual shared encoder/validator/swap functions receive explicit independent Rust protocol fixtures. These fixtures do not execute or qualify HIA.",
     "current_native_qualification": "NOT_RUN",
     "current_owner_qualification": "NOT_RUN",
     "historical_pass_transferred": false
