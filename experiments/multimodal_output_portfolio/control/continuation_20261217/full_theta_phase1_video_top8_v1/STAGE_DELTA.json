@@ -1,0 +1,60 @@
+{
+  "schema": "full-exact-line-delta.v1",
+  "old_lines": 240,
+  "new_lines": 240,
+  "hunk_count": 8,
+  "hunks": [
+    {
+      "old_start_line": 13,
+      "new_start_line": 13,
+      "removed": "ROOT = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2\")\n",
+      "added": "ROOT = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1\")\n"
+    },
+    {
+      "old_start_line": 15,
+      "new_start_line": 15,
+      "removed": "PLAN_BYTES = 25158\nPLAN_SHA256 = \"0c49559ba0dacaff0e0951e572b6de83010d838e070019996e2408b14bdd32fb\"\n",
+      "added": "PLAN_BYTES = 24918\nPLAN_SHA256 = \"00a38fe262081a654f2701fd326baa6325703f76c41d95e7d52562912f0d2826\"\n"
+    },
+    {
+      "old_start_line": 122,
+      "new_start_line": 122,
+      "removed": "    require(plan[\"schema\"] == \"video-null-tail-create-only-byte-staging.v1\"\n",
+      "added": "    require(plan[\"schema\"] == \"video-top8-create-only-byte-staging.v1\"\n"
+    },
+    {
+      "old_start_line": 128,
+      "new_start_line": 128,
+      "removed": "    require(sum(row[\"bytes\"] for row in rows) == 1159069\n",
+      "added": "    require(sum(row[\"bytes\"] for row in rows) == 1165222\n"
+    },
+    {
+      "old_start_line": 171,
+      "new_start_line": 171,
+      "removed": "    require(cfg[\"schema\"] == \"neural-media-full-theta-phase1-video-null-tail.v1\"\n",
+      "added": "    require(cfg[\"schema\"] == \"neural-media-full-theta-phase1-video-top8.v1\"\n"
+    },
+    {
+      "old_start_line": 198,
+      "new_start_line": 198,
+      "removed": "    return {\"schema\": \"video-null-tail-ROOT-byte-stage.v1\", \"normal\": True, \"metadata_only\": True,\n",
+      "added": "    return {\"schema\": \"video-top8-ROOT-byte-stage.v1\", \"normal\": True, \"metadata_only\": True,\n"
+    },
+    {
+      "old_start_line": 200,
+      "new_start_line": 200,
+      "removed": "            \"created_files\": STATE[\"created\"], \"file_count\": 40, \"total_bytes\": 1159069,\n",
+      "added": "            \"created_files\": STATE[\"created\"], \"file_count\": 40, \"total_bytes\": 1165222,\n"
+    },
+    {
+      "old_start_line": 218,
+      "new_start_line": 218,
+      "removed": "        result = {\"schema\": \"video-null-tail-ROOT-byte-stage-failure.v1\", \"normal\": False,\n",
+      "added": "        result = {\"schema\": \"video-top8-ROOT-byte-stage-failure.v1\", \"normal\": False,\n"
+    }
+  ],
+  "forward_full_bytes_equal": true,
+  "reverse_full_bytes_equal": true,
+  "metadata_only": true,
+  "no_AST_import_compile_or_science": true
+}

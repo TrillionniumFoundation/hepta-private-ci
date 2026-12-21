@@ -1,0 +1,78 @@
+{
+  "schema": "f60-root-owned-gate-plan-v1",
+  "status": "STATIC_NOT_RUN",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "authority": "ROOT is the sole worktree, process, project-test and ref writer",
+  "preflight": [
+    "Require exact two target preimages and absence of new child path in an isolated ROOT-owned checkout; compare any current-main drift explicitly.",
+    "Apply exact PATCH.diff; retain existing third-party/native binary dependencies and original test configuration.",
+    "The full core test gate requires the already identified Cargo/Bazel binary dependency closure; this package does not claim those artifacts currently exist.",
+    "Capture formatter/fix postimages and verify only intended functional changes remain; preserve any admission/build/test failures."
+  ],
+  "working_directory": "<ROOT-admitted-isolated-checkout>/codex-rs",
+  "commands": [
+    {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "purpose": "Repository formatter before tests"
+    },
+    {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-core"
+      ],
+      "purpose": "Existing scoped Clippy fix gate before tests"
+    },
+    {
+      "argv": [
+        "just",
+        "clippy",
+        "-p",
+        "codex-core"
+      ],
+      "purpose": "Scoped Clippy verification"
+    },
+    {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-core",
+        "--test-threads=4"
+      ],
+      "purpose": "Original full core crate suite, including existing and five new private tests; no test filter"
+    },
+    {
+      "argv": [
+        "just",
+        "test",
+        "--test-threads=4"
+      ],
+      "purpose": "Root AGENTS complete-suite requirement for core changes under the existing user/ROOT authorization; retain original workspace exclusions and retries"
+    }
+  ],
+  "resource_contract": {
+    "test_threads": 4,
+    "reason": "Existing ROOT 4-CPU test concurrency contract; no claim of historical timeout causation",
+    "outer_wall_cpu_memory": "Use ROOT's existing admitted Rust build/test budget; no deadline, retry, skip or resource-limit changes proposed",
+    "per_test_deadlines": "Original nextest configuration unchanged"
+  },
+  "unchanged_files": [
+    "codex-rs/Cargo.toml",
+    "codex-rs/Cargo.lock",
+    "MODULE.bazel.lock",
+    "codex-rs/core/Cargo.toml",
+    "codex-rs/core/BUILD.bazel",
+    "codex-rs/.config/nextest.toml",
+    "justfile",
+    "scripts/run-nextest.py",
+    "defs.bzl"
+  ],
+  "bazel_lock_update_required_by_this_patch": false,
+  "bazel_reason": "No Cargo dependency/lock change; defs.bzl uses src/**/*.rs and core compile_data already includes source files",
+  "no_test_result_claim": true
+}

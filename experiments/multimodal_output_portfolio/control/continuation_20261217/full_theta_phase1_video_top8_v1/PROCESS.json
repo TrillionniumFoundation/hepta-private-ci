@@ -1,0 +1,458 @@
+{
+  "schema": "video-top8-fixed-scientific-process.v1",
+  "prepared_only": true,
+  "author_execution_calls": 0,
+  "ROOT_unique_launcher": true,
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1",
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/actual_one",
+  "input": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/INPUT.json",
+    "git_blob": "623fd7c432c362a28dd60fb17f60f9668a85ec99",
+    "bytes": 38543,
+    "sha256": "205ed7f914e2e513f615923f4dd7b1e0de3625b92717bb5359990650531960f8",
+    "normal_create_fullfetch": true
+  },
+  "entrypoint": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/source/run_anchored_restoration.py",
+    "git_blob": "36b867586c2614941f0caee894985cfa49bfe7cf",
+    "bytes": 123980,
+    "sha256": "f2d0a0fbfa99b45956f5a0d1920824a2d2e0c0de1e7b71deade5b9926e3b2201",
+    "normal_create_fullfetch": true
+  },
+  "bootstrap": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/science_bootstrap.py",
+    "git_blob": "1e96368efb4f9720f81501d5d8e3e4d817fe6aca",
+    "bytes": 3880,
+    "sha256": "97aa8ff3cd683b8073dace25e77fb6fcc26553f6353859dc759c94e2fe20144c",
+    "normal_create_fullfetch": true
+  },
+  "contract_nonce": "0bc2920f0a7c64be130e2218595c5e19",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,pathlib,json,subprocess,re,hashlib,stat\nos.umask(0o077)\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1\")\nsource=root/\"source\"/\"run_anchored_restoration.py\";inputs=root/\"INPUT.json\"\ndef check(p,size,digest):\n s=p.lstat();assert p.resolve()==p and stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size==size\n b=p.read_bytes();t=p.lstat();assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns)\n assert len(b)==size and hashlib.sha256(b).hexdigest()==digest\n return b\ncheck(source,123980,\"f2d0a0fbfa99b45956f5a0d1920824a2d2e0c0de1e7b71deade5b9926e3b2201\");cfg=json.loads(check(inputs,38543,\"205ed7f914e2e513f615923f4dd7b1e0de3625b92717bb5359990650531960f8\"))\nassert cfg[\"schema\"]==\"neural-media-full-theta-phase1-video-top8.v1\" and cfg[\"task_root\"]==str(root)\nassert not (root/\"actual_one\").exists() and not (root/\"ROOT_BOOTSTRAP.json\").exists() and not (root/\"tmp\").exists()\nfor p in cfg[\"sources\"].values():check(pathlib.Path(p[\"path\"]),p[\"bytes\"],p[\"sha256\"])\nrows=[line[3:] for line in pathlib.Path(\"/proc/self/cgroup\").read_text().splitlines() if line.startswith(\"0::\")];assert len(rows)==1\ncg=pathlib.Path(\"/sys/fs/cgroup\")/rows[0].lstrip(\"/\");unit=cg.name\nassert unit.startswith(\"hepta-runtime-job-\") and unit.endswith(\".service\") and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",unit[len(\"hepta-runtime-job-\"):-len(\".service\")])\nassert 5 in os.sched_getaffinity(0)\nassert (cg/\"memory.max\").read_text().strip()==\"1073741824\" and (cg/\"cpu.max\").read_text().strip()==\"100000 100000\"\nchange=subprocess.run([\"/usr/bin/systemctl\",\"--user\",\"set-property\",\"--runtime\",unit,\"MemorySwapMax=0\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)\nassert len(change.stdout)<=4096 and len(change.stderr)<=4096\nif change.returncode:\n print(json.dumps({\"carrier_setup_failure\":True,\"returncode\":change.returncode,\"stdout\":change.stdout.decode(),\"stderr\":change.stderr.decode()},sort_keys=True),flush=True)\n raise SystemExit(1)\nos.sched_setaffinity(0,{5})\nlimits={n:(cg/n).read_text().strip() for n in (\"memory.max\",\"memory.swap.max\",\"cpu.max\")}\nassert limits=={\"memory.max\":\"1073741824\",\"memory.swap.max\":\"0\",\"cpu.max\":\"100000 100000\"}\nassert os.sched_getaffinity(0)=={5} and os.getpriority(os.PRIO_PROCESS,0)==15\n(root/\"tmp\").mkdir(exist_ok=False)\nfor k in (\"ATEN_CPU_CAPABILITY\",\"DNNL_DEFAULT_FPMATH_MODE\",\"MKL_CBWR\",\"MKL_DEBUG_CPU_TYPE\",\"ONEDNN_DEFAULT_FPMATH_MODE\",\"LD_LIBRARY_PATH\",\"LD_PRELOAD\",\"PYTHONPATH\",\"PYTHONHOME\"):os.environ.pop(k,None)\nexe=\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\"\nos.environ.update(TMPDIR=str(root/\"tmp\"),PATH=str(pathlib.Path(exe).parent)+\":/usr/bin:/bin\",PYTHONNOUSERSITE=\"1\",PYTHONDONTWRITEBYTECODE=\"1\",OMP_NUM_THREADS=\"1\",MKL_NUM_THREADS=\"1\",OPENBLAS_NUM_THREADS=\"1\",NUMEXPR_NUM_THREADS=\"1\",VECLIB_MAXIMUM_THREADS=\"1\")\nrecord={\"schema\":\"root-direct-H-video-top8-phaseI-bootstrap-v1\",\"input_sha256\":\"205ed7f914e2e513f615923f4dd7b1e0de3625b92717bb5359990650531960f8\",\"source_sha256\":\"f2d0a0fbfa99b45956f5a0d1920824a2d2e0c0de1e7b71deade5b9926e3b2201\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[5],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"changes_only_own_new_H_unit\":True,\"H_supervisor_timeout_seconds\":255,\"systemd_RuntimeMaxSec_set\":False,\"new_contract_nonce\":\"0bc2920f0a7c64be130e2218595c5e19\",\"prior_jobs_replayed\":False,\"scientific_child_processes_maximum\":1,\"scientific_parent_child_same_H_cgroup\":True,\"whole_unit_CPU_charged_by_science\":True,\"old_units_modified\":False}\nwith (root/\"ROOT_BOOTSTRAP.json\").open(\"x\") as f:json.dump(record,f,sort_keys=True)\nprint(json.dumps(record,sort_keys=True),flush=True)\nos.chdir(root)\nos.execv(exe,[exe,\"-I\",\"-B\",\"-u\",str(source),\"--input\",str(inputs),\"--input-sha256\",\"205ed7f914e2e513f615923f4dd7b1e0de3625b92717bb5359990650531960f8\"])\n"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "XDG_RUNTIME_DIR": "/run/user/1000"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 255,
+    "idempotency_key": "ndu-full-theta-phase1-video-top8-science-direct-H-v1",
+    "stdin": ""
+  },
+  "serialized_request_bytes": 4510,
+  "request_stdin_bytes": 0,
+  "resources": {
+    "work_cpu_seconds": 180,
+    "work_wall_seconds": 240,
+    "publication_cpu_deadline": 189,
+    "publication_wall_deadline": 250,
+    "rlimit_cpu_soft": 189,
+    "rlimit_cpu_hard": 190,
+    "service_runtime_max_seconds": 255,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "cpu_affinity": [
+      5
+    ],
+    "nice": 15,
+    "file_cap_bytes": 8388608,
+    "total_output_cap_bytes": 536870912,
+    "source_file_cap_bytes": 131072,
+    "no_rlimit_as_override": true,
+    "outer_H_timeout_seconds": 255,
+    "whole_parent_child_cgroup": true,
+    "own_new_unit_only_MemorySwapMax_change": true,
+    "systemd_RuntimeMaxUSec_not_used": true,
+    "child_budget_included_in_parent": true
+  },
+  "child": {
+    "source": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/source/solve_anchored_lp.py",
+      "bytes": 47374,
+      "sha256": "283a4c51f22878d9cc205a310ae230ab02cfa09ebd9a25151bed56518c0904b3",
+      "git_blob": "b514efcdc2047c500930561bba2615b2ad1da4d9",
+      "staging_origin": "normal_immutable_Git_complete_source"
+    },
+    "python_executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-signed-kappa-lp-deps-v1/venv/bin/python",
+    "options": {
+      "maxiter": 10000,
+      "time_limit": 4,
+      "presolve": true,
+      "dual_feasibility_tolerance": 1e-10,
+      "primal_feasibility_tolerance": 1e-10,
+      "simplex_dual_edge_weight_strategy": "steepest-devex",
+      "disp": false,
+      "threads": 1,
+      "parallel": false,
+      "small_matrix_value": 1e-12
+    },
+    "caps": {
+      "work_cpu_seconds": 12,
+      "work_wall_seconds": 20,
+      "publish_cpu_seconds": 15,
+      "publish_wall_seconds": 25,
+      "rlimit_cpu_soft": 15,
+      "rlimit_cpu_hard": 16,
+      "address_space_bytes": 1073741824,
+      "source_bytes": 131072,
+      "input_json_bytes": 65536,
+      "single_input_bytes": 2097152,
+      "input_bytes_two_pass_total": 8388608,
+      "single_output_bytes": 1048576,
+      "total_output_bytes": 4194304,
+      "checks": 500000,
+      "rational_multiply_terms": 38792,
+      "solver_calls": 1
+    },
+    "Python": "3.12.3",
+    "SciPy": "1.17.0",
+    "NumPy": "1.26.4",
+    "same_parent_cgroup": true,
+    "same_frozen_affinity": true,
+    "maximum_dispatches": 1,
+    "work_budget_not_additive_to_parent": true
+  },
+  "prerequisites": [
+    "ROOT full immutable source/input/delta review and independent final top8 parent/contract/cold peer; pending is not approval",
+    "ROOT creates and fully hashes this new namespace using the fixed 40-file byte-only stage; final input/source and existing original data remain exact",
+    "Original theta0/bank/functional receipts, cold-verified rejected full93 proposal and separately ROOT retained quarter filter all match the frozen three-origin RoundContext",
+    "Original internal-ratio focused regression and R4-v2 complete scientific/cold receptions are preserved; they do not execute or certify this top8 extension",
+    "Fresh unique output/tmp/bootstrap paths absent; no prior request is replayed",
+    "ROOT current resource admission under the exact CPU5 direct-H 1GiB/swap0/255s profile"
+  ],
+  "fixed_menu": {
+    "train_contexts": 8,
+    "eval_contexts": 0,
+    "parameter_words": 827123,
+    "policy_words": 115,
+    "restoration_rounds": 1,
+    "gradient_dtype": "native_f64le",
+    "coefficient_columns": 48,
+    "endpoint_labels": [
+      "lambda_1",
+      "lambda_1_2",
+      "lambda_1_4"
+    ],
+    "endpoint_lambda": [
+      "1",
+      "1/2",
+      "1/4"
+    ],
+    "actual_trees": 24,
+    "soft_graphs": 8,
+    "proxy_head_calls": 608,
+    "actual_head_calls": 1824,
+    "exact_endpoint_cohorts": 3,
+    "quality_rows": 288,
+    "original_quality_rows_per_law": 32,
+    "law_names": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "profile_names": [
+      "mean",
+      "recursive_mean_variance",
+      "implicit_cubic_q8over9"
+    ],
+    "cold_reconstructions": 0,
+    "objective_arms_started": 0,
+    "foundation_encoder_forwards": 0,
+    "RNG_draws": 0,
+    "automatic_additional_rounds": 0,
+    "reused_quality_VJP_rows": 0,
+    "new_quality_VJP_rows": 48,
+    "new_Gram_contractions": 2304,
+    "new_norm_functional_fixtures": 8,
+    "new_solver_calls": 1,
+    "reused_original_basis_scales": 0,
+    "reported_baseline_difference_rows_per_law": 32,
+    "protected_parameter_words": 291920,
+    "free_parameter_words": 535203,
+    "text_frozen_blocks": 4,
+    "extra_hard_nonregression_rows": 0,
+    "exact_saved_model_primal_multiply_terms": 4608,
+    "previous_independent_reference_coordinates": 192,
+    "previous_model_or_codec_replays": 0,
+    "LP_artifact_files": 8,
+    "feedback_forward_calls": 48,
+    "feedback_backward_calls": 288,
+    "single_isolated_LP_process": 1,
+    "fresh_native_dtype_block_assertions": 768,
+    "native_row_bytes": 6616984,
+    "native_total_bytes": 317615232,
+    "quality_forward_containers": 8,
+    "quality_forward_container_bytes": 29182848,
+    "quality_forward_segments": 1696,
+    "new_LP_model_compact_basis_provenance": true,
+    "cold_reconstructions_in_separate_contract": 24,
+    "new_sparse_basis_norm_families": 48,
+    "algorithm_selected_video_words": 816,
+    "algorithm_copied_words": 826307,
+    "native_file_read_calls_before_postimages": 50,
+    "native_file_postimage_read_calls": 48,
+    "native_file_bytes_read_total": 648464432,
+    "first_private_views": 16,
+    "exact_RREF_calls": 1,
+    "canonical_nullvectors": 1,
+    "score_F64_products": 417792,
+    "new_Gram_F64_products": 39168,
+    "basis_shift_trials_per_column_at_most": 33,
+    "sparse_norm_fixture_terms": 136,
+    "sparse_child_norm_terms": 816,
+    "invariance_contexts": 24,
+    "invariance_payload_positions": 1824,
+    "invariance_nonvideo_positions": 1368,
+    "invariance_first_feedback_positions": 192,
+    "invariance_state_actor_positions": 216,
+    "invariance_leaf_mass_pairs": 5256,
+    "modality_names": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "new_unbuffered_full_step_target": true,
+    "old_empirical_reserve_reused": false,
+    "coefficient_geometry": {
+      "kind": "sum_largest_absolute",
+      "dimension": 48,
+      "k": 8,
+      "old_L1_subset": true,
+      "disjoint_basis_required": true,
+      "original_radius_multiplier": 1
+    },
+    "LP_variables": 98,
+    "LP_constraint_rows": 244,
+    "parent_coefficient_square_terms": 48,
+    "composition_coefficient_square_terms": 48
+  },
+  "selection": {
+    "rank": [
+      "exact_max_original_kappa_deficit",
+      "exact_sum_original_kappa_deficit",
+      "exact_F32_edit_squared_norm",
+      "fixed_lambda_order"
+    ],
+    "target": "original_kappa",
+    "baseline_nonregression_all96": false,
+    "text_equalities_actual": true,
+    "text_adapter_four_blocks_byte_identical": true,
+    "domain_and_complete_required": true,
+    "actual_edit_L2_at_most": [
+      "1",
+      "8"
+    ],
+    "filter_fraction": [
+      "1",
+      "16"
+    ],
+    "filter": "H<=Hbar and (H<=(15/16)*Hbar or S<=Sbar-Hbar/16)",
+    "proxy_exact_and_upper_rhs_checks_reported_separately": true,
+    "proxy_model_pass_required_for_actual_assessment": false,
+    "proxy_model_pass_required_for_actual_selection": false,
+    "cross_cell_actual_validated_candidate_may_be_retained": true,
+    "CELL_EXIT_and_PARTITION_CHANGED_reported_separately": true,
+    "NDU_used_for_restoration_selection": false,
+    "eval_loaded": false,
+    "objective_arms_started": 0,
+    "automatic_adoption": false,
+    "filter_reference": "ROOT_retained_quarter_distinct_from_proposal_full93",
+    "total_edit_reference": "original_theta0",
+    "heldout_or_NDU_used_for_ranking": false
+  },
+  "material_new_work": {
+    "fresh_full_VJPs": 48,
+    "first_private_views": 16,
+    "exact_canonical_RREF": 1,
+    "selected_video_rows": 48,
+    "support_words": 816,
+    "new_GtB_contractions": 2304,
+    "score_F64_products": 417792,
+    "Gram_F64_products": 39168,
+    "basis_read_files": 50,
+    "LP_variables": 98,
+    "LP_rows": 244,
+    "LP_raw_matrix_products": 23912,
+    "LP_full_matrix_bytes": 191296,
+    "child_exact_multiply_terms": 38792,
+    "child_cleanup_rational_divisions": 48,
+    "parent_coefficient_square_terms": 48,
+    "compose_coefficient_square_terms": 48,
+    "core_budgeted_exact_products_or_divisions": 200000,
+    "fixture_exact_squares": 136,
+    "composition_direction_exact_squares": 816,
+    "child_proposal_target": "full-step original signed kappa minus full93 quality",
+    "empirical_reserve_or_routing_K": false,
+    "coefficient_geometry": {
+      "kind": "sum_largest_absolute",
+      "dimension": 48,
+      "k": 8,
+      "old_L1_subset": true,
+      "disjoint_basis_required": true,
+      "original_radius_multiplier": 1
+    }
+  },
+  "publication": "Complete actual finite prefix on failure; unchanged original evidence. No coefficient or incomplete child causes an explicit incomplete parent prefix. Finite coefficients continue all three endpoints regardless of proxy flag values. Actual model/codec failures remain their original failures.",
+  "cold_requirement": {
+    "source": {
+      "git_blob": "64a56e64e59de545866ac020e0a4a07e8085556d",
+      "bytes": 78846,
+      "sha256": "531cbf194945f230afd9798f93ab98b21c6c1093199ffa5cdb975cbb9000c3f3",
+      "normal_create_fullfetch": true
+    },
+    "future_template": {
+      "git_blob": "896cf50a188587cc472f008d2b3aa8aa72ae445a",
+      "bytes": 9106,
+      "sha256": "e87589189d50b264f6258e2ad7b6d34cd7215f91ae459608cd805c5e9f6069ba",
+      "normal_create_fullfetch": true
+    },
+    "separate_ROOT_dispatch_only": true,
+    "three_full_checkpoints": 3,
+    "trees": 24,
+    "actual_quality_coordinates": 288,
+    "whole_invariance_reports": 3,
+    "all_nonupdated_words_copy_checked": true,
+    "no_common_feasible_label_before_cold_and_ROOT_acceptance": true
+  },
+  "claims": {
+    "training_success": false,
+    "common_feasible_thetaF_claimed": false,
+    "global_NDU_optimization": false,
+    "original_96_kappa_unchanged": true,
+    "original_theta0_radius_and_four_protected_blocks": true,
+    "actual_H_S_selection_unchanged": true,
+    "proposal_origin": "cold_verified_rejected_full93",
+    "filter_reference": "ROOT_retained_quarter",
+    "fresh_48_complete_F64_VJP": true,
+    "fresh_2304_contractions": true,
+    "legacy_proxy": "fixed_full93_leaf_mass_with_complete_live_media_feedback_chain",
+    "fine_proxy": "continuous proposal only; exact fine64 endpoints still evaluated",
+    "exact_real_first_affine_nullity_does_not_certify_F32_invariance": true,
+    "actual_nonselected_parameter_words_copied_from_full93": true,
+    "actual_invariance_reports_not_added_quality_gates": true,
+    "one_unbuffered_signed_kappa_LP_full_step_target": true,
+    "empirical_E_or_raw_policy_guard_reused": false,
+    "heldout_used": false,
+    "old_failed_or_unknown_requests_replayed": false,
+    "full_three_cold_reconstructions_before_ROOT_adoption": true,
+    "coefficient_geometry": {
+      "kind": "sum_largest_absolute",
+      "dimension": 48,
+      "k": 8,
+      "old_L1_subset": true,
+      "disjoint_basis_required": true,
+      "original_radius_multiplier": 1
+    },
+    "original_L1_family_included": true,
+    "positive_old_restricted_model_bound_not_global_infeasibility": true
+  },
+  "peer_status": {
+    "historical_core_method_peer": "23ae158823feb06b87614acc836f8c3c4438f648",
+    "top8_core_parent_contract_cold_peer": "pending independent immutable appendix; not an execution permission"
+  },
+  "source_closure": {
+    "git_blob": "7c68baa2b7e2d015c948b29caf8d02239dba3811",
+    "bytes": 6726,
+    "sha256": "785426975ee110c571564fabe272d65cf08c8286d22c73dfd8b69d476aa3ed3f",
+    "normal_create_fullfetch": true
+  },
+  "regression_prerequisite": {
+    "delivery": {
+      "bytes": 5757,
+      "sha256": "67fbc14a72ff78d4b368384045b1b5ef9acfb8a9529aa8a2105b5b1864bfbaa3",
+      "git_blob": "c57d7a31c394a0b018ccc0d544e824fddef1b635"
+    },
+    "source": {
+      "git_blob": "6c994051942b47680060fda7bcd30e646017dde3",
+      "bytes": 29342,
+      "sha256": "325ae99629ac60cd28a3b1f66c3f01965fc20f20f478c2f4e89809c26d255c71",
+      "normal_create_fullfetch": true
+    },
+    "input": {
+      "git_blob": "b7204b07076d056ea8a1dfc542c5502835efc0eb",
+      "bytes": 3980,
+      "sha256": "d0bd3ce63b6483aefb86083fa620e3cfd940137d7b0e407ccf04d5467e965181",
+      "normal_create_fullfetch": true
+    },
+    "process": {
+      "git_blob": "098f778b4e2482b16c078f41d40cab3655700883",
+      "bytes": 3582,
+      "sha256": "3025ae52ee90f0cc556d9bfb0fd07701a671816dba8b53254b2919a5cbe1c1f0",
+      "normal_create_fullfetch": true
+    },
+    "normal_actual_receipt_required_in_ROOT_launch_admission": true,
+    "actual_result_not_prefilled": false,
+    "no_science_auto_dispatch": true,
+    "normal_actual_ROOT_acceptance": {
+      "git_blob": "1de2ef8a15a35d0c2946a1e0851d426e42bef248",
+      "bytes": 6105
+    }
+  },
+  "serialization_repair": {
+    "scope": "Both actual internal-ratio corrections remain unchanged; external canonical fraction parser remains strict.",
+    "old_failure_preserved": "1a299bcff98-d253-4e08",
+    "old_science_and_unknown_requests_not_replayed": true,
+    "fresh_VJP_and_matrix_not_old_A": true
+  },
+  "metadata_stage": {
+    "plan": {
+      "git_blob": "249df59423bd78515d9e4ada90a6d933121139f0",
+      "bytes": 24918,
+      "sha256": "00a38fe262081a654f2701fd326baa6325703f76c41d95e7d52562912f0d2826",
+      "normal_create_fullfetch": true
+    },
+    "source": {
+      "git_blob": "8836408e8747b11e73f817a282883312163099bf",
+      "bytes": 11355,
+      "sha256": "1fb21a94e99a38a111ca69b1b2cbaf2fe9214c970fd165ea835dbeb6df19fe49",
+      "normal_create_fullfetch": true
+    },
+    "source_imports": 0,
+    "scientific_dispatch": 0,
+    "newly_created_files": 40,
+    "complete_bytes": 1165222,
+    "only_ROOT_executes": true
+  },
+  "prior_actual_evidence": {
+    "producer_result": {
+      "git_blob": "82baafe429881b86d78cba68a3432b10167b56be",
+      "bytes": 15655,
+      "sha256": "35cce4f3ed3678c97e75cb1e4541a9f1d2250b4459e3e0cad42e45830bfa53af",
+      "normal_fullfetch": true
+    },
+    "producer_basis": {
+      "git": "32c6f0d3abb35248e1dc4734f03107a695f39503",
+      "bytes": 1187745,
+      "sha256": "294ef82866bc0c393b1c638da3a79d0455df8e0b9d973ce7bf6093b400ddedb9"
+    },
+    "cold_result": {
+      "name": "PRIOR_COLD_RESULT",
+      "git_blob": "73fb4dc5dfbcf3c4a3d5e4f39987aabbe61d412f",
+      "bytes": 20267,
+      "sha256": "7e055ddba009f6d083c358813331a39ae0b28c1f30adf0af92ff0474228d4496",
+      "normal_fullfetch": true
+    },
+    "ROOT_acceptance": {
+      "name": "PRIOR_ROOT_ACCEPTANCE",
+      "git_blob": "be30f6a938153a0776efc098102c6dda0fb11b5c",
+      "bytes": 1915,
+      "sha256": "b6fa7d4d232ff12050c669601a103c07f15c6d8c3820c192a7fff0dc179e5c8f",
+      "normal_fullfetch": true
+    },
+    "status": "NO_ACCEPTED_RESTORATION_DIRECTION",
+    "thetaF": null,
+    "not_an_author_reexecution": true
+  }
+}

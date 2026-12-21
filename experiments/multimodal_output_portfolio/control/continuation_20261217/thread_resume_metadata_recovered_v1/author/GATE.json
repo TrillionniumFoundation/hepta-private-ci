@@ -1,0 +1,130 @@
+{
+  "schema": "f61-original-native-gate-contract-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "executed": false,
+  "sole_executor": "ROOT",
+  "project": "codex-app-server",
+  "required_preflight": [
+    "Match TARGETS exact original bytes/SHA/Git and verify new test path absent before applying.",
+    "Use isolated authorized full checkout; do not mutate another active gate worktree.",
+    "Retain actual formatter/fix postimages and compare the finite production behavior change before declaring tests apply to the candidate.",
+    "Preserve original nextest profile, deadlines, retries, skips and installed test grouping; do not use a changed time limit to obtain success."
+  ],
+  "ordered_commands": [
+    {
+      "cwd": "codex-rs",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "purpose": "original formatter on changed source paths"
+    },
+    {
+      "cwd": "codex-rs",
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-app-server"
+      ],
+      "purpose": "original scoped fixes before tests"
+    },
+    {
+      "cwd": "codex-rs",
+      "argv": [
+        "just",
+        "clippy",
+        "-p",
+        "codex-app-server"
+      ],
+      "purpose": "verify final test-bearing source after fixes"
+    },
+    {
+      "cwd": "codex-rs",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-app-server",
+        "--test-threads=4"
+      ],
+      "purpose": "original complete changed-crate suite including all four new private tests"
+    }
+  ],
+  "selective_diagnostic_only": {
+    "argv": [
+      "just",
+      "test",
+      "-p",
+      "codex-app-server",
+      "--lib",
+      "thread_processor_resume_metadata_tests",
+      "--test-threads=4"
+    ],
+    "not_a_substitute_for_full_crate": true,
+    "use_only_to_resolve_concrete_compile_or_test_failure": true
+  },
+  "test_budget": {
+    "parallelism": 4,
+    "per_test_deadlines": "existing repository local nextest configuration unchanged",
+    "retries": "existing configuration unchanged",
+    "outer_carrier": "ROOT binds normal existing native gate resources and records actual job/terminal; this static contract does not fabricate a runtime request"
+  },
+  "dependencies": {
+    "new_dependencies": [],
+    "new_features": [],
+    "Cargo_toml_changed": false,
+    "Cargo_lock_changed": false,
+    "MODULE_bazel_lock_changed": false,
+    "bazel_lock_update_required_by_this_change": false,
+    "existing_app_server_Cargo": {
+      "git_blob": "a92fd4f858653c780ee6376cfc323ce852f7c7b4",
+      "bytes": 4967,
+      "sha256": "81427c59f6eacf13fbe6aeb5912ca22d59df5f836d784df0cc133430eb65989a"
+    },
+    "existing_Bazel": {
+      "git_blob": "10ff1129e59918c0b0b4e046982d72d36d4a9d00",
+      "bytes": 1749,
+      "sha256": "90d48767f8244f34a0fa25b0825a92d4b6c8746620ffc34cb325e97c0f76affd"
+    },
+    "source_glob": "defs.bzl lib_srcs = crate_srcs or native.glob([src/**/*.rs]); explicit private #[path] module consumes new sibling",
+    "defs": {
+      "git_blob": "2192bc6d945bf42bf02393d4d196ab0817760226",
+      "bytes": 35262,
+      "sha256": "e50295ae5155e5ec28ae102edb7aa3b054dde494e6332e7a2e551862de1cf813"
+    },
+    "existing_linux_Bazel_extra_binaries": [
+      "bwrap",
+      "codex-code-mode-host",
+      "test_stdio_server",
+      "codex"
+    ],
+    "normal_dependency_build_owner": "ROOT uses its exact normal native dependency closure; no new build or binary discovery was run here"
+  },
+  "scope": {
+    "core_common_protocol_changed": false,
+    "extra_workspace_suite_required_by_F61_alone": false,
+    "ROOT_existing_multi_change_workspace_gate_preserved": true
+  },
+  "instructions": {
+    "AGENTS": {
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    "justfile": {
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    "run_nextest": {
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+    },
+    "no_direct_cargo_test": true,
+    "no_tests_then_fmt_fix_rerun_loop": true
+  },
+  "project_test_science_H_ref_execution": 0
+}

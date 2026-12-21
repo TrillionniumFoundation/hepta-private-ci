@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.ndu.r16.native-build-observation.v1",
+  "base_commit": "712831c442bbf37f93287c6480eb65f8659d7ed0",
+  "build_1": {
+    "request": {
+      "git_blob": "1b5531f77db4db2d04758e55165b628dbead8da1",
+      "bytes": 1181,
+      "sha256": "3c3161b3ff6fb668fadf32effdb960f71e53c2786e2c52b6ecd28d580599a683"
+    },
+    "status": {
+      "at_unix_ms": 1797883334083,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a29a2d9b5b-d253-5851",
+      "launch_nonce": "9c8de580a41ee832c86f5a69cd2c28be",
+      "log_bytes": {
+        "stderr": {
+          "seen": 54228,
+          "stored": 54228
+        },
+        "stdout": {
+          "seen": 1133689,
+          "stored": 1133689
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "binary": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 2,
+        "metadata_platform": "linux",
+        "mode": 448,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 448,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-f57-rog-native-v1/build_cache/debug/codex",
+      "sha256": "f8f987ec0578c97b4697ef2bf5bdf3fea4bb012a4df977cc1215246552b899e6",
+      "size": 1457212312,
+      "version": "66306:45573407:1457212312:1797883333587306154:1797883333912306482"
+    }
+  },
+  "build_2": {
+    "request": {
+      "git_blob": "d3590f31f8d8d4abf929a629a29d6f24f8d0575e",
+      "bytes": 1207,
+      "sha256": "8989f2cb4373351105c374dc770d5e51daef20312ae3d9f072c6a17341058998"
+    },
+    "launch": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "build",
+          "--locked",
+          "--message-format=json-render-diagnostics",
+          "-p",
+          "codex-code-mode-host",
+          "--bin",
+          "codex-code-mode-host"
+        ],
+        "created_unix_ms": 1797883460053,
+        "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-f60-agents-md-v1/repo/codex-rs",
+        "env_keys": [
+          "CARGO_BUILD_JOBS",
+          "CARGO_TARGET_DIR",
+          "LANG",
+          "LC_ALL",
+          "PATH",
+          "PYTHONDONTWRITEBYTECODE",
+          "RUSTY_V8_ARCHIVE",
+          "RUSTY_V8_SRC_BINDING_PATH"
+        ],
+        "executable": "/home/qian-qi/.cargo/bin/cargo",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a29a3479d5-d253-58ec",
+        "idempotency_key": "ndu-f60-required-binary-build-2-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29a3479d5-d253-58ec",
+        "request_digest": "b6d3686eb1da6cb7794f0b78c981f24e1fb357519097d8f6ed56a5d1c4bee868",
+        "request_fingerprint": 13173988159628407000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a29a3479d5-d253-58ec"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a29a3479d5-d253-58ec"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "status": {
+      "at_unix_ms": 1797883603729,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a29a3479d5-d253-58ec",
+      "launch_nonce": "cd73e27c0a5fceb34f1928a4a8726120",
+      "log_bytes": {
+        "stderr": {
+          "seen": 12745,
+          "stored": 12745
+        },
+        "stdout": {
+          "seen": 562129,
+          "stored": 562129
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "build_3": {
+    "request": {
+      "git_blob": "7c9b6dff637a178799efa3181e3faa703a9c8621",
+      "bytes": 1249,
+      "sha256": "07d9ccfd1dd58f47db2629e876fb271e6b9b839cbfa9283f7a89acd90594cf9a"
+    },
+    "launch": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "build",
+          "--locked",
+          "--message-format=json-render-diagnostics",
+          "-p",
+          "codex-rmcp-client",
+          "--bin",
+          "test_stdio_server",
+          "--bin",
+          "test_streamable_http_server"
+        ],
+        "created_unix_ms": 1797883727420,
+        "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-f60-agents-md-v1/repo/codex-rs",
+        "env_keys": [
+          "CARGO_BUILD_JOBS",
+          "CARGO_TARGET_DIR",
+          "LANG",
+          "LC_ALL",
+          "PATH",
+          "PYTHONDONTWRITEBYTECODE",
+          "RUSTY_V8_ARCHIVE",
+          "RUSTY_V8_SRC_BINDING_PATH"
+        ],
+        "executable": "/home/qian-qi/.cargo/bin/cargo",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a29a388e3c-d253-5958",
+        "idempotency_key": "ndu-f60-required-binary-build-3-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29a388e3c-d253-5958",
+        "request_digest": "abc99af5185802d2723fd50d290fad355820e43c91dc8d29378dd2b468d87fef",
+        "request_fingerprint": 12378595428270604000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a29a388e3c-d253-5958"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a29a388e3c-d253-5958"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "last_observed": {
+      "audit_recorded": true,
+      "backend": "systemd",
+      "job_id": "1a29a388e3c-d253-5958",
+      "state": "running",
+      "systemd": {
+        "ActiveState": "active",
+        "Description": "Hepta Runtime job 1a29a388e3c-d253-5958 7ddf0bdc66edb591fc0d550437217578",
+        "ExecMainCode": "0",
+        "ExecMainPID": "3053281",
+        "ExecMainStatus": "0",
+        "InvocationID": "909703bdf77e466f81fb96ae721682b4",
+        "LoadState": "loaded",
+        "Result": "success",
+        "SubState": "running"
+      }
+    }
+  },
+  "native_build_observation_only": true,
+  "core_tests_complete": false,
+  "workspace_tests_complete": false
+}

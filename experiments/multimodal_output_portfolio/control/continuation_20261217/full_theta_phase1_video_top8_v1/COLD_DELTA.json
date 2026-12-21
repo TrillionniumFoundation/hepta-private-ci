@@ -1,0 +1,78 @@
+{
+  "schema": "full-exact-line-delta.v1",
+  "old_lines": 1254,
+  "new_lines": 1258,
+  "hunk_count": 5,
+  "hunks": [
+    {
+      "old_start_line": 29,
+      "new_start_line": 29,
+      "removed": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-cold-v3\"\nPRODUCER_ROOT = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2\"\nSCHEMA = \"video-null-tail-three-endpoint-cold-reconstruction.v1\"\n",
+      "added": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-cold-v1\"\nPRODUCER_ROOT = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1\"\nSCHEMA = \"video-top8-three-endpoint-cold-reconstruction.v1\"\n"
+    },
+    {
+      "old_start_line": 42,
+      "new_start_line": 42,
+      "removed": "PRODUCER_INPUT_PIN = {\"bytes\":37511,\"sha256\":\"e37ad235b128840ad3902ff3f6692c2b78386e25b9aae70dfde88b3cef7ac59d\"}\n",
+      "added": "PRODUCER_INPUT_PIN = {\"bytes\":38543,\"sha256\":\"205ed7f914e2e513f615923f4dd7b1e0de3625b92717bb5359990650531960f8\"}\nGEOMETRY = {\"kind\":\"sum_largest_absolute\",\"dimension\":48,\"k\":8,\"old_L1_subset\":True,\"disjoint_basis_required\":True,\"original_radius_multiplier\":1}\n"
+    },
+    {
+      "old_start_line": 823,
+      "new_start_line": 824,
+      "removed": "    need(producer_spec[\"schema\"] == \"neural-media-full-theta-phase1-video-null-tail.v1\"\n",
+      "added": "    need(producer_spec[\"schema\"] == \"neural-media-full-theta-phase1-video-top8.v1\"\n         and producer_spec[\"implementation\"][\"coefficient_geometry\"] == GEOMETRY\n"
+    },
+    {
+      "old_start_line": 856,
+      "new_start_line": 858,
+      "removed": "         and manifest[\"scientific_status\"] == \"COMPLETE_FIXED_VIDEO_NULL_TAIL_ONE_LP_THREE_ENDPOINTS\",\n",
+      "added": "         and manifest[\"scientific_status\"] == \"COMPLETE_FIXED_VIDEO_TOP8_ONE_LP_THREE_ENDPOINTS\",\n"
+    },
+    {
+      "old_start_line": 1046,
+      "new_start_line": 1048,
+      "removed": "",
+      "added": "         and basis[\"coefficient_geometry\"] == proposal[\"composition\"][\"coefficient_geometry\"]\n             == model_check[\"coefficient_geometry\"] == GEOMETRY\n"
+    }
+  ],
+  "forward_full_bytes_equal": true,
+  "reverse_full_bytes_equal": true,
+  "metadata_only": true,
+  "no_AST_import_compile_or_science": true,
+  "old_pin": {
+    "git_blob": "4e3125b3c2c93ff5304b9a9964b9e57a318be47a",
+    "bytes": 78485,
+    "sha256": "b8cbe368334be01bc562a99cd72c0344a12c6ed48c5e39edb1e3f58b7a9db178"
+  },
+  "new_sha256": "531cbf194945f230afd9798f93ab98b21c6c1093199ffa5cdb975cbb9000c3f3",
+  "literal_replacements": [
+    {
+      "old": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-cold-v3\"",
+      "new": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-cold-v1\""
+    },
+    {
+      "old": "PRODUCER_ROOT = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2\"",
+      "new": "PRODUCER_ROOT = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1\""
+    },
+    {
+      "old": "SCHEMA = \"video-null-tail-three-endpoint-cold-reconstruction.v1\"",
+      "new": "SCHEMA = \"video-top8-three-endpoint-cold-reconstruction.v1\""
+    },
+    {
+      "old": "PRODUCER_INPUT_PIN = {\"bytes\":37511,\"sha256\":\"e37ad235b128840ad3902ff3f6692c2b78386e25b9aae70dfde88b3cef7ac59d\"}",
+      "new": "PRODUCER_INPUT_PIN = {\"bytes\":38543,\"sha256\":\"205ed7f914e2e513f615923f4dd7b1e0de3625b92717bb5359990650531960f8\"}\nGEOMETRY = {\"kind\":\"sum_largest_absolute\",\"dimension\":48,\"k\":8,\"old_L1_subset\":True,\"disjoint_basis_required\":True,\"original_radius_multiplier\":1}"
+    },
+    {
+      "old": "need(producer_spec[\"schema\"] == \"neural-media-full-theta-phase1-video-null-tail.v1\"\n         and producer_spec[\"task_root\"] == PRODUCER_ROOT",
+      "new": "need(producer_spec[\"schema\"] == \"neural-media-full-theta-phase1-video-top8.v1\"\n         and producer_spec[\"implementation\"][\"coefficient_geometry\"] == GEOMETRY\n         and producer_spec[\"task_root\"] == PRODUCER_ROOT"
+    },
+    {
+      "old": "manifest[\"scientific_status\"] == \"COMPLETE_FIXED_VIDEO_NULL_TAIL_ONE_LP_THREE_ENDPOINTS\"",
+      "new": "manifest[\"scientific_status\"] == \"COMPLETE_FIXED_VIDEO_TOP8_ONE_LP_THREE_ENDPOINTS\""
+    },
+    {
+      "old": "and basis[\"schema\"] == \"current-video-null-48-basis-and-matrix.v1\"\n         and basis[\"proposal_origin_sha256\"]",
+      "new": "and basis[\"schema\"] == \"current-video-null-48-basis-and-matrix.v1\"\n         and basis[\"coefficient_geometry\"] == proposal[\"composition\"][\"coefficient_geometry\"]\n             == model_check[\"coefficient_geometry\"] == GEOMETRY\n         and basis[\"proposal_origin_sha256\"]"
+    }
+  ]
+}

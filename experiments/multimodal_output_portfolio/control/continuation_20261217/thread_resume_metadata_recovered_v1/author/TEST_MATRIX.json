@@ -1,0 +1,45 @@
+{
+  "schema": "f61-private-real-store-regression-menu-v1",
+  "functions": 4,
+  "test_source": {
+    "git_blob": "e5b50a5e184f403b0b685c1926e7ec56e35d6699",
+    "bytes": 5504,
+    "sha256": "fa8fff2f8d2366f28eb7434270a77f3fc49920df6d58a50dddac7fd86012fa7e"
+  },
+  "cases": [
+    {
+      "function": "read_persisted_resume_metadata_without_optional_database_is_absent",
+      "input": "None optional StateDbHandle",
+      "expected": "Ok(None), without creating StateRuntime",
+      "kind": "same private production boundary"
+    },
+    {
+      "function": "read_persisted_resume_metadata_missing_row_is_absent",
+      "input": "fresh temporary StateRuntime, valid missing ThreadId",
+      "expected": "Ok(None); normal pool close before assertion",
+      "kind": "real SQLite API"
+    },
+    {
+      "function": "read_persisted_resume_metadata_preserves_row_and_explicit_overrides",
+      "input": "normal temporary upsert; Some(High) and None reasoning; default merge and explicit model/reasoning override",
+      "expected": "entire returned metadata equals persisted row; default persisted fields and explicit precedence retained",
+      "kind": "real SQLite plus unchanged production merge"
+    },
+    {
+      "function": "read_persisted_resume_metadata_closed_database_returns_original_error",
+      "input": "public StateRuntime::close(), followed by private production read",
+      "expected": "JSONRPC internal error whose message preserves get_thread error Display; no Ok(None)",
+      "kind": "normal closed-resource lifecycle"
+    }
+  ],
+  "not_executed": true,
+  "no_file_corruption_or_network_failure_injection": true,
+  "no_permissions_or_credentials_modified": true,
+  "no_runtime_model_spawn": true,
+  "coverage_limits": [
+    "Four declared tests; the persisted-row test iterates both present and absent reasoning.",
+    "Closed-pool case is not public thread/resume integration: the earlier hard-delete fence read could fail first there.",
+    "Static source proves propagation before configuration and ThreadManager resume; no test dynamically claims a replacement runtime was not created.",
+    "No original deadline/retry/skip/test assertion is removed or changed."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "f60-targets-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "namespace": "agents_md_utf8_byte_budget_v1",
+  "targets": [
+    {
+      "path": "codex-rs/core/src/agents_md.rs",
+      "preimage": {
+        "bytes": 18926,
+        "sha256": "d72d328603f9799d113d2ed8ca4c66d77e7737dc1a01f7e23950428a7b90d899",
+        "git_blob": "1cbbc5bfcf1f4d0af5a26661a16cce85e6bc7609",
+        "mode": "100644"
+      },
+      "postimage": {
+        "bytes": 19037,
+        "sha256": "bd366ab7d6c00f493d2ad801e1e9acb85af7a4d63ad6e85b91d12397be4bced8",
+        "git_blob": "8f67e2fd796d749d0a133c2a64bf046e2792c739",
+        "mode": "100644"
+      },
+      "behavior": "Bound decoded contents at a UTF-8 character boundary and debit emitted bytes"
+    },
+    {
+      "path": "codex-rs/core/src/agents_md_tests.rs",
+      "preimage": {
+        "bytes": 57677,
+        "sha256": "7fa212eba5d78a8512ae651757fe8463ebf640fc50839f08e3ef276644602365",
+        "git_blob": "c4c77ff2a504e960ee016a40d138aceaddd4bb34",
+        "mode": "100644"
+      },
+      "postimage": {
+        "bytes": 57744,
+        "sha256": "8e906eeec015c6de6f9e12f0467d512589a4517ef7c8f5cd186c743178ce874f",
+        "git_blob": "bcac2582043b4a16b5eb75078c8a1e034d673c0a",
+        "mode": "100644"
+      },
+      "behavior": "Only three-line private child-module wiring; all original tests retained verbatim"
+    },
+    {
+      "path": "codex-rs/core/src/agents_md_byte_budget_tests.rs",
+      "preimage": {
+        "absent_in_fixed_catalog": true
+      },
+      "postimage": {
+        "bytes": 5959,
+        "sha256": "070f25fd4bcbf0c39dfb99426a3a03495ef4a085396938359d80bcc4eece10fd",
+        "git_blob": "65878e7c7271415fd8bae282e1aa932550b2fcaf",
+        "mode": "100644"
+      },
+      "behavior": "New private boundary tests using existing legitimate filesystem/config loaders"
+    }
+  ],
+  "new_public_api": false,
+  "dependency_or_lock_changes": false,
+  "root_worktree_modified": false,
+  "project_execution": false
+}

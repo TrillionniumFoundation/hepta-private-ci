@@ -1,0 +1,99 @@
+{
+  "checks": 10502,
+  "candidates": [
+    {
+      "label": "lambda_1",
+      "passed": 96,
+      "total": 96,
+      "H": [
+        "0",
+        "1"
+      ],
+      "S": [
+        "0",
+        "1"
+      ],
+      "actual_L2_squared": [
+        "2370560502984563158905735403895464707",
+        "1361129467683753853853498429727072845824"
+      ],
+      "checkpoint": {
+        "bytes": 3308492,
+        "name": "checkpoints/lambda_1.f32le",
+        "sha256": "e151a213a5b01e1fff61efab01c8d55d5950d46142be8c8335728d5ee48ad8a1"
+      },
+      "layout": {
+        "bytes": 1234,
+        "name": "checkpoints/lambda_1.layout.json",
+        "sha256": "ea938b7b80035d45c1123d2db3f9879ff1e0e8f875f1cad67e41b21646d71b57"
+      },
+      "original_training_gate_pass": true,
+      "filter_pass": true,
+      "all_complete_cold_pairs": true
+    },
+    {
+      "label": "lambda_1_2",
+      "passed": 95,
+      "total": 96,
+      "H": [
+        "2279",
+        "204550963200"
+      ],
+      "S": [
+        "2279",
+        "204550963200"
+      ],
+      "actual_L2_squared": [
+        "631905181240628038072481724506776323",
+        "1361129467683753853853498429727072845824"
+      ],
+      "checkpoint": {
+        "bytes": 3308492,
+        "name": "checkpoints/lambda_1_2.f32le",
+        "sha256": "b7d0e08df991a7ff622eec7abd1c4d2b02d7f81e686a6884ae645779d5f032c2"
+      },
+      "layout": {
+        "bytes": 1234,
+        "name": "checkpoints/lambda_1_2.layout.json",
+        "sha256": "594353822a983054dbf48221ad2e61e37f7d121eb9a22d0dd4f094f5c7c73b4d"
+      },
+      "original_training_gate_pass": false,
+      "filter_pass": true,
+      "all_complete_cold_pairs": true
+    },
+    {
+      "label": "lambda_1_4",
+      "passed": 93,
+      "total": 96,
+      "H": [
+        "2281",
+        "102275481600"
+      ],
+      "S": [
+        "1593148234802439675478315700986314351232941051931198965489022311679",
+        "62169496962778101093332516551690999704035010139959864151757961484566528000"
+      ],
+      "actual_L2_squared": [
+        "197240493876837768055268901921432323",
+        "1361129467683753853853498429727072845824"
+      ],
+      "checkpoint": {
+        "bytes": 3308492,
+        "name": "checkpoints/lambda_1_4.f32le",
+        "sha256": "5238da1d8940fe1334b78d0e6d064c4dfa2b4342cf68f621b41b05f5e1e8e23c"
+      },
+      "layout": {
+        "bytes": 1234,
+        "name": "checkpoints/lambda_1_4.layout.json",
+        "sha256": "77957d1a453576aed4096fc2a6a0f4591f71be20a839a7f5729f384cec10f050"
+      },
+      "original_training_gate_pass": false,
+      "filter_pass": false,
+      "all_complete_cold_pairs": true
+    }
+  ],
+  "checked_quality_rows": 288,
+  "scope": "ROOT complete UTF-8 data reception and exact rational cross-file checks; no new VJP/codec/LP execution",
+  "accepted_common_feasible_label": "lambda_1",
+  "accepted_for": "training-only common starting checkpoint; no deployment or NDU-vs-mean superiority inference"
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "f60-normal-regressions-v1",
+  "new_functions": 5,
+  "scenario_count": 12,
+  "execution": "NOT_RUN",
+  "test_module": "agents_md::tests::byte_budget_tests",
+  "cases": [
+    {
+      "name": "utf8_prefix_stops_at_a_complete_character",
+      "scenarios": [
+        {
+          "input": "a€z",
+          "cap": 2,
+          "output": "a"
+        },
+        {
+          "input": "a€z",
+          "cap": 3,
+          "output": "a"
+        },
+        {
+          "input": "a€z",
+          "cap": 4,
+          "output": "a€"
+        },
+        {
+          "input": "a€z",
+          "cap": 5,
+          "output": "a€z"
+        },
+        {
+          "input": "€z",
+          "cap": 2,
+          "output": null
+        }
+      ],
+      "assertion": "Complete Option<LoadedAgentsMd>, contents and exact provenance"
+    },
+    {
+      "name": "lossy_replacements_count_toward_the_byte_budget",
+      "input_bytes_hex": "61ff62",
+      "scenarios": [
+        {
+          "cap": 2,
+          "output": "a"
+        },
+        {
+          "cap": 3,
+          "output": "a"
+        },
+        {
+          "cap": 4,
+          "output": "a�"
+        },
+        {
+          "cap": 5,
+          "output": "a�b"
+        }
+      ],
+      "assertion": "Complete LoadedAgentsMd after normal lossy decoding"
+    },
+    {
+      "name": "hierarchical_docs_share_the_decoded_byte_budget",
+      "cap": 5,
+      "root_bytes_hex": "72ff",
+      "nested_text": "xyé",
+      "expected_contents": [
+        "r�",
+        "x"
+      ],
+      "host_text": "host guidance",
+      "assertion": "Full loaded object plus unchanged user/project and project/project separators"
+    },
+    {
+      "name": "environments_share_the_decoded_byte_budget",
+      "cap": 4,
+      "primary_bytes_hex": "ff",
+      "secondary_text": "abc",
+      "expected_contents": [
+        "�",
+        "a"
+      ],
+      "assertion": "Full object including environment ID/path plus unchanged environment-labelled text"
+    },
+    {
+      "name": "zero_byte_budget_keeps_host_instructions_without_project_docs",
+      "cap": 0,
+      "input_bytes_hex": "ff2070726f6a656374",
+      "expected_contents": [],
+      "host_text": "host guidance",
+      "assertion": "Host-only full object and exact text; old zero/no-host regression retained"
+    }
+  ],
+  "existing_tests_unchanged": true,
+  "old_tests_preserved_by": "Entire c4c77ff2a504e960ee016a40d138aceaddd4bb34 byte string is the prefix of new parent module",
+  "scope": "Private local temporary filesystem/config lifecycle tests; no external network, model/science, attack or fault campaign"
+}

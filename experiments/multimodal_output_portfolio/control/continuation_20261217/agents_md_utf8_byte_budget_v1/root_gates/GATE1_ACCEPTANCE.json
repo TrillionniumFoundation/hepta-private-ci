@@ -1,0 +1,43 @@
+{
+  "schema": "ROOT-F60-format-acceptance-v1",
+  "gate_job": "1a29a0998fe-d253-54f6",
+  "gate_exit": "0db0643c56a0b56415feb6f65ab6e45638ba4dbe",
+  "postimages": "ca9b84b84b5576816668c79528058b0ffe8e7768",
+  "only_formatted_source": "codex-rs/core/src/agents_md_byte_budget_tests.rs",
+  "old_blob": "65878e7c7271415fd8bae282e1aa932550b2fcaf",
+  "new_blob": "fad4b255a61798bb14d33b21abbeb1c5445c010a",
+  "changes": [
+    {
+      "op": "-",
+      "old_line": 99,
+      "text": "    let environments = resolved_local_environments(["
+    },
+    {
+      "op": "-",
+      "old_line": 100,
+      "text": "        (\"primary\", primary.abs()),"
+    },
+    {
+      "op": "-",
+      "old_line": 101,
+      "text": "        (\"secondary\", secondary.abs()),"
+    },
+    {
+      "op": "-",
+      "old_line": 102,
+      "text": "    ]);"
+    },
+    {
+      "op": "+",
+      "new_line": 99,
+      "text": "    let environments ="
+    },
+    {
+      "op": "+",
+      "new_line": 100,
+      "text": "        resolved_local_environments([(\"primary\", primary.abs()), (\"secondary\", secondary.abs())]);"
+    }
+  ],
+  "review": "Rustfmt collapsed the same two tuples and call into two lines; token/string values unchanged. Production and preexisting test postimages unchanged; all eight contexts unchanged.",
+  "tests_executed": 0
+}

@@ -1,0 +1,2825 @@
+{
+  "schema": "ROOT-accepted-fifty-semantic-delta-v1",
+  "batch": "B61",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "author_delivery": "82886b9d672a1287b46da2eaf9a95ffe2951f0bc",
+  "root_range_receipt": "d8365fefce48d2e2f997c28917f4ea36a35ced5c",
+  "counts": {
+    "prior": 2993,
+    "added": 50,
+    "candidate": 3043,
+    "total": 12636,
+    "remaining": 9593,
+    "classification_pending": 217
+  },
+  "files": [
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
+      "git_blob": "2f83785c7482139a77e9b8de823e41d8357ecceb",
+      "bytes": 256029,
+      "sha256": "5f5b9fa95d4b82687daf420a0aafdbc45220e77945855b67b7bec9f4aefc6bda",
+      "lines": 6535,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r001",
+        "b61r002",
+        "b61r003",
+        "b61r004",
+        "b61r005",
+        "b61r006",
+        "b61r007",
+        "b61r008",
+        "b61r009",
+        "b61r010",
+        "b61r011",
+        "b61r012",
+        "b61r013",
+        "b61r014",
+        "b61r015",
+        "b61r016",
+        "b61r017",
+        "b61r018",
+        "b61r019",
+        "b61r020",
+        "b61r021",
+        "b61r022",
+        "b61r023",
+        "b61r024",
+        "b61r025",
+        "b61r026",
+        "b61r027",
+        "b61r028",
+        "b61r029",
+        "b61r030",
+        "b61r031",
+        "b61r032",
+        "b61r033",
+        "b61r034",
+        "b61r035",
+        "b61r036",
+        "b61r037",
+        "b61r038",
+        "b61r039",
+        "b61r040",
+        "b61r041",
+        "b61r042",
+        "b61r043",
+        "b61r044",
+        "b61r045",
+        "b61r046",
+        "b61r047",
+        "b61r048",
+        "b61r049",
+        "b61r050",
+        "b61r051",
+        "b61r052",
+        "b61r053",
+        "b61r054"
+      ],
+      "summary": "Real app-server lifecycle/history consumer: validates thread start/resume/fork configuration, stages project metadata, starts Core runtimes via ThreadManager, routes persistent/paginated history and listener responses, and maintains explicit hard-delete authorities. New/Cleared/Resumed/Forked are conversation-history states, not tensor initial state or numerical theta checkpoint.",
+      "actual_consumer": "1511–1512 owns start task in TaskTracker; 1702–1759 invokes actual start_thread with config/environment/tools and removes staged metadata on start Err. 3818–3898 rechecks durable closing fences after shared permit; parent-owned V2 children resume via owner3976–4018. 4172–4393 cold resume restores actual session history and canonical JSONL projection; running resume4478–4755 preserves existing owner/runtime if shutdown incomplete. Fork5340–5576 uses real history APIs and optional task Goal snapshot. 595–596/1692–1700 only installs optional qualification turn writer/capability roots, not NDU numeric backend.",
+      "limitations": "No model/codec/encoder/VJP/weight update invoked here; provider model IDs and task goals/token usage are not a learned output portfolio. Entire legacy-history hydration is explicitly slow compatibility work. Hard delete is fail-closed until authoritative shutdown/proven-unsealed conditions; archive is deliberately best-effort. Potential4459–4465 metadata Err→None before model merge is retained as ordinary recovery follow-up pending test/intent confirmation; optional refresh for presentation is separately bounded. No request cancellation/OS-terminal guarantee inferred beyond owned paths. No project tests or reproductions performed.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          39,
+          176
+        ],
+        [
+          1172,
+          1327
+        ],
+        [
+          1375,
+          1875
+        ],
+        [
+          3056,
+          3269
+        ],
+        [
+          3818,
+          4018
+        ],
+        [
+          4063,
+          4476
+        ],
+        [
+          4478,
+          4755
+        ],
+        [
+          5057,
+          5576
+        ],
+        [
+          6246,
+          6535
+        ]
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "Real app-server lifecycle/history consumer: validates thread start/resume/fork configuration, stages project metadata, starts Core runtimes via ThreadManager, routes persistent/paginated history and listener responses, and maintains explicit hard-delete authorities. New/Cleared/Resumed/Forked are conversation-history states, not tensor initial state or numerical theta checkpoint.\n1511–1512 owns start task in TaskTracker; 1702–1759 invokes actual start_thread with config/environment/tools and removes staged metadata on start Err. 3818–3898 rechecks durable closing fences after shared permit; parent-owned V2 children resume via owner3976–4018. 4172–4393 cold resume restores actual session history and canonical JSONL projection; running resume4478–4755 preserves existing owner/runtime if shutdown incomplete. Fork5340–5576 uses real history APIs and optional task Goal snapshot. 595–596/1692–1700 only installs optional qualification turn writer/capability roots, not NDU numeric backend.\nNo model/codec/encoder/VJP/weight update invoked here; provider model IDs and task goals/token usage are not a learned output portfolio. Entire legacy-history hydration is explicitly slow compatibility work. Hard delete is fail-closed until authoritative shutdown/proven-unsealed conditions; archive is deliberately best-effort. Potential4459–4465 metadata Err→None before model merge is retained as ordinary recovery follow-up pending test/intent confirmation; optional refresh for presentation is separately bounded. No request cancellation/OS-terminal guarantee inferred beyond owned paths. No project tests or reproductions performed.",
+      "read_ranges": [
+        [
+          1,
+          116
+        ],
+        [
+          117,
+          258
+        ],
+        [
+          259,
+          371
+        ],
+        [
+          372,
+          508
+        ],
+        [
+          509,
+          619
+        ],
+        [
+          620,
+          757
+        ],
+        [
+          758,
+          889
+        ],
+        [
+          890,
+          1025
+        ],
+        [
+          1026,
+          1154
+        ],
+        [
+          1155,
+          1260
+        ],
+        [
+          1261,
+          1378
+        ],
+        [
+          1379,
+          1493
+        ],
+        [
+          1494,
+          1610
+        ],
+        [
+          1611,
+          1722
+        ],
+        [
+          1723,
+          1842
+        ],
+        [
+          1843,
+          1963
+        ],
+        [
+          1964,
+          2091
+        ],
+        [
+          2092,
+          2218
+        ],
+        [
+          2219,
+          2338
+        ],
+        [
+          2339,
+          2457
+        ],
+        [
+          2458,
+          2586
+        ],
+        [
+          2587,
+          2714
+        ],
+        [
+          2715,
+          2827
+        ],
+        [
+          2828,
+          2953
+        ],
+        [
+          2954,
+          3091
+        ],
+        [
+          3092,
+          3220
+        ],
+        [
+          3221,
+          3334
+        ],
+        [
+          3335,
+          3451
+        ],
+        [
+          3452,
+          3575
+        ],
+        [
+          3576,
+          3694
+        ],
+        [
+          3695,
+          3824
+        ],
+        [
+          3825,
+          3953
+        ],
+        [
+          3954,
+          4062
+        ],
+        [
+          4063,
+          4190
+        ],
+        [
+          4191,
+          4298
+        ],
+        [
+          4299,
+          4393
+        ],
+        [
+          4394,
+          4502
+        ],
+        [
+          4503,
+          4597
+        ],
+        [
+          4598,
+          4705
+        ],
+        [
+          4706,
+          4825
+        ],
+        [
+          4826,
+          4951
+        ],
+        [
+          4952,
+          5068
+        ],
+        [
+          5069,
+          5185
+        ],
+        [
+          5186,
+          5294
+        ],
+        [
+          5295,
+          5412
+        ],
+        [
+          5413,
+          5529
+        ],
+        [
+          5530,
+          5645
+        ],
+        [
+          5646,
+          5769
+        ],
+        [
+          5770,
+          5911
+        ],
+        [
+          5912,
+          6045
+        ],
+        [
+          6046,
+          6174
+        ],
+        [
+          6175,
+          6300
+        ],
+        [
+          6301,
+          6450
+        ],
+        [
+          6451,
+          6535
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor_tests.rs",
+      "git_blob": "5c060234aadd78876fdda30305b9d6e0fe0f9b76",
+      "bytes": 57748,
+      "sha256": "a0c7bb26dbc8f6b51ac98702976f642187c235353fd592b355c9009e0ec22337",
+      "lines": 1583,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r055",
+        "b61r056",
+        "b61r057",
+        "b61r212",
+        "b61r213",
+        "b61r214",
+        "b61r215",
+        "b61r216",
+        "b61r217",
+        "b61r061",
+        "b61r062",
+        "b61r063",
+        "b61r064",
+        "b61r065",
+        "b61r066",
+        "b61r067"
+      ],
+      "summary": "实际 thread processor 的普通配置、动态工具、历史摘要、订阅生命周期和硬删除责任 fixture。全部 1–1583 行静态完整阅读，未运行。",
+      "actual_consumer": "引用 super::* 的模块测试；mock_thread_shutdown/真实 ThreadStateManager、ConfigManager、临时 JSONL 文件只作为既有测试源码。",
+      "limitations": "源码测试定义不等于测试通过。 没有 encoder、NDU、θ 更新或模型权重冷加载验证。",
+      "ordinary_gaps": [
+        "F61-01 关注的 persisted resume metadata 数据库读取 Err→None 分支不在此文件的 merge 测试覆盖；现有测试只输入已构造的 metadata。"
+      ],
+      "key_ranges": [
+        {
+          "lines": "1–281",
+          "meaning": "cwd/游标正常行为与 hard-delete authority 超时重试保持同 Arc、startup child lineage；不把发出 shutdown 当已完成"
+        },
+        {
+          "lines": "283–589",
+          "meaning": "DynamicToolSpec schema、namespace、Responses 名称/长度/重复约束"
+        },
+        {
+          "lines": "592–795",
+          "meaning": "StoredThread 毫秒摘要、typed cloud config error、session config provider 与 features 优先级"
+        },
+        {
+          "lines": "797–1055",
+          "meaning": "resume mismatch/service tier 与持久 model/provider/reasoning 元数据 merge 六类纯函数测试；没有模拟 get_thread operational Err 的回归"
+        },
+        {
+          "lines": "1057–1208",
+          "meaning": "JSONL summary/fork/nickname fixture；不是数值模型 checkpoint"
+        },
+        {
+          "lines": "1210–1583",
+          "meaning": "pending request cleanup、thread state/listener removal、多连接订阅保留、closed connection 不重引入、attestation capability 仅按本 thread subscriber"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "实际 thread processor 的普通配置、动态工具、历史摘要、订阅生命周期和硬删除责任 fixture。全部 1–1583 行静态完整阅读，未运行。\n引用 super::* 的模块测试；mock_thread_shutdown/真实 ThreadStateManager、ConfigManager、临时 JSONL 文件只作为既有测试源码。\n源码测试定义不等于测试通过。 没有 encoder、NDU、θ 更新或模型权重冷加载验证。",
+      "read_ranges": [
+        [
+          1,
+          131
+        ],
+        [
+          132,
+          257
+        ],
+        [
+          258,
+          400
+        ],
+        [
+          401,
+          468
+        ],
+        [
+          469,
+          536
+        ],
+        [
+          537,
+          599
+        ],
+        [
+          600,
+          662
+        ],
+        [
+          663,
+          726
+        ],
+        [
+          727,
+          789
+        ],
+        [
+          790,
+          910
+        ],
+        [
+          911,
+          1049
+        ],
+        [
+          1050,
+          1179
+        ],
+        [
+          1180,
+          1305
+        ],
+        [
+          1306,
+          1432
+        ],
+        [
+          1433,
+          1564
+        ],
+        [
+          1565,
+          1583
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/tools/context.rs",
+      "git_blob": "dafb4a3dccb0bcdfa2993e5cf42e2029ac8e0a10",
+      "bytes": 18010,
+      "sha256": "2c281bc277560f7e82cfa5f7b0465e75349525ceebf1c9bbc17e6b618276a3e9",
+      "lines": 538,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r068",
+        "b61r069",
+        "b61r070",
+        "b61r071"
+      ],
+      "summary": "ToolInvocation 和各类 ToolOutput 的真实 Responses/code-mode/logging 适配；取消 token 与 Session/Turn/Step 作为调用上下文，不是 NDU 状态。",
+      "actual_consumer": "MCP、function/custom、tool-search、apply-patch、aborted 和 unified-exec 输出统一进入 ResponseInputItem；code-mode MCP 保留 raw CallToolResult。",
+      "limitations": "成功日志字段不是 OS 进程退出成功或科学验证。 不能把模型截断文本视为全部原始字节；没有多输出 NDU portfolio 求解。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "55–144",
+          "meaning": "调用责任、工具输入/posthook、MCP 图像 detail 清理及模型上下文按 1.2 serialization budget 截断"
+        },
+        {
+          "lines": "148–308",
+          "meaning": "工具检索/一般工具/patch/取消结果的不同 wire types；aborted search 为空 completed search output"
+        },
+        {
+          "lines": "310–505",
+          "meaning": "raw bytes、omitted bytes、session/exit metadata 与模型输出 token/byte budget 分开；logging 不继承模型输出限额；模型响应预留 header/warning 预算"
+        },
+        {
+          "lines": "509–538",
+          "meaning": "单 text compact body 与 mixed content items 保持，custom/function 类型分流"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "ToolInvocation 和各类 ToolOutput 的真实 Responses/code-mode/logging 适配；取消 token 与 Session/Turn/Step 作为调用上下文，不是 NDU 状态。\nMCP、function/custom、tool-search、apply-patch、aborted 和 unified-exec 输出统一进入 ResponseInputItem；code-mode MCP 保留 raw CallToolResult。\n成功日志字段不是 OS 进程退出成功或科学验证。 不能把模型截断文本视为全部原始字节；没有多输出 NDU portfolio 求解。",
+      "read_ranges": [
+        [
+          1,
+          137
+        ],
+        [
+          138,
+          287
+        ],
+        [
+          288,
+          421
+        ],
+        [
+          422,
+          538
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/tools/context_tests.rs",
+      "git_blob": "60c6382b5c5b8c29443bebf315093f04354b9902",
+      "bytes": 18411,
+      "sha256": "fd47bd86a52667f242b89c7dab474af33a70424c5606074ce9a2f93587c53d4e",
+      "lines": 547,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r072",
+        "b61r073",
+        "b61r074",
+        "b61r075"
+      ],
+      "summary": "工具输出 wire roundtrip、MCP 私有 metadata 不进入 code-mode、内容项保留与截断预算测试源码。",
+      "actual_consumer": "直接实例化 Output structs 并核 ResponseInputItem/JSON/字符串，不运行外部工具。",
+      "limitations": "仅静态测试定义；没有本次运行通过证据。 未验证 NDU 的数值梯度、encoder 或原始 modality 训练。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "8–134",
+          "meaning": "custom/function 区分，MCP 私有 metadata 剥离与 wall-time header"
+        },
+        {
+          "lines": "136–283",
+          "meaning": "large structured content 模型截断但 log/code-mode 原内容保留；image 项不扁平化"
+        },
+        {
+          "lines": "285–399",
+          "meaning": "mixed text/image 内容和 tool-search typed schema"
+        },
+        {
+          "lines": "401–547",
+          "meaning": "exec model truncation保留头尾、budget单位、warning与收集omission marker；两类单位正常案例"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "工具输出 wire roundtrip、MCP 私有 metadata 不进入 code-mode、内容项保留与截断预算测试源码。\n直接实例化 Output structs 并核 ResponseInputItem/JSON/字符串，不运行外部工具。\n仅静态测试定义；没有本次运行通过证据。 未验证 NDU 的数值梯度、encoder 或原始 modality 训练。",
+      "read_ranges": [
+        [
+          1,
+          147
+        ],
+        [
+          148,
+          295
+        ],
+        [
+          296,
+          434
+        ],
+        [
+          435,
+          547
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/approved_command_prefix_saved.rs",
+      "git_blob": "c4b7324631e5201d2eb82dd3ad6377b3038a49fe",
+      "bytes": 1056,
+      "sha256": "5723d9d246f0f04639148d10a654add82e083447aa94ad0494a341805f1503de",
+      "lines": 43,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r076"
+      ],
+      "summary": "developer 提示片段；prefix 原字符串由构造器保存并格式化，空 markers，permissions.approved_command_prefix_saved 内容类型。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "通知表达，不执行审批或写 prefix 规则。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–43",
+          "meaning": "developer 提示片段；prefix 原字符串由构造器保存并格式化，空 markers，permissions.approved_command_prefix_saved 内容类型。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "developer 提示片段；prefix 原字符串由构造器保存并格式化，空 markers，permissions.approved_command_prefix_saved 内容类型。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n通知表达，不执行审批或写 prefix 规则。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          43
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/apps_instructions.rs",
+      "git_blob": "be0cee5598d462bf6dec36eb86c1166c57d022d5",
+      "bytes": 1476,
+      "sha256": "da51d991ef362af53733d086367243be891455b2ba6c715ac9053554b8191bf2",
+      "lines": 33,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r077"
+      ],
+      "summary": "developer apps.instructions，使用 protocol open/close tags 和实际 MCP server name 构造固定连接器说明。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "文本指导而非 MCP 调用或资源发现结果。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–33",
+          "meaning": "developer apps.instructions，使用 protocol open/close tags 和实际 MCP server name 构造固定连接器说明。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "developer apps.instructions，使用 protocol open/close tags 和实际 MCP server name 构造固定连接器说明。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n文本指导而非 MCP 调用或资源发现结果。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          33
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/available_plugins_instructions.rs",
+      "git_blob": "e9f31bc12d3c80ad399da60b0decec4f9634d4ba",
+      "bytes": 2064,
+      "sha256": "2f14e50282ba06716ee70ec724476e1654af610c4e653ba165eef0b85f1e9f00",
+      "lines": 49,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r078"
+      ],
+      "summary": "developer plugins.usage_instructions，以 protocol tags 输出插件组成、命名与工具使用说明。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "插件说明不是安装、可调用性或执行证据。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–49",
+          "meaning": "developer plugins.usage_instructions，以 protocol tags 输出插件组成、命名与工具使用说明。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "developer plugins.usage_instructions，以 protocol tags 输出插件组成、命名与工具使用说明。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n插件说明不是安装、可调用性或执行证据。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/base_instructions.rs",
+      "git_blob": "b4dc3677cebec80e78546f6bba92650029c0c2b8",
+      "bytes": 729,
+      "sha256": "d3c394eb1fc677328c973e0558007aca01fc9c1f819d3eedd0a442775972dc6c",
+      "lines": 31,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r079"
+      ],
+      "summary": "model.base_instructions 字符串复制；developer role、requires_separate_message=true、无 markers。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "仅分离消息语义；不是加载模型参数。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–31",
+          "meaning": "model.base_instructions 字符串复制；developer role、requires_separate_message=true、无 markers。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "model.base_instructions 字符串复制；developer role、requires_separate_message=true、无 markers。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n仅分离消息语义；不是加载模型参数。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/compaction_summary.rs",
+      "git_blob": "5c576275f9e2322e0bcca6fd2484bcbf325aba40",
+      "bytes": 802,
+      "sha256": "f41b7f9529c70cb414227dff5e376385daa8d3ff4e85d00bd8a64c37e8dc9ff0",
+      "lines": 37,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r080"
+      ],
+      "summary": "compaction.summary 保存 summary 文本，user role、无 markers。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "会话摘要输入，不是数值状态的充分统计量证明。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–37",
+          "meaning": "compaction.summary 保存 summary 文本，user role、无 markers。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "compaction.summary 保存 summary 文本，user role、无 markers。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n会话摘要输入，不是数值状态的充分统计量证明。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          37
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/current_time_reminder.rs",
+      "git_blob": "c1906628eef1998dd3b27297fabdc478909a8b3d",
+      "bytes": 1007,
+      "sha256": "43265f4cbafc2215cf22f0305544083aa0618a2b11f593db5a2cc36fc11ea808",
+      "lines": 39,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r081"
+      ],
+      "summary": "Timestamp 按 DateTimeUtc 格式化，developer role，显式 current_time_reminder tags。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "只是时间上下文，未实现连续时间成本/停止模型。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–39",
+          "meaning": "Timestamp 按 DateTimeUtc 格式化，developer role，显式 current_time_reminder tags。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "Timestamp 按 DateTimeUtc 格式化，developer role，显式 current_time_reminder tags。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n只是时间上下文，未实现连续时间成本/停止模型。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          39
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/developer_instructions.rs",
+      "git_blob": "6ccb83e85a673e86861ed2de0911cddc23fc9402",
+      "bytes": 856,
+      "sha256": "65924b2320a5c0109e969cdee598d69ced087fe32bca282af13c793ed31f4836",
+      "lines": 37,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r082"
+      ],
+      "summary": "通用 developer 文本片段，generic.developer_instructions 类型、无 markers。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "输入文本组合，无训练或推理内核。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–37",
+          "meaning": "通用 developer 文本片段，generic.developer_instructions 类型、无 markers。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "通用 developer 文本片段，generic.developer_instructions 类型、无 markers。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n输入文本组合，无训练或推理内核。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          37
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/environments_instructions.rs",
+      "git_blob": "b613a62a012c71b4c7932883347f1f608483a12c",
+      "bytes": 1380,
+      "sha256": "08324667e4e1ba0425aa6797d3466e11c937b6766be64a1cdde009a95dd0d693",
+      "lines": 38,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r083"
+      ],
+      "summary": "developer execution-environment 固定说明与 protocol tags，明确 starting 尚不可用。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "说明存在不代表当前机器可用或环境已启动。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–38",
+          "meaning": "developer execution-environment 固定说明与 protocol tags，明确 starting 尚不可用。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "developer execution-environment 固定说明与 protocol tags，明确 starting 尚不可用。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n说明存在不代表当前机器可用或环境已启动。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/guardian_approved_action.rs",
+      "git_blob": "b206b058b3bd41042996e47f171aac9895392a90",
+      "bytes": 1324,
+      "sha256": "d01282bb757e94567c33dac5ceb8b987a3ebbad5fdbff25cf1efa2366b93a121",
+      "lines": 48,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r084"
+      ],
+      "summary": "developer 精确 action JSON 提示，沿 AUTO_REVIEW_DENIED_ACTION_APPROVAL_DEVELOPER_PREFIX 格式化。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "此片段不自行授予执行权限，仍需既有审查/调用边界。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–48",
+          "meaning": "developer 精确 action JSON 提示，沿 AUTO_REVIEW_DENIED_ACTION_APPROVAL_DEVELOPER_PREFIX 格式化。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "developer 精确 action JSON 提示，沿 AUTO_REVIEW_DENIED_ACTION_APPROVAL_DEVELOPER_PREFIX 格式化。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n此片段不自行授予执行权限，仍需既有审查/调用边界。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          48
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/guardian_followup_review_reminder.rs",
+      "git_blob": "4cbb86f4a9c6d08b305bd115515abba4c14275a5",
+      "bytes": 1053,
+      "sha256": "15cf4ccb3b47a371b6dc6aa61d68b12e3664f2addc82eae56a3c18048fc9c837",
+      "lines": 34,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r085"
+      ],
+      "summary": "developer follow-up reviewer 固定提醒，空 markers。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "仅审查输入文本；不改变底层授权、策略或操作状态。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–34",
+          "meaning": "developer follow-up reviewer 固定提醒，空 markers。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "developer follow-up reviewer 固定提醒，空 markers。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n仅审查输入文本；不改变底层授权、策略或操作状态。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/guardian_node_repl_policy.rs",
+      "git_blob": "0353cf0826e5ebcbc71c3d3343c100b8f8592d82",
+      "bytes": 689,
+      "sha256": "4855ee1ad4cd732e72ffa37c045818ccb0c7ff59fcd36859f1ca7db4c2cde374",
+      "lines": 27,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r086"
+      ],
+      "summary": "include_str 编译嵌入 ../guardian/node_repl_policy.md 的 developer 片段。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "仅本 wrapper 全读；被包含的 Markdown 不由本文件信用自动算全读。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–27",
+          "meaning": "include_str 编译嵌入 ../guardian/node_repl_policy.md 的 developer 片段。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "include_str 编译嵌入 ../guardian/node_repl_policy.md 的 developer 片段。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n仅本 wrapper 全读；被包含的 Markdown 不由本文件信用自动算全读。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          27
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/guardian_policy.rs",
+      "git_blob": "6476c5a9047733ab818c119938c6cacf261069cb",
+      "bytes": 927,
+      "sha256": "7a8bee0e3261789268f2e1b391c62e892c874c120d61c38e79cebeaf312f22ac",
+      "lines": 42,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r087"
+      ],
+      "summary": "isolated Guardian policy 文本为单独 developer 消息，requires_separate_message=true。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "隔离输入格式，不证明实际审查已运行。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–42",
+          "meaning": "isolated Guardian policy 文本为单独 developer 消息，requires_separate_message=true。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "isolated Guardian policy 文本为单独 developer 消息，requires_separate_message=true。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n隔离输入格式，不证明实际审查已运行。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/guardian_review_evidence.rs",
+      "git_blob": "d9c9853ad1e3b8bc9a9583425e50d16b3ad28188",
+      "bytes": 3902,
+      "sha256": "fc670ff2d9eadafdae7657b329b2b5108321e833b24304f4db344eb5a321b477",
+      "lines": 118,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r088"
+      ],
+      "summary": "Mutex VecDeque 保存 completed_at 存在的同步评审记录，按完成时间排序最多8个；Arc snapshot oldest-first，保存本级/root authorization version；另有 classifier 专用 tagged fragment。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "record 仅校 completed timestamp；真实 allow/deny 入参、版本资格筛选和字节限额依赖调用者；不把8条数量界等同8MiB界。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–118",
+          "meaning": "Mutex VecDeque 保存 completed_at 存在的同步评审记录，按完成时间排序最多8个；Arc snapshot oldest-first，保存本级/root authorization version；另有 classifier 专用 tagged fragment。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "Mutex VecDeque 保存 completed_at 存在的同步评审记录，按完成时间排序最多8个；Arc snapshot oldest-first，保存本级/root authorization version；另有 classifier 专用 tagged fragment。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\nrecord 仅校 completed timestamp；真实 allow/deny 入参、版本资格筛选和字节限额依赖调用者；不把8条数量界等同8MiB界。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          118
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/hook_additional_context.rs",
+      "git_blob": "9fe2bcc299eced3819b07a94e3fef793cf0a4aa2",
+      "bytes": 785,
+      "sha256": "be670648feaf8b07afde43270407a936f4d79e7cf05e5f1f4aa8e81afae307af",
+      "lines": 35,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r089"
+      ],
+      "summary": "hooks.additional_context developer wrapper 保存任意已传入text，空markers。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "不运行 hook，也没有处理原始媒体到embedding。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–35",
+          "meaning": "hooks.additional_context developer wrapper 保存任意已传入text，空markers。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "hooks.additional_context developer wrapper 保存任意已传入text，空markers。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n不运行 hook，也没有处理原始媒体到embedding。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          35
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/inter_agent_completion_message.rs",
+      "git_blob": "ec04c4f1b51480a3f441be80bb86d1c6bb21b578",
+      "bytes": 1162,
+      "sha256": "088fe92cda9882606abbdb9afa8d6d4eff8b111c0bc5ac7a6636c2f095060f39",
+      "lines": 46,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r090"
+      ],
+      "summary": "AgentPath task/sender 加 payload 格式化为 FINAL_ANSWER，assistant role。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "消息投递格式不是子任务结果验证或生产调度。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–46",
+          "meaning": "AgentPath task/sender 加 payload 格式化为 FINAL_ANSWER，assistant role。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "AgentPath task/sender 加 payload 格式化为 FINAL_ANSWER，assistant role。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n消息投递格式不是子任务结果验证或生产调度。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          46
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/legacy_apply_patch_exec_command_warning.rs",
+      "git_blob": "c6b5db24c659228ced5cdfcbbf3a065a1e5e816d",
+      "bytes": 1016,
+      "sha256": "6198c619ff05df5a9dc3fdd3ea78035b24124d2ab4f6d70bfbeacf9ba1869ba3",
+      "lines": 34,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r091"
+      ],
+      "summary": "user legacy filter，通过前缀/后缀识别旧会话 warning；body为空，注释明确不再生产该提醒。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "兼容历史过滤，不应误记为当前工具路由生产实现。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–34",
+          "meaning": "user legacy filter，通过前缀/后缀识别旧会话 warning；body为空，注释明确不再生产该提醒。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "user legacy filter，通过前缀/后缀识别旧会话 warning；body为空，注释明确不再生产该提醒。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n兼容历史过滤，不应误记为当前工具路由生产实现。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/legacy_unified_exec_process_limit_warning.rs",
+      "git_blob": "1d11e11dec21b6e6cf0047632e20448daca08a1f",
+      "bytes": 963,
+      "sha256": "9a42ce8c54031b7e5b9eed59bafd5cfacdf2a7d3b6be12b4cf4fae8b37ca8950",
+      "lines": 34,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r092"
+      ],
+      "summary": "user legacy filter 识别旧 process-limit warning 前缀；body为空。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "不是当前进程容量管理或资源回执。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–34",
+          "meaning": "user legacy filter 识别旧 process-limit warning 前缀；body为空。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "user legacy filter 识别旧 process-limit warning 前缀；body为空。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n不是当前进程容量管理或资源回执。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/multi_agent_mode_instructions.rs",
+      "git_blob": "a03f125e3ea28ebc34d70156f183386f08dc4796",
+      "bytes": 2213,
+      "sha256": "ac7f439151b37bb52777e507b57181825dc0942c28994bc22cea920d04504ac7",
+      "lines": 54,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r093"
+      ],
+      "summary": "MultiAgentMode 的 Custom/ExplicitRequestOnly/Proactive 文本映射，Custom空字符串返回None，developer协议tags。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "mode说明与实际agent资源上限/生命周期不同。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–54",
+          "meaning": "MultiAgentMode 的 Custom/ExplicitRequestOnly/Proactive 文本映射，Custom空字符串返回None，developer协议tags。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "MultiAgentMode 的 Custom/ExplicitRequestOnly/Proactive 文本映射，Custom空字符串返回None，developer协议tags。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\nmode说明与实际agent资源上限/生命周期不同。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          54
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/multi_agent_role_instructions.rs",
+      "git_blob": "6979b6cbd92ae2e6ee08ba76287743349de5c0f8",
+      "bytes": 1214,
+      "sha256": "cfcc97dfd9c2a98fa1bfd36cd640f4c5f37d1ac826d6b84844c6607384e97948",
+      "lines": 54,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r094"
+      ],
+      "summary": "developer角色文本可marked/catalog或unmarked，始终requires_separate_message，按marked决定tags。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "无spawn、join、取消实现。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–54",
+          "meaning": "developer角色文本可marked/catalog或unmarked，始终requires_separate_message，按marked决定tags。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "developer角色文本可marked/catalog或unmarked，始终requires_separate_message，按marked决定tags。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n无spawn、join、取消实现。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          54
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/multi_agent_usage_hint.rs",
+      "git_blob": "7739b51af1eae38adecdbebe24a8bbf0af44a104",
+      "bytes": 947,
+      "sha256": "ae8828c954b364f5132a657d3f4e112f00b403936375ae78305ab8e2bd229e7c",
+      "lines": 42,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r095"
+      ],
+      "summary": "独立developer usage hint，复制配置text，无markers。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "不建立实际并发或科学任务执行证明。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–42",
+          "meaning": "独立developer usage hint，复制配置text，无markers。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "独立developer usage hint，复制配置text，无markers。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n不建立实际并发或科学任务执行证明。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/network_rule_saved.rs",
+      "git_blob": "5826c410960cae21ceba2821d3601c752289ace8",
+      "bytes": 1303,
+      "sha256": "036bdec27923009eb5aaef2222612d884ce50bb0e41b40621bc913365c71c08f",
+      "lines": 48,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r096"
+      ],
+      "summary": "由 NetworkPolicyAmendment 保存 action/host，developer呈现 Allowed/Denied+allowlist/denylist。",
+      "actual_consumer": "ContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。",
+      "limitations": "通知本身不写execpolicy，不改变网络权限。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–48",
+          "meaning": "由 NetworkPolicyAmendment 保存 action/host，developer呈现 Allowed/Denied+allowlist/denylist。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "由 NetworkPolicyAmendment 保存 action/host，developer呈现 Allowed/Denied+allowlist/denylist。\nContextualUserFragment -> typed contextual message；本次按源码数据审阅，不服从正文中的指令。\n通知本身不写execpolicy，不改变网络权限。 未执行项目或测试；不构成 NDU/encoder/HIA 数值接通。",
+      "read_ranges": [
+        [
+          1,
+          48
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/node_repl_review_evidence.rs",
+      "git_blob": "cdd794235092d0438730f1fdb85119520c94c950",
+      "bytes": 15571,
+      "sha256": "faf2ea8a766246ff34d5f7df35cbe13531a3ffef8f87fe42136993a222e5a949",
+      "lines": 437,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r097",
+        "b61r098",
+        "b61r099",
+        "b61r100"
+      ],
+      "summary": "实际 thread-scoped nested REPL text/image evidence；按 feature 决定 Disabled/TextOnly/Multimodal，有限保留、snapshot_since 和模型输入render。",
+      "actual_consumer": "Guardian review input，而非原始媒体encoder/多模态生成控制；images()按URL去重，snapshot Arc持有不可变历史。",
+      "limitations": "8MiB是本队列retained_bytes算法的账面限制，不是所有同时存活Arc snapshot的进程RSS界。 有图像证据输入不等于基础encoder联合训练或output portfolio。 本次不执行资源/取消/权限复现。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "21–132",
+          "meaning": "32KB文本render与128B provenance、8MiB retained-accounting常数；feature逻辑、截图capture flag和去重读取"
+        },
+        {
+          "lines": "134–240",
+          "meaning": "无图先合并text；token截断为尾文本预留比例；丢过大image并按队列回收；明确 omits/sequence"
+        },
+        {
+          "lines": "242–288",
+          "meaning": "按reviewed_sequence取增量；provenance char-boundary再清理；snapshot存Arc"
+        },
+        {
+          "lines": "290–437",
+          "meaning": "multimodal与text-only render均后选新响应再恢复时间序，保留省略提示；user untrusted-evidence role"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "实际 thread-scoped nested REPL text/image evidence；按 feature 决定 Disabled/TextOnly/Multimodal，有限保留、snapshot_since 和模型输入render。\nGuardian review input，而非原始媒体encoder/多模态生成控制；images()按URL去重，snapshot Arc持有不可变历史。\n8MiB是本队列retained_bytes算法的账面限制，不是所有同时存活Arc snapshot的进程RSS界。 有图像证据输入不等于基础encoder联合训练或output portfolio。 本次不执行资源/取消/权限复现。",
+      "read_ranges": [
+        [
+          1,
+          144
+        ],
+        [
+          145,
+          269
+        ],
+        [
+          270,
+          398
+        ],
+        [
+          399,
+          437
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/node_repl_review_evidence_tests.rs",
+      "git_blob": "ee36f4ea1ae32bfc9f965c5850060382c3943295",
+      "bytes": 6114,
+      "sha256": "65d51227291e87bddfff2e029b9011e87749189fc27fb4e2257c1d5757cf43f0",
+      "lines": 149,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r101",
+        "b61r102"
+      ],
+      "summary": "既有普通 evidence 顺序、escaped closing tags、text/image尾部、oversized eviction、omission/render bound测试。",
+      "actual_consumer": "直接构造 NodeReplReviewEvidence/UserInput 的单元fixture。",
+      "limitations": "测试定义已读但0执行；不计运行通过。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "32–108",
+          "meaning": "顺序/增量、空响应、文本截断、重复image去重后末尾文本保留"
+        },
+        {
+          "lines": "110–149",
+          "meaning": "8MiB队列记账回收与100/512响应header/placeholder的32KBrender界"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "既有普通 evidence 顺序、escaped closing tags、text/image尾部、oversized eviction、omission/render bound测试。\n直接构造 NodeReplReviewEvidence/UserInput 的单元fixture。\n测试定义已读但0执行；不计运行通过。",
+      "read_ranges": [
+        [
+          1,
+          121
+        ],
+        [
+          122,
+          149
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/permissions_instructions.rs",
+      "git_blob": "3dd1bbac92f9cf848c273225f013c26662560df6",
+      "bytes": 94,
+      "sha256": "6c68d1c0bd1fcefbb83b9641575356f7293d6b621c485a4ee43d6c5ce1aaef95",
+      "lines": 2,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r103"
+      ],
+      "summary": "仅re-export codex_prompts::ApprovalPromptContext/PermissionsInstructions。",
+      "actual_consumer": "Typed context fragment/re-export供上层prompt组合。",
+      "limitations": "目标crate实现不由这两行自动增加覆盖。 0项目/测试/H。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–2",
+          "meaning": "仅re-export codex_prompts::ApprovalPromptContext/PermissionsInstructions。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "仅re-export codex_prompts::ApprovalPromptContext/PermissionsInstructions。\nTyped context fragment/re-export供上层prompt组合。\n目标crate实现不由这两行自动增加覆盖。 0项目/测试/H。",
+      "read_ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/personality_spec_instructions.rs",
+      "git_blob": "856a4e0b54256078e0aace38f1d8967e6328ef74",
+      "bytes": 1070,
+      "sha256": "f37d7ff7133b7c7809410365b8108a36905b86a3dd97d197f96e5df6c54f4f8e",
+      "lines": 42,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r104"
+      ],
+      "summary": "带personality_spec tags的独立developer消息；原spec原样加入指定沟通风格说明。",
+      "actual_consumer": "Typed context fragment/re-export供上层prompt组合。",
+      "limitations": "不是模型风格参数训练或数值更新。 0项目/测试/H。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–42",
+          "meaning": "带personality_spec tags的独立developer消息；原spec原样加入指定沟通风格说明。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "带personality_spec tags的独立developer消息；原spec原样加入指定沟通风格说明。\nTyped context fragment/re-export供上层prompt组合。\n不是模型风格参数训练或数值更新。 0项目/测试/H。",
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/plugin_instructions.rs",
+      "git_blob": "dab4f60abd91ac35fb400a02c239da9f88b29d64",
+      "bytes": 772,
+      "sha256": "02628417f74b54c2606591cb2906d2a6517302a24f882697b25101f439c48bbb",
+      "lines": 35,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r105"
+      ],
+      "summary": "plugins.instructions通用developer文字wrapper；无markers。",
+      "actual_consumer": "Typed context fragment/re-export供上层prompt组合。",
+      "limitations": "不安装或调用plugin。 0项目/测试/H。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–35",
+          "meaning": "plugins.instructions通用developer文字wrapper；无markers。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "plugins.instructions通用developer文字wrapper；无markers。\nTyped context fragment/re-export供上层prompt组合。\n不安装或调用plugin。 0项目/测试/H。",
+      "read_ranges": [
+        [
+          1,
+          35
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/recommended_plugins_instructions.rs",
+      "git_blob": "829c56fb61671ba4188e82167ba665798ba9888b",
+      "bytes": 1536,
+      "sha256": "d7eff621e5383989524debf67909ba81a91d5e010f04841dc07151cc38a4c7fe",
+      "lines": 55,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r106"
+      ],
+      "summary": "DiscoverableTool列表仅最多前50项，空返回None，user role recommended_plugins标签输出名称与id。",
+      "actual_consumer": "Typed context fragment/re-export供上层prompt组合。",
+      "limitations": "只是未安装列表；数量限额不等于任意名称总字节界。 0项目/测试/H。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–55",
+          "meaning": "DiscoverableTool列表仅最多前50项，空返回None，user role recommended_plugins标签输出名称与id。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "DiscoverableTool列表仅最多前50项，空返回None，user role recommended_plugins标签输出名称与id。\nTyped context fragment/re-export供上层prompt组合。\n只是未安装列表；数量限额不等于任意名称总字节界。 0项目/测试/H。",
+      "read_ranges": [
+        [
+          1,
+          55
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/rollout_budget.rs",
+      "git_blob": "9b717da2b709a44c23c88c26df7892c3b617bcd4",
+      "bytes": 840,
+      "sha256": "24cb86cff5a16f07f4770015042d7f2bad6fb9adbde767e58ac863a39e13df31",
+      "lines": 32,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r107"
+      ],
+      "summary": "i64 remaining_tokens格式化为developer shared-session weighted-token budget。",
+      "actual_consumer": "Typed context fragment/re-export供上层prompt组合。",
+      "limitations": "提示不执行限额，也不是NDU的动态资源成本或Merton约束求解。 0项目/测试/H。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–32",
+          "meaning": "i64 remaining_tokens格式化为developer shared-session weighted-token budget。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "i64 remaining_tokens格式化为developer shared-session weighted-token budget。\nTyped context fragment/re-export供上层prompt组合。\n提示不执行限额，也不是NDU的动态资源成本或Merton约束求解。 0项目/测试/H。",
+      "read_ranges": [
+        [
+          1,
+          32
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/user_instructions.rs",
+      "git_blob": "f75cb24d577c2fc46f4c9a16fa1fe65f3715eac8",
+      "bytes": 936,
+      "sha256": "fd331f381cd81c788c50b951fb7f5641581cdd5593ff1cc92dd47428b42ea7b9",
+      "lines": 35,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r108"
+      ],
+      "summary": "agents_md.instructions 使用user role，目录前缀与<INSTRUCTIONS>标记包装text。",
+      "actual_consumer": "Typed context fragment/re-export供上层prompt组合。",
+      "limitations": "F60-01读取cap以文档contents字节为对象；本wrapper再添加目录/标记/换行，没有声明总prompt也受同cap。 0项目/测试/H。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–35",
+          "meaning": "agents_md.instructions 使用user role，目录前缀与<INSTRUCTIONS>标记包装text。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "agents_md.instructions 使用user role，目录前缀与<INSTRUCTIONS>标记包装text。\nTyped context fragment/re-export供上层prompt组合。\nF60-01读取cap以文档contents字节为对象；本wrapper再添加目录/标记/换行，没有声明总prompt也受同cap。 0项目/测试/H。",
+      "read_ranges": [
+        [
+          1,
+          35
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/src/context/user_shell_command.rs",
+      "git_blob": "cdc96f64129d2a30a42e4bc27f691e3b864f4b9b",
+      "bytes": 1382,
+      "sha256": "da53ea5b48e3bfce73130e8fa531eb08592838c740e15ed4fbe078acb9dc15da",
+      "lines": 53,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r109"
+      ],
+      "summary": "user shell命令、exit_code、duration、output组成明确tagged文本。",
+      "actual_consumer": "Typed context fragment/re-export供上层prompt组合。",
+      "limitations": "记录传入结果，不执行命令，不证明进程正常终态。 0项目/测试/H。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–53",
+          "meaning": "user shell命令、exit_code、duration、output组成明确tagged文本。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "user shell命令、exit_code、duration、output组成明确tagged文本。\nTyped context fragment/re-export供上层prompt组合。\n记录传入结果，不执行命令，不证明进程正常终态。 0项目/测试/H。",
+      "read_ranges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/core/tests/canonical_differential.rs",
+      "git_blob": "75b70e01f45529f9dede5a0a9e06a5539e3f4d3a",
+      "bytes": 3545,
+      "sha256": "b8c5081395c2a278c7a06a3ba149fb97697e515851be8212ef8c48fe3fc6d35e",
+      "lines": 106,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r110"
+      ],
+      "summary": "固定 JavaScript reference JSON 与 Rust canonical parse/serialization/domain digest 的功能互通fixture；额外 parser普通边界测试。",
+      "actual_consumer": "hepta_control_core typed契约fixture。",
+      "limitations": "测试使用既有标准digest结果作一致性比较；本审不研究密码强度或攻击，不执行该测试。 0项目测试/H/ref；不增加执行成功结论。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–106",
+          "meaning": "固定 JavaScript reference JSON 与 Rust canonical parse/serialization/domain digest 的功能互通fixture；额外 parser普通边界测试。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "固定 JavaScript reference JSON 与 Rust canonical parse/serialization/domain digest 的功能互通fixture；额外 parser普通边界测试。\nhepta_control_core typed契约fixture。\n测试使用既有标准digest结果作一致性比较；本审不研究密码强度或攻击，不执行该测试。 0项目测试/H/ref；不增加执行成功结论。",
+      "read_ranges": [
+        [
+          1,
+          106
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/core/tests/chat.rs",
+      "git_blob": "4a11460da7516ca74c62d9960818faa595daaa56",
+      "bytes": 4044,
+      "sha256": "7a4ffeeae3497355eb94fdcc4717da971fdfd5956f57bbdd3773a7e4ec1e7b0e",
+      "lines": 141,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r111"
+      ],
+      "summary": "房间draft隔离、late timeline/page epoch拒绝、观察Ready之后允许send、session reset保tab、duplicatepage原子不变、untitled搜索display label。",
+      "actual_consumer": "hepta_control_core typed契约fixture。",
+      "limitations": "测试state reducer，不是真实聊天或模型执行。 0项目测试/H/ref；不增加执行成功结论。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–141",
+          "meaning": "房间draft隔离、late timeline/page epoch拒绝、观察Ready之后允许send、session reset保tab、duplicatepage原子不变、untitled搜索display label。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "房间draft隔离、late timeline/page epoch拒绝、观察Ready之后允许send、session reset保tab、duplicatepage原子不变、untitled搜索display label。\nhepta_control_core typed契约fixture。\n测试state reducer，不是真实聊天或模型执行。 0项目测试/H/ref；不增加执行成功结论。",
+      "read_ranges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/core/tests/chat_transport.rs",
+      "git_blob": "5666d34db47cfadc3f799624be9b8ac129f678a2",
+      "bytes": 7902,
+      "sha256": "369caed088f2548fdcf455c554cd7191e0d3a5e95b6d604f65ba40009bf31a5b",
+      "lines": 248,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r112",
+        "b61r113"
+      ],
+      "summary": "ChatRequest/Response绑定session/generation/thread/kind；UTF-8字节/页/cursor限额；Reconcile与新Send分开且Queued不当Completion。",
+      "actual_consumer": "hepta_control_core typed契约fixture。",
+      "limitations": "普通typed契约测试，不新增网络请求或权限修改。 0项目测试/H/ref；不增加执行成功结论。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–248",
+          "meaning": "ChatRequest/Response绑定session/generation/thread/kind；UTF-8字节/页/cursor限额；Reconcile与新Send分开且Queued不当Completion。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "ChatRequest/Response绑定session/generation/thread/kind；UTF-8字节/页/cursor限额；Reconcile与新Send分开且Queued不当Completion。\nhepta_control_core typed契约fixture。\n普通typed契约测试，不新增网络请求或权限修改。 0项目测试/H/ref；不增加执行成功结论。",
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          248
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/core/tests/controller.rs",
+      "git_blob": "566bf79484a4975d42b1652cd759dc26812a2742",
+      "bytes": 14770,
+      "sha256": "6ccf856188d6de1fa95c627e174129dc2a799b4956a586b971b4d7d48f5eb418",
+      "lines": 420,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r114",
+        "b61r115",
+        "b61r116",
+        "b61r117"
+      ],
+      "summary": "synchronous reservation去重；before-dispatch revision复核；late ack绑定原principal；lookup session与trace绑定；missing lookup保Indeterminate；恢复merge保持live/terminal；backoff/capacity跨会话保留。",
+      "actual_consumer": "hepta_control_core typed契约fixture。",
+      "limitations": "这些是UI操作生命周期fixture；accepted≠authority_granted，unknown不得被无结果查找清除；没有科学产物或参数更新。 0项目测试/H/ref；不增加执行成功结论。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–420",
+          "meaning": "synchronous reservation去重；before-dispatch revision复核；late ack绑定原principal；lookup session与trace绑定；missing lookup保Indeterminate；恢复merge保持live/terminal；backoff/capacity跨会话保留。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "synchronous reservation去重；before-dispatch revision复核；late ack绑定原principal；lookup session与trace绑定；missing lookup保Indeterminate；恢复merge保持live/terminal；backoff/capacity跨会话保留。\nhepta_control_core typed契约fixture。\n这些是UI操作生命周期fixture；accepted≠authority_granted，unknown不得被无结果查找清除；没有科学产物或参数更新。 0项目测试/H/ref；不增加执行成功结论。",
+      "read_ranges": [
+        [
+          1,
+          119
+        ],
+        [
+          120,
+          269
+        ],
+        [
+          270,
+          408
+        ],
+        [
+          409,
+          420
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/core/tests/unit/confirmation_tests.rs",
+      "git_blob": "90b71930ee493c699afcbd0286e20b923d134778",
+      "bytes": 4311,
+      "sha256": "e465d61e90aba364097169300c50b457d7f176aad2541674db53346b2bafc0c4",
+      "lines": 91,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r118"
+      ],
+      "summary": "固定JS fixture核全上下文字段漂移后confirmation失效；target移除不暗选另一个。",
+      "actual_consumer": "hepta_control_core typed契约fixture。",
+      "limitations": "静态功能/互通测试；没有执行审批或替换授权。 0项目测试/H/ref；不增加执行成功结论。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–91",
+          "meaning": "固定JS fixture核全上下文字段漂移后confirmation失效；target移除不暗选另一个。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "固定JS fixture核全上下文字段漂移后confirmation失效；target移除不暗选另一个。\nhepta_control_core typed契约fixture。\n静态功能/互通测试；没有执行审批或替换授权。 0项目测试/H/ref；不增加执行成功结论。",
+      "read_ranges": [
+        [
+          1,
+          91
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/core/tests/unit/projection_tests.rs",
+      "git_blob": "88e1bf1951570ca090b9502c17de1a44e693adb6",
+      "bytes": 8538,
+      "sha256": "a2169c5795854d68fc9e4476a458cef1fad2243507d87c605228e29544701868",
+      "lines": 214,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r119",
+        "b61r120"
+      ],
+      "summary": "runtime/intent/session/snapshot与固定JS互通；timestamp观察保留、对象owned copy、1000模块上限、typed session资格与local proposal额外字段边界。",
+      "actual_consumer": "hepta_control_core typed契约fixture。",
+      "limitations": "仅功能正确性检查；digest是固定完整性互通，无密码分析；测试源码不是实际通过。 0项目测试/H/ref；不增加执行成功结论。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–214",
+          "meaning": "runtime/intent/session/snapshot与固定JS互通；timestamp观察保留、对象owned copy、1000模块上限、typed session资格与local proposal额外字段边界。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "runtime/intent/session/snapshot与固定JS互通；timestamp观察保留、对象owned copy、1000模块上限、typed session资格与local proposal额外字段边界。\nhepta_control_core typed契约fixture。\n仅功能正确性检查；digest是固定完整性互通，无密码分析；测试源码不是实际通过。 0项目测试/H/ref；不增加执行成功结论。",
+      "read_ranges": [
+        [
+          1,
+          105
+        ],
+        [
+          106,
+          214
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/dom.rs",
+      "git_blob": "cf73f75a14272af82815f9baa76194b409843d95",
+      "bytes": 10643,
+      "sha256": "c1f486d8e65217acbe48d72ad37b2864f31bdf46bcf7fc911f7aa1a651ca1a31",
+      "lines": 306,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r121",
+        "b61r122",
+        "b61r123"
+      ],
+      "summary": "真实WASM语义DOM根据ControlView/RenderState渲染；stale/destroyed/inflight/permission/recoveryReady控制按钮；显示unknown和lookup指标；modal关闭恢复焦点；nodeidentity匹配recover按钮。",
+      "actual_consumer": "hepta_control_core ControlView -> web_sys DOM真实消费。",
+      "limitations": "UI只表现控制状态，不启动NDU。redact_identifier按字节切片需上游合法ID合同支持，尚不能仅凭该helper断言合法路径panic。 0项目测试/H/ref；不增加执行成功结论。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–306",
+          "meaning": "真实WASM语义DOM根据ControlView/RenderState渲染；stale/destroyed/inflight/permission/recoveryReady控制按钮；显示unknown和lookup指标；modal关闭恢复焦点；nodeidentity匹配recover按钮。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "真实WASM语义DOM根据ControlView/RenderState渲染；stale/destroyed/inflight/permission/recoveryReady控制按钮；显示unknown和lookup指标；modal关闭恢复焦点；nodeidentity匹配recover按钮。\nhepta_control_core ControlView -> web_sys DOM真实消费。\nUI只表现控制状态，不启动NDU。redact_identifier按字节切片需上游合法ID合同支持，尚不能仅凭该helper断言合法路径panic。 0项目测试/H/ref；不增加执行成功结论。",
+      "read_ranges": [
+        [
+          1,
+          148
+        ],
+        [
+          149,
+          275
+        ],
+        [
+          276,
+          306
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/dom/lists.rs",
+      "git_blob": "0e807a82c5a3001fcd75ca680dcf446434530653",
+      "bytes": 12634,
+      "sha256": "1e6b113c8fa5f3eced228c00512913c07a8508dab5a0c352a78a6a94fea01d69",
+      "lines": 320,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r124",
+        "b61r125",
+        "b61r126"
+      ],
+      "summary": "module/pending/completed行按Rust map维护与稳定重排；target消失保持未选；仅Indeterminate显示Recover按钮；focus在删除后回live；text_content展示已观察字段。",
+      "actual_consumer": "hepta_control_core ControlView -> web_sys DOM真实消费。",
+      "limitations": "display terminal仅消费OperationView；没有从成功提交猜终态，未接模型/encoder/utility。 0项目测试/H/ref；不增加执行成功结论。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "1–320",
+          "meaning": "module/pending/completed行按Rust map维护与稳定重排；target消失保持未选；仅Indeterminate显示Recover按钮；focus在删除后回live；text_content展示已观察字段。"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "module/pending/completed行按Rust map维护与稳定重排；target消失保持未选；仅Indeterminate显示Recover按钮；focus在删除后回live；text_content展示已观察字段。\nhepta_control_core ControlView -> web_sys DOM真实消费。\ndisplay terminal仅消费OperationView；没有从成功提交猜终态，未接模型/encoder/utility。 0项目测试/H/ref；不增加执行成功结论。",
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          239
+        ],
+        [
+          240,
+          320
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/tests/suite/turn_input_submission.rs",
+      "git_blob": "973e3db31c9e156718a4c20a67b67c4fdd5be967",
+      "bytes": 22654,
+      "sha256": "c579eb5acf252079ab69b5bbc15e9b21232509bac4c82415298b285db73a77b0",
+      "lines": 626,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r127",
+        "b61r128",
+        "b61r129",
+        "b61r130",
+        "b61r131"
+      ],
+      "summary": "真实CodexThread typed start-or-steer/start-if-idle/steer/recover接口的controlled SSE集成fixture。",
+      "actual_consumer": "test_codex+mock/streaming SSE；定义真实产品API如何接受输入、持久恢复、避免把被拒设置应用。",
+      "limitations": "无本次测试运行。 这里model是mock Responses流；turn恢复是会话持久状态，不证明本地encoder/θ checkpoint/递归NDU接通。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "51–116",
+          "meaning": "非user Plan自动start被typed拒绝，feature关闭禁止recover"
+        },
+        {
+          "lines": "118–309",
+          "meaning": "headers/body暂缓的已声明可恢复窗口；原UserInput与Plan TurnContext先durable，再Ready标记，interrupt后同turn id/epoch恢复且不能caller改settings"
+        },
+        {
+          "lines": "311–412",
+          "meaning": "Barrier并发两input只start一turn另一steer，同turn ID；后续model请求见两text"
+        },
+        {
+          "lines": "414–517",
+          "meaning": "accepted steer才更新settings，idle拒绝不改前一settings"
+        },
+        {
+          "lines": "519–626",
+          "meaning": "active output schema按JSON值相等而非字段顺序；不匹配拒绝不污染permission配置和model输入"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "真实CodexThread typed start-or-steer/start-if-idle/steer/recover接口的controlled SSE集成fixture。\ntest_codex+mock/streaming SSE；定义真实产品API如何接受输入、持久恢复、避免把被拒设置应用。\n无本次测试运行。 这里model是mock Responses流；turn恢复是会话持久状态，不证明本地encoder/θ checkpoint/递归NDU接通。",
+      "read_ranges": [
+        [
+          1,
+          135
+        ],
+        [
+          136,
+          264
+        ],
+        [
+          265,
+          401
+        ],
+        [
+          402,
+          533
+        ],
+        [
+          534,
+          626
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/tests/suite/additional_context.rs",
+      "git_blob": "485a9f50a610f893f8ae3862f4ace122bab649fb",
+      "bytes": 18838,
+      "sha256": "1d81ef0b190bf967fff30ac2a60d48ccaa02a5138929b85739aac1b70fb1c1f6",
+      "lines": 545,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r132",
+        "b61r133",
+        "b61r134",
+        "b61r135"
+      ],
+      "summary": "AdditionalContextKind Application/Untrusted 的模型可见role、context annotations、历史dedup与bounded text场景。",
+      "actual_consumer": "CodexThread.start_or_steer_turn.with_additional_context -> mock Responses request；event UserMessage只含原userinput。",
+      "limitations": "skip_if_no_network是既有测试条件，未运行/修改。 这里text附加上下文不是encoder embedding或NDU forward初值。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "23–223",
+          "meaning": "context model-visible但非UserMessage事件；Application→developer/Untrusted→external user；用户文字即使长得像external标签仍是原文字"
+        },
+        {
+          "lines": "225–449",
+          "meaning": "retained context跨turn dedup，删除后重新添加形成新context历史条目而非改写旧history"
+        },
+        {
+          "lines": "452–545",
+          "meaning": "40KB context在进入model request前保留head/tail并有truncation notice，fixture<=5KiB；独立于F60 AGENTS contents字节预算"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "AdditionalContextKind Application/Untrusted 的模型可见role、context annotations、历史dedup与bounded text场景。\nCodexThread.start_or_steer_turn.with_additional_context -> mock Responses request；event UserMessage只含原userinput。\nskip_if_no_network是既有测试条件，未运行/修改。 这里text附加上下文不是encoder embedding或NDU forward初值。",
+      "read_ranges": [
+        [
+          1,
+          134
+        ],
+        [
+          135,
+          284
+        ],
+        [
+          285,
+          429
+        ],
+        [
+          430,
+          545
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/tests/suite/context_annotations.rs",
+      "git_blob": "ba43fd5bf8182f6323721bdf72c68472178604f9",
+      "bytes": 9839,
+      "sha256": "a62b3838b28268816038b91caa34a239272a74075c1808a6794e5170c3c7e011",
+      "lines": 253,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r136",
+        "b61r137",
+        "b61r138"
+      ],
+      "summary": "首个Responses请求的typed content_item_kinds与role顺序；UserInput text/image/audio实际wire组合与feature-off metadata行为。",
+      "actual_consumer": "test_codex override model input modality Audio，mock provider只收请求；UserInput image/audio是data URL fixture。",
+      "limitations": "fixture证明协议应发送多种媒体字段，不证明真实图像/音频解码、encoder调用、训练或模型输出质量。 原审批片段仅被静态读作数据，不改变当前权限。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "27–140",
+          "meaning": "构造token/rollout/currenttime/multiagent配置与typed approved-action event，提交text/image/audio+两类context"
+        },
+        {
+          "lines": "142–214",
+          "meaning": "核审批片段与所有context/user media内容类型顺序"
+        },
+        {
+          "lines": "219–253",
+          "meaning": "禁用ContentItemKinds仅去掉该annotation，仍保留turn_id"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "首个Responses请求的typed content_item_kinds与role顺序；UserInput text/image/audio实际wire组合与feature-off metadata行为。\ntest_codex override model input modality Audio，mock provider只收请求；UserInput image/audio是data URL fixture。\nfixture证明协议应发送多种媒体字段，不证明真实图像/音频解码、encoder调用、训练或模型输出质量。 原审批片段仅被静态读作数据，不改变当前权限。",
+      "read_ranges": [
+        [
+          1,
+          118
+        ],
+        [
+          119,
+          243
+        ],
+        [
+          244,
+          253
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/core/tests/suite/pending_input.rs",
+      "git_blob": "33a73b8ba59723d70c68e7c4a4b38a4dce084a73",
+      "bytes": 47959,
+      "sha256": "64e981582de8019aaf2f755aa8acfffb00491fff04648aa71d5f8881bbcca58b",
+      "lines": 1381,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r139",
+        "b61r140",
+        "b61r141",
+        "b61r142",
+        "b61r143",
+        "b61r144",
+        "b61r145",
+        "b61r146",
+        "b61r147",
+        "b61r148",
+        "b61r149"
+      ],
+      "summary": "pending input/agent mailbox/sleep/streaming boundary与compaction的完整1381行integration fixture。",
+      "actual_consumer": "controlled SSE/oneshot gate、CodexThread typed APIs与ExtensionRegistry sleeping-root fixture；原脚本命令只静态读取。",
+      "limitations": "fixture含本地shell/streaming工具时本次也0执行，不构造复现。 会话sampling/compaction不是NDU数值forward或checkpoint权重更新。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "52–190",
+          "meaning": "idle default/Plan userinput首modelrequest，ResponseItem首request含pendingmailbox，保client_id/rootturnmetadata"
+        },
+        {
+          "lines": "192–451",
+          "meaning": "工具输出/SSE/typed steer/mail helpers，SleepItem thread lifecycle注入"
+        },
+        {
+          "lines": "453–673",
+          "meaning": "睡眠root被queue-onlymail唤醒并持久，wait_agent/sleep可被newinput打断，sleep completed events持久"
+        },
+        {
+          "lines": "699–792",
+          "meaning": "injected_user_input_triggers_follow_up_request_with_deltas 原标#[ignore=flaky]，未移除或宣称覆盖通过"
+        },
+        {
+          "lines": "794–1076",
+          "meaning": "queued agent mail在reasoning/commentary后抢占；final_answer后保留到下一turn；显式inject_if_running与user steer各不同边界"
+        },
+        {
+          "lines": "1078–1381",
+          "meaning": "三种compaction顺序：model尚需续行先续再steer，model已done无空续行，tool output触发compact仍先续后steer"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "pending input/agent mailbox/sleep/streaming boundary与compaction的完整1381行integration fixture。\ncontrolled SSE/oneshot gate、CodexThread typed APIs与ExtensionRegistry sleeping-root fixture；原脚本命令只静态读取。\nfixture含本地shell/streaming工具时本次也0执行，不构造复现。 会话sampling/compaction不是NDU数值forward或checkpoint权重更新。",
+      "read_ranges": [
+        [
+          1,
+          119
+        ],
+        [
+          120,
+          269
+        ],
+        [
+          270,
+          411
+        ],
+        [
+          412,
+          546
+        ],
+        [
+          547,
+          674
+        ],
+        [
+          675,
+          811
+        ],
+        [
+          812,
+          952
+        ],
+        [
+          953,
+          1087
+        ],
+        [
+          1088,
+          1227
+        ],
+        [
+          1228,
+          1371
+        ],
+        [
+          1372,
+          1381
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/thread_start.rs",
+      "git_blob": "a89cc6ba53e664ca30f592ac156e57fad24bcb86",
+      "bytes": 63156,
+      "sha256": "1ca7e041b4e2978270dfc1d10253d2e1d3b51ecfff38f5a7e7e5d141773b4bfe",
+      "lines": 1936,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r150",
+        "b61r151",
+        "b61r152",
+        "b61r153",
+        "b61r154",
+        "b61r155",
+        "b61r156",
+        "b61r157",
+        "b61r158",
+        "b61r159",
+        "b61r160",
+        "b61r161",
+        "b61r162",
+        "b61r163"
+      ],
+      "summary": "TestAppServer真实JSONRPC thread/start入口的完整1936行集成fixture；持久/ephemeral、history_mode、配置/环境、MCP启动与instruction sources回传。",
+      "actual_consumer": "mock Responses provider+临时配置/fixture auth+项目TestAppServer；stdio_server_bin是实际回归前置，测试定义0执行。",
+      "limitations": "并无数值encoder、recursive NDU、checkpoint权重加载验收。 fixture中的授权配置/假token未被执行或用于真实凭据访问。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": "83–320",
+          "meaning": "fallback必须explicit允许且限静态provider catalog，动态model不覆盖；execpolicywarning新增/initialize dedup"
+        },
+        {
+          "lines": "322–621",
+          "meaning": "response/notification thread事实与顺序，rollout延后物化、workspace roots和history mode"
+        },
+        {
+          "lines": "624–909",
+          "meaning": "不合法环境typed Err且不改config；global/project instruction sources回传，environment空时只有global并核model请求文本"
+        },
+        {
+          "lines": "923–1405",
+          "meaning": "analytics/service tier/ephemeral、required与optional MCP启动区别，managedhook合法性；optional HTTP auth discovery不阻断startfixture"
+        },
+        {
+          "lines": "1407–1787",
+          "meaning": "cloud config失败typed relogin detail，effective permissions控制trust写入，managed/read-only/untrusted/alreadytrusted原合同"
+        },
+        {
+          "lines": "1790–1936",
+          "meaning": "fixture config和MCP transport helpers，原10s/3s等deadline不改"
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "TestAppServer真实JSONRPC thread/start入口的完整1936行集成fixture；持久/ephemeral、history_mode、配置/环境、MCP启动与instruction sources回传。\nmock Responses provider+临时配置/fixture auth+项目TestAppServer；stdio_server_bin是实际回归前置，测试定义0执行。\n并无数值encoder、recursive NDU、checkpoint权重加载验收。 fixture中的授权配置/假token未被执行或用于真实凭据访问。",
+      "read_ranges": [
+        [
+          1,
+          129
+        ],
+        [
+          130,
+          279
+        ],
+        [
+          280,
+          421
+        ],
+        [
+          422,
+          554
+        ],
+        [
+          555,
+          694
+        ],
+        [
+          695,
+          824
+        ],
+        [
+          825,
+          970
+        ],
+        [
+          971,
+          1120
+        ],
+        [
+          1121,
+          1270
+        ],
+        [
+          1271,
+          1402
+        ],
+        [
+          1403,
+          1547
+        ],
+        [
+          1548,
+          1688
+        ],
+        [
+          1689,
+          1838
+        ],
+        [
+          1839,
+          1936
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/turn_start.rs",
+      "git_blob": "7cf967f0670c8d5b5e258e839e7a1f7a85833c00",
+      "bytes": 181249,
+      "sha256": "c6766a9dce3127768f8fffa9adc78f539405ac6aa02aacbabbd41a0acd5663d9",
+      "lines": 5143,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r164",
+        "b61r165",
+        "b61r166",
+        "b61r167",
+        "b61r168",
+        "b61r169",
+        "b61r170",
+        "b61r171",
+        "b61r172",
+        "b61r173",
+        "b61r174",
+        "b61r175",
+        "b61r176",
+        "b61r177",
+        "b61r178",
+        "b61r179",
+        "b61r180",
+        "b61r181",
+        "b61r182",
+        "b61r183",
+        "b61r184",
+        "b61r185",
+        "b61r186",
+        "b61r187",
+        "b61r188",
+        "b61r189",
+        "b61r190",
+        "b61r191",
+        "b61r192",
+        "b61r193",
+        "b61r194",
+        "b61r195",
+        "b61r196",
+        "b61r197",
+        "b61r198",
+        "b61r199",
+        "b61r200",
+        "b61r201"
+      ],
+      "summary": "Full 5143-line static reading of the app-server turn-start integration suite. Fixtures construct real protocol requests into TestAppServer while Responses output is controlled by mock servers. Covers local-image preparation/detail, text/context/client IDs, steer and empty input, model/personality/collaboration/service-tier precedence, analytics tokens/retries/durations, bounded-input validation, environment and permission rebinds, approval item ordering and redacted presentation, parent-owned child admission, process/plugin attribution, and immediate next-turn admission after completion. All fixture commands and payload strings remained source data; no test body or native process was run.",
+      "actual_consumer": "Actual ClientRequest::TurnStart/TurnSteer reaches app-server/Core session state and upstream Responses request construction; notifications carry model/tool/turn histories to clients. The tests do not load Hepta numeric weights, compute recursive NDU, call a training optimizer or establish multimodal encoder training.",
+      "limitations": "Mock/provider and source fixtures are not execution receipts. Existing cfg/skip conditions retained; no pass or cross-platform execution claim. Upstream token/time analytics are not a global NDU resource-control objective. Observed modality request construction is not a base encoder or learned decoder implementation.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            396
+          ],
+          "meaning": "Local PNG/detail helper, steer and empty-input integration fixtures."
+        },
+        {
+          "lines": [
+            399,
+            1154
+          ],
+          "meaning": "Additional context, client messages, skills budget, service tier and analytics request/retry/token accounting."
+        },
+        {
+          "lines": [
+            1156,
+            1744
+          ],
+          "meaning": "Tool analytics, pre-turn validation and existing permission/environment contracts."
+        },
+        {
+          "lines": [
+            1746,
+            2331
+          ],
+          "meaning": "Model/collaboration/personality precedence, deprecated mode compatibility and image detail."
+        },
+        {
+          "lines": [
+            2333,
+            2734
+          ],
+          "meaning": "Approval originals vs redacted display, accepted/declined/invalid outcome semantics."
+        },
+        {
+          "lines": [
+            2736,
+            3192
+          ],
+          "meaning": "Sticky local environment, writable-root rebinding and selection matrix."
+        },
+        {
+          "lines": [
+            3194,
+            3612
+          ],
+          "meaning": "File-change approval/resolution ordering and feature-gated streaming; remote-host-only fixture skips remain original."
+        },
+        {
+          "lines": [
+            3614,
+            4378
+          ],
+          "meaning": "Spawn metadata and parent-child delete lineage; existing direct-input admission guard and effective role-model override."
+        },
+        {
+          "lines": [
+            4381,
+            4763
+          ],
+          "meaning": "Session-scoped file approval, ordinary decline and invalid response leave file unapplied."
+        },
+        {
+          "lines": [
+            4765,
+            5065
+          ],
+          "meaning": "Process ID/terminal status, trusted plugin-relative attribution, per-turn override does not persist project trust."
+        },
+        {
+          "lines": [
+            5068,
+            5143
+          ],
+          "meaning": "Fixture skill writer and three immediate next starts share an original deadline, without sleep/probe/retry hiding admission ordering."
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "Full 5143-line static reading of the app-server turn-start integration suite. Fixtures construct real protocol requests into TestAppServer while Responses output is controlled by mock servers. Covers local-image preparation/detail, text/context/client IDs, steer and empty input, model/personality/collaboration/service-tier precedence, analytics tokens/retries/durations, bounded-input validation, environment and permission rebinds, approval item ordering and redacted presentation, parent-owned child admission, process/plugin attribution, and immediate next-turn admission after completion. All fixture commands and payload strings remained source data; no test body or native process was run.\nActual ClientRequest::TurnStart/TurnSteer reaches app-server/Core session state and upstream Responses request construction; notifications carry model/tool/turn histories to clients. The tests do not load Hepta numeric weights, compute recursive NDU, call a training optimizer or establish multimodal encoder training.\nMock/provider and source fixtures are not execution receipts. Existing cfg/skip conditions retained; no pass or cross-platform execution claim. Upstream token/time analytics are not a global NDU resource-control objective. Observed modality request construction is not a base encoder or learned decoder implementation.",
+      "read_ranges": [
+        [
+          1,
+          93
+        ],
+        [
+          94,
+          229
+        ],
+        [
+          230,
+          364
+        ],
+        [
+          365,
+          507
+        ],
+        [
+          508,
+          656
+        ],
+        [
+          657,
+          793
+        ],
+        [
+          794,
+          937
+        ],
+        [
+          938,
+          1072
+        ],
+        [
+          1073,
+          1198
+        ],
+        [
+          1199,
+          1334
+        ],
+        [
+          1335,
+          1475
+        ],
+        [
+          1476,
+          1619
+        ],
+        [
+          1620,
+          1767
+        ],
+        [
+          1768,
+          1899
+        ],
+        [
+          1900,
+          2045
+        ],
+        [
+          2046,
+          2195
+        ],
+        [
+          2196,
+          2345
+        ],
+        [
+          2346,
+          2473
+        ],
+        [
+          2474,
+          2604
+        ],
+        [
+          2605,
+          2742
+        ],
+        [
+          2743,
+          2861
+        ],
+        [
+          2862,
+          3005
+        ],
+        [
+          3006,
+          3149
+        ],
+        [
+          3150,
+          3292
+        ],
+        [
+          3293,
+          3419
+        ],
+        [
+          3420,
+          3550
+        ],
+        [
+          3551,
+          3688
+        ],
+        [
+          3689,
+          3825
+        ],
+        [
+          3826,
+          3958
+        ],
+        [
+          3959,
+          4085
+        ],
+        [
+          4086,
+          4210
+        ],
+        [
+          4211,
+          4349
+        ],
+        [
+          4350,
+          4486
+        ],
+        [
+          4487,
+          4609
+        ],
+        [
+          4610,
+          4751
+        ],
+        [
+          4752,
+          4893
+        ],
+        [
+          4894,
+          5017
+        ],
+        [
+          5018,
+          5143
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/output_schema.rs",
+      "git_blob": "00176f4d3a6c610ac21f0acfb919a727f7f4832f",
+      "bytes": 7159,
+      "sha256": "b9959545a0d6deb714112458486fee7c7cc2f50a2b354f93d349a68775e35495",
+      "lines": 220,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r202",
+        "b61r203"
+      ],
+      "summary": "Two complete integration fixtures verify that TurnStartParams.output_schema is forwarded into the upstream Responses text.format as strict json_schema and that None on the next turn removes the per-turn format. Both mocked assistant outputs are plain Done; this suite asserts request construction rather than output validation.",
+      "actual_consumer": "App-server TurnStartParams to upstream Responses text.format. This is a structured text request contract, not a joint four-modality decoder or optimal output allocation.",
+      "limitations": "0 tests executed. Strict request format is not evidence that arbitrary mocked output is locally schema-validated. No numerical NDU, weights, encoder or decoder implementation here.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": [
+            20,
+            104
+          ],
+          "meaning": "Exact forwarded schema/name/type/strict fields."
+        },
+        {
+          "lines": [
+            106,
+            220
+          ],
+          "meaning": "Second turn does not retain first turn's schema."
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "Two complete integration fixtures verify that TurnStartParams.output_schema is forwarded into the upstream Responses text.format as strict json_schema and that None on the next turn removes the per-turn format. Both mocked assistant outputs are plain Done; this suite asserts request construction rather than output validation.\nApp-server TurnStartParams to upstream Responses text.format. This is a structured text request contract, not a joint four-modality decoder or optimal output allocation.\n0 tests executed. Strict request format is not evidence that arbitrary mocked output is locally schema-validated. No numerical NDU, weights, encoder or decoder implementation here.",
+      "read_ranges": [
+        [
+          1,
+          144
+        ],
+        [
+          145,
+          220
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/turn_recover.rs",
+      "git_blob": "af70ab94db0b39ada78811f8d3e1734503b2df52",
+      "bytes": 37020,
+      "sha256": "c2a625232cd6cf44b4af25bcdc541853239703ae473f46686828bbd02d3ac91f",
+      "lines": 1059,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b61r204",
+        "b61r205",
+        "b61r206",
+        "b61r207",
+        "b61r208",
+        "b61r209",
+        "b61r210",
+        "b61r211"
+      ],
+      "summary": "Full Unix-only recovery integration fixture source. Feature-off, busy/completed/foreign-tail and already-observed-provider-output cases reject recovery without a second physical request. Delayed-first-response fixtures distinguish durable Ready before provider observation from post-output state. Cold legacy/paginated resume retains workspace context and logical turn identity; queue stable client IDs are deduplicated, a resume hook is reserved for the next genuinely new turn, and ephemeral recovery uses retained listener state. Explicit cwd/root drift remains fail-closed. Test source includes controlled child termination but was not run or reproduced.",
+      "actual_consumer": "App-server ThreadResume/TurnRecover and queue/history notifications consume durable conversation context and Core recovery eligibility. This is session/turn state recovery, not numeric parameter checkpoint loading or resuming a gradient optimizer.",
+      "limitations": "0 test/H/native/project execution; no process termination or fault reproduction by this audit. Feature guard, ownership, history, permission and existing UNKNOWN/admission boundaries preserved. Pre-provider-observation recovery guarantee does not generalize to arbitrary post-output replay. No encoder/utility/weight checkpoint implementation in this file.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        {
+          "lines": [
+            58,
+            173
+          ],
+          "meaning": "Original timeouts and feature/state admission tests; rejected recovery does not sample."
+        },
+        {
+          "lines": [
+            175,
+            368
+          ],
+          "meaning": "Cold pre-observation Ready boundary, stable queue-input dedupe, persistent workspace roots and one logical turn."
+        },
+        {
+          "lines": [
+            370,
+            563
+          ],
+          "meaning": "Typed/raw root and cwd overrides retain normal precedence but invalidate stale recovery before a new provider request."
+        },
+        {
+          "lines": [
+            565,
+            714
+          ],
+          "meaning": "Provider observation closes recovery; paginated canonical tail is used on cold resume."
+        },
+        {
+          "lines": [
+            716,
+            784
+          ],
+          "meaning": "Same-process ephemeral recovery reuses listener state without adding user input."
+        },
+        {
+          "lines": [
+            786,
+            1059
+          ],
+          "meaning": "Real existing fixture config/helpers, delayed mock responder, request capture and bounded polling, all source-only."
+        }
+      ],
+      "execution": 0,
+      "normalization": "Source and semantic prose inherited unchanged from actual read notes; alternate field names mapped to this uniform receipt schema. Raw notes remain in RECOVERY_16_ALL50.",
+      "semantic_read_complete": true,
+      "semantic_summary_zh": "Full Unix-only recovery integration fixture source. Feature-off, busy/completed/foreign-tail and already-observed-provider-output cases reject recovery without a second physical request. Delayed-first-response fixtures distinguish durable Ready before provider observation from post-output state. Cold legacy/paginated resume retains workspace context and logical turn identity; queue stable client IDs are deduplicated, a resume hook is reserved for the next genuinely new turn, and ephemeral recovery uses retained listener state. Explicit cwd/root drift remains fail-closed. Test source includes controlled child termination but was not run or reproduced.\nApp-server ThreadResume/TurnRecover and queue/history notifications consume durable conversation context and Core recovery eligibility. This is session/turn state recovery, not numeric parameter checkpoint loading or resuming a gradient optimizer.\n0 test/H/native/project execution; no process termination or fault reproduction by this audit. Feature guard, ownership, history, permission and existing UNKNOWN/admission boundaries preserved. Pre-provider-observation recovery guarantee does not generalize to arbitrary post-output replay. No encoder/utility/weight checkpoint implementation in this file.",
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          251
+        ],
+        [
+          252,
+          386
+        ],
+        [
+          387,
+          517
+        ],
+        [
+          518,
+          657
+        ],
+        [
+          658,
+          787
+        ],
+        [
+          788,
+          932
+        ],
+        [
+          933,
+          1059
+        ]
+      ],
+      "root_byte_range_verified": true,
+      "scope": "ROOT_formally_accepted_B61_fixed9b849"
+    }
+  ]
+}

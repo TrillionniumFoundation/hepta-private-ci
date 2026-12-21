@@ -1,0 +1,69 @@
+{
+  "schema": "f61-resume-metadata-error-targets-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "target_count": 2,
+  "targets": [
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
+      "status": "modify",
+      "preimage": {
+        "git_blob": "2f83785c7482139a77e9b8de823e41d8357ecceb",
+        "bytes": 256029,
+        "sha256": "5f5b9fa95d4b82687daf420a0aafdbc45220e77945855b67b7bec9f4aefc6bda"
+      },
+      "postimage": {
+        "git_blob": "9c1abbf5c5c1c5ebe50f12c3989641a50c41e642",
+        "bytes": 256518,
+        "sha256": "85a3806abe86eba8fff03382190ea5af49bc89898a87ac6e64343e3670567fc7"
+      }
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor_resume_metadata_tests.rs",
+      "status": "new",
+      "preimage": null,
+      "absent_in_fixed_tree": true,
+      "postimage": {
+        "git_blob": "e5b50a5e184f403b0b685c1926e7ec56e35d6699",
+        "bytes": 5504,
+        "sha256": "fa8fff2f8d2366f28eb7434270a77f3fc49920df6d58a50dddac7fd86012fa7e"
+      }
+    }
+  ],
+  "protected_existing_tests": {
+    "path": "codex-rs/app-server/src/request_processors/thread_processor_tests.rs",
+    "git_blob": "5c060234aadd78876fdda30305b9d6e0fe0f9b76",
+    "bytes": 57748,
+    "sha256": "a0c7bb26dbc8f6b51ac98702976f642187c235353fd592b355c9009e0ec22337",
+    "unchanged": true
+  },
+  "patch": {
+    "git_blob": "4506009b500b16daa5a0af3d84e46d292eca330d",
+    "bytes": 9421,
+    "sha256": "2c945744884c36e8934cd6379c9db4c860e4fc5799cc8258b88694e744c9914f"
+  },
+  "production_delta": {
+    "production_added": 31,
+    "production_removed": 14,
+    "new_test_added": 162,
+    "hunks": 7
+  },
+  "applicable_AGENTS": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    }
+  ],
+  "other_ancestor_AGENTS": [],
+  "manifest_changes": false,
+  "lock_changes": false,
+  "public_API_changes": false,
+  "protocol_schema_changes": false,
+  "new_test_only_public_API": false,
+  "existing_permission_owner_fence_behavior_unchanged": true,
+  "current_main_preimage_not_assumed": true,
+  "apply_requires_exact_preimage_and_new_path_absent": true,
+  "ROOT_only_apply_execute_publish": true
+}

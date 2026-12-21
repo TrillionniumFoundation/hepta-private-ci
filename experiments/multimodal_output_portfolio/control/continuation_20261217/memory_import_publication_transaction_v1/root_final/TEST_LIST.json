@@ -1,0 +1,853 @@
+{
+  "schema": "ROOT-F57-original-nextest-complete-case-list-v1",
+  "job": "1a29a0e4b06-d253-5550",
+  "stderr": "883bc4d080fcb4668391a23cc895d2a4acd5998d",
+  "tests": 191,
+  "passed": 191,
+  "skipped": 0,
+  "rows": [
+    {
+      "ordinal": 1,
+      "test": "codex-external-agent-migration detect::sessions::cla::tests::ignores_sessions_with_old_file_modification_time"
+    },
+    {
+      "ordinal": 2,
+      "test": "codex-external-agent-migration detect::sessions::cla::tests::detects_recent_sessions_with_existing_roots"
+    },
+    {
+      "ordinal": 3,
+      "test": "codex-external-agent-migration detect::sessions::cla::tests::detects_ai_title_over_first_user_message"
+    },
+    {
+      "ordinal": 4,
+      "test": "codex-external-agent-migration detect::sessions::cla::tests::prefers_custom_title_over_later_ai_title"
+    },
+    {
+      "ordinal": 5,
+      "test": "codex-external-agent-migration detect::sessions::cla::tests::prefers_latest_custom_title_over_first_user_message"
+    },
+    {
+      "ordinal": 6,
+      "test": "codex-external-agent-migration detect::sessions::cla::tests::redetects_sessions_when_source_contents_change_after_import"
+    },
+    {
+      "ordinal": 7,
+      "test": "codex-external-agent-migration detect::sessions::cla::tests::uses_file_modification_time_for_recency"
+    },
+    {
+      "ordinal": 8,
+      "test": "codex-external-agent-migration detect::sessions::cla::tests::skips_already_imported_current_session_versions"
+    },
+    {
+      "ordinal": 9,
+      "test": "codex-external-agent-migration detect::sessions::connectors_cla::tests::keeps_duplicate_session_stems_separate_when_batched"
+    },
+    {
+      "ordinal": 10,
+      "test": "codex-external-agent-migration detect::sessions::connectors_cla::tests::resolves_attributed_server_name_from_session_manifest"
+    },
+    {
+      "ordinal": 11,
+      "test": "codex-external-agent-migration detect::sessions::connectors_cla::tests::still_resolves_attributed_server_uuid_from_session_manifest"
+    },
+    {
+      "ordinal": 12,
+      "test": "codex-external-agent-migration detect::sessions::connectors_cur::tests::detects_call_mcp_tool_connector_from_project_mcp_server_metadata"
+    },
+    {
+      "ordinal": 13,
+      "test": "codex-external-agent-migration detect::sessions::connectors_cur::tests::detects_connector_used_by_session_mcp_tool_call"
+    },
+    {
+      "ordinal": 14,
+      "test": "codex-external-agent-migration detect::sessions::connectors_cur::tests::detects_project_backed_mcp_details_connector_from_metadata_name"
+    },
+    {
+      "ordinal": 15,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::cur_project_decoding_fails_closed_at_the_shared_probe_budget"
+    },
+    {
+      "ordinal": 16,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::detects_cur_transcript_with_embedded_unc_cwd"
+    },
+    {
+      "ordinal": 17,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::detects_cur_transcript_with_multiple_hyphenated_ancestors"
+    },
+    {
+      "ordinal": 18,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::detects_cur_transcript_with_project_cwd"
+    },
+    {
+      "ordinal": 19,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::detects_projectless_cur_transcript_without_embedded_metadata"
+    },
+    {
+      "ordinal": 20,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::parses_windows_cursor_fixture_project_directory"
+    },
+    {
+      "ordinal": 21,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::ignores_cur_sessions_older_than_import_window"
+    },
+    {
+      "ordinal": 22,
+      "test": "codex-external-agent-migration detect::sessions::cla::tests::detects_sessions_in_batches"
+    },
+    {
+      "ordinal": 23,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::rejects_ambiguous_cur_project_with_punctuated_ancestor"
+    },
+    {
+      "ordinal": 24,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::rejects_ambiguous_cur_project_with_multiple_punctuated_ancestors"
+    },
+    {
+      "ordinal": 25,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::rejects_ambiguous_cur_project_without_a_direct_match"
+    },
+    {
+      "ordinal": 26,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::resolves_projectless_cur_cwd_from_relative_home"
+    },
+    {
+      "ordinal": 27,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::rejects_ambiguous_encoded_project_cwd"
+    },
+    {
+      "ordinal": 28,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::detects_cur_sessions_in_batches_and_redetects_modified_imports"
+    },
+    {
+      "ordinal": 29,
+      "test": "codex-external-agent-migration hooks_cur::tests::imports_supported_cur_hooks_and_drops_failure_policy"
+    },
+    {
+      "ordinal": 30,
+      "test": "codex-external-agent-migration memory::tests::discovers_arbitrary_project_markdown"
+    },
+    {
+      "ordinal": 31,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::skips_cur_subagent_transcripts"
+    },
+    {
+      "ordinal": 32,
+      "test": "codex-external-agent-migration memory::tests::leaves_project_unscoped_without_an_existing_absolute_cwd"
+    },
+    {
+      "ordinal": 33,
+      "test": "codex-external-agent-migration memory::tests::skips_symlinked_memory_directory"
+    },
+    {
+      "ordinal": 34,
+      "test": "codex-external-agent-migration memory_import::sync_tests::cleanup_failure_preserves_the_completed_publication_or_removal"
+    },
+    {
+      "ordinal": 35,
+      "test": "codex-external-agent-migration memory_import::sync_tests::existing_plain_file_is_moved_before_publishing_the_project_directory"
+    },
+    {
+      "ordinal": 36,
+      "test": "codex-external-agent-migration memory_import::sync_tests::failed_move_preserves_old_project_and_removes_owned_staging"
+    },
+    {
+      "ordinal": 37,
+      "test": "codex-external-agent-migration memory_import::sync_tests::failed_publication_rolls_back_all_old_resource_and_scope_bytes"
+    },
+    {
+      "ordinal": 38,
+      "test": "codex-external-agent-migration memory_import::sync_tests::failed_rollback_retains_the_only_old_copy_and_reports_changed"
+    },
+    {
+      "ordinal": 39,
+      "test": "codex-external-agent-migration memory_import::sync_tests::failed_staging_cleanup_is_reported_without_touching_the_old_project"
+    },
+    {
+      "ordinal": 40,
+      "test": "codex-external-agent-migration memory_import::sync_tests::first_publication_failure_leaves_no_partial_project"
+    },
+    {
+      "ordinal": 41,
+      "test": "codex-external-agent-migration memory_import::sync_tests::instructions_error_does_not_discard_published_projects_or_changed_flag"
+    },
+    {
+      "ordinal": 42,
+      "test": "codex-external-agent-migration memory_import::sync_tests::late_move_error_restores_the_actual_saved_project_before_cleanup"
+    },
+    {
+      "ordinal": 43,
+      "test": "codex-external-agent-migration memory_import::sync_tests::one_project_failure_preserves_another_projects_success"
+    },
+    {
+      "ordinal": 44,
+      "test": "codex-external-agent-migration memory_import::sync_tests::partial_staging_write_preserves_old_project_and_removes_owned_staging"
+    },
+    {
+      "ordinal": 45,
+      "test": "codex-external-agent-migration memory_import::tests::copies_only_selected_projects_and_recopies_changed_content"
+    },
+    {
+      "ordinal": 46,
+      "test": "codex-external-agent-migration memory_import::tests::does_not_import_a_new_project_without_a_reliable_cwd"
+    },
+    {
+      "ordinal": 47,
+      "test": "codex-external-agent-migration memory_import::tests::missing_cwd_does_not_make_an_existing_scoped_project_look_deleted"
+    },
+    {
+      "ordinal": 48,
+      "test": "codex-external-agent-migration memory_import::tests::preserves_project_successes_and_reports_each_failed_selection"
+    },
+    {
+      "ordinal": 49,
+      "test": "codex-external-agent-migration memory_import::tests::project_rename_removes_the_old_target_and_imports_the_new_target"
+    },
+    {
+      "ordinal": 50,
+      "test": "codex-external-agent-migration memory_import::tests::removes_an_existing_unscoped_target_when_cwd_is_unavailable"
+    },
+    {
+      "ordinal": 51,
+      "test": "codex-external-agent-migration memory_import::tests::removes_project_resources_when_the_source_project_disappears"
+    },
+    {
+      "ordinal": 52,
+      "test": "codex-external-agent-migration memory_import::tests::uses_scope_file_to_identify_owned_projects"
+    },
+    {
+      "ordinal": 53,
+      "test": "codex-external-agent-migration scope::tests::missing_cwd_selects_home_scope"
+    },
+    {
+      "ordinal": 54,
+      "test": "codex-external-agent-migration rewrite::tests::rewrites_terms_only_at_word_boundaries"
+    },
+    {
+      "ordinal": 55,
+      "test": "codex-external-agent-migration scope::tests::nested_cwd_selects_repository_root"
+    },
+    {
+      "ordinal": 56,
+      "test": "codex-external-agent-migration scope::tests::nonexistent_cwd_has_no_scope"
+    },
+    {
+      "ordinal": 57,
+      "test": "codex-external-agent-migration service::tests::general::config_import::detect_home_skips_config_when_target_already_has_supported_fields"
+    },
+    {
+      "ordinal": 58,
+      "test": "codex-external-agent-migration service::tests::general::config_import::detect_repo_mcp_lists_only_missing_servers"
+    },
+    {
+      "ordinal": 59,
+      "test": "codex-external-agent-migration service::tests::general::config_import::detect_home_skips_skills_when_all_skill_directories_exist"
+    },
+    {
+      "ordinal": 60,
+      "test": "codex-external-agent-migration service::tests::general::config_import::import_git_plugins_returns_pending_async_status"
+    },
+    {
+      "ordinal": 61,
+      "test": "codex-external-agent-migration service::tests::general::config_import::import_home_config_ignores_invalid_local_settings"
+    },
+    {
+      "ordinal": 62,
+      "test": "codex-external-agent-migration service::tests::general::config_import::import_home_config_uses_local_settings_over_project_settings"
+    },
+    {
+      "ordinal": 63,
+      "test": "codex-external-agent-migration service::tests::general::config_import::import_home_migrates_supported_config_fields_skills_and_agents_md"
+    },
+    {
+      "ordinal": 64,
+      "test": "codex-external-agent-migration service::tests::general::config_import::import_home_skips_empty_config_migration"
+    },
+    {
+      "ordinal": 65,
+      "test": "codex-external-agent-migration service::tests::general::config_import::import_repo_mcp_preserves_existing_same_named_server"
+    },
+    {
+      "ordinal": 66,
+      "test": "codex-external-agent-migration service::tests::general::detection::detect_cursor_home_lists_user_and_managed_skills"
+    },
+    {
+      "ordinal": 67,
+      "test": "codex-external-agent-migration service::tests::general::config_import::import_local_plugins_returns_completed_status"
+    },
+    {
+      "ordinal": 68,
+      "test": "codex-external-agent-migration service::tests::general::detection::detect_cursor_repo_lists_skills_from_skills"
+    },
+    {
+      "ordinal": 69,
+      "test": "codex-external-agent-migration service::tests::general::detection::detect_home_lists_recent_sessions"
+    },
+    {
+      "ordinal": 70,
+      "test": "codex-external-agent-migration service::tests::general::detection::detect_repo_lists_agents_md_for_each_cwd"
+    },
+    {
+      "ordinal": 71,
+      "test": "codex-external-agent-migration service::tests::general::detection::detect_home_lists_config_skills_and_agents_md"
+    },
+    {
+      "ordinal": 72,
+      "test": "codex-external-agent-migration service::tests::general::detection::detect_repo_lists_mcp_hooks_commands_and_subagents"
+    },
+    {
+      "ordinal": 73,
+      "test": "codex-external-agent-migration service::tests::general::detection::detect_repo_skips_hooks_when_only_unsupported_hooks_exist"
+    },
+    {
+      "ordinal": 74,
+      "test": "codex-external-agent-migration service::tests::general::detection::detect_repo_still_reports_non_plugin_items_when_home_config_is_invalid"
+    },
+    {
+      "ordinal": 75,
+      "test": "codex-external-agent-migration service::tests::general::detection::import_repo_migrates_mcp_hooks_commands_and_subagents"
+    },
+    {
+      "ordinal": 76,
+      "test": "codex-external-agent-migration service::tests::general::repo_import::detect_repo_prefers_non_empty_external_agent_agents_source"
+    },
+    {
+      "ordinal": 77,
+      "test": "codex-external-agent-migration service::tests::general::repo_import::import_continues_after_failed_migration_item"
+    },
+    {
+      "ordinal": 78,
+      "test": "codex-external-agent-migration service::tests::general::repo_import::import_repo_agents_md_from_nested_cwd_rewrites_terms_and_skips_non_empty_targets"
+    },
+    {
+      "ordinal": 79,
+      "test": "codex-external-agent-migration detect::sessions::cur::tests::resolves_cur_project_names_with_common_separators"
+    },
+    {
+      "ordinal": 80,
+      "test": "codex-external-agent-migration service::tests::general::repo_import::import_repo_hooks_preserves_disabled_codex_hooks_feature"
+    },
+    {
+      "ordinal": 81,
+      "test": "codex-external-agent-migration service::tests::general::repo_import::import_repo_agents_md_overwrites_empty_targets"
+    },
+    {
+      "ordinal": 82,
+      "test": "codex-external-agent-migration service::tests::general::repo_import::import_repo_mcp_ignores_invalid_home_settings_when_repo_settings_missing"
+    },
+    {
+      "ordinal": 83,
+      "test": "codex-external-agent-migration service::tests::general::repo_import::import_repo_mcp_uses_home_settings_toggles_when_repo_settings_missing"
+    },
+    {
+      "ordinal": 84,
+      "test": "codex-external-agent-migration service::tests::general::repo_import::import_repo_uses_non_empty_external_agent_agents_source"
+    },
+    {
+      "ordinal": 85,
+      "test": "codex-external-agent-migration service::tests::general::repo_import::import_repo_mcp_uses_local_settings_toggles_over_project_settings"
+    },
+    {
+      "ordinal": 86,
+      "test": "codex-external-agent-migration service::tests::general::repo_import::migration_metric_tags_for_skills_include_skills_count"
+    },
+    {
+      "ordinal": 87,
+      "test": "codex-external-agent-migration service::tests::general::repo_import::repo_agents_md_migration_skips_symlink_targets"
+    },
+    {
+      "ordinal": 88,
+      "test": "codex-external-agent-migration service::tests::general::repo_import::repo_hooks_migration_skips_symlink_targets"
+    },
+    {
+      "ordinal": 89,
+      "test": "codex-external-agent-migration service::tests::general::repo_import::repo_migration_skips_redirected_generated_destinations"
+    },
+    {
+      "ordinal": 90,
+      "test": "codex-external-agent-migration service::tests::memory::detect_does_not_offer_memory_for_an_unsupported_source"
+    },
+    {
+      "ordinal": 91,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::detect_home_lists_enabled_plugins_from_settings"
+    },
+    {
+      "ordinal": 92,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::detect_home_plugins_uses_local_settings_over_project_settings"
+    },
+    {
+      "ordinal": 93,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::detect_home_skips_plugins_with_invalid_marketplace_source"
+    },
+    {
+      "ordinal": 94,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::detect_home_skips_plugins_without_marketplace_source"
+    },
+    {
+      "ordinal": 95,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::detect_home_uses_materialized_known_marketplace_for_inline_npm_source"
+    },
+    {
+      "ordinal": 96,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::detect_repo_skips_plugins_even_with_installed_marketplace"
+    },
+    {
+      "ordinal": 97,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::detect_repo_skips_plugins_only_configured_in_project_codex"
+    },
+    {
+      "ordinal": 98,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::detect_repo_skips_plugins_from_remote_marketplace"
+    },
+    {
+      "ordinal": 99,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::detect_repo_skips_plugins_that_are_disabled_in_codex"
+    },
+    {
+      "ordinal": 100,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::import_plugins_requires_details"
+    },
+    {
+      "ordinal": 101,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::detect_repo_skips_plugins_without_explicit_enabled_in_codex"
+    },
+    {
+      "ordinal": 102,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::marketplace_import_sources_infers_bundled_claude_code_marketplace"
+    },
+    {
+      "ordinal": 103,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::marketplace_import_sources_prefers_supported_declaration_over_materialization"
+    },
+    {
+      "ordinal": 104,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::marketplace_import_sources_prefers_scoped_source_over_registry_name_collision"
+    },
+    {
+      "ordinal": 105,
+      "test": "codex-external-agent-migration service::tests::plugins::marketplaces::detect_home_infers_external_official_marketplace_when_missing_from_settings"
+    },
+    {
+      "ordinal": 106,
+      "test": "codex-external-agent-migration service::tests::plugins::marketplaces::detect_repo_skips_project_relative_external_agent_plugin_marketplace_path"
+    },
+    {
+      "ordinal": 107,
+      "test": "codex-external-agent-migration service::tests::plugins::marketplaces::detect_home_supports_relative_external_agent_plugin_marketplace_path"
+    },
+    {
+      "ordinal": 108,
+      "test": "codex-external-agent-migration service::tests::plugins::marketplaces::import_cursor_skills_reads_user_and_managed_directories"
+    },
+    {
+      "ordinal": 109,
+      "test": "codex-external-agent-migration service::tests::plugins::basics::authenticated_plugin_migration_uses_chatgpt_curated_marketplace"
+    },
+    {
+      "ordinal": 110,
+      "test": "codex-external-agent-migration service::tests::plugins::marketplaces::import_plugins_rejects_project_cwd_before_config_loading"
+    },
+    {
+      "ordinal": 111,
+      "test": "codex-external-agent-migration service::tests::plugins::marketplaces::import_plugins_defers_marketplace_source_validation_to_add_marketplace"
+    },
+    {
+      "ordinal": 112,
+      "test": "codex-external-agent-migration service::tests::plugins::marketplaces::import_plugins_requires_source_marketplace_details"
+    },
+    {
+      "ordinal": 113,
+      "test": "codex-external-agent-migration service::tests::plugins::marketplaces::import_plugins_reuses_configured_marketplace_with_different_source"
+    },
+    {
+      "ordinal": 114,
+      "test": "codex-external-agent-migration service::tests::plugins::marketplaces::import_plugins_supports_relative_external_agent_plugin_marketplace_path"
+    },
+    {
+      "ordinal": 115,
+      "test": "codex-external-agent-migration service::tests::plugins::marketplaces::import_plugins_treats_empty_cwd_as_home_scope"
+    },
+    {
+      "ordinal": 116,
+      "test": "codex-external-agent-migration service::tests::plugins::marketplaces::import_rejects_forged_project_relative_external_agent_plugin_item"
+    },
+    {
+      "ordinal": 117,
+      "test": "codex-external-agent-migration service::tests::plugins::marketplaces::import_skills_returns_only_new_skill_directory_names"
+    },
+    {
+      "ordinal": 118,
+      "test": "codex-external-agent-migration sessions::append::tests::requires_a_strict_nonempty_model_prefix"
+    },
+    {
+      "ordinal": 119,
+      "test": "codex-external-agent-migration sessions::append::tests::returns_the_missing_suffix_from_its_visible_boundary"
+    },
+    {
+      "ordinal": 120,
+      "test": "codex-external-agent-migration service::tests::plugins::marketplaces::import_plugins_infers_external_official_marketplace_when_missing_from_settings"
+    },
+    {
+      "ordinal": 121,
+      "test": "codex-external-agent-migration sessions::export::tests::adds_import_marker_without_copying_last_agent_message"
+    },
+    {
+      "ordinal": 122,
+      "test": "codex-external-agent-migration sessions::export::tests::builds_visible_turns_for_imported_history"
+    },
+    {
+      "ordinal": 123,
+      "test": "codex-external-agent-migration sessions::export::tests::emits_token_usage_for_imported_history"
+    },
+    {
+      "ordinal": 124,
+      "test": "codex-external-agent-migration sessions::export::tests::loads_ai_title_for_imported_session"
+    },
+    {
+      "ordinal": 125,
+      "test": "codex-external-agent-migration sessions::export::tests::loads_custom_title_for_imported_session"
+    },
+    {
+      "ordinal": 126,
+      "test": "codex-external-agent-migration sessions::export::tests::loads_custom_title_over_later_ai_title_for_imported_session"
+    },
+    {
+      "ordinal": 127,
+      "test": "codex-external-agent-migration sessions::export::tests::sanitizes_only_the_imported_session_fallback_title"
+    },
+    {
+      "ordinal": 128,
+      "test": "codex-external-agent-migration sessions::export::tests::skips_control_only_user_messages_when_choosing_fallback_title"
+    },
+    {
+      "ordinal": 129,
+      "test": "codex-external-agent-migration sessions::export::tests::stores_imported_messages_as_response_items_and_visible_events"
+    },
+    {
+      "ordinal": 130,
+      "test": "codex-external-agent-migration sessions::export::tests::uses_safe_fallback_after_all_user_messages_are_control_only"
+    },
+    {
+      "ordinal": 131,
+      "test": "codex-external-agent-migration sessions::ledger::tests::checkpoint_is_compare_and_swap_and_preserves_record_metadata"
+    },
+    {
+      "ordinal": 132,
+      "test": "codex-external-agent-migration sessions::ledger::tests::completed_import_refreshes_existing_record_metadata"
+    },
+    {
+      "ordinal": 133,
+      "test": "codex-external-agent-migration sessions::ledger::tests::completed_imports_do_not_read_source_files"
+    },
+    {
+      "ordinal": 134,
+      "test": "codex-external-agent-migration sessions::ledger::tests::connector_candidates_accumulate_detected_and_imported_session_clues"
+    },
+    {
+      "ordinal": 135,
+      "test": "codex-external-agent-migration sessions::ledger::tests::connector_candidates_accumulate_imports_for_each_source"
+    },
+    {
+      "ordinal": 136,
+      "test": "codex-external-agent-migration sessions::ledger::tests::empty_ledger_does_not_read_source"
+    },
+    {
+      "ordinal": 137,
+      "test": "codex-external-agent-migration sessions::observed_source::tests::cur_display_fallbacks_remain_separate_from_original_source_fields"
+    },
+    {
+      "ordinal": 138,
+      "test": "codex-external-agent-migration sessions::observed_source::tests::display_completion_and_tool_labels_do_not_create_source_tool_events"
+    },
+    {
+      "ordinal": 139,
+      "test": "codex-external-agent-migration sessions::observed_source::tests::equal_bytes_do_not_bridge_different_paths_parsers_or_fallback_directories"
+    },
+    {
+      "ordinal": 140,
+      "test": "codex-external-agent-migration sessions::observed_source::tests::duplicate_missing_null_and_unmatched_call_ids_remain_original_uncertain_claims"
+    },
+    {
+      "ordinal": 141,
+      "test": "codex-external-agent-migration sessions::observed_source::tests::keeps_original_tool_ids_full_arguments_and_reordered_results"
+    },
+    {
+      "ordinal": 142,
+      "test": "codex-external-agent-migration sessions::observed_source::tests::preserves_whitespace_malformed_metadata_and_unterminated_source_records"
+    },
+    {
+      "ordinal": 143,
+      "test": "codex-external-agent-migration sessions::observed_source::tests::unchanged_raw_bytes_report_a_changed_actual_display_timestamp_fallback"
+    },
+    {
+      "ordinal": 144,
+      "test": "codex-external-agent-migration sessions::observed_source::tests::unchanged_unclosed_read_is_empty_but_append_or_rewrite_cannot_establish_its_cursor"
+    },
+    {
+      "ordinal": 145,
+      "test": "codex-external-agent-migration sessions::observed_source::tests::unsupported_display_record_still_has_exact_observation_material"
+    },
+    {
+      "ordinal": 146,
+      "test": "codex-external-agent-migration sessions::observed_source::tests::verified_append_keeps_old_observed_positions_and_returns_only_the_new_suffix"
+    },
+    {
+      "ordinal": 147,
+      "test": "codex-external-agent-migration sessions::records_cla::tests::reads_session_import_in_one_pass"
+    },
+    {
+      "ordinal": 148,
+      "test": "codex-external-agent-migration sessions::records_common::tests::converts_error_tool_result_blocks_to_bounded_external_agent_tags"
+    },
+    {
+      "ordinal": 149,
+      "test": "codex-external-agent-migration sessions::records_common::tests::converts_tool_result_blocks_to_bounded_external_agent_tags"
+    },
+    {
+      "ordinal": 150,
+      "test": "codex-external-agent-migration sessions::records_common::tests::converts_tool_use_blocks_to_bounded_external_agent_tags"
+    },
+    {
+      "ordinal": 151,
+      "test": "codex-external-agent-migration sessions::records_cur::tests::embedded_cwd_overrides_migration_fallback"
+    },
+    {
+      "ordinal": 152,
+      "test": "codex-external-agent-migration sessions::records_cur::tests::preserves_user_query_tags_after_unrecognized_context"
+    },
+    {
+      "ordinal": 153,
+      "test": "codex-external-agent-migration sessions::records_cur::tests::unwraps_user_query_after_context_wrappers"
+    },
+    {
+      "ordinal": 154,
+      "test": "codex-external-agent-migration sessions::tests::migration_fallback_metadata_is_opt_in"
+    },
+    {
+      "ordinal": 155,
+      "test": "codex-external-agent-migration sessions::observed_source::tests::observation_rejects_limits_instead_of_returning_truncated_material"
+    },
+    {
+      "ordinal": 156,
+      "test": "codex-external-agent-migration sessions::tests::prepares_changed_session_for_its_unique_import"
+    },
+    {
+      "ordinal": 157,
+      "test": "codex-external-agent-migration sessions::tests::reports_session_preparation_errors"
+    },
+    {
+      "ordinal": 158,
+      "test": "codex-external-agent-migration sessions::tests::prepares_one_validated_session_import_with_content_hash"
+    },
+    {
+      "ordinal": 159,
+      "test": "codex-external-agent-migration sessions::tests::skips_changed_session_with_ambiguous_imports"
+    },
+    {
+      "ordinal": 160,
+      "test": "codex-external-agent-migration sessions::tests::skips_session_that_was_already_imported"
+    },
+    {
+      "ordinal": 161,
+      "test": "codex-external-agent-migration sessions::title::tests::bounds_fallback_titles_to_120_characters"
+    },
+    {
+      "ordinal": 162,
+      "test": "codex-external-agent-migration sessions::title::tests::preserves_unknown_and_user_authored_angle_bracket_text"
+    },
+    {
+      "ordinal": 163,
+      "test": "codex-external-agent-migration sessions::title::tests::preserves_valid_ai_title_unchanged_without_custom_title"
+    },
+    {
+      "ordinal": 164,
+      "test": "codex-external-agent-migration sessions::title::tests::preserves_valid_custom_title_unchanged"
+    },
+    {
+      "ordinal": 165,
+      "test": "codex-external-agent-migration sessions::title::tests::returns_no_candidate_for_empty_or_control_only_messages"
+    },
+    {
+      "ordinal": 166,
+      "test": "codex-external-agent-migration sessions::title::tests::strips_nested_repeated_and_multiline_leading_control_wrappers"
+    },
+    {
+      "ordinal": 167,
+      "test": "codex-external-agent-migration sessions::title::tests::strips_observed_external_agent_control_wrapper_families"
+    },
+    {
+      "ordinal": 168,
+      "test": "codex-external-agent-migration sessions::title::tests::uses_first_meaningful_line_from_ordinary_messages"
+    },
+    {
+      "ordinal": 169,
+      "test": "codex-external-agent-migration source_cur::tests::cached_marketplace_plugins_require_manifest_and_cache_entries"
+    },
+    {
+      "ordinal": 170,
+      "test": "codex-external-agent-migration source_cur::tests::detects_legacy_repo_instruction_file"
+    },
+    {
+      "ordinal": 171,
+      "test": "codex-external-agent-migration source_cur::tests::detects_uninstalled_plugin_from_configured_marketplace"
+    },
+    {
+      "ordinal": 172,
+      "test": "codex-external-agent-migration tests::env_placeholder_accepts_defaults"
+    },
+    {
+      "ordinal": 173,
+      "test": "codex-external-agent-migration tests::frontmatter_accepts_crlf_delimiters"
+    },
+    {
+      "ordinal": 174,
+      "test": "codex-external-agent-migration tests::hook_command_paths_rewrite_to_target_hook_dir"
+    },
+    {
+      "ordinal": 175,
+      "test": "codex-external-agent-migration tests::hook_migration_drops_negative_timeouts"
+    },
+    {
+      "ordinal": 176,
+      "test": "codex-external-agent-migration tests::hook_migration_honors_disable_all_hooks"
+    },
+    {
+      "ordinal": 177,
+      "test": "codex-external-agent-migration tests::hook_migration_honors_settings_local_disable_override"
+    },
+    {
+      "ordinal": 178,
+      "test": "codex-external-agent-migration tests::hook_migration_ignores_unsupported_handlers"
+    },
+    {
+      "ordinal": 179,
+      "test": "codex-external-agent-migration tests::mcp_migration_prefers_command_transport_for_mixed_server_config"
+    },
+    {
+      "ordinal": 180,
+      "test": "codex-external-agent-migration tests::mcp_migration_preserves_repo_servers_over_home_project_entries"
+    },
+    {
+      "ordinal": 181,
+      "test": "codex-external-agent-migration tests::hook_script_copy_keeps_existing_target_scripts"
+    },
+    {
+      "ordinal": 182,
+      "test": "codex-external-agent-migration tests::mcp_migration_reads_matching_project_entries_from_home_external_project_config"
+    },
+    {
+      "ordinal": 183,
+      "test": "codex-external-agent-migration tests::mcp_migration_skips_disabled_servers"
+    },
+    {
+      "ordinal": 184,
+      "test": "codex-external-agent-migration tests::mcp_migration_skips_placeholder_args"
+    },
+    {
+      "ordinal": 185,
+      "test": "codex-external-agent-migration tests::mcp_migration_reads_matching_project_entries_from_repo_external_project_config"
+    },
+    {
+      "ordinal": 186,
+      "test": "codex-external-agent-migration tests::mcp_migration_skips_unsupported_transports"
+    },
+    {
+      "ordinal": 187,
+      "test": "codex-external-agent-migration tests::subagent_target_preserves_dotted_file_stem"
+    },
+    {
+      "ordinal": 188,
+      "test": "codex-external-agent-migration tests::subagent_requires_minimum_codex_agent_fields"
+    },
+    {
+      "ordinal": 189,
+      "test": "codex-external-agent-migration tests::subagent_preserves_default_model_when_source_model_is_present"
+    },
+    {
+      "ordinal": 190,
+      "test": "codex-external-agent-migration tests::subagent_accepts_yaml_block_lists_by_ignoring_unsupported_fields"
+    },
+    {
+      "ordinal": 191,
+      "test": "codex-external-agent-migration tests::subagent_yaml_preserves_scalars_and_rejects_non_scalar_metadata"
+    }
+  ],
+  "memory_import_tests": [
+    {
+      "ordinal": 34,
+      "test": "codex-external-agent-migration memory_import::sync_tests::cleanup_failure_preserves_the_completed_publication_or_removal"
+    },
+    {
+      "ordinal": 35,
+      "test": "codex-external-agent-migration memory_import::sync_tests::existing_plain_file_is_moved_before_publishing_the_project_directory"
+    },
+    {
+      "ordinal": 36,
+      "test": "codex-external-agent-migration memory_import::sync_tests::failed_move_preserves_old_project_and_removes_owned_staging"
+    },
+    {
+      "ordinal": 37,
+      "test": "codex-external-agent-migration memory_import::sync_tests::failed_publication_rolls_back_all_old_resource_and_scope_bytes"
+    },
+    {
+      "ordinal": 38,
+      "test": "codex-external-agent-migration memory_import::sync_tests::failed_rollback_retains_the_only_old_copy_and_reports_changed"
+    },
+    {
+      "ordinal": 39,
+      "test": "codex-external-agent-migration memory_import::sync_tests::failed_staging_cleanup_is_reported_without_touching_the_old_project"
+    },
+    {
+      "ordinal": 40,
+      "test": "codex-external-agent-migration memory_import::sync_tests::first_publication_failure_leaves_no_partial_project"
+    },
+    {
+      "ordinal": 41,
+      "test": "codex-external-agent-migration memory_import::sync_tests::instructions_error_does_not_discard_published_projects_or_changed_flag"
+    },
+    {
+      "ordinal": 42,
+      "test": "codex-external-agent-migration memory_import::sync_tests::late_move_error_restores_the_actual_saved_project_before_cleanup"
+    },
+    {
+      "ordinal": 43,
+      "test": "codex-external-agent-migration memory_import::sync_tests::one_project_failure_preserves_another_projects_success"
+    },
+    {
+      "ordinal": 44,
+      "test": "codex-external-agent-migration memory_import::sync_tests::partial_staging_write_preserves_old_project_and_removes_owned_staging"
+    },
+    {
+      "ordinal": 45,
+      "test": "codex-external-agent-migration memory_import::tests::copies_only_selected_projects_and_recopies_changed_content"
+    },
+    {
+      "ordinal": 46,
+      "test": "codex-external-agent-migration memory_import::tests::does_not_import_a_new_project_without_a_reliable_cwd"
+    },
+    {
+      "ordinal": 47,
+      "test": "codex-external-agent-migration memory_import::tests::missing_cwd_does_not_make_an_existing_scoped_project_look_deleted"
+    },
+    {
+      "ordinal": 48,
+      "test": "codex-external-agent-migration memory_import::tests::preserves_project_successes_and_reports_each_failed_selection"
+    },
+    {
+      "ordinal": 49,
+      "test": "codex-external-agent-migration memory_import::tests::project_rename_removes_the_old_target_and_imports_the_new_target"
+    },
+    {
+      "ordinal": 50,
+      "test": "codex-external-agent-migration memory_import::tests::removes_an_existing_unscoped_target_when_cwd_is_unavailable"
+    },
+    {
+      "ordinal": 51,
+      "test": "codex-external-agent-migration memory_import::tests::removes_project_resources_when_the_source_project_disappears"
+    },
+    {
+      "ordinal": 52,
+      "test": "codex-external-agent-migration memory_import::tests::uses_scope_file_to_identify_owned_projects"
+    }
+  ],
+  "metadata_history": "First ROOT listing regex omitted leading padding in ordinal columns and its count assertion failed. Adjusted the parser to accept original spaces; native test was not rerun or modified."
+}

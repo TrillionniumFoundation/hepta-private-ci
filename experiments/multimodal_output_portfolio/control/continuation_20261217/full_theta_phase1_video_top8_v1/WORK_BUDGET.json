@@ -1,0 +1,220 @@
+{
+  "schema": "video-top8-fixed-work-and-resource-budget.v1",
+  "scope": "One predeclared coefficient-geometry extension on the same 48 disjoint video null columns; sources freshly collect gradients and matrix. Static derivations are not timing measurements.",
+  "scientific": {
+    "work_cpu_seconds": 180,
+    "work_wall_seconds": 240,
+    "publication_cpu_deadline": 189,
+    "publication_wall_deadline": 250,
+    "rlimit_cpu_soft": 189,
+    "rlimit_cpu_hard": 190,
+    "service_runtime_max_seconds": 255,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "cpu_affinity": [
+      5
+    ],
+    "nice": 15,
+    "file_cap_bytes": 8388608,
+    "total_output_cap_bytes": 536870912,
+    "source_file_cap_bytes": 131072,
+    "no_rlimit_as_override": true
+  },
+  "cold": {
+    "work_cpu_seconds": 90,
+    "work_wall_seconds": 140,
+    "publication_cpu_deadline": 99,
+    "publication_wall_deadline": 150,
+    "rlimit_cpu_soft": 99,
+    "rlimit_cpu_hard": 100,
+    "service_runtime_max_seconds": 155,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "cpu_affinity": [
+      5
+    ],
+    "nice": 15,
+    "file_cap_bytes": 8388608,
+    "total_output_cap_bytes": 134217728,
+    "source_file_cap_bytes": 131072,
+    "instrumented_read_bytes": 268435456,
+    "instrumented_read_calls": 1024,
+    "bank_helper_extra_read_bytes_bound": 3579054,
+    "no_rlimit_as_override": true
+  },
+  "stage": {
+    "work_CPU_seconds": 10,
+    "work_wall_seconds": 55,
+    "publication_CPU_seconds": 12,
+    "publication_wall_seconds": 60,
+    "RLIMIT_CPU_soft": 12,
+    "RLIMIT_CPU_hard": 13,
+    "outer_H_wall_seconds": 70,
+    "max_instrumented_read_calls": 1024,
+    "max_instrumented_read_bytes": 134217728,
+    "per_file_read_bytes": 8388608,
+    "receipt_bytes": 262144
+  },
+  "original_menu_preserved": {
+    "complete_F64_VJP_rows": 48,
+    "F64_parameter_blocks_per_row": 16,
+    "complete_gradient_words_per_row": 827123,
+    "gradient_bytes_per_row": 6616984,
+    "native_output_bytes": 317615232,
+    "quality_graphs": 8,
+    "proxy_heads": 608,
+    "feedback_forwards": 48,
+    "feedback_backwards": 288,
+    "new_Gram_entries": 2304,
+    "selected_video_rows": 48,
+    "support_words": 816,
+    "actual_endpoints": 3,
+    "actual_trees": 24,
+    "actual_media": 1824,
+    "actual_quality_positions": 288,
+    "independent_cold_trees": 24,
+    "independent_cold_quality_positions": 288,
+    "original_NDU_objective_training_arms": 0,
+    "heldout_contexts": 0
+  },
+  "new_coefficient_geometry": {
+    "kind": "sum_largest_absolute",
+    "dimension": 48,
+    "k": 8,
+    "old_L1_subset": true,
+    "disjoint_basis_required": true,
+    "original_radius_multiplier": 1
+  },
+  "LP": {
+    "variables": 98,
+    "rows": 244,
+    "quality_rows": 96,
+    "slack_nonnegative_rows": 48,
+    "absolute_epigraph_rows": 96,
+    "s_nonnegative_rows": 1,
+    "sum_epigraph_rows": 1,
+    "tau_bound_rows": 2,
+    "matrix_entries": 23912,
+    "matrix_f64_bytes": 191296,
+    "unique_A_entries": 2304,
+    "unique_A_bytes": 18432,
+    "max_solver_calls": 1,
+    "solver_time_limit_seconds": 4,
+    "maxiter": 10000,
+    "CPython": "3.12.3",
+    "SciPy": "1.17.0",
+    "NumPy": "1.26.4",
+    "same_parent_cgroup": true,
+    "positive_dyadic_row_scaling": true,
+    "small_matrix_value": 1e-12,
+    "primal_and_dual_feasibility_tolerance": 1e-10,
+    "original_exact_matrix_still_certified": true
+  },
+  "child_exact_counted_products": {
+    "old_anchor_primal": 4608,
+    "full_numeric_primal_matrix": 23912,
+    "new_candidate_primal": 4608,
+    "weakdual_d_and_Atw": 4800,
+    "sparse_basis_norm_squares": 816,
+    "cleaned_coefficient_squares": 48,
+    "total_maximum": 38792,
+    "absent_candidate_has_explicit_lower_work_prefix": true
+  },
+  "child_extra_divisions": {
+    "cleanup_coefficients": 48,
+    "not_silently_counted_as_multiplications": true
+  },
+  "parent_extra_exact_products": {
+    "current_saved_model_primal": 4608,
+    "coefficient_squares": 48
+  },
+  "composition_extra_exact_products": {
+    "coefficient_squares": 48,
+    "direction_squares": 816
+  },
+  "sparse_basis": {
+    "fixture_squares": 136,
+    "canonical_RREF_calls": 1,
+    "views": 16,
+    "parameters_each": 17,
+    "selected_columns": 48,
+    "basis_shift_values": 33,
+    "maximum_norm_trials": 1584,
+    "ExactWork_products_or_divisions_cap": 200000,
+    "paper_upper_explicit_products_or_divisions": 44897,
+    "fixture_terms_separate": true,
+    "integer_GCD_and_loop_time_also_charged": true,
+    "native_full_reads_for_basis": 50,
+    "native_bytes_for_basis": 330849200,
+    "score_F64_products": 417792,
+    "Gram_F64_products": 39168
+  },
+  "whole_run_native_IO": {
+    "full_before_postimage_reads": 50,
+    "final_postimage_reads": 48,
+    "total_full_gradient_bytes": 648464432,
+    "old_saved_gradients_not_reused": true
+  },
+  "file_limits": {
+    "scientific_source_bytes": 131072,
+    "largest_new_parent_bytes": 123980,
+    "parent_report_bytes": 8388608,
+    "parent_all_output_bytes": 536870912,
+    "child_single_output_bytes": 1048576,
+    "child_all_output_bytes": 4194304,
+    "basis_report_not_limited_to_1MiB": true,
+    "cold_all_output_bytes": 134217728
+  },
+  "parent_child_charge": "Parent polls and final-receives child terminal/output; both RUSAGE accounting and own complete cgroup usage are checked through child termination. Child limits are contained in parent limits, not added credits. Final stdout/stderr caps remain 1MiB each.",
+  "phase_observations": {
+    "admission": 1,
+    "data_load": 1,
+    "radius": 1,
+    "proxy": 1,
+    "proposal": 1,
+    "basis_row": 48,
+    "norm": 56,
+    "gram": 1,
+    "model_build": 1,
+    "lp_child": 1,
+    "model_check": 1,
+    "direction_composition": 1,
+    "native_read": 50,
+    "endpoint_freeze": 1,
+    "endpoint": 3,
+    "postimage": 1
+  },
+  "phase_boundary_events": 338,
+  "actual_timing_evidence": {
+    "prior_L1_producer": {
+      "job": "1a299e2fb33-d253-51d9",
+      "CPU_seconds": 112.015829,
+      "wall_seconds": 125.6073505,
+      "result": {
+        "git_blob": "82baafe429881b86d78cba68a3432b10167b56be",
+        "bytes": 15655,
+        "sha256": "35cce4f3ed3678c97e75cb1e4541a9f1d2250b4459e3e0cad42e45830bfa53af",
+        "normal_fullfetch": true
+      }
+    },
+    "prior_cold": {
+      "name": "PRIOR_COLD_RESULT",
+      "git_blob": "73fb4dc5dfbcf3c4a3d5e4f39987aabbe61d412f",
+      "bytes": 20267,
+      "sha256": "7e055ddba009f6d083c358813331a39ae0b28c1f30adf0af92ff0474228d4496",
+      "normal_fullfetch": true
+    },
+    "prior_ROOT_cold_acceptance": {
+      "name": "PRIOR_ROOT_ACCEPTANCE",
+      "git_blob": "be30f6a938153a0776efc098102c6dda0fb11b5c",
+      "bytes": 1915,
+      "sha256": "b6fa7d4d232ff12050c669601a103c07f15c6d8c3820c192a7fff0dc179e5c8f",
+      "normal_fullfetch": true
+    },
+    "not_a_guarantee_for_top8": true
+  },
+  "overflow_or_exhaustion": "Keep original complete failure prefix; no additional solver, changed tolerance, larger radius, retry, or partial-candidate selection.",
+  "source_execution_in_author_preparation": 0
+}

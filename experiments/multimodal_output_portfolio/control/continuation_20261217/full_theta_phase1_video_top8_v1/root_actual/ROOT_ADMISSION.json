@@ -1,0 +1,105 @@
+{
+  "schema": "ROOT-top8-one-finite-scientific-admission-v1",
+  "author_delivery": "df1a26ab2a302a0722b2c7563af23f4ace2240cd",
+  "independent_review": "8e5a746e820a20d9648c7855af22b52950f741d0",
+  "root_scientific_delta_pairs": [
+    {
+      "path": "source/run_anchored_restoration.py",
+      "old": "65751830ba03a057b4e270a43654d402091d8e9d",
+      "new": "36b867586c2614941f0caee894985cfa49bfe7cf",
+      "hunks": 9,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "source/anchored_norm_matrix.py",
+      "old": "261a52849f2c2caa0eebdec82b88da83e37fdea0",
+      "new": "4bfbafa44a4554bb430ad4c7147e1828bf826837",
+      "hunks": 7,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "source/solve_anchored_lp.py",
+      "old": "147600cec2c1cc5e8715b62e00b661c53835643b",
+      "new": "b514efcdc2047c500930561bba2615b2ad1da4d9",
+      "hunks": 36,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "cold_source/verify_cold_endpoints.py",
+      "old": "4e3125b3c2c93ff5304b9a9964b9e57a318be47a",
+      "new": "64a56e64e59de545866ac020e0a4a07e8085556d",
+      "hunks": 5,
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "root_source_input_closure": {
+    "checks": 208,
+    "sources": 20,
+    "sourcebytes": 544042,
+    "stagefiles": 40,
+    "stagebytes": 1165222,
+    "transportfiles": 7,
+    "transportbytes": 273040
+  },
+  "root_input_structural_delta": {
+    "changes": 80,
+    "unchanged": [
+      "bank_root",
+      "bank_manifest",
+      "checkpoint",
+      "original_bundle",
+      "runtime",
+      "baseline_assessment",
+      "anchor_checkpoint",
+      "anchor_layout",
+      "anchor_assessment",
+      "anchor_trees",
+      "anchor_provenance",
+      "budget",
+      "selection",
+      "train_ids",
+      "eval_ids"
+    ],
+    "complete": true
+  },
+  "actual_transport": "de8cfdec8871c4ca6860628b58365d3a22387971",
+  "actual_stage": "c2a9a77eda45b6e86311f355a822965896a9e908",
+  "stage_job": "1a29a12e332-d253-55d0",
+  "producer_input": "623fd7c432c362a28dd60fb17f60f9668a85ec99",
+  "producer_process": "b793e3083039e0d5d7683f1dcdd91719fece5f93",
+  "method_erratum": "e935cf9a9f9dc81522002a826a6dd2bcf6a0662c",
+  "original_limits": {
+    "theta0_radius": "1/8",
+    "quality_positions": 96,
+    "lambda": [
+      "1",
+      "1/2",
+      "1/4"
+    ],
+    "cpu_work_seconds": 180,
+    "wall_work_seconds": 240,
+    "cpu_publish_seconds": 189,
+    "wall_publish_seconds": 250,
+    "outer_H_seconds": 255,
+    "memory_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "affinity": [
+      5
+    ],
+    "swap_bytes": 0
+  },
+  "mathematical_review": "K8=conv(B1,(1/8)Binf); disjoint support and sqrt(48)<=8 preserve conservative column radius. Support is max(norm_inf(a),norm_1(a)/8). Signed coefficients are rounded toward zero and all original quality coordinates rechecked. Final F32 distance/box/protected words still gate actual candidates.",
+  "unique_request": true,
+  "new_hypothesis": "top8 coefficient geometry on fresh original 48-column basis",
+  "old_failure_and_negative_results_preserved": true,
+  "science_result_not_yet_observed": true,
+  "all_three_cold_required_before_selection": true,
+  "thetaF_before_execution": null,
+  "raw_encoder_forwards_authorized": 0,
+  "expected_runtime_identity_verified_by_stage_and_checked_again_by_original_bootstrap": true,
+  "resource_fallback_evidence": "f71c7ea932b8cad5b475175507e38337435d5b63"
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "top8-metadata-stage-process.v1",
+  "prepared_only": true,
+  "author_execution_calls": 0,
+  "ROOT_unique_launcher": true,
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1",
+  "stage_source": {
+    "name": "stage_only.py",
+    "git_blob": "8836408e8747b11e73f817a282883312163099bf",
+    "bytes": 11355,
+    "sha256": "1fb21a94e99a38a111ca69b1b2cbaf2fe9214c970fd165ea835dbeb6df19fe49",
+    "normal_create_fullfetch": true
+  },
+  "plan": {
+    "name": "STAGE_PLAN.json",
+    "git_blob": "249df59423bd78515d9e4ada90a6d933121139f0",
+    "bytes": 24918,
+    "sha256": "00a38fe262081a654f2701fd326baa6325703f76c41d95e7d52562912f0d2826",
+    "normal_create_fullfetch": true
+  },
+  "complete_input_transport": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/.transport/4bfbafa44a4554bb430ad4c7147e1828bf826837.utf8",
+      "bytes": 28488,
+      "sha256": "d02475ed5272d7877b8544c9feece2892b18a66705da4769eb44198b13325a06",
+      "git_blob": "4bfbafa44a4554bb430ad4c7147e1828bf826837"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/.transport/b514efcdc2047c500930561bba2615b2ad1da4d9.utf8",
+      "bytes": 47374,
+      "sha256": "283a4c51f22878d9cc205a310ae230ab02cfa09ebd9a25151bed56518c0904b3",
+      "git_blob": "b514efcdc2047c500930561bba2615b2ad1da4d9"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/.transport/36b867586c2614941f0caee894985cfa49bfe7cf.utf8",
+      "bytes": 123980,
+      "sha256": "f2d0a0fbfa99b45956f5a0d1920824a2d2e0c0de1e7b71deade5b9926e3b2201",
+      "git_blob": "36b867586c2614941f0caee894985cfa49bfe7cf"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/.transport/623fd7c432c362a28dd60fb17f60f9668a85ec99.utf8",
+      "bytes": 38543,
+      "sha256": "205ed7f914e2e513f615923f4dd7b1e0de3625b92717bb5359990650531960f8",
+      "git_blob": "623fd7c432c362a28dd60fb17f60f9668a85ec99"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/.transport/bde2d29b9cc72f0072a2a0b3fbffd05cecc1f286.utf8",
+      "bytes": 5857,
+      "sha256": "108f28f0dab3f4f9d6e311c238fea0c92ac21840cc033f889163be7c8444245c",
+      "git_blob": "bde2d29b9cc72f0072a2a0b3fbffd05cecc1f286"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/.transport/1e96368efb4f9720f81501d5d8e3e4d817fe6aca.utf8",
+      "bytes": 3880,
+      "sha256": "97aa8ff3cd683b8073dace25e77fb6fcc26553f6353859dc759c94e2fe20144c",
+      "git_blob": "1e96368efb4f9720f81501d5d8e3e4d817fe6aca"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/.transport/STAGE_PLAN.json",
+      "bytes": 24918,
+      "sha256": "00a38fe262081a654f2701fd326baa6325703f76c41d95e7d52562912f0d2826",
+      "git_blob": "249df59423bd78515d9e4ada90a6d933121139f0"
+    }
+  ],
+  "transport_only_rules": [
+    "ROOT may create the exact independent root/.transport and immutable six complete UTF8 files plus the pinned plan; no old final path is overwritten.",
+    "Pre-upload by normal binary upload/commit followed by exact full byte hash. Transport chunking does not create independent source fragments.",
+    "Before dispatch, ROOT confirms no actual_one/tmp/ROOT_BOOTSTRAP/ROOT_STAGE/ROOT_STAGE_FAILURE or final staged targets exist.",
+    "The request is metadata only and cannot dispatch/import any project source. An uncertain or failed stage is retained under its original identity; no replay asserted here."
+  ],
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 70,
+    "idempotency_key": "ndu-full-theta-phase1-video-top8-metadata-stage-v1",
+    "stdin": "\"\"\"Create-only, finite byte staging. No project source is imported or executed.\"\"\"\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport resource\nimport signal\nimport stat\nimport sys\nimport time\nimport traceback\n\nROOT = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1\")\nPLAN = ROOT / \".transport\" / \"STAGE_PLAN.json\"\nPLAN_BYTES = 24918\nPLAN_SHA256 = \"00a38fe262081a654f2701fd326baa6325703f76c41d95e7d52562912f0d2826\"\nSTART_WALL, START_CPU = time.monotonic(), time.process_time()\nSTATE = {\"checks\": 0, \"read_calls\": 0, \"read_bytes\": 0, \"created\": [], \"stage\": \"admission\"}\n\n\ndef require(ok, reason):\n    STATE[\"checks\"] += 1\n    if not ok:\n        raise ValueError(reason)\n\n\ndef check(final=False):\n    cpu, wall = (12, 60) if final else (10, 55)\n    if time.process_time() - START_CPU >= cpu or time.monotonic() - START_WALL >= wall:\n        raise TimeoutError(\"fixed metadata staging time\")\n    if not final and (STATE[\"read_calls\"] > 1024 or STATE[\"read_bytes\"] > 134217728):\n        raise ValueError(\"fixed complete metadata read budget\")\n\n\ndef alarm(_signum, _frame):\n    raise TimeoutError(\"fixed metadata publication deadline\")\n\n\ndef sha(raw):\n    return hashlib.sha256(raw).hexdigest()\n\n\ndef no_duplicates(rows):\n    answer = {}\n    for key, value in rows:\n        require(key not in answer, \"duplicate JSON key\")\n        answer[key] = value\n    return answer\n\n\ndef parse(raw):\n    return json.loads(raw, object_pairs_hook=no_duplicates,\n                      parse_constant=lambda _: (_ for _ in ()).throw(ValueError(\"nonfinite JSON\")))\n\n\ndef read_pinned(pin, allow_interpreter_symlink=False):\n    check()\n    path = Path(pin[\"path\"])\n    require(path.is_absolute() and type(pin[\"bytes\"]) is int and 0 <= pin[\"bytes\"] <= 8388608,\n            \"bounded absolute original file\")\n    original_lstat = path.lstat()\n    resolved = path.resolve(strict=True)\n    require(allow_interpreter_symlink or resolved == path, \"no noninterpreter symlink input\")\n    with resolved.open(\"rb\") as handle:\n        before = os.fstat(handle.fileno())\n        require(stat.S_ISREG(before.st_mode) and before.st_size == pin[\"bytes\"],\n                \"complete original regular-file size\")\n        raw = handle.read(pin[\"bytes\"] + 1)\n        after = os.fstat(handle.fileno())\n    stamp = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)\n    require(stamp(before) == stamp(after) == stamp(resolved.stat())\n            and stamp(original_lstat) == stamp(path.lstat())\n            and path.resolve(strict=True) == resolved, \"stable original file identity\")\n    require(len(raw) == pin[\"bytes\"] and sha(raw) == pin[\"sha256\"], \"complete original SHA256\")\n    STATE[\"read_calls\"] += 1\n    STATE[\"read_bytes\"] += len(raw)\n    check()\n    return raw\n\n\ndef destination(row):\n    path = Path(row[\"destination\"])\n    require(path.is_absolute() and path.resolve() == path and path.is_relative_to(ROOT),\n            \"new canonical output path under exact task\")\n    relative = path.relative_to(ROOT).parts\n    require((len(relative) == 2 and relative[0] in (\"source\", \"inputs\"))\n            or relative in ((\"INPUT.json\",), (\"science_bootstrap.py\",)),\n            \"only fixed source/input/bootstrap destinations\")\n    require(all(part not in (\"\", \".\", \"..\") for part in relative), \"no path traversal\")\n    return path\n\n\ndef create(path, raw):\n    require(not path.exists() and not path.is_symlink(), \"never replace an existing target\")\n    path.parent.mkdir(parents=True, exist_ok=True)\n    require(path.parent.resolve() == path.parent, \"new parent has no symlink\")\n    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n    with os.fdopen(descriptor, \"wb\") as handle:\n        handle.write(raw)\n        handle.flush()\n        os.fsync(handle.fileno())\n\n\ndef emit(name, document):\n    check(final=True)\n    raw = (json.dumps(document, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=True,\n                      allow_nan=False) + \"\\n\").encode(\"ascii\")\n    require(len(raw) <= 262144, \"bounded complete metadata receipt\")\n    path = ROOT / name\n    create(path, raw)\n    require(path.read_bytes() == raw, \"entire new metadata receipt readback\")\n    return {\"name\": name, \"bytes\": len(raw), \"sha256\": sha(raw)}\n\n\ndef run():\n    require(ROOT.is_dir() and ROOT.resolve() == ROOT, \"ROOT-created transport namespace\")\n    for name in (\"actual_one\", \"tmp\", \"ROOT_BOOTSTRAP.json\", \"ROOT_STAGE.json\", \"ROOT_STAGE_FAILURE.json\"):\n        require(not (ROOT / name).exists() and not (ROOT / name).is_symlink(),\n                \"new scientific and staging outputs absent\")\n    raw_plan = read_pinned({\"path\": str(PLAN), \"bytes\": PLAN_BYTES, \"sha256\": PLAN_SHA256})\n    plan = parse(raw_plan)\n    require(plan[\"schema\"] == \"video-top8-create-only-byte-staging.v1\"\n            and plan[\"task_root\"] == str(ROOT) and plan[\"science_dispatch\"] is False,\n            \"fixed exact metadata contract\")\n    rows, external = plan[\"create\"], plan[\"read_only\"]\n    require(len(rows) == 40 and len(external) == 21, \"fixed complete file menus\")\n    require(len({row[\"destination\"] for row in rows}) == len(rows), \"unique destinations\")\n    require(sum(row[\"bytes\"] for row in rows) == 1165222\n            and sum(row[\"bytes\"] for row in external) == 26693549, \"complete byte totals\")\n    for row in rows:\n        require(not destination(row).exists(), \"all final targets absent before any write\")\n    STATE[\"stage\"] = \"read_only_preimages\"\n    originals = []\n    bank_receipt = None\n    for row in external:\n        raw = read_pinned(row, row[\"allow_interpreter_symlink\"])\n        originals.append({key: row[key] for key in (\"path\", \"bytes\", \"sha256\")})\n        if row[\"path\"] == plan[\"bank\"][\"receipt\"][\"path\"]:\n            bank_receipt = parse(raw)\n    require(bank_receipt is not None and bank_receipt[\"normal\"] is True\n            and bank_receipt[\"metadata_only\"] is True\n            and bank_receipt[\"root\"] == plan[\"bank\"][\"root\"]\n            and bank_receipt[\"file_count\"] == 145 and bank_receipt[\"total_bytes\"] == 1789527,\n            \"complete original bank identity; no decode\")\n    bank_root = Path(plan[\"bank\"][\"root\"])\n    bank_rows = []\n    for item in bank_receipt[\"files\"]:\n        relative = Path(item[\"path\"])\n        require(not relative.is_absolute() and all(part not in (\"\", \".\", \"..\") for part in relative.parts),\n                \"canonical original bank relative path\")\n        bank_rows.append({\"path\": str(bank_root / relative), \"bytes\": item[\"bytes\"], \"sha256\": item[\"sha256\"]})\n    require(len(bank_rows) == 145 and len({row[\"path\"] for row in bank_rows}) == 145\n            and sum(row[\"bytes\"] for row in bank_rows) == 1789527, \"all bank entries\")\n    for row in bank_rows:\n        read_pinned(row)\n    incoming = {}\n    STATE[\"stage\"] = \"verify_complete_sources\"\n    for row in rows:\n        key = \"read_only_origin\" if \"read_only_origin\" in row else \"preuploaded_input\"\n        require(set(row) <= {\"destination\", \"bytes\", \"sha256\", \"git_blob\", key},\n                \"one declared origin per new file\")\n        source_path = Path(row[key])\n        require(source_path != destination(row), \"copy origin distinct from new destination\")\n        if key == \"preuploaded_input\":\n            require(source_path.parent == ROOT / \".transport\"\n                    and source_path.name == row[\"git_blob\"] + \".utf8\",\n                    \"normal complete pinned Git transport object\")\n        incoming[row[\"destination\"]] = read_pinned(\n            {\"path\": str(source_path), \"bytes\": row[\"bytes\"], \"sha256\": row[\"sha256\"]})\n    cfg = parse(incoming[str(ROOT / \"INPUT.json\")])\n    require(cfg[\"schema\"] == \"neural-media-full-theta-phase1-video-top8.v1\"\n            and cfg[\"task_root\"] == str(ROOT) and len(cfg[\"sources\"]) == 20,\n            \"frozen complete scientific INPUT metadata only\")\n    staged = {row[\"destination\"]: row for row in rows}\n    for pin in cfg[\"sources\"].values():\n        require(pin[\"path\"] in staged\n                and (pin[\"bytes\"], pin[\"sha256\"]) ==\n                    (staged[pin[\"path\"]][\"bytes\"], staged[pin[\"path\"]][\"sha256\"]),\n                \"all 20 exact scientific sources in stage closure\")\n    STATE[\"stage\"] = \"create_new_files\"\n    for row in rows:\n        check()\n        path = destination(row)\n        create(path, incoming[row[\"destination\"]])\n        STATE[\"created\"].append({key: row[key] for key in (\"destination\", \"bytes\", \"sha256\")})\n        read_pinned({\"path\": str(path), \"bytes\": row[\"bytes\"], \"sha256\": row[\"sha256\"]})\n    del incoming\n    STATE[\"stage\"] = \"complete_original_postimages\"\n    for row in rows:\n        key = \"read_only_origin\" if \"read_only_origin\" in row else \"preuploaded_input\"\n        read_pinned({\"path\": row[key], \"bytes\": row[\"bytes\"], \"sha256\": row[\"sha256\"]})\n    for row in external:\n        read_pinned(row, row[\"allow_interpreter_symlink\"])\n    for row in bank_rows:\n        read_pinned(row)\n    require(not (ROOT / \"actual_one\").exists(), \"no scientific output entered\")\n    STATE[\"stage\"] = \"complete_byte_stage\"\n    return {\"schema\": \"video-top8-ROOT-byte-stage.v1\", \"normal\": True, \"metadata_only\": True,\n            \"plan_sha256\": PLAN_SHA256, \"plan_bytes\": PLAN_BYTES, \"root\": str(ROOT),\n            \"created_files\": STATE[\"created\"], \"file_count\": 40, \"total_bytes\": 1165222,\n            \"read_only_files\": originals, \"bank_file_count\": 145, \"bank_bytes\": 1789527,\n            \"all_complete_preimages_and_postimages_equal\": True,\n            \"source_imports\": 0, \"model_calls\": 0, \"codec_calls\": 0, \"solver_calls\": 0,\n            \"H_dispatch_calls\": 0, \"ref_writes\": 0, \"actual_one_created\": False}\n\n\ndef main():\n    os.umask(0o077)\n    resource.setrlimit(resource.RLIMIT_CPU, (12, 13))\n    signal.signal(signal.SIGALRM, alarm)\n    signal.signal(signal.SIGXCPU, alarm)\n    signal.setitimer(signal.ITIMER_REAL, max(0.001, 60 - (time.monotonic() - START_WALL)))\n    code = 1\n    try:\n        result = run()\n        code = 0\n    except Exception as error:\n        result = {\"schema\": \"video-top8-ROOT-byte-stage-failure.v1\", \"normal\": False,\n                  \"metadata_only\": True, \"exception_type\": type(error).__name__,\n                  \"exception\": str(error), \"traceback\": traceback.format_exc(limit=8),\n                  \"scientific_execution_started\": False, \"partial_new_files_retained\": STATE[\"created\"]}\n    try:\n        result[\"counts_before_receipt\"] = {key: value for key, value in STATE.items() if key != \"created\"}\n        result[\"runtime_before_receipt\"] = {\"CPU_seconds\": time.process_time() - START_CPU,\n            \"wall_seconds\": time.monotonic() - START_WALL,\n            \"peak_RSS_bytes\": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024}\n        receipt = emit(\"ROOT_STAGE.json\" if code == 0 else \"ROOT_STAGE_FAILURE.json\", result)\n        print(json.dumps({\"normal\": code == 0, \"exit_code\": code, \"receipt\": receipt}, sort_keys=True), flush=True)\n    except Exception as error:\n        print(json.dumps({\"normal\": False, \"publication_complete\": False,\n                          \"exception_type\": type(error).__name__, \"exception\": str(error),\n                          \"created_files\": STATE[\"created\"]}, sort_keys=True), flush=True)\n        code = 1\n    finally:\n        signal.setitimer(signal.ITIMER_REAL, 0)\n    return code\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+  },
+  "serialized_request_bytes": 12420,
+  "stdin_bytes": 11355,
+  "limits": {
+    "work_CPU_seconds": 10,
+    "work_wall_seconds": 55,
+    "publication_CPU_seconds": 12,
+    "publication_wall_seconds": 60,
+    "RLIMIT_CPU_soft": 12,
+    "RLIMIT_CPU_hard": 13,
+    "outer_H_wall_seconds": 70,
+    "max_instrumented_read_calls": 1024,
+    "max_instrumented_read_bytes": 134217728,
+    "per_file_read_bytes": 8388608,
+    "receipt_bytes": 262144
+  },
+  "declared": {
+    "created_files": 40,
+    "created_bytes": 1165222,
+    "read_only_files": 21,
+    "read_only_bytes": 26693549,
+    "bank_entries": 145,
+    "bank_bytes": 1789527,
+    "complete_reads": 453,
+    "complete_read_bytes": 60486736
+  },
+  "no_source_execution": true,
+  "no_decoder_solver_model_or_ref_operation": true
+}

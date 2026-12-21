@@ -1,0 +1,63 @@
+{
+  "schema": "full-exact-line-delta.v1",
+  "old_lines": 498,
+  "new_lines": 511,
+  "hunk_count": 7,
+  "hunks": [
+    {
+      "old_start_line": 16,
+      "new_start_line": 16,
+      "removed": "",
+      "added": "GEOMETRY = {\"kind\": \"sum_largest_absolute\", \"dimension\": 48, \"k\": 8,\n            \"old_L1_subset\": True, \"disjoint_basis_required\": True,\n            \"original_radius_multiplier\": 1}\n"
+    },
+    {
+      "old_start_line": 414,
+      "new_start_line": 417,
+      "removed": "",
+      "added": "        \"coefficient_geometry\":dict(GEOMETRY),\n"
+    },
+    {
+      "old_start_line": 424,
+      "new_start_line": 428,
+      "removed": "    need(sum(map(abs,exact_coefficients),F(0)) <= 1,\"represented exact coefficient L1\")\n",
+      "added": "    ordered = sorted(map(abs,exact_coefficients),reverse=True)\n    top8 = sum(ordered[:8],F(0))\n    coefficient_norm2 = sum((v*v for v in exact_coefficients),F(0))\n    need(top8 <= 1 and coefficient_norm2 <= 1,\"represented exact top8 and Euclidean coefficient domain\")\n"
+    },
+    {
+      "old_start_line": 447,
+      "new_start_line": 454,
+      "removed": "",
+      "added": "        \"coefficient_geometry\":dict(GEOMETRY),\"exact_coefficient_top8\":pair(top8),\n        \"exact_coefficient_l2_squared\":pair(coefficient_norm2),\"coefficient_square_terms\":48,\n"
+    },
+    {
+      "old_start_line": 472,
+      "new_start_line": 481,
+      "removed": "                magnitude = F(0) if index is None else max(abs(F.from_float(v)) for v in values[index])\n                zero = F.from_float(upper) <= -magnitude\n",
+      "added": "                row_values = [F(0)]*48 if index is None else [F.from_float(v) for v in values[index]]\n                magnitude = max(map(abs,row_values))\n                support = max(magnitude,sum(map(abs,row_values),F(0))/8)\n                zero = F.from_float(upper) <= -support\n"
+    },
+    {
+      "old_start_line": 479,
+      "new_start_line": 490,
+      "removed": "                    \"solver_zero_replacement\":zero,\"redundant_on_L1_ball_and_nonnegative_t\":zero,\n",
+      "added": "                    \"row_coefficient_top8_support_exact\":pair(support),\n                    \"solver_zero_replacement\":zero,\"redundant_on_top8_ball_and_nonnegative_t\":zero,\n"
+    },
+    {
+      "old_start_line": 489,
+      "new_start_line": 501,
+      "removed": "    return {\"schema\":\"fresh-video-null-signed-kappa-LP-data.v1\",\n",
+      "added": "    return {\"schema\":\"fresh-video-top8-signed-kappa-LP-data.v1\",\n        \"coefficient_geometry\":dict(GEOMETRY),\n"
+    }
+  ],
+  "forward_full_bytes_equal": true,
+  "reverse_full_bytes_equal": true,
+  "metadata_only": true,
+  "no_AST_import_compile_or_science": true,
+  "old_identity": {
+    "git": "261a52849f2c2caa0eebdec82b88da83e37fdea0",
+    "bytes": 27658,
+    "sha256": "de828bb6bbd9828db80e763834b28125229eca8e5d9eea86ba17dc44dc839c42"
+  },
+  "new_identity": {
+    "bytes": 28488,
+    "sha256": "d02475ed5272d7877b8544c9feece2892b18a66705da4769eb44198b13325a06"
+  }
+}

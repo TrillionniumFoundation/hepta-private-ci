@@ -1,0 +1,119 @@
+{
+  "schema": "ROOT-F57-original-gates-and-final-sources-acceptance-v1",
+  "fixed_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "publication_base": {
+    "base_commit": "712831c442bbf37f93287c6480eb65f8659d7ed0",
+    "base_tree": "976573a93adc5f69df3f17fc39650c3c05978fc3",
+    "memory": {
+      "path": "memory_import.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08f48b792f2f7137e04edd572906dd718c752dee",
+      "size": 15517,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/08f48b792f2f7137e04edd572906dd718c752dee"
+    },
+    "cargo": {
+      "path": "Cargo.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98151f4ffee2025195c3865c16c1c399e1c48e58",
+      "size": 1329,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/98151f4ffee2025195c3865c16c1c399e1c48e58"
+    },
+    "new_files_absent": true
+  },
+  "gates": [
+    {
+      "ordinal": 1,
+      "host": "desktop",
+      "command": [
+        "just",
+        "bazel-lock-update"
+      ],
+      "job": "1a299c42bba-d253-4ee5",
+      "exit": 0
+    },
+    {
+      "ordinal": 2,
+      "host": "desktop",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "job": "1a299c59c78-d253-4f1b",
+      "exit": 0
+    },
+    {
+      "ordinal": 3,
+      "host": "rog",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-external-agent-migration"
+      ],
+      "job": "1a299fa0b88-d253-53ab",
+      "acceptance": "7c5603f8586ae65249f6e445730c5cfb94c5df6b",
+      "exit": 0
+    },
+    {
+      "ordinal": 4,
+      "host": "rog",
+      "command": [
+        "just",
+        "clippy",
+        "-p",
+        "codex-external-agent-migration"
+      ],
+      "job": "1a29a034d42-d253-5479",
+      "acceptance": "cb7285ab8fd495be7cb8f22e244001b35f3c2198",
+      "exit": 0
+    },
+    {
+      "ordinal": 5,
+      "host": "rog",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-external-agent-migration"
+      ],
+      "job": "1a29a0e4b06-d253-5550",
+      "exit_blob": "47868579df2034bf7fdff5c5d4ba4a26eb0a0837",
+      "stderr": "883bc4d080fcb4668391a23cc895d2a4acd5998d",
+      "exit": 0
+    }
+  ],
+  "tests": {
+    "run": 191,
+    "passed": 191,
+    "skipped": 0,
+    "complete_list": "a0eeb9a8a2f9b70a296dcc89bc1ae6ddd0a0fbeb"
+  },
+  "final_sources": [
+    {
+      "path": "codex-rs/external-agent-migration/src/memory_import.rs",
+      "same_as_frozen_candidate": true
+    },
+    {
+      "path": "codex-rs/external-agent-migration/src/memory_import_sync.rs",
+      "same_as_frozen_candidate": true
+    },
+    {
+      "path": "codex-rs/external-agent-migration/src/memory_import_sync_tests.rs",
+      "same_as_frozen_candidate": true
+    },
+    {
+      "path": "codex-rs/external-agent-migration/Cargo.toml",
+      "same_as_frozen_candidate": true
+    }
+  ],
+  "final_snapshot": "60951fe9897cfe3c66f62d91e0d1fe8b6c0da973",
+  "initial_nextest_failure_preserved": "0059393c5bc1405ff26fa03728a2c30e6632408f",
+  "prior_desktop_cancelled_job": "1a299c84da0-d253-4f4d",
+  "same_four_sources": true,
+  "seven_contexts_unchanged": true,
+  "main_coverage_transfer": false,
+  "filesystem_crash_durability_or_concurrent_importer_proof": false,
+  "production_publication_pending_current_commit": true
+}

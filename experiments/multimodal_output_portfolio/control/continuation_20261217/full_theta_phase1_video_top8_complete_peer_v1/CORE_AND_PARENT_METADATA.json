@@ -1,0 +1,183 @@
+{
+  "schema": "top8-independent-core-and-parent-text-relations.v1",
+  "two_core": {
+    "schema": "top8-two-core-independent-static-metadata.v1",
+    "status": "NORMAL_TEXT_RELATION_ONLY",
+    "checks": 487,
+    "reports": [
+      {
+        "kind": "child",
+        "old": {
+          "bytes": 44660,
+          "sha256": "7cf019d060d71184e6f7093e5f8c960010f6ab4969b0f483db541fd5bcb8bf37",
+          "git_blob": "147600cec2c1cc5e8715b62e00b661c53835643b"
+        },
+        "new": {
+          "bytes": 47374,
+          "sha256": "283a4c51f22878d9cc205a310ae230ab02cfa09ebd9a25151bed56518c0904b3",
+          "git_blob": "b514efcdc2047c500930561bba2615b2ad1da4d9"
+        },
+        "delta": {
+          "bytes": 17269,
+          "sha256": "0091723a822bf2fb6f2b7efd4b2cdcc831bd78b11c5a571dcb60edcf2b113835",
+          "git_blob": "7e0d5130a23458e9df03f469a2ac02ce8909cbdc"
+        },
+        "hunks": 36,
+        "forward_exact": true,
+        "reverse_exact": true,
+        "top_level_function_names": [
+          "need",
+          "clock_check",
+          "alarm_handler",
+          "canon",
+          "digest",
+          "reject_constant",
+          "parse_json",
+          "rational",
+          "fraction",
+          "word",
+          "words",
+          "decode_words",
+          "exact_float",
+          "ceil_dyadic",
+          "read_pinned",
+          "write_output",
+          "write_json",
+          "mulsum",
+          "runtime_admission",
+          "admit",
+          "original_model",
+          "prepare_lp",
+          "returned_vector",
+          "solve_once",
+          "cleanup",
+          "certify",
+          "finish_success",
+          "failure",
+          "main"
+        ],
+        "top_level_simple_assignment_names": [
+          "SCHEMA",
+          "GEOMETRY",
+          "LAWS",
+          "FORWARDED",
+          "OPTIONS",
+          "WRAPPERS",
+          "CAPS",
+          "START_CPU",
+          "START_WALL",
+          "WORK",
+          "STATE",
+          "ENTRIES",
+          "OUTPUT",
+          "TOTAL_OUTPUT_BYTES",
+          "READBACK"
+        ],
+        "collisions": [],
+        "scan_scope": "text only: column-zero def and simple/unpacked assignment identifiers; not a Python AST or complete semantic name resolver"
+      },
+      {
+        "kind": "norm",
+        "old": {
+          "bytes": 27658,
+          "sha256": "de828bb6bbd9828db80e763834b28125229eca8e5d9eea86ba17dc44dc839c42",
+          "git_blob": "261a52849f2c2caa0eebdec82b88da83e37fdea0"
+        },
+        "new": {
+          "bytes": 28488,
+          "sha256": "d02475ed5272d7877b8544c9feece2892b18a66705da4769eb44198b13325a06",
+          "git_blob": "4bfbafa44a4554bb430ad4c7147e1828bf826837"
+        },
+        "delta": {
+          "bytes": 3060,
+          "sha256": "80bc4248087a325831b5525ed5910bfb6cdeaec5aa9bbd80de010a23eebe9be8",
+          "git_blob": "16b2f796dcab9718053fbcde187467502f6fe7d7"
+        },
+        "hunks": 7,
+        "forward_exact": true,
+        "reverse_exact": true,
+        "top_level_function_names": [
+          "need",
+          "sha",
+          "pair",
+          "hexes",
+          "finite",
+          "validate_layout",
+          "remaining_radius",
+          "canonical_null",
+          "row_indices",
+          "gradient_vector",
+          "scored_rows",
+          "bounded_column",
+          "fixed_norm_functional_contract",
+          "build_coefficients",
+          "compose_direction",
+          "make_fresh_lp_input"
+        ],
+        "top_level_simple_assignment_names": [
+          "P",
+          "ROWS",
+          "VIDEO_ROWS",
+          "GEOMETRY",
+          "W0",
+          "B0",
+          "FIRST_VIDEO",
+          "MODALITY_NAMES",
+          "LAW_ORDER",
+          "PROTECTED_NAMES",
+          "PROTECTED_RANGES",
+          "ALGORITHM_FROZEN_NAMES",
+          "RATIONAL_TERM_CAP",
+          "RATIONAL_BIT_CAP",
+          "SHIFT_MENU",
+          "PROPOSAL_ORIGIN",
+          "FILTER_REFERENCE",
+          "validate_protected_layout"
+        ],
+        "collisions": [],
+        "scan_scope": "text only: column-zero def and simple/unpacked assignment identifiers; not a Python AST or complete semantic name resolver"
+      }
+    ],
+    "method": {
+      "bytes": 8242,
+      "sha256": "de5241f8fa43ea05b50470f2e4f2464c70cdce8c84ee940b740245302f6587cd",
+      "git_blob": "f1215c5b1dee2038eb5eb6ecf9241b45f0ac7f37"
+    },
+    "erratum": {
+      "bytes": 734,
+      "sha256": "a53d577e6ffc70fe9d33f70cc2ba5868868d27b6a374aac4c182de6f4f327d3a",
+      "git_blob": "e935cf9a9f9dc81522002a826a6dd2bcf6a0662c"
+    },
+    "full_new_source_semantic_read": {
+      "child_lines": 853,
+      "norm_lines": 511
+    },
+    "parent_cold_INPUT_PROCESS_reviewed": false,
+    "operations": {
+      "H": 0,
+      "process": 0,
+      "Python_AST_import_compile": 0,
+      "Torch_solver_science": 0,
+      "ref": 0
+    }
+  },
+  "parent": {
+    "checks": 31,
+    "forward_full_bytes_equal": true,
+    "reverse_full_bytes_equal": true,
+    "hunks": 9,
+    "old": {
+      "bytes": 122333,
+      "sha256": "8f79ffe74373798f81f7e9f61c6d9354198d8888ac7ef6f16987f56301751381",
+      "git_blob": "65751830ba03a057b4e270a43654d402091d8e9d"
+    },
+    "new": {
+      "bytes": 123980,
+      "sha256": "f2d0a0fbfa99b45956f5a0d1920824a2d2e0c0de1e7b71deade5b9926e3b2201",
+      "git_blob": "36b867586c2614941f0caee894985cfa49bfe7cf"
+    },
+    "metadata_only": true
+  },
+  "combined_checks": 518,
+  "scope": "Earlier frozen partial metadata remains historical; final contract metadata separately completes the whole review."
+}

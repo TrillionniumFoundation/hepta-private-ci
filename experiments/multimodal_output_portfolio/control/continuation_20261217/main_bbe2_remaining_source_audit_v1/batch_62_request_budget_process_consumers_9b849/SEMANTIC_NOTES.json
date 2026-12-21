@@ -1,0 +1,1604 @@
+{
+  "schema": "b62-full-source-semantic-notes-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "formal_predecessor": 3043,
+  "pending_predecessor_b61": 0,
+  "ROOT_new_fifty_acceptance": false,
+  "files": [
+    {
+      "path": "codex-rs/app-server/src/request_processors/apps_processor.rs",
+      "git_blob": "28add513f4954cb7f3a4caa45bf77b618d555dc0",
+      "bytes": 16111,
+      "sha256": "33ab703952589c82a8c434a5cc02f2508371ed068c53193d9c8aa06f97557a33",
+      "lines": 446,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r001",
+        "b62r002",
+        "b62r003",
+        "b62r004"
+      ],
+      "summary": "Legacy app-list RPC resolves optional live thread, loads current feature/config/auth, merges cached accessible/directory connectors and refreshes real connector managers; returns paginated metadata and broadcasts updates.",
+      "actual_consumer": "apps_list_inner 53–107 snapshots thread cwd/apps feature, gates authorization capability, and launches a shutdown-cancellable request task. apps_list_response 190–327 loads plugin connector IDs, starts actual accessible and directory requests, waits up to 90 s, applies app policy, and returns ordinary AppInfo. One force-refetch retry follows not-ready MCP status.",
+      "limitations": "This is connector discovery/configuration, not raw encoder, tensor model forward, decoder, NDU or weight training. The outer select owns its request future but two inner spawned connector fetches 208/222 have no retained JoinHandle or shutdown token here; response timeout/cancellation is not a proof that those fetches reached terminal state. Pagination accepts zero requested limit as one intentionally in the local code; no API contract violation inferred.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          38,
+          107
+        ],
+        [
+          115,
+          165
+        ],
+        [
+          168,
+          329
+        ],
+        [
+          370,
+          446
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/apps_processor/installed.rs",
+      "git_blob": "9a89b00ccf4cfc7e5a9d74b1e86df3ccf52a2e34",
+      "bytes": 11081,
+      "sha256": "2d811544685cb784222aad24e7116d705b2a3696e727994967ec429c0b84d6d6",
+      "lines": 269,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r005",
+        "b62r006",
+        "b62r007"
+      ],
+      "summary": "Snapshot-backed installed-app RPC derives host-owned MCP runtime state and app policy, optionally performs a real eager refresh, and maps installed connector runtime tools into enabled/callable AppInfo.",
+      "actual_consumer": "51–69 loads thread/current config/auth, filters to codex-apps and indexes the shared tools cache by config-home/auth context. 70–155 force-refresh constructs a real McpRuntime with existing eligibility, waits server readiness, explicitly cancels and shuts down on normal completion, and preserves/returns refresh failures. 160–174 consumes the snapshot for installed runtime metadata.",
+      "limitations": "Cached snapshot content is runtime tool metadata, not encoder features, media forward outputs, NDU values or parameter checkpoints. Ready failure remains Err rather than silently reporting old snapshot success. Metrics222–269 intentionally only record successes. This file alone does not establish cleanup on cancellation during new/wait/shutdown awaits; underlying runtime Drop ownership must be inspected before any lifecycle defect claim.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          35,
+          155
+        ],
+        [
+          156,
+          212
+        ],
+        [
+          215,
+          269
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/apps_processor/installed_tests.rs",
+      "git_blob": "94f106fcdebba1ba025ce3a9e1a1de11d9cfab64",
+      "bytes": 4769,
+      "sha256": "6fd52fc167ed2d811578ebac8856b4fc1a0a07d0b087a3e6b7a5aa679021f93a",
+      "lines": 149,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r008"
+      ],
+      "summary": "Two in-memory metrics tests pin successful installed duration dimensions and omission of failed requests from success histograms.",
+      "actual_consumer": "Uses MetricsClient plus InMemoryMetricExporter, calls the actual record_apps_installed_metrics helper, then checks full attribute maps/counts and failure omission.",
+      "limitations": "No actual connector refresh, runtime teardown, authorization flow, model input or network is exercised by these tests. Source existence is not an executed test result.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          16,
+          120
+        ],
+        [
+          122,
+          149
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/apps_processor/read.rs",
+      "git_blob": "276633bd8967696002240bc9949063494b6504e5",
+      "bytes": 3219,
+      "sha256": "a7e1aa511f321a9f45221ba5c52c24075f5149c463113e7eda57726aa9b5d4d6",
+      "lines": 89,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r009"
+      ],
+      "summary": "App metadata read RPC caps input IDs at 100 before stable deduplication, applies configured apps/auth eligibility, queries connector metadata and attaches installed plugin display names.",
+      "actual_consumer": "18–51 validates cardinality, loads current thread-aware configuration, returns missing IDs when apps are disabled, and calls actual read_connector_metadata. 52–76 combines plugin capability summaries and returns AppsReadResponse.",
+      "limitations": "Metadata and tool descriptions are ordinary integration input, not media decoding or learned model outputs. It does not execute the returned tools or establish HIA tensor/adjoint support. No project execution or permission change performed.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          8,
+          51
+        ],
+        [
+          52,
+          89
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/catalog_processor.rs",
+      "git_blob": "1a20b3518751a9f24c1af3099ab24cd635cdc948",
+      "bytes": 25594,
+      "sha256": "b3ac2f2e63e02d17953b8e1f88de6942d7ff3f429ace2291662b86826907d7e2",
+      "lines": 677,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r010",
+        "b62r011",
+        "b62r012",
+        "b62r013",
+        "b62r014",
+        "b62r015"
+      ],
+      "summary": "Catalog RPCs expose model IDs, collaboration modes, feature flags, permission-profile summaries, skills and hooks while resolving current cwd/thread configuration and existing policy.",
+      "actual_consumer": "list_models241–292 calls supported_models and paginates metadata. Skills470–552 resolve real layered configs and plugin snapshots, fetch skills with five-way bounded concurrency and restore input cwd order. Extra-root writes554–569 update watcher/service and notify; skill enable writes640–675 persist config before clearing caches. Hooks572–637 return existing hook eligibility/source metadata.",
+      "limitations": "Model list and collaboration-mode masks do not load numeric weights or instantiate an all-modal encoder/output portfolio. Hook entries are listed, not invoked. Per-cwd skill/hook failures are returned as structured errors; no change to permission/trust gates is proposed. No exact numeric NDU/codec/HIA bridge is present in this module.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          17,
+          112
+        ],
+        [
+          241,
+          458
+        ],
+        [
+          470,
+          569
+        ],
+        [
+          572,
+          677
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/command_exec_processor.rs",
+      "git_blob": "fde1b9e89531f6da1d6dc91c55a2400b3dd8cdc8",
+      "bytes": 12108,
+      "sha256": "48588860d8a3de8c5a05206c2725fab4065321fd56aa046ace820cfcdf756e4c",
+      "lines": 336,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r016",
+        "b62r017",
+        "b62r018"
+      ],
+      "summary": "Local-only command execution facade validates request shape, composes inherited shell environment and existing permission/sandbox policy, starts any managed proxy, builds a Core execution request, and delegates lifetime ownership to CommandExecManager.",
+      "actual_consumer": "33–88 routes local execute/write/resize/terminate and connection-close cleanup. 109–194 rejects inconsistent caps/timeouts, filters non-inheritable environment variables, and selects original output/expiry policy. 200–334 resolves allowed permission profile or legacy sandbox config, retains managed network context and forwards it to the real execution manager.",
+      "limitations": "This is a general execution carrier, not a currently invoked NDU scientific runner or HIA numeric compiler. No command was launched in this audit. Timeout/output-cap disable options are existing protocol choices; this review does not change them or infer permissions from mere API presence. Owner termination guarantees depend on delegated manager/child implementation, not on this facade alone.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          33,
+          88
+        ],
+        [
+          100,
+          199
+        ],
+        [
+          200,
+          336
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/config_errors.rs",
+      "git_blob": "7e93b63ede2a555c339c42ea97d7f2331e2872ab",
+      "bytes": 1275,
+      "sha256": "b0c9d06439e9f5b99b5a0d595e326b323a20484d041b739f67ce6cd842dd923f",
+      "lines": 35,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r019"
+      ],
+      "summary": "Converts configuration I/O failures into a JSON-RPC error while walking the existing error-source chain for typed cloud bundle details.",
+      "actual_consumer": "3–13 downcasts only the embedded source chain; 16–34 emits reason/errorCode/detail, optional statusCode and relogin action for Auth, retaining a failed configuration result.",
+      "limitations": "This is error propagation metadata, not a cloud task status/reconciliation API or credential material. It neither retries loading nor turns failure into successful defaults; no actual remote operation was performed.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          1,
+          35
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/config_processor.rs",
+      "git_blob": "3b44a9dc1869f8fa436da435ea00a6b9bcd5554b",
+      "bytes": 43702,
+      "sha256": "1fcaf1ffa73571923ec0733b0c024de5371dcd062bf8772e0bdef2f72daea96c",
+      "lines": 1091,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r020",
+        "b62r021",
+        "b62r022",
+        "b62r023",
+        "b62r024",
+        "b62r025",
+        "b62r026",
+        "b62r027",
+        "b62r028",
+        "b62r029"
+      ],
+      "summary": "Configuration RPC facade reads layered values and required feature states, persists scalar/batch edits, refreshes plugin/skill caches and existing thread runtime configs, and maps managed requirements into the public API.",
+      "actual_consumer": "94–137 merges current feature enablement into read responses;153–205 handles actual config writes and feature overrides.208–218 creates provider capability descriptors without model execution.221–350 invalidates caches after successful writes and performs best-effort per-thread runtime reload.373–790 preserves explicit managed policy/model-default/network/hook mappings;792–1091 contains normal shape-mapping unit fixtures.",
+      "limitations": "Model/provider capability flags, reasoning effort/service-tier defaults and feedback.enabled are configuration fields, not numerical theta, recursive NDU utility or learning feedback. Thread runtime refresh logs failures and continues by design. set_experimental_feature_enablement307–315 mutates manager runtime overrides then reloads; this file alone does not prove rollback on later config failure, so no atomicity defect is asserted without the manager contract. No tests were executed.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          94,
+          247
+        ],
+        [
+          249,
+          371
+        ],
+        [
+          373,
+          790
+        ],
+        [
+          792,
+          1091
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/diagnostics.rs",
+      "git_blob": "b60e3d190a9062d64393e186fac6f33a2d17ba1c",
+      "bytes": 837,
+      "sha256": "750eb6c1ffe91a200770caf4ecaba526b69e266cf1d53bcd5a670dcadb868a9e",
+      "lines": 23,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r030"
+      ],
+      "summary": "Maps the diagnostic registry snapshot into process identity, resident/physical memory gauges and named counters for the public response.",
+      "actual_consumer": "read_server_diagnostics5–22 calls the real codex_diagnostics::snapshot and copies typed fields.",
+      "limitations": "Snapshot telemetry is observational, not enforcement of CPU/memory budgets or proof that a subprocess/job is stopped. The function neither starts a process nor measures any current NDU run in this audit.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          1,
+          23
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/environment_processor.rs",
+      "git_blob": "f88a9c12a8dbdda1eb506087744614f2dc652ae0",
+      "bytes": 2740,
+      "sha256": "30b2541d764f020239ac4df6844c61a0f21ec40df158ef25b1682a3d9a129903",
+      "lines": 78,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r031"
+      ],
+      "summary": "Typed environment registry RPC exposes add/upsert, live shell/cwd information, and Ready/Pending/Disconnected/Unknown observed state.",
+      "actual_consumer": "16–27 forwards the registered exec-server URL and optional connect duration to EnvironmentManager.30–53 forces info lookup and propagates errors.56–76 maps observed status; absent identity remains Unknown with an error.",
+      "limitations": "An environment status is not an individual process/job receipt or proof of scientific completion. Ready does not establish numerical backend availability, and Unknown is not translated to stopped/successful. No credentials or actual environment probes were accessed.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/fs_processor.rs",
+      "git_blob": "5767af6124a0aec799f854aeb0d0daff1c7387e1",
+      "bytes": 7512,
+      "sha256": "beeedd9c986442a475bac00d6ac5b23b1b1385eb674f3642e7b48bbc2a1f790e",
+      "lines": 221,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r032",
+        "b62r033"
+      ],
+      "summary": "Local filesystem RPC facade passes typed absolute PathUri requests to ExecutorFileSystem and routes connection-owned watches to FsWatchManager.",
+      "actual_consumer": "53–77 obtains the configured local filesystem, reads bytes and base64-encodes them;79–193 performs existing write/create/metadata/list/remove/copy operations with their original options and error mapping.196–211 uses the connection ID for watcher ownership.",
+      "limitations": "ReadFile returns a whole base64 payload here; no bounded/chunked media encoder or training sample decoder is called. Filesystem data access is not proof that input bytes reach the research model. Existing local/sandbox options are preserved; no operation or permission change was made. Watch cleanup is delegated rather than proven by this facade.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          53,
+          132
+        ],
+        [
+          134,
+          221
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/git_processor.rs",
+      "git_blob": "b7c5fad61077359bf6e69b3a6b9e8035a1045b55",
+      "bytes": 944,
+      "sha256": "9628a9a11aea81fd263113e2464e7b991083806e3a4f4dbead859c54d8ff9a12",
+      "lines": 36,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r034"
+      ],
+      "summary": "Small read-only facade obtains diff-to-remote metadata for a cwd and converts absent result into an explicit request error.",
+      "actual_consumer": "20–35 calls existing git_diff_to_remote and returns its sha/diff without writing any repository state.",
+      "limitations": "A returned source revision is not a model parameter checkpoint or scientific receipt. This audit performed no git command/ref mutation through the module.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          1,
+          36
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/initialize_processor.rs",
+      "git_blob": "442b71f335ac83c2ecd698aea0f11a74fdc4a495",
+      "bytes": 7553,
+      "sha256": "6e73dce0275c7264b23ee0a312f215fead241ce55dc1a86fa1dbd109ad4278e0",
+      "lines": 192,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r035",
+        "b62r036"
+      ],
+      "summary": "Connection initialization commits typed per-connection capabilities once, validates client metadata before the session write, and orders the initialize response, outbound-ready flag and configuration warnings.",
+      "actual_consumer": "44–109 rejects reinitialization and invalid header name before session.initialize;111–151 applies existing client identity/residency telemetry and sends the response.153–181 distinguishes immediate-ready transports from websocket notification ordering.",
+      "limitations": "Connection initialize is protocol/session setup, not encoder-derived dynamical initial state. Experimental capability scoping remains the source's explicit TODO; no bypass analysis or reproduction is performed. Response delivery does not prove a model or external runtime is ready.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          44,
+          109
+        ],
+        [
+          111,
+          192
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/marketplace_processor.rs",
+      "git_blob": "18270279f52dffaa838f59a5d6cd653de4983be7",
+      "bytes": 5093,
+      "sha256": "b039519022a2b80d53529d4ed7b217a02e65cfcdead41a53abba4d734bc8d7f0",
+      "lines": 146,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r037",
+        "b62r038"
+      ],
+      "summary": "Marketplace management facade delegates add/remove to existing config-home operations and upgrades configured roots through a blocking task with structured partial outcomes.",
+      "actual_consumer": "50–69 preserves remove errors;71–108 loads current config, upgrades configured marketplaces, and clears plugin/skill caches plus refreshes MCP/hook runtimes only if upgraded roots are present.111–134 passes managed requirements into add.",
+      "limitations": "Installing plugin packages or refreshing runtime catalogs does not connect an encoder, numeric NDU policy or trained theta. No package operation was executed. Add/remove invalidation is not asserted from this facade; delegated config/cache behavior must be considered before calling it a defect. Cancellation of spawn_blocking is not equated with cancellation of its OS work.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          23,
+          146
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/mcp_event_stream.rs",
+      "git_blob": "a9adc28c05a5ab671fbb30c1f13d985891572f0b",
+      "bytes": 12553,
+      "sha256": "39e57021fd80139886e5d381d2a74fb9fd81a9a9c063631f3bf2f1e77bb69c3a",
+      "lines": 339,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r039",
+        "b62r040",
+        "b62r041"
+      ],
+      "summary": "Connection-scoped hosted-app event subscription owner retains JoinHandles, admits at most64 unique subscriptions, gates thread subscription before opening, and exposes explicit activation/stop/clear paths.",
+      "actual_consumer": "47–150 validates hosted server/thread/connection and returns a oneshot that requires actual active notification within90s.152–184 removes handles then aborts and awaits them.187–295 forwards real stream notifications, stops on auth/thread termination, retries a finite3 reconnect series under a shared90s deadline, and emits ended-before-active or terminated appropriately.297–338 tracks auth principal/revision changes.",
+      "limitations": "The task's active/terminated event is not a scientific process receipt, HIA output validation or an external compute-slot terminal proof. Stop awaits cooperative Tokio task cancellation; it does not assert arbitrary OS process shutdown. Source contains no tensor training/recursive NDU evaluation. No stream or credential operation executed.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          28,
+          150
+        ],
+        [
+          152,
+          295
+        ],
+        [
+          297,
+          339
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/mcp_processor.rs",
+      "git_blob": "23831743f13e40d9cd01f79b23e6b0fc8f6d9dd3",
+      "bytes": 21059,
+      "sha256": "9df3781ebd002315c1392df10a5437a19b26da6f6217a55547b9e7c9f03f9e8c",
+      "lines": 566,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r042",
+        "b62r043",
+        "b62r044",
+        "b62r045",
+        "b62r046"
+      ],
+      "summary": "MCP RPC facade resolves current thread/config environments for standard login, refresh, catalog/status reads, resource reads and real tool invocations, preserving typed request/error paths.",
+      "actual_consumer": "121–254 delegates the existing standard login workflow and invalidates runtimes only on success; no credential contents inspected.256–408 combines catalog snapshots with optional live per-thread runtime statuses.411–518 binds hosted resource origin_call_id to a loaded thread or rejects threadless origin;520–540 checks direct-input eligibility then invokes the real thread tool method and returns structured output.",
+      "limitations": "Tool catalogs/auth status and optional connection status do not prove scientific completion. Tool/resource payloads remain JSON/protocol objects; no encoded state, joint output quality functional, recursive NDU, gradient or numeric parameter loader is wired here. Several background requests are detached in this facade; delegate ownership and completion contracts must be examined before claiming cancellation/terminal guarantees. Standard auth integration only; no cryptanalysis, credential access, invocation or testing.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          121,
+          254
+        ],
+        [
+          256,
+          409
+        ],
+        [
+          411,
+          566
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/plugins.rs",
+      "git_blob": "64e23a01a33770ca65ec6f7b7d9fde3eb5135c95",
+      "bytes": 101253,
+      "sha256": "eaae10acda6c34636d7f06e19540351de595f639098f52c65944931ed7f10514",
+      "lines": 2504,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r047",
+        "b62r048",
+        "b62r049",
+        "b62r050",
+        "b62r051",
+        "b62r052",
+        "b62r053",
+        "b62r054",
+        "b62r055",
+        "b62r056",
+        "b62r057",
+        "b62r058",
+        "b62r059",
+        "b62r060",
+        "b62r061",
+        "b62r062",
+        "b62r063",
+        "b62r064",
+        "b62r065",
+        "b62r066",
+        "b62r067",
+        "b62r068"
+      ],
+      "summary": "Actual plugin management facade handles local/remote catalogs, installed snapshots, details/skills, sharing, installs/uninstalls, connector metadata and cache/runtime refresh callbacks under existing feature and service policies.",
+      "actual_consumer": "542–984 selects local/remote catalogs with explicit fallback semantics, starts manager-owned background sync, and filters installed conflicts.986–1436 resolves details and delegates typed sharing operations.1438–1778 performs actual install preparation with existing managed eligibility and a shared remote cache/sync guard held through backend mutation; the in-flight marker survives downstream setup.1817–2014 computes connector auth hints and delegates standard login in eligible owned environments.2017–2185 preserves remote partial CacheRemove error while invalidating affected installed caches.2189–2504 maps ordinary metadata and typed errors.",
+      "limitations": "An installed plugin, skill, MCP server or app template supplies integration metadata/capabilities; this module has no raw encoder, joint four-output forward/decoder, recursive NDU functional, optimizer or theta checkpoint loader. Fallback local catalog results and empty auth-hint lists are intentionally qualified/logged rather than proof of remote readiness. The remote materialization/backend steps have explicit coordination but are not claimed as an all-exit distributed transaction or scientific job terminal proof. All auth/permission/sharing code was read only for ordinary interface/lifecycle correctness; no credentials or remote operations were accessed.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          229,
+          392
+        ],
+        [
+          515,
+          984
+        ],
+        [
+          986,
+          1436
+        ],
+        [
+          1438,
+          1778
+        ],
+        [
+          1817,
+          2187
+        ],
+        [
+          2189,
+          2504
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/plugins/search.rs",
+      "git_blob": "842d80b377e3e1a102ec04c262f34b74eafd1976",
+      "bytes": 13741,
+      "sha256": "465aae137377cae7f60ffd8f6b43fe70b405b0b16c618adf3a752e682fcf7f71",
+      "lines": 347,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r069",
+        "b62r070",
+        "b62r071"
+      ],
+      "summary": "Plugin discovery combines bounded remote pagination with up to100 local first-page matches, merges local installation metadata into matching remote identities and ranks normalized names/keywords.",
+      "actual_consumer": "25–120 resolves current feature/auth/scope and calls the ordinary remote catalog.122–253 loads first-page local marketplaces, respects explicit scope, deduplicates local identities, combines remote matches and preserves remote page token.257–270 explicitly forces every discovery result enabled=false.",
+      "limitations": "Discovery rank is a deterministic name/keyword match, not learned relevance, NDU or portfolio objective. Requested remote limit does not represent a total combined first-page size bound: local matches are stitched in by documented design. Installed or returned metadata is not effective activation. No search or installation was executed.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          25,
+          129
+        ],
+        [
+          131,
+          271
+        ],
+        [
+          273,
+          347
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/process_exec_drain_tests.rs",
+      "git_blob": "40ee30070ef4c12c264383d45114a0a297cd2436",
+      "bytes": 4777,
+      "sha256": "bb5ffa68ee74cddd1a5cd346856c1b08e96f4d638d844d589705becab9f9feff",
+      "lines": 89,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r072"
+      ],
+      "summary": "Normal controlled-channel regression for the process output collector checks that the existing IO drain watch signal interrupts either outbound-capacity or write-ack backpressure before terminal delivery.",
+      "actual_consumer": "16–89 runs the actual collector with a one-slot channel and4-byte cap for two deterministic block locations, proves input consumption using a send permit, raises the same watch signal, then explicitly acknowledges the terminal notification.",
+      "limitations": "The fixture uses no OS child and does not prove process shutdown, durable terminal collection or timeout root cause. It covers collector drain/notification order only; source reviewed without running the test.",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          1,
+          89
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/process_exec_processor.rs",
+      "git_blob": "9057e25e482dda7fbc56df77ffd96c2c00854754",
+      "bytes": 24068,
+      "sha256": "51b8e0cf7f7dbae10cb2c42a724f0bea387c011906400b7def89fcbec2163e38",
+      "lines": 739,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r073",
+        "b62r074",
+        "b62r075",
+        "b62r076",
+        "b62r077",
+        "b62r178"
+      ],
+      "summary": "本地 process/exec 的会话管理器，以 connection_id+process_handle 索引控制通道；先登记句柄，再异步创建 PTY/pipe 子进程，返回创建响应后才启动持有 ProcessHandle 的后台管理任务。管理任务处理写入/resize/kill、原超时与实际退出信号，退出后以有界 drain 收尾 stdout/stderr，再发终态事件。",
+      "actual_consumer": "ProcessExecManager 是真实进程接口实现；请求入口保留 local-only、参数、环境过滤和原资源/权限合同。ProcessSession 只是控制通道，不是模型状态或 NDU policy；本批没有执行该接口。",
+      "limitations": "Kill/connection_closed 的发送成功仅说明终止请求发出，实际 exit_rx 才是此模块使用的退出依据。完整源码中 start 在保留 map entry 与后台 owner 建立之间跨两个 await；本批未读出调用者取消保证及 ProcessHandle 的 Drop 合同，因此不把这一窗口写成已证 OS 进程泄漏。drain 单测仅覆盖受控输出 collector，没有真实子进程。",
+      "ordinary_gaps": [
+        {
+          "id": "B62-OBS-PROCESS-OWNER",
+          "status": "conditional_followup_not_confirmed_defect",
+          "scope": "仅静态生命周期责任核对",
+          "evidence": "295–307 登记 map；309–333 异步 spawn；337 显式 Err 移除；342–344 await 创建响应；347–360 后台 owner 及最终移除。",
+          "next_required": "只读核实际 start caller 的取消路径和 spawn/session Drop 合同后再决定是否需要 reservation/owner guard；不构造复现。"
+        }
+      ],
+      "key_ranges": [
+        [
+          266,
+          362
+        ],
+        [
+          427,
+          484
+        ],
+        [
+          487,
+          608
+        ],
+        [
+          610,
+          676
+        ],
+        [
+          704,
+          739
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/projects.rs",
+      "git_blob": "b18756f5183febfa38a80da678dd34514fa06c84",
+      "bytes": 13989,
+      "sha256": "bd02ec93b68bde0cbcd08d37f31561a9c47d4f6d9ee2307f79c9fa0efef51a81",
+      "lines": 378,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r179",
+        "b62r180",
+        "b62r081"
+      ],
+      "summary": "项目 CRUD/import/move 的 API→ThreadStore 适配；校验名称、512字节幂等键、绝对根路径和逻辑/可解析 canonical 重复项；将实际持久层结果转换成项目与线程项目变更通知。",
+      "actual_consumer": "ProjectRequestProcessor 调用真实 ThreadStore。import/delete 持有共享 thread_list_state_permit 跨持久操作与通知，以协调线程列表视图；created/changed/Moved 等实际标志决定通知。",
+      "limitations": "Store 层事务和 cancel 后最终提交语义不在此文件定义，不能仅凭适配层断言原子性。项目根、配置 metadata 与线程归属不是编码器输出或数值模型 checkpoint。未调用 CRUD 或运行测试。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          133,
+          155
+        ],
+        [
+          203,
+          279
+        ],
+        [
+          290,
+          378
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/remote_control_processor.rs",
+      "git_blob": "73833c6df4599b26c82b7e3b2bd24d7bd98a3cc2",
+      "bytes": 6372,
+      "sha256": "32f066fae3d1212b8c6f5e578864cc12b84e3181742897b5b6ef0cfd30687631",
+      "lines": 186,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r082",
+        "b62r083"
+      ],
+      "summary": "远程控制请求的薄适配层，统一取得已允许的 RemoteControlHandle，再委托启停、状态、配对及客户端管理；pairing/status 保留两种输入恰选一种的类型约束并映射原 io 错误。",
+      "actual_consumer": "实际行为由 transport RemoteControlHandle 提供；每个公开路径通过 handle() 重新检查 ensure_remote_control_allowed。status 返回控制面状态，不能作为某个科学进程的终态或模型运行回执。",
+      "limitations": "仅审普通接口一致性与错误传播，不分析密码学机制，不调用远端、不操作配对或权限；不将 handle 可用视为实际计算资源可用。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          32,
+          128
+        ],
+        [
+          131,
+          182
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/remote_control_processor/remote_control_processor_tests.rs",
+      "git_blob": "36c60b913e3f04f08406acda936beca5486c6711",
+      "bytes": 4191,
+      "sha256": "02ae394940680fc966febea998675d04c8d4850b7668b51dbb0392c445094717",
+      "lines": 135,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r084"
+      ],
+      "summary": "8个静态回归声明覆盖缺少 handle、配对参数二选一和 io 错误到 JSONRPC 类别映射。",
+      "actual_consumer": "直接调用同模块适配器与校验函数，不建立真实配对或远端连接。",
+      "limitations": "本次未运行；不能从这些接口测试推导密码学或实际资源可用性。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          6,
+          77
+        ],
+        [
+          79,
+          135
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/request_errors.rs",
+      "git_blob": "9d342c4b32a3bbf026fd1d781ac9828687f415c5",
+      "bytes": 353,
+      "sha256": "2e6ca9e617f0a1fe34ab533b84f71ff6561d1c0ba29f91246a091f7ee6b626ad",
+      "lines": 9,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r085"
+      ],
+      "summary": "环境选择的 CodexErr::InvalidRequest 保留为请求错误，其它错误带原说明映射 internal_error。",
+      "actual_consumer": "供上层 request processor 使用的错误适配；不会把失败转成空环境或成功。",
+      "limitations": "只有9行转换合同，不是环境准入实现；0执行。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          1,
+          9
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/search.rs",
+      "git_blob": "d683c6f10a87f2d3f599c710f6262fceb9a7628a",
+      "bytes": 5181,
+      "sha256": "bcaabab1344202ec866bc41fa86201a25e9b8149da50cf0f6794fe0a64dba908",
+      "lines": 134,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r086",
+        "b62r087"
+      ],
+      "summary": "一次性 fuzzy search 用 token→Arc<AtomicBool> 替换并取消旧请求；完成时仅在 Arc 身份仍匹配时移除。持久搜索 session 单独按 ID 管理 start/update/stop。",
+      "actual_consumer": "调用真实 fuzzy_file_search 函数/会话并返回文件匹配；不是 embedding 检索、encoder 或数值 policy。",
+      "limitations": "取消标志是合作式信号；持久 session 的资源释放由其 Drop/实现定义，本文件删除 map 条目不单独证明 OS 终态。未执行搜索。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          39,
+          79
+        ],
+        [
+          81,
+          134
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/src/session/code_mode_warning.rs",
+      "git_blob": "87f122b065ea38d55dfd9b612bdb3dc84b9c31e8",
+      "bytes": 875,
+      "sha256": "017c099f714ab1fdf6f06c46a610c9f0d953e724557cae2fca95cacfab8e509c",
+      "lines": 26,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r088"
+      ],
+      "summary": "根据 CodeMode/CodeModeOnly feature 与 ModelInfo 的 tool_mode/fallback 标志产生一次性能力告警文本。",
+      "actual_consumer": "用于 session 的模型能力提示；有任一 tool_mode selector 或 fallback metadata 时不重复告警。",
+      "limitations": "元数据告警不执行 code-mode host，也不验证权重/encoder/模型数值能力。0运行。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          5,
+          21
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/src/session/code_mode_warning_tests.rs",
+      "git_blob": "ed393d870efe57890b8d9d282c881f076886c2aa",
+      "bytes": 2203,
+      "sha256": "5bbbdfd8ead3c0bea017a3346d3e050e136612e2f7f038bcadb03ad752e630c8",
+      "lines": 70,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r089"
+      ],
+      "summary": "5个回归声明分别核 CodeMode、CodeModeOnly、关闭 feature、三种 tool_mode selector 和 fallback metadata 的告警分支。",
+      "actual_consumer": "直接对同 production warning 函数与构造的 ModelInfo 做字符串/Option 断言。",
+      "limitations": "静态阅读，未运行；不是 host 可用性或模型质量测试。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          18,
+          70
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/agents_md.rs",
+      "git_blob": "297bc1d60f54505633cc209e62f9807fd301b9cd",
+      "bytes": 60168,
+      "sha256": "3c4a45e303b892b200108b4b3b3f19c42d422551fc7b73a5c89e8843f988a112",
+      "lines": 1593,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r090",
+        "b62r091",
+        "b62r092",
+        "b62r093",
+        "b62r094",
+        "b62r095",
+        "b62r096",
+        "b62r097",
+        "b62r098",
+        "b62r099",
+        "b62r100",
+        "b62r101",
+        "b62r102"
+      ],
+      "summary": "1593行完整集成测试通过 TestCodexBuilder、真实 thread/session 入口和 mock SSE 请求观察，核指令来源/拼接、override/fallback、逻辑 cwd、信任与读取权限更新、无主环境、多环境总字节预算、运行中创建快照、冷恢复/分叉/子代理的指令替换与继承。",
+      "actual_consumer": "模型可见文本由实际 start_or_steer_turn 流入被 mock 的 Responses 请求；1003–1068 的两个环境共用7字节内容预算，期待 ABCDE 与 VW，同时保留环境标题。1194–1226 的 lossy UTF-8 用例针对全局指令，未覆盖 project 文档跨 UTF-8 cap 或 lossy 扩张。",
+      "limitations": "本次只静态阅读，未运行任何 Rust/remote fixture。已有 ASCII 多环境 cap 与 global lossy 用例不能替代 F60 新的 project 输出字节边界回归。创建快照/WorldState 是指令历史，不是数值网络权重 checkpoint，也不证明 encoder/全局 NDU 接线。原 skip 条件与权限断言保持原字。",
+      "ordinary_gaps": [
+        {
+          "id": "F60-01-CONSUMER-CONFIRMATION",
+          "status": "existing_fix_followup_no_new_defect_count",
+          "evidence": "1003–1068 的共享预算明确以项目正文 bytes 计，标题/分隔外置；1194–1226 只检查 global invalid UTF-8。",
+          "relation": "支持已交付 F60 最小修复的 consumer 语义，不修改或重复交付冻结修复包。"
+        }
+      ],
+      "key_ranges": [
+        [
+          67,
+          84
+        ],
+        [
+          422,
+          587
+        ],
+        [
+          630,
+          814
+        ],
+        [
+          886,
+          1068
+        ],
+        [
+          1070,
+          1226
+        ],
+        [
+          1228,
+          1593
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/token_budget.rs",
+      "git_blob": "7f15e858bc5b7ad91256b973ca13cb20a561dbf4",
+      "bytes": 62220,
+      "sha256": "c692af4acc1e50e1cb20f94951947e5121ae65f5b68203a08a6d02c264255c9c",
+      "lines": 1669,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r103",
+        "b62r104",
+        "b62r105",
+        "b62r106",
+        "b62r107",
+        "b62r108",
+        "b62r109",
+        "b62r110",
+        "b62r111",
+        "b62r112",
+        "b62r113",
+        "b62r114",
+        "b62r115",
+        "b62r116"
+      ],
+      "summary": "完整1669行集成用例观察 TokenBudget 的默认/显式配置优先级、模型切换、阈值提醒、剩余窗口、manual/mid-turn/new_context 压缩和 fallback buffer；同时断言窗口ID及 x-codex-turn-metadata 一致、按配置保留 client developer 内容、执行 compact hooks。",
+      "actual_consumer": "真实线程/session/extension 入口消费 mock Responses usage；notes/thread_hint 由既有 stdio 测试服务器提供。669–794 特别核 HeptaGovernance 或 active tool policy 存在时不调用未受治理的 notes hint，并保持正常窗口元数据。",
+      "limitations": "TokenBudget 管理模型上下文与历史保留，所测 total/input/output tokens 是 fixture 值；不是已实测的多模态生成成本或动态 NDU 最优预算。原测试依赖 stdio_server_bin、local tools/hooks 等正常构建产物；本次0执行、没有新增skip或门槛修改。token count unknown 明确保留 unknown。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          197,
+          582
+        ],
+        [
+          584,
+          794
+        ],
+        [
+          796,
+          1096
+        ],
+        [
+          1098,
+          1398
+        ],
+        [
+          1400,
+          1669
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/truncation.rs",
+      "git_blob": "974f59b9ffe1f5914da27035af41238483040661",
+      "bytes": 28541,
+      "sha256": "06b9fac28b3d16a1998366d7b34eaf8f3e5c4e99c1c635cdc27ba6c66bab839a",
+      "lines": 848,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r117",
+        "b62r118",
+        "b62r119",
+        "b62r120",
+        "b62r121",
+        "b62r122",
+        "b62r123"
+      ],
+      "summary": "完整848行集成测试核 exec/MCP 工具结果的模型可见截断、byte/token 标签、单次截断与自定义额度；MCP 单图输出必须保留 input_image 和 wall-time 文本，不额外附文字截断摘要。",
+      "actual_consumer": "实际工具输出适配后写入下一次 mock Responses 的 function_call_output；456–579 核1×1 PNG data URL逐项等同，证明的是内容项传输合同。",
+      "limitations": "这些用例没有执行本次审计。图像序列化保留不等于进入本地 learned encoder、递归 NDU 或联合训练；普通模型输出预算也不等于 NDU portfolio 资源预算。保留原非Windows/network skip与native依赖，不改变原门。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          47,
+          348
+        ],
+        [
+          350,
+          579
+        ],
+        [
+          582,
+          848
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/rollout_budget.rs",
+      "git_blob": "d9fc921348a71b85e918e9ca25e9815a75ae1b17",
+      "bytes": 17292,
+      "sha256": "3b5bf6deb2b76fcef6ef16fb2b1be80a9b6ae40ce6f768475c736bd01f89f391",
+      "lines": 518,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r124",
+        "b62r125",
+        "b62r126",
+        "b62r127"
+      ],
+      "summary": "完整518行测试核 weighted token/provider budget units、阈值提醒、子代理共享计费、耗尽后当前/后续turn拒绝、compact耗尽不重试，以及compact/rollback后重发剩余额度。",
+      "actual_consumer": "mock provider usage 经真实会话路径消费；父子线程共用 rollout budget。rollback 的明确断言是不退还已消费usage；不把文本history回滚当资源退款。",
+      "limitations": "预算是固定权重 token/provider units，非NDU目标、modal action law或最优portfolio求解器；测试被静态阅读，未运行。远程compaction payload按opaque协议数据处理，无密码分析。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          58,
+          173
+        ],
+        [
+          175,
+          407
+        ],
+        [
+          409,
+          518
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/user_message_admission.rs",
+      "git_blob": "91a4e4c059784baa88e2a86c4f60e60b2238a27b",
+      "bytes": 16709,
+      "sha256": "578fb63d11fa8faae52d828487c3c598d0680e95c79136d44b91c3371c44506a",
+      "lines": 440,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r128",
+        "b62r129",
+        "b62r130",
+        "b62r131"
+      ],
+      "summary": "6个集成回归覆盖空输入启动但不生成UserMessage、persisted空输入拒绝、发送模型请求前持久化developer/user、并发两提交恰一Started一Steered且同turn与双client_id落盘、非法设置后正常恢复、shutdown后及时拒绝。",
+      "actual_consumer": "直接调用真实 CodexThread submit_user_input_and_wait_for_(persisted_)admission 与 start_or_steer_turn，使用 oneshot/barrier 控制 mock SSE 响应并读取实际 rollout 文本。",
+      "limitations": "本次未运行，源码中的成功断言不是本轮结果。持久化确认与模型完成分别等待；不是NN数值checkpoint或训练样本参数更新证明。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          51,
+          126
+        ],
+        [
+          128,
+          347
+        ],
+        [
+          349,
+          440
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/override_updates.rs",
+      "git_blob": "beb553e4eabb0f80dcd8e531c6d475eb3436f5d1",
+      "bytes": 3906,
+      "sha256": "bf8270166ef123cb656ab032b837a546c62aa6d85f159ba969a819f9c8551655",
+      "lines": 119,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r132"
+      ],
+      "summary": "3个集成回归核没有用户turn的单独权限、environment、collaboration settings更新不应提前物化rollout。",
+      "actual_consumer": "submit_thread_settings→ShutdownComplete→rollout_path不存在的正常生命周期断言。",
+      "limitations": "只是懒物化历史合同；不将无rollout视为数值checkpoint丢失。0执行。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          28,
+          119
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/tool_lifecycle.rs",
+      "git_blob": "f5f8d4916948729c73e0791cde5f4229d442e11d",
+      "bytes": 11685,
+      "sha256": "cab0f1fb53f7792c95fcae16bbcea28ea19d27f8412166ce2b4a3ef261ceca6b",
+      "lines": 335,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r133",
+        "b62r134",
+        "b62r135"
+      ],
+      "summary": "3个测试函数/4个受控场景核 ToolLifecycleContributor 收到当前调用与既有对话历史、PreToolUse 改写后的 payload 和追加 context，以及被拒绝/格式无效时不触发 tool_start。",
+      "actual_consumer": "真实 extension registry 注册 recorder，经正常工具调用生命周期消费 post-hook 输入；观察的是 callback 的历史/参数顺序，不是读取模型梯度。",
+      "limitations": "helper 只在正常测试中写 fixture hook；本次0执行。未将工具生命周期 callback 等同于统一 encoder/forward/NDU 的 differentiable graph。原权限与hook资格条件不改。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          23,
+          47
+        ],
+        [
+          49,
+          155
+        ],
+        [
+          158,
+          311
+        ],
+        [
+          313,
+          335
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/tool_parallelism.rs",
+      "git_blob": "e7b628b81901f837decea99a177b2e70a9e7e6e2",
+      "bytes": 14933,
+      "sha256": "e78e140adeaf0e671568dd54dab6d64d21704f98a0ae48e17dff00a18c6933dc",
+      "lines": 435,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r136",
+        "b62r137",
+        "b62r138",
+        "b62r139"
+      ],
+      "summary": "5个集成测试核受控 barrier 同步工具并行、shell并行、混合并行、结果按调用顺序集中，以及response.completed之前已启动工具。",
+      "actual_consumer": "通过 mock SSE 调用真实 exec/test_sync_tool；最后一例以oneshot分段释放response，读4个工具时间戳，再与response完成时间比较。",
+      "limitations": "保留原1.6s/5s断言和本地工具依赖；本次没有测量任何并行性能。并行tools只是执行调度，不是NDU多输出law或portfolio联合最优。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          84,
+          223
+        ],
+        [
+          225,
+          301
+        ],
+        [
+          303,
+          435
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/stream_error_allows_next_turn.rs",
+      "git_blob": "39d80bbddd8e63a04dae37adf3c5ead90dea13ad",
+      "bytes": 4532,
+      "sha256": "ee96ac4068ceca090e6a4a2d8142a38aa44da344ec25e5a9714313195559c6d8",
+      "lines": 131,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r140"
+      ],
+      "summary": "一个普通集成测试核模型请求错误后 Error 与 TurnComplete 携同错误，随后第二turn仍能完成，验证运行任务释放。",
+      "actual_consumer": "真实turn入口消费mock HTTP500后mock SSE成功；观察session恢复，不重新运行旧科学任务。",
+      "limitations": "未执行。35–36注释说request_max_retries=0，实际78–79设置request/stream均1且mock上限2；不能引用注释声称零重试或精确首次请求数。该注释偏差不改变此测试的主要后续turn语义。",
+      "ordinary_gaps": [
+        {
+          "id": "B62-OBS-RETRY-COMMENT",
+          "status": "documentation_only",
+          "evidence": "35–36与78–79不一致；本批不改测试或重试门。"
+        }
+      ],
+      "key_ranges": [
+        [
+          20,
+          86
+        ],
+        [
+          97,
+          131
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/stream_no_completed.rs",
+      "git_blob": "21eacdfb91316eea90eee401678c901d085fcec3",
+      "bytes": 5639,
+      "sha256": "677d7c95da61d56711ae8b8ab3884f6d6b8622d1e6cc3edabd59b2d7dcc2544f",
+      "lines": 167,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r141",
+        "b62r142"
+      ],
+      "summary": "两项普通恢复集成测试核 SSE 未completed时按既定次数重试，以及连接不可用期间暂停消耗stream retry预算，恢复后一次incomplete再成功。",
+      "actual_consumer": "真实provider/turn路径与受控本地mock服务器交互；区分网络等待提示、1/1stream重试与最终TurnComplete.error=None。",
+      "limitations": "本次未运行网络或重放未知科学操作；此协议自动重试不赋予H作业UNKNOWN自动重发资格。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          20,
+          101
+        ],
+        [
+          103,
+          167
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/exec.rs",
+      "git_blob": "355711e34516b4ce586dece4143f4bed27e4766c",
+      "bytes": 5059,
+      "sha256": "a99f28b4a3392d22e0bf863985229c46366954b7f0712b699e45d78a7a33d86d",
+      "lines": 175,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r143",
+        "b62r144"
+      ],
+      "summary": "macOS限定的6项正常exec/Seatbelt集成回归：stdout、长行/字节保留、command-not-found非sandbox失败、openpty正常读写与只读配置下写入拒绝。",
+      "actual_consumer": "直接process_exec_tool_call→平台sandbox；保持原1s expiration和既有平台/环境skip。",
+      "limitations": "只审安全维护与普通功能正确性，未运行命令、构造利用或改sandbox；Linux gate即便通过也不能自动覆盖这些macOS-only用例。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          18,
+          62
+        ],
+        [
+          64,
+          175
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/cli_stream.rs",
+      "git_blob": "6c533ebf9ac609531a02dd7eb224f51a9a3d53a0",
+      "bytes": 28596,
+      "sha256": "38d620cf49fc0ead246d5312dcc2052e222e6c34fd8f804144bb8e4da86a9ad9",
+      "lines": 805,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r145",
+        "b62r146",
+        "b62r147",
+        "b62r148",
+        "b62r149",
+        "b62r150"
+      ],
+      "summary": "完整805行CLI集成源码核正常Responses流、标准认证传递与401错误、built-in/custom provider地址、model_instructions_file/profile、session创建后原文件resume追加，以及GitInfo普通采集/序列化。",
+      "actual_consumer": "多处 cargo_bin(\"codex\") 调用真实CLI，30s原timeout（某Windows路径90s），process-group cleanup guard承担退出请求；mock模型返回fixture文本。",
+      "limitations": "CLI二进制是明确跨crate前置，不能以core-only编译代替。timeout helper发group终止请求但未join waiter返回，不能把错误返回称全部OS资源已回收。本轮0执行，未读取任何真实凭据或改环境。session JSONL不是数值权重checkpoint；648断言说明文字写new file但实际assert_eq核同一file，按断言而非错文解读。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          69,
+          148
+        ],
+        [
+          150,
+          476
+        ],
+        [
+          478,
+          660
+        ],
+        [
+          663,
+          805
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/quota_exceeded.rs",
+      "git_blob": "7497a0f776d2e63f5526dd03d6be5b188233a0a6",
+      "bytes": 2086,
+      "sha256": "1d1ea8069a49f53ccc34abc481b550e698354e19766e68b153a3987a466fb3e9",
+      "lines": 71,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r151"
+      ],
+      "summary": "一个集成测试核 provider insufficient_quota→恰一个用户可见Error且TurnComplete结束。",
+      "actual_consumer": "真实模型流错误分发，fixture SSE提供quota失败。",
+      "limitations": "未执行；额度错误不等于NDU资源约束求解或云资源可用性判断。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          15,
+          71
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/request_compression.rs",
+      "git_blob": "567bed646144749944388401af1420da464d46d0",
+      "bytes": 3787,
+      "sha256": "48a73718a8430098785a4a59f8c74d70b0ddda17c1880aef2174082e8725a9bb",
+      "lines": 107,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r152"
+      ],
+      "summary": "两项非Windows集成测试核开启feature后Codex backend请求zstd压缩可还原Responses JSON，而API-key路径仍保持plain JSON。",
+      "actual_consumer": "request content-encoding与body互操作一致性；使用已有dummy auth fixture，不涉及真实账户。",
+      "limitations": "只审标准压缩与接口正确性，0执行，无密码分析；压缩不是encoder learned representation。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          18,
+          107
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/turn_state.rs",
+      "git_blob": "3e4a25687642623a47d4b2f6fda49391e5c868a1",
+      "bytes": 10615,
+      "sha256": "79900b783f367e98baa783067c378643df82efa9962ad39aabab468cfb4baac4",
+      "lines": 286,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r153",
+        "b62r154",
+        "b62r155"
+      ],
+      "summary": "3个集成测试核HTTP/WebSocket turn-state值在同turn续请求中保持、下一个turn清空；WebSocket prewarm使用独立无生成请求，首次sampling状态不由后续metadata覆盖。",
+      "actual_consumer": "真实transport序列化请求的header/client_metadata，与turn_id、request_kind及warmup generate=false一起断言。",
+      "limitations": "这些turn-state值是服务端opaque协议元数据，不是learned latent initial state、Markov充分状态或权重。0执行。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          23,
+          89
+        ],
+        [
+          91,
+          215
+        ],
+        [
+          217,
+          286
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/send_user_message_async.rs",
+      "git_blob": "11f78111f2af1638354f931a7b7de6af8cab2c0d",
+      "bytes": 4982,
+      "sha256": "f921f899c80f9047fdd377b03df69dc927b87a505393c93214a1cf005c087255",
+      "lines": 147,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r156",
+        "b62r157"
+      ],
+      "summary": "一个受控集成测试核异步用户消息发Started/Completed一致项且delivery=Async，不结束turn；随后仍产生第二次模型请求与最终完成。",
+      "actual_consumer": "直接暴露的send_user_message_async tool返回accepted:true；用户可见消息不追加为模型上下文中的伪assistant消息。",
+      "limitations": "UI消息交付与模型历史语义刻意分离；测试不证明新forward计算或NDU优化。未发送消息或运行测试。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          25,
+          147
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/extension_sandbox.rs",
+      "git_blob": "b6d99659c1164168ed2c6c20f3edccb50d600511",
+      "bytes": 13037,
+      "sha256": "712b7d1de19639941e3f9d9b27dead11c05a53649d4cce60dad79d63cc2515ba",
+      "lines": 330,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r158",
+        "b62r159",
+        "b62r160"
+      ],
+      "summary": "两项普通图像extension集成回归核每turn环境读取边界：原deny文件读取返回原错误；经明确turn-scoped permission response后合法读取tiny PNG、调用mock image edits并在workspace保存输出，host-local保存目录保持不存在。",
+      "actual_consumer": "真实image_generation_extension安装进ExtensionRegistry；模型工具调用经原审批事件与文件服务后输出image内容项及路径hint。图片API由mock提供，并非本地模型生成。",
+      "limitations": "0执行、0权限修改，仅审合法生命周期与防御性隔离合同。原turn授权不扩大到其他turn；没有将ImageGen服务接口等同于hepta neuron的四模态统一forward或权重训练。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          57,
+          148
+        ],
+        [
+          151,
+          330
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/workspace_roots.rs",
+      "git_blob": "48ad56919f4bc452f613030e35b076ad6a579c12",
+      "bytes": 16938,
+      "sha256": "5e157cdf08745029b27bbe64d323b422deae07db0cfbdef4be8bb5587961967c",
+      "lines": 471,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r161",
+        "b62r162",
+        "b62r163",
+        "b62r164"
+      ],
+      "summary": "4个普通防御性集成测试核workspace内patch/command写入、显式secondary root写入、metadata目录保持受保护与roots外写入被拒绝；文件服务随后确认结果。",
+      "actual_consumer": "真实apply_patch/exec工具经turn workspace profile，配合原Windows账号锁/Wine skip；合法新增roots与禁止metadata边界分别验证。",
+      "limitations": "本次仅静态读源，没有运行拒绝用例或修改权限；不把测试中的环境配置当授权拓宽。与NDU数值研究无直接训练消费接线。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          34,
+          146
+        ],
+        [
+          148,
+          305
+        ],
+        [
+          307,
+          471
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/resume.rs",
+      "git_blob": "dcd9af433d7a67a1ed180cca85f45aa039aae246",
+      "bytes": 11239,
+      "sha256": "a633399ce1cf44a84dff33576c7e2de0a7d3498c249cbe52aa0f55f020b3fb59",
+      "lines": 316,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r165",
+        "b62r166",
+        "b62r167"
+      ],
+      "summary": "4项集成测试核rollout恢复初始用户/assistant/fixture reasoning事件、text_elements与turn关联，以及换模型后保留base instructions、只注入一次model_switch（包括首次turn前再override）。",
+      "actual_consumer": "TestCodexBuilder.restart→真实thread/session恢复→下一模型请求；比较的是结构化历史和指令内容。",
+      "limitations": "本次0执行；恢复模型slug/历史不加载本项目learned theta，也不验证optimizer state或4模态forward重现。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          22,
+          135
+        ],
+        [
+          137,
+          316
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/resume_warning.rs",
+      "git_blob": "a02519282260ed9d6bdd05e09f0eb8b16cf7db9e",
+      "bytes": 5275,
+      "sha256": "bce3317b5b6debbab296b5283e60283d033aa1aecab87218a71a7b8287c2ab8d",
+      "lines": 144,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r168",
+        "b62r169"
+      ],
+      "summary": "一项正常初始化回归以构造的ResumedHistory核旧/新model不同出现包含两slug的Warning。",
+      "actual_consumer": "真实resume_thread_with_history返回NewThread，等待初始化告警；不发模型生成请求。",
+      "limitations": "141–143仅sleep50ms且未显式shutdown/等待终态，不能按注释宣称已证明tasks清理完成；是否由manager Drop收尾需其合同。0执行，也不把历史恢复当参数checkpoint。",
+      "ordinary_gaps": [
+        {
+          "id": "B62-OBS-TEST-CLEANUP",
+          "status": "test_evidence_limit",
+          "evidence": "141–144固定sleep不是shutdown回执；本次不改原测试。"
+        }
+      ],
+      "key_ranges": [
+        [
+          25,
+          88
+        ],
+        [
+          90,
+          144
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/prompt_cache_key.rs",
+      "git_blob": "5e258a936f542c5342612c11bf76d4471472f390",
+      "bytes": 5868,
+      "sha256": "4fe4973eafd441a456cd9e03715f4d4ca45dddd3d1ae92a30eb37fbc55fdc89a",
+      "lines": 160,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r170",
+        "b62r171"
+      ],
+      "summary": "一项父子代理集成测试核不同thread ID/client-request ID与共享session ID/prompt_cache_key；对子请求有10s有界观察。",
+      "actual_consumer": "MultiAgentV2实际spawn工具与mock Responses请求header/body对齐；dummy API key仅测试数据。",
+      "limitations": "cache-key身份不是模型权重或embedding复用证明；0执行、无真实凭据访问。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          39,
+          160
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/prompt_debug_tests.rs",
+      "git_blob": "6248dfa87d0d914b70bb260343e789a4860ef0c7",
+      "bytes": 2576,
+      "sha256": "630af225e8bb526de3b165365d48b19357bc59d5516dd606f9a21627cbae2dd8",
+      "lines": 79,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r172"
+      ],
+      "summary": "一个正常prompt构建回归核build_prompt_input包含环境/全局指令，并以用户原文ResponseItem作为末项。",
+      "actual_consumer": "ConfigBuilder与CodexHomeUserInstructionsProvider→build_prompt_input；没有provider推理调用。",
+      "limitations": "prompt assembly只组装结构化内容，不是learned encoder输出；0执行。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          19,
+          79
+        ]
+      ],
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/current_time_reminder.rs",
+      "git_blob": "03d06b90db7fc295c396f69fd9fa7ac779a77947",
+      "bytes": 19274,
+      "sha256": "97d2a296cbc9d99a04f73282e9d026b6874e980f150e3933593defc176bbff83",
+      "lines": 568,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b62r173",
+        "b62r174",
+        "b62r175",
+        "b62r176",
+        "b62r177"
+      ],
+      "summary": "9个集成测试核外部/系统time source、每turn环境日期、提醒间隔与历史保留、时钟后退零间隔、仅user/tool后投递、压缩后刷新、时钟失败在inference前停止、curr_time与sleep工具使用同provider。",
+      "actual_consumer": "TimeProvider注入真实会话路径；TestTimeProvider每次读取递增60秒，sleep仅记录duration并立即返回，FailingTimeProvider返回受控错误。412–455明确断言clock失败时无模型请求。",
+      "limitations": "本次0执行；12小时sleep参数是虚拟fixture，不是实际持续运行12小时证据。时间提醒和外部时钟接口不构成连续时间NDU/HJB数值后端。",
+      "ordinary_gaps": [],
+      "key_ranges": [
+        [
+          51,
+          116
+        ],
+        [
+          118,
+          409
+        ],
+        [
+          411,
+          568
+        ]
+      ],
+      "execution": 0
+    }
+  ],
+  "initial_admission_formal": 2993,
+  "initial_admission_pending_b61": 50
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "top8-two-bootstrap-exact-text-deltas.v1",
+  "scientific": {
+    "schema": "full-exact-line-delta.v1",
+    "old_lines": 36,
+    "new_lines": 36,
+    "hunk_count": 4,
+    "hunks": [
+      {
+        "old_start_line": 3,
+        "new_start_line": 3,
+        "removed": "root=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2\")\n",
+        "added": "root=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1\")\n"
+      },
+      {
+        "old_start_line": 10,
+        "new_start_line": 10,
+        "removed": "check(source,122333,\"8f79ffe74373798f81f7e9f61c6d9354198d8888ac7ef6f16987f56301751381\");cfg=json.loads(check(inputs,37511,\"e37ad235b128840ad3902ff3f6692c2b78386e25b9aae70dfde88b3cef7ac59d\"))\nassert cfg[\"schema\"]==\"neural-media-full-theta-phase1-video-null-tail.v1\" and cfg[\"task_root\"]==str(root)\n",
+        "added": "check(source,123980,\"f2d0a0fbfa99b45956f5a0d1920824a2d2e0c0de1e7b71deade5b9926e3b2201\");cfg=json.loads(check(inputs,38543,\"205ed7f914e2e513f615923f4dd7b1e0de3625b92717bb5359990650531960f8\"))\nassert cfg[\"schema\"]==\"neural-media-full-theta-phase1-video-top8.v1\" and cfg[\"task_root\"]==str(root)\n"
+      },
+      {
+        "old_start_line": 32,
+        "new_start_line": 32,
+        "removed": "record={\"schema\":\"root-direct-H-video-null-tail-phaseI-bootstrap-v2\",\"input_sha256\":\"e37ad235b128840ad3902ff3f6692c2b78386e25b9aae70dfde88b3cef7ac59d\",\"source_sha256\":\"8f79ffe74373798f81f7e9f61c6d9354198d8888ac7ef6f16987f56301751381\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[5],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"changes_only_own_new_H_unit\":True,\"H_supervisor_timeout_seconds\":255,\"systemd_RuntimeMaxSec_set\":False,\"new_contract_nonce\":\"55340204efa5acf08cb0d73dd65b2d20\",\"prior_jobs_replayed\":False,\"scientific_child_processes_maximum\":1,\"scientific_parent_child_same_H_cgroup\":True,\"whole_unit_CPU_charged_by_science\":True,\"old_units_modified\":False}\n",
+        "added": "record={\"schema\":\"root-direct-H-video-top8-phaseI-bootstrap-v1\",\"input_sha256\":\"205ed7f914e2e513f615923f4dd7b1e0de3625b92717bb5359990650531960f8\",\"source_sha256\":\"f2d0a0fbfa99b45956f5a0d1920824a2d2e0c0de1e7b71deade5b9926e3b2201\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[5],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"changes_only_own_new_H_unit\":True,\"H_supervisor_timeout_seconds\":255,\"systemd_RuntimeMaxSec_set\":False,\"new_contract_nonce\":\"0bc2920f0a7c64be130e2218595c5e19\",\"prior_jobs_replayed\":False,\"scientific_child_processes_maximum\":1,\"scientific_parent_child_same_H_cgroup\":True,\"whole_unit_CPU_charged_by_science\":True,\"old_units_modified\":False}\n"
+      },
+      {
+        "old_start_line": 36,
+        "new_start_line": 36,
+        "removed": "os.execv(exe,[exe,\"-I\",\"-B\",\"-u\",str(source),\"--input\",str(inputs),\"--input-sha256\",\"e37ad235b128840ad3902ff3f6692c2b78386e25b9aae70dfde88b3cef7ac59d\"])\n",
+        "added": "os.execv(exe,[exe,\"-I\",\"-B\",\"-u\",str(source),\"--input\",str(inputs),\"--input-sha256\",\"205ed7f914e2e513f615923f4dd7b1e0de3625b92717bb5359990650531960f8\"])\n"
+      }
+    ],
+    "forward_full_bytes_equal": true,
+    "reverse_full_bytes_equal": true,
+    "metadata_only": true,
+    "no_AST_import_compile_or_science": true
+  },
+  "cold": {
+    "schema": "full-exact-line-delta.v1",
+    "old_lines": 39,
+    "new_lines": 39,
+    "hunk_count": 3,
+    "hunks": [
+      {
+        "old_start_line": 3,
+        "new_start_line": 3,
+        "removed": "root=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-cold-v3\")\n",
+        "added": "root=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-cold-v1\")\n"
+      },
+      {
+        "old_start_line": 11,
+        "new_start_line": 11,
+        "removed": "check(source,78485,\"b8cbe368334be01bc562a99cd72c0344a12c6ed48c5e39edb1e3f58b7a9db178\")\n",
+        "added": "check(source,78846,\"531cbf194945f230afd9798f93ab98b21c6c1093199ffa5cdb975cbb9000c3f3\")\n"
+      },
+      {
+        "old_start_line": 35,
+        "new_start_line": 35,
+        "removed": "record={\"schema\":\"root-direct-H-video-null-tail-cold-bootstrap-v3\",\"frozen_input_template_sha256\":\"17f0a445d3a4695320d94306a6a77f90ab83315db5fda838add4b658062486b6\",\"input_sha256\":sys.argv[2],\"source_sha256\":\"b8cbe368334be01bc562a99cd72c0344a12c6ed48c5e39edb1e3f58b7a9db178\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[5],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"changes_only_own_new_H_unit\":True,\"H_supervisor_timeout_seconds\":155,\"systemd_RuntimeMaxSec_set\":False,\"scientific_child_processes_maximum\":0,\"whole_unit_CPU_charged_by_science\":True,\"old_units_modified\":False}\n",
+        "added": "record={\"schema\":\"root-direct-H-video-top8-cold-bootstrap-v1\",\"frozen_input_template_sha256\":\"e87589189d50b264f6258e2ad7b6d34cd7215f91ae459608cd805c5e9f6069ba\",\"input_sha256\":sys.argv[2],\"source_sha256\":\"531cbf194945f230afd9798f93ab98b21c6c1093199ffa5cdb975cbb9000c3f3\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[5],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"changes_only_own_new_H_unit\":True,\"H_supervisor_timeout_seconds\":155,\"systemd_RuntimeMaxSec_set\":False,\"scientific_child_processes_maximum\":0,\"whole_unit_CPU_charged_by_science\":True,\"old_units_modified\":False}\n"
+      }
+    ],
+    "forward_full_bytes_equal": true,
+    "reverse_full_bytes_equal": true,
+    "metadata_only": true,
+    "no_AST_import_compile_or_science": true
+  },
+  "source_execution": false
+}

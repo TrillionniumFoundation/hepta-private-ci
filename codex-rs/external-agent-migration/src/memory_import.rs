@@ -9,6 +9,9 @@ use std::io;
 use std::path::Path;
 use std::path::PathBuf;
 
+#[path = "memory_import_sync.rs"]
+mod resource_sync;
+
 const EXTENSION_NAME: &str = "external_agent_import";
 const PROJECT_SCOPE_FILE: &str = "scope.json";
 const EXTENSION_INSTRUCTIONS: &str = r#"# Imported external-agent memory
@@ -123,26 +126,46 @@ fn copy_resources(
     memory_files: &[ExternalMemoryFile],
     selected_memory: &BTreeSet<&str>,
 ) -> io::Result<MemoryImportOutcome> {
+    copy_resources_with_operations(
+        codex_home,
+        memory_files,
+        selected_memory,
+        &mut resource_sync::FileOperations,
+    )
+}
+
+fn copy_resources_with_operations(
+    codex_home: &Path,
+    memory_files: &[ExternalMemoryFile],
+    selected_memory: &BTreeSet<&str>,
+    operations: &mut impl resource_sync::Operations,
+) -> io::Result<MemoryImportOutcome> {
     let files_by_project = group_memory_files(memory_files);
     let mut workspace_changed = false;
     let mut synchronized_projects = Vec::new();
     let mut failures = Vec::new();
     for &project_key in selected_memory {
-        let sync_result = match files_by_project.get(project_key) {
+        let sync_result = (|| match files_by_project.get(project_key) {
             Some(project_files) => {
                 if let Some(project_cwd) = project_cwd(project_files) {
-                    replace_project_resources(codex_home, project_key, project_cwd, project_files)
-                        .map(|()| true)
+                    replace_project_resources(
+                        codex_home,
+                        project_key,
+                        project_cwd,
+                        project_files,
+                        operations,
+                    )
                 } else if project_has_unscoped_target(codex_home, project_key)? {
-                    remove_project_resources(codex_home, project_key)
+                    remove_project_resources(codex_home, project_key, operations)
                 } else {
                     Err(invalid_data_error(format!(
                         "selected memory project has no reliable cwd: {project_key}"
-                    )))
+                    ))
+                    .into())
                 }
             }
-            None => remove_project_resources(codex_home, project_key),
-        };
+            None => remove_project_resources(codex_home, project_key, operations),
+        })();
         match sync_result {
             Ok(true) => {
                 synchronized_projects.push(project_key.to_string());
@@ -152,17 +175,30 @@ fn copy_resources(
                 project_key: project_key.to_string(),
                 message: format!("selected memory was not found: {project_key}"),
             }),
-            Err(err) => failures.push(MemoryImportFailure {
-                project_key: project_key.to_string(),
-                message: format!("failed to synchronize selected memory {project_key}: {err}"),
-            }),
+            Err(err) => {
+                workspace_changed |= err.workspace_changed;
+                if err.target_synchronized {
+                    synchronized_projects.push(project_key.to_string());
+                }
+                failures.push(MemoryImportFailure {
+                    project_key: project_key.to_string(),
+                    message: format!("failed to synchronize selected memory {project_key}: {err}"),
+                });
+            }
         }
     }
-    if !synchronized_projects.is_empty() {
+    if let Some(project_key) = synchronized_projects.first() {
         let instructions_path = extension_root(codex_home).join("instructions.md");
         if fs::read_to_string(&instructions_path).ok().as_deref() != Some(EXTENSION_INSTRUCTIONS) {
-            fs::write(instructions_path, EXTENSION_INSTRUCTIONS)?;
-            workspace_changed = true;
+            match operations.write(&instructions_path, EXTENSION_INSTRUCTIONS.as_bytes()) {
+                Ok(()) => workspace_changed = true,
+                Err(err) => failures.push(MemoryImportFailure {
+                    project_key: project_key.clone(),
+                    message: format!(
+                        "failed to update memory instructions after synchronizing {project_key}: {err}"
+                    ),
+                }),
+            }
         }
     }
     Ok(MemoryImportOutcome {
@@ -283,7 +319,8 @@ fn replace_project_resources(
     project_key: &str,
     project_cwd: &Path,
     memory_files: &[&ExternalMemoryFile],
-) -> io::Result<()> {
+    operations: &mut impl resource_sync::Operations,
+) -> Result<bool, resource_sync::SyncFailure> {
     let source_files = memory_files
         .iter()
         .map(|memory_file| {
@@ -292,34 +329,36 @@ fn replace_project_resources(
         })
         .collect::<io::Result<Vec<_>>>()?;
     let scope_content = project_scope_content(project_cwd)?;
-
-    remove_project_resources(codex_home, project_key)?;
     let target_root = resources_root(codex_home).join(project_key);
-    fs::create_dir_all(&target_root)?;
-    fs::write(target_root.join(PROJECT_SCOPE_FILE), scope_content)?;
-    for (relative_path, content) in source_files {
-        let target_path = target_root.join(relative_path);
-        let target_parent = target_path.parent().ok_or_else(|| {
-            invalid_data_error(format!(
-                "memory target path has no parent: {}",
-                target_path.display()
-            ))
-        })?;
-        fs::create_dir_all(target_parent)?;
-        fs::write(target_path, content)?;
-    }
-    Ok(())
+    resource_sync::replace(
+        &target_root,
+        |prepared, operations| {
+            fs::create_dir(prepared)?;
+            operations.write(&prepared.join(PROJECT_SCOPE_FILE), &scope_content)?;
+            for (relative_path, content) in source_files {
+                let target_path = prepared.join(relative_path);
+                let target_parent = target_path.parent().ok_or_else(|| {
+                    invalid_data_error(format!(
+                        "memory target path has no parent: {}",
+                        target_path.display()
+                    ))
+                })?;
+                fs::create_dir_all(target_parent)?;
+                operations.write(&target_path, &content)?;
+            }
+            Ok(())
+        },
+        operations,
+    )
 }
 
-fn remove_project_resources(codex_home: &Path, project_key: &str) -> io::Result<bool> {
+fn remove_project_resources(
+    codex_home: &Path,
+    project_key: &str,
+    operations: &mut impl resource_sync::Operations,
+) -> Result<bool, resource_sync::SyncFailure> {
     let target_root = resources_root(codex_home).join(project_key);
-    match fs::symlink_metadata(&target_root) {
-        Ok(metadata) if metadata.file_type().is_dir() => fs::remove_dir_all(&target_root)?,
-        Ok(_) => fs::remove_file(&target_root)?,
-        Err(err) if err.kind() == io::ErrorKind::NotFound => return Ok(false),
-        Err(err) => return Err(err),
-    }
-    Ok(true)
+    resource_sync::remove(&target_root, operations)
 }
 
 fn collect_relative_paths(
@@ -378,3 +417,7 @@ fn invalid_data_error(message: impl Into<String>) -> io::Error {
 #[cfg(test)]
 #[path = "memory_import_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "memory_import_sync_tests.rs"]
+mod sync_tests;

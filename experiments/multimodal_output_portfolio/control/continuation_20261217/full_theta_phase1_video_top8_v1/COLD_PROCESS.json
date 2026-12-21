@@ -1,0 +1,191 @@
+{
+  "schema": "video-top8-three-endpoint-cold-process.v1",
+  "prepared_only": true,
+  "author_execution_calls": 0,
+  "ROOT_unique_launcher": true,
+  "execution_binding_complete": false,
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-cold-v1",
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-cold-v1/actual_one",
+  "source": {
+    "git_blob": "64a56e64e59de545866ac020e0a4a07e8085556d",
+    "bytes": 78846,
+    "sha256": "531cbf194945f230afd9798f93ab98b21c6c1093199ffa5cdb975cbb9000c3f3",
+    "normal_create_fullfetch": true
+  },
+  "input_template": {
+    "git_blob": "896cf50a188587cc472f008d2b3aa8aa72ae445a",
+    "bytes": 9106,
+    "sha256": "e87589189d50b264f6258e2ad7b6d34cd7215f91ae459608cd805c5e9f6069ba",
+    "normal_create_fullfetch": true
+  },
+  "producer_input": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1/INPUT.json",
+    "git_blob": "623fd7c432c362a28dd60fb17f60f9668a85ec99",
+    "bytes": 38543,
+    "sha256": "205ed7f914e2e513f615923f4dd7b1e0de3625b92717bb5359990650531960f8",
+    "normal_create_fullfetch": true
+  },
+  "actual_input": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-cold-v1/INPUT.json",
+    "bytes": null,
+    "sha256": null,
+    "git_blob": null
+  },
+  "bootstrap": {
+    "git_blob": "f60fa4c7f8653e94f7891722879103863c0c8098",
+    "bytes": 3882,
+    "sha256": "bfadf08469559f3e34b01354327fe3982b14e5f23d49f10b1589020568d18f8f",
+    "normal_create_fullfetch": true
+  },
+  "budget": {
+    "work_cpu_seconds": 90,
+    "work_wall_seconds": 140,
+    "publication_cpu_deadline": 99,
+    "publication_wall_deadline": 150,
+    "rlimit_cpu_soft": 99,
+    "rlimit_cpu_hard": 100,
+    "service_runtime_max_seconds": 155,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "cpu_affinity": [
+      5
+    ],
+    "nice": 15,
+    "file_cap_bytes": 8388608,
+    "total_output_cap_bytes": 134217728,
+    "source_file_cap_bytes": 131072,
+    "instrumented_read_bytes": 268435456,
+    "instrumented_read_calls": 1024,
+    "bank_helper_extra_read_bytes_bound": 3579054,
+    "no_rlimit_as_override": true
+  },
+  "allowed_concrete_binding_fields": [
+    "execution_binding_complete",
+    "producer_actual.job_id",
+    "producer_actual.terminal.bytes",
+    "producer_actual.terminal.sha256",
+    "producer_actual.terminal.git_blob",
+    "producer_actual.manifest.bytes",
+    "producer_actual.manifest.sha256",
+    "producer_actual.manifest.git_blob",
+    "producer_actual.result.bytes",
+    "producer_actual.result.sha256",
+    "producer_actual.result.git_blob"
+  ],
+  "binding_steps": [
+    "Require complete actual new producer terminal/result/manifest; preserve failure instead of inventing a cold run when incomplete",
+    "Change only the 11 INPUT fields listed by the frozen template; keep producer root/source/menu/gates unchanged",
+    "Freeze full concrete INPUT bytes/SHA/Git; stage original actual terminal bytes in the exact new cold input path",
+    "Fill actual_input and last three request argv values with its bytes/SHA and original producer job id; record a separate immutable concrete PROCESS",
+    "ROOT verifies all12 complete cold sources and producer INPUT/source identities, then launches once. Read-only producer artifacts are never rewritten."
+  ],
+  "fixed_work": {
+    "train_contexts": 8,
+    "endpoint_labels": [
+      "lambda_1",
+      "lambda_1_2",
+      "lambda_1_4"
+    ],
+    "law_names": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "profile_names": [
+      "mean",
+      "recursive_mean_variance",
+      "implicit_cubic_q8over9"
+    ],
+    "cold_checkpoints": 3,
+    "cold_trees": 24,
+    "model_initial": 24,
+    "model_advance": 192,
+    "model_policy": 216,
+    "model_head": 1824,
+    "codec_emit": 1824,
+    "codec_decode_generated": 1824,
+    "codec_feedback": 1824,
+    "codec_quality": 1824,
+    "train_input_target_decodes": 64,
+    "text_payload_checks": 456,
+    "prior_text_bytes_comparisons": 152,
+    "quality_positions": 288,
+    "candidate_parameter_words": 2481369,
+    "exact_total_radius_comparisons": 3,
+    "original_kappa_changes": 0,
+    "heldout_contexts": 0,
+    "gradient_calls": 0,
+    "new_solver_calls": 0,
+    "new_norm_kernel_calls": 0,
+    "new_Gram_contractions": 0,
+    "objective_training_arms": 0,
+    "candidate_generations": 0,
+    "automatic_retries": 0,
+    "sparse_basis_columns_metadata": 48,
+    "selected_video_support_words": 816,
+    "nonupdated_word_ranges_per_candidate_at_most": 817,
+    "invariance_contexts": 24,
+    "invariance_payload_positions": 1824,
+    "invariance_nonvideo_positions": 1368,
+    "invariance_first_feedback_positions": 192,
+    "invariance_state_actor_positions": 216,
+    "invariance_leaf_mass_pairs": 5256,
+    "modality_names": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "additional_gradient_or_codec_calls": 0
+  },
+  "scope": "Clean process reloads every candidate, all24 actual trees, three complete rational assessments and original96 gates each. It separately checks all nonupdated parameter bytes against full93 and compares entire invariance reports. Quarter alone supplies filter H/S. No model gradients, nullspace, basis normalization, Gram, coefficient optimization, or direction construction are replayed. Top8 geometry assertions are identity-only; original VJP/Gram/LP derivation remains separate.",
+  "prior_normal_source": "4e3125b3c2c93ff5304b9a9964b9e57a318be47a",
+  "prior_normal_result": "73fb4dc5dfbcf3c4a3d5e4f39987aabbe61d412f",
+  "prior_measured_reads": {
+    "scope": "Prior normal R4-v2 cold preserves complete actual byte comparisons; timing is historical, not a future guarantee.",
+    "ROOT_acceptance": {
+      "name": "PRIOR_ROOT_ACCEPTANCE",
+      "git_blob": "be30f6a938153a0776efc098102c6dda0fb11b5c",
+      "bytes": 1915,
+      "sha256": "b6fa7d4d232ff12050c669601a103c07f15c6d8c3820c192a7fff0dc179e5c8f",
+      "normal_fullfetch": true
+    },
+    "CPU_seconds": 68.280789,
+    "wall_seconds": 80.68643562076613,
+    "not_recalculated_in_author_preparation": true
+  },
+  "prior_timing_is_not_future_guarantee": true,
+  "producer_budget_is_separate": true,
+  "automatic_dispatch_after_producer": false,
+  "thetaF_label": null,
+  "all_actual_outputs_still_unbound": true,
+  "new_read_cost": "One complete FRESH_BASIS_AND_MATRIX report and ANCHORED_PROPOSAL report are read as data; all three new invariance reports are rebuilt and compared. Explicit same 256MiB/1024 instrumented-read cap and 90CPU/140wall work limits remain enforced; exhaustion stays incomplete.",
+  "geometry_scope": "Only metadata equality binds the top8 declaration across producer INPUT, basis report, composition report and parent exact model check. No coefficient/norm/Gram/weakdual reexecution is added. All original parameter/media/quality/filter gates remain the same.",
+  "request_template": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,pathlib,json,subprocess,re,hashlib,stat\nos.umask(0o077)\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-cold-v1\")\nsource=root/\"source\"/\"verify_cold_endpoints.py\";inputs=root/\"INPUT.json\"\ndef check(p,size,digest):\n s=p.lstat();assert p.resolve()==p and stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size==size\n b=p.read_bytes();t=p.lstat();assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns)\n assert len(b)==size and hashlib.sha256(b).hexdigest()==digest\n return b\nassert len(sys.argv)==4 and sys.argv[1].isdigit() and re.fullmatch(\"[0-9a-f]{64}\",sys.argv[2]) and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",sys.argv[3])\ncheck(source,78846,\"531cbf194945f230afd9798f93ab98b21c6c1093199ffa5cdb975cbb9000c3f3\")\nassert 0<int(sys.argv[1])<=65536\ncfg=json.loads(check(inputs,int(sys.argv[1]),sys.argv[2]))\nassert cfg[\"execution_binding_complete\"] is True and cfg[\"producer_actual\"][\"job_id\"]==sys.argv[3]\nassert not (root/\"actual_one\").exists() and not (root/\"ROOT_BOOTSTRAP.json\").exists() and not (root/\"tmp\").exists()\nfor p in cfg[\"sources\"].values():check(pathlib.Path(p[\"path\"]),p[\"bytes\"],p[\"sha256\"])\nrows=[line[3:] for line in pathlib.Path(\"/proc/self/cgroup\").read_text().splitlines() if line.startswith(\"0::\")];assert len(rows)==1\ncg=pathlib.Path(\"/sys/fs/cgroup\")/rows[0].lstrip(\"/\");unit=cg.name\nassert unit.startswith(\"hepta-runtime-job-\") and unit.endswith(\".service\") and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",unit[len(\"hepta-runtime-job-\"):-len(\".service\")])\nassert 5 in os.sched_getaffinity(0)\nassert (cg/\"memory.max\").read_text().strip()==\"1073741824\" and (cg/\"cpu.max\").read_text().strip()==\"100000 100000\"\nchange=subprocess.run([\"/usr/bin/systemctl\",\"--user\",\"set-property\",\"--runtime\",unit,\"MemorySwapMax=0\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)\nassert len(change.stdout)<=4096 and len(change.stderr)<=4096\nif change.returncode:\n print(json.dumps({\"carrier_setup_failure\":True,\"returncode\":change.returncode,\"stdout\":change.stdout.decode(),\"stderr\":change.stderr.decode()},sort_keys=True),flush=True)\n raise SystemExit(1)\nos.sched_setaffinity(0,{5})\nlimits={n:(cg/n).read_text().strip() for n in (\"memory.max\",\"memory.swap.max\",\"cpu.max\")}\nassert limits=={\"memory.max\":\"1073741824\",\"memory.swap.max\":\"0\",\"cpu.max\":\"100000 100000\"}\nassert os.sched_getaffinity(0)=={5} and os.getpriority(os.PRIO_PROCESS,0)==15\n(root/\"tmp\").mkdir(exist_ok=False)\nfor k in (\"ATEN_CPU_CAPABILITY\",\"DNNL_DEFAULT_FPMATH_MODE\",\"MKL_CBWR\",\"MKL_DEBUG_CPU_TYPE\",\"ONEDNN_DEFAULT_FPMATH_MODE\",\"LD_LIBRARY_PATH\",\"LD_PRELOAD\",\"PYTHONPATH\",\"PYTHONHOME\"):os.environ.pop(k,None)\nexe=\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\"\nos.environ.update(TMPDIR=str(root/\"tmp\"),PATH=str(pathlib.Path(exe).parent)+\":/usr/bin:/bin\",PYTHONNOUSERSITE=\"1\",PYTHONDONTWRITEBYTECODE=\"1\",OMP_NUM_THREADS=\"1\",MKL_NUM_THREADS=\"1\",OPENBLAS_NUM_THREADS=\"1\",NUMEXPR_NUM_THREADS=\"1\",VECLIB_MAXIMUM_THREADS=\"1\")\nrecord={\"schema\":\"root-direct-H-video-top8-cold-bootstrap-v1\",\"frozen_input_template_sha256\":\"e87589189d50b264f6258e2ad7b6d34cd7215f91ae459608cd805c5e9f6069ba\",\"input_sha256\":sys.argv[2],\"source_sha256\":\"531cbf194945f230afd9798f93ab98b21c6c1093199ffa5cdb975cbb9000c3f3\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[5],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"changes_only_own_new_H_unit\":True,\"H_supervisor_timeout_seconds\":155,\"systemd_RuntimeMaxSec_set\":False,\"scientific_child_processes_maximum\":0,\"whole_unit_CPU_charged_by_science\":True,\"old_units_modified\":False}\nwith (root/\"ROOT_BOOTSTRAP.json\").open(\"x\") as f:json.dump(record,f,sort_keys=True)\nprint(json.dumps(record,sort_keys=True),flush=True)\nos.chdir(root)\nos.execv(exe,[exe,\"-I\",\"-B\",\"-u\",str(source),\"--input\",str(inputs),\"--input-sha256\",sys.argv[2]])\n",
+      "<CONCRETE_INPUT_BYTES>",
+      "<CONCRETE_INPUT_SHA256>",
+      "<PRODUCER_JOB_ID>"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-cold-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "XDG_RUNTIME_DIR": "/run/user/1000"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 155,
+    "idempotency_key": "ndu-full-theta-phase1-video-top8-cold-direct-H-v1",
+    "stdin": ""
+  },
+  "request_template_bytes": 4582
+}

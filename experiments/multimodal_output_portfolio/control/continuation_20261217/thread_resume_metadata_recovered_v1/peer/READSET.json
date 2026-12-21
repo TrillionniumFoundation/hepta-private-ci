@@ -1,0 +1,454 @@
+{
+  "schema": "f61-independent-static-readset-v1",
+  "reviewer": "T /root/torch_finalize_v3",
+  "author": "P /root/promise_finalize_v3",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "current_main_equivalence_not_assumed": true,
+  "author_delivery": {
+    "bytes": 14736,
+    "sha256": "699c2d5a60a74b99c1b9d07d5283d138cb9b1dacfd835fbed2ee4e6a24fff2cf",
+    "git_blob": "305e03fd1627deeb0ce8f0a8c955353f5956a8ff",
+    "full_semantic_read": true
+  },
+  "author_payloads": [
+    {
+      "name": "original/thread_processor.rs",
+      "bytes": 256029,
+      "sha256": "5f5b9fa95d4b82687daf420a0aafdbc45220e77945855b67b7bec9f4aefc6bda",
+      "git_blob": "2f83785c7482139a77e9b8de823e41d8357ecceb",
+      "content_lines": 6535,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "semantic_scope": "All old hunk text; exact complete forward/reverse correspondence; unchanged affected functions byte-compared. Not full-module semantic review."
+    },
+    {
+      "name": "original/thread_processor_tests.rs",
+      "bytes": 57748,
+      "sha256": "a0c7bb26dbc8f6b51ac98702976f642187c235353fd592b355c9009e0ec22337",
+      "git_blob": "5c060234aadd78876fdda30305b9d6e0fe0f9b76",
+      "content_lines": 1583,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          790,
+          1085
+        ]
+      ],
+      "semantic_scope": "Existing resume overrides, persisted-model merge, missing values and nearby fixture context; complete blob identity protected."
+    },
+    {
+      "name": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "content_lines": 322,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          1,
+          322
+        ]
+      ],
+      "full_semantic_read": true
+    },
+    {
+      "name": "proposed/thread_processor.rs",
+      "bytes": 256518,
+      "sha256": "85a3806abe86eba8fff03382190ea5af49bc89898a87ac6e64343e3670567fc7",
+      "git_blob": "9c1abbf5c5c1c5ebe50f12c3989641a50c41e642",
+      "content_lines": 6552,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          270,
+          425
+        ],
+        [
+          690,
+          755
+        ],
+        [
+          3830,
+          4490
+        ],
+        [
+          4491,
+          4660
+        ],
+        [
+          6540,
+          6552
+        ]
+      ],
+      "semantic_scope": "Affected complete cold-resume caller and helper; original fence/owner/running-branch boundaries; imports and module wiring. Not all 6552 lines."
+    },
+    {
+      "name": "proposed/thread_processor_resume_metadata_tests.rs",
+      "bytes": 5504,
+      "sha256": "fa8fff2f8d2366f28eb7434270a77f3fc49920df6d58a50dddac7fd86012fa7e",
+      "git_blob": "e5b50a5e184f403b0b685c1926e7ec56e35d6699",
+      "content_lines": 162,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          1,
+          162
+        ]
+      ],
+      "full_semantic_read": true
+    },
+    {
+      "name": "PATCH.diff",
+      "bytes": 9421,
+      "sha256": "2c945744884c36e8934cd6379c9db4c860e4fc5799cc8258b88694e744c9914f",
+      "git_blob": "4506009b500b16daa5a0af3d84e46d292eca330d",
+      "content_lines": 256,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "full_semantic_read": true,
+      "all_hunks": 7
+    },
+    {
+      "name": "TARGETS.json",
+      "bytes": 2391,
+      "sha256": "b996b05fdeee10bbc28bd3e024885cff30a0311cb6f5b657b62ec0272bc6fd8a",
+      "git_blob": "6c49e4b31e8a52de20a9b40ab50613a4dbed1621",
+      "content_lines": 69,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "full_semantic_read": true
+    },
+    {
+      "name": "TEST_MATRIX.json",
+      "bytes": 2192,
+      "sha256": "c6ab79ef6332e1ccc21cf02952d6b9631b8d9b425671b00d2eae45ceaaad3a50",
+      "git_blob": "31293432021355f6e386dfdd2ef4d1a1824dd18e",
+      "content_lines": 45,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "full_semantic_read": true
+    },
+    {
+      "name": "READSET.json",
+      "bytes": 20221,
+      "sha256": "77b18d5f06d9f234dc687c9d43d4249ad51ae306ab4c8665dae81d69d1a33230",
+      "git_blob": "362d5d109506e8de1aed901242c5b7d29fb34d94",
+      "content_lines": 465,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "full_semantic_read": true,
+      "author_credit_not_reused_as_independent_read": true
+    },
+    {
+      "name": "REVIEW_ZH.md",
+      "bytes": 4389,
+      "sha256": "badf09f655bcc842c2894d5a3768985cf3a8a57699be68fb45d462be38e9b6aa",
+      "git_blob": "517682732f1d4850fb78ca3e847469c5b303fa97",
+      "content_lines": 33,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "full_semantic_read": true
+    },
+    {
+      "name": "GATE.json",
+      "bytes": 4426,
+      "sha256": "ae45447dfd09b25014b1823285346513fe1e055f4e9b75a9f9ddc21e26e673d9",
+      "git_blob": "255ed17aead6a0abfb04a3bea67fb9cd64741418",
+      "content_lines": 130,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "full_semantic_read": true
+    },
+    {
+      "name": "verify_static.js",
+      "bytes": 9036,
+      "sha256": "d2e1bc968bac5876987a500b3b5273887e228a1746cabf97abb448da70c5e452",
+      "git_blob": "1679a647222c99d92de101d5f5cd14c7725e75f6",
+      "content_lines": 45,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "identity_only": true,
+      "not_executed": true
+    },
+    {
+      "name": "METADATA_INPUT.json",
+      "bytes": 2686,
+      "sha256": "884c62aa8d841bed41cfb824f147436af72ed40d374161b799f3d37cfa96a4d3",
+      "git_blob": "2cbbb7452ef462e7a2eef1c97e4dd546cca57d94",
+      "content_lines": 71,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "identity_only": true
+    },
+    {
+      "name": "METADATA_RESULT.json",
+      "bytes": 921,
+      "sha256": "e95982f7eb208800dd70968b523c6aa048b27cc77463ad09a924e3f04c883c2a",
+      "git_blob": "9600eb462cf7aca378e2d9cb4471aebfffa64c8d",
+      "content_lines": 23,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "full_semantic_read": true,
+      "author_checks_not_counted_as_T_checks": true
+    },
+    {
+      "name": "STATIC_HISTORY.json",
+      "bytes": 1351,
+      "sha256": "77460701933696ab255a958d0394d1da523e0fd08c0d5542606092514c57fef8",
+      "git_blob": "69614d1d99a4be722d1467ad2eb72597e579fd29",
+      "content_lines": 30,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "full_semantic_read": true
+    },
+    {
+      "name": "IMMUTABLE_PUBLICATION.json",
+      "bytes": 5852,
+      "sha256": "a8f0ad4ffb3972bf33dbbc6ef48520e1f6d02b4eb72d79607cb23e61cefb11ad",
+      "git_blob": "42ac5189731a30a80129c67c05d808299487ba4d",
+      "content_lines": 167,
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "identity_only": true
+    }
+  ],
+  "context": [
+    {
+      "path": "codex-rs/state/src/runtime.rs",
+      "bytes": 24041,
+      "sha256": "7057978960d951ec6cb4307d742279d93cc9cef49135aae97b59e7e0488d7581",
+      "git_blob": "1bd697a15fcdbf3dd01e30e293c06368d502ced8",
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          1,
+          110
+        ],
+        [
+          235,
+          335
+        ]
+      ],
+      "scope": "Only indicated semantic ranges; complete blob bytes identity verified."
+    },
+    {
+      "path": "codex-rs/state/src/lib.rs",
+      "bytes": 5201,
+      "sha256": "4086c454f01bebfee217815746e362dc9c46a687f11da54d1b66925f6246bebd",
+      "git_blob": "a2cad4db8956b61582cc73c2ba8046baa2630374",
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          1,
+          135
+        ]
+      ],
+      "scope": "Only indicated semantic ranges; complete blob bytes identity verified."
+    },
+    {
+      "path": "codex-rs/app-server/Cargo.toml",
+      "bytes": 4967,
+      "sha256": "81427c59f6eacf13fbe6aeb5912ca22d59df5f836d784df0cc133430eb65989a",
+      "git_blob": "a92fd4f858653c780ee6376cfc323ce852f7c7b4",
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          1,
+          153
+        ]
+      ],
+      "scope": "Only indicated semantic ranges; complete blob bytes identity verified."
+    },
+    {
+      "path": "codex-rs/app-server/BUILD.bazel",
+      "bytes": 1749,
+      "sha256": "90d48767f8244f34a0fa25b0825a92d4b6c8746620ffc34cb325e97c0f76affd",
+      "git_blob": "10ff1129e59918c0b0b4e046982d72d36d4a9d00",
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          1,
+          50
+        ]
+      ],
+      "scope": "Only indicated semantic ranges; complete blob bytes identity verified."
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors.rs",
+      "bytes": 34073,
+      "sha256": "7fe14245e77ec7073d7330b4d511f72d2a2ff60145d252204337c625300e5502",
+      "git_blob": "991a1f91b5c23248024b3fa0959ff41a0825d387",
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          636,
+          695
+        ]
+      ],
+      "scope": "Only indicated semantic ranges; complete blob bytes identity verified."
+    },
+    {
+      "path": "codex-rs/rollout/src/state_db.rs",
+      "bytes": 24770,
+      "sha256": "0d98379fc9f538015912791de99e0982a5f8eef43be6ba87773375e842f3d76d",
+      "git_blob": "321096849e99c94a3d7c72d304fefb217f26b7b2",
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "scope": "Only indicated semantic ranges; complete blob bytes identity verified."
+    },
+    {
+      "path": "codex-rs/state/src/sqlite.rs",
+      "bytes": 16455,
+      "sha256": "4ff52d83222048daac4ec9257f579a3f8fa9571a365c010611c045a5b001740e",
+      "git_blob": "5c879dc660f2470c0dd6d0e24bc38ebde4e2e6aa",
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          115,
+          155
+        ]
+      ],
+      "scope": "Only indicated semantic ranges; complete blob bytes identity verified."
+    },
+    {
+      "path": "codex-rs/state/src/runtime/threads.rs",
+      "bytes": 127891,
+      "sha256": "c8f11646513ac2de2210174fdc2bb802b6b31c6064b894cc3cddc7d552b03158",
+      "git_blob": "4ed89c1e84c79fae6c10d0a1cd095d6d995fdc53",
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          1,
+          75
+        ],
+        [
+          585,
+          665
+        ]
+      ],
+      "scope": "Only indicated semantic ranges; complete blob bytes identity verified."
+    },
+    {
+      "path": "codex-rs/app-server/src/error_code.rs",
+      "bytes": 1078,
+      "sha256": "5efbebcdb63c55e5bf71db70aa31f9a1c60ae88af7dd9e799b6b659d8b34ddbe",
+      "git_blob": "48e401f7bcfc80d4a959a4fe7aa4db833806cc66",
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          1,
+          32
+        ]
+      ],
+      "scope": "Only indicated semantic ranges; complete blob bytes identity verified."
+    },
+    {
+      "path": "codex-rs/state/src/model/thread_metadata.rs",
+      "bytes": 29891,
+      "sha256": "171bf635dae9bc23e4c50f9a82c409a8782dcee36c259ff0f7efa56753548121",
+      "git_blob": "b487e983b4ea8a84099d9f74b86d2b0d5445ca3e",
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          116,
+          302
+        ]
+      ],
+      "scope": "Only indicated semantic ranges; complete blob bytes identity verified."
+    },
+    {
+      "path": "defs.bzl",
+      "bytes": 35262,
+      "sha256": "e50295ae5155e5ec28ae102edb7aa3b054dde494e6332e7a2e551862de1cf813",
+      "git_blob": "2192bc6d945bf42bf02393d4d196ab0817760226",
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          320,
+          439
+        ]
+      ],
+      "scope": "Only indicated semantic ranges; complete blob bytes identity verified."
+    },
+    {
+      "path": "justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          1,
+          103
+        ],
+        [
+          138,
+          165
+        ]
+      ],
+      "scope": "Only indicated semantic ranges; complete blob bytes identity verified."
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+      "normal_fullfetch": true,
+      "identity_verified": true,
+      "ranges": [
+        [
+          1,
+          276
+        ]
+      ],
+      "scope": "Only indicated semantic ranges; complete blob bytes identity verified."
+    }
+  ],
+  "complete_patch": {
+    "files": 2,
+    "hunks": 7,
+    "production_added": 31,
+    "production_removed": 14,
+    "new_test_lines": 162,
+    "forward_and_reverse_full_text_equal": true
+  },
+  "execution": {
+    "ordinary_text_metadata_only": true,
+    "author_verifier_executed": false,
+    "Rust_SQL_AST_import_tests_compile_H_process_science_ref_worktree": 0
+  },
+  "local_exact": false,
+  "local_files_written": 0,
+  "limitations": [
+    "A full fetch is not full-file semantic credit.",
+    "No current checkout or new-path absence check performed; ROOT must match exact preimage.",
+    "No public resume integration or no-runtime-created dynamic assertion.",
+    "Previous running-idle shutdown/remove can occur before the new cold metadata read; this earlier behavior is unchanged."
+  ]
+}

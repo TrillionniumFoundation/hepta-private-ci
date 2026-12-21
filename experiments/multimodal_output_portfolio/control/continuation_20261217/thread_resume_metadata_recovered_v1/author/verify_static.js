@@ -1,0 +1,45 @@
+function verifyF61(I,pinText){
+ let checks=0;
+ function need(v,m){checks++;if(!v)throw Error(m);}
+ function eq(a,b,m){need(a===b,m);}
+ const K=["bytes","sha256","git_blob"],L=s=>s.match(/[^\n]*\n|[^\n]+$/g)||[];
+ function pin(x,label){need(x&&typeof x.content==="string",label+" complete text");const p=pinText(x.content);for(const k of K)eq(p[k],x[k],label+" "+k);eq(x.normal_fullfetch,true,label+" normal fullfetch");return x.content;}
+ for(const[n,x]of Object.entries(I.objects))pin(x,n);
+ const source=I.objects.production_original.content,post=I.objects.production_post.content,test=I.objects.tests_post.content,patch=I.objects.patch.content;
+ const targets=JSON.parse(I.objects.targets.content);eq(targets.target_count,2,"two targets");eq(targets.manifest_changes,false,"no manifest change");eq(targets.lock_changes,false,"no lock change");eq(targets.public_API_changes,false,"no public API change");
+ const catalog=JSON.parse(I.catalog.content);pin(I.catalog,"catalog");eq(catalog.commit,"9b849ab60cb26677831b3fcac409317093e9585e","fixed source");eq(catalog.root_tree,"87bc796d1993c52fb13ebd1a45edd7b0cc446af2","fixed tree");
+ const cat=new Map(catalog.entries.filter(x=>x.type==="blob").map(x=>[x.path,x]));
+ const byPath=new Map([[targets.targets[0].path,{old:source,new:post}],[targets.targets[1].path,{old:"",new:test}]]);
+ for(const t of targets.targets){const f=byPath.get(t.path);need(f,"target path");const np=pinText(f.new);for(const k of K)eq(np[k],t.postimage[k],"target postimage");const c=cat.get(t.path);if(t.preimage){need(c,"preimage exists");const op=pinText(f.old);eq(c.sha,op.git_blob,"fixed blob");eq(c.size,op.bytes,"fixed size");for(const k of K)eq(op[k],t.preimage[k],"preimage manifest");}else{need(!c,"new path absent");eq(t.status,"new","new status");}}
+ const parsed=[];let file=null,h=null;
+ for(const line of L(patch)){
+  if(line.startsWith("diff --git ")){const m=/^diff --git a\/(\S+) b\/(\S+)\n$/.exec(line);need(m,"patch file header");eq(m[1],m[2],"path match");file={path:m[1],hunks:[]};parsed.push(file);h=null;continue;}
+  if(line.startsWith("@@ ")){need(file,"hunk file");const m=/^@@ -(\d+),(\d+) \+(\d+),(\d+) @@\n$/.exec(line);need(m,"hunk header");h={a:Number(m[1]),an:Number(m[2]),b:Number(m[3]),bn:Number(m[4]),body:[]};file.hunks.push(h);continue;}
+  if(h){need([" ","+","-"].includes(line[0]),"hunk line prefix");h.body.push(line);}else need(/^(index |--- |\+\+\+ |new file mode )/.test(line),"patch file metadata");
+ }
+ eq(parsed.length,2,"two patch files");eq(new Set(parsed.map(x=>x.path)).size,2,"unique patch paths");
+ let added=0,removed=0,hunkCount=0;
+ function apply(text,hs,reverse){const ls=L(text);let cur=0,out="";for(const v of hs){hunkCount+=reverse?0:1;const start=(reverse?v.b:v.a);const offset=start===0?0:start-1;need(offset>=cur&&offset<=ls.length,"hunk position");out+=ls.slice(cur,offset).join("");cur=offset;let oldN=0,newN=0;for(const row of v.body){const k=row[0],s=row.slice(1);if(k!="+")oldN++;if(k!="-")newN++;if(k===" "||(reverse?k==="+":k==="-"))eq(ls[cur++],s,"patch exact preimage line");if(k===" "||(reverse?k==="-":k==="+"))out+=s;}eq(oldN,v.an,"old hunk count");eq(newN,v.bn,"new hunk count");}return out+ls.slice(cur).join("");}
+ for(const f of parsed){const v=byPath.get(f.path);need(v,"patch allowed target");eq(apply(v.old,f.hunks,false),v.new,"forward exact");eq(apply(v.new,f.hunks,true),v.old,"reverse exact");for(const h of f.hunks)for(const r of h.body){if(r[0]==="+")added++;if(r[0]==="-")removed++;}}
+ eq(hunkCount,7,"seven hunks");eq(added,193,"193 added incl tests");eq(removed,14,"14 removed");
+ function between(s,a,b){const x=s.indexOf(a);need(x>=0,"section starts");const y=s.indexOf(b,x+a.length);need(y>=0,"section ends");return s.slice(x,y);}
+ eq(between(source,"fn merge_persisted_resume_metadata(","fn normalize_thread_list_cwd_filters("),between(post,"fn merge_persisted_resume_metadata(","fn normalize_thread_list_cwd_filters("),"merge unchanged");
+ eq(between(source,"        let mut persisted_runtime_environment = None;","        let persisted_metadata = if let Some(state_db_ctx)"),between(post,"        let mut persisted_runtime_environment = None;","        let persisted_metadata = read_persisted_resume_metadata("),"permissions/settings unchanged");
+ eq(between(source,"    async fn thread_resume_fence_error(","    async fn thread_resume_inner("),between(post,"    async fn thread_resume_fence_error(","    async fn thread_resume_inner("),"fence unchanged");
+ eq(between(source,"        // Parent-owned V2 children must resume through their owner,","        let history_cwd = thread_history.session_cwd();"),between(post,"        // Parent-owned V2 children must resume through their owner,","        let history_cwd = thread_history.session_cwd();"),"owner route unchanged");
+ const method=between(post,"    async fn load_and_apply_persisted_resume_metadata(","    async fn resume_running_thread(");
+ need(method.includes("return Ok((None, None));"),"nonresumed absence");need(method.includes("self.state_db.as_ref(),"),"optional database passed");need(method.includes("        .await?;"),"read error propagated");need(!method.includes(".ok()"),"no collapse in method");need(method.includes("Ok((persisted_metadata, persisted_runtime_environment))"),"success retained");
+ const call="            .load_and_apply_persisted_resume_metadata(\n                &thread_history,\n                &mut request_overrides,\n                &mut typesafe_overrides,\n            )\n            .await?;";
+ need(post.includes(call),"caller exact question mark");const callAt=post.indexOf(call),cfgAt=post.indexOf("        // Resolve current policy before letting an earlier turn contribute workspace roots.",callAt),runtimeAt=post.indexOf(".resume_thread_with_history_and_environments(",cfgAt);need(callAt<cfgAt&&cfgAt<runtimeAt,"static stop before config/runtime");
+ const reader=between(post,"async fn read_persisted_resume_metadata(","fn merge_persisted_resume_metadata(");need(reader.includes("return Ok(None);"),"optional absence");need(reader.includes("state_db.get_thread(thread_id).await.map_err"),"original read API");need(reader.includes("failed to read persisted resume metadata for thread {thread_id}: {error}"),"original error Display preserved");
+ need(post.includes('#[path = "thread_processor_resume_metadata_tests.rs"]\nmod thread_processor_resume_metadata_tests;'),"private module wired");
+ const names=[...test.matchAll(/#\[tokio::test\]\nasync fn ([a-z0-9_]+)\(/g)].map(x=>x[1]);eq(names.length,4,"four tests");eq(new Set(names).size,4,"unique tests");
+ need(test.includes("StateRuntime::init("),"real runtime init");need(test.includes("state_db.upsert_thread(&metadata).await?;"),"normal persisted row");need(test.includes("state_db.close().await;"),"normal close");need(test.includes("assert_eq!(persisted, expected);"),"whole metadata equality");need(test.includes("[Some(ReasoningEffort::High), None]"),"reasoning both");need(test.includes("let original_error = state_db"),"actual original error");need(test.includes("/*state_db*/ None"),"optional absence test");need(!test.includes("std::env::set_var")&&!test.includes("remove_file("),"no env/file failure injection");
+ eq(I.objects.protected_tests.git_blob,"5c060234aadd78876fdda30305b9d6e0fe0f9b76","old tests protected");need(!parsed.some(x=>x.path==="codex-rs/app-server/src/request_processors/thread_processor_tests.rs"),"old test file not edited");
+ eq(I.objects.AGENTS.git_blob,"faa57cc0db48123e1011f1eb47692cd3bbbcfc3a","root instructions");
+ const required=["codex-core","codex-protocol","codex-rollout","codex-state","codex-utils-absolute-path","codex-utils-time","serde_json","tempfile","tokio","pretty_assertions"];
+ for(const name of required)need(I.objects.cargo.content.includes(name+" = "),"existing dependency "+name);
+ need(I.objects.BUILD.content.includes('name = "app-server"'),"existing build target");need(I.objects.defs.content.includes('native.glob(["src/**/*.rs"]'),"new sibling included");
+ const ancestors=["AGENTS.md","codex-rs/AGENTS.md","codex-rs/app-server/AGENTS.md","codex-rs/app-server/src/AGENTS.md","codex-rs/app-server/src/request_processors/AGENTS.md"].filter(x=>cat.has(x));eq(JSON.stringify(ancestors),JSON.stringify(["AGENTS.md"]),"instruction ancestry");
+ return{schema:"f61-static-text-verification-result-v1",status:"normal",checks,targets:2,patch_hunks:7,added_lines:193,removed_lines:14,new_declared_test_functions:4,production_preimage:I.objects.production_original.git_blob,production_postimage:I.objects.production_post.git_blob,test_postimage:I.objects.tests_post.git_blob,patch:I.objects.patch.git_blob,preserved_old_tests:I.objects.protected_tests.git_blob,project_or_Rust_or_SQL_or_test_or_H_execution:0,ref_changes:0,whole_repo_new_coverage_credit:0,limits:["Only full text identities, reversible patch and declared source/control wiring are checked.","Rust types, actual migrations and test results require ROOT original gates.","No dynamic public resume error or no-runtime-creation claim."]};
+}

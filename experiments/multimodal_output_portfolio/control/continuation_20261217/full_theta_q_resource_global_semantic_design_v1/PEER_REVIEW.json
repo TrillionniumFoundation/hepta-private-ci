@@ -1,0 +1,39 @@
+# Common θF 两模块的有限独立静态复核
+
+## 身份、来源和范围
+
+这是此前已完成意见的不可变封存，本次没有重新运行模块或重做科学计算。独立阅读记录为：
+
+- contract_common_objectives.py：Git c183107e4330ce855214e621d86c8dd0c261bb2a；7398 B；SHA256 49b3b890ac2c827c16477f1caafb1dde34b498e8bf341fcb49d7b5a4047653cc；1–138行完整。
+- certify_target_objectives.py：Git 6cafc941a604090c9d45f2f365a381a0d461e135；8817 B；SHA256 1bfec7c02363cf82c37cd029e547bc8280686b73f09570a60c6ba6e69aa09a26；1–186行完整。
+
+两原件均由正常Git完整取回。范围仅这两件API的收缩/证书代数与调用边界；不是collector、solver、worker或完整研究包的全审。没有Python import、AST、函数求值、LP、模型/codec、H、项目测试或ref操作；全仓新增覆盖信用0。未发现这两件所述代数的新阻断。
+
+## 收缩必须保留同一坐标
+
+保存的quality身份和顺序，以及v与A使用的归一化protected basis代数是一致性的核心。相同维度或数组长度不能替代同一basis、scale和参数种子。调用方必须把实际已接收的A与同一个θF/seed、norm-source、basis、归一化scale绑定；把v和有符号d与相应真实collector产物绑定。
+
+这两件独立API并不重新证明外部对象全部来自同一采样、同一codec、同一参数或同一导入源。调用入口仍需验证原工件身份、行/列顺序及数量、protected坐标和实际加载源码身份，不能只验证一个INPUT文件的hash就认为模块和外部数组已绑定。
+
+## 弱对偶上界与符号
+
+对原表示的问题 A c ≥ d、||c||₁ ≤ 1，任何 z ≥ 0 都满足
+
+vᵀc = (v + Aᵀz)ᵀc − zᵀAc
+≤ ||v + Aᵀz||∞ − zᵀd。
+
+因此该证书不要求sum(z)≤1；那不是此L1 primal的条件。必须保留d原符号和实际原约束，不能取绝对值或改成另一目标。既有scaled numeric marginal到原尺度的转换、表示系数的精确检查和代码所做的zero-reference可行性判定，在所读范围内一致。
+
+证书是所保存表示的线性规划上界。它不证明参数更新后的实际hard codec/law满足全部非线性门，也不把局部目标系数自动变成全局递归NDU已取得的改进。
+
+## 仍由实际调用链承担的工作
+
+这两件没有实现solver调度、模型/codec评价、candidate应用或cold-validation launcher。不能由其存在宣布三臂实验已运行、共同θF已获得、真实候选可行或已采用。原96 signed约束、L1与指定video目标的接口需由上层按已冻结菜单逐项传入，不能在对偶证明外丢行。
+
+declared f64le数据经torch.frombuffer读取时还依赖实际平台字节序；应保留或显式验证既有little-endian平台准入。该限制是互操作/数据解释边界，不是对密码保护的分析。工件hash与实际执行模块/平台准入是不同检查。
+
+## 结论
+
+可按上述有限范围引用本独立静态意见。后继实施必须完成seed/A/v/d、basis/scale、导入源和平台的真实绑定，另行获得solver、实际forward与cold验收证据。作者metadata核对和本静态复核均不计为科学或项目测试通过。
+
+计划Library恢复路径：/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/common_theta_objective_two_module_peer_v1/REVIEW_ZH.md。本次只封正常Git不可变正文，未落本地文件。

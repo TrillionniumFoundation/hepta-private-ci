@@ -1,0 +1,30 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.cargo/bin/cargo",
+  "args": [
+    "build",
+    "--locked",
+    "--message-format=json-render-diagnostics",
+    "-p",
+    "codex-cli",
+    "--bin",
+    "codex"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-f60-agents-md-v1/repo/codex-rs",
+  "env": {
+    "PATH": "/home/qian-qi/HeptaRuntimeTasks/ndu-f57-rog-native-v1/inputs/nextest_v1:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/usr/local/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_TARGET_DIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-f57-rog-native-v1/build_cache",
+    "RUSTY_V8_ARCHIVE": "/home/qian-qi/HeptaRuntimeTasks/ndu-f57-rog-native-v1/inputs/v8/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+    "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/HeptaRuntimeTasks/ndu-f57-rog-native-v1/inputs/v8/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+  },
+  "cpu_quota_percent": 400,
+  "memory_max_bytes": 17179869184,
+  "nice": 15,
+  "timeout_seconds": 7200,
+  "idempotency_key": "ndu-f60-required-binary-build-1-v1",
+  "stdin": ""
+}

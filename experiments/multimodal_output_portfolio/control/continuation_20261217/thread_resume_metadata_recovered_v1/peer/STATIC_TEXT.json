@@ -1,0 +1,141 @@
+{
+  "schema": "f61-independent-static-text-result-v1",
+  "status": "normal",
+  "checks": 669,
+  "author_delivery": {
+    "bytes": 14736,
+    "sha256": "699c2d5a60a74b99c1b9d07d5283d138cb9b1dacfd835fbed2ee4e6a24fff2cf",
+    "git_blob": "305e03fd1627deeb0ce8f0a8c955353f5956a8ff"
+  },
+  "patch_files": [
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
+      "hunks": 6,
+      "added": 31,
+      "removed": 14
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor_resume_metadata_tests.rs",
+      "hunks": 1,
+      "added": 162,
+      "removed": 0
+    }
+  ],
+  "named_checks": [
+    "16 author payloads exact identities",
+    "author 661204 payload bytes",
+    "complete forward reconstruction codex-rs/app-server/src/request_processors/thread_processor.rs",
+    "complete reverse reconstruction codex-rs/app-server/src/request_processors/thread_processor.rs",
+    "complete forward reconstruction codex-rs/app-server/src/request_processors/thread_processor_resume_metadata_tests.rs",
+    "complete reverse reconstruction codex-rs/app-server/src/request_processors/thread_processor_resume_metadata_tests.rs",
+    "production 31 additions 14 removals 6 hunks",
+    "new tests 162 additions 1 hunk",
+    "unchanged persisted merge",
+    "unchanged explicit override predicate and following context",
+    "unchanged hard-delete lifecycle fence",
+    "unchanged complete running-thread branch",
+    "new helper unique definition",
+    "one load-and-apply definition one caller",
+    "propagating await before config",
+    "propagation before cold Core resume",
+    "four normal Tokio regression functions",
+    "new fixtures do not mutate env or remove/corrupt database",
+    "real init/upsert/get/close lifecycle fixture",
+    "new sibling private test wiring",
+    "TARGETS exact patch path set",
+    "old complete test file immutable outside patch",
+    "original required gate order and complete crate test",
+    "focused tests not replacement gate",
+    "existing Bazel full Rust source glob",
+    "original local nextest route preserved"
+  ],
+  "context_identity_pins": [
+    {
+      "path": "codex-rs/state/src/runtime.rs",
+      "bytes": 24041,
+      "sha256": "7057978960d951ec6cb4307d742279d93cc9cef49135aae97b59e7e0488d7581",
+      "git_blob": "1bd697a15fcdbf3dd01e30e293c06368d502ced8"
+    },
+    {
+      "path": "codex-rs/state/src/lib.rs",
+      "bytes": 5201,
+      "sha256": "4086c454f01bebfee217815746e362dc9c46a687f11da54d1b66925f6246bebd",
+      "git_blob": "a2cad4db8956b61582cc73c2ba8046baa2630374"
+    },
+    {
+      "path": "codex-rs/app-server/Cargo.toml",
+      "bytes": 4967,
+      "sha256": "81427c59f6eacf13fbe6aeb5912ca22d59df5f836d784df0cc133430eb65989a",
+      "git_blob": "a92fd4f858653c780ee6376cfc323ce852f7c7b4"
+    },
+    {
+      "path": "codex-rs/app-server/BUILD.bazel",
+      "bytes": 1749,
+      "sha256": "90d48767f8244f34a0fa25b0825a92d4b6c8746620ffc34cb325e97c0f76affd",
+      "git_blob": "10ff1129e59918c0b0b4e046982d72d36d4a9d00"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors.rs",
+      "bytes": 34073,
+      "sha256": "7fe14245e77ec7073d7330b4d511f72d2a2ff60145d252204337c625300e5502",
+      "git_blob": "991a1f91b5c23248024b3fa0959ff41a0825d387"
+    },
+    {
+      "path": "codex-rs/rollout/src/state_db.rs",
+      "bytes": 24770,
+      "sha256": "0d98379fc9f538015912791de99e0982a5f8eef43be6ba87773375e842f3d76d",
+      "git_blob": "321096849e99c94a3d7c72d304fefb217f26b7b2"
+    },
+    {
+      "path": "codex-rs/state/src/sqlite.rs",
+      "bytes": 16455,
+      "sha256": "4ff52d83222048daac4ec9257f579a3f8fa9571a365c010611c045a5b001740e",
+      "git_blob": "5c879dc660f2470c0dd6d0e24bc38ebde4e2e6aa"
+    },
+    {
+      "path": "codex-rs/state/src/runtime/threads.rs",
+      "bytes": 127891,
+      "sha256": "c8f11646513ac2de2210174fdc2bb802b6b31c6064b894cc3cddc7d552b03158",
+      "git_blob": "4ed89c1e84c79fae6c10d0a1cd095d6d995fdc53"
+    },
+    {
+      "path": "codex-rs/app-server/src/error_code.rs",
+      "bytes": 1078,
+      "sha256": "5efbebcdb63c55e5bf71db70aa31f9a1c60ae88af7dd9e799b6b659d8b34ddbe",
+      "git_blob": "48e401f7bcfc80d4a959a4fe7aa4db833806cc66"
+    },
+    {
+      "path": "codex-rs/state/src/model/thread_metadata.rs",
+      "bytes": 29891,
+      "sha256": "171bf635dae9bc23e4c50f9a82c409a8782dcee36c259ff0f7efa56753548121",
+      "git_blob": "b487e983b4ea8a84099d9f74b86d2b0d5445ca3e"
+    },
+    {
+      "path": "defs.bzl",
+      "bytes": 35262,
+      "sha256": "e50295ae5155e5ec28ae102edb7aa3b054dde494e6332e7a2e551862de1cf813",
+      "git_blob": "2192bc6d945bf42bf02393d4d196ab0817760226"
+    },
+    {
+      "path": "justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595"
+    }
+  ],
+  "history": [
+    "One independent ordinary-text verification call was aborted before dispatch by an incoming message; no verification result was created and no project operation occurred."
+  ],
+  "restrictions": {
+    "text_hash_JSON_and_reversible_patch_only": true,
+    "author_verifier_not_executed": true,
+    "Rust_SQL_import_AST_project_H_process_science_ref_worktree_execution": 0,
+    "production_full_module_semantic_review": false
+  }
+}

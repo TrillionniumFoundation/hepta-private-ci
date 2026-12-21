@@ -1,0 +1,237 @@
+{
+  "schema": "full-exact-line-delta.v1",
+  "old_lines": 808,
+  "new_lines": 853,
+  "hunk_count": 36,
+  "hunks": [
+    {
+      "old_start_line": 23,
+      "new_start_line": 23,
+      "removed": "SCHEMA = \"single-highs-ds-video-null-kappa-child.v1\"\n",
+      "added": "SCHEMA = \"single-highs-ds-video-top8-kappa-child.v1\"\nGEOMETRY = {\"kind\": \"sum_largest_absolute\", \"dimension\": 48, \"k\": 8,\n            \"old_L1_subset\": True, \"disjoint_basis_required\": True,\n            \"original_radius_multiplier\": 1}\n"
+    },
+    {
+      "old_start_line": 47,
+      "new_start_line": 50,
+      "removed": "    \"rational_multiply_terms\": 33747, \"solver_calls\": 1,\n",
+      "added": "    \"rational_multiply_terms\": 38792, \"solver_calls\": 1,\n"
+    },
+    {
+      "old_start_line": 55,
+      "new_start_line": 58,
+      "removed": "        \"sparse_basis_norm_products\": 0,\n        \"cleanup_part_words\": 0, \"rational_multiply_terms\": 0}\n",
+      "added": "        \"sparse_basis_norm_products\": 0, \"coefficient_norm_products\": 0,\n        \"cleanup_rational_divisions\": 0, \"cleanup_part_words\": 0, \"rational_multiply_terms\": 0}\n"
+    },
+    {
+      "old_start_line": 232,
+      "new_start_line": 235,
+      "removed": "    root = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2\")\n",
+      "added": "    root = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-top8-v1\")\n"
+    },
+    {
+      "old_start_line": 278,
+      "new_start_line": 281,
+      "removed": "    need(p[\"schema\"] == \"fresh-video-null-signed-kappa-LP-data.v1\",\n         \"new current anchored represented model\")\n",
+      "added": "    need(p[\"schema\"] == \"fresh-video-top8-signed-kappa-LP-data.v1\"\n         and p[\"coefficient_geometry\"] == GEOMETRY,\n         \"new top8 coefficient domain on the current represented model\")\n"
+    },
+    {
+      "old_start_line": 322,
+      "new_start_line": 326,
+      "removed": "        redundant = represented <= -magnitude\n",
+      "added": "        support = max(magnitude, sum(map(abs, a), F(0))/8)\n        redundant = represented <= -support\n"
+    },
+    {
+      "old_start_line": 324,
+      "new_start_line": 329,
+      "removed": "             == row[\"redundant_on_L1_ball_and_nonnegative_t\"], \"exact valid zero-row screening\")\n",
+      "added": "             == row[\"redundant_on_top8_ball_and_nonnegative_t\"], \"exact top8 zero-row screening\")\n"
+    },
+    {
+      "old_start_line": 326,
+      "new_start_line": 331,
+      "removed": "",
+      "added": "             and fraction(row[\"row_coefficient_top8_support_exact\"]) == support\n"
+    },
+    {
+      "old_start_line": 387,
+      "new_start_line": 393,
+      "removed": "    need(gamma_q >= bar_t0 and (bar_t0 == 0 or gamma_q < 2*bar_t0), \"new gamma from tbar0 only\")\n",
+      "added": "    need(gamma_q >= bar_t0 and (bar_t0 == 0 or gamma_q < 2*bar_t0), \"gamma from tbar0 only\")\n"
+    },
+    {
+      "old_start_line": 395,
+      "new_start_line": 401,
+      "removed": "            row, b = [0.0]*97, 0.0\n",
+      "added": "            row, b = [0.0]*98, 0.0\n"
+    },
+    {
+      "old_start_line": 399,
+      "new_start_line": 405,
+      "removed": "            row = list(aa) + [-v for v in aa] + [1.0]\n",
+      "added": "            row = list(aa) + [0.0]*49 + [1.0]\n"
+    },
+    {
+      "old_start_line": 402,
+      "new_start_line": 408,
+      "removed": "    for j in range(96):\n        row = [0.0]*97; row[j] = 1.0\n        raw_rows.append(row); rhs.append(0.0); labels.append([\"nonnegative_part\", j])\n    raw_rows.append([-1.0]*96+[0.0]); rhs.append(-1.0); labels.append([\"coefficient_l1\", 0])\n    raw_rows.append([0.0]*96+[1.0]); rhs.append(0.0); labels.append([\"tau_nonnegative\", 0])\n    raw_rows.append([0.0]*96+[-1.0]); rhs.append(-tau0); labels.append([\"tau_upper\", 0])\n    need(len(raw_rows) == len(rhs) == 195, \"fixed 195 solver row positions\")\n",
+      "added": "    for j in range(48):\n        row = [0.0]*98; row[48+j] = 1.0\n        raw_rows.append(row); rhs.append(0.0); labels.append([\"r_nonnegative\", j])\n    for j in range(48):\n        for sign in (-1.0, 1.0):\n            row = [0.0]*98\n            row[j], row[48+j], row[96] = sign, 1.0, 1.0\n            raw_rows.append(row); rhs.append(0.0)\n            labels.append([\"r_plus_s_minus_c\" if sign < 0 else \"r_plus_s_plus_c\", j])\n    row = [0.0]*98; row[96] = 1.0\n    raw_rows.append(row); rhs.append(0.0); labels.append([\"s_nonnegative\", 0])\n    raw_rows.append([0.0]*48+[-1.0]*48+[-8.0,0.0])\n    rhs.append(-1.0); labels.append([\"top8_budget\", 0])\n    raw_rows.append([0.0]*97+[1.0]); rhs.append(0.0); labels.append([\"tau_nonnegative\", 0])\n    raw_rows.append([0.0]*97+[-1.0]); rhs.append(-tau0); labels.append([\"tau_upper\", 0])\n    need(len(raw_rows) == len(rhs) == 244 and all(len(row) == 98 for row in raw_rows),\n         \"fixed 244 by 98 complete top8 system\")\n"
+    },
+    {
+      "old_start_line": 427,
+      "new_start_line": 443,
+      "removed": "    anchor = [F(0)]*96+[F.from_float(tau0)]\n    # Only the tau coordinate is nonzero; the exact anchor is checked in every row.\n    need(all(F.from_float(row[96])*anchor[96] >= F.from_float(b)\n             for row, b in zip(rows, right)), \"exact represented numerical anchor\")\n    report = {\"schema\": SCHEMA + \".system\", \"variables\": 97, \"rows\": 195,\n",
+      "added": "    anchor = [F(0)]*97+[F.from_float(tau0)]\n    need(all(F.from_float(row[97])*anchor[97] >= F.from_float(b)\n             for row, b in zip(rows, right)), \"exact complete top8 zero anchor\")\n    report = {\"schema\": SCHEMA + \".system\", \"variables\": 98, \"rows\": 244,\n"
+    },
+    {
+      "old_start_line": 443,
+      "new_start_line": 458,
+      "removed": "        \"variable_order\": \"u_plus[48],u_minus[48],tau\", \"scipy_bounds\": \"97 copies of (None,None)\",\n        \"objective_f64_hex\": words([0.0]*96+[1.0]),\n",
+      "added": "        \"variable_order\": \"c[48],r[48],s,tau\", \"scipy_bounds\": \"98 copies of (None,None)\",\n        \"objective_f64_hex\": words([0.0]*97+[1.0]),\n"
+    },
+    {
+      "old_start_line": 448,
+      "new_start_line": 463,
+      "removed": "        \"small_entry_scan_includes_all_195_by_97_entries_and_tau_column\": True,\n",
+      "added": "        \"small_entry_scan_includes_all_244_by_98_entries_and_tau_column\": True,\n"
+    },
+    {
+      "old_start_line": 451,
+      "new_start_line": 466,
+      "removed": "        \"finite_solver_trajectory_not_equivalent_to_old_Hildreth\": True,\n",
+      "added": "        \"finite_solver_trajectory_changed_with_coefficient_geometry\": True,\n"
+    },
+    {
+      "old_start_line": 453,
+      "new_start_line": 468,
+      "removed": "        \"coefficient_L1_domain_and_48_basis_scales_unchanged\": True,\n",
+      "added": "        \"coefficient_geometry\": dict(GEOMETRY),\n        \"old_L1_domain_is_subset\": True, \"same_48_basis_scales_and_original_radius_rule\": True,\n"
+    },
+    {
+      "old_start_line": 492,
+      "new_start_line": 508,
+      "removed": "    objective = np.array([0.0]*96+[1.0], dtype=np.float64)\n    need(matrix.shape == (195, 97) and bound.shape == (195,), \"complete linprog operand shapes\")\n    need(matrix.tobytes(order=\"C\") == struct.pack(\"<18915d\", *[-v for r in rows for v in r])\n         and bound.tobytes() == struct.pack(\"<195d\", *[-v for v in rhs]), \"exact numerical matrix delivery\")\n",
+      "added": "    objective = np.array([0.0]*97+[1.0], dtype=np.float64)\n    need(matrix.shape == (244, 98) and bound.shape == (244,), \"complete linprog operand shapes\")\n    need(matrix.tobytes(order=\"C\") == struct.pack(\"<23912d\", *[-v for r in rows for v in r])\n         and bound.tobytes() == struct.pack(\"<244d\", *[-v for v in rhs]), \"exact numerical matrix delivery\")\n"
+    },
+    {
+      "old_start_line": 503,
+      "new_start_line": 519,
+      "removed": "                         bounds=[(None, None)]*97, method=\"highs-ds\", options=dict(OPTIONS))\n",
+      "added": "                         bounds=[(None, None)]*98, method=\"highs-ds\", options=dict(OPTIONS))\n"
+    },
+    {
+      "old_start_line": 510,
+      "new_start_line": 526,
+      "removed": "    x_report, x = returned_vector(getattr(result, \"x\", None), 97)\n",
+      "added": "    x_report, x = returned_vector(getattr(result, \"x\", None), 98)\n"
+    },
+    {
+      "old_start_line": 512,
+      "new_start_line": 528,
+      "removed": "    for name, count in ((\"ineqlin\", 195), (\"eqlin\", 0), (\"lower\", 97), (\"upper\", 97)):\n",
+      "added": "    for name, count in ((\"ineqlin\", 244), (\"eqlin\", 0), (\"lower\", 98), (\"upper\", 98)):\n"
+    },
+    {
+      "old_start_line": 549,
+      "new_start_line": 565,
+      "removed": "    original = x[:96]\n    parts0 = [max(0.0, v) for v in original]\n    targets0 = [F.from_float(v) for v in parts0]\n    total = sum(targets0, F(0))\n",
+      "added": "    original = x[:48]\n    targets0 = [F.from_float(v) for v in original]\n    order0 = sorted(range(48), key=lambda j: (-abs(targets0[j]), j))\n    total = sum((abs(targets0[j]) for j in order0[:8]), F(0))\n"
+    },
+    {
+      "old_start_line": 554,
+      "new_start_line": 570,
+      "removed": "    parts, proofs = [], []\n",
+      "added": "    coefficients, proofs, underflow = [], [], []\n"
+    },
+    {
+      "old_start_line": 557,
+      "new_start_line": 573,
+      "removed": "        converted = float(target)\n        need(math.isfinite(converted) and converted >= 0, \"finite nonnegative coefficient part\")\n        if F.from_float(converted) > target:\n            converted = math.nextafter(converted, 0.0)\n        next_up = math.nextafter(converted, math.inf)\n        need(F.from_float(converted) <= target <= F.from_float(next_up), \"directed coefficient conversion\")\n        parts.append(converted)\n",
+      "added": "        WORK[\"cleanup_rational_divisions\"] += 1\n        magnitude = abs(target)\n        converted_abs = float(magnitude)\n        need(math.isfinite(converted_abs) and converted_abs >= 0, \"finite coefficient magnitude\")\n        if F.from_float(converted_abs) > magnitude:\n            converted_abs = math.nextafter(converted_abs, 0.0)\n        next_up = math.nextafter(converted_abs, math.inf)\n        need(F.from_float(converted_abs) <= magnitude <= F.from_float(next_up),\n             \"directed magnitude conversion toward zero\")\n        converted = math.copysign(converted_abs, original[i])\n        if value != 0 and converted == 0:\n            underflow.append(i)\n        need(abs(F.from_float(converted)) <= magnitude\n             and (converted == 0 or (converted > 0) == (value > 0)),\n             \"signed cleanup preserves direction and cannot increase absolute target\")\n        coefficients.append(converted)\n"
+    },
+    {
+      "old_start_line": 566,
+      "new_start_line": 591,
+      "removed": "                       \"next_up\": rational(F.from_float(next_up))})\n",
+      "added": "                       \"represented_f64_hex\": word(converted),\n                       \"absolute_next_away_from_zero\": rational(F.from_float(next_up))})\n"
+    },
+    {
+      "old_start_line": 568,
+      "new_start_line": 594,
+      "removed": "    exact_sum = sum(map(F.from_float, parts), F(0))\n    need(exact_sum <= 1, \"exact represented part simplex\")\n    coefficients = [parts[j]-parts[48+j] for j in range(48)]\n    need(all(math.isfinite(v) for v in coefficients), \"finite cleaned coefficients\")\n    l1 = sum((abs(F.from_float(v)) for v in coefficients), F(0))\n    need(l1 <= 1, \"exact represented coefficient L1 without tolerance\")\n",
+      "added": "    cf = list(map(F.from_float, coefficients))\n    order = sorted(range(48), key=lambda j: (-abs(cf[j]), j))\n    top8 = sum((abs(cf[j]) for j in order[:8]), F(0))\n    l1 = sum(map(abs, cf), F(0))\n    l2_squared = mulsum(cf, cf, \"coefficient_norm_products\")\n    s = abs(cf[order[7]])\n    rr = [max(F(0), abs(v)-s) for v in cf]\n    need(top8 <= 1 and l2_squared <= 1, \"exact represented top8 and Euclidean coefficient domain\")\n    need(s >= 0 and all(r >= 0 and r+s-v >= 0 and r+s+v >= 0 for r, v in zip(rr, cf))\n         and sum(rr, F(0))+8*s == top8, \"exact auxiliary top8 primal witness\")\n"
+    },
+    {
+      "old_start_line": 575,
+      "new_start_line": 605,
+      "removed": "        \"raw_parts_f64_hex\": words(original), \"clipped_parts_f64_hex\": words(parts0),\n        \"raw_positive_sum\": rational(total), \"normalizer\": rational(divisor),\n        \"downward_parts_f64_hex\": words(parts), \"directed_conversion_proofs\": proofs,\n        \"exact_part_sum\": rational(exact_sum), \"coefficients_f64_hex\": words(coefficients),\n        \"exact_coefficient_l1\": rational(l1),\n",
+      "added": "        \"raw_signed_coefficients_f64_hex\": words(original),\n        \"raw_top8\": rational(total), \"normalizer\": rational(divisor),\n        \"raw_abs_order\": order0, \"cleaned_abs_order\": order,\n        \"directed_conversion_proofs\": proofs, \"nonzero_to_signed_zero_indices\": underflow,\n        \"coefficients_f64_hex\": words(coefficients),\n        \"exact_coefficient_top8\": rational(top8), \"exact_coefficient_l1_diagnostic\": rational(l1),\n        \"exact_coefficient_l2_squared\": rational(l2_squared),\n        \"exact_auxiliary_s\": rational(s), \"exact_auxiliary_r\": [rational(v) for v in rr],\n        \"coefficient_geometry\": dict(GEOMETRY), \"cleanup_rational_divisions\": 48,\n"
+    },
+    {
+      "old_start_line": 590,
+      "new_start_line": 624,
+      "removed": "        raw_feasibility = {\"scaled_195_residuals_exact\": [rational(v) for v in residuals],\n",
+      "added": "        raw_feasibility = {\"scaled_244_residuals_exact\": [rational(v) for v in residuals],\n"
+    },
+    {
+      "old_start_line": 592,
+      "new_start_line": 626,
+      "removed": "                           \"all_195_full_represented_rows_pass\": min(residuals) >= 0,\n",
+      "added": "                           \"all_244_full_represented_rows_pass\": min(residuals) >= 0,\n"
+    },
+    {
+      "old_start_line": 617,
+      "new_start_line": 651,
+      "removed": "    dual_available = (marginals is not None and len(marginals) == 195\n",
+      "added": "    dual_available = (marginals is not None and len(marginals) == 244\n"
+    },
+    {
+      "old_start_line": 632,
+      "new_start_line": 666,
+      "removed": "    z = max(map(abs, transpose))\n",
+      "added": "    infinity_support = max(map(abs, transpose))\n    cube_support = sum(map(abs, transpose), F(0))/8\n    z = max(infinity_support, cube_support)\n"
+    },
+    {
+      "old_start_line": 661,
+      "new_start_line": 697,
+      "removed": "        \"weak_dual_z\": rational(z), \"weak_dual_weighted_exact_d\": rational(wd),\n",
+      "added": "        \"weak_dual_z\": rational(z),\n        \"weak_dual_infinity_support\": rational(infinity_support),\n        \"weak_dual_cube_support\": rational(cube_support),\n        \"weak_dual_support_rule\": \"max(norm_inf(A_transpose_w), norm_1(A_transpose_w)/8)\",\n        \"coefficient_geometry\": dict(GEOMETRY),\n        \"weak_dual_weighted_exact_d\": rational(wd),\n"
+    },
+    {
+      "old_start_line": 695,
+      "new_start_line": 736,
+      "removed": "         and WORK[\"scaled_matrix_entries_scanned\"] == 18915 and WORK[\"solver_calls\"] == 1,\n",
+      "added": "         and WORK[\"scaled_matrix_entries_scanned\"] == 23912 and WORK[\"solver_calls\"] == 1,\n"
+    },
+    {
+      "old_start_line": 701,
+      "new_start_line": 742,
+      "removed": "        need(WORK[\"new_primal_products\"] == 4608 and WORK[\"raw_primal_products\"] == 18915\n             and WORK[\"cleanup_part_words\"] == 96 and WORK[\"rational_multiply_terms\"] == 33747,\n",
+      "added": "        need(WORK[\"new_primal_products\"] == 4608 and WORK[\"raw_primal_products\"] == 23912\n             and WORK[\"cleanup_part_words\"] == 48 and WORK[\"cleanup_rational_divisions\"] == 48\n             and WORK[\"coefficient_norm_products\"] == 48 and WORK[\"rational_multiply_terms\"] == 38792,\n"
+    },
+    {
+      "old_start_line": 705,
+      "new_start_line": 747,
+      "removed": "        need(WORK[\"new_primal_products\"] == 0 and WORK[\"cleanup_part_words\"] == 0,\n",
+      "added": "        need(WORK[\"new_primal_products\"] == 0 and WORK[\"cleanup_part_words\"] == 0\n             and WORK[\"cleanup_rational_divisions\"] == 0 and WORK[\"coefficient_norm_products\"] == 0,\n"
+    },
+    {
+      "old_start_line": 726,
+      "new_start_line": 769,
+      "removed": "",
+      "added": "        \"coefficient_geometry\": dict(GEOMETRY),\n        \"old_L1_domain_is_subset_but_not_the_new_constraint\": True,\n"
+    }
+  ],
+  "forward_full_bytes_equal": true,
+  "reverse_full_bytes_equal": true,
+  "metadata_only": true,
+  "no_AST_import_compile_or_science": true,
+  "old_identity": {
+    "git": "147600cec2c1cc5e8715b62e00b661c53835643b",
+    "bytes": 44660,
+    "sha256": "7cf019d060d71184e6f7093e5f8c960010f6ab4969b0f483db541fd5bcb8bf37"
+  },
+  "new_identity": {
+    "bytes": 47374,
+    "sha256": "283a4c51f22878d9cc205a310ae230ab02cfa09ebd9a25151bed56518c0904b3"
+  }
+}

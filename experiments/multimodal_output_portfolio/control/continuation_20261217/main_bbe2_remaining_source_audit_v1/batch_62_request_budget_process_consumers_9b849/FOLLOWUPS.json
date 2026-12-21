@@ -1,0 +1,44 @@
+{
+  "schema": "b62-ordinary-functional-followups-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "new_confirmed_production_defects": 0,
+  "items": [
+    {
+      "id": "B62-OBS-PROCESS-OWNER",
+      "status": "conditional_followup_not_confirmed_defect",
+      "scope": "仅静态生命周期责任核对",
+      "evidence": "295–307 登记 map；309–333 异步 spawn；337 显式 Err 移除；342–344 await 创建响应；347–360 后台 owner 及最终移除。",
+      "next_required": "只读核实际 start caller 的取消路径和 spawn/session Drop 合同后再决定是否需要 reservation/owner guard；不构造复现。",
+      "path": "codex-rs/app-server/src/request_processors/process_exec_processor.rs",
+      "source_git_blob": "9057e25e482dda7fbc56df77ffd96c2c00854754"
+    },
+    {
+      "id": "F60-01-CONSUMER-CONFIRMATION",
+      "status": "existing_fix_followup_no_new_defect_count",
+      "evidence": "1003–1068 的共享预算明确以项目正文 bytes 计，标题/分隔外置；1194–1226 只检查 global invalid UTF-8。",
+      "relation": "支持已交付 F60 最小修复的 consumer 语义，不修改或重复交付冻结修复包。",
+      "path": "codex-rs/core/tests/suite/agents_md.rs",
+      "source_git_blob": "297bc1d60f54505633cc209e62f9807fd301b9cd"
+    },
+    {
+      "id": "B62-OBS-RETRY-COMMENT",
+      "status": "documentation_only",
+      "evidence": "35–36与78–79不一致；本批不改测试或重试门。",
+      "path": "codex-rs/core/tests/suite/stream_error_allows_next_turn.rs",
+      "source_git_blob": "39d80bbddd8e63a04dae37adf3c5ead90dea13ad"
+    },
+    {
+      "id": "B62-OBS-TEST-CLEANUP",
+      "status": "test_evidence_limit",
+      "evidence": "141–144固定sleep不是shutdown回执；本次不改原测试。",
+      "path": "codex-rs/core/tests/suite/resume_warning.rs",
+      "source_git_blob": "a02519282260ed9d6bdd05e09f0eb8b16cf7db9e"
+    }
+  ],
+  "F60_frozen_delivery": "0f694426144bfd51f4006b729159f47dd00904b6",
+  "F61_separate_minimal_design": "46f1969634c9bd06aa3506787d35d7d73992a197",
+  "no_existing_fix_expanded": true,
+  "no_fault_reproduction": true,
+  "tests_executed": 0
+}
