@@ -1200,10 +1200,39 @@ async fn cancelled_after_start_transition_promotes_detached_terminalizer() {
             .is_err(),
         "shutdown drain must include post-clear lifecycle side effects"
     );
+    let event_delivery = crate::session::terminal_events::PublicEventDelivery::default();
+    let mut terminalization = None;
+    let mut saw_turn_started = false;
+    let mut saw_turn_aborted = false;
+    for _ in 0..16 {
+        let event = timeout(
+            StdDuration::from_secs(/*secs*/ 2),
+            event_delivery.next_with_completion(&rx, &session.terminal_publications),
+        )
+        .await
+        .expect("expected detached terminal event")
+        .expect("event channel open");
+        match event.event.msg {
+            EventMsg::TurnStarted(_) => saw_turn_started = true,
+            EventMsg::TurnAborted(payload) => {
+                assert_eq!(Some(turn_context.sub_id.clone()), payload.turn_id);
+                assert_eq!(TurnAbortReason::Interrupted, payload.reason);
+                saw_turn_aborted = true;
+                terminalization = Some(event.terminalization);
+                break;
+            }
+            _ => {}
+        }
+    }
+    let terminalization = terminalization.expect("start abort must carry its owner witness");
+    assert!(futures::poll!(Box::pin(terminalization.wait())).is_pending());
     idle_release.notify_waiters();
     transition_drain
         .await
         .expect("shutdown transition drain should join after terminalization");
+    timeout(Duration::from_secs(/*secs*/ 2), terminalization.wait())
+        .await
+        .expect("start abort delivery must retain completion through registry retirement");
 
     timeout(StdDuration::from_secs(2), async {
         loop {
@@ -1216,24 +1245,6 @@ async fn cancelled_after_start_transition_promotes_detached_terminalizer() {
     .await
     .expect("detached terminalizer should clear the promoted transition");
 
-    let mut saw_turn_started = false;
-    let mut saw_turn_aborted = false;
-    for _ in 0..16 {
-        let event = timeout(StdDuration::from_secs(2), rx.recv())
-            .await
-            .expect("expected detached terminal event")
-            .expect("event channel open");
-        match event.msg {
-            EventMsg::TurnStarted(_) => saw_turn_started = true,
-            EventMsg::TurnAborted(event) => {
-                assert_eq!(Some(turn_context.sub_id.clone()), event.turn_id);
-                assert_eq!(TurnAbortReason::Interrupted, event.reason);
-                saw_turn_aborted = true;
-                break;
-            }
-            _ => {}
-        }
-    }
     assert!(
         !saw_turn_started,
         "a cancelled owner must not attach a task"
@@ -11225,6 +11236,32 @@ async fn recv_terminal_event(
     .expect("terminal event should be delivered")
 }
 
+async fn recv_terminal_delivery(
+    session: &Session,
+    rx: &async_channel::Receiver<Event>,
+    expected: TerminalEventKind,
+) -> crate::EventDelivery {
+    let delivery = crate::session::terminal_events::PublicEventDelivery::default();
+    timeout(Duration::from_secs(/*secs*/ 2), async {
+        loop {
+            let event = delivery
+                .next_with_completion(rx, &session.terminal_publications)
+                .await
+                .expect("event");
+            match (&event.event.msg, expected) {
+                (EventMsg::TurnComplete(_), TerminalEventKind::TurnComplete)
+                | (EventMsg::TurnAborted(_), TerminalEventKind::TurnAborted) => return event,
+                (EventMsg::TurnComplete(_) | EventMsg::TurnAborted(_), _) => {
+                    panic!("unexpected terminal event: {:?}", event.event.msg)
+                }
+                _ => {}
+            }
+        }
+    })
+    .await
+    .expect("terminal event should be delivered")
+}
+
 #[derive(Clone, Copy)]
 struct NeverEndingTask {
     kind: TaskKind,
@@ -11474,11 +11511,40 @@ async fn turn_complete_flushes_terminal_event_after_delivery() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn turn_aborted_flushes_terminal_event_after_delivery() {
+    struct BlockingAbortLifecycle {
+        entered: Arc<Notify>,
+        release: Arc<Notify>,
+    }
+
+    impl codex_extension_api::TurnLifecycleContributor for BlockingAbortLifecycle {
+        fn on_turn_abort<'a>(
+            &'a self,
+            _input: codex_extension_api::TurnAbortInput<'a>,
+        ) -> codex_extension_api::ExtensionFuture<'a, ()> {
+            Box::pin(async move {
+                self.entered.notify_one();
+                self.release.notified().await;
+            })
+        }
+    }
+
     let (mut sess, tc, rx) = make_session_and_context_with_rx().await;
     let store = attach_in_memory_thread_store(
         Arc::get_mut(&mut sess).expect("session should be uniquely owned"),
     )
     .await;
+
+    let abort_entered = Arc::new(Notify::new());
+    let abort_release = Arc::new(Notify::new());
+    let mut builder = codex_extension_api::ExtensionRegistryBuilder::<crate::config::Config>::new();
+    builder.turn_lifecycle_contributor(Arc::new(BlockingAbortLifecycle {
+        entered: Arc::clone(&abort_entered),
+        release: Arc::clone(&abort_release),
+    }));
+    Arc::get_mut(&mut sess)
+        .expect("session uniquely owned")
+        .services
+        .extensions = Arc::new(builder.build());
 
     let input = vec![TurnInput::UserInput {
         content: vec![UserInput::Text {
@@ -11505,12 +11571,21 @@ async fn turn_aborted_flushes_terminal_event_after_delivery() {
         }
     });
 
-    let event = recv_terminal_event(&rx, TerminalEventKind::TurnAborted).await;
-    match event.msg {
+    let delivery = recv_terminal_delivery(&sess, &rx, TerminalEventKind::TurnAborted).await;
+    match delivery.event.msg {
         EventMsg::TurnAborted(e) => assert_eq!(TurnAbortReason::Interrupted, e.reason),
         other => panic!("unexpected event: {other:?}"),
     }
+    timeout(Duration::from_secs(/*secs*/ 2), abort_entered.notified())
+        .await
+        .expect("abort owner must reach its post-event lifecycle callback");
+    assert!(futures::poll!(Box::pin(delivery.terminalization.wait())).is_pending());
+    assert!(sess.has_pending_task_terminalization());
+    abort_release.notify_one();
     abort_task.await.expect("abort task should finish");
+    timeout(Duration::from_secs(/*secs*/ 2), delivery.terminalization.wait())
+        .await
+        .expect("aborted event must retain its exact completion until cleanup finishes");
     // Expected flushes:
     // 1. Task-runner flush after the task body observes cancellation.
     // 2. Interrupted-marker flush before TurnAborted so abort observers can reread it.
@@ -12132,7 +12207,7 @@ async fn cancelled_finish_owner_keeps_terminalizer_alive() {
         }
     }
 
-    let (mut session, turn_context, _rx) = make_session_and_context_with_rx().await;
+    let (mut session, turn_context, rx) = make_session_and_context_with_rx().await;
     let idle_entered = Arc::new(Notify::new());
     let idle_release = Arc::new(Notify::new());
     let idle_calls = Arc::new(std::sync::atomic::AtomicUsize::new(0));
@@ -12170,6 +12245,8 @@ async fn cancelled_finish_owner_keeps_terminalizer_alive() {
         .await
         .expect("finish terminalizer should reach idle lifecycle");
     assert!(session.has_pending_task_terminalization());
+    let delivery = recv_terminal_delivery(&session, &rx, TerminalEventKind::TurnComplete).await;
+    assert!(futures::poll!(Box::pin(delivery.terminalization.wait())).is_pending());
 
     finish_owner.abort();
     let _ = finish_owner.await;
@@ -12187,6 +12264,9 @@ async fn cancelled_finish_owner_keeps_terminalizer_alive() {
     })
     .await
     .expect("detached finish terminalizer should clear its exact fence");
+    timeout(Duration::from_secs(/*secs*/ 2), delivery.terminalization.wait())
+        .await
+        .expect("terminal event must retain the exact detached finish completion");
     assert_eq!(1, idle_calls.load(std::sync::atomic::Ordering::SeqCst));
 
     // Let the original runner observe completion after the direct finish owner
