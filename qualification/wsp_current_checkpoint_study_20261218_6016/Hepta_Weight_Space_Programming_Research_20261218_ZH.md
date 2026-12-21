@@ -4,6 +4,8 @@
 
 ## 一、当前结论
 
+**V38新增实际结果（12月20日）：** 同一Q147共同问题已在本地有限封套完成唯一编译：13原输入8011250B，child CPU6.282707秒、wall6.315914837秒，16声明产物9432199B完整保全。13165×147系数与38483原有理数保留，0求解／训练／候选／Actor／DP。后继元数据首次因CPU上限退出152，完成情况按原证据保留；去掉全局逐调用profiler后，原decoder和原预算不变的v2实际完整核验通过，process CPU1.442540989秒。HCSN新增消融证明8个单坐标逐行无损区间均为{0}，但一个联合8字端点在48已曝光行的精确实数与顺序F64检查均严格改善；MSE仅下降1.27837085745e-8（相对约0.000048%），不能据此宣称端到端或泛化增益。同题Adam已完成1000步与唯一量化末点，loss下降但原门旧1072／新537条比较失败；固定B与R4通过，负结果保留。HIA已实际完成27调用单轮和精确后验，29条内域约束失败、R4通过；唯一末点的RN32／原46686验收另行进行。
+
 **V37新增结果（12月20日）：** 两个真实HCSN导出的保存轨迹和独立流式读出的原48行已完成分析。流式ridge读出MSE增加0.016977557171951593，25行改善、23行退化；已有更新方向没有非零的实数逐行无损缩步。两格交叉头及10输出精确分解显示头与特征贡献会明显抵消，不能仅由最终logit定位坏权重。已证明当前QVI实数状态律的结构正性，推导68维有效drive坐标上的下一boundary区间编辑，并厘清Erlang与FIFO、legacy与physical首达风险的区别。共同Q147的本次Colab尝试在输入PUT阶段失败，完整源与28行阶段记录证明0科学dispatch，原云效果未知继续保留；原合同备用编译准备中。共享Adam的完整入口／1000步原内核／唯一末点与46686原门已通过静态审阅，仍无本次训练或实际Q147原生结果。新球域排除和无损多轮保全仅为已审数学／格式设计。
 
 **V36最新增量（12月20日）：** Pocket4已完整读取47,519条OMS原记录，定位检查点后唯一已接受订单缺少成交／有效撤单终结证据，与实际执行服务拒绝分支一致。这个外部数据缺口不能由权重编辑填补。Colab只读ABI兼容修复通过5项实际资格，完成正常CAS发布、17源完整回读和注册核验；原失败probe仍为unknown，普通调和报告runtime已不存在。Q147共同编译的13输入实际8,011,250字节，46,685条比较／信任条件及原头范数门完整保留，唯一compiler-only执行已完成源码与输入准入，具体执行结果仍待实际回收。新推导将原生对偶下界、完整可行性、投影距离界、唯一量化和根价值门分开连接；固定合同内最小参数改动不等于全局NDU最优。
@@ -410,6 +412,16 @@ BP4 对 A3 在两套 law 均为 10 根改善、150 相同、1 退化。唯一退
 进一步从当前QVI实数骨架证明boundary更新为凸组合，速度绝对值≤3/5，网格通量与边界stay均非负，B3四索引落在3..14。固定完整状态及初始8参数后，52个线性drive坐标与16个正gain形成68维有效编辑域；下一boundary区间可用sigmoid逆映射为drive线性区间。正gain的线性坐标与存储softplus raw参数必须区分，多步修改仍需物理自洽目标轨迹或重建候选后缀。上述正性和逆映射已独立数学审阅，尚未转成新动态候选或FP64全域保证。
 
 两次实际CPU分别0.074232834与0.019058133秒，新增body／训练／标签／checkpoint均为0。报告与完整40成员原件包见Hepta_HCSN_State_Law_And_Weight_Programming_20261220_ZH.md及Hepta_HCSN_State_Law_And_Saved_Weight_Evidence_20261220.private.zip；后者1332325B、SHA9d99d969f8b24b65dad406d8de2819645637d0d59e53a12260ba3027994b68da，Library libfile_fde3_f-d518179b4ff48191a5c6a14743b11356_8da960a3c0b48191a74898256d846263。
+
+### 5.4 HCSN单坐标阻塞与联合8字直接编辑
+
+新增固定48行读出的解析消融。逐行平方误差不增等价于(x_ij*d)(2*r_i+x_ij*d)≤0；对每个坐标取48个完整实数区间的交集，event/content_0/content_1/risk/margin/occupation/call/bias全部得到{0}。实际384区间和384存储端点检查，CPU0.020530009秒，无优化库或模型前向。
+
+一次正乘子LP尝试未找到Bᵀλ=0、λ严格正的联合排除见证，status2完整保留，未当作不可能性证明。随后预先冻结一次9变量max-margin方向LP；8个返回F64方向字经精确有理检查，全部48行r_i(x_i·d)<0。闭式alpha=min(1,min_i[-r_i/(x_i·d)])实际为1，唯一binary64候选修改全部8字，原flow全字段保持。实际存储端点在48项精确实数检查及48次顺序F64读出中均严格改善，0退化、0body重算、0backward。
+
+MSE从0.02664195492682315降至0.026641942143114574，减1.278370857453867e-8；顺序F64平均差为-1.2783708574414794e-8。主要方向event+1/risk−0.9999711919227182取得很小输出变化，尚未证明病态或算子错误。联合实验CPU0.644821888秒，完整进程CPU快照0.689191181秒。48行全部已曝光并用于方向构造，旧ridge只用原1训练episode，不能将两者表格解释为同数据的泛化比较。这个小幅局部修复不满足生产NDU收益目标。 同一已保存方向的完整实数路径另经精确归约：无损步长上限约456929.401，解析MSE降幅约15.45%，对应L∞参数改动约45.7万；该点没有写入或验证为存储模型，原预算1的实际实验保持。此为固定方向代价分析，非全权重最优。
+
+独立静审确认比较基线是contract.base.readout，新方向不是在旧ridge头上继续更新。顺序F64分支为48次Python头计算，与原rows保存baseline比较；本轮无baseline、Rust或HIA新重放。前轮baseline与保存列最大差8.326672684688674e-17；独立保存字节核验确认候选8字等于所检查参数。完整报告Hepta_HCSN_Joint_Readout_Direct_Edit_20261220_ZH.md、三次源／协议／实际结果及唯一1084B候选随V38保全；候选SHA22d98570fb560ec098a56a1f21679b9e913aeeb4e6a375f3fc5e2bcce8b64f56，原单坐标与正乘子失败不删除。
 
 ## 六、与真实梯度训练的比较
 
@@ -1557,6 +1569,36 @@ ELF75352B/47f4415cf7a44cf34f2a255f756f1c805c3f281c76178e453983f5ff9d950f28；wai
 
 另完成无损多sweep证据设计：每次保留header、全部x、实际scratch、trace及本块λ；不变区只有逐字核对后才引用前驱，失败时保留一次完整输入和输出后停止。按8轮／每轮27块／13459行、64B记录封装、全部最终松弛与元数据上限，17件总量28436864B，低于32MiB。它只是保全格式和字节界的设计；编解码、8轮执行与相应CPU预算均未完成，不据此声称收敛。当前冻结的单轮27次原生调用和预算保持不变。
 
+### 9.18 同一Q147共同编译实际完成
+
+沿原13输入、原entry、原协议和45/46CPU／60wall／1GiB封套，本地唯一common编译实际exit0，parent与child终态均0；科学child1、common started/completed各1。7矩阵块、8共享文件与原OUTPUTS归档共16声明产物9432199B，root逐字核22 retained_outputs和真实非占位7+8文件。科学RESULT7189B／SHAf24225b238e6da3090b650c099c5d6b2f91d7fb76a3fa2fb460403a212d63167。本次0新求解、训练、候选、Actor、DP或H重算。
+
+实际13165×147矩阵完整SHA9fb53ea3c681da522535f730670f8d2bf2830d2ddf6cd7f8b2423c321f9fefaf；38483有理数字段无损。固定B精确dot8202次／401898项，旧额外parent dot12次／588项，原46686门保持。8共享输入6660523B，加262144B源预留为6922667B，满足原8MiB上限。固定B与表示不因本次共同编译改变。
+
+科学child完整CPU6.282707秒、wall6.315914837秒；parent START后CPU0.105306191秒，完整parent rusage为0.166573秒，二者不相加。真实记录保留一次被拒绝的Python subprocess.Popen尝试，guard未放行新child；具体调用源未由堆栈证明。原云PUT与业务unknown不因本地成功而改写。
+
+完整57成员实际包8893922B／SHA98e93552d718f7e45f0c8204fd77946443a48286cd4b46ed8bdef49ed52b4429已保存Library libfile_fde3_f-9b0aa1e292188191affe9abea1a842d1_8da960a3c0b48191a74898256d846263；包含全部原件、两流、冻结包装和root读回。此前182成员的云失败／恢复／备用准备包10426291B／SHAbc1dcedf2f64a3edac707a7b247f7587348735445fb7411f38a0df93646bfb51单独保留。
+
+### 9.19 共同数据上的1000步Adam实际结果
+
+沿原共享问题、R3初值、固定1000步与唯一末点协议，训练和147坐标RN32／真实存储提升完整完成，科学与parent/child均exit0。训练loss从0.5451574675764542降至0.37735867038138143，原46686验收仍失败：旧1072/19959、新537/10322比较未通过，16404固定B信任条件和完整196维R4门通过，非Q字段保持。所有失败索引及精确最小松弛原件保存，未改用best iterate、追加步数或调整门。
+
+该结果区分了优化执行完成和模型接受。status为TRAINING_FINAL_POINT_EXACT_CONTRACT_REJECTED；候选162029B／SHAca9681a1c899e9b4f2a724225123426d46c158c49615d99d42820d29fc39fa00，科学RESULT6716B／SHAc65df79e64285c19145000646969787d6486e4f6ee90696f0b283bd0db8ab748。root全文核RESULT／原精确门／固定谓词／history，并逐字核25个retained outputs及完整归档，0重复数值计算。
+
+实际1000梯度评估／1001全批loss／147000坐标投影，唯一RN147、原活跃比较13165、精确Q点积8727次／427623项；新B dot、compiler、body、Actor、DP、solver均0。训练CPU2.033710879秒；精确末点CPU1.588850996秒；worker全进程快照5.270771384秒；已wait子进程rusage差值CPU5.317465秒、wall5.393739378秒，包装wall5.440575398秒。共同编译成本另列，不把准备／验证成本隐去。
+
+本次没有运行候选Actor或新世界价值门，不把数学比较失败升级为已实测交易亏损；候选未获采用。与直接编辑的最终比较等待原生唯一端点及其同一原门，历史939b的不同L∞求解目标与本次Adam均值softplus目标不混称为同一优化问题。
+
+### 9.20 HIA唯一原生单轮实际完成
+
+同一原13输入6757222B、同一原生矩阵与R3初值，使用原ELF执行一次27调用／13459行单轮，全部行提交。源码只将逐Python调用profiler替换为显式固定入口计数，并绑定真实本地封套；六个数学／编码helper与ELF逐字保持。实际tool e74018/session39584至17bfaa，parent与child均exit0，0新compiler／训练／Actor／DP／模型候选。原17件产物29287019B、55逻辑原件29003840B均已完整SHA读回，包含全部wire、返回字、精确松弛和原后置回执。
+
+原精确后验有29条负松弛，最小值约−0.05027985308041559，exact_KKT=false；完整196字到原parent的R4=true。当前点不是可行投影，原生L2目标约0.00003393965851不能当可行上界；保存的弱对偶下界约0.00021133476147对给定完整线性域仍有效。两者相减为负并不构成“负最优性间隙”证明。stationarity残差平方约6.03e−32，同样不能替代可行性。
+
+科学child实际wait4资源为7.396556秒user+0.422017秒system=7.818573 CPU秒，wall7.858939359秒；该成本含共享解码、27调用、完整精确后验和保全，原事件未给出可独立分离的纯kernel阶段时钟。parent START后CPU0.322571871秒，完整包装wall8.073795537秒；末次序列化之后的收尾不冒称全部被内部时钟覆盖。
+
+唯一末输出26.bin129224B／SHA9860c4605d92e37e019dc6ca9142b685e4e166ac5fb9deca9011852c81ccc822，其中绝对Q147的1176B原字SHA0a98bb8a23a8d1f3d81eb65010b087e30a24194ac422d47f9b0c056ab9507f77。RESULT3064B／SHAed1f2a24f37f2bcc6581cf2e110d8baf1e34a0ebd3fe612eba7eca2f89731452，POSTCHECK8939B／SHA07d1de550c7677faad6ca80498bf019d96041e1f2c255f716a951ede1934a5be。后续独立RN32诊断只消费这一末点，不选择早期点，不因内域失败省略原46686门，也不把新的诊断结果回写成原planning成功。当前原生结果未获得Actor、NDU、OOS或部署资格。
+
 ## 十、资源与恢复
 
 05:38 UTC 旧资源检查三 Kaggle 为 HTTP_ERROR，三 Colab 为 AUTH_KEYRING_LOCKED；原任务因此采用隔离 desktop CPU。07:26–07:27 UTC 新检查显示三个 Colab 全部 authenticated/ready=true，Kaggle 仍 HTTP_ERROR。ready 是入口 eligibility，不等于分配成功。
@@ -1709,6 +1751,12 @@ collect后的完整36行阶段原件50,148 B、SHAce97cb5c5ec189c56e5da02fbf1a56
 同identity正常inspect仍为unknown；stage-inspect显示claim PRESENT_MATCH，其他三件仅本次读取缺失；management reconcile显示原runtime仍bound。本次与旧runtime消失的历史probe不同。PUT远端部分副作用及连接根因仍未知，没有collect、release、重投或账本改写。ROG现有Python缺threadpoolctl；当前会话环境的Python3.12.16、NumPy2.3.5、threadpoolctl3.6.0及libm/libseccomp/libc依赖只读发现成功。备用执行正在绑定同13输入、原协议、entry与45/46CPU、60wall、1GiB上限；本版没有宣称它已经运行。
 
 公开目录仅含摘要、控制流源码摘录和原件SHA；账户、runtime、原始控制回执与opaque版本保全于私有原件。共享Adam准备包75343B／SHA41ee06c9fd006d9254c63e14ad1e09bdbd4ae94f96a4865a396629db0e48a361，Library libfile_fde3_f-9368688d562081918e7389688b0d800b_8da960a3c0b48191a74898256d846263。其协议明确UNBOUND，尚无共同输出时不能启动；root已完整审阅新loader、worker、精确后验、入口、方法及原1000步内核，未执行数值。
+
+### 10.15 共同字节元数据核验的失败与实际修复
+
+原24角色核验v1在CPU20/21秒限制下exit152，原CLAIM与33行EVENTS保存；最后事件为before_one_shared_native_byte_decode，decoder完成按0..1未知保留，不能写成0执行或成功。源码在约193万字解码期间运行全局sys.setprofile，实际后继仅将它换成明确的一次入口包装和调用前／返回后事件，原decoder字节、24原件、13下游输入及全部预算均不变。新v2明确累计decode上限2，不覆盖旧失败。
+
+v2实际exit0，shared_decodes_started/returned均1，7NPZ／13165行／1935255原字完整对应。process CPU1.442540989秒、worker CPU1.340482171秒、wall1.358225669秒，均为内部快照而非wait4。没有compiler、solver、model或native调用。实际ADMISSION10235B／SHAc9264b00f6d49a2565b0649ec3d5bda21c26754c398b59944d5dd8512b58c984；RESULT2039B／SHAca5db94d53140c94ece65e5f86178f8149a70aebc0339587cfdbf9b2a9d3232b。原生13后继输入6757222B满足原上限，HIA和Adam复用同一decode_expectations。
 
 ## 十一、交付及尚未闭合的目标
 

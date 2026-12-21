@@ -1,0 +1,15 @@
+# 共享 Q147 Adam 的实际本地场地绑定
+
+本修订落实场地、上游原件和过程监督。原九件科学源码/方法及29340B SOURCE_BUNDLE.zip逐字不变；1000步内核、固定初值、末点和46686门不变。v1模板的历史说明保留。
+
+共同编译原key wsp601614-q147-same939b-common-20261220-v1 已在 current-session 普通本地封套中唯一完成。RESULT7189B/f24225b238e6da3090b650c099c5d6b2f91d7fb76a3fa2fb460403a212d63167；PROCESS_RECEIPT1511B/5e24cfcaa634d34a63972cc37785a8b199f554145a2dc3f5fce68c4f30ea7e44记录parent/child均0、一次child、原输入未变。旧云上传失败及UNKNOWN保持原样，不重投云科学。
+
+八件共享原字6660523B逐件等于完整RESULT.retained_outputs的SHA。本分支仅复制独立0600原字和读取终态，没有重编译、H/Belief点积、端点或模型运算。COMMON_ACTUAL_BINDING.json列路径/pins及七份真实local原件。原结果的subprocess.Popen被guard拒绝事件完整保留。
+
+训练使用同一普通本地封套：stdlib父进程一次Popen；child在exec前CPU45/46秒、AS1GiB、FSIZE4MiB、NOFILE64、CORE0、单affinity、nice15和60秒alarm。父进程75秒总alarm，fork后CPU10/12秒与AS256MiB；child等待60秒后有限kill/reap最多3秒。完整parent/children rusage开始和结束快照、START后CPU增量、stdout/stderr与产物SHA分别保留；快照明确先于最后流哈希/终态写入。不把父成本算训练更新，也不声称cgroup总额。
+
+scientific_entry的SUPERVISOR_RESULT.json是同进程入口回执，不是独立watchdog。真正独立父封套control/PROCESS_RECEIPT.json与原tool进程终态共同确认结束。没有Colab官方attestation声明。原模板的云资源回执措辞在实际冻结协议中由本地parent资源、pre-exec记录和worker profile替代，保留准确类型。
+
+HIA拥有一次共享元数据准入。本分支只复用NATIVE_SHARED_ADMISSION.json.decode_expectations及其实际metadata RESULT/status，不再运行第二个metadata程序。复用范围仅数据字节和原可行域身份；不继承native的L2算法目标或执行资格。协议绑定实际common RESULT、原aec32c协议全文、八件SHA、metadata原件及真正local终态。全部就绪且根审阅唯一argv后才允许一次训练。
+
+这是独立的新Adam实验：唯一科学key、R3起点、固定1000步、至多一个末点RN32候选。CPU/墙钟或原字/数值门失败都保留；unknown只对账原身份，不换场地、账户或key重投。不含新云上传、额外solver、独立世界或DP。共享预处理成本单列；训练whole-process CPU另含读取、解码、常量复核、梯度、冻结及后验，不能漏掉失败部分。
