@@ -23,7 +23,9 @@ IMPORTS_DONE_NS = time.perf_counter_ns()
 def run(args, out):
     phases = {"module_entry_through_imports_ns": IMPORTS_DONE_NS - ENTRY_NS}
     before = time.perf_counter_ns()
+    freeze_sha = digest(HERE / "SOURCE_FREEZE.json")
     frozen = verify_inputs(args.package, args.cohort, args.reference)
+    require(digest(HERE / "SOURCE_FREEZE.json") == freeze_sha, "Freeze changed during admission")
     phases["preflight_identity_ns"] = time.perf_counter_ns() - before
     before = time.perf_counter_ns()
     software = software_snapshot()
@@ -66,23 +68,34 @@ def run(args, out):
         cpu_ns, wall_ns = time.process_time_ns() - cpu_before, time.perf_counter_ns() - wall_before
         return result, wall_ns, cpu_ns
 
-    def differences(result, index):
-        return [key for key in ("token", "image", "macs", "route", "forced_stop")
-                if not np.array_equal(result[key], expected[key][index])]
+    def differences(result, index, phase):
+        mismatch = [key for key in ("token", "image", "macs", "route", "forced_stop")
+                    if not np.array_equal(result[key], expected[key][index])]
+        divergent = [event for event in result.get("native_selection", []) if not event["matches_f64"]]
+        if mismatch and not divergent:
+            write_json(out / f"unexpected_payload_{phase}_{index}.json", dict(
+                id=int(data["id"][index]), fields=mismatch, actual_token=result["token"],
+                actual_image=result["image"].tolist(), actual_route=result["route"],
+                actual_macs=result["macs"], native_selection=result.get("native_selection", [])))
+            raise ValueError("Payload differs without any observed F32/F64 action divergence")
+        return mismatch
 
     first, first_wall, first_cpu = measured(0)
-    initial_diff = differences(first, 0)
-    require(selector is not None or not initial_diff, "First F64 payload differs")
+    initial_diff = differences(first, 0, "first")
     first_summary = dict(wall_ns=first_wall, cpu_ns=first_cpu, macs=first["macs"],
-                         route=first["route"], f64_reference_differences=initial_diff)
+                         route=first["route"], f64_reference_differences=initial_diff,
+                         native_selection=first.get("native_selection", []),
+                         actual_token=first["token"], actual_image=first["image"].tolist())
     before = time.perf_counter_ns()
     warmup_differences = []
     for index in range(WARMUP):
         result, _, _ = measured(index)
-        mismatch = differences(result, index)
-        require(selector is not None or not mismatch, "Warmup F64 payload differs")
-        if mismatch:
-            warmup_differences.append(dict(id=int(data["id"][index]), fields=mismatch))
+        mismatch = differences(result, index, "warmup")
+        divergent = [e for e in result.get("native_selection", []) if not e["matches_f64"]]
+        if mismatch or divergent:
+            warmup_differences.append(dict(id=int(data["id"][index]), fields=mismatch,
+                native_selection=divergent, actual_token=result["token"], actual_route=result["route"],
+                actual_image=result["image"].tolist(), actual_macs=result["macs"]))
     phases["warmup_with_reference_checks_ns"] = time.perf_counter_ns() - before
     native_before = selector.native_calls if selector is not None else 0
     memory_before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
@@ -97,11 +110,12 @@ def run(args, out):
         for key in payload:
             if key != "id":
                 payload[key][index] = result[key]
-        mismatch = differences(result, index)
+        mismatch = differences(result, index, "measured")
         if mismatch:
             mismatch_rows.append(dict(id=int(data["id"][index]), fields=mismatch,
                                       actual_token=result["token"], actual_route=result["route"],
-                                      actual_image=result["image"].tolist(), actual_macs=result["macs"]))
+                                      actual_image=result["image"].tolist(), actual_macs=result["macs"],
+                                      explained_by_observed_action_divergence=True))
         actual_calls.update(call["layer"] for call in result["linear_calls"])
         for event in result.get("native_selection", []):
             require(event["matches_f32"], "Native F32 selection differs")
@@ -112,11 +126,12 @@ def run(args, out):
     phases["measured_loop_including_post_return_audit_ns"] = time.perf_counter_ns() - before
     native_after = selector.native_calls if selector is not None else 0
     before = time.perf_counter_ns()
-    verify_inputs(args.package, args.cohort, args.reference)
+    require(verify_inputs(args.package, args.cohort, args.reference) == frozen
+            and digest(HERE / "SOURCE_FREEZE.json") == freeze_sha, "Freeze changed during run")
     phases["postflight_identity_ns"] = time.perf_counter_ns() - before
     before = time.perf_counter_ns()
     summary = dict(schema="hepta.ndu.runtime-cost.worker.v1", seed=args.seed, policy=args.policy,
-        round=args.round, source_freeze_sha256=digest(HERE / "SOURCE_FREEZE.json"),
+        round=args.round, source_freeze_sha256=freeze_sha,
         measured_paths=COUNT, first_request_paths=1, warmup_paths=WARMUP,
         first_request=first_summary, warmup_f64_differences=warmup_differences,
         measured_wall_ns=moment(wall), measured_cpu_ns=moment(cpu),
@@ -126,12 +141,13 @@ def run(args, out):
         hia_nested_time_ns=dict(bridge_sums),
         measured_routes=dict(Counter(str(route) or "STOP" for route in payload["route"])),
         f64_payload_mismatch_rows=mismatch_rows, f32_f64_selection_differences=rounding_rows,
-        payload_sha256=payload_digest(payload), phases_ns=phases, software=software,
+        payload_sha256=payload_digest(payload),
+        media_payload_sha256=payload_digest(payload, ("id", "token", "image")), phases_ns=phases, software=software,
         ru_maxrss_before_measured_loop_kib=memory_before,
         ru_maxrss_after_output_arrays_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-        native_f32_failures=0, parameter_updates=0, labels_read=False,
+        native_f32_failures=0, unexplained_payload_mismatches=0, parameter_updates=0, labels_read=False,
         full_payload_retained=args.round == 0,
-        passed=selector is not None or not mismatch_rows)
+        passed=all(row["explained_by_observed_action_divergence"] for row in mismatch_rows))
     stored = dict(id=payload["id"], wall_ns=wall, cpu_ns=cpu, macs=payload["macs"],
                   route=payload["route"], token=payload["token"], forced_stop=payload["forced_stop"])
     if args.round == 0:
