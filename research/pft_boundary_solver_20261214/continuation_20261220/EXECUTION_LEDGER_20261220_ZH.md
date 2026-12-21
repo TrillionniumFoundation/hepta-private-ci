@@ -90,3 +90,10 @@ V3部署job1a2969f913e-d253-2053终态succeeded/exit0，46文件preflight、19mo
 旧64行观察NLL仍分别增加.39007486106768563、.7893146475963325、1.030235383547219。目标可达与有限保护条件已在这些开发案例得到实际验证，功能质量改善仍未实现。主审阅72项元数据/标量检查全部通过；33个小原件已发布，三份大candidate原件上传尚在核验。该审阅没有冒称离线数组重建。
 
 新增[精确功能KL与联合行空间](path_probability_floor/functional_kl/FUNCTIONAL_KL_BOUNDARY_ZH.md)将父完整分布KL直接加入选择准则，严格区分校准KL、标签NLL和NDU。仅目标H的低维空间会删去保持校准功能所需的方向，需联合H/R。当前内核和预注册合成计划已保存，独立审阅后的首轮检查尚待执行；没有新的质量提升模型结果。
+
+
+## 随机边界的可达性和函数空间
+
+[随机端点推导](path_probability_floor/STOCHASTIC_ENDPOINT_REACHABILITY_ZH.md)与[独立复核](path_probability_floor/STOCHASTIC_ENDPOINT_REVIEW_ZH.md)在明确的加性确定噪声模型 dX=u dt+σ(t)dW 下给出完整条件：有限能量精确端点可达 iff ∫σ²/(T−t)<∞；唯一最小能量为(x−y)²/(2T)+½∫σ²/(T−t)，桥控制u=(y−X)/(T−t)。有限L²终端伴随另需且仅需∫σ²/(T−t)²<∞。因此有限能量控制和标准终端FBSDE的适定性不能合并成一个条件。
+
+有限软端点Riccati/FBSDE已显式求解，独立审阅补齐完整配方、唯一性、一般σ的终端MSE及软控制到硬控制的精确L²收敛式。常非零噪声下，软端点MSE可趋零而总成本发散。该推导约束参数随机场建模所需的边界假设，不否定已验证的离散路径概率head问题，也没有把标量桥控制结果推广为完整Transformer原权重识别。没有新增模型实验。
