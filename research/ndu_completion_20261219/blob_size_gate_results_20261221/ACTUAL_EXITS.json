@@ -1,0 +1,121 @@
+{
+  "actual_exits_unchanged": true,
+  "after_exact_preparation": {
+    "actual_exit_code": 0,
+    "base": "a7c6c37848ffaddba8f4addd808c4a97945b3975",
+    "command_paths_are_relative_projection": true,
+    "command_projection": [
+      "python",
+      "-B",
+      "scripts/check_blob_size.py",
+      "--base",
+      "a7c6c37848ffaddba8f4addd808c4a97945b3975",
+      "--head",
+      "6bbb200946fc62dc32f817dbdbb80099738ac5ca",
+      "--max-bytes",
+      "512000",
+      "--allowlist",
+      ".github/blob-size-allowlist.txt"
+    ],
+    "ended_utc": "2026-12-21T12:15:43.619792+00:00",
+    "head": "6bbb200946fc62dc32f817dbdbb80099738ac5ca",
+    "passed": true,
+    "raw_actual_wait_identity": {
+      "bytes": 2074,
+      "sha256": "5f776081ec495956fdf46a10c54b32fbadef6513b3d5085591818ca64b133423"
+    },
+    "source_after": {
+      ".github/blob-size-allowlist.txt": {
+        "bytes": 4278,
+        "sha256": "363f7e0e477b2330a7587dcdb9ecdaff9b648f2fba3250d3872f8d803c829e9b"
+      },
+      "scripts/check_blob_size.py": {
+        "bytes": 5340,
+        "sha256": "a6a66ffc6c1fe7f52092c96e746725de38a7ea8a2bb4d7fd7f4c825b778c14c9"
+      }
+    },
+    "source_before": {
+      ".github/blob-size-allowlist.txt": {
+        "bytes": 4278,
+        "sha256": "363f7e0e477b2330a7587dcdb9ecdaff9b648f2fba3250d3872f8d803c829e9b"
+      },
+      "scripts/check_blob_size.py": {
+        "bytes": 5340,
+        "sha256": "a6a66ffc6c1fe7f52092c96e746725de38a7ea8a2bb4d7fd7f4c825b778c14c9"
+      }
+    },
+    "source_unchanged": true,
+    "started_utc": "2026-12-21T12:14:37.677217+00:00",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 369519,
+      "sha256": "5f757088c6ebea0ba5fcb8ca85bf852d89ea52c143c036f375ec0e2640a40edc"
+    },
+    "timed_out": false,
+    "timeout_seconds": 600,
+    "wall_seconds": 65.94261146299687
+  },
+  "original": {
+    "actual_exit_code": -15,
+    "base": "a7c6c37848ffaddba8f4addd808c4a97945b3975",
+    "command_paths_are_relative_projection": true,
+    "command_projection": [
+      "python",
+      "-B",
+      "scripts/check_blob_size.py",
+      "--base",
+      "a7c6c37848ffaddba8f4addd808c4a97945b3975",
+      "--head",
+      "6bbb200946fc62dc32f817dbdbb80099738ac5ca",
+      "--max-bytes",
+      "512000",
+      "--allowlist",
+      ".github/blob-size-allowlist.txt"
+    ],
+    "ended_utc": "2026-12-21T11:52:56.626755+00:00",
+    "head": "6bbb200946fc62dc32f817dbdbb80099738ac5ca",
+    "passed": false,
+    "raw_actual_wait_identity": {
+      "bytes": 1853,
+      "sha256": "d1ea893e8281eddf2c240ab9c28b833c920b5fe122a57dadcc626ba381bc70bc"
+    },
+    "source_after": {
+      ".github/blob-size-allowlist.txt": {
+        "bytes": 4278,
+        "sha256": "363f7e0e477b2330a7587dcdb9ecdaff9b648f2fba3250d3872f8d803c829e9b"
+      },
+      "scripts/check_blob_size.py": {
+        "bytes": 5340,
+        "sha256": "a6a66ffc6c1fe7f52092c96e746725de38a7ea8a2bb4d7fd7f4c825b778c14c9"
+      }
+    },
+    "source_before": {
+      ".github/blob-size-allowlist.txt": {
+        "bytes": 4278,
+        "sha256": "363f7e0e477b2330a7587dcdb9ecdaff9b648f2fba3250d3872f8d803c829e9b"
+      },
+      "scripts/check_blob_size.py": {
+        "bytes": 5340,
+        "sha256": "a6a66ffc6c1fe7f52092c96e746725de38a7ea8a2bb4d7fd7f4c825b778c14c9"
+      }
+    },
+    "source_unchanged": true,
+    "started_utc": "2026-12-21T11:42:56.609170+00:00",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": true,
+    "timeout_seconds": 600,
+    "wall_seconds": 600.0175504489962
+  },
+  "private_host_paths_and_ephemeral_pid_omitted": true,
+  "schema": "hepta.blob-size-gate.public-exit-projection.v1"
+}

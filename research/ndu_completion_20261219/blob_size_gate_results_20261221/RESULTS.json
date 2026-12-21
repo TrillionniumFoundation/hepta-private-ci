@@ -1,0 +1,60 @@
+{
+  "actual_exit_code": 0,
+  "categories": {
+    "binary, allowlisted": 5,
+    "binary, ok": 99,
+    "non-binary, allowlisted": 7,
+    "non-binary, ok": 2496
+  },
+  "checked_files": 2607,
+  "fixed_base": "a7c6c37848ffaddba8f4addd808c4a97945b3975",
+  "fixed_head": "6bbb200946fc62dc32f817dbdbb80099738ac5ca",
+  "gate_reexecuted_by_projector": false,
+  "github_or_main_required_checks_claimed_pass": false,
+  "input_manifests": {
+    "preparation": {
+      "bytes": 1222,
+      "sha256": "c01b1abdbe1f74a7eab6be831f6e58b4ef244277a01d09e11bce04b85d412687"
+    },
+    "review": {
+      "bytes": 4229,
+      "sha256": "4e08ea6c639746656c3d4e531c35a1b0a7ddf333a4c36b4264504e8c08446daa"
+    },
+    "run": {
+      "bytes": 1609,
+      "sha256": "492b5d45dd0c5ad1579d6790b2c59738cb740c898942da79a1e3e3ee035f865c"
+    }
+  },
+  "local_fixed_range_gate_only": true,
+  "max_bytes": 512000,
+  "objects": {
+    "all_verified_before_first_write": true,
+    "canonical_bytes": 2054258,
+    "exact_insertions": 187,
+    "fetches": 0,
+    "index_and_worktree_unchanged": true,
+    "missing_after": 0,
+    "needed_after": 2437,
+    "preparation_actual_exit_code": 0,
+    "preparation_wall_seconds": 3.5590748419999727
+  },
+  "original_attempt": {
+    "actual_exit_code": -15,
+    "timed_out": true,
+    "wall_seconds": 600.0175504489962
+  },
+  "schema": "hepta.blob-size-gate.public-results.v1",
+  "scientific_program_executed": false,
+  "timeout_seconds": 600,
+  "unchanged_sources": {
+    ".github/blob-size-allowlist.txt": {
+      "bytes": 4278,
+      "sha256": "363f7e0e477b2330a7587dcdb9ecdaff9b648f2fba3250d3872f8d803c829e9b"
+    },
+    "scripts/check_blob_size.py": {
+      "bytes": 5340,
+      "sha256": "a6a66ffc6c1fe7f52092c96e746725de38a7ea8a2bb4d7fd7f4c825b778c14c9"
+    }
+  },
+  "wall_seconds": 65.94261146299687
+}
