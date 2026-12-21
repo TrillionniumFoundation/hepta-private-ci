@@ -60,4 +60,3 @@ hia_owner_source_runner = rule(
         "_script": attr.label(default = "//hia:bazel_owner_source.py", allow_single_file = True),
     },
 )
-

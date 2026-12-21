@@ -170,4 +170,3 @@ def hia_gnu_crate(role):
             tags = ["manual"],
             visibility = ["//visibility:public"],
         )
-

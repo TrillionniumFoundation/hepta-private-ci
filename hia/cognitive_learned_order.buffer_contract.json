@@ -137,8 +137,8 @@
     },
     {
       "path": "hia/tests/test_cognitive_learned_order_abi.py",
-      "bytes": 14896,
-      "sha256": "1b534d3ad262eabb74e574da831918fd324c2ee34cee1839698798838335701e"
+      "bytes": 15088,
+      "sha256": "45c499bdf419bcb7598e0a36beba3c0a908b149dbf51d40a5cb59c409d9948e8"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
@@ -187,13 +187,13 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "bytes": 161904,
-      "sha256": "ba4186654c4cc9b69afc8f6c3b85c5f8154947f27b6f6191c2ba6cc04d2fe5a7"
+      "bytes": 163188,
+      "sha256": "08618ed3017cae4b77d6f203e994df51ebeb897bab46161fbdef993717797c85"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
-      "bytes": 29742,
-      "sha256": "8d7ec3338ad0cd3595fb7f5982409b2676a940abfd12cd1f6a7764e7eb9da732"
+      "bytes": 31779,
+      "sha256": "7c20e4d630447dbb86a42f34da7daa0799ff7f8915abfdd91aec2b91deb90376"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs",
@@ -314,6 +314,21 @@
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_channel_order_tests.rs",
       "bytes": 23855,
       "sha256": "dc24fd6d0a4f26c0de35daa438a1fdc3bb86dcd5e7cd6fc97619069faea3ee62"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generator_order.rs",
+      "bytes": 1783,
+      "sha256": "f0995e5236c8e3d83d6970512a7b6459ad32555200a6eb47074621704e6286fd"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generator_order_tests.rs",
+      "bytes": 20899,
+      "sha256": "64f2e37203c91d3c41d9e70b0535332de5ae85240da6ea48c75686a95b289c72"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
+      "bytes": 23619,
+      "sha256": "13a4fcfda2a89478ad3e9b99c1b952cbf79f042826e3ef464e31ece56a885f12"
     }
   ],
   "validation": {
@@ -544,6 +559,61 @@
       "comparator": "channel ascending, channel_rank ascending, complete record_id ascending, Revision ascending; stable original input order for full ties"
     },
     "ordinary_host_tests": "Four tests preserve the full original union and recall functions with private-name-only changes, exercise the real codec using original-comparator reply fixtures, and check all-channel/full-u32/full-ID/Revision/stability bounds, complete payload atomicity, and errors before and after the actual sort callback. They do not establish native execution.",
+    "current_native_qualification": "NOT_RUN",
+    "current_owner_qualification": "NOT_RUN",
+    "historical_pass_transferred": false
+  },
+  "generator_canonicalization_consumer": {
+    "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
+    "functions": [
+      "GeneratedCandidateInputV1::new",
+      "completeness_digest_bounded"
+    ],
+    "actual_bodies": [
+      "GeneratedCandidateInputV1::new_with_order",
+      "completeness_digest_with_order"
+    ],
+    "adapter": "codex-rs/hepta-memory-retrieval/src/generator_order.rs",
+    "generator_limit": 8,
+    "public_domain": "The original constructor and input validator reject zero or more than eight batches before their selected sort sites. The total candidate count remains at most 512 under the original checks.",
+    "ordering": "Ascending complete RetrievalGeneratorOwnerV1 enum order, with original input ordinal retained for equal tags; batch and receipt payloads are not included in the sort key.",
+    "exact_key": "-i64::from(generator_code(owner))",
+    "key_bound": "All eight unchanged enum tags and wire codes agree at 0..7; exact signed scores are -7..0. Existing descending signed-score order therefore equals the original ascending stable enum-key sort.",
+    "buffer_bounds": {
+      "source_max_bytes": 80,
+      "output_max_bytes": 80,
+      "workspace_max_bytes": 64
+    },
+    "atomicity": "The unchanged generation-bound typed owner checks returned size, version, count, all indices, uniqueness, full signed order and original-index ties before the first swap of complete batches or receipt references. Public construction returns a value only after the original validation completes.",
+    "error_order": "Constructor batch-count rejection precedes batch ordering. Completeness receipt ordering precedes receipt.validate and duplicate-generator detection in their original stable order; complete receipt checks precede constructed-value candidate validation. Input.validate retains every batch.validate, checked total-512 accumulation, duplicate and canonical-order check before final completeness recomputation/digest comparison. Backend or protocol refusal maps to GeneratorErrorV1::Recall(RecallErrorV1::Arithmetic) at the selected sort position, with no fallback.",
+    "wide_private_domain": "The complete original private completeness_digest remains byte-identical under cfg(any(not(hia-native), test)); its empty and above-eight behavior is not redefined by the new bounded production adapter.",
+    "default_feature": "The public constructor retains the original stable batches.sort_by_key in its default callback; bounded completeness dispatch calls the unchanged original private function by default.",
+    "production_route": "Memory execute_owner_observation -> generated_input_from_owner_observation -> GeneratedCandidateInputV1::new. Subsequent recall_generated_with_engram, recall_generated, build_candidate_union_from_generated and observe_retrieval_assignment validate the same generated input and reach bounded completeness recomputation.",
+    "semantic_reference": {
+      "revision": "69f6dfda553ebaad546edc1883d1775a764815c8",
+      "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
+      "bytes": 29742,
+      "sha256": "8d7ec3338ad0cd3595fb7f5982409b2676a940abfd12cd1f6a7764e7eb9da732",
+      "git_blob": "887967ffd37a57e596fc38a4d91aa9ace700e18f",
+      "functions": {
+        "GeneratedCandidateInputV1::new": {
+          "bytes": 533,
+          "sha256": "279a879fa7ad848f5f7cd814923b18cc7601d08aae344b73998818aa25297042",
+          "git_blob": "4cbbf5d4277d4c21d70712b4346455517645f11a"
+        },
+        "GeneratedCandidateInputV1::validate": {
+          "bytes": 1367,
+          "sha256": "773b3997871a0a608dfcb8a2e065d8bd30388f6b5996e6e6b60016a17c734875",
+          "git_blob": "004db4a474bc8e19c420ddae6732c2c2479e6e64"
+        },
+        "completeness_digest": {
+          "bytes": 740,
+          "sha256": "7cf6c3f595716b6d2a46a4ce90bbea98397b719c125db034b31fff3296273529",
+          "git_blob": "a8c068f6635c764489e2e3b062a7889322216bcb"
+        }
+      }
+    },
+    "ordinary_host_tests": "Four new methods retain complete original constructor, input-validator and completeness algorithms with explicit name/receiver normalization only. They check exact transport/full payloads, stable duplicate tags, late-refusal atomicity, original error precedence, the wide private domain, and whole public union/recall/Engram/assignment objects for 0, 1 and 512 candidates. Injected replies establish host behavior, not native qualification; downstream unchanged algorithms are shared.",
     "current_native_qualification": "NOT_RUN",
     "current_owner_qualification": "NOT_RUN",
     "historical_pass_transferred": false

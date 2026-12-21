@@ -706,3 +706,6 @@ fn recomputed_wrappers_reject_unobserved_candidates_and_unavailable_owners() {
         assert_eq!(recall.validate(), Err(error));
     }
 }
+
+#[path = "generator_order_tests.rs"]
+mod order_tests;

@@ -13,4 +13,3 @@ hia_owner_audit_sources = repository_rule(
     local = True,
     doc = "Fail closed unless the caller explicitly supplies the verified audit repository.",
 )
-

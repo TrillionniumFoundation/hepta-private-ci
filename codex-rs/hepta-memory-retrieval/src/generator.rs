@@ -32,6 +32,10 @@ use crate::RetrievalPolicyV1;
 use crate::build_candidate_union;
 use crate::recall;
 
+#[cfg(any(feature = "hia-native", test))]
+#[path = "generator_order.rs"]
+mod generator_order;
+
 pub const MAX_RETRIEVAL_GENERATORS: usize = 8;
 
 const GENERATOR_RECEIPT_DOMAIN: &[u8] = b"hepta.retrieval-generator-receipt.v1";
@@ -231,12 +235,31 @@ pub struct GeneratedCandidateInputV1 {
 }
 
 impl GeneratedCandidateInputV1 {
-    pub fn new(mut batches: Vec<RetrievalGeneratorBatchV1>) -> Result<Self, GeneratorErrorV1> {
+    pub fn new(batches: Vec<RetrievalGeneratorBatchV1>) -> Result<Self, GeneratorErrorV1> {
+        #[cfg(feature = "hia-native")]
+        {
+            Self::new_with_order(batches, |batches| {
+                generator_order::order(batches, |batch| batch.receipt.generator)
+            })
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            Self::new_with_order(batches, |batches| {
+                batches.sort_by_key(|batch| batch.receipt.generator);
+                Ok(())
+            })
+        }
+    }
+
+    fn new_with_order(
+        mut batches: Vec<RetrievalGeneratorBatchV1>,
+        order: impl FnOnce(&mut [RetrievalGeneratorBatchV1]) -> Result<(), GeneratorErrorV1>,
+    ) -> Result<Self, GeneratorErrorV1> {
         if batches.is_empty() || batches.len() > MAX_RETRIEVAL_GENERATORS {
             return Err(GeneratorErrorV1::InvalidGeneratorCount);
         }
-        batches.sort_by_key(|batch| batch.receipt.generator);
-        let source_completeness_digest = completeness_digest(&batches)?;
+        order(&mut batches)?;
+        let source_completeness_digest = completeness_digest_bounded(&batches)?;
         let value = Self {
             batches,
             source_completeness_digest,
@@ -270,7 +293,7 @@ impl GeneratedCandidateInputV1 {
             }
             previous = Some(batch.receipt.generator);
         }
-        if self.source_completeness_digest != completeness_digest(&self.batches)? {
+        if self.source_completeness_digest != completeness_digest_bounded(&self.batches)? {
             return Err(GeneratorErrorV1::DigestMismatch("source_completeness"));
         }
         Ok(())
@@ -658,6 +681,46 @@ fn validate_receipts(
     Ok(total_candidates)
 }
 
+fn completeness_digest_bounded(
+    batches: &[RetrievalGeneratorBatchV1],
+) -> Result<Digest32, GeneratorErrorV1> {
+    #[cfg(feature = "hia-native")]
+    {
+        completeness_digest_with_order(batches, |receipts| {
+            generator_order::order(receipts, |receipt| receipt.generator)
+        })
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        completeness_digest(batches)
+    }
+}
+
+#[cfg(any(feature = "hia-native", test))]
+fn completeness_digest_with_order(
+    batches: &[RetrievalGeneratorBatchV1],
+    order: impl FnOnce(&mut [&RetrievalGeneratorReceiptV1]) -> Result<(), GeneratorErrorV1>,
+) -> Result<Digest32, GeneratorErrorV1> {
+    let mut receipts = batches
+        .iter()
+        .map(|batch| &batch.receipt)
+        .collect::<Vec<_>>();
+    order(&mut receipts)?;
+    let mut bytes = Vec::new();
+    bytes.extend_from_slice(SOURCE_COMPLETENESS_DOMAIN);
+    push_len(&mut bytes, receipts.len());
+    let mut seen = BTreeSet::new();
+    for receipt in receipts {
+        receipt.validate()?;
+        if !seen.insert(receipt.generator) {
+            return Err(GeneratorErrorV1::DuplicateGenerator(receipt.generator));
+        }
+        push_digest(&mut bytes, receipt.receipt_digest);
+    }
+    Ok(Digest32::of_bytes(&bytes))
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
 fn completeness_digest(
     batches: &[RetrievalGeneratorBatchV1],
 ) -> Result<Digest32, GeneratorErrorV1> {

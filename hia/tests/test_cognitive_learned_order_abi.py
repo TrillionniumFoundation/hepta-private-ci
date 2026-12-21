@@ -145,6 +145,9 @@ QUALIFICATION_PATHS = (
     'codex-rs/hepta-memory-retrieval/src/engram_path_order_tests.rs',
     "codex-rs/hepta-memory-retrieval/src/generation_bound_channel_order.rs",
     "codex-rs/hepta-memory-retrieval/src/generation_bound_channel_order_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/generator_order.rs",
+    "codex-rs/hepta-memory-retrieval/src/generator_order_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
 )
 
 

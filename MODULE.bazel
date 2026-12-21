@@ -740,6 +740,7 @@ rbe_platform_repository(
 # target is manual and no existing product/release target depends on it.
 # Unlike standard git_repository, this keeps the real checkout's .git files.
 hia_hepta_repository = use_repo_rule("//hia:bazel_hepta_repository.bzl", "hia_hepta_repository")
+
 hia_hepta_repository(
     name = "hepta_pinned_source",
     toolchain_lock = "//hia:toolchain.json",
@@ -747,4 +748,5 @@ hia_hepta_repository(
 
 # The default repository rejects use; GNU owner tests register a verified snapshot.
 hia_owner_audit_sources = use_repo_rule("//hia:bazel_owner_source_repository.bzl", "hia_owner_audit_sources")
+
 hia_owner_audit_sources(name = "hia_owner_audit_sources")

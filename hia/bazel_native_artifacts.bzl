@@ -144,7 +144,6 @@ hia_native_artifacts = rule(
     doc = "Build the complete original native-selfhost output with declared source and tools; no seed-only or backend substitution.",
 )
 
-
 def _prebuilt_tool_impl(ctx):
     executable = ctx.actions.declare_file(ctx.label.name)
     ctx.actions.symlink(

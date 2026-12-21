@@ -310,18 +310,18 @@ toolchain_type(
 hia_native_artifacts(
     name = "native_artifacts_gnu",
     driver = ":build.py",
-    hepta_checkout = ":native_producer_checkout",
-    sources = ":build_inputs",
-    toolchain_lock = ":toolchain.json",
     exec_compatible_with = [
         "@platforms//cpu:x86_64",
         "@platforms//os:linux",
     ],
+    hepta_checkout = ":native_producer_checkout",
+    sources = ":build_inputs",
+    tags = ["manual"],
     target_compatible_with = [
         "@llvm//constraints/libc:gnu.2.28",
         "@platforms//cpu:x86_64",
         "@platforms//os:linux",
     ],
-    tags = ["manual"],
+    toolchain_lock = ":toolchain.json",
     visibility = ["//visibility:public"],
 )
