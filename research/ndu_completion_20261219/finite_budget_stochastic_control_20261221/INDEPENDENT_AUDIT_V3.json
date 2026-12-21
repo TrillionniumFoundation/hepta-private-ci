@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.ndu.finite-budget-independent-static-review.v3",
+  "passed": true,
+  "review_type": "manual static mathematics and source-diff review",
+  "source_sha256": "61a61eda7c70bd6b4b88e70e5bd2a5ba7939cf3238bfc2209817ab11af8b2cc3",
+  "source_bytes": 15629,
+  "prior_source_sha256": "b37d9107aabcc455bffe9a697dc6c925be7ce597bb51cb047b7f59262565cf86",
+  "scientific_source_imported": false,
+  "scientific_execution": false,
+  "enumeration_executed": false,
+  "random_sampling_executed": false,
+  "models_executed": false,
+  "source_modified_by_reviewer": false,
+  "resolved_findings": [
+    {
+      "id": "FB-01",
+      "scope": "V1 line 116",
+      "finding": "One-sided O constraints do not imply the asserted upper cost",
+      "resolved_in_v2": true
+    },
+    {
+      "id": "FB-02",
+      "scope": "V1 line 98",
+      "finding": "Positive continuous allocation equality requires handling zero-variance coordinates",
+      "resolved_in_v2": true
+    }
+  ],
+  "remaining_definite_mathematical_errors": [],
+  "implementation_boundaries": [
+    "Gradient-vector numerical error does not include floating evaluation of the acceptance gate; use a proven lower gate bound.",
+    "Uniform vector-error event permits data-dependent directions, but does not assert posterior probability conditional on acceptance.",
+    "Actual model moment, smoothness, complete-objective critic and numerical bounds remain separate proof obligations."
+  ],
+  "previous_reviewed_version": {
+    "bytes": 14986,
+    "sha256": "db97511152fe68e03558b206259c63c2f7f6036e8b6ad9b8de401116c5878973"
+  },
+  "v3_clarifications_reviewed": [
+    "Explicit conservative lower numerical acceptance gate",
+    "Joint run guarantee is not posterior conditional on acceptance",
+    "Coupled fine/coarse correction terminology"
+  ],
+  "earlier_expected_v2_identity_check": {
+    "exit_code": 1,
+    "reason": "Author updated to V3 before the review snapshot; no scientific execution or retry."
+  }
+}
