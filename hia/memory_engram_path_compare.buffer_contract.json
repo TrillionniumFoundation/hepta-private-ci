@@ -1,0 +1,374 @@
+{
+  "schema": "codex.hia.memory-engram-path-compare-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_memory_engram_path_compare",
+  "source_bytes": 12872,
+  "source_sha256": "ab17f6ab563cfcd25ef822157a2675f60855a4eb01a3b483f3b40948e1914a35",
+  "scope": "The original receipt activation-path adjacency predicate. Complete path payloads are borrowed for comparison, never sorted, truncated or rewritten by this kernel.",
+  "authority": "Pure ordering predicate; no state mutation, resource accounting, digest computation, persistent write, clock or external side effect.",
+  "integration_parent": "80b17805a24e8eee6c2fe39bb5f0124d28ed4d31",
+  "hepta_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "source_origin": "New HIA source; all parser, VM, native ABI, owner and real-merge qualifications remain NOT_RUN.",
+  "source_authority": {
+    "revision": "80b17805a24e8eee6c2fe39bb5f0124d28ed4d31",
+    "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "bytes": 61521,
+    "sha256": "34fb4490447fbb30cbcc9ae8e2a3b56a8ff70991aed40deec36928e11f1c24a8",
+    "git_blob": "f180119a0e67861cab4498d3584da7362120ad44",
+    "fixture": "hia/tests/fixtures/memory_engram_path_compare/engram.rs.txt",
+    "parts": [
+      {
+        "name": "relation",
+        "prefix": "#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]\npub enum SynapseRelationV1 {",
+        "bytes": 215,
+        "sha256": "3f196b152d00873e4cd52e6c0636eb8fc0e5c0e8fa914b06d54b71a935dd8c4e"
+      },
+      {
+        "name": "path",
+        "prefix": "#[derive(Clone, Debug, Eq, PartialEq)]\npub struct EngramActivationPathV1 {",
+        "bytes": 214,
+        "sha256": "3d0d43d3e0dbf92a9564154f2a3e5f8bf4072c43fc98b553054e154915347aea"
+      },
+      {
+        "name": "absolute",
+        "prefix": "fn abs_raw(",
+        "bytes": 59,
+        "sha256": "70d219ccf3019a27bfd6696acdd4abd130def1c9c19d1b7c286a426078751222"
+      },
+      {
+        "name": "before",
+        "prefix": "fn activation_path_before(",
+        "bytes": 633,
+        "sha256": "9ebeededd6c75dca438e2b5be83b839066c7cc96faa45f984d746e7654b14440"
+      }
+    ],
+    "dependencies": [
+      {
+        "path": "codex-rs/hepta-types/src/fixed.rs",
+        "bytes": 5451,
+        "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc",
+        "git_blob": "b5cf0de5e013e4f6d4416609de0f293d7865203e",
+        "fixture": "hia/tests/fixtures/memory_engram_path_compare/fixed.rs.txt",
+        "name": "fixed.rs"
+      },
+      {
+        "path": "codex-rs/hepta-types/src/identity.rs",
+        "bytes": 14230,
+        "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559",
+        "git_blob": "1062733e9bcc294f6c04b8224eb604168ea729af",
+        "fixture": "hia/tests/fixtures/memory_engram_path_compare/identity.rs.txt",
+        "name": "identity.rs"
+      },
+      {
+        "path": "codex-rs/hepta-types/src/bounded.rs",
+        "bytes": 3413,
+        "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9",
+        "git_blob": "5b8afd7be362d5383283d03b785b57b6128fa28d",
+        "fixture": "hia/tests/fixtures/memory_engram_path_compare/bounded.rs.txt",
+        "name": "bounded.rs"
+      }
+    ]
+  },
+  "input": {
+    "encoding": "Nine little-endian u64 header words followed by four complete StableId byte strings.",
+    "header_bytes": 72,
+    "header_words": [
+      "version = 1",
+      "left contribution original i64 bits",
+      "right contribution original i64 bits",
+      "left relation = 0..7",
+      "right relation = 0..7",
+      "left source ID length",
+      "left target ID length",
+      "right source ID length",
+      "right target ID length"
+    ],
+    "payload_order": [
+      "left source ID",
+      "left target ID",
+      "right source ID",
+      "right target ID"
+    ],
+    "identity_bytes": {
+      "minimum": 1,
+      "maximum": 128,
+      "grammar": "ASCII A-Z, a-z, 0-9, dot, underscore, dash and colon; every byte checked.",
+      "comparison": "Complete unsigned byte lexicographic order; a proper prefix sorts before its extension."
+    },
+    "contribution_raw_min": -9223372036854775808,
+    "contribution_raw_max": 9223372036854775807,
+    "relation_discriminants": {
+      "Associative": 0,
+      "Temporal": 1,
+      "Causal": 2,
+      "Procedural": 3,
+      "Predictive": 4,
+      "Supports": 5,
+      "Inhibitory": 6,
+      "Contradicts": 7
+    },
+    "exact_bytes": "72 + the four bounded identity lengths",
+    "minimum_bytes": 76,
+    "maximum_bytes": 584,
+    "trailing_bytes": "Rejected, including a complete extra word. No identifier hashing, interning, padding or prefix truncation."
+  },
+  "output": {
+    "minimum_bytes": 16,
+    "written_bytes": 16,
+    "words": [
+      "version = 1",
+      "strict-before boolean = 0 or 1"
+    ],
+    "equal_keys": false,
+    "tail": "All bytes at offsets 16 and above remain unchanged."
+  },
+  "workspace": {
+    "minimum_bytes": 0,
+    "reads": false,
+    "writes": false,
+    "extra_capacity": "Accepted and unchanged."
+  },
+  "ordering": {
+    "keys": [
+      "unsigned magnitude of contribution, descending",
+      "complete source StableId bytes, ascending",
+      "complete target StableId bytes, ascending",
+      "original relation discriminant, ascending"
+    ],
+    "maximum_magnitude": 9223372036854775808,
+    "signed_semantics": "The sign bit selects wrapping unsigned zero-minus-bits, exactly matching i64::unsigned_abs including i64::MIN. Opposite signs with equal magnitudes tie.",
+    "strictness": "A pair whose four ordering keys are all equal returns false.",
+    "private_reference_domain": "The exact original full-i64 bool helper body is retained for the default owner and tests; production receipt admission is not broadened."
+  },
+  "return_values": {
+    "success": 16,
+    "invalid_source": 4294967295,
+    "insufficient_output": 4294967294
+  },
+  "mutation": {
+    "source": "Read-only. Safe Rust borrowing supplies non-overlapping valid source/output/workspace regions.",
+    "validation_order": "Complete source header, all lengths, every identity byte and exact total extent are checked before output capacity.",
+    "output": "No output writes on any rejection. Complete comparison precedes both successful stores.",
+    "workspace": "Unchanged for success and rejection."
+  },
+  "typed_host": {
+    "path": "codex-rs/hepta-memory-retrieval/src/engram_path_compare.rs",
+    "entry": "path_compare::before",
+    "packet": "Preserve original signed raw bits, all four complete identities and the original relation_code tags. Maximum source allocation is 584 bytes.",
+    "reply_checks": [
+      "written count exactly 16",
+      "version exactly 1",
+      "decision exactly 0 or 1"
+    ],
+    "backend_failure": "EngramErrorV1::Arithmetic, with no fallback.",
+    "false_result": "The unchanged caller returns EngramErrorV1::NonCanonical(\"activation_paths\").",
+    "default_owner": "Ok(original activation_path_before(left, right)); the original bool function body is byte-for-byte retained.",
+    "caller_order": [
+      "all original receipt-level checks",
+      "per path: self/missing endpoint check",
+      "per path: original contribution magnitude/range check",
+      "per path: original negative relation sign check",
+      "per path: original duplicate key insertion",
+      "original adjacency comparison position",
+      "original subsequent payload/budget/confidence/digest checks"
+    ],
+    "maximum_valid_receipt_paths": 64,
+    "maximum_adjacency_calls_per_receipt": 63,
+    "zero_or_one_path": "No adjacency backend call."
+  },
+  "source_control_bounds": {
+    "validated_id_strings": 4,
+    "maximum_bytes_per_id": 128,
+    "maximum_identity_validation_bytes": 512,
+    "maximum_lexicographic_pair_iterations": 256,
+    "maximum_call_depth": 4,
+    "recursion": false
+  },
+  "qualification_sources": [
+    {
+      "path": "hia/memory_engram_path_compare.hepta",
+      "bytes": 12872,
+      "sha256": "ab17f6ab563cfcd25ef822157a2675f60855a4eb01a3b483f3b40948e1914a35"
+    },
+    {
+      "path": "hia/tests/test_memory_engram_path_compare_abi.py",
+      "bytes": 14521,
+      "sha256": "89c16ffd0e2bcecfc309c925ec67a7ee5444c17822e9d5ad8a8ffe72d3a70194"
+    },
+    {
+      "path": "hia/tests/memory_engram_path_compare_original.py",
+      "bytes": 11752,
+      "sha256": "1b03ae158b0c7eaf4f284c1a678dfe184d6b32537da6519bc9b51a5dafffcc2f"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_path_compare/engram.rs.txt",
+      "bytes": 61521,
+      "sha256": "34fb4490447fbb30cbcc9ae8e2a3b56a8ff70991aed40deec36928e11f1c24a8"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_path_compare/fixed.rs.txt",
+      "bytes": 5451,
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_path_compare/identity.rs.txt",
+      "bytes": 14230,
+      "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_path_compare/bounded.rs.txt",
+      "bytes": 3413,
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "bytes": 61882,
+      "sha256": "89920298c7fb699a2d13edc9fbea749f1278393b4b28bf67498f82b224ba21ae"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_path_compare.rs",
+      "bytes": 2224,
+      "sha256": "8e8234e490dd04c143be9779ef30a3b45ed45a6f4533d06f1a5c9f22727635cf"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_path_compare_tests.rs",
+      "bytes": 11077,
+      "sha256": "cde91bcd0733e2f1c3239c106ed2647efd9a10eedd12ce5a9878aa2704a1111c"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+      "bytes": 85627,
+      "sha256": "3a74020b91b8a8e1f9fe1294cb54237c76fde95e571f5658462827456b184406"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
+      "bytes": 29742,
+      "sha256": "8d7ec3338ad0cd3595fb7f5982409b2676a940abfd12cd1f6a7764e7eb9da732"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "bytes": 713,
+      "sha256": "f117e819563b657e29a81e23fe6e9708a4b39643548f18fe8a9179a78ac60eb4"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/engram_path_compare.rs",
+      "bytes": 598,
+      "sha256": "92eea17699876189bf5ece9db384c5ab889f17894ec798e7eaee02c9f12093b3"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 2761,
+      "sha256": "5c82b3528030c2404eed715cb24de8988999244bcf03c602ed3a80f07e16e3d2"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 8469,
+      "sha256": "cdf9765d023cb74343b7abb389b64d748d14423286fb469acfb7aee56f0ef4c4"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 14707,
+      "sha256": "07ef6fea152f808424bba57d9bf6e018ae55efb4f079701a2e21f619871fbcb6"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/fixed.rs",
+      "bytes": 5451,
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "bytes": 14230,
+      "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/bounded.rs",
+      "bytes": 3413,
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9"
+    },
+    {
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "bytes": 1896,
+      "sha256": "23adf945c196dc452ad3aaa227f27be6a4433a1890f405a531bb899e52f96ac1"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs",
+      "bytes": 18930,
+      "sha256": "481e342fae3d41243b62145e71f6a125d1d75a6e398b50551470356bb1b56bc7"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "bytes": 5964,
+      "sha256": "3fca6c9ee8f7a65a24bd0d4c6487f976df8633784388ccbf5e7d4740f1c15490"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23399,
+      "sha256": "984023b4f6e06cdc2b43f3cbb697351a7ebf0b93855c418710d8136c2de8450a"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 420772,
+      "sha256": "31f69d188acab9cdaf29f243c95d24737e5a76b0231699be4b1a81df1af42a83"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 3571,
+      "sha256": "6ca7f5db97203fb5de58413bccb3d410a39de6a424bd032f37db632a37fc2bf8"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 157845,
+      "sha256": "5ca9b7c3a6d83ec65e3bd5e5aef9435c67381de0ec65c34cb254cb429dd5d1d1"
+    },
+    {
+      "path": "hia/cargo_build.rs",
+      "bytes": 17490,
+      "sha256": "1affc665100bd99397d8fee289ff483476a950a38ed91224be9b54cb47f0d6fa"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 31905,
+      "sha256": "ffc2f46b98cb3e6ffa09271b1fcd492b01bdb1a74ef39233de73633e09e627a8"
+    },
+    {
+      "path": "hia/consumer_manifest.py",
+      "bytes": 9666,
+      "sha256": "69d42a93ebb81004a72e455cc057593d3344460dcdb0552b448c4f81b10ef676"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 70598,
+      "sha256": "71a5733fd58dad2ddc77c7668fb2b23192b032cbd76e02b4e4bea78f626ef025"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30316,
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    }
+  ],
+  "validation": {
+    "source_state": "SOURCE_ONLY",
+    "hia_parse": "NOT_RUN",
+    "core_vm": "NOT_RUN",
+    "raw_current_locked_abi": "NOT_RUN",
+    "default_owner": "NOT_RUN",
+    "native_owner": "NOT_RUN",
+    "real_merge_ci": "NOT_RUN",
+    "historical_qualification_transferred": false,
+    "raw_gate": "hia/tests/test_memory_engram_path_compare_abi.py",
+    "raw_oracle": "Exact frozen relation enum, path struct, abs_raw and activation_path_before declarations compiled with complete original FixedQ32, StableId and BoundedText sources; independently cross-checked by Python wide-integer/byte-tuple ordering.",
+    "ordinary_codec_tests": "The four new methods exercise the actual typed codec, validator callback position and complete receipt objects with injected replies. They are not HIA/native execution evidence.",
+    "reference_limit": "Existing full receipt references share some validation and arithmetic. The separate frozen raw comparator and original identity types provide independent comparison authority.",
+    "environment_hold": "The cancelled original Rust 1.96 restoration and all existing STOPPED/UNKNOWN boundaries remain unchanged."
+  }
+}

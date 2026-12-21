@@ -518,6 +518,13 @@ pub struct EngramRecallReceiptV1 {
 
 impl EngramRecallReceiptV1 {
     pub fn validate(&self) -> Result<(), EngramErrorV1> {
+        self.validate_with_path_comparison(path_compare::before)
+    }
+
+    fn validate_with_path_comparison(
+        &self,
+        mut before: impl FnMut(&EngramActivationPathV1, &EngramActivationPathV1) -> Result<bool, EngramErrorV1>,
+    ) -> Result<(), EngramErrorV1> {
         if self.generation_vector_digest.is_zero() {
             return Err(EngramErrorV1::EmptyDigest("engram_generation_vector"));
         }
@@ -604,7 +611,7 @@ impl EngramRecallReceiptV1 {
                 return Err(EngramErrorV1::DuplicateSynapse);
             }
             if let Some(left) = previous_path
-                && !activation_path_before(left, path)
+                && !before(left, path)?
             {
                 return Err(EngramErrorV1::NonCanonical("activation_paths"));
             }
@@ -1481,6 +1488,7 @@ fn abs_raw(value: i64) -> u64 {
     value.unsigned_abs()
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn activation_path_before(left: &EngramActivationPathV1, right: &EngramActivationPathV1) -> bool {
     let left_magnitude = abs_raw(left.contribution.raw());
     let right_magnitude = abs_raw(right.contribution.raw());
@@ -1611,3 +1619,6 @@ mod tests;
 #[cfg(test)]
 #[path = "engram_order_tests.rs"]
 mod order_tests;
+
+#[path = "engram_path_compare.rs"]
+mod path_compare;

@@ -11,6 +11,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_ACTIVE_CONFIDENCE").is_some() {
         link_native("memory_engram_active_confidence");
     }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_PATH_COMPARE").is_some() {
+        link_native("memory_engram_path_compare");
+    }
     if std::env::var_os("CARGO_FEATURE_TABULAR_CELL_BOUNDS").is_some() {
         link_native("tabular_cell_bounds");
     }

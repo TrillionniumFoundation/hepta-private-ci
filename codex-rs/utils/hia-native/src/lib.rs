@@ -430,6 +430,11 @@ mod engram_active_confidence;
 #[cfg(feature = "memory-engram-active-confidence")]
 pub use engram_active_confidence::memory_engram_active_confidence;
 
+#[cfg(feature = "memory-engram-path-compare")]
+mod engram_path_compare;
+#[cfg(feature = "memory-engram-path-compare")]
+pub use engram_path_compare::memory_engram_path_compare;
+
 #[cfg(feature = "tabular-grid-lookup")]
 mod tabular_grid_lookup;
 #[cfg(feature = "tabular-grid-lookup")]

@@ -2268,3 +2268,6 @@ mod rank_inhibition_tests;
 
 #[path = "engram_path_order_tests.rs"]
 mod path_order_tests;
+
+#[path = "engram_path_compare_tests.rs"]
+mod path_compare_tests;

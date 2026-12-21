@@ -3126,6 +3126,52 @@
       "authored_from_revision": "93f49478b7056c33f1dd11ef837af70db24594f6",
       "integration_parent": "93f49478b7056c33f1dd11ef837af70db24594f6",
       "abi_contract": "hia/memory_engram_active_confidence.buffer_contract.json"
+    },
+    {
+      "module": "memory_engram_path_compare",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_engram_path_compare.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "EngramRecallReceiptV1::validate delegates its original activation-path adjacency check to the private path_compare::before adapter. Endpoint validation, contribution magnitude validation, negative-relation sign validation and duplicate-key insertion remain before the check at each original loop position. The HIA entry compares full i64 unsigned magnitudes descending, then complete source StableId bytes, complete target StableId bytes and the original relation discriminant ascending. All four identities retain their complete 1..128 bytes. Exact equality remains false. The raw kernel and retained original comparator support every i64 including MIN; the production receipt still rejects MIN earlier in the original contribution check. A false comparison retains NonCanonical(\"activation_paths\"); malformed or refused native replies become Arithmetic without fallback. The default route retains the exact original bool comparator. Receipt payloads, digest, resources and persistent owners are unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_engram_path_compare_abi.py",
+      "source_revision": null,
+      "source_origin": "New HIA source preserving the frozen original full-i64 comparator, exact relation enum and original StableId/FixedQ32 implementations; no prior execution qualification is transferred.",
+      "source_git_blob": "312b0f9a793fcf01d4d027abfa18f0f35dbcd799",
+      "source_sha256": "ab17f6ab563cfcd25ef822157a2675f60855a4eb01a3b483f3b40948e1914a35",
+      "authored_from_revision": "80b17805a24e8eee6c2fe39bb5f0124d28ed4d31",
+      "integration_parent": "80b17805a24e8eee6c2fe39bb5f0124d28ed4d31",
+      "abi_contract": "hia/memory_engram_path_compare.buffer_contract.json"
     }
   ],
   "platform_components": [
