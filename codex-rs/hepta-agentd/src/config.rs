@@ -567,6 +567,39 @@ impl AgentdConfig {
         Ok(())
     }
 
+    /// Reconstruct independent selection from complete original owner inputs,
+    /// then attach its exact published model to the ordinary cognitive request
+    /// path. Missing or invalid inputs fail installation; no default is inferred.
+    pub fn with_evaluated_cognitive_bootstrap(
+        self,
+        input: crate::EvaluatedCognitiveBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        let ranker = crate::cognitive_bootstrap::load_evaluated_cognitive_bootstrap_v1(
+            self.identity.agent_id.clone(),
+            self.identity.spawn_generation,
+            input,
+        )
+        .map_err(AgentdError::Invalid)?;
+        self.with_cognitive_ranker(ranker)
+    }
+
+    /// Attach the exact neural family through the same canonical product
+    /// qualification and selector owners, then the ordinary cognitive path.
+    /// The host must supply the existing inference/FinalUse port explicitly;
+    /// a descriptor or local qualification fixture cannot grant installation.
+    pub fn with_evaluated_neural_cognitive_bootstrap(
+        self,
+        input: crate::EvaluatedNeuralCognitiveBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        let ranker = crate::cognitive_bootstrap::load_evaluated_neural_cognitive_bootstrap_v1(
+            self.identity.agent_id.clone(),
+            self.identity.spawn_generation,
+            input,
+        )
+        .map_err(AgentdError::Invalid)?;
+        self.with_cognitive_ranker(ranker)
+    }
+
     pub(crate) fn cognitive_ranker(&self) -> Option<std::sync::Arc<crate::PinnedCognitiveRanker>> {
         self.cognitive_ranker.clone()
     }
