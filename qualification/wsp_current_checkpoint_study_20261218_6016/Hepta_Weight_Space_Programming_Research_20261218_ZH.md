@@ -4,25 +4,21 @@
 
 ## 一、当前结论
 
-**V44（12月20日，纽约时间）：三处真实负收益状态的隐藏表示来源已经接通，新的HIA无分母Bellman乘加内核完成36项实际功能验收。** 直接编辑仍未取得全面的端到端质量或训练成本优势；旧失败端点继续保持拒绝。
+**V45（12月20日，纽约时间）：原46,686条约束下取得了实际F32存储可行的单坐标修复；三点共享读出的精确可实现性与最小修改已经求出；三个真实亏损场景的24张价值界图完成HIA原生验收。** 本版闭合的是这些固定输入上的参数、局部读出和价值验收问题。唯一新候选的完整177世界Actor/价值评估正在按独立协议准备，尚未取得端到端改善、未见环境收益或总体训练成本优势。
 
-固定177世界的307,936条保存值Bellman残差全部严格为零；六个负根成员各得到一条正概率路径，涉及三个世界。原动作源码确认所选路径终点是WAIT↔READ，位于状态23、4、62；根处动作未变。exposed128_iid_46还存在所选路径外的状态447之SUBMIT_0→WAIT负优势，三条路径不能替代全状态保护。诊断新增Actor、DP、argmax、训练和候选均为0；wait4子进程CPU为4.496213秒。全部548个工作原件已逐字复核和保全。
+新候选`e6e85fcf…de7de4`只在上一轮F32候选上再修改坐标56；对147个完整单坐标F32族逐一解析，其中95个非空，选定族内最小距离点后完整原46,686门旧/新失败均为0，R4与外盒也通过。子进程CPU为8.793217秒。这个“一坐标”是相对上一轮候选，不是相对原R3；选择准则是与固定R3的参数距离，不是NDU。上一轮线段候选的0/1拒绝和所有此前失败、成本均保留。
 
-本版同平台新增三个原R3完整Actor和三个单轮native仅头调用，300个F64输出字与原实验全部相同。三份实际H48/H49已经保全，child wait4 CPU为0.273212秒。新的精确Gram、点积和局部参数投影尚未执行；这项来源连接不改变原177质量结果。
+三点真实H49精确Gram秩为3；三个闭WAIT/READ条件的8个活动子集均完成，仅全活动子集满足KKT，精确原始—对偶差为0。两个读出行共98个参数的最小平方移动约1.66552297018e−5。原读出舍入误差约1e−17，已观察到的排序翻转约1e−3。它证明这三个指定状态可通过共享读出修复，没有产生或存储另一个checkpoint；完整六动作、状态447、全部保护集仍须分别验收。
 
-新的解析结果证明：给已保存分数的WAIT/READ分别加全局常数，无法同时恢复这些旧动作。状态相关权重修复必须满足表示分离与参数预算；本版区分围绕保存F64分数的理想增量模型与真实重新计算head所需的点积/舍入误差。没有把局部条件写成全模型不可修复。
+HIA已复用75,904B原生内核，在三个真实退化场景、两个共同law、两个保存policy的上下界图上完成24次原生调用。12,968行、6,676边全部通过，24个完整output/workspace与独立精确参考逐字一致。六个根比较给出严格亏损下界，证明原`fcfc…`候选的退化不是价值重算误差。wait4 child CPU1.15084秒、wall1.170286735秒；本项没有新Actor、DP、编译或模型。原生行算子与host来源桥各有明确职责，native的source/whole_DAG/NDU/production标志仍为0。
 
-同题比较仍是原46,686门下单轮native失败23+4条，累计八轮失败38+7条，Adam1000失败1072+537条。它们是比较失败数。固定177三臂使用单轮native：原49世界每law根为1改善/46相同/2退化，已曝光128为7/120/1；Adam退化更多，但两个候选完整价值与结构门都未通过。
+同题比较的既有结果不变：原46,686门下单轮native失败23+4条，累计八轮38+7，Adam1000为1072+537。原固定177三臂中，单轮native在旧49每law为1个根改善、46相同、2退化，在已曝光128为7/120/1。新存储可行候选不能继承这些旧端点的动作或收益，后继只跑这一候选，并复用原三臂保存结果。相同一次前向将保存H48，避免之后为权重分析再次运行body。
 
-939b可行锚点已与原F32字及同46,686门关联。后继直接Fraction→F32舍入完成25项独立功能资格，包括三个双重舍入反例；没有读取模型或生成修复候选。唯一解析线段候选随后实际完成：连续点全可行，147字直接RN32后旧0/新1条失败，原new row585精确松弛约−1.39903e−8，原R4/外盒通过仍拒绝。它是新存储点，尚无Actor/NDU资格；完整子进程CPU6.808264秒。
+Pocket4本版新观测为纽约23:38–23:39：114 completed、2 failed、0 running/admitted，候选ID仍相同。内存full PSI avg10=26.7、avg60=15.26，资源门再次阻塞；当前行情段248次连接失败、0报价。此轮状态未刷新训练数据，不能将此前11月3日最后报价当作本轮新测量。真实底座、adapter和六次前向已有完整核验；新鲜行情、成熟标签及独立未来窗口仍缺。
 
-HIA有限DAG成对支配入口此前32项实际功能已通过并推送[hepta-runtime e2676100](https://github.com/TrillionniumFoundation/hepta-runtime/commit/e2676100557e459e4f38ce25403b2e8b4457fb2e)。本版证明：原raw mass与F64值势可消去归一化分母，用带符号整数乘加精确判断Bellman下界；最大出度64时66个u64幅值limb加独立符号足够。新增乘法内核已独立完成36/36功能资格：15个数学条件成立、5个数学拒绝、16个写入前拒绝，完整output/workspace全部匹配独立大整数参考。新ELF75,904B，wait4 child CPU1.285623秒。旧32项未重跑。该功能尚未绑定真实177图、一般Fraction floor或NDU采用，source/whole_DAG/NDU/production标志保持false；自由W、上下值势和零裕量边界继续保留。
+官方WeightCode SCAN九臂和Theta200M三臂已完成；Theta的85.12%→39.64%→58.75%包括500次latent backward。最新一手来源继续区分作者结果与本地复现，WISP官方页仍为Code Coming soon。最新main相对前次审阅仅新增四个Agentd测试文件改动，未改变本轮固定Neuron/NDU数学来源。
 
-Pocket4最近完整观测是纽约21:48–21:49：114 completed、2 failed、0 running/admitted；资源门已解除，等待新的成熟标签。采集新段7次连接失败、0报价，源最后报价仍为11月3日，候选ID未变。真实底座/adapter和六次前向已核；新鲜行情与独立未来窗口仍缺。Fit53、HCSN与Pocket4 Laya/ModernBERT是不同模型。
-
-官方WeightCode SCAN九臂和Theta200M三臂已完成；Theta的85.12%→39.64%→58.75%包含500次latent backward。WISP、CoreTab、MSP最新一手来源已核，WISP官方代码仍待发布。作者的小策略成功、严格无拟合合同、架构修复和已训练权重编辑各有作用域。
-
-具体结果、失败与成本见下文和[本版索引](../wsp_research_continuation_20261220_v44_6016/README_ZH.md)。当前目标表见第十一节；历史实验保留，本节合并了V35–V42重复时间快照。
+本版索引见[新增实际结果与证据](../wsp_research_continuation_20261220_v45_6016/README_ZH.md)，原目标状态见第十一节。历史失败和已经使用过的世界全部继续保留；Fresh6未读。
 
 ## 二、Pocket4 实际模型和训练收益
 
@@ -204,6 +200,16 @@ CPU 对历史 ROCm 的 raw PRICE、校准 PRICE、ACT 最大绝对误差分别�
 
 候选ID仍为8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a。本次只刷新状态，没有重新读取整个adapter；最近完整9,988字节adapter核对仍属于V41。三文件完整原件已保存私有包10,591 B／SHA819bd7d054511b7d5cf120bdb2811fe776e7c776081059d61f9f63bc4bbcefed。公开[完整状态摘要](../wsp_research_continuation_20261220_v42_6016/pocket4/PUBLIC_SUMMARY.json)保留每份源的字节身份。
 
+### 2.14 纽约23:38–23:39：资源压力再现，当前段248次连接失败
+
+本版新增三个状态文件的完整独立读取。control时间23:38:53.187、evaluation时间23:39:19.430、input时间23:39:16.465（America/New_York）；不是跨文件原子快照。作业计数仍为114 completed、2 failed、0 running/admitted，candidate ID仍为8fe51f…bf5a。控制状态为HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE，full memory PSI avg10=26.7、avg60=15.26；MemAvailable15,411,826,688字节高于8GiB门，但压力门单独失败。manual_hold=false、worker_launch_authority=false。部分工作负载诊断明确causality=NOT_ESTABLISHED，不能据进程RSS排名归因于某个任务。
+
+当前采集段自23:18左右开始，记录248次SOCKET_CONNECT_FAILED、0报价、last_valid_quote=null，状态CAPTURE_UNAVAILABLE。该计数属于新的segment，不能与21:49的7次直接相减当成恢复率。原NO_FORWARD_TRIAL注册和0 future observations不变；0 prediction workers、promotion=false、71个历史REJECTED closed plans均保留。当前resource hold下training_data_refresh_performed=false，未产生新的源行情扫描结论。
+
+最初16KiB/文件的多文件小读返回INVALID_ARGUMENT；随后每文件一次完整binary读取成功并逐SHA验证。实际control已增至24,785B，超过最初请求的16KiB上限；通用错误本身不能证明上限是唯一原因。三个完整文件SHA分别为d79dfd06e8f2e737e5d1b96d4194e94f71c5850e9df72abfd0921810c2d1e2ac、de6e28f1d5d421bff95d83247066730b8543ac7c9da0d151ea5dff3fb88c2c23、fb93d640f28f804f78b570bfb67512cea8ad6edc10e31d1b5f1c02120dbdaa68。
+
+完整工具响应及三文件保存于Hepta_Pocket4_Readonly_Refresh_20261220_2339.private.zip，30,258B，SHA a02c6bd2e9b1f280fff252f1337b1fbdcd0634f039e884fb8b9d45797326c9b0；Library ID libfile_fde3_f-c4a676823ecc8191888f571798e1540a_8da960a3c0b48191a74898256d846263。本轮没有再次读取adapter原字，候选ID不变不等于新的权重SHA；也没有forward、训练、权重写入、broker查询/订单、服务重启或资源策略修改。
+
 ## 三、截至 12 月 20 日已核对的主要公开成果
 
 这些是作者报告，不能与本轮实际复现混写。
@@ -321,6 +327,10 @@ latent10恢复了原模型正确、decode损坏的4,916例中的2,393例，同�
 已读Model-Space Programming原文及作者仓库提交9ed2aebf8a03c66efb418c1c19b5c4c096947ce6，424项完整树、12份原文件41830B逐Git blob和SHA核对。官方STATUS列出缺少的实验模块、数据与agent会话；重算CSV、community小样例和完整23任务模型重建不是同一复现范围。本次没有执行MSP模型实验，WISP作者页本次仍为代码待发布。
 
 官方nullspace方法在C·D=0下拟合A·D≈B；C列满秩时仅有D=0。旧50行H49秩49，只限制保留该旧完整读出值的WAIT增量，不能推广为所有表示或动作保留约束不可修。实际cast后的模型仍须重新验收。完整方法审计见MSP_Source_Contract_And_Hepta_Transfer_20261220_ZH.md，16成员一手源码包40794B/285004a8f6ce3d883df2839e86cd69b3dec12c634f12263f60a0d94c8f78f3b4，Library libfile_fde3_f-342b28fe24788191a5d942704e0e410a_8da960a3c0b48191a74898256d846263。原文：https://arxiv.org/html/2612.20369v1 ；代码：https://github.com/dengzhe-hou/Model-Space-Programming 。
+
+### 3.5 本版最新来源再核对
+
+本次直接复核作者的[Weight-Space Programming说明](https://rikiyat.github.io/blog/weight-space-programming/)、[Tool Use and Reasoning with Weight-Space Programming](https://arxiv.org/abs/2612.27474)和[WISP项目页](https://um-arm-lab.github.io/wisp/)。前者关于GPT理解电路、修复循环和少量权重修改的数字是作者的模型与评测结果；不能移植成Hepta已经取得的准确率。Tool Use论文页面当前为12月16日v1，研究工具与推理预算对多种模型执行权重空间任务的影响；本次没有找到可据此免除本地数值语义、数据与价值验证的结论。WISP项目页仍显示代码待发布，现有论文实验与官方可运行复现应分开记录。这是指定一手来源的再核对，不声称穷尽此后所有新论文。
 
 ## 四、本轮 WeightCode 官方复现与九臂消融
 
@@ -444,6 +454,10 @@ M(w)-M(w+d)=c^Td-\|Xd\|^2/48
 
 完整28件原输入／源码／结果／两个候选保全包：`Hepta_HCSN_Protected_Gain_And_Unit_Box_Repair_20261220.private.zip`，78399B，SHA256 d100e79db496750d4c7ce10808194ea21a8cd06eeb6309c4b7d79940bc0afabc，Library `libfile_fde3_f-9a240dd89ca08191a0041ebfdf1bd85c_8da960a3c0b48191a74898256d846263`。原联合报告更新为Library版本2，明确原单位盒缺陷。独审报告完整源包27件、68773B，Library `libfile_fde3_f-e28a355fd74c8191a398100589c9db72_8da960a3c0b48191a74898256d846263`。三臂Actor／固定law的DP比较仍单独推进；其局部结构失败、原门失败与真实价值变化将分别记录。
 
+
+### 5.7 最新main增量与固定研究来源
+
+本版读取的hepta-private-ci main为`7e6060e2290d126527565933ba74a50836990ed0`。相对前次审阅`dd25ea192c1be82044066706d38d894f74865ee6`，API显示9个提交、四个文件变动，均为Agentd native terminal capture测试的LocalSet/run_until与spawn_local调整。四份完整diff已读，未涉及Neuron或NDU来源。hepta-runtime main仍为`7c9ed8d93ea3e5b976375315abef3526135ece5b`，heptatrader main仍为`ffec655e69c610e0c4af41c00e3565e84edeb940`。这项增量核对不替代此前全仓审计，也没有据main改变重新解释原已冻结实验。
 
 ## 六、与真实梯度训练的比较
 
@@ -1811,6 +1825,65 @@ wait4 child CPU1.285623秒、wall1.349068488秒。36目标调用累计wall0.2194
 
 RESULT6074B/SHA aa6d6874cccc60f8d093c83ce36bc72fa8a8253b276dc8c34fd2d6546d4f1e63；root另核18份保存结果与事前literal预期、36条事件及全部六文件，0数值重算。process CPU快照0.12619166秒、module wall0.085527126秒、外tool wall0.046583607秒属于不同范围，没有wait4总成本或速度比声明。没有读取模型/H/科学行，没有新增checkpoint。该资格只验证8.68新增组合层，不替代真实147族分析或原46,686质量门。
 
+### 9.34 完整单坐标F32族的实际修复通过原门
+
+唯一科学执行为`wsp601614-q147-onecoord-family-original46686-20261220-v1`。输入沿用上一轮线段候选`563ac58c…a86`和完整原约束；没有换目标margin、取第二个线段t或重跑旧原生迭代。固定其余坐标，程序为全部147个可编辑坐标求完整F32可行区间，并在每个非空区间取得对固定R3距离最近的存储点。147族中95非空、52为空；空族中49个由零系数与负松弛排除，3个上下界交叉。95个隐式最优点均计入候选选择成本，仅写出一个完整checkpoint。
+
+选中坐标56，即READ读出行的第7权重；原F32字`bbdde6e2`改为`bbddf92c`。这不是“一ULP”修改，也不是相对R3只改一个字。最终完整checkpoint162,017B，SHA256 `e6e85fcf88331ac130ac08ca2cd0afcf1482d8526abd6542664ee71360de7de4`。147个F32字与存储值绑定、完整196个head字回读及全部非Q canonical身份保持均通过。
+
+| 验收对象 | 实际结果 |
+| --- | --- |
+| 原46,686项完整合同 | old失败0、new失败0 |
+| 旧/新active约束 | 8,865 / 4,300条全部通过 |
+| 旧/新固定常数约束 | 11,094 / 6,022条全部通过 |
+| B信任约束 | 16,404条通过 |
+| 原完整196维R4球 | 通过 |
+| 原147维外盒 | 全部通过 |
+| 全Actor、argmax、DP、NDU与未见集 | 本项均未执行 |
+
+旧active最小精确松弛为`691760125274319 / 309485009821345068724781056`，新active最小松弛为`23321754635899124049 / 154742504910672534362390528`。与R3的距离平方为`1623243172680234170261865326580230609 / 21267647932558653966460912964485513216`；这是固定support≤1族并集的选择目标，不是所有Q147修改的全局最优。此前另列的objective cap仍为false，不能混入本项原接纳合同。
+
+实际子进程CPU8.793217秒、wall8.851405412秒。计量为Popen.wait加RUSAGE_CHILDREN前后差，不冒称显式wait4。阶段CPU中，新13,165行松弛2.181050348秒、147族线性界1.869619502秒、F32区间与选点0.024003754秒、完整独立原门2.379054951秒；解码、写回和完整性成本另计。完整原件包7,724,618B、126成员，Library ID `libfile_fde3_f-90ee0740a5808191accdcf6e43190959_8da960a3c0b48191a74898256d846263`；根另行核对50执行文件及26个原输出ZIP成员。完整方法、失败族、源码和标量结果见本版`support1/`。
+
+### 9.35 三个负路径终点的精确共享读出最小修复
+
+本项使用9.31同次原Actor捕获的H49及原模型PAIR权重，读取ai395相同JSON→F64语义，然后进行精确有理计算。固定三个状态分别为`old33_08_train_07:23`、`old33_10_train_09:4`、`exposed128_iid_46:62`。令φ_i=(H_i,1)，y=(+1,−1,−1)，s_M,i为模型M的WAIT−READ精确读出，求解
+
+\[
+\min_z \tfrac12\|z\|^2,\qquad y_i\phi_i^\top z\ge y_i(s_{R3,i}-s_{native,i}).
+\]
+
+Gram精确秩为3；全部8个活动子集完成，只有support7满足完整原始可行、乘子非负与互补条件。直接重建z后再次核对三个49项点积及49项范数，原始—对偶gap严格0。以ΔWAIT=z/2、ΔREAD=−z/2分配，98参数总最小平方改动约`1.6655229701778853e-5`；两行消偏置的必要下界约`1.0957013912171343e-5`。原R3读出间隔三个符号均可恢复，因此这三行不能被归为完全重合表示造成的不可实现冲突。
+
+三处原F64读出相对理想精确点积的误差约1e−17，单轮native所致翻转约1e−3；两者相差多个数量级。这个实测诊断只排除“此次三个已观察翻转只是原读出舍入”解释，没有证明其他状态的浮点误差都无关。
+
+唯一job为`1a296d9f9c1-d253-2407`。19次49项精确点积、7次小消元、355个F64字解码；没有Actor、DP、F32舍入或新checkpoint。wait4 user0.056636＋system0.00809=0.064726 CPU秒，wall0.879124119秒。精确Fraction最大已规范化分子837bit、分母852bit，不冒称内部未约分容量界。17工作文件117,530B及18个原ZIP成员全部根复核，完整45件包567,456B，Library ID `libfile_fde3_f-2df953db6a548191a035d752398a62c5_8da960a3c0b48191a74898256d846263`。
+
+这里的数学方向未落为参数；后继完整177测试采用9.34的另一份已可存储候选。状态447、完整六动作排序、R4/外盒、46,686和全部价值条件没有从此三点问题自动获得资格。
+
+### 9.36 三个真实退化场景的24张原生价值界图
+
+复用9.32的同一ELF及固定66-limb精确整数乘加，不重新编译或重跑原36项。输入是固定177原件中的三个亏损世界：319、311、991个状态；两个共同law与R3/单轮native两策略共6,484个保存有理值。固定η=2^-45，按剩余时钟h构造W=η(floor(V/η)−h)、U=η(ceil(V/η)+h)，随后验证F64字精确表示与原终端奖励、质量和策略来源。
+
+实际构造24图：两方向×两策略×两law×三个世界。原始质量直接进入乘加，不先将概率舍入；共12,968行、6,676条边，24个完整workspace均与独立整数参考一致。4,414项终端保存值/原奖励绑定和11,090个原JSON F64字读取均计入成本。24次原生调用、24reference、73次fenv读取、24恢复、48只读保护、72映射均按固定合同完成。六个根严格亏损界为
+
+| 世界 | 共同law | R3下界减原native上界，单位2^-45 |
+| --- | --- | ---: |
+| old33_08_train_07 | independent | 2091253724294 |
+| old33_08_train_07 | learned | 2129564681370 |
+| old33_10_train_09 | independent | 982044554442 |
+| old33_10_train_09 | learned | 968794787086 |
+| exposed128_iid_46 | independent | 16072217932 |
+| exposed128_iid_46 | learned | 72037005208 |
+
+六个数均严格正，连同同次24图的来源、原生返回、逐行条件、全字参考和环境恢复，给出旧native根值严格更低的结论。这验证价值退化拒绝机制；新`e6e85f`候选未进入本项，不能把它解释为新修复收益。
+
+wait4子进程CPU1.15084秒、wall1.170286735秒、maxRSS57,648KiB。原生24调用合计self CPU约0.130568秒、wall0.148437秒；独立reference约0.078638 CPU秒，作用域不同，不给出速度优势比例。完整167个execution/claim原件16,862,499B已逐一SHA/长度核对，24对原生/参考workspace还逐字比较。RESULT7071B SHA `4f541590870c955a22c61d1917f9c63e22a763828ce6e63656166f5c403a4c0d`；完整completion25207B SHA `c7494fcdbd75a341505ebf17dc972781adcb749f521879bf702a3195496cd948`。
+
+完整source、输入、ELF与所有原生/参考原件已保存为215成员包，1,518,404B，SHA `2aa5e5bfbda87a63ce0d294570988966cd883d286f83c4a2cdcbda9df3f8b53e`，Library ID `libfile_fde3_f-07478dc3aaa081918ae49316a6f4a700_8da960a3c0b48191a74898256d846263`。
+
+本项关闭了这三个世界、原两共同law与原两策略的保存有理值到原生上下界来源桥。一般Fraction floor仍由host整数代码完成，native的source/whole_DAG/NDU/production四标志为0；完整Actor、统一46686消费者和生产pointer rollback仍是独立剩余项。已发布[source-only runtime提交](https://github.com/TrillionniumFoundation/hepta-runtime/commit/ed0352f5cc63d47c3d10a11d60ccdc0c84cfe7c4)，本版完整实际结果与根复核纳入`realvalue24/`与`root_review/`。
+
 ## 十、资源与恢复
 
 05:38 UTC 旧资源检查三 Kaggle 为 HTTP_ERROR，三 Colab 为 AUTH_KEYRING_LOCKED；原任务因此采用隔离 desktop CPU。07:26–07:27 UTC 新检查显示三个 Colab 全部 authenticated/ready=true，Kaggle 仍 HTTP_ERROR。ready 是入口 eligibility，不等于分配成功。
@@ -1970,29 +2043,31 @@ collect后的完整36行阶段原件50,148 B、SHAce97cb5c5ec189c56e5da02fbf1a56
 
 v2实际exit0，shared_decodes_started/returned均1，7NPZ／13165行／1935255原字完整对应。process CPU1.442540989秒、worker CPU1.340482171秒、wall1.358225669秒，均为内部快照而非wait4。没有compiler、solver、model或native调用。实际ADMISSION10235B／SHAc9264b00f6d49a2565b0649ec3d5bda21c26754c398b59944d5dd8512b58c984；RESULT2039B／SHAca5db94d53140c94ece65e5f86178f8149a70aebc0339587cfdbf9b2a9d3232b。原生13后继输入6757222B满足原上限，HIA和Adam复用同一decode_expectations。
 
-## 十一、当前交付与未闭合目标（V44）
+## 十一、当前交付与未闭合目标（V45）
 
 已完成的计算功能、实际候选质量与外部输入条件分别记录。以下按原目标列出实质状态；同一表内“已完成”只指所列范围。
 
 | 原目标 | 已有实质结果 | 尚需闭合 |
 | --- | --- | --- |
 | 最新方法复现 | 官方WeightCode SCAN九臂；Theta200M三臂85.12%→39.64%→58.75%，refinement含500次latent backward；WISP/CoreTab/MSP等一手来源已核 | WISP官方代码待发布；CoreTab完整实验未复现；文献成绩不能代替Hepta结果 |
-| 直接编辑与传统训练 | 相同BP4的161世界与五端点新128；同Q147的Adam1000、单轮与八轮末点原46686门；固定177三臂完成 | 本轮新端点仍拒绝，缺全面质量/速度优势及有效未见环境增益 |
-| 状态表示 | X85/H49来源区分及固定头排除；三状态实际H已捕获，300输出字一致 | 新精确点积/Gram与共享读出修复；联合表示/安全动作的可实现权重 |
+| 直接编辑与传统训练 | 同BP4与Q147对照、固定177原三臂完成；新support≤1点原46686全过 | 新点完整177价值尚待实际结果；全面质量/速度优势及未见环境收益仍缺 |
+| 状态表示 | 三点H来源与300字一致；精确Gram rank3、PAIR最小修改及gap0已完成 | 全状态/六动作/参数预算与F32落地；联合表示与安全动作的共享权重 |
 | First-Passage/Reset | 解析QVI、首达/legacy、FIFO/Erlang与DAG/循环适用条件 | 真实Reset/状态转移编辑、共同嵌入及原生端到端收益 |
 | Call/Put | 双终端真实分数、合法/同分顺序、共同偏移空交集与移动下界 | 有效联合Q/B新候选的实际双通道质量 |
 | Belief | 三种Belief语义；B49候选5修复/86回退与完整inverse；14项原生链通过 | 有效共享B或Q/B、部署law资格与独立收益 |
-| Continuation Q | 八轮原门38/7拒绝；单轮23/4、Adam1072/537；939b锚点来源及有理RN32的25项资格 | 唯一线段点已原门0/1拒绝；需要保证存储可行性的修复与实际价值效果 |
-| NDU控制 | 全177精确值；307936零残差及六负根路径；自由W和无分母值势推导 | 价值一致共享权重；完整原生值势来源桥与未见/部署law |
+| Continuation Q | 完整147单坐标F32族中95可行，唯一e6e85点原46686失败0/0、R4/外盒全过；旧失败保留 | 唯一新点的完整Actor、固定177价值与未见集效果 |
+| NDU控制 | 全177值与307936零残差；真实24图原生通过并严格证明六个旧负根界 | 价值一致的新共享权重、全177及未见/部署law；实际全局NDU采用 |
 | HCSN | 两坐标逐点保护域仅零；8维MSE改善上界；一次ULP修复48精确/48F64均改善 | 当前微小已曝光读出改善不闭合NDU收益 |
-| HIA与自动恢复 | 71433状态头、Belief、KKT、typed owner；DAG32与新raw-mass36实际通过 | 真实图与一般Fraction来源桥、全Actor、统一规划/原46686/NDU消费者及生产指针回滚 |
-| Pocket4模型与收益 | 实际底座/adapter与六次前向已核；21:49资源门解除但仍0运行，采集新段7连接失败/0报价 | 新鲜行情/成熟标签、独立未来窗口与实际端到端质量 |
+| HIA与自动恢复 | 71433头、Belief/KKT/typed owner、DAG32/rawmass36；真实24图上下势来源桥完成 | 一般Fraction floor原生化、全Actor、统一规划/46686/NDU消费者及生产指针回滚 |
+| Pocket4模型与收益 | 实际底座/adapter与六次前向已核；23:39仍0运行，PSI压力再现，当前段248失败/0报价 | 资源与数据源条件、新成熟标签、独立未来窗口及实际端到端质量 |
 | 原件与资源 | 177全部2904原件、因果548原件与RN32资格完整保全；显式重复189成本单列 | 原累计8临时卷丢失仍如实保留；云unknown按正常观察处理，不能补造历史 |
 | 外部执行状态 | 原47,519条OMS已定位接受订单缺终结证据；云ABI兼容已修复 | 权威终态、实时数据及完整恢复；研究不改写交易/资源账本 |
 
 固定177全部世界已曝光，Fresh6仍未读。新价值保护或锚点修复应事先冻结目标、数据和参数域，完整保存失败与成本；不能用新理论追认接受原拒绝点。本版已经落实具体推导、原生功能、真实端点验收和全原件保全，没有把总运行时长作为模型质量或研究完成度的指标。
 
 ## 十二、复核入口
+
+- qualification/wsp_research_continuation_20261220_v45_6016：support≤1存储修复实际、三点精确PAIR最优、真实24图价值界及根独立完整字节复核。
 
 - qualification/wsp_research_continuation_20261220_v44_6016：三状态H实际来源、新raw-mass36实际资格、单坐标族源码与rank/球18项实际资格。
 
