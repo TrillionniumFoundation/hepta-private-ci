@@ -16,10 +16,11 @@ pub use candidate::construct_action_candidate_v1;
 pub use codec::HeadAdapterError;
 pub use codec::decode_head_v1;
 pub use codec::encode_head_v1;
-pub use credit_update::{
-    ScalarCreditAttemptV1, ScalarCreditInputIdentityV1, ScalarCreditInputsV1, ScalarCreditRowV1,
-    ScalarCreditUpdatePortV1,
-};
+pub use credit_update::ScalarCreditAttemptV1;
+pub use credit_update::ScalarCreditInputIdentityV1;
+pub use credit_update::ScalarCreditInputsV1;
+pub use credit_update::ScalarCreditRowV1;
+pub use credit_update::ScalarCreditUpdatePortV1;
 
 #[cfg(test)]
 #[path = "credit_update_tests.rs"]

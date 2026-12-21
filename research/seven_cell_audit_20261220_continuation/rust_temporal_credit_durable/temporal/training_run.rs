@@ -2,10 +2,12 @@ use crate::training::TemporalCreditPermitV1;
 use crate::*;
 use codex_hepta_head_candidate_research::ScalarCreditInputsV1;
 use codex_hepta_learning_artifacts::RevalidatingCandidate;
-use codex_hepta_neuron::{AnchorWitnessStore, CellHeadTrainingErrorV1 as E, CellUpdatePortV1};
-use codex_hepta_source_admission_research::{
-    ScalarCreditOperationV1, ScalarCreditSourceOwnersV1, with_admitted_scalar_credit_v1,
-};
+use codex_hepta_neuron::AnchorWitnessStore;
+use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
+use codex_hepta_neuron::CellUpdatePortV1;
+use codex_hepta_source_admission_research::ScalarCreditOperationV1;
+use codex_hepta_source_admission_research::ScalarCreditSourceOwnersV1;
+use codex_hepta_source_admission_research::with_admitted_scalar_credit_v1;
 
 impl<W: AnchorWitnessStore, A: TemporalCreditAuthorizationOwnerV1>
     TemporalCreditPermitV1<'_, W, A>

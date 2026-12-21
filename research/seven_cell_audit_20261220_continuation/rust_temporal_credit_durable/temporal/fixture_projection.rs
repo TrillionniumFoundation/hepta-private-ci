@@ -1,5 +1,6 @@
 //! Reuse the unchanged A3 fixture with its exact private publication projection.
-use codex_hepta_learning_artifacts::{ArtifactManifest, ValidatedArtifactManifestV2};
+use codex_hepta_learning_artifacts::ArtifactManifest;
+use codex_hepta_learning_artifacts::ValidatedArtifactManifestV2;
 pub(crate) fn projection(validated: &ValidatedArtifactManifestV2) -> ArtifactManifest {
     let v = &validated.manifest;
     ArtifactManifest {

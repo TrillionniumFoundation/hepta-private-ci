@@ -1,10 +1,12 @@
 use crate::source_fixture::*;
 use crate::*;
-use codex_hepta_head_candidate_research::{HeadAdapterError, decode_head_v1};
-use codex_hepta_learning_artifacts::{
-    CellBundlePredecessorV1, CellComponentModeV1, PinnedCandidateLoadError,
-};
-use codex_hepta_neuron::{CellUpdateOutcomeV1, CellUpdatePortV1};
+use codex_hepta_head_candidate_research::HeadAdapterError;
+use codex_hepta_head_candidate_research::decode_head_v1;
+use codex_hepta_learning_artifacts::CellBundlePredecessorV1;
+use codex_hepta_learning_artifacts::CellComponentModeV1;
+use codex_hepta_learning_artifacts::PinnedCandidateLoadError;
+use codex_hepta_neuron::CellUpdateOutcomeV1;
+use codex_hepta_neuron::CellUpdatePortV1;
 use pretty_assertions::assert_eq;
 
 #[test]

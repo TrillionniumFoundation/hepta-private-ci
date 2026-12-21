@@ -4,7 +4,8 @@
 mod material;
 mod material_wire;
 mod request_wire;
-pub use material::{FrozenScalarCreditMaterialV1, TemporalCreditTrainingErrorV1};
+pub use material::FrozenScalarCreditMaterialV1;
+pub use material::TemporalCreditTrainingErrorV1;
 
 #[cfg(test)]
 use codex_hepta_source_admission_research::*;
@@ -30,7 +31,8 @@ mod training_profile;
 mod training_run;
 mod training_types;
 mod training_wire;
-pub use training::{TemporalCreditJournalV1, TemporalCreditPermitV1};
+pub use training::TemporalCreditJournalV1;
+pub use training::TemporalCreditPermitV1;
 pub use training_types::*;
 #[cfg(test)]
 mod training_authority_fixture;

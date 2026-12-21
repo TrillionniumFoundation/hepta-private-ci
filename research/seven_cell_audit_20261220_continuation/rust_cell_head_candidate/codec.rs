@@ -1,5 +1,8 @@
-use codex_hepta_neuron::{CellHeadError, CellHeadV1};
-use codex_hepta_types::{Digest32, Generation, StableId};
+use codex_hepta_neuron::CellHeadError;
+use codex_hepta_neuron::CellHeadV1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 
 const MAGIC: &[u8; 8] = b"HEPTACH1";
 const MAX_PAYLOAD: usize = 16_384;

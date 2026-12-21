@@ -1,9 +1,11 @@
 use codex_hepta_neuron::*;
-use codex_hepta_types::{Digest32, StableId};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
 use crate::credit_update_tests::Fixture;
-use crate::{decode_head_v1, encode_head_v1};
+use crate::decode_head_v1;
+use crate::encode_head_v1;
 
 const Q: i64 = 1 << 24;
 

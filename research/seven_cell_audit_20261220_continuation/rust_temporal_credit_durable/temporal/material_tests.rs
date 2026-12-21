@@ -1,7 +1,8 @@
 use super::*;
 use crate::source_fixture::*;
 use codex_hepta_head_candidate_research::ScalarCreditUpdatePortV1;
-use codex_hepta_neuron::{CellHeadTrainingErrorV1, CellUpdateBudgetV1};
+use codex_hepta_neuron::CellHeadTrainingErrorV1;
+use codex_hepta_neuron::CellUpdateBudgetV1;
 use pretty_assertions::assert_eq;
 
 fn budget() -> CellUpdateBudgetV1 {

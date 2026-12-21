@@ -1,15 +1,26 @@
 //! Consume an A1 HEPTACH1 head only inside real owner CURRENT revalidation.
-use codex_hepta_head_candidate_research::{
-    ActionWeightV1, HeadAdapterError, ScalarCreditInputsV1, ScalarCreditRowV1,
-    ScalarCreditUpdatePortV1, decode_head_v1,
-};
-use codex_hepta_learning_artifacts::{
-    ArtifactClosureError, ArtifactKind, ArtifactManifest, CellParameterBundleOwnerV1,
-    LearningArtifactOwnerService, LearningArtifactOwnerServiceError, PinnedCandidateLoadError,
-    RegistrySnapshotReceipt, RevalidatingCandidate, ValidatedArtifactManifestV2,
-};
-use codex_hepta_neuron::{CellExecutionError, CellScopeV1, TemporalCreditContractV1};
-use codex_hepta_types::{AuthorityPosture, Digest32, Generation};
+use codex_hepta_head_candidate_research::ActionWeightV1;
+use codex_hepta_head_candidate_research::HeadAdapterError;
+use codex_hepta_head_candidate_research::ScalarCreditInputsV1;
+use codex_hepta_head_candidate_research::ScalarCreditRowV1;
+use codex_hepta_head_candidate_research::ScalarCreditUpdatePortV1;
+use codex_hepta_head_candidate_research::decode_head_v1;
+use codex_hepta_learning_artifacts::ArtifactClosureError;
+use codex_hepta_learning_artifacts::ArtifactKind;
+use codex_hepta_learning_artifacts::ArtifactManifest;
+use codex_hepta_learning_artifacts::CellParameterBundleOwnerV1;
+use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
+use codex_hepta_learning_artifacts::LearningArtifactOwnerServiceError;
+use codex_hepta_learning_artifacts::PinnedCandidateLoadError;
+use codex_hepta_learning_artifacts::RegistrySnapshotReceipt;
+use codex_hepta_learning_artifacts::RevalidatingCandidate;
+use codex_hepta_learning_artifacts::ValidatedArtifactManifestV2;
+use codex_hepta_neuron::CellExecutionError;
+use codex_hepta_neuron::CellScopeV1;
+use codex_hepta_neuron::TemporalCreditContractV1;
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
 
 /// Retained manifest is revalidated and matched to the actual registered bytes.
 /// Both owner borrows exclude writes through these same owners during consume.

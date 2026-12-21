@@ -1,6 +1,9 @@
+use crate::ScalarCreditCompletionV1;
+use crate::TemporalCreditOwnerBindingV1;
+use crate::TemporalCreditStatusV1;
 use crate::training_wire;
-use crate::{ScalarCreditCompletionV1, TemporalCreditOwnerBindingV1, TemporalCreditStatusV1};
-use codex_hepta_neuron::{CellHeadTrainingErrorV1 as E, CellTrainingDataProfileV1};
+use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
+use codex_hepta_neuron::CellTrainingDataProfileV1;
 
 pub(crate) struct TemporalProfile;
 impl CellTrainingDataProfileV1 for TemporalProfile {

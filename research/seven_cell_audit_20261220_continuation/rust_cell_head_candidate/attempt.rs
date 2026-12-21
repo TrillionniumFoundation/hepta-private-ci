@@ -2,7 +2,10 @@ use std::time::Instant;
 
 use codex_hepta_types::Digest32;
 
-use crate::{ActionWeightV1, HeadAdapterError, HeadConstructionV1, construct_action_candidate_v1};
+use crate::ActionWeightV1;
+use crate::HeadAdapterError;
+use crate::HeadConstructionV1;
+use crate::construct_action_candidate_v1;
 
 /// A host-side timing record, separate from immutable model identity.
 /// The supplied pins are request claims; only a successful result validates them.

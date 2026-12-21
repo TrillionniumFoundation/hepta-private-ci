@@ -1,15 +1,17 @@
 //! Controlled qualification owner only. Never a production or user grant.
-use crate::source_fixture::{Fixture, id};
+use crate::source_fixture::Fixture;
+use crate::source_fixture::id;
 use crate::*;
-use codex_hepta_neuron::{
-    CellHeadTrainingAuthorizationReadbackV1 as Auth, CellHeadTrainingErrorV1 as E,
-};
+use codex_hepta_neuron::CellHeadTrainingAuthorizationReadbackV1 as Auth;
+use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
 use codex_hepta_types::Digest32;
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
+use serde::Serialize;
 use std::fs;
 use std::path::PathBuf;
 use std::sync::Arc;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
 
 #[derive(Serialize, Deserialize)]
 pub(super) struct Policy {

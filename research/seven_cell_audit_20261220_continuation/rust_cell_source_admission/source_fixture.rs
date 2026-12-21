@@ -1,13 +1,18 @@
 //! Controlled DatasetIndependent artifacts, published by the actual file owner.
-use std::fs::{self, File};
+use std::fs::File;
+use std::fs::{self};
 use std::path::PathBuf;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
 
 use codex_hepta_head_candidate_research::*;
 use codex_hepta_learning_artifacts::*;
 use codex_hepta_neuron::*;
-use codex_hepta_types::{Digest32, Generation, StableId};
-use ed25519_dalek::{Signer, SigningKey};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
+use ed25519_dalek::Signer;
+use ed25519_dalek::SigningKey;
 
 use crate::*;
 

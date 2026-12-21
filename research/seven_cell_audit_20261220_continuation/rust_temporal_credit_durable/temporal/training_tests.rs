@@ -1,8 +1,11 @@
-use crate::source_fixture::{Fixture, NOW};
+use crate::source_fixture::Fixture;
+use crate::source_fixture::NOW;
 use crate::training_authority_fixture::revoke;
 use crate::training_fixture::Case;
 use crate::*;
-use codex_hepta_neuron::{CellHeadTrainingErrorV1 as E, CellUpdateOutcomeV1, TemporalCreditError};
+use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
+use codex_hepta_neuron::CellUpdateOutcomeV1;
+use codex_hepta_neuron::TemporalCreditError;
 use pretty_assertions::assert_eq;
 use std::fs;
 use std::sync::atomic::Ordering;

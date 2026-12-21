@@ -2,12 +2,17 @@
 use std::time::Instant;
 
 use codex_hepta_neuron::*;
-use codex_hepta_types::{AuthorityPosture, Digest32, StableId};
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 
-use crate::{
-    ActionWeightV1, HeadAdapterError, HeadCandidateV1, HeadConstructionV1, action_mask_digest_v1,
-    construct_action_candidate_v1, decode_head_v1,
-};
+use crate::ActionWeightV1;
+use crate::HeadAdapterError;
+use crate::HeadCandidateV1;
+use crate::HeadConstructionV1;
+use crate::action_mask_digest_v1;
+use crate::construct_action_candidate_v1;
+use crate::decode_head_v1;
 
 const Q: i64 = 1 << 24;
 

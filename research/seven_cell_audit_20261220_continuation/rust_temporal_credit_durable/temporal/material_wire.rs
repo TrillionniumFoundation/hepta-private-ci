@@ -1,13 +1,19 @@
 use crate::FrozenScalarCreditMaterialV1 as Material;
-use crate::request_wire::{self, RequestWire, generation, id};
-use codex_hepta_head_candidate_research::{ActionWeightV1, ScalarCreditRowV1};
+use crate::request_wire::RequestWire;
+use crate::request_wire::generation;
+use crate::request_wire::id;
+use crate::request_wire::{self};
+use codex_hepta_head_candidate_research::ActionWeightV1;
+use codex_hepta_head_candidate_research::ScalarCreditRowV1;
 use codex_hepta_learning_artifacts::RegistrySnapshotReceipt;
-use codex_hepta_neuron::{
-    CellHeadTrainingErrorV1 as E, PlasticityTrustRegionV1, TemporalCreditContractV1,
-};
+use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
+use codex_hepta_neuron::PlasticityTrustRegionV1;
+use codex_hepta_neuron::TemporalCreditContractV1;
 use codex_hepta_source_admission_research::AdmittedHeadSourceReceiptV1;
-use codex_hepta_types::{AuthorityPosture, Digest32};
-use serde::{Deserialize, Serialize};
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use serde::Deserialize;
+use serde::Serialize;
 
 #[derive(Serialize, Deserialize)]
 struct SourceWire([[u8; 32]; 11], [u64; 3]);

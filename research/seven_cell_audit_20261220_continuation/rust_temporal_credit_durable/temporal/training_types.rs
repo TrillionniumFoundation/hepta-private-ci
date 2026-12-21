@@ -1,10 +1,11 @@
-use crate::{
-    FrozenScalarCreditMaterialV1, ScalarCreditCompletionV1, TemporalCreditTrainingErrorV1,
-};
-use codex_hepta_neuron::{
-    CellHeadTrainingAuthorizationReadbackV1, CellHeadTrainingErrorV1, CellUpdateBudgetV1,
-};
-use codex_hepta_types::{Digest32, StableId};
+use crate::FrozenScalarCreditMaterialV1;
+use crate::ScalarCreditCompletionV1;
+use crate::TemporalCreditTrainingErrorV1;
+use codex_hepta_neuron::CellHeadTrainingAuthorizationReadbackV1;
+use codex_hepta_neuron::CellHeadTrainingErrorV1;
+use codex_hepta_neuron::CellUpdateBudgetV1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 
 /// Original host route and independent source/model owners, not permissions.
 /// Model frontier in this profile is the admitted semantic head digest.

@@ -1,10 +1,15 @@
 //! Separate-process historical readback; no Fixture, learner or authority object.
 use crate::*;
-use codex_hepta_neuron::{FileAnchorWitnessStore, JournalScope};
-use codex_hepta_types::{Digest32, Generation, StableId};
+use codex_hepta_neuron::FileAnchorWitnessStore;
+use codex_hepta_neuron::JournalScope;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
-use std::fs::{self, OpenOptions};
-use std::path::{Path, PathBuf};
+use std::fs::OpenOptions;
+use std::fs::{self};
+use std::path::Path;
+use std::path::PathBuf;
 
 fn id(s: &str) -> StableId {
     StableId::new(s).unwrap()

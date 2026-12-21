@@ -1,7 +1,8 @@
 use codex_hepta_head_candidate_research::HeadAdapterError;
 use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
 use codex_hepta_neuron::*;
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
+use serde::Serialize;
 
 // The numeric tables are part of scalar-credit completion schema 1.
 const CREDIT: [TemporalCreditError; 14] = [

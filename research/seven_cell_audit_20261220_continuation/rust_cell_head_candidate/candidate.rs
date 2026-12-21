@@ -1,10 +1,18 @@
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
-use codex_hepta_neuron::{CellHeadV1, MAX_CELL_HEAD_Q24_V1, canonical_cell_head_digest_v1};
-use codex_hepta_types::{Digest32, Generation, StableId};
+use codex_hepta_neuron::CellHeadV1;
+use codex_hepta_neuron::MAX_CELL_HEAD_Q24_V1;
+use codex_hepta_neuron::canonical_cell_head_digest_v1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 
-use crate::codec::{HeadAdapterError, MAX_ACTION, MAX_INPUT, decode_head_v1, encode_head_v1};
+use crate::codec::HeadAdapterError;
+use crate::codec::MAX_ACTION;
+use crate::codec::MAX_INPUT;
+use crate::codec::decode_head_v1;
+use crate::codec::encode_head_v1;
 
 /// Coordinates name only action rows; value, uncertainty, and bias are excluded.
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]

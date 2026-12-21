@@ -1,11 +1,17 @@
 use crate::ScalarCreditCompletionV1;
-use crate::error_wire::{CreditErrorWire, HeadErrorWire};
-use crate::request_wire::{RequestWire, decode, encode, id};
+use crate::error_wire::CreditErrorWire;
+use crate::error_wire::HeadErrorWire;
+use crate::request_wire::RequestWire;
+use crate::request_wire::decode;
+use crate::request_wire::encode;
+use crate::request_wire::id;
 use codex_hepta_head_candidate_research::ScalarCreditAttemptV1;
 use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
 use codex_hepta_neuron::*;
-use codex_hepta_types::{AuthorityPosture, Digest32};
-use serde::{Deserialize, Serialize};
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use serde::Deserialize;
+use serde::Serialize;
 
 const DOMAIN: &str = "hepta.scalar-credit.completion.v1";
 #[derive(Serialize, Deserialize)]

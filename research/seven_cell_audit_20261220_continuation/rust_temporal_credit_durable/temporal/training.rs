@@ -1,9 +1,9 @@
 use crate::training_profile::TemporalProfile;
 use crate::training_wire;
 use crate::*;
-use codex_hepta_neuron::{
-    AnchorWitnessStore, CellHeadTrainingErrorV1 as E, CellTrainingDataJournalV1,
-};
+use codex_hepta_neuron::AnchorWitnessStore;
+use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
+use codex_hepta_neuron::CellTrainingDataJournalV1;
 use codex_hepta_types::Digest32;
 use std::fs::File;
 

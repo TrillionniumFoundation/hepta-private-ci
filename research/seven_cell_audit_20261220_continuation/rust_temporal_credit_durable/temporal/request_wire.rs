@@ -1,7 +1,10 @@
 use codex_hepta_neuron::*;
-use codex_hepta_types::{Digest32, Generation, StableId};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
+use serde::Deserialize;
+use serde::Serialize;
 use serde::de::DeserializeOwned;
-use serde::{Deserialize, Serialize};
 
 use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
 

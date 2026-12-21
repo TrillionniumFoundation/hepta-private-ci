@@ -1,12 +1,14 @@
-use crate::request_wire::{decode, encode, id};
-use crate::{
-    FrozenScalarCreditMaterialV1, TemporalCreditAdmissionV1, TemporalCreditOwnerBindingV1,
-};
-use codex_hepta_neuron::{
-    CellHeadTrainingAuthorizationReadbackV1 as Auth, CellHeadTrainingErrorV1 as E,
-};
+use crate::FrozenScalarCreditMaterialV1;
+use crate::TemporalCreditAdmissionV1;
+use crate::TemporalCreditOwnerBindingV1;
+use crate::request_wire::decode;
+use crate::request_wire::encode;
+use crate::request_wire::id;
+use codex_hepta_neuron::CellHeadTrainingAuthorizationReadbackV1 as Auth;
+use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
 use codex_hepta_types::Digest32;
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
+use serde::Serialize;
 
 pub(crate) fn owners_bytes(o: &TemporalCreditOwnerBindingV1) -> Result<Vec<u8>, E> {
     let b = &o.budget;

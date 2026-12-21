@@ -1,13 +1,17 @@
 //! Explicit two-version cold-read qualification, using the existing real fitter.
 //! Exported files are test-only readback copies, never transferable live permits.
 
-use super::super::{codec, completion, request};
+use super::super::codec;
+use super::super::completion;
+use super::super::request;
 use super::support::*;
 use crate::*;
 use codex_hepta_types::Digest32;
 use pretty_assertions::assert_eq;
-use std::fs::{self, File};
-use std::path::{Path, PathBuf};
+use std::fs::File;
+use std::fs::{self};
+use std::path::Path;
+use std::path::PathBuf;
 
 fn fixture_root() -> TestResult<PathBuf> {
     Ok(PathBuf::from(

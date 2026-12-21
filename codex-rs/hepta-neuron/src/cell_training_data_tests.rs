@@ -1,12 +1,17 @@
 //! Ordinary two-frame storage and lost-ack readback with real file witnesses.
 
 use super::*;
-use crate::{FileAnchorWitnessStore, JournalAnchor, JournalScope, WitnessStoreError};
+use crate::FileAnchorWitnessStore;
+use crate::JournalAnchor;
+use crate::JournalScope;
+use crate::WitnessStoreError;
 use codex_hepta_types::Generation;
 use pretty_assertions::assert_eq;
-use std::fs::{self, OpenOptions};
+use std::fs::OpenOptions;
+use std::fs::{self};
 use std::path::PathBuf;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 static NEXT: AtomicU64 = AtomicU64::new(1);
