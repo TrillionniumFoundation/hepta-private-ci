@@ -1,0 +1,18 @@
+{
+  "name": "finite_public_optional_controller_robust_improvement",
+  "version": 1,
+  "source_files": ["check_policy_improvement.py", "THEORY_ZH.md", "PROTOCOL.json"],
+  "execute_only_after_source_freeze": true,
+  "real_data_policy": "No training, validation, evaluation, or test data are read.",
+  "arithmetic": "Exact fractions; elapsed time is the only floating-point result.",
+  "baseline": "Fixed T, value 3/5, zero optional controller calls.",
+  "costs_already_in_q": {"observation": "1/25", "controller": "3/100", "alternative_generation": "1/50"},
+  "context_probabilities": ["1/2", "1/2"],
+  "public_outcome_probabilities": ["1/2", "1/2"],
+  "simultaneous_q_and_baseline_error": "1/100",
+  "physical_outcome_total_variation_error": "1/50",
+  "calibration_cases": 128,
+  "ambiguity_vertices": 8192,
+  "comparisons": ["robust formula versus independent finite policy and uncertainty vertex enumeration", "optional entry versus static fallback", "paid outer guard versus globally disabled guard", "exact total-variation envelope versus crude global-range bound", "aliased state versus hidden oracle upper only", "joint XOR feedback versus individually uninformative observations"],
+  "success": "Every exact equality and nondegradation assertion passes; no empirical claim about digits or full multimodal models is permitted."
+}
