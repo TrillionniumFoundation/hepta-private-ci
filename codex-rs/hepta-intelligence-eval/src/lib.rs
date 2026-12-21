@@ -75,6 +75,10 @@ mod product_cohort;
 mod product_execution_file;
 mod product_execution_store;
 mod product_publication;
+mod qualification_evidence_file;
+pub use qualification_evidence_file::FileProductQualificationEvidenceSinkV1;
+pub use qualification_evidence_file::ProductQualificationEvidenceRecordV1;
+pub use qualification_evidence_file::read_product_qualification_evidence_v1;
 mod product_qualification_use;
 mod product_runner;
 #[cfg(any(test, feature = "qualification-file-observation"))]
