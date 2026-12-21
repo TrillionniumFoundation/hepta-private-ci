@@ -4,6 +4,8 @@
 
 ## 一、当前结论
 
+**V37新增结果（12月20日）：** 两个真实HCSN导出的保存轨迹和独立流式读出的原48行已完成分析。流式ridge读出MSE增加0.016977557171951593，25行改善、23行退化；已有更新方向没有非零的实数逐行无损缩步。两格交叉头及10输出精确分解显示头与特征贡献会明显抵消，不能仅由最终logit定位坏权重。已证明当前QVI实数状态律的结构正性，推导68维有效drive坐标上的下一boundary区间编辑，并厘清Erlang与FIFO、legacy与physical首达风险的区别。共同Q147的本次Colab尝试在输入PUT阶段失败，完整源与28行阶段记录证明0科学dispatch，原云效果未知继续保留；原合同备用编译准备中。共享Adam的完整入口／1000步原内核／唯一末点与46686原门已通过静态审阅，仍无本次训练或实际Q147原生结果。新球域排除和无损多轮保全仅为已审数学／格式设计。
+
 **V36最新增量（12月20日）：** Pocket4已完整读取47,519条OMS原记录，定位检查点后唯一已接受订单缺少成交／有效撤单终结证据，与实际执行服务拒绝分支一致。这个外部数据缺口不能由权重编辑填补。Colab只读ABI兼容修复通过5项实际资格，完成正常CAS发布、17源完整回读和注册核验；原失败probe仍为unknown，普通调和报告runtime已不存在。Q147共同编译的13输入实际8,011,250字节，46,685条比较／信任条件及原头范数门完整保留，唯一compiler-only执行已完成源码与输入准入，具体执行结果仍待实际回收。新推导将原生对偶下界、完整可行性、投影距离界、唯一量化和根价值门分开连接；固定合同内最小参数改动不等于全局NDU最优。
 
 **V35增量（12月20日）：** 原生双坐标器一次32例全部通过并推送runtime；root独立核对138件原输出、全部32结果与3条实际前驱边。B49逐状态容量实算四种阈值均只得k_min=1，没有证明某状态必错或根NDU损失。实际939b合同已拆清，13165条Q可变比较与全部固定门共同保留，新同题Adam／原生L2输入正在绑定。最新MSP源码和最新main的Cell版本采用边界已审。Colab新分块release已正常注册实读，真实首PUT却连接失败，同身份远端效果未知。Pocket4纽约17:15窗口后仍0训练，阻塞转为无成熟标签；17:25真实collector为84次连接失败、0有效报价。
@@ -394,6 +396,20 @@ BP4 对 A3 在两套 law 均为 10 根改善、150 相同、1 退化。唯一退
 本次读取main为dd25ea192c1be82044066706d38d894f74865ee6。NDU子树和原Neuron数值算子对象保持；新增集中于Cell population与分阶段调用／恢复。完整阅读lib.rs、metrics.rs前后版本及cell_population.rs、cell_population_staged.rs，未将列出的新CLI和测试称为已全部读或已运行。
 
 完整定义表和版本向量固定于一次run。WSP晋升应产生新工件，由host在新run采用；既有run及恢复继续绑定原版本。pending只读恢复不能虚构成功或零成本执行。此生产适配器尚未完成。详细来源及固定表示能力上限、Bellman占用量证明、条件式价值下界见Hepta_Model_Space_Boundary_And_Cell_Adoption_20261220_ZH.md及独立数学复核。
+
+### 5.3 HCSN保存轨迹、交叉读出和状态律逆映射
+
+新增完整读取两份真实HCSNQ001导出、同一输入的各80步golden及独立流式shadow读出的48行。332个参数词、160步／1280个cell和8848个相邻FIFO槽全部覆盖。两模型166词全部不同是12月17日已知结果，本次再次核对不计作新发现。两条保存轨迹最大质量误差均为2.3314683517128287e-15，boundary保存更新残差为0。FIFO出现124／105个不同字，均在destination slot0，最多3／2 ULP、最大绝对差6.9389e-18，低于原golden的2e-11容差；没有据此认定Reset实现错误。
+
+固定保存特征，仅新增两个交叉头：raw特征用raw／anchored头的argmax为5／1；anchored特征用两头均为5。10个输出的对称精确实数分解全部残差0，例如输出1的头贡献+13.81703与特征贡献−14.48599大幅抵消。该条轨迹没有绑定类别标签，交叉格是保存特征上的顺序F64读出，不能计作准确率、完整原生前向或NDU改善。
+
+另一8参数流式读出完整重建96个F64预测和96个实数预测。原48行MSE从0.02664195492682315升至0.043619512098774745，25行改善、23行退化。这些行已曝光，本次没有新holdout或ridge训练。沿保存更新方向，实数MSE为0.02664195492682315−0.0057051537908837735α+0.022682710962835365α²，但48行逐行不劣约束与0≤α≤1的交集上界为0；平均损失下降和逐行保留是不同目标。未据曝光行选择α或生成新模型。
+
+从PR7149原head恢复的backend、batched_flow、flow_semantics三份源码，完整SHA与原contract相符。消费者显式区分LegacyStepInitialActiveRisk和PhysicalIntervalFirstEvent，不能把这种受类型保护的区别写成混用bug。legacy排除初始refractory；physical包含并扣除已初始命中群体以防双计。expected event count含重复事件，固定策略Continuation可为负；这些量不等价于Fit53的双终端最优停止分数。Erlang phases与QVI八槽FIFO具有不同等待律，读出修改不能转换状态过程。
+
+进一步从当前QVI实数骨架证明boundary更新为凸组合，速度绝对值≤3/5，网格通量与边界stay均非负，B3四索引落在3..14。固定完整状态及初始8参数后，52个线性drive坐标与16个正gain形成68维有效编辑域；下一boundary区间可用sigmoid逆映射为drive线性区间。正gain的线性坐标与存储softplus raw参数必须区分，多步修改仍需物理自洽目标轨迹或重建候选后缀。上述正性和逆映射已独立数学审阅，尚未转成新动态候选或FP64全域保证。
+
+两次实际CPU分别0.074232834与0.019058133秒，新增body／训练／标签／checkpoint均为0。报告与完整40成员原件包见Hepta_HCSN_State_Law_And_Weight_Programming_20261220_ZH.md及Hepta_HCSN_State_Law_And_Saved_Weight_Evidence_20261220.private.zip；后者1332325B、SHA9d99d969f8b24b65dad406d8de2819645637d0d59e53a12260ba3027994b68da，Library libfile_fde3_f-d518179b4ff48191a5c6a14743b11356_8da960a3c0b48191a74898256d846263。
 
 ## 六、与真实梯度训练的比较
 
@@ -1533,6 +1549,14 @@ ELF75352B/47f4415cf7a44cf34f2a255f756f1c805c3f281c76178e453983f5ff9d950f28；wai
 
 新数学推导对Aq≤b、原R3起点v和非负乘子给出d(λ)=λᵀ(Av−b)−½‖Aᵀλ‖²；对完整可行q，gap=½‖q−v+Aᵀλ‖²+λᵀ(b−Aq)，且距同一内域唯一最小改动点的平方不超过2gap。固定二进制原字可转为分母2^1074的整数，严格检查全部松弛和gap恒等式，不要求浮点状态恰好满足驻点等式。完整推导经另一个agent独立数学审阅，数值执行仍以实际结果为准。历史LP、原生L2投影和Adam softplus目标不同，须分别报告质量、首次构造／共享编译及实际数值成本；未取得完整Agent计费记录时不能宣称总经济成本优势。
 
+### 9.17 复用乘子的球域排除与无损多轮保全设计
+
+对当前Aq≤b、固定B49和完整196维半径4，令P为原parent Q147、r²=16−‖B−parent_B‖²。任何非负λ给出a=Aᵀλ、L=a·P−λ·b。若r²<0，固定B已超预算；若r²≥0且L>0、L²>r²‖a‖²，则当前线性内域与R4球不相交。该结论来自球上支持函数，不要求λ最优或浮点驻点成立；等号不能拒绝。
+
+当L>0且a≠0，以球心P为中心的辅助距离dual沿同λ射线达到闭式上确界L²/(2‖a‖²)，这解释了上述尺度不变判据；实际提议目标v仍是R3，未更换初始点。令G=2^1074，T_j=Σ_i Aij_int Λ_i、R=16G²−ΣΔB_int²、N=ΣT_j P_j−GΣΛ_i b_i_int，严格判据为R<0，或R≥0、N>0且N²>RΣT_j²。若后继明确保全已有T、dual_linear和平方和，N可由T·(P−V)−dual_linear计算；未保全时重新扫描矩阵的成本不能写成零。该充分排除仅涉及当前tightened内域，不排除所有真实安全策略或所有NDU修复。完整3593B推导SHA为db123b3875213d3e75a80796cf62a9b99da1327c80942bacd0a7086d16c530c9，经root独立数学复核。
+
+另完成无损多sweep证据设计：每次保留header、全部x、实际scratch、trace及本块λ；不变区只有逐字核对后才引用前驱，失败时保留一次完整输入和输出后停止。按8轮／每轮27块／13459行、64B记录封装、全部最终松弛与元数据上限，17件总量28436864B，低于32MiB。它只是保全格式和字节界的设计；编解码、8轮执行与相应CPU预算均未完成，不据此声称收敛。当前冻结的单轮27次原生调用和预算保持不变。
+
 ## 十、资源与恢复
 
 05:38 UTC 旧资源检查三 Kaggle 为 HTTP_ERROR，三 Colab 为 AUTH_KEYRING_LOCKED；原任务因此采用隔离 desktop CPU。07:26–07:27 UTC 新检查显示三个 Colab 全部 authenticated/ready=true，Kaggle 仍 HTTP_ERROR。ready 是入口 eligibility，不等于分配成功。
@@ -1677,6 +1701,14 @@ collect后的完整36行阶段原件50,148 B、SHAce97cb5c5ec189c56e5da02fbf1a56
 原失败probe现在能经正常stage-inspect退出0读取，四个阶段对象均为ABSENT_THIS_READ；正常router inspect仍为RECONCILIATION_REQUIRED／unknown，submit_attempts=1。普通manager reconcile退出2、FIXED_RUNTIME_NOT_FOUND。当前缺对象不能证明过去未发生部分上传，尚不满足collect／release条件；0旧execute重放、0强制账本转换。关闭的是已定位ABI兼容缺口，真实大输入云计算与旧未知任务的完整调和仍未完成。
 
 完整私有发布／观察原件Library为libfile_fde3_f-2812ecbe12308191b20bb54e43ed9141_8da960a3c0b48191a74898256d846263；公开源码与实际结果包为libfile_fde3_f-31c153afa010819190dd0343d8f9b5b8_8da960a3c0b48191a74898256d846263。所有原授权、所有者、版本、文件／字节限制和来源验证保持；这些工程结果不计为新的模型质量实验。
+
+### 10.14 本次共同编译上传失败的完整归因
+
+13原输入、entry及manifest共15件完成正常传输和冻结计划。实际唯一execute的控制器exit0，但业务为RECONCILIATION_REQUIRED。完整39012B／28行阶段记录和178B IOPub已逐字保全，并从原entry、实际contract、profile与runner重建payload身份。seq19进入首个archive_put，seq20抛ConnectionError，seq21为外层上传异常，seq22才是refresh的FileNotFoundError；0 PUT RETURN、0archive读回、0science wrapper。原源码先完成stage才调用科学wrapper，因此该唯一尝试的编译dispatch严格为0。不能把控制器exit0或后续FileNotFoundError当作模型结果。
+
+同identity正常inspect仍为unknown；stage-inspect显示claim PRESENT_MATCH，其他三件仅本次读取缺失；management reconcile显示原runtime仍bound。本次与旧runtime消失的历史probe不同。PUT远端部分副作用及连接根因仍未知，没有collect、release、重投或账本改写。ROG现有Python缺threadpoolctl；当前会话环境的Python3.12.16、NumPy2.3.5、threadpoolctl3.6.0及libm/libseccomp/libc依赖只读发现成功。备用执行正在绑定同13输入、原协议、entry与45/46CPU、60wall、1GiB上限；本版没有宣称它已经运行。
+
+公开目录仅含摘要、控制流源码摘录和原件SHA；账户、runtime、原始控制回执与opaque版本保全于私有原件。共享Adam准备包75343B／SHA41ee06c9fd006d9254c63e14ad1e09bdbd4ae94f96a4865a396629db0e48a361，Library libfile_fde3_f-9368688d562081918e7389688b0d800b_8da960a3c0b48191a74898256d846263。其协议明确UNBOUND，尚无共同输出时不能启动；root已完整审阅新loader、worker、精确后验、入口、方法及原1000步内核，未执行数值。
 
 ## 十一、交付及尚未闭合的目标
 

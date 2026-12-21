@@ -1,0 +1,49 @@
+{
+  "key": "wsp601614-hcsn-fifo-crosshead-saved-analysis-20261220-v1",
+  "source_path": "/workspace/scratch/601614ff46a5/research_resume21/analyze_hcsn_fifo_and_crossheads_v1.py",
+  "source_sha256": "55f54a3594c0a898413530bf73f8ee10f542e0b479718cecae8425618156988b",
+  "inputs": [
+    {
+      "name": "trained_raw.hcsnq",
+      "path": "/tmp/wsp601614-hcsn-source-trace-review-20261220-v1/originals/trained_raw.hcsnq",
+      "bytes": 1526,
+      "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299"
+    },
+    {
+      "name": "trained_anchored_folded.hcsnq",
+      "path": "/tmp/wsp601614-hcsn-source-trace-review-20261220-v1/originals/trained_anchored_folded.hcsnq",
+      "bytes": 1526,
+      "sha256": "0ceae27ca0dab28d059612fc88d395475e543f349c71c4122eafb3f1204e3f26"
+    },
+    {
+      "name": "trained_raw.golden",
+      "path": "/tmp/wsp601614-hcsn-source-trace-review-20261220-v1/originals/trained_raw.golden",
+      "bytes": 290144,
+      "sha256": "2fee3273cdf2e0593083d27dde92fbea6a282f443abc00a1d008265a235fef37"
+    },
+    {
+      "name": "trained_anchored_folded.golden",
+      "path": "/tmp/wsp601614-hcsn-source-trace-review-20261220-v1/originals/trained_anchored_folded.golden",
+      "bytes": 290144,
+      "sha256": "856303c57c14513eec466815a1c755d26bcfe9c1660c1d1303235ba7074127a4"
+    },
+    {
+      "name": "previous_result",
+      "path": "/tmp/wsp601614-hcsn-source-trace-review-20261220-v1/analysis/RESULT.json",
+      "bytes": 53925,
+      "sha256": "85e61c3020f499064376b6280633238ea207bc1a708698243536a6615f9eddf7"
+    }
+  ],
+  "maximum_invocations": 1,
+  "allowed": "diagnose saved8848FIFO comparisons/229 original mismatches; two missing cross heads; ten exact symmetric decomposition identities",
+  "new_body_or_labels_or_optimizer_or_checkpoint": false,
+  "resources": {
+    "CPU": [
+      10,
+      12
+    ],
+    "AS": 268435456,
+    "FSIZE": 1048576,
+    "alarm_seconds": 15
+  }
+}
