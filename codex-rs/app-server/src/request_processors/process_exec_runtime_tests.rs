@@ -197,6 +197,26 @@ async fn observed_exit_preserves_its_code_and_releases_only_that_registration() 
                     "stdoutCapReached": false, "stderr": "", "stderrCapReached": false }
             })
         );
+        // Terminal delivery is still waiting for its write acknowledgement.
+        // No controls may enter the stopped loop, including stale senders.
+        assert!(registry.active(&key).is_err());
+        assert!(registration.control_tx.is_closed());
+        assert_eq!(
+            registry.observation_lost(&registration),
+            crate::error_code::invalid_request("no active process for process handle \"known\"",),
+        );
+        let (next_tx, _next_rx) = mpsc::channel(/*buffer*/ 1);
+        let mut next_guard = registry
+            .admit(
+                ConnectionProcessHandle {
+                    connection_id: ConnectionId(52),
+                    process_handle: "next".to_string(),
+                },
+                next_tx,
+            )
+            .map_err(|error| anyhow::anyhow!(error.message))?;
+        next_guard.observed_exit();
+        drop(next_guard);
         if let Some(tx) = write_complete_tx {
             let _ = tx.send(());
         }

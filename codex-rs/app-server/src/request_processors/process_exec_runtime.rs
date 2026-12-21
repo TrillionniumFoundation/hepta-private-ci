@@ -180,6 +180,9 @@ pub(super) async fn run_process(params: RunProcessParams) {
             Err(ProcessIndeterminateReason::ExitObservationLost)
         }
     };
+    // Wake already queued controls after publishing the observation. Their
+    // callers can distinguish a confirmed exit from actual observation loss.
+    drop(control_rx);
 
     // Preserve the original bounded drain for both observed and unknown outcomes.
     let timeout_handle = tokio::spawn(async move {
