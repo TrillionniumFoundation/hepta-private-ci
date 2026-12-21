@@ -1,0 +1,68 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-c",
+    "import sys,runpy\nattempts={'sqlite_connect':0,'library_load':0}\ndef audit(event,args):\n if event=='sqlite3.connect':\n  attempts['sqlite_connect']+=1\n  raise RuntimeError('pure checks prohibit owner/database execution')\n if event=='ctypes.dlopen' and args[0] is not None:\n  attempts['library_load']+=1\n  raise RuntimeError('pure checks prohibit library loading')\nsys.addaudithook(audit)\nsys.path.insert(0,'/tmp/hepta-ring-owner-8250-source-v1/workspace/research/cell_biomimetic_20261221/continuation_v2/ring_delay_owner')\ntry:\n runpy.run_path('/tmp/hepta-ring-owner-8250-source-v1/workspace/research/cell_biomimetic_20261221/continuation_v2/ring_delay_owner/test_contract.py',run_name='__main__')\nfinally:\n print('PURE_AUDIT',attempts)\n"
+  ],
+  "exit_code": 0,
+  "failures": 0,
+  "native_calls": 0,
+  "original_local_record_sha256": "58474779f9ee352e4fba30abe6af67fa619d5f7b8a55a2f739035a271681f944",
+  "owner_execution": false,
+  "parsed_files": [
+    {
+      "lines": 136,
+      "path": "scripts/hepta_cells/native_ring_runtime.py",
+      "sha256": "1e6884ec98d8ee471e994e3324e96674b577d1087c32b642f96c226248c98482"
+    },
+    {
+      "lines": 242,
+      "path": "scripts/hepta_cells/native_ring_delay.py",
+      "sha256": "94a486a8ce3b9115548ded7575c5ecec0fb01f9ff050d85e38f578d3d8c40e85"
+    },
+    {
+      "lines": 257,
+      "path": "scripts/hepta_cells/population.py",
+      "sha256": "05cb81bb657b296ec66ff1e7ce9e5c6b5d76751158094d020599bc09f6890731"
+    },
+    {
+      "lines": 356,
+      "path": "scripts/hepta_cells/population_owner.py",
+      "sha256": "fc21136784ba06b7f422ab53ccbf60a3793ee7d126ace4ac8e7bb2ea36c0dfda"
+    },
+    {
+      "lines": 207,
+      "path": "research/cell_biomimetic_20261221/continuation_v2/ring_delay_owner/check_owner_evidence.py",
+      "sha256": "6242941b06c9279fc2a359a0f500597de3d4af45e30c207c5ba290d927e5b2b9"
+    },
+    {
+      "lines": 126,
+      "path": "research/cell_biomimetic_20261221/continuation_v2/ring_delay_owner/owner_fixture.py",
+      "sha256": "a1973de4d2b26d79f30031618a1bb7877c46003bbeb34ed9dbaad83e1009e85c"
+    },
+    {
+      "lines": 77,
+      "path": "research/cell_biomimetic_20261221/continuation_v2/ring_delay_owner/run_four_phases.py",
+      "sha256": "f182c6fc9826abec6fa400970f6dbe4472abd4c33853c08a4db0fc39cf9cb7ab"
+    },
+    {
+      "lines": 122,
+      "path": "research/cell_biomimetic_20261221/continuation_v2/ring_delay_owner/test_contract.py",
+      "sha256": "e37039ebea57fa349b7cdcd59634a222d65681f49b2eeec7cf44a9c048f16fb2"
+    },
+    {
+      "lines": 243,
+      "path": "research/cell_biomimetic_20261221/continuation_v2/ring_delay_owner/verify_owner.py",
+      "sha256": "3d181166d55b0bb6f814c8fb61897d00334b6eff480c32d4986d640ad4092964"
+    }
+  ],
+  "schema": "hepta.ring-delay-owner.local-preflight.v1",
+  "scope": "new codec and complete-macro preflight only; audit hook prohibits ctypes library loads and SQLite connects",
+  "status": "PASS_PURE_ONLY",
+  "stderr": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.026s\n\nOK\n",
+  "stderr_sha256": "956a0c36ba55bb397484b342828153465a6efc7aa26b941cbfc3ed4f89e9cc8a",
+  "stdout": "PURE_AUDIT {'sqlite_connect': 0, 'library_load': 0}\n",
+  "stdout_sha256": "e50ba484cb741ae8a76409d983175d1b19e39700025e881b3f626c78fb7ba066",
+  "tests_run": 9
+}
