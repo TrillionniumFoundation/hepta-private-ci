@@ -79,11 +79,15 @@ impl Fixture {
             }
             let root = root.canonicalize()?;
             if !root.is_dir() {
-                return Err(anyhow::anyhow!("HEPTA_TEST_SOCKET_TMPDIR must be a directory"));
+                return Err(anyhow::anyhow!(
+                    "HEPTA_TEST_SOCKET_TMPDIR must be a directory"
+                ));
             }
             let candidate = builder.tempdir_in(root)?;
             if !socket_fits(&candidate)? {
-                return Err(anyhow::anyhow!("fixture socket exceeds portable Unix limit"));
+                return Err(anyhow::anyhow!(
+                    "fixture socket exceeds portable Unix limit"
+                ));
             }
             candidate
         } else {

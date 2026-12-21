@@ -180,7 +180,8 @@ fn verified_fixture_current_view_with_window(
     let verifier = ArtifactOwnerVerifierV1::new(ArtifactOwnerTrustV1 {
         registry_id: registry_id.clone(),
         withdrawal_scope_digest: scope_digest,
-        minimum_registry_generation: Generation::new(/*value*/ 1).map_err(|error| error.to_string())?,
+        minimum_registry_generation: Generation::new(/*value*/ 1)
+            .map_err(|error| error.to_string())?,
         genesis_predecessor_head_digest: Digest32::ZERO,
         minimum_authority_epoch: 1,
         writer_signers: vec![signer.clone()],
@@ -593,10 +594,14 @@ impl PinnedCognitiveRanker {
                 .fetch_add(/*val*/ 1, Ordering::Relaxed);
             return Err("ranker unavailable; explicit reload required".to_string());
         };
-        if let Err(error) = self.admission.validate_at(current_unix_micros()?)
+        if let Err(error) = self
+            .admission
+            .validate_at(current_unix_micros()?)
             .and_then(|()| self.validate_source_window(current_unix_micros()? / 1_000_000))
         {
-            self.metrics.revalidation_failures.fetch_add(/*val*/ 1, Ordering::Relaxed);
+            self.metrics
+                .revalidation_failures
+                .fetch_add(/*val*/ 1, Ordering::Relaxed);
             return Err(error);
         }
         // Keep the cache absent on witness errors, panics and failed refreshes.
@@ -613,7 +618,9 @@ impl PinnedCognitiveRanker {
         };
         let current_validity = current.validity();
         if current.trust_digest() != self.current_owner_trust_digest {
-            self.metrics.revalidation_failures.fetch_add(/*val*/ 1, Ordering::Relaxed);
+            self.metrics
+                .revalidation_failures
+                .fetch_add(/*val*/ 1, Ordering::Relaxed);
             return Err(
                 "ranker CURRENT owner trust changed; independent reload required".to_string(),
             );
@@ -636,7 +643,9 @@ impl PinnedCognitiveRanker {
         let current_after = match self.current.current() {
             Ok(current) => current,
             Err(error) => {
-                self.metrics.current_view_failures.fetch_add(/*val*/ 1, Ordering::Relaxed);
+                self.metrics
+                    .current_view_failures
+                    .fetch_add(/*val*/ 1, Ordering::Relaxed);
                 return Err(error);
             }
         };
@@ -645,11 +654,7 @@ impl PinnedCognitiveRanker {
             if current_after.trust_digest() != self.current_owner_trust_digest {
                 return Err("ranker CURRENT owner trust changed during read".to_owned());
             }
-            candidate.with_current(
-                current_after,
-                current_unix_micros()? / 1_000_000,
-                |_| (),
-            )?;
+            candidate.with_current(current_after, current_unix_micros()? / 1_000_000, |_| ())?;
             let completed_at = current_unix_micros()?;
             current_validity
                 .validate_at(completed_at / 1_000_000)
@@ -661,7 +666,9 @@ impl PinnedCognitiveRanker {
             self.validate_source_window(completed_at / 1_000_000)
         };
         if let Err(error) = final_validation() {
-            self.metrics.revalidation_failures.fetch_add(/*val*/ 1, Ordering::Relaxed);
+            self.metrics
+                .revalidation_failures
+                .fetch_add(/*val*/ 1, Ordering::Relaxed);
             return Err(error);
         }
         *cache = Some(candidate);
@@ -709,13 +716,17 @@ impl PinnedCognitiveRanker {
         execution.check()?;
         self.require_identity(owner, generation)?;
         if items.len() > 1024 {
-            self.metrics.input_rejections.fetch_add(/*val*/ 1, Ordering::Relaxed);
+            self.metrics
+                .input_rejections
+                .fetch_add(/*val*/ 1, Ordering::Relaxed);
             return Err("ranking candidates exceed cognitive read bound".to_string());
         }
         let sensor = match cognitive_sensor_id(query) {
             Ok(sensor) => sensor,
             Err(error) => {
-                self.metrics.input_rejections.fetch_add(/*val*/ 1, Ordering::Relaxed);
+                self.metrics
+                    .input_rejections
+                    .fetch_add(/*val*/ 1, Ordering::Relaxed);
                 return Err(error);
             }
         };
@@ -733,13 +744,17 @@ impl PinnedCognitiveRanker {
                 let scores = match scores {
                     Ok(scores) => scores,
                     Err(error) => {
-                        self.metrics.prediction_failures.fetch_add(/*val*/ 1, Ordering::Relaxed);
+                        self.metrics
+                            .prediction_failures
+                            .fetch_add(/*val*/ 1, Ordering::Relaxed);
                         return Err(error);
                     }
                 };
                 let applied = scores.is_some();
                 if !applied {
-                    self.metrics.unsupported_abstentions.fetch_add(/*val*/ 1, Ordering::Relaxed);
+                    self.metrics
+                        .unsupported_abstentions
+                        .fetch_add(/*val*/ 1, Ordering::Relaxed);
                 }
                 let ranked = scores.map(|scores| {
                     let mut order = scores.into_iter().enumerate().collect::<Vec<_>>();
@@ -766,7 +781,9 @@ impl PinnedCognitiveRanker {
                 let action = match cognitive_action_id(item) {
                     Ok(action) => action,
                     Err(error) => {
-                        self.metrics.prediction_failures.fetch_add(/*val*/ 1, Ordering::Relaxed);
+                        self.metrics
+                            .prediction_failures
+                            .fetch_add(/*val*/ 1, Ordering::Relaxed);
                         return Err(error);
                     }
                 };
@@ -774,7 +791,9 @@ impl PinnedCognitiveRanker {
                     Ok(prediction) => scored.push((index, prediction.value.raw())),
                     // A partially supported action set abstains as a whole.
                     Err(TabularPayloadError::UnsupportedCell) => {
-                        self.metrics.unsupported_abstentions.fetch_add(/*val*/ 1, Ordering::Relaxed);
+                        self.metrics
+                            .unsupported_abstentions
+                            .fetch_add(/*val*/ 1, Ordering::Relaxed);
                         return Ok((
                             CognitiveRankObservation {
                                 policy_digest: self.policy_digest,
@@ -785,7 +804,9 @@ impl PinnedCognitiveRanker {
                         ));
                     }
                     Err(error) => {
-                        self.metrics.prediction_failures.fetch_add(/*val*/ 1, Ordering::Relaxed);
+                        self.metrics
+                            .prediction_failures
+                            .fetch_add(/*val*/ 1, Ordering::Relaxed);
                         return Err(error.to_string());
                     }
                 }
@@ -809,11 +830,12 @@ impl PinnedCognitiveRanker {
             items.clone_from_slice(&ranked);
         }
         if observation.applied {
-            self.metrics.rankings_applied.fetch_add(/*val*/ 1, Ordering::Relaxed);
+            self.metrics
+                .rankings_applied
+                .fetch_add(/*val*/ 1, Ordering::Relaxed);
         }
         Ok(observation)
     }
-
 }
 
 #[cfg(test)]

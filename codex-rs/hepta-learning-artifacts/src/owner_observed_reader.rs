@@ -1,11 +1,11 @@
 //! Original bounded observation profile, alongside the existing point-in-time reader.
-use super::*;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use super::super::owner_current_store;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use super::super::owner_observation;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use super::super::read_checkpoint_entries;
+use super::*;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use std::collections::BTreeSet;
 #[cfg(any(target_os = "linux", target_os = "macos"))]

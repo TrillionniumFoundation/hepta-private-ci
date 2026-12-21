@@ -1210,7 +1210,12 @@ impl AppServerModelDriver {
             };
             match event.event() {
                 AppServerEvent::ServerNotification(_) => {
-                    if turn_observation.observe_selected_event(output, &event, deadline, cancellation)? {
+                    if turn_observation.observe_selected_event(
+                        output,
+                        &event,
+                        deadline,
+                        cancellation,
+                    )? {
                         return Ok(self.observation_owner.as_ref().map(|_| event));
                     }
                 }

@@ -299,7 +299,9 @@ pub(crate) async fn read_with_retrieval_context_learning_persistence_and_executi
     // recheck the original owner cut before registering a publication lease.
     core::revalidate_owner_cut(store, owner, &cut).await?;
     if ranker.is_some() {
-        execution.check().map_err(|_| CognitiveContextError::RankerUnavailable)?;
+        execution
+            .check()
+            .map_err(|_| CognitiveContextError::RankerUnavailable)?;
     }
     register_plan_lease(
         context_plans,

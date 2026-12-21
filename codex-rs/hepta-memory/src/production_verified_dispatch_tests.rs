@@ -43,8 +43,11 @@ impl Fixture {
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
-            std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(/*mode*/ 0o700))
-                .expect("private permissions");
+            std::fs::set_permissions(
+                directory.path(),
+                std::fs::Permissions::from_mode(/*mode*/ 0o700),
+            )
+            .expect("private permissions");
         }
         let issuer = SigningKey::from_bytes(&[113; 32]);
         let clock = Arc::new(TestClock(AtomicU64::new(/*v*/ 1_000)));
@@ -142,7 +145,9 @@ fn original_bound_request_crosses_only_its_pinned_authority_once() {
     let calls = AtomicUsize::new(/*v*/ 0);
     let result = first
         .envelope()
-        .with_dispatch_boundary(&other.authority, |_| calls.fetch_add(/*val*/ 1, Ordering::SeqCst));
+        .with_dispatch_boundary(&other.authority, |_| {
+            calls.fetch_add(/*val*/ 1, Ordering::SeqCst)
+        });
     assert_eq!(result, Err(FinalUseError::BindingMismatch));
     assert_eq!(calls.load(Ordering::SeqCst), 0);
 }
@@ -167,8 +172,9 @@ fn final_boundary_rechecks_expiry_and_revocation_after_preparation() {
             FinalUseError::Revoked
         };
         let calls = AtomicUsize::new(/*v*/ 0);
-        let result = envelope
-            .with_dispatch_boundary(&fixture.authority, |_| calls.fetch_add(/*val*/ 1, Ordering::SeqCst));
+        let result = envelope.with_dispatch_boundary(&fixture.authority, |_| {
+            calls.fetch_add(/*val*/ 1, Ordering::SeqCst)
+        });
         assert_eq!(result, Err(expected_error));
         assert_eq!(calls.load(Ordering::SeqCst), 0);
     }
@@ -194,7 +200,8 @@ fn owner_preflight_is_non_consuming_and_never_replaces_the_final_live_check() {
     );
     let calls = AtomicUsize::new(/*v*/ 0);
     assert_eq!(
-        envelope.with_dispatch_boundary(&clone, |_| calls.fetch_add(/*val*/ 1, Ordering::SeqCst)),
+        envelope.with_dispatch_boundary(&clone, |_| calls
+            .fetch_add(/*val*/ 1, Ordering::SeqCst)),
         Err(FinalUseError::Expired)
     );
     assert_eq!(calls.load(Ordering::SeqCst), 0);

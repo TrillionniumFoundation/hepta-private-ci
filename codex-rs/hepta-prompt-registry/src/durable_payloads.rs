@@ -5,8 +5,8 @@
 //! Recovery verifies every referenced byte before trimming only an orphan tail.
 //! This reduces payload write amplification, not metadata or hot-memory growth.
 
-use std::collections::BTreeMap;
 use super::platform::Directory;
+use std::collections::BTreeMap;
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
@@ -142,7 +142,10 @@ impl PayloadState {
     /// Only called after full V2 semantic/configuration validation succeeded.
     /// The selected manifest already proves the prefix; shortening that prefix
     /// is never recovery. No committed record or revoked payload is collected.
-    pub fn discard_unselected_tail(&self, directory: &Directory) -> Result<(), DurableRegistryError> {
+    pub fn discard_unselected_tail(
+        &self,
+        directory: &Directory,
+    ) -> Result<(), DurableRegistryError> {
         let file = open_private(directory, FILE_NAME, Access::Create)?;
         let length = file.metadata().map_err(map_precommit_io)?.len();
         if length < self.committed_end {

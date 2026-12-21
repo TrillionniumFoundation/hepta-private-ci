@@ -119,17 +119,13 @@ pub(super) fn replay_product_qualification_v1(
         .map_err(|error| invalid(&format!("cognitive product holdout state: {error}")))?
         .ok_or_else(|| invalid("missing cognitive product holdout state"))?;
     if record.fence != fence
-        || !record
-            .journal
-            .records
-            .iter()
-            .any(|record| {
-                matches!(
-                    &record.plan,
-                    eval::HoldoutPlanEnvelopeV2::CrossFold(plan)
-                        if plan.as_ref() == &product_plan.frozen_plan
-                )
-            })
+        || !record.journal.records.iter().any(|record| {
+            matches!(
+                &record.plan,
+                eval::HoldoutPlanEnvelopeV2::CrossFold(plan)
+                    if plan.as_ref() == &product_plan.frozen_plan
+            )
+        })
     {
         return Err(invalid(
             "cognitive bootstrap may only replay an exact recorded plan and fence",
@@ -198,7 +194,9 @@ pub(super) fn replay_product_qualification_v1(
     read_pinned(&descriptor.holdout_material, 4 * 1024 * 1024)
         .map_err(|error| invalid(&format!("cognitive holdout material: {error}")))?;
     if descriptor.holdout_material.digest.0 != product_plan.frozen_plan.final_holdout_digest {
-        return Err(invalid("cognitive product holdout manifest differs from its plan"));
+        return Err(invalid(
+            "cognitive product holdout manifest differs from its plan",
+        ));
     }
     let bytes = read_pinned(&descriptor.released_inputs, 32 * 1024 * 1024)
         .map_err(|error| invalid(&format!("cognitive original inputs: {error}")))?;
@@ -235,7 +233,9 @@ pub(super) fn replay_product_qualification_v1(
     if temporal.snapshot_ids != inputs.snapshot_ids
         || temporal.future_window_ids != inputs.future_window_ids
     {
-        return Err(invalid("cognitive original input identity differs from completed execution"));
+        return Err(invalid(
+            "cognitive original input identity differs from completed execution",
+        ));
     }
     if runner.holdout_anchor() != anchor || temporal.execution_digest != pinned.execution_digest() {
         return Err(invalid(
@@ -274,10 +274,14 @@ pub(super) fn replay_product_qualification_v1(
     match executions.reader.readback(original.key()) {
         Ok(eval::ProductEvaluationExecutionStateV1::Completed(bytes))
             if bytes == original.original_record() => {}
-        _ => return Err(invalid("cognitive original completion changed during qualification")),
+        _ => {
+            return Err(invalid(
+                "cognitive original completion changed during qualification",
+            ));
+        }
     }
-    let final_now = clock()
-        .map_err(|error| invalid(&format!("cognitive product final clock: {error}")))?;
+    let final_now =
+        clock().map_err(|error| invalid(&format!("cognitive product final clock: {error}")))?;
     original
         .revalidate(verifier, final_now)
         .map_err(|error| invalid(&format!("cognitive original execution validity: {error}")))?;
@@ -293,7 +297,11 @@ pub(super) fn replay_product_qualification_v1(
         verifier,
         final_now,
     )
-    .map_err(|error| invalid(&format!("cognitive qualification current validity: {error}")))?;
+    .map_err(|error| {
+        invalid(&format!(
+            "cognitive qualification current validity: {error}"
+        ))
+    })?;
     Ok((bundle, receipt))
 }
 
@@ -307,7 +315,8 @@ impl eval::ProductEvaluationExecutionStoreV1 for PinnedExecutionReadbackV1 {
     fn claim(
         &mut self,
         _key: &eval::ProductEvaluationExecutionKeyV1,
-    ) -> Result<eval::ProductEvaluationExecutionClaimV1, eval::ProductEvaluationExecutionStoreErrorV1> {
+    ) -> Result<eval::ProductEvaluationExecutionClaimV1, eval::ProductEvaluationExecutionStoreErrorV1>
+    {
         Err(eval::ProductEvaluationExecutionStoreErrorV1::Rejected)
     }
 
@@ -322,7 +331,8 @@ impl eval::ProductEvaluationExecutionStoreV1 for PinnedExecutionReadbackV1 {
     fn readback(
         &mut self,
         key: &eval::ProductEvaluationExecutionKeyV1,
-    ) -> Result<eval::ProductEvaluationExecutionStateV1, eval::ProductEvaluationExecutionStoreErrorV1> {
+    ) -> Result<eval::ProductEvaluationExecutionStateV1, eval::ProductEvaluationExecutionStoreErrorV1>
+    {
         self.reader.readback(key)
     }
 }

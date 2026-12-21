@@ -43,7 +43,8 @@ pub(super) fn lock_directory(path: &Path) -> Result<LockedDirectory, DurableRegi
     let lock = super::open_private(&root, "registry.lock", Access::Create)?;
     #[cfg(windows)]
     let lock = super::windows::open_private(&root, "registry.lock", Access::Create)?;
-    lock.try_lock().map_err(|_| DurableRegistryError::StateLocked)?;
+    lock.try_lock()
+        .map_err(|_| DurableRegistryError::StateLocked)?;
     #[cfg(windows)]
     let root = Directory::Path(root);
     Ok(LockedDirectory {
@@ -166,7 +167,10 @@ pub(super) fn open_private<'owner>(
 }
 
 #[cfg(windows)]
-pub(super) fn entry_exists(directory: &Directory, name: &str) -> Result<bool, DurableRegistryError> {
+pub(super) fn entry_exists(
+    directory: &Directory,
+    name: &str,
+) -> Result<bool, DurableRegistryError> {
     match directory {
         Directory::Path(root) => super::windows::entry_exists(root, name),
         Directory::Explicit(owner) => owner
@@ -185,7 +189,9 @@ pub(super) fn sync_directory(directory: &Directory) -> Result<(), DurableRegistr
         match directory {
             Directory::Path(root) => root.sync_all().map_err(super::map_precommit_io),
             Directory::Explicit(owner) => owner.sync_all().map_err(|error| match error {
-                codex_hepta_contracts::windows_private_owner::ValidationError::Os(error) => super::map_precommit_io(error),
+                codex_hepta_contracts::windows_private_owner::ValidationError::Os(error) => {
+                    super::map_precommit_io(error)
+                }
                 _ => DurableRegistryError::UnsafeStateDirectory,
             }),
         }
@@ -222,10 +228,8 @@ impl super::DurablePromptRegistry {
         directory: codex_hepta_contracts::windows_private_owner::PrivateStoreDirectory,
         maximum_records: usize,
     ) -> Result<Self, DurableRegistryError> {
-        let (mut store, stored) = super::Store::open_locked(
-            LockedDirectory::from_windows(directory)?,
-            maximum_records,
-        )?;
+        let (mut store, stored) =
+            super::Store::open_locked(LockedDirectory::from_windows(directory)?, maximum_records)?;
         let registry = match stored {
             Some(super::StoredAny::V2(stored)) => super::restore_v2(stored, maximum_records)?,
             Some(super::StoredAny::V1(stored)) => super::migrate_v1(stored, maximum_records)?,

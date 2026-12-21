@@ -1,13 +1,13 @@
-use super::*;
-use super::observe_bound_for_test as observe_for_test;
 use super::super::agent_output::MAX_OUTPUT_ID_BYTES;
 use super::super::agent_output::MAX_OUTPUT_ITEMS;
-use pretty_assertions::assert_eq;
+use super::observe_bound_for_test as observe_for_test;
+use super::*;
 use codex_app_server_protocol::ItemCompletedNotification;
 use codex_app_server_protocol::ItemStartedNotification;
 use codex_app_server_protocol::ThreadTokenUsage;
 use codex_app_server_protocol::ThreadTokenUsageUpdatedNotification;
 use codex_app_server_protocol::TokenUsageBreakdown;
+use pretty_assertions::assert_eq;
 
 #[test]
 fn selected_event_already_cancelled_terminal_keeps_fact_without_text_or_success() {
@@ -308,7 +308,8 @@ fn cancelled_timed_out_and_quarantined_observe_usage_and_terminal_without_late_t
 
 #[test]
 fn complete_and_snapshot_enforce_original_total_byte_limit_atomically() {
-    let exact = "界".repeat(/*n*/ MAX_OUTPUT_BYTES / 3) + &"x".repeat(/*n*/ MAX_OUTPUT_BYTES % 3);
+    let exact =
+        "界".repeat(/*n*/ MAX_OUTPUT_BYTES / 3) + &"x".repeat(/*n*/ MAX_OUTPUT_BYTES % 3);
     let mut value = output();
     let mut observation = NativeTurnObservation::new(binding());
     observe_for_test(&mut observation, &mut value, completed("full", &exact)).unwrap();

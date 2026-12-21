@@ -68,9 +68,10 @@ struct Fixture {
 
 fn sid_text(current: &CurrentUser) -> String {
     let bytes = &current.sid.bytes[..current.sid.length];
-    let authority = bytes[2..8]
-        .iter()
-        .fold(/*init*/ 0_u64, |value, byte| (value << 8) | u64::from(*byte));
+    let authority = bytes[2..8].iter().fold(
+        /*init*/ 0_u64,
+        |value, byte| (value << 8) | u64::from(*byte),
+    );
     let mut text = format!("S-1-{authority}");
     for sub in bytes[8..].chunks_exact(/*chunk_size*/ 4) {
         let value = u32::from_le_bytes([sub[0], sub[1], sub[2], sub[3]]);

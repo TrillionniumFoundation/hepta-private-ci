@@ -50,7 +50,10 @@ fn inference_owner_paths_refuse_body_and_filesystem_aliases()
     assert!(validate_inference_owner_path(&body.join("journal"), &[&body]).is_err());
     assert!(validate_inference_owner_path(&root.join("body/../journal"), &[&body]).is_err());
     std::fs::write(root.join("target"), b"owner")?;
-    std::fs::set_permissions(root.join("target"), std::fs::Permissions::from_mode(/*mode*/ 0o600))?;
+    std::fs::set_permissions(
+        root.join("target"),
+        std::fs::Permissions::from_mode(/*mode*/ 0o600),
+    )?;
     std::os::unix::fs::symlink(root.join("target"), root.join("alias"))?;
     assert!(validate_inference_owner_path(&root.join("alias"), &[&body]).is_err());
     std::fs::hard_link(root.join("target"), root.join("hard-link"))?;
@@ -70,7 +73,8 @@ async fn dropping_preparation_future_cancels_inflight_blocking_owner() {
             started_tx.send(()).unwrap();
             // A cancellation regression must fail this test without leaving
             // an infinite blocking task for runtime destruction to wait on.
-            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(/*secs*/ 5);
+            let deadline =
+                std::time::Instant::now() + std::time::Duration::from_secs(/*secs*/ 5);
             while !owner_token.is_cancelled() && std::time::Instant::now() < deadline {
                 std::thread::sleep(std::time::Duration::from_millis(/*millis*/ 1));
             }

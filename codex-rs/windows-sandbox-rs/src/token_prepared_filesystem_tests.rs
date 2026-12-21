@@ -99,11 +99,8 @@ fn full_token_mutation_deny_keeps_native_reads_and_idempotence() -> Result<()> {
     let existing = fixture.path().join("existing.txt");
     let created = fixture.path().join("created.txt");
     std::fs::write(&existing, "original")?;
-    let token = create_checked_full_restriction(
-        base.as_handle(),
-        &[&read, &write],
-        /*capacity*/ 128,
-    )?;
+    let token =
+        create_checked_full_restriction(base.as_handle(), &[&read, &write], /*capacity*/ 128)?;
     {
         let _impersonation = Impersonation::enter(token.as_handle())?;
         std::fs::write(&existing, "before repair")?;
@@ -157,8 +154,7 @@ fn prepared_token_keeps_source_owner_after_original_handle_closes() -> Result<()
     let base = unsafe { OwnedHandle::from_raw_handle(get_current_token_for_restriction()? as _) };
     let mut prepared = PreparedFilesystemAclContext::prepare(&home, &plan, base.as_handle())?;
     let desktop = DesktopCapability::create()?;
-    let mut token =
-        create_full_filesystem_token_from(base.as_handle(), &mut prepared, &desktop)?;
+    let mut token = create_full_filesystem_token_from(base.as_handle(), &mut prepared, &desktop)?;
     let mut flags = 0;
     assert_ne!(
         unsafe { GetHandleInformation(token.as_handle().as_raw_handle() as _, &mut flags) },

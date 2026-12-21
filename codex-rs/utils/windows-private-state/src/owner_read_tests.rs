@@ -35,7 +35,10 @@ fn actual_locked_read_keeps_ancestry_alive_and_missing_is_only_observation() -> 
     assert!(!owner.entry_exists("missing")?);
     assert!(!fixture.0.join("private/missing").exists());
     assert!(owner.entry_exists("input")?);
-    assert_eq!(owner.read_bounded("input", /*maximum*/ 14)?, b"original-state");
+    assert_eq!(
+        owner.read_bounded("input", /*maximum*/ 14)?,
+        b"original-state"
+    );
     Ok(())
 }
 

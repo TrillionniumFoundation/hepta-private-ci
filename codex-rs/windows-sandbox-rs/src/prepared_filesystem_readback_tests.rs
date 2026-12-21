@@ -314,7 +314,10 @@ fn serialized_plan_round_trip_preserves_roles_and_readback() -> Result<()> {
     )?);
     let wire = serde_json::to_vec(&plan)?;
     let restored: FilesystemCapabilityPlan = serde_json::from_slice(&wire)?;
-    assert_eq!(serde_json::to_value(&restored)?, serde_json::to_value(&plan)?);
+    assert_eq!(
+        serde_json::to_value(&restored)?,
+        serde_json::to_value(&plan)?
+    );
     let before = snapshots(&plan)?;
     let registry = home.join("cap_sid.v3.json");
     let registry_before = std::fs::read(&registry)?;

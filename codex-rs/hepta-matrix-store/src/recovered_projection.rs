@@ -15,7 +15,11 @@ impl<'a> RecoveredProjection<'a> {
         dispatch: &'a InboxDispatchRecord,
         attempt: u64,
     ) -> Self {
-        Self { inbox, dispatch, attempt }
+        Self {
+            inbox,
+            dispatch,
+            attempt,
+        }
     }
 }
 

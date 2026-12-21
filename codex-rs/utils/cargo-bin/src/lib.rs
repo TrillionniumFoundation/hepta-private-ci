@@ -20,7 +20,9 @@ pub enum CargoBinError {
         #[source]
         source: std::io::Error,
     },
-    #[error("binary env var {key} resolved to {path:?}, but it is not an available binary location")]
+    #[error(
+        "binary env var {key} resolved to {path:?}, but it is not an available binary location"
+    )]
     ResolvedPathDoesNotExist { key: String, path: PathBuf },
     #[error("could not locate binary {name:?}; tried env vars {env_keys:?}; {fallback}")]
     NotFound {

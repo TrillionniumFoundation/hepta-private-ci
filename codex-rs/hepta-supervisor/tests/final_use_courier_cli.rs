@@ -149,7 +149,11 @@ async fn real_signer_courier_and_recovered_agentd_reach_original_child_once_with
         ResourceBudget::local_default(),
     )?;
     let record = registry.register(manifest)?;
-    registry.compare_and_transition(&agent, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+    registry.compare_and_transition(
+        &agent,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     let config = AgentdConfig::load(
         fleet_path,
         agent.clone(),

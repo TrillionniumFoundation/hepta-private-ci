@@ -174,7 +174,8 @@ impl CrossOwnerTerminalPreviewV1 {
                 owner,
                 admission,
                 |current, now| {
-                    Ok(cache.with_current(current, now, |_| self.model.predict(sensor, action))??)
+                    Ok(cache
+                        .with_current(current, now, |_| self.model.predict(sensor, action))??)
                 },
             )
             .await?;

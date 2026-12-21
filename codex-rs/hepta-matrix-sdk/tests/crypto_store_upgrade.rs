@@ -142,7 +142,8 @@ async fn real_018_crypto_state_migrates_without_rotating_keys_or_hepta_cursor()
             })?;
         assert_eq!(version, vec![19]);
         assert_eq!(
-            db.query_row("PRAGMA integrity_check", [], |row| row.get::<_, String>(/*idx*/ 0))?,
+            db.query_row("PRAGMA integrity_check", [], |row| row
+                .get::<_, String>(/*idx*/ 0))?,
             "ok"
         );
     }

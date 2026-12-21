@@ -11,7 +11,11 @@ impl MatrixDurableStore {
         dispatch: &InboxDispatchRecord,
         attempt: u64,
     ) -> Result<Option<String>, MatrixDurableError> {
-        let mut tx = self.pool.begin_with("BEGIN IMMEDIATE").await.map_err(unavailable)?;
+        let mut tx = self
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(unavailable)?;
         let recovery = RecoveredProjection::new(inbox, dispatch, attempt);
         recovered_projection::require_current(&mut tx, &self.owner_agent_id, &recovery).await?;
         let cursor = recovery_cursor(&mut tx, dispatch).await?;
@@ -29,10 +33,18 @@ impl MatrixDurableStore {
         expected: Option<&str>,
         next: Option<&str>,
     ) -> Result<(), MatrixDurableError> {
-        if [expected, next].into_iter().flatten().any(|cursor| !valid_cursor(cursor)) {
+        if [expected, next]
+            .into_iter()
+            .flatten()
+            .any(|cursor| !valid_cursor(cursor))
+        {
             return Err(MatrixDurableError::Invalid);
         }
-        let mut tx = self.pool.begin_with("BEGIN IMMEDIATE").await.map_err(unavailable)?;
+        let mut tx = self
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(unavailable)?;
         let recovery = RecoveredProjection::new(inbox, dispatch, attempt);
         recovered_projection::require_current(&mut tx, &self.owner_agent_id, &recovery).await?;
         if recovery_cursor(&mut tx, dispatch).await?.as_deref() != expected {

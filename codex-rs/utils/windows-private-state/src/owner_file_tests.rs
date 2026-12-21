@@ -30,7 +30,10 @@ fn actual_private_journal_reopens_original_bytes_and_appends_under_same_lock() -
     file.read_to_end(&mut bytes)?;
     assert_eq!(bytes, b"first-second");
     drop(file);
-    assert_eq!(owner.read_bounded("input", /*maximum*/ 40)?, b"first-second");
+    assert_eq!(
+        owner.read_bounded("input", /*maximum*/ 40)?,
+        b"first-second"
+    );
     Ok(())
 }
 
@@ -61,7 +64,8 @@ fn actual_read_only_private_file_cannot_write_truncate_or_create_missing() -> Re
     created.write_all(b"four")?;
     created.sync_all()?;
     drop(created);
-    let mut read = owner.open_existing_file("input", /*maximum*/ 4, PrivateFileAccess::Read)?;
+    let mut read =
+        owner.open_existing_file("input", /*maximum*/ 4, PrivateFileAccess::Read)?;
     assert!(read.write_all(b"fail").is_err());
     assert!(read.set_len(/*length*/ 0).is_err());
     let mut bytes = Vec::new();

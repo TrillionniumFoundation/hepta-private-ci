@@ -196,7 +196,8 @@ fn native_legacy_zero_nonce_preserves_original_staged_and_committed_bytes() -> R
     drop(open(input, Arc::clone(&frontier))?);
     let held = fixture.cold()?.lock_original_marker("authority.lock")?;
     for name in ["authority.next", "authority.claims.next"] {
-        let mut stage = held.open_original_file(name, /*maximum*/ 1024, OriginalFileAccess::Stage)?;
+        let mut stage =
+            held.open_original_file(name, /*maximum*/ 1024, OriginalFileAccess::Stage)?;
         stage.write_all(b"original-unselected-stage")?;
         stage.sync_all()?;
     }

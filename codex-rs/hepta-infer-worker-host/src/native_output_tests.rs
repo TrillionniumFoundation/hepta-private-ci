@@ -1,5 +1,5 @@
-use super::*;
 use super::observe_bound_for_test as observe_for_test;
+use super::*;
 use pretty_assertions::assert_eq;
 
 fn message(id: &str, text: &str) -> ThreadItem {

@@ -131,7 +131,15 @@ async fn later_request_rejection_cannot_disprove_an_earlier_lost_acknowledgement
         ..OutboxDispatchConfig::default()
     };
     let cancel = CancellationToken::new();
-    let first = dispatch_outbox_once(&store, &transport, &authorizer, &config, &cancel, /*now_ms*/ 100).await?;
+    let first = dispatch_outbox_once(
+        &store,
+        &transport,
+        &authorizer,
+        &config,
+        &cancel,
+        /*now_ms*/ 100,
+    )
+    .await?;
     assert_eq!((first.retry_scheduled, first.indeterminate), (1, 0));
     let retry = store
         .outbox_for_txn(&original.stable_txn_id)
@@ -146,10 +154,7 @@ async fn later_request_rejection_cannot_disprove_an_earlier_lost_acknowledgement
         retry.next_attempt_at_ms,
     )
     .await?;
-    assert_eq!(
-        (second.indeterminate, second.permanent_failure),
-        (1, 0)
-    );
+    assert_eq!((second.indeterminate, second.permanent_failure), (1, 0));
     let unresolved = store
         .outbox_for_txn(&original.stable_txn_id)
         .await?
@@ -188,7 +193,12 @@ async fn later_request_rejection_cannot_disprove_an_earlier_lost_acknowledgement
         Some(dispatch)
     );
     let settled = dispatch_outbox_once(
-        &reopened, &transport, &authorizer, &config, &cancel, /*now_ms*/ 100_000,
+        &reopened,
+        &transport,
+        &authorizer,
+        &config,
+        &cancel,
+        /*now_ms*/ 100_000,
     )
     .await?;
     assert_eq!((settled.claimed, transport.txn_ids()?.len()), (0, 2));
@@ -287,7 +297,10 @@ async fn room_revocation_during_first_send_prevents_later_batch_send() -> TestRe
         /*now_ms*/ 100,
     )
     .await?;
-    assert_eq!((stats.claimed, stats.transport_accepted, stats.sent), (1, 1, 0));
+    assert_eq!(
+        (stats.claimed, stats.transport_accepted, stats.sent),
+        (1, 1, 0)
+    );
     assert_eq!(
         *transport
             .txn_ids

@@ -110,7 +110,9 @@ fn refuses_logon_cohort_for_another_authentication_and_duplicate_or_missing_grou
 fn refuses_unbounded_groups_privileges_and_absent_default_dacl() {
     let (user, group) = source();
     let mut actual = ordinary();
-    actual.groups.resize(/*new_len*/ 129, (sid(/*authority*/ 1, &[0]), 7));
+    actual
+        .groups
+        .resize(/*new_len*/ 129, (sid(/*authority*/ 1, &[0]), 7));
     assert!(actual.validate(&user, &group).is_err());
     let mut actual = ordinary();
     actual

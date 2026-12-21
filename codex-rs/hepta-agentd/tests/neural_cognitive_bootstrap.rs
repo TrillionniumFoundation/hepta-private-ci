@@ -105,7 +105,11 @@ fn config(root: &Path) -> AgentdConfig {
         )
         .unwrap_or_else(|error| panic!("{error:?}"));
     registry
-        .compare_and_transition(&owner(), /*expected_generation*/ 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &owner(),
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .unwrap_or_else(|error| panic!("{error:?}"));
     AgentdConfig::load(
         fleet_path,

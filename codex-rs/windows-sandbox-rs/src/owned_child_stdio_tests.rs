@@ -46,7 +46,16 @@ use windows_sys::Win32::System::Threading::WaitForSingleObject;
 fn pipe() -> Result<(OwnedHandle, OwnedHandle)> {
     let mut read = 0;
     let mut write = 0;
-    ensure!(unsafe { CreatePipe(&mut read, &mut write, std::ptr::null_mut(), /*nsize*/ 0) } != 0);
+    ensure!(
+        unsafe {
+            CreatePipe(
+                &mut read,
+                &mut write,
+                std::ptr::null_mut(),
+                /*nsize*/ 0,
+            )
+        } != 0
+    );
     Ok(unsafe {
         (
             OwnedHandle::from_raw_handle(read as _),
@@ -121,8 +130,7 @@ impl FixtureTokenInfo {
     // Only Win32 POD headers (u32, TOKEN_USER, SID_AND_ATTRIBUTES) are read.
     fn header<T: Copy>(&self, offset: usize) -> Result<T> {
         ensure!(
-            offset <= self.returned
-                && std::mem::size_of::<T>() <= self.returned - offset,
+            offset <= self.returned && std::mem::size_of::<T>() <= self.returned - offset,
             "stdio fixture token header is outside its returned buffer"
         );
         Ok(unsafe {
@@ -148,17 +156,14 @@ impl FixtureTokenInfo {
             offset <= self.returned && header <= self.returned - offset,
             "stdio fixture SID header is outside its returned buffer"
         );
-        let count = unsafe {
-            *self.words.as_ptr().cast::<u8>().add(offset + 1)
-        } as usize;
+        let count = unsafe { *self.words.as_ptr().cast::<u8>().add(offset + 1) } as usize;
         let length = header + count * std::mem::size_of::<u32>();
         ensure!(
             length <= self.returned - offset,
             "stdio fixture SID body is outside its returned buffer"
         );
         ensure!(
-            unsafe { IsValidSid(sid) } != 0
-                && unsafe { GetLengthSid(sid) } as usize == length,
+            unsafe { IsValidSid(sid) } != 0 && unsafe { GetLengthSid(sid) } as usize == length,
             "stdio fixture SID is invalid"
         );
         Ok(sid)
@@ -182,9 +187,7 @@ impl FixtureTokenInfo {
 }
 
 fn own_process_stdio_fixture_token() -> Result<OwnedHandle> {
-    let base = unsafe {
-        OwnedHandle::from_raw_handle(get_current_token_for_restriction()? as _)
-    };
+    let base = unsafe { OwnedHandle::from_raw_handle(get_current_token_for_restriction()? as _) };
     let raw = base.as_raw_handle() as HANDLE;
     // CreateRestrictedToken intersects an already restricted parent's list.
     // That is a different fixture environment; fail explicitly, without a

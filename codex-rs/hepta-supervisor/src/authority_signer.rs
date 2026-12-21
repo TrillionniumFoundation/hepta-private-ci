@@ -88,8 +88,12 @@ pub enum SignResponse {
     ProductionRecovery {
         decision: crate::ProductionRecoveryDecision,
     },
-    H7Envelope { envelope: H7SignedArtifactEnvelope },
-    ProductionGrant { grant: H7H89ProductionGrant },
+    H7Envelope {
+        envelope: H7SignedArtifactEnvelope,
+    },
+    ProductionGrant {
+        grant: H7H89ProductionGrant,
+    },
 }
 
 #[derive(Debug, Error)]

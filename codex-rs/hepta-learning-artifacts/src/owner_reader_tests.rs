@@ -32,8 +32,11 @@ fn reader_requires_canonical_root_and_rejects_ancestor_aliases() {
     let root_alias = aliases.root.join("root-alias");
     std::os::unix::fs::symlink(&directory.root, &root_alias).fixture("root alias");
     let parent_alias = aliases.root.join("parent-alias");
-    std::os::unix::fs::symlink(directory.root.parent().fixture("owner parent"), &parent_alias)
-        .fixture("parent alias");
+    std::os::unix::fs::symlink(
+        directory.root.parent().fixture("owner parent"),
+        &parent_alias,
+    )
+    .fixture("parent alias");
     let through_parent = parent_alias.join(directory.root.file_name().fixture("owner name"));
     for root in [root_alias, through_parent] {
         assert!(matches!(
@@ -102,4 +105,3 @@ fn reader_rejects_noncanonical_checkpoint_copies_and_unknown_entries() {
         ));
     }
 }
-

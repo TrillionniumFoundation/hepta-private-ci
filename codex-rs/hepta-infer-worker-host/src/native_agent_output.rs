@@ -159,7 +159,11 @@ impl AgentOutput {
         }
         if view == TurnItemsView::Full {
             if self.items.iter().any(|item| {
-                item.completed && !ordered.items.iter().any(|candidate| candidate.id == item.id)
+                item.completed
+                    && !ordered
+                        .items
+                        .iter()
+                        .any(|candidate| candidate.id == item.id)
             }) {
                 return Err("full terminal view omitted completed output item".to_string());
             }

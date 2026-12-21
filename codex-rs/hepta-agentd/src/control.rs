@@ -450,10 +450,8 @@ async fn serve_connection_for<P: ControlProfile>(
 ) -> Result<(), AgentdError> {
     let cancellation = CancellationToken::new();
     let _cancel_on_exit = cancellation.clone().drop_guard();
-    let execution = crate::NeuralCognitiveExecutionV1::with_deadline(
-        request_end.into_std(),
-        cancellation,
-    );
+    let execution =
+        crate::NeuralCognitiveExecutionV1::with_deadline(request_end.into_std(), cancellation);
     let (reader, mut writer) = tokio::io::split(stream);
     let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
     let mut frame = Vec::new();

@@ -4808,10 +4808,7 @@ mod final_use_dispatch_tests {
         .await?;
         let directory = temp.path().join("verified-entry-authority");
         std::fs::create_dir(&directory)?;
-        std::fs::set_permissions(
-            &directory,
-            std::fs::Permissions::from_mode(/*mode*/ 0o700),
-        )?;
+        std::fs::set_permissions(&directory, std::fs::Permissions::from_mode(/*mode*/ 0o700))?;
         let issuer = SigningKey::from_bytes(&[83; 32]);
         let authority = FinalUseAuthority::open_state_dir(
             &directory,
@@ -4860,7 +4857,10 @@ mod final_use_dispatch_tests {
             } else {
                 let delivered = result?;
                 assert_eq!(delivered.state, LocalOutcomeState::Committed);
-                assert_eq!(delivered.request.operation_destination_id, target.destination_id());
+                assert_eq!(
+                    delivered.request.operation_destination_id,
+                    target.destination_id()
+                );
                 assert_eq!(delivered.request.payload_json, payload);
                 assert_eq!(target.boundary_calls.load(Ordering::SeqCst), 1);
             }
@@ -4869,7 +4869,6 @@ mod final_use_dispatch_tests {
         }
         Ok(())
     }
-
 }
 
 #[cfg(all(test, unix))]

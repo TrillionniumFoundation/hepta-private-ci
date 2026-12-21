@@ -592,15 +592,19 @@ fn readable_unknown_after_failed_directory_sync_cannot_unfence_or_adopt_until_re
         ..
     } = prepared_crash()?;
     let record = fleet.registry.load()?.agent(&fleet.first).cloned().unwrap();
-    let result = crate::durability::with_qualification_fault("signed_intent.directory_sync", std::io::ErrorKind::Other, || {
-        owner.resolve_production_recovery(
-            &fleet.first,
-            &decision,
-            &verifier,
-            /*expected_authority_epoch*/ 3,
-            /*now_unix_seconds*/ 150,
-        )
-    });
+    let result = crate::durability::with_qualification_fault(
+        "signed_intent.directory_sync",
+        std::io::ErrorKind::Other,
+        || {
+            owner.resolve_production_recovery(
+                &fleet.first,
+                &decision,
+                &verifier,
+                /*expected_authority_epoch*/ 3,
+                /*now_unix_seconds*/ 150,
+            )
+        },
+    );
     assert!(matches!(
         result,
         Err(SupervisorError::SignedIntentRecoveryRequired(_))
@@ -617,14 +621,18 @@ fn readable_unknown_after_failed_directory_sync_cannot_unfence_or_adopt_until_re
     crate::lease::write_lease(record.layout.run_root(), &prior_lease)?;
     let before_adoption = control.world.lock().unwrap().adoption_requests;
     for _ in 0..2 {
-        let result = crate::durability::with_qualification_fault("signed_intent.directory_sync", std::io::ErrorKind::Other, || {
-            Supervisor::recover(
-                fleet.registry.clone(),
-                control.driver(),
-                config(),
-                Instant::now(),
-            )
-        });
+        let result = crate::durability::with_qualification_fault(
+            "signed_intent.directory_sync",
+            std::io::ErrorKind::Other,
+            || {
+                Supervisor::recover(
+                    fleet.registry.clone(),
+                    control.driver(),
+                    config(),
+                    Instant::now(),
+                )
+            },
+        );
         assert!(matches!(
             result,
             Err(SupervisorError::SignedIntentRecoveryRequired(_))
@@ -951,8 +959,7 @@ fn failed_lifecycle_stop_error_retains_both_original_children_for_termination()
 
 #[cfg(unix)]
 #[test]
-fn unknown_disposition_waits_for_launch_witness_completion()
--> Result<(), SupervisorError> {
+fn unknown_disposition_waits_for_launch_witness_completion() -> Result<(), SupervisorError> {
     let Unresolved {
         fleet,
         mut owner,
@@ -977,17 +984,17 @@ fn unknown_disposition_waits_for_launch_witness_completion()
     )?;
     // No driver creation call occurred. Publish its explicit refusal and the
     // real Failed successor, leaving only witness completion outstanding.
-    let refused = crate::process_launch_witness::record_before_creation(
-        record.layout.run_root(),
-        &pending,
-    )?;
+    let refused =
+        crate::process_launch_witness::record_before_creation(record.layout.run_root(), &pending)?;
     let failed = fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,
         AgentLifecycle::Failed,
     )?;
     assert_eq!(failed, refused.record.failed);
-    let binding = fleet.registry.resolve_release_binding(&fleet.first, source_id)?;
+    let binding = fleet
+        .registry
+        .resolve_release_binding(&fleet.first, source_id)?;
     let decision = signer
         .sign_abandon_unknown(
             &intent,
@@ -1038,8 +1045,7 @@ fn unknown_disposition_waits_for_launch_witness_completion()
 
 #[cfg(unix)]
 #[test]
-fn unknown_disposition_waits_for_observed_exit_witness_completion()
--> Result<(), SupervisorError> {
+fn unknown_disposition_waits_for_observed_exit_witness_completion() -> Result<(), SupervisorError> {
     let Unresolved {
         fleet,
         mut owner,
@@ -1116,7 +1122,9 @@ fn unknown_disposition_waits_for_observed_exit_witness_completion()
     )?;
     assert_eq!(failed, pending.record.settled);
     drop(spawned);
-    let binding = fleet.registry.resolve_release_binding(&fleet.first, source_id)?;
+    let binding = fleet
+        .registry
+        .resolve_release_binding(&fleet.first, source_id)?;
     let decision = signer
         .sign_abandon_unknown(
             &intent,

@@ -2,8 +2,8 @@
 
 //! Research composition of the existing durable ledger and native tabular fit.
 use super::*;
-use pretty_assertions::assert_eq;
 use codex_hepta_learning_ledger as ledger;
+use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
 use std::io::BufRead;

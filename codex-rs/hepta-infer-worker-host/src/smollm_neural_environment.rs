@@ -26,4 +26,3 @@ pub(super) fn configure_python_environment(command: &mut Command) {
         .env("PYTHONNOUSERSITE", "1")
         .env("PYTHONDONTWRITEBYTECODE", "1");
 }
-

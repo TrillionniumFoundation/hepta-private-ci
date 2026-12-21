@@ -6,8 +6,8 @@ use super::support::Roles;
 use super::support::micros;
 use super::support::save;
 use super::*;
-use pretty_assertions::assert_eq;
 use codex_hepta_intelligence_eval as eval;
+use pretty_assertions::assert_eq;
 
 #[allow(clippy::too_many_arguments)]
 pub(super) fn canonical_controls(
@@ -136,13 +136,9 @@ pub(super) fn canonical_controls(
             &eval::selection_signing_payload_v1(prepared.receipt()).unwrap(),
             micros(),
         );
-        let compatibility = eval::admit_self_evolution_selection_v1(
-            prepared,
-            &selector,
-            &roles.verifier,
-            micros(),
-        )
-        .unwrap();
+        let compatibility =
+            eval::admit_self_evolution_selection_v1(prepared, &selector, &roles.verifier, micros())
+                .unwrap();
         assert_eq!(
             compatibility.require_product_qualification(),
             Err(eval::SelfEvolutionSelectionError::CanonicalQualificationRequired)

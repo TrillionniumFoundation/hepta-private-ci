@@ -84,7 +84,8 @@ impl Fixture {
         let owner_trust = ArtifactOwnerTrustV1 {
             registry_id: id("initial-registry"),
             withdrawal_scope_digest: digest("scope"),
-            minimum_registry_generation: Generation::new(/*value*/ 1).fixture("registry generation"),
+            minimum_registry_generation: Generation::new(/*value*/ 1)
+                .fixture("registry generation"),
             genesis_predecessor_head_digest: Digest32::ZERO,
             minimum_authority_epoch: 1,
             writer_signers: vec![owner.clone()],
@@ -134,9 +135,10 @@ impl Fixture {
     }
 
     fn current(&self) -> (VerifiedCurrentRegistryViewV1, PathBuf) {
-        let path = self
-            .root
-            .join(format!("snapshot-{}", NEXT.fetch_add(/*val*/ 1, Ordering::Relaxed)));
+        let path = self.root.join(format!(
+            "snapshot-{}",
+            NEXT.fetch_add(/*val*/ 1, Ordering::Relaxed)
+        ));
         let receipt = write_registry_snapshot(
             CreateOnlyArtifactFile::create(&path).fixture("snapshot create"),
             &self.registry,

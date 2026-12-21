@@ -76,9 +76,10 @@ fn with_descriptor(
 ) -> Result {
     let user = CurrentUser::capture_effective()?;
     let bytes = user.sid_bytes();
-    let authority = bytes[2..8]
-        .iter()
-        .fold(/*init*/ 0_u64, |value, byte| (value << 8) | u64::from(*byte));
+    let authority = bytes[2..8].iter().fold(
+        /*init*/ 0_u64,
+        |value, byte| (value << 8) | u64::from(*byte),
+    );
     let mut sid = format!("S-1-{authority}");
     for sub in bytes[8..].chunks_exact(/*chunk_size*/ 4) {
         sid.push_str(&format!("-{}", u32::from_le_bytes(sub.try_into()?)));

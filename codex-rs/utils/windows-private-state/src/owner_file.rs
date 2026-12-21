@@ -124,8 +124,9 @@ impl OwnerLock {
         };
         let (file, identity) = match created {
             Some(value) => value,
-            None => owner_read::open(&mut held, leaf, access.rights() | extra_access)?
-                .ok_or_else(|| ValidationError::Os(io::Error::from_raw_os_error(/*code*/ 2)))?,
+            None => owner_read::open(&mut held, leaf, access.rights() | extra_access)?.ok_or_else(
+                || ValidationError::Os(io::Error::from_raw_os_error(/*code*/ 2)),
+            )?,
         };
         if file.metadata()?.len() > maximum as u64 {
             return Err(ValidationError::UnsafeObject);

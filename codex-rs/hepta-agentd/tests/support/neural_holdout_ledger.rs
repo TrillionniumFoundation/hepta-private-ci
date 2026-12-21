@@ -186,11 +186,20 @@ impl ControlledRoles {
                     .unwrap_or_else(|error| panic!("{error:?}")),
             )
             .to_bytes();
-        let activated = ledger::activate_learning_trust(&root_trust, distribution, /*previous*/ None, micros())
-            .unwrap_or_else(|error| panic!("{error:?}"));
+        let activated = ledger::activate_learning_trust(
+            &root_trust,
+            distribution,
+            /*previous*/ None,
+            micros(),
+        )
+        .unwrap_or_else(|error| panic!("{error:?}"));
         let binding = hash("controlled-neural-estimator-ledger");
-        let durable = ledger::DurableLedger::create(create(&root.join("ledger")), binding, /*max_records*/ 512)
-            .unwrap_or_else(|error| panic!("{error:?}"));
+        let durable = ledger::DurableLedger::create(
+            create(&root.join("ledger")),
+            binding,
+            /*max_records*/ 512,
+        )
+        .unwrap_or_else(|error| panic!("{error:?}"));
         let witness = ledger::LedgerWitnessStore::create(create(&root.join("witness")), binding)
             .unwrap_or_else(|error| panic!("{error:?}"));
         let directory = File::open(root).unwrap_or_else(|error| panic!("{error:?}"));

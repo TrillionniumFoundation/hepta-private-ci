@@ -32,7 +32,8 @@ impl SessionReporter for StartupReporter {
             self.release_initial
                 .recv_timeout(Duration::from_secs(/*secs*/ 5))
                 .expect("release initial callback");
-            self.callback_returned.store(/*val*/ true, Ordering::Release);
+            self.callback_returned
+                .store(/*val*/ true, Ordering::Release);
         }
     }
 

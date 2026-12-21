@@ -10,7 +10,6 @@ use codex_hepta_intelligence_eval as eval;
 use std::cell::RefCell;
 use std::rc::Rc;
 
-
 pub(super) struct Provider<'a> {
     pub root: &'a std::path::Path,
     pub name: &'a str,
@@ -56,8 +55,8 @@ impl eval::FinalHoldoutProviderV1 for Provider<'_> {
             let observed = roles.processes[role_index].call(json!({"command":"future",
                 "name":format!("{}-window-{i}", self.name),
                 "material_manifest_hex":support::hex(&self.manifest_bytes),"reservation":reservation}));
-            let independent = roles.processes[2]
-                .call(json!({"command":"observe_future","observation":observed}));
+            let independent =
+                roles.processes[2].call(json!({"command":"observe_future","observation":observed}));
             save(
                 &self
                     .root
@@ -96,7 +95,8 @@ impl eval::ProductEvaluationExecutionAttestorV1 for ExecutionAttestor<'_> {
     fn attest_execution(
         &mut self,
         request: &eval::ProductEvaluationExecutionAttestationRequestV1<'_>,
-    ) -> Result<codex_hepta_learning_ledger::SignedLearningEvidenceV1, eval::ProductProviderErrorV1> {
+    ) -> Result<codex_hepta_learning_ledger::SignedLearningEvidenceV1, eval::ProductProviderErrorV1>
+    {
         let executed = request.execution();
         if self.completed.is_some()
             || request.key() != &self.expected_key
@@ -111,10 +111,9 @@ impl eval::ProductEvaluationExecutionAttestorV1 for ExecutionAttestor<'_> {
         // provider completed. Retain that exact result before the original
         // evaluator role signs its canonical execution payload.
         self.completed = Some(executed.clone());
-        Ok(self.roles.borrow_mut().evidence(
-            /*index*/ 1,
-            request.signing_payload(),
-            micros(),
-        ))
+        Ok(self
+            .roles
+            .borrow_mut()
+            .evidence(/*index*/ 1, request.signing_payload(), micros()))
     }
 }

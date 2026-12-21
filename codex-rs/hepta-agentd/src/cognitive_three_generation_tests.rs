@@ -1,6 +1,5 @@
 //! Executed local learning study, not neural, organizational or service qualification.
 use super::*;
-use pretty_assertions::assert_eq;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
@@ -16,6 +15,7 @@ use codex_hepta_memory::MemoryRevisionDraft;
 use codex_hepta_memory::MemoryVerification;
 use codex_hepta_memory::SourceDraft;
 use codex_hepta_paths::HeptaFleetRoot;
+use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
 

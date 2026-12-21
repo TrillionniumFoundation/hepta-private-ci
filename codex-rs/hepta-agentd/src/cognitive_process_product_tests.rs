@@ -23,9 +23,12 @@ fn original_execution_readback_retains_exact_cut_without_writer_operations() {
         .create_new(true)
         .open(&path)
         .unwrap();
-    let mut writer = eval::LockedFileProductEvaluationExecutionStoreV1::create(file, binding)
-        .unwrap();
-    assert_eq!(writer.claim(&key).unwrap(), ProductEvaluationExecutionClaimV1::Claimed);
+    let mut writer =
+        eval::LockedFileProductEvaluationExecutionStoreV1::create(file, binding).unwrap();
+    assert_eq!(
+        writer.claim(&key).unwrap(),
+        ProductEvaluationExecutionClaimV1::Claimed
+    );
     let pending = writer.anchor();
     drop(writer);
 
@@ -35,8 +38,14 @@ fn original_execution_readback_retains_exact_cut_without_writer_operations() {
         reader: eval::ReadOnlyProductEvaluationExecutionStoreV1::open(file, binding, pending)
             .unwrap(),
     };
-    assert_eq!(recovery.readback(&key).unwrap(), ProductEvaluationExecutionStateV1::Pending);
-    assert_eq!(recovery.claim(&key), Err(ProductEvaluationExecutionStoreErrorV1::Rejected));
+    assert_eq!(
+        recovery.readback(&key).unwrap(),
+        ProductEvaluationExecutionStateV1::Pending
+    );
+    assert_eq!(
+        recovery.claim(&key),
+        Err(ProductEvaluationExecutionStoreErrorV1::Rejected)
+    );
     assert_eq!(
         recovery.complete(&key, b"must not publish"),
         Err(ProductEvaluationExecutionStoreErrorV1::Rejected)
@@ -44,11 +53,13 @@ fn original_execution_readback_retains_exact_cut_without_writer_operations() {
     assert_eq!(std::fs::read(&path).unwrap(), pending_bytes);
     drop(recovery);
 
-    let file = OpenOptions::new().read(true).write(true).open(&path).unwrap();
-    let mut writer = eval::LockedFileProductEvaluationExecutionStoreV1::recover(
-        file, binding, pending,
-    )
-    .unwrap();
+    let file = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .open(&path)
+        .unwrap();
+    let mut writer =
+        eval::LockedFileProductEvaluationExecutionStoreV1::recover(file, binding, pending).unwrap();
     let completed = b"ordinary stored completion, not an authenticated execution";
     writer.complete(&key, completed).unwrap();
     let exact = writer.anchor();
@@ -57,7 +68,9 @@ fn original_execution_readback_retains_exact_cut_without_writer_operations() {
     let completed_bytes = std::fs::read(&path).unwrap();
     let mut recovery = PinnedExecutionReadbackV1 {
         reader: eval::ReadOnlyProductEvaluationExecutionStoreV1::open(
-            File::open(&path).unwrap(), binding, exact,
+            File::open(&path).unwrap(),
+            binding,
+            exact,
         )
         .unwrap(),
     };
@@ -86,7 +99,9 @@ fn original_execution_readback_retains_exact_cut_without_writer_operations() {
 
     assert!(matches!(
         eval::ReadOnlyProductEvaluationExecutionStoreV1::open(
-            File::open(&path).unwrap(), binding, pending,
+            File::open(&path).unwrap(),
+            binding,
+            pending,
         ),
         Err(eval::LockedFileProductEvaluationExecutionErrorV1::Rollback)
     ));

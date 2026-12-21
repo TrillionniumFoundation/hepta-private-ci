@@ -227,7 +227,9 @@ pub(super) fn validate_windows_prewrite(
     if &state.head != initial {
         return Err(FinalUseError::InvalidTrust);
     }
-    let trusted = frontier.load(signer_id).map_err(super::super::map_trust_error)?;
+    let trusted = frontier
+        .load(signer_id)
+        .map_err(super::super::map_trust_error)?;
     if trusted != super::super::frontier_for_state_with_profile(state, profile) {
         return Err(FinalUseError::AntiRollbackViolation);
     }

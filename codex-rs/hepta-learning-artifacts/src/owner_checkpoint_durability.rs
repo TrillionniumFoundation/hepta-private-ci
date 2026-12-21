@@ -127,7 +127,6 @@ impl LearningArtifactOwnerHost {
             &bytes,
         )
     }
-
 }
 
 #[cfg(test)]
@@ -137,7 +136,10 @@ fn write_create_only_or_exact_with_sync(
     sync: impl FnOnce(&File) -> std::io::Result<()>,
 ) -> Result<(), ArtifactOwnerHostError> {
     let mut options = OpenOptions::new();
-    options.read(/*read*/ true).write(/*write*/ true).create_new(/*create_new*/ true);
+    options
+        .read(/*read*/ true)
+        .write(/*write*/ true)
+        .create_new(/*create_new*/ true);
     #[cfg(unix)]
     options.mode(/*mode*/ 0o600);
     match options.open(path) {

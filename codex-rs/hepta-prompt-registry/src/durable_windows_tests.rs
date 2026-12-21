@@ -76,7 +76,8 @@ fn native_registry_retains_os_lock_and_recovers_only_unselected_payload_tail() -
     orphan.sync_all()?;
     drop(orphan);
     assert!(fs::metadata(fixture.path("registry.payloads"))?.len() > committed.len() as u64);
-    let reopened = DurablePromptRegistry::open_windows_private(fixture.cold()?, /*maximum_records*/ 64)?;
+    let reopened =
+        DurablePromptRegistry::open_windows_private(fixture.cold()?, /*maximum_records*/ 64)?;
     assert_eq!(reopened.registry()?.snapshot_digest(), digest);
     assert_eq!(fs::read(fixture.path("registry.payloads"))?, committed);
     assert_eq!(fs::read(fixture.path("registry.json"))?, metadata);
@@ -86,7 +87,9 @@ fn native_registry_retains_os_lock_and_recovers_only_unselected_payload_tail() -
 #[test]
 fn native_registry_corrupt_manifest_never_trims_or_rewrites_existing_state() -> Result {
     let (fixture, input) = Fixture::new()?;
-    drop(DurablePromptRegistry::open_windows_private(input, /*maximum_records*/ 64)?);
+    drop(DurablePromptRegistry::open_windows_private(
+        input, /*maximum_records*/ 64,
+    )?);
     let payload = fs::read(fixture.path("registry.payloads"))?;
     let corrupt = b"{\"schema\":3,\"invalid\":true}";
     fs::write(fixture.path("registry.json"), corrupt)?;
@@ -103,7 +106,9 @@ fn native_registry_corrupt_manifest_never_trims_or_rewrites_existing_state() -> 
 #[test]
 fn native_registry_existing_marker_with_missing_manifest_never_reinitializes() -> Result {
     let (fixture, input) = Fixture::new()?;
-    drop(DurablePromptRegistry::open_windows_private(input, /*maximum_records*/ 64)?);
+    drop(DurablePromptRegistry::open_windows_private(
+        input, /*maximum_records*/ 64,
+    )?);
     let payload = fs::read(fixture.path("registry.payloads"))?;
     fs::remove_file(fixture.path("registry.json"))?;
     assert!(matches!(

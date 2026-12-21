@@ -49,8 +49,11 @@ impl Fixture {
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
-            std::fs::set_permissions(&authority_dir, std::fs::Permissions::from_mode(/*mode*/ 0o700))
-                .expect("private authority");
+            std::fs::set_permissions(
+                &authority_dir,
+                std::fs::Permissions::from_mode(/*mode*/ 0o700),
+            )
+            .expect("private authority");
         }
         let authority = FinalUseAuthority::open_state_dir(
             &authority_dir,

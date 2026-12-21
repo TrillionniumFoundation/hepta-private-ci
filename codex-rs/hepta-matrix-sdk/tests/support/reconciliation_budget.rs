@@ -79,7 +79,9 @@ async fn crashed_last_attempt_is_parked_after_reclaim_without_another_network_re
     );
     assert!(
         reopened_again
-            .claim_outbox_fenced(/*now_ms*/ 100_001, /*lease_ms*/ 20, /*limit*/ 1)
+            .claim_outbox_fenced(
+                /*now_ms*/ 100_001, /*lease_ms*/ 20, /*limit*/ 1
+            )
             .await?
             .is_empty()
     );
@@ -130,9 +132,7 @@ async fn exhausted_reclaim_preserves_prior_terminal_before_enforcing_budget() ->
     assert_eq!(
         reopened
             .park_exhausted_outbox_claim(
-                reclaimed,
-                /*max_attempts*/ 1,
-                /*recorded_at_ms*/ 32,
+                reclaimed, /*max_attempts*/ 1, /*recorded_at_ms*/ 32,
             )
             .await,
         Err(codex_hepta_matrix_store::MatrixDurableError::Conflict)
@@ -184,14 +184,15 @@ async fn exhausted_reclaim_preserves_prior_terminal_before_enforcing_budget() ->
                 == codex_hepta_matrix_store::MatrixDispatchAttemptEventKind::PermanentlyRejected
     }));
     assert!(!events.iter().any(|entry| {
-        entry.event_kind
-            == codex_hepta_matrix_store::MatrixDispatchAttemptEventKind::Indeterminate
+        entry.event_kind == codex_hepta_matrix_store::MatrixDispatchAttemptEventKind::Indeterminate
     }));
     reopened.close().await;
     let final_store =
         MatrixDurableStore::open(&agent_layout, MatrixDurableConfig::default()).await?;
     assert_eq!(
-        final_store.dispatch_for_txn(&original.stable_txn_id).await?,
+        final_store
+            .dispatch_for_txn(&original.stable_txn_id)
+            .await?,
         Some(terminal)
     );
     final_store.close().await;

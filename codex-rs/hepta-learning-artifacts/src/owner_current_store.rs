@@ -243,5 +243,4 @@ impl CurrentArtifactStoreV1<'_> {
     ) -> Result<Option<ArtifactOwnerRecoveryV1>, ArtifactOwnerHostError> {
         recovery_view::recover_publication(self.root, operation_id)
     }
-
 }

@@ -151,7 +151,9 @@ fn activated_trust() -> ActivatedLearningTrustV1 {
         signature: [0; 64],
     };
     signed.signature = root_key.sign(&must(signed.signing_bytes())).to_bytes();
-    must(activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50))
+    must(activate_learning_trust(
+        &root, signed, /*previous*/ None, /*now*/ 50,
+    ))
 }
 
 fn seed(name: &str) -> u8 {
@@ -236,7 +238,11 @@ impl Fixture {
     }
 
     fn writer(&self) -> LedgerWriter {
-        let ledger = must(DurableLedger::create(self.file("ledger"), binding(), /*max_records*/ 64));
+        let ledger = must(DurableLedger::create(
+            self.file("ledger"),
+            binding(),
+            /*max_records*/ 64,
+        ));
         let witness = must(LedgerWitnessStore::create(self.file("witness"), binding()));
         let trust = activated_trust();
         let ledger_directory = self.directory();
@@ -350,17 +356,31 @@ fn production_writer_closes_authenticated_causal_chain_and_witnesses_each_commit
     let decision_receipt =
         must(writer.append_decision(Digest32::ZERO, request, &decision_evidence, /*now*/ 50));
 
-    let first = outcome("outcome-record-1", "outcome-1", /*predecessor*/ None, /*value*/ 100);
+    let first = outcome(
+        "outcome-record-1",
+        "outcome-1",
+        /*predecessor*/ None,
+        /*value*/ 100,
+    );
     let first_evidence = sign(
         writer.verifier(),
         "observer",
         LearningEvidenceRoleV1::Observer,
         &outcome_signing_payload_v2(&first),
     );
-    let first_receipt =
-        must(writer.append_outcome(decision_receipt.chain_digest, first, &first_evidence, /*now*/ 50));
+    let first_receipt = must(writer.append_outcome(
+        decision_receipt.chain_digest,
+        first,
+        &first_evidence,
+        /*now*/ 50,
+    ));
 
-    let corrected = outcome("outcome-record-2", "outcome-2", Some("outcome-1"), /*value*/ 120);
+    let corrected = outcome(
+        "outcome-record-2",
+        "outcome-2",
+        Some("outcome-1"),
+        /*value*/ 120,
+    );
     let corrected_evidence = sign(
         writer.verifier(),
         "observer",
@@ -504,7 +524,8 @@ fn dataset_freeze_counts_decisions_without_any_outcome_as_pending() {
         LearningEvidenceRoleV1::Generator,
         &first_payload,
     );
-    let first_receipt = must(writer.append_decision(Digest32::ZERO, first, &first_evidence, /*now*/ 50));
+    let first_receipt =
+        must(writer.append_decision(Digest32::ZERO, first, &first_evidence, /*now*/ 50));
 
     let observed = outcome(
         "outcome-record-pending-test",
@@ -518,8 +539,12 @@ fn dataset_freeze_counts_decisions_without_any_outcome_as_pending() {
         LearningEvidenceRoleV1::Observer,
         &outcome_signing_payload_v2(&observed),
     );
-    let observed_receipt =
-        must(writer.append_outcome(first_receipt.chain_digest, observed, &observed_evidence, /*now*/ 50));
+    let observed_receipt = must(writer.append_outcome(
+        first_receipt.chain_digest,
+        observed,
+        &observed_evidence,
+        /*now*/ 50,
+    ));
 
     let mut pending = decision();
     pending.record_id = id("decision-record-without-outcome");
@@ -644,7 +669,11 @@ fn lost_ack_after_ledger_sync_reconciles_exact_decision_into_witness() {
         authentication_digest: signed_evidence_digest(&evidence),
     });
 
-    let mut raw = must(DurableLedger::create(fixture.file("ledger"), binding(), /*max_records*/ 64));
+    let mut raw = must(DurableLedger::create(
+        fixture.file("ledger"),
+        binding(),
+        /*max_records*/ 64,
+    ));
     let committed = must(raw.append(Digest32::ZERO, event));
     drop(raw);
     drop(must(LedgerWitnessStore::create(
@@ -673,7 +702,8 @@ fn lost_ack_after_ledger_sync_reconciles_exact_decision_into_witness() {
     ));
     assert_eq!(must(writer.witness_frontier()).anchor.sequence, 0);
 
-    let reconciled = must(writer.append_decision(Digest32::ZERO, request, &evidence, /*now*/ 50));
+    let reconciled =
+        must(writer.append_decision(Digest32::ZERO, request, &evidence, /*now*/ 50));
     assert_eq!(reconciled.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(reconciled.chain_digest, committed.chain_digest);
     let frontier = must(writer.witness_frontier());
@@ -769,7 +799,11 @@ fn crash_after_ledger_sync_before_witness_child() {
     });
 
     drop(must(LedgerWitnessStore::create(open("witness"), binding())));
-    let mut ledger = must(DurableLedger::create(open("ledger"), binding(), /*max_records*/ 64));
+    let mut ledger = must(DurableLedger::create(
+        open("ledger"),
+        binding(),
+        /*max_records*/ 64,
+    ));
     must(ledger.append(Digest32::ZERO, event));
     std::process::exit(31);
 }
@@ -929,7 +963,8 @@ fn product_writer_history_growth_keeps_exact_retry_and_witness_after_reopen() {
         LearningEvidenceRoleV1::Generator,
         &must(decision_signing_payload_v2(&first)),
     );
-    let original = must(writer.append_decision(Digest32::ZERO, first.clone(), &evidence, /*now*/ 50));
+    let original =
+        must(writer.append_decision(Digest32::ZERO, first.clone(), &evidence, /*now*/ 50));
     let mut predecessor = original.chain_digest;
     for index in 1..256 {
         let mut next = decision();
@@ -941,10 +976,12 @@ fn product_writer_history_growth_keeps_exact_retry_and_witness_after_reopen() {
             LearningEvidenceRoleV1::Generator,
             &must(decision_signing_payload_v2(&next)),
         );
-        predecessor = must(writer.append_decision(predecessor, next, &signed, /*now*/ 50)).chain_digest;
+        predecessor =
+            must(writer.append_decision(predecessor, next, &signed, /*now*/ 50)).chain_digest;
     }
     let before = must(writer.witness_frontier());
-    let retry = must(writer.append_decision(Digest32::ZERO, first.clone(), &evidence, /*now*/ 50));
+    let retry =
+        must(writer.append_decision(Digest32::ZERO, first.clone(), &evidence, /*now*/ 50));
     assert_eq!(retry.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(must(writer.witness_frontier()), before);
     must(writer.verify_active_decision_binding(&first.record_id, &first.episode_id));

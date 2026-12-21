@@ -17,7 +17,8 @@ fn actual_original_io_keeps_marker_and_payload_bytes_across_cold_open() -> Resul
     let fresh = ParentAnchor::for_create_only(&fixture.0)?.create_private_directory("private")?;
     let owner = PrivateStoreDirectory::Fresh(fresh).lock_original_marker("authority.lock")?;
     assert_eq!(owner.origin(), &OwnerLockOrigin::Created);
-    let mut stage = owner.open_original_file("input", /*maximum*/ 40, OriginalFileAccess::Stage)?;
+    let mut stage =
+        owner.open_original_file("input", /*maximum*/ 40, OriginalFileAccess::Stage)?;
     stage.set_len(/*length*/ 0)?;
     stage.write_all(b"original-journal")?;
     stage.sync_all()?;
@@ -28,12 +29,14 @@ fn actual_original_io_keeps_marker_and_payload_bytes_across_cold_open() -> Resul
     let cold = ParentAnchor::for_create_only(&fixture.0)?.open_existing_candidate("private")?;
     let owner = PrivateStoreDirectory::Existing(cold).lock_original_marker("authority.lock")?;
     assert_eq!(owner.origin(), &OwnerLockOrigin::Existing);
-    let mut file = owner.open_original_file("state", /*maximum*/ 40, OriginalFileAccess::Write)?;
+    let mut file =
+        owner.open_original_file("state", /*maximum*/ 40, OriginalFileAccess::Write)?;
     file.seek(SeekFrom::End(0))?;
     file.write_all(b"-append")?;
     file.sync_all()?;
     drop(file);
-    let mut file = owner.open_original_file("state", /*maximum*/ 40, OriginalFileAccess::Read)?;
+    let mut file =
+        owner.open_original_file("state", /*maximum*/ 40, OriginalFileAccess::Read)?;
     let mut bytes = Vec::new();
     file.read_to_end(&mut bytes)?;
     assert_eq!(bytes, b"original-journal-append");

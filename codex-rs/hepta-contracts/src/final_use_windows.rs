@@ -1,14 +1,14 @@
 //! Explicit opaque Windows namespace input for the original final-use owner.
 //! The current path factories remain available with their existing owner checks.
 
-use super::FinalUseAuthority;
 use super::FinalUseAuthenticationProfile;
-use super::PinnedAuthorityKey;
+use super::FinalUseAuthority;
 use super::FinalUseError;
 use super::FinalUseFrontier;
 use super::FinalUseIssuerTrustKey;
 use super::FinalUseRevocations;
 use super::Inner;
+use super::PinnedAuthorityKey;
 use super::PinnedIssuerKey;
 use super::frontier_for_state;
 use super::identifier;

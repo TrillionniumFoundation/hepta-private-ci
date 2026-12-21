@@ -128,7 +128,10 @@ fn claimed_confirmation_success_cannot_hide_inconsistent_or_under_policy_work() 
             0 => other.confirmation_policy_min_depth = 3,
             1 => other.confirmation_policy_min_depth = 0,
             2 => other.active_depth = Some(3),
-            3 => other.confirmation_policy_min_work_depth_hex = format!("{}03", "00".repeat(/*n*/ 63)),
+            3 => {
+                other.confirmation_policy_min_work_depth_hex =
+                    format!("{}03", "00".repeat(/*n*/ 63))
+            }
             4 => other.active_work_depth_hex = Some(format!("{}03", "00".repeat(/*n*/ 63))),
             5 => other.active_tip_chainwork_hex = "00".repeat(/*n*/ 64),
             6 => other.active_membership_sql_lookups = Some(1025),

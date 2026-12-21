@@ -286,7 +286,10 @@ async fn fenced_claim_cannot_enter_legacy_reconciliation() -> TestResult {
         Err(MatrixDurableError::Conflict)
     );
     assert_eq!(store.unresolved_outbox(/*limit*/ 10).await?, vec![]);
-    assert_eq!(store.snapshot(/*now_ms*/ 21, /*queue_limit*/ 10).await?, before);
+    assert_eq!(
+        store.snapshot(/*now_ms*/ 21, /*queue_limit*/ 10).await?,
+        before
+    );
     Ok(())
 }
 
@@ -326,10 +329,15 @@ async fn parked_legacy_attempt_cannot_prepare_or_reclaim_modern_dispatch() -> Te
     assert_eq!(store.dispatch_for_txn(&txn_id).await?, None);
     assert!(
         store
-            .claim_outbox_fenced(/*now_ms*/ 1_000, /*lease_ms*/ 10, /*limit*/ 1)
+            .claim_outbox_fenced(
+                /*now_ms*/ 1_000, /*lease_ms*/ 10, /*limit*/ 1
+            )
             .await?
             .is_empty()
     );
-    assert_eq!(store.unresolved_outbox(/*limit*/ 10).await?, vec![unresolved]);
+    assert_eq!(
+        store.unresolved_outbox(/*limit*/ 10).await?,
+        vec![unresolved]
+    );
     Ok(())
 }

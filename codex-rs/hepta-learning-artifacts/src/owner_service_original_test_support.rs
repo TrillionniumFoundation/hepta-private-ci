@@ -23,7 +23,10 @@ impl TestDir {
     pub(super) fn new() -> Self {
         let directory = crate::test_support::artifact_test_dir();
         Self {
-            root: directory.path().canonicalize().fixture("canonical artifact test directory"),
+            root: directory
+                .path()
+                .canonicalize()
+                .fixture("canonical artifact test directory"),
             _directory: directory,
         }
     }

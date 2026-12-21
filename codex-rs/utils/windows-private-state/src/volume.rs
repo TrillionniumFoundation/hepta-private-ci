@@ -225,7 +225,12 @@ pub fn inspect_local_ntfs_observed(
             &mut observe,
         );
     }
-    record(VolumeQueryStage::LocalDevice, /*ntstatus*/ None, Ok(()), &mut observe)?;
+    record(
+        VolumeQueryStage::LocalDevice,
+        /*ntstatus*/ None,
+        Ok(()),
+        &mut observe,
+    )?;
     let mut serial = 0;
     let mut flags = 0;
     let mut name = [0_u16; 16];

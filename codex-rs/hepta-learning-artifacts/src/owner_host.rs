@@ -91,17 +91,17 @@ mod current_reader;
 #[path = "owner_current_validity.rs"]
 mod current_validity;
 
+#[path = "owner_checkpoint_codec.rs"]
+mod checkpoint_codec;
+#[path = "owner_checkpoint_durability.rs"]
+mod checkpoint_durability;
+#[path = "owner_durability.rs"]
+mod durability;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 #[path = "owner_current_store.rs"]
 mod owner_current_store;
 #[path = "owner_observation.rs"]
 mod owner_observation;
-#[path = "owner_durability.rs"]
-mod durability;
-#[path = "owner_checkpoint_codec.rs"]
-mod checkpoint_codec;
-#[path = "owner_checkpoint_durability.rs"]
-mod checkpoint_durability;
 #[path = "owner_revocation_host.rs"]
 mod revocation;
 #[path = "owner_revocation_persistence.rs"]

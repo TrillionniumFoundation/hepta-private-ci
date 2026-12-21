@@ -87,14 +87,15 @@ impl<T> OwnedTask<T> {
     }
     async fn finish(&mut self) -> Result<T, String> {
         let handle = self.handle.as_mut().ok_or("task already joined")?;
-        let result = match tokio::time::timeout(Duration::from_secs(/*secs*/ 20), &mut *handle).await {
-            Ok(result) => result.map_err(|error| format!("owned task join: {error}")),
-            Err(_) => {
-                handle.abort();
-                let _ = handle.await;
-                Err("owned task exceeded its shutdown deadline".to_owned())
-            }
-        };
+        let result =
+            match tokio::time::timeout(Duration::from_secs(/*secs*/ 20), &mut *handle).await {
+                Ok(result) => result.map_err(|error| format!("owned task join: {error}")),
+                Err(_) => {
+                    handle.abort();
+                    let _ = handle.await;
+                    Err("owned task exceeded its shutdown deadline".to_owned())
+                }
+            };
         self.handle = None;
         result
     }

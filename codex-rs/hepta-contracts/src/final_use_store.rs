@@ -268,7 +268,8 @@ impl Store {
             initial,
             allow_startup_head_advance,
             #[cfg(windows)]
-            /*frontier*/ None,
+            /*frontier*/
+            None,
         )
     }
 
@@ -278,8 +279,9 @@ impl Store {
         trust: StoreTrust,
         initial: FinalUseRevocations,
         allow_startup_head_advance: bool,
-        #[cfg(windows)]
-        frontier: Option<&dyn crate::AuthorityFrontierStore<super::FinalUseFrontier>>,
+        #[cfg(windows)] frontier: Option<
+            &dyn crate::AuthorityFrontierStore<super::FinalUseFrontier>,
+        >,
     ) -> Result<(Self, State), FinalUseError> {
         let initialized = opened.initialized;
         let store = Self {
@@ -514,7 +516,8 @@ impl Store {
         };
         let bytes = serde_json::to_vec(&stored).map_err(|_| FinalUseError::Unavailable)?;
         let mut file = open_private(&self.root, "authority.next", Access::Create)?;
-        file.set_len(/*size*/ 0).map_err(|_| FinalUseError::Unavailable)?;
+        file.set_len(/*size*/ 0)
+            .map_err(|_| FinalUseError::Unavailable)?;
         file.write_all(&bytes)
             .and_then(|()| file.sync_all())
             .map_err(|_| FinalUseError::Unavailable)?;
@@ -574,7 +577,8 @@ impl Store {
             journal.revalidate(&self.root)?;
         }
         let mut file = open_private(&self.root, "authority.claims.next", Access::Create)?;
-        file.set_len(/*size*/ 0).map_err(|_| FinalUseError::Unavailable)?;
+        file.set_len(/*size*/ 0)
+            .map_err(|_| FinalUseError::Unavailable)?;
         for nonce in claims {
             if *nonce == [0; 32] {
                 return Err(FinalUseError::InvalidTrust);
@@ -625,7 +629,11 @@ fn decode_claims(bytes: &[u8], authority_epoch: u64) -> Result<BTreeSet<[u8; 32]
     Ok(claims)
 }
 
-fn read_bounded(directory: &Directory, name: &str, maximum: usize) -> Result<Vec<u8>, FinalUseError> {
+fn read_bounded(
+    directory: &Directory,
+    name: &str,
+    maximum: usize,
+) -> Result<Vec<u8>, FinalUseError> {
     let mut bytes = Vec::new();
     open_private(directory, name, Access::Read)?
         .take(u64::try_from(maximum).map_err(|_| FinalUseError::InvalidTrust)? + 1)

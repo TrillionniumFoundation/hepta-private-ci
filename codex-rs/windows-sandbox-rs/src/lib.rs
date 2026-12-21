@@ -74,11 +74,11 @@ mod hide_users;
 mod identity;
 #[cfg(target_os = "windows")]
 mod legacy_admission;
-#[cfg(target_os = "windows")]
-mod legacy_boundary;
 #[cfg(all(test, target_os = "windows"))]
 #[path = "legacy_admission_tests.rs"]
 mod legacy_admission_tests;
+#[cfg(target_os = "windows")]
+mod legacy_boundary;
 #[cfg(target_os = "windows")]
 mod logging;
 #[cfg(any(target_os = "windows", test))]

@@ -25,7 +25,11 @@ struct ControlledFixture {
 
 impl ControlledFixture {
     async fn new(change_target: impl FnOnce(&mut ControlledAggregateBinding)) -> Self {
-        Self::with_controller_memory(/*controller_memory_bytes*/ 8 * 1024 * 1024 * 1024, change_target).await
+        Self::with_controller_memory(
+            /*controller_memory_bytes*/ 8 * 1024 * 1024 * 1024,
+            change_target,
+        )
+        .await
     }
 
     async fn with_controller_memory(
@@ -122,7 +126,9 @@ impl ControlledFixture {
     }
 
     fn signed(&self) -> SignedFinalUseGrant {
-        let mut signed = self.source.signed_grant("controlled-original-grant", /*nonce*/ 81);
+        let mut signed = self
+            .source
+            .signed_grant("controlled-original-grant", /*nonce*/ 81);
         signed.grant.binding = self.binding.clone();
         signed.signature = SigningKey::from_bytes(&[113; 32])
             .sign(&signed.grant.signing_bytes().expect("exact signing input"))
@@ -182,7 +188,11 @@ impl ControlledFixture {
 
 #[tokio::test]
 async fn controlled_signed_memory_headroom_remains_indeterminate_without_funding() {
-    let fixture = ControlledFixture::with_controller_memory(/*controller_memory_bytes*/ 128 * 1024 * 1024, |_| {}).await;
+    let fixture = ControlledFixture::with_controller_memory(
+        /*controller_memory_bytes*/ 128 * 1024 * 1024,
+        |_| {},
+    )
+    .await;
     fixture
         .registration
         .validate(&fixture.request)
@@ -287,7 +297,9 @@ async fn controlled_original_operation_lease_reservation_and_issuer_cannot_be_re
             "issuer" => binding.settlement_issuer_id = StableId::new("other-issuer").expect("id"),
             "source" => binding.source_digest = Digest32::of_bytes(b"different source"),
             "scope" => binding.scope_digest = Digest32::of_bytes(b"different scope"),
-            "policy" => binding.policy_generation = Generation::new(/*value*/ 2).expect("generation"),
+            "policy" => {
+                binding.policy_generation = Generation::new(/*value*/ 2).expect("generation")
+            }
             "epoch" => binding.settlement_key_epoch = 2,
             "budget" => {
                 binding.aggregate_budget.cpu_percent += 1;

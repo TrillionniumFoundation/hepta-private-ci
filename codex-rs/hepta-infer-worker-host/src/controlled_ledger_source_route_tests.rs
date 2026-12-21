@@ -51,12 +51,8 @@ impl Ledger {
         let database = database_dir.join("authority.sqlite");
         let checkpoint = checkpoint_dir.join("frontier.json");
         let owner = Arc::new(
-            AuthBusAuthorityOwner::bootstrap_new(
-                &database,
-                checkpoint.clone(),
-                "controlled-owner",
-            )
-            .await?,
+            AuthBusAuthorityOwner::bootstrap_new(&database, checkpoint.clone(), "controlled-owner")
+                .await?,
         );
         let binding = &fixture.declared;
         for (purpose, issuer_id, key) in [
@@ -68,7 +64,8 @@ impl Ledger {
             ),
         ] {
             owner
-                .admin().enroll_issuer(
+                .admin()
+                .enroll_issuer(
                     purpose,
                     IssuerSpec {
                         issuer_id: StableId::new(issuer_id)?,
@@ -80,10 +77,12 @@ impl Ledger {
         }
         let clock = Arc::new(SignedClock(AtomicU64::new(/*v*/ 1)));
         let time = owner
-            .effects().observe_trusted_time_attestation(&clock.signed_time()?)
+            .effects()
+            .observe_trusted_time_attestation(&clock.signed_time()?)
             .await?;
         owner
-            .admin().create_policy(
+            .admin()
+            .create_policy(
                 PolicySpec {
                     policy_id: StableId::new("policy:controlled")?,
                     principal: binding.subject_id.clone(),
@@ -97,10 +96,12 @@ impl Ledger {
             )
             .await?;
         let time = owner
-            .effects().observe_trusted_time_attestation(&clock.signed_time()?)
+            .effects()
+            .observe_trusted_time_attestation(&clock.signed_time()?)
             .await?;
         let quota = owner
-            .admin().create_quota(
+            .admin()
+            .create_quota(
                 QuotaSpec {
                     quota_key: StableId::new("quota:controlled")?,
                     principal: binding.subject_id.clone(),
@@ -142,7 +143,11 @@ impl Ledger {
     }
 
     async fn assert_reserved(&self) -> TestResult {
-        let quota = self.owner.read().quota_snapshot(&self.admission.quota_key).await?;
+        let quota = self
+            .owner
+            .read()
+            .quota_snapshot(&self.admission.quota_key)
+            .await?;
         assert_eq!((quota.available, quota.reserved, quota.consumed), (0, 1, 0));
         Ok(())
     }
@@ -172,7 +177,9 @@ async fn prepared(
         .writer
         .final_use_binding(&queued, CONTROLLED_DESTINATION)
         .await?;
-    let mut grant = fixture.source.signed_grant("funded-controlled-grant", /*nonce*/ 91);
+    let mut grant = fixture
+        .source
+        .signed_grant("funded-controlled-grant", /*nonce*/ 91);
     grant.grant.binding = binding.clone();
     grant.signature = SigningKey::from_bytes(&[113; 32])
         .sign(&grant.grant.signing_bytes()?)
@@ -216,7 +223,12 @@ async fn original_ledger_funding_reaches_signed_target_and_restart_retains_every
         .await?;
     assert_eq!(receipt.state, LocalOutcomeState::Indeterminate);
     assert_eq!(
-        ledger.owner.read().reservation(&reservation_id).await?.state,
+        ledger
+            .owner
+            .read()
+            .reservation(&reservation_id)
+            .await?
+            .state,
         ReservationState::Indeterminate
     );
     assert!(
@@ -225,7 +237,9 @@ async fn original_ledger_funding_reaches_signed_target_and_restart_retains_every
             .await
             .is_err()
     );
-    dispatcher.reconcile(&fixture.source.writer, /*limit*/ 8).await?;
+    dispatcher
+        .reconcile(&fixture.source.writer, /*limit*/ 8)
+        .await?;
     ledger.assert_reserved().await?;
     assert_no_native(&fixture).await?;
     let database = ledger.database.clone();
@@ -267,11 +281,17 @@ async fn issuer_or_policy_revocation_after_funding_refuses_dispatch_without_refu
         if revoke == "policy" {
             let time = ledger
                 .owner
-                .effects().observe_trusted_time_attestation(&ledger.clock.signed_time()?)
+                .effects()
+                .observe_trusted_time_attestation(&ledger.clock.signed_time()?)
                 .await?;
             ledger
                 .owner
-                .admin().revoke_policy(&StableId::new("policy:controlled")?, /*expected_revision*/ 1, time)
+                .admin()
+                .revoke_policy(
+                    &StableId::new("policy:controlled")?,
+                    /*expected_revision*/ 1,
+                    time,
+                )
                 .await?;
         } else {
             let (purpose, id) = if revoke == "issuer" {
@@ -297,7 +317,13 @@ async fn issuer_or_policy_revocation_after_funding_refuses_dispatch_without_refu
             ));
             ledger
                 .owner
-                .admin().revoke_issuer(purpose, &id, Generation::new(/*value*/ 1)?, /*expected_revision*/ 1)
+                .admin()
+                .revoke_issuer(
+                    purpose,
+                    &id,
+                    Generation::new(/*value*/ 1)?,
+                    /*expected_revision*/ 1,
+                )
                 .await?;
         }
         let (dispatcher, queued, binding, grant) = prepared(&fixture, funded).await?;
@@ -309,7 +335,12 @@ async fn issuer_or_policy_revocation_after_funding_refuses_dispatch_without_refu
             LocalOutcomeState::Indeterminate
         );
         assert_eq!(
-            ledger.owner.read().reservation(&reservation_id).await?.state,
+            ledger
+                .owner
+                .read()
+                .reservation(&reservation_id)
+                .await?
+                .state,
             ReservationState::Held
         );
         ledger.assert_reserved().await?;
@@ -378,7 +409,12 @@ async fn wrong_sealed_authority_or_original_registration_cannot_touch_funding() 
             assert_eq!(result?.state, LocalOutcomeState::Indeterminate);
         }
         assert_eq!(
-            ledger.owner.read().reservation(&reservation_id).await?.state,
+            ledger
+                .owner
+                .read()
+                .reservation(&reservation_id)
+                .await?
+                .state,
             ReservationState::Held
         );
         ledger.assert_reserved().await?;
@@ -405,7 +441,8 @@ async fn absent_issuer_and_exhausted_original_quota_never_mint_funding() -> Test
     );
     let quota = ledger
         .owner
-        .read().quota_snapshot(&ledger.admission.quota_key)
+        .read()
+        .quota_snapshot(&ledger.admission.quota_key)
         .await?;
     assert_eq!((quota.available, quota.reserved, quota.consumed), (1, 0, 0));
     let funded = ledger.fund(&fixture).await?;
@@ -427,7 +464,8 @@ async fn absent_issuer_and_exhausted_original_quota_never_mint_funding() -> Test
     assert_eq!(
         ledger
             .owner
-            .read().reservation(&funded.registration().0.reservation_id)
+            .read()
+            .reservation(&funded.registration().0.reservation_id)
             .await?
             .state,
         ReservationState::Held
@@ -537,7 +575,9 @@ async fn funded_request_root_is_fixed_even_when_other_signed_plan_fields_match()
     )?);
     let dispatcher =
         ProductionFinalUseOutboxDispatcher::attach(fixture.source.target.authority.clone(), target);
-    let mut grant = fixture.source.signed_grant("other-funded-request", /*nonce*/ 92);
+    let mut grant = fixture
+        .source
+        .signed_grant("other-funded-request", /*nonce*/ 92);
     grant.grant.binding = binding.clone();
     grant.signature = SigningKey::from_bytes(&[113; 32])
         .sign(&grant.grant.signing_bytes()?)
@@ -551,7 +591,12 @@ async fn funded_request_root_is_fixed_even_when_other_signed_plan_fields_match()
         LocalOutcomeState::Indeterminate
     );
     assert_eq!(
-        ledger.owner.read().reservation(&reservation_id).await?.state,
+        ledger
+            .owner
+            .read()
+            .reservation(&reservation_id)
+            .await?
+            .state,
         ReservationState::Held
     );
     ledger.assert_reserved().await?;
@@ -590,7 +635,12 @@ async fn bad_grant_stays_locally_rejected_and_cannot_retry_or_refund_original_fu
         Err(ProductionWriterError::StaleReceipt)
     ));
     assert_eq!(
-        ledger.owner.read().reservation(&reservation_id).await?.state,
+        ledger
+            .owner
+            .read()
+            .reservation(&reservation_id)
+            .await?
+            .state,
         ReservationState::Held
     );
     ledger.assert_reserved().await?;

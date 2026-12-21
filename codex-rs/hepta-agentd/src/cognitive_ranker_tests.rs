@@ -97,7 +97,11 @@ fn fixture_with_lineage(
     lineage: FixtureLineage,
 ) -> Fixture {
     let (generation, dataset_digest, parent) = match lineage {
-        FixtureLineage::Root => (Generation::new(/*value*/ 1).unwrap(), hash("fixture-dataset"), None),
+        FixtureLineage::Root => (
+            Generation::new(/*value*/ 1).unwrap(),
+            hash("fixture-dataset"),
+            None,
+        ),
         FixtureLineage::Candidate {
             parent,
             dataset,
@@ -239,7 +243,9 @@ fn current_revoked_during_read_rejects_before_permutation_is_visible() {
     }
     impl CurrentCognitiveRegistry for InterleavedCurrent {
         fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String> {
-            let call = self.calls.fetch_add(/*val*/ 1, std::sync::atomic::Ordering::SeqCst);
+            let call = self
+                .calls
+                .fetch_add(/*val*/ 1, std::sync::atomic::Ordering::SeqCst);
             if call < 2 || self.restore.load(std::sync::atomic::Ordering::SeqCst) {
                 return self.normal.current();
             }
@@ -286,7 +292,9 @@ fn current_revoked_during_read_rejects_before_permutation_is_visible() {
     )
     .unwrap();
     let mut records = original.clone();
-    let error = ranker.rank(&owner(), /*generation*/ 1, "lemon", &mut records).unwrap_err();
+    let error = ranker
+        .rank(&owner(), /*generation*/ 1, "lemon", &mut records)
+        .unwrap_err();
     assert!(
         error.contains("not eligible"),
         "actual CURRENT lineage must refuse: {error}"
@@ -295,7 +303,11 @@ fn current_revoked_during_read_rejects_before_permutation_is_visible() {
     current
         .restore
         .store(/*val*/ true, std::sync::atomic::Ordering::SeqCst);
-    assert!(ranker.rank(&owner(), /*generation*/ 1, "lemon", &mut records).is_err());
+    assert!(
+        ranker
+            .rank(&owner(), /*generation*/ 1, "lemon", &mut records)
+            .is_err()
+    );
     assert_eq!(records, original);
 }
 

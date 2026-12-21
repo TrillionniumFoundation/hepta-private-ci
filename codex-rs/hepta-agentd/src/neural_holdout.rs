@@ -174,7 +174,8 @@ impl eval::FinalHoldoutProviderV1 for NeuralFinalHoldoutProviderV1 {
                 now_micros().map_err(|_| Rejected)?,
             )
             .map_err(|_| Rejected)?;
-            let behavior_probability = ProbabilityQ32::from_raw(/*raw*/ 1 << 31).map_err(|_| Rejected)?;
+            let behavior_probability =
+                ProbabilityQ32::from_raw(/*raw*/ 1 << 31).map_err(|_| Rejected)?;
             let mut inputs = eval::TemporalComparisonInputsV1 {
                 training,
                 targets: Vec::new(),

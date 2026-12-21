@@ -2,11 +2,11 @@
 //! The estimator inputs, source windows and ephemeral signers are fixtures,
 //! not independent future-task efficacy or a production installation receipt.
 use super::*;
-use pretty_assertions::assert_eq;
 use codex_hepta_intelligence_eval as eval;
 use codex_hepta_learning_ledger as ledger;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 #[path = "cognitive_ranker_selection_qualification.rs"]
 mod qualification;
@@ -142,35 +142,35 @@ fn selected_fixture(lifetime: EvidenceLifetime) -> (Fixture, VerifiedSelfEvoluti
         },
     }];
     let plan = eval::CrossFoldPlanV1 {
-            plan_id: id("controlled-plan"),
-            claim_scope: eval::EvaluationClaimScopeV1::SystemLongitudinal,
-            candidate_id: fixture.selected.manifest.artifact_id.clone(),
-            baseline_id: parent.artifact_id.clone(),
-            objective_digest: objective,
-            dataset_digest: dataset.snapshot.dataset_digest,
-            estimand_digest: hash("controlled-estimand"),
-            metric_contracts: vec![eval::MetricContractV1 {
-                metric_id: id("task-utility"),
-                direction: eval::EvaluationDirectionV1::Maximize,
-                safety_floor: Some(FixedQ32::from_raw(/*raw*/ 75)),
-            }],
-            family_alpha_ppm: 50_000,
-            simultaneous_comparisons: 1,
-            folds: (1..=2)
-                .map(|index| eval::CrossFoldPartitionV1 {
-                    fold_id: id(&format!("fold-{index}")),
-                    training_principals: vec![id(&format!("training-principal-{index}"))],
-                    training_episodes: vec![id(&format!("training-episode-{index}"))],
-                    training_windows: vec![id(&format!("training-window-{index}"))],
-                    holdout_principals: vec![id(&format!("holdout-principal-{index}"))],
-                    holdout_episodes: vec![id(&format!("holdout-episode-{index}"))],
-                    holdout_windows: vec![id(&format!("w-{index}"))],
-                    model_digest: hash(&format!("model-{index}")),
-                    predictions_digest: hash(&format!("predictions-{index}")),
-                })
-                .collect(),
-            final_holdout_window_id: id("w-2"),
-            final_holdout_digest: hash("controlled-final-holdout"),
+        plan_id: id("controlled-plan"),
+        claim_scope: eval::EvaluationClaimScopeV1::SystemLongitudinal,
+        candidate_id: fixture.selected.manifest.artifact_id.clone(),
+        baseline_id: parent.artifact_id.clone(),
+        objective_digest: objective,
+        dataset_digest: dataset.snapshot.dataset_digest,
+        estimand_digest: hash("controlled-estimand"),
+        metric_contracts: vec![eval::MetricContractV1 {
+            metric_id: id("task-utility"),
+            direction: eval::EvaluationDirectionV1::Maximize,
+            safety_floor: Some(FixedQ32::from_raw(/*raw*/ 75)),
+        }],
+        family_alpha_ppm: 50_000,
+        simultaneous_comparisons: 1,
+        folds: (1..=2)
+            .map(|index| eval::CrossFoldPartitionV1 {
+                fold_id: id(&format!("fold-{index}")),
+                training_principals: vec![id(&format!("training-principal-{index}"))],
+                training_episodes: vec![id(&format!("training-episode-{index}"))],
+                training_windows: vec![id(&format!("training-window-{index}"))],
+                holdout_principals: vec![id(&format!("holdout-principal-{index}"))],
+                holdout_episodes: vec![id(&format!("holdout-episode-{index}"))],
+                holdout_windows: vec![id(&format!("w-{index}"))],
+                model_digest: hash(&format!("model-{index}")),
+                predictions_digest: hash(&format!("predictions-{index}")),
+            })
+            .collect(),
+        final_holdout_window_id: id("w-2"),
+        final_holdout_digest: hash("controlled-final-holdout"),
     };
     let (runner, temporal) = qualification::evaluate(
         plan,
@@ -201,15 +201,24 @@ fn selected_fixture(lifetime: EvidenceLifetime) -> (Fixture, VerifiedSelfEvoluti
     };
     timing.observer = sign(
         /*index*/ 2,
-        &eval::future_window_signing_payload_v1(&bundle, &timing, /*minimum_window_micros*/ 10).unwrap(),
+        &eval::future_window_signing_payload_v1(
+            &bundle, &timing, /*minimum_window_micros*/ 10,
+        )
+        .unwrap(),
         base + 45,
     );
     let evaluation = eval::SignedEvaluationEvidenceV1 {
-        generator_plan: sign(/*index*/ 0, bundle.frozen_plan.plan_digest.as_array(), base + 10),
+        generator_plan: sign(
+            /*index*/ 0,
+            bundle.frozen_plan.plan_digest.as_array(),
+            base + 10,
+        ),
         evaluator_bundle: sign(
             /*index*/ 1,
-            &eval::longitudinal_evaluation_signing_payload_v3(&bundle, &roles, &timing, /*minimum_window_micros*/ 10)
-                .unwrap(),
+            &eval::longitudinal_evaluation_signing_payload_v3(
+                &bundle, &roles, &timing, /*minimum_window_micros*/ 10,
+            )
+            .unwrap(),
             base + 50,
         ),
     };
@@ -392,7 +401,10 @@ fn late_current_acquisition_leaves_the_items_unchanged_and_the_cache_closed() {
             .is_err()
     );
     assert_eq!(ranked, original);
-    fixture.view.2.store(/*val*/ 0, std::sync::atomic::Ordering::SeqCst);
+    fixture
+        .view
+        .2
+        .store(/*val*/ 0, std::sync::atomic::Ordering::SeqCst);
     assert!(
         ranker
             .rank(

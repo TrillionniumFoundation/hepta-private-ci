@@ -29,10 +29,15 @@ impl<T: MatrixAppServerTransport> MatrixAppServerBridge<T> {
         if !self.read_canonical_thread(binding).await? {
             return Ok(MatrixPersistedTurnWindow::Pending { next_cursor: None });
         }
-        let mut turn = match self.find_persisted_turn_window(binding, turn_id, cursor).await? {
+        let mut turn = match self
+            .find_persisted_turn_window(binding, turn_id, cursor)
+            .await?
+        {
             ShellWindow::Pending { next_cursor } => {
                 if !self.read_canonical_thread(binding).await? {
-                    return Err(incomplete("persisted thread changed during recovery window"));
+                    return Err(incomplete(
+                        "persisted thread changed during recovery window",
+                    ));
                 }
                 return Ok(MatrixPersistedTurnWindow::Pending { next_cursor });
             }
@@ -41,7 +46,9 @@ impl<T: MatrixAppServerTransport> MatrixAppServerBridge<T> {
         // Finding a shell is not completion, including synthesized interruption.
         if turn.status == TurnStatus::InProgress || turn.completed_at.is_none_or(|at| at <= 0) {
             if !self.read_canonical_thread(binding).await? {
-                return Err(incomplete("persisted thread changed during recovery window"));
+                return Err(incomplete(
+                    "persisted thread changed during recovery window",
+                ));
             }
             return Ok(MatrixPersistedTurnWindow::Pending { next_cursor: None });
         }
@@ -51,7 +58,10 @@ impl<T: MatrixAppServerTransport> MatrixAppServerBridge<T> {
         }
         // Recheck from the same bounded window, not from an unbounded prefix.
         // Only the stable shell/items and concrete thread checks authorize data.
-        match self.find_persisted_turn_window(binding, turn_id, cursor).await? {
+        match self
+            .find_persisted_turn_window(binding, turn_id, cursor)
+            .await?
+        {
             ShellWindow::Found(rechecked) if rechecked.as_ref() == turn.as_ref() => {}
             ShellWindow::Found(_) | ShellWindow::Pending { .. } => {
                 return Err(incomplete("persisted turn changed during recovery reads"));
@@ -78,13 +88,16 @@ impl<T: MatrixAppServerTransport> MatrixAppServerBridge<T> {
         }
         let mut turns = HashSet::new();
         for _ in 0..MAX_RECONCILIATION_PAGES {
-            let page = self.transport.list_turns(ThreadTurnsListParams {
-                thread_id: binding.thread_id.clone(),
-                cursor: cursor.clone(),
-                limit: Some(self.config.page_size),
-                sort_direction: Some(SortDirection::Desc),
-                items_view: Some(TurnItemsView::NotLoaded),
-            }).await?;
+            let page = self
+                .transport
+                .list_turns(ThreadTurnsListParams {
+                    thread_id: binding.thread_id.clone(),
+                    cursor: cursor.clone(),
+                    limit: Some(self.config.page_size),
+                    sort_direction: Some(SortDirection::Desc),
+                    items_view: Some(TurnItemsView::NotLoaded),
+                })
+                .await?;
             if page.data.len() > self.config.page_size as usize {
                 return Err(incomplete("turn history exceeded the requested page size"));
             }
@@ -95,7 +108,9 @@ impl<T: MatrixAppServerTransport> MatrixAppServerBridge<T> {
                     || turn.items_view != TurnItemsView::NotLoaded
                     || !turn.items.is_empty()
                 {
-                    return Err(incomplete("turn history has duplicate identities or a non-empty shell"));
+                    return Err(incomplete(
+                        "turn history has duplicate identities or a non-empty shell",
+                    ));
                 }
                 if turn.id == turn_id {
                     found = Some(Box::new(turn));
@@ -113,13 +128,17 @@ impl<T: MatrixAppServerTransport> MatrixAppServerBridge<T> {
             };
             cursor = Some(next);
         }
-        Ok(ShellWindow::Pending { next_cursor: cursor })
+        Ok(ShellWindow::Pending {
+            next_cursor: cursor,
+        })
     }
 }
 
 fn validate_cursor(cursor: &str) -> Result<(), MatrixBridgeError> {
     if cursor.is_empty() || cursor.len() > 4_096 || cursor.chars().any(char::is_control) {
-        return Err(incomplete("persisted history returned an invalid opaque cursor"));
+        return Err(incomplete(
+            "persisted history returned an invalid opaque cursor",
+        ));
     }
     Ok(())
 }

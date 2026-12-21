@@ -114,34 +114,18 @@ fn raw_full_restriction_refuses_filtered_impersonation_and_ambient_inputs() -> R
     let everyone = LocalSid::from_string("S-1-1-0")?;
     assert!(UnqualifiedFullRestrictionToken::from_primary(borrowed, &[]).is_err());
     assert!(
-        UnqualifiedFullRestrictionToken::from_primary(
-            borrowed,
-            &[&subject, &subject]
-        )
-        .is_err()
+        UnqualifiedFullRestrictionToken::from_primary(borrowed, &[&subject, &subject]).is_err()
     );
-    assert!(
-        UnqualifiedFullRestrictionToken::from_primary(borrowed, &[&everyone])
-            .is_err()
-    );
+    assert!(UnqualifiedFullRestrictionToken::from_primary(borrowed, &[&everyone]).is_err());
     let maximum = (0..128)
         .map(|index| LocalSid::from_string(&format!("S-1-5-21-171-272-373-{}", 1_000 + index)))
         .collect::<Result<Vec<_>>>()?;
     let mut maximum_refs = maximum.iter().collect::<Vec<_>>();
     drop(candidate(&base, &maximum_refs)?);
     maximum_refs.push(&subject);
-    assert!(
-        UnqualifiedFullRestrictionToken::from_primary(borrowed, &maximum_refs)
-            .is_err()
-    );
+    assert!(UnqualifiedFullRestrictionToken::from_primary(borrowed, &maximum_refs).is_err());
     let raw = candidate(&base, &[&subject])?;
-    assert!(
-        UnqualifiedFullRestrictionToken::from_primary(
-            raw.as_handle(),
-            &[&subject]
-        )
-        .is_err()
-    );
+    assert!(UnqualifiedFullRestrictionToken::from_primary(raw.as_handle(), &[&subject]).is_err());
 
     let mut filtered = 0;
     // Filtering privileges without any restricting SID must not pass the new
@@ -167,11 +151,7 @@ fn raw_full_restriction_refuses_filtered_impersonation_and_ambient_inputs() -> R
         0
     );
     assert!(
-        UnqualifiedFullRestrictionToken::from_primary(
-            filtered.as_handle(),
-            &[&subject]
-        )
-        .is_err()
+        UnqualifiedFullRestrictionToken::from_primary(filtered.as_handle(), &[&subject]).is_err()
     );
     let mut impersonation = 0;
     anyhow::ensure!(
@@ -188,11 +168,8 @@ fn raw_full_restriction_refuses_filtered_impersonation_and_ambient_inputs() -> R
     );
     let impersonation = unsafe { OwnedHandle::from_raw_handle(impersonation as _) };
     assert!(
-        UnqualifiedFullRestrictionToken::from_primary(
-            impersonation.as_handle(),
-            &[&subject]
-        )
-        .is_err()
+        UnqualifiedFullRestrictionToken::from_primary(impersonation.as_handle(), &[&subject])
+            .is_err()
     );
     Ok(())
 }

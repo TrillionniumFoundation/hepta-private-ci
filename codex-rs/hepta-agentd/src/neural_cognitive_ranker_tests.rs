@@ -184,9 +184,17 @@ fn substituted_owner_body_query_weights_profile_actions_or_partial_scores_close_
             content_sha256: digest(name).to_string(),
         });
         let before = items.clone();
-        assert!(ranker.rank(&owner(), /*generation*/ 1, "lemon", &mut items).is_err());
+        assert!(
+            ranker
+                .rank(&owner(), /*generation*/ 1, "lemon", &mut items)
+                .is_err()
+        );
         assert_eq!(items, before);
-        assert!(ranker.rank(&owner(), /*generation*/ 1, "lemon", &mut items).is_err());
+        assert!(
+            ranker
+                .rank(&owner(), /*generation*/ 1, "lemon", &mut items)
+                .is_err()
+        );
         assert_eq!(port.calls.load(Ordering::SeqCst), 1);
     }
 }
@@ -250,17 +258,31 @@ async fn ordinary_sqlite_read_uses_neural_port_before_result_limit() {
             .await
             .unwrap();
     }
-    let baseline = crate::cognitive_context::read(&store, &owner(), /*body_generation*/ 1, "lemon", /*limit*/ 4, /*ranker*/ None)
-        .await
-        .unwrap();
+    let baseline = crate::cognitive_context::read(
+        &store,
+        &owner(),
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 4,
+        /*ranker*/ None,
+    )
+    .await
+    .unwrap();
     let port = Arc::new(Port {
         calls: AtomicUsize::new(/*v*/ 0),
         corrupt: 0,
     });
     let (_artifact_directory, ranker) = fixture(port.clone());
-    let actual = crate::cognitive_context::read(&store, &owner(), /*body_generation*/ 1, "lemon", /*limit*/ 1, Some(&ranker))
-        .await
-        .unwrap();
+    let actual = crate::cognitive_context::read(
+        &store,
+        &owner(),
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 1,
+        Some(&ranker),
+    )
+    .await
+    .unwrap();
     assert_eq!(actual.items, vec![baseline.items[1].clone()]);
     assert_eq!(port.calls.load(Ordering::SeqCst), 1);
     assert!(actual.plan.unwrap().read_allowed);
@@ -317,7 +339,13 @@ fn expired_or_cancelled_read_at_current_boundaries_never_publishes_late_ranking(
             let before = items.clone();
             assert!(
                 ranker
-                    .rank_with_execution(&owner(), /*generation*/ 1, "lemon", &mut items, &execution)
+                    .rank_with_execution(
+                        &owner(),
+                        /*generation*/ 1,
+                        "lemon",
+                        &mut items,
+                        &execution
+                    )
                     .is_err()
             );
             assert_eq!(items, before);
@@ -369,7 +397,13 @@ fn cancelled_blocking_queue_keeps_original_execution_window() {
         cancellation.clone(),
     );
     let queued = runtime.spawn_blocking(move || {
-        ranker.rank_with_execution(&owner(), /*generation*/ 1, "lemon", &mut [], &execution)
+        ranker.rank_with_execution(
+            &owner(),
+            /*generation*/ 1,
+            "lemon",
+            &mut [],
+            &execution,
+        )
     });
     cancellation.cancel();
     release_tx.send(()).unwrap();

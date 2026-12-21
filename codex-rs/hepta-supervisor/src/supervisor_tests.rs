@@ -2163,10 +2163,11 @@ fn signed_recovery_requires_pinned_key_and_persists_verified_decision()
         Some(target.clone()),
         Some(source.clone()),
     )?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.first, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,
@@ -2240,11 +2241,18 @@ fn signed_recovery_requires_pinned_key_and_persists_verified_decision()
             .expect("read recovered transaction")
             .expect("recovered transaction");
 
-    let signer = crate::H7H89ProductionGrantSigner::from_seed("recovery-authority", /*signer_epoch*/ 3, [51; 32])
-        .expect("test authority");
-    let untrusted_signer =
-        crate::H7H89ProductionGrantSigner::from_seed("recovery-authority", /*signer_epoch*/ 3, [52; 32])
-            .expect("untrusted test authority with the same identity");
+    let signer = crate::H7H89ProductionGrantSigner::from_seed(
+        "recovery-authority",
+        /*signer_epoch*/ 3,
+        [51; 32],
+    )
+    .expect("test authority");
+    let untrusted_signer = crate::H7H89ProductionGrantSigner::from_seed(
+        "recovery-authority",
+        /*signer_epoch*/ 3,
+        [52; 32],
+    )
+    .expect("untrusted test authority with the same identity");
     let verifier = crate::H7H89ProductionGrantVerifier::new(
         signer.signer_id(),
         signer.signer_epoch(),
@@ -2303,13 +2311,24 @@ fn signed_recovery_requires_pinned_key_and_persists_verified_decision()
     );
 
     let decision = sign(&signer);
-    let receipt =
-        recovered.resolve_production_recovery(&fleet.first, &decision, &verifier, /*expected_authority_epoch*/ 10, /*now_unix_seconds*/ 150)?;
+    let receipt = recovered.resolve_production_recovery(
+        &fleet.first,
+        &decision,
+        &verifier,
+        /*expected_authority_epoch*/ 10,
+        /*now_unix_seconds*/ 150,
+    )?;
     assert_eq!(receipt.status, crate::ProductionMutationStatus::Committed);
     assert!(!recovered.production_recovery_required(&fleet.first)?);
     assert!(
         recovered
-            .resolve_production_recovery(&fleet.first, &decision, &verifier, /*expected_authority_epoch*/ 10, /*now_unix_seconds*/ 150)
+            .resolve_production_recovery(
+                &fleet.first,
+                &decision,
+                &verifier,
+                /*expected_authority_epoch*/ 10,
+                /*now_unix_seconds*/ 150
+            )
             .is_err(),
         "a terminalized recovery decision must not be applied twice"
     );

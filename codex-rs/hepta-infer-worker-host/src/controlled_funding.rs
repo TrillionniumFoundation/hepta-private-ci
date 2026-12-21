@@ -190,12 +190,14 @@ impl ControlledLedgerFunding {
         let issuer = self
             .owner
             .read()
-            .issuer_record(IssuerPurpose::Settlement, &self.issuer_id, self.issuer_epoch)
+            .issuer_record(
+                IssuerPurpose::Settlement,
+                &self.issuer_id,
+                self.issuer_epoch,
+            )
             .await
             .map_err(|e| e.to_string())?;
-        if issuer.state != IssuerLifecycleState::Active
-            || issuer.verifying_key != self.issuer_key
-        {
+        if issuer.state != IssuerLifecycleState::Active || issuer.verifying_key != self.issuer_key {
             return Err("controlled current settlement issuer differs".to_owned());
         }
         let time = self

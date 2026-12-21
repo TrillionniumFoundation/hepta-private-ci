@@ -109,9 +109,11 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
                     NEXT_PRIMARY_ENV
                 };
                 let expected_path =
-                    env::var_os(selected_key).map(PathBuf::from).ok_or_else(|| {
-                        io::Error::other("invalid selected fixture was not configured")
-                    })?;
+                    env::var_os(selected_key)
+                        .map(PathBuf::from)
+                        .ok_or_else(|| {
+                            io::Error::other("invalid selected fixture was not configured")
+                        })?;
                 assert!(
                     matches!(
                         &result,
@@ -289,12 +291,10 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
                             .env("RUNFILES_MANIFEST_ONLY", "1")
                             .env("RUNFILES_MANIFEST_FILE", &manifest);
                     }
-                    command
-                        .env(PRIMARY_ENV, &valid_value)
-                        .env(
-                            NEXT_PRIMARY_ENV,
-                            directory.join(format!("{BINARY_NAME}{}", env::consts::EXE_SUFFIX)),
-                        );
+                    command.env(PRIMARY_ENV, &valid_value).env(
+                        NEXT_PRIMARY_ENV,
+                        directory.join(format!("{BINARY_NAME}{}", env::consts::EXE_SUFFIX)),
+                    );
                 }
                 "invalid-nextest" | "relative-nextest" => {
                     let value = if scenario == "invalid-nextest" {
@@ -302,9 +302,10 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
                     } else {
                         PathBuf::from("fixture with spaces.bin")
                     };
-                    command
-                        .env(NEXT_PRIMARY_ENV, value)
-                        .env(NEXT_UNDERSCORE_ENV, directory.join("fixture with spaces.bin"));
+                    command.env(NEXT_PRIMARY_ENV, value).env(
+                        NEXT_UNDERSCORE_ENV,
+                        directory.join("fixture with spaces.bin"),
+                    );
                 }
                 "cargo-absent-manifest" => {
                     command.env("CARGO_MANIFEST_DIR", &manifest_directory);

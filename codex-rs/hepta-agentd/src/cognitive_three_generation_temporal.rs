@@ -4,8 +4,8 @@
 use super::support::Fitted;
 use super::support::micros;
 use super::*;
-use pretty_assertions::assert_eq;
 use codex_hepta_intelligence_eval as eval;
+use pretty_assertions::assert_eq;
 
 pub(super) fn action(query: &str, operation: &str) -> StableId {
     id(&format!(

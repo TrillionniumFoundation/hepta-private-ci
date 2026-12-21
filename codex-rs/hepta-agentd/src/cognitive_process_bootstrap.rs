@@ -149,9 +149,11 @@ pub(super) fn load_cognitive_process_model_v1<Raw: serde::de::DeserializeOwned, 
             "cognitive bootstrap requires independent nonempty journal anchors",
         ));
     }
-    let execution = descriptor.product.execution.as_ref().ok_or_else(|| {
-        invalid("cognitive product requires an original execution journal")
-    })?;
+    let execution = descriptor
+        .product
+        .execution
+        .as_ref()
+        .ok_or_else(|| invalid("cognitive product requires an original execution journal"))?;
     if execution.anchor_sequence == 0 || execution.anchor_history_digest.0.is_zero() {
         return Err(invalid(
             "cognitive product requires a nonempty independent execution anchor",
@@ -178,9 +180,14 @@ pub(super) fn load_cognitive_process_model_v1<Raw: serde::de::DeserializeOwned, 
         16 * 1024 * 1024,
         FileAccess::Recover,
     )?;
-    let execution_file =
-        open_bounded_regular(&execution.path, 32 * 1024 * 1024, FileAccess::Read)?;
-    reject_aliases(&[&snapshot, &payload, &ledger_file, &holdout_file, &execution_file])?;
+    let execution_file = open_bounded_regular(&execution.path, 32 * 1024 * 1024, FileAccess::Read)?;
+    reject_aliases(&[
+        &snapshot,
+        &payload,
+        &ledger_file,
+        &holdout_file,
+        &execution_file,
+    ])?;
     let ledger = DurableLedger::recover(
         ledger_file,
         descriptor.ledger.binding.into(),

@@ -149,4 +149,3 @@ impl SmolLmNeuralReadPortV1 {
         Ok((scores, receipt))
     }
 }
-

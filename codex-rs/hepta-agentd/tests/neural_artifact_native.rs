@@ -22,8 +22,8 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
-use serde::Deserialize;
 use pretty_assertions::assert_eq;
+use serde::Deserialize;
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
@@ -82,7 +82,8 @@ fn pinned(path: &Path, expected: &str, maximum: u64) -> Result<Vec<u8>> {
 fn real_smollm_material_publishes_and_recovers_through_original_artifact_owner() -> Result<()> {
     let config = std::env::var_os("HEPTA_PN3_ARTIFACT_NATIVE_CONFIG")
         .ok_or("explicit native configuration required")?;
-    let input: Input = serde_json::from_slice(&bounded(Path::new(&config), /*maximum*/ 65_536)?)?;
+    let input: Input =
+        serde_json::from_slice(&bounded(Path::new(&config), /*maximum*/ 65_536)?)?;
     if input.schema != "hepta-smollm-artifact-native-v1"
         || !input.output.is_absolute()
         || !input.chain.is_absolute()
@@ -101,7 +102,11 @@ fn real_smollm_material_publishes_and_recovers_through_original_artifact_owner()
         &payload_digest.to_string(),
         /*maximum*/ 2 * 1024 * 1024,
     )?;
-    let training_input = pinned(&input.training_input, &input.training_input_sha256, /*maximum*/ 65_536)?;
+    let training_input = pinned(
+        &input.training_input,
+        &input.training_input_sha256,
+        /*maximum*/ 65_536,
+    )?;
     let training_receipt = pinned(
         &input.training_receipt,
         &input.training_receipt_sha256,

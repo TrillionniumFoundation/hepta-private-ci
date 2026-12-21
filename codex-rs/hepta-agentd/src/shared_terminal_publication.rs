@@ -254,7 +254,8 @@ impl LoadedPublishedTerminalV1 {
                 "current publication",
             ));
         }
-        let prediction = cache.with_current(current, now, |_| self.model.predict(sensor, action))?;
+        let prediction =
+            cache.with_current(current, now, |_| self.model.predict(sensor, action))?;
         self.cache = Some(cache);
         Ok(prediction?)
     }

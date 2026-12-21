@@ -124,7 +124,10 @@ where
         turn_id: &'a str,
         cursor: Option<&'a str>,
     ) -> MatrixRuntimeFuture<'a, MatrixPersistedTurnWindow> {
-        Box::pin(async move { self.read_persisted_turn_window(binding, turn_id, cursor).await })
+        Box::pin(async move {
+            self.read_persisted_turn_window(binding, turn_id, cursor)
+                .await
+        })
     }
 
     fn ensure_room_thread<'a>(

@@ -38,7 +38,8 @@ async fn sdk018_derived_cache_migrates_and_reopens() -> Result<(), Box<dyn std::
     })?;
     assert_eq!(version, vec![18]);
     assert_eq!(
-        db.query_row("PRAGMA integrity_check", [], |row| row.get::<_, String>(/*idx*/ 0))?,
+        db.query_row("PRAGMA integrity_check", [], |row| row
+            .get::<_, String>(/*idx*/ 0))?,
         "ok"
     );
     assert_eq!(

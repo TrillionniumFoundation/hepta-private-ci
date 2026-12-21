@@ -6,9 +6,9 @@ use super::support::Roles;
 use super::support::micros;
 use super::support::save;
 use super::*;
-use pretty_assertions::assert_eq;
 use codex_hepta_intelligence_eval as eval;
 use codex_hepta_learning_artifacts as artifacts;
+use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
 
@@ -413,5 +413,9 @@ pub(super) fn evaluate(
     material["selector_evidence"] =
         serde_json::to_value(SignedLearningEvidenceV1Raw::from(selector)).unwrap();
     save(&root.join("evaluation-materials.json"), &material);
-    Ok((selected, compatibility.unwrap_or_else(|| panic!("eligible selection has its ordinary qualified V2 control"))))
+    Ok((
+        selected,
+        compatibility
+            .unwrap_or_else(|| panic!("eligible selection has its ordinary qualified V2 control")),
+    ))
 }
