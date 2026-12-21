@@ -193,25 +193,28 @@ impl FinalHoldoutProviderV1 for OriginalProvider {
         consumed: OriginalFinalHoldoutConsumptionV1<'_>,
     ) -> Result<TemporalComparisonInputsV1, ProductProviderErrorV1> {
         self.calls += 1;
-        if matches!(self.mode, ReleaseMode::CorruptWithoutBorrow) {
-            drop(consumed);
-            self.corrupt();
-            return self.inputs.take().ok_or(ProductProviderErrorV1::Rejected);
-        }
-        consumed.with_current_consumption(|namespace, plan, receipt| {
-            self.callbacks += 1;
-            assert_eq!(namespace, digest("original-release-namespace"));
-            assert_eq!(plan, &self.plan);
-            assert_eq!(receipt.disposition, HoldoutUseDispositionV1::Recorded);
-            self.observed = Some((namespace, plan.clone(), receipt.clone()));
-            match self.mode {
-                ReleaseMode::Accept => {}
-                ReleaseMode::CorruptInside => self.corrupt(),
-                ReleaseMode::Indeterminate => return Err(ProductProviderErrorV1::Indeterminate),
-                ReleaseMode::CorruptWithoutBorrow => panic!("already handled without borrow"),
+        match (self.mode, consumed) {
+            (ReleaseMode::CorruptWithoutBorrow, _) => {
+                self.corrupt();
+                self.inputs.take().ok_or(ProductProviderErrorV1::Rejected)
             }
-            self.inputs.take().ok_or(ProductProviderErrorV1::Rejected)
-        })
+            (_, consumed) => consumed.with_current_consumption(|namespace, plan, receipt| {
+                self.callbacks += 1;
+                assert_eq!(namespace, digest("original-release-namespace"));
+                assert_eq!(plan, &self.plan);
+                assert_eq!(receipt.disposition, HoldoutUseDispositionV1::Recorded);
+                self.observed = Some((namespace, plan.clone(), receipt.clone()));
+                match self.mode {
+                    ReleaseMode::Accept => {}
+                    ReleaseMode::CorruptInside => self.corrupt(),
+                    ReleaseMode::Indeterminate => {
+                        return Err(ProductProviderErrorV1::Indeterminate);
+                    }
+                    ReleaseMode::CorruptWithoutBorrow => panic!("already handled without borrow"),
+                }
+                self.inputs.take().ok_or(ProductProviderErrorV1::Rejected)
+            }),
+        }
     }
 }
 

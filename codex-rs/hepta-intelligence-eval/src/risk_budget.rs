@@ -83,11 +83,6 @@ impl<S: FinalHoldoutCasStoreV1> BudgetedFinalHoldoutCasStoreV1<S> {
         Self { inner, policy }
     }
 
-    #[cfg(test)]
-    pub(crate) fn inner_mut(&mut self) -> &mut S {
-        &mut self.inner
-    }
-
     /// Return the accounting at this load, not a promise of perpetual currency.
     pub fn risk_anchor(
         &mut self,

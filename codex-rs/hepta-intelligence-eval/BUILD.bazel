@@ -22,6 +22,12 @@ codex_rust_crate(
             "hepta-fixed-product-evaluation",
         ],
     },
+    opt_in_feature_dependency_replacements = {
+        "fixed-calibration-host": {
+            "//codex-rs/hepta-cell-roles": "//codex-rs/hepta-cell-roles:hepta-cell-roles-eval-host-lib",
+            "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-review-host",
+        },
+    },
     opt_in_feature_deps = {
         "fixed-calibration-host": _CALIBRATION_HOST_DEPS,
     },
@@ -32,7 +38,7 @@ codex_rust_crate(
 )
 
 # The dedicated command and explicit production alias share the macro's one
-# feature-enabled instance. Its Ledger dependency remains the default instance.
+# feature-enabled instance and its explicit review-host Ledger closure.
 alias(
     name = "hepta-intelligence-eval-fixed-calibration-host",
     actual = ":hepta-intelligence-eval-fixed-calibration-host-lib",
@@ -41,11 +47,11 @@ alias(
     visibility = ["//codex-rs:__subpackages__"],
 )
 
-# Apply the existing unit-test Ledger replacement to BOTH compilation steps.
-# Public Ledger values therefore use the same instance inside the library and
-# its test harness, matching the existing default Eval unit-test graph.
+# Use the same review-host qualification closure in the library and harness.
+# CellRoles and Bellman retain this exact Ledger identity on their own edges.
 _CALIBRATION_TEST_REPLACEMENTS = {
-    "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
+    "//codex-rs/hepta-cell-roles": "//codex-rs/hepta-cell-roles:hepta-cell-roles-eval-host-qualification-lib",
+    "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-review-host-qualification-lib",
 }
 
 rust_library(

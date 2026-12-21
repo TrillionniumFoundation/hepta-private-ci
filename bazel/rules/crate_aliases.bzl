@@ -27,7 +27,7 @@ def crate_aliases(
 
     rules_rs 0.0.96 stores all dependency kinds in one alias map. Passing that
     map directly adds implicit label dependencies, including dev-only cycles.
-    Test-only replacements must also apply to alias keys, not only to deps.
+    Explicit replacements must also apply to alias keys, not only to deps.
 
     Args:
         dep_data: This package's generated DEP_DATA entry.
@@ -35,7 +35,7 @@ def crate_aliases(
         normal: Include ordinary dependencies, also the default when no kind is set.
         normal_dev: Include dev dependencies.
         build: Include build-script dependencies.
-        replacements: Original workspace labels to test-only dependency labels.
+        replacements: Original workspace labels to selected dependency labels.
 
     Returns:
         A label-to-crate-name dictionary or a platform-select of dictionaries.
@@ -70,7 +70,7 @@ def crate_aliases(
         for dependencies in platform_deps[1:]:
             common_dependencies.intersection_update(dependencies)
 
-        # With test replacements, workspace edges retain their original
+        # With explicit replacements, workspace edges retain their original
         # selects; only external Cargo edges use all_crate_deps' intersection.
         shared.extend([
             dependency

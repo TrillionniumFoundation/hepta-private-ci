@@ -1,10 +1,10 @@
 //! Original unsealed feature inputs for cross-process independent recomputation.
 //! This codec never imports caller-supplied clusters or a sealed plan receipt.
+use crate::qualification_archive_codec as codec;
 use crate::qualification_archive_codec::Reader;
 use crate::qualification_archive_codec::Wire;
 use crate::qualification_archive_codec::Writer;
 use crate::qualification_archive_codec::structure;
-use crate::qualification_archive_codec::{self};
 use crate::*;
 
 const DOMAIN: &[u8] = b"hepta.eval.paired-supervised.review-plan-inputs.v1";

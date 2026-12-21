@@ -349,7 +349,7 @@ pub fn finish_fixed_paired_custody(path: &Path) -> HostResult<()> {
     {
         return Err("original evidence file is not private canonical Root custody".into());
     }
-    let mut sink = LockedFileProductEvidenceSinkV1::open(
+    let mut sink = LockedFileOriginalProductEvidenceSinkV1::open(
         file,
         execution.execution_digest(),
         &signed_request,

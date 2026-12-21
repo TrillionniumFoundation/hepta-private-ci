@@ -12,7 +12,7 @@ doctest = false
 
 [features]
 default = []
-fixed-calibration-host = ["dep:ed25519-dalek", "dep:serde", "dep:rustix", "dep:codex-hepta-plasticity"]
+fixed-calibration-host = ["dep:ed25519-dalek", "dep:serde", "dep:rustix", "dep:codex-hepta-plasticity", "codex-hepta-learning-ledger/review-host"]
 # Explicit bounded reads through the execution owner's held file.
 qualification-file-observation = []
 # Explicit compatibility escape hatch for trusted in-process fixtures only.

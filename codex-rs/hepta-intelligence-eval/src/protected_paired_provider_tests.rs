@@ -2,7 +2,7 @@
 //! It is not scientific data, installed role evidence, or production activation.
 use super::*;
 use crate::FencedFinalHoldoutOwnerV1;
-use crate::LockedFileProductEvidenceSinkV1;
+use crate::LockedFileOriginalProductEvidenceSinkV1;
 use crate::NamedTempFile;
 use crate::ProductPublicationRecoveryV1;
 use crate::fixed_holdout_custody::PreparedHoldoutCounts;
@@ -136,7 +136,7 @@ fn protected_original_provider_commits_consumption_and_original_evidence_sink() 
         "original_evaluator_evidence":ReviewEvidenceWireV1::from_native(&evidence.evaluator_bundle),
     })).unwrap();
     let evidence_file = NamedTempFile::new().unwrap();
-    let mut sink = LockedFileProductEvidenceSinkV1::open(
+    let mut sink = LockedFileOriginalProductEvidenceSinkV1::open(
         evidence_file.reopen().unwrap(),
         execution.execution_digest(),
         &request,
