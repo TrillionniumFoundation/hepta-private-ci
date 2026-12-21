@@ -1,0 +1,365 @@
+"""Stdlib-only learned-gate capsule; no pip/network/native/build/retry.
+
+At execution: verify exact original ZIP, safely extract unchanged frozen source,
+run experiment and saved verifier in separate processes, archive every outcome.
+"""
+import argparse,base64,hashlib,io,json,os,pathlib,resource,signal,stat,subprocess
+import sys,tarfile,time,traceback,zipfile
+SOURCE_ZIP_B64="__EMBED_SOURCE_ZIP_BASE64__"
+SOURCE_ZIP_SHA256="1d5f590867d58601095c05f11dc6ea678383c32b564f5fd34c04118ad7b63de0"
+SOURCE_ZIP_BYTES=51256
+SOURCE_FREEZE_SHA256="3ac75e5a5e873aa8111add481b5109f971f120fdaf1a88d20b48e4e4c66b7c5e"
+SOURCE_TOTAL_BYTES=123070
+SCIENCE_BUDGET_SECONDS=600
+ARTIFACT_CAP_BYTES=128*1024*1024
+ARTIFACT_NAME="learned-gate-evidence.tar.gz"
+INTENDED_PROVIDER={"service":"hepta-runtime Colab","account":"qiqian",
+ "provision_key":"hepta-cell-8250-gate-proof-cpu-20261221-v1",
+ "endpoint_expected":"m-s-euw4b4-2apqei2w5h6ma",
+ "kernel_expected":"3ff9f7b6-8776-41e1-a8f1-e7091bc8eb06",
+ "attested_by_driver":False,"actual_provider_evidence":"outer hepta-runtime receipt"}
+def digest_bytes(data):return hashlib.sha256(data).hexdigest()
+def digest_file(path):
+    h=hashlib.sha256()
+    with pathlib.Path(path).open("rb") as f:
+        for block in iter(lambda:f.read(1024*1024),b""):h.update(block)
+    return h.hexdigest()
+def dump(path,value):
+    path=pathlib.Path(path)
+    data=json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False)+"\n"
+    tmp=path.with_name(path.name+".writing")
+    with tmp.open("x",encoding="utf-8") as f:
+        f.write(data);f.flush();os.fsync(f.fileno())
+    os.replace(tmp,path)
+def regular_relative(name):
+    p=pathlib.PurePosixPath(name)
+    return bool(name) and "\\" not in name and "\0" not in name and not p.is_absolute() and ".." not in p.parts and "." not in p.parts and p.as_posix()==name
+def rss_bytes(u):return int(u.ru_maxrss*(1 if sys.platform=="darwin" else 1024))
+def usage_record(u):
+    return {"user_cpu_seconds":u.ru_utime,"system_cpu_seconds":u.ru_stime,
+      "total_cpu_seconds":u.ru_utime+u.ru_stime,"peak_rss_bytes":rss_bytes(u),
+      "minor_faults":u.ru_minflt,"major_faults":u.ru_majflt,
+      "voluntary_context_switches":u.ru_nvcsw,"involuntary_context_switches":u.ru_nivcsw}
+def event(log,kind,**fields):
+    record={"event":kind,"utc_unix_seconds":time.time(),**fields}
+    line=json.dumps(record,sort_keys=True)
+    with log.open("a",encoding="utf-8") as f:f.write(line+"\n");f.flush()
+    print(line,flush=True)
+def install_source(run):
+    data=base64.b64decode(SOURCE_ZIP_B64,validate=True)
+    if len(data)!=SOURCE_ZIP_BYTES or digest_bytes(data)!=SOURCE_ZIP_SHA256:
+        raise ValueError("original ZIP length/hash mismatch")
+    (run/"INPUT_SOURCE.zip").write_bytes(data)
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        entries=z.infolist();names=[x.filename for x in entries]
+        if len(names)!=20 or len(set(names))!=20 or sum(x.file_size for x in entries)!=SOURCE_TOTAL_BYTES:
+            raise ValueError("exact ZIP cardinality/byte budget")
+        for member in entries:
+            kind=stat.S_IFMT((member.external_attr>>16)&0xffff)
+            if (not regular_relative(member.filename) or member.is_dir() or
+                kind not in (0,stat.S_IFREG) or member.flag_bits&1 or
+                member.file_size>=480000 or member.compress_type!=zipfile.ZIP_DEFLATED):
+                raise ValueError("unsafe ZIP member")
+        freeze=z.read("FROZEN_SOURCE.json")
+        if digest_bytes(freeze)!=SOURCE_FREEZE_SHA256:raise ValueError("source freeze hash")
+        cfg=json.loads(freeze);pins=cfg["files"]
+        if len(pins)!=19 or len({x["path"] for x in pins})!=19 or {x["path"] for x in pins}|{"FROZEN_SOURCE.json"}!=set(names):
+            raise ValueError("ZIP set differs from exact freeze")
+        for item in pins:
+            raw=z.read(item["path"])
+            if len(raw)!=item["bytes"] or digest_bytes(raw)!=item["sha256"]:
+                raise ValueError("frozen source member")
+        source=run/"source";source.mkdir()
+        for member in entries:
+            p=source/member.filename;p.parent.mkdir(parents=True,exist_ok=True)
+            with p.open("xb") as f:f.write(z.read(member.filename))
+    return source,cfg
+def check_source(source,cfg):
+    bad=[]
+    pins=[*cfg["files"],{"path":"FROZEN_SOURCE.json","bytes":3290,"sha256":SOURCE_FREEZE_SHA256}]
+    for item in pins:
+        p=source/item["path"]
+        if not p.is_file() or p.is_symlink() or p.stat().st_size!=item["bytes"] or digest_file(p)!=item["sha256"]:
+            bad.append(item["path"])
+    expected={x["path"] for x in pins}
+    actual={p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file()}
+    return {"status":"UNCHANGED" if not bad and actual==expected else "CHANGED",
+      "mismatched_members":bad,"unexpected_files":sorted(actual-expected),
+      "missing_files":sorted(expected-actual),"checked_files":20}
+
+def child_environment():
+    allowed=("PATH","LANG","LC_ALL","LC_CTYPE","TZ","LD_LIBRARY_PATH","VIRTUAL_ENV","CONDA_PREFIX","TMPDIR")
+    env={key:os.environ[key] for key in allowed if key in os.environ}
+    env.update(OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1",PYTHONDONTWRITEBYTECODE="1",
+               PYTHONUNBUFFERED="1",PYTHONIOENCODING="utf-8")
+    return env
+def terminate_and_reap(proc):
+    try:os.killpg(proc.pid,signal.SIGTERM)
+    except ProcessLookupError:pass
+    deadline=time.monotonic()+5
+    while True:
+        found,status,usage=os.wait4(proc.pid,os.WNOHANG)
+        if found:
+            proc.returncode=os.waitstatus_to_exitcode(status)
+            return status,usage
+        if time.monotonic()>=deadline:
+            try:os.killpg(proc.pid,signal.SIGKILL)
+            except ProcessLookupError:pass
+        time.sleep(.1)
+def run_child(name,argv,cwd,run,deadline,log,records):
+    stdout=run/(name+".stdout.txt");stderr=run/(name+".stderr.txt")
+    record={"stage":name,"argv":argv,"cwd":str(cwd),"stdout":stdout.name,"stderr":stderr.name,
+            "attempts":0,"status":"NOT_STARTED","returncode":None}
+    records.append(record)
+    if time.monotonic()>=deadline:
+        stdout.touch();stderr.touch();record["status"]="SKIPPED_SHARED_BUDGET_EXHAUSTED"
+        return record
+    start=time.monotonic();proc=None;term_at=None;timed_out=False
+    try:
+        with stdout.open("xb") as out,stderr.open("xb") as err:
+            proc=subprocess.Popen(argv,cwd=str(cwd),env=child_environment(),
+                                  stdout=out,stderr=err,start_new_session=True)
+            record.update(attempts=1,pid=proc.pid,status="RUNNING")
+            event(log,"stage_started",stage=name,pid=proc.pid,remaining_seconds=deadline-time.monotonic())
+            last_notice=start
+            while True:
+                found,status,usage=os.wait4(proc.pid,os.WNOHANG)
+                if found:
+                    proc.returncode=os.waitstatus_to_exitcode(status)
+                    break
+                now=time.monotonic()
+                if now>=deadline and term_at is None:
+                    timed_out=True;term_at=now
+                    try:os.killpg(proc.pid,signal.SIGTERM)
+                    except ProcessLookupError:pass
+                    event(log,"stage_deadline_sigterm",stage=name)
+                if term_at is not None and now-term_at>=5:
+                    try:os.killpg(proc.pid,signal.SIGKILL)
+                    except ProcessLookupError:pass
+                if now-last_notice>=15:
+                    event(log,"stage_running",stage=name,elapsed_seconds=now-start,
+                          remaining_seconds=max(0,deadline-now))
+                    last_notice=now
+                time.sleep(.1)
+        record.update(status="TIMED_OUT" if timed_out else ("SUCCEEDED" if proc.returncode==0 else "FAILED"),
+                      returncode=proc.returncode,wall_seconds=time.monotonic()-start,
+                      wait4_status=status,resource_usage=usage_record(usage))
+    except BaseException as exc:
+        record.update(status="INTERRUPTED" if proc else "LAUNCH_FAILED",
+                      exception_type=type(exc).__name__,exception=str(exc))
+        if proc is not None and proc.returncode is None:
+            status,usage=terminate_and_reap(proc)
+            record.update(returncode=proc.returncode,wait4_status=status,resource_usage=usage_record(usage))
+        record["wall_seconds"]=time.monotonic()-start
+        raise
+    event(log,"stage_finished",stage=name,status=record["status"],
+          returncode=record["returncode"],wall_seconds=record["wall_seconds"],
+          cpu_seconds=record["resource_usage"]["total_cpu_seconds"])
+    return record
+def skipped_stage(run,records,reason):
+    for suffix in ("stdout","stderr"):(run/("stage_1."+suffix+".txt")).touch(exist_ok=False)
+    record={"stage":"stage_1","attempts":0,"status":"SKIPPED","reason":reason,"returncode":None,
+            "stdout":"stage_1.stdout.txt","stderr":"stage_1.stderr.txt"}
+    records.append(record)
+def fit_observations(run,records):
+    evidence=run/"evidence_v1";valid=[];invalid=[];progress=[]
+    expected={"obs_q24.npy","label.npy","mean.npy","std.npy","beta.npy","gram.npy",
+              "cross.npy","weight.npy","bias.npy","weight_q24.npy","bias_q24.npy"}
+    for seed in range(8):
+        path=evidence/f"train_s{seed}.npz"
+        if path.is_file():
+            try:
+                with zipfile.ZipFile(path) as z:
+                    if z.testzip() is not None or set(z.namelist())!=expected:
+                        raise ValueError("training NPZ CRC/schema")
+                valid.append(seed)
+            except Exception as exc:invalid.append({"seed":seed,"error":str(exc)})
+    stdout=run/"stage_0.stdout.txt"
+    if stdout.is_file():
+        for line in stdout.read_text(encoding="utf-8",errors="replace").splitlines():
+            try:
+                value=json.loads(line)
+                if value.get("progress")=="seed_complete":progress.append(value["seed_index"])
+            except Exception:pass
+    reported=None
+    path=evidence/"RESULT.json"
+    if path.is_file():
+        try:reported=json.loads(path.read_text())
+        except Exception:pass
+    complete=bool(records and records[0].get("status")=="SUCCEEDED" and reported
+                  and reported.get("status")=="REFERENCE_EXPERIMENT_COMPLETED_VERIFICATION_PENDING"
+                  and reported.get("fits")==8 and valid==list(range(8)))
+    return {"planned_fit_calls":8,"exact_completed_fit_count":8 if len(valid)==8 else (0 if not records or not records[0].get("attempts") else None),
+       "producer_completed_and_reported":complete,
+       "fit_count_lower_bound":max(len(valid),len(set(progress))),
+       "fit_count_upper_bound_from_single_frozen_run":8 if records and records[0].get("attempts") else 0,"valid_training_archives":valid,
+       "invalid_training_archives":invalid,"completed_seed_progress":sorted(set(progress)),
+       "producer_reported_fits":reported.get("fits") if reported else None,
+       "incomplete_fit_count_is_not_assumed_exact":len(valid)!=8 and bool(records and records[0].get("attempts")),"verifier_new_fits":0,"retries":0}
+
+def collect_members(run):
+    members=[]
+    for p in sorted(run.rglob("*")):
+        if p.is_symlink():raise ValueError("unexpected output symlink: "+str(p.relative_to(run)))
+        if p.is_file():
+            name=p.relative_to(run).as_posix()
+            if not regular_relative(name):raise ValueError("unsafe output member")
+            members.append({"path":name,"bytes":p.stat().st_size,"sha256":digest_file(p)})
+    return members
+def archive_outputs(run,publish):
+    start=time.monotonic();cpu=time.process_time();members=collect_members(run)
+    inner=run/"ARCHIVE_MEMBERS.json"
+    dump(inner,{"schema":"hepta.learned_gate.archive_members.v1",
+      "scope":"every original run member; excludes only this manifest itself",
+      "members":members,"data_regenerated":False,"fits_repeated":False})
+    expected={x["path"]:x for x in members}
+    expected[inner.name]={"path":inner.name,"bytes":inner.stat().st_size,"sha256":digest_file(inner)}
+    artifact=publish/ARTIFACT_NAME;partial=publish/(ARTIFACT_NAME+".partial")
+    if artifact.exists() or partial.exists():raise FileExistsError("create-only archive")
+    with partial.open("xb") as raw:
+        with tarfile.open(fileobj=raw,mode="w:gz",compresslevel=6) as tar:
+            for name in sorted(expected):
+                path=run/name;info=tar.gettarinfo(str(path),arcname="run/"+name)
+                info.uid=info.gid=0;info.uname=info.gname=""
+                with path.open("rb") as f:tar.addfile(info,f)
+        raw.flush();os.fsync(raw.fileno())
+    rows=[];mismatches=[]
+    with tarfile.open(partial,"r:gz") as tar:
+        for member in tar:
+            if not member.isfile() or not member.name.startswith("run/"):
+                raise ValueError("unexpected archive member")
+            name=member.name[4:]
+            if name not in expected:raise ValueError("unlisted archive member")
+            f=tar.extractfile(member);h=hashlib.sha256();size=0
+            for block in iter(lambda:f.read(1024*1024),b""):h.update(block);size+=len(block)
+            row={"path":member.name,"bytes":size,"sha256":h.hexdigest()};rows.append(row)
+            if size!=expected[name]["bytes"] or row["sha256"]!=expected[name]["sha256"]:
+                mismatches.append(member.name)
+    if len(rows)!=len(expected) or len({x["path"] for x in rows})!=len(expected):
+        raise ValueError("archive member count")
+    os.replace(partial,artifact);pin=digest_file(artifact)
+    external=publish/"ARCHIVE_MANIFEST.json"
+    dump(external,{"schema":"hepta.learned_gate.complete_archive_manifest.v1",
+      "artifact":artifact.name,"artifact_bytes":artifact.stat().st_size,"artifact_sha256":pin,
+      "members":rows,"inventory_mismatches":mismatches,
+      "scope":"all actual tar members including inner manifest; external avoids self-reference"})
+    return {"artifact":artifact.name,"absolute_path":str(artifact),
+      "bytes":artifact.stat().st_size,"sha256":pin,"members":len(rows),
+      "archive_manifest":external.name,"archive_manifest_sha256":digest_file(external),
+      "inner_manifest_sha256":digest_file(inner),"inventory_mismatches":mismatches,
+      "within_artifact_cap":artifact.stat().st_size<=ARTIFACT_CAP_BYTES,
+      "archive_wall_seconds":time.monotonic()-start,
+      "archive_driver_cpu_seconds":time.process_time()-cpu,"archive_excludes_itself":True}
+
+def execute_pipeline(run,publish,result,records,log,start):
+    if os.name!="posix" or not hasattr(os,"wait4"):
+        raise RuntimeError("POSIX wait4 required for per-child CPU/RSS")
+    source,cfg=install_source(run)
+    result["source_before"]=check_source(source,cfg)
+    if result["source_before"]["status"]!="UNCHANGED":raise ValueError("source admission")
+    result["source_preparation_wall_seconds"]=time.monotonic()-start
+    event(log,"source_admitted",files=20,setup_wall_seconds=result["source_preparation_wall_seconds"])
+    begin=time.monotonic();deadline=begin+SCIENCE_BUDGET_SECONDS
+    try:
+        first=run_child("stage_0",[sys.executable,str(source/"run_study.py"),
+             "--reviewed-freeze",SOURCE_FREEZE_SHA256,"--out",str(run/"evidence_v1")],
+             source,run,deadline,log,records)
+        fit_state=fit_observations(run,records)
+        if first["status"]=="SUCCEEDED" and fit_state["producer_completed_and_reported"]:
+            second=run_child("stage_1",[sys.executable,str(source/"verify_saved.py"),
+                 "--source",str(source),"--evidence",str(run/"evidence_v1"),
+                 "--out",str(run/"verification_v1")],source,run,deadline,log,records)
+            verified=None;path=run/"verification_v1"/"VERIFICATION.json"
+            if path.is_file():verified=json.loads(path.read_text())
+            if (second["status"]=="SUCCEEDED" and verified and
+                verified.get("status")=="PASS_SAVED_DATA_VERIFICATION" and
+                verified.get("source_freeze_sha256")==SOURCE_FREEZE_SHA256 and
+                verified.get("new_fits")==0):
+                result["status"]="SUCCEEDED_REFERENCE_AND_SAVED_VERIFICATION"
+            else:result["status"]="FAILED_OR_INCOMPLETE_VERIFICATION"
+        else:
+            skipped_stage(run,records,"producer failed/timed out/incomplete; no retry")
+            result["status"]="FAILED_OR_INCOMPLETE_PRODUCER"
+    finally:result["shared_scientific_wall_seconds"]=time.monotonic()-begin
+def complete_observations(run,result,records,start,driver_cpu):
+    for name in ("stage_0","stage_1"):
+        if not any(x["stage"]==name for x in records):
+            for suffix in ("stdout","stderr"):
+                p=run/(name+"."+suffix+".txt")
+                if not p.exists():p.touch()
+            records.append({"stage":name,"attempts":0,"status":"NOT_STARTED",
+                "returncode":None,"reason":"earlier setup/stage exception",
+                "stdout":name+".stdout.txt","stderr":name+".stderr.txt"})
+    source=run/"source"
+    if source.is_dir():
+        with zipfile.ZipFile(io.BytesIO(base64.b64decode(SOURCE_ZIP_B64,validate=True))) as z:
+            cfg=json.loads(z.read("FROZEN_SOURCE.json"))
+        result["source_after"]=check_source(source,cfg)
+        result["source_unmodified"]=result["source_after"]["status"]=="UNCHANGED"
+        if not result["source_unmodified"]:result["status"]="FAILED_SOURCE_INTEGRITY"
+    result["fit_observations"]=fit_observations(run,records)
+    usages=[x["resource_usage"] for x in records if "resource_usage" in x]
+    attempted=[x for x in records if x["attempts"]]
+    all_known=len(usages)==len(attempted)
+    known_cpu=sum(x["total_cpu_seconds"] for x in usages)
+    result["timing"]={
+      "source_preparation_wall_seconds":result.get("source_preparation_wall_seconds",time.monotonic()-start),
+      "shared_scientific_wall_seconds":result.get("shared_scientific_wall_seconds"),
+      "children_total_cpu_seconds":known_cpu if all_known else None,
+      "children_known_cpu_seconds_sum":known_cpu,"all_attempted_children_have_wait4_usage":all_known,
+      "children_peak_rss_bytes_max_not_sum":max((x["peak_rss_bytes"] for x in usages),default=None) if all_known else None,
+      "driver_cpu_seconds_before_archive":time.process_time()-driver_cpu,
+      "driver_peak_rss_bytes_before_archive":rss_bytes(resource.getrusage(resource.RUSAGE_SELF)),
+      "prearchive_wall_seconds":time.monotonic()-start,
+      "rss_scope":"exact per-child wait4 highwater; max is not simultaneous parent+child RSS"}
+
+def main():
+    # No sys.argv or notebook-variable dependency. Fresh task cwd, explicit child argv.
+    publish=pathlib.Path.cwd().resolve();run=publish/"learned_gate_capsule_run_v1"
+    if run.exists():raise FileExistsError("create-only run directory exists; no retry")
+    if any((publish/n).exists() for n in (ARTIFACT_NAME,ARTIFACT_NAME+".partial","CAPSULE_RESULT.json","ARCHIVE_MANIFEST.json")):
+        raise FileExistsError("fixed output exists; preserve prior work")
+    run.mkdir();log=run/"WRAPPER_EVENTS.jsonl"
+    start=time.monotonic();driver_cpu=time.process_time();records=[]
+    result={"schema":"hepta.learned_gate.capsule.v1","status":"PREPARING",
+      "source_zip_sha256":SOURCE_ZIP_SHA256,"source_freeze_sha256":SOURCE_FREEZE_SHA256,
+      "intended_provider":INTENDED_PROVIDER,"original_cwd":str(publish),"work_dir":str(run),
+      "scientific_budget_seconds_shared":SCIENCE_BUDGET_SECONDS,
+      "actual_HIA_native_calls":0,"source_unmodified":None,"scientific_stages":records,
+      "driver_source_identity":"outer frozen wrapper manifest/submission digest; no notebook __file__ inference",
+      "automatic_retry":False}
+    event(log,"capsule_started",science_budget_seconds=SCIENCE_BUDGET_SECONDS)
+    try:execute_pipeline(run,publish,result,records,log,start)
+    except BaseException as exc:
+        result.update(status="FAILED_OR_INCOMPLETE_CAPSULE",exception_type=type(exc).__name__,exception=str(exc))
+        (run/"WRAPPER_EXCEPTION.txt").write_text(traceback.format_exc(),encoding="utf-8")
+        event(log,"capsule_exception",exception_type=type(exc).__name__,exception=str(exc))
+    finally:
+        try:complete_observations(run,result,records,start,driver_cpu)
+        except BaseException as exc:
+            result["final_observation_error"]=repr(exc)
+            result["status"]="FAILED_OR_INCOMPLETE_FINAL_OBSERVATION"
+        event(log,"science_sealed",status=result["status"],source_unmodified=result["source_unmodified"])
+        result["archive_accounting"]="sealed before packing; archive wall/CPU/hash in cwd final receipt and captured stdout"
+        dump(run/"CAPSULE_RESULT.json",result)
+        archive=None;archive_error=None
+        try:archive=archive_outputs(run,publish)
+        except BaseException as exc:
+            archive_error={"type":type(exc).__name__,"message":str(exc),"traceback":traceback.format_exc(),
+                           "raw_run_directory_preserved":str(run)}
+        final=dict(result);final["scientific_status"]=result["status"]
+        final["archive"]=archive;final["archive_error"]=archive_error
+        final["timing"]=dict(result.get("timing",{}))
+        final["timing"].update(capsule_wall_seconds_to_final_receipt=time.monotonic()-start,
+          driver_cpu_seconds_to_final_receipt=time.process_time()-driver_cpu,
+          driver_peak_rss_bytes=rss_bytes(resource.getrusage(resource.RUSAGE_SELF)))
+        if archive_error or (archive and (archive["inventory_mismatches"] or not archive["within_artifact_cap"])):
+            final["status"]="FAILED_OR_INCOMPLETE_ARCHIVE"
+        dump(publish/"CAPSULE_RESULT.json",final)
+        print(json.dumps({"capsule_status":final["status"],"scientific_status":final["scientific_status"],
+          "artifact":archive,"timing":final["timing"],"fit_observations":final.get("fit_observations"),
+          "archive_error":archive_error},sort_keys=True),flush=True)
+    return 0 if final["status"]=="SUCCEEDED_REFERENCE_AND_SAVED_VERIFICATION" else 1
+if __name__=="__main__":
+    capsule_exit_code=main()
+    if capsule_exit_code:raise SystemExit(capsule_exit_code)
