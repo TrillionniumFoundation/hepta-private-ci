@@ -14,7 +14,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "external_writers_20261220"))
 from contract import ARMS, BATCH, SEEDS, models, frozen, read_npz, sha, require, checkpoint
-from frozen_generator import FrozenGenerator
+from frozen_generator import FrozenGenerator, BUDGET
 from linear_actor import action_probabilities, visible_features
 from law_codec import PAYLOAD, pack, unpack
 from metrics import load_evaluator, law_metrics
@@ -48,15 +48,22 @@ def run(args):
     require(len(inputs["id"]) == 360 and np.array_equal(inputs["id"], targets["id"]),
             "Expected the complete paired 360-row previous cohort")
     evaluator = load_evaluator(prior_run / "test", prior)
-    maxima, counts = {}, {}
+    maxima, normalized_maxima, counts = {}, {}, {}
 
     def compare(name, actual, expected, exact=False):
         require(actual.shape == expected.shape, "Shape changed: " + name)
         error = float(np.max(np.abs(actual.astype(np.float64) - expected.astype(np.float64))))
-        require(np.isfinite(error) and error <= (0 if exact else ABSOLUTE_TOLERANCE),
-                "Compatibility mismatch: " + name + " error=" + repr(error))
+        scale = BUDGET if name.startswith("score::") and name.endswith("::macs") else 1
         maxima[name] = max(maxima.get(name, 0.0), error)
+        normalized_maxima[name] = max(normalized_maxima.get(name, 0.0), error / scale)
         counts[name] = counts.get(name, 0) + actual.size
+        if not (np.isfinite(error) and error / scale <= (0 if exact else ABSOLUTE_TOLERANCE)):
+            failure = ValueError("Compatibility mismatch: " + name + " error=" + repr(error))
+            failure.comparison_details = dict(failed_field=name,
+                per_field_maximum_absolute_error=maxima,
+                per_field_maximum_normalized_error=normalized_maxima,
+                compared_scalar_counts=counts, expected_mac_comparison_scale=BUDGET)
+            raise failure
 
     for seed in SEEDS:
         generator = FrozenGenerator(checkpoint(bundle, seed))
@@ -89,6 +96,9 @@ def run(args):
     require(freeze_sha == sha(HERE / "external_writers_20261220/SOURCE_FREEZE.json"), "Freeze changed")
     return dict(passed=True, input_count=360, seed_count=3, policy_count=9,
                 policy_input_pairs=9720, per_field_maximum_absolute_error=maxima,
+                per_field_maximum_normalized_error=normalized_maxima,
+                expected_mac_comparison_scale=BUDGET,
+                leaf_mac_comparison="exact integer values; only probability-weighted MAC uses budget units",
                 compared_scalar_counts=counts, absolute_tolerance=ABSOLUTE_TOLERANCE,
                 source_freeze_sha256=freeze_sha, previous_manifest_sha256=PRIOR_MANIFEST_SHA,
                 retained_output_sha256=checked, external_data_read=False, parameter_updates=0)
@@ -106,6 +116,7 @@ if __name__ == "__main__":
         result = run(args)
     except Exception as error:
         result = dict(passed=False, error_type=type(error).__name__, error=str(error), external_data_read=False)
+        result.update(getattr(error, "comparison_details", {}))
     result.update(started_utc=started, completed_utc=datetime.now(timezone.utc).isoformat(),
                   source_sha256=sha(Path(__file__)), numpy_version=np.__version__)
     (destination / "report.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
