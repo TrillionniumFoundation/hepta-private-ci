@@ -136,6 +136,8 @@ HIA product/rewrite 清单分别约 83/111 个模块，其中 78/106 被标为 c
 
 持久训练进一步审计发现底层 Store<P,W>/Profile 已共享帧、锁、同步写入及恢复；限制在上层 Raw/Strict profile 的dense head、onehot supervision、ridge求解和retention完成语义。temporal-credit需新增独立版本的typed profile并复用存储，保留旧validator/wire。详见 [A4_DURABLE_COUPLING_ZH.md](A4_DURABLE_COUPLING_ZH.md)。
 
+[来源到采用的实际调用映射](SOURCE_TO_ADOPTION_GAPS_ZH.md)进一步确认：Agentd 原本已有完成记录发布、独立selection、授权cold-start和真实head评分消费者。A4b的缺口是连接现有strict source类型及消费合同，不是从零重写发布系统。HEPTACH1与native CellHeadArtifactV1需要分别保留payload digest和共同semantic head；现有held-out helper绑定ridge fit，不能用伪造fit接temporal候选。Agentd policy消费者与population runner仍是两条类型链，下一最小切片是原完成记录到native head的明确交接及独立评价输入绑定。
+
 ## 7. 最新研究对七谱系的具体启发
 
 1. **局部向量信用。** Nature 2026 的树突教学信号实验支持研究与细胞任务作用相关的局部教学向量。[R4] Hepta 应让全局 NDU 目标通过已绑定的轨迹和局部 eligibility 作用到参数组；这不等于每个 cell 收到同一标量后独立优化就自然一致。本轮新增适配器只覆盖单个坐标，向量、多步和真实任务仍需实现。 时间信用算术正确还不能保证信用估计正确；需要分别验证 eligibility 与反馈向量是否对应真实任务中的参数贡献。
