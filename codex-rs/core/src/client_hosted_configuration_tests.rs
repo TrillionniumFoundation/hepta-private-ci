@@ -6,6 +6,7 @@ use codex_extension_api::HostedModelConfigurationOwnerV1;
 use codex_extension_api::ModelProviderPolicyContributor;
 use codex_extension_api::ModelProviderPolicyError;
 use codex_extension_api::ModelProviderPolicyFuture;
+use pretty_assertions::assert_eq;
 
 async fn built_configuration(
     client: &ModelClient,

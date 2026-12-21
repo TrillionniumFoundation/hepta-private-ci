@@ -73,7 +73,9 @@ impl ObjectiveMemorySubmissionV1 {
             self.requested_limit,
             &self.read,
         ))?;
-        Ok(codex_hepta_contracts::Sha256Digest::for_bytes(&bytes).to_string())
+        Ok(codex_hepta_contracts::Sha256Digest::for_bytes(&bytes)
+            .as_str()
+            .to_string())
     }
 }
 

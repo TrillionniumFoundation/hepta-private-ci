@@ -92,7 +92,9 @@ impl ObjectiveMemoryCandidatesV1 {
             self.requested_limit,
             self.maximum_response_bytes,
         ))?;
-        Ok(codex_hepta_contracts::Sha256Digest::for_bytes(&bytes).to_string())
+        Ok(codex_hepta_contracts::Sha256Digest::for_bytes(&bytes)
+            .as_str()
+            .to_string())
     }
 
     /// Bind every field of the candidate observation except this digest itself.
@@ -128,6 +130,8 @@ impl ObjectiveMemoryCandidatesV1 {
                 &self.candidates,
             ),
         ))?;
-        Ok(codex_hepta_contracts::Sha256Digest::for_bytes(&bytes).to_string())
+        Ok(codex_hepta_contracts::Sha256Digest::for_bytes(&bytes)
+            .as_str()
+            .to_string())
     }
 }
