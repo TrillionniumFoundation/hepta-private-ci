@@ -85,6 +85,8 @@ mod managed_token_policy;
 mod path_normalization;
 #[cfg(target_os = "windows")]
 mod process;
+#[cfg(any(target_os = "windows", test))]
+mod read_role_descriptor;
 #[cfg(target_os = "windows")]
 mod resolved_permissions;
 #[cfg(all(test, target_os = "windows"))]
