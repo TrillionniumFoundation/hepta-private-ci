@@ -528,7 +528,10 @@ impl EngramRecallReceiptV1 {
 
     fn validate_with_path_comparison(
         &self,
-        mut before: impl FnMut(&EngramActivationPathV1, &EngramActivationPathV1) -> Result<bool, EngramErrorV1>,
+        mut before: impl FnMut(
+            &EngramActivationPathV1,
+            &EngramActivationPathV1,
+        ) -> Result<bool, EngramErrorV1>,
     ) -> Result<(), EngramErrorV1> {
         if self.generation_vector_digest.is_zero() {
             return Err(EngramErrorV1::EmptyDigest("engram_generation_vector"));
@@ -769,7 +772,8 @@ pub fn settle_engram(
     #[cfg(not(feature = "hia-native"))]
     {
         settle_engram_with_path_order(cue, union, snapshot, policy, |last_paths| {
-            let path_key = |&(i, value): &(usize, FixedQ32)| (std::cmp::Reverse(abs_raw(value.raw())), i);
+            let path_key =
+                |&(i, value): &(usize, FixedQ32)| (std::cmp::Reverse(abs_raw(value.raw())), i);
             last_paths.sort_unstable_by_key(path_key);
             Ok(())
         })

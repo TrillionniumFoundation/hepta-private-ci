@@ -56,7 +56,9 @@ pub(super) fn before_with(
         return Err(EngramErrorV1::Arithmetic);
     }
     let decision = u64::from_le_bytes(
-        output[8..].try_into().map_err(|_| EngramErrorV1::Arithmetic)?,
+        output[8..]
+            .try_into()
+            .map_err(|_| EngramErrorV1::Arithmetic)?,
     );
     match decision {
         0 => Ok(false),
@@ -64,4 +66,3 @@ pub(super) fn before_with(
         _ => Err(EngramErrorV1::Arithmetic),
     }
 }
-

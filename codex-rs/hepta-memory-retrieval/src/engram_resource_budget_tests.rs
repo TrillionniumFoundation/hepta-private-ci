@@ -4,9 +4,18 @@
 use super::*;
 
 fn resource(counters: [u32; 4], settling_steps: u8) -> EngramResourceReceiptV1 {
-    let [candidate_records, expanded_nodes, traversed_synapses, active_nodes] = counters;
+    let [
+        candidate_records,
+        expanded_nodes,
+        traversed_synapses,
+        active_nodes,
+    ] = counters;
     let mut value = EngramResourceReceiptV1 {
-        candidate_records, expanded_nodes, traversed_synapses, active_nodes, settling_steps,
+        candidate_records,
+        expanded_nodes,
+        traversed_synapses,
+        active_nodes,
+        settling_steps,
         receipt_digest: Digest32::ZERO,
     };
     // The resource digest uses the original big-endian representation, not the
@@ -45,10 +54,16 @@ fn independent_budget(value: &EngramResourceReceiptV1) -> Result<(), EngramError
 fn codec_budget(value: &EngramResourceReceiptV1) -> Result<(), EngramErrorV1> {
     let expected = independent_budget(value);
     let expected_frame = [
-        1, u64::from(value.candidate_records), u64::from(value.expanded_nodes),
-        u64::from(value.traversed_synapses), u64::from(value.active_nodes),
+        1,
+        u64::from(value.candidate_records),
+        u64::from(value.expanded_nodes),
+        u64::from(value.traversed_synapses),
+        u64::from(value.active_nodes),
         u64::from(value.settling_steps),
-    ].into_iter().flat_map(u64::to_le_bytes).collect::<Vec<_>>();
+    ]
+    .into_iter()
+    .flat_map(u64::to_le_bytes)
+    .collect::<Vec<_>>();
     crate::engram::resource_budget::validate_with(value, |source, output, workspace| {
         assert_eq!(source, expected_frame);
         assert_eq!(output.len(), 16);
@@ -68,9 +83,17 @@ fn codec_budget(value: &EngramResourceReceiptV1) -> Result<(), EngramErrorV1> {
     })
 }
 
-fn fixture(node_count: usize) -> Result<
-    (MemoryCueV1, RetrievalPolicyV1, Vec<RetrievalChannelCandidateV1>,
-     EngramSnapshotV1, EngramDynamicsPolicyV1, EngramRecallReceiptV1),
+fn fixture(
+    node_count: usize,
+) -> Result<
+    (
+        MemoryCueV1,
+        RetrievalPolicyV1,
+        Vec<RetrievalChannelCandidateV1>,
+        EngramSnapshotV1,
+        EngramDynamicsPolicyV1,
+        EngramRecallReceiptV1,
+    ),
     EngramErrorV1,
 > {
     let cue = cue();
@@ -80,12 +103,21 @@ fn fixture(node_count: usize) -> Result<
     } else {
         vec![candidate(/*number*/ 1, FixedQ32::ONE.raw())]
     };
-    let nodes = (0..node_count).map(|index| node(
-        &format!("node:budget:{index}"), EngramPopulationV1::SemanticConcept,
-        vec![support(/*number*/ 1)], FixedQ32::ZERO,
-    )).collect::<Vec<_>>();
+    let nodes = (0..node_count)
+        .map(|index| {
+            node(
+                &format!("node:budget:{index}"),
+                EngramPopulationV1::SemanticConcept,
+                vec![support(/*number*/ 1)],
+                FixedQ32::ZERO,
+            )
+        })
+        .collect::<Vec<_>>();
     let snapshot = EngramSnapshotV1::new(
-        cue.snapshot_key.vector_digest, digest("resource-budget-fixture"), nodes, Vec::new(),
+        cue.snapshot_key.vector_digest,
+        digest("resource-budget-fixture"),
+        nodes,
+        Vec::new(),
     )?;
     let mut dynamics = EngramDynamicsPolicyV1::product_default()?;
     dynamics.maximum_settling_steps = 1;
@@ -99,17 +131,39 @@ fn fixture(node_count: usize) -> Result<
         generation_vector_digest: cue.snapshot_key.vector_digest,
         engram_snapshot_digest: snapshot.snapshot_digest,
         dynamics_policy_digest: dynamics.digest(),
-        active_nodes: snapshot.nodes.iter().map(|node| ActiveEngramNodeV1 {
-            node_id: node.node_id.clone(), population: node.population,
-            activation: FixedQ32::ONE, confidence: ProbabilityQ32::ONE,
-            support: vec![support(/*number*/ 1)],
-        }).collect(),
-        activation_paths: Vec::new(), contradictions: Vec::new(),
-        selected_support: if node_count == 0 { Vec::new() } else { vec![support(/*number*/ 1)] },
-        coverage: if node_count == 0 { ProbabilityQ32::ZERO } else { ProbabilityQ32::ONE },
-        confidence: if node_count == 0 { ProbabilityQ32::ZERO } else { ProbabilityQ32::ONE },
+        active_nodes: snapshot
+            .nodes
+            .iter()
+            .map(|node| ActiveEngramNodeV1 {
+                node_id: node.node_id.clone(),
+                population: node.population,
+                activation: FixedQ32::ONE,
+                confidence: ProbabilityQ32::ONE,
+                support: vec![support(/*number*/ 1)],
+            })
+            .collect(),
+        activation_paths: Vec::new(),
+        contradictions: Vec::new(),
+        selected_support: if node_count == 0 {
+            Vec::new()
+        } else {
+            vec![support(/*number*/ 1)]
+        },
+        coverage: if node_count == 0 {
+            ProbabilityQ32::ZERO
+        } else {
+            ProbabilityQ32::ONE
+        },
+        confidence: if node_count == 0 {
+            ProbabilityQ32::ZERO
+        } else {
+            ProbabilityQ32::ONE
+        },
         settling_steps: 1,
-        resources: resource([candidate_count, count, 0, count], /*settling_steps*/ 1),
+        resources: resource(
+            [candidate_count, count, 0, count],
+            /*settling_steps*/ 1,
+        ),
         receipt_digest: Digest32::ZERO,
         authority: AuthorityPosture::DENY_ALL,
     };
@@ -129,7 +183,10 @@ fn resource_budget_preserves_full_typed_frames_and_boundary_priority() {
         resource([u32::MAX; 4], /*settling_steps*/ 255),
     ];
     for count in [0, 511, 512, 513, u32::MAX] {
-        cases.push(resource([count, 4096, 131072, 448], /*settling_steps*/ 4));
+        cases.push(resource(
+            [count, 4096, 131072, 448],
+            /*settling_steps*/ 4,
+        ));
     }
     for count in [0, 1, 447, 448, 4095, 4096, 4097, u32::MAX] {
         cases.push(resource([512, count, 0, 0], /*settling_steps*/ 4));
@@ -138,8 +195,14 @@ fn resource_budget_preserves_full_typed_frames_and_boundary_priority() {
         cases.push(resource([512, 4096, 0, count], /*settling_steps*/ 4));
     }
     for expanded in [0, 1, 447, 448] {
-        cases.push(resource([512, expanded, 0, expanded], /*settling_steps*/ 4));
-        cases.push(resource([512, expanded, 0, expanded + 1], /*settling_steps*/ 4));
+        cases.push(resource(
+            [512, expanded, 0, expanded],
+            /*settling_steps*/ 4,
+        ));
+        cases.push(resource(
+            [512, expanded, 0, expanded + 1],
+            /*settling_steps*/ 4,
+        ));
     }
     for steps in 0_u8..=u8::MAX {
         cases.push(resource([512, 4096, 32768 * u32::from(steps), 448], steps));
@@ -165,34 +228,46 @@ fn resource_budget_rejects_bad_replies_without_mutating_complete_resources() {
     let value = resource([u32::MAX; 4], /*settling_steps*/ u8::MAX);
     let before = value.clone();
     for (written, version, tag) in [
-        (0_u32, 1_u64, 0_u64), (15, 1, 0), (17, 1, 0), (u32::MAX, 1, 0),
-        (u32::MAX - 1, 1, 0), (16, 0, 0), (16, 2, 0), (16, u64::MAX, 0),
-        (16, 1, 6), (16, 1, u64::MAX),
+        (0_u32, 1_u64, 0_u64),
+        (15, 1, 0),
+        (17, 1, 0),
+        (u32::MAX, 1, 0),
+        (u32::MAX - 1, 1, 0),
+        (16, 0, 0),
+        (16, 2, 0),
+        (16, u64::MAX, 0),
+        (16, 1, 6),
+        (16, 1, u64::MAX),
     ] {
-        let result = crate::engram::resource_budget::validate_with(
-            &value, |_, output, _| {
-                output[..8].copy_from_slice(&version.to_le_bytes());
-                output[8..].copy_from_slice(&tag.to_le_bytes());
-                Ok(written)
-            },
-        );
+        let result = crate::engram::resource_budget::validate_with(&value, |_, output, _| {
+            output[..8].copy_from_slice(&version.to_le_bytes());
+            output[8..].copy_from_slice(&tag.to_le_bytes());
+            Ok(written)
+        });
         assert_eq!(result, Err(EngramErrorV1::Arithmetic));
         assert_eq!(value, before);
     }
     assert_eq!(
-        crate::engram::resource_budget::validate_with(
-            &value, |_, _, _| Err(EngramErrorV1::Arithmetic),
-        ),
+        crate::engram::resource_budget::validate_with(&value, |_, _, _| Err(
+            EngramErrorV1::Arithmetic
+        ),),
         Err(EngramErrorV1::Arithmetic),
     );
     assert_eq!(value, before);
 }
 
 #[test]
-fn resource_budget_keeps_complete_settled_receipts_packets_and_real_digests() -> Result<(), EngramErrorV1> {
+fn resource_budget_keeps_complete_settled_receipts_packets_and_real_digests()
+-> Result<(), EngramErrorV1> {
     for count in [0, 1, 2] {
         let (cue, retrieval, candidates, snapshot, dynamics, expected) = fixture(count)?;
-        let original_inputs = (cue.clone(), retrieval.clone(), candidates.clone(), snapshot.clone(), dynamics.clone());
+        let original_inputs = (
+            cue.clone(),
+            retrieval.clone(),
+            candidates.clone(),
+            snapshot.clone(),
+            dynamics.clone(),
+        );
         let union = build_candidate_union(&cue, &retrieval, candidates.clone())
             .map_err(EngramErrorV1::Recall)?;
         let actual = crate::engram::settle_engram(&cue, &union, &snapshot, &dynamics)?;
@@ -201,31 +276,62 @@ fn resource_budget_keeps_complete_settled_receipts_packets_and_real_digests() ->
         actual.resources.validate()?;
         assert_eq!(codec_budget(&actual.resources), Ok(()));
         let original_packet = reference::recall_with_engram(
-            &cue, &retrieval, candidates.clone(), &snapshot, &dynamics,
+            &cue,
+            &retrieval,
+            candidates.clone(),
+            &snapshot,
+            &dynamics,
         )?;
         let packet = crate::engram::recall_with_engram(
-            &cue, &retrieval, candidates.clone(), &snapshot, &dynamics,
+            &cue,
+            &retrieval,
+            candidates.clone(),
+            &snapshot,
+            &dynamics,
         )?;
         assert_eq!(packet, original_packet);
         assert_eq!(packet.engram.as_ref(), Some(&expected));
-        assert_eq!((cue, retrieval, candidates, snapshot, dynamics), original_inputs);
+        assert_eq!(
+            (cue, retrieval, candidates, snapshot, dynamics),
+            original_inputs
+        );
     }
     Ok(())
 }
 
 #[test]
-fn resource_budget_preserves_budget_digest_and_outer_validation_error_order() -> Result<(), EngramErrorV1> {
+fn resource_budget_preserves_budget_digest_and_outer_validation_error_order()
+-> Result<(), EngramErrorV1> {
     let (_, _, _, _, _, base) = fixture(/*node_count*/ 2)?;
     base.validate()?;
     let mut earlier = base.clone();
     earlier.generation_vector_digest = Digest32::ZERO;
     earlier.resources.settling_steps = 0;
-    assert_eq!(earlier.validate(), Err(EngramErrorV1::EmptyDigest("engram_generation_vector")));
+    assert_eq!(
+        earlier.validate(),
+        Err(EngramErrorV1::EmptyDigest("engram_generation_vector"))
+    );
     for (counters, steps, expected) in [
-        ([u32::MAX; 4], 0_u8, EngramErrorV1::SettlingStepLimitExceeded),
-        ([513, u32::MAX, u32::MAX, u32::MAX], 1, EngramErrorV1::PolicyBoundExceeded),
-        ([512, 4097, u32::MAX, u32::MAX], 1, EngramErrorV1::NodeLimitExceeded),
-        ([512, 4096, u32::MAX, 449], 1, EngramErrorV1::ActiveNodeLimitExceeded),
+        (
+            [u32::MAX; 4],
+            0_u8,
+            EngramErrorV1::SettlingStepLimitExceeded,
+        ),
+        (
+            [513, u32::MAX, u32::MAX, u32::MAX],
+            1,
+            EngramErrorV1::PolicyBoundExceeded,
+        ),
+        (
+            [512, 4097, u32::MAX, u32::MAX],
+            1,
+            EngramErrorV1::NodeLimitExceeded,
+        ),
+        (
+            [512, 4096, u32::MAX, 449],
+            1,
+            EngramErrorV1::ActiveNodeLimitExceeded,
+        ),
         ([0, 0, 131073, 0], 4, EngramErrorV1::SynapseLimitExceeded),
     ] {
         let mut invalid = base.clone();
@@ -239,23 +345,38 @@ fn resource_budget_preserves_budget_digest_and_outer_validation_error_order() ->
     let mut resource_digest = base.clone();
     resource_digest.resources.receipt_digest = Digest32::ZERO;
     resource_digest.receipt_digest = Digest32::ZERO;
-    assert_eq!(resource_digest.validate(), Err(EngramErrorV1::DigestMismatch("engram_resource")));
+    assert_eq!(
+        resource_digest.validate(),
+        Err(EngramErrorV1::DigestMismatch("engram_resource"))
+    );
     let mut counts = base.clone();
     counts.resources = resource([1, 2, 0, 1], /*settling_steps*/ 1);
     counts.coverage = ProbabilityQ32::ZERO;
     counts.receipt_digest = Digest32::ZERO;
-    assert_eq!(counts.validate(), Err(EngramErrorV1::NonCanonical("engram_resources")));
+    assert_eq!(
+        counts.validate(),
+        Err(EngramErrorV1::NonCanonical("engram_resources"))
+    );
     let mut coverage = base.clone();
     coverage.coverage = ProbabilityQ32::ZERO;
     coverage.confidence = ProbabilityQ32::ZERO;
     coverage.receipt_digest = Digest32::ZERO;
-    assert_eq!(coverage.validate(), Err(EngramErrorV1::NonCanonical("engram_coverage")));
+    assert_eq!(
+        coverage.validate(),
+        Err(EngramErrorV1::NonCanonical("engram_coverage"))
+    );
     let mut confidence = base.clone();
     confidence.confidence = ProbabilityQ32::ZERO;
     confidence.receipt_digest = Digest32::ZERO;
-    assert_eq!(confidence.validate(), Err(EngramErrorV1::NonCanonical("engram_confidence")));
-    let mut recall_digest = base.clone();
+    assert_eq!(
+        confidence.validate(),
+        Err(EngramErrorV1::NonCanonical("engram_confidence"))
+    );
+    let mut recall_digest = base;
     recall_digest.receipt_digest = Digest32::ZERO;
-    assert_eq!(recall_digest.validate(), Err(EngramErrorV1::DigestMismatch("engram_recall")));
+    assert_eq!(
+        recall_digest.validate(),
+        Err(EngramErrorV1::DigestMismatch("engram_recall"))
+    );
     Ok(())
 }

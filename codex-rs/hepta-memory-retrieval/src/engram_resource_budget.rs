@@ -30,7 +30,9 @@ pub(super) fn validate_with(
         return Err(EngramErrorV1::Arithmetic);
     }
     let tag = u64::from_le_bytes(
-        output[8..].try_into().map_err(|_| EngramErrorV1::Arithmetic)?,
+        output[8..]
+            .try_into()
+            .map_err(|_| EngramErrorV1::Arithmetic)?,
     );
     match tag {
         0 => Ok(()),

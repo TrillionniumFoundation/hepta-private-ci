@@ -92,7 +92,10 @@ fn rank_inhibition_keeps_wide_usize_inputs_and_exact_zero_products() {
                 frozen_scalar_mul(value, rank),
                 "raw={raw}, rank={rank}"
             );
-            assert_eq!(crate::engram::scalar_mul(value, rank), frozen_scalar_mul(value, rank));
+            assert_eq!(
+                crate::engram::scalar_mul(value, rank),
+                frozen_scalar_mul(value, rank)
+            );
         }
     }
     assert_eq!(
@@ -114,13 +117,26 @@ fn rank_inhibition_keeps_wide_usize_inputs_and_exact_zero_products() {
 }
 
 #[test]
-fn rank_inhibition_preserves_complete_sparse_results_and_invalid_cutoffs() -> Result<(), EngramErrorV1> {
+fn rank_inhibition_preserves_complete_sparse_results_and_invalid_cutoffs()
+-> Result<(), EngramErrorV1> {
     for (count, layout, per_population, total, inhibition) in [
         (0, RankLayout::OnePopulation, 64, 448, FixedQ32::ONE.raw()),
         (1, RankLayout::OnePopulation, 64, 448, FixedQ32::ONE.raw()),
         (64, RankLayout::OnePopulation, 64, 448, 1),
-        (448, RankLayout::Interleaved, 64, 448, FixedQ32::ONE.raw() / 64),
-        (4096, RankLayout::OnePopulation, 64, 448, FixedQ32::ONE.raw()),
+        (
+            448,
+            RankLayout::Interleaved,
+            64,
+            448,
+            FixedQ32::ONE.raw() / 64,
+        ),
+        (
+            4096,
+            RankLayout::OnePopulation,
+            64,
+            448,
+            FixedQ32::ONE.raw(),
+        ),
         (4096, RankLayout::Interleaved, 64, 448, 1),
         (65, RankLayout::OnePopulation, 65, 65, 1),
         (65, RankLayout::OnePopulation, 0, 448, i64::MAX),
@@ -161,13 +177,17 @@ fn rank_inhibition_preserves_complete_sparse_results_and_invalid_cutoffs() -> Re
             Ok(())
         })?;
         assert_eq!(callback_count, 1);
-        assert_eq!(actual, expected, "count={count}, layout={layout:?}, cutoff={per_population}");
+        assert_eq!(
+            actual, expected,
+            "count={count}, layout={layout:?}, cutoff={per_population}"
+        );
     }
     Ok(())
 }
 
 #[test]
-fn rank_inhibition_preserves_policy_overflow_and_callback_error_order() -> Result<(), EngramErrorV1> {
+fn rank_inhibition_preserves_policy_overflow_and_callback_error_order() -> Result<(), EngramErrorV1>
+{
     let cue = cue();
     let union = build_candidate_union(
         &cue,
@@ -196,19 +216,18 @@ fn rank_inhibition_preserves_policy_overflow_and_callback_error_order() -> Resul
     );
 
     // Rank 2 fails in the bounded path; rank 64 fails in the preserved wide path.
-    for (count, per_population, raw_inhibition) in [
-        (3, 64, i64::MAX),
-        (65, 65, i64::MAX / 64 + 1),
-    ] {
+    for (count, per_population, raw_inhibition) in [(3, 64, i64::MAX), (65, 65, i64::MAX / 64 + 1)]
+    {
         policy.maximum_active_per_population = per_population;
         policy.lateral_inhibition = FixedQ32::from_raw(raw_inhibition);
         let nodes = &snapshot.nodes[..count];
         let raw = vec![FixedQ32::ONE; count];
         let before = vec![FixedQ32::from_raw(/*raw*/ 17); count];
         let mut expected = before.clone();
-        let expected_result = frozen_sparse_select_with(nodes, &raw, &mut expected, &policy, |_| {
-            panic!("arithmetic must reject before the original order callback")
-        });
+        let expected_result =
+            frozen_sparse_select_with(nodes, &raw, &mut expected, &policy, |_| {
+                panic!("arithmetic must reject before the original order callback")
+            });
         let mut actual = before.clone();
         let result = crate::engram::sparse_select_with(nodes, &raw, &mut actual, &policy, |_| {
             panic!("arithmetic must reject before the current order callback")
@@ -225,21 +244,26 @@ fn rank_inhibition_preserves_policy_overflow_and_callback_error_order() -> Resul
     let before = vec![FixedQ32::from_raw(/*raw*/ 17); raw.len()];
     let mut expected = before.clone();
     let mut expected_rows = Vec::new();
-    let expected_error = frozen_sparse_select_with(&snapshot.nodes, &raw, &mut expected, &policy, |rows| {
-        expected_rows = rows.to_vec();
-        rows.reverse();
-        Err(EngramErrorV1::NonCanonical("rank-order-callback"))
-    });
+    let expected_error =
+        frozen_sparse_select_with(&snapshot.nodes, &raw, &mut expected, &policy, |rows| {
+            expected_rows = rows.to_vec();
+            rows.reverse();
+            Err(EngramErrorV1::NonCanonical("rank-order-callback"))
+        });
     let mut actual = before.clone();
     let mut callback_count = 0;
-    let actual_error = crate::engram::sparse_select_with(&snapshot.nodes, &raw, &mut actual, &policy, |rows| {
-        callback_count += 1;
-        assert_eq!(&*rows, expected_rows.as_slice());
-        rows.reverse();
-        Err(EngramErrorV1::NonCanonical("rank-order-callback"))
-    });
+    let actual_error =
+        crate::engram::sparse_select_with(&snapshot.nodes, &raw, &mut actual, &policy, |rows| {
+            callback_count += 1;
+            assert_eq!(&*rows, expected_rows.as_slice());
+            rows.reverse();
+            Err(EngramErrorV1::NonCanonical("rank-order-callback"))
+        });
     assert_eq!(callback_count, 1);
-    assert_eq!(expected_error, Err(EngramErrorV1::NonCanonical("rank-order-callback")));
+    assert_eq!(
+        expected_error,
+        Err(EngramErrorV1::NonCanonical("rank-order-callback"))
+    );
     assert_eq!(actual_error, expected_error);
     assert_eq!(expected, before);
     assert_eq!(actual, before);
@@ -256,7 +280,6 @@ fn frozen_scalar_mul(value: FixedQ32, scalar: usize) -> Result<FixedQ32, EngramE
         i64::try_from(raw).map_err(|_| EngramErrorV1::Arithmetic)?,
     ))
 }
-
 
 fn frozen_sparse_select_with(
     nodes: &[EngramNodeV1],

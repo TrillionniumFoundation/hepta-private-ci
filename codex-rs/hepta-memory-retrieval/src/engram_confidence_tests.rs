@@ -12,13 +12,18 @@ fn original_raw(rows: &[ActiveEngramNodeV1]) -> Result<u64, EngramErrorV1> {
     let mut total = 0_u128;
     let mut weighted = 0_u128;
     for row in rows {
-        let activation = u128::try_from(row.activation.raw())
-            .map_err(|_| EngramErrorV1::Arithmetic)?;
-        total = total.checked_add(activation).ok_or(EngramErrorV1::Arithmetic)?;
-        weighted = weighted.checked_add(
-            activation.checked_mul(u128::from(row.confidence.raw()))
-                .ok_or(EngramErrorV1::Arithmetic)?
-        ).ok_or(EngramErrorV1::Arithmetic)?;
+        let activation =
+            u128::try_from(row.activation.raw()).map_err(|_| EngramErrorV1::Arithmetic)?;
+        total = total
+            .checked_add(activation)
+            .ok_or(EngramErrorV1::Arithmetic)?;
+        weighted = weighted
+            .checked_add(
+                activation
+                    .checked_mul(u128::from(row.confidence.raw()))
+                    .ok_or(EngramErrorV1::Arithmetic)?,
+            )
+            .ok_or(EngramErrorV1::Arithmetic)?;
     }
     if total == 0 {
         return Err(EngramErrorV1::Arithmetic);
@@ -31,15 +36,19 @@ fn original_raw(rows: &[ActiveEngramNodeV1]) -> Result<u64, EngramErrorV1> {
 }
 
 fn active_rows(pairs: &[(i64, u64)]) -> Vec<ActiveEngramNodeV1> {
-    pairs.iter().enumerate().map(|(index, &(activation, confidence))| {
-        ActiveEngramNodeV1 {
-            node_id: id(&format!("{}{index:03}", "n".repeat(/*n*/ 125))),
-            population: EngramPopulationV1::ALL[index % EngramPopulationV1::ALL.len()],
-            activation: FixedQ32::from_raw(activation),
-            confidence: ProbabilityQ32::from_raw(confidence).expect("fixture probability"),
-            support: vec![support(/*number*/ 1), support(index as u64 + 2)],
-        }
-    }).collect()
+    pairs
+        .iter()
+        .enumerate()
+        .map(|(index, &(activation, confidence))| {
+            ActiveEngramNodeV1 {
+                node_id: id(&format!("{}{index:03}", "n".repeat(/*n*/ 125))),
+                population: EngramPopulationV1::ALL[index % EngramPopulationV1::ALL.len()],
+                activation: FixedQ32::from_raw(activation),
+                confidence: ProbabilityQ32::from_raw(confidence).expect("fixture probability"),
+                support: vec![support(/*number*/ 1), support(index as u64 + 2)],
+            }
+        })
+        .collect()
 }
 
 fn source_frame(rows: &[ActiveEngramNodeV1]) -> Vec<u8> {
@@ -59,16 +68,26 @@ fn reply_frame(words: [u64; 3]) -> Vec<u8> {
 fn bounded_confidence_preserves_single_floor_and_full_integer_width() {
     let one = 1_i64 << 32;
     for pairs in [
-        Vec::new(), vec![(1, 1)], vec![(1, 1), (1, 1)],
-        vec![(one, one as u64); 2], vec![(one, (one / 2) as u64); 3],
-        vec![(1, 0), (2, 1)], vec![(one - 1, one as u64); MAX_ACTIVE_NODES],
+        Vec::new(),
+        vec![(1, 1)],
+        vec![(1, 1), (1, 1)],
+        vec![(one, one as u64); 2],
+        vec![(one, (one / 2) as u64); 3],
+        vec![(1, 0), (2, 1)],
+        vec![(one - 1, one as u64); MAX_ACTIVE_NODES],
         vec![(one, one as u64); MAX_ACTIVE_NODES],
     ] {
         let rows = active_rows(&pairs);
-        assert_eq!(confidence::probability(&rows).map(ProbabilityQ32::raw), original_raw(&rows));
+        assert_eq!(
+            confidence::probability(&rows).map(ProbabilityQ32::raw),
+            original_raw(&rows)
+        );
     }
     let low_bits = active_rows(&[(1, 1), (1, 1)]);
-    assert_eq!(confidence::probability(&low_bits).map(ProbabilityQ32::raw), Ok(1));
+    assert_eq!(
+        confidence::probability(&low_bits).map(ProbabilityQ32::raw),
+        Ok(1)
+    );
     assert_eq!(original_raw(&low_bits), Ok(1));
 }
 
@@ -76,9 +95,16 @@ fn bounded_confidence_preserves_single_floor_and_full_integer_width() {
 fn confidence_codec_preserves_complete_frames_and_every_node_payload() {
     let one = 1_i64 << 32;
     for count in [0, 1, MAX_ACTIVE_NODES] {
-        let pairs = (0..count).map(|index| {
-            [(1, 1), (2, 0), (one - 1, one as u64), (one, (one - 1) as u64)][index % 4]
-        }).collect::<Vec<_>>();
+        let pairs = (0..count)
+            .map(|index| {
+                [
+                    (1, 1),
+                    (2, 0),
+                    (one - 1, one as u64),
+                    (one, (one - 1) as u64),
+                ][index % 4]
+            })
+            .collect::<Vec<_>>();
         let rows = active_rows(&pairs);
         let before = rows.clone();
         let expected_raw = original_raw(&rows).expect("original confidence");
@@ -88,11 +114,18 @@ fn confidence_codec_preserves_complete_frames_and_every_node_payload() {
         let result = confidence::probability_with(&rows, |source, output, workspace| {
             calls.set(calls.get() + 1);
             assert_eq!(source, request);
-            assert_eq!((output.to_vec(), workspace.to_vec()), (vec![0_u8; 24], Vec::<u8>::new()));
+            assert_eq!(
+                (output.to_vec(), workspace.to_vec()),
+                (vec![0_u8; 24], Vec::<u8>::new())
+            );
             output.copy_from_slice(&reply);
             Ok(24)
-        }).map(ProbabilityQ32::raw);
-        assert_eq!((result, calls.get(), rows), (Ok(expected_raw), usize::from(count != 0), before));
+        })
+        .map(ProbabilityQ32::raw);
+        assert_eq!(
+            (result, calls.get(), rows),
+            (Ok(expected_raw), usize::from(count != 0), before)
+        );
     }
 }
 
@@ -101,9 +134,14 @@ fn confidence_codec_refuses_noncanonical_replies_and_backend_errors() {
     let rows = active_rows(&[(1, 1), (1, 1)]);
     let request = source_frame(&rows);
     for (written, words) in [
-        (0, [1, 0, 1]), (16, [1, 0, 1]), (23, [1, 0, 1]),
-        (25, [1, 0, 1]), (u32::MAX, [1, 0, 1]),
-        (24, [2, 0, 1]), (24, [1, 1, 1]), (24, [1, 0, (1_u64 << 32) + 1]),
+        (0, [1, 0, 1]),
+        (16, [1, 0, 1]),
+        (23, [1, 0, 1]),
+        (25, [1, 0, 1]),
+        (u32::MAX, [1, 0, 1]),
+        (24, [2, 0, 1]),
+        (24, [1, 1, 1]),
+        (24, [1, 0, (1_u64 << 32) + 1]),
     ] {
         let before = rows.clone();
         let reply = reply_frame(words);
@@ -114,7 +152,10 @@ fn confidence_codec_refuses_noncanonical_replies_and_backend_errors() {
             output.copy_from_slice(&reply);
             Ok(written)
         });
-        assert_eq!((result, calls.get(), rows.clone()), (Err(EngramErrorV1::Arithmetic), 1, before));
+        assert_eq!(
+            (result, calls.get(), rows.clone()),
+            (Err(EngramErrorV1::Arithmetic), 1, before)
+        );
     }
     let before = rows.clone();
     let calls = Cell::new(/*value*/ 0);
@@ -124,21 +165,33 @@ fn confidence_codec_refuses_noncanonical_replies_and_backend_errors() {
         output.copy_from_slice(&reply_frame([1, 0, 1]));
         Err(EngramErrorV1::Arithmetic)
     });
-    assert_eq!((result, calls.get(), rows), (Err(EngramErrorV1::Arithmetic), 1, before));
+    assert_eq!(
+        (result, calls.get(), rows),
+        (Err(EngramErrorV1::Arithmetic), 1, before)
+    );
 }
 
 #[test]
 fn confidence_empty_and_domain_errors_precede_every_backend_call() {
     let calls = Cell::new(/*value*/ 0);
-    assert_eq!(confidence::probability_with(&[], |_, _, _| {
-        calls.set(calls.get() + 1);
-        Err(EngramErrorV1::Arithmetic)
-    }), Ok(ProbabilityQ32::ZERO));
-    assert_eq!((confidence::probability(&[]), calls.get()), (Ok(ProbabilityQ32::ZERO), 0));
+    assert_eq!(
+        confidence::probability_with(&[], |_, _, _| {
+            calls.set(calls.get() + 1);
+            Err(EngramErrorV1::Arithmetic)
+        }),
+        Ok(ProbabilityQ32::ZERO)
+    );
+    assert_eq!(
+        (confidence::probability(&[]), calls.get()),
+        (Ok(ProbabilityQ32::ZERO), 0)
+    );
     let one = 1_i64 << 32;
     for pairs in [
-        vec![(0, 1)], vec![(-1, 1)], vec![(i64::MIN, 1)],
-        vec![(one + 1, 1)], vec![(1, 1); MAX_ACTIVE_NODES + 1],
+        vec![(0, 1)],
+        vec![(-1, 1)],
+        vec![(i64::MIN, 1)],
+        vec![(one + 1, 1)],
+        vec![(1, 1); MAX_ACTIVE_NODES + 1],
     ] {
         let rows = active_rows(&pairs);
         let before = rows.clone();
@@ -148,8 +201,14 @@ fn confidence_empty_and_domain_errors_precede_every_backend_call() {
             output.copy_from_slice(&reply_frame([1, 0, 1]));
             Ok(24)
         });
-        assert_eq!((result, calls.get(), rows.clone()), (Err(EngramErrorV1::Arithmetic), 0, before));
-        assert_eq!(confidence::probability(&rows), Err(EngramErrorV1::Arithmetic));
+        assert_eq!(
+            (result, calls.get(), rows.clone()),
+            (Err(EngramErrorV1::Arithmetic), 0, before)
+        );
+        assert_eq!(
+            confidence::probability(&rows),
+            Err(EngramErrorV1::Arithmetic)
+        );
     }
 }
 
@@ -157,20 +216,38 @@ fn confidence_empty_and_domain_errors_precede_every_backend_call() {
 fn original_confidence_retains_the_unrestricted_wide_helper_domain() {
     let one = 1_u64 << 32;
     for pairs in [
-        vec![(i64::MAX, one)], vec![(0, one), (1, 1)],
-        vec![(1, one); MAX_ACTIVE_NODES + 1], vec![(0, 0)], vec![(-1, 1)],
+        vec![(i64::MAX, one)],
+        vec![(0, one), (1, 1)],
+        vec![(1, one); MAX_ACTIVE_NODES + 1],
+        vec![(0, 0)],
+        vec![(-1, 1)],
     ] {
         let rows = active_rows(&pairs);
-        assert_eq!(crate::engram::active_confidence(&rows).map(ProbabilityQ32::raw), original_raw(&rows));
+        assert_eq!(
+            crate::engram::active_confidence(&rows).map(ProbabilityQ32::raw),
+            original_raw(&rows)
+        );
     }
     for pairs in [vec![(i64::MAX, one)], vec![(1, one); MAX_ACTIVE_NODES + 1]] {
         let rows = active_rows(&pairs);
-        assert_eq!(crate::engram::active_confidence(&rows).map(ProbabilityQ32::raw), Ok(one));
-        assert_eq!(confidence::probability(&rows), Err(EngramErrorV1::Arithmetic));
+        assert_eq!(
+            crate::engram::active_confidence(&rows).map(ProbabilityQ32::raw),
+            Ok(one)
+        );
+        assert_eq!(
+            confidence::probability(&rows),
+            Err(EngramErrorV1::Arithmetic)
+        );
     }
     let zero_weight = active_rows(&[(0, one), (1, 1)]);
-    assert_eq!(crate::engram::active_confidence(&zero_weight).map(ProbabilityQ32::raw), Ok(1));
-    assert_eq!(confidence::probability(&zero_weight), Err(EngramErrorV1::Arithmetic));
+    assert_eq!(
+        crate::engram::active_confidence(&zero_weight).map(ProbabilityQ32::raw),
+        Ok(1)
+    );
+    assert_eq!(
+        confidence::probability(&zero_weight),
+        Err(EngramErrorV1::Arithmetic)
+    );
 }
 
 struct ConfidenceFixture {
@@ -187,60 +264,108 @@ fn confidence_fixture(pairs: &[(i64, u64)]) -> ConfidenceFixture {
     let retrieval = retrieval_policy(/*maximum_results*/ 16);
     let candidates = vec![candidate(/*number*/ 1, FixedQ32::ONE.raw())];
     let union = build_candidate_union(&cue, &retrieval, candidates.clone()).expect("fixture union");
-    let nodes = pairs.iter().enumerate().map(|(index, &(activation, confidence))| {
-        let mut value = node(
-            &format!("{}{index:03}", "n".repeat(/*n*/ 125)),
-            EngramPopulationV1::ALL[index % EngramPopulationV1::ALL.len()],
-            vec![support(/*number*/ 1)],
-            FixedQ32::from_raw(FixedQ32::ONE.raw() - activation),
-        );
-        value.confidence = ProbabilityQ32::from_raw(confidence).expect("fixture confidence");
-        value
-    }).collect();
+    let nodes = pairs
+        .iter()
+        .enumerate()
+        .map(|(index, &(activation, confidence))| {
+            let mut value = node(
+                &format!("{}{index:03}", "n".repeat(/*n*/ 125)),
+                EngramPopulationV1::ALL[index % EngramPopulationV1::ALL.len()],
+                vec![support(/*number*/ 1)],
+                FixedQ32::from_raw(FixedQ32::ONE.raw() - activation),
+            );
+            value.confidence = ProbabilityQ32::from_raw(confidence).expect("fixture confidence");
+            value
+        })
+        .collect();
     let snapshot = EngramSnapshotV1::new(
-        cue.snapshot_key.vector_digest, digest("exact-wide-confidence"), nodes, Vec::new(),
-    ).expect("fixture snapshot");
+        cue.snapshot_key.vector_digest,
+        digest("exact-wide-confidence"),
+        nodes,
+        Vec::new(),
+    )
+    .expect("fixture snapshot");
     let mut policy = EngramDynamicsPolicyV1::product_default().expect("fixture policy");
     policy.maximum_settling_steps = 1;
     policy.maximum_graph_hops = 0;
     policy.leak = FixedQ32::ZERO;
     policy.lateral_inhibition = FixedQ32::ZERO;
     policy.minimum_activation = FixedQ32::ZERO;
-    ConfidenceFixture { cue, retrieval, candidates, union, snapshot, policy }
+    ConfidenceFixture {
+        cue,
+        retrieval,
+        candidates,
+        union,
+        snapshot,
+        policy,
+    }
 }
 
 #[test]
 fn confidence_preserves_complete_original_receipts_and_recall_packets() {
     let one = 1_i64 << 32;
     for pairs in [
-        Vec::new(), vec![(1, 1)], vec![(1, 1), (1, 1)],
-        vec![(one, one as u64); 2], vec![(one, (one / 2) as u64); 3],
+        Vec::new(),
+        vec![(1, 1)],
+        vec![(1, 1), (1, 1)],
+        vec![(one, one as u64); 2],
+        vec![(one, (one / 2) as u64); 3],
         vec![(1, 0), (2, 1)],
-        (0..MAX_ACTIVE_NODES).map(|index| {
-            [(1, 1), (2, 0), (one - 1, one as u64), (one, (one - 1) as u64)][index % 4]
-        }).collect(),
+        (0..MAX_ACTIVE_NODES)
+            .map(|index| {
+                [
+                    (1, 1),
+                    (2, 0),
+                    (one - 1, one as u64),
+                    (one, (one - 1) as u64),
+                ][index % 4]
+            })
+            .collect(),
     ] {
         let fixture = confidence_fixture(&pairs);
-        let before = (fixture.union.clone(), fixture.snapshot.clone(), fixture.policy.clone());
+        let before = (
+            fixture.union.clone(),
+            fixture.snapshot.clone(),
+            fixture.policy.clone(),
+        );
         // The frozen reference still ends in production receipt validation.
         // The numeric expectation below is independent, and both full results
         // must succeed; two shared failures cannot satisfy these comparisons.
         let expected = reference::settle_engram(
-            &fixture.cue, &fixture.union, &fixture.snapshot, &fixture.policy,
-        ).expect("original settling succeeds");
+            &fixture.cue,
+            &fixture.union,
+            &fixture.snapshot,
+            &fixture.policy,
+        )
+        .expect("original settling succeeds");
         let receipt = settle_engram(
-            &fixture.cue, &fixture.union, &fixture.snapshot, &fixture.policy,
-        ).expect("current settling succeeds");
+            &fixture.cue,
+            &fixture.union,
+            &fixture.snapshot,
+            &fixture.policy,
+        )
+        .expect("current settling succeeds");
         let raw = original_raw(&active_rows(&pairs)).expect("independent full weighted sum");
-        assert_eq!((expected.confidence.raw(), receipt.confidence.raw()), (raw, raw));
+        assert_eq!(
+            (expected.confidence.raw(), receipt.confidence.raw()),
+            (raw, raw)
+        );
         let expected_packet = reference::recall_with_engram(
-            &fixture.cue, &fixture.retrieval, fixture.candidates.clone(),
-            &fixture.snapshot, &fixture.policy,
-        ).expect("original recall succeeds");
+            &fixture.cue,
+            &fixture.retrieval,
+            fixture.candidates.clone(),
+            &fixture.snapshot,
+            &fixture.policy,
+        )
+        .expect("original recall succeeds");
         let packet = recall_with_engram(
-            &fixture.cue, &fixture.retrieval, fixture.candidates,
-            &fixture.snapshot, &fixture.policy,
-        ).expect("current recall succeeds");
+            &fixture.cue,
+            &fixture.retrieval,
+            fixture.candidates,
+            &fixture.snapshot,
+            &fixture.policy,
+        )
+        .expect("current recall succeeds");
         assert_eq!((receipt, packet), (expected, expected_packet));
         assert_eq!((fixture.union, fixture.snapshot, fixture.policy), before);
     }
@@ -248,24 +373,39 @@ fn confidence_preserves_complete_original_receipts_and_recall_packets() {
 
 fn handwritten_low_bit_receipt(fixture: &ConfidenceFixture) -> EngramRecallReceiptV1 {
     let mut resources = EngramResourceReceiptV1 {
-        candidate_records: 1, expanded_nodes: 2, traversed_synapses: 0,
-        active_nodes: 2, settling_steps: 1, receipt_digest: Digest32::ZERO,
+        candidate_records: 1,
+        expanded_nodes: 2,
+        traversed_synapses: 0,
+        active_nodes: 2,
+        settling_steps: 1,
+        receipt_digest: Digest32::ZERO,
     };
     resources.receipt_digest = resources.compute_digest();
-    let active_nodes = fixture.snapshot.nodes.iter().map(|node| ActiveEngramNodeV1 {
-        node_id: node.node_id.clone(), population: node.population,
-        activation: FixedQ32::from_raw(/*raw*/ 1),
-        confidence: ProbabilityQ32::from_raw(/*raw*/ 1).expect("one raw confidence"),
-        support: vec![support(/*number*/ 1)],
-    }).collect();
+    let active_nodes = fixture
+        .snapshot
+        .nodes
+        .iter()
+        .map(|node| ActiveEngramNodeV1 {
+            node_id: node.node_id.clone(),
+            population: node.population,
+            activation: FixedQ32::from_raw(/*raw*/ 1),
+            confidence: ProbabilityQ32::from_raw(/*raw*/ 1).expect("one raw confidence"),
+            support: vec![support(/*number*/ 1)],
+        })
+        .collect();
     let mut receipt = EngramRecallReceiptV1 {
         generation_vector_digest: fixture.cue.snapshot_key.vector_digest,
         engram_snapshot_digest: fixture.snapshot.snapshot_digest,
-        dynamics_policy_digest: fixture.policy.digest(), active_nodes,
-        activation_paths: Vec::new(), contradictions: Vec::new(),
-        selected_support: vec![support(/*number*/ 1)], coverage: ProbabilityQ32::ONE,
+        dynamics_policy_digest: fixture.policy.digest(),
+        active_nodes,
+        activation_paths: Vec::new(),
+        contradictions: Vec::new(),
+        selected_support: vec![support(/*number*/ 1)],
+        coverage: ProbabilityQ32::ONE,
         confidence: ProbabilityQ32::from_raw(/*raw*/ 1).expect("exact 2 / 2 raw confidence"),
-        settling_steps: 1, resources, receipt_digest: Digest32::ZERO,
+        settling_steps: 1,
+        resources,
+        receipt_digest: Digest32::ZERO,
         authority: AuthorityPosture::DENY_ALL,
     };
     receipt.receipt_digest = receipt.compute_receipt_digest();
@@ -277,9 +417,15 @@ fn confidence_low_bits_match_a_complete_handwritten_receipt() {
     let fixture = confidence_fixture(&[(1, 1), (1, 1)]);
     let expected = handwritten_low_bit_receipt(&fixture);
     assert_eq!(expected.validate(), Ok(()));
-    assert_eq!(settle_engram(
-        &fixture.cue, &fixture.union, &fixture.snapshot, &fixture.policy,
-    ), Ok(expected));
+    assert_eq!(
+        settle_engram(
+            &fixture.cue,
+            &fixture.union,
+            &fixture.snapshot,
+            &fixture.policy,
+        ),
+        Ok(expected)
+    );
 }
 
 #[test]
@@ -303,10 +449,22 @@ fn confidence_validation_preserves_earlier_fields_and_late_digest_priority() {
     let mut digest_last = valid;
     digest_last.receipt_digest = Digest32::ZERO;
     for (receipt, error) in [
-        (digest_first, EngramErrorV1::EmptyDigest("engram_generation_vector")),
-        (activation_first, EngramErrorV1::ScoreOutOfRange("active_node_activation")),
-        (coverage_first, EngramErrorV1::NonCanonical("engram_coverage")),
-        (confidence_first, EngramErrorV1::NonCanonical("engram_confidence")),
+        (
+            digest_first,
+            EngramErrorV1::EmptyDigest("engram_generation_vector"),
+        ),
+        (
+            activation_first,
+            EngramErrorV1::ScoreOutOfRange("active_node_activation"),
+        ),
+        (
+            coverage_first,
+            EngramErrorV1::NonCanonical("engram_coverage"),
+        ),
+        (
+            confidence_first,
+            EngramErrorV1::NonCanonical("engram_confidence"),
+        ),
         (digest_last, EngramErrorV1::DigestMismatch("engram_recall")),
     ] {
         let before = receipt.clone();

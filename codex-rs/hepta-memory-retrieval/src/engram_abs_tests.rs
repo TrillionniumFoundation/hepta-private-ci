@@ -59,21 +59,36 @@ fn absolute_value_matches_frozen_and_wide_oracles_across_i64_patterns() {
         let value = FixedQ32::from_raw(raw);
         let expected = raw_absolute(raw).map(FixedQ32::from_raw);
         assert_eq!(frozen_abs_fixed(value), expected, "frozen raw={raw}");
-        assert_eq!(crate::engram::abs_fixed(value), expected, "actual raw={raw}");
+        assert_eq!(
+            crate::engram::abs_fixed(value),
+            expected,
+            "actual raw={raw}"
+        );
     }
 }
 
 #[test]
 fn contribution_preserves_raw_magnitude_sign_and_overflow_order() {
     let words = [
-        i64::MIN, i64::MIN + 1, -FixedQ32::ONE.raw(), -1, 0, 1,
-        FixedQ32::ONE.raw(), i64::MAX - 1, i64::MAX,
+        i64::MIN,
+        i64::MIN + 1,
+        -FixedQ32::ONE.raw(),
+        -1,
+        0,
+        1,
+        FixedQ32::ONE.raw(),
+        i64::MAX - 1,
+        i64::MAX,
     ];
     let relations = [
-        SynapseRelationV1::Associative, SynapseRelationV1::Temporal,
-        SynapseRelationV1::Causal, SynapseRelationV1::Procedural,
-        SynapseRelationV1::Predictive, SynapseRelationV1::Supports,
-        SynapseRelationV1::Inhibitory, SynapseRelationV1::Contradicts,
+        SynapseRelationV1::Associative,
+        SynapseRelationV1::Temporal,
+        SynapseRelationV1::Causal,
+        SynapseRelationV1::Procedural,
+        SynapseRelationV1::Predictive,
+        SynapseRelationV1::Supports,
+        SynapseRelationV1::Inhibitory,
+        SynapseRelationV1::Contradicts,
     ];
     for source in words {
         for weight in words {
@@ -274,11 +289,15 @@ fn receipt_keeps_endpoint_magnitude_sign_and_late_digest_error_priority() {
         receipt.activation_paths[0].contribution = FixedQ32::from_raw(raw);
         receipt.receipt_digest = receipt.compute_receipt_digest();
         let expected = if raw == 0 {
-            Err(EngramErrorV1::ScoreOutOfRange("activation_path_contribution"))
+            Err(EngramErrorV1::ScoreOutOfRange(
+                "activation_path_contribution",
+            ))
         } else {
             raw_absolute(raw).and_then(|magnitude| {
                 if magnitude > FixedQ32::ONE.raw() {
-                    Err(EngramErrorV1::ScoreOutOfRange("activation_path_contribution"))
+                    Err(EngramErrorV1::ScoreOutOfRange(
+                        "activation_path_contribution",
+                    ))
                 } else {
                     Ok(())
                 }
@@ -289,7 +308,10 @@ fn receipt_keeps_endpoint_magnitude_sign_and_late_digest_error_priority() {
     let mut missing = base.clone();
     missing.activation_paths[0].source_node_id = id("abs:missing");
     missing.activation_paths[0].contribution = FixedQ32::from_raw(i64::MIN);
-    assert_eq!(missing.validate(), Err(EngramErrorV1::MissingSynapseEndpoint));
+    assert_eq!(
+        missing.validate(),
+        Err(EngramErrorV1::MissingSynapseEndpoint)
+    );
 
     let mut sign = base.clone();
     sign.activation_paths[0].relation = SynapseRelationV1::Inhibitory;

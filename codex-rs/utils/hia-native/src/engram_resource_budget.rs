@@ -18,5 +18,10 @@ pub fn memory_engram_resource_budget(
     output: &mut [u8],
     workspace: &mut [u8],
 ) -> Result<u32, NativeAbiError> {
-    borrowed::invoke(codex_hia_memory_engram_resource_budget, source, output, workspace)
+    borrowed::invoke(
+        codex_hia_memory_engram_resource_budget,
+        source,
+        output,
+        workspace,
+    )
 }
