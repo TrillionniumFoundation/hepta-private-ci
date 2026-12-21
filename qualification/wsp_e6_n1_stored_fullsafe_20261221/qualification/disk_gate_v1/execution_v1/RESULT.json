@@ -1,0 +1,192 @@
+{
+  "Actor_calls": 0,
+  "DP_calls": 0,
+  "actual_parameter_operations": 0,
+  "actual_scientific_inputs_read": 0,
+  "case_count": 9,
+  "cases": [
+    {
+      "accepted": false,
+      "name": "one_byte_below",
+      "passed": true
+    },
+    {
+      "accepted": true,
+      "name": "exact_threshold",
+      "observed": {
+        "available_bytes": 134217728,
+        "directory": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/qualification/disk_gate_v1/execution_v1",
+        "minimum_bytes": 134217728
+      },
+      "passed": true
+    },
+    {
+      "accepted": true,
+      "name": "one_byte_above",
+      "observed": {
+        "available_bytes": 134217729,
+        "directory": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/qualification/disk_gate_v1/execution_v1",
+        "minimum_bytes": 134217728
+      },
+      "passed": true
+    },
+    {
+      "accepted": true,
+      "name": "block_units",
+      "observed": {
+        "available_bytes": 134217728,
+        "directory": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/qualification/disk_gate_v1/execution_v1",
+        "minimum_bytes": 134217728
+      },
+      "passed": true
+    },
+    {
+      "name": "invalid_minimum",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "invalid_minimum",
+      "passed": true,
+      "value": 0
+    },
+    {
+      "name": "invalid_minimum",
+      "passed": true,
+      "value": -1
+    },
+    {
+      "name": "statvfs_error_propagates",
+      "passed": true
+    },
+    {
+      "child_launches": 0,
+      "claim_exists": false,
+      "exception": "prelaunch free-space gate: available=134217727 required=134217728",
+      "name": "real_entry_low_space_before_output_claim_or_child",
+      "output_exists": false,
+      "passed": true
+    }
+  ],
+  "child_processes": 0,
+  "cpu_seconds_before_final_write": 0.014593233000000011,
+  "head_calls": 0,
+  "key": "wsp4f65-n2-prelaunch-space-functional-20261221-v1",
+  "native_calls": 0,
+  "solver_calls": 0,
+  "source_pins": [
+    {
+      "bytes": 4225,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/actual_inputs.py",
+      "sha256": "a66afd4c1c52b08c2cc2b514696c0082bd3495f44c7e110f9e2d363a16438683"
+    },
+    {
+      "bytes": 2774,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/actual_wire.py",
+      "sha256": "bb6556e43fc57c3c0183fb8c887ad3f24f94aab2b8df4dd59ceb5116b5b3451f"
+    },
+    {
+      "bytes": 8261,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/admit_inputs.py",
+      "sha256": "0bed3cae20525c4489bde34a0e10151d610ee447a581c104a32a1116de8b8674"
+    },
+    {
+      "bytes": 1037,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/box_layout.py",
+      "sha256": "1125bb5342a20368c258941a91e8e30f75cbce4a1c350e669b2194101195eed5"
+    },
+    {
+      "bytes": 5152,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/box_reference.py",
+      "sha256": "c6c0339d45030ce146b5df3fe698a140567be229b665f46d8b755fad1d698778"
+    },
+    {
+      "bytes": 8557,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/check_stored_point.py",
+      "sha256": "aff52dfec199bf985f447c4250a21b3349b97b29a248846335d6799f75810d40"
+    },
+    {
+      "bytes": 1539,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/durable.py",
+      "sha256": "0d12088207208ad935b0054ebac50f2a92f4244249df1e2b269ac88c09d5b2ca"
+    },
+    {
+      "bytes": 4479,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/exact_shared_final.py",
+      "sha256": "6000ae39130c69091791840bd040e4181636512cff2d6943f3db27400268595e"
+    },
+    {
+      "bytes": 5156,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/f32_box_projection.py",
+      "sha256": "377ad1672e4fc7ad73601771e98c8fd8b8b2664a44c0043b33d92df06d2fab3b"
+    },
+    {
+      "bytes": 8400,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/integer_head.py",
+      "sha256": "981c47a22d40c41e456b6bba71c183882366b1afc274f1442d27bea0c2189691"
+    },
+    {
+      "bytes": 2565,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/io_support.py",
+      "sha256": "5d0fa5342ee20e04feefdc7343128314e0524554b299a6e5aa91dee9b0881d98"
+    },
+    {
+      "bytes": 12201,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/load_shared_problem.py",
+      "sha256": "863373959bb6c9da28b7eb0ce74026c7f78f7c4bdcb54a56cb1cec8147c3c524"
+    },
+    {
+      "bytes": 6370,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/native_driver.py",
+      "sha256": "92726fc08aa014ad5cad0049324391da2bb4467c929ab6a0be0889d6e6955530"
+    },
+    {
+      "bytes": 5802,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/native_stage.py",
+      "sha256": "ea7092b20f1171bd47becb4d4310fac6c881e3db8f9546b3f41a6f0e8b714053"
+    },
+    {
+      "bytes": 761,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/r4_layout.py",
+      "sha256": "dc20c3388d0ff0bc22a9d6f91d8a5308a14438358e93f63ef0ca96d494db1c09"
+    },
+    {
+      "bytes": 8403,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/result_contract.py",
+      "sha256": "5b5f46d328fd7b56a35fd4242c8b2fcf39291cae70585dd8e8ad5af10f46cb84"
+    },
+    {
+      "bytes": 9806,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/run_scientific_once.py",
+      "sha256": "b2a8fb2e12744065e05765eeedcfa367f145f555e3030703636198d79ff039e6"
+    },
+    {
+      "bytes": 8464,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/shared_q147_codec.py",
+      "sha256": "5f70e6e08ac388a7e93ad5d25d0cc69eb0d70167bdac982f506d64828947c8bc"
+    },
+    {
+      "bytes": 10222,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/shared_rows.py",
+      "sha256": "c319a8bbf5388ef019442320909c32244d3a3a7cb26ce1f0226ac8bf36532314"
+    },
+    {
+      "bytes": 3483,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/stored_model.py",
+      "sha256": "46ece92dfa9d5051f921afadcd535e2d630770dac9d6f89899a11c8291249cda"
+    },
+    {
+      "bytes": 5154,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/source/target_rows.py",
+      "sha256": "654a8e38dad701216f4ab88a03bc9980b8bd5c6844ed7c51577a01a25eebe8fa"
+    },
+    {
+      "bytes": 4399,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_n1_storage_preparation/qualification/disk_gate_v1/qualify_space_once.py",
+      "sha256": "a11cc9a20dbb912153e9ffde9d423c4752bb1823d007cfd710da577797989475"
+    }
+  ],
+  "status": "PASS",
+  "synthetic_metadata_protocols": 1,
+  "wall_seconds_before_final_write": 0.02105176199984271
+}
