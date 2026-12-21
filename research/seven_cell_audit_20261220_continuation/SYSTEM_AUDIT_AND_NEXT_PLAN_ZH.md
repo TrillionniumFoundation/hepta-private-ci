@@ -220,7 +220,7 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 真实量化loss与连续shadow loss分开记录；范围检查、两阶段VJP舍入、共享累加和参数量化都进入误差预算。15项非法输入与2项域外候选保持全部buffer无写。四模块构建wall0.243667956s；验证进程wall0.028486367s，359入口累计0.000395490s含ctypes，均为本次成本记录，不是速度比较。
 
-完整ZIP为2,867,485 bytes，363个payload加内嵌manifest，SHA-256 f154324dd7dc690ee22d1230efa6a8d10afb2f53756f14a1a218caf68e5be1c3。保留实际编译器、四模块、全部before/after及32轮精确轨迹。执行前已修正JSON经JavaScript Number往返造成的精度错误，原被拒设计留存；执行使用字符串有理数与向上舍入显示。该结果关闭固定有界线性组件的原生学习路径，真实任务泛化、全部kernel参数学习和durable adoption仍另行验收。
+完整ZIP为2,867,485 bytes，363个payload加内嵌manifest，SHA-256 f154324dd7dc690ee22d1230efa6a8d10afb2f53756f14a1a218caf68e5be1c3。保留实际编译器、四模块、全部before/after及32轮精确轨迹。执行前已修正JSON经JavaScript Number往返造成的精度错误，原被拒设计留存；执行使用字符串有理数与向上舍入显示。该结果关闭固定有界线性组件的原生学习路径，真实任务泛化、全部kernel参数学习和durable adoption仍另行验收。 [独立只读复核](audit_20261220/shared_drive_native_independent_review/REVIEW_ZH.md)已核对359次调用/718事件、325次科学调用的真实bytes链、全部32轮精确Fraction记录，以及363份ZIP payload；未新增native调用。
 
 ### scalar 时间信用到真实产品 head
 
