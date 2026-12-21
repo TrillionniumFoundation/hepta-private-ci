@@ -1,6 +1,22 @@
 // Admission for the explicitly bootstrapped FD/launcher ELF auxiliaries.
 // These records bind captured bytes and checked repository source. They do not
 // authenticate receipts against an owner who can replace the entire build.
+fn hia_remainder_producer_schema(report: &str) -> &'static str {
+    if report
+        .lines()
+        .any(|line| line.starts_with("  \"source_package_framing\":"))
+    {
+        hia_archive_expect(
+            report,
+            "source_package_framing",
+            "\"native-hia-source-package-layout-v1\"",
+        );
+        "\"codex.hia.native-source-producer.v6\""
+    } else {
+        "\"codex.hia.native-source-producer.v5\""
+    }
+}
+
 fn hia_admit_elf_remainders(
     root: &std::path::Path,
     dir: &std::path::Path,
@@ -565,7 +581,7 @@ fn hia_remainder_operation(
             &hia_json_hash(report, "native_producer_receipt_sha256"),
         );
         for (key, expected) in [
-            ("schema", "\"codex.hia.native-source-producer.v5\""),
+            ("schema", hia_remainder_producer_schema(report)),
             ("startup_object_backend", "\"native-hia-elf-remainders-v1\""),
             ("runtime_startup_assembler", "false"),
             ("startup_commands", "[]"),
@@ -638,11 +654,7 @@ fn hia_remainder_operation(
             &dir.join("native-producer/producer-receipt.json"),
             &hia_json_hash(report, "native_producer_receipt_sha256"),
         );
-        hia_archive_expect(
-            &producer,
-            "schema",
-            "\"codex.hia.native-source-producer.v5\"",
-        );
+        hia_archive_expect(&producer, "schema", hia_remainder_producer_schema(report));
         hia_archive_expect(
             &producer,
             "startup_text_backend",
@@ -1141,11 +1153,7 @@ fn hia_remainder_entry_packing(
         &dir.join("native-producer/producer-receipt.json"),
         &hia_json_hash(report, "native_producer_receipt_sha256"),
     );
-    hia_archive_expect(
-        &producer,
-        "schema",
-        "\"codex.hia.native-source-producer.v5\"",
-    );
+    hia_archive_expect(&producer, "schema", hia_remainder_producer_schema(report));
     hia_archive_expect(
         &producer,
         "entry_packing_backend",
