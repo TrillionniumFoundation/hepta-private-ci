@@ -1046,3 +1046,16 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
 
 #[path = "native_turn_capture_tests.rs"]
 mod capture_tests;
+
+fn observe_bound_for_test(
+    observation: &mut NativeTurnObservation,
+    output: &mut NativeRunOutput,
+    notification: ServerNotification,
+) -> std::result::Result<bool, String> {
+    observation.observe_event(output, &observed(notification))
+}
+
+#[path = "native_app_server_observation_tests.rs"]
+mod observation_tests;
+#[path = "native_output_tests.rs"]
+mod output_tests;
