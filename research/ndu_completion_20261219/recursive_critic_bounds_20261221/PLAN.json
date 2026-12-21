@@ -1,0 +1,197 @@
+{
+  "schema": "hepta.ndu.recursive-critic-bounds.plan.v1",
+  "status": "source_only_not_executed",
+  "purpose": "Deterministic value/parameter-gradient error propagation and sufficient one-step improvement in explicitly finite mathematical fixtures.",
+  "runtime_candidate": {
+    "host": "rog",
+    "python": "3.14.4",
+    "interpreter_sha256_observed": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "fresh_binding_required": true,
+    "scientific_dependencies": "Python standard library fractions only; exact complete dependency closure to be frozen with future checker."
+  },
+  "arithmetic": {
+    "kind": "Fraction",
+    "parameter_dimension": 1,
+    "theta": [
+      "1/4",
+      "1/2",
+      "3/4"
+    ],
+    "phi": "1/2",
+    "entropic_log_series_terms": 32,
+    "floating_tolerance": null
+  },
+  "predecessor": {
+    "path": "../recursive_reach_adjoint_20261221/finite_oracle.py",
+    "bytes": 3326,
+    "sha256": "cc70d23bcc9b64b73c345d439b0033abe397e30cc4c985ca77aac5acf7030c75",
+    "planned_reference_calls": 18,
+    "read_only": true
+  },
+  "groups": {
+    "T": {
+      "cases": 18,
+      "named_assertions_per_case": 7,
+      "named_assertions": 126,
+      "node_records": 126,
+      "profiles": [
+        "affine",
+        "entropic",
+        "implicit"
+      ],
+      "delta": [
+        "1/16",
+        "1/8"
+      ],
+      "height_edges": 3,
+      "nodes_per_case": 7,
+      "sign_rule": "(-1)^rank, zero-based rank in lexicographic tuple order",
+      "constants": {
+        "affine": {
+          "kappa": "32/33",
+          "Lk": "1/3",
+          "Lalpha": "0"
+        },
+        "entropic": {
+          "kappa": "1",
+          "Lk": "2/9",
+          "Lalpha": "1"
+        },
+        "implicit": {
+          "kappa": "8",
+          "Lk": "76/21",
+          "Lalpha": "3/14",
+          "child_domain": [
+            "0",
+            "32"
+          ]
+        }
+      }
+    },
+    "H": {
+      "cases": 9,
+      "named_assertions": 108,
+      "direction_records": 48,
+      "tilted_probabilities": [
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ],
+        [
+          "1/4",
+          "1/4",
+          "1/2"
+        ]
+      ],
+      "risk": [
+        "1/2",
+        "1",
+        "2"
+      ],
+      "direction_rule": "All signs in {-1,+1}^child_count",
+      "direction_assertions": 96,
+      "mass_assertions": 9,
+      "balanced_sharp_assertions": 3
+    },
+    "N": {
+      "cases": 4,
+      "named_assertions": 8,
+      "epsilon": [
+        "1/2",
+        "1/4",
+        "1/8"
+      ],
+      "missing_value_coupling_cases": 1,
+      "trigonometric_evaluations": 0
+    },
+    "U": {
+      "cases": 31,
+      "named_assertions_per_case": 4,
+      "named_assertions": 124,
+      "update_records": 31,
+      "objective": "J(w)=-(w-1/2)^2/2",
+      "L": "1",
+      "initial_w": "0",
+      "gradient_error": [
+        "-3/4",
+        "-1/4",
+        "0",
+        "1/4",
+        "3/4"
+      ],
+      "eta": [
+        "1/2",
+        "1",
+        "3/2"
+      ],
+      "modes": [
+        "unconstrained",
+        "projected_interval"
+      ],
+      "projected_interval": [
+        "-1/4",
+        "1/4"
+      ],
+      "extra_zero_step": {
+        "w": "1/4",
+        "ghat": "1/4",
+        "E": "0",
+        "eta": "1"
+      },
+      "analytical_expected": {
+        "accepted_strict_positive": 15,
+        "accepted_zero_step": 1,
+        "rejected": 15,
+        "actual_negative_gain": 9,
+        "positive_gain_rejected": 6
+      }
+    }
+  },
+  "totals": {
+    "cases": 62,
+    "named_math_assertions": 366,
+    "node_records": 126,
+    "direction_records": 48,
+    "counterexample_records": 4,
+    "update_records": 31,
+    "model_calls": 0,
+    "model_paths": 0,
+    "training_updates": 0,
+    "new_data_rows": 0,
+    "native_calls": 0,
+    "torch_calls": 0,
+    "numpy_calls": 0
+  },
+  "ownership_candidate": {
+    "inner_wait_seconds": 180,
+    "supervisor_seconds": 300,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10,
+    "fresh_output_directory": true,
+    "first_failure_stop": true,
+    "automatic_retry": false,
+    "actual_wait_required": true,
+    "tool_terminal_and_complete_streams_required": true
+  },
+  "required_future_gates": [
+    "Write finite checker and ownership sources",
+    "Static review and exact source/dependency freeze",
+    "Root publication and byte readback",
+    "Separate explicit unique execution authorization",
+    "Complete actual process and tool receipts",
+    "Independent saved-result audit"
+  ],
+  "scope_exclusions": [
+    "No learned-critic training",
+    "No real multimodal model inference",
+    "No claim of global residual coverage from a sampled trajectory",
+    "No claim of unbiased random critic substitution",
+    "No MLMC experiment",
+    "No global optimization or speed claim"
+  ]
+}
