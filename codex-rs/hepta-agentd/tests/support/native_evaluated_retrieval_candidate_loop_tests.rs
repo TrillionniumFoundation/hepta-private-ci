@@ -33,6 +33,10 @@ use crate::response;
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn publicly_evaluated_ranker_reaches_context_output_learning_and_next_candidate()
 -> TestResult<()> {
+    tokio::task::LocalSet::new().run_until(run_fixture()).await
+}
+
+async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let mut host =
         host::DriverHost::start_with_evaluated_ranker(&server.uri(), evaluated_ranker::prepare)

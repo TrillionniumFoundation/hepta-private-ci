@@ -359,6 +359,10 @@ async fn mount_choice(
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn same_query_memory_choices_reach_physical_learning_actual_evaluation_and_cold_selected_rank()
 -> TestResult<()> {
+    tokio::task::LocalSet::new().run_until(run_fixture()).await
+}
+
+async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let mut host =
         host::DriverHost::start_with_context_action_ranker(&server.uri(), seed::prepare).await?;
@@ -727,5 +731,5 @@ async fn same_query_memory_choices_reach_physical_learning_actual_evaluation_and
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 #[ignore = "spawned exactly by the physical same-domain parent with host-owned pins"]
 async fn cold_child_reopens_admitted_host_and_revalidates_original_selection() -> TestResult<()> {
-    cold::child().await
+    tokio::task::LocalSet::new().run_until(cold::child()).await
 }
