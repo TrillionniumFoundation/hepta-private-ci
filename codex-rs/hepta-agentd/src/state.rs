@@ -32,6 +32,8 @@ mod control;
 
 #[path = "state_memory_request.rs"]
 mod memory_request;
+#[path = "state_objective_candidates.rs"]
+mod objective_candidates;
 
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
@@ -53,6 +55,8 @@ pub(crate) struct AgentdState {
     pub(crate) automation_effect:
         std::sync::OnceLock<Arc<crate::automation_effect_host::AgentdAutomationEffectHost>>,
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
+    #[cfg(test)]
+    pub(crate) objective_candidates_after_observation: Mutex<Option<Box<dyn FnOnce() + Send>>>,
     pub(crate) objective_runtime:
         std::sync::OnceLock<Arc<crate::objective_runtime::ObjectiveRuntimeHost>>,
     plasticity_runtime: std::sync::OnceLock<
@@ -203,6 +207,8 @@ impl AgentdState {
             automation_effect: std::sync::OnceLock::new(),
             objective_runtime: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
+            #[cfg(test)]
+            objective_candidates_after_observation: Mutex::new(None),
             cognitive_ranker: std::sync::OnceLock::new(),
             production_writer: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),

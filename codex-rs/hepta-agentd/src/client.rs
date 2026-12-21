@@ -47,6 +47,8 @@ use crate::SessionIngress;
 
 #[path = "client_memory_request.rs"]
 mod memory_request;
+#[path = "client_objective_candidates.rs"]
+mod objective_candidates;
 
 pub struct AgentdClient {
     socket_path: PathBuf,

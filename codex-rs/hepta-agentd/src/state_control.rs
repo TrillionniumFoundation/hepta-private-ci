@@ -147,6 +147,16 @@ impl AgentdState {
                         .map_err(AgentdError::Protocol)?,
                     );
                 }
+                if self.objective_input_owner.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            crate::OBJECTIVE_MEMORY_CANDIDATES_CAPABILITY_V1,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
                 capabilities.push(
                     crate::AgentdCapability::new(
                         crate::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY,
@@ -334,6 +344,41 @@ impl AgentdState {
                 AgentdPayload::KernelEvidenceResult(
                     crate::evidence_host::verify(self, request).await?,
                 )
+            }
+            crate::AgentdMethod::CognitiveCandidatesForObjectiveV1 {
+                objective_id,
+                objective_revision,
+                publication_digest,
+                query,
+                limit,
+            } => {
+                require_cognitive_control_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )?;
+                let Some(store) = cognitive else {
+                    return self.response_with_payload(
+                        request_id,
+                        current_generation,
+                        cognitive_control_unavailable(),
+                    );
+                };
+                return self
+                    .objective_candidates_response(
+                        request_id,
+                        &store,
+                        &objective_id,
+                        objective_revision,
+                        publication_digest.as_deref(),
+                        &query,
+                        limit,
+                    )
+                    .await;
             }
             crate::AgentdMethod::CognitiveContextForRunV1 { .. }
             | crate::AgentdMethod::CognitiveContextAcknowledgeForRunV1 { .. } => {
@@ -1228,7 +1273,7 @@ impl AgentdState {
         }
     }
 
-    fn response_with_payload(
+    pub(super) fn response_with_payload(
         &self,
         request_id: u64,
         current_generation: u64,
@@ -1244,7 +1289,7 @@ impl AgentdState {
         })
     }
 
-    fn cognitive_error_response(
+    pub(super) fn cognitive_error_response(
         &self,
         request_id: u64,
         current_generation: u64,
@@ -1357,7 +1402,7 @@ fn cognitive_control_unavailable() -> AgentdPayload {
     }
 }
 
-fn require_cognitive_control_ready(
+pub(super) fn require_cognitive_control_ready(
     lifecycle: AgentLifecycle,
     app_server_ready: bool,
     critical_stores_ready: bool,
