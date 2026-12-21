@@ -1,0 +1,143 @@
+# 从轨迹模仿到可验证的闭环 Cell 学习
+
+更新：2026-12-21，America/New_York。
+
+本轮接续既有轨迹学习研究分支，执行冻结协议闭环实验、精确有理数复核和真实
+Rust caller 互操作核验，推导有限策略类与上下文版本结果，并修复 Chain 的
+跨轮次训练／校准数据曝光遗漏。结果支持分布式专业 Cell 学习路线。真实用户
+接入、共同表征学习、完整产品采用和独立 foundation model 仍有实质工作。
+
+## 1. 审计来源与范围
+
+| 仓库与研究线 | 固定基线 |
+| --- | --- |
+| Hepta main | 7e6060e2290d126527565933ba74a50836990ed0 |
+| Hepta research/trace-useful-learning-20261214 | 69be5a4083944f4bed5c1cc6077933b006afd23b |
+| Chain main | 59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88 |
+| Chain feature/chain-trace-useful-learning-20261214 | 993b3d1153fbf5150715c324f02a7aef67d61652 |
+| Chain feature/chain-hia-native | 5c2631ba6723e8b65d683e365fe61103370c8771 |
+
+[本轮库存](AUDIT_INVENTORY_20261221.json)重新枚举远端 refs 和研究线完整文件树：
+Hepta 5,843 个分支、12,962 个 tracked paths；Chain 224 个分支、41,872 个
+tracked paths。深读与运行聚焦 capture/replay、Cell fitter、context、Circuit、
+artifact、useful-learning gate 和 checkpoint owner。枚举不表示全部分支逐行
+审查，也不表示分支成果已全部合并成同一产品。
+
+既有入口：[V1 研究](../trace_useful_learning_v1/README.md)、
+[既有代码审计](../trace_useful_learning_v1/REPOSITORY_AUDIT.md)、
+[原生发布、冷加载、撤回记录](native_validation_evidence/native_owner/README.md)。
+历史 434 项 cloud 通过及另一个 desktop parity 通过保留原作用域，原 cloud
+parity timeout 也保留；它们没有重复计为本轮新的全仓通过。
+
+## 2. 冻结闭环实验
+
+[原协议](closed_loop/PROTOCOL.md)和 run.py 保持不变。每个种子内，两条 continuation
+共享由 256 条教师路径标签拟合的起点；随后各追加两轮，每轮 256 次教师查询。
+共 20 个预先指定种子，跨种子参数允许不同；表示、head、prior 和拟合规则相同。
+
+| 完整策略 | 教师路径错误率 | 697-task 总体成功率 | 平均动作 | 精确总体 loss |
+| --- | ---: | ---: | ---: | ---: |
+| 初始策略 | 9.375% | 25% | 22 | 4223/7680 |
+| 追加教师路径 | 9.375% | 25% | 22 | 4223/7680 |
+| 学生访问状态纠错 | 9.375% | 100% | 17.5 | 7/96 |
+
+80 次候选判定全部比较实际 installed parent：20 次学生状态第一轮候选通过，
+60 次拒绝保持全部参数及 generation。旧能力约束只覆盖无 instruction 锚点任务。
+
+25,600 条训练记录、69,700 条总体任务记录和 100 次拟合有独立精确有理数对照；
+最大量化误差为 480/961 个 Q24 单位。精确的是有理数对照，保存的 Q24 参数仍
+是量化近似。证据：[汇总](closed_loop/evidence/summary.json)、
+[逐项验证](closed_loop/evidence/verification.json)、
+[独立分析](closed_loop/evidence/policy_class_analysis.json)。
+
+总体评价另包含 1,526,720 次 policy forward、669,120 次教师路径 probe forward
+及对应 669,120 个 probe 真值标签。不能只计训练查询作为全部成本。任务总体是
+同一个公开有限模拟器；20 seeds 改变采样，不是 20 个真实用户部署或真实教师。
+
+verify.py 现在把 summary 与独立 replay 结果绑定，拒绝 Python -O 禁用断言，
+并记录自身 SHA。新增行为测试拒绝改变成功率/接受数、缺失结果和无效成本。
+
+## 3. 原生数值路径及数学结果
+
+[原生桥](closed_loop/NATIVE_BRIDGE.md)把同一训练记录交给现有 Rust head_ridge_fit。
+[机器结果](closed_loop/native_evidence/summary.json)保留每次单批/四分片输出，
+100 次拟合、202 次 Rust 调用全部通过；逐项核对 Q24 参数、Q72 残差、非 action
+行和行为表，另有两个真实原生拒绝控制。原始请求/输出及构建来源同时保存。
+数值互操作没有获得 Memory Replay、安装或奖励授权。
+
+[有限策略类证明](closed_loop/POLICY_CLASS_ANALYSIS.md)证明 (0,0,0,0,1) 是当前
+五 bin、无额外记忆的 32 种确定性策略中的唯一最优策略。完整指令教师的 loss
+为 1/15，学生仍多 1/160。继续缩小差距需要改变表示或策略类。
+
+[上下文版本理论](THEORY.md)给出完整旧 native filter state 相同、换 head 后
+正确 posterior 不同的反例。静态上下文可保留 Gram/交叉矩支持新 affine heads；
+switching context 通常还需要顺序。head/encoder/router 与 recurrent state 的
+版本转移需要作为完整策略的一部分评价。
+
+[研究续审](RESEARCH_UPDATE_20261221_ZH.md)保留数据扩张、分片、路由、遗忘和
+成本的历史正负结果，推导验证预算与可检测净收益的关系。固定数据增加 cell
+没有自动改善 MSE；结构搜索、失败候选和验证成本必须全部计入。
+
+## 4. Chain 已发布的修复
+
+原 gate 只在 pending trial 保留训练/校准来源，完成或中止后可能遗漏历史曝光。
+本轮 reservation 原子保存
+
+\[
+E_{\mathrm{next}}=E_{\mathrm{previous}}\cup T\cup C,
+\]
+
+并在跨 study、冷启动和中断恢复间保留。容量不足不消费 trial、不修改状态。
+
+[修复与不变量证明](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f/qualification/trajectory-useful-learning/EXPOSURE_HISTORY_V2.md)
+对应提交 7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f，已经正常 fast-forward 推送
+并核对远端 ref。旧实现对新增回归产生 9 个失败断言/subtest；修复后在真实
+checkpoint daemon 上 42/42 测试通过：22 gate、7 transport、13 native owner。
+
+V2 应用 namespace 明确拒绝同 scope 的 V1 checkpoint，保留原 ledger、journal、
+objects 和累计 alpha。真实旧账本迁移未执行；必须恢复原来源历史并保持
+lifetime lineage，不能新建 scope 重置同一学习谱系的预算。
+
+## 5. 接线与下一项验收
+
+快更新采用固定表示下统计量、ridge/RLS 和局部编辑。慢更新负责 encoder、
+任务表示、split/merge/prune 与路由，计入搜索、验证、通信和长期保持成本。
+不同教师首先在动作、结果与技能语义层对齐；相同 shape 不代表同一坐标系。
+
+| 项目 | 已有结果 | 尚需具体结果 |
+| --- | --- | --- |
+| 固定表示学习 | 分片统计量、原生 fitter、模拟闭环 | 获准真实来源到数值行 |
+| Source/Replay | Memory、ledger、Decision relation 的实际 owner | 接入 ridge producer，贯穿撤回与每次使用 |
+| 模型采用 | artifact、selection/install 组件 | 同一 parent/candidate 经评价、冷加载并完成下一任务 |
+| Circuit 生长 | 稀疏路由、有限树、条件化保持实验 | 真任务净收益、自动上下文、长期保持 |
+| Foundation model | 尚无该层级实证 | 多教师多任务共同表示、迁移能力、强同预算基线 |
+| HIA | retained contract 与历史数值桥 | 当前调用通道的新 emit/evaluate 证据 |
+
+[来源接线审查](SOURCE_ROW_INTEGRATION_AUDIT_20261221.md)定位了实际缺口：
+现有 Replay host 训练 tabular artifact，尚无 HeadTrainingRow/Statistics/RidgeLearner
+caller。最小实现应复用现有 owner，运行固定的 source-byte producer，保留
+row→source membership，再由现有 artifact owner 复验。手写数值行再发布 artifact
+重复已有覆盖，不能关闭该缺口。
+
+HIA 适合承载类型、shape、资源、版本和编辑事务。既有
+[HRV1 残差桥](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f/qualification/trajectory-useful-learning/HIA_FULL_HEAD.md)
+验证限定算术路径，不自动获得表示学习或总训练时间优势。本轮 language discovery
+未取得新的执行结果，而返回既有失败操作；重新观察确认该操作因配置解释器路径
+缺失以 127 退出。见[实际观测](native_validation_evidence/hia_availability/live_observation_20261221.json)。
+
+## 6. 复现与环境恢复
+
+依次运行 closed_loop 下的 unittest discover、run.py --output 新目录、
+verify.py 新目录、analyze_policy_class.py 新目录；原生桥命令见其文档。
+run.py 拒绝覆盖既有 output。固定行为结果与平台运行时间分别核验。
+
+云 executor 在首轮后离线，重连得到的新容器未保留原 /tmp；共享 workspace
+中的原始理论文件仍在。正式交付使用配置内 desktop 的新执行，保留缺失
+threadpoolctl 的首次启动失败，再在独立依赖目录安装后复现。增强 verifier
+恢复后的 SHA 与云端已审版本完全一致；独立 analyzer 重建为明确的新 revision。
+已观察的云端结果不代替这次新运行的原始数据。
+
+最新 WSP 来源和范围见[研究续审](RESEARCH_UPDATE_20261221_ZH.md)。2026 年
+11、12 月资料标明博客或预印本；AlphaEdit ICLR 2025 官方 target-latent 实现
+仍含 Adam/backward。已有 ridge 0.01135 秒、强 L-BFGS 0.00461 秒的负对照保留。
+完整加速比较必须包含 encoder、教师、搜索、验证、通信、安装与失败候选。
