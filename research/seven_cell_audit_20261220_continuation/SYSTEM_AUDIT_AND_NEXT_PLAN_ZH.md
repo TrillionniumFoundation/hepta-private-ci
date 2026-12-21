@@ -126,6 +126,8 @@ HIA product/rewrite 清单分别约 83/111 个模块，其中 78/106 被标为 c
 
 本轮 live HIA 描述接口能返回 manifest，但一个执行路径因配置的 Python 不存在而失败。因此新增原生数值资格使用固定 B3 直接构建，未把 manifest 可读写成整个服务可用。最终 HIA 化还需每个产品消费者的真实调用、状态恢复和同语义比较；源码扩展名本身不足以支持完成度判断。
 
+持久训练进一步审计发现底层 Store<P,W>/Profile 已共享帧、锁、同步写入及恢复；限制在上层 Raw/Strict profile 的dense head、onehot supervision、ridge求解和retention完成语义。temporal-credit需新增独立版本的typed profile并复用存储，保留旧validator/wire。详见 [A4_DURABLE_COUPLING_ZH.md](A4_DURABLE_COUPLING_ZH.md)。
+
 ## 7. 最新研究对七谱系的具体启发
 
 1. **局部向量信用。** Nature 2026 的树突教学信号实验支持研究与细胞任务作用相关的局部教学向量。[R4] Hepta 应让全局 NDU 目标通过已绑定的轨迹和局部 eligibility 作用到参数组；这不等于每个 cell 收到同一标量后独立优化就自然一致。本轮新增适配器只覆盖单个坐标，向量、多步和真实任务仍需实现。 时间信用算术正确还不能保证信用估计正确；需要分别验证 eligibility 与反馈向量是否对应真实任务中的参数贡献。
@@ -222,6 +224,12 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 外层测试使用公开 CellPartitionOwnerV1，真实执行 admit→propose_cell_update→候选冷解码→head 前向；源 snapshot 不变。真实 frontier 改变后，旧请求在信用计算前返回 StaleSource。保留初次编译失败、后续通过记录和格式化前后 pins。实际测试在 ROG 独立目录运行。
 
 这只支持相应 CPU 三库与适配器的兼容性。父 head/payload 与已接纳 bundle 的真实关联、durable attempt、独立评价、选择、采用及新 run 消费，仍须走既有产品 owner。适配器不替代这些路径，HIA native 调用仍为 0。
+
+### 已接纳 head 来源到 scalar-credit 的产品接线
+
+新增独立 [rust_cell_source_admission](rust_cell_source_admission/README_ZH.md)。真实工件owner发布、文件回读、bundle接纳及CURRENT复核后，适配器在同一回读边界严格解码实际head，再构建A2端口。payload、semantic head、bundle owner head、registry receipt及调用者声明的cell frontier分别记录。四份产品crate的285个固定输入和原A2八源码不变，新A3定向测试3/3通过；受控实例权重1→1.25，真实head输出1→1.125，源bundle/registry不变。保留依赖缓存不足、正常locked fetch、测试及最终格式化前后证据。
+
+关闭范围是head来源关联。shared-base/encoder真实语义、训练rows和cell frontier仍待各自owner接纳；A3直接调用port.propose，不能与A2外层owner测试拼成整条部署入口已通过。工件service重开回读也不等于A2 attempt持久化或下一run采用。
 
 ### 强线性基线已完成的原生数值资格
 
