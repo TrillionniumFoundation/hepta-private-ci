@@ -8,6 +8,11 @@
 //! or target effect: an embedding must explicitly attach a
 //! `ProductionOutboxTarget` to dispatch a queued row.
 
+#[path = "production_verified_dispatch.rs"]
+mod verified_dispatch;
+pub use verified_dispatch::ProductionVerifiedDispatch;
+pub use verified_dispatch::ProductionVerifiedDispatchFuture;
+
 use std::fmt;
 use std::fs::File;
 use std::fs::OpenOptions;
@@ -1645,48 +1650,87 @@ impl ProductionDurableWriter {
                     return Err(ProductionWriterError::FinalUse(error));
                 }
             };
-            let future = match final_use.with_verified_use(token, expected, || {
-                if bound_entry.is_some() {
-                    self.effect_entry_live_check(&entered_claim)?;
-                }
-                if bound_entry.is_some() {
-                    target_entry.dispatch_sync(request.clone())
-                } else {
-                    Ok(target.dispatch(request.clone()))
-                }
-            }) {
-                Ok(Ok(future)) => future,
-                // A failed original-owner/claim check is not a FinalUse rejection
-                // proof. Keep the durable entry Indeterminate and fence on drop.
-                Ok(Err(error)) => return Err(error),
-                Err(error) => {
-                    if let Some(entry) = bound_entry {
-                        entry.release().await?;
+            if bound_entry.is_none() {
+                // Only the existing unmanaged compatibility path can delegate
+                // asynchronous preparation. Managed owners retain the concrete
+                // entry below and never call this overridable method.
+                match target
+                    .dispatch_verified(ProductionVerifiedDispatch {
+                        request: request.clone(),
+                        authority: final_use.clone(),
+                        token,
+                        expected: expected.clone(),
+                    })
+                    .await
+                {
+                    Ok(outcome) => outcome,
+                    Err(error) => {
+                        // The typed contract requires proof of non-entry. An
+                        // uncertain target must return an Indeterminate outcome.
+                        if self
+                            .settle_pre_dispatch_rejection(
+                                &request,
+                                &dispatch_claim_event_id,
+                                inherited_from_generation.is_some(),
+                                format!("final-use entry rejected: {error}"),
+                            )
+                            .await
+                            .is_ok()
+                        {
+                            let _ = operation_claims::mark_settled(
+                                &self.store,
+                                &entered_claim,
+                                now_unix_ms().unwrap_or(1),
+                            )
+                            .await;
+                        }
+                        return Err(ProductionWriterError::FinalUse(error));
                     }
-                    if self
-                        .settle_pre_dispatch_rejection(
-                            &request,
-                            &dispatch_claim_event_id,
-                            inherited_from_generation.is_some(),
-                            format!("final-use entry rejected: {error}"),
-                        )
-                        .await
-                        .is_ok()
-                    {
-                        let _ = operation_claims::mark_settled(
-                            &self.store,
-                            &entered_claim,
-                            now_unix_ms().unwrap_or(1),
-                        )
-                        .await;
-                    }
-                    return Err(ProductionWriterError::FinalUse(error));
                 }
-            };
-            if let Some(entry) = bound_entry {
-                entry.release().await?;
+            } else {
+                let future = match final_use.with_verified_use(token, expected, || {
+                    if bound_entry.is_some() {
+                        self.effect_entry_live_check(&entered_claim)?;
+                    }
+                    if bound_entry.is_some() {
+                        target_entry.dispatch_sync(request.clone())
+                    } else {
+                        Ok(target.dispatch(request.clone()))
+                    }
+                }) {
+                    Ok(Ok(future)) => future,
+                    // A failed original-owner/claim check is not a FinalUse rejection
+                    // proof. Keep the durable entry Indeterminate and fence on drop.
+                    Ok(Err(error)) => return Err(error),
+                    Err(error) => {
+                        if let Some(entry) = bound_entry {
+                            entry.release().await?;
+                        }
+                        if self
+                            .settle_pre_dispatch_rejection(
+                                &request,
+                                &dispatch_claim_event_id,
+                                inherited_from_generation.is_some(),
+                                format!("final-use entry rejected: {error}"),
+                            )
+                            .await
+                            .is_ok()
+                        {
+                            let _ = operation_claims::mark_settled(
+                                &self.store,
+                                &entered_claim,
+                                now_unix_ms().unwrap_or(1),
+                            )
+                            .await;
+                        }
+                        return Err(ProductionWriterError::FinalUse(error));
+                    }
+                };
+                if let Some(entry) = bound_entry {
+                    entry.release().await?;
+                }
+                future.await
             }
-            future.await
         };
         let settled = if inherited_from_generation.is_some() {
             self.settle_inherited_dispatch_outcome(request, dispatch_claim_event_id, outcome)
@@ -2649,6 +2693,36 @@ pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
         _permit: &CalculatorRetirementPermit,
     ) -> Result<ProductionRetirementAck, String> {
         Err("target does not provide a validated Calculator retirement acknowledgement".to_string())
+    }
+
+    /// This compatibility path applies only to unmanaged writer dispatch.
+    /// Managed owners keep the concrete protected-entry transaction path.
+    /// Override to carry the sealed claim through preparation and consume it at
+    /// the actual synchronous effect entry. The compatibility default retains
+    /// delivery-only validation; it does not qualify legacy async adapters as
+    /// physical final-use boundaries.
+    ///
+    /// `Err(FinalUseError)` asserts that the requested destination effect or
+    /// worker boundary was not entered. After possible entry, return
+    /// `Ok(Indeterminate { .. })` on uncertainty and retain its original owner.
+    /// Retained admission bookkeeping is distinct from the requested effect;
+    /// it does not permit a relaunch or prove resource release.
+    fn dispatch_verified<'a>(
+        &'a self,
+        dispatch: ProductionVerifiedDispatch,
+    ) -> ProductionVerifiedDispatchFuture<'a> {
+        Box::pin(async move {
+            let ProductionVerifiedDispatch {
+                request,
+                authority,
+                token,
+                expected,
+            } = dispatch;
+            let final_use_authority: FinalUseAuthority = authority;
+            let future = final_use_authority
+                .with_verified_use(token, &expected, || self.dispatch(request))?;
+            Ok(future.await)
+        })
     }
 
     fn observe_terminal<'a>(
@@ -4652,6 +4726,150 @@ mod final_use_dispatch_tests {
         );
         Ok(())
     }
+    struct VerifiedEntryTarget {
+        authority: FinalUseAuthority,
+        raw_calls: AtomicUsize,
+        verified_calls: AtomicUsize,
+        boundary_calls: AtomicUsize,
+        revoke_after_prepare: bool,
+    }
+
+    impl ProductionOutboxTarget for VerifiedEntryTarget {
+        fn dispatch<'a>(
+            &'a self,
+            _request: ProductionDispatchRequest,
+        ) -> ProductionDispatchFuture<'a> {
+            self.raw_calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
+            Box::pin(async {
+                ProductionTargetOutcome::Rejected {
+                    reason: "fixture requires the sealed request".to_owned(),
+                }
+            })
+        }
+    }
+
+    impl FinalUseProductionOutboxTarget for VerifiedEntryTarget {
+        fn destination_id(&self) -> &str {
+            "destination:cognitive-store"
+        }
+
+        fn dispatch_verified<'a>(
+            &'a self,
+            dispatch: ProductionVerifiedDispatch,
+        ) -> ProductionVerifiedDispatchFuture<'a> {
+            Box::pin(async move {
+                dispatch.verify_target_authority(&self.authority)?;
+                self.verified_calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
+                assert_eq!(
+                    dispatch.request().operation_destination_id,
+                    self.destination_id()
+                );
+                assert_eq!(
+                    dispatch.binding().payload_sha256,
+                    digest_bytes(&dispatch.request().payload_sha256).expect("payload digest")
+                );
+                // Complete an actual asynchronous preparation step before the
+                // retained one-shot claim crosses its final live entry.
+                tokio::task::yield_now().await;
+                if self.revoke_after_prepare {
+                    self.authority.update_revocations(FinalUseRevocations {
+                        authority_epoch: 71,
+                        revision: 2,
+                        revoked_grant_ids: BTreeSet::from(["verified-revoked".to_owned()]),
+                    })?;
+                }
+                dispatch.with_dispatch_boundary(&self.authority, |_| {
+                    self.boundary_calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
+                    ProductionTargetOutcome::Committed {
+                        receipt: "verified-entry".to_owned(),
+                    }
+                })
+            })
+        }
+    }
+
+    #[tokio::test]
+    async fn unmanaged_writer_uses_sealed_target_and_preserves_typed_entry_refusal()
+    -> FixtureResult<()> {
+        let temp = TempDir::new()?;
+        let store = store(&temp).await?;
+        assert!(
+            !store.commit_gate.is_managed(),
+            "the restored overridable path is only an unmanaged compatibility fixture"
+        );
+        let owner = store.owner_agent_id().clone();
+        let writer = ProductionDurableWriter::open(
+            store,
+            production_authority(owner.clone())?,
+            &FinalUseVerifier,
+            "production:h4:verified-entry",
+            /*generation*/ 1,
+        )
+        .await?;
+        let directory = temp.path().join("verified-entry-authority");
+        std::fs::create_dir(&directory)?;
+        std::fs::set_permissions(
+            &directory,
+            std::fs::Permissions::from_mode(/*mode*/ 0o700),
+        )?;
+        let issuer = SigningKey::from_bytes(&[83; 32]);
+        let authority = FinalUseAuthority::open_state_dir(
+            &directory,
+            "final-use-owner".to_owned(),
+            issuer.verifying_key().to_bytes(),
+            FinalUseRevocations {
+                authority_epoch: 71,
+                revision: 1,
+                revoked_grant_ids: BTreeSet::new(),
+            },
+        )?;
+
+        for (grant_id, revoked) in [("verified-accepted", false), ("verified-revoked", true)] {
+            let target = Arc::new(VerifiedEntryTarget {
+                authority: authority.clone(),
+                raw_calls: AtomicUsize::new(/*v*/ 0),
+                verified_calls: AtomicUsize::new(/*v*/ 0),
+                boundary_calls: AtomicUsize::new(/*v*/ 0),
+                revoke_after_prepare: revoked,
+            });
+            let dispatcher =
+                ProductionFinalUseOutboxDispatcher::attach(authority.clone(), target.clone());
+            let payload = r#"{"fact":"verified-entry"}"#;
+            let queued = writer
+                .prepare_operation(
+                    bound_operation(&owner, grant_id, target.destination_id(), payload)?,
+                    "memory.write",
+                    payload,
+                )
+                .await?;
+            let binding = writer
+                .final_use_binding(&queued, target.destination_id())
+                .await?;
+            let signed =
+                signed_final_use(&issuer, binding.clone(), grant_id, test_nonce(grant_id)?)?;
+            let result = dispatcher
+                .dispatch(&writer, &signed, &binding, queued)
+                .await;
+            if revoked {
+                assert!(matches!(
+                    result,
+                    Err(ProductionWriterError::FinalUse(FinalUseError::Revoked))
+                ));
+                assert_eq!(writer.status(grant_id).await?, LocalOutcomeState::Rejected);
+                assert_eq!(target.boundary_calls.load(Ordering::SeqCst), 0);
+            } else {
+                let delivered = result?;
+                assert_eq!(delivered.state, LocalOutcomeState::Committed);
+                assert_eq!(delivered.request.operation_destination_id, target.destination_id());
+                assert_eq!(delivered.request.payload_json, payload);
+                assert_eq!(target.boundary_calls.load(Ordering::SeqCst), 1);
+            }
+            assert_eq!(target.verified_calls.load(Ordering::SeqCst), 1);
+            assert_eq!(target.raw_calls.load(Ordering::SeqCst), 0);
+        }
+        Ok(())
+    }
+
 }
 
 #[cfg(all(test, unix))]

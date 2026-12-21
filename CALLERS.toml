@@ -305,8 +305,8 @@ symbol = "FinalUseAuthority::with_dispatch_boundary"
 call_pattern = "authority\\s*\\.\\s*with_dispatch_boundary\\s*\\("
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn with_dispatch_boundary", "validate_live", "dispatch_boundary"]
-product_callers = []
-caller_markers = []
+product_callers = ["codex-rs/hepta-memory/src/production_verified_dispatch.rs"]
+caller_markers = ["ProductionVerifiedDispatch", "authority.with_dispatch_boundary(self.token, &self.expected", "verify_target_authority"]
 
 [[boundary]]
 id = "final_use_revocation_update"
@@ -2614,3 +2614,12 @@ top_level = [
   "self.ensure_current_trust(now)?",
   "Ok(verified)",
 ]
+
+# Original verified envelope remains opaque and tied to the same retained owner.
+[[protected_file]]
+path = "codex-rs/hepta-memory/src/production_verified_dispatch.rs"
+required = ["pub struct ProductionVerifiedDispatch", "pub(super) request: ProductionDispatchRequest", "pub(super) authority: FinalUseAuthority", "pub(super) token: VerifiedUseToken", "pub(super) expected: FinalUseBinding", "pub fn verify_target_authority(", "self.authority.shares_owner(authority)", "pub fn with_dispatch_boundary<T>(", "authority.with_dispatch_boundary(self.token, &self.expected, || boundary(&self.request))"]
+required_function_order = [
+  { function = "fn verify_target_authority(", sequence = ["self.authority.shares_owner(authority)", "Ok(())", "Err(FinalUseError::BindingMismatch)"] },
+]
+forbidden = ["impl Clone for ProductionVerifiedDispatch", "pub request:", "pub authority:", "pub token:", "pub expected:"]

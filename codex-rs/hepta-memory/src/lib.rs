@@ -604,6 +604,8 @@ pub use production_writer::ProductionRetainedOperation;
 pub use production_writer::ProductionRetirementAck;
 pub use production_writer::ProductionTargetEntry;
 pub use production_writer::ProductionTargetOutcome;
+pub use production_writer::ProductionVerifiedDispatch;
+pub use production_writer::ProductionVerifiedDispatchFuture;
 pub use production_writer::ProductionTerminalObservation;
 pub use production_writer::ProductionTerminalObservationFuture;
 pub use production_writer::ProductionTypedMemoryCapabilityV1;
