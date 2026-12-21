@@ -298,7 +298,7 @@ fn restarted_evidence_sink_cannot_claim_a_new_history_after_wal_loss() {
 fn evidence_stop_ack_hands_off_original_wal_and_marker_lock_before_reopen() {
     let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("stop-handoff.log");
-    for round in 0..24_u64 {
+    for round in 0..32_u64 {
         let sink =
             DurablePhaseMetricSinkV1::open(&path, 8, 2, 60_000).expect("one original writer");
         sink.record(sample(PhaseMetricKindV1::Wal))
@@ -318,7 +318,7 @@ fn evidence_stop_ack_hands_off_original_wal_and_marker_lock_before_reopen() {
 fn graceful_evidence_stop_persists_pending_sample_before_owner_lock_release() {
     let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("stop-unflushed.log");
-    for round in 0..12_u64 {
+    for round in 0..16_u64 {
         let sink =
             DurablePhaseMetricSinkV1::open(&path, 8, 8, 60_000).expect("one original writer");
         sink.record(sample(PhaseMetricKindV1::NduRead))
