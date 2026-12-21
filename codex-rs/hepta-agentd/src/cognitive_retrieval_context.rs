@@ -20,6 +20,30 @@ pub trait CurrentMemoryRetrievalContext: Send + Sync {
         body_generation: u64,
     ) -> Result<RetrievalExecutionContextV1, String>;
 
+    /// Select a subsequent request by its real approved input identity. The
+    /// default preserves existing providers while rejecting a mismatched input;
+    /// an authenticated provider may override this to select among concurrent runs.
+    /// Startup still calls `current`, before any run exists.
+    fn current_for_request(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        request: &crate::MemoryRetrievalRequestV1,
+    ) -> Result<RetrievalExecutionContextV1, String> {
+        if request.owner() != owner || request.spawn_generation() != body_generation {
+            return Err("approved request belongs to another Agentd owner".to_string());
+        }
+        let context = self.current(owner, body_generation)?;
+        request.require_context(&context)?;
+        Ok(context)
+    }
+
+    /// The exact request owner, when this provider is bound by the control route.
+    /// Transparent wrappers must forward this handle; it is not a CURRENT cache.
+    fn request_source(&self) -> Option<std::sync::Arc<crate::CurrentMemoryRequestSourceV1>> {
+        None
+    }
+
     /// An optional, stable existing Compact owner. Agentd awaits its pure
     /// CURRENT read after this provider's original blocking-pool call and at
     /// each existing revalidation boundary. None preserves the original path.
@@ -73,6 +97,20 @@ impl CurrentMemoryRetrievalContext for OwnerEngramRetrievalContext {
         body_generation: u64,
     ) -> Result<RetrievalExecutionContextV1, String> {
         self.external.current(owner, body_generation)
+    }
+
+    fn current_for_request(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        request: &crate::MemoryRetrievalRequestV1,
+    ) -> Result<RetrievalExecutionContextV1, String> {
+        self.external
+            .current_for_request(owner, body_generation, request)
+    }
+
+    fn request_source(&self) -> Option<std::sync::Arc<crate::CurrentMemoryRequestSourceV1>> {
+        self.external.request_source()
     }
 
     fn engram_source(&self) -> MemoryRetrievalEngramSource {

@@ -97,6 +97,39 @@ impl CurrentMemoryRetrievalContext for PromptBoundRetrievalContext {
         Ok(context)
     }
 
+    fn current_for_request(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        request: &crate::MemoryRetrievalRequestV1,
+    ) -> Result<RetrievalExecutionContextV1, String> {
+        let before = self
+            .pipeline
+            .current_registry()
+            .map_err(|error| error.to_string())?;
+        let context = self
+            .external
+            .current_for_request(owner, body_generation, request)?;
+        context.validate().map_err(|error| error.to_string())?;
+        let after = self
+            .pipeline
+            .current_registry()
+            .map_err(|error| error.to_string())?;
+        if before != after {
+            return Err("prompt registry changed during retrieval context acquisition".to_string());
+        }
+        if context.generation_vector.prompt_registry_revision != after.revision {
+            return Err(
+                "retrieval context belongs to another prompt registry revision".to_string(),
+            );
+        }
+        Ok(context)
+    }
+
+    fn request_source(&self) -> Option<std::sync::Arc<crate::CurrentMemoryRequestSourceV1>> {
+        self.external.request_source()
+    }
+
     fn engram_source(&self) -> MemoryRetrievalEngramSource {
         self.external.engram_source()
     }

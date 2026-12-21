@@ -65,6 +65,29 @@ impl CurrentMemoryRetrievalContext for ProductionAuthorityRetrievalContext {
         Ok(context)
     }
 
+    fn current_for_request(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        request: &crate::MemoryRetrievalRequestV1,
+    ) -> Result<RetrievalExecutionContextV1, String> {
+        let writer = self.host.writer();
+        if writer.owner_agent_id() != owner || self.host.spawn_generation() != body_generation {
+            return Err("retrieval authority owner or Fleet spawn mismatch".to_string());
+        }
+        let context = self
+            .external
+            .current_for_request(owner, body_generation, request)?;
+        if context.generation_vector.authority_epoch != writer.authority().authority_epoch {
+            return Err("retrieval authority epoch differs from the attached writer".to_string());
+        }
+        Ok(context)
+    }
+
+    fn request_source(&self) -> Option<std::sync::Arc<crate::CurrentMemoryRequestSourceV1>> {
+        self.external.request_source()
+    }
+
     fn engram_source(&self) -> MemoryRetrievalEngramSource {
         self.external.engram_source()
     }

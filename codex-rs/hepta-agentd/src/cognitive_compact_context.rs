@@ -72,6 +72,20 @@ impl CurrentMemoryRetrievalContext for OwnerCompactRetrievalContext {
         self.external.current(owner, body_generation)
     }
 
+    fn current_for_request(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        request: &crate::MemoryRetrievalRequestV1,
+    ) -> Result<RetrievalExecutionContextV1, String> {
+        self.external
+            .current_for_request(owner, body_generation, request)
+    }
+
+    fn request_source(&self) -> Option<std::sync::Arc<crate::CurrentMemoryRequestSourceV1>> {
+        self.external.request_source()
+    }
+
     fn engram_source(&self) -> MemoryRetrievalEngramSource {
         self.external.engram_source()
     }

@@ -195,6 +195,7 @@ pub(super) async fn load(
 ) -> Result<LoadedContext, CognitiveContextError> {
     let source = current.engram_source();
     let compact = current.compact_source();
+    let request_source = current.request_source();
     let authority = match current.production_authority() {
         Some(host) => {
             Some(VerifiedProductionAuthority::acquire(host, store, owner, body_generation).await?)
@@ -235,6 +236,27 @@ pub(super) async fn load(
     } else {
         context.binding_digest()
     };
+    let provider_binding_digest = if let Some(source) = request_source {
+        let request = crate::cognitive_request_context::revalidate_request(source).await;
+        // The request reread adds an await; retain the original typed authority
+        // rejection priority, including a revocation during this new boundary.
+        if let Some(authority) = &authority {
+            authority.revalidate(store, owner, body_generation).await?;
+        }
+        let request = request?;
+        request
+            .require_context(&context)
+            .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?;
+        let request_digest = request
+            .binding_digest()
+            .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?;
+        let mut bytes = b"hepta.agentd.request-bound-retrieval-context.v1\0".to_vec();
+        bytes.extend_from_slice(provider_binding_digest.as_array());
+        bytes.extend_from_slice(request_digest.as_array());
+        Digest32::of_bytes(&bytes)
+    } else {
+        provider_binding_digest
+    };
     Ok(LoadedContext {
         context,
         source,
@@ -263,8 +285,15 @@ pub(super) async fn current_binding(
     let cut = read_owner_cut(store, owner, loaded.source, now_unix_seconds).await?;
     let authority = loaded.authority.clone();
     let bound = cut.bind(loaded, now_unix_seconds)?;
-    if let Some(authority) = authority {
+    if let Some(authority) = &authority {
         authority.revalidate(store, owner, body_generation).await?;
+    }
+    if let Some(source) = current.request_source() {
+        let request = crate::cognitive_request_context::revalidate_request(source).await;
+        if let Some(authority) = &authority {
+            authority.revalidate(store, owner, body_generation).await?;
+        }
+        request?;
     }
     Ok(bound.binding)
 }

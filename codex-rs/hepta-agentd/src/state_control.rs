@@ -48,6 +48,22 @@ impl AgentdState {
         spawn_generation: u64,
         method: crate::AgentdMethod,
     ) -> Result<AgentdResponse, AgentdError> {
+        self.response_with_retrieval_context(
+            request_id,
+            spawn_generation,
+            method,
+            self.cognitive_retrieval_context.get(),
+        )
+        .await
+    }
+
+    pub(crate) async fn response_with_retrieval_context(
+        &self,
+        request_id: u64,
+        spawn_generation: u64,
+        method: crate::AgentdMethod,
+        current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
+    ) -> Result<AgentdResponse, AgentdError> {
         if spawn_generation != self.identity.spawn_generation {
             return Err(AgentdError::GenerationFenced(format!(
                 "request spawn generation {spawn_generation} does not match {}",
@@ -319,6 +335,12 @@ impl AgentdState {
                     crate::evidence_host::verify(self, request).await?,
                 )
             }
+            crate::AgentdMethod::CognitiveContextForRunV1 { .. }
+            | crate::AgentdMethod::CognitiveContextAcknowledgeForRunV1 { .. } => {
+                return Err(AgentdError::Protocol(
+                    "run-bound Memory requests require the original control owner".to_string(),
+                ));
+            }
             crate::AgentdMethod::CognitiveContext { query, limit } => {
                 require_cognitive_control_ready(
                     lifecycle,
@@ -346,9 +368,17 @@ impl AgentdState {
                     &query,
                     limit,
                     self.cognitive_ranker.get(),
-                    self.cognitive_retrieval_context.get(),
+                    current_retrieval,
                     self.cognitive_retrieval_learning.get(),
                     Some(request_id),
+                )
+                .await;
+                let result = crate::cognitive_request_context::revalidate_after(
+                    result,
+                    current_retrieval,
+                    &store,
+                    &self.identity.agent_id,
+                    self.identity.spawn_generation,
                 )
                 .await;
                 self.refresh_generation()?;
@@ -495,7 +525,15 @@ impl AgentdState {
                     plan.as_ref(),
                     self.cognitive_ranker.get(),
                     self.identity.spawn_generation,
-                    self.cognitive_retrieval_context.get(),
+                    current_retrieval,
+                )
+                .await;
+                let result = crate::cognitive_request_context::revalidate_after(
+                    result,
+                    current_retrieval,
+                    &store,
+                    &self.identity.agent_id,
+                    self.identity.spawn_generation,
                 )
                 .await;
                 self.refresh_generation()?;
@@ -519,6 +557,14 @@ impl AgentdState {
                     Ok(prepared) => prepared.acknowledge_with_selector().await,
                     Err(error) => Err(error),
                 };
+                let result = crate::cognitive_request_context::revalidate_after(
+                    result,
+                    current_retrieval,
+                    &store,
+                    &self.identity.agent_id,
+                    self.identity.spawn_generation,
+                )
+                .await;
                 self.refresh_generation()?;
                 {
                     let runtime = self.runtime.lock().map_err(poisoned_state)?;

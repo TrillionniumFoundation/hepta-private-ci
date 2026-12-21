@@ -608,6 +608,23 @@ pub enum AgentdMethod {
         query: String,
         limit: u16,
     },
+    /// A later read bound to one already-approved runtime input. This is not
+    /// the initial Objective-to-Memory admission or a caller-supplied context.
+    CognitiveContextForRunV1 {
+        run_id: String,
+        expected_revision: u64,
+        query: String,
+        limit: u16,
+    },
+    CognitiveContextAcknowledgeForRunV1 {
+        run_id: String,
+        expected_revision: u64,
+        snapshot_digest: String,
+        read_digest: String,
+        omitted_records: u64,
+        items: Vec<CognitiveContextItem>,
+        plan: Option<CognitiveContextPlan>,
+    },
     CognitiveContextRevalidate {
         snapshot_digest: String,
         read_digest: String,
