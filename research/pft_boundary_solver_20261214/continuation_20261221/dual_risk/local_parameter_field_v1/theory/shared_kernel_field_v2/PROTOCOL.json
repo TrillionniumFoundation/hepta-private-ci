@@ -1,0 +1,74 @@
+{
+  "schema": "pft.shared-kernel-field.synthetic.protocol.v2",
+  "intent": "Check a newly specified shared RKHS weight-field optimization and exact primal/dual identities.",
+  "source_files": [
+    "SHARED_KERNEL_FIELD_ZH.md",
+    "check_synthetic.py",
+    "PROTOCOL.json"
+  ],
+  "real_model_calls": 0,
+  "real_dataset_reads": 0,
+  "new_population_draws": 0,
+  "automatic_retries": 0,
+  "fixtures": 3,
+  "max_rows": 4,
+  "max_vocabulary": 5,
+  "hidden_dimensions": 3,
+  "fixed_lambda_newton": {
+    "max_iterations": 60,
+    "white_gradient_max": 2e-10,
+    "line_search_steps": 40,
+    "armijo": 0.0001,
+    "roundoff_allowance": 2e-14
+  },
+  "lambda_root": {
+    "max_bracket_doublings": 32,
+    "max_iterations": 60,
+    "xtol": 2e-12,
+    "rtol": 2e-12
+  },
+  "slsqp": {
+    "start": "zero",
+    "maxiter": 500,
+    "ftol": 1e-12
+  },
+  "budgets": {
+    "compute_wall_seconds": 20,
+    "outer_timeout_seconds": 60,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "threads": 1,
+    "fixed_lambda_solves": 400,
+    "newton_iterations": 20000,
+    "newton_objective_evaluations": 100000,
+    "cross_entropy_evaluations": 200000,
+    "deadline_enforcement": "20 seconds is a cooperative compute deadline after imports, checked in all cross-entropy evaluations, optimizer steps, grid checks and completion; 60 seconds is the outer supervisor process timeout. Individual NumPy/SciPy calls are not interrupted by the cooperative check."
+  },
+  "diagnostic_tolerances": {
+    "constraint_abs": 5e-9,
+    "stationarity_max": 5e-9,
+    "gauge_sum": 5e-9,
+    "primal_dual_gap_abs": 2e-8,
+    "interpolation_abs": 2e-10,
+    "norm_abs": 2e-10,
+    "fenchel_abs": 1e-9,
+    "slsqp_energy_abs": 5e-7,
+    "slsqp_feasibility": 1e-8,
+    "finite_difference_scaled": 0.0001,
+    "propagation_and_perturbation_abs": 1e-9,
+    "constant_kernel_attainment_abs": 1e-14
+  },
+  "scope": "F64 finite diagnostics, no formal interval enclosure; no comparison of real model quality, distributed speed, or HIA execution.",
+  "publication": "Source and protocol freeze plus independent static review before one synthetic run. Failed runs retained; changed code requires a new version.",
+  "prefreeze_revision": {
+    "unexecuted_v1_source_manifest_sha256": "e5902708f6b61ac863b08fd7d86d30e91266ece0728cf201babbbcd209f04354",
+    "changes": [
+      "Count every loss_grad cross-entropy call and distinguish Newton line-search objective evaluations.",
+      "Report process_finished, all_fixtures_completed, constant_kernel_completed and completed separately.",
+      "Check the cooperative deadline in the constant-kernel grid and before successful completion.",
+      "Remove unused future import to follow repository guidance.",
+      "Add an analytic finite-horizon control/FBSDE connection, not a new stochastic numerical experiment.",
+      "Independent static review clarified the augmented objective in FBSDE sufficiency and added positive finite horizon, progressive L2 control space, Gamma positivity, bounded terminal map, weak closure and Slater assumptions."
+    ]
+  }
+}
