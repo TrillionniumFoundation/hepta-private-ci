@@ -1,5 +1,6 @@
 mod capabilities;
 mod contributors;
+mod hosted_model_configuration;
 mod qualification;
 mod registry;
 mod state;
@@ -116,6 +117,10 @@ pub use contributors::TurnStartOrigin;
 pub use contributors::TurnStopInput;
 pub use contributors::WorldStateContributionInput;
 pub use contributors::WorldStateSectionContribution;
+pub use hosted_model_configuration::HostedModelConfigurationObservationV1;
+pub use hosted_model_configuration::HostedModelConfigurationOwnerV1;
+pub use hosted_model_configuration::HostedModelConfigurationV1;
+pub use hosted_model_configuration::HostedModelRequestEncodingV1;
 pub use qualification::QualificationTurnAdmissionIdentity;
 pub use registry::ExtensionRegistry;
 pub use registry::ExtensionRegistryBuilder;
