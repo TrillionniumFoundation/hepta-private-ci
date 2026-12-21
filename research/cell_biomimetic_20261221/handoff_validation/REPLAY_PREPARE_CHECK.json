@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.a5-replay-prepare-check.v1",
+  "date": "2026-12-21",
+  "replay_program_sha256": "d9280f6e76a69463fc98e717221d10c93d5e077f41c84afcf1214e3254a319f5",
+  "checks": [
+    {
+      "profile": "a5a",
+      "destination": "/workspace/scratch/82501886f443/replay-a5a-delivery-check-v1",
+      "exit_code": 0,
+      "source_files": 476,
+      "source_manifest_sha256": "19f641f77e1dff02759a56fe561ce82726ac3fb2f19dd7db6fce06fb4016a878",
+      "source_manifest_raw_bytes_match": true,
+      "written_source_manifest_match": true,
+      "ancestry": [
+        "combined_sources",
+        "PREFORMAT_OVERLAY",
+        "ROUND3_INPUT_DELTA",
+        "ROUND4_INPUT_DELTA"
+      ],
+      "prepare_result_sha256": "172656300d5d8c38c2f7f6e4fbdf768f3ef10f5dd6f60acf1e8c9debf09337de"
+    },
+    {
+      "profile": "a5b-v1",
+      "destination": "/workspace/scratch/82501886f443/replay-a5b-v1-delivery-check-v1",
+      "exit_code": 0,
+      "source_files": 480,
+      "source_manifest_sha256": "ba5ec609c89b86c938b4bce5e8c4acc37437e014ef322e1416dc641e33500a10",
+      "source_manifest_raw_bytes_match": true,
+      "written_source_manifest_match": true,
+      "ancestry": [
+        "combined_sources",
+        "PREFORMAT_OVERLAY",
+        "ROUND3_INPUT_DELTA",
+        "ROUND4_INPUT_DELTA",
+        "matching A5a states: a5a-round4",
+        "INPUT_OVERLAY_V1"
+      ],
+      "prepare_result_sha256": "d03fc216feda7640c3a162594a7328e2a378916d143a3b6cda733cbbb1aa7619"
+    },
+    {
+      "profile": "a5b-v2",
+      "destination": "/workspace/scratch/82501886f443/replay-a5b-v2-delivery-check-v1",
+      "exit_code": 0,
+      "source_files": 480,
+      "source_manifest_sha256": "d9d7b0bb2f10068976d91c09ff398956e47c83da72fbc5ecad6bd65bd6047a21",
+      "source_manifest_raw_bytes_match": true,
+      "written_source_manifest_match": true,
+      "ancestry": [
+        "combined_sources",
+        "PREFORMAT_OVERLAY",
+        "ROUND3_INPUT_DELTA",
+        "ROUND4_INPUT_DELTA",
+        "matching A5a states: a5a-round4",
+        "INPUT_OVERLAY_V1",
+        "INPUT_DELTA_V2"
+      ],
+      "prepare_result_sha256": "7f1d1c217d3fb46a09292b9d3d5ecad60c625f3782771afa746a3179ad5f5778"
+    }
+  ],
+  "existing_destination_rejected": {
+    "exit_code": 2,
+    "stderr": "Replay stopped: Destination must not exist\n",
+    "prepare_result_unchanged": true
+  },
+  "a5b_canonical_final_source_files_equal_archive": 25,
+  "rust_tests_executed": 0,
+  "native_calls": 0,
+  "training_calls": 0,
+  "explicit_run_branch_executed": false,
+  "scope": "Actual archive/source restoration, post-write byte identity and destination refusal only; does not repeat Rust qualification.",
+  "independent_static_review": {
+    "reviewer": "/root/cell_implementation_audit",
+    "result": "PASS_STATIC_REVIEW_ONLY",
+    "executed_replay": false,
+    "executed_rust_or_native": false,
+    "scope": [
+      "fixed inputs and complete as-tested source manifest binding",
+      "canonical archive paths and regular members",
+      "new destination and exclusive file creation",
+      "post-write readback verification and original manifest preservation",
+      "explicit just test argv and Cargo offline configuration"
+    ],
+    "limitation": "Cargo offline configuration is not operating-system network isolation or a measured assertion about all possible test-process network activity."
+  }
+}
