@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.ndu.signed-q16-plan.v1",
+  "purpose": "Check nonzero quantization and finite signed action values at the existing HIA choose ABI",
+  "classification": "Post-development numerical qualification on designed synthetic menus; not a held-out quality experiment",
+  "native_image_sha256": "31229fdb90d170d9e0cd7089d5d2d3287dd2530f4c1732bfcf297692ca6c9206",
+  "quantization": "floor(65536*(Qhat_i-min_feasible Qhat)) without clipping",
+  "planned_native_calls": 212,
+  "cohorts": {"rational_menus": 128, "deliberate_subquantum_ties": 16, "bounded_critic_error": 64, "explicit_boundaries": 4},
+  "pre_native_rejection_cases": ["NaN", "infinity", "value spread overflow", "negative cost", "invalid mask"],
+  "acceptance": ["Native matches emitted-integer reference", "Every feasible one-sided quantization error lies in [0,2^-16)", "Every feasible true-Q regret is strictly below 2*epsilon+2^-16", "Unique true optimum is retained when gap exceeds that bound", "All 16 designed near-ties expose a changed exact action while satisfying the regret bound"],
+  "seed": 64759356254,
+  "cloud_requests": 0,
+  "changes_original_native_artifact": false,
+  "learned_critic_accuracy_claim": false,
+  "performance_claim": false
+}
