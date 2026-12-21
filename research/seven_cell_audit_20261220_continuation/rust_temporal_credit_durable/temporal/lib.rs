@@ -24,3 +24,12 @@ mod error_wire;
 pub use completion::ScalarCreditCompletionV1;
 #[cfg(test)]
 mod completion_tests;
+
+mod training;
+mod training_profile;
+mod training_run;
+mod training_types;
+mod training_wire;
+pub use training::{TemporalCreditJournalV1, TemporalCreditPermitV1};
+pub use training_types::*;
+
