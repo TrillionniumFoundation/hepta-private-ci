@@ -79,6 +79,8 @@ mod legacy_boundary;
 mod legacy_admission_tests;
 #[cfg(target_os = "windows")]
 mod logging;
+#[cfg(any(target_os = "windows", test))]
+mod managed_token_policy;
 #[cfg(target_os = "windows")]
 mod path_normalization;
 #[cfg(target_os = "windows")]
