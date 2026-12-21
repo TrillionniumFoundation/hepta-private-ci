@@ -1,6 +1,8 @@
 # Hepta：以 NDU 控制联合输出过程的全仓审计与研究交付
 
-**本轮审计起始标识：2026-12-20；本次更新：2026-12-21，America/New_York。** 原始记录保留工具提供的UTC时间。报告依据固定仓库快照、已发布源码和实际执行原件，研究encoder初态、受控联合生成、完整费用、反馈与停止。最新已发布科学记录截至 `c37101407e0c298bbbba8fed5abe74510eb90489`。旧外部写者、旧时间测量、12组完整树训练、9组选中路径训练、6组计算图配对和75个whole-path worker分别绑定各自冻结参数与执行合同，不合并为一个独立样本集合。
+**本轮审计起始标识：2026-12-20；最终整合版本：V5。** 原始文件名和记录保留工具提供的 UTC 日期。当前结论以第十节为准；第一至九节保留各阶段的固定证据与当时边界。最新已发布风险结果分别为 91/485（ea77cebc…）与 77/464（865ebb83…），端到端规格为 d3faacec…；最后一次主线审阅固定于 e4873152…。不同模型、数据、费用合同、科学运行和保存复核不合并为一个样本集合。
+
+**当前判断：encoder → 联合生成过程 → 全局 NDU 的方向可行，已形成状态、完整梯度、物理时间配置与继承风险预算的统一实施规格；真实四自然模态联合训练和生产闭环仍未完成。** 新的有限证明及原生资格收窄了实现条件，硬预算分层、选中路径训练和独立 OOD 的负结果同时保留。第十节给出最新主线增量、全部新结果、风险归档与六项具体实施交付。
 
 ## 一、主要结论与本轮实质结果
 
@@ -78,7 +80,7 @@ dc=\mu(c,a)dt+\sigma_c(c)dW,\qquad du=h(c,u;a,\nu)dt+\sigma_u(c,u)dW,
 J=\mathbb E\left[\int_t^T e^{-\delta(s-t)}(f-\lambda L)(X_s,a_s,\nu_s)ds+e^{-\delta(T-t)}\Psi(X_T)\mid\mathcal F_t\right].
 \]
 
-偏好形成在前向状态 u 中；相应 BSDE driver 为 g=f−λL−δY，对 Y 仿射、不依赖 Z。本轮 digits 固定偏好和生成器，研究这一仿射特例中的资源控制，没有训练主动偏好形成。时间折扣、风险敏感系数、资源价格与形成费用各有含义，不能合并。[R6]
+偏好形成在前向状态 u 中；相应 BSDE driver 为 g=f−λL−δY，对 Y 仿射、不依赖 Z。早期 digits 控制消融阶段固定偏好和生成器，研究这一仿射特例中的资源控制；后继联合训练更新生成器和 actor，但没有训练主动偏好形成。时间折扣、风险敏感系数、资源价格与形成费用各有含义，不能合并。[R6]
 
 一般递归扩展要独立定义
 
@@ -148,9 +150,9 @@ dX_i=a_i b_i dt+\sqrt{a_i}\sigma_i dW_i.
 \left[Y_0^{\theta,\pi_\phi}\bigl(H_0^\theta(x)\bigr)\right].
 \]
 
-θ覆盖encoder、decoder和refiner定义的联合生成核，φ覆盖公共信息反馈控制。梯度既经过初态编码，也经过生成转移和动作选择；本轮新增实验固定已训练θ，仅更新φ，以先隔离控制收益，完整目标仍包括生成模型本身的训练。
+θ覆盖encoder、decoder和refiner定义的联合生成核，φ覆盖公共信息反馈控制。梯度既经过初态编码，也经过生成转移和动作选择；早期控制消融阶段固定已训练θ、仅更新φ，以隔离控制收益；后继实验已实际开展θ与φ的联合训练，完整目标始终包括生成模型本身的训练。
 
-训练首先固定目标、数据拆分和成本口径，再验证生成核确实能提供有价值的不同动作。小模型可精确求和所有叶子；大模型可采用可重参数化路径梯度、离散策略梯度、分布 critic 或分层 actor，但必须包含生成概率变化、连续载荷变化和控制费用。对 actor，梯度要按真实占用加权，并包含竞争项 π(a|H)[Q(H,a)−V(H)]，不能只奖励选中动作而漏掉概率归一化。
+训练首先固定目标、数据拆分和成本口径，再验证生成核确实能提供有价值的不同动作。小模型可精确求和所有叶子；大模型可采用可重参数化路径梯度、离散策略梯度、分布 critic 或分层 actor，但必须包含生成概率变化、连续载荷变化和控制费用。对本节仿射期望目标 J=E[F]，actor 的梯度要按真实占用加权，并包含竞争项 π(a|H)[Q(H,a)−V(H)]，不能只奖励选中动作而漏掉概率归一化。一般非线性递归 NDU 的梯度采用第十节所述伴随传播。
 
 训练目标可使用训练集标签；部署特征、反馈和输出导出只能依赖已经公开的信息。先冻结生成器学控制，是定位收益和费用的有效阶段；之后再更新生成器，让精修本身改善固定任务质量；最后联合优化，并重建版本绑定的 critic 和校准数据。把只训练 critic 的工作称为整个模型无需反向传播，没有依据。
 
@@ -354,7 +356,7 @@ confidence相对固定T的MAC少17.40%，但平均wall时间多56.26%；十二�
 
 ### 6.2 完整联合梯度、baseline与greedy部署差界
 
-对固定支持、可微且可交换期望的完整轨迹d，pη(d)包括实际token和actor动作概率，Fη(d)使用同一最终载荷与完整费用。一阶导数为
+对本节仿射路径回报目标 J=E[F]，在固定支持、可微且可交换期望的条件下，完整轨迹d的pη(d)包括实际token和actor动作概率，Fη(d)使用同一最终载荷与完整费用。一阶导数为
 
 \[
 \nabla_\eta J=\mathbb E[A+F S],\qquad A=\nabla_\eta F\vert_d,\quad S=\nabla_\eta\log p_\eta(d).
@@ -421,13 +423,13 @@ HIA 对这个方向有用：它可以承载有界动作选择、硬菜单、费�
 
 所有路径满足 18,000 预算。原生动作计数为 STOP 3,225、text 2,581、image 16；15 条 TI 在两个精修器完成后强制终止，无第三次 actor 决策。与旧全 T 运行相比，现在实际覆盖内容相关 STOP/T 选择及图像精修。
 
-目前原生 HIA 执行的是 selector；encoder、神经 actor、heads 和 refiners 仍是 NumPy F64，actor 每次仍计 288 MAC。转换、适配、FFI、控制检查的非 Linear 工作另有墙钟记录，`control_bridge_ns` 包含转换与 FFI 区间，不能把重叠区间相加。含输出和检查的整段约 4.238 秒也不是吞吐基准。这次确认了选择桥的真实接入，没有额外神经加速或模型质量改善。权威 `profile/report.json` 的 SHA256 为 `18c0442165fb0fd93d3ca625bad9ea78cbaf17e50e7147236ab440100fce8873`。[R13]
+在本节的3,240条路径实验中，原生 HIA 执行的是 selector；encoder、神经 actor、heads 和 refiners 仍是 NumPy F64，actor 每次仍计 288 MAC。转换、适配、FFI、控制检查的非 Linear 工作另有墙钟记录，`control_bridge_ns` 包含转换与 FFI 区间，不能把重叠区间相加。含输出和检查的整段约 4.238 秒也不是吞吐基准。这次确认了选择桥的真实接入，没有额外神经加速或模型质量改善。权威 `profile/report.json` 的 SHA256 为 `18c0442165fb0fd93d3ca625bad9ea78cbaf17e50e7147236ab440100fce8873`。[R13]
 
-### 7.4 最新 HIA 源的能力边界与下一实现
+### 7.4 固定 a2bc7／7c9ed8 源的能力边界与当时的实现方向
 
-补审固定 Hepta `a2bc7dd6d479ca667098b83bc4c9fcce87e92580`、hepta-runtime `7c9ed8d93ea3e5b976375315abef3526135ece5b`。当前 primitive Core v9 的闭合类型／指令表支持整数、bool、unit与受约束的buffer/chain资源，尚未列入F32/F64矩阵运算或GPU/NPU神经执行。binary64 JSON转换与打印的原生实现不等于浮点神经算子。[R23]
+补审固定 Hepta `a2bc7dd6d479ca667098b83bc4c9fcce87e92580`、hepta-runtime `7c9ed8d93ea3e5b976375315abef3526135ece5b`。这两个固定源中的 primitive Core v9 的闭合类型／指令表支持整数、bool、unit与受约束的buffer/chain资源，尚未列入F32/F64矩阵运算或GPU/NPU神经执行。binary64 JSON转换与打印的原生实现不等于浮点神经算子。[R23]
 
-因此HIA当前最直接的用途是预算预留、停止、mask、版本绑定及有界资源状态；完整encoder、decoder和训练更新仍有独立实现工作。定点actor是可检查的后继入口：固定输入域与共同乘积尺度，证明i64累积界，再将逐动作误差上界与动作margin比较。这里的间隔命题首先针对精确实数logit，旧F64点积及softmax舍入还需单独处理；转换、检查与域外回退也要计费。后继合成核和真实权重格式准备见下两节。[R23][R29][R30]
+在这一固定版本范围内，HIA最直接的用途是预算预留、停止、mask、版本绑定及有界资源状态；完整encoder、decoder和训练更新仍有独立实现工作。定点actor是可检查的后继入口：固定输入域与共同乘积尺度，证明i64累积界，再将逐动作误差上界与动作margin比较。这里的间隔命题首先针对精确实数logit，旧F64点积及softmax舍入还需单独处理；转换、检查与域外回退也要计费。后继合成核和真实权重格式准备见下两节。[R23][R29][R30]
 
 源码默认十二工具接口与本次会话提供的十一项HIA工具元数据分别记录，后者不是新的安装manifest。原默认发现请求绑定的旧作业failed/127，没有有效语言manifest；它不推翻已经保留并实际调用的selector ELF，也不证明当前最新编译器已经部署。后续新核须取得准确安装合同或另行完成明确选择的构建资格。补审的八份原件及独立审阅均保留。[R23]
 
@@ -730,6 +732,232 @@ Git内另有1,366,136-byte紧凑包 `external_reproduction_and_results.tar.xz`�
 
 这些封存与投影只处理已保存字节，没有重新训练、抽样、测时或评分。保存原件、验证可恢复性、重跑科学实验是不同动作，所有结论保留实际执行次数和数据复用范围。
 
+## 十、V5 最终整合：全局风险、端到端规格与最新主线
+
+本节整合此前 V4 之后的实际结果与静态推导。第七部分记录两次独立有限风险资格；第十部分固定最新主线 e4873152…，第十一部分给出已发布端到端规格。整合、封装及文档复核没有新增模型训练或重新运行科学资格；原始执行和失败仍各自保留。
+
+### 一、最新结论
+
+新增证据支持把多模态生成写成具有联合状态、完整费用和合法停止条件的受控过程，也明确了几项不能跳过的实施条件。有限类内优化、critic 残差资格及原生动作稳定性各自取得可复查结果；它们尚未合成一个已经完成四自然模态训练和推理的系统。
+
+| 新证据 | 已取得的事实 | 对原目标的直接含义 |
+| --- | --- | --- |
+| 固定 main bf415833… 与 e4873152… | 前一阶段根代理全文读取 25 篇；后一阶段完整核对 327 个新增路径、全文读 8 份 README；55 个非 research 根项身份相同 | 元数据覆盖和文档全文阅读分别记录，未重跑最新 main CI |
+| 硬预算保存审计 V2 | 实际退出 0；核对 76,035 个保存状态、7,325,130 个候选不等式 | 最优配置的有限类内最优性成立，但分层仍在 75/75 项输给 direct |
+| 递归 critic | 62 个有限案例、366 个具名检查；9 个负增益、6 个保守拒绝保留 | 值与导数残差都要控制；尚无真实学得 critic 的全域误差界 |
+| Ordered F64 margin | 60 个保存点全部严格通过；54 点 logits 位不同而动作相同 | 解释这些点的数值稳定性，不推出全历史或旧浮点 softmax 普遍等价 |
+| 物理计算时钟 | 局部 Hamiltonian、端点/双通道解及有限步接线合同已发布 | 可借用动态规划，不能直接照搬金融暴露的配权公式 |
+| 全局 CVaR | 91/485 及其后独立区间核 77/464 实际通过，真实 child/outer 均 0、最终 ECHILD | 检查有限合成风险例子；77 组中的 36 个真实可行 critic/cost 例仅接受 12、保守拒绝 24 |
+
+固定来源见 [V5-MAIN]、[V5-BUDGET]、[V5-AUDIT]、[V5-CRITIC]、[V5-MARGIN]、[V5-CLOCK]、[V5-INTEGRATION]、[V5-CVAR]。
+
+### 二、main 增量：真实覆盖与新增接线约束
+
+观察固定于 bf415833ae2fc2f9549a276121aed82483b87f17，根树比较基线为 f53bcaba29b65087c9fcf2f8fc4faba33a0ffd95。两份实际取回的根树各有 56 项；逐项比较 path、mode、type、Git 对象 SHA，55 个非 research 项相同，唯一变化的根项是 research。根项包含文件与目录，不是 55 个语义模块。这不证明部署环境、GitHub required checks 或当前运行状态也相同。[V5-TREE]
+
+阅读覆盖必须分开：根代理报告已全文读 25 篇；本审阅者全文读目标接口、实际数值 producer、研究总览、STOP 风险四篇，其余 21 篇只核保存正文身份与路径。两者不能叠加为两次独立全文审阅，也不能把旧全树 inventory 或其他 284 项数量写成全部语义通过。本次没有重跑主线测试、Actor、native、DP 或训练。[V5-MAIN][V5-OBJECTIVE][V5-PRODUCER][V5-STOP]
+
+目标审计区分两条链：HIA 的 latency_ns/artifact_bytes 性能目标，以及 typed NDU 的 ContributionSet、UtilityProfile、EvaluationPolicy 和可选注册 scalarization。后者先检查完整贡献、owner 覆盖及风险与资源可行性，再形成 Pareto 前沿；有注册 scalarization 时按该规则处理。无 scalarization 且前沿多于一项时返回 `ParetoSetRequiresSlowPath`，不会自动挑选一个组合；缺项不能填零，候选规划不等于生产激活授权。文稿引用的 typed NDU code ref 为 08b5ef86…、HIA code ref 为 5d680b82…；本增补消费该固定审计，没有重新获取这两个源码树或验证部署。[V5-OBJECTIVE]
+
+真实多模态后端因此须绑定同一 objective/generation/policy 身份、质量/费用单位、风险轴、全部 required owners、完成和同步条件。分类正确率、价格决策支付、延迟目标与递归偏好不能仅因都叫 NDU 就互换。新 GenerationContract 与 Controller 方法仍是适配设计，不冒称现有 Rust 类型已经包含它们。[V5-INTEGRATION]
+
+producer 文档还显示前 241 缓存与后 64 输入事件采用过不同矩阵乘法组织；后者经 AST 替换为显式乘积求和。模型、Python、NumPy、BLAS 的共同身份不足以锁定算序；跨事件比较须绑定真实执行实现，不能按 case 换后端通过门。[V5-PRODUCER]
+
+特定四头接口 \(Q_{\rm STOP}=0,\ Q_{\rm SUBMIT}=\pm(2p-1)\) 缺少 STOP 的严格最大间隔；平局且其他动作非正时仍可能选择 STOP，不能写成完全不可表示。准确 belief 与风险弃权若需独立调节，应使用明确的风险通道或另一参数化并计费。这不是所有 Hepta actor 的限制：本轮自由 96×3 线性 STOP 头不受该特殊关系约束。[V5-STOP]
+
+研究总览保留了根不可达的局部编辑、belief 修正后过早提交、均值改善但 CVaR 变差和新 OOD 负根，直接限制“局部优化自然提升全局 NDU”的主张。SCAN、价格头和有限 STOP 例子不替代四自然模态联合 encoder/generator；并发作者的结果不归为本审阅者执行。[V5-MAIN]
+
+### 三、硬预算的最优配置已经核对，负结论仍成立
+
+原实验固定五种 profile × 三个 Bernoulli 参数 × 五个预算，共 75 行。\(B\in\{64,128,256,512,1024\}\)，五层费用 \(1,2,4,8,16\)，每层 \(n_\ell\ge1\)。四法共同估计有限目标 \(t_4\)，不是无限层目标。已知精确层方差的 oracle 在这个正整数类中最小化方差；部署中如何获得这些方差仍未解决。[V5-BUDGET]
+
+全部 75 行里，最优分层方差高于 direct-fine；zero-tail cap 与 conditioned cap 也各有 75/75 行高于 direct。分层相对 conditioned cap 的改善保留，但不能省略更强的 direct 基线。分层/direct 保存比值约为 1.030181–126.313109，这不是墙钟加速比。[V5-BUDGET]
+
+比较的是共同最坏 inner-call 预算。direct 与本次分层实际用满 B；两个随机层方案固定重复 \(\lfloor B/16\rfloor\) 次，最坏费用不超过 B、期望费用更低，未将节省的调用再投入样本。因此四法不是相同期望消耗。真实模型 MAC、反向、规划与请求 wall time 是另外的账本。[V5-BUDGET]
+
+15 个 affine 负例的高四层方差为零，但正样本数合同仍花费 30 次调用。最优配置 \((B-30,1,1,1,1)\) 的方差比为 \(B/(B-30)>1\)。这约束当前类，不证明所有分层或 MLMC 都无效；另 60 个非仿射配置在本次固定律下也更差。[V5-BUDGET]
+
+V2 真实外部工具与子进程均退出 0，最终 ECHILD，源和 51 个冻结输入前后相同。核对覆盖 76,035 个状态（15 基态、76,020 非基态）、7,325,130 个合法 predecessor/candidate 不等式、27,510 个最终状态比较，以及精确成本、方差和字典序。它验证保存值的见证与归纳关系，没有新求 DP 表、生成原子、调用模型或更新参数。[V5-AUDIT]
+
+本审阅者未编写原 solver，但参与过上游 saved-cost 工作，作者独立性按此范围陈述。V1 真实退出 1 的历史保留：来源门错误要求动态 loaded-runtime 观察集完全相同；V2 只修正这一历史来源范围，冻结文件不变，新增模块/映射限定为原保存 AFTER 的精确集合。没有改方差、预算、阈值或原 solver，也未以成功覆盖失败。[V5-AUDIT][V5-V1]
+
+这闭合的是“保存的有限最优配置是否符合合同”，没有闭合“在真实递归大模型中比直接计算更省”。当前不能把这组 MLMC 结果作为部署降本理由。
+
+### 四、critic 的有限残差资格，及其尚缺的真实校准
+
+递归 critic 的唯一成功科学资格覆盖 62 个案例、366 个具名检查：18 个递归树案例含 126 节点和 18 次旧独立根参考；9 个局部 Hessian/covariance 案例含 48 个方向；4 个反例；31 个更新案例。affine、entropic、implicit 分别执行自己的算子；后两者没有静默替换原 affine NDU。entropic 的 log 区间固定使用 K=32 有理级数与余项。[V5-CRITIC]
+
+31 个更新中，15 个具有严格正的充分下界，另一个为零步、零增益；15 个拒绝含 9 个真实负增益和 6 个真实正增益但被保守拒绝的案例。固定 \(L=1\) 二次例子的
+\[
+C_{11}=\widehat g\,s-E|s|-\tfrac12s^2
+\]
+是充分非下降条件，不是发现全部正收益的必要条件。保存复核的 11,692 项格式/身份/关系检查不等于新科学样本，其中 7,012 项只是有理数规范性检查。[V5-CRITIC]
+
+反例说明值误差小不能代替导数误差小；遗漏子值误差对父梯度的耦合，即使其他残差为零也会出错。实际 θ/φ 训练须保留概率、encoder/cache、载荷、费用和继续值的参数链。冻结 critic 参数不等于可以 detach 其 live 输入。物理时钟控制还需状态曲率或 HVP 的误差，现有值/参数梯度资格不自动提供该项。[V5-CRITIC][V5-INTEGRATION]
+
+### 五、60 个 Ordered F64 保存点的严格动作结论
+
+分析绑定旧 532 次调用、1,064 条 before/after 记录和 300 条 comparison，再按预声明的 legacy_f64_logits_available=true 选 60 点，没有按 margin 大小筛选。54 点来自既有强制路线资格，6 点来自 remaining 输入，三个 seed 各 20 点。全部 60 点严格非平凡通过，精确并列、inconclusive、数学失败均为 0。[V5-MARGIN]
+
+核的假设为顺序 binary64 乘加、RNE、gradual underflow、无 FMA/重排，成功路径中间值有限。原 F64 输入、权重和 bias 按精确 dyadic 解释，逐列使用
+\[
+E_j=\gamma_{98}\Bigl(\sum_{i=1}^{96}|x_iw_{ij}|+|b_j|\Bigr)
++\frac{193\eta}{1-98u},\qquad u=2^{-53},\quad\eta=2^{-1075}.
+\]
+合法 winner 的保存 gap 严格大于两列误差界之和，推出给定点与精确实数 affine 的唯一 argmax 相同。最小保存严格余量约 1.371002541552，最大单列误差界约 \(2.6747820\times10^{-10}\)，最大实际误差约 \(2.1112001\times10^{-12}\)。全部科学判断使用精确 Fraction，小数只作显示。[V5-MARGIN-THEORY][V5-MARGIN]
+
+54 点 native 与旧 NumPy logits 位不同，但保存的 native argmax、旧 logits argmax、旧浮点 softmax 后 argmax 动作均相同。后一项是保存观察，不由 affine margin 在全部输入上推出。理想精确 softmax 的 TV 界也不包含旧 exp/除法舍入、temperature/clipping 或 greedy Dirac 轨迹；没有所有可达历史的统一条件，不能推出全请求价值或训练梯度等价。[V5-MARGIN]
+
+本次 margin 分析新增 actor/native/model 调用、抽样和 optimizer update 全为 0。60 点不是新的自然路线覆盖，没有覆盖更新后 θ/φ、全部输入域或新增推理速度/质量。所消费的 Ordered F64 调用采用固定 52 源研究编译器快照及其独立资格；本轮保存分析没有重新核验 Hepta 主线或默认 MCP 生产入口完成接入，研究核通过不构成生产部署完成的证据。
+
+### 六、物理计算时钟明确了 Merton 类比的可用部分
+
+已发布理论固定
+\[
+dX=\Bigl(b_0+\sum_i a_i b_i\Bigr)dt+\sum_i\sqrt{a_i}\sigma_i\,dW^i,\qquad
+dB=-\Bigl(r_0+\sum_i r_i a_i\Bigr)dt.
+\]
+\(a_i\) 是推进速率，不是 actor 概率或模态输出融合权重。在给定平滑值函数、共同物理滤过和合法域下，
+\[
+\kappa_i=b_i^\top\nabla_XV-(\lambda+V_B)r_i+
+\tfrac12\sigma_i^\top(V_{XX}-\rho pp^\top)\sigma_i .
+\]
+其中 \(p=\nabla_XV\)。直接资源价格 \(\lambda\) 与剩余预算继续价值 \(V_B\) 同时存在，计过 MAC 罚项不能成为省略后者的理由。这里 \(\rho=0\) 对应该局部模型没有 Z 风险项的情形；\(\rho>0\) 是明确的另一目标扩展。[V5-CLOCK]
+
+独立创新时 Hamiltonian 沿 \(a_i\) 线性；在 \(\sum a_i\le U\) 下，正的唯一最大 \(\kappa_i\) 导向该通道满额端点，全部为负时可取零推进。这不意味着整个请求只输出一种模态，后续状态/同步/预算改变仍可切换。两个真正同时相关的通道才可能出现 \(2b\sqrt{a_1a_2}\) 和内部最优，不能直接照搬金融式协方差逆配权。[V5-CLOCK]
+
+集成附录限定了实际接线：互斥串行轮转不自动产生同时相关的交叉 quadratic variation；token/STOP 跳变不是可直接求 Hessian 的连续坐标；随机预算扩散可能新增 \(V_{BB},V_{XB}\)；零速率仍可能付固定支出，idle 不等于免费 STOP。[V5-INTEGRATION]
+
+首个可实施后端应保留有限步联合核、实际时长和资源账本，再让连续理论在条件成立时产生候选。critic/HVP、规划、未选分支、转换、验证与回退均收费。物理时钟理论和集成附录目前是已发布的 SOURCE ONLY 设计，没有对应的新模型训练、硬件速度或全局最优结果。
+
+### 七、CVaR 后继实际结果：全局承诺需要继承条件预算
+
+原待运行位置现已由根代理新提供的真实结果填入。固定源发布 8c78820c02828f70b521a3482a6066a1fec63e70；唯一实际工具 5621a4 退出 0，科学 child 真实退出 0，最终 ECHILD、observed=[]，无超时或日志错误。实际完成 91 个案例、485 个检查，原件根清单 SHA256 为 584de0e5f2499d28d6a4da2a929a31960a1a3fa25c1065cca83c8f57b5e1bdbe；执行收据 SHA256 为 ed97ff66dd3c1a5b9a5a7921ff359f8108e1105de3782348249a2a27a0800252。完整公共结果已发布于 ea77cebc2a4bd00b52d9119a065f687b46ef19ec，并逐文件回读及 TLS 分支确认；统一私有原件已保存，入口见本节第九部分。[V5-CVAR][V5-CVAR-RESULT]
+
+| 有限组 | 实际案例 / 检查 |
+| --- | ---: |
+| CVaR 阈值与原子 | 24 / 72 |
+| 重规划 | 3 / 27 |
+| 条件预算分配 | 9 / 54 |
+| 有限 LP 对照 | 42 / 294 |
+| law mixture | 3 / 9 |
+| 非线性递归 | 3 / 9 |
+| 非单调反例 | 1 / 2 |
+| 隐损失积分 | 3 / 9 |
+| 规划费用 | 3 / 9 |
+
+理论固定根阈值 η，把 \(z_0=(1-\alpha)(K-\eta)\) 作为条件期望超额损失预算；每次决策前向公开动作/结果分支分配子预算，按物理概率满足加权预算条件。实际观察后继承对应 z，并保留已付费用、时间和原目标状态。z 不是现金或逐路径损失上限，也不是每到一层重新设置的 CVaR cap。[V5-CVAR]
+
+保存的费用 \(c=1/2\) 反例中，原根承诺 CVaR 为 3/2；在子节点按 naive conditional CVaR 改选后，根 CVaR 变成 7/4。固定 η 和继承 hinge 预算能识别该违约。终端隐藏损失须先算 hinge 再积分，不能以均值的 hinge 替代。新规划费用也会消费原风险预算，不能让付费 fallback 冒充原免费合同。[V5-CVAR]
+
+fixed-η、固定有限物理核、可实施随机化及已计费用下的期望目标可写成有限 LP；完整 CVaR 的 policy-law mixture 与同情景线性暴露不同。一般递归 NDU 保留风险可行递推还需坐标单调和可拼接条件，不能直接继承 LP、两政策混合或神经训练全局最优结论。[V5-CVAR]
+
+内部科学 0.06160396301129367 秒、外层到结果 0.4799138570087962 秒、真实工具 0.68212862 秒属于重叠范围，不能相加，亦不是模型推理性能。该资格只运行有限有理数合成例子；真实生成核/critic 的尾部 law、学习误差与生产风险参数仍待校准。
+
+#### 已发布 learned-risk 附录的新增条件
+
+后继正式提交 0b0a0dbe4cfd6a7d3bd4a7757f932e9e088e8859 给出了 learned critic 与核误差的接线；这是 SOURCE ONLY 理论，不增加上述 91/485 的实际计数。若物理核在有效集合内、子预算在结果前确定、终端真实条件 hinge 被上界且完整费用已进入损失，则预算门可以保持根风险约束。以 TV 定义为半 L1 距离时，单步余量为 \(\epsilon^p\operatorname{osc}(z)\)，没有额外系数 2。动作实际分布、隐藏联合结果、稀有分支支持和新版本变化都须在覆盖域内。[V5-LEARNED]
+
+统计同时覆盖和运行失效补偿是不同的合同。冻结校准资料 D 上的全域事件可给出 \(P_D\{\mathrm{CVaR}(L_{\pi_D}\mid D)\le K\}\ge1-\delta\)，不能改写成混入 D 后的无条件 CVaR 必然合格，也不能把被接受政策的条件违约率直接写成 δ。若采用实际自适应过程的有效失效率，并已知完整 hinge 上界 M，则另一充分条件须预留 \(D_{\rm fail}=M(\sum_k\delta_k+\delta_{\rm term})\)；未知 M、未知尾部或只有单点平均误差时不能填写该余量。[V5-LEARNED]
+
+区间核后继已完成唯一实际运行：科学源 0b55aedadef742f271d73dfc65b3038f33f4ee8e、外层 2c596d3ef820001bcab70c68cb7c14d42700c434，工具 0cc235/exit 0、Popen.wait 0、最终 ECHILD []；77 个有限案例、464 个检查完成。36 个 critic/cost 案例的真实有限 law 全部风险可行，区间门接受 12、保守拒绝 24；另保留 nominal 核低估、adjoint 冒充物理概率、自适应选择破坏单点覆盖、新费用及出域真实核等反例。结果已发布于 865ebb831b41164a6dc23becc50a75e5e16f1577，原根清单 8c5ada05377a131b107628e2bfbb73f4477cf1db1773420553e270607cc280a4、收据 9c08cadb4701f6f71165e241e680dff5a832d8f1daa02d3b3bfcf0329e32d093。它与 91/485 是两个不同资格，科学时间 0.04894605699519161 秒与外层 0.45340368199686054 秒重叠、不相加；没有校准真实多模态模型。[V5-AMBIGUITY]
+
+完整成本上界、可实施备用合同、真实覆盖域和保守有限精度预算仍是实质 blocker，有限已知区间通过不能代替学得模型的统计覆盖。
+
+### 八、仍需闭合的工程与研究条件
+
+最新一次只读观察仍未关闭原 Omni 元数据 provider 任务。原 job de971804-ad8a-4ba9-b07a-44d59444ba3d 的控制查询真实退出 0，但 provider 仍为 unknown/unavailable，cloud_receipt=null、artifacts={}、submit_attempts=1、cloud_execution_stopped=false。此次错误为 IntegrityError，旧 FileNotFoundError 快照原样保留；控制查询成功不能据此断言 provider 已成功、已失败或已停止。没有新增 submit/run/create/bind，也没有绕过完整性检查。来源为 OBSERVATION_PUBLIC.json 与封存清单 SHA256 `68b83d6143db0bb5422d36d4743b9e0fcd45e375505691c4ce2a3358e6f016e2`；该观察的原件与公开字段保存在本节第九部分的风险统合包；控制查询不构成新科学执行。
+
+| 待闭合项 | 必须取得的下一层证据 |
+| --- | --- |
+| 四自然模态联合状态与生成 | 固定 encoder、生成权重和真实 codec/资产，验证文字、声音、图像、视频的联合核、同步、完成与合法 STOP；有限数字案例与零权重构造不能代替 |
+| typed NDU 与 owner 接线 | 同一目标、质量/费用单位、风险参数、资源责任和 required owners 的注册身份；规划结果如何成为可审查的执行合同 |
+| 学得 critic 与风险校准 | 值、参数导数、必要的状态曲率及真实尾部 law 的有效误差；覆盖未访问历史和版本变化，保留保守拒绝与真实负收益 |
+| 真正联合训练与部署一致性 | θ/φ、公开状态、未保留提案、token 与 STOP 的全部梯度路径；训练 surrogate、部署抽样律和有限精度模式之间的实际对应 |
+| 完整实际费用 | 规划、critic/HVP、未选子树、转换/FFI、同步、日志、失败、回退、提交与资源释放；与足够强的直接基线按同一预算合同比较 |
+| 全域数值与动作责任 | 新权重和所有相关输入的 mask、域、误差/余量与实际 softmax 行为；60 保存点通过不能替代统一可达历史条件 |
+| 权威执行与主线门禁 | 未知任务保持未知直到有权威终态；已完成本地门禁与 GitHub/main required checks 分别报告，不以新成功抹掉旧失败或未闭合状态 |
+
+实施顺序应从可执行的有限联合核和完整合同开始，先把输出、时间、费用、停止与责任接齐，再让连续时钟、critic、风险门和联合梯度逐层进入。实验证明的范围始终随固定模型、数据、版本、政策类与预算合同记录；本轮没有形成“四模态系统已完成”“全局最优已证明”或“所有 blocker 已闭合”的结论。
+
+### 九、已持久保留的本轮证据
+
+下列 Library 指针均来自实际保存与回读收据。归档在本地做过全部成员/字节核对，Library 回读确认了 item、版本与大小；未将元数据回读写成再次下载全部远端字节。V2 包含原 51 个输入和 V1 历史，不包含整套操作系统；恢复旧精简缓存仍应按原逐成员映射执行。
+
+| 完整文件名及 Library 入口 | 版本 / 大小 | SHA256 |
+| --- | --- | --- |
+| [Hepta_NDU_Stratified_Hard_Budget_Actual_20261221.private.tar.xz](https://chatgpt.com/library?file_id=libfile_fde3_f-c94f8c2890748191937008f7f6eaa078_8da960a3c0b48191a74898256d846263&account_id=personal) | v1 / 1,446,564 B | efec21d8cfa98ca671a6eabb52238c73c5e3aef67c8fb512278ee316648e9318 |
+| [Hepta_NDU_Stratified_Saved_Audit_V2_20261221.private.tar.xz](https://chatgpt.com/library?file_id=libfile_fde3_f-a70df433dca48191880d31d3a61832a0_8da960a3c0b48191a74898256d846263&account_id=personal) | v0 / 1,604,396 B | 046ac71791209faaa8e80d95b7c4e38a1ef0f18720db1b24afa4f8df3e5978b3 |
+| [Hepta_NDU_Stratified_Saved_Audit_Failed_Run_20261221.private.tar.xz](https://chatgpt.com/library?file_id=libfile_fde3_f-3dada203949c8191a08e62bcb372d7af_8da960a3c0b48191a74898256d846263&account_id=personal) | v0 / 1,481,400 B | 8bf59333fe4e413c135fa97d66e4de8f7e1376b22081487bbdbd2f5b65ecf155 |
+| [Hepta_NDU_Recursive_Critic_Qualification_20261221.private.tar.xz](https://chatgpt.com/library?file_id=libfile_fde3_f-61ccd281f3b481918723147b54a534a0_8da960a3c0b48191a74898256d846263&account_id=personal) | v1 / 602,368 B | 2284d3191ef0bac3d877f5d6f53705154f250863760c02cde4d2ad85c184f817 |
+| [Hepta_NDU_Ordered_F64_Margin_Actual_20261221.private.tar.xz](https://chatgpt.com/library?file_id=libfile_fde3_f-65a1f65d23c0819185b0c0730c7b4733_8da960a3c0b48191a74898256d846263&account_id=personal) | v0 / 7,022,548 B | 8cc755c85bce8c140e70f9cb3f0ef7aa70967b5699eca021cb4b21b2a78a01f2 |
+
+[Hepta_NDU_Global_CVaR_Risk_Budget_20261221.private.tar.xz](https://chatgpt.com/library?file_id=libfile_fde3_f-747ae5b2db5c819196b2cf2ae6376148_8da960a3c0b48191a74898256d846263&account_id=personal) 已实际保存为 v0，167,680 B、SHA256 `8528ad334cc8417f09e7f6cc72e400fa9da18fe749b708b425af0c6eea00be7a`。252 成员全部回读、248 输入首末一致，包含 91/485 与 77/464 原件、五份独审、两次结果发布回执、learned-risk 及最新 cloud unknown。它不包含其后新增总规格或最新 main 文档整合；这些另绑定 Git 固定提交。原失败与早期版本均保留。
+
+### 十、最新 main 已推进至固定 e4873152…
+
+截至最后一次主线读取，固定提交为 e487315222cf4c4400308b0c27ab33eb4a667676。相对 bf415833…，compare 接口仅给出 300 个文件；改用两端完整根树、research 树及 13 个新增目录的完整递归树，确认 327 个新增 blob、0 旧 blob 修改/删除。55 个非 research 根项和原 29 个 research 项身份相同；research 从 29 项增至 42 项。8 份关键 README 全文阅读中，root 与 ndu_theory 各负责 4 份；327 路径覆盖不等同于 327 文件的语义审计。[V5-LATEST-MAIN]
+
+| 新主线报告 | 已读固定报告的具体事实 | 对当前判断的改变 |
+| --- | --- | --- |
+| 实际 Head196 精确 QP | 七个保存候选；joint196 次优上界约 5.1489066e−15，PGD2000 约 6.5525921e−19 | 同一保存二次目标已高度优化；应核教师、表示、动作与全局风险连接 |
+| Head196 实际应用 | 301 完整世界、132,478 状态；confirmation_060 部分，最终 305 评价未释放 | 不能宣布七候选在完整 305 世界改善；inode 失败、续接成本和缺失结果仍要闭合 |
+| HIA 权重原字与范围 gate | 375 唯一输入、750 native＋750 VM、零不匹配；17/43 Core ops | 可作事务前检查，无写入/CAS/完整解析，不等于全模型编辑或速度提升 |
+| HIA 终点风险选择 | 1,258 输入、2,516 native＋2,516 VM、57 Core ops；固定三支付与 λ/η | 在准确 belief 外提供 STOP 区间；仍须接根固定 η、真实概率、完整费用和继承 z |
+| 原 AST confirm64 | 64 旧世界、57,622 完整 Actor；动作差 0，E6/R3 字差分别 923,806/923,450 | 512 值数组与 256 PMF 可按固定合同复用；不是逐字或所有输入等价 |
+| Pocket 支持与范数 | 同一理想图 fixed4/any≤4/all768 必要正确上界分别 1/32、7/32、18/32；W1 layer cap 在原 global ball 冗余 | 更多同一固定支持优化或单独放松该 layer cap 不足；上界不是可实现准确率 |
+| 完整有限 DAG 风险 | 作者报告 16 个 DAG＋6 个预声明预算，14 可行最优、2 不可行 | 合成完整 law 比独立边缘更接近原目标，仍无真实 checkpoint/305/四模态调用 |
+
+以上是对其他作者固定报告的阅读，root 没有重新执行这些程序，不能将其 native、Actor 或求解次数并入自己的新运行总数。原 AST producer 修正也没有给新权重提供质量接纳。Pocket routing 还要求区分 raw probability、V3 校准、ACT 输入和 resident 相对范数合同；旧 480 输入已曝光，校准 Brier 略差于 prior 的结果保留。[V5-HEAD196][V5-TERMINAL][V5-AST][V5-POCKET]
+
+终点选择使用 \(U_{\lambda,\eta}(R)=R-\lambda(-R-\eta)_+\)。若嵌入全局 CVaR 约束的固定 η 拉格朗日子问题，常见归一化为 \(\lambda=\nu/(1-\alpha)\)；局部 gate 不选择全局 η、校准 p 或保证根可行性。保存矩阵 QP 的精确结论也不覆盖浮点 Gram 形成误差或完整非线性训练。
+
+### 十一、端到端规格已经发布，原目标的实施接口进一步收敛
+
+正式规格与独立审阅发布于 d3faacecf321be5fefc231cae501bbb2e9c24a98，正文 181 行、20,507 B，SHA256 be07957e6969f30a98a0bfd126862e5e1e4049f836ec586c1943815177ab24a2，绑定 12 份固定来源。独审未见剩余确定数学或接线错误；它仍是实施规格，没有新增四自然模态训练。[V5-END-TO-END]
+
+规格将同一请求固定为
+\[
+S=(H,\xi,h_\theta(H),Y,D,c,B,t,\eta,z,v),
+\]
+依次记录公开历史、必要信念、encoder 状态、联合载荷、完成/同步、已付成本、剩余资源、实际时间、固定风险阈值、继承风险预算和完整版本。隐藏状态与折扣相关时，普通后验之外还需折扣质量；非线性聚合时不能随意改变规划/抽样树层次。
+
+实际选择使用物理 \(q_{a,y}=\mu(a\mid S)p(y\mid S,a)\) 分配风险预算；递归目标的敏感度 λ 单独传播。对 \(V_n=A_n(w,h_n,q_n,\{V_j\})\)，完整梯度包含直接 live 导数、\(\partial_{q_j}A_n D_wq_j\)、子值链及叶子梯度。路径估计使用 λ/P 需要精确系数、局部固定正支持和合法 baseline；低值误差、带噪 adjoint 或简单 detach 不会自动给出无偏训练。
+
+两项接缝已在最终规格中明确：DAG 共享须在参数邻域内保持同一数学函数与 AD 边，不能只凭当前值相等；在线风险失败补偿预留 \(M(\sum_k\delta_k+\delta_{\rm term})\)，终端上界确定有效时才能令终端项为零。原 \(V(t,X,B)\) 的物理 Hamiltonian 仍仅提出候选，加入 z 后的增广生成元及边界没有冒称已解。
+
+规划本身须在执行前准入，包含 encoder、critic/HVP、求解、验证和记录；正规划费用不能事后用免费 STOP 消除。接口明确为 open_contract、admit_meta、observe_plan、commit_choice、execute、reconcile_stop；unknown 取消保留未决责任。后继六个实作交付是 RequestState/EventReceipt、MetaContract/RiskGate、RecursiveEvaluator/GradientTrace、PhysicalMacroAction、VersionAdmission/Commit，以及同合同完整费用外部评价。
+
+### 固定来源
+
+以下均指向固定提交。主线整合正式版本的导航文件名是 DOCUMENT_INDEX.json；该发布前导航修复不改变已记录的阅读范围。[V5-MAIN-REVIEW]
+
+[V5-MAIN]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bf415833ae2fc2f9549a276121aed82483b87f17/research/wsp_research_and_implementation_20261221_0b80/README.zh.md
+[V5-TREE]: https://github.com/TrillionniumFoundation/hepta-private-ci/compare/f53bcaba29b65087c9fcf2f8fc4faba33a0ffd95...bf415833ae2fc2f9549a276121aed82483b87f17
+[V5-OBJECTIVE]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bf415833ae2fc2f9549a276121aed82483b87f17/research/wsp_allowed_risk_preflight_20261221_0b80/NDU_OBJECTIVE_SOURCE_AUDIT_ZH.md
+[V5-PRODUCER]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bf415833ae2fc2f9549a276121aed82483b87f17/research/wsp_head196_producer_identity_20261221_0b80/PRODUCER_PROVENANCE.zh.md
+[V5-STOP]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bf415833ae2fc2f9549a276121aed82483b87f17/research/wsp_stop_terminal_risk_20261221_0b80/README.zh.md
+[V5-MAIN-REVIEW]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/640986785cb6665da715649f256f2168de061006/research/ndu_completion_20261219/main_bf415833_ndu_integration_review_20261221/ARCHITECTURE_IMPLICATIONS_ZH.md
+[V5-BUDGET]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7230f28c1037f77bdf1a35b260700a03906af0c0/research/ndu_completion_20261219/stratified_mlmc_hard_budget_results_20261221/README_ZH.md
+[V5-AUDIT]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a8805252e737d58c984eca2df09ce7ba0c69bf65/research/ndu_completion_20261219/stratified_mlmc_saved_audit_v2_results_20261221/RESULTS_ZH.md
+[V5-V1]: https://github.com/TrillionniumFoundation/hepta-private-ci/tree/b544a76f0b60b14ec8b8c50022b22d0bf11f6c24/research/ndu_completion_20261219/stratified_mlmc_saved_audit_results_20261221
+[V5-CRITIC]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/95ac7ca631a6102c6301b72388e63cde0fd89511/research/ndu_completion_20261219/recursive_critic_qualification_results_20261221/RESULTS_ZH.md
+[V5-MARGIN]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/95ac7ca631a6102c6301b72388e63cde0fd89511/research/ndu_completion_20261219/low_cost_control_20261220/ordered_f64_margin_results_20261221/README_ZH.md
+[V5-MARGIN-THEORY]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e393da4598cbc1cdf13df2fd2c1e495b4fb492ab/research/ndu_completion_20261219/low_cost_control_20261220/ordered_f64_margin_analysis_20261221/THEORY_ZH.md
+[V5-CLOCK]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/50799a1b80859999cd1842314b3939f1e6f75ea5/research/ndu_completion_20261219/physical_clock_allocation_20261221/THEORY_ZH.md
+[V5-INTEGRATION]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e9dfdbc75edbe873a63450b56603735c38c6e14b/research/ndu_completion_20261219/physical_clock_integration_20261221/APPENDIX_ZH.md
+[V5-CVAR]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8c78820c02828f70b521a3482a6066a1fec63e70/research/ndu_completion_20261219/global_cvar_risk_budget_20261221/THEORY_ZH.md
+[V5-LEARNED]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0b0a0dbe4cfd6a7d3bd4a7757f932e9e088e8859/research/ndu_completion_20261219/global_cvar_learned_risk_20261221/THEORY_ZH.md
+
+[V5-CVAR-RESULT]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/ea77cebc2a4bd00b52d9119a065f687b46ef19ec/research/ndu_completion_20261219/global_cvar_risk_budget_results_20261221/README_ZH.md
+[V5-AMBIGUITY]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/865ebb831b41164a6dc23becc50a75e5e16f1577/research/ndu_completion_20261219/global_cvar_ambiguity_results_20261221/README_ZH.md
+[V5-END-TO-END]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d3faacecf321be5fefc231cae501bbb2e9c24a98/research/ndu_completion_20261219/end_to_end_portfolio_contract_20261221/SPECIFICATION_ZH.md
+[V5-LATEST-MAIN]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f20565f59debdfb29f361de3e921040da8c2a938/research/ndu_completion_20261219/latest_main_e487_reconciliation_20261221/NOTE_ZH.md
+[V5-HEAD196]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e487315222cf4c4400308b0c27ab33eb4a667676/research/wsp_head196_actual_exact_qp_20261221_0b80/README.zh.md
+[V5-TERMINAL]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e487315222cf4c4400308b0c27ab33eb4a667676/research/wsp_hia_terminal_risk_selector_20261221_0b80/README.zh.md
+[V5-AST]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e487315222cf4c4400308b0c27ab33eb4a667676/research/wsp_original_ast_confirm64_20261221_0b80/README.zh.md
+[V5-POCKET]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e487315222cf4c4400308b0c27ab33eb4a667676/research/hepta-wsp-pocket-contract-routing-20261221-0b80-r1/README.zh.md
+
 ## 固定项目来源与一手背景
 
 项目引用均指向可复查的固定提交；PR 运行状态是第八节注明的观测截面。
@@ -756,7 +984,7 @@ Git内另有1,366,136-byte紧凑包 `external_reproduction_and_results.tar.xz`�
 - [R20] 48个独立worker的实际费用、重复测量波动、独立审核及完整原件。
 - [R21] 固定2bc源码的实际Bazel锁检查、工具安装与原件身份。
 - [R22] 三次编译取消、两次精确匹配的维护删除及条件恢复记录。
-- [R23] Hepta／Runtime最新固定源的整数Core、工具合同、定点actor条件及实际选择桥范围。
+- [R23] Hepta／Runtime a2bc7／7c9ed8 固定源的整数Core、工具合同、定点actor条件及实际选择桥范围。
 - [R24] 十四真实预算的全部概率律、实际路径、紧预算负结果及独立审计。
 - [R25] 冻结权重的虚拟预算坐标修复、全菜单恒等检查与保留的负结果。
 - [R26] 完整合同嵌入、预算单调性、有费用的区间改进与3,408个精确案例。
