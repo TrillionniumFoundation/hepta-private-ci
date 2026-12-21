@@ -32,6 +32,10 @@ pub use root_observer::RootFinalUseObserverV1;
 #[path = "final_use_store_windows.rs"]
 mod windows;
 
+#[path = "final_use_store_io.rs"]
+mod io;
+use io::Directory;
+
 const STATE_SCHEMA_V1: u32 = 1;
 const STATE_SCHEMA_V2: u32 = 2;
 const STATE_SCHEMA_V3: u32 = 3;
@@ -82,7 +86,7 @@ struct StoredV3 {
 }
 
 #[derive(Clone, Copy, Deserialize, Eq, PartialEq, Serialize)]
-enum StoreTrust {
+pub(super) enum StoreTrust {
     SingleKey([u8; 32]),
     IssuerKeyRing([u8; 32]),
     ControlledProfileV1([u8; 32]),
@@ -110,12 +114,12 @@ impl StoreTrust {
 }
 
 pub(super) struct Store {
-    root: File,
+    root: Directory,
     signer_id: String,
     trust: StoreTrust,
     #[cfg(unix)]
     claims: Mutex<Option<ClaimJournal>>,
-    _lock: File,
+    _lock: Option<File>,
 }
 
 #[cfg(unix)]
@@ -147,6 +151,24 @@ impl ClaimJournal {
 }
 
 impl Store {
+    #[cfg(windows)]
+    pub(super) fn open_windows(
+        directory: crate::windows_private_owner::PrivateStoreDirectory,
+        signer_id: &str,
+        trust: StoreTrust,
+        initial: FinalUseRevocations,
+        frontier: &dyn crate::AuthorityFrontierStore<super::FinalUseFrontier>,
+    ) -> Result<(Self, State), FinalUseError> {
+        Self::open_locked(
+            io::LockedDirectory::from_windows(directory)?,
+            signer_id,
+            trust,
+            initial,
+            /*allow_startup_head_advance*/ false,
+            Some(frontier),
+        )
+    }
+
     pub(super) fn open_pq_key_ring_exact(
         root: &Path,
         signer_id: &str,
@@ -239,17 +261,34 @@ impl Store {
         initial: FinalUseRevocations,
         allow_startup_head_advance: bool,
     ) -> Result<(Self, State), FinalUseError> {
-        let root = prepare_directory(root)?;
-        let initialized = entry_exists(&root, "authority.lock")?;
-        let lock = open_private(&root, "authority.lock", Access::Create)?;
-        lock.try_lock().map_err(|_| FinalUseError::StateLocked)?;
+        Self::open_locked(
+            io::lock_directory(root)?,
+            signer_id,
+            trust,
+            initial,
+            allow_startup_head_advance,
+            #[cfg(windows)]
+            /*frontier*/ None,
+        )
+    }
+
+    fn open_locked(
+        opened: io::LockedDirectory,
+        signer_id: &str,
+        trust: StoreTrust,
+        initial: FinalUseRevocations,
+        allow_startup_head_advance: bool,
+        #[cfg(windows)]
+        frontier: Option<&dyn crate::AuthorityFrontierStore<super::FinalUseFrontier>>,
+    ) -> Result<(Self, State), FinalUseError> {
+        let initialized = opened.initialized;
         let store = Self {
-            root,
+            root: opened.root,
             signer_id: signer_id.to_owned(),
             trust,
             #[cfg(unix)]
             claims: Mutex::new(None),
-            _lock: lock,
+            _lock: opened.lock,
         };
         let has_state = entry_exists(&store.root, "authority.json")?;
         let mut state = if has_state {
@@ -323,6 +362,8 @@ impl Store {
                 return Err(FinalUseError::InvalidTrust);
             }
             state.failed = false;
+            #[cfg(windows)]
+            io::validate_windows_prewrite(&state, &initial, signer_id, trust.profile(), frontier)?;
             if header.schema != trust.schema() {
                 // Publish a complete legacy nonce set before its journal-based
                 // snapshot. Retrying an interrupted migration is idempotent.
@@ -344,6 +385,8 @@ impl Store {
                 used_nonces: Default::default(),
                 failed: false,
             };
+            #[cfg(windows)]
+            io::validate_windows_prewrite(&state, &initial, signer_id, trust.profile(), frontier)?;
             store.replace_claims(initial.authority_epoch, &state.used_nonces)?;
             store.persist_snapshot(&initial)?;
             state
@@ -471,12 +514,12 @@ impl Store {
         };
         let bytes = serde_json::to_vec(&stored).map_err(|_| FinalUseError::Unavailable)?;
         let mut file = open_private(&self.root, "authority.next", Access::Create)?;
-        file.set_len(0).map_err(|_| FinalUseError::Unavailable)?;
+        file.set_len(/*size*/ 0).map_err(|_| FinalUseError::Unavailable)?;
         file.write_all(&bytes)
             .and_then(|()| file.sync_all())
             .map_err(|_| FinalUseError::Unavailable)?;
-        replace_state(&self.root)?;
-        self.root.sync_all().map_err(|_| FinalUseError::Unavailable)
+        replace_state(&self.root, &file)?;
+        io::sync_directory(&self.root)
     }
 
     fn read_claims(&self, authority_epoch: u64) -> Result<BTreeSet<[u8; 32]>, FinalUseError> {
@@ -531,7 +574,7 @@ impl Store {
             journal.revalidate(&self.root)?;
         }
         let mut file = open_private(&self.root, "authority.claims.next", Access::Create)?;
-        file.set_len(0).map_err(|_| FinalUseError::Unavailable)?;
+        file.set_len(/*size*/ 0).map_err(|_| FinalUseError::Unavailable)?;
         for nonce in claims {
             if *nonce == [0; 32] {
                 return Err(FinalUseError::InvalidTrust);
@@ -541,10 +584,8 @@ impl Store {
                 .map_err(|_| FinalUseError::Unavailable)?;
         }
         file.sync_all().map_err(|_| FinalUseError::Unavailable)?;
-        replace_claims(&self.root)?;
-        self.root
-            .sync_all()
-            .map_err(|_| FinalUseError::Unavailable)?;
+        replace_claims(&self.root, &file)?;
+        io::sync_directory(&self.root)?;
         #[cfg(unix)]
         {
             let journal = ClaimJournal {
@@ -584,7 +625,7 @@ fn decode_claims(bytes: &[u8], authority_epoch: u64) -> Result<BTreeSet<[u8; 32]
     Ok(claims)
 }
 
-fn read_bounded(directory: &File, name: &str, maximum: usize) -> Result<Vec<u8>, FinalUseError> {
+fn read_bounded(directory: &Directory, name: &str, maximum: usize) -> Result<Vec<u8>, FinalUseError> {
     let mut bytes = Vec::new();
     open_private(directory, name, Access::Read)?
         .take(u64::try_from(maximum).map_err(|_| FinalUseError::InvalidTrust)? + 1)
@@ -664,8 +705,12 @@ fn prepare_directory(root: &Path) -> Result<File, FinalUseError> {
     windows::prepare_directory(root)
 }
 #[cfg(windows)]
-fn open_private(directory: &File, name: &str, access: Access) -> Result<File, FinalUseError> {
-    windows::open_private(directory, name, access)
+fn open_private<'owner>(
+    directory: &'owner Directory,
+    name: &str,
+    access: Access,
+) -> Result<io::StoreFile<'owner>, FinalUseError> {
+    io::open_private(directory, name, access)
 }
 #[cfg(all(not(unix), not(windows)))]
 fn prepare_directory(_root: &Path) -> Result<File, FinalUseError> {
@@ -686,13 +731,13 @@ fn entry_exists(directory: &File, name: &str) -> Result<bool, FinalUseError> {
 }
 
 #[cfg(unix)]
-fn replace_state(directory: &File) -> Result<(), FinalUseError> {
+fn replace_state(directory: &File, _stage: &File) -> Result<(), FinalUseError> {
     rustix::fs::renameat(directory, "authority.next", directory, "authority.json")
         .map_err(|_| FinalUseError::Unavailable)
 }
 
 #[cfg(unix)]
-fn replace_claims(directory: &File) -> Result<(), FinalUseError> {
+fn replace_claims(directory: &File, _stage: &File) -> Result<(), FinalUseError> {
     rustix::fs::renameat(
         directory,
         "authority.claims.next",
@@ -703,27 +748,27 @@ fn replace_claims(directory: &File) -> Result<(), FinalUseError> {
 }
 
 #[cfg(windows)]
-fn entry_exists(directory: &File, name: &str) -> Result<bool, FinalUseError> {
-    windows::entry_exists(directory, name)
+fn entry_exists(directory: &Directory, name: &str) -> Result<bool, FinalUseError> {
+    io::entry_exists(directory, name)
 }
 #[cfg(windows)]
-fn replace_state(directory: &File) -> Result<(), FinalUseError> {
-    windows::replace_state(directory)
+fn replace_state(directory: &Directory, stage: &io::StoreFile<'_>) -> Result<(), FinalUseError> {
+    io::replace_state(directory, stage)
 }
 #[cfg(windows)]
-fn replace_claims(directory: &File) -> Result<(), FinalUseError> {
-    windows::replace_claims(directory)
+fn replace_claims(directory: &Directory, stage: &io::StoreFile<'_>) -> Result<(), FinalUseError> {
+    io::replace_claims(directory, stage)
 }
 #[cfg(all(not(unix), not(windows)))]
 fn entry_exists(_directory: &File, _name: &str) -> Result<bool, FinalUseError> {
     Err(FinalUseError::UnsafeStateDirectory)
 }
 #[cfg(all(not(unix), not(windows)))]
-fn replace_state(_directory: &File) -> Result<(), FinalUseError> {
+fn replace_state(_directory: &File, _stage: &File) -> Result<(), FinalUseError> {
     Err(FinalUseError::UnsafeStateDirectory)
 }
 #[cfg(all(not(unix), not(windows)))]
-fn replace_claims(_directory: &File) -> Result<(), FinalUseError> {
+fn replace_claims(_directory: &File, _stage: &File) -> Result<(), FinalUseError> {
     Err(FinalUseError::UnsafeStateDirectory)
 }
 

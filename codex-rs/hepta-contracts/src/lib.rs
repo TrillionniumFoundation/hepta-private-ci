@@ -1,5 +1,15 @@
 #![forbid(unsafe_code)]
 
+#[cfg(windows)]
+pub use codex_utils_windows_private_state::parent_anchor as windows_private_owner;
+#[cfg(windows)]
+pub use codex_utils_windows_private_state::stage::SynchronousStageFile;
+#[cfg(windows)]
+pub use codex_utils_windows_private_state::stage::replace_synced_state_stage;
+#[cfg(all(test, windows))]
+#[path = "windows_state_stage_tests.rs"]
+mod windows_state_stage_tests;
+
 mod agent_id;
 mod authbus;
 #[cfg(feature = "authbus-local-qualification")]

@@ -35,6 +35,9 @@ mod pq;
 mod retained;
 #[path = "final_use_store.rs"]
 mod store;
+#[cfg(windows)]
+#[path = "final_use_windows.rs"]
+mod windows;
 
 #[cfg(target_os = "linux")]
 pub use store::RootFinalUseObserverV1;
