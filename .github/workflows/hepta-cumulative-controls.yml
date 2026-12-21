@@ -105,19 +105,41 @@ jobs:
               "hepta_smollm_runtime_snapshot.py", "hepta_smollm_three_rounds_v2.py")}
           dependencies |= {"codex-rs/hepta-learning-artifacts/profiles/smollm2-public-initial-v2." + suffix
               for suffix in ("plan.json", "profile", "sources.json", "target.json")}
-          verified = {}
+          original_root = Path(os.environ["RUNNER_TEMP"]) / "hepta-cumulative/original-source"
+          assert original_root.parent.is_dir() and not original_root.parent.is_symlink()
+          original_root.mkdir(mode=0o700, exist_ok=False)
+          # The current cumulative coordinators still use these unchanged inputs.
+          current_dependencies = dependencies - {"scripts/" + name for name in (
+              "hepta_smollm_descendant_v2.py", "hepta_smollm_public_initial_v2.py",
+              "hepta_smollm_three_rounds_v2.py")}
+          verified, current_shared = {}, {}
           for name in sorted(dependencies):
               original = subprocess.check_output(["git", "show", f"{baseline}:{name}"])
               path = Path(name)
-              assert path.is_file() and not path.is_symlink() and path.read_bytes() == original, (
+              assert path.is_file() and not path.is_symlink(), (
+                  "regular current experiment dependency required: " + name)
+              current = path.read_bytes()
+              if name in current_dependencies:
+                  assert current == original, "original experiment dependency changed: " + name
+              staged = original_root / name
+              staged.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+              with staged.open("xb") as output:
+                  output.write(original)
+              staged.chmod(0o600)
+              assert staged.is_file() and not staged.is_symlink() and staged.read_bytes() == original, (
                   "original experiment dependency changed: " + name)
               verified[name] = dict(bytes=len(original), sha256=hashlib.sha256(original).hexdigest())
+              current_shared[name] = dict(bytes=len(current), sha256=hashlib.sha256(current).hexdigest(),
+                  used_by_current_cumulative=name in current_dependencies)
           changed = set(subprocess.check_output(["git", "diff", "--name-only", "-z", format_base, "HEAD"]).decode().split("\0")) - {""}
           # Always check all eight inputs, including dispatches with an empty Git diff.
           subprocess.run(["uv", "run", "--frozen", "--project", "scripts",
               "ruff", "format", "--check", *sorted(required)], check=True)
           record = dict(baseline=baseline, format_base=format_base, changed=sorted(changed),
               source=os.environ["SOURCE_SHA"], original_experiment_dependencies=verified,
+              original_experiment_source_root=str(original_root),
+              original_materials_entry=str(original_root / "scripts/hepta_smollm_public_initial_v2.py"),
+              current_shared_dependencies=current_shared,
               explicit_format_inputs=sorted(required),
               files={name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in sorted(required)})
           (Path(os.environ["RUNNER_TEMP"]) / "hepta-cumulative/format-scope.json").write_text(json.dumps(record, indent=2) + "\n")
@@ -157,7 +179,7 @@ jobs:
         run: |
           set -euo pipefail
           unset PYTHONPATH PYTHONHOME PYTHONUSERBASE
-          "$RUNNER_TEMP/hepta-cumulative-env/bin/python" -I -B scripts/hepta_smollm_public_initial_v2.py --chain "$GITHUB_WORKSPACE/chain" --materials "$RUNNER_TEMP/hepta-cumulative-model" --output "$RUNNER_TEMP/hepta-cumulative/genesis" --fetch-materials
+          "$RUNNER_TEMP/hepta-cumulative-env/bin/python" -I -B "$RUNNER_TEMP/hepta-cumulative/original-source/scripts/hepta_smollm_public_initial_v2.py" --chain "$GITHUB_WORKSPACE/chain" --materials "$RUNNER_TEMP/hepta-cumulative-model" --output "$RUNNER_TEMP/hepta-cumulative/genesis" --fetch-materials
       - name: Continue both real controls for rounds two and three
         id: campaign
         run: |
