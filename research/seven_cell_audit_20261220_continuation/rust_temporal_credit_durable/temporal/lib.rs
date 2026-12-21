@@ -32,4 +32,8 @@ mod training_types;
 mod training_wire;
 pub use training::{TemporalCreditJournalV1, TemporalCreditPermitV1};
 pub use training_types::*;
+#[cfg(test)]
+mod training_authority_fixture;
+#[cfg(test)]
+mod training_fixture;
 
