@@ -1,0 +1,28 @@
+{
+  "schema": "pft.functional-kl-distributed.peer-static-review.v1",
+  "reviewer": "/root/runtime_recovery",
+  "mode": "read-only static mathematical review",
+  "source_hashes": {
+    "owner_py": "16687544ae6c9a737443517393034c062e0329106a53a249805d1fa7648871a9",
+    "coordinator_py": "8263972717c7361976b580c1365eecce0a92b37accd15ad42b1ae340f8006f8e"
+  },
+  "verdict": "No mathematical correction identified in four-stage formulas reviewed.",
+  "checked": [
+    "B=D A^-1 and C_j=M_j-BP_j",
+    "K=sum C_j Q_j^-1 C_j.T",
+    "pullback Q_j^-1 C_j.T V Lambda^-1/2 w",
+    "original energy and MU mapping",
+    "Xi=-A^-1(PU+D.T J) includes actual PU",
+    "original lower F+lambda*(L-alpha)+<Xi,PU>-sum local inverse-metric gradient squares/2",
+    "analytic zero lower valid for kappa>=0",
+    "derivative recomputed at received actual MU"
+  ],
+  "source_imports": 0,
+  "numerical_executions": 0,
+  "source_edits_by_reviewer": 0,
+  "limitations": [
+    "Not a communication or physical multi-host verification",
+    "Not a numerical interval certificate",
+    "Driver and launcher have not been executed"
+  ]
+}
