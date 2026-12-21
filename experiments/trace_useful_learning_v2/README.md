@@ -111,7 +111,7 @@ lifetime lineage，不能新建 scope 重置同一学习谱系的预算。
 | 模型采用 | artifact、selection/install 组件 | 同一 parent/candidate 经评价、冷加载并完成下一任务 |
 | Circuit 生长 | 稀疏路由、有限树、条件化保持实验 | 真任务净收益、自动上下文、长期保持 |
 | Foundation model | 尚无该层级实证 | 多教师多任务共同表示、迁移能力、强同预算基线 |
-| HIA | retained contract 与历史数值桥 | 当前调用通道的新 emit/evaluate 证据 |
+| HIA | 新直接 x86-64 编译及14次原生调用互操作 | 生产 i128/Q48 全范围、完整学习与使用接线 |
 
 [来源接线审查](SOURCE_ROW_INTEGRATION_AUDIT_20261221.md)定位了实际缺口：
 现有 Replay host 训练 tabular artifact，尚无 HeadTrainingRow/Statistics/RidgeLearner
@@ -119,11 +119,22 @@ caller。最小实现应复用现有 owner，运行固定的 source-byte produce
 row→source membership，再由现有 artifact owner 复验。手写数值行再发布 artifact
 重复已有覆盖，不能关闭该缺口。
 
-HIA 适合承载类型、shape、资源、版本和编辑事务。既有
-[HRV1 残差桥](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f/qualification/trajectory-useful-learning/HIA_FULL_HEAD.md)
-验证限定算术路径，不自动获得表示学习或总训练时间优势。本轮 language discovery
-未取得新的执行结果，而返回既有失败操作；重新观察确认该操作因配置解释器路径
-缺失以 127 退出。见[实际观测](native_validation_evidence/hia_availability/live_observation_20261221.json)。
+HIA 当前入口已完成一次新的 source/context/Core 检查、直接 x86-64 代码生成、GNU ld 链接、
+编码核验及原生工作负载评估。完整输入、作用域与执行回执见
+[本轮功能记录](HIA_Q24_NATIVE_INTEROP_20261221.json)，实际编译源码见
+[q24_ridge_lhs.hia](closed_loop/hia_q24_functional/q24_ridge_lhs.hia)。
+
+该算子计算两条整数特征样本的正规方程一行左端，系数为 Q24。7条冻结记录包含6组不同ABI
+输入；同一共享库分别作为 baseline/candidate，共14次原生调用，HIA VM与独立整数参考均匹配。
+超过32位的左端结果为34,493,956,096；host独立计算的精确解残差为(0,0)，改变系数一个最低位后
+为(-4,-6)。基线和候选相同，结果为 unchanged；本轮未比较速度，也未建立全输入native refinement。
+Core接纳、同实现编码重建和有限原生执行的验证范围在记录中分别保留。
+
+生产合约使用i128存储Q48矩，最坏累积达到2^70；当前读取的HIA Core标量目录最大64位。
+完整生产数值域的宽整数互操作仍未验证。此前缺失Python路径而exit127的
+[旧观测](native_validation_evidence/hia_availability/live_observation_20261221.json)保留为历史结果，
+不能代表当前入口。类型、shape、资源、版本和编辑事务是HIA可承载的实现契约；语言执行成功
+本身没有完成表示学习、Cell电路或总训练时间优势的验证。
 
 ## 6. 复现与环境恢复
 

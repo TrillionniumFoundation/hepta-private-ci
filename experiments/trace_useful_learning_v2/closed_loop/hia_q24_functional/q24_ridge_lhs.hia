@@ -1,0 +1,23 @@
+hia-asm.v1 hepta.hia.program.v6 hepta_q24_ridge_interop
+exports(q24_ridge_lhs_row)
+fn q24_ridge_lhs_row(a:u8,b:u8,c:u8,d:u8,t0:u32,t1:u32) -> (u64) effects(trap) entry(entry)
+block entry(a:u8,b:u8,c:u8,d:u8,t0:u32,t1:u32)
+  a64:u64 = int.cast(a) {"mode":"wrap"}
+  b64:u64 = int.cast(b) {"mode":"wrap"}
+  c64:u64 = int.cast(c) {"mode":"wrap"}
+  d64:u64 = int.cast(d) {"mode":"wrap"}
+  t064:u64 = int.cast(t0) {"mode":"wrap"}
+  t164:u64 = int.cast(t1) {"mode":"wrap"}
+  one:u64 = const() {"value":1}
+  aa:u64 = int.mul.checked(a64,a64)
+  cc:u64 = int.mul.checked(c64,c64)
+  ab:u64 = int.mul.checked(a64,b64)
+  cd:u64 = int.mul.checked(c64,d64)
+  g00:u64 = int.add.checked(aa,cc)
+  g01:u64 = int.add.checked(ab,cd)
+  diag:u64 = int.add.checked(g00,one)
+  diagonal_term:u64 = int.mul.checked(diag,t064)
+  cross_term:u64 = int.mul.checked(g01,t164)
+  lhs:u64 = int.add.checked(diagonal_term,cross_term)
+  ret(lhs)
+end
