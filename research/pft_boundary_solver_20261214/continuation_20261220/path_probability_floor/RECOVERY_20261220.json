@@ -1,0 +1,59 @@
+{
+  "schema": "pft.offline-source-recovery.v1",
+  "recovery_date": "2026-12-20",
+  "cause": "Execution workspace became offline before the final Git publication.",
+  "source_recovery_method": "Exact full source text retained in this agent's tool-call/response history; reconstructed source SHA256 was independently recomputed and compared to SHA256 observed before the outage.",
+  "recovered_files": [
+    {
+      "path": "path_probability_floor/path_probability_floor.py",
+      "blob_sha": "aaa9f2a234b069dbc50c4ac6a8f26c7e28caec8d",
+      "sha256": "22c3bd99789fe503bb687e6a42cecd43c1cb499cef6b2be5d0867bd527ceca57",
+      "size_bytes": 23767,
+      "prior_sha256_match": true
+    },
+    {
+      "path": "path_probability_floor/original_space_dual.py",
+      "blob_sha": "aad8c6f56b4682ab70071dabdb58e7e7ec29d520",
+      "sha256": "5b7bd9b2ad8637c7c4f11c5467a10567c6270efba2c7f7080f7661e54cc930da",
+      "size_bytes": 6396,
+      "prior_sha256_match": true
+    },
+    {
+      "path": "path_probability_floor/independent_review.py",
+      "blob_sha": "ebaea8a1705512b69a9007432955c31e8c351e39",
+      "sha256": "b33371b6d8b87eb9e06137217903c1093fd53ab5355dcfa10c7c7342bb1f3feb",
+      "size_bytes": 6845,
+      "prior_sha256_match": true
+    },
+    {
+      "path": "path_probability_floor/ORIGINAL_SPACE_DUAL_REVIEW_ZH.md",
+      "blob_sha": "3cbde53a9b22271136c4fcb597e36c204429bcd2",
+      "sha256": "9a29f8c6a12c6f18941ff68e7e362d007023c2cae457c7337988b426ebbe617b",
+      "size_bytes": 8403,
+      "prior_sha256_match": true
+    }
+  ],
+  "unavailable_original_artifacts": [
+    {
+      "path": "independent_review_results.json",
+      "sha256_observed_before_outage": "b936609702d5dcc8dec9555b71fbb9df14b98ebcfae24cf90616f50786417dc6",
+      "size_bytes_observed_before_outage": 7286,
+      "complete_bytes_recovered": false,
+      "reason": "Only a selected summary of the JSON was printed before the outage. The complete original bytes have not been retrieved or recreated.",
+      "may_reconstruct_as_original": false
+    }
+  ],
+  "observed_execution_before_outage": {
+    "inherited_unittest_tests": 7,
+    "inherited_unittest_passed": true,
+    "inherited_unittest_seconds": 0.285,
+    "new_independent_checks": 5,
+    "new_independent_checks_passed": true,
+    "new_independent_checks_unittest_seconds": 0.182,
+    "scope": "Facts read from completed tool outputs; this metadata does not replace the unavailable complete JSON result.",
+    "model_forwards_in_these_checks": 0
+  },
+  "no_new_experiment_executed_by_this_recovery": true,
+  "only_git_blob_objects_created": true,
+  "repository_refs_updated": false
+}
