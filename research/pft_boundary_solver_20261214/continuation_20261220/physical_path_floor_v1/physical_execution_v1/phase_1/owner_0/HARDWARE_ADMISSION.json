@@ -1,0 +1,219 @@
+{
+  "accel_devices": [
+    "/dev/accel/accel0"
+  ],
+  "bios": "1.09",
+  "board": "Yinghe",
+  "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+  "gpus": [
+    {
+      "busy_percent": 0,
+      "card": "card0",
+      "device": "0x1586",
+      "gtt_total": 107374182400,
+      "gtt_used": 27070464,
+      "mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+      "sclk": "0: 600Mhz *\n1: 1100Mhz \n2: 2900Mhz",
+      "vendor": "0x1002",
+      "vram_total": 536870912,
+      "vram_used": 168366080
+    }
+  ],
+  "hostname": "ai395",
+  "hwmon": [
+    {
+      "name": "acpitz_0",
+      "path": "/sys/class/hwmon/hwmon0",
+      "values": {
+        "temp1_input": "69000"
+      }
+    },
+    {
+      "name": "r8169_0_c100:00",
+      "path": "/sys/class/hwmon/hwmon1",
+      "values": {
+        "temp1_input": "51000"
+      }
+    },
+    {
+      "name": "r8169_0_c500:00",
+      "path": "/sys/class/hwmon/hwmon2",
+      "values": {
+        "temp1_input": "50500"
+      }
+    },
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon3",
+      "values": {
+        "temp1_input": "42850",
+        "temp2_input": "42850"
+      }
+    },
+    {
+      "name": "k10temp",
+      "path": "/sys/class/hwmon/hwmon4",
+      "values": {
+        "temp1_input": "68375"
+      }
+    },
+    {
+      "name": "mt7925_phy0",
+      "path": "/sys/class/hwmon/hwmon5",
+      "values": {
+        "temp1_input": "43000"
+      }
+    },
+    {
+      "name": "amdgpu",
+      "path": "/sys/class/hwmon/hwmon6",
+      "values": {
+        "freq1_input": "600000000",
+        "power1_average": "60096000",
+        "power1_input": "60096000",
+        "temp1_input": "39000"
+      }
+    }
+  ],
+  "kernel": "7.0.0-38-generic",
+  "machine": "x86_64",
+  "memory": {
+    "MemAvailable": "14703036 kB",
+    "MemTotal": "128650956 kB",
+    "SwapFree": "70293556 kB",
+    "SwapTotal": "75497464 kB"
+  },
+  "platform": "linux",
+  "platform_profile": null,
+  "power_limit_semantics": "Driver-reported requests/cached values; not measured sustained power.",
+  "power_limits": {},
+  "power_supplies": [],
+  "product": "R1 PLUS",
+  "sampled_at_unix_ms": 1797825776074,
+  "schema": "hepta-hardware-v1",
+  "sensors": [
+    {
+      "available": true,
+      "sensor": "acpitz_0",
+      "source": "/sys/class/hwmon/hwmon0/temp1_input",
+      "unit": "C",
+      "value": 69
+    },
+    {
+      "available": true,
+      "sensor": "r8169_0_c100:00",
+      "source": "/sys/class/hwmon/hwmon1/temp1_input",
+      "unit": "C",
+      "value": 51
+    },
+    {
+      "available": true,
+      "sensor": "r8169_0_c500:00",
+      "source": "/sys/class/hwmon/hwmon2/temp1_input",
+      "unit": "C",
+      "value": 50.5
+    },
+    {
+      "available": true,
+      "sensor": "nvme",
+      "source": "/sys/class/hwmon/hwmon3/temp1_input",
+      "unit": "C",
+      "value": 42.85
+    },
+    {
+      "available": true,
+      "sensor": "nvme",
+      "source": "/sys/class/hwmon/hwmon3/temp2_input",
+      "unit": "C",
+      "value": 42.85
+    },
+    {
+      "available": true,
+      "sensor": "k10temp",
+      "source": "/sys/class/hwmon/hwmon4/temp1_input",
+      "unit": "C",
+      "value": 68.375
+    },
+    {
+      "available": true,
+      "sensor": "mt7925_phy0",
+      "source": "/sys/class/hwmon/hwmon5/temp1_input",
+      "unit": "C",
+      "value": 43
+    },
+    {
+      "available": true,
+      "sensor": "amdgpu",
+      "source": "/sys/class/hwmon/hwmon6/temp1_input",
+      "unit": "C",
+      "value": 39
+    },
+    {
+      "available": true,
+      "sensor": "amdgpu",
+      "source": "/sys/class/hwmon/hwmon6/power1_average",
+      "unit": "W",
+      "value": 60.096
+    },
+    {
+      "available": true,
+      "sensor": "amdgpu",
+      "source": "/sys/class/hwmon/hwmon6/power1_input",
+      "unit": "W",
+      "value": 60.096
+    },
+    {
+      "available": true,
+      "sensor": "amdgpu",
+      "source": "/sys/class/hwmon/hwmon6/freq1_input",
+      "unit": "Hz",
+      "value": 600000000
+    }
+  ],
+  "thunderbolt": [
+    {
+      "generation": "4",
+      "name": "0-0",
+      "unique_id": "e0c93804-4068-2689-ffff-ffffffffffff"
+    },
+    {
+      "name": "0-0:2.1"
+    },
+    {
+      "device_name": "alex-G1628-04",
+      "name": "0-2",
+      "rx_speed": "10.0 Gb/s",
+      "tx_speed": "10.0 Gb/s",
+      "unique_id": "67033804-21b9-9589-ffff-ffffffffffff"
+    },
+    {
+      "name": "0-2.0"
+    },
+    {
+      "generation": "4",
+      "name": "1-0",
+      "unique_id": "e0c93804-4168-2689-ffff-ffffffffffff"
+    },
+    {
+      "name": "1-0:2.1"
+    },
+    {
+      "device_name": "Mac17,2",
+      "name": "1-2",
+      "rx_speed": "10.0 Gb/s",
+      "tx_speed": "10.0 Gb/s",
+      "unique_id": "9fce4c77-56c6-4620-bcf9-a4c73d530ed8"
+    },
+    {
+      "name": "1-2.0"
+    },
+    {
+      "name": "domain0",
+      "security": "user"
+    },
+    {
+      "name": "domain1",
+      "security": "user"
+    }
+  ]
+}
