@@ -181,6 +181,44 @@ pub(crate) async fn read_with_retrieval_context_learning_and_persistence(
     memory_cell_persistence: Option<&Arc<crate::AgentdMemoryCellPersistenceHostV1>>,
     request_id: Option<u64>,
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
+    let execution = crate::NeuralCognitiveExecutionV1::bounded_read();
+    read_with_retrieval_context_learning_persistence_and_execution(
+        context_plans,
+        store,
+        owner,
+        body_generation,
+        query,
+        limit,
+        ranker,
+        retrieval_application,
+        current_retrieval,
+        learning_sink,
+        memory_cell_persistence,
+        request_id,
+        &execution,
+    )
+    .await
+}
+
+#[expect(
+    clippy::too_many_arguments,
+    reason = "retain existing canonical context inputs and the caller-owned execution window"
+)]
+pub(crate) async fn read_with_retrieval_context_learning_persistence_and_execution(
+    context_plans: &ContextPlanningHostV1,
+    store: &CognitiveStore,
+    owner: &AgentId,
+    body_generation: u64,
+    query: &str,
+    limit: u16,
+    ranker: Option<&Arc<PinnedCognitiveRanker>>,
+    retrieval_application: CognitiveRetrievalApplication,
+    current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
+    learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
+    memory_cell_persistence: Option<&Arc<crate::AgentdMemoryCellPersistenceHostV1>>,
+    request_id: Option<u64>,
+    execution: &crate::NeuralCognitiveExecutionV1,
+) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
     let (response, cut) = core::read_with_retrieval_context_and_learning(
         store,
         owner,
@@ -189,6 +227,7 @@ pub(crate) async fn read_with_retrieval_context_learning_and_persistence(
         limit,
         ranker,
         core::RetrievalContextInputs {
+            execution,
             retrieval_application,
             current_retrieval,
             learning_sink,
@@ -200,7 +239,9 @@ pub(crate) async fn read_with_retrieval_context_learning_and_persistence(
 
     let retrieval_context_digest =
         current_retrieval_digest(current_retrieval, owner, body_generation).await?;
-    let ranker_policy_digest = current_ranker_policy_digest(ranker, owner, body_generation).await?;
+    let ranker_policy_digest =
+        current_ranker_policy_digest_with_execution(ranker, owner, body_generation, execution)
+            .await?;
     let request_binding_digest = request_binding_digest(
         owner,
         body_generation,
@@ -257,6 +298,9 @@ pub(crate) async fn read_with_retrieval_context_learning_and_persistence(
     // The wrapper awaits live authorities after the core read. Retain and
     // recheck the original owner cut before registering a publication lease.
     core::revalidate_owner_cut(store, owner, &cut).await?;
+    if ranker.is_some() {
+        execution.check().map_err(|_| CognitiveContextError::RankerUnavailable)?;
+    }
     register_plan_lease(
         context_plans,
         owner,
@@ -546,6 +590,34 @@ async fn current_ranker_policy_digest(
             body_generation,
             "control-runtime-policy-revalidation",
             &mut no_items,
+        )
+    })
+    .await
+    .map_err(|_| CognitiveContextError::RankerUnavailable)?
+    .map_err(|_| CognitiveContextError::RankerUnavailable)?;
+    Ok(Some(observation.policy_digest))
+}
+
+async fn current_ranker_policy_digest_with_execution(
+    ranker: Option<&Arc<PinnedCognitiveRanker>>,
+    owner: &AgentId,
+    body_generation: u64,
+    execution: &crate::NeuralCognitiveExecutionV1,
+) -> Result<Option<Digest32>, CognitiveContextError> {
+    let Some(ranker) = ranker else {
+        return Ok(None);
+    };
+    let ranker = Arc::clone(ranker);
+    let owner = owner.clone();
+    let rank_execution = execution.clone();
+    let observation = tokio::task::spawn_blocking(move || {
+        let mut no_items = Vec::new();
+        ranker.rank_with_execution(
+            &owner,
+            body_generation,
+            "control-runtime-policy-revalidation",
+            &mut no_items,
+            &rank_execution,
         )
     })
     .await

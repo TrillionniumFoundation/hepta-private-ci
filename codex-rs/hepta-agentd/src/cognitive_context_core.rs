@@ -67,6 +67,7 @@ pub(crate) async fn read(
     limit: u16,
     ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
+    let execution = crate::NeuralCognitiveExecutionV1::bounded_read();
     read_with_retrieval_context_and_learning(
         store,
         owner,
@@ -75,6 +76,7 @@ pub(crate) async fn read(
         limit,
         ranker,
         RetrievalContextInputs {
+            execution: &execution,
             retrieval_application: CognitiveRetrievalApplication::Compatibility,
             current_retrieval: None,
             learning_sink: None,
@@ -87,6 +89,7 @@ pub(crate) async fn read(
 }
 
 pub(super) struct RetrievalContextInputs<'a> {
+    pub(super) execution: &'a crate::NeuralCognitiveExecutionV1,
     pub(super) retrieval_application: CognitiveRetrievalApplication,
     pub(super) current_retrieval:
         Option<&'a std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
@@ -114,6 +117,7 @@ pub(super) async fn read_with_retrieval_context_and_learning(
     retrieval: RetrievalContextInputs<'_>,
 ) -> Result<(CognitiveContextSnapshot, DurableCognitiveSnapshot), CognitiveContextError> {
     let RetrievalContextInputs {
+        execution,
         retrieval_application,
         current_retrieval,
         learning_sink,
@@ -323,12 +327,15 @@ pub(super) async fn read_with_retrieval_context_and_learning(
         let ranker = std::sync::Arc::clone(ranker);
         let rank_owner = owner.clone();
         let rank_query = query.to_string();
+        let rank_execution = execution.clone();
         let (ranked_items, rank_observation) = tokio::task::spawn_blocking(move || {
-            let observation = ranker.rank(
+            rank_execution.check()?;
+            let observation = ranker.rank_with_execution(
                 &rank_owner,
                 body_generation,
                 &rank_query,
                 &mut admitted_items,
+                &rank_execution,
             )?;
             Ok::<_, String>((admitted_items, observation))
         })

@@ -63,6 +63,7 @@ trait ControlProfile {
         request_id: u64,
         spawn_generation: u64,
         method: crate::AgentdMethod,
+        execution: &crate::NeuralCognitiveExecutionV1,
     ) -> impl std::future::Future<Output = Result<AgentdResponse, AgentdError>> + Send;
 }
 
@@ -79,8 +80,15 @@ impl ControlProfile for FullControlProfile {
         request_id: u64,
         spawn_generation: u64,
         method: crate::AgentdMethod,
+        execution: &crate::NeuralCognitiveExecutionV1,
     ) -> Result<AgentdResponse, AgentdError> {
-        state.response(request_id, spawn_generation, method).await
+        if matches!(&method, crate::AgentdMethod::CognitiveContext { .. }) {
+            state
+                .response_with_execution(request_id, spawn_generation, method, execution)
+                .await
+        } else {
+            state.response(request_id, spawn_generation, method).await
+        }
     }
 }
 
@@ -93,6 +101,7 @@ impl ControlProfile for NotesControlProfile {
         request_id: u64,
         spawn_generation: u64,
         method: crate::AgentdMethod,
+        _execution: &crate::NeuralCognitiveExecutionV1,
     ) -> Result<AgentdResponse, AgentdError> {
         state
             .notes_response(request_id, spawn_generation, method)
@@ -439,6 +448,12 @@ async fn serve_connection_for<P: ControlProfile>(
     state: Arc<AgentdState>,
     request_end: Instant,
 ) -> Result<(), AgentdError> {
+    let cancellation = CancellationToken::new();
+    let _cancel_on_exit = cancellation.clone().drop_guard();
+    let execution = crate::NeuralCognitiveExecutionV1::with_deadline(
+        request_end.into_std(),
+        cancellation,
+    );
     let (reader, mut writer) = tokio::io::split(stream);
     let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
     let mut frame = Vec::new();
@@ -478,6 +493,7 @@ async fn serve_connection_for<P: ControlProfile>(
             request.request_id,
             request.spawn_generation,
             request.method,
+            &execution,
         );
         // This installed owner still authenticates RunStart and enforces its
         // actual admission, AuthBus expiry, Circuit budget and lifecycle bounds.

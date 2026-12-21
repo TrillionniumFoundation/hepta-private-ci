@@ -53,6 +53,22 @@ impl AgentdState {
         spawn_generation: u64,
         method: crate::AgentdMethod,
     ) -> Result<AgentdResponse, AgentdError> {
+        self.response_with_execution(
+            request_id,
+            spawn_generation,
+            method,
+            &crate::NeuralCognitiveExecutionV1::bounded_read(),
+        )
+        .await
+    }
+
+    pub(crate) async fn response_with_execution(
+        &self,
+        request_id: u64,
+        spawn_generation: u64,
+        method: crate::AgentdMethod,
+        execution: &crate::NeuralCognitiveExecutionV1,
+    ) -> Result<AgentdResponse, AgentdError> {
         if spawn_generation != self.identity.spawn_generation {
             return Err(AgentdError::GenerationFenced(format!(
                 "request spawn generation {spawn_generation} does not match {}",
@@ -464,7 +480,29 @@ impl AgentdState {
                 if let Some(source) = &source {
                     source.revalidate_native().await?;
                 }
-                let result = match self.memory_cell_persistence.get() {
+                let result = if self.cognitive_ranker.get().is_some() {
+                    crate::cognitive_context::read_with_retrieval_context_learning_persistence_and_execution(
+                        &self.context_plans,
+                        &store,
+                        &self.identity.agent_id,
+                        self.identity.spawn_generation,
+                        &query,
+                        limit,
+                        self.cognitive_ranker.get(),
+                        self.cognitive_retrieval_mode
+                            .get()
+                            .copied()
+                            .unwrap_or(crate::CognitiveRetrievalMode::Compatibility)
+                            .application(request_id),
+                        self.cognitive_retrieval_context.get(),
+                        self.cognitive_retrieval_learning.get(),
+                        self.memory_cell_persistence.get(),
+                        Some(request_id),
+                        execution,
+                    )
+                    .await
+                } else {
+                    match self.memory_cell_persistence.get() {
                     None => crate::cognitive_context::read_with_retrieval_context_and_learning(
                         &self.context_plans,
                         &store,
@@ -502,6 +540,7 @@ impl AgentdState {
                         Some(request_id),
                     )
                     .await,
+                }
                 };
                 if result.is_ok()
                     && let Some(source) = source
