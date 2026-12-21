@@ -737,6 +737,8 @@ impl StdError for AgentdIntelligenceLedgerError {}
 #[cfg(test)]
 #[path = "intelligence_product_tests.rs"]
 mod tests;
+#[cfg(test)]
+pub(crate) use tests::memory_request_fixture::memory_request_invocation_fixture;
 
 #[cfg(test)]
 #[path = "intelligence_evaluation_tests.rs"]

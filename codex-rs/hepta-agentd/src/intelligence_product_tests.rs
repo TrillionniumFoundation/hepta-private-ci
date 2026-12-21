@@ -999,6 +999,8 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
     assert_eq!(ready.await.expect("new work completes"), 7);
 }
 
+#[path = "intelligence_memory_request_fixture.rs"]
+pub(crate) mod memory_request_fixture;
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
 
