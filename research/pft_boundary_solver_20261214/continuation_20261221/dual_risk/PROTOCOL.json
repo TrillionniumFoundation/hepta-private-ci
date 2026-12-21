@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.pft.dual-risk.fixed-endpoint.v1",
+  "client_date": "2026-12-21",
+  "source_parent_commit": "ed2970a1f59e9e55323c51a4b20930cdede86fd9",
+  "question": "Separate risk budget while retaining original minimum-energy objective and identical frozen target logits",
+  "objective": "0.5*trace(U.T@Q0@U), Q0=I",
+  "equalities": "A=[H;P], B=[H@archived_kappa0_update;0]",
+  "risk": "0.5*||R@U||_F^2/rows(R)",
+  "panels": [
+    "exposed calibration64",
+    "exposed calibration64 plus transfer32"
+  ],
+  "budgets": {
+    "floor_to_unconstrained_fractions": [
+      1,
+      0.5,
+      0.1,
+      0.01
+    ],
+    "nll_sufficient_bound": 0.01,
+    "risk_budget": 0.000025
+  },
+  "comparators": [
+    "archived kappa0",
+    "archived kappa10",
+    "new equality minimum-energy",
+    "new equality minimum-risk"
+  ],
+  "validation": {
+    "endpoint_relative_residual_max": 1e-9,
+    "risk_absolute_tolerance": 1e-12,
+    "risk_relative_tolerance": 1e-9,
+    "independent_oracle": "full-space SLSQP; seeds 31,73,109,217"
+  },
+  "costs": [
+    "input verification",
+    "geometry construction",
+    "multiplier solve and original-space diagnostics",
+    "validation",
+    "total process wall"
+  ],
+  "limits": {
+    "panels_exposed": true,
+    "population_guarantee": false,
+    "backbone_training": false,
+    "probability_global_optimum": false,
+    "new_model_forward": false,
+    "physical_distributed_training": false,
+    "end_to_end_speedup": false
+  },
+  "compute": {
+    "preference": "HeptaRuntime Colab CPU",
+    "maximum_science_seconds": 600,
+    "model_calls": 0,
+    "backprop_calls": 0
+  },
+  "report_rejections": true
+}
