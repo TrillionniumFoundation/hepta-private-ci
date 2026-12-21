@@ -1,9 +1,9 @@
-# B49 同目标对照：独审准入完成，科学执行尚未启动
+# B49真正同目标对照：已完成，两个候选均拒绝
 
-最终协议 PROTOCOL_FROZEN.json SHA 0891d3c0c94882e7e0e81e2e6dca2b7057d20ae507f84ea759d4ea0627f732d2；最终独审 c84d5290c3e1839daa5dbe6bee908d78143844b38b2a7fccab731f6617686379。根已授权该唯一新 key；本提交前真实solver、BP、head及候选均0。
+唯一科学key已终态并通过独立后验。直接臂J=6.1745825691e-6，低于BP1000的8.0626802203e-6；动作正确数却为2218对2222，均低于baseline2267。直接臂55个保护状态失败，BP50个；两者原盒/full196 R4通过也不能覆盖质量拒绝。
 
-两臂共享原2271行、同一interval squared loss、固定Q147、原B49盒及完整196维R4门。一次Clarabel与1000步真实Torch Adam仅取末点；不调参，不挑中途质量。严格全保护的固定族障碍保留，本实验仅比较同目标近似质量与成本，不授予NDU/OOS或作者GPT搜索复现资格。
+本次1次Clarabel（33迭代）、1000次真实反传、2个唯一末点、6864次原头评价。parent+children CPU21.063454秒，至父回执wall22.311974秒，另有准备/安装/独审成本。不重跑、不部署、不改标签/预算，不称OOS/NDU提升或作者GPT搜索复现。
 
-首轮待审代码在父提交d2f997cd1f1672830189c29ff82bae45fffea1eb。RESULT/schema和STAGE_CLAIM/reap两缺口已修，29项新控制检查通过；历史测试源、失败发现及旧待审协议保留，旧 key 不重放。当前仅使用PROTOCOL_FROZEN.json，旧待审文件是历史记录。
+完整解释见Hepta_B49_Matched_Interval_Actual_20261221_4f65_ZH.md，机器可读结果见SCALAR_COMPARISON.json。执行前协议在474d1741588c9faebf4e96bdcb40ab94a37d657b预先提交。旧待审版本和两项控制链修订保留，最终使用PROTOCOL_FROZEN.json；历史协议不适用于当前源码。
 
-checkpoint、H及逐样本记录不在Git。实际终态与独立后验后将完整私有证据一次保存Library；原完整输入已经持久保存。约893 MB运行依赖完整冻结。仅为缓解共享磁盘空间移除本任务187 MB可恢复官方wheel缓存，保留来源、SHA、下载及安装证据，未改变运行闭包或其他任务文件。
+Git只保留源码/协议/身份/标量与无权重审查。实际checkpoint、H、逐样本输出和完整审查原件在Library私包，入口见LIBRARY_RETENTION.json。约893MB安装闭包保存逐文件身份和官方来源，未重复打包为运行环境镜像。

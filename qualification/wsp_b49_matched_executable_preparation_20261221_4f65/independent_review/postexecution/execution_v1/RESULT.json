@@ -1,0 +1,135 @@
+{
+  "actual_parent_CPU_seconds": 8.244961658000001,
+  "actual_parent_elapsed_to_receipt_wall_seconds": 22.311973750001926,
+  "actual_parent_result_sha256": "5e0f0eddf6031efb38e34b24c270676f7e12cd6786b701f3427509826986ce15",
+  "actual_scientific_stage_cost": {
+    "bp": {
+      "numerical_arm_CPU_seconds_including_persistence": 3.270664183,
+      "parent_observed_child_CPU_seconds": 8.832237000000001,
+      "parent_stage_wall_seconds": 9.07075695399908,
+      "worker_CPU_seconds": 7.762072024,
+      "worker_wall_seconds": 7.981464838001557
+    },
+    "direct": {
+      "numerical_arm_CPU_seconds_including_persistence": 1.474099973,
+      "parent_observed_child_CPU_seconds": 1.9857669999999998,
+      "parent_stage_wall_seconds": 2.0868990649978514,
+      "worker_CPU_seconds": 1.8057800370000001,
+      "worker_wall_seconds": 1.8805668959976174
+    },
+    "verify": {
+      "parent_observed_child_CPU_seconds": 2.000488,
+      "parent_stage_wall_seconds": 2.4322151060005126,
+      "worker_CPU_seconds": 1.8458890799999998,
+      "worker_wall_seconds": 2.175999512997805
+    }
+  },
+  "actual_total_child_CPU_seconds": 12.818492,
+  "actual_verify_result_sha256": "71066484f1bd7681382c7a756b588d453552481d33e2401a8498f26db1bd90e8",
+  "all_non_B_bytes_and_fixed_Q147_unchanged": true,
+  "all_saved_Q03_words_unchanged": true,
+  "artifact_pins_checked": 61,
+  "automatic_retry": false,
+  "baseline_matches_historical_saved_words_and_actions": true,
+  "both_candidates_rejected": true,
+  "completed_scientific_work": {
+    "argmax_calls": 6864,
+    "candidates": 2,
+    "conic_solves": 1,
+    "direct_iterations": 33,
+    "exact_objective_rows": 6813,
+    "head_matvecs": 6864,
+    "neural_backwards": 1000,
+    "protected_comparisons": 22545,
+    "sigmoids": 6864,
+    "stored_clips": 0,
+    "stored_coordinate_queries": 98,
+    "surrogate_forwards": 1001
+  },
+  "fixed_source_and_input_identity": true,
+  "independent_geometry": {
+    "baseline": {
+      "full196_to_R_squared": "3132468467691479733/295147905179352825856",
+      "parent_B49_Linf": "0",
+      "pass": true
+    },
+    "bp": {
+      "full196_to_R_squared": "295347946730464229253/295147905179352825856",
+      "parent_B49_Linf": "16777215/33554432",
+      "pass": true
+    },
+    "direct": {
+      "full196_to_R_squared": "1235224405542178915573/295147905179352825856",
+      "parent_B49_Linf": "1/2",
+      "pass": true
+    }
+  },
+  "independent_stored_results": {
+    "baseline": {
+      "J": 4.033824732572582e-05,
+      "J_exact": "365596604717470998353911264625575286382625991706821/9063274409652170826384911715256125406245199339788959744",
+      "correct2288": 2267,
+      "correct_protected2271": 2267,
+      "correct_same50": 46,
+      "correct_unconstrained_exposed17": 0,
+      "protected_failure_rows": 4,
+      "regressions": 0,
+      "repairs": 0
+    },
+    "bp": {
+      "J": 8.062680220271687e-06,
+      "J_exact": "1197249057809975129609745502475611353553587946036649407/148492687927741166819490393542756358655921345983102316445696",
+      "correct2288": 2222,
+      "correct_protected2271": 2221,
+      "correct_same50": 36,
+      "correct_unconstrained_exposed17": 1,
+      "protected_failure_rows": 50,
+      "regressions": 47,
+      "repairs": 2
+    },
+    "direct": {
+      "J": 6.174582569137102e-06,
+      "J_exact": "229220090630736510470450249193560555631249478459429339/37123171981935291704872598385689089663980336495775579111424",
+      "correct2288": 2218,
+      "correct_protected2271": 2216,
+      "correct_same50": 36,
+      "correct_unconstrained_exposed17": 2,
+      "protected_failure_rows": 55,
+      "regressions": 52,
+      "repairs": 3
+    }
+  },
+  "limitations": [
+    "All 2288 rows were already exposed; the 17 outside optimization support are not an OOS sample.",
+    "No full actor, body, value DP or NDU performance was evaluated.",
+    "Lower interval loss did not preserve actual correctness; neither endpoint is admitted.",
+    "Saved-output dominance and relation checks do not independently rerun the native head.",
+    "One fixed solver/Adam comparison does not establish general optimization superiority or statistical speedup."
+  ],
+  "new_reviewer_argmax_function_calls": 0,
+  "new_reviewer_blind_rows": 0,
+  "new_reviewer_candidates": 0,
+  "new_reviewer_model_head_calls": 0,
+  "new_reviewer_sigmoid_calls": 0,
+  "new_reviewer_solver_calls": 0,
+  "new_reviewer_training_steps": 0,
+  "observed_time_America_New_York": "2026-12-21T03:48:44.446975-05:00",
+  "only_one_claim_per_stage_and_no_retry_receipts": true,
+  "review_key": "wsp4f65-b49-matched-independent-stored-review-20261221-v1",
+  "review_scope": "Complete receipt/identity and recorded-output validation plus independent integer arithmetic on three already stored endpoints; no scientific experiment replay.",
+  "reviewer": "/root/pocket4_checkpoint",
+  "reviewer_CPU_seconds": 0.374732199,
+  "reviewer_wall_seconds": 0.3785541210017982,
+  "reviewer_work_counts": {
+    "exact_stored_objective_rows": 6813,
+    "exact_stored_scalar_products": 333837,
+    "saved_probability_relation_checks": 6864,
+    "saved_protected_comparison_checks": 22545,
+    "saved_winner_dominance_checks": 22746,
+    "stored_coordinates_checked": 98,
+    "stored_neighbor_optimality_checks": 196
+  },
+  "scientific_key": "wsp4f65-b49-matched-interval-20261221-v1",
+  "scientific_protocol_sha256": "0891d3c0c94882e7e0e81e2e6dca2b7057d20ae507f84ea759d4ea0627f732d2",
+  "status": "PASS_INDEPENDENT_STORED_ENDPOINT_AND_RECORDED_OUTPUT_REVIEW"
+}
