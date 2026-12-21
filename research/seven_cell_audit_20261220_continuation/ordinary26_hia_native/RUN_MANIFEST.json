@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.ordinary26.execution-manifest.v1",
+  "data_role": "fixed_protocol_reproduction_reused_numerical_qualification",
+  "source_tree_git_sha": "2e74909e171150e9794e319c71d4950cca91aad5",
+  "contract_git_blob_before_execution": "50df33900eb2eb66902ae697fd6168ce539069ce",
+  "jobs": [
+    {
+      "phase": "compiler_first",
+      "host": "rog",
+      "job_id": "1a29644161c-d253-18d0",
+      "created_unix_ms": 1797817374236,
+      "executable": "/usr/bin/python3",
+      "argv": [
+        "-B",
+        "-c",
+        "import sys; from pathlib import Path; p=Path(\"/home/qian-qi/hepta-seven-cell-4f93-ordinary26/REBUILD_COMPILER.py\"); raw=sys.stdin.read(); p.write_text(raw); exec(compile(raw,str(p),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(p)})"
+      ],
+      "cwd": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26",
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "idempotency_key": "hepta-ordinary26-compiler-recovery-build-4f93"
+    },
+    {
+      "phase": "compiler_second",
+      "host": "rog",
+      "job_id": "1a2964701a4-d253-1923",
+      "created_unix_ms": 1797817565604,
+      "executable": "/usr/bin/python3",
+      "argv": [
+        "-B",
+        "-c",
+        "import sys; from pathlib import Path; p=Path(\"/home/qian-qi/hepta-seven-cell-4f93-ordinary26/REBUILD_COMPILER_ROUND2.py\"); raw=sys.stdin.read(); p.write_text(raw); exec(compile(raw,str(p),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(p)})"
+      ],
+      "cwd": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26",
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "idempotency_key": "hepta-ordinary26-compiler-recovery-build-4f93-round2"
+    },
+    {
+      "phase": "compiler_third",
+      "host": "rog",
+      "job_id": "1a2964b3908-d253-196f",
+      "created_unix_ms": 1797817841928,
+      "executable": "/usr/bin/python3",
+      "argv": [
+        "-B",
+        "-c",
+        "import sys; from pathlib import Path; p=Path(\"/home/qian-qi/hepta-seven-cell-4f93-ordinary26/REBUILD_COMPILER_ROUND3.py\"); raw=sys.stdin.read(); p.write_text(raw); exec(compile(raw,str(p),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(p)})"
+      ],
+      "cwd": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26",
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "idempotency_key": "hepta-ordinary26-compiler-recovery-build-4f93-round3"
+    },
+    {
+      "phase": "kernel_build",
+      "host": "rog",
+      "job_id": "1a29652e000-d253-1a27",
+      "created_unix_ms": 1797818343424,
+      "executable": "/usr/bin/python3",
+      "argv": [
+        "-B",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/ordinary26_hia_native/build.py",
+        "--compiler-root",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_source",
+        "--bootstrap",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/B3.image.bin",
+        "--recovery-receipt",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/RECOVERY_BUILD_RESULT.json",
+        "--output",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/ordinary26_native_build_v1"
+      ],
+      "cwd": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26",
+      "env_keys": [
+        "OPENBLAS_NUM_THREADS",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "idempotency_key": "hepta-ordinary26-native-build-4f93-v1"
+    },
+    {
+      "phase": "qualification",
+      "host": "rog",
+      "job_id": "1a29653727e-d253-1a33",
+      "created_unix_ms": 1797818380926,
+      "executable": "/usr/bin/python3",
+      "argv": [
+        "-B",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/ordinary26_hia_native/verify_native.py",
+        "--study",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/regularization_v2_reproduction",
+        "--fit-pin",
+        "11d982ca4adb9de48da51f8dc002a72499979deb9e4d47a86d590d876c34d0b0",
+        "--calibration-pin",
+        "840325df70508471c5128acf7acf387cf0cbe727e10510b0377d19a0e40bb5d3",
+        "--result-pin",
+        "28ec8a398350b1fd1e1ca5a34e9fdf9b37be0e8a979e98d7014170cbd6752546",
+        "--build",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/ordinary26_native_build_v1",
+        "--output",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/ordinary26_native_evidence_v1"
+      ],
+      "cwd": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26",
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "idempotency_key": "hepta-ordinary26-native-qualification-4f93-v1"
+    }
+  ],
+  "qualification_limits": {
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "timeout_seconds": 180
+  },
+  "scientific_calls": 6144,
+  "native_control_calls": 4,
+  "automatic_research_retry": false,
+  "compiler_layout_failures_retained": true,
+  "unmodified_kernel_sha256": "1a23bff0c3f29894794950cae4b3f4bd0257ac400059103c90cd079b9e33430d"
+}

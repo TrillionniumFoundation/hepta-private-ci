@@ -223,9 +223,9 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 这只支持相应 CPU 三库与适配器的兼容性。父 head/payload 与已接纳 bundle 的真实关联、durable attempt、独立评价、选择、采用及新 run 消费，仍须走既有产品 owner。适配器不替代这些路径，HIA native 调用仍为 0。
 
-### 强线性基线的原生化方案
+### 强线性基线已完成的原生数值资格
 
-现有 HIA product 的 memory_cell_q12_dot 可以设 n=26、h=1，表达 ordinary26 的线性 margin，无须经过 memory clip 或重新实现 dot。可用固定输入范围 R=16、由已封存 beta 决定的权重尺度 W、原校准 alpha，比较全部已有 6,144 行。域外输入明确 HOLD，不能静默裁剪 Gaussian 特征。
+现有 HIA product 的 memory_cell_q12_dot 可以设 n=26、h=1，表达 ordinary26 的线性 margin，无须经过 memory clip 或重新实现 dot。本轮采用固定输入范围 R=16、由已封存 beta 决定的权重尺度 W 和原校准 alpha，实际执行全部 6,144 行。域外输入明确 HOLD，不能静默裁剪 Gaussian 特征。
 
 令 Q=4096，使用最近舍入：φ̂=(R/Q)round(Qφ/R)、β̂=(W/Q)round(Qβ/W)，并要求 R,W>0、‖φ‖∞≤R、‖β‖∞≤W，且没有裁剪或饱和。全零 beta 可固定 W=1，避免零尺度。原核直接保留整数点积，理想反量化为 m̂=(RW/Q²)(u64_out−2^40)，没有额外输出量化。真实 caller 的浮点缩放误差需另计，或用二进制尺度及范围证明缩放精确。逐行保守误差界为：
 
@@ -237,7 +237,9 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 保留原 alpha 时，校准 margin 误差不超过 alpha·epsilon；二分类 NLL 对 margin 为 1-Lipschitz，因此逐行 NLL 差也被该量控制。原始 margin 满足 |m|>epsilon 时保证 raw 分类符号不变；原 alpha>0 时继承该保证，alpha=0 时按 uniform 的 tie 规则处理。
 
-这是可执行的下一切片设计，尚未完成实际资格；原始数据和 B3 所在容器离线阻挡了该步骤。即使通过，它也只说明强基线能以 HIA cell 表达及数值等价，不会产生新的学习胜出证据。
+[原生资格已通过](ordinary26_hia_native/README_ZH.md)，固定 B3 在 ROG 重建后与原字节指纹一致。输入使用明确标注的固定协议复现封存数组：6,144 次科学 dot 与 4 次 ABI 控制均实际执行；整数结果和精确 Fraction 界全部通过，输入域外为零，分类翻转为零。保守界无法事先保证符号的46行也逐行保留，不能把它们写成先验保证。
+
+新任务 calibrated NLL 为0.599525595774，相对保存浮点值增加约5.09e−6；最大实际 margin 量化误差0.00369420136，最大解析界0.01489442901。资格 wall1.982119698s，原生调用总计0.012124763s包含ctypes边界，不作为速度基准。[独立复核](audit_20261220/ordinary26_native_independent_review/REVIEW_ZH.md)只读重算全部trace、原数组和精确误差界；评分64 ULP余量是声明的数值验收容差，不是任意libm的严格舍入定理。此次结果支持强基线的原生表达和有限数值一致性，未增加独立样本或学习胜出证据，完整cell生命周期仍待接线。
 
 ## 10. 数值正确性怎样连接到学习改进
 
@@ -253,13 +255,15 @@ F(\theta-\eta(g+e))
 
 因此，HIA 的局部 VJP 误差界是构建有界学习器的有用输入，但还必须控制跨步 adjoint 误差、共享参数累加、外部梯度量化、参数更新以及状态依赖 drive 的额外链式项。现有带裁剪 Adam、投影更新和未来数据泛化不能直接套用上述结论。局部数值通过、训练下降、未来任务收益和 RSI 是不同的验收对象。
 
+固定时间核下共享drive的后续学习设计及误差推导见 [DRIVE_LEARNING_BOUND_ZH.md](hia_temporal_learning_native/DRIVE_LEARNING_BOUND_ZH.md)。既有forward驱动为Q12、VJP先舍入β再舍入δβ，推导已计入两次梯度舍入和参数舍入；设计文件不作为该学习循环已执行的证据。
+
 ## 11. 下一阶段按依赖推进
 
 | 优先级 | 工作 | 完成判据 |
 |---|---|---|
 | 已完成 | 完整固定协议复现及干净目录重建交付 | 全部源码/模型/预测/输入及独立审阅可回读；原历史字节仍未恢复 |
 | P0 | 把 scalar-credit 接到现有真实数据与工件接纳、训练 owner | 父工件与 bundle 真实匹配，attempt 可恢复，独立评价后由下一 run 消费 |
-| P0 | 接入强普通线性 cell 并完成 HIA 数值资格 | 全量逐行误差/域外/符号/成本记录，既有 kernel 与实际 caller 一致 |
+| 已完成（数值） | 强普通线性基线的 HIA 数值资格 | 6,144行实际native、逐行精确误差及符号、完整trace/build；产品owner接入另行验收 |
 | P1 | PRED 的有界累加器、优化器及时间状态版本 | 连续梯度到更新制品的真实闭环，重启一致，任务损失和旧任务保持 |
 | P1 | 扩展任务族并识别 PRED 负贡献原因 | 保留线性对照，新增隐藏状态/非线性/不规则时间；容量、损失、正则、replay 分因素比较 |
 | P1 | Kernel/State 封装与既有 capability/DefinitionV2 合同接线 | 两种以上内核沿同一 owner 执行，旧请求/状态迁移语义清晰，避免复制 executor |
