@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.retention-error.saved-trace-render.v1",
+  "status": "PASS",
+  "source_sha256": "56b39c54210315cecd8605872e54c1f05b576206fa0d23104adc40b2a8383809",
+  "input_sha256": {
+    "/home/qian-qi/hepta-cell-8250-retention-colab-v1/extracted/retention_evidence/RESULT.json": "dd5437a2e2c8621a8cf1e3962b29e77f35cd94251c9d6a21788fb48e0dce5608",
+    "/home/qian-qi/hepta-cell-8250-retention-colab-v1/extracted/retention_evidence/TRACE.json.gz": "643cf09b91d42828034dfab56b1e4f81c51eb8ad0aa0ae5950dc74c4e4c39590"
+  },
+  "exact_trace_rows": 2097,
+  "display_rows": 771,
+  "csv_float_roundtrip_matches_exact_values": true,
+  "new_fits": 0,
+  "new_rng_draws": 0,
+  "native_calls": 0,
+  "new_mathematical_check_executions": 0,
+  "counterexample_display": {
+    "less_reset": {
+      "empty": 0.19999999999230014,
+      "correct_first": 0.01607539635095263,
+      "correct_latest": 3.8499311255964926e-11,
+      "mse_first_over_variance": 1.7678492073057945,
+      "mse_latest_over_variance": 1.7999999999307013,
+      "native_calls": 48.04000000000616,
+      "logical_work": 162.08000000001232
+    },
+    "more_reset": {
+      "empty": 0.6666666666666666,
+      "correct_first": 5.421010862427522e-20,
+      "correct_latest": 2.938735877055719e-39,
+      "mse_first_over_variance": 1.3333333333333333,
+      "mse_latest_over_variance": 1.3333333333333333,
+      "native_calls": 111.44444444444444,
+      "logical_work": 288.8888888888889
+    }
+  },
+  "artifacts": {
+    "retention_plot_data.csv": {
+      "bytes": 88775,
+      "sha256": "460d705e6e3be74ee9c9bbfc5f5d4df58ef8135bafce8b8e1445272f6938aad1"
+    },
+    "retention_error_curves.png": {
+      "bytes": 195719,
+      "sha256": "966c31a1962440ac7610ea8d95e5e5fb865ef32c9630c0a5eeebb1ccb83a467d"
+    },
+    "retention_error_curves.svg": {
+      "bytes": 103985,
+      "sha256": "1eee35610cb9d0af23b943b3a8e156e38288e53702fe130b4cfa7e83cb89827f"
+    },
+    "retention_error_curves.pdf": {
+      "bytes": 22088,
+      "sha256": "97f9fd724c8bfa6deca8da5d1a469e7313cb5cf1103db6129b0fdfa38ffe7497"
+    }
+  },
+  "scope": "display of saved exact iid-model results, not empirical learned-gate performance"
+}

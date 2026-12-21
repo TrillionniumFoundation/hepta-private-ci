@@ -1,0 +1,200 @@
+{
+  "inventory": {
+    "argv": [
+      "/home/qian-qi/.local/bin/hepta-colab-account",
+      "qiqian",
+      "manage",
+      "inventory"
+    ],
+    "exit_code": 0,
+    "result": {
+      "account": {
+        "account_email": "[REDACTED_ACCOUNT]",
+        "authenticated_at": "2026-12-21T17:28:09.288339+00:00",
+        "credential_storage": "[REDACTED_ACCOUNT]",
+        "expires_in_seconds": 1313,
+        "refresh_token_persistence_verified": "[REDACTED_ACCOUNT]",
+        "scopes": [
+          "email",
+          "https://www.googleapis.com/auth/cloud-platform",
+          "https://www.googleapis.com/auth/colaboratory",
+          "https://www.googleapis.com/auth/drive.file",
+          "https://www.googleapis.com/auth/userinfo.email",
+          "https://www.googleapis.com/auth/userinfo.profile",
+          "openid",
+          "profile"
+        ],
+        "sdk_version": "0.1.dev1+gd2d977949",
+        "status": "authorized"
+      },
+      "assignments": {
+        "runtimes": [
+          {
+            "accelerator": "NONE",
+            "endpoint": "m-s-euw4b4-2apqei2w5h6ma",
+            "shape": "STANDARD",
+            "variant": "DEFAULT"
+          }
+        ],
+        "status": "available"
+      },
+      "consumption": {
+        "assignments_count": 1,
+        "consumption_rate_hourly": 0.08,
+        "paid_compute_units_balance": 0.0,
+        "status": "available"
+      },
+      "eligibility": {
+        "runtime_specs": [
+          {
+            "accelerator": "NONE",
+            "eligible": false,
+            "shape": "HIGH_RAM",
+            "variant": "DEFAULT"
+          },
+          {
+            "accelerator": "NONE",
+            "eligible": true,
+            "shape": "STANDARD",
+            "variant": "DEFAULT"
+          },
+          {
+            "accelerator": "A100",
+            "eligible": false,
+            "shape": "HIGH_RAM",
+            "variant": "GPU"
+          },
+          {
+            "accelerator": "T4",
+            "eligible": false,
+            "shape": "HIGH_RAM",
+            "variant": "GPU"
+          },
+          {
+            "accelerator": "A100",
+            "eligible": false,
+            "shape": "STANDARD",
+            "variant": "GPU"
+          },
+          {
+            "accelerator": "G4",
+            "eligible": false,
+            "shape": "STANDARD",
+            "variant": "GPU"
+          },
+          {
+            "accelerator": "H100",
+            "eligible": false,
+            "shape": "STANDARD",
+            "variant": "GPU"
+          },
+          {
+            "accelerator": "L4",
+            "eligible": false,
+            "shape": "STANDARD",
+            "variant": "GPU"
+          },
+          {
+            "accelerator": "T4",
+            "eligible": true,
+            "shape": "STANDARD",
+            "variant": "GPU"
+          },
+          {
+            "accelerator": "V5E1",
+            "eligible": true,
+            "shape": "STANDARD",
+            "variant": "TPU"
+          },
+          {
+            "accelerator": "V6E1",
+            "eligible": false,
+            "shape": "STANDARD",
+            "variant": "TPU"
+          }
+        ],
+        "status": "available"
+      },
+      "observed_at": "2026-12-21T17:28:13.218027+00:00",
+      "status": "observed",
+      "subscription": {
+        "status": "available",
+        "tier": "SUBSCRIPTION_TIER_FREE"
+      }
+    },
+    "stderr": ""
+  },
+  "status": {
+    "argv": [
+      "/home/qian-qi/.local/bin/hepta-colab-account",
+      "--provision-key",
+      "hepta-cell-8250-gate-proof-cpu-20261221-v1",
+      "qiqian",
+      "run",
+      "status",
+      "--job-id",
+      "6201dd0e-3a4a-428d-adf0-1506802465ba"
+    ],
+    "exit_code": 0,
+    "result": {
+      "artifacts": {
+        "retention-evidence.tar.xz": {
+          "remote_path": "/content/hepta_jobs/6201dd0e-3a4a-428d-adf0-1506802465ba/work/retention-evidence.tar.xz",
+          "sha256": "b13967fa51f6de18a8cb0ea14b39a5c23db7745de86b1328f9069f116425b135",
+          "size": 543536
+        },
+        "stderr": {
+          "remote_path": "/content/hepta_jobs/6201dd0e-3a4a-428d-adf0-1506802465ba/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "remote_path": "/content/hepta_jobs/6201dd0e-3a4a-428d-adf0-1506802465ba/stdout.bin",
+          "sha256": "db2c5e0e67cfe9f48413e0a3c8023c91ef056405745910ade134888dfe9485d8",
+          "size": 1138
+        }
+      },
+      "cancel_requested_at": null,
+      "cloud_execution_stopped": true,
+      "cloud_observation": "fresh",
+      "cloud_receipt": {
+        "artifact_manifest_sha256": "068b1f7ac67f1cc988dc5c94b8af1b6bc6e3bb61a404eba3313fc00e4e334b0c",
+        "artifact_manifest_size": 885,
+        "cloud_execution_stopped": true,
+        "cloud_pid": 19748,
+        "cloud_process_group": 19748,
+        "cloud_process_group_alive": false,
+        "endpoint": "m-s-euw4b4-2apqei2w5h6ma",
+        "execution_started": true,
+        "exit_code": 0,
+        "finished_at": 1797873994.1663394,
+        "job_id": "6201dd0e-3a4a-428d-adf0-1506802465ba",
+        "kernel_id": "3ff9f7b6-8776-41e1-a8f1-e7091bc8eb06",
+        "payload_sha256": "6c319bb8b266c153bc93f0b760493cd9e43b97de5dcf697e72d8dda13cfcb41e",
+        "reason": null,
+        "session_id": "a84b620f-acb0-48e7-b8ae-0c8056b1b645",
+        "started_at": 1797873992.6290023,
+        "state": "succeeded"
+      },
+      "code_sha256": "28c832b4474cb1d1c7bb4c97ed8c84c74ea2dd9546b3f0c25a115f10a884ce4a",
+      "created_at": 1797873836.9862592,
+      "dispatched_at": 1797873948.2868197,
+      "endpoint": "m-s-euw4b4-2apqei2w5h6ma",
+      "error_code": null,
+      "job_id": "6201dd0e-3a4a-428d-adf0-1506802465ba",
+      "kernel_id": "3ff9f7b6-8776-41e1-a8f1-e7091bc8eb06",
+      "local_only_cancel": false,
+      "payload_sha256": "6c319bb8b266c153bc93f0b760493cd9e43b97de5dcf697e72d8dda13cfcb41e",
+      "private_inputs": null,
+      "refresh_error": null,
+      "remote_dir": "/content/hepta_jobs/6201dd0e-3a4a-428d-adf0-1506802465ba",
+      "session_id": "a84b620f-acb0-48e7-b8ae-0c8056b1b645",
+      "state": "succeeded",
+      "submit_attempts": 1,
+      "updated_at": 1797874101.5963392,
+      "worker_pid": 2823669,
+      "worker_start_ticks": "140066556"
+    },
+    "stderr": ""
+  }
+}
