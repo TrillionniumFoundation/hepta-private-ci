@@ -69,3 +69,33 @@ python qualification/cell_source_retention_20261204_5362/rebuild_evidence.py --o
 命令以 create-only 模式写文件，先验证所有片与完整archive；请使用不存在的输出路径。封存前已打开archive核验每个成员的完整字节及清单。
 
 七条新增测试依次覆盖：真实可达aggregate反例与失败重放；规范排序/等价分片、冷artifact及成功重放；漏源/未知源/重复源/不完整shard/漏行；paired features/targets/source assertion变更；撤回旧组与跨组/训练输入污染；调换归属改变身份；精确额外预算与一次真实head评估计数。它们是可复现的受控数值输入，不构成真实用户训练效果或未知任务保持证据。
+
+## Local recovery of retained evidence
+
+The original archive manifest and every part's identity remain unchanged.
+If every part is present beside this script, the existing command still works
+without Git. A corrupt existing part is an error; recovery never replaces it.
+
+For a genuinely missing part, the script can read its original bytes from the
+local Git commit pinned in `retained_git.json`.
+It verifies the original manifest, exact tree path and Git object, length and
+SHA256 for each part, then the existing ordered whole-archive check before the
+exclusive output creation. It does not fetch objects or execute archive members.
+
+A shallow clone, partial clone without the retained objects, or source ZIP may
+not have that history. They are not automatically equivalent to a complete
+checkout. Supply one of these explicit local inputs:
+
+```text
+python rebuild_evidence.py --output /tmp/restored-evidence.tar.xz --source-repository /path/to/complete/local/repository
+python rebuild_evidence.py --output /tmp/restored-evidence.tar.xz --parts-dir /path/to/original/verified/parts
+```
+
+The source repository may be bare. It must already contain the pinned commit
+and original objects; no remote access is attempted. The part directory must
+contain every part missing locally, with exactly the original names and bytes.
+`--parts-dir` also works without Git. The local Git path requires a Git version
+supporting `--no-lazy-fetch`; an older Git fails rather than fetching implicitly.
+Missing history, incomplete parts, wrong bytes and an existing output all fail.
+The original successful and failed run evidence is recovered unchanged; this
+storage change is not a new test result or a rerun of the native qualification.

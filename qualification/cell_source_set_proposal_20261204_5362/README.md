@@ -180,3 +180,33 @@ per-user guarantee or a proof of unknown-task retention. Cross-user benefit,
 source withdrawal propagation through descendants, historical unlearning,
 ordinary adoption, FinalUse, actual useful-work rewards and autonomous Circuit
 formation remain separate unclosed gates.
+
+## Local recovery of retained evidence
+
+The original archive manifest and every part's identity remain unchanged.
+If every part is present beside this script, the existing command still works
+without Git. A corrupt existing part is an error; recovery never replaces it.
+
+For a genuinely missing part, the script can read its original bytes from the
+local Git commit pinned in `retained_git.json`.
+It verifies the original manifest, exact tree path and Git object, length and
+SHA256 for each part, then the existing ordered whole-archive check before the
+exclusive output creation. It does not fetch objects or execute archive members.
+
+A shallow clone, partial clone without the retained objects, or source ZIP may
+not have that history. They are not automatically equivalent to a complete
+checkout. Supply one of these explicit local inputs:
+
+```text
+python rebuild_evidence.py --output /tmp/restored-evidence.tar.xz --source-repository /path/to/complete/local/repository
+python rebuild_evidence.py --output /tmp/restored-evidence.tar.xz --parts-dir /path/to/original/verified/parts
+```
+
+The source repository may be bare. It must already contain the pinned commit
+and original objects; no remote access is attempted. The part directory must
+contain every part missing locally, with exactly the original names and bytes.
+`--parts-dir` also works without Git. The local Git path requires a Git version
+supporting `--no-lazy-fetch`; an older Git fails rather than fetching implicitly.
+Missing history, incomplete parts, wrong bytes and an existing output all fail.
+The original successful and failed run evidence is recovered unchanged; this
+storage change is not a new test result or a rerun of the native qualification.
