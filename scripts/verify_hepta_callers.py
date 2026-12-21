@@ -509,6 +509,8 @@ def _nominal_fields(
     source_index: dict[str, str],
     ignored_fragments: tuple[str, ...],
     raw_source_index: dict[str, str] | None,
+    *,
+    field_indexes: dict[tuple[Any, ...], Any] | None = None,
 ):
     """Resolve opt-in homonyms from actual declarations, never caller names."""
     relative = Path(boundary.definition_path)
@@ -552,7 +554,20 @@ def _nominal_fields(
             # index, including the original #[path] attribute literals.
             original = root / path
             raw[path] = original.read_text(encoding="utf-8") if original.is_file() else code
-    return nominal_authority_fields(
+    if field_indexes is not None:
+        # Include ordered complete bodies, not paths or object identities alone.
+        field_key = (
+            "nominal",
+            tuple(selected.items()),
+            tuple(raw.items()),
+            boundary.receiver_type,
+            crate_name,
+            crate_root,
+            boundary.definition_path,
+        )
+        if field_key in field_indexes:
+            return field_indexes[field_key]
+    fields = nominal_authority_fields(
         selected,
         raw,
         boundary.receiver_type,
@@ -560,6 +575,9 @@ def _nominal_fields(
         crate_root=crate_root,
         definition_path=boundary.definition_path,
     )
+    if field_indexes is not None:
+        field_indexes[field_key] = fields
+    return fields
 
 
 def _verify_boundary(
@@ -569,6 +587,7 @@ def _verify_boundary(
     ignored_fragments: tuple[str, ...],
     *,
     raw_source_index: dict[str, str] | None = None,
+    field_indexes: dict[tuple[Any, ...], Any] | None = None,
 ) -> dict[str, Any]:
     definition = root / boundary.definition_path
     if not definition.is_file():
@@ -585,17 +604,30 @@ def _verify_boundary(
     else:
         call_pattern = re.compile(boundary.call_pattern)
     try:
-        fields = (
-            _nominal_fields(
-                root, boundary, source_index, ignored_fragments, raw_source_index
+        if boundary.receiver_nominal:
+            fields = _nominal_fields(
+                root,
+                boundary,
+                source_index,
+                ignored_fragments,
+                raw_source_index,
+                field_indexes=field_indexes,
             )
-            if boundary.receiver_nominal
-            else (
-                authority_fields(source_index, boundary.receiver_type)
-                if boundary.receiver_type
-                else {}
-            )
-        )
+        elif boundary.receiver_type:
+            if field_indexes is not None:
+                field_key = (
+                    "lexical",
+                    tuple(source_index.items()),
+                    boundary.receiver_type,
+                )
+            if field_indexes is not None and field_key in field_indexes:
+                fields = field_indexes[field_key]
+            else:
+                fields = authority_fields(source_index, boundary.receiver_type)
+                if field_indexes is not None:
+                    field_indexes[field_key] = fields
+        else:
+            fields = {}
     except UnresolvedTypedReceiver as error:
         raise VerificationFailure(f"{boundary.identifier}: {error}") from error
     observed: set[str] = set()
@@ -832,9 +864,17 @@ def verify(root: Path = ROOT, manifest_path: Path | None = None) -> dict[str, An
         source_index[source_path.relative_to(root).as_posix()] = _strip_cfg_test_items(
             code
         )
+    # Reuse only successful indexes within this verification's source snapshot.
+    # Every boundary still performs its own definition, method and caller checks.
+    field_indexes: dict[tuple[Any, ...], Any] = {}
     results = [
         _verify_boundary(
-            root, boundary, source_index, ignored, raw_source_index=raw_source_index
+            root,
+            boundary,
+            source_index,
+            ignored,
+            raw_source_index=raw_source_index,
+            field_indexes=field_indexes,
         )
         for boundary in boundaries
     ]
