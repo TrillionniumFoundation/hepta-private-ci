@@ -1,0 +1,106 @@
+{
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "/home/qian-qi/hepta-cell-8250-ring-owner-source-v1/workspace/research/cell_biomimetic_20261221/continuation_v2/ring_delay_owner/run_four_phases.py",
+        "--build",
+        "/home/qian-qi/hepta-cell-8250-delay-v1/build",
+        "--numeric-evidence",
+        "/home/qian-qi/hepta-cell-8250-delay-v1/qualification",
+        "--expected-source-freeze-sha256",
+        "f00230d1bc23b5b8d820e722cc9d8fc5923ca94d275aa31ebec6dcb9d32d1cb8",
+        "--output",
+        "/tmp/hepta-ring-owner-8250-qualification-v1"
+      ],
+      "created_unix_ms": 1797874538895,
+      "cwd": "/home/qian-qi/hepta-cell-8250-ring-owner-source-v1/workspace",
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a299ac598f-d253-4c7e",
+      "idempotency_key": "hepta-ring-owner-8250-four-phase-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a299ac598f-d253-4c7e",
+      "request_digest": "f5d57934ee5037977d308d1f4598ff7522d540c223ad202e47de19e9b5bfe18d",
+      "request_fingerprint": 17714197977575209000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a299ac598f-d253-4c7e"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a299ac598f-d253-4c7e"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "request": {
+    "args": [
+      "-B",
+      "/home/qian-qi/hepta-cell-8250-ring-owner-source-v1/workspace/research/cell_biomimetic_20261221/continuation_v2/ring_delay_owner/run_four_phases.py",
+      "--build",
+      "/home/qian-qi/hepta-cell-8250-delay-v1/build",
+      "--numeric-evidence",
+      "/home/qian-qi/hepta-cell-8250-delay-v1/qualification",
+      "--expected-source-freeze-sha256",
+      "f00230d1bc23b5b8d820e722cc9d8fc5923ca94d275aa31ebec6dcb9d32d1cb8",
+      "--output",
+      "/tmp/hepta-ring-owner-8250-qualification-v1"
+    ],
+    "cwd": "/home/qian-qi/hepta-cell-8250-ring-owner-source-v1/workspace",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3",
+    "host": "rog",
+    "idempotency_key": "hepta-ring-owner-8250-four-phase-v1",
+    "timeout_seconds": 600
+  },
+  "stderr": "",
+  "stdout": "{\"status\": \"PASS\", \"wall_ns\": 620694594}\n",
+  "terminal_status": {
+    "at_unix_ms": 1797874540230,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a299ac598f-d253-4c7e",
+    "launch_nonce": "6cf0a7ed1a211e5b2aa70068d717c5e1",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 41,
+        "stored": 41
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

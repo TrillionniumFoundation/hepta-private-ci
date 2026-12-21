@@ -1,0 +1,51 @@
+{
+  "canonical_root": "/workspace/scratch/82501886f443/seven-research",
+  "files": {
+    "scripts/hepta_cells/native_ring_delay.py": {
+      "admission": "absent or already exact target",
+      "expected_base": null,
+      "target": {
+        "bytes": 12919,
+        "sha256": "94a486a8ce3b9115548ded7575c5ecec0fb01f9ff050d85e38f578d3d8c40e85"
+      }
+    },
+    "scripts/hepta_cells/native_ring_runtime.py": {
+      "admission": "absent or already exact target",
+      "expected_base": null,
+      "target": {
+        "bytes": 6987,
+        "sha256": "1e6884ec98d8ee471e994e3324e96674b577d1087c32b642f96c226248c98482"
+      }
+    },
+    "scripts/hepta_cells/population.py": {
+      "admission": "current exact original base or already exact target",
+      "expected_base": {
+        "bytes": 9523,
+        "sha256": "4c67c2f0b9130d4910723c0c7a5aacaa1230c11682d9aa6a14293f3fde9486ed"
+      },
+      "target": {
+        "bytes": 9545,
+        "sha256": "05cb81bb657b296ec66ff1e7ce9e5c6b5d76751158094d020599bc09f6890731"
+      }
+    },
+    "scripts/hepta_cells/population_owner.py": {
+      "admission": "current exact original base or already exact target",
+      "expected_base": {
+        "bytes": 16841,
+        "sha256": "f1ee92b26bc0a8cdf180856dffd58e94dd9fdf7030925f4f6bcfbe650862d91c"
+      },
+      "target": {
+        "bytes": 17205,
+        "sha256": "fc21136784ba06b7f422ab53ccbf60a3793ee7d126ace4ac8e7bb2ea36c0dfda"
+      }
+    }
+  },
+  "files_written": 0,
+  "observed_error": "exec_command failed to query exec-server capabilities: websocket connection HTTP 502 Bad Gateway",
+  "policy": "Check every existing base and frozen target before writing any file; refuse foreign edits; exact atomic per-file replacement only; no frozen qualification rerun",
+  "schema": "hepta.ring-owner.canonical-sync-status.v1",
+  "scope": "current base hashes not verified; canonical sync not attempted",
+  "source_freeze_sha256": "f00230d1bc23b5b8d820e722cc9d8fc5923ca94d275aa31ebec6dcb9d32d1cb8",
+  "source_root": "/home/qian-qi/hepta-cell-8250-ring-owner-source-v1/workspace",
+  "status": "BLOCKED_EXECUTOR_OFFLINE"
+}

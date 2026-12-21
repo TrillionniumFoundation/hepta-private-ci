@@ -1,0 +1,69 @@
+{
+  "checkpoint": {
+    "budget": {
+      "max_elapsed_ms": 60000,
+      "max_input_bytes": 65536,
+      "max_output_bytes": 65536,
+      "max_state_bytes": 65536,
+      "max_work_units": 16
+    },
+    "digest": "f422b1d66d70ed4ece71ae42d5007cb5012f4ef6ef24f543f427154d857e3f18",
+    "epoch": 0,
+    "identity": {
+      "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+      "configuration_digest": "a3ddab3464c803558e98fb1e50c8063dac6c785240bb66594ef5b2f4f7442727",
+      "effectful": false,
+      "implementation": "hepta.native-ring-delay-owner.v1"
+    },
+    "partition": {
+      "agent_id": "ring-delay:agent",
+      "cell_id": "mem",
+      "principal_id": "ring-delay:principal",
+      "run_id": "pending"
+    },
+    "population": {
+      "cell_id": "mem",
+      "lineage": "MEM",
+      "logical_epoch": 0,
+      "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+      "trainable": "frozen"
+    },
+    "remaining_work_units": 9935,
+    "retrieval_view": null,
+    "sequence": 5,
+    "state": {
+      "checkpoint_hex": "314c4441545045480500000000000000070000000000000001000000000000000a000000000000000a00000000000000000000000000000005000000000000000000000100000002000000030000000400000005",
+      "execution_binding": {
+        "cell_id": "mem",
+        "episode_id": "pending",
+        "schema": "hepta.cell.ring-delay-execution.v1"
+      },
+      "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+      "macro_revision": 5,
+      "macro_sequence": 5,
+      "schema": "hepta.cell.ring-delay-state.v1"
+    }
+  },
+  "owner_status": {
+    "budget_halt": null,
+    "epoch": 0,
+    "identity": {
+      "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+      "configuration_digest": "a3ddab3464c803558e98fb1e50c8063dac6c785240bb66594ef5b2f4f7442727",
+      "effectful": false,
+      "implementation": "hepta.native-ring-delay-owner.v1"
+    },
+    "pending": [],
+    "remaining_work_units": 9935,
+    "sequence": 5
+  },
+  "payload": {
+    "macro_sequence": 6,
+    "operation": "push_read",
+    "owner_epoch": 0,
+    "schema": "hepta.cell.ring-delay-command.v1",
+    "source_state_digest": "0e448dc819c0b4f059dcd057c1e117e0bce79a0110beb8618bc22bdb59d379e2",
+    "value_q24": 100663296
+  },
+  "request_id": "pending:macro"
+}

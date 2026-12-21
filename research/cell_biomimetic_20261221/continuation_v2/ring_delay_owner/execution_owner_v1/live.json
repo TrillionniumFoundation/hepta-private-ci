@@ -1,0 +1,1587 @@
+{
+  "binding": {
+    "execution_binding": {
+      "cell_id": "mem",
+      "episode_id": "main",
+      "schema": "hepta.cell.ring-delay-execution.v1"
+    },
+    "identity": {
+      "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+      "configuration_digest": "a3ddab3464c803558e98fb1e50c8063dac6c785240bb66594ef5b2f4f7442727",
+      "effectful": false,
+      "implementation": "hepta.native-ring-delay-owner.v1"
+    },
+    "partition": {
+      "agent_id": "ring-delay:agent",
+      "cell_id": "mem",
+      "principal_id": "ring-delay:principal",
+      "run_id": "main"
+    }
+  },
+  "library_sha256": "aaaf045d53b30fdf1d6f47f9b18aa25899395b5f9c00d6f41d7997b8b57121d0",
+  "main": [
+    {
+      "input_json_bytes": 207,
+      "inspection_ns": 10827430,
+      "native_calls": 2,
+      "output_json_bytes": 1045,
+      "owner_framework_ns": 405159,
+      "owner_roundtrip_ns": 741308,
+      "payload": {
+        "macro_sequence": 1,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "1d5b6738b81a4fa2861a578c5fb1e8fc63a36b797667bb4b8ee7a9b01baaf456",
+        "value_q24": 0
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 336149,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": true,
+          "costs": {
+            "component_wall_ns": 295172,
+            "input_json_bytes": 207,
+            "max_active_ctypes_buffer_bytes": 359,
+            "max_active_native_abi_bytes": 260,
+            "native_calls": 2,
+            "native_ns": 24194,
+            "planned_command_bytes": 144,
+            "raw_checkpoint_bytes": 84,
+            "state_json_bytes": 451,
+            "work_units": 13
+          },
+          "macro_revision": 1,
+          "macro_sequence": 1,
+          "operations": [
+            {
+              "checkpoint_sha256": "6ef97961f392dd07d5cb5ae3a3aae7e23c9567d82595bc52f6445eb0db39937d",
+              "native_status": 104,
+              "operation": "push",
+              "source_checkpoint_sha256": "e42fa5efa1edcadc9aa6f7bdb6fa18951b326bbf27b06921c600403ce434e927"
+            },
+            {
+              "checkpoint_sha256": "6ad62633ead2d45f487a9002d7926410e9a08450c1af6e7624aea496e2a73ec4",
+              "native_status": 104,
+              "operation": "read",
+              "source_checkpoint_sha256": "6ef97961f392dd07d5cb5ae3a3aae7e23c9567d82595bc52f6445eb0db39937d"
+            }
+          ],
+          "owner_epoch": 0,
+          "readout": {
+            "lag": 4,
+            "memory_epoch": 1,
+            "valid": false,
+            "value_q24": 0
+          },
+          "reason": "accepted",
+          "source_state_digest": "1d5b6738b81a4fa2861a578c5fb1e8fc63a36b797667bb4b8ee7a9b01baaf456",
+          "state_digest": "2e657aeba3b588f0fdea61259de5202e5debda8db1aef8c41453333746caeb0a"
+        },
+        "partition_digest": "035534b95b0f8e820bbd23876e317fc1b508f4487bfa1f33bcc7bb23ec9ac190",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "main:push:0",
+        "requires_recovery": false,
+        "sequence": 1,
+        "state_applied": true,
+        "state_digest": "79d30ffaaa086c28c39da4ee54749f40764a64e071eeced9278e403c2d3d7e04",
+        "status": "committed",
+        "work_units": 13
+      },
+      "receipt_json_bytes": 1713,
+      "request_id": "main:push:0",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 1,
+        "remaining": 9987,
+        "state": {
+          "checkpoint_hex": "314c44415450454805000000000000000700000000000000010000000000000002000000000000000200000000000000010000000000000001000000000000000000000000000000000000000000000000000000",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "main",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 1,
+          "macro_sequence": 1,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 451
+    },
+    {
+      "input_json_bytes": 214,
+      "inspection_ns": 172633,
+      "native_calls": 2,
+      "output_json_bytes": 1045,
+      "owner_framework_ns": 398866,
+      "owner_roundtrip_ns": 685292,
+      "payload": {
+        "macro_sequence": 2,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "2e657aeba3b588f0fdea61259de5202e5debda8db1aef8c41453333746caeb0a",
+        "value_q24": 16777216
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 286426,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": true,
+          "costs": {
+            "component_wall_ns": 245289,
+            "input_json_bytes": 214,
+            "max_active_ctypes_buffer_bytes": 359,
+            "max_active_native_abi_bytes": 260,
+            "native_calls": 2,
+            "native_ns": 10629,
+            "planned_command_bytes": 144,
+            "raw_checkpoint_bytes": 84,
+            "state_json_bytes": 451,
+            "work_units": 13
+          },
+          "macro_revision": 2,
+          "macro_sequence": 2,
+          "operations": [
+            {
+              "checkpoint_sha256": "a115fc597144b481a70bf8d96e745fbb61ecd0e98196ea0898a92a267aa2d3a2",
+              "native_status": 104,
+              "operation": "push",
+              "source_checkpoint_sha256": "6ad62633ead2d45f487a9002d7926410e9a08450c1af6e7624aea496e2a73ec4"
+            },
+            {
+              "checkpoint_sha256": "43495de0d3a1a612935eb841e915db46006350fe269d3b682edb945b116fabbb",
+              "native_status": 104,
+              "operation": "read",
+              "source_checkpoint_sha256": "a115fc597144b481a70bf8d96e745fbb61ecd0e98196ea0898a92a267aa2d3a2"
+            }
+          ],
+          "owner_epoch": 0,
+          "readout": {
+            "lag": 4,
+            "memory_epoch": 1,
+            "valid": false,
+            "value_q24": 0
+          },
+          "reason": "accepted",
+          "source_state_digest": "2e657aeba3b588f0fdea61259de5202e5debda8db1aef8c41453333746caeb0a",
+          "state_digest": "35aebe621e627c964b636f37d2ea068779b7070fc7cdb8ca961cb346222a26a0"
+        },
+        "partition_digest": "035534b95b0f8e820bbd23876e317fc1b508f4487bfa1f33bcc7bb23ec9ac190",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "main:push:1",
+        "requires_recovery": false,
+        "sequence": 2,
+        "state_applied": true,
+        "state_digest": "c4a474d9bbffcd409422a9ac492b0aa64de25a468e3e80e81974f701ec850265",
+        "status": "committed",
+        "work_units": 13
+      },
+      "receipt_json_bytes": 1713,
+      "request_id": "main:push:1",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 2,
+        "remaining": 9974,
+        "state": {
+          "checkpoint_hex": "314c44415450454805000000000000000700000000000000010000000000000004000000000000000400000000000000020000000000000002000000000000000000000000000001000000000000000000000000",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "main",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 2,
+          "macro_sequence": 2,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 451
+    },
+    {
+      "input_json_bytes": 215,
+      "inspection_ns": 153357,
+      "native_calls": 2,
+      "output_json_bytes": 1044,
+      "owner_framework_ns": 348331,
+      "owner_roundtrip_ns": 566700,
+      "payload": {
+        "macro_sequence": 3,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "35aebe621e627c964b636f37d2ea068779b7070fc7cdb8ca961cb346222a26a0",
+        "value_q24": -16777216
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 218369,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": true,
+          "costs": {
+            "component_wall_ns": 181109,
+            "input_json_bytes": 215,
+            "max_active_ctypes_buffer_bytes": 359,
+            "max_active_native_abi_bytes": 260,
+            "native_calls": 2,
+            "native_ns": 6351,
+            "planned_command_bytes": 144,
+            "raw_checkpoint_bytes": 84,
+            "state_json_bytes": 451,
+            "work_units": 13
+          },
+          "macro_revision": 3,
+          "macro_sequence": 3,
+          "operations": [
+            {
+              "checkpoint_sha256": "604ce62b48ad03ebc453137ccd14ba981d240d3d8d6cfaf65bb7cba7016833fd",
+              "native_status": 104,
+              "operation": "push",
+              "source_checkpoint_sha256": "43495de0d3a1a612935eb841e915db46006350fe269d3b682edb945b116fabbb"
+            },
+            {
+              "checkpoint_sha256": "422750000e378c1266f39b9672355a6595b6c56eec685036836f138931e32e68",
+              "native_status": 104,
+              "operation": "read",
+              "source_checkpoint_sha256": "604ce62b48ad03ebc453137ccd14ba981d240d3d8d6cfaf65bb7cba7016833fd"
+            }
+          ],
+          "owner_epoch": 0,
+          "readout": {
+            "lag": 4,
+            "memory_epoch": 1,
+            "valid": false,
+            "value_q24": 0
+          },
+          "reason": "accepted",
+          "source_state_digest": "35aebe621e627c964b636f37d2ea068779b7070fc7cdb8ca961cb346222a26a0",
+          "state_digest": "42c2d9d1a2d7b7e455bf237857c324c4c0908f006943bcf9b23094064ba5e095"
+        },
+        "partition_digest": "035534b95b0f8e820bbd23876e317fc1b508f4487bfa1f33bcc7bb23ec9ac190",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "main:push:2",
+        "requires_recovery": false,
+        "sequence": 3,
+        "state_applied": true,
+        "state_digest": "3313c002d2075f007f556c2895e3c5f8568a76b9583f7b78c67274c0f33d2e4c",
+        "status": "committed",
+        "work_units": 13
+      },
+      "receipt_json_bytes": 1712,
+      "request_id": "main:push:2",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 3,
+        "remaining": 9961,
+        "state": {
+          "checkpoint_hex": "314c44415450454805000000000000000700000000000000010000000000000006000000000000000600000000000000030000000000000003000000000000000000000000000001000000ff0000000000000000",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "main",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 3,
+          "macro_sequence": 3,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 451
+    },
+    {
+      "input_json_bytes": 214,
+      "inspection_ns": 142136,
+      "native_calls": 2,
+      "output_json_bytes": 1044,
+      "owner_framework_ns": 333634,
+      "owner_roundtrip_ns": 542966,
+      "payload": {
+        "macro_sequence": 4,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "42c2d9d1a2d7b7e455bf237857c324c4c0908f006943bcf9b23094064ba5e095",
+        "value_q24": 33554432
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 209332,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": true,
+          "costs": {
+            "component_wall_ns": 173695,
+            "input_json_bytes": 214,
+            "max_active_ctypes_buffer_bytes": 359,
+            "max_active_native_abi_bytes": 260,
+            "native_calls": 2,
+            "native_ns": 5882,
+            "planned_command_bytes": 144,
+            "raw_checkpoint_bytes": 84,
+            "state_json_bytes": 451,
+            "work_units": 13
+          },
+          "macro_revision": 4,
+          "macro_sequence": 4,
+          "operations": [
+            {
+              "checkpoint_sha256": "0c0696c070ebb12919335d3546edadbbde8ece25da10ead3b3319d5f515346aa",
+              "native_status": 104,
+              "operation": "push",
+              "source_checkpoint_sha256": "422750000e378c1266f39b9672355a6595b6c56eec685036836f138931e32e68"
+            },
+            {
+              "checkpoint_sha256": "c498481f6232765c95782ef97d68095eb91d505b773330f71d6a7a0df3bf0513",
+              "native_status": 104,
+              "operation": "read",
+              "source_checkpoint_sha256": "0c0696c070ebb12919335d3546edadbbde8ece25da10ead3b3319d5f515346aa"
+            }
+          ],
+          "owner_epoch": 0,
+          "readout": {
+            "lag": 4,
+            "memory_epoch": 1,
+            "valid": false,
+            "value_q24": 0
+          },
+          "reason": "accepted",
+          "source_state_digest": "42c2d9d1a2d7b7e455bf237857c324c4c0908f006943bcf9b23094064ba5e095",
+          "state_digest": "a32987a238bf0814b4486d42b5e61c8c517032e4ecc8db1e903a16dc89fb1d9b"
+        },
+        "partition_digest": "035534b95b0f8e820bbd23876e317fc1b508f4487bfa1f33bcc7bb23ec9ac190",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "main:push:3",
+        "requires_recovery": false,
+        "sequence": 4,
+        "state_applied": true,
+        "state_digest": "2168e75df79690e8ca6f5771b7b23d7455ca80eb5866f7676c15dfb461aa49c9",
+        "status": "committed",
+        "work_units": 13
+      },
+      "receipt_json_bytes": 1712,
+      "request_id": "main:push:3",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 4,
+        "remaining": 9948,
+        "state": {
+          "checkpoint_hex": "314c44415450454805000000000000000700000000000000010000000000000008000000000000000800000000000000040000000000000004000000000000000000000000000001000000ff0000000200000000",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "main",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 4,
+          "macro_sequence": 4,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 451
+    },
+    {
+      "input_json_bytes": 215,
+      "inspection_ns": 138680,
+      "native_calls": 2,
+      "output_json_bytes": 1043,
+      "owner_framework_ns": 327673,
+      "owner_roundtrip_ns": 542164,
+      "payload": {
+        "macro_sequence": 5,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "a32987a238bf0814b4486d42b5e61c8c517032e4ecc8db1e903a16dc89fb1d9b",
+        "value_q24": -33554432
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 214491,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": true,
+          "costs": {
+            "component_wall_ns": 178063,
+            "input_json_bytes": 215,
+            "max_active_ctypes_buffer_bytes": 359,
+            "max_active_native_abi_bytes": 260,
+            "native_calls": 2,
+            "native_ns": 5771,
+            "planned_command_bytes": 144,
+            "raw_checkpoint_bytes": 84,
+            "state_json_bytes": 451,
+            "work_units": 13
+          },
+          "macro_revision": 5,
+          "macro_sequence": 5,
+          "operations": [
+            {
+              "checkpoint_sha256": "a3db87cb37793791efaaa5b14e3c357f6c2fc20eaf6677f83505ad48350c7c46",
+              "native_status": 104,
+              "operation": "push",
+              "source_checkpoint_sha256": "c498481f6232765c95782ef97d68095eb91d505b773330f71d6a7a0df3bf0513"
+            },
+            {
+              "checkpoint_sha256": "1c1568827e2073141c09e43425e99da9fd90f3b7969b4e9118ffd2603f3721e4",
+              "native_status": 104,
+              "operation": "read",
+              "source_checkpoint_sha256": "a3db87cb37793791efaaa5b14e3c357f6c2fc20eaf6677f83505ad48350c7c46"
+            }
+          ],
+          "owner_epoch": 0,
+          "readout": {
+            "lag": 4,
+            "memory_epoch": 1,
+            "valid": true,
+            "value_q24": 0
+          },
+          "reason": "accepted",
+          "source_state_digest": "a32987a238bf0814b4486d42b5e61c8c517032e4ecc8db1e903a16dc89fb1d9b",
+          "state_digest": "2564d40d270fc3b936969380c6df01fa9505b3e56d037c94f4149a61d0d1fa4c"
+        },
+        "partition_digest": "035534b95b0f8e820bbd23876e317fc1b508f4487bfa1f33bcc7bb23ec9ac190",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "main:push:4",
+        "requires_recovery": false,
+        "sequence": 5,
+        "state_applied": true,
+        "state_digest": "3657b748298bbd5ab24c77da0f055b0a12092106080a8c854bcfa8d732bdc399",
+        "status": "committed",
+        "work_units": 13
+      },
+      "receipt_json_bytes": 1711,
+      "request_id": "main:push:4",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 5,
+        "remaining": 9935,
+        "state": {
+          "checkpoint_hex": "314c4441545045480500000000000000070000000000000001000000000000000a000000000000000a00000000000000000000000000000005000000000000000000000000000001000000ff00000002000000fe",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "main",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 5,
+          "macro_sequence": 5,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 451
+    },
+    {
+      "input_json_bytes": 214,
+      "inspection_ns": 147506,
+      "native_calls": 2,
+      "output_json_bytes": 1050,
+      "owner_framework_ns": 325108,
+      "owner_roundtrip_ns": 542876,
+      "payload": {
+        "macro_sequence": 6,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "2564d40d270fc3b936969380c6df01fa9505b3e56d037c94f4149a61d0d1fa4c",
+        "value_q24": 50331648
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 217768,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": true,
+          "costs": {
+            "component_wall_ns": 181950,
+            "input_json_bytes": 214,
+            "max_active_ctypes_buffer_bytes": 359,
+            "max_active_native_abi_bytes": 260,
+            "native_calls": 2,
+            "native_ns": 6061,
+            "planned_command_bytes": 144,
+            "raw_checkpoint_bytes": 84,
+            "state_json_bytes": 451,
+            "work_units": 13
+          },
+          "macro_revision": 6,
+          "macro_sequence": 6,
+          "operations": [
+            {
+              "checkpoint_sha256": "7de0d37a229da25c02a0073e42d4437bf5a396fd027425a2ad1ee869aec44a8d",
+              "native_status": 104,
+              "operation": "push",
+              "source_checkpoint_sha256": "1c1568827e2073141c09e43425e99da9fd90f3b7969b4e9118ffd2603f3721e4"
+            },
+            {
+              "checkpoint_sha256": "777e03ae233e2ec2e7c05ff13ffbb56accde216c394229eebbcfe529b3538ec1",
+              "native_status": 104,
+              "operation": "read",
+              "source_checkpoint_sha256": "7de0d37a229da25c02a0073e42d4437bf5a396fd027425a2ad1ee869aec44a8d"
+            }
+          ],
+          "owner_epoch": 0,
+          "readout": {
+            "lag": 4,
+            "memory_epoch": 1,
+            "valid": true,
+            "value_q24": 16777216
+          },
+          "reason": "accepted",
+          "source_state_digest": "2564d40d270fc3b936969380c6df01fa9505b3e56d037c94f4149a61d0d1fa4c",
+          "state_digest": "a8e7978f64a828b4191da73a6aa898cc5743dc6ca3f81793dd9fafe00af9cb84"
+        },
+        "partition_digest": "035534b95b0f8e820bbd23876e317fc1b508f4487bfa1f33bcc7bb23ec9ac190",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "main:push:5",
+        "requires_recovery": false,
+        "sequence": 6,
+        "state_applied": true,
+        "state_digest": "38548dac8ffadbeae24dbed6087e271ef4f50a47356c7104c5f4c5142cfbbb60",
+        "status": "committed",
+        "work_units": 13
+      },
+      "receipt_json_bytes": 1718,
+      "request_id": "main:push:5",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 6,
+        "remaining": 9922,
+        "state": {
+          "checkpoint_hex": "314c4441545045480500000000000000070000000000000001000000000000000c000000000000000c00000000000000010000000000000005000000000000000000000300000001000000ff00000002000000fe",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "main",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 6,
+          "macro_sequence": 6,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 451
+    },
+    {
+      "input_json_bytes": 203,
+      "inspection_ns": 138540,
+      "native_calls": 1,
+      "output_json_bytes": 771,
+      "owner_framework_ns": 323606,
+      "owner_roundtrip_ns": 500637,
+      "payload": {
+        "macro_sequence": 7,
+        "operation": "reset",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "a8e7978f64a828b4191da73a6aa898cc5743dc6ca3f81793dd9fafe00af9cb84",
+        "value_q24": 0
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 177031,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": true,
+          "costs": {
+            "component_wall_ns": 145051,
+            "input_json_bytes": 203,
+            "max_active_ctypes_buffer_bytes": 359,
+            "max_active_native_abi_bytes": 260,
+            "native_calls": 1,
+            "native_ns": 3737,
+            "planned_command_bytes": 72,
+            "raw_checkpoint_bytes": 84,
+            "state_json_bytes": 451,
+            "work_units": 7
+          },
+          "macro_revision": 7,
+          "macro_sequence": 7,
+          "operations": [
+            {
+              "checkpoint_sha256": "c8a9ca719ca5d71aa816a9b9735a7b0fc1609e3d6b0ba30ef3874ec86e59e30d",
+              "native_status": 104,
+              "operation": "reset",
+              "source_checkpoint_sha256": "777e03ae233e2ec2e7c05ff13ffbb56accde216c394229eebbcfe529b3538ec1"
+            }
+          ],
+          "owner_epoch": 0,
+          "readout": null,
+          "reason": "accepted",
+          "source_state_digest": "a8e7978f64a828b4191da73a6aa898cc5743dc6ca3f81793dd9fafe00af9cb84",
+          "state_digest": "51e1fc118842e040ce95f937608718be0de331911e35992b2b96373aeb4b10ba"
+        },
+        "partition_digest": "035534b95b0f8e820bbd23876e317fc1b508f4487bfa1f33bcc7bb23ec9ac190",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "main:reset",
+        "requires_recovery": false,
+        "sequence": 7,
+        "state_applied": true,
+        "state_digest": "682b59ed92983432bd246cf9901479f69508947eed2b397144abd2ccc0731c87",
+        "status": "committed",
+        "work_units": 7
+      },
+      "receipt_json_bytes": 1437,
+      "request_id": "main:reset",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 7,
+        "remaining": 9915,
+        "state": {
+          "checkpoint_hex": "314c4441545045480500000000000000070000000000000002000000000000000d000000000000000d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "main",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 7,
+          "macro_sequence": 7,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 451
+    },
+    {
+      "input_json_bytes": 215,
+      "inspection_ns": 134522,
+      "native_calls": 2,
+      "output_json_bytes": 1044,
+      "owner_framework_ns": 319267,
+      "owner_roundtrip_ns": 524802,
+      "payload": {
+        "macro_sequence": 8,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "51e1fc118842e040ce95f937608718be0de331911e35992b2b96373aeb4b10ba",
+        "value_q24": 117440512
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 205535,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": true,
+          "costs": {
+            "component_wall_ns": 170078,
+            "input_json_bytes": 215,
+            "max_active_ctypes_buffer_bytes": 359,
+            "max_active_native_abi_bytes": 260,
+            "native_calls": 2,
+            "native_ns": 5500,
+            "planned_command_bytes": 144,
+            "raw_checkpoint_bytes": 84,
+            "state_json_bytes": 451,
+            "work_units": 13
+          },
+          "macro_revision": 8,
+          "macro_sequence": 8,
+          "operations": [
+            {
+              "checkpoint_sha256": "5bbc39b174d56e75fca53093eb9ca4cfadb3385076ed4ea41509c70b4a34048f",
+              "native_status": 104,
+              "operation": "push",
+              "source_checkpoint_sha256": "c8a9ca719ca5d71aa816a9b9735a7b0fc1609e3d6b0ba30ef3874ec86e59e30d"
+            },
+            {
+              "checkpoint_sha256": "662e564c5cb786d311eaca39d01f1abe61d046a51c17f11858758309d887b064",
+              "native_status": 104,
+              "operation": "read",
+              "source_checkpoint_sha256": "5bbc39b174d56e75fca53093eb9ca4cfadb3385076ed4ea41509c70b4a34048f"
+            }
+          ],
+          "owner_epoch": 0,
+          "readout": {
+            "lag": 4,
+            "memory_epoch": 2,
+            "valid": false,
+            "value_q24": 0
+          },
+          "reason": "accepted",
+          "source_state_digest": "51e1fc118842e040ce95f937608718be0de331911e35992b2b96373aeb4b10ba",
+          "state_digest": "0bc5e1d4db193133fb244bfae7a71fa1021e2db287b7b0558e1d3962b3c89f10"
+        },
+        "partition_digest": "035534b95b0f8e820bbd23876e317fc1b508f4487bfa1f33bcc7bb23ec9ac190",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "main:after-reset",
+        "requires_recovery": false,
+        "sequence": 8,
+        "state_applied": true,
+        "state_digest": "afe2f50d7ad1c385afeaedf924374387dd423ae90258683cee45869a0705d10f",
+        "status": "committed",
+        "work_units": 13
+      },
+      "receipt_json_bytes": 1717,
+      "request_id": "main:after-reset",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 8,
+        "remaining": 9902,
+        "state": {
+          "checkpoint_hex": "314c4441545045480500000000000000070000000000000002000000000000000f000000000000000f00000000000000010000000000000001000000000000000000000700000000000000000000000000000000",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "main",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 8,
+          "macro_sequence": 8,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 451
+    }
+  ],
+  "main_checkpoint": {
+    "budget": {
+      "max_elapsed_ms": 60000,
+      "max_input_bytes": 65536,
+      "max_output_bytes": 65536,
+      "max_state_bytes": 65536,
+      "max_work_units": 16
+    },
+    "digest": "7cf1d2f0197c9f7a0042bd42b956c70c99aac027813cf300e74a01b461aa1d2b",
+    "epoch": 0,
+    "identity": {
+      "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+      "configuration_digest": "a3ddab3464c803558e98fb1e50c8063dac6c785240bb66594ef5b2f4f7442727",
+      "effectful": false,
+      "implementation": "hepta.native-ring-delay-owner.v1"
+    },
+    "partition": {
+      "agent_id": "ring-delay:agent",
+      "cell_id": "mem",
+      "principal_id": "ring-delay:principal",
+      "run_id": "main"
+    },
+    "population": {
+      "cell_id": "mem",
+      "lineage": "MEM",
+      "logical_epoch": 0,
+      "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+      "trainable": "frozen"
+    },
+    "remaining_work_units": 9899,
+    "retrieval_view": null,
+    "sequence": 11,
+    "state": {
+      "checkpoint_hex": "314c4441545045480500000000000000070000000000000002000000000000000f000000000000000f00000000000000010000000000000001000000000000000000000700000000000000000000000000000000",
+      "execution_binding": {
+        "cell_id": "mem",
+        "episode_id": "main",
+        "schema": "hepta.cell.ring-delay-execution.v1"
+      },
+      "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+      "macro_revision": 8,
+      "macro_sequence": 8,
+      "schema": "hepta.cell.ring-delay-state.v1"
+    }
+  },
+  "native_calls": 25,
+  "native_ns": 97099,
+  "pending_baseline": [
+    {
+      "input_json_bytes": 214,
+      "inspection_ns": 137077,
+      "native_calls": 2,
+      "output_json_bytes": 1044,
+      "owner_framework_ns": 307275,
+      "owner_roundtrip_ns": 517799,
+      "payload": {
+        "macro_sequence": 1,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "ec9706645556bae9213df931f48aafdcffcccd57b61df60a879d208b689e3dc0",
+        "value_q24": 16777216
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 210524,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": true,
+          "costs": {
+            "component_wall_ns": 174387,
+            "input_json_bytes": 214,
+            "max_active_ctypes_buffer_bytes": 359,
+            "max_active_native_abi_bytes": 260,
+            "native_calls": 2,
+            "native_ns": 6523,
+            "planned_command_bytes": 144,
+            "raw_checkpoint_bytes": 84,
+            "state_json_bytes": 454,
+            "work_units": 13
+          },
+          "macro_revision": 1,
+          "macro_sequence": 1,
+          "operations": [
+            {
+              "checkpoint_sha256": "45f9d302d7c628f3b0616ee9fd78c296028a5100c5f12b1f77d30ad673589a35",
+              "native_status": 104,
+              "operation": "push",
+              "source_checkpoint_sha256": "e42fa5efa1edcadc9aa6f7bdb6fa18951b326bbf27b06921c600403ce434e927"
+            },
+            {
+              "checkpoint_sha256": "f7ce10f30bc905ab4c8e08e62e0b688a6cf071f028ee597feeb41fa1cc6530f4",
+              "native_status": 104,
+              "operation": "read",
+              "source_checkpoint_sha256": "45f9d302d7c628f3b0616ee9fd78c296028a5100c5f12b1f77d30ad673589a35"
+            }
+          ],
+          "owner_epoch": 0,
+          "readout": {
+            "lag": 4,
+            "memory_epoch": 1,
+            "valid": false,
+            "value_q24": 0
+          },
+          "reason": "accepted",
+          "source_state_digest": "ec9706645556bae9213df931f48aafdcffcccd57b61df60a879d208b689e3dc0",
+          "state_digest": "af16f614789912d37064e19acb1420651cc3cf25cb95f79edfca35d3c3da5c97"
+        },
+        "partition_digest": "06c5bf3df382722d15dd45bbb7d36376845ffdb23788a948363c1b521ade78e0",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "baseline:0",
+        "requires_recovery": false,
+        "sequence": 1,
+        "state_applied": true,
+        "state_digest": "43ba24f93ad003ff79d53e81dd9f61b9625175d4611e4eee097b738fdfd1941b",
+        "status": "committed",
+        "work_units": 13
+      },
+      "receipt_json_bytes": 1711,
+      "request_id": "baseline:0",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 1,
+        "remaining": 9987,
+        "state": {
+          "checkpoint_hex": "314c44415450454805000000000000000700000000000000010000000000000002000000000000000200000000000000010000000000000001000000000000000000000100000000000000000000000000000000",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "pending",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 1,
+          "macro_sequence": 1,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 454
+    },
+    {
+      "input_json_bytes": 214,
+      "inspection_ns": 134512,
+      "native_calls": 2,
+      "output_json_bytes": 1044,
+      "owner_framework_ns": 314118,
+      "owner_roundtrip_ns": 521546,
+      "payload": {
+        "macro_sequence": 2,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "af16f614789912d37064e19acb1420651cc3cf25cb95f79edfca35d3c3da5c97",
+        "value_q24": 33554432
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 207428,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": true,
+          "costs": {
+            "component_wall_ns": 171261,
+            "input_json_bytes": 214,
+            "max_active_ctypes_buffer_bytes": 359,
+            "max_active_native_abi_bytes": 260,
+            "native_calls": 2,
+            "native_ns": 5740,
+            "planned_command_bytes": 144,
+            "raw_checkpoint_bytes": 84,
+            "state_json_bytes": 454,
+            "work_units": 13
+          },
+          "macro_revision": 2,
+          "macro_sequence": 2,
+          "operations": [
+            {
+              "checkpoint_sha256": "5b32860ba8caf6e207c6c40926cb7e4d57cec4754646b5f34c5a9659a390919d",
+              "native_status": 104,
+              "operation": "push",
+              "source_checkpoint_sha256": "f7ce10f30bc905ab4c8e08e62e0b688a6cf071f028ee597feeb41fa1cc6530f4"
+            },
+            {
+              "checkpoint_sha256": "afd0af369d0b60f456b2398373f64f8827e562ba45c7a73a58b422813e120948",
+              "native_status": 104,
+              "operation": "read",
+              "source_checkpoint_sha256": "5b32860ba8caf6e207c6c40926cb7e4d57cec4754646b5f34c5a9659a390919d"
+            }
+          ],
+          "owner_epoch": 0,
+          "readout": {
+            "lag": 4,
+            "memory_epoch": 1,
+            "valid": false,
+            "value_q24": 0
+          },
+          "reason": "accepted",
+          "source_state_digest": "af16f614789912d37064e19acb1420651cc3cf25cb95f79edfca35d3c3da5c97",
+          "state_digest": "091ad0f68825752396d0b7e11a91cf586fef10997511e39d208dcd6c348ae3d8"
+        },
+        "partition_digest": "06c5bf3df382722d15dd45bbb7d36376845ffdb23788a948363c1b521ade78e0",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "baseline:1",
+        "requires_recovery": false,
+        "sequence": 2,
+        "state_applied": true,
+        "state_digest": "31b6e77f8ee56c64dcb82f89ab6eb85a7a958c606cf61f007d7082cac92462e8",
+        "status": "committed",
+        "work_units": 13
+      },
+      "receipt_json_bytes": 1711,
+      "request_id": "baseline:1",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 2,
+        "remaining": 9974,
+        "state": {
+          "checkpoint_hex": "314c44415450454805000000000000000700000000000000010000000000000004000000000000000400000000000000020000000000000002000000000000000000000100000002000000000000000000000000",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "pending",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 2,
+          "macro_sequence": 2,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 454
+    },
+    {
+      "input_json_bytes": 214,
+      "inspection_ns": 133760,
+      "native_calls": 2,
+      "output_json_bytes": 1044,
+      "owner_framework_ns": 321211,
+      "owner_roundtrip_ns": 520644,
+      "payload": {
+        "macro_sequence": 3,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "091ad0f68825752396d0b7e11a91cf586fef10997511e39d208dcd6c348ae3d8",
+        "value_q24": 50331648
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 199433,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": true,
+          "costs": {
+            "component_wall_ns": 164488,
+            "input_json_bytes": 214,
+            "max_active_ctypes_buffer_bytes": 359,
+            "max_active_native_abi_bytes": 260,
+            "native_calls": 2,
+            "native_ns": 5571,
+            "planned_command_bytes": 144,
+            "raw_checkpoint_bytes": 84,
+            "state_json_bytes": 454,
+            "work_units": 13
+          },
+          "macro_revision": 3,
+          "macro_sequence": 3,
+          "operations": [
+            {
+              "checkpoint_sha256": "e53a0b99ecf4bfa46e96fcd12f253d2cd860fb3cb80e3350c5bf79f95c1a8cfd",
+              "native_status": 104,
+              "operation": "push",
+              "source_checkpoint_sha256": "afd0af369d0b60f456b2398373f64f8827e562ba45c7a73a58b422813e120948"
+            },
+            {
+              "checkpoint_sha256": "e8ffd61806f267108afb42fc4df248ef0ba3fcfbaaa4b142b741288e06fa1151",
+              "native_status": 104,
+              "operation": "read",
+              "source_checkpoint_sha256": "e53a0b99ecf4bfa46e96fcd12f253d2cd860fb3cb80e3350c5bf79f95c1a8cfd"
+            }
+          ],
+          "owner_epoch": 0,
+          "readout": {
+            "lag": 4,
+            "memory_epoch": 1,
+            "valid": false,
+            "value_q24": 0
+          },
+          "reason": "accepted",
+          "source_state_digest": "091ad0f68825752396d0b7e11a91cf586fef10997511e39d208dcd6c348ae3d8",
+          "state_digest": "d84ca4ea957d3e14c89a2cf4af8e018a0b97643ccb93aa4e2e16ec2f3f8b18b6"
+        },
+        "partition_digest": "06c5bf3df382722d15dd45bbb7d36376845ffdb23788a948363c1b521ade78e0",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "baseline:2",
+        "requires_recovery": false,
+        "sequence": 3,
+        "state_applied": true,
+        "state_digest": "2050919bc478a44cbce064623f2e99a82cbaebe8049afeaadaeae60534699b5e",
+        "status": "committed",
+        "work_units": 13
+      },
+      "receipt_json_bytes": 1711,
+      "request_id": "baseline:2",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 3,
+        "remaining": 9961,
+        "state": {
+          "checkpoint_hex": "314c44415450454805000000000000000700000000000000010000000000000006000000000000000600000000000000030000000000000003000000000000000000000100000002000000030000000000000000",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "pending",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 3,
+          "macro_sequence": 3,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 454
+    },
+    {
+      "input_json_bytes": 214,
+      "inspection_ns": 130174,
+      "native_calls": 2,
+      "output_json_bytes": 1044,
+      "owner_framework_ns": 311964,
+      "owner_roundtrip_ns": 516216,
+      "payload": {
+        "macro_sequence": 4,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "d84ca4ea957d3e14c89a2cf4af8e018a0b97643ccb93aa4e2e16ec2f3f8b18b6",
+        "value_q24": 67108864
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 204252,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": true,
+          "costs": {
+            "component_wall_ns": 168445,
+            "input_json_bytes": 214,
+            "max_active_ctypes_buffer_bytes": 359,
+            "max_active_native_abi_bytes": 260,
+            "native_calls": 2,
+            "native_ns": 5540,
+            "planned_command_bytes": 144,
+            "raw_checkpoint_bytes": 84,
+            "state_json_bytes": 454,
+            "work_units": 13
+          },
+          "macro_revision": 4,
+          "macro_sequence": 4,
+          "operations": [
+            {
+              "checkpoint_sha256": "b75d2661a93e1f5ad413309c076692d16a77981abf2362ffa829fc6ac72de2dd",
+              "native_status": 104,
+              "operation": "push",
+              "source_checkpoint_sha256": "e8ffd61806f267108afb42fc4df248ef0ba3fcfbaaa4b142b741288e06fa1151"
+            },
+            {
+              "checkpoint_sha256": "e5fc73dd29e6e19ca8bc67f3fd117433e4f128f51a2b4afff19bdcfc2658b0f5",
+              "native_status": 104,
+              "operation": "read",
+              "source_checkpoint_sha256": "b75d2661a93e1f5ad413309c076692d16a77981abf2362ffa829fc6ac72de2dd"
+            }
+          ],
+          "owner_epoch": 0,
+          "readout": {
+            "lag": 4,
+            "memory_epoch": 1,
+            "valid": false,
+            "value_q24": 0
+          },
+          "reason": "accepted",
+          "source_state_digest": "d84ca4ea957d3e14c89a2cf4af8e018a0b97643ccb93aa4e2e16ec2f3f8b18b6",
+          "state_digest": "8c4304ee849961d689f344d6df2d781a0ac7440ae19a3a9615f43240e36e3557"
+        },
+        "partition_digest": "06c5bf3df382722d15dd45bbb7d36376845ffdb23788a948363c1b521ade78e0",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "baseline:3",
+        "requires_recovery": false,
+        "sequence": 4,
+        "state_applied": true,
+        "state_digest": "7f1db4dfe7b33263be2e4a99d7a087004b0c7daf3fba412e312d708bb0da282b",
+        "status": "committed",
+        "work_units": 13
+      },
+      "receipt_json_bytes": 1711,
+      "request_id": "baseline:3",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 4,
+        "remaining": 9948,
+        "state": {
+          "checkpoint_hex": "314c44415450454805000000000000000700000000000000010000000000000008000000000000000800000000000000040000000000000004000000000000000000000100000002000000030000000400000000",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "pending",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 4,
+          "macro_sequence": 4,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 454
+    },
+    {
+      "input_json_bytes": 214,
+      "inspection_ns": 131776,
+      "native_calls": 2,
+      "output_json_bytes": 1050,
+      "owner_framework_ns": 322915,
+      "owner_roundtrip_ns": 523109,
+      "payload": {
+        "macro_sequence": 5,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "8c4304ee849961d689f344d6df2d781a0ac7440ae19a3a9615f43240e36e3557",
+        "value_q24": 83886080
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 200194,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": true,
+          "costs": {
+            "component_wall_ns": 164738,
+            "input_json_bytes": 214,
+            "max_active_ctypes_buffer_bytes": 359,
+            "max_active_native_abi_bytes": 260,
+            "native_calls": 2,
+            "native_ns": 5600,
+            "planned_command_bytes": 144,
+            "raw_checkpoint_bytes": 84,
+            "state_json_bytes": 454,
+            "work_units": 13
+          },
+          "macro_revision": 5,
+          "macro_sequence": 5,
+          "operations": [
+            {
+              "checkpoint_sha256": "e9367df45f9eea0f24efc5c587bd585b576a2d5639f5d4ee0390a44deff490f7",
+              "native_status": 104,
+              "operation": "push",
+              "source_checkpoint_sha256": "e5fc73dd29e6e19ca8bc67f3fd117433e4f128f51a2b4afff19bdcfc2658b0f5"
+            },
+            {
+              "checkpoint_sha256": "2f85402cc91ec8ccc8ae1c59741a76fef4f436b9b46d586114ae3f9f305a8a43",
+              "native_status": 104,
+              "operation": "read",
+              "source_checkpoint_sha256": "e9367df45f9eea0f24efc5c587bd585b576a2d5639f5d4ee0390a44deff490f7"
+            }
+          ],
+          "owner_epoch": 0,
+          "readout": {
+            "lag": 4,
+            "memory_epoch": 1,
+            "valid": true,
+            "value_q24": 16777216
+          },
+          "reason": "accepted",
+          "source_state_digest": "8c4304ee849961d689f344d6df2d781a0ac7440ae19a3a9615f43240e36e3557",
+          "state_digest": "0e448dc819c0b4f059dcd057c1e117e0bce79a0110beb8618bc22bdb59d379e2"
+        },
+        "partition_digest": "06c5bf3df382722d15dd45bbb7d36376845ffdb23788a948363c1b521ade78e0",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "baseline:4",
+        "requires_recovery": false,
+        "sequence": 5,
+        "state_applied": true,
+        "state_digest": "9ac71699c388b9cfdbf3b6df0f1f86f286f984cdeb5fdab8c84508bde9a824af",
+        "status": "committed",
+        "work_units": 13
+      },
+      "receipt_json_bytes": 1717,
+      "request_id": "baseline:4",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 5,
+        "remaining": 9935,
+        "state": {
+          "checkpoint_hex": "314c4441545045480500000000000000070000000000000001000000000000000a000000000000000a00000000000000000000000000000005000000000000000000000100000002000000030000000400000005",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "pending",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 5,
+          "macro_sequence": 5,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 454
+    }
+  ],
+  "pending_checkpoint": {
+    "budget": {
+      "max_elapsed_ms": 60000,
+      "max_input_bytes": 65536,
+      "max_output_bytes": 65536,
+      "max_state_bytes": 65536,
+      "max_work_units": 16
+    },
+    "digest": "f422b1d66d70ed4ece71ae42d5007cb5012f4ef6ef24f543f427154d857e3f18",
+    "epoch": 0,
+    "identity": {
+      "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+      "configuration_digest": "a3ddab3464c803558e98fb1e50c8063dac6c785240bb66594ef5b2f4f7442727",
+      "effectful": false,
+      "implementation": "hepta.native-ring-delay-owner.v1"
+    },
+    "partition": {
+      "agent_id": "ring-delay:agent",
+      "cell_id": "mem",
+      "principal_id": "ring-delay:principal",
+      "run_id": "pending"
+    },
+    "population": {
+      "cell_id": "mem",
+      "lineage": "MEM",
+      "logical_epoch": 0,
+      "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+      "trainable": "frozen"
+    },
+    "remaining_work_units": 9935,
+    "retrieval_view": null,
+    "sequence": 5,
+    "state": {
+      "checkpoint_hex": "314c4441545045480500000000000000070000000000000001000000000000000a000000000000000a00000000000000000000000000000005000000000000000000000100000002000000030000000400000005",
+      "execution_binding": {
+        "cell_id": "mem",
+        "episode_id": "pending",
+        "schema": "hepta.cell.ring-delay-execution.v1"
+      },
+      "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+      "macro_revision": 5,
+      "macro_sequence": 5,
+      "schema": "hepta.cell.ring-delay-state.v1"
+    }
+  },
+  "phase": "live",
+  "pid": 2827753,
+  "process_cpu_ns": 2138719097,
+  "process_peak_rss_bytes": 46170112,
+  "refusals": [
+    {
+      "input_json_bytes": 207,
+      "inspection_ns": 133830,
+      "native_calls": 0,
+      "output_json_bytes": 169,
+      "owner_framework_ns": 274123,
+      "owner_roundtrip_ns": 348783,
+      "payload": {
+        "macro_sequence": 9,
+        "operation": "push_read",
+        "owner_epoch": 1,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "0bc5e1d4db193133fb244bfae7a71fa1021e2db287b7b0558e1d3962b3c89f10",
+        "value_q24": 0
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 74660,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": false,
+          "native_calls": 0,
+          "owner_epoch": 0,
+          "reason": "stale_owner_epoch",
+          "source_state_digest": "0bc5e1d4db193133fb244bfae7a71fa1021e2db287b7b0558e1d3962b3c89f10"
+        },
+        "partition_digest": "035534b95b0f8e820bbd23876e317fc1b508f4487bfa1f33bcc7bb23ec9ac190",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "old-owner",
+        "requires_recovery": false,
+        "sequence": 9,
+        "state_applied": true,
+        "state_digest": "afe2f50d7ad1c385afeaedf924374387dd423ae90258683cee45869a0705d10f",
+        "status": "committed",
+        "work_units": 1
+      },
+      "receipt_json_bytes": 833,
+      "request_id": "old-owner",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 9,
+        "remaining": 9901,
+        "state": {
+          "checkpoint_hex": "314c4441545045480500000000000000070000000000000002000000000000000f000000000000000f00000000000000010000000000000001000000000000000000000700000000000000000000000000000000",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "main",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 8,
+          "macro_sequence": 8,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 451
+    },
+    {
+      "input_json_bytes": 207,
+      "inspection_ns": 127519,
+      "native_calls": 0,
+      "output_json_bytes": 163,
+      "owner_framework_ns": 291295,
+      "owner_roundtrip_ns": 367468,
+      "payload": {
+        "macro_sequence": 9,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "1d5b6738b81a4fa2861a578c5fb1e8fc63a36b797667bb4b8ee7a9b01baaf456",
+        "value_q24": 0
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 76173,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": false,
+          "native_calls": 0,
+          "owner_epoch": 0,
+          "reason": "stale_state",
+          "source_state_digest": "0bc5e1d4db193133fb244bfae7a71fa1021e2db287b7b0558e1d3962b3c89f10"
+        },
+        "partition_digest": "035534b95b0f8e820bbd23876e317fc1b508f4487bfa1f33bcc7bb23ec9ac190",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "old-state",
+        "requires_recovery": false,
+        "sequence": 10,
+        "state_applied": true,
+        "state_digest": "afe2f50d7ad1c385afeaedf924374387dd423ae90258683cee45869a0705d10f",
+        "status": "committed",
+        "work_units": 1
+      },
+      "receipt_json_bytes": 828,
+      "request_id": "old-state",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 10,
+        "remaining": 9900,
+        "state": {
+          "checkpoint_hex": "314c4441545045480500000000000000070000000000000002000000000000000f000000000000000f00000000000000010000000000000001000000000000000000000700000000000000000000000000000000",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "main",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 8,
+          "macro_sequence": 8,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 451
+    },
+    {
+      "input_json_bytes": 210,
+      "inspection_ns": 123992,
+      "native_calls": 0,
+      "output_json_bytes": 171,
+      "owner_framework_ns": 278942,
+      "owner_roundtrip_ns": 341679,
+      "payload": {
+        "macro_sequence": 9,
+        "operation": "push_read",
+        "owner_epoch": 0,
+        "schema": "hepta.cell.ring-delay-command.v1",
+        "source_state_digest": "0bc5e1d4db193133fb244bfae7a71fa1021e2db287b7b0558e1d3962b3c89f10",
+        "value_q24": true
+      },
+      "receipt": {
+        "bundle_digest": "cace6a2031bfdbbd20514854e446ad861a315c061513f71a2730a305ad4457bf",
+        "elapsed_ns": 62737,
+        "epoch": 0,
+        "identity_digest": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+        "output": {
+          "accepted": false,
+          "native_calls": 0,
+          "owner_epoch": 0,
+          "reason": "invalid_macro_frame",
+          "source_state_digest": "0bc5e1d4db193133fb244bfae7a71fa1021e2db287b7b0558e1d3962b3c89f10"
+        },
+        "partition_digest": "035534b95b0f8e820bbd23876e317fc1b508f4487bfa1f33bcc7bb23ec9ac190",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "8a6bd45e5d3b3f0f347cf4f0f122a98b40fd024b0e99831e27af8d94cfa15ae7",
+          "trainable": "frozen"
+        },
+        "request_id": "boolean-value",
+        "requires_recovery": false,
+        "sequence": 11,
+        "state_applied": true,
+        "state_digest": "afe2f50d7ad1c385afeaedf924374387dd423ae90258683cee45869a0705d10f",
+        "status": "committed",
+        "work_units": 1
+      },
+      "receipt_json_bytes": 840,
+      "request_id": "boolean-value",
+      "retained": {
+        "owner_epoch": 0,
+        "owner_sequence": 11,
+        "remaining": 9899,
+        "state": {
+          "checkpoint_hex": "314c4441545045480500000000000000070000000000000002000000000000000f000000000000000f00000000000000010000000000000001000000000000000000000700000000000000000000000000000000",
+          "execution_binding": {
+            "cell_id": "mem",
+            "episode_id": "main",
+            "schema": "hepta.cell.ring-delay-execution.v1"
+          },
+          "identity": "50f3c6d95ae9e7a9fd8ca37807300a03b5c00e38b8ff250bf8cc457655331cae",
+          "macro_revision": 8,
+          "macro_sequence": 8,
+          "schema": "hepta.cell.ring-delay-state.v1"
+        }
+      },
+      "state_json_bytes": 451
+    }
+  ],
+  "rss_scope": "whole process including Python, other imported components, SQLite, library and evidence",
+  "schema": "hepta.ring-delay.owner-qualification.v1",
+  "scope": "small real research-owner lifecycle qualification; no numeric-suite rerun, task training, Rust owner or RSI",
+  "source_freeze_sha256": "f00230d1bc23b5b8d820e722cc9d8fc5923ca94d275aa31ebec6dcb9d32d1cb8",
+  "source_manifest_sha256": "c4a03ad1957e0702b97ac2106a5a8117685ccae8d393e7ce0fb91d97f1a65785",
+  "sqlite_main_file_bytes_after_close": 188416,
+  "status": "PASS",
+  "wall_ns": 84050122
+}

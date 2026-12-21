@@ -1,0 +1,137 @@
+{
+  "accepted_macros": 15,
+  "accepted_operation_counts": {
+    "push_read": 14,
+    "reset": 1
+  },
+  "actual_readouts": {
+    "insufficient": 10,
+    "valid": 4
+  },
+  "all_actual_native_calls": 30,
+  "all_actual_native_ns": 159275,
+  "committed_macros": 19,
+  "committed_totals": {
+    "component_invocation_ns": 3836790,
+    "input_json_bytes": 4028,
+    "inspection_ns": 24225001,
+    "native_ns": 134900,
+    "output_json_bytes": 16080,
+    "owner_framework_ns": 55743876,
+    "owner_roundtrip_ns": 59580666,
+    "receipt_json_bytes": 28775,
+    "state_json_bytes": 8584,
+    "work_units": 193
+  },
+  "native_calls_per_committed_macro": {
+    "0": 4,
+    "1": 1,
+    "2": 14
+  },
+  "outer_runner_wall_ns": 620694594,
+  "pending_kill": {
+    "native_calls": 1,
+    "native_ns": 24375,
+    "pid": 2827817,
+    "process_cpu_ns": "not recorded",
+    "process_peak_rss_bytes": "not recorded"
+  },
+  "pending_native_calls": 1,
+  "pending_native_ns": 24375,
+  "pending_reserved_work_units": 16,
+  "per_phase": [
+    {
+      "exit_code": 0,
+      "phase": "live",
+      "wall_ns": 149611028
+    },
+    {
+      "exit_code": 0,
+      "phase": "cold",
+      "wall_ns": 137038132
+    },
+    {
+      "exit_code": 79,
+      "phase": "pending-kill",
+      "wall_ns": 122165552
+    },
+    {
+      "exit_code": 0,
+      "phase": "pending-cold",
+      "wall_ns": 132994385
+    }
+  ],
+  "phase_reports": [
+    {
+      "native_calls": 25,
+      "native_ns": 97099,
+      "phase": "live",
+      "pid": 2827753,
+      "process_cpu_ns": 2138719097,
+      "process_peak_rss_bytes": 46170112,
+      "wall_ns": 84050122
+    },
+    {
+      "native_calls": 4,
+      "native_ns": 37801,
+      "phase": "cold",
+      "pid": 2827785,
+      "process_cpu_ns": 1820409959,
+      "process_peak_rss_bytes": 46223360,
+      "wall_ns": 73103299
+    },
+    {
+      "native_calls": 0,
+      "native_ns": 0,
+      "phase": "pending-cold",
+      "pid": 2827849,
+      "process_cpu_ns": 1784479530,
+      "process_peak_rss_bytes": 46301184,
+      "wall_ns": 72625976
+    }
+  ],
+  "scope": "one bounded functional lifecycle qualification, all 19 committed macros including refusals; logical capacity-aware work is not hardware cycles; whole-process RSS is not component-only",
+  "serialized_and_buffer_ranges": {
+    "input_json_bytes": {
+      "max": 215,
+      "min": 203,
+      "sum": 4028
+    },
+    "max_active_ctypes_buffer_bytes": {
+      "max": 359,
+      "min": 0,
+      "sum": 5385
+    },
+    "max_active_native_abi_bytes": {
+      "max": 260,
+      "min": 0,
+      "sum": 3900
+    },
+    "output_json_bytes": {
+      "max": 1051,
+      "min": 163,
+      "sum": 16080
+    },
+    "planned_command_bytes": {
+      "max": 144,
+      "min": 0,
+      "sum": 2088
+    },
+    "raw_checkpoint_bytes": {
+      "max": 84,
+      "min": 0,
+      "sum": 1260
+    },
+    "receipt_json_bytes": {
+      "max": 1727,
+      "min": 828,
+      "sum": 28775
+    },
+    "state_json_bytes": {
+      "max": 454,
+      "min": 451,
+      "sum": 8584
+    }
+  },
+  "status": "READ_ONLY_REDUCTION_OF_ORIGINAL_MEASUREMENTS"
+}
