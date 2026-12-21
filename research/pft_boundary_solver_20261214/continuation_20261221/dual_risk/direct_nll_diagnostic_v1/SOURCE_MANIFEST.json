@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.pft.direct-nll-source-manifest.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "sources": {
+    "fit.py": {
+      "path": "fit.py",
+      "bytes": 15702,
+      "sha256": "2e1413d52b30c4c1a57994d254f1ed2d566f1bf075cd848c709045edef1c27ca"
+    },
+    "run.py": {
+      "path": "run.py",
+      "bytes": 5312,
+      "sha256": "389d32634882d17a5ccf72b0b82b5f05937bc6c3d8e2b84a45d8163d28b26524"
+    },
+    "check.py": {
+      "path": "check.py",
+      "bytes": 4552,
+      "sha256": "75841fde111a0141ead9ced20290df96d281f78e3330d85c3aa02220878a881f"
+    },
+    "PROTOCOL.json": {
+      "path": "PROTOCOL.json",
+      "bytes": 2598,
+      "sha256": "cdfb556544ce8638882dea241bb266e70f0cbb1dd782f796adb3e858d97f66c9"
+    },
+    "PREPARATION_CHECKS.json": {
+      "path": "PREPARATION_CHECKS.json",
+      "bytes": 1100,
+      "sha256": "f2b9fa07fbdce1a62d202c317b14b024ac91bd1313cae6254d0f31993ea371ca"
+    }
+  },
+  "inputs": {
+    "parent_statistics": {
+      "path": "../fresh64/actual_v1/PARENT_STATISTICS.npz",
+      "bytes": 184236,
+      "sha256": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc"
+    },
+    "design951": {
+      "path": "../zero_risk_design_energy_local_v1/CANDIDATE.npz",
+      "bytes": 57888,
+      "sha256": "27bf18b5823073fd4baddcc44722054980b7cb83729ef65eb1f52acb995c2c02"
+    }
+  },
+  "actual_optimizer_invocations_so_far": 0,
+  "new_model_calls": 0,
+  "execution_requires": "root-published frozen commit and externally bound SOURCE_MANIFEST SHA"
+}
