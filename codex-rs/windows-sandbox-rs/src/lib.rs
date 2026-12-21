@@ -72,6 +72,8 @@ mod hide_users;
 mod identity;
 #[cfg(target_os = "windows")]
 mod legacy_admission;
+#[cfg(target_os = "windows")]
+mod legacy_boundary;
 #[cfg(all(test, target_os = "windows"))]
 #[path = "legacy_admission_tests.rs"]
 mod legacy_admission_tests;
@@ -248,6 +250,11 @@ pub use ipc_framed::read_frame;
 pub use ipc_framed::write_frame;
 #[cfg(target_os = "windows")]
 pub use legacy_admission::LegacyWindowsSandboxIsolationUnavailable;
+#[cfg(target_os = "windows")]
+pub use legacy_boundary::WindowsFilesystemIsolationUnavailable;
+#[cfg(target_os = "windows")]
+#[doc(hidden)]
+pub use legacy_boundary::require_qualified_windows_filesystem;
 #[cfg(target_os = "windows")]
 pub use logging::current_log_file_path;
 #[cfg(target_os = "windows")]
