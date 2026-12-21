@@ -11,3 +11,7 @@
 源码必须与原协议 pins 全部相符。所有历史绝对路径是执行身份的一部分，移动复现需显式记录 venue delta，不能修改原件后沿用旧身份。上游完整输入键包 SHA: `68e91d1bf1690bbe5487f4b26f809c37b6aa52384238c13789de5d165b18335e`。Library: `libfile_fde3_f-3257a8c39c5881919ddd268bb96858dd_8da960a3c0b48191a74898256d846263`。
 
 功能测试只测试算术、控制流和两个伪 worker，不能作为模型质量实验。当前提交不宣称新 holdout、模型收益、NDU 最优或 e6 价值改善。
+
+## 实际结果
+
+唯一求解完整结束：`PrimalInfeasible`，25 次内点迭代，worker CPU 37.312530909 秒，0 候选及 0 条件 head。该结论只描述冻结保守数值内域；不称原 F32 域严格无解。完整标量、成本、身份和解释见 [RESULT_INTERPRETATION_ZH.md](RESULT_INTERPRETATION_ZH.md) 及 `execution_v1/`。

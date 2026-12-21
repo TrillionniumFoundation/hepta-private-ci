@@ -1,0 +1,374 @@
+{
+  "schema": "hepta.shared147.independent-final-protocol-review.v1",
+  "status": "PASS",
+  "review_status": "PASS",
+  "scientific_key": "wsp4f65-e6-227-shared147-rn32-safe-20261221-v1",
+  "protocol_sha256": "4fa4d427208528c2d77924ca25f130beb5a5c2d049621cfeb8b7ef4ebee5fb03",
+  "protocol_bytes": 15025,
+  "protocol_path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/PROTOCOL_FROZEN.json",
+  "runner_sha256": "2b2d1ce422f526085376aa38824c8656383db75b35d9af9ae5adceb2b411218d",
+  "method_sha256": "8dafa0558c61fee08e5ced380ab57602b1901cd53bd0573e3fe9417a59b3b714",
+  "reviewed_at_new_york": "2026-12-21T02:52:33.410945-05:00",
+  "qualified_for_unique_scientific_execution": true,
+  "conditional_head_execution": "only deterministic builder output after this unique solve passes complete original/exact target gates and successful parent/claim bindings",
+  "source_pins": [
+    {
+      "name": "build_head_protocol.py",
+      "bytes": 5638,
+      "sha256": "1ae139d1ba2d6b527bab122ffd7e241e885f142a7bf03ecb9d86c179fad04c6f"
+    },
+    {
+      "name": "compile_conic.py",
+      "bytes": 6215,
+      "sha256": "a45f1845807aa75a06fb2ee6c478b3d5b8cb0d23329c090b5a71f70116d7f891"
+    },
+    {
+      "name": "coordinate_binding.py",
+      "bytes": 17177,
+      "sha256": "2ab680df94815678ddd61e2acce000b50dfaeb9b847642a7177def32ff5b6a93"
+    },
+    {
+      "name": "durable.py",
+      "bytes": 1539,
+      "sha256": "0d12088207208ad935b0054ebac50f2a92f4244249df1e2b269ac88c09d5b2ca"
+    },
+    {
+      "name": "exact_domain.py",
+      "bytes": 4934,
+      "sha256": "29cd38176991e1787055f43bafdf9a0f8f38473d40e1e1d644d68bb183f97adb"
+    },
+    {
+      "name": "exact_f32_round.py",
+      "bytes": 4070,
+      "sha256": "23de74156d2d1d4fe3f0c892b2620cdcdc1e42e78fb17870289acb457bf9d8bd"
+    },
+    {
+      "name": "exact_shared_final.py",
+      "bytes": 4479,
+      "sha256": "6000ae39130c69091791840bd040e4181636512cff2d6943f3db27400268595e"
+    },
+    {
+      "name": "f32_box_projection.py",
+      "bytes": 5156,
+      "sha256": "377ad1672e4fc7ad73601771e98c8fd8b8b2664a44c0043b33d92df06d2fab3b"
+    },
+    {
+      "name": "load_shared_problem.py",
+      "bytes": 12201,
+      "sha256": "863373959bb6c9da28b7eb0ce74026c7f78f7c4bdcb54a56cb1cec8147c3c524"
+    },
+    {
+      "name": "rational_f32.py",
+      "bytes": 4105,
+      "sha256": "0b3b6505e95a7ab1c8f53484f53d190a40f5b2a6606b1cfc463be78d101b8f3d"
+    },
+    {
+      "name": "run_scientific_once.py",
+      "bytes": 9090,
+      "sha256": "2b2d1ce422f526085376aa38824c8656383db75b35d9af9ae5adceb2b411218d"
+    },
+    {
+      "name": "shared_q147_codec.py",
+      "bytes": 8464,
+      "sha256": "5f70e6e08ac388a7e93ad5d25d0cc69eb0d70167bdac982f506d64828947c8bc"
+    },
+    {
+      "name": "shared_rows.py",
+      "bytes": 10222,
+      "sha256": "c319a8bbf5388ef019442320909c32244d3a3a7cb26ce1f0226ac8bf36532314"
+    },
+    {
+      "name": "solve_shared.py",
+      "bytes": 11736,
+      "sha256": "076b78a55ea3188e9a87429ac3c30c2cb612200691aaf27de31fa241ba2038d0"
+    },
+    {
+      "name": "target_rows.py",
+      "bytes": 5154,
+      "sha256": "654a8e38dad701216f4ab88a03bc9980b8bd5c6844ed7c51577a01a25eebe8fa"
+    },
+    {
+      "name": "validate_saved_heads.py",
+      "bytes": 12592,
+      "sha256": "d89ac7fd52c2e1cd01d95f23df0757e8989f2936d8b9b286ff0904a55c9328f4"
+    }
+  ],
+  "local_input_pins": [
+    {
+      "role": "protocol.dependency_pins.clarabel_extension",
+      "bytes": 3055176,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/vendor/clarabel/clarabel.abi3.so",
+      "sha256": "b84b62df13711e2c45d7a8f58072c2d812c79480ff4b2dba9b98dc94036db44f"
+    },
+    {
+      "role": "protocol.dependency_pins.clarabel_init",
+      "bytes": 115,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/vendor/clarabel/__init__.py",
+      "sha256": "7c0c6f2ac3561bcc0fbca30ac34b979a559c021d77b6892c8a1210ba0d8a537b"
+    },
+    {
+      "role": "protocol.dependency_pins.clarabel_wheel",
+      "bytes": 1164345,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/wheels/clarabel-0.11.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "c8c41aaa6f3f8c0f3bd9d86c3e568dcaee079562c075bd2ec9fb3a80287380ef"
+    },
+    {
+      "role": "protocol.e6_lift",
+      "bytes": 1176,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/E6_CANDIDATE_Q147_EXACT_LIFT.f64le",
+      "sha256": "1683cd02a039d9d16d714418496a2aa9c5694cef270740bef3df2b49da54d38d"
+    },
+    {
+      "role": "protocol.e6_model",
+      "bytes": 162017,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/E6_QUARANTINED_CANDIDATE_MODEL.json.gz",
+      "sha256": "e6e85fcf88331ac130ac08ca2cd0afcf1482d8526abd6542664ee71360de7de4"
+    },
+    {
+      "role": "protocol.e6_q147",
+      "bytes": 588,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/E6_CANDIDATE_Q147.f32le",
+      "sha256": "c2346f55dc7f3b18192bf33267259f09a06dd1ba588633273ed34595562069d2"
+    },
+    {
+      "role": "protocol.environment",
+      "bytes": 1939,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/ENVIRONMENT_AND_SETTINGS_METADATA.json",
+      "sha256": "9ea0a8c9a460138a4d462a9a9c4196fde8021945a3de8669edd20ecea469ee3d"
+    },
+    {
+      "role": "protocol.functional_qualification.new_process_protocol",
+      "bytes": 3066,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/qualification/FUNCTIONAL_PROCESS_PROTOCOL_FROZEN.json",
+      "sha256": "45304cae0488320149fbc87eb76946fac363c97ce5105e385dc297ad528ed271"
+    },
+    {
+      "role": "protocol.functional_qualification.new_process_v1",
+      "bytes": 1235,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/qualification/PROCESS_FUNCTIONAL_EXEC_RECEIPT.json",
+      "sha256": "b6223e039a9a8bad283b3131ee4b0f36e317e819921c4a6a77afb7e0ceda90e5"
+    },
+    {
+      "role": "protocol.functional_qualification.retained_math_v1",
+      "bytes": 684,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/qualification/RESULT_FUNCTIONAL.json",
+      "sha256": "33cb0de36f9b29ec4fa3f41b362d7512d5f059ffd242e2ed06761f842365ef28"
+    },
+    {
+      "role": "protocol.group_records",
+      "bytes": 19058465,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/COMPLETE_GROUP_RECORDS.private.zip",
+      "sha256": "68e91d1bf1690bbe5487f4b26f809c37b6aa52384238c13789de5d165b18335e"
+    },
+    {
+      "role": "protocol.method",
+      "bytes": 6740,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/METHOD_FOR_REVIEW_ZH.md",
+      "sha256": "8dafa0558c61fee08e5ced380ab57602b1901cd53bd0573e3fe9417a59b3b714"
+    },
+    {
+      "role": "protocol.original_source_actor",
+      "bytes": 4445,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/ORIGINAL_JOINT_DEPLOY.py",
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    {
+      "role": "protocol.shared_inputs.SHARED_EXACT_CONTRACT.zip",
+      "bytes": 1147800,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_EXACT_CONTRACT.zip",
+      "sha256": "5c98e38ec7a741fe3e5489934a26b87a01908bef0355d71db0a7559b3b17e7fb"
+    },
+    {
+      "role": "protocol.shared_inputs.SHARED_H_NEW.f64le",
+      "bytes": 1743616,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_H_NEW.f64le",
+      "sha256": "57589059b8e49ce6d2c6c8d0e9b56a502741bdc592416d5988d73cb1e9e32b43"
+    },
+    {
+      "role": "protocol.shared_inputs.SHARED_H_OLD.f64le",
+      "bytes": 3215184,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_H_OLD.f64le",
+      "sha256": "e68c672acd9b4dd363e64b390f4635c0f9a5013ca3229cd9a25bf7a7777e5c76"
+    },
+    {
+      "role": "protocol.shared_inputs.SHARED_NEW_GROUP_IDS.i32le",
+      "bytes": 17792,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_NEW_GROUP_IDS.i32le",
+      "sha256": "f62e084f3b1a6f7e46d170e1fa5dafe916136843b4816629b27bad1885d666d3"
+    },
+    {
+      "role": "protocol.shared_inputs.SHARED_PARAMETERS.f64le",
+      "bytes": 5488,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_PARAMETERS.f64le",
+      "sha256": "03df48130e871f380525541268c41399b3fb9f3b1df64916063902b40e3dbe4a"
+    },
+    {
+      "role": "protocol.shared_inputs.SHARED_R3_MODEL.json.gz",
+      "bytes": 162023,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_R3_MODEL.json.gz",
+      "sha256": "90bfccc4a25c7facf56fa960f6cd613ee994602a7ed7cc97b3e9ec8ea80b1aff"
+    },
+    {
+      "role": "protocol.shared_inputs.SHARED_RHS.f64le",
+      "bytes": 105320,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_RHS.f64le",
+      "sha256": "f2818dac4e553c9af53084a64ff4a1b0a7ad207e99275514f4a9524e5640bd1f"
+    },
+    {
+      "role": "protocol.shared_inputs.SHARED_ROW_IDENTITIES.i32le",
+      "bytes": 263300,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_ROW_IDENTITIES.i32le",
+      "sha256": "9aa272c6d0e38e082be5684f2c5392a782eb0b64926bc47d83fbd431cf8e7487"
+    },
+    {
+      "role": "protocol.upstream_protocol",
+      "bytes": 37486,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/UPSTREAM_SUPPORT1_PROTOCOL.json",
+      "sha256": "8b449cdc15a09c7f48710bb1209e7bd396c090c846a6e616ebe14417fd92e9bc"
+    }
+  ],
+  "remote_pins_declared_not_refetched": [
+    {
+      "role": "protocol.conditional_readout.group_records",
+      "bytes": 19058465,
+      "path": "/home/qq/.local/share/hepta-research/wsp4f65-e6-alias-20261221-v1/certificate_v1/COMPLETE_RAW_GROUP_CERTIFICATE.private.zip",
+      "sha256": "68e91d1bf1690bbe5487f4b26f809c37b6aa52384238c13789de5d165b18335e"
+    },
+    {
+      "role": "protocol.conditional_readout.original_archive",
+      "bytes": 32723568,
+      "path": "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/single_repaired_value177_execution_v1/control/OUTPUTS.zip",
+      "sha256": "9e88158d8df3ad057a1ebaccff02de5b23053913a139187c275e623b78a3adfe"
+    }
+  ],
+  "wheel_vendor_byte_equivalence": [
+    {
+      "member": "clarabel/__init__.py",
+      "bytes": 115,
+      "sha256": "7c0c6f2ac3561bcc0fbca30ac34b979a559c021d77b6892c8a1210ba0d8a537b"
+    },
+    {
+      "member": "clarabel/clarabel.abi3.so",
+      "bytes": 3055176,
+      "sha256": "b84b62df13711e2c45d7a8f58072c2d812c79480ff4b2dba9b98dc94036db44f"
+    }
+  ],
+  "unchanged_scientific_fields_from_d294": [
+    "exact_outer_halfside",
+    "original_outer_box_center",
+    "full196_radius_squared",
+    "fixed_B49",
+    "original_constraints",
+    "original_outer_box_coordinates",
+    "required_total_action_reversions",
+    "extra_action_reversions_allowed",
+    "target_raw_state_count",
+    "target_full_group_count",
+    "target_active_positive_reserve",
+    "support_at_most",
+    "prior_family_support_at_most",
+    "solver_settings",
+    "solver_settings_repr",
+    "resource",
+    "maximum_solver_calls",
+    "maximum_candidates",
+    "maximum_parameter_RN32_conversions",
+    "shared_inputs",
+    "e6_model",
+    "e6_q147",
+    "e6_lift",
+    "group_records",
+    "upstream_protocol",
+    "original_source_actor"
+  ],
+  "static_checks": {
+    "original_fraction_center_radius_and_F32_endpoint_set_preserved": true,
+    "support_le_1_to_shared_147_family_expansion_explicit": true,
+    "original_46686_plus_147_box_and_full196_R4_retained": true,
+    "fixed_B49_original_F64_words_and_non_Q_fields_retained": true,
+    "all_76984_targets_and_48139_full_groups_retained": true,
+    "rho_tightened_linear_and_SOC_domain_is_conservative_not_original_infeasibility_proof": true,
+    "single_F64_terminal_RN32_clip_and_complete_exact_recheck": true,
+    "4_by_48_original_F64_readout_and_first_legal_argmax_preserved": true,
+    "baseline_all_raw_words_before_candidate_readout": true,
+    "durable_exclusive_claim_intents_partial_artifacts_and_cleanup": true,
+    "unknown_partial_work_not_collapsed_to_zero": true,
+    "CPU_soft_hard_and_wait_threshold_cleanup_distinction": true,
+    "dynamic_head_protocol_is_deterministic_and_bound_to_unique_accepted_result": true,
+    "optimized_interpreter_rejected_before_assert_based_validation": true,
+    "all_16_source_AST_checks": true
+  },
+  "prior_independent_support": [
+    {
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/shared147_protocol_review/check_original_centers.json",
+      "bytes": 54194,
+      "sha256": "3d96db7c79b5de00bb95583d09ba1b1213fd0eda7f7f93854ea1747a8e89839a"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/shared147_protocol_review/review_exact_domain_d294.json",
+      "bytes": 31634,
+      "sha256": "c300def2955bed9b18bf88e07c2ae798ca529b034ab2a8cde0794f7469fa1b43"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/shared147_protocol_review/review_group_certificate.json",
+      "bytes": 2950,
+      "sha256": "3e5c9f787d4857cf0ad9592eedc12dd77c337d5ff46c8eb97039d52ea1b8f473"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/shared147_protocol_review/DRAFT_D294_PIN_AUDIT.json",
+      "bytes": 6378,
+      "sha256": "c05218688dfc86abddfa0602b8cb5f906a8084988f85c36fb60f31096d9f8b4c"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/shared147_protocol_review/V2_PIN_AUDIT.json",
+      "bytes": 7676,
+      "sha256": "eeff7d13be7719f7684751894d7f84b5a3066ebc158eea400e4744a2a2da774e"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/shared147_protocol_review/V2_SCIENTIFIC_IDENTITY_DELTA.json",
+      "bytes": 1921,
+      "sha256": "c3af4786caefee5353ff1f855c31e6d4604eed4b49ae75a0629ad4f9d81057cc"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/pocket4_audit/shared147_protocol_review/REVIEW_D294_ZH.md",
+      "bytes": 4708,
+      "sha256": "71f8597bc7b1bba89c606f5b6f71d2b9e6f99aa917b79bdf6024f5b4c3f45256"
+    }
+  ],
+  "auxiliary_independent_reviews": [
+    {
+      "path": "/workspace/scratch/4f65de059a71/research_literature/shared147_aux_review/v2/INDEPENDENT_CONTROL_READOUT_REVIEW_V2.json",
+      "bytes": 7080,
+      "sha256": "26a5780587ac784a0d3e327f49808e7a9b9a6e8d4d140221f8be6bf351a3f168"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/research_literature/shared147_aux_review/final_delta/INDEPENDENT_FINAL_DELTA_REVIEW.json",
+      "bytes": 1152,
+      "sha256": "98757467c18765cb50d693fdcb4a84d190e4413f5e964b8d5ed474ff0ae1c5ba"
+    }
+  ],
+  "functional_qualification_scope": "Author retained eight math tests and seven V2 process/protocol fixture tests. Final ledger-only runner delta is reviewed statically; those earlier executions are not relabeled as final-runner tests.",
+  "review_execution_counts": {
+    "solver": 0,
+    "model": 0,
+    "head_matvec": 0,
+    "argmax": 0,
+    "candidate_generation": 0,
+    "training": 0,
+    "native_kernel": 0,
+    "remote_dynamic_replay": 0,
+    "new_blind_or_holdout_labels": 0
+  },
+  "limitations": [
+    "Admission is for this frozen scientific experiment, not an observed improvement or production deployment.",
+    "Continuous numerical Solved/tolerances do not certify exact feasibility; the stored complete exact gates remain decisive.",
+    "Unsolved or numeric infeasible on the conservative inner domain does not establish original F32-domain infeasibility.",
+    "The original outer center and R3 q0 are distinct; neither is wholly F32. Current native symmetric-parent-F32 ABI cannot be reused by rounding the center.",
+    "The 2^-36 reserve is a chosen strengthening, not an original-head numerical-error bound.",
+    "Conditional R3 value reasoning is limited to the already exposed 177 worlds; no e6 dominance, global NDU optimum, whole-model conclusion, or held-out gain is claimed.",
+    "Accepted F32 grid parameters are lifted into the original F64 head implementation. This is not a claim of an all-F32 Actor execution.",
+    "Parent wait thresholds exclude admission and subsequent cleanup/persistence; CPU soft and hard limits are separately recorded.",
+    "The two remote original files are pinned in the protocol; this review reused prior provenance and did not refetch them. The actual worker must recheck them before readout.",
+    "Any final protocol/source/input change requires a new explicit review; one scientific key and no automatic retries remain binding."
+  ]
+}
