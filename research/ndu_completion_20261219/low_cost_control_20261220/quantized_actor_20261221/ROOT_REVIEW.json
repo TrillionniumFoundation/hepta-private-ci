@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.quantized-actor.root-source-review.v1",
+  "candidate_manifest_sha256": "0ed7cffb5dfae9fbcfb585396a431f485401554a34ebf60fdc757b46e7d31bca",
+  "independent_review_manifest_sha256": "3369447b6526a9718678e2ac7ca050ee06333300f49287dbe25e72d508e1e1ac",
+  "sources_fully_read": ["THEORY_ZH.md", "PROTOCOL.md", "quantization.py", "guarded_actor.py", "prepare_profiles.py"],
+  "source_identity_check_chunk_id": "333289",
+  "python_ast_files": 3,
+  "static_disposition": "accepted_for_identity_freeze_then_publication_then_weight_only_preparation",
+  "reasoning": [
+    "All three actions share a positive integer score denominator; bias uses the product scale.",
+    "Power-of-two input grids contain every domain endpoint, so rounded inputs remain within the stated domain bounds.",
+    "The exact rational error bound follows from (x-xhat)*W+xhat*(W-What), without an omitted cross term.",
+    "The absolute sum bound covers every product, prefix sum, bias and pairwise score difference.",
+    "Strict integer acceptance is gap >= floor(D*(Ea+Ek))+1, so equality with the real-valued error bound is rejected.",
+    "The guarantee targets exact-real logits only; legacy F64 softmax behavior remains a distinct diagnostic.",
+    "The control menu reserves 576 MAC including fallback, while actual 288 or 576 MAC charges enter the next feature and menu.",
+    "Preparation decodes only 18 weight and 18 bias arrays; it performs no inference, sample reads, training or native execution."
+  ],
+  "protocol_clarification_for_later_driver": "The phrase 'equal to the error threshold' means equality with D*(Ea+Ek), not equality with the integer acceptance threshold. Later tests must distinguish threshold-1 rejection from threshold acceptance.",
+  "scope_limitations": [
+    "Native codegen, profile-bound loader and real-weight qualification are still pending.",
+    "No global equivalence to the old rounded-softmax actor is established.",
+    "No latency, quality or training gain is established by this static review."
+  ],
+  "model_or_native_executed_by_review": false,
+  "weights_decoded_by_review": false,
+  "format_command_exit_code": 127,
+  "format_command_passed": false
+}
