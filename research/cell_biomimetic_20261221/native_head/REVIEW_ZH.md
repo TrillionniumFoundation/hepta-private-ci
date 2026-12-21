@@ -46,7 +46,7 @@ A_r=b_r Q+\sum_j w_{rj}x_j,\qquad y_r=\operatorname{trunc}_0(A_r/Q).
 
 ## 3. A5b 的独立静态复核
 
-复核范围为 [publication.rs](../temporal_publication/publication.rs)、[publication_lineage.rs](../temporal_publication/publication_lineage.rs)、[publication_fixture.rs](../temporal_publication/publication_fixture.rs)、[publication_tests.rs](../temporal_publication/publication_tests.rs)，并跟踪原 artifact owner、current registry、source admission 和 `FrozenCellActionHeadV1` 的被调用合同。
+复核范围为 [publication.rs](../../seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/publication.rs)、[publication_lineage.rs](../../seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/publication_lineage.rs)、[publication_fixture.rs](../../seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/publication_fixture.rs)、[publication_tests.rs](../../seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/publication_tests.rs)，并跟踪原 artifact owner、current registry、source admission 和 `FrozenCellActionHeadV1` 的被调用合同。
 
 ### 原 source 与 action 解释
 

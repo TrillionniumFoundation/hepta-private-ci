@@ -194,6 +194,22 @@ L=\bar X-\sqrt{2\log(1/\alpha)/n}.
 
 本切片没有拟造 ridge fit，没有调用 live credit/学习器/权限 owner，没有发布、选择或采用新模型。代码与测试通过后可关闭只读交接和评价绑定的有限功能目标；生产采用、统计泛化与 RSI 继续保持未关闭。
 
+## 11. 本轮 A5b 的具体架构推进及边界
+
+本节描述本审计作者负责实现、由另一位 agent 独立静态审阅的 `temporal_publication/` 切片。源文件和合同已写入本轮研究目录；实际编译、测试和冷读结果必须绑定本轮验证台账中的冻结输入，不能用旧输入的通过结果代替新增检查的验证。
+
+具体阻断不是“缺少一个 publish 调用”。现有 Agentd `CompletedCellHeadPublicationV1` 的私有 construction 强制要求 `CellHeadSourceSetTrainingJournalV1` 与 `CellHeadMemoryReplayEntryV1`，其来源是 Memory replay/ridge fit；temporal candidate 是另一种真实完成来源。现有 `PublishedCellHeadArtifactV1`、shadow 与 cold-start 又保留该私有来源类型。直接把 temporal payload 填进 ridge receipt 会丢失来源含义；应当保留原严格路径，增加版本化来源适配，再渐进抽取真正有消费者的 completed-source 接口。[R11][R12]
+
+另一个实质阻断是输入 ABI。原 A5a fixture 是 2 维 opaque encoder，实际 cold action-head identity consumer 要求至少 5 维、非负 Q24 输入及预先绑定的有序 action IDs。A5b 没有给旧 fixture 补零或重新贴标签，而是先通过真实 Artifact owner 发布新的 5 维父 head、绑定原 action/encoder 合同，再构造实际 bundle、冻结材料并执行真实 temporal 更新。父 payload 仍是 HEPTACH1，父 manifest 提前绑定该 head 的 native action 解释；候选沿用解释，只更新真实 payload/generation。[R13]
+
+实现的最小链条为：真实 Completed/Candidate → A5a 原材料读回和严格双 codec → 训练前已绑定的 action 合同 → 完整当前祖先与原来源授权 → 宿主签发的精确请求 → 真实 `LearningArtifactOwnerService::publish` → 分别保存 writer/历史 ACK/来源后检/工件后检。签名、writer lease 和 withdrawal 准入继续由现有库负责，适配器不签发权限，不重入 model-update consumer。所有输出保持 `DENY_ALL`。
+
+独立审阅指出并推动修复了一项来源连续性缺口：新加载的 `RevalidatingCandidate` 只知道它自己的初始 registry receipt，不能自动代替训练材料中的原 receipt。现在来源预检和后检还必须验证原 storage binding、record 数量下界、非空历史以及实际 CURRENT 在原 record 位置的 chain digest；只有这些通过后，才允许 registry 合法追加并比较其余来源不变量。原材料和原 receipt 始终不修改。新增回归测试使用真实 Completed/CURRENT 检查换存储、不同历史、未来长度和空历史；成功发布测试同时要求同链追加后检查通过。
+
+预检、writer 和后检依次执行，**不构成跨 owner 原子事务**。后检拒绝不会抹掉已发布事实，重试时即使不再进入 writer 也可以返回原 ACK。成功测试和来源后检失败测试都在 owner 停止后保存实际文件树；后者另存实际拒绝原因与 ACK 的 `POSTCHECK_RESULT.json`。这关闭的是来源到工件持久存储的具体接口距离，不能把工件存储成功当作质量准入或在线采用。
+
+下一段仍需真实独立评价者、冻结任务与成本/保持证据，才能进入生命周期、独立 selector 和 activation。既有 `SignedEvaluationEvidenceV1`、`ArtifactSelectionVerifierV1`、`load_selected_candidate` 可复用，但 source/evaluator 字符串不能自行构成独立性证明，selection 也不等价于 activation。当前 A5a 受控零目标上候选误差更高，应保留这个反例；不能为了走完生命周期而伪造通过。Agentd cold-start/score 的严格来源类型仍待增加 temporal 实现，真实后续任务与跨代 RSI 没有因此完成。[R14][R15]
+
 ## 固定源码和原始证据
 
 [M1]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/docs/DEVELOPMENT.md
@@ -217,3 +233,8 @@ L=\bar X-\sqrt{2\log(1/\alpha)/n}.
 [R8]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/feee57e21565ac71db95f61cb86b10a2c55580fc/research/seven_cell_audit_20261220_continuation/native_parameter_owner/loop_v1_result/EVALUATION.json
 [R9]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/feee57e21565ac71db95f61cb86b10a2c55580fc/research/seven_cell_audit_20261220_continuation/CELL_DIFFERENTIATION_AND_OPTIMIZER_ZH.md
 [R10]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/feee57e21565ac71db95f61cb86b10a2c55580fc/research/seven_cell_audit_20261220_continuation/RSI_ACCEPTANCE_CONTRACT_ZH.md
+[R11]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/feee57e21565ac71db95f61cb86b10a2c55580fc/codex-rs/hepta-agentd/src/cell_head_artifact_publication.rs
+[R12]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/feee57e21565ac71db95f61cb86b10a2c55580fc/codex-rs/hepta-agentd/src/cell_learning_cold_start.rs
+[R13]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/feee57e21565ac71db95f61cb86b10a2c55580fc/codex-rs/hepta-neuron/src/cell_activation_identity.rs
+[R14]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/feee57e21565ac71db95f61cb86b10a2c55580fc/codex-rs/hepta-intelligence-eval/src/signed_evaluation.rs
+[R15]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/feee57e21565ac71db95f61cb86b10a2c55580fc/codex-rs/hepta-learning-artifacts/src/selection.rs
