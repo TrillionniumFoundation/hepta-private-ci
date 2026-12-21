@@ -1,0 +1,65 @@
+{
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,json,pathlib,hashlib,subprocess,stat,time\nos.umask(0o077)\nspec=json.loads(sys.stdin.read(131073))\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo\")\ndef pin(path):\n p=pathlib.Path(path);s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1\n h=hashlib.sha256()\n with p.open(\"rb\") as f:\n  while True:\n   b=f.read(1048576)\n   if not b:break\n   h.update(b)\n assert p.lstat().st_size==s.st_size and p.lstat().st_mtime_ns==s.st_mtime_ns\n return {\"bytes\":s.st_size,\"sha256\":h.hexdigest()}\ndef check(p,row):\n x=pin(p);assert x[\"bytes\"]==row[\"bytes\"] and x[\"sha256\"]==row[\"sha256\"],str(p)\nenv=dict(os.environ,GIT_NO_LAZY_FETCH=\"1\",GIT_OPTIONAL_LOCKS=\"0\")\nr=subprocess.run([\"/usr/bin/git\",\"-C\",str(root),\"rev-parse\",\"HEAD\"],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)\nassert r.returncode==0 and r.stdout.strip()==b\"9b849ab60cb26677831b3fcac409317093e9585e\"\nr=subprocess.run([\"/usr/bin/git\",\"-C\",str(root),\"status\",\"--porcelain=v1\",\"-z\",\"--untracked-files=all\"],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)\nassert r.returncode==0\nstatus=[x.decode() for x in r.stdout.split(b\"\\0\") if x]\nassert {x[3:] for x in status}=={x[\"path\"] for x in spec[\"pins\"]}\nfor row in spec[\"pins\"]:check(root/row[\"path\"],row)\nfor row in spec[\"artifacts\"]:\n check(row[\"path\"],row);assert os.access(row[\"path\"],os.X_OK)\nfor row in spec[\"v8_pair\"]:\n check(row[\"path\"],row);assert os.environ[row[\"name\"]]==row[\"path\"]\ncheck(spec[\"bwrap_resource\"][\"path\"],spec[\"bwrap_resource\"])\nassert \"CODEX_SKIP_BWRAP_BUILD\" not in os.environ\nout=root.parent/\"f46_extension\"/\"native_original_tests_verified_v8_v2\"\nout.mkdir(exist_ok=False)\nargv=[\"/home/qian-qi/.cargo/bin/just\",\"test\",\"-p\",\"codex-core\",\"-p\",\"codex-app-server\",\"--test-threads=4\"]\nrecord={\"schema\":\"f44-f46-original-tests-with-native-dependencies-v2\",\"source_pins\":spec[\"pins\"],\"artifacts\":spec[\"artifacts\"],\"v8_pair\":spec[\"v8_pair\"],\"bwrap_resource\":spec[\"bwrap_resource\"],\"argv\":argv,\"test_timeout_retry_skip_unchanged\":True,\"prior_core_failure_job\":\"1a297e65ded-d253-3044\",\"prior_native_build_failure_job\":\"1a2980b3420-d253-319e\",\"verified_native_build_job\":\"1a2981afdcd-d253-3243\",\"unix_start\":time.time()}\nwith (out/\"ADMISSION.json\").open(\"x\") as f:json.dump(record,f,sort_keys=True)\nprint(json.dumps({\"schema\":record[\"schema\"],\"admission\":str(out/\"ADMISSION.json\"),\"source_pins\":len(spec[\"pins\"]),\"native_artifacts\":len(spec[\"artifacts\"]),\"argv\":argv,\"timeout_retry_skip_unchanged\":True}),flush=True)\nos.chdir(root/\"codex-rs\")\nos.execv(argv[0],argv)\n"
+    ],
+    "stdin": "{\"pins\":[{\"bytes\":15215,\"path\":\"codex-rs/thread-store/src/live_thread.rs\",\"sha256\":\"6a41ffcf92c9a87d71be435415752f9cc3c8d325c5dcc6a28f35277417814a6c\"},{\"bytes\":80392,\"path\":\"codex-rs/core/src/session/session.rs\",\"sha256\":\"a3f44ebb7f5775e9637b69502711fbad443aad45ca6f4ad9fbc6c169d898433e\"},{\"bytes\":505514,\"path\":\"codex-rs/core/src/session/tests.rs\",\"sha256\":\"2ec061744af6d09783a806e48583a59f9213cd8c388a8d9962f8df7d581a89f0\"},{\"bytes\":14640,\"git_blob\":\"74658c38550cc292480a58b87b657226082734dd\",\"path\":\"codex-rs/thread-store/src/live_thread_tests.rs\",\"sha256\":\"7539b31b257360806d49921a50871c76e3fe8b5967f4ec770aa9e2b4a6a0ebf6\"},{\"bytes\":5985,\"git_blob\":\"20cca8a8f34327dd41a0088cdd5606a5d6ed2850\",\"path\":\"codex-rs/core/src/session/initialization_persistence_tests.rs\",\"sha256\":\"4a3be0e69bd1655406163e847588283bcf5a8d9116a217c8b7e443a98b850e51\"},{\"bytes\":27821,\"git_blob\":\"09a5aa32bd3951ab6b9aeefa4623b1721c9dc4a8\",\"path\":\"codex-rs/app-server/src/external_agent_migration/session_importer.rs\",\"sha256\":\"d15ac719de6fadd8da553e257ada5a64a6647df37a66c1f6c62d298b9836ea9a\"},{\"bytes\":17226,\"git_blob\":\"f5f660b31fa06f52a8cb8f67dddb3a979fb199bf\",\"path\":\"codex-rs/app-server/src/external_agent_migration/session_importer_tests.rs\",\"sha256\":\"c6332a8e841ca1a5e32f5211afdfae727a61c6345051ace52156d3be564fc20a\"},{\"bytes\":15025,\"git_blob\":\"045bf40166d6917dbe7f6185aa55ceee339ea92b\",\"path\":\"codex-rs/core/src/turn_diff_tracker.rs\",\"sha256\":\"007e6728115e684a51a1e95e6456347680ae22b91948285e7a959aabc0575b2a\"},{\"bytes\":20879,\"git_blob\":\"4b747edd6e829a57d523295948f1091c368cd398\",\"path\":\"codex-rs/core/src/turn_diff_tracker_tests.rs\",\"sha256\":\"d36c808199174caff59243c63c02feafa071e25d367e536aa4e41812ee797ee3\"}],\"artifacts\":[{\"bytes\":4601648,\"fresh\":false,\"manifest_path\":\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/bwrap/Cargo.toml\",\"mode\":\"0o700\",\"name\":\"bwrap\",\"package_id\":\"path+file:///home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/bwrap#codex-bwrap@0.0.0\",\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs/target/debug/bwrap\",\"profile\":{\"debug_assertions\":true,\"debuginfo\":1,\"opt_level\":\"0\",\"overflow_checks\":true,\"test\":false},\"sha256\":\"5b89201cb3f1d7eb565105b03bbef1270f1011b384a1f1fba55b2cfd5b2e102d\"},{\"bytes\":1457505400,\"fresh\":true,\"manifest_path\":\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/cli/Cargo.toml\",\"mode\":\"0o700\",\"name\":\"codex\",\"package_id\":\"path+file:///home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/cli#codex-cli@0.0.0\",\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs/target/debug/codex\",\"profile\":{\"debug_assertions\":true,\"debuginfo\":1,\"opt_level\":\"0\",\"overflow_checks\":true,\"test\":false},\"sha256\":\"7e388a2f4fa1b2e50ed7cd05a2aad178507d885d6c483da8145bda15d1c52ed9\"},{\"bytes\":334449088,\"fresh\":false,\"manifest_path\":\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/code-mode-host/Cargo.toml\",\"mode\":\"0o700\",\"name\":\"codex-code-mode-host\",\"package_id\":\"path+file:///home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/code-mode-host#codex-code-mode-host@0.0.0\",\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs/target/debug/codex-code-mode-host\",\"profile\":{\"debug_assertions\":true,\"debuginfo\":1,\"opt_level\":\"0\",\"overflow_checks\":true,\"test\":false},\"sha256\":\"0fd2d9c856106716e8a5e18ea6f2a6ff8d7016b92737c79182bf79fef9466687\"},{\"bytes\":237250848,\"fresh\":false,\"manifest_path\":\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/shell-escalation/Cargo.toml\",\"mode\":\"0o700\",\"name\":\"codex-execve-wrapper\",\"package_id\":\"path+file:///home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/shell-escalation#codex-shell-escalation@0.0.0\",\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs/target/debug/codex-execve-wrapper\",\"profile\":{\"debug_assertions\":true,\"debuginfo\":1,\"opt_level\":\"0\",\"overflow_checks\":true,\"test\":false},\"sha256\":\"6e5b34869e17db0b09dcd0a49b08a074f61110bda51917e0bb6530b0f7ac65e3\"},{\"bytes\":247833616,\"fresh\":false,\"manifest_path\":\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/linux-sandbox/Cargo.toml\",\"mode\":\"0o700\",\"name\":\"codex-linux-sandbox\",\"package_id\":\"path+file:///home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/linux-sandbox#codex-linux-sandbox@0.0.0\",\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs/target/debug/codex-linux-sandbox\",\"profile\":{\"debug_assertions\":true,\"debuginfo\":1,\"opt_level\":\"0\",\"overflow_checks\":true,\"test\":false},\"sha256\":\"e682f88a9caeedc6f7589542f781cc44ea58db9faf8ccfc7ee24b62cbe6bf645\"},{\"bytes\":66822688,\"fresh\":false,\"manifest_path\":\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/rmcp-client/Cargo.toml\",\"mode\":\"0o700\",\"name\":\"test_stdio_server\",\"package_id\":\"path+file:///home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/rmcp-client#codex-rmcp-client@0.0.0\",\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs/target/debug/test_stdio_server\",\"profile\":{\"debug_assertions\":true,\"debuginfo\":1,\"opt_level\":\"0\",\"overflow_checks\":true,\"test\":false},\"sha256\":\"f34c63df1bb9c869baff5d2856579ce0279c137f1d704833fc1c059e2bd01ace\"},{\"bytes\":86658352,\"fresh\":false,\"manifest_path\":\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/rmcp-client/Cargo.toml\",\"mode\":\"0o700\",\"name\":\"test_streamable_http_server\",\"package_id\":\"path+file:///home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/rmcp-client#codex-rmcp-client@0.0.0\",\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs/target/debug/test_streamable_http_server\",\"profile\":{\"debug_assertions\":true,\"debuginfo\":1,\"opt_level\":\"0\",\"overflow_checks\":true,\"test\":false},\"sha256\":\"5f8f9aaa95e9a69f94f9e9fded542c88d4583f9028a305b14ec3ccb4a2f098de\"}],\"v8_pair\":[{\"bytes\":29366352,\"name\":\"RUSTY_V8_ARCHIVE\",\"path\":\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f46_extension/v8_normal_pair_v1/tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz\",\"sha256\":\"a35c75d1f26e6a983885a45b33490a4ebe54f05050568b32b89cfb421b30b583\"},{\"bytes\":39884,\"name\":\"RUSTY_V8_SRC_BINDING_PATH\",\"path\":\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f46_extension/v8_normal_pair_v1/tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs\",\"sha256\":\"7727826ae479bdb645e807239fb12d1f8e2e23de7a6cf16f5ee592690d1d8506\"}],\"bwrap_resource\":{\"bytes\":4601648,\"mode\":\"0o700\",\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs/target/debug/codex-resources/bwrap\",\"sha256\":\"5b89201cb3f1d7eb565105b03bbef1270f1011b384a1f1fba55b2cfd5b2e102d\"}}",
+    "env": {
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_TARGET_DIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs/target",
+      "RUSTY_V8_ARCHIVE": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f46_extension/v8_normal_pair_v1/tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+      "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f46_extension/v8_normal_pair_v1/tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+    },
+    "idempotency_key": "f44-f46-original-tests-verified-native-deps-v2",
+    "timeout_seconds": 7200,
+    "memory_max_bytes": 12884901888,
+    "cpu_quota_percent": 400,
+    "nice": 15
+  },
+  "status": {
+    "at_unix_ms": 1797849039160,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a298273780-d253-32ca",
+    "launch_nonce": "87d155b48c8b528f61570dc374eb4d1a",
+    "log_bytes": {
+      "stderr": {
+        "seen": 161,
+        "stored": 161
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 26, in <module>\n  File \"<string>\", line 16, in check\n  File \"<string>\", line 6, in pin\nAssertionError\n",
+  "tests_started": false,
+  "reason": "ROOT wrapper required nlink1 but Cargo native artifacts have two normal hard links; exact identity and original tests unchanged in v3."
+}

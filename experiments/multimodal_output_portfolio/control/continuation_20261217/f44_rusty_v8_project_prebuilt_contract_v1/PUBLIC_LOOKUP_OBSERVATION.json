@@ -1,0 +1,23 @@
+{
+  "schema": "hepta-v8-public-lookup-observation-v1",
+  "tool": "search_service_web_run.open",
+  "urls": [
+    "https://github.com/openai/codex/releases/download/rusty-v8-v150.4.0/rusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.sha256",
+    "https://github.com/openai/codex/releases/tag/rusty-v8-v150.4.0"
+  ],
+  "actual_tool_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Internal Error ()\n【turn811684058view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://github.com/openai/codex/releases/download/rusty-v8-v150.4.0/rusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.sha256\",\"lineno\":null}); \nURL https://github.com/openai/codex/releases/download/rusty-v8-v150.4.0/rusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.sha256 is not accessible via this tool.\n--------------------------------------------------------------------------------\nInternal Error ()\n【turn811684058view1】 [wordlim: 200] Source: open({\"ref_id\":\"https://github.com/openai/codex/releases/tag/rusty-v8-v150.4.0\",\"lineno\":null}); \nURL https://github.com/openai/codex/releases/tag/rusty-v8-v150.4.0 is not accessible via this tool."
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "interpretation": "Both URLs were not accessible via the public search tool. This is not evidence of HTTP404, asset absence, or successful artifact reception.",
+  "manifest_bytes_received": false,
+  "archive_bytes_received": false,
+  "binding_bytes_received": false,
+  "exact_linux_asset_digests_known": false
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "b47context001",
+    "path": "codex-rs/app-server/src/message_processor.rs",
+    "source_git": "88b1af7ee68e5a34d315f5d45ded33d8144d5fb7",
+    "start_line": 150,
+    "end_line": 187,
+    "content": "    {\n        let method = request.method.as_str();\n        return Err(invalid_params(format!(\n            \"`permissionProfile` is no longer supported for `{method}`; use `permissions` with a named profile id instead\"\n        )));\n    }\n\n    Ok(())\n}\n\npub(crate) struct MessageProcessor {\n    outgoing: Arc<OutgoingMessageSender>,\n    models_refresh_worker: ModelsRefreshWorker,\n    turn_cost_worker: Option<TurnCostWorker>,\n    skills_watcher: Arc<SkillsWatcher>,\n    account_processor: AccountRequestProcessor,\n    apps_processor: AppsRequestProcessor,\n    catalog_processor: CatalogRequestProcessor,\n    command_exec_processor: CommandExecRequestProcessor,\n    process_exec_processor: ProcessExecRequestProcessor,\n    config_processor: ConfigRequestProcessor,\n    environment_processor: EnvironmentRequestProcessor,\n    external_agent_config_processor: ExternalAgentConfigRequestProcessor,\n    feedback_processor: FeedbackRequestProcessor,\n    fs_processor: FsRequestProcessor,\n    hepta_evidence_processor: HeptaEvidenceRequestProcessor,\n    git_processor: GitRequestProcessor,\n    initialize_processor: InitializeRequestProcessor,\n    marketplace_processor: MarketplaceRequestProcessor,\n    mcp_processor: McpRequestProcessor,\n    plugin_processor: PluginRequestProcessor,\n    project_processor: ProjectRequestProcessor,\n    remote_control_processor: RemoteControlRequestProcessor,\n    search_processor: SearchRequestProcessor,\n    thread_goal_processor: ThreadGoalRequestProcessor,\n    thread_queue_processor: ThreadQueueRequestProcessor,\n    thread_processor: ThreadRequestProcessor,\n    turn_processor: TurnRequestProcessor,\n",
+    "bytes": 1633,
+    "sha256": "091bc13e3fba9ed545ccdd55a8b1c851092fbb9b31389a0f4087af680667350b",
+    "git_blob": "ccf0dde85284528d131fda450530d308ac2700a9",
+    "display_complete_pending": false,
+    "display_complete": true,
+    "additional_whole_file_credit": 0
+  },
+  {
+    "id": "b47context002",
+    "path": "codex-rs/app-server/src/message_processor.rs",
+    "source_git": "88b1af7ee68e5a34d315f5d45ded33d8144d5fb7",
+    "start_line": 458,
+    "end_line": 490,
+    "content": "            config_manager.clone(),\n        );\n        let command_exec_processor = CommandExecRequestProcessor::new(\n            arg0_paths.clone(),\n            Arc::clone(&config),\n            outgoing.clone(),\n            config_manager.clone(),\n            Arc::clone(&environment_manager_for_requests),\n        );\n        let process_exec_processor = ProcessExecRequestProcessor::new(\n            outgoing.clone(),\n            Arc::clone(&environment_manager_for_requests),\n        );\n        let feedback_processor = FeedbackRequestProcessor::new(\n            auth_manager.clone(),\n            Arc::clone(&thread_manager),\n            Arc::clone(&config),\n            feedback,\n            log_db.clone(),\n            state_db.clone(),\n        );\n        let hepta_evidence_processor = HeptaEvidenceRequestProcessor::new(\n            config\n                .features\n                .enabled(codex_features::Feature::HeptaGovernance),\n            state_db.clone(),\n        );\n        let git_processor = GitRequestProcessor::new();\n        let initialize_processor = InitializeRequestProcessor::new(\n            outgoing.clone(),\n            analytics_events_client.clone(),\n            Arc::clone(&config),\n            config_warnings.clone(),\n",
+    "bytes": 1251,
+    "sha256": "5f68eec63785669c4cc1828d945b31f9934cc1dfd7d43d32191d2bea2fa01f1c",
+    "git_blob": "23c15f585fd4ef911838f0fba261a7a128bcb6ec",
+    "display_complete_pending": false,
+    "display_complete": true,
+    "additional_whole_file_credit": 0
+  },
+  {
+    "id": "b47context003",
+    "path": "codex-rs/app-server/src/message_processor.rs",
+    "source_git": "88b1af7ee68e5a34d315f5d45ded33d8144d5fb7",
+    "start_line": 606,
+    "end_line": 629,
+    "content": "        Self {\n            outgoing,\n            models_refresh_worker,\n            turn_cost_worker,\n            skills_watcher,\n            account_processor,\n            apps_processor,\n            catalog_processor,\n            command_exec_processor,\n            process_exec_processor,\n            config_processor,\n            environment_processor,\n            external_agent_config_processor,\n            feedback_processor,\n            fs_processor,\n            hepta_evidence_processor,\n            git_processor,\n            initialize_processor,\n            marketplace_processor,\n            mcp_processor,\n            plugin_processor,\n            project_processor,\n            remote_control_processor,\n            search_processor,\n",
+    "bytes": 750,
+    "sha256": "322e82ddb83b8b091f46de18249a0aef8aa95f3006367c58c67696c77584d662",
+    "git_blob": "bdf7f58c0b742dca34c28ff2e3d2c08f03e0039d",
+    "display_complete_pending": false,
+    "display_complete": true,
+    "additional_whole_file_credit": 0
+  },
+  {
+    "id": "b47context004",
+    "path": "codex-rs/app-server/src/message_processor.rs",
+    "source_git": "88b1af7ee68e5a34d315f5d45ded33d8144d5fb7",
+    "start_line": 1201,
+    "end_line": 1236,
+    "content": "            ClientRequest::FsWatch { params, .. } => processor\n                .fs_processor\n                .watch(connection_id, params)\n                .await\n                .map(|response| Some(response.into())),\n            ClientRequest::FsUnwatch { params, .. } => processor\n                .fs_processor\n                .unwatch(connection_id, params)\n                .await\n                .map(|response| Some(response.into())),\n            ClientRequest::ModelProviderCapabilitiesRead { params: _, .. } => processor\n                .config_processor\n                .model_provider_capabilities_read()\n                .await\n                .map(|response| Some(response.into())),\n            ClientRequest::HeptaEvidenceSummaryRead { params, .. } => processor\n                .hepta_evidence_processor\n                .summary_read(params)\n                .await\n                .map(|response| Some(response.into())),\n            ClientRequest::HeptaHistoricalEvidenceRead { params, .. } => processor\n                .hepta_evidence_processor\n                .historical_read(params)\n                .await\n                .map(|response| Some(response.into())),\n            ClientRequest::ThreadStart { params, .. } => {\n                processor.thread_processor\n                    .thread_start(\n                        request_id.clone(),\n                        params,\n                        app_server_client_name.clone(),\n                        client_version.clone(),\n                        client_mcp_extensions.clone(),\n                        request_context,\n                    )\n                    .await\n",
+    "bytes": 1639,
+    "sha256": "81efbf5201c2b3c8b83080b3c173cc8d480f740208fa00997a044109c5b66495",
+    "git_blob": "07aff1d6e7c416bf60635a1b0282810334d80c45",
+    "display_complete_pending": false,
+    "display_complete": true,
+    "additional_whole_file_credit": 0
+  },
+  {
+    "id": "b47context005",
+    "path": "codex-rs/app-server/src/lib.rs",
+    "source_git": "fd5689c81aab05c32f747d0cb2e5c0c19d111b43",
+    "start_line": 1100,
+    "end_line": 1228,
+    "content": "    );\n\n    let outbound_handle = tokio::spawn(async move {\n        let mut outbound_connections = HashMap::<ConnectionId, OutboundConnectionState>::new();\n        loop {\n            tokio::select! {\n                    biased;\n                    event = outbound_control_rx.recv() => {\n                        let Some(event) = event else {\n                            break;\n                        };\n                        match event {\n                            OutboundControlEvent::Opened {\n                                connection_id,\n                                writer,\n                                disconnect_sender,\n                                initialized,\n                                experimental_api_enabled,\n                                opted_out_notification_methods,\n                            } => {\n                                outbound_connections.insert(\n                                    connection_id,\n                                    OutboundConnectionState::new(\n                                        writer,\n                                        initialized,\n                                        experimental_api_enabled,\n                                        opted_out_notification_methods,\n                                        disconnect_sender,\n                                    ),\n                                );\n                            }\n                            OutboundControlEvent::Closed { connection_id } => {\n                                outbound_connections.remove(&connection_id);\n                            }\n                            OutboundControlEvent::DisconnectAll => {\n                                info!(\n                                    \"disconnecting {} outbound websocket connection(s) for graceful restart\",\n                                    outbound_connections.len()\n                                );\n                                for connection_state in outbound_connections.values() {\n                                    connection_state.request_disconnect();\n                                }\n                                outbound_connections.clear();\n                            }\n                        }\n                    }\n                    envelope = outgoing_rx.recv() => {\n                    let Some(envelope) = envelope else {\n                        break;\n                    };\n                    route_outgoing_envelope(&mut outbound_connections, envelope).await;\n                }\n            }\n        }\n        info!(\"outbound router task exited (channel closed)\");\n    });\n\n    let processor_handle = tokio::spawn({\n        let auth_manager = Arc::clone(&auth_manager);\n        let analytics_events_client =\n            analytics_events_client_from_config(Arc::clone(&auth_manager), &config);\n        let outgoing_message_sender = Arc::new(OutgoingMessageSender::new(\n            outgoing_tx,\n            analytics_events_client.clone(),\n        ));\n        let graceful_drain = runtime_options.graceful_drain.clone();\n        let initialize_notification_sender = outgoing_message_sender.clone();\n        let outbound_control_tx = outbound_control_tx;\n        let processor = Arc::new(MessageProcessor::new(MessageProcessorArgs {\n            outgoing: outgoing_message_sender,\n            analytics_events_client,\n            arg0_paths,\n            config: Arc::new(config),\n            config_manager,\n            environment_manager,\n            feedback: feedback.clone(),\n            log_db,\n            state_db: state_db.clone(),\n            config_warnings,\n            session_source,\n            auth_manager,\n            installation_id,\n            code_mode_session_provider,\n            rpc_transport: analytics_rpc_transport(&transport),\n            remote_control_handle: Some(remote_control_handle.clone()),\n            plugin_startup_tasks: runtime_options.plugin_startup_tasks,\n            turn_queue_capacity: runtime_options.turn_queue_capacity,\n            external_session_observation: runtime_options.external_session_observation.clone(),\n            hepta: HeptaExtensionBindings {\n                cognitive_runtime: runtime_options.hepta_cognitive_runtime.clone(),\n                cognitive_production_mutation: runtime_options\n                    .hepta_cognitive_production_mutation\n                    .clone(),\n                local_turn_lifecycle_enabled: runtime_options.hepta_local_turn_lifecycle_enabled,\n                local_development_policy: runtime_options.hepta_local_development_policy,\n                qualification_turn_writer_enabled: runtime_options\n                    .hepta_qualification_turn_writer_enabled,\n                qualification_turn_writer: runtime_options.hepta_qualification_turn_writer,\n                prompt_runtime_host: runtime_options.hepta_prompt_runtime_host,\n            },\n        }));\n        let mut thread_created_rx = processor.thread_created_receiver();\n        let mut running_turn_count_rx = processor.subscribe_running_assistant_turn_count();\n        let mut connections = HashMap::<ConnectionId, ConnectionState>::new();\n        let mut connection_cleanup_tasks = ConnectionCleanupTasks::new();\n        let mut remote_control_status_rx = remote_control_handle.status_receiver();\n        let mut remote_control_status = remote_control_status_rx.borrow().clone();\n        let transport_shutdown_token = transport_shutdown_token.clone();\n        async move {\n            let mut listen_for_threads = true;\n            let mut shutdown_state = ShutdownState::default();\n            let exit_reason = loop {\n                let running_turn_count = {\n                    let running_turn_count = running_turn_count_rx.borrow();\n                    *running_turn_count\n                };\n                if let Some(handle) = graceful_drain.as_ref() {\n                    handle.observe_running_turns(running_turn_count);\n                }\n                if matches!(\n                    shutdown_state.update(running_turn_count, connections.len()),\n                    ShutdownAction::Finish\n                ) {\n                    transport_shutdown_token.cancel();\n                    let _ = outbound_control_tx\n                        .send(OutboundControlEvent::DisconnectAll)\n                        .await;\n                    if let Some(handle) = graceful_drain.as_ref() {\n                        handle.mark_drained();\n",
+    "bytes": 6462,
+    "sha256": "ef008555784337268e080d8b2ae5dc3aa8c09db9c68cf85c92da6d91a798f455",
+    "git_blob": "aa211816c2fa52bfbf4dbddb5ae1341a52cea74b",
+    "display_complete_pending": false,
+    "display_complete": true,
+    "additional_whole_file_credit": 0
+  }
+]

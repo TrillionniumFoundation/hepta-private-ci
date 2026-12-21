@@ -551,32 +551,110 @@ impl ExternalAgentSessionImporter {
             ..Default::default()
         };
 
-        self.thread_store
-            .create_thread(create_params)
-            .await
-            .map_err(|err| {
-                SessionImportStepFailure::new(
-                    "failed_to_create_thread",
-                    format!("failed to import session: {err}"),
-                )
-            })?;
-        if !rollout_items.is_empty()
-            && let Err(err) = self
-                .thread_store
+        persist_imported_session_to_store(
+            Arc::clone(&self.thread_store),
+            create_params,
+            rollout_items,
+            metadata,
+        )
+        .await
+    }
+}
+
+/// Owns cleanup only after the new import's writer has been created successfully.
+struct ImportedSessionWriter {
+    thread_store: Option<Arc<dyn ThreadStore>>,
+    thread_id: ThreadId,
+}
+
+impl ImportedSessionWriter {
+    fn start_discard(&mut self) -> Option<tokio::task::JoinHandle<()>> {
+        let runtime = tokio::runtime::Handle::try_current().ok()?;
+        let thread_store = self.thread_store.take()?;
+        let thread_id = self.thread_id;
+        // Transfer ownership before the first cleanup await. Dropping the importing future
+        // then detaches this task rather than cancelling the only discard operation.
+        Some(runtime.spawn(async move {
+            if let Err(err) = thread_store.discard_thread(thread_id).await {
+                tracing::warn!(%thread_id, error = %err, "failed to discard imported session writer");
+            }
+        }))
+    }
+
+    async fn discard(mut self) {
+        if let Some(task) = self.start_discard() {
+            if let Err(err) = task.await {
+                tracing::warn!(
+                    thread_id = %self.thread_id,
+                    error = %err,
+                    "imported session writer cleanup task did not complete"
+                );
+            }
+        } else if let Some(thread_store) = self.thread_store.as_ref() {
+            // Explicit errors can still clean up when a caller uses a non-Tokio executor.
+            if let Err(err) = thread_store.discard_thread(self.thread_id).await {
+                tracing::warn!(
+                    thread_id = %self.thread_id,
+                    error = %err,
+                    "failed to discard imported session writer"
+                );
+            }
+            self.thread_store = None;
+        }
+    }
+}
+
+impl Drop for ImportedSessionWriter {
+    fn drop(&mut self) {
+        if self.thread_store.is_some() {
+            if let Some(task) = self.start_discard() {
+                drop(task);
+            } else {
+                tracing::warn!(
+                    thread_id = %self.thread_id,
+                    "cannot schedule imported session writer cleanup without a Tokio runtime"
+                );
+            }
+        }
+    }
+}
+
+async fn persist_imported_session_to_store(
+    thread_store: Arc<dyn ThreadStore>,
+    create_params: CreateThreadParams,
+    rollout_items: Vec<RolloutItem>,
+    metadata: ThreadMetadataPatch,
+) -> Result<ThreadId, SessionImportStepFailure> {
+    let thread_id = create_params.thread_id;
+    thread_store
+        .create_thread(create_params)
+        .await
+        .map_err(|err| {
+            SessionImportStepFailure::new(
+                "failed_to_create_thread",
+                format!("failed to import session: {err}"),
+            )
+        })?;
+    let mut writer = ImportedSessionWriter {
+        thread_store: Some(Arc::clone(&thread_store)),
+        thread_id,
+    };
+    let result: Result<(), SessionImportStepFailure> = async {
+        if !rollout_items.is_empty() {
+            thread_store
                 .append_items(AppendThreadItemsParams {
                     thread_id,
                     items: rollout_items,
                 })
                 .await
-        {
-            let _ = self.thread_store.discard_thread(thread_id).await;
-            return Err(SessionImportStepFailure::new(
-                "failed_to_append_thread_items",
-                format!("failed to import session: {err}"),
-            ));
+                .map_err(|err| {
+                    SessionImportStepFailure::new(
+                        "failed_to_append_thread_items",
+                        format!("failed to import session: {err}"),
+                    )
+                })?;
         }
-
-        self.thread_store
+        thread_store
             .update_thread_metadata(UpdateThreadMetadataParams {
                 thread_id,
                 patch: metadata,
@@ -589,7 +667,7 @@ impl ExternalAgentSessionImporter {
                     format!("failed to update imported session: {err}"),
                 )
             })?;
-        self.thread_store
+        thread_store
             .persist_thread(thread_id, PersistContext::Standard)
             .await
             .map_err(|err| {
@@ -598,7 +676,7 @@ impl ExternalAgentSessionImporter {
                     format!("failed to persist imported session: {err}"),
                 )
             })?;
-        self.thread_store
+        thread_store
             .shutdown_thread(thread_id)
             .await
             .map_err(|err| {
@@ -606,9 +684,16 @@ impl ExternalAgentSessionImporter {
                     "failed_to_shutdown_thread",
                     format!("failed to shutdown imported session: {err}"),
                 )
-            })?;
-        Ok(thread_id)
+            })
     }
+    .await;
+    if let Err(err) = result {
+        writer.discard().await;
+        return Err(err);
+    }
+    // Successful shutdown is the only successful handoff out of this import phase.
+    writer.thread_store = None;
+    Ok(thread_id)
 }
 
 struct SessionImportFailure {
@@ -631,3 +716,7 @@ impl SessionImportStepFailure {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "session_importer_tests.rs"]
+mod tests;

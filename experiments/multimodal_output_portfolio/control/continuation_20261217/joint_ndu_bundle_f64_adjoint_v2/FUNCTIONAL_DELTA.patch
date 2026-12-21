@@ -1,0 +1,57 @@
+--- v1/verify_joint_functional.py
++++ v2/verify_joint_functional.py
+@@ -37,7 +37,8 @@
+                 new_exact_inverse_searches=0, new_policy=False)
+ 
+ 
+-def verify_fixed(model, packets, anchors, assessment, check, write_blob, write_json, progress):
++def verify_fixed(model, packets, anchors, assessment, check, write_blob, write_json, progress,
++                 verify_forward_containers):
+     api.need(type(progress) is dict and not progress and len(packets) == len(anchors) == 8,
+              "fresh fixed eight-context functional request")
+     before, layout = model.checkpoint()
+@@ -50,6 +51,7 @@
+                   policy=0, advance=0, captured_linear=0, initial_adapter_linear=0, captures=0,
+                   quality_vjp=0, objective_vjp=0, channel_vjp=0, alias_vjp=0,
+                   independent_jvp=0, independent_matvec=0, scalar_math_tanh=0,
++                  native_policy_tanh_f64_scalars=0,
+                   scalar_direction_comparisons=0, full_channel_word_comparisons=0,
+                   alias_zero_word_comparisons=0, core_evaluations=0,
+                   original_value_comparisons=0, complete_forward_raw_bytes=0,
+@@ -166,6 +168,7 @@
+         totals["actor_coordinate_comparisons"] += len(actor_checks)
+         for forward in (qreport,oreport):
+             totals["tensor_law_comparisons"] += forward["independent_law_value_comparisons"]
++            totals["native_policy_tanh_f64_scalars"] += forward["adjoint_precision"]["native_policy_tanh_f64_scalars"]
+             for field in ("head","policy","advance","captured_linear","initial_adapter_linear"):
+                 totals["heads" if field == "head" else field] += forward["counters"][field]
+             totals["complete_forward_raw_bytes"] += sum(x["bytes"] for x in forward["forward_blobs"])
+@@ -177,12 +180,15 @@
+                     policy=144, advance=128, captured_linear=1616, initial_adapter_linear=64, captures=8,
+                     quality_vjp=48, objective_vjp=24, channel_vjp=16, alias_vjp=8,
+                     independent_jvp=48, independent_matvec=3792, scalar_math_tanh=640,
++                    native_policy_tanh_f64_scalars=640,
+                     scalar_direction_comparisons=216, full_channel_word_comparisons=6616984,
+                     alias_zero_word_comparisons=6616984, core_evaluations=24,
+                     original_value_comparisons=24, complete_forward_raw_bytes=58365696,
+                     actor_vjp=24, actor_coordinate_comparisons=960, tensor_law_comparisons=5056)
+     api.need(totals == expected and model.checkpoint() == (before,layout), "whole fixed finite menu and no new theta")
+-    result = dict(schema="actual-joint-ndu-bundle-fixed-functional.v1",
++    forward_identity = verify_forward_containers()
++    all_pass = all_pass and forward_identity["passed"]
++    result = dict(schema="actual-joint-ndu-bundle-f32-primal-f64-adjoint-functional.v2",
+                   menu_completed=True, functional_passed=all_pass, counters=totals,
+                   checkpoint_sha256=api.HALF, actual_kappa_state="accepted_partial_79_of_96_unchanged",
+                   thetaF=None, training_arms_executed=0, optimizer_calls=0, new_checkpoint_count=0,
+@@ -190,6 +196,11 @@
+                   fixed_reference_recapture_after_movement=False,
+                   global_objective_averaging="per-context cotangents; outside average once only",
+                   native_gradient_bytes_preserved=False,
++                  native_full_VJP_dtype="F64 on all 16 shared parameter blocks",
++                  native_primary_comparison_is_independent_JVP_substitution=False,
++                  primary_comparison_is_F32_export=False,
++                  original_16_forward_container_identity=forward_identity,
++                  original_F32_mismatch_reclassified=False,
+                   native_gradient_complete_block_hashes_and_fixed_projections_preserved=True,
+                   all_forward_words_preserved=True,
+                   numerical_tangent_tolerance_is_not_an_exact_roundoff_certificate=True,

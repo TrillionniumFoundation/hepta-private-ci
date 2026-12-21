@@ -1,0 +1,916 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#parking_lot_core@0.9.12` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#portable-atomic@1.13.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#thiserror@2.0.21` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#num-traits@0.2.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#prettyplease@0.2.37` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#clang-sys@1.8.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#bindgen@0.72.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#aws-lc-sys@0.45.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#aws-lc-rs@1.18.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#ring@0.17.14` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#icu_properties_data@2.2.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#icu_normalizer_data@2.2.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zerocopy@0.8.37` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#crossbeam-utils@0.8.21` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.3.4` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustls@0.23.46` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#httparse@1.10.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#crc32fast@1.5.0` which wasn't produced by cargo metadata
+   Compiling rustix v1.1.6
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#sha2-asm@0.6.4` which wasn't produced by cargo metadata
+   Compiling tracing-subscriber v0.3.23
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#ahash@0.8.12` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#crossbeam-epoch@0.9.20` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustversion@1.0.22` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#openssl-sys@0.9.117` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#openssl@0.10.81` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#oid-registry@0.8.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#native-tls@0.2.14` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rayon-core@1.13.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#syn@1.0.109` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#schemars@0.8.22` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#cookie@0.18.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#ref-cast@1.0.25` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zstd-sys@2.1.2+zstd.1.5.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#mime_guess@2.0.5` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#typeid@1.0.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zstd-safe@8.2.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#erased-serde@0.4.10` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#allocative@0.3.6` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#blake3@1.8.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#logos-codegen@0.15.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#nix@0.28.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rama-http-headers@0.3.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#starlark_map@0.14.2` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#paste@1.0.15` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#memoffset@0.9.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#icu_locale_data@2.2.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `path+file:///home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/third_party/starlark-0.14.2-blake3-backport#starlark@0.14.2` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#icu_decimal_data@2.2.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rama-dns@0.3.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#heapless@0.8.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#faster-hex@0.10.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#thiserror@1.0.69` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@5.1.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#nix@0.30.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#tree-sitter-language@0.1.7` which wasn't produced by cargo metadata
+warning: unexpected `cfg` condition value: `bench`
+  --> third_party/x25519-dalek-2.0.1-curve5/src/lib.rs:18:13
+   |
+18 | #![cfg_attr(feature = "bench", feature(test))]
+   |             ^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `alloc`, `default`, `getrandom`, `precomputed-tables`, `reusable_secrets`, `serde`, `static_secrets`, and `zeroize`
+   = help: consider adding `bench` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `x25519-dalek` (lib) generated 1 warning
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#windows_x86_64_gnu@0.52.6` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#tree-sitter-bash@0.25.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#tree-sitter-powershell@0.26.4` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#tree-sitter@0.25.10` which wasn't produced by cargo metadata
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:144:9
+    |
+144 |         &self,
+    |         ^^^^^ the lifetime is elided here
+145 |     ) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |  |
+    |                          |  the same lifetime is hidden here
+    |                          the same lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+145 |     ) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                  ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:155:26
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^^^^                     ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |                         |  |
+    |                          |                         |  the same lifetime is hidden here
+    |                          |                         the same lifetime is elided here
+    |                          the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                                            ++++
+
+warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-config` to apply 2 suggestions)
+warning: unexpected `cfg` condition name: `fuzzing`
+   --> third_party/age-0.11.5-i18n/src/lib.rs:452:7
+    |
+452 | #[cfg(fuzzing)]
+    |       ^^^^^^^
+    |
+    = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fuzzing)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(fuzzing)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `age` (lib) generated 1 warning
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#crossbeam-utils@0.8.21` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustls@0.23.46` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#num-traits@0.2.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libsqlite3-sys@0.39.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#aws-types@1.6.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#object@0.37.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#nix@0.31.3` which wasn't produced by cargo metadata
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:204:55
+    |
+204 |     use time::format_description::BorrowedFormatItem::Literal;
+    |                                                       ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated tuple variant `time::format_description::Component::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:208:52
+    |
+208 |     const YEAR: BorrowedFormatItem<'_> = Component(Year({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:209:35
+    |
+209 |         let mut value = modifier::Year::default();
+    |                                   ^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::YearRepr::Full`: used only in the deprecated `Year` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:42
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |                                          ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:217:53
+    |
+217 |     const MONTH: BorrowedFormatItem<'_> = Component(Month({
+    |                                                     ^^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:218:35
+    |
+218 |         let mut value = modifier::Month::default();
+    |                                   ^^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::MonthRepr::Numerical`: used only in the deprecated `Month` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:43
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |                                           ^^^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:231:52
+    |
+231 |     const HOUR: BorrowedFormatItem<'_> = Component(Hour({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:232:35
+    |
+232 |         let mut value = modifier::Hour::default();
+    |                                   ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:272:13
+    |
+272 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:274:13
+    |
+274 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:276:23
+    |
+276 |             Optional(&Literal(b" ")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:277:23
+    |
+277 |             Optional(&Literal(b"T")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:279:13
+    |
+279 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:281:23
+    |
+281 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:283:23
+    |
+283 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:286:23
+    |
+286 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:294:13
+    |
+294 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:296:13
+    |
+296 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:298:13
+    |
+298 |             Literal(b" "),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:300:13
+    |
+300 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:302:23
+    |
+302 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:304:23
+    |
+304 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:306:23
+    |
+306 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:313:13
+    |
+313 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:315:13
+    |
+315 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:317:13
+    |
+317 |             Literal(b"T"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:319:13
+    |
+319 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:321:23
+    |
+321 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:323:23
+    |
+323 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:325:23
+    |
+325 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::padding`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:210:9
+    |
+210 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::repr`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:9
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::iso_week_based`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:212:9
+    |
+212 |         value.iso_week_based = false;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::sign_is_mandatory`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:213:9
+    |
+213 |         value.sign_is_mandatory = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::padding`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:219:9
+    |
+219 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::repr`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:9
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::case_sensitive`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:221:9
+    |
+221 |         value.case_sensitive = true;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::padding`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:233:9
+    |
+233 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::is_12_hour_clock`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:234:9
+    |
+234 |         value.is_12_hour_clock = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `sqlx-sqlite` (lib) generated 40 warnings
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#findshlibs@0.10.2` which wasn't produced by cargo metadata
+warning: warning: saw package ID `path+file:///home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/third_party/rmcp-3.9.0-time#rmcp@3.9.0` which wasn't produced by cargo metadata
+warning: `sqlx-sqlite` (lib) generated 40 warnings (40 duplicates)
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#sentry-contexts@0.46.1` which wasn't produced by cargo metadata
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:708:29
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest
+    |                             ^^^^^                  ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest<'_>
+    |                                                                        ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:775:29
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest, ConfigurationError>
+    |                             ^^^^^                         ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest<'_>, ConfigurationError>
+    |                                                                               ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:817:40
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<TE, TR> {
+    |                                        ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                                        |
+    |                                        the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<'_, TE, TR> {
+    |                                                                                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:830:26
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<TE, TR> {
+    |                          ^^^^^ the lifetime is elided here  ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<'_, TE, TR> {
+    |                                                                              +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:916:9
+    |
+916 |         &self,
+    |         ^^^^^ the lifetime is elided here
+917 |     ) -> Result<ClientCredentialsTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+917 |     ) -> Result<ClientCredentialsTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                               +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:935:9
+    |
+935 |         &self,
+    |         ^^^^^ the lifetime is elided here
+936 |         code: AuthorizationCode,
+937 |     ) -> Result<CodeTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+937 |     ) -> Result<CodeTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                  +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1045:33
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<TE> {
+     |                                 ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |                                 |
+     |                                 the lifetime is elided here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<'_, TE> {
+     |                                                                      +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1094:9
+     |
+1094 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1095 |     ) -> Result<DeviceAuthorizationRequest<TE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1095 |     ) -> Result<DeviceAuthorizationRequest<'_, TE>, ConfigurationError> {
+     |                                            +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1234:9
+     |
+1234 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1235 |         token: RT,
+1236 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1236 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1282:9
+     |
+1282 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1283 |         token: RT,
+1284 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1284 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: `oauth2` (lib) generated 10 warnings (run `cargo fix --lib -p oauth2` to apply 10 suggestions)
+   Compiling rmcp v3.9.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/third_party/rmcp-3.9.0-time)
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#pulldown-cmark@0.10.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#stop-words@0.9.0` which wasn't produced by cargo metadata
+   Compiling codex-backend-openapi-models v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/codex-backend-openapi-models)
+   Compiling codex-hepta-cognitive-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/hepta-cognitive-types)
+   Compiling tracing-appender v0.2.4
+   Compiling rama-core v0.3.0
+   Compiling tempfile v3.27.0
+   Compiling terminal_size v0.4.3
+   Compiling tracing-opentelemetry v0.33.0
+   Compiling clap_builder v4.5.58
+   Compiling codex-http-client v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/http-client)
+   Compiling rama-net v0.3.0
+   Compiling clap v4.5.58
+   Compiling fd-lock v4.0.4
+   Compiling rustyline v14.0.0
+   Compiling gix-tempfile v23.0.2
+   Compiling gix-lock v23.0.1
+   Compiling starlark v0.14.2 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/third_party/starlark-0.14.2-blake3-backport)
+   Compiling gix-ref v0.63.0
+   Compiling gix-shallow v0.12.1
+   Compiling gix-protocol v0.61.0
+   Compiling gix-config v0.56.0
+warning: constant `JSON_RPC_BODY_PREVIEW_LEN` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:280:18
+    |
+280 | pub(crate) const JSON_RPC_BODY_PREVIEW_LEN: usize = 256;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `json_rpc_body_preview` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:283:15
+    |
+283 | pub(crate) fn json_rpc_body_preview(body: &[u8]) -> Cow<'static, str> {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `json_rpc_parse_error_message` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:300:15
+    |
+300 | pub(crate) fn json_rpc_parse_error_message(err: &serde_json::Error, body: &[u8]) -> String {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `legacy_discover_response` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:431:15
+    |
+431 | pub(super) fn legacy_discover_response(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_custom_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:31:15
+   |
+31 | pub(crate) fn validate_custom_header(name: &http::HeaderName) -> Result<(), String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `extract_scope_from_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:50:15
+   |
+50 | pub(crate) fn extract_scope_from_header(header: &str) -> Option<String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:41:8
+   |
+40 | impl SseEventSizeLimiter {
+   | ------------------------ associated function in this implementation
+41 |     fn new(max_size: usize) -> Self {
+   |        ^^^
+
+warning: function `bounded_sse_stream` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:147:15
+    |
+147 | pub(crate) fn bounded_sse_stream<S, E>(stream: S, max_event_size: usize) -> BoxedSseResponse
+    |               ^^^^^^^^^^^^^^^^^^
+
+   Compiling rama-crypto v0.3.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/third_party/rama-crypto-0.3.0-time-backport)
+   Compiling rama-tls v0.3.0
+   Compiling rama-tcp v0.3.0
+   Compiling rama-http-types v0.3.0
+   Compiling rama-udp v0.3.0
+   Compiling rama-unix v0.3.0
+   Compiling rama-socks5 v0.3.0
+   Compiling rama-http-headers v0.3.0
+   Compiling rama-tls-rustls v0.3.0
+   Compiling rama-dns v0.3.0
+warning: `rmcp` (lib) generated 8 warnings
+   Compiling rama-http v0.3.0
+   Compiling gix-discover v0.51.0
+   Compiling codex-websocket-client v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/websocket-client)
+   Compiling gix-odb v0.80.0
+   Compiling codex-execpolicy v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/execpolicy)
+   Compiling gix v0.83.0
+   Compiling codex-client v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/codex-client)
+   Compiling gethostname v1.1.0
+   Compiling opentelemetry-appender-tracing v0.32.0
+   Compiling codex-utils-path v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/utils/path-utils)
+   Compiling which v8.0.0
+   Compiling zruntime v0.2.0
+   Compiling codex-hepta-contracts v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/hepta-contracts)
+   Compiling rama-http-core v0.3.0
+   Compiling zbus v6.0.0
+   Compiling rama-http-backend v0.3.0
+   Compiling codex-workload-identity v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/workload-identity)
+   Compiling codex-file-search v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/file-search)
+   Compiling codex-network-proxy v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/network-proxy)
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#assert_cmd@2.1.2` which wasn't produced by cargo metadata
+   Compiling codex-hepta-prompt-registry v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/hepta-prompt-registry)
+   Compiling secret-service v6.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/third_party/secret-service-6.0.0)
+   Compiling zbus-secret-service-keyring-store v1.0.1 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1)
+   Compiling keyring v4.2.0
+   Compiling codex-keyring-store v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/keyring-store)
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#owo-colors@4.3.0` which wasn't produced by cargo metadata
+   Compiling codex-hepta-kg v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/hepta-kg)
+   Compiling codex-hepta-paths v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/hepta-paths)
+   Compiling codex-hepta-memory-retrieval v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/hepta-memory-retrieval)
+   Compiling codex-protocol v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/protocol)
+   Compiling codex-hepta-cognitive-read v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/hepta-cognitive-read)
+   Compiling codex-uds v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/uds)
+   Compiling codex-file-watcher v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/file-watcher)
+   Compiling codex-utils-json-to-toml v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/utils/json-to-toml)
+   Compiling tracing-test v0.2.5
+   Compiling insta v1.46.3
+   Compiling codex-file-system v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/file-system)
+   Compiling codex-api v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/codex-api)
+   Compiling codex-shell-command v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/shell-command)
+   Compiling codex-git-utils v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/git-utils)
+   Compiling codex-exec-server-protocol v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/exec-server-protocol)
+   Compiling codex-otel v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/otel)
+   Compiling codex-model-provider-info v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/model-provider-info)
+   Compiling codex-secrets v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/secrets)
+   Compiling codex-agent-identity v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/agent-identity)
+   Compiling codex-utils-output-truncation v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/utils/output-truncation)
+   Compiling codex-features v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/features)
+   Compiling codex-windows-sandbox v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/windows-sandbox-rs)
+   Compiling codex-config v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/config)
+   Compiling codex-sandboxing v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/sandboxing)
+   Compiling codex-history v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/history)
+   Compiling codex-response-debug-context v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/response-debug-context)
+   Compiling codex-state v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/state)
+   Compiling codex-code-mode-protocol v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/code-mode-protocol)
+   Compiling codex-context-fragments v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/context-fragments)
+   Compiling codex-skills v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/skills)
+   Compiling codex-code-mode v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/code-mode)
+   Compiling codex-rollout v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/rollout)
+   Compiling codex-shell-escalation v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/shell-escalation)
+   Compiling codex-exec-server v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/exec-server)
+   Compiling codex-login v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/login)
+   Compiling codex-models-manager v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/models-manager)
+   Compiling codex-feedback v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/feedback)
+   Compiling codex-utils-plugins v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/utils/plugins)
+   Compiling codex-model-provider v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/model-provider)
+   Compiling codex-plugin v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/plugin)
+   Compiling codex-connectors v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/connectors)
+   Compiling codex-exec-server-test-support v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/exec-server/tests/support)
+   Compiling codex-rmcp-client v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/rmcp-client)
+   Compiling codex-tools v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/tools)
+   Compiling codex-app-server-protocol v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/app-server-protocol)
+   Compiling codex-mcp v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/codex-mcp)
+   Compiling codex-hooks v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/hooks)
+   Compiling codex-apply-patch v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/apply-patch)
+   Compiling codex-extension-api v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/extension-api)
+   Compiling codex-rollout-trace v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/rollout-trace)
+   Compiling codex-agent-graph-store v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/agent-graph-store)
+   Compiling codex-prompts v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/prompts)
+   Compiling codex-memories-read v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/memories/read)
+   Compiling codex-utils-audio v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/utils/audio)
+   Compiling codex-linux-sandbox v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/linux-sandbox)
+   Compiling codex-arg0 v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/arg0)
+   Compiling codex-home v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/codex-home)
+   Compiling codex-backend-client v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/backend-client)
+   Compiling codex-hepta-operations v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/hepta-operations)
+   Compiling codex-hepta-authbus v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/hepta-authbus)
+   Compiling codex-utils-cli v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/utils/cli)
+   Compiling codex-hepta-memory v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/hepta-memory)
+   Compiling codex-hepta-evidence v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/hepta-evidence)
+   Compiling codex-git-attribution v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/git-attribution)
+   Compiling codex-hepta-prompt-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/hepta-prompt)
+   Compiling codex-hepta-governance v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/hepta-governance)
+   Compiling codex-analytics v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/analytics)
+   Compiling codex-thread-store v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/thread-store)
+   Compiling codex-core-plugins v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/core-plugins)
+   Compiling codex-skills-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/skills)
+   Compiling codex-hepta-memory-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/hepta-memory)
+warning: associated function `new` is never used
+   --> ext/hepta-memory/src/cognitive/mod.rs:274:19
+    |
+273 | impl CognitiveExtension {
+    | ----------------------- associated function in this implementation
+274 |     pub(crate) fn new(runtime: CognitiveRuntime) -> Self {
+    |                   ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling codex-core v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/core)
+warning: `codex-hepta-memory-extension` (lib) generated 1 warning
+   Compiling codex-connectors-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/connectors)
+   Compiling codex-test-binary-support v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/test-binary-support)
+   Compiling codex-web-search-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/web-search)
+   Compiling codex-image-generation-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/image-generation)
+   Compiling core_test_support v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/core/tests/common)
+   Compiling codex-memories-write v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/memories/write)
+   Compiling codex-goal-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/goal)
+   Compiling codex-external-agent-migration v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/external-agent-migration)
+   Compiling codex-agent-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/agent)
+   Compiling codex-queue-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/queue)
+   Compiling codex-history-notes-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/history-notes)
+   Compiling codex-mcp-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/mcp)
+   Compiling codex-guardian-v2 v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/guardian-v2)
+   Compiling codex-chatgpt v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/chatgpt)
+   Compiling codex-cloud-config v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/cloud-config)
+   Compiling codex-app-server-transport v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/app-server-transport)
+   Compiling codex-memories-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/ext/memories)
+   Compiling app_test_support v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/app-server/tests/common)
+   Compiling codex-app-server v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/app-server)
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/app_installed.rs:30:18
+   |
+30 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/app_installed.rs:250:27
+    |
+250 |     fn get_info(&self) -> ServerInfo {
+    |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/app_installed.rs:251:9
+    |
+251 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/app_list.rs:46:18
+   |
+46 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/app_list.rs:1513:27
+     |
+1513 |     fn get_info(&self) -> ServerInfo {
+     |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/app_list.rs:1514:9
+     |
+1514 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+     |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/executor_mcp.rs:39:18
+   |
+39 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/executor_mcp.rs:1096:27
+     |
+1096 |     fn get_info(&self) -> ServerInfo {
+     |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/executor_mcp.rs:1097:9
+     |
+1097 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+     |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/mcp_resource.rs:57:18
+   |
+57 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_resource.rs:833:27
+    |
+833 |     fn get_info(&self) -> ServerInfo {
+    |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_resource.rs:834:24
+    |
+834 |         let mut info = ServerInfo::new(ServerCapabilities::builder().enable_resources().build())
+    |                        ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/mcp_server_elicitation.rs:67:18
+   |
+67 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_server_elicitation.rs:987:27
+    |
+987 |     fn get_info(&self) -> ServerInfo {
+    |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_server_elicitation.rs:988:9
+    |
+988 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/mcp_server_status.rs:45:18
+   |
+45 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_server_status.rs:823:27
+    |
+823 |     fn get_info(&self) -> ServerInfo {
+    |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_server_status.rs:824:9
+    |
+824 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build()).with_server_info(
+    |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_server_status.rs:857:27
+    |
+857 |     fn get_info(&self) -> ServerInfo {
+    |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_server_status.rs:858:9
+    |
+858 |         ServerInfo::new(
+    |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/mcp_tool.rs:69:18
+   |
+69 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/mcp_tool.rs:1262:27
+     |
+1262 |     fn get_info(&self) -> ServerInfo {
+     |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/mcp_tool.rs:1263:9
+     |
+1263 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+     |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/plugin_install.rs:46:18
+   |
+46 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/plugin_install.rs:2330:27
+     |
+2330 |     fn get_info(&self) -> ServerInfo {
+     |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/plugin_install.rs:2331:9
+     |
+2331 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+     |         ^^^^^^^^^^
+
+error: recipe `test` was terminated on line 89 by signal 15

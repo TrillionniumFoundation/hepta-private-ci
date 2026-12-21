@@ -7,6 +7,7 @@ use sha1::digest::Output;
 use codex_apply_patch::AppliedPatchChange;
 use codex_apply_patch::AppliedPatchDelta;
 use codex_apply_patch::AppliedPatchFileChange;
+use codex_utils_path_uri::PathConvention;
 use codex_utils_path_uri::PathUri;
 
 const ZERO_OID: &str = "0000000000000000000000000000000000000000";
@@ -320,9 +321,8 @@ impl TurnDiffTracker {
         self.rendered_diff_count
             .set(self.rendered_diff_count.get() + 1);
 
-        // Git diff paths always use `/`, even when the displayed target path is Windows-native.
-        let left_display = self.display_path(left_path).replace('\\', "/");
-        let right_display = self.display_path(right_path).replace('\\', "/");
+        let left_display = quote_git_path(&format!("a/{}", self.display_path(left_path)));
+        let right_display = quote_git_path(&format!("b/{}", self.display_path(right_path)));
         let left_oid = left_content.map_or_else(
             || ZERO_OID.to_string(),
             |content| git_blob_oid(content.as_bytes()),
@@ -332,7 +332,7 @@ impl TurnDiffTracker {
             |content| git_blob_oid(content.as_bytes()),
         );
 
-        let mut diff = format!("diff --git a/{left_display} b/{right_display}\n");
+        let mut diff = format!("diff --git {left_display} {right_display}\n");
         match (left_content, right_content) {
             (None, Some(_)) => diff.push_str(&format!("new file mode {REGULAR_FILE_MODE}\n")),
             (Some(_), None) => diff.push_str(&format!("deleted file mode {REGULAR_FILE_MODE}\n")),
@@ -343,12 +343,12 @@ impl TurnDiffTracker {
         diff.push_str(&format!("index {left_oid}..{right_oid}\n"));
 
         let old_header = if left_content.is_some() {
-            format!("a/{left_display}")
+            left_display
         } else {
             DEV_NULL.to_string()
         };
         let new_header = if right_content.is_some() {
-            format!("b/{right_display}")
+            right_display
         } else {
             DEV_NULL.to_string()
         };
@@ -376,12 +376,44 @@ impl TurnDiffTracker {
             .get(&path.environment_id)
             .and_then(|root| path.path.relative_path_from(root))
             .unwrap_or_else(|| path.path.inferred_native_path_string());
+        // Normalize native separators using the URI's convention, not the host's.
+        // POSIX backslashes and the opaque environment identifier retain their identity.
+        let display = match path.path.infer_path_convention() {
+            Some(PathConvention::Windows) => display.replace('\\', "/"),
+            Some(PathConvention::Posix) | None => display,
+        };
         if self.display_roots_by_environment.len() > 1 && !path.environment_id.is_empty() {
             format!("{}/{display}", path.environment_id)
         } else {
             display
         }
     }
+}
+
+/// Quote a complete Git path label without changing its filename characters.
+fn quote_git_path(path: &str) -> String {
+    if !path.chars().any(|character| {
+        character.is_whitespace() || character.is_ascii_control() || matches!(character, '"' | '\\')
+    }) {
+        return path.to_string();
+    }
+
+    let mut quoted = String::from("\"");
+    for character in path.chars() {
+        match character {
+            '"' => quoted.push_str("\\\""),
+            '\\' => quoted.push_str("\\\\"),
+            '\n' => quoted.push_str("\\n"),
+            '\r' => quoted.push_str("\\r"),
+            '\t' => quoted.push_str("\\t"),
+            character if character.is_ascii_control() => {
+                quoted.push_str(&format!("\\{:03o}", u32::from(character)));
+            }
+            character => quoted.push(character),
+        }
+    }
+    quoted.push('"');
+    quoted
 }
 
 fn git_blob_oid(data: &[u8]) -> String {

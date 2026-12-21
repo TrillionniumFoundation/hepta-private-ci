@@ -1,0 +1,211 @@
+{
+  "schema": "floor64-official-private-input-carrier.v1.contract",
+  "state": "STATIC_UNEXECUTED_ROOT_REVIEW_REQUIRED",
+  "author": "/root/torch_finalize_v3",
+  "independent_reviewer_and_dispatcher": "ROOT",
+  "request": "ndu-fixed-media-floor-probe-colab-v1",
+  "official_protocol": "--colab-private-inputs-v1",
+  "entry": {
+    "name": "floor64_cloud_entry.py",
+    "bytes": 15406,
+    "sha256": "15ad9fc60dcfd3948fb390d1fd64fc00a90b79239d23bc678de2bcc5a3623f9b",
+    "git_blob": "b3bdc965fee0c1e47ddc65ea49ec1354f6b5a5c8"
+  },
+  "scientific_source_unchanged": {
+    "name": "fixed_media_probe.py",
+    "bytes": 27930,
+    "sha256": "d7f00ca84263db8e9fd2d6870dacb90b0957ed8faf7a043b07b15004b2bb8fd5",
+    "git_blob": "e9a33fd9469559ee153770e63e253df973b48534"
+  },
+  "scientific_INPUT_unchanged": {
+    "name": "INPUT.json",
+    "bytes": 9182,
+    "sha256": "9f592281d5d9274f38e792717957053d97f640a8def6049a42779d5b59757ea7",
+    "git_blob": "d6995315098e94659e6dc958b2a77fc68f165e05"
+  },
+  "scientific_PROCESS_unchanged": {
+    "bytes": 4588,
+    "sha256": "5c556ae0b6a9e77309f6be04fbb393357b44e40a44016bddbfd45ba19d76529e",
+    "git_blob": "c933e75580888d3978575417a2e88903cd4cc372"
+  },
+  "scientific_author_DELIVERY": {
+    "bytes": 5257,
+    "sha256": "40fc479c6b3d116190ac7300e417025c7d1fbf488d59f6ecfd345bc39ca99ad8",
+    "git_blob": "5bf1ef39d201cfeae0100cda3ee2bfbe444263e3"
+  },
+  "scientific_independent_peer": {
+    "bytes": 2864,
+    "sha256": "78dea57f470cba33f663bdc1771f8306a2faf244c07ea4f794bf41b112fcab79",
+    "git_blob": "a7e8b7bda42d6968621028ec0c17789247d890bb"
+  },
+  "runtime_files": [
+    {
+      "name": "fixed_media_probe.py",
+      "bytes": 27930,
+      "sha256": "d7f00ca84263db8e9fd2d6870dacb90b0957ed8faf7a043b07b15004b2bb8fd5",
+      "git_blob": "e9a33fd9469559ee153770e63e253df973b48534"
+    },
+    {
+      "name": "INPUT.json",
+      "bytes": 9182,
+      "sha256": "9f592281d5d9274f38e792717957053d97f640a8def6049a42779d5b59757ea7",
+      "git_blob": "d6995315098e94659e6dc958b2a77fc68f165e05"
+    },
+    {
+      "name": "RATIONAL_AND_QUALITY.json",
+      "bytes": 1234701,
+      "sha256": "33023b3a10eb32ff15bbd02063f5612389be22920c46467a7c25feb6e42db5d8",
+      "git_blob": "03e118c64fdb68a0e392672ca1f313d9f0a10325"
+    },
+    {
+      "name": "RESULT.original.json",
+      "bytes": 8781,
+      "sha256": "af14d8a94611572df46a39ea8802ee14446ca6029c0fb010efb1015dc1a31f3f",
+      "git_blob": "15ffd5caac3e08cc78a5fca72d86539a72bae335"
+    },
+    {
+      "name": "ROOT_RECEPTION.json",
+      "bytes": 6812,
+      "sha256": "6a7b710f384486e47e19507262d75c65e2f9cc365639d0bece9435b13f15b785",
+      "git_blob": "42e44bf0795ce7676421c8d5e733faa2bffb031a"
+    },
+    {
+      "name": "RECEIVER_MANIFEST.json",
+      "bytes": 1160,
+      "sha256": "d6e9e7b9f5a17ed4c22a0e0b91d066800493c2af87242c239fda30fd9454803c",
+      "git_blob": "5b6d94e1af62f2a3d7c22cf50b27fc1370640c02"
+    },
+    {
+      "name": "ORIGINAL_FLOORS.json",
+      "bytes": 5042,
+      "sha256": "ccbb363e927a6c771618995072bc3577791f3097e1ef7e072ff5de5c4c5ad273",
+      "git_blob": "9f25a11a0e0d1a8afb095de0cc92a9ab815aa225"
+    }
+  ],
+  "runtime_consumed_file_count": 7,
+  "runtime_consumed_file_bytes": 1293608,
+  "required_environment": {
+    "HEPTA_PRIVATE_INPUT_ROOT": "absolute canonical regular directory named inputs",
+    "HEPTA_PRIVATE_INPUT_ATTESTATION": "absolute canonical regular file within sibling work directory",
+    "namespace": "inputs.parent == attestation.parent.parent; work=inputs.parent/work; no prior source output directory or flat aliases",
+    "attestation_bytes_cap": 4194304,
+    "attestation_content_hash_recorded": true,
+    "provider_readiness_or_job_identity_inferred_from_environment": false,
+    "entire_input_directory_must_equal_consumed_closure": false
+  },
+  "entry_call": {
+    "call_count": 1,
+    "call": "runpy.run_path(absolute_inputs/fixed_media_probe.py, run_name='__main__')",
+    "argv": [
+      "absolute_inputs/fixed_media_probe.py",
+      "--input",
+      "absolute_inputs/INPUT.json",
+      "--input-sha256",
+      "9f592281d5d9274f38e792717957053d97f640a8def6049a42779d5b59757ea7"
+    ],
+    "cwd": "canonical sibling work directory",
+    "source___file___preserved": true,
+    "source_BOOTS_not_overwritten": true,
+    "source_bytes_unchanged": true,
+    "source_import_or_execution_by_author": false
+  },
+  "runtime": {
+    "implementation": "Linux CPython3.10..3.14",
+    "third_party_dependencies": [],
+    "subprocesses": 0,
+    "threads_created": 0,
+    "network": 0,
+    "bytecode_writes_disabled": true,
+    "single_CPU": "choose minimum integer in actual os.sched_getaffinity(0), bind this process to it, verify exact singleton; no fixed CPU5 assumption"
+  },
+  "limits": {
+    "kernel_CPU_soft_seconds": 11,
+    "kernel_CPU_hard_seconds": 12,
+    "kernel_CPU_scope": "whole current process including interpreter startup, wrapper, source and copies",
+    "RLIMIT_AS_bytes": 536870912,
+    "RLIMIT_FSIZE_bytes": 4194304,
+    "all_limits_only_lowered": true,
+    "source_work_CPU_seconds": 8,
+    "source_work_wall_seconds": 12,
+    "source_publication_CPU_seconds": 10,
+    "source_publication_wall_seconds": 18,
+    "source_limit_values_and_own_clocks_unchanged": true,
+    "wrapper_total_cooperative_CPU_seconds": 11,
+    "wrapper_total_cooperative_wall_seconds": 24,
+    "wrapper_admission_wall_seconds": 4,
+    "publication_additional_wall_allowance_over_source_total_seconds": 6,
+    "wall_timer_semantics": "Wrapper arms remaining time from its original BOOT_WALL; original source subsequently arms its own18-second deadline from its own BOOT_WALL. On return wrapper restores its own handler and remaining original24-second deadline. Wrapper24 is an acceptance/cooperative envelope, not a proof of whole-entry hard wall preemption while source overwrites ITIMER_REAL.",
+    "runpy_loader_latency_not_assumed_zero": true,
+    "official_outer_watchdog_required": true,
+    "official_outer_watchdog_max_seconds": 60,
+    "hard_CPU_limit_never_raised_after_source": true,
+    "wrapper_read_bytes_cap": 25165824,
+    "source_original_read_bytes_cap": 16777216,
+    "original_reports_each_bytes_cap": 4194304,
+    "copied_reports_each_bytes_cap": 4194304,
+    "carrier_bytes_cap": 65536,
+    "three_flat_artifacts_total_bytes_cap": 8454144,
+    "original_report_directory_plus_flat_artifacts_bytes_cap": 16842752
+  },
+  "artifact_flags_order": [
+    "FLOOR_CARRIER.json",
+    "FLOOR_OUTCOME.json",
+    "FLOOR_MANIFEST.json"
+  ],
+  "artifacts": [
+    {
+      "name": "FLOOR_CARRIER.json",
+      "kind": "new bounded transport receipt",
+      "max_bytes": 65536
+    },
+    {
+      "name": "FLOOR_OUTCOME.json",
+      "kind": "exact original work/fixed_media_floor_probe_v1/OUTCOME.json bytes",
+      "max_bytes": 4194304
+    },
+    {
+      "name": "FLOOR_MANIFEST.json",
+      "kind": "exact original work/fixed_media_floor_probe_v1/MANIFEST.json bytes; original OUTCOME name retained",
+      "max_bytes": 4194304
+    }
+  ],
+  "success": {
+    "requires_original_SystemExit": 0,
+    "requires_original_complete_normal_manifest": true,
+    "manifest_source_INPUT_and_OUTCOME_identity_links_checked": true,
+    "copied_original_files": 2,
+    "carrier_files": 1,
+    "no_case_or_score_or_scientific_bool_recomputed": true,
+    "normal_external_exit_and_full_artifact_byte_reception_still_required": true
+  },
+  "failure": {
+    "original_nonzero_SystemExit_preserved": true,
+    "unexpected_exception_not_reported_as_source_SystemExit": true,
+    "only_actual_existing_source_reports_copied": true,
+    "no_missing_OUTCOME_or_MANIFEST_synthesized": true,
+    "only_source_entered_admitted_namespace_may_supply_prefix": true,
+    "pre_admission_old_output_directory_not_copied": true,
+    "failure_after_deadline_or_hard_kill_may_prevent_carrier": true,
+    "fixed_artifact_collection_may_report_missing_files_on_early_failure": true,
+    "ROOT_must_keep_external_nonzero_and_available_prefix_without_claiming_all3": true,
+    "no_retry_replay_or_same_namespace_reuse": true
+  },
+  "binding": {
+    "official_plan_and_execution_by_ROOT_only": true,
+    "actual_provider_profile": null,
+    "actual_request_digest": null,
+    "actual_job": null,
+    "ROOT_must_verify_official_adapter_artifact_total_and_watchdog_compatibility": true,
+    "protocol_environment_contract_provenance": "ROOT normal read of current official adapter, relayed in task; not a new T H observation",
+    "old_UNKNOWN_job_state_not_changed": true
+  },
+  "author_execution": {
+    "source": 0,
+    "wrapper": 0,
+    "imports_AST_compile": 0,
+    "H": 0,
+    "model_solver_codec": 0,
+    "Git_ref": 0
+  },
+  "local_materialized": false
+}

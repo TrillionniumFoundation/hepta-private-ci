@@ -1,0 +1,225 @@
+{
+  "schema": "hepta-v8-ci-discovery-v1",
+  "default_branch_search_only": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "results": [
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/scripts/ENTRYPOINTS.md",
+          "path": "scripts/ENTRYPOINTS.md",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/scripts/ENTRYPOINTS.md",
+          "display_title": "scripts/ENTRYPOINTS.md",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "| `scripts/hepta-cns.py` | `active` | CI | `.github/workflows/hepta-audit-remediation.yml`, `.github/workflows/hepta-cns-embodiment.yml`, `.github/workflows/hepta-deployment-handoff.yml`, `.github/workflows/hepta-development-docs.yml`, `.github/workflows/hepta-implementation-readiness.yml` |\n| `scripts/test_hepta_ci_v8.py` | `active` | CI | `.github/workflows/hepta-consolidated-source.yml` |\n| `scripts/test_verify_cargo_lock.py` | `active` | CI | `.github/workflows/hepta-converged-learning.yml`, `.github/workflows/hepta-lane-d-semantic-conformance.yml`, `.github/workflows/hepta-ndu-recursion.yml` |",
+              "matches": [
+                {
+                  "text": "hepta_ci_v8.py",
+                  "indices": [
+                    309,
+                    323
+                  ]
+                }
+              ]
+            },
+            {
+              "property": "content",
+              "fragment": "| `scripts/test_hepta_gap_closure.py` | `candidate-archive` | manual/indirect | — |\n| `scripts/hepta_ci_v8.py` | `active` | CI | `.github/workflows/hepta-consolidated-source.yml` |\n| `scripts/pyproject.toml` | `candidate-archive` | manual/indirect | — |",
+              "matches": [
+                {
+                  "text": "hepta_ci_v8.py",
+                  "indices": [
+                    97,
+                    111
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/scripts/ENTRYPOINTS.json",
+          "path": "scripts/ENTRYPOINTS.json",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/scripts/ENTRYPOINTS.json",
+          "display_title": "scripts/ENTRYPOINTS.json",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "    {\n      \"script\": \"scripts/test_hepta_ci_v8.py\",\n      \"callers\": [",
+              "matches": [
+                {
+                  "text": "hepta_ci_v8.py",
+                  "indices": [
+                    36,
+                    50
+                  ]
+                }
+              ]
+            },
+            {
+              "property": "content",
+              "fragment": "    {\n      \"script\": \"scripts/hepta_ci_v8.py\",\n      \"callers\": [",
+              "matches": [
+                {
+                  "text": "hepta_ci_v8.py",
+                  "indices": [
+                    31,
+                    45
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/scripts/test_hepta_consolidated_scope.py",
+          "path": "scripts/test_hepta_consolidated_scope.py",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/scripts/test_hepta_consolidated_scope.py",
+          "display_title": "scripts/test_hepta_consolidated_scope.py",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "            \"codex-rs/rust-toolchain.toml\",\n            \"rust-toolchain.toml\",\n            \"justfile\",\n            \"scripts/hepta_ci_v8.py\",\n            \".github/workflows/hepta-consolidated-source.yml\",\n        ):\n            with self.subTest(path=path):",
+              "matches": [
+                {
+                  "text": "hepta_ci_v8.py",
+                  "indices": [
+                    124,
+                    138
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/.github/workflows/blocking-ci.yml",
+          "path": ".github/workflows/blocking-ci.yml",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/.github/workflows/blocking-ci.yml",
+          "display_title": ".github/workflows/blocking-ci.yml",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "        env:\n          CODEX_REPO_ROOT: ${{ github.workspace }}\n          PYTHONPATH: scripts\n        run: python3 scripts/hepta_ci_v8.py\n\n      - name: Test this shard of the exact affected owners and reverse consumers\n        env:",
+              "matches": [
+                {
+                  "text": "hepta_ci_v8.py",
+                  "indices": [
+                    123,
+                    137
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/.github/workflows/hepta-gap-agentd-process.yml",
+          "path": ".github/workflows/hepta-gap-agentd-process.yml",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/.github/workflows/hepta-gap-agentd-process.yml",
+          "display_title": ".github/workflows/hepta-gap-agentd-process.yml",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "        env:\n          CODEX_REPO_ROOT: ${{ github.workspace }}\n          PYTHONPATH: scripts\n        run: python3 scripts/hepta_ci_v8.py\n      - name: Exercise owner and lifecycle libraries\n        if: steps.execution.outputs.run_native == 'true'\n        working-directory: codex-rs",
+              "matches": [
+                {
+                  "text": "hepta_ci_v8.py",
+                  "indices": [
+                    123,
+                    137
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/.github/workflows/hepta-consolidated-source.yml",
+          "path": ".github/workflows/hepta-consolidated-source.yml",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/.github/workflows/hepta-consolidated-source.yml",
+          "display_title": ".github/workflows/hepta-consolidated-source.yml",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "            codex-rs/rust-toolchain codex-rs/rust-toolchain.toml \\\n            justfile codex-rs/justfile scripts/hepta_ci_v8.py scripts/hepta_ci_exec.py \\\n            .github/workflows/hepta-consolidated-source.yml; then",
+              "matches": [
+                {
+                  "text": "hepta_ci_v8.py",
+                  "indices": [
+                    114,
+                    128
+                  ]
+                }
+              ]
+            },
+            {
+              "property": "content",
+              "fragment": "          PYTHONPATH: scripts\n        run: python3 scripts/hepta_ci_v8.py\n      - name: Run the complete workspace suite after shared core changes",
+              "matches": [
+                {
+                  "text": "hepta_ci_v8.py",
+                  "indices": [
+                    59,
+                    73
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/.github/workflows/hepta-knowledge-graph-qualification.yml",
+          "path": ".github/workflows/hepta-knowledge-graph-qualification.yml",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/.github/workflows/hepta-knowledge-graph-qualification.yml",
+          "display_title": ".github/workflows/hepta-knowledge-graph-qualification.yml",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "        env:\n          CODEX_REPO_ROOT: ${{ github.workspace }}\n          PYTHONPATH: scripts\n        run: python3 scripts/hepta_ci_v8.py\n\n      - name: Test canonical KG kernel\n        working-directory: codex-rs",
+              "matches": [
+                {
+                  "text": "hepta_ci_v8.py",
+                  "indices": [
+                    123,
+                    137
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/.github/workflows/hepta-architecture-convergence.yml",
+          "path": ".github/workflows/hepta-architecture-convergence.yml",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/.github/workflows/hepta-architecture-convergence.yml",
+          "display_title": ".github/workflows/hepta-architecture-convergence.yml",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "        env:\n          CODEX_REPO_ROOT: ${{ github.workspace }}\n          PYTHONPATH: scripts\n        run: python3 scripts/hepta_ci_v8.py\n      - name: Verify Cargo lock resolution and print exact resolver drift\n        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'\n        working-directory: codex-rs",
+              "matches": [
+                {
+                  "text": "hepta_ci_v8.py",
+                  "indices": [
+                    123,
+                    137
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "isError": false
+  },
+  "fixed_source_followup": "All three cited workflows subsequently retrieved by exact 9b849 tree blob and bounded displayed context. Search result text by itself receives no fixed snapshot semantic credit.",
+  "claimed_current_main_audit_transfer": false
+}

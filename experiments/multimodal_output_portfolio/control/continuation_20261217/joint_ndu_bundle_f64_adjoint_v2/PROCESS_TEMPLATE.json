@@ -1,0 +1,163 @@
+{
+  "schema": "actual-joint-f32-primal-f64-adjoint-root-process-template.v2",
+  "prepared_only": true,
+  "dispatchable": false,
+  "reason_not_concrete": "ROOT must choose a currently admitted single CPU and freeze the resulting concrete INPUT; author performs no execution.",
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2",
+  "source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2/source",
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2/actual_one",
+  "template_INPUT": {
+    "bytes": 34836,
+    "sha256": "c756ad23a31b6ef631004b19dd72e1625b76d1f5da45304d96004fc1005b8d49",
+    "git_blob": "8fde4c22d8ddc107c73fe5ec9ecb40493b578fb1"
+  },
+  "source_closure": {
+    "bytes": 6724,
+    "sha256": "d93b5643442680d53dddf1588b94d1e92a3175876e904da98beed224e7a3eade",
+    "git_blob": "22b40abef2409df0298475fdbc916dbd6aa2a1d9"
+  },
+  "fixed_menu": {
+    "bytes": 7450,
+    "sha256": "d816225e2b724db55a578701ffa828e8cd2a8f21511673d008d53121c5d43e7a",
+    "git_blob": "4b3a322910368b05d7c4fc982f11f35a2791b329"
+  },
+  "work_budget": {
+    "bytes": 5911,
+    "sha256": "dd75aa59bb3ad6d636edc730e25c04502c0b2a7a0f5db6f5f78793e4bbd01963",
+    "git_blob": "be549dbdd7a2963dbfb9bec9f1c79f640023c6e9"
+  },
+  "only_permitted_concrete_INPUT_changes": {
+    "execution_binding_complete": {
+      "before": false,
+      "after": true
+    },
+    "runtime.affinity": {
+      "before": [],
+      "after": "one ROOT-validated allowed CPU integer"
+    }
+  },
+  "forbidden_changes": [
+    "source bytes",
+    "data identities",
+    "context/direction/VJP/graph menu",
+    "tolerances",
+    "profile",
+    "checkpoint or origin",
+    "actual quality thresholds",
+    "work/time/memory limits",
+    "unexecuted prior job identity"
+  ],
+  "concrete_binding_steps": [
+    "ROOT reads and accepts full source/peer/budget; keeps old unknown jobs distinct.",
+    "ROOT validates current exact CPython/Torch virtual environment and legal one-CPU real-cgroup carrier.",
+    "ROOT materializes the eleven exact source files and three immutable JSON copies in this new inputs directory: ROOT_RECEPTION.original.json, JOINT_V1_ARTIFACT_MANIFEST.original.json, JOINT_V1_INDEPENDENT_RECEPTION.original.json. The other91 fixed files stay read-only; receiver MANIFEST.json uses the already approved one-path correction, not the missing ARTIFACT_MANIFEST.json.",
+    "ROOT checks all105 unique source/data pins and the complete source closure; no source/model/codec import in staging. The eight ZIPs alone exceed8MiB; do not reuse the small Colab private-input profile.",
+    "ROOT writes INPUT.json with only the two permitted field changes, freezes bytes/SHA/Git, and obtains concrete metadata peer.",
+    "ROOT independently creates one fresh systemd/task identity, one cgroup, output directory absent, and performs exactly one approved functional launch.",
+    "ROOT receives original terminal/stdout/stderr and all actual manifest-listed bytes, including complete prefix on failure. No automatic rerun or timeout extension."
+  ],
+  "python_executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+  "argv_template": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2/source/run_joint_functional.py",
+    "--input",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2/INPUT.json",
+    "--input-sha256",
+    "<ROOT_FROZEN_CONCRETE_INPUT_SHA256>"
+  ],
+  "source_identity": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2/source/run_joint_functional.py",
+    "bytes": 21132,
+    "sha256": "7ef0f0665c0a6a063ff76cc2d6048a4db2c1f514b1d4b5647e7b414559b2617d",
+    "git_blob": "142a5a616441610d82ebe39ea0aedce77f5f5180",
+    "origin": "normal_immutable_git_pending_root_stage"
+  },
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "carrier": {
+    "user": "existing normal task owner",
+    "one_process_only": true,
+    "real_cgroup_v2": true,
+    "memory_max": 1073741824,
+    "memory_swap_max": 0,
+    "cpu_quota_percent": 100,
+    "CPUAffinity": "same one integer as concrete INPUT",
+    "Nice": 15,
+    "RuntimeMaxSec": 260,
+    "RLIMIT_AS": "infinity; physical memory enforced by cgroup",
+    "source_RLIMIT_CPU": [
+      189,
+      190
+    ]
+  },
+  "success": {
+    "native_terminal_exit_code": 0,
+    "source_stdout_status": "COMPLETE_F32_PRIMAL_F64_ADJOINT_FUNCTIONAL",
+    "result_menu_completed": true,
+    "result_functional_passed": true,
+    "manifest_publication_complete": true,
+    "unchanged_checkpoint_required": true,
+    "thetaF": null,
+    "training_arms": 0,
+    "original_16_complete_forward_containers_match": true,
+    "native_complete_parameter_gradient_dtype": "float64 continuous-lift",
+    "old_F32_13_failures_reclassified": false
+  },
+  "complete_functional_mismatch": {
+    "exit_code": 1,
+    "status": "COMPLETE_MENU_FUNCTIONAL_MISMATCH",
+    "all_numerical_rows_preserved": true,
+    "tolerance_change_allowed": false
+  },
+  "incomplete": {
+    "exit_code": 1,
+    "original_error_or_limit": true,
+    "original_available_prefix_sealed": true,
+    "no_synthesized_missing_test_records": true,
+    "external_hard_kill_or_missing_outputs_not_normalized": true
+  },
+  "output_delivery": {
+    "directory": "actual_one",
+    "transport": "ROOT selects normal complete-file transport within declared 72MiB report bound; no old Colab private 8MiB substitution",
+    "failure_stdout_stderr_and_original_terminal_preserved": true,
+    "original_sources_and_all_prior_results_unchanged": true,
+    "precision_diagnostics": "96 actual policy_b F64 five-word records with finite F32 export or explicit export failure; up to768 canonical node cotangent records; no independent-JVP replacement of native projections"
+  },
+  "author_actions": {
+    "source_writing": true,
+    "text_metadata_hash_diff": true,
+    "immutable_Git_blob_create_fullfetch": true,
+    "science_execution": false,
+    "H_calls": false,
+    "model_or_codec_execution": false,
+    "AST_compile_import": false,
+    "Git_ref_write": false
+  },
+  "original_science": {
+    "manifest": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2/inputs/JOINT_V1_ARTIFACT_MANIFEST.original.json",
+      "bytes": 4988,
+      "sha256": "4e1803cc9eb70315679617c07af71be6aa7d60d0955a984f039922f413904a97",
+      "git_blob": "1c943055d8fb5d80fa7f149295a777127c8656a9",
+      "origin_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-ndu-bundle-functional-v1/actual_one/ARTIFACT_MANIFEST.json",
+      "origin": "normal_Git_and_ROOT_full_native_reception"
+    },
+    "independent_receiver": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2/inputs/JOINT_V1_INDEPENDENT_RECEPTION.original.json",
+      "bytes": 6470,
+      "sha256": "ba3102aeba4191976dc875addbbdaaa595bec1eb00838d634830286d87d49840",
+      "git_blob": "32722d460ce411e578d3f9c0005643994b941749",
+      "origin": "normal_Git_ROOT_complete_binary_reception; materialize exact immutable JSON into new inputs"
+    },
+    "complete_mismatch_exit": 1,
+    "not_replayed": true
+  }
+}

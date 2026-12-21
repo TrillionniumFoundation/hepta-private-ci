@@ -1,0 +1,1285 @@
+{
+  "schema": "hepta-b47-retained-reading-snapshot-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "range_plan_git": "894e9479e2d20ca67cdf9fc5c28a6282a7b516a7",
+  "notes": [
+    {
+      "path": "codex-rs/ext/hepta-governance/src/admission.rs",
+      "bytes": 3408,
+      "sha256": "997e195e5d4fba562f8d65e1032fa8ed96a7ac4a97c2bb139abb87d2f6cca6ba",
+      "git_blob": "11dd179524758623f3c4c1982ddcc59f01aad9b5",
+      "lines": 92,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r001"
+      ],
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "semantic_summary_zh": "启用后将工具输入转换成带bootstrap policy的NotEvaluated记录；先durable append Admission，Inserted才记录本进程attempt所有权，AlreadyPresent走replay/shadow。Authorization交另一模块核对。disabled直接Allow，存储/锁/冲突经既有shadow/enforce错误策略处理。",
+      "key_ranges": [
+        [
+          15,
+          45
+        ],
+        [
+          48,
+          90
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实ToolPolicy入口→HeptaEvidenceStore决策记录→进程内attempt claim；不执行NDU评分或模型参数更新。",
+      "limitations": "92行全读；没有执行工具、存储或错误复现。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/authorization.rs",
+      "bytes": 3853,
+      "sha256": "f844378886db5f87a82a0bd3ec93ef3a238ebf8eee0246cc61bd6dd763b8eeb3",
+      "git_blob": "632380985451e6ce0cb100d9c00fde8b2bc26dfa",
+      "lines": 101,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r002"
+      ],
+      "read_ranges": [
+        [
+          1,
+          101
+        ]
+      ],
+      "semantic_summary_zh": "最终授权要求当前attempt拥有admission claim、durable admission存在且尚无authorization/receipt；再核动作身份、phase、mode、policy和NotEvaluated，追加Authorization。重复记录走replay边界，Shadow仅按显式模式降级；未把凭证存在当实际handler成功。",
+      "key_ranges": [
+        [
+          14,
+          43
+        ],
+        [
+          44,
+          87
+        ],
+        [
+          89,
+          99
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "Admission→当前attempt owner→durable evidence→Authorization消费链；属于工具治理，不是输出组合优化器。",
+      "limitations": "101行全读；仅普通合同阅读，未构造绕过/重放。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/binding.rs",
+      "bytes": 5533,
+      "sha256": "a36eb7df5326ccbdffa0f0a87ef87603dc6f68ab04a0643e79800fc640a03ea0",
+      "git_blob": "838ebe3fd7c799072108e89c7d125539d8aabb5c",
+      "lines": 140,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r003"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ]
+      ],
+      "semantic_summary_zh": "建立tool-call身份、类型前缀payload摘要与固定bootstrap policy。same_action_identity比身份字段；终端匹配schema/thread/turn/call/tool/source。NotEvaluated明确映射Allow，实际policy内容仅payload/evidence integrity。授权后Aborted映射Indeterminate，handler_completed只保留reported_success。",
+      "key_ranges": [
+        [
+          18,
+          44
+        ],
+        [
+          61,
+          99
+        ],
+        [
+          102,
+          140
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "工具协议→typed action/evidence/handler outcome；没有数值utility、encoder或Hepta neuron计算。",
+      "limitations": "140行全读；摘要仅既有完整性接口，未分析密码算法强度或构造攻击；payload/authorization可变化语义待既有测试核对。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/install.rs",
+      "bytes": 7504,
+      "sha256": "cf6d3c4a9ef255a6d0ca4a33599723aab4bbcfd8819d805776264c629664988b",
+      "git_blob": "0da31484b586464a9718b74c27b5aad46be9e779",
+      "lines": 226,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r004",
+        "b47r005"
+      ],
+      "read_ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          201,
+          226
+        ]
+      ],
+      "semantic_summary_zh": "线程开始按feature初始化GovernanceState，经OnceCell打开共享evidence store；缺state在Enforce报错、Shadow显式记录并允许。install默认Shadow，显式模式API供治理oracle验收前后切换。一个extension同时注册thread lifecycle、tool policy、model provider policy；可选terminal observations只是memory-only只读handle，不赋予持久化或训练权利。",
+      "key_ranges": [
+        [
+          30,
+          55
+        ],
+        [
+          72,
+          131
+        ],
+        [
+          135,
+          185
+        ],
+        [
+          197,
+          226
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "已存在实际extension registry接线到工具和provider治理；并未安装NDU optimizer/encoder数值consumer。",
+      "limitations": "226行全读；不改模式、权限或资格，不执行extension。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/lib.rs",
+      "bytes": 1032,
+      "sha256": "4d87987c4ed7e0e51cc5f0d38ade673cad88922a21b1a01d33294c951f028a3c",
+      "git_blob": "7310841b91710adf0e5bb07c3e938cbf6d811c22",
+      "lines": 42,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r006"
+      ],
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "semantic_summary_zh": "crate禁止unsafe并完整声明admission/authorization/provider/terminal模块，导出三种安装入口及只读terminal observation类型；三个测试模块在cfg(test)接上。",
+      "key_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "模块与public API能进入真实extension registry；不是数值Hepta cell入口。",
+      "limitations": "42行全读；只核声明/导出，不声称crate构建通过。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/provider_binding.rs",
+      "bytes": 6476,
+      "sha256": "19dacb386a126d8ded2923b57a3f351346f6b63aa04c200ff6e1988f1eec3d3d",
+      "git_blob": "b212f44bfe0bb9276a837470c31b8eac75226036",
+      "lines": 152,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r007"
+      ],
+      "read_ranges": [
+        [
+          1,
+          152
+        ]
+      ],
+      "semantic_summary_zh": "把API invocation转换成contract：schema、非空attempt/request/thread/turn/provider/model、store scope及ephemeral双摘要成对要求；绑定config/endpoint/logical/wire语义和generate等。Completed/Unary/Rejected/NotDispatched/Indeterminate保持typed终态，reason限制为稳定secret-free标识。",
+      "key_ranges": [
+        [
+          15,
+          94
+        ],
+        [
+          96,
+          151
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "ModelClient request boundary→ProviderInvocationIntent/typed evidence；只承载请求身份与摘要，model字符串不是数值weights。",
+      "limitations": "152行全读；只审接口一致性与终态边界，未访问凭据或研究摘要算法。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/provider_error.rs",
+      "bytes": 1508,
+      "sha256": "2d0672c5e2586503092d38a51519e6b6f5865c6b1eedc7a813da1de16ff0df6c",
+      "git_blob": "c797bf7cb1822a747083ebfee69f793cb9016d34",
+      "lines": 40,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r008"
+      ],
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "semantic_summary_zh": "将EvidenceError映射为稳定provider reason_code；原detail用于内部warn，面向decision的消息只说明无法取得authoritative intent。错误保留typed policy wrapper。",
+      "key_ranges": [
+        [
+          5,
+          39
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "evidence write failure→ProviderPolicyDecision::Block/ModelProviderPolicyError，未抹成已执行或已完成。",
+      "limitations": "40行全读；未触发错误/凭据输出。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/provider_lease.rs",
+      "bytes": 2953,
+      "sha256": "357273bc4eadf292b2f3150e91e565733bf0548e119ac5241246ad818510542c",
+      "git_blob": "f72aed4a65bbd9702f277417945301335a851653",
+      "lines": 84,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r009"
+      ],
+      "read_ranges": [
+        [
+          1,
+          84
+        ]
+      ],
+      "semantic_summary_zh": "durable Allow携带唯一Box attempt lease；finish消耗self，把API terminal转换成receipt并追加。Inserted/AlreadyPresent接受，Enforce写失败返回Err，Shadow只warn。独立detached shadow lease明确不做durable finish。",
+      "key_ranges": [
+        [
+          16,
+          55
+        ],
+        [
+          58,
+          84
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "已获得intent的provider终态→evidence receipt；lease本身不执行模型且没有自动Drop终态保证，调用者必须按原合同finish。",
+      "limitations": "84行全读；保持未知终态边界，没有把缺Drop推成已复现产品缺陷。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/provider_policy_tests.rs",
+      "bytes": 20179,
+      "sha256": "3133a4c1d494ca4698f6001b216f3ed74696b24d2d8c524ebe0487d1087a09d2",
+      "git_blob": "13302cf06c10dc3caf8370d4e241013882f28c1f",
+      "lines": 626,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r010",
+        "b47r011",
+        "b47r012",
+        "b47r013"
+      ],
+      "read_ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          201,
+          400
+        ],
+        [
+          401,
+          600
+        ],
+        [
+          601,
+          626
+        ]
+      ],
+      "semantic_summary_zh": "原测试使用临时真实evidence store但provider/model均fixture；验证ephemeral双摘要、安装三contributor、intent与终态映射、并发唯一owner、pending/completed/indeterminate禁止fresh自动重试、明确NotDispatched才可重新claim。Shadow exact replay的detached finish不能终结旧pending；非法terminal reason仍pending。",
+      "key_ranges": [
+        [
+          99,
+          229
+        ],
+        [
+          246,
+          357
+        ],
+        [
+          359,
+          502
+        ],
+        [
+          504,
+          626
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "治理provider接口的普通合同回归源码；不涉及实际model forward或encoder训练。",
+      "limitations": "626行全读；本批0运行，未执行既有重放/错误测试。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/provider_policy.rs",
+      "bytes": 7561,
+      "sha256": "6e8033892167e50ace68946786cc388123fa8262831af5266fd5d034065fd452",
+      "git_blob": "2dec0253ccff32c16a9c0c2cb36f1795ec8ba795",
+      "lines": 179,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r014"
+      ],
+      "read_ranges": [
+        [
+          1,
+          179
+        ]
+      ],
+      "semantic_summary_zh": "begin_provider先统一核ephemeral成对及disabled规则，再转intent。Shadow只观察append并给detached replay lease；Enforce走durable claim并区分exact replay、binding pending/completed/indeterminate，全部保持阻止自动重复操作。无state按mode处理；不把shadow观察升级为已durable结算。",
+      "key_ranges": [
+        [
+          23,
+          68
+        ],
+        [
+          69,
+          123
+        ],
+        [
+          126,
+          179
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "实际provider policy hook→durable invocation intent/lease→terminal evidence；这是真调用治理层，仍无NDU数值决策。",
+      "limitations": "179行全读；未改mode、owner或校验，也未做绕过/故障执行。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/state.rs",
+      "bytes": 9526,
+      "sha256": "0998d92edac4b071958dc706cdfca0ebdf0a75f9be2b153d376b0ac70310d18d",
+      "git_blob": "6626884b4f17953e40903c14dd19d736dd4513eb",
+      "lines": 284,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r015",
+        "b47r016"
+      ],
+      "read_ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          201,
+          284
+        ]
+      ],
+      "semantic_summary_zh": "owned map只是进程内执行witness，SQLite才是决策/receipt权威；按精确attempt释放，不清别的owner。blocked replay另记tuple防止其终态结算旧action。Enforce terminal storage failure显式保留claim与durable pending，Shadow按观察模式释放本进程claim并warn。",
+      "key_ranges": [
+        [
+          13,
+          114
+        ],
+        [
+          116,
+          174
+        ],
+        [
+          176,
+          284
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "工具admission/authorization/terminal共用状态桥；保持pending/indeterminate，不提供训练权重或科学调度结算。",
+      "limitations": "284行全读；只核普通生命周期/接口，不运行replay或错误路径。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/terminal_observation_tests.rs",
+      "bytes": 13603,
+      "sha256": "5033197b5006a334b823ce47e43ad2ec27466aa50fd989eefbc779a641e27852",
+      "git_blob": "99d0f3b9cbc80b1f0793e327f1bd1be32bb95805",
+      "lines": 412,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r017",
+        "b47r018",
+        "b47r019"
+      ],
+      "read_ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          201,
+          400
+        ],
+        [
+          401,
+          412
+        ]
+      ],
+      "semantic_summary_zh": "真实registry与临时state/evidence fixture中，Counter返回不同bounded material元数据；断言仅原插入owner可发布观察，replay/重排/既存receipt不得绑定后来的material。明确admission原payload与authorization最终payload可不同。区分NoMaterial/Unsupported/Oversize，concurrent terminal仅实际insert receipt得到witness。",
+      "key_ranges": [
+        [
+          32,
+          166
+        ],
+        [
+          180,
+          284
+        ],
+        [
+          286,
+          412
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "工具终态material→只读observation metadata的源级回归，authority始终DenyAll；不是raw模型结果或训练样本回归。",
+      "limitations": "412行全读；没有执行Counter、数据库或故障/并发重现。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/terminal_observation.rs",
+      "bytes": 9838,
+      "sha256": "c3fc88813f96246e80a35919e8b4bbb5d606290e12071052235a64a1d4c10f90",
+      "git_blob": "9f24bbaadc3a5e0510c7b0ab24a136d730543b8a",
+      "lines": 268,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r020",
+        "b47r021"
+      ],
+      "read_ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          201,
+          268
+        ]
+      ],
+      "semantic_summary_zh": "可选memory-only单槽观察保留receipt、bounded projection摘要和byte count，不保留result bytes/dataset/training权限；私有构造且authority永为DenyAll。仅精确owner的本次Inserted receipt、随后同值readback可绑定material；bounded identity和16KiB序列化限制失败不改变原terminal结果，按receipt seq更新latest。",
+      "key_ranges": [
+        [
+          21,
+          101
+        ],
+        [
+          103,
+          180
+        ],
+        [
+          181,
+          268
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实ToolOutput的bounded canonical projection→当前attempt只读metadata视图；不能直接喂入encoder或NDU训练，持久化/训练consumer仍需另行显式授权与内容通道。",
+      "limitations": "268行全读；仅既有摘要完整性使用，不研究密码学；没有新增权利或执行工具。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/terminal.rs",
+      "bytes": 4872,
+      "sha256": "24d8166ff623908fd792f8fc665edac7fbcedd2533e6eb21147d8e0469377c5f",
+      "git_blob": "4b2f737b7f99134e3d3dcddf1a9ec5a56b789124",
+      "lines": 127,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r022"
+      ],
+      "read_ranges": [
+        [
+          1,
+          127
+        ]
+      ],
+      "semantic_summary_zh": "只由精确owner读取admission/authorization后构造receipt；blocked replay先消费自己的标识但不结算原action。已有receipt仅释放本attempt责任，不能产生新material witness；只有append Inserted返回Some(receipt)，AlreadyPresent为None，未知写结果按mode保留原边界。",
+      "key_ranges": [
+        [
+          21,
+          58
+        ],
+        [
+          59,
+          102
+        ],
+        [
+          103,
+          125
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "tool terminal callback→durable receipt→可选observation的insert witness，明确不是返回body/handler成功证明。",
+      "limitations": "127行全读；未执行并发/重放/故障复现。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/src/tests.rs",
+      "bytes": 20067,
+      "sha256": "a6e0608630c47613b9180ec709b3fe3ee86bdbbfa70c91bcd75e4e0c35a898f1",
+      "git_blob": "6d627a8c05a1e4a4db55e4af13c16f2b2cda59cb",
+      "lines": 608,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r023",
+        "b47r024",
+        "b47r025",
+        "b47r026"
+      ],
+      "read_ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          201,
+          400
+        ],
+        [
+          401,
+          600
+        ],
+        [
+          601,
+          608
+        ]
+      ],
+      "semantic_summary_zh": "源级测试保留tool effective payload与code-mode身份，明确NotEvaluated而非风险算法评价。冷启动pending不自动重放，replay terminal不消费原claim，授权后cancel归Indeterminate；不可用/feature-off/missing-state按既有Enforce/Shadow合同。调用为typed fixture/evidence而非执行示例payload命令。",
+      "key_ranges": [
+        [
+          43,
+          166
+        ],
+        [
+          168,
+          408
+        ],
+        [
+          410,
+          608
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "工具治理的真实SQLite fixture与mode/owner边界回归源码；不生成NDU或encoder数值证据。",
+      "limitations": "608行全读；未运行测试，不执行payload字符串或构造攻击流程。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/hepta.rs",
+      "bytes": 6381,
+      "sha256": "8be7fe1b05361f3ff3ed52c93437ccb623360c835064cef39d35c0d09ba63a12",
+      "git_blob": "b37e12861c824d701a3631f070bba87da069d2be",
+      "lines": 187,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r027"
+      ],
+      "read_ranges": [
+        [
+          1,
+          187
+        ]
+      ],
+      "semantic_summary_zh": "只公开governance/provider两个evidence家族及summary计数、精确typed historical状态和摘要。wire枚举显式区分Pending、HandlerCompletedSuccess/Failure、Completed、NotDispatched、Indeterminate；内嵌serde tests拒绝未支持家族和accepted/acknowledged等泛化状态。",
+      "key_ranges": [
+        [
+          6,
+          93
+        ],
+        [
+          95,
+          187
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "app-server read-only evidence DTO→客户端；字段不含raw output、模型权重、训练样本或portfolio质量。",
+      "limitations": "187行含完整内嵌测试全读；没有测试运行。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/app-server/src/hepta_evidence_processor.rs",
+      "bytes": 18298,
+      "sha256": "75f52a009a9753cfb9a0be94d119769aaaa14e75edd22f78d1f9cb7605e952c5",
+      "git_blob": "ae67d73220708f454a0ecb7d4a7a0071ce73bfe3",
+      "lines": 432,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r028",
+        "b47r029",
+        "b47r030"
+      ],
+      "read_ranges": [
+        [
+          1,
+          196
+        ],
+        [
+          197,
+          396
+        ],
+        [
+          397,
+          432
+        ]
+      ],
+      "semantic_summary_zh": "enabled只读summary/historical API使用open_existing_read_only，不创建缺失evidence store；typed selector/schema/state/digest逐项投影。OnceCell内缓存Result，包括初次open的Err；同processor后续请求直接克隆该Err。现有测试分别覆盖缺失store与预先创建store，但没有同实例从首次不可用到原owner正常创建后的恢复。",
+      "key_ranges": [
+        [
+          26,
+          101
+        ],
+        [
+          113,
+          191
+        ],
+        [
+          204,
+          294
+        ],
+        [
+          296,
+          432
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "F47-01 候选：首次正常诊断先于owner创建evidence库时，缓存Err使同processor不会再打开后来已存在的库；需要核实际constructor寿命后确认产品范围。保持只读、feature与错误合同。"
+      ],
+      "product_chain_zh": "app-server诊断请求→只读Hepta evidence→有限wire DTO；不是forward/训练执行器。",
+      "limitations": "432行全读；源级缓存语义明确，未执行数据库或网络复现；实际长期consumer路径待有限上下文核。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/app-server/src/hepta_local_lifecycle.rs",
+      "bytes": 655,
+      "sha256": "98ebfafe75636396a803d15a9108a302dcad6c69c392d89b2a02f30a750f6f12",
+      "git_blob": "f21b84b6fd7b820c2650c752a7140efd425329bc",
+      "lines": 9,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r031"
+      ],
+      "read_ranges": [
+        [
+          1,
+          9
+        ]
+      ],
+      "semantic_summary_zh": "9行compatibility reexports明确lease/witness lifecycle由memory extension拥有；AppServer execution spine没有新增authority或生命周期实现。",
+      "key_ranges": [
+        [
+          1,
+          9
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "AppServer兼容路径→memory extension owner类型与常量；不能因为名字出现便计作执行/数值闭环。",
+      "limitations": "9行全读；未重读被导出模块，不新增运行信用。",
+      "evidence_origin": "B47_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/cli/src/hepta.rs",
+      "bytes": 755,
+      "sha256": "eaf7fd2742a54b0f0b57a060018b7dc1afd73e679c598db340e7ea0c01bcd9e1",
+      "git_blob": "ffa7ff0fe18de77608e1402b364e20dd80c3b8a3",
+      "lines": 18,
+      "normal_fullfetch": true,
+      "source_origin": "B47_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b47r032"
+      ],
+      "read_ranges": [
+        [
+          1,
+          18
+        ]
+      ],
+      "semantic_summary_zh": "Hepta二进制独立crate root但直接include共享main_impl，和codex同recursion_limit；内嵌静态源码测试核入口结构。不是独立实现的多模态模型后端。",
+      "key_ranges": [
+        [
+          1,
+          18
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "Hepta CLI入口→共享CLI实现，具体注册/执行依赖main_impl实际consumer。",
+      "limitations": "18行全读；未运行CLI或编译测试。",
+      "evidence_origin": "B47_new_visible_full_source"
+    }
+  ],
+  "actual_reads": [
+    {
+      "planned_id": "b47r001",
+      "path": "codex-rs/ext/hepta-governance/src/admission.rs",
+      "git_blob": "11dd179524758623f3c4c1982ddcc59f01aad9b5",
+      "start_line": 1,
+      "end_line": 92,
+      "range_bytes": 3408,
+      "range_sha256": "997e195e5d4fba562f8d65e1032fa8ed96a7ac4a97c2bb139abb87d2f6cca6ba",
+      "id": "b47r001",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r002",
+      "path": "codex-rs/ext/hepta-governance/src/authorization.rs",
+      "git_blob": "632380985451e6ce0cb100d9c00fde8b2bc26dfa",
+      "start_line": 1,
+      "end_line": 101,
+      "range_bytes": 3853,
+      "range_sha256": "f844378886db5f87a82a0bd3ec93ef3a238ebf8eee0246cc61bd6dd763b8eeb3",
+      "id": "b47r002",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r003",
+      "path": "codex-rs/ext/hepta-governance/src/binding.rs",
+      "git_blob": "838ebe3fd7c799072108e89c7d125539d8aabb5c",
+      "start_line": 1,
+      "end_line": 140,
+      "range_bytes": 5533,
+      "range_sha256": "a36eb7df5326ccbdffa0f0a87ef87603dc6f68ab04a0643e79800fc640a03ea0",
+      "id": "b47r003",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r004",
+      "path": "codex-rs/ext/hepta-governance/src/install.rs",
+      "git_blob": "0da31484b586464a9718b74c27b5aad46be9e779",
+      "start_line": 1,
+      "end_line": 200,
+      "range_bytes": 6607,
+      "range_sha256": "642282c55529a8c0b45aab7933f8f36e9232993c1c9e28cc86561cff03040bf2",
+      "id": "b47r004",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r005",
+      "path": "codex-rs/ext/hepta-governance/src/install.rs",
+      "git_blob": "0da31484b586464a9718b74c27b5aad46be9e779",
+      "start_line": 201,
+      "end_line": 226,
+      "range_bytes": 897,
+      "range_sha256": "97758b5816f3bad7571fc77e98309cc5db0cc727eb258c0d254a57dd772e5d04",
+      "id": "b47r005",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r006",
+      "path": "codex-rs/ext/hepta-governance/src/lib.rs",
+      "git_blob": "7310841b91710adf0e5bb07c3e938cbf6d811c22",
+      "start_line": 1,
+      "end_line": 42,
+      "range_bytes": 1032,
+      "range_sha256": "4d87987c4ed7e0e51cc5f0d38ade673cad88922a21b1a01d33294c951f028a3c",
+      "id": "b47r006",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r007",
+      "path": "codex-rs/ext/hepta-governance/src/provider_binding.rs",
+      "git_blob": "b212f44bfe0bb9276a837470c31b8eac75226036",
+      "start_line": 1,
+      "end_line": 152,
+      "range_bytes": 6476,
+      "range_sha256": "19dacb386a126d8ded2923b57a3f351346f6b63aa04c200ff6e1988f1eec3d3d",
+      "id": "b47r007",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r008",
+      "path": "codex-rs/ext/hepta-governance/src/provider_error.rs",
+      "git_blob": "c797bf7cb1822a747083ebfee69f793cb9016d34",
+      "start_line": 1,
+      "end_line": 40,
+      "range_bytes": 1508,
+      "range_sha256": "2d0672c5e2586503092d38a51519e6b6f5865c6b1eedc7a813da1de16ff0df6c",
+      "id": "b47r008",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r009",
+      "path": "codex-rs/ext/hepta-governance/src/provider_lease.rs",
+      "git_blob": "f72aed4a65bbd9702f277417945301335a851653",
+      "start_line": 1,
+      "end_line": 84,
+      "range_bytes": 2953,
+      "range_sha256": "357273bc4eadf292b2f3150e91e565733bf0548e119ac5241246ad818510542c",
+      "id": "b47r009",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r010",
+      "path": "codex-rs/ext/hepta-governance/src/provider_policy_tests.rs",
+      "git_blob": "13302cf06c10dc3caf8370d4e241013882f28c1f",
+      "start_line": 1,
+      "end_line": 200,
+      "range_bytes": 6705,
+      "range_sha256": "24b0f57f5281a57ac757ffa9f3871c12c0ecbba97469740bde03d12d3e8fea4c",
+      "id": "b47r010",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r011",
+      "path": "codex-rs/ext/hepta-governance/src/provider_policy_tests.rs",
+      "git_blob": "13302cf06c10dc3caf8370d4e241013882f28c1f",
+      "start_line": 201,
+      "end_line": 400,
+      "range_bytes": 6596,
+      "range_sha256": "75058be2d610eefb295027aa56862062a1b455bf3463a783f55ad04ffab2d027",
+      "id": "b47r011",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r012",
+      "path": "codex-rs/ext/hepta-governance/src/provider_policy_tests.rs",
+      "git_blob": "13302cf06c10dc3caf8370d4e241013882f28c1f",
+      "start_line": 401,
+      "end_line": 600,
+      "range_bytes": 6168,
+      "range_sha256": "191fe8f38caf41d3babb7573e412cf35823ffceac0b719888d108481137817b8",
+      "id": "b47r012",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r013",
+      "path": "codex-rs/ext/hepta-governance/src/provider_policy_tests.rs",
+      "git_blob": "13302cf06c10dc3caf8370d4e241013882f28c1f",
+      "start_line": 601,
+      "end_line": 626,
+      "range_bytes": 710,
+      "range_sha256": "dd860d35f849437e461e310e04a16e26a4293fa304047b78fecfae52b42568cb",
+      "id": "b47r013",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r014",
+      "path": "codex-rs/ext/hepta-governance/src/provider_policy.rs",
+      "git_blob": "2dec0253ccff32c16a9c0c2cb36f1795ec8ba795",
+      "start_line": 1,
+      "end_line": 179,
+      "range_bytes": 7561,
+      "range_sha256": "6e8033892167e50ace68946786cc388123fa8262831af5266fd5d034065fd452",
+      "id": "b47r014",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r015",
+      "path": "codex-rs/ext/hepta-governance/src/state.rs",
+      "git_blob": "6626884b4f17953e40903c14dd19d736dd4513eb",
+      "start_line": 1,
+      "end_line": 200,
+      "range_bytes": 6682,
+      "range_sha256": "5d8edbc054d094c0df45adb8a448c8b1fdedf1c29db14c089c20bf9bffaf2090",
+      "id": "b47r015",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r016",
+      "path": "codex-rs/ext/hepta-governance/src/state.rs",
+      "git_blob": "6626884b4f17953e40903c14dd19d736dd4513eb",
+      "start_line": 201,
+      "end_line": 284,
+      "range_bytes": 2844,
+      "range_sha256": "a7de32fc8356835414df298cdbb5caec2544bd72ee341fbfb88a722eceaa339c",
+      "id": "b47r016",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r017",
+      "path": "codex-rs/ext/hepta-governance/src/terminal_observation_tests.rs",
+      "git_blob": "99d0f3b9cbc80b1f0793e327f1bd1be32bb95805",
+      "start_line": 1,
+      "end_line": 200,
+      "range_bytes": 6414,
+      "range_sha256": "7c1098f33e26fc6a102f021251d79a90a6f259082b9b06c7a8e5b97f37c526e2",
+      "id": "b47r017",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r018",
+      "path": "codex-rs/ext/hepta-governance/src/terminal_observation_tests.rs",
+      "git_blob": "99d0f3b9cbc80b1f0793e327f1bd1be32bb95805",
+      "start_line": 201,
+      "end_line": 400,
+      "range_bytes": 6563,
+      "range_sha256": "18a86409b9a5c211c7b39a4856a05d7894e31a48d4c2f13759a3e8eff5a945d8",
+      "id": "b47r018",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r019",
+      "path": "codex-rs/ext/hepta-governance/src/terminal_observation_tests.rs",
+      "git_blob": "99d0f3b9cbc80b1f0793e327f1bd1be32bb95805",
+      "start_line": 401,
+      "end_line": 412,
+      "range_bytes": 626,
+      "range_sha256": "354656483ea48639243573e669f42b09f8aed91823083a9c51de08446fdd3c31",
+      "id": "b47r019",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r020",
+      "path": "codex-rs/ext/hepta-governance/src/terminal_observation.rs",
+      "git_blob": "9f24bbaadc3a5e0510c7b0ab24a136d730543b8a",
+      "start_line": 1,
+      "end_line": 200,
+      "range_bytes": 7839,
+      "range_sha256": "b830a4a5d2ddf54cb8036df36ce1475af4de90a9287d5ccf1fc0a25846d46e96",
+      "id": "b47r020",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r021",
+      "path": "codex-rs/ext/hepta-governance/src/terminal_observation.rs",
+      "git_blob": "9f24bbaadc3a5e0510c7b0ab24a136d730543b8a",
+      "start_line": 201,
+      "end_line": 268,
+      "range_bytes": 1999,
+      "range_sha256": "c86173bbcae6f2182f9dd35be6faf314eb629efdd308572f8abaa0d2e0936dc2",
+      "id": "b47r021",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r022",
+      "path": "codex-rs/ext/hepta-governance/src/terminal.rs",
+      "git_blob": "4b2f737b7f99134e3d3dcddf1a9ec5a56b789124",
+      "start_line": 1,
+      "end_line": 127,
+      "range_bytes": 4872,
+      "range_sha256": "24d8166ff623908fd792f8fc665edac7fbcedd2533e6eb21147d8e0469377c5f",
+      "id": "b47r022",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r023",
+      "path": "codex-rs/ext/hepta-governance/src/tests.rs",
+      "git_blob": "6d627a8c05a1e4a4db55e4af13c16f2b2cda59cb",
+      "start_line": 1,
+      "end_line": 200,
+      "range_bytes": 6299,
+      "range_sha256": "3d8dd5fa4866206e993760a2a7b972ea48ba7ec30d629d67d20bbaea09e15fb6",
+      "id": "b47r023",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r024",
+      "path": "codex-rs/ext/hepta-governance/src/tests.rs",
+      "git_blob": "6d627a8c05a1e4a4db55e4af13c16f2b2cda59cb",
+      "start_line": 201,
+      "end_line": 400,
+      "range_bytes": 6673,
+      "range_sha256": "5be6e85845a811f035507c318fa47091991f0dbb6a6a8df428b85f50e78e177f",
+      "id": "b47r024",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r025",
+      "path": "codex-rs/ext/hepta-governance/src/tests.rs",
+      "git_blob": "6d627a8c05a1e4a4db55e4af13c16f2b2cda59cb",
+      "start_line": 401,
+      "end_line": 600,
+      "range_bytes": 6828,
+      "range_sha256": "9b52acf7d84eb50465555f138ae2bc932a7ff18abdf482b78ef81dee7e6718dc",
+      "id": "b47r025",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r026",
+      "path": "codex-rs/ext/hepta-governance/src/tests.rs",
+      "git_blob": "6d627a8c05a1e4a4db55e4af13c16f2b2cda59cb",
+      "start_line": 601,
+      "end_line": 608,
+      "range_bytes": 267,
+      "range_sha256": "dba2c4f808af140b7d56aef9b6ddbb5076b78ee076a7341680916e27abf47dc1",
+      "id": "b47r026",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r027",
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/hepta.rs",
+      "git_blob": "b37e12861c824d701a3631f070bba87da069d2be",
+      "start_line": 1,
+      "end_line": 187,
+      "range_bytes": 6381,
+      "range_sha256": "8be7fe1b05361f3ff3ed52c93437ccb623360c835064cef39d35c0d09ba63a12",
+      "id": "b47r027",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r028",
+      "path": "codex-rs/app-server/src/hepta_evidence_processor.rs",
+      "git_blob": "ae67d73220708f454a0ecb7d4a7a0071ce73bfe3",
+      "start_line": 1,
+      "end_line": 196,
+      "range_bytes": 8485,
+      "range_sha256": "a7994e3fbbc25675fe001e267aedfd9f6f61fb63f7f5c0d698dad35085d117bc",
+      "id": "b47r028",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r029",
+      "path": "codex-rs/app-server/src/hepta_evidence_processor.rs",
+      "git_blob": "ae67d73220708f454a0ecb7d4a7a0071ce73bfe3",
+      "start_line": 197,
+      "end_line": 396,
+      "range_bytes": 8486,
+      "range_sha256": "3525b6e82cbe4fd82c871d62271ecc69c34df8f137d59d13a564b56dffd7a152",
+      "id": "b47r029",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r030",
+      "path": "codex-rs/app-server/src/hepta_evidence_processor.rs",
+      "git_blob": "ae67d73220708f454a0ecb7d4a7a0071ce73bfe3",
+      "start_line": 397,
+      "end_line": 432,
+      "range_bytes": 1327,
+      "range_sha256": "844ed189d8bfef4809a9e2e7bf4d654483720f31a3261f62140cf4d9309eedf8",
+      "id": "b47r030",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r031",
+      "path": "codex-rs/app-server/src/hepta_local_lifecycle.rs",
+      "git_blob": "f21b84b6fd7b820c2650c752a7140efd425329bc",
+      "start_line": 1,
+      "end_line": 9,
+      "range_bytes": 655,
+      "range_sha256": "98ebfafe75636396a803d15a9108a302dcad6c69c392d89b2a02f30a750f6f12",
+      "id": "b47r031",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b47r032",
+      "path": "codex-rs/cli/src/hepta.rs",
+      "git_blob": "ffa7ff0fe18de77608e1402b364e20dd80c3b8a3",
+      "start_line": 1,
+      "end_line": 18,
+      "range_bytes": 755,
+      "range_sha256": "eaf7fd2742a54b0f0b57a060018b7dc1afd73e679c598db340e7ea0c01bcd9e1",
+      "id": "b47r032",
+      "evidence_origin": "normal_visible_full_source_display_B47",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    }
+  ],
+  "findings": [
+    {
+      "id": "F47-01",
+      "status": "static cache behavior confirmed; product constructor lifetime context pending",
+      "path": "codex-rs/app-server/src/hepta_evidence_processor.rs",
+      "git_blob": "ae67d73220708f454a0ecb7d4a7a0071ce73bfe3",
+      "lines": [
+        26,
+        101
+      ],
+      "claim": "OnceCell<Result<Arc<HeptaEvidenceStore>,Arc<str>>> caches initial read-only open failure for lifetime of request processor; later legitimate database creation cannot be observed by same instance.",
+      "boundary": "No reproduction; preserve readonly/open-existing, feature admission, typed errors and owners. Confirm real construction lifetime before calling product defect closed."
+    }
+  ],
+  "formal_fixed": 1793,
+  "formal_DD25": 1795,
+  "no_project_or_science_execution": true,
+  "local_exact": false
+}

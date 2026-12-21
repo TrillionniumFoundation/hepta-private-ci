@@ -1,0 +1,51 @@
+{
+  "schema": "root-joint64-concrete-native-process-v2",
+  "dispatch_status": "FROZEN_NOT_DISPATCHED",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,pathlib,json,subprocess,re,hashlib\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2\")\nsource=root/\"source\"/\"run_joint_functional.py\"; inputs=root/\"INPUT.json\"\nassert source.is_file() and not source.is_symlink() and hashlib.sha256(source.read_bytes()).hexdigest()==\"7ef0f0665c0a6a063ff76cc2d6048a4db2c1f514b1d4b5647e7b414559b2617d\"\nassert inputs.is_file() and not inputs.is_symlink() and hashlib.sha256(inputs.read_bytes()).hexdigest()==\"fd76bd674fcf73f63748c61d604a45142d255f52c126db52d08bab7d320e9436\"\nassert not (root/\"actual_one\").exists()\nrows=[line[3:] for line in pathlib.Path(\"/proc/self/cgroup\").read_text().splitlines() if line.startswith(\"0::\")];assert len(rows)==1\ncg=pathlib.Path(\"/sys/fs/cgroup\")/rows[0].lstrip(\"/\");unit=cg.name\nassert unit.startswith(\"hepta-runtime-job-\") and unit.endswith(\".service\") and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",unit[len(\"hepta-runtime-job-\"):-len(\".service\")])\nassert 0 in os.sched_getaffinity(0)\nchange=subprocess.run([\"/usr/bin/systemctl\",\"--user\",\"set-property\",\"--runtime\",unit,\"MemorySwapMax=0\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)\nassert len(change.stdout)<=4096 and len(change.stderr)<=4096 and change.returncode==0\nos.sched_setaffinity(0,{0})\nlimits={n:(cg/n).read_text().strip() for n in (\"memory.max\",\"memory.swap.max\",\"cpu.max\")}\nassert limits=={\"memory.max\":\"1073741824\",\"memory.swap.max\":\"0\",\"cpu.max\":\"100000 100000\"}\nassert os.sched_getaffinity(0)=={0} and os.getpriority(os.PRIO_PROCESS,0)==15\nprint(json.dumps({\"schema\":\"root-joint-f64-functional-bootstrap-v2\",\"input_sha256\":\"fd76bd674fcf73f63748c61d604a45142d255f52c126db52d08bab7d320e9436\",\"source_sha256\":\"7ef0f0665c0a6a063ff76cc2d6048a4db2c1f514b1d4b5647e7b414559b2617d\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[0],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"science_subprocesses\":0},sort_keys=True),flush=True)\nexe=\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\"\nos.execv(exe,[exe,\"-B\",str(source),\"--input\",str(inputs),\"--input-sha256\",\"fd76bd674fcf73f63748c61d604a45142d255f52c126db52d08bab7d320e9436\"])\n"
+    ],
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "idempotency_key": "ndu-actual-joint-f64-adjoint-functional-v2-single-menu",
+    "timeout_seconds": 260,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "input": {
+    "bytes": 34848,
+    "sha256": "fd76bd674fcf73f63748c61d604a45142d255f52c126db52d08bab7d320e9436",
+    "git_blob": "9528dd54ea10e7f5fbe47050c143f722967c63db"
+  },
+  "bootstrap": {
+    "bytes": 2154,
+    "sha256": "91f45599ac7a83587aee3f050a9096112d295d00362ed44979f11fd96fc33959",
+    "git_blob": "1211b68ee94b93ca05b14161b1670e251a29e83b"
+  },
+  "runner": {
+    "bytes": 21132,
+    "sha256": "7ef0f0665c0a6a063ff76cc2d6048a4db2c1f514b1d4b5647e7b414559b2617d",
+    "git_blob": "142a5a616441610d82ebe39ea0aedce77f5f5180"
+  },
+  "source_review": "ROOT full four source review; T independent full source peer pending final receipt",
+  "original_actual_F32_job": "1a297eca272-d253-307b",
+  "original_F32_13_failures_preserved": true,
+  "unknown_jobs_replayed": false,
+  "single_fixed_menu": true,
+  "no_test_tolerance_changes": true,
+  "stage_job": "1a29829ccfd-d253-32ef",
+  "runtime_limit_note": "Only the newly created own service MemorySwapMax is lowered to 0; actual source verifies 1GiB/CPU100/affinity0/Nice15 and charges full cgroup CPU."
+}

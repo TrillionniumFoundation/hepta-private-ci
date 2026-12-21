@@ -1,0 +1,213 @@
+{
+  "schema": "actual-joint-f32-primal-f64-adjoint-fixed-menu.v2",
+  "prepared_only": true,
+  "scientific_execution_performed": false,
+  "checkpoint_sha256": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+  "original_checkpoint_sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+  "point_status": "independently_received_partial_79_of_96",
+  "thetaF": null,
+  "train_only": true,
+  "context_order": [
+    "P06_02",
+    "P09_01",
+    "P14_03",
+    "P08_25",
+    "P15_11",
+    "P16_02",
+    "P12_05",
+    "P22_105"
+  ],
+  "unchanged_parameter_words": 827123,
+  "shared_parameter_blocks": 16,
+  "protected_original_byte_blocks": [
+    "adapter_w",
+    "adapter_b",
+    "head0_w",
+    "head0_b"
+  ],
+  "graph_contract": {
+    "complete_literal_roots": 8,
+    "root_classes_distinct": true,
+    "child_groups_per_context": 7,
+    "child_classes": [
+      [
+        0,
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ]
+    ],
+    "cross_context_child_aliases": 0,
+    "physical_policy_nodes": 9,
+    "canonical_policy_nodes": 8,
+    "leaf_count": 73,
+    "leaf_modalities": 4,
+    "raw_edges": 80,
+    "max_refinements": 2
+  },
+  "scientific_menu": {
+    "contexts": 8,
+    "quality_graphs": 8,
+    "objective_graphs": 8,
+    "heads": 1216,
+    "policy": 144,
+    "advance": 128,
+    "captured_linear": 1616,
+    "initial_adapter_linear": 64,
+    "captures": 8,
+    "quality_vjp": 48,
+    "objective_vjp": 24,
+    "channel_vjp": 16,
+    "alias_vjp": 8,
+    "actor_vjp": 24,
+    "independent_jvp": 48,
+    "independent_matvec": 3792,
+    "scalar_math_tanh": 640,
+    "scalar_direction_comparisons": 216,
+    "actor_coordinate_comparisons": 960,
+    "tensor_law_comparisons": 5056,
+    "full_channel_word_comparisons": 6616984,
+    "alias_zero_word_comparisons": 6616984,
+    "core_evaluations": 24,
+    "original_value_comparisons": 24,
+    "complete_forward_raw_bytes": 58365696,
+    "native_policy_tanh_f64_scalars": 640
+  },
+  "additional_bound_counts": {
+    "full_parameter_autograd_calls": 96,
+    "raw_actor_autograd_calls": 24,
+    "all_native_gradient_words_finite_checked_and_hashed": 79403808,
+    "independent_tangent_direction_names": [
+      "flow1_b_e0",
+      "policy_b_e0_minus_e1",
+      "head2_b_all_ones"
+    ],
+    "bridge_local_nodes": 192,
+    "binary64_implicit_local_nodes": 64,
+    "binary64_bisection_max_iterations_per_implicit": 96,
+    "new_exact_Q80_inverse_searches": 0,
+    "train_bank_codec_decodes": 64,
+    "actual_generated_media_codec_calls": 0,
+    "archive_members_per_context": 78,
+    "raw_word_segments_per_graph": 212,
+    "raw_word_segments_total": 3392,
+    "native_gradient_dtype": "float64 on all 827123 original represented parameter coordinates",
+    "all_native_gradient_bytes_finite_checked_and_hashed": 635230464,
+    "policy_backward_nodes_at_most": 768,
+    "policy_backward_unordered_pairs_at_most": 7680,
+    "saved_policy_b_f64_words": 480,
+    "saved_policy_b_F32_export_words_at_most": 480,
+    "policy_primal_records": 144,
+    "policy_tanh_reference_and_native_coefficients_independent": true
+  },
+  "objectives": [
+    {
+      "name": "mean",
+      "terminal": "net original Q32 anchor + anchored joint-quality difference",
+      "alpha": "0",
+      "F": "u"
+    },
+    {
+      "name": "ndu",
+      "terminal": "same net original Q32 anchor + same anchored joint-quality difference",
+      "alpha": "1/4",
+      "F": "9u/8+u^3/64"
+    },
+    {
+      "name": "resource",
+      "terminal": "19/64 - original once-charged fee",
+      "alpha": "0",
+      "F": "u"
+    }
+  ],
+  "averaging": "one unaveraged context root; no division by eight in this functional menu",
+  "quality_order": [
+    "image_continuous",
+    "image_legacy_proxy",
+    "audio_continuous",
+    "audio_legacy_proxy",
+    "video_continuous",
+    "video_legacy_proxy"
+  ],
+  "fixed_tolerances": {
+    "tangent_absolute": "2^-32",
+    "tangent_relative": "2^-10",
+    "actor_or_channel": "same absolute + relative * max(abs(actual),abs(reference))",
+    "continuous_actor_leaf_point_error": "2^-48",
+    "legacy_actor_leaf_raw_edge_point_error": "exact rational equality",
+    "original_root_value": "2^-40 * (1 + max(abs(binary64),abs(original_lower),abs(original_upper)))"
+  },
+  "capture_contract": {
+    "soft_reference_extra_model_forwards": 0,
+    "detached_complete_soft_reference_once_per_context": true,
+    "objective_uses_same_reference": true,
+    "forward_commitments_match_original_head_state_policy_bytes": true,
+    "literal_shared_alias_uses_same_state_and_actor_tensor": true,
+    "text_feedback_zero_does_not_zero_later_text_action_flow_or_nontext_heads": true,
+    "min_rule": "uniform chosen supergradient over represented F64 minimizing coordinates",
+    "original_complete_forward_container_identity": {
+      "files": 16,
+      "bytes": 58365696,
+      "source_manifest": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2/inputs/JOINT_V1_ARTIFACT_MANIFEST.original.json",
+        "bytes": 4988,
+        "sha256": "4e1803cc9eb70315679617c07af71be6aa7d60d0955a984f039922f413904a97",
+        "git_blob": "1c943055d8fb5d80fa7f149295a777127c8656a9",
+        "origin_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-ndu-bundle-functional-v1/actual_one/ARTIFACT_MANIFEST.json",
+        "origin": "normal_Git_and_ROOT_full_native_reception"
+      },
+      "independent_original_receiver": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2/inputs/JOINT_V1_INDEPENDENT_RECEPTION.original.json",
+        "bytes": 6470,
+        "sha256": "ba3102aeba4191976dc875addbbdaaa595bec1eb00838d634830286d87d49840",
+        "git_blob": "32722d460ce411e578d3f9c0005643994b941749",
+        "origin": "normal_Git_ROOT_complete_binary_reception; materialize exact immutable JSON into new inputs"
+      },
+      "exact_SHA256_gate": true,
+      "new_complete_output_read_pass": 1
+    }
+  },
+  "forbidden": {
+    "new_theta": 0,
+    "optimizers": 0,
+    "LP": 0,
+    "VJP_reuse_from_old_training": 0,
+    "eval_files": 0,
+    "checkpoint_edits": 0,
+    "parameter_finite_difference_steps": 0,
+    "network": 0,
+    "subprocesses": 0,
+    "original_unknown_job_replays": 0,
+    "feasibility_reclassification": 0
+  },
+  "outcomes": {
+    "normal": "all original fixed checks and all sixteen exact old-forward identities pass; new F64 local-lift implementation only; original13failures and thetaF=null retained",
+    "complete_mismatch": "complete menu retained, functional_passed false, exit 1; no tolerance change",
+    "exception_or_limit": "actual existing file prefix plus original exception where publication budget permits; exit 1",
+    "hard_carrier_failure": "original external terminal and available bytes, no synthesized scientific results"
+  },
+  "derivative_semantics": {
+    "primal": "all original represented F32 operations and serialized words",
+    "native": "torch.autograd.grad over all 16 shared F64 shadow leaves using explicit first-order reverse operators",
+    "reference": "unchanged saved_forward_tangent.py algebraic F64 JVP; no reverse access to its outputs",
+    "F32_export": "diagnostic five policy_b words per VJP, not primary gate or old gradient reconstruction",
+    "rounding_derivative": false,
+    "higher_order": false
+  }
+}

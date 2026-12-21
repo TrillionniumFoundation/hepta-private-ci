@@ -1,0 +1,130 @@
+--- v1/run_joint_functional.py
++++ v2/run_joint_functional.py
+@@ -1,4 +1,4 @@
+-"""Finite carrier for the fixed actual joint-bundle functional menu.
++"""Finite carrier for the fixed F32-primal / F64-adjoint joint functional menu.
+ 
+ Prepared only. ROOT admits a concrete INPUT and exclusively launches this file.
+ No subprocess/network/optimizer/parameter edits. A real 1GiB cgroup is required.
+@@ -129,6 +129,7 @@
+         need(root.is_absolute() and root.parent.resolve() == root.parent and not root.exists(), "exclusive new output root")
+         root.mkdir(mode=0o700)
+         self.root, self.total, self.files, self.streams = root, 0, {}, {}
++        self.expected_forward, self.forward_checked = None, False
+ 
+     def path(self, name):
+         need(name and not name.startswith("/") and all(x not in ("", ".", "..") for x in name.split("/")),
+@@ -176,6 +177,31 @@
+                 entry["handle"].close()
+             self.files[name] = dict(name=name, bytes=entry["bytes"], sha256=entry["hash"].hexdigest())
+ 
++    def verify_original_forward(self):
++        need(not self.forward_checked and type(self.expected_forward) is dict
++             and len(self.expected_forward) == 16, "one complete original-forward comparison")
++        self.forward_checked = True
++        self.close_streams()
++        need(set(self.streams) == set(self.expected_forward), "same sixteen forward containers")
++        records, total, passed = [], 0, True
++        for name in sorted(self.expected_forward):
++            check()
++            path = self.root/name
++            old = self.expected_forward[name]
++            st = path.lstat()
++            need(path.resolve() == path and stat.S_ISREG(st.st_mode)
++                 and st.st_size <= FILE_CAP, "actual complete owned forward file")
++            raw = path.read_bytes()
++            need(len(raw) == st.st_size, "complete forward identity read")
++            actual = dict(name=name, bytes=len(raw), sha256=sha(raw))
++            match = actual == old
++            passed = passed and match
++            total += len(raw)
++            need(total <= 16*FILE_CAP, "fixed output-byte verification cap")
++            records.append(dict(original=old, actual=actual, passed=match))
++        return dict(files=16, bytes_read=total, passed=passed, records=records,
++                    original_receiver_full_binary_read=True, tolerance_used=False)
++
+     def manifest(self, normal, completed, reason):
+         self.close_streams()
+         # Seal actual existing bytes, including an interrupted stream/JSON write.
+@@ -198,7 +224,7 @@
+             rows.append(dict(name=name, bytes=len(raw), sha256=sha(raw)))
+         self.files = {row["name"]: row for row in rows}
+         self.total = sealed_bytes
+-        return self.json("ARTIFACT_MANIFEST.json",dict(schema="actual-joint-functional-artifacts.v1",
++        return self.json("ARTIFACT_MANIFEST.json",dict(schema="actual-joint-f32-primal-f64-adjoint-artifacts.v2",
+                          publication_complete=True, menu_completed=completed, functional_passed=normal, reason=reason,
+                          files=rows, payload_bytes=sum(r["bytes"] for r in rows),
+                          preserved_actual_existing_prefix_only=True))
+@@ -206,7 +232,7 @@
+ 
+ def run(spec, writer):
+     global INPUT_TOTAL
+-    need(spec["schema"] == "actual-joint-ndu-bundle-functional-input.v1"
++    need(spec["schema"] == "actual-joint-ndu-bundle-f64-adjoint-input.v2"
+          and spec["execution_binding_complete"] is True
+          and spec["functional_only"] is True and spec["expected_anchor_quality_passed"] == 79
+          and spec["thetaF"] is None, "functional-only accepted partial contract")
+@@ -231,6 +257,35 @@
+     torch.set_num_threads(1); torch.set_num_interop_threads(1)
+     torch.use_deterministic_algorithms(True)
+     receipts = {name: parse(read(pin)) for name,pin in spec["receipts"].items()}
++    original_manifest = receipts["original_joint_manifest"]
++    original_received = receipts["original_joint_receiver"]
++    need(original_manifest["publication_complete"] is True and original_manifest["menu_completed"] is True
++         and original_manifest["functional_passed"] is False
++         and len(original_manifest["files"]) == 36, "preserved complete original mismatch")
++    need(original_received["schema"] == "root-joint-functional-independent-reception-v1"
++         and original_received["accepted_as_complete_mismatch"] is True
++         and original_received["all37_original_artifacts_complete"] is True
++         and original_received["original_exit_code"] == 1
++         and original_received["original_functional_passed"] is False
++         and original_received["counts"]["direction_records"] == 216
++         and original_received["counts"]["actor_records"] == 960
++         and original_received["counts"]["value_records"] == 24
++         and original_received["counts"]["finite_forward_words"] == 14580704
++         and len(original_received["failures"]) == 13
++         and original_received["full_forward_container_bytes"] == 58365696,
++         "old failure is independently complete and is not reclassified")
++    expected_forward = {r["name"]: r for r in original_manifest["files"] if r["name"].endswith("/FORWARD.bin")}
++    expected_names = {f"{purpose}/context_{c:02d}/FORWARD.bin"
++                      for purpose in ("quality", "objective") for c in range(8)}
++    need(set(expected_forward) == expected_names
++         and all(r["bytes"] == 3647856 for r in expected_forward.values()),
++         "fixed original sixteen complete container identities")
++    need(len(original_received["context_records"]) == 8, "complete original per-context receiver")
++    for context, row in enumerate(original_received["context_records"]):
++        need(row["context"] == context and all(
++            expected_forward[f"{purpose}/context_{context:02d}/FORWARD.bin"]["sha256"] == row["forward_pair_sha256"]
++            for purpose in ("quality", "objective")), "old binary receiver and manifest agree")
++    writer.expected_forward = expected_forward
+     root_receipt, accepted = receipts["root"], receipts["result"]
+     need(root_receipt["normal"] is True and accepted["normal"] is True
+          and root_receipt["selected_checkpoint_sha256"] == api.HALF
+@@ -291,7 +346,7 @@
+              and found[0]["public_groups_leaf_indices"] ==
+              [[i for n in members for i in range(1+9*n,10+9*n)] for members in anchor["classes"]],
+              "same exact literal public DAG classes as the independent receiver")
+-    writer.json("ADMISSION.json",dict(schema="actual-joint-functional-admission.v1", carrier=carrier,
++    writer.json("ADMISSION.json",dict(schema="actual-joint-f32-primal-f64-adjoint-admission.v2", carrier=carrier,
+                 input_sha256=spec["_input_sha256"], checkpoint_sha256=api.HALF,
+                 parameter_receipt=parameters, source_pins=spec["sources"],
+                 all_fixed_read_pins=READS, text_protected_original_bytes=True,
+@@ -299,7 +354,8 @@
+                 actual_kappa_state="partial79of96", thetaF=None))
+     writer.json("BANK_TRAIN.json",dict(report=bank_report, identities=identities,
+                 actual_bank_decodes=decode_count, encoder_forwards=0, eval_files_read=0))
+-    result = functional.verify_fixed(model,packets,anchors,assessment,check,writer.blob,writer.json,PROGRESS)
++    result = functional.verify_fixed(model,packets,anchors,assessment,check,writer.blob,writer.json,
++                                     PROGRESS,writer.verify_original_forward)
+     for pin in list(READS):
+         read(pin,track=False)
+     need(model.checkpoint() == (raw,layout), "final complete unchanged checkpoint")
+@@ -323,7 +379,7 @@
+         answer = run(spec,writer)
+         completed = answer["menu_completed"] is True
+         normal = completed and answer["functional_passed"] is True
+-        primary = "COMPLETE_ACTUAL_JOINT_BUNDLE_FUNCTIONAL" if normal else "COMPLETE_MENU_FUNCTIONAL_MISMATCH"
++        primary = "COMPLETE_F32_PRIMAL_F64_ADJOINT_FUNCTIONAL" if normal else "COMPLETE_MENU_FUNCTIONAL_MISMATCH"
+         code = 0 if normal else 1
+     except Exception as error:
+         primary = type(error).__name__+":"+str(error)

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "F47-01",
+    "status": "confirmed static ordinary recovery gap; no execution",
+    "path": "codex-rs/app-server/src/hepta_evidence_processor.rs",
+    "git_blob": "ae67d73220708f454a0ecb7d4a7a0071ce73bfe3",
+    "lines": [
+      26,
+      101
+    ],
+    "claim": "OnceCell<Result<Arc<HeptaEvidenceStore>,Arc<str>>> caches initial read-only open failure for lifetime of request processor; later legitimate database creation cannot be observed by same instance.",
+    "boundary": "Normal long-lived Arc<MessageProcessor> owns one evidence request processor. A first read before thread lifecycle opens evidence caches Err forever; preserve initial unavailable error and readonly/no-create requirement, allow a subsequent explicit read to reopen once the original owner has legitimately created the store. No H/network/database reproduction.",
+    "consumer_context": [
+      {
+        "path": "codex-rs/app-server/src/message_processor.rs",
+        "git_blob": "88b1af7ee68e5a34d315f5d45ded33d8144d5fb7",
+        "ranges": [
+          [
+            160,
+            187
+          ],
+          [
+            479,
+            484
+          ],
+          [
+            606,
+            629
+          ],
+          [
+            1216,
+            1225
+          ]
+        ]
+      },
+      {
+        "path": "codex-rs/app-server/src/lib.rs",
+        "git_blob": "fd5689c81aab05c32f747d0cb2e5c0c19d111b43",
+        "ranges": [
+          [
+            1157,
+            1211
+          ]
+        ]
+      },
+      {
+        "path": "codex-rs/ext/hepta-governance/src/install.rs",
+        "git_blob": "0da31484b586464a9718b74c27b5aad46be9e779",
+        "ranges": [
+          [
+            30,
+            55
+          ]
+        ]
+      }
+    ],
+    "minimal_fix": "Store only successful Arc<HeptaEvidenceStore> in OnceCell and use get_or_try_init for open_existing_read_only. Do not create store from diagnostic path, relax validation, retry in a background loop, or change feature/mode/authority."
+  }
+]

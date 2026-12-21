@@ -1,0 +1,143 @@
+{
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,pathlib,json,subprocess,re,hashlib\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2\")\nsource=root/\"source\"/\"run_joint_functional.py\"; inputs=root/\"INPUT.json\"\nassert source.is_file() and not source.is_symlink() and hashlib.sha256(source.read_bytes()).hexdigest()==\"7ef0f0665c0a6a063ff76cc2d6048a4db2c1f514b1d4b5647e7b414559b2617d\"\nassert inputs.is_file() and not inputs.is_symlink() and hashlib.sha256(inputs.read_bytes()).hexdigest()==\"fd76bd674fcf73f63748c61d604a45142d255f52c126db52d08bab7d320e9436\"\nassert not (root/\"actual_one\").exists()\nrows=[line[3:] for line in pathlib.Path(\"/proc/self/cgroup\").read_text().splitlines() if line.startswith(\"0::\")];assert len(rows)==1\ncg=pathlib.Path(\"/sys/fs/cgroup\")/rows[0].lstrip(\"/\");unit=cg.name\nassert unit.startswith(\"hepta-runtime-job-\") and unit.endswith(\".service\") and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",unit[len(\"hepta-runtime-job-\"):-len(\".service\")])\nassert 0 in os.sched_getaffinity(0)\nchange=subprocess.run([\"/usr/bin/systemctl\",\"--user\",\"set-property\",\"--runtime\",unit,\"MemorySwapMax=0\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)\nassert len(change.stdout)<=4096 and len(change.stderr)<=4096 and change.returncode==0\nos.sched_setaffinity(0,{0})\nlimits={n:(cg/n).read_text().strip() for n in (\"memory.max\",\"memory.swap.max\",\"cpu.max\")}\nassert limits=={\"memory.max\":\"1073741824\",\"memory.swap.max\":\"0\",\"cpu.max\":\"100000 100000\"}\nassert os.sched_getaffinity(0)=={0} and os.getpriority(os.PRIO_PROCESS,0)==15\nprint(json.dumps({\"schema\":\"root-joint-f64-functional-bootstrap-v2\",\"input_sha256\":\"fd76bd674fcf73f63748c61d604a45142d255f52c126db52d08bab7d320e9436\",\"source_sha256\":\"7ef0f0665c0a6a063ff76cc2d6048a4db2c1f514b1d4b5647e7b414559b2617d\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[0],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"science_subprocesses\":0},sort_keys=True),flush=True)\nexe=\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\"\nos.execv(exe,[exe,\"-B\",str(source),\"--input\",str(inputs),\"--input-sha256\",\"fd76bd674fcf73f63748c61d604a45142d255f52c126db52d08bab7d320e9436\"])\n"
+    ],
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "idempotency_key": "ndu-actual-joint-f64-adjoint-functional-v2-single-menu",
+    "timeout_seconds": 260,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "import os,sys,pathlib,json,subprocess,re,hashlib\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2\")\nsource=root/\"source\"/\"run_joint_functional.py\"; inputs=root/\"INPUT.json\"\nassert source.is_file() and not source.is_symlink() and hashlib.sha256(source.read_bytes()).hexdigest()==\"7ef0f0665c0a6a063ff76cc2d6048a4db2c1f514b1d4b5647e7b414559b2617d\"\nassert inputs.is_file() and not inputs.is_symlink() and hashlib.sha256(inputs.read_bytes()).hexdigest()==\"fd76bd674fcf73f63748c61d604a45142d255f52c126db52d08bab7d320e9436\"\nassert not (root/\"actual_one\").exists()\nrows=[line[3:] for line in pathlib.Path(\"/proc/self/cgroup\").read_text().splitlines() if line.startswith(\"0::\")];assert len(rows)==1\ncg=pathlib.Path(\"/sys/fs/cgroup\")/rows[0].lstrip(\"/\");unit=cg.name\nassert unit.startswith(\"hepta-runtime-job-\") and unit.endswith(\".service\") and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",unit[len(\"hepta-runtime-job-\"):-len(\".service\")])\nassert 0 in os.sched_getaffinity(0)\nchange=subprocess.run([\"/usr/bin/systemctl\",\"--user\",\"set-property\",\"--runtime\",unit,\"MemorySwapMax=0\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)\nassert len(change.stdout)<=4096 and len(change.stderr)<=4096 and change.returncode==0\nos.sched_setaffinity(0,{0})\nlimits={n:(cg/n).read_text().strip() for n in (\"memory.max\",\"memory.swap.max\",\"cpu.max\")}\nassert limits=={\"memory.max\":\"1073741824\",\"memory.swap.max\":\"0\",\"cpu.max\":\"100000 100000\"}\nassert os.sched_getaffinity(0)=={0} and os.getpriority(os.PRIO_PROCESS,0)==15\nprint(json.dumps({\"schema\":\"root-joint-f64-functional-bootstrap-v2\",\"input_sha256\":\"fd76bd674fcf73f63748c61d604a45142d255f52c126db52d08bab7d320e9436\",\"source_sha256\":\"7ef0f0665c0a6a063ff76cc2d6048a4db2c1f514b1d4b5647e7b414559b2617d\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[0],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"science_subprocesses\":0},sort_keys=True),flush=True)\nexe=\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\"\nos.execv(exe,[exe,\"-B\",str(source),\"--input\",str(inputs),\"--input-sha256\",\"fd76bd674fcf73f63748c61d604a45142d255f52c126db52d08bab7d320e9436\"])\n"
+      ],
+      "created_unix_ms": 1797849513432,
+      "cwd": null,
+      "env_keys": [
+        "CUDA_VISIBLE_DEVICES",
+        "MKL_NUM_THREADS",
+        "NUMEXPR_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "PYTHONDONTWRITEBYTECODE",
+        "VECLIB_MAXIMUM_THREADS"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "desktop",
+      "id": "1a2982e7dd8-d253-3311",
+      "idempotency_key": "ndu-actual-joint-f64-adjoint-functional-v2-single-menu",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2982e7dd8-d253-3311",
+      "request_digest": "f2a1fa405b42a24d11f7b7cca625b0db5e254b025b1f990807f26f4d2953d260",
+      "request_fingerprint": 17483530382744920000,
+      "ssh_target": "desktop-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2982e7dd8-d253-3311"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2982e7dd8-d253-3311"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal": {
+    "at_unix_ms": 1797849580738,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2982e7dd8-d253-3311",
+    "launch_nonce": "e7de8dbda5a9d81108fd14cd5cddd966",
+    "log_bytes": {
+      "stderr": {
+        "seen": 441,
+        "stored": 441
+      },
+      "stdout": {
+        "seen": 574,
+        "stored": 574
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stage": {
+    "at_unix_ms": 1797849207261,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a29829ccfd-d253-32ef",
+    "launch_nonce": "924af1bc126a4724be041cce3dda4908",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 357,
+        "stored": 357
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

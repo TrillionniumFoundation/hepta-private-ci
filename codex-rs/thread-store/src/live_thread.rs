@@ -130,10 +130,13 @@ impl LiveThread {
                 })?,
         );
         let live_thread = Self::create(thread_store, params).await?;
+        let mut init_guard = LiveThreadInitGuard::new(Some(live_thread.clone()));
         if let Err(err) = live_thread
             .persist_appended_items(inherited_model_context)
             .await
         {
+            // Preserve the existing explicit cleanup path without adding a retry.
+            init_guard.commit();
             if let Err(discard_err) = live_thread.discard().await {
                 warn!(
                     "failed to discard thread persistence after inherited context append failed: {discard_err}"
@@ -141,6 +144,7 @@ impl LiveThread {
             }
             return Err(err);
         }
+        init_guard.commit();
         Ok(live_thread)
     }
 
@@ -165,19 +169,29 @@ impl LiveThread {
         } else {
             None
         };
-        let mut metadata_sync = ThreadMetadataSync::for_resume(&params, metadata.as_ref());
+        let metadata_sync = ThreadMetadataSync::for_resume(&params, metadata.as_ref());
         thread_store.resume_thread(params).await?;
+        let live_thread = Self {
+            thread_id,
+            history_mode,
+            thread_store,
+            metadata_sync: Arc::new(Mutex::new(metadata_sync)),
+            persistence_telemetry: RolloutPersistenceTelemetry::new(thread_id),
+        };
+        let mut init_guard = LiveThreadInitGuard::new(Some(live_thread.clone()));
         if should_load_history {
-            match thread_store
-                .load_history(LoadThreadHistoryParams {
-                    thread_id,
-                    include_archived,
-                })
-                .await
-            {
-                Ok(history) => metadata_sync.record_resume_history(&history.items),
+            match live_thread.load_history(include_archived).await {
+                Ok(history) => {
+                    live_thread
+                        .metadata_sync
+                        .lock()
+                        .await
+                        .record_resume_history(&history.items);
+                }
                 Err(err) => {
-                    if let Err(discard_err) = thread_store.discard_thread(thread_id).await {
+                    // Preserve the existing explicit cleanup path without adding a retry.
+                    init_guard.commit();
+                    if let Err(discard_err) = live_thread.discard().await {
                         warn!(
                             "failed to discard thread persistence after resume history load failed: {discard_err}"
                         );
@@ -186,13 +200,8 @@ impl LiveThread {
                 }
             }
         }
-        Ok(Self {
-            thread_id,
-            history_mode,
-            thread_store,
-            metadata_sync: Arc::new(Mutex::new(metadata_sync)),
-            persistence_telemetry: RolloutPersistenceTelemetry::new(thread_id),
-        })
+        init_guard.commit();
+        Ok(live_thread)
     }
 
     #[tracing::instrument(
@@ -415,3 +424,7 @@ impl LiveThread {
         Ok(())
     }
 }
+
+#[cfg(test)]
+#[path = "live_thread_tests.rs"]
+mod tests;

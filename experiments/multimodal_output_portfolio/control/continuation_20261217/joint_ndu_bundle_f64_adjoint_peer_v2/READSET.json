@@ -1,0 +1,362 @@
+{
+  "schema": "joint-f32-primal-f64-adjoint-independent-readset.v2",
+  "reviewer": "/root/torch_finalize_v3",
+  "author": "/root/ndu_phase2_v3",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "author_delivery": {
+    "bytes": 7326,
+    "sha256": "7f1087bd04017ef6fd4bcf034fd9f82544fa321ae098ad98f745f3263b4b222d",
+    "git_blob": "d6ed97759db139105eb40ca96b2e255d02ca3218"
+  },
+  "scope": "full new source plus unchanged independent reference, all author payloads, complete exact deltas and concrete controls; static only",
+  "new_source_full_reads": [
+    {
+      "name": "primal32_adjoint64.py",
+      "bytes": 15952,
+      "sha256": "872b737df26369a8a61d6dcbf534914849a836fbd55abcd5357fc8144941d73f",
+      "git_blob": "6072b1074c5e68543b494dda9a62709d829f7ca4",
+      "content_lines": 335,
+      "ranges": [
+        [
+          1,
+          335
+        ]
+      ],
+      "normal_complete_Git_fetch": true,
+      "semantic_read": "full"
+    },
+    {
+      "name": "joint_ndu_bundle.py",
+      "bytes": 44318,
+      "sha256": "e32e530bb0e9e3d43a52f053f08bea5ff1a48213a08bbed580abe86ff7a7766c",
+      "git_blob": "629c309072f0d4a79d86c4131af92b53462667b6",
+      "content_lines": 799,
+      "ranges": [
+        [
+          1,
+          799
+        ]
+      ],
+      "normal_complete_Git_fetch": true,
+      "semantic_read": "full"
+    },
+    {
+      "name": "verify_joint_functional.py",
+      "bytes": 13934,
+      "sha256": "8ad2d35f6693e3d4160e3c0121433c41e8cb21e8cf1555066fc4148a2c216e20",
+      "git_blob": "da62b3865b43f8e1287433b9bfd4954693ac069c",
+      "content_lines": 210,
+      "ranges": [
+        [
+          1,
+          210
+        ]
+      ],
+      "normal_complete_Git_fetch": true,
+      "semantic_read": "full"
+    },
+    {
+      "name": "run_joint_functional.py",
+      "bytes": 21132,
+      "sha256": "7ef0f0665c0a6a063ff76cc2d6048a4db2c1f514b1d4b5647e7b414559b2617d",
+      "git_blob": "142a5a616441610d82ebe39ea0aedce77f5f5180",
+      "content_lines": 410,
+      "ranges": [
+        [
+          1,
+          410
+        ]
+      ],
+      "normal_complete_Git_fetch": true,
+      "semantic_read": "full"
+    }
+  ],
+  "unchanged_independent_reference": {
+    "name": "saved_forward_tangent.py",
+    "bytes": 11851,
+    "sha256": "2f14c5ab82e29d87c420272da3e72987bc75116bd7b9919fcb146cbe9b996299",
+    "git_blob": "7c32a0f42263059c620c2968ff4041101f02e755",
+    "content_lines": 246,
+    "ranges": [
+      [
+        1,
+        246
+      ]
+    ],
+    "normal_complete_Git_fetch": true,
+    "semantic_read": "full",
+    "not_executed": true
+  },
+  "all_author_payloads": [
+    {
+      "name": "primal32_adjoint64.py",
+      "bytes": 15952,
+      "sha256": "872b737df26369a8a61d6dcbf534914849a836fbd55abcd5357fc8144941d73f",
+      "git_blob": "6072b1074c5e68543b494dda9a62709d829f7ca4",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "joint_ndu_bundle.py",
+      "bytes": 44318,
+      "sha256": "e32e530bb0e9e3d43a52f053f08bea5ff1a48213a08bbed580abe86ff7a7766c",
+      "git_blob": "629c309072f0d4a79d86c4131af92b53462667b6",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "verify_joint_functional.py",
+      "bytes": 13934,
+      "sha256": "8ad2d35f6693e3d4160e3c0121433c41e8cb21e8cf1555066fc4148a2c216e20",
+      "git_blob": "da62b3865b43f8e1287433b9bfd4954693ac069c",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "run_joint_functional.py",
+      "bytes": 21132,
+      "sha256": "7ef0f0665c0a6a063ff76cc2d6048a4db2c1f514b1d4b5647e7b414559b2617d",
+      "git_blob": "142a5a616441610d82ebe39ea0aedce77f5f5180",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "CORE_DELTA.patch",
+      "bytes": 13762,
+      "sha256": "6b7bb81d6f993792b956505e414cdd48d29fd8d916c45ebfe38e049a2f47581c",
+      "git_blob": "22ec541bee74ca3e4c4a95529c47fddfef9f7725",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "FUNCTIONAL_DELTA.patch",
+      "bytes": 4035,
+      "sha256": "6265f5f3aee4dbfae20a47a412c57beb847fe25a073f51adf570edcc40aaa26a",
+      "git_blob": "5ac177e65b4c6c7129ed6c3132d4108e0b38224d",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "RUNNER_DELTA.patch",
+      "bytes": 8236,
+      "sha256": "d846d7b8fdec1ed1c2a788491663de2fb0e64dfe6bdcc7f0ec93af75b3a68959",
+      "git_blob": "33ca99877dfa7671a43bb57707795c0b97c092a5",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "INPUT_TEMPLATE.json",
+      "bytes": 34836,
+      "sha256": "c756ad23a31b6ef631004b19dd72e1625b76d1f5da45304d96004fc1005b8d49",
+      "git_blob": "8fde4c22d8ddc107c73fe5ec9ecb40493b578fb1",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "SOURCE_CLOSURE.json",
+      "bytes": 6724,
+      "sha256": "d93b5643442680d53dddf1588b94d1e92a3175876e904da98beed224e7a3eade",
+      "git_blob": "22b40abef2409df0298475fdbc916dbd6aa2a1d9",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "FIXED_MENU.json",
+      "bytes": 7450,
+      "sha256": "d816225e2b724db55a578701ffa828e8cd2a8f21511673d008d53121c5d43e7a",
+      "git_blob": "4b3a322910368b05d7c4fc982f11f35a2791b329",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "WORK_BUDGET.json",
+      "bytes": 5911,
+      "sha256": "dd75aa59bb3ad6d636edc730e25c04502c0b2a7a0f5db6f5f78793e4bbd01963",
+      "git_blob": "be549dbdd7a2963dbfb9bec9f1c79f640023c6e9",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "PROCESS_TEMPLATE.json",
+      "bytes": 7536,
+      "sha256": "1890a62846c04aa7b3b4a87a86d66150c645eb13daff9d181a9cdd575b137dd0",
+      "git_blob": "494096b2a89e68ff01941d81e004253a640bb17b",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "THEORY_ZH.md",
+      "bytes": 13435,
+      "sha256": "d283359149d997a63b59652b624ef851fede4af9ee8cf1e3cf21512a7a0f64a6",
+      "git_blob": "653f54781853b0d7a95991dd63948fc1589adcdc",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "README_ZH.md",
+      "bytes": 2235,
+      "sha256": "98b36f4291a51b29794be1719b1da95fdfb06dc81f2296a86ca72892f72de017",
+      "git_blob": "e1983052a40be90f4deab3e9ebaca5472348d3b8",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "RECEPTION_PLAN_ZH.md",
+      "bytes": 5495,
+      "sha256": "c804a46c36324978e05bd6de09db351df9b0913f1ac269c5452e94ba72633ff2",
+      "git_blob": "0632ed5ed1b91fb4bf224516999dfa2b67542cac",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "SCOPE.json",
+      "bytes": 1246,
+      "sha256": "b767f0743dc1e140aa513bfa36784e2b792f59f359f03f084d1e33a84fe092ff",
+      "git_blob": "4829b345bd58b6441e92b083b70df8c25fb61059",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    },
+    {
+      "name": "STATIC_METADATA.json",
+      "bytes": 1577,
+      "sha256": "4a962076b6336e287d742bc5c994fef0ab9e11f10f2e69b1bdff22385c29e098",
+      "git_blob": "04d3dba2993794f32328f5d4d89687562f7ac544",
+      "normal_complete_Git_fetch": true,
+      "full_text_read": true
+    }
+  ],
+  "additional_old_source_context": [
+    {
+      "name": "original model methods",
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+      "semantic_ranges": [
+        [
+          76,
+          78
+        ],
+        [
+          79,
+          86
+        ],
+        [
+          87,
+          91
+        ],
+        [
+          92,
+          98
+        ],
+        [
+          99,
+          105
+        ],
+        [
+          106,
+          121
+        ]
+      ],
+      "scope": "only listed line ranges newly crosschecked; not counted as a new full model read"
+    },
+    {
+      "name": "old bundle",
+      "bytes": 42725,
+      "sha256": "03071b98de0b77f51c6f7340e2b1a1d0b68bad6a3e565ae7e862e1dc30bcd66c",
+      "git_blob": "acf04653bb2187254e145fa7150b0b8b5cd61e22",
+      "scope": "retained complete earlier source, whole byte identity and complete changed hunk roundtrip"
+    },
+    {
+      "name": "old functional",
+      "bytes": 13183,
+      "sha256": "b4fcb40a2aa68132a391b4443adba7193698e6bb06f5659f24dd47dd9422f87f",
+      "git_blob": "eb5861fef225ad2efa0c3a2920b2540777e408c3",
+      "scope": "retained complete earlier source, whole byte identity and complete changed hunk roundtrip"
+    },
+    {
+      "name": "old runner",
+      "bytes": 17456,
+      "sha256": "18d44020b16809649f5a3020b1905167b84b474f78da5d9f4391f290632f6036",
+      "git_blob": "b365e2379c08448eb24a26191b905cce37341726",
+      "scope": "normal full fetch plus complete changed hunk roundtrip"
+    },
+    {
+      "name": "old native bootstrap",
+      "bytes": 2149,
+      "sha256": "4b9c112fb3bd4b3a9fea50db496322e9713be80e91f6ff923a0846fdc769ebec",
+      "git_blob": "2484f653717a9d96f786b7f93b22d719e061c423",
+      "scope": "full text read, exact inverse four-substitution relation"
+    }
+  ],
+  "saved_evidence": [
+    {
+      "name": "old joint ARTIFACT_MANIFEST.json",
+      "bytes": 4988,
+      "sha256": "4e1803cc9eb70315679617c07af71be6aa7d60d0955a984f039922f413904a97",
+      "git_blob": "1c943055d8fb5d80fa7f149295a777127c8656a9",
+      "semantic_read": "full",
+      "not_recomputed_numerically": true
+    },
+    {
+      "name": "old complete binary receiver result",
+      "bytes": 6470,
+      "sha256": "ba3102aeba4191976dc875addbbdaaa595bec1eb00838d634830286d87d49840",
+      "git_blob": "32722d460ce411e578d3f9c0005643994b941749",
+      "semantic_read": "full",
+      "old_mismatch_preserved": true,
+      "not_recomputed_numerically": true
+    }
+  ],
+  "concrete_controls": [
+    {
+      "name": "INPUT.json",
+      "bytes": 34848,
+      "sha256": "fd76bd674fcf73f63748c61d604a45142d255f52c126db52d08bab7d320e9436",
+      "git_blob": "9528dd54ea10e7f5fbe47050c143f722967c63db",
+      "semantic_read": "complete identity and two-field JSON reverse comparison"
+    },
+    {
+      "name": "ROOT_BOOTSTRAP.py",
+      "bytes": 2154,
+      "sha256": "91f45599ac7a83587aee3f050a9096112d295d00362ed44979f11fd96fc33959",
+      "git_blob": "1211b68ee94b93ca05b14161b1670e251a29e83b",
+      "semantic_read": "full"
+    },
+    {
+      "name": "ROOT_PROCESS.json",
+      "bytes": 4025,
+      "sha256": "23b8ba257c16442f5ddc7fc17c03f9c66f75e9ba5d36c052537e953788a2436a",
+      "git_blob": "68e5aed4a02cdf080f2d5612197181d521acf846",
+      "semantic_read": "full"
+    }
+  ],
+  "source_lines_full": 1754,
+  "reference_lines_full": 246,
+  "all_source_checks_are_static": true,
+  "not_claimed": [
+    "all unchanged helper implementations re-reviewed in this turn",
+    "new actual VJP/JVP/codec/test pass",
+    "remote staging independently observed",
+    "old F32 mismatch reclassified",
+    "hard F32 map ordinary differentiability",
+    "thetaF or global shared-theta optimum"
+  ],
+  "execution": {
+    "candidate_source_import": 0,
+    "AST_or_compile": 0,
+    "model": 0,
+    "Torch": 0,
+    "VJP": 0,
+    "JVP": 0,
+    "codec": 0,
+    "tests": 0,
+    "receiver": 0,
+    "H": 0,
+    "Git_ref_mutation": 0
+  },
+  "storage": {
+    "local_materialized": false,
+    "intended_library_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/joint_ndu_bundle_f64_adjoint_peer_v2",
+    "immutable_Git_only": true
+  }
+}

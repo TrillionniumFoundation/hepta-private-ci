@@ -1,0 +1,114 @@
+{
+  "schema": "root-floor64-original-phase-reception-v1",
+  "checks": 145,
+  "normal": true,
+  "received_journal": {
+    "bytes": 44626,
+    "sha256": "fd3efe55ee0fa5ff8abbd51bca7a6dec15777d9367df6de7eb11ddf9152e62cc",
+    "git_blob": "e562d1cca5d530453a68d7f36ca004c9ff52764d"
+  },
+  "rows": 32,
+  "integer_nanoseconds_hashed_from_raw_text_without_JS_number_roundtrip": true,
+  "identity": {
+    "capture_policy": {
+      "adapter_source_sha256": "0f6cd786bbe622fd3f45a9088cb5817cbaf098a6c19e296ebeebf31f65fb1417",
+      "schema": "hepta-colab-stage-receipts-v1",
+      "sink_source_sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"
+    },
+    "code_sha256": "15ad9fc60dcfd3948fb390d1fd64fc00a90b79239d23bc678de2bcc5a3623f9b",
+    "identity": {
+      "endpoint": "m-s-use4a11-2naexogebdctx",
+      "job_id": "2f515885-0283-4c19-bc29-78e9a66c0bd2",
+      "kernel_id": "3d2434b0-6cb3-44f7-9b41-cb92d631b7f6",
+      "session_id": "b17852fe-5e56-4da2-abb7-f07f2df41896"
+    },
+    "payload_sha256": "cbb29935d05d461eb08cfeaea853e190dfbe1da57332d8b4e34e94eee5bf6f6f",
+    "private_contract_sha256": "e8bd1216e4266ffecf569c1a84e9c915740aa943ad9410d306c7769d9393ed29",
+    "private_protocol_sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+    "profile_sha256": "0acaad46e28113c7138a386bbb8ea75d738ac98dcaefd368ce0ca2f3343810b3",
+    "runner_sha256": "33fbb94bd16a5c652ccae44cc5494966f8fa5744efa5c1e8702de7ad77e89778"
+  },
+  "prepare_returned": true,
+  "archive_put_raised": [
+    {
+      "error": {
+        "class": "ConnectionError",
+        "module": "requests.exceptions"
+      }
+    }
+  ],
+  "science_wrapper_execute_seen": false,
+  "terminal_science_receipt_seen": false,
+  "historical_nonexecution_inferred": false,
+  "job_replayed": false,
+  "stage_observation": {
+    "account_bootstrap_or_job_state_written": false,
+    "atomic_remote_snapshot": false,
+    "historical_nonexecution_inferred": false,
+    "job_id": "2f515885-0283-4c19-bc29-78e9a66c0bd2",
+    "local_state_at_snapshot": "unknown",
+    "management_observation_schema": "hepta-colab-original-stage-control-v1",
+    "object_limit_is_post_read_validation_not_a_new_wire_cap": true,
+    "objects": [
+      {
+        "logical_byte_cap": 65536,
+        "match_scope": "complete_original_claim",
+        "observation": "PRESENT_MATCH",
+        "observed_bytes": 2145,
+        "read_attempts": 1,
+        "role": "stage_claim",
+        "sha256": "3c0bae02513db907e68057b47ea709ee17d83ace8ee409cc6b465cac5eae3ad0"
+      },
+      {
+        "logical_byte_cap": 1296649,
+        "observation": "ABSENT_THIS_READ",
+        "read_attempts": 1,
+        "role": "stage_archive"
+      },
+      {
+        "logical_byte_cap": 65536,
+        "observation": "ABSENT_THIS_READ",
+        "read_attempts": 1,
+        "role": "runner_request"
+      },
+      {
+        "logical_byte_cap": 65536,
+        "observation": "ABSENT_THIS_READ",
+        "read_attempts": 1,
+        "role": "runner_status"
+      }
+    ],
+    "observation_only": true,
+    "original_profile_reused": true,
+    "original_registered_release_binding": {
+      "account_auth_protocol_sdk_identity_preserved": true,
+      "accounts_file_sha256": "6b06355469ca6ba3f6d8dcfe7efc9832bde4be0775f6bbbfaa954497f4e5c2c6",
+      "control_closure_sha256": "5d7aa62c7224db0e9b69c6f7f38cae4d533e137f1d90d12454b0c266fd5d1711",
+      "cross_version": false,
+      "current_job_release": "private-inputs-phase-chunks-v1",
+      "job_id": "2f515885-0283-4c19-bc29-78e9a66c0bd2",
+      "original_release_identity_sha256": "033ef0e0dd12955ae3ab3c1232f6367836afab2f9709daa0d7bf440d5568f43d",
+      "original_runner_only_read_never_imported_or_executed": true,
+      "original_runner_sha256": "33fbb94bd16a5c652ccae44cc5494966f8fa5744efa5c1e8702de7ad77e89778",
+      "registry_file_sha256": "f21a77fe04f205897b59ae18de266b5b238c51f8d33f80b89990f7673801dce2",
+      "registry_or_job_state_written": false,
+      "resume_release_or_science_authorized": false,
+      "schema": "hepta-colab-original-registered-stage-binding-v1",
+      "selected_original_release": "private-inputs-phase-chunks-v1"
+    },
+    "profile_sha256": "0acaad46e28113c7138a386bbb8ea75d738ac98dcaefd368ce0ca2f3343810b3",
+    "provider_observation": "CREATED_USING_NORMAL_IDENTITY_CHECKS",
+    "provider_wire_limit_unchanged": true,
+    "provision_key_sha256": "02f00d721b228d4ce6081ffd58888b85cf30baad937b0c95294ae9ff431172c3",
+    "provisioning_and_profile_read_only": true,
+    "read_calls_attempted": 4,
+    "release_authorized": false,
+    "resume_authorized": false,
+    "schema": "hepta.private-stage-readonly-observation.draft.v1",
+    "scientific_dispatch_authorized": false,
+    "terminal_job_transition": false
+  },
+  "original_cancel_requested": 1797848478.530391,
+  "original_cancel_proves_stopped": false,
+  "scientific_result_received": false
+}

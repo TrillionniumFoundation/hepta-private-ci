@@ -159,7 +159,7 @@ fn displays_foreign_paths_relative_to_their_environment_root() {
             .expect("valid Windows file path"),
     );
 
-    assert_eq!(tracker.display_path(&path), r"src\main.rs");
+    assert_eq!(tracker.display_path(&path), "src/main.rs");
 }
 
 #[tokio::test]
@@ -517,4 +517,176 @@ fn large_rewrite_returns_promptly_and_preserves_exact_content() {
         fs::read_to_string(path).expect("read large file"),
         new_content
     );
+}
+
+#[test]
+fn git_headers_preserve_posix_path_identity() -> anyhow::Result<()> {
+    for (root, uri, left_label, right_label, filename) in [
+        (
+            Some("file:///workspace"),
+            "file:///workspace/notes%5Cdraft.txt",
+            r#""a/notes\\draft.txt""#,
+            r#""b/notes\\draft.txt""#,
+            r"notes\draft.txt",
+        ),
+        (
+            Some("file:///workspace"),
+            "file:///workspace/notes/draft.txt",
+            "a/notes/draft.txt",
+            "b/notes/draft.txt",
+            "notes/draft.txt",
+        ),
+        (
+            Some("file:///workspace"),
+            "file:///workspace/notes%20draft.txt",
+            r#""a/notes draft.txt""#,
+            r#""b/notes draft.txt""#,
+            "notes draft.txt",
+        ),
+        (
+            None,
+            "file:///workspace/notes%5Cdraft.txt",
+            r#""a//workspace/notes\\draft.txt""#,
+            r#""b//workspace/notes\\draft.txt""#,
+            r"/workspace/notes\draft.txt",
+        ),
+    ] {
+        let tracker = match root {
+            Some(root) => TurnDiffTracker::with_environment_display_roots([(
+                "".to_string(),
+                PathUri::parse(root)?,
+            )]),
+            None => TurnDiffTracker::new(),
+        };
+        let path = TrackedPath::new("", &PathUri::parse(uri)?);
+        let diff = tracker
+            .render_diff(&path, Some("before\n"), &path, Some("after\n"))
+            .ok_or_else(|| anyhow::anyhow!("ordinary update must produce a diff"))?;
+        let left_oid = git_blob_sha1_hex("before\n");
+        let right_oid = git_blob_sha1_hex("after\n");
+        let expected = format!(
+            "diff --git {left_label} {right_label}\nindex {left_oid}..{right_oid}\n--- {left_label}\n+++ {right_label}\n@@ -1 +1 @@\n-before\n+after\n"
+        );
+        assert_eq!(diff, expected);
+        assert_eq!(
+            codex_git_utils::extract_paths_from_patch(&diff),
+            vec![filename.to_string()],
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn windows_git_paths_preserve_the_opaque_environment_prefix() -> anyhow::Result<()> {
+    for (root, uri) in [
+        (
+            "file:///C:/workspace/project",
+            "file:///C:/workspace/project/src/main.rs",
+        ),
+        (
+            "file://server/share/project",
+            "file://server/share/project/src/main.rs",
+        ),
+    ] {
+        let tracker = TurnDiffTracker::with_environment_display_roots([
+            ("local".to_string(), PathUri::parse("file:///workspace")?),
+            (r"worker\one".to_string(), PathUri::parse(root)?),
+        ]);
+        let path = TrackedPath::new(r"worker\one", &PathUri::parse(uri)?);
+        assert_eq!(tracker.display_path(&path), r"worker\one/src/main.rs");
+        let diff = tracker
+            .render_diff(&path, Some("before\n"), &path, Some("after\n"))
+            .ok_or_else(|| anyhow::anyhow!("ordinary Windows update must produce a diff"))?;
+        let left_oid = git_blob_sha1_hex("before\n");
+        let right_oid = git_blob_sha1_hex("after\n");
+        let expected = format!(
+            r#"diff --git "a/worker\\one/src/main.rs" "b/worker\\one/src/main.rs"
+index {left_oid}..{right_oid}
+--- "a/worker\\one/src/main.rs"
++++ "b/worker\\one/src/main.rs"
+@@ -1 +1 @@
+-before
++after
+"#,
+        );
+        assert_eq!(diff, expected);
+        assert_eq!(
+            codex_git_utils::extract_paths_from_patch(&diff),
+            vec![r"worker\one/src/main.rs".to_string()],
+        );
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn posix_component_names_round_trip_through_generated_diff() -> anyhow::Result<()> {
+    let source = tempdir()?;
+    let destination = tempdir()?;
+    assert!(
+        Command::new("git")
+            .args(["init", "--quiet"])
+            .current_dir(destination.path())
+            .status()?
+            .success()
+    );
+    assert!(
+        Command::new("git")
+            .args(["config", "core.autocrlf", "false"])
+            .current_dir(destination.path())
+            .status()?
+            .success()
+    );
+    let delta = apply_verified_patch(
+        source.path(),
+        r"*** Begin Patch
+*** Add File: notes\draft.txt
++literal component
+*** Add File: notes/draft.txt
++directory component
+*** End Patch",
+    )
+    .await;
+    let mut tracker = tracker_with_root(source.path());
+    tracker.track_delta("", &delta);
+    let diff = tracker
+        .get_unified_diff()
+        .ok_or_else(|| anyhow::anyhow!("both ordinary additions must be tracked"))?;
+    assert_eq!(
+        codex_git_utils::extract_paths_from_patch(&diff),
+        vec![
+            "notes/draft.txt".to_string(),
+            r"notes\draft.txt".to_string()
+        ],
+    );
+    let result = apply_git_patch(&ApplyGitRequest {
+        cwd: destination.path().to_path_buf(),
+        diff: diff.clone(),
+        revert: false,
+        preflight: false,
+    })?;
+    assert_eq!(result.exit_code, 0, "{}", result.stderr);
+    assert_eq!(
+        [
+            fs::read_to_string(destination.path().join(r"notes\draft.txt"))?,
+            fs::read_to_string(destination.path().join("notes/draft.txt"))?,
+        ],
+        ["literal component\n", "directory component\n"],
+    );
+    // The existing reverse consumer must extract the same two identities before staging.
+    let reverted = apply_git_patch(&ApplyGitRequest {
+        cwd: destination.path().to_path_buf(),
+        diff,
+        revert: true,
+        preflight: false,
+    })?;
+    assert_eq!(reverted.exit_code, 0, "{}", reverted.stderr);
+    assert_eq!(
+        [
+            destination.path().join(r"notes\draft.txt").try_exists()?,
+            destination.path().join("notes/draft.txt").try_exists()?,
+        ],
+        [false, false],
+    );
+    Ok(())
 }

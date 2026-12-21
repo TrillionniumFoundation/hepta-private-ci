@@ -1,0 +1,277 @@
+{
+  "schema": "hepta-next-full-source-scope-batch48-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "status": "Fixed unread ordinary source only; all semantic credit zero until complete visible reading",
+  "previous_paths_after_batch47_candidate": 2343,
+  "previous_paths_formally_root_accepted": 1793,
+  "file_count": 50,
+  "total_bytes": 316033,
+  "priorities": [
+    "Actual multi-agent/provider tool and request-user-input consumers",
+    "Extension capability/contributor contracts plus real registry/input/policy regression source",
+    "Control UI web host: authenticated transport, lifecycle, original-operation lookup and persistence; separate model/NDU capabilities from interface existence"
+  ],
+  "files": [
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents.rs",
+      "bytes": 3594,
+      "git_blob": "87afc2b7cffac4b1d25363af8e6f29c3016fa8e4"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents/close_agent.rs",
+      "bytes": 5689,
+      "git_blob": "cdaf4233bbb98318d6d9f8fad1b4766f6eedfa83"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents/resume_agent.rs",
+      "bytes": 6662,
+      "git_blob": "7f5b2e9c1702f1e61dfc2b40da91f4cb7460043a"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents/send_input.rs",
+      "bytes": 5630,
+      "git_blob": "b4ea2e2c5eafa99d1e97427285c1155a1eb67f23"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents/spawn.rs",
+      "bytes": 9044,
+      "git_blob": "d7a69f5a898de24837db18baa8efcccba7bd702c"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents/wait.rs",
+      "bytes": 11407,
+      "git_blob": "84ebc35c1eb840b2e32b8fe021f882bc1de85b79"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/request_user_input.rs",
+      "bytes": 3937,
+      "git_blob": "f586f7afd42546840c4006bf4d570cff16e7ef28"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/request_user_input_spec.rs",
+      "bytes": 4661,
+      "git_blob": "ede0d85bea5c2829939ca1575a25053425dcb59f"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/request_user_input_spec_tests.rs",
+      "bytes": 8201,
+      "git_blob": "6d2e25ec0f1ac7bb2ae638acf6f7a5af27bd4193"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/request_user_input_tests.rs",
+      "bytes": 7676,
+      "git_blob": "ce213e392e56f1fd4fd90fd16e95996b9d492250"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/wait_for_environment.rs",
+      "bytes": 6170,
+      "git_blob": "0f3a1628fb2c50df5be0fe72eea2a8c79b793935"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/capabilities/agent.rs",
+      "bytes": 1087,
+      "git_blob": "3ecdfdf5fd5e80923585ab823f710b591eb654fe"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/capabilities/conversation_history.rs",
+      "bytes": 584,
+      "git_blob": "99e7c2cce3054995d309a5593c872b667151d743"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/capabilities/events.rs",
+      "bytes": 1497,
+      "git_blob": "c19624a1704a7a91d486714eb52b5762a53863c2"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/capabilities/internal_session.rs",
+      "bytes": 1211,
+      "git_blob": "756dbd550b8394a26573ef1be8badfeb615bbd70"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/capabilities/metrics.rs",
+      "bytes": 539,
+      "git_blob": "b61b3d96162518f75000d422ea0ae742271785d6"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/capabilities/mod.rs",
+      "bytes": 624,
+      "git_blob": "deb5cba7230ac6cf5dbe47c174838096bdc8d723"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/capabilities/response_items.rs",
+      "bytes": 1178,
+      "git_blob": "6c300e2bf14b4cab34ee60ee82fac0d2df485408"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/approval_review.rs",
+      "bytes": 2487,
+      "git_blob": "5669ada8239c3f809fe8f29e9017ae975d298ff9"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/context.rs",
+      "bytes": 719,
+      "git_blob": "fb6239ec4b43148f9aed9fa6f3f377344151fcac"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/mcp.rs",
+      "bytes": 5491,
+      "git_blob": "81338deda8a8a0cb23f8e1e4c121969e35421d5e"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/prompt.rs",
+      "bytes": 1836,
+      "git_blob": "cc4e261925e55fe27a82c68eca46ab907d701135"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/skill_invocation.rs",
+      "bytes": 936,
+      "git_blob": "5479c54177909ca6607dd9f534f2b7b524286abf"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/tool_lifecycle.rs",
+      "bytes": 3162,
+      "git_blob": "3cf072cef8831d5c77337847932e376f2d2c748e"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/tool_policy.rs",
+      "bytes": 2720,
+      "git_blob": "73ffee2400c0a69c009509a71458589938b9cdd4"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/world_state.rs",
+      "bytes": 4715,
+      "git_blob": "2c93d18afe3cc0064a6f4c9a1a68090d1df0fe4a"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/qualification.rs",
+      "bytes": 1688,
+      "git_blob": "06278b16957c16d2b034f0957e525e35dc03905d"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/state.rs",
+      "bytes": 4661,
+      "git_blob": "7d6e79dc5872968147c1aba00b4aa08d1efdae4c"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/user_instructions.rs",
+      "bytes": 1684,
+      "git_blob": "d5fd63c19712804ee62115e81e1ce506c7e72cd8"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/tests/capabilities.rs",
+      "bytes": 2873,
+      "git_blob": "16114102cc420061b8c66f0853fff73fceda4578"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/tests/model_provider_input.rs",
+      "bytes": 4748,
+      "git_blob": "7f79aea866130db81839dd9dc197f7b4ddaf98a9"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/tests/model_provider_policy.rs",
+      "bytes": 6261,
+      "git_blob": "8e61d842d66d9b0fa5dac16de2e7a211d25fa610"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/tests/registry.rs",
+      "bytes": 21295,
+      "git_blob": "b1b8a25826ccbb8555310cb208d67280e264cc61"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/tests/state.rs",
+      "bytes": 5709,
+      "git_blob": "e8989c7d024d26d7e155cfc9751021b0ac90ab68"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/app.rs",
+      "bytes": 16967,
+      "git_blob": "8832db4a018217686e57f63de76d84934517c24d"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/app/chat.rs",
+      "bytes": 13812,
+      "git_blob": "21574e9fb5400f1d9e180b53c9c0a9a1c1ef98c3"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/app/chat/projection.rs",
+      "bytes": 9352,
+      "git_blob": "1bca0c26a2a158ceed95c2115da199e8b347e650"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/app/effects.rs",
+      "bytes": 12718,
+      "git_blob": "252b038dd31d3d3dcddda0ba397791e6c3f83a10"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/app/lifecycle.rs",
+      "bytes": 15698,
+      "git_blob": "0fe495f44fb65585cf729d519f71504e35efbe23"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/app/maintenance.rs",
+      "bytes": 4205,
+      "git_blob": "788e57d0ca45b2ae1498af466e7bfdb8bb2ad914"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/lib.rs",
+      "bytes": 617,
+      "git_blob": "e5e7a9befc54f383145ffffd520629d638f43dcc"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/recovery.rs",
+      "bytes": 11856,
+      "git_blob": "115760b2f59167e2ea9a88d46651c520b2bb6610"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/recovery/browser.rs",
+      "bytes": 9479,
+      "git_blob": "168e0d857044930d097b5b6f76760119cd7ef2d0"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/recovery/directory.rs",
+      "bytes": 7714,
+      "git_blob": "e735f55ad3a3b3d1d4adb4ba9983e758619b7923"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/recovery/storage_tests.rs",
+      "bytes": 16353,
+      "git_blob": "1bdd043b093df5eb774368f23b5d11691417053a"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/shell.rs",
+      "bytes": 14222,
+      "git_blob": "67ef24b68b8302e173d16813dea76f76b4108bb8"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/transport.rs",
+      "bytes": 8422,
+      "git_blob": "b3adc29bb9ddd438d1c417b7197dac38ed2e7902"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/transport/browser.rs",
+      "bytes": 12508,
+      "git_blob": "01e5dbde99e3afa43df66a02153e819b0854c2a1"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/transport/contract_tests.rs",
+      "bytes": 6958,
+      "git_blob": "3d9bf7e953f474b737f30a89c2277453a0ec5008"
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/transport/deadline.rs",
+      "bytes": 4776,
+      "git_blob": "80c4f75a5610fc8924779658cc9461af9d1bdfe0"
+    }
+  ],
+  "whole_file_semantic_credit_awarded": false,
+  "execution_forbidden": [
+    "project",
+    "tests",
+    "science",
+    "H",
+    "native",
+    "Git tree/commit/ref"
+  ],
+  "cryptanalysis_or_exploitation": "excluded; ordinary defensive/functional review only"
+}

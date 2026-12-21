@@ -1,0 +1,95 @@
+{
+  "schema": "hepta-f44-supported-v8-prebuilt-contract-v1",
+  "status": "Static original-source contract; ROOT sole native executor",
+  "original_linux_dependency_DELIVERY": "cf23bddaca088f3c731247a577deed262195dc74",
+  "worktree": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "resolved_crate_version": "150.4.0",
+  "required_target": "x86_64-unknown-linux-gnu",
+  "profile": "ptrcomp_sandbox_release",
+  "feature_source": {
+    "path": "codex-rs/code-mode-runtime/Cargo.toml",
+    "git_blob": "e3708b657ebd5e05a289acffea1dccb2061db4fd",
+    "line": 24,
+    "feature": "v8_enable_sandbox"
+  },
+  "release_base": "https://github.com/openai/codex/releases/download/rusty-v8-v150.4.0",
+  "required_assets": [
+    "librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+    "src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+    "rusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.sha256"
+  ],
+  "required_asset_digests": {
+    "status": "Not received by this static review; ROOT must capture the original published two-entry manifest and verify both full artifact bytes using the existing resolver.",
+    "archive_sha256": null,
+    "binding_sha256": null
+  },
+  "crate_source_checksum_not_archive_digest": "42a978ff11f15b24e5c05a7123cf2b68f41e763546699781a924ef4e2cf43a49",
+  "checked_in_sha_manifest_scope": "Only upstream Windows MSVC archives; not the Linux release-pair checksum manifest",
+  "entrypoint": {
+    "path": "scripts/hepta_ci_v8.py",
+    "git_blob": "ec37399ea946a839e6161f3076eff3c291b52091",
+    "argv": [
+      "python3",
+      "scripts/hepta_ci_v8.py"
+    ],
+    "cwd": "repository root",
+    "environment": {
+      "CODEX_REPO_ROOT": "exact isolated repository root",
+      "PYTHONPATH": "scripts",
+      "GITHUB_ENV": "new task-specific append destination chosen by ROOT",
+      "TMPDIR": "new existing task-specific temporary directory chosen by ROOT"
+    },
+    "existing_user_HOME": "preserved"
+  },
+  "import_closure": [
+    {
+      "path": "scripts/codex_package/__init__.py",
+      "git_blob": "bf8a68ab7816022154af77f91000b647898e5729"
+    },
+    {
+      "path": "scripts/codex_package/targets.py",
+      "git_blob": "9c1fa10145849751152a3aed7d03f56c8daafe33"
+    },
+    {
+      "path": "scripts/codex_package/v8.py",
+      "git_blob": "66ecb6351e870a44c9a2d1694ad3eb0dc32365a2"
+    }
+  ],
+  "entrypoint_effects": [
+    "Run rustc -vV at exact repo/codex-rs with60s timeout; require exactly one supported host",
+    "Resolve exactly one v8 crate version from the same repository Cargo.lock",
+    "Download original release manifest and exact archive/binding or verify cached bytes",
+    "Use tempfile.gettempdir()/codex-package; task-specific TMPDIR isolates from shared cache",
+    "Validate both returned values, then append only RUSTY_V8_ARCHIVE and RUSTY_V8_SRC_BINDING_PATH to GITHUB_ENV"
+  ],
+  "early_return_boundary": [
+    "V8_FROM_SOURCE=true/1/yes returns empty map without release download",
+    "Both existing archive/binding overrides return empty map without revalidation",
+    "Only one override raises; do not silently unset or mix a preexisting pair",
+    "An empty return is not proof of new artifact validation"
+  ],
+  "admission_and_reuse": [
+    "ROOT verifies exact original helper/import/lock pins against its actual worktree before execution",
+    "ROOT records actual rustc host; do not use package default_target whose Linux default is musl",
+    "ROOT captures two-entry SHA manifest and exact admitted artifact hashes/bytes/paths",
+    "Existing parser requires exactly the expected archive and binding filenames and64lowercasehex digests",
+    "Pass both admitted paths into unchanged cargo build and subsequent original just test environment",
+    "Keep original target/features/toolchain/RUSTFLAGS/cache identity/budget/test selection/retry/deadline; --test-threads=4 remains explicit original F44 plan"
+  ],
+  "non_changes": [
+    "No dependency bump or lock update",
+    "No sandbox feature disable",
+    "No RUSTY_V8_MIRROR substitution",
+    "No CI adjacent permissions/sysctl steps inherited",
+    "No extra source build or release publication triggered",
+    "No user HOME override"
+  ],
+  "actual_build_executed_by_agent": false,
+  "actual_release_assets_received_by_agent": false,
+  "H_calls": 0,
+  "project_execution": 0,
+  "ref_mutations": 0,
+  "current_main_coverage_transfer": false
+}

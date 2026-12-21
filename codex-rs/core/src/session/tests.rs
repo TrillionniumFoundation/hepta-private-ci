@@ -6953,8 +6953,21 @@ async fn load_latest_config_for_session(session: &Session) -> Config {
         .expect("load latest config for session")
 }
 
+#[derive(Default)]
+struct SessionInitTestOverrides {
+    thread_store: Option<Arc<dyn codex_thread_store::ThreadStore>>,
+    extensions: Option<Arc<codex_extension_api::ExtensionRegistry<Config>>>,
+}
+
 async fn make_session_with_config_and_rx(
     mutator: impl FnOnce(&mut Config),
+) -> anyhow::Result<(Arc<Session>, async_channel::Receiver<Event>)> {
+    make_session_with_startup_overrides_and_rx(mutator, SessionInitTestOverrides::default()).await
+}
+
+async fn make_session_with_startup_overrides_and_rx(
+    mutator: impl FnOnce(&mut Config),
+    overrides: SessionInitTestOverrides,
 ) -> anyhow::Result<(Arc<Session>, async_channel::Receiver<Event>)> {
     let codex_home = tempfile::tempdir().expect("create temp dir");
     let mut config = build_test_config(codex_home.path()).await;
@@ -7022,7 +7035,20 @@ async fn make_session_with_config_and_rx(
         &config,
         Arc::clone(&auth_manager),
     ));
-    let mcp_manager = Arc::new(McpManager::new(Arc::clone(&plugins_manager)));
+    let extensions = overrides
+        .extensions
+        .unwrap_or_else(|| Arc::new(codex_extension_api::ExtensionRegistryBuilder::new().build()));
+    let mcp_manager = Arc::new(McpManager::new_with_extensions(
+        Arc::clone(&plugins_manager),
+        Arc::clone(&extensions),
+        Default::default(),
+    ));
+    let thread_store = overrides.thread_store.unwrap_or_else(|| {
+        Arc::new(codex_thread_store::LocalThreadStore::new(
+            codex_thread_store::LocalThreadStoreConfig::from_config(config.as_ref()),
+            /*state_db*/ None,
+        ))
+    });
     let skills_service = Arc::new(HostSkillsService::new(
         config.codex_home.clone(),
         /*bundled_skills_enabled*/ true,
@@ -7048,7 +7074,7 @@ async fn make_session_with_config_and_rx(
         plugins_manager,
         mcp_manager,
         Arc::new(codex_code_mode::DisabledCodeModeSessionProvider),
-        Arc::new(codex_extension_api::ExtensionRegistryBuilder::new().build()),
+        extensions,
         codex_extension_api::ExtensionDataInit::default(),
         ClientMcpExtensions::default(),
         AgentControl::default(),
@@ -7056,10 +7082,7 @@ async fn make_session_with_config_and_rx(
         environment_manager,
         /*inherited_environments*/ None,
         /*analytics_events_client*/ None,
-        Arc::new(codex_thread_store::LocalThreadStore::new(
-            codex_thread_store::LocalThreadStoreConfig::from_config(config.as_ref()),
-            /*state_db*/ None,
-        )),
+        thread_store,
         codex_rollout_trace::ThreadTraceContext::disabled(),
         /*attestation_provider*/ None,
         /*external_time_provider*/ None,
@@ -13897,3 +13920,6 @@ async fn normal_completion_observer_excludes_start_abort_and_suspend_owners() {
         "normal completion must never wait on a start, explicit abort or suspension owner"
     );
 }
+
+#[path = "initialization_persistence_tests.rs"]
+mod initialization_persistence_tests;

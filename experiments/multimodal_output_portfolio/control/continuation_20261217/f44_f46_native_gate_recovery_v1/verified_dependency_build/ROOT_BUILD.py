@@ -1,0 +1,100 @@
+import os,sys,pathlib,json,hashlib,stat,subprocess,time,traceback
+os.umask(0o077)
+spec=json.loads(sys.stdin.read(65537))
+task=pathlib.Path("/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1")
+repo=task/"repo";work=repo/"codex-rs"
+out=task/"f46_extension"/"native_dependency_build_verified_v8_v2";out.mkdir(exist_ok=False)
+env=dict(os.environ,GIT_NO_LAZY_FETCH="1",GIT_OPTIONAL_LOCKS="0")
+started=time.monotonic();records=[];artifacts={};normal=False;error=None
+
+def pin_file(p,executable=False):
+ s=p.lstat();assert stat.S_ISREG(s.st_mode),str(p)
+ if executable:assert s.st_mode & 0o111,str(p)
+ h=hashlib.sha256();size=0
+ with p.open("rb") as f:
+  while True:
+   b=f.read(1024*1024)
+   if not b:break
+   size+=len(b);h.update(b)
+ assert size==s.st_size
+ return {"path":str(p),"bytes":size,"sha256":h.hexdigest(),"mode":oct(stat.S_IMODE(s.st_mode))}
+
+def source_gate():
+ r=subprocess.run(["/usr/bin/git","-C",str(repo),"status","--porcelain=v1","-z","--untracked-files=all"],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+ assert r.returncode==0
+ rows=[x.decode() for x in r.stdout.split(b"\0") if x]
+ assert {x[3:] for x in rows}=={x["path"] for x in spec["pins"]},"source status"
+ for row in spec["pins"]:
+  a=pin_file(repo/row["path"]);assert a["bytes"]==row["bytes"] and a["sha256"]==row["sha256"],row["path"]
+ return rows
+
+try:
+ before=source_gate()
+ for row in spec["v8_pair"]:
+  p=pathlib.Path(row["path"]);a=pin_file(p)
+  assert (a["bytes"],a["sha256"])==(row["bytes"],row["sha256"]),row["name"]
+  assert os.environ.get(row["name"])==row["path"],"paired V8 environment mismatch"
+ assert "CODEX_SKIP_BWRAP_BUILD" not in os.environ,"existing skip-build env prevents real bwrap admission"
+ assert len(spec["builds"])==6 and sum(len(b["bins"]) for b in spec["builds"])==7
+ print(json.dumps({"schema":"f44-f46-native-dependency-build-start-v2","source_paths":len(spec["pins"]),"build_requests":6,"expected_bins":7,"changes_to_test_timeout_retry_selection_permissions":False}),flush=True)
+ for build in spec["builds"]:
+  identity=build["id"];stdout=out/(identity+".stdout.jsonl");stderr=out/(identity+".stderr.log")
+  argv=["/home/qian-qi/.cargo/bin/cargo"]+build["argv"][1:]
+  print(json.dumps({"starting":identity,"argv":argv}),flush=True)
+  t=time.monotonic()
+  with stdout.open("xb") as so,stderr.open("xb") as se:
+   run=subprocess.run(argv,cwd=work,env=env,stdin=subprocess.DEVNULL,stdout=so,stderr=se,timeout=max(1,6900-(time.monotonic()-started)))
+  record={"id":identity,"argv":argv,"returncode":run.returncode,"wall_seconds":time.monotonic()-t,"stdout":pin_file(stdout),"stderr":pin_file(stderr),"artifacts":[]}
+  records.append(record)
+  with (out/(identity+".RECEIPT.json")).open("x") as f:json.dump(record,f,sort_keys=True)
+  if run.returncode!=0:
+   with stderr.open("rb") as f:f.seek(max(0,stderr.stat().st_size-8192));tail=f.read(8192).decode("utf-8","replace")
+   print(json.dumps({"build_failed":identity,"exit":run.returncode,"stderr_tail":tail}),flush=True)
+   raise RuntimeError("normal build failed: "+identity+" exit "+str(run.returncode))
+  selected=[];bwrap_cfg=False
+  expected_manifest=str(repo/build["manifest"])
+  with stdout.open("r",encoding="utf-8") as f:
+   for line in f:
+    msg=json.loads(line)
+    if msg.get("reason")=="build-script-executed" and str(msg.get("package_id","")).startswith("path+file://"+str(work/"bwrap")+"#"):
+     if "bwrap_available" in msg.get("cfgs",[]):bwrap_cfg=True
+    if msg.get("reason")!="compiler-artifact" or msg.get("manifest_path")!=expected_manifest:continue
+    target=msg.get("target",{})
+    if "bin" not in target.get("kind",[]) or target.get("name") not in build["bins"] or not msg.get("executable"):continue
+    p=pathlib.Path(msg["executable"]);assert p.is_absolute() and not p.is_symlink()
+    assert os.path.commonpath((str(p),os.environ["CARGO_TARGET_DIR"]))==os.environ["CARGO_TARGET_DIR"]
+    artifact={"name":target["name"],"package_id":msg["package_id"],"manifest_path":msg["manifest_path"],"fresh":msg["fresh"],"profile":msg["profile"],**pin_file(p,True)}
+    for key in ("CARGO_BIN_EXE_"+target["name"],"CARGO_BIN_EXE_"+target["name"].replace("-","_")):
+     if key in os.environ:
+      bound=pathlib.Path(os.environ[key]);assert bound.is_absolute() and bound.resolve()==p.resolve(),"existing executable binding conflict: "+key
+    selected.append(artifact);artifacts[target["name"]]=artifact
+  assert len(selected)==len(build["bins"]) and {a["name"] for a in selected}==set(build["bins"]),"complete artifact names "+identity
+  if identity=="linux_bwrap":assert bwrap_cfg,"normal bwrap_available build cfg absent"
+  record["artifacts"]=selected;record["bwrap_available_observed"]=bwrap_cfg if identity=="linux_bwrap" else None
+  with (out/(identity+".ARTIFACTS.json")).open("x") as f:json.dump(record,f,sort_keys=True)
+  print(json.dumps({"completed":identity,"exit":0,"artifacts":selected}),flush=True)
+ assert len(artifacts)==7
+ a=artifacts["bwrap"];p=pathlib.Path(a["path"]);destination=p.parent/"codex-resources"/"bwrap"
+ assert not destination.parent.is_symlink()
+ destination.parent.mkdir(exist_ok=True)
+ if destination.exists() or destination.is_symlink():
+  d=pin_file(destination,True);assert d["bytes"]==a["bytes"] and d["sha256"]==a["sha256"],"existing bwrap resource conflict"
+  staged=False
+ else:
+  with p.open("rb") as src,destination.open("xb") as dst:
+   while True:
+    block=src.read(1024*1024)
+    if not block:break
+    dst.write(block)
+  os.chmod(destination,stat.S_IMODE(p.stat().st_mode));staged=True
+  d=pin_file(destination,True);assert d["bytes"]==a["bytes"] and d["sha256"]==a["sha256"]
+ bwrap_resource={"copied_new":staged,"source":a,"destination":d,"existing_digest_configuration_changed":False}
+ after=source_gate();assert after==before
+ normal=True
+except Exception as exc:
+ error={"type":type(exc).__name__,"message":str(exc),"traceback":traceback.format_exc()[-8192:]}
+result={"schema":"f44-f46-native-dependency-build-result-v2","normal":normal,"exit":0 if normal else 1,"records":records,"artifacts":artifacts,"error":error,"source_pins":spec["pins"],"wall_seconds":time.monotonic()-started,"test_suite_executed":False,"new_features_or_integrity_bypass":False,"verified_project_v8_pair":spec["v8_pair"]}
+if normal:result["bwrap_resource"]=bwrap_resource
+with (out/"RESULT.json").open("x") as f:json.dump(result,f,sort_keys=True)
+print(json.dumps({"normal":normal,"completed_builds":sum(r["returncode"]==0 for r in records),"admitted_artifacts":len(artifacts),"result_path":str(out/"RESULT.json"),"error":error}),flush=True)
+raise SystemExit(result["exit"])
