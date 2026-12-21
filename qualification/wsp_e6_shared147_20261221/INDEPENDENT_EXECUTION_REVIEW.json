@@ -1,0 +1,160 @@
+{
+  "schema": "hepta.shared147.independent-execution-review.v1",
+  "status": "PASS_NEGATIVE_RESULT_RETAINED",
+  "reviewed_at_new_york": "2026-12-21T02:59:02.423324-05:00",
+  "scientific_key": "wsp4f65-e6-227-shared147-rn32-safe-20261221-v1",
+  "protocol_sha256": "4fa4d427208528c2d77924ca25f130beb5a5c2d049621cfeb8b7ef4ebee5fb03",
+  "result_sha256": "12f6c5d30c9b9a15943876c3857d61d676fba902b26246b4523cd4661c05927b",
+  "parent_receipt_sha256": "98bcf812fe79c634a5e708c5428c266690aa42320d091bfe4f0e894c9c99bfa4",
+  "checks": {
+    "17_parent_artifacts_and_10_worker_artifacts_rehashed": true,
+    "16_source_and_22_local_input_pins_unchanged": true,
+    "one_retained_child_launch_and_one_completed_solver_call": true,
+    "positive_and_negative_terminal_evidence_preserved": true,
+    "actual_domain_matches_independent_original_fraction_review": true,
+    "exact_candidate_and_readout_stages_not_reached": true,
+    "conditional_head_builder_inadmissible_for_this_status": true,
+    "old_scientific_key_not_replayed_in_this_frozen_execution": true
+  },
+  "observed_result": {
+    "numerical_solver_status": "PrimalInfeasible",
+    "iterations": 25,
+    "solver_calls": 1,
+    "stored_candidates": 0,
+    "RN32_lowerings": 0,
+    "head_matvecs": 0,
+    "new_Actor_calls": 0,
+    "new_value_DP_calls": 0,
+    "training_steps": 0,
+    "original_F32_infeasibility_proved": false,
+    "new_quality_gain_demonstrated": false
+  },
+  "cost": {
+    "worker_cpu_seconds": 37.312530909,
+    "worker_wall_seconds": 37.46226749800189,
+    "solver_reported_seconds_subset": 17.160745566,
+    "child_user_plus_system_CPU_seconds": "37.881114",
+    "parent_CPU_seconds": "0.232281941",
+    "child_plus_parent_observed_CPU_seconds": "38.113395941",
+    "entry_to_parent_receipt_seconds": 38.20273449800152,
+    "parent_receipt_own_fsync_reporting_not_included": true,
+    "max_child_RSS_KiB": 699928,
+    "worker_and_solver_times_are_nested_not_additive": true
+  },
+  "terminal_vector_readback": {
+    "x": {
+      "words": 147,
+      "finite_words": 147
+    },
+    "z": {
+      "words": 77340,
+      "finite_words": 77340
+    },
+    "s": {
+      "words": 77340,
+      "finite_words": 77340
+    }
+  },
+  "preserved_parent_artifacts": [
+    {
+      "bytes": 125,
+      "name": "CHILD_LAUNCH.json",
+      "sha256": "42eba40615121c03c85c092ed18a6650f89b3a95259f89722db979cf7c9791c5"
+    },
+    {
+      "bytes": 2129,
+      "name": "CLAIM.json",
+      "sha256": "1419684c47f1633cf8a452a44b4e5aec0b05b160d4d1f083f7199067d91781ad"
+    },
+    {
+      "bytes": 1371,
+      "name": "CONSTRAINT_COMPILE_RESULT.json",
+      "sha256": "f2f6dbb2df549148080959fc5f369f3b6be65cc759faccb9668234bf12d62d8b"
+    },
+    {
+      "bytes": 53985,
+      "name": "EXACT_STORAGE_DOMAIN.json",
+      "sha256": "8243e0042a3bd94f09635bf07b27c9a67e9163ce7678c3dfacae4a2c7b70f85d"
+    },
+    {
+      "bytes": 449,
+      "name": "NUMERICAL_ENVIRONMENT.json",
+      "sha256": "5e6b514bb16a28d067c9a3ea25d79cd348fea7feba09ca503994c7f976e3ee0c"
+    },
+    {
+      "bytes": 307,
+      "name": "PARENT_EVENTS.jsonl",
+      "sha256": "5e0fecd2d20e78dad5ff5c466161eb01f1ca9f7fc26131d79077dde89dbd9cd9"
+    },
+    {
+      "bytes": 2902,
+      "name": "RESULT_PUBLIC.json",
+      "sha256": "12f6c5d30c9b9a15943876c3857d61d676fba902b26246b4523cd4661c05927b"
+    },
+    {
+      "bytes": 1799,
+      "name": "SOLVER_INTENT.json",
+      "sha256": "65eea066c6ad0248734d7bf1e15db575e5c774c5dc424e98093f05d23549cb09"
+    },
+    {
+      "bytes": 360,
+      "name": "SOLVER_TERMINAL_STATUS.json",
+      "sha256": "c5b2aa54061afc5c96cb7ac4eac844a379d70245543c4f7fcb7d6acd66fece6f"
+    },
+    {
+      "bytes": 618720,
+      "name": "SOLVER_TERMINAL_s.f64le",
+      "sha256": "a493ef9864419401ee1144e3c8a4172d3930ac318ea5aa148de3a08c045c1c60"
+    },
+    {
+      "bytes": 1176,
+      "name": "SOLVER_TERMINAL_x.f64le",
+      "sha256": "452056b8eed9eb9ddef9b5987fbf5eed28eeb063c8d7ade9c288901d05a413e1"
+    },
+    {
+      "bytes": 618720,
+      "name": "SOLVER_TERMINAL_z.f64le",
+      "sha256": "9e660b462f0e471714d66ef14fcc36bc6d791bd9f9ca0472db54a9eb8c54cb3e"
+    },
+    {
+      "bytes": 0,
+      "name": "STDERR.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6791,
+      "name": "STDOUT.log",
+      "sha256": "177b7d744d0947dbf070c5c79309f50f30f942d7868bc8d8cf9640e25fd95fd7"
+    },
+    {
+      "bytes": 1019728,
+      "name": "TARGET_ACTIVE_IDENTITY.u32le",
+      "sha256": "016669b3046916eaecccaccab5684fc79b7b7096105a48d19d9401a3472aae38"
+    },
+    {
+      "bytes": 663099,
+      "name": "TARGET_CONSTANT_COMPARISONS.private.json.gz",
+      "sha256": "346b8de7d6374d5e1cff13d182a45168568dd8264166ee493272f78ef6d54663"
+    },
+    {
+      "bytes": 21649,
+      "name": "WORK_EVENTS.jsonl",
+      "sha256": "ff39f00d033dd0e008302e3e0bd52029d4fbd9649825f283339382914cb122f8"
+    }
+  ],
+  "scope_limits": [
+    "This verifies the recorded unique execution path, not the global absence of unrecorded activity.",
+    "Numerical PrimalInfeasible applies to the frozen tightened continuous problem. No exact original-domain infeasibility certificate has yet been checked.",
+    "Terminal F64 solver x/z/s are retained diagnostic vectors; no RN32 stored checkpoint candidate was generated.",
+    "Original constant/admission predicates were read/checked, but the complete stored-candidate final gate was not run because no candidate existed.",
+    "Parent complete-success means execution/receipt completion; it does not mean a feasible candidate or improved quality."
+  ],
+  "reviewer_execution_counts": {
+    "solver": 0,
+    "model": 0,
+    "head": 0,
+    "candidate": 0,
+    "training": 0,
+    "new_external_data": 0
+  }
+}
