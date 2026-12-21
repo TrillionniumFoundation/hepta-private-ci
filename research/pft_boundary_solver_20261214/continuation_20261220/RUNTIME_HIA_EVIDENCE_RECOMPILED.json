@@ -1,0 +1,234 @@
+{
+  "schema": "pft.runtime-hia-public-evidence-recompilation.v1",
+  "audit_client_date": "2026-12-20",
+  "timezone": "America/New_York",
+  "recovery_status": "New evidence compilation from preserved source reads and new fixed-SHA reads; not byte recovery of lost /dev/shm report",
+  "scope": "PFT fixed-feature inverse updates, runtime execution, language numeric/AD/device qualification and learning readback only; no claim of exhaustive line-by-line audit of all repositories or branches",
+  "source_refs": {
+    "Hepta": {
+      "audited": "e3ff51605c1bb3cdfce11f734d9b73096b1fa20b",
+      "last_observed": "e3ff51605c1bb3cdfce11f734d9b73096b1fa20b"
+    },
+    "hepta-runtime": {
+      "audited": "818d86257d05f859e81ceff25f2f86e8f78e9d4c",
+      "last_observed": "818d86257d05f859e81ceff25f2f86e8f78e9d4c"
+    },
+    "Trillionnium-Chain": {
+      "audited": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "last_observed": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+    },
+    "HeptaTorch": {
+      "audited": "b865ba773ff84999e10c45f67ba4379729d0d0af",
+      "last_observed": "650b5d358160b13691c97152302b580a3a8b93d3"
+    }
+  },
+  "capabilities": [
+    {
+      "component": "Hepta HIA",
+      "sources": [
+        "https://github.com/TrillionniumFoundation/Hepta/blob/e3ff51605c1bb3cdfce11f734d9b73096b1fa20b/docs/CURRENT.md",
+        "https://github.com/TrillionniumFoundation/Hepta/blob/e3ff51605c1bb3cdfce11f734d9b73096b1fa20b/docs/HIA_SELFHOST_CORE_SUPPORT.json"
+      ],
+      "observed": "Typed Core, effects/resources, direct x86-64 ELF, explicit bounded selfhost and module ownership; ordinary native emission still Python-hosted",
+      "module_capacity": {
+        "v5_compiler_modules": 4,
+        "original_function_bodies": 126,
+        "scale_example_functions": 140,
+        "scale_example_operations": 10296,
+        "complete_backend_owner_modules": 16,
+        "backend_owner_functions": 172,
+        "backend_owner_operations": 12058
+      },
+      "open": "Whole product ownership, installed-device restart/upgrade and complete ARM/device qualification"
+    },
+    {
+      "component": "HeptaTorch",
+      "sources": [
+        "https://github.com/TrillionniumFoundation/HeptaTorch/blob/b865ba773ff84999e10c45f67ba4379729d0d0af/README.md",
+        "https://github.com/TrillionniumFoundation/HeptaTorch/blob/b865ba773ff84999e10c45f67ba4379729d0d0af/compatibility/full-acceptance.json"
+      ],
+      "public_default": "3844 / HTOPT067",
+      "observed": "Real bounded HIA Tensor arithmetic, backward and SGD; separately identified F64 view and complex-scalar candidates",
+      "whole_pytorch_rewrite_complete": false,
+      "overall_status": "HOLD",
+      "gates": [
+        {
+          "id": "module-abi",
+          "status": "IN_PROGRESS"
+        },
+        {
+          "id": "storage-lifetime",
+          "status": "IN_PROGRESS"
+        },
+        {
+          "id": "dtype-layout",
+          "status": "IN_PROGRESS"
+        },
+        {
+          "id": "native-schemas",
+          "status": "IN_PROGRESS"
+        },
+        {
+          "id": "views-mutation",
+          "status": "IN_PROGRESS"
+        },
+        {
+          "id": "autodiff-transforms",
+          "status": "IN_PROGRESS"
+        },
+        {
+          "id": "frontend-dispatch",
+          "status": "OPEN"
+        },
+        {
+          "id": "neural-networks",
+          "status": "IN_PROGRESS"
+        },
+        {
+          "id": "optimizers",
+          "status": "IN_PROGRESS"
+        },
+        {
+          "id": "rng-determinism",
+          "status": "IN_PROGRESS"
+        },
+        {
+          "id": "serialization",
+          "status": "OPEN"
+        },
+        {
+          "id": "accelerators",
+          "status": "OPEN"
+        },
+        {
+          "id": "distributed",
+          "status": "OPEN"
+        },
+        {
+          "id": "compiler-export",
+          "status": "OPEN"
+        },
+        {
+          "id": "data-pipelines",
+          "status": "OPEN"
+        },
+        {
+          "id": "platform-packaging",
+          "status": "IN_PROGRESS"
+        },
+        {
+          "id": "final-integration",
+          "status": "OPEN"
+        }
+      ],
+      "open": "Full forward/reverse/higher AD and transforms, general model/optimizer state, accelerators, distributed and complete API/domain coverage"
+    },
+    {
+      "component": "Runtime ridge",
+      "sources": [
+        "https://github.com/TrillionniumFoundation/hepta-runtime/blob/818d86257d05f859e81ceff25f2f86e8f78e9d4c/src/mcp/weight_ridge.rs",
+        "https://github.com/TrillionniumFoundation/hepta-runtime/blob/818d86257d05f859e81ceff25f2f86e8f78e9d4c/src/mcp/weight_ridge_qr.rs"
+      ],
+      "implementation": "Rust F64 supervised proximal weighted ridge; optional F32 export",
+      "limits": {
+        "features": 64,
+        "rows": 2048,
+        "outputs": 8,
+        "operation_budget_units": 80000000
+      },
+      "observed": "Centered augmented Givens QR on the unconstrained fallback preserves lambda; no jitter",
+      "production_eligible": false,
+      "scope_excluded": "Whole-path softmax constraint, 128-feature 28-output case03, full nonlinear model"
+    },
+    {
+      "component": "Runtime artifact cohort",
+      "sources": [
+        "https://github.com/TrillionniumFoundation/hepta-runtime/blob/818d86257d05f859e81ceff25f2f86e8f78e9d4c/src/mcp/weight_artifact_cohort.rs"
+      ],
+      "limits": {
+        "tensors": 32,
+        "total_element_edits": 1024
+      },
+      "observed": "Complete immutable checkpoint artifact with original-byte checks and all-member validation; inference-only or fresh stateless SGD/PGD contract",
+      "optimizer_state_migrated": false,
+      "incumbent_pointer_modified": false,
+      "production_eligible": false
+    },
+    {
+      "component": "Runtime native linear",
+      "sources": [
+        "https://github.com/TrillionniumFoundation/hepta-runtime/blob/818d86257d05f859e81ceff25f2f86e8f78e9d4c/src/mcp/weight_forward.rs"
+      ],
+      "implementation": "Rust sequential F32 linear",
+      "limits": {
+        "batch_rows": 64,
+        "input_dimension": 4096,
+        "output_dimension": 4096,
+        "weight_elements": 1048576,
+        "multiply_adds": 16777216,
+        "output_values": 16384,
+        "file_bytes": 2147483648
+      },
+      "scope_excluded": "Transformer execution, complete Pythia 50304x128 output head"
+    },
+    {
+      "component": "Trillionnium-Chain learning readers",
+      "sources": [
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/docs/development/CELL_LEARNING_BUSINESS_READBACK_V1.md",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/docs/development/specs/pon/CELL_LEARNING_ITERATION_JOIN_V2.md",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/RELEASE_READINESS.md"
+      ],
+      "observed": "Bounded read-only original-learning and next-use material joins",
+      "accepted_learning_format": "HEPLCP02 only",
+      "excluded_learning_formats": [
+        "HEPLCP03",
+        "HEPLCP04"
+      ],
+      "full_learning_iteration_completed": false,
+      "production_qualified": false,
+      "open": "Same-source physical training/evaluation/adoption/next-task evidence, independent evaluation/consumer and complete costs"
+    }
+  ],
+  "current_exposed_weight_tools": [
+    "weight_artifact_patch",
+    "weight_artifact_restore",
+    "weight_linear_forward"
+  ],
+  "installed_HIA_observation": {
+    "manifest_description_complete": true,
+    "language_catalog": "hepta.hia.program.v8",
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "separate_manifest_read": "HIA_OBSERVATION_UNAVAILABLE; exact preserved original request resolved to old interpreter-path exit127, not a fresh successful manifest read",
+    "installed_source_version_equal_to_main_proven": false
+  },
+  "cloud_formal_attempt": {
+    "source": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/818d86257d05f859e81ceff25f2f86e8f78e9d4c/tools/cloud-compute/README.md",
+    "provider_priority_used": "Colab then Kaggle per user",
+    "colab": "NO_READY_ACCOUNT / AUTH_KEYRING_LOCKED for three current candidates",
+    "kaggle": "HTTP_ERROR / authenticated=false / ready=false for three candidates",
+    "cloud_runtime_allocations": 0,
+    "cloud_scientific_jobs": 0,
+    "subsequent_compute": "Explicitly recorded existing operator CPU fallback in separate task directory; not cloud",
+    "public_receipt": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bb8cc17f5357dfe7c0bb1457ce577a19c99602b9/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_case03_array/colab/CLOUD_ATTEMPT.json"
+  },
+  "case03_capacity_comparison": {
+    "feature_width": 128,
+    "writable_outputs": 28,
+    "changed_F32_values": 3584,
+    "complete_head_values": 6438912,
+    "ridge_profile_compatible": false,
+    "existing_atomic_cohort_profile_compatible": false,
+    "complete_head_native_linear_profile_compatible": false
+  },
+  "engineering_open_conditions": [
+    "Typed original parent/checkpoint/objective/protection provenance on each local sufficient-statistic contribution",
+    "Mathematically validated weighted Gram or agreed primal/dual aggregation; independent local solves must not be blindly averaged",
+    "A separately reviewed atomic 3584-edit installation profile or suitable original owner path, preserving existing 1024-edit profile",
+    "Full original-vocabulary and actual F32 model readback plus quality/retention/rollback gates",
+    "Optimizer/buffer state ownership, multi-round progress and original-role adoption/retention decisions",
+    "End-to-end costs including feature extraction, communication, setup, all failed attempts and full model evaluation",
+    "Actual named HIA image tests for required F64 kernels and eventually AD/device/distributed contracts"
+  ],
+  "privacy": "No account names, credentials, private controller paths, launch nonces or host configuration included"
+}
