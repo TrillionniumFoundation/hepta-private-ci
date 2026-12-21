@@ -1,0 +1,33 @@
+{
+  "development_failure_retained": {
+    "command": "python3 -m unittest scripts.hepta_cells.test_population_session scripts.hepta_cells.test_native_persistent_contract -q",
+    "exit_code": 1,
+    "reason": "missing required PYTHONPATH=scripts: ModuleNotFoundError hepta_pred1; corrected command above passed"
+  },
+  "numeric_sources_unchanged": 9,
+  "pair_native_calls": 0,
+  "pair_owner_execution": false,
+  "pending_remote_qualification": "4096 saved events, four fresh processes, expected exits 0/0/79/0 and independent read-only checker; not run locally",
+  "qualification_input_files": 112,
+  "schema": "hepta.persistent-pair.local-checks.v1",
+  "source_freeze_sha256": "945101b98b5c5e85db1e2d1388ec39e81bf9d9cce7311fb06c326bf756a4b7ee",
+  "status": "PASS_LOCAL_ONLY",
+  "syntax_check": {
+    "command": "python3 -m py_compile scripts/hepta_cells/native_persistent_pair.py research/cell_biomimetic_20261221/continuation_v2/persistent_memory_pair/*.py",
+    "exit_code": 0
+  },
+  "tests": [
+    {
+      "command": "python3 research/cell_biomimetic_20261221/continuation_v2/persistent_memory_pair/test_pair_contract.py -v",
+      "exit_code": 0,
+      "passed": 8,
+      "scope": "pure host codec and complete macro planning; independent integer reference, not HIA"
+    },
+    {
+      "command": "PYTHONPATH=scripts python3 -m unittest scripts.hepta_cells.test_population_session scripts.hepta_cells.test_native_persistent_contract -q",
+      "exit_code": 0,
+      "passed": 9,
+      "scope": "existing population session and single-register codec regressions"
+    }
+  ]
+}
