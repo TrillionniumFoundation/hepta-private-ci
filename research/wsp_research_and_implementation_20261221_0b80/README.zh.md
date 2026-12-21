@@ -1,6 +1,6 @@
 # Hepta Weight-Space Programming：实际权重、方法复现、因果定位与原生实现
 
-**状态：持续进行。新六臂64世界确认、原字表示审计、HIA准入核及真实adapter回滚已完成；四头权重压缩、风险约束规划和Pocket4数值诊断继续按固定协议推进。**
+**状态：持续进行。已完成实际checkpoint、552行父子尾部、旧W3精确上界、六臂确认和原生回滚。四头v1在父输出原字核验处失败，正在查清两批缓存的执行算序；风险规划的真实Colab预检仍待正式恢复。所有失败、未执行阶段与已验证结论分别保留。**
 
 日期：2026-12-21。当前文件在研究事件完成后整理；具体观察时间与算力成本以各事件协议、原始结果和回执为准。报告区分本轮实际运行、以前已保存的结果、条件数学推导和仍未成立的目标。
 
@@ -51,6 +51,12 @@ PRICE最多32条唯一训练行、64次AdamW更新；辅助ACT最多40条唯一�
 
 独立15步、0尾部的初始化探针观察到：该Pocket4环境在torch.__config__.show()之后首次打开/dev/kfd、/dev/dri及额外的/dev/accel设备描述符，cuda.is_initialized始终为false。原552源码在前向循环前调用同一配置查询；新观察给出了相容的设备打开路径，但原进程未记录子条件，不能回填其具体失败时点。探针CPU1.853769秒、wall2.867056秒。见[初始化探针与原源码次序](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/abe2af15d627a88a4706c1d11ba500e846a84662/research/hepta-wsp-pocket-torch-initialization-probe-20261221-0b80-r1)。
 
+### 原W3权重族的精确不可达上界
+
+对已保存的32条PRICE训练输入，本轮独立核验192个成对分数上界、三层完整F32预算及88个输入身份，总输入6,708,315bytes；没有重新求界、SVD、encoder、forward或拟合。31个原错误各有严格负的上界排除，即使给W3整个共享向量自由度，在原0.005层预算及剩余全局预算内也不能翻转到正确类别；唯一原正确行是row7。因此这个理想固定隐藏表示族的正确率上限为1/32。
+
+这里的W3可用半径平方约4.33550635864e−6，父/当前原字满足核验。结论严格限于固定原H、理想合并线性层及声明的精确预算；不覆盖新的W1表示修改、实际未合并F32算序或其他世界。它解释了为什么继续在同一个窄输出族里优化可能始终只降低交叉熵、不能改变top1。独立检查CPU0.287059秒、wall0.396394秒，192项全部通过，原上界未重新计算。见[实际原W3上界核验](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d02476ce7671783849a7e57464abe9c14af0da1c/research/hepta-wsp-pocket-original-w3-upper-bounds-verified-20261221-0b80-r1)。联合W1+W3可达范围仍在推导，不能从这个受限上界直接推断整个网络不可修复。
+
 ## 三、最新WSP研究与实际复现
 
 [作者WSP介绍](https://rikiyat.github.io/blog/weight-space-programming/)展示Agent编写程序、读取结构和权重、提出稀疏修改并评价的方法。其Qwen效果是作者报告，本轮新复现的对象是下述SCAN程序。[WeightCode](https://arxiv.org/abs/2611.25476)把这类任务组织为可执行程序。[12月16日WSP/GRPO分析](https://arxiv.org/abs/2612.25872)提示格式、解析和终止行为会显著影响分数；必须绑定评价和生成设置。
@@ -58,6 +64,16 @@ PRICE最多32条唯一训练行、64次AdamW更新；辅助ACT最多40条唯一�
 [ASPIRE，12月18日](https://arxiv.org/abs/2612.29914)提供解析子空间修改的新方向；但固定官方仓库只有网站/媒体，没有完整G-Schur执行实现，本轮没有宣称完整复现。论文也包含梯度优化、Adam/AdamW和蒸馏，不能统称全程零梯度。冻结保护特征PhiC和目标PhiT时，允许子空间Z=ker(PhiC)，目标自由度为rank(PhiT Z)。旧单门的保护约束已经消去唯一输出幅度自由度，再调该幅度不能完成非零目标；仅适用于这个固定参数族和保护要求。
 
 [REA官方项目](https://github.com/morluto/rea)可借鉴的是Agent驱动的工件检查和定位流程；其[模型文档](https://github.com/morluto/rea/blob/main/docs/model-artifacts.md)明确区分元数据检查与加载、解释权重和推理。它不是理解任意权重并保证提升的现成算法。
+
+### 新的Agent诊断工具与基线成本
+
+本轮另外读取了[WSP-Harness作者说明](https://huggingface.co/blog/jpacifico/fanning-the-sparks-of-weight-space-programming)与[固定源码be98196](https://github.com/jpacifico/wsp-harness/tree/be98196fec246322dedb87738a337e7d5162dcd9)。它把分支归因、激活反事实patch、从中间位置重新生成、目标/控制漂移与特征检测交给Agent操作。detector把样本分成构建/检查两半，使用均值差或带ridge的协方差白化方向；这是有校准数据的统计定位，并非模型能从裸权重直接读出任意语义。它没有自动保证某个编辑有效。
+
+作者案例需要单独核算数据曝光、校准、生成与工具调用；一次pass可含至多512次生成或1024条teacher-forced文本，并非统一算力单位。源码/文章已审，未在本轮运行其大模型，因此作者报告不能计作Hepta复现。它对Hepta的可借鉴点是把“定位某通道”落实为可重放的对照和局部干预，而非仅让GPT描述张量。
+
+另读取了当前Library中的[已保存Radar记录重聚合报告](https://chatgpt.com/library?file_id=libfile_fde3_f-0ac417eef2148191bf1ba10f21f419c2_8da960a3c0b48191a74898256d846263&account_id=personal)。这是另一个已完成事件的13份原JSON、1,440题和34,560个索引排列的评分复核，0新模型/权重搜索。MATH原thinking为7.6%、修改后thinking为50.0%；但原模型4答案一致性已经50.7167%，平均8,243 tokens，修改后单答案约21,861 tokens。这个结果要求认真比较同生成策略与成本，不能直接把7.6→50.0全部归因为权重获得了新推理能力。它与本轮SCAN实际程序重放、196参数实验是三个独立对象。
+
+截至本轮再次读取，ASPIRE仍是12月18日v1。附录明确包含机器人蒸馏、mirror/depth、speaker等AdamW更新，进一步支持把其解析子步骤与梯度训练总流程分开。早先“官方仓库只有网站/媒体”的描述只绑定当时固定仓库快照，不由本次网站读取失败推断当前所有代码仍未发布。
 
 ### 官方SCAN程序的实际重放
 
@@ -189,6 +205,16 @@ Actor允许读取checkpoint物理表、confusion和当前公开历史。independ
 
 这组结果支持完整延续规划能显著提高平均任务支付，也证明“开发集零负根”不能外推为新分布零退化。已曝光的新64今后只作为开发资料，不能重复称未见确认。
 
+### 四头压缩v1：先保存数值失败，再修订实验
+
+本轮冻结了177拟合世界、两个已曝光64世界审计组的四头方案：固定W1与解析核心，只编辑147个Continuation Q字或49个belief字，并设置联合196字直接解及20/100/500/2000步PGD对照。各臂计划共享同一Gram、RHS、球约束和样本权重，七个参数封存后再评价审计组。PGD是同末层凸二次问题的梯度基线，不是全模型BP。
+
+正式v1在首个development_000世界的父输出四字核验处失败，fit/evaluate没有继续：未生成教师目标、A/g、七个候选或新的策略DP。CPU0.195688秒、wall0.408214秒，资源合规通过，但科学事件失败。该世界有368行，原失败记录没有保存触发的行号，故只能界定尝试了1至368行hidden重建，不能写成0次或精确1次。完整原失败输出已经保存至[原始失败小包](https://chatgpt.com/library?file_id=libfile_fde3_f-0151b08e48388191b7fffc2309c87487_8da960a3c0b48191a74898256d846263&account_id=personal)。
+
+后续静态来源核对发现305缓存包含两种算序：前241的原Actor保留矩阵乘法@，后64的loader用checked_replay.MM改写为显式求和。共同NumPy/二进制版本不等于共同AST生产者。v1使用显式求和重建前241，因此原字身份要求不能靠相同源文件SHA保证。首世界两种算序的有界对照正在准备，尚无新数值结果；不会放宽原字门，也不会把两个环境合并声称统一部署模型已经通过。此前各独立事件内部的父/候选matched结果保持，但跨事件数值来源的范围在此明确补充。
+
+已另外完成[精确二次目标核验器](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3398aaaede7cc9c127a501c554be7ddd4722604c/research/wsp_exact_head_objective_audit_20261221_0b80)：将保存F64字视为精确有理数，以固定1/2048谱下界、整数Bareiss主子式与强凸primal-dual界核验直接解，并对比同目标PGD。12项合成功能检查通过；没有真实A/g输入，实际最优性核验仍未执行。数学说明还分开存储二次型、真实逐行损失与访问概率加权根收益，避免把拟合最优误当任务最优。
+
 ### 从完整支付分布解释尾部问题
 
 按原协议顺序取第一个“independent均值提高且CVaR恶化”的案例，恰为ordinal0。E6与C的终点失败概率分别0.356966与0.176315；任务费用0.05与0.17，调用次数同为7。均值0.236068→0.477370，但最差5%全落在失败原子，CVaR95因此1.05→1.17。误差更少与尾部损失更大可以同时成立。
@@ -198,6 +224,14 @@ Actor允许读取checkpoint物理表、confusion和当前公开历史。independ
 对这个固定费二元案例还推得明确阈值：q≥5%时CVaR95=1+f，否则为f−1+40q。若费用保持0.17且要求CVaR95≤1.05，失败率必须降至不超过4.7%；当前independent约17.63%，需要约73.34%的相对错误削减。仅降至10%仍不能改善该尾部。两law的闭式混合与原10项精确值全部一致，0Actor/DP。见[固定费用风险阈值](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d136f4e4c7447333a905257d6d39fc8e0e0ae12c/research/wsp_risk_control_planning_20261221_0b80/Case_Report_ZH.md)。
 
 后续在(state,累计费用)上固定η，求带hinge风险约束的有限占用量问题；对偶支持oracle由exact DP实现，保留所有上下界及未解项。静态根CVaR不是现有递归NDU的自动等价形式；转移law、真实价格和策略表示另核。数学入口见[混合障碍与直接风险规划](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0bdd1e25a4e0d2606841672a8b98d7736b7dde58/research/wsp_risk_control_planning_20261221_0b80/CVaR_Mixture_and_Direct_Planning_ZH.md)。
+
+### 真实风险预检的Colab失败与下一项结构检查
+
+优先通过HeptaRuntime正式路由提交的唯一305世界支持预检，在私有归档上传阶段失败。36条绑定阶段记录与对应控制源码一致显示：archive_put/archive_upload抛ConnectionError，科学wrapper尚未执行；后续FileNotFoundError来自未建立的状态文件。没有305世界支持展开结果，没有资源完成凭据，也没有第二次执行。正式路由仍为RECONCILIATION_REQUIRED/UNKNOWN。一次只读stage-inspect观察四个对象在该次读取中不存在，不能据此重试、释放或修改账本；当前正常释放及历史固定范围清理条件均不适用。
+
+[原始失败与控制来源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/9650de84ba78485c0185843f030391a2e996b794/research/wsp_allowed_risk_preflight_20261221_0b80)保留全部绑定、协议和归档。后续全DAG风险oracle先在小型合成图上对照完整策略/混合枚举，真实预检不会改用另一账号或本地重新启动来掩盖UNKNOWN。
+
+源码还显示一个需要单独检验的终点结构：Q0=0，Q4=1−2p、Q5=2p−1，三个动作始终合法，因此STOP不能取得严格正优势。它可以在p=1/2平局时出现，故不是完全不可表示；问题是准确belief与有间隔的风险弃权缺少独立通道。正在推导固定信息收集/停止路径、仅分配终点提交与STOP的有限eta分数背包解，以判断是否需要额外风险偏移。这仍是数学与合成检查，未计作真实Checkpoint改善。
 
 ## 八、HeptaRuntime中的实际原生实现
 
@@ -245,7 +279,9 @@ desktop现有63,676,760B hepta-runtime通过独立stdio MCP和隔离workspace完
 
 13:22:30 EST的新采集片段有0条有效quote、43次SOCKET_CONNECT_FAILED。13:46:55预期tools.sock不存在；gateway反复以TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT退出并重启。13:56:11 execution服务为auto-restart、上次exit6，现场原因码IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID。
 
-故障链为执行服务的重启追账一致性检查拒绝→网关readiness失败→工具socket缺失→采集连接失败。同一原因码对应多个journal/baseline检查分支，具体记录仍需可信成交/取消及现金checkpoint核对。模型权重编辑不能恢复这个数据入口。本轮保持服务、账本与交易权限不变。
+故障链为执行服务的重启追账一致性检查拒绝→网关readiness失败→工具socket缺失→采集连接失败。后续15:09:13 EST观察服务仍在auto-restart，PID为0、累计重启49,250；15:16左右的四条最新日志仍为同一原因码。
+
+本轮完整读取47,519条有效journal行、两种现金checkpoint、已安装二进制及构建manifest。在checkpoint截止时点后，指定agent来源只存在同一订单的意图、发送尝试、发送、接受和PreSubmitted共5条生命周期事件，没有execution或完成取消。固定catch-up源码会拒绝这种尚未完成、也没有有效零成交取消的序列；journal与代码相符，但这不是完整C++重放，也不是来自券商的权威当前订单状态。真实业务状态仍需可信对账才能恢复，不能直接删记录或跳过校验。见[完整重启生命周期审计](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/03f9ada9f061b26f2b8101c71f177ad16d9dcd27/research/wsp_pocket4_restart_lifecycle_20261221_0b80)。全部步骤只读，0生产权重、服务、账本或券商操作。
 
 完整时点和源码见[数据入口诊断](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cf5ba6b3f1fc88cc1e38561c115cd63b4ac78fa8/research/wsp_pocket4_checkpoint_audit_20261221_0b80/Pocket4_Feed_Readiness_ZH.md)。离线评价持续推进，真实未来报价成绩需要现场数据恢复后取得。
 
@@ -269,6 +305,9 @@ desktop现有63,676,760B hepta-runtime通过独立stdio MCP和隔离workspace完
 | 实际9988B adapter往返 | 客户端0.315 / 2.233秒 | 11次正式MCP调用，完整恢复；0 forward |
 | 实际552父子尾部 | 9.260 / 11.230秒 | 1104尾部完成，但CPU与完整NOOP资格失败 |
 | Torch初始化探针 | 1.854 / 2.867秒 | 固定15步、0尾部；配置查询后观察设备打开 |
+| 原W3上界独立核验 | 0.287 / 0.396秒 | 192保存上界、3层预算；0求界/forward/fit |
+| 四头v1失败 | 0.196 / 0.408秒 | 父输出原字不等；0教师/拟合/DP，hidden尝试1..368 |
+| 精确QP检查器合成验证 | CPU在计时精度下0.0 / 0.000858秒 | 12功能检查；真实A/g尚不存在 |
 
 若每次使用毛收益为g，额外执行成本为c，一次准备成本为K，线性目标下N次使用的净优势为N(g−c)−K。只有g>c才存在有限摊销门槛N>K/(g−c)。不同公共世界的独立规划费用不能任意跨世界摊销；零收益根不能承受统一正新增费用。风险敏感NDU还须使用完整支付与成本分布。
 
