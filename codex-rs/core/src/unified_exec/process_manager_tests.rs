@@ -443,6 +443,7 @@ async fn failed_initial_end_for_unstored_process_uses_fallback_output() {
 
     emit_failed_initial_exec_end_if_unstored(
         /*process_started_alive*/ false,
+        /*exit_code*/ Some(-1),
         &context,
         &request,
         #[allow(deprecated)]

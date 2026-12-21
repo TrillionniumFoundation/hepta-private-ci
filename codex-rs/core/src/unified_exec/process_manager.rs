@@ -375,6 +375,7 @@ fn fail_process_with_message(process: &UnifiedExecProcess, message: String) -> U
 #[allow(clippy::too_many_arguments)]
 async fn emit_failed_initial_exec_end_if_unstored(
     process_started_alive: bool,
+    exit_code: Option<i32>,
     context: &UnifiedExecContext,
     request: &ExecCommandRequest,
     cwd: PathUri,
@@ -400,7 +401,7 @@ async fn emit_failed_initial_exec_end_if_unstored(
         fallback_output,
         message,
         wall_time,
-        /*exit_unconfirmed*/ false,
+        exit_code,
     )
     .await;
 }
@@ -628,6 +629,7 @@ impl UnifiedExecProcessManager {
             .await;
             emit_failed_initial_exec_end_if_unstored(
                 process_started_alive,
+                process.exit_code(),
                 context,
                 &request,
                 cwd.clone(),
@@ -649,6 +651,7 @@ impl UnifiedExecProcessManager {
             .await;
             emit_failed_initial_exec_end_if_unstored(
                 process_started_alive,
+                process.exit_code(),
                 context,
                 &request,
                 cwd.clone(),
@@ -721,6 +724,7 @@ impl UnifiedExecProcessManager {
             if let Err(message) = finish_result {
                 emit_failed_initial_exec_end_if_unstored(
                     process_started_alive,
+                    process.exit_code(),
                     context,
                     &request,
                     cwd.clone(),

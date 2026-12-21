@@ -4,7 +4,7 @@ use std::io::Result as IoResult;
 use std::path::Path;
 
 use super::TransportEvent;
-use crate::transport::websocket::run_websocket_connection;
+use crate::transport::websocket::run_websocket_connection_with_disconnect;
 use codex_uds::UnixListener;
 use codex_uds::UnixStream;
 use codex_utils_absolute_path::AbsolutePathBuf;
@@ -135,28 +135,32 @@ async fn run_control_socket_acceptor(
         }
 
         let transport_event_tx = transport_event_tx.clone();
-        let connection_shutdown = inherited.then(|| shutdown_token.clone());
+        let disconnect_token = if inherited {
+            shutdown_token.child_token()
+        } else {
+            CancellationToken::new()
+        };
         tokio::spawn(async move {
-            let serve = async {
-                let websocket_stream = match accept_async(stream).await {
-                    Ok(websocket_stream) => websocket_stream,
-                    Err(err) => {
-                        warn!("failed to upgrade control socket websocket connection: {err}");
-                        return;
-                    }
-                };
-                let (websocket_writer, websocket_reader) = websocket_stream.split();
-                run_websocket_connection(websocket_writer, websocket_reader, transport_event_tx)
-                    .await;
+            let upgrade = tokio::select! {
+                biased;
+                _ = disconnect_token.cancelled() => return,
+                result = accept_async(stream) => result,
             };
-            match connection_shutdown {
-                Some(shutdown) => tokio::select! {
-                    biased;
-                    _ = shutdown.cancelled() => {}
-                    _ = serve => {}
-                },
-                None => serve.await,
-            }
+            let websocket_stream = match upgrade {
+                Ok(websocket_stream) => websocket_stream,
+                Err(err) => {
+                    warn!("failed to upgrade control socket websocket connection: {err}");
+                    return;
+                }
+            };
+            let (websocket_writer, websocket_reader) = websocket_stream.split();
+            run_websocket_connection_with_disconnect(
+                websocket_writer,
+                websocket_reader,
+                transport_event_tx,
+                disconnect_token,
+            )
+            .await;
         });
     }
     info!("control socket acceptor shutting down");

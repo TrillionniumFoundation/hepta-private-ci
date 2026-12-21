@@ -2,6 +2,7 @@ use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
+use pretty_assertions::assert_eq;
 
 use codex_extension_api::ExtensionData;
 use codex_extension_api::ExtensionRegistryBuilder;
@@ -464,4 +465,224 @@ async fn cancelled_begin_closes_every_acquired_lease() {
     })
     .await
     .expect("cancelled begin should close acquired leases");
+}
+
+#[derive(Clone)]
+struct ObservingContributor {
+    name: &'static str,
+    required: bool,
+    reject: bool,
+    resume: Option<Arc<tokio::sync::Semaphore>>,
+    events: tokio::sync::mpsc::UnboundedSender<String>,
+}
+
+impl ModelProviderPolicyContributor for ObservingContributor {
+    fn begin<'a>(
+        &'a self,
+        _input: ModelProviderInvocationInput<'a>,
+    ) -> ModelProviderPolicyFuture<'a, ModelProviderPolicyDecision> {
+        Box::pin(std::future::ready(Ok(ModelProviderPolicyDecision::Allow {
+            lease: Box::new(self.clone()),
+        })))
+    }
+}
+
+impl ModelProviderAttemptLease for ObservingContributor {
+    fn requires_final_request_observation(&self) -> bool {
+        self.required
+    }
+
+    fn observe_final_request<'a>(&'a self, body: &'a [u8]) -> ModelProviderPolicyFuture<'a, ()> {
+        Box::pin(async move {
+            assert!(self.required, "payload-blind contributor received a body");
+            assert_eq!(body, b"bounded composite request");
+            let _ = self.events.send(format!("observe:{}", self.name));
+            if let Some(resume) = &self.resume {
+                resume
+                    .acquire()
+                    .await
+                    .map_err(|_| ModelProviderPolicyError::new("fixture_closed", "observation gate"))?
+                    .forget();
+            }
+            if self.reject {
+                return Err(ModelProviderPolicyError::new(
+                    "observation_rejected",
+                    self.name,
+                ));
+            }
+            Ok(())
+        })
+    }
+
+    fn finish(
+        self: Box<Self>,
+        _terminal: ModelProviderTerminal,
+    ) -> ModelProviderPolicyFuture<'static, ()> {
+        let _ = self.events.send(format!("finish:{}", self.name));
+        Box::pin(std::future::ready(Ok(())))
+    }
+}
+
+async fn observing_lease(
+    contributors: Vec<ObservingContributor>,
+) -> Result<Box<dyn ModelProviderAttemptLease>, ModelProviderPolicyError> {
+    let mut builder = ExtensionRegistryBuilder::<crate::config::Config>::new();
+    for contributor in contributors {
+        builder.model_provider_policy_contributor(Arc::new(contributor));
+    }
+    let registry = builder.build();
+    let (session_store, thread_store, turn_store) = stores();
+    let digests = [digest('a'), digest('b'), digest('c'), digest('d')];
+    match begin_model_provider_policy(
+        &registry,
+        input(&session_store, &thread_store, &turn_store, &digests),
+    )
+    .await?
+    {
+        ModelProviderPolicyBegin::Allow { lease } => Ok(lease),
+        ModelProviderPolicyBegin::NoPolicy | ModelProviderPolicyBegin::Block { .. } => {
+            panic!("observation fixtures must acquire a composite lease")
+        }
+    }
+}
+
+#[tokio::test]
+async fn composite_forwards_observation_only_to_opted_in_contributors()
+-> Result<(), ModelProviderPolicyError> {
+    for registrations in [
+        vec![("blind", false)],
+        vec![("only", true)],
+        vec![("blind", false), ("first", true), ("second", true)],
+    ] {
+        let (events, mut observed) = tokio::sync::mpsc::unbounded_channel();
+        let lease = observing_lease(
+            registrations
+                .iter()
+                .map(|&(name, required)| ObservingContributor {
+                    name,
+                    required,
+                    reject: false,
+                    resume: None,
+                    events: events.clone(),
+                })
+                .collect(),
+        )
+        .await?;
+        drop(events);
+        let required = registrations.iter().any(|(_, required)| *required);
+        assert_eq!(lease.requires_final_request_observation(), required);
+        if required {
+            lease
+                .observe_final_request(b"bounded composite request")
+                .await?;
+        }
+        lease
+            .finish(ModelProviderTerminal::NotDispatched {
+                reason_code: "fixture_finished".to_owned(),
+            })
+            .await?;
+        let mut actual = Vec::new();
+        while let Some(event) = observed.recv().await {
+            actual.push(event);
+        }
+        let expected: Vec<_> = registrations
+            .iter()
+            .filter(|(_, required)| *required)
+            .map(|(name, _)| format!("observe:{name}"))
+            .chain(
+                registrations
+                    .iter()
+                    .map(|(name, _)| format!("finish:{name}")),
+            )
+            .collect();
+        assert_eq!(actual, expected);
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn composite_observation_rejection_preserves_terminal_cleanup()
+-> Result<(), ModelProviderPolicyError> {
+    let (events, mut observed) = tokio::sync::mpsc::unbounded_channel();
+    let lease = observing_lease(
+        [("first", false), ("reject", true), ("last", false)]
+            .into_iter()
+            .map(|(name, reject)| ObservingContributor {
+                name,
+                required: true,
+                reject,
+                resume: None,
+                events: events.clone(),
+            })
+            .collect(),
+    )
+    .await?;
+    drop(events);
+    assert_eq!(
+        lease
+            .observe_final_request(b"bounded composite request")
+            .await,
+        Err(ModelProviderPolicyError::new(
+            "observation_rejected",
+            "reject"
+        ))
+    );
+    lease
+        .finish(ModelProviderTerminal::NotDispatched {
+            reason_code: "observation_rejected".to_owned(),
+        })
+        .await?;
+    let mut actual = Vec::new();
+    while let Some(event) = observed.recv().await {
+        actual.push(event);
+    }
+    assert_eq!(
+        actual,
+        [
+            "observe:first",
+            "observe:reject",
+            "finish:first",
+            "finish:reject",
+            "finish:last",
+        ]
+    );
+    Ok(())
+}
+
+#[tokio::test]
+async fn cancelled_composite_observation_releases_leases_for_terminal_cleanup()
+-> Result<(), ModelProviderPolicyError> {
+    let (events, mut observed) = tokio::sync::mpsc::unbounded_channel();
+    let lease = observing_lease(vec![ObservingContributor {
+        name: "pending",
+        required: true,
+        reject: false,
+        resume: Some(Arc::new(tokio::sync::Semaphore::new(/*permits*/ 0))),
+        events,
+    }])
+    .await?;
+    let mut observation = lease.observe_final_request(b"bounded composite request");
+    assert!(futures::poll!(&mut observation).is_pending());
+    let started = tokio::time::timeout(
+        std::time::Duration::from_secs(/*secs*/ 2),
+        observed.recv(),
+    )
+    .await
+    .map_err(|_| ModelProviderPolicyError::new("fixture_timeout", "observation start"))?;
+    assert_eq!(started.as_deref(), Some("observe:pending"));
+    drop(observation);
+    tokio::time::timeout(
+        std::time::Duration::from_secs(/*secs*/ 2),
+        lease.finish(ModelProviderTerminal::NotDispatched {
+            reason_code: "request_cancelled".to_owned(),
+        }),
+    )
+    .await
+    .map_err(|_| ModelProviderPolicyError::new("fixture_timeout", "terminal cleanup"))??;
+    assert_eq!(
+        observed.recv().await.as_deref(),
+        Some("finish:pending")
+    );
+    assert_eq!(observed.recv().await, None);
+    Ok(())
 }

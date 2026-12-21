@@ -586,7 +586,8 @@ def rust_file_command(
         ),
         None,
     )
-    edition = "2021"
+    # Standalone repository sources default to Rust 2024.
+    edition = "2024"
     standalone_config = None
     if manifest is None:
         standalone_config = next(
@@ -607,7 +608,7 @@ def rust_file_command(
                     "Python 3.11+ is required to read standalone Rust formatter configuration"
                 )
             edition = tomllib.loads(standalone_config.read_text()).get(
-                "edition", "2021"
+                "edition", "2024"
             )
     if manifest is not None and editions is not None and manifest in editions:
         edition = editions[manifest]

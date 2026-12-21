@@ -661,11 +661,11 @@ class FormatterScopeTests(unittest.TestCase):
                 self.assertIn("--check", command.args)
                 config.unlink()
 
-    def test_standalone_nearest_config_without_edition_keeps_original_default(self):
+    def test_standalone_nearest_config_without_edition_uses_repository_default(self):
         self.write("rustfmt.toml", 'edition = "2024"\n')
         self.write("standalone/rustfmt.toml", "max_width = 88\n")
         command = FMT.rust_file_command("standalone/example.rs", check=False)
-        self.assertEqual(command.args[command.args.index("--edition") + 1], "2021")
+        self.assertEqual(command.args[command.args.index("--edition") + 1], "2024")
 
     def test_standalone_config_search_stops_at_repository_boundary(self):
         self.write("rustfmt.toml", 'edition = "2024"\n')
@@ -673,7 +673,7 @@ class FormatterScopeTests(unittest.TestCase):
         nested_repo.mkdir()
         with patch.object(FMT, "REPO_ROOT", nested_repo):
             command = FMT.rust_file_command("example.rs", check=False)
-        self.assertEqual(command.args[command.args.index("--edition") + 1], "2021")
+        self.assertEqual(command.args[command.args.index("--edition") + 1], "2024")
         self.assertNotIn("--config-path", command.args)
 
     def test_manifest_edition_takes_priority_over_standalone_config(self):
@@ -711,7 +711,7 @@ class FormatterScopeTests(unittest.TestCase):
     def test_python_310_standalone_does_not_silently_override_declared_edition(self):
         with patch.object(FMT, "tomllib", None):
             command = FMT.rust_file_command("example.rs", check=False)
-            self.assertEqual(command.args[command.args.index("--edition") + 1], "2021")
+            self.assertEqual(command.args[command.args.index("--edition") + 1], "2024")
             self.write("rustfmt.toml", 'edition = "2024"\n')
             with self.assertRaisesRegex(ValueError, "Python 3.11"):
                 FMT.rust_file_command("example.rs", check=False)

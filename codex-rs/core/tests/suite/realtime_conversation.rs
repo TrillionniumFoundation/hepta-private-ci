@@ -5612,6 +5612,7 @@ impl BlockedRealtimeHandoff {
 
 async fn start_realtime_with_blocked_terminalizer(
     pending_events: Vec<Value>,
+    flush_transcript_tail_on_session_end: bool,
 ) -> Result<BlockedRealtimeHandoff> {
     let api_server = start_mock_server().await;
     let response_mock = responses::mount_sse_sequence(
@@ -5672,7 +5673,7 @@ async fn start_realtime_with_blocked_terminalizer(
         .submit(Op::RealtimeConversationStart(ConversationStartParams {
             client_managed_handoffs: false,
             delegation_ack_filler: None,
-            flush_transcript_tail_on_session_end: false,
+            flush_transcript_tail_on_session_end,
             codex_responses_as_items: false,
             codex_response_item_prefix: None,
             codex_response_handoff_mode:
@@ -5781,7 +5782,11 @@ async fn inbound_handoff_overflow_closes_while_terminalizer_is_blocked() -> Resu
             })
         })
         .collect();
-    let mut fixture = start_realtime_with_blocked_terminalizer(pending_events).await?;
+    let mut fixture = start_realtime_with_blocked_terminalizer(
+        pending_events,
+        /*flush_transcript_tail_on_session_end*/ false,
+    )
+    .await?;
     trigger_handoffs_while_terminalizer_is_blocked(&fixture).await?;
     let first_completion = fixture
         .test
@@ -5847,7 +5852,11 @@ async fn conversation_close_cancels_handoff_waiting_for_terminalization() -> Res
             "channels": 1
         }),
     ];
-    let mut fixture = start_realtime_with_blocked_terminalizer(pending_events).await?;
+    let mut fixture = start_realtime_with_blocked_terminalizer(
+        pending_events,
+        /*flush_transcript_tail_on_session_end*/ false,
+    )
+    .await?;
     trigger_handoffs_while_terminalizer_is_blocked(&fixture).await?;
     let first_completion = fixture
         .test
@@ -5907,6 +5916,91 @@ async fn conversation_close_cancels_handoff_waiting_for_terminalization() -> Res
     timeout(Duration::from_secs(10), first_completion)
         .await
         .context("release the original terminalizer after conversation close")?;
+    assert_eq!(fixture.response_mock.requests().len(), 1);
+    fixture.realtime_server.shutdown().await;
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn conversation_close_cancels_transcript_tail_waiting_for_terminalization() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+    let pending_events = vec![
+        json!({
+            "type": "conversation.input_transcript.delta",
+            "delta": "tail must not keep a closed conversation alive"
+        }),
+        json!({
+            "type": "conversation.output_audio.delta",
+            "delta": "AQID",
+            "sample_rate": 24000,
+            "channels": 1
+        }),
+    ];
+    let mut fixture = start_realtime_with_blocked_terminalizer(
+        pending_events,
+        /*flush_transcript_tail_on_session_end*/ true,
+    )
+    .await?;
+    trigger_handoffs_while_terminalizer_is_blocked(&fixture).await?;
+    let first_completion = fixture
+        .test
+        .codex
+        .pending_admission_fence_completion()
+        .context("first terminalization must still be pending")?;
+
+    timeout(Duration::from_millis(/*millis*/ 500), async {
+        loop {
+            match fixture.test.codex.next_event().await?.msg {
+                EventMsg::Error(error) => anyhow::bail!("tail input failed: {error:?}"),
+                event @ (EventMsg::TurnStarted(_) | EventMsg::TurnComplete(_)) => {
+                    anyhow::bail!("tail escaped the pending admission fence: {event:?}");
+                }
+                EventMsg::RealtimeConversationRealtime(RealtimeConversationRealtimeEvent {
+                    payload: RealtimeEvent::AudioOut(frame),
+                }) => {
+                    assert_eq!(frame.data, "AQID");
+                    break Ok::<_, anyhow::Error>(());
+                }
+                _ => {}
+            }
+        }
+    })
+    .await
+    .context("audio after the transcript delta must reach the real realtime reader")??;
+    fixture
+        .test
+        .codex
+        .submit(Op::RealtimeConversationClose)
+        .await?;
+    timeout(Duration::from_secs(/*secs*/ 10), async {
+        loop {
+            match fixture.test.codex.next_event().await?.msg {
+                EventMsg::Error(error) => anyhow::bail!("conversation close failed: {error:?}"),
+                event @ (EventMsg::TurnStarted(_) | EventMsg::TurnComplete(_)) => {
+                    anyhow::bail!("closed conversation admitted its pending tail: {event:?}");
+                }
+                EventMsg::RealtimeConversationClosed(closed) => {
+                    assert_eq!(closed.reason.as_deref(), Some("requested"));
+                    break Ok::<_, anyhow::Error>(());
+                }
+                _ => {}
+            }
+        }
+    })
+    .await
+    .context("tail-enabled close must finish while the old turn-stop gate remains held")??;
+    assert!(
+        fixture
+            .test
+            .codex
+            .pending_admission_fence_completion()
+            .is_some()
+    );
+    assert_eq!(fixture.response_mock.requests().len(), 1);
+    fixture.release();
+    timeout(Duration::from_secs(/*secs*/ 10), first_completion)
+        .await
+        .context("release the original terminalizer after tail cancellation")?;
     assert_eq!(fixture.response_mock.requests().len(), 1);
     fixture.realtime_server.shutdown().await;
     Ok(())

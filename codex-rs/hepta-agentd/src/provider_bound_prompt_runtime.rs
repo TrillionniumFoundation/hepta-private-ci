@@ -470,6 +470,7 @@ impl AgentdProviderBoundPromptRuntimeV2 {
             .state
             .lock()
             .map_err(|_| AgentdProviderBoundPromptRuntimeErrorV2::StatePoisoned)?;
+        self.ensure_available()?;
         Ok(state
             .entries
             .get(dispatch_id.as_str())
@@ -557,6 +558,8 @@ impl AgentdProviderBoundPromptRuntimeV2 {
         if self.poisoned.load(Ordering::Acquire) {
             return Err(AgentdProviderBoundPromptRuntimeErrorV2::ReopenRequired);
         }
+        #[cfg(test)]
+        tests::after_availability_check();
         Ok(())
     }
 
@@ -571,6 +574,7 @@ impl AgentdProviderBoundPromptRuntimeV2 {
             .state
             .lock()
             .map_err(|_| AgentdProviderBoundPromptRuntimeErrorV2::StatePoisoned)?;
+        self.ensure_available()?;
         let mut next = current.clone();
         let result = mutation(&mut next)?;
         validate_state(&next)?;

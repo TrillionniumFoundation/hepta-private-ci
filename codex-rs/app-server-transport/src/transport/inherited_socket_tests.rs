@@ -122,6 +122,14 @@ async fn inherited_startup_error_closes_listener_and_established_connection_with
         .expect("open deadline")
         .expect("open event");
     assert!(matches!(&opened, TransportEvent::ConnectionOpened { .. }));
+    let TransportEvent::ConnectionOpened {
+        connection_id,
+        writer,
+        ..
+    } = &opened
+    else {
+        panic!("expected the established connection");
+    };
     websocket
         .send(Message::Text(
             r#"{"jsonrpc":"2.0","method":"initialized"}"#.into(),
@@ -153,6 +161,18 @@ async fn inherited_startup_error_closes_listener_and_established_connection_with
         closed,
         None | Some(Err(_)) | Some(Ok(Message::Close(_)))
     ));
+    let closed_event = match timeout(Duration::from_secs(/*secs*/ 2), receiver.recv()).await {
+        Ok(Some(event)) => event,
+        Ok(None) => panic!("connection owner closed without its terminal event"),
+        Err(error) => panic!("connection terminal event did not arrive: {error}"),
+    };
+    assert!(matches!(
+        closed_event,
+        TransportEvent::ConnectionClosed {
+            connection_id: closed_connection_id,
+        } if closed_connection_id == *connection_id
+    ));
+    assert!(writer.is_closed(), "connection tasks must release the retained writer");
     assert_eq!(
         std::os::unix::net::UnixStream::connect(&path)
             .expect_err("descriptor no longer listens")

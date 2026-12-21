@@ -404,7 +404,7 @@ async fn exit_watcher_waits_for_late_network_denial_before_classifying_end() -> 
         ),
         (
             CommandExecutionStatus::Failed,
-            Some(-1),
+            Some(0),
             Some("LATE_DENIAL")
         )
     );
@@ -413,6 +413,81 @@ async fn exit_watcher_waits_for_late_network_denial_before_classifying_end() -> 
         "completion should wait for denial without falling back to the output grace: {elapsed:?}"
     );
 
+    Ok(())
+}
+
+#[tokio::test]
+async fn cleanup_failure_preserves_a_subsequently_observed_exit() -> anyhow::Result<()> {
+    for exit_code in [0, 23] {
+        let StreamingOutputHarness {
+            process,
+            stdout_tx,
+            exit_tx,
+            transcript,
+            context,
+            rx_event,
+        } = streaming_output_harness().await?;
+        process.terminate();
+        assert!(!process.has_exited());
+        assert!(process.failure_message().is_some());
+
+        // Keep publication behind the real exit observer, as an asynchronous
+        // cleanup can finish after termination was requested but before output ends.
+        let (publish_tx, publish_rx) = tokio::sync::oneshot::channel::<()>();
+        let publication_gate = tokio::spawn(async move {
+            let _ = publish_rx.await;
+        });
+        #[allow(deprecated)]
+        let cwd = context.step_context.turn.cwd.clone().into();
+        spawn_exit_watcher(
+            Arc::clone(&process),
+            Arc::clone(&context.session),
+            Arc::clone(&context.step_context.turn),
+            context.call_id.clone(),
+            vec!["cleanup-exit".to_string()],
+            cwd,
+            /*process_id*/ 123,
+            /*plugin_attribution*/ None,
+            transcript,
+            Instant::now(),
+            Some(publication_gate),
+            /*plugin_metrics_sidecar*/ None,
+        );
+        exit_tx
+            .send(exit_code)
+            .map_err(|code| anyhow::anyhow!("exit receiver closed before status {code}"))?;
+        tokio::time::timeout(Duration::from_secs(/*secs*/ 5), async {
+            while process.exit_code() != Some(exit_code) {
+                tokio::task::yield_now().await;
+            }
+        })
+        .await?;
+        drop(stdout_tx);
+        publish_tx
+            .send(())
+            .map_err(|_| anyhow::anyhow!("publication gate closed before release"))?;
+        let item = tokio::time::timeout(Duration::from_secs(/*secs*/ 5), async {
+            loop {
+                if let EventMsg::ItemCompleted(completed) = rx_event.recv().await?.msg
+                    && let TurnItem::CommandExecution(item) = completed.item
+                {
+                    break anyhow::Ok(item);
+                }
+            }
+        })
+        .await??;
+        assert_eq!(
+            (item.status, item.exit_code),
+            (CommandExecutionStatus::Failed, Some(exit_code))
+        );
+        assert!(
+            item.aggregated_output
+                .as_deref()
+                .is_some_and(|text| text.contains("termination requested"))
+        );
+        assert!(process.has_exited());
+        assert_eq!(process.exit_code(), Some(exit_code));
+    }
     Ok(())
 }
 

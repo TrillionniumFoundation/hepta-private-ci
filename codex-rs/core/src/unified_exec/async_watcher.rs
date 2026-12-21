@@ -209,7 +209,7 @@ pub(crate) fn spawn_exit_watcher(
                 String::new(),
                 message,
                 duration,
-                /*exit_unconfirmed*/ observed_exit_code.is_none(),
+                observed_exit_code,
             )
             .await;
         } else if let Some(exit_code) = observed_exit_code {
@@ -384,7 +384,7 @@ pub(crate) async fn emit_failed_exec_end_for_unified_exec(
     fallback_output: String,
     message: String,
     duration: Duration,
-    exit_unconfirmed: bool,
+    exit_code: Option<i32>,
 ) {
     let stdout = if fallback_output.is_empty() {
         resolve_aggregated_output(&transcript, fallback_output).await
@@ -397,7 +397,7 @@ pub(crate) async fn emit_failed_exec_end_for_unified_exec(
         format!("{stdout}\n{message}")
     };
     let output = ExecToolCallOutput {
-        exit_code: -1,
+        exit_code: exit_code.unwrap_or(/*default*/ -1),
         stdout: StreamOutput::new(stdout),
         stderr: StreamOutput::new(message),
         aggregated_output: StreamOutput::new(aggregated_output),
@@ -420,7 +420,7 @@ pub(crate) async fn emit_failed_exec_end_for_unified_exec(
     emitter
         .emit(
             event_ctx,
-            ToolEventStage::Failure(if exit_unconfirmed {
+            ToolEventStage::Failure(if exit_code.is_none() {
                 ToolEventFailure::UnconfirmedProcess(output)
             } else {
                 ToolEventFailure::Output(output)

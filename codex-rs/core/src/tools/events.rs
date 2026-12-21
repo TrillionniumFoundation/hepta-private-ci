@@ -523,6 +523,7 @@ async fn emit_exec_stage(
     exec_input: ExecCommandInput<'_>,
     stage: ToolEventStage<'_>,
 ) {
+    let operation_failed = matches!(&stage, ToolEventStage::Failure(_));
     match stage {
         ToolEventStage::Begin => {
             emit_exec_command_begin(ctx, &exec_input).await;
@@ -539,7 +540,7 @@ async fn emit_exec_stage(
                     &output,
                     ctx.turn.model_info.truncation_policy.into(),
                 ),
-                status: if output.exit_code == 0 {
+                status: if !operation_failed && output.exit_code == 0 {
                     ExecCommandStatus::Completed
                 } else {
                     ExecCommandStatus::Failed

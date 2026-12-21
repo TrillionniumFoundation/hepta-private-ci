@@ -1609,12 +1609,16 @@ async fn handle_start_inner(
                         text
                     }
                     RealtimeRoutedInput::TranscriptTail(text) => {
-                        // The existing opt-in tail is intentionally delivered on
-                        // closure, after all earlier handoffs have been resolved.
+                        // Preserve the opt-in tail when admission is already
+                        // ready, but do not hold shutdown behind a pending fence.
                         if let Some(completion) =
                             sess_for_routed_text.pending_admission_fence_completion()
                         {
-                            completion.await;
+                            tokio::select! {
+                                biased;
+                                _ = completion => {},
+                                _ = stop_token.cancelled() => continue,
+                            }
                         }
                         text
                     }

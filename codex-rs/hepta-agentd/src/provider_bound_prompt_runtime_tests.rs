@@ -1,6 +1,9 @@
 use super::*;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD_NO_PAD;
+use pretty_assertions::assert_eq;
+use std::cell::RefCell;
+use std::time::Duration;
 
 fn id(value: &str) -> StableId {
     StableId::new(value).unwrap_or_else(|error| panic!("valid stable id: {error}"))
@@ -657,4 +660,159 @@ fn corrupted_legacy_request_digest_is_rejected_without_migration()
     ));
     assert_eq!(std::fs::read(&path)?, corrupted);
     Ok(())
+}
+
+type DirectorySyncHook =
+    Box<dyn FnOnce() -> Result<(), AgentdProviderBoundPromptRuntimeErrorV2>>;
+
+thread_local! {
+    static AFTER_AVAILABILITY_CHECK: RefCell<Option<Box<dyn FnOnce()>>> =
+        const { RefCell::new(/*value*/ None) };
+    static BEFORE_DIRECTORY_SYNC: RefCell<Option<DirectorySyncHook>> =
+        const { RefCell::new(/*value*/ None) };
+}
+
+pub(super) fn after_availability_check() {
+    let hook = AFTER_AVAILABILITY_CHECK.with(|slot| slot.borrow_mut().take());
+    if let Some(hook) = hook {
+        hook();
+    }
+}
+
+pub(super) fn before_directory_sync() -> Result<(), AgentdProviderBoundPromptRuntimeErrorV2> {
+    let hook = BEFORE_DIRECTORY_SYNC.with(|slot| slot.borrow_mut().take());
+    match hook {
+        Some(hook) => hook(),
+        None => Ok(()),
+    }
+}
+
+#[test]
+fn queued_access_rechecks_poison_before_mutation_or_snapshot() {
+    for mutate in [false, true] {
+        let temporary = tempfile::tempdir()
+            .unwrap_or_else(|error| panic!("create runtime directory: {error}"));
+        let runtime = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
+            .unwrap_or_else(|error| panic!("open runtime: {error}"));
+        let dispatch_id = id("dispatch:queued-poison");
+        let attempt_id = id("attempt:queued-poison");
+        let later_id = id("dispatch:after-poison");
+        let terminal_digest = digest("published-terminal-before-directory-sync");
+        runtime
+            .stage(stage(
+                dispatch_id.as_str(),
+                /*generation*/ 1,
+                b"first request",
+            ))
+            .unwrap_or_else(|error| panic!("stage first request: {error}"));
+        runtime
+            .claim_dispatch(
+                &dispatch_id,
+                /*expected_generation*/ 1,
+                attempt_id.clone(),
+                /*claimed_at_unix_ms*/ 100,
+            )
+            .unwrap_or_else(|error| panic!("claim first request: {error}"));
+        let mut expected = runtime
+            .snapshot(&dispatch_id)
+            .unwrap_or_else(|error| panic!("read initial claim: {error}"))
+            .unwrap_or_else(|| panic!("initial claim missing"));
+        expected.terminal_receipt_digest = Some(terminal_digest);
+        expected.terminal_disposition = Some(ContextDeliveryDispositionV2::Delivered);
+
+        let (writer_result, waiter_result) = std::thread::scope(|scope| {
+            let (published, published_rx) = std::sync::mpsc::channel();
+            let (release, release_rx) = std::sync::mpsc::channel();
+            let runtime_ref = &runtime;
+            let dispatch_ref = &dispatch_id;
+            let attempt_ref = &attempt_id;
+            let writer = scope.spawn(move || {
+                BEFORE_DIRECTORY_SYNC.with(|slot| {
+                    *slot.borrow_mut() = Some(Box::new(move || {
+                        published
+                            .send(())
+                            .unwrap_or_else(|error| panic!("report published terminal: {error}"));
+                        release_rx
+                            .recv_timeout(Duration::from_secs(/*secs*/ 5))
+                            .unwrap_or_else(|error| panic!("release directory sync failure: {error}"));
+                        Err(AgentdProviderBoundPromptRuntimeErrorV2::IndeterminateDurability)
+                    }));
+                });
+                runtime_ref.record_terminal_for_test(
+                    dispatch_ref,
+                    /*expected_generation*/ 1,
+                    attempt_ref,
+                    ContextDeliveryDispositionV2::Delivered,
+                    /*observed_unix_ms*/ 200,
+                    terminal_digest,
+                )
+            });
+            published_rx
+                .recv_timeout(Duration::from_secs(/*secs*/ 5))
+                .unwrap_or_else(|error| panic!("wait for real terminal rename: {error}"));
+
+            let (checked, checked_rx) = std::sync::mpsc::channel();
+            let later_ref = &later_id;
+            let waiter = scope.spawn(move || {
+                AFTER_AVAILABILITY_CHECK.with(|slot| {
+                    *slot.borrow_mut() = Some(Box::new(move || {
+                        checked
+                            .send(())
+                            .unwrap_or_else(|error| panic!("report initial availability: {error}"));
+                    }));
+                });
+                if mutate {
+                    runtime_ref
+                        .stage(stage(
+                            later_ref.as_str(),
+                            /*generation*/ 1,
+                            b"later request",
+                        ))
+                        .map(|_| ())
+                } else {
+                    runtime_ref.snapshot(dispatch_ref).map(|_| ())
+                }
+            });
+            checked_rx
+                .recv_timeout(Duration::from_secs(/*secs*/ 5))
+                .unwrap_or_else(|error| panic!("wait for availability before state lock: {error}"));
+            // The first writer still holds the state lock after its real rename.
+            // The waiter has already passed its initial availability check.
+            release
+                .send(())
+                .unwrap_or_else(|error| panic!("release terminal writer: {error}"));
+            (
+                writer
+                    .join()
+                    .unwrap_or_else(|_| panic!("terminal writer panicked")),
+                waiter
+                    .join()
+                    .unwrap_or_else(|_| panic!("queued caller panicked")),
+            )
+        });
+        assert_eq!(
+            writer_result,
+            Err(AgentdProviderBoundPromptRuntimeErrorV2::IndeterminateDurability)
+        );
+        assert_eq!(
+            waiter_result,
+            Err(AgentdProviderBoundPromptRuntimeErrorV2::ReopenRequired)
+        );
+        assert!(runtime.requires_reopen());
+        drop(runtime);
+        let reopened = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
+            .unwrap_or_else(|error| panic!("reopen published terminal: {error}"));
+        assert_eq!(
+            reopened
+                .snapshot(&dispatch_id)
+                .unwrap_or_else(|error| panic!("read preserved terminal: {error}")),
+            Some(expected)
+        );
+        assert_eq!(
+            reopened
+                .snapshot(&later_id)
+                .unwrap_or_else(|error| panic!("read refused mutation: {error}")),
+            None
+        );
+    }
 }

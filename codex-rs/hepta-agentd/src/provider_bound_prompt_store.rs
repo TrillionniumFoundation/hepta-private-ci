@@ -191,6 +191,8 @@ impl ProviderBoundRuntimeStoreV2 {
             .map_err(|_| AgentdProviderBoundPromptRuntimeErrorV2::Unavailable)?;
         std::fs::rename(&next_path, self.root.join(STATE_FILE))
             .map_err(|_| AgentdProviderBoundPromptRuntimeErrorV2::Unavailable)?;
+        #[cfg(test)]
+        super::tests::before_directory_sync()?;
         sync_state_directory(&self.root)
     }
 }
