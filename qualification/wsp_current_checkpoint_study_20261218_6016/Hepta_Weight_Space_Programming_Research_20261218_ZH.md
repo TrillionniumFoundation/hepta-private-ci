@@ -1,6 +1,6 @@
 # Hepta Weight-Space Programming：实际权重、共享修复与 HIA 闭环
 
-本版：V67。用户日历基准为 **2026-12-20，America/New_York**；设备与归档中的 12 月 21 日时间按来源保留。本文集中列出当前结论与支撑证据；较早逐轮记录保存在[不可变 V61 全文][old]及原始实验目录中。实际观察、数学推论、作者报告和待执行方案分别标明。
+本版：V68。用户日历基准为 **2026-12-20，America/New_York**；设备与归档中的 12 月 21 日时间按来源保留。本文集中列出当前结论与支撑证据；较早逐轮记录保存在[不可变 V61 全文][old]及原始实验目录中。实际观察、数学推论、作者报告和待执行方案分别标明。
 
 ## 一、目前最有用的结论
 
@@ -19,6 +19,8 @@ V65 已实际求出一份共享 Q147 候选，但 F32 存储后 8 条新动作�
 新增两个与实际权重绑定的结构结果：Pocket4 第一层父、当前 LoRA 的 B 列空间无非零交集，固定当前 B 无法表达整个父更新；正常 Colab 实验则证明 River 的 32×19 训练矩阵满列秩，保持全部预激活的权重代表只能是原 D。另从原训练标签证明，固定负方向的单 ReLU 编辑最多达到 31/32，既有 D 已达这个上界。这些结果明确指出哪些重复优化无法继续推进目标；它们不等于全面否定更宽的权重编辑。[P4ALTER]；[ROWACT]；[MONOTONE]
 
 HIA 的 **319 状态、957 条读出行**、40 例原生功能验证均已通过；本轮进一步完成真实 **9,093 条 cut 与 95 个聚合族**，包括 30,305 组局部区间和完整输出字节。固定来源下的真实范围组合已得到实际验证，完整模型候选、全局 NDU 和生产采用仍需独立结果。[H319]；[H40]；[HREAL]
+
+V68 又用独立整数实现核对这 9,093 个保存 cut 的 M/T/C/N/D 五槽及完整输出，全部相同。主分支已固定更新到 58f88e：新资料未发现固定 X85 重复类中的最优动作或价值冲突；同一 Pocket4 父子在保存 552 行上未改变 PRICE 选项；原有限权重预算的可达性上界也已扩大核验。下一项 River 对照在任何新 H2 计算前固定为同一 ridge 目标的精确解与 Adam200，原不同目标的 QP/CE 草案保持未执行。[HMTC]；[MAIN68]
 
 ## 二、Pocket4：当前 checkpoint 与真实运行状态
 
@@ -52,13 +54,19 @@ V67 再次只读取得 control、evaluation 和完整 adapter，**不是原子�
 
 固定 HeptaTrader 源 ffec655e 与保存参数共同确认：scorer.1 是完整 768→768 层的输出行 0–3 适配，实际输入是 LayerNorm(m)；scorer.3 是 768→1，其输入是前一层 GELU 输出；act_head.2 是完整 256→2 层的输入列 0–63 适配，输出含义为 ACT／ESCALATE。六张量 shape 不能替代完整层的输入／输出语义。[P4ALTER]
 
-现有持久 parent-action-cache 只有两维父 ACT logits；已读源码中的缓存分别位于 LayerNorm 前及完整 772 维 ACT 输入处，不是目标层实际输入矩。已查原件没有所需的逐层二阶矩，也不能用另一 CoreWSP 实验的 moments 替代。修改 scorer.1 会改变 scorer.3 和 ACT 的输入；detach 只断梯度，不断函数值依赖。[P4ALTER]
+V65 所读持久 parent-action-cache 只有两维父 ACT logits；当时源码缓存分别位于 LayerNorm 前及完整 772 维 ACT 输入处，不是目标层实际输入矩。V68 新主分支资料另外提供同一父子 checkpoint 的历史原 capture，包含 LayerNorm 后 scorer1_input 和 pooled，覆盖 PRICE32、ACT40 与已曝光480行。这补充了来源入口；原 GPU capture、失败的新尾部重建、真正旧/新保护分布仍须逐层绑定，不能直接假定已经有完整二阶矩。修改 scorer.1 会改变 scorer.3 和 ACT 的输入；detach 只断梯度，不断函数值依赖。[P4ALTER]；[MAIN68]
 
 对固定父／子 adapter 的唯一整数诊断处理 4,692 个 F32 字、5 个 minor、112 次整数乘。scorer.1 的父 B、当前 B 各秩 2，拼接秩 4；父 A 也秩 2。故两个输出列空间交集为零，整个父更新无法由固定当前 B 的 A 修改表达。父子 CPU 共 0.089819601 秒，0 模型前向、0 统计、0 权重写入。有限 guard 的硬保护仍取决于实际输入：在同行、同底座、同输入合同下，必要充分条件是 A_parent K=0；当前没有 K 的观测。父子底座一致性依赖既有 metadata／descriptor／三块 tensor 记录，本次没有重读 live 完整底座。[P4ALTER]；[PARENT]
 
 真实父锚点的推导已给出。设 Dc=BcAc，Dp 为对齐后的父响应，PB 为当前 Bc 的列空间投影，固定 μ>0，M=Cn+sCg+μI。以预先选定的有效矩阵 R 作 ridge 锚点时，唯一有效更新为 PB(DcCn+sDpCg+μR)M⁻¹。保护真实父不等于向零更新收缩；选列场景还必须保留 DpCgPᵀ 交叉项。联合 rank-4 基可去除本例输出列空间障碍，却增加容量，且不能消除输入方向上的目标冲突。[PARENT]
 
 正确 tap 捕获、布局与离线映射草案已经发布，但保持 UNBOUND／未执行。三模块双 role 的完整 second＋mean＋count 是 18,965,552 B；ACT-only 是 66,576 B。统计来源、采集 forward、下游输入变化和存储后质量都还必须实测。当前没有实际 Pocket4 ALTER 候选或其 NDU 收益。[P4ALTER]
+
+### 2.4 已保存父子输出与最终答案语义
+
+新主分支的 552 行尾部事件绑定相同 child 94a8…、parent 52adec…：train32 均 1 个正确，ACT40 均 20 个正确，历史480 均 28 个正确；全部 PRICE 选项相同，子 CE 略降。该事件仍为 FAILED：完成 1,104 次尾部后 CPU 边界失败，另有 264/552 的 act2_input 超原 NOOP 门。保存输出分析不能追认原运行资格，选样也不能代表线上总体。[MAIN68]
+
+固定 V3 PRICE 校准在 train32 为 9/32、历史480为193/480，与训练先验的正确数相同，512行全部选择class3。ACT 的监督是冻结 parent 的 raw 答案正确性，不能混作最终校准答案或交易许可。原32行raw没有class3预测、只有1个正确，而校准正确9行都是真值class3，两个正确集合不交。因此恰有10/32个正确性标签变化：9个错变对、1个对变错。这是本线程对保存汇总的集合推论，0新前向/标签读取，不是ACT40新结果。[MAIN68]
 
 
 ## 三、最新 Weight-Space Programming：方法与复现
@@ -373,11 +381,15 @@ V1 的导入集合失败保留，V1＋V2 累计 parent＋wait4 CPU 为 3.4018026
 
 真实输入组合 V2 已完成：9,093 次新 cut 包含 8,901 条 product 和 192 条 bias；每条完整输出中的 480 B 请求与原 H26 实际输入相同之后，才复用其保存投影输出。95 次新 aggregate 各处理完整 319 状态，30,305 组局部 inner/outer 区间、95 组全局区间和整个工作区逐字一致。27,564 个映射全部关闭，9,188 次完整返回和浮点环境记录通过。[HREAL]
 
-95 个 active family 的全局 inner/outer 区间均非空，52 个原几何空族保持原状态。这仍是各单坐标族的结果。本次没有选取模型候选；cut 的 M/T/C 工作槽保留了完整原件，没有新增独立算术参考。V1 曾把 family 报告 SHA 与 geometry 文件 SHA 错当成同一种身份，V2 分开核对这两项来源并通过实际执行，原数据和 ELF 没有改变。
+95 个 active family 的全局 inner/outer 区间均非空，52 个原几何空族保持原状态。这仍是各单坐标族的结果，没有选取模型候选。原事件完整保留 M/T/C，但当时未计算其独立参考；V68 的新事件已补齐下述范围。V1 曾把 family 报告 SHA 与 geometry 文件 SHA 错当成同一种身份，V2 分开核对这两项来源并通过实际执行，原数据和 ELF 没有改变。
 
 V2 父加 wait4 CPU 为 4.372928749 秒，V1 失败为 1.848726229 秒，累计 **6.221654978 秒**；事后全字复核及打包另为 1.698218366 秒 CPU。完整原件 63 成员、6,773,258 B 已存 Library，24 件公共源码／结果已推 runtime 56654535 并全文回读。完整原生规划编排、可回滚候选、实际质量及 owner 事务接合仍须继续完成。[HREAL]
 
 单坐标区间聚合与高维共同 Q147 求解也不是一件事。某坐标在其余参数固定时的完整可行区间，可以支持有限编辑原语；不能把许多这样的区间直接拼成独立盒，宣称共同修改仍成立。
+
+V68 唯一执行的独立实现直接将有限 F64 原字解为 I(w)=value(w)·2^1074 的整数，用合并 ±0 的单调 rank 得到前驱，再构造完整中点、分子和分母。它不导入原生成器、limb helper、Fraction 参考或旧 checker。M/T/C/N/D 五个208B槽各9093全匹配，完整544B输出和1040B工作区也全匹配。实际27279次解码全为normal，未新增零/次正规边界覆盖；没有新native、编译、投影、模型或训练。[HMTC]
+
+新事件子CPU0.886544999秒、父CPU0.477590847秒，合计1.364135846秒；含归档至终末前wall1.371796894秒。五页完整参考共14,985,584B，19成员原ZIP15,066,377B。原V1、V2和这次三项父/子CPU合计7.585790824秒，不含全项目与其他收尾成本。源码、协议、全部原件与报告已发布runtime d88c1a2；闭合的是原真实cut中间态独立语义，完整规划与NDU仍未闭合。[HMTC]
 
 ### 7.3 Agent 闭环
 
@@ -446,18 +458,26 @@ V_{\pi'}-V_\pi=(I-K_{\pi'})^{-1}A_\pi^{\pi'}.
 
 根导向三臂还给出费用边界：按保存的平均收益与调用数，LP 对两个 law 的每次调用盈亏平衡增量约为 0.00134673／0.00139651，BP 约为 0.00058957／0.00060280；若要求每个根都不退化，则存在“根收益零、仍增加调用”的世界，统一正额外单价的容许上界就是 0。这些条件性界没有把实际 LLM 成本、部署延迟或价格系数填成已测值。[RA3]；[NDUTHEORY]
 
+### 8.3 STOP 表示限制与主分支的新风险结果
+
+当前固定终点分数为 STOP=0、Q4=1−2p、Q5=2p−1，所以两个提交分数的最大值为 |2p−1|≥0。只编辑 Belief 权重不能让 STOP 获得严格正选择间隔；p=1/2只有平局。共同分量 c=(Q4+Q5)/2 固定0，Belief只改变差分 d=2p−1。风险弃权若要求有间隔，必须允许 c+|d|<0，并同时约束continuation；这是表示条件，不能靠在原结构内多训练补出。[MAIN68]
+
+固定根CVaR的拉格朗日终点项可写为 R−λ(L−η)₊/(1−α)，其中L=−R、η为实数、λ≥0，根部另加λ(r−η)。累计费用须进入支付；全局风险目标不能用任意局部惩罚替代，也不自动等于原递归NDU。主分支16个主合成例与6个预算中止例已独立对照，真实305世界仍未执行。[MAIN68]
+
+固定241世界的联合C相对E6两law平均增益约0.1235/0.1280，两law各70根CVaR95恶化。新64中independent有2负根、300负状态，两law各21根CVaR95恶化；robust_A虽对E6无负根/负状态，仍有32个IID根全零增益，并对R3退化。四个候选都未通过冻结综合门。完整构图与策略表容量应单列，不能冒充同容量权重编辑；已曝光的新64不能再次称未见验证。[MAIN68]
+
 ## 九、资源与剩余 blocker
 
 V65 的正常接口检查确认 Colab 可用，Kaggle 返回 HTTP_ERROR／ready=false，后者不等于凭据失效。V67 已进一步完成一次真实 Colab 科学请求：冻结私有源码和输入，经正常计划、一次执行、完整 collect 与 release，状态 COLLECTED。原科学过程为上述精确 rank19 诊断，0 新训练／前向。8 件 artifact 与两份日志全字节核对，三个原分片重组 1,147,247 B 归档；首次并发读取发生的 6 个 SSH 连接关闭错误保留，降到三路只读后收取成功，没有科学重跑。[CLOUD]；[ROWACT]
 
 | 原目标 | 当前状态 | 关闭所需的实质结果 |
 | --- | --- | --- |
-| Pocket4 权重与训练谱系 | 最新只读状态与原字已核；父子 B 表达类障碍精确定位 | 正确层输入统计、新 forward 窗口、成熟观察及同候选收益 |
-| 最新方法复现 | SCAN 九臂、Post-Cutoff 三臂、零单元编辑与正常 Colab 满秩诊断已完成 | 双方向修复、保护覆盖、强基线及独立未见检验 |
+| Pocket4 权重与训练谱系 | 最新只读状态与原字已核；父子B障碍及同checkpoint历史capture已定位 | 原capture逐层绑定、保护统计、新forward窗口、成熟观察及同候选收益 |
+| 最新方法复现 | SCAN九臂、Post-Cutoff三臂、零单元编辑、正常Colab满秩已完成；同目标ridge/Adam方案已定 | 双方向实际末点、保护覆盖、同目标成本与独立未见检验 |
 | 六世界根修复 | 抽象严格改善已证明；首次候选拒绝；共同 LP 无末点；无一行／二行精确障碍 | 识别多行结构或过紧子域，取得可行存储候选及实际 Actor／价值结果 |
 | 全状态价值保护 | 三处一步包络冲突实际确认，当前根不可达 | 新全域构造或明确可行域，保留原失败 |
 | 状态／首达／Reset 编辑 | 语义与部分表示上界建立 | 动态候选及闭环质量，不能用 head 资格替代 |
-| HIA 原生规划 | 行、逆像、投影、40 例功能与真实 9,093 cut＋95 聚合均实测通过 | 完整规划编排、候选来源链与 owner 事务接合 |
+| HIA 原生规划 | 行、逆像、投影、40例功能、真实9093 cut＋95聚合及独立M/T/C/N/D验证通过 | 完整规划编排、候选来源链与owner事务接合 |
 | NDU 全局目标 | 原 FBSDE 合同、根暴露、费用界和实际 CVaR 反例已核 | 共同动态控制、实际成本、未见环境及完整净目标改善 |
 | 生产自主采用与回滚 | 研究事务有实际成功和失败恢复 | 独立生产采用合同及实际验收 |
 
@@ -468,6 +488,8 @@ V65 的正常接口检查确认 Colab 可用，Kaggle 返回 HTTP_ERROR／ready=
 本版新增结果分别推送 GitHub，完整原始归档保存在 Library。以下链接对应具体结果，历史逐轮细节仍可从固定版本全文及专项目录追溯。
 
 [old]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/25fbc74bac9cf031516336359bb7e9736cfc5378/qualification/wsp_current_checkpoint_study_20261218_6016/Hepta_Weight_Space_Programming_Research_20261218_ZH.md
+[MAIN68]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d15e4511fa96727dca02c25ae6cc18b04a4e2931/qualification/wsp_research_continuation_20261220_v68_6016/main58f88_review/Main58f88_Research_Integration_and_Weight_Edit_Directions_ZH.md
+[HMTC]: https://github.com/TrillionniumFoundation/hepta-runtime/blob/d88c1a2ff3cfe3772d49c4ebe2634851c14064a4/qualification/wsp_hia_cut_mtc_afteronly_20261221_v68_6016/README.md
 [D161]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/25fbc74bac9cf031516336359bb7e9736cfc5378/qualification/wsp_bp4_exact_recovery_original_audit_20261218_6016/README_ZH.md
 [D128]: https://github.com/TrillionniumFoundation/hepta-private-ci/tree/802e5881e451611028f5075e64ad4876c2ab9a87/qualification/wsp_bp4_five_endpoint_fresh128_20261218_6016/results
 [KKT]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/25fbc74bac9cf031516336359bb7e9736cfc5378/qualification/wsp_exact_active_set_q147_20261218_6016/README_ZH.md
