@@ -11,6 +11,20 @@ import traceback
 import matched_io as io
 
 
+def result_schema(observed):
+    """Malformed or ambiguous counters never establish completed work."""
+    io.need(isinstance(observed,dict),"RESULT object")
+    io.need(type(observed.get("scientific_completed")) is bool,"RESULT completion boolean")
+    io.need(type(observed.get("exit_code")) is int,"RESULT integer exit code")
+    counts=observed.get("counts")
+    io.need(isinstance(counts,dict),"RESULT counts object")
+    for name,value in counts.items():
+        io.need(type(name) is str and bool(name),"nonempty counter name")
+        io.need(type(value) is int and value>=0,"nonnegative integer counter excluding bool")
+    return [name for name,value in counts.items()
+            if name.endswith("_started") and counts.get(name[:-8]+"_completed")!=value]
+
+
 def dependency_binding(protocol):
     for item in protocol["dependency_pins"].values():
         io.need(io.file_pin(item["path"])=={k:item[k] for k in ("bytes","sha256")},"actual numerical dependency pin")
@@ -78,11 +92,9 @@ def run_stage(protocol, stage, root, protocol_path, protocol_sha, *, worker_file
         try:
             if (out/"RESULT.json").is_file():
                 observed=json.loads((out/"RESULT.json").read_bytes())
-                for name,value in observed.get("counts",{}).items():
-                    if name.endswith("_started") and observed["counts"].get(name[:-8]+"_completed")!=value:
-                        unmatched.append(name)
+                unmatched=result_schema(observed)
         except BaseException as error:parse_error=repr(error)
-        complete=bool(observed and observed.get("scientific_completed") is True and observed.get("exit_code")==0
+        complete=bool(parse_error is None and observed and observed.get("scientific_completed") is True and observed.get("exit_code")==0
                       and reaped and process.returncode==0 and not timed_out and not failure and not cleanup_errors and not unmatched)
         receipt={"key":protocol["scientific_key"],"stage":stage,"protocol_sha256":protocol_sha,
             "pid":process.pid if process else None,"launch_attempted":launch_attempted,"child_reaped":reaped,

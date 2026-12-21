@@ -1,9 +1,9 @@
-# B49 同目标执行包：待独立审查
+# B49 同目标对照：独审准入完成，科学执行尚未启动
 
-本提交保存执行前源码、输入和环境身份、精确几何证明及已完成合成功能检查。科学协议 review_complete=false；尚未创建科学执行目录，solver、真实训练、模型 head、新真实候选均为0。独立审查尚在进行，本提交不授予执行或模型晋级资格。
+最终协议 PROTOCOL_FROZEN.json SHA 0891d3c0c94882e7e0e81e2e6dca2b7057d20ae507f84ea759d4ea0627f732d2；最终独审 c84d5290c3e1839daa5dbe6bee908d78143844b38b2a7fccab731f6617686379。根已授权该唯一新 key；本提交前真实solver、BP、head及候选均0。
 
-METHOD_FOR_REVIEW_ZH.md 解释两臂共享的目标、数据和参数域。当前整个原 B49 盒已蕴含完整196维 R4；通用存储余量没有缩小本次共同域。此前不同目标的 CE 失败仍保留在父历史中。
+两臂共享原2271行、同一interval squared loss、固定Q147、原B49盒及完整196维R4门。一次Clarabel与1000步真实Torch Adam仅取末点；不调参，不挑中途质量。严格全保护的固定族障碍保留，本实验仅比较同目标近似质量与成本，不授予NDU/OOS或作者GPT搜索复现资格。
 
-qualification 保存已消费的合成 key、原测试源码、结果及对应源快照。源码之后只增加依赖绑定和预先固定的存储余量；完整差分说明见 QUALIFIED_SOURCE_DELTAS.json。这些旧 key 不应在本任务重放；历史测试的源快照用于核验，不能把当前 source 整目录冒称当时已测试的相同 SHA。
+首轮待审代码在父提交d2f997cd1f1672830189c29ff82bae45fffea1eb。RESULT/schema和STAGE_CLAIM/reap两缺口已修，29项新控制检查通过；历史测试源、失败发现及旧待审协议保留，旧 key 不重放。当前仅使用PROTOCOL_FROZEN.json，旧待审文件是历史记录。
 
-checkpoint、H、逐样本输入与输出不在 Git 中。原完整输入已在 Library 保留，当前私包将在集中独立审查完成后一并保存；约893 MB已安装依赖仅保存身份/官方 wheel 来源，未包含于此提交。主分支不变。
+checkpoint、H及逐样本记录不在Git。实际终态与独立后验后将完整私有证据一次保存Library；原完整输入已经持久保存。约893 MB运行依赖完整冻结。仅为缓解共享磁盘空间移除本任务187 MB可恢复官方wheel缓存，保留来源、SHA、下载及安装证据，未改变运行闭包或其他任务文件。

@@ -15,20 +15,62 @@ import runtime_environment
 def arm_endpoint(protocol,arm,protocol_sha):
     root=Path(protocol["output"])/arm
     parent=json.loads((root/"PARENT_STAGE.json").read_bytes())
+    io.need(isinstance(parent,dict),"parent stage object")
     io.need(parent["key"]==protocol["scientific_key"] and parent["protocol_sha256"]==protocol_sha
-            and parent["stage"]==arm and parent["no_retry"], "fixed completed arm identity")
-    if not parent["complete"]:
+            and parent["stage"]==arm and parent["no_retry"] is True, "fixed completed arm identity")
+    if parent.get("complete") is not True:
         return None,{"available":False,"reason":"arm did not complete cleanly"}
+    io.need({"child_reaped","exit_code","timed_out","failure","cleanup_errors","result_parse_error",
+             "unmatched_started_completed","work_accounting"}.issubset(parent),"complete parent terminal schema")
+    io.need(parent.get("child_reaped") is True and type(parent.get("exit_code")) is int
+            and parent["exit_code"]==0 and parent.get("timed_out") is False
+            and parent.get("failure") is None and parent.get("cleanup_errors")==[]
+            and parent.get("result_parse_error") is None and parent.get("unmatched_started_completed")==[]
+            and parent.get("work_accounting")=="complete_result_and_durable_intents",
+            "complete parent must be reaped with unambiguous successful accounting")
+    io.need(isinstance(parent.get("artifacts"),list),"parent artifact inventory")
     artifacts={x["name"]:x for x in parent["artifacts"]}
+    io.need(len(artifacts)==len(parent["artifacts"]),"unique parent artifact names")
+    claim=json.loads(io.checked({"path":str(root/"STAGE_CLAIM.json"),
+        **{k:artifacts["STAGE_CLAIM.json"][k] for k in ("bytes","sha256")}}))
+    io.need(claim=={"key":protocol["scientific_key"],"protocol_sha256":protocol_sha,"stage":arm},
+            "pinned original stage claim")
     result_raw=io.checked({"path":str(root/"RESULT.json"),**{k:artifacts["RESULT.json"][k] for k in ("bytes","sha256")}})
     result=json.loads(result_raw)
+    io.need(isinstance(result,dict),"arm result object")
     io.need(result["protocol_sha256"]==protocol_sha and result["scientific_key"]==protocol["scientific_key"]
-            and result["arm"]==arm and result["scientific_completed"] and result["exit_code"]==0,
+            and result["arm"]==arm and result["scientific_completed"] is True
+            and type(result["exit_code"]) is int and result["exit_code"]==0,
             "complete endpoint result binding")
+    counts=result.get("counts")
+    io.need(isinstance(counts,dict) and all(type(k) is str and bool(k) and type(v) is int and v>=0
+            for k,v in counts.items()),"complete endpoint nonnegative integer counts")
+    io.need(all(counts.get(k[:-8]+"_completed")==v for k,v in counts.items() if k.endswith("_started")),
+            "complete endpoint operation counts paired")
+    if arm=="direct":
+        expected={"conic_construction":1,"conic_solve":1}
+    else:
+        io.need(arm=="bp","known endpoint arm")
+        expected={"bp_step":1000,"surrogate_forward":1001,"neural_backward":1000,"adam_update":1000,"projection":1000}
+        io.need(type(counts.get("projection_norm_completed")) is int
+                and counts.get("projection_norm_started")==counts["projection_norm_completed"]
+                and 2000<=counts["projection_norm_completed"]<=66000,"fixed BP projection norm budget")
+    io.need(all(counts.get(k+suffix)==v for k,v in expected.items() for suffix in ("_started","_completed")),
+            "unique direct solve or fixed BP final-iterate budget")
+    io.need(type(result.get("new_real_weight_candidates")) is int,"integer endpoint candidate count")
     if result["new_real_weight_candidates"]==0:
+        io.need(arm=="direct" and result["status"]=="NO_SOLVED_DIRECT_ENDPOINT"
+                and result["solver_terminal"]["status"]!="Solved"
+                and "candidate" not in result and "QUARANTINED_CANDIDATE.safetensors" not in artifacts
+                and all(counts.get(k,0)==0 for k in ("complete_parameter_candidates","candidate_checkpoints_written",
+                    "storage_coordinate_started","storage_coordinate_completed")),
+                "only unsolved direct arm without storage work has clean zero candidate")
         return None,{"available":False,"reason":result["status"]}
     io.need(result["new_real_weight_candidates"]==1 and result["counts"]["complete_parameter_candidates"]==1
-            and result["counts"]["candidate_checkpoints_written"]==1, "exactly one stored candidate per arm")
+            and result["counts"]["candidate_checkpoints_written"]==1
+            and counts.get("storage_coordinate_started")==counts.get("storage_coordinate_completed")==49,
+            "exactly one complete stored candidate per arm")
+    if arm=="direct":io.need(result["solver_terminal"]["status"]=="Solved","sole solved direct endpoint")
     item=result["candidate"]
     io.need(item["name"]=="QUARANTINED_CANDIDATE.safetensors"
             and item==artifacts[item["name"]], "endpoint owner artifact identity")
