@@ -30,7 +30,7 @@ pub(crate) fn owners_bytes(o: &TemporalCreditOwnerBindingV1) -> Result<Vec<u8>, 
             &o.update_owner_id,
             &o.update_authorization_id,
         ]
-        .map(|x| x.as_str()),
+        .map(codex_hepta_types::StableId::as_str),
         o.scope_digest.into_array(),
         [
             b.maximum_dataset_bytes,

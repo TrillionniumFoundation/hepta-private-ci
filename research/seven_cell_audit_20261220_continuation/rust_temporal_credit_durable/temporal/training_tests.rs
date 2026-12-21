@@ -165,7 +165,7 @@ fn admission_ack_uncertainty_never_returns_or_recovers_a_permit() {
         TemporalCreditStatusV1::AdmittedUnknown(_)
     ));
     assert!(matches!(
-        cold.admit(case.material.clone(), &mut authority),
+        cold.admit(case.material, &mut authority),
         Err(E::AttemptAlreadyAdmitted)
     ));
     assert_eq!(authority.consumer_entries, 0);
@@ -253,7 +253,7 @@ fn cold_empty_is_data_only_even_with_a_new_original_empty_file() {
     let mut cold = case.cold();
     assert_eq!(cold.readback().unwrap(), TemporalCreditStatusV1::Empty);
     assert!(matches!(
-        cold.admit(case.material.clone(), &mut authority),
+        cold.admit(case.material, &mut authority),
         Err(E::AttemptAlreadyAdmitted)
     ));
     println!("COLD_EMPTY permit_returned=false authorization_reads=0");

@@ -43,3 +43,14 @@ mod training_tests;
 
 #[cfg(test)]
 mod training_cold_tests;
+
+mod handoff;
+pub use handoff::SCALAR_CREDIT_EVALUATION_PROFILE_V1;
+pub use handoff::ScalarCreditEvaluationSampleV1;
+pub use handoff::ScalarCreditHandoffBindingV1;
+pub use handoff::ScalarCreditHeadHandoffV1;
+pub use handoff::ScalarCreditPairedEvaluationV1;
+pub use handoff::scalar_credit_evaluation_digest_v1;
+#[cfg(test)]
+#[path = "handoff_tests.rs"]
+mod handoff_tests;
