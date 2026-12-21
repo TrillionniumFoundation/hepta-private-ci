@@ -25,6 +25,10 @@ use std::io::Read;
 use std::path::Path;
 use std::path::PathBuf;
 
+#[path = "managed_account_source.rs"]
+mod managed_account_source;
+pub(crate) use managed_account_source::ManagedAccountSource;
+
 #[derive(Debug, Clone)]
 struct SandboxIdentity {
     username: String,
@@ -350,6 +354,7 @@ mod tests {
     fn preserving_proxy_settings_uses_the_existing_marker() {
         let marker = SetupMarker {
             version: crate::setup::SETUP_VERSION,
+            filesystem_roles: None,
             offline_username: "offline".to_string(),
             online_username: "online".to_string(),
             created_at: None,
@@ -386,6 +391,7 @@ mod tests {
     fn guardian_preserve_mode_does_not_churn_marker_with_empty_proxy_ports() {
         let marker = SetupMarker {
             version: crate::setup::SETUP_VERSION,
+            filesystem_roles: None,
             offline_username: "offline".to_string(),
             online_username: "online".to_string(),
             created_at: None,

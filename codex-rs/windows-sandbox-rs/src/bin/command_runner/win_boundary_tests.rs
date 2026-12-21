@@ -29,6 +29,8 @@ fn standalone_runner_refuses_before_token_preparation_or_child_spawn() -> Result
             workspace_roots: vec![AbsolutePathBuf::from_absolute_path(fixture.path())?],
             codex_home: home.clone(),
             real_codex_home: home.clone(),
+            filesystem_roles: None,
+            root_resolution: None,
             // The guard must run even before SID parsing can reject this request.
             cap_sids: vec!["not-a-valid-sid".to_string()],
             network_proxy_restricting_sid: None,
