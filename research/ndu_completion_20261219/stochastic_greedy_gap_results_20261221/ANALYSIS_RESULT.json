@@ -1,0 +1,108 @@
+{
+  "active": {
+    "policy": "joint",
+    "seed": 3301
+  },
+  "automatic_retry": false,
+  "bounded_metric_pairs": 21540,
+  "comparison_rows": 16,
+  "completed": [
+    "1103_initial_dynamic",
+    "1103_actor_only",
+    "1103_generator_only",
+    "1103_joint",
+    "2207_initial_dynamic",
+    "2207_actor_only",
+    "2207_generator_only",
+    "2207_joint",
+    "3301_initial_dynamic",
+    "3301_actor_only",
+    "3301_generator_only",
+    "3301_joint"
+  ],
+  "distinct_input_ids": 359,
+  "elapsed_seconds": 1.631758470000932,
+  "ended_utc": "2026-12-21T10:48:46.813448+00:00",
+  "exact_counterexample": [
+    {
+      "action": 0,
+      "greedy": "1",
+      "stochastic": "143/200",
+      "tv": "3/5"
+    },
+    {
+      "action": 1,
+      "greedy": "9/10",
+      "stochastic": "3/4",
+      "tv": "3/5"
+    }
+  ],
+  "exit_code": 0,
+  "inference_latency_claimed": false,
+  "input_member_counts": {
+    "execution": 16,
+    "export": 183,
+    "score": 104
+  },
+  "inputs_unchanged": true,
+  "law_batches": 72,
+  "model_executed": false,
+  "new_training": false,
+  "numpy": "2.3.5",
+  "original_modes_selected": false,
+  "passed": true,
+  "policy_rows": 12,
+  "posthoc": true,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "schema": "hepta.stochastic-greedy-gap.analysis.v1",
+  "seeds_averaged_before_pooled_pairing": true,
+  "source_after": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 2084,
+      "sha256": "4ed6f26a46fa54ac0faac4ae1803c1f7938cfa0c4ad60913128026837b9f55e2"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 6389,
+      "sha256": "6168f923cca30179be604e0cf94bfd237e3bcef7edfeae42b9b84177d7ebfc60"
+    },
+    "analyze.py": {
+      "bytes": 11205,
+      "sha256": "16fd1fadf020dbb0c48b00b4b41a42ef8c89e8b662acf744f5849229ff8219ef"
+    },
+    "gap_common.py": {
+      "bytes": 2977,
+      "sha256": "627d22a522c95808af2b23469b1ea94f0d515fc8891a7779cc23151d33ef84ae"
+    }
+  },
+  "source_before": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 2084,
+      "sha256": "4ed6f26a46fa54ac0faac4ae1803c1f7938cfa0c4ad60913128026837b9f55e2"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 6389,
+      "sha256": "6168f923cca30179be604e0cf94bfd237e3bcef7edfeae42b9b84177d7ebfc60"
+    },
+    "analyze.py": {
+      "bytes": 11205,
+      "sha256": "16fd1fadf020dbb0c48b00b4b41a42ef8c89e8b662acf744f5849229ff8219ef"
+    },
+    "gap_common.py": {
+      "bytes": 2977,
+      "sha256": "627d22a522c95808af2b23469b1ea94f0d515fc8891a7779cc23151d33ef84ae"
+    }
+  },
+  "source_freeze_sha256": "77b26b678664d66262de3079102e9fb9156790d334bc18926e93e192f80847ad",
+  "source_publication": "754726b7ee05ea840908788fdf1bde4fa60695ee",
+  "spans": {
+    "foreground_mse": 1.0,
+    "macs": 8416.0,
+    "quality": 1.0,
+    "text_accuracy": 1.0,
+    "utility": 1.04208
+  },
+  "started_utc": "2026-12-21T10:48:45.181700+00:00",
+  "targets_file_opened": false,
+  "tolerance": 2e-12,
+  "validation_previously_used": true
+}
