@@ -200,7 +200,7 @@ fn fenced_termination_retries_failed_kill_without_admitting_health_or_respawning
     }
     supervisor.tick_slot(&agent, &mut slot, limit)?;
     assert!(slot.runtime.is_some());
-    assert_eq!(read_lease(run_root)?, Some(lease.clone()));
+    assert_eq!(read_lease(run_root)?, Some(lease));
     calls.lock().expect("calls").pending_logs = false;
     supervisor.tick_slot(&agent, &mut slot, limit)?;
     assert!(slot.runtime.is_none());
