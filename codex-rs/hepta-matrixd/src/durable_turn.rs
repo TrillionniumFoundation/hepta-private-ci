@@ -9,6 +9,9 @@ use codex_app_server_protocol::TurnStatus;
 
 use super::*;
 
+#[path = "durable_turn_window.rs"]
+mod window;
+
 impl<T: MatrixAppServerTransport> MatrixAppServerBridge<T> {
     pub(crate) async fn read_persisted_turn(
         &self,

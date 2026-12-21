@@ -24,10 +24,18 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
             .ok_or(MatrixRuntimeError::IdentityConflict)?;
         // Admission has already been released. Awaiting this call also ends
         // the bridge's read permit before acquiring Projection below.
-        let persisted = self
-            .bridge
-            .read_persisted_turn(&context.binding, turn_id)
-            .await;
+        let persisted = async {
+            let cursor = self
+                .store
+                .turn_recovery_cursor(&context.inbox, &context.dispatch, attempt)
+                .await?;
+            let observation = self
+                .bridge
+                .read_persisted_turn_window(&context.binding, turn_id, cursor.as_deref())
+                .await?;
+            Ok::<_, MatrixRuntimeError>((cursor, observation))
+        }
+        .await;
         let _projection = self
             .telemetry
             .acquire(&self.projection, GateKind::Projection)
@@ -73,8 +81,22 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
         {
             return Err(MatrixRuntimeError::IdentityConflict);
         }
-        let Some(turn) = persisted? else {
-            return Ok(processed.outcome);
+        let (cursor, observation) = persisted?;
+        let turn = match observation {
+            MatrixPersistedTurnWindow::Pending { next_cursor } => {
+                self.store
+                    .advance_turn_recovery_cursor(
+                        &context.inbox,
+                        &current,
+                        attempt,
+                        cursor.as_deref(),
+                        next_cursor.as_deref(),
+                    )
+                    .await
+                    .store_operation("advance persisted turn observation")?;
+                return Ok(processed.outcome);
+            }
+            MatrixPersistedTurnWindow::Complete(turn) => *turn,
         };
         if turn.id != turn_id || turn.items_view != TurnItemsView::Full {
             return Err(MatrixRuntimeError::IdentityConflict);
@@ -114,6 +136,16 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
         if original_inputs != 1 {
             return Err(MatrixRuntimeError::IdentityConflict);
         }
+        self.store
+            .advance_turn_recovery_cursor(
+                &context.inbox,
+                &current,
+                attempt,
+                cursor.as_deref(),
+                /*next*/ None,
+            )
+            .await
+            .store_operation("reset completed turn observation")?;
         // Local commit time stays monotonic; the separate Core completion
         // timestamp above must come from the real canonical terminal record.
         let at_ms = now_ms.max(current.updated_at_ms).max(core_completed_at_ms);

@@ -109,6 +109,7 @@ pub use runner::run;
 
 pub use runtime::MatrixDispatchOutcome;
 pub use runtime::MatrixEventProjection;
+pub use runtime::MatrixPersistedTurnWindow;
 pub use runtime::MatrixRecoveryPolicy;
 pub use runtime::MatrixRuntime;
 pub use runtime::MatrixRuntimeBridge;

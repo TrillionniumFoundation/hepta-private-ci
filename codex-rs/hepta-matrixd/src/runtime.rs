@@ -49,6 +49,15 @@ use telemetry::RuntimeTelemetry;
 pub type MatrixRuntimeFuture<'a, T> =
     Pin<Box<dyn Future<Output = Result<T, MatrixBridgeError>> + Send + 'a>>;
 
+/// One bounded observation of persisted history. Progress never authorizes
+/// output; Complete must carry the same stable, full evidence as the original
+/// read_persisted_turn contract.
+#[derive(Clone, Debug, PartialEq)]
+pub enum MatrixPersistedTurnWindow {
+    Pending { next_cursor: Option<String> },
+    Complete(Box<Turn>),
+}
+
 /// Narrow seam between the durable runtime and Codex App Server admission.
 pub trait MatrixRuntimeBridge: Send + Sync {
     fn ensure_room_thread<'a>(
@@ -73,6 +82,28 @@ pub trait MatrixRuntimeBridge: Send + Sync {
         binding: &'a RoomThreadBinding,
         turn_id: &'a str,
     ) -> MatrixRuntimeFuture<'a, Option<Turn>>;
+
+    /// Read at most one bounded history window, resuming only the supplied
+    /// opaque cursor. Existing implementations keep the complete-read seam;
+    /// they cannot silently reinterpret a persisted cursor as a fresh scan.
+    fn read_persisted_turn_window<'a>(
+        &'a self,
+        binding: &'a RoomThreadBinding,
+        turn_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, MatrixPersistedTurnWindow> {
+        Box::pin(async move {
+            if cursor.is_some() {
+                return Err(MatrixBridgeError::IncompleteHistory(
+                    "this bridge does not support persisted pagination progress".to_string(),
+                ));
+            }
+            Ok(match self.read_persisted_turn(binding, turn_id).await? {
+                Some(turn) => MatrixPersistedTurnWindow::Complete(Box::new(turn)),
+                None => MatrixPersistedTurnWindow::Pending { next_cursor: None },
+            })
+        })
+    }
 }
 
 impl<T> MatrixRuntimeBridge for MatrixAppServerBridge<T>
@@ -85,6 +116,15 @@ where
         turn_id: &'a str,
     ) -> MatrixRuntimeFuture<'a, Option<Turn>> {
         Box::pin(async move { self.read_persisted_turn(binding, turn_id).await })
+    }
+
+    fn read_persisted_turn_window<'a>(
+        &'a self,
+        binding: &'a RoomThreadBinding,
+        turn_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, MatrixPersistedTurnWindow> {
+        Box::pin(async move { self.read_persisted_turn_window(binding, turn_id, cursor).await })
     }
 
     fn ensure_room_thread<'a>(

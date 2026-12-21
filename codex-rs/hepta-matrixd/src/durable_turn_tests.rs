@@ -457,3 +457,6 @@ async fn repeated_or_duplicate_turn_pages_do_not_prove_absence() -> anyhow::Resu
     }
     Ok(())
 }
+
+#[path = "durable_turn_window_tests.rs"]
+mod window_tests;

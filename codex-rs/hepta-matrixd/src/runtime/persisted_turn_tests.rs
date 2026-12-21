@@ -845,3 +845,6 @@ async fn incomplete_history_delays_the_same_attempt_without_readmitting_input() 
     fixture.runtime.store().close().await;
     Ok(())
 }
+
+#[path = "persisted_turn_window_tests.rs"]
+mod window_tests;
