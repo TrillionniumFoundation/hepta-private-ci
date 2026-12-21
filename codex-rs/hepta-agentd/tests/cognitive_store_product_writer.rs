@@ -64,6 +64,7 @@ use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
+use codex_hepta_memory::LocalLeaseHeadDisposition;
 #[cfg(feature = "qualification-cognitive-write")]
 use codex_hepta_memory::LocalLeaseOutboxError;
 use codex_hepta_memory::LocalOutcomeState;
@@ -224,6 +225,26 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         1,
     )
     .await?;
+    assert!(
+        ProductionDurableWriter::open_with_live_verifier(
+            store.clone(),
+            authority.clone(),
+            Arc::clone(&verifier),
+            "agentd-product-recovery-test",
+            /*generation*/ 1,
+        )
+        .await
+        .is_err(),
+        "the original writer fence must remain exclusive"
+    );
+    let lease_head = store
+        .inspect_local_lease_head("agentd-product-recovery-test")
+        .await?;
+    assert_eq!(lease_head.disposition, LocalLeaseHeadDisposition::Active);
+    assert_eq!(
+        lease_head.head.as_ref().map(|head| head.generation),
+        Some(1)
+    );
     let expected = predecessor.recovery_anchor().await?;
     assert_eq!(expected.profile, before_acquisition.profile);
     assert_eq!(expected.owner_agent_id, before_acquisition.owner_agent_id);
