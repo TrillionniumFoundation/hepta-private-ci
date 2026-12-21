@@ -326,12 +326,22 @@ F(\theta-\eta(g+e))
 
 主线应保持当前产品行为，按契约和调用依赖吸收研究有效增量；HIA rewrite 已包含上述 product 历史，按具体差异推进即可。分支删除前核对可达性、补丁等价、有效独有源码和最终验收，不能仅因名称老旧或路径重复就删除。重复 fixtures、oracle、失败证据与迁移材料有不同用途。
 
-本轮原生 VJP 两个远端提交已通过 GitHub 已连接接口写入原研究分支：
+本轮已通过授权GitHub接口把源码、推导、实验、原生构建和独立审阅分批写入原研究分支 research/seven-cell-numerics-20261213-3f9c。每次更新ref核对预期父提交，没有强制覆盖main。主要交付入口如下：
 
-- ceff07444dc0252083a77f428e9fa9e3938eda4c：原生内核与合约。
-- 4e43ba73b6addfbe2e0da97c594c940c177f3531：独立验证、原始 traces、构建制品与修正前后证据。
+| 内容 | 入口 |
+|---|---|
+| 固定两树完整结构 | [README_ZH.md](audit_20261220/structure_recovery/README_ZH.md) |
+| 正式实验、完整数组与干净目录重建 | [README.md](learning_regularization_evidence/formal_v2_reproduction/README.md) |
+| 全部事后组件诊断 | [README_ZH.md](learning_regularization_evidence/component_reproduction/README_ZH.md) |
+| HIA时间反向与原生共享drive学习 | [README_ZH.md](hia_temporal_drive_learning_native/README_ZH.md) |
+| ordinary26原生强基线 | [README_ZH.md](ordinary26_hia_native/README_ZH.md) |
+| A2候选与A3实际来源 | [A2_README_ZH.md](rust_cell_head_candidate/A2_README_ZH.md)、[README_ZH.md](rust_cell_source_admission/README_ZH.md) |
+| A4a原raw兼容 | [README_ZH.md](rust_raw_profile_learner_port/README_ZH.md) |
+| A4b共用数据与typed材料 | [README_ZH.md](rust_temporal_credit_durable/stage1_data_facade/README_ZH.md)、[README_ZH.md](rust_temporal_credit_durable/stage2a_material/README_ZH.md) |
+| 实际kernel/state接线 | [KERNEL_STATE_WIRING_AUDIT_ZH.md](KERNEL_STATE_WIRING_AUDIT_ZH.md) |
+| 分化与联合更新推导 | [CELL_DIFFERENTIATION_AND_OPTIMIZER_ZH.md](CELL_DIFFERENTIATION_AND_OPTIMIZER_ZH.md)、[CELL_CREDIT_AND_COMPOSITION_ZH.md](CELL_CREDIT_AND_COMPOSITION_ZH.md) |
 
-本地 Git 缺少推送凭据，改用已授权 GitHub 写入接口；更新 ref 时检查预期父提交，没有强制覆盖 main。Rust 成果及其原始验证材料已从 ROG 恢复并保存于 [A2_README_ZH.md](rust_cell_head_candidate/A2_README_ZH.md) 所索引的 43 文件子树；原 A1 的 13 个文件完整保留，只有已验证的 lib.rs 注册与测试 fixture 可见性修改。恢复来源区分原字节与重新整理的说明。正式实验原完整包和原逐 blob SHA-256 内容清单所在执行环境离线，仍有原始字节交付缺口；固定 Git 树的完整结构清单已另行恢复并同步，恢复范围见上文。
+各阶段的完整来源、执行与未闭合范围由相应入口及独立审阅记录。原执行环境离线前的历史实验ZIP和逐blob内容清单没有恢复；新结构索引、同协议完整重运行和组件诊断复算不能冒称找回原字节。运行发生于原本地CPU及后续ROG CPU，没有把结果记作Colab/Kaggle执行。
 
 本报告记录实际完成的工作，未声称持续运行已达 20 小时，也未把全体科学或产品 blocker 写成已闭合。已完成的数学与数值切片继续保存，剩余工作以上表的可检验结果为准。
 
