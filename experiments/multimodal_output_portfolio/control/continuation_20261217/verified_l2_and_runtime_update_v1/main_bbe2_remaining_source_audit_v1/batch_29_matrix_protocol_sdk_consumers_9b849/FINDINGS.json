@@ -1,0 +1,184 @@
+{
+  "schema": "hepta-batch29-final-functional-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "evidence": "complete static source reading only",
+  "project_or_test_execution": false,
+  "H_calls": 0,
+  "scientific_execution": false,
+  "production_patch_applied": false,
+  "findings": [
+    {
+      "id": "F29-01",
+      "category": "ordinary scheduling liveness",
+      "status": "confirmed static cross-consumer inconsistency; no runtime reproduction",
+      "title_zh": "Waiting 流依赖在 LIMIT 后才过滤，独立到期消息可能本轮未获领取",
+      "evidence": [
+        {
+          "path": "codex-rs/hepta-matrix-store/src/store.rs",
+          "git_blob": "8eecbc31fd3a8d01ccf865441ba94c506259f1af",
+          "lines": [
+            [
+              1629,
+              1749
+            ],
+            [
+              3031,
+              3086
+            ]
+          ],
+          "fact": "SQL first applies due/order/LIMIT; later Waiting branch continues without refill."
+        },
+        {
+          "path": "codex-rs/hepta-matrix-store/src/claim/store.rs",
+          "git_blob": "9d3bfa9dc1b3f0812deb405f20c6d2757779e40f",
+          "lines": [
+            [
+              19,
+              28
+            ]
+          ],
+          "fact": "Fenced wrapper returns immediately for empty base claim."
+        },
+        {
+          "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+          "git_blob": "6ec2fff5685d41c853bcf28f5b5ce5cccc773fbc",
+          "lines": [
+            [
+              269,
+              284
+            ]
+          ],
+          "fact": "Real worker requests limit=1 and ends pass when none returned."
+        }
+      ],
+      "conclusion_zh": "独立流已到期并不保证本次 claim 会考虑它；较早 Waiting edit 可反复占据候选窗口。只确认正常调度语义，不推断历史事故或任何授权绕过。",
+      "repair_zh": "在 LIMIT 前仅排除可证明 Waiting 的依赖，保留原 helper 对缺失/不一致 lineage 的错误、RootFailed 处理、due 排序、view/hold、lease/fence 与单条即时领取。",
+      "normal_regressions": [
+        "mixed independent streams, waiting child plus due root, limit=1",
+        "waiting child attempt and lease remain unchanged",
+        "legitimate root completion enables child",
+        "cold reopen preserves ordering and selection",
+        "no other eligible message remains empty",
+        "RootFailed and existing no-prelease behavior remain unchanged"
+      ],
+      "overlap": "Distinct from prior taskflow generation/recovery and lease_ledger capacity/atomicity findings; no new coverage credited for earlier files.",
+      "limitations": [
+        "No SQL or worker execution",
+        "No historical cause or observed delivery loss claimed"
+      ]
+    },
+    {
+      "id": "F29-02",
+      "category": "typed persistence roundtrip",
+      "status": "confirmed static writer/reader contract mismatch; no runtime reproduction",
+      "title_zh": "V2 opaque sync token 合同与实际 durable checkpoint reader 不一致",
+      "evidence": [
+        {
+          "path": "codex-rs/hepta-matrix-protocol/src/sync_v2.rs",
+          "git_blob": "cf4433b4a84d4dde79cee45313fca2f938bbff4b",
+          "lines": [
+            [
+              273,
+              279
+            ]
+          ],
+          "fact": "V2 accepts 1..4096 bytes in ASCII 0x20..0x7e, including space."
+        },
+        {
+          "path": "codex-rs/hepta-matrix-store/src/sync_v2_tombstone.rs",
+          "git_blob": "0552350759943268cf896b5112ca8a9d6576b771",
+          "lines": [
+            [
+              604,
+              606
+            ]
+          ],
+          "fact": "Store V2 token predicate matches protocol inclusive range."
+        },
+        {
+          "path": "codex-rs/hepta-matrix-store/src/sync_v2.rs",
+          "git_blob": "e80de4e48af6db18576e2b5166005faba4c0728a",
+          "lines": [
+            [
+              110,
+              118
+            ],
+            [
+              223,
+              315
+            ],
+            [
+              566,
+              592
+            ],
+            [
+              623,
+              668
+            ]
+          ],
+          "fact": "V2 validation, exact persistence, own checkpoint use and advance preserve original token."
+        },
+        {
+          "path": "codex-rs/hepta-matrix-store/src/store.rs",
+          "git_blob": "8eecbc31fd3a8d01ccf865441ba94c506259f1af",
+          "lines": [
+            [
+              498,
+              529
+            ],
+            [
+              3350,
+              3364
+            ],
+            [
+              4217,
+              4222
+            ]
+          ],
+          "fact": "Ordinary checkpoint reader applies is_ascii_graphic, excluding space, and reports Corrupt."
+        },
+        {
+          "path": "codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs",
+          "git_blob": "593d226fac775fd1a09e42a199bc4be185b6a2cc",
+          "lines": [
+            [
+              267,
+              319
+            ]
+          ],
+          "fact": "Real sync path consumes the ordinary durable checkpoint reader before SDK sync."
+        }
+      ],
+      "conclusion_zh": "V2 类型合同的合法值集未闭合于正常写入、读取与冷恢复；不声称 homeserver 已实际发出过空格 token。",
+      "repair_zh": "让 durable reader 与现存 V2 writer 的 opaque token 合同一致，保留 4096 字节界、逐字内容与 owner/generation/revision/CAS；不 trim、编码、删除 cursor 或重登。",
+      "normal_regressions": [
+        "normal V2 write then ordinary checkpoint read",
+        "unchanged observation and exact expected-token CAS",
+        "close and reopen retains identical token bytes",
+        "empty, oversized and control-byte values remain rejected",
+        "stale owner/generation/revision behavior remains strict"
+      ],
+      "overlap": "Distinct from F25-01 SharedImmutable typed fields and F19 earlier issues. Not an access-control change.",
+      "limitations": [
+        "No homeserver probing or token generation experiment",
+        "No project execution or runtime acceptance result"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "B29-Q1",
+      "status": "not confirmed defect",
+      "topic": "Frame size after JSON escaping",
+      "needed": "Read actual control sender and post-serialization size handling in B30; ASCII-filled fixture alone is not a universal capacity proof."
+    },
+    {
+      "id": "B29-Q2",
+      "status": "not confirmed production defect",
+      "topic": "Public restore await timeout differs from login_or_restore",
+      "needed": "Establish exact runner call path; do not infer historical timeout cause."
+    }
+  ],
+  "authoritative_final_interpretation": "Original sequential reading notes remain unchanged; this document integrates follow-up source evidence and resolves the two confirmed findings."
+}

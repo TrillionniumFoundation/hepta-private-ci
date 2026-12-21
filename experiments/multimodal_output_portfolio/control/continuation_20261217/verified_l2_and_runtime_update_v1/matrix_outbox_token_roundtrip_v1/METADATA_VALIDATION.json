@@ -1,0 +1,203 @@
+{
+  "schema": "hepta-f29-metadata-validation-v1",
+  "normal": true,
+  "checks": 647,
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "changed_files": [
+    {
+      "path": "codex-rs/hepta-matrix-store/src/store.rs",
+      "added_lines": 16,
+      "removed_lines": 1,
+      "preimage_git": "8eecbc31fd3a8d01ccf865441ba94c506259f1af",
+      "postimage_git": "7fd5ebb5ae5eb77a340aac7c2095baf341d5a410"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/tests/scheduling_cursor_regressions.rs",
+      "added_lines": 476,
+      "removed_lines": 0,
+      "preimage_git": null,
+      "postimage_git": "29a16016dee7e815320e8ccd8d790ddf4430660b"
+    }
+  ],
+  "new_tests_defined": [
+    "waiting_edit_does_not_displace_an_independent_due_message_after_reopen",
+    "retrying_root_keeps_its_edit_idle_and_root_failure_still_terminalizes_it",
+    "v2_opaque_tokens_roundtrip_through_checkpoint_and_cold_recovery",
+    "opaque_cursor_boundaries_and_exact_checkpoint_fences_remain_enforced"
+  ],
+  "new_tests_executed": false,
+  "context_pins": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    {
+      "path": "justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    {
+      "path": "defs.bzl",
+      "bytes": 35262,
+      "sha256": "e50295ae5155e5ec28ae102edb7aa3b054dde494e6332e7a2e551862de1cf813",
+      "git_blob": "2192bc6d945bf42bf02393d4d196ab0817760226"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23519,
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/Cargo.toml",
+      "bytes": 799,
+      "sha256": "57e80cddbfcc1612225c97d13fb804609f54337e916886050674f95319c13261",
+      "git_blob": "211f8fb711d2c91d1421da930c067c28b61315b0"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/BUILD.bazel",
+      "bytes": 183,
+      "sha256": "6f2c7b6f81152ce4437d4117387e61243de10a872cb9d11c0ea014491a711cb9",
+      "git_blob": "d05263d365af78701c1d77cbd2edb8902b0325cb"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/Cargo.toml",
+      "bytes": 940,
+      "sha256": "3fc5039a6c72eab02e5f4c307a297e39e245c2275f2c73a4f60c6a582f401a52",
+      "git_blob": "f05dad723efd563e268c1fc28b33dd15b733cb53"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/BUILD.bazel",
+      "bytes": 1222,
+      "sha256": "77cb1dfc75227f3572b1cd364e0b1b1a155f2db04f71a44ef923a1a589f63946",
+      "git_blob": "425f2523c926459a84d1d270cec9d4e283dd9876"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0001_matrix_durable.sql",
+      "bytes": 6262,
+      "sha256": "078308b5eb738f2f3fd34ec169dd0fa5f45abbc2cdf6f7a2c1525dcbb4e604ee",
+      "git_blob": "2d0e43e9fc98755283bae225a28ed95660fb1fdf"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0002_matrix_sync_checkpoint.sql",
+      "bytes": 663,
+      "sha256": "18f3cffe4c4def2a9b85d09a72e5efe139029e3b9e373529ebb9e56f1030f3f1",
+      "git_blob": "b0fe4101ff870e58d83c9dc57ade40b65d2f9eb8"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0003_outbox_logical_stream.sql",
+      "bytes": 328,
+      "sha256": "a927a0fda1558d5cb0306210773076d55dace19e3d93e51c232898c9a60cdc28",
+      "git_blob": "b0ff781758d4a9e581879ddfa3ac3125c53f718c"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0005_matrix_sync_mutations_v2.sql",
+      "bytes": 8578,
+      "sha256": "9f8bb4c28eb4ec2846703d3ce3e62ff1b0137dfa648347526bc2f469e1315981",
+      "git_blob": "3354f21221e467935e68005d845baabdb8c8a7dd"
+    }
+  ],
+  "consumer_pins": [
+    {
+      "path": "codex-rs/hepta-matrix-store/src/claim/store.rs",
+      "bytes": 29510,
+      "sha256": "058f55a634d2a2f440a639afc4b7a6259a4beaa07d3733a41630005f62d5bb62",
+      "git_blob": "9d3bfa9dc1b3f0812deb405f20c6d2757779e40f"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/src/claim/mod.rs",
+      "bytes": 6582,
+      "sha256": "b8b4cb905cfa4ff3111367f8d8a70701d8515c722d9c40e90a731da0043ea161",
+      "git_blob": "f5a76eec842b6674f07ef3fe1047270c22fad0ab"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/src/model.rs",
+      "bytes": 17995,
+      "sha256": "97a0367c6011afcc08baf94a202c25fae61a68c418a0eafbcf631334ec1789bd",
+      "git_blob": "1abb0a16e7bee137627d65c271b6ec730bff5d23"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/src/lib.rs",
+      "bytes": 2357,
+      "sha256": "cf18f12b45524ab8a66af8537fe95124e2660345f2b26cca3b31f864bc45ad65",
+      "git_blob": "83bb45a1c24869258379b3bd0dc206b358bdf9bd"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/src/sync_observation.rs",
+      "bytes": 3214,
+      "sha256": "010954e28b61a974e561600d11afdfa13659107c245dd48054c90fe5202d01d1",
+      "git_blob": "0d7ec241ba5e05c74262910a8839184b78c17869"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/src/sync_v2.rs",
+      "bytes": 30507,
+      "sha256": "ec0c3d452725c0c2fd6667ea42bb13ae46d82f5c37d4d455914e0107c73cd13c",
+      "git_blob": "e80de4e48af6db18576e2b5166005faba4c0728a"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/src/sync_v2_tombstone.rs",
+      "bytes": 22539,
+      "sha256": "c5b7f808510188d17bcc17a8b72595da35c0404f04b0feb2221f8649139d1a60",
+      "git_blob": "0552350759943268cf896b5112ca8a9d6576b771"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-protocol/src/sync_v2.rs",
+      "bytes": 11027,
+      "sha256": "a4bf9bbd49b120d77798fc6f66d2b7d2cbc0b8bfcc06e1027a4eb2332339adbb",
+      "git_blob": "cf4433b4a84d4dde79cee45313fca2f938bbff4b"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+      "bytes": 13818,
+      "sha256": "b8f09d44eb1a4d7206c5a2a6c1fd38474ea9609813ca6ac8e81af78c5a6be268",
+      "git_blob": "6ec2fff5685d41c853bcf28f5b5ce5cccc773fbc"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs",
+      "bytes": 31864,
+      "sha256": "58ae49e5287ea55505b563e1ba69348c7b9404ac983efa12122ca91d004747a0",
+      "git_blob": "593d226fac775fd1a09e42a199bc4be185b6a2cc"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/tests/durable_core.rs",
+      "bytes": 39179,
+      "sha256": "d464b613688669626840d926f36d4145213ec5688a6534d522fd798b7fcab138",
+      "git_blob": "793e5e1a9d1e4eff1348f9419823814077774890"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/tests/sync_mutation_v2.rs",
+      "bytes": 82447,
+      "sha256": "d162bd39372c311d8e13c23a2126426bf180d256e6583f0ed9a5dc8b6cdfe809",
+      "git_blob": "34d180265f361cb633f4a46c4f2b24094876559d"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/tests/sync_observation_v1.rs",
+      "bytes": 15754,
+      "sha256": "b040e9c16c8d86cde1803938071db684ead007c36d6af2b85eb81500e8f404ae",
+      "git_blob": "2ba3bb6094aaee8ae0ec72039b049adfa90141db"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions/optimization.rs",
+      "bytes": 4743,
+      "sha256": "eb07ce4070552e60da08c21a445d2971d4b011ad65ca5b5550e509994b92aa37",
+      "git_blob": "9f1c02cf8774d74daa937c9e832562ce1396d887"
+    }
+  ],
+  "patch": {
+    "file": "PATCH.diff",
+    "bytes": 18238,
+    "sha256": "32da7495445b8ed074cb10595fbed3136bd245aa2dd419626c34766a16313269",
+    "git_blob": "fcb0f4bf0e1a10d0c3eadb6158fd47bf9f128006"
+  },
+  "project_source_import_or_execution": false,
+  "SQL_execution": false,
+  "Rust_parse_compile_format_or_test": false,
+  "H_calls": 0,
+  "git_refs_changed": false,
+  "coverage_added": 0,
+  "qualification_lease_owner_fence_UNKNOWN_semantics_not_relaxed": true
+}

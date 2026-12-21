@@ -1,0 +1,56 @@
+{
+  "schema": "hepta-batch30-ordinary-static-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "findings": [
+    {
+      "id": "F30-01",
+      "kind": "test_diagnostic_deadline",
+      "status": "confirmed_source_semantics_unexecuted",
+      "path": "codex-rs/hepta-agentd/tests/five_agent_rolling_upgrade.rs",
+      "git_blob": "634da2d536b046f3884de82755df61426137109d",
+      "lines": [
+        656,
+        715
+      ],
+      "summary_zh": "原typed健康失败后的raw诊断无局部截止，可能延迟原错误返回。",
+      "minimal_design": "Bound the entire raw diagnostic with an explicit fixed short deadline, preserving the original typed failure. Retain original test deadlines/retries and qualification boundaries.",
+      "historical_failure_cause_claim": false,
+      "production_consumer_claim": false,
+      "exploit_or_reproduction": false
+    },
+    {
+      "id": "F30-02",
+      "kind": "standalone_example_closeout_result",
+      "status": "confirmed_source_semantics_unexecuted",
+      "path": "codex-rs/hepta-codex-adapter/examples/hmi_jsonl.rs",
+      "git_blob": "920aca0230ac7215610bb4d9cc7fc91d8b9e1cf3",
+      "lines": [
+        222,
+        235
+      ],
+      "summary_zh": "Stop/EOF尾部只检查timeout外层，writer内层错误或JoinError被忽略；超时abort后也返回Ok。",
+      "minimal_design": "Match all timeout/join/writer result layers and preserve failure. Keep one-second wait, revoke order, request identity and permissions; abort remains only a cancellation request.",
+      "historical_failure_cause_claim": false,
+      "production_consumer_claim": false,
+      "exploit_or_reproduction": false
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q30-01",
+      "status": "interface_and_regression_boundary_not_confirmed_defect",
+      "summary_zh": "已知durable thread id恢复不证明首次ThreadStart应答未知窗口；需实际调用方恢复合同。",
+      "duplicate_execution_claim": false
+    }
+  ],
+  "prior_issue_relationships": {
+    "F29_01_F29_02": "Previous store/SDK issues retained; independent F29 repair package unchanged.",
+    "previous_nextest_test_group": "F30-01 concerns diagnostic await, not the already independently handled cross-process serial scheduling gap.",
+    "F18_roster_identifier": "F18-03",
+    "B29_control_frame_question": "Actual control sender serializes and checks full response bytes before write.",
+    "B29_public_restore_question": "Actual Matrixd runner uses login_or_restore."
+  },
+  "source_code_changed": false,
+  "project_tests_or_science_executed": false,
+  "read_credit_added_by_findings": 0
+}

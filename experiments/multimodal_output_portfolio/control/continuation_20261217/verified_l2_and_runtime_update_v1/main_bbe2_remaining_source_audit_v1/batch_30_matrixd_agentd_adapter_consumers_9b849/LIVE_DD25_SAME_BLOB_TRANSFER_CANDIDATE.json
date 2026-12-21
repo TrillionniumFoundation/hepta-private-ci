@@ -1,0 +1,596 @@
+{
+  "schema": "hepta-batch30-dd25-same-blob-transfer-candidate-v1",
+  "old_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "old_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "new_commit": "dd25ea192c1be82044066706d38d894f74865ee6",
+  "new_tree": "7dbed7e359f00a64af682449c248624fe734c2d7",
+  "formal_prior_paths": 1445,
+  "formal_prior_root_receipt": "6d2ec94e5c7069e652bf47e389d370a67c20eeaf",
+  "formal_prior_coverage_git": "f048de4e55313300f22b73f5637fe137374805ae",
+  "tree_transition_proof_git": "290d327d44097f7da1f6ca7942a703872cadd311",
+  "changed_leaf_paths": [
+    "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+    "codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs",
+    "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+    "codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs"
+  ],
+  "all_50_outside_changed_leaf_set": true,
+  "new_same_blob_count": 50,
+  "candidate_current_paths": 1495,
+  "root_review_pending": true,
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/examples/h4_persistent_writer.rs",
+      "bytes": 28856,
+      "old_git_blob": "72d7262b40fe7970ae0cead431aae5d32f68295f",
+      "new_git_blob": "72d7262b40fe7970ae0cead431aae5d32f68295f",
+      "read_ids": [
+        "b30r111",
+        "b30r112",
+        "b30r113",
+        "b30r114",
+        "b30r115"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config_tests.rs",
+      "bytes": 4964,
+      "old_git_blob": "e1f3fa191bd46090380a338134ffd84c0a44a5e3",
+      "new_git_blob": "e1f3fa191bd46090380a338134ffd84c0a44a5e3",
+      "read_ids": [
+        "b30r116"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/authbus_text_product.rs",
+      "bytes": 14645,
+      "old_git_blob": "8f67e11b6a1b25a59a042cb005c915cecdbbc9f1",
+      "new_git_blob": "8f67e11b6a1b25a59a042cb005c915cecdbbc9f1",
+      "read_ids": [
+        "b30r117",
+        "b30r118",
+        "b30r119"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/five_agent_rolling_upgrade.rs",
+      "bytes": 32673,
+      "old_git_blob": "634da2d536b046f3884de82755df61426137109d",
+      "new_git_blob": "634da2d536b046f3884de82755df61426137109d",
+      "read_ids": [
+        "b30r120",
+        "b30r121",
+        "b30r172",
+        "b30r173",
+        "b30r174",
+        "b30r175",
+        "b30r176",
+        "b30r177",
+        "b30r178",
+        "b30r125"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/fleet_harness_diagnostics.rs",
+      "bytes": 3872,
+      "old_git_blob": "95a936a5f0b44af10f5329017eac99ff46968c8b",
+      "new_git_blob": "95a936a5f0b44af10f5329017eac99ff46968c8b",
+      "read_ids": [
+        "b30r126"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs",
+      "bytes": 30341,
+      "old_git_blob": "9f01a7ba6375e8e14b9b99bf844d1062434baeba",
+      "new_git_blob": "9f01a7ba6375e8e14b9b99bf844d1062434baeba",
+      "read_ids": [
+        "b30r127",
+        "b30r128",
+        "b30r129",
+        "b30r130",
+        "b30r131",
+        "b30r132"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/optional_module_restart.rs",
+      "bytes": 21700,
+      "old_git_blob": "3daf4a52df206121125d8218a72582cc6ee3e352",
+      "new_git_blob": "3daf4a52df206121125d8218a72582cc6ee3e352",
+      "read_ids": [
+        "b30r133",
+        "b30r134",
+        "b30r135",
+        "b30r136"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/queue_capacity_product.rs",
+      "bytes": 12198,
+      "old_git_blob": "5f69f6093946680243d7c9ef4a2bc272a384aa36",
+      "new_git_blob": "5f69f6093946680243d7c9ef4a2bc272a384aa36",
+      "read_ids": [
+        "b30r137",
+        "b30r138",
+        "b30r139"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/supervised_two_agents.rs",
+      "bytes": 9066,
+      "old_git_blob": "58caeec071839c9f88eda4e80d19e52bd240b203",
+      "new_git_blob": "58caeec071839c9f88eda4e80d19e52bd240b203",
+      "read_ids": [
+        "b30r140",
+        "b30r141"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs",
+      "bytes": 26661,
+      "old_git_blob": "84303f55a7b144115e5e247ab8cccb9b8380de4c",
+      "new_git_blob": "84303f55a7b144115e5e247ab8cccb9b8380de4c",
+      "read_ids": [
+        "b30r142",
+        "b30r143",
+        "b30r144",
+        "b30r145",
+        "b30r146"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/fleet.rs",
+      "bytes": 15977,
+      "old_git_blob": "f9ee63660527298ca6a4d59182c6c09d28977f41",
+      "new_git_blob": "f9ee63660527298ca6a4d59182c6c09d28977f41",
+      "read_ids": [
+        "b30r147",
+        "b30r148",
+        "b30r149"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/mod.rs",
+      "bytes": 22,
+      "old_git_blob": "6bf6d12e18304ca7d4c557a47258dda64ac3c1a2",
+      "new_git_blob": "6bf6d12e18304ca7d4c557a47258dda64ac3c1a2",
+      "read_ids": [
+        "b30r150"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/supervisord_health_diagnostics.rs",
+      "bytes": 2395,
+      "old_git_blob": "55ffa8bde8e8bddca5fa7947b03262fb40049125",
+      "new_git_blob": "55ffa8bde8e8bddca5fa7947b03262fb40049125",
+      "read_ids": [
+        "b30r151"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/examples/hmi_jsonl.rs",
+      "bytes": 9400,
+      "old_git_blob": "920aca0230ac7215610bb4d9cc7fc91d8b9e1cf3",
+      "new_git_blob": "920aca0230ac7215610bb4d9cc7fc91d8b9e1cf3",
+      "read_ids": [
+        "b30r152",
+        "b30r153"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/deadline_digest_tests.rs",
+      "bytes": 1319,
+      "old_git_blob": "9ca777c897a002750bc12ba3cb147d20fdea002c",
+      "new_git_blob": "9ca777c897a002750bc12ba3cb147d20fdea002c",
+      "read_ids": [
+        "b30r154"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/execution_contract_tests.rs",
+      "bytes": 8302,
+      "old_git_blob": "6cd655ff715eb65de134c39410ed8b0869a78509",
+      "new_git_blob": "6cd655ff715eb65de134c39410ed8b0869a78509",
+      "read_ids": [
+        "b30r155",
+        "b30r156"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/hmi_tests.rs",
+      "bytes": 16248,
+      "old_git_blob": "d899f09c05b2bec1e620e241e8635102ff05da60",
+      "new_git_blob": "d899f09c05b2bec1e620e241e8635102ff05da60",
+      "read_ids": [
+        "b30r157",
+        "b30r158",
+        "b30r159"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/lib_tests.rs",
+      "bytes": 20028,
+      "old_git_blob": "1ef6d51a091906783b103cb972544b465d69b58f",
+      "new_git_blob": "1ef6d51a091906783b103cb972544b465d69b58f",
+      "read_ids": [
+        "b30r160",
+        "b30r161",
+        "b30r162",
+        "b30r163"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+      "bytes": 4221,
+      "old_git_blob": "eb197f712637f86863b93759f72f2f3893f1d4b4",
+      "new_git_blob": "eb197f712637f86863b93759f72f2f3893f1d4b4",
+      "read_ids": [
+        "b30r164"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/bin/hepta-agent-chat-host.rs",
+      "bytes": 2244,
+      "old_git_blob": "9f8e25a86978f7cee86b3e779a459719d0a92c45",
+      "new_git_blob": "9f8e25a86978f7cee86b3e779a459719d0a92c45",
+      "read_ids": [
+        "b30r001"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/bin/hepta-matrix-send-observer.rs",
+      "bytes": 215,
+      "old_git_blob": "88f66390e04b68f80a4781acd6aa3e5f8de435c1",
+      "new_git_blob": "88f66390e04b68f80a4781acd6aa3e5f8de435c1",
+      "read_ids": [
+        "b30r002"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/chat.rs",
+      "bytes": 15586,
+      "old_git_blob": "f17f6778230181146cf600cb1642753966a89149",
+      "new_git_blob": "f17f6778230181146cf600cb1642753966a89149",
+      "read_ids": [
+        "b30r003",
+        "b30r004",
+        "b30r005"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/chat_http.rs",
+      "bytes": 4627,
+      "old_git_blob": "18ba03b6c9ad7664ac26c7a4fb32f2ddd29ab403",
+      "new_git_blob": "18ba03b6c9ad7664ac26c7a4fb32f2ddd29ab403",
+      "read_ids": [
+        "b30r006"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/chat_http_tests.rs",
+      "bytes": 3604,
+      "old_git_blob": "1e57bf8a6a8d6f71141f74618d32afd8f372334c",
+      "new_git_blob": "1e57bf8a6a8d6f71141f74618d32afd8f372334c",
+      "read_ids": [
+        "b30r007"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/chat_live.rs",
+      "bytes": 5226,
+      "old_git_blob": "26b157d99b967ea5ca56470f175d752cee031f43",
+      "new_git_blob": "26b157d99b967ea5ca56470f175d752cee031f43",
+      "read_ids": [
+        "b30r008"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/chat_live_tests.rs",
+      "bytes": 5966,
+      "old_git_blob": "f6e4db665401f05b35017fb640a5562b3a86f762",
+      "new_git_blob": "f6e4db665401f05b35017fb640a5562b3a86f762",
+      "read_ids": [
+        "b30r009"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/chat_tests.rs",
+      "bytes": 5242,
+      "old_git_blob": "1650089895940a2920c5636220eae9d57f96abae",
+      "new_git_blob": "1650089895940a2920c5636220eae9d57f96abae",
+      "read_ids": [
+        "b30r010"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/chat_timeline.rs",
+      "bytes": 3358,
+      "old_git_blob": "f90d7c4c62903a1c836c009e71aa10d837d07ca9",
+      "new_git_blob": "f90d7c4c62903a1c836c009e71aa10d837d07ca9",
+      "read_ids": [
+        "b30r011"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/chat_uds_tests.rs",
+      "bytes": 17251,
+      "old_git_blob": "4e3e9124df691ae4f85bec53dcef15e19317a355",
+      "new_git_blob": "4e3e9124df691ae4f85bec53dcef15e19317a355",
+      "read_ids": [
+        "b30r012",
+        "b30r013",
+        "b30r014"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/config.rs",
+      "bytes": 20650,
+      "old_git_blob": "601296ef8443015937eec4a3681a2c94c25c1c2a",
+      "new_git_blob": "601296ef8443015937eec4a3681a2c94c25c1c2a",
+      "read_ids": [
+        "b30r015",
+        "b30r016",
+        "b30r017",
+        "b30r018"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/config/tests.rs",
+      "bytes": 4084,
+      "old_git_blob": "14cc8ce6aa955912dc9a876ee1077edf302e9121",
+      "new_git_blob": "14cc8ce6aa955912dc9a876ee1077edf302e9121",
+      "read_ids": [
+        "b30r019"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/control.rs",
+      "bytes": 36311,
+      "old_git_blob": "9a9c213802234aed2a82b4bceeaa1d64b292b56a",
+      "new_git_blob": "9a9c213802234aed2a82b4bceeaa1d64b292b56a",
+      "read_ids": [
+        "b30r165",
+        "b30r166",
+        "b30r167",
+        "b30r168",
+        "b30r169",
+        "b30r170",
+        "b30r171",
+        "b30r023",
+        "b30r024",
+        "b30r025",
+        "b30r026"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/final_use.rs",
+      "bytes": 17731,
+      "old_git_blob": "5146bd97725079a7b2b943bd19d1487c77f781b5",
+      "new_git_blob": "5146bd97725079a7b2b943bd19d1487c77f781b5",
+      "read_ids": [
+        "b30r027",
+        "b30r028",
+        "b30r029"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/final_use/revocation_file.rs",
+      "bytes": 7560,
+      "old_git_blob": "91fad7b567bd8877017745bcf7c9dd874733a2f1",
+      "new_git_blob": "91fad7b567bd8877017745bcf7c9dd874733a2f1",
+      "read_ids": [
+        "b30r030",
+        "b30r031"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/final_use/revocation_file_tests.rs",
+      "bytes": 5686,
+      "old_git_blob": "18b7f425c0385b88cc4393c2a607e9e53b03f8fa",
+      "new_git_blob": "18b7f425c0385b88cc4393c2a607e9e53b03f8fa",
+      "read_ids": [
+        "b30r032"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/lib.rs",
+      "bytes": 41933,
+      "old_git_blob": "5f1141699b15e6eceaded0e8bf0d408d69fc61d1",
+      "new_git_blob": "5f1141699b15e6eceaded0e8bf0d408d69fc61d1",
+      "read_ids": [
+        "b30r033",
+        "b30r034",
+        "b30r035",
+        "b30r036",
+        "b30r037",
+        "b30r038",
+        "b30r039",
+        "b30r040"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/main.rs",
+      "bytes": 215,
+      "old_git_blob": "c002f3128405199c6eb6e8198b14f33b23343810",
+      "new_git_blob": "c002f3128405199c6eb6e8198b14f33b23343810",
+      "read_ids": [
+        "b30r041"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/runner.rs",
+      "bytes": 40890,
+      "old_git_blob": "88cd3d50487494028e755343b79f336bb3c147e2",
+      "new_git_blob": "88cd3d50487494028e755343b79f336bb3c147e2",
+      "read_ids": [
+        "b30r042",
+        "b30r043",
+        "b30r044",
+        "b30r045",
+        "b30r046",
+        "b30r047",
+        "b30r048"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/runner_startup_tests.rs",
+      "bytes": 10649,
+      "old_git_blob": "4e8f284ff2e3bbf5bccdf0c8dbcf90915151aa90",
+      "new_git_blob": "4e8f284ff2e3bbf5bccdf0c8dbcf90915151aa90",
+      "read_ids": [
+        "b30r049",
+        "b30r050"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/runtime/input.rs",
+      "bytes": 2098,
+      "old_git_blob": "03378e7016018af2a21d9b246e671649cd1e1100",
+      "new_git_blob": "03378e7016018af2a21d9b246e671649cd1e1100",
+      "read_ids": [
+        "b30r051"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/runtime/recovery.rs",
+      "bytes": 8173,
+      "old_git_blob": "a1e9da3f2d97aaf5167f14f2c6d820072f1e9c49",
+      "new_git_blob": "a1e9da3f2d97aaf5167f14f2c6d820072f1e9c49",
+      "read_ids": [
+        "b30r052",
+        "b30r053"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/runtime/recovery_clock_tests.rs",
+      "bytes": 1947,
+      "old_git_blob": "91237805726065a2eb8543f9e28b987baf171b06",
+      "new_git_blob": "91237805726065a2eb8543f9e28b987baf171b06",
+      "read_ids": [
+        "b30r054"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/runtime/recovery_tests.rs",
+      "bytes": 12357,
+      "old_git_blob": "e781b47196638c9a24670812f7f6f68edd2d3dd7",
+      "new_git_blob": "e781b47196638c9a24670812f7f6f68edd2d3dd7",
+      "read_ids": [
+        "b30r055",
+        "b30r056",
+        "b30r057"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/runtime/telemetry.rs",
+      "bytes": 4010,
+      "old_git_blob": "2069e753d437bd4e4d4b9578c51c9235e883f2a6",
+      "new_git_blob": "2069e753d437bd4e4d4b9578c51c9235e883f2a6",
+      "read_ids": [
+        "b30r058"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/runtime/tests.rs",
+      "bytes": 22984,
+      "old_git_blob": "b65c4c9ecc906154555f9e38dfb60ac1787e97fd",
+      "new_git_blob": "b65c4c9ecc906154555f9e38dfb60ac1787e97fd",
+      "read_ids": [
+        "b30r059",
+        "b30r060",
+        "b30r061",
+        "b30r062"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/send_observer.rs",
+      "bytes": 457,
+      "old_git_blob": "b55bd89ccd87af9345754870f523165438b4361f",
+      "new_git_blob": "b55bd89ccd87af9345754870f523165438b4361f",
+      "read_ids": [
+        "b30r063"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/tests.rs",
+      "bytes": 16937,
+      "old_git_blob": "ca4cc29b6e20808e8820b0fbcadebf4283ac7b8c",
+      "new_git_blob": "ca4cc29b6e20808e8820b0fbcadebf4283ac7b8c",
+      "read_ids": [
+        "b30r064",
+        "b30r065",
+        "b30r066"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/tests/fixtures/real_synapse_process_diagnostics.rs",
+      "bytes": 596,
+      "old_git_blob": "93b2df70a987608954a2c46747f24cd533bfab2f",
+      "new_git_blob": "93b2df70a987608954a2c46747f24cd533bfab2f",
+      "read_ids": [
+        "b30r067"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/tests/fixtures/real_synapse_process_diagnostics_tests.rs",
+      "bytes": 1668,
+      "old_git_blob": "935a0d5dd8358446df95358ced8a5fbb99bf5393",
+      "new_git_blob": "935a0d5dd8358446df95358ced8a5fbb99bf5393",
+      "read_ids": [
+        "b30r068"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/tests/real_synapse_e2e.rs",
+      "bytes": 247242,
+      "old_git_blob": "6368e2df9f45441fbd4336e6a32152bd8e588a42",
+      "new_git_blob": "6368e2df9f45441fbd4336e6a32152bd8e588a42",
+      "read_ids": [
+        "b30r069",
+        "b30r070",
+        "b30r071",
+        "b30r072",
+        "b30r073",
+        "b30r074",
+        "b30r075",
+        "b30r076",
+        "b30r077",
+        "b30r078",
+        "b30r079",
+        "b30r080",
+        "b30r081",
+        "b30r082",
+        "b30r083",
+        "b30r084",
+        "b30r085",
+        "b30r086",
+        "b30r087",
+        "b30r088",
+        "b30r089",
+        "b30r090",
+        "b30r091",
+        "b30r092",
+        "b30r093",
+        "b30r094",
+        "b30r095",
+        "b30r096",
+        "b30r097",
+        "b30r098",
+        "b30r099",
+        "b30r100",
+        "b30r101",
+        "b30r102",
+        "b30r103",
+        "b30r104",
+        "b30r105",
+        "b30r106",
+        "b30r107",
+        "b30r108",
+        "b30r109",
+        "b30r110"
+      ]
+    }
+  ],
+  "changed_or_unread_blob_credit": 0
+}

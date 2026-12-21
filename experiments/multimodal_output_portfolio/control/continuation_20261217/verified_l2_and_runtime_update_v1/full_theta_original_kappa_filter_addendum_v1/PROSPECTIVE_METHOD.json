@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.original-kappa-prospective-filter.method-only.v1",
+  "executable": false,
+  "request": null,
+  "source": null,
+  "science_executed": false,
+  "original_quality_rows": 96,
+  "laws": [
+    "continuous_q",
+    "fine64_q",
+    "legacy_hamilton16"
+  ],
+  "training_contexts": 8,
+  "modalities": 4,
+  "objective_independent_restoration": true,
+  "heldout_for_selection": false,
+  "fixed_rounds": 1,
+  "lambda_menu": [
+    [
+      "1",
+      "1"
+    ],
+    [
+      "1",
+      "2"
+    ],
+    [
+      "1",
+      "4"
+    ]
+  ],
+  "baseline": "same original theta0",
+  "common_seed_requires": "all original 96 kappa plus unchanged actual hard gates",
+  "native_vjp_count_reused": 48,
+  "new_vjp_calls_in_proposed_one_round": 0,
+  "new_contractions": 2304,
+  "text_mask": {
+    "frozen_blocks": [
+      "adapter_w",
+      "adapter_b",
+      "head0_w",
+      "head0_b"
+    ],
+    "frozen_words": 291920,
+    "free_words": 535203,
+    "copy_original_bytes": true,
+    "role": "candidate-generation restriction only"
+  },
+  "model": {
+    "rhs": "kappa-Q_current, signed upward binary64 enclosure saved",
+    "hard_all_row_Ac_nonnegative": false,
+    "coefficient_l1": "exact represented <=1",
+    "variables": 97,
+    "halfspaces": 195,
+    "outer_iterations": 16,
+    "sweeps_per_outer": 16,
+    "row_visits": 49920,
+    "optimality_claim": false,
+    "slack_cap_check": "tau_req <= tau0; no automatic assumption",
+    "certificate": "exact represented constraints, separate from actual scientific feasibility"
+  },
+  "acceptance": {
+    "hard_gates": "all original actual domain/text/law/actions/box/norm/resource gates",
+    "baseline_feasible_shortcut": true,
+    "gamma_filter": [
+      "1",
+      "16"
+    ],
+    "formula": "H<=H0 AND (H<=15*H0/16 OR S<=S0-H0/16)",
+    "H": "max_i max(kappa_i-Q_i,0)",
+    "S": "sum_i max(kappa_i-Q_i,0)",
+    "nonregression": "96 saved comparisons, report only",
+    "selection": [
+      "H",
+      "S",
+      "actual F32 edit exact L2 squared",
+      "lambda ordinal"
+    ],
+    "cumulative_l2_radius": [
+      "1",
+      "8"
+    ],
+    "distance_anchor": "same theta0",
+    "incomplete_or_unavailable": "not accepted; preserve distinct failure/unavailable/UNKNOWN records"
+  },
+  "budget_boundary": "no automatic increase of old runtime, cgroup, output, physical model/codec menu; exact new-source work contract still required",
+  "subsequent_arms": "only after common kappa-feasible thetaF; identical start, shared preprocessing and equal objective-arm budgets"
+}

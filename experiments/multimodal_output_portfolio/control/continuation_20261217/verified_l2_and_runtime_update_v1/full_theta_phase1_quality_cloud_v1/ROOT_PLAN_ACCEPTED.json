@@ -1,0 +1,140 @@
+{
+  "normal": true,
+  "original_plan_job": "1a295fb8c19-d253-13f6",
+  "record": {
+    "account": "sunfo",
+    "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+    "created_at": "2026-12-21T00:23:54.857820+00:00",
+    "digest": "40ff7f5d1f5b3ea3c616143193e22e81cc00121caf90340e21dd744c9b851a4e",
+    "effects": {},
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "sunfo",
+          "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-21T00:23:54.833747+00:00",
+          "observed_at": "2026-12-21T00:23:40.922067+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 13.913,
+      "observed_at": "2026-12-21T00:23:54.834200+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-21T00:23:54.857835+00:00",
+        "event": "planned"
+      }
+    ],
+    "execution_configuration": {
+      "network": "provider_default",
+      "visibility": "authenticated_account_runtime"
+    },
+    "intent": {
+      "accelerator": "cpu",
+      "artifacts": [
+        "hepta-input-attestation.json",
+        "hepta-process-resources.json",
+        "quality_transport_CARRIER.json",
+        "quality_transport_OUTPUT.json"
+      ],
+      "colab_private_input_protocol": {
+        "archive": {
+          "bytes": 1300417,
+          "sha256": "96713821ad16da034f723c2195d71920712f8a7cc577d69474eef8e10db0e1a6"
+        },
+        "process_profile": {
+          "address_space_bytes": 1073741824,
+          "affinity_count": 1,
+          "aggregate_memory_or_CPU_quota_claimed": false,
+          "cgroup_enforced": false,
+          "core_bytes": 0,
+          "cpu_hard_seconds": 46,
+          "cpu_soft_seconds": 45,
+          "file_bytes": 4194304,
+          "name": "private-cpu-process-60-v1",
+          "nice": 15,
+          "nofile": 64,
+          "scope": "scientific-child-process",
+          "wall_seconds": 60
+        },
+        "protocol_sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+        "schema": "hepta-colab-private-inputs-v1"
+      },
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "private_input_files": [
+        {
+          "bytes": 27776,
+          "name": "decompose_quality.py",
+          "sha256": "5f46caa6fe41d931d14123fa55c8da405b0927cad9c71c32a405152c7966353d"
+        },
+        {
+          "bytes": 5702,
+          "name": "ROOT_NORMAL.json",
+          "sha256": "a6a9829a354d296c7c18facbad1fca55d50b500cac63f5af6bbb4943492cfb69"
+        },
+        {
+          "bytes": 903,
+          "name": "RECEIVER_MANIFEST.json",
+          "sha256": "41b729e1257087b99ff2c787688c40fe4da1a1a48137af582c272716b33c7aad"
+        },
+        {
+          "bytes": 5533,
+          "name": "RECEIVER_RESULT.json",
+          "sha256": "fc059f8f3c7a0d06da470a84c4f14405877ded1cf9b3f91f5728f81c4be165f5"
+        },
+        {
+          "bytes": 946801,
+          "name": "RATIONAL_AND_QUALITY.json",
+          "sha256": "b415cd4da161ed5640e877ad07c69d380d580640182d1a67bc14556ff8850a1c"
+        },
+        {
+          "bytes": 298149,
+          "name": "STRUCTURE_AND_DECISION.json",
+          "sha256": "0fbfc2cf020d0979c9c290ab4bb216e68bd7b25315563aae405ed6d269680edd"
+        },
+        {
+          "bytes": 12817,
+          "name": "INPUT.json",
+          "sha256": "61c4f0bb9d26d136a7223839c9c7f712649f028952a2b2978b9ffea17b456616"
+        }
+      ],
+      "private_input_manifest_sha256": "350927267c56e48308969c71b36825adfc4d27d6829ec19c061b7da1c24fca66",
+      "private_input_total_bytes": 1297681,
+      "requested_account": "sunfo",
+      "requested_provider": "colab",
+      "source_sha256": "6af24d7084334580bc92e91383c896c688bfe8d1abb78f3c5cf48213cac6105d",
+      "timeout": 60
+    },
+    "lease_until": 1797813534.8578336,
+    "private_input_manifest": "/home/qian-qi/.local/state/hepta-compute/jobs/d23dcacbf64397f025417209ee1a83ba1bff88dcbd92a3025371797ca8dcd95f/private-input-manifest.json",
+    "provider": "colab",
+    "provider_request_id": "hc-d23dcacbf64397f025417209ee1a83ba1bff88dc",
+    "provision_key": "hc-d23dcacbf64397f025417209ee1a83ba1bff88dc",
+    "receipts": {},
+    "request_id": "ndu-phase1-quality-transport-colab-v1",
+    "router_version": "0.1.7-colab-private-inputs-v1-process-limits+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "/home/qian-qi/.local/state/hepta-compute/jobs/d23dcacbf64397f025417209ee1a83ba1bff88dcbd92a3025371797ca8dcd95f/source.py",
+    "state": "PLANNED",
+    "updated_at": "2026-12-21T00:23:54.857831+00:00"
+  },
+  "source_input_profile_exact": true,
+  "scientific_execution_before_this_point": 0,
+  "first_reserved_artifact_error_preserved": true
+}

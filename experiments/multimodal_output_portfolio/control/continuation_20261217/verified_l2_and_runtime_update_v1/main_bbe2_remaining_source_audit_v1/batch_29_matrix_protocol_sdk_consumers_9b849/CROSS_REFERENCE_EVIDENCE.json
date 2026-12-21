@@ -1,0 +1,155 @@
+{
+  "schema": "hepta-batch29-cross-reference-evidence-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "coverage_credit_added": 0,
+  "method": "supplementary reads/searches only within already fully read sources and prior accepted reports",
+  "findings": [
+    {
+      "id": "F29-01",
+      "evidence": [
+        {
+          "path": "codex-rs/hepta-matrix-store/src/store.rs",
+          "git_blob": "8eecbc31fd3a8d01ccf865441ba94c506259f1af",
+          "lines": [
+            [
+              1629,
+              1749
+            ],
+            [
+              3031,
+              3086
+            ]
+          ],
+          "fact": "SQL first applies due/order/LIMIT; later Waiting branch continues without refill."
+        },
+        {
+          "path": "codex-rs/hepta-matrix-store/src/claim/store.rs",
+          "git_blob": "9d3bfa9dc1b3f0812deb405f20c6d2757779e40f",
+          "lines": [
+            [
+              19,
+              28
+            ]
+          ],
+          "fact": "Fenced wrapper returns immediately for empty base claim."
+        },
+        {
+          "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+          "git_blob": "6ec2fff5685d41c853bcf28f5b5ce5cccc773fbc",
+          "lines": [
+            [
+              269,
+              284
+            ]
+          ],
+          "fact": "Real worker requests limit=1 and ends pass when none returned."
+        }
+      ],
+      "overlap": "Distinct from prior taskflow generation/recovery and lease_ledger capacity/atomicity findings; no new coverage credited for earlier files."
+    },
+    {
+      "id": "F29-02",
+      "evidence": [
+        {
+          "path": "codex-rs/hepta-matrix-protocol/src/sync_v2.rs",
+          "git_blob": "cf4433b4a84d4dde79cee45313fca2f938bbff4b",
+          "lines": [
+            [
+              273,
+              279
+            ]
+          ],
+          "fact": "V2 accepts 1..4096 bytes in ASCII 0x20..0x7e, including space."
+        },
+        {
+          "path": "codex-rs/hepta-matrix-store/src/sync_v2_tombstone.rs",
+          "git_blob": "0552350759943268cf896b5112ca8a9d6576b771",
+          "lines": [
+            [
+              604,
+              606
+            ]
+          ],
+          "fact": "Store V2 token predicate matches protocol inclusive range."
+        },
+        {
+          "path": "codex-rs/hepta-matrix-store/src/sync_v2.rs",
+          "git_blob": "e80de4e48af6db18576e2b5166005faba4c0728a",
+          "lines": [
+            [
+              110,
+              118
+            ],
+            [
+              223,
+              315
+            ],
+            [
+              566,
+              592
+            ],
+            [
+              623,
+              668
+            ]
+          ],
+          "fact": "V2 validation, exact persistence, own checkpoint use and advance preserve original token."
+        },
+        {
+          "path": "codex-rs/hepta-matrix-store/src/store.rs",
+          "git_blob": "8eecbc31fd3a8d01ccf865441ba94c506259f1af",
+          "lines": [
+            [
+              498,
+              529
+            ],
+            [
+              3350,
+              3364
+            ],
+            [
+              4217,
+              4222
+            ]
+          ],
+          "fact": "Ordinary checkpoint reader applies is_ascii_graphic, excluding space, and reports Corrupt."
+        },
+        {
+          "path": "codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs",
+          "git_blob": "593d226fac775fd1a09e42a199bc4be185b6a2cc",
+          "lines": [
+            [
+              267,
+              319
+            ]
+          ],
+          "fact": "Real sync path consumes the ordinary durable checkpoint reader before SDK sync."
+        }
+      ],
+      "overlap": "Distinct from F25-01 SharedImmutable typed fields and F19 earlier issues. Not an access-control change."
+    }
+  ],
+  "no_new_semantic_credit_for_search": true,
+  "no_project_execution": true,
+  "search_history": {
+    "chunk_id": "76d8b1",
+    "wall_time_seconds": 0.000060401,
+    "exit_code": 0,
+    "original_token_count": 4208,
+    "output": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-52-pub struct MatrixSdkClient {\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-53-    client: Client,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-54-    config: MatrixSidecarConfig,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-55-    paths: MatrixSdkPaths,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-56-    sync_fenced: AtomicBool,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-57-}\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-58-\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-59-impl MatrixSdkClient {\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs:60:    pub async fn restore(\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-61-        layout: &HeptaAgentLayout,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-62-        config: MatrixSidecarConfig,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-63-        session: MatrixSession,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-64-        store_passphrase: Option<&str>,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-65-    ) -> Result<Self, MatrixSdkError> {\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-66-        verify_session_identity(&config, &session)?;\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-67-        let sidecar = tokio::time::timeout(\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-68-            MATRIX_STARTUP_REQUEST_TIMEOUT,\n--\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-119-        Ok((sidecar, session))\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-120-    }\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-121-\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-122-    /// Restore the exact per-Agent Matrix session without contacting the\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-123-    /// homeserver when a previous login has already succeeded.  A failed\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-124-    /// local restore is isolated to that client instance; the fallback login\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-125-    /// builds a fresh client so a partially activated SDK session can never be\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-126-    /// reused after an error.\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs:127:    pub async fn login_or_restore(\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-128-        layout: &HeptaAgentLayout,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-129-        config: MatrixSidecarConfig,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-130-        password: &str,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-131-        store_passphrase: Option<&str>,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-132-        device_display_name: Option<&str>,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-133-    ) -> Result<(Self, MatrixSession), MatrixSdkError> {\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-134-        let sidecar = tokio::time::timeout(\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-135-            MATRIX_STARTUP_REQUEST_TIMEOUT,\n--\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-275-                .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-276-                .is_err()\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-277-        {\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-278-            return Err(MatrixSdkError::Sync);\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-279-        }\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-280-        let result = async {\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-281-            self.verify_authenticated_identity()?;\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-282-            let checkpoint = store\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs:283:                .sync_checkpoint(self.config.binding.revision, self.config.matrix_generation)\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-284-                .await\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-285-                .map_err(|_| MatrixSdkError::Store)?;\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-286-            let settings =\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-287-                bounded_sync_settings(&self.config)?.token(hepta_sync_token(checkpoint.as_ref()));\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-288-            let response = tokio::time::timeout(\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-289-                self.config.sync_timeout + MATRIX_STARTUP_REQUEST_TIMEOUT,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-290-                self.client.sync_once(settings),\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs-291-            )\n--\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-270-        if cancel.is_cancelled() {\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-271-            stats.cancelled = true;\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-272-            break;\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-273-        }\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-274-        // Acquire immediately before preparation. Later messages keep no lease\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-275-        // while an earlier message waits on SQLite, the broker or transport.\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-276-        let claims = timed_sqlite(\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-277-            stats,\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs:278:            store.claim_outbox_fenced(clock.now_ms()?, config.lease_ms, /*limit*/ 1),\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-279-        )\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-280-        .await\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-281-        .map_err(store_error)?;\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-282-        let Some(claim) = claims.first() else {\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-283-            break;\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-284-        };\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-285-        stats.claimed += 1;\n/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs-286-        match admit_claim(store, transport, authorizer, claim, &clock, cancel, stats).await {\n"
+  },
+  "questions": [
+    {
+      "id": "B29-Q1",
+      "status": "not confirmed defect",
+      "topic": "Frame size after JSON escaping",
+      "needed": "Read actual control sender and post-serialization size handling in B30; ASCII-filled fixture alone is not a universal capacity proof."
+    },
+    {
+      "id": "B29-Q2",
+      "status": "not confirmed production defect",
+      "topic": "Public restore await timeout differs from login_or_restore",
+      "needed": "Establish exact runner call path; do not infer historical timeout cause."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Colab入口v1静态审阅
+
+对象：colab_entry.py，3751B，SHA256 897f00136d3b66d2763913803a12b40934c0cac3a97813f88c1eda09bfb2f900，Git0f36aa8eadeeb3e28369ff0a53a77b070e3297bf。全文只读、本地原字hash相等、最终normal immutable create/fullfetch相等。先前fetch检查未通过者未计成功。0入口/runpy/诊断/provider执行。
+
+正常路径成立：官方HEPTA_PRIVATE_INPUT_ROOT确定规范inputs和同root下work，不依赖cwd；attestation仅核路径不写。完整核冻结source/INPUT的size/SHA。原argv只调用一次runpy；只有显式SystemExit(0)进入正常复制。完整核RESULT/MANIFEST、input SHA、normal/publication_complete、唯一RESULT pin及288位置。平面两文件独占创建、字节不改并完整回读。实际live协议和真实终态仍由ROOT验收。
+
+发现一处失败保全缺口：非零SystemExit立即重新抛出，不复制嵌套FAILURE.json；若collector只收work根，失败正文不能从stdout中的pin恢复。ROOT已接受，并明确v1仅运输、未plan/execute，准备独立v2固定OUTPUT/CARRIER菜单。旧v1保存；本审阅不将失败路径称为已闭合。
+
+前置拒绝/硬终止可能没有FAILURE；后继必须保持原非零状态，缺失时报告carrier错误，不虚构诊断结果。新v2须另作完整身份与控制流审阅。本记录不授权运行。

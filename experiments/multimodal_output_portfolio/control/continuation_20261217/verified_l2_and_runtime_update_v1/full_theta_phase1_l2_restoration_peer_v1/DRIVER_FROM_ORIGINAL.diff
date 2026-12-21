@@ -1,0 +1,208 @@
+--- /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_restoration_v1/run_restoration.py	2026-12-20 16:14:22.137229206 -0500
++++ /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_l2_restoration_v1/run_l2_restoration.py	2026-12-20 17:41:56.873114772 -0500
+@@ -1,4 +1,4 @@
+-"""One ROOT-owned finite train-only quality restoration experiment.
++"""One ROOT-owned L2-basis/tau quality restoration experiment with received VJPs.
+ 
+ This source was prepared statically. It never replays a previous job, changes a
+ repository ref, installs dependencies, or substitutes heldout information for
+@@ -26,8 +26,8 @@
+ import zipfile
+ 
+ START, CPU_START = time.monotonic(), time.process_time()
+-TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-restoration-v1"
+-SCHEMA = "neural-media-full-theta-phase1-restoration.v1"
++TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-l2-restoration-v1"
++SCHEMA = "neural-media-full-theta-phase1-l2-restoration.v1"
+ WORK_CPU, WORK_WALL, FINAL_CPU, FINAL_WALL = 180, 240, 189, 250
+ FILE_CAP, TOTAL_CAP, RESERVE = 8 << 20, 256 << 20, 8 << 20
+ EXPECTED_BASELINE = "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+@@ -285,27 +285,6 @@
+     return zip_bytes(members), record
+ 
+ 
+-def compare_original_baseline(record, original, packet):
+-    need(original["video_id"] == packet["video_id"]
+-         and original["targets_sha256"] == packet["target_sha256"], "original context/target binding")
+-    differences = []
+-    for key in ("decoder_route", "initial_public_sha256", "encoder_memory", "policy_nodes", "leaves",
+-                "first_branches", "root_legal_actions", "requested_modalities"):
+-        if record[key] != original[key]:
+-            differences.append({"field": key, "original_sha256": sha(canonical(original[key])),
+-                                "live_sha256": sha(canonical(record[key]))})
+-    need(len(record["payloads"]) == len(original["payloads"]) == 76, "original complete payload menu")
+-    for index, (actual, saved) in enumerate(zip(record["payloads"], original["payloads"])):
+-        for key in actual:
+-            need(key in saved, "original baseline payload schema")
+-            if actual[key] != saved[key]:
+-                differences.append({"payload": index, "field": key,
+-                                    "original": saved[key], "live": actual[key]})
+-    return {"video_id": packet["video_id"], "exact": not differences, "differences": differences,
+-            "same_complete_checkpoint": True, "live_baseline_used_for_both_arms": True,
+-            "old_output_identity_claimed_only_if_exact": True}
+-
+-
+ def actual_cohort(label, split, model, packets, modules, checkpoint_sha, original=None, compact=False, historical=None):
+     tree_module, assessment, step = modules["neural_media_tree"], modules["actual_ndu_assessment"], modules["shared_ndu_step"]
+     need(split == "train" and original is None and not compact, "this task has train endpoints only")
+@@ -325,9 +304,6 @@
+             need(len(archive) <= 2 << 20, "complete tree ZIP publication subcap")
+             path = f"trees/{label}/{split}/{c:02d}.zip"
+             archives.append(WRITER.write(path, archive))
+-            if original is not None:
+-                need(type(historical) is list, "caller-owned historical comparison record")
+-                historical.append(compare_original_baseline(record, original[c], packet))
+             reduced = assessment.snapshot(actual, packet["video_id"], check, COUNTS)
+             target_text = bytes(packet["targets"][0][1])
+             text_rows = []
+@@ -371,9 +347,18 @@
+     "parameter_words": 827123,
+     "policy_words": 115,
+     "restoration_rounds": 1,
+-    "quality_VJP_rows": 48,
++    "reused_quality_VJP_rows": 48,
++    "new_quality_VJP_rows": 0,
+     "gradient_dtype": "native_f32le",
+     "coefficient_columns": 48,
++    "recomputed_unique_contractions": 2304,
++    "exact_native_norms": 48,
++    "norm_functional_fixtures": 8,
++    "norm_fixture_words": 13,
++    "norm_bins_per_call": 1495,
++    "dyadic_exponents_per_nonzero_row": 292,
++    "exact_tau_scaling_checks": 2401,
++    "native_complete_hash_passes": 4,
+     "coefficient_chunk_words": 4096,
+     "coefficient_blocks": 202,
+     "last_block_words": 3827,
+@@ -393,8 +378,8 @@
+         "1/4"
+     ],
+     "actual_trees": 24,
+-    "soft_graphs": 8,
+-    "proxy_head_calls": 608,
++    "soft_graphs": 0,
++    "proxy_head_calls": 0,
+     "actual_head_calls": 1824,
+     "exact_endpoint_cohorts": 3,
+     "quality_rows": 288,
+@@ -771,7 +756,7 @@
+          "cpu_affinity": [0], "nice": 15, "file_cap_bytes": FILE_CAP, "total_output_cap_bytes": TOTAL_CAP,
+          "source_file_cap_bytes": 65536, "no_rlimit_as_override": True}, "frozen explicit experiment budget")
+     source_root = Path(TASK) / "source"
+-    expected_sources = {"run_restoration.py", "restoration_proxy.py", "finite_restoration.py",
++    expected_sources = {"run_l2_restoration.py", "native_gradient_reuse.py", "l2_restoration.py",
+                         "shared_ndu_step.py", "actual_ndu_assessment.py",
+                         "neural_media_codecs.py", "neural_media_model.py", "neural_media_tree.py",
+                         "recursive_ndu_adjoint.py", "neural_ndu_bridge.py", "worker_helpers.py",
+@@ -781,8 +766,9 @@
+         row = spec["sources"][name]
+         need(row["path"] == str(source_root / name) and row["bytes"] <= 65536, "pinned bounded source location")
+         read_pin(row)
+-    need(Path(__file__).resolve() == source_root / "run_restoration.py", "executing the admitted driver")
+-    for role in ("bank_manifest", "bank_root_normal", "checkpoint", "original_bundle", "baseline_assessment"):
++    need(Path(__file__).resolve() == source_root / "run_l2_restoration.py", "executing the admitted driver")
++    for role in ("bank_manifest", "bank_root_normal", "checkpoint", "original_bundle", "baseline_assessment",
++                 "native_reuse_binding"):
+         read_pin(spec[role])
+     bank_receipt = parse(read_pin(spec["bank_root_normal"]))
+     need(bank_receipt["normal"] is True and bank_receipt["metadata_only"] is True
+@@ -848,7 +834,7 @@
+     modules = {"torch": torch}
+     ordered = ("neural_media_codecs", "neural_media_model", "neural_media_tree", "recursive_ndu_adjoint",
+                "neural_ndu_bridge", "worker_helpers", "empirical_entropic_interval",
+-               "actual_ndu_assessment", "shared_ndu_step", "restoration_proxy", "finite_restoration")
++               "actual_ndu_assessment", "shared_ndu_step", "native_gradient_reuse", "l2_restoration")
+     for name in ordered:
+         check()
+         need(name not in sys.modules or Path(sys.modules[name].__file__).resolve() == source_root / (name + ".py"),
+@@ -917,9 +903,9 @@
+ 
+ 
+ def run(spec, modules):
+-    assessment, media, step, proxy, finite, torch = (
++    assessment, media, step, reuse, finite, torch = (
+         modules[name] for name in ("actual_ndu_assessment", "neural_media_model", "shared_ndu_step",
+-                                  "restoration_proxy", "finite_restoration", "torch"))
++                                  "native_gradient_reuse", "l2_restoration", "torch"))
+     initial_rng = bytes(torch.get_rng_state().tolist())
+     checkpoint_raw, bundle_raw = read_pin(spec["checkpoint"]), read_pin(spec["original_bundle"])
+     layout, floors, _originals = original_bundle(bundle_raw, assessment)
+@@ -936,27 +922,36 @@
+     WRITER.json("BASELINE_PHASEI_STATUS.json", {
+         "source_assessment": spec["baseline_assessment"], "quality": baseline_status,
+         "no_new_baseline_model_or_NDU_run": True, "no_strict_Slater_assumed": True})
+-    model = step.trainable_checkpoint(checkpoint_raw, layout)
+-    def write_gradient(ordinal, raw):
+-        return WRITER.write("gradients/" + f"{ordinal:02d}" + ".f32le", raw)
+-    gradient_report = proxy.collect_native_gradients(
+-        model, train, anchors, write_gradient, check, PROPOSAL_PROGRESS)
+-    gradient_pin = WRITER.json("NATIVE_GRADIENTS.json", gradient_report)
+-    need(COUNTS["bank_splits_loaded"] == 1 and model.checkpoint() == (checkpoint_raw, layout),
+-         "one training-only anchor unchanged after all native VJPs")
++    binding = parse(read_pin(spec["native_reuse_binding"]))
++    gradient_records, gradient_root, read_gradient, gradient_report = reuse.admit_reuse(
++        binding, read_pin, parse, media.SHAPES, checkpoint_raw, check, PROPOSAL_PROGRESS)
++    need(COUNTS["bank_splits_loaded"] == 1, "one training-only anchor; no new VJP graph")
+     direction, report = finite.propose_direction(
+-        checkpoint_raw, gradient_report["records"], baseline, floors_pairs,
+-        WRITER.root, read_created, check, PROPOSAL_PROGRESS)
+-    need(report["solver"]["row_visits"] == 74496, "full finite local iteration menu")
++        checkpoint_raw, gradient_records, baseline, floors_pairs,
++        gradient_root, read_gradient, check, PROPOSAL_PROGRESS)
++    need(report["solver"]["row_visits"] == 74496
++         and report["model"]["exact_scaling_checks"] == 2401
++         and report["fixed_norm_functional_contract"]["fixed_functional_cases"] == 8
++         and report["basis"]["stream_sha256_verified_files"] == 48,
++         "complete L2, tau and finite local menus")
++    validation = gradient_report["validation"]
++    need(validation["complete_gradient_validation_calls"] == 96
++         and validation["complete_gradient_validation_bytes"] == 317615232
++         and validation["block_sha256_checks"] == 1536
++         and validation["row_validation_calls"] == [2] * 48
++         and validation["new_VJP_calls"] == 0,
++         "norm/composition native rows fully checked; matrix stream adds a third hash pass")
++    gradient_pin = WRITER.json("NATIVE_REUSE.json", gradient_report)
+     direction_raw = step.float64_words(direction)
+     need(len(direction_raw) == 6616984, "whole P-word F64 direction, not a hash-only direction")
+     direction_pin = WRITER.write("DIRECTION.f64le", direction_raw)
+     report_pin = WRITER.json("FINITE_PROPOSAL.json", report)
+     saved = freeze_endpoints(checkpoint_raw, layout, direction, modules)
+     frozen_pin = WRITER.json("CANDIDATES_FROZEN.json", {
+-        "schema": "three-PhaseI-F32-endpoints-before-actual-selection.v1",
++        "schema": "three-L2-tau-PhaseI-F32-endpoints-before-actual-selection.v1",
+         "baseline": spec["checkpoint"], "baseline_assessment": spec["baseline_assessment"],
+-        "native_gradients": gradient_pin, "direction": direction_pin, "finite_proposal": report_pin,
++        "native_gradient_reuse": gradient_pin, "direction": direction_pin, "finite_proposal": report_pin,
++        "new_VJP_calls": 0, "reused_native_rows": 48,
+         "candidates": saved, "all_three_checkpoints_frozen_before_first_new_actual_tree": True,
+         "train_context_ids": list(TRAIN_IDS), "eval_loaded": False,
+         "quality_targets": "max(original_kappa, original_theta0_quality)",
+@@ -1016,7 +1011,8 @@
+     for path, pin in list(READS.items()):
+         check()
+         read_pin({"path": path, **pin})
+-    need(model.checkpoint() == (checkpoint_raw, layout), "original baseline unchanged through complete restoration")
++    need(sha(read_pin(spec["checkpoint"])) == EXPECTED_BASELINE,
++         "original baseline bytes unchanged; no new trainable baseline model constructed")
+     # Re-read every previously written scientific payload; no numerical replay.
+     output_postimages = []
+     for pin in list(WRITER.entries):
+@@ -1028,13 +1024,16 @@
+         "bank_train_files": train_inputs, "bank_train_file_count": len(train_inputs),
+         "prior_scientific_output_files": output_postimages, "all_readback_equal": True,
+         "baseline_unchanged": True, "all16_shared_blocks_present_in_every_checkpoint": True})
+-    return {"status": "COMPLETE_FIXED_THREE_ENDPOINT_PHASEI_RESTORATION",
++    return {"status": "COMPLETE_FIXED_THREE_ENDPOINT_L2_TAU_PHASEI_RESTORATION",
+             "fixed_menu_completed": True, "restoration_status": decision["restoration_status"],
+             "candidates_frozen": frozen_pin, "training_decision_frozen": decision_pin,
+             "selected_restoration_label": decision["selected_restoration_label"],
+             "thetaF_label": decision["thetaF_label"], "checkpoint_pins": saved,
+             "all_quality_gate_positions": positions, "exact_available_quality_positions": available_positions,
+             "source_quality_gradient_is_frozen_feedback_proxy": True,
++            "new_VJP_calls": 0, "reused_native_rows": 48,
++            "new_basis_expansion_is_distinct_from_equivalent_tau_model": True,
++            "new_solver_iterates_not_claimed_equal_to_old": True,
+             "actual_cpu_rng_state_unchanged_sha256": sha(initial_rng),
+             "objective_arms_started": 0, "heldout_contexts_loaded": 0, "cold_reloads_performed": 0,
+             "encoder_forward_or_training": False, "actual_sampling_calls": 0,

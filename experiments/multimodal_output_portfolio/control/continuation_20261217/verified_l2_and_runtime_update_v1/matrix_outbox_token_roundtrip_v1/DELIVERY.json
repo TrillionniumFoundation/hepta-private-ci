@@ -1,0 +1,815 @@
+{
+  "schema": "hepta-f29-two-normal-functional-repairs-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "status": "FROZEN STATIC CANDIDATE; all payloads normal immutable create/full-fetch equal; no project gate execution",
+  "local_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1",
+  "suggested_publication_prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/matrix_outbox_token_roundtrip_v1/",
+  "findings": [
+    "F29-01: known Waiting dependency no longer consumes due candidate LIMIT, preserving original stream/lease/fence helper.",
+    "F29-02: ordinary checkpoint reader and legacy writer share the existing V2 opaque token predicate."
+  ],
+  "B29_DELIVERY": {
+    "git_blob": "0459c4660d5c8f5569dc2e812b469f2029c798d5",
+    "bytes": 71171,
+    "sha256": "ed796e3bec91dc5b58e4371e0768da88fff6cb5825c96ea7783ba0a03829f0ad"
+  },
+  "report": {
+    "file": "REVIEW_ZH.md",
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/REVIEW_ZH.md",
+    "bytes": 6648,
+    "sha256": "52c197c8982c721cc7008c863d6754545d330ea4c836d7b4dc45a606ea6f38f9",
+    "git_blob": "bc5eb1c78ca5aac99ab4272adb9ef88cf562910f",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "full_text_equal": true,
+    "local_exact": true,
+    "local_export_chunks": [
+      "eab261"
+    ]
+  },
+  "patch": {
+    "file": "PATCH.diff",
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/PATCH.diff",
+    "bytes": 18238,
+    "sha256": "32da7495445b8ed074cb10595fbed3136bd245aa2dd419626c34766a16313269",
+    "git_blob": "fcb0f4bf0e1a10d0c3eadb6158fd47bf9f128006",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "full_text_equal": true,
+    "local_exact": true,
+    "local_export_chunks": [
+      "1a8dcd"
+    ]
+  },
+  "inputs": {
+    "file": "INPUTS.json",
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/INPUTS.json",
+    "bytes": 14742,
+    "sha256": "4573c0d94443dfed00fee202e05a48a3922b0b0506c703a79920c43a3988fb3d",
+    "git_blob": "f261c4aa171db1bc2b3f662d511ad025ad3fff75",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "full_text_equal": true,
+    "local_exact": true,
+    "local_export_chunks": [
+      "3cbe1b"
+    ]
+  },
+  "gate_plan": {
+    "file": "GATE_PLAN.json",
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/GATE_PLAN.json",
+    "bytes": 2202,
+    "sha256": "75c1ef4ccdf767d06be4da131c4a9d2dc8897a1650bd0a4666ff30ca62926a70",
+    "git_blob": "fae47e3cadd525f6b3e9acdb1252134ffb8fc9ca",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "full_text_equal": true,
+    "local_exact": true,
+    "local_export_chunks": [
+      "30d91e"
+    ]
+  },
+  "consumer_scope": {
+    "file": "CONSUMER_SCOPE.json",
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/CONSUMER_SCOPE.json",
+    "bytes": 2843,
+    "sha256": "ffcb9b43591af8d91e96247a0f1228e0d9ded1d111918221facd3c9dacd8d256",
+    "git_blob": "d18dcfdd153dfe371165cc27ec67b88dfcf68d86",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "full_text_equal": true,
+    "local_exact": true,
+    "local_export_chunks": [
+      "a1ae90"
+    ]
+  },
+  "production_changes": [
+    {
+      "path": "codex-rs/hepta-matrix-store/src/store.rs",
+      "preimage": {
+        "file": "preimages/codex-rs/hepta-matrix-store/src/store.rs",
+        "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/preimages/codex-rs/hepta-matrix-store/src/store.rs",
+        "bytes": 171616,
+        "sha256": "ca12dd350b8faa66c7de268cf01f17de8dfc119dec5c1ce24da246fd0e7c52e2",
+        "git_blob": "8eecbc31fd3a8d01ccf865441ba94c506259f1af",
+        "normal_create": true,
+        "normal_fullfetch": true,
+        "full_text_equal": true,
+        "local_exact": true,
+        "local_export_chunks": [
+          "634b66",
+          "0765a7"
+        ]
+      },
+      "postimage": {
+        "file": "proposed/codex-rs/hepta-matrix-store/src/store.rs",
+        "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/proposed/codex-rs/hepta-matrix-store/src/store.rs",
+        "bytes": 172439,
+        "sha256": "e261d02ab237bef3abeb661e47d26fe42669c7dbc3ae6fe9c0b39c0545a589d1",
+        "git_blob": "7fd5ebb5ae5eb77a340aac7c2095baf341d5a410",
+        "normal_create": true,
+        "normal_fullfetch": true,
+        "full_text_equal": true,
+        "local_exact": true,
+        "local_export_chunks": [
+          "3a34f6",
+          "00bf83"
+        ]
+      },
+      "added_lines": 16,
+      "removed_lines": 1
+    }
+  ],
+  "new_test_files": [
+    {
+      "path": "codex-rs/hepta-matrix-store/tests/scheduling_cursor_regressions.rs",
+      "preimage": null,
+      "precondition": "absent in fixed tree, and must be absent at ROOT actual target",
+      "postimage": {
+        "file": "proposed/codex-rs/hepta-matrix-store/tests/scheduling_cursor_regressions.rs",
+        "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/proposed/codex-rs/hepta-matrix-store/tests/scheduling_cursor_regressions.rs",
+        "bytes": 15666,
+        "sha256": "3277f47c123d2ac105b4e7c6fa9cf8bdb30bf631130f2a35ce7d201f0028f676",
+        "git_blob": "29a16016dee7e815320e8ccd8d790ddf4430660b",
+        "normal_create": true,
+        "normal_fullfetch": true,
+        "full_text_equal": true,
+        "local_exact": true,
+        "local_export_chunks": [
+          "1d305b"
+        ]
+      },
+      "lines": 476,
+      "test_definitions": 4,
+      "tests_executed": false
+    }
+  ],
+  "changed_paths_count": 2,
+  "added_lines": 492,
+  "removed_lines": 1,
+  "semantic_coverage_increment": 0,
+  "compatible_api_scope": "Existing due/hold/view/transaction/stream order, owner/generation, lease/fence, entered-use, UNKNOWN and history retained. Legacy token writer also aligns to existing V2 range; no trim or cursor reset.",
+  "schema_dependencies_and_locks_changed": false,
+  "metadata_execution": {
+    "chunk_id": "c4b7b7",
+    "exit_code": 0,
+    "content_patch_checks": 647,
+    "total_checks": 648,
+    "record": {
+      "file": "METADATA_EXECUTION.actual.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/METADATA_EXECUTION.actual.json",
+      "bytes": 1762,
+      "sha256": "ff51167a4598d2d6067f0af99837d806e31d38879d84a10c45613b365fd481f1",
+      "git_blob": "1835f39790546a8513dbe4ec5c29d21350f18ca7",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "f1dad9"
+      ]
+    },
+    "validation": {
+      "file": "METADATA_VALIDATION.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/METADATA_VALIDATION.json",
+      "bytes": 7893,
+      "sha256": "0722dc970bace505b0c970ccf7a9d64ee8f27d2649f2e485238112cb34a8dcfa",
+      "git_blob": "15fe93c7fd69d118d00c6fcb425a19278a01a96a",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "2cbf35"
+      ]
+    },
+    "program": {
+      "file": "prepare_metadata.py",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/prepare_metadata.py",
+      "bytes": 10357,
+      "sha256": "561dcd96a6699863cae611b80b628e80aa142d5f98f3e632a2d310f2c6d3c49b",
+      "git_blob": "ce877f5ba9002bdb22c28c2ad9055e9507d90e07",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "0d8985"
+      ]
+    },
+    "kind": "metadata-only byte/set/text diff reconstruction; not SQL/Rust/test execution"
+  },
+  "applicable_AGENTS": {
+    "file": "context/AGENTS.md",
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/context/AGENTS.md",
+    "bytes": 22519,
+    "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+    "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "full_text_equal": true,
+    "local_exact": true,
+    "local_export_chunks": [
+      "0e7186"
+    ]
+  },
+  "context_review": {
+    "file": "CONTEXT_REVIEW.json",
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/CONTEXT_REVIEW.json",
+    "bytes": 2274,
+    "sha256": "a8517927597acd7707229575174069bc2b7fb7f2199f72c4558dc444eecd9685",
+    "git_blob": "80cebc0eb248d81a7adff40c0cdde1c41da7ccca",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "full_text_equal": true,
+    "local_exact": true,
+    "local_export_chunks": [
+      "ec6e44"
+    ]
+  },
+  "peer_review": {
+    "status": "not performed by T at freeze; prioritized different ROOT task",
+    "claimed_pass": false
+  },
+  "unchanged_consumer_references": [
+    {
+      "path": "codex-rs/hepta-matrix-store/src/claim/store.rs",
+      "git_blob": "9d3bfa9dc1b3f0812deb405f20c6d2757779e40f",
+      "bytes": 29510,
+      "sha256": "058f55a634d2a2f440a639afc4b7a6259a4beaa07d3733a41630005f62d5bb62",
+      "lines": 761,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/claim/store.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/src/claim/mod.rs",
+      "git_blob": "f5a76eec842b6674f07ef3fe1047270c22fad0ab",
+      "bytes": 6582,
+      "sha256": "b8b4cb905cfa4ff3111367f8d8a70701d8515c722d9c40e90a731da0043ea161",
+      "lines": 213,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/claim/mod.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/src/model.rs",
+      "git_blob": "1abb0a16e7bee137627d65c271b6ec730bff5d23",
+      "bytes": 17995,
+      "sha256": "97a0367c6011afcc08baf94a202c25fae61a68c418a0eafbcf631334ec1789bd",
+      "lines": 579,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/model.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/src/lib.rs",
+      "git_blob": "83bb45a1c24869258379b3bd0dc206b358bdf9bd",
+      "bytes": 2357,
+      "sha256": "cf18f12b45524ab8a66af8537fe95124e2660345f2b26cca3b31f864bc45ad65",
+      "lines": 68,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/lib.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/src/sync_observation.rs",
+      "git_blob": "0d7ec241ba5e05c74262910a8839184b78c17869",
+      "bytes": 3214,
+      "sha256": "010954e28b61a974e561600d11afdfa13659107c245dd48054c90fe5202d01d1",
+      "lines": 82,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/sync_observation.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/src/sync_v2.rs",
+      "git_blob": "e80de4e48af6db18576e2b5166005faba4c0728a",
+      "bytes": 30507,
+      "sha256": "ec0c3d452725c0c2fd6667ea42bb13ae46d82f5c37d4d455914e0107c73cd13c",
+      "lines": 780,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/sync_v2.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/src/sync_v2_tombstone.rs",
+      "git_blob": "0552350759943268cf896b5112ca8a9d6576b771",
+      "bytes": 22539,
+      "sha256": "c5b7f808510188d17bcc17a8b72595da35c0404f04b0feb2221f8649139d1a60",
+      "lines": 626,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/sync_v2_tombstone.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    },
+    {
+      "path": "codex-rs/hepta-matrix-protocol/src/sync_v2.rs",
+      "git_blob": "cf4433b4a84d4dde79cee45313fca2f938bbff4b",
+      "bytes": 11027,
+      "sha256": "a4bf9bbd49b120d77798fc6f66d2b7d2cbc0b8bfcc06e1027a4eb2332339adbb",
+      "lines": 295,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-protocol/src/sync_v2.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+      "git_blob": "6ec2fff5685d41c853bcf28f5b5ce5cccc773fbc",
+      "bytes": 13818,
+      "sha256": "b8f09d44eb1a4d7206c5a2a6c1fd38474ea9609813ca6ac8e81af78c5a6be268",
+      "lines": 407,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs",
+      "git_blob": "593d226fac775fd1a09e42a199bc4be185b6a2cc",
+      "bytes": 31864,
+      "sha256": "58ae49e5287ea55505b563e1ba69348c7b9404ac983efa12122ca91d004747a0",
+      "lines": 868,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/tests/durable_core.rs",
+      "git_blob": "793e5e1a9d1e4eff1348f9419823814077774890",
+      "bytes": 39179,
+      "sha256": "d464b613688669626840d926f36d4145213ec5688a6534d522fd798b7fcab138",
+      "lines": 1178,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/tests/durable_core.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/tests/sync_mutation_v2.rs",
+      "git_blob": "34d180265f361cb633f4a46c4f2b24094876559d",
+      "bytes": 82447,
+      "sha256": "d162bd39372c311d8e13c23a2126426bf180d256e6583f0ed9a5dc8b6cdfe809",
+      "lines": 2635,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/tests/sync_mutation_v2.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/tests/sync_observation_v1.rs",
+      "git_blob": "2ba3bb6094aaee8ae0ec72039b049adfa90141db",
+      "bytes": 15754,
+      "sha256": "b040e9c16c8d86cde1803938071db684ead007c36d6af2b85eb81500e8f404ae",
+      "lines": 401,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/tests/sync_observation_v1.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions/optimization.rs",
+      "git_blob": "9f1c02cf8774d74daa937c9e832562ce1396d887",
+      "bytes": 4743,
+      "sha256": "eb07ce4070552e60da08c21a445d2971d4b011ad65ca5b5550e509994b92aa37",
+      "lines": 147,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/tests/final_poll_regressions/optimization.rs",
+      "normal_full_git_fetch": true,
+      "complete_read_in": "B29",
+      "semantic_credit_added_here": 0
+    }
+  ],
+  "payload_files": [
+    {
+      "file": "CONSUMER_SCOPE.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/CONSUMER_SCOPE.json",
+      "bytes": 2843,
+      "sha256": "ffcb9b43591af8d91e96247a0f1228e0d9ded1d111918221facd3c9dacd8d256",
+      "git_blob": "d18dcfdd153dfe371165cc27ec67b88dfcf68d86",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "a1ae90"
+      ]
+    },
+    {
+      "file": "CONTEXT_REVIEW.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/CONTEXT_REVIEW.json",
+      "bytes": 2274,
+      "sha256": "a8517927597acd7707229575174069bc2b7fb7f2199f72c4558dc444eecd9685",
+      "git_blob": "80cebc0eb248d81a7adff40c0cdde1c41da7ccca",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "ec6e44"
+      ]
+    },
+    {
+      "file": "GATE_PLAN.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/GATE_PLAN.json",
+      "bytes": 2202,
+      "sha256": "75c1ef4ccdf767d06be4da131c4a9d2dc8897a1650bd0a4666ff30ca62926a70",
+      "git_blob": "fae47e3cadd525f6b3e9acdb1252134ffb8fc9ca",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "30d91e"
+      ]
+    },
+    {
+      "file": "INPUTS.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/INPUTS.json",
+      "bytes": 14742,
+      "sha256": "4573c0d94443dfed00fee202e05a48a3922b0b0506c703a79920c43a3988fb3d",
+      "git_blob": "f261c4aa171db1bc2b3f662d511ad025ad3fff75",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "3cbe1b"
+      ]
+    },
+    {
+      "file": "METADATA_EXECUTION.actual.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/METADATA_EXECUTION.actual.json",
+      "bytes": 1762,
+      "sha256": "ff51167a4598d2d6067f0af99837d806e31d38879d84a10c45613b365fd481f1",
+      "git_blob": "1835f39790546a8513dbe4ec5c29d21350f18ca7",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "f1dad9"
+      ]
+    },
+    {
+      "file": "METADATA_VALIDATION.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/METADATA_VALIDATION.json",
+      "bytes": 7893,
+      "sha256": "0722dc970bace505b0c970ccf7a9d64ee8f27d2649f2e485238112cb34a8dcfa",
+      "git_blob": "15fe93c7fd69d118d00c6fcb425a19278a01a96a",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "2cbf35"
+      ]
+    },
+    {
+      "file": "PATCH.diff",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/PATCH.diff",
+      "bytes": 18238,
+      "sha256": "32da7495445b8ed074cb10595fbed3136bd245aa2dd419626c34766a16313269",
+      "git_blob": "fcb0f4bf0e1a10d0c3eadb6158fd47bf9f128006",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "1a8dcd"
+      ]
+    },
+    {
+      "file": "REVIEW_ZH.md",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/REVIEW_ZH.md",
+      "bytes": 6648,
+      "sha256": "52c197c8982c721cc7008c863d6754545d330ea4c836d7b4dc45a606ea6f38f9",
+      "git_blob": "bc5eb1c78ca5aac99ab4272adb9ef88cf562910f",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "eab261"
+      ]
+    },
+    {
+      "file": "TEXT_REPLACEMENTS.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/TEXT_REPLACEMENTS.json",
+      "bytes": 1669,
+      "sha256": "dbcde2ce948968c135b28e4f62e90ced496ed404522ec77b5bfdbb32a880f5a6",
+      "git_blob": "42ada26f9c1ae8746f8daf865668f4e1c7623781",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "2fc220"
+      ]
+    },
+    {
+      "file": "context/AGENTS.md",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/context/AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "0e7186"
+      ]
+    },
+    {
+      "file": "context/codex-rs/Cargo.toml",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/context/codex-rs/Cargo.toml",
+      "bytes": 23519,
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "2b15de"
+      ]
+    },
+    {
+      "file": "context/codex-rs/hepta-matrix-sdk/BUILD.bazel",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/context/codex-rs/hepta-matrix-sdk/BUILD.bazel",
+      "bytes": 1222,
+      "sha256": "77cb1dfc75227f3572b1cd364e0b1b1a155f2db04f71a44ef923a1a589f63946",
+      "git_blob": "425f2523c926459a84d1d270cec9d4e283dd9876",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "45e752"
+      ]
+    },
+    {
+      "file": "context/codex-rs/hepta-matrix-sdk/Cargo.toml",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/context/codex-rs/hepta-matrix-sdk/Cargo.toml",
+      "bytes": 940,
+      "sha256": "3fc5039a6c72eab02e5f4c307a297e39e245c2275f2c73a4f60c6a582f401a52",
+      "git_blob": "f05dad723efd563e268c1fc28b33dd15b733cb53",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "2d11d4"
+      ]
+    },
+    {
+      "file": "context/codex-rs/hepta-matrix-store/BUILD.bazel",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/context/codex-rs/hepta-matrix-store/BUILD.bazel",
+      "bytes": 183,
+      "sha256": "6f2c7b6f81152ce4437d4117387e61243de10a872cb9d11c0ea014491a711cb9",
+      "git_blob": "d05263d365af78701c1d77cbd2edb8902b0325cb",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "2e50fe"
+      ]
+    },
+    {
+      "file": "context/codex-rs/hepta-matrix-store/Cargo.toml",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/context/codex-rs/hepta-matrix-store/Cargo.toml",
+      "bytes": 799,
+      "sha256": "57e80cddbfcc1612225c97d13fb804609f54337e916886050674f95319c13261",
+      "git_blob": "211f8fb711d2c91d1421da930c067c28b61315b0",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "86cc92"
+      ]
+    },
+    {
+      "file": "context/codex-rs/hepta-matrix-store/migrations/0001_matrix_durable.sql",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/context/codex-rs/hepta-matrix-store/migrations/0001_matrix_durable.sql",
+      "bytes": 6262,
+      "sha256": "078308b5eb738f2f3fd34ec169dd0fa5f45abbc2cdf6f7a2c1525dcbb4e604ee",
+      "git_blob": "2d0e43e9fc98755283bae225a28ed95660fb1fdf",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "99ca14"
+      ]
+    },
+    {
+      "file": "context/codex-rs/hepta-matrix-store/migrations/0002_matrix_sync_checkpoint.sql",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/context/codex-rs/hepta-matrix-store/migrations/0002_matrix_sync_checkpoint.sql",
+      "bytes": 663,
+      "sha256": "18f3cffe4c4def2a9b85d09a72e5efe139029e3b9e373529ebb9e56f1030f3f1",
+      "git_blob": "b0fe4101ff870e58d83c9dc57ade40b65d2f9eb8",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "02c619"
+      ]
+    },
+    {
+      "file": "context/codex-rs/hepta-matrix-store/migrations/0003_outbox_logical_stream.sql",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/context/codex-rs/hepta-matrix-store/migrations/0003_outbox_logical_stream.sql",
+      "bytes": 328,
+      "sha256": "a927a0fda1558d5cb0306210773076d55dace19e3d93e51c232898c9a60cdc28",
+      "git_blob": "b0ff781758d4a9e581879ddfa3ac3125c53f718c",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "68bf19"
+      ]
+    },
+    {
+      "file": "context/codex-rs/hepta-matrix-store/migrations/0005_matrix_sync_mutations_v2.sql",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/context/codex-rs/hepta-matrix-store/migrations/0005_matrix_sync_mutations_v2.sql",
+      "bytes": 8578,
+      "sha256": "9f8bb4c28eb4ec2846703d3ce3e62ff1b0137dfa648347526bc2f469e1315981",
+      "git_blob": "3354f21221e467935e68005d845baabdb8c8a7dd",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "d7af39"
+      ]
+    },
+    {
+      "file": "context/defs.bzl",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/context/defs.bzl",
+      "bytes": 35262,
+      "sha256": "e50295ae5155e5ec28ae102edb7aa3b054dde494e6332e7a2e551862de1cf813",
+      "git_blob": "2192bc6d945bf42bf02393d4d196ab0817760226",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "ea90b1"
+      ]
+    },
+    {
+      "file": "context/justfile",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/context/justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "e4cae3"
+      ]
+    },
+    {
+      "file": "preimages/codex-rs/hepta-matrix-store/src/store.rs",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/preimages/codex-rs/hepta-matrix-store/src/store.rs",
+      "bytes": 171616,
+      "sha256": "ca12dd350b8faa66c7de268cf01f17de8dfc119dec5c1ce24da246fd0e7c52e2",
+      "git_blob": "8eecbc31fd3a8d01ccf865441ba94c506259f1af",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "634b66",
+        "0765a7"
+      ]
+    },
+    {
+      "file": "prepare_metadata.py",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/prepare_metadata.py",
+      "bytes": 10357,
+      "sha256": "561dcd96a6699863cae611b80b628e80aa142d5f98f3e632a2d310f2c6d3c49b",
+      "git_blob": "ce877f5ba9002bdb22c28c2ad9055e9507d90e07",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "0d8985"
+      ]
+    },
+    {
+      "file": "proposed/codex-rs/hepta-matrix-store/src/store.rs",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/proposed/codex-rs/hepta-matrix-store/src/store.rs",
+      "bytes": 172439,
+      "sha256": "e261d02ab237bef3abeb661e47d26fe42669c7dbc3ae6fe9c0b39c0545a589d1",
+      "git_blob": "7fd5ebb5ae5eb77a340aac7c2095baf341d5a410",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "3a34f6",
+        "00bf83"
+      ]
+    },
+    {
+      "file": "proposed/codex-rs/hepta-matrix-store/tests/scheduling_cursor_regressions.rs",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/proposed/codex-rs/hepta-matrix-store/tests/scheduling_cursor_regressions.rs",
+      "bytes": 15666,
+      "sha256": "3277f47c123d2ac105b4e7c6fa9cf8bdb30bf631130f2a35ce7d201f0028f676",
+      "git_blob": "29a16016dee7e815320e8ccd8d790ddf4430660b",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "1d305b"
+      ]
+    },
+    {
+      "file": "GIT_READBACK_EVIDENCE.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/GIT_READBACK_EVIDENCE.json",
+      "bytes": 24066,
+      "sha256": "a8f294a2643f0e8ba5381cfca83e2d62eef929c8500cfd83b0d3ed5b6c23cb9e",
+      "git_blob": "61cea733cfd57c58b843410fb371c8d102124c23",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "f5c552"
+      ]
+    },
+    {
+      "file": "PAYLOAD_MANIFEST.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/PAYLOAD_MANIFEST.json",
+      "bytes": 15006,
+      "sha256": "cc13a19dc2dc46b12643d006bad8397cb5efc0a57f03be4eaa8510a5c413e768",
+      "git_blob": "3f51777866092992f3138fac68497aa395bb6b70",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "full_text_equal": true,
+      "local_exact": true,
+      "local_export_chunks": [
+        "21cef0"
+      ]
+    }
+  ],
+  "payload_count": 27,
+  "payload_total_bytes": 575534,
+  "git_readback_evidence": {
+    "file": "GIT_READBACK_EVIDENCE.json",
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/GIT_READBACK_EVIDENCE.json",
+    "bytes": 24066,
+    "sha256": "a8f294a2643f0e8ba5381cfca83e2d62eef929c8500cfd83b0d3ed5b6c23cb9e",
+    "git_blob": "61cea733cfd57c58b843410fb371c8d102124c23",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "full_text_equal": true,
+    "local_exact": true,
+    "local_export_chunks": [
+      "f5c552"
+    ]
+  },
+  "payload_manifest": {
+    "file": "PAYLOAD_MANIFEST.json",
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/matrix_outbox_token_roundtrip_v1/PAYLOAD_MANIFEST.json",
+    "bytes": 15006,
+    "sha256": "cc13a19dc2dc46b12643d006bad8397cb5efc0a57f03be4eaa8510a5c413e768",
+    "git_blob": "3f51777866092992f3138fac68497aa395bb6b70",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "full_text_equal": true,
+    "local_exact": true,
+    "local_export_chunks": [
+      "21cef0"
+    ]
+  },
+  "execution_scope": {
+    "Rust_SQL_test_formatter_compiler_or_model_execution": false,
+    "AST_or_import_of_project_source": false,
+    "H_HIA_native_cloud_calls": 0,
+    "Git_tree_commit_ref_writes": false,
+    "offensive_reproduction": false,
+    "cryptanalysis": false,
+    "original_snapshots_unchanged": true,
+    "ROOT_only_launcher_and_ref_writer": true
+  },
+  "next_action": "ROOT independently reviews/apply/gates/publishes. Child continues frozen B30 unread scope, without executing these sources."
+}

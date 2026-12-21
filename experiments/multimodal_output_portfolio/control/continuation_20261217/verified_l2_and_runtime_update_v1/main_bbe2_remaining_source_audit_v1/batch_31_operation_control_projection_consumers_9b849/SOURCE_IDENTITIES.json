@@ -1,0 +1,2780 @@
+{
+  "schema": "hepta-batch31-source-identities-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "files": [
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+      "bytes": 25076,
+      "sha256": "bd81892562576a1929cb34df99cd191034cdda004731a37460ce42e1c6ba3159",
+      "git_blob": "231644843679376d5a6c60c1f10284c76d3d3cee",
+      "lines": 734,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r001",
+        "b31r002",
+        "b31r003",
+        "b31r004",
+        "b31r005"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          359
+        ],
+        [
+          360,
+          518
+        ],
+        [
+          519,
+          694
+        ],
+        [
+          695,
+          734
+        ]
+      ],
+      "semantic_note": "17个类型合同回归定义：多模态span单位/asset范围/上下文绑定、canonical wire与既有golden互操作、recall/replay计数、Q16 plasticity delta、生命周期和proposal不得自行激活。全部HNMF/NDU/outcome字段来自人工fixture。",
+      "limitations": [
+        "仅完整静态阅读，不执行decoder、hash、测试或科学计算。",
+        "测试golden只能支持功能/格式互操作，不作密码保护强度结论。"
+      ],
+      "references": [
+        {
+          "start": 20,
+          "end": 241,
+          "reason": "显式构造span/event/engram/outcome/plasticity/topology fixture；production_activation_allowed=false和QualificationRequired保留。"
+        },
+        {
+          "start": 244,
+          "end": 429,
+          "reason": "span单位、asset、JSON pointer与wire兼容、生命周期identity、canonical字节及预算上限。"
+        },
+        {
+          "start": 431,
+          "end": 516,
+          "reason": "12个已注册合同golden接口互操作和set顺序稳定；非密码强度或硬度评估。"
+        },
+        {
+          "start": 519,
+          "end": 677,
+          "reason": "proposal不自行activate，recall弃权/修订、Q16增量、cross-modal绑定、replay来源计数精确一致。"
+        },
+        {
+          "start": 679,
+          "end": 734,
+          "reason": "原有固定decoder smoke和12合同roundtrip定义；未执行，也未分析利用。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-cognitive-types/src/contract_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/lib_tests.rs",
+      "bytes": 3107,
+      "sha256": "7c018a4e17956659f328e10a11a241be423ef2b2b31afd1ca4b594e7593d2fea",
+      "git_blob": "d075bf40ec289ea8c62b98d725d1fbfe92f0774c",
+      "lines": 111,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r006"
+      ],
+      "read_ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "semantic_note": "六个旧memory类型回归定义：canonical snapshot、无authority、后续revision predecessor、citation身份唯一、固定golden兼容及重复record拒绝。",
+      "limitations": [
+        "未执行测试或研究hash数学性质。"
+      ],
+      "references": [
+        {
+          "start": 28,
+          "end": 52,
+          "reason": "人工memory记录与snapshot顺序稳定、authority-free。"
+        },
+        {
+          "start": 54,
+          "end": 111,
+          "reason": "修订/引用/重复约束及既有golden接口兼容。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-cognitive-types/src/lib_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/memory_inventory_v14_tests.rs",
+      "bytes": 3507,
+      "sha256": "3163f7aac57a209b8eafc4ee4430565c6181b14d62258e76a7060250b1fd006d",
+      "git_blob": "e48044f6bd8568ee20165201620efc29fc84aefe",
+      "lines": 96,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r007"
+      ],
+      "read_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "semantic_note": "两项V14正常fallback合同回归定义。显式SourceEvidence可携semantic/procedure和bounded interpreter结果，无cell artifacts；旧V1仍要求参数artifact，不能借fallback自称ModelPrediction。",
+      "limitations": [
+        "未执行interpreter/JSON测试；没有新模型分数或parameterartifact。"
+      ],
+      "references": [
+        {
+          "start": 6,
+          "end": 70,
+          "reason": "人工源证据的三类operation往返；V1、ModelPrediction或虚构cell artifact声明必须拒绝。"
+        },
+        {
+          "start": 72,
+          "end": 96,
+          "reason": "typed policy仍有效；Abstain必须Null/空source/None prediction，不暴露partial evidence。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-cognitive-types/src/memory_inventory_v14_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/memory_inventory_values_tests.rs",
+      "bytes": 3802,
+      "sha256": "936734cb6b72f7b8595dbd3c52035e0c5bc21a1e9062ad9beddbe5e0fc8e6c02",
+      "git_blob": "2008770ae6061b110b3de2745493ebef37bf4857",
+      "lines": 136,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r008"
+      ],
+      "read_ranges": [
+        [
+          1,
+          136
+        ]
+      ],
+      "semantic_note": "三个小型确定整数程序/typed value回归定义，核负数floor halve、pack0、Stop消耗预算、BudgetStop/MissingStop不返回值、固定4opcode和typed字段。",
+      "limitations": [
+        "未执行程序、测试或数值实验。"
+      ],
+      "references": [
+        {
+          "start": 3,
+          "end": 45,
+          "reason": "-3 halve为-2与pack0精确trace fixture。"
+        },
+        {
+          "start": 47,
+          "end": 108,
+          "reason": "Stop需第四步，预算用尽只留trace无值；未Stop同样无值。"
+        },
+        {
+          "start": 110,
+          "end": 136,
+          "reason": "旧profile/多余字段/错误程序长度与无hold值合同保持。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-cognitive-types/src/memory_inventory_values_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-compiled-use/examples/compiled_use_runner.rs",
+      "bytes": 1833,
+      "sha256": "16c79cc845ee9079b423d6da08ca06628d6b24990f0b92552555ee3d57034b63",
+      "git_blob": "6ad2b3750063ea1b340aac3108a235a6bc36a9a5",
+      "lines": 51,
+      "class": "example_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r009"
+      ],
+      "read_ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "semantic_note": "51行本地proposal-only smoke示例，手工click参数经verifier/queue后交给DenyByDefaultSandbox，预期NotConfigured而非执行点击。",
+      "limitations": [
+        "未运行示例/GUI/工具或授予任何capability。"
+      ],
+      "references": [
+        {
+          "start": 1,
+          "end": 5,
+          "reason": "作者明确未来product需独立sandbox实现和capability grant。"
+        },
+        {
+          "start": 18,
+          "end": 51,
+          "reason": "手工grant/frame与本地队列，只有默认拒绝才返回示例Ok。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-compiled-use/examples/compiled_use_runner.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-compiled-use/src/action.rs",
+      "bytes": 13021,
+      "sha256": "e5d7c0dde645d12f4ff9e885d4c39434b57e482003a8568af3466050e00dbfe8",
+      "git_blob": "561a353c2d765c7355858143c1448d552c46bac4",
+      "lines": 389,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r010",
+        "b31r011",
+        "b31r012"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          332
+        ],
+        [
+          333,
+          389
+        ]
+      ],
+      "semantic_note": "固定256字节、版本1的五类typed UI action数据ABI。编码/解码核显式形状、长度、UTF8、geometry、canonical padding及既有digest绑定；帧中没有代码或指针。",
+      "limitations": [
+        "未执行decoder/工具/测试或密码分析。",
+        "能力grant来源与真实sandbox消费须由owner外部合同提供，不能在此自行授权。"
+      ],
+      "references": [
+        {
+          "start": 8,
+          "end": 85,
+          "reason": "ABI常量、五个action/capability位与well-formed grant数据合同。"
+        },
+        {
+          "start": 87,
+          "end": 239,
+          "reason": "action参数对称encode/decode，text非空且≤160字节、capture面积有界，普通整数/UTF8数据。"
+        },
+        {
+          "start": 241,
+          "end": 343,
+          "reason": "generation/sequence非零、固定frame字段与长度、padding和一致性检查。"
+        },
+        {
+          "start": 346,
+          "end": 389,
+          "reason": "既有Digest32调用域与typed错误；不研究hash弱点。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-compiled-use/src/action.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-compiled-use/src/lib.rs",
+      "bytes": 10322,
+      "sha256": "f2a95c611893cbe576a31cf3fa33c4a47e7713726defc40c5c86eacca99439fe",
+      "git_blob": "55063afc0621cd48470d570c96d00f51eff799a2",
+      "lines": 303,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r013",
+        "b31r014"
+      ],
+      "read_ranges": [
+        [
+          1,
+          176
+        ],
+        [
+          177,
+          303
+        ]
+      ],
+      "semantic_note": "完整proposal-only数据平面scaffold：最多64个有序typed action提案，authority DENY_ALL；队列1024上限，push/batch先完整校验/checked_add再提交；pop以旧verifier与owner fresh verifier共同核对，拒绝保留head。实际sandbox只有NotConfigured默认实现。",
+      "limitations": [
+        "只静态审阅功能与错误原子性，不实现权限绕过或运行OS操作。"
+      ],
+      "references": [
+        {
+          "start": 1,
+          "end": 9,
+          "reason": "作者明确无机器码、可执行内存、OS/browser调用；forbid unsafe。"
+        },
+        {
+          "start": 32,
+          "end": 145,
+          "reason": "提案必须连续sequence并无authority，VerifiedAction内部字段私有；control plane须提供当前grant。"
+        },
+        {
+          "start": 147,
+          "end": 218,
+          "reason": "SharedMemoryQueue只是进程私有VecDeque fixed frames，非已实现OS共享内存；batch错误保持队列和next sequence。"
+        },
+        {
+          "start": 220,
+          "end": 265,
+          "reason": "owner fresh mask与旧mask都要允许、generation/digest一致；不替代sandbox final-use授权。"
+        },
+        {
+          "start": 267,
+          "end": 303,
+          "reason": "仅trait边界和DenyByDefaultSandbox；tests在cfg(test)下接入。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-compiled-use/src/lib.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-compiled-use/src/tests.rs",
+      "bytes": 7985,
+      "sha256": "ce550432cb93fe6d91690b05b94618d47226fd2a3cfd2f9bcc8e767f6bcdce98",
+      "git_blob": "9518578fc561023614fb449b153214bc5d4207c8",
+      "lines": 264,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r015",
+        "b31r016"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          264
+        ]
+      ],
+      "semantic_note": "11个纯typed正常功能回归定义，核固定ABI往返、容量/sequence、拒绝不移除head、fresh与旧grant交集、batch全有全无、overflow保状态、proposal-only与默认sandbox拒绝。",
+      "limitations": [
+        "未执行codec/测试/GUI或任何攻击流程。"
+      ],
+      "references": [
+        {
+          "start": 32,
+          "end": 151,
+          "reason": "排队顺序、错误保head与当前/旧grant共同约束。"
+        },
+        {
+          "start": 153,
+          "end": 202,
+          "reason": "晚失败、容量、空/过大batch与sequencechecked_add均不改变已有prefix。"
+        },
+        {
+          "start": 204,
+          "end": 264,
+          "reason": "既有typed参数/帧一致性、proposal无authority，sandbox NotConfigured。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-compiled-use/src/tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/examples/cart_closed_loop.rs",
+      "bytes": 3072,
+      "sha256": "62ef7afb16f32fbf8f1bd11e396b9a9d6a31218612ce28def4832c8c25a813bf",
+      "git_blob": "f94bee6d273caf8819ebd4ffcbdb994845db27a2",
+      "lines": 81,
+      "class": "example_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r017"
+      ],
+      "read_ranges": [
+        [
+          1,
+          81
+        ]
+      ],
+      "semantic_note": "81行有界software-in-loop示例，默认1000/上限10000步，synthetic direct state→固定cart controller→typed simulator dispatch→CSV状态trace。源明确不宣称wall-clock/HIL/物理安全或learning efficacy。",
+      "limitations": [
+        "未执行仿真/CSV/科学计算；source中的1000步不是本轮结果。"
+      ],
+      "references": [
+        {
+          "start": 1,
+          "end": 2,
+          "reason": "软件仿真范围的显式限定。"
+        },
+        {
+          "start": 23,
+          "end": 53,
+          "reason": "步数边界、synthetic profile/initial state、controller构造。"
+        },
+        {
+          "start": 54,
+          "end": 81,
+          "reason": "每步typed sensor/command/dispatch，authority DENY_ALL，打印终态观测摘要并flush。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-control-plane/examples/cart_closed_loop.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_tests.rs",
+      "bytes": 13913,
+      "sha256": "1559159450849826b7209cdc48d9ef0c92a1635392dad9058e2f61830c54f0fb",
+      "git_blob": "701ab61ee96ab1ae58767ccdd40bd20b6a5fb6a9",
+      "lines": 452,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r018",
+        "b31r019",
+        "b31r020"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          360
+        ],
+        [
+          361,
+          452
+        ]
+      ],
+      "semantic_note": "11个synthetic cart回归定义，核显式Euler Q24 golden对照、量化刹停与有理参考差异、命令绑定、校准/代次/时序、饱和与stop latch、正常错误原子性及本地reflex特例。",
+      "limitations": [
+        "未执行仿真、测试或故障复现，不作物理系统安全保证。"
+      ],
+      "references": [
+        {
+          "start": 19,
+          "end": 95,
+          "reason": "1000步预期与f64参考；明确量化brake需51步、有理Euler50步，未把二者混为exact相等。"
+        },
+        {
+          "start": 97,
+          "end": 314,
+          "reason": "拒绝的外部command/controller请求不改状态，valid emergency保持latch。"
+        },
+        {
+          "start": 316,
+          "end": 389,
+          "reason": "外部dispatch和每个binding字段校验，错误保plant；只审正常typed功能。"
+        },
+        {
+          "start": 391,
+          "end": 452,
+          "reason": "外部tick overflow原子拒绝，本地emergency reflex仍latch是显式不同合同；成功brake不能被tracking解除。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-control-plane/src/embodiment/cart_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/timing_tests.rs",
+      "bytes": 1269,
+      "sha256": "abd8e851b31e00debef83c594c4574298445a60e7a02a1d1693e7efe14d5867f",
+      "git_blob": "58531ff3e113f7e2905ae43c47403cd6ba3763da",
+      "lines": 51,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r021"
+      ],
+      "read_ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "semantic_note": "两个纯整数固定优先级响应时间回归定义，包含blocking/higher-priority interference和u128大的deadline miss报告。",
+      "limitations": [
+        "未执行计算或计时测试。"
+      ],
+      "references": [
+        {
+          "start": 3,
+          "end": 34,
+          "reason": "人工task表预期300/2700ns与deadline2500ns拒绝。"
+        },
+        {
+          "start": 36,
+          "end": 51,
+          "reason": "两个u64MAX之和由u128报告，非runtime采样。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-control-plane/src/embodiment/timing_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_extension_lifecycle_tests.rs",
+      "bytes": 16462,
+      "sha256": "d7678ff33c52af486319829cd648747d3681c7ffd6c09ba05630b5634a991b65",
+      "git_blob": "32f54e14972694e1fa756767a4de72e85cbcabc1",
+      "lines": 511,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r131",
+        "b31r132",
+        "b31r133",
+        "b31r134",
+        "b31r024"
+      ],
+      "read_ranges": [
+        [
+          1,
+          102
+        ],
+        [
+          103,
+          180
+        ],
+        [
+          181,
+          268
+        ],
+        [
+          269,
+          346
+        ],
+        [
+          347,
+          511
+        ]
+      ],
+      "semantic_note": "7个in-process组件生命周期回归定义：同一reviewed factory registry添加/替换/退出第41个read-only组件，回调故障隔离、旧generation拒绝、候选构造失败保留原服务，以及owner snapshot/migrate/rollback的不确定状态保留。",
+      "limitations": [
+        "只读源，未执行测试。",
+        "原脚本明确不是production activation或durable recovery声明。"
+      ],
+      "references": [
+        {
+          "start": 1,
+          "end": 89,
+          "reason": "文件明确仅进程内执行，40/41节点同一process/host，不是sandbox或持久恢复证明。"
+        },
+        {
+          "start": 262,
+          "end": 369,
+          "reason": "真实字节reverse/uppercase回调和129次代次变更；工厂/启动失败不替换，图/实现身份/代次校验先于工厂。"
+        },
+        {
+          "start": 371,
+          "end": 410,
+          "reason": "旧stop panic阻止cutover，Drop不再次调用已失败stop。"
+        },
+        {
+          "start": 412,
+          "end": 511,
+          "reason": "迁移失败后仅成功rollback才恢复前代；snapshot或rollback不确定则全体quarantine，不能借普通dispatch恢复。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-control-plane/src/organ_extension_lifecycle_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_graph_tests.rs",
+      "bytes": 5023,
+      "sha256": "521d50560496fa94b0a63617bf518e00b903a39b4812ac46bb673527075c82bf",
+      "git_blob": "32a4b3ee8e38299e9cf1efc1fc3d31137ddc9181",
+      "lines": 140,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r025"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ]
+      ],
+      "semantic_note": "4个小图fixture回归定义，分别验证initialization、runtime feedback、fallback和failure-domain的独立不变量；含typed port、scope收缩、中央认知不成为同步本地安全依赖及generation匹配。",
+      "limitations": [
+        "未执行测试或尝试绕过图准入。"
+      ],
+      "references": [
+        {
+          "start": 17,
+          "end": 74,
+          "reason": "3节点和固定evidence摘要构造，feedback的稳定性/扰动字段是fixture身份，不是实际稳定性计算。"
+        },
+        {
+          "start": 76,
+          "end": 140,
+          "reason": "四种图关系的环/端口/代次/回退及profile绑定校验保持分离。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-control-plane/src/organ_graph_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_hierarchy_tests.rs",
+      "bytes": 29016,
+      "sha256": "db6ee5e2c32e8203a14f590c5d6a4fae08663389f574db420f8fc6a5542bc744",
+      "git_blob": "5299a81b53d8f98206fb44c2e81f3b33eeeed809",
+      "lines": 825,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r026",
+        "b31r027",
+        "b31r028",
+        "b31r029",
+        "b31r030"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          356
+        ],
+        [
+          357,
+          534
+        ],
+        [
+          535,
+          685
+        ],
+        [
+          686,
+          825
+        ]
+      ],
+      "semantic_note": "16个CNS层级运行合同回归定义，编译图准入后构造明确catalog、system/organ/driver路由，实际marker字节回调，验证声明顺序规范化、替换/退出后的旧route失效及失败cleanup和inactive-only恢复。",
+      "limitations": [
+        "全部只读，16个回归没有在本批运行。",
+        "DENY_ALL回调不证明生产多模态质量、云端可用性或全局NDU求解。"
+      ],
+      "references": [
+        {
+          "start": 84,
+          "end": 113,
+          "reason": "固定V2图编码/准入和独立catalog生成host，非仅snapshot provenance。"
+        },
+        {
+          "start": 235,
+          "end": 486,
+          "reason": "启动顺序、双target输出、route全部层级绑定、独立driver/manifest、partial failure保留quarantine，拒绝直接fallback。"
+        },
+        {
+          "start": 553,
+          "end": 696,
+          "reason": "正常read-only generation替换和候选start失败保留前代route与回调状态。"
+        },
+        {
+          "start": 698,
+          "end": 825,
+          "reason": "前代stop失败保留身份但禁dispatch；already-started候选不作successor；普通replace与显式inactive recovery区分。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-control-plane/src/organ_hierarchy_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_registry_lifecycle_tests.rs",
+      "bytes": 19773,
+      "sha256": "9f74ea5f3db27a80e0b5ffa7b6bd2c27b261168acd9df4a4ecd07eef7b7b9700",
+      "git_blob": "5763fe1e7040cebeb297e20f962f1e85b51241c2",
+      "lines": 608,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r031",
+        "b31r032",
+        "b31r033",
+        "b31r034"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          351
+        ],
+        [
+          352,
+          527
+        ],
+        [
+          528,
+          608
+        ]
+      ],
+      "semantic_note": "9个compiled-in read-only registry生命周期回归定义，精确计数工厂/Drop/stop调用，健康40→41组件替换及清理双故障保全；显式保留既有owner migration路径panic兼容语义。",
+      "limitations": [
+        "只读源码，没有运行panic注入/回归或修改生命周期规则。"
+      ],
+      "references": [
+        {
+          "start": 1,
+          "end": 23,
+          "reason": "声明不资格化owner migration、durable recovery或production activation，thread-local探针仅测试观察。"
+        },
+        {
+          "start": 296,
+          "end": 501,
+          "reason": "正常替换及故障时原代次/状态保留；未准入图与quarantined前代不会调用候选工厂；stop不重试。"
+        },
+        {
+          "start": 537,
+          "end": 577,
+          "reason": "原owner路径start panic仍向上传播；snapshot一次、migrate/rollback零，原serving host保持，不能概括为所有路径都捕获panic。"
+        },
+        {
+          "start": 579,
+          "end": 608,
+          "reason": "旧stop与新cleanup错误同时返回且各stop只一次，失败后dispatch拒绝。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-control-plane/src/organ_registry_lifecycle_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_registry_tests.rs",
+      "bytes": 6902,
+      "sha256": "cc0ba6d268c92dafa9e4ca5d75749d181a26c682515613db66efc70d73b90ce9",
+      "git_blob": "d0379e41674eace845650969564f4ac184650b31",
+      "lines": 221,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r035",
+        "b31r036"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          221
+        ]
+      ],
+      "semantic_note": "5个registry选择/绑定回归定义，superset只实例化选定handler，同一reviewed driver可创建不同organ实例，每项绑定与身份完整验证后才调用factory。",
+      "limitations": [
+        "普通接口静态核验；未执行测试、不评估密码学强度。"
+      ],
+      "references": [
+        {
+          "start": 61,
+          "end": 117,
+          "reason": "测试handler固定返回[1]，工厂身份来自显式fixture。"
+        },
+        {
+          "start": 119,
+          "end": 221,
+          "reason": "覆盖选中集、重复/未知绑定、handler身份漂移、共享实现与逐绑定实现摘要一致性。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-control-plane/src/organ_registry_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_wire_tests.rs",
+      "bytes": 16461,
+      "sha256": "db7e73ab24070776d162e2e02ef2f569b722510763fc11b9cd0e15f1e655e9fb",
+      "git_blob": "fe54df27024b1a7de858b1905598621fc77d9bb7",
+      "lines": 454,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r037",
+        "b31r038",
+        "b31r039"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          345
+        ],
+        [
+          346,
+          454
+        ]
+      ],
+      "semantic_note": "9个V2 compiled-body wire/host互操作回归定义：完整图往返后可构造真实进程内host，仍需独立manifest、placement、protocol registry及逐字段投影相等，所有delivery DENY_ALL。",
+      "limitations": [
+        "只静态阅读全文；没有运行decoder、异常输入、hash强度分析或本批测试。"
+      ],
+      "references": [
+        {
+          "start": 29,
+          "end": 121,
+          "reason": "固定fixture evidence明确无physical qualification，BodyGraph来源摘要与完整graph摘要分开。"
+        },
+        {
+          "start": 162,
+          "end": 207,
+          "reason": "roundtrip→registered host→start→大写字节回调，未准入前无callbacks。"
+        },
+        {
+          "start": 209,
+          "end": 412,
+          "reason": "现有防御性parser/投影/placement/manifest回归；只核普通绑定与完整性接口，不运行异常输入或开展密码分析。"
+        },
+        {
+          "start": 414,
+          "end": 454,
+          "reason": "canonical protocol registry admission与profile版本必须在host构造前一致。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-control-plane/src/organ_wire_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/scope_lane_wal_tests.rs",
+      "bytes": 10861,
+      "sha256": "6c48e9d449c8337dde77e575cedf439dfa04457cd18232cefc4b0c49ab92c735",
+      "git_blob": "2607bbb6966c41e3baf33d01f5163e9459563b2a",
+      "lines": 288,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r040",
+        "b31r041"
+      ],
+      "read_ranges": [
+        [
+          1,
+          162
+        ],
+        [
+          163,
+          288
+        ]
+      ],
+      "semantic_note": "9个scope lane内存/文件WAL回归定义：独立scope sequence、owner和generation fence、幂等receipt、完整frame回放、torn-tail修复及poisoned writer只能冷开恢复；Unix文件属性另有条件测试。",
+      "limitations": [
+        "只读既有回归源码；未运行文件故障流程或密码学分析。"
+      ],
+      "references": [
+        {
+          "start": 31,
+          "end": 103,
+          "reason": "scope owner envelope和数据完整性往返，重复receipt不追加物理frame。"
+        },
+        {
+          "start": 105,
+          "end": 217,
+          "reason": "正常中断写恢复与64条双scope回放，poisoned句柄连旧重复也不能ack，必须重新open验证。"
+        },
+        {
+          "start": 219,
+          "end": 288,
+          "reason": "现有Unix普通文件/权限合同和torn-tail后续append保留前驱，不把未提交尾部当成功。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-control-plane/src/scope_lane_wal_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/tests/runtime_retirement_dependencies.rs",
+      "bytes": 6693,
+      "sha256": "5437616febf29d4c34d93336feaa352dd681198b6362cb9e2757b7bf3d47c4b9",
+      "git_blob": "f05f2e0dc0e161124a504695fc7c6932fcb1e1c0",
+      "lines": 176,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r042",
+        "b31r043"
+      ],
+      "read_ranges": [
+        [
+          1,
+          154
+        ],
+        [
+          155,
+          176
+        ]
+      ],
+      "semantic_note": "4个public API依赖退休回归定义，active/quarantined/draining的已选择consumer都保留provider reservation，finish阶段重新检查drain期间新consumer；未选择candidate不永久阻塞。",
+      "limitations": [
+        "仅源码审阅，未执行回归或部署组件。"
+      ],
+      "references": [
+        {
+          "start": 1,
+          "end": 65,
+          "reason": "fixture promotion witness只驱动状态机，文件明确不是部署或独立授权证据。"
+        },
+        {
+          "start": 67,
+          "end": 140,
+          "reason": "begin与finish均防止仍使用provider的已选consumer被提前解除；registry不是完整host dependency admission evaluator。"
+        },
+        {
+          "start": 142,
+          "end": 176,
+          "reason": "unselected candidate不pin provider，self dependency拒绝不消耗generation identity。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-control-plane/tests/runtime_retirement_dependencies.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/examples/intuition_authenticated_fast_gate.rs",
+      "bytes": 14256,
+      "sha256": "997e81f2dd36c23cdd4b04d4a7d5b43d5502546f9a142617875c1ecc8ceb3d3b",
+      "git_blob": "d9b1f75424a131b73a89cd88e506f6377777de62",
+      "lines": 374,
+      "class": "example_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r044",
+        "b31r045",
+        "b31r046"
+      ],
+      "read_ranges": [
+        [
+          1,
+          147
+        ],
+        [
+          148,
+          312
+        ],
+        [
+          313,
+          374
+        ]
+      ],
+      "semantic_note": "本地authenticated intuition资格路径的计时示例：固定候选1/16/64/128，每组16 warmup和200样本，准入/签名证据核验后报告延迟与吞吐；源码自限fixture、无production authority。",
+      "limitations": [
+        "未运行示例、签名或benchmark；未测延迟与吞吐。",
+        "示例名称中的authenticated/learned不能转述成真实模型训练或生产资格已过。"
+      ],
+      "references": [
+        {
+          "start": 1,
+          "end": 44,
+          "reason": "局部qualification fixture，50ms p99与20/s吞吐是示例断言配置，不是本批实测。"
+        },
+        {
+          "start": 91,
+          "end": 192,
+          "reason": "utility由index+1手工赋值；learned scorer/model/feature/schema均为固定摘要与commitment，没有模型加载或forward。"
+        },
+        {
+          "start": 195,
+          "end": 303,
+          "reason": "固定测试身份通过既有Ed25519库构造三个角色的证据，属于正常签名接口集成，不是密码学分析。"
+        },
+        {
+          "start": 306,
+          "end": 374,
+          "reason": "定长菜单计时只覆盖认证decision调用，模型训练/编码成本不在此路径。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-intelligence/examples/intuition_authenticated_fast_gate.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-intuition/examples/fast_gate.rs",
+      "bytes": 11396,
+      "sha256": "3b28ac5e0c5b7da40cccaa946dd924bf79b7d15ae0a550ddb20e54e9b344b183",
+      "git_blob": "b4afc347705666ad795910e1c4d98b10dba95086",
+      "lines": 311,
+      "class": "example_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r047",
+        "b31r048"
+      ],
+      "read_ranges": [
+        [
+          1,
+          175
+        ],
+        [
+          176,
+          311
+        ]
+      ],
+      "semantic_note": "4档固定候选规模的校准决策microbenchmark示例，计时/累计分配只包围decide_calibrated_v3；100 warmup，实际采样2,000/1,000/500/300次。源码使用手工utility与静态scorer合同。",
+      "limitations": [
+        "只读未运行benchmark；没有任何本批实测分配或性能结论。"
+      ],
+      "references": [
+        {
+          "start": 27,
+          "end": 105,
+          "reason": "allocator仅记录alloc/realloc累计请求次数和bytes，非live/peak内存；四档门槛是配置。"
+        },
+        {
+          "start": 117,
+          "end": 202,
+          "reason": "request clone在计时及allocation快照前；throughput由决策调用延迟总和反推，非包含生成/编码/clone的端到端吞吐。"
+        },
+        {
+          "start": 204,
+          "end": 311,
+          "reason": "candidate utility按index固定，model_digest和calibration/OOD均fixture，未调用encoder、head或训练。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-intuition/examples/fast_gate.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-native-gateway/src/organ_request_tests.rs",
+      "bytes": 2299,
+      "sha256": "f36f452ab1c29a86abf9c2754c34a4138e2aba4b978c180fb1ed3c0d78cb1b2b",
+      "git_blob": "48740c3c5ffc613b886ac2222d52d4fcc9a89fdd",
+      "lines": 63,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r049"
+      ],
+      "read_ranges": [
+        [
+          1,
+          63
+        ]
+      ],
+      "semantic_note": "1个loopback HTTP public路径回归定义：/api/hepta/runtime请求实际调用只读status organ一次，返回typed adapter状态与默认authority。",
+      "limitations": [
+        "未运行HTTP测试或打开网络端口。"
+      ],
+      "references": [
+        {
+          "start": 11,
+          "end": 29,
+          "reason": "观察型RuntimeStateAdapter返回固定test-only版本/代次，AtomicUsize记录调用。"
+        },
+        {
+          "start": 31,
+          "end": 63,
+          "reason": "真实本地socket请求和有界response读取，断言HTTP framing、JSON状态与默认authority相等。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-native-gateway/src/organ_request_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/destination_dedupe.rs",
+      "bytes": 12020,
+      "sha256": "bbbacef3d9a341d6800df327a8c93355c26e9daf4cf788b626ff1b76d025d53c",
+      "git_blob": "96ccaa23824ad352b19aada375e0a3d326983b32",
+      "lines": 323,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r051",
+        "b31r052",
+        "b31r053"
+      ],
+      "read_ranges": [
+        [
+          1,
+          159
+        ],
+        [
+          160,
+          317
+        ],
+        [
+          318,
+          323
+        ]
+      ],
+      "semantic_note": "目标端SQLite事务去重实现：standalone或owner已迁移pool，BEGIN IMMEDIATE串行判断完整semantic identity；domain SQL使用同transaction，receipt与domain变更原子commit/rollback；每次observe/read重新核语义。",
+      "limitations": [
+        "未执行SQL、migration或测试。",
+        "DestinationApplyStart::Apply的disposition枚举不能单独视作已commit证据；需完整commit receipt。"
+      ],
+      "references": [
+        {
+          "start": 27,
+          "end": 55,
+          "reason": "product owner负责精确schema迁移，组件只验证table存在与quick_check；standalone不是默认产品安装。"
+        },
+        {
+          "start": 65,
+          "end": 148,
+          "reason": "duplicate完整绑定后AlreadyApplied，查询identity变化Conflict，容量按全部dedupe行保守限制。"
+        },
+        {
+          "start": 165,
+          "end": 234,
+          "reason": "DestinationApplyTransaction仅在成功commit后返回durable receipt；调用者必须把domain写放进同一事务。"
+        },
+        {
+          "start": 236,
+          "end": 315,
+          "reason": "quick_check不代替语义验证，decode重验identity/semantic/outcome及时间转换。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/destination_dedupe.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/destination_dedupe_tests.rs",
+      "bytes": 4146,
+      "sha256": "d0697e57a6dc6f0651219e980495b8246a377d27e99273a492f3f7c81f64641e",
+      "git_blob": "26ae0de39fa2525c11f514a4e30cd65125df0fdd",
+      "lines": 115,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r050"
+      ],
+      "read_ranges": [
+        [
+          1,
+          115
+        ]
+      ],
+      "semantic_note": "3个destination dedupe正常数据库合同回归定义：domain行与去重receipt同事务commit，rollback两者一并撤销，重复identity直接AlreadyApplied，payload语义变化返回Conflict。",
+      "limitations": [
+        "仅阅源码，未执行SQLite或回归。"
+      ],
+      "references": [
+        {
+          "start": 19,
+          "end": 56,
+          "reason": "domain SQL使用apply暴露的同一transaction，commit后重复不会增加domain行。"
+        },
+        {
+          "start": 58,
+          "end": 92,
+          "reason": "显式rollback后domain零行，后续同identity可重新Apply。"
+        },
+        {
+          "start": 94,
+          "end": 115,
+          "reason": "已应用operation的payload变更不能当相同请求重放。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/destination_dedupe_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/dispatcher.rs",
+      "bytes": 3121,
+      "sha256": "f4813a5abf71472afb0df9d0632c5f10aaa217e973ea66468c2abdd8252e91d3",
+      "git_blob": "e37f0ba6bc49f058b9e4a03c18fd064aab2a32ac",
+      "lines": 98,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r054"
+      ],
+      "read_ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "semantic_note": "98行有界source dispatcher封装，batch逐项claim，具体grant解析和effect adapter仍由host提供；dispatch前核destination/worker/owner generation，再调用store final-use授权与执行状态机。",
+      "limitations": [
+        "只读源码；未运行claims、授权、effect或测试。"
+      ],
+      "references": [
+        {
+          "start": 15,
+          "end": 47,
+          "reason": "只负责轮询、fencing和持久状态，构造核batch范围，effect/grant依赖外部host。"
+        },
+        {
+          "start": 57,
+          "end": 75,
+          "reason": "逐次claim有单独持久操作，整batch并非一个事务；错误传播和已取得lease行为须结合store恢复合同理解。"
+        },
+        {
+          "start": 77,
+          "end": 98,
+          "reason": "精确claim匹配后执行final-use授权，不新增权限或绕过store状态。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/dispatcher.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_clock_tests.rs",
+      "bytes": 5969,
+      "sha256": "3bf460a71541c8fc7125e73c2fc5788b4cc0b0b59e1c1653e3f2532d6387d239",
+      "git_blob": "61e35cc44285cf80fd4b121564d9c602c7e4d305",
+      "lines": 173,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r055"
+      ],
+      "read_ranges": [
+        [
+          1,
+          173
+        ]
+      ],
+      "semantic_note": "4个数据库writer排队与时钟回归定义，claim/精确claim/dispatch在取得写锁后重新取当前时钟；真实future durable frontier仍拒绝ClockRollback，等待期间过期lease不进入dispatch。",
+      "limitations": [
+        "仅静态阅读全文，未执行sleep、SQL、授权或测试。"
+      ],
+      "references": [
+        {
+          "start": 6,
+          "end": 82,
+          "reason": "先确认future pending，再提交前序writer更新，检查新claim到期时间根据取得锁后的clock计算。"
+        },
+        {
+          "start": 84,
+          "end": 121,
+          "reason": "未来持久frontier仍被两种claim入口拒绝，不以排队时钟修正放宽rollback边界。"
+        },
+        {
+          "start": 123,
+          "end": 173,
+          "reason": "Unix final-use授权排队至lease过期，返回StaleLease且operation保持Prepared。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/durable_clock_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_model.rs",
+      "bytes": 11631,
+      "sha256": "f26394387243b5578bff328ec41ce4deeaa7a9bdc72e4303a07a9497dc889609",
+      "git_blob": "e7b2eb76abc79cc3e2a8ee7ae08f84e07b094a94",
+      "lines": 365,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r056",
+        "b31r057",
+        "b31r058"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          360
+        ],
+        [
+          361,
+          365
+        ]
+      ],
+      "semantic_note": "durable operation/outbox与目标端receipt的类型合同。逻辑semantic identity刻意排除writer generation；generation/fence约束当前owner。DispatchEffect只有明确NotDispatched允许自动重试，Indeterminate保持独立。",
+      "limitations": [
+        "只读类型与标准摘要接口，未执行或分析密码学算法。"
+      ],
+      "references": [
+        {
+          "start": 12,
+          "end": 68,
+          "reason": "固定容量、attempt/lease/batch界；intent完整语义与final-use绑定分开generation fence。"
+        },
+        {
+          "start": 77,
+          "end": 211,
+          "reason": "operation和outbox状态不同，terminal操作只含Applied/NotApplied/Quarantined，lease剩余时间仅saturating观察。"
+        },
+        {
+          "start": 214,
+          "end": 303,
+          "reason": "effect三分类、observer证据、backlog及destination receipt，不把dispatch ack自动称Applied。"
+        },
+        {
+          "start": 305,
+          "end": 365,
+          "reason": "错误类型保留ClockRollback、StaleGeneration、StaleLease、Authority、Corrupt与Unavailable边界。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/durable_model.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_store.rs",
+      "bytes": 68852,
+      "sha256": "9d3a6a0175faff981686edc3382656d5fd39a2d6a6b3b1df9ae598d98700b5da",
+      "git_blob": "b26176f600d761225c4f592c4b77c1398baddecf",
+      "lines": 1775,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r063",
+        "b31r064",
+        "b31r065",
+        "b31r066",
+        "b31r067",
+        "b31r068",
+        "b31r069",
+        "b31r070",
+        "b31r071",
+        "b31r072",
+        "b31r073",
+        "b31r074"
+      ],
+      "read_ranges": [
+        [
+          1,
+          164
+        ],
+        [
+          165,
+          309
+        ],
+        [
+          310,
+          457
+        ],
+        [
+          458,
+          613
+        ],
+        [
+          614,
+          763
+        ],
+        [
+          764,
+          905
+        ],
+        [
+          906,
+          1054
+        ],
+        [
+          1055,
+          1189
+        ],
+        [
+          1190,
+          1357
+        ],
+        [
+          1358,
+          1523
+        ],
+        [
+          1524,
+          1687
+        ],
+        [
+          1688,
+          1775
+        ]
+      ],
+      "semantic_note": "1,775行source-side durable operation实现：精确迁移准入，prepare/outbox同事务，generation/fence租约，final-use admission先持久dispatching，effect分类、未知恢复、owner接管、observer终态和tombstone GC。",
+      "limitations": [
+        "只读完整源，未执行SQL、effect、grant或测试。",
+        "Prepared的batch已claim后外层错误仍由lease expiry安全重排队，不把丢失局部返回自动说成永久未知或重复副作用。"
+      ],
+      "references": [
+        {
+          "start": 74,
+          "end": 208,
+          "reason": "open检查并恢复过期lease；prepare原子写ledger/outbox，semantic identity重复与tombstone保持。"
+        },
+        {
+          "start": 247,
+          "end": 416,
+          "reason": "claim/renew在写锁后取clock，安全Prepared租约可重领，attempt/lease/fence单调边界。"
+        },
+        {
+          "start": 418,
+          "end": 815,
+          "reason": "消费final-use token并持久dispatching后进入同步effect边界；NotDispatched才回Prepared，ack丢失Indeterminate。"
+        },
+        {
+          "start": 818,
+          "end": 1072,
+          "reason": "终态由当前owner generation的observer证据决定，高代接管不重新发送未决effect。"
+        },
+        {
+          "start": 1074,
+          "end": 1261,
+          "reason": "观察/metrics是多次read，GC保留永久tombstone；destination receipt桥接只显式检查outcome非零，完整identity绑定需单列核查。"
+        },
+        {
+          "start": 1293,
+          "end": 1422,
+          "reason": "恢复对Prepared重排队，对已进入dispatch的租约到期保留Indeterminate；attempt耗尽Quarantined。"
+        },
+        {
+          "start": 1484,
+          "end": 1775,
+          "reason": "typed读取、迁移checksum lineage、FK/quick check及checked整数转换；本批不运行数据库或crypto算法。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/durable_store.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_store_tests.rs",
+      "bytes": 23498,
+      "sha256": "80b0c51ee984c64b9617da8e59d8959f33d9960ba54f98ccb62d7f9a875f877d",
+      "git_blob": "32aaac13781003f10cb81ac144d39b4781143f41",
+      "lines": 678,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r059",
+        "b31r060",
+        "b31r061",
+        "b31r062"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          350
+        ],
+        [
+          351,
+          520
+        ],
+        [
+          521,
+          678
+        ]
+      ],
+      "semantic_note": "13个持久operation状态机回归定义，prepare原子与多writer幂等、未dispatch lease安全接管、admission后崩溃/ack丢失保留Indeterminate、owner高代接管不重放effect、terminal observer与tombstone GC。另显式挂接4个clock子模块测试。",
+      "limitations": [
+        "只读13+4测试的定义，不运行数据库、grant或故障流程。",
+        "不同测试的fixture状态修改不是本批真实运行记录。"
+      ],
+      "references": [
+        {
+          "start": 39,
+          "end": 143,
+          "reason": "prepare后ledger/outbox同持久提交，Prepared租约到期可高代接管，旧claim失效。"
+        },
+        {
+          "start": 200,
+          "end": 420,
+          "reason": "dispatch admission之后的未知不能自动retry，明确terminal observer证据才settle，高代adoption保留unknown并fence旧observer。"
+        },
+        {
+          "start": 422,
+          "end": 590,
+          "reason": "仅NotDispatched可重新排队；GC只删已终态并留tombstone，不清掉未决外部effect。"
+        },
+        {
+          "start": 592,
+          "end": 678,
+          "reason": "migration lineage/损坏和cutoff边界回归，query cutoff可饱和但stored value转换不放宽。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/durable_store_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/error.rs",
+      "bytes": 2838,
+      "sha256": "a00fa9f90b95d18b96161cecafdafbd75e671c12972b43c120608b90163c2029",
+      "git_blob": "9520ec7619ebf7d383dd8f2f265ccdfa88397d10",
+      "lines": 78,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r075"
+      ],
+      "read_ranges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "semantic_note": "内存reference operations的typed error枚举与Display映射，分开binding、authority witness、generation、lease/claim、attempt与terminal错误。",
+      "limitations": [
+        "仅全文静态读取。"
+      ],
+      "references": [
+        {
+          "start": 6,
+          "end": 30,
+          "reason": "错误类型保留正常状态机分支，没有把unknown或stale统一成成功。"
+        },
+        {
+          "start": 32,
+          "end": 78,
+          "reason": "逐类型用户错误文本与std Error，无实际effect或恢复动作。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/error.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/exact_claim.rs",
+      "bytes": 6730,
+      "sha256": "b2daef7a7ddcd50d6c47d20830829a2d8993979c21b36bb02cca7befc515ae87",
+      "git_blob": "45bdf133b7eaabf59a703f18931fbb8df33c0464",
+      "lines": 160,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r077",
+        "b31r078"
+      ],
+      "read_ranges": [
+        [
+          1,
+          137
+        ],
+        [
+          138,
+          160
+        ]
+      ],
+      "semantic_note": "interactive精确scope+operation claim实现，写锁后检查clock与Prepared/Queued/eligible状态，取ledger/outbox generation最大值并递增fence/attempt/revision；不消费其它候选。",
+      "limitations": [
+        "仅静态源码；未执行lease到期流程或SQL。"
+      ],
+      "references": [
+        {
+          "start": 16,
+          "end": 65,
+          "reason": "只对精确row判可领；本入口没有调用recover_expired_leases_tx，非queued直接None。"
+        },
+        {
+          "start": 66,
+          "end": 130,
+          "reason": "owner代次最大值fence、attempt上限和checked lease写入同一事务。"
+        },
+        {
+          "start": 131,
+          "end": 160,
+          "reason": "commit后再读operation形成返回claim，标识及整数解码为typed接口。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/exact_claim.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/exact_claim_tests.rs",
+      "bytes": 3469,
+      "sha256": "908b162f959a5693b841ca9d2e909182ac5dbaa92c1eff416deef74b332a38fe",
+      "git_blob": "6b3e97c32b634e9a5f499f8ff04a7a109eebc511",
+      "lines": 110,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r076"
+      ],
+      "read_ranges": [
+        [
+          1,
+          110
+        ]
+      ],
+      "semantic_note": "2个精确operation claim回归定义，interactive caller只取得请求的row，旧排队项不被消耗；显式recover_expired_leases后高代接管并拒绝较低generation。",
+      "limitations": [
+        "只读测试，未执行sleep或数据库。"
+      ],
+      "references": [
+        {
+          "start": 30,
+          "end": 62,
+          "reason": "exact scope+operation选择保持另一个更早queued任务不变。"
+        },
+        {
+          "start": 64,
+          "end": 110,
+          "reason": "测试先单独调用recover_expired_leases，再测2→3代接管；不能据此声称claim_operation自己恢复过期lease。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/exact_claim_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/fault_tests.rs",
+      "bytes": 13766,
+      "sha256": "8877cf03f6b2cd2f966804f847f2c3036a8c0960e975efc5a84b7c4929383174",
+      "git_blob": "1beb439d5c2a7833cf0824bc97bad8580da0e14d",
+      "lines": 386,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r079",
+        "b31r080",
+        "b31r081"
+      ],
+      "read_ranges": [
+        [
+          1,
+          173
+        ],
+        [
+          174,
+          341
+        ],
+        [
+          342,
+          386
+        ]
+      ],
+      "semantic_note": "持久数据库故障回归源码，1个SQLite容量原子性测试、1个专用child helper、1个三边界进程退出矩阵。原source把prepare/进入effect/transport ack分开，adopt后未决不自动重发。",
+      "limitations": [
+        "未运行测试、子进程、SQL故障或环境变量场景。",
+        "只记录普通工程恢复语义，不提供攻击或漏洞复现。"
+      ],
+      "references": [
+        {
+          "start": 35,
+          "end": 125,
+          "reason": "原测试对每个pool连接配置一致容量上限以观察ledger/outbox同事务完整性；本批不执行。"
+        },
+        {
+          "start": 205,
+          "end": 269,
+          "reason": "child helper仅在专用环境变量存在时走三个固定阶段，effect marker只证明闭包入口。"
+        },
+        {
+          "start": 271,
+          "end": 386,
+          "reason": "parent核实际child退出代码与持久状态，ack仍非terminal applied，succession保持Indeterminate。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/fault_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/ledger.rs",
+      "bytes": 11443,
+      "sha256": "75275320baf2bb9d43ec94174af88f35bb85baacb6dd639606c9c6a88c206931",
+      "git_blob": "e6ed053a86608f30e63c703a6ed6e3cdb049abfd",
+      "lines": 342,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r085",
+        "b31r086"
+      ],
+      "read_ranges": [
+        [
+          1,
+          170
+        ],
+        [
+          171,
+          342
+        ]
+      ],
+      "semantic_note": "342行deterministic内存reference ledger，bounded records、完整intent或legacy key、严格新owner fence、witness准入、dispatch/Indeterminate/terminal转移和精确幂等。每次变更先advance revision再写状态。",
+      "limitations": [
+        "全文静态读，未执行状态转移或测试。"
+      ],
+      "references": [
+        {
+          "start": 17,
+          "end": 116,
+          "reason": "源码明确clone不是持久化测试；prepare和legacy begin的intent差异不混用。"
+        },
+        {
+          "start": 118,
+          "end": 174,
+          "reason": "owner handoff只能严格更高代次且非terminal，authority仍为reference witness。"
+        },
+        {
+          "start": 176,
+          "end": 248,
+          "reason": "dispatch/unknown/terminal证据各有非零与当前owner要求，终态精确重放不追加revision。"
+        },
+        {
+          "start": 318,
+          "end": 338,
+          "reason": "revision overflow返回错误先于业务状态修改。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/ledger.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/ledger_tests.rs",
+      "bytes": 11863,
+      "sha256": "4a61ab9db85937e9971d6b657cb5c973db79bd85aa59c5d2b90e9e06032a00e1",
+      "git_blob": "44938e50337d807b3dbe24890e676e9f65d6ab97",
+      "lines": 390,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r082",
+        "b31r083",
+        "b31r084"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          360
+        ],
+        [
+          361,
+          390
+        ]
+      ],
+      "semantic_note": "10个内存reference ledger回归定义：dispatch不是终态、current fence observer、精确幂等、非零typed摘要与witness字段绑定、容量和revision耗尽时错误原子性。",
+      "limitations": [
+        "未执行回归或密码学分析。"
+      ],
+      "references": [
+        {
+          "start": 67,
+          "end": 193,
+          "reason": "transport状态与terminal observer分离；reference clone只检查状态变化/幂等。"
+        },
+        {
+          "start": 195,
+          "end": 321,
+          "reason": "reference witness完整语义/过期准入及容量边界，非生产认证替代。"
+        },
+        {
+          "start": 323,
+          "end": 390,
+          "reason": "revision上限下所有转移先拒绝，原record完整不变。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/ledger_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/lib.rs",
+      "bytes": 2743,
+      "sha256": "bdea497f60c975ea09db2310ca20c5f194a3f16cf1708d306e3ad68237f45037",
+      "git_blob": "0cbf64b1c0ec7fd1138f0a6671a82eff1d47ebb3",
+      "lines": 73,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r087"
+      ],
+      "read_ranges": [
+        [
+          1,
+          73
+        ]
+      ],
+      "semantic_note": "crate façade显式同时导出durable SQLite与内存reference实现，编译声明包含exact_claim、destination_dedupe、split_receipt_gate等模块，test cfg挂接exact/fault回归。",
+      "limitations": [
+        "未编译或执行crate。"
+      ],
+      "references": [
+        {
+          "start": 1,
+          "end": 23,
+          "reason": "文件文档清楚区分reference和production-oriented SQLite，forbid unsafe_code。"
+        },
+        {
+          "start": 25,
+          "end": 68,
+          "reason": "DurableOperationIntentV1 alias与reference OperationIntentV1分别导出，不可混为同一schema或模型参数。"
+        },
+        {
+          "start": 70,
+          "end": 73,
+          "reason": "exact/fault测试模块在默认test配置接上。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/lib.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/model.rs",
+      "bytes": 13592,
+      "sha256": "d1c01d91d09a3dc7f8a4a8fede07c2f6f6b5666ab14b97578e80ced65f24b57a",
+      "git_blob": "d952060c81eca0d64d7091ebca928c8740c00ed7",
+      "lines": 439,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r088",
+        "b31r089",
+        "b31r090"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          360
+        ],
+        [
+          361,
+          439
+        ]
+      ],
+      "semantic_note": "reference operation的完整typed intent、访问器、语义身份、reference witness和状态enum，含2个内嵌schema回归。原注释明确witness不是credential，生产effect必须用kernel.authority final-use token。",
+      "limitations": [
+        "全文静态读取，0执行。"
+      ],
+      "references": [
+        {
+          "start": 10,
+          "end": 148,
+          "reason": "authority-free intent绑定subject/destination/payload/scope/policy generation/predecessor，不承诺持久存储。"
+        },
+        {
+          "start": 151,
+          "end": 246,
+          "reason": "ReferenceAuthorityWitness仅确定性模型证据，逐字段expiry校验不等于认证生产调用者。"
+        },
+        {
+          "start": 248,
+          "end": 309,
+          "reason": "reference operation record与terminal类别，legacy begin intent=None明确保留。"
+        },
+        {
+          "start": 311,
+          "end": 439,
+          "reason": "固定字段互操作与非零schema回归，未运行或评估密码算法。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/model.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/outbox.rs",
+      "bytes": 15959,
+      "sha256": "6e7693c8f2d2bbad9c85bf8213af6bb45817e081ee84cf31dd7651ef01e24f58",
+      "git_blob": "1f172748e56e2fdffa403b485ec0145af66a99f8",
+      "lines": 444,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r092",
+        "b31r093",
+        "b31r094"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          332
+        ],
+        [
+          333,
+          444
+        ]
+      ],
+      "semantic_note": "444行bounded in-memory reference outbox，完整operation绑定、旧compatibility无限内存lease和新有限lease分别保留；renew需严格延长且当前generation/attempt未过期，ack重放仍核generation/attempt/digest。",
+      "limitations": [
+        "全文只读，无状态执行或测试。"
+      ],
+      "references": [
+        {
+          "start": 14,
+          "end": 139,
+          "reason": "OutboxIntent保留完整operation摘要，enqueue_for_operation拒绝未绑定legacy ledger。"
+        },
+        {
+          "start": 141,
+          "end": 235,
+          "reason": "compatibility claim只为原reference调用者；真实claim同代精确期限幂等，过期不同代需更高generation及attempt上限。"
+        },
+        {
+          "start": 237,
+          "end": 395,
+          "reason": "renew与ack分开时刻/attempt合同，leased ack不能用无clock compatibility捷径。"
+        },
+        {
+          "start": 409,
+          "end": 444,
+          "reason": "legacy内部claim与测试挂接，源码明确无持久性。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/outbox.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/outbox_tests.rs",
+      "bytes": 4285,
+      "sha256": "6e83be649fe7ab42ffe67d8721fec2eea31152744991ae8bac907f68239b6d04",
+      "git_blob": "183884fbb29bd7fa4881292c51fc5f0e83b1053d",
+      "lines": 138,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r091"
+      ],
+      "read_ranges": [
+        [
+          1,
+          138
+        ]
+      ],
+      "semantic_note": "5个内存reference outbox回归定义，claim/ack的generation fence、完整ack幂等、非零输入错误原子性与record容量。",
+      "limitations": [
+        "未执行任何回归。"
+      ],
+      "references": [
+        {
+          "start": 29,
+          "end": 95,
+          "reason": "历史ack重放仍核owner generation和同digest，不放行旧claim。"
+        },
+        {
+          "start": 97,
+          "end": 138,
+          "reason": "非零payload/ack及bounded capacity，错误不改已领取状态。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/outbox_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/split_receipt_gate.rs",
+      "bytes": 6664,
+      "sha256": "770e25bc7cd72304f225810612bfbc0a61b64aa1e47fb3f31eaff494392c661a",
+      "git_blob": "dd248414b569487f3d41d3064fb1bc41ce9ea962",
+      "lines": 201,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r095",
+        "b31r096"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          201
+        ]
+      ],
+      "semantic_note": "6阶段Cell Split内存顺序gate及3个回归，ArtifactLoaded→ChildStateCommitted→ShadowAccepted→FinalUseAuthorized→GenerationFenced→RouteCutover；每次含重放都要求外部verify，再核同operation/generation/receipt。",
+      "limitations": [
+        "未调用gate或外部verify，未执行测试。"
+      ],
+      "references": [
+        {
+          "start": 1,
+          "end": 62,
+          "reason": "源码明确非executor/signer/artifact store/CNS client/durable ledger，metadata本身不是effect证据。"
+        },
+        {
+          "start": 64,
+          "end": 126,
+          "reason": "严格next阶段和精确幂等，外部verify义务由owner承担。"
+        },
+        {
+          "start": 128,
+          "end": 201,
+          "reason": "三个测试verify用固定true/false闭包，只检验顺序/重复/代次合同。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/split_receipt_gate.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/sqlite.rs",
+      "bytes": 1183,
+      "sha256": "e0bdbc9bddfae434fec9368dc79e7a1928afbec297bcb3f6dca6aee4afd63604",
+      "git_blob": "44fcc9b8413a4619fa020f301f7d72a793966e68",
+      "lines": 28,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r097"
+      ],
+      "read_ranges": [
+        [
+          1,
+          28
+        ]
+      ],
+      "semantic_note": "28行SQLite open适配，创建并canonicalize父目录，保留文件名，委托codex_state SqliteConfig的durable evidence pool；将I/O/pool错误映射Unavailable。",
+      "limitations": [
+        "只读，没有建目录、打开数据库或执行项目函数。"
+      ],
+      "references": [
+        {
+          "start": 9,
+          "end": 28,
+          "reason": "只负责路径与既有durable pool接口，不自行创建业务migration/schema或完成模型初始化。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/src/sqlite.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-operations/tests/destination_recovery_binding.rs",
+      "bytes": 14123,
+      "sha256": "3d93741282202bf9540a3f9ce2fcdce68f5e3527953051cb9c13b4450f65e290",
+      "git_blob": "5f2cc76f67d4194bb344cb94e6e4b944c66a5004",
+      "lines": 404,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r098",
+        "b31r099",
+        "b31r100"
+      ],
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          339
+        ],
+        [
+          340,
+          404
+        ]
+      ],
+      "semantic_note": "6个目标端SQLite资格回归加1个ignored child helper，绑定完整destination/scope/payload语义、cold reopen、逐步历史容量和commit前后进程退出。测试doc明确不构成完整Agentd/远端effect/长期模型资格。",
+      "limitations": [
+        "未运行SQL、child、异常数据或benchmark。"
+      ],
+      "references": [
+        {
+          "start": 1,
+          "end": 153,
+          "reason": "实际目标端transaction API的typed观察/重复合同，scope/destination隔离。"
+        },
+        {
+          "start": 155,
+          "end": 276,
+          "reason": "现有语义读取回归与1/16/64/256历史观察；打印性能只是测试设计，不是本批测量。"
+        },
+        {
+          "start": 278,
+          "end": 337,
+          "reason": "parent固定30s child deadline，独立进程commit前后两个场景，ignored helper仅由parent启动。"
+        },
+        {
+          "start": 339,
+          "end": 404,
+          "reason": "after-commit dedupe不重复counter，before-commit domain与receipt一起rollback。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-operations/tests/destination_recovery_binding.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/durability.rs",
+      "bytes": 3307,
+      "sha256": "030bc50c92a12d4f50b4219ca0c90b28a1f9fc6dbfeccf8a49d4a27182a361f6",
+      "git_blob": "02844664d888f0dae4995f68d0c9c9b98327e8aa",
+      "lines": 116,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r101"
+      ],
+      "read_ranges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "semantic_note": "共用文件write/fsync封装，故障注入只在test或显式qualification feature启用且thread-local、one-shot；默认product路径调用真实fs操作。含1个单元回归。",
+      "limitations": [
+        "未调用文件操作、注入或测试。"
+      ],
+      "references": [
+        {
+          "start": 1,
+          "end": 40,
+          "reason": "注入资格范围与真实file write/sync分开。"
+        },
+        {
+          "start": 43,
+          "end": 95,
+          "reason": "RAII清理故障槽，不支持嵌套；默认maybe_fail总Ok但仍实际执行文件操作。"
+        },
+        {
+          "start": 97,
+          "end": 116,
+          "reason": "one-shot回归定义，未运行。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-supervisor/src/durability.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/durable_publish.rs",
+      "bytes": 5678,
+      "sha256": "bac80ab717f5e1ebbdd60d59398afb6d18433d16311c23712a9b1c2fdc11d4ba",
+      "git_blob": "520cd7408475663ef49261cbedfa6b7312edb9d8",
+      "lines": 170,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r102"
+      ],
+      "read_ranges": [
+        [
+          1,
+          170
+        ]
+      ],
+      "semantic_note": "同目录staging原子发布辅助：create_new写入并sync，Unix rename再directory sync，Windows write-through replace；发布前失败清临时件，目录sync失败保持不确定而不报成功。",
+      "limitations": [
+        "只读，未执行unsafe OS调用或文件发布测试。"
+      ],
+      "references": [
+        {
+          "start": 5,
+          "end": 62,
+          "reason": "完整write/sync/rename/dirsync序列和错误语义，不能把rename可见等同durable成功。"
+        },
+        {
+          "start": 64,
+          "end": 137,
+          "reason": "Windows UTF16/path约束与同步OS replace，其他平台Unsupported。"
+        },
+        {
+          "start": 139,
+          "end": 170,
+          "reason": "Windows路径typed边界和rename失败保旧件两个条件回归。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-supervisor/src/durable_publish.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/lease.rs",
+      "bytes": 9236,
+      "sha256": "adedb5770b59862790a4dcdd74f013f9d16de3fddf0d9fce266bb4055ed699b7",
+      "git_blob": "9bbf6dce42af4e74d6e23f6b20c00c23043e8109",
+      "lines": 260,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r105",
+        "b31r106"
+      ],
+      "read_ranges": [
+        [
+          1,
+          170
+        ],
+        [
+          171,
+          260
+        ]
+      ],
+      "semantic_note": "260行agent/Matrix process lease文件合同：bounded JSON、typed lifecycle generation距离，same-directory create_new+hardlink防覆盖发布并sync，删除必须与完整expected identity相等。",
+      "limitations": [
+        "只读源，没有读现实进程/lease或执行文件操作。"
+      ],
+      "references": [
+        {
+          "start": 19,
+          "end": 99,
+          "reason": "ProcessLeaseRemoval单独模块，agent lease读取与当前registry lifecycle校验分层。"
+        },
+        {
+          "start": 101,
+          "end": 154,
+          "reason": "no-replace hardlink发布和严格删除；directory sync失败仍返回错误。"
+        },
+        {
+          "start": 156,
+          "end": 248,
+          "reason": "Matrix lease额外绑定attached generation/binding revision/process incarnation/plane epoch；新写与读取边界需caller配合。"
+        },
+        {
+          "start": 250,
+          "end": 260,
+          "reason": "目录同步在Unix是真实File sync，非Unix本函数no-op，不能统一宣传跨平台同等级耐久性。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-supervisor/src/lease.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/lease_removal.rs",
+      "bytes": 2811,
+      "sha256": "3702a761665c8b674e990368cccb937e7fec9190b0e6bf76e4d0db3ef3df416c",
+      "git_blob": "23e46f3eff2f548882f160a4f37e8dfe08813e5a",
+      "lines": 82,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r104"
+      ],
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "semantic_note": "82行进程lease删除witness，由原per-Agent slot持有完整root+expected identity；只有亲自成功unlink才允许absence上的sync重试，重现文件不删除。",
+      "limitations": [
+        "只读，没有执行文件修改。"
+      ],
+      "references": [
+        {
+          "start": 1,
+          "end": 29,
+          "reason": "内存见证不可从缺失文件重建，不赋予process authority。"
+        },
+        {
+          "start": 41,
+          "end": 77,
+          "reason": "完整root/lease匹配后read，unlink成功先记unlinked再sync，sync失败不伪装ack。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-supervisor/src/lease_removal.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/lease_removal_tests.rs",
+      "bytes": 5651,
+      "sha256": "f0c9d6e3296548eb38d40d92e438334fc164e96fa7fdc3c069d5aa5910d97a73",
+      "git_blob": "3b0885bafb74540e64220d6e530492c635db0d7a",
+      "lines": 171,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r103"
+      ],
+      "read_ranges": [
+        [
+          1,
+          171
+        ]
+      ],
+      "semantic_note": "8个observed-exit lease removal回归定义，unlink后directory sync失败只能由同内存witness重试，初始缺失/全新witness/identity或root变化/重现文件均保持拒绝。",
+      "limitations": [
+        "静态阅测试，没有删除lease、注入fs错误或运行。"
+      ],
+      "references": [
+        {
+          "start": 32,
+          "end": 103,
+          "reason": "成功unlink与sync成功分开，不能由absence重建旧unlink事实；每次重试重新sync。"
+        },
+        {
+          "start": 106,
+          "end": 171,
+          "reason": "changed identity、同identity重建、不同root/代次和格式不完整重建均保留原文件且不再次删除。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-supervisor/src/lease_removal_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/matrix.rs",
+      "bytes": 32068,
+      "sha256": "f30c4bc817b3ebcb4ff53b6bc0a95240129dd8a03be29610266e888599a025e2",
+      "git_blob": "c62c86d2301a49cccdf21dcfb17beaa468cd7475",
+      "lines": 791,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r107",
+        "b31r108",
+        "b31r109",
+        "b31r110",
+        "b31r111",
+        "b31r112"
+      ],
+      "read_ranges": [
+        [
+          1,
+          172
+        ],
+        [
+          173,
+          318
+        ],
+        [
+          319,
+          471
+        ],
+        [
+          472,
+          590
+        ],
+        [
+          591,
+          726
+        ],
+        [
+          727,
+          791
+        ]
+      ],
+      "semantic_note": "791行Matrix companion真实控制面：依附健康agent的spawn_generation、绑定完整public Matrix配置与独立incarnation，process spawn/adopt/health/stop/restart/deferred agent action及持久restart预算。",
+      "limitations": [
+        "完整静态阅读，未启动/kill/探测任何process或复现故障。",
+        "未把源中spawn/adopt能力写成现实环境已可用。"
+      ],
+      "references": [
+        {
+          "start": 45,
+          "end": 254,
+          "reason": "healthy agent后才spawn，真实process获得后再写lease和设置deadline；部分失败只kill请求并return，不能当已观察退出。"
+        },
+        {
+          "start": 256,
+          "end": 390,
+          "reason": "cold adoption核agent、binding、release与generation，依据driver Adoption分类，不是仅PID猜测。"
+        },
+        {
+          "start": 392,
+          "end": 464,
+          "reason": "agent drain/stop先等待Matrix，stop覆盖drain；已Kill请求fenced记录与真实terminal区分。"
+        },
+        {
+          "start": 466,
+          "end": 659,
+          "reason": "tick以runtime.take取得所有权，多处driver/metadata/cleanup的?早退位于put-back628之前；失败可失去slot内runtime观察者，需独立保持owner的最小修复。"
+        },
+        {
+          "start": 662,
+          "end": 791,
+          "reason": "bounded degradation与persist restart预算，public binding、incarnation只是控制身份不含模型数值。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-supervisor/src/matrix.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/robrix_projection.rs",
+      "bytes": 93614,
+      "sha256": "f65d192c8ad1c024104b5ab8ce94f80a601e3317d653987d44afd9053bb2ffb4",
+      "git_blob": "51cdcaaa70a3791a051d73aecbd7f29a2330cf6c",
+      "lines": 2566,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r113",
+        "b31r114",
+        "b31r115",
+        "b31r116",
+        "b31r135",
+        "b31r136",
+        "b31r137",
+        "b31r138",
+        "b31r139",
+        "b31r119",
+        "b31r120",
+        "b31r121",
+        "b31r122",
+        "b31r123",
+        "b31r124",
+        "b31r125",
+        "b31r126",
+        "b31r127",
+        "b31r128"
+      ],
+      "read_ranges": [
+        [
+          1,
+          136
+        ],
+        [
+          137,
+          274
+        ],
+        [
+          275,
+          446
+        ],
+        [
+          447,
+          626
+        ],
+        [
+          627,
+          728
+        ],
+        [
+          729,
+          806
+        ],
+        [
+          807,
+          892
+        ],
+        [
+          893,
+          978
+        ],
+        [
+          979,
+          979
+        ],
+        [
+          980,
+          1151
+        ],
+        [
+          1152,
+          1331
+        ],
+        [
+          1332,
+          1511
+        ],
+        [
+          1512,
+          1691
+        ],
+        [
+          1692,
+          1835
+        ],
+        [
+          1836,
+          1990
+        ],
+        [
+          1991,
+          2124
+        ],
+        [
+          2125,
+          2251
+        ],
+        [
+          2252,
+          2397
+        ],
+        [
+          2398,
+          2566
+        ]
+      ],
+      "semantic_note": "确定性生成 Robrix 控制面 schema、常量、完整语料和清单；逐例核对管理员解码、只读投影解码、Rust 语义校验以及明确声明的 JSON Schema 语义缺口。该文件构造的是接口兼容工件和固定测试数据，不是实际 UI 会话或模型执行。",
+      "limitations": [
+        "仅固定 9b849 源码全文静态审阅。",
+        "未执行生成器、语料验证、项目测试、H 或真实客户端。",
+        "标准摘要仅作内容身份；不做 cryptanalysis。"
+      ],
+      "references": [
+        {
+          "start": 63,
+          "end": 99,
+          "reason": "声明结构 schema 与权威运行时语义校验的职责，以及 selected-process、跨字段、游标、唯一性等非 schema 不变量。"
+        },
+        {
+          "start": 101,
+          "end": 364,
+          "reason": "按稳定顺序生成工件并验证语料完整性、固定分支覆盖与尺寸边界；未运行此生成器或 verifier。"
+        },
+        {
+          "start": 376,
+          "end": 505,
+          "reason": "请求、响应按各 plane 解码并绑定预期 request/agent/fence/cursor；不能用 schema 单独替代此步骤。"
+        },
+        {
+          "start": 612,
+          "end": 1504,
+          "reason": "构造正常及防御性合同语料，覆盖只读 supervisord 方法、Matrix bootstrap/fenced 方法、快照、事件、错误与边界。仅静态读已有语料，未执行或扩充故障复现。"
+        },
+        {
+          "start": 1506,
+          "end": 1541,
+          "reason": "逐项标明结构 schema 可通过而实际语义应拒绝的已知类，不把这种差异包装成全等验证。"
+        },
+        {
+          "start": 1543,
+          "end": 1824,
+          "reason": "固定身份、代际、审批、房间和事件 fixture；生成的常量同步帧长和自定义 UTF-8 安全文本关键字。"
+        },
+        {
+          "start": 1826,
+          "end": 2539,
+          "reason": "schema 构造及严格对象、分支约束、字节长度自定义关键字；健康 registered_agents 仍绑定 roster 上限，属于已有 F18-03 容量审计的相关投影，不另记新发现。"
+        },
+        {
+          "start": 2541,
+          "end": 2566,
+          "reason": "规范化 JSON 和标准 SHA-256 工件标识；只核正常接口与字节身份，无密码学分析。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-supervisor/src/robrix_projection.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/robrix_protocol.rs",
+      "bytes": 9927,
+      "sha256": "2611b3137f07d73fbf8b9d65f0fbca89c787a68d8853ec77c7e8b45730be1789",
+      "git_blob": "24b63ab47f5f499f887f02451b7fbd32ce21d6d4",
+      "lines": 270,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "scope": "full_source_semantic_read_batch31_fixed_9b849",
+      "read_credit": 1,
+      "read_ids": [
+        "b31r129",
+        "b31r130"
+      ],
+      "read_ranges": [
+        [
+          1,
+          166
+        ],
+        [
+          167,
+          270
+        ]
+      ],
+      "semantic_note": "Robrix 独立只读 supervisord 类型表面；只提供 health、roster、snapshot 请求，明确拒绝管理员 mutation-success 响应，独立校验 envelope、Agent 状态与 Matrix 附属代际。",
+      "limitations": [
+        "仅静态完整阅读，未执行项目或测试。",
+        "与 schema 生成器的高基数健康投影范围归入已有容量问题，不重复计数。"
+      ],
+      "references": [
+        {
+          "start": 22,
+          "end": 77,
+          "reason": "只读请求构造、非零 request id、版本和 roster limit 校验；From 转换保持字段，不自行替代 validate。"
+        },
+        {
+          "start": 79,
+          "end": 164,
+          "reason": "响应按 request id 绑定并递归检查 payload；TryFrom 拒绝三类管理员 mutation payload，但调用者仍需执行 validate。"
+        },
+        {
+          "start": 182,
+          "end": 239,
+          "reason": "health 仅验非零 PID；Agent 状态与 control fence 的字段相等、活动 Matrix 附着 spawn_generation、Matrix runtime 字段全有/全无与健康关系。"
+        },
+        {
+          "start": 241,
+          "end": 270,
+          "reason": "错误 code 与 message 的长度和既有安全文本合同。"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_31_operation_control_projection_consumers_9b849/sources/codex-rs/hepta-supervisor/src/robrix_protocol.rs",
+      "local_exact": true
+    }
+  ]
+}

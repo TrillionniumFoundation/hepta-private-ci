@@ -1,0 +1,71 @@
+{
+  "schema": "hepta-batch29-local-metadata-history-v1",
+  "transport_session_incident": {
+    "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/clock.rs",
+    "kind": "local metadata source materialization returned running session; helper initially treated unset exit_code as error",
+    "session_id": 49251,
+    "poll": {
+      "chunk_id": "2758c3",
+      "wall_time_seconds": 0.000021382,
+      "exit_code": 0,
+      "original_token_count": 9,
+      "output": "{\"offset\": 0, \"chunk_bytes\": 6154}\n"
+    },
+    "semantic_credit": 0
+  },
+  "metadata_persist_incidents": [
+    {
+      "operation": "ack b29r083,b29r084,b29r085 READ_PROGRESS.working.json persistence",
+      "normal_source_reads_unchanged": true,
+      "error": "exec-server rejected process creation: Argument list too long (os error 7); metadata write did not execute",
+      "recovery": "Preserve in-store acknowledgements; change metadata persistence to incremental notes and compact read-row update; no source reread or project execution"
+    }
+  ],
+  "display_rejections": [
+    {
+      "id": "b29r005",
+      "tool_chunk_id": "fb3d66",
+      "reason": "functions.exec model-visible output exceeded available context and was truncated; no source credit",
+      "read_credit": 0,
+      "replacements": [
+        "b29r141",
+        "b29r142"
+      ]
+    },
+    {
+      "id": "b29r006",
+      "tool_chunk_id": "f4ea40",
+      "reason": "functions.exec model-visible output exceeded available context and was truncated; no source credit",
+      "read_credit": 0,
+      "replacements": [
+        "b29r143",
+        "b29r144"
+      ]
+    },
+    {
+      "id": "b29r088",
+      "tool_chunk_id": "e40400",
+      "reason": "functions.exec model-visible output exceeded available context and was truncated; no source credit",
+      "read_credit": 0,
+      "replacements": [
+        "b29r145",
+        "b29r146"
+      ]
+    },
+    {
+      "id": "b29r089",
+      "tool_chunk_id": "b7e2ea",
+      "reason": "functions.exec model-visible output exceeded available context and was truncated; no source credit",
+      "read_credit": 0,
+      "replacements": [
+        "b29r147",
+        "b29r148"
+      ]
+    }
+  ],
+  "additional_search_note": "One supplementary rg requested outbound/mod.rs instead of actual outbound_v2/mod.rs; zero new coverage. Corrected static read returned normally. Two metadata calls were aborted before dispatch by incoming steering; neither executed. Subsequent normal calls preserved exact data.",
+  "project_code_executed": false,
+  "tests_executed": false,
+  "H_calls": false,
+  "refs_written": false
+}

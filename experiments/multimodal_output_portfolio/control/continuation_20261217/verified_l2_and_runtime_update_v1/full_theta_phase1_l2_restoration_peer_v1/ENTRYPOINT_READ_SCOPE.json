@@ -1,0 +1,83 @@
+{
+  "schema": "l2-native-and-driver-independent-static-peer.v1",
+  "source_pins": [
+    {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_l2_restoration_v1/native_gradient_reuse.py",
+      "bytes": 11100,
+      "lines": 183,
+      "sha256": "379480300efb9febfa79104f0f8844901391242218b7422e22ee8b7e01fc57e7",
+      "git": "32b3f2c1b9c465a4ba8b539fac31897ecd620ad8"
+    },
+    {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_l2_restoration_v1/run_l2_restoration.py",
+      "bytes": 64286,
+      "lines": 1099,
+      "sha256": "e6849b10dd17417eecd266587cbe48734b4164b5f3d02e4b634dacc81dc2b060",
+      "git": "0b6ebb753d6eafe05ca356eefe0d5842e24fe317"
+    },
+    {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_l2_restoration_v1/l2_restoration.py",
+      "bytes": 29964,
+      "lines": 566,
+      "sha256": "2a3f0158937c0173e19d2b71dd1a9cf1c26f7f61ea2b40a10dd65c177f2f79cd",
+      "git": "542e83a7e44e3110876f9c5a929a052cbdde7fcc"
+    }
+  ],
+  "all_three_sources_normal_create_fullfetch_equal": true,
+  "source_reads": [
+    {
+      "file": "native_gradient_reuse.py",
+      "lines": "1-183",
+      "chunk": "f83021"
+    },
+    {
+      "file": "run_l2_restoration.py",
+      "lines": "1-220",
+      "chunk": "60567f"
+    },
+    {
+      "file": "run_l2_restoration.py",
+      "lines": "221-440",
+      "chunk": "7393e7"
+    },
+    {
+      "file": "run_l2_restoration.py",
+      "lines": "441-660",
+      "chunk": "bd6401",
+      "note": "Outer combined response was truncated; complete stored output was subsequently emitted and read without re-running."
+    },
+    {
+      "file": "run_l2_restoration.py",
+      "lines": "661-880",
+      "chunk": "012c21"
+    },
+    {
+      "file": "run_l2_restoration.py",
+      "lines": "881-1099",
+      "chunk": "aad148"
+    },
+    {
+      "file": "run_l2_restoration.py",
+      "lines": "1101-1320",
+      "chunk": "f61c70",
+      "note": "Empty tail confirms no further content; file metadata reports1099lines."
+    }
+  ],
+  "root_receipt_fullread_chunk": "b06485",
+  "actual_result_fields_and_pins_metadata": {
+    "chunk_id": "6adbb5",
+    "wall_time_seconds": 0.013400847,
+    "exit_code": 0,
+    "original_token_count": 774,
+    "output": "{\n  \"pins\": [\n    {\n      \"path\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_l2_restoration_v1/native_gradient_reuse.py\",\n      \"bytes\": 11100,\n      \"lines\": 183,\n      \"sha256\": \"379480300efb9febfa79104f0f8844901391242218b7422e22ee8b7e01fc57e7\",\n      \"git\": \"32b3f2c1b9c465a4ba8b539fac31897ecd620ad8\"\n    },\n    {\n      \"path\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_l2_restoration_v1/run_l2_restoration.py\",\n      \"bytes\": 64286,\n      \"lines\": 1099,\n      \"sha256\": \"e6849b10dd17417eecd266587cbe48734b4164b5f3d02e4b634dacc81dc2b060\",\n      \"git\": \"0b6ebb753d6eafe05ca356eefe0d5842e24fe317\"\n    },\n    {\n      \"path\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_l2_restoration_v1/l2_restoration.py\",\n      \"bytes\": 29964,\n      \"lines\": 566,\n      \"sha256\": \"2a3f0158937c0173e19d2b71dd1a9cf1c26f7f61ea2b40a10dd65c177f2f79cd\",\n      \"git\": \"542e83a7e44e3110876f9c5a929a052cbdde7fcc\"\n    },\n    {\n      \"path\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_negative_receiver_v1/ROOT_FINAL_RECEPTION.json\",\n      \"bytes\": 4261,\n      \"lines\": 116,\n      \"sha256\": \"57df26d1438dd29c626c39b2b4f6a046eee2a4e17bc571a021e79351eee59313\",\n      \"git\": \"a12ea536919f691a647f3fe5db01d2994f920855\"\n    },\n    {\n      \"path\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_negative_receiver_v1/actual_one/RESULT.json\",\n      \"bytes\": 338492,\n      \"lines\": 1,\n      \"sha256\": \"e0ed05a7e0c8945df0cf9e0b40b2515f4c49d3aef9f666df5c9a723d40ea56ed\",\n      \"git\": \"d9f299fe02e33d27938a7814004fc26ace7d2948\"\n    }\n  ],\n  \"negative_result_fields\": {\n    \"schema\": \"phase-I-negative-result-independent-data-reception.v1\",\n    \"normal\": true,\n    \"original_files\": 105,\n    \"original_total_bytes\": 207845528,\n    \"original_manifest\": {\n      \"bytes\": 13353,\n      \"git_blob\": \"6a48ed708dab09f6bcebe7b400ea5384bf8486a4\",\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-restoration-v1/actual_one/ARTIFACT_MANIFEST.json\",\n      \"sha256\": \"93c8455a78603fec49a6702ad34d1ab0432f733696164e0250a3094671c5551e\"\n    },\n    \"native_gradient_preservation\": {\n      \"Hildreth_updates_replayed\": 0,\n      \"coefficient_cleanup\": {\n        \"coefficient_sha256\": \"3f155c5b80d3405020f6b1568d81561f767478465552fbaf13132ecd5fe9b2bc\",\n        \"exact_coefficient_l1\": [\n          \"825474483693189315\",\n          \"38685626227668133590597632\"\n        ],\n        \"exact_part_sum\": [\n          \"422642935650912929761\",\n          \"19807040628566084398385987584\"\n        ],\n        \"model_or_actual_feasibility_claimed\": false,\n        \"normal\": true,\n        \"solver_replayed\": false\n      },\n      \"full_Gram_entries_recomputed\": 0,\n      \"full_native_hash_passes\": 2,\n      \"native_files\": 48,\n      \"native_words_algebraically_reconstructed\": 0,\n      \"native_words_preserved\": 39701904,\n      \"optimality_or_VJP_correctness_proved\": false,\n      \"unique_native_bytes_hashed\": 158807616\n    }\n  },\n  \"metadata_only\": true\n}\n"
+  },
+  "complete_diff_chunk": "3f0d5a",
+  "diff_exit_code_meaning": "1 is ordinary diff-found output, not an executed candidate failure",
+  "earlier_metadata_diff_call": "aborted before dispatch; no execution",
+  "scope": "All three new sources fully reviewed; final INPUT/binding/WORK_BUDGET/PROCESS not yet reviewed",
+  "result": "NO_BLOCKER_FOUND_IN_COMPLETE_NEW_SOURCE_STATIC_SCOPE",
+  "candidate_execution_count": 0,
+  "candidate_import_AST_compile": false,
+  "H_calls": 0,
+  "ref_changes": 0
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "root-f27-f28-complete-gates.v1",
+  "job_id": "1a295a759be-d253-1120",
+  "metadata_reception_error_preserved": {
+    "chunk_id": "dbe2c9",
+    "exit_code": 1,
+    "cause": "structuredContent was null; no scientific execution or test repeated"
+  },
+  "streams": {
+    "stdout": {
+      "bytes": 4560,
+      "sha256": "405a29430d6ac7dc98ffd6de50f81cfd6b8757c7e461d644e1c5e74af8bb8d42",
+      "complete": true,
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/automation_taskflow_recovery_parity_v1/ROOT_THREE_TEST_GATES_STDOUT.txt"
+    },
+    "stderr": {
+      "bytes": 104771,
+      "sha256": "4a04dd69b79d79d38657b5541605c31c97bc5844aa9f2e64339243a2959631dd",
+      "complete": true,
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/automation_taskflow_recovery_parity_v1/ROOT_THREE_TEST_GATES_STDERR.txt"
+    }
+  },
+  "summaries": [
+    "     Summary [  55.276s] 142 tests run: 142 passed, 0 skipped",
+    "     Summary [ 134.348s] 148 tests run: 148 passed (1 slow, 1 flaky), 0 skipped",
+    "     Summary [   2.084s] 53 tests run: 53 passed, 0 skipped"
+  ],
+  "retry_context": [
+    {
+      "line": 953,
+      "context": [
+        "        PASS [   6.626s] (105/148) codex-hepta-automation::retirement_recovery unknown_dispatch_cannot_be_released_as_a_pre_dispatch_retry",
+        "        PASS [  14.675s] (106/148) codex-hepta-automation::retirement_recovery reopen_rejects_mismatched_durable_receipt_copies",
+        "        PASS [  12.664s] (107/148) codex-hepta-automation::scheduler_batch bounded_batch_drains_only_its_admission_budget",
+        "        SLOW [> 30.000s] (───────) codex-hepta-automation::durable_causal_chain reopen_rejects_tampered_canonical_occurrence_identity_after_first_page",
+        "        PASS [   8.692s] (108/148) codex-hepta-automation::scheduler_batch unknown_dispatch_stops_the_batch_before_a_second_identity_is_contacted",
+        "        PASS [   2.998s] (109/148) codex-hepta-automation::taskflow automation_opener_rejects_foreign_taskflow_rows",
+        "        PASS [   1.855s] (110/148) codex-hepta-automation::taskflow automation_opener_rejects_hash_valid_taskflow_event_fence_tamper",
+        "        PASS [  26.393s] (111/148) codex-hepta-automation::retirement_recovery all_release_paths_preserve_disable_and_cancel_across_restart",
+        "        PASS [   1.815s] (112/148) codex-hepta-automation::taskflow automation_opener_rejects_tampered_taskflow_event_history",
+        "        PASS [   1.916s] (113/148) codex-hepta-automation::taskflow automation_opener_rejects_taskflow_event_generation_drift",
+        "        PASS [   1.769s] (114/148) codex-hepta-automation::taskflow automation_opener_rejects_uncomputed_persisted_definition_digest",
+        "        PASS [   1.626s] (115/148) codex-hepta-automation::taskflow command_writer_enforces_graph_resume_target_and_advances_current_node",
+        "        PASS [   0.016s] (116/148) codex-hepta-automation::taskflow invalid_graph_and_effect_contract_fail_closed",
+        "        PASS [   1.064s] (117/148) codex-hepta-automation::taskflow definition_registration_is_idempotent_and_generation_scoped",
+        "        PASS [   1.178s] (118/148) codex-hepta-automation::taskflow indeterminate_requires_explicit_receipt_reconcile",
+        "        PASS [   1.080s] (119/148) codex-hepta-automation::taskflow invalid_transition_does_not_advance_projection_or_event_tail",
+        "        PASS [   1.115s] (120/148) codex-hepta-automation::taskflow run_lifecycle_is_fenced_and_command_deduplicated",
+        "        PASS [   1.134s] (121/148) codex-hepta-automation::taskflow taskflow_mutations_reject_corrupt_event_chain_before_replay_or_append"
+      ]
+    },
+    {
+      "line": 1002,
+      "context": [
+        "",
+        "    (test timed out)",
+        "",
+        "  TRY 2 SLOW [> 30.000s] (───────) codex-hepta-automation::durable_causal_chain reopen_rejects_tampered_canonical_occurrence_identity_after_first_page",
+        "  TRY 2 PASS [  34.110s] (148/148) codex-hepta-automation::durable_causal_chain reopen_rejects_tampered_canonical_occurrence_identity_after_first_page",
+        "────────────",
+        "     Summary [ 134.348s] 148 tests run: 148 passed (1 slow, 1 flaky), 0 skipped",
+        "   FLAKY 2/2 [  34.110s] (148/148) codex-hepta-automation::durable_causal_chain reopen_rejects_tampered_canonical_occurrence_identity_after_first_page",
+        "RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py \"$@\"",
+        "warning: patch `imbl v6.1.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/fleet-capacity-atomicity/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph",
+        "help: Check that the patched package version and available features are compatible",
+        "      with the dependency requirements. If the patch has a different version from",
+        "      what is locked in the Cargo.lock file, run `cargo update` to use the new",
+        "      version. This may also occur with an optional dependency that is not enabled.",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata",
+        "   Compiling serde_core v1.0.229"
+      ]
+    },
+    {
+      "line": 1003,
+      "context": [
+        "    (test timed out)",
+        "",
+        "  TRY 2 SLOW [> 30.000s] (───────) codex-hepta-automation::durable_causal_chain reopen_rejects_tampered_canonical_occurrence_identity_after_first_page",
+        "  TRY 2 PASS [  34.110s] (148/148) codex-hepta-automation::durable_causal_chain reopen_rejects_tampered_canonical_occurrence_identity_after_first_page",
+        "────────────",
+        "     Summary [ 134.348s] 148 tests run: 148 passed (1 slow, 1 flaky), 0 skipped",
+        "   FLAKY 2/2 [  34.110s] (148/148) codex-hepta-automation::durable_causal_chain reopen_rejects_tampered_canonical_occurrence_identity_after_first_page",
+        "RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py \"$@\"",
+        "warning: patch `imbl v6.1.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/fleet-capacity-atomicity/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph",
+        "help: Check that the patched package version and available features are compatible",
+        "      with the dependency requirements. If the patch has a different version from",
+        "      what is locked in the Cargo.lock file, run `cargo update` to use the new",
+        "      version. This may also occur with an optional dependency that is not enabled.",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata",
+        "   Compiling serde_core v1.0.229",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata"
+      ]
+    },
+    {
+      "line": 1006,
+      "context": [
+        "  TRY 2 PASS [  34.110s] (148/148) codex-hepta-automation::durable_causal_chain reopen_rejects_tampered_canonical_occurrence_identity_after_first_page",
+        "────────────",
+        "     Summary [ 134.348s] 148 tests run: 148 passed (1 slow, 1 flaky), 0 skipped",
+        "   FLAKY 2/2 [  34.110s] (148/148) codex-hepta-automation::durable_causal_chain reopen_rejects_tampered_canonical_occurrence_identity_after_first_page",
+        "RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py \"$@\"",
+        "warning: patch `imbl v6.1.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/fleet-capacity-atomicity/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph",
+        "help: Check that the patched package version and available features are compatible",
+        "      with the dependency requirements. If the patch has a different version from",
+        "      what is locked in the Cargo.lock file, run `cargo update` to use the new",
+        "      version. This may also occur with an optional dependency that is not enabled.",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata",
+        "   Compiling serde_core v1.0.229",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata",
+        "   Compiling digest v0.11.3",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata"
+      ]
+    }
+  ],
+  "status": {
+    "at_unix_ms": 1797807497485,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a295a759be-d253-1120",
+    "launch_nonce": "b70479962519d8b0047b059c6faa6515",
+    "log_bytes": {
+      "stderr": {
+        "seen": 104771,
+        "stored": 104771
+      },
+      "stdout": {
+        "seen": 4560,
+        "stored": 4560
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

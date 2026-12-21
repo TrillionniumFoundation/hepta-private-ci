@@ -1,0 +1,47 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8771",
+    "number": 8771,
+    "state": "open",
+    "merged": false,
+    "mergeable": false,
+    "draft": false,
+    "body": "## Problem\n\nAn edit waiting for its unsent logical root could occupy the outbox claim window. The SDK claims one item at a time, so this could prevent a later independent due message from being selected. Separately, a valid V2 opaque sync token containing printable spaces could be persisted and then rejected by the ordinary checkpoint reader during warm or cold recovery.\n\n## Changes\n\n- Exclude exactly the existing Waiting dependency state before ordering and limiting outbox claims, using the same stable transaction and logical-root relationship as the existing helper.\n- Reuse the existing V2 printable-ASCII token predicate for the ordinary checkpoint reader and legacy writer, preserving token bytes and the existing revision, generation and exact-CAS checks.\n- Add four public-API regressions covering independent message progress, retrying and failed roots, V2/legacy cold-recovery round trips, and token bounds and checkpoint fencing.\n\n## Validation\n\nApplied to main `dd25ea192c1be82044066706d38d894f74865ee6` in an isolated checkout. The exact formatted files published here were independently reviewed and retained their identities after the gates.\n\n- `just fmt`\n- `just fix -p codex-hepta-matrix-store`\n- `just clippy -p codex-hepta-matrix-store --all-targets`\n- `just test -p codex-hepta-matrix-store --test-threads 4`: 62/62 passed, 0 skipped, 1 slow; 59.074 seconds.\n- `just test -p codex-hepta-matrix-sdk --test final_poll_regressions --test-threads 4`: 11/11 passed, 0 skipped; 6.451 seconds.\n\nThe original test profiles, deadlines and retry settings were retained. The slow test was the existing `ten_thousand_deltas_are_bounded_and_final_is_exact`; all four new regressions passed. Complete stdout (1,972 bytes) and stderr (87,077 bytes) were received from original job `1a295c4f3cb-d253-1213`, exit 0. GitHub CI is tracked separately.\n\nIndependent static review: Git blob `b61cc4418a032ea239871b7f2d7724a45d1604a6`.\n",
+    "title": "fix(hepta-matrix-store): restore due-message progress and opaque cursor round trips",
+    "base": "main",
+    "base_sha": "dd25ea192c1be82044066706d38d894f74865ee6",
+    "head": "fix/matrix-outbox-cursor-722d2987",
+    "head_sha": "5773f5b5e4bf76a45ccdb42f6b720f657b5fd96d",
+    "head_repo_id": 1320694176,
+    "head_repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "merge_commit_sha": null,
+    "user": {
+      "login": "ProfHepta",
+      "name": "ProfHepta",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "id": 102159240
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-20T23:42:32Z",
+    "updated_at": "2026-12-20T23:42:32Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 1,
+    "changed_files": 2,
+    "additions": 520,
+    "deletions": 1,
+    "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8771",
+    "display_title": "fix(hepta-matrix-store): restore due-message progress and opaque cursor round trips"
+  },
+  "isError": false
+}

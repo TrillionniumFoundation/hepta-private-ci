@@ -1,0 +1,62 @@
+{
+  "schema": "hepta-f29-supplemental-context-read-v1",
+  "full_read_paths": [
+    "AGENTS.md",
+    "justfile",
+    "codex-rs/hepta-matrix-store/Cargo.toml",
+    "codex-rs/hepta-matrix-store/BUILD.bazel",
+    "codex-rs/hepta-matrix-sdk/Cargo.toml",
+    "codex-rs/hepta-matrix-sdk/BUILD.bazel",
+    "codex-rs/hepta-matrix-store/migrations/0001_matrix_durable.sql",
+    "codex-rs/hepta-matrix-store/migrations/0002_matrix_sync_checkpoint.sql",
+    "codex-rs/hepta-matrix-store/migrations/0003_outbox_logical_stream.sql",
+    "codex-rs/hepta-matrix-store/migrations/0005_matrix_sync_mutations_v2.sql"
+  ],
+  "partial_read_ranges": {
+    "defs.bzl": [
+      [
+        547,
+        581
+      ],
+      [
+        640,
+        673
+      ]
+    ],
+    "codex-rs/Cargo.toml": [
+      [
+        586,
+        630
+      ]
+    ]
+  },
+  "existing_B29_complete_read_paths": [
+    "codex-rs/hepta-matrix-store/src/claim/store.rs",
+    "codex-rs/hepta-matrix-store/src/claim/mod.rs",
+    "codex-rs/hepta-matrix-store/src/model.rs",
+    "codex-rs/hepta-matrix-store/src/lib.rs",
+    "codex-rs/hepta-matrix-store/src/sync_observation.rs",
+    "codex-rs/hepta-matrix-store/src/sync_v2.rs",
+    "codex-rs/hepta-matrix-store/src/sync_v2_tombstone.rs",
+    "codex-rs/hepta-matrix-protocol/src/sync_v2.rs",
+    "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+    "codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs",
+    "codex-rs/hepta-matrix-store/tests/durable_core.rs",
+    "codex-rs/hepta-matrix-store/tests/sync_mutation_v2.rs",
+    "codex-rs/hepta-matrix-store/tests/sync_observation_v1.rs",
+    "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions/optimization.rs"
+  ],
+  "coverage_credit_added": 0,
+  "source_reads_only": true,
+  "normal_test_harness": {
+    "cargo": "No autotests=false; existing integration target layout tests/*.rs. New file is discovered normally.",
+    "bazel": "defs.bzl 557–562 /648–667 globs tests/*.rs and names hepta-matrix-store-scheduling_cursor_regressions-test."
+  },
+  "metadata_history": [
+    {
+      "event": "long context write call aborted before dispatch after peer message",
+      "effect": "No filesystem write or source execution occurred; same fixed text resumed in two shorter normal calls."
+    }
+  ],
+  "no_project_execution": true
+}

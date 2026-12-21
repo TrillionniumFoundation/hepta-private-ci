@@ -1,0 +1,55 @@
+{
+  "schema": "hepta-f29-original-gate-plan-v1",
+  "status": "STATIC PREPARATION; no gate executed by this agent",
+  "ROOT_only_launcher": true,
+  "repository_base": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "preconditions": [
+    "Compare exact production preimage and new-path absence in isolated target.",
+    "Honor actual applicable AGENTS; pinned root copy context/AGENTS.md.",
+    "Keep original profiles, deadlines, retries and eligibility. No skipping tests.",
+    "Preserve actual fmt/fix postimages before reporting normal gate results."
+  ],
+  "commands_in_order": [
+    {
+      "command": "just fmt",
+      "cwd": "codex-rs",
+      "purpose": "Normal formatter before tests.",
+      "status": "not executed"
+    },
+    {
+      "command": "just fix -p codex-hepta-matrix-store",
+      "cwd": "codex-rs",
+      "purpose": "Normal scoped Clippy fixer; inspect any resulting diff.",
+      "status": "not executed"
+    },
+    {
+      "command": "just clippy -p codex-hepta-matrix-store",
+      "cwd": "codex-rs",
+      "purpose": "Normal compile/lint of library and tests.",
+      "status": "not executed"
+    },
+    {
+      "command": "just test -p codex-hepta-matrix-store",
+      "cwd": "codex-rs",
+      "purpose": "Complete changed-crate gate, all old tests plus four new normal integration cases.",
+      "status": "not executed"
+    },
+    {
+      "command": "just test -p codex-hepta-matrix-sdk --test final_poll_regressions",
+      "cwd": "codex-rs",
+      "purpose": "Existing worker final-poll/no-prelease consumer regression target, unchanged.",
+      "status": "not executed"
+    }
+  ],
+  "bazel_discovery": {
+    "label": "//codex-rs/hepta-matrix-store:hepta-matrix-store-scheduling_cursor_regressions-test",
+    "basis": "Original defs.bzl native.glob tests/*.rs and normal naming; no BUILD change required.",
+    "runtime_success": false
+  },
+  "no_dependency_change": true,
+  "no_lockfile_change_required_by_this_diff": true,
+  "no_full_workspace_test_requested_here": true,
+  "do_not_use_cargo_test_directly": true,
+  "do_not_rerun_tests_merely_after_fix_or_fmt": true,
+  "expected_full_tests_count": "Record actual normal discovery and pass/fail/skip, do not predict."
+}

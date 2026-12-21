@@ -1,0 +1,69 @@
+{
+  "schema": "phase-I-L2-paper-peer-scope.v1",
+  "source_review_status": "NEW_EXECUTABLE_SOURCES_NOT_YET_REVIEWED",
+  "reviewer": "/root/torch_finalize_v3",
+  "full_theory_documents_read": [
+    {
+      "file": "HEAD_STRUCTURE_ZH.md",
+      "bytes": 4438,
+      "sha256": "c79ba383219897573233a1501409b0d7e748e3fa93eba3ab8f8392ed9d13f8a4",
+      "git_blob": "b9b6364f3e19c15cb367c1f024ce802c51cef5a5"
+    },
+    {
+      "file": "SCALE_EQUIVALENCE_ZH.md",
+      "bytes": 9106,
+      "sha256": "8938aafbf28e4310f2ccdf3b6ab3208fa8ae9473aa065a1acf7f732c5ed15ef6",
+      "git_blob": "005b3a25d1aed6913a5576cd8c9c697bc5481c50"
+    },
+    {
+      "file": "BASIS_L2_ZH.md",
+      "bytes": 4810,
+      "sha256": "97daf8c973073d2e9dd90aca02d6e65960e873403dd2b92bc323624942bc21d4",
+      "git_blob": "28165d173f9a0a95fcb665f6140d4bc87420f345"
+    },
+    {
+      "file": "PROXY_TO_ACTUAL_ZH.md",
+      "bytes": 5665,
+      "sha256": "e7b2cffe9ab2714c9197e2b90ded9d781f6dd306aa6eaf6d5367a28ddcb6ec1f",
+      "git_blob": "abd0738c16201f130638269ec6124f22006090dc"
+    },
+    {
+      "file": "ACTUAL_DIAGNOSIS_ZH.md",
+      "bytes": 5698,
+      "sha256": "5909776144f1f6948fc3a26f46e9f615835281d1b16e09ead49c15ee4130ecaf",
+      "git_blob": "7d03fbaba28b67622310fdfbe1c923c19f33ff47"
+    },
+    {
+      "file": "SCOPE.json",
+      "bytes": 3667,
+      "sha256": "eeb47f6c4e6166915504e5c2b9360f3909bd1a083961bb86926ebc5dfe652b9e",
+      "git_blob": "d503042a90629c1ed64a69c95985825eb82858fd"
+    }
+  ],
+  "read_chunks": {
+    "basis_and_scale": "5d0469",
+    "head_proxy_and_diagnosis": "eb1da0",
+    "delivery_and_scope": "025f93",
+    "new_implementation_plan": "3fddd6"
+  },
+  "new_implementation_plan_status": "draft only; native source pending",
+  "independent_derivations": [
+    "dyadic minimality and nominal old-family inclusion",
+    "exact coefficient L1 and 48 separate F64 operations",
+    "F32 projection and 1/8 actual L2 margin",
+    "five 18/18/17-bit square coefficients and int64 bounds",
+    "299 exponent bins, 2^446 denominator and 292 sigma candidates",
+    "positive tau coordinate/objective normalization"
+  ],
+  "not_recomputed": [
+    "saved 2304 matrix contractions",
+    "saved scalar statistic JSON",
+    "48 VJP graphs",
+    "any actual endpoint",
+    "any codec or model"
+  ],
+  "own_model_solver_H_tests_AST_import_compile_executions": 0,
+  "refs_changed": 0,
+  "original_negative_receiver_package_unchanged": true
+}
+

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "F29-01",
+    "before": "                   )\n             ORDER BY next_attempt_at_ms, outbox_id LIMIT ?\",\n        )\n        .bind(to_i64(now_ms)?)\n        .bind(to_i64(now_ms)?)\n        .bind(to_i64(limit as u64)?)",
+    "after": "                   )\n               AND NOT EXISTS (\n                    SELECT 1\n                    FROM outbox_txns AS current_txn\n                    JOIN outbox_txns AS root_txn\n                      ON root_txn.logical_outbox_id = current_txn.logical_outbox_id\n                     AND root_txn.revision = (\n                         SELECT MIN(candidate.revision) FROM outbox_txns AS candidate\n                         WHERE candidate.logical_outbox_id = current_txn.logical_outbox_id\n                     )\n                    JOIN outbox_messages AS root_message\n                      ON root_message.outbox_id = root_txn.outbox_id\n                    WHERE current_txn.txn_id = outbox.stable_txn_id\n                      AND current_txn.revision != root_txn.revision\n                      AND root_message.state IN ('pending', 'in_flight', 'retry_scheduled')\n                   )\n             ORDER BY next_attempt_at_ms, outbox_id LIMIT ?\",\n        )\n        .bind(to_i64(now_ms)?)\n        .bind(to_i64(now_ms)?)\n        .bind(to_i64(limit as u64)?)"
+  },
+  {
+    "id": "F29-02",
+    "before": "    if !(1..=4096).contains(&value.len()) || !value.bytes().all(|byte| byte.is_ascii_graphic()) {\n        return Err(MatrixDurableError::Invalid);\n    }",
+    "after": "    if !sync_v2_tombstone::valid_sync_token(value) {\n        return Err(MatrixDurableError::Invalid);\n    }"
+  }
+]

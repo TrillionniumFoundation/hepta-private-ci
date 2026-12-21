@@ -1,0 +1,115 @@
+{
+  "schema": "hepta-f29-actual-source-consumers-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "static_source_evidence_only": true,
+  "entries": [
+    {
+      "repair": "F29-01",
+      "path": "codex-rs/hepta-matrix-store/src/store.rs",
+      "git_blob": "8eecbc31fd3a8d01ccf865441ba94c506259f1af",
+      "ranges": [
+        [
+          1629,
+          1749
+        ],
+        [
+          3031,
+          3086
+        ]
+      ],
+      "relationship": "due selection and exact root dependency helper"
+    },
+    {
+      "repair": "F29-01",
+      "path": "codex-rs/hepta-matrix-store/src/claim/store.rs",
+      "git_blob": "9d3bfa9dc1b3f0812deb405f20c6d2757779e40f",
+      "ranges": [
+        [
+          19,
+          127
+        ]
+      ],
+      "relationship": "base transition then exact attempt/lease capability publication; unchanged"
+    },
+    {
+      "repair": "F29-01",
+      "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+      "git_blob": "6ec2fff5685d41c853bcf28f5b5ce5cccc773fbc",
+      "ranges": [
+        [
+          269,
+          284
+        ]
+      ],
+      "relationship": "real worker limit=1; empty ends pass; unchanged"
+    },
+    {
+      "repair": "F29-02",
+      "path": "codex-rs/hepta-matrix-store/src/store.rs",
+      "git_blob": "8eecbc31fd3a8d01ccf865441ba94c506259f1af",
+      "ranges": [
+        [
+          498,
+          590
+        ],
+        [
+          3350,
+          3364
+        ],
+        [
+          4217,
+          4222
+        ]
+      ],
+      "relationship": "ordinary reader and legacy writer share modified private predicate; owner/CAS code unchanged"
+    },
+    {
+      "repair": "F29-02",
+      "path": "codex-rs/hepta-matrix-store/src/sync_v2_tombstone.rs",
+      "git_blob": "0552350759943268cf896b5112ca8a9d6576b771",
+      "ranges": [
+        [
+          604,
+          606
+        ]
+      ],
+      "relationship": "existing parent-visible V2 predicate reused; unchanged"
+    },
+    {
+      "repair": "F29-02",
+      "path": "codex-rs/hepta-matrix-store/src/sync_v2.rs",
+      "git_blob": "e80de4e48af6db18576e2b5166005faba4c0728a",
+      "ranges": [
+        [
+          110,
+          118
+        ],
+        [
+          223,
+          315
+        ],
+        [
+          566,
+          668
+        ]
+      ],
+      "relationship": "typed V2 writer, checkpoint and CAS; unchanged"
+    },
+    {
+      "repair": "F29-02",
+      "path": "codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs",
+      "git_blob": "593d226fac775fd1a09e42a199bc4be185b6a2cc",
+      "ranges": [
+        [
+          267,
+          319
+        ]
+      ],
+      "relationship": "actual sync reads ordinary checkpoint first; unchanged"
+    }
+  ],
+  "new_functional_regressions": 4,
+  "regressions_executed": 0,
+  "new_coverage_credit": 0,
+  "no_model_training_or_quality_claim": true
+}

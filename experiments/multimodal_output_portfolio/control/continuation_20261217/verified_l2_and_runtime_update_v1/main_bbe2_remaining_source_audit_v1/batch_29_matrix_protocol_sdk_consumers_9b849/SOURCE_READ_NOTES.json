@@ -1,0 +1,3227 @@
+[
+  {
+    "path": "codex-rs/hepta-matrix-protocol/src/lib.rs",
+    "git_blob": "e50b3153a04b99f7303790fa7b41ad315d64601b",
+    "bytes": 50606,
+    "read_credit": 1,
+    "sha256": "5783cf3f126930611227853ef28fabcac51497b1a44b3c071b3efbac228e57d3",
+    "lines": 1378,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-protocol/src/lib.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r001",
+      "b29r002",
+      "b29r003",
+      "b29r004",
+      "b29r141",
+      "b29r142",
+      "b29r143",
+      "b29r144",
+      "b29r007"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        440
+      ],
+      [
+        441,
+        660
+      ],
+      [
+        661,
+        880
+      ],
+      [
+        881,
+        990
+      ],
+      [
+        991,
+        1100
+      ],
+      [
+        1101,
+        1200
+      ],
+      [
+        1201,
+        1301
+      ],
+      [
+        1302,
+        1378
+      ]
+    ],
+    "semantic_summary_zh": "完整1378行。定义Matrix侧车标识、绑定、精确fence控制请求/响应、health/snapshot/event类型和验证器；无SDK/数据库/训练执行。Health/Snapshot是无fence引导入口，Events/CancelTurn/ResolveApproval必须带有效fence；event validate_after要求严格连续，gap必须为空且不推进。快照限制256房间/审批，审批限制唯一决定和安全摘要，运行时ID与Matrix ID各自限长。稳定ID只审既有库的字段拼接接口，不做密码分析。内联测试覆盖绑定/序列化/精确JSON/fence/连续cursor/ASCII最大数量fixture，测试未执行。",
+    "key_ranges": [
+      {
+        "lines": [
+          345,
+          487
+        ],
+        "meaning": "binding/fence/bootstrap与有状态控制验证"
+      },
+      {
+        "lines": [
+          500,
+          783
+        ],
+        "meaning": "approval/snapshot/event边界和连续cursor"
+      },
+      {
+        "lines": [
+          791,
+          904
+        ],
+        "meaning": "字符串/集合验证与既有digest封装"
+      },
+      {
+        "lines": [
+          907,
+          1378
+        ],
+        "meaning": "内联普通合同测试；只有源码证据"
+      }
+    ],
+    "ordinary_gaps_zh": [
+      "最大合法snapshot/event测试(1250–1336)使用ASCII字母填充；这是该fixture在帧内的断言，不能单凭此测试推出所有允许字符串JSON转义后均适合1MiB。待具体发送端审阅确认序列化后容量处理；不构造网络输入或复现。"
+    ],
+    "product_chain_zh": "属于消息/控制数据合同，不是encoder、数值head、NDU或checkpoint实现；需要后续SDK/store/runtime消费者承接。",
+    "limitations": [
+      "静态完整源码阅读；未执行任何测试或项目代码",
+      "未将fixture断言当作实际通过",
+      "原两截断段零信用，由b29r141–144精确补读"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-protocol/src/sync_v2.rs",
+    "git_blob": "cf4433b4a84d4dde79cee45313fca2f938bbff4b",
+    "bytes": 11027,
+    "read_credit": 1,
+    "sha256": "a4bf9bbd49b120d77798fc6f66d2b7d2cbc0b8bfcc06e1027a4eb2332339adbb",
+    "lines": 295,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-protocol/src/sync_v2.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r008",
+      "b29r009"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        295
+      ]
+    ],
+    "semantic_summary_zh": "完整295行。只定义channel.matrix owner内部native sync持久化seam，明确不是已登记跨模块/网络合同且不实现反序列化。批次限512mutation/16MiB timeline payload，单payload1MiB，operation/token/type限长，received<=observed，source_event_id批内唯一。account cursor revision/generation与每room binding fence分离；transaction_id仅timeline。Commit/Cancel/CapacityExhausted与Applied/Duplicate/Missing/Tombstoned保持不同语义，Cancel不推进cursor，容量耗尽不可盲重试。",
+    "key_ranges": [
+      {
+        "lines": [
+          14,
+          88
+        ],
+        "meaning": "native限定与批次验证"
+      },
+      {
+        "lines": [
+          90,
+          189
+        ],
+        "meaning": "显式commit/cancel与逐room mutation fence"
+      },
+      {
+        "lines": [
+          192,
+          259
+        ],
+        "meaning": "无serde的body和明确结果类别"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "数据持久化边界；未提供服务器来源/完整性证明，也无encoder/数值训练或NDU实现。",
+    "limitations": [
+      "仅完整静态阅读，无科学/测试执行",
+      "wire总帧界必须由未来实际入口另行保障，源码已明确该责任"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/authority.rs",
+    "git_blob": "b73083982706760c0009278aca48b08fedc783dc",
+    "bytes": 12106,
+    "read_credit": 1,
+    "sha256": "bac6fd732f29545b2ffb65876019d8826589d57b91ca30ab7087d6c7ad6463a3",
+    "lines": 326,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/authority.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r010",
+      "b29r011"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        326
+      ]
+    ],
+    "semantic_summary_zh": "完整326行。MatrixFinalUseRequest V2绑定canonical Matrix event payload，保留旧ledger raw text digest只做源体一致性；构造先核dispatch/outbox txn/room/binding/generation/attempt/raw bytes。validate重建scope/request与FinalUseBinding，不把自洽字段当许可。authorizer必须外部供给，kernel verifier才产VerifiedUseToken；refresh_revocations默认仅允许本地资格宿主使用，named production host须覆盖并读取独立单调feed。",
+    "key_ranges": [
+      {
+        "lines": [
+          53,
+          122
+        ],
+        "meaning": "请求自洽验证而非授权证明"
+      },
+      {
+        "lines": [
+          125,
+          145
+        ],
+        "meaning": "外部签发和revocation刷新责任"
+      },
+      {
+        "lines": [
+          157,
+          228
+        ],
+        "meaning": "dispatch与outbox同一身份及canonical content绑定"
+      },
+      {
+        "lines": [
+          230,
+          322
+        ],
+        "meaning": "固定字段编码和基本字符串/hex转换"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "出站动作资格接口，无NDU策略、梯度或encoder；生产host是否覆盖刷新需后续consumer核对。",
+    "limitations": [
+      "不分析密码原语，不调用签名或外部服务",
+      "完整静态源码阅读，测试另读且未执行"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/authority_tests.rs",
+    "git_blob": "7b7a397a78ae5e4137324d102e33207c1dd0e674",
+    "bytes": 4513,
+    "read_credit": 1,
+    "sha256": "2b433ab9e1e55d190b84da3138a3958b1e340fd0db12d1370f7b35dec55cd09d",
+    "lines": 108,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/authority_tests.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r012"
+    ],
+    "read_ranges": [
+      [
+        1,
+        108
+      ]
+    ],
+    "semantic_summary_zh": "完整108行单个普通合同测试：构造dispatch/outbox/identity fixture，核重试attempt改变request但保scope/payload，device改变目的身份，edit目标与正文绑定不同，V1 schema及不一致字段拒绝。测试只检查构造/验证和既有digest的功能一致性，不执行签发或物理发送。",
+    "key_ranges": [
+      {
+        "lines": [
+          11,
+          108
+        ],
+        "meaning": "attempt/身份/canonical内容的绑定一致性测试"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "出站许可请求fixture，不是训练结果。",
+    "limitations": [
+      "测试未执行，未记实际通过",
+      "未分析密码学保护强度"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/config.rs",
+    "git_blob": "8469e53a1e15b960a94d53def731ba028e21a543",
+    "bytes": 3496,
+    "read_credit": 1,
+    "sha256": "06c09a5273903b65a00c156ea92b5155bde18a39456d67f2cf6efa183b74daab",
+    "lines": 114,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/config.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r013"
+    ],
+    "read_ranges": [
+      [
+        1,
+        114
+      ]
+    ],
+    "semantic_summary_zh": "完整114行。MatrixSidecarConfig绑定当前agent且matrix_generation非零；明确独立于可替换agentd spawn generation，避免升级孤立既有cursor/inbox/outbox。timeline1–256、sync timeout1–30s固定。MatrixSdkPaths验证后建立per-agent matrix-sdk-0.18/state/cache，Unix设0700；session仅暴露路径，其原子登录写入由后续消费者实现。",
+    "key_ranges": [
+      {
+        "lines": [
+          14,
+          43
+        ],
+        "meaning": "稳定Matrix generation与同步配置边界"
+      },
+      {
+        "lines": [
+          54,
+          91
+        ],
+        "meaning": "owner路径准备和session路径"
+      },
+      {
+        "lines": [
+          104,
+          114
+        ],
+        "meaning": "目录权限"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "消息SDK配置和认证会话存储位置，无模型weights/checkpoint。",
+    "limitations": [
+      "只读源码，未创建这些项目目录或读取凭据"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/content.rs",
+    "git_blob": "68986bca09e7608154e0177e4e094ba70b2624e3",
+    "bytes": 3738,
+    "read_credit": 1,
+    "sha256": "464628073453a98b74ab4bb765036159a0f44458e2b08e7bbd130ae5a658fe90",
+    "lines": 96,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/content.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r014"
+    ],
+    "read_ranges": [
+      [
+        1,
+        96
+      ]
+    ],
+    "semantic_summary_zh": "完整96行。这里encoder指Matrix消息JSON序列化：普通m.text或含m.new_content/m.replace目标的编辑。raw UTF-8 body限1MiB，签发与发送共用内容构造；CanonicalJson显式按对象key排序避免serde preserve_order差异，数组保持次序。注释明确JSON转义/编辑重复会扩张编码大小。",
+    "key_ranges": [
+      {
+        "lines": [
+          17,
+          52
+        ],
+        "meaning": "plain/edit内容与raw body界"
+      },
+      {
+        "lines": [
+          54,
+          91
+        ],
+        "meaning": "固定canonical serialization"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "此semantic content encoder不是文字/音频/图像/视频神经encoder；不产latent state、梯度或权重。",
+    "limitations": [
+      "仅功能接口与编码一致性阅读，不做密码分析",
+      "无实际发送或执行"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/content_tests.rs",
+    "git_blob": "a3016314bd1add6b08b833428cf7fc55288878af",
+    "bytes": 2338,
+    "read_credit": 1,
+    "sha256": "63ac3521809666f88ec6ee26467f222a50e1217cf6c33c0767ec9990f3447b63",
+    "lines": 47,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/content_tests.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r015"
+    ],
+    "read_ranges": [
+      [
+        1,
+        47
+      ]
+    ],
+    "semantic_summary_zh": "完整47行，三组普通序列化合同测试：plain/edit精确JSON，target/nested body/reltype语义改变，对象插入顺序相同而Unicode组成与转义保持实际字节语义。",
+    "key_ranges": [
+      {
+        "lines": [
+          4,
+          47
+        ],
+        "meaning": "canonical JSON固定语义fixture"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "序列化功能测试，不是全模态encoder或训练验收。",
+    "limitations": [
+      "未运行测试",
+      "既有hash只核接口功能，未做密码学研究"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/gap_fill.rs",
+    "git_blob": "0d7dee1c16cb53bf430298d217794d8a8f074a59",
+    "bytes": 10662,
+    "read_credit": 1,
+    "sha256": "30331b9cd505214f188f9218468da1d8887cdf6c7c6b9fd24bab3b7493c6f18d",
+    "lines": 312,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/gap_fill.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r016",
+      "b29r017"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        312
+      ]
+    ],
+    "semantic_summary_zh": "完整312行。文件首部明确qualification-only，无产品caller；累积forward /messages有限分页证据，不授权cursor推进或清limited。8页、64事件/页、512总事件、单1MiB/总16MiB；计划绑定room/generation/source/target/filter/连接摘要，完整检查request/page/token循环、事件room和大小后才更新状态。ReachTarget只表明给定token区间遍历，VisibilityBoundary/PageLimit保持不同状态；重复event保留下游处理。",
+    "key_ranges": [
+      {
+        "lines": [
+          1,
+          17
+        ],
+        "meaning": "资格fixture及尚缺provenance/all-room预算/原子持久化边界"
+      },
+      {
+        "lines": [
+          124,
+          180
+        ],
+        "meaning": "固定计划与原request构造"
+      },
+      {
+        "lines": [
+          182,
+          280
+        ],
+        "meaning": "所有可失败校验先于变更、分离terminal状态"
+      },
+      {
+        "lines": [
+          283,
+          309
+        ],
+        "meaning": "token与room范围基本验证"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "gap补全仍是qualification证据累积器；真实产品limited处理和V2持久化需要后续consumer核验，不能计作已实现生产补全。",
+    "limitations": [
+      "不调用网络/SDK/项目代码",
+      "无测试执行；不把源码声明当部署证据"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/gap_fill_tests.rs",
+    "git_blob": "52026bdca06db8a787b6307055123531dc606289",
+    "bytes": 21006,
+    "read_credit": 1,
+    "sha256": "62283b3d05cbf8962210a9b1a7534ce7c187638060c9b4151d89a06eb6b517d4",
+    "lines": 616,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/gap_fill_tests.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r018",
+      "b29r019",
+      "b29r020"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        440
+      ],
+      [
+        441,
+        616
+      ]
+    ],
+    "semantic_summary_zh": "完整616行资格fixture：分页顺序/重复event保留、空页继续、目标精确到达、可见性/页数终止；request与room范围校验、所有拒绝后快照不变；chunk/state合计大小和数量、原始SDK包络保留；完整512事件边界及transcript范围/顺序/状态变化。只读既有防御性边界测试，不生成或执行复现。",
+    "key_ranges": [
+      {
+        "lines": [
+          99,
+          202
+        ],
+        "meaning": "正常分页与不完整终态"
+      },
+      {
+        "lines": [
+          204,
+          460
+        ],
+        "meaning": "校验/容量失败原子性"
+      },
+      {
+        "lines": [
+          462,
+          616
+        ],
+        "meaning": "精确菜单上限、回放与计划验证"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "lib.rs cfg(test)唯一引入gap_fill；没有产品补全caller。",
+    "limitations": [
+      "未执行测试，零网络请求",
+      "不将构造Messages fixture当服务器provenance或生产完整性"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/ingress.rs",
+    "git_blob": "4aa46a42a175435704325aa2e349203c0bf88cd9",
+    "bytes": 7557,
+    "read_credit": 1,
+    "sha256": "981854457ab973e2c1a4a3a6420d13b865d3f5f18087b17942b2693cabec2761",
+    "lines": 221,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/ingress.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r021",
+      "b29r022"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        221
+      ]
+    ],
+    "semantic_summary_zh": "完整221行。消息Debug只显示payload字节数；以room/sender/显式mention过滤。普通格式不支持/未来格式被记ignored/malformed，不等同durable故障。single-event ingest是deterministic test/non-SDK入口，不拥有sync cursor；store错误置fatal并记failed，批量sync成功后另计accepted/duplicate。draft绑定config revision与稳定matrix_generation。",
+    "key_ranges": [
+      {
+        "lines": [
+          17,
+          42
+        ],
+        "meaning": "timeline typed数据和摘要Debug"
+      },
+      {
+        "lines": [
+          110,
+          172
+        ],
+        "meaning": "fatal与ignored分离、单事件持久化"
+      },
+      {
+        "lines": [
+          174,
+          220
+        ],
+        "meaning": "绑定draft、批量统计及错误映射"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "消息事件进入持久化队列；本文件没有模型encoder或训练feedback消费。",
+    "limitations": [
+      "未调用store/项目代码",
+      "真正sync cursor责任在后续sdk/sync模块"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/lib.rs",
+    "git_blob": "c7e20edc5d56e8140db232ea9030f93a6cf60704",
+    "bytes": 2942,
+    "read_credit": 1,
+    "sha256": "0c284a99d06d38cc92dd3b550f5d1aad130c50d7c06e237acacc30e70f41ad6d",
+    "lines": 91,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/lib.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r023"
+    ],
+    "read_ranges": [
+      [
+        1,
+        91
+      ]
+    ],
+    "semantic_summary_zh": "完整91行。明确Matrix仅chat transport，不提供tool approval、cancel、file、supervisor authority。public API导出SDK/ingress/dispatcher/authorizer接口，permit保持私有；gap_fill只在cfg(test)编译，qualification只feature启用。含raw client/permit/seal接口compile_fail文档测试，未执行。",
+    "key_ranges": [
+      {
+        "lines": [
+          1,
+          41
+        ],
+        "meaning": "传输能力边界及编译期合同fixture"
+      },
+      {
+        "lines": [
+          43,
+          91
+        ],
+        "meaning": "模块接线、cfg(test)gap与公开表面"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "明确不存在gap_fill产品入口；公开chat transport不是NDU训练backend。",
+    "limitations": [
+      "完整静态阅读，不执行doc-tests",
+      "不把模块可见性声明等同实际端到端部署"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/admission.rs",
+    "git_blob": "56648b9eda9d779f5fd3b26ed7e9e0a910c1d279",
+    "bytes": 5529,
+    "read_credit": 1,
+    "sha256": "b67dc1adba4d25d4866568f66d4f099c9f034852044493ea381df428f6e958a8",
+    "lines": 155,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/admission.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r024"
+    ],
+    "read_ranges": [
+      [
+        1,
+        155
+      ]
+    ],
+    "semantic_summary_zh": "完整155行。一次claim准入依次建立绝对lease deadline、准备dispatch、已terminal单独闭合、记录prepared、固定transport身份与canonical内容、限时外部grant、刷新revocations、kernel claim、记录authority witness/dispatch claim、再检查cancel并记dispatching，最终进入FinalSendGate。Entered结果借用精确claim，只有准入未进入的路径可要求release。旧migration6 raw digest与migration8 canonical digest明确分开。",
+    "key_ranges": [
+      {
+        "lines": [
+          24,
+          60
+        ],
+        "meaning": "fenced claim准备和内容pin"
+      },
+      {
+        "lines": [
+          61,
+          130
+        ],
+        "meaning": "限时签发、刷新及权威witness落盘"
+      },
+      {
+        "lines": [
+          131,
+          155
+        ],
+        "meaning": "最终cancel/deadline与gate交接"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "真实动作发送许可调度候选；不是NDU数学或数值forward。",
+    "limitations": [
+      "未调用authorizer/数据库/transport",
+      "需继续gate/settlement检验entered后的UNKNOWN语义"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/clock.rs",
+    "git_blob": "791432887139c5d942635fc14c705a9b83c4ed10",
+    "bytes": 6154,
+    "read_credit": 1,
+    "sha256": "b78e7bfa7c1bf6c3b998ea13a383b57133731672d203dc06148a1a7bc2139b4d",
+    "lines": 168,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/clock.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r025"
+    ],
+    "read_ranges": [
+      [
+        1,
+        168
+      ]
+    ],
+    "semantic_summary_zh": "完整168行。DispatchClock以一份monotonic起点和durable epoch计全部签发/SQLite/transport耗时，不把每await当新预算；deadline在exclusive lease前预留1ms且重复读取不续约。独立wall起点允许synthetic fixture epoch；大前跳fail closed，大回拨保monotonic并单次诊断，token protected clock仍负责最终资格。checked arithmetic与i64 durable范围保护。",
+    "key_ranges": [
+      {
+        "lines": [
+          24,
+          79
+        ],
+        "meaning": "单一单调锚和绝对lease截止"
+      },
+      {
+        "lines": [
+          81,
+          134
+        ],
+        "meaning": "wall差异处置及一次诊断"
+      },
+      {
+        "lines": [
+          137,
+          163
+        ],
+        "meaning": "阈值分类和时钟读取"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "有限发送租约计时，不是模型输出优化时域或NDU连续尺度。",
+    "limitations": [
+      "静态阅读，未采样或改系统时钟",
+      "不推断历史任务超时原因"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/clock_tests.rs",
+    "git_blob": "350ab162e3c9c2c79a2aadd3bf3dc148d6236a6e",
+    "bytes": 2316,
+    "read_credit": 1,
+    "sha256": "9aea960550463b5f009ec47c771c1f853612516f4d055e638ae40d0b1f7a07ea",
+    "lines": 70,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/clock_tests.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r026"
+    ],
+    "read_ranges": [
+      [
+        1,
+        70
+      ]
+    ],
+    "semantic_summary_zh": "完整70行，七个既有单元测试覆盖真实elapsed推进、同deadline不续约、授权耗时后过期、durable加法溢出、wall阈值/前跳/回拨分类；tokio sleep实际定时测试与纯分类测试分开。",
+    "key_ranges": [
+      {
+        "lines": [
+          9,
+          70
+        ],
+        "meaning": "时钟/lease普通功能回归"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "发送期限测试，没有训练/推理执行证据。",
+    "limitations": [
+      "测试未执行，不报告通过或历史故障归因"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/gate.rs",
+    "git_blob": "7f33a5ddd0b207e51dbd7771179a8f2cf218198c",
+    "bytes": 17442,
+    "read_credit": 1,
+    "sha256": "569ebd66ec0564adffdf94fce66255aac1ecd7394a630d689eac7cbc48f83fd6",
+    "lines": 425,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/gate.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r027",
+      "b29r028"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        425
+      ]
+    ],
+    "semantic_summary_zh": "完整425行。kernel enter前可返回准入错误；成功进入后立即构造EnteredSend并持有Arc真实proof及原fenced claim，其返回类型不再允许降格为pre-entry错误。proof落盘、transport future构造及每次poll都经过live检查；只缓存不可变canonical payload工作，不缓存authority/session/time结果。取消/deadline/store/身份/authority等entered后故障均保UNKNOWN并仅增加分类诊断。revocation exact epoch/revision、identity、monotonic与wall最大时刻以及绝对deadline在同步工作前后检查。",
+    "key_ranges": [
+      {
+        "lines": [
+          25,
+          104
+        ],
+        "meaning": "entered类型和unknown错误分类"
+      },
+      {
+        "lines": [
+          116,
+          172
+        ],
+        "meaning": "进入前token/内容/权威检查及不可失败类型转换"
+      },
+      {
+        "lines": [
+          174,
+          297
+        ],
+        "meaning": "entered proof持久化与每poll gate"
+      },
+      {
+        "lines": [
+          299,
+          367
+        ],
+        "meaning": "当前revocation/identity/绝对时窗检查"
+      },
+      {
+        "lines": [
+          369,
+          425
+        ],
+        "meaning": "边界和UNKNOWN分类内联测试"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "物理发送边界及生命周期资格；不进行NDU价值计算或模型forward。",
+    "limitations": [
+      "只核实现语义，不执行复现/transport或测试",
+      "保持原UNKNOWN、当前revocation、fence和deadline边界"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/latency.rs",
+    "git_blob": "8110d6d9f4315214b9efd11b9fa54c99d8c35630",
+    "bytes": 3707,
+    "read_credit": 1,
+    "sha256": "a7f27ab0d25374e08f8f35790ce307d2df3eda175505333bc2c38ac9567a44f5",
+    "lines": 101,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/latency.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r029"
+    ],
+    "read_ranges": [
+      [
+        1,
+        101
+      ]
+    ],
+    "semantic_summary_zh": "完整101行。固定无身份标签的累积毫秒bucket/count/sum/max，观察和merge皆饱和加法；duration转u64溢出饱和，max取最大。内联测试核累积bucket、饱和merge，未运行。",
+    "key_ranges": [
+      {
+        "lines": [
+          3,
+          75
+        ],
+        "meaning": "有限低基数telemetry聚合"
+      },
+      {
+        "lines": [
+          77,
+          101
+        ],
+        "meaning": "既有统计单元测试"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "发送性能测量而非SLO保证或训练reward。",
+    "limitations": [
+      "静态阅读，不生成运行指标"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+    "git_blob": "6ec2fff5685d41c853bcf28f5b5ce5cccc773fbc",
+    "bytes": 13818,
+    "read_credit": 1,
+    "sha256": "b8f09d44eb1a4d7206c5a2a6c1fd38474ea9609813ca6ac8e81af78c5a6be268",
+    "lines": 407,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r030",
+      "b29r031"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        407
+      ]
+    ],
+    "semantic_summary_zh": "完整407行。公开transport只能实现带私有seal的raw seam，module-private blanket adapter最终验permit。dispatch_pass每次只claim一条，claim_limit是每轮工作量，避免先抢多条再在broker耗时中到期。Entered分支只settle且错误保持claim；pre-entry才release。terminal观察分别计Succeeded/Redacted、ObservedUnqualified、Failed，不把server acceptance当sent。run_outbox_sender保留失败时partial counters，空队列cancel-aware sleep，错误退出上层。",
+    "key_ranges": [
+      {
+        "lines": [
+          45,
+          107
+        ],
+        "meaning": "有限raw seam与最终私有adapter"
+      },
+      {
+        "lines": [
+          135,
+          209
+        ],
+        "meaning": "固定lease/retry/work量与无身份telemetry"
+      },
+      {
+        "lines": [
+          234,
+          316
+        ],
+        "meaning": "逐条即时claim、typed entered分支"
+      },
+      {
+        "lines": [
+          318,
+          407
+        ],
+        "meaning": "terminal分流及sender生命周期"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "持久消息发送工作循环；无数值模型参数或NDU优化器。",
+    "limitations": [
+      "不执行sender或任何测试",
+      "未把transport accepted、ObservedUnqualified与成功混同"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/permit.rs",
+    "git_blob": "f2e046a0c04a5430598924daa0857d6586f56825",
+    "bytes": 2763,
+    "read_credit": 1,
+    "sha256": "9403b91e6735d2e7ec02442eb7dce7ec1e8e542306e31af42093578c3d21cd15",
+    "lines": 79,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/permit.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r032"
+    ],
+    "read_ranges": [
+      [
+        1,
+        79
+      ]
+    ],
+    "semantic_summary_zh": "完整79行。私有不可clone/deserialize的单次MatrixSendPermit保留entered proof、完整binding、identity、txn/attempt/room/revision/generation；构造只捕获不可变元组，adapter边界独立核同一record和canonical内容。Debug固定摘要，不暴露对象细节。",
+    "key_ranges": [
+      {
+        "lines": [
+          10,
+          30
+        ],
+        "meaning": "私有所有权与Debug边界"
+      },
+      {
+        "lines": [
+          33,
+          79
+        ],
+        "meaning": "immutable capture和最终功能一致性验证"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "最终动作许可，不是学习策略。",
+    "limitations": [
+      "只读普通接口正确性，未尝试绕过许可或执行发送"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/retry.rs",
+    "git_blob": "e172d6ea1a21404dad653904cc5de4fe36400546",
+    "bytes": 6136,
+    "read_credit": 1,
+    "sha256": "b80cdba51baa0f616e8c4d141cd2e34d19a165cdaa0333b483ff99485b58f4b1",
+    "lines": 165,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/retry.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r033"
+    ],
+    "read_ranges": [
+      [
+        1,
+        165
+      ]
+    ],
+    "semantic_summary_zh": "完整165行。只释放未entered的claim；已过期且被新owner接管的Conflict不释放新owner。重试指数退避和稳定jitter有上限，max_attempts后park在i64MAX；rate-limit要求超过配置最大delay也park，不提前重试。不同transport错误保留failure class/hint；park仅计indeterminate，不标成功。",
+    "key_ranges": [
+      {
+        "lines": [
+          3,
+          29
+        ],
+        "meaning": "pre-entry释放保留新owner"
+      },
+      {
+        "lines": [
+          39,
+          124
+        ],
+        "meaning": "有限重试/park及计数"
+      },
+      {
+        "lines": [
+          126,
+          165
+        ],
+        "meaning": "错误分类及普通格式转换"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "动作重试调度，不是输出组合优化或随机训练。",
+    "limitations": [
+      "静态读源码，未重试实际任务",
+      "时钟错误仍返回错误，未推测历史故障原因"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/settlement.rs",
+    "git_blob": "dbc4cf2f8abdc5f4bd375476c09fb603b9b36cc8",
+    "bytes": 4405,
+    "read_credit": 1,
+    "sha256": "d505875613986a45f7565599f4f3d0c7337be6ce4ef030b89332b971e766cc6b",
+    "lines": 120,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/settlement.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r034"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ]
+    ],
+    "semantic_summary_zh": "完整120行。settle持有entered proof/claim，无pre-entry release路径。transport成功先落accepted，只有durable terminal观察才计sent，其他排程reconciliation。Permanent与既有Accepted/Indeterminate并存仍park UNKNOWN，只有store明确Failed才permanentfailure；其他错误记录indeterminate。所有写失败保留entered claim供lease/sync恢复。",
+    "key_ranges": [
+      {
+        "lines": [
+          4,
+          44
+        ],
+        "meaning": "accepted≠terminal以及进入后的持久化"
+      },
+      {
+        "lines": [
+          45,
+          86
+        ],
+        "meaning": "永久响应不抹掉先前UNKNOWN"
+      },
+      {
+        "lines": [
+          87,
+          120
+        ],
+        "meaning": "其他错误的indeterminate恢复调度"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "发送结果持久化；不是模型训练样本质量或NDU reward。",
+    "limitations": [
+      "不把transport accepted当输出质量成功",
+      "未执行store或恢复测试"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/telemetry.rs",
+    "git_blob": "23ea85eb21760555c6622d79e72f516d72cc3583",
+    "bytes": 4172,
+    "read_credit": 1,
+    "sha256": "cde38b82fd35c2c3107026f12f152024ac035d46adde6874a7afd5641deeec98",
+    "lines": 116,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/telemetry.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r035"
+    ],
+    "read_ranges": [
+      [
+        1,
+        116
+      ]
+    ],
+    "semantic_summary_zh": "完整116行。process-local十秒窗口或退出时输出无身份JSON counters/histograms，含entered分类和失败时partial测量。累计饱和/max正确，flush清窗口；日志失败不改变durable send truth，也不授予重试/授权。",
+    "key_ranges": [
+      {
+        "lines": [
+          9,
+          81
+        ],
+        "meaning": "有限观测窗口和聚合"
+      },
+      {
+        "lines": [
+          83,
+          111
+        ],
+        "meaning": "退出/错误诊断与无身份schema"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "运行诊断，不是dispatch ledger、训练质量或完成回执。",
+    "limitations": [
+      "未执行日志或发送器",
+      "时间字段允许不可用，不补造观测"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/telemetry_tests.rs",
+    "git_blob": "ba24acae911b9ffb671b61b358221fdfe6131c2d",
+    "bytes": 2507,
+    "read_credit": 1,
+    "sha256": "d95d1132a14b7edddb0a1a77725a6a7fb2f5f3a4da27555800d05ae69f7e18c7",
+    "lines": 71,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/outbound_v2/telemetry_tests.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r036"
+    ],
+    "read_ranges": [
+      [
+        1,
+        71
+      ]
+    ],
+    "semantic_summary_zh": "完整71行。两组回归覆盖counter饱和、max不累加、histogram合并，以及entered持久化错误仍保留计数且event只有五个顶层字段、counter仅数值/布尔/histogram。",
+    "key_ranges": [
+      {
+        "lines": [
+          4,
+          71
+        ],
+        "meaning": "有限telemetry功能合同"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "诊断格式测试，非真实训练/性能测量。",
+    "limitations": [
+      "测试未执行"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/qualification.rs",
+    "git_blob": "e610c45f40f3e4d6f91ebee8daefe550920c82f6",
+    "bytes": 9106,
+    "read_credit": 1,
+    "sha256": "3ee583aa5bdee49df834bc447fa00e52bd528d4de768430567db6daad1b4091b",
+    "lines": 256,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/qualification.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r037",
+      "b29r038"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        256
+      ]
+    ],
+    "semantic_summary_zh": "完整256行。非默认qualification-failpoints模块，提供owner-private一次性响应丢失资格钩子；只针对精确payload并在收到server event ID后写独立receipt。arm/claim/receipt文件语义和sync目录用于保留失败历史；测试核一次消费和receipt字段。本次只审现成功能边界，未启用或运行钩子。",
+    "key_ranges": [
+      {
+        "lines": [
+          1,
+          6
+        ],
+        "meaning": "非默认资格构建限定"
+      },
+      {
+        "lines": [
+          29,
+          125
+        ],
+        "meaning": "一次性marker/receipt生命周期"
+      },
+      {
+        "lines": [
+          127,
+          189
+        ],
+        "meaning": "私有文件与flush辅助"
+      },
+      {
+        "lines": [
+          191,
+          256
+        ],
+        "meaning": "正常单次消费fixture"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "资格测试辅助，不是产品默认同步/输出质量证明。",
+    "limitations": [
+      "零fault注入/项目执行/网络操作",
+      "不把受控测试事件ID当真实server运行证据"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/sdk.rs",
+    "git_blob": "d147e6a7fa2a272c1a49405d29a779a16e8e9b93",
+    "bytes": 6151,
+    "read_credit": 1,
+    "sha256": "caad73c20949c12be52b4d97ad7fe66adbde9885eb060f46487eccb0f24fbe5f",
+    "lines": 173,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r039"
+    ],
+    "read_ranges": [
+      [
+        1,
+        173
+      ]
+    ],
+    "semantic_summary_zh": "完整173行。公开MatrixSdkClient只包装私有implementation，暴露session/sync facade，无raw client方法。唯一physical send通过sealed trait：lazy future在gate poll后检查room/revision/稳定matrix_generation，采用content模块同一canonical语义、稳定txn；显式disable_retry将重试责任交durable owner，响应event ID解析失败保ResponseLost。可选资格钩子仅feature打开。",
+    "key_ranges": [
+      {
+        "lines": [
+          25,
+          117
+        ],
+        "meaning": "私有SDK封装与正常restore/login/sync入口"
+      },
+      {
+        "lines": [
+          119,
+          173
+        ],
+        "meaning": "sealed lazy发送和owner重试责任"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "消息物理输出接口；content encoder只是JSON，不包含神经forward或训练。",
+    "limitations": [
+      "零physical send/登录/凭据访问",
+      "仅源码接线，不声称当前homeserver资源可用"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs",
+    "git_blob": "593d226fac775fd1a09e42a199bc4be185b6a2cc",
+    "bytes": 31864,
+    "read_credit": 1,
+    "sha256": "58ae49e5287ea55505b563e1ba69348c7b9404ac983efa12122ca91d004747a0",
+    "lines": 868,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r040",
+      "b29r041",
+      "b29r042",
+      "b29r043"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        440
+      ],
+      [
+        441,
+        660
+      ],
+      [
+        661,
+        868
+      ]
+    ],
+    "semantic_summary_zh": "完整868行。私有session/sync实现被sdk facade include，不向消费者导出raw Client。稳定Matrix身份检查、SDK state/cache和session持久化（16KiB、Unix0600单链接、临时文件sync后原子rename）与可替换agentd代际分离。build清SDK自有SyncToken；sync显式采用Hepta durable checkpoint，每次先独占fenced标志，只有完整成功才解开，错误要求重建client避免内部cursor已推进。sync一轮总timeout=config timeout+5s；login/build有5s边界，login_or_restore失败丢旧client再正常登录。保留旧私有send实现，但当前公开facade physical sender另用disable_retry版本，不能把私有旧send当实际公开入口。",
+    "key_ranges": [
+      {
+        "lines": [
+          59,
+          164
+        ],
+        "meaning": "恢复/登录及独立client回退"
+      },
+      {
+        "lines": [
+          166,
+          223
+        ],
+        "meaning": "SDK构建、清内部token和session回调"
+      },
+      {
+        "lines": [
+          237,
+          352
+        ],
+        "meaning": "真实durable sync及错误fence"
+      },
+      {
+        "lines": [
+          354,
+          555
+        ],
+        "meaning": "私有旧send与保守错误分类，公开sender在sdk.rs"
+      },
+      {
+        "lines": [
+          587,
+          709
+        ],
+        "meaning": "identity与session原子保存/正常读取合同"
+      },
+      {
+        "lines": [
+          711,
+          868
+        ],
+        "meaning": "有限sync过滤和内联单元测试"
+      }
+    ],
+    "ordinary_gaps_zh": [
+      "公开restore内部restore_session.await没有本文件5s wrapper，而login_or_restore有；需以实际runtime调用路径判断是否构成启动预算缺口，暂不作为确认缺陷。"
+    ],
+    "product_chain_zh": "checkpoint指Matrix cursor和认证session，均不是数值模型参数checkpoint；真实产品sync消费者存在，尚需store原子commit链核验。",
+    "limitations": [
+      "未访问凭据或调用SDK，未执行测试",
+      "无cryptanalysis；只审既有功能/恢复契约",
+      "源码中版本注释/路径不能代替实际依赖版本核验"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/sync.rs",
+    "git_blob": "a75031edf9ebffd4bf0b805e9846b40632ba06a1",
+    "bytes": 22477,
+    "read_credit": 1,
+    "sha256": "32f2405a1fa3343f349188ee4dcae7bf8ecb3e9ed3f3483e68ead4ed9b40de83",
+    "lines": 509,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sync.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r044",
+      "b29r045",
+      "b29r046"
+    ],
+    "read_ranges": [
+      [
+        1,
+        196
+      ],
+      [
+        197,
+        401
+      ],
+      [
+        402,
+        509
+      ]
+    ],
+    "semantic_summary_zh": "完整509行。真实MatrixSyncComposer把SDK已处理response归一后交owner-local V2原子store；核config/ingress/store同owner，固定整次decision，精确验返回schema/identity/fence/cursor/outcomes。empty unchanged使用fresh store验证不写journal、不伪造commit；CapacityExhausted独立错误。normalize统计所有joined/left state+timeline原件512/16MiB/单1MiB，limited/invite/knock/不完整leave/未解密事件失败关闭；重复式source仅精确同义才去重。支持m.text、redaction、own membership leave/ban、tombstone，egress txn观察不计inbound acceptance。",
+    "key_ranges": [
+      {
+        "lines": [
+          54,
+          199
+        ],
+        "meaning": "真实V2 consumer/unchanged/readiness/精确结果验证"
+      },
+      {
+        "lines": [
+          201,
+          293
+        ],
+        "meaning": "processed response边界、limited拒绝与顺序"
+      },
+      {
+        "lines": [
+          295,
+          390
+        ],
+        "meaning": "事件范围和redacted-because归一"
+      },
+      {
+        "lines": [
+          391,
+          503
+        ],
+        "meaning": "文字/撤销/成员/房间迁移及egress观察"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "产品消息入口只把m.text当可进入inbox内容；图像/音频/视频MessageType不是这里的神经多模态输入，其它类型记unsupported。content JSON与sync checkpoint不能代替encoder latent/numeric checkpoint。gap_fill只有test，limited在这里仍拒绝，源码没有生产补全联接。",
+    "limitations": [
+      "SDK HTTP decoder此前已执行；本文件大小界不宣称限制原HTTP解码",
+      "无模型/网络/数据库/测试执行",
+      "保持UNKNOWN/terminal与egress/inbound统计区分"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/src/sync_tests.rs",
+    "git_blob": "b12ee04ca749338aa10f4a18430b90ecf35b7ff9",
+    "bytes": 23019,
+    "read_credit": 1,
+    "sha256": "e4f7a343b09714c58da58ad90f2c61d711c045dc47eeaaacf6881af35a0a6d75",
+    "lines": 688,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/src/sync_tests.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r047",
+      "b29r048",
+      "b29r049",
+      "b29r050"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        440
+      ],
+      [
+        441,
+        660
+      ],
+      [
+        661,
+        688
+      ]
+    ],
+    "semantic_summary_zh": "完整688行，七组async store/composer回归源：V1内容撤销→重复原decision→冷开仍不回放；nested/missing target持久墓碑；各room批整体拒绝不推进cursor；文字策略/重复/empty unchanged计数；fresh unchanged需真实checkpoint，同token有mutation仍commit，旧checkpoint拒绝；Before/After state及leave/tombstone不自动注册replacement；room version与decision完整语义固定。",
+    "key_ranges": [
+      {
+        "lines": [
+          135,
+          231
+        ],
+        "meaning": "正常撤销/重复与冷恢复"
+      },
+      {
+        "lines": [
+          233,
+          392
+        ],
+        "meaning": "批原子性和inbound统计"
+      },
+      {
+        "lines": [
+          394,
+          547
+        ],
+        "meaning": "unchanged与current checkpoint"
+      },
+      {
+        "lines": [
+          549,
+          688
+        ],
+        "meaning": "membership/tombstone/version和固定decision"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "受控SyncResponse fixture调用真实store候选；无真实homeserver/数值模型训练。",
+    "limitations": [
+      "全部测试未执行，不报告通过",
+      "保留有限输入/现有拒绝策略，不生成攻击复现"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/tests/durable_transport.rs",
+    "git_blob": "01cf0238fd624308a45d0ca8e7733c8263bb74d0",
+    "bytes": 48677,
+    "read_credit": 1,
+    "sha256": "2abdefe682a774c7b45a6ffcc0649043c71cdd1773c8076c43080c0004ccc399",
+    "lines": 1416,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/tests/durable_transport.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r051",
+      "b29r052",
+      "b29r053",
+      "b29r054",
+      "b29r055",
+      "b29r056",
+      "b29r057"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        440
+      ],
+      [
+        441,
+        660
+      ],
+      [
+        661,
+        880
+      ],
+      [
+        881,
+        1100
+      ],
+      [
+        1101,
+        1320
+      ],
+      [
+        1321,
+        1416
+      ]
+    ],
+    "semantic_summary_zh": "完整1416行。现成integration源码使用temp store、FakeTransport/PostSendAckLossTransport和本地资格authorizer；不是本次真实Synapse运行。覆盖inbox去重/room-sender-mention过滤/malformed非fatal；expired claim冷开同txn重用，response loss保每attempt独立grant，延迟sync echo可由前attempt entered lineage确认；pre-I/O恢复、新grant与旧稳定txn；revocation/错签发者拒绝；后续Permanent不能抹先前Accepted，有限backoff最终park UNKNOWN；路径per-agent/Unix0700。",
+    "key_ranges": [
+      {
+        "lines": [
+          99,
+          477
+        ],
+        "meaning": "受控fixture、已有库功能和fake transport"
+      },
+      {
+        "lines": [
+          479,
+          726
+        ],
+        "meaning": "inbox与基本冷开/重试/cancel"
+      },
+      {
+        "lines": [
+          728,
+          1076
+        ],
+        "meaning": "response loss、旧entered lineage和pre-I/O恢复"
+      },
+      {
+        "lines": [
+          1078,
+          1383
+        ],
+        "meaning": "当前资格与保留UNKNOWN的有限重试"
+      },
+      {
+        "lines": [
+          1385,
+          1416
+        ],
+        "meaning": "私有per-agent SDK目录"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "普通transport恢复测试，不含模型encoder、weights或训练样本消费；fixture注释提到真实Synapse资格不构成本次运行证据。",
+    "limitations": [
+      "完整静态阅读；全部测试/签发/SDK/H执行均0",
+      "不提取或改造攻击/密码分析流程",
+      "保存原终态与UNKNOWN，不跳过实际gate"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
+    "git_blob": "d107867b41e0661106e1d3c153064442043afabf",
+    "bytes": 20361,
+    "read_credit": 1,
+    "sha256": "b9b1ca1727edff3d22160605260850279849bea51265313cfaa385528f706a31",
+    "lines": 640,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r058",
+      "b29r059",
+      "b29r060"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        440
+      ],
+      [
+        441,
+        640
+      ]
+    ],
+    "semantic_summary_zh": "完整640行。Unix real kernel/SQLite加lazy fake transport，文件明确不是homeserver、加密session或生产key回执。测试准入前revocation/identity/cancel、broker耗用既有lease、entered后revocation/取消/超时保indeterminate、transport accepted不等sent、经sync确认后冷开成功；显式包含optimization子模块。",
+    "key_ranges": [
+      {
+        "lines": [
+          1,
+          325
+        ],
+        "meaning": "受控fixture及动态当前视图"
+      },
+      {
+        "lines": [
+          327,
+          463
+        ],
+        "meaning": "准入与单一lease边界"
+      },
+      {
+        "lines": [
+          465,
+          637
+        ],
+        "meaning": "accepted/sync/entered取消超时与冷恢复"
+      },
+      {
+        "lines": [
+          639,
+          640
+        ],
+        "meaning": "optimization测试接线"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "发送边界受控回归，不是模型训练/真实服务器完成。",
+    "limitations": [
+      "未执行任何测试或加密操作",
+      "不由fixture推实际生产可靠性"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions/optimization.rs",
+    "git_blob": "9f1c02cf8774d74daa937c9e832562ce1396d887",
+    "bytes": 4743,
+    "read_credit": 1,
+    "sha256": "eb07ce4070552e60da08c21a445d2971d4b011ad65ca5b5550e509994b92aa37",
+    "lines": 147,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/tests/final_poll_regressions/optimization.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r061"
+    ],
+    "read_ranges": [
+      [
+        1,
+        147
+      ]
+    ],
+    "semantic_summary_zh": "完整147行。父final_poll_regressions包含的两组真实store/fake future回归：当前send pending时后续消息attempt=0/无lease；claim_limit只限当前pass，immutable digest每attempt一次但dynamic check随poll继续。entered后cancel当前保UNKNOWN且后续队列历史不改变。",
+    "key_ranges": [
+      {
+        "lines": [
+          6,
+          53
+        ],
+        "meaning": "pending期间观察其他队列项的fixture"
+      },
+      {
+        "lines": [
+          55,
+          147
+        ],
+        "meaning": "即时单条claim、有限工作量与entered取消隔离"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "调度优化及恢复行为测试，无数值NDU训练。",
+    "limitations": [
+      "测试未执行，观察值不是实际性能结果"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/tests/pending_poll_regressions.rs",
+    "git_blob": "a90fe120ebfd78de377b62df20b8bf178f3035bc",
+    "bytes": 14107,
+    "read_credit": 1,
+    "sha256": "e3f7cfd1ddf28e5e365af992a89bd856c1fb43740ce3de78ef395d864600d50a",
+    "lines": 414,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-sdk/tests/pending_poll_regressions.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r062",
+      "b29r063"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        414
+      ]
+    ],
+    "semantic_summary_zh": "完整414行。Unix real kernel/SQLite搭配一次Pending后Ready的fake transport。七个case核pending期间revocation/epoch/feed/identity、future构造阶段撤销、无变更与另一独立nonce claim；保每entry一次immutable digest、每poll当前动态检查、原entered次数不增。非继续状态保UNKNOWN和原事件，冷开结果相同。",
+    "key_ranges": [
+      {
+        "lines": [
+          1,
+          247
+        ],
+        "meaning": "受控authorizer与当前视图变化fixture"
+      },
+      {
+        "lines": [
+          249,
+          379
+        ],
+        "meaning": "有限poll回归和完整冷开事件比对"
+      },
+      {
+        "lines": [
+          381,
+          414
+        ],
+        "meaning": "七个固定回归入口"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "异步发送继续执行合同，不是科学迭代或真实服务器回执。",
+    "limitations": [
+      "全部测试未执行，不提供攻击复现",
+      "仅维护既有库功能及资格语义，不做密码分析"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/src/claim/content.rs",
+    "git_blob": "1760d07ee4bce2390d11588e1388f7ab2e135efe",
+    "bytes": 7280,
+    "read_credit": 1,
+    "sha256": "7aa0d2867d07934a3d7b55052f8ce68ef008a6e747a9a7904eef6828200a69a1",
+    "lines": 173,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/claim/content.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r064"
+    ],
+    "read_ranges": [
+      [
+        1,
+        173
+      ]
+    ],
+    "semantic_summary_zh": "完整173行。pin_outbox_content只固定canonical content/scope身份而非许可或效果证明。BEGIN IMMEDIATE内核完整migrations8/9 DDL、活跃精确claim及message/dispatch/raw内容一致；已有pin要求精确相同。无pin时拒绝继承legacy holds、既有authority/witness或可能entered历史，只允许新pre-pin取消等未进入历史首次pin，最后原子commit。",
+    "key_ranges": [
+      {
+        "lines": [
+          15,
+          89
+        ],
+        "meaning": "critical boundary schema和精确活claim"
+      },
+      {
+        "lines": [
+          91,
+          162
+        ],
+        "meaning": "immutable pin及旧不确定历史不能retrofit"
+      },
+      {
+        "lines": [
+          166,
+          173
+        ],
+        "meaning": "固定DDL空白归一"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "消息canonical内容持久化，不是学习权重快照；正常sender admission实际调用。",
+    "limitations": [
+      "未执行SQL或项目源码",
+      "不删除旧历史、不降低fence/UNKNOWN边界"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/src/claim/mod.rs",
+    "git_blob": "f5a76eec842b6674f07ef3fe1047270c22fad0ab",
+    "bytes": 6582,
+    "read_credit": 1,
+    "sha256": "b8b4cb905cfa4ff3111367f8d8a70701d8515c722d9c40e90a731da0043ea161",
+    "lines": 213,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/claim/mod.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r065"
+    ],
+    "read_ranges": [
+      [
+        1,
+        213
+      ]
+    ],
+    "semantic_summary_zh": "完整213行。MatrixFencedOutboxClaim私有构造且不导出token，仅给record/epoch/claim时间；identity由stabletxn/attempt/leaseepoch/存储digest组成，Debug掩token。定义authority witness、13种attempt事件和12种failure class的精确str往返、公开持久历史记录，content/sql/store分模块承接。",
+    "key_ranges": [
+      {
+        "lines": [
+          12,
+          69
+        ],
+        "meaning": "不透明claim所有权与精确身份"
+      },
+      {
+        "lines": [
+          71,
+          201
+        ],
+        "meaning": "witness/错误/事件合同"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "消息lease与观察历史，不是模型参数或训练checkpoint。",
+    "limitations": [
+      "不分析token密码强度，不读取运行token",
+      "仅静态完整源，不执行"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/src/claim/sql.rs",
+    "git_blob": "20371edafabe487284e21fb88370e1dc5df97a17",
+    "bytes": 11698,
+    "read_credit": 1,
+    "sha256": "9ab5711ccd15e0356b4e71a3ad48b09b36c939696c5a589b4775389330e350fa",
+    "lines": 333,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/claim/sql.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r066",
+      "b29r067"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        333
+      ]
+    ],
+    "semantic_summary_zh": "完整333行。SQL辅助按stabletxn/attempt/leaseepoch/claimtoken摘要比较active identity，live要求recorded位于claim闭开时窗；witness与history查询同完整键，delete必须精确一行。append事件固定字段并受i64转换约束，reader将未知enum/负数/不合法id/digest归corrupt；witness非零代际与格式验证。",
+    "key_ranges": [
+      {
+        "lines": [
+          32,
+          96
+        ],
+        "meaning": "current active和live lease判断"
+      },
+      {
+        "lines": [
+          98,
+          212
+        ],
+        "meaning": "完整键witness/历史/delete/append"
+      },
+      {
+        "lines": [
+          214,
+          333
+        ],
+        "meaning": "固定事件编码、reader与类型转换"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "持久事件/lease功能基础，不是训练history或模型checkpoint。",
+    "limitations": [
+      "未执行SQL/项目测试",
+      "仅核接口/类型与状态正确性，不分析密码学"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/src/claim/store.rs",
+    "git_blob": "9d3bfa9dc1b3f0812deb405f20c6d2757779e40f",
+    "bytes": 29510,
+    "read_credit": 1,
+    "sha256": "058f55a634d2a2f440a639afc4b7a6259a4beaa07d3733a41630005f62d5bb62",
+    "lines": 761,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/claim/store.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r068",
+      "b29r069",
+      "b29r070",
+      "b29r071"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        428
+      ],
+      [
+        429,
+        648
+      ],
+      [
+        649,
+        761
+      ]
+    ],
+    "semantic_summary_zh": "完整761行。fenced claim分两writer transaction：先queue claim，后核精确attempt/time并发布handle，间断只等待原lease过期。旧active必须较早attempt且过期，append Expired后换新identity；prepared/authorized/dispatching各有精确回放。真正entered-use API要求不可构造kernel proof，结合owner、活claim、canonical pin、signed request与witness同一事务写入。结算允许已过期但未被接管的同identity记录结果；新owner/attempt仍拒旧writer。terminal close只接受已有durable事实，原事件不能冒充终态；retry追加原结果和RetryScheduled，精确删除active。",
+    "key_ranges": [
+      {
+        "lines": [
+          13,
+          128
+        ],
+        "meaning": "queue先行与随机handle发布、跨attempt回收"
+      },
+      {
+        "lines": [
+          130,
+          289
+        ],
+        "meaning": "准备/授权/intent明确状态"
+      },
+      {
+        "lines": [
+          291,
+          439
+        ],
+        "meaning": "真实entered token与持久证据联接"
+      },
+      {
+        "lines": [
+          441,
+          650
+        ],
+        "meaning": "取消/结算/terminal close不同语义"
+      },
+      {
+        "lines": [
+          653,
+          761
+        ],
+        "meaning": "完整历史reader与保持新owner的retry事务"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "Matrix动作lease持久化实现，和数值权重checkpoint无关；上层gate只在pre-entry使用release路径。",
+    "limitations": [
+      "静态阅读全文，不执行SQL或恢复复现",
+      "保持既有owner/fence/UNKNOWN，不把期限过期解释为外部效果不存在"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/src/dispatch.rs",
+    "git_blob": "b88d2016c39c6c0a8ee0d8e226583660a2c09c76",
+    "bytes": 51962,
+    "read_credit": 1,
+    "sha256": "647d83f7337cf6c9a6e954e0fed48fc6aa841e1914c1a3dbfdb416bc541e4aaf",
+    "lines": 1370,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/dispatch.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r072",
+      "b29r073",
+      "b29r074",
+      "b29r075",
+      "b29r076",
+      "b29r077",
+      "b29r078"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        440
+      ],
+      [
+        441,
+        660
+      ],
+      [
+        661,
+        866
+      ],
+      [
+        867,
+        1086
+      ],
+      [
+        1087,
+        1306
+      ],
+      [
+        1307,
+        1370
+      ]
+    ],
+    "semantic_summary_zh": "完整1370行。Dispatch ledger以stable Matrix txn保存跨attempt观察。prepare对record/持久row/authority tuple一致校验，重试不清Accepted/Indeterminate，新增未决数量4096封顶。transport accepted/unknown/rejected各自事务记观察，晚到拒绝不能反证更早UNKNOWN。server echo可确认terminal但旧无entered lineage记录为ObservedUnqualified；正式Succeeded/Redacted要完整先前任一attempt的entered-use、claim、witness与content联接全部匹配，当前新attempt不抹旧证据。terminal原子同步outbox sent；reader/claim验证区分Invalid/Corrupt。",
+    "key_ranges": [
+      {
+        "lines": [
+          16,
+          112
+        ],
+        "meaning": "未决上限及7状态合同"
+      },
+      {
+        "lines": [
+          114,
+          396
+        ],
+        "meaning": "authority claim与prepare跨attempt保留语义"
+      },
+      {
+        "lines": [
+          398,
+          668
+        ],
+        "meaning": "transport观察不冒充terminal"
+      },
+      {
+        "lines": [
+          670,
+          983
+        ],
+        "meaning": "sync echo/redaction、legacy unqualified与outbox结算"
+      },
+      {
+        "lines": [
+          985,
+          1050
+        ],
+        "meaning": "先前所有entered lineage与当前最大attempt资格"
+      },
+      {
+        "lines": [
+          1052,
+          1370
+        ],
+        "meaning": "精确reader/观察持久化与字段验证"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "出站消息动作账本，实际SDK sender与sync consumer均调用；raw/canonical payload为消息内容，未涉及模型权重或NDU utility。",
+    "limitations": [
+      "无SQL/运行/测试执行",
+      "ObservedUnqualified终态仅表示观察，不被升级为授权成功",
+      "只审既有库和合同功能，无密码分析/利用"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/src/lib.rs",
+    "git_blob": "83bb45a1c24869258379b3bd0dc206b358bdf9bd",
+    "bytes": 2357,
+    "read_credit": 1,
+    "sha256": "cf18f12b45524ab8a66af8537fe95124e2660345f2b26cca3b31f864bc45ad65",
+    "lines": 68,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/lib.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r079"
+    ],
+    "read_ranges": [
+      [
+        1,
+        68
+      ]
+    ],
+    "semantic_summary_zh": "完整68行。store crate明确只拥有bounded per-agent restart-safe本地队列与typed身份，无SDK/AppServer/supervisor或执行权。公开claim/dispatch/model/store类型；unchanged sync观察隐藏doc且限定owner-local，不是登记wire协议。",
+    "key_ranges": [
+      {
+        "lines": [
+          1,
+          68
+        ],
+        "meaning": "模块声明及精确公开合同"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "持久消息模块而非神经model；后续model.rs名称不能推断数值学习实现。",
+    "limitations": [
+      "静态接线证据，未运行"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/src/model.rs",
+    "git_blob": "1abb0a16e7bee137627d65c271b6ec730bff5d23",
+    "bytes": 17995,
+    "read_credit": 1,
+    "sha256": "97a0367c6011afcc08baf94a202c25fae61a68c418a0eafbcf631334ec1789bd",
+    "lines": 579,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/model.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r080",
+      "b29r081",
+      "b29r082"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        440
+      ],
+      [
+        441,
+        579
+      ]
+    ],
+    "semantic_summary_zh": "完整579行，纯Matrix持久化数据模型。配置定义100–250ms delta coalesce、64KiB batch、1MiB payload、4096 page和65536 event容量；默认150ms/16KiB/1024。定义room/thread绑定、inbox admission状态(Begun/Queued/Admitted/Completed)、pendingapproval、outbox5状态和critical类别、change页与truncated snapshot。MatrixSyncCheckpoint是与inbox原子推进的Hepta-owned cursor；OutboxRecord replaces_event_id由真实最早sent revision派生，不由caller提供。Debug不打印payload。",
+    "key_ranges": [
+      {
+        "lines": [
+          15,
+          103
+        ],
+        "meaning": "固定容量/合并配置与审批控制数据"
+      },
+      {
+        "lines": [
+          105,
+          311
+        ],
+        "meaning": "绑定、cursor、inbox状态合同"
+      },
+      {
+        "lines": [
+          313,
+          470
+        ],
+        "meaning": "outbox消息类别、状态与派生edit目标"
+      },
+      {
+        "lines": [
+          472,
+          579
+        ],
+        "meaning": "change、指标和显式截断snapshot"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "文件名model.rs指数据库记录模型，无神经encoder、可训练head、梯度或数值checkpoint。",
+    "limitations": [
+      "静态数据合同，不将snapshot字段当当前运行数据",
+      "无项目执行/测试"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/src/rand.rs",
+    "git_blob": "331eb08249c9b928a3dd1f425a14ce029c3e6c00",
+    "bytes": 338,
+    "read_credit": 1,
+    "sha256": "70c84eb40105cdab58ef67ba0abf3eb02794090f5c3cb406d130b08ceb5694f2",
+    "lines": 9,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/rand.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r083"
+    ],
+    "read_ranges": [
+      [
+        1,
+        9
+      ]
+    ],
+    "semantic_summary_zh": "完整9行。唯一crate-local兼容函数直接委托codex_state::random_capability_bytes并From转换；没有自定义随机算法、模型采样或新依赖。",
+    "key_ranges": [
+      {
+        "lines": [
+          1,
+          9
+        ],
+        "meaning": "已有库能力字节接口转接"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "claim句柄材料，不是NDU随机过程/训练随机源。",
+    "limitations": [
+      "仅接口阅读；不评估或分析密码学随机性/强度",
+      "未执行随机生成"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/src/recovery.rs",
+    "git_blob": "9c095278bad1a108a7a3a5e7480a0321b0bb8837",
+    "bytes": 7983,
+    "read_credit": 1,
+    "sha256": "3179a67202f78c4eb9f74647d9b7792394e925a2135715e6f8aa34906069e99a",
+    "lines": 199,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/recovery.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r084"
+    ],
+    "read_ranges": [
+      [
+        1,
+        199
+      ]
+    ],
+    "semantic_summary_zh": "完整199行。持久公平调度附属于原inbox，不是新admission权。due按未attempt优先及最早开始排序，只取event ID；当前thread查询基于visible/actionable view和同room binding，包含quarantine避免投影误忽略。begin在可取消调用之前持久预留同event/client，scheduled受next约束，projection可越retry delay但不可越quarantine；finish用attempt+running CAS防晚到覆盖新代。",
+    "key_ranges": [
+      {
+        "lines": [
+          39,
+          94
+        ],
+        "meaning": "正常work与当前thread projection库存"
+      },
+      {
+        "lines": [
+          96,
+          165
+        ],
+        "meaning": "先预留、同一event、保quarantine"
+      },
+      {
+        "lines": [
+          167,
+          199
+        ],
+        "meaning": "completion attempt CAS"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "runtime消息恢复排序，Projection是既有turn只读reconcile，不是模型latent投影或训练权重恢复。",
+    "limitations": [
+      "需runtime消费者继续确认ReconcileOnly，不仅信注释",
+      "未执行store/取消/恢复测试"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/src/store.rs",
+    "git_blob": "8eecbc31fd3a8d01ccf865441ba94c506259f1af",
+    "bytes": 171616,
+    "read_credit": 1,
+    "sha256": "ca12dd350b8faa66c7de268cf01f17de8dfc119dec5c1ce24da246fd0e7c52e2",
+    "lines": 4340,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/store.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r085",
+      "b29r086",
+      "b29r087",
+      "b29r145",
+      "b29r146",
+      "b29r147",
+      "b29r148",
+      "b29r090",
+      "b29r091",
+      "b29r092",
+      "b29r093",
+      "b29r094",
+      "b29r095",
+      "b29r096",
+      "b29r097",
+      "b29r098",
+      "b29r099",
+      "b29r100",
+      "b29r101",
+      "b29r102",
+      "b29r103",
+      "b29r104",
+      "b29r105"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        431
+      ],
+      [
+        432,
+        651
+      ],
+      [
+        652,
+        761
+      ],
+      [
+        762,
+        871
+      ],
+      [
+        872,
+        981
+      ],
+      [
+        982,
+        1091
+      ],
+      [
+        1092,
+        1311
+      ],
+      [
+        1312,
+        1531
+      ],
+      [
+        1532,
+        1741
+      ],
+      [
+        1742,
+        1961
+      ],
+      [
+        1962,
+        2181
+      ],
+      [
+        2182,
+        2401
+      ],
+      [
+        2402,
+        2621
+      ],
+      [
+        2622,
+        2841
+      ],
+      [
+        2842,
+        3061
+      ],
+      [
+        3062,
+        3281
+      ],
+      [
+        3282,
+        3485
+      ],
+      [
+        3486,
+        3698
+      ],
+      [
+        3699,
+        3890
+      ],
+      [
+        3891,
+        4067
+      ],
+      [
+        4068,
+        4287
+      ],
+      [
+        4288,
+        4340
+      ]
+    ],
+    "semantic_summary_zh": "完整主 store 实现：启动迁移及结构/关系核验、owner 与 room generation 绑定、inbox 原身份/dispatch 状态推进、文本输出 coalescing 与精确逻辑 revision、outbox lease、审批恢复、分页快照及可见性视图。历史 lost-ack replay 与新发送资格分别处理；MatrixSyncCheckpoint 是消费游标，不是模型权重。",
+    "key_ranges": [
+      {
+        "lines": [
+          117,
+          327
+        ],
+        "meaning": "open 完整迁移/验证；room 换代需 expected revision、严格新 generation 且无可操作 pending 责任"
+      },
+      {
+        "lines": [
+          481,
+          757
+        ],
+        "meaning": "V1 inbox 与 V2 mutation/tombstone 共用全局 event identity；duplicate 先核原记录，不复活 tombstone"
+      },
+      {
+        "lines": [
+          815,
+          1166
+        ],
+        "meaning": "Begun→Queued/Admitted→Completed 状态和原 message/project/thread/turn identity CAS"
+      },
+      {
+        "lines": [
+          1244,
+          1627
+        ],
+        "meaning": "BEGIN IMMEDIATE 合并文本流、final 替换、精确 fragment replay 与原 revision"
+      },
+      {
+        "lines": [
+          1629,
+          1749
+        ],
+        "meaning": "claim SQL LIMIT 在 stream dependency 检查前；Waiting 跳过但不继续补取候选，调度公平性待结合 consumer/回归确认"
+      },
+      {
+        "lines": [
+          1809,
+          1893
+        ],
+        "meaning": "原 attempt 观察结算和 terminal/retry lost-ack 可恢复，不授予新 Matrix send"
+      },
+      {
+        "lines": [
+          1940,
+          2307
+        ],
+        "meaning": "审批绑定 Agent generation 与 incarnation；同代转移保留原 resolving 决策，跨代删除并记录 resolved"
+      },
+      {
+        "lines": [
+          2376,
+          2718
+        ],
+        "meaning": "快照与事件分页、gap 不前进、固定队列截断标记与持久 event capacity"
+      },
+      {
+        "lines": [
+          3031,
+          3086
+        ],
+        "meaning": "编辑依赖首条 stream 消息，首条尚 Pending/InFlight/RetryScheduled 时 Waiting"
+      },
+      {
+        "lines": [
+          3564,
+          4134
+        ],
+        "meaning": "启动检查76对象、V2 schema identity、精确 dispatch DDL、外键/identity/claim/content/use-entry/legacy hold/已资格化成功关系"
+      }
+    ],
+    "ordinary_gaps_zh": [
+      "待同批 runtime/测试确认：claim_outbox SQL 限额先截候选，再忽略 Waiting，可能产生独立流的队首阻塞；目前不计已执行复现或最终缺陷。",
+      "文本 delta 合并以原 fragment 批上界控制，整体累计 payload 限额的所有分支回归需另核；不从源阅读声称生产超限事件。"
+    ],
+    "product_chain_zh": "这里持久化 Matrix 消息/审批/dispatch 与本地游标；没有 encoder tensor、NDU forward/adjoint、优化器或数值模型加载。SDK canonical content 是序列化。",
+    "limitations": [
+      "纯静态完整阅读；未打开数据库或运行 SQL、Rust、测试、网络。",
+      "库摘要函数仅按既有完整性接口阅读，不研究其密码学性质。",
+      "store.rs 原 b29r088/089 截断零信用，145–148 连续精确补读。"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/src/sync_observation.rs",
+    "git_blob": "0d7ec241ba5e05c74262910a8839184b78c17869",
+    "bytes": 3214,
+    "read_credit": 1,
+    "sha256": "010954e28b61a974e561600d11afdfa13659107c245dd48054c90fe5202d01d1",
+    "lines": 82,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/sync_observation.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r106"
+    ],
+    "read_ranges": [
+      [
+        1,
+        82
+      ]
+    ],
+    "semantic_summary_zh": "verify_unchanged_sync_v1 在原 owner、非零 checkpoint fence、相同且合规的 token 上，用 BEGIN IMMEDIATE 读取当前持久 checkpoint，并复用 V2 ordinary commit capacity 的全部 ceiling/reserve 检查。返回鲜活本地观察而非 durable decision，既不写 journal/时间，也不占 operation identity。",
+    "key_ranges": [
+      {
+        "lines": [
+          14,
+          38
+        ],
+        "meaning": "原 contract 明确不承担响应完整性、房间资格或远端 provenance"
+      },
+      {
+        "lines": [
+          39,
+          81
+        ],
+        "meaning": "精确当前 checkpoint + capacity，只读事务后 Verified 或 CapacityExhausted"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "支持 SDK 空且不变 sync 的游标对账，不是 numerical checkpoint restore。",
+    "limitations": [
+      "纯静态完整82行；未运行任何接口。"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/src/sync_v2.rs",
+    "git_blob": "e80de4e48af6db18576e2b5166005faba4c0728a",
+    "bytes": 30507,
+    "read_credit": 1,
+    "sha256": "ec0c3d452725c0c2fd6667ea42bb13ae46d82f5c37d4d455914e0107c73cd13c",
+    "lines": 780,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/sync_v2.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r107",
+      "b29r108",
+      "b29r109",
+      "b29r110"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        423
+      ],
+      [
+        424,
+        643
+      ],
+      [
+        644,
+        780
+      ]
+    ],
+    "semantic_summary_zh": "V2 将 mutation、逻辑 tombstone、outcome 与 account cursor CAS 放在同一 writer transaction。commit/cancel 用完整 decision identity 做 lost-response replay，先恢复原 durable 结果再核当前容量；fresh event 的语义 identity 刻意不含重新观察时间，但 operation decision 含该时间。",
+    "key_ranges": [
+      {
+        "lines": [
+          99,
+          220
+        ],
+        "meaning": "明确 store 仅 owner-local；commit/cancel 分支及独立 operation lookup"
+      },
+      {
+        "lines": [
+          223,
+          315
+        ],
+        "meaning": "exact replay 优先、容量拒绝独立结果、整批应用与 cursor 原子提交"
+      },
+      {
+        "lines": [
+          317,
+          530
+        ],
+        "meaning": "房间 fence、原来源冲突、destructive mutation 先逻辑 tombstone、timeline inbox/egress observation 与 cursor 同事务"
+      },
+      {
+        "lines": [
+          566,
+          690
+        ],
+        "meaning": "account checkpoint fence 独立于逐房间 fence；精确当前 token CAS"
+      },
+      {
+        "lines": [
+          702,
+          760
+        ],
+        "meaning": "semantic event 与 full decision identity 分离，只按既有 digest 接口核普通功能"
+      }
+    ],
+    "ordinary_gaps_zh": [
+      "107–109 的 future composer 说明已由同批 SDK sync.rs 的现有正常 consumer 补足，不能据注释否认当前接线；store 本身仍不提供远端来源证明。"
+    ],
+    "product_chain_zh": "真实 SDK normalized mutation→owner store→cursor/dispatch 关系；没有 NDU、encoder 数值权重或训练更新。",
+    "limitations": [
+      "纯静态全文780行；无 SQL/Rust/SDK 调用。"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/src/sync_v2_tombstone.rs",
+    "git_blob": "0552350759943268cf896b5112ca8a9d6576b771",
+    "bytes": 22539,
+    "read_credit": 1,
+    "sha256": "c5b7f808510188d17bcc17a8b72595da35c0404f04b0feb2221f8649139d1a60",
+    "lines": 626,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/src/sync_v2_tombstone.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r111",
+      "b29r112",
+      "b29r113"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        440
+      ],
+      [
+        441,
+        626
+      ]
+    ],
+    "semantic_summary_zh": "逻辑 event tombstone 跨该房间后续 fence，room replacement 跨代永久，room leave 仅原 revision/generation；使用 immutable mutation/decision/outcome journal 的固定容量与删除专用 reserve。普通 traffic/cancel 不占最后4096 deletion decision，已 commit 的 exact decision 可以继续恢复。物理 scrub 仅固定预算，逻辑 view fence 不依赖 scrub 全部完成。",
+    "key_ranges": [
+      {
+        "lines": [
+          17,
+          153
+        ],
+        "meaning": "容量常量与 event/room leave/replacement 的不同范围，active inbox dispatch 不被 redaction 同步偷偷擦除"
+      },
+      {
+        "lines": [
+          156,
+          249
+        ],
+        "meaning": "BEGIN IMMEDIATE 内按新 mutation 数、1decision、全部 outcome 预投影并保留 deletion reserve"
+      },
+      {
+        "lines": [
+          251,
+          484
+        ],
+        "meaning": "严格类型和顺序的 journal replay 与写入；Commit/Cancel不能互换"
+      },
+      {
+        "lines": [
+          515,
+          582
+        ],
+        "meaning": "删除内容但保留 identity，room scrub用共享 remaining_budget 有界"
+      },
+      {
+        "lines": [
+          604,
+          606
+        ],
+        "meaning": "V2 token允许ASCII 0x20到0x7e；与store.rs legacy checkpoint reader的ascii_graphic差异需核实际消费者"
+      }
+    ],
+    "ordinary_gaps_zh": [
+      "V2 valid_sync_token 接受空格，主store旧 validate_sync_token 不接受；待真实 checkpoint reader 接线与既有批次去重后判断具体 roundtrip 问题。"
+    ],
+    "product_chain_zh": "这是消息同步留痕、撤销与容量管理，不是模型训练或参数checkpoint。",
+    "limitations": [
+      "纯静态完整626行；未执行SQL、修改journal或运行删除回归。"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/tests/content_binding.rs",
+    "git_blob": "562a349ed670d4f11716d712e579944f67cafc7c",
+    "bytes": 7159,
+    "read_credit": 1,
+    "sha256": "93d3a419f8517d85c23a5bdcd20ab07e1f605e13ffa9496a3c6ad3c76a1b458d",
+    "lines": 219,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/tests/content_binding.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r114"
+    ],
+    "read_ranges": [
+      [
+        1,
+        219
+      ]
+    ],
+    "semantic_summary_zh": "四个本地 SQLite 功能回归验证 content pin 冷开幂等/精确 claim、pre-pin取消后稳定transaction、schema结构校验和到期/invalid pin拒绝。使用固定摘要文本及本地DB夹具，不是 grant 或远端效果 oracle。",
+    "key_ranges": [
+      {
+        "lines": [
+          26,
+          71
+        ],
+        "meaning": "localtempstore+明确room+单个final，claim并prepare"
+      },
+      {
+        "lines": [
+          73,
+          157
+        ],
+        "meaning": "原pin冷开不漂移、旧claim不能覆盖、新pre-pin取消可恢复同txn"
+      },
+      {
+        "lines": [
+          159,
+          219
+        ],
+        "meaning": "结构完整性和expiry检查的既有防御测试定义"
+      }
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "保护序列化输出 identity；不验证 encoder、NDU、numerical weights、真实Matrix服务。",
+    "limitations": [
+      "仅读原219行；未创建DB或执行既有fixture/测试。"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/tests/dispatch_recovery_regressions.rs",
+    "git_blob": "cb0755258b0d842fd57f527a0280e910ab7c222a",
+    "bytes": 13764,
+    "read_credit": 1,
+    "sha256": "5833a370b09f63642820b56d239244cb175f7cd517370d24a54cf1a40c423c14",
+    "lines": 422,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/tests/dispatch_recovery_regressions.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r115",
+      "b29r116"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        422
+      ]
+    ],
+    "semantic_summary_zh": "11个 owner-local SQLite 回归定义覆盖 ack丢失/冷开/新attempt仍保留Indeterminate或Accepted、第一条明确拒绝、旧record/token不能代表新owner、到期后原claim结算但不能发新dispatch、UNKNOWN不能伪终结、prepare幂等、未进入且未被接管的过期claim可释放。",
+    "key_ranges": [
+      {
+        "lines": [
+          32,
+          111
+        ],
+        "meaning": "正常本地单messagefixture；authorization witness仅store状态fixture，非验证grant"
+      },
+      {
+        "lines": [
+          113,
+          274
+        ],
+        "meaning": "跨冷开真实本地历史与原稳定txn保持"
+      },
+      {
+        "lines": [
+          276,
+          422
+        ],
+        "meaning": "到期/接管/UNKNOWN/幂等/预进入释放边界"
+      }
+    ],
+    "ordinary_gaps_zh": [
+      "测试夹具每次只有一个logical output，不覆盖 Waiting 子消息与其他独立logical output的混合领取公平性。"
+    ],
+    "product_chain_zh": "定义 durable output transport recovery；没有真实homeserver/native科学或训练执行证据。",
+    "limitations": [
+      "全文422行只读；11个测试均未运行。"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/tests/durable_core.rs",
+    "git_blob": "793e5e1a9d1e4eff1348f9419823814077774890",
+    "bytes": 39179,
+    "read_credit": 1,
+    "sha256": "d464b613688669626840d926f36d4145213ec5688a6534d522fd798b7fcab138",
+    "lines": 1178,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/tests/durable_core.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r117",
+      "b29r118",
+      "b29r119",
+      "b29r120",
+      "b29r121",
+      "b29r122"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        440
+      ],
+      [
+        441,
+        660
+      ],
+      [
+        661,
+        880
+      ],
+      [
+        881,
+        1100
+      ],
+      [
+        1101,
+        1178
+      ]
+    ],
+    "semantic_summary_zh": "13项本地store测试定义覆盖各agent独立数据库、inbox/txn exact identity、legacy cursor原子性、文本burst/coalescing/完整prefix和root edit、稳定Matrix plane跨agentd generation、Queued/Admitted/Completed冷开、snapshot gap、审批同代incarnation接管和server resolved对账。",
+    "key_ranges": [
+      {
+        "lines": [
+          186,
+          369
+        ],
+        "meaning": "owner隔离、exact重复与游标coldopen"
+      },
+      {
+        "lines": [
+          371,
+          606
+        ],
+        "meaning": "128/10000/300条delta夹具与首条已Sent后的替换；raw fragment batch界不是最终累计文本长度界"
+      },
+      {
+        "lines": [
+          608,
+          790
+        ],
+        "meaning": "agentd换代不改Matrix generation，原dispatch/attempt跨多次coldopen"
+      },
+      {
+        "lines": [
+          792,
+          1178
+        ],
+        "meaning": "snapshot gap与审批原decision保留、旧incarnation拒绝、remote-notification对账测试定义"
+      }
+    ],
+    "ordinary_gaps_zh": [
+      "stream测试仅核单一流内部先root后replacement，不覆盖Waiting edit排在独立已due消息之前且claim_limit=1的情况。",
+      "cursor测试 token 全为无空格短文本，不能证明V2允许token与legacy reader全域一致。"
+    ],
+    "product_chain_zh": "token burst这里是聊天文本delta队列；不含大模型token概率、NDU优化、模型权重训练或数值checkpoint。",
+    "limitations": [
+      "纯静态1178行；13测试未运行，不称10,000delta性能结果。"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/tests/sync_mutation_v2.rs",
+    "git_blob": "34d180265f361cb633f4a46c4f2b24094876559d",
+    "bytes": 82447,
+    "read_credit": 1,
+    "sha256": "d162bd39372c311d8e13c23a2126426bf180d256e6583f0ed9a5dc8b6cdfe809",
+    "lines": 2635,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/tests/sync_mutation_v2.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r123",
+      "b29r124",
+      "b29r125",
+      "b29r126",
+      "b29r127",
+      "b29r128",
+      "b29r129",
+      "b29r130",
+      "b29r131",
+      "b29r132",
+      "b29r133",
+      "b29r134"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        440
+      ],
+      [
+        441,
+        660
+      ],
+      [
+        661,
+        880
+      ],
+      [
+        881,
+        1100
+      ],
+      [
+        1101,
+        1320
+      ],
+      [
+        1321,
+        1540
+      ],
+      [
+        1541,
+        1760
+      ],
+      [
+        1761,
+        1980
+      ],
+      [
+        1981,
+        2200
+      ],
+      [
+        2201,
+        2420
+      ],
+      [
+        2421,
+        2635
+      ]
+    ],
+    "semantic_summary_zh": "完整V2 store回归源，覆盖完整decision lost-ack与后续semantic duplicate差异、容量下调仍恢复旧decision、room leave/replacement与逐房间换代/account cursor分离、原attempt历史结算、ObservedUnqualified不自动升级、整批回滚、V1/V2 event身份兼容、active responsibility和逻辑scrub界、删除reserve及冷开schema完整性。",
+    "key_ranges": [
+      {
+        "lines": [
+          189,
+          521
+        ],
+        "meaning": "Applied/Duplicate/Missing/Tombstoned/Cancelled准确分离，原decision时间变更冲突；replay先于runtime容量"
+      },
+      {
+        "lines": [
+          523,
+          1030
+        ],
+        "meaning": "leave/replacement、新room generation、其他room/account cursor不被误换代，原发送观察的lost-ack保留"
+      },
+      {
+        "lines": [
+          1032,
+          1609
+        ],
+        "meaning": "旧metadata/服务器观察不足以成为entered-use资格；sync失败时outbound观察与cursor同回滚"
+      },
+      {
+        "lines": [
+          1611,
+          2290
+        ],
+        "meaning": "V1/V2身份、active inbox义务及room leave范围回归"
+      },
+      {
+        "lines": [
+          2292,
+          2599
+        ],
+        "meaning": "有界物理scrub之上的逻辑fence、删除reserve和schema校验既有防御测试定义"
+      },
+      {
+        "lines": [
+          2601,
+          2635
+        ],
+        "meaning": "明确schema版本准入"
+      }
+    ],
+    "ordinary_gaps_zh": [
+      "token样例为s1等短ASCII无空格，未覆盖V2允许范围与主store checkpoint reader的roundtrip差异。"
+    ],
+    "product_chain_zh": "均为本地数据库/contract功能回归定义，非真实homeserver确认或训练执行。",
+    "limitations": [
+      "完整2635行只读；未创建DB、未运行fixture、未注入schema或执行任何复现。",
+      "读到既有防御性错误回归只用于接口正确性，不提供攻击步骤/漏洞复现。"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/tests/sync_observation_v1.rs",
+    "git_blob": "2ba3bb6094aaee8ae0ec72039b049adfa90141db",
+    "bytes": 15754,
+    "read_credit": 1,
+    "sha256": "b040e9c16c8d86cde1803938071db684ead007c36d6af2b85eb81500e8f404ae",
+    "lines": 401,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrix-store/tests/sync_observation_v1.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "test_or_test_support_source",
+    "hepta": true,
+    "read_ids": [
+      "b29r135",
+      "b29r136"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        401
+      ]
+    ],
+    "semantic_summary_zh": "四个本地测试函数定义空同步观察的强不变性、exact owner/checkpoint fence、writer序列化和所有ordinary journal容量边界；32次观察不变与冷开定义有证据向量，包括snapshot/cursor/计数/SQLite sequence。capacity拒绝idle readiness不破坏原decision replay或保留删除槽。",
+    "key_ranges": [
+      {
+        "lines": [
+          41,
+          145
+        ],
+        "meaning": "普通tempDB fixture与完整持久状态比较函数"
+      },
+      {
+        "lines": [
+          147,
+          247
+        ],
+        "meaning": "重复观察及未初始化/过期/错误fence均不写入证据"
+      },
+      {
+        "lines": [
+          249,
+          295
+        ],
+        "meaning": "多线程fixture检验BEGIN IMMEDIATE等待前写者并读取最新token"
+      },
+      {
+        "lines": [
+          297,
+          401
+        ],
+        "meaning": "4种journal边界的capacity与replay分离定义"
+      }
+    ],
+    "ordinary_gaps_zh": [
+      "本文件token正常值只有s1/s2，不覆盖V2可接受token到legacy读取校验的全域往返。"
+    ],
+    "product_chain_zh": "empty sync readiness的功能定义，不是云资源实际可用或模型推理成功证据。",
+    "limitations": [
+      "401行完整静态；无并发fixture、DB或测试执行。"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrixd/src/runtime.rs",
+    "git_blob": "1c52894e751ce08d12ca6010c95252ee6c3424b9",
+    "bytes": 23665,
+    "read_credit": 1,
+    "sha256": "eb72ba8fd5e8d6f7d6dd64ba4a4cffb8cc5d27066039bebde483637823ce5383",
+    "lines": 669,
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_29_matrix_protocol_sdk_consumers_9b849/sources/codex-rs/hepta-matrixd/src/runtime.rs",
+    "normal_full_git_fetch": true,
+    "semantic_read_complete": true,
+    "class": "implementation_candidate",
+    "hepta": true,
+    "read_ids": [
+      "b29r137",
+      "b29r138",
+      "b29r139",
+      "b29r140"
+    ],
+    "read_ranges": [
+      [
+        1,
+        220
+      ],
+      [
+        221,
+        440
+      ],
+      [
+        441,
+        660
+      ],
+      [
+        661,
+        669
+      ]
+    ],
+    "semantic_summary_zh": "实际持久 inbox→AppServer admission 与文本输出projector：operation/projection各单独Semaphore；确定room project identity，先durable Begun，再调用bridge，同步验证返回binding/client message。Scheduled+Begun仅允许AllowIfAbsent，其余特别Projection用ReconcileOnly。AppServer只投影非空agent text delta/final与turn terminal；最终文本重放复用精确fragment revision。",
+    "key_ranges": [
+      {
+        "lines": [
+          50,
+          98
+        ],
+        "meaning": "桥接真实MatrixAppServerBridge/Transport，已有thread reconcile而不是任意新建"
+      },
+      {
+        "lines": [
+          129,
+          203
+        ],
+        "meaning": "两独立串行门，recovery pass上界5s只是cooperative，不声称约束inflight外部效果"
+      },
+      {
+        "lines": [
+          209,
+          254
+        ],
+        "meaning": "projected terminal先outbox再admitted/completed持久对账"
+      },
+      {
+        "lines": [
+          256,
+          406
+        ],
+        "meaning": "only supported_text_input；unsupported安全标已处理；原binding/identity检查与ReconcileOnly分流"
+      },
+      {
+        "lines": [
+          408,
+          467
+        ],
+        "meaning": "final精确重放revision、delta顺序revision、stabletxn并入原store"
+      },
+      {
+        "lines": [
+          490,
+          598
+        ],
+        "meaning": "Lagged/Disconnected显式错误要求resync；只text AgentMessage/turn终态参与projection"
+      },
+      {
+        "lines": [
+          601,
+          669
+        ],
+        "meaning": "精确turn identity、分层operation错误和tests模块"
+      }
+    ],
+    "ordinary_gaps_zh": [
+      "本文件未声明或加载NDU/encoder numerical head；实际sample→weights→optimizer→checkpoint训练闭环仍不能从Matrix输入/输出projector推出。",
+      "public SDK restore 的outer deadline不在此runtime文件使用；保留待caller跟进，不据缺timeout直接定生产故障。"
+    ],
+    "product_chain_zh": "实际路线到Codex AppServer UserInput及返回文本投影，支持持久聊天接口；没有本批可见的图片/声音/视频生成、NDU动态portfolio选择、数值weights更新或模型loader。",
+    "limitations": [
+      "669行全文静态；bridge未调用、tests未运行，不当已验证端到端产品效果。",
+      "runtime/input/recovery/实际supervisor与SDK启动消费者需按未读固定scope继续，不能以本文件存在推全链完成。"
+    ]
+  }
+]

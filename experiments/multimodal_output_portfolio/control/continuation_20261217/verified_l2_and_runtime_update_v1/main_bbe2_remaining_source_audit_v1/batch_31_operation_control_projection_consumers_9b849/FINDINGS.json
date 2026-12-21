@@ -1,0 +1,210 @@
+{
+  "schema": "hepta.batch31.ordinary-functional-findings.v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "findings": [
+    {
+      "id": "F31-01",
+      "title_zh": "精确 operation 领取入口未接入安全的过期 Prepared 租约恢复",
+      "kind": "ordinary_recovery_functionality",
+      "status": "confirmed_static_source_difference_no_execution",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-operations/src/exact_claim.rs",
+          "git_blob": "45bdf133b7eaabf59a703f18931fbb8df33c0464",
+          "sha256": "b2daef7a7ddcd50d6c47d20830829a2d8993979c21b36bb02cca7befc515ae87",
+          "bytes": 6730,
+          "lines": [
+            16,
+            65
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store.rs",
+          "git_blob": "b26176f600d761225c4f592c4b77c1398baddecf",
+          "sha256": "9d3a6a0175faff981686edc3382656d5fd39a2d6a6b3b1df9ae598d98700b5da",
+          "bytes": 68852,
+          "lines": [
+            247,
+            355
+          ],
+          "additional_ranges": [
+            [
+              74,
+              109
+            ],
+            [
+              1322,
+              1372
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/exact_claim_tests.rs",
+          "git_blob": "6b3e97c32b634e9a5f499f8ff04a7a109eebc511",
+          "sha256": "908b162f959a5693b841ca9d2e909182ac5dbaa92c1eff416deef74b332a38fe",
+          "bytes": 3469,
+          "lines": [
+            64,
+            110
+          ]
+        }
+      ],
+      "related_prior_context": [
+        "b31c001"
+      ],
+      "observation_zh": "claim_exact 在写事务中直接读取目标行，只接受 Prepared/queued/到期条件，没有先调用 recover_expired_leases_tx。claim_next 则先执行既有恢复；正常 Agentd create_automation_task 路径使用 claim_exact，open 时恢复一次，长驻对象的这条调用链没有额外恢复。现有 exact-claim test 在重领前显式 recover_expired_leases，未覆盖同对象隐式恢复。",
+      "scope_zh": "正常生命周期下，尚未跨入 dispatch 的租约到期后仍需要显式恢复或重新 open 才能通过这个精确入口。外部调用者可自行恢复，故不声称整个系统不可恢复；不扩大为重复发送、权限绕过或已观察生产故障。",
+      "minimal_design_zh": "复用原 recover_expired_leases_tx，在同一精确 claim 写事务、同一获取锁后的 clock 下执行后再读取目标行；保存既有 Prepared 与 dispatching/dispatched 的不同恢复规则。",
+      "normal_regressions_zh": [
+        "同一打开的 store 中，正常 Prepared 租约到期可精确重领目标行；其它目标不被此调用领走。",
+        "未到期租约不抢占；进入 dispatch 的过期操作保持 Indeterminate，不自动重发。",
+        "旧 generation/fence 不能完成新领取；attempt 上限与时钟/整数错误不改变原合同。"
+      ],
+      "duplicate_relation_zh": "不同于 F29 出站依赖队头等待；这里是 durable source exact-claim 的恢复接线。",
+      "executed": false,
+      "production_modified": false
+    },
+    {
+      "id": "F31-02",
+      "title_zh": "来源端 destination receipt 桥接需完整类型身份绑定",
+      "kind": "ordinary_typed_contract_consistency",
+      "status": "confirmed_static_public_api_gap_current_producer_bound",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store.rs",
+          "git_blob": "b26176f600d761225c4f592c4b77c1398baddecf",
+          "sha256": "9d3a6a0175faff981686edc3382656d5fd39a2d6a6b3b1df9ae598d98700b5da",
+          "bytes": 68852,
+          "lines": [
+            1227,
+            1249
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/durable_model.rs",
+          "git_blob": "e7b2eb76abc79cc3e2a8ee7ae08f84e07b094a94",
+          "sha256": "f26394387243b5578bff328ec41ce4deeaa7a9bdc72e4303a07a9497dc889609",
+          "bytes": 11631,
+          "lines": [
+            264,
+            297
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/destination_dedupe.rs",
+          "git_blob": "96ccaa23824ad352b19aada375e0a3d326983b32",
+          "sha256": "bbbacef3d9a341d6800df327a8c93355c26e9daf4cf788b626ff1b76d025d53c",
+          "bytes": 12020,
+          "lines": [
+            118,
+            148
+          ],
+          "additional_ranges": [
+            [
+              261,
+              291
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/tests/destination_recovery_binding.rs",
+          "git_blob": "5f2cc76f67d4194bb344cb94e6e4b944c66a5004",
+          "sha256": "3d93741282202bf9540a3f9ce2fcdce68f5e3527953051cb9c13b4450f65e290",
+          "bytes": 14123,
+          "lines": [
+            1,
+            404
+          ]
+        }
+      ],
+      "related_prior_context": [
+        "b31c001",
+        "b31c002"
+      ],
+      "observation_zh": "reconcile_destination_receipt 只显式检查 outcome 非零，随后使用 receipt 的 scope/operation/outcome 进入 observer 终态；此入口未核 source intent 的 destination、payload_digest，也未核 receipt.semantic_digest 与其 identity。DestinationDedupeStore 及真实 Automation producer/observe 已有完整身份绑定。",
+      "scope_zh": "这是公共 typed API 的防御性一致性缺口。当前已读 Automation 消费者构造并比对预期完整身份，不能据此声称真实生产链已错误结算。既有 destination recovery 测试针对目标端 observe/begin，未直接覆盖来源端桥接。",
+      "minimal_design_zh": "在来源端同一事务里读取原 intent，调用既有 identity 校验并比对 destination/scope/operation/payload 及 semantic digest 后，复用原 observer/fence 终态逻辑；必要时仅提取私有事务 helper，避免分离检查和提交。",
+      "normal_regressions_zh": [
+        "匹配的真实类型 receipt 正常结算，精确重放幂等不变。",
+        "来自另一正常 destination/operation 的 receipt 与本 source intent 不匹配时返回类型错误且不改变状态。",
+        "保留当前 owner generation、stale observer、terminal conflict 与历史 tombstone 规则。"
+      ],
+      "duplicate_relation_zh": "不是 F29 opaque token codec 或出站队列问题，也不将既有目的端绑定重复记为缺失。",
+      "executed": false,
+      "production_modified": false
+    },
+    {
+      "id": "F31-03",
+      "title_zh": "Matrix companion 错误路径须保留运行时观察所有权",
+      "kind": "ordinary_resource_ownership_and_cleanup",
+      "status": "confirmed_static_take_before_fallible_return",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/matrix.rs",
+          "git_blob": "c62c86d2301a49cccdf21dcfb17beaa468cd7475",
+          "sha256": "f30c4bc817b3ebcb4ff53b6bc0a95240129dd8a03be29610266e888599a025e2",
+          "bytes": 32068,
+          "lines": [
+            466,
+            659
+          ],
+          "additional_ranges": [
+            [
+              183,
+              247
+            ],
+            [
+              319,
+              389
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/lease.rs",
+          "git_blob": "9bbf6dce42af4e74d6e23f6b20c00c23043e8109",
+          "sha256": "adedb5770b59862790a4dcdd74f013f9d16de3fddf0d9fce266bb4055ed699b7",
+          "bytes": 9236,
+          "lines": [
+            231,
+            248
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/lease_removal.rs",
+          "git_blob": "23e46f3eff2f548882f160a4f37e8dfe08813e5a",
+          "sha256": "3702a761665c8b674e990368cccb937e7fec9190b0e6bf76e4d0db3ef3df416c",
+          "bytes": 2811,
+          "lines": [
+            1,
+            82
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/lease_removal_tests.rs",
+          "git_blob": "3b0885bafb74540e64220d6e530492c635db0d7a",
+          "sha256": "f0c9d6e3296548eb38d40d92e438334fc164e96fa7fdc3c069d5aa5910d97a73",
+          "bytes": 5651,
+          "lines": [
+            1,
+            171
+          ]
+        }
+      ],
+      "related_prior_context": [],
+      "observation_zh": "tick 先 runtime.take，在最终 put-back 前有多个 driver、deadline、metadata 和 lease cleanup 的 ? 返回点；失败时 slot 中可能不再持有原 MatrixRuntime。spawn/adopt 的部分失败只请求 kill 后返回或删除 lease，未观察终态。Matrix lease 删除也没有 agent ProcessLeaseRemoval 的 unlink-success/resync 见证。",
+      "scope_zh": "只说明正常错误处理的 owner 保存与清理证据缺口；没有执行进程、制造泄漏、重放故障，也不把 kill 返回、文件消失或 PID 猜测当作已退出。",
+      "minimal_design_zh": "以原地借用或保证所有返回路径还原的 RAII owner 处理 tick；已创建子进程的清理保留 pending termination 观察状态。观察到退出后，按具体 root 与完整 Matrix lease 绑定删除见证，sync 失败可继续完成原清理，不提前重启。",
+      "normal_regressions_zh": [
+        "受控 ProcessDriver 在 poll/stop/kill/deadline 路径返回普通错误，slot 仍保留同一 process identity 和后续观察能力。",
+        "后续观察到真实 terminal 才清理并允许原有重启规则；错误不能清除 owner 或 UNKNOWN。",
+        "lease unlink 成功而目录 sync 尚未完成时保留具体清理见证，不能误删替代 lease。"
+      ],
+      "duplicate_relation_zh": "与 F18-01 外层 with_slot map 恢复不同；与 F26-01 Browser transport 资源所有权同类但消费对象和路径不同，不声称既有补丁已覆盖 Matrix。",
+      "executed": false,
+      "production_modified": false
+    }
+  ],
+  "scope": "Static functionality and defensive typed-contract review only; no project/tests/science/H/native/ref action, no cryptanalysis or exploitation.",
+  "production_fixes_applied": false
+}

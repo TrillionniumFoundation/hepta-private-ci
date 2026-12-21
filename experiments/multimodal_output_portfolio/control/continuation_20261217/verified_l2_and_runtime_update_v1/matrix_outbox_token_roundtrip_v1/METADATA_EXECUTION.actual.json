@@ -1,0 +1,22 @@
+{
+  "schema": "hepta-f29-metadata-execution-v1",
+  "actual": {
+    "chunk_id": "c4b7b7",
+    "wall_time_seconds": 0.085381078,
+    "exit_code": 0,
+    "original_token_count": 231,
+    "output": "{\"normal\": true, \"checks_before_output_readback\": 647, \"checks_total\": 648, \"changed_files\": [{\"path\": \"codex-rs/hepta-matrix-store/src/store.rs\", \"added_lines\": 16, \"removed_lines\": 1, \"preimage_git\": \"8eecbc31fd3a8d01ccf865441ba94c506259f1af\", \"postimage_git\": \"7fd5ebb5ae5eb77a340aac7c2095baf341d5a410\"}, {\"path\": \"codex-rs/hepta-matrix-store/tests/scheduling_cursor_regressions.rs\", \"added_lines\": 476, \"removed_lines\": 0, \"preimage_git\": null, \"postimage_git\": \"29a16016dee7e815320e8ccd8d790ddf4430660b\"}], \"patch\": {\"file\": \"PATCH.diff\", \"bytes\": 18238, \"sha256\": \"32da7495445b8ed074cb10595fbed3136bd245aa2dd419626c34766a16313269\", \"git_blob\": \"fcb0f4bf0e1a10d0c3eadb6158fd47bf9f128006\"}, \"validation\": {\"file\": \"METADATA_VALIDATION.json\", \"bytes\": 7893, \"sha256\": \"0722dc970bace505b0c970ccf7a9d64ee8f27d2649f2e485238112cb34a8dcfa\", \"git_blob\": \"15fe93c7fd69d118d00c6fcb425a19278a01a96a\"}, \"tests_executed\": false}\n"
+  },
+  "metadata_only": true,
+  "no_Rust_SQL_model_test_or_H_execution": true,
+  "history": [
+    {
+      "event": "long context write call aborted before dispatch after peer message",
+      "effect": "No filesystem write or source execution occurred; same fixed text resumed in two shorter normal calls."
+    },
+    {
+      "event": "One documentation write and one store-only documentation call aborted before dispatch on incoming steering",
+      "effect": "No filesystem write or project execution; documents composed in smaller subsequent normal calls."
+    }
+  ]
+}

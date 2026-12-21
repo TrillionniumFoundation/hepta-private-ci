@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.original-kappa-prospective-filter.static-review.v1",
+  "execution": {
+    "science": 0,
+    "models": 0,
+    "solvers": 0,
+    "codecs": 0,
+    "receivers": 0,
+    "AST_or_import": 0,
+    "H": 0,
+    "project_tests": 0,
+    "ref_mutations": 0
+  },
+  "base": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac",
+  "old_frozen_packages_unchanged": true,
+  "prior_theory_delivery": "92d20d4d61304d9fc1eda873cf77f98e7b76c522",
+  "current_source_reads": [
+    {
+      "path": "full_theta_phase1_l2_receiver_v1/endpoint_data_core.py",
+      "bytes": 53014,
+      "sha256": "ca755257b1d024116e8098abbbb5658b5e77d2960e49526c0e9d5c20c064b6b8",
+      "git_blob": "5dbc45ca872243b91e313226c2dd7a67abc49b43",
+      "lines": "539-680",
+      "chunk": "334b97",
+      "prior_complete_review": "full_theta_phase1_l2_receiver_peer_v1"
+    },
+    {
+      "path": "full_theta_phase1_l2_restoration_v1/l2_restoration.py",
+      "bytes": 29964,
+      "sha256": "2a3f0158937c0173e19d2b71dd1a9cf1c26f7f61ea2b40a10dd65c177f2f79cd",
+      "git_blob": "542e83a7e44e3110876f9c5a929a052cbdde7fcc",
+      "lines": "294-332; earlier 315-566",
+      "chunks": [
+        "f3dba4",
+        "986701"
+      ]
+    }
+  ],
+  "saved_data_reads": [
+    {
+      "path": "full_theta_phase1_l2_receiver_v1/ROOT_NORMAL.json",
+      "bytes": 5702,
+      "sha256": "a6a9829a354d296c7c18facbad1fca55d50b500cac63f5af6bbb4943492cfb69",
+      "git_blob": "ad14467dff81f9b5798a805e7a1650a216ee50a8",
+      "extent": "complete JSON read",
+      "chunk": "f48456"
+    },
+    {
+      "path": "full_theta_phase1_l2_receiver_v1/actual_one/RATIONAL_AND_QUALITY.json",
+      "bytes": 946801,
+      "sha256": "b415cd4da161ed5640e877ad07c69d380d580640182d1a67bc14556ff8850a1c",
+      "git_blob": "df9c573ffdab4f5eacdf1660ea7c2257a53f2ee7",
+      "extent": "complete bytes metadata; JSON selected saved classification flags and existing margins only, not all 946801 bytes semantically reviewed",
+      "chunk": "a5eadf"
+    }
+  ],
+  "primary_reference": {
+    "title": "Nonlinear programming without a penalty function",
+    "authors": [
+      "Roger Fletcher",
+      "Sven Leyffer"
+    ],
+    "journal": "Mathematical Programming",
+    "volume": 91,
+    "issue": 2,
+    "pages": "239-269",
+    "year": 2002,
+    "doi": "10.1007/s101070100244",
+    "official_publication": "https://discovery.dundee.ac.uk/en/publications/nonlinear-programming-without-a-penalty-function/",
+    "original_pdf": "https://citeseerx.ist.psu.edu/document?doi=2b010cefc5e40fa3d4897d84e58d8d6e8d4be27a&repid=rep1&type=pdf",
+    "primary_refs": [
+      "turn612805174search0",
+      "turn612805174search6"
+    ],
+    "actually_read": "official publication metadata and primary PDF indexed first page including C2 assumption; not complete 31-page paper",
+    "direct_open_attempts": "both returned InternalError, preserved; normal primary search retrieved the cited content"
+  },
+  "claims_not_made": [
+    "existing three candidates become kappa-feasible",
+    "global convergence or optimality",
+    "full-theta infeasibility",
+    "masked span contains all feasible directions",
+    "new DeltaQ causal attribution",
+    "original VJP correctness independently re-proved",
+    "runtime empirically improved"
+  ],
+  "future_execution": "new source, complete input, exact output schema, cost review and ROOT-only approved dispatch required"
+}

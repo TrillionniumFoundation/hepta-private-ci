@@ -1,0 +1,13 @@
+# Colab入口v2完整静态审阅
+
+对象colab_entry_v2.py：6369B，SHA256 6af24d7084334580bc92e91383c896c688bfe8d1abb78f3c5cf48213cac6105d，Gite5f495ab5cfd79872f9cba54eb798711cbd23c4e。已完整只读源码，本地元数据相等。没有运行入口、诊断、runpy、provider、模型或求解器。
+
+原v1的官方输入根与source/INPUT准入前缀逐字比较结果：true。固定源仍5f46caa6…、INPUT仍61c4f0bb…；使用官方inputs.parent推work，无cwd前提，只核官方attestation路径而不写它。原argv只调用一次冻结源码。
+
+正常路径完整读取原RESULT和MANIFEST，核schema、input SHA、normal、publication_complete、RESULT全文pin和288位置。OUTPUT逐字承载RESULT；CARRIER保存原manifest的完整UTF-8与SHA，可重建其原字节。
+
+非零退出先有界读取原FAILURE，只有原schema、normal=false和input SHA合格才以原字节作为OUTPUT。缺少或不合格时生成明确carrier-error，不把该正文称为诊断原件；退出仍非零。正常程序返回却发布验收失败时亦明确carrier-error、改为carrier非零。不存在重新调用诊断的分支。
+
+两路都独占写同名OUTPUT、CARRIER并完整回读，单件4MiB帽。写到一半、官方root/pin早期拒绝、硬终止等仍可能无完整二件；ROOT必须保存真实外部终态，不能以本审阅预先判normal。旧v1未执行且其失败复制缺口保留历史；v2在可控制的非零返回范围内补上该缺口。
+
+未见v2新的执行前静态阻断。这个结论只覆盖6369B源码与固定接口，不替代live协议、资源、7输入、provider原job及真实artifact的ROOT验收，也不声明任何ΔQ数值。
