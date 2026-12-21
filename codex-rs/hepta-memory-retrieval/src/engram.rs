@@ -750,6 +750,27 @@ pub fn settle_engram(
     snapshot: &EngramSnapshotV1,
     policy: &EngramDynamicsPolicyV1,
 ) -> Result<EngramRecallReceiptV1, EngramErrorV1> {
+    #[cfg(feature = "hia-native")]
+    {
+        settle_engram_with_path_order(cue, union, snapshot, policy, path_order::order_paths)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        settle_engram_with_path_order(cue, union, snapshot, policy, |last_paths| {
+            let path_key = |&(i, value): &(usize, FixedQ32)| (std::cmp::Reverse(abs_raw(value.raw())), i);
+            last_paths.sort_unstable_by_key(path_key);
+            Ok(())
+        })
+    }
+}
+
+fn settle_engram_with_path_order(
+    cue: &MemoryCueV1,
+    union: &CandidateUnionV1,
+    snapshot: &EngramSnapshotV1,
+    policy: &EngramDynamicsPolicyV1,
+    order_paths: impl FnOnce(&mut [(usize, FixedQ32)]) -> Result<(), EngramErrorV1>,
+) -> Result<EngramRecallReceiptV1, EngramErrorV1> {
     cue.validate().map_err(EngramErrorV1::Recall)?;
     union.validate().map_err(EngramErrorV1::Recall)?;
     let graph = snapshot.indexed()?;
@@ -910,7 +931,7 @@ pub fn settle_engram(
         last_paths.select_nth_unstable_by_key(path_limit, path_key);
         last_paths.truncate(path_limit);
     }
-    last_paths.sort_unstable_by_key(path_key);
+    order_paths(&mut last_paths)?;
     let activation_paths = last_paths
         .into_iter()
         .map(|(i, contribution)| {
@@ -1578,6 +1599,10 @@ mod rank_inhibition;
 #[cfg(any(feature = "hia-native", test))]
 #[path = "engram_sparse_order.rs"]
 mod sparse_order;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "engram_path_order.rs"]
+mod path_order;
 
 #[cfg(test)]
 #[path = "engram_tests.rs"]

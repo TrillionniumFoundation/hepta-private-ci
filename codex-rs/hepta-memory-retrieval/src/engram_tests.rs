@@ -2265,3 +2265,6 @@ mod confidence_tests;
 
 #[path = "engram_rank_inhibition_tests.rs"]
 mod rank_inhibition_tests;
+
+#[path = "engram_path_order_tests.rs"]
+mod path_order_tests;
