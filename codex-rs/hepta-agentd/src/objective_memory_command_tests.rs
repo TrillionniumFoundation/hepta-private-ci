@@ -1,6 +1,9 @@
 //! The exact file-command function called by the binary, with real signed
 //! Objective publication, control socket and SQLite owners; no response stub.
 
+#[path = "objective_memory_binary_tests.rs"]
+mod binary;
+
 use std::io::Write;
 
 use pretty_assertions::assert_eq;
@@ -14,7 +17,14 @@ use crate::run_objective_memory_command_v1;
 use super::*;
 
 async fn bounded_fixture(maximum_records: usize) -> CandidateFixture {
-    let fixture = Fixture::with_profile(ServingProfile::Production).await;
+    attach_bounded_fixture(
+        Fixture::with_profile(ServingProfile::Production).await,
+        maximum_records,
+    )
+    .await
+}
+
+async fn attach_bounded_fixture(fixture: Fixture, maximum_records: usize) -> CandidateFixture {
     let owner = Arc::new(
         AgentdObjectiveInputOwnerV1::new(
             fixture.state.identity().agent_id.clone(),
