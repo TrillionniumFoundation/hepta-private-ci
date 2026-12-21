@@ -295,5 +295,28 @@ class RunnerChecks(unittest.TestCase):
         result = self.mock_rejection_main(True)
         self.assertIn("independent_original_coordinate", result["arm"]["rejection"])
 
+    def test_F16_checkpoint_storage_promotes_exactly_to_registered_parent_F32(self):
+        import struct
+        import torch
+        # Real pinned checkpoint header, read without tensor evaluation:
+        # sha256 116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1
+        # embed_out.weight: F16, shape [50304, 128], data_offsets [0, 12877824].
+        # Exercise that storage format on small synthetic values, not model rows.
+        for dtype, storage in [(np.float16, "F16"), (np.float32, "F32")]:
+            values = np.array([[1., -0.], [2**-14, 65504.], [-65504., .333251953125]], dtype=dtype)
+            header = json.dumps({"embed_out.weight": {"dtype": storage, "shape": [3, 2],
+                                "data_offsets": [0, values.nbytes]}}).encode()
+            header += b" " * ((-len(header)) % 8)
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "model.safetensors"
+                path.write_bytes(struct.pack("<Q", len(header)) + header + values.tobytes())
+                details = {}
+                actual = runner.read_parent_head(Path(directory), {"vocabulary": 3, "hidden_width": 2}, np, details)
+                expected = torch.from_numpy(values.copy()).to(dtype=torch.float32).numpy()
+                np.testing.assert_array_equal(actual.view(np.uint32), expected.view(np.uint32))
+                self.assertEqual(details["checkpoint_head_storage_dtype"], storage)
+                self.assertEqual(details["checkpoint_head_bytes_read"], values.nbytes)
+                self.assertEqual(details["F32_parent_head_bytes"], actual.nbytes)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

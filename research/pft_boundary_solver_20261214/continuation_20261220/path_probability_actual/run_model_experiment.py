@@ -157,8 +157,8 @@ def read_registered_inputs(source, protocol, item, freeze, np, helpers):
     return inputs, margin, archived, writable, metadata
 
 
-def read_parent_head(model_path, protocol, np):
-    """Read the already hashed safetensors head, without creating a model."""
+def read_parent_head(model_path, protocol, np, details=None):
+    """Read the hashed checkpoint head and exactly promote it to parent F32."""
     with (model_path / "model.safetensors").open("rb") as stream:
         size_bytes = stream.read(8)
         if len(size_bytes) != 8:
@@ -170,13 +170,19 @@ def read_parent_head(model_path, protocol, np):
         spec = header["embed_out.weight"]
         shape = [protocol["vocabulary"], protocol["hidden_width"]]
         start, end = spec["data_offsets"]
-        if spec["dtype"] != "F32" or spec["shape"] != shape or end - start != math.prod(shape) * 4 or start < 0:
+        storage = {"F16": ("<f2", 2), "F32": ("<f4", 4)}.get(spec["dtype"])
+        if storage is None or spec["shape"] != shape or end - start != math.prod(shape) * storage[1] or start < 0:
             raise ValueError("pinned parent output-head tensor shape or dtype differs")
         stream.seek(8 + header_size + start)
         data = stream.read(end - start)
         if len(data) != end - start:
             raise ValueError("truncated parent output head")
-    head = np.frombuffer(data, dtype="<f4").reshape(shape).copy()
+    # Every finite F16 value is exactly representable in F32, matching the
+    # registered from_pretrained(torch_dtype=torch.float32) checkpoint promotion.
+    head = np.frombuffer(data, dtype=storage[0]).reshape(shape).astype(np.float32)
+    if details is not None:
+        details.update(checkpoint_head_storage_dtype=spec["dtype"], checkpoint_head_bytes_read=len(data),
+                       F32_parent_head_bytes=head.nbytes, checkpoint_promotion="exact_F16_or_F32_to_F32")
     if head.dtype != np.float32 or not np.isfinite(head).all():
         raise ValueError("finite native F32 parent head required")
     return head
@@ -376,13 +382,12 @@ def main():
             results["input_provenance"] = provenance
             costs["npz_archives_read"] = provenance["npz_archives_read"]
         with timed_stage(phases, "parent_head_tensor_read_and_archived_parent_checks") as costs:
-            parent_head = read_parent_head(args.model, protocol, np)
+            parent_head = read_parent_head(args.model, protocol, np, details=costs)
             for label, candidate in [("margin", margin), ("archived_exact_q", archived)]:
                 if not np.array_equal(parent_head[writable].view(np.uint32), candidate["parent_rows"].view(np.uint32)):
                     raise ValueError(label + " candidate parent rows differ from the pinned complete head")
             results["parent_full_head_sha256"] = helpers.array_digest(parent_head)
             costs["checkpoint_head_tensor_reads"] = 1
-            costs["checkpoint_head_bytes"] = parent_head.nbytes
         hidden = margin["hidden"].astype(np.float64)
         protection = margin["protection_hidden"].astype(np.float64)
         targets = inputs[item["target_key"]]
