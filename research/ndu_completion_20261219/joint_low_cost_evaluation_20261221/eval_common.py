@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 SEEDS = (1103, 2207, 3301)
 ARMS = ("actor_only", "generator_only", "joint", "static_T")
 POLICIES = ("initial_dynamic", "actor_only", "generator_only", "joint", "static_T", "initial_static_T")
-SOURCES = ("eval_common.py", "checkpoint_gate.py", "laws.py", "paths.py", "export.py", "score.py", "PROTOCOL_ZH.md")
+SOURCES = ("eval_common.py", "checkpoint_gate.py", "laws.py", "paths.py", "export.py", "score.py", "score_stats.py", "PROTOCOL_ZH.md")
 REFERENCE = {"frozen_generator.py": "1c013d4acff9b264255ca790c2ee1a6ca0b7c24d2b731778502409c23c5f7e2b",
              "linear_actor.py": "24182d21bd64614252b035e427d6d99b370f7dc5c3785f57b35f59be8dc3c621"}
 TRAIN_PUBLICATION = "ecbb793d13f54ffd9f432f40f889abe613f8a0e5"
