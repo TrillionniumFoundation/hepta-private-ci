@@ -119,9 +119,15 @@
         "codex-rs/utils/string/build.rs"
       ],
       "consumer_packages": [
-        {"package": "codex-utils-string", "path": "codex-rs/utils/string"},
-        {"package": "codex-skills-extension", "path": "codex-rs/ext/skills",
-         "route_kind": "direct-utility-owner-v1"}
+        {
+          "package": "codex-utils-string",
+          "path": "codex-rs/utils/string"
+        },
+        {
+          "package": "codex-skills-extension",
+          "path": "codex-rs/ext/skills",
+          "route_kind": "direct-utility-owner-v1"
+        }
       ],
       "production_entry": "codex-rs/utils/string/src/truncate.rs::approx_tokens_from_byte_count <- codex-rs/ext/skills/src/render.rs::SkillMetadataBudget::cost_from_counts",
       "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
@@ -748,7 +754,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw; NDU mul_q32_ties_even through separate nearest-even operation 6; Objective adapt_evidence_requirement and encode_objective_function_v1 use operation 3 for their original confidence PPM bounds. The raw ratio computes floor(ppm * 2^32 / 1_000_000) without overflow across all u32 PPM values; admission retains its prior 1_000_000 limit. Mapping/range/identifier and projection error order, source bindings, canonical bytes, complete-call budgets and all writers stay with their existing owners. Native rejection follows the existing arithmetic or projection error, without a Rust fallback.",
+      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw; NDU mul_q32_ties_even through separate nearest-even operation 6; Objective adapt_evidence_requirement and encode_objective_function_v1 use operation 3 for their original confidence PPM bounds. The raw ratio computes floor(ppm * 2^32 / 1_000_000) without overflow across all u32 PPM values; admission retains its prior 1_000_000 limit. Mapping/range/identifier and projection error order, source bindings, canonical bytes, complete-call budgets and all writers stay with their existing owners. Native rejection follows the existing arithmetic or projection error, without a Rust fallback. The standalone memory-retrieval feature and owner-test selector explicitly reach the same types route used by score accumulation, generation-bound channel weighting and existing engram Q32 dynamics. This registers the existing arithmetic consumer; it does not migrate sorting, u128 aggregate ratios, floating-point fast-memory updates, snapshot validation, or a durable writer.",
       "consumer_packages": [
         {
           "package": "codex-hepta-types",
@@ -797,6 +803,16 @@
         {
           "package": "codex-hepta-ndu",
           "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_types_fixed_abi.py",
@@ -814,7 +830,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "validate_id_profile_raw and existing StableId/namespace public callers for eight profile grammars; profile-name lookup, monotonic counters and authority postures remain outside this migration",
+      "production_entry": "validate_id_profile_raw and existing StableId/namespace public callers for eight profile grammars; profile-name lookup, monotonic counters and authority postures remain outside this migration The standalone memory-retrieval feature also registers EngramDynamicsPolicyV1::product_default through StableId::new; digest hashing and all snapshot/persistent ownership remain unchanged.",
       "consumer_packages": [
         {
           "package": "codex-hepta-types",
@@ -883,6 +899,16 @@
         {
           "package": "codex-hepta-agentd",
           "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval",
           "via": [
             {
               "package": "codex-hepta-types",
