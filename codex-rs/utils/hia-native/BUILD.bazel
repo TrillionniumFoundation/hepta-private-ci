@@ -1,3 +1,4 @@
+load("//bazel/rules:hia_gnu_consumers.bzl", "hia_gnu_crate")
 load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
@@ -16,3 +17,5 @@ codex_rust_crate(
     },
     crate_name = "codex_utils_hia_native",
 )
+
+hia_gnu_crate(role = "bridge")

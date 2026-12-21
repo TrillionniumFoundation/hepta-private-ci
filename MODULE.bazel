@@ -744,3 +744,7 @@ hia_hepta_repository(
     name = "hepta_pinned_source",
     toolchain_lock = "//hia:toolchain.json",
 )
+
+# The default repository rejects use; GNU owner tests register a verified snapshot.
+hia_owner_audit_sources = use_repo_rule("//hia:bazel_owner_source_repository.bzl", "hia_owner_audit_sources")
+hia_owner_audit_sources(name = "hia_owner_audit_sources")

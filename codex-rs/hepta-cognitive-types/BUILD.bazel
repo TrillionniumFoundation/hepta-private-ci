@@ -1,6 +1,9 @@
+load("//bazel/rules:hia_gnu_consumers.bzl", "hia_gnu_crate")
 load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-cognitive-types",
     crate_name = "codex_hepta_cognitive_types",
 )
+
+hia_gnu_crate(role = "cognitive-types")
