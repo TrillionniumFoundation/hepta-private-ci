@@ -4,7 +4,7 @@
 
 ## 1. 原问题的结论
 
-给定 checkpoint、架构、可编辑空间、完整输出约束、保留条件和选择准则，可以将参数场反求构造成可求解的边界约束优化问题。当前固定 backbone、受保护输出 head 已有具体算法、模型验证入口和真实参数分片实验。只有一对输入输出，一般不能唯一恢复历史全部权重。
+给定 checkpoint、架构、可编辑空间、完整输出约束、保留条件和选择准则，可以将参数场反求构造成可求解的边界约束优化问题。当前固定 backbone、受保护输出 head 已有具体算法、两例通过严格概率与保护门的真实模型结果，以及真实参数分片实验；第三例V1写入前拒绝的记录完整保留。只有一对输入输出，一般不能唯一恢复历史全部权重。
 
 例如非零 x 的线性观察 Wx=y 允许
 
@@ -127,6 +127,10 @@ HeptaTorch已有部分F64 tensor/reverse-AD路径，不能说全部能力不存�
 
 实际完成情况以[执行台账](EXECUTION_LEDGER_20261220_ZH.md)为准。进程wall、并行计算、历史累计与研究主动时间分别记载，没有将它们相加写成连续20小时主动研究。
 
+新增的[分布式固定特征与多轨迹证明](path_probability_floor/DISTRIBUTED_FIXED_FEATURE_CONVERGENCE_ZH.md)分别处理模型列分片和用户轨迹行分片，给出共同版本要求、全词表Hessian界、聚合/陈旧误差条件及每条轨迹的向量对偶。该证明没有把当前物理分片实验扩写成真实多用户训练。
+
+真实模型V1的case01/02虽通过目标与保护门，旧64行观察NLL分别增加0.390126、0.789270；case03则因驻点门拒绝未加载模型。随后独立版本V2在原cached-Z case03上通过原门，尚须另做真实模型验证。强基线27进程最后确认19条记录后发生执行服务更换，未取得完整结果，因此当前不报告本轮强基线速度比。
+
 完整证据入口：
 
 - [仓库进度与旧正负实验](REPO_PROGRESS_AUDIT_20261220_ZH.md)。
@@ -134,3 +138,7 @@ HeptaTorch已有部分F64 tensor/reverse-AD路径，不能说全部能力不存�
 - [真实模型执行入口](path_probability_actual/README_ZH.md)。
 - [case03原门槛拒绝记录](path_probability_case03_array/rog/RESULT_REVIEW_ZH.md)。
 - [一般块度量、原空间下界和浮点预算](path_probability_floor/BLOCK_METRIC_PATH_PROBABILITY_GRAM_ZH.md)。
+
+- [真实模型V1完整结果与56项离线核对](path_probability_actual/actual_runs_v1/README_ZH.md)。
+- [V2驻点修复的单次固定矩阵开发结果](path_probability_floor/v2/cached_case03/actual_v1/RESULT_REVIEW_ZH.md)。
+- [HIA与Runtime固定版本容量审计](RUNTIME_HIA_AUDIT_RECOMPILED_ZH.md)。
