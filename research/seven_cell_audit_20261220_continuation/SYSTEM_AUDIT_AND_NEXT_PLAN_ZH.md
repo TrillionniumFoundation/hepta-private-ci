@@ -76,7 +76,7 @@ B 的候选应包括简单线性时间模型、GRU、对角或 2×2 状态空间
 
 当前 population.py 的 7–128 个实例、必须覆盖七谱系、默认 2 个且至多 3 个 plastic cell，是固定实验 profile。后续应新增版本化、按能力描述的 profile，保留旧 profile 的复现性。增加一种谱系需要职责上的独立性；增加一个实例只涉及容量和组织选择。
 
-### 与既有 11 个 CellRoleV1 的拟议映射
+### 与 main 既有 11 个 CellRoleV1 的拟议映射
 
 | 七谱系 | 既有角色 |
 |---|---|
@@ -111,7 +111,11 @@ B 的候选应包括简单线性时间模型、GRU、对角或 2×2 状态空间
 
 现有 CellScopeV1 已包含 agent/cell/run/principal 身份；prepare→推理→决策→提交、owner snapshot、journal、恢复和版本固定已有主干。共享 worker、既有数据 owner、Codex App Server 的会话与工具执行可以继续使用。
 
-限制主要出现在具体计算和状态绑定：CellDefinitionV1.native 仍使用 SparseConfig，CellOwnerSnapshotV1.checkpoint 仍为 Option<SparseCheckpoint>。main 的 cell_role.rs 已有 CellCapabilityProfileV1 和 CellDefinitionV2 声明／身份合同。应复用这些类型，把它们接到真实 kernel、状态和迁移消费者；需要补充的是缺失的运行后端描述与状态封装，避免再造同名 V2：
+限制主要出现在具体计算和状态绑定：CellDefinitionV1.native 仍使用 SparseConfig，CellOwnerSnapshotV1.checkpoint 仍为 Option<SparseCheckpoint>。进一步定向核查表明，prepare、encoder 状态视图、decide 的 sparse_tick、校准、proposal、完整 owner snapshot CAS、journal 解码/重算以及 witnessed 导出都含具体 Sparse 类型。六个核心文件在固定 main 与研究分支逐 blob 相同；换一个定义标签不足以支持另一种可恢复私有状态。
+
+main 的 cell_role.rs 已有 CellCapabilityProfileV1 和 CellDefinitionV2 描述／身份合同，真实 CellPopulationRunV1 也已串起 enter→infer→decide→commit 与恢复；这些文件和模块在本次固定研究版本中尚不存在。不能把 main 的消费者写成研究执行器已有能力。V2 描述的 validate 也未负责实际 kernel 分派或持久 owner 构造。下一步应选择性接入已有 runner，再让描述绑定到真实实现；保留 V1 facade、旧日志及旧请求解释，同时新增被 runner 实际调用的版本化入口。
+
+完整来源与依赖见 [KERNEL_STATE_WIRING_AUDIT_ZH.md](KERNEL_STATE_WIRING_AUDIT_ZH.md)。现成 PopulationSparseV2 的同宽范围是验证第二种 owned state 的较小切片；若要求实际连续时间 HIA，则应接已资格的二维 backward-Euler，同时实现 Q24 状态与时钟原子保存、原生调用 readback、Q24/Q12 转换及精确时间网格。两者验收目标不同，前者通过不能替后者销项。需要补充的执行合同如下：
 
 | 对象 | 必须明确的内容 | 迁移方式 |
 |---|---|---|
