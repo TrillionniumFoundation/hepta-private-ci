@@ -35,7 +35,7 @@ J=G-5\times10^{-6}\,\mathrm{LinearMAC}.
 
 实际先下载官方页面，再解析其 ZIP 链接；最终 ZIP URL 为 `https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip`。ZIP 591,292 字节，SHA256 `0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0`。页面 131,732 字节，SHA256 `d8a68ce00b07bdbbead0d822948158b294fb615adde606956f021d9958eebc5a`。原始页面、ZIP、URL、时间、退出状态和传输完整性保留在完整证据包。
 
-逐行核对结果：官方 `.tes` 的 1,797 行与旧 clean pixels、labels 完全相同；`.tra` 共 3,823 行，与旧数据的像素重叠为 0，内部重复像素为 0，因此排除 0 行。排除判定只读 64 个整数像素，不读标签。全部原始行号映射保留，新 id 为 `1,000,000 + raw_row`。
+逐行核对结果：官方 `.tes` 的 1,797 行与旧 clean pixels、labels 完全相同；`.tra` 共 3,823 行，与旧数据的像素重叠为 0，内部重复像素为 0，因此排除 0 行。排除判定仅依据 64 个整数像素，不使用标签或模型结果。全部原始行号映射保留，新 id 为 `1,000,000 + raw_row`。
 
 腐蚀沿用原规则：像素转 float32 并除以 16；每行使用 `SeedSequence([20261220, id])`，从 0.05、0.2、0.4 选噪声强度，加入高斯噪声、裁剪并生成 visibility mask。独立审计按原规则重建全部 3,823 个输入并验证逐字节一致。没有在外部数据上重新估计归一化量。
 
@@ -111,3 +111,30 @@ confidence 相对 static T 的三个 seed 净效用差为 +0.014771964186008449�
 独立审计读取全部 57,345 条 trace，核对 **437,212 次 Dense Linear 调用、总计 546,066,784 MAC**。全部路径满足 18,000 硬预算，输出 shape、token、像素、STOP、随机数身份与费用一致。全部策略合计路线为 STOP 7,290、T 49,892、I 2、TI 160、IT 1。精确评分的 12,672 个标量检查、路径评分的 6,688 个标量检查以及六项路径质量指标重算均无差异。
 
 此处执行仍为 NumPy F64。先前 3,240 条 HIA 驱动路径属于原 360 开发输入，外部这 57,345 条没有被记作 HIA 运行。
+
+## 8. 全新目录的实际复现与文件级差异
+
+将完整相对路径复现包复制到全新目录，从 `/tmp` 执行准备、完整法则导出/评分/分析、真实路径导出/评分/分析，七阶段均 exit 0，总计82.4190031649996秒。包前后48项依赖身份一致，manifest SHA256为 `2e20ecd54c2fef50ab3bf8ff73de7df1a70aadfdf1e814c2b200b8214b6b5f08`。此重放不增加独立样本。
+
+独立比较覆盖210对输出NPZ、17对包内NPZ，共4,698个数组、109,237,205个标量元素，dtype、shape、值和C-order字节全部一致，最大数值差0。57,345对完整trace逐字段一致，两套共114,690条路径分别核对费用、RNG、载荷和STOP。13对完整JSON的科学字段全部一致。
+
+首次严格文件比较实际exit 1，完整保留。原因是两处 `per_input_model_mean.npz` 容器SHA不同，进而使相应manifest的哈希字符串不同。另行容器诊断实际exit 0：两个容器共190个成员的原始NPY字节、压缩载荷及非位置元数据都相同，只有排列和偏移量不同。冻结 `analyze.py` 遍历Python set形成输出字典，跨进程顺序没有稳定契约。225/227个NPZ容器本身逐字相同；其余两个的科学数组也逐位相同。
+
+因此可以确认本环境下科学数值与执行轨迹精确复现，不能声称整包逐字节一致。没有改冻结源、调容差、删科学字段或覆盖首次失败，也没有为消除容器顺序差异重跑推理。全部620个观察文件及日志前后身份不变。详细对象、排除项、原始退出状态与诊断依据见[复现简报](evidence/REPRODUCTION_ZH.md)。
+
+## 9. 直接复现与完整证据
+
+`evidence/external_reproduction_and_results.tar.xz` 是1,366,136字节、124文件的紧凑包，SHA256 `fa8fa7fab24d3969c4f432f0e473c8018881f6e6cf66b1e1c345a70d3eefbe06`。包内含最小模型/权重依赖、官方ZIP、冻结评测源码、全部策略/类别摘要、首次兼容性失败、成功资格、独立审核与完整复现核验。
+
+在新空目录解包，使用Python 3.12及NumPy 2.3.5，从任意cwd执行：
+
+```bash
+python /path/to/external_writers_run/reproduce/RUN.py --verify-only
+python /path/to/external_writers_run/reproduce/RUN.py --output /path/to/new_external_replay
+```
+
+输出目录必须不存在并位于不可变包之外。运行器只做既定七阶段，不训练、不重新选策略、不联网下载，遇首个非零退出即停止并保留原件。
+
+`evidence/COMPLETE_RUN_FILES.json` 逐项列出364个原件、225,845,672字节（不计清单自身及Python缓存）。完整 `Hepta_NDU_External_Writers_Raw_Run_20261220.tar.xz` 另保留全部浮点law、评分数组、实际图像/token、57,345条路径trace、下载原件、模型、执行日志、独立审计和复现核验。两份归档的实际大小与哈希见 `evidence/ARCHIVES.json`；第二套大型重复输出没有算作新独立数据或重复装入原始运行包。
+
+本轮取得了冻结微型模型在新写者输入上的平均正增益、实际费用核对和可复现执行。自然文字/语音/图像/视频生成、一般递归偏好形成、端到端延迟/能耗以及实测Q误差覆盖仍有各自的实现与验证要求。
