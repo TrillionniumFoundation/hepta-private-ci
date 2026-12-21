@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.shared-retention.static-review.v1",
+  "reviewer": "architecture_rsi_audit",
+  "status": "PASS_STATIC",
+  "observed_at_utc": "2026-12-21T18:11:16Z",
+  "reviewed_files": {
+    "SHARED_RETENTION_ZH.md": {
+      "bytes": 5205,
+      "sha256": "8eb724dce56f22a9c0f91e85de37a17d59473ad1098985093be1dd1b004d3349"
+    },
+    "shared_exact.py": {
+      "bytes": 2982,
+      "sha256": "da0fcfc0c9e1b6b9943e70dadd65268b03c7ba899f4149cdcaf010ee0a2c47d4"
+    },
+    "check_shared.py": {
+      "bytes": 9081,
+      "sha256": "9ac4beb6eb03cef20e219ebd209077c850347e7533cc1fc6f56796894a2475b8"
+    }
+  },
+  "checks": [
+    "initial and subsequent decisions conditionally independent given Z",
+    "unconditional initial failures retained",
+    "empty recurrence and nonzero-mean MSE term",
+    "initial-success posterior weighting and undefined empty subgroup",
+    "nonstationary product-sum identity",
+    "independent event/payload enumeration and C/E/W matrices",
+    "two non-poolable mixture examples"
+  ],
+  "planned_counts_only": {
+    "payload_cases": 180,
+    "visited_paths_including_zero_probability": 223920,
+    "stationary_matrix_cases": 2322,
+    "nonstationary_cases": 189,
+    "mixture_examples": 3,
+    "trace_rows": 2694
+  },
+  "scientific_executions": 0
+}
