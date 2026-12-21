@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.retention-error.pre-execution-review.v1",
+  "reviewer": "architecture_rsi_audit",
+  "scope": "static mathematics and code review; no execution",
+  "blocking_findings": [],
+  "reviewed_draft": {
+    "schema": "hepta.retention-error.draft-identity.v1",
+    "scope": "syntax and identity only; no mathematical checker execution",
+    "files": {
+      "RETENTION_ERROR_ZH.md": {
+        "bytes": 8206,
+        "sha256": "fdd8988722638d656362c11416da9fa487cdf54d24e1fcfaf92730bfc4185f7a"
+      },
+      "exact_retention.py": {
+        "bytes": 1770,
+        "sha256": "6d40f30f29fbcba2dfa1be51675f378b1d3eb307c37bce9fedaccbc0178f54de"
+      },
+      "check_retention.py": {
+        "bytes": 7476,
+        "sha256": "5a41e1f1bb6e3cea3d568fdbeb73d6c52f1ef5426bf13d8634403fbe1c037e5f"
+      }
+    }
+  },
+  "conclusions": [
+    "C/E/W transitions and conditional payload error moments correct",
+    "first/latest retention and MSE difference correct under stated independence",
+    "initial and final native calls and macro work consistent with pair semantics",
+    "event-payload enumeration and matrix recursion independent of closed form",
+    "nonmonotone reset example valid"
+  ],
+  "post_review_amendments": [
+    "Explicit positive variance and zero-variance unnormalized case",
+    "Explicit delta in [0,1]",
+    "Added two independent Markov terminal comparisons for reset counterexample"
+  ],
+  "scientific_executions_so_far": 0
+}
