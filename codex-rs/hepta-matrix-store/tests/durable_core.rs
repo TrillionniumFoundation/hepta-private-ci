@@ -801,6 +801,27 @@ async fn crash_reopen_reconciles_dispatch_and_expired_outbox_lease() -> TestResu
     );
     let admitted = reopened.record_inbox_admitted(&admission).await?;
     assert_eq!(admitted.state, InboxDispatchState::Admitted);
+    let recovery_inbox = reopened
+        .inbox(&event_id)
+        .await?
+        .ok_or("missing recovery inbox")?;
+    let recovery_attempt = reopened
+        .begin_inbox_recovery(
+            &event_id,
+            codex_hepta_matrix_store::MatrixRecoveryPurpose::Scheduled,
+            /*now_ms*/ 41,
+        )
+        .await?
+        .ok_or("missing recovery attempt")?;
+    reopened
+        .advance_turn_recovery_cursor(
+            &recovery_inbox,
+            &admitted,
+            recovery_attempt,
+            /*expected*/ None,
+            Some("live-turn-cursor"),
+        )
+        .await?;
     reopened.close().await;
 
     let reopened = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
@@ -810,6 +831,18 @@ async fn crash_reopen_reconciles_dispatch_and_expired_outbox_lease() -> TestResu
     );
     let completed = reopened.complete_inbox_dispatch(&admission, 42).await?;
     assert_eq!(completed.state, InboxDispatchState::Completed);
+    let sqlite_home =
+        codex_utils_absolute_path::AbsolutePathBuf::try_from(layout.matrix_root().to_path_buf())?;
+    let fixture_pool = codex_state::SqliteConfig::from_sqlite_home(sqlite_home)
+        .open_read_only_pool(reopened.path())
+        .await?;
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM matrix_turn_recovery")
+            .fetch_one(&fixture_pool)
+            .await?,
+        0
+    );
+    fixture_pool.close().await;
     assert!(reopened.pending_dispatches(10).await?.is_empty());
     assert!(reopened.pending_inbox(10).await?.is_empty());
     let persisted = reopened

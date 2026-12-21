@@ -86,7 +86,7 @@ pub use sync_observation::MatrixSyncUnchangedResultV1;
 const MATRIX_SCHEMA_VERSION: u32 = 1;
 const MATRIX_DB_FILENAME: &str = "matrix_1.sqlite3";
 const MATRIX_V2_SCHEMA_FINGERPRINT: &str =
-    "53a59efa865437f08e2bc84b6b44c133b53dc7f40f485ec1dc6200876d221fd1";
+    "c3b7e335796d4289b03d2988fcb6bc7b83a35caa670a1a605ea4c9758f741e01";
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 const MATRIX_DISPATCH_SCHEMA_SOURCES: &[&str] = &[
     include_str!("../migrations/0006_matrix_dispatch_ledger.sql"),
@@ -828,10 +828,28 @@ impl MatrixDurableStore {
         event_id: &MatrixEventId,
         begun_at_ms: u64,
     ) -> Result<InboxDispatchRecord, MatrixDurableError> {
-        let mut transaction = self.pool.begin().await.map_err(unavailable)?;
-        let inbox = inbox_by_event_tx(&mut transaction, event_id)
-            .await?
-            .ok_or(MatrixDurableError::Conflict)?;
+        let mut transaction = self
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(unavailable)?;
+        let inbox = match inbox_by_event_tx(&mut transaction, event_id).await? {
+            Some(inbox) => inbox,
+            None => {
+                if let Some(raw) = raw_inbox_by_event_tx(&mut transaction, event_id).await?
+                    && crate::quarantine::is_scope_quarantined_tx(
+                        &mut transaction,
+                        &raw.room_id,
+                        raw.binding_revision,
+                        raw.generation,
+                    )
+                    .await?
+                {
+                    return Err(MatrixDurableError::AccessDenied);
+                }
+                return Err(MatrixDurableError::Conflict);
+            }
+        };
         if inbox.state != InboxState::Pending {
             return Err(MatrixDurableError::Conflict);
         }
@@ -1130,12 +1148,11 @@ impl MatrixDurableStore {
         completed_at_ms: u64,
         recovery: Option<RecoveredProjection<'_>>,
     ) -> Result<InboxDispatchRecord, MatrixDurableError> {
-        let mut transaction = if recovery.is_some() {
-            self.pool.begin_with("BEGIN IMMEDIATE").await
-        } else {
-            self.pool.begin().await
-        }
-        .map_err(unavailable)?;
+        let mut transaction = self
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(unavailable)?;
         let existing = inbox_dispatch_by_event_tx(&mut transaction, &draft.event_id)
             .await?
             .ok_or(MatrixDurableError::Conflict)?;
@@ -1150,6 +1167,16 @@ impl MatrixDurableStore {
         if existing.state == InboxDispatchState::Completed {
             transaction.commit().await.map_err(unavailable)?;
             return Ok(existing);
+        }
+        if crate::quarantine::is_scope_quarantined_tx(
+            &mut transaction,
+            &existing.room_id,
+            existing.binding_revision,
+            existing.generation,
+        )
+        .await?
+        {
+            return Err(MatrixDurableError::AccessDenied);
         }
         if existing.state != InboxDispatchState::Admitted
             || completed_at_ms < existing.updated_at_ms
@@ -1192,6 +1219,11 @@ impl MatrixDurableStore {
         if inbox_updated.rows_affected() != 1 {
             return Err(MatrixDurableError::Conflict);
         }
+        sqlx::query("DELETE FROM matrix_turn_recovery WHERE event_id = ?")
+            .bind(draft.event_id.as_str())
+            .execute(&mut *transaction)
+            .await
+            .map_err(unavailable)?;
         if recovery.is_some() {
             // This settlement is committed with the first inbox completion.
             // An already-cleared or newer active turn is left untouched, and
@@ -2903,9 +2935,16 @@ async fn require_enqueue_binding(
                       AND (tombstone_reason_kind = 'room_replacement'
                            OR (tombstone_reason_kind = 'room_leave'
                                AND binding_revision = ? AND generation = ?))
-                ) AS room_tombstoned
+                ) AS room_tombstoned,
+                EXISTS(
+                    SELECT 1 FROM matrix_redaction_quarantines
+                    WHERE room_id = ? AND binding_revision = ? AND generation = ?
+                ) AS scope_quarantined
          FROM room_bindings WHERE room_id = ?",
     )
+    .bind(room_id.as_str())
+    .bind(to_i64(revision)?)
+    .bind(to_i64(generation)?)
     .bind(room_id.as_str())
     .bind(to_i64(revision)?)
     .bind(to_i64(generation)?)
@@ -2918,6 +2957,13 @@ async fn require_enqueue_binding(
     // are denied by the query above, independently of the tombstone decision.
     if row
         .try_get::<i64, _>("room_tombstoned")
+        .map_err(unavailable)?
+        == 1
+    {
+        return Err(MatrixDurableError::AccessDenied);
+    }
+    if row
+        .try_get::<i64, _>("scope_quarantined")
         .map_err(unavailable)?
         == 1
     {
@@ -3768,13 +3814,18 @@ async fn verify_matrix_v2_schema(pool: &SqlitePool) -> Result<(), MatrixDurableE
             'matrix_sync_mutations_v2_by_tombstone',
             'matrix_sync_mutations_v2_no_delete',
             'matrix_sync_mutations_v2_no_update',
-            'matrix_visible_inbox_events_v2'
+            'matrix_visible_inbox_events_v2',
+            'matrix_turn_recovery',
+            'matrix_redaction_quarantines',
+            'matrix_redaction_quarantines_guard_insert',
+            'matrix_redaction_quarantines_no_update',
+            'matrix_redaction_quarantines_no_delete'
          ) ORDER BY name",
     )
     .fetch_all(pool)
     .await
     .map_err(unavailable)?;
-    if rows.len() != 17 {
+    if rows.len() != 22 {
         return Err(MatrixDurableError::Corrupt);
     }
     let mut identity = Vec::new();
@@ -3939,6 +3990,10 @@ async fn verify_store(
             ('matrix_meta_no_update', 'trigger'), ('matrix_meta_no_delete', 'trigger'),
             ('room_bindings', 'table'), ('room_threads', 'table'),
             ('inbox_events', 'table'), ('inbox_dispatches', 'table'),
+            ('matrix_redaction_quarantines', 'table'),
+            ('matrix_redaction_quarantines_guard_insert', 'trigger'),
+            ('matrix_redaction_quarantines_no_update', 'trigger'),
+            ('matrix_redaction_quarantines_no_delete', 'trigger'),
             ('outbox_messages', 'table'), ('outbox_txns', 'table'), ('change_log', 'table'),
             ('matrix_sync_checkpoint', 'table'),
             ('matrix_sync_checkpoint_no_delete', 'trigger'),
@@ -4012,7 +4067,7 @@ async fn verify_store(
     .fetch_one(pool)
     .await
     .map_err(unavailable)?;
-    if required_objects != 76 {
+    if required_objects != 80 {
         return Err(MatrixDurableError::Corrupt);
     }
     verify_matrix_v2_schema(pool).await?;

@@ -208,16 +208,16 @@ impl Fixture {
     }
 
     async fn retire_input(&self) -> anyhow::Result<()> {
-        let mut batch = MatrixSyncBatchV2 {
+        let batch = MatrixSyncBatchV2 {
             schema_version: MATRIX_SYNC_MUTATION_SCHEMA_VERSION_V2,
-            operation_id: "redact-during-persisted-read".to_string(),
+            operation_id: "leave-during-persisted-read".to_string(),
             checkpoint_revision: 1,
             checkpoint_generation: 1,
             expected_next_batch: None,
-            next_batch: "after-redaction".to_string(),
+            next_batch: "after-leave".to_string(),
             observed_at_ms: 5_001,
             mutations: vec![MatrixSyncMutationV2 {
-                source_event_id: event_id("$redaction"),
+                source_event_id: event_id("$leave"),
                 room_id: room_id(),
                 sender: MatrixUserId::parse("@owner:example.test")?,
                 transaction_id: None,
@@ -225,28 +225,10 @@ impl Fixture {
                 generation: 1,
                 origin_server_ts_ms: 5_001,
                 received_at_ms: 5_001,
-                body: MatrixSyncMutationBodyV2::Redaction {
-                    target_event_id: self.id.clone(),
+                body: MatrixSyncMutationBodyV2::RoomLeave {
+                    departed_user_id: MatrixUserId::parse("@agent:example.test")?,
                 },
             }],
-        };
-        // The existing store refuses redaction of an admitted input. Keep
-        // that refusal and use a real room leave to retire its visibility.
-        assert!(matches!(
-            self.runtime
-                .store()
-                .apply_sync_decision_v2(&MatrixSyncDecisionV2::Commit {
-                    batch: batch.clone()
-                })
-                .await,
-            Err(MatrixDurableError::Conflict)
-        ));
-        assert!(self.runtime.store().inbox(&self.id).await?.is_some());
-        batch.operation_id = "leave-during-persisted-read".to_string();
-        batch.next_batch = "after-leave".to_string();
-        batch.mutations[0].source_event_id = event_id("$leave");
-        batch.mutations[0].body = MatrixSyncMutationBodyV2::RoomLeave {
-            departed_user_id: MatrixUserId::parse("@agent:example.test")?,
         };
         let result = self
             .runtime

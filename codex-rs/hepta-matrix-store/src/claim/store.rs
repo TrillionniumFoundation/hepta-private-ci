@@ -260,6 +260,16 @@ impl MatrixDurableStore {
         if active.phase == "claimed" {
             return Err(MatrixDurableError::Conflict);
         }
+        if crate::quarantine::is_scope_quarantined_tx(
+            &mut transaction,
+            &claim.record().room_id,
+            claim.record().binding_revision,
+            claim.record().generation,
+        )
+        .await?
+        {
+            return Err(MatrixDurableError::AccessDenied);
+        }
         if active.phase == "authorized" {
             let updated = sqlx::query(
                 "UPDATE matrix_dispatch_active_claims SET phase = 'dispatching'
@@ -365,6 +375,17 @@ impl MatrixDurableStore {
                 return Ok(());
             }
             return Err(MatrixDurableError::Conflict);
+        }
+
+        if crate::quarantine::is_scope_quarantined_tx(
+            &mut transaction,
+            &claim.record().room_id,
+            claim.record().binding_revision,
+            claim.record().generation,
+        )
+        .await?
+        {
+            return Err(MatrixDurableError::AccessDenied);
         }
 
         let qualified: i64 = sqlx::query_scalar(
