@@ -1,0 +1,283 @@
+--- a/modeling_dream.py
++++ b/modeling_dream.py
+@@ -646,59 +646,47 @@
+         weights_only: bool = True,
+         **kwargs,
+     ):
+-        _ = None
+-        try:
+-            _model,_  = super().from_pretrained(
+-                pretrained_model_name_or_path,
+-                *model_args,
+-                config=config,
+-                cache_dir=cache_dir,
+-                ignore_mismatched_sizes=ignore_mismatched_sizes,
+-                force_download=force_download,
+-                local_files_only=local_files_only,
+-                token=token,
+-                revision=revision,
+-                use_safetensors=use_safetensors,
+-                weights_only=weights_only,
+-                **kwargs,
+-            )
+-        except Exception as e:
+-            _model = super().from_pretrained(
+-                pretrained_model_name_or_path,
+-                *model_args,
+-                config=config,
+-                cache_dir=cache_dir,
+-                ignore_mismatched_sizes=ignore_mismatched_sizes,
+-                force_download=force_download,
+-                local_files_only=local_files_only,
+-                token=token,
+-                revision=revision,
+-                use_safetensors=use_safetensors,
+-                weights_only=weights_only,
+-                **kwargs,
+-            )
+-
+-        resume_download = kwargs.get("resume_download", None)
+-        proxies = kwargs.get("proxies", None)
+-        subfolder = kwargs.get("subfolder", "")
+-        from_auto_class = kwargs.get("_from_auto", False)
+-        from_pipeline = kwargs.get("_from_pipeline", None)
+-        _model.generation_config= DreamGenerationConfig.from_pretrained(
++        requested_loading_info = kwargs.pop("output_loading_info", False)
++        if ignore_mismatched_sizes:
++            raise ValueError("NDU compatibility load requires all checkpoint shapes to match")
++        loaded = super().from_pretrained(
++            pretrained_model_name_or_path,
++            *model_args,
++            config=config,
++            cache_dir=cache_dir,
++            ignore_mismatched_sizes=False,
++            force_download=force_download,
++            local_files_only=local_files_only,
++            token=token,
++            revision=revision,
++            use_safetensors=use_safetensors,
++            weights_only=weights_only,
++            output_loading_info=True,
++            **kwargs,
++        )
++        if not isinstance(loaded, tuple) or len(loaded) != 2:
++            raise TypeError("The pinned Transformers loader did not return loading information")
++        _model, loading_info = loaded
++        required = ("missing_keys", "unexpected_keys", "mismatched_keys", "error_msgs")
++        if not isinstance(loading_info, dict) or any(k not in loading_info for k in required):
++            raise ValueError("Incomplete checkpoint loading information")
++        if any(loading_info[k] for k in required):
++            raise ValueError("Incomplete or incompatible checkpoint load: " + repr(loading_info))
++        _model.ndu_loading_info = loading_info
++        _model.generation_config = DreamGenerationConfig.from_pretrained(
+             pretrained_model_name_or_path,
+             cache_dir=cache_dir,
+             force_download=force_download,
+-            resume_download=resume_download,
+-            proxies=proxies,
++            resume_download=kwargs.get("resume_download", None),
++            proxies=kwargs.get("proxies", None),
+             local_files_only=local_files_only,
+             token=token,
+             revision=revision,
+-            subfolder=subfolder,
+-            _from_auto=from_auto_class,
+-            _from_pipeline=from_pipeline,
+-        )
+-        if _ is not None:
+-            return _model,_
+-        return _model
++            subfolder=kwargs.get("subfolder", ""),
++            _from_auto=kwargs.get("_from_auto", False),
++            _from_pipeline=kwargs.get("_from_pipeline", None),
++        )
++        return (_model, loading_info) if requested_loading_info else _model
+     
+ class DreamPrefixLMCache(Cache):
+     
+@@ -735,7 +723,6 @@
+         return None
+  
+ 
+-import deepspeed
+ class DreamBaseModel(DreamPreTrainedModel):#
+     """
+     Transformer decoder consisting of *config.num_hidden_layers* layers. Each layer is a [`DreamDecoderLayer`]
+@@ -760,7 +747,7 @@
+         self.gradient_checkpointing = False
+         # Initialize weights and apply final processing
+ 
+-        self.audio_model = AudioEncoder()
++        self.audio_model = AudioEncoder(model_dir=getattr(config, "ndu_audio_assets_dir", None))
+         self.audio_projection = ResamplerProjector(512, config.hidden_size)
+ 
+         self.post_init()
+@@ -867,6 +854,7 @@
+                 all_hidden_states += (hidden_states,)
+ 
+             if self.gradient_checkpointing and self.training:
++                import deepspeed
+                 layer_outputs = deepspeed.checkpointing.checkpoint(
+                     decoder_layer,
+                     hidden_states,
+--- a/modeling_sensevoice.py
++++ b/modeling_sensevoice.py
+@@ -640,7 +640,7 @@
+         ilens: torch.Tensor,
+     ):
+         """Embed positions in tensor."""
+-        masks = sequence_mask(ilens, dtype=torch.bfloat16, device=ilens.device)[:, None, :]
++        masks = sequence_mask(ilens, dtype=xs_pad.dtype, device=xs_pad.device)[:, None, :]
+         # print(f"{masks=}")
+         # print(f"{ilens=}")
+         # print(f"{(masks>0.5).squeeze(1).sum(1).int()=}")
+@@ -1082,17 +1082,36 @@
+ 
+ class AudioEncoder(nn.Module):
+ 
+-    def __init__(
+-        self,
+-        model_dir=None
+-    ):
+-
++    def __init__(self, model_dir=None):
+         super().__init__()
+-
+-        # model_dir = "SenceVoiceSmall"
+-        from huggingface_hub import snapshot_download
+-        model_dir = snapshot_download(repo_id="FunAudioLLM/SenseVoiceSmall")
+-        self.model, self.kwargs = self.build_model(model=model_dir, trust_remote_code=True,)
++        import hashlib
++        from pathlib import Path
++        from omegaconf import OmegaConf
++
++        if model_dir is None:
++            raise ValueError("config.ndu_audio_assets_dir must name the fixed local audio assets")
++        root = Path(model_dir).expanduser().resolve(strict=True)
++        if not root.is_dir():
++            raise ValueError("The audio assets path is not a directory")
++        names = ("config.yaml", "chn_jpn_yue_eng_ko_spectok.bpe.model", "am.mvn")
++        assets = {name: root / name for name in names}
++        if any(not path.is_file() or path.stat().st_size == 0 for path in assets.values()):
++            raise FileNotFoundError("Real config, SentencePiece and CMVN assets are required")
++        expected = {'config.yaml': {'bytes': 1855, 'sha256': 'f71e239ba36705564b5bf2d2ffd07eece07b8e3f2bbf6d2c99d8df856339ac19'}, 'chn_jpn_yue_eng_ko_spectok.bpe.model': {'bytes': 377341, 'sha256': 'aa87f86064c3730d799ddf7af3c04659151102cba548bce325cf06ba4da4e6a8'}, 'am.mvn': {'bytes': 11203, 'sha256': '29b3c740a2c0cfc6b308126d31d7f265fa2be74f3bb095cd2f143ea970896ae5'}}
++        raw_assets = {name: path.read_bytes() for name, path in assets.items()}
++        actual = {name: {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
++                  for name, raw in raw_assets.items()}
++        if actual != expected:
++            raise ValueError("Local audio assets differ from the fixed revision")
++        raw_config = raw_assets["config.yaml"]
++        kwargs = OmegaConf.to_container(OmegaConf.create(raw_config.decode("utf-8")), resolve=True)
++        if not isinstance(kwargs, dict):
++            raise ValueError("Expected a mapping in fixed SenseVoice config")
++        kwargs["tokenizer_conf"]["bpemodel"] = str(assets[names[1]])
++        kwargs["frontend_conf"]["cmvn_file"] = str(assets["am.mvn"])
++        kwargs.update(init_param=None, trust_remote_code=False, device="cpu", model_path=str(root))
++        self.ndu_audio_assets = actual
++        self.model, self.kwargs = self.build_model(**kwargs)
+ 
+     
+     def forward(
+@@ -1109,7 +1128,12 @@
+         # feats_lens = torch.as_tensor([len(x) + 4 for x in audios])
+         feats_lens = torch.as_tensor([len(x) for x in audios])
+ 
+-        feats_pad = feats_pad.to(torch.bfloat16)
++        reference = self.model.embed.weight
++        if reference.device.type == "meta":
++            raise RuntimeError("Audio parameters have not been materialized")
++        feats_pad = feats_pad.to(device=reference.device, dtype=reference.dtype)
++        feats_lens = feats_lens.to(device=reference.device)
++        call_kwargs = dict(self.kwargs, device=reference.device)
+ 
+         # print(f"{feats_pad.sum()=}")
+         # print(f"{feats_pad.size()=}")
+@@ -1121,7 +1145,7 @@
+             language="auto", # "zh", "en", "yue", "ja", "ko", "nospeech"
+             use_itn=False,
+             ban_emo_unk=False,
+-            **self.kwargs,
++            **call_kwargs,
+         )
+ 
+         # print(f"{encoder_out.sum()=}")
+@@ -1141,30 +1165,20 @@
+     @staticmethod
+     def build_model(**kwargs):
+         from omegaconf import DictConfig, ListConfig
+-        import os
+-
+-        from funasr.download.download_model_from_hub import download_model
+-        from funasr.train_utils.set_all_random_seed import set_all_random_seed
++
+         from funasr.register import tables
+-        from funasr.train_utils.load_pretrained_model import load_pretrained_model
+         from funasr.utils.misc import deep_update
+ 
+-        import logging
+-
+-        assert "model" in kwargs
+-        if "model_conf" not in kwargs:
+-            logging.info("download models from model hub: {}".format(kwargs.get("hub", "ms")))
+-            kwargs = download_model(**kwargs)
+-
+-        set_all_random_seed(kwargs.get("seed", 0))
+-
+-        device = kwargs.get("device", "cuda")
+-        if not torch.cuda.is_available() or kwargs.get("ngpu", 1) == 0:
+-            device = "cpu"
+-            kwargs["batch_size"] = 1
+-        kwargs["device"] = device
+-
+-        torch.set_num_threads(kwargs.get("ncpu", 4))
++
++        if not isinstance(kwargs.get("model_conf"), dict):
++            raise ValueError("An explicit local model_conf is required; hub download is disabled")
++        if kwargs.get("trust_remote_code", False) or kwargs.get("init_param") is not None:
++            raise ValueError("Only the main HF checkpoint may populate the audio parameters")
++        if kwargs.get("model") != "SenseVoiceSmall" or kwargs.get("encoder") != "SenseVoiceEncoderSmall":
++            raise ValueError("The fixed audio model/encoder classes are required")
++        if tables.encoder_classes.get("SenseVoiceEncoderSmall") is not SenseVoiceEncoderSmall:
++            raise ValueError("The registered encoder differs from the reviewed local class")
++        kwargs["device"] = "cpu"  # Placement is subsequently owned by the HF loader.
+ 
+         # build tokenizer
+         tokenizer = kwargs.get("tokenizer", None)
+@@ -1235,34 +1249,14 @@
+         kwargs["frontend"] = frontend
+         # build model
+         model_class = tables.model_classes.get(kwargs["model"])
+-        assert model_class is not None, f'{kwargs["model"]} is not registered'
++        if model_class is not SenseVoiceSmall:
++            raise ValueError("The registered model differs from the reviewed local class")
+         model_conf = {}
+         deep_update(model_conf, kwargs.get("model_conf", {}))
+         deep_update(model_conf, kwargs)
+         model = model_class(**model_conf)
+ 
+-        # init_param
+-        init_param = kwargs.get("init_param", None)
+-        if init_param is not None:
+-            if os.path.exists(init_param):
+-                logging.info(f"Loading pretrained params from {init_param}")
+-                load_pretrained_model(
+-                    model=model,
+-                    path=init_param,
+-                    ignore_init_mismatch=kwargs.get("ignore_init_mismatch", True),
+-                    oss_bucket=kwargs.get("oss_bucket", None),
+-                    scope_map=kwargs.get("scope_map", []),
+-                    excludes=kwargs.get("excludes", None),
+-                )
+-            else:
+-                print(f"error, init_param does not exist!: {init_param}")
+-
+-        # fp16
+-        if kwargs.get("fp16", False):
+-            model.to(torch.float16)
+-        elif kwargs.get("bf16", False):
+-            model.to(torch.bfloat16)
+-        # model.to(device)
++        # Weights, dtype and placement are owned by the main HF checkpoint loader.
+ 
+         if not kwargs.get("disable_log", True):
+             tables.print()
