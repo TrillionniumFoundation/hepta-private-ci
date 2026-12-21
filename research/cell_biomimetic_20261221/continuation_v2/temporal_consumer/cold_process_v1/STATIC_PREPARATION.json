@@ -1,0 +1,50 @@
+{
+  "status": "STATIC_PREPARATION_ONLY",
+  "python_files": [
+    {
+      "path": "PREPARE.py",
+      "bytes": 9030,
+      "sha256": "9b2ace0b505cb31648ec582ac670f325a9752efb6dbae58d18b3e432fc18c519",
+      "check": "AST_ONLY"
+    },
+    {
+      "path": "PROCESS_EVIDENCE.py",
+      "bytes": 6233,
+      "sha256": "3d8ec65c4df291304c8132b40e9d05eecb41b1c582296eca544e0b0bf7fc074d",
+      "check": "AST_ONLY"
+    },
+    {
+      "path": "RUN.py",
+      "bytes": 8930,
+      "sha256": "c814aade30cdacf09d437a4b4b8aa7180e86afff0123f404c4d4a34292167a70",
+      "check": "AST_ONLY"
+    }
+  ],
+  "rust_source_line_counts": {
+    "cold.rs": 102,
+    "cold_activation.rs": 48,
+    "cold_authbus.rs": 53,
+    "cold_authority.rs": 56,
+    "cold_source.rs": 111,
+    "cold_tests.rs": 82,
+    "process_seal.rs": 91,
+    "warm.rs": 92,
+    "wire.rs": 49,
+    "wire_bundle.rs": 118,
+    "wire_handoff.rs": 119,
+    "wire_manifest.rs": 54,
+    "wire_owner.rs": 119,
+    "wire_policy.rs": 60,
+    "wire_selection.rs": 55
+  },
+  "original_overlay_anchors": {
+    "temporal_fixture.rs": 1,
+    "selection.rs": 2,
+    "source_fixture.rs": 1
+  },
+  "rust_compilations": 0,
+  "rust_tests": 0,
+  "native_calls": 0,
+  "scientific_executions": 0,
+  "limitations": "Rust not type-checked; actual three-process behavior awaits parent-reviewed execution."
+}
