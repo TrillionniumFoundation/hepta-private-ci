@@ -1,0 +1,43 @@
+{
+  "schema": "hepta-b45-actual-truncation-history-v1",
+  "rejected": [
+    {
+      "planned_id": "b45r006",
+      "path": "codex-rs/thread-store/src/types.rs",
+      "git_blob": "1fa0b7dbfd9839e24e50c09c5f601813ea3765b4",
+      "start_line": 331,
+      "end_line": 495,
+      "range_bytes": 6084,
+      "range_sha256": "1edc6b5020121f9a0e7f26ef8978cbd34f5274e2631bf0d53daa85bc1b490f28",
+      "id": "b45r006",
+      "evidence_origin": "normal_visible_full_source_display_B45",
+      "complete_display_pending": false,
+      "display_complete": false,
+      "read_credit": 0,
+      "rejection_reason": "Tool returned: Output exceeded the available model context and was truncated",
+      "replacement_read_ids": [
+        "b45r182"
+      ]
+    },
+    {
+      "planned_id": "b45r108",
+      "path": "codex-rs/thread-store/src/local/rollout_migration_tests.rs",
+      "git_blob": "96ee8cb0c2152854f7c0457cb6366ce3c6ef5875",
+      "start_line": 1816,
+      "end_line": 1980,
+      "range_bytes": 4973,
+      "range_sha256": "898f758c9a324ee08cd3bead766cb5efa8fe839092de7e660c3b4abcf7b96c4e",
+      "id": "b45r108",
+      "evidence_origin": "normal_visible_full_source_display_B45",
+      "complete_display_pending": false,
+      "display_complete": false,
+      "read_credit": 0,
+      "rejection_reason": "Tool returned: Output exceeded the available model context and was truncated",
+      "replacement_read_ids": [
+        "b45r183"
+      ]
+    }
+  ],
+  "read_credit": 0,
+  "rule": "Actual b45r006 and b45r108 truncated displays preserved with zero credit; b45r182 and b45r183 exact full replacement displays, no invented events."
+}

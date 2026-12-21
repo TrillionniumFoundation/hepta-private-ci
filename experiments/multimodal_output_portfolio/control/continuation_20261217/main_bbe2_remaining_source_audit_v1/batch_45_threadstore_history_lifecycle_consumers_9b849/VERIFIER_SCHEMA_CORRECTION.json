@@ -1,0 +1,15 @@
+{
+  "schema": "hepta-b45-verifier-schema-correction-v1",
+  "original_verifier_git_blob": "f1b6f5da857729255c196752974cb0c5e860e6cc",
+  "original_input_git_blob": "4305296df3feb0c6a310eb4b2b8c41d79e310ac6",
+  "original_failure_git_blob": "5fa0bfcbf1d46e69bc5d3055de1edd032c7fecd7",
+  "actual_failure": "Error: 50 source records",
+  "exact_replace": {
+    "before": "fetches=await doc(\"SOURCE_FETCH_LEDGER.actual.json\");",
+    "after": "fetchDocument=await doc(\"SOURCE_FETCH_LEDGER.actual.json\");\n const fetches=fetchDocument.records;ok(fetchDocument.schema===\"hepta-b45-normal-source-fetch-ledger-v1\"&&fetchDocument.fetch_does_not_grant_semantic_credit&&Array.isArray(fetches)&&Array.isArray(fetchDocument.errors)&&fetchDocument.errors.length===0,\"fetch wrapper\");"
+  },
+  "scope": "Only read actual frozen fetch-ledger.records instead of treating the wrapper as an array; additionally require the exact original schema, empty errors, and no semantic credit from fetch. No source, read ledger, range, semantic note, scope or union changes. Old failure and original verifier/input remain immutable.",
+  "project_execution": false,
+  "H_calls": 0,
+  "ref_writes": 0
+}

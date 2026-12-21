@@ -1,0 +1,21 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.local/bin/hepta-compute",
+  "args": [
+    "evaluate",
+    "--provider",
+    "colab",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "60",
+    "--json"
+  ],
+  "idempotency_key": "ndu-half-dag-adjoint-colab-readiness-v1",
+  "timeout_seconds": 90,
+  "memory_max_bytes": 536870912,
+  "cpu_quota_percent": 100,
+  "nice": 15
+}
