@@ -1,0 +1,139 @@
+{
+  "schema": "fixed-media-floor-probe.v1.process",
+  "state": "FROZEN_STATIC_NOT_EXECUTED",
+  "dispatcher": "ROOT",
+  "source": {
+    "name": "fixed_media_probe.py",
+    "bytes": 27930,
+    "sha256": "d7f00ca84263db8e9fd2d6870dacb90b0957ed8faf7a043b07b15004b2bb8fd5",
+    "git_blob": "e9a33fd9469559ee153770e63e253df973b48534"
+  },
+  "input": {
+    "name": "INPUT.json",
+    "bytes": 9182,
+    "sha256": "9f592281d5d9274f38e792717957053d97f640a8def6049a42779d5b59757ea7",
+    "git_blob": "d6995315098e94659e6dc958b2a77fc68f165e05"
+  },
+  "runtime_files": [
+    {
+      "name": "fixed_media_probe.py",
+      "bytes": 27930,
+      "sha256": "d7f00ca84263db8e9fd2d6870dacb90b0957ed8faf7a043b07b15004b2bb8fd5",
+      "git_blob": "e9a33fd9469559ee153770e63e253df973b48534"
+    },
+    {
+      "name": "INPUT.json",
+      "bytes": 9182,
+      "sha256": "9f592281d5d9274f38e792717957053d97f640a8def6049a42779d5b59757ea7",
+      "git_blob": "d6995315098e94659e6dc958b2a77fc68f165e05"
+    },
+    {
+      "name": "RATIONAL_AND_QUALITY.json",
+      "bytes": 1234701,
+      "sha256": "33023b3a10eb32ff15bbd02063f5612389be22920c46467a7c25feb6e42db5d8",
+      "git_blob": "03e118c64fdb68a0e392672ca1f313d9f0a10325"
+    },
+    {
+      "name": "RESULT.original.json",
+      "bytes": 8781,
+      "sha256": "af14d8a94611572df46a39ea8802ee14446ca6029c0fb010efb1015dc1a31f3f",
+      "git_blob": "15ffd5caac3e08cc78a5fca72d86539a72bae335"
+    },
+    {
+      "name": "ROOT_RECEPTION.json",
+      "bytes": 6812,
+      "sha256": "6a7b710f384486e47e19507262d75c65e2f9cc365639d0bece9435b13f15b785",
+      "git_blob": "42e44bf0795ce7676421c8d5e733faa2bffb031a"
+    },
+    {
+      "name": "RECEIVER_MANIFEST.json",
+      "bytes": 1160,
+      "sha256": "d6e9e7b9f5a17ed4c22a0e0b91d066800493c2af87242c239fda30fd9454803c",
+      "git_blob": "5b6d94e1af62f2a3d7c22cf50b27fc1370640c02"
+    },
+    {
+      "name": "ORIGINAL_FLOORS.json",
+      "bytes": 5042,
+      "sha256": "ccbb363e927a6c771618995072bc3577791f3097e1ef7e072ff5de5c4c5ad273",
+      "git_blob": "9f25a11a0e0d1a8afb095de0cc92a9ab815aa225"
+    }
+  ],
+  "stage": {
+    "suggested_exclusive_new_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-media-floor-probe-v1",
+    "input_subdirectory": "inputs",
+    "cwd_subdirectory": "work",
+    "mode": "0600",
+    "exact_bytes_required": true,
+    "old_directories_not_modified": true,
+    "allowed_location_binding": "Seven pinned files reside in a fresh flat input directory. Source reads INPUT.parent; old report paths are not opened. Fresh working directory contains no prior output."
+  },
+  "command": {
+    "executable": "ROOT-verified Linux CPython3.10..3.14",
+    "argv": [
+      "<input_dir>/fixed_media_probe.py",
+      "--input",
+      "<input_dir>/INPUT.json",
+      "--input-sha256",
+      "9f592281d5d9274f38e792717957053d97f640a8def6049a42779d5b59757ea7"
+    ],
+    "cwd": "<fresh_task_root>/work",
+    "stdin": ""
+  },
+  "limits": {
+    "RLIMIT_CPU_soft_seconds": 11,
+    "RLIMIT_CPU_hard_seconds": 12,
+    "RLIMIT_AS_bytes": 536870912,
+    "RLIMIT_FSIZE_bytes": 4194304,
+    "ITIMER_REAL_seconds": 18,
+    "subprocesses": 0,
+    "network": 0
+  },
+  "work": {
+    "cpu_seconds": 8,
+    "wall_seconds": 12,
+    "checks_cap": 200000,
+    "variable_fraction_products": 12160,
+    "input_integer_bits": 4096,
+    "intermediate_integer_bits": 16384
+  },
+  "publication": {
+    "cpu_seconds": 10,
+    "wall_seconds": 18,
+    "failure_publication_does_not_repeat_exhausted_scientific_count_gate": true
+  },
+  "outer_carrier": {
+    "single_CPU": true,
+    "latest_observed_desktop_affinity": [
+      5
+    ],
+    "ROOT_must_bind_valid_current_carrier_before_dispatch": true,
+    "cloud_if_used_requires_normal_reviewed_argv_adapter": true,
+    "no_provider_readiness_claim": true
+  },
+  "artifacts": [
+    "fixed_media_floor_probe_v1/OUTCOME.json",
+    "fixed_media_floor_probe_v1/MANIFEST.json"
+  ],
+  "success": {
+    "exit": 0,
+    "normal": true,
+    "status": "COMPLETE_FIXED_STOP_AND_FLOOR_POLICY_DIAGNOSTIC",
+    "all64_cases_required": true,
+    "no_requirement_that_any_case_is_excluded": true
+  },
+  "failure": {
+    "preserve_original_exit": true,
+    "handled_exit": 1,
+    "original_exception_and_completed_prefix_saved": true,
+    "no_retry_or_replay": true,
+    "external_early_or_hard_failure_preserved": true
+  },
+  "gates": [
+    "ROOT full source/contract review",
+    "Independent static peer",
+    "Normal exact seven-file stage into exclusive namespace",
+    "ROOT unique execution",
+    "Complete terminal/stdout/stderr and both outputs byte reception"
+  ],
+  "actual_pins": null
+}

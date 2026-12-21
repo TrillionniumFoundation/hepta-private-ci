@@ -1,0 +1,63 @@
+--- run_joint_functional.before_publication_seal.py
++++ run_joint_functional.py
+@@ -96,9 +96,14 @@
+          and platform.system() == "Linux", "original observed CPython/Linux contract")
+     exe = expected["python_executable"]
+     need(sys.executable == exe["path"], "same model virtual environment")
+-    binary = Path(os.path.realpath(sys.executable)).read_bytes()
++    executable = Path(os.path.realpath(sys.executable))
++    executable_stat = executable.lstat()
++    need(stat.S_ISREG(executable_stat.st_mode) and executable_stat.st_size == exe["bytes"]
++         and executable_stat.st_size <= 16 << 20, "bounded actual interpreter")
++    binary = executable.read_bytes()
+     INPUT_TOTAL += len(binary)
+-    need(len(binary) == exe["bytes"] and sha(binary) == exe["sha256"], "actual interpreter bytes")
++    need(INPUT_TOTAL <= 64 << 20 and len(binary) == exe["bytes"] and sha(binary) == exe["sha256"],
++         "actual interpreter bytes and total read budget")
+     memberships = [line[3:] for line in Path("/proc/self/cgroup").read_text().splitlines() if line.startswith("0::")]
+     need(len(memberships) == 1, "unified cgroup")
+     CGROUP = Path("/sys/fs/cgroup")/memberships[0].lstrip("/")
+@@ -173,7 +178,26 @@
+ 
+     def manifest(self, normal, completed, reason):
+         self.close_streams()
+-        rows = [self.files[n] for n in sorted(self.files)]
++        # Seal actual existing bytes, including an interrupted stream/JSON write.
++        # This is publication I/O, not a new forward, derivative or input read.
++        rows, sealed_bytes = [], 0
++        for path in sorted(self.root.rglob("*")):
++            check()
++            st = path.lstat()
++            need(not stat.S_ISLNK(st.st_mode), "no output symlink")
++            if stat.S_ISDIR(st.st_mode):
++                continue
++            name = path.relative_to(self.root).as_posix()
++            need(stat.S_ISREG(st.st_mode) and st.st_size <= FILE_CAP
++                 and name != "ARTIFACT_MANIFEST.json" and len(rows) < 64,
++                 "bounded actual owned publication prefix")
++            raw = path.read_bytes()
++            need(len(raw) == st.st_size, "complete actual publication read")
++            sealed_bytes += len(raw)
++            need(sealed_bytes <= TOTAL_CAP, "publication sealing byte cap")
++            rows.append(dict(name=name, bytes=len(raw), sha256=sha(raw)))
++        self.files = {row["name"]: row for row in rows}
++        self.total = sealed_bytes
+         return self.json("ARTIFACT_MANIFEST.json",dict(schema="actual-joint-functional-artifacts.v1",
+                          publication_complete=True, menu_completed=completed, functional_passed=normal, reason=reason,
+                          files=rows, payload_bytes=sum(r["bytes"] for r in rows),
+@@ -283,13 +307,14 @@
+ 
+ 
+ def main():
+-    global PUBLISH
++    global PUBLISH, INPUT_TOTAL
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--input",required=True); parser.add_argument("--input-sha256",required=True)
+     args = parser.parse_args()
+     path = Path(args.input)
+     need(path.is_absolute() and path.resolve() == path and path.stat().st_size <= 131072, "bounded canonical INPUT")
+     input_raw = path.read_bytes()
++    INPUT_TOTAL = len(input_raw)
+     need(sha(input_raw) == args.input_sha256, "exact frozen INPUT")
+     spec = parse(input_raw); spec["_input_sha256"] = args.input_sha256
+     writer = Writer(Path(spec["task_root"])/"actual_one")

@@ -1,0 +1,109 @@
+{
+  "schema": "fixed-media-floor-probe.v1.fixed-menu",
+  "primary_menu": {
+    "points": [
+      "theta0",
+      "accepted_half"
+    ],
+    "contexts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "modalities": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scalarizations": "coordinate vectors only",
+    "STOP_cases": 64,
+    "floor_bound_cases": 64,
+    "chance_averages": 2304,
+    "B_evaluations": 576,
+    "tie_rule": "record all; witness smallest index"
+  },
+  "ordering": "point(theta0,accepted_half),context0..7,modality0..3",
+  "actions": [
+    "text",
+    "image",
+    "audio",
+    "video",
+    "STOP"
+  ],
+  "physical_actor_indices": {
+    "root": 0,
+    "children": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "canonical_leaf_rules": {
+    "root_STOP": 0,
+    "child_STOP": "1+9*b",
+    "second_refine": "2+9*b+2*a+j",
+    "branch": "b=2*first_action+first_chance",
+    "ranges": {
+      "b": [
+        0,
+        7
+      ],
+      "a": [
+        0,
+        3
+      ],
+      "j": [
+        0,
+        1
+      ]
+    }
+  },
+  "per_case": {
+    "chance_averages": 36,
+    "B_evaluations": 9,
+    "certificate_nodes": 9,
+    "local_dot_products": 45,
+    "leaf_mass_products": 72,
+    "flat_leaf_dot_products": 73
+  },
+  "complete_expected_counts": {
+    "selected_archives": 16,
+    "leaf_quality_cells": 4672,
+    "kappa_admission_rows": 192,
+    "cases_generated": 64,
+    "cases_verified": 64,
+    "stop_comparisons": 64,
+    "chance_averages": 2304,
+    "B_evaluations": 576,
+    "node_certificates": 576,
+    "chance_identity_checks": 2304,
+    "local_dot_products": 2880,
+    "leaf_mass_products": 4608,
+    "leaf_dot_products": 4672,
+    "variable_rational_products": 12160,
+    "postimage_files": 7
+  },
+  "check_independence": "check_case does not call bound_node or derive_case; exact dual inequalities and explicit floor witnesses are checked, then all73 physical leaf masses are rebuilt by divmod leaf index",
+  "not_new_average_calls": "The checker verifies 2*mean=left+right at all2304 chance positions; these are counted as chance_identity_checks, not hidden second generation calls.",
+  "unavailable_or_bad_input": "Fail the complete diagnostic with preserved prefix; do not substitute zero, omit coordinates, or weaken the gate.",
+  "negative_result": "An upper bound below kappa is a normal diagnostic result and does not make the process fail.",
+  "searches": {
+    "LP": 0,
+    "model": 0,
+    "codec": 0,
+    "scalarizations_outside_four_coordinate_vectors": 0,
+    "new_theta": 0,
+    "NDU_inverse": 0
+  }
+}

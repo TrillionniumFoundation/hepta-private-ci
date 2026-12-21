@@ -1,0 +1,80 @@
+{
+  "schema": "fixed-media-floor-probe.v1.work-budget",
+  "basis": "Static fixed operation count; no performance test performed.",
+  "work": {
+    "cpu_seconds": 8,
+    "wall_seconds": 12,
+    "checks_cap": 200000,
+    "variable_fraction_products": 12160,
+    "input_integer_bits": 4096,
+    "intermediate_integer_bits": 16384
+  },
+  "publication_total": {
+    "cpu_seconds": 10,
+    "wall_seconds": 18,
+    "failure_publication_does_not_repeat_exhausted_scientific_count_gate": true
+  },
+  "process": {
+    "RLIMIT_CPU_soft_seconds": 11,
+    "RLIMIT_CPU_hard_seconds": 12,
+    "RLIMIT_AS_bytes": 536870912,
+    "RLIMIT_FSIZE_bytes": 4194304,
+    "ITIMER_REAL_seconds": 18,
+    "subprocesses": 0,
+    "network": 0
+  },
+  "counts": {
+    "selected_archives": 16,
+    "quality_cells": 4672,
+    "kappa_admission_rows": 192,
+    "STOP_cases": 64,
+    "bound_cases": 64,
+    "primary_averages": 2304,
+    "B": 576,
+    "checker_chance_equalities": 2304,
+    "local_dot_products": 2880,
+    "path_products": 4608,
+    "flat_dot_products": 4672,
+    "variable_fraction_products": 12160
+  },
+  "read": {
+    "runtime_files": 7,
+    "data_bytes": 1256496,
+    "source_bytes": 27930,
+    "INPUT_bytes": 9182,
+    "first_pass_bytes": 1293608,
+    "two_full_passes_bytes": 2587216,
+    "cap_bytes": 16777216,
+    "source_and_INPUT_each_cap": 65536,
+    "each_data_cap": 4194304
+  },
+  "output": {
+    "names": [
+      "fixed_media_floor_probe_v1/OUTCOME.json",
+      "fixed_media_floor_probe_v1/MANIFEST.json"
+    ],
+    "normal_files": 2,
+    "handled_failure_files": 2,
+    "each_cap_bytes": 4194304,
+    "directory_cap_bytes": 8388608,
+    "negative_scientific_result_is_normal": true,
+    "handled_failure_exit": 1,
+    "early_or_hard_failure_may_leave_only_prefix": true
+  },
+  "scope": {
+    "model": 0,
+    "VJP": 0,
+    "codec": 0,
+    "LP": 0,
+    "new_theta": 0,
+    "NDU_inverse": 0,
+    "unbounded_scalarization_search": 0
+  },
+  "carrier": {
+    "pure_data_input_below_8MiB": true,
+    "each_input_below_4MiB": true,
+    "requires_ROOT_unique_normal_execution": true,
+    "actual_readiness_or_allocation_not_claimed": true,
+    "cloud_argument_adapter_if_needed_is_ROOT_responsibility": true
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "actual-joint-functional-location-only-correction.v1",
+  "original_static_delivery": "5eb8340da17d591e1d8a331851134e96e76a0c9d",
+  "original_INPUT": {
+    "bytes": 33079,
+    "sha256": "f4addca77abe95753a3c4ab399cd63c66bcd18e592ce5ae1422e98e0d1b1b602",
+    "git_blob": "3082355c61c553001c1303b2cafbf92e24098a1b"
+  },
+  "original_PROCESS_template": "d3285ac4dd98e7c7c170900a3919f23782f72b6e",
+  "original_template_and_DEL_preserved": true,
+  "source_change_count": 0,
+  "scientific_menu_change_count": 0,
+  "correction": {
+    "field": "receipts.receiver_manifest.path",
+    "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-anchored-feedback-receiver-v1/actual_one/ARTIFACT_MANIFEST.json",
+    "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-anchored-feedback-receiver-v1/actual_one/MANIFEST.json",
+    "bytes": 1160,
+    "sha256": "d6e9e7b9f5a17ed4c22a0e0b91d066800493c2af87242c239fda30fd9454803c",
+    "git_blob": "5b6d94e1af62f2a3d7c22cf50b27fc1370640c02"
+  },
+  "evidence": {
+    "normal_ROOT_receipt": "42e44bf0795ce7676421c8d5e733faa2bffb031a",
+    "field": "receiver_original_files",
+    "exact_row": {
+      "name": "MANIFEST.json",
+      "bytes": 1160,
+      "sha256": "d6e9e7b9f5a17ed4c22a0e0b91d066800493c2af87242c239fda30fd9454803c",
+      "git_blob": "5b6d94e1af62f2a3d7c22cf50b27fc1370640c02"
+    },
+    "ROOT_reported_native_file_info": "normal existing MANIFEST.json, same 1160B/SHA; no new scientific import"
+  },
+  "concrete_INPUT_allowed_changes": [
+    {
+      "field": "execution_binding_complete",
+      "before": false,
+      "after": true
+    },
+    {
+      "field": "runtime.affinity",
+      "before": [],
+      "after": "one ROOT-validated allowed CPU integer"
+    },
+    {
+      "field": "receipts.receiver_manifest.path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-anchored-feedback-receiver-v1/actual_one/ARTIFACT_MANIFEST.json",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-anchored-feedback-receiver-v1/actual_one/MANIFEST.json"
+    }
+  ],
+  "instructions": [
+    "Only this existing read location is corrected; do not create or change old missing directories.",
+    "All bytes/SHA/source/math/menu/tolerance/resource/anchor identities stay fixed.",
+    "The old INPUT_INVENTORY entry uses this same one-field location correction; all 102 counts and 19450928 unique bytes stay unchanged.",
+    "ROOT freezes the concrete INPUT after these three changes; no separate revised static package is required.",
+    "The preflight path failure remains recorded as metadata failure, never model or scientific failure."
+  ],
+  "author_H_or_scientific_execution": false,
+  "new_full_template_published": false
+}

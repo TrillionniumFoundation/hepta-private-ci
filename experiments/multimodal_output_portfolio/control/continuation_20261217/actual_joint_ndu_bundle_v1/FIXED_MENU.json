@@ -1,0 +1,175 @@
+{
+  "schema": "actual-joint-ndu-bundle-fixed-menu.v1",
+  "prepared_only": true,
+  "scientific_execution_performed": false,
+  "checkpoint_sha256": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+  "original_checkpoint_sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+  "point_status": "independently_received_partial_79_of_96",
+  "thetaF": null,
+  "train_only": true,
+  "context_order": [
+    "P06_02",
+    "P09_01",
+    "P14_03",
+    "P08_25",
+    "P15_11",
+    "P16_02",
+    "P12_05",
+    "P22_105"
+  ],
+  "unchanged_parameter_words": 827123,
+  "shared_parameter_blocks": 16,
+  "protected_original_byte_blocks": [
+    "adapter_w",
+    "adapter_b",
+    "head0_w",
+    "head0_b"
+  ],
+  "graph_contract": {
+    "complete_literal_roots": 8,
+    "root_classes_distinct": true,
+    "child_groups_per_context": 7,
+    "child_classes": [
+      [
+        0,
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ]
+    ],
+    "cross_context_child_aliases": 0,
+    "physical_policy_nodes": 9,
+    "canonical_policy_nodes": 8,
+    "leaf_count": 73,
+    "leaf_modalities": 4,
+    "raw_edges": 80,
+    "max_refinements": 2
+  },
+  "scientific_menu": {
+    "contexts": 8,
+    "quality_graphs": 8,
+    "objective_graphs": 8,
+    "heads": 1216,
+    "policy": 144,
+    "advance": 128,
+    "captured_linear": 1616,
+    "initial_adapter_linear": 64,
+    "captures": 8,
+    "quality_vjp": 48,
+    "objective_vjp": 24,
+    "channel_vjp": 16,
+    "alias_vjp": 8,
+    "actor_vjp": 24,
+    "independent_jvp": 48,
+    "independent_matvec": 3792,
+    "scalar_math_tanh": 640,
+    "scalar_direction_comparisons": 216,
+    "actor_coordinate_comparisons": 960,
+    "tensor_law_comparisons": 5056,
+    "full_channel_word_comparisons": 6616984,
+    "alias_zero_word_comparisons": 6616984,
+    "core_evaluations": 24,
+    "original_value_comparisons": 24,
+    "complete_forward_raw_bytes": 58365696
+  },
+  "additional_bound_counts": {
+    "full_parameter_autograd_calls": 96,
+    "raw_actor_autograd_calls": 24,
+    "all_native_gradient_words_finite_checked_and_hashed": 79403808,
+    "independent_tangent_direction_names": [
+      "flow1_b_e0",
+      "policy_b_e0_minus_e1",
+      "head2_b_all_ones"
+    ],
+    "bridge_local_nodes": 192,
+    "binary64_implicit_local_nodes": 64,
+    "binary64_bisection_max_iterations_per_implicit": 96,
+    "new_exact_Q80_inverse_searches": 0,
+    "train_bank_codec_decodes": 64,
+    "actual_generated_media_codec_calls": 0,
+    "archive_members_per_context": 78,
+    "raw_word_segments_per_graph": 212,
+    "raw_word_segments_total": 3392
+  },
+  "objectives": [
+    {
+      "name": "mean",
+      "terminal": "net original Q32 anchor + anchored joint-quality difference",
+      "alpha": "0",
+      "F": "u"
+    },
+    {
+      "name": "ndu",
+      "terminal": "same net original Q32 anchor + same anchored joint-quality difference",
+      "alpha": "1/4",
+      "F": "9u/8+u^3/64"
+    },
+    {
+      "name": "resource",
+      "terminal": "19/64 - original once-charged fee",
+      "alpha": "0",
+      "F": "u"
+    }
+  ],
+  "averaging": "one unaveraged context root; no division by eight in this functional menu",
+  "quality_order": [
+    "image_continuous",
+    "image_legacy_proxy",
+    "audio_continuous",
+    "audio_legacy_proxy",
+    "video_continuous",
+    "video_legacy_proxy"
+  ],
+  "fixed_tolerances": {
+    "tangent_absolute": "2^-32",
+    "tangent_relative": "2^-10",
+    "actor_or_channel": "same absolute + relative * max(abs(actual),abs(reference))",
+    "continuous_actor_leaf_point_error": "2^-48",
+    "legacy_actor_leaf_raw_edge_point_error": "exact rational equality",
+    "original_root_value": "2^-40 * (1 + max(abs(binary64),abs(original_lower),abs(original_upper)))"
+  },
+  "capture_contract": {
+    "soft_reference_extra_model_forwards": 0,
+    "detached_complete_soft_reference_once_per_context": true,
+    "objective_uses_same_reference": true,
+    "forward_commitments_match_original_head_state_policy_bytes": true,
+    "literal_shared_alias_uses_same_state_and_actor_tensor": true,
+    "text_feedback_zero_does_not_zero_later_text_action_flow_or_nontext_heads": true,
+    "min_rule": "uniform chosen supergradient over represented F64 minimizing coordinates"
+  },
+  "forbidden": {
+    "new_theta": 0,
+    "optimizers": 0,
+    "LP": 0,
+    "VJP_reuse_from_old_training": 0,
+    "eval_files": 0,
+    "checkpoint_edits": 0,
+    "parameter_finite_difference_steps": 0,
+    "network": 0,
+    "subprocesses": 0,
+    "original_unknown_job_replays": 0,
+    "feasibility_reclassification": 0
+  },
+  "outcomes": {
+    "normal": "complete fixed menu with all fixed numerical checks passed; no training/feasibility claim",
+    "complete_mismatch": "complete menu retained, functional_passed false, exit 1; no tolerance change",
+    "exception_or_limit": "actual existing file prefix plus original exception where publication budget permits; exit 1",
+    "hard_carrier_failure": "original external terminal and available bytes, no synthesized scientific results"
+  }
+}

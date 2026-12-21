@@ -1,0 +1,13 @@
+# joint 最终源码与具体载体结论
+
+独立审阅者：/root/torch_finalize_v3。作者包5eb8340da17d591e1d8a331851134e96e76a0c9d。
+
+四份最终新源已全文读完：acf04653bb2187254e145fa7150b0b8b5cd61e22（775行）、7c32a0f42263059c620c2968ff4041101f02e755（246行）、eb5861fef225ad2efa0c3a2920b2540777e408c3（199行）、b365e2379c08448eb24a26191b905cce37341726（354行）。全部17payload已完整Git取回并核身份，原INPUT/PROCESS/WORK/MENU/理论/接收说明和两diff已读。未发现阻断该固定partial点功能菜单的数学、共享alias、参数VJP、数据来源或预算接口问题。
+
+具体INPUT492618bc1c321c6f6c84e6d089da79410daf3e2c（33082 B，SHA256 20be6c4f02194966a7424d4be79e6c38d67220959bc47c9aaa2a5feed77b2114）已完整取回并递归核对：相对原模板恰为 execution_binding_complete=true、runtime.affinity=[0]、receiver_manifest.path 改为原MANIFEST.json三项。第三项单独由158ffabb0438e95a449495d7bb5a0f1da36d65d4补充；1160 B/SHA/Git与正常旧ROOT42e44…的实际原件行完全一致。其余数据/源/菜单/阈值/预算未变，旧错误模板和零科学preflight失败保留。
+
+ROOT bootstrap2484f653717a9d96f786b7f93b22d719e061c423（2149 B，SHA256 4b9c112fb3bd4b3a9fea50db496322e9713be80e91f6ff923a0846fdc769ebec）已全文读。它核source和具体INPUT SHA、新输出不存在、自身hepta-runtime-job unit；只对自身unit以正式systemctl收紧MemorySwapMax=0，再把本PID affinity设0；观察实际1GiB/swap0/CPU100%/nice15后exec原Torch Python -B/原入口/具体INPUT。没有重设HOME、移动ref、调用旧UNKNOWN或改科学预算。一个systemctl子进程属于显式前置元数据准备，科学源仍零子进程；源按完整cgroup累计CPU计费。ROOT另报告新自身unit正常资源probe，本peer未用H独立复现，不把该报告冒作本人实测。
+
+ROOT可在正常create-only staging完成、具体请求和原核资源门满足后，按既有授权唯一启动。无需为以上metadata修正改四份科学源。本结论仅是静态审阅，尚无本菜单实际结果；固定容差不是严格机器Jacobian证明，三个方向不是完整827123维独立验证。任务保留79/96、thetaF=null，零训练/候选/参数编辑，不声称关闭17κ或HIA接入。
+
+本审阅只进行了文本/JSON/hash/计数关系检查；零候选执行、import/AST/compile、模型/codec/VJP、receiver、H和Git ref操作。完整REVIEW/READSET/metadata交付随后独立封存，不改变上述已完成审阅结论。

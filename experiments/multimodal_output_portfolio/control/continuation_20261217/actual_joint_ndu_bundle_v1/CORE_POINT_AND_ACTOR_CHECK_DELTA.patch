@@ -1,0 +1,140 @@
+--- b62d65e/joint_ndu_bundle.py
++++ final/joint_ndu_bundle.py
+@@ -232,7 +232,7 @@
+     return dict(context=context, video_id=packet["video_id"], seed_sha=seed_sha, root=root,
+                 child_keys=tuple(keys), classes=groups, nodes=nodes, payloads=payloads,
+                 leaves=tuple(leaves), depths=tuple(depths), phi=tuple(phis),
+-                node_qc=tuple(node_qc), node_qh=tuple(node_qh), exact_quality=quality,
++                node_qc=tuple(node_qc), node_qh=tuple(node_qh), exact_mass=mass, exact_quality=quality,
+                 archive_pin=dict(pin), independent_leaf_checkpoint=received["checkpoint_sha256"])
+ 
+ 
+@@ -377,7 +377,9 @@
+     trace: dict
+     parameters: tuple
+     attached_actor_q: dict
++    attached_raw_actor: dict
+     vjp_calls: int = 0
++    actor_vjp_calls: int = 0
+ 
+ 
+ def _record_tensor(write_blob, records, name, tensor):
+@@ -401,7 +403,7 @@
+          and all(p.dtype == torch.float32 and p.device.type == "cpu" and p.requires_grad
+                  for p in parameters), "one full shared 16-block F32 theta")
+     check()
+-    counters = dict(initial=0, head=0, advance=0, policy=0, original_linear=0,
++    counters = dict(initial=0, head=0, advance=0, policy=0, captured_linear=0, initial_adapter_linear=0,
+                     payload_commitments=0, state_policy_commitments=0)
+     blobs, heads, soft_quality = [], {}, {}
+     first_soft, states, physical_p = {}, {}, {}
+@@ -418,6 +420,7 @@
+     with LinearCapture(model) as linear:
+         h0 = linear.call("initial", model.initial, packet["embedding"], packet["mask"])
+         counters["initial"] += 1
++        counters["initial_adapter_linear"] += 4
+         finite(h0, torch.float32, (16,), "initial shared encoder memory")
+         need(words(h0).hex() == anchor["nodes"][0]["state_f32_hex"], "initial actual F32 memory")
+         _record_tensor(write_blob, blobs, prefix+"/initial.f32le", h0)
+@@ -523,13 +526,13 @@
+                 for second in range(4):
+                     for j, innovation in enumerate((-1, 1)):
+                         emit(5+9*n+2*second+j, canonical_state, second, innovation)
+-        counters["original_linear"] = len(linear.records)
++        counters["captured_linear"] = len(linear.records)
+         trace_linear = dict(linear.records)
+     need(all(states[n] is states[k] and actor_qc[n] is actor_qc[k]
+              and actor_qh[n] is actor_qh[k] for n, k in canonical_nodes.items()),
+          "canonical values and tangents are shared objects, not merely equal words")
+     need(set(heads) == set(range(76)) and len(first_soft) == 8
+-         and counters == dict(initial=1, head=76, advance=8, policy=9, original_linear=101,
++         and counters == dict(initial=1, head=76, advance=8, policy=9, captured_linear=101, initial_adapter_linear=4,
+                               payload_commitments=76, state_policy_commitments=9),
+          "complete original 76-head schedule, no hidden reference forward")
+     anchored_q = {}
+@@ -574,6 +577,33 @@
+     finite(edges, torch.float64, (80,), "all child-conditional and root-group raw mass channels")
+     need(phi.requires_grad and edges.requires_grad and all(v.requires_grad for v in outputs),
+          "terminal, raw-weight and six quality paths attached to one theta")
++    law_checks, largest_continuous_error = 0, F(0)
++    for node in range(9):
++        for family, tensor, exact in (("continuous", actor_qc[node], anchor["node_qc"][node]),
++                                       ("legacy", actor_qh[node], anchor["node_qh"][node])):
++            for v, q in zip(tensor.detach().tolist(), exact):
++                error = abs(F.from_float(v)-q)
++                need(error == 0 if family == "legacy" else error <= F(1,1 << 48),
++                     "tensor actor values match independently received exact law")
++                if family == "continuous":
++                    largest_continuous_error = max(largest_continuous_error,error)
++                law_checks += 1
++    for family, tensor, exact in (("continuous", mass["continuous_q"], anchor["exact_mass"]["continuous_q"]),
++                                  ("legacy", mu, anchor["exact_mass"]["legacy_hamilton16"])):
++        for v, q in zip(tensor.detach().tolist(),exact):
++            error = abs(F.from_float(v)-q)
++            need(error == 0 if family == "legacy" else error <= F(1,1 << 48),
++                 "tensor leaf masses match independent physical laws")
++            if family == "continuous":
++                largest_continuous_error = max(largest_continuous_error,error)
++            law_checks += 1
++    exact_mu = anchor["exact_mass"]["legacy_hamilton16"]
++    exact_edges = ([exact_mu[i] for group in groups for i in group] +
++                   [exact_mu[0]]+[sum((exact_mu[i] for i in group),F(0)) for group in groups])
++    need(all(F.from_float(v) == q for v,q in zip(edges.detach().tolist(),exact_edges)),
++         "all eighty raw edge weights match exact original legacy masses")
++    law_checks += 80
++    need(law_checks == 316, "fixed complete point-value law checks")
+     reference_body = dict(seed_sha256=anchor["seed_sha"], context=anchor["context"],
+                           archive_sha256=anchor["archive_pin"]["sha256"],
+                           payload_quality_hex=tuple(quality_refs), first_feedback_hex=tuple(feedback_refs),
+@@ -599,6 +629,8 @@
+                   public_classes=[list(g) for g in anchor["classes"]], graph_groups=[list(g) for g in groups],
+                   canonical_rho=rho_groups, feedback_records=feedback_records, forward_blobs=blobs,
+                   value_semantics="unaveraged_context_root", extra_reference_model_forwards=0,
++                  independent_law_value_comparisons=law_checks,
++                  maximum_continuous_F64_error=pair(largest_continuous_error),
+                   alias_equal_weights_alone_used_as_proof=False,
+                   canonical_actor_and_state_tensor_reuse=True, all16_shared_parameters=True,
+                   text_feedback_derivative_zero_only=True, actual_thetaF_claimed=False,
+@@ -617,7 +649,8 @@
+     check()
+     return JointBundle(anchor["context"], purpose, anchor["seed_sha"], captured.content_sha256, groups,
+                        phi, resource, edges, outputs, qualities, mass["continuous_q"], mu,
+-                       report, trace, parameters, actor_qc), captured
++                       report, trace, parameters, actor_qc,
++                       {k:physical_p[k] for k in sorted(set(canonical_nodes.values()))}), captured
+ 
+ 
+ def build_quality_and_capture(model, packet, anchor, check, write_blob):
+@@ -711,3 +744,32 @@
+     value = (bundle.attached_actor_q[1]-bundle.attached_actor_q[2]).sum()
+     need(float(value.detach()) == 0, "same shared alias value cancels exactly")
+     return _native(bundle, (value,), (torch.ones_like(value),), False, check)
++
++
++def actor_vjp(bundle, adjoint, check):
++    """Five-coordinate raw-policy cotangents before the neural policy VJP.
++
++    Autograd stops at the eight canonical F32 policy tensors. This diagnostic
++    is counted separately from each complete parameter VJP.
++    """
++    need(bundle.purpose == "objective" and bundle.actor_vjp_calls < 3
++         and adjoint["seed_sha256"] == bundle.seed_sha256
++         and adjoint["references_sha256"] == bundle.references_sha256
++         and adjoint["weight_words_sha256"] == sha(words(bundle.raw_edge_weights)),
++         "same bound objective and fixed actor-only diagnostic menu")
++    ids = tuple(sorted(bundle.attached_raw_actor))
++    need(ids == (0,1,3,4,5,6,7,8), "all eight canonical actors")
++    values = bundle.resource_terminals if adjoint["arm"] == "resource" else bundle.net_terminals
++    need(adjoint["terminal_words_sha256"] == sha(words(values)), "same terminal values")
++    terms = [(values,adjoint["terminal"]),(bundle.raw_edge_weights,adjoint["raw_weights"])]
++    terms = [(v,c) for v,c in terms if v.requires_grad]
++    check()
++    gradients = torch.autograd.grad(tuple(v for v,c in terms),
++                                    tuple(bundle.attached_raw_actor[i] for i in ids),
++                                    grad_outputs=tuple(c for v,c in terms), retain_graph=True,
++                                    create_graph=False, allow_unused=False)
++    bundle.actor_vjp_calls += 1
++    for g in gradients:
++        finite(g,torch.float32,(5,),"complete finite canonical raw-actor cotangent")
++    check()
++    return dict(zip(ids,(g.detach() for g in gradients)))

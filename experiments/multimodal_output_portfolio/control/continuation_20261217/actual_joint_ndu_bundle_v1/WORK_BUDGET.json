@@ -1,0 +1,88 @@
+{
+  "schema": "actual-joint-functional-finite-work-budget.v1",
+  "prepared_only": true,
+  "measured_this_menu": false,
+  "admission_bindings": {
+    "work_CPU_seconds": 180,
+    "work_wall_seconds": 240,
+    "publish_total_CPU_seconds": 188,
+    "publish_total_wall_seconds": 250,
+    "RLIMIT_CPU_soft": 189,
+    "RLIMIT_CPU_hard": 190,
+    "outer_ROOT_RuntimeMaxSec": 260,
+    "one_cgroup_CPU_quota": true,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "nice": 15,
+    "affinity": "exact one CPU, supplied by ROOT before concrete INPUT freeze",
+    "RLIMIT_AS": "infinity (original Torch); actual cgroup physical limit"
+  },
+  "measurement": {
+    "CPU": "max(time.process_time(), full current cgroup cpu.stat usage_usec/1e6); no baseline subtraction",
+    "wall": "monotonic from module entry; outer ROOT limit covers launch/startup too",
+    "cold_imports_charged": true,
+    "children": 0,
+    "observed_runtime_guarantee": false,
+    "peak_RSS": "Python RUSAGE_SELF cumulative peak; not service-process RSS and not stage-exclusive"
+  },
+  "fixed_menu": {
+    "bytes": 5155,
+    "sha256": "78f62afcae1bcd7e7c2f742b035f7ac9a3dcc94ea15aabb3aae685457bd02ad4",
+    "git_blob": "019423cb70542307ff116d79c928751632dfd605"
+  },
+  "input": {
+    "unique_files": 102,
+    "unique_bytes": 19450928,
+    "all_source_bytes": 215706,
+    "archive_bytes": 8829309,
+    "bank_training_files": 72,
+    "bank_training_bytes": 863846,
+    "full_pin_passes": 2,
+    "full_pinned_bytes_consumed": 38901856,
+    "original_helper_extra_read_bytes": 925649,
+    "interpreter_read_bytes": 8014048,
+    "INPUT_template_bytes": 33079,
+    "explicit_template_read_bound": 47874632,
+    "enforced_complete_input_read_cap": 67108864,
+    "INPUT_file_cap": 131072,
+    "ordinary_single_pinned_input_cap": 4194304,
+    "interpreter_exception_cap": 16777216,
+    "python_import_reads": "normal fixed interpreter/library loading is charged in CPU/wall/cgroup; not a measured complete filesystem-byte audit",
+    "private_Colab_8MiB_contract_compatible": false,
+    "reason": "the eight ZIPs alone total 8829309 B > 8388608 B"
+  },
+  "outputs": {
+    "normal_file_count": 37,
+    "normal_forward_containers": 16,
+    "segments_per_container": 212,
+    "actual_forward_bytes_per_container": 3647856,
+    "total_actual_forward_bytes": 58365696,
+    "single_file_cap": 4194304,
+    "aggregate_report_cap": 75497472,
+    "failure_publication_reserve": 524288,
+    "final_manifest_seals_actual_existing_files": true,
+    "seal_max_files": 64,
+    "seal_read_cap": 75497472,
+    "full_native_gradient_binary_saved": false,
+    "complete_forward_index_and_raw_words_saved": true,
+    "complete_terminal_raw_weight_cotangents_saved": true,
+    "no_archive_cap_evasion_or_omitted_outputs": true,
+    "all_96_full_VJP_complete_block_sha_saved": true,
+    "quality_and_main_objective_VJP_with_three_direction_projections": 72,
+    "channel_and_alias_VJP_use_full_word_checks_instead_of_extra_projection": 24
+  },
+  "memory_accounting": {
+    "reference_F64_parameters_bytes": 6616984,
+    "raw_native_parameter_gradient_bytes_per_VJP": 3308492,
+    "schedule": "one context at a time; quality graph freed before separate objective graph; at most NDU full+two channel gradient tuples retained together, plus current operator/serialization temporaries",
+    "additional_actual_library_and_graph_memory": "not preclaimed measured; 1GiB real cgroup gate",
+    "output_data_is_streamed_not_accumulated_as_58MiB_in_tensor_memory": true
+  },
+  "cost_rationale": [
+    "8 quality graphs rather than 48 repeated forwards; 6 VJPs reuse each graph.",
+    "8 separate objective graphs and explicit 3 full + 2 channel + 1 alias parameter VJPs.",
+    "24 separately counted raw-actor VJPs; no hidden head capture or parameter finite difference.",
+    "48 saved-forward F64 JVPs, 3792 matvec and 640 scalar math.tanh are new work, not labelled data-only.",
+    "CPU/wall bounds are finite failure limits, not predictions or proof of completion. The previous small data-DAG cloud profile is not reused."
+  ]
+}

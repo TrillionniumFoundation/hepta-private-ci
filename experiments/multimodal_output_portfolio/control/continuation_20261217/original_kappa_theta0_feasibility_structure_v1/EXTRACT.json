@@ -1,0 +1,2107 @@
+{
+  "schema": "saved-feasibility-data-excerpt.v1",
+  "data_only_copy": true,
+  "source_pins": {
+    "audio_report": {
+      "bytes": 59393,
+      "sha256": "71d687365440ff953c82179abd5b4bc3a4ec67cab812bdb622378c8eba9a12ce",
+      "git_blob": "a09f5e21401822d80364142273e631e32e0390a8"
+    },
+    "rational": {
+      "bytes": 1234701,
+      "sha256": "33023b3a10eb32ff15bbd02063f5612389be22920c46467a7c25feb6e42db5d8",
+      "git_blob": "03e118c64fdb68a0e392672ca1f313d9f0a10325"
+    },
+    "root": {
+      "bytes": 6812,
+      "sha256": "6a7b710f384486e47e19507262d75c65e2f9cc365639d0bece9435b13f15b785",
+      "git_blob": "42e44bf0795ce7676421c8d5e733faa2bffb031a"
+    }
+  },
+  "complete_parameter_diff_summary": {
+    "PCM_residual_norm_is_not_a_parameter_norm": true,
+    "R8_enforced": false,
+    "all_other_parameter_bytes_unchanged": true,
+    "candidate_sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+    "changed_F32_words": 128,
+    "frozen_policy_sha256": "dc100bc72193e2615e83e28b01e9ea1767b5ca745df17eab45087453cc52965d",
+    "old_sha256": "95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2",
+    "parameter_box": [
+      -4,
+      4
+    ],
+    "schema": "audio-bias-full-checkpoint-diff.v1",
+    "squared_norm_integer": "70840597490613365101077408190244512116945365344304154717141949752881797572489610526720",
+    "squared_norm_scale_exponent": -298
+  },
+  "all_128_word_changes_retained_in_original_report": true,
+  "saved_train_invariants": {
+    "PCM_words_compared": 2432000,
+    "audio_payloads": 152,
+    "exact15_bin_sums_unchanged": true,
+    "same_saved_policy_states_and_counts": true,
+    "target_SSE_or_codec_score_recomputed": false,
+    "unchanged_nonaudio_payloads": 456
+  },
+  "baseline_96_gate_rows": [
+    {
+      "context": 0,
+      "law": "continuous_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 0,
+      "law": "continuous_q",
+      "modality": 1,
+      "kappa": [
+        "49133810081",
+        "51137740800"
+      ],
+      "quality": [
+        "5536398690834549876550814402031285216577",
+        "5762202932410003405402050646462640947200"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 0,
+      "law": "continuous_q",
+      "modality": 2,
+      "kappa": [
+        "17591544487489603",
+        "17591649177600000"
+      ],
+      "quality": [
+        "356798854939697228052578461374882492745412338763",
+        "356801007640076545240687540451447786176512000000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 0,
+      "law": "continuous_q",
+      "modality": 3,
+      "kappa": [
+        "427921927",
+        "445644800"
+      ],
+      "quality": [
+        "1327931152597997409700475916824681880983611",
+        "1382928703778400817296492155151033827328000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 1,
+      "law": "continuous_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 1,
+      "law": "continuous_q",
+      "modality": 1,
+      "kappa": [
+        "11977540861",
+        "12784435200"
+      ],
+      "quality": [
+        "323910865962287125048178216999369489956037",
+        "345732191400032855274683205807857565696000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 1,
+      "law": "continuous_q",
+      "modality": 2,
+      "kappa": [
+        "3518071737874553",
+        "3518329835520000"
+      ],
+      "quality": [
+        "713549651383302084420696735937675666997718619759",
+        "713602047180649064313673470637599511145472000000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 1,
+      "law": "continuous_q",
+      "modality": 3,
+      "kappa": [
+        "63710889173",
+        "68183654400"
+      ],
+      "quality": [
+        "18460146879115123636373393610505388367187",
+        "19756125222859020301410468903306146611200"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 2,
+      "law": "continuous_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 2,
+      "law": "continuous_q",
+      "modality": 1,
+      "kappa": [
+        "15149128709",
+        "17045913600"
+      ],
+      "quality": [
+        "153630343114031649687467340178487825561959",
+        "172866103427733904632173743658772725760000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 2,
+      "law": "continuous_q",
+      "modality": 2,
+      "kappa": [
+        "703650792276311",
+        "703665967104000"
+      ],
+      "quality": [
+        "970580942466591818567883022974826713649673",
+        "970601944300926247103780011156439040000000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 2,
+      "law": "continuous_q",
+      "modality": 3,
+      "kappa": [
+        "364460199049",
+        "409101926400"
+      ],
+      "quality": [
+        "1971234150339252908439600681973982119979",
+        "2212686123874993979291823918832290889728"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 3,
+      "law": "continuous_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 3,
+      "law": "continuous_q",
+      "modality": 1,
+      "kappa": [
+        "49006426757",
+        "51137740800"
+      ],
+      "quality": [
+        "82830748969069469339039259281796949412551",
+        "86433043986150051081030759696939614208000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 3,
+      "law": "continuous_q",
+      "modality": 2,
+      "kappa": [
+        "3518076626048963",
+        "3518329835520000"
+      ],
+      "quality": [
+        "5946255856162975476299471602961781641627183297",
+        "5946683460667942420678125674190796436275200000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 3,
+      "law": "continuous_q",
+      "modality": 3,
+      "kappa": [
+        "48593110903",
+        "51137740800"
+      ],
+      "quality": [
+        "164264174631429833473458558832035346157099",
+        "172866087972300102162061519393879228416000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 4,
+      "law": "continuous_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 4,
+      "law": "continuous_q",
+      "modality": 1,
+      "kappa": [
+        "229089619",
+        "250675200"
+      ],
+      "quality": [
+        "235409257106120504848489421507369",
+        "257590586404892911549310779392000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 4,
+      "law": "continuous_q",
+      "modality": 2,
+      "kappa": [
+        "8793701310704423",
+        "8795824588800000"
+      ],
+      "quality": [
+        "10630933126896658458196193630945102124491",
+        "10633500400910482446825267292538880000000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 4,
+      "law": "continuous_q",
+      "modality": 3,
+      "kappa": [
+        "6240228737",
+        "6818365440"
+      ],
+      "quality": [
+        "9429973012580912650885530096128647",
+        "10303623456195716461972431175680000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 5,
+      "law": "continuous_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 5,
+      "law": "continuous_q",
+      "modality": 1,
+      "kappa": [
+        "6114976757",
+        "6392217600"
+      ],
+      "quality": [
+        "184563188143730391221596396853485448701",
+        "192930904629693901682009177944227840000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 5,
+      "law": "continuous_q",
+      "modality": 2,
+      "kappa": [
+        "4395935148481523",
+        "4397912294400000"
+      ],
+      "quality": [
+        "35047228872304250357332064976361389658213787",
+        "35062992625474279711228447074790932480000000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 5,
+      "law": "continuous_q",
+      "modality": 3,
+      "kappa": [
+        "389593268447",
+        "409101926400"
+      ],
+      "quality": [
+        "41155680960109781383032586017496619425397",
+        "43216522637051433976770055859507036160000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 6,
+      "law": "continuous_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 6,
+      "law": "continuous_q",
+      "modality": 1,
+      "kappa": [
+        "48724696877",
+        "51137740800"
+      ],
+      "quality": [
+        "658835687256885929448795712076036474195441",
+        "691464362192822175948619522255582986240000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 6,
+      "law": "continuous_q",
+      "modality": 2,
+      "kappa": [
+        "1171657245837541",
+        "1172776611840000"
+      ],
+      "quality": [
+        "237640299005968300778646761980064769571539279431",
+        "237867341971217249475158181382598961761280000000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 6,
+      "law": "continuous_q",
+      "modality": 3,
+      "kappa": [
+        "194430406271",
+        "204550963200"
+      ],
+      "quality": [
+        "1314505781288886922647008240722018093497821",
+        "1382928724385644351897239044511165972480000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 7,
+      "law": "continuous_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 7,
+      "law": "continuous_q",
+      "modality": 1,
+      "kappa": [
+        "47743294969",
+        "51137740800"
+      ],
+      "quality": [
+        "23909839772964888586403911561160046255049",
+        "25609790429095505235106393810942623744000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 7,
+      "law": "continuous_q",
+      "modality": 2,
+      "kappa": [
+        "1099361160423007",
+        "1099478073600000"
+      ],
+      "quality": [
+        "118921012687799278499971092948978009367200914641",
+        "118933667441109072089545936276332376570368000000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 7,
+      "law": "continuous_q",
+      "modality": 3,
+      "kappa": [
+        "127137945157",
+        "136367308800"
+      ],
+      "quality": [
+        "859554779252673166354936660839350914931093",
+        "921952455447438188463830177193934454784000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 0,
+      "law": "fine64_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 0,
+      "law": "fine64_q",
+      "modality": 1,
+      "kappa": [
+        "49133810081",
+        "51137740800"
+      ],
+      "quality": [
+        "633590595626269737251011652482015979",
+        "659431842238724934658585007436595200"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 0,
+      "law": "fine64_q",
+      "modality": 2,
+      "kappa": [
+        "17591544487489603",
+        "17591649177600000"
+      ],
+      "quality": [
+        "2722159435449871399635236108915975131617919",
+        "2722175859251596450579055072261229772800000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 0,
+      "law": "fine64_q",
+      "modality": 3,
+      "kappa": [
+        "427921927",
+        "445644800"
+      ],
+      "quality": [
+        "949810446407737163567336580490429823",
+        "989147763358087401987877511154892800"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 1,
+      "law": "fine64_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 1,
+      "law": "fine64_q",
+      "modality": 1,
+      "kappa": [
+        "11977540861",
+        "12784435200"
+      ],
+      "quality": [
+        "63683469433028860140671205352213299820618641043",
+        "67973716712552520458360628781826236262173900800"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 1,
+      "law": "fine64_q",
+      "modality": 2,
+      "kappa": [
+        "3518071737874553",
+        "3518329835520000"
+      ],
+      "quality": [
+        "2338159567335397796644914207988950165116107446566857",
+        "2338331257889261158205344359588979728583502069760000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 1,
+      "law": "fine64_q",
+      "modality": 3,
+      "kappa": [
+        "63710889173",
+        "68183654400"
+      ],
+      "quality": [
+        "63514721651045095647049196521701463096862895001",
+        "67973716712552520458360628781826236262173900800"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 2,
+      "law": "fine64_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 2,
+      "law": "fine64_q",
+      "modality": 1,
+      "kappa": [
+        "15149128709",
+        "17045913600"
+      ],
+      "quality": [
+        "2237404003620344603967279489432987359537202703",
+        "2517545063427871128087430695623193935636070400"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 2,
+      "law": "fine64_q",
+      "modality": 2,
+      "kappa": [
+        "703650792276311",
+        "703665967104000"
+      ],
+      "quality": [
+        "15588537741328352670169355602067574883471943226659311",
+        "15588875052595074388035629063926531523890013798400000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 2,
+      "law": "fine64_q",
+      "modality": 3,
+      "kappa": [
+        "364460199049",
+        "409101926400"
+      ],
+      "quality": [
+        "121112624392124986909954800126040068851069796071",
+        "135947433425105040916721257563652472524347801600"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 3,
+      "law": "fine64_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 3,
+      "law": "fine64_q",
+      "modality": 1,
+      "kappa": [
+        "49006426757",
+        "51137740800"
+      ],
+      "quality": [
+        "947922765431690122723304982998737067",
+        "989147763358087401987877511154892800"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 3,
+      "law": "fine64_q",
+      "modality": 2,
+      "kappa": [
+        "3518076626048963",
+        "3518329835520000"
+      ],
+      "quality": [
+        "1360990058714354294062586165844297045950083",
+        "1361087929625798225289527536130614886400000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 3,
+      "law": "fine64_q",
+      "modality": 3,
+      "kappa": [
+        "48593110903",
+        "51137740800"
+      ],
+      "quality": [
+        "104436357415558817916381202667406727",
+        "109905307039787489109764167906099200"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 4,
+      "law": "fine64_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 4,
+      "law": "fine64_q",
+      "modality": 1,
+      "kappa": [
+        "229089619",
+        "250675200"
+      ],
+      "quality": [
+        "7765055769978599021932576293388277768407739081",
+        "8496714589069065057295078597728279532771737600"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 4,
+      "law": "fine64_q",
+      "modality": 2,
+      "kappa": [
+        "8793701310704423",
+        "8795824588800000"
+      ],
+      "quality": [
+        "365276048189649763550845508097890205655863923190193",
+        "365364259045197055969585056185778082591172198400000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 4,
+      "law": "fine64_q",
+      "modality": 3,
+      "kappa": [
+        "6240228737",
+        "6818365440"
+      ],
+      "quality": [
+        "124420368599311295397393464665199425098908727713",
+        "135947433425105040916721257563652472524347801600"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 5,
+      "law": "fine64_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 5,
+      "law": "fine64_q",
+      "modality": 1,
+      "kappa": [
+        "6114976757",
+        "6392217600"
+      ],
+      "quality": [
+        "8128198726460409584911978770010099995642980777",
+        "8496714589069065057295078597728279532771737600"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 5,
+      "law": "fine64_q",
+      "modality": 2,
+      "kappa": [
+        "4395935148481523",
+        "4397912294400000"
+      ],
+      "quality": [
+        "730399994392587741649825436845530137798990297672977",
+        "730728518090394111939170112371556165182344396800000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 5,
+      "law": "fine64_q",
+      "modality": 3,
+      "kappa": [
+        "389593268447",
+        "409101926400"
+      ],
+      "quality": [
+        "647322928359874455442927311986135841354669739",
+        "679737167125525204583606287818262362621739008"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 6,
+      "law": "fine64_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 6,
+      "law": "fine64_q",
+      "modality": 1,
+      "kappa": [
+        "48724696877",
+        "51137740800"
+      ],
+      "quality": [
+        "4797495352627154504516231798757547045228230391",
+        "5035090126855742256174861391246387871272140800"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 6,
+      "law": "fine64_q",
+      "modality": 2,
+      "kappa": [
+        "1171657245837541",
+        "1172776611840000"
+      ],
+      "quality": [
+        "46721986691812897891714011163806231968547135723273601",
+        "46766625157785223164106887191779594571670041395200000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 6,
+      "law": "fine64_q",
+      "modality": 3,
+      "kappa": [
+        "194430406271",
+        "204550963200"
+      ],
+      "quality": [
+        "129221184026005683526540286607206576529679850501",
+        "135947433425105040916721257563652472524347801600"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 7,
+      "law": "fine64_q",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 7,
+      "law": "fine64_q",
+      "modality": 1,
+      "kappa": [
+        "47743294969",
+        "51137740800"
+      ],
+      "quality": [
+        "21153897892679699142031359005829867276296999291",
+        "22657905570850840152786876260608745420724633600"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 7,
+      "law": "fine64_q",
+      "modality": 2,
+      "kappa": [
+        "1099361160423007",
+        "1099478073600000"
+      ],
+      "quality": [
+        "623488654744838208821123360294559914594623778673167",
+        "623555002103802975521425162557061260955600551936000"
+      ],
+      "original_kappa_pass": false
+    },
+    {
+      "context": 7,
+      "law": "fine64_q",
+      "modality": 3,
+      "kappa": [
+        "127137945157",
+        "136367308800"
+      ],
+      "quality": [
+        "63373260430752045272194490294941951654377293957",
+        "67973716712552520458360628781826236262173900800"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 0,
+      "law": "legacy_hamilton16",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 0,
+      "law": "legacy_hamilton16",
+      "modality": 1,
+      "kappa": [
+        "49133810081",
+        "51137740800"
+      ],
+      "quality": [
+        "49133810081",
+        "51137740800"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 0,
+      "law": "legacy_hamilton16",
+      "modality": 2,
+      "kappa": [
+        "17591544487489603",
+        "17591649177600000"
+      ],
+      "quality": [
+        "17591544656271619",
+        "17591649177600000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 0,
+      "law": "legacy_hamilton16",
+      "modality": 3,
+      "kappa": [
+        "427921927",
+        "445644800"
+      ],
+      "quality": [
+        "427921927",
+        "445644800"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 1,
+      "law": "legacy_hamilton16",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 1,
+      "law": "legacy_hamilton16",
+      "modality": 1,
+      "kappa": [
+        "11977540861",
+        "12784435200"
+      ],
+      "quality": [
+        "11977540861",
+        "12784435200"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 1,
+      "law": "legacy_hamilton16",
+      "modality": 2,
+      "kappa": [
+        "3518071737874553",
+        "3518329835520000"
+      ],
+      "quality": [
+        "3518071846985899",
+        "3518329835520000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 1,
+      "law": "legacy_hamilton16",
+      "modality": 3,
+      "kappa": [
+        "63710889173",
+        "68183654400"
+      ],
+      "quality": [
+        "63710889173",
+        "68183654400"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 2,
+      "law": "legacy_hamilton16",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 2,
+      "law": "legacy_hamilton16",
+      "modality": 1,
+      "kappa": [
+        "15149128709",
+        "17045913600"
+      ],
+      "quality": [
+        "15149128709",
+        "17045913600"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 2,
+      "law": "legacy_hamilton16",
+      "modality": 2,
+      "kappa": [
+        "703650792276311",
+        "703665967104000"
+      ],
+      "quality": [
+        "5863756718194129",
+        "5863883059200000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 2,
+      "law": "legacy_hamilton16",
+      "modality": 3,
+      "kappa": [
+        "364460199049",
+        "409101926400"
+      ],
+      "quality": [
+        "364460199049",
+        "409101926400"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 3,
+      "law": "legacy_hamilton16",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 3,
+      "law": "legacy_hamilton16",
+      "modality": 1,
+      "kappa": [
+        "49006426757",
+        "51137740800"
+      ],
+      "quality": [
+        "49006426757",
+        "51137740800"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 3,
+      "law": "legacy_hamilton16",
+      "modality": 2,
+      "kappa": [
+        "3518076626048963",
+        "3518329835520000"
+      ],
+      "quality": [
+        "17590383624226031",
+        "17591649177600000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 3,
+      "law": "legacy_hamilton16",
+      "modality": 3,
+      "kappa": [
+        "48593110903",
+        "51137740800"
+      ],
+      "quality": [
+        "48593110903",
+        "51137740800"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 4,
+      "law": "legacy_hamilton16",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 4,
+      "law": "legacy_hamilton16",
+      "modality": 1,
+      "kappa": [
+        "229089619",
+        "250675200"
+      ],
+      "quality": [
+        "229089619",
+        "250675200"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 4,
+      "law": "legacy_hamilton16",
+      "modality": 2,
+      "kappa": [
+        "8793701310704423",
+        "8795824588800000"
+      ],
+      "quality": [
+        "4396850922721891",
+        "4397912294400000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 4,
+      "law": "legacy_hamilton16",
+      "modality": 3,
+      "kappa": [
+        "6240228737",
+        "6818365440"
+      ],
+      "quality": [
+        "6240228737",
+        "6818365440"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 5,
+      "law": "legacy_hamilton16",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 5,
+      "law": "legacy_hamilton16",
+      "modality": 1,
+      "kappa": [
+        "6114976757",
+        "6392217600"
+      ],
+      "quality": [
+        "6114976757",
+        "6392217600"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 5,
+      "law": "legacy_hamilton16",
+      "modality": 2,
+      "kappa": [
+        "4395935148481523",
+        "4397912294400000"
+      ],
+      "quality": [
+        "8791870930699711",
+        "8795824588800000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 5,
+      "law": "legacy_hamilton16",
+      "modality": 3,
+      "kappa": [
+        "389593268447",
+        "409101926400"
+      ],
+      "quality": [
+        "389593268447",
+        "409101926400"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 6,
+      "law": "legacy_hamilton16",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 6,
+      "law": "legacy_hamilton16",
+      "modality": 1,
+      "kappa": [
+        "48724696877",
+        "51137740800"
+      ],
+      "quality": [
+        "48724696877",
+        "51137740800"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 6,
+      "law": "legacy_hamilton16",
+      "modality": 2,
+      "kappa": [
+        "1171657245837541",
+        "1172776611840000"
+      ],
+      "quality": [
+        "5858286594197719",
+        "5863883059200000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 6,
+      "law": "legacy_hamilton16",
+      "modality": 3,
+      "kappa": [
+        "194430406271",
+        "204550963200"
+      ],
+      "quality": [
+        "194430406271",
+        "204550963200"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 7,
+      "law": "legacy_hamilton16",
+      "modality": 0,
+      "kappa": [
+        "1",
+        "1"
+      ],
+      "quality": [
+        "1",
+        "1"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 7,
+      "law": "legacy_hamilton16",
+      "modality": 1,
+      "kappa": [
+        "47743294969",
+        "51137740800"
+      ],
+      "quality": [
+        "47743294969",
+        "51137740800"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 7,
+      "law": "legacy_hamilton16",
+      "modality": 2,
+      "kappa": [
+        "1099361160423007",
+        "1099478073600000"
+      ],
+      "quality": [
+        "8794889529664723",
+        "8795824588800000"
+      ],
+      "original_kappa_pass": true
+    },
+    {
+      "context": 7,
+      "law": "legacy_hamilton16",
+      "modality": 3,
+      "kappa": [
+        "127137945157",
+        "136367308800"
+      ],
+      "quality": [
+        "127137945157",
+        "136367308800"
+      ],
+      "original_kappa_pass": true
+    }
+  ],
+  "half_failed_17_rows": [
+    {
+      "context": 0,
+      "law": "continuous_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 1,
+      "law": "continuous_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 2,
+      "law": "continuous_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 2,
+      "law": "continuous_q",
+      "modality": 3,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 4,
+      "law": "continuous_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 5,
+      "law": "continuous_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 6,
+      "law": "continuous_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 7,
+      "law": "continuous_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 0,
+      "law": "fine64_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 1,
+      "law": "fine64_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 2,
+      "law": "fine64_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 2,
+      "law": "fine64_q",
+      "modality": 3,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 4,
+      "law": "fine64_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 5,
+      "law": "fine64_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 6,
+      "law": "fine64_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 7,
+      "law": "fine64_q",
+      "modality": 2,
+      "original_kappa_pass": false
+    },
+    {
+      "context": 3,
+      "law": "legacy_hamilton16",
+      "modality": 3,
+      "original_kappa_pass": false
+    }
+  ],
+  "initial_payload_rows": [
+    {
+      "checkpoint": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "video_id": "P06_02",
+      "archive_name": "trees/baseline/train/00.zip",
+      "archive_sha256": "84a306e69ac7804c55f2a3b9bc32c6f3460edabf5af7e427eea81b7f564f5d67",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "15994091",
+          "16646400"
+        ],
+        [
+          "11452833022217",
+          "11452896600000"
+        ],
+        [
+          "255750563",
+          "266342400"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "197981827",
+          "536870912"
+        ],
+        "fine64_q": [
+          "197981827",
+          "536870912"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "video_id": "P09_01",
+      "archive_name": "trees/baseline/train/01.zip",
+      "archive_sha256": "44493022f9b541292990c28063f0cf001701146bc736e3907a1651d3da6fb2be",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "6931473",
+          "7398400"
+        ],
+        [
+          "17178092251801",
+          "17179344900000"
+        ],
+        [
+          "248870621",
+          "266342400"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "395962997",
+          "1073741872"
+        ],
+        "fine64_q": [
+          "3401296093032508171",
+          "9223372036854775808"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "video_id": "P14_03",
+      "archive_name": "trees/baseline/train/02.zip",
+      "archive_sha256": "c755dc9d3da1c474797b928424161285454f576b6d029f8095f1eacf0bb8b0c2",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "177529151",
+          "199756800"
+        ],
+        [
+          "11452654330729",
+          "11452896600000"
+        ],
+        [
+          "8897929",
+          "9987840"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "395963369",
+          "1073741840"
+        ],
+        "fine64_q": [
+          "3401299389854649971",
+          "9223372036854775808"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "video_id": "P08_25",
+      "archive_name": "trees/baseline/train/03.zip",
+      "archive_sha256": "c99524a87356b4cff0205f9af8692f4c0a480c76cdb9138561bc8d3138ee53cd",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "191430853",
+          "199756800"
+        ],
+        [
+          "34356236299981",
+          "34358689800000"
+        ],
+        [
+          "94908713",
+          "99878400"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "12373847",
+          "33554432"
+        ],
+        "fine64_q": [
+          "12373847",
+          "33554432"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "video_id": "P15_11",
+      "archive_name": "trees/baseline/train/04.zip",
+      "archive_sha256": "e964dbab2989a485506a120f8f99f2125ede859682e7485e5c7639464d46e54e",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "18255659",
+          "19975680"
+        ],
+        [
+          "68700823869863",
+          "68717379600000"
+        ],
+        [
+          "60939979",
+          "66585600"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "49495463",
+          "134217740"
+        ],
+        "fine64_q": [
+          "6802604028131902563",
+          "18446744073709551616"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "video_id": "P16_02",
+      "archive_name": "trees/baseline/train/05.zip",
+      "archive_sha256": "80b259cab1d5fe9f6d93cbbcd0fe122152db8cf053c03896180f3b6ede21d683",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "5620381",
+          "5875200"
+        ],
+        [
+          "22895506083841",
+          "22905793200000"
+        ],
+        [
+          "760925119",
+          "799027200"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "197981803",
+          "536870880"
+        ],
+        "fine64_q": [
+          "212581354942864819",
+          "576460752303423488"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "video_id": "P12_05",
+      "archive_name": "trees/baseline/train/06.zip",
+      "archive_sha256": "cb3616129051549683471f6cbb4f6268ca1e1e31df0eeb4b0d6829bdcfd9969f",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "38066269",
+          "39951360"
+        ],
+        [
+          "13730364875213",
+          "13743475920000"
+        ],
+        [
+          "759494519",
+          "799027200"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "79192687",
+          "214748368"
+        ],
+        "fine64_q": [
+          "3401299956790324595",
+          "9223372036854775808"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+      "video_id": "P22_105",
+      "archive_name": "trees/baseline/train/07.zip",
+      "archive_sha256": "9ac2739682c3c4ef5c40cb22351f7237098a0c5c35af4c0e3f28c2e1b53bdd0a",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "62165851",
+          "66585600"
+        ],
+        [
+          "68710101966823",
+          "68717379600000"
+        ],
+        [
+          "20693069",
+          "22195200"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "395963411",
+          "1073741808"
+        ],
+        "fine64_q": [
+          "3401299851998530675",
+          "9223372036854775808"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+      "video_id": "P06_02",
+      "archive_name": "trees/lambda_1_2/train/00.zip",
+      "archive_sha256": "022ce80c4d404c6ea20b8bedcafd2efe0da17c336175544917d6079213a32a7d",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "705623",
+          "734400"
+        ],
+        [
+          "22905667084309",
+          "22905793200000"
+        ],
+        [
+          "767252821",
+          "799027200"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "395985059",
+          "1073741808"
+        ],
+        "fine64_q": [
+          "3401485806905349235",
+          "9223372036854775808"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+      "video_id": "P09_01",
+      "archive_name": "trees/lambda_1_2/train/01.zip",
+      "archive_sha256": "4ca8c5ac94f47978c9ccc979841e4ac79d6e5ec3c64fa242762faa61ae76c7a6",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "31191689",
+          "33292800"
+        ],
+        [
+          "68712371337143",
+          "68717379600000"
+        ],
+        [
+          "373305971",
+          "399513600"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "395984381",
+          "1073741872"
+        ],
+        "fine64_q": [
+          "6802959560371224097",
+          "18446744073709551616"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+      "video_id": "P14_03",
+      "archive_name": "trees/lambda_1_2/train/02.zip",
+      "archive_sha256": "fae058db2f20b15d75f9845c8110497ea12bf7c96beade462f5f61cb668c7490",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "6575159",
+          "7398400"
+        ],
+        [
+          "673685574493",
+          "673699800000"
+        ],
+        [
+          "355917277",
+          "399513600"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "56569257",
+          "153391696"
+        ],
+        "fine64_q": [
+          "6802966741556221985",
+          "18446744073709551616"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+      "video_id": "P08_25",
+      "archive_name": "trees/lambda_1_2/train/03.zip",
+      "archive_sha256": "257bda445561e840146e35d7080fb00e2ae2623efd73b0eb09adf4a3427a935d",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "7976297",
+          "8323200"
+        ],
+        [
+          "11452078853939",
+          "11452896600000"
+        ],
+        [
+          "84363377",
+          "88780800"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "395984463",
+          "1073741776"
+        ],
+        "fine64_q": [
+          "6802961577352569377",
+          "18446744073709551616"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+      "video_id": "P15_11",
+      "archive_name": "trees/lambda_1_2/train/04.zip",
+      "archive_sha256": "55456b2ebf79d556eb5bfea9df62ef5c5f2c5eff72cb7c15a667f4719f7dbc34",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "20284109",
+          "22195200"
+        ],
+        [
+          "34350412498897",
+          "34358689800000"
+        ],
+        [
+          "182820041",
+          "199756800"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "197992529",
+          "536870896"
+        ],
+        "fine64_q": [
+          "850371462250376051",
+          "2305843009213693952"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+      "video_id": "P16_02",
+      "archive_name": "trees/lambda_1_2/train/05.zip",
+      "archive_sha256": "c670707a50e42ff7f4077f2646aca4a23104af725bb68f07af936ca3c367d7db",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "191093009",
+          "199756800"
+        ],
+        [
+          "22895506282717",
+          "22905793200000"
+        ],
+        [
+          "63410477",
+          "66585600"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "2249915",
+          "6100806"
+        ],
+        "fine64_q": [
+          "850371372909584115",
+          "2305843009213693952"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+      "video_id": "P12_05",
+      "archive_name": "trees/lambda_1_2/train/06.zip",
+      "archive_sha256": "3095ead7627147914ad8fd6030b949d82320a3c8cdbaf10ac77a90a00676ed27",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "5286989",
+          "5548800"
+        ],
+        [
+          "34325912977253",
+          "34358689800000"
+        ],
+        [
+          "151898981",
+          "159805440"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "395984865",
+          "1073741872"
+        ],
+        "fine64_q": [
+          "6802967875427537441",
+          "18446744073709551616"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    },
+    {
+      "checkpoint": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+      "video_id": "P22_105",
+      "archive_name": "trees/lambda_1_2/train/07.zip",
+      "archive_sha256": "31f06c7e2cdb0133f0883dee21c1f436a690a5feaea2b525397fa974c94a28cf",
+      "STOP_leaf_quality": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "4144393",
+          "4439040"
+        ],
+        [
+          "68710104211531",
+          "68717379600000"
+        ],
+        [
+          "248316907",
+          "266342400"
+        ]
+      ],
+      "STOP_law_probabilities": {
+        "continuous_q": [
+          "131994939",
+          "357913936"
+        ],
+        "fine64_q": [
+          "3401483728141146995",
+          "9223372036854775808"
+        ],
+        "legacy_hamilton16": [
+          "3",
+          "8"
+        ]
+      }
+    }
+  ],
+  "scope": "Literal fields and saved booleans only. No new probability, codec, parameter norm or objective evaluation."
+}

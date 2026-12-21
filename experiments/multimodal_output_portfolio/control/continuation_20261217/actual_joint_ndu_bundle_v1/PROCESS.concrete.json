@@ -1,0 +1,66 @@
+{
+  "schema": "root-actual-joint-functional-concrete-process-v1",
+  "source_delivery": "5eb8340da17d591e1d8a331851134e96e76a0c9d",
+  "location_appendix": "158ffabb0438e95a449495d7bb5a0f1da36d65d4",
+  "concrete_input": {
+    "bytes": 33082,
+    "sha256": "20be6c4f02194966a7424d4be79e6c38d67220959bc47c9aaa2a5feed77b2114",
+    "git_blob": "492618bc1c321c6f6c84e6d089da79410daf3e2c"
+  },
+  "bootstrap": {
+    "bytes": 2149,
+    "sha256": "4b9c112fb3bd4b3a9fea50db496322e9713be80e91f6ff923a0846fdc769ebec",
+    "git_blob": "2484f653717a9d96f786b7f93b22d719e061c423"
+  },
+  "independent_peer": "3ed384af455f3c36ade264ffa5c5dad64e3962cf",
+  "source_read_ranges": [
+    {
+      "file": "run_joint_functional.py",
+      "from": 1,
+      "to": 354
+    },
+    {
+      "file": "verify_joint_functional.py",
+      "from": 1,
+      "to": 199
+    },
+    {
+      "file": "saved_forward_tangent.py",
+      "from": 1,
+      "to": 246
+    },
+    {
+      "file": "joint_ndu_bundle.py",
+      "from": 1,
+      "to": 775
+    }
+  ],
+  "staging_job": "1a297eb3fcf-d253-306e",
+  "staging_normal": true,
+  "request": {
+    "host": "desktop",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,pathlib,json,subprocess,re,hashlib\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-ndu-bundle-functional-v1\")\nsource=root/\"source\"/\"run_joint_functional.py\"; inputs=root/\"INPUT.json\"\nassert source.is_file() and not source.is_symlink() and hashlib.sha256(source.read_bytes()).hexdigest()==\"18d44020b16809649f5a3020b1905167b84b474f78da5d9f4391f290632f6036\"\nassert inputs.is_file() and not inputs.is_symlink() and hashlib.sha256(inputs.read_bytes()).hexdigest()==\"20be6c4f02194966a7424d4be79e6c38d67220959bc47c9aaa2a5feed77b2114\"\nassert not (root/\"actual_one\").exists()\nrows=[line[3:] for line in pathlib.Path(\"/proc/self/cgroup\").read_text().splitlines() if line.startswith(\"0::\")];assert len(rows)==1\ncg=pathlib.Path(\"/sys/fs/cgroup\")/rows[0].lstrip(\"/\");unit=cg.name\nassert unit.startswith(\"hepta-runtime-job-\") and unit.endswith(\".service\") and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",unit[len(\"hepta-runtime-job-\"):-len(\".service\")])\nassert 0 in os.sched_getaffinity(0)\nchange=subprocess.run([\"/usr/bin/systemctl\",\"--user\",\"set-property\",\"--runtime\",unit,\"MemorySwapMax=0\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)\nassert len(change.stdout)<=4096 and len(change.stderr)<=4096 and change.returncode==0\nos.sched_setaffinity(0,{0})\nlimits={n:(cg/n).read_text().strip() for n in (\"memory.max\",\"memory.swap.max\",\"cpu.max\")}\nassert limits=={\"memory.max\":\"1073741824\",\"memory.swap.max\":\"0\",\"cpu.max\":\"100000 100000\"}\nassert os.sched_getaffinity(0)=={0} and os.getpriority(os.PRIO_PROCESS,0)==15\nprint(json.dumps({\"schema\":\"root-joint-functional-bootstrap-v1\",\"input_sha256\":\"20be6c4f02194966a7424d4be79e6c38d67220959bc47c9aaa2a5feed77b2114\",\"source_sha256\":\"18d44020b16809649f5a3020b1905167b84b474f78da5d9f4391f290632f6036\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[0],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"science_subprocesses\":0},sort_keys=True),flush=True)\nexe=\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\"\nos.execv(exe,[exe,\"-B\",str(source),\"--input\",str(inputs),\"--input-sha256\",\"20be6c4f02194966a7424d4be79e6c38d67220959bc47c9aaa2a5feed77b2114\"])\n"
+    ],
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "idempotency_key": "ndu-actual-joint-functional-science-v1",
+    "timeout_seconds": 260,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "admission_scope": "One new fixed functional menu at already received partial point; no parameter updates, training, original-job replay, or feasibility reclassification.",
+  "resource_note": "One normal systemctl child before exec tightens only this own new transient unit swap to zero; the scientific carrier independently observes exact limits and charges full current cgroup CPU. ROOT's outer timeout includes bootstrap."
+}
