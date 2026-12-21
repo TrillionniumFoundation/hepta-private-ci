@@ -2,115 +2,68 @@
 
 研究日期：2026-12-18 至 2026-12-21，America/New_York。设备观测、实际研究模型实验、原件恢复和作者公开结果按各自来源记录。生产 checkpoint 和交易状态保持只读。
 
-## 一、当前结论：V52
+## 一、当前结论：V53
 
-本轮完成两个新的实验：真实 319 状态世界的 Q56 原生区间查询，以及一般 F32
-投影/共享逆像的 21 组合成资格。原生区间与此前精确舍入逆像完全一致，但
-两个端点的 319 个动作也完全相同。这定位到一个具体收益瓶颈：在该固定表示、
-固定其余参数的方向上，改变权重没有改变策略。
+**本版新增完成 CoreWSP 三个官方固定例子的完整复现、原件独立核验和 GitHub 发布，并重新读取 Pocket4 的实际训练状态。** 全部 147 个单坐标族的真实逆像编译、同架构 Adam 补充对照和 HIA 整数内核正在接续，尚未把源码准备计作执行结果。
 
-### 1. 真实原生结果
+### 1. CoreWSP 三个固定例子已实际复现
 
-唯一 key 为 wsp601614-old33q56-inner-local-20261221-v1。49 个科学输入共
-3,542,128 B 与原冻结协议一致；root 核过 92 个执行相关 pin 后只启动一次。
+官方来源固定为 `CORE-COgnitive-softwaRE-Labs/corewsp@996acb066e45753a0e597afefd0709a8b194ee98`。正常 Colab 的唯一科学执行完成 3 次官方 evaluate、18 次 build、15 次 held-out forward 和 18 次 AUC；原程序、原 development folds 和 37 个官方文件保持不变。
 
-| 观测 | 实际值 |
-|---|---:|
-| 完整原生参数查询 | 2 |
-| 原生状态行 | 638 |
-| 完整 checkpoint 探针 | 2 |
-| 返回 rank 区间 | [1134692051,1134696389] |
-| 区间可表示值数 | 4,339 |
-| 两端动作不同状态 | 0 / 319 |
-| 与保存 inner/outer 逆像的整数关系 | 4 项全真 |
-| worker CPU / wall | 0.426931076 / 0.430406971 秒 |
-| 独立 wait4 子进程 CPU | 0.646824 秒 |
+| 固定例子 | development 行 | 五折平均 AUC | pooled OOF AUC | 全量参数 / 非零参数 |
+|---|---:|---:|---:|---:|
+| churn_split4 | 3333 | 0.9267693756411562 | 0.9097471665472306 | 34 / 19 |
+| credit-g_split4 | 667 | 0.7711130176161062 | 0.7699785867237687 | 46 / 46 |
+| blood-transfusion-service-center_split4 | 499 | 0.750309877955759 | 0.7466497125165856 | 210 / 106 |
 
-4,339 是由区间性质覆盖的值数，不是实际查询次数。新原生执行共 1,914 个
-Q dot、91,872 次乘法和 93,786 次加法；主机 argmax、完整 checkpoint 读写
-另外记账。新 Actor、隐藏层、DP、训练和原生 argmax 调用均为零。
+三个例子的五折、平均与 pooled AUC 原字一致。三个 full-development 模型的结构、全部前处理数值、W/b 及完整保存 NPZ 容器也与官方 locked 文件逐字一致。18 个模型全部保全，其中 15 个折模型作为本次原始产物保存；官方没有提供它们的逐折权重对照，本版没有声称完成不存在的对照。
 
-两端动作文件同 SHA：
-e8147d7e5da861462e9ac88acffda03b9f40c2554a456d63a4c7c340185f8de0。
-下端点是冻结 e6，上端点完整模型仅索引 4184 的一个数值字变化。
-下端点对原 NumPy 保存结果：957 个 Q 字中 716 个不同，动作 0 差异。
-单点动作一致不能升级为全族 NumPy 数值等价。
+构建 delegate 的实际 CPU 合计为 0.147075858 秒，完整 worker 为 2.228145447 秒、wall 为 3.238305484 秒。两者有包含关系，不能相加。这个构建计时不包含作者历史 GPT 构造、搜索与选择费用，也不包含本次资源分配、上传和完整收回，不能据此计算“相对训练提速倍数”。
 
-完整 120 成员包保存 71 件执行原件、两个 claim、冻结准备包、输入和 root
-工具原响应，6,488,616 B，SHA：
-51f15763494cf66aff95aa7d7b31ab8a13e688e997401c66b397f483452ac62f。
-Library：libfile_fde3_f-dff3c9ca18e48191b927ce3901ac0c7b_8da960a3c0b48191a74898256d846263。
-公开源和实际输出位于 qualification/wsp_old33_native_interval_actual_20261221_6016。
+运行端已通过正常 collect 并确认释放，无缺失产物。root 又独立读取完整 125 成员归档，核验 124 载荷 SHA/CRC、6 个物理页、45 个逻辑对象共 145929 字节、18 个 NPZ 的 CRC 和 148 个事件；没有增加模型、构建或 AUC 执行。
 
-### 2. 将数值一致性推进为搜索剪枝
+源码、固定协议和结果已发布到 [HeptaRuntime aefd82c](https://github.com/TrillionniumFoundation/hepta-runtime/commit/aefd82c14409c87e9e1fcd2f316065e2d4ca71e8)。[完整方法与结果](https://github.com/TrillionniumFoundation/hepta-runtime/blob/aefd82c14409c87e9e1fcd2f316065e2d4ca71e8/experiments/weight/corewsp_official_three_fixtures_20261221_v1/README_ZH.md)包含全部调用、失败保留和成本口径。完整实际私包 SHA 为 `4f287451bd06ed1c0c0adbcb5d93bfd8a1a1b196f985b609220d2da629292e97`，772890 字节，Library ID 为 `libfile_fde3_f-1ff7afc01a148191b24f8bdd89edab35_8da960a3c0b48191a74898256d846263`。
 
-完整证明见 [Q56_POLICY_PLATEAU_THEOREM_ZH.md](../wsp_research_continuation_20261221_v52_6016/Q56_POLICY_PLATEAU_THEOREM_ZH.md)。
-在固定隐藏表示、单输出坐标、有限数域、RNE 和固定 first-legal 并列规则下，
-每个状态的编辑分数单调，与固定最佳竞争者之间最多发生一次动作切换。
-因此完整端点策略相等推出整个区间策略相等。
+这一结果关闭了三个已公开固定程序的复现环节。三例均为已曝光 development 数据；整篇论文的全部任务、未发布的原训练控制、GPT 从零构造，以及 Hepta checkpoint 的质量提升仍须分别验证。
 
-固定转移/收益定律且价值存在唯一有限解时，全区间策略价值恒定。DAG 的矩阵
-限定在非吸收状态，终端支付并入一步收益；一般无折扣情形须有暂态条件。
-若 NDU 直接依赖连续 Q、softmax、仓位、成本、Belief 或权重范数，应另行分析。
+### 2. Pocket4 当前读取结果
 
-规划器可以缓存该策略单元，停止重复价值求解。正范数编辑代价下，选择数值
-上最近的集合内可表示点；只有参考原 F32 字已经在集合内才直接保留，并使用
-预先冻结的位字并列规则。本轮以 e6 为参考时，它已是可行下端点。
+本轮重新读取 control、evaluation、input 三个完整状态文件，分别保留其版本、完整内容及 SHA；它们是依次读取的独立文件，不是跨文件原子快照。源对象自行报告的纽约时间为 `2026-12-21T06:11:40.365-05:00`，这里保留源时间，不将它替代会话客户端的当前日期。
 
-这项结果不创造新收益，而是排除一条在当前合同下不能改变收益的方向。
-后续真实 147 坐标求解同时保留可行区间和全部策略切换边界，再判断其他方向
-或协同编辑能否改变策略。安全集合相同本身不足以排除安全到安全的切换。
+| 项目 | 本次完整读取 |
+|---|---|
+| 训练 | WAITING_FOR_NEW_MATURE_LABELS；114 completed、2 failed、0 running、0 admitted |
+| 候选 | `8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a`，与此前相同 |
+| 成熟标签 | 0；new mature rows 也是 0 |
+| 资源 | 当前 resource blockers 为空，manual hold 不存在，MemAvailable 11594711040 字节 |
+| 当前行情段 | 276 条 FAILURE、0 条 QUOTE，全部为 SOCKET_CONNECT_FAILED，CAPTURE_UNAVAILABLE |
+| 评估 | 71 REJECTED，累计 observed 1005、censored 3431，0 active prediction worker |
+| 采用与交易 | promotion=false、automatic_trading=false、broker_orders_sent=0 |
 
-### 3. 新 21 组共享逆像资格
+本次段 ID 为 `segment-1797850124539360780-480034db`，不同于旧采样段，不能用不同段的计数相减估算本轮新增失败。资源摘要的 `worker_launch_authority=false`，`source_check=NOT_PERFORMED_FOR_STATUS`；资源门为空不代表当前输入已满足训练或预测条件。旧候选的 NO_FORWARD_TRIAL 是历史注册记录，仍不构成新模型性能评价。
 
-唯一 key 为 wsp601614-shared147-math-qualification-20261221-v1。
-16 组 F32 有向端点、3 组共享前缀/逆后缀、1 组集合真值表及 1 组三项拒绝
-全部通过；43 条事件、40 条观察完整。结束时源、解释器、资源和数学断言
-全部通过，错误/audit 拒绝为空。
+因此 Pocket4 当前实际障碍仍包括行情连接与成熟标签供给；仅编辑权重不能产生这些缺失的观测。本轮只读，没有启动训练、修改候选/服务/门或发送订单。
 
-实际包括 64 个直接端点、144 次 RN64 乘法、147 次加法、150 次逆固定加法、
-3 个偏置切口和 8 个 F32 半线投影。高层 ledger 为 1,222 项，精确参考层
-2,812 项；二者有调用包含关系，不能相加当成独立总工作。
-waited-child CPU 为 0.249680 秒，使用 Popen.wait 后的 RUSAGE_CHILDREN
-差值取得，此处没有显式 wait4。
+### 3. 原生 HIA 的下一接缝已明确
 
-V2 在执行前改正父层零调用标签；V3 修正总字节数 104065→104059。算法、
-预给期望、预算不变，只有 V3 运行一次。保存值审阅的两次字段定位错误
-另有记录，没有重跑或改动科学结果。
+本轮读取的服务 backend contract 是 Core v1–v8、整数/布尔标量入口、最多一个结果；主线 Hepta 已有 v9 catalog。现有 `weight_linear_forward` 工具说明明确为 Rust F32 线性前向。三者不能合并计算为完整 HIA 权重编程已实现。
 
-完整 65 成员准备/实际包 123,577 B，SHA：
-87cdfb450d3d399fb60e0db9ebe9375962da67b115abf9f8deb07328547d3184。
-Library：libfile_fde3_f-51089b5224648191b1a05d8a26951d0f_8da960a3c0b48191a74898256d846263。
-公开源、字面期望和实际输出在
-qualification/wsp_shared147_math_qualification_actual_20261221_6016。
-本轮小例未读真实 checkpoint，不等同于完成全部 147 坐标运行。
+保留的 manifest 和五份 profile 读取成功；单独 backend describe 的原始 job 因安装解释器路径缺失而 exit 127，未执行编译。只观察该原请求，没有反复重新执行。当前独立机器验证覆盖有界 unsigned 无环标量函数，尚不能直接覆盖通用 26-limb 外部入口和循环求解器。
 
-### 4. CoreWSP 与未闭合目标
+下一实现增量是已资格化精确 F32 投影的整数核心，保留开放/闭合端点、正负号、零、subnormal、有限上界和小商语义。程序编译正确性与有意修改参数后的质量门分别建模；参数恢复与 Belief/Reset 动态状态恢复也分别处理。完整接缝与证据见本版 `HIA_WEIGHT_PROGRAMMING_CAPABILITY_BRIDGE_ZH.md`。
 
-正常 HeptaRuntime Colab 依赖检查已成功收取并正常释放。实际 Python
-3.13.18，NumPy 2.4.6、Pandas 2.2.3、SciPy 1.16.3、PyArrow 23.0.1、
-threadpoolctl 3.8.0；该检查没有科学 import/build/forward/AUC。
+### 4. 当前继续推进的实质工作
 
-三个官方任务的 37 件原件、六个采集模块、原 rounds、三个 program、entry
-和 bootstrap 已核对。目标是 18 次 build、15 次留出折 forward、18 次 AUC，
-保留全部模型与输出，分别报告严格位同和绝对误差 1e-12。第一次 normal plan
-因 manifest 权限 0660 返回 PRIVATE_INPUT_MANIFEST_NOT_PRIVATE；已通过普通
-chmod 收窄为 0600，814 B 和 SHA 完全不变，原拒绝保留。修复后的同一业务
-请求已通过正常 plan，并唯一提交 execute；本版尚无完整 CoreWSP 科学结果。
-
-| 方向 | 本轮推进 | 仍需的实质结果 |
+| 目标 | 已取得的证据 | 当前剩余环节 |
 |---|---|---|
-| 权重定位 | 原生/软件区间一致，策略不变证明 | 其他方向或协同编辑的质量增益 |
-| 共享计算 | 新 21 组边界资格通过 | 真实 147 坐标原件、切换结构与成本对账 |
-| 最新方法 | 官方来源和正常 Colab 依赖已绑定 | 三任务实际复现、同预算训练比较 |
-| 全局 NDU | 该策略单元可精确剪枝 | 全 177 硬 floor、Fresh6 和跨模块目标 |
-| 原生系统 | 研究 ELF 两次真实评分成功 | live F64 与完整在线依赖/回滚闭环 |
-| Pocket4 | 最近完整只读快照已保存 | 成熟标签、未来评价和原训练来源缺口 |
+| 真实 Q56 族 | V52 两个原生端点、319 状态同策略和整个 4339 字区间价值平台证明 | 该区间不能继续增加同一固定策略价值；转向其他族/表示合同 |
+| 全部 147 族 | 59 份原件、共同父 563a、52 空族/95 非空族与共享数学资格；真实 binder/codec 源码正在审阅 | 冻结完整执行封套，实际编译全部逆像和 safe→safe 在内的策略切换，核验独立 Q56 参考 |
+| 最新官方方法 | CoreWSP 三例完整原程序、原 folds、模型/AUC 精确复现 | 原论文 gradient trainer 未公开；补充对照须独立标识并实际执行 |
+| 训练比较 | 同逐折 pre/层宽、三 seeds、固定末点与费用分层的方法和解析反传核心已写 | 独立梯度功能资格、完整 driver/封套和真实三例结果；不得冒称端到端等成本 |
+| HIA 原生规划 | 已有研究内核/owner 结果；本版明确当前公布契约与 ABI 边界 | 精确整数投影原生化、完整参数/动态状态接缝和当前服务资格 |
+| 端到端 NDU 与 Trader | 原 177 世界完整负例和全部限制继续保留；Pocket4 新完整状态已读 | 跨世界质量保留、独立未见证据、实际数据恢复与未来效果 |
 
-Pocket4 本版未重新采样，沿用 V51 最近完整快照作为历史观测，不宣称设备
-一直不变。生产权重、服务和订单均未改。原云 UNKNOWN、未确认释放以及
-177 世界不利结果保留；本轮局部成功不能取消跨世界失败，也不证明总成本
-优于训练。整个研究目标仍在推进。
+全部 147 族是独立单坐标族，不是 147 字同时修改。预期每族策略切换数的有限上界不等于实测结果；尚未运行的候选、训练、全局 NDU 最优性和生产采用均没有记为完成。后续按冻结源码、真实执行、完整证据及实际质量继续推进。
 
 
 ## 二、Pocket4 实际模型和训练收益
@@ -2256,7 +2209,7 @@ collect后的完整36行阶段原件50,148 B、SHAce97cb5c5ec189c56e5da02fbf1a56
 
 v2实际exit0，shared_decodes_started/returned均1，7NPZ／13165行／1935255原字完整对应。process CPU1.442540989秒、worker CPU1.340482171秒、wall1.358225669秒，均为内部快照而非wait4。没有compiler、solver、model或native调用。实际ADMISSION10235B／SHAc9264b00f6d49a2565b0649ec3d5bda21c26754c398b59944d5dd8512b58c984；RESULT2039B／SHAca5db94d53140c94ece65e5f86178f8149a70aebc0339587cfdbf9b2a9d3232b。原生13后继输入6757222B满足原上限，HIA和Adam复用同一decode_expectations。
 
-## 十一、当前交付与未闭合目标（V51）
+## 十一、V51 历史交付与当时未闭合目标（当前见第一节）
 
 | 方向 | 当前已经有的证据 | 原目标仍缺什么 |
 |---|---|---|
