@@ -76,6 +76,9 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Verify declared native consumer routes
+        run: python3 -I source/hia/tests/test_consumer_manifest_routes.py
+
       - name: Read exact compiler and Rust revisions
         id: lock
         working-directory: source

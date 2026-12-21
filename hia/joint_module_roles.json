@@ -118,7 +118,12 @@
       "production_link_sites": [
         "codex-rs/utils/string/build.rs"
       ],
-      "production_entry": "codex-rs/utils/string/src/truncate.rs",
+      "consumer_packages": [
+        {"package": "codex-utils-string", "path": "codex-rs/utils/string"},
+        {"package": "codex-skills-extension", "path": "codex-rs/ext/skills",
+         "route_kind": "direct-utility-owner-v1"}
+      ],
+      "production_entry": "codex-rs/utils/string/src/truncate.rs::approx_tokens_from_byte_count <- codex-rs/ext/skills/src/render.rs::SkillMetadataBudget::cost_from_counts",
       "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
       "source_git_blob": "67ebbc7ceaa9acdef2ab25512509649649a8f539",
       "source_sha256": "44090a84b91590a53ef3b1ffe92b7674b218044091f0ebd838d29517e3102bda"
