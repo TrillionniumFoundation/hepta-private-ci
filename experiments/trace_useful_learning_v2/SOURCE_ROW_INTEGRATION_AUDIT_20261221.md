@@ -372,9 +372,58 @@ Historical publication acknowledgement is not permission to run a candidate
 after source withdrawal. Later source changes must fail fresh admission or
 invalidate the candidate through the existing owner path.
 
-This stage is a small production adapter plus integration tests, not a
-documentation-only closure and not a single test that can be honestly added
-without implementing the missing entrypoint.
+This stage requires a production adapter and integration tests. It cannot be
+closed by documentation or by a test that omits the missing entrypoint.
+
+### 6.5 Inherited Replay sources and a bounded first implementation
+
+A current check of only the newest source is insufficient for repeated training.
+The prior may already contain contributions from older Memory sources. Their
+artifact dataset identifiers do not retain the complete owner-read Replay
+receipts, purposes, consumer bindings and revisions needed to revalidate those
+grants.
+
+The existing
+[DatasetWithdrawalRegistry](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/69be5a4083944f4bed5c1cc6077933b006afd23b/codex-rs/hepta-learning-artifacts/src/closure_v2.rs)
+stores withdrawn dataset digests and checks the manifest's explicit source list.
+It does not resolve a numerical snapshot to raw members or query Memory. The
+separate
+[prepare_dataset_revocation](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/69be5a4083944f4bed5c1cc6077933b006afd23b/codex-rs/hepta-learning-artifacts/src/dataset_revocation.rs)
+prepares revocation of artifacts whose legacy support digest directly matches
+the requested dataset. Existing ancestry rules then reject their descendants;
+this does not discover an absent raw-source-to-snapshot relation.
+
+A complete repeated-update adapter must therefore retain and revalidate all
+inherited source relations, or rely on an authenticated, complete dependency
+propagation mechanism in the existing owner. Adding source strings to a pin is
+not that mechanism.
+
+A smaller first integration can explicitly support one source revision, one
+frozen ledger dataset, one fixed producer and one update from an actually
+constructed deterministic readout prior. The host should construct and publish
+that prior through the existing artifact owner, check its actual bytes, and
+require the initial generation, no predecessors, no rollback predecessor,
+DatasetIndependent provenance and an empty source list. It should reject using
+the trained successor as another parent until inherited-source checking exists.
+
+Current V2 manifest validation permits DatasetIndependent with an empty source
+list and rejects DatasetDerived with an empty list. However, it does not require
+DatasetIndependent to have no predecessors. The declaration alone does not
+prove that caller-supplied parameters have never been trained. The restricted
+host must establish the actual deterministic construction. If the encoder was
+externally pretrained, the resulting claim is limited to the readout prior's
+Replay history, not to the entire model having no training sources.
+
+For that first integration, a new explicit ridge source-binding version should
+leave V1 bytes unchanged, bind the canonical row admission to the exact
+numerical snapshot, and require the complete source union. The row admission
+must remain reconstructible from real owner-read inputs. Cold loading should
+rebuild and compare that relation before loading the published head; it need
+not refit the model or call the teacher again. Fitting, publication and current
+use still need the real Memory and ledger checks described above.
+
+These are implementation requirements established by source review, not a
+production implementation or a completed one-hop test.
 
 ## 7. First recommended integration test — NOT IMPLEMENTED OR RUN
 
@@ -445,3 +494,24 @@ findings above do not depend on those failed searches.
 This file is audit evidence and a concrete implementation proposal. It does not
 change runtime authority, enable production training, activate a model, execute
 withdrawal migration or close the proposed source-to-row integration.
+
+### Follow-up source review and build preparation
+
+The follow-up reread the fixed-commit Agentd host, Memory, ridge and artifact
+interfaces and independently checked the two withdrawal files cited in section
+6.5. It found that the available three-crate numerical build does not contain
+the complete Agentd integration. Other inspected Agentd source caches did not
+contain this baseline's ridge artifact implementation and were not substituted
+for the pinned source.
+
+The first attempt to download the full fixed-commit GitHub archive ended after
+a 180-second subprocess timeout. The retained 2,010,345-byte gzip contains actual
+repository members, rather than a short redirect response, but a structural
+read reports `unexpected end of data` after 635 members. It was not used as build
+input. This is a recoverable source-transfer failure, not evidence that the
+integration cannot be built. A longer durable transfer and exact dependency
+closure inspection were started subsequently; neither is a passed build or a
+runtime integration test at this document revision.
+
+No production Rust modification or Rust test run was performed by this
+follow-up. The source-row and inherited-source integration remain open.
