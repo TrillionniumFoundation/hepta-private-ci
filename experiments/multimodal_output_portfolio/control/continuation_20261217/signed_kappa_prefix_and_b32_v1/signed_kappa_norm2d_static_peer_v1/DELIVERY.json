@@ -1,0 +1,126 @@
+{
+  "schema": "signed_kappa_norm2d_static_peer_delivery_v1",
+  "directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/signed_kappa_norm2d_static_peer_v1",
+  "status": "STATIC_LOCAL_EQUIVALENCE_PEER_COMPLETE_NEW_RUNTIME_CONTRACT_AND_EXECUTION_UNREVIEWED",
+  "verdict": "No blocking local integer equivalence or API issue found for the exact candidate; this is not evidence that the original wall failure was caused by scatter or that the new candidate improves runtime.",
+  "candidate_git_blob": "bfd5a3e37535b8bcc21a2decdc333a62d23fc1aa",
+  "original_git_blob": "ddfb0cf722002fa83daed9919f73ea9103d30760",
+  "candidate_sha256": "ec984b6cfe797d5f186171d297df79bdd628b38763eca3a56a4cc7af0534799f",
+  "full_source_read_lines": 785,
+  "review_git_blob": "f3d76f5144850596bedec4330a86842c8a5b2a6b",
+  "mathematical_scope": {
+    "same_inputs_both_complete": true,
+    "integer_bins_and_Q_equal": true,
+    "sigma_scan_unchanged": true,
+    "all_zero_active_supported": true,
+    "scatter_per_norm_old": 5,
+    "scatter_per_norm_new": 1,
+    "max_explicit_additional_stack_bytes": 33084920,
+    "backend_temporaries_not_bounded_by_API_claim": true
+  },
+  "original_science_preserved": {
+    "job": "1a2961a5430-d253-1580",
+    "exit_code": 1,
+    "state": "INCOMPLETE_FIXED_MENU",
+    "actual_tree_count": 0,
+    "old_prefix_receiver_still_requires_5_scatter_calls": true
+  },
+  "payload_count": 11,
+  "payload_bytes": 103165,
+  "payloads": [
+    {
+      "path": "REVIEW_ZH.md",
+      "bytes": 5023,
+      "sha256": "ce8093965558450f591e1608035f9de2a1e325c43f4d378803cee9843ed24154",
+      "git_blob": "f3d76f5144850596bedec4330a86842c8a5b2a6b"
+    },
+    {
+      "path": "READ_SCOPE.json",
+      "bytes": 1577,
+      "sha256": "1a890a98c455d665c588e09381e6f7deb0ad6f10f65ff0ac33f764a05842ae06",
+      "git_blob": "4b457ae0dbbe56080f4334e56a9fb5fd709452fb"
+    },
+    {
+      "path": "SCATTER_EQUIVALENCE.original.md",
+      "bytes": 5306,
+      "sha256": "3a23445d84f3791a228b582a06a8e571917e6771becfffe1f9259d484742a579",
+      "git_blob": "5d556bf2ee5307a9296bdb1b6eea2592dcaab020"
+    },
+    {
+      "path": "PRIMARY_SOURCES.json",
+      "bytes": 895,
+      "sha256": "0085e2865d5c847fd4eff26f2aa8a0bd380d85f86224567ec290cd0291d68beb",
+      "git_blob": "75f6eb0177f0f7a02c4faec7aaafbc2c3c8dc262"
+    },
+    {
+      "path": "sources/signed_kappa_restoration_2d_candidate.py",
+      "bytes": 42312,
+      "sha256": "ec984b6cfe797d5f186171d297df79bdd628b38763eca3a56a4cc7af0534799f",
+      "git_blob": "bfd5a3e37535b8bcc21a2decdc333a62d23fc1aa"
+    },
+    {
+      "path": "context/signed_kappa_restoration.original.py",
+      "bytes": 41733,
+      "sha256": "bc65c67f68368a440798675d5e8281269acdb09bf27e6e71429379d497960a03",
+      "git_blob": "ddfb0cf722002fa83daed9919f73ea9103d30760"
+    },
+    {
+      "path": "SOURCE_DELTA.patch",
+      "bytes": 1917,
+      "sha256": "e0f95ee709734a507ec61e57f015e85bb6f6c488bf43c351728cf6cabfc817d5",
+      "git_blob": "61a25399a2a187fde7f72f187f76fa3fd5c312db"
+    },
+    {
+      "path": "METADATA_CHECK.py",
+      "bytes": 1747,
+      "sha256": "a03d52fff9b03c4d84f072cd034c0f3dcb6f0453916156b047fc79fb112427c3",
+      "git_blob": "33ec5efa852ddecca485352051b140ee874f9d83"
+    },
+    {
+      "path": "METADATA_EXECUTION.original.json",
+      "bytes": 936,
+      "sha256": "4e82a318d64e2069844d505055fe660beaae7c4a1c1a147ae6d920bacce1341a",
+      "git_blob": "b02f1adcd0f74d5094721b821224352933da7e5f"
+    },
+    {
+      "path": "METADATA_RESULT.json",
+      "bytes": 839,
+      "sha256": "886196643def7f7213be381198e47265ded5fd268c398bcf98cbbfcf4c99bc63",
+      "git_blob": "32e82fcaf36a329fda017828d345df6f2fca8048"
+    },
+    {
+      "path": "CONSUMER_LOOKUP.original.json",
+      "bytes": 880,
+      "sha256": "aa6b3c395958009378c9d05d7fe1a031791f1177a24b899c80b621b873ed2b46",
+      "git_blob": "c1fed460cafb3b25b3911605976f718498ff7cb5"
+    }
+  ],
+  "verification": {
+    "normal_create_and_fullfetch_all": true,
+    "local_full_read_match": true,
+    "local_read_chunk": "64fa5f",
+    "actual_metadata_chunk": "49f02a",
+    "metadata_checks": 4,
+    "metadata_scope": "old/new byte pins, complete textual diff equality, two hunks",
+    "no_source_execution": true
+  },
+  "old_scientific_budgets_unchanged": true,
+  "pending": [
+    "separate full new source/runtime/input/process identities",
+    "new primitive count budget declarations",
+    "independently reviewed timing instrumentation if added",
+    "ROOT-only actual run and normal output reception"
+  ],
+  "execution": {
+    "Torch": 0,
+    "norm": 0,
+    "fixture": 0,
+    "model": 0,
+    "solver": 0,
+    "receiver": 0,
+    "H": 0,
+    "cloud": 0,
+    "project_tests": 0,
+    "ref_writes": 0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.signed-kappa-source-peer.immutable-history.v1",
+  "before_author_PROCESS_publication": {
+    "status": "fulfilled",
+    "value": {
+      "blob_sha": "d30a8600660d7ebe73b5ae8ef6e5a31a9345445c",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}"
+          }
+        ],
+        "structuredContent": {
+          "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}",
+          "error_code": "NOT_FOUND",
+          "error_data": {
+            "message": "Not Found",
+            "documentation_url": "https://docs.github.com/rest/git/blobs#get-a-blob",
+            "status": "404"
+          }
+        },
+        "isError": true
+      }
+    }
+  },
+  "following_exact_object_create": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "sha": "d30a8600660d7ebe73b5ae8ef6e5a31a9345445c"
+    },
+    "isError": false
+  },
+  "normal_following_fetch": {
+    "isError": false,
+    "bytes": 11028,
+    "git_blob": "d30a8600660d7ebe73b5ae8ef6e5a31a9345445c",
+    "full_equal": true
+  },
+  "other_normal_fullfetches": [
+    {
+      "name": "core",
+      "git_blob": "ddfb0cf722002fa83daed9919f73ea9103d30760",
+      "bytes": 41733,
+      "full_equal": true
+    },
+    {
+      "name": "driver",
+      "git_blob": "6457f798f8cd4220dc8e4e628e7fad699d26f8a2",
+      "bytes": 69134,
+      "full_equal": true
+    },
+    {
+      "name": "INPUT.json",
+      "git_blob": "42363325e70fbac1e28d1a404b24ac7a970849f4",
+      "bytes": 19101,
+      "full_equal": true
+    },
+    {
+      "name": "WORK_BUDGET.json",
+      "git_blob": "b27eefab9818b7d24e2592bc0d233b1055417c04",
+      "bytes": 7734,
+      "full_equal": true
+    }
+  ],
+  "interpretation": "The initial PROCESS lookup was an explicit 404 before its object had been created; preserved, not relabelled successful. Its exact already reviewed bytes were then normally created and fully fetched. No process or science request was sent."
+}

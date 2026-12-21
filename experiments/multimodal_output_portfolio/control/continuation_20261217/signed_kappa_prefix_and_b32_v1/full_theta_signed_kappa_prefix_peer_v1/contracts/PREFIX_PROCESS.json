@@ -1,0 +1,69 @@
+{
+  "schema": "ROOT-only-signed-kappa-failure-prefix-reception-process.v1",
+  "prepared_only": true,
+  "author_dispatches": 0,
+  "ROOT_is_unique_launcher": true,
+  "kind": "local-standard-library-data-reception",
+  "scientific_reexecution": false,
+  "original_job": "1a2961a5430-d253-1580",
+  "original_exit_code": 1,
+  "original_status": "INCOMPLETE_FIXED_MENU",
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_signed_kappa_receiver_v1/receive_prefix.py",
+    "bytes": 27880,
+    "sha256": "d50b57858837aa144e8ec3a1521bfd9723cb07edc749416be2586575489fe824",
+    "git_blob": "83eff048b4bab62d54f417ae535e2da756718f05"
+  },
+  "input": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_signed_kappa_receiver_v1/PREFIX_INPUT.json",
+    "bytes": 10956,
+    "sha256": "130424db8c84caa61386531b9708c19bc9143e26be8c1c3dc6d84ce087266446",
+    "git_blob": "baee8096bb56033ea85d9bfadccc6af2db629ee6"
+  },
+  "budget": {
+    "work_cpu_seconds": 6,
+    "work_wall_seconds": 12,
+    "publication_cpu_soft_seconds": 8,
+    "publication_cpu_hard_seconds": 9,
+    "publication_wall_seconds": 16,
+    "RLIMIT_AS_bytes": 536870912,
+    "input_file_cap_bytes": 2097152,
+    "total_read_cap_bytes": 33554432,
+    "aggregate_check_cap": 200000,
+    "output_file_cap_bytes": 2097152,
+    "total_output_cap_bytes": 4194304,
+    "source_file_cap_bytes": 131072
+  },
+  "request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' '-I' '-B' '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_signed_kappa_receiver_v1/receive_prefix.py' '--input' '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_signed_kappa_receiver_v1/PREFIX_INPUT.json' '--input-sha256' '130424db8c84caa61386531b9708c19bc9143e26be8c1c3dc6d84ce087266446'",
+    "workdir": "/",
+    "shell": "/bin/bash",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 2000
+  },
+  "dispatch_instruction": "ROOT reviews source/input, invokes tools.exec_command once with request, and polls the same returned session to terminal. No relaunch, H, provider, model, codec, solver, AST, or scientific import. Fixed reader limits are enforced internally.",
+  "normal_outputs": [
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "failure_outputs": [
+    "FAILURE.json",
+    "MANIFEST.json"
+  ],
+  "output_root": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_signed_kappa_receiver_v1/prefix_actual_one",
+  "original_files_read_only": true,
+  "normal_receipt_does_not_change_original_science_status": true,
+  "observed_local_interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "non_claims": [
+    "No norm/Q/scale reconstruction",
+    "No native tensors rehashed",
+    "No matrix/direction reconstruction",
+    "No model or actual-media reexecution",
+    "No full-endpoint receipt",
+    "No feasible or infeasible candidate proof"
+  ]
+}

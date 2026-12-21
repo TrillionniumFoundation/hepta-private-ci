@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.batch32.independent-peer-read-scope.v1",
+  "original_delivery": "118b3c24f5d85ce10f09f2049b48e46d20c6ca9d",
+  "full_text_documents": [
+    {
+      "file": "B31 ROOT_RECEIVE.py",
+      "git_blob": "1b72cdcd24e6946db80f6e6bfc95211627a5bead",
+      "bytes": 9317,
+      "chunk": "8b52d7"
+    },
+    {
+      "file": "B31 ROOT_TRANSFER_DD25.py",
+      "git_blob": "7096c3b23f526affc2aaf8a679812d1d839f7725",
+      "bytes": 5900,
+      "chunk": "6db2fc"
+    },
+    {
+      "file": "B32 REPORT_ZH.md",
+      "git_blob": "2c084eb76dec8af7d2f36064161fdb403d99b57b",
+      "bytes": 16108,
+      "chunk": "e55bfe"
+    },
+    {
+      "file": "B32 verify_metadata.py",
+      "git_blob": "d86e2e6fe4258d3ce4b8605389a521570403defb",
+      "bytes": 18256,
+      "chunk": "9d6329",
+      "executed_here": false
+    },
+    {
+      "file": "B32 FUNCTIONAL_REPAIR_DESIGN_ZH.md",
+      "git_blob": "4a88ad6699ad5a13119753a63f74a7177c37a1c8",
+      "bytes": 5873,
+      "chunk": "60938b"
+    },
+    {
+      "file": "B32 CONTEXT_RESOLUTIONS_ZH.md",
+      "git_blob": "3ede4fd291f332c0539be4d01b3cb04ae8a5ed23",
+      "bytes": 2451,
+      "chunk": "60938b"
+    },
+    {
+      "file": "B32 FIXED_SCOPE_INPUT.json",
+      "git_blob": "6cf1ec4d233749021aad5bbf785119b49052aba7",
+      "bytes": 10287,
+      "chunk": "99d448"
+    },
+    {
+      "file": "B32 FINAL_PREDECESSOR.json",
+      "git_blob": "eae8165f60fe1d791e7a32f02804ce24372b5585",
+      "bytes": 1619,
+      "chunk": "55198a"
+    },
+    {
+      "file": "DD25 tree proof",
+      "git_blob": "290d327d44097f7da1f6ca7942a703872cadd311",
+      "bytes": 6275,
+      "chunk": "c9466d"
+    },
+    {
+      "file": "New receiver",
+      "git_blob": "326556f235ac705d76fd90faf2d452c9df8cd7ad",
+      "bytes": 28845,
+      "lines": 496,
+      "chunk": "2bc2a2"
+    }
+  ],
+  "metadata_full_bytes_but_no_independent_50_file_semantic_reread": true,
+  "limited_source_review": {
+    "path": "codex-rs/hepta-evidence/src/qualification.rs",
+    "git_blob": "96a2e70141900db02cadfde08c208294d8618068",
+    "lines": [
+      1170,
+      1298
+    ],
+    "chunk": "5204a1",
+    "scope": "Only recursive set ownership invariant and adjacent context; no attack or cryptanalysis.",
+    "new_full_repository_coverage_credit": 0
+  },
+  "normal_immutable_source_reads": [
+    {
+      "role": "DELIVERY",
+      "git_blob": "118b3c24f5d85ce10f09f2049b48e46d20c6ca9d"
+    },
+    {
+      "role": "REPORT",
+      "git_blob": "2c084eb76dec8af7d2f36064161fdb403d99b57b"
+    },
+    {
+      "role": "prior_fixed",
+      "git_blob": "2ebf77342808242da17dc71a73d36aebd4572e68"
+    },
+    {
+      "role": "prior_dd25",
+      "git_blob": "08582f7881b449952be991a7eac4712f15fcda87"
+    },
+    {
+      "role": "transition",
+      "git_blob": "290d327d44097f7da1f6ca7942a703872cadd311"
+    },
+    {
+      "role": "transition_ROOT",
+      "git_blob": "ed7a2a3849c679a78664614a9dfa4a502ab26f38"
+    }
+  ],
+  "actual_metadata_execution": {
+    "chunk": "a5dbba",
+    "exit_code": 0,
+    "checks": 172742,
+    "reruns": 0,
+    "source": "326556f235ac705d76fd90faf2d452c9df8cd7ad",
+    "input": "2a2d68f7ebd3b2ae54629dcc6b1b7ad6d7046789",
+    "before_execution_normal_create_and_fullfetch": true
+  },
+  "unperformed": [
+    "project/Rust/SQLite tests",
+    "H/remote calls",
+    "model/solver/codec",
+    "AST/compile audited project",
+    "live branch-tip fetch",
+    "fresh reconstruction of previously ROOT accepted8tree proof",
+    "ref mutations"
+  ],
+  "root_final_acceptance_pending": true,
+  "formal_counts": [
+    1543,
+    1545
+  ],
+  "verified_candidate_counts": [
+    1593,
+    1595
+  ],
+  "whole_repository_complete": false
+}

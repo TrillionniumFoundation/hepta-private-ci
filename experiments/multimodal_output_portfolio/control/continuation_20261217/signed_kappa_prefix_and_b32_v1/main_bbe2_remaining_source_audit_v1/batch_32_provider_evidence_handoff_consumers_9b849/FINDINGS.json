@@ -1,0 +1,45 @@
+[
+  {
+    "id": "F32-01",
+    "kind": "ordinary recovery observation contract",
+    "scope": "contracts/provider_effect and evidence/provider_effect_store",
+    "status": "static confirmed; no execution",
+    "repair": "Separate content idempotency from append-only observation identity/provenance/order; preserve all original quarantine and terminal rules.",
+    "production_registration": "Not established by this batch"
+  },
+  {
+    "id": "F32-02",
+    "kind": "defensive recursive state ownership",
+    "scope": "evidence/qualification.rs 1235-1289",
+    "status": "static confirmed; no exploit or reproduction",
+    "repair": "Rollback only successfully inserted current-frame principal/key entries; retain all eligibility requirements."
+  },
+  {
+    "id": "F32-03",
+    "kind": "ordinary error atomicity",
+    "scope": "supervisor_qualification.rs 429-457",
+    "status": "static confirmed; qualification-only",
+    "repair": "Precheck numeric transitions and validate candidate before replacing state; authority remains false."
+  },
+  {
+    "id": "F32-04",
+    "kind": "ordinary fixture resource ownership",
+    "scope": "tests/paired_process_product.rs",
+    "status": "static absence of cleanup guarantee; no observed leak",
+    "repair": "Keep test-specific owner across early exits/adoption, process all acquired children, report unobserved completion accurately; do not modify production Supervisor Drop."
+  },
+  {
+    "id": "C32-01",
+    "kind": "explicit interface decision",
+    "scope": "qualification append/query/cold-open bounds",
+    "status": "Existing tests intentionally expect conservative rejection; not called a failed test",
+    "repair": "Decide and document projected-capacity/recovery guarantee without weakening history or read bounds."
+  },
+  {
+    "id": "RESOLVED32-01",
+    "kind": "rejected provisional suspicion",
+    "scope": "paired-process nextest serialization",
+    "status": "No new finding: fixed nextest already maps binary to max-threads=1 group",
+    "repair": null
+  }
+]

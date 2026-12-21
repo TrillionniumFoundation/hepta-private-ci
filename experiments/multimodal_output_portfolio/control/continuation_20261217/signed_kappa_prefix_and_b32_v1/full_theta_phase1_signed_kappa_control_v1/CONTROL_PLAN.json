@@ -1,0 +1,58 @@
+{
+  "schema": "signed-kappa-static-control-plan.v1",
+  "prepared_only": true,
+  "executed_by_author": false,
+  "ROOT_is_only_dispatcher": true,
+  "scientific_package_delivery_git": "7baa43b240818d1ae075435db963fd3285b6d107",
+  "INPUT_sha256": "8e995562ce6242c7eddbe71d9f11acd8190c1292cff5a73887d2ef01fef904ea",
+  "PROCESS_sha256": "3bae200dad18401901ed92c93c29393525feedbdee3fddf7bbb81c84d9a36af9",
+  "generator_has_no_subprocess_H_model_solver_or_candidate_import": true,
+  "stage_only_reads_hashes_and_creates_exclusive_task": true,
+  "source_reviews": {
+    "ROOT": "Full stage96 and generator243 lines reviewed with actual prior H schema; no blocking static finding",
+    "T_control_review_not_required_by_ROOT": true,
+    "scientific_package_peer_complete": "ccadf8407dcc52acfda4abc304d5f4e7302221a5"
+  },
+  "stage_request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "stdin_cap_bytes": 1048576,
+    "embedded_files": 5,
+    "embedded_content_bytes": 143281,
+    "copied_old_sources": 10,
+    "staged_files": 15,
+    "staged_file_bytes": 360309,
+    "bank_byte_closure": 145,
+    "native_full_SHA_files": 48,
+    "native_full_SHA_bytes": 158807616,
+    "source_imports": 0,
+    "scientific_runs": 0
+  },
+  "launch_mode_requires": [
+    "full actual stage receipt and its external SHA256",
+    "full original normal terminal wrapper and its external SHA256",
+    "full original stdout and its external SHA256",
+    "all15 pinned staged files, native48 and bank145 metadata",
+    "exit0 durable complete logs without timeout/cancellation/retry"
+  ],
+  "science_resources_preserved": {
+    "science_memory_bytes": 1073741824,
+    "science_work_CPU_seconds": 180,
+    "science_work_wall_seconds": 240,
+    "publication_wall_seconds": 250,
+    "systemd_runtime_seconds": 255,
+    "outer_client_memory_bytes": 134217728,
+    "outer_timeout_seconds": 300,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "generator_expected_input_bytes_before_actual_stage_receipts": 450061,
+  "generator_output_file_cap_bytes": 1048576,
+  "no_auto_execution_retry_or_profile_modification": true,
+  "normal_generator_exit_is_not_stage_or_science_success": true,
+  "actual_results_are_ROOT_owned_separate_records": true
+}

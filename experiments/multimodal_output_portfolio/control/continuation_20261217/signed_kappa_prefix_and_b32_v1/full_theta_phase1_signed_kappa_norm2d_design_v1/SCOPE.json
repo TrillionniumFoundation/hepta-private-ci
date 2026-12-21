@@ -1,0 +1,45 @@
+{
+  "schema": "signed-kappa-exact-norm-2d-static-design.v1",
+  "status": "STATIC_CANDIDATE_ONLY_NOT_EXECUTED",
+  "original": {
+    "source_bytes": 41733,
+    "source_sha256": "bc65c67f68368a440798675d5e8281269acdb09bf27e6e71429379d497960a03",
+    "source_git_blob": "ddfb0cf722002fa83daed9919f73ea9103d30760",
+    "scientific_job": "1a2961a5430-d253-1580",
+    "scientific_exit_code": 1,
+    "status": "INCOMPLETE_FIXED_MENU",
+    "proposal_completed": false,
+    "actual_trees": 0,
+    "originals_unchanged": true
+  },
+  "candidate": {
+    "name": "signed_kappa_restoration_2d_candidate.py",
+    "bytes": 42312,
+    "sha256": "ec984b6cfe797d5f186171d297df79bdd628b38763eca3a56a4cc7af0534799f",
+    "git_blob": "bfd5a3e37535b8bcc21a2decdc333a62d23fc1aa",
+    "full_frozen_core_copy_except_two_diff_hunks": true
+  },
+  "equivalence": "For the original valid CPU int64 norm domain, each lane/exponent receives the same bounded nonnegative integer addends. Q and the original least dyadic scale are identical whenever completed.",
+  "execution": {
+    "author_source": 0,
+    "import": 0,
+    "AST": 0,
+    "compile": 0,
+    "model": 0,
+    "VJP": 0,
+    "codec": 0,
+    "solver": 0,
+    "H": 0,
+    "ref_writes": 0
+  },
+  "no_claims": [
+    "Performance improvement",
+    "Old failure root cause",
+    "Full new task completion",
+    "Original VJP graph correctness",
+    "Feasible candidate or infeasibility"
+  ],
+  "observation_extension": "Not implemented in this two-hunk candidate. A separately reviewed new version may add only raw phase process/wall/rusage observations without changing controls or gates.",
+  "launch_contract": null,
+  "ROOT_only_future_launcher": true
+}

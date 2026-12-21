@@ -1,0 +1,16 @@
+--- a/codex-rs/hepta-evidence/src/qualification.rs
++++ b/codex-rs/hepta-evidence/src/qualification.rs
+@@ -1250,9 +1250,10 @@
+             return false;
+         };
+         for (principal, signing_identity) in candidates {
+-            if used_principals.insert(principal.clone())
+-                && used_signing_identities.insert(signing_identity.clone())
+-            {
++            if !used_principals.insert(principal.clone()) {
++                continue;
++            }
++            if used_signing_identities.insert(signing_identity.clone()) {
+                 if assign(
+                     index + 1,
+                     roles,

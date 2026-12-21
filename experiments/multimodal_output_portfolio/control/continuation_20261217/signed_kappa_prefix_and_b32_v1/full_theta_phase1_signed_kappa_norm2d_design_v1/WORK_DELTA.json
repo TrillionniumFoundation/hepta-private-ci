@@ -1,0 +1,65 @@
+{
+  "schema": "signed-kappa-exact-norm-2d-cost-delta.v1",
+  "resource_limits_if_later_adopted_unchanged": {
+    "work_cpu_seconds": 180,
+    "work_wall_seconds": 240,
+    "publication_cpu_deadline": 189,
+    "publication_wall_deadline": 250,
+    "rlimit_cpu_soft": 189,
+    "rlimit_cpu_hard": 190,
+    "service_runtime_max_seconds": 255,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "cpu_affinity": [
+      0
+    ],
+    "nice": 15,
+    "file_cap_bytes": 8388608,
+    "total_output_cap_bytes": 268435456,
+    "source_file_cap_bytes": 131072,
+    "no_rlimit_as_override": true
+  },
+  "original_fixed_menu": {
+    "norm_calls": 56,
+    "functional_cases": 8,
+    "functional_coordinate_words": 13,
+    "native_gradient_norms": 48,
+    "coefficient_lanes_each": 5,
+    "exponent_bins_each_lane": 299,
+    "bins_each_norm": 1495,
+    "dyadic_nonzero_scale_comparisons_each": 292,
+    "full_GtB_entries": 2304,
+    "actual_endpoint_lambdas": [
+      "1",
+      "1/2",
+      "1/4"
+    ],
+    "actual_endpoint_trees": 24,
+    "actual_original_quality_coordinates": 288
+  },
+  "changed_primitive_counts": {
+    "scatter_calls_per_norm": {
+      "old": 5,
+      "candidate": 1
+    },
+    "full_menu_scatter_calls": {
+      "old": 280,
+      "candidate": 56
+    },
+    "extra_deadline_checks_at_most": 56
+  },
+  "explicit_new_memory": {
+    "max_active_coordinates": 827123,
+    "stack_int64_words_at_most": 4135615,
+    "stack_bytes_at_most": 33084920,
+    "parts_remain_live_during_stack": true,
+    "expanded_index_read_only_stride_zero_view": true,
+    "backend_internal_allocations_not_proved_bounded_by_stack_alone": true
+  },
+  "complexity": "Both versions sum all five coefficient lanes. Candidate adds stack copying; no asymptotic improvement or runtime guarantee is claimed.",
+  "menu_omissions": 0,
+  "budget_increase": 0,
+  "stage_timing_observations_separate_future_source": true,
+  "actual_benchmark_executions": 0
+}

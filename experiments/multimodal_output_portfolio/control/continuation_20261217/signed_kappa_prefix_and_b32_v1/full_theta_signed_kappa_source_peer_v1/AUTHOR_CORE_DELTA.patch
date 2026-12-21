@@ -1,0 +1,481 @@
+--- l2_restoration.py
++++ signed_kappa_restoration.py
+@@ -1,8 +1,9 @@
+-"""Fixed L2 dyadic basis expansion and tau-coordinate restoration; no external optimizer.
+-
+-The 48 gradient files are native F32 producer outputs. Float contractions and
+-bounded Hildreth sweeps are proposal machinery only. Actual endpoint assessment
+-must decide quality/NDU acceptance independently. Prepared without execution.
++"""Fixed text-safe signed-kappa restoration from immutable native F32 gradients.
++
++The protected text/adapter blocks are projected out before least dyadic L2
++scaling and all 2304 G.T B contractions are recomputed. Finite Hildreth and
++represented-model checks do not certify actual codec/Hamilton/NDU feasibility.
++Prepared without model, solver, scientific test or source import execution.
+ """
+ import hashlib
+ import math
+@@ -15,7 +16,11 @@
+ import torch
+ 
+ P, ROWS, CHUNK = 827123, 48, 4096
+-OUTER, SWEEPS, MODEL_ROWS = 16, 16, 291
++OUTER, SWEEPS, MODEL_ROWS = 16, 16, 195
++PROTECTED_NAMES = ("adapter_w", "adapter_b", "head0_w", "head0_b")
++PROTECTED_RANGES = ((0, 12288, "adapter_w"), (12288, 12304, "adapter_b"),
++                    (14387, 277555, "head0_w"), (277555, 294003, "head0_b"))
++PROTECTED_WORDS, FREE_WORDS = 291920, 535203
+ LAW_ORDER = ("continuous_q", "fine64_q", "legacy_hamilton16")
+ 
+ 
+@@ -56,6 +61,55 @@
+     need(tuple(value.shape) == (P,), "complete vector shape")
+     finite(value, "F32 vector")
+     return value
++
++
++def validate_protected_layout(layout):
++    need(type(layout) is dict and layout.get("parameters") == P, "complete original layout")
++    rows = {row["name"]: row for row in layout["layout"]}
++    need(len(rows) == 16 and len(layout["layout"]) == 16, "all original parameter blocks")
++    for left, right, name in PROTECTED_RANGES:
++        row = rows[name]
++        need(row["offset"] == 4 * left and row["bytes"] == 4 * (right - left),
++             "text-safe projection matches exact original block offsets")
++    need(sum(right - left for left, right, _ in PROTECTED_RANGES) == PROTECTED_WORDS
++         and P - PROTECTED_WORDS == FREE_WORDS, "complete protected/free word partition")
++    return {"protected_names": list(PROTECTED_NAMES),
++            "protected_ranges_words": [[a, b, n] for a, b, n in PROTECTED_RANGES],
++            "protected_words": PROTECTED_WORDS, "free_words": FREE_WORDS,
++            "projection_before_column_scaling": True,
++            "actual_checkpoint_protected_bytes_must_be_copied": True}
++
++
++def mask_full_vector(value):
++    need(value.dtype == torch.float64 and value.device.type == "cpu"
++         and tuple(value.shape) == (P,) and not value.requires_grad, "full detached F64 mask input")
++    for left, right, _ in PROTECTED_RANGES:
++        value[left:right].zero_()
++    return value
++
++
++def mask_basis_block(value, start):
++    need(value.dtype == torch.float64 and value.device.type == "cpu" and value.ndim == 2
++         and value.shape[0] == ROWS and 0 <= start < P
++         and 1 <= value.shape[1] <= CHUNK and start + value.shape[1] <= P,
++         "complete coefficient block mask input")
++    end = start + value.shape[1]
++    for left, right, _ in PROTECTED_RANGES:
++        first, last = max(left, start), min(right, end)
++        if first < last:
++            value[:, first - start:last - start].zero_()
++    return value
++
++
++def upper_float(value):
++    need(isinstance(value, F) and -1 <= value <= 1, "bounded exact signed deficit")
++    rounded = float(value)
++    if F.from_float(rounded) < value:
++        rounded = math.nextafter(rounded, math.inf)
++    need(math.isfinite(rounded) and F.from_float(rounded) >= value
++         and F.from_float(math.nextafter(rounded, -math.inf)) < value,
++         "least binary64 upper endpoint, including signed negative slack")
++    return rounded
+ 
+ 
+ def headroom(theta):
+@@ -220,14 +274,12 @@
+              "immutable context/modality/family gradient order")
+         progress.update(stage="l2_basis_metadata", row=k)
+         raw = read_gradient(record["file"])
+-        g = f32_vector(raw).double()
++        g = mask_full_vector(f32_vector(raw).double())
+         v = h * g
+         finite(v, "exact dyadic headroom times native gradient")
+         gmax, vmax = float(g.abs().max()), float(v.abs().max())
+         numerator, norm_record = exact_square_sum(v, check, "native:" + str(k))
+         scale, exponent, witness = least_l2_scale(gmax, numerator)
+-        old_scale, old_exponent = ceil_power_two(max(1.0, gmax, 8192 * vmax))
+-        need(scale <= old_scale, "new nominal real basis family contains the original one")
+         basis = v / scale
+         finite(basis, "new dyadic basis")
+         need(bool((basis.abs() <= h).all()) and float(basis.abs().max()) <= 127 / 1024,
+@@ -240,8 +292,8 @@
+             "max_headroom_gradient_f64_hex": hexes([vmax]),
+             "max_basis_f64_hex": hexes([float(basis.abs().max())]),
+             "exact_norm": norm_record, "scale_witness": witness,
+-            "old_scale_pow2_exponent_for_inclusion_only": old_exponent,
+-            "new_scale_le_old": True, "nominal_L2_radius": ["127", "1024"],
++            "text_projection_before_exact_norm_and_scale": True,
++            "nominal_L2_radius": ["127", "1024"],
+             "F32_word_image_inclusion_claimed": False})
+         scales.append(scale)
+         del raw, g, v, basis
+@@ -269,7 +321,7 @@
+                 digest.update(raw)
+                 parts.append(torch.frombuffer(bytearray(raw), dtype=torch.float32))
+             g = torch.stack(parts).double()
+-            b = (g * h[start:start + width][None, :]) / scale_tensor[:, None]
++            b = mask_basis_block((g * h[start:start + width][None, :]) / scale_tensor[:, None], start)
+             block_product = g @ b.T
+             finite(block_product, "F64 proxy coefficient block")
+             matrix.add_(block_product)
+@@ -293,14 +345,63 @@
+         "float_contraction_not_exact_neural_derivative_certificate": True,
+         "nominal_basis_proof": "exact integer squared norm and least dyadic scale; each L2 <=127/1024",
+         "stream_sha256_verified_files": 48, "new_VJP_calls": 0,
+-        "nominal_real_family_expansion": True, "F32_word_image_inclusion_claimed": False,
++        "contains_projection_of_prior_nominal_family_only": True,
++        "contains_prior_unprojected_family_claimed": False,
++        "text_mask_applied_before_new_scale_and_all_contractions": True,
++        "F32_word_image_inclusion_claimed": False,
+     }
++
++
++def dyadic_row_precondition(mat, rhs, check):
++    """Exact positive dyadic row conversion; no exact-iteration speed claim."""
++    need(tuple(mat.shape) == (195, 97) and tuple(rhs.shape) == (195,), "fixed row-scale menu")
++    source_rows, source_rhs = mat.tolist(), rhs.tolist()
++    converted_rows, converted_rhs, records = [], [], []
++    squares = comparisons = word_checks = 0
++    for j, (words, right) in enumerate(zip(source_rows, source_rhs)):
++        check()
++        exact = [F.from_float(v) for v in words]
++        norm = F(0)
++        for value in exact:
++            norm += value * value
++            squares += 1
++        need(norm == 0 or 1 <= norm <= 97, "nonzero gamma-normalized row norm domain")
++        need(abs(F.from_float(right)) <= 1 and (norm > 0 or right <= 0),
++             "bounded RHS and explicit feasible zero row")
++        chosen = None
++        for scale in (1, 2, 4, 8, 16):
++            comparisons += 1
++            if scale * scale >= norm and chosen is None:
++                chosen = scale
++        need(chosen is not None and (norm == 0 or F(1, 4) < norm / (chosen * chosen) <= 1),
++             "least dyadic row divisor keeps nonzero squared norm in (1/4,1]")
++        new_row = [scalar(v / chosen, "preconditioned coefficient") for v in words]
++        new_right = scalar(right / chosen, "preconditioned RHS")
++        for old, new in zip(exact + [F.from_float(right)], new_row + [new_right]):
++            need(F.from_float(new) == old / chosen, "exact dyadic row word conversion")
++            word_checks += 1
++        converted_rows.append(new_row)
++        converted_rhs.append(new_right)
++        records.append({"row": j, "divisor": chosen, "exact_norm_squared_before": rational(norm),
++                        "exact_norm_squared_after": rational(norm / (chosen * chosen)),
++                        "zero_row": norm == 0})
++    need((squares, comparisons, word_checks) == (18915, 975, 19110), "complete fixed row-scale checks")
++    result = torch.tensor(converted_rows, dtype=torch.float64, device="cpu")
++    right = torch.tensor(converted_rhs, dtype=torch.float64, device="cpu")
++    return result, right, {"rows": records, "square_terms": squares, "scale_comparisons": comparisons,
++        "exact_word_scale_checks": word_checks,
++        "unconditioned_rows_f64_hex": hexes(mat.reshape(-1).tolist()),
++        "unconditioned_rhs_f64_hex": hexes(source_rhs),
++        "exact_Hildreth_primal_invariance_requires_corresponding_dual": True,
++        "F64_bitwise_trajectory_invariance_claimed": False,
++        "accelerated_exact_convergence_claimed": False}
+ 
+ 
+ def build_local_model(unique, baseline, floors, check):
+     need(tuple(unique.shape) == (48, 48) and len(floors) == 8, "fixed coefficient/floor shapes")
+-    finite(unique, "complete unscaled contraction matrix")
+-    rows, indices, deltas = [], [], []
++    finite(unique, "complete newly masked unscaled contraction matrix")
++    unique_words = unique.tolist()
++    rows, indices, deltas, screened = [], [], [], []
+     for law in LAW_ORDER:
+         saved = baseline["laws"][law]["quality"]
+         need(baseline["laws"][law]["available"] is True and len(saved) == 32, "complete anchor law")
+@@ -309,62 +410,70 @@
+                 qrow = saved[4 * context + mode]
+                 need((qrow["context"], qrow["modality"]) == (context, mode), "original row order")
+                 q0, kappa = frac(qrow["expected"]), frac(floors[context][mode])
+-                need(0 <= q0 <= 1 and 0 <= kappa <= 1
+-                     and frac(qrow["floor"]) == kappa, "unchanged actual floor and anchor")
+-                target = max(kappa, q0)
+-                delta = target - q0
+-                value = scalar(float(delta), "represented model target deficit")
+-                need(delta == 0 or value > 0, "positive exact deficit must not disappear")
++                need(0 <= q0 <= 1 and 0 <= kappa <= 1 and frac(qrow["floor"]) == kappa,
++                     "unchanged actual floor and original anchor")
++                delta = kappa - q0
++                value = upper_float(delta)
+                 if mode == 0:
+-                    need(q0 == kappa == target == 1, "text ceiling equality")
++                    need(q0 == kappa == 1, "original text ceiling equality")
+                     index = None
+                 else:
+                     index = context * 6 + (mode - 1) * 2 + int(law == "legacy_hamilton16")
++                norm_inf = F(0) if index is None else max(abs(F.from_float(v)) for v in unique_words[index])
++                redundant = F.from_float(value) <= -norm_inf
+                 rows.append({"ordinal": len(rows), "law": law, "context": context, "modality": mode,
+-                             "baseline_quality": rational(q0), "kappa": rational(kappa),
+-                             "joint_target": rational(target), "exact_target_deficit": rational(delta),
+-                             "represented_deficit_f64_hex": hexes([value]),
+-                             "unique_gradient_row": index,
+-                             "fine_uses_continuous_proposal_only": law == "fine64_q"})
++                    "baseline_quality": rational(q0), "kappa": rational(kappa),
++                    "signed_exact_target_deficit": rational(delta),
++                    "represented_deficit_f64_hex": hexes([value]),
++                    "upward_representation_error": rational(F.from_float(value) - delta),
++                    "unique_gradient_row": index,
++                    "fine_uses_continuous_proposal_only": law == "fine64_q",
++                    "row_coefficient_linf_exact": rational(norm_inf),
++                    "redundant_on_L1_ball_and_nonnegative_t": redundant,
++                    "solver_zero_replacement": redundant,
++                    "original_scientific_row_retained": True})
+                 indices.append(index)
+                 deltas.append(value)
+-    t0 = max(deltas)
++                screened.append(redundant)
++    t0 = max(0.0, max(deltas))
++    exact_t0 = max(F(0), max(frac(row["signed_exact_target_deficit"]) for row in rows))
+     largest = max(t0, float(unique.abs().max()))
+     gamma, gamma_exponent = ceil_positive_power_two(largest) if largest > 0 else (1.0, 0)
+     gamma_exact = F.from_float(gamma)
+     scaled = unique / gamma
+-    finite(scaled, "dyadic coordinate-normalized contraction matrix")
++    finite(scaled, "dyadic coordinate-normalized newly masked contractions")
+     scale_checks = 0
+-    for original_row, scaled_row in zip(unique.tolist(), scaled.tolist()):
++    for original_row, scaled_row in zip(unique_words, scaled.tolist()):
+         check()
+         for original, represented in zip(original_row, scaled_row):
+             need(F.from_float(represented) == F.from_float(original) / gamma_exact,
+-                 "every stored contraction scales exactly without lost low bits")
++                 "each contraction scales exactly without lost low bits")
+             scale_checks += 1
+     scaled_deltas = []
+-    for row, value in zip(rows, deltas):
+-        represented = scalar(value / gamma, "scaled target deficit")
+-        need(F.from_float(represented) == F.from_float(value) / gamma_exact,
+-             "every represented deficit scales exactly")
++    for row, value, redundant in zip(rows, deltas, screened):
++        effective = 0.0 if redundant else value
++        represented = scalar(effective / gamma, "scaled retained signed deficit")
++        need(F.from_float(represented) == F.from_float(effective) / gamma_exact and abs(represented) <= 1,
++             "exact scaled preprocessed RHS in unit interval")
+         scale_checks += 1
++        row["preprocessed_deficit_f64_hex"] = hexes([effective])
+         row["scaled_deficit_f64_hex"] = hexes([represented])
+         scaled_deltas.append(represented)
+-    tau0 = scalar(t0 / gamma, "coordinate-scaled feasible anchor")
++    tau0 = scalar(t0 / gamma, "scaled feasible elastic anchor")
+     need(F.from_float(tau0) == F.from_float(t0) / gamma_exact and 0 <= tau0 <= 1,
+          "exact original-to-tau anchor mapping")
+     scale_checks += 1
+-    need(scale_checks == 2401, "fixed 2304 matrix, 96 deficit, one anchor exact scaling checks")
+-    a = torch.stack([torch.zeros(48, dtype=torch.float64) if index is None else scaled[index].clone()
+-                     for index in indices])
++    need(scale_checks == 2401, "2304 matrix, 96 preprocessed RHS, one anchor exact scale checks")
+     coefficients, rhs, labels = [], [], []
+-    for j in range(96):
+-        coefficients.append(torch.cat((a[j], -a[j], torch.ones(1, dtype=torch.float64))))
++    for j, index in enumerate(indices):
++        if screened[j]:
++            row = torch.zeros(97, dtype=torch.float64)
++        else:
++            a = torch.zeros(48, dtype=torch.float64) if index is None else scaled[index].clone()
++            row = torch.cat((a, -a, torch.ones(1, dtype=torch.float64)))
++        coefficients.append(row)
+         rhs.append(scaled_deltas[j])
+-        labels.append(["quality_elastic_scaled", j])
+-    for j in range(96):
+-        coefficients.append(torch.cat((a[j], -a[j], torch.zeros(1, dtype=torch.float64))))
+-        rhs.append(0.0)
+-        labels.append(["baseline_nonregression_scaled", j])
++        labels.append(["signed_quality_elastic_scaled", j])
+     for j in range(96):
+         row = torch.zeros(97, dtype=torch.float64)
+         row[j] = 1
+@@ -382,27 +491,33 @@
+         coefficients.append(row)
+         rhs.append(bound)
+         labels.append([label, 0])
+-    mat = torch.stack(coefficients)
+-    right = torch.tensor(rhs, dtype=torch.float64)
+-    need(tuple(mat.shape) == (291, 97) and tuple(right.shape) == (291,), "full model dimension")
+-    finite(mat, "proxy projection rows")
+-    finite(right, "proxy projection right sides")
++    unconditioned = torch.stack(coefficients)
++    original_right = torch.tensor(rhs, dtype=torch.float64)
++    need(tuple(unconditioned.shape) == (195, 97) and tuple(original_right.shape) == (195,),
++         "all 195 solver positions, without extra baseline-nonregression rows")
++    finite(unconditioned, "unconditioned projection rows")
++    finite(original_right, "unconditioned projection right sides")
++    mat, right, preconditioner = dyadic_row_precondition(unconditioned, original_right, check)
+     start = torch.zeros(97, dtype=torch.float64)
+     start[96] = tau0
+-    need(bool((mat @ start >= right).all()), "explicit feasible elastic model anchor")
++    need(bool((mat @ start >= right).all()), "explicit feasible represented elastic anchor")
+     return mat, right, start, gamma_exact, {
+         "scientific_quality_rows": rows, "row_labels": labels,
+-        "rows_f64_hex": hexes(mat.reshape(-1).tolist()),
+-        "rhs_f64_hex": hexes(right.tolist()), "start_f64_hex": hexes(start.tolist()),
++        "rows_f64_hex": hexes(mat.reshape(-1).tolist()), "rhs_f64_hex": hexes(right.tolist()),
++        "start_f64_hex": hexes(start.tolist()),
+         "scaled_unique_coefficient_matrix_f64_hex": hexes(scaled.reshape(-1).tolist()),
+         "coordinate_scale_gamma": rational(gamma_exact), "gamma_f64_hex": hexes([gamma]),
+         "gamma_pow2_exponent": gamma_exponent, "exact_scaling_checks": scale_checks,
+-        "original_t0_f64_hex": hexes([t0]), "scaled_tau0_f64_hex": hexes([tau0]),
++        "original_t0_f64_hex": hexes([t0]), "original_exact_t0": rational(exact_t0),
++        "scaled_tau0_f64_hex": hexes([tau0]), "row_preconditioner": preconditioner,
+         "coefficient_variable_order": "u_plus[48],u_minus[48],tau",
+-        "t_equals_gamma_times_tau": True,
+-        "objective_is_tau_with_fixed_step_not_old_t_iterates": True,
+-        "represented_proxy_model_only": True,
+-        "exact_original_quality_acceptance_is_separate": True,
++        "t_equals_gamma_times_tau": True, "objective_is_tau_with_fixed_step": True,
++        "signed_kappa_deficit_not_positive_part": True,
++        "additional_Ac_nonregression_constraints_removed": 96,
++        "redundant_quality_rows_kept_as_zero_solver_positions": sum(screened),
++        "redundancy_preserves_feasible_set_not_finite_solver_trajectory": True,
++        "gamma_does_not_guarantee_tau0_away_from_zero": True,
++        "represented_proxy_model_only": True, "exact_original_quality_acceptance_is_separate": True,
+     }
+ 
+ 
+@@ -449,8 +564,8 @@
+                         "model_tau": float(x[96]),
+                         "model_t_original_units_exact": rational(F.from_float(float(x[96])) * gamma),
+                         "global_solution_claimed": False})
+-    need(visits == 74496 and updates + zero_visits == visits,
+-         "one fixed 16 by 16 by 291 finite projection menu")
++    need(visits == 49920 and updates + zero_visits == visits,
++         "one fixed 16 by 16 by 195 finite projection menu")
+     return x, {"outer_steps": OUTER, "sweeps_each": SWEEPS, "model_rows": MODEL_ROWS,
+                "row_visits": visits, "nonzero_row_updates": updates, "zero_row_visits": zero_visits,
+                "row_norms_f64_hex": hexes(norm2.tolist()), "steps": records,
+@@ -504,7 +619,7 @@
+     for k, (record, scale, coefficient) in enumerate(zip(gradient_records, scales, coefficients)):
+         check()
+         progress.update(stage="shared_direction", row=k)
+-        g = f32_vector(read_gradient(record["file"])).double()
++        g = mask_full_vector(f32_vector(read_gradient(record["file"])).double())
+         basis = (h * g) / scale
+         finite(basis, "reconstructed dyadic basis")
+         need(float(basis.abs().max()) <= 127 / 1024 and bool((basis.abs() <= h).all()),
+@@ -520,13 +635,100 @@
+         del g, basis, product
+     bound = 127 / 1024 + 2 ** -40
+     need(float(direction.abs().max()) <= bound, "conservative finite direction component guard")
++    need(all(bool((direction[a:b] == 0).all()) for a, b, _ in PROTECTED_RANGES),
++         "protected direction coordinates are exactly zero")
+     return direction, {"order": list(range(48)), "trace": trace,
++                       "protected_direction_coordinates_zero": True,
+                        "actual_max_abs_f64_hex": hexes([float(direction.abs().max())]),
+                        "component_guard_f64_hex": hexes([bound]),
+                        "actual_F32_edit_norm_must_be_checked_separately": True}
+ 
+ 
+-def propose_direction(theta_raw, gradient_records, baseline, floors, root, read_gradient, check, progress):
++def exact_model_check(unique, coefficients, model, solver, check):
++    """Rational represented-model primal/weak-dual checks, not a neural certificate."""
++    need(len(coefficients) == 48 and tuple(unique.shape) == (48, 48), "full exact-check operands")
++    c = [F.from_float(v) for v in coefficients]
++    need(sum(map(abs, c), F(0)) <= 1, "exact represented coefficient L1")
++    original = [[F.from_float(v) for v in row] for row in unique.tolist()]
++    rows = model["scientific_quality_rows"]
++    need(len(rows) == 96 and len(solver["steps"]) == 16, "complete model/last projection dual")
++    zero = [F(0)] * 48
++    a_rows, changes, deficits, upper_deficits = [], [], [], []
++    products = 0
++    for row in rows:
++        check()
++        index = row["unique_gradient_row"]
++        a = zero if index is None else original[index]
++        total = F(0)
++        for value, coefficient in zip(a, c):
++            total += value * coefficient
++            products += 1
++        changes.append(total)
++        a_rows.append(a)
++        deficits.append(frac(row["signed_exact_target_deficit"]))
++        represented = struct.unpack("<d", bytes.fromhex(row["represented_deficit_f64_hex"]))[0]
++        upper_deficits.append(F.from_float(represented))
++    required = max(F(0), max(d - value for d, value in zip(deficits, changes)))
++    upper_required = max(F(0), max(d - value for d, value in zip(upper_deficits, changes)))
++    t0 = max(F(0), max(deficits))
++    upper_t0 = max(F(0), max(upper_deficits))
++    need(t0 == frac(model["original_exact_t0"])
++         and upper_t0 == F.from_float(struct.unpack("<d", bytes.fromhex(model["original_t0_f64_hex"]))[0]),
++         "exact original model upper bounds, not enlarged after cleanup")
++    raw = bytes.fromhex(solver["steps"][-1]["dual_f64_hex"])
++    need(len(raw) == 195 * 8, "full final row-preconditioned projection dual")
++    dual = list(struct.unpack("<195d", raw))
++    need(all(math.isfinite(v) and v >= 0 for v in dual), "nonnegative finite saved projection dual")
++    row_scales = model["row_preconditioner"]["rows"]
++    unscaled = [F.from_float(dual[i]) / row_scales[i]["divisor"] for i in range(96)]
++    for i, row in enumerate(rows):
++        need(not row["solver_zero_replacement"] or unscaled[i] == 0, "zero solver row keeps zero dual")
++    normalizer = max(F(1), sum(unscaled, F(0)))
++    weights = [v / normalizer for v in unscaled]
++    need(all(v >= 0 for v in weights) and sum(weights, F(0)) <= 1, "valid fixed weak-dual weight")
++    transpose = []
++    for j in range(48):
++        check()
++        value = F(0)
++        for weight, a in zip(weights, a_rows):
++            value += weight * a[j]
++            products += 1
++        transpose.append(value)
++    weighted_d = F(0)
++    for weight, d in zip(weights, deficits):
++        weighted_d += weight * d
++        products += 1
++    lower = max(F(0), weighted_d - max(map(abs, transpose)))
++    exact_pass, upper_pass = required <= t0, upper_required <= upper_t0
++    upper = required if exact_pass else t0
++    need(products == 9312 and 0 <= lower <= upper <= t0, "fixed rational work and valid model bracket")
++    gamma = frac(model["coordinate_scale_gamma"])
++    return {"schema": "exact-represented-signed-kappa-model-check.v1",
++        "quality_positions": 96, "coefficient_words": 48, "rational_multiply_terms": products,
++        "coefficient_l1": rational(sum(map(abs, c), F(0))),
++        "quality_changes_exact": [rational(v) for v in changes],
++        "signed_deficits_exact": [rational(v) for v in deficits],
++        "upper_F64_deficits_exact": [rational(v) for v in upper_deficits],
++        "t_required_exact_rhs": rational(required), "t0_exact_rhs": rational(t0),
++        "t_required_upper_F64_rhs": rational(upper_required), "t0_upper_F64_rhs": rational(upper_t0),
++        "tau_required_exact_rhs": rational(required / gamma),
++        "tau_required_upper_F64_rhs": rational(upper_required / gamma),
++        "exact_rhs_candidate_satisfies_original_t_bound": exact_pass,
++        "upper_F64_rhs_candidate_satisfies_original_t_bound": upper_pass,
++        "rational_primal_witness_only_no_F64_tau_endpoint_fabricated": True,
++        "all_actual_endpoints_evaluated_even_if_proxy_check_fails": True,
++        "last_projection_dual_not_an_optimal_LP_dual": True,
++        "weak_dual_row_weights": [rational(v) for v in weights],
++        "weak_dual_weights_sum": rational(sum(weights, F(0))),
++        "weak_dual_A_transpose_weights": [rational(v) for v in transpose],
++        "weak_dual_weighted_deficit": rational(weighted_d),
++        "exact_model_elastic_optimum_interval": [rational(lower), rational(upper)],
++        "upper_witness": "cleaned_coefficient_vector" if exact_pass else "zero_coefficient_anchor",
++        "actual_quality_or_NDU_optimum_bound_claimed": False}
++
++
++def propose_direction(theta_raw, layout, gradient_records, baseline, floors, root, read_gradient, check, progress):
++    protection = validate_protected_layout(layout)
+     functional = fixed_norm_functional_contract(check)
+     progress["fixed_norm_functional_contract"] = functional
+     unique, scales, basis_report = build_coefficients(
+@@ -554,13 +756,18 @@
+     model["after_cleanup_max_quality_violation"] = max(0.0, -min(quality_residuals))
+     model["after_cleanup_max_nonregression_violation"] = max(0.0, -min(model_changes))
+     model["after_cleanup_residual_is_actual_proxy_not_pre_cleanup_Hildreth"] = True
++    model["after_cleanup_nonregression_is_diagnostic_not_a_hard_model_row"] = True
++    model_check = exact_model_check(unique, coefficients, model, solver, check)
++    progress["exact_represented_model_check"] = model_check
+     direction, composition = compose_direction(
+         theta_raw, gradient_records, scales, coefficients, read_gradient, check, progress)
+-    return direction, {"schema": "bounded-shared-quality-l2-tau-restoration-proposal.v1",
++    return direction, {"schema": "bounded-text-safe-signed-kappa-restoration-proposal.v1",
++                       "text_protection": protection, "exact_model_check": model_check,
+                        "fixed_norm_functional_contract": functional,
+-                       "basis_expansion_and_coordinate_change_are_distinct": True,
++                       "basis_projection_rescaling_and_coordinate_change_are_distinct": True,
+                        "basis": basis_report, "model": model, "solver": solver,
+                        "coefficient_cleanup": cleanup, "direction": composition,
+                        "scientific_gate_evaluation_here": False,
+                        "neural_or_local_global_optimality_claimed": False,
+                        "one_round_only": True, "endpoint_lambda": ["1", "1/2", "1/4"]}
++

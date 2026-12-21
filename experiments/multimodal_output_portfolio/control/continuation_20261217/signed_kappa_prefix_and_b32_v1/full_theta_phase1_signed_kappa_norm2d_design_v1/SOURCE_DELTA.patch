@@ -1,0 +1,38 @@
+--- frozen-v1/signed_kappa_restoration.py
++++ static-candidate/signed_kappa_restoration_2d_candidate.py
+@@ -157,12 +157,21 @@
+          and bool(((c >= 0) & (c < (1 << 17))).all()), "18/18/17 bit limbs")
+     parts = (a * a, 2 * a * b, b * b + 2 * a * c, 2 * b * c, c * c)
+     bins = torch.zeros((5, 299), dtype=torch.int64, device="cpu")
+-    for r, part in enumerate(parts):
++    for part in parts:
+         check()
+         need(part.dtype == torch.int64 and part.shape == index.shape
+              and bool(((part >= 0) & (part < (1 << 37))).all()),
+              "each square limb coefficient below 2^37")
+-        bins[r].scatter_add_(0, index, part)
++    source = torch.stack(parts, dim=0)
++    indices = index.unsqueeze(0).expand(5, -1)  # Read-only stride-zero view.
++    need(source.dtype == indices.dtype == torch.int64
++         and source.device.type == indices.device.type == "cpu"
++         and source.shape == indices.shape == (5, active.numel()),
++         "five exact coefficient lanes and read-only matching indices")
++    check()
++    bins.scatter_add_(1, indices, source)
++    del source, indices
++    for r in range(5):
+         need(bool(((bins[r] >= 0) & (bins[r] < (1 << 57))).all()),
+              "positive int64 bin sum below 2^57, no overflow")
+     integers = bins.tolist()
+@@ -179,7 +188,10 @@
+               "coefficient_shifts": [0, 18, 36, 54, 72], "integer_bins": integers,
+               "grid_denominator_power": 446, "grid_numerator": str(numerator),
+               "exact_square_sum": rational(F(numerator, 1 << 446)),
+-              "integer_scatter_calls": 5, "float_norm_used_for_scale": False}
++              "integer_scatter_calls": 1, "integer_coefficient_lanes": 5,
++              "expanded_index_is_read_only": True,
++              "additional_stack_int64_words": 5 * active.numel(),
++              "float_norm_used_for_scale": False}
+     return numerator, record
+ 
+ 

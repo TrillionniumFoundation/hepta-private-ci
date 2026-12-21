@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.signed-kappa-source-peer.receiver-interface.v1",
+  "protected_blocks": [
+    [
+      "adapter_w",
+      0,
+      12288
+    ],
+    [
+      "adapter_b",
+      12288,
+      12304
+    ],
+    [
+      "head0_w",
+      14387,
+      277555
+    ],
+    [
+      "head0_b",
+      277555,
+      294003
+    ]
+  ],
+  "protected_words": 291920,
+  "free_words": 535203,
+  "checkpoint_words": 827123,
+  "protected_update": "Exact original bytes including signed zero. Do not apply add-zero/clamp/RNE as a replacement.",
+  "free_update": "Separate F64 multiply by fixed dyadic lambda then F64 add to exact lifted original F32, box[-4,4], F32 RNE.",
+  "actual_edit": "All words independently recounted; exact integer grid2^-298 squared norm. Norm failure is a truthful endpoint outcome, not a malformed receipt.",
+  "parameters": "All16 blocks,3 checkpoints frozen before first actual tree.",
+  "laws": [
+    "continuous_q",
+    "fine64_q",
+    "legacy_hamilton16"
+  ],
+  "profiles": [
+    "mean",
+    "recursive_mean_variance",
+    "implicit_cubic_q8over9"
+  ],
+  "threshold": "96 original kappa; no Q>=Q0 hard gate. Preserve all96 baseline differences as diagnostics.",
+  "media": "Read and independently decode all original8 and candidate24 full archives; no equality shortcut.",
+  "partitions": "Literal root classes plus global child (context,leaf) classes; do not split alias groups by root to manufacture a nested filtration.",
+  "filter": "Exact H<=H0 and (H<=15H0/16 or S<=S0-H0/16). Rank H,S,exact F32 edit square,fixed lambda ordinal.",
+  "proxy_checks": "Exact-d and upper-F64-d candidate t bound booleans separate; neither vetoes actual endpoint selection. Weak dual cert bound applies only to represented linear model.",
+  "thetaF": "Only full actual kappa/domain/text/actions/protected bytes/L2 feasible selected checkpoint, and only after ROOT receipt.",
+  "excluded_until_separately_authorized_and_verified": [
+    "original48 VJP graph correctness",
+    "new2304 floating contractions independently recomputed",
+    "complete48-term direction independently recomposed",
+    "new masked exact sigma independently recomputed",
+    "runtime guarantee",
+    "global NDU optimum",
+    "fair objective-arm success"
+  ],
+  "heldout_selection": false,
+  "source_cap_bytes": 131072,
+  "execution_in_this_peer": 0
+}

@@ -1,0 +1,8 @@
+{
+  "source_url": "https://doc.rust-lang.org/std/process/struct.Child.html",
+  "source_kind": "Official Rust standard-library documentation",
+  "consulted_for": "Ordinary ownership/cleanup semantics only.",
+  "paraphrase": "Dropping std::process::Child does not by itself kill or wait for the child. Callers that start a child must arrange the needed termination and observation separately. This source establishes API semantics, not an observed leak in this repository.",
+  "repository_execution": false,
+  "copyrighted_page_full_text_included": false
+}
