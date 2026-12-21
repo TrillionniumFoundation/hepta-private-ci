@@ -58,6 +58,28 @@ jobs:
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
           tool: just@1.59.0
+      - name: Install DotSlash for source formatting
+        uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a # v2
+      - name: Install the pinned Rust formatter components
+        run: |
+          set -euo pipefail
+          python3 -I -B - <<'PY'
+          import subprocess, tomllib
+          from pathlib import Path
+          manifests = (
+              "codex-rs/rust-toolchain.toml",
+              "qualification/trained-cell-v5/rust-toolchain.toml",
+          )
+          channels = {
+              tomllib.loads(Path(path).read_text())["toolchain"]["channel"]
+              for path in manifests
+          }
+          for channel in sorted(channels):
+              subprocess.run([
+                  "rustup", "toolchain", "install", channel,
+                  "--profile", "minimal", "--component", "rustfmt",
+              ], check=True)
+          PY
       - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
         with:
           version: "0.11.3"
