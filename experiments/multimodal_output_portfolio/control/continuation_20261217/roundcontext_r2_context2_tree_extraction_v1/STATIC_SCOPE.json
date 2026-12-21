@@ -1,0 +1,93 @@
+{
+  "schema": "roundcontext-r2-focus-extraction-static-scope.v1",
+  "normal": true,
+  "metadata_checks": 15,
+  "scope": "Text/JSON/identity inspection only; no Python execution/import/AST/compile, no original archive read, no fractions evaluated.",
+  "source": {
+    "file": "extract_context2_trees.py",
+    "git_blob": "298dcb8aafc6bb6db76d24fcc127d13215639767",
+    "bytes": 16312,
+    "sha256": "7a1afa3c08756e9d2070b631fb0d2a56433e72860855e50630e32625a901c862"
+  },
+  "input": {
+    "file": "INPUT.json",
+    "git_blob": "0f9e3e96110acf24ab81b749ccaa864026423cf4",
+    "bytes": 5482,
+    "sha256": "eb02b086b5eb57bbd6f547d1957b597991b4cdce50bf3daa4abee78264e431f4"
+  },
+  "source_lines": 321,
+  "top_level_helpers": [
+    "fail_alarm",
+    "digest",
+    "json_bytes",
+    "unique_object",
+    "parse_json",
+    "rational_spelling",
+    "main"
+  ],
+  "top_level_assigned_names": [
+    "SCHEMA",
+    "LABELS",
+    "MODES",
+    "EXTENSIONS",
+    "TREE_SCHEMA",
+    "MAX_INPUT",
+    "MAX_ZIP",
+    "MAX_TREE",
+    "MAX_OUTPUT",
+    "WORK_CPU",
+    "WORK_WALL",
+    "PUBLISH_CPU",
+    "PUBLISH_WALL"
+  ],
+  "helper_name_collision_found": false,
+  "manual_scope_checks": [
+    "Fixed four archive order and full hash reads",
+    "Only TREE member body accessed",
+    "All 78 member names regular/stored and bounded",
+    "All model/codec qualities used as original fields only",
+    "No JSON canonical helper shadowed at module level",
+    "Exception state remains nonzero and actual prefix only",
+    "Resource caps separated between work/publication"
+  ],
+  "references": [
+    {
+      "file": "actual_ndu_assessment.py",
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295",
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "read_scope": "Full source; law_rows, leaf_law, snapshot, assess field retention"
+    },
+    {
+      "file": "ROUND_INPUT.json",
+      "git_blob": "29d8b3fc1eaf8bc5465603af24eeb03904cb918d",
+      "bytes": 36048,
+      "sha256": "bfb1169aa8677967dd8d47b8d23f8be0ad9773f104aa0b9fe38174015e7db592"
+    },
+    {
+      "file": "PARENT_MANIFEST.json",
+      "git_blob": "7e6e07025c69b24b510c81f5fb73ee89bf682d29",
+      "bytes": 17196,
+      "sha256": "681aa78182ffce7b005824944c001616a714adfb0b67df7c7f7f58d5e7553013"
+    },
+    {
+      "file": "neural_media_tree.py",
+      "git_blob": "ae8ae423f7811f6b896e9da2039fe07a426b9b0f",
+      "bytes": 24665,
+      "sha256": "d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d",
+      "read_scope": "Complete raw fetched; tree_record and text_memory_tree_record excerpts read"
+    },
+    {
+      "file": "R2_COORDINATOR.py",
+      "git_blob": "e68e71857d9b02b024f674750c0dcb3efe78b201",
+      "bytes": 118093,
+      "sha256": "9ca4aa834e60ec9faa7b9ad82f7afd8d22e1d22602bfc04c40a4c7b09225ccbb",
+      "read_scope": "Complete raw fetched; ZIP writer, archive_tree, actual_cohort, assess_endpoint and load_anchors excerpts read; no claim of new full-source review"
+    }
+  ],
+  "actual_input_read_by_author": false,
+  "prepared_future_output_known": false,
+  "science_invocations": 0,
+  "H_calls": 0,
+  "ref_updates": 0
+}

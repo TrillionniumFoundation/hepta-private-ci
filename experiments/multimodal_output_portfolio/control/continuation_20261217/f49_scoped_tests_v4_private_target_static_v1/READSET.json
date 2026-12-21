@@ -1,0 +1,86 @@
+{
+  "schema": "f49-scoped-tests-v4-private-target-readset.v1",
+  "author": "torch_finalize_v3",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_base": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "normal_source_reads": [
+    {
+      "key": "original_launcher",
+      "bytes": 3775,
+      "sha256": "dd556611af0ec60fbde9893972c9a510c8100a6390044442b033247aeb1d4863",
+      "git_blob": "28ba45bb59adfb80b2d12bd8146507254fa4e92a",
+      "full_body_received": true,
+      "full_semantic_read": true,
+      "scope": "Original scoped launcher, full 46 lines"
+    },
+    {
+      "key": "native_builder_v4",
+      "bytes": 8070,
+      "sha256": "3c1469bd793c6c10e4a5fa4a54484475f27573098d55b70f26adf9967accb73e",
+      "git_blob": "74d2a985dc35e4f0876a7c3682978724c26e963d",
+      "full_body_received": true,
+      "full_semantic_read": true,
+      "scope": "V4 native dependency builder, full source"
+    },
+    {
+      "key": "agents",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "full_body_received": true,
+      "full_semantic_read": true,
+      "scope": "Root AGENTS.md at fixed 9b849, full source"
+    },
+    {
+      "key": "root_justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "full_body_received": true,
+      "full_semantic_read": true,
+      "scope": "Root justfile at fixed 9b849, full source"
+    },
+    {
+      "key": "just_shell",
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "full_body_received": true,
+      "full_semantic_read": true,
+      "scope": "scripts/just-shell.py at fixed 9b849, full source"
+    },
+    {
+      "key": "run_nextest",
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+      "full_body_received": true,
+      "full_semantic_read": true,
+      "scope": "scripts/run-nextest.py at fixed 9b849, full source"
+    },
+    {
+      "key": "nextest_config",
+      "bytes": 5681,
+      "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+      "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138",
+      "full_body_received": true,
+      "full_semantic_read": true,
+      "scope": "Baseline codex-rs/.config/nextest.toml at fixed 9b849; no claim it replaces current approved postimage"
+    }
+  ],
+  "lookup_observation": {
+    "path": "codex-rs/justfile",
+    "ref": "9b849ab60cb26677831b3fcac409317093e9585e",
+    "result": "normal Git API NOT_FOUND 404; resolved to repository-root justfile; no content credited for failed lookup"
+  },
+  "not_yet_received": [
+    "Actual V4 RESULT full bytes and identity",
+    "Actual same-job V4 terminal full bytes and identity",
+    "Original scoped stdin/environment/outer request complete identity"
+  ],
+  "proposed_source_is_author_work_not_independent_peer": true,
+  "H_calls": 0,
+  "compilation_or_tests": 0,
+  "python_import_AST_compile": 0,
+  "worktree_or_ref_changes": 0
+}

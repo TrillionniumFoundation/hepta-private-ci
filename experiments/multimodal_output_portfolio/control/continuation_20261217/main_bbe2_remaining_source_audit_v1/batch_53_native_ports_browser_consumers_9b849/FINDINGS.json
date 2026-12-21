@@ -1,0 +1,69 @@
+{
+  "schema": "hepta-b53-ordinary-functional-findings-v1",
+  "findings": [
+    {
+      "id": "F53-01",
+      "title_zh": "Agentd browser真实host class被服务构造器当非plain object拒绝",
+      "scope": "fixed9b849 ordinary production assembly; static only",
+      "paths": [
+        "apps/hepta-browser/src/agentd-service-main.js",
+        "apps/hepta-browser/src/agentd-service.js",
+        "apps/hepta-browser/src/runtime.js",
+        "apps/hepta-browser/src/runtime-host.js",
+        "apps/hepta-browser/test/agentd-service.test.js"
+      ],
+      "evidence_zh": "main new BrowserProfileHost→new BrowserAgentdService(host)；该host继承runtime-host的class，constructor不返回普通对象，而service requireRecord强制Object.getPrototypeOf(host)===Object.prototype。原测试仅plain fakeHost，漏真实装配。",
+      "minimal_fix_zh": "把wire/plain JSON validator与structural host port validator分开。host只要求非null非array对象及原七个方法，保留所有帧/payload的plain-object验证、authority实例及FinalUse准入。新增真实BrowserProfileHost+合法受控driver/journal/authority的构造/普通open-observe-close服务fixture，不启动网络或worker。",
+      "executed": false,
+      "postimage_created": false,
+      "tests_executed": false,
+      "production_integration_claimed": false
+    },
+    {
+      "id": "F53-02",
+      "title_zh": "stop普通错误后driver先丢session，host仍保留profile，原接口无法完成冷静态恢复路径",
+      "scope": "fixed9b849 ordinary lifecycle only; no failure reproduction",
+      "paths": [
+        "apps/hepta-browser/src/worker-driver.js",
+        "apps/hepta-browser/src/runtime-host.js",
+        "apps/hepta-browser/test/worker-driver.test.js",
+        "apps/hepta-browser/test/runtime.test.js"
+      ],
+      "evidence_zh": "worker-driver stop503–522在finally无条件close/kill(SIGTERM)/null client+child/cleanupProfile；host close534–575只有stopped===true才delete profile。若stop普通Err或未观察ack，caller Err后host retained profile而driver requireSession再也无法匹配该client。既有fakeLauncher.kill仅return true，没有OS exit观察；原测试仅成功stop。",
+      "minimal_fix_zh": "独立维护stopping/cleanup owner直到真正观察到原child退出与资源清理。Err/timeout保留同一session身份和可读状态，不能凭kill请求宣称stopped。host只在该原身份terminal观察后移除；未知browser effects仍阻止close，保留原journal/FinalUse/epoch。受控合法child lifecycle回归覆盖正常stop、等待stop时取消/错误后同owner可完成观察与只清一次，不启动真实浏览器或改sandbox。",
+      "executed": false,
+      "postimage_created": false,
+      "tests_executed": false,
+      "production_integration_claimed": false
+    },
+    {
+      "id": "F53-03",
+      "title_zh": "UI与native shell只在异步端口返回后登记operation，缺调用期间的本地责任",
+      "scope": "local UI/structural adapter lifecycle; backend effect uniqueness not assessed",
+      "paths": [
+        "apps/hepta-control-ui/src/runtime-client.js",
+        "apps/hepta-control-ui/test/runtime-client.test.js",
+        "apps/hepta-native/src/shell-runtime.js",
+        "apps/hepta-native/test/shell-runtime.test.js"
+      ],
+      "evidence_zh": "RuntimeClient #submit236–277在await request前只查prior，之后才set pending；NativeShellRuntime149–233在permission/invoke返回后才set operations。两同ID正常并发等待可重复进入端口，端口Err时本地没有in-flight/unknown记录。静态仅确认client调用/显示责任缺口，未推导backend重复效果。原回归均串行成功或明确rejected/unknown返回。",
+      "minimal_fix_zh": "入端口前以session incarnation+operation+完整语义冻结一个local in-flight owner，合并同identity等待；明确pre-dispatch拒绝与已交付但应答未决的区分，后者保留unknown并走backend-owned只读对账。保持permissions/FinalUse/transport合同，不把timeout改成failed、不自动重试效果；native shell unknown需要显式可信观察入口才能收敛，不能直接删除旧记录。新增正常受控Promise门回归验证同ID共享一次调用、成功ack接管和未决保留，不做网络/攻击复现。",
+      "executed": false,
+      "postimage_created": false,
+      "tests_executed": false,
+      "production_integration_claimed": false
+    }
+  ],
+  "unresolved_observations": [
+    {
+      "id": "P53-02_BOUNDARY",
+      "status": "unresolved_defensive_lifecycle_review_only",
+      "summary_zh": "authority phase-one timeout不取消原promise；本批只记录尚缺late-completion ownership回归与关闭状态复核，不建立利用链、不更改授权合同，也不宣称历史故障归因。",
+      "executed": false
+    }
+  ],
+  "execution": false,
+  "coverage_credited_from_context": 0,
+  "postimages_created": 0,
+  "scope": "Defensive functional/source review only; no exploit, no crypto research, no model or browser execution."
+}

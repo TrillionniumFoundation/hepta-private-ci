@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.f52.format-static-review.v1",
+  "old_production": {
+    "bytes": 74051,
+    "sha256": "acb81cb2b0a1af1ef8c56967d9c81138b820e138a51f19cc5f6ee0142c42b984",
+    "git_blob": "bb5d0b7b54ff3c3940ac4f99075ca3fd5926dd52"
+  },
+  "actual_production": {
+    "bytes": 74841,
+    "sha256": "8856899b1f71506fc545e056ec4f2feb41cacec41511deeb6d011ebf94139de2",
+    "git_blob": "2bdf71bd9c431ed5f66960319b25d5018bc07ee1"
+  },
+  "old_tests": {
+    "bytes": 13429,
+    "sha256": "2984c8c21d4a2b7040bd65e5163c728701df20eead022dc5157aa1ee712513bb",
+    "git_blob": "0c4c91396fe7b5c8fd5ef2f64772f1f39b1e73e0"
+  },
+  "actual_tests": {
+    "bytes": 13562,
+    "sha256": "7f64e2b0900e2c87c36b6f8a5cf53a3e051773db6483c4a18774f3617d34f46f",
+    "git_blob": "c7113f7bc431b1e1b51e5dfad6a4dd6d920a98c2"
+  },
+  "diffs": [
+    {
+      "path": "qualification/hnmf-reference/src/lib.rs",
+      "old_lines": 2088,
+      "new_lines": 2096,
+      "removed": 16,
+      "added": 24,
+      "all_non_whitespace_equal": false,
+      "hunks": [
+        {
+          "id": 1,
+          "old_start": 6,
+          "old_count": 24,
+          "new_start": 6,
+          "new_count": 32
+        }
+      ]
+    },
+    {
+      "path": "qualification/hnmf-reference/src/generation_delta_tests.rs",
+      "old_lines": 374,
+      "new_lines": 388,
+      "removed": 20,
+      "added": 34,
+      "all_non_whitespace_equal": false,
+      "hunks": [
+        {
+          "id": 1,
+          "old_start": 174,
+          "old_count": 7,
+          "new_start": 174,
+          "new_count": 11
+        },
+        {
+          "id": 2,
+          "old_start": 183,
+          "old_count": 7,
+          "new_start": 187,
+          "new_count": 10
+        },
+        {
+          "id": 3,
+          "old_start": 191,
+          "old_count": 10,
+          "new_start": 198,
+          "new_count": 8
+        },
+        {
+          "id": 4,
+          "old_start": 255,
+          "old_count": 10,
+          "new_start": 260,
+          "new_count": 8
+        },
+        {
+          "id": 5,
+          "old_start": 321,
+          "old_count": 8,
+          "new_start": 324,
+          "new_count": 11
+        },
+        {
+          "id": 6,
+          "old_start": 334,
+          "old_count": 15,
+          "new_start": 340,
+          "new_count": 15
+        },
+        {
+          "id": 7,
+          "old_start": 363,
+          "old_count": 12,
+          "new_start": 369,
+          "new_count": 20
+        }
+      ]
+    }
+  ],
+  "production_after_imports_byte_identical": true,
+  "test_non_whitespace_non_comma_sequence_equal": true,
+  "manual_review": "All eight complete diff hunks displayed and semantically reviewed: exact import paths/visibility/aliases preserved; tests only formatting and trailing commas. Coarse stripped text equality is supplementary and is not an AST equivalence proof.",
+  "project_execution": false,
+  "root_actual_tests_in_failure_receipt": 0,
+  "root_actual_fmt_exit": 0,
+  "root_actual_check_exit": 101
+}

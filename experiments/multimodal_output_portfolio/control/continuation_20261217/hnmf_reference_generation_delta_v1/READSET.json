@@ -1,0 +1,224 @@
+{
+  "schema": "f52-static-functional-review-readset-v1",
+  "added_whole_file_audit_credit": 0,
+  "original_full_read_source": {
+    "batch": "B52",
+    "delivery_git_blob": "d70f5609b9dad70add70ab6c0b18cd0541f10979",
+    "source_git_blob": "23573cbdd50d4357d709764de458d3e18060a1f4",
+    "note": "Prior frozen B52 full semantic read; candidate audit evidence, not a new ROOT formal acceptance."
+  },
+  "recovery_display_failure": {
+    "attempted_ranges": [
+      [
+        1036,
+        1226
+      ],
+      [
+        1227,
+        1300
+      ]
+    ],
+    "result": "Tool reported output exceeded model context and was truncated; no source text visible.",
+    "credit": 0,
+    "source": "actual pre-compaction tool outcome retained in handoff summary; no invented old event/receipt identifier"
+  },
+  "current_visible_ranges": [
+    {
+      "path": "qualification/hnmf-reference/src/lib.rs",
+      "git_blob": "23573cbdd50d4357d709764de458d3e18060a1f4",
+      "ranges": [
+        [
+          1036,
+          1137
+        ],
+        [
+          1138,
+          1226
+        ],
+        [
+          544,
+          690
+        ],
+        [
+          1222,
+          1306
+        ],
+        [
+          1,
+          183
+        ],
+        [
+          1390,
+          1510
+        ],
+        [
+          179,
+          365
+        ],
+        [
+          691,
+          813
+        ],
+        [
+          1496,
+          1599
+        ],
+        [
+          365,
+          544
+        ],
+        [
+          1731,
+          1855
+        ],
+        [
+          1950,
+          2076
+        ],
+        [
+          1855,
+          1950
+        ]
+      ],
+      "claim": "Complete visible review of these intervals only; range overlap contributes zero additional unique file credit."
+    },
+    {
+      "path": "AGENTS.md",
+      "ranges": [
+        [
+          1,
+          110
+        ],
+        [
+          111,
+          220
+        ],
+        [
+          221,
+          322
+        ]
+      ],
+      "whole_text_visible": true
+    },
+    {
+      "path": "justfile",
+      "ranges": [
+        [
+          1,
+          115
+        ],
+        [
+          116,
+          214
+        ]
+      ],
+      "whole_text_visible": true
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          276
+        ]
+      ],
+      "whole_text_visible": true
+    },
+    {
+      "path": "scripts/format.py",
+      "ranges": [
+        [
+          262,
+          345
+        ],
+        [
+          479,
+          528
+        ]
+      ],
+      "whole_text_visible": false
+    },
+    {
+      "path": "scripts/hepta-hnmf.py",
+      "ranges": [
+        [
+          515,
+          581
+        ],
+        [
+          600,
+          624
+        ]
+      ],
+      "whole_text_visible": false,
+      "prior_full_read": "B52"
+    },
+    {
+      "path": "qualification/hnmf-reference/Cargo.toml",
+      "ranges": [
+        [
+          1,
+          18
+        ]
+      ],
+      "whole_text_visible": true
+    },
+    {
+      "path": "qualification/hnmf-reference/Cargo.lock",
+      "ranges": [
+        [
+          1,
+          205
+        ]
+      ],
+      "whole_text_visible": true
+    },
+    {
+      "path": "qualification/hnmf-contract-reference/Cargo.toml",
+      "ranges": [
+        [
+          1,
+          18
+        ]
+      ],
+      "whole_text_visible": true
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "whole_text_visible": true,
+      "lines": 129
+    },
+    {
+      "path": ".github/workflows/hnmf-qualification.yml",
+      "whole_text_visible": true,
+      "lines": 96
+    },
+    {
+      "path": "qualification/hnmf-reference/README.md",
+      "whole_text_visible": true,
+      "lines": 19
+    }
+  ],
+  "new_sources": {
+    "author_static_review": true,
+    "independent_peer": "requested, not yet received at packaging time",
+    "rust_compile_or_tests": false
+  },
+  "metadata_failure": {
+    "source_git_blob": "b2cb1ff17d7a31d06bb02bf4d13c2c1ebd931e2e",
+    "failure_git_blob": "6b43c1090fcc5a487768a90fd2e813394f5a5575",
+    "reason": "trimEnd removed a valid space-only unified-diff context line; preserved unchanged."
+  },
+  "metadata_success": {
+    "source_git_blob": "ce7b86ea8f61f7146d5c92f49b50722c457d8507",
+    "checks": 629,
+    "scope": "pure text reconstruction and ordinary integrity only"
+  },
+  "source_or_ast_or_import_execution": false,
+  "h_calls": 0,
+  "local_files_written": false
+}

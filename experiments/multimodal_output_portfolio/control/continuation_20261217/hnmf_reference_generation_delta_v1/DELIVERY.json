@@ -1,0 +1,487 @@
+{
+  "schema": "hnmf-reference-generation-delta-static-delivery-v1",
+  "author": "/root/promise_finalize_v3",
+  "directory": "hnmf_reference_generation_delta_v1",
+  "planned_library_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hnmf_reference_generation_delta_v1",
+  "local_exact": false,
+  "local_write_or_materialization_claimed": false,
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "origin_findings": {
+    "batch52_delivery": "d70f5609b9dad70add70ab6c0b18cd0541f10979",
+    "findings": "cd8fdd2b9c49418f316a5fc4bd5fdf227c48cc31",
+    "ids": [
+      "F52-01",
+      "F52-02"
+    ]
+  },
+  "payloads": [
+    {
+      "filename": "proposed/qualification/hnmf-reference/src/lib.rs",
+      "bytes": 74051,
+      "sha256": "acb81cb2b0a1af1ef8c56967d9c81138b820e138a51f19cc5f6ee0142c42b984",
+      "git_blob": "bb5d0b7b54ff3c3940ac4f99075ca3fd5926dd52",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "proposed/qualification/hnmf-reference/src/generation_delta_tests.rs",
+      "bytes": 13429,
+      "sha256": "2984c8c21d4a2b7040bd65e5163c728701df20eead022dc5157aa1ee712513bb",
+      "git_blob": "0c4c91396fe7b5c8fd5ef2f64772f1f39b1e73e0",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "EXACT_REPLACEMENTS.json",
+      "bytes": 2927,
+      "sha256": "fd1ff833b00036d11c458e7e819cd9978af8784a8e99ce56903d7e597aed7a41",
+      "git_blob": "df04499240213913932ef8e94165442c8b1506e2",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "PATCH.diff",
+      "bytes": 18494,
+      "sha256": "1d30e1867f2b103acd90d31a8c776a2dab567fce6b3cdcbbb75ca9eb968a458e",
+      "git_blob": "f0c490c5389b0b8a2a6de1358b788c653bcfa55d",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "DIFF_METADATA_SOURCE.js",
+      "bytes": 1617,
+      "sha256": "c4dc747fb11e8fad81345fd29ecab23d6593386ddc58789670712e7b27c0e376",
+      "git_blob": "0a6f33ad954a294b1e2721be341fbd7d4b9ed4a2",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "SOURCE_TEXT_CHECK.js",
+      "bytes": 5968,
+      "sha256": "06d15ff2bd14457a7ff54d53a38968a2f9da0bfbd0d241466bbbd604909ef681",
+      "git_blob": "b2cb1ff17d7a31d06bb02bf4d13c2c1ebd931e2e",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "SOURCE_TEXT_INPUT.json",
+      "bytes": 4264,
+      "sha256": "875f38e5a26260cab61af2004bc034cd9d7d843e75002e39ed9931d97dfe765a",
+      "git_blob": "3882b459cdea9cf5c32773a5ab403a9d0a094a54",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "SOURCE_TEXT_CHECK_V1_FAILURE.actual.json",
+      "bytes": 233,
+      "sha256": "99ce673f32425943be4ab1d82103ceb5b2935f645b9000881099ace6007f6190",
+      "git_blob": "6b43c1090fcc5a487768a90fd2e813394f5a5575",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "SOURCE_TEXT_CHECK_V2.js",
+      "bytes": 5971,
+      "sha256": "058ab070a9f2b5b3663d634c13e318224449291c1f88a40abb2e72650fad1ca4",
+      "git_blob": "ce7b86ea8f61f7146d5c92f49b50722c457d8507",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "METADATA_PARSER_CORRECTION.json",
+      "bytes": 832,
+      "sha256": "d9e154a9d19257df9ab86655ac1abbc18af1124c9644fd1ccfb6b65e203f2c4b",
+      "git_blob": "6c16271b9b3f4ef42b7cfc5c28f18210e3f8afbb",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "SOURCE_TEXT_CHECK_V2.actual.json",
+      "bytes": 761,
+      "sha256": "7a06f6d3f7642423866e69fa7f26b049c03f6146a7f64feb1b0c0526e72e953b",
+      "git_blob": "0333d5e687c4a6b90c7b1b5d7b3361c335402118",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "TARGETS.json",
+      "bytes": 1772,
+      "sha256": "20949ed2bf7c8ae76c2bb0650790e6fa0f270937856fd3eec9fe30cbef0942c2",
+      "git_blob": "066e9587158d65cbc2927d0f29587fe0f67c0473",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "READSET.json",
+      "bytes": 4490,
+      "sha256": "0e43fc6dab8731904a39a71c1f8182b49d904a32fd05cb7fcf2503a7bf5be6e1",
+      "git_blob": "80cce6ce19c48ace2367cb091117a0f268d2bc71",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "REVIEW_ZH.md",
+      "bytes": 6749,
+      "sha256": "7ab34de008c7370607d2c30601e63130f390e2bcf04bf9448797056c9a0a63fa",
+      "git_blob": "601a05606f55da1f3e184d384224958831cecde7",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "GATE.json",
+      "bytes": 5477,
+      "sha256": "fbda56445e67e5ebd0c6f7f77949f582b9f018046b3e1dc26bf8b510d3085c49",
+      "git_blob": "b16fbc16daa60fe599dc9279951077395dcd0c52",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "AGENTS_AND_BUILD_BOUNDARY_ZH.md",
+      "bytes": 2609,
+      "sha256": "8528dc22e946e60a6eba8ffe5687a606acc4bfeaac20531a84b17ffc6e8b3f71",
+      "git_blob": "5653bc31aeb5fde2a49681e7a147942751a967b6",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "CONSUMER_SCOPE_ZH.md",
+      "bytes": 2027,
+      "sha256": "4165e89dca459e8422e75bf34f0758e5c843e03af424e9434b3b8e4271769c41",
+      "git_blob": "12416dcf99d10b56e95d3b850376e605439ce8d4",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "ORIGINALS_AND_CONTEXT.json",
+      "bytes": 4747,
+      "sha256": "a3776672a1901491a3de5319311ee49da443a0b04de892f66154efad519d3050",
+      "git_blob": "a3237f1b6f5bbf471381240c4fba7e2fffa58b6f",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "RESTORE_STATUS.json",
+      "bytes": 936,
+      "sha256": "115cec0f9aaf9ff53f3eb8ee7f15babe63dd596ff63eb9143a8168b6a15182dc",
+      "git_blob": "b5f069a37df5cdb2ddd7745be37c18704bce6e4b",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "GIT_NORMAL_PROOF.json",
+      "bytes": 14762,
+      "sha256": "ae15d726e610815bbd2c5a59cb044b5a7b025b17c5f9b3ea91ebb66297730934",
+      "git_blob": "00e9080a3823559c19490702b48ee9074915bc51",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "PAYLOAD_INDEX.json",
+      "bytes": 12116,
+      "sha256": "5dcc35d9fb42d6b49b662f0424ada278c2d3138493496dbc814015c9e3341683",
+      "git_blob": "6de8700fc5aec95ab4588ad25f1b77dcfb4b4495",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "original/qualification/hnmf-reference/src/lib.rs",
+      "bytes": 73500,
+      "sha256": "a9510bafba0151afcba35ce2347bd39f698d7ba59174388ff5f6c10e7b4a8eca",
+      "git_blob": "23573cbdd50d4357d709764de458d3e18060a1f4",
+      "normal_create": false,
+      "reused_fixed_git_blob": true,
+      "normal_fullfetch": true,
+      "local_exact": false,
+      "proof": "normal full Git fetch identity verified; source copy only, zero extra audit credit"
+    },
+    {
+      "filename": "context/AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "normal_create": false,
+      "reused_fixed_git_blob": true,
+      "normal_fullfetch": true,
+      "local_exact": false,
+      "proof": "normal full Git fetch identity verified; source copy only, zero extra audit credit"
+    },
+    {
+      "filename": "context/justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "normal_create": false,
+      "reused_fixed_git_blob": true,
+      "normal_fullfetch": true,
+      "local_exact": false,
+      "proof": "normal full Git fetch identity verified; source copy only, zero extra audit credit"
+    },
+    {
+      "filename": "context/qualification/hnmf-reference/Cargo.toml",
+      "bytes": 303,
+      "sha256": "c9765679d9f2a30e27443013bbf49366dc49f4938473b9ac955e8932a43cc5bc",
+      "git_blob": "c7154a0846379d29c5ddcd4d2818bc51475e693f",
+      "normal_create": false,
+      "reused_fixed_git_blob": true,
+      "normal_fullfetch": true,
+      "local_exact": false,
+      "proof": "normal full Git fetch identity verified; source copy only, zero extra audit credit"
+    },
+    {
+      "filename": "context/qualification/hnmf-reference/Cargo.lock",
+      "bytes": 5117,
+      "sha256": "8557470dd0e1e6c68b52ce54835b754beca16e00a2f0b20098e48c06530422ac",
+      "git_blob": "0bca7785bf1abdbf3f9011f8d7ab411a6119ee64",
+      "normal_create": false,
+      "reused_fixed_git_blob": true,
+      "normal_fullfetch": true,
+      "local_exact": false,
+      "proof": "normal full Git fetch identity verified; source copy only, zero extra audit credit"
+    },
+    {
+      "filename": "context/qualification/hnmf-contract-reference/Cargo.toml",
+      "bytes": 312,
+      "sha256": "d2caf3324f2eb0faa22c16dcb4b5de9bb8e41d3a2df936ff5305f18cf439cda3",
+      "git_blob": "6c907ba9e975e1caa184d446bb620435b1856f64",
+      "normal_create": false,
+      "reused_fixed_git_blob": true,
+      "normal_fullfetch": true,
+      "local_exact": false,
+      "proof": "normal full Git fetch identity verified; source copy only, zero extra audit credit"
+    },
+    {
+      "filename": "context/codex-rs/.config/nextest.toml",
+      "bytes": 5681,
+      "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+      "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138",
+      "normal_create": false,
+      "reused_fixed_git_blob": true,
+      "normal_fullfetch": true,
+      "local_exact": false,
+      "proof": "normal full Git fetch identity verified; source copy only, zero extra audit credit"
+    },
+    {
+      "filename": "context/scripts/run-nextest.py",
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+      "normal_create": false,
+      "reused_fixed_git_blob": true,
+      "normal_fullfetch": true,
+      "local_exact": false,
+      "proof": "normal full Git fetch identity verified; source copy only, zero extra audit credit"
+    },
+    {
+      "filename": "context/scripts/format.py",
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "normal_create": false,
+      "reused_fixed_git_blob": true,
+      "normal_fullfetch": true,
+      "local_exact": false,
+      "proof": "normal full Git fetch identity verified; source copy only, zero extra audit credit"
+    },
+    {
+      "filename": "context/qualification/hnmf-reference/README.md",
+      "bytes": 1074,
+      "sha256": "cb85a1d4c8a3b45f81f84f45b2cd99b35db86095cf464b6a1302a66232359459",
+      "git_blob": "f0097b74a7fae84d65603a121134cf3a742c02a4",
+      "normal_create": false,
+      "reused_fixed_git_blob": true,
+      "normal_fullfetch": true,
+      "local_exact": false,
+      "proof": "normal full Git fetch identity verified; source copy only, zero extra audit credit"
+    },
+    {
+      "filename": "context/.github/workflows/hnmf-qualification.yml",
+      "bytes": 4522,
+      "sha256": "9fb0efb9240a242323e5a06259d82b2464e4f47698480df3b0ea373354979dbd",
+      "git_blob": "178e47acc1f35b21bda334345f71e95e784481d3",
+      "normal_create": false,
+      "reused_fixed_git_blob": true,
+      "normal_fullfetch": true,
+      "local_exact": false,
+      "proof": "normal full Git fetch identity verified; source copy only, zero extra audit credit"
+    },
+    {
+      "filename": "context/scripts/hepta-hnmf.py",
+      "bytes": 22448,
+      "sha256": "e3788e6525eb08b8fc9e8dca39597d5f9cee12d54dde0924956cfda3ff6fee79",
+      "git_blob": "705dd54756cb18bb45a7cee39ee6a8d28106cb24",
+      "normal_create": false,
+      "reused_fixed_git_blob": true,
+      "normal_fullfetch": true,
+      "local_exact": false,
+      "proof": "normal full Git fetch identity verified; source copy only, zero extra audit credit"
+    }
+  ],
+  "payload_count": 33,
+  "payload_bytes": 355869,
+  "targets": {
+    "name": "TARGETS.json",
+    "bytes": 1772,
+    "sha256": "20949ed2bf7c8ae76c2bb0650790e6fa0f270937856fd3eec9fe30cbef0942c2",
+    "git_blob": "066e9587158d65cbc2927d0f29587fe0f67c0473",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "local_exact": false
+  },
+  "report": {
+    "name": "REVIEW_ZH.md",
+    "bytes": 6749,
+    "sha256": "7ab34de008c7370607d2c30601e63130f390e2bcf04bf9448797056c9a0a63fa",
+    "git_blob": "601a05606f55da1f3e184d384224958831cecde7",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "local_exact": false
+  },
+  "patch": {
+    "name": "PATCH.diff",
+    "bytes": 18494,
+    "sha256": "1d30e1867f2b103acd90d31a8c776a2dab567fce6b3cdcbbb75ca9eb968a458e",
+    "git_blob": "f0c490c5389b0b8a2a6de1358b788c653bcfa55d",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "local_exact": false
+  },
+  "gate": {
+    "name": "GATE.json",
+    "bytes": 5477,
+    "sha256": "fbda56445e67e5ebd0c6f7f77949f582b9f018046b3e1dc26bf8b510d3085c49",
+    "git_blob": "b16fbc16daa60fe599dc9279951077395dcd0c52",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "local_exact": false
+  },
+  "consumer_scope": {
+    "name": "CONSUMER_SCOPE_ZH.md",
+    "bytes": 2027,
+    "sha256": "4165e89dca459e8422e75bf34f0758e5c843e03af424e9434b3b8e4271769c41",
+    "git_blob": "12416dcf99d10b56e95d3b850376e605439ce8d4",
+    "normal_create": true,
+    "normal_fullfetch": true,
+    "local_exact": false
+  },
+  "new_test_count": 5,
+  "unchanged_existing_test_count": 14,
+  "patch_stats": {
+    "targets": 2,
+    "hunks": 10,
+    "added_lines": 393,
+    "removed_lines": 7
+  },
+  "source_postimages": [
+    {
+      "path": "qualification/hnmf-reference/src/lib.rs",
+      "bytes": 74051,
+      "sha256": "acb81cb2b0a1af1ef8c56967d9c81138b820e138a51f19cc5f6ee0142c42b984",
+      "git_blob": "bb5d0b7b54ff3c3940ac4f99075ca3fd5926dd52"
+    },
+    {
+      "path": "qualification/hnmf-reference/src/generation_delta_tests.rs",
+      "bytes": 13429,
+      "sha256": "2984c8c21d4a2b7040bd65e5163c728701df20eead022dc5157aa1ee712513bb",
+      "git_blob": "0c4c91396fe7b5c8fd5ef2f64772f1f39b1e73e0",
+      "lines": 374
+    }
+  ],
+  "metadata_execution": {
+    "scope": "author pure JavaScript text/byte checking only, no project import/AST/source execution",
+    "v1_source": {
+      "name": "SOURCE_TEXT_CHECK.js",
+      "bytes": 5968,
+      "sha256": "06d15ff2bd14457a7ff54d53a38968a2f9da0bfbd0d241466bbbd604909ef681",
+      "git_blob": "b2cb1ff17d7a31d06bb02bf4d13c2c1ebd931e2e",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    "v1_failure": {
+      "name": "SOURCE_TEXT_CHECK_V1_FAILURE.actual.json",
+      "bytes": 233,
+      "sha256": "99ce673f32425943be4ab1d82103ceb5b2935f645b9000881099ace6007f6190",
+      "git_blob": "6b43c1090fcc5a487768a90fd2e813394f5a5575",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    "v2_source": {
+      "name": "SOURCE_TEXT_CHECK_V2.js",
+      "bytes": 5971,
+      "sha256": "058ab070a9f2b5b3663d634c13e318224449291c1f88a40abb2e72650fad1ca4",
+      "git_blob": "ce7b86ea8f61f7146d5c92f49b50722c457d8507",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    "input": {
+      "name": "SOURCE_TEXT_INPUT.json",
+      "bytes": 4264,
+      "sha256": "875f38e5a26260cab61af2004bc034cd9d7d843e75002e39ed9931d97dfe765a",
+      "git_blob": "3882b459cdea9cf5c32773a5ab403a9d0a094a54",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    "v2_result": {
+      "name": "SOURCE_TEXT_CHECK_V2.actual.json",
+      "bytes": 761,
+      "sha256": "7a06f6d3f7642423866e69fa7f26b049c03f6146a7f64feb1b0c0526e72e953b",
+      "git_blob": "0333d5e687c4a6b90c7b1b5d7b3361c335402118",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    "checks": 629,
+    "normal": true,
+    "source_test_or_patch_changes_after_metadata_failure": false
+  },
+  "dependencies_changed": false,
+  "authority_flags_changed": false,
+  "original_scope": "standalone HNMF algorithm reference only; no production model wiring added",
+  "normal_git_evidence": "All payloads have complete normal Git full-fetch identity; newly authored payloads additionally normal create then complete fetch exact equality. Existing fixed-source blobs are explicitly reused, not claimed newly created.",
+  "optional_peer_status": "Requested from T; no independent result received at delivery freeze, no pass claimed.",
+  "additional_whole_repo_audit_credit": 0,
+  "formal_fixed_paths": 1793,
+  "formal_DD25_snapshot_paths": 1795,
+  "candidate_audit_batch53_delivery": "900852865b4f7dd0f23ad0df69f634cef395f1bd",
+  "next_scope_batch54": "9164cb490a7117c7494e1d2eef5290b63cfc296c",
+  "history_preserved": [
+    "B52 original fixed source/findings unchanged",
+    "B53 frozen delivery unchanged",
+    "metadata v1 whitespace-parser failure retained",
+    "source candidates not modified after metadata parser failure",
+    "all previous science failures/UNKNOWN remain outside this static task"
+  ],
+  "science_execution": 0,
+  "project_execution": 0,
+  "tests_executed": 0,
+  "H_calls": 0,
+  "processes_started": 0,
+  "AST_or_imports": 0,
+  "refs_changed": 0,
+  "whole_repository_audit_complete": false
+}

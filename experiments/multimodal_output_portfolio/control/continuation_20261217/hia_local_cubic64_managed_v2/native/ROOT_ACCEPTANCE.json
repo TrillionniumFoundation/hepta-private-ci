@@ -1,0 +1,125 @@
+{
+  "schema": "ROOT-HIA-current-NDU-cubic64-native-acceptance.v1",
+  "status": "FIXED_18_CASE_VM_NATIVE_PARITY_PASSED",
+  "context": {
+    "id": "ctx-276cd69d1704438db733e0528eee1330",
+    "sha256": "06f0916367cdb291ffe440d5aa363d1501bb17b9b526e71d2cba4ff83626c645"
+  },
+  "preparation": {
+    "original_failed_job": "1a298cb0d66-d253-3af0",
+    "corrected_job": "1a298dd92b0-d253-3c67",
+    "reference_receipt": "02db56992e4e9273d48fe1d7400eeeef8994621c",
+    "source": "7d5e0b2e2a16b7ed9b4eebad76d77743d9539dbb",
+    "reference_cases": 18,
+    "reference_comparisons": 288,
+    "saved_local_records": 3
+  },
+  "core": {
+    "source": "b30078348c9d168a693dba1440457c2f2a08f727",
+    "canonical": "8d0c193471a0d970f3e1b09e25113f7341f2657e",
+    "canonical_sha256": "d0b44b91e5ad53507108e8d2ee9d5cad194e47ad9c4ed1e93ad4b9b9c9e4582c",
+    "JSON_value_equal": true
+  },
+  "native": {
+    "artifact": {
+      "id": "a-8000b7dbb96546238ec4019bb25e8de0",
+      "sha256": "b00f4ee7d7394a435cbe5ad0bbe834f07c356ad6a87d393f54d32aad500e4bfa",
+      "uri": "hia://artifacts/553a01aea87240f79fdb4f50d8c89ebb"
+    },
+    "bytes": 21912,
+    "machine_text_bytes": 9611,
+    "frame_bytes": 2400,
+    "object_artifact": {
+      "id": "a-0a57ba61cdcc415ba76adef659c3a0d4",
+      "sha256": "7c018f4602a8cd295b84df5691a787a2abe6e92acf35989ccdf78bea59cf4f09",
+      "uri": "hia://artifacts/0817320b8e7f41fea1889f6bd64603b6"
+    },
+    "object_bytes": 10400,
+    "target": "x86_64-unknown-linux-gnu",
+    "codegen": "hia-direct",
+    "LLVM": false,
+    "external_assembler": false,
+    "external_linker": "GNU ld 2.42; exact identity in BUILD.json"
+  },
+  "verification": {
+    "Core_admission": "proved in installed checker scope",
+    "encoding_check": "proved as same-implementation complete reemission",
+    "independent_universal_semantic_refinement": false
+  },
+  "execution": {
+    "job": "1a298e856b5-d253-3d3b",
+    "authoritative_status": {
+      "at_unix_ms": 1797861697226,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a298e856b5-d253-3d3b",
+      "launch_nonce": "6afdc338bfe7bbae04ee805a2800ffd4",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1775,
+          "stored": 1775
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "cases": 18,
+    "ROOT_returned_value_comparisons": 72,
+    "VM_calls": 36,
+    "native_calls": 36,
+    "repetitions": 1,
+    "warmup": 0,
+    "all_expected_equal": true,
+    "source_formula": "F(u)=9u/8+u^3/64; CE=mean-var/4",
+    "input_domain": "unsigned p,a,b in [0,65536]",
+    "saved_local_usage": "host exact 18-leaf CE, one RNE RHS, then native inverse only",
+    "same_artifact_in_both_roles": true,
+    "outcome": "unchanged",
+    "adopted": false
+  },
+  "cost": {
+    "full_ledger": "10994d632f25e0ce238601175f27810686b9401f",
+    "bytes": 439424,
+    "all_pages": 7,
+    "entries_total": 1981,
+    "context_attributed_tool_entries": 4,
+    "context_tool_wall_ns_before_evaluation": "1113810616",
+    "native_child_wall_ns": "177545727",
+    "evaluation_wall_ns_through_report": "2452364133",
+    "full_search_cost_complete": false,
+    "external_costs_complete": false,
+    "unattributed_service_history_preserved": true,
+    "net_optimization_benefit_proved": false
+  },
+  "scope": {
+    "finite_functional_component_gate_closed": true,
+    "full_multimodal_training": false,
+    "raw_encoder_training": false,
+    "thetaF": null,
+    "whole_language_soundness_proved": false,
+    "global_model_optimum_proved": false
+  },
+  "all_blockers_closed": false
+}

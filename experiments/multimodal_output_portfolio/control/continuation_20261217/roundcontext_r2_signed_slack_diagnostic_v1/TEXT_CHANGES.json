@@ -1,0 +1,242 @@
+{
+  "schema": "roundcontext-r2-reservation-source-text-changes.v1",
+  "parent_source": {
+    "git_blob": "35c0fa86e376514bc2a7346779bad8f81e31c5be",
+    "bytes": 30330,
+    "sha256": "a49ab62d02222a947cb3d6c885152ad024f603a63e3a566f4fe355fb0da45a0f"
+  },
+  "current_source": {
+    "file": "diagnose_round_context_r2.js",
+    "git_blob": "0d0091f75446197239dfaae303b7e5d725f8b458",
+    "bytes": 37357,
+    "sha256": "5a99db19a2a6496665ccc3aed2387fcd2ff6445fe5a00eb7a5a74836b6fb6d62"
+  },
+  "changes": [
+    {
+      "old": "function runReservationDiagnosis(spec, files) {",
+      "new": "function runRoundContextReservationDiagnosis(spec, files) {"
+    },
+    {
+      "old": "return runReservationDiagnosis;",
+      "new": "return runRoundContextReservationDiagnosis;"
+    },
+    {
+      "old": "spec.schema===\"parent-reservation-288-input-v1\"",
+      "new": "spec.schema===\"roundcontext-r2-reservation-288-input-v1\""
+    },
+    {
+      "old": "spec.anchor_checkpoint===\"d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b\"",
+      "new": "spec.anchor_checkpoint===\"5f668da1e0acc038aedf7448e7403b1078d058147b1d63592de144a984a1df22\""
+    },
+    {
+      "old": "spec.files.length===7&&Object.keys(files).length===7,\"exact seven input files\"",
+      "new": "spec.files.length===10&&Object.keys(files).length===10,\"exact ten input files\""
+    },
+    {
+      "old": "const decision=data[\"TRAIN_DECISION_FROZEN.json\"],root=data[\"ROOT_PARENT_ACCEPTANCE.json\"];",
+      "new": "const decision=data[\"TRAIN_DECISION_FROZEN.json\"],root=data[\"ROOT_PARENT_ACCEPTANCE.json\"];\n      const priorEndpoint=data[\"PARENT_SELECTED_ENDPOINT.json\"];\n      const producer=data[\"PRODUCER_RESULT.json\"],producerManifest=data[\"PRODUCER_MANIFEST.json\"];\n      requireTrue(producer.schema===\"neural-media-full-theta-phase1-joint-F64-round-context.v2\",\"R2 producer schema\");\n      requireTrue(producer.fixed_menu_completed===true&&producer.publication_complete===true&&producer.proposal_completed===true,\"R2 producer complete\");\n      requireTrue(producer.objective_arms_started===0&&producer.thetaF_label===null,\"no objective arms or thetaF\");\n      requireTrue(producerManifest.fixed_menu_completed===true&&producerManifest.publication_complete===true,\"R2 manifest complete\");\n      const manifestMap=new Map();\n      for(const p of producerManifest.files){\n        requireTrue(typeof p.name===\"string\"&&!manifestMap.has(p.name),\"manifest unique path\");\n        requireTrue(Number.isInteger(p.bytes)&&p.bytes>0&&/^[0-9a-f]{64}$/.test(p.sha256),\"manifest entry identity\");\n        manifestMap.set(p.name,p);\n      }\n      const originNames={\n        \"PARENT_EXACT_MODEL_CHECK.json\":\"PARENT_EXACT_MODEL_CHECK.json\",\n        \"CURRENT_ANCHOR_STATUS.json\":\"CURRENT_ANCHOR_STATUS.json\",\n        \"endpoint_lambda_1.json\":\"endpoints/lambda_1.json\",\n        \"endpoint_lambda_1_2.json\":\"endpoints/lambda_1_2.json\",\n        \"endpoint_lambda_1_4.json\":\"endpoints/lambda_1_4.json\",\n        \"TRAIN_DECISION_FROZEN.json\":\"TRAIN_DECISION_FROZEN.json\",\n        \"PRODUCER_RESULT.json\":\"RESULT.json\"};\n      for(const [inputName,manifestName] of Object.entries(originNames)){\n        const pin=inputPins.find(p=>p.file===inputName),orig=manifestMap.get(manifestName);\n        requireTrue(Boolean(orig)&&orig.bytes===pin.bytes&&orig.sha256===pin.sha256,\"manifest binding \"+inputName);\n      }\n      requireTrue(producer.selected_restoration_label===decision.selected_restoration_label&&producer.restoration_status===decision.restoration_status,\"R2 decision/result status\");"
+    },
+    {
+      "old": "requireTrue(root.all_three_endpoints_accepted_as_actual_complete_data===true&&root.root_recomputed_all288_margins_H_S_filter_and_ranking===true,\"existing complete data acceptance\");",
+      "new": "requireTrue(root.all_three_endpoints_accepted_as_actual_complete_data===true&&root.root_recomputed_all288_margins_H_S_filter_and_ranking===true,\"previous round complete data acceptance\");"
+    },
+    {
+      "old": "requireTrue(root.full_checkpoint_words_and_all24_media_trees_reexecuted_by_separate_cold_process===true,\"existing cold provenance\");",
+      "new": "requireTrue(root.full_checkpoint_words_and_all24_media_trees_reexecuted_by_separate_cold_process===true,\"current anchor prior cold provenance\");"
+    },
+    {
+      "old": "const anchorTable=qualityTable(anchor.actual_quality,\"anchor\");",
+      "new": "const anchorTable=qualityTable(anchor.actual_quality,\"anchor\");\n      requireTrue(root.new_partial_anchor.checkpoint.sha256===spec.anchor_checkpoint&&priorEndpoint.checkpoint.sha256===spec.anchor_checkpoint,\"current anchor is prior selected half\");\n      requireTrue(root.new_partial_anchor.original_theta0_sha256===spec.original_theta0,\"prior root original center\");\n      const priorTable=qualityTable(priorEndpoint.quality,\"prior accepted endpoint\");\n      for(let i=0;i<96;i++) {\n        requireTrue(equal(anchorTable.rows[i].quality,priorTable.rows[i].quality)&&equal(anchorTable.rows[i].kappa,priorTable.rows[i].kappa)&&equal(anchorTable.rows[i].q0,priorTable.rows[i].q0),\"new anchor exactly prior endpoint \"+i);\n      }\n      pairEqualsStored(anchorTable.H,root.new_partial_anchor.root_quality_arithmetic.H,\"ROOT prior accepted H\");\n      pairEqualsStored(anchorTable.S,root.new_partial_anchor.root_quality_arithmetic.S,\"ROOT prior accepted S\");\n      requireTrue(anchorTable.original_passes===root.new_partial_anchor.root_quality_arithmetic.original_kappa_passes,\"ROOT prior accepted count\");"
+    },
+    {
+      "old": "if(j===0)baseCounts.set(c,before);else requireTrue(jsonSame(baseCounts.get(c),before),label+\" common parent Hamilton counts\");",
+      "new": "if(j===0)baseCounts.set(c,before);else requireTrue(jsonSame(baseCounts.get(c),before),label+\" common parent Hamilton counts\");\n          requireTrue(jsonSame(before,priorEndpoint.structure.contexts[c].all9_actual_Hamilton16_counts),label+\" before counts equal accepted parent endpoint\");"
+    },
+    {
+      "old": "      requireTrue(root.new_partial_anchor.checkpoint.sha256===spec.menu.checkpoints[1]&&root.new_partial_anchor.previous_anchor_sha256===spec.anchor_checkpoint,\"ROOT accepted half identity\");\n      requireTrue(root.selected_restoration_label===decision.selected_restoration_label&&decision.selected_restoration_label===\"lambda_1_2\",\"original selected label\");\n      const chosen=candidateRecords[1];\n      pairEqualsStored(readPair(chosen.H,\"selected H\"),root.new_partial_anchor.root_quality_arithmetic.H,\"ROOT selected H\");\n      pairEqualsStored(readPair(chosen.S,\"selected S\"),root.new_partial_anchor.root_quality_arithmetic.S,\"ROOT selected S\");\n      requireTrue(chosen.actual_original_kappa_passes===root.new_partial_anchor.root_quality_arithmetic.original_kappa_passes,\"ROOT selected count\");",
+      "new": "      const eligible=candidateRecords.filter(c=>c.original_filter_pass&&c.hard_gates_inherited_from_cold_received_records);\n      requireTrue(jsonSame(eligible.map(c=>c.label),decision.eligible_labels),\"R2 eligible labels\");\n      eligible.sort((x,y)=>{\n        for(const key of [\"H\",\"S\",\"original_norm_squared\"]){\n          const ordering=compare(readPair(x[key],\"ranking \"+key),readPair(y[key],\"ranking \"+key));\n          if(ordering!==0)return ordering;\n        }\n        return LABELS.indexOf(x.label)-LABELS.indexOf(y.label);\n      });\n      const selected=eligible.length?eligible[0].label:null;\n      requireTrue(selected===decision.selected_restoration_label,\"R2 exact selected label including null\");\n      requireTrue(selected===null&&decision.restoration_status===\"NO_ACCEPTED_RESTORATION_DIRECTION\",\"fixed R2 original negative outcome\");\n      requireTrue(spec.menu.focus.law===\"legacy_hamilton16\"&&spec.menu.focus.context===2&&spec.menu.focus.modality===3,\"ROOT predeclared focus coordinate\");"
+    },
+    {
+      "old": "hard_gates_inherited_from_cold_received_records:allHard",
+      "new": "hard_gates_reported_by_complete_producer_records:allHard"
+    },
+    {
+      "old": "c.original_filter_pass&&c.hard_gates_inherited_from_cold_received_records",
+      "new": "c.original_filter_pass&&c.hard_gates_reported_by_complete_producer_records"
+    },
+    {
+      "old": "schema:\"parent-reservation-288-exact-result-v1\",normal:true",
+      "new": "schema:\"roundcontext-r2-reservation-288-exact-result-v1\",normal:true"
+    },
+    {
+      "old": "schema:\"parent-reservation-288-exact-result-v1\",normal:false",
+      "new": "schema:\"roundcontext-r2-reservation-288-exact-result-v1\",normal:false"
+    },
+    {
+      "old": "actual_endpoints_are_parent_round_not_running_RoundContext:true,",
+      "new": "actual_endpoints_are_completed_RoundContext_R2:true,"
+    },
+    {
+      "old": "candidates:candidateRecords,coordinates:rows,group_summaries:groups,observed_common_buffers:empiricalBuffers,structural_records:structureRecords,",
+      "new": "candidates:candidateRecords,coordinates:rows,group_summaries:groups,observed_common_buffers:empiricalBuffers,structural_records:structureRecords,\n        focus:{coordinate:spec.menu.focus,\n          rows:rows.filter(r=>r.law===\"legacy_hamilton16\"&&r.context===2&&r.modality===3),\n          prior_accepted_counts:priorEndpoint.structure.contexts[2].all9_actual_Hamilton16_counts,\n          current_counts:structureRecords.map(s=>({label:s.label,...s.contexts[2]})),\n          all_three_after_count_vectors_equal:structureRecords.every(s=>jsonSame(s.contexts[2].after_Hamilton16_counts,structureRecords[0].contexts[2].after_Hamilton16_counts)),\n          causal_media_probability_split_claimed:false},"
+    },
+    {
+      "old": "actual_quality_and_cold_provenance_inherited_from_fixed_ROOT_receipt:true,",
+      "new": "anchor_cold_provenance_inherited_from_fixed_prior_ROOT_receipt:true,\n          current_quality_from_complete_pinned_producer_rows:true,\n          current_cold_receipt_not_replayed_by_this_arithmetic_program:true,"
+    },
+    {
+      "old": "spec.files.length===10&&Object.keys(files).length===10,\"exact ten input files\"",
+      "new": "spec.files.length===11&&Object.keys(files).length===11,\"exact eleven input files\""
+    },
+    {
+      "old": "const priorEndpoint=data[\"PARENT_SELECTED_ENDPOINT.json\"];",
+      "new": "const priorEndpoint=data[\"PARENT_SELECTED_ENDPOINT.json\"],currentRoot=data[\"ROOT_R2_ACCEPTANCE.json\"];\n      requireTrue(currentRoot.schema===\"ROOT-RoundContext-round2-complete-negative-reception.v1\",\"R2 ROOT schema\");\n      requireTrue(currentRoot.status===\"COMPLETE_COLD_AND_ROOT_ARITHMETIC_ALL_R2_CANDIDATES_REJECTED\",\"R2 ROOT complete status\");\n      requireTrue(currentRoot.cold.all_three_complete===true&&currentRoot.cold.complete_archives===24&&currentRoot.cold.all_complete_archive_bytes_equal===true&&currentRoot.cold.full_assessment_endpoint_decision_bytes_equal===true&&currentRoot.cold.quality_positions===288,\"R2 full cold provenance\");\n      requireTrue(currentRoot.root_arithmetic.normal===true&&currentRoot.root_arithmetic.quality_rows_checked===384&&currentRoot.root_arithmetic.all_r2_candidates_rejected===true,\"R2 ROOT exact reception\");\n      requireTrue(currentRoot.retained_checkpoint===spec.anchor_checkpoint&&currentRoot.thetaF===null&&currentRoot.original_kappa_or_filter_changes===0&&currentRoot.history_UNKNOWN_reclassified===false,\"R2 retained state and unchanged history\");\n      requireTrue(currentRoot.independent_raw_VJP_Gram_direction_reproof===false,\"R2 reproof boundary\");\n      requireTrue(currentRoot.retained_previous_ROOT_acceptance===inputPins.find(p=>p.file===\"ROOT_PARENT_ACCEPTANCE.json\").git_blob,\"prior/current ROOT receipts distinct\");\n      for(const [file,p] of [[\"PRODUCER_RESULT.json\",currentRoot.producer.result],[\"PRODUCER_MANIFEST.json\",currentRoot.producer.manifest]]){\n        const own=inputPins.find(x=>x.file===file);\n        requireTrue(own.bytes===p.bytes&&own.sha256===p.sha256&&own.git_blob===p.git_blob,\"R2 ROOT producer pin \"+file);\n      }"
+    },
+    {
+      "old": "requireTrue(producer.selected_restoration_label===decision.selected_restoration_label&&producer.restoration_status===decision.restoration_status,\"R2 decision/result status\");",
+      "new": "requireTrue(producer.selected_restoration_label===decision.selected_restoration_label&&producer.restoration_status===decision.restoration_status,\"R2 decision/result status\");\n      for(const p of currentRoot.root_received_full_endpoints){\n        const file=Object.keys(originNames).find(name=>originNames[name]===p.name);\n        const own=inputPins.find(x=>x.file===file);\n        requireTrue(Boolean(own)&&p.full_received===true&&own.bytes===p.bytes&&own.sha256===p.sha256&&own.git_blob===p.git_blob,\"R2 ROOT full row source \"+p.name);\n      }"
+    },
+    {
+      "old": "requireTrue(spec.menu.focus.law===\"legacy_hamilton16\"&&spec.menu.focus.context===2&&spec.menu.focus.modality===3,\"ROOT predeclared focus coordinate\");",
+      "new": "requireTrue(spec.menu.focus.law===\"legacy_hamilton16\"&&spec.menu.focus.context===2&&spec.menu.focus.modality===3,\"ROOT predeclared focus coordinate\");\n      requireTrue(currentRoot.root_arithmetic.candidates.length===3,\"R2 ROOT three arithmetic records\");\n      for(let j=0;j<3;j++){\n        const got=candidateRecords[j],given=currentRoot.root_arithmetic.candidates[j];\n        requireTrue(given.label===got.label&&given.pass===got.actual_original_kappa_passes&&given.filter_pass===got.original_filter_pass,\"R2 ROOT actual count/filter \"+j);\n        pairEqualsStored(readPair(got.H,\"R2 H\"),given.H,\"R2 ROOT H\");\n        pairEqualsStored(readPair(got.S,\"R2 S\"),given.S,\"R2 ROOT S\");\n        pairEqualsStored(readPair(got.original_norm_squared,\"R2 norm\"),given.total_original_radius_squared,\"R2 ROOT norm receipt\");\n        requireTrue(given.changed_Hamilton16_nodes===structureRecords[j].changed_Hamilton_nodes,\"R2 ROOT literal Hamilton changes \"+j);\n      }"
+    },
+    {
+      "old": "current_cold_receipt_not_replayed_by_this_arithmetic_program:true,",
+      "new": "current_cold_provenance_bound_to_separate_complete_ROOT_R2_receipt:true,\n          current_cold_not_reexecuted_by_this_arithmetic_program:true,"
+    },
+    {
+      "old": "Number.isInteger(p.bytes)&&p.bytes>0&&/^[0-9a-f]{64}$/.test(p.sha256)",
+      "new": "Number.isInteger(p.bytes)&&p.bytes>=0&&/^[0-9a-f]{64}$/.test(p.sha256)",
+      "reason": "Read-only preflight found legitimate empty lp_process/stderr.txt; no arithmetic invocation occurred. Allow zero-byte manifest entries while retaining exact hashes."
+    }
+  ],
+  "unexecuted_draft_preserved": {
+    "source": {
+      "file": "diagnose_round_context_r2.js",
+      "git_blob": "b80f32d491755e17a1f97915c0baa64fc9043cc7",
+      "bytes": 37356,
+      "sha256": "189b83397ca8909117262f1f1bd66830462d387f48c440d1719cfafb648eb85b"
+    },
+    "input": {
+      "file": "INPUT.json",
+      "git_blob": "55e8adad0cd7eba284aaa9f4e6a17d7a6188af62",
+      "bytes": 5550,
+      "sha256": "fbc9b06cd51d12e2ec131ec4fdd89ca26fb32bab35948793408155e23a047fcf"
+    },
+    "process": {
+      "file": "PROCESS.json",
+      "git_blob": "116beb2f373921db1fc6276ad60d480f0adcba9d",
+      "bytes": 2786,
+      "sha256": "4248cf0f86b94e8cacf1b1f0961b05e8ca47dbef93a5978137dcd44da0b84c68"
+    }
+  },
+  "reason": "Distinct completed R2 dataset, same 288 algebra; separate prior/current receipt admissions, null selection, prior-Hamilton linkage and ROOT-predeclared legacy c2 video focus.",
+  "pre_execution_correction": "One predicate changed from manifest bytes>0 to bytes>=0, since the complete original manifest contains a legitimate empty stderr file. No numerical rule changed; the earlier draft had no invocation.",
+  "post_execution_source_edits": 0,
+  "model_VJP_Gram_LP_codec_H_ref_calls": 0,
+  "complete_sequential_reconstruction": {
+    "normal": true,
+    "hunks": 24,
+    "old_source_sha256": "a49ab62d02222a947cb3d6c885152ad024f603a63e3a566f4fe355fb0da45a0f",
+    "new_source_sha256": "5a99db19a2a6496665ccc3aed2387fcd2ff6445fe5a00eb7a5a74836b6fb6d62",
+    "hunk_matches": [
+      {
+        "hunk": 1,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 2,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 3,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 4,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 5,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 6,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 7,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 8,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 9,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 10,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 11,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 12,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 13,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 14,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 15,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 16,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 17,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 18,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 19,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 20,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 21,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 22,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 23,
+        "matching_old_occurrences": 1
+      },
+      {
+        "hunk": 24,
+        "matching_old_occurrences": 1
+      }
+    ],
+    "execution": "Pure text replacement only; no diagnostic re-invocation"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "roundcontext-r2-focus-tree-extraction.v1",
+  "execute_by": "ROOT_ONLY",
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-roundcontext-r2-focus-tree-extraction-v1",
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-roundcontext-r2-focus-tree-extraction-v1/actual_one",
+  "source": {
+    "file": "extract_context2_trees.py",
+    "git_blob": "298dcb8aafc6bb6db76d24fcc127d13215639767",
+    "bytes": 16312,
+    "sha256": "7a1afa3c08756e9d2070b631fb0d2a56433e72860855e50630e32625a901c862"
+  },
+  "menu": {
+    "context": 2,
+    "video_id": "P14_03",
+    "labels": [
+      "anchor",
+      "lambda_1",
+      "lambda_1_2",
+      "lambda_1_4"
+    ],
+    "archive_count": 4,
+    "member": "TREE.json",
+    "physical_leaves_per_tree": 73,
+    "modalities_per_leaf": 4,
+    "policy_nodes_per_tree": 9,
+    "new_model_VJP_Gram_LP_codec_calls": 0
+  },
+  "limits": {
+    "work_cpu_seconds": 8,
+    "work_wall_seconds": 15,
+    "publication_cpu_seconds": 10,
+    "publication_wall_seconds": 20,
+    "rlimit_cpu_soft_seconds": 11,
+    "rlimit_cpu_hard_seconds": 12,
+    "max_total_read_bytes": 8388608,
+    "max_archive_bytes": 2097152,
+    "max_tree_bytes": 2097152,
+    "max_total_output_bytes": 8388608
+  },
+  "archives": [
+    {
+      "label": "anchor",
+      "context": 2,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-v1/actual_one/trees/lambda_1_2/train/02.zip",
+      "bytes": 1103654,
+      "sha256": "35521c692177298971c59a3d7ee23fd916447042bd3ba2f546555587651466a3",
+      "checkpoint": "5f668da1e0acc038aedf7448e7403b1078d058147b1d63592de144a984a1df22",
+      "manifest_git": "7e6e07025c69b24b510c81f5fb73ee89bf682d29",
+      "manifest_name": "trees/lambda_1_2/train/02.zip"
+    },
+    {
+      "label": "lambda_1",
+      "context": 2,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1/actual_one/trees/lambda_1/train/02.zip",
+      "bytes": 1103741,
+      "sha256": "21620a0b71b5f544a0e64d899bd0a3a943fe636192584fb67e5863e7ca58974d",
+      "checkpoint": "9c66a293b2997b84596f0d8d35bbeaf79f0ec39363cd63e9bcc500bbd5617799",
+      "manifest_git": "ee89c8273b0275fbfdd43df6b791446044627f88",
+      "manifest_name": "trees/lambda_1/train/02.zip"
+    },
+    {
+      "label": "lambda_1_2",
+      "context": 2,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1/actual_one/trees/lambda_1_2/train/02.zip",
+      "bytes": 1103763,
+      "sha256": "df56acc67a7ecc0796bf59d0d4b3e7052b959699e88ebec4a4bac02f36049d47",
+      "checkpoint": "22e1b722bad1ee5cd43059576246ebd0b799bdc29c1d76701eb65890ae75f521",
+      "manifest_git": "ee89c8273b0275fbfdd43df6b791446044627f88",
+      "manifest_name": "trees/lambda_1_2/train/02.zip"
+    },
+    {
+      "label": "lambda_1_4",
+      "context": 2,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1/actual_one/trees/lambda_1_4/train/02.zip",
+      "bytes": 1103671,
+      "sha256": "1e444538d03de021171f06b945899896adb36a2bb94adcd13695e4ffc8550671",
+      "checkpoint": "2e3e68c34fcec5ce72dd3e0da6ecee24ef37a3d357d9039e813750025cb8a477",
+      "manifest_git": "ee89c8273b0275fbfdd43df6b791446044627f88",
+      "manifest_name": "trees/lambda_1_4/train/02.zip"
+    }
+  ],
+  "provenance_not_opened_by_program": {
+    "original_theta0": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+    "retained_anchor": "5f668da1e0acc038aedf7448e7403b1078d058147b1d63592de144a984a1df22",
+    "parent_manifest": {
+      "file": "PARENT_MANIFEST.json",
+      "git_blob": "7e6e07025c69b24b510c81f5fb73ee89bf682d29",
+      "bytes": 17196,
+      "sha256": "681aa78182ffce7b005824944c001616a714adfb0b67df7c7f7f58d5e7553013"
+    },
+    "r2_manifest": {
+      "file": "PRODUCER_MANIFEST.json",
+      "git_blob": "ee89c8273b0275fbfdd43df6b791446044627f88",
+      "bytes": 17326,
+      "sha256": "1a73012cd76ce3be192dff09108c64c0887c855b9c015e12216e1c0d6964a61d"
+    },
+    "r2_root_acceptance": {
+      "file": "ROOT_R2_ACCEPTANCE.json",
+      "git_blob": "657646740977280314a49d2e1c07ccd8d233c18a",
+      "bytes": 10860,
+      "sha256": "d5d97ccf3af920c2229b8387f83dd31601e5f90012171c979580489410d4f60d"
+    },
+    "round_input": {
+      "file": "ROUND_INPUT.json",
+      "git_blob": "29d8b3fc1eaf8bc5465603af24eeb03904cb918d",
+      "bytes": 36048,
+      "sha256": "bfb1169aa8677967dd8d47b8d23f8be0ad9773f104aa0b9fe38174015e7db592"
+    },
+    "r2_diagnostic_delivery": {
+      "file": "DELIVERY.json",
+      "git_blob": "85c30907eb92d4ef6f494497d55663b641aa9ba1",
+      "bytes": 5081,
+      "sha256": "4f8307aa45d32417166e37c27c22ae315a0211a2a1ce3c19e22419d98bc4dc29"
+    },
+    "r2_diagnostic_result": {
+      "file": "RESULT.json",
+      "git_blob": "59c11984c56c5c7fce32db992f5faccd224748a3",
+      "bytes": 1562281,
+      "sha256": "3493851c6578f7e9103a4d2d7c0ae12435150220d876de9222fea8af0c77fe22"
+    }
+  },
+  "assertion_scope": "Copies original TREE bytes only. Source inspection established available policy words/probability records and payload-quality links; actual output sizes and hashes await ROOT execution.",
+  "output_files_on_normal": [
+    "anchor_TREE.json",
+    "lambda_1_TREE.json",
+    "lambda_1_2_TREE.json",
+    "lambda_1_4_TREE.json",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "output_files_on_failure": "Only actually completed member copies and FAILURE.json if publication resources remain; original exit remains nonzero.",
+  "prior_negative_preserved": true
+}

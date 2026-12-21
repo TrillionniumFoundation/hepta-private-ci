@@ -1,0 +1,132 @@
+{
+  "schema": "roundcontext-r2-context2-content-routing-and-cells.v1",
+  "normal": false,
+  "status": "INCOMPLETE_FIXED_DIAGNOSTIC",
+  "error": "Error: ADMISSION_OR_IDENTITY: fixed same context input/target bytes\n    at requireTrue (eval at <anonymous> (exec_main.mjs:9:11), <anonymous>:48:21)\n    at runContext2Breakdown (eval at <anonymous> (exec_main.mjs:9:11), <anonymous>:391:16)\n    at exec_main.mjs:10:11",
+  "input_pins": [
+    {
+      "file": "anchor_TREE.json",
+      "git_blob": "f6cebae7a7621c6223084c332803e23e9d4abcc3",
+      "bytes": 108774,
+      "sha256": "1e2d6229592ff35de2af8942246b389b4af24a7a23eb4599b8546efc67842c2f"
+    },
+    {
+      "file": "lambda_1_TREE.json",
+      "git_blob": "f96ae6b659d5867bbd01e067043450178fe52007",
+      "bytes": 108833,
+      "sha256": "afab46f5ae066e361c8c6c27b77ffcbe45bc34c76b5ef20b6b1adc42fba05cf4"
+    },
+    {
+      "file": "lambda_1_2_TREE.json",
+      "git_blob": "f47aef0f5e17f0567f2f0fa26cac689e5cc9da55",
+      "bytes": 108853,
+      "sha256": "66e76815484c4c6e47243a9f1813552c039f5a9f4314722643e186911f650f47"
+    },
+    {
+      "file": "lambda_1_4_TREE.json",
+      "git_blob": "385dd998dde2973a0ec4fbdb17c353b69b339c95",
+      "bytes": 108777,
+      "sha256": "e213e88f2a6232feb32d282bf72862401eb695eddbde7c1b87f93724ebe4f289"
+    },
+    {
+      "file": "EXTRACTION_RESULT.json",
+      "git_blob": "85e43d6ef30edc81c2166667c2aa25ea00eba5ab",
+      "bytes": 4225,
+      "sha256": "1b33ee8d7df521b01d1108125b158216ec580e1e0692a45ebc4661064416d151"
+    },
+    {
+      "file": "EXTRACTION_MANIFEST.json",
+      "git_blob": "aa8039118c6b5f637c582ad459d380a296d84585",
+      "bytes": 708,
+      "sha256": "a7b14a9f3fbb8f6123f97ab0fb613c893813294acf648839c7e13a331e5cfabd"
+    },
+    {
+      "file": "ROOT_EXTRACTION_ACCEPTANCE.json",
+      "git_blob": "8e7541b235ea2637153f72903381eb731bb6db51",
+      "bytes": 1615,
+      "sha256": "9e58b55975049fc1f2f00b6d9eae86eb07995341c56a7d206cd1d4e4f79de4bc"
+    },
+    {
+      "file": "R2_MODEL.json",
+      "git_blob": "5595dea8fcad9c1db33c9e02560835c29d7df3b8",
+      "bytes": 16629,
+      "sha256": "c169ff8dbadebc447ba02012b88b8e0e6a05332c354f89b6ffd34818d9f4873a",
+      "original_logical_name": "PARENT_EXACT_MODEL_CHECK.json"
+    },
+    {
+      "file": "ANCHOR_ENDPOINT.json",
+      "git_blob": "5b78a82b664550deb372877476cc7ecc62c4ece8",
+      "bytes": 193858,
+      "sha256": "eac2642a1a245085c3741f30ac85ef37dd0e203c6863b1d15878b9445078f2f6",
+      "original_logical_name": "PARENT_SELECTED_ENDPOINT.json"
+    },
+    {
+      "file": "R2_FULL_ENDPOINT.json",
+      "git_blob": "7201513779f49682970fea44fcfff04d22e379bb",
+      "bytes": 194852,
+      "sha256": "2611e6d7d51d90686f6e82e566510a20a6ed3c055b4a4fc15184c0d1db05ea58",
+      "original_logical_name": "endpoint_lambda_1.json"
+    },
+    {
+      "file": "R2_HALF_ENDPOINT.json",
+      "git_blob": "fc54e7dc14adc8db0ea874b1f5156fed8b698d20",
+      "bytes": 196032,
+      "sha256": "e133a205f8690c1f446c16956f00cf48f36f3a9f74c59f1899c755f43dc2aeef",
+      "original_logical_name": "endpoint_lambda_1_2.json"
+    },
+    {
+      "file": "R2_QUARTER_ENDPOINT.json",
+      "git_blob": "aa8ce35e815eb3224669f053c03a95de806896d7",
+      "bytes": 193008,
+      "sha256": "3109c64a72524b0ab7b9ef09ee43643e1681a37585590db53c1227efa3d58c9d",
+      "original_logical_name": "endpoint_lambda_1_4.json"
+    },
+    {
+      "file": "ROOT_R2_ACCEPTANCE.json",
+      "git_blob": "657646740977280314a49d2e1c07ccd8d233c18a",
+      "bytes": 10860,
+      "sha256": "d5d97ccf3af920c2229b8387f83dd31601e5f90012171c979580489410d4f60d",
+      "original_logical_name": "ROOT_R2_ACCEPTANCE.json"
+    }
+  ],
+  "counts": {
+    "checks": 9655,
+    "rational_products": 1218,
+    "rational_additions": 1626,
+    "rational_comparisons": 1205,
+    "rational_parses": 242,
+    "bigint_products": 9724,
+    "gcd_steps": 90334,
+    "maximum_integer_bits": 131,
+    "input_bytes": 1247024,
+    "completed_coordinates": 0,
+    "raw_F32_words": 90,
+    "policy_nodes": 18,
+    "physical_leaf_tables": 6,
+    "leaf_contribution_rows": 0,
+    "pair_remainder_gaps": 180,
+    "candidate_node_comparisons": 0
+  },
+  "limits": {
+    "max_wall_ms": 20000,
+    "max_checks": 250000,
+    "max_rational_products": 50000,
+    "max_rational_additions": 200000,
+    "max_rational_comparisons": 200000,
+    "max_bigint_products": 2000000,
+    "max_gcd_steps": 20000000,
+    "max_integer_bits": 32768,
+    "max_input_bytes": 8388608,
+    "max_input_file_bytes": 2097152,
+    "max_output_bytes": 8388608
+  },
+  "wall_ms": 1026,
+  "completed_coordinate_summaries": [],
+  "completed_policy_nodes": 9,
+  "completed_cell_comparisons": 0,
+  "original_R2_all_candidates_rejected": true,
+  "retained_checkpoint": "5f668da1e0acc038aedf7448e7403b1078d058147b1d63592de144a984a1df22",
+  "thetaF": null,
+  "new_model_codec_solver_calls": 0,
+  "complete_result_claimed": false
+}

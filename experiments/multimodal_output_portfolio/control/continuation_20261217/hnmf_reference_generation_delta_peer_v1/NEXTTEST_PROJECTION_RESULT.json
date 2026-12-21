@@ -1,0 +1,71 @@
+{
+  "schema": "f52-independent-static-nextest-projection-check.v1",
+  "normal": true,
+  "checks": 67,
+  "original_config": {
+    "bytes": 5681,
+    "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+    "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138"
+  },
+  "projected_config": {
+    "bytes": 2611,
+    "sha256": "6035f7c9db0d3418f3eaa34377c6dd7793d24d5b302e6b9902c94c44ab0c9372",
+    "git_blob": "114e7fc2df83e6c48ce98f3759cd25c2b649cc88"
+  },
+  "reference_lock": {
+    "bytes": 5117,
+    "sha256": "8557470dd0e1e6c68b52ce54835b754beca16e00a2f0b20098e48c06530422ac",
+    "git_blob": "0bca7785bf1abdbf3f9011f8d7ab411a6119ee64"
+  },
+  "removed_positive_absent_package_conjunctions": [
+    {
+      "package": "codex-app-server-protocol",
+      "filter": "filter = 'package(codex-app-server-protocol) & (test(typescript_schema_fixtures_match_generated) | test(json_schema_fixtures_match_generated) | test(generate_ts_with_experimental_api_retains_experimental_entries) | test(generated_ts_optional_nullable_fields_only_in_params) | test(generate_json_filters_experimental_fields_and_methods))'"
+    },
+    {
+      "package": "codex-app-server",
+      "filter": "filter = 'package(codex-app-server) & kind(test)'"
+    },
+    {
+      "package": "codex-app-server",
+      "filter": "filter = 'package(codex-app-server) & kind(test)'"
+    },
+    {
+      "package": "codex-core",
+      "filter": "filter = 'package(codex-core) & kind(test) & test(apply_patch_cli)'"
+    },
+    {
+      "package": "codex-windows-sandbox",
+      "filter": "filter = 'package(codex-windows-sandbox) & test(legacy_)'"
+    },
+    {
+      "package": "codex-hepta-learning-ledger",
+      "filter": "filter = 'package(codex-hepta-learning-ledger) & test(history_exceeds_v1_record_capacity_without_resetting_chain_or_limits)'"
+    },
+    {
+      "package": "codex-hepta-learning-ledger",
+      "filter": "filter = 'package(codex-hepta-learning-ledger) & test(signed_product_history_curve_append_lookup_reopen_and_exact_retry)'"
+    },
+    {
+      "package": "codex-hepta-operations",
+      "filter": "filter = 'package(codex-hepta-operations) & test(growing_history_keeps_early_identity_and_domain_count_after_restart)'"
+    },
+    {
+      "package": "codex-hepta-supervisor",
+      "filter": "filter = 'package(codex-hepta-supervisor) & test(qualifies_256_instances_fault_waves_and_global_lock_hol)'"
+    },
+    {
+      "package": "codex-hepta-supervisor",
+      "filter": "filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'"
+    }
+  ],
+  "generic_overrides_retained": 4,
+  "all_non_removed_bytes_exact": true,
+  "original_default_deadline": "30s x terminate-after 2",
+  "original_default_retries": 1,
+  "source_or_test_changes": 0,
+  "test_filter_added": false,
+  "project_H_Rust_execution": false,
+  "original_gate_failure_executed": false,
+  "note": "Confirms the exact static leaf projection, not nextest execution. ROOT must retain actual preflight/compile/list/run outcomes."
+}

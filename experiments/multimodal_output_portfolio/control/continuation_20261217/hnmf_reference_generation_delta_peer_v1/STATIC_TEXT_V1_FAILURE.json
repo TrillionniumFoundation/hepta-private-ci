@@ -1,0 +1,13 @@
+{
+  "schema": "f52-independent-static-text-check-failure.v1",
+  "normal": false,
+  "phase": "parse-unified-diff-headers",
+  "error": "old path header",
+  "cause_pending": "The independent text parser expected --- immediately after every diff header; inspect legitimate new-file metadata before revision.",
+  "scope": "No Rust/source/test execution. Candidate bytes unchanged.",
+  "source_git": "bb5d0b7b54ff3c3940ac4f99075ca3fd5926dd52",
+  "test_git": "0c4c91396fe7b5c8fd5ef2f64772f1f39b1e73e0",
+  "patch_git": "f0c490c5389b0b8a2a6de1358b788c653bcfa55d",
+  "record_kind": "Assistant transcription of the exact observed functions.exec failure; no invented tool receipt ID.",
+  "resolved_cause": "The legitimate new file mode 100644 line preceded --- /dev/null. Only the independent text parser was corrected; original candidate and patch stayed identical."
+}

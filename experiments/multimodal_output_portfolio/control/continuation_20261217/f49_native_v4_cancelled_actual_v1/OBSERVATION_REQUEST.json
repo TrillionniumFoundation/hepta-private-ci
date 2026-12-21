@@ -1,0 +1,15 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "import os,json,pathlib,subprocess\nbase=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1\")\nr={\"schema\":\"f49-v4-recovery-observation-v1\",\"paths\":[]}\nfor p in [base/\"f49_native_target_v1\",base/\"f49_native_dependency_build_v4\"/\"RESULT.json\",base/\"f49_native_target_v1\"/\"debug\"/\"codex-execve-wrapper\"]:\n try:\n  s=p.lstat();r[\"paths\"].append({\"path\":str(p),\"present\":True,\"mode\":s.st_mode,\"bytes\":s.st_size,\"nlink\":s.st_nlink})\n except FileNotFoundError:r[\"paths\"].append({\"path\":str(p),\"present\":False})\ns=os.statvfs(base);r[\"free_bytes\"]=s.f_bavail*s.f_frsize\np=subprocess.run([\"/usr/bin/systemctl\",\"--user\",\"show\",\"hepta-runtime-job-1a298ac45ac-d253-38da\",\"--property=ActiveState,SubState,MainPID,ControlGroup,Result\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=10)\nr[\"unit\"]={\"returncode\":p.returncode,\"stdout\":p.stdout.decode(),\"stderr\":p.stderr.decode()}\nprint(json.dumps(r,sort_keys=True))\n"
+  ],
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 67108864,
+  "nice": 15,
+  "timeout_seconds": 30,
+  "idempotency_key": "hepta-ndu-f49-v4-recovery-filesystem-unit-observation-v1"
+}

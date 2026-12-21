@@ -1,0 +1,166 @@
+{
+  "schema": "hia-current-profile-real-local-inverse-menu.v1",
+  "checkpoint_role": "historical normally received partial d082, not current best, not thetaF",
+  "checkpoint_sha256": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+  "label": "lambda_1_2",
+  "original_job_id": "1a297365ad5-d253-2838",
+  "normal_receiver_job_id": "1a29752be77-d253-29ad",
+  "root_normal": {
+    "bytes": 6812,
+    "sha256": "6a7b710f384486e47e19507262d75c65e2f9cc365639d0bece9435b13f15b785",
+    "git_blob": "42e44bf0795ce7676421c8d5e733faa2bffb031a"
+  },
+  "receiver_input": {
+    "bytes": 18725,
+    "sha256": "e1b40c727ee007483c9110b2b1325257672a026e3afa3825ea57cceec0495f6d",
+    "git_blob": "d990dd7e294ff6f1254d36f19fc1417e7d0f3b10"
+  },
+  "producer_manifest": {
+    "bytes": 15887,
+    "sha256": "eb2b55e45439a989558cae4a66b6502ac8460db44192f4ff58e82f2f436c17f0",
+    "git_blob": "2be88623376e58fc8d0260402ff728e26cc74b46"
+  },
+  "assessment": {
+    "bytes": 1254532,
+    "sha256": "826094fea13724d208c3c8ac49bb0ab89b9ae860c54383a03a34832397e4aa4a",
+    "git_blob": "597b3e1505a583a5c0638d0ac4e23f4a35e1c091"
+  },
+  "assessment_manifest_name": "assessments/lambda_1_2-train.json",
+  "checkpoint_manifest_name": "checkpoints/lambda_1_2.f32le",
+  "checkpoint_bytes": 3308492,
+  "profile": "implicit_cubic_q8over9",
+  "alpha": [
+    "1",
+    "4"
+  ],
+  "linear": [
+    "9",
+    "8"
+  ],
+  "cubic": [
+    "1",
+    "64"
+  ],
+  "original_terminal_source": "actual codec net payoff rounded to original Q32",
+  "root_public_class_index": 0,
+  "root_public_sha256": "f4e64ac42ff3bc8b66dfc29010d3469188cfbb8fe3e1e55728df4556d99f9895",
+  "contexts": [
+    0
+  ],
+  "group_index": 0,
+  "group_public_sha256": "8114a6f9aed3c9b16b18952a9fabeaf2f4cc977bba6d36d9737e91097232e85a",
+  "members": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      0,
+      9
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      0,
+      11
+    ],
+    [
+      0,
+      12
+    ],
+    [
+      0,
+      13
+    ],
+    [
+      0,
+      14
+    ],
+    [
+      0,
+      15
+    ],
+    [
+      0,
+      16
+    ],
+    [
+      0,
+      17
+    ],
+    [
+      0,
+      18
+    ]
+  ],
+  "laws": [
+    "continuous_q",
+    "fine64_q",
+    "legacy_hamilton16"
+  ],
+  "local_records": 3,
+  "local_value_words": 54,
+  "local_raw_weight_words": 54,
+  "saved_root_grid_bits": 80,
+  "saved_search_comparisons_per_original": 80,
+  "new_Q80_searches": 0,
+  "native_encoding": "Compute the saved 18-leaf conditional CE exactly on the host; RNE its scalar RHS to m/65536; call native(p=0,a=m,b=m). This invokes only F^-1, with no second risk penalty.",
+  "native_calls": 3,
+  "reference_comparisons_per_record": 16,
+  "bound_on_rhs_RNE_error": [
+    "1",
+    "131072"
+  ],
+  "bound_on_inverse_RNE_error": [
+    "4",
+    "589824"
+  ],
+  "bound_on_native_floor_error_strict": [
+    "1",
+    "65536"
+  ],
+  "combined_abs_error_bound_strict": [
+    "13",
+    "589824"
+  ],
+  "output_after_rhs_RNE_is_not_necessarily_a_lower_bound_for_original_root": true,
+  "fees": "Already subtracted once in the saved Q32 leaf net payoff. The new inverse component subtracts no fee.",
+  "source_scope": "No model, codec, gradient, policy reconstruction, global DAG recomputation, candidate selection, or original gate changes.",
+  "actual_qualification_unchanged": {
+    "original_quality_pass": 79,
+    "total_original_quality_positions": 96,
+    "remaining": 17,
+    "thetaF": null
+  },
+  "prospective_outputs": null
+}

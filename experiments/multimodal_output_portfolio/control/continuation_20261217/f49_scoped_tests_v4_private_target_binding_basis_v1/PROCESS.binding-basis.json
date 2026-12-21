@@ -1,0 +1,129 @@
+{
+  "schema": "f49-v4-private-target-observed-carrier-binding-basis.v1",
+  "state": "PARTIALLY_BOUND_NOT_DISPATCHABLE",
+  "original_request": {
+    "bytes": 5596,
+    "sha256": "d91a0739d109bc4c18bcaabd6b65469887474fb8d78e5b3484f18dedad5bfdbf",
+    "git_blob": "c0b765448729ccfd4c3758ad58e47f3637fb07ad"
+  },
+  "original_stdin": {
+    "bytes": 12429,
+    "sha256": "fdcb6e76c41d04ed59b0b0d17ac42fb2af13336979e9dfb7103b5bbcb9392dd0",
+    "git_blob": "cce538fca23f398f0ab56213b4f43dee36d68db7"
+  },
+  "unchanged_frozen_launcher": {
+    "bytes": 4734,
+    "sha256": "4d1b2ffb935479d12449ac43286624dcf75b5869c29c5c680a04678a84a63fb2",
+    "git_blob": "2baf032a37f73b4c9da64fd9cac61c4cd7d07ee6"
+  },
+  "partial_input": {
+    "bytes": 8152,
+    "sha256": "7999c9ae2e85f7da3f2b68edd83c3875aacdec1699cb5df3a8a07aac3953341e",
+    "git_blob": "b28e88274908a23d86042632b3ab41e9dfb52682"
+  },
+  "observed_request_fields_for_ROOT_adapter": {
+    "allow_detached_fallback": true,
+    "allow_job_network": true,
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,json,pathlib,hashlib,subprocess,stat,time\nos.umask(0o077)\nspec=json.loads(sys.stdin.read(131073))\nassert spec[\"execution_binding_complete\"] is True and len(spec[\"pins\"])==27 and len(spec[\"artifacts\"])==7\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo\")\ntarget=root.parent/\"f49_native_target_v1\"\nassert os.environ.get(\"CARGO_TARGET_DIR\")==str(target) and target.is_dir() and not target.is_symlink()\ndef pin(path):\n p=pathlib.Path(path);s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==spec[\"expected_links\"].get(str(p),1)\n h=hashlib.sha256()\n with p.open(\"rb\") as f:\n  while True:\n   b=f.read(1048576)\n   if not b:break\n   h.update(b)\n t=p.lstat();assert (t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns,t.st_nlink)==(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_nlink)\n return {\"bytes\":s.st_size,\"sha256\":h.hexdigest()}\ndef check(p,row):\n x=pin(p);assert x[\"bytes\"]==row[\"bytes\"] and x[\"sha256\"]==row[\"sha256\"],str(p)\nenv=dict(os.environ,GIT_NO_LAZY_FETCH=\"1\",GIT_OPTIONAL_LOCKS=\"0\")\nr=subprocess.run([\"/usr/bin/git\",\"-C\",str(root),\"rev-parse\",\"HEAD\"],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)\nassert r.returncode==0 and r.stdout.strip()==b\"9b849ab60cb26677831b3fcac409317093e9585e\"\nr=subprocess.run([\"/usr/bin/git\",\"-C\",str(root),\"status\",\"--porcelain=v1\",\"-z\",\"--untracked-files=all\"],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)\nassert r.returncode==0\nstatus=[x.decode() for x in r.stdout.split(b\"\\0\") if x]\nassert {x[3:] for x in status}=={x[\"path\"] for x in spec[\"pins\"]}\nfor row in spec[\"pins\"]:check(root/row[\"path\"],row)\nfor row in spec[\"artifacts\"]:\n check(row[\"path\"],row);assert os.access(row[\"path\"],os.X_OK)\n assert pathlib.Path(row[\"path\"]).is_absolute() and os.path.commonpath((row[\"path\"],str(target)))==str(target)\n for name in (\"CARGO_BIN_EXE_\"+row[\"name\"],\"CARGO_BIN_EXE_\"+row[\"name\"].replace(\"-\",\"_\")):\n  if name in os.environ:assert pathlib.Path(os.environ[name]).resolve()==pathlib.Path(row[\"path\"]).resolve(),name\nfor row in spec[\"v8_pair\"]:\n check(row[\"path\"],row);assert os.environ[row[\"name\"]]==row[\"path\"]\ncheck(spec[\"bwrap_resource\"][\"path\"],spec[\"bwrap_resource\"])\nassert pathlib.Path(spec[\"bwrap_resource\"][\"path\"]).is_absolute() and os.path.commonpath((spec[\"bwrap_resource\"][\"path\"],str(target)))==str(target)\nassert \"CODEX_SKIP_BWRAP_BUILD\" not in os.environ\ncheck(spec[\"module_lock\"][\"path\"],spec[\"module_lock\"])\nassert spec[\"native_build_result\"][\"path\"]==str(root.parent/\"f49_native_dependency_build_v4\"/\"RESULT.json\")\ncheck(spec[\"native_build_result\"][\"path\"],spec[\"native_build_result\"])\ncheck(spec[\"native_build_terminal\"][\"path\"],spec[\"native_build_terminal\"])\nbuilt=json.loads(pathlib.Path(spec[\"native_build_result\"][\"path\"]).read_text())\nterminal=json.loads(pathlib.Path(spec[\"native_build_terminal\"][\"path\"]).read_text())\nassert built[\"schema\"]==\"f49-native-dependency-build-result-v4\" and built[\"normal\"] is True and built[\"exit\"]==0 and built[\"source_pins\"]==spec[\"pins\"]\nassert {a[\"name\"]:(a[\"bytes\"],a[\"sha256\"]) for a in spec[\"artifacts\"]}=={n:(a[\"bytes\"],a[\"sha256\"]) for n,a in built[\"artifacts\"].items()}\nassert terminal[\"job_id\"]==spec[\"native_build_terminal\"][\"job_id\"] and terminal[\"exit_code\"]==0 and terminal[\"output_complete\"] is True and terminal[\"output_durable\"] is True and terminal[\"cancelled\"] is False and terminal[\"timed_out\"] is False\nout=root.parent/\"f49_original_scoped_tests_v4_private_target_v1\"\nout.mkdir(exist_ok=False)\nargv=[\"/home/qian-qi/.cargo/bin/just\",\"test\",\"-p\",\"codex-state\",\"-p\",\"codex-goal-extension\",\"-p\",\"codex-agent-extension\",\"--test-threads=2\"]\nrecord={\"schema\":\"f49-original-scoped-tests-v4-private-target-v1\",\"source_pins\":spec[\"pins\"],\"artifacts\":spec[\"artifacts\"],\"v8_pair\":spec[\"v8_pair\"],\"bwrap_resource\":spec[\"bwrap_resource\"],\"module_lock\":spec[\"module_lock\"],\"native_build_result\":spec[\"native_build_result\"],\"native_build_terminal\":spec[\"native_build_terminal\"],\"argv\":argv,\"test_timeout_retry_skip_unchanged\":True,\"full_selected_crates\":True,\"native_build_job\":terminal[\"job_id\"],\"native_target\":str(target),\"observed_expected_native_links\":spec[\"expected_links\"],\"prior_failures_retained_at_research_commit\":\"f197d4db597cb7681bd2c00b9c78cb6b7c94e765\",\"build_jobs\":os.environ.get(\"CARGO_BUILD_JOBS\"),\"test_threads\":2,\"unix_start\":time.time()}\nwith (out/\"ADMISSION.json\").open(\"x\") as f:json.dump(record,f,sort_keys=True)\nprint(json.dumps({\"schema\":record[\"schema\"],\"admission\":str(out/\"ADMISSION.json\"),\"source_pins\":len(spec[\"pins\"]),\"native_artifacts\":len(spec[\"artifacts\"]),\"argv\":argv,\"timeout_retry_skip_unchanged\":True}),flush=True)\nos.chdir(root/\"codex-rs\")\nos.execv(argv[0],argv)\n"
+    ],
+    "cpu_quota_percent": 400,
+    "cwd": null,
+    "env": {
+      "CARGO_BUILD_JOBS": "1",
+      "CARGO_TARGET_DIR": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f49_native_target_v1",
+      "RUSTY_V8_ARCHIVE": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f46_extension/v8_normal_pair_v1/tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+      "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f46_extension/v8_normal_pair_v1/tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+    },
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "memory_max_bytes": 12884901888,
+    "nice": 15,
+    "timeout_seconds": 7200
+  },
+  "not_a_raw_H_tool_request": true,
+  "worker_observation_context_preserved": {
+    "platform": "linux",
+    "default_cwd": "/home/qian-qi",
+    "terminal_publication_protocol": 1
+  },
+  "original_runtime_fields_not_reusable": {
+    "source_request_job_id": "1a298a2782a-d253-37f6",
+    "field_names": [
+      "job_id",
+      "job_dir",
+      "launch_nonce",
+      "request_digest",
+      "request_fingerprint",
+      "stdin_path",
+      "unit"
+    ],
+    "rule": "Use the original request only as the pinned historical record. ROOT must create a new scoped-test request and must not copy these worker-issued identities."
+  },
+  "current_V4_native_build_job": {
+    "job_id": "1a298ac45ac-d253-38da",
+    "source": "ROOT explicit message; build still in progress at preparation",
+    "terminal_received": false,
+    "result_received": false
+  },
+  "future_scoped_test_job": {
+    "job_id": null,
+    "idempotency_key": null,
+    "owner": "ROOT_ONLY",
+    "must_be_new": true,
+    "do_not_use_native_build_job_as_test_job": true
+  },
+  "fixed_native_names": [
+    "bwrap",
+    "codex",
+    "codex-code-mode-host",
+    "codex-execve-wrapper",
+    "codex-linux-sandbox",
+    "test_stdio_server",
+    "test_streamable_http_server"
+  ],
+  "pending_actual_bindings": [
+    "V4 complete normal RESULT bytes/SHA/Git",
+    "V4 original same-job terminal bytes/SHA/Git and completed-success fields",
+    "Seven complete artifact records from that RESULT and their actual private paths",
+    "bwrap_resource.destination full record",
+    "Actual private artifact/resource nlink map; old shared-target map is not transplanted",
+    "Concrete stdin and new ROOT process request identity after all bindings"
+  ],
+  "payload_fields_already_bound_from_original": [
+    "pins (all 27 complete row objects/order)",
+    "v8_pair (both complete row objects/order)",
+    "module_lock (complete original object)"
+  ],
+  "explicit_request_field_changes": [
+    "args[3]: old launcher text to frozen 2baf032a... source",
+    "env.CARGO_TARGET_DIR: old shared target to current private target"
+  ],
+  "unchanged_outer_settings": {
+    "timeout_seconds": 7200,
+    "memory_max_bytes": 12884901888,
+    "cpu_quota_percent": 400,
+    "nice": 15,
+    "CARGO_BUILD_JOBS": "1",
+    "executable": "/usr/bin/python3",
+    "python_flags": [
+      "-I",
+      "-B",
+      "-c"
+    ],
+    "allow_job_network": true,
+    "allow_detached_fallback": true
+  },
+  "effective_host_environment_snapshot_claimed": false,
+  "execution_binding_complete": false,
+  "execute_by_author": false,
+  "H_calls": 0,
+  "compilation": 0,
+  "tests": 0,
+  "worktree_changes": 0,
+  "ref_mutations": 0,
+  "source_pin_binding_note": "The partial INPUT copies all 27 original row objects, including auxiliary fields. At final binding compare the actual V4 RESULT source_pins as complete objects. If the actual record schema differs, preserve and review that exact difference; do not silently delete metadata or weaken the launcher equality."
+}

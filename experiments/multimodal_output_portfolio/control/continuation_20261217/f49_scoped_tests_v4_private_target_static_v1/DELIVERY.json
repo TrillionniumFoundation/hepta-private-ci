@@ -1,0 +1,134 @@
+{
+  "schema": "f49-scoped-tests-v4-private-target-static-delivery.v1",
+  "name": "f49_scoped_tests_v4_private_target_static_v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "state": "PREPARED_STATIC_ONLY_BLOCKED_ON_ACTUAL_V4_AND_CARRIER_BINDINGS",
+  "author": "torch_finalize_v3",
+  "author_review_not_independent_peer_of_own_candidate": true,
+  "payload_count": 8,
+  "payload_bytes": 35383,
+  "payloads": [
+    {
+      "file": "run_f49_scoped_tests_v4_private.py",
+      "bytes": 4734,
+      "sha256": "4d1b2ffb935479d12449ac43286624dcf75b5869c29c5c680a04678a84a63fb2",
+      "git_blob": "2baf032a37f73b4c9da64fd9cac61c4cd7d07ee6",
+      "normal_create_fullfetch": true
+    },
+    {
+      "file": "PROPOSED_SCOPED_LAUNCHER.patch",
+      "bytes": 4890,
+      "sha256": "d06c0d9313664d2f8a3cd584eae9d4651df2ce1c40725f7986d471e41f95bf0b",
+      "git_blob": "563df60fe0c0aa0778679e57cf90a7b90a603ad3",
+      "normal_create_fullfetch": true
+    },
+    {
+      "file": "SOURCE_RELATION.json",
+      "bytes": 4159,
+      "sha256": "90e42a5ac662032549f70b69f8e3790cd4d5b9980d124ea9c83a8b0eea9fb331",
+      "git_blob": "42d9bef9e9232f8f5bf1c3d35088d667595b8ab0",
+      "normal_create_fullfetch": true
+    },
+    {
+      "file": "INPUT.template.json",
+      "bytes": 809,
+      "sha256": "15a32886cd0d77a4f9b06546d0f5943cb53fbc7bea6684a02fbdf81e1d92659e",
+      "git_blob": "75fbd9d490e9a7aa8c63d4e0fb5fa9910b1e73af",
+      "normal_create_fullfetch": true
+    },
+    {
+      "file": "PROCESS.template.json",
+      "bytes": 6749,
+      "sha256": "98400251419223b72332feed227df11209722f3f99f0ca6affef7eae3076bf04",
+      "git_blob": "f64e4c5dc4b519cfc1da3f729c30efccfc22f7f4",
+      "normal_create_fullfetch": true
+    },
+    {
+      "file": "REVIEW_ZH.md",
+      "bytes": 9139,
+      "sha256": "e4ad53768bc2dc41c0507ee436a834798e918276be34a756855820cadefc12eb",
+      "git_blob": "d53dc6b6f3ca9eb94b11080e8da44f836f4337e9",
+      "normal_create_fullfetch": true
+    },
+    {
+      "file": "READSET.json",
+      "bytes": 3305,
+      "sha256": "5b8cbf0302baf43c25ff256d4934664c3748d9828e031dda1066191e0c4e1de3",
+      "git_blob": "7c20965a95880ad6a954a5de8de3a0e5b57fd7d3",
+      "normal_create_fullfetch": true
+    },
+    {
+      "file": "STATIC_METADATA.json",
+      "bytes": 1598,
+      "sha256": "61c7c6aff369a8549425943fb1d18987ef2e67f20ace3d19d71928355755a5c7",
+      "git_blob": "a351a5b263f5cf3aec296922a93927af8298578c",
+      "normal_create_fullfetch": true
+    }
+  ],
+  "original_launcher": {
+    "bytes": 3775,
+    "sha256": "dd556611af0ec60fbde9893972c9a510c8100a6390044442b033247aeb1d4863",
+    "git_blob": "28ba45bb59adfb80b2d12bd8146507254fa4e92a"
+  },
+  "actual_v4_builder_source": {
+    "bytes": 8070,
+    "sha256": "3c1469bd793c6c10e4a5fa4a54484475f27573098d55b70f26adf9967accb73e",
+    "git_blob": "74d2a985dc35e4f0876a7c3682978724c26e963d"
+  },
+  "changes": {
+    "hunks": 2,
+    "added_lines": 12,
+    "deleted_lines": 4,
+    "preimage_lines": 46,
+    "postimage_lines": 54,
+    "literal_substitutions": 9,
+    "full_forward_reverse_equal": true,
+    "only_binding_namespace_and_private_target_guards": true
+  },
+  "fixed_semantics": {
+    "source_paths": 27,
+    "artifacts": 7,
+    "repository_HEAD": "9b849ab60cb26677831b3fcac409317093e9585e",
+    "test_packages": [
+      "codex-state",
+      "codex-goal-extension",
+      "codex-agent-extension"
+    ],
+    "test_threads": 2,
+    "original_just_argv_unchanged": true,
+    "timeout_retry_skip_filters_features_unchanged": true,
+    "private_target": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f49_native_target_v1",
+    "result_path": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f49_native_dependency_build_v4/RESULT.json",
+    "new_output": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f49_original_scoped_tests_v4_private_target_v1"
+  },
+  "actual_pending": [
+    "V4 complete RESULT and corresponding actual job terminal pins",
+    "Seven actual private artifacts/bwrap resource/current nlink observations",
+    "Original scoped stdin, environment and outer carrier limits or ROOT complete preservation record",
+    "ROOT reviewed concrete INPUT/PROCESS with execution_binding_complete=true"
+  ],
+  "provided_template_dispatchable": false,
+  "source_guard_refuses_incomplete_binding": true,
+  "static_metadata_checks": 43,
+  "complete_semantic_source_reads": 7,
+  "false_credits_excluded": {
+    "actual_build_receipt_accepted": false,
+    "project_tests_run": false,
+    "compilation_passed": false,
+    "H_used": false,
+    "source_import_AST_compile": false,
+    "current_worktree_modified": false,
+    "git_refs_modified": false,
+    "new_local_or_remote_directory_created": false
+  },
+  "history": {
+    "prior_failures_and_UNKNOWN_preserved": true,
+    "original_launcher_and_builder_unchanged": true
+  },
+  "storage": {
+    "normal_create_and_complete_fullfetch": true,
+    "git_only": true,
+    "local_materialization_claimed": false,
+    "branch_reachability_claimed": false
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "f49-v4-v6-exact-source-relation-v1",
+  "base": {
+    "bytes": 8070,
+    "sha256": "3c1469bd793c6c10e4a5fa4a54484475f27573098d55b70f26adf9967accb73e",
+    "git_blob": "74d2a985dc35e4f0876a7c3682978724c26e963d"
+  },
+  "postimage": {
+    "bytes": 10398,
+    "sha256": "aa1465d1dced71826d68d51b1c14d7c8c4ba4db3faf492f65c973b2e12cfbe00",
+    "git_blob": "4ac37b8cbce348f610c5c39ff5556fe4cb456f45"
+  },
+  "patch": {
+    "bytes": 6255,
+    "sha256": "8ebee68a3eb5f4505ebb10be66a0479e3c38ab5a65518da282d78d3a488ff0c5",
+    "git_blob": "919dc63a7dfad82125d25693c0960fe15112634f"
+  },
+  "patch_stats": {
+    "hunks": 4,
+    "additions": 35,
+    "deletions": 5,
+    "old_lines": 112,
+    "new_lines": 142,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "operations": [
+    {
+      "ordinal": 1,
+      "before": "out=task/\"f49_native_dependency_build_v4\";out.mkdir(exist_ok=False)",
+      "after": "out=task/\"f49_native_dependency_build_v6\";out.mkdir(exist_ok=False)"
+    },
+    {
+      "ordinal": 2,
+      "before": "started=time.monotonic();records=[];artifacts={};normal=False;error=None",
+      "after": "started=time.monotonic();records=[];artifacts={};normal=False;error=None;recovery_observation=None"
+    },
+    {
+      "ordinal": 3,
+      "before": "\ntry:\n target=task/\"f49_native_target_v1\"",
+      "after": "\ndef recovery_gate():\n recovery=spec[\"recovery\"]\n assert recovery[\"job_id\"]==\"1a298ac45ac-d253-38da\"\n previous=pathlib.Path(\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs\")/recovery[\"job_id\"]/\"exit.json\"\n a=pin_file(previous)\n assert (a[\"bytes\"],a[\"sha256\"])==(recovery[\"exit\"][\"bytes\"],recovery[\"exit\"][\"sha256\"])\n terminal=json.loads(previous.read_text())\n assert terminal[\"job_id\"]==recovery[\"job_id\"] and terminal[\"launch_nonce\"]==recovery[\"launch_nonce\"] and terminal[\"terminal_publication_protocol\"]==1\n assert terminal[\"exit_code\"]==-15 and terminal[\"cancelled\"] is True and terminal[\"timed_out\"] is False\n assert terminal[\"output_complete\"] is True and terminal[\"output_durable\"] is True\n for stream in (\"stdout\",\"stderr\"):\n  count=recovery[\"logs\"][stream][\"bytes\"]\n  assert terminal[\"log_bytes\"][stream]=={\"seen\":count,\"stored\":count}\n  assert terminal[\"log_errors\"][stream] is None and terminal[\"log_synced\"][stream] is True and terminal[\"log_truncated\"][stream] is False\n observed={}\n for name,path in ((\"v4_result\",task/\"f49_native_dependency_build_v4\"/\"RESULT.json\"),(\"v4_target\",task/\"f49_native_target_v1\"),(\"v4_zsh\",task/\"f49_native_target_v1\"/\"debug\"/\"codex-execve-wrapper\")):\n  try:s=path.lstat()\n  except FileNotFoundError:observed[name]={\"path\":str(path),\"present\":False};continue\n  item={\"path\":str(path),\"present\":True,\"bytes\":s.st_size,\"mode\":oct(stat.S_IMODE(s.st_mode)),\"regular\":stat.S_ISREG(s.st_mode),\"symlink\":stat.S_ISLNK(s.st_mode)}\n  if name==\"v4_result\" and item[\"regular\"] and s.st_size<=8388608:item[\"pin\"]=pin_file(path)\n  observed[name]=item\n report={\"schema\":\"f49-native-build-recovery-preflight-v6\",\"old_exit\":a,\"old_terminal\":terminal,\"observed_paths\":observed,\"cancellation_cause\":None,\"descendant_quiescence_asserted\":False,\"old_artifacts_admitted\":False}\n with (out/\"RECOVERY_PREFLIGHT.json\").open(\"x\") as f:json.dump(report,f,sort_keys=True)\n print(json.dumps(report),flush=True)\n assert not observed[\"v4_result\"][\"present\"],\"V4 RESULT exists; preserve and review before new build\"\n assert not observed[\"v4_target\"][\"present\"] and not observed[\"v4_zsh\"][\"present\"],\"old private target reappeared; preserve and review before fresh build\"\n return report\n\ntry:\n target=task/\"f49_native_build_cache_v6\""
+    },
+    {
+      "ordinal": 4,
+      "before": " assert available>=137438953472,\"insufficient free space for bounded complete Rust build\"\n",
+      "after": " assert available>=137438953472,\"insufficient free space for bounded complete Rust build\"\n recovery_observation=recovery_gate()\n"
+    },
+    {
+      "ordinal": 5,
+      "before": "\"schema\":\"f49-native-dependency-build-start-v4\"",
+      "after": "\"schema\":\"f49-native-dependency-build-start-v6\""
+    },
+    {
+      "ordinal": 6,
+      "before": "\"schema\":\"f49-native-dependency-build-result-v4\"",
+      "after": "\"schema\":\"f49-native-dependency-build-result-v6\""
+    },
+    {
+      "ordinal": 7,
+      "before": "if normal:result[\"bwrap_resource\"]=bwrap_resource",
+      "after": "result[\"recovery_observation\"]=recovery_observation\nif normal:result[\"bwrap_resource\"]=bwrap_resource"
+    }
+  ],
+  "original_durable_stdin": {
+    "bytes": 7831,
+    "sha256": "7bca299383e3c0bdc0bfc0e9f7070af871b443ef7f7321f7311523796083866d",
+    "git_blob": "f20fde9ace66b99d59ec8f326dc6925d5496363e"
+  },
+  "new_input": {
+    "bytes": 10338,
+    "sha256": "4dda93a0e440385d39134ccfb28d02e3d635e59e8607d1c66d13b931c55b93a7",
+    "git_blob": "63e4bd50d64acd84e93df52bb8552a0237bcffc6"
+  },
+  "original_complete_input_objects_preserved": [
+    "pins",
+    "builds",
+    "v8_pair",
+    "module_lock",
+    "prior_terminal"
+  ],
+  "request_changes": [
+    "source at args[3]",
+    "stdin with added recovery object",
+    "CARGO_TARGET_DIR to new exclusive v6 path",
+    "new idempotency_key"
+  ],
+  "resources_and_other_env_unchanged": true
+}

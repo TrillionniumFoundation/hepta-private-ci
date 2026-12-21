@@ -1,0 +1,144 @@
+{
+  "schema": "hia-Q16-reference-preparation-process.v2",
+  "status": "STATIC_ONLY_ROOT_REVIEW_BEFORE_ONE_DATA_PROCESS",
+  "author_executions": 0,
+  "scope": "A standard-library exact-data preparation. It writes a workload with actual reference values but never imports, verifies, compiles, emits or executes HIA. It does not rerun any model or old scientific experiment.",
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-hia-local-cubic64-managed-v2",
+  "source": {
+    "relative": "source/prepare_workload.py",
+    "bytes": 21863,
+    "sha256": "6b30aa983bb2ac4d4838b7928badd90819cce4c0a2f94017b3ce45eae1894a76",
+    "git_blob": "7d5e0b2e2a16b7ed9b4eebad76d77743d9539dbb"
+  },
+  "input": {
+    "relative": "INPUT.json",
+    "bytes": 4596,
+    "sha256": "d0b0c486fe635c1ccd6e0227f0727572584cd1e08e30402c1a7d75864652c0c8",
+    "git_blob": "3c12102c073c0b2f3af439d63ebce4e12a580d05"
+  },
+  "dependencies": {
+    "inputs/CORE.json": {
+      "bytes": 34719,
+      "sha256": "d5b36c8615647af28a97c07f1f0d897be825e4fa466bc9229a4c749ed4c8bdd4",
+      "git_blob": "b30078348c9d168a693dba1440457c2f2a08f727"
+    },
+    "inputs/FIXED_MENU.json": {
+      "bytes": 2112,
+      "sha256": "6436990dc3c364443172c952d9daec9507fdd696b31541dd81bf6a2fb2be147f",
+      "git_blob": "d6f0bcd4477ec60c4dae361d652fe49db58215da"
+    },
+    "inputs/ACTUAL_LOCAL_MENU.json": {
+      "bytes": 3649,
+      "sha256": "edc87dcc2f74279c4b2ab12982fce31f5217c20d68faafd80274799dcb2fcbf1",
+      "git_blob": "2469da9b51e5e55a05fb3a6a98dc979e56800c5a"
+    },
+    "inputs/ASSESSMENT.json": {
+      "bytes": 1254532,
+      "sha256": "826094fea13724d208c3c8ac49bb0ab89b9ae860c54383a03a34832397e4aa4a",
+      "git_blob": "597b3e1505a583a5c0638d0ac4e23f4a35e1c091"
+    },
+    "inputs/ROOT_RECEPTION.json": {
+      "bytes": 6812,
+      "sha256": "6a7b710f384486e47e19507262d75c65e2f9cc365639d0bece9435b13f15b785",
+      "git_blob": "42e44bf0795ce7676421c8d5e733faa2bffb031a"
+    },
+    "inputs/PRODUCER_MANIFEST.json": {
+      "bytes": 15887,
+      "sha256": "eb2b55e45439a989558cae4a66b6502ac8460db44192f4ff58e82f2f436c17f0",
+      "git_blob": "2be88623376e58fc8d0260402ff728e26cc74b46"
+    },
+    "inputs/RECEIVER_INPUT.json": {
+      "bytes": 18725,
+      "sha256": "e1b40c727ee007483c9110b2b1325257672a026e3afa3825ea57cceec0495f6d",
+      "git_blob": "d990dd7e294ff6f1254d36f19fc1417e7d0f3b10"
+    },
+    "inputs/WORKLOAD_SCHEMA.json": {
+      "bytes": 1008,
+      "sha256": "5d1954330e2e7a4ed6916155a54889afded19d85d8bfb2cbd6ff2fe8396e7de4",
+      "git_blob": "a831a35c677ec286e42c3d2e01ee2147c1c6d348"
+    }
+  },
+  "python": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "bytes": 8014048,
+    "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+    "ROOT_reported_version": "3.12.3",
+    "meaning": "Existing observed scientific interpreter used solely for stdlib data preparation; this is not an HIA installation binding."
+  },
+  "argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "-I",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-hia-local-cubic64-managed-v2/source/prepare_workload.py",
+    "--input",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-hia-local-cubic64-managed-v2/INPUT.json",
+    "--input-sha256",
+    "d0b0c486fe635c1ccd6e0227f0727572584cd1e08e30402c1a7d75864652c0c8"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-hia-local-cubic64-managed-v2",
+  "environment_dependencies": [],
+  "subprocesses_in_source": 0,
+  "network_calls_in_source": 0,
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-hia-local-cubic64-managed-v2/work/reference_v1",
+  "staging": {
+    "mode": "create-only; identical existing input/source may be accepted only after complete pin comparison",
+    "file_count": 10,
+    "total_file_bytes": 1363903,
+    "normal_expected_file_read_passes": 2,
+    "total_success_file_bytes_read": 2727806,
+    "before_run": "Complete full-file pin check, exact interpreter identity, output absent. No preparation run in the staging step."
+  },
+  "limits": {
+    "work_cpu_seconds": 6,
+    "work_wall_seconds": 10,
+    "total_publication_cpu_seconds": 8,
+    "total_publication_wall_seconds": 15,
+    "source_RLIMIT_CPU": [
+      9,
+      10
+    ],
+    "source_RLIMIT_AS_bytes": 536870912,
+    "source_RLIMIT_FSIZE_bytes": 4194304,
+    "source_RLIMIT_CORE_bytes": 0,
+    "source_ITIMER_REAL_seconds": 15,
+    "outer_process_timeout_seconds": 20,
+    "maximum_outputs_bytes": 2097152,
+    "check_cap": 20000,
+    "read_cap_bytes": 16777216,
+    "current_stricter_limits_preserved": true
+  },
+  "acceptance": [
+    "Normal process exit 0 with original terminal saved.",
+    "RESULT.normal=true, full manifest publication_complete=true, five normal artifacts full-read and independently hash-matched.",
+    "Exactly 18 reference cases and 288 new Q16 reference comparisons; 3 original local records, 0 new Q80 searches, 0 Core/VM/native/model calls.",
+    "All eight dependency files, input and source retain their full preimage bytes across two passes.",
+    "Workload actual output hash and bytes bind the later artifact retention; no reference expected value is filled before this result exists."
+  ],
+  "failure": "Retain original nonzero status, partial outputs and failure details. A failed prep is not native failure or a new scientific negative result. No automatic retry and no write into an already owned output directory.",
+  "relocation": "ROOT may use another new local task root before execution if the same relative layout/bytes and argv source/input paths are frozen in a separate concrete carrier note. This cannot alter the source, input, numerical menu or limits.",
+  "revision": {
+    "reason": "Correct the original manifest payload-row count versus complete physical-file count.",
+    "previous_source": {
+      "bytes": 21786,
+      "sha256": "9332f22352c7949a4bacd44599136f1afd1af2f81e4edd15ae93985d51df89b9",
+      "git_blob": "f49c8c24a3a071b875a1c5a437d3c8052e984663"
+    },
+    "previous_input": {
+      "bytes": 4596,
+      "sha256": "e34a968cd2ea4a194a447bf25196ddb032eafe29c839ae58b98a2d9caa67bded",
+      "git_blob": "130ecbcb4c572b540dd1177e2bf83fb4bb331859"
+    },
+    "previous_process": {
+      "bytes": 5824,
+      "sha256": "57cdedde6a6b1ca31795aecdac0c7558e38d038e9d7ab009e14af45514e8fa0f",
+      "git_blob": "8f8aeae6ac478c0d21c144f30ef7e415a4563472"
+    },
+    "previous_ROOT_actual_job": "1a298cb0d66-d253-3af0",
+    "previous_outcome": "ROOT-reported determinate exit 1 at original complete file count; 15 fixed references complete, 0 saved local records, 0 HIA/Core/native/model calls. Original failure evidence remains under ROOT custody.",
+    "new_attempt_only": true,
+    "old_root_untouched": true,
+    "science_menu_or_limits_changed": false,
+    "all_eight_dependency_bytes_unchanged": true,
+    "immutable_failure_evidence_pin_not_received_by_author": true
+  }
+}

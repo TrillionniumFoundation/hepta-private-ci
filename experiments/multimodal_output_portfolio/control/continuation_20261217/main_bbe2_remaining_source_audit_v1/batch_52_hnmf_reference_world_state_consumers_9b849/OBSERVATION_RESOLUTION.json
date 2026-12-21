@@ -1,0 +1,88 @@
+{
+  "schema": "b52-observation-resolution-v1",
+  "original_observations": [
+    {
+      "id": "P52-01",
+      "path": "qualification/hnmf-reference/src/lib.rs",
+      "ranges": [
+        [
+          567,
+          576
+        ]
+      ],
+      "status": "confirmed_reference_only_static_pending_cross_consumer",
+      "claim": "ReferenceTopologyProposal::validate uses predecessor_generation + 1 while new fabric accepts any nonzero u64; examine later generation transition code for typed checked exhaustion consistency.",
+      "scope": "Static ordinary counter/Err contract only; no execution, adversarial case, production authority or runtime claim.",
+      "whole_file_read_complete": true
+    },
+    {
+      "id": "P52-02",
+      "path": "qualification/hnmf-reference/src/lib.rs",
+      "ranges": [
+        [
+          1118,
+          1133
+        ],
+        [
+          1146,
+          1154
+        ],
+        [
+          1189,
+          1213
+        ]
+      ],
+      "status": "confirmed_reference_only_static_pending_cross_consumer",
+      "claim": "propose_plasticity stores pre-saturation delta while clamping new weight/threshold. apply_plasticity requires new-old==delta. A normal bounded update that reaches saturation can therefore be rejected by the reference's own consumer; examine remaining normal tests before final finding.",
+      "scope": "Qualification algorithm only, no production consumer claimed; ordinary saturation lifecycle, no execution or exploit.",
+      "whole_file_read_complete": true
+    },
+    {
+      "id": "P52-03",
+      "status": "static_local_boundary_pending_host_contract",
+      "path": "apps/hepta-browser/servo-worker/src/main.rs",
+      "git_blob": "84d4f2d1410e44c53e6be368670c85da7258c58c",
+      "ranges": [
+        [
+          297,
+          346
+        ],
+        [
+          424,
+          451
+        ],
+        [
+          476,
+          521
+        ],
+        [
+          615,
+          618
+        ]
+      ],
+      "summary_zh": "普通fixed JS dispatch遇Result Err或等待超时后，本worker没有插入该operation及保留callback completion；reconcile仅从已存operation读取且只持有pending navigation。需要以正常已交付异步操作的owner合同核对，不能把超时当未执行。",
+      "no_execution": true,
+      "no_attack_or_reproduction": true,
+      "scope": "No production defect severity or replay authorization inferred without host-consumer evidence."
+    }
+  ],
+  "resolution": [
+    {
+      "observation": "P52-01",
+      "finding": "F52-01",
+      "basis": "Full2076-line reference and inline tests; static typed-error contract only."
+    },
+    {
+      "observation": "P52-02",
+      "finding": "F52-02",
+      "basis": "Full producer/apply/normal tests reveal unadjusted saturated delta."
+    },
+    {
+      "observation": "P52-03",
+      "finding": null,
+      "status": "local_lifecycle_record_boundary_pending_host_contract",
+      "next": "Read runtime-host/worker-driver normal ownership and reconciliation semantics in fixed next batch. Do not infer permission to repeat an unknown operation or historical root cause."
+    }
+  ],
+  "no_source_execution": true
+}

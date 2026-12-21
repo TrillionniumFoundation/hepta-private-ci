@@ -1,0 +1,65 @@
+{
+  "schema": "f52-exact-text-replacements-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "target": "qualification/hnmf-reference/src/lib.rs",
+  "preimage": {
+    "path": "qualification/hnmf-reference/src/lib.rs",
+    "bytes": 73500,
+    "sha256": "a9510bafba0151afcba35ce2347bd39f698d7ba59174388ff5f6c10e7b4a8eca",
+    "git_blob": "23573cbdd50d4357d709764de458d3e18060a1f4",
+    "lines": 2076,
+    "normal_fullfetch": true,
+    "source_origin": "B52_normal_Git_fullfetch_not_semantic_read"
+  },
+  "postimage": {
+    "path": "qualification/hnmf-reference/src/lib.rs",
+    "bytes": 74051,
+    "sha256": "acb81cb2b0a1af1ef8c56967d9c81138b820e138a51f19cc5f6ee0142c42b984",
+    "git_blob": "bb5d0b7b54ff3c3940ac4f99075ca3fd5926dd52"
+  },
+  "edits": [
+    {
+      "label": "F52-01 topology successor",
+      "occurrences": 1,
+      "before": "self.predecessor_generation + 1",
+      "after": "checked_next_generation(self.predecessor_generation)?"
+    },
+    {
+      "label": "F52-01 fabric proposal/apply successors",
+      "occurrences": 4,
+      "before": "self.generation + 1",
+      "after": "checked_next_generation(self.generation)?"
+    },
+    {
+      "label": "F52-02 effective weight delta",
+      "occurrences": 1,
+      "before": "            let new_weight = clamp_i64(i64::from(synapse.weight_ppm) + delta, -PPM, PPM);\n",
+      "after": "            let new_weight = clamp_i64(i64::from(synapse.weight_ppm) + delta, -PPM, PPM);\n            let effective_delta = new_weight - i64::from(synapse.weight_ppm);\n"
+    },
+    {
+      "label": "F52-02 effective threshold delta",
+      "occurrences": 1,
+      "before": "            let new_threshold = clamp_i64(i64::from(node.threshold_ppm) + delta, -PPM, PPM);\n",
+      "after": "            let new_threshold = clamp_i64(i64::from(node.threshold_ppm) + delta, -PPM, PPM);\n            let effective_delta = new_threshold - i64::from(node.threshold_ppm);\n"
+    },
+    {
+      "label": "F52-02 store applied delta",
+      "occurrences": 2,
+      "before": "delta_ppm: delta as i32,",
+      "after": "delta_ppm: effective_delta as i32,"
+    },
+    {
+      "label": "F52-01 shared private checked successor",
+      "occurrences": 1,
+      "before": "fn mul_ppm(left: i64, right: i64) -> Result<i64, ReferenceFabricError> {",
+      "after": "fn checked_next_generation(generation: u64) -> Result<u64, ReferenceFabricError> {\n    generation\n        .checked_add(1)\n        .ok_or(ReferenceFabricError::ArithmeticOverflow)\n}\n\nfn mul_ppm(left: i64, right: i64) -> Result<i64, ReferenceFabricError> {"
+    },
+    {
+      "label": "dedicated sibling regression module",
+      "occurrences": 1,
+      "before": "#[cfg(test)]\nmod tests {",
+      "after": "#[cfg(test)]\n#[path = \"generation_delta_tests.rs\"]\nmod generation_delta_tests;\n\n#[cfg(test)]\nmod tests {"
+    }
+  ],
+  "execution": "pure text only; no Rust/source import/AST/science"
+}

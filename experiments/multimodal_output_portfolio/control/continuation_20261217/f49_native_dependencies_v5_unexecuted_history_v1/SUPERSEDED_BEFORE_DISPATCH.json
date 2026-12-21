@@ -1,0 +1,64 @@
+{
+  "schema": "f49-native-v5-superseded-before-dispatch-v1",
+  "state": "UNEXECUTED_STATIC_CANDIDATE_SUPERSEDED_BY_V6_FRESH_PLAN",
+  "author": "/root/torch_finalize_v3",
+  "original_v4_job": "1a298ac45ac-d253-38da",
+  "original_cancelled_exit": {
+    "bytes": 501,
+    "sha256": "4e24d8839be36377c503ba4b8c24f168d5e8fcad5645a93345450bc55608432e",
+    "git_blob": "8ff1b331634b3e2aad34f260dc978a4a4e15551e"
+  },
+  "immutable_v5_controls": [
+    {
+      "name": "native_dependency_build_v5.py",
+      "bytes": 10396,
+      "sha256": "77ac9978f9d3feac8439e4533aaa765912c13362b844009ad40cc9bd605198f4",
+      "git_blob": "db378be0f926bc35b63a39ffda0c001d02c0ce5f",
+      "normal_create": true,
+      "normal_fullfetch": true
+    },
+    {
+      "name": "INPUT.json",
+      "bytes": 9358,
+      "sha256": "33f68333c52043dba31c44f7a6bd8647654ea26747db16b3f00994b18aa90080",
+      "git_blob": "b18deedd90f8c4914ee6e27cc76e9272a3cc0ba0",
+      "normal_create": true,
+      "normal_fullfetch": true
+    },
+    {
+      "name": "REQUEST.json",
+      "bytes": 22253,
+      "sha256": "7864e9e4deffa4b638fbb2ba2b66e9654871e0b326f8f6ffda258c57f7e9d387",
+      "git_blob": "ec94d77686673641dc292cba2dc58d0dde4a3f7d",
+      "normal_create": true,
+      "normal_fullfetch": true
+    }
+  ],
+  "actual_v5_job": null,
+  "actual_v5_result": null,
+  "author_execution_count": 0,
+  "root_dispatch_status": "ROOT reported V5 was not dispatched.",
+  "reason": "A later normal ROOT readonly observation found the entire old private target absent, so the V5 existing-cache predicate cannot hold.",
+  "subsequent_observation": {
+    "job_id": "1a299095df1-d253-3fff",
+    "request": {
+      "bytes": 1306,
+      "sha256": "694ade098fd50cbd0edbed1a181af66c229119e29b425ae990ccba4681e03427",
+      "git_blob": "63b215357fc2383172f97229c3f6cdab5e574870"
+    },
+    "stdout": {
+      "bytes": 651,
+      "sha256": "85626c513240f652453780f296b1739c143d7c08e2df8a1c5311c17343c3d6ba",
+      "git_blob": "7a73a2d33d91c0bdfa811ee93d97466d737394b8"
+    },
+    "status": {
+      "bytes": 730,
+      "sha256": "b879422b48d2396a6a80de5eff4f8730e86e4102495362c709ec7632e293230e",
+      "git_blob": "daf97328903f4915f738ba200cb6e74d20e545d0"
+    }
+  },
+  "old_target_disappearance_cause": null,
+  "original_v4_result_reclassified": false,
+  "v5_controls_overwritten": false,
+  "note": "All three controls remain byte-identical and are historical only. No Python source parsing/import or execution, build, test, H call or ref update by this author."
+}

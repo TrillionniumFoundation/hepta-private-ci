@@ -1,0 +1,158 @@
+{
+  "schema": "roundcontext-r2-context2-breakdown-execution-receipt-v2",
+  "normal": true,
+  "source": {
+    "file": "diagnose_context2_content_and_cells_v2.js",
+    "bytes": 39279,
+    "sha256": "7d22fc053408a112ccaf039dd0defce3498cd74353c2489860479ccf5e12dd29",
+    "lines": 517,
+    "git_blob": "d4f45c9681e928ee8407a4d26247b5204e9052a8"
+  },
+  "input": {
+    "file": "INPUT.json",
+    "git_blob": "453d53ffd56935898c313e3e93a11c777a3fb628",
+    "bytes": 7422,
+    "sha256": "0640285d1871d9202c986e807300e944f9a9a4ff5c79308cc1f0c91ddcbf4249"
+  },
+  "process": {
+    "file": "PROCESS.json",
+    "git_blob": "73911e88c0fc5b842b521297f9b2f70f1ccf5d45",
+    "bytes": 4968,
+    "sha256": "81e76619fe770fbee057ee5cfe1f9f09b360765e37e52c33216be9dc5c5bb884"
+  },
+  "source_delta": {
+    "file": "SOURCE_DELTA.json",
+    "git_blob": "4f54ff7fdfcf3e15db3ed5ee0cfde2ed6e2bd07d",
+    "bytes": 1514,
+    "sha256": "1e307a8e79171384be3f5bc1b240ee7e6bb98b65d8ef87acbb0fd435b8ce1daf"
+  },
+  "result": {
+    "file": "RESULT.json",
+    "git_blob": "0ca3c3992614c1085ffda22f84c739ce76ec43b5",
+    "bytes": 3080694,
+    "sha256": "64cc7dbf5fab1641751b9c3078a746a83263f203bc347af9e60051a1ff6a2026"
+  },
+  "attempt": {
+    "state": "RETURNED_ONCE",
+    "normal": true,
+    "source": {
+      "file": "diagnose_context2_content_and_cells_v2.js",
+      "bytes": 39279,
+      "sha256": "7d22fc053408a112ccaf039dd0defce3498cd74353c2489860479ccf5e12dd29",
+      "lines": 517,
+      "git_blob": "d4f45c9681e928ee8407a4d26247b5204e9052a8"
+    },
+    "input": {
+      "file": "INPUT.json",
+      "git_blob": "453d53ffd56935898c313e3e93a11c777a3fb628",
+      "bytes": 7422,
+      "sha256": "0640285d1871d9202c986e807300e944f9a9a4ff5c79308cc1f0c91ddcbf4249"
+    },
+    "process": {
+      "file": "PROCESS.json",
+      "git_blob": "73911e88c0fc5b842b521297f9b2f70f1ccf5d45",
+      "bytes": 4968,
+      "sha256": "81e76619fe770fbee057ee5cfe1f9f09b360765e37e52c33216be9dc5c5bb884"
+    },
+    "started_ms": 1797862434746,
+    "finished_ms": 1797862436081,
+    "elapsed_ms": 1335,
+    "original_failure": {
+      "file": "DELIVERY.json",
+      "git_blob": "dac5deae65483ebbcda5b0b05e4c95d9abf114c7",
+      "bytes": 2428,
+      "sha256": "5d8d16de64bf5199ca6ee839a078de5bbc1d26a0ee25d26fd8f7d5a7608015c2"
+    }
+  },
+  "actual_status": "COMPLETE_FIXED_EXISTING_DATA_DIAGNOSTIC",
+  "counts": {
+    "checks": 97716,
+    "rational_products": 26430,
+    "rational_additions": 46722,
+    "rational_comparisons": 8383,
+    "rational_parses": 1492,
+    "bigint_products": 209792,
+    "gcd_steps": 3175141,
+    "maximum_integer_bits": 361,
+    "input_bytes": 1247024,
+    "completed_coordinates": 36,
+    "raw_F32_words": 180,
+    "policy_nodes": 36,
+    "physical_leaf_tables": 12,
+    "leaf_contribution_rows": 2628,
+    "pair_remainder_gaps": 360,
+    "candidate_node_comparisons": 27
+  },
+  "limits": {
+    "max_wall_ms": 20000,
+    "max_checks": 250000,
+    "max_rational_products": 50000,
+    "max_rational_additions": 200000,
+    "max_rational_comparisons": 200000,
+    "max_bigint_products": 2000000,
+    "max_gcd_steps": 20000000,
+    "max_integer_bits": 32768,
+    "max_input_bytes": 8388608,
+    "max_input_file_bytes": 2097152,
+    "max_output_bytes": 8388608
+  },
+  "normal_data_invocations_this_revision": 1,
+  "total_data_invocations_including_preserved_failed_revision": 2,
+  "prior_failure": {
+    "delivery": {
+      "file": "DELIVERY.json",
+      "git_blob": "dac5deae65483ebbcda5b0b05e4c95d9abf114c7",
+      "bytes": 2428,
+      "sha256": "5d8d16de64bf5199ca6ee839a078de5bbc1d26a0ee25d26fd8f7d5a7608015c2"
+    },
+    "result": {
+      "file": "RESULT.json",
+      "git_blob": "097fa44d6832f87118830f0fa77bf6338faa327f",
+      "bytes": 4883,
+      "sha256": "e59ad27dd03b4c13d0db08c37c3f83975e40f5321cd0b6c5fccf7e42b0fbc9e9"
+    },
+    "source": {
+      "file": "diagnose_context2_content_and_cells.js",
+      "bytes": 39271,
+      "sha256": "d99dbe6c4a1fa7c36df156b9bb39010994489ab5b3107a8e8e4c83294b91678d",
+      "lines": 517,
+      "git_blob": "d2f7f8518a810438f3a542f610479a350dfcf9b3"
+    },
+    "input": {
+      "file": "INPUT.json",
+      "git_blob": "acd4b58ad62e813c57d2f11f5222a60de6bda1a5",
+      "bytes": 6772,
+      "sha256": "8e5625ce46d467656d3d50e427bfbab9ad010812c5086cbea9d96426e2161da9"
+    },
+    "process": {
+      "file": "PROCESS.json",
+      "git_blob": "9f9e627888ece079f0638f1780b18ec65d3e38aa",
+      "bytes": 4099,
+      "sha256": "ec1113e9762e0c5a33432ecdf1b79a55d2a69b8faa39d4ea811578aef9229ae7"
+    },
+    "reason": "strict identity compared distinct array references, not four-element SHA-array contents",
+    "original_result_unchanged": true
+  },
+  "root_authorization": {
+    "exact_one_line_fix": true,
+    "one_new_same_menu_call": true,
+    "raw_data_changes": 0,
+    "math_menu_changes": 0,
+    "old_failure_preserved": "dac5deae65483ebbcda5b0b05e4c95d9abf114c7",
+    "source": "d4f45c9681e928ee8407a4d26247b5204e9052a8",
+    "input": "453d53ffd56935898c313e3e93a11c777a3fb628",
+    "process": "73911e88c0fc5b842b521297f9b2f70f1ccf5d45"
+  },
+  "new_data_inputs_or_menu_changes": 0,
+  "source_and_input_full_text_reverse_reconstruction": true,
+  "result_complete_normal_Git_create_fullfetch_exact": true,
+  "post_run_work": "Read saved exact RESULT fields and format report tables only; no diagnostic function, producer, VJP, LP or decoder re-invocation.",
+  "new_H_calls": 0,
+  "new_scientific_or_candidate_jobs": 0,
+  "new_model_VJP_Gram_LP_codec_calls": 0,
+  "git_refs_modified": false,
+  "retained_checkpoint": "5f668da1e0acc038aedf7448e7403b1078d058147b1d63592de144a984a1df22",
+  "thetaF": null,
+  "all_original_R2_rejections_preserved": true,
+  "environment_scope": "No filesystem executor used. Tools environment was offline; ordinary functions JS and normal immutable Git operations were available."
+}

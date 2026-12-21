@@ -1,0 +1,163 @@
+--- a/qualification/hnmf-reference/src/lib.rs
++++ b/qualification/hnmf-reference/src/lib.rs
+@@ -6,24 +6,32 @@
+ //! canonical cognitive/memory contracts and not wire schemas. Canonical V1
+ //! contract ownership lives exclusively in `codex-rs/hepta-cognitive-types`.
+ 
+-use std::collections::{BTreeMap, BTreeSet};
++use std::collections::BTreeMap;
++use std::collections::BTreeSet;
+ use std::fmt;
+ 
+-use codex_hepta_cognitive_types::hnmf::{
+-    ContractIdV1, MAX_LABEL_BYTES, MAX_PROVENANCE, MAX_SEMANTIC_KEYS, MemoryEventV1,
+-    MemoryLifecycleV1,
+-};
+-pub use codex_hepta_cognitive_types::hnmf::{
+-    ModalityKindV1 as ReferenceModalityKind, PrivacyClassV1 as ReferencePrivacyClass,
+-};
+-pub use codex_hepta_cognitive_types::hnmf_learning::{
+-    EngramPopulationV1 as ReferenceEngramPopulation, SynapseRelationV1 as ReferenceSynapseRelation,
+-};
+-use codex_hepta_cognitive_types::hnmf_learning::{
+-    MAX_ACTIVATION_PATHS, MAX_ACTIVE_NODES, MAX_ACTIVE_PER_POPULATION, MAX_CANDIDATE_EVENTS,
+-    MAX_CUE_SEEDS as CANONICAL_MAX_CUE_SEEDS, MAX_NODES, MAX_RECALL_EVENTS, MAX_RECURRENT_STEPS,
+-    MAX_REPLAY_CANDIDATES, MAX_REPLAY_SELECTION, MAX_SYNAPSES, MAX_WEIGHT_DELTA_PPM,
+-};
++use codex_hepta_cognitive_types::hnmf::ContractIdV1;
++use codex_hepta_cognitive_types::hnmf::MAX_LABEL_BYTES;
++use codex_hepta_cognitive_types::hnmf::MAX_PROVENANCE;
++use codex_hepta_cognitive_types::hnmf::MAX_SEMANTIC_KEYS;
++use codex_hepta_cognitive_types::hnmf::MemoryEventV1;
++use codex_hepta_cognitive_types::hnmf::MemoryLifecycleV1;
++pub use codex_hepta_cognitive_types::hnmf::ModalityKindV1 as ReferenceModalityKind;
++pub use codex_hepta_cognitive_types::hnmf::PrivacyClassV1 as ReferencePrivacyClass;
++pub use codex_hepta_cognitive_types::hnmf_learning::EngramPopulationV1 as ReferenceEngramPopulation;
++use codex_hepta_cognitive_types::hnmf_learning::MAX_ACTIVATION_PATHS;
++use codex_hepta_cognitive_types::hnmf_learning::MAX_ACTIVE_NODES;
++use codex_hepta_cognitive_types::hnmf_learning::MAX_ACTIVE_PER_POPULATION;
++use codex_hepta_cognitive_types::hnmf_learning::MAX_CANDIDATE_EVENTS;
++use codex_hepta_cognitive_types::hnmf_learning::MAX_CUE_SEEDS as CANONICAL_MAX_CUE_SEEDS;
++use codex_hepta_cognitive_types::hnmf_learning::MAX_NODES;
++use codex_hepta_cognitive_types::hnmf_learning::MAX_RECALL_EVENTS;
++use codex_hepta_cognitive_types::hnmf_learning::MAX_RECURRENT_STEPS;
++use codex_hepta_cognitive_types::hnmf_learning::MAX_REPLAY_CANDIDATES;
++use codex_hepta_cognitive_types::hnmf_learning::MAX_REPLAY_SELECTION;
++use codex_hepta_cognitive_types::hnmf_learning::MAX_SYNAPSES;
++use codex_hepta_cognitive_types::hnmf_learning::MAX_WEIGHT_DELTA_PPM;
++pub use codex_hepta_cognitive_types::hnmf_learning::SynapseRelationV1 as ReferenceSynapseRelation;
+ 
+ pub const PPM: i64 = codex_hepta_cognitive_types::hnmf::PPM as i64;
+ pub const CURRENT_RUN_MUTATION_ALLOWED: bool = false;
+--- a/qualification/hnmf-reference/src/generation_delta_tests.rs
++++ b/qualification/hnmf-reference/src/generation_delta_tests.rs
+@@ -174,7 +174,11 @@
+     let forgotten = next.apply_forget(&forget)?;
+     assert_eq!(next, expected);
+     expected.generation = 4;
+-    expected.events.get_mut(&EVENT_ID).expect("fixture event").tombstoned = true;
++    expected
++        .events
++        .get_mut(&EVENT_ID)
++        .expect("fixture event")
++        .tombstoned = true;
+     for node in expected.nodes.values_mut() {
+         node.support_events.clear();
+         node.retired = true;
+@@ -183,7 +187,10 @@
+     expected_synapse.support_events.clear();
+     expected_synapse.retired = true;
+     assert_eq!(forgotten, expected);
+-    topology(/*predecessor_generation*/ 2, /*next_generation*/ 3).validate()?;
++    topology(
++        /*predecessor_generation*/ 2, /*next_generation*/ 3,
++    )
++    .validate()?;
+     Ok(())
+ }
+ 
+@@ -191,10 +198,8 @@
+ fn final_generation_is_valid_but_has_no_successor() -> Result<(), ReferenceFabricError> {
+     let fabric = fabric(u64::MAX - 1)?;
+     let before = fabric.clone();
+-    let batch = fabric.propose_plasticity(
+-        &packet(&fabric, &[]),
+-        outcome(/*utility_delta_ppm*/ 0),
+-    )?;
++    let batch =
++        fabric.propose_plasticity(&packet(&fabric, &[]), outcome(/*utility_delta_ppm*/ 0))?;
+     assert_eq!(batch.next_generation, u64::MAX);
+     let final_snapshot = fabric.apply_plasticity(&batch)?;
+     assert_eq!(final_snapshot.generation(), u64::MAX);
+@@ -255,10 +260,8 @@
+         synapse.eligibility_ppm = old_eligibility;
+         fabric.validate()?;
+         let before = fabric.clone();
+-        let batch = fabric.propose_plasticity(
+-            &packet(&fabric, &[SOURCE, TARGET]),
+-            outcome(utility),
+-        )?;
++        let batch =
++            fabric.propose_plasticity(&packet(&fabric, &[SOURCE, TARGET]), outcome(utility))?;
+         assert_eq!(
+             batch.weight_proposals,
+             vec![ReferenceWeightProposal {
+@@ -321,8 +324,11 @@
+         for node in expected.nodes.values_mut() {
+             node.threshold_ppm = new_threshold;
+         }
+-        expected.synapses.get_mut(&EDGE).expect("fixture synapse").eligibility_ppm =
+-            new_eligibility;
++        expected
++            .synapses
++            .get_mut(&EDGE)
++            .expect("fixture synapse")
++            .eligibility_ppm = new_eligibility;
+         assert_eq!(next, expected);
+         assert_eq!(fabric, before);
+     }
+@@ -334,15 +340,15 @@
+ -> Result<(), ReferenceFabricError> {
+     let fabric = fabric(/*generation*/ 2)?;
+     let before = fabric.clone();
+-    let batch = fabric.propose_plasticity(
+-        &packet(&fabric, &[]),
+-        outcome(/*utility_delta_ppm*/ 0),
+-    )?;
++    let batch =
++        fabric.propose_plasticity(&packet(&fabric, &[]), outcome(/*utility_delta_ppm*/ 0))?;
+     let mut mismatched = batch.clone();
+     mismatched.next_generation = 4;
+     assert_eq!(
+         fabric.apply_plasticity(&mismatched),
+-        Err(ReferenceFabricError::Conflict("plasticity generation mismatch"))
++        Err(ReferenceFabricError::Conflict(
++            "plasticity generation mismatch"
++        ))
+     );
+     let mut activated = batch;
+     activated.production_activation_allowed = true;
+@@ -363,12 +369,20 @@
+         Err(ReferenceFabricError::AuthorityBoundary)
+     );
+     assert_eq!(
+-        topology(/*predecessor_generation*/ 0, /*next_generation*/ 1).validate(),
++        topology(
++            /*predecessor_generation*/ 0, /*next_generation*/ 1
++        )
++        .validate(),
+         Err(ReferenceFabricError::AuthorityBoundary)
+     );
+-    let mut activated = topology(/*predecessor_generation*/ 2, /*next_generation*/ 3);
++    let mut activated = topology(
++        /*predecessor_generation*/ 2, /*next_generation*/ 3,
++    );
+     activated.production_activation_allowed = true;
+-    assert_eq!(activated.validate(), Err(ReferenceFabricError::AuthorityBoundary));
++    assert_eq!(
++        activated.validate(),
++        Err(ReferenceFabricError::AuthorityBoundary)
++    );
+     assert_eq!(fabric, before);
+     Ok(())
+ }

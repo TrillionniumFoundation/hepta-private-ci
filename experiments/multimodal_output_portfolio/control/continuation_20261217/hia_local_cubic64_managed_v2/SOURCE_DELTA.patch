@@ -1,0 +1,12 @@
+--- a/source/prepare_workload.py
++++ b/source/prepare_workload.py
+@@ -157,7 +157,8 @@
+          spec["dependencies"]["PRODUCER_MANIFEST.json"], "receiver manifest identity")
+     need(manifest["publication_complete"] is True and manifest["fixed_menu_completed"] is True,
+          "complete original producer manifest")
+-    need(len(manifest["files"]) == 125, "original complete file count")
++    need(len(manifest["files"]) + 1 == received["producer"]["observed_file_count"] == 125,
++         "original complete payload count plus manifest")
+     rows = {r["name"]: r for r in manifest["files"]}
+     need(len(rows) == len(manifest["files"]), "unique original manifest names")
+     assessment_row = rows[menu["assessment_manifest_name"]]

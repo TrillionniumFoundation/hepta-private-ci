@@ -1,0 +1,126 @@
+{
+  "schema": "f49-original-scoped-tests-v4-private-target-process-template.v1",
+  "state": "PREPARED_STATIC_ONLY_BLOCKED_ON_ACTUAL_BINDINGS",
+  "execution_binding_complete": false,
+  "owner": "ROOT_ONLY",
+  "source": {
+    "file": "run_f49_scoped_tests_v4_private.py",
+    "bytes": 4734,
+    "sha256": "4d1b2ffb935479d12449ac43286624dcf75b5869c29c5c680a04678a84a63fb2",
+    "git_blob": "2baf032a37f73b4c9da64fd9cac61c4cd7d07ee6"
+  },
+  "input_template": {
+    "file": "INPUT.template.json",
+    "bytes": 809,
+    "sha256": "15a32886cd0d77a4f9b06546d0f5943cb53fbc7bea6684a02fbdf81e1d92659e",
+    "git_blob": "75fbd9d490e9a7aa8c63d4e0fb5fa9910b1e73af"
+  },
+  "fixed": {
+    "repository_root": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo",
+    "repository_HEAD": "9b849ab60cb26677831b3fcac409317093e9585e",
+    "source_paths": 27,
+    "native_artifacts": 7,
+    "native_build_requests": 6,
+    "private_CARGO_TARGET_DIR": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f49_native_target_v1",
+    "native_result_path": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f49_native_dependency_build_v4/RESULT.json",
+    "fresh_output_directory": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f49_original_scoped_tests_v4_private_target_v1",
+    "test_working_directory": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs",
+    "test_argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-state",
+      "-p",
+      "codex-goal-extension",
+      "-p",
+      "codex-agent-extension",
+      "--test-threads=2"
+    ]
+  },
+  "source_invocation_template": {
+    "interpreter_and_flags": "Preserve the original ROOT approved scoped-test carrier/interpreter; no Python -O or PYTHONOPTIMIZE.",
+    "source_delivery": "Exact frozen source; original source has no __file__ dependency, so ROOT may use the original -c form or stage this exact source as a new file.",
+    "stdin": "The fully bound INPUT must replace this template. Never dispatch execution_binding_complete=false.",
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs"
+  },
+  "environment_binding": {
+    "preserve_original_environment": true,
+    "only_target_related_rebindings": [
+      "CARGO_TARGET_DIR must exactly equal the private target shown above.",
+      "For every inherited CARGO_BIN_EXE_<native-name> and underscore alias, use the corresponding V4 artifact path. If an alias was absent, this proposal does not require adding it."
+    ],
+    "unchanged": [
+      "CARGO_BUILD_JOBS from the original approved carrier",
+      "V8 names and paired immutable paths",
+      "RUSTFLAGS, profiles, features, PATH and toolchain selection",
+      "NEXTEST configuration, per-test deadlines, retries, skip behavior and package filters"
+    ],
+    "CODEX_SKIP_BWRAP_BUILD": "Must remain absent; no bypass is introduced."
+  },
+  "actual_bindings_required": [
+    "Normal V4 RESULT full bytes/SHA/Git identity and unchanged source_pins array of 27 entries.",
+    "The same actual V4 job's original terminal full bytes/SHA/Git, path and job_id; zero exit, durable complete output, not cancelled/timed_out.",
+    "All seven V4 artifacts: exact name/path/bytes/SHA, executable observation, and expected hard-link counts.",
+    "V4 bwrap_resource.destination exact path/bytes/SHA inside the private target; same artifact bytes.",
+    "Original scoped stdin and original process/environment identities or ROOT's full equivalent preservation record, including V8 pair, MODULE.bazel.lock and unchanged Cargo/test settings.",
+    "Observed link-count map for all source/input/artifact/resource files checked by pin(); retain the original check rather than assuming all nlink values are one.",
+    "Fresh output directory observed absent; do not delete or reuse any previous scoped-test output.",
+    "Explicit concrete source/input/process transport pins and original outer timeout/memory/CPU/nice limits before dispatch."
+  ],
+  "binding_checks_before_marking_true": [
+    "All pending values are actual complete records, not estimated values or previous build v1 pins.",
+    "27 source rows match the V4 builder RESULT exactly and match the intended patched worktree; retain order.",
+    "The seven native rows are complete and distinct; copy their actual V4 paths instead of converting old paths by string replacement.",
+    "Retain module lock and paired V8 values; validate immutable bytes and the existing Bwrap integrity path.",
+    "Set only execution_binding_complete=true after ROOT reviews the concrete input and carrier."
+  ],
+  "budgets": {
+    "outer_limits": null,
+    "reason_pending": "Original scoped request and actual V4 receipt not yet supplied; this template does not invent or relax limits.",
+    "test_threads": 2,
+    "per_test_timeout_retry_skip_changes": 0,
+    "additional_build_or_test_requests_by_author": 0
+  },
+  "known_source_closure": {
+    "original_launcher": {
+      "bytes": 3775,
+      "sha256": "dd556611af0ec60fbde9893972c9a510c8100a6390044442b033247aeb1d4863",
+      "git_blob": "28ba45bb59adfb80b2d12bd8146507254fa4e92a"
+    },
+    "actual_v4_builder_source": {
+      "bytes": 8070,
+      "sha256": "3c1469bd793c6c10e4a5fa4a54484475f27573098d55b70f26adf9967accb73e",
+      "git_blob": "74d2a985dc35e4f0876a7c3682978724c26e963d"
+    },
+    "root_justfile": {
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    "just_shell": {
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+    },
+    "nextest_wrapper": {
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595"
+    },
+    "baseline_nextest_config": {
+      "bytes": 5681,
+      "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+      "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138"
+    }
+  },
+  "output_semantics": "Admission is written exclusively only after all original source/native gates and V4 bindings pass; os.execv preserves the actual just/nextest exit and original result/log path behavior. The launcher does not write a fake successful test RESULT.",
+  "no_execution": {
+    "H": 0,
+    "compilation": 0,
+    "tests": 0,
+    "Python_import_AST_compile": 0,
+    "ref_mutation": 0,
+    "worktree_mutation": 0
+  },
+  "original_failures_and_UNKNOWN_preserved": true
+}

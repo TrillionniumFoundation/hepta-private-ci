@@ -1,0 +1,74 @@
+{
+  "schema": "f49-scoped-tests-v4-private-target-source-relation.v1",
+  "preimage": {
+    "bytes": 3775,
+    "sha256": "dd556611af0ec60fbde9893972c9a510c8100a6390044442b033247aeb1d4863",
+    "git_blob": "28ba45bb59adfb80b2d12bd8146507254fa4e92a"
+  },
+  "postimage": {
+    "bytes": 4734,
+    "sha256": "4d1b2ffb935479d12449ac43286624dcf75b5869c29c5c680a04678a84a63fb2",
+    "git_blob": "2baf032a37f73b4c9da64fd9cac61c4cd7d07ee6"
+  },
+  "builder": {
+    "bytes": 8070,
+    "sha256": "3c1469bd793c6c10e4a5fa4a54484475f27573098d55b70f26adf9967accb73e",
+    "git_blob": "74d2a985dc35e4f0876a7c3682978724c26e963d"
+  },
+  "patch": {
+    "bytes": 4890,
+    "sha256": "d06c0d9313664d2f8a3cd584eae9d4651df2ce1c40725f7986d471e41f95bf0b",
+    "git_blob": "563df60fe0c0aa0778679e57cf90a7b90a603ad3"
+  },
+  "diff": {
+    "hunks": 2,
+    "adds": 12,
+    "deletes": 4,
+    "old_lines": 46,
+    "new_lines": 54,
+    "full_roundtrip_equal": true
+  },
+  "literal_changes": [
+    {
+      "old": "spec=json.loads(sys.stdin.read(131073))\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo\")\n",
+      "new": "spec=json.loads(sys.stdin.read(131073))\nassert spec[\"execution_binding_complete\"] is True and len(spec[\"pins\"])==27 and len(spec[\"artifacts\"])==7\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo\")\ntarget=root.parent/\"f49_native_target_v1\"\nassert os.environ.get(\"CARGO_TARGET_DIR\")==str(target) and target.is_dir() and not target.is_symlink()\n"
+    },
+    {
+      "old": "for row in spec[\"artifacts\"]:\n check(row[\"path\"],row);assert os.access(row[\"path\"],os.X_OK)\n",
+      "new": "for row in spec[\"artifacts\"]:\n check(row[\"path\"],row);assert os.access(row[\"path\"],os.X_OK)\n assert pathlib.Path(row[\"path\"]).is_absolute() and os.path.commonpath((row[\"path\"],str(target)))==str(target)\n for name in (\"CARGO_BIN_EXE_\"+row[\"name\"],\"CARGO_BIN_EXE_\"+row[\"name\"].replace(\"-\",\"_\")):\n  if name in os.environ:assert pathlib.Path(os.environ[name]).resolve()==pathlib.Path(row[\"path\"]).resolve(),name\n"
+    },
+    {
+      "old": "check(spec[\"bwrap_resource\"][\"path\"],spec[\"bwrap_resource\"])\n",
+      "new": "check(spec[\"bwrap_resource\"][\"path\"],spec[\"bwrap_resource\"])\nassert pathlib.Path(spec[\"bwrap_resource\"][\"path\"]).is_absolute() and os.path.commonpath((spec[\"bwrap_resource\"][\"path\"],str(target)))==str(target)\n"
+    },
+    {
+      "old": "check(spec[\"native_build_result\"][\"path\"],spec[\"native_build_result\"])\n",
+      "new": "assert spec[\"native_build_result\"][\"path\"]==str(root.parent/\"f49_native_dependency_build_v4\"/\"RESULT.json\")\ncheck(spec[\"native_build_result\"][\"path\"],spec[\"native_build_result\"])\n"
+    },
+    {
+      "old": "assert built[\"normal\"] is True and built[\"exit\"]==0 and built[\"source_pins\"]==spec[\"pins\"]\n",
+      "new": "assert built[\"schema\"]==\"f49-native-dependency-build-result-v4\" and built[\"normal\"] is True and built[\"exit\"]==0 and built[\"source_pins\"]==spec[\"pins\"]\n"
+    },
+    {
+      "old": "assert terminal[\"job_id\"]==\"1a298977dc9-d253-3762\" and terminal[\"exit_code\"]==0",
+      "new": "assert terminal[\"job_id\"]==spec[\"native_build_terminal\"][\"job_id\"] and terminal[\"exit_code\"]==0"
+    },
+    {
+      "old": "out=root.parent/\"f49_original_scoped_tests_v1\"\n",
+      "new": "out=root.parent/\"f49_original_scoped_tests_v4_private_target_v1\"\n"
+    },
+    {
+      "old": "\"schema\":\"f49-original-scoped-tests-v1\"",
+      "new": "\"schema\":\"f49-original-scoped-tests-v4-private-target-v1\""
+    },
+    {
+      "old": "\"native_build_job\":\"1a298977dc9-d253-3762\",\"observed_expected_native_links\"",
+      "new": "\"native_build_job\":terminal[\"job_id\"],\"native_target\":str(target),\"observed_expected_native_links\""
+    }
+  ],
+  "unchanged_argv": "[\"/home/qian-qi/.cargo/bin/just\",\"test\",\"-p\",\"codex-state\",\"-p\",\"codex-goal-extension\",\"-p\",\"codex-agent-extension\",\"--test-threads=2\"]",
+  "source_execution": 0,
+  "project_tests": 0,
+  "H_calls": 0,
+  "ref_mutations": 0
+}

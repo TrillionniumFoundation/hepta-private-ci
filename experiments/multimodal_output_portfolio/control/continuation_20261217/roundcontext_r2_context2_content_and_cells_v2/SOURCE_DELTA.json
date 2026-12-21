@@ -1,0 +1,35 @@
+{
+  "schema": "one-line-structural-identity-correction-v1",
+  "before": {
+    "file": "diagnose_context2_content_and_cells.js",
+    "bytes": 39271,
+    "sha256": "d99dbe6c4a1fa7c36df156b9bb39010994489ab5b3107a8e8e4c83294b91678d",
+    "lines": 517,
+    "git_blob": "d2f7f8518a810438f3a542f610479a350dfcf9b3"
+  },
+  "replacements": [
+    {
+      "old": "        if(k>0)need(tr.tree.inputs_sha256===trees[0].tree.inputs_sha256&&tr.tree.targets_sha256===trees[0].tree.targets_sha256,\"fixed same context input/target bytes\");",
+      "new": "        if(k>0)need(same(tr.tree.inputs_sha256,trees[0].tree.inputs_sha256)&&same(tr.tree.targets_sha256,trees[0].tree.targets_sha256),\"fixed same context input/target bytes\");"
+    }
+  ],
+  "replaced_lines": 1,
+  "mathematical_menu_changes": 0,
+  "raw_input_changes": 0,
+  "reason": "inputs_sha256 and targets_sha256 are four-element arrays; strict reference comparison does not compare their values.",
+  "old_failure_delivery": {
+    "file": "DELIVERY.json",
+    "git_blob": "dac5deae65483ebbcda5b0b05e4c95d9abf114c7",
+    "bytes": 2428,
+    "sha256": "5d8d16de64bf5199ca6ee839a078de5bbc1d26a0ee25d26fd8f7d5a7608015c2"
+  },
+  "execution_status": "new source not invoked",
+  "after": {
+    "file": "diagnose_context2_content_and_cells_v2.js",
+    "bytes": 39279,
+    "sha256": "7d22fc053408a112ccaf039dd0defce3498cd74353c2489860479ccf5e12dd29",
+    "lines": 517,
+    "git_blob": "d4f45c9681e928ee8407a4d26247b5204e9052a8"
+  },
+  "full_text_reverse_reconstruction": true
+}

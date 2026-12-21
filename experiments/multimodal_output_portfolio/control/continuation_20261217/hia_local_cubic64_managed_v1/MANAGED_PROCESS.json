@@ -1,0 +1,452 @@
+{
+  "schema": "hia-Q16-current-profile-managed-execution-contract.v1",
+  "status": "STATIC_ROOT_REVIEW_REQUIRED_REFERENCE_OUTPUT_BINDING_PENDING",
+  "author_H_calls": 0,
+  "author_reference_executions": 0,
+  "author_native_executions": 0,
+  "namespace": "hia-ndu-q16-cubic64-managed-v1",
+  "current_manifest": {
+    "bytes": 7048,
+    "sha256": "d05cf5c78bed8da1cb9486f307097e4a2303780dd76da1c7ee44bafbee08969c",
+    "git_blob": "066bd46ae5f32fb0cdca2e13d824b18d9f1a03f3"
+  },
+  "current_installation": {
+    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+  },
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+    }
+  },
+  "current_schemas": {
+    "workload": {
+      "bytes": 1008,
+      "sha256": "5d1954330e2e7a4ed6916155a54889afded19d85d8bfb2cbd6ff2fe8396e7de4",
+      "git_blob": "a831a35c677ec286e42c3d2e01ee2147c1c6d348"
+    },
+    "objective": {
+      "bytes": 612,
+      "sha256": "d4a9b4f4db91f673c6ea7456600c7e326f9a9e9f6b76d084917d94d260a72894",
+      "git_blob": "1117626dc99125cc7c9d0876bb10674e322d0a65"
+    },
+    "cost": {
+      "bytes": 757,
+      "sha256": "ee3a4252feca5e550148db8cf5310c3e3b0b29ef872394ec45d5ae3ad8839972",
+      "git_blob": "345cc73d5d1afd932a54f696a98766fa8efb2af0"
+    }
+  },
+  "immutable_inputs": {
+    "core": {
+      "bytes": 34719,
+      "sha256": "d5b36c8615647af28a97c07f1f0d897be825e4fa466bc9229a4c749ed4c8bdd4",
+      "git_blob": "b30078348c9d168a693dba1440457c2f2a08f727"
+    },
+    "objective": {
+      "bytes": 237,
+      "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+      "git_blob": "4230c3693ee637caf40d0b4496e4ce00b64b2066"
+    },
+    "cost": {
+      "bytes": 226,
+      "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+      "git_blob": "5d99c49a905f963e2c2d549e35f672a4f5059446"
+    },
+    "reference_source": {
+      "bytes": 21786,
+      "sha256": "9332f22352c7949a4bacd44599136f1afd1af2f81e4edd15ae93985d51df89b9",
+      "git_blob": "f49c8c24a3a071b875a1c5a437d3c8052e984663"
+    },
+    "reference_INPUT": {
+      "bytes": 4596,
+      "sha256": "e34a968cd2ea4a194a447bf25196ddb032eafe29c839ae58b98a2d9caa67bded",
+      "git_blob": "130ecbcb4c572b540dd1177e2bf83fb4bb331859"
+    }
+  },
+  "substitution_rules": "Templates are not dispatchable JSON. ROOT substitutes only actual returned complete references/context and exact file texts at explicit $ markers. Never invent identifiers, URIs, scope, expected values, terminal state, or receipt fields. Concrete argument JSON is retained before dispatch.",
+  "steps": [
+    {
+      "step": "artifact_core",
+      "tool": "hia_artifact",
+      "arguments_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "hia-ndu-q16-cubic64-managed-v1:artifact-core",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$complete_utf8_file": "CORE.json"
+          }
+        }
+      },
+      "preconditions": [
+        "Read complete source bytes and compare the exact frozen or ROOT-accepted pin before retaining.",
+        "Use only the actual returned artifact id/sha256/uri; read it completely and compare exact content."
+      ]
+    },
+    {
+      "step": "artifact_objective",
+      "tool": "hia_artifact",
+      "arguments_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "hia-ndu-q16-cubic64-managed-v1:artifact-objective",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$complete_utf8_file": "OBJECTIVE.json"
+          }
+        }
+      },
+      "preconditions": [
+        "Read complete source bytes and compare the exact frozen or ROOT-accepted pin before retaining.",
+        "Use only the actual returned artifact id/sha256/uri; read it completely and compare exact content."
+      ]
+    },
+    {
+      "step": "artifact_cost",
+      "tool": "hia_artifact",
+      "arguments_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "hia-ndu-q16-cubic64-managed-v1:artifact-cost",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$complete_utf8_file": "COST_POLICY.json"
+          }
+        }
+      },
+      "preconditions": [
+        "Read complete source bytes and compare the exact frozen or ROOT-accepted pin before retaining.",
+        "Use only the actual returned artifact id/sha256/uri; read it completely and compare exact content."
+      ]
+    },
+    {
+      "step": "reference_prepare",
+      "tool": "ROOT-only-reviewed-stdlib-process",
+      "contract": "PREPARE_PROCESS.json",
+      "preconditions": [
+        "No context exists yet.",
+        "One complete normal reference preparation is required; keep failure prefixes and do not manufacture outputs."
+      ],
+      "postconditions": [
+        "WORKLOAD.json contains exactly 18 fixed cases, each full expected returned u32 value.",
+        "RESULT.normal and MANIFEST.publication_complete are true; all source/data postimages match.",
+        "ROOT full-receives WORKLOAD/RATIONAL_COMPARISON/RESULT/RUNTIME/MANIFEST before binding."
+      ]
+    },
+    {
+      "step": "artifact_workload",
+      "tool": "hia_artifact",
+      "arguments_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "hia-ndu-q16-cubic64-managed-v1:artifact-workload",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$complete_utf8_file": "work/reference_v1/WORKLOAD.json"
+          }
+        }
+      },
+      "preconditions": [
+        "ROOT has accepted the complete normal reference preparation; bind WORKLOAD bytes/SHA from the actual output manifest.",
+        "No expected value or case may be filled manually from a prior 1/32 oracle."
+      ]
+    },
+    {
+      "step": "context",
+      "tool": "hia_context",
+      "arguments_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "hia-ndu-q16-cubic64-managed-v1:context",
+        "baseline_program": null,
+        "compiler_profile": {
+          "id": "hia-compiler-v1",
+          "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+        },
+        "target_profile": {
+          "id": "hia-target-v1",
+          "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+        },
+        "objective": {
+          "$actual_returned_reference": "artifact_objective.result.artifact"
+        },
+        "workload": {
+          "$actual_returned_reference": "artifact_workload.result.artifact"
+        },
+        "budget": {
+          "cost_policy": {
+            "$actual_returned_reference": "artifact_cost.result.artifact"
+          },
+          "max_candidates": 1,
+          "max_memory_bytes": "536870912",
+          "max_model_tokens": 0,
+          "max_native_wall_ms": 30000,
+          "max_total_wall_ms": 600000
+        }
+      },
+      "preconditions": [
+        "All four artifact receipts and normal reference output pins are already full-read.",
+        "All installed catalog/profile identities equal the retained current manifest."
+      ],
+      "postconditions": [
+        "Read retained context manifest, workload/objective/cost refs and numeric budgets completely.",
+        "Context clock begins now; no manual long pause or further research before the fixed remaining sequence."
+      ]
+    },
+    {
+      "step": "candidate",
+      "tool": "hia_candidate",
+      "arguments_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "hia-ndu-q16-cubic64-managed-v1:candidate",
+        "context": {
+          "$actual_returned_context": "context.result.context"
+        },
+        "change": {
+          "kind": "import",
+          "format": "core-json",
+          "source": {
+            "$actual_returned_reference": "artifact_core.result.artifact"
+          }
+        }
+      },
+      "postconditions": [
+        "core_admitted must be true.",
+        "Full-read canonical candidate and diagnostics; require JSON-value equality with CORE.json, allowing only the documented canonical serialization.",
+        "One candidate only; no patch, optimization, profile widening, or replacement after a failure."
+      ]
+    },
+    {
+      "step": "core_admission",
+      "tool": "hia_verify",
+      "arguments_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "hia-ndu-q16-cubic64-managed-v1:core-admission",
+        "context": {
+          "$actual_returned_context": "context.result.context"
+        },
+        "candidate": {
+          "$actual_returned_reference": "candidate.result.candidate"
+        },
+        "base_program": null,
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+        },
+        "subject": {
+          "kind": "core"
+        },
+        "claims": [
+          "core_admission"
+        ]
+      },
+      "postconditions": [
+        "Retain complete scoped result and receipt; exact core_admission must be proved for this candidate/context/profile.",
+        "Do not relabel it as equivalence, native refinement, or global safety."
+      ]
+    },
+    {
+      "step": "emit",
+      "tool": "hia_emit",
+      "arguments_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "hia-ndu-q16-cubic64-managed-v1:emit",
+        "context": {
+          "$actual_returned_context": "context.result.context"
+        },
+        "candidate": {
+          "$actual_returned_reference": "candidate.result.candidate"
+        },
+        "backend_profile": {
+          "id": "hia-backend-v1",
+          "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+        },
+        "codegen": {
+          "kind": "canonical",
+          "lowering_profile": {
+            "id": "hia-lowering-v1",
+            "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+          }
+        },
+        "output_kind": "shared",
+        "verification_receipts": [
+          {
+            "$actual_returned_reference": "core_admission.result.verification_receipt"
+          }
+        ]
+      },
+      "postconditions": [
+        "Full-read build receipt and exact retained Core/object/final ELF bindings.",
+        "Require hia-direct, no LLVM, no external assembler, retained GNU ld identity, native execution not yet observed."
+      ]
+    },
+    {
+      "step": "encoding",
+      "tool": "hia_verify",
+      "arguments_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "hia-ndu-q16-cubic64-managed-v1:encoding",
+        "context": {
+          "$actual_returned_context": "context.result.context"
+        },
+        "candidate": {
+          "$actual_returned_reference": "candidate.result.candidate"
+        },
+        "base_program": null,
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+        },
+        "subject": {
+          "kind": "native_artifact",
+          "backend_profile": {
+            "id": "hia-backend-v1",
+            "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+          },
+          "native_artifact": {
+            "$actual_returned_reference": "emit.result.native_artifact"
+          },
+          "build_receipt": {
+            "$actual_returned_reference": "emit.result.build_receipt"
+          }
+        },
+        "claims": [
+          "encoding_check"
+        ]
+      },
+      "postconditions": [
+        "Exact scoped encoding_check must be proved against the same native artifact/object/build/context.",
+        "It performs a second same-implementation build; it is not independent semantic translation validation."
+      ]
+    },
+    {
+      "step": "evaluate",
+      "tool": "hia_evaluate",
+      "arguments_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "hia-ndu-q16-cubic64-managed-v1:evaluate",
+        "context": {
+          "$actual_returned_context": "context.result.context"
+        },
+        "baseline_artifact": {
+          "$actual_returned_reference": "emit.result.native_artifact"
+        },
+        "candidate_artifact": {
+          "$actual_returned_reference": "emit.result.native_artifact"
+        },
+        "build_receipt": {
+          "$actual_returned_reference": "emit.result.build_receipt"
+        },
+        "verification_receipts": [
+          {
+            "$actual_returned_reference": "core_admission.result.verification_receipt"
+          },
+          {
+            "$actual_returned_reference": "encoding.result.verification_receipt"
+          }
+        ]
+      },
+      "postconditions": [
+        "Both roles deliberately reference the exact same emitted native artifact; no old 1/32 baseline is used.",
+        "Read complete measurements/evaluation/cost ledger and original job terminal.",
+        "Require 18 case rows, all four VM/native role observations and expected values, 0 warmups, 1 repetition, full planned completion, termination_confirmed, unchanged, adopted=false.",
+        "Any missing/failed case, timeout, unsupported claim, expired budget or unknown state remains non-success; no hidden repeat or profile weakening."
+      ]
+    }
+  ],
+  "normal_work_counts": {
+    "reference_Fraction_cases": 18,
+    "reference_Fraction_grid_comparisons": 288,
+    "new_Q80_searches": 0,
+    "core_candidates": 1,
+    "core_admission_claims": 1,
+    "encoding_claims": 1,
+    "emit_requests": 1,
+    "compilations_including_encoding_rebuild": 2,
+    "evaluate_requests": 1,
+    "VM_batches": 2,
+    "VM_cases_per_role": 18,
+    "VM_case_calls": 36,
+    "native_batches": 2,
+    "native_cases_per_role": 18,
+    "native_case_calls": 36,
+    "warmup_iterations": 0,
+    "repetitions": 1,
+    "trap_cases": 0,
+    "additional_model_or_codec_calls": 0,
+    "adopt_calls": 0,
+    "slot_or_lease_calls": 0,
+    "backend_command_accounting": "Two complete builds are budgeted, initial emit and encoding rederivation. Retain actual emitter/linker identities and command/cost records; no unmeasured subprocess count is presented as an observed result."
+  },
+  "cost_scope": {
+    "metric": "artifact_bytes",
+    "functional_self_comparison": true,
+    "speedup_claimed": false,
+    "net_benefit_claimed": false,
+    "external_costs_complete": false,
+    "unknown_external_costs_retained_as_null": true,
+    "expected_future_invocations": "0",
+    "context_budget_is_elapsed_wall_not_total_CPU_cap": true,
+    "native_wall_is_shared_across_both_roles": true,
+    "upstream_source_counts_are_checked_against_actual_retained_reports": true
+  },
+  "proof_scope": {
+    "operation_count": 284,
+    "block_count": 3,
+    "ABI": "u32,u32,u32 -> u32",
+    "ordinary_direct_backend_selected": true,
+    "independent_unsigned_64op_native_refinement_requested": false,
+    "whole_language_refinement_claimed": false,
+    "encoding_only_same_implementation": true
+  },
+  "recovery": "For accepted/unknown response retain original request_key and job/receipt identity, observe only that original operation. Do not relaunch with a new key or modify arguments. A new context or scientific retry requires a separate reviewed contract; none is authorized by this one. No action on old failed127 or UNKNOWN jobs.",
+  "not_claimed": [
+    "HIA installation directory or scientific Python equals installed HIA",
+    "1/32 historical outputs apply to 1/64",
+    "native Q16 inverse equals original Q32/Q80 or full NDU DAG",
+    "3 true local inverse checks establish neural/VJP/codec/full pipeline",
+    "same-image unchanged means speedup or positive net benefit",
+    "functionality tests imply 64-op proof admission or universal native refinement"
+  ]
+}

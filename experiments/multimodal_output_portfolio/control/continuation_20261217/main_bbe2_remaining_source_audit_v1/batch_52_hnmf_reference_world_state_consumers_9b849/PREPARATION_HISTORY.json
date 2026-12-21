@@ -1,0 +1,45 @@
+{
+  "schema": "hepta-b52-preparation-history-v1",
+  "records": [
+    {
+      "kind": "aborted_before_dispatch",
+      "planned_ack": [
+        "b52r039",
+        "b52r040"
+      ],
+      "planned_display": [
+        "b52r041",
+        "b52r042"
+      ],
+      "new_rows_added": 0,
+      "reason": "ROOT task steering arrived before tool dispatch",
+      "source_credit_change": 0
+    },
+    {
+      "kind": "display_context_truncation",
+      "ids": [
+        "b52r043",
+        "b52r044"
+      ],
+      "read_credit": 0,
+      "preserved": true,
+      "replacements": [
+        "b52r144",
+        "b52r145"
+      ],
+      "no_source_or_scientific_execution": true
+    },
+    {
+      "kind": "aborted_before_dispatch",
+      "intended_actions": [
+        "ack b52r133",
+        "write Servo semantic note and P52-03",
+        "display b52r134"
+      ],
+      "observed_effects": "none; store explicitly inspected before continuation",
+      "source_credit_added": 0
+    }
+  ],
+  "runtime_environment_reconnecting_observation": "Latest user environment context reported reconnecting; no H or local command/write was attempted, Git-only evidence continued.",
+  "original_records_preserved": true
+}

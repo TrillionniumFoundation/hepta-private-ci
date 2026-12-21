@@ -1,0 +1,32 @@
+{
+  "schema": "f49-v6-author-metadata-history-v1",
+  "events": [
+    {
+      "phase": "construct-JS-text-and-JSON-draft",
+      "normal": false,
+      "error": "ReferenceError: structuredClone is not defined",
+      "source_execution": false,
+      "git_create_dispatched": false,
+      "source_store_written": false,
+      "repair": "Use object/array copies for metadata construction; no change to candidate Python semantics."
+    },
+    {
+      "phase": "metadata reconstruction after draft failure",
+      "normal": true,
+      "source_execution": false,
+      "checks_v5": 149,
+      "checks_v6": 171
+    },
+    {
+      "phase": "V5 superseded before dispatch",
+      "normal": true,
+      "delivery": {
+        "bytes": 1466,
+        "sha256": "ff35260aacffb55edea343f3355adee6a6ab36faae146ae5a2b306b9a9e2b35e",
+        "git_blob": "b400df6122c8f1cc204e9a3ee8477fb487216d18"
+      },
+      "author_execution_count": 0
+    }
+  ],
+  "interrupted_before_dispatch_is_not_execution": true
+}

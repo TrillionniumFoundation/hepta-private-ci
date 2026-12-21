@@ -1,0 +1,211 @@
+{
+  "schema": "f49-native-dependencies-v6-fresh-static-delivery-v1",
+  "status": "FROZEN_STATIC_CANDIDATE_FOR_ROOT_REVIEW",
+  "author": "/root/torch_finalize_v3",
+  "intended_library_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/f49_native_dependencies_v6_fresh_v1",
+  "storage": "normal immutable Git create/full-fetch; not locally materialized; no ref publication by author",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "payload_count": 11,
+  "payload_bytes": 91564,
+  "payloads": [
+    {
+      "name": "native_dependency_build_v6.py",
+      "bytes": 10398,
+      "sha256": "aa1465d1dced71826d68d51b1c14d7c8c4ba4db3faf492f65c973b2e12cfbe00",
+      "git_blob": "4ac37b8cbce348f610c5c39ff5556fe4cb456f45",
+      "normal_create": true,
+      "normal_fullfetch": true
+    },
+    {
+      "name": "INPUT.json",
+      "bytes": 10338,
+      "sha256": "4dda93a0e440385d39134ccfb28d02e3d635e59e8607d1c66d13b931c55b93a7",
+      "git_blob": "63e4bd50d64acd84e93df52bb8552a0237bcffc6",
+      "normal_create": true,
+      "normal_fullfetch": true
+    },
+    {
+      "name": "REQUEST.json",
+      "bytes": 23295,
+      "sha256": "2b6d706f3b09aad04ea4580a48484c11865985489bbffd09f88049591327d8ed",
+      "git_blob": "5d7d8f8ba230e3fae96cee9550a0139f38320e9b",
+      "normal_create": true,
+      "normal_fullfetch": true
+    },
+    {
+      "name": "SOURCE_DELTA.patch",
+      "bytes": 6255,
+      "sha256": "8ebee68a3eb5f4505ebb10be66a0479e3c38ab5a65518da282d78d3a488ff0c5",
+      "git_blob": "919dc63a7dfad82125d25693c0960fe15112634f",
+      "normal_create": true,
+      "normal_fullfetch": true
+    },
+    {
+      "name": "SOURCE_RELATION.json",
+      "bytes": 5380,
+      "sha256": "0936def0c896c559171a448f3e9b70cf61a56c9213429be6fc0fb6a15381c77b",
+      "git_blob": "7dfc5c1fc58c82a7f1379ac4f4bbeab97f316cb1",
+      "normal_create": true,
+      "normal_fullfetch": true
+    },
+    {
+      "name": "PROCESS.json",
+      "bytes": 12460,
+      "sha256": "8dabc22ce36c332e23b7106d1a1948e644ab8287d1ed67e631416ec556035bb8",
+      "git_blob": "dab05ad51899251315f6c7840dd981ecee377e54",
+      "normal_create": true,
+      "normal_fullfetch": true
+    },
+    {
+      "name": "REVIEW_ZH.md",
+      "bytes": 8005,
+      "sha256": "737aa09c25bb0a09aebd823095d768102533be7e33397c5c023eb6b0718752d3",
+      "git_blob": "ca8da22cc2b8dc009b9b0ddaff2deb83451084cf",
+      "normal_create": true,
+      "normal_fullfetch": true
+    },
+    {
+      "name": "READSET.json",
+      "bytes": 4801,
+      "sha256": "4dabfa1848b1a27bbc792462235328f9a89c701d0c29f919d266426b6d5c5460",
+      "git_blob": "e9a40b1183f25fa9bdae7e23fef1a8ad84c20b2f",
+      "normal_create": true,
+      "normal_fullfetch": true
+    },
+    {
+      "name": "STATIC_TEXT_CHECK.js",
+      "bytes": 8967,
+      "sha256": "2c8fc996ff4997bfa970ee3c6e89244de16ea23b51cd89595323f27a57b7f257",
+      "git_blob": "1c3a4b725b7ffb003e268c2f2b1de2aea765ab20",
+      "normal_create": true,
+      "normal_fullfetch": true
+    },
+    {
+      "name": "STATIC_METADATA.json",
+      "bytes": 674,
+      "sha256": "26bba9e78b542763002dbba18fac8acc4c167995a822715a7f6158cf88875ea8",
+      "git_blob": "8af7b0df210fed9526edfb6c854587a2444023b1",
+      "normal_create": true,
+      "normal_fullfetch": true
+    },
+    {
+      "name": "AUTHOR_METADATA_HISTORY.json",
+      "bytes": 991,
+      "sha256": "f1ffad89ae01967ff0e5cc3b52a94d0a26c7dabe009fed9f735383193b709523",
+      "git_blob": "63df32ed1feb012d69c41719c332a339e791236a",
+      "normal_create": true,
+      "normal_fullfetch": true
+    }
+  ],
+  "root_entry": "REQUEST.json is the complete proposed native process request; PROCESS.json describes preserved resources and strict preconditions.",
+  "source_base": {
+    "bytes": 8070,
+    "sha256": "3c1469bd793c6c10e4a5fa4a54484475f27573098d55b70f26adf9967accb73e",
+    "git_blob": "74d2a985dc35e4f0876a7c3682978724c26e963d"
+  },
+  "patch_summary": {
+    "hunks": 4,
+    "additions": 35,
+    "deletions": 5,
+    "old_lines": 112,
+    "new_lines": 142,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "static_verification": {
+    "result": {
+      "schema": "f49-v6-author-static-metadata-v1",
+      "normal": true,
+      "checks": 171,
+      "groups": {
+        "identity": 45,
+        "request": 17,
+        "carrier": 10,
+        "input": 42,
+        "source": 16,
+        "history": 31,
+        "observation": 10
+      },
+      "scope": "Pure JS text/JSON/identity checks only; no Python parsing, import, compiler, Cargo, test, H, native or project execution.",
+      "patch_roundtrip": {
+        "hunks": 4,
+        "additions": 35,
+        "deletions": 5,
+        "old_lines": 112,
+        "new_lines": 142,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      "old_cancelled_preserved": true,
+      "old_v4_success_claimed": false,
+      "new_v6_job": null,
+      "new_v6_result": null
+    },
+    "not_runtime_or_compiler_verification": true
+  },
+  "v5_superseded_history": {
+    "bytes": 1466,
+    "sha256": "ff35260aacffb55edea343f3355adee6a6ab36faae146ae5a2b306b9a9e2b35e",
+    "git_blob": "b400df6122c8f1cc204e9a3ee8477fb487216d18"
+  },
+  "actual_v4_cancelled_history": {
+    "exit": {
+      "bytes": 501,
+      "sha256": "4e24d8839be36377c503ba4b8c24f168d5e8fcad5645a93345450bc55608432e",
+      "git_blob": "8ff1b331634b3e2aad34f260dc978a4a4e15551e"
+    },
+    "witness": {
+      "bytes": 207,
+      "sha256": "c633a11ec16ca750ecb852c8d160ad3ddb494d8839d8bb54aff9f993bf160a80",
+      "git_blob": "4a85b453d1e96708859dc2f64d1c4c5f0ee5bca2"
+    },
+    "stdout": {
+      "bytes": 6104,
+      "sha256": "f573aa1bbd5819449a950e8294c323c5edd367a5f0fbadd53d6742c6a9da816e",
+      "git_blob": "a018c39272d3236c034465aff37842915b7f8a69"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  },
+  "later_observation": {
+    "request": {
+      "bytes": 1306,
+      "sha256": "694ade098fd50cbd0edbed1a181af66c229119e29b425ae990ccba4681e03427",
+      "git_blob": "63b215357fc2383172f97229c3f6cdab5e574870"
+    },
+    "stdout": {
+      "bytes": 651,
+      "sha256": "85626c513240f652453780f296b1739c143d7c08e2df8a1c5311c17343c3d6ba",
+      "git_blob": "7a73a2d33d91c0bdfa811ee93d97466d737394b8"
+    },
+    "status": {
+      "bytes": 730,
+      "sha256": "b879422b48d2396a6a80de5eff4f8730e86e4102495362c709ec7632e293230e",
+      "git_blob": "daf97328903f4915f738ba200cb6e74d20e545d0"
+    }
+  },
+  "invariants": [
+    "original six complete Cargo menus and seven expected binaries",
+    "all 27 complete source-pin records, V8 pair, module lock and old success prerequisite unchanged",
+    "whole six-build loop, artifact checks, bwrap resource and post-source gate byte-identical",
+    "7200-second request, 12 GiB memory, 400% CPU, nice 15, jobs 1, 128 GiB minimum free unchanged",
+    "new target exclusively absent; no cache cleanup or old artifact adoption",
+    "old cancellation and unknown disappearance cause retained",
+    "scoped tests still await normal V6 artifact/result/terminal binding"
+  ],
+  "actual_v6_job": null,
+  "actual_v6_result": null,
+  "execution_boundary": {
+    "H_calls": 0,
+    "Python_source_parse_import_AST": 0,
+    "compilations": 0,
+    "project_tests": 0,
+    "science": 0,
+    "worktree_mutations": 0,
+    "refs": 0
+  },
+  "root_remaining": "Independent complete review and sole execution; actual new success has not been observed."
+}

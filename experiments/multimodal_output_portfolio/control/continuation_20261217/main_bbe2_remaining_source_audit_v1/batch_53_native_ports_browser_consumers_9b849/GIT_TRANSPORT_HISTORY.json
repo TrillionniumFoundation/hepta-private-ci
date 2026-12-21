@@ -1,0 +1,59 @@
+{
+  "schema": "hepta-b53-git-transport-history-v1",
+  "events": [
+    {
+      "action": "immutable_create",
+      "filename": "COMPLETE_READ_LEDGER.json",
+      "expected_git_blob": "d0f96312fc2d21e87baa385f1d47da25ebe3de1a",
+      "result": "helper_threw_create_mismatch",
+      "raw_first_response_retained": false,
+      "science_or_project_execution": false
+    },
+    {
+      "action": "normal_fetch_expected_blob",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}"
+          }
+        ],
+        "structuredContent": {
+          "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}",
+          "error_code": "NOT_FOUND",
+          "error_data": {
+            "message": "Not Found",
+            "documentation_url": "https://docs.github.com/rest/git/blobs#get-a-blob",
+            "status": "404"
+          }
+        },
+        "isError": true
+      },
+      "result": "404_not_found"
+    },
+    {
+      "action": "retry_same_immutable_create",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "sha": "d0f96312fc2d21e87baa385f1d47da25ebe3de1a"
+        },
+        "isError": false
+      },
+      "expected_git_blob": "d0f96312fc2d21e87baa385f1d47da25ebe3de1a"
+    },
+    {
+      "action": "normal_complete_fetch",
+      "git_blob": "d0f96312fc2d21e87baa385f1d47da25ebe3de1a",
+      "content_equal": true,
+      "bytes": 50355,
+      "sha256": "7c91e05c88ae15cb315975a76234c632f379b40490cb7fe7092ab39290fcc9a1"
+    }
+  ],
+  "source_or_read_credit_changed": false
+}

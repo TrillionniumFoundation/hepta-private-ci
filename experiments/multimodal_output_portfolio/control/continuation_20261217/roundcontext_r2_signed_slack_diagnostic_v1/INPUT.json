@@ -1,0 +1,174 @@
+{
+  "schema": "roundcontext-r2-reservation-288-input-v1",
+  "source": {
+    "file": "diagnose_round_context_r2.js",
+    "git_blob": "0d0091f75446197239dfaae303b7e5d725f8b458",
+    "bytes": 37357,
+    "sha256": "5a99db19a2a6496665ccc3aed2387fcd2ff6445fe5a00eb7a5a74836b6fb6d62"
+  },
+  "original_theta0": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+  "anchor_checkpoint": "5f668da1e0acc038aedf7448e7403b1078d058147b1d63592de144a984a1df22",
+  "files": [
+    {
+      "file": "PARENT_EXACT_MODEL_CHECK.json",
+      "git_blob": "5595dea8fcad9c1db33c9e02560835c29d7df3b8",
+      "bytes": 16629,
+      "sha256": "c169ff8dbadebc447ba02012b88b8e0e6a05332c354f89b6ffd34818d9f4873a"
+    },
+    {
+      "file": "CURRENT_ANCHOR_STATUS.json",
+      "git_blob": "4779e3318edaa7d6b09a4ac554046e0573a27fa4",
+      "bytes": 66092,
+      "sha256": "69673aa8966f9dcc61a02836d72ff789d1c9fa7814dd5df46cf8e58a5e645acd"
+    },
+    {
+      "file": "endpoint_lambda_1.json",
+      "git_blob": "7201513779f49682970fea44fcfff04d22e379bb",
+      "bytes": 194852,
+      "sha256": "2611e6d7d51d90686f6e82e566510a20a6ed3c055b4a4fc15184c0d1db05ea58"
+    },
+    {
+      "file": "endpoint_lambda_1_2.json",
+      "git_blob": "fc54e7dc14adc8db0ea874b1f5156fed8b698d20",
+      "bytes": 196032,
+      "sha256": "e133a205f8690c1f446c16956f00cf48f36f3a9f74c59f1899c755f43dc2aeef"
+    },
+    {
+      "file": "endpoint_lambda_1_4.json",
+      "git_blob": "aa8ce35e815eb3224669f053c03a95de806896d7",
+      "bytes": 193008,
+      "sha256": "3109c64a72524b0ab7b9ef09ee43643e1681a37585590db53c1227efa3d58c9d"
+    },
+    {
+      "file": "TRAIN_DECISION_FROZEN.json",
+      "git_blob": "f0d79dfb5a7444bcca7a6fe434075769cbaf8bd7",
+      "bytes": 5873,
+      "sha256": "528518f59b98473f4689896c3036d7f4ff69df1965ae50a460b59307d17d1eba"
+    },
+    {
+      "file": "PRODUCER_RESULT.json",
+      "git_blob": "b60ab4f2d4b7608b6292eaa4c68440e9e9bf33e0",
+      "bytes": 15046,
+      "sha256": "a844ff259fcc219f6076f8f6948fb03c16500ab575d8ac7c18a97c00eb7f1579"
+    },
+    {
+      "file": "PRODUCER_MANIFEST.json",
+      "git_blob": "ee89c8273b0275fbfdd43df6b791446044627f88",
+      "bytes": 17326,
+      "sha256": "1a73012cd76ce3be192dff09108c64c0887c855b9c015e12216e1c0d6964a61d"
+    },
+    {
+      "file": "ROOT_PARENT_ACCEPTANCE.json",
+      "git_blob": "d54a1cd95d4458ca5a66766aa799078bcdf5d7fb",
+      "bytes": 13088,
+      "sha256": "c337f3d73f25b7d3deecbf46a18fe051effadc938568a6cadb29d6d2efcb012b"
+    },
+    {
+      "file": "PARENT_SELECTED_ENDPOINT.json",
+      "git_blob": "5b78a82b664550deb372877476cc7ecc62c4ece8",
+      "bytes": 193858,
+      "sha256": "eac2642a1a245085c3741f30ac85ef37dd0e203c6863b1d15878b9445078f2f6"
+    },
+    {
+      "file": "ROOT_R2_ACCEPTANCE.json",
+      "git_blob": "657646740977280314a49d2e1c07ccd8d233c18a",
+      "bytes": 10860,
+      "sha256": "d5d97ccf3af920c2229b8387f83dd31601e5f90012171c979580489410d4f60d"
+    }
+  ],
+  "menu": {
+    "labels": [
+      "lambda_1",
+      "lambda_1_2",
+      "lambda_1_4"
+    ],
+    "lambdas": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "1",
+        "4"
+      ]
+    ],
+    "laws": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "contexts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "coordinates": 288,
+    "groups": 84,
+    "common_posthoc_buffers": 96,
+    "checkpoints": [
+      "9c66a293b2997b84596f0d8d35bbeaf79f0ec39363cd63e9bcc500bbd5617799",
+      "22e1b722bad1ee5cd43059576246ebd0b799bdc29c1d76701eb65890ae75f521",
+      "2e3e68c34fcec5ce72dd3e0da6ecee24ef37a3d357d9039e813750025cb8a477"
+    ],
+    "quality_source_order": "law, context, modality; identical to the saved 96 represented increments",
+    "grouping": "For each lambda: all 1, law 3, modality 4, context 8, law-by-modality 12; 28 x 3 = 84",
+    "reservations": [
+      "zero E diagnostic, no prior coverage claim",
+      "posthoc point E=max(0,-R)",
+      "posthoc coordinate Ebar=max across the fixed three lambdas"
+    ],
+    "classifications": [
+      "ACTUAL_PASS_MODEL_PASS",
+      "ACTUAL_PASS_DESPITE_MODEL_SHORTFALL",
+      "ACTUAL_FAIL_MODEL_PASS",
+      "ACTUAL_FAIL_MODEL_SHORTFALL"
+    ],
+    "no_coordinate_omission": true,
+    "no_target_changes": true,
+    "no_candidate_generation": true,
+    "focus": {
+      "law": "legacy_hamilton16",
+      "context": 2,
+      "modality": 3,
+      "source": "ROOT predeclared common worst row before this arithmetic execution"
+    }
+  },
+  "limits": {
+    "max_wall_ms": 20000,
+    "max_checks": 250000,
+    "max_rational_products": 10000,
+    "max_rational_additions": 100000,
+    "max_rational_comparisons": 100000,
+    "max_bigint_products": 1000000,
+    "max_gcd_steps": 10000000,
+    "max_integer_bits": 32768,
+    "max_input_bytes": 1048576,
+    "max_input_file_bytes": 262144,
+    "max_output_bytes": 4194304
+  },
+  "authority": "ROOT explicitly authorized an additional distinct JS BigInt exact analysis of completed R2 records after the parent diagnostic; no model or H replay.",
+  "inference_scope": {
+    "represented_Ac_not_recomputed": true,
+    "no_new_VJP_Gram_LP_codec": true,
+    "posthoc_error_not_future_bound": true,
+    "no_ref_or_H": true
+  },
+  "analyzed_completed_producer_job": "1a298af1ab5-d253-3902",
+  "analyzed_completed_cold_job": "1a298bbcb7a-d253-39c1",
+  "prior_diagnostic_preserved": "e5f86fc5414c4c565b284e9d237d026aa70b93f1"
+}

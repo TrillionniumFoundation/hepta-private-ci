@@ -1,0 +1,14 @@
+{
+  "schema": "f52-metadata-parser-correction-v1",
+  "old_source": "b2cb1ff17d7a31d06bb02bf4d13c2c1ebd931e2e",
+  "new_source": {
+    "bytes": 5971,
+    "sha256": "058ab070a9f2b5b3663d634c13e318224449291c1f88a40abb2e72650fad1ca4",
+    "git_blob": "ce7b86ea8f61f7146d5c92f49b50722c457d8507"
+  },
+  "before": "segment.trimEnd().split(\"\\n\")",
+  "after": "segment.slice(0, -1).split(\"\\n\")",
+  "reason": "The frozen unified patch ends its first target with a context line consisting of a single space. trimEnd removed that valid context record before the metadata parser counted old lines. Remove only the known final newline; preserve context spaces. Production and test bytes, patch, exact replacements, input and scope unchanged.",
+  "original_failure": "6b43c1090fcc5a487768a90fd2e813394f5a5575",
+  "project_execution": false
+}

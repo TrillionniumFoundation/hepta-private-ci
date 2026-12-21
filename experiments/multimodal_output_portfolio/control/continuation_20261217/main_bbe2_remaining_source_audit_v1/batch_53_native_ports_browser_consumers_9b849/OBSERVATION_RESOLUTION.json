@@ -1,0 +1,162 @@
+{
+  "schema": "hepta-b53-observation-resolution-v1",
+  "observations": [
+    {
+      "id": "P53-01",
+      "path": "apps/hepta-browser/src/agentd-service.js",
+      "ranges": [
+        [
+          17,
+          26
+        ],
+        [
+          231,
+          244
+        ]
+      ],
+      "status": "pending_real_host_object_shape",
+      "summary_zh": "Service constructor只接受Object.prototype host；待完整读BrowserProfileHost返回facade/实例形态后再判断装配。",
+      "executed": false
+    },
+    {
+      "id": "P53-02",
+      "path": "apps/hepta-browser/src/runtime-host.js",
+      "ranges": [
+        [
+          293,
+          379
+        ],
+        [
+          735,
+          793
+        ]
+      ],
+      "related": "apps/hepta-browser/src/runtime-boundary.js1–35",
+      "status": "pending_normal_timeout_consumer_tests",
+      "summary_zh": "phase-one authority超时返回后底层Promise仍存在；consumer闭包未显式核超时后不再进入。仅正常生命周期/错误责任静态审，不做调用或故障复现。",
+      "executed": false
+    },
+    {
+      "id": "B52_P52-03_HOST_RESOLUTION",
+      "status": "owner_preserved_UNKNOWN_no_safe_retry_inferred",
+      "path": "apps/hepta-browser/src/runtime-host.js",
+      "ranges": [
+        [
+          331,
+          382
+        ],
+        [
+          386,
+          451
+        ],
+        [
+          455,
+          530
+        ],
+        [
+          534,
+          551
+        ]
+      ],
+      "summary_zh": "Host在worker dispatch前持久化意图并注册entry；普通driver error/timeout均转indeterminate并保存，原身份不重发，close拒绝未决。原worker局部回调缺失不能外推host遗失owner；真实终态仍未证明。",
+      "executed": false
+    },
+    {
+      "id": "P53-03",
+      "path": "apps/hepta-browser/src/worker-driver.js",
+      "ranges": [
+        [
+          503,
+          522
+        ],
+        [
+          567,
+          587
+        ]
+      ],
+      "related": "runtime-host.js534–575",
+      "status": "pending_normal_stop_recovery_tests",
+      "summary_zh": "stop finally即使Err也丢client/child并清profile，而host仅stopped=true删除profile；需保持session ownership直到可观察清理/可重试状态，不能用kill请求当exit。",
+      "executed": false
+    },
+    {
+      "id": "P53-01_RESOLUTION",
+      "status": "confirmed_ordinary_production_assembly_mismatch",
+      "ranges": {
+        "service": [
+          [
+            17,
+            26
+          ],
+          [
+            231,
+            244
+          ]
+        ],
+        "main": [
+          [
+            71,
+            80
+          ]
+        ],
+        "facade": [
+          [
+            1,
+            34
+          ]
+        ],
+        "runtime_host": [
+          [
+            22,
+            74
+          ]
+        ],
+        "tests": [
+          [
+            19,
+            60
+          ],
+          [
+            82,
+            90
+          ]
+        ]
+      },
+      "summary_zh": "实际main传new BrowserProfileHost，runtime facade仍class实例；service constructor使用plain-object wire helper拒绝该真实host。全部相关模块与现有fakeHost测试已完整读；无实例化/执行。",
+      "finding": "F53-01"
+    },
+    {
+      "id": "P53-04",
+      "path": "apps/hepta-control-ui/src/runtime-client.js",
+      "ranges": [
+        [
+          236,
+          277
+        ]
+      ],
+      "status": "pending_existing_tests",
+      "summary_zh": "同ID在await前没有in-flight owner；传输返回后才pending。仅本地UI状态/去重功能审阅，不推断backend重复效果。",
+      "executed": false
+    },
+    {
+      "id": "P53-03_RESOLUTION",
+      "status": "confirmed_local_stop_owner_mismatch",
+      "finding": "F53-02",
+      "full_modules_and_normal_tests_read": true,
+      "new_coverage": 0
+    },
+    {
+      "id": "P53-04_RESOLUTION",
+      "status": "confirmed_local_inflight_owner_gap",
+      "finding": "F53-03",
+      "backend_duplicate_effect_claimed": false,
+      "new_coverage": 0
+    },
+    {
+      "id": "P53-02_BOUNDARY",
+      "status": "unresolved_defensive_lifecycle_review_only",
+      "summary_zh": "authority phase-one timeout不取消原promise；本批只记录尚缺late-completion ownership回归与关闭状态复核，不建立利用链、不更改授权合同，也不宣称历史故障归因。",
+      "executed": false
+    }
+  ]
+}

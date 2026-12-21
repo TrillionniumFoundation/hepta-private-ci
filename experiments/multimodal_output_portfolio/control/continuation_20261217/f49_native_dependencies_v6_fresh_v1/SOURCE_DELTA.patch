@@ -1,0 +1,77 @@
+diff --git a/native_dependency_build.py b/native_dependency_build.py
+--- a/native_dependency_build.py
++++ b/native_dependency_build.py
+@@ -3,9 +3,9 @@
+ spec=json.loads(sys.stdin.read(65537))
+ task=pathlib.Path("/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1")
+ repo=task/"repo";work=repo/"codex-rs"
+-out=task/"f49_native_dependency_build_v4";out.mkdir(exist_ok=False)
++out=task/"f49_native_dependency_build_v6";out.mkdir(exist_ok=False)
+ env=dict(os.environ,GIT_NO_LAZY_FETCH="1",GIT_OPTIONAL_LOCKS="0")
+-started=time.monotonic();records=[];artifacts={};normal=False;error=None
++started=time.monotonic();records=[];artifacts={};normal=False;error=None;recovery_observation=None
+ 
+ def pin_file(p,executable=False):
+  s=p.lstat();assert stat.S_ISREG(s.st_mode),str(p)
+@@ -31,12 +31,41 @@
+   a=pin_file(repo/row["path"]);assert a["bytes"]==row["bytes"] and a["sha256"]==row["sha256"],row["path"]
+  return rows
+ 
++def recovery_gate():
++ recovery=spec["recovery"]
++ assert recovery["job_id"]=="1a298ac45ac-d253-38da"
++ previous=pathlib.Path("/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs")/recovery["job_id"]/"exit.json"
++ a=pin_file(previous)
++ assert (a["bytes"],a["sha256"])==(recovery["exit"]["bytes"],recovery["exit"]["sha256"])
++ terminal=json.loads(previous.read_text())
++ assert terminal["job_id"]==recovery["job_id"] and terminal["launch_nonce"]==recovery["launch_nonce"] and terminal["terminal_publication_protocol"]==1
++ assert terminal["exit_code"]==-15 and terminal["cancelled"] is True and terminal["timed_out"] is False
++ assert terminal["output_complete"] is True and terminal["output_durable"] is True
++ for stream in ("stdout","stderr"):
++  count=recovery["logs"][stream]["bytes"]
++  assert terminal["log_bytes"][stream]=={"seen":count,"stored":count}
++  assert terminal["log_errors"][stream] is None and terminal["log_synced"][stream] is True and terminal["log_truncated"][stream] is False
++ observed={}
++ for name,path in (("v4_result",task/"f49_native_dependency_build_v4"/"RESULT.json"),("v4_target",task/"f49_native_target_v1"),("v4_zsh",task/"f49_native_target_v1"/"debug"/"codex-execve-wrapper")):
++  try:s=path.lstat()
++  except FileNotFoundError:observed[name]={"path":str(path),"present":False};continue
++  item={"path":str(path),"present":True,"bytes":s.st_size,"mode":oct(stat.S_IMODE(s.st_mode)),"regular":stat.S_ISREG(s.st_mode),"symlink":stat.S_ISLNK(s.st_mode)}
++  if name=="v4_result" and item["regular"] and s.st_size<=8388608:item["pin"]=pin_file(path)
++  observed[name]=item
++ report={"schema":"f49-native-build-recovery-preflight-v6","old_exit":a,"old_terminal":terminal,"observed_paths":observed,"cancellation_cause":None,"descendant_quiescence_asserted":False,"old_artifacts_admitted":False}
++ with (out/"RECOVERY_PREFLIGHT.json").open("x") as f:json.dump(report,f,sort_keys=True)
++ print(json.dumps(report),flush=True)
++ assert not observed["v4_result"]["present"],"V4 RESULT exists; preserve and review before new build"
++ assert not observed["v4_target"]["present"] and not observed["v4_zsh"]["present"],"old private target reappeared; preserve and review before fresh build"
++ return report
++
+ try:
+- target=task/"f49_native_target_v1"
++ target=task/"f49_native_build_cache_v6"
+  assert os.environ["CARGO_TARGET_DIR"]==str(target) and not target.exists() and not target.is_symlink(),"exclusive task target"
+  disk=os.statvfs(task);available=disk.f_bavail*disk.f_frsize
+  print(json.dumps({"build_target":str(target),"free_bytes_before":available,"minimum_free_bytes":137438953472,"previous_shared_artifacts_missing_before_test":True,"previous_failed_preflight_job":"1a298a2782a-d253-37f6","test_cases_executed_by_that_job":0}),flush=True)
+  assert available>=137438953472,"insufficient free space for bounded complete Rust build"
++ recovery_observation=recovery_gate()
+  previous=pathlib.Path("/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs")/spec["prior_terminal"]["job_id"]/"exit.json"
+  p=pin_file(previous);assert (p["bytes"],p["sha256"])==(spec["prior_terminal"]["bytes"],spec["prior_terminal"]["sha256"])
+  terminal=json.loads(previous.read_text())
+@@ -48,7 +77,7 @@
+   assert os.environ.get(row["name"])==row["path"],"paired V8 environment mismatch"
+  assert "CODEX_SKIP_BWRAP_BUILD" not in os.environ,"existing skip-build env prevents real bwrap admission"
+  assert len(spec["builds"])==6 and sum(len(b["bins"]) for b in spec["builds"])==7
+- print(json.dumps({"schema":"f49-native-dependency-build-start-v4","source_paths":len(spec["pins"]),"build_requests":6,"expected_bins":7,"changes_to_test_timeout_retry_selection_permissions":False}),flush=True)
++ print(json.dumps({"schema":"f49-native-dependency-build-start-v6","source_paths":len(spec["pins"]),"build_requests":6,"expected_bins":7,"changes_to_test_timeout_retry_selection_permissions":False}),flush=True)
+  for build in spec["builds"]:
+   identity=build["id"];stdout=out/(identity+".stdout.jsonl");stderr=out/(identity+".stderr.log")
+   argv=["/home/qian-qi/.cargo/bin/cargo"]+build["argv"][1:]
+@@ -105,7 +134,8 @@
+  normal=True
+ except Exception as exc:
+  error={"type":type(exc).__name__,"message":str(exc),"traceback":traceback.format_exc()[-8192:]}
+-result={"schema":"f49-native-dependency-build-result-v4","normal":normal,"exit":0 if normal else 1,"records":records,"artifacts":artifacts,"error":error,"source_pins":spec["pins"],"wall_seconds":time.monotonic()-started,"test_suite_executed":False,"new_features_or_integrity_bypass":False,"verified_project_v8_pair":spec["v8_pair"]}
++result={"schema":"f49-native-dependency-build-result-v6","normal":normal,"exit":0 if normal else 1,"records":records,"artifacts":artifacts,"error":error,"source_pins":spec["pins"],"wall_seconds":time.monotonic()-started,"test_suite_executed":False,"new_features_or_integrity_bypass":False,"verified_project_v8_pair":spec["v8_pair"]}
++result["recovery_observation"]=recovery_observation
+ if normal:result["bwrap_resource"]=bwrap_resource
+ with (out/"RESULT.json").open("x") as f:json.dump(result,f,sort_keys=True)
+ print(json.dumps({"normal":normal,"completed_builds":sum(r["returncode"]==0 for r in records),"admitted_artifacts":len(artifacts),"result_path":str(out/"RESULT.json"),"error":error}),flush=True)

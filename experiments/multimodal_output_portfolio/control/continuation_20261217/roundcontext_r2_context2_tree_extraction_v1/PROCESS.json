@@ -1,0 +1,112 @@
+{
+  "schema": "roundcontext-r2-focus-tree-extraction-process.v1",
+  "state": "PREPARED_STATIC_ONLY_NOT_EXECUTED",
+  "source": {
+    "file": "extract_context2_trees.py",
+    "git_blob": "298dcb8aafc6bb6db76d24fcc127d13215639767",
+    "bytes": 16312,
+    "sha256": "7a1afa3c08756e9d2070b631fb0d2a56433e72860855e50630e32625a901c862"
+  },
+  "input": {
+    "file": "INPUT.json",
+    "git_blob": "0f9e3e96110acf24ab81b749ccaa864026423cf4",
+    "bytes": 5482,
+    "sha256": "eb02b086b5eb57bbd6f547d1957b597991b4cdce50bf3daa4abee78264e431f4"
+  },
+  "owner": "ROOT",
+  "invocation": {
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-roundcontext-r2-focus-tree-extraction-v1/extract_context2_trees.py",
+      "--input",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-roundcontext-r2-focus-tree-extraction-v1/INPUT.json",
+      "--input-sha256",
+      "eb02b086b5eb57bbd6f547d1957b597991b4cdce50bf3daa4abee78264e431f4"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-roundcontext-r2-focus-tree-extraction-v1",
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    }
+  },
+  "root_staging": {
+    "create_new_task_root": true,
+    "write_only_new_source_and_input": true,
+    "source_bytes": 16312,
+    "input_bytes": 5482,
+    "source_SHA256": "7a1afa3c08756e9d2070b631fb0d2a56433e72860855e50630e32625a901c862",
+    "input_SHA256": "eb02b086b5eb57bbd6f547d1957b597991b4cdce50bf3daa4abee78264e431f4",
+    "existing_archives_are_read_only": true,
+    "output_must_not_exist": true
+  },
+  "suggested_outer_metadata_limits": {
+    "timeout_seconds": 25,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "internal_limits": {
+    "work_cpu_seconds": 8,
+    "work_wall_seconds": 15,
+    "publication_cpu_seconds": 10,
+    "publication_wall_seconds": 20,
+    "rlimit_cpu_soft_seconds": 11,
+    "rlimit_cpu_hard_seconds": 12,
+    "max_total_read_bytes": 8388608,
+    "max_archive_bytes": 2097152,
+    "max_tree_bytes": 2097152,
+    "max_total_output_bytes": 8388608
+  },
+  "exact_reads": {
+    "source_files": 1,
+    "input_files": 1,
+    "archives": 4,
+    "archive_bytes": 4414829,
+    "expected_total_complete_reads": 6,
+    "expected_total_bytes": 4436623,
+    "full_archive_passes": 1,
+    "member_reads_per_archive": 1,
+    "member_name": "TREE.json",
+    "media_byte_decodes": 0
+  },
+  "outputs": {
+    "normal_files": [
+      "anchor_TREE.json",
+      "lambda_1_TREE.json",
+      "lambda_1_2_TREE.json",
+      "lambda_1_4_TREE.json",
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "normal_payloads": 5,
+    "normal_total_files": 6,
+    "max_total_bytes": 8388608,
+    "content": "Four unmodified TREE.json byte strings, extraction RESULT and manifest.",
+    "failure": "Retain actually written TREE prefixes and FAILURE.json when within publication budget; nonzero exit is never rewritten. Early admission/hard termination may have only ROOT terminal/log."
+  },
+  "not_run_by_author": [
+    "Python source execution",
+    "imports of this source",
+    "AST",
+    "compile",
+    "H",
+    "model",
+    "VJP",
+    "Gram",
+    "LP",
+    "codec",
+    "candidate generation",
+    "Git ref"
+  ],
+  "static_basis": {
+    "coordinator_git": "e68e71857d9b02b024f674750c0dcb3efe78b201",
+    "archive_writer": "archive_tree at lines 429–447, ZIP_STORED writer at 323–334",
+    "tree_source_git": "ae8ae423f7811f6b896e9da2039fe07a426b9b0f",
+    "tree_writer": "tree_record at 163–190 and text_memory_tree_record at 461–474",
+    "assessment_source_git": "496220f29ebef58f818ae9a0331ce38c8f664295",
+    "schema_findings": "Assessment stores node policy audit and 73-law masses but omits individual modality quality values; TREE includes all exact payload-quality pairs and leaf payload_ids."
+  },
+  "future_analysis_boundary": "This extraction computes no M/P or policy tie gaps. A subsequent fixed data-only menu can use four TREE files and existing endpoint row witnesses for all 36 candidate×law×modality coordinates at context 2; this is not the full cohort's 288 rows."
+}

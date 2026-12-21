@@ -1,0 +1,131 @@
+{
+  "schema": "f52-original-nextest-leaf-projection-v1",
+  "original_config": {
+    "path": "codex-rs/.config/nextest.toml",
+    "bytes": 5681,
+    "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+    "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138"
+  },
+  "reference_lock_git_blob": "0bca7785bf1abdbf3f9011f8d7ab411a6119ee64",
+  "allowed_names_from_exact_lock": [
+    "block-buffer",
+    "cfg-if",
+    "codex-hepta-cognitive-types",
+    "codex-hepta-types",
+    "cpufeatures",
+    "crypto-common",
+    "digest",
+    "generic-array",
+    "hepta-hnmf-reference",
+    "itoa",
+    "libc",
+    "memchr",
+    "proc-macro2",
+    "quote",
+    "serde",
+    "serde_core",
+    "serde_derive",
+    "serde_json",
+    "sha2",
+    "syn",
+    "typenum",
+    "unicode-ident",
+    "version_check",
+    "zmij"
+  ],
+  "removed_blocks": [
+    {
+      "packages": [
+        "codex-app-server-protocol"
+      ],
+      "block": "[[profile.default.overrides]]\nfilter = 'package(codex-app-server-protocol) & (test(typescript_schema_fixtures_match_generated) | test(json_schema_fixtures_match_generated) | test(generate_ts_with_experimental_api_retains_experimental_entries) | test(generated_ts_optional_nullable_fields_only_in_params) | test(generate_json_filters_experimental_fields_and_methods))'\ntest-group = 'app_server_protocol_codegen'\n\n"
+    },
+    {
+      "packages": [
+        "codex-app-server"
+      ],
+      "block": "[[profile.default.overrides]]\n# These integration tests spawn a fresh app-server subprocess per case.\n# Keep the library unit tests parallel.\nfilter = 'package(codex-app-server) & kind(test)'\ntest-group = 'app_server_integration'\n\n"
+    },
+    {
+      "packages": [
+        "codex-app-server"
+      ],
+      "block": "[[profile.local.overrides]]\n# Use up to four app-server subprocesses locally. The global nextest pool still\n# limits this to the machine's logical CPU count.\nfilter = 'package(codex-app-server) & kind(test)'\ntest-group = 'app_server_integration_local'\n\n"
+    },
+    {
+      "packages": [
+        "codex-core"
+      ],
+      "block": "[[profile.default.overrides]]\n# These tests exercise full Codex turns and apply_patch execution, and they are\n# sensitive to Windows runner process-startup stalls when many cases launch at once.\nfilter = 'package(codex-core) & kind(test) & test(apply_patch_cli)'\ntest-group = 'core_apply_patch_cli_integration'\n\n"
+    },
+    {
+      "packages": [
+        "codex-windows-sandbox"
+      ],
+      "block": "[[profile.default.overrides]]\n# These tests create restricted-token Windows child processes and private desktops.\n# Serialize them to avoid exhausting Windows session/global desktop resources in CI.\nfilter = 'package(codex-windows-sandbox) & test(legacy_)'\ntest-group = 'windows_sandbox_legacy_sessions'\n\n"
+    },
+    {
+      "packages": [
+        "codex-hepta-learning-ledger"
+      ],
+      "block": "[[profile.default.overrides]]\nfilter = 'package(codex-hepta-learning-ledger) & test(history_exceeds_v1_record_capacity_without_resetting_chain_or_limits)'\ntest-group = 'hepta_durable_capacity'\nslow-timeout = { period = \"30s\", terminate-after = 6 }\n\n"
+    },
+    {
+      "packages": [
+        "codex-hepta-learning-ledger"
+      ],
+      "block": "[[profile.default.overrides]]\nfilter = 'package(codex-hepta-learning-ledger) & test(signed_product_history_curve_append_lookup_reopen_and_exact_retry)'\ntest-group = 'hepta_durable_capacity'\nslow-timeout = { period = \"30s\", terminate-after = 20 }\nretries = 0\n\n# Measure all four growth/reopen points and 256 real atomic domain commits.\n# This full storage experiment preserves operation leases, child deadlines and\n# the product latency acceptance threshold.\n"
+    },
+    {
+      "packages": [
+        "codex-hepta-operations"
+      ],
+      "block": "[[profile.default.overrides]]\nfilter = 'package(codex-hepta-operations) & test(growing_history_keeps_early_identity_and_domain_count_after_restart)'\ntest-group = 'hepta_durable_capacity'\nslow-timeout = { period = \"30s\", terminate-after = 20 }\nretries = 0\n\n# The 256-instance workload registers real durable state and competes with\n# the paired-process fixture for the same filesystem and subprocess budget.\n"
+    },
+    {
+      "packages": [
+        "codex-hepta-supervisor"
+      ],
+      "block": "[[profile.default.overrides]]\nfilter = 'package(codex-hepta-supervisor) & test(qualifies_256_instances_fault_waves_and_global_lock_hol)'\ntest-group = 'hepta_durable_capacity'\nslow-timeout = { period = \"30s\", terminate-after = 20 }\nretries = 0\n\n"
+    },
+    {
+      "packages": [
+        "codex-hepta-supervisor"
+      ],
+      "block": "[[profile.default.overrides]]\nfilter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'\ntest-group = 'hepta_durable_capacity'\nslow-timeout = { period = \"30s\", terminate-after = 6 }\n"
+    }
+  ],
+  "kept_generic_blocks": [
+    {
+      "packages": [],
+      "block": "[[profile.default.overrides]]\n# Do not add new tests here\nfilter = 'test(rmcp_client) | test(humanlike_typing_1000_chars_appears_live_no_placeholder)'\nslow-timeout = { period = \"1m\", terminate-after = 4 }\n\n"
+    },
+    {
+      "packages": [],
+      "block": "[[profile.default.overrides]]\nfilter = 'test(approval_matrix_covers_all_modes)'\nslow-timeout = { period = \"30s\", terminate-after = 2 }\n\n"
+    },
+    {
+      "packages": [],
+      "block": "[[profile.default.overrides]]\n# This Codex-home startup path still exceeded the broader Windows-heavy ceiling\n# in both Windows full-CI lanes after contention was reduced.\nplatform = 'cfg(windows)'\nfilter = 'test(start_thread_uses_all_default_environments_from_codex_home)'\nslow-timeout = { period = \"1m\", terminate-after = 2 }\n\n"
+    },
+    {
+      "packages": [],
+      "block": "[[profile.default.overrides]]\n# These Windows-heavy tests spawn subprocesses, session files, or JSON-RPC\n# clients and have been the dominant source of 30s full-CI timeouts.\nplatform = 'cfg(windows)'\nfilter = 'test(suite::resume::) | test(suite::cli_stream::) | test(suite::auth_env::) | test(start_thread_uses_all_default_environments_from_codex_home) | test(connect_stdio_command_initializes_json_rpc_client_on_windows)'\ntest-group = 'windows_process_heavy'\nslow-timeout = { period = \"45s\", terminate-after = 2 }\n\n# These correctness/measurement cases deliberately retain thousands of real\n# fsyncs plus acknowledged recovery. Their workload is not a 60-second product\n# latency SLO. Keep all records and durability checks, serialize the heavy disk\n# cases, and retain bounded watchdogs rather than skipping them. The explicit\n# signed growth measurement also creates thousands of independent signatures;\n# its 10-minute harness budget is not a runtime latency acceptance threshold.\n"
+    }
+  ],
+  "projected_config": {
+    "bytes": 2611,
+    "sha256": "6035f7c9db0d3418f3eaa34377c6dd7793d24d5b302e6b9902c94c44ab0c9372",
+    "git_blob": "114e7fc2df83e6c48ce98f3759cd25c2b649cc88"
+  },
+  "unchanged": "All original non-removed text, profile.default, profile.local, retries/deadlines, four generic overrides and all group definitions; only ten conjunction filters whose package is absent from the standalone lock are removed.",
+  "project_existing_precedent": {
+    "path": "qualification/memory-cell-v6/native/qualify.py",
+    "git_blob": "ba8be226140bdd57b955cae4088d869e168efb23",
+    "lines": [
+      95,
+      113
+    ]
+  },
+  "runtime_test_executed": false
+}

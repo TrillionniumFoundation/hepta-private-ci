@@ -1,0 +1,909 @@
+{
+  "schema": "hepta-b53-frozen-author-delivery-v1",
+  "author": "/root/promise_finalize_v3",
+  "directory": "main_bbe2_remaining_source_audit_v1/batch_53_native_ports_browser_consumers_9b849",
+  "planned_library_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_53_native_ports_browser_consumers_9b849",
+  "local_exact": false,
+  "local_write_or_materialization_claimed": false,
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "input_scope": {
+    "filename": "FIXED_SCOPE_INPUT.json",
+    "git_blob": "6db8d869a2de4440b62e42630162b1cd5b7ed401",
+    "sha256": "ed4b1fdf0121e3d71d8580021c27209cd8c5d1d81df2833159657626ccf95c3f",
+    "bytes": 8829
+  },
+  "formal_predecessor": {
+    "filename": "FORMAL_PREDECESSOR.json",
+    "git_blob": "0f613f292f8ea4f9f0326966c43c9fd7a5f34fba",
+    "sha256": "e8822ed9223bc45a9a94be4994e72632de8e0613e1fcecce444472371d71967b",
+    "bytes": 669
+  },
+  "pending_predecessor": {
+    "batch": "B52",
+    "delivery_git_blob": "d70f5609b9dad70add70ab6c0b18cd0541f10979",
+    "coverage_git_blob": "9284043b0994e29bc8bbaf337043d94e2c37b4ec",
+    "count": 2593,
+    "ROOT_accepted": false
+  },
+  "payloads": [
+    {
+      "filename": "FIXED_SCOPE_INPUT.json",
+      "bytes": 8829,
+      "sha256": "ed4b1fdf0121e3d71d8580021c27209cd8c5d1d81df2833159657626ccf95c3f",
+      "git_blob": "6db8d869a2de4440b62e42630162b1cd5b7ed401",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "INITIAL_PINMAP.json",
+      "bytes": 8553,
+      "sha256": "7f66aec265891f6430bab3ae945b192a93b66d5fb188abc6be4c57efbf7ec8ff",
+      "git_blob": "b5ab10cfb49f174a60adba272a7d972ce1ec6f4f",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "SOURCE_FETCH_LEDGER.actual.json",
+      "bytes": 21482,
+      "sha256": "eab4292c57bca407f3d329ece076742a935e9c01bb00b82f26939c03498f2ef0",
+      "git_blob": "f88881d0e6584168c3be67dcfdad92beda56d1ed",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "RANGE_PLAN.json",
+      "bytes": 29560,
+      "sha256": "3189838acaada9a52748d2910a6ac7ddca00923c860e0b608190feab6e8adf54",
+      "git_blob": "3d7583ad5154a48af9c4807c3f46a9958d4001c5",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "READ_HELPER.js",
+      "bytes": 2362,
+      "sha256": "232ea044284990f976ecb5d9daf7a8c0a5582a041a7c0e16e2f03e07582f7646",
+      "git_blob": "ce155ec0cf880035fd369dc79c60e398e9aaceea",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "READING_SNAPSHOT_01_BROWSER_PRODUCTION.json",
+      "bytes": 90090,
+      "sha256": "79e0e5c341a8a002565aa4ff7e4a3fa8b6c2726b4974f6ceea345136c7423280",
+      "git_blob": "24a37d0ee00d6ab485350486c81a1f73728742c2",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "READING_SNAPSHOT_02_NATIVE_PORT_AND_UI.json",
+      "bytes": 148677,
+      "sha256": "5f388e02458d074547d2404fa79be080424602b0c8f38a5cebc214b48df89d57",
+      "git_blob": "e45d1b19525724da0c72e6b839dd450eb0bb970f",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "READING_SNAPSHOT_03_COMPLETE.json",
+      "bytes": 192250,
+      "sha256": "29c602d1af8c9143cc4252ab1737bc66f82d3d6946d6a8ef81f0c15b6db3440d",
+      "git_blob": "61259b28bd83cf4431ebbb9c44b668974608e7ba",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "CURRENT_COVERAGE.json",
+      "bytes": 4124881,
+      "sha256": "270102e1a3aa6a6042dd5cdfcb71db0d7872ceb994a5376ca292a13323a82410",
+      "git_blob": "ab729bad3bc9c623d73e07f8f8c978c4f2a8710c",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "DD25_TRANSFER.json",
+      "bytes": 147091,
+      "sha256": "f70477e5ea7f76dddd84cc6830868732b41615907600cec8535b79f9e2d021dd",
+      "git_blob": "28add7ef651f1d38ab47ac986d91d73325171562",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "CLASSIFICATION_PENDING.json",
+      "bytes": 17898,
+      "sha256": "961ebd4cacce2392e7e2db95f24dfa3dc4d28c3c99c610de3ab3bfb71d7690bd",
+      "git_blob": "eb2b02e65f27bb5bce789d73e5f02d8edfe4020a",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "SOURCE_IDENTITY_MANIFEST.json",
+      "bytes": 26765,
+      "sha256": "3b3a9c452cd7c37a60761897183508272c080377436afb8e5f2fc2678c465738",
+      "git_blob": "dde9aa42e23c39ba3cd21e1e4db0e5e60e05eb6c",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "SOURCE_READ_NOTES.json",
+      "bytes": 82831,
+      "sha256": "2121c7ef19115f0ed454438176b588dbb924247f24713d09086ac8e1aa7436a0",
+      "git_blob": "edef9e3ab46f24d94700b0fc128551445e09caaf",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "COMPLETE_READ_LEDGER.json",
+      "bytes": 50355,
+      "sha256": "7c91e05c88ae15cb315975a76234c632f379b40490cb7fe7092ab39290fcc9a1",
+      "git_blob": "d0f96312fc2d21e87baa385f1d47da25ebe3de1a",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "RANGE_PLAN.final.json",
+      "bytes": 31758,
+      "sha256": "5046c0c1bb38866726b1a8af376bec9e1d1d94e29fd3790f4123e43ca1dadc25",
+      "git_blob": "64d17bf3fbc099893d3a8ff57793aa12467b5cb5",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "REJECTED_READ_HISTORY.json",
+      "bytes": 846,
+      "sha256": "ffcb480d9f61cfc78f726f95236cc3ea520011f8eeec111d9c5f260f33cdf88c",
+      "git_blob": "ac1fb216bebf66bca5802e7e4f932080b1881ec8",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "PREPARATION_HISTORY.json",
+      "bytes": 759,
+      "sha256": "f1c231d7a7a319a106293581ede02d807da137c4f3493ed9b0416f58794e6408",
+      "git_blob": "3ab57bec0b332474fbbd8f1053c283c57c7ca4a8",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "FINDINGS.json",
+      "bytes": 5091,
+      "sha256": "6e40cb4e05a1aa1500e629d505905b57cde41a31ab619b5da4afadff060331a3",
+      "git_blob": "345d7e7bd1c055a9488d4bc65809c581f98fcf76",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "OBSERVATION_RESOLUTION.json",
+      "bytes": 4453,
+      "sha256": "8572a65d3f618122745bb0aefe21a16f6584de5192645d970bd56b3c5f48dfd9",
+      "git_blob": "0cb0ce33159a4e9364bb8f9d377839fbefc2466d",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "FORMAL_PREDECESSOR.json",
+      "bytes": 669,
+      "sha256": "e8822ed9223bc45a9a94be4994e72632de8e0613e1fcecce444472371d71967b",
+      "git_blob": "0f613f292f8ea4f9f0326966c43c9fd7a5f34fba",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "OBSERVATION_BOUNDARIES.json",
+      "bytes": 665,
+      "sha256": "6eac8b1152c8c03ea09734badea95c824d809914119d3a324f91ba445df7803a",
+      "git_blob": "74f5a0a2e453bb9265ebc73608fd531b6108aa1d",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "NEXT_SCOPE_PLAN.json",
+      "bytes": 9256,
+      "sha256": "c0d6d733bcdd6d77878aaa82dcb8d88c497f7a113121dff56dfda747626f32bd",
+      "git_blob": "9164cb490a7117c7494e1d2eef5290b63cfc296c",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "CROSS_CONTEXT_PINMAP.json",
+      "bytes": 2621,
+      "sha256": "2d3171200bdba0ccb7ec20c5e0b7fe8c2e37d7843ed8650aa916e8505d18859a",
+      "git_blob": "6a41c562e43f32c5ed3be6d8395b70c2218a8e9f",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "GOAL_INTEGRATION_ZH.md",
+      "bytes": 9709,
+      "sha256": "efc1a01e51c1ccebcdad4524acdd2904fba5f46bb1ddf62dfc3df01d5ec65f15",
+      "git_blob": "3aad84f4fba26eb8b14d795d236b0d35c11cd0b6",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "FUNCTIONAL_FOLLOWUPS_ZH.md",
+      "bytes": 5247,
+      "sha256": "c9a9e19d4fa385e2d1d316f5199db77fe33c845eef5449e1d643ebe759125827",
+      "git_blob": "7b85e28e70d706dfc7b3260a00ff11a975b4e1b1",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "REPORT_ZH.md",
+      "bytes": 6541,
+      "sha256": "5b24c73072d490571f9e3c4f495f2e1d5f94270d60126f3b5f0d570d6c478b10",
+      "git_blob": "16e7ffee1c67f7207cff64945e53ce0cad7e73f7",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "VERIFY_METADATA.js",
+      "bytes": 14824,
+      "sha256": "6adfede69724af4149fe2ae33964e79cb9be3679cf6222173f605aded4f36678",
+      "git_blob": "47ca932bbbbb65965327922efd597b363d778e17",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "GIT_TRANSPORT_HISTORY.json",
+      "bytes": 1905,
+      "sha256": "9f253244f98fef6b389a957e00bf0679ffa7fd29ddd9e70bb9e3979573762f5c",
+      "git_blob": "b3d65bdb3243f971e32e573ba00849e90d964d70",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "METADATA_INPUT.json",
+      "bytes": 31669,
+      "sha256": "15b548f639a3b6e93383d1a29ed1e6cf5fb8e71621c77649863dc46d7de9623a",
+      "git_blob": "babe7fe125e7c2e0d2efedd98c989fb3b95b793e",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "METADATA_RESULT.actual.json",
+      "bytes": 749,
+      "sha256": "71950d0551d2dcde5de83a6deb9b457619a83bf276fed50c02b7e04d5bcc3fdb",
+      "git_blob": "ee7a2955603641bac5ca64b06db67d47b43eae51",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "VERIFICATION_STATUS.json",
+      "bytes": 621,
+      "sha256": "c87720227967393d31547a176e0928f285b64d9a510b43d09e3af37765910261",
+      "git_blob": "1e13c5ae64eda38bc941f027f93401ab398f3e67",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "AUTHOR_STATE_SNAPSHOT.json",
+      "bytes": 11489,
+      "sha256": "a6f78c89b5ad0a05b8bc77621b22afb900d95db7b4a85d4307e10470cc971838",
+      "git_blob": "62aeb67d68d2db62c438cfe801fe63218d8ff959",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "filename": "PAYLOAD_INDEX.json",
+      "bytes": 10248,
+      "sha256": "45a57944d1840fb0fcafb478858197dc9a548f1d9e0de3da7cb08c4a86a0cb97",
+      "git_blob": "17ee81844c065e18eaa90c3f7cfc6986d02b3a9f",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    }
+  ],
+  "payload_count": 33,
+  "payload_bytes": 5100744,
+  "source_files": [
+    {
+      "path": "apps/hepta-browser/src/action.js",
+      "bytes": 8201,
+      "sha256": "5cb3c2480927099a77730fa6ca6bea41667a94800e9292d845ac248058628ac5",
+      "git_blob": "b1949e43e7a5fc55926f306e2300681771c01021",
+      "lines": 280,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/src/agentd-protocol.js",
+      "bytes": 5396,
+      "sha256": "c9e42a1789cd7033a829d527390c6e0017da0287cfb96e16bdf43930f62b2e0a",
+      "git_blob": "be12b75031e4ce2bc6b208c5d9a6595c5887c7b0",
+      "lines": 179,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/src/agentd-service-main.js",
+      "bytes": 2430,
+      "sha256": "fd7b162a3b85f19a9544044478885d2f071bd0e26c1a2ee33d6b91116ba16ed9",
+      "git_blob": "afd3babfafa4f7ff38fa9c2702f5675a186cb2a1",
+      "lines": 89,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/src/agentd-service.js",
+      "bytes": 8879,
+      "sha256": "019a8d2978d3dec105e6f88092678c3fc2a589ccd7ae30b3dc4fb627e608a96b",
+      "git_blob": "89193860b676c7c88d7f5ab22e912a3b3aa0fd36",
+      "lines": 318,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/src/bridge.js",
+      "bytes": 4886,
+      "sha256": "ca1ec0ec908cde5edc3eee18b812be209befb2fb9f93305690a9f578776c9b0d",
+      "git_blob": "a30f780f7692bb64277d8b9d6222e32959712d5d",
+      "lines": 158,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/src/browser.js",
+      "bytes": 8453,
+      "sha256": "73bc49ad5267a3edb925d9f2ce9ac3ef2f6155cc092519cc4fd710dc0beb4a59",
+      "git_blob": "cc40ff2a041de34a85d208a46781bbf68a5855bd",
+      "lines": 264,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/src/journal.js",
+      "bytes": 12334,
+      "sha256": "4c553881a7ccf61d7700eda71c1cdc0bd0ea35497764a6016070d066e712e450",
+      "git_blob": "f31e9ae5ab65e9b2da1837b92b0b7da012561588",
+      "lines": 418,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/src/runtime-boundary.js",
+      "bytes": 1347,
+      "sha256": "d62572bbeef6b95e7b51402223943cd572d312bd29dae005d5aff1b83344d327",
+      "git_blob": "1efb47a694c258ec48897ec625acd085668f6a73",
+      "lines": 52,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/src/runtime-contract.js",
+      "bytes": 7801,
+      "sha256": "25a6cf80e99e539a9bdb282d8e0d4227eef7736027ba64cc396898d6d9edea63",
+      "git_blob": "a5b43a18ae2bbe08b49269b57934785711ba8f7b",
+      "lines": 257,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/src/runtime-host.js",
+      "bytes": 26482,
+      "sha256": "54a9873708ec43e38ed38b24d5b4dc716b08a27ae400e88a7bc3dca71262d9c6",
+      "git_blob": "02af3824c63158480b820edef84cc728b8acdecf",
+      "lines": 807,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/src/runtime.js",
+      "bytes": 940,
+      "sha256": "b1b8e529571976544ea593980fde4b0da413c489a984e1e6728e8054993ab4f1",
+      "git_blob": "fc532344cce5ef96afb2272fd320f42659b8ed1c",
+      "lines": 34,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/src/worker-driver.js",
+      "bytes": 16898,
+      "sha256": "5539346c00a95c89331cf5923cfd6c3ca2dbe47d69273887123afdf7714b413a",
+      "git_blob": "b2b6a7e8dcfe635232a35b3b1e56009fbeeb8689",
+      "lines": 589,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/src/worker-protocol.js",
+      "bytes": 5505,
+      "sha256": "6785360d21bafbc8309bc5e92497adbc583c15daa68eb53f3186c65c22f97a63",
+      "git_blob": "7f564bc9890f1cbd4bc61e2523a14adc07178287",
+      "lines": 189,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/test/action.test.js",
+      "bytes": 1837,
+      "sha256": "44345cff6f1fe36966b5e83a9d58db117f122d91f230fcba9b428fdd00410c85",
+      "git_blob": "e44ec0898ec8541e2831ae063e24a833f64b4999",
+      "lines": 75,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/test/agentd-service.test.js",
+      "bytes": 5356,
+      "sha256": "1476510df89930bd05fb0e67ae2031e56621d2aefdec28983590991c1618c299",
+      "git_blob": "a4678072e53bd69bab4b256cab8008f77f061452",
+      "lines": 174,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/test/bridge.test.js",
+      "bytes": 3537,
+      "sha256": "8df4f8acfc800d940a23c613d7df989a49b499dae910cf3027a34b245fb0cd55",
+      "git_blob": "9694e63b36981bf9b6fa992ab81d85daede23c1e",
+      "lines": 127,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/test/browser.test.js",
+      "bytes": 14591,
+      "sha256": "1787b2e1a9a7498f35b7f0d196ad048170f137d43af2c832b8ba5e78c1141877",
+      "git_blob": "a94e3f9cf89ab6076ecb33135034966f5c9dbbca",
+      "lines": 492,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/test/journal-durability.test.js",
+      "bytes": 8828,
+      "sha256": "62478e28a0d3989f083e9e0037a2731bda43381f7993ab83deaa0f470bbae7f9",
+      "git_blob": "08f4e6e357b82b4bfd134e32382f6bbbc6e15e60",
+      "lines": 273,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/test/journal-monotonicity.test.js",
+      "bytes": 10087,
+      "sha256": "227077b57dbde7f166e2f8cfc3ee29452e1dea85e281174690b2d06f5c56fa29",
+      "git_blob": "95307f23a43e915f59254b0de7738fe83bb2064f",
+      "lines": 283,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/test/journal.test.js",
+      "bytes": 2441,
+      "sha256": "4dc8a55c1cca975dbda54796338eaff1f6257de9e422d0aec53df6fba89be2ea",
+      "git_blob": "f9066b48bb630771acc8c80491244e24d68a40ad",
+      "lines": 76,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/test/runtime.test.js",
+      "bytes": 14876,
+      "sha256": "4e46f6a61e95c6e0861a6fd44d47176c80a41ef530432b64b3fde9f25bb73943",
+      "git_blob": "37af25c309ea9a16f98b0621cbc24ee98d121be8",
+      "lines": 491,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/test/worker-driver.test.js",
+      "bytes": 9566,
+      "sha256": "77edad29cb2d7566c90b0c0bf239b141191095d188074249bd0ff26ab2a276ed",
+      "git_blob": "12ba676b5522ce06008c8eea8266a4a95adb11bf",
+      "lines": 305,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-browser/test/worker-protocol.test.js",
+      "bytes": 2583,
+      "sha256": "87b7a9b9457b1e47a365cab524fbed0eee48c3ad7805e927a27a6c5b3fd93398",
+      "git_blob": "05b29268d3bfc19d052524e6d70ea80f2c4aec14",
+      "lines": 87,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/native_inference_port.py",
+      "bytes": 10046,
+      "sha256": "acb4fd616e2d89b7f43ad9920f3e6c990ec2dcc15ff9915b1fd440e2ea314b2f",
+      "git_blob": "82aa055350159cb1c10447820a062db26400fcb4",
+      "lines": 187,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/test_native_inference_port.py",
+      "bytes": 6317,
+      "sha256": "7f3a925987fd6871351446e1a66e2940b7f44ad9b2025b7a9c51426cfb0941a7",
+      "git_blob": "6fc128c335007c9c523ba9ce4b8389c0fe81379f",
+      "lines": 121,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-control-ui/src/agentd_bridge.js",
+      "bytes": 9090,
+      "sha256": "0257fa7f3ca16d1f4f6a46f6ee76eec6196173ee22e7bc81a3a3649becc8bffd",
+      "git_blob": "282ec069de032697fdb68e5e73488a77525f8712",
+      "lines": 311,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-control-ui/src/control.js",
+      "bytes": 5918,
+      "sha256": "ead0c0ebe1cecfcff691519304550ad5c9a17725ba880a8a78336ea720d84a92",
+      "git_blob": "7f95497770b4cb9f46070f66e9d0f46ebc2f61c3",
+      "lines": 197,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-control-ui/src/runtime-client.js",
+      "bytes": 8188,
+      "sha256": "a5a18e5e95603006b5d4e878d8a3d4d477e2797881b07766d1a9301782ef2cd3",
+      "git_blob": "cc32da1c570a96677ce13f99530801e005fcc1ec",
+      "lines": 285,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-control-ui/test/agentd_bridge.test.js",
+      "bytes": 6430,
+      "sha256": "4b8d6534873214a20223e668c43c55e4ab7c10cbeace7e84e0ec4fbcb9674df7",
+      "git_blob": "f3498e75d9db445de094596e0183d081c5958f9b",
+      "lines": 229,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-control-ui/test/control.test.js",
+      "bytes": 10404,
+      "sha256": "b5e11f8f327401ce95485204242e32f17d5ae7cf0ed3debfd9c1e2c6d10d2c3f",
+      "git_blob": "87b9625272bc1a7dfca334bfdc1fdb40a5550bbf",
+      "lines": 389,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-control-ui/test/runtime-client.test.js",
+      "bytes": 2842,
+      "sha256": "eab8a35c571a12ac66e0771d3b8719b96595a668882ea66d4d65236ef63b7150",
+      "git_blob": "3cfcd1524403c97aecf62956dc64f3feaace6672",
+      "lines": 111,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-native/src/native.js",
+      "bytes": 4203,
+      "sha256": "9af8c3f0b64a8650b2e2ff5c2e2d628e51da3b750f8324cf8efe231f22ccce33",
+      "git_blob": "7dbb7bd0fa56eeeae01bd5480955ef4c65e7b17c",
+      "lines": 137,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-native/src/shell-runtime.js",
+      "bytes": 8942,
+      "sha256": "b8c4adf07caa8b137bd40a79b3fa8c1c57e143e138e8de911dce8a744a145c27",
+      "git_blob": "3ea3076124be1eede2c3a0c64297692cd6ed3acd",
+      "lines": 311,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-native/test/native.test.js",
+      "bytes": 5456,
+      "sha256": "421546656a0fe5dabf757c065604161c28ce046e3d181c0edd7e9d1d181571da",
+      "git_blob": "d1d65d6212bcf741f65a91a2bc129a6592999ae9",
+      "lines": 200,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "apps/hepta-native/test/shell-runtime.test.js",
+      "bytes": 3929,
+      "sha256": "fa0f1ada30307abc83b3917d87e801f59bf6999c416eeaacdf73bbd497756177",
+      "git_blob": "40fb2fdb3cb6bc38898ee9d3362f1866075a4c91",
+      "lines": 149,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "qa/hepta-p0-p7-readiness/test_audit.py",
+      "bytes": 14482,
+      "sha256": "17d28c679cf369219fe514c5fe72e4b528fe47d8c3c7fe53ffb07663e72f512c",
+      "git_blob": "98faac2307dffd7e1d3f5b67ab5ad015a90cbaaa",
+      "lines": 367,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/hepta_ci_exec.py",
+      "bytes": 12863,
+      "sha256": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1",
+      "git_blob": "c9434b3a4afb31f80e323d543936386a2fa738de",
+      "lines": 328,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/hepta_ci_candidate.py",
+      "bytes": 2867,
+      "sha256": "6c7e0f44440adee500ff29e9197d59f8a06f0e88c7577c5b0936c9e37a35fb6d",
+      "git_blob": "5149fc59370a12d18a367a9c7cefd15fb738fc00",
+      "lines": 78,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/hepta_ci_history.py",
+      "bytes": 4758,
+      "sha256": "277ce2607ffb94f971327f95a55a6592900bf6363c0a0ce99801a89d0011ce52",
+      "git_blob": "aac7ae88296c7d32e2ea0a837714b3f5dc2d3fe8",
+      "lines": 139,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/hepta_ci_scope.py",
+      "bytes": 12802,
+      "sha256": "334e36de1c1d32d34d3a1876288a0b745e577bf6da8ab8fa5676f7d60db5a449",
+      "git_blob": "a9d5b56f960b142e31a0a3b7c5eb58721b9f8c9e",
+      "lines": 360,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/test_hepta_ci_exec.py",
+      "bytes": 16639,
+      "sha256": "f745fd5543283c915182df51755eeb046be37267ad0b08b7157be5de46a7222d",
+      "git_blob": "f3f987a326d29c36c203a458b3796f04073c767f",
+      "lines": 411,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/test_hepta_ci_exec_deadline.py",
+      "bytes": 7108,
+      "sha256": "c4dcebf983bf3a5075333deeb8515ddb7109927ae47d4ddd3ef36525d2f6cb1f",
+      "git_blob": "46a921675313f43a3720f69334d49599695fb27d",
+      "lines": 194,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/test_hepta_ci_exec_output.py",
+      "bytes": 10657,
+      "sha256": "b387cad491c8bdbd2bfe3c5433dd28a303b08f08c9ee8c2771f935f86c524646",
+      "git_blob": "f92628ad9b15cdad591dbc30b6c90e2074a501aa",
+      "lines": 258,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/test_hepta_ci_history.py",
+      "bytes": 9861,
+      "sha256": "d7f482e47f41deb9bae62fb663cd3d9cc9d84472f3e250f23ec0d0df8cc993f6",
+      "git_blob": "c7d97960bb1e69778cfcf4dafbf0b06bb57ee8ef",
+      "lines": 225,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/test_hepta_ci_source_identity.py",
+      "bytes": 21740,
+      "sha256": "6e2fa720f2d8ceecc9b71b22fe4162a7a4fedbdf05750e2443bbd8a8cfade05f",
+      "git_blob": "3263241ba9309b751bee25d8777c595f96b07ebc",
+      "lines": 505,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/test_hepta_ci_v8.py",
+      "bytes": 4428,
+      "sha256": "a29d67aeeef462955a2be60bd8aa52b53cf71df6b17d15e78b3043068c72ae0b",
+      "git_blob": "b0f85b444f7e45c3eafe6fc8e185d677844ea35a",
+      "lines": 106,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/test_hepta_ci_cargo_entrypoints.py",
+      "bytes": 7600,
+      "sha256": "3e333370772f754a1586dfff4bc268c642012eb8d3295f68673ed47f04ff5946",
+      "git_blob": "1544ff6a38118164cd17e648a93d3c7eb89159b2",
+      "lines": 187,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/test_hepta_algorithm_semantics.py",
+      "bytes": 7517,
+      "sha256": "8fff5bca4e4c7c96373263b53b8a8d04127bde8ef9807fc935bc3c3cd236f646",
+      "git_blob": "99d0fe097021772d5dc9d7532e4bf1141ba60be9",
+      "lines": 173,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/test_hepta_cell_population.py",
+      "bytes": 7697,
+      "sha256": "f7215d611a6e0642f1ab58a372265eb8c2e19e8a15530d1dc912dec49ca7f6ad",
+      "git_blob": "1e5648cf1dcdd24caf5ab119bdb4526cb2635585",
+      "lines": 217,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    },
+    {
+      "path": "scripts/test_hepta_ci_dependency_scaling.py",
+      "bytes": 3777,
+      "sha256": "9ac2e232f4354028f4272fd4852c449d7e2ff9513ef6a44da4a821395a55c24f",
+      "git_blob": "cb39b88ad869a3f13a466af75b4feb264d22786f",
+      "lines": 91,
+      "normal_fullfetch": true,
+      "source_origin": "B53_normal_Git_fullfetch_not_semantic_read"
+    }
+  ],
+  "raw_files": 50,
+  "raw_bytes": 409815,
+  "raw_lines": 12283,
+  "complete_read_segments": 96,
+  "new_complete_displays": 96,
+  "reused_prior_complete_displays": 0,
+  "total_display_attempts": 97,
+  "rejected_truncated_segments": 1,
+  "rejected_credit": 0,
+  "exact_replacement_segments": 1,
+  "cross_context": {
+    "new_unique_credit": 0,
+    "reused_B52_documents": 6,
+    "pinmap": {
+      "filename": "CROSS_CONTEXT_PINMAP.json",
+      "git_blob": "6a41c562e43f32c5ed3be6d8395b70c2218a8e9f",
+      "sha256": "2d3171200bdba0ccb7ec20c5e0b7fe8c2e37d7843ed8650aa916e8505d18859a",
+      "bytes": 2621
+    }
+  },
+  "report": {
+    "filename": "REPORT_ZH.md",
+    "git_blob": "16e7ffee1c67f7207cff64945e53ce0cad7e73f7",
+    "sha256": "5b24c73072d490571f9e3c4f495f2e1d5f94270d60126f3b5f0d570d6c478b10",
+    "bytes": 6541
+  },
+  "goal_integration": {
+    "filename": "GOAL_INTEGRATION_ZH.md",
+    "git_blob": "3aad84f4fba26eb8b14d795d236b0d35c11cd0b6",
+    "sha256": "efc1a01e51c1ccebcdad4524acdd2904fba5f46bb1ddf62dfc3df01d5ec65f15",
+    "bytes": 9709
+  },
+  "full_notes": {
+    "filename": "SOURCE_READ_NOTES.json",
+    "git_blob": "edef9e3ab46f24d94700b0fc128551445e09caaf",
+    "sha256": "2121c7ef19115f0ed454438176b588dbb924247f24713d09086ac8e1aa7436a0",
+    "bytes": 82831
+  },
+  "coverage": {
+    "filename": "CURRENT_COVERAGE.json",
+    "git_blob": "ab729bad3bc9c623d73e07f8f8c978c4f2a8710c",
+    "sha256": "270102e1a3aa6a6042dd5cdfcb71db0d7872ceb994a5376ca292a13323a82410",
+    "bytes": 4124881
+  },
+  "DD25_transfer": {
+    "filename": "DD25_TRANSFER.json",
+    "git_blob": "28add7ef651f1d38ab47ac986d91d73325171562",
+    "sha256": "f70477e5ea7f76dddd84cc6830868732b41615907600cec8535b79f9e2d021dd",
+    "bytes": 147091
+  },
+  "author_snapshot": {
+    "filename": "AUTHOR_STATE_SNAPSHOT.json",
+    "git_blob": "62aeb67d68d2db62c438cfe801fe63218d8ff959",
+    "sha256": "a6f78c89b5ad0a05b8bc77621b22afb900d95db7b4a85d4307e10470cc971838",
+    "bytes": 11489
+  },
+  "fixed_candidate_paths": 2643,
+  "DD25_snapshot_candidate_paths": 2643,
+  "candidate_ROOT_review_pending": true,
+  "formal_fixed_paths": 1793,
+  "formal_DD25_paths": 1795,
+  "current_main7e606_coverage_transferred": false,
+  "remaining_fixed_unique_paths": 9993,
+  "remaining_hepta_unique_paths": 172,
+  "unallocated_classification_paths": 52,
+  "new_unallocated_classification_paths": 3,
+  "exact_classification_remaining": false,
+  "metadata_execution": {
+    "normal": true,
+    "checks": 36641,
+    "cell_id": "g9:273",
+    "result": {
+      "filename": "METADATA_RESULT.actual.json",
+      "git_blob": "ee7a2955603641bac5ca64b06db67d47b43eae51",
+      "sha256": "71950d0551d2dcde5de83a6deb9b457619a83bf276fed50c02b7e04d5bcc3fdb",
+      "bytes": 749
+    },
+    "input": {
+      "filename": "METADATA_INPUT.json",
+      "git_blob": "babe7fe125e7c2e0d2efedd98c989fb3b95b793e",
+      "sha256": "15b548f639a3b6e93383d1a29ed1e6cf5fb8e71621c77649863dc46d7de9623a",
+      "bytes": 31669
+    },
+    "source": {
+      "filename": "VERIFY_METADATA.js",
+      "git_blob": "47ca932bbbbb65965327922efd597b363d778e17",
+      "sha256": "6adfede69724af4149fe2ae33964e79cb9be3679cf6222173f605aded4f36678",
+      "bytes": 14824
+    },
+    "not_project_tests": true,
+    "not_ROOT_acceptance": true
+  },
+  "functional_followups": {
+    "filename": "FUNCTIONAL_FOLLOWUPS_ZH.md",
+    "git_blob": "7b85e28e70d706dfc7b3260a00ff11a975b4e1b1",
+    "sha256": "c9a9e19d4fa385e2d1d316f5199db77fe33c845eef5449e1d643ebe759125827",
+    "bytes": 5247
+  },
+  "findings": [
+    "F53-01 real host class rejected by service plain-object validation",
+    "F53-02 stop cleanup owner/state mismatch on ordinary error",
+    "F53-03 local client in-flight responsibility recorded only after async port"
+  ],
+  "next_scope": {
+    "filename": "NEXT_SCOPE_PLAN.json",
+    "git_blob": "9164cb490a7117c7494e1d2eef5290b63cfc296c",
+    "sha256": "c0d6d733bcdd6d77878aaa82dcb8d88c497f7a113121dff56dfda747626f32bd",
+    "bytes": 9256
+  },
+  "next_scope_paths": 50,
+  "next_scope_bytes": 508520,
+  "next_scope_read_credit": 0,
+  "next_priority": "Implement frozen separate static F52-01 checked generation/F52-02 effective delta ordinary reference repair and tests; then B54.",
+  "normal_Git_evidence": "Every payload created with normal immutable Git create_blob and complete fetch compared byte-for-byte; raw50 source normal complete fetch against fixed original tree. No refs/commit/tree update. One create mismatch+404 retained, same immutable body retry succeeded.",
+  "history_preserved": [
+    "r030 truncated zero credit, r097 complete same interval",
+    "priorB52 andB36formal unchanged",
+    "GIT_TRANSPORT_HISTORY preserves create mismatch/404 before same-body normal retry",
+    "old scientific failures/UNKNOWN not rewritten"
+  ],
+  "optional_peer_status": "No external B53 independent semantic peer claimed.",
+  "science_execution": 0,
+  "project_execution": 0,
+  "tests_executed": 0,
+  "H_calls": 0,
+  "refs_changed": 0,
+  "whole_repository_audit_complete": false
+}

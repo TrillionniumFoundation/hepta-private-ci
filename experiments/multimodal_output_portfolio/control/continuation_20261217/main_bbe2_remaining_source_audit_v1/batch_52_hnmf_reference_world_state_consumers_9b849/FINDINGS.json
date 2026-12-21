@@ -1,0 +1,116 @@
+{
+  "schema": "hepta-b52-static-findings-v1",
+  "findings": [
+    {
+      "id": "F52-01",
+      "title_zh": "HNMF参考代号递增未统一返回现有typed算术错误",
+      "kind": "ordinary_functional_reference_correctness",
+      "severity_scope": "qualification_only; no production caller established",
+      "path": "qualification/hnmf-reference/src/lib.rs",
+      "git_blob": "23573cbdd50d4357d709764de458d3e18060a1f4",
+      "source_ranges": [
+        [
+          567,
+          576
+        ],
+        [
+          669,
+          685
+        ],
+        [
+          1158,
+          1175
+        ],
+        [
+          1247,
+          1262
+        ]
+      ],
+      "status": "confirmed_by_full_static_source; unexecuted; fix_design_only",
+      "evidence_zh": "构造允许任意非零u64 generation；topology validate、plasticity与forget提案/应用使用直接generation+1，同时错误枚举已有ArithmeticOverflow。当前实现未把代号耗尽作为相同typed Err合同处理。",
+      "minimal_fix_zh": "在构造后继/比较next_generation前用checked_add(1).ok_or(ArithmeticOverflow)，复用一个私有后继计算入口；所有会失败的校验先于修改，保留clone提交语义和四个authority=false常量。",
+      "normal_regressions_zh": [
+        "普通generation1→2的plasticity/forget/topology仍对齐。",
+        "纯参考计数接口在无后继时返回typed Err且原fabric/提案不变；不做release/debug差异复现或攻击流程。"
+      ],
+      "production_integration_claimed": false,
+      "executed": false,
+      "postimage_created": false
+    },
+    {
+      "id": "F52-02",
+      "title_zh": "HNMF饱和塑性提案与自身apply的一致性不符",
+      "kind": "ordinary_functional_producer_consumer_contract",
+      "severity_scope": "qualification_only; deterministic proposal/apply mismatch",
+      "path": "qualification/hnmf-reference/src/lib.rs",
+      "git_blob": "23573cbdd50d4357d709764de458d3e18060a1f4",
+      "source_ranges": [
+        [
+          1118,
+          1133
+        ],
+        [
+          1146,
+          1154
+        ],
+        [
+          1189,
+          1213
+        ],
+        [
+          1747,
+          1807
+        ]
+      ],
+      "status": "confirmed_by_full_static_source; unexecuted; fix_design_only",
+      "evidence_zh": "producer先限幅delta，再把old+delta截断为new，但保存的delta仍是最终饱和前数值；consumer要求new-old==delta。普通有界更新触及weight/threshold端点时，该参考实现可以拒绝自己的提案。原内联用例未覆盖这种饱和往返。",
+      "minimal_fix_zh": "保留raw调制和每步最大delta预算；在new最终截断之后保存effective_delta=new-old。eligibility trace更新仍须保留，即使最终effective_delta为零；apply继续核精确差值/上下界/代号和身份，不放松校验。",
+      "normal_regressions_zh": [
+        "正常正/负方向接近端点的weight提案，经apply接受且结果=保存new，delta=新旧差。",
+        "threshold达到合法边界时同样往返；未饱和旧用例保持原数值。",
+        "已在端点的正常eligible更新若effective_delta=0仍按原合同更新trace；原fabric保持不变。"
+      ],
+      "production_integration_claimed": false,
+      "executed": false,
+      "postimage_created": false
+    }
+  ],
+  "execution": false,
+  "coverage_credited_from_context": 0,
+  "unresolved_observations": [
+    {
+      "id": "P52-03",
+      "status": "static_local_boundary_pending_host_contract",
+      "path": "apps/hepta-browser/servo-worker/src/main.rs",
+      "git_blob": "84d4f2d1410e44c53e6be368670c85da7258c58c",
+      "ranges": [
+        [
+          297,
+          346
+        ],
+        [
+          424,
+          451
+        ],
+        [
+          476,
+          521
+        ],
+        [
+          615,
+          618
+        ]
+      ],
+      "summary_zh": "普通fixed JS dispatch遇Result Err或等待超时后，本worker没有插入该operation及保留callback completion；reconcile仅从已存operation读取且只持有pending navigation。需要以正常已交付异步操作的owner合同核对，不能把超时当未执行。",
+      "no_execution": true,
+      "no_attack_or_reproduction": true,
+      "scope": "No production defect severity or replay authorization inferred without host-consumer evidence."
+    }
+  ],
+  "not_claimed": [
+    "No exploit or adversarial reproduction.",
+    "No project tests or code executed.",
+    "No production HNMF activation/caller inferred.",
+    "No complete production model integration or optimum proved."
+  ]
+}

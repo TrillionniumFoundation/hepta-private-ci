@@ -1,0 +1,44 @@
+{
+  "schema": "hnmf-reference-generation-delta-targets-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "fixed_catalog_git_blob": "dd2065c4d76fe919e0f649046336ae1fd76b380a",
+  "targets": [
+    {
+      "repo_path": "qualification/hnmf-reference/src/lib.rs",
+      "operation": "modify",
+      "preimage": {
+        "bytes": 73500,
+        "sha256": "a9510bafba0151afcba35ce2347bd39f698d7ba59174388ff5f6c10e7b4a8eca",
+        "git_blob": "23573cbdd50d4357d709764de458d3e18060a1f4"
+      },
+      "postimage": {
+        "bytes": 74051,
+        "sha256": "acb81cb2b0a1af1ef8c56967d9c81138b820e138a51f19cc5f6ee0142c42b984",
+        "git_blob": "bb5d0b7b54ff3c3940ac4f99075ca3fd5926dd52"
+      },
+      "candidate_payload": "proposed/qualification/hnmf-reference/src/lib.rs"
+    },
+    {
+      "repo_path": "qualification/hnmf-reference/src/generation_delta_tests.rs",
+      "operation": "add",
+      "preimage": null,
+      "new_path_absent_in_fixed_catalog": true,
+      "postimage": {
+        "bytes": 13429,
+        "sha256": "2984c8c21d4a2b7040bd65e5163c728701df20eead022dc5157aa1ee712513bb",
+        "git_blob": "0c4c91396fe7b5c8fd5ef2f64772f1f39b1e73e0"
+      },
+      "candidate_payload": "proposed/qualification/hnmf-reference/src/generation_delta_tests.rs"
+    }
+  ],
+  "cargo_manifest_changed": false,
+  "cargo_lock_changed": false,
+  "bazel_lock_changed": false,
+  "public_api_changed": false,
+  "production_authority_changed": false,
+  "project_execution": 0,
+  "ref_changes": 0,
+  "application_requirement": "ROOT must compare real target preimages/new-path absence before applying in an isolated checkout; do not edit the active 27-path native worktree.",
+  "coverage_credit": 0
+}

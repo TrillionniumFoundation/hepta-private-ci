@@ -1,0 +1,29 @@
+# B52 普通功能跟进设计
+
+本批没有创建生产postimage、改原源码或运行测试。两项确认问题都位于 qualification/hnmf-reference/src/lib.rs（Git23573cbdd50d4357d709764de458d3e18060a1f4，73500 B，2076行），不能把它们写成已进入实际云端学习的事故或已部署修复。
+
+## F52-01：统一参考generation后继的typed Err
+
+完整源码链：构造669–685允许非零u64 generation；topology验证567–576、plasticity后继1158–1175、forget后继1247–1262直接使用加一。现有ArithmeticOverflow错误可表达无后继状态。
+
+最小生产差分意图是一个私有checked successor计算，并在提案构造/应用的任何修改之前完成该计算。仍要求next等于前代精确后继，不改generation合法下界、不引入饱和代号、不重用末代、不放宽任何身份校验。应用的clone后继语义和四个authority=false常量原样保留。
+
+正常回归候选覆盖可用generation的1→2和后继身份；另对该纯计数合同验证无后继时typed Err与原对象字节/字段未变。这里不构造release/debug溢出复现、不执行攻击流程，也不把这个资格参考问题提升为产品安全结论。
+
+## F52-02：饱和塑性proposal/apply往返
+
+producer1118–1133、1146–1154先限定raw delta，再对old+delta取合法范围，保存的delta却仍为最终饱和前数值；consumer1189–1213核new-old等于delta。完整原内联测试1747–1807未覆盖端点饱和的往返。
+
+最小意图保持原raw调制/每步budget计算，只把保存值改为最终new-old：先算bounded_raw_delta，再算bounded_new，再用bounded_new-old作为effective_delta。由于old已在合法闭区间且bounded_raw_delta有原上限，effective_delta仍不超过原绝对上限。不要在consumer放松差值相等校验；这样producer/consumer描述的是同一次实际状态变化。
+
+有意义的普通回归是正负weight接近合法边界、threshold接近边界、未饱和更新原数值不变，以及已经位于端点时trace仍按原合同推进。effective_delta为零不应顺手丢弃本来合法的eligibility变化。proposal不修改原fabric，apply形成单一后继。该设计没有证明参考塑性规则带来学习增益，更没有接通global recursive NDU训练。
+
+## P52-03：保留未决，不伪装确定缺陷
+
+Servo worker Git84d4f2d1410e44c53e6be368670c85da7258c58c第297–346行只有dispatch成功返回才保存StoredOperation；第476–497行固定JS求值的callback是局部Rc，普通Err/等待超时后本模块未持有该callback。reconcile499–521只看到既存记录及导航状态；615–618把Err写成普通响应。
+
+这是局部生命周期记录范围，仍需读runtime-host/worker-driver对错误与UNKNOWN的约定。不能由本模块单独推出可安全重试、原动作必未执行、历史超时根因或产品严重性。下一固定批已经包含这些真实消费者及正常测试。期间不运行浏览器、网络、故障注入或利用链，不改变原权限和导航准入。
+
+## 与主研究目标的顺序
+
+上面两个参考修复可独立维护；四输出模型的主连接依赖见GOAL_INTEGRATION_ZH.md。ROOT的27源工作树、本轮真实测试/预算/既有失败与UNKNOWN记录均未触碰。若ROOT安排实现，再为上述精确原像建立独立候选及适用原just门；本批不把尚未准备的构建/测试回执写作完成。

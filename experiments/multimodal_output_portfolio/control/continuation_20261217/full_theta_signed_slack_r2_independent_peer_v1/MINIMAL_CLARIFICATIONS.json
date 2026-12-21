@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.ndu.signed-slack-static-peer.minimal-clarifications.v1",
+  "source": {
+    "bytes": 9860,
+    "sha256": "738a6254bd07f0a9c8e9c70220bf44e0bf4d0f94b0f3c284510a62c8879ccd22",
+    "git_blob": "372a95e7c4de3e45caefd69d4ba7c32ae0a820b0"
+  },
+  "author_source_mutated": false,
+  "kind": "literal editorial suggestions only; no new scientific execution",
+  "changes": [
+    {
+      "id": "C-domain",
+      "severity": "condition",
+      "old": "在E为固定已知数、A为固定保存矩阵时，单个λ的代理域是凸多面体；三λ可行域的并一般非凸。不能声称一个普通LP在不增加变量/调用的情况下精确求解了这个并。",
+      "new": "在E为固定已知数、A为固定保存矩阵时，单个λ的质量条件是有限个闭半空间的交；实际代理域还须与声明的提议域C相交。C凸时该代理域凸，C为多面体时该代理域为多面体；一般球、硬codec或非凸条件不能仅靠“LP”名称消除。三λ可行域的并一般非凸，不能声称一个普通LP在不增加变量/调用的情况下精确求解了这个并。"
+    },
+    {
+      "id": "text-equality",
+      "severity": "condition",
+      "old": "文本保护和已确认路由若使真实输出恒定，可使用该专门事实给a=0、E=0、b=0。对等号行随意设置正经验E会人为造成代理无解，不是原text门无解。",
+      "new": "仅当当前anchor文本质量已经等于原κ、文本保护和已确认路由使声明提议域内真实文本质量恒定、且保存代理行明确为零，才能使用该专门事实给a=0、E=0、b=0。单凭输出恒定不能推出b=0，也不能忽略非零代理行。对已满足这些前提的等号行随意设置正经验E会人为造成代理无解，不是原text门无解。"
+    },
+    {
+      "id": "strict-filter-descent",
+      "severity": "condition",
+      "old": "当前可证明的是：原filter对已被接受步给严格Phi下降；给定有效E时，单点或固定菜单可行性的上述条件成立；已有父轮数据展示了缩步代理不足与真实代理差异并存。",
+      "new": "当前可证明的是：在H(anchor)>0的未完成恢复阶段，原filter对已被接受步给严格Phi下降；H=0时全部质量门已经共同满足，不再声称每个被接受零步严格下降。给定有效E时，单点或固定菜单可行性的上述条件成立；已有父轮数据展示了缩步代理不足与真实代理差异并存。"
+    },
+    {
+      "id": "same-checkpoint-quantifier",
+      "severity": "clarification",
+      "old": "若Λcert非空，至少一个菜单点通过全部质量门；仍需该点的text/domain/actions/protected/original-radius等硬门和独立cold。若Λcert为空，不能推出所有真实点均失败，因为该界可能保守，也不能推出原非线性模型无解。",
+      "new": "若Λcert非空，存在同一个λ使该checkpoint通过全部96个质量门，即∃λ∀i；这不是∀i∃λi，不能将不同checkpoint上的过门行拼成一个θF。仍需同一点的text/domain/actions/protected/original-radius等硬门和独立cold。若Λcert为空，不能推出所有真实点均失败，因为该界可能保守，也不能推出原非线性模型无解。"
+    }
+  ],
+  "suggested_complete_text_identity": {
+    "bytes": 10514,
+    "sha256": "b791e54bd662ad3b08eb763b75b639fe0c4d8682b37923261cfc14738d5a23bb",
+    "git_blob": "1f1c2a1f740c6c605eca7f73d5b350601ddef03c"
+  },
+  "reverse_reconstruction_equal_original": true,
+  "note": "The suggested complete text is not published as a replacement source. The author/ROOT may adopt these clauses in an independent addendum; frozen THEORY remains unchanged."
+}

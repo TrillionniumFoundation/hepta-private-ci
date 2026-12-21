@@ -1,0 +1,94 @@
+{
+  "schema": "roundcontext-r2-context2-breakdown-execution-receipt-v1",
+  "normal_data_diagnostic": false,
+  "single_authorized_invocation": true,
+  "attempt": {
+    "state": "RETURNED_ONCE",
+    "normal": false,
+    "source": {
+      "file": "diagnose_context2_content_and_cells.js",
+      "bytes": 39271,
+      "sha256": "d99dbe6c4a1fa7c36df156b9bb39010994489ab5b3107a8e8e4c83294b91678d",
+      "lines": 517,
+      "git_blob": "d2f7f8518a810438f3a542f610479a350dfcf9b3"
+    },
+    "input": {
+      "file": "INPUT.json",
+      "git_blob": "acd4b58ad62e813c57d2f11f5222a60de6bda1a5",
+      "bytes": 6772,
+      "sha256": "8e5625ce46d467656d3d50e427bfbab9ad010812c5086cbea9d96426e2161da9"
+    },
+    "process": {
+      "file": "PROCESS.json",
+      "git_blob": "9f9e627888ece079f0638f1780b18ec65d3e38aa",
+      "bytes": 4099,
+      "sha256": "ec1113e9762e0c5a33432ecdf1b79a55d2a69b8faa39d4ea811578aef9229ae7"
+    },
+    "started_ms": 1797862228965,
+    "finished_ms": 1797862229992,
+    "elapsed_ms": 1027
+  },
+  "source": {
+    "file": "diagnose_context2_content_and_cells.js",
+    "bytes": 39271,
+    "sha256": "d99dbe6c4a1fa7c36df156b9bb39010994489ab5b3107a8e8e4c83294b91678d",
+    "lines": 517,
+    "git_blob": "d2f7f8518a810438f3a542f610479a350dfcf9b3"
+  },
+  "input": {
+    "file": "INPUT.json",
+    "git_blob": "acd4b58ad62e813c57d2f11f5222a60de6bda1a5",
+    "bytes": 6772,
+    "sha256": "8e5625ce46d467656d3d50e427bfbab9ad010812c5086cbea9d96426e2161da9"
+  },
+  "process": {
+    "file": "PROCESS.json",
+    "git_blob": "9f9e627888ece079f0638f1780b18ec65d3e38aa",
+    "bytes": 4099,
+    "sha256": "ec1113e9762e0c5a33432ecdf1b79a55d2a69b8faa39d4ea811578aef9229ae7"
+  },
+  "result": {
+    "file": "RESULT.json",
+    "git_blob": "097fa44d6832f87118830f0fa77bf6338faa327f",
+    "bytes": 4883,
+    "sha256": "e59ad27dd03b4c13d0db08c37c3f83975e40f5321cd0b6c5fccf7e42b0fbc9e9"
+  },
+  "actual_status": "INCOMPLETE_FIXED_DIAGNOSTIC",
+  "complete_coordinates": 0,
+  "exact_counters": {
+    "checks": 9655,
+    "rational_products": 1218,
+    "rational_additions": 1626,
+    "rational_comparisons": 1205,
+    "rational_parses": 242,
+    "bigint_products": 9724,
+    "gcd_steps": 90334,
+    "maximum_integer_bits": 131,
+    "input_bytes": 1247024,
+    "completed_coordinates": 0,
+    "raw_F32_words": 90,
+    "policy_nodes": 18,
+    "physical_leaf_tables": 6,
+    "leaf_contribution_rows": 0,
+    "pair_remainder_gaps": 180,
+    "candidate_node_comparisons": 0
+  },
+  "source_bug": {
+    "line": 391,
+    "predicate": "tr.tree.inputs_sha256===trees[0].tree.inputs_sha256 && tr.tree.targets_sha256===trees[0].tree.targets_sha256",
+    "actual_fields": "four-element JSON arrays; distinct parsed array references even when their complete contents are equal",
+    "following_metadata_only_check": "canonical complete array texts equal for inputs and targets across all four already-pinned TREE objects",
+    "data_identity_failure_claimed": false,
+    "proposed_fix": "use the existing same() structural JSON comparison for these two arrays"
+  },
+  "replay_performed": false,
+  "numeric_diagnostic_calls_total": 1,
+  "proposed_new_revision_not_run": true,
+  "original_R2_candidates_rejected": true,
+  "retained_checkpoint": "5f668da1e0acc038aedf7448e7403b1078d058147b1d63592de144a984a1df22",
+  "thetaF": null,
+  "new_model_VJP_Gram_LP_codec_calls": 0,
+  "H_calls": 0,
+  "ref_changes": 0,
+  "interpretation": "This is a diagnosed implementation error in the new pure-data analyzer, not a producer, cold-verification, probability-law or model failure."
+}

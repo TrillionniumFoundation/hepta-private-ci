@@ -1,0 +1,96 @@
+{
+  "schema": "hia-preparation-manifest-count-repair-delivery.v2",
+  "status": "STATIC_REPAIR_READY_ROOT_REVIEW_AND_ONCE_EXECUTION_REQUIRED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "suggested_project_folder": "hia_q16_cubic64_managed_prepare_repair_v2",
+  "payloads": [
+    {
+      "file": "prepare_workload.py",
+      "bytes": 21863,
+      "sha256": "6b30aa983bb2ac4d4838b7928badd90819cce4c0a2f94017b3ce45eae1894a76",
+      "git_blob": "7d5e0b2e2a16b7ed9b4eebad76d77743d9539dbb"
+    },
+    {
+      "file": "INPUT.json",
+      "bytes": 4596,
+      "sha256": "d0b0c486fe635c1ccd6e0227f0727572584cd1e08e30402c1a7d75864652c0c8",
+      "git_blob": "3c12102c073c0b2f3af439d63ebce4e12a580d05"
+    },
+    {
+      "file": "PREPARE_PROCESS.json",
+      "bytes": 6953,
+      "sha256": "8a48904f6ca911b04f45059546f01ce800c18da6a4aec8a0b71af6c5f08a22f7",
+      "git_blob": "9cb8bdd4aee41d6933e2e4ecc1a065240806a8a6"
+    },
+    {
+      "file": "SOURCE_DELTA.patch",
+      "bytes": 740,
+      "sha256": "ce7285ff23d6c8fc226993636025e0c8ce1d6286c23b2ad5d48ee0d537e68067",
+      "git_blob": "371d6d6b1950dd66084455937cc1d219b5989402"
+    },
+    {
+      "file": "STATIC_SCHEMA_CHECK.json",
+      "bytes": 11217,
+      "sha256": "f46ba1332695eda29a9cbec70da162c7cc6047a76d197a239a293f27ab5863a6",
+      "git_blob": "4f96c933ceb9c95078fa43752e446280444131d5"
+    },
+    {
+      "file": "REVIEW_ZH.md",
+      "bytes": 7050,
+      "sha256": "53921387a74bae4e0dd8881bd9a0d1a0a1ab412e40480313c32c219aede539b7",
+      "git_blob": "b357674ce3df07b3c65d610c7274f4c796160f4a"
+    },
+    {
+      "file": "READSET.json",
+      "bytes": 4888,
+      "sha256": "b1c46f5cf5546d3cd95f164866f968dcce08ec1b5ae85f715118873177e47386",
+      "git_blob": "e77e2228dcb02570dce5786aefb2a13b614e97d7"
+    }
+  ],
+  "payload_count": 7,
+  "payload_bytes": 57307,
+  "normal_create_fullfetch": true,
+  "source_change": {
+    "old": {
+      "bytes": 21786,
+      "sha256": "9332f22352c7949a4bacd44599136f1afd1af2f81e4edd15ae93985d51df89b9",
+      "git_blob": "f49c8c24a3a071b875a1c5a437d3c8052e984663"
+    },
+    "new": {
+      "bytes": 21863,
+      "sha256": "6b30aa983bb2ac4d4838b7928badd90819cce4c0a2f94017b3ce45eae1894a76",
+      "git_blob": "7d5e0b2e2a16b7ed9b4eebad76d77743d9539dbb"
+    },
+    "logical_changes": 1,
+    "only_guard_changed": "len(manifest.files)+1 == received.producer.observed_file_count == 125",
+    "completion_flags_hashes_uniqueness_assessment_checkpoint_checks_unchanged": true
+  },
+  "static_checks": 125,
+  "all_eight_dependencies_unchanged": true,
+  "work_reference_menu_unchanged": true,
+  "limits_unchanged": true,
+  "new_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-hia-local-cubic64-managed-v2",
+  "original_root_untouched": true,
+  "actual_history": {
+    "ROOT_reported_job": "1a298cb0d66-d253-3af0",
+    "ROOT_reported_exit": 1,
+    "reason": "original complete file count",
+    "fixed_reference_prefix_completed": 15,
+    "saved_local_records_completed": 0,
+    "author_independently_received_failure_terminal": false,
+    "old_failure_preserved": true,
+    "not_native_failure": true
+  },
+  "execution": {
+    "author_prepare_runs": 0,
+    "Python_import_AST_compile": 0,
+    "Core_VM_native_model_solver_H_calls": 0,
+    "ref_updates": 0
+  },
+  "pending": [
+    "ROOT full review of seven repair payloads",
+    "new bounded preparation execution and actual result reception",
+    "only subsequently bind actual WORKLOAD to managed context"
+  ],
+  "scope": "Author repair and identity/schema metadata checks; not an independent numerical execution. No local materialization or update of old frozen package."
+}

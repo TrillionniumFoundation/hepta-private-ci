@@ -1,0 +1,65 @@
+{
+  "schema": "HIA-current-profile-static-Core-relation.v1",
+  "old_core": {
+    "bytes": 34700,
+    "sha256": "0c6e27886ae10a25977f81f3c40de0ac5b91723967ccf072744dbede41dd568f",
+    "git_blob": "d938cd1e2a7d97d0142fd97674b9d67655329b61"
+  },
+  "new_core": {
+    "bytes": 34719,
+    "sha256": "d5b36c8615647af28a97c07f1f0d897be825e4fa466bc9229a4c749ed4c8bdd4",
+    "git_blob": "b30078348c9d168a693dba1440457c2f2a08f727"
+  },
+  "scope": "Pure JSON structural editing and symbolic counting; no Core interpretation, verifier, compilation, oracle or native calls.",
+  "changes": [
+    {
+      "field": "module",
+      "before": "hia_q16_exact",
+      "after": "hia_ndu_q16_current_profile_v1"
+    },
+    {
+      "field": "function.name",
+      "before": "ndu_q16_exact",
+      "after": "ndu_q16_cubic64"
+    },
+    {
+      "field": "c_du",
+      "before": 137438953472,
+      "after": 274877906944
+    },
+    {
+      "field": "c_36q2",
+      "before": 154618822656,
+      "after": 309237645312
+    },
+    {
+      "field": "c_rem_scale",
+      "before": 8192,
+      "after": 4096
+    },
+    {
+      "field": "SSA identifier and all uses",
+      "before": "c_36q2",
+      "after": "c_72q2"
+    }
+  ],
+  "old_profile": {
+    "alpha": "1/4",
+    "linear": "9/8",
+    "cubic": "1/32"
+  },
+  "new_profile": {
+    "alpha": "1/4",
+    "linear": "9/8",
+    "cubic": "1/64"
+  },
+  "schema_unchanged": "hepta.hia.program.v1",
+  "function_count": 1,
+  "block_count": 3,
+  "operation_count": 284,
+  "native_operations_executed": 0,
+  "reverse_JSON_value_exact": true,
+  "rounding": "floor(65536*unique real root); neither Q32 terminal RNE nor a Q80 exact-enclosure replacement",
+  "ordinary_domain": "u32 p,a,b each <=65536; invalid reaches existing bounds trap",
+  "old_unknown_not_replayed": true
+}

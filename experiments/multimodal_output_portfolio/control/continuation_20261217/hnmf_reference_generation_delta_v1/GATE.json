@@ -1,0 +1,151 @@
+{
+  "schema": "hnmf-reference-generation-delta-root-gate-v1",
+  "status": "STATIC_REQUEST_ONLY_NOT_EXECUTED",
+  "launcher": "ROOT only",
+  "fixed_preimage_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "working_tree": "ROOT-owned isolated complete checkout; do not reuse or edit the active 27-path native gate worktree.",
+  "preconditions": [
+    "Compare TARGETS.json preimage bytes/SHA/Git and prove new test path absent in the selected checkout before application.",
+    "Keep existing Cargo.toml and Cargo.lock exact; this candidate has no dependency changes.",
+    "Use installed normal toolchain/nextest and task-owned target/cache under ROOT's approved resource contract; do not reset HOME/home/CODEX_HOME.",
+    "Record any actual formatter changes as new postimages; do not rewrite this frozen candidate."
+  ],
+  "commands": [
+    {
+      "id": "fmt",
+      "cwd": "repository root",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "basis": "AGENTS.md 64; justfile 1,49-51; scripts/format.py 262-343 chooses owning standalone manifest and edition 2024.",
+      "effects": "formats the two real changed Rust files; no project tests"
+    },
+    {
+      "id": "check",
+      "cwd": "repository root",
+      "argv": [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "qualification/hnmf-reference/Cargo.toml",
+        "--all-targets",
+        "--locked"
+      ],
+      "basis": ".github/workflows/hnmf-qualification.yml deterministic runtime reference targets; actual compile including cfg(test)"
+    },
+    {
+      "id": "fix",
+      "cwd": "repository root",
+      "argv": [
+        "just",
+        "fix",
+        "--manifest-path",
+        "../qualification/hnmf-reference/Cargo.toml",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "clippy::correctness",
+        "-D",
+        "clippy::await_holding_lock",
+        "-D",
+        "clippy::await_holding_invalid_type",
+        "-A",
+        "clippy::if_same_then_else",
+        "-A",
+        "clippy::field_reassign_with_default",
+        "-A",
+        "clippy::assertions_on_constants"
+      ],
+      "basis": "justfile 1 and57-58 set cwd codex-rs and scoped cargo clippy --fix --tests --allow-dirty; preserve only the original workflow's existing three exemptions.",
+      "effects": "may adjust scoped source; record actual postimages"
+    },
+    {
+      "id": "clippy",
+      "cwd": "repository root",
+      "argv": [
+        "just",
+        "clippy",
+        "--manifest-path",
+        "../qualification/hnmf-reference/Cargo.toml",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "clippy::correctness",
+        "-D",
+        "clippy::await_holding_lock",
+        "-D",
+        "clippy::await_holding_invalid_type",
+        "-A",
+        "clippy::if_same_then_else",
+        "-A",
+        "clippy::field_reassign_with_default",
+        "-A",
+        "clippy::assertions_on_constants"
+      ],
+      "basis": "original reference workflow Clippy flags; no new exemption"
+    },
+    {
+      "id": "full_reference_tests",
+      "cwd": "repository root",
+      "argv": [
+        "just",
+        "test",
+        "--manifest-path",
+        "../qualification/hnmf-reference/Cargo.toml",
+        "--config-file",
+        ".config/nextest.toml",
+        "--locked",
+        "--test-threads=4"
+      ],
+      "basis": "AGENTS.md 66-67 prohibits direct cargo test. justfile 1,87-89 runs from codex-rs with NEXTEST_PROFILE=local and run-nextest.py. Explicit original config retains local profile for this standalone workspace.",
+      "expected_scope": "all 14 unchanged existing unit tests plus 5 newly declared functions; no filter, skip, test edit, deadline or retry override; actual list/run counts must be collected",
+      "preflight_boundary": "If normal nextest admission/config/dependencies fail, retain that failure. Do not remove configuration, skip tests or claim execution passed."
+    },
+    {
+      "id": "registry_self_test",
+      "cwd": "repository root",
+      "argv": [
+        "python3",
+        "scripts/hepta-hnmf.py",
+        "self-test"
+      ],
+      "basis": "existing qualification workflow; source/registry checks only"
+    },
+    {
+      "id": "registry_verify",
+      "cwd": "repository root",
+      "argv": [
+        "python3",
+        "scripts/hepta-hnmf.py",
+        "verify"
+      ],
+      "basis": "existing qualification workflow; must not be represented as model or production training success"
+    }
+  ],
+  "bounds": {
+    "existing_reference_workflow_minutes": 20,
+    "requested_cpu_parallelism": 4,
+    "project_test_deadlines": "original nextest local/default (30s × 2, one retry) untouched",
+    "no_new_h_request_created": true,
+    "no_time_or_retry_relaxation": true
+  },
+  "acceptance": [
+    "Every requested original command has a normal terminal return and full retained logs.",
+    "Actual all-reference test summary includes the five new names and every original test; skipped/fail/timeout states remain explicit.",
+    "Post-run source/manifest/lock hashes retained, formatter/fix changes reviewed, no unauthorized file changes.",
+    "Result is only reference correctness; no production HNMF integration, new model training, encoder forward or HIA execution claim."
+  ],
+  "cargo_or_bazel_lock_changes": 0,
+  "current_execution": {
+    "rust_build": 0,
+    "fmt": 0,
+    "clippy": 0,
+    "unit_tests": 0,
+    "registry_execution": 0,
+    "h": 0,
+    "ref": 0
+  }
+}

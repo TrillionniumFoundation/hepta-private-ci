@@ -1,0 +1,68 @@
+{
+  "schema": "f52-independent-static-text-check.v2",
+  "normal": true,
+  "checks": 670,
+  "payload_count": 33,
+  "payload_bytes": 355869,
+  "patch": {
+    "files": 2,
+    "hunks": 10,
+    "added": 393,
+    "removed": 7,
+    "forward_full_equal": true,
+    "reverse_full_equal": true
+  },
+  "old_tests": [
+    "exposes_all_modalities_and_populations",
+    "cross_modal_pattern_completion_recalls_episode",
+    "sparse_competition_is_bounded",
+    "contradiction_forces_abstention",
+    "plasticity_does_not_mutate_current_snapshot",
+    "applying_plasticity_creates_exact_next_generation",
+    "homeostasis_raises_threshold_for_active_node",
+    "eligibility_trace_decays_without_new_coactivation",
+    "modulator_is_risk_and_ood_bounded",
+    "replay_selection_enforces_source_quota",
+    "forgetting_prevents_recall_resurrection",
+    "insertion_order_does_not_change_recall",
+    "topology_proposal_cannot_self_activate",
+    "hard_bounds_fail_closed"
+  ],
+  "new_tests": [
+    "normal_plasticity_and_forgetting_keep_exact_snapshot_successors",
+    "final_generation_is_valid_but_has_no_successor",
+    "saturated_weights_record_effective_deltas_and_keep_trace_updates",
+    "saturated_thresholds_record_effective_deltas_for_active_and_quiet_nodes",
+    "successor_checks_keep_generation_conflicts_and_authority_flags"
+  ],
+  "new_public_declaration_lines": 0,
+  "original_inline_tests_byte_equal": true,
+  "source_blobs": {
+    "before": {
+      "bytes": 73500,
+      "sha256": "a9510bafba0151afcba35ce2347bd39f698d7ba59174388ff5f6c10e7b4a8eca",
+      "git_blob": "23573cbdd50d4357d709764de458d3e18060a1f4"
+    },
+    "after": {
+      "bytes": 74051,
+      "sha256": "acb81cb2b0a1af1ef8c56967d9c81138b820e138a51f19cc5f6ee0142c42b984",
+      "git_blob": "bb5d0b7b54ff3c3940ac4f99075ca3fd5926dd52"
+    },
+    "tests": {
+      "bytes": 13429,
+      "sha256": "2984c8c21d4a2b7040bd65e5163c728701df20eead022dc5157aa1ee712513bb",
+      "git_blob": "0c4c91396fe7b5c8fd5ef2f64772f1f39b1e73e0"
+    }
+  },
+  "prior_checker_failure_preserved": true,
+  "correction": "Only recognize the legitimate exact new file mode 100644 header for the one added test file, before the exact --- /dev/null and +++ path headers; candidate source/patch unchanged.",
+  "actual_execution": {
+    "H": 0,
+    "Rust": 0,
+    "tests": 0,
+    "imports_AST": 0,
+    "worktree": 0,
+    "refs": 0
+  },
+  "note": "Only saved text and bytes compared. No author checker, Rust source, tests, registry or project execution."
+}

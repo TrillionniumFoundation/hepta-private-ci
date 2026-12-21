@@ -1,0 +1,165 @@
+{
+  "schema": "hepta.f52.normal-lock-refresh-proposal.v1",
+  "status": "STATIC_ONLY_ROOT_EXECUTION_REQUIRED",
+  "root_actual_failure": {
+    "result_git_blob": "3b746f0a2717826f94f83be6777b5327ffeefb17",
+    "stderr_git_blob": "2a5a2ae985055aa1cae219294449c3af5239c890",
+    "fmt_exit": 0,
+    "check_exit": 101,
+    "tests": 0
+  },
+  "isolated_repository": "/home/qian-qi/HeptaRuntimeTasks/ndu-f52-hnmf-generation-delta-v1/repo",
+  "author_patch_delivery": "6fca2c15d053870a8f801ea3500b78a315f3c51e",
+  "original_nextest_addendum_delivery": "71750d241526997c5f61df875667a66674d2cb79",
+  "preconditions": [
+    "Compare all fixed manifest/old-lock bytes and actual formatted source postimages before dispatch.",
+    "Keep the original failed gate record and frozen candidate package unchanged.",
+    "New lock refresh is a separately identified maintenance operation, not a passing check/test.",
+    "Do not edit canonical manifests, features, owner/fence/authority or the active 27-path worktree."
+  ],
+  "refresh": {
+    "id": "reference_lock_refresh",
+    "cwd": "isolated repository root",
+    "argv": [
+      "cargo",
+      "update",
+      "--manifest-path",
+      "qualification/hnmf-reference/Cargo.toml",
+      "--workspace",
+      "--offline"
+    ],
+    "effect": "Normal Cargo resolution may write only this standalone Cargo.lock. No compiler/build script/test should be run by this command.",
+    "predeclared_post_lock": null,
+    "offline_failure": "Retain exact normal failure if required registry metadata/package is unavailable. ROOT must review any further normal fetch/resolution action separately; do not relabel failure as success."
+  },
+  "post_refresh_review": [
+    "Collect full generated lock bytes/SHA/Git and exact old/new delta.",
+    "Required direct repair: cognitive-types dependency includes ed25519-dalek; resolve its ordinary declared dependency closure with alloc/pkcs8 and existing manifest defaults.",
+    "Preserve existing locked versions/source/checksums where compatible. Any necessary existing-package change must be justified by an actual resolver constraint and reviewed, not prefilled as a successful minimal diff.",
+    "Expect duplicate package-name dependency qualifiers when 0.10 and 0.11 sha2/digest stacks coexist; do not manually replace or downgrade existing cryptographic dependencies.",
+    "Do not copy full workspace feature-union dependency lists into the independent reference lock.",
+    "Verify the ten packages removed from the frozen leaf nextest projection remain absent; preserve its four generic overrides, profiles, groups, original deadlines/retry and full test set."
+  ],
+  "required_bazel_gate": {
+    "id": "bazel_lock_update",
+    "cwd": "isolated repository root",
+    "argv": [
+      "just",
+      "bazel-lock-update"
+    ],
+    "basis": "AGENTS.md lines37–39; justfile148–150",
+    "expected_claim": "MODULE.bazel currently imports only codex-rs and tools/argument-comment-lint Cargo locks. The reference lock is not a listed input, so no change is plausible but must be observed, not assumed.",
+    "acceptance": "Retain actual stdout/stderr/exit and before/after MODULE.bazel.lock. Include any justified generated change with the same patch; if byte-identical, record actual identity."
+  },
+  "unchanged_following_gates": [
+    {
+      "id": "check",
+      "cwd": "repository root",
+      "argv": [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "qualification/hnmf-reference/Cargo.toml",
+        "--all-targets",
+        "--locked"
+      ],
+      "basis": ".github/workflows/hnmf-qualification.yml deterministic runtime reference targets; actual compile including cfg(test)"
+    },
+    {
+      "id": "fix",
+      "cwd": "repository root",
+      "argv": [
+        "just",
+        "fix",
+        "--manifest-path",
+        "../qualification/hnmf-reference/Cargo.toml",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "clippy::correctness",
+        "-D",
+        "clippy::await_holding_lock",
+        "-D",
+        "clippy::await_holding_invalid_type",
+        "-A",
+        "clippy::if_same_then_else",
+        "-A",
+        "clippy::field_reassign_with_default",
+        "-A",
+        "clippy::assertions_on_constants"
+      ],
+      "basis": "justfile 1 and57-58 set cwd codex-rs and scoped cargo clippy --fix --tests --allow-dirty; preserve only the original workflow's existing three exemptions.",
+      "effects": "may adjust scoped source; record actual postimages"
+    },
+    {
+      "id": "clippy",
+      "cwd": "repository root",
+      "argv": [
+        "just",
+        "clippy",
+        "--manifest-path",
+        "../qualification/hnmf-reference/Cargo.toml",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "clippy::correctness",
+        "-D",
+        "clippy::await_holding_lock",
+        "-D",
+        "clippy::await_holding_invalid_type",
+        "-A",
+        "clippy::if_same_then_else",
+        "-A",
+        "clippy::field_reassign_with_default",
+        "-A",
+        "clippy::assertions_on_constants"
+      ],
+      "basis": "original reference workflow Clippy flags; no new exemption"
+    },
+    {
+      "id": "full_reference_tests",
+      "cwd": "repository root",
+      "argv": [
+        "just",
+        "test",
+        "--manifest-path",
+        "../qualification/hnmf-reference/Cargo.toml",
+        "--config-file",
+        "../.audit_tmp/f52-gate-v2/nextest.toml",
+        "--locked",
+        "--test-threads=4"
+      ],
+      "basis": "AGENTS.md 66-67 prohibits direct cargo test. justfile 1,87-89 runs from codex-rs with NEXTEST_PROFILE=local and run-nextest.py. Explicit original config retains local profile for this standalone workspace.",
+      "expected_scope": "all 14 unchanged existing unit tests plus 5 newly declared functions; no filter, skip, test edit, deadline or retry override; actual list/run counts must be collected",
+      "preflight_boundary": "If normal nextest admission/config/dependencies fail, retain that failure. Do not remove configuration, skip tests or claim execution passed."
+    },
+    {
+      "id": "registry_self_test",
+      "cwd": "repository root",
+      "argv": [
+        "python3",
+        "scripts/hepta-hnmf.py",
+        "self-test"
+      ],
+      "basis": "existing qualification workflow; source/registry checks only"
+    },
+    {
+      "id": "registry_verify",
+      "cwd": "repository root",
+      "argv": [
+        "python3",
+        "scripts/hepta-hnmf.py",
+        "verify"
+      ],
+      "basis": "existing qualification workflow; must not be represented as model or production training success"
+    }
+  ],
+  "test_count_expectation": "14 unchanged plus5 new unit test functions; only actual normal summary may confirm run/passed/skipped counts.",
+  "project_conditions": "Original budget, installed toolchain, private task target/cache, --locked, error behavior, nextest selection/deadline/retry and existing Clippy exemptions remain unchanged.",
+  "source_tests_execution_by_author": 0,
+  "h_execution_by_author": 0,
+  "ref_changes_by_author": 0,
+  "scope": "Reference correctness/dependency maintenance only; no model training, NDU scientific rerun, cryptographic algorithm analysis, or production activation."
+}
