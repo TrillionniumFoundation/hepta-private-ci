@@ -26,6 +26,46 @@ struct Fixture {
     binding: FinalUseBinding,
 }
 
+// Fixed test-only stage and closed error variants; no retained data is logged.
+fn fixture_initialization_error(phase: &'static str, error: &(dyn std::error::Error + 'static)) {
+    if let Some(error) = error.downcast_ref::<std::io::Error>() {
+        let _ = std::io::Write::write_fmt(
+            &mut std::io::stderr(),
+            format_args!(
+                "HEPTA_ORIGINAL_FIXTURE_FAILURE phase={phase} error_type=io error_kind={:?} errno={:?}\n",
+                error.kind(),
+                error.raw_os_error(),
+            ),
+        );
+    } else if let Some(error) = error.downcast_ref::<AuthorityTrustError>() {
+        let _ = std::io::Write::write_fmt(
+            &mut std::io::stderr(),
+            format_args!(
+                "HEPTA_ORIGINAL_FIXTURE_FAILURE phase={phase} error_type=authority_trust variant={error:?}\n"
+            ),
+        );
+    } else if let Some(error) = error.downcast_ref::<FinalUseError>() {
+        let _ = std::io::Write::write_fmt(
+            &mut std::io::stderr(),
+            format_args!(
+                "HEPTA_ORIGINAL_FIXTURE_FAILURE phase={phase} error_type=final_use variant={error:?}\n"
+            ),
+        );
+    } else if let Some(error) = error.downcast_ref::<AuthorityLeaseError>() {
+        let _ = std::io::Write::write_fmt(
+            &mut std::io::stderr(),
+            format_args!(
+                "HEPTA_ORIGINAL_FIXTURE_FAILURE phase={phase} error_type=authority_lease variant={error:?}\n"
+            ),
+        );
+    } else {
+        let _ = std::io::Write::write_fmt(
+            &mut std::io::stderr(),
+            format_args!("HEPTA_ORIGINAL_FIXTURE_FAILURE phase={phase} error_type=unclassified\n"),
+        );
+    }
+}
+
 impl Fixture {
     fn new() -> TestResult<Self> {
         // Use the runner's standard temporary filesystem. A hard-coded tmpfs
@@ -34,8 +74,10 @@ impl Fixture {
         // this fixture is not a power-loss proof.
         let directory = tempfile::Builder::new()
             .prefix("hepta-issuer-fixture-")
-            .tempdir()?;
-        let root = test_directory(directory.path())?;
+            .tempdir()
+            .inspect_err(|error| fixture_initialization_error("temporary_directory", error))?;
+        let root = test_directory(directory.path())
+            .inspect_err(|error| fixture_initialization_error("root_directory", error.as_ref()))?;
         Self::with_directory(directory, root)
     }
 
@@ -43,37 +85,56 @@ impl Fixture {
         directory: tempfile::TempDir,
         root: Arc<RootAuthorityDirectory>,
     ) -> TestResult<Self> {
-        let clock: Arc<dyn AuthorityClock> = Arc::new(HostAuthorityClock::initialize(
-            root.clone(),
-            "issuer-clock".into(),
-        )?);
+        let clock: Arc<dyn AuthorityClock> = Arc::new(
+            HostAuthorityClock::initialize(root.clone(), "issuer-clock".into())
+                .inspect_err(|error| fixture_initialization_error("clock_initialize", error))?,
+        );
         let issuer = HostFinalUseIssuer::initialize(
             root.clone(),
             OWNER.into(),
             "local-key-1".into(),
             1,
             clock.clone(),
-        )?;
+        )
+        .inspect_err(|error| fixture_initialization_error("issuer_initialize", error))?;
         let head = FinalUseRevocations {
             authority_epoch: 1,
             revision: 1,
             revoked_grant_ids: BTreeSet::new(),
         };
-        let final_frontier = Arc::new(HostAuthorityFrontierStore::initialize(
-            root.clone(),
-            OWNER.into(),
-            FinalUseFrontier::for_initial_head(&head)?,
-        )?);
-        let lease_frontier = Arc::new(HostAuthorityFrontierStore::initialize(
-            root.clone(),
-            "leases".into(),
-            AuthorityLeaseFrontier::for_empty_epoch(1)?,
-        )?);
+        let final_frontier = Arc::new(
+            HostAuthorityFrontierStore::initialize(
+                root.clone(),
+                OWNER.into(),
+                FinalUseFrontier::for_initial_head(&head).inspect_err(|error| {
+                    fixture_initialization_error("final_frontier_head", error)
+                })?,
+            )
+            .inspect_err(|error| {
+                fixture_initialization_error("final_frontier_initialize", error)
+            })?,
+        );
+        let lease_frontier = Arc::new(
+            HostAuthorityFrontierStore::initialize(
+                root.clone(),
+                "leases".into(),
+                AuthorityLeaseFrontier::for_empty_epoch(1).inspect_err(|error| {
+                    fixture_initialization_error("lease_frontier_epoch", error)
+                })?,
+            )
+            .inspect_err(|error| {
+                fixture_initialization_error("lease_frontier_initialize", error)
+            })?,
+        );
         let final_dir = directory.path().join("final-use");
         let lease_dir = directory.path().join("lease-registry");
         for path in [&final_dir, &lease_dir] {
-            std::fs::create_dir(path)?;
-            std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o700))?;
+            std::fs::create_dir(path).inspect_err(|error| {
+                fixture_initialization_error("state_directory_create", error)
+            })?;
+            std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o700)).inspect_err(
+                |error| fixture_initialization_error("state_directory_permissions", error),
+            )?;
         }
         let authority = FinalUseAuthority::open_state_dir_with_issuer_keys(
             &final_dir,
@@ -82,13 +143,15 @@ impl Fixture {
             head,
             clock.clone(),
             final_frontier,
-        )?;
+        )
+        .inspect_err(|error| fixture_initialization_error("final_use_open", error))?;
         let leases = AuthorityLeaseRegistry::open_state_dir_with_trust(
             &lease_dir,
             "leases".into(),
             clock.clone(),
             lease_frontier,
-        )?;
+        )
+        .inspect_err(|error| fixture_initialization_error("lease_open", error))?;
         let binding = FinalUseBinding {
             subject_id: "isolated-agent".into(),
             destination_id: "no-effect-test".into(),
