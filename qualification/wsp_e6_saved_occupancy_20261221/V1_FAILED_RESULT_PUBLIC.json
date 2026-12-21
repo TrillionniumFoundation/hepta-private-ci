@@ -1,0 +1,46 @@
+{
+  "Fresh6_read": false,
+  "active": {
+    "case_id": "old33_00_old_00",
+    "law": "independent",
+    "ordinal": 0
+  },
+  "automatic_retry": false,
+  "child_wait4": {
+    "max_rss_kib": 42864,
+    "system_cpu_seconds": 0.022154,
+    "user_cpu_seconds": 0.103724
+  },
+  "cost": {
+    "Actor_calls": 0,
+    "all_action_edges_validated": 413,
+    "argmax_calls": 0,
+    "law_graphs_parsed": 1,
+    "model_parameter_decodes": 0,
+    "new_candidates": 0,
+    "new_laws": 0,
+    "new_worlds": 0,
+    "occupancy_forward_passes_started": 0,
+    "saved_Bellman_residual_rows": 0,
+    "saved_action_rows_read": 736,
+    "saved_forward_bytes_read": 294400,
+    "saved_value_fraction_parses": 368,
+    "solver_calls": 0,
+    "training_steps": 0,
+    "value_DP_calls": 0
+  },
+  "error": {
+    "message": "same complete exact saved value vector",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qq/.local/share/hepta-research/wsp4f65-e6-occupancy-20261221-v1/source/occupancy_worker.py\", line 99, in run\n    need(set(v) == {\"case_id\", \"arm\", \"law\", \"root\", \"values_exact\"} and v[\"case_id\"] == cid and v[\"arm\"] == arm and v[\"law\"] == lawname and v[\"root\"] == root and len(v[\"values_exact\"]) == n, \"same complete exact saved value vector\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/hepta-research/wsp4f65-e6-occupancy-20261221-v1/source/value_io.py\", line 6, in need\n    if not ok:raise ValueError(message)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: same complete exact saved value vector\n",
+    "type": "ValueError"
+  },
+  "original_result_sha256": "d394ac7d03c0f741010f991dba37507eb7c1bab8d271a66b359c30027197c042",
+  "partial_streams": {},
+  "runtime_denials_observed": [],
+  "schema": "wsp.e6.saved-occupancy.result.v1",
+  "scientific_completed": false,
+  "scientific_key": "wsp4f65-e6-saved-occupancy-20261221-v1",
+  "status": "FAILED_PREFIX_RETAINED_NO_AUTOMATIC_RETRY",
+  "worker_cpu_seconds": 0.05750176,
+  "worker_wall_seconds": 0.16369327250868082
+}

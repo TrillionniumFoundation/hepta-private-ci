@@ -1,0 +1,103 @@
+--- v1/source/saved_inputs.py
++++ v2/source/saved_inputs.py
+@@ -8,6 +8,14 @@
+ CORE_SHA = "b98f3c44bbb181f348d9e25e593ad2d160afbfb6a9ccd1af3d6e3c328e4e1314"
+ LAWS = ("independent", "learned")
+ ARMS = ("reference_r3", "candidate")
++SERIALIZED_VALUE_ARMS = {"reference_r3": "reference_r3", "candidate": "support1_candidate"}
++
++
++def verify_value_header(v, arm, cid, law, root, n):
++    need(arm in SERIALIZED_VALUE_ARMS and set(v) == {"case_id", "arm", "law", "root", "values_exact"}
++         and v["case_id"] == cid and v["arm"] == SERIALIZED_VALUE_ARMS[arm]
++         and v["law"] == law and v["root"] == root and len(v["values_exact"]) == n,
++         "same complete exact saved value vector and original serialized arm")
+ 
+ 
+ def decode(raw, name):
+@@ -18,6 +26,11 @@
+     def __init__(self, protocol):
+         self.protocol = protocol
+         self.read_pins = {}
++        failed = json.loads(self.read(protocol["previous_failed_attempt"]["result"]))
++        need(failed["scientific_completed"] is False and failed["cost"]["occupancy_forward_passes_started"] == 0
++             and failed["cost"]["saved_Bellman_residual_rows"] == 0, "retained v1 failure before new recurrence")
++        need(sha(self.read(protocol["value_serialization_source_pin"])) == "8ce01eeee7be837562cb8c777323a1cfba455edec5736cc96c887f1fc11d3767",
++             "exact original candidate value serialization source")
+         pins = protocol["input_pins"]
+         objects = {k: json.loads(self.read(v)) for k, v in pins.items() if k != "original_bundle"}
+         binding = self.binding = objects["binding"]
+--- v1/source/occupancy_worker.py
++++ v2/source/occupancy_worker.py
+@@ -4,10 +4,10 @@
+ import json, math, time, traceback
+ from attribution_core import attribute, sign
+ from exact_saved_rows import ObservedRationals, prepare_law_observed, f64_word_fraction
+-from saved_inputs import SavedInputs, LAWS, ARMS, R3_SHA, E6_SHA, CORE_SHA
++from saved_inputs import SavedInputs, LAWS, ARMS, R3_SHA, E6_SHA, CORE_SHA, verify_value_header
+ from value_io import need, Evidence
+ 
+-KEY = "wsp4f65-e6-saved-occupancy-20261221-v1"
++KEY = "wsp4f65-e6-saved-occupancy-20261221-v2"
+ FORBIDDEN_COUNTS = ("Actor_calls", "argmax_calls", "value_DP_calls", "training_steps", "solver_calls", "new_candidates", "model_parameter_decodes", "new_worlds", "new_laws")
+ 
+ 
+@@ -96,7 +96,7 @@
+                 values = {}
+                 for arm in ARMS:
+                     v = inp.obj(arm, prefix + "/" + arm + "_" + lawname + "_VALUES.json.gz")
+-                    need(set(v) == {"case_id", "arm", "law", "root", "values_exact"} and v["case_id"] == cid and v["arm"] == arm and v["law"] == lawname and v["root"] == root and len(v["values_exact"]) == n, "same complete exact saved value vector")
++                    verify_value_header(v, arm, cid, lawname, root, n)
+                     values[arm] = []
+                     for word in v["values_exact"]:
+                         need(type(word) is str, "original fraction string")
+@@ -145,6 +145,7 @@
+             Fresh6_read=False, all_worlds_already_exposed=True, heldout_quality_claimed=False,
+             candidate_own_law_computed=False, new_deployment_admission=False,
+             new_occupancy_passes_honestly_counted=True, normalized_rational_capacity=ops.snapshot(),
++            previous_failed_attempt=p["previous_failed_attempt"],
+             worker_cpu_seconds=time.process_time()-cpu0, worker_wall_seconds=time.monotonic()-wall0,
+             runtime_denials_observed=list(denied), completed_artifacts=list(out.records.values()))
+         out.json("RESULT.json", result)
+--- v1/functional/test_attribution.py
++++ v2/functional/test_attribution.py
+@@ -7,6 +7,7 @@
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "source"))
+ from attribution_core import attribute
+ from exact_saved_rows import ObservedRationals, prepare_law_observed
++from saved_inputs import verify_value_header
+ 
+ 
+ def law_fixture(rewards, branches, ticks):
+@@ -31,6 +32,15 @@
+ 
+ 
+ class ExactSemantics(unittest.TestCase):
++    def test_original_e6_serialized_arm_mapping(self):
++        # Exact header shape emitted by pinned original single_value177_worker.py.
++        v = dict(case_id="fixture", arm="support1_candidate", law="independent", root=0, values_exact=["0"])
++        verify_value_header(v, "candidate", "fixture", "independent", 0, 1)
++        with self.assertRaisesRegex(ValueError, "serialized arm"):
++            verify_value_header(dict(v, arm="candidate"), "candidate", "fixture", "independent", 0, 1)
++        with self.assertRaisesRegex(ValueError, "serialized arm"):
++            verify_value_header(v, "reference_r3", "fixture", "independent", 0, 1)
++
+     def check_case(self, rewards, branches, ticks, old, new, v0, v1):
+         law, states, ops, cost = law_fixture(rewards, branches, ticks)
+         summary, rows = attribute(law, states, old, new, list(map(F, v0)), list(map(F, v1)), 0, ops, cost)
+--- v1/METHOD_FROZEN_ZH.md
++++ v2/METHOD_FROZEN_ZH.md
+@@ -1,6 +1,12 @@
+ # 固定 e6 候选的保存策略占用归因：预冻结方法
+ 
+-科学身份：`wsp4f65-e6-saved-occupancy-20261221-v1`。
++科学身份：`wsp4f65-e6-saved-occupancy-20261221-v2`。
++
++## v1 失败与唯一修订
++
++v1 的唯一科学启动 job `1a2971ab3c9-d253-26ed` 已失败，原件不覆盖。其父 wait4 记录 user CPU 0.103724 秒、system CPU 0.022154 秒；已读首世界 736 动作行和 294,400 前向字节，解析 1 个 law/413 边与 368 个 R3 保存值；新占用递推和 Bellman 行均为 0。RESULT SHA256 `d394ac7d03c0f741010f991dba37507eb7c1bab8d271a66b359c30027197c042`。
++
++实现错误是把 `candidate_*` 文件前缀误当成值 JSON 的 arm。原 writer（SHA256 `8ce01eeee7be837562cb8c777323a1cfba455edec5736cc96c887f1fc11d3767`）实际写 `arm="support1_candidate"`。v2 仅增加明确的文件前缀到序列化 arm 映射及对应拒绝测试；保留全部数学、候选、输入、预算、输出和无自动重试约束。新 key 是人工定位此 schema 错误后的独立修订，不能掩盖失败或把 v1 的成本归零。v2 共 9 项功能测试；原 8 项数值核心测试保持。
+ 
+ ## 问题和曝光边界
+ 
