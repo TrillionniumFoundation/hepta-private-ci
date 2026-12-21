@@ -1,0 +1,59 @@
+{
+  "actual_full_integer_reconstruction": {
+    "coefficient_integer_products": 2397962,
+    "new_rows": 63733,
+    "old_rows": 13165,
+    "raw_target_rows": 76984,
+    "support_checks": 3
+  },
+  "all_147_old_new_combined_coefficients_and_scalar_RHS_match": true,
+  "all_three_original_domain_support_bounds_exactly_match": true,
+  "conclusion": "The frozen complete exact target table is infeasible in the original parent Fraction box and full196 R4 with H/B49/terminal/mask fixed; stored-F32 requiring both exact and native gates is excluded by inclusion.",
+  "cost_accounting": "Independent reconstruction is additional exact-math verification, not a repeated scientific-key run; worker CPU is nested in observed child CPU and must not be added twice. Receipt own fsync/report cost is excluded.",
+  "fixed_multiplier_rule_no_search_no_normalization": true,
+  "independent_verification_result": {
+    "bytes": 4278,
+    "path": "/workspace/scratch/4f65de059a71/pocket4_audit/shared147_exact_certificate_review/independent_verification_v1/RESULT.json",
+    "sha256": "963b5e16abd7872c1de6bcce49fe76561705e6e91fac5046805ff9c72f159ac4"
+  },
+  "independent_verifier": {
+    "bytes": 18855,
+    "path": "/workspace/scratch/4f65de059a71/pocket4_audit/shared147_exact_certificate_review/verify_certificate_independent.py",
+    "sha256": "6468e4ade6cfb3e88c3058f63470e6cbfb885fb8df3f8131c0ff5ab54538d72c"
+  },
+  "independent_verifier_cpu_seconds": 8.234113883000001,
+  "independent_verifier_max_rss_kib": 267964,
+  "independent_verifier_wall_seconds": 8.306265205003001,
+  "limitations": [
+    "Does not exclude native/NumPy argmax-only weight families that may violate exact-real comparisons.",
+    "Does not exclude other safe action tables, wider budgets, changed H/B/Belief/terminal/body, or whole-model solutions.",
+    "The earlier PrimalInfeasible status alone was not this proof; the independently reconstructed exact support contradiction is the evidence."
+  ],
+  "new_candidate_checkpoints": 0,
+  "new_head_calls": 0,
+  "new_labels_or_holdout": 0,
+  "new_model_calls": 0,
+  "new_solver_calls": 0,
+  "original_scientific_cost": {
+    "entry_to_receipt_wall_seconds": 16.31831955800226,
+    "parent_cpu_seconds": 0.153851886,
+    "parent_observed_child_cpu_seconds": 15.918836,
+    "worker_cpu_seconds": 15.560895417,
+    "worker_wall_seconds": 15.786497852001048
+  },
+  "protocol_sha256": "27adf776d956d71fe1cc88ddf2a585c62998236feb085215223e0e1239c579f2",
+  "result_sha256": "2a767bb7c07e801b9875ea976bf9c7823a116aeb249ffbd2fcedde40dbbf4cc2",
+  "schema": "hepta.independent.saved-dual-execution-review.v1",
+  "scientific_key": "wsp4f65-e6-shared147-saved-dual-exactbound-20261221-v1",
+  "scientific_parent_reaped_and_one_recorded_launch": true,
+  "source_input_and_output_pins_unchanged": true,
+  "status": "PASS_INDEPENDENT_EXACT_CERTIFICATE",
+  "support_bound_display_only_approximations": {
+    "ball_positive_side": 160.17642437230097,
+    "ball_squared_gap": 23314.265587388152,
+    "box_excess": 129.4575792779752,
+    "split_positive_side": 129.68170754065738,
+    "split_squared_gap": 16812.33258415541
+  },
+  "witness_sha256": "54f1f0d43acb2a260d5c4ca57fe074c4107e72e2a76cb0f66a511da3d301e26e"
+}

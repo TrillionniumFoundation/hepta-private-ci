@@ -1,0 +1,198 @@
+{
+  "actual_execution_absent_at_review": true,
+  "author_synthetic_tests_read": 5,
+  "final_delta_only_review_complete": true,
+  "findings": [
+    "Fixed nonnegative exact positive-part multipliers establish c*q>=d; exact KKT feasibility is unnecessary.",
+    "Only the first76898 comparison words enter c,d; lower/upper words only define arbitrary fixed u.",
+    "Original old exact RHS is retained; new rho/tau removed and new strict targets relaxed to >=.",
+    "Old A is lossless-codec-restored positive coefficient matrix bound to original dense hash, not an unstored sparse array.",
+    "All63733 new ordered identities are checked against retained target mapping.",
+    "Original parent first147 and exact eta are used; full196 R4 subtracts fixed B parent distance.",
+    "Ball/split tests require positive unsquared side and strictly positive exact squared gap.",
+    "All three frozen checks run without threshold/normalization/subset/split search.",
+    "Failure is unproved; success excludes only the fixed exact-real contract and its joint exact/native F32 subset."
+  ],
+  "input_checks": [
+    {
+      "bytes": 1147800,
+      "name": "SHARED_EXACT_CONTRACT.zip",
+      "sha256": "5c98e38ec7a741fe3e5489934a26b87a01908bef0355d71db0a7559b3b17e7fb"
+    },
+    {
+      "bytes": 1743616,
+      "name": "SHARED_H_NEW.f64le",
+      "sha256": "57589059b8e49ce6d2c6c8d0e9b56a502741bdc592416d5988d73cb1e9e32b43"
+    },
+    {
+      "bytes": 3215184,
+      "name": "SHARED_H_OLD.f64le",
+      "sha256": "e68c672acd9b4dd363e64b390f4635c0f9a5013ca3229cd9a25bf7a7777e5c76"
+    },
+    {
+      "bytes": 17792,
+      "name": "SHARED_NEW_GROUP_IDS.i32le",
+      "sha256": "f62e084f3b1a6f7e46d170e1fa5dafe916136843b4816629b27bad1885d666d3"
+    },
+    {
+      "bytes": 5488,
+      "name": "SHARED_PARAMETERS.f64le",
+      "sha256": "03df48130e871f380525541268c41399b3fb9f3b1df64916063902b40e3dbe4a"
+    },
+    {
+      "bytes": 162023,
+      "name": "SHARED_R3_MODEL.json.gz",
+      "sha256": "90bfccc4a25c7facf56fa960f6cd613ee994602a7ed7cc97b3e9ec8ea80b1aff"
+    },
+    {
+      "bytes": 105320,
+      "name": "SHARED_RHS.f64le",
+      "sha256": "f2818dac4e553c9af53084a64ff4a1b0a7ad207e99275514f4a9524e5640bd1f"
+    },
+    {
+      "bytes": 263300,
+      "name": "SHARED_ROW_IDENTITIES.i32le",
+      "sha256": "9aa272c6d0e38e082be5684f2c5392a782eb0b64926bc47d83fbd431cf8e7487"
+    },
+    {
+      "bytes": 19058465,
+      "name": "group_records",
+      "sha256": "68e91d1bf1690bbe5487f4b26f809c37b6aa52384238c13789de5d165b18335e"
+    },
+    {
+      "bytes": 2129,
+      "name": "original_claim",
+      "sha256": "1419684c47f1633cf8a452a44b4e5aec0b05b160d4d1f083f7199067d91781ad"
+    },
+    {
+      "bytes": 3247,
+      "name": "original_parent",
+      "sha256": "98bcf812fe79c634a5e708c5428c266690aa42320d091bfe4f0e894c9c99bfa4"
+    },
+    {
+      "bytes": 15025,
+      "name": "original_protocol",
+      "sha256": "4fa4d427208528c2d77924ca25f130beb5a5c2d049621cfeb8b7ef4ebee5fb03"
+    },
+    {
+      "bytes": 2902,
+      "name": "original_result",
+      "sha256": "12f6c5d30c9b9a15943876c3857d61d676fba902b26246b4523cd4661c05927b"
+    },
+    {
+      "bytes": 1371,
+      "name": "saved_compile_result",
+      "sha256": "f2f6dbb2df549148080959fc5f369f3b6be65cc759faccb9668234bf12d62d8b"
+    },
+    {
+      "bytes": 618720,
+      "name": "saved_dual",
+      "sha256": "9e660b462f0e471714d66ef14fcc36bc6d791bd9f9ca0472db54a9eb8c54cb3e"
+    },
+    {
+      "bytes": 1019728,
+      "name": "saved_target_mapping",
+      "sha256": "016669b3046916eaecccaccab5684fc79b7b7096105a48d19d9401a3472aae38"
+    },
+    {
+      "bytes": 37486,
+      "name": "upstream_protocol",
+      "sha256": "8b449cdc15a09c7f48710bb1209e7bd396c090c846a6e616ebe14417fd92e9bc"
+    }
+  ],
+  "input_files": 17,
+  "mathematical_review": {
+    "bytes": 4012,
+    "sha256": "0e506f2a1512c922216d1444a5cfca520e55113102c47b8de9609f3d862dab47"
+  },
+  "original_compiler": {
+    "bytes": 6215,
+    "sha256": "a45f1845807aa75a06fb2ee6c478b3d5b8cb0d23329c090b5a71f70116d7f891"
+  },
+  "parent_runner_only_stage_route_changed": true,
+  "previous_exact_modules_unchanged": [
+    "durable.py",
+    "load_shared_problem.py",
+    "shared_q147_codec.py",
+    "shared_rows.py",
+    "target_rows.py"
+  ],
+  "previous_protocol_sha256": "3458ab3d95412d6b1ff707d9368c2cf5928d6c9d087953e5785d4d8f22196c7b",
+  "protocol_bytes": 8202,
+  "protocol_sha256": "27adf776d956d71fe1cc88ddf2a585c62998236feb085215223e0e1239c579f2",
+  "raw_parameter_dual_group_values_deserialized_by_reviewer": false,
+  "resource_contract": {
+    "KILL_reap_wait_seconds": 5,
+    "TERM_grace_seconds": 2,
+    "entire_job_wall_bound_claimed": false,
+    "hard_CPU_seconds": 181,
+    "memory_bytes": 2147483648,
+    "parent_wait_threshold_seconds": 240,
+    "soft_CPU_seconds": 180
+  },
+  "review_status": "PASS",
+  "reviewer_actual_data_aggregation_calls": 0,
+  "reviewer_candidates": 0,
+  "reviewer_cpu_seconds": 0.24804954499999998,
+  "reviewer_head_calls": 0,
+  "reviewer_model_calls": 0,
+  "reviewer_native_calls": 0,
+  "reviewer_solver_calls": 0,
+  "reviewer_synthetic_tests_replayed": 0,
+  "reviewer_wall_seconds": 0.2485734069996397,
+  "schema": "hepta.independent.saved-dual-protocol-review.v1",
+  "scientific_key": "wsp4f65-e6-shared147-saved-dual-exactbound-20261221-v1",
+  "scope": "one frozen exact-arithmetic postprocess; no repeated solver/model",
+  "source_checks": [
+    {
+      "AST_parsed": true,
+      "bytes": 13019,
+      "name": "analyze_saved_dual.py",
+      "sha256": "f1fcdeeab453801732163dfa975cd7e9e6f3034103f38833106383626f5d1fbc"
+    },
+    {
+      "AST_parsed": true,
+      "bytes": 2409,
+      "name": "dual_bound_math.py",
+      "sha256": "6210c88e8a6cb2a59fd8a9a46028527202fa7a1188f2bbc4ffc5ad1882ef2151"
+    },
+    {
+      "AST_parsed": true,
+      "bytes": 1539,
+      "name": "durable.py",
+      "sha256": "0d12088207208ad935b0054ebac50f2a92f4244249df1e2b269ac88c09d5b2ca"
+    },
+    {
+      "AST_parsed": true,
+      "bytes": 12201,
+      "name": "load_shared_problem.py",
+      "sha256": "863373959bb6c9da28b7eb0ce74026c7f78f7c4bdcb54a56cb1cec8147c3c524"
+    },
+    {
+      "AST_parsed": true,
+      "bytes": 8919,
+      "name": "run_scientific_once.py",
+      "sha256": "ad8fca338224cae13f2c25b51fea1afd6260f1e152743611cbef96acbc19d2c0"
+    },
+    {
+      "AST_parsed": true,
+      "bytes": 8464,
+      "name": "shared_q147_codec.py",
+      "sha256": "5f70e6e08ac388a7e93ad5d25d0cc69eb0d70167bdac982f506d64828947c8bc"
+    },
+    {
+      "AST_parsed": true,
+      "bytes": 10222,
+      "name": "shared_rows.py",
+      "sha256": "c319a8bbf5388ef019442320909c32244d3a3a7cb26ce1f0226ac8bf36532314"
+    },
+    {
+      "AST_parsed": true,
+      "bytes": 5154,
+      "name": "target_rows.py",
+      "sha256": "654a8e38dad701216f4ab88a03bc9980b8bd5c6844ed7c51577a01a25eebe8fa"
+    }
+  ],
+  "source_files": 8,
+  "status": "PASS"
+}

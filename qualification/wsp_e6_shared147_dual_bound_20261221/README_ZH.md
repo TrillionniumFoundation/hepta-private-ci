@@ -9,3 +9,7 @@
 来源：`../wsp_e6_shared147_20261221/`；完整负结果私包为 `Hepta_E6_Shared147_Actual_Negative_Run_20261221.private.zip`，SHA `07034e24c85e51832a630fc6dd7ef69596f5ec25877d1b260ef6eb12b28d7fb1`，Library ID `libfile_fde3_f-6ee5743eb0488191948329133f011917_8da960a3c0b48191a74898256d846263`。
 
 五个有限算术测试检查三界、平方比较的符号前提及跨动作块的精确分配律；它们没有读取模型或科学输入，不能充当真实 checkpoint 结果。
+
+## 已完成结果
+
+唯一精确分析及不同实现的独立整数重建均完成，三个原域支持界全部严格通过。固定227回退表在原exact合同、参数盒和R4内无解；其他动作表、表示、预算及native-only域不作该结论。完整范围和实际成本见 RESULT_INTERPRETATION_ZH.md。
