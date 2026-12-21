@@ -1,0 +1,74 @@
+{
+  "schema": "exact-static-source-string-hunks.v1",
+  "execution": false,
+  "files": [
+    {
+      "file": "anchored_restoration_proxy.py",
+      "before_git": "92a28f7e650d22b60efec96d638f36aa4105a020",
+      "hunks": [
+        {
+          "before": "import joint_ndu_bundle as joint\n",
+          "after": "import joint_ndu_bundle as joint\nimport fixed_cell_quality as cellquality\n"
+        },
+        {
+          "before": "FAMILIES = (\"continuous_q\", \"legacy_proxy\")",
+          "after": "FAMILIES = (\"continuous_q\", \"legacy_fixed_cell\")"
+        },
+        {
+          "before": "round_identity, check, progress):",
+          "after": "round_identity, policy_tangents, check, progress):"
+        },
+        {
+          "before": "        reference_body = references.body()\n",
+          "after": "        bundle = cellquality.replace_quality_outputs(bundle, references, anchor, check)\n        policy_tangents.capture(bundle, anchor)\n        reference_body = references.body()\n"
+        },
+        {
+          "before": "            total[\"VJP_returned\"] += 1\n",
+          "after": "            total[\"VJP_returned\"] += 1\n            native_receipt[\"fixed_cell_quality\"] = cellquality.check_fixed_mass_native_receipt(\n                local, actual, native_receipt)\n"
+        },
+        {
+          "before": "schema=\"joint-f64-phase-I-native-quality-round-context.v2\"",
+          "after": "schema=\"joint-f64-phase-I-native-quality-cell-reserve.v1\""
+        },
+        {
+          "before": "legacy_proxy=\"qH(anchor)+qC(theta)-qC(anchor)\",",
+          "after": "legacy_proxy=\"fixed-anchor-Hamilton-leaf-mass; full media-feedback derivative\",\n                 new_quality_scalar_products=1752, raw_policy_tangent_capture_contexts=8,"
+        }
+      ]
+    },
+    {
+      "file": "anchored_norm_matrix.py",
+      "before_git": "0cf087cb9fb7a939aea9b4e82475667a4eb9d8d3",
+      "hunks": [
+        {
+          "before": "progress, observe, rho_numerator):\n",
+          "after": "progress, observe, rho_numerator, policy_tangents, media_calibration):\n"
+        },
+        {
+          "before": "(\"continuous_q\" if ordinal%2 == 0 else \"legacy_proxy\")",
+          "after": "(\"continuous_q\" if ordinal%2 == 0 else \"legacy_fixed_cell\")"
+        },
+        {
+          "before": "            del g, v, basis\n",
+          "after": "            policy_tangents.consume_basis(ordinal, basis)\n            del g, v, basis\n"
+        },
+        {
+          "before": "                finite(g, \"all native F64 coefficient input words\")\n",
+          "after": "                finite(g, \"all native F64 coefficient input words\")\n                media_calibration.consume(start, g)\n"
+        },
+        {
+          "before": "        F32_word_image_inclusion_claimed=False)\n\n\n",
+          "after": "        F32_word_image_inclusion_claimed=False,\n        raw_policy_tangents=policy_tangents.finish(),\n        old_direction_media_calibration=media_calibration.finish(),\n        additional_policy_tangent_is_inside_basis_phase=True,\n        additional_three_dot_products_are_inside_gram_phase=True)\n\n\n"
+        }
+      ]
+    }
+  ],
+  "new_standalone_modules": [
+    "fixed_cell_quality.py",
+    "raw_policy_tangent.py",
+    "media_slope_calibration.py",
+    "exact_cell_model.py"
+  ],
+  "old_global_joint_source_modified": false,
+  "exact_reverse_equal": true
+}

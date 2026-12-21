@@ -1,0 +1,302 @@
+{
+  "schema": "full-exact-line-delta.v1",
+  "old_lines": 782,
+  "new_lines": 1069,
+  "hunk_count": 48,
+  "hunks": [
+    {
+      "old_start_line": 10,
+      "new_start_line": 10,
+      "removed": "",
+      "added": "import importlib.util\n"
+    },
+    {
+      "old_start_line": 23,
+      "new_start_line": 24,
+      "removed": "SCHEMA = \"single-highs-ds-fresh-joint-F64-kappa-child-round-context.v2\"\n",
+      "added": "SCHEMA = \"single-highs-ds-cell-guarded-half-reserve.v1\"\n"
+    },
+    {
+      "old_start_line": 46,
+      "new_start_line": 47,
+      "removed": "    \"total_output_bytes\": 4194304, \"checks\": 500000,\n    \"rational_multiply_terms\": 32931, \"solver_calls\": 1,\n",
+      "added": "    \"total_output_bytes\": 4194304, \"checks\": 1000000,\n    \"rational_multiply_terms\": 1000000, \"solver_calls\": 1,\n"
+    },
+    {
+      "old_start_line": 55,
+      "new_start_line": 56,
+      "removed": "        \"cleanup_part_words\": 0, \"rational_multiply_terms\": 0}\n",
+      "added": "        \"cleanup_part_words\": 0, \"rational_multiply_terms\": 0,\n        \"cell_compile_products\": 0, \"cell_guard_rows\": 0, \"new_cell_primal_products\": 0,\n        \"media_calibration_products\": 0, \"publication_checks\": 0}\n"
+    },
+    {
+      "old_start_line": 59,
+      "new_start_line": 62,
+      "removed": "",
+      "added": "CELL = None\nPUBLISHING = False\n"
+    },
+    {
+      "old_start_line": 66,
+      "new_start_line": 71,
+      "removed": "    WORK[\"checks\"] += 1\n    if WORK[\"checks\"] > CAPS[\"checks\"]:\n        raise Limited(\"fixed check budget\")\n",
+      "added": "    key = \"publication_checks\" if PUBLISHING else \"checks\"\n    WORK[key] += 1\n    if WORK[key] > (10000 if PUBLISHING else CAPS[\"checks\"]):\n        raise Limited(\"fixed publication check budget\" if PUBLISHING else \"fixed check budget\")\n"
+    },
+    {
+      "old_start_line": 230,
+      "new_start_line": 236,
+      "removed": "    global OUTPUT\n    root = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1\")\n",
+      "added": "    global OUTPUT, CELL\n    root = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-v1\")\n"
+    },
+    {
+      "old_start_line": 251,
+      "new_start_line": 257,
+      "removed": "",
+      "added": "    kernel = root / \"source\" / \"exact_cell_model.py\"\n    read_pinned(kernel, cfg[\"cell_kernel_source\"], CAPS[\"source_bytes\"])\n    spec = importlib.util.spec_from_file_location(\"_ndu_cell_exact\", kernel)\n    need(spec is not None and spec.loader is not None, \"pinned standard-library cell kernel\")\n    CELL = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(CELL)\n"
+    },
+    {
+      "old_start_line": 276,
+      "new_start_line": 288,
+      "removed": "def original_model(p, cfg):\n    need(p[\"schema\"] == \"fresh-joint-F64-signed-kappa-LP-data-round-context.v2\",\n",
+      "added": "def quality_model(p, cfg):\n    need(p[\"schema\"] == \"fresh-joint-F64-cell-reserve-LP-data.v1\",\n"
+    },
+    {
+      "old_start_line": 361,
+      "new_start_line": 373,
+      "removed": "def prepare_lp(original):\n    bar_t0 = original[\"bar_t0\"]\n    gamma, exponent = ceil_dyadic(float(bar_t0))\n    gamma_q = F.from_float(gamma)\n    need(gamma_q >= bar_t0 and (bar_t0 == 0 or gamma_q < 2*bar_t0), \"new gamma from tbar0 only\")\n    tau0 = exact_float(bar_t0/gamma_q, \"exact feasible tau anchor\")\n    need(0 <= tau0 <= 1 and (bar_t0 == 0 or tau0 > 0.5), \"nonzero tau0 away from zero\")\n    scaled_unique = [[exact_float(x/gamma_q, \"exact A/gamma\") for x in row] for row in original[\"unique\"]]\n    raw_rows, rhs, labels = [], [], []\n    for i, (a, d, is_zero) in enumerate(zip(original[\"a\"], original[\"dbar\"], original[\"zero\"])):\n",
+      "added": "\ndef upward_float(value):\n    result = float(value)\n    need(math.isfinite(result), \"finite original-unit bound\")\n    if F.from_float(result) < value:\n        result = math.nextafter(result, math.inf)\n    need(math.isfinite(result) and F.from_float(result) >= value\n         and F.from_float(math.nextafter(result, -math.inf)) < value,\n         \"least upward original-unit binary64\")\n    return result\n\n\ndef original_model(p, cfg):\n    original = quality_model(p, cfg)\n    body = p[\"cell_reserve\"]\n    need(body[\"schema\"] == \"cell-reserve-parent-pinned-projection.v1\"\n         and body[\"anchor_checkpoint_sha256\"] == CELL.ANCHOR\n         and p[\"anchor_checkpoint_sha256\"] == CELL.ANCHOR\n         and body[\"quality_semantics\"] == \"fixed-anchor-Hamilton-leaf-mass\",\n         \"same accepted partial point and new legacy quality-only derivative\")\n    sources = body[\"sources\"]\n    need(sources[\"historical288\"][\"git_blob\"] == CELL.CALIBRATION_GIT\n         and sources[\"focus36\"][\"git_blob\"] == CELL.FOCUS_GIT\n         and sources[\"old_direction\"][\"sha256\"] ==\n             \"e74b55fd14c67fcfabfd37e7f0342b5908407c5ca8128ce6f10ab881c4d0968f\"\n         and sources[\"old_direction\"][\"bytes\"] == 6616984,\n         \"explicit complete parent-authenticated source pins, no fabricated report wrapper\")\n    saved = body[\"historical_buffer_rows\"]\n    need(len(saved) == 96, \"complete projected historical coordinate list\")\n    for i, (row, label) in enumerate(zip(saved, original[\"labels\"])):\n        need((row[\"index\"], row[\"law\"], row[\"context\"], row[\"modality\"]) ==\n             (i, label[\"law\"], label[\"context\"], label[\"modality\"])\n             and fraction(row[\"signed_b\"]) == original[\"d\"][i]\n             and row[\"future_uniform_bound_claimed\"] is False,\n             \"same current anchor and all original coordinates\")\n    correction = body[\"media_calibration\"]\n    need(correction[\"schema\"] == \"new-fixed-media-slopes-on-original-R2-direction.v1\"\n         and correction[\"old_direction_sha256\"] == sources[\"old_direction\"][\"sha256\"]\n         and correction[\"parameter_words\"] == 827123 and correction[\"blocks\"] == 202\n         and correction[\"new_contraction_count\"] == 3\n         and correction[\"new_F64_scalar_multiply_terms\"] == 2481369\n         and correction[\"new_VJP_calls\"] == correction[\"new_model_calls\"] ==\n             correction[\"new_candidate_checkpoints\"] == 0,\n         \"separately declared three fresh-gradient/old-direction contractions\")\n    observations = body[\"focus_M0_rows\"]\n    need(len(observations) == 9 and len(correction[\"records\"]) == 3,\n         \"only the fixed context2 three-mode, three-old-lambda calibration\")\n    media_reserves, media_receipts = {}, []\n    for mode, record in zip((1, 2, 3), correction[\"records\"]):\n        ordinal = 11+2*mode\n        need((record[\"context\"], record[\"modality\"], record[\"native_ordinal\"], record[\"family\"]) ==\n             (2, mode, ordinal, \"legacy_fixed_cell\")\n             and record[\"new_gradient_file\"][\"sha256\"] ==\n                 p[\"basis\"][ordinal][\"source_gradient_sha256\"],\n             \"new fixed-media slope identity\")\n        slope = F.from_float(decode_words(record[\"contraction_f64_hex\"], 1)[0])\n        reserve, samples = F(0), []\n        for label, lam in CELL.LAMBDAS:\n            matches = [row for row in observations\n                       if row[\"label\"] == label and row[\"modality\"] == mode]\n            need(len(matches) == 1, \"unique fixed calibration sample\")\n            row = matches[0]\n            need(row[\"context\"] == 2 and row[\"law\"] == LAWS[2]\n                 and fraction(row[\"lambda\"]) == lam,\n                 \"legacy context2 same original lambda\")\n            index = 64+8+mode\n            need(fraction(row[\"kappa\"])-fraction(row[\"anchor_quality\"]) == original[\"d\"][index],\n                 \"M0 belongs to the same current coordinate\")\n            observed = fraction(row[\"M0\"])\n            prediction = mulsum([lam], [slope], \"media_calibration_products\")\n            remainder = observed-prediction\n            reserve = max(reserve, -remainder)\n            samples.append({\"label\": label, \"M0\": rational(observed),\n                            \"new_linear_prediction\": rational(prediction),\n                            \"observed_remainder\": rational(remainder)})\n        media_reserves[mode] = reserve\n        media_receipts.append({\"modality\": mode, \"native_ordinal\": ordinal,\n                              \"slope\": rational(slope), \"samples\": samples,\n                              \"heuristic_reserve\": rational(reserve)})\n    reserves, reserve_origins = [], []\n    for i, label in enumerate(original[\"labels\"]):\n        law, context, mode = label[\"law\"], label[\"context\"], label[\"modality\"]\n        if mode == 0:\n            value, origin = F(0), \"protected-text-exact-zero-row\"\n            need(original[\"d\"][i] == 0 and all(v == 0 for v in original[\"a\"][i]), \"exact text row\")\n        elif law != LAWS[2]:\n            value = fraction(saved[i][\"observed_common_E\"])\n            origin = \"historical-continuous-family-pointwise-negative-R\"\n        elif context == 2:\n            value, origin = media_reserves[mode], \"new-fixed-media-slope-on-old-context2-D\"\n        else:\n            value, origin = F(0), \"unestimated-legacy-zero-heuristic-reserve\"\n        need(value >= 0, \"nonnegative heuristic reserve, not a future bound\")\n        reserves.append(value); reserve_origins.append(origin)\n    b_exact = [d+e for d, e in zip(original[\"d\"], reserves)]\n    b_upper = [F.from_float(upward_float(v)) for v in b_exact]\n    zero = [b <= -max(map(abs, a))/2 for a, b in zip(original[\"a\"], b_upper)]\n    nodes = body[\"raw_policy_nodes\"]\n    need(len(nodes) == 72, \"all physical policy nodes\")\n    guards, right, descriptions, aliases = [], [], [], {}\n    for ordinal, node in enumerate(nodes):\n"
+    },
+    {
+      "old_start_line": 372,
+      "new_start_line": 475,
+      "removed": "        if is_zero:\n            row, b = [0.0]*97, 0.0\n",
+      "added": "        need((node[\"context\"], node[\"node\"]) == divmod(ordinal, 9)\n             and node[\"legal\"] == [0,1,2,3,4], \"complete same physical node menu\")\n        reference = CELL.cell_reference(node[\"raw_f32_hex\"])\n        encoded = node[\"raw_tangent_f64_words\"]\n        need(len(encoded) == 5 and all(len(row) == 48 for row in encoded), \"complete raw policy K row\")\n        tangent = [list(map(F.from_float, decode_words(\"\".join(row), 48))) for row in encoded]\n        actor_class = node[\"public_class\"]\n        need(type(actor_class) is str and len(actor_class) <= 256, \"bounded class label\")\n        alias = (node[\"raw_f32_hex\"], encoded)\n        if actor_class in aliases:\n            need(aliases[actor_class] == alias, \"canonical actor primal and tangent reuse\")\n"
+    },
+    {
+      "old_start_line": 375,
+      "new_start_line": 487,
+      "removed": "            idx = original[\"labels\"][i][\"unique_gradient_row\"]\n            aa = [0.0]*48 if idx is None else scaled_unique[idx]\n            row = list(aa) + [-v for v in aa] + [1.0]\n            b = exact_float(d/gamma_q, \"exact retained RHS/gamma\")\n        raw_rows.append(row); rhs.append(b); labels.append([\"signed_quality\", i])\n",
+      "added": "            aliases[actor_class] = alias\n        raw = [F(u, 1 << 149) for u in reference[\"units\"]]\n        for item in CELL.guard_rows(reference):\n            coefficients = list(map(F, item[\"coefficients\"]))\n            old_gap = mulsum(coefficients, raw, \"cell_compile_products\")\n            strict = item[\"minimum_integer\"] == 1\n            need(old_gap > 0 if strict else old_gap >= 0, \"valid raw anchor cell\")\n            threshold = old_gap/2 if strict else F(0)\n            row = [mulsum(coefficients, [tangent[a][j] for a in range(5)],\n                          \"cell_compile_products\") for j in range(48)]\n            guards.append(row); right.append(threshold-old_gap)\n            descriptions.append({\"context\": node[\"context\"], \"node\": node[\"node\"],\n                \"name\": item[\"name\"], \"strict_actual_integer_side\": strict,\n                \"original_raw_gap\": rational(old_gap), \"predicted_threshold\": rational(threshold),\n                \"rhs\": rational(threshold-old_gap), \"actual_integer_threshold\": item[\"minimum_integer\"]})\n    need(720 <= len(guards) <= 1152, \"bounded complete physical guard rows\")\n    WORK[\"cell_guard_rows\"] = len(guards)\n    original.update(reserve=reserves, reserve_origins=reserve_origins,\n        buffer_d=b_exact, buffer_dbar=b_upper, buffer_zero=zero,\n        buffer_t0=max(F(0), max(b_exact)), buffer_bar_t0=max(F(0), max(b_upper)),\n        cell_a=guards, cell_d=right, cell_labels=descriptions, source_projection=sources)\n    report = {\"schema\": SCHEMA+\".cell_model\", \"source_projection\": sources,\n        \"scope\": \"parent-authenticated compact slices; not an independent complete-source read here\",\n        \"same_original_96_positions\": original[\"labels\"], \"heuristic_reserves\": [rational(v) for v in reserves],\n        \"reserve_origins\": reserve_origins, \"fixed_media_calibration\": media_receipts,\n        \"buffered_signed_rhs\": [rational(v) for v in b_exact],\n        \"buffered_upper_F64_rhs\": [rational(v) for v in b_upper],\n        \"all_guard_descriptions\": descriptions, \"guard_count\": len(guards),\n        \"no_uniform_future_remainder_bound\": True, \"no_radial_repair_of_zero_gap_rows\": True,\n        \"represented_K_and_new_Gram_origin_not_independently_recomputed\": True}\n    STATE[\"cell_model\"] = report\n    write_json(\"CELL_MODEL.json\", report)\n    return original\n\n\n\ndef prepare_lp(original):\n    gamma_float, gamma_exponent = ceil_dyadic(upward_float(original[\"buffer_bar_t0\"]))\n    gamma = F.from_float(gamma_float)\n    tau0 = original[\"buffer_bar_t0\"]/gamma\n    need(0 <= tau0 <= 1, \"bounded normalized buffered elastic reference\")\n    exact_rows, exact_rhs, labels = [], [], []\n    for i, (a, b, screened) in enumerate(zip(\n            original[\"a\"], original[\"buffer_dbar\"], original[\"buffer_zero\"])):\n        if screened:\n            row, bound = [F(0)]*97, F(0)\n        else:\n            scaled = [v/(2*gamma) for v in a]\n            row, bound = scaled + [-v for v in scaled] + [F(1)], b/gamma\n        exact_rows.append(row); exact_rhs.append(bound)\n        labels.append({\"kind\": \"quality\", \"original_ordinal\": i,\n                       \"redundant_zero_replacement\": screened})\n"
+    },
+    {
+      "old_start_line": 381,
+      "new_start_line": 540,
+      "removed": "        row = [0.0]*97; row[j] = 1.0\n        raw_rows.append(row); rhs.append(0.0); labels.append([\"nonnegative_part\", j])\n    raw_rows.append([-1.0]*96+[0.0]); rhs.append(-1.0); labels.append([\"coefficient_l1\", 0])\n    raw_rows.append([0.0]*96+[1.0]); rhs.append(0.0); labels.append([\"tau_nonnegative\", 0])\n    raw_rows.append([0.0]*96+[-1.0]); rhs.append(-tau0); labels.append([\"tau_upper\", 0])\n    need(len(raw_rows) == len(rhs) == 195, \"fixed 195 solver row positions\")\n    rows, right, divisors, descriptions, small = [], [], [], [], []\n    threshold = F.from_float(OPTIONS[\"small_matrix_value\"])\n    for i, (raw, b) in enumerate(zip(raw_rows, rhs)):\n",
+      "added": "        row = [F(0)]*97\n        row[j] = F(1)\n        exact_rows.append(row); exact_rhs.append(F(0))\n        labels.append({\"kind\": \"nonnegative_part\", \"part\": j})\n    exact_rows.append([F(-1)]*96+[F(0)]); exact_rhs.append(F(-1))\n    labels.append({\"kind\": \"part_simplex\"})\n    exact_rows.append([F(0)]*96+[F(1)]); exact_rhs.append(F(0))\n    labels.append({\"kind\": \"nonnegative_tau\"})\n    exact_rows.append([F(0)]*96+[F(-1)]); exact_rhs.append(-tau0)\n    labels.append({\"kind\": \"anchor_tau_upper\"})\n    need(len(exact_rows) == 195, \"all original base constraint positions retained\")\n    for j, (a, b) in enumerate(zip(original[\"cell_a\"], original[\"cell_d\"])):\n        exact_rows.append(a+[-v for v in a]+[F(0)])\n        exact_rhs.append(b)\n        labels.append({\"kind\": \"raw_policy_cell\", \"guard_ordinal\": j})\n    count = len(exact_rows)\n    need(915 <= count <= 1347 and count == 195+WORK[\"cell_guard_rows\"],\n         \"fixed bounded complete guarded system\")\n    rows, rhs, divisors, scale_records, rounding = [], [], [], [], []\n    small_mask = bytearray((count*97+7)//8)\n    small_count, nonzero_count, rounded_to_zero = 0, 0, 0\n    threshold = F.from_float(1e-12)\n    for i, (row, bound) in enumerate(zip(exact_rows, exact_rhs)):\n"
+    },
+    {
+      "old_start_line": 391,
+      "new_start_line": 564,
+      "removed": "        peak = max(map(abs, raw))\n        divisor, power = ceil_dyadic(peak)\n        scale = F.from_float(divisor)\n        row = [exact_float(F.from_float(v)/scale, \"exact dyadic row entry\") for v in raw]\n        value = exact_float(F.from_float(b)/scale, \"exact dyadic RHS entry\")\n        need(max(map(abs, row)) <= 1 and abs(value) <= 1, \"full scaled row and RHS in unit range\")\n        for j, v in enumerate(row):\n",
+      "added": "        peak = max(max(map(abs, row)), abs(bound))\n        divisor_float, exponent = ceil_dyadic(upward_float(peak))\n        divisor = F.from_float(divisor_float)\n        divisors.append(divisor)\n        exact_scaled = [v/divisor for v in row]\n        converted = [float(v) for v in exact_scaled]\n        need(all(math.isfinite(v) for v in converted), \"finite submitted scaled coefficient words\")\n        converted_rhs = upward_float(bound/divisor)\n        errors = [abs(F.from_float(v)-a) for v, a in zip(converted, exact_scaled)]\n        zero_count = sum(a != 0 and v == 0.0 for a, v in zip(exact_scaled, converted))\n        rounded_to_zero += zero_count\n        rounding.append({\"row\": i, \"coefficient_rounding_linf_exact\": rational(max(errors)),\n                         \"RHS_upward_error_exact\":\n                             rational(F.from_float(converted_rhs)-bound/divisor),\n                         \"nonzero_coefficient_rounded_to_zero\": zero_count})\n        rows.append(converted); rhs.append(converted_rhs)\n        scale_records.append({\"row\": i, \"power_of_two_exponent\": exponent,\n                              \"divisor_f64_hex\": word(divisor_float), **labels[i]})\n        for j, value in enumerate(converted):\n"
+    },
+    {
+      "old_start_line": 399,
+      "new_start_line": 584,
+      "removed": "            if v != 0.0 and abs(F.from_float(v)) <= threshold:\n                small.append([i, j])\n        rows.append(row); right.append(value); divisors.append(scale)\n        descriptions.append({\"ordinal\": i, \"label\": labels[i], \"divisor\": rational(scale),\n                             \"divisor_f64_hex\": word(divisor), \"pow2_exponent\": power,\n                             \"unscaled_infinity_norm_f64_hex\": word(peak)})\n    anchor = [F(0)]*96+[F.from_float(tau0)]\n    # Only the tau coordinate is nonzero; the exact anchor is checked in every row.\n    need(all(F.from_float(row[96])*anchor[96] >= F.from_float(b)\n             for row, b in zip(rows, right)), \"exact represented numerical anchor\")\n    report = {\"schema\": SCHEMA + \".system\", \"variables\": 97, \"rows\": 195,\n        \"scientific_quality_positions\": original[\"labels\"],\n        \"gamma_original_units\": rational(gamma_q), \"gamma_f64_hex\": word(gamma),\n        \"gamma_pow2_exponent\": exponent, \"gamma_rule\": \"ceil_pow2(tbar0); zero maps to one\",\n        \"tau0_f64_hex\": word(tau0), \"original_t0_exact\": rational(original[\"t0\"]),\n        \"original_t0_upper_F64\": rational(bar_t0),\n        \"unique_A_f64_hex\": words(original[\"unique_words\"]),\n        \"scaled_unique_A_f64_hex\": words([v for row in scaled_unique for v in row]),\n        \"exact_signed_d\": [rational(v) for v in original[\"d\"]],\n        \"upper_F64_d\": [rational(v) for v in original[\"dbar\"]],\n        \"row_descriptions\": descriptions, \"G_f64_hex\": words([v for row in rows for v in row]),\n        \"h_f64_hex\": words(right), \"inequality\": \"G*x >= h; scipy receives -G*x <= -h\",\n        \"variable_order\": \"u_plus[48],u_minus[48],tau\", \"scipy_bounds\": \"97 copies of (None,None)\",\n        \"objective_f64_hex\": words([0.0]*96+[1.0]),\n        \"zero_replaced_quality_rows\": [i for i, z in enumerate(original[\"zero\"]) if z],\n        \"small_matrix_value_f64_hex\": word(OPTIONS[\"small_matrix_value\"]),\n        \"nonzero_scaled_entries_at_or_below_small_matrix_value\": small,\n        \"small_entry_scan_includes_all_195_by_97_entries_and_tau_column\": True,\n        \"small_entries_removed_by_this_producer\": 0,\n        \"HiGHS_may_treat_those_entries_as_zero\": True,\n        \"finite_solver_trajectory_not_equivalent_to_old_Hildreth\": True,\n        \"new_anchor_and_fresh_proxy_matrix_not_reused_from_previous_round\": True,\n        \"coefficient_L1_domain_and_48_basis_scales_unchanged\": True,\n        \"current_zero_model_upper_exact\": rational(original[\"anchor_required\"]),\n        \"current_zero_model_upper_upper_F64\": rational(original[\"anchor_upper_required\"])}\n    STATE[\"system\"] = report\n    write_json(\"LP_SYSTEM.json\", report)\n    return rows, right, divisors, gamma_q\n",
+      "added": "            if value != 0.0:\n                nonzero_count += 1\n                if abs(F.from_float(value)) <= threshold:\n                    flat = i*97+j\n                    small_mask[flat//8] |= 1 << (flat % 8)\n                    small_count += 1\n        # Numerical delivery and original exact rows remain separate claims.\n        # Zero-coefficient candidate satisfies every guard RHS <= 0.\n        if i >= 195:\n            need(bound <= 0 and converted_rhs <= 0.0, \"original and submitted anchor guard\")\n    need(WORK[\"scaled_matrix_entries_scanned\"] == count*97, \"scan every submitted matrix entry\")\n    matrix_bytes = struct.pack(\"<\"+str(count*97)+\"d\", *[v for row in rows for v in row])\n    rhs_bytes = struct.pack(\"<\"+str(count)+\"d\", *rhs)\n    matrix_file = write_output(\"LP_MATRIX.f64le\", matrix_bytes)\n    rhs_file = write_output(\"LP_RHS.f64le\", rhs_bytes)\n    small_file = write_output(\"SMALL_MATRIX_MASK.bits\", bytes(small_mask))\n    state = {\"schema\": SCHEMA+\".lp_system\", \"matrix_rows\": count, \"matrix_columns\": 97,\n        \"row_convention\": \"G*x>=h; SciPy receives -G,-h\",\n        \"matrix_file\": matrix_file, \"rhs_file\": rhs_file,\n        \"matrix_encoding\": \"little-endian binary64 row-major; plus[48],minus[48],tau\",\n        \"gamma_f64_hex\": word(gamma_float), \"gamma_exponent\": gamma_exponent,\n        \"gamma_original_units_exact\": rational(gamma), \"tau0_exact\": rational(tau0),\n        \"target_lambda\": [\"1\",\"2\"], \"all96_quality_rows_retained\": True,\n        \"guard_rows\": WORK[\"cell_guard_rows\"], \"scale_records\": scale_records,\n        \"coefficient_and_rhs_rounding\": rounding,\n        \"exact_original_guard_checks_are_required_after_cleanup\": True,\n        \"guard_coefficient_scaling_is_not_claimed_exact_binary64\": True,\n        \"nonzero_before_solver\": nonzero_count, \"nonzero_rounded_to_zero\": rounded_to_zero,\n        \"small_matrix_value_f64_hex\": word(1e-12),\n        \"small_nonzero_count\": small_count, \"small_nonzero_position_mask\": small_file,\n        \"position_mask_bit_order\": \"bit (row*97+column)%8 low-first; full submitted matrix recovers values\",\n        \"small_nonzero_scan_includes_tau_and_every_constraint_row\": True,\n        \"Python_warnings_empty_would_not_prove_no_HiGHS_small_item_deletion\": True}\n    STATE[\"lp_system\"] = state\n    write_json(\"LP_SYSTEM.json\", state)\n    return rows, rhs, divisors, gamma\n"
+    },
+    {
+      "old_start_line": 471,
+      "new_start_line": 654,
+      "removed": "    need(matrix.shape == (195, 97) and bound.shape == (195,), \"complete linprog operand shapes\")\n    need(matrix.tobytes(order=\"C\") == struct.pack(\"<18915d\", *[-v for r in rows for v in r])\n         and bound.tobytes() == struct.pack(\"<195d\", *[-v for v in rhs]), \"exact numerical matrix delivery\")\n",
+      "added": "    count = len(rows)\n    need(count == 195+WORK[\"cell_guard_rows\"] and 915 <= count <= 1347\n         and matrix.shape == (count, 97) and bound.shape == (count,), \"complete linprog operand shapes\")\n    need(matrix.tobytes(order=\"C\") == struct.pack(\"<\"+str(count*97)+\"d\", *[-v for r in rows for v in r])\n         and bound.tobytes() == struct.pack(\"<\"+str(count)+\"d\", *[-v for v in rhs]), \"exact numerical matrix delivery\")\n"
+    },
+    {
+      "old_start_line": 490,
+      "new_start_line": 675,
+      "removed": "    for name, count in ((\"ineqlin\", 195), (\"eqlin\", 0), (\"lower\", 97), (\"upper\", 97)):\n",
+      "added": "    for name, count in ((\"ineqlin\", count), (\"eqlin\", 0), (\"lower\", 97), (\"upper\", 97)):\n"
+    },
+    {
+      "old_start_line": 561,
+      "new_start_line": 746,
+      "removed": "",
+      "added": "\n"
+    },
+    {
+      "old_start_line": 563,
+      "new_start_line": 749,
+      "removed": "",
+      "added": "    count = len(rows)\n"
+    },
+    {
+      "old_start_line": 566,
+      "new_start_line": 753,
+      "removed": "        residuals = [mulsum(list(map(F.from_float, row)), xf, \"raw_primal_products\") - F.from_float(b)\n                     for row, b in zip(rows, rhs)]\n        raw_feasibility = {\"scaled_195_residuals_exact\": [rational(v) for v in residuals],\n                           \"minimum_residual_exact\": rational(min(residuals)),\n                           \"all_195_full_represented_rows_pass\": min(residuals) >= 0,\n                           \"binary64_solver_fun_not_used_as_primal_certificate\": True}\n",
+      "added": "        residuals = []\n        for row, bound in zip(rows, rhs):\n            clock_check()\n            residuals.append(mulsum(list(map(F.from_float, row)), xf,\n                                    \"raw_primal_products\")-F.from_float(bound))\n        raw_feasibility = {\"submitted_scaled_row_count\": count,\n            \"scaled_residuals_exact\": [rational(v) for v in residuals],\n            \"minimum_residual_exact\": rational(min(residuals)),\n            \"all_submitted_represented_rows_pass\": min(residuals) >= 0,\n            \"not_an_exact_original_unrounded_guard_certificate\": True,\n            \"binary64_solver_fun_not_used_as_primal_certificate\": True}\n"
+    },
+    {
+      "old_start_line": 580,
+      "new_start_line": 772,
+      "removed": "",
+      "added": "        half_changes = [v/2 for v in changes]\n        buffered_required = max(F(0), max(d-v for d, v in zip(original[\"buffer_d\"], half_changes)))\n        buffered_bar_required = max(F(0), max(d-v for d, v in zip(original[\"buffer_dbar\"], half_changes)))\n        cell_changes, cell_residuals = [], []\n        for row, bound in zip(original[\"cell_a\"], original[\"cell_d\"]):\n            clock_check()\n            value = mulsum(row, cf, \"new_cell_primal_products\")\n            cell_changes.append(value); cell_residuals.append(value-bound)\n        cells_pass = all(value >= 0 for value in cell_residuals)\n        predicted = []\n        for label, lam in CELL.LAMBDAS:\n            flags = []\n            for value, item in zip(cell_changes, original[\"cell_labels\"]):\n                old_gap = fraction(item[\"original_raw_gap\"])\n                gap = old_gap+lam*value\n                flags.append(gap > 0 if item[\"strict_actual_integer_side\"] else gap >= 0)\n            predicted.append({\"label\": label, \"lambda\": rational(lam),\n                              \"all_affine_raw_cell_signs_pass\": all(flags),\n                              \"failed_guard_ordinals\": [i for i, ok in enumerate(flags) if not ok],\n                              \"not_actual_F32_integer_threshold_admission\": True})\n        if cells_pass:\n            need(all(item[\"all_affine_raw_cell_signs_pass\"] for item in predicted),\n                 \"full-step guarded model implies all three affine sign conditions\")\n        zero_gap_failures = [i for i, (value, item) in enumerate(zip(cell_residuals, original[\"cell_labels\"]))\n                             if value < 0 and fraction(item[\"original_raw_gap\"]) == 0]\n"
+    },
+    {
+      "old_start_line": 584,
+      "new_start_line": 801,
+      "removed": "            \"tau_required_exact_rhs\": rational(required/gamma),\n            \"tau_required_upper_F64_rhs\": rational(bar_required/gamma),\n",
+      "added": ""
+    },
+    {
+      "old_start_line": 588,
+      "new_start_line": 803,
+      "removed": "            \"exact_required_zero\": required == 0,\n            \"upper_F64_required_zero\": bar_required == 0,\n",
+      "added": "            \"exact_required_zero\": required == 0, \"upper_F64_required_zero\": bar_required == 0,\n            \"unbuffered_full_step_checks_are_not_the_new_guarded_half_problem\": True,\n"
+    },
+    {
+      "old_start_line": 594,
+      "new_start_line": 809,
+      "removed": "",
+      "added": "            \"target_lambda\": [\"1\",\"2\"], \"target_quality_changes_exact\": [rational(v) for v in half_changes],\n            \"buffered_t_required_exact_rhs\": rational(buffered_required),\n            \"buffered_t_required_upper_F64_rhs\": rational(buffered_bar_required),\n            \"buffered_tau_required_exact_rhs\": rational(buffered_required/gamma),\n            \"buffered_tau_required_upper_F64_rhs\": rational(buffered_bar_required/gamma),\n            \"buffered_exact_rhs_t_bound_pass\": buffered_required <= original[\"buffer_t0\"],\n            \"buffered_upper_F64_rhs_t_bound_pass\": buffered_bar_required <= original[\"buffer_bar_t0\"],\n            \"all_exact_guard_rows_pass\": cells_pass,\n            \"guard_changes_exact\": [rational(v) for v in cell_changes],\n            \"guard_residuals_exact\": [rational(v) for v in cell_residuals],\n            \"minimum_guard_residual\": rational(min(cell_residuals)),\n            \"failed_guard_ordinals\": [i for i, value in enumerate(cell_residuals) if value < 0],\n            \"zero_anchor_gap_failure_ordinals\": zero_gap_failures,\n            \"zero_gap_failures_cannot_be_repaired_by_any_positive_radial_shrink\": True,\n            \"radial_cell_repair_attempts\": 0, \"affine_three_point_sign_checks\": predicted,\n            \"guarded_exact_primal_upper_witness_available\":\n                cells_pass and buffered_required <= original[\"buffer_t0\"],\n            \"guarded_upper_F64_primal_upper_witness_available\":\n                cells_pass and buffered_bar_required <= original[\"buffer_bar_t0\"],\n"
+    },
+    {
+      "old_start_line": 595,
+      "new_start_line": 829,
+      "removed": "    dual_available = (marginals is not None and len(marginals) == 195\n",
+      "added": "    dual_available = (marginals is not None and len(marginals) == count\n"
+    },
+    {
+      "old_start_line": 600,
+      "new_start_line": 834,
+      "removed": "        if not dual_available or original[\"zero\"][i]:\n            value = F(0)\n        else:\n            value = max(F(0), -F.from_float(marginals[i]))/divisors[i]\n",
+      "added": "        value = (F(0) if not dual_available or original[\"buffer_zero\"][i] else\n                 max(F(0), -F.from_float(marginals[i]))/divisors[i])\n"
+    },
+    {
+      "old_start_line": 607,
+      "new_start_line": 839,
+      "removed": "    need(all(v >= 0 for v in weights) and sum(weights, F(0)) <= 1, \"valid exact weak-dual weights\")\n",
+      "added": "    need(all(v >= 0 for v in weights) and sum(weights, F(0)) <= 1,\n         \"valid exact elastic-quality weak-dual weights\")\n"
+    },
+    {
+      "old_start_line": 610,
+      "new_start_line": 843,
+      "removed": "    z = max(map(abs, transpose))\n",
+      "added": "    norm = max(map(abs, transpose))\n"
+    },
+    {
+      "old_start_line": 613,
+      "new_start_line": 846,
+      "removed": "    lower, bar_lower = max(F(0), wd-z), max(F(0), wbar-z)\n    uppers = [(\"zero_anchor\", original[\"t0\"]),\n              (\"current_zero_reference\", original[\"anchor_required\"])]\n    bar_uppers = [(\"zero_anchor\", original[\"bar_t0\"]),\n                  (\"current_zero_reference\", original[\"anchor_upper_required\"])]\n",
+      "added": "    buffered_wd = mulsum(weights, original[\"buffer_d\"], \"weak_dual_products\")\n    buffered_wbar = mulsum(weights, original[\"buffer_dbar\"], \"weak_dual_products\")\n    lower, bar_lower = max(F(0), wd-norm), max(F(0), wbar-norm)\n    buffered_lower = max(F(0), buffered_wd-norm/2)\n    buffered_bar_lower = max(F(0), buffered_wbar-norm/2)\n    uppers = [(\"current_zero_reference\", original[\"t0\"])]\n    bar_uppers = [(\"current_zero_reference\", original[\"bar_t0\"])]\n    buffered_uppers = [(\"guarded_zero_reference\", original[\"buffer_t0\"])]\n    buffered_bar_uppers = [(\"guarded_zero_reference\", original[\"buffer_bar_t0\"])]\n"
+    },
+    {
+      "old_start_line": 619,
+      "new_start_line": 856,
+      "removed": "        uppers.append((\"new_cleaned_coefficient\", fraction(candidate_info[\"t_required_exact_rhs\"])))\n        bar_uppers.append((\"new_cleaned_coefficient\", fraction(candidate_info[\"t_required_upper_F64_rhs\"])))\n",
+      "added": "        if candidate_info[\"exact_rhs_original_t_bound_pass\"]:\n            uppers.append((\"cleaned_full_unbuffered\", fraction(candidate_info[\"t_required_exact_rhs\"])))\n        if candidate_info[\"upper_F64_rhs_original_t_bound_pass\"]:\n            bar_uppers.append((\"cleaned_full_unbuffered\", fraction(candidate_info[\"t_required_upper_F64_rhs\"])))\n        if candidate_info[\"guarded_exact_primal_upper_witness_available\"]:\n            buffered_uppers.append((\"cleaned_guarded_half\", fraction(candidate_info[\"buffered_t_required_exact_rhs\"])))\n        if candidate_info[\"guarded_upper_F64_primal_upper_witness_available\"]:\n            buffered_bar_uppers.append((\"cleaned_guarded_half\", fraction(candidate_info[\"buffered_t_required_upper_F64_rhs\"])))\n"
+    },
+    {
+      "old_start_line": 623,
+      "new_start_line": 866,
+      "removed": "",
+      "added": "    buffered_upper_label, buffered_upper = min(buffered_uppers, key=lambda item: item[1])\n    buffered_bar_upper_label, buffered_bar_upper = min(buffered_bar_uppers, key=lambda item: item[1])\n"
+    },
+    {
+      "old_start_line": 624,
+      "new_start_line": 869,
+      "removed": "         and 0 <= bar_lower <= bar_upper <= original[\"bar_t0\"], \"exact original-unit primal/weak-dual brackets\")\n",
+      "added": "         and 0 <= bar_lower <= bar_upper <= original[\"bar_t0\"],\n         \"separate unbuffered full-step original-unit model brackets\")\n    need(0 <= buffered_lower <= buffered_upper <= original[\"buffer_t0\"]\n         and 0 <= buffered_bar_lower <= buffered_bar_upper <= original[\"buffer_bar_t0\"],\n         \"guarded target-half original-unit exact primal and weak-dual brackets\")\n"
+    },
+    {
+      "old_start_line": 626,
+      "new_start_line": 875,
+      "removed": "    need(all(v >= 0 for v in errors), \"upper RHS monotonicity\")\n",
+      "added": "    buffer_errors = [b-d for d, b in zip(original[\"buffer_d\"], original[\"buffer_dbar\"])]\n    need(all(v >= 0 for v in errors+buffer_errors), \"upward RHS errors\")\n"
+    },
+    {
+      "old_start_line": 628,
+      "new_start_line": 878,
+      "removed": "        \"scope\": \"same freshly supplied represented A and signed d; not neural/media feasibility\",\n",
+      "added": "        \"scope\": \"same represented fresh A/K and original signed d; not neural/media feasibility\",\n"
+    },
+    {
+      "old_start_line": 639,
+      "new_start_line": 889,
+      "removed": "        \"weak_dual_z\": rational(z), \"weak_dual_weighted_exact_d\": rational(wd),\n",
+      "added": "        \"weak_dual_z\": rational(norm), \"weak_dual_weighted_exact_d\": rational(wd),\n"
+    },
+    {
+      "old_start_line": 642,
+      "new_start_line": 892,
+      "removed": "        \"dual_rule\": \"max(-marginal,0)/row_divisor; screen->0; divide by max(1,sum)\",\n",
+      "added": "        \"dual_rule\": \"positive(-quality_marginal)/quality_row_divisor; screened->0; exact normalize sum<=1\",\n"
+    },
+    {
+      "old_start_line": 644,
+      "new_start_line": 894,
+      "removed": "        \"tau_upper_and_other_marginals_are_not_claimed_as_an_optimal_original_dual\": True,\n",
+      "added": "        \"all_guard_dual_weights_are_zero\": True,\n        \"ignored_guard_marginals_do_not_invalidate_this_weaker_bound\": True,\n        \"numerical_marginals_are_not_claimed_as_an_optimal_original_dual\": True,\n"
+    },
+    {
+      "old_start_line": 655,
+      "new_start_line": 907,
+      "removed": "        \"rhs_value_comparison_theorem\": \"P_exact <= P_upper <= P_exact + max(upward_error)\",\n        \"exact_zero_gap_is_the_only_exact_optimality_claim_for_this_represented_model\": upper == lower,\n",
+      "added": "        \"original_full_step_exact_zero_gap\": upper == lower,\n        \"guarded_target_half\": {\n            \"target_lambda\": [\"1\",\"2\"], \"guard_count\": WORK[\"cell_guard_rows\"],\n            \"exact_rhs_interval\": [rational(buffered_lower), rational(buffered_upper)],\n            \"upper_F64_rhs_interval\": [rational(buffered_bar_lower), rational(buffered_bar_upper)],\n            \"exact_gap\": rational(buffered_upper-buffered_lower),\n            \"upper_F64_gap\": rational(buffered_bar_upper-buffered_bar_lower),\n            \"exact_upper_witness\": buffered_upper_label,\n            \"upper_F64_upper_witness\": buffered_bar_upper_label,\n            \"weighted_exact_buffered_d\": rational(buffered_wd),\n            \"weighted_upper_buffered_d\": rational(buffered_wbar),\n            \"half_A_transpose_norm\": rational(norm/2),\n            \"weak_dual_formula\": \"w.(d+E)-||0.5*A^T*w||inf; all cell dual z=0\",\n            \"all_exact_primal_upper_witnesses\": [[name, rational(v)] for name, v in buffered_uppers],\n            \"all_upper_F64_primal_upper_witnesses\": [[name, rational(v)] for name, v in buffered_bar_uppers],\n            \"rhs_upward_errors\": [rational(v) for v in buffer_errors],\n            \"exact_zero_gap_is_only_exact_optimality_claim\": buffered_upper == buffered_lower},\n        \"heuristic_reserve_is_not_a_uniform_future_bound\": True,\n"
+    },
+    {
+      "old_start_line": 659,
+      "new_start_line": 927,
+      "removed": "        \"VJP_norm_Gram_and_full_direction_origin_reproved\": False,\n",
+      "added": "        \"VJP_norm_Gram_K_and_full_direction_origin_reproved\": False,\n"
+    },
+    {
+      "old_start_line": 669,
+      "new_start_line": 937,
+      "removed": "",
+      "added": "    global PUBLISHING\n"
+    },
+    {
+      "old_start_line": 672,
+      "new_start_line": 941,
+      "removed": "",
+      "added": "    guard_count = WORK[\"cell_guard_rows\"]\n    matrix_words = (195+guard_count)*97\n"
+    },
+    {
+      "old_start_line": 673,
+      "new_start_line": 944,
+      "removed": "         and WORK[\"scaled_matrix_entries_scanned\"] == 18915 and WORK[\"solver_calls\"] == 1,\n         \"fixed full data and single-solve menu\")\n    need(WORK[\"anchor_primal_products\"] == 4608 and WORK[\"weak_dual_products\"] == 4800,\n         \"full reference and weak-dual products\")\n",
+      "added": "         and WORK[\"scaled_matrix_entries_scanned\"] == matrix_words and WORK[\"solver_calls\"] == 1,\n         \"full bounded guarded data and single-solve menu\")\n    need(WORK[\"anchor_primal_products\"] == 4608 and WORK[\"weak_dual_products\"] == 4992\n         and WORK[\"cell_compile_products\"] == 245*guard_count\n         and WORK[\"media_calibration_products\"] == 9, \"all original-unit model construction work\")\n    need(WORK[\"raw_primal_products\"] in (0, matrix_words), \"complete or absent numerical primal\")\n"
+    },
+    {
+      "old_start_line": 678,
+      "new_start_line": 951,
+      "removed": "        need(WORK[\"new_primal_products\"] == 4608 and WORK[\"raw_primal_products\"] == 18915\n             and WORK[\"cleanup_part_words\"] == 96 and WORK[\"rational_multiply_terms\"] == 32931,\n             \"complete finite-candidate exact work\")\n",
+      "added": "        need(WORK[\"new_primal_products\"] == 4608\n             and WORK[\"new_cell_primal_products\"] == 48*guard_count\n             and WORK[\"raw_primal_products\"] == matrix_words\n             and WORK[\"cleanup_part_words\"] == 96, \"complete finite-candidate exact work\")\n"
+    },
+    {
+      "old_start_line": 682,
+      "new_start_line": 956,
+      "removed": "        need(WORK[\"new_primal_products\"] == 0 and WORK[\"cleanup_part_words\"] == 0,\n             \"no candidate fabricated on absent or invalid solver result\")\n",
+      "added": "        need(WORK[\"new_primal_products\"] == 0 and WORK[\"new_cell_primal_products\"] == 0\n             and WORK[\"cleanup_part_words\"] == 0, \"no numerical candidate fabricated\")\n    categories = (\"anchor_primal_products\", \"raw_primal_products\", \"new_primal_products\",\n                  \"weak_dual_products\", \"cell_compile_products\", \"new_cell_primal_products\",\n                  \"media_calibration_products\")\n    need(WORK[\"rational_multiply_terms\"] == sum(WORK[name] for name in categories)\n         and WORK[\"rational_multiply_terms\"] <= 482412,\n         \"exact complete operation accounting at the maximum guard dimension\")\n"
+    },
+    {
+      "old_start_line": 692,
+      "new_start_line": 972,
+      "removed": "",
+      "added": "        \"guarded_half_model\": certificate[\"guarded_target_half\"],\n"
+    },
+    {
+      "old_start_line": 694,
+      "new_start_line": 975,
+      "removed": "            \"upper_F64_rhs_original_t_bound_pass\": certificate[\"candidate\"][\"upper_F64_rhs_original_t_bound_pass\"]},\n",
+      "added": "            \"upper_F64_rhs_original_t_bound_pass\": certificate[\"candidate\"][\"upper_F64_rhs_original_t_bound_pass\"],\n            \"buffered_exact_rhs_t_bound_pass\": certificate[\"candidate\"][\"buffered_exact_rhs_t_bound_pass\"],\n            \"buffered_upper_F64_rhs_t_bound_pass\": certificate[\"candidate\"][\"buffered_upper_F64_rhs_t_bound_pass\"],\n            \"all_exact_guard_rows_pass\": certificate[\"candidate\"][\"all_exact_guard_rows_pass\"]},\n"
+    },
+    {
+      "old_start_line": 715,
+      "new_start_line": 999,
+      "removed": "",
+      "added": "    PUBLISHING = True\n"
+    },
+    {
+      "old_start_line": 725,
+      "new_start_line": 1010,
+      "removed": "",
+      "added": "    global PUBLISHING\n    PUBLISHING = True\n"
+    }
+  ],
+  "forward_full_bytes_equal": true,
+  "reverse_full_bytes_equal": true,
+  "metadata_only": true,
+  "no_AST_import_compile_or_science": true,
+  "old_git": "5cd04179a29b7c4705a0ef88f8a9cde17f79b1ee",
+  "new_git": "8de2f4addd3e0342848b913ef99b47405f63af24"
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "f55-independent-peer-delivery-v1",
+  "directory": "mem1_local_resource_owner_peer_v1",
+  "reviewer": "/root/promise_finalize_v3",
+  "author": "/root/torch_finalize_v3",
+  "author_delivery": "b9d563963adec25367e5e70e23c998fdabe6c89d",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "conclusion": "No new source-level blocker found within the declared ordinary local ownership/error-recovery and 13 controlled lifecycle regressions. Actual gates remain ROOT-owned.",
+  "report": {
+    "bytes": 7803,
+    "sha256": "7a30e056bdc5ff0b4c3271de3c60f46aa9373bd595801bddf60be7d349121a98",
+    "git_blob": "8e4a4a39a5d80686b991f5575d4d26f05aca36ee"
+  },
+  "readset": {
+    "bytes": 7857,
+    "sha256": "42cdab901e83b70b0c4779e59e7e79086eeb2bc0fff02d1d0559db06da20313e",
+    "git_blob": "b8d991682e2a0728bf1a68886dc36e459677c615"
+  },
+  "metadata": {
+    "bytes": 1793,
+    "sha256": "64b186336241ab525ceb223994a9a41f6da9dabc74712c94ccf83cff877eca10",
+    "git_blob": "b15984b631e1d3b1178ae8b2f11535df06bbf829"
+  },
+  "payload_count": 5,
+  "payload_bytes": 27972,
+  "files": [
+    {
+      "path": "verify_metadata.js",
+      "bytes": 6407,
+      "sha256": "032f7be036e92dc85633e9edca11264dfa27639c9f4fc68b8cc392dc4a969755",
+      "git_blob": "337cc6bf6b675d823f12d0d786f5c3ee6bcb14e2",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "path": "METADATA_INPUT.json",
+      "bytes": 4112,
+      "sha256": "dd63ec2fc54d1788d80e983bf74d048840478778ab14be0bbf74d4824cb85ef6",
+      "git_blob": "e38b46af5faa26cd71f0bf736115867e4885649d",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "path": "READSET.json",
+      "bytes": 7857,
+      "sha256": "42cdab901e83b70b0c4779e59e7e79086eeb2bc0fff02d1d0559db06da20313e",
+      "git_blob": "b8d991682e2a0728bf1a68886dc36e459677c615",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "path": "METADATA_RESULT.actual.json",
+      "bytes": 1793,
+      "sha256": "64b186336241ab525ceb223994a9a41f6da9dabc74712c94ccf83cff877eca10",
+      "git_blob": "b15984b631e1d3b1178ae8b2f11535df06bbf829",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "path": "REPORT_ZH.md",
+      "bytes": 7803,
+      "sha256": "7a30e056bdc5ff0b4c3271de3c60f46aa9373bd595801bddf60be7d349121a98",
+      "git_blob": "8e4a4a39a5d80686b991f5575d4d26f05aca36ee",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    }
+  ],
+  "original_author_payloads_full_fetch": 14,
+  "original_author_payload_bytes": 178864,
+  "independently_verified_metadata_checks": 2067,
+  "source_postimages_modified": false,
+  "proposed_native": "9b38804e3b80485a7a32ab759e61ec7a3e0928a4",
+  "proposed_run": "26262fa5bcb9e883b41180b6eb84029990445e88",
+  "proposed_test": "6e191ae9521811f6c2dc5d04cb4c4419377e3cdc",
+  "scope": {
+    "Python_AST_import_compile": 0,
+    "tests": 0,
+    "model_worker": 0,
+    "science": 0,
+    "H": 0,
+    "local_exec": 0,
+    "worktree_writes": 0,
+    "tree_commit_refs": 0,
+    "additional_whole_repo_coverage": 0
+  },
+  "limitations": [
+    "Close requests and join timeout do not prove real OS termination.",
+    "Repeated failed close rethrows the saved error and does not retry.",
+    "Normal-source and controlled mock regression scope only; no universal asynchronous-signal guarantee.",
+    "No new scientific qualification, HOLD/NoUpdate remains."
+  ],
+  "local_planned_root": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/mem1_local_resource_owner_peer_v1",
+  "local_exact": false,
+  "proof": "Every peer payload normal Git create_blob and full fetch byte equality; no ref publication by peer.",
+  "frozen": true
+}

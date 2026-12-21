@@ -1,0 +1,47 @@
+@@ old 132 new 132 @@
+                 [
+                     stream.close_calls
++                    for stream in (
++                        clone.process.stdin,
++                        clone.process.stdout,
++                        clone.stderr,
++                    )
+-                    for stream in (clone.process.stdin, clone.process.stdout, clone.stderr)
+                 ],
+                 [1, 1, 1],
+@@ old 201 new 205 @@
+             self.assertTrue(state.stderr[0].closed)
+ 
++    def test_reader_start_error_closes_process_and_files_without_joining_unstarted(
++        self,
++    ):
+-    def test_reader_start_error_closes_process_and_files_without_joining_unstarted(self):
+         failure = RuntimeError("reader unavailable")
+         with clients([NEW], start_error=failure) as state:
+@@ old 277 new 283 @@
+         with tempfile.TemporaryDirectory() as directory:
+             with patch.object(run, "NativeMemory", return_value=memory):
++                trial = run.Trial(
++                    "fixture-worker", Path(directory) / "trial", "fast", 0
++                )
+-                trial = run.Trial("fixture-worker", Path(directory) / "trial", "fast", 0)
+             trial.anchor = anchor
+             with patch.object(run, "schedule", side_effect=body):
+@@ old 299 new 307 @@
+         with tempfile.TemporaryDirectory() as directory:
+             with patch.object(run, "NativeMemory", return_value=memory):
++                trial = run.Trial(
++                    "fixture-worker", Path(directory) / "trial", "fast", 0
++                )
+-                trial = run.Trial("fixture-worker", Path(directory) / "trial", "fast", 0)
+             trial.anchor = anchor
+             with patch.object(run, "schedule", side_effect=interruption):
+@@ old 314 new 324 @@
+         with tempfile.TemporaryDirectory() as directory:
+             with clients([NEW, NEW]) as state:
++                trial = run.Trial(
++                    "fixture-worker", Path(directory) / "trial", "fast", 0
++                )
+-                trial = run.Trial("fixture-worker", Path(directory) / "trial", "fast", 0)
+                 trial.anchor = native.NativeMemory("fixture-worker", "cell:anchor", 1)
+                 self.assertFalse(trial.raw.closed)

@@ -1,0 +1,21 @@
+{
+  "schema": "full-exact-line-delta.v1",
+  "old_lines": 240,
+  "new_lines": 240,
+  "hunk_count": 1,
+  "hunks": [
+    {
+      "old_start_line": 31,
+      "new_start_line": 31,
+      "removed": "    if STATE[\"read_calls\"] > 1024 or STATE[\"read_bytes\"] > 134217728:\n",
+      "added": "    if not final and (STATE[\"read_calls\"] > 1024 or STATE[\"read_bytes\"] > 134217728):\n"
+    }
+  ],
+  "forward_full_bytes_equal": true,
+  "reverse_full_bytes_equal": true,
+  "metadata_only": true,
+  "no_AST_import_compile_or_science": true,
+  "old_git": "d8e8259310fb7d771dafdaf72db29f2d7f533bf8",
+  "new_git": "d5192ffe9554f7d00c2d28679c5115a4114864d7",
+  "reason": "Read-budget exhaustion must not itself block metadata failure-prefix publication. Publication still has the fixed CPU/wall/receipt byte limits and performs no source read/import."
+}

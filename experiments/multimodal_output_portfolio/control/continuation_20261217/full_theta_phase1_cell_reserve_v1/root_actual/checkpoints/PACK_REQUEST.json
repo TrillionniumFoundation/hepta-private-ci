@@ -1,0 +1,25 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "import os,sys,json,hashlib,pathlib,stat,resource,signal,zipfile,time\nos.umask(0o077)\nresource.setrlimit(resource.RLIMIT_CPU,(15,16))\nresource.setrlimit(resource.RLIMIT_FSIZE,(16777216,16777216))\nsignal.alarm(40)\nraw=sys.stdin.buffer.read(65537);assert len(raw)<=65536 and hashlib.sha256(raw).hexdigest()==sys.argv[1]\ncfg=json.loads(raw);root=pathlib.Path(cfg[\"task_root\"]);src=pathlib.Path(cfg[\"source_root\"])\nassert str(root)==\"/home/qian-qi/HeptaRuntimeTasks/ndu-r3-checkpoint-reception-v1\" and not root.exists() and root.parent.resolve()==root.parent\nassert str(src)==\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-v1/actual_one\" and len(cfg[\"files\"])==6\nassert {p[\"name\"] for p in cfg[\"files\"]}=={\"checkpoints/\"+l+s for l in (\"lambda_1\",\"lambda_1_2\",\"lambda_1_4\") for s in (\".f32le\",\".layout.json\")}\nstarted=time.monotonic();reads=0\ndef original(pin):\n global reads\n p=src/pin[\"name\"];a=p.lstat()\n assert p.resolve()==p and stat.S_ISREG(a.st_mode) and a.st_nlink==1 and a.st_size==pin[\"bytes\"]<=4194304\n b=p.read_bytes();c=p.lstat();assert (a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns,a.st_ctime_ns)==(c.st_dev,c.st_ino,c.st_size,c.st_mtime_ns,c.st_ctime_ns)\n assert len(b)==pin[\"bytes\"] and hashlib.sha256(b).hexdigest()==pin[\"sha256\"]\n reads+=len(b);assert reads<=33554432\n return b\nroot.mkdir(mode=0o700)\nwith (root/\"INPUT.json\").open(\"xb\") as f:f.write(raw)\narchive=root/\"CHECKPOINTS.zip\"\nwith zipfile.ZipFile(archive,\"x\",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:\n for pin in cfg[\"files\"]:\n  info=zipfile.ZipInfo(pin[\"name\"],date_time=(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.create_system=3;info.external_attr=0o600<<16\n  z.writestr(info,original(pin),compress_type=zipfile.ZIP_DEFLATED,compresslevel=6)\nwith zipfile.ZipFile(archive,\"r\") as z:\n assert z.namelist()==[p[\"name\"] for p in cfg[\"files\"]]\n for pin in cfg[\"files\"]:assert z.read(pin[\"name\"])==original(pin)\npayload=archive.read_bytes();assert len(payload)<=16777216\nresult={\"schema\":\"root-r3-three-checkpoint-lossless-package-result-v1\",\"status\":\"PASS\",\"input_sha256\":sys.argv[1],\"files\":cfg[\"files\"],\"archive\":{\"name\":\"CHECKPOINTS.zip\",\"bytes\":len(payload),\"sha256\":hashlib.sha256(payload).hexdigest()},\"all_six_complete_originals_equal_before_and_after\":True,\"all_six_archive_payloads_compared_byte_for_byte\":True,\"original_read_bytes\":reads,\"scientific_execution\":False,\"model_or_norm_or_gradient_calls\":0,\"wall_seconds\":time.monotonic()-started}\nwith (root/\"RESULT.json\").open(\"x\") as f:json.dump(result,f,sort_keys=True,separators=(\",\",\":\"));f.write(\"\\n\")\nprint(json.dumps(result,sort_keys=True,separators=(\",\",\":\")),flush=True)\n",
+    "87286e08933a9d1ac1952ba84ec0e40aacec166854e206ae23a71722098d7061"
+  ],
+  "env": {
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8"
+  },
+  "timeout_seconds": 45,
+  "memory_max_bytes": 268435456,
+  "cpu_quota_percent": 100,
+  "nice": 15,
+  "idempotency_key": "ndu-r3-three-checkpoint-lossless-package-v1",
+  "stdin_pin": {
+    "bytes": 1378,
+    "sha256": "87286e08933a9d1ac1952ba84ec0e40aacec166854e206ae23a71722098d7061",
+    "git_blob": "680ece26d31b58d557977bdd23877f4113cb2361"
+  }
+}

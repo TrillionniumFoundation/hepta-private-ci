@@ -1,0 +1,55 @@
+{
+  "schema": "root-concrete-cell-reserve-cold-process-v1",
+  "template": {
+    "bytes": 10042,
+    "sha256": "b1996a7cb7ee8beaab2531c8acf0f6cbe320c90eb0700f45189f356cd8727701",
+    "git_blob": "d7b020dfce6da53fd35462e9524584a002831889"
+  },
+  "input": {
+    "bytes": 11458,
+    "sha256": "40a85fd87c49e34ae75973ba426cfa7b4915dced03b9419d1c203ebdc57920ac",
+    "git_blob": "c5df2128a6fbc31fa507fbe214c45df18130c07a"
+  },
+  "binding_diff": [
+    "execution_binding_complete",
+    "producer_actual.job_id",
+    "producer_actual.terminal.bytes",
+    "producer_actual.terminal.sha256",
+    "producer_actual.terminal.git_blob",
+    "producer_actual.manifest.bytes",
+    "producer_actual.manifest.sha256",
+    "producer_actual.manifest.git_blob",
+    "producer_actual.result.bytes",
+    "producer_actual.result.sha256",
+    "producer_actual.result.git_blob"
+  ],
+  "producer_job_id": "1a2995f83a1-d253-45bb",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,pathlib,json,subprocess,re,hashlib,stat\nos.umask(0o077)\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-cold-v1\")\nsource=root/\"source\"/\"verify_cold_endpoints.py\";inputs=root/\"INPUT.json\"\ndef check(p,size,digest):\n s=p.lstat();assert p.resolve()==p and stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size==size\n b=p.read_bytes();t=p.lstat();assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns)\n assert len(b)==size and hashlib.sha256(b).hexdigest()==digest\n return b\nassert len(sys.argv)==4 and sys.argv[1].isdigit() and re.fullmatch(\"[0-9a-f]{64}\",sys.argv[2]) and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",sys.argv[3])\ncheck(source,77078,\"bf04acf6e05123de76106743ecccae61a1bbd2ba8d88c7a62c1c4304037c3eea\")\nassert 0<int(sys.argv[1])<=65536\ncfg=json.loads(check(inputs,int(sys.argv[1]),sys.argv[2]))\nassert cfg[\"execution_binding_complete\"] is True and cfg[\"producer_actual\"][\"job_id\"]==sys.argv[3]\nassert not (root/\"actual_one\").exists() and not (root/\"ROOT_BOOTSTRAP.json\").exists() and not (root/\"tmp\").exists()\nfor p in cfg[\"sources\"].values():check(pathlib.Path(p[\"path\"]),p[\"bytes\"],p[\"sha256\"])\nrows=[line[3:] for line in pathlib.Path(\"/proc/self/cgroup\").read_text().splitlines() if line.startswith(\"0::\")];assert len(rows)==1\ncg=pathlib.Path(\"/sys/fs/cgroup\")/rows[0].lstrip(\"/\");unit=cg.name\nassert unit.startswith(\"hepta-runtime-job-\") and unit.endswith(\".service\") and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",unit[len(\"hepta-runtime-job-\"):-len(\".service\")])\nassert 5 in os.sched_getaffinity(0)\nassert (cg/\"memory.max\").read_text().strip()==\"1073741824\" and (cg/\"cpu.max\").read_text().strip()==\"100000 100000\"\nchange=subprocess.run([\"/usr/bin/systemctl\",\"--user\",\"set-property\",\"--runtime\",unit,\"MemorySwapMax=0\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)\nassert len(change.stdout)<=4096 and len(change.stderr)<=4096\nif change.returncode:\n print(json.dumps({\"carrier_setup_failure\":True,\"returncode\":change.returncode,\"stdout\":change.stdout.decode(),\"stderr\":change.stderr.decode()},sort_keys=True),flush=True)\n raise SystemExit(1)\nos.sched_setaffinity(0,{5})\nlimits={n:(cg/n).read_text().strip() for n in (\"memory.max\",\"memory.swap.max\",\"cpu.max\")}\nassert limits=={\"memory.max\":\"1073741824\",\"memory.swap.max\":\"0\",\"cpu.max\":\"100000 100000\"}\nassert os.sched_getaffinity(0)=={5} and os.getpriority(os.PRIO_PROCESS,0)==15\n(root/\"tmp\").mkdir(exist_ok=False)\nfor k in (\"ATEN_CPU_CAPABILITY\",\"DNNL_DEFAULT_FPMATH_MODE\",\"MKL_CBWR\",\"MKL_DEBUG_CPU_TYPE\",\"ONEDNN_DEFAULT_FPMATH_MODE\",\"LD_LIBRARY_PATH\",\"LD_PRELOAD\",\"PYTHONPATH\",\"PYTHONHOME\"):os.environ.pop(k,None)\nexe=\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\"\nos.environ.update(TMPDIR=str(root/\"tmp\"),PATH=str(pathlib.Path(exe).parent)+\":/usr/bin:/bin\",PYTHONNOUSERSITE=\"1\",PYTHONDONTWRITEBYTECODE=\"1\",OMP_NUM_THREADS=\"1\",MKL_NUM_THREADS=\"1\",OPENBLAS_NUM_THREADS=\"1\",NUMEXPR_NUM_THREADS=\"1\",VECLIB_MAXIMUM_THREADS=\"1\")\nrecord={\"schema\":\"root-direct-H-cell-reserve-cold-bootstrap-v1\",\"frozen_input_template_sha256\":\"513f3be10bd432ff40f60d4e98dcd69b493996fb41ee606551f947be14459539\",\"input_sha256\":sys.argv[2],\"source_sha256\":\"bf04acf6e05123de76106743ecccae61a1bbd2ba8d88c7a62c1c4304037c3eea\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[5],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"changes_only_own_new_H_unit\":True,\"H_supervisor_timeout_seconds\":155,\"systemd_RuntimeMaxSec_set\":False,\"scientific_child_processes_maximum\":0,\"whole_unit_CPU_charged_by_science\":True,\"old_units_modified\":False}\nwith (root/\"ROOT_BOOTSTRAP.json\").open(\"x\") as f:json.dump(record,f,sort_keys=True)\nprint(json.dumps(record,sort_keys=True),flush=True)\nos.chdir(root)\nos.execv(exe,[exe,\"-I\",\"-B\",\"-u\",str(source),\"--input\",str(inputs),\"--input-sha256\",sys.argv[2]])\n",
+      "11458",
+      "40a85fd87c49e34ae75973ba426cfa7b4915dced03b9419d1c203ebdc57920ac",
+      "1a2995f83a1-d253-45bb"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-cold-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "XDG_RUNTIME_DIR": "/run/user/1000"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 155,
+    "idempotency_key": "ndu-full-theta-phase1-cell-reserve-cold-direct-H-v1",
+    "stdin": ""
+  },
+  "source_fully_reviewed_by_peer": "3c05c78c590ecfd0e6b63052ba51c47968114f06",
+  "ROOT_full_delta_15_hunks_reviewed": true,
+  "actual_executed": false
+}

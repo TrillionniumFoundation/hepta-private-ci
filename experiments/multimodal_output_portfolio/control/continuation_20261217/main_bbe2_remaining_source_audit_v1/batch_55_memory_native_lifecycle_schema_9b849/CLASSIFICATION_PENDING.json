@@ -1,0 +1,942 @@
+{
+  "schema": "hepta-b55-classification-pending-v1",
+  "whole_repo_blob_count": 12636,
+  "prior_candidate_path_count": 2693,
+  "new_full_paths": 50,
+  "current_candidate_path_count": 2743,
+  "exact_remaining_unique_paths": 9893,
+  "new_known_class_counts": {
+    "implementation_candidate": 8,
+    "test_or_test_support_source": 4
+  },
+  "new_semantic_role_counts": {
+    "implementation_candidate": 41,
+    "test_or_test_support_source": 9
+  },
+  "new_unresolved_classification_count": 38,
+  "unresolved_classification_count": 124,
+  "unresolved_paths": [
+    {
+      "path": "qa/ndu-grounded-generation/capability_gate.py",
+      "git_blob": "b3d847ee25580f538462643ab7cf721093d309ea",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "qa/ndu-grounded-generation/cohort_firewall.py",
+      "git_blob": "ab2dfd23bd6193b556317431ceb4cfdc62e8a082",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "qualification/head_learning_contract_20261208/build_probe.py",
+      "git_blob": "dacc78e937ab4ef9f5e85b59959a87d0b67d8771",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "qualification/head_learning_contract_20261208/final_use_forward.rs",
+      "git_blob": "0e469005e69ca0784e7916076f007fc2e65616a5",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "qualification/head_learning_contract_20261208/final_use_forward_tests.rs",
+      "git_blob": "da29c28d6b6799aa6a521fa8c33e9053a877dc20",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "qualification/head_learning_contract_20261208/final_use_test_issuer.rs",
+      "git_blob": "6d2e1dcb7a8690effd5cbe2c57413882ba9471f5",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "qualification/head_learning_contract_20261208/native_owner_probe.rs",
+      "git_blob": "240f9215c2e74603bbb99a59452a43a7849ec61b",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "qualification/head_learning_contract_20261208/regular_json.rs",
+      "git_blob": "5e52d00dc7c62b35e4c8269ac4c37101596bfb31",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "qualification/head_learning_contract_20261208/run_final_use_qualification.py",
+      "git_blob": "cb3d57eb843c0c98a756f1b49b132cf1f4217542",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-types/bindings/generate_bindings.py",
+      "git_blob": "f8f2d0ceb0d84d79cbf0121a727259b140f7b2f2",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-types/bindings/verify_generated.py",
+      "git_blob": "9437a58417646d1ea30bf90e7da56e4b8d358748",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-types/conformance/verify_vectors.py",
+      "git_blob": "b1f6e2dc89e6ed61290e1b75f1f8e89913638d24",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-types/conformance/verify_rejections.py",
+      "git_blob": "fdfc3e44000763596749ca887d9d87aa59968326",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/qa/real_service_smoke.py",
+      "git_blob": "2647cc1668a1bb0f39791bac3e36c030dc4d91fc",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-types/bindings/verify_generated.mjs",
+      "git_blob": "d1e686821f28c4f54f3d7215fc02ea1b7dddf05c",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-types/conformance/verify_rejections.mjs",
+      "git_blob": "8ed39a8988bd8e8da33192714139556879450133",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-types/conformance/verify_vectors.ts",
+      "git_blob": "d7a1fff002c3452c53bfdf7c008f75c17841ef4b",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/fuzz/fuzz_targets/decode_contracts.rs",
+      "git_blob": "57b77218397a49969375c8b7b43bb5ccfecef151",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-intuition/fuzz/fuzz_targets/production_contract.rs",
+      "git_blob": "4f3460ac477f64fc58da88d8ab39ed7f878d06a5",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/tests/fixtures/run-hermetic-synapse.sh",
+      "git_blob": "fc5b9709041c5070820d52702d795038e37158df",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/tests/fixtures/synapse-loopback-proxy.py",
+      "git_blob": "7cf34bd733cf5a84e512080c9d60336b00e96f37",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/tests/formal_e2e.zsh",
+      "git_blob": "7e63bd9d58c0d96f995e28b751c1898d354f5a11",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/fixtures/robrix-control-v2/robrix_control_projection.rs",
+      "git_blob": "71e7ed5b6380a64d38481d7271d13f94e6d19161",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs",
+      "git_blob": "296b03b20e2f6329304bfbc457cab487bd6bb379",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "tools/hcsn/planner_r19_20261101/independent_audit_sources/numeric_run.py",
+      "git_blob": "79ac169f8a3c8ba13078677a8181e691710b0c14",
+      "full_source_semantic_credit": 1,
+      "semantic_role": "implementation_candidate",
+      "original_classifier_contract_available": false
+    },
+    {
+      "path": "qualification/hnmf-contract-reference/src/lib.rs",
+      "git_blob": "c26fdfdc0b420e60c043fa24ffc0ba295b478b5b",
+      "bytes": 2628,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/hnmf-reference/src/lib.rs",
+      "git_blob": "23573cbdd50d4357d709764de458d3e18060a1f4",
+      "bytes": 73500,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/fee_cache_guard.rs",
+      "git_blob": "f537a6b9a8e9d451a804390babf841b538d88a13",
+      "bytes": 14283,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/lib.rs",
+      "git_blob": "97e6d2dfc083286c578d7893b079a1df88e93b70",
+      "bytes": 486,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/function_tree.rs",
+      "git_blob": "05c5a9ee496afda41fc5c9944c021ab6baacfdca",
+      "bytes": 32348,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/law_adapter_tree.rs",
+      "git_blob": "8f3b779df5c167c02f6ce92be70535d05a3ee5a1",
+      "bytes": 17639,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/lib.rs",
+      "git_blob": "79042be2895377567eac7aa72dfce2194116c0d4",
+      "bytes": 438,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/retention.rs",
+      "git_blob": "f2d42069a446487421652b63b573be5a30222f6d",
+      "bytes": 51806,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/main.rs",
+      "git_blob": "f734923c711c35f7cda2a4aa00204c6c3bf602e2",
+      "bytes": 21717,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/public_capsule_io.rs",
+      "git_blob": "6b7ab1ff537bb8cd0cd00a3a3b9a1677b5408df3",
+      "bytes": 1628,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn85_fee_public_qualification_draft/controls.rs",
+      "git_blob": "ab6b1f2484e265ac47745798f03afe3654ca29c6",
+      "bytes": 24429,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/lib.rs",
+      "git_blob": "5d724bb5da3ebe1f147101b41917b469bdfda6f9",
+      "bytes": 249,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/literal64.rs",
+      "git_blob": "a71a1c3697444f895a4499000265aad143c55c21",
+      "bytes": 13153,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/public_features43.rs",
+      "git_blob": "9cbf4a96d56161c7a1b91af4729dbe4ae634ac89",
+      "bytes": 20309,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/public_features43_lib.rs",
+      "git_blob": "e595b5e8f77e25ebb90fdec8881d4933ad6c00e9",
+      "bytes": 447,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/represent85.rs",
+      "git_blob": "88d887ae6e4e3057eaeab08004d3cadade276ae6",
+      "bytes": 30962,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/represent85_lib.rs",
+      "git_blob": "0266926fa640f581db16011964f497e093ff7051",
+      "bytes": 485,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/source_interface.rs",
+      "git_blob": "b9a9cd4e3a5b27d235bffe2f8efc6c06ddfea0e5",
+      "bytes": 15827,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/source/exact_maps.rs",
+      "git_blob": "d4eb65a28244d40f5ac65c6522aed5526f999ca1",
+      "bytes": 15616,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/source/law_adapter.rs",
+      "git_blob": "42e606785ea4942a3aac558f7499f0295589d5a3",
+      "bytes": 14986,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/source/lib.rs",
+      "git_blob": "93ddb71ce61c8ab65b7439208a55a2ac5e298798",
+      "bytes": 233,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/source/public_controls.rs",
+      "git_blob": "a3959ac5f6d50478ad926fe554ab47ed506fafd4",
+      "bytes": 17879,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/source/wide_dyadic.rs",
+      "git_blob": "3f3056f87e9c9dbce29f41fe51bc85b8ca0f6a21",
+      "bytes": 15192,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qa/hepta-p0-p7-readiness/audit.py",
+      "git_blob": "abfb920c355ceab0ef59f1486629a2c6e0a7a28e",
+      "bytes": 12843,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; full source read is credited only to path union, class debit withheld."
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/native_inference_port.py",
+      "git_blob": "82aa055350159cb1c10447820a062db26400fcb4",
+      "bytes": 10046,
+      "author_read_label": "qualification_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/test_native_inference_port.py",
+      "git_blob": "6fc128c335007c9c523ba9ce4b8389c0fe81379f",
+      "bytes": 6317,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qa/hepta-p0-p7-readiness/test_audit.py",
+      "git_blob": "98faac2307dffd7e1d3f5b67ab5ad015a90cbaaa",
+      "bytes": 14482,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/build_native.py",
+      "git_blob": "c2e1c84a915ec694d93c7b534d8237b7d696cdd2",
+      "bytes": 5147,
+      "author_read_label": "implementation_candidate",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/export_router_data.py",
+      "git_blob": "35f61ef9446904da4955bbb9d5baed4db5b4bc9e",
+      "bytes": 6786,
+      "author_read_label": "implementation_candidate",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/fit_router.py",
+      "git_blob": "1392206d172142ba09b0d3a6e3ad276e985b53b4",
+      "bytes": 7822,
+      "author_read_label": "implementation_candidate",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/qualify_identity.py",
+      "git_blob": "0b26eb3a18abfe4bd29b270fb127137aa844824d",
+      "bytes": 6635,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/qualify_native.py",
+      "git_blob": "1685d242ef70acc4960c3d4a7aabb5a34ed81fa5",
+      "bytes": 9756,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/qualify_port.py",
+      "git_blob": "8d690fef8b3cfb16c47bac884ebf38b63f88c0d8",
+      "bytes": 5850,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/router_math.py",
+      "git_blob": "8594d9be878ec0e17abce975f36b7371f1c6dbb6",
+      "bytes": 5569,
+      "author_read_label": "implementation_candidate",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/audit_results.py",
+      "git_blob": "c08101a04dbef809cbcfd3fc7e625aa949afa6ff",
+      "bytes": 18153,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/audit_transport.py",
+      "git_blob": "7127a1f5af1f57d14f971c349a5f2edd116939e7",
+      "bytes": 2525,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/auditors/audit_source_truth.py",
+      "git_blob": "e0cfe88aab496fa03d2377b71cd7d23bf9f9322a",
+      "bytes": 17805,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/auditors/verify_structure.py",
+      "git_blob": "036e3e7d7fecef67a3156addfa752b05a4c26bf3",
+      "bytes": 18689,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/held/author_corpus.py",
+      "git_blob": "ee835f57125e27126d12d581444a48cb2022cd17",
+      "bytes": 27871,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/native/bridge.rs",
+      "git_blob": "b6ed97dbb8534eddd541d431d52832988c904ca3",
+      "bytes": 6161,
+      "author_read_label": "implementation_candidate",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/native/qualify.py",
+      "git_blob": "ba8be226140bdd57b955cae4088d869e168efb23",
+      "bytes": 11089,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/run_extensions.py",
+      "git_blob": "5bb167a3bc474bb598b7f08d83b62dbf1fca6c9e",
+      "bytes": 4122,
+      "author_read_label": "implementation_candidate",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_audit.py",
+      "git_blob": "a0bc62fce9b187cd270a115cc45d1db09edd4a37",
+      "bytes": 8151,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_cells.py",
+      "git_blob": "c94f7eea829479635be25800f79bf8445181d79e",
+      "bytes": 7743,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_contracts.py",
+      "git_blob": "acddaa49a3ce85da9099839027b5515882770b12",
+      "bytes": 3363,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_evolution.py",
+      "git_blob": "5209e767f1189fc55682226f8554432696118972",
+      "bytes": 7802,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_language_runner.py",
+      "git_blob": "39d71bbcfe3fea6e390c7648dd06c0fbaea86962",
+      "bytes": 8222,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_lifecycle.py",
+      "git_blob": "3ea47b8f0d21621c438627556cfd9f7d8b1f86ec",
+      "bytes": 3000,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_memory_cli.py",
+      "git_blob": "ef38dea960f9650b7141aeb6d7b0d1e6bd435b35",
+      "bytes": 4793,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_router.py",
+      "git_blob": "abe85689ffbc0e1be0e3d610ffbb9cc344e16734",
+      "bytes": 3759,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_runtime.py",
+      "git_blob": "1c8527a7a322031e44eb1cdf97ef06b8b2cd8015",
+      "bytes": 6929,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/tests/test_transfer.py",
+      "git_blob": "92d012d529e89ae29c6578f07b1273c6f9429ba2",
+      "bytes": 7112,
+      "author_read_label": "test_or_test_support_source",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/tools/evidence_archive.py",
+      "git_blob": "039bdbe13448c793ce990447d06975076d551066",
+      "bytes": 6923,
+      "author_read_label": "implementation_candidate",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/memory-cell-v6/v6/__init__.py",
+      "git_blob": "ae85bb2330104a0ace3d9e3910f947814fc1038b",
+      "bytes": 84,
+      "author_read_label": "implementation_candidate",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/stem-cell-v1/native_v24_packed_head.rs",
+      "git_blob": "d49f1990eae300b968fc9ac23aeb1e0a8cb9822a",
+      "bytes": 19473,
+      "author_read_label": "implementation_candidate",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/stem-cell-v1/native_v25_stack_tile.rs",
+      "git_blob": "c92f79696b2f07dcb1c34ba8000383a28a555a02",
+      "bytes": 21322,
+      "author_read_label": "implementation_candidate",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "qualification/module-execution-dossiers/native_source_bindings.py",
+      "git_blob": "6b17c308b8586c2a70b8015253d643760cbae1cd",
+      "bytes": 4892,
+      "author_read_label": "implementation_candidate",
+      "reason": "Original classifier contract for qualification/qa path unavailable; exact full source credit only in path union, no invented class debit."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0003_taskflow_kernel.sql",
+      "git_blob": "c973b6ff143240847344f91c277660ad1c21cb47",
+      "bytes": 5219,
+      "author_read_label": "implementation_candidate",
+      "reason": "SQL semantic implementation role is not original classifier evidence; pending until original rule is recovered. B54 frozen v1 implementation debit reversed."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0004_durable_causal_chain.sql",
+      "git_blob": "c4fbbbc6f0a042e702b9236349ab26b069f41b13",
+      "bytes": 11215,
+      "author_read_label": "implementation_candidate",
+      "reason": "SQL semantic implementation role is not original classifier evidence; pending until original rule is recovered. B54 frozen v1 implementation debit reversed."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0005_occurrence_step_attempt.sql",
+      "git_blob": "3b2c99c8c0078fffd29e34ef1fed00f4d9620bfe",
+      "bytes": 1061,
+      "author_read_label": "implementation_candidate",
+      "reason": "SQL semantic implementation role is not original classifier evidence; pending until original rule is recovered. B54 frozen v1 implementation debit reversed."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0010_step_attempt_rollover.sql",
+      "git_blob": "a95f439be0739526515275ad8eefd7864f47bc4d",
+      "bytes": 791,
+      "author_read_label": "implementation_candidate",
+      "reason": "SQL semantic implementation role is not original classifier evidence; pending until original rule is recovered. B54 frozen v1 implementation debit reversed."
+    },
+    {
+      "path": "qualification/module-execution-dossiers/COGNITIVE_STORE.sql",
+      "git_blob": "568d9069b9b8262b151616443fca4b7634c6baa1",
+      "bytes": 2846,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "bytes": 21951,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "qualification/module-execution-dossiers/implementation_contract_tests_bindings.py",
+      "git_blob": "2c5b6f65a5512d45adffa3714cde52dfed2e0117",
+      "bytes": 4335,
+      "author_read_label": "test_or_test_support_source",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "qualification/module-execution-dossiers/implementation_contract_tests_core.py",
+      "git_blob": "634ae3a6574919e12798a7bda3d6b943b01b7440",
+      "bytes": 7706,
+      "author_read_label": "test_or_test_support_source",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "qualification/module-execution-dossiers/implementation_contract_tests_system.py",
+      "git_blob": "ecb5ead0176d83bc1be22059f71420270b5864c2",
+      "bytes": 6128,
+      "author_read_label": "test_or_test_support_source",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "qualification/module-execution-dossiers/test_implementation_contracts.py",
+      "git_blob": "f9b6225a24086f9be98cb6641d6c1edec01a0032",
+      "bytes": 324,
+      "author_read_label": "test_or_test_support_source",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "qualification/module-execution-dossiers/test_lane_a_foundation.py",
+      "git_blob": "29a553f2bcdc90738c327be5e160e772ba42248a",
+      "bytes": 11603,
+      "author_read_label": "test_or_test_support_source",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0001_automation.sql",
+      "git_blob": "3b3ca500725428cdaa17227d23fb4c34701b05c2",
+      "bytes": 2080,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0002_dispatch_outcomes.sql",
+      "git_blob": "033db57beee0543b5ed37911fab72ad77213b937",
+      "bytes": 1243,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0006_schedule_policy_normalization.sql",
+      "git_blob": "a160c1b9b56fb693df89a319bbd40d8e8c3176c1",
+      "bytes": 1450,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0007_freeze_schedule_revision_inflight.sql",
+      "git_blob": "8cc7f7e52d08a05253a526f0eb040241bb7e9bdb",
+      "bytes": 999,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0008_legacy_schedule_policy_default.sql",
+      "git_blob": "d0e13f4701aa52fb8b2055c89a25d39729318fbc",
+      "bytes": 1292,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0009_catch_up_state.sql",
+      "git_blob": "1219aac0c228f521732ea4a2ae91cb53353da258",
+      "bytes": 886,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0011_effect_dispatch_attempts.sql",
+      "git_blob": "db8e533b282e37472af9bd3a414c16f8093ff991",
+      "bytes": 3462,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0012_calendar_schedule_v2.sql",
+      "git_blob": "99810b6e26db882cd2ae5479c0c9b23890442418",
+      "bytes": 1600,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0013_effect_dispatch_reconciliation.sql",
+      "git_blob": "790ccc918f4d66409511adf9cc8808e5f0703fc4",
+      "bytes": 1673,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0014_freeze_claim_schedule_revision.sql",
+      "git_blob": "5a3c81fc4e068811c3e2987be1c2248a6a5eff42",
+      "bytes": 3352,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0015_legacy_dispatch_reconciliation.sql",
+      "git_blob": "ea86fd45f2de8bf3160bc0536c71ab0ca8a3958a",
+      "bytes": 1944,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0016_terminal_observer_cursor.sql",
+      "git_blob": "a77ec06d89e6feb44ab417697fd6357bddaa8c71",
+      "bytes": 811,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0017_kernel_operation_dedupe.sql",
+      "git_blob": "cec5cf4574785e27653212f776a4056a6c4bb28b",
+      "bytes": 1515,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0018_timer_lifecycle.sql",
+      "git_blob": "7bd35e962aee168d30881417356e3e050fe46b6b",
+      "bytes": 1925,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0019_converged_owner_schema.sql",
+      "git_blob": "db3b59b54af3817d1bf60547bae6184a03e33720",
+      "bytes": 568,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0020_effect_dispatch_provider_identity.sql",
+      "git_blob": "8e0e714c551681171c94e9b4ebd954f72e005671",
+      "bytes": 754,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0022_finalize_converged_v20_lineages.sql",
+      "git_blob": "4079cc3c57ff0dcd87b21dee074173e02809555a",
+      "bytes": 432,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0001_matrix_durable.sql",
+      "git_blob": "2d0e43e9fc98755283bae225a28ed95660fb1fdf",
+      "bytes": 6262,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0002_matrix_sync_checkpoint.sql",
+      "git_blob": "b0fe4101ff870e58d83c9dc57ade40b65d2f9eb8",
+      "bytes": 663,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0003_outbox_logical_stream.sql",
+      "git_blob": "b0ff781758d4a9e581879ddfa3ac3125c53f718c",
+      "bytes": 328,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0004_matrix_control.sql",
+      "git_blob": "6214565fce53399ac5a18dd135d951fdd74e3c3e",
+      "bytes": 1484,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0005_matrix_sync_mutations_v2.sql",
+      "git_blob": "3354f21221e467935e68005d845baabdb8c8a7dd",
+      "bytes": 8578,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0006_matrix_dispatch_ledger.sql",
+      "git_blob": "62e5ffc3abd5bb10f6305b143b1b15c86ef173b2",
+      "bytes": 9643,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0007_matrix_claim_fencing.sql",
+      "git_blob": "888096d929d092044951f578447e45856ddd4862",
+      "bytes": 8636,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0008_matrix_content_binding.sql",
+      "git_blob": "65bd1295cd0eacb8c56e45b317aa95d6e307f64d",
+      "bytes": 1448,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0009_matrix_legacy_content_holds.sql",
+      "git_blob": "4e7229e4e7576ce2ba41eafe428846854b25ab60",
+      "bytes": 1326,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0010_matrix_entered_use_proofs.sql",
+      "git_blob": "ab09d110101a95df355229cf6ea2c9c3324d503e",
+      "bytes": 9625,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0011_matrix_legacy_hold_remediation.sql",
+      "git_blob": "aeac663e5617812024c341650761be512925193f",
+      "bytes": 6493,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0012_matrix_terminal_any_entered_attempt.sql",
+      "git_blob": "9f2867e90dc8e9704446750f2fe1ee352d55d329",
+      "bytes": 9114,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0013_matrix_inbox_recovery.sql",
+      "git_blob": "364e3e45a3a4c241d2a295fe2d4602f5df6cd7bb",
+      "bytes": 1735,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0016_outbox_fragment_length_index.sql",
+      "git_blob": "cbdd2dbbcdb633f46149fab0c1360f1b3996d702",
+      "bytes": 247,
+      "author_read_label": "implementation_candidate",
+      "full_source_semantic_credit": 1,
+      "original_classifier_contract_available": false,
+      "reason": "Original classifier source for qualification/qa and SQL remains unbound. Exact path/source union is credited; class debit is withheld."
+    }
+  ],
+  "exact_per_class_remaining": false,
+  "scope": "Classification pending does not erase whole-file semantic coverage. Author semantic roles are not proof of original inventory classes."
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "hepta-b55-preparation-history-v1",
+  "snapshots": [
+    "RECOVERY_SNAPSHOT_01.json",
+    "RECOVERY_SNAPSHOT_02.json",
+    "RECOVERY_SNAPSHOT_03.json",
+    "RECOVERY_SNAPSHOT_04.json",
+    "RECOVERY_SNAPSHOT_05_COMPLETE.json"
+  ],
+  "actual_source_truncations": [
+    {
+      "id": "b55r104",
+      "path": "qualification/module-execution-dossiers/COGNITIVE_STORE.sql",
+      "replacement_ids": [
+        "b55r121"
+      ],
+      "credit": 0
+    },
+    {
+      "id": "b55r108",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "replacement_ids": [
+        "b55r122",
+        "b55r123",
+        "b55r124"
+      ],
+      "credit": 0
+    },
+    {
+      "id": "b55r109",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "replacement_ids": [
+        "b55r125",
+        "b55r126"
+      ],
+      "credit": 0
+    },
+    {
+      "id": "b55r008",
+      "path": "codex-rs/app-server/tests/suite/v2/thread_delete.rs",
+      "replacement_ids": [
+        "b55r127",
+        "b55r128",
+        "b55r129"
+      ],
+      "credit": 0
+    },
+    {
+      "id": "b55r009",
+      "path": "codex-rs/app-server/tests/suite/v2/thread_delete.rs",
+      "replacement_ids": [
+        "b55r130",
+        "b55r131",
+        "b55r132"
+      ],
+      "credit": 0
+    },
+    {
+      "id": "b55r010",
+      "path": "codex-rs/app-server/tests/suite/v2/thread_delete.rs",
+      "replacement_ids": [
+        "b55r133"
+      ],
+      "credit": 0
+    }
+  ],
+  "observations": [
+    {
+      "kind": "packaging_metadata_display_truncated",
+      "source_read": false,
+      "credit": 0,
+      "detail": "The schema/classification/example dump after complete snapshot05 exceeded output budget; no new source read or credit was attempted."
+    }
+  ],
+  "before_dispatch_aborts": "Source metadata/snapshot preparation interrupted before dispatch is not treated as execution or an event receipt. Only successful subsequent calls change these stores.",
+  "source_originals_changed": false,
+  "no_raw_receipt_reconstruction": true,
+  "local_exact": false
+}

@@ -1,0 +1,2380 @@
+{
+  "schema": "b56-complete-semantic-notes-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "files": [
+    {
+      "path": "codex-rs/app-server/tests/external_session_observation_rpc.rs",
+      "bytes": 20468,
+      "sha256": "bb0979f6f2db6bc016dfc8f1664ec40b57df46e9cbcf762b16f3070159ac0861",
+      "git_blob": "a37fecae720a8affb6424d36d225311f6132507c",
+      "lines": 535,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r066",
+        "b56r067",
+        "b56r068",
+        "b56r069",
+        "b56r070"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          535
+        ]
+      ],
+      "semantic_summary_zh": "Unix process-isolated公开RPC集成fixture通过真实detect/import/thread-read和app-server runtime观察owner：配置owner下合法capture/declined display/版本拒绝/捕获后panic拒绝；默认owner只display且不capture。原source bytes用于persisted transcript，owner grant在mutex内包capture，最终graceful drain。主测试25秒/1MiB子进程边界，两个ignored入口只由主测试显式启动。",
+      "key_ranges": [
+        [
+          52,
+          107
+        ],
+        [
+          137,
+          181
+        ],
+        [
+          191,
+          348
+        ],
+        [
+          372,
+          520
+        ],
+        [
+          523,
+          535
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是external session原始文本observation→import/display的真实产品消费者。owner明确不声明用户consent或训练authority；capture或成功导入不等于准入训练样本/encoder调用。不能为训练目标放松此边界。",
+      "limitations": [
+        "535行全读；未执行子进程、网络、fixture、环境变量修改或拒绝场景。",
+        "原测试中的HOME/CODEX_HOME隔离只是保留的源码，不在本审计中执行或复制为新launcher。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/memory_reset.rs",
+      "bytes": 4287,
+      "sha256": "9d38876f0cce5ce7043f41eb829f556d1a6205e91c05a65ccebdb54476f026c0",
+      "git_blob": "19ed4b21c0aaae8503bc0b8d82ef8452d11c3aa0",
+      "lines": 132,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r071",
+        "b56r072"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          132
+        ]
+      ],
+      "semantic_summary_zh": "真实TestAppServer memory/reset RPC回归：临时StateRuntime建立thread、合法stage1 job claim成功并enqueue consolidation，再验证reset移除memory文件和stage1 rows而保留thread memory mode。10秒原read预算。",
+      "key_ranges": [
+        [
+          21,
+          70
+        ],
+        [
+          72,
+          132
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "memory stage1这里是文本raw memory/rollout summary持久化，reset不等于神经网络unlearning/权重清零；测试调用产品RPC但provider为固定mock地址，未跑真实模型。",
+      "limitations": [
+        "132行全读；1个async回归未执行，原deadline/lease/maxjobs均不改。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/session_end.rs",
+      "bytes": 6818,
+      "sha256": "d8297e03ce8a5f81cda6efde1b6a87dc679a48758630d154c3ff82a73ec6c678",
+      "git_blob": "93592f296745c0f8cf558616c902a934ef363856",
+      "lines": 189,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r073",
+        "b56r074"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          189
+        ]
+      ],
+      "semantic_summary_zh": "三项真实TestAppServer生命周期回归：archive/delete前SessionEnd hook仍能读取完整transcript；graceful shutdown对所有loaded threads各触发hook。使用现有mock response与本地Python记录，20秒读取、3秒hook原预算。",
+      "key_ranges": [
+        [
+          28,
+          95
+        ],
+        [
+          97,
+          142
+        ],
+        [
+          144,
+          189
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "产品会话结束与文本transcript持久化消费者，能辅助后续训练样本生命周期，但不包含样本→数值gradient或模型checkpoint。",
+      "limitations": [
+        "189行全读，3个测试未执行；原测试权限/信任配置只作为固定fixture审阅，不修改或推广到产品。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/thread_memory_mode_set.rs",
+      "bytes": 3910,
+      "sha256": "cb7d9b161783b7c08c12055ba69e65d2afbef9f28184dc0c378b4a987cd61c71",
+      "git_blob": "91988a9ed3792cd0353aa92b909dd03aca2bfc32",
+      "lines": 112,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r075"
+      ],
+      "read_ranges": [
+        [
+          1,
+          112
+        ]
+      ],
+      "semantic_summary_zh": "两个RPC回归覆盖loaded thread设置Disabled，以及已存rollout thread Disabled→Enabled，均最终核StateRuntime真实memory_mode；使用现有TestAppServer/mock provider和临时DB。",
+      "key_ranges": [
+        [
+          21,
+          57
+        ],
+        [
+          59,
+          112
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "memory mode控制文本记忆是否参与产品处理，非模型训练开关/冻结参数证明；真实stored/loaded两consumer边界可用于保持未来数据接入不越用户选择。",
+      "limitations": [
+        "112行全文；2个async测试未执行。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/core/src/session/review.rs",
+      "bytes": 8823,
+      "sha256": "e0961c1cb494831fdc63593d5e536f4b89eba65e163c57d75967cd6be936ea08",
+      "git_blob": "2ef895de81dd832d0dd4b0d4dece6bf5babfd8d9",
+      "lines": 205,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r084",
+        "b56r085"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          205
+        ]
+      ],
+      "semantic_summary_zh": "真实review任务生产入口从配置/父turn选择model slug与provider，读取models_manager元信息并校reasoning支持，构造隔离TurnContext继承权限/环境/技能snapshot，关闭Goals/multi-agent并设置review web模式，最终Session::spawn_task和EnteredReviewMode UI事件。",
+      "key_ranges": [
+        [
+          4,
+          75
+        ],
+        [
+          77,
+          132
+        ],
+        [
+          134,
+          175
+        ],
+        [
+          177,
+          204
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "源190–192明确既有TODO：review依赖spawn_task的TurnComplete但未发parent TurnStarted；这是已标注UI生命周期范围，不在本批重做或声称修复。"
+      ],
+      "product_chain_zh": "真实产品provider调用前的model选择/任务路由，model_info是metadata而非数值权重冷加载；review prompt作为文本UserInput，不调用本轮pen模型、recursive NDU或四输出portfolio。",
+      "limitations": [
+        "205行完整静态，未执行review、改变权限/sandbox或修改ROOT工作树。",
+        "禁用view_image的注释与工具实际组装需外层消费者验证，不仅凭此文件下结论。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/core/tests/suite/memory_provider_policy.rs",
+      "bytes": 20630,
+      "sha256": "53a003c5dd7e832a3df55143fccac03546c493dba353c7734cd8386a18082b02",
+      "git_blob": "e3650ed651445b45448ed0afe6d11017d9f7824f",
+      "lines": 576,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r076",
+        "b56r077",
+        "b56r078",
+        "b56r079",
+        "b56r080"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          576
+        ]
+      ],
+      "semantic_summary_zh": "三项真实ModelClient/extension-policy集成回归：父turn完成后捕获的memory handle复用exact turn scope；active policy可在transport前Block；每次HTTP尝试有独立attempt、同request binding，retry和最终结果均等待相应finish terminal；inactive policy保留原transport重试。Notify/Semaphore控制普通等待，原5秒/50ms观察预算。",
+      "key_ranges": [
+        [
+          64,
+          210
+        ],
+        [
+          234,
+          342
+        ],
+        [
+          371,
+          419
+        ],
+        [
+          421,
+          576
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "实际产品detached memory provider调用链与证据owner接线，可作为未来学习数据入口的生命周期参考；输入/输出仍是mock文本，model_info是provider元数据，没有本地encoder、NDU或数值weights更新。",
+      "limitations": [
+        "576行完整静态；3个async tests未执行，不把fixture控制的HTTP失败/terminal观察当真实H状态。",
+        "Indeterminate→新attempt的重试只在已有policy finish合同下，不据此扩大原未知科学作业的重复权限。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/migrations/0001_authority.sql",
+      "bytes": 998,
+      "sha256": "dc04e069132676687376755b548dbf3d3fc18b094b2da6d50f64cc4d36eaa6a7",
+      "git_blob": "cf2fe89e067df227ae43aedb664a2f4f18b18338",
+      "lines": 21,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r001"
+      ],
+      "read_ranges": [
+        [
+          1,
+          21
+        ]
+      ],
+      "semantic_summary_zh": "trusted_time singleton与policy持久schema，u64按8字节big-endian BLOB、digest32，policy唯一principal/action/scope并带allow/deny/revision/生效终止/revoked。",
+      "key_ranges": [
+        [
+          1,
+          21
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "定义授权/时间基础表，不执行policy决策或模型预算优化；真实校验和时间推进仍由Rust owner负责。",
+      "limitations": [
+        "21行DDL全文，未迁移数据库/更改权限。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/migrations/0002_quota_reservation.sql",
+      "bytes": 2561,
+      "sha256": "c1b5ddafc0008e55d9b31c16b8698dd02396689ae3aebbaef48de9194956bef6",
+      "git_blob": "bc035f7cf5aaa761ac348b68b159b2f85004a605",
+      "lines": 50,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r002"
+      ],
+      "read_ranges": [
+        [
+          1,
+          50
+        ]
+      ],
+      "semantic_summary_zh": "quota registry保存limit/available/reserved/consumed/revision的full-u64 BLOB；reservation按operation唯一、FK quota、状态含dispatch_attempted/indeterminate以及terminal evidence，identity字段UPDATE触发器拒改。",
+      "key_ranges": [
+        [
+          1,
+          37
+        ],
+        [
+          39,
+          50
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "是资源实际reservation持久合同候选，可与未来portfolio成本账本衔接；SQL未实现守恒算术，注释明确由checked Rust code负责，不能把schema当动态optimal allocation。",
+      "limitations": [
+        "50行DDL全读，未运行迁移或观察实际reservation。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/migrations/0003_issuer_registry.sql",
+      "bytes": 762,
+      "sha256": "8430d5d9a58b062584e2169b803dfa655d88d8755ed61966099c21f8477a4fb5",
+      "git_blob": "059e619718bac26d738bd7f502438ddf09070a4e",
+      "lines": 14,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r003"
+      ],
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "semantic_summary_zh": "issuer/purpose/epoch复合主键、active/revoked/retired永久保留语义和每issuer-purpose仅一个active的partial unique index。",
+      "key_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "普通issuer生命周期持久化；不等于凭证验证已执行或数值模型训练接入。",
+      "limitations": [
+        "14行DDL全读；只审功能/维护边界，不研究密码保护。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/migrations/0004_recovery_retention.sql",
+      "bytes": 9919,
+      "sha256": "6e4160de7d9ed3c7c283bedbd099d33218a58aa6f01c5e91339e657931c840b5",
+      "git_blob": "8f6b0429b8795abafa71b4256c56003f8070d7a1",
+      "lines": 184,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r004",
+        "b56r005"
+      ],
+      "read_ranges": [
+        [
+          1,
+          118
+        ],
+        [
+          119,
+          184
+        ]
+      ],
+      "semantic_summary_zh": "保持旧migration不变而重建reservation加入cancelled；新增authority checkpoint/dirty/recovery state、policy history/archive和仅terminal reservation archive。触发器限定held→dispatch/cancel/expire、indeterminate仅terminal、live不可delete及terminal证据字段，并在authoritative mutation同commit标dirty。",
+      "key_ranges": [
+        [
+          1,
+          52
+        ],
+        [
+          54,
+          120
+        ],
+        [
+          122,
+          152
+        ],
+        [
+          154,
+          184
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实恢复和资源占用边界应保留，UNKNOWN/indeterminate不能据timeout删除或归为terminal。authority checkpoint是授权前沿，不是模型θ checkpoint；此schema不完成NDU portfolio成本结算接线。",
+      "limitations": [
+        "184行DDL全读；未迁移/验证实际数据库或修改任何threshold/权限。",
+        "完整事务执行和恢复owner仍需Rust/实际gate，静态触发器不替代运行证明。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0001_governance.sql",
+      "bytes": 2786,
+      "sha256": "e9de705e1f7afafb4b33ec620e34bbdaeb45cf67d63a63f2e2345f9002c2b5d4",
+      "git_blob": "2649daaf01bb57ef53e22d5aef77442fb22950cd",
+      "lines": 80,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r006"
+      ],
+      "read_ranges": [
+        [
+          1,
+          80
+        ]
+      ],
+      "semantic_summary_zh": "append-only governance decision/receipt表，phase分admission/authorization，复合FK绑定同action和phase，optional authorization成对字段，payload摘要格式与全部UPDATE/DELETE拒绝触发器。",
+      "key_ranges": [
+        [
+          1,
+          53
+        ],
+        [
+          55,
+          80
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "记录治理来源而非产生模型quality或优化梯度；receipt与decision存在不等于provider调用成功。",
+      "limitations": [
+        "80行DDL全文；FK是否启用和owner写入流程不在此DDL单独证明。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0002_provider_evidence.sql",
+      "bytes": 3715,
+      "sha256": "ff8f78bfd0877d05da5e775baf20faa260aa40b1243e3de53036199ee063cc23",
+      "git_blob": "563591e59657c05f95750d3ea5243796d56a6451",
+      "lines": 103,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r007"
+      ],
+      "read_ranges": [
+        [
+          1,
+          103
+        ]
+      ],
+      "semantic_summary_zh": "provider invocation intent绑定attempt/request/thread/turn/model/config/endpoint/logical与wire语义；terminal记录completed/rejected/not_dispatched/indeterminate并FK原attempt+binding，两个表append-only。",
+      "key_ranges": [
+        [
+          1,
+          54
+        ],
+        [
+          56,
+          103
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是实际provider请求和结果证据schema，对训练/推理结果可提供来源绑定；model字段为标识，不是数值weights加载，indeterminate不可被概括为成功。",
+      "limitations": [
+        "103行DDL全读；未运行provider或从schema推出调用成功。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0003_provider_host_binding.sql",
+      "bytes": 664,
+      "sha256": "22c9002c971862872199f76c1ff77ce56db07cb470bb3ae5d5163ad89319162e",
+      "git_blob": "66d0817fff25f9692c190943ecd50daa41291ab6",
+      "lines": 18,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r008"
+      ],
+      "read_ranges": [
+        [
+          1,
+          18
+        ]
+      ],
+      "semantic_summary_zh": "追加可空host_request_binding摘要以兼容旧行，但INSERT trigger要求新intent必须具备host binding，并建查找索引。",
+      "key_ranges": [
+        [
+          1,
+          18
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "补主机请求→provider evidence身份，不是raw encoder input或模型state的数值绑定。",
+      "limitations": [
+        "18行DDL全文；旧nullable行保留是迁移兼容边界，不作已回填假设。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0004_memory_mutation_shadow.sql",
+      "bytes": 2870,
+      "sha256": "21932abfe171a6006ad055b9e9bb56c5d4320254443f066ffc6bc73ad1b8ec6a",
+      "git_blob": "c60976b5ac0746c4ec004d03c54c5b19c62bcfc4",
+      "lines": 83,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r009"
+      ],
+      "read_ranges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "semantic_summary_zh": "immutable memory mutation dry-run观察表绑定proposal/turn/scope/snapshot；CHECK使would_create/tombstone=1、supersede=2、blocked/no_op=0，并严格配对reason，proposal+snapshot唯一。",
+      "key_ranges": [
+        [
+          1,
+          65
+        ],
+        [
+          67,
+          83
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "projected_memory_writes是预期dry-run计数，不能当实际存储更新、学习样本写入或模型参数更新。",
+      "limitations": [
+        "83行DDL全读；不执行memory mutation或宣称shadow已变生产writer。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0005_channel_ingress_evidence.sql",
+      "bytes": 3416,
+      "sha256": "34e916436236313dae126a3e334b0445a548bd077f332e469d0ac86331b2217c",
+      "git_blob": "7d4b80524fb776a560b3c7941c0aabceca3c4ab3",
+      "lines": 101,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r010"
+      ],
+      "read_ranges": [
+        [
+          1,
+          101
+        ]
+      ],
+      "semantic_summary_zh": "channel ingress事件按scope/source-event唯一，记录payload/目标线程/cursor前后身份；accepted receipt必须有thread/turn，rejected/indeterminate必须无二者，FK原event并全部append-only。",
+      "key_ranges": [
+        [
+          1,
+          41
+        ],
+        [
+          46,
+          74
+        ],
+        [
+          79,
+          101
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "仅输入消息进入thread的证据层，不能替代raw媒体encoder实际执行或输出质量评分；accepted ingress也不是provider生成完成。",
+      "limitations": [
+        "101行DDL全读；未发送消息或推进cursor。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0006_provider_ephemeral_input.sql",
+      "bytes": 1624,
+      "sha256": "98db5928e86e46f7fa9dbc5da3d8d4378c568f3bba6fce23a8d08564d5477a22",
+      "git_blob": "a0bb92fe2387891ffe1030620edd25aef27e918f",
+      "lines": 48,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r011"
+      ],
+      "read_ranges": [
+        [
+          1,
+          48
+        ]
+      ],
+      "semantic_summary_zh": "追加ephemeral input及witness摘要，CHECK要求两者同为NULL/非NULL；迁移临时移除no-update trigger，从既有payload.binding中仅接受缺字段或字符串并回填，之后恢复immutable trigger。",
+      "key_ranges": [
+        [
+          1,
+          23
+        ],
+        [
+          25,
+          48
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "给实际provider输入加来源绑定；摘要和witness仍不是输入数值embedding，也不代表encoder参数训练。",
+      "limitations": [
+        "48行DDL全读；事务/JSON旧行兼容需原迁移gate，未执行或改旧记录。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0007_provider_effect_evidence.sql",
+      "bytes": 4133,
+      "sha256": "5bf52ab23a7f39374f77b030b43a836b93c0cbf1c81e9ae5851f48e2eedaa536",
+      "git_blob": "3e0aca59d1e2f9e60335ec372f60045fe36dde5c",
+      "lines": 114,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r012"
+      ],
+      "read_ranges": [
+        [
+          1,
+          114
+        ]
+      ],
+      "semantic_summary_zh": "另建effect intent、ack与uncertainty三条append-only证据，effect_key/payload/provider operation/status唯一关系；明确模型invocation response不等同effect ACK，unknown是独立durable quarantine观察。",
+      "key_ranges": [
+        [
+          1,
+          43
+        ],
+        [
+          45,
+          78
+        ],
+        [
+          80,
+          114
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "输出portfolio若驱动外部effect必须消费此类独立terminal provenance；模型生成质量或HTTP响应不能代替effect已完成证据。",
+      "limitations": [
+        "114行DDL全读，未派发provider effect或重试UNKNOWN。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0008_provider_effect_ack_source.sql",
+      "bytes": 382,
+      "sha256": "e10c5f0c146c29df354e28d48af9f34eda47b7f56deff94507b45408986607eb",
+      "git_blob": "b8f3e0533a2f9295931cd370302f4f00f14191bd",
+      "lines": 8,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r013"
+      ],
+      "read_ranges": [
+        [
+          1,
+          8
+        ]
+      ],
+      "semantic_summary_zh": "为ACK追加dispatch_response/status_lookup本地来源；历史行保留NULL，注释要求startup oracle不推断缺失来源。",
+      "key_ranges": [
+        [
+          1,
+          8
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "local provenance不能被当provider authority；属于运行恢复元数据，不是模型参数/优化状态。",
+      "limitations": [
+        "8行全读；不补造历史来源或执行恢复。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0009_authbus_replay.sql",
+      "bytes": 576,
+      "sha256": "10ee6b14279164c7b845390da10c5be12c8640e41f7a37d1a7d9e7facde15e48",
+      "git_blob": "b3bd46be1fad109d2574a81516deba2ef098743b",
+      "lines": 11,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r014"
+      ],
+      "read_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "semantic_summary_zh": "按issuer/epoch/subject/scope记录完整u64 sequence与envelope摘要，和evidence同SQLite owner持久化replay admission前沿。",
+      "key_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "防御性协议状态表，不承担模型数值推理或NDU。",
+      "limitations": [
+        "11行DDL全读；无协议利用或密码分析。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0010_authbus_outbox.sql",
+      "bytes": 2978,
+      "sha256": "f9f6f2b620cf2b37e030dec127272d9e1724ffe90fc966a8bc75c6b9d32b6811",
+      "git_blob": "c1664676298938648edee87153fc416c62a42c77",
+      "lines": 59,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r015"
+      ],
+      "read_ranges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "semantic_summary_zh": "AuthBus outbox同owner持久表限制payload16KiB/attempt≤16，leased需worker和future lease，terminal与ack字段配对；内容immutable，更新fence+1/单调时间attempt，terminal不可再更新、active不可prune。replay high-water不得随terminal history删除。",
+      "key_ranges": [
+        [
+          1,
+          32
+        ],
+        [
+          34,
+          59
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "实际消息交付/资源ownership合同，必须与未来训练任务/输出动作账本一起保留；不能把queued/leased等同科学完成或回收。",
+      "limitations": [
+        "59行DDL全读，未操作outbox或推断当前H job状态。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0011_qualification_evidence.sql",
+      "bytes": 5397,
+      "sha256": "5b5cc9dbd70f267820f61388b185ceff7c3fead41252207a8ac41454922bd08a",
+      "git_blob": "8340d96b23c56fc00906cce9b1ca5e35ce242833",
+      "lines": 151,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r016",
+        "b56r017"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          151
+        ]
+      ],
+      "semantic_summary_zh": "canonical qualification证据分claim class/receipt kind/issuer role，source commit/tree与auth-envelope身份、最多64assets及valid JSON；correction/revocation需前驱和target且FK原行。证据与externally-enrolled store identity均immutable。",
+      "key_ranges": [
+        [
+          1,
+          107
+        ],
+        [
+          109,
+          151
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "确有loader/product_writer/operator等角色可供未来模型发布验收绑定，但角色名称和metadata行不是实际数值loader执行证据；更正必须append lineage不改旧失败。",
+      "limitations": [
+        "151行DDL全读，未追加qualification或生成认证材料。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0012_authbus_recovery.sql",
+      "bytes": 1082,
+      "sha256": "589bd8eb0898114d0324f0025bce68b04612184fa549a219950a43f3b18eb003",
+      "git_blob": "9827d3677672e0ed0da77ccde1a03652979d1f65",
+      "lines": 24,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r018"
+      ],
+      "read_ranges": [
+        [
+          1,
+          24
+        ]
+      ],
+      "semantic_summary_zh": "replay restore checkpoint与pending分表保存exact next generation/frontier，retired issuer epoch保留；设计要求独立witness确认后才推进。",
+      "key_ranges": [
+        [
+          1,
+          24
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是协议恢复checkpoint，不是神经网络weights；pending witness不足不能自动视为恢复完成。",
+      "limitations": [
+        "24行DDL全读；未重发H/未知作业或执行restore。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0018_authbus_time_floor.sql",
+      "bytes": 1164,
+      "sha256": "6d255ef75325e2ba72853249e891f8a17bd3175ae4b7ca8eadf041802ea7b730",
+      "git_blob": "e05384920947bb08e5d27eaeeca1d62ff1ef0800",
+      "lines": 31,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r019"
+      ],
+      "read_ranges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "semantic_summary_zh": "持久owner time floor由singleton0/revision1初始化，UPDATE要求时间严格增加且revision+1，禁止改identity/delete；供admission/lease/retention时钟回退时clamp。",
+      "key_ranges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "运行资源时间合同适用于任务owner，和NDU连续时间Δ/模型时钟不同；不能把wall-time floor当科学步长。",
+      "limitations": [
+        "31行DDL全读；不改时钟或deadline。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/migrations/0019_seed_authbus_time_floor.sql",
+      "bytes": 862,
+      "sha256": "19afea1d7853faaf48eff6868afd294fd79ed8fde370632c53e2322444640c99",
+      "git_blob": "16d8127eb02c07a4ce9015d870205039cb5d816d",
+      "lines": 19,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r020"
+      ],
+      "read_ranges": [
+        [
+          1,
+          19
+        ]
+      ],
+      "semantic_summary_zh": "升级时只在原始zero floor/revision1从outbox及restore/retired的已观测时间MAX播种；明确delivery deadline与signed expiry不是clock observation，不用于推进floor。",
+      "key_ranges": [
+        [
+          1,
+          19
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "闭合旧数据库time-floor迁移语义；不恢复模型参数或证明当前host连通。",
+      "limitations": [
+        "19行DDL全文，未执行升级。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-operations/destination_migrations/0001_operation_dedupe.sql",
+      "bytes": 1126,
+      "sha256": "dfec86c4351c5197dea99ac0600e4705fc0abb97f050af628dec3ab02bf6455b",
+      "git_blob": "62ebf0edfe78ef4fa5e4f98ac0a8500dc86e8208",
+      "lines": 26,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r021"
+      ],
+      "read_ranges": [
+        [
+          1,
+          26
+        ]
+      ],
+      "semantic_summary_zh": "destination owner可在自有migration lineage复用的dedupe表，以destination/scope/operation唯一并保存semantic/payload/outcome与applied time，禁止UPDATE/DELETE。注释要求dedupe与domain mutation共transaction。",
+      "key_ranges": [
+        [
+          1,
+          26
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "是exact operation处理的目标端接口约束，不是模型输出质量/多模态一致性评价；真正domain mutation消费者仍须另证。",
+      "limitations": [
+        "26行DDL全读；未迁移、派发或假定所有产品owner已复制表。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/hepta-operations/migrations/0001_durable_operations.sql",
+      "bytes": 5709,
+      "sha256": "56a4c5109cfe37c32729d8ab3b8ff985c9001304bf574f9e9209ef3cc1ae1cdc",
+      "git_blob": "a17f3ad230d2998ce2718b91b45012aa63f94af5",
+      "lines": 110,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "schema_migration_source",
+      "original_classification_pending": true,
+      "hepta": true,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r022"
+      ],
+      "read_ranges": [
+        [
+          1,
+          110
+        ]
+      ],
+      "semantic_summary_zh": "operation ledger+cross-owner outbox同事务持久合同：owner generation/fence、dispatch authority、terminal observer证据配对，outbox lease/attempt/ack，永久semantic tombstone与identity/terminal immutability；outbox indeterminate有观察结束时间仍非applied。",
+      "key_ranges": [
+        [
+          1,
+          37
+        ],
+        [
+          39,
+          69
+        ],
+        [
+          71,
+          110
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "可承接未来生成结果/训练动作的可靠派发与去重，但不实现encoder/forward/NDU/weights。operation terminal与transport观察终态要分开，不能把indeterminate写成业务成功。",
+      "limitations": [
+        "110行DDL全读，未执行migration/operation或修改UNKNOWN边界。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/protocol/src/memory_citation.rs",
+      "bytes": 560,
+      "sha256": "37dc99601986fae386a737efb29d3af4636acad16bb7588af6206d8608812fd8",
+      "git_blob": "6706aea774a421b74811fc43f7f66f49be8346b1",
+      "lines": 20,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r081"
+      ],
+      "read_ranges": [
+        [
+          1,
+          20
+        ]
+      ],
+      "semantic_summary_zh": "公开serde/JSON-schema/TypeScript memory citation结构：entries含path/u32起止行/note，另有rollout_ids；只是传输数据模型。",
+      "key_ranges": [
+        [
+          1,
+          20
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "memory citation引用文本证据，并非memory embedding、训练梯度或θ checkpoint。字段存在不验证被引内容或实际学习消费。",
+      "limitations": [
+        "20行完整静态，未更改协议/schema。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/protocol/src/session_id.rs",
+      "bytes": 2686,
+      "sha256": "9d3a10ca7b131dcb90a95385d2ca3c1eb3f044ff332f3e12104aa09b272591c1",
+      "git_blob": "ac22103d338b34c6204c1548b809f7ff3e5ae1f9",
+      "lines": 126,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r082",
+        "b56r083"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          126
+        ]
+      ],
+      "semantic_summary_zh": "SessionId封装Uuid，构造v7、字符串解析/serde、Display与JSON/TS string schema；ThreadId双向转换保持同uuid，两个inline tests核默认非nil与往返。",
+      "key_ranges": [
+        [
+          13,
+          106
+        ],
+        [
+          109,
+          126
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "实际产品session/thread身份协议，不含model artifact、数值状态或加载关系；不能凭SessionId与thread映射称权重恢复。",
+      "limitations": [
+        "126行全读；无运行/UUID生成或密码强度分析。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cns-organ-reference/reference.py",
+      "bytes": 16052,
+      "sha256": "fa14426570ebd7918b55662f60fe05d15ea91f6d14ae40ba917b2e6a0f777c5e",
+      "git_blob": "eb2a7fab89816f4cc439d7b99d7e96ccec54fd60",
+      "lines": 313,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r023",
+        "b56r024",
+        "b56r025"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          229
+        ],
+        [
+          230,
+          313
+        ]
+      ],
+      "semantic_summary_zh": "dependency-free CNS/organ参考实现：organ lifecycle/独立资格、dependency与fallback双DAG、按priority分配floor/desired、sensor与dispatch时reflex复验、idempotent effect状态机保留Indeterminate；CNS select仅按外供整数expected_utility/成本排序，topology proposal/episode过滤与全registry loader另列。",
+      "key_ranges": [
+        [
+          18,
+          87
+        ],
+        [
+          89,
+          159
+        ],
+        [
+          161,
+          231
+        ],
+        [
+          233,
+          287
+        ],
+        [
+          289,
+          313
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "已存在参考控制语义和完整器官registry读取，但不调用encoder、模型forward、recursive NDU、动态portfolio solver或权重更新。expected_utility是调用者输入整数而非本模块算出的NDU；registry条目只是解剖映射，activation仍有独立manifest/authority边界。",
+      "limitations": [
+        "313行完整静态；未import/执行reference或读取运行态权限。",
+        "这是qualification参考，不把纯Python lifecycle与实际Host effect/credential验证混为一谈。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cns-organ-reference/test_dispatch_safety.py",
+      "bytes": 5655,
+      "sha256": "40d625c96025ebf2dedbd3c81a44462c03f2dc6960b0904ea5ca847a13d0e5eb",
+      "git_blob": "9c21b53e6ab17d6d539eae5aa072534dcb5d05e0",
+      "lines": 107,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r026"
+      ],
+      "read_ranges": [
+        [
+          1,
+          107
+        ]
+      ],
+      "semantic_summary_zh": "现有回归覆盖dispatch重新判断fused-state freshness、age等号/零预算、exclusive deadline、无效profile/state、human stop与generation；另核fullregistry顺序、dependency/fallback可恢复性、两类图cycle/重复edge和重复resource身份。",
+      "key_ranges": [
+        [
+          12,
+          67
+        ],
+        [
+          70,
+          103
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "验证的是CNS参考控制边界，不是provider真实effect或encoder数值计算；应保留等待后重新验freshness这一消费者规则。",
+      "limitations": [
+        "107行全读，15个test方法仅静态阅读未执行；未进行任何外部复现。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cns-organ-reference/test_module_bindings.py",
+      "bytes": 2722,
+      "sha256": "2d1a360a051d9aa5f15ffb7c1517d57d9adb784a83f1ebe74c7e99447896fa10",
+      "git_blob": "46397d2e2736c548ca8b8014c65f65eafb8bfad7",
+      "lines": 67,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r027"
+      ],
+      "read_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "semantic_summary_zh": "按真实CNS_ARCHITECTURE/MODULES加载hepta-cns verifier，核40个registered module均投影且hnmf.reference单独标作qualification reference；缺失/未知module或未绑定reference应拒绝。",
+      "key_ranges": [
+        [
+          10,
+          29
+        ],
+        [
+          31,
+          63
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "hnmf.reference在此是显式reference-only registry映射，不是生产module执行或Bellman/NDU数值consumer。",
+      "limitations": [
+        "67行全读；未import/执行scripts/hepta-cns.py或测试。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cns-organ-reference/test_receipt_integrity.py",
+      "bytes": 2568,
+      "sha256": "edc403b60cc975aded82cbeff4dc75b56247579a3f8968702df1f922159dd9c3",
+      "git_blob": "ed21508bb72ecffdff34ffa2e555e84ddc1c7561",
+      "lines": 65,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r028"
+      ],
+      "read_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "semantic_summary_zh": "以TemporaryDirectory与mock Git身份测试registry bytes+HEAD/tree/parents receipt往返及普通内容变更检测，并拒绝单parent当synthetic merge；cleanup由unittest addCleanup登记。",
+      "key_ranges": [
+        [
+          15,
+          39
+        ],
+        [
+          41,
+          61
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "仅registry/source审计回执一致性，不证明模型执行、实际merge成功或加密强度。",
+      "limitations": [
+        "65行完整静态；未运行测试/篡改任何实际回执或Git ref。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/cns-organ-reference/test_reference.py",
+      "bytes": 4424,
+      "sha256": "5ac06b9af7484d7b74291114f7df61bd79d89ea8988f24e8972112ca03c2b459",
+      "git_blob": "76593729a2cdfb28026feb719abf084198b0d5c0",
+      "lines": 52,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r029"
+      ],
+      "read_ranges": [
+        [
+          1,
+          52
+        ]
+      ],
+      "semantic_summary_zh": "CNS reference原基础回归覆盖full graph确定性、lifecycle独立资格、resource floor预算、sensor/reflex、queue ack≠terminal、intent语义一致性、feasible候选tie、next snapshot topology及revoked episode排除。",
+      "key_ranges": [
+        [
+          8,
+          29
+        ],
+        [
+          30,
+          50
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "CNS utility选择测试使用人工整数10/100/50，非encoder-generated state或recursive NDU；保留Indeterminate直到terminal observation，不能把queued/dispatch写成success。",
+      "limitations": [
+        "52行完整静态，13个test仅阅读未执行。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/dense-calibrated-router-results-20261201/final-once/run_final_once.py",
+      "bytes": 5081,
+      "sha256": "9082db1445c25ef27024f9bf04e5f9ca62c03f9ce24b32768a71ea9b4a24b349",
+      "git_blob": "ca9620f37c26a171b7732733e167966b8a993297",
+      "lines": 88,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r030"
+      ],
+      "read_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "semantic_summary_zh": "历史final-once协调器固定source/publication/selection、干净checkout和development验收，exclusive创建attempt；从原Git输入重建并逐文件核bytes/SHA，再绑定旧native binary派evaluate_final，保存意图/返回码/资源/日志与不允许重复标志。",
+      "key_ranges": [
+        [
+          10,
+          43
+        ],
+        [
+          44,
+          61
+        ],
+        [
+          62,
+          87
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "消费者是固定digits router的独立final evaluation，不是本轮NDU多模态生成或在线权重训练。源码中的repeat_allowed:false/FINAL_CONSUMED检查描述既有试验协议；本次仅审代码，未重建输入或运行native。",
+      "limitations": [
+        "88行完整静态；代码存在不等于旧实验成功，需其真实RESULT另证。",
+        "实际ROOT路径和旧commit均只作为源码内容，不对当前机器重用或发起进程。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/dense-calibrated-router-results-20261201/review_final_saved_predictions.py",
+      "bytes": 8193,
+      "sha256": "ee5432c9354034c9b70b228407974ed357ab3e9f505db878116e8929a4f7bdd4",
+      "git_blob": "1ac91e33735ee1a7ffdd588f6e6112f308740df1",
+      "lines": 191,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r031",
+        "b56r032"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          191
+        ]
+      ],
+      "semantic_summary_zh": "对已消费固定archive的纯保存预测核验脚本：绑定全archive身份/52成员/manifest集合；从5种mode的3823行逐条核label、parent/child、margin索引及strict threshold路由，再独立重计old/new正确率与旧样本回退。强制原primary失败、controls通过、final已消费和repeat_allowed=false。",
+      "key_ranges": [
+        [
+          36,
+          71
+        ],
+        [
+          73,
+          132
+        ],
+        [
+          134,
+          153
+        ],
+        [
+          154,
+          187
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是已执行历史digits final的read-only后验检查设计；没有forward/fit/新选择，且明确不再宣称untouched holdout。可借用其原失败保留原则，不能用作本轮模型质量结果。",
+      "limitations": [
+        "191行全读，未解压archive、重计科学指标或运行脚本；以上成功/失败值是源码要求，不是本代理重验结果。",
+        "可选source-checkout核验仅比HEAD/clean，immutable archive仍单独固定。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/dense-calibrated-router-results-20261201/verify_development.py",
+      "bytes": 4868,
+      "sha256": "99639b3560c8a0e1675e796063045cf89a446b313d64bed20764c78f086e4e71",
+      "git_blob": "32f8a6a1c3e5515b3e096e9a1c67f09e10417bf0",
+      "lines": 92,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r033"
+      ],
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "semantic_summary_zh": "对原73成员ZIP与本地32件selected publication核完整身份、唯一成员、manifest覆盖和重复JSON key；显式保留outer manifest唯一已知遗漏，绑定选定candidate/threshold/model/ELF与未加载或评分final的development范围。",
+      "key_ranges": [
+        [
+          22,
+          58
+        ],
+        [
+          60,
+          86
+        ],
+        [
+          87,
+          92
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实旧native ELF和模型manifest是此核验器的固定输入契约，不能由源码存在声称现在已构建或训练；它与final saved-predictions verifier构成开发/最终集隔离的静态机制。",
+      "limitations": [
+        "92行全读，未打开ZIP/ELF或执行核验。",
+        "archive/local核对是普通完整性维护；不分析密码保护的强度。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/build.rs",
+      "bytes": 1688,
+      "sha256": "8efaaacf0e67bb98cfd0eb2b4c878c627cc3decc6213d8f5de206d85d0cb7eb2",
+      "git_blob": "87651b5137f54d67f321fad43bbfb839f364611a",
+      "lines": 48,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r034"
+      ],
+      "read_ranges": [
+        [
+          1,
+          48
+        ]
+      ],
+      "semantic_summary_zh": "feature aten 才执行的真实构建接线：要求 HEPTA_LIBTORCH 与 ABI0/1，编译本地aten.cpp为静态桥并链接torch_cpu/c10/stdC++；无该feature直接返回。",
+      "key_ranges": [
+        [
+          5,
+          19
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "该build.rs证明Rust qualification可连到libtorch C++实现的构建入口，不能证明库已安装或此次build/forward实际完成。输入目录的“verified”只是expect消息，不是本文件自行验过二进制身份。",
+      "limitations": [
+        "48行全读；未运行compiler/ar/Cargo或修改环境。",
+        "原C++桥不在本次50文件范围，需明确context后才可审后端语义。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/src/aten.rs",
+      "bytes": 1895,
+      "sha256": "de9d538b2d4abcef79a8ee572488f6796b29d201c3b4ac6c9d34e4ccaa487a68",
+      "git_blob": "1b3ba3151a8a53aed0a2d794856eb265a43b8340",
+      "lines": 59,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r035"
+      ],
+      "read_ranges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "semantic_summary_zh": "PenPhase批量ATen FFI入口：非空/整stride、每坐标≤100，按512行分块；以已load original_values输入同步C调用，返回status非0和spike_count越界拒绝，形成原Prediction。",
+      "key_ranges": [
+        [
+          8,
+          16
+        ],
+        [
+          18,
+          59
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "实际参数字节→C++数值forward的Rust消费者入口，而非仅类型接口；模型仍为固定PenPhase坐标分类器，不是当前多模态NDU训练模型。C++函数与scalar parity需独立实现/实际证据。",
+      "limitations": [
+        "59行完整静态；未执行FFI/ATen或构造异常输入。",
+        "unsafe切片生命周期说明依赖固定geometry及同步外部函数合同，本批不把注释当运行证明。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/src/lib.rs",
+      "bytes": 9560,
+      "sha256": "57647b9dff8de7a083de7e1f718f2dcef6af662f184034f6244d5d24a0bdbd43",
+      "git_blob": "1bde6ac05c523b0c92aa14224266df9ad77e84a1",
+      "lines": 278,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r036",
+        "b56r037",
+        "b56r038"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          278
+        ]
+      ],
+      "semantic_summary_zh": "固定8步×24 neuron、10类的read-only PenPhase数值加载/forward：独立expected字节摘要、magic/精确length、全finite、mean/sd及单调price表检查；加载embedding/gains/readout；逐点编码、解析first-hit/reset/filtered特征、FMA线性readout，p/signal/logits非finite拒绝。3个原测试含解析constant-drive、输入域及tie-first。",
+      "key_ranges": [
+        [
+          1,
+          16
+        ],
+        [
+          74,
+          128
+        ],
+        [
+          131,
+          207
+        ],
+        [
+          210,
+          278
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这里确有保存数值参数→Rust native cold loader→真实forward→logits的研究消费者，也有cfg aten同源入口；输入为八个2D pen trace点，不是原始全模态encoder或当前827123参数模型，且没有训练/recursive NDU接口。",
+      "limitations": [
+        "278行全部静态；未运行load/predict/tests、ATen或哈希。",
+        "摘要仅用于普通文件完整性准入，不研究密码学；外部expected的来源由调用方负责。",
+        "解析单constant-drive测试不等于所有parameter/scalar/ATen全域等价证明。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/src/main.rs",
+      "bytes": 3195,
+      "sha256": "3078ede6dab8b93c28da69e412df7f4c4d4bbe14f5e4245dc292fce7f6b0be24",
+      "git_blob": "c7f20c58748e950ba6cd55e512672c3285c519ff",
+      "lines": 96,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r086",
+        "b56r087"
+      ],
+      "read_ranges": [
+        [
+          1,
+          50
+        ],
+        [
+          51,
+          96
+        ]
+      ],
+      "semantic_summary_zh": "真实命令行消费者要求模型路径与64位小写十六进制摘要；有界读精确模型，再消费PEN8RAW1头、1..100000行、每行16原始坐标字节，以scalar或feature-aten后端一次生成完整PENLOG01批量输出。",
+      "key_ranges": [
+        [
+          13,
+          36
+        ],
+        [
+          37,
+          69
+        ],
+        [
+          70,
+          96
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "已明确model artifact→PenPhase::load→8点原始坐标→predict/predict_batch_aten→class/spike_count/10 logits的实际CLI调用；这是窄pen分类器，不是当前文本/声音/图片/视频联合decoder或递归NDU训练入口。",
+      "limitations": [
+        "96行通过两个新替换段全文阅读；原b56r039截断保留零信用。",
+        "未运行CLI或加载权重；读取全部输入并完成预测后才write_all，不能称流式生成/生产服务接入。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/lane-f-shadow/src/lib.rs",
+      "bytes": 11187,
+      "sha256": "857604551adc7bbc5d6316f5881199d464f92c809b1a2fbfa77af79cf3272a9f",
+      "git_blob": "0f50f0f56b0fc0af3a993aefccf0449a65c3d51a",
+      "lines": 291,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r040",
+        "b56r041",
+        "b56r042"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          291
+        ]
+      ],
+      "semantic_summary_zh": "workspace外的Lane F qualification组合真实调用sparse_tick、calculate_local_shadow、decide、compose和propose_v2，传递checkpoint/receipt/objective等身份；所有驱动、utility、候选delta和artifact都是固定fixture，每步要求无authority，最后仅返回trace receipt。",
+      "key_ranges": [
+        [
+          1,
+          24
+        ],
+        [
+          39,
+          81
+        ],
+        [
+          94,
+          161
+        ],
+        [
+          163,
+          229
+        ],
+        [
+          261,
+          291
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "存在跨crate真实接口调用而非只有类型声明；但没有原始媒体encoder、真实权重加载、recursive NDU梯度、候选部署或parameter writer。plasticity delta=1与评分10是fixture，不能作训练增益或产品forward证据。",
+      "limitations": [
+        "291行完整静态阅读；2个inline tests未执行。",
+        "author-free、保持selected artifact及rollback predecessor只是该qualification的明确边界，不建议放松其权限。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/lane-f-shadow/tests/plasticity_structural_canary.rs",
+      "bytes": 12458,
+      "sha256": "8fe9bd86b49859e1344b13aff487e01251e37f52ba4e16caec5ef46a1bcea8e7",
+      "git_blob": "0ba0c909396cfdee1a315e889f7708b785594dc6",
+      "lines": 363,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r043",
+        "b56r044",
+        "b56r045",
+        "b56r046"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          363
+        ]
+      ],
+      "semantic_summary_zh": "两项跨crate正常治理回归：构造typed拓扑和writer handoff，durable registry append后按anchor冷开，再由已有库的合法observer证据驱动bounded canary接受或终态abort；保留payload绑定失败不推进Prepared的防御性契约检查。",
+      "key_ranges": [
+        [
+          24,
+          64
+        ],
+        [
+          78,
+          136
+        ],
+        [
+          138,
+          217
+        ],
+        [
+          219,
+          280
+        ],
+        [
+          282,
+          363
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "测试连接learning-ledger/intelligence/plasticity实际API与文件持久化，但候选拓扑和健康观测为fixture，仍非数值权重训练或真实模型部署。",
+      "limitations": [
+        "363行完整静态阅读；未生成/验证签名、执行SQLite/Rust、构造或运行攻击流程。",
+        "这里只审功能正确性与证据/状态边界，不分析任何密码算法；临时journal和合法test signer不可外推生产credential或真实issuer。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/lane-f-shadow/verify_lock.py",
+      "bytes": 2895,
+      "sha256": "adf0dce15fc8036bfdd10bc8f045473cb503f0e5c88a261708f2702089097097",
+      "git_blob": "43751d628e401c7701e22d8e223519691a2fbd64",
+      "lines": 95,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r047"
+      ],
+      "read_ranges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "semantic_summary_zh": "独立Lane F锁检查器核外部package(name,version,source,checksum)集合是seed子集，并要求唯一harness root的8个直接依赖名称恰等声明集合；成功输出计数。",
+      "key_ranges": [
+        [
+          10,
+          33
+        ],
+        [
+          45,
+          64
+        ],
+        [
+          66,
+          90
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "构建一致性门有具体源码；仅外部identity子集+root直接依赖，不等同完整依赖图、内部path manifest、Bazel lock或实际编译已通过。",
+      "limitations": [
+        "95行全文静态；未运行此脚本或读取当前安装包/凭据。",
+        "原source包含__future__导入但本审计不改原件，也不新增该导入。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/wsp_analytic_belief_program_20261201/native_belief.rs",
+      "bytes": 10224,
+      "sha256": "431498aae7b006b93083a75052fc535701ab477d01cdffd81b32946e80b4aa3e",
+      "git_blob": "2745a673c000300befc107041913521d322ab9a1",
+      "lines": 309,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r048",
+        "b56r049",
+        "b56r050"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          309
+        ]
+      ],
+      "semantic_summary_zh": "固定6步给定law过滤器以向外一ulp包围的非负f64区间作transition/observation归一，随后只在终端概率严格位于1/2一侧时交换末两个对称scores；保留前4个continuation score字节与末两项multiset，模糊或tie不改。HBELIF01 CLI限定state/world/key/row数并只读completed observations。",
+      "key_ranges": [
+        [
+          12,
+          62
+        ],
+        [
+          89,
+          134
+        ],
+        [
+          137,
+          218
+        ],
+        [
+          220,
+          242
+        ],
+        [
+          245,
+          309
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "提供supplied-law belief→终端选择的真实数值源码，是固定小状态forecast，不是学习transition、encoder或多模态联合decoder；概率解释仍依赖输入prior/tables/confusion确为合法law，本文件主要核nonnegative/finiteness而非完整归一条件。",
+      "limitations": [
+        "309行全读，3个inline tests仅审源码未执行。",
+        "不把本文件supplied-law计算视为新NDU证明或当前实际模型成绩；未扩大范围重算科学。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/wsp_native_dyadic_endpoint_reserve_20261201/src/lib_tests.rs",
+      "bytes": 11245,
+      "sha256": "671a513af82af781a0cab55812da2e29026dd6b8fc6cd7dbff566d096fa95d3d",
+      "git_blob": "27d429ad2cabaabab6aa4d28576e7a5bce11f3ef",
+      "lines": 281,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r052",
+        "b56r053",
+        "b56r054"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          281
+        ]
+      ],
+      "semantic_summary_zh": "两项固定public函数回归：exact零/一subnormal两侧、D预算、负scalar、finite-range拒绝、294制造字/非有限末字和零操作预算前缀；第二项只取已公开B0/D/s保存标量检查条件reserve，始终确认external premises未认证、original acceptance未改。",
+      "key_ranges": [
+        [
+          24,
+          112
+        ],
+        [
+          114,
+          238
+        ],
+        [
+          240,
+          281
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "测试明确分开数值符号正确性、scope和原模型验收；无原Q/H/矩阵/图加载，不能被记为模型训练或原inner-check转通过。",
+      "limitations": [
+        "281行全读，2个test未执行。",
+        "公开saved scalars仅记录源码输入，不重算任何研究结果。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/wsp_native_dyadic_endpoint_reserve_20261201/src/lib.rs",
+      "bytes": 1362,
+      "sha256": "56e374c47a0a4472b7e9f73444d78586b4e6342080dcd8def5616ceb2d36ac70",
+      "git_blob": "2029547e399652ab7540081a9f613944a5ca7a2e",
+      "lines": 34,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r051"
+      ],
+      "read_ranges": [
+        [
+          1,
+          34
+        ]
+      ],
+      "semantic_summary_zh": "standalone exact-Q147 endpoint算术crate的真实模块导出，明确只给saved scalar的条件算术证据，不认证模型/row audit/runtime/target policy，也不替代原policy-cell验收。",
+      "key_ranges": [
+        [
+          16,
+          34
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "可复用精确数值验收原语需要另有真实model与law绑定；公开函数导出本身不表示native HIA或产品训练已调用。",
+      "limitations": [
+        "34行全读；未编译或执行导出算术。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/wsp_native_dyadic_endpoint_reserve_20261201/src/reserve.rs",
+      "bytes": 8688,
+      "sha256": "a19500a818e81a01539be47d989de7684c2a5038a6229f7e3c53e74b0a930d6c",
+      "git_blob": "588b379efe79bd18c9557b86a6b37be00f3c0577",
+      "lines": 250,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r055",
+        "b56r056",
+        "b56r057"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          250
+        ]
+      ],
+      "semantic_summary_zh": "从147对有限binary64字解为exact dyadic，求B0=parent L1/2与最大坐标差D；另以saved minimum scalar清分母(2^53−98)，检查D≤B0、严格正reserve及保守finite margin。opaque证书明确区分EndpointWordsChecked/UnboundSavedScalars，外部语义认证与原acceptance修改始终false。",
+      "key_ranges": [
+        [
+          28,
+          50
+        ],
+        [
+          57,
+          135
+        ],
+        [
+          145,
+          193
+        ],
+        [
+          195,
+          250
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "仅条件数值证据：不读H、scores、graph、gradient、真实checkpoint身份；owner仍须绑定all-row minimum与模型。不能因为条件算术成功而称训练候选或原NDU质量门闭合。",
+      "limitations": [
+        "250行完整静态；未执行算术模块、推导新cryptographic算法或运行科学验算。",
+        "本审计确认实现表达的范围，未重新证明旧reserve理论全部外部假设。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/wsp_native_dyadic_endpoint_reserve_20261201/src/wide_dyadic.rs",
+      "bytes": 15869,
+      "sha256": "1540fc6497a44614ba4bc4dad42ee0773be2a1122d100fb991ff762ef942adb1",
+      "git_blob": "74346a98c735075723da356ed7f9c7d5f31e622a",
+      "lines": 461,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r058",
+        "b56r059",
+        "b56r060",
+        "b56r061"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          461
+        ]
+      ],
+      "semantic_summary_zh": "标准有界signed-dyadic数值原语：u32 limbs、canonical奇数magnitude×2^exponent、精确finite binary64解码，以及加减乘比；每次操作/limb预算用checked counters，保留attempted与returned差异，拒绝非有限/位宽/指数/预算越界。real zero去signed-zero，原IEEE字需外层保留。",
+      "key_ranges": [
+        [
+          22,
+          98
+        ],
+        [
+          100,
+          280
+        ],
+        [
+          282,
+          358
+        ],
+        [
+          359,
+          461
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "此模块只支持研究数值endpoint完整性与误差界计算，既无一般有理除法、float rounding，也没有graph/encoder/optimizer/生产consumer。不能等同HIA张量autograd或模型训练运行时。",
+      "limitations": [
+        "461行完整静态；未运行此算术实现或测试，也未研究密码问题。",
+        "预算拒绝和保守中间位宽cap是显式数值合同；没有把无异常路径推广成任意实数全域支持。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/wsp_robust_sign_recovery_20261201/native_gain.rs",
+      "bytes": 11574,
+      "sha256": "ff294b64415cfb55cf2b7bdc0cdc4cc00f654351fa7510caeae02267f8386162",
+      "git_blob": "7bad2dd147c97619b0147520cf5683e86304f728",
+      "lines": 360,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r062",
+        "b56r063",
+        "b56r064"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ]
+      ],
+      "semantic_summary_zh": "RGGRAPH2与RSGOUT01有界读取，核节点数量、STOP/两terminal合法、posterior interval、严格DAG、支持/质量以及terminal expansion逐字一致。沿旧policy选择按逆拓扑传播保守gain lower bound；terminal只允许末两score交换，continuation/停止选择不改，输出全节点×posterior/transition半径的RGBOUND2，exclusive创建并sync。",
+      "key_ranges": [
+        [
+          55,
+          100
+        ],
+        [
+          102,
+          164
+        ],
+        [
+          166,
+          274
+        ],
+        [
+          275,
+          352
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实conditional DAG evaluator/固定终端置换证书，既不改权重也不校准环境law；node lower是给定模型/半径下的增益下界，不是全模态decoder全局最优或当前joint NDU实验结果。",
+      "limitations": [
+        "360行完整静态，未运行Rust、读取graph/sign产物或计算新bound。",
+        "本文件root字段只做输入维度检查，输出所有node值，不能单凭该源码推定外层root consumer已接入产品。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    },
+    {
+      "path": "qualification/wsp_robust_sign_recovery_20261201/robust_terminal.rs",
+      "bytes": 3564,
+      "sha256": "82ce58976c3e091ca034690ba457cde364e8dc3758853fc0ca64570a911ec424",
+      "git_blob": "d49f7aa2331d8abb9c4c71968554165286f0fa90",
+      "lines": 107,
+      "normal_fullfetch": true,
+      "source_origin": "B56_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b56r065"
+      ],
+      "read_ranges": [
+        [
+          1,
+          107
+        ]
+      ],
+      "semantic_summary_zh": "固定terminal guard先对posterior按0..0.5误差半径向外扩并截到[0,1]，只在strict1/2分侧时交换末两个对称score；RSGATE01→RSGOUT01完整批量格式，限定输入/输出大小与row/radius数量，输出base_weight_edits=0。",
+      "key_ranges": [
+        [
+          11,
+          52
+        ],
+        [
+          54,
+          99
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "与native_gain的符号输出格式接合，属于保留base weights和continuation score的旧固定policy终端动作修正；不生成媒体、训练encoder或承担全局portfolio优化。",
+      "limitations": [
+        "107行完整静态，未运行/生成输出或复现边界故障。",
+        "本文件fs::write为旧研究产物写入语义，不把其存在解释为current artifact部署。"
+      ],
+      "evidence_origin": "B56_new_visible_full_source"
+    }
+  ],
+  "source_count": 50,
+  "context_only_additional_credit": 0,
+  "project_execution": 0
+}

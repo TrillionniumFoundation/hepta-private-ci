@@ -1,0 +1,18 @@
+test_clone_restore_error_closes_only_the_new_client (test_lifecycle.NativeOwnershipTests.test_clone_restore_error_closes_only_the_new_client) ... ok
+test_clone_transfers_after_restore_and_close_is_idempotent (test_lifecycle.NativeOwnershipTests.test_clone_transfers_after_restore_and_close_is_idempotent) ... ok
+test_close_attempts_remaining_files_and_repeats_failure_without_retry (test_lifecycle.NativeOwnershipTests.test_close_attempts_remaining_files_and_repeats_failure_without_retry) ... ok
+test_close_preserves_the_existing_bounded_escalation (test_lifecycle.NativeOwnershipTests.test_close_preserves_the_existing_bounded_escalation) ... ok
+test_reader_start_error_closes_process_and_files_without_joining_unstarted (test_lifecycle.NativeOwnershipTests.test_reader_start_error_closes_process_and_files_without_joining_unstarted) ... ok
+test_restart_read_error_keeps_the_original_error_and_closes_new_client (test_lifecycle.NativeOwnershipTests.test_restart_read_error_keeps_the_original_error_and_closes_new_client) ... ok
+test_restart_transfers_the_new_client_after_the_existing_checks (test_lifecycle.NativeOwnershipTests.test_restart_transfers_the_new_client_after_the_existing_checks) ... ok
+test_restart_validation_error_closes_the_untransferred_client (test_lifecycle.NativeOwnershipTests.test_restart_validation_error_closes_the_untransferred_client) ... ok
+test_spawn_error_closes_the_already_owned_stderr_file (test_lifecycle.NativeOwnershipTests.test_spawn_error_closes_the_already_owned_stderr_file) ... ok
+test_body_and_all_cleanup_errors_are_retained (test_lifecycle.TrialOwnershipTests.test_body_and_all_cleanup_errors_are_retained) ... ok
+test_cancellation_stays_cancellation_after_all_cleanup_attempts (test_lifecycle.TrialOwnershipTests.test_cancellation_stays_cancellation_after_all_cleanup_attempts) ... ok
+test_native_construction_error_closes_events (test_lifecycle.TrialOwnershipTests.test_native_construction_error_closes_events) ... ok
+test_successful_construction_transfers_resources_to_trial_cleanup (test_lifecycle.TrialOwnershipTests.test_successful_construction_transfers_resources_to_trial_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.291s
+
+OK

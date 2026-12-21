@@ -1,0 +1,109 @@
+{
+  "schema": "full-exact-line-delta.v1",
+  "old_lines": 1201,
+  "new_lines": 1233,
+  "hunk_count": 15,
+  "hunks": [
+    {
+      "old_start_line": 29,
+      "new_start_line": 29,
+      "removed": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-cold-v1\"\nPRODUCER_ROOT = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1\"\nSCHEMA = \"joint-F64-phase-I-three-endpoint-cold-reconstruction-round-context.v2\"\n",
+      "added": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-cold-v1\"\nPRODUCER_ROOT = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-v1\"\nSCHEMA = \"joint-F64-phase-I-three-endpoint-cell-reserve-cold.v1\"\n"
+    },
+    {
+      "old_start_line": 41,
+      "new_start_line": 41,
+      "removed": "EXPECTED_SOURCE_PINS = {\"neural_media_codecs.py\":[11489,\"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36\"],\"neural_media_model.py\":[42699,\"4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8\"],\"neural_media_tree.py\":[24665,\"d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d\"],\"recursive_ndu_adjoint.py\":[8999,\"25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71\"],\"neural_ndu_bridge.py\":[8779,\"d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6\"],\"worker_helpers.py\":[53465,\"069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165\"],\"empirical_entropic_interval.py\":[8862,\"bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a\"],\"actual_ndu_assessment.py\":[21617,\"7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d\"],\"shared_ndu_step.py\":[25353,\"dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13\"],\"round_context.py\":[19362,\"918e0e629478396a6aa0bb83fd0a77632cb5cc36aef4d95da03f75777acd0dc3\"]}\nPRODUCER_INPUT_PIN = {\"bytes\":36048,\"sha256\":\"bfb1169aa8677967dd8d47b8d23f8be0ad9773f104aa0b9fe38174015e7db592\"}\n",
+      "added": "EXPECTED_SOURCE_PINS = {\"neural_media_codecs.py\":[11489,\"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36\"],\"neural_media_model.py\":[42699,\"4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8\"],\"neural_media_tree.py\":[24665,\"d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d\"],\"recursive_ndu_adjoint.py\":[8999,\"25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71\"],\"neural_ndu_bridge.py\":[8779,\"d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6\"],\"worker_helpers.py\":[53465,\"069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165\"],\"empirical_entropic_interval.py\":[8862,\"bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a\"],\"actual_ndu_assessment.py\":[21617,\"7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d\"],\"shared_ndu_step.py\":[25353,\"dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13\"],\"round_context.py\":[19362,\"918e0e629478396a6aa0bb83fd0a77632cb5cc36aef4d95da03f75777acd0dc3\"],\"exact_cell_model.py\":[19686,\"13621e01c4518bc41ead740034d6c8bc66d8b04279ee1af2a5ac9f31083eab1b\"],\"cell_reserve_data.py\":[13008,\"cb7679b4285bbed2eaa527d24eb687d43776c6bf7b65980a4d2b40799929cfda\"]}\nPRODUCER_INPUT_PIN = {\"bytes\":41507,\"sha256\":\"de2c59b965950d29ce7fe2179ee3892d49b5759375622882a42678d0fdba0c3b\"}\n"
+    },
+    {
+      "old_start_line": 46,
+      "new_start_line": 46,
+      "removed": "    \"bank_splits_loaded\":0,\"bank_codec_decodes\":0,\"cold_context_exact_matches\":0}\n",
+      "added": "    \"bank_splits_loaded\":0,\"bank_codec_decodes\":0,\"cold_context_exact_matches\":0,\n    \"actual_cell_nodes_checked\":0}\n"
+    },
+    {
+      "old_start_line": 52,
+      "new_start_line": 53,
+      "removed": "MENU = {\"train_contexts\":8,\"endpoint_labels\":[\"lambda_1\",\"lambda_1_2\",\"lambda_1_4\"],\"law_names\":[\"continuous_q\",\"fine64_q\",\"legacy_hamilton16\"],\"profile_names\":[\"mean\",\"recursive_mean_variance\",\"implicit_cubic_q8over9\"],\"cold_checkpoints\":3,\"cold_trees\":24,\"model_initial\":24,\"model_advance\":192,\"model_policy\":216,\"model_head\":1824,\"codec_emit\":1824,\"codec_decode_generated\":1824,\"codec_feedback\":1824,\"codec_quality\":1824,\"train_input_target_decodes\":64,\"text_payload_checks\":456,\"prior_text_bytes_comparisons\":152,\"quality_positions\":288,\"candidate_parameter_words\":2481369,\"exact_total_radius_comparisons\":3,\"original_kappa_changes\":0,\"heldout_contexts\":0,\"gradient_calls\":0,\"new_solver_calls\":0,\"new_norm_kernel_calls\":0,\"new_Gram_contractions\":0,\"objective_training_arms\":0,\"candidate_generations\":0,\"automatic_retries\":0}\n",
+      "added": "MENU = {\"train_contexts\":8,\"endpoint_labels\":[\"lambda_1\",\"lambda_1_2\",\"lambda_1_4\"],\"law_names\":[\"continuous_q\",\"fine64_q\",\"legacy_hamilton16\"],\"profile_names\":[\"mean\",\"recursive_mean_variance\",\"implicit_cubic_q8over9\"],\"cold_checkpoints\":3,\"cold_trees\":24,\"model_initial\":24,\"model_advance\":192,\"model_policy\":216,\"model_head\":1824,\"codec_emit\":1824,\"codec_decode_generated\":1824,\"codec_feedback\":1824,\"codec_quality\":1824,\"train_input_target_decodes\":64,\"text_payload_checks\":456,\"prior_text_bytes_comparisons\":152,\"quality_positions\":288,\"candidate_parameter_words\":2481369,\"exact_total_radius_comparisons\":3,\"original_kappa_changes\":0,\"heldout_contexts\":0,\"gradient_calls\":0,\"new_solver_calls\":0,\"new_norm_kernel_calls\":0,\"new_Gram_contractions\":0,\"objective_training_arms\":0,\"candidate_generations\":0,\"automatic_retries\":0,\"actual_F32_node_cell_checks\":216,\"actual_cell_report_files\":3,\"new_K_or_reserve_calibration_calls\":0}\n"
+    },
+    {
+      "old_start_line": 746,
+      "new_start_line": 747,
+      "removed": "",
+      "added": "        \"new_guarded_half_proxy_checks\": model_check[\"guarded_half\"],\n"
+    },
+    {
+      "old_start_line": 801,
+      "new_start_line": 803,
+      "removed": "         \"cold entry, nine unchanged actual runtime helpers and pure-data RoundContext adapter\")\n",
+      "added": "         \"cold entry, unchanged actual runtime helpers, RoundContext and two pure-data cell helpers\")\n"
+    },
+    {
+      "old_start_line": 816,
+      "new_start_line": 818,
+      "removed": "    need(producer_spec[\"schema\"] == \"neural-media-full-theta-phase1-joint-F64-round-context.v2\"\n",
+      "added": "    need(producer_spec[\"schema\"] == \"neural-media-full-theta-phase1-cell-reserve.v1\"\n"
+    },
+    {
+      "old_start_line": 849,
+      "new_start_line": 851,
+      "removed": "         and manifest[\"scientific_status\"] == \"COMPLETE_FIXED_FRESH_JOINT_F64_ONE_LP_THREE_ENDPOINTS\",\n",
+      "added": "         and manifest[\"scientific_status\"] == \"COMPLETE_FIXED_CELL_RESERVE_ONE_LP_THREE_ENDPOINTS\",\n"
+    },
+    {
+      "old_start_line": 924,
+      "new_start_line": 926,
+      "removed": "                 \"actual_ndu_assessment\",\"shared_ndu_step\"):\n",
+      "added": "                 \"actual_ndu_assessment\",\"shared_ndu_step\",\"exact_cell_model\",\"cell_reserve_data\"):\n"
+    },
+    {
+      "old_start_line": 1019,
+      "new_start_line": 1021,
+      "removed": "    comparisons, endpoints = [], {}\n",
+      "added": "    guard_check_pin = files[\"PARENT_CELL_MODEL_CHECK.json\"]\n    guarded = model_check[\"guarded_half\"]\n    guard_check = parse(producer_file(\"PARENT_CELL_MODEL_CHECK.json\",files))\n    need(guarded[\"full_check_file\"] == producer_result[\"cell_reserve_parent_check\"] == guard_check_pin\n         and guarded[\"target_lambda\"] == [\"1\",\"2\"]\n         and guarded[\"all_exact_predictive_guard_rows_pass\"] == guard_check[\"all_predicted_full_guards_pass\"]\n         and guarded[\"buffered_exact_rhs_t_bound_pass\"] == guard_check[\"buffered_t_at_most_zero_reference\"]\n         and guarded[\"buffered_upper_F64_rhs_t_bound_pass\"] == guard_check[\"upper_F64_t_at_most_zero_reference\"]\n         and guarded[\"zero_gap_failure_ordinals\"] == guard_check[\"zero_anchor_gap_failure_ordinals\"]\n         and guarded[\"proxy_flags_do_not_short_circuit_actual_menu\"] is True,\n         \"complete saved guard evidence is bound; its numerical flags are not independently rederived here\")\n    need(set(producer_result[\"actual_cell_files\"]) == {label for label,_ in LAMBDAS},\n         \"all three producer integer-cell report identities\")\n    comparisons, endpoints, actual_cell_files = [], {}, {}\n"
+    },
+    {
+      "old_start_line": 1048,
+      "new_start_line": 1063,
+      "removed": "",
+      "added": "        cell_report = modules[\"cell_reserve_data\"].actual_cells(label,cohort,anchors,check,need)\n        cell_name = f\"cells/{label}.json\"\n        cell_pin = WRITER.json(cell_name,cell_report)\n        need(len(cell_report[\"nodes\"]) == 72\n             and cell_pin == files[cell_name] == producer_result[\"actual_cell_files\"][label]\n             and read_created(cell_pin) == producer_file(cell_name,files),\n             \"all real cold F32 cell inequalities and unavailable states match complete producer bytes\")\n        COUNTS[\"actual_cell_nodes_checked\"] += len(cell_report[\"nodes\"])\n        actual_cell_files[label] = cell_pin\n        del cell_report\n"
+    },
+    {
+      "old_start_line": 1071,
+      "new_start_line": 1096,
+      "removed": "",
+      "added": "             \"full_actual_F32_cells\":cell_pin,\n"
+    },
+    {
+      "old_start_line": 1084,
+      "new_start_line": 1110,
+      "removed": "         and COUNTS[\"actual_norm_comparisons\"] == 3, \"complete fixed cold menu, no selected-only shortcut\")\n",
+      "added": "          and COUNTS[\"actual_norm_comparisons\"] == 3 and COUNTS[\"actual_cell_nodes_checked\"] == 216,\n          \"complete fixed cold menu and cell sidecars, no selected-only shortcut\")\n"
+    },
+    {
+      "old_start_line": 1107,
+      "new_start_line": 1134,
+      "removed": "        \"model_flags_recomputed_here\":False,\"model_flags_do_not_veto_actual_cold_menu\":True})\n",
+      "added": "         \"model_flags_recomputed_here\":False,\"model_flags_do_not_veto_actual_cold_menu\":True,\n         \"actual_cell_files\":actual_cell_files,\"all216_actual_cells_recomputed_from_cold_F32_words\":True,\n         \"cell_certificate_kernel_is_same_pinned_data_algorithm\":True,\n         \"K_G_or_reserve_estimation_replayed\":False})\n"
+    },
+    {
+      "old_start_line": 1129,
+      "new_start_line": 1159,
+      "removed": "",
+      "added": "         \"all3_actual_F32_cell_reports_byte_identical\":True,\"actual_cell_node_positions\":216,\n         \"actual_cell_status_does_not_replace_96_quality_or_HS_filter\":True,\n"
+    }
+  ],
+  "forward_full_bytes_equal": true,
+  "reverse_full_bytes_equal": true,
+  "metadata_only": true,
+  "no_AST_import_compile_or_science": true,
+  "old_git": "1ff80f7e1f01898b0a1bde83ddd99839f4fed6c8",
+  "new_git": "df67c0a720e15a29e1510f55a781e9c83571d563",
+  "old_bytes": 74370,
+  "new_bytes": 77078,
+  "old_sha256": "75d41e33f519d69d6c2c08a73d6f1d00513e3c4dfa2b79a94622f8a08e84ce1a",
+  "new_sha256": "bf04acf6e05123de76106743ecccae61a1bbd2ba8d88c7a62c1c4304037c3eea",
+  "scope": "all3 actual cold reconstruction retained; new exact F32 cell sidecars use cold raw actors; saved proxy flags bound but not rederived"
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "hepta-b55-ordinary-functional-findings-v1",
+  "findings": [
+    {
+      "id": "F55-01",
+      "kind": "unpublished_native_worker_owner",
+      "paths": [
+        "scripts/memory_cell_mem1/native.py",
+        "scripts/memory_cell_mem1/run.py"
+      ],
+      "ranges": {
+        "native.py": [
+          [
+            96,
+            126
+          ]
+        ],
+        "run.py": [
+          [
+            300,
+            300
+          ],
+          [
+            309,
+            345
+          ],
+          [
+            347,
+            355
+          ],
+          [
+            457,
+            461
+          ]
+        ]
+      },
+      "summary": "clone/restart create a real owned worker then restore/validate before return; exceptional completion leaves new worker outside caller fields and outside caller finally cleanup.",
+      "minimal_direction": "Give the newly created client a local cleanup owner until successful return; preserve original failure and bounded close/UNKNOWN observation. Do not change science menu,10s command or original close budgets.",
+      "executed": false,
+      "postimage_created": false
+    },
+    {
+      "id": "F55-02",
+      "kind": "trial_initialization_and_cleanup_ownership",
+      "paths": [
+        "scripts/memory_cell_mem1/run.py"
+      ],
+      "ranges": [
+        [
+          67,
+          96
+        ],
+        [
+          457,
+          461
+        ],
+        [
+          545,
+          560
+        ]
+      ],
+      "summary": "Events file acquired before NativeMemory startup; Trial constructor error precedes run finally, and sequential finally closes can leave later resources unattempted when earlier close raises.",
+      "minimal_direction": "Acquire under local ownership before object publication and attempt independent owned resource cleanup without suppressing original scientific failure; normal controlled lifetime regression, no new model run implied.",
+      "executed": false,
+      "postimage_created": false
+    }
+  ],
+  "execution": false,
+  "postimages_created": false
+}

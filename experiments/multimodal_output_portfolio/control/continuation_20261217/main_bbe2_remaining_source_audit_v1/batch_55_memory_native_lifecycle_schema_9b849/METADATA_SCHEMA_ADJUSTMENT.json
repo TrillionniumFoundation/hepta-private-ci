@@ -1,0 +1,16 @@
+{
+  "schema": "hepta-b55-metadata-schema-adjustment-v2",
+  "original_verifier": "d2e5fe4158e4b5d81b329d835590e7a5a9892df5",
+  "original_failure": "076790fa6c9045f1dba905e6037054ec5636f5e2",
+  "observed_source_note_schema": {
+    "limitations_nonempty_string": 45,
+    "limitations_nonempty_string_array": 5
+  },
+  "exact_before": "typeof n.semantic_summary_zh===\"string\"&&n.semantic_summary_zh.length>0&&typeof n.product_chain_zh===\"string\"&&Array.isArray(n.limitations)",
+  "exact_after": "typeof n.semantic_summary_zh===\"string\"&&n.semantic_summary_zh.length>0&&typeof n.product_chain_zh===\"string\"&&(typeof n.limitations===\"string\"&&n.limitations.length>0||Array.isArray(n.limitations)&&n.limitations.length>0&&n.limitations.every(x=>typeof x===\"string\"&&x.length>0))",
+  "other_verifier_text_changed": false,
+  "notes_or_source_or_ranges_changed": false,
+  "accepted_credit_changed": false,
+  "reason": "The actual authored notes allow a single limitation string or a nonempty list. V1 metadata incorrectly required only arrays. V2 checks both existing valid forms without normalizing or rewriting any note.",
+  "project_executed": false
+}

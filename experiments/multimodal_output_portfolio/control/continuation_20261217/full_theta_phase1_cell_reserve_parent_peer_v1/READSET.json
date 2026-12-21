@@ -1,0 +1,322 @@
+{
+  "schema": "cell-reserve-parent-and-final-contract-independent-static-readset.v1",
+  "reviewer": "/root/torch_finalize_v3",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "scope": "Immutable source text and ordinary identity/diff metadata only.",
+  "main_sources": [
+    {
+      "name": "run_anchored_restoration.py",
+      "bytes": 122983,
+      "sha256": "cb40fbae7835b2b15504ccf4662a67eb9044dd22fee82a3248d52246cf955145",
+      "git_blob": "6c490769004586d330dfd25b424e4c1e5ac8eb3d",
+      "content_lines": 1843,
+      "full_semantic_read": true,
+      "ranges": [
+        [
+          1,
+          1843
+        ]
+      ]
+    },
+    {
+      "name": "anchored_norm_matrix.py",
+      "bytes": 31667,
+      "sha256": "2cc9272e5ba1fd7b80886d6423ceaa694058b38ffa4968a46e29e17a70196a9c",
+      "git_blob": "9c5043533f5b8970eb58d8c5ab994ec1e5918aea",
+      "content_lines": 569,
+      "full_semantic_read": true,
+      "ranges": [
+        [
+          1,
+          569
+        ]
+      ],
+      "scope_update": "Completes earlier partial norm read; all source now read."
+    },
+    {
+      "name": "verify_cold_endpoints.py",
+      "bytes": 77078,
+      "sha256": "bf04acf6e05123de76106743ecccae61a1bbd2ba8d88c7a62c1c4304037c3eea",
+      "git_blob": "df67c0a720e15a29e1510f55a781e9c83571d563",
+      "content_lines": 1233,
+      "full_semantic_read": true,
+      "ranges": [
+        [
+          1,
+          1233
+        ]
+      ]
+    }
+  ],
+  "old_context": [
+    {
+      "role": "parent_old",
+      "bytes": 118093,
+      "sha256": "9ca4aa834e60ec9faa7b9ad82f7afd8d22e1d22602bfc04c40a4c7b09225ccbb",
+      "git_blob": "e68e71857d9b02b024f674750c0dcb3efe78b201",
+      "full_bytes_for_roundtrip": true,
+      "semantic_scope": "All36 delta hunks and relevant old function context; not a new complete old-file reading credit."
+    },
+    {
+      "role": "cold_old",
+      "bytes": 74370,
+      "sha256": "75d41e33f519d69d6c2c08a73d6f1d00513e3c4dfa2b79a94622f8a08e84ce1a",
+      "git_blob": "1ff80f7e1f01898b0a1bde83ddd99839f4fed6c8",
+      "full_bytes_for_roundtrip": true,
+      "semantic_scope": "All15 delta hunks and changed-function context; new cold read entirely."
+    }
+  ],
+  "author_deltas": [
+    {
+      "role": "parent",
+      "bytes": 25670,
+      "sha256": "14bc1ff106686bb52817a5e4cdc5bad689d3086cce1036774b74315641565ef0",
+      "git_blob": "7d05f3d2d2715f260226f21f5d1edce32be3460f",
+      "hunks": 36,
+      "all_hunks_read": true,
+      "forward_reverse_full_exact": true
+    },
+    {
+      "role": "cold",
+      "bytes": 11354,
+      "sha256": "c0109fb7fdda07e875ef93ee6df1d61dc66f32a90dbc68db1f8dde1fb7e8cfc2",
+      "git_blob": "2e4084d20f2f60759f486d160d7600eecdcb6382",
+      "hunks": 15,
+      "all_hunks_read": true,
+      "forward_reverse_full_exact": true
+    }
+  ],
+  "contracts": [
+    {
+      "role": "input",
+      "bytes": 41507,
+      "sha256": "de2c59b965950d29ce7fe2179ee3892d49b5759375622882a42678d0fdba0c3b",
+      "git_blob": "4619ca8115b3e49bbc7bc36f948dafef2e91fef3",
+      "full_text_read": true
+    },
+    {
+      "role": "process",
+      "bytes": 15104,
+      "sha256": "15e025692e52e784af3b4022f02ed66002440c2370f8faa26d4ba17aa4aa1707",
+      "git_blob": "90b71e550d18f71ddc21fc601a367aa6a9491ebb",
+      "full_text_read": true
+    },
+    {
+      "role": "work",
+      "bytes": 8516,
+      "sha256": "3f6498e1c1dbdba420722b713927cb36dbc81802fca6a202d48c56a8e695d1d2",
+      "git_blob": "448854a00d0736e7a899ea9aa03c76e973e359df",
+      "full_text_read": true
+    },
+    {
+      "role": "closure",
+      "bytes": 11857,
+      "sha256": "a58d376acf2df5485af546b9a76083a0e9bb2cc597e9a3d3690c2d1e80d31275",
+      "git_blob": "2d1dc366331832f54c769a79705777c469f0c085",
+      "full_text_read": true
+    },
+    {
+      "role": "context",
+      "bytes": 6332,
+      "sha256": "20c48af069edbc96e5960ffbd152a992913f55fbdb4d77f48a8cb7c220e2f145",
+      "git_blob": "9736b9e0164dc94e25ceeabfe0a921ecef18711a",
+      "full_text_read": true
+    },
+    {
+      "role": "cold_input",
+      "bytes": 11130,
+      "sha256": "513f3be10bd432ff40f60d4e98dcd69b493996fb41ee606551f947be14459539",
+      "git_blob": "a70158455a5ca2be46a1c6fc34515731dfb05f73",
+      "full_text_read": true
+    },
+    {
+      "role": "cold_process",
+      "bytes": 10042,
+      "sha256": "b1996a7cb7ee8beaab2531c8acf0f6cbe320c90eb0700f45189f356cd8727701",
+      "git_blob": "d7b020dfce6da53fd35462e9524584a002831889",
+      "full_text_read": true
+    },
+    {
+      "role": "science_bootstrap",
+      "bytes": 3886,
+      "sha256": "982cdc315b3ac335af89fee1032c0b1120c86992cd98c1c859a42a3fa82e7b76",
+      "git_blob": "e2eea497c52cf22916b4347b082a3b1e2b108a47",
+      "full_text_read": true
+    },
+    {
+      "role": "cold_bootstrap",
+      "bytes": 3886,
+      "sha256": "74b3d20ecb362434708abba7983be8edb6448345e9ad6238100487dc8b821612",
+      "git_blob": "e25425e2104e0b3da63ef4d6d344ab2bce3489ba",
+      "full_text_read": true
+    }
+  ],
+  "prior_independent_peers": [
+    {
+      "role": "three_core_components",
+      "git_blob": "89bc408b2e1dbde3e023bfff4811fc888fbbd324",
+      "report": "c19303dfd1b298d9ef9b7cd078947f53817eb2de",
+      "scope": "Original bounded core peer retained; does not include numeric K validation."
+    },
+    {
+      "role": "child_and_adapter",
+      "bytes": 4272,
+      "sha256": "363e78407cd7413cff8325a3b6e794fec1c3e12a5049aad226c51b2c2ead246f",
+      "git_blob": "3107032f00e09c362acc5d36e67ad870a06061c2",
+      "report": "d2cc43ec3fb420d9e34e65ba270ff752a62ec20d",
+      "scope": "New child full1069lines, complete48-hunk delta, parent adapter216lines; finite rational identities and failure boundaries only."
+    }
+  ],
+  "pinned_dependency_context": [
+    {
+      "name": "anchored_restoration_proxy.py",
+      "bytes": 12493,
+      "sha256": "d09a3d7236ab9713045b3b3d13c54d34644d2f7ab860ee3258ffab2f233e0c92",
+      "git_blob": "58b444a12883782d1b11bf3238fec2b59a609f11",
+      "parent_literal_match": true
+    },
+    {
+      "name": "anchored_norm_matrix.py",
+      "bytes": 31667,
+      "sha256": "2cc9272e5ba1fd7b80886d6423ceaa694058b38ffa4968a46e29e17a70196a9c",
+      "git_blob": "9c5043533f5b8970eb58d8c5ab994ec1e5918aea",
+      "parent_literal_match": true
+    },
+    {
+      "name": "solve_anchored_lp.py",
+      "bytes": 60907,
+      "sha256": "236090f56d2d1070632977fb2cb60a5b84a54c698dc2ca567dc6454a94f39de3",
+      "git_blob": "8de2f4addd3e0342848b913ef99b47405f63af24",
+      "parent_literal_match": true
+    },
+    {
+      "name": "fixed_cell_quality.py",
+      "bytes": 4769,
+      "sha256": "9a88249b9f38e35adaaaf2946b9faebc37db665e5a9b730672b26143c4f0653f",
+      "git_blob": "0b31bf90c0f0883671fee530d47bacb8834d662a",
+      "parent_literal_match": true
+    },
+    {
+      "name": "raw_policy_tangent.py",
+      "bytes": 10919,
+      "sha256": "5abf397d7206bcc72267d7ebc7841b5e1cc94cb830bb84d262a8855d90ea2ca7",
+      "git_blob": "369de3b8f328ce83a677543d6e18f17fb299e022",
+      "parent_literal_match": true
+    },
+    {
+      "name": "media_slope_calibration.py",
+      "bytes": 3626,
+      "sha256": "12b3321a6c0f2945e48875896af128c812bc267d71810663f0427098ba7a424f",
+      "git_blob": "7c61380cdde3ffafe9221bea63db1dbf631429f2",
+      "parent_literal_match": true
+    },
+    {
+      "name": "exact_cell_model.py",
+      "bytes": 19686,
+      "sha256": "13621e01c4518bc41ead740034d6c8bc66d8b04279ee1af2a5ac9f31083eab1b",
+      "git_blob": "9ff310b3cf0dd3a0c455da457033acccab3f5f73",
+      "parent_literal_match": true
+    },
+    {
+      "name": "cell_reserve_data.py",
+      "bytes": 13008,
+      "sha256": "cb7679b4285bbed2eaa527d24eb687d43776c6bf7b65980a4d2b40799929cfda",
+      "git_blob": "f0ef5dfaac76b18472fa6b86125ea5696287e7f2",
+      "parent_literal_match": true
+    },
+    {
+      "name": "joint_ndu_bundle.py",
+      "bytes": 44318,
+      "sha256": "e32e530bb0e9e3d43a52f053f08bea5ff1a48213a08bbed580abe86ff7a7766c",
+      "git_blob": "629c309072f0d4a79d86c4131af92b53462667b6",
+      "parent_literal_match": true
+    },
+    {
+      "name": "primal32_adjoint64.py",
+      "bytes": 15952,
+      "sha256": "872b737df26369a8a61d6dcbf534914849a836fbd55abcd5357fc8144941d73f",
+      "git_blob": "6072b1074c5e68543b494dda9a62709d829f7ca4",
+      "parent_literal_match": true
+    }
+  ],
+  "full_joint_context_revisited": {
+    "git_blob": "629c309072f0d4a79d86c4131af92b53462667b6",
+    "ranges": [
+      [
+        106,
+        235
+      ],
+      [
+        421,
+        585
+      ]
+    ],
+    "prior_full_read_preserved": true,
+    "reason": "Exact normalized raw laws,73leaf/F32 actors,fee once,canonical nontext feedback-to-head paths; historical validation not current-anchor full forward byte gate."
+  },
+  "text_identity_checks": {
+    "contract_checks": 150,
+    "parent_full_roundtrip": true,
+    "cold_full_roundtrip": true,
+    "unchanged_parent_function_count": 14,
+    "source_helpers_match": 21,
+    "cold_helpers_match": 12,
+    "source_files": 22,
+    "source_bytes": 570678,
+    "bootstrap_inline_equal": true
+  },
+  "no_new_claims": [
+    "No actual model/LP/K/VJP/norm execution",
+    "No future empirical remainder bound",
+    "No current feasible thetaF",
+    "No proof source self-declarations are actual results",
+    "No independent alternate cell algorithm"
+  ],
+  "cold_status": {
+    "template_only": true,
+    "permitted_input_binding_fields": [
+      "execution_binding_complete",
+      "producer_actual.job_id",
+      "producer_actual.terminal.bytes",
+      "producer_actual.terminal.sha256",
+      "producer_actual.terminal.git_blob",
+      "producer_actual.manifest.bytes",
+      "producer_actual.manifest.sha256",
+      "producer_actual.manifest.git_blob",
+      "producer_actual.result.bytes",
+      "producer_actual.result.sha256",
+      "producer_actual.result.git_blob"
+    ],
+    "actual_result_not_prefilled": true
+  },
+  "metadata_history": [
+    {
+      "kind": "text_extraction_boundary",
+      "recorded_in": "STATIC_RELATION.json",
+      "resolved_without_candidate_execution": true
+    },
+    {
+      "kind": "truncated_tool_display",
+      "partial_credit": false,
+      "recovery": "WORK/ROUND_CONTEXT and omitted INPUT1-161 were reprinted fully; remaining INPUT read in explicit complete segments. All final contract texts covered."
+    }
+  ],
+  "operations": {
+    "H": 0,
+    "subprocess": 0,
+    "python_import": 0,
+    "AST": 0,
+    "compile": 0,
+    "model": 0,
+    "solver": 0,
+    "numerical_science_script": 0,
+    "project_tests": 0,
+    "worktree_edits": 0,
+    "ref_changes": 0
+  },
+  "storage": {
+    "existing_synced_project_exception": true,
+    "immutable_Git_only": true,
+    "local_files_materialized": false
+  }
+}

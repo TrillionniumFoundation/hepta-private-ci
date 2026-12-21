@@ -1,0 +1,306 @@
+{
+  "schema": "fresh-F64-cell-reserve-single-proposal-fixed-process.v1",
+  "prepared_only": true,
+  "author_execution_calls": 0,
+  "ROOT_unique_launcher": true,
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-v1",
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-v1/actual_one",
+  "input": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-v1/INPUT.json",
+    "name": "INPUT.json",
+    "bytes": 41507,
+    "sha256": "de2c59b965950d29ce7fe2179ee3892d49b5759375622882a42678d0fdba0c3b",
+    "git_blob": "4619ca8115b3e49bbc7bc36f948dafef2e91fef3",
+    "normal_create_and_full_fetch": true
+  },
+  "entrypoint": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-v1/source/run_anchored_restoration.py",
+    "bytes": 122983,
+    "sha256": "cb40fbae7835b2b15504ccf4662a67eb9044dd22fee82a3248d52246cf955145",
+    "git_blob": "6c490769004586d330dfd25b424e4c1e5ac8eb3d",
+    "staging_origin": "normal_immutable_Git_complete_source"
+  },
+  "bootstrap": {
+    "name": "science_bootstrap.py",
+    "bytes": 3886,
+    "sha256": "982cdc315b3ac335af89fee1032c0b1120c86992cd98c1c859a42a3fa82e7b76",
+    "git_blob": "e2eea497c52cf22916b4347b082a3b1e2b108a47",
+    "normal_create_and_full_fetch": true
+  },
+  "contract_nonce": "891d994f3d59d511452acffccfbc3015",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,pathlib,json,subprocess,re,hashlib,stat\nos.umask(0o077)\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-v1\")\nsource=root/\"source\"/\"run_anchored_restoration.py\";inputs=root/\"INPUT.json\"\ndef check(p,size,digest):\n s=p.lstat();assert p.resolve()==p and stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size==size\n b=p.read_bytes();t=p.lstat();assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns)\n assert len(b)==size and hashlib.sha256(b).hexdigest()==digest\n return b\ncheck(source,122983,\"cb40fbae7835b2b15504ccf4662a67eb9044dd22fee82a3248d52246cf955145\");cfg=json.loads(check(inputs,41507,\"de2c59b965950d29ce7fe2179ee3892d49b5759375622882a42678d0fdba0c3b\"))\nassert cfg[\"schema\"]==\"neural-media-full-theta-phase1-cell-reserve.v1\" and cfg[\"task_root\"]==str(root)\nassert not (root/\"actual_one\").exists() and not (root/\"ROOT_BOOTSTRAP.json\").exists() and not (root/\"tmp\").exists()\nfor p in cfg[\"sources\"].values():check(pathlib.Path(p[\"path\"]),p[\"bytes\"],p[\"sha256\"])\nrows=[line[3:] for line in pathlib.Path(\"/proc/self/cgroup\").read_text().splitlines() if line.startswith(\"0::\")];assert len(rows)==1\ncg=pathlib.Path(\"/sys/fs/cgroup\")/rows[0].lstrip(\"/\");unit=cg.name\nassert unit.startswith(\"hepta-runtime-job-\") and unit.endswith(\".service\") and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",unit[len(\"hepta-runtime-job-\"):-len(\".service\")])\nassert 5 in os.sched_getaffinity(0)\nassert (cg/\"memory.max\").read_text().strip()==\"1073741824\" and (cg/\"cpu.max\").read_text().strip()==\"100000 100000\"\nchange=subprocess.run([\"/usr/bin/systemctl\",\"--user\",\"set-property\",\"--runtime\",unit,\"MemorySwapMax=0\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)\nassert len(change.stdout)<=4096 and len(change.stderr)<=4096\nif change.returncode:\n print(json.dumps({\"carrier_setup_failure\":True,\"returncode\":change.returncode,\"stdout\":change.stdout.decode(),\"stderr\":change.stderr.decode()},sort_keys=True),flush=True)\n raise SystemExit(1)\nos.sched_setaffinity(0,{5})\nlimits={n:(cg/n).read_text().strip() for n in (\"memory.max\",\"memory.swap.max\",\"cpu.max\")}\nassert limits=={\"memory.max\":\"1073741824\",\"memory.swap.max\":\"0\",\"cpu.max\":\"100000 100000\"}\nassert os.sched_getaffinity(0)=={5} and os.getpriority(os.PRIO_PROCESS,0)==15\n(root/\"tmp\").mkdir(exist_ok=False)\nfor k in (\"ATEN_CPU_CAPABILITY\",\"DNNL_DEFAULT_FPMATH_MODE\",\"MKL_CBWR\",\"MKL_DEBUG_CPU_TYPE\",\"ONEDNN_DEFAULT_FPMATH_MODE\",\"LD_LIBRARY_PATH\",\"LD_PRELOAD\",\"PYTHONPATH\",\"PYTHONHOME\"):os.environ.pop(k,None)\nexe=\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\"\nos.environ.update(TMPDIR=str(root/\"tmp\"),PATH=str(pathlib.Path(exe).parent)+\":/usr/bin:/bin\",PYTHONNOUSERSITE=\"1\",PYTHONDONTWRITEBYTECODE=\"1\",OMP_NUM_THREADS=\"1\",MKL_NUM_THREADS=\"1\",OPENBLAS_NUM_THREADS=\"1\",NUMEXPR_NUM_THREADS=\"1\",VECLIB_MAXIMUM_THREADS=\"1\")\nrecord={\"schema\":\"root-direct-H-cell-reserve-phaseI-bootstrap-v1\",\"input_sha256\":\"de2c59b965950d29ce7fe2179ee3892d49b5759375622882a42678d0fdba0c3b\",\"source_sha256\":\"cb40fbae7835b2b15504ccf4662a67eb9044dd22fee82a3248d52246cf955145\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[5],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"changes_only_own_new_H_unit\":True,\"H_supervisor_timeout_seconds\":255,\"systemd_RuntimeMaxSec_set\":False,\"new_contract_nonce\":\"891d994f3d59d511452acffccfbc3015\",\"prior_jobs_replayed\":False,\"scientific_child_processes_maximum\":1,\"scientific_parent_child_same_H_cgroup\":True,\"whole_unit_CPU_charged_by_science\":True,\"old_units_modified\":False}\nwith (root/\"ROOT_BOOTSTRAP.json\").open(\"x\") as f:json.dump(record,f,sort_keys=True)\nprint(json.dumps(record,sort_keys=True),flush=True)\nos.chdir(root)\nos.execv(exe,[exe,\"-I\",\"-B\",\"-u\",str(source),\"--input\",str(inputs),\"--input-sha256\",\"de2c59b965950d29ce7fe2179ee3892d49b5759375622882a42678d0fdba0c3b\"])\n"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "XDG_RUNTIME_DIR": "/run/user/1000"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 255,
+    "idempotency_key": "ndu-full-theta-phase1-cell-reserve-science-direct-H-v1",
+    "stdin": ""
+  },
+  "serialized_request_bytes": 4520,
+  "request_stdin_bytes": 0,
+  "resources": {
+    "work_cpu_seconds": 180,
+    "work_wall_seconds": 240,
+    "publication_cpu_deadline": 189,
+    "publication_wall_deadline": 250,
+    "rlimit_cpu_soft": 189,
+    "rlimit_cpu_hard": 190,
+    "service_runtime_max_seconds": 255,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "cpu_affinity": [
+      5
+    ],
+    "nice": 15,
+    "file_cap_bytes": 8388608,
+    "total_output_cap_bytes": 536870912,
+    "source_file_cap_bytes": 131072,
+    "no_rlimit_as_override": true,
+    "outer_H_timeout_seconds": 255,
+    "whole_parent_child_cgroup": true,
+    "own_new_unit_only_MemorySwapMax_change": true,
+    "systemd_RuntimeMaxUSec_not_used": true,
+    "child_budget_included_in_parent": true
+  },
+  "child": {
+    "source": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-v1/source/solve_anchored_lp.py",
+      "bytes": 60907,
+      "sha256": "236090f56d2d1070632977fb2cb60a5b84a54c698dc2ca567dc6454a94f39de3",
+      "git_blob": "8de2f4addd3e0342848b913ef99b47405f63af24",
+      "staging_origin": "normal_immutable_Git_complete_source"
+    },
+    "python_executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-signed-kappa-lp-deps-v1/venv/bin/python",
+    "options": {
+      "maxiter": 10000,
+      "time_limit": 4,
+      "presolve": true,
+      "dual_feasibility_tolerance": 1e-10,
+      "primal_feasibility_tolerance": 1e-10,
+      "simplex_dual_edge_weight_strategy": "steepest-devex",
+      "disp": false,
+      "threads": 1,
+      "parallel": false,
+      "small_matrix_value": 1e-12
+    },
+    "caps": {
+      "work_cpu_seconds": 12,
+      "work_wall_seconds": 20,
+      "publish_cpu_seconds": 15,
+      "publish_wall_seconds": 25,
+      "rlimit_cpu_soft": 15,
+      "rlimit_cpu_hard": 16,
+      "address_space_bytes": 1073741824,
+      "source_bytes": 131072,
+      "input_json_bytes": 65536,
+      "single_input_bytes": 2097152,
+      "input_bytes_two_pass_total": 8388608,
+      "single_output_bytes": 1048576,
+      "total_output_bytes": 4194304,
+      "checks": 1000000,
+      "rational_multiply_terms": 1000000,
+      "solver_calls": 1
+    },
+    "Python": "3.12.3",
+    "SciPy": "1.17.0",
+    "NumPy": "1.26.4",
+    "same_parent_cgroup": true,
+    "same_frozen_affinity": true,
+    "maximum_dispatches": 1,
+    "work_budget_not_additive_to_parent": true,
+    "normal_published_files": 12,
+    "parent_final_stdout_stderr_cap_each": 1048576,
+    "max_scientific_dispatches": 1
+  },
+  "prerequisites": [
+    "Normal immutable full source/input byte review and independent full-parent/contract peer",
+    "ROOT complete metadata-only source/input/evidence staging in this new namespace, exact all-file SHA identities",
+    "Read-only original runtime/data/bank and accepted partial RoundContext still match",
+    "Fresh unique output,tmp,bootstrap paths absent",
+    "ROOT resource admission under the exact direct-H CPU5 profile"
+  ],
+  "fixed_menu": {
+    "train_contexts": 8,
+    "eval_contexts": 0,
+    "parameter_words": 827123,
+    "policy_words": 115,
+    "restoration_rounds": 1,
+    "gradient_dtype": "native_f64le",
+    "coefficient_columns": 48,
+    "endpoint_labels": [
+      "lambda_1",
+      "lambda_1_2",
+      "lambda_1_4"
+    ],
+    "endpoint_lambda": [
+      "1",
+      "1/2",
+      "1/4"
+    ],
+    "actual_trees": 24,
+    "soft_graphs": 8,
+    "proxy_head_calls": 608,
+    "actual_head_calls": 1824,
+    "exact_endpoint_cohorts": 3,
+    "quality_rows": 288,
+    "original_quality_rows_per_law": 32,
+    "law_names": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "profile_names": [
+      "mean",
+      "recursive_mean_variance",
+      "implicit_cubic_q8over9"
+    ],
+    "cold_reconstructions": 0,
+    "objective_arms_started": 0,
+    "foundation_encoder_forwards": 0,
+    "RNG_draws": 0,
+    "automatic_additional_rounds": 0,
+    "reused_quality_VJP_rows": 0,
+    "new_quality_VJP_rows": 48,
+    "new_Gram_contractions": 2304,
+    "new_exact_native_norms": 48,
+    "new_norm_functional_fixtures": 8,
+    "new_solver_calls": 1,
+    "reused_original_basis_scales": 0,
+    "native_complete_hash_passes": 4,
+    "reported_baseline_difference_rows_per_law": 32,
+    "protected_parameter_words": 291920,
+    "free_parameter_words": 535203,
+    "text_frozen_blocks": 4,
+    "extra_hard_nonregression_rows": 0,
+    "exact_saved_model_primal_multiply_terms": 4608,
+    "previous_independent_reference_coordinates": 96,
+    "previous_model_or_codec_replays": 0,
+    "LP_artifact_files": 12,
+    "feedback_forward_calls": 48,
+    "feedback_backward_calls": 288,
+    "single_isolated_LP_process": 1,
+    "native_readback_complete_finite_passes": 3,
+    "fresh_native_dtype_block_assertions": 768,
+    "native_row_bytes": 6616984,
+    "native_total_bytes": 317615232,
+    "native_bytes_in_four_complete_passes": 1270460928,
+    "quality_forward_containers": 8,
+    "quality_forward_container_bytes": 29182848,
+    "quality_forward_segments": 1696,
+    "basis_shift_comparisons_per_norm": 21,
+    "norm_integer_bins_per_call": 5115,
+    "norm_integer_bins_total": 286440,
+    "new_LP_model_compact_basis_provenance": true,
+    "cold_reconstructions_in_separate_contract": 24,
+    "new_legacy_quality_family": "legacy_fixed_cell",
+    "raw_policy_tangent_nodes": 72,
+    "raw_policy_tangent_columns": 48,
+    "raw_policy_tangent_F64_words": 17280,
+    "raw_policy_tangent_extra_model_or_VJP_calls": 0,
+    "quality_scalar_products_added": 1752,
+    "media_calibration_new_contractions": 3,
+    "media_calibration_F64_products": 2481369,
+    "actual_F32_node_cell_checks": 216,
+    "max_formal_cell_guard_rows": 1152,
+    "max_LP_rows": 1347,
+    "target_proposal_lambda": [
+      "1",
+      "2"
+    ],
+    "max_parent_extra_exact_dot_terms": 342153
+  },
+  "selection": {
+    "rank": [
+      "exact_max_original_kappa_deficit",
+      "exact_sum_original_kappa_deficit",
+      "exact_F32_edit_squared_norm",
+      "fixed_lambda_order"
+    ],
+    "target": "original_kappa",
+    "baseline_nonregression_all96": false,
+    "text_equalities_actual": true,
+    "text_adapter_four_blocks_byte_identical": true,
+    "domain_and_complete_required": true,
+    "actual_edit_L2_at_most": [
+      "1",
+      "8"
+    ],
+    "filter_fraction": [
+      "1",
+      "16"
+    ],
+    "filter": "H<=Hbar and (H<=(15/16)*Hbar or S<=Sbar-Hbar/16)",
+    "proxy_exact_and_upper_rhs_checks_reported_separately": true,
+    "proxy_model_pass_required_for_actual_assessment": false,
+    "proxy_model_pass_required_for_actual_selection": false,
+    "cross_cell_actual_validated_candidate_may_be_retained": true,
+    "CELL_EXIT_and_PARTITION_CHANGED_reported_separately": true,
+    "NDU_used_for_restoration_selection": false,
+    "eval_loaded": false,
+    "objective_arms_started": 0,
+    "automatic_adoption": false,
+    "filter_reference": "received_historical_theta_bar",
+    "total_edit_reference": "original_theta0",
+    "heldout_or_NDU_used_for_ranking": false
+  },
+  "material_new_work": {
+    "new_legacy_fixed_mass_VJP_family": true,
+    "new_full_raw_policy_K_17280_words": true,
+    "three_new_media_calibration_contractions": true,
+    "new_affine_cell_LP_guards": true,
+    "heuristic_buffer_is_not_error_bound": true,
+    "quality_and_actual_cell_flags_remain_separate": true
+  },
+  "publication": "Complete actual finite prefix on failure; unchanged original evidence. No coefficient or incomplete child causes an explicit incomplete parent prefix. Finite coefficients continue all three endpoints regardless of proxy flag values. Actual model/codec failures remain their original failures.",
+  "cold_requirement": {
+    "source": {
+      "name": "verify_cold_endpoints.py",
+      "bytes": 77078,
+      "sha256": "bf04acf6e05123de76106743ecccae61a1bbd2ba8d88c7a62c1c4304037c3eea",
+      "git_blob": "df67c0a720e15a29e1510f55a781e9c83571d563",
+      "lines": 1233,
+      "normal_create_and_full_fetch": true
+    },
+    "future_template": {
+      "name": "COLD_INPUT_TEMPLATE.json",
+      "bytes": 11130,
+      "sha256": "513f3be10bd432ff40f60d4e98dcd69b493996fb41ee606551f947be14459539",
+      "git_blob": "a70158455a5ca2be46a1c6fc34515731dfb05f73",
+      "normal_create_and_full_fetch": true
+    },
+    "separate_ROOT_dispatch_only": true,
+    "three_full_checkpoints": 3,
+    "trees": 24,
+    "actual_quality_coordinates": 288,
+    "no_common_feasible_label_before_cold_and_ROOT_acceptance": true
+  },
+  "claims": {
+    "thetaF": null,
+    "training_or_global_NDU_success": false,
+    "old_round2_replayed": false,
+    "original_failures_unchanged": true,
+    "new_K_independent_numeric_proof": false,
+    "old_VJP_Gram_reuse": false,
+    "source_review_is_not_execution": true
+  },
+  "peer_status": {
+    "components": "89bc408b2e1dbde3e023bfff4811fc888fbbd324",
+    "child_adapter": "3107032f00e09c362acc5d36e67ad870a06061c2",
+    "parent_and_final_contract": "pending independent record; final DELIVERY records its actual status without cyclic source edits"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "ROOT-f55-lifecycle-repair-functional-acceptance-v1",
+  "author_delivery": "b9d563963adec25367e5e70e23c998fdabe6c89d",
+  "independent_peer_delivery": "13f098b5804986c5c2e5cce87d955174a1d1e63e",
+  "base_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "stage_job": "1a2997f22de-d253-485f",
+  "formatter_job": "1a299813f9a-d253-48a0",
+  "tests_job": "1a29983ac65-d253-48dc",
+  "test_terminal": "8587cca97e8b63c01d678924620e79eb3b50e5ec",
+  "test_log": "fe2c8b36472a845034224ad60735e67bf93ac0c5",
+  "original_just_fmt_exit": 0,
+  "original_unittest_exit": 0,
+  "tests": 13,
+  "skipped": 0,
+  "failed": 0,
+  "errors": 0,
+  "test_names": [
+    "test_clone_restore_error_closes_only_the_new_client",
+    "test_clone_transfers_after_restore_and_close_is_idempotent",
+    "test_close_attempts_remaining_files_and_repeats_failure_without_retry",
+    "test_close_preserves_the_existing_bounded_escalation",
+    "test_reader_start_error_closes_process_and_files_without_joining_unstarted",
+    "test_restart_read_error_keeps_the_original_error_and_closes_new_client",
+    "test_restart_transfers_the_new_client_after_the_existing_checks",
+    "test_restart_validation_error_closes_the_untransferred_client",
+    "test_spawn_error_closes_the_already_owned_stderr_file",
+    "test_body_and_all_cleanup_errors_are_retained",
+    "test_cancellation_stays_cancellation_after_all_cleanup_attempts",
+    "test_native_construction_error_closes_events",
+    "test_successful_construction_transfers_resources_to_trial_cleanup"
+  ],
+  "formatted_test": "cf605d5eedd2ff3e4ec398211171b01a7ffb7808",
+  "format_diff": "6f2acfec5e0d42e8b7e0c2bac31998165dcee03f",
+  "ROOT_reviewed_all_five_layout_only_hunks": true,
+  "production_postimages_author_identical": true,
+  "accepted_production": [
+    {
+      "path": "scripts/memory_cell_mem1/native.py",
+      "git_blob": "9b38804e3b80485a7a32ab759e61ec7a3e0928a4"
+    },
+    {
+      "path": "scripts/memory_cell_mem1/run.py",
+      "git_blob": "26262fa5bcb9e883b41180b6eb84029990445e88"
+    },
+    {
+      "path": "scripts/memory_cell_mem1/test_lifecycle.py",
+      "git_blob": "cf605d5eedd2ff3e4ec398211171b01a7ffb7808"
+    }
+  ],
+  "qualifies": "ordinary local resource ownership/error propagation",
+  "real_native_worker_or_model_executions": 0,
+  "no_OS_termination_or_all_failure_paths_proof": true,
+  "source_research_HOLD_NoUpdate_preserved": true,
+  "ref_updated": false
+}

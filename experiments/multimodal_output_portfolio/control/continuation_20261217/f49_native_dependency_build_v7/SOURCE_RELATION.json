@@ -1,0 +1,74 @@
+{
+  "schema": "ROOT-f49-v7-literal-delta.v1",
+  "old_source": "4ac37b8cbce348f610c5c39ff5556fe4cb456f45",
+  "new_source": {
+    "bytes": 10462,
+    "sha256": "f2a9f52db402c56b7d473209b79c6e106f142ffbef7f94513c291e0699f17bf7",
+    "git_blob": "c3a1e23e5622079a5f220d7d89aa17a9c63d05df"
+  },
+  "changes": [
+    {
+      "before": "out=task/\"f49_native_dependency_build_v6\"",
+      "after": "out=task/\"f49_native_dependency_build_v7\""
+    },
+    {
+      "before": "assert recovery[\"job_id\"]==\"1a298ac45ac-d253-38da\"",
+      "after": "assert recovery[\"job_id\"]==\"1a29912151a-d253-4094\""
+    },
+    {
+      "before": "for name,path in ((\"v4_result\",task/\"f49_native_dependency_build_v4\"/\"RESULT.json\"),(\"v4_target\",task/\"f49_native_target_v1\"),(\"v4_zsh\",task/\"f49_native_target_v1\"/\"debug\"/\"codex-execve-wrapper\")):",
+      "after": "for name,path in ((\"v6_result\",task/\"f49_native_dependency_build_v6\"/\"RESULT.json\"),(\"v6_target\",task/\"f49_native_build_cache_v6\"),(\"v6_zsh\",task/\"f49_native_build_cache_v6\"/\"debug\"/\"codex-execve-wrapper\")):"
+    },
+    {
+      "before": "if name==\"v4_result\"",
+      "after": "if name==\"v6_result\""
+    },
+    {
+      "before": "\"schema\":\"f49-native-build-recovery-preflight-v6\"",
+      "after": "\"schema\":\"f49-native-build-recovery-preflight-v7\""
+    },
+    {
+      "before": "assert not observed[\"v4_result\"][\"present\"],\"V4 RESULT exists; preserve and review before new build\"",
+      "after": "assert not observed[\"v6_result\"][\"present\"],\"V6 RESULT exists; preserve and review before new build\""
+    },
+    {
+      "before": "assert not observed[\"v4_target\"][\"present\"] and not observed[\"v4_zsh\"][\"present\"],\"old private target reappeared; preserve and review before fresh build\"",
+      "after": "assert not observed[\"v6_target\"][\"present\"] and not observed[\"v6_zsh\"][\"present\"],\"old private target reappeared; preserve and review before fresh build\""
+    },
+    {
+      "before": "target=task/\"f49_native_build_cache_v6\"",
+      "after": "target=task/\"f49_native_build_cache_v7\""
+    },
+    {
+      "before": "\"schema\":\"f49-native-dependency-build-start-v6\"",
+      "after": "\"schema\":\"f49-native-dependency-build-start-v7\""
+    },
+    {
+      "before": "\"schema\":\"f49-native-dependency-build-result-v6\"",
+      "after": "\"schema\":\"f49-native-dependency-build-result-v7\""
+    },
+    {
+      "before": "result[\"recovery_observation\"]=recovery_observation",
+      "after": "result[\"recovery_observation\"]=recovery_observation\nresult[\"resource_revision\"]=spec[\"resource_revision\"]"
+    }
+  ],
+  "all_other_text_identical": true,
+  "resource_revision": {
+    "CARGO_BUILD_JOBS": {
+      "before": "1",
+      "after": "2"
+    },
+    "memory_max_bytes": {
+      "before": 12884901888,
+      "after": 17179869184
+    },
+    "cpu_quota_percent": 400,
+    "nice": 15,
+    "timeout_seconds": 7200,
+    "scientific_budget_changed": false,
+    "test_menu_changed": false,
+    "reason": "The ROG alternative staged a local clone but its canonical GitHub fetch timed out after 240 s. Desktop has an existing exact 27-source worktree and V8 pair; last observed MemAvailable 49897576 kB. Two build jobs and 16 GiB cgroup explicitly replace the one-job/12-GiB envelope; no reuse of missing target or cancelled artifacts."
+  },
+  "root_full_old_source_review": true,
+  "actual_execution": false
+}

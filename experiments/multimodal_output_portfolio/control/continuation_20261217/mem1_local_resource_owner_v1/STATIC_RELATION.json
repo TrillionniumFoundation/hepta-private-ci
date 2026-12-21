@@ -1,0 +1,293 @@
+{
+  "schema": "f55-static-relation-v1",
+  "normal": true,
+  "scope": "ordinary source-text/JSON/hash metadata only; no Python parser/import/test/model execution",
+  "checks": 59,
+  "items": [
+    {
+      "label": "exact_native_method_read_replies",
+      "passed": true
+    },
+    {
+      "label": "exact_native_method_command",
+      "passed": true
+    },
+    {
+      "label": "exact_native_method_predict",
+      "passed": true
+    },
+    {
+      "label": "exact_native_method_update",
+      "passed": true
+    },
+    {
+      "label": "exact_native_method_checkpoint",
+      "passed": true
+    },
+    {
+      "label": "exact_native_method_restore",
+      "passed": true
+    },
+    {
+      "label": "exact_native_method_reset",
+      "passed": true
+    },
+    {
+      "label": "exact_argmax",
+      "passed": true
+    },
+    {
+      "label": "exact_trial_method_log",
+      "passed": true
+    },
+    {
+      "label": "exact_trial_method_check_budget",
+      "passed": true
+    },
+    {
+      "label": "exact_trial_method_retire",
+      "passed": true
+    },
+    {
+      "label": "exact_trial_method_features",
+      "passed": true
+    },
+    {
+      "label": "exact_trial_method_answer",
+      "passed": true
+    },
+    {
+      "label": "exact_trial_method_evaluate",
+      "passed": true
+    },
+    {
+      "label": "exact_trial_method_learn",
+      "passed": true
+    },
+    {
+      "label": "exact_trial_method_sleep",
+      "passed": true
+    },
+    {
+      "label": "exact_trial_method_change_owner",
+      "passed": true
+    },
+    {
+      "label": "exact_trial_method_recover",
+      "passed": true
+    },
+    {
+      "label": "exact_run_top_dump",
+      "passed": true
+    },
+    {
+      "label": "exact_run_top_child_cpu_ns",
+      "passed": true
+    },
+    {
+      "label": "exact_run_top_main",
+      "passed": true
+    },
+    {
+      "label": "Trial_run_body_exact_except_finally",
+      "passed": true
+    },
+    {
+      "label": "exact_ARMS_SLEEP_CAPS",
+      "passed": true
+    },
+    {
+      "label": "Trial_constructor_existing_body_exact_after_dedent",
+      "passed": true
+    },
+    {
+      "label": "NativeMemory_constructor_default_signature_exact",
+      "passed": true
+    },
+    {
+      "label": "eta_0_5_preserved",
+      "passed": true
+    },
+    {
+      "label": "restart_restore_and_PID_digest_checks_exact_after_dedent",
+      "passed": true
+    },
+    {
+      "label": "candidate_final_LF",
+      "passed": true
+    },
+    {
+      "label": "candidate_no_future",
+      "passed": true
+    },
+    {
+      "label": "no_post_3_10_error_API",
+      "passed": true
+    },
+    {
+      "label": "candidate_final_LF",
+      "passed": true
+    },
+    {
+      "label": "candidate_no_future",
+      "passed": true
+    },
+    {
+      "label": "no_post_3_10_error_API",
+      "passed": true
+    },
+    {
+      "label": "candidate_final_LF",
+      "passed": true
+    },
+    {
+      "label": "candidate_no_future",
+      "passed": true
+    },
+    {
+      "label": "no_post_3_10_error_API",
+      "passed": true
+    },
+    {
+      "label": "nearest_python_min_3_10",
+      "passed": true
+    },
+    {
+      "label": "root_AGENTS_pin",
+      "passed": true
+    },
+    {
+      "label": "no_scripts_AGENTS_in_fixed_directory",
+      "passed": true
+    },
+    {
+      "label": "no_mem1_AGENTS_in_fixed_directory",
+      "passed": true
+    },
+    {
+      "label": "nearest_pyproject_is_scripts",
+      "passed": true
+    },
+    {
+      "label": "no_nested_pyproject",
+      "passed": true
+    },
+    {
+      "label": "new_test_target_absent_at_fixed_base",
+      "passed": true
+    },
+    {
+      "label": "native_fixed_directory_identity",
+      "passed": true
+    },
+    {
+      "label": "run_fixed_directory_identity",
+      "passed": true
+    },
+    {
+      "label": "environment_fixed_directory_identity",
+      "passed": true
+    },
+    {
+      "label": "13_declared_normal_regressions",
+      "passed": true
+    },
+    {
+      "label": "test_names_unique",
+      "passed": true
+    },
+    {
+      "label": "tests_do_not_directly_spawn_worker",
+      "passed": true
+    },
+    {
+      "label": "tests_no_model_or_main_entry",
+      "passed": true
+    },
+    {
+      "label": "Trial_run_cases_exit_at_schedule_boundary",
+      "passed": true
+    },
+    {
+      "label": "normal_Git_postimage_identity_native",
+      "passed": true
+    },
+    {
+      "label": "normal_Git_created_fullfetched_native",
+      "passed": true
+    },
+    {
+      "label": "normal_Git_postimage_identity_run",
+      "passed": true
+    },
+    {
+      "label": "normal_Git_created_fullfetched_run",
+      "passed": true
+    },
+    {
+      "label": "normal_Git_postimage_identity_tests",
+      "passed": true
+    },
+    {
+      "label": "normal_Git_created_fullfetched_tests",
+      "passed": true
+    },
+    {
+      "label": "normal_Git_postimage_identity_patch",
+      "passed": true
+    },
+    {
+      "label": "normal_Git_created_fullfetched_patch",
+      "passed": true
+    }
+  ],
+  "test_names": [
+    "test_clone_transfers_after_restore_and_close_is_idempotent",
+    "test_clone_restore_error_closes_only_the_new_client",
+    "test_restart_transfers_the_new_client_after_the_existing_checks",
+    "test_restart_validation_error_closes_the_untransferred_client",
+    "test_restart_read_error_keeps_the_original_error_and_closes_new_client",
+    "test_spawn_error_closes_the_already_owned_stderr_file",
+    "test_reader_start_error_closes_process_and_files_without_joining_unstarted",
+    "test_close_preserves_the_existing_bounded_escalation",
+    "test_close_attempts_remaining_files_and_repeats_failure_without_retry",
+    "test_native_construction_error_closes_events",
+    "test_body_and_all_cleanup_errors_are_retained",
+    "test_cancellation_stays_cancellation_after_all_cleanup_attempts",
+    "test_successful_construction_transfers_resources_to_trial_cleanup"
+  ],
+  "patch": [
+    {
+      "key": "native",
+      "path": "scripts/memory_cell_mem1/native.py",
+      "hunks": 4,
+      "added": 98,
+      "deleted": 38,
+      "roundtrip": true
+    },
+    {
+      "key": "run",
+      "path": "scripts/memory_cell_mem1/run.py",
+      "hunks": 3,
+      "added": 40,
+      "deleted": 29,
+      "roundtrip": true
+    },
+    {
+      "key": "tests",
+      "path": "scripts/memory_cell_mem1/test_lifecycle.py",
+      "hunks": 1,
+      "added": 328,
+      "deleted": 0,
+      "empty_preimage": true,
+      "full_new_text_exact": true
+    }
+  ],
+  "execution": {
+    "H": 0,
+    "Python": 0,
+    "tests": 0,
+    "model": 0,
+    "refs": 0
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "b57-functional-followups-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "findings": [
+    {
+      "id": "F57-01",
+      "kind": "ordinary_functional_recovery",
+      "path": "codex-rs/external-agent-migration/src/memory_import.rs",
+      "git_blob": "08f48b792f2f7137e04edd572906dd718c752dee",
+      "lines": [
+        [
+          281,
+          310
+        ],
+        [
+          130,
+          159
+        ],
+        [
+          80,
+          88
+        ]
+      ],
+      "title_zh": "项目记忆替换中后置 I/O 失败可留下部分变更，却仍报告 workspace_changed=false",
+      "status": "static_confirmed_ordering_not_executed",
+      "scope_zh": "限定合法选中项目的普通本地同步/错误恢复，不涉及权限或风险复现。",
+      "design_zh": "先在拥有的同父暂存目录完成全部资源和scope，再以明确发布/rollback责任替换旧项目；失败报告必须准确保留是否已改动workspace。保留逐项目成功、原选择/cwd/来源合同及既有consolidation队列。实施前需对仓内现成目录替换helper和跨平台rename语义做最小依赖核对。",
+      "regression_zh": "合法已有项目成功刷新；受控私有文件操作adapter在发布前正常写错误时旧项目完整且暂存回收；发布/rollback失败时保留可观测错误和正确workspace_changed；其他已成功项目仍进入consolidation。",
+      "execution": false
+    }
+  ],
+  "bounded_diagnostic_followup": {
+    "path": "codex-rs/state/src/model/thread_metadata.rs",
+    "git_blob": "b487e983b4ea8a84099d9f74b86d2b0d5445ca3e",
+    "lines": [
+      361,
+      449
+    ],
+    "observation": "diff_fields omits recency_at, history_mode and thread_source compared with ThreadMetadata fields; literal method documentation says differing fields.",
+    "status": "static_API_observation_consumer_impact_not_yet_established",
+    "next": "Read actual consumer before attributing persistence or routing failure; if intended full diagnostic, add three comparisons with ordinary single-field regression."
+  },
+  "project_source_mutated": false,
+  "tests_executed": 0,
+  "H_calls": 0,
+  "refs": 0,
+  "security_scope": "ordinary functional ownership/error recovery only; no exploit reproduction, cryptanalysis, credential or policy modifications"
+}

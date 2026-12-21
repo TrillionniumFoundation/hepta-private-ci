@@ -1,0 +1,80 @@
+{
+  "schema": "f55-root-functional-gate-plan-v1",
+  "author_execution": false,
+  "dispatchable_by_author": false,
+  "root_only_actual_dispatch": true,
+  "scope": "isolated ordinary lifecycle regressions; no MEM-1 science run",
+  "preconditions": [
+    "Select an isolated checkout. Compare the two complete preimages and absence of test_lifecycle.py to TARGETS.json.",
+    "Apply only the three target paths. Do not touch ROOT active scientific or Rust worktrees.",
+    "Record Python version; scripts/pyproject.toml requires Python >=3.10. Use the existing environment without new dependencies.",
+    "Keep all three candidate files uncommitted/visible to the normal just fmt changed-files selection, and record actual formatted postimages.",
+    "Any non-format source change requires a separate review; do not silently alter test assertions or protocol/budget constants."
+  ],
+  "ordered_commands": [
+    {
+      "name": "owning-language-format",
+      "cwd": "isolated repository root",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "required": true
+    },
+    {
+      "name": "normal-lifecycle-regressions",
+      "cwd": "isolated repository root",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/memory_cell_mem1",
+        "-p",
+        "test_lifecycle.py",
+        "-v"
+      ],
+      "required": true,
+      "expected_declared_tests": 13,
+      "expected_skips": 0,
+      "expected_failures": 0,
+      "expected_errors": 0
+    }
+  ],
+  "acceptance": [
+    "Both commands return normal exit 0; retain complete stdout/stderr and actual terminal records.",
+    "Unittest reports all 13 named tests, no skipped tests, failures or errors.",
+    "Recheck complete postimages and exact science-preservation relations after formatter.",
+    "Do not replace real native-kernel qualification with these mock lifecycle tests."
+  ],
+  "no_cargo_or_bazel_gate_required_reason": "Only Python source and stdlib tests; no Rust dependency or lock change.",
+  "static_status": "SOURCE_ONLY_NOT_EXECUTED",
+  "root_test_envelope": {
+    "wall_timeout_seconds": 60,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "placement": "one ROOT-selected available CPU if carrier supports affinity",
+    "counts": {
+      "python_test_processes": 1,
+      "native_workers": 0,
+      "training_or_model_calls": 0,
+      "network_operations": 0,
+      "OS_signals": 0
+    },
+    "controls_owner": "ROOT's existing normal process carrier; author does not implement or dispatch H",
+    "cpu_seconds_limit": "not separately asserted; CPU quota plus wall deadline only",
+    "measured_runtime_available": false,
+    "implementation_note": "An explicit process-carrier deadline is required; timeout is a real failed/uncompleted gate, not a success. No retry or timeout expansion is authorized by this file."
+  },
+  "formatter_envelope": {
+    "owner": "ROOT existing ordinary formatter carrier",
+    "runtime": "independent prior-to-test command; retain its real terminal; no formatter CPU/RSS guarantee inferred from this test envelope"
+  },
+  "history": {
+    "prior_gate_blob": "464c30d232202685aabf70bb3bc504627b2510f0",
+    "change": "Make the proposed test envelope concrete in the final gate plan; same two command argv and same 13 tests; no gate execution."
+  }
+}

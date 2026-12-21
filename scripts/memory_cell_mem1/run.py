@@ -31,7 +31,7 @@ from environment import (
     panels,
     schedule,
 )
-from native import NativeMemory, argmax
+from native import NativeMemory, argmax, cleanup_owned
 
 ARMS = (
     "rag",
@@ -69,30 +69,44 @@ class Trial:
         self.output, self.arm, self.seed = output, arm, seed
         self.owner_change = owner_change
         output.mkdir(parents=True)
-        self.raw = (output / "events.jsonl").open("w")
-        self.owner, self.pool = Owner(seed), ReplayPool()
-        self.rng = random.Random(seed + 20_000)
-        self.memory = NativeMemory(binary, f"cell:{arm}:{seed}", 1)
-        self.anchor = None
-        self.h = [0.0] * WIDTH
-        self.counts = {
-            "online_updates": 0,
-            "rebuild_updates": 0,
-            "sleep_updates": 0,
-            "owner_checks": 0,
-            "retired_kernel_multiplications": 0,
-            "retired_ipc_wall_ns": 0,
-            "encoder_multiplications": 0,
-            "retired_native_calls": 0,
-            "recovery_checkpoint_bytes": 0,
-            "recovery_checkpoint_operations": 0,
-        }
-        self.summaries, self.recoveries, self.plasticity = {}, [], []
-        self.step = 0
-        self.peak_pool_bytes = 0
-        self.started = time.perf_counter_ns()
-        self.cpu_started = time.process_time_ns()
-        self.child_cpu_started = child_cpu_ns()
+        self.raw = self.memory = self.anchor = None
+        try:
+            self.raw = (output / "events.jsonl").open("w")
+            self.owner, self.pool = Owner(seed), ReplayPool()
+            self.rng = random.Random(seed + 20_000)
+            self.memory = NativeMemory(binary, f"cell:{arm}:{seed}", 1)
+            self.h = [0.0] * WIDTH
+            self.counts = {
+                "online_updates": 0,
+                "rebuild_updates": 0,
+                "sleep_updates": 0,
+                "owner_checks": 0,
+                "retired_kernel_multiplications": 0,
+                "retired_ipc_wall_ns": 0,
+                "encoder_multiplications": 0,
+                "retired_native_calls": 0,
+                "recovery_checkpoint_bytes": 0,
+                "recovery_checkpoint_operations": 0,
+            }
+            self.summaries, self.recoveries, self.plasticity = {}, [], []
+            self.step = 0
+            self.peak_pool_bytes = 0
+            self.started = time.perf_counter_ns()
+            self.cpu_started = time.process_time_ns()
+            self.child_cpu_started = child_cpu_ns()
+        except BaseException as error:
+            self.close(primary=error)
+            raise
+
+    def close(self, primary=None):
+        cleanup_owned(
+            (
+                resource.close
+                for resource in (self.memory, self.anchor, self.raw)
+                if resource is not None
+            ),
+            primary=primary,
+        )
 
     def log(self, event, **values):
         self.raw.write(
@@ -455,10 +469,7 @@ class Trial:
                 raise ValueError("common resource cap exceeded")
             return result
         finally:
-            self.memory.close()
-            if self.anchor is not None:
-                self.anchor.close()
-            self.raw.close()
+            self.close(primary=sys.exc_info()[1])
 
 
 def main():

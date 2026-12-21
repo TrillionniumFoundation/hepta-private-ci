@@ -1,0 +1,24 @@
+{
+  "schema": "b56-context-readset-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "files": [
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/src/aten.cpp",
+      "bytes": 3425,
+      "sha256": "f2c22befd99623c446bcd7c44bcaf62ff21f1c046fd2763b9a85e023bf7d20cd",
+      "git_blob": "18f21d425a4dd8812c2fdf784de18cd690c33dbf",
+      "normal_fullfetch": true,
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "extra_coverage_credit": 0,
+      "semantic_read_complete": true,
+      "read_range": [
+        1,
+        71
+      ],
+      "semantic_note_zh": "固定2664参数/8×2点的ATen inference-only实现，InferenceMode与单线程；projected/signal/result逐层finite检查，0/1/2/3状态经Rust包装消费，已排除仅凭Rust未复查logits而推定缺少finite门。C++桥有真实模型计算但禁用autograd，未给当前多模态全局NDU提供训练梯度。源码71行完整可见；表尾空行显示72为split尾空项不计源码行。"
+    }
+  ],
+  "additional_batch_coverage": 0,
+  "reason": "The original fixed fifty omitted the C++ callee; this context-only full read closes the finite-output and InferenceMode interpretation without silently widening the batch."
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "ROOT-f55-original-unittest-gate-request-v1",
+  "formatter_job_id": "1a299813f9a-d253-48a0",
+  "formatted_sources": [
+    {
+      "name": "native.py",
+      "bytes": 7791,
+      "sha256": "102914a707c514d184168da78ca0de49b2744a365eab5afbb78f94e74d8b31ca",
+      "git_blob": "9b38804e3b80485a7a32ab759e61ec7a3e0928a4",
+      "author_identical": true
+    },
+    {
+      "name": "run.py",
+      "bytes": 23168,
+      "sha256": "3500a1d55754d57ca17e80c46e2632dadec8ae434fdddba14207abf6728cf4f5",
+      "git_blob": "26262fa5bcb9e883b41180b6eb84029990445e88",
+      "author_identical": true
+    },
+    {
+      "name": "test_lifecycle.py",
+      "bytes": 14540,
+      "sha256": "5c8b07087b807cce0d2cde82326aa19ed48ff1e31ed17a4120a5dcf2579c3b0d",
+      "git_blob": "cf605d5eedd2ff3e4ec398211171b01a7ffb7808",
+      "author_identical": false
+    }
+  ],
+  "formatting_diff_git_blob": "6f2acfec5e0d42e8b7e0c2bac31998165dcee03f",
+  "ROOT_reviewed_all_five_layout_only_hunks": true,
+  "production_postimages_author_identical": true,
+  "declared_tests": 13,
+  "author_GATE": "10b29cf5985c55ef24cadfb7328a60bbb2d1149d",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/memory_cell_mem1",
+      "-p",
+      "test_lifecycle.py",
+      "-v"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-f55-mem1-lifecycle-v1/repo",
+    "env": {
+      "PATH": "/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/usr/local/bin:/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-f55-mem1-lifecycle-v1/tmp"
+    },
+    "timeout_seconds": 60,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "idempotency_key": "ndu-f55-mem1-thirteen-lifecycle-tests-v1"
+  }
+}

@@ -1,0 +1,1078 @@
+{
+  "schema": "b55.static-read-recovery.v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "scope_pin": "5dd5651c9bd70ad4ee27a182d8cb19c070c11d6d",
+  "notes": [
+    {
+      "path": "scripts/memory_cell_mem1/environment.py",
+      "bytes": 5054,
+      "sha256": "6d0460e0c7ea83a49d5ab260b12d2125675f5b441273b928a4b3ece14474f394",
+      "git_blob": "411a7f5cece0d9b58b9d19fcd788a0de61d8dc40",
+      "lines": 169,
+      "normal_fullfetch": true,
+      "source_origin": "B55_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b55r114",
+        "b55r115"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          169
+        ]
+      ],
+      "semantic_summary_zh": "明示 synthetic owner/evaluator：固定16维±0.25特征、8标签、A/B共24源与24条replay池；source版本/scope/live/replay/全局generation决定资格，规则更新撤销两项并隔离一项；uniform与四路memory-aware采样使用有界记录。",
+      "key_ranges": [
+        [
+          1,
+          9
+        ],
+        [
+          42,
+          102
+        ],
+        [
+          105,
+          136
+        ],
+        [
+          146,
+          169
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "数据入口是随机生成且固定的特征，不执行原始文字/音频/图像/视频encoder；Owner不是live CognitiveStore。资格判断和训练采样可作研究约束，不等于产品持续源服务或递归NDU最优控制。",
+      "limitations": [
+        "169行完整静态读；0随机/模型/环境运行。",
+        "commitment仅作普通内容身份；不提供独立现实来源或密码学结论。"
+      ],
+      "evidence_origin": "B55_new_visible_full_source"
+    },
+    {
+      "path": "scripts/memory_cell_mem1/native.py",
+      "bytes": 5391,
+      "sha256": "0a07d51e5b1fbb25e8f5c9acec3c8e7bc6b1818de1b07ada7f93f902b78164c3",
+      "git_blob": "fe58e9d8ffb27ead999e2555ed2e684ef19acf27",
+      "lines": 148,
+      "normal_fullfetch": true,
+      "source_origin": "B55_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b55r116"
+      ],
+      "read_ranges": [
+        [
+          1,
+          148
+        ]
+      ],
+      "semantic_summary_zh": "实际Rust fast-memory kernel的本地行协议客户端：new/predict/update/checkpoint/restore/reset；保存数值checkpoint字节与单独witness文件，退出旧PID后新进程restore；command十秒等待、close对本client worker有限terminate/kill并wait。",
+      "key_ranges": [
+        [
+          12,
+          62
+        ],
+        [
+          64,
+          94
+        ],
+        [
+          96,
+          126
+        ],
+        [
+          128,
+          148
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "clone/restart在新NativeMemory成功构造后执行restore及验收时没有异常guard；若后段抛Err，局部new worker未交付caller，也没有本方法close路径。须结合run消费者明确后续最小owner修复；不执行故障复现。"
+      ],
+      "product_chain_zh": "这是具体数值predict/update与完整checkpoint冷加载的研究客户端，非仅类型；feature由synthetic owner提供，未接原始encoder、四输出decoder或recursive NDU。独立witness是与checkpoint分开的保存文件，不外推外部source authority。",
+      "limitations": [
+        "148行完整静态读；0进程/本地文件/原生/模型调用。",
+        "close虽对正常timeout有有限退出序列，不声称任意OS错误/进程卡死都已终止。"
+      ],
+      "evidence_origin": "B55_new_visible_full_source"
+    },
+    {
+      "path": "scripts/memory_cell_mem1/run.py",
+      "bytes": 22748,
+      "sha256": "56fe3f7cfb195acf688079222d31f282f65df390020e05efa969774fd16c8445",
+      "git_blob": "5496ac8c66cf75673417e0c32d4db1e60262856a",
+      "lines": 582,
+      "normal_fullfetch": true,
+      "source_origin": "B55_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b55r117",
+        "b55r118",
+        "b55r119",
+        "b55r120"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          300
+        ],
+        [
+          301,
+          450
+        ],
+        [
+          451,
+          582
+        ]
+      ],
+      "semantic_summary_zh": "固定7臂 synthetic MEM-1：在线prequential→实际native update，128次有资格sleep replay，owner变化时reset/rebuild并拒旧checkpoint；每phase通过新PID native restart核预测与工作态一致，保留Python owner alive边界。记录资源/结果，但所有summary科学HOLD、production NoUpdate。",
+      "key_ranges": [
+        [
+          36,
+          51
+        ],
+        [
+          67,
+          142
+        ],
+        [
+          144,
+          234
+        ],
+        [
+          236,
+          307
+        ],
+        [
+          309,
+          461
+        ],
+        [
+          464,
+          582
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "F55-01消费者确认：recover的self.memory=old.restart及owner_change的self.anchor=self.memory.clone只在返回后交接；restore后段Err时run.finally只能看到旧memory/旧anchor，不能清掉尚未交付的新worker。",
+        "构造Trial时raw events文件在NativeMemory成功前打开，构造Err未进入run.finally；finally顺序close若前项抛错也会跳过其余关闭。此为研究driver的普通资源责任缺口，未运行复现。"
+      ],
+      "product_chain_zh": "确有Rust数值fast-state学习、predict、完整checkpoint写入和冷worker恢复；输入是synthetic16维特征，recurrent分支只是tanh工作态。sleep明确private fast-state candidate，shared slow-model评价/owner adoption未实现；没有原始媒体encoder、四输出decoder或recursive NDU。",
+      "limitations": [
+        "582行完整静态读；未运行参数更新、replay、随机流、进程或原资格负例。",
+        "同资源上限不等于总计算相等；容量是序列化payload/预留而非进程RSS；kernel乘法上限不含hash/IPC；原文全部限制保留。"
+      ],
+      "evidence_origin": "B55_new_visible_full_source"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/COGNITIVE_STORE.sql",
+      "bytes": 2846,
+      "sha256": "31bbc830d814865a63928c121b12ddaab798fc6ecbd80f9d815cf9f730cc9ac5",
+      "git_blob": "568d9069b9b8262b151616443fca4b7634c6baa1",
+      "lines": 56,
+      "normal_fullfetch": true,
+      "source_origin": "B55_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b55r121"
+      ],
+      "read_ranges": [
+        [
+          1,
+          56
+        ]
+      ],
+      "semantic_summary_zh": "明确是 qualification DDL，非已安装产品 schema/authority。frontier/event/current_record 定义每 scope 事件与当前修订外键；revocation、mutation、publication_intent 保存撤销、幂等 mutation receipt 与发布 disposition。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            7
+          ],
+          "meaning": "明示资格DDL与frontier"
+        },
+        {
+          "lines": [
+            8,
+            28
+          ],
+          "meaning": "事件修订与当前索引FK"
+        },
+        {
+          "lines": [
+            29,
+            56
+          ],
+          "meaning": "撤销、mutation与intent关联"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只提供 SQL 结构约束；无数据库 owner、encoder、数值权重或模型 forward 调用。",
+      "limitations": "仅静态全读；未执行DDL或回归；源码声明非产品安装，schema存在不等于消费链接通。",
+      "evidence_origin": "B55_new_visible_full_source"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "bytes": 21951,
+      "sha256": "627b29c681d86be058ea1b058466d260990cd029a4ed6cf1cfdeba4838e2098e",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "lines": 404,
+      "normal_fullfetch": true,
+      "source_origin": "B55_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b55r122",
+        "b55r123",
+        "b55r124",
+        "b55r125",
+        "b55r126",
+        "b55r110"
+      ],
+      "read_ranges": [
+        [
+          1,
+          70
+        ],
+        [
+          71,
+          140
+        ],
+        [
+          141,
+          150
+        ],
+        [
+          151,
+          220
+        ],
+        [
+          221,
+          290
+        ],
+        [
+          291,
+          404
+        ]
+      ],
+      "semantic_summary_zh": "有界资格 oracle 与文档/当前 native 符号绑定检查。含固定点重标度、2×2正定代数、centered regression、逐时 DR、阈值交集、拓扑/分区、handoff/rollback 与理想 cart；verify_bundle 强制所有部署/自主/独立验收声明 false，verify_repository 核注册路径、current symbols、NDU 文档实际 blob 和 HEAD 文档字节。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            7
+          ],
+          "meaning": "明确非生产认证/安装/物理证明"
+        },
+        {
+          "lines": [
+            55,
+            221
+          ],
+          "meaning": "有界oracle而非产品pipeline"
+        },
+        {
+          "lines": [
+            231,
+            291
+          ],
+          "meaning": "文档bundle与false声明"
+        },
+        {
+          "lines": [
+            299,
+            379
+          ],
+          "meaning": "current source绑定、canonical NDU文档字节门"
+        },
+        {
+          "lines": [
+            381,
+            404
+          ],
+          "meaning": "本地oracle/test CLI及边界报告"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "NDU 在此仅被 canonical ALGORITHM_SPECS 文档 blob 精确绑定；无 encoder 调用、数值 checkpoint 加载、真实 forward 或训练更新。native source exports/当前 HEAD 相等仍不证明已执行消费者。",
+      "limitations": "仅静态源审阅；未运行 oracle/Git subprocess/测试；未读取的 native_source_bindings 实现不能借此声称全库真实性已验证。",
+      "evidence_origin": "B55_new_visible_full_source"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/implementation_contract_tests_bindings.py",
+      "bytes": 4335,
+      "sha256": "64d1129b6720c5d8069d79f64935752bcad4f94f4361fbad8e71f832e108695c",
+      "git_blob": "2c5b6f65a5512d45adffa3714cde52dfed2e0117",
+      "lines": 119,
+      "normal_fullfetch": true,
+      "source_origin": "B55_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b55r105"
+      ],
+      "read_ranges": [
+        [
+          1,
+          119
+        ]
+      ],
+      "semantic_summary_zh": "用临时真实 Git checkout 检验当前 native source observation 随提交更新且保留 historicalBlobSha；未提交/staged 源、只剩注释/字符串的导出、错误 owner 与未提交 registry 均拒绝归因当前HEAD。",
+      "key_ranges": [
+        {
+          "lines": [
+            12,
+            60
+          ],
+          "meaning": "测试Git fixture和observe入口"
+        },
+        {
+          "lines": [
+            62,
+            88
+          ],
+          "meaning": "版本更新与产品执行false"
+        },
+        {
+          "lines": [
+            90,
+            119
+          ],
+          "meaning": "绑定与owner正常一致性回归"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只测源码归属/版本观察；创建了普通演示 Rust 文本但没有编译或调用真实模型。",
+      "limitations": "全文件静态读；0运行；已有测试定义不计实际测试通过。",
+      "evidence_origin": "B55_new_visible_full_source"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/implementation_contract_tests_core.py",
+      "bytes": 7706,
+      "sha256": "c4da95219a196553671644e605c46ed7ca6b881dbbed763aa12539e84a8860cd",
+      "git_blob": "634ae3a6574919e12798a7bda3d6b943b01b7440",
+      "lines": 125,
+      "normal_fullfetch": true,
+      "source_origin": "B55_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b55r106"
+      ],
+      "read_ranges": [
+        [
+          1,
+          125
+        ]
+      ],
+      "semantic_summary_zh": "资格 oracle 普通回归覆盖 signed ties-even/截零/整数范围、sequence错误前不变、centered/correlated代数、ESS/阈值/DR，以及40模块/7Lane-A source观察绑定。拓扑、partition、handoff各phase、rollback delta与最终payload/epoch拒绝条件都只调用有界reference函数。",
+      "key_ranges": [
+        {
+          "lines": [
+            10,
+            57
+          ],
+          "meaning": "数值资格oracle"
+        },
+        {
+          "lines": [
+            59,
+            89
+          ],
+          "meaning": "source current checkout且consumer/product false"
+        },
+        {
+          "lines": [
+            91,
+            125
+          ],
+          "meaning": "状态与合同普通回归"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "native mapping 自身仍断言 consumerCallsitesProved=false、productExecutionProved=false；没有当前四输出模型的 forward/训练调用。",
+      "limitations": "未执行Python/unittest；测试定义不能当已通过或生产行为证明。",
+      "evidence_origin": "B55_new_visible_full_source"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/implementation_contract_tests_system.py",
+      "bytes": 6128,
+      "sha256": "4f76e04ae481ad6a4034a00a1b11c990061f748db663951effbf1429598ceb05",
+      "git_blob": "ecb5ead0176d83bc1be22059f71420270b5864c2",
+      "lines": 100,
+      "normal_fullfetch": true,
+      "source_origin": "B55_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b55r107"
+      ],
+      "read_ranges": [
+        [
+          1,
+          100
+        ]
+      ],
+      "semantic_summary_zh": "调度响应时间与理想cart Fraction轨迹/制动参考测试；临时SQLite加载qualification DDL，核事务回滚/重开、FK、修订/整数/intent约束、撤销overlay、两个writer互斥，以及普通子进程提交前后退出的durability。",
+      "key_ranges": [
+        {
+          "lines": [
+            12,
+            43
+          ],
+          "meaning": "理想控制器/制动profile"
+        },
+        {
+          "lines": [
+            45,
+            92
+          ],
+          "meaning": "临时SQLite结构与事务"
+        },
+        {
+          "lines": [
+            93,
+            100
+          ],
+          "meaning": "提交前后退出fixture"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "临时SQLite fixture，不是live CognitiveStore产品owner或模型 checkpoint；cart ideal simulator不证明物理设备动作。",
+      "limitations": "全源静态读；没有运行SQLite或子进程，无故障复现。",
+      "evidence_origin": "B55_new_visible_full_source"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/test_implementation_contracts.py",
+      "bytes": 324,
+      "sha256": "24f874d2efa66b00726d7afe27e582c78ca61a6c8f4b6dbe940edfd6749c2d83",
+      "git_blob": "f9b6225a24086f9be98cb6641d6c1edec01a0032",
+      "lines": 8,
+      "normal_fullfetch": true,
+      "source_origin": "B55_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b55r111"
+      ],
+      "read_ranges": [
+        [
+          1,
+          8
+        ]
+      ],
+      "semantic_summary_zh": "聚合core/system/bindings三个资格测试模块，直接执行时调用 unittest.main。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            8
+          ],
+          "meaning": "单一资格测试入口"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "入口只接资格suite，无模型、encoder或生产service执行。",
+      "limitations": "仅静态读；未 import 测试模块或运行unittest。",
+      "evidence_origin": "B55_new_visible_full_source"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/test_lane_a_foundation.py",
+      "bytes": 11603,
+      "sha256": "9ae93176429100f8a53f0bb90ff532e33ef8e0d3ccc6a42a74cd6962031f860f",
+      "git_blob": "29a553f2bcdc90738c327be5e160e772ba42248a",
+      "lines": 269,
+      "normal_fullfetch": true,
+      "source_origin": "B55_normal_Git_fullfetch_not_semantic_read",
+      "class": "original_classifier_pending",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": true,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b55r112",
+        "b55r113"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          269
+        ]
+      ],
+      "semantic_summary_zh": "闭世界7个Lane-A模块真值与能力映射普通测试，区分current/target与external acceptance；验证source receipt/HEAD/blob与原historical provenance。operations/证据恢复若干门仅assertIn source片段，不执行对应Rust实现。",
+      "key_ranges": [
+        {
+          "lines": [
+            12,
+            58
+          ],
+          "meaning": "动态加载verify脚本及closed-world能力映射"
+        },
+        {
+          "lines": [
+            64,
+            125
+          ],
+          "meaning": "不允许未实现durability/生产caller/自授验收"
+        },
+        {
+          "lines": [
+            130,
+            149
+          ],
+          "meaning": "source_and_test_anchored仍partial且外验not_claimed"
+        },
+        {
+          "lines": [
+            151,
+            200
+          ],
+          "meaning": "source text存在性门"
+        },
+        {
+          "lines": [
+            202,
+            265
+          ],
+          "meaning": "registry非授权与当前blob观测"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "normal source/test binding 的分类检查，不执行 operations、Hepta neuron或当前小模型；text substring 门不能当真实恢复/forward调用已测试。",
+      "limitations": "未动态import/运行验证器；原future import只读不新增；完整源中普通文件摘要仅用于身份完整性。",
+      "evidence_origin": "B55_new_visible_full_source"
+    }
+  ],
+  "reads": [
+    {
+      "planned_id": "b55r114",
+      "path": "scripts/memory_cell_mem1/environment.py",
+      "git_blob": "411a7f5cece0d9b58b9d19fcd788a0de61d8dc40",
+      "start_line": 1,
+      "end_line": 150,
+      "range_bytes": 4481,
+      "range_sha256": "fabfed33634debaa98a82f073812d8b9215aeb73dcbe7f42200536c80879b4e0",
+      "id": "b55r114",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r115",
+      "path": "scripts/memory_cell_mem1/environment.py",
+      "git_blob": "411a7f5cece0d9b58b9d19fcd788a0de61d8dc40",
+      "start_line": 151,
+      "end_line": 169,
+      "range_bytes": 573,
+      "range_sha256": "fd22ef06cb93c67f0f2751c4c9c3655ce5f2d6a1282d8ad96ae9836a087e6f62",
+      "id": "b55r115",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r116",
+      "path": "scripts/memory_cell_mem1/native.py",
+      "git_blob": "fe58e9d8ffb27ead999e2555ed2e684ef19acf27",
+      "start_line": 1,
+      "end_line": 148,
+      "range_bytes": 5391,
+      "range_sha256": "0a07d51e5b1fbb25e8f5c9acec3c8e7bc6b1818de1b07ada7f93f902b78164c3",
+      "id": "b55r116",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r117",
+      "path": "scripts/memory_cell_mem1/run.py",
+      "git_blob": "5496ac8c66cf75673417e0c32d4db1e60262856a",
+      "start_line": 1,
+      "end_line": 150,
+      "range_bytes": 4435,
+      "range_sha256": "6b67a9b33343b4d1ee8462db74cc717d666f1f2d4d28fc711873b99c5972049f",
+      "id": "b55r117",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r118",
+      "path": "scripts/memory_cell_mem1/run.py",
+      "git_blob": "5496ac8c66cf75673417e0c32d4db1e60262856a",
+      "start_line": 151,
+      "end_line": 300,
+      "range_bytes": 6393,
+      "range_sha256": "5171086733eb003065c6f87c8808d0ddb20a633c4aaba9004f29ad1c7bd94185",
+      "id": "b55r118",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r119",
+      "path": "scripts/memory_cell_mem1/run.py",
+      "git_blob": "5496ac8c66cf75673417e0c32d4db1e60262856a",
+      "start_line": 301,
+      "end_line": 450,
+      "range_bytes": 6765,
+      "range_sha256": "e220c82cc32e9b3a738cbcc0e9a66e41641f32b332026ded2762693954f35290",
+      "id": "b55r119",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r120",
+      "path": "scripts/memory_cell_mem1/run.py",
+      "git_blob": "5496ac8c66cf75673417e0c32d4db1e60262856a",
+      "start_line": 451,
+      "end_line": 582,
+      "range_bytes": 5155,
+      "range_sha256": "2b6cd41af8078f43c2cad74431bd061aba79487d2aa814bf19324c94175bf907",
+      "id": "b55r120",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r104",
+      "path": "qualification/module-execution-dossiers/COGNITIVE_STORE.sql",
+      "git_blob": "568d9069b9b8262b151616443fca4b7634c6baa1",
+      "start_line": 1,
+      "end_line": 56,
+      "range_bytes": 2846,
+      "range_sha256": "31bbc830d814865a63928c121b12ddaab798fc6ecbd80f9d815cf9f730cc9ac5",
+      "id": "b55r104",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": false,
+      "read_credit": 0,
+      "rejection_reason": "Actual tool output: Output exceeded the available model context and was truncated; no visible source from this call credited.",
+      "replacement_ids": [
+        "b55r121"
+      ]
+    },
+    {
+      "planned_id": "b55r108",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "start_line": 1,
+      "end_line": 150,
+      "range_bytes": 6304,
+      "range_sha256": "40095b560fa821663f463c12897d7ec8f2fbbdcacd1419c13cb1610a879cdb6d",
+      "id": "b55r108",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": false,
+      "read_credit": 0,
+      "rejection_reason": "Actual tool output: Output exceeded the available model context and was truncated; no visible source from this call credited.",
+      "replacement_ids": [
+        "b55r122",
+        "b55r123",
+        "b55r124"
+      ]
+    },
+    {
+      "planned_id": "b55r109",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "start_line": 151,
+      "end_line": 290,
+      "range_bytes": 7979,
+      "range_sha256": "350fa8cb1d6c694f6cfcec0ec87a10f4a5217dca4d16f44bfeb576ac1fd315d1",
+      "id": "b55r109",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": false,
+      "read_credit": 0,
+      "rejection_reason": "Actual tool output: Output exceeded the available model context and was truncated; no visible source from this call credited.",
+      "replacement_ids": [
+        "b55r125",
+        "b55r126"
+      ]
+    },
+    {
+      "planned_id": "b55r121",
+      "path": "qualification/module-execution-dossiers/COGNITIVE_STORE.sql",
+      "git_blob": "568d9069b9b8262b151616443fca4b7634c6baa1",
+      "start_line": 1,
+      "end_line": 56,
+      "range_bytes": 2846,
+      "range_sha256": "31bbc830d814865a63928c121b12ddaab798fc6ecbd80f9d815cf9f730cc9ac5",
+      "replaces_rejected": "b55r104",
+      "id": "b55r121",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r122",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "start_line": 1,
+      "end_line": 70,
+      "range_bytes": 2676,
+      "range_sha256": "522f6628b4d0b4a3359de68fe6c3b5e9441d922194515565117e51f8a00de686",
+      "replaces_rejected": "b55r108",
+      "id": "b55r122",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r123",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "start_line": 71,
+      "end_line": 140,
+      "range_bytes": 3200,
+      "range_sha256": "6c02a643738913202e936ba2144ff3e2d32f7e309f5b9314741d2ca053572097",
+      "replaces_rejected": "b55r108",
+      "id": "b55r123",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r124",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "start_line": 141,
+      "end_line": 150,
+      "range_bytes": 428,
+      "range_sha256": "c4029f34832cae673da2aeca8f296df2411090fa953161fc93ec39fe38f164e4",
+      "replaces_rejected": "b55r108",
+      "id": "b55r124",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r125",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "start_line": 151,
+      "end_line": 220,
+      "range_bytes": 3523,
+      "range_sha256": "1c76b54b5c16df19e444a3095b9f2ec26953722d233e0657f1eaa626ff582eb5",
+      "replaces_rejected": "b55r109",
+      "id": "b55r125",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r126",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "start_line": 221,
+      "end_line": 290,
+      "range_bytes": 4456,
+      "range_sha256": "3e8a6422fdb856e2a4fd21cb9a8b17183a16e20644cf40d37a4f44374166b145",
+      "replaces_rejected": "b55r109",
+      "id": "b55r126",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r110",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "start_line": 291,
+      "end_line": 404,
+      "range_bytes": 7668,
+      "range_sha256": "d30776845eb4531c0acaaf9a57da7ca52fe14821590eefc6de391c341a4c398d",
+      "id": "b55r110",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r105",
+      "path": "qualification/module-execution-dossiers/implementation_contract_tests_bindings.py",
+      "git_blob": "2c5b6f65a5512d45adffa3714cde52dfed2e0117",
+      "start_line": 1,
+      "end_line": 119,
+      "range_bytes": 4335,
+      "range_sha256": "64d1129b6720c5d8069d79f64935752bcad4f94f4361fbad8e71f832e108695c",
+      "id": "b55r105",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r106",
+      "path": "qualification/module-execution-dossiers/implementation_contract_tests_core.py",
+      "git_blob": "634ae3a6574919e12798a7bda3d6b943b01b7440",
+      "start_line": 1,
+      "end_line": 125,
+      "range_bytes": 7706,
+      "range_sha256": "c4da95219a196553671644e605c46ed7ca6b881dbbed763aa12539e84a8860cd",
+      "id": "b55r106",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r107",
+      "path": "qualification/module-execution-dossiers/implementation_contract_tests_system.py",
+      "git_blob": "ecb5ead0176d83bc1be22059f71420270b5864c2",
+      "start_line": 1,
+      "end_line": 100,
+      "range_bytes": 6128,
+      "range_sha256": "4f76e04ae481ad6a4034a00a1b11c990061f748db663951effbf1429598ceb05",
+      "id": "b55r107",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r111",
+      "path": "qualification/module-execution-dossiers/test_implementation_contracts.py",
+      "git_blob": "f9b6225a24086f9be98cb6641d6c1edec01a0032",
+      "start_line": 1,
+      "end_line": 8,
+      "range_bytes": 324,
+      "range_sha256": "24f874d2efa66b00726d7afe27e582c78ca61a6c8f4b6dbe940edfd6749c2d83",
+      "id": "b55r111",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r112",
+      "path": "qualification/module-execution-dossiers/test_lane_a_foundation.py",
+      "git_blob": "29a553f2bcdc90738c327be5e160e772ba42248a",
+      "start_line": 1,
+      "end_line": 150,
+      "range_bytes": 6464,
+      "range_sha256": "5e8a1f37db2ffd51a5771a59fa8893cc79e4597c9e964171e627188b2e5c5def",
+      "id": "b55r112",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b55r113",
+      "path": "qualification/module-execution-dossiers/test_lane_a_foundation.py",
+      "git_blob": "29a553f2bcdc90738c327be5e160e772ba42248a",
+      "start_line": 151,
+      "end_line": 269,
+      "range_bytes": 5139,
+      "range_sha256": "77b4215def0281add981bb109282fe007e2957a21bcf6250b7a6f6165f6b46d7",
+      "id": "b55r113",
+      "evidence_origin": "normal_visible_full_source_display_B55",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    }
+  ],
+  "plan_addenda": [
+    {
+      "planned_id": "b55r121",
+      "path": "qualification/module-execution-dossiers/COGNITIVE_STORE.sql",
+      "git_blob": "568d9069b9b8262b151616443fca4b7634c6baa1",
+      "start_line": 1,
+      "end_line": 56,
+      "range_bytes": 2846,
+      "range_sha256": "31bbc830d814865a63928c121b12ddaab798fc6ecbd80f9d815cf9f730cc9ac5",
+      "replaces_rejected": "b55r104"
+    },
+    {
+      "planned_id": "b55r122",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "start_line": 1,
+      "end_line": 70,
+      "range_bytes": 2676,
+      "range_sha256": "522f6628b4d0b4a3359de68fe6c3b5e9441d922194515565117e51f8a00de686",
+      "replaces_rejected": "b55r108"
+    },
+    {
+      "planned_id": "b55r123",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "start_line": 71,
+      "end_line": 140,
+      "range_bytes": 3200,
+      "range_sha256": "6c02a643738913202e936ba2144ff3e2d32f7e309f5b9314741d2ca053572097",
+      "replaces_rejected": "b55r108"
+    },
+    {
+      "planned_id": "b55r124",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "start_line": 141,
+      "end_line": 150,
+      "range_bytes": 428,
+      "range_sha256": "c4029f34832cae673da2aeca8f296df2411090fa953161fc93ec39fe38f164e4",
+      "replaces_rejected": "b55r108"
+    },
+    {
+      "planned_id": "b55r125",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "start_line": 151,
+      "end_line": 220,
+      "range_bytes": 3523,
+      "range_sha256": "1c76b54b5c16df19e444a3095b9f2ec26953722d233e0657f1eaa626ff582eb5",
+      "replaces_rejected": "b55r109"
+    },
+    {
+      "planned_id": "b55r126",
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+      "start_line": 221,
+      "end_line": 290,
+      "range_bytes": 4456,
+      "range_sha256": "3e8a6422fdb856e2a4fd21cb9a8b17183a16e20644cf40d37a4f44374166b145",
+      "replaces_rejected": "b55r109"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F55-01",
+      "kind": "unpublished_native_worker_owner",
+      "paths": [
+        "scripts/memory_cell_mem1/native.py",
+        "scripts/memory_cell_mem1/run.py"
+      ],
+      "ranges": {
+        "native.py": [
+          [
+            96,
+            126
+          ]
+        ],
+        "run.py": [
+          [
+            300,
+            300
+          ],
+          [
+            309,
+            345
+          ],
+          [
+            347,
+            355
+          ],
+          [
+            457,
+            461
+          ]
+        ]
+      },
+      "summary": "clone/restart create a real owned worker then restore/validate before return; exceptional completion leaves new worker outside caller fields and outside caller finally cleanup.",
+      "minimal_direction": "Give the newly created client a local cleanup owner until successful return; preserve original failure and bounded close/UNKNOWN observation. Do not change science menu,10s command or original close budgets.",
+      "executed": false,
+      "postimage_created": false
+    },
+    {
+      "id": "F55-02",
+      "kind": "trial_initialization_and_cleanup_ownership",
+      "paths": [
+        "scripts/memory_cell_mem1/run.py"
+      ],
+      "ranges": [
+        [
+          67,
+          96
+        ],
+        [
+          457,
+          461
+        ],
+        [
+          545,
+          560
+        ]
+      ],
+      "summary": "Events file acquired before NativeMemory startup; Trial constructor error precedes run finally, and sequential finally closes can leave later resources unattempted when earlier close raises.",
+      "minimal_direction": "Acquire under local ownership before object publication and attempt independent owned resource cleanup without suppressing original scientific failure; normal controlled lifetime regression, no new model run implied.",
+      "executed": false,
+      "postimage_created": false
+    }
+  ],
+  "formal_coverage": {
+    "fixed": 1793,
+    "dd25": 1795
+  },
+  "local_exact": false,
+  "project_executions": 0,
+  "H_calls": 0,
+  "ref_writes": 0
+}

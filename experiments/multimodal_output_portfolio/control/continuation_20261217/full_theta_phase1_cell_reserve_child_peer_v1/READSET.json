@@ -1,0 +1,130 @@
+{
+  "schema": "independent_cell_reserve_child_readset.v1",
+  "reviewer": "/root/torch_finalize_v3",
+  "author": "/root/ndu_phase2_v3",
+  "verdict": "NO_NEW_BLOCKING_STATIC_DEFECT_IN_REVIEWED_CHILD_AND_ADAPTER",
+  "scope": "New child full source; old complete relevant diff/context; parent data adapter full source. Final coordinator and executable contracts are not admitted by this review.",
+  "reads": [
+    {
+      "role": "new_child",
+      "bytes": 60907,
+      "sha256": "236090f56d2d1070632977fb2cb60a5b84a54c698dc2ca567dc6454a94f39de3",
+      "git_blob": "8de2f4addd3e0342848b913ef99b47405f63af24",
+      "content_lines": 1069,
+      "read_scope": "complete 1-1069"
+    },
+    {
+      "role": "exact_old_child",
+      "bytes": 43064,
+      "sha256": "639573f2eb9421815589eab0ad3084968b52b244e22f9081846b8922ba415a43",
+      "git_blob": "5cd04179a29b7c4705a0ef88f8a9cde17f79b1ee",
+      "content_lines": 782,
+      "read_scope": "complete relevant changes and original resource/numerical-return/cleanup contexts; no claim of new full-old-source reading",
+      "additional_context_lines": [
+        [
+          181,
+          273
+        ],
+        [
+          473,
+          558
+        ]
+      ]
+    },
+    {
+      "role": "author_delta_json",
+      "bytes": 43131,
+      "sha256": "34e42d1408882121c5f31b3d82578ee2fd2c7e296040e935fc80f22e1f3bbb99",
+      "git_blob": "0fe7674f33767632c2e1d61109c09d38244c6e78",
+      "read_scope": "schema and all 48 replacement spans independently reconstructed both ways; semantic changes read through complete independent unified diff"
+    },
+    {
+      "role": "parent_data_adapter",
+      "bytes": 13008,
+      "sha256": "cb7679b4285bbed2eaa527d24eb687d43776c6bf7b65980a4d2b40799929cfda",
+      "git_blob": "f0ef5dfaac76b18472fa6b86125ea5696287e7f2",
+      "content_lines": 216,
+      "read_scope": "complete 1-216"
+    },
+    {
+      "role": "reused_exact_cell_component",
+      "bytes": 19686,
+      "sha256": "13621e01c4518bc41ead740034d6c8bc66d8b04279ee1af2a5ac9f31083eab1b",
+      "git_blob": "9ff310b3cf0dd3a0c455da457033acccab3f5f73",
+      "read_scope": "earlier full 366-line review retained; referenced functions checked against current adapter use",
+      "prior_peer_delivery": "89bc408b2e1dbde3e023bfff4811fc888fbbd324"
+    },
+    {
+      "role": "reused_component_theory",
+      "bytes": 18622,
+      "sha256": "89a72396ff98846141e584759ffbfd68593585bae3ad6394a19f45e82463bfa1",
+      "git_blob": "b14491c46ff1df86a394876b98c8898a3134420d",
+      "read_scope": "earlier full 183-line reading retained",
+      "prior_peer_delivery": "89bc408b2e1dbde3e023bfff4811fc888fbbd324"
+    }
+  ],
+  "comparisons": {
+    "independent_unified_delta": {
+      "hunks": 19,
+      "added": 416,
+      "deleted": 129,
+      "bytes": 45103,
+      "sha256": "ca25f090f38eb347e72e6322aebead97e4c4fb4367e249f716d7a0ece7eb1df6",
+      "git_blob": "f0f216d82388369a5ac9b2ab869fe1c3dd51d3f4",
+      "semantic_read_segments": [
+        [
+          1,
+          155
+        ],
+        [
+          156,
+          305
+        ],
+        [
+          306,
+          450
+        ],
+        [
+          451,
+          595
+        ],
+        [
+          596,
+          736
+        ]
+      ],
+      "forward_and_reverse_complete_equal": true
+    },
+    "author_delta": {
+      "hunks": 48,
+      "forward_and_reverse_complete_equal": true
+    },
+    "temporary_display_truncation": "Full diff output was truncated; all segments were subsequently read without using that output as complete-read credit."
+  },
+  "verification_kind": "ordinary text/JSON/hashes only",
+  "execution": {
+    "candidate_source": 0,
+    "Python_import": 0,
+    "AST": 0,
+    "compile": 0,
+    "model": 0,
+    "VJP": 0,
+    "solver": 0,
+    "scientific_receiver": 0,
+    "H": 0,
+    "project_tests": 0,
+    "git_ref_updates": 0,
+    "worktree_edits": 0
+  },
+  "unreviewed_or_unproved": [
+    "Final coordinator and complete actual INPUT/PROCESS/cumulative cgroup parent checks.",
+    "Runtime success, timings, actual serialized Fraction output sizes, solver iterations or quality feasibility.",
+    "Origin/correctness of supplied fresh VJP, Gram, K and basis norm.",
+    "Uniform future quality remainder bounds or genuine fixed-cell invariance of actual F32 endpoints."
+  ],
+  "storage": {
+    "mode": "immutable Git objects only",
+    "local_materialization": false,
+    "ref_reachability_not_asserted": true
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "ROOT-f49-v8-complete-source-read-budget-revision-v1",
+  "old_source": "c3a1e23e5622079a5f220d7d89aa17a9c63d05df",
+  "new_source": {
+    "bytes": 12044,
+    "sha256": "8795a883422ab7d36a9568efeb40fc4adf92dd15e89ef03351ca026836d41084",
+    "git_blob": "3dc7b8873cb1b53a6a6b557be00bfb9a0dd2e128"
+  },
+  "namespace_literal_changes": 5,
+  "complete_git_status_line": {
+    "before": "r=subprocess.run([\"/usr/bin/git\",\"-C\",str(repo),\"status\",\"--porcelain=v1\",\"-z\",\"--untracked-files=all\"],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)",
+    "after": "r=subprocess.run([\"/usr/bin/git\",\"-C\",str(repo),\"status\",\"--porcelain=v1\",\"-z\",\"--untracked-files=all\"],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=120)"
+  },
+  "inserted_preflight_block": " diagnostic=spec[\"source_read_diagnostic\"]\n for role in (\"failed_result\",\"failed_terminal\",\"diagnostic_terminal\",\"diagnostic_stdout\"):\n  pin=diagnostic[role];actual=pin_file(pathlib.Path(pin[\"path\"]))\n  assert (actual[\"bytes\"],actual[\"sha256\"])==(pin[\"bytes\"],pin[\"sha256\"]),role\n failed=json.loads(pathlib.Path(diagnostic[\"failed_result\"][\"path\"]).read_text())\n assert failed[\"normal\"] is False and failed[\"exit\"]==1 and failed[\"records\"]==[] and failed[\"artifacts\"]=={} and failed[\"test_suite_executed\"] is False\n assert failed[\"error\"][\"type\"]==\"TimeoutExpired\" and \"'status'\" in failed[\"error\"][\"message\"] and \"30 seconds\" in failed[\"error\"][\"message\"]\n for role,job,exit_code in ((\"failed_terminal\",\"1a299701ddb-d253-472b\",1),(\"diagnostic_terminal\",\"1a299814cfc-d253-48a2\",0)):\n  terminal=json.loads(pathlib.Path(diagnostic[role][\"path\"]).read_text())\n  assert terminal[\"job_id\"]==job and terminal[\"exit_code\"]==exit_code and terminal[\"output_complete\"] is True and terminal[\"output_durable\"] is True and terminal[\"cancelled\"] is False and terminal[\"timed_out\"] is False\n status_rows=[v.decode() for v in pathlib.Path(diagnostic[\"diagnostic_stdout\"][\"path\"]).read_bytes().split(b\"\\0\") if v]\n assert {v[3:] for v in status_rows}=={v[\"path\"] for v in spec[\"pins\"]}\n assert diagnostic[\"new_source_status_timeout_seconds\"]==120 and diagnostic[\"fresh_before_and_after_source_gate_required\"] is True\n with (out/\"SOURCE_READ_DIAGNOSTIC.json\").open(\"x\") as f:json.dump({\"verified\":diagnostic,\"prior_complete_paths\":len(status_rows),\"fresh_source_gate_follows\":True},f,sort_keys=True)\n",
+  "all_other_source_text_identical": true,
+  "source_read_diagnostic": {
+    "failed_result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f49_native_dependency_build_v7/RESULT.json",
+      "bytes": 9769,
+      "sha256": "a5a84b6d36ebbc1a9f8b1d7acb4a9a2c33e30eae6487fce348d975ccbab108fa",
+      "git_blob": "eeb94791840d440791fc1211e61d811fce6fb7bd"
+    },
+    "failed_terminal": {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a299701ddb-d253-472b/exit.json",
+      "bytes": 500,
+      "sha256": "9ad7e1bccdb0bb3a60c3444e8cc875ad5ee1ce043e2f4e558884b66d721472a9",
+      "git_blob": "1ca2f9348b5e8b24ce6ccdbc7ff1b1ea4a5edd7b"
+    },
+    "diagnostic_terminal": {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a299814cfc-d253-48a2/exit.json",
+      "bytes": 500,
+      "sha256": "254a2e3cd101387e4239464f52296746b0e62cc58a2cf9247c4208a2a8104d53",
+      "git_blob": "a2514db6e55b2d0b432ad623aa03b856f5e9cbdd"
+    },
+    "diagnostic_stdout": {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a299814cfc-d253-48a2/stdout.log",
+      "bytes": 1311,
+      "sha256": "2b5208f5a85cdcb468f014896a16f9ca5d1bf74d66158c78c3b3e00327551072",
+      "git_blob": "87328a2e4ea5c5c04b9deb28ed9d0574f8c09098"
+    },
+    "observed_duration_including_launch_seconds": 56.658,
+    "original_source_status_timeout_seconds": 30,
+    "new_source_status_timeout_seconds": 120,
+    "complete_source_status_required": true,
+    "fresh_before_and_after_source_gate_required": true
+  },
+  "resource_revision": {
+    "V7_revision": {
+      "CARGO_BUILD_JOBS": {
+        "before": "1",
+        "after": "2"
+      },
+      "memory_max_bytes": {
+        "before": 12884901888,
+        "after": 17179869184
+      },
+      "cpu_quota_percent": 400,
+      "nice": 15,
+      "timeout_seconds": 7200,
+      "scientific_budget_changed": false,
+      "test_menu_changed": false,
+      "reason": "The ROG alternative staged a local clone but its canonical GitHub fetch timed out after 240 s. Desktop has an existing exact 27-source worktree and V8 pair; last observed MemAvailable 49897576 kB. Two build jobs and 16 GiB cgroup explicitly replace the one-job/12-GiB envelope; no reuse of missing target or cancelled artifacts."
+    },
+    "V8_change": {
+      "complete_git_status_timeout_seconds": {
+        "before": 30,
+        "after": 120
+      },
+      "CARGO_BUILD_JOBS": "2",
+      "memory_max_bytes": 17179869184,
+      "cpu_quota_percent": 400,
+      "nice": 15,
+      "outer_timeout_seconds": 7200,
+      "internal_build_deadline_seconds": 6900,
+      "reason": "The actual complete read-only diagnostic took 56.658 seconds including launch and returned the original exact 27 changed paths. No source, build-menu, test-selection, test-timeout, or acceptance check is removed.",
+      "new_target": "f49_native_build_cache_v8",
+      "previous_V7_zero_build_failure_preserved": true
+    }
+  },
+  "namespace_exact_literal_changes": [
+    {
+      "before": "f49_native_dependency_build_v7",
+      "after": "f49_native_dependency_build_v8"
+    },
+    {
+      "before": "f49-native-build-recovery-preflight-v7",
+      "after": "f49-native-build-recovery-preflight-v8"
+    },
+    {
+      "before": "f49_native_build_cache_v7",
+      "after": "f49_native_build_cache_v8"
+    },
+    {
+      "before": "f49-native-dependency-build-start-v7",
+      "after": "f49-native-dependency-build-start-v8"
+    },
+    {
+      "before": "f49-native-dependency-build-result-v7",
+      "after": "f49-native-dependency-build-result-v8"
+    }
+  ],
+  "reverse_full_source_equal": true,
+  "metadata_history": "Initial receiver reverse-check incorrectly changed pre-existing v8_pair using a global v8→v7 replacement; it failed before any candidate source was published or executed. Exact five namespace reversals now reproduce complete V7 source; candidate forward transformation is unchanged."
+}

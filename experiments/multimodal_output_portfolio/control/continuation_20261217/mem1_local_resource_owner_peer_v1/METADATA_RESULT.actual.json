@@ -1,0 +1,53 @@
+{
+  "schema": "f55-independent-peer-metadata-v1",
+  "status": "NORMAL",
+  "checks": 2067,
+  "source_fixed": true,
+  "payload_count": 14,
+  "payload_bytes": 178864,
+  "patch": [
+    {
+      "path": "scripts/memory_cell_mem1/native.py",
+      "hunks": 4,
+      "added": 98,
+      "deleted": 38,
+      "forward_and_reverse_exact": true
+    },
+    {
+      "path": "scripts/memory_cell_mem1/run.py",
+      "hunks": 3,
+      "added": 40,
+      "deleted": 29,
+      "forward_and_reverse_exact": true
+    },
+    {
+      "path": "scripts/memory_cell_mem1/test_lifecycle.py",
+      "hunks": 1,
+      "added": 328,
+      "deleted": 0,
+      "forward_and_reverse_exact": true
+    }
+  ],
+  "test_names": [
+    "test_clone_transfers_after_restore_and_close_is_idempotent",
+    "test_clone_restore_error_closes_only_the_new_client",
+    "test_restart_transfers_the_new_client_after_the_existing_checks",
+    "test_restart_validation_error_closes_the_untransferred_client",
+    "test_restart_read_error_keeps_the_original_error_and_closes_new_client",
+    "test_spawn_error_closes_the_already_owned_stderr_file",
+    "test_reader_start_error_closes_process_and_files_without_joining_unstarted",
+    "test_close_preserves_the_existing_bounded_escalation",
+    "test_close_attempts_remaining_files_and_repeats_failure_without_retry",
+    "test_native_construction_error_closes_events",
+    "test_body_and_all_cleanup_errors_are_retained",
+    "test_cancellation_stays_cancellation_after_all_cleanup_attempts",
+    "test_successful_construction_transfers_resources_to_trial_cleanup"
+  ],
+  "project_execution": 0,
+  "tests": 0,
+  "H": 0,
+  "AST_import": 0,
+  "science": 0,
+  "refs": 0,
+  "scope": "Independent ordinary text identity, patch roundtrip and unchanged-source relations; not runtime test evidence."
+}

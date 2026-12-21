@@ -1,0 +1,279 @@
+{
+  "schema": "hepta-next-fixed-scope-batch55-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "status": "planned_unread_not_credit",
+  "previous_paths_after_batch54_candidate": 2693,
+  "previous_paths_formally_root_accepted": 1793,
+  "file_count": 50,
+  "total_bytes": 510585,
+  "priorities": [
+    "memory_cell_mem1实际数值/原生消费者和module-execution contract核验器，保留结构/真实执行/训练效果边界。",
+    "automation与matrix完整未读migration接续实际owner、fence、UNKNOWN、outbox与冷恢复消费者；只普通功能正确性，不重现攻击。",
+    "thread_manager、rollout truncation、thread delete/sections及正常测试完整读，厘清数值模型之外的资源归属/交付/恢复职责；不以部分旧片段代替本批全文。"
+  ],
+  "files": [
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_delete.rs",
+      "bytes": 16061,
+      "git_blob": "56d0768719a291bb709399c0c2dc506dca6f9b4e"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_sections.rs",
+      "bytes": 8712,
+      "git_blob": "6491b3bc78391419ceaed0c093bc6b6dae16d379"
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/thread_delete.rs",
+      "bytes": 20959,
+      "git_blob": "d4800a0bccd2a76889703adb9b62b7852b37ef82"
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/thread_sections.rs",
+      "bytes": 14327,
+      "git_blob": "e374d6e8399c392c2af7c27d05f701bcccc8aa58"
+    },
+    {
+      "path": "codex-rs/core/src/thread_manager_tests.rs",
+      "bytes": 121075,
+      "git_blob": "fa2f72cf28a69402b743981b892802402d68dae7"
+    },
+    {
+      "path": "codex-rs/core/src/thread_manager.rs",
+      "bytes": 116329,
+      "git_blob": "4991575aa14fce78eebb5eb5623e555ceac994da"
+    },
+    {
+      "path": "codex-rs/core/src/thread_rollout_truncation_tests.rs",
+      "bytes": 19131,
+      "git_blob": "9bdef1a08c8dbc0079c5b2733a817235f82f036e"
+    },
+    {
+      "path": "codex-rs/core/src/thread_rollout_truncation.rs",
+      "bytes": 11520,
+      "git_blob": "cdbde89414640a439bc704671acb9fbfcc248d80"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0001_automation.sql",
+      "bytes": 2080,
+      "git_blob": "3b3ca500725428cdaa17227d23fb4c34701b05c2"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0002_dispatch_outcomes.sql",
+      "bytes": 1243,
+      "git_blob": "033db57beee0543b5ed37911fab72ad77213b937"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0006_schedule_policy_normalization.sql",
+      "bytes": 1450,
+      "git_blob": "a160c1b9b56fb693df89a319bbd40d8e8c3176c1"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0007_freeze_schedule_revision_inflight.sql",
+      "bytes": 999,
+      "git_blob": "8cc7f7e52d08a05253a526f0eb040241bb7e9bdb"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0008_legacy_schedule_policy_default.sql",
+      "bytes": 1292,
+      "git_blob": "d0e13f4701aa52fb8b2055c89a25d39729318fbc"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0009_catch_up_state.sql",
+      "bytes": 886,
+      "git_blob": "1219aac0c228f521732ea4a2ae91cb53353da258"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0011_effect_dispatch_attempts.sql",
+      "bytes": 3462,
+      "git_blob": "db8e533b282e37472af9bd3a414c16f8093ff991"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0012_calendar_schedule_v2.sql",
+      "bytes": 1600,
+      "git_blob": "99810b6e26db882cd2ae5479c0c9b23890442418"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0013_effect_dispatch_reconciliation.sql",
+      "bytes": 1673,
+      "git_blob": "790ccc918f4d66409511adf9cc8808e5f0703fc4"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0014_freeze_claim_schedule_revision.sql",
+      "bytes": 3352,
+      "git_blob": "5a3c81fc4e068811c3e2987be1c2248a6a5eff42"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0015_legacy_dispatch_reconciliation.sql",
+      "bytes": 1944,
+      "git_blob": "ea86fd45f2de8bf3160bc0536c71ab0ca8a3958a"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0016_terminal_observer_cursor.sql",
+      "bytes": 811,
+      "git_blob": "a77ec06d89e6feb44ab417697fd6357bddaa8c71"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0017_kernel_operation_dedupe.sql",
+      "bytes": 1515,
+      "git_blob": "cec5cf4574785e27653212f776a4056a6c4bb28b"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0018_timer_lifecycle.sql",
+      "bytes": 1925,
+      "git_blob": "7bd35e962aee168d30881417356e3e050fe46b6b"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0019_converged_owner_schema.sql",
+      "bytes": 568,
+      "git_blob": "db3b59b54af3817d1bf60547bae6184a03e33720"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0020_effect_dispatch_provider_identity.sql",
+      "bytes": 754,
+      "git_blob": "8e0e714c551681171c94e9b4ebd954f72e005671"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0022_finalize_converged_v20_lineages.sql",
+      "bytes": 432,
+      "git_blob": "4079cc3c57ff0dcd87b21dee074173e02809555a"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0001_matrix_durable.sql",
+      "bytes": 6262,
+      "git_blob": "2d0e43e9fc98755283bae225a28ed95660fb1fdf"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0002_matrix_sync_checkpoint.sql",
+      "bytes": 663,
+      "git_blob": "b0fe4101ff870e58d83c9dc57ade40b65d2f9eb8"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0003_outbox_logical_stream.sql",
+      "bytes": 328,
+      "git_blob": "b0ff781758d4a9e581879ddfa3ac3125c53f718c"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0004_matrix_control.sql",
+      "bytes": 1484,
+      "git_blob": "6214565fce53399ac5a18dd135d951fdd74e3c3e"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0005_matrix_sync_mutations_v2.sql",
+      "bytes": 8578,
+      "git_blob": "3354f21221e467935e68005d845baabdb8c8a7dd"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0006_matrix_dispatch_ledger.sql",
+      "bytes": 9643,
+      "git_blob": "62e5ffc3abd5bb10f6305b143b1b15c86ef173b2"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0007_matrix_claim_fencing.sql",
+      "bytes": 8636,
+      "git_blob": "888096d929d092044951f578447e45856ddd4862"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0008_matrix_content_binding.sql",
+      "bytes": 1448,
+      "git_blob": "65bd1295cd0eacb8c56e45b317aa95d6e307f64d"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0009_matrix_legacy_content_holds.sql",
+      "bytes": 1326,
+      "git_blob": "4e7229e4e7576ce2ba41eafe428846854b25ab60"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0010_matrix_entered_use_proofs.sql",
+      "bytes": 9625,
+      "git_blob": "ab09d110101a95df355229cf6ea2c9c3324d503e"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0011_matrix_legacy_hold_remediation.sql",
+      "bytes": 6493,
+      "git_blob": "aeac663e5617812024c341650761be512925193f"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0012_matrix_terminal_any_entered_attempt.sql",
+      "bytes": 9114,
+      "git_blob": "9f2867e90dc8e9704446750f2fe1ee352d55d329"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0013_matrix_inbox_recovery.sql",
+      "bytes": 1735,
+      "git_blob": "364e3e45a3a4c241d2a295fe2d4602f5df6cd7bb"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/migrations/0016_outbox_fragment_length_index.sql",
+      "bytes": 247,
+      "git_blob": "cbdd2dbbcdb633f46149fab0c1360f1b3996d702"
+    },
+    {
+      "path": "codex-rs/protocol/src/thread_id.rs",
+      "bytes": 2817,
+      "git_blob": "2e0f21561b7bdc8f58f330e8a7132a3f70a95257"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/COGNITIVE_STORE.sql",
+      "bytes": 2846,
+      "git_blob": "568d9069b9b8262b151616443fca4b7634c6baa1"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/implementation_contract_tests_bindings.py",
+      "bytes": 4335,
+      "git_blob": "2c5b6f65a5512d45adffa3714cde52dfed2e0117"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/implementation_contract_tests_core.py",
+      "bytes": 7706,
+      "git_blob": "634ae3a6574919e12798a7bda3d6b943b01b7440"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/implementation_contract_tests_system.py",
+      "bytes": 6128,
+      "git_blob": "ecb5ead0176d83bc1be22059f71420270b5864c2"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+      "bytes": 21951,
+      "git_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/test_implementation_contracts.py",
+      "bytes": 324,
+      "git_blob": "f9b6225a24086f9be98cb6641d6c1edec01a0032"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/test_lane_a_foundation.py",
+      "bytes": 11603,
+      "git_blob": "29a553f2bcdc90738c327be5e160e772ba42248a"
+    },
+    {
+      "path": "scripts/memory_cell_mem1/environment.py",
+      "bytes": 5054,
+      "git_blob": "411a7f5cece0d9b58b9d19fcd788a0de61d8dc40"
+    },
+    {
+      "path": "scripts/memory_cell_mem1/native.py",
+      "bytes": 5391,
+      "git_blob": "fe58e9d8ffb27ead999e2555ed2e684ef19acf27"
+    },
+    {
+      "path": "scripts/memory_cell_mem1/run.py",
+      "bytes": 22748,
+      "git_blob": "5496ac8c66cf75673417e0c32d4db1e60262856a"
+    }
+  ],
+  "whole_file_semantic_credit_awarded": 0,
+  "execution_forbidden": [
+    "H",
+    "exec",
+    "project",
+    "tests",
+    "native",
+    "science",
+    "AST/import",
+    "tree/commit/ref"
+  ],
+  "cryptanalysis_or_exploitation": "Excluded; stop restricted line; ordinary functional and defensive static review only."
+}

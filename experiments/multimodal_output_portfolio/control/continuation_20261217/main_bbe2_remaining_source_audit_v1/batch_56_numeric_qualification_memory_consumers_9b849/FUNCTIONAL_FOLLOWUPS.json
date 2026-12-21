@@ -1,0 +1,66 @@
+{
+  "schema": "b56-minimal-functional-followups-v1",
+  "new_confirmed_production_defect_postimages": [],
+  "production_source_modified": false,
+  "known_source_todo": [
+    {
+      "path": "codex-rs/core/src/session/review.rs",
+      "git_blob": "2ef895de81dd832d0dd4b0d4dece6bf5babfd8d9",
+      "lines": [
+        190,
+        192
+      ],
+      "status": "existing explicit TODO, not newly reproduced or fixed",
+      "description_zh": "review relies on spawn_task TurnComplete but does not emit parent TurnStarted"
+    }
+  ],
+  "goal_connections": [
+    {
+      "id": "G56-01",
+      "boundary": "raw input / cached embedding → typed current numeric initial state",
+      "existing_sources": [
+        "c7f20c58748e950ba6cd55e512672c3285c519ff",
+        "e3650ed651445b45448ed0afe6d11017d9f7824f",
+        "a37fecae720a8affb6424d36d225311f6132507c"
+      ],
+      "required": "Explicit encoder/preprocessing/shape/dtype/mask/source qualification consumer; do not treat import as training consent."
+    },
+    {
+      "id": "G56-02",
+      "boundary": "forward ABI → recursive NDU and adjoint",
+      "existing_sources": [
+        "1bde6ac05c523b0c92aa14224266df9ad77e84a1",
+        "18f21d425a4dd8812c2fdf784de18cd690c33dbf",
+        "eb2a7fab89816f4cc439d7b99d7e96ccec54fd60"
+      ],
+      "required": "Bind actual current evaluator/profile/law/cost and gradient graph; legacy inference-only pen forward is a different model."
+    },
+    {
+      "id": "G56-03",
+      "boundary": "proposal → accepted numeric checkpoint → cold loader",
+      "existing_sources": [
+        "0f50f0f56b0fc0af3a993aefccf0449a65c3d51a",
+        "2ef895de81dd832d0dd4b0d4dece6bf5babfd8d9"
+      ],
+      "required": "Actual θ/parameter set/validation/selector/loader receipts, not metadata model slug or shadow delta."
+    },
+    {
+      "id": "G56-04",
+      "boundary": "portfolio action → resource owner → actual effect/forward outcome",
+      "existing_sources": [
+        "bc035f7cf5aaa761ac348b68b159b2f85004a605",
+        "8f6b0429b8795abafa71b4256c56003f8070d7a1",
+        "a17f3ad230d2998ce2718b91b45012aa63f94af5"
+      ],
+      "required": "Keep existing quota/fence/UNKNOWN and terminal provenance; align measured costs with utility once."
+    }
+  ],
+  "normal_regression_status": "design-only in GOAL_INTEGRATION, no test source or execution added",
+  "F55_repairs": "Owned by ROOT/T separately; no duplicate or shared-worktree edit",
+  "H": 0,
+  "project_execution": 0,
+  "tests": 0,
+  "refs": 0,
+  "attack_reproduction": 0,
+  "cryptanalysis": 0
+}

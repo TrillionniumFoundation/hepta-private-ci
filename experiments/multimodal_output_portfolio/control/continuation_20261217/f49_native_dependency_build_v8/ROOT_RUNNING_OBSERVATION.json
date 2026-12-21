@@ -1,0 +1,51 @@
+{
+  "schema": "ROOT-f49-v8-running-observation-R13-v1",
+  "job_id": "1a2998923c6-d253-4960",
+  "process_status": {
+    "audit_recorded": true,
+    "backend": "systemd",
+    "job_id": "1a2998923c6-d253-4960",
+    "state": "running",
+    "systemd": {
+      "ActiveState": "active",
+      "Description": "Hepta Runtime job 1a2998923c6-d253-4960 ba87e3472719ef2218be54f858277ae8",
+      "ExecMainCode": "0",
+      "ExecMainPID": "1159153",
+      "ExecMainStatus": "0",
+      "InvocationID": "bb65e4e9920e4771aa45a570cecccdff",
+      "LoadState": "loaded",
+      "Result": "success",
+      "SubState": "running"
+    }
+  },
+  "native_logs": {
+    "atomic_snapshot": false,
+    "encoding": "utf-8",
+    "files": [
+      {
+        "eof": true,
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2998923c6-d253-4960/stdout.log",
+        "sha256": "9f4d7a043b1e5850f5819a1c9009fb75575c527741de0bda84c48e2ecaa0aba3",
+        "size": 2079,
+        "text": "{\"build_target\": \"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f49_native_build_cache_v8\", \"free_bytes_before\": 217606569984, \"minimum_free_bytes\": 137438953472, \"previous_shared_artifacts_missing_before_test\": true, \"previous_failed_preflight_job\": \"1a298a2782a-d253-37f6\", \"test_cases_executed_by_that_job\": 0}\n{\"schema\": \"f49-native-build-recovery-preflight-v8\", \"old_exit\": {\"path\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29912151a-d253-4094/exit.json\", \"bytes\": 501, \"sha256\": \"7afb713d750ff95e2a6d052d65627514a9422b718b677fa2e792698f40561d7f\", \"mode\": \"0o600\"}, \"old_terminal\": {\"at_unix_ms\": 1797866383287, \"cancelled\": true, \"exit_code\": -15, \"job_id\": \"1a29912151a-d253-4094\", \"launch_nonce\": \"822be3c28dede0d0fab69bd1f93b22c3\", \"log_bytes\": {\"stderr\": {\"seen\": 0, \"stored\": 0}, \"stdout\": {\"seen\": 2069, \"stored\": 2069}}, \"log_errors\": {\"stderr\": null, \"stdout\": null}, \"log_synced\": {\"stderr\": true, \"stdout\": true}, \"log_truncated\": {\"stderr\": false, \"stdout\": false}, \"output_complete\": true, \"output_durable\": true, \"terminal_publication_protocol\": 1, \"timed_out\": false}, \"observed_paths\": {\"v6_result\": {\"path\": \"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f49_native_dependency_build_v6/RESULT.json\", \"present\": false}, \"v6_target\": {\"path\": \"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f49_native_build_cache_v6\", \"present\": false}, \"v6_zsh\": {\"path\": \"/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/f49_native_build_cache_v6/debug/codex-execve-wrapper\", \"present\": false}}, \"cancellation_cause\": null, \"descendant_quiescence_asserted\": false, \"old_artifacts_admitted\": false}\n{\"schema\": \"f49-native-dependency-build-start-v8\", \"source_paths\": 27, \"build_requests\": 6, \"expected_bins\": 7, \"changes_to_test_timeout_retry_selection_permissions\": false}\n{\"starting\": \"cli\", \"argv\": [\"/home/qian-qi/.cargo/bin/cargo\", \"build\", \"--locked\", \"--message-format=json-render-diagnostics\", \"-p\", \"codex-cli\", \"--bin\", \"codex\"]}\n",
+        "version": "2050:17615638:2079:1797872240386187898:1797872240386187898"
+      },
+      {
+        "eof": true,
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2998923c6-d253-4960/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "text": "",
+        "version": "2050:17615639:0:1797872232451410109:1797872232451410109"
+      }
+    ],
+    "snapshot_scope": "independent_file",
+    "truncated": false
+  },
+  "source": "3dc7b8873cb1b53a6a6b557be00bfb9a0dd2e128",
+  "input": "2c633047595494593dd14b38621414dab3d68d7c",
+  "request": "6f5bcac0e34e1ea02daf95008a7a0514175c7270",
+  "terminal_observed": false,
+  "compiled_bins_claimed": 0,
+  "scope": "Frozen observation only; subsequent terminal belongs to a later receipt."
+}
