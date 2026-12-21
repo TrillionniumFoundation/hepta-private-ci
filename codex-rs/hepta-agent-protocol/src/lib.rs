@@ -8,6 +8,7 @@ mod cognitive_retrieval_selector;
 mod evidence;
 pub mod frozen_credit;
 mod objective_memory_candidates;
+mod objective_memory_submit;
 pub use authbus::AuthBusObjectiveBody;
 pub use authbus::AuthBusObjectiveIngress;
 pub use authbus::AuthBusTextBody;
@@ -42,6 +43,12 @@ pub use objective_memory_candidates::ObjectiveMemoryCandidateV1;
 pub use objective_memory_candidates::ObjectiveMemoryCandidatesV1;
 pub use objective_memory_candidates::ObjectiveMemoryFrontiersV1;
 pub use objective_memory_candidates::ObjectiveMemoryInputIdentityV1;
+pub use objective_memory_submit::OBJECTIVE_MEMORY_SUBMIT_CAPABILITY_V1;
+pub use objective_memory_submit::ObjectiveMemoryPublicationV1;
+pub use objective_memory_submit::ObjectiveMemoryQueryV1;
+pub use objective_memory_submit::ObjectiveMemoryReadResultV1;
+pub use objective_memory_submit::ObjectiveMemorySubmissionV1;
+pub use objective_memory_submit::ObjectiveMemorySubmitOutcomeV1;
 
 use std::path::PathBuf;
 
@@ -595,6 +602,11 @@ pub enum AgentdMethod {
     ObjectiveStart {
         request: AuthBusObjectiveIngress,
     },
+    /// Publish through the original Objective owner, then read candidates only.
+    ObjectiveSubmitWithCandidatesV1 {
+        request: AuthBusObjectiveIngress,
+        memory: ObjectiveMemoryQueryV1,
+    },
     AuthBusText {
         request: AuthBusTextIngress,
     },
@@ -802,6 +814,7 @@ pub enum AgentdPayload {
     ProductionWriterRecoverySnapshot(ProductionWriterRecoverySnapshotV1),
     CognitiveContext(CognitiveContextSnapshot),
     ObjectiveMemoryCandidatesV1(ObjectiveMemoryCandidatesV1),
+    ObjectiveMemorySubmissionV1(ObjectiveMemorySubmissionV1),
     CognitiveContextRevalidated(CognitiveContextRevalidation),
     CognitiveContextAcknowledgedV1(CognitiveContextAcknowledgmentV1),
     CognitiveRetrievalAssignmentCurrentV1(CognitiveRetrievalAssignmentCurrentV1),
