@@ -1,0 +1,706 @@
+{
+  "schema": "pft.functional-kl.exposed-coverage-diagnostic-protocol.v1",
+  "status": "Source review before first execution.",
+  "nature": "Read-only descriptive post-result analysis of exposed development data; no optimization, candidate selection, new model forwarding, held-out claim, or population inference.",
+  "source_original_commit": "d7fb3b6e42feeb627d45b7c5c96c590ca4bcd1d6",
+  "results": {
+    "path": "RESULTS.json",
+    "bytes": 163252,
+    "sha256": "a24e332bf221a736ffb75d79a77c27380c94d3946d990aa13597cc63da4f1c84",
+    "git_blob": "bd3a200e152143ea5f9b9841d02c474433c3dd2b"
+  },
+  "inputs": [
+    {
+      "path": "DESIGN_FEATURES.npz",
+      "bytes": 55145,
+      "sha256": "1ec3229fdea849ca53e578fef53465a025c96f59840347f9ec81880d1497f59d",
+      "arrays": {
+        "hidden_f32": {
+          "shape": [
+            33,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "1d35d480ac6bdf9f067f8d842aecb8465f95b7e904ec461701df570673339f36"
+        },
+        "protection_hidden_f32": {
+          "shape": [
+            16,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "87354753203129142ec6b945e262b6a61837abaf2d864098c0519c2bbbe8858c"
+        },
+        "calibration_hidden_f32": {
+          "shape": [
+            64,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "da8544d972293da884b15dec029f0e79ffd37acfd2b476081ef38fcf71dae37f"
+        },
+        "targets": {
+          "shape": [
+            33
+          ],
+          "dtype": "int64",
+          "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+        },
+        "writable": {
+          "shape": [
+            28
+          ],
+          "dtype": "int64",
+          "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+        }
+      }
+    },
+    {
+      "path": "SHARED_PARENT.npz",
+      "bytes": 27022233,
+      "sha256": "4095e7464e7def4124941ec1febfac5b5a6d2fa3359082e801671ce1b6681a98",
+      "arrays": {
+        "prompt": {
+          "shape": [
+            128
+          ],
+          "dtype": "int64",
+          "sha256": "14de44b8239b62000580079b44ace13f8c1bcfd0213c04e2d3324c07c6504571"
+        },
+        "targets": {
+          "shape": [
+            33
+          ],
+          "dtype": "int64",
+          "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+        },
+        "writable": {
+          "shape": [
+            28
+          ],
+          "dtype": "int64",
+          "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+        },
+        "teacher_hidden": {
+          "shape": [
+            33,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "1d35d480ac6bdf9f067f8d842aecb8465f95b7e904ec461701df570673339f36"
+        },
+        "teacher_logits": {
+          "shape": [
+            33,
+            50304
+          ],
+          "dtype": "float32",
+          "sha256": "2308ecd07a0aa6c1ae334c72def1a37999fa12f8a92869f6c8c4ec7adf93028a"
+        },
+        "teacher_labels": {
+          "shape": [
+            33
+          ],
+          "dtype": "int64",
+          "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+        },
+        "protection_hidden": {
+          "shape": [
+            16,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "87354753203129142ec6b945e262b6a61837abaf2d864098c0519c2bbbe8858c"
+        },
+        "protection_logits": {
+          "shape": [
+            16,
+            50304
+          ],
+          "dtype": "float32",
+          "sha256": "ee9c8ed2195cb3b5ce9565ef548267c39594d942eab8d3ae25e1c9104eb94994"
+        },
+        "protection_labels": {
+          "shape": [
+            16
+          ],
+          "dtype": "int64",
+          "sha256": "0f60d82d7fbdb6bd30f4f8bea915606d543bdf17654f3751318ce45bf9f86e7e"
+        },
+        "protection_contexts": {
+          "shape": [
+            16,
+            128
+          ],
+          "dtype": "int64",
+          "sha256": "255f577661a28b217b429b68b6495388037c31ca3cecaa7467bab79871942bf1"
+        },
+        "calibration_hidden": {
+          "shape": [
+            64,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "da8544d972293da884b15dec029f0e79ffd37acfd2b476081ef38fcf71dae37f"
+        },
+        "calibration_logits": {
+          "shape": [
+            64,
+            50304
+          ],
+          "dtype": "float32",
+          "sha256": "3005901b323b1c2e570bf7c74de63aa91caf7d29f323c16edf2d83f96fb96df4"
+        },
+        "calibration_labels": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64",
+          "sha256": "322cbc58f4964eff3c3a35841eae2e92f18c7cabb42a04f1ec15b3b57c1af66a"
+        },
+        "calibration_contexts": {
+          "shape": [
+            64,
+            128
+          ],
+          "dtype": "int64",
+          "sha256": "479548fdf16ec706526c485eefe5094810e80ec580b975d9b9957b97801df06c"
+        },
+        "transfer_hidden": {
+          "shape": [
+            32,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "9850248aa0aeba61bee5da73dda574362d2cf424d3d1e51c4e89c4842d741123"
+        },
+        "transfer_logits": {
+          "shape": [
+            32,
+            50304
+          ],
+          "dtype": "float32",
+          "sha256": "9236714607ecba10fbc388eb0a09409e3028729f762a393dfc79c0377c2b398b"
+        },
+        "transfer_labels": {
+          "shape": [
+            32
+          ],
+          "dtype": "int64",
+          "sha256": "472cb830dd17a238f6869229b7f48f710c2d828746d935153c93c4dd3a5394b6"
+        },
+        "transfer_contexts": {
+          "shape": [
+            32,
+            128
+          ],
+          "dtype": "int64",
+          "sha256": "1e3cc58b981b30df43034efc092bd578d55e79a7bfdedab62241507be6fd8a90"
+        }
+      }
+    },
+    {
+      "path": "arm_00/NUMERICAL_CANDIDATE.npz",
+      "bytes": 28242,
+      "sha256": "2e01092dd5b47f053e2b915601f0a85cd8ec512064e7fa04bc4de28d241944ff",
+      "arrays": {
+        "update": {
+          "shape": [
+            128,
+            28
+          ],
+          "dtype": "float64",
+          "sha256": "b639db515fbf2499a581669c92a2e1186ae85b9fd9748184d0e60989193e4560"
+        },
+        "writable": {
+          "shape": [
+            28
+          ],
+          "dtype": "int64",
+          "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+        },
+        "targets": {
+          "shape": [
+            33
+          ],
+          "dtype": "int64",
+          "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+        }
+      }
+    },
+    {
+      "path": "arm_01/NUMERICAL_CANDIDATE.npz",
+      "bytes": 28253,
+      "sha256": "f8d2278d0f4ad561a3d9361aac481f9074614d44e141ff5733273695f1fc107d",
+      "arrays": {
+        "update": {
+          "shape": [
+            128,
+            28
+          ],
+          "dtype": "float64",
+          "sha256": "8c3e6d3ea1b1ecd167832ee182b74bc4d8d29f30a96100af529c5e1dabc433dc"
+        },
+        "writable": {
+          "shape": [
+            28
+          ],
+          "dtype": "int64",
+          "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+        },
+        "targets": {
+          "shape": [
+            33
+          ],
+          "dtype": "int64",
+          "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+        }
+      }
+    },
+    {
+      "path": "arm_02/NUMERICAL_CANDIDATE.npz",
+      "bytes": 28256,
+      "sha256": "813c12d3d079af3bbb7e3dc6c64cdb05b6b3e71919710e540ccb1b275803a5d5",
+      "arrays": {
+        "update": {
+          "shape": [
+            128,
+            28
+          ],
+          "dtype": "float64",
+          "sha256": "223c53aac3880381f6d21c99b67710ac12b23b77164e0e3af4c9b3f181ac2557"
+        },
+        "writable": {
+          "shape": [
+            28
+          ],
+          "dtype": "int64",
+          "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+        },
+        "targets": {
+          "shape": [
+            33
+          ],
+          "dtype": "int64",
+          "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+        }
+      }
+    },
+    {
+      "path": "arm_03/NUMERICAL_CANDIDATE.npz",
+      "bytes": 28257,
+      "sha256": "edf93c283df1f68c9bd596ebfbab76cd9f5f72041fdb8e36b36a4bba8a5139a2",
+      "arrays": {
+        "update": {
+          "shape": [
+            128,
+            28
+          ],
+          "dtype": "float64",
+          "sha256": "d477d074aef0ca8ae430f90565a00b504922b37476312385424cff63f18292e9"
+        },
+        "writable": {
+          "shape": [
+            28
+          ],
+          "dtype": "int64",
+          "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+        },
+        "targets": {
+          "shape": [
+            33
+          ],
+          "dtype": "int64",
+          "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+        }
+      }
+    },
+    {
+      "path": "arm_00/ACTUAL_EVIDENCE.npz",
+      "bytes": 79894,
+      "sha256": "e618c81630978c75569960af4670d06bea14a579c9d2f09bc8bb0cbdcdefce63",
+      "arrays": {
+        "parent_rows": {
+          "shape": [
+            28,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "2e2139c8fa1ebd68aad90814f2a942fd6847cd9e4e1b9e1a88a47947eb3dd8cd"
+        },
+        "installed_rows": {
+          "shape": [
+            28,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "25c1c0c0a06e54041de11047635e2ebe2995fdbb3409b2f0ebcd3b97651b2628"
+        },
+        "update": {
+          "shape": [
+            128,
+            28
+          ],
+          "dtype": "float64",
+          "sha256": "b639db515fbf2499a581669c92a2e1186ae85b9fd9748184d0e60989193e4560"
+        },
+        "writable": {
+          "shape": [
+            28
+          ],
+          "dtype": "int64",
+          "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+        },
+        "teacher_writable_logits": {
+          "shape": [
+            33,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "ce953e0b21ebd56159056bb92a5006670ee9cb85fa89a14913f23a09545d6d9a"
+        },
+        "protection_writable_logits": {
+          "shape": [
+            16,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "bf9ab3fbc91b93a0076c988d5a6847d26ab182aaa6b8294d6d724763b7473c3c"
+        },
+        "calibration_writable_logits": {
+          "shape": [
+            64,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "034fa9cb2f476dcf02264fcb293e894cea0d145b445dc3093d9c3b0f9366c431"
+        },
+        "transfer_writable_logits": {
+          "shape": [
+            32,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "7d43bf1958ee8c34e350ce23c734d5f40e633d42f1e9f339e55c1f1fb9f33901"
+        },
+        "observed_writable_rows_before_restore": {
+          "shape": [
+            28,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "25c1c0c0a06e54041de11047635e2ebe2995fdbb3409b2f0ebcd3b97651b2628"
+        }
+      }
+    },
+    {
+      "path": "arm_01/ACTUAL_EVIDENCE.npz",
+      "bytes": 79948,
+      "sha256": "d7714af4c139a68a380b2f02ef12ab0f0b9480e9904859bf9d6b3b8204f7e2f9",
+      "arrays": {
+        "parent_rows": {
+          "shape": [
+            28,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "2e2139c8fa1ebd68aad90814f2a942fd6847cd9e4e1b9e1a88a47947eb3dd8cd"
+        },
+        "installed_rows": {
+          "shape": [
+            28,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "a1eb8650674e047c404d6a48286a3c8fcd0a384e79db76db71a61806fad56a6e"
+        },
+        "update": {
+          "shape": [
+            128,
+            28
+          ],
+          "dtype": "float64",
+          "sha256": "8c3e6d3ea1b1ecd167832ee182b74bc4d8d29f30a96100af529c5e1dabc433dc"
+        },
+        "writable": {
+          "shape": [
+            28
+          ],
+          "dtype": "int64",
+          "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+        },
+        "teacher_writable_logits": {
+          "shape": [
+            33,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "da59cafc4bbfdf542b35996f3339f701b2041128f9af3cb56d8a0e0813eb1bc6"
+        },
+        "protection_writable_logits": {
+          "shape": [
+            16,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "49aa3508ae6141fef9122f8006517ca844f368771c11364161e83d33b2431a62"
+        },
+        "calibration_writable_logits": {
+          "shape": [
+            64,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "c1f58127a9851d66eaf24fcda44c1f8f9768735314c55cfd670e415b784dd306"
+        },
+        "transfer_writable_logits": {
+          "shape": [
+            32,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "b95d6ed6bf3aa1dad384719153c9829cf027d37df8c4358e98a83d51f2d79226"
+        },
+        "observed_writable_rows_before_restore": {
+          "shape": [
+            28,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "a1eb8650674e047c404d6a48286a3c8fcd0a384e79db76db71a61806fad56a6e"
+        }
+      }
+    },
+    {
+      "path": "arm_02/ACTUAL_EVIDENCE.npz",
+      "bytes": 79989,
+      "sha256": "b19e3e67f07f1ca7ac285609e27501fd528d2a3d9ccacd10de53fd300a4d940e",
+      "arrays": {
+        "parent_rows": {
+          "shape": [
+            28,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "2e2139c8fa1ebd68aad90814f2a942fd6847cd9e4e1b9e1a88a47947eb3dd8cd"
+        },
+        "installed_rows": {
+          "shape": [
+            28,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "fcfce9002c508cb3b44f7d4964aa4374f1652c4c70aa6ba2977f6eebbebb9ee4"
+        },
+        "update": {
+          "shape": [
+            128,
+            28
+          ],
+          "dtype": "float64",
+          "sha256": "223c53aac3880381f6d21c99b67710ac12b23b77164e0e3af4c9b3f181ac2557"
+        },
+        "writable": {
+          "shape": [
+            28
+          ],
+          "dtype": "int64",
+          "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+        },
+        "teacher_writable_logits": {
+          "shape": [
+            33,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "5fd985b19e77930ecdd15c56e81ef41570d745d8df264f815f61eeec72f0f541"
+        },
+        "protection_writable_logits": {
+          "shape": [
+            16,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "cc36023cf47e4eb3a8deb977c1fa04a3800789ab51fbfbe929ab0de3ee49509f"
+        },
+        "calibration_writable_logits": {
+          "shape": [
+            64,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "4cbdbe2d54a4f3cc24097fc2c82c94eae78bdd8819e6017d50747f9f9cd0f434"
+        },
+        "transfer_writable_logits": {
+          "shape": [
+            32,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "d65feac1011e0e8514e7ca53870e5b09244d450be967b85a49f2a66d5283517c"
+        },
+        "observed_writable_rows_before_restore": {
+          "shape": [
+            28,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "fcfce9002c508cb3b44f7d4964aa4374f1652c4c70aa6ba2977f6eebbebb9ee4"
+        }
+      }
+    },
+    {
+      "path": "arm_03/ACTUAL_EVIDENCE.npz",
+      "bytes": 79998,
+      "sha256": "b302c8227894de8d90b7e775ecce2b44df9c3289088680768b091e3a613ddfa1",
+      "arrays": {
+        "parent_rows": {
+          "shape": [
+            28,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "2e2139c8fa1ebd68aad90814f2a942fd6847cd9e4e1b9e1a88a47947eb3dd8cd"
+        },
+        "installed_rows": {
+          "shape": [
+            28,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "3b570fb583134730d928992adc7d16562967e78940ca04f498398aedbd96be80"
+        },
+        "update": {
+          "shape": [
+            128,
+            28
+          ],
+          "dtype": "float64",
+          "sha256": "d477d074aef0ca8ae430f90565a00b504922b37476312385424cff63f18292e9"
+        },
+        "writable": {
+          "shape": [
+            28
+          ],
+          "dtype": "int64",
+          "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+        },
+        "teacher_writable_logits": {
+          "shape": [
+            33,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "054b992e4b966bf52de5f2a051067d37a12cf849cac02c7eb52aa6a2b89d0ba9"
+        },
+        "protection_writable_logits": {
+          "shape": [
+            16,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "3bc7b90a242eeb4ace7bd5ef1be76939fc0fd282f2f99cac0210868d84587f4a"
+        },
+        "calibration_writable_logits": {
+          "shape": [
+            64,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "d7cdd7bf7af86b853a83b4e05c3c20b527d4151a3a0999ef527ba09de1492eb5"
+        },
+        "transfer_writable_logits": {
+          "shape": [
+            32,
+            28
+          ],
+          "dtype": "float32",
+          "sha256": "f76f39bf1e31288598935c4ff9a9f71eb827f30dccd03e9e03d2bb083795458c"
+        },
+        "observed_writable_rows_before_restore": {
+          "shape": [
+            28,
+            128
+          ],
+          "dtype": "float32",
+          "sha256": "3b570fb583134730d928992adc7d16562967e78940ca04f498398aedbd96be80"
+        }
+      }
+    }
+  ],
+  "fixed_arms": [
+    0,
+    0.1,
+    1,
+    10
+  ],
+  "primary_original_kappa": 10,
+  "original_quality_guard": 0.01,
+  "metric_absolute_tolerance_for_reconstruction_only": 1e-10,
+  "original_probability_floor": 0.95,
+  "original_probability_tolerance": 0,
+  "svd_relative_rank_threshold": 1e-10,
+  "rank_threshold_is_descriptive_only": true,
+  "all_singular_values_saved": true,
+  "analysis": [
+    "Verify whole-file and every array identity before reading values; verify files and diagnostic source unchanged afterward.",
+    "Reconstruct all four full-vocabulary actual candidate panels from parent full arrays and writable columns; match the original full F32 hash.",
+    "Recompute row NLL, parent-to-candidate KL, label alignment, original strict probability, all fixed arm failures, and proposed-versus-observed installed F32 rows.",
+    "Compute orthogonal rowspace projection of [P;R], numerical ranks, feature residuals, installed update in/out components, rounding-residual square, inside/outside and all rounding cross terms; retain every row and check both full squared-norm decompositions at the unchanged 1e-10 absolute reconstruction tolerance.",
+    "Measure only archived actual-logit versus installed-linear-update roundoff residual, without promoting observed values to population bounds.",
+    "Save all derived arrays and failures. No modifications to existing source, model, or original results.",
+    "Guard final source hashing: source read failure records source_unchanged=false and the read error while still writing terminal evidence."
+  ],
+  "execution": {
+    "host": "rog",
+    "python": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+    "python_version": "3.12.3",
+    "numpy_version": "2.3.5",
+    "threadpoolctl_version": "3.6.0",
+    "blas_threads": 1,
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "output_budget_bytes": 2097152,
+    "exclusive_new_output_directory": true,
+    "one_registered_attempt": true,
+    "launcher_file": "execute_registered.py",
+    "required_source_commit": true,
+    "required_source_freeze_sha256": true,
+    "cpu_affinity_count": 1,
+    "cpu_seconds": 120,
+    "worker_memory_limit_kind": "RLIMIT_AS per worker process; external cgroup memory limits may additionally restrict aggregate usage",
+    "preflight_reads_NPZ_array_values": false,
+    "whole_file_input_identities_before_and_after": true,
+    "expected_NPZ_files": 10,
+    "bound_original_RESULTS_json_additional": true,
+    "actual_numpy_and_threadpoolctl_versions_checked_in_child": true,
+    "BLAS_threadpools_checked_in_child": true,
+    "output_subdirectory": "diagnostic",
+    "parent_capture_of_worker_stdout_stderr": true,
+    "operator_launches": 1,
+    "automatic_retries": 0,
+    "source_input_read_failure_preserves_terminal_error": true,
+    "worker_timeout_scope": "cold worker process, including its source/input preflight, scientific-package imports and diagnostic; controller preflight/postchecks separately recorded",
+    "termination_grace_seconds": 2,
+    "cpu_quota_percent_implementation": "one logical CPU affinity bounds worker to one CPU; no claim that this script installs a separate CFS controller",
+    "aggregate_cgroup_limits": "may be imposed by the external Hepta scheduler in addition to this source; not falsely reported as measured here",
+    "final_finished_binds_diagnostic_results_hash": true,
+    "final_derived_NPZ_file_bytes_rechecked_without_opening_members": true,
+    "complete_registered_output_tree_budget_including_outer_receipts_bytes": 2097152,
+    "exact_interpreter_gate": "Exact lexical absolute sys.executable path and sys.prefix of the registered venv; equal realpath of /usr/bin/python3 and a venv symlink is insufficient."
+  },
+  "source_directory": "coverage_diagnostic_v1",
+  "implementation_file": "analyze_archived_transfer.py",
+  "independent_review_pending": true,
+  "decomposition": {
+    "row_identity": "actual_delta=inside_delta+outside_delta+rounding_residual",
+    "squared_norm_identity": "||actual||^2=||inside||^2+||outside||^2+2<inside,outside>+||rounding||^2+2<proxy,rounding>",
+    "fully_split_identity": "||actual||^2=||inside||^2+||outside||^2+||rounding||^2+2<inside,outside>+2<inside,rounding>+2<outside,rounding>",
+    "cross_identity": "2<proxy,rounding>=2<inside,rounding>+2<outside,rounding>",
+    "absolute_reconstruction_tolerance": 1e-10,
+    "per_row_terms_and_signed_errors_saved": true,
+    "cross_terms_are_not_causal_or_nonnegative_fractions": true
+  }
+}
