@@ -615,6 +615,7 @@ impl Fixture {
         Self::with_authority_epoch(publish, /*authority_epoch*/ 13).await
     }
 
+    #[cfg(test)]
     pub(super) async fn with_authority_epoch(publish: bool, authority_epoch: u64) -> Self {
         let temp = TempDir::new().expect("temporary real owner");
         let root = temp
