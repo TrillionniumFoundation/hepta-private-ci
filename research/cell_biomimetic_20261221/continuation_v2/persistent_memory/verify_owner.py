@@ -162,7 +162,7 @@ def pending_cold(args, native):
         row = owner.db.execute("SELECT state FROM cells WHERE partition=?", (part.digest,)).fetchone()
         require(json.loads(row["state"]) == saved["checkpoint"]["state"] and status["pending"] == ["pending:first"]
                 and status["remaining_work_units"] == 10000 - BUDGET.max_work_units and native.calls == 0, "pending state and reservation retained")
-        return dict(rejected=rejected, status=status, attempts=owner.attempts(part, "pending:first"), native_calls=native.calls,
+        return dict(rejected=rejected, owner_status=status, attempts=owner.attempts(part, "pending:first"), native_calls=native.calls,
                     original_state_retained=True, native_outcome_not_used_as_readback=True)
     finally:
         owner.close()

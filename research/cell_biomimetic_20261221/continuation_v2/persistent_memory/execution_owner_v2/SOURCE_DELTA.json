@@ -1,0 +1,18 @@
+{
+  "behavior": "keep phase.status=PASS and expose owner_status in the same pending result",
+  "changes": [
+    {
+      "new_bytes": 12029,
+      "new_sha256": "e453cdaf43f64697a08a8982bad41f32e03618f6423c21a691fec96934112941",
+      "old_bytes": 12023,
+      "old_sha256": "60b9c262aeb76283e5123a65c3c67689a5c7aef1edeeb608a07f8279edba1d4d",
+      "path": "research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_owner.py",
+      "replace_from": "return dict(rejected=rejected, status=status, attempts=",
+      "replace_to": "return dict(rejected=rejected, owner_status=status, attempts="
+    }
+  ],
+  "runtime_component_and_numeric_sources_unchanged": true,
+  "source_files": 116,
+  "status": "PASS",
+  "unchanged_files": 115
+}

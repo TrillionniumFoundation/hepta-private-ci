@@ -1,0 +1,93 @@
+[
+  {
+    "command": [
+      "/usr/bin/python3",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v2/workspace/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_owner.py",
+      "--phase",
+      "live",
+      "--build",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/build",
+      "--numeric-evidence",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/qualification",
+      "--evidence",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v2/owner"
+    ],
+    "expected_returncode": 0,
+    "phase": "live",
+    "pid": 2741000,
+    "returncode": 0,
+    "wall_seconds": 0.23640675796195865
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v2/workspace/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_owner.py",
+      "--phase",
+      "cold",
+      "--build",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/build",
+      "--numeric-evidence",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/qualification",
+      "--evidence",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v2/owner"
+    ],
+    "expected_returncode": 0,
+    "phase": "cold",
+    "pid": 2741032,
+    "returncode": 0,
+    "wall_seconds": 0.13388473098166287
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v2/workspace/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_owner.py",
+      "--phase",
+      "pending-kill",
+      "--build",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/build",
+      "--numeric-evidence",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/qualification",
+      "--evidence",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v2/owner"
+    ],
+    "expected_returncode": 79,
+    "phase": "pending-kill",
+    "pid": 2741086,
+    "returncode": 79,
+    "wall_seconds": 0.13569836993701756
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v2/workspace/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_owner.py",
+      "--phase",
+      "pending-cold",
+      "--build",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/build",
+      "--numeric-evidence",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/qualification",
+      "--evidence",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v2/owner"
+    ],
+    "expected_returncode": 0,
+    "phase": "pending-cold",
+    "pid": 2741128,
+    "returncode": 0,
+    "wall_seconds": 0.17148311412893236
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v2/workspace/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/check_owner_evidence.py",
+      "--evidence",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v2/owner",
+      "--output",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v2/INDEPENDENT_CHECK.json"
+    ],
+    "expected_returncode": 0,
+    "phase": "checker",
+    "pid": 2741160,
+    "returncode": 0,
+    "wall_seconds": 0.04334496287629008
+  }
+]
