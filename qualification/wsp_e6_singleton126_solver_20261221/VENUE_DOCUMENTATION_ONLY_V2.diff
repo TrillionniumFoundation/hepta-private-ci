@@ -1,0 +1,11 @@
+--- METHOD_v1
++++ METHOD_v2
+@@ -40,7 +40,7 @@
+ 
+ ## 4. 唯一求解及环境
+ 
+-使用本轮已资格的独立研究环境：Python 3.12.16、NumPy 2.3.5、SciPy 1.17.0、Clarabel 0.11.1，单线程；直接复用既存 wheel 和两个 vendor 文件，导入前核完整 pins，不改训练环境。该任务是纯 CPU 线性/有理约束计算；沿用先前 Kaggle/Colab 六候选零 ready 的已记录路由限制，不宣称使用 GPU。
++使用本轮已资格的独立研究环境：Python 3.12.16、NumPy 2.3.5、SciPy 1.17.0、Clarabel 0.11.1，单线程；直接复用既存 wheel 和两个 vendor 文件，导入前核完整 pins，不改训练环境。根线程在 2026-12-21 约 05:00 EST 的新资源观察已确认 2 个 Colab T4 authenticated/ready；早先六候选零 ready 的观察不再代表当前可用性。本任务继续使用已冻结的 CPU QDLDL 和精确 Fraction 环境，以保持同一求解/有理验证语义。所选实现没有 GPU 算子，T4 对这个预定计算路径没有实质作用；此处不是宣称云资源不可用，也不改变单次求解或预算。
+ 
+ 目标固定为 **纯可行性零目标**：P=0、线性目标=0。只构造一次 solver、调用一次 `solve`，最多 200 迭代，`time_limit=120.0` 秒，`direct_solve_method=qdldl`，`max_threads=1`，五项 primal/dual/gap/infeasibility 容差均 1e−10，完整 settings repr 在协议中绑定。不得看终态后改目标、换算法、二次调用或调整容差。
+ 

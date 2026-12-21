@@ -1,0 +1,329 @@
+{
+  "Fresh6_read": false,
+  "SOC_dimension": 148,
+  "all_original49_targets_and_paths_preserved": true,
+  "automatic_retry": false,
+  "blind_data_read": false,
+  "common_input_names": [
+    "SHARED_EXACT_CONTRACT.zip",
+    "SHARED_H_NEW.f64le",
+    "SHARED_H_OLD.f64le",
+    "SHARED_NEW_GROUP_IDS.i32le",
+    "SHARED_PARAMETERS.f64le",
+    "SHARED_R3_MODEL.json.gz",
+    "SHARED_RHS.f64le",
+    "SHARED_ROW_IDENTITIES.i32le"
+  ],
+  "dependency_pins": {
+    "clarabel_extension": {
+      "bytes": 3055176,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/vendor/clarabel/clarabel.abi3.so",
+      "sha256": "b84b62df13711e2c45d7a8f58072c2d812c79480ff4b2dba9b98dc94036db44f"
+    },
+    "clarabel_init": {
+      "bytes": 115,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/vendor/clarabel/__init__.py",
+      "sha256": "7c0c6f2ac3561bcc0fbca30ac34b979a559c021d77b6892c8a1210ba0d8a537b"
+    },
+    "clarabel_wheel": {
+      "bytes": 1164345,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/wheels/clarabel-0.11.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "c8c41aaa6f3f8c0f3bd9d86c3e568dcaee079562c075bd2ec9fb3a80287380ef"
+    }
+  },
+  "directed_RHS": "floor_F64(original_exact_RHS); original positive margins untouched",
+  "directed_SOC": "minimum F64 >=sqrt(16-fixed_B_parent_distance_squared); original F64 center exact",
+  "directed_box": "floor_F64(parent_Q-eta), ceil_F64(parent_Q+eta)",
+  "domain_relation": "original strict target domain subset original weak necessary domain subset exact-real outward F64-coefficient SOCP",
+  "dual_only_if_exact_weak_terminal_point_not_passed": true,
+  "dual_rule": "positive part of exact new saved F64 comparison z; no normalization, threshold, or multiplier search",
+  "dual_supports": [
+    "original box",
+    "original remaining R4 ball",
+    "fixed arbitrary box+ball split from saved bound z"
+  ],
+  "environment": {
+    "bytes": 3250,
+    "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_solver_preparation/ENVIRONMENT_AND_SETTINGS_METADATA.json",
+    "sha256": "769ad6c1febcec1006e9ba3ccc73d8585fc44ca38c63aa5423f46f8a3e571bfe"
+  },
+  "expected_saved_Q_radius_squared": "21777714401792683309844633547765053434615/1361129467683753853853498429727072845824",
+  "expected_saved_fixed_B_distance_squared": "357081147378351811341327868112098569/1361129467683753853853498429727072845824",
+  "finite_terminal_x_checked_regardless_numerical_status": true,
+  "float_solver_infeasible_is_not_proof": true,
+  "linear_cone_dimension": 13836,
+  "matrix_shape": [
+    13984,
+    147
+  ],
+  "maximum_F32_conversions": 0,
+  "maximum_candidates": 0,
+  "maximum_directional_F64_endpoints": 13836,
+  "maximum_dual_RHS_products": 13542,
+  "maximum_dual_coefficient_products": 1878072,
+  "maximum_exact_dual_checks": 1,
+  "maximum_fixed_B_radius_norm_checks": 1,
+  "maximum_original_point_Q49_forms": 26330,
+  "maximum_point_full196_norm_checks": 1,
+  "maximum_real_parameter_points": 1,
+  "maximum_selected_point_Q49_forms": 378,
+  "maximum_solver_calls": 1,
+  "maximum_solver_constructions": 1,
+  "maximum_solver_iterations": 200,
+  "maximum_sqrt_bound_iterations": 8,
+  "maximum_support_center_products": 147,
+  "maximum_support_checks": 3,
+  "maximum_support_vector_square_products": 294,
+  "method": {
+    "bytes": 9233,
+    "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_solver_preparation/METHOD_FOR_REVIEW_ZH.md",
+    "sha256": "df5094718699216da26c8c341deb0c7f9c8cb93d5fd4ca6ad449d0fdbbaf7fb8"
+  },
+  "new_Actor_calls": 0,
+  "new_advantage_rows": 0,
+  "new_architecture_or_representation": false,
+  "new_argmax_calls": 0,
+  "new_head_calls": 0,
+  "new_rho_tau_or_margin_added": false,
+  "new_value_DP_calls": 0,
+  "no_automatic_storage_head_or_value_followup": true,
+  "nonselected_new_actions_fixed": false,
+  "objective": "P=zero147x147; q=zero147; pure necessary-domain feasibility",
+  "only126_necessary_groups_checked": true,
+  "original_active_origin_counts": {
+    "0": 8865,
+    "1": 4300
+  },
+  "original_active_rows": 13165,
+  "original_full196_radius_squared_exact": "16",
+  "original_new_quality_data": "all177already_exposed",
+  "original_outer_box_center": "SHARED_PARAMETERS.f64le[490:637] original parent, never q0 or rounded center",
+  "original_outer_box_coordinates": 147,
+  "original_outer_box_halfside_exact": "112263146002103006206191890674319089359/340282366920938463463374607431768211456",
+  "original_total_numeric_conditions": 46686,
+  "output": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_solver_preparation/execution_v1",
+  "parameter_family": "shared147; fixedB49 and all other parameters, H, legal mask and terminal scores",
+  "prior_support_at_most_one_family_not_claimed": true,
+  "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "python_version": "3.12.16",
+  "required_allowed_intersected_before_full_group_safe_set": true,
+  "resource": {
+    "cpu_seconds": 180,
+    "max_artifact_bytes": 16777216,
+    "memory_bytes": 1073741824,
+    "wall_seconds": 240
+  },
+  "resource_accounting": {
+    "KILL_reap_wait_seconds": 5,
+    "OS_hard_CPU_seconds": 181,
+    "TERM_grace_seconds": 2,
+    "entire_job_wall_bound_claimed": false,
+    "incomplete_RESULT_or_unmatched_intents_keeps_unknown": true,
+    "optimizer_internal_points_not_claimed_to_be_one": true,
+    "parent_wait_threshold_seconds": 240
+  },
+  "review_complete": true,
+  "root_and_independent_review_required_before_scientific_launch": true,
+  "root_reachability_graph_computation": false,
+  "schema": "hepta.singleton126-outer-necessary-solve.v1",
+  "scientific_key": "wsp4f65-singleton126-outer-feasibility-20261221-v1",
+  "selected_active_rows": 377,
+  "selected_constant_rows": 102,
+  "selected_groups": 126,
+  "selected_original_state_rows": 179,
+  "selected_strict_metadata_rows": 300,
+  "shared_inputs": {
+    "ENVIRONMENT_INVENTORY_SOURCE": {
+      "bytes": 1600,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_solver_preparation/inspect_environment_only.py",
+      "sha256": "c44df36b4cd756464f9bfa053c744896e53d408022277956bea3b579f953a9bf"
+    },
+    "ENVIRONMENT_INVENTORY_TOOL_RECEIPT": {
+      "bytes": 249,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_solver_preparation/ENVIRONMENT_INVENTORY_TOOL_RECEIPT.json",
+      "sha256": "73d50cfb76111dcd45237600a8de047922d3fdf23c47c25ff7dddeb1ccfa235b"
+    },
+    "N0_GROUPS": {
+      "bytes": 78381,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_necessary_preparation/execution_v1/SELECTED_WEIGHTED_GROUPS.private.json.gz",
+      "sha256": "13424c88327777e25b3cb177332a6492147f301085b430f41a28db8ed1c42959"
+    },
+    "N0_PARENT": {
+      "bytes": 2393,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_necessary_preparation/execution_v1/PARENT_RECEIPT.json",
+      "sha256": "8682ecc59139477bc331bc69e8054084ae00919f2760d3014c44df65c3dfc73f"
+    },
+    "N0_PROTOCOL": {
+      "bytes": 10285,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_necessary_preparation/PROTOCOL_FROZEN.json",
+      "sha256": "097df046d53357b2c56a98bf6ae6fa9b2ec60bae529dcf13ed615e3f73121f45"
+    },
+    "N0_RESULT": {
+      "bytes": 4322,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_necessary_preparation/execution_v1/RESULT_PUBLIC.json",
+      "sha256": "6913a7076ad0f97242c241a6f96aa0905541ea39a14ea27542be3202b66bc095"
+    },
+    "N0_REVIEW": {
+      "bytes": 2239,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_necessary_preparation/INDEPENDENT_EXECUTION_REVIEW.json",
+      "sha256": "de8af92c8fa20aebd80eb8e9caa577227e61aa9b5cb3851ae55428f6ee84bb8c"
+    },
+    "N0_SELECTION": {
+      "bytes": 21831,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_necessary_preparation/execution_v1/FIXED_SINGLETON_SELECTION.private.json",
+      "sha256": "d1dc614fcad909611cbd64507ae5128753b281fca1b047709b4605ec5e82e0c3"
+    },
+    "QUALIFICATION_PROTOCOL": {
+      "bytes": 2785,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_solver_preparation/qualification/PROTOCOL_FROZEN.json",
+      "sha256": "8fe77ae163e14fddefa4223de46107582a209e20ed7243302626cdbfe703640c"
+    },
+    "QUALIFICATION_RESULT": {
+      "bytes": 1066,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_solver_preparation/qualification/execution_v1/RESULT.json",
+      "sha256": "c6fcfb3779f2234b59d51a3e65a3c7a07179c13596d26fde0bc7d2703c49965b"
+    },
+    "QUALIFICATION_SOURCE": {
+      "bytes": 12552,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_solver_preparation/qualification/qualify_outer_and_control.py",
+      "sha256": "cae513e1397da5b97e64bd70ffe23c053eb3444aca4ec94bdff7ce2674855787"
+    },
+    "QUALIFICATION_TOOL_RECEIPT": {
+      "bytes": 1323,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_singleton126_solver_preparation/qualification/TOOL_RECEIPT.json",
+      "sha256": "10d6eef3e2c96d9d2881aaff6f8a566727d81738b4779b977009bbbeed9a258a"
+    },
+    "SHARED_EXACT_CONTRACT.zip": {
+      "bytes": 1147800,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_EXACT_CONTRACT.zip",
+      "sha256": "5c98e38ec7a741fe3e5489934a26b87a01908bef0355d71db0a7559b3b17e7fb"
+    },
+    "SHARED_H_NEW.f64le": {
+      "bytes": 1743616,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_H_NEW.f64le",
+      "sha256": "57589059b8e49ce6d2c6c8d0e9b56a502741bdc592416d5988d73cb1e9e32b43"
+    },
+    "SHARED_H_OLD.f64le": {
+      "bytes": 3215184,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_H_OLD.f64le",
+      "sha256": "e68c672acd9b4dd363e64b390f4635c0f9a5013ca3229cd9a25bf7a7777e5c76"
+    },
+    "SHARED_NEW_GROUP_IDS.i32le": {
+      "bytes": 17792,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_NEW_GROUP_IDS.i32le",
+      "sha256": "f62e084f3b1a6f7e46d170e1fa5dafe916136843b4816629b27bad1885d666d3"
+    },
+    "SHARED_PARAMETERS.f64le": {
+      "bytes": 5488,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_PARAMETERS.f64le",
+      "sha256": "03df48130e871f380525541268c41399b3fb9f3b1df64916063902b40e3dbe4a"
+    },
+    "SHARED_R3_MODEL.json.gz": {
+      "bytes": 162023,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_R3_MODEL.json.gz",
+      "sha256": "90bfccc4a25c7facf56fa960f6cd613ee994602a7ed7cc97b3e9ec8ea80b1aff"
+    },
+    "SHARED_RHS.f64le": {
+      "bytes": 105320,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_RHS.f64le",
+      "sha256": "f2818dac4e553c9af53084a64ff4a1b0a7ad207e99275514f4a9524e5640bd1f"
+    },
+    "SHARED_ROW_IDENTITIES.i32le": {
+      "bytes": 263300,
+      "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/SHARED_ROW_IDENTITIES.i32le",
+      "sha256": "9aa272c6d0e38e082be5684f2c5392a782eb0b64926bc47d83fbd431cf8e7487"
+    }
+  },
+  "solver_settings": {
+    "direct_solve_method": "qdldl",
+    "max_iter": 200,
+    "max_threads": 1,
+    "time_limit": 120.0,
+    "tol_feas": 1e-10,
+    "tol_gap_abs": 1e-10,
+    "tol_gap_rel": 1e-10,
+    "tol_infeas_abs": 1e-10,
+    "tol_infeas_rel": 1e-10,
+    "verbose": true
+  },
+  "solver_settings_repr": "DefaultSettings {\n    max_iter: 200,\n    time_limit: 120.0,\n    verbose: true,\n    max_step_fraction: 0.99,\n    tol_gap_abs: 1e-10,\n    tol_gap_rel: 1e-10,\n    tol_feas: 1e-10,\n    tol_infeas_abs: 1e-10,\n    tol_infeas_rel: 1e-10,\n    tol_ktratio: 1e-6,\n    reduced_tol_gap_abs: 5e-5,\n    reduced_tol_gap_rel: 5e-5,\n    reduced_tol_feas: 0.0001,\n    reduced_tol_infeas_abs: 5e-12,\n    reduced_tol_infeas_rel: 5e-5,\n    reduced_tol_ktratio: 0.0001,\n    equilibrate_enable: true,\n    equilibrate_max_iter: 10,\n    equilibrate_min_scaling: 0.0001,\n    equilibrate_max_scaling: 10000.0,\n    linesearch_backtrack_step: 0.8,\n    min_switch_step_length: 0.1,\n    min_terminate_step_length: 0.0001,\n    max_threads: 1,\n    direct_kkt_solver: true,\n    direct_solve_method: \"qdldl\",\n    static_regularization_enable: true,\n    static_regularization_constant: 1e-8,\n    static_regularization_proportional: 4.930380657631324e-32,\n    dynamic_regularization_enable: true,\n    dynamic_regularization_eps: 1e-13,\n    dynamic_regularization_delta: 2e-7,\n    iterative_refinement_enable: true,\n    iterative_refinement_reltol: 1e-13,\n    iterative_refinement_abstol: 1e-12,\n    iterative_refinement_max_iter: 10,\n    iterative_refinement_stop_ratio: 5.0,\n    presolve_enable: true,\n    input_sparse_dropzeros: false,\n    chordal_decomposition_enable: true,\n    chordal_decomposition_merge_method: \"clique_graph\",\n    chordal_decomposition_compact: true,\n    chordal_decomposition_complete_dual: true,\n    pardiso_iparm: iparm array [i32; 64],\n    pardiso_verbose: false,\n}",
+  "source_pins": {
+    "check_terminal_dual.py": {
+      "bytes": 6463,
+      "sha256": "460f7c46768f7c00877e051038c2ae7bcebea77ac0f9119e35594ba0627986ca"
+    },
+    "check_terminal_point.py": {
+      "bytes": 3982,
+      "sha256": "4b13ccce4b959f23a7cdeaf4106dce414b2aa9e7a40959b24b73758a756848a6"
+    },
+    "compile_outer.py": {
+      "bytes": 5186,
+      "sha256": "9582442ba1a34f25d49f030c7987054f02e54e6fb1c6e9a833d589a3e6b0fdfb"
+    },
+    "dual_bound_math.py": {
+      "bytes": 2409,
+      "sha256": "6210c88e8a6cb2a59fd8a9a46028527202fa7a1188f2bbc4ffc5ad1882ef2151"
+    },
+    "durable.py": {
+      "bytes": 1539,
+      "sha256": "0d12088207208ad935b0054ebac50f2a92f4244249df1e2b269ac88c09d5b2ca"
+    },
+    "exact_shared_final.py": {
+      "bytes": 4479,
+      "sha256": "6000ae39130c69091791840bd040e4181636512cff2d6943f3db27400268595e"
+    },
+    "load_shared_problem.py": {
+      "bytes": 12201,
+      "sha256": "863373959bb6c9da28b7eb0ce74026c7f78f7c4bdcb54a56cb1cec8147c3c524"
+    },
+    "outer_domain.py": {
+      "bytes": 2524,
+      "sha256": "4428893d748883bc442dfce36c78fc51adfb98dea1ecfd4b3ee90b1fb712f3e2"
+    },
+    "result_contract.py": {
+      "bytes": 8622,
+      "sha256": "28a6424dc85034bcaa571391f5ff2b56a87065e6e74fb9a5073db1d1fad62e1e"
+    },
+    "run_scientific_once.py": {
+      "bytes": 8895,
+      "sha256": "30827f65723b447b5e35a976eaf6fd8916ab875f04b985977ca04b979b6a5fec"
+    },
+    "selected_inputs.py": {
+      "bytes": 6849,
+      "sha256": "d31d79c5c5a326e5a26f65e1e2a44e91d681affdb25eff1d88bf0f351ad2d0c4"
+    },
+    "shared_q147_codec.py": {
+      "bytes": 8464,
+      "sha256": "5f70e6e08ac388a7e93ad5d25d0cc69eb0d70167bdac982f506d64828947c8bc"
+    },
+    "shared_rows.py": {
+      "bytes": 10222,
+      "sha256": "c319a8bbf5388ef019442320909c32244d3a3a7cb26ce1f0226ac8bf36532314"
+    },
+    "solve_necessary.py": {
+      "bytes": 9238,
+      "sha256": "ddcc73dc407f8de0c0e4b5afdffd86205f425f2c8be8f424e69dc91641e4bdd4"
+    },
+    "target_rows.py": {
+      "bytes": 5154,
+      "sha256": "654a8e38dad701216f4ab88a03bc9980b8bd5c6844ed7c51577a01a25eebe8fa"
+    }
+  },
+  "stage": "singleton126_outer_necessary_solve",
+  "training_steps": 0,
+  "upstream_protocol": {
+    "bytes": 37486,
+    "path": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/inputs/UPSTREAM_SUPPORT1_PROTOCOL.json",
+    "sha256": "8b449cdc15a09c7f48710bb1209e7bd396c090c846a6e616ebe14417fd92e9bc"
+  },
+  "vendor": "/workspace/scratch/4f65de059a71/neuron_audit/e6_shared_solver/vendor",
+  "venue_context": {
+    "Colab_T4_authenticated_ready": 2,
+    "GPU_operations_in_this_frozen_implementation": 0,
+    "latest_root_reported_observation": "2026-12-21 about 05:00 EST",
+    "prior_zero_ready_not_current": true,
+    "resource_budget_unchanged": true,
+    "selected_CPU_only_QDLDL_and_Fraction_semantics_unchanged": true
+  },
+  "weak_real_feasibility_not_strict_action_admission": true
+}
