@@ -231,6 +231,14 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 关闭范围是head来源关联。shared-base/encoder真实语义、训练rows和cell frontier仍待各自owner接纳；A3直接调用port.propose，不能与A2外层owner测试拼成整条部署入口已通过。工件service重开回读也不等于A2 attempt持久化或下一run采用。
 
+### 持久训练接口改造与旧格式兼容
+
+[A4a 已接入产品源码](rust_raw_profile_learner_port/README_ZH.md)：现有 raw action-only profile 内部使用62行私有 learner port，五项方法委托真实 ridge learner。公开API、permit具体类型、授权consumer-entry、validators及原wire保持一致。产品共237行diff，最长受影响文件419行。
+
+原版本实际训练并导出8份admission/completion/artifact/journal/witness文件；新版本直接冷读同一字节，两个显式资格probe各1/1通过。新委托路径的17项原有生命周期gates全部通过，另列的2 ignored即上述两个已显式执行probe，不重复计数。三轮source drift为空；最后scoped just fmt，保留实测和最终源码pins，之后未重跑。冷读本身不创建learner或permit，不能与live gates混称同一次执行。
+
+该改动复用现有存储并保留raw格式，不支持A2 temporal-credit durable attempt；typed temporal profile及其来源/权限/完成语义继续单独接线。受控FixtureAuthority也不代表真实用户训练权限。
+
 ### 强线性基线已完成的原生数值资格
 
 现有 HIA product 的 memory_cell_q12_dot 可以设 n=26、h=1，表达 ordinary26 的线性 margin，无须经过 memory clip 或重新实现 dot。本轮采用固定输入范围 R=16、由已封存 beta 决定的权重尺度 W 和原校准 alpha，实际执行全部 6,144 行。域外输入明确 HOLD，不能静默裁剪 Gaussian 特征。

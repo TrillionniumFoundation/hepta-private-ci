@@ -1,0 +1,25 @@
+[workspace]
+members = ["hepta-types", "hepta-infer-core", "hepta-neuron", "candidate"]
+resolver = "3"
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+sha2 = "=0.10.9"
+serde = { version = "=1.0.230", features = ["rc"] }
+serde_json = "=1.0.157"
+pretty_assertions = "=1.4.1"
+
+[workspace.lints]
+rust = {}
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false

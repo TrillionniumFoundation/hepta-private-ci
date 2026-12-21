@@ -414,3 +414,6 @@ fn acknowledged_completion_cannot_be_rolled_back_or_hidden_by_a_partial_tail() -
     assert_eq!(fs::read(temp.0.join("training"))?, rolled_back);
     Ok(())
 }
+
+#[path = "cell_head_training_compatibility_tests.rs"]
+mod compatibility;

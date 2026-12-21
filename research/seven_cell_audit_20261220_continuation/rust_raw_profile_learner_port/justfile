@@ -1,0 +1,6 @@
+# Only the changed project's requested raw-profile gates; no full workspace suite.
+test *args:
+    cargo test --offline --locked -p codex-hepta-neuron --lib {{args}}
+
+fmt:
+    rustfmt --edition 2024 --config skip_children=true hepta-neuron/src/cell_head_training.rs hepta-neuron/src/cell_head_training_learner_port.rs hepta-neuron/src/cell_head_training_compatibility_tests.rs hepta-neuron/src/cell_head_training_tests.rs

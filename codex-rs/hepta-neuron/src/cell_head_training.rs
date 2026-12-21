@@ -11,9 +11,12 @@ use codex_hepta_types::Digest32;
 
 use crate::AnchorWitnessStore;
 use crate::CellHeadUpdateLearnerV1;
-use crate::CellUpdatePortV1;
 use crate::CellUpdateRequestV1;
 use crate::cell_head_update::request;
+
+#[path = "cell_head_training_learner_port.rs"]
+mod learner_port;
+use learner_port::RawActionOnlyLearnerPortV1;
 
 #[path = "cell_head_training_types.rs"]
 mod types;
@@ -106,17 +109,18 @@ impl<W: AnchorWitnessStore> CellHeadTrainingJournalV1<W> {
         request: &CellUpdateRequestV1,
         context: CellHeadTrainingContextV1<'_>,
     ) -> Result<CellHeadTrainingPreviewV1, E> {
+        let learner: &dyn RawActionOnlyLearnerPortV1 = learner;
         self.store.require_healthy()?;
         if self.store.status != CellHeadTrainingStatusV1::Empty {
             return Err(E::AttemptAlreadyAdmitted);
         }
-        if learner.attempt_receipt().is_some() {
+        if learner.original_attempt_receipt().is_some() {
             return Err(E::AttemptAlreadyAdmitted);
         }
-        learner.check_request(request)?;
+        learner.check_raw_request(request)?;
         self.store.owners.budget.validate()?;
         let (parent, observations) = learner
-            .training_admission_material(
+            .raw_admission_material(
                 context.binding,
                 context.supervision,
                 self.store.owners.budget.maximum_observation_bytes as usize,
@@ -204,6 +208,7 @@ impl<W: AnchorWitnessStore, A: CellHeadTrainingAuthorizationOwnerV1>
     /// permit without fitting; cold state remains unknown, never successful.
     /// Hard process CPU/time limits remain the enclosing host's responsibility.
     pub fn run(self) -> Result<CellHeadTrainingCompletionV1, E> {
+        let learner: &mut dyn RawActionOnlyLearnerPortV1 = self.learner;
         self.journal.store.require_healthy()?;
         let admission = match &self.journal.store.status {
             CellHeadTrainingStatusV1::AdmittedUnknown(a) => a.clone(),
@@ -223,10 +228,9 @@ impl<W: AnchorWitnessStore, A: CellHeadTrainingAuthorizationOwnerV1>
             if update != admission.model_update {
                 return Err(E::AuthorizationChanged);
             }
-            let result = self.learner.propose(&admission.inputs.request);
-            let attempt = self
-                .learner
-                .attempt_receipt()
+            let result = learner.propose_raw(&admission.inputs.request);
+            let attempt = learner
+                .original_attempt_receipt()
                 .ok_or(E::InvalidInput)?
                 .clone();
             if result != attempt.result {
@@ -234,7 +238,7 @@ impl<W: AnchorWitnessStore, A: CellHeadTrainingAuthorizationOwnerV1>
             }
             let completion = CellHeadTrainingCompletionV1 {
                 attempt,
-                artifact: self.learner.candidate_artifact().cloned(),
+                artifact: learner.raw_candidate_artifact().cloned(),
             };
             completion::validate(&completion, &admission)?;
             let bytes = completion::encode(
