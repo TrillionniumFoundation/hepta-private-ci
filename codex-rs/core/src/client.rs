@@ -2698,7 +2698,7 @@ impl ModelClientSession {
                     Some(Arc::clone(&self.turn_state)),
                     admitted_provider_attempt
                         .as_ref()
-                        .map(|attempt| attempt.dispatch_metadata()),
+                        .map(AdmittedProviderAttempt::dispatch_metadata),
                     hosted_configuration::dispatch_guard(&configuration),
                 )
                 .await;
