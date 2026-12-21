@@ -4,6 +4,7 @@ include!("../../../hia/cargo_fd_build.rs");
 fn main() {
     if std::env::var_os("CARGO_FEATURE_INTUITION_CALIBRATED").is_some() {
         link_native("intuition_calibrated");
+        link_native("intuition_admission");
     }
     if std::env::var_os("CARGO_FEATURE_OBJECTIVE_TIMESTAMP").is_some() {
         link_native("objective_timestamp");

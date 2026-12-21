@@ -2943,7 +2943,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "Existing calibrated Intuition numeric reduction after unchanged validate_request: legal/veto, OOD and confidence screening; exact signed Q32 utility/confidence/canonical tie order; counter probability and draw admission; original risk/disposition precedence; complete candidate, abstain and slow-path propensities. Intelligence and Agentd forward their opt-in feature to the existing Intuition call chain. Identity, artifact verification, canonical receipt bytes, random stream source and DENY_ALL authority stay in the host. No persistent owner or new external effect is claimed.",
+      "production_entry": "Existing calibrated Intuition numeric reduction after separately qualified ordered request admission: legal/veto, OOD and confidence screening; exact signed Q32 utility/confidence/canonical tie order; counter probability and draw admission; original risk/disposition precedence; complete candidate, abstain and slow-path propensities. Intelligence and Agentd forward their opt-in feature to the existing Intuition call chain. Identity, artifact verification, canonical receipt bytes, random stream source and DENY_ALL authority stay in the host. No persistent owner or new external effect is claimed.",
       "consumer_packages": [
         {
           "package": "codex-hepta-intuition",
@@ -2979,6 +2979,53 @@
       "source_sha256": "2d4a39094fd4932ba769f77e4b7e6ae4861788c2dc75806da09b10f7a77edc39",
       "authored_from_revision": "c9aecced79779485e57883d3e967137e7a887612",
       "abi_contract": "hia/intuition_calibrated.buffer_contract.json"
+    },
+    {
+      "module": "intuition_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing calibrated Intuition ordered request admission: candidate count, required digests, exact unchanged candidate encodings, completeness count, artifact bindings/generation/windows/quality, byte-lexicographic candidate order and support. Reuses the existing intuition-calibrated opt-in feature. Rust retains canonical encodings and Digest32 hashing, typed identity construction, outer V2/V3/V4 checks, artifact authentication, receipts and DENY_ALL authority; no writer or new external effect.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-calibrated"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-calibrated"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-calibrated"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_admission_abi.py",
+      "source_revision": null,
+      "source_git_blob": "e508948ec3898b19ac080ca41961149d65deb8e7",
+      "source_sha256": "a73901a9c85f4b70ace7d6a0c783d3d8bc4dbb9db0833c799abf87921e088adb",
+      "authored_from_revision": "c9aecced79779485e57883d3e967137e7a887612",
+      "abi_contract": "hia/intuition_admission.buffer_contract.json"
     }
   ],
   "platform_components": [

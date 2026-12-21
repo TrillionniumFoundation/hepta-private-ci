@@ -6,6 +6,7 @@
 //! measurements and supply a correctly generated random draw; nonzero digests
 //! alone establish neither fact. It grants no dispatch or effect authority.
 
+#[cfg(any(test, not(feature = "hia-native")))]
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
@@ -201,6 +202,9 @@ pub(crate) fn decide_calibrated_with_routing(
     request: CalibratedDecisionRequestV1,
     routing: KernelRiskRouting,
 ) -> Result<CalibratedIntuitionReceiptV1, CalibratedError> {
+    #[cfg(feature = "hia-native")]
+    admission_native::validate(&request)?;
+    #[cfg(not(feature = "hia-native"))]
     validate_request(&request)?;
 
     #[cfg(feature = "hia-native")]
@@ -241,6 +245,10 @@ type Reduction = (
 #[cfg(feature = "hia-native")]
 #[path = "calibrated_native.rs"]
 mod native;
+
+#[cfg(feature = "hia-native")]
+#[path = "calibrated_admission_native.rs"]
+mod admission_native;
 
 #[cfg(any(test, not(feature = "hia-native")))]
 fn reduce_rust(
@@ -295,6 +303,7 @@ fn reduce_rust(
     ))
 }
 
+#[cfg(any(test, not(feature = "hia-native")))]
 fn validate_request(request: &CalibratedDecisionRequestV1) -> Result<(), CalibratedError> {
     validate_candidate_count(request.candidates.len())?;
     for (name, digest) in [

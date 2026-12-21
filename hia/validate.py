@@ -748,6 +748,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_neuron_interval_plan_abi.py",
                           "test_neuron_calibration_abi.py",
                           "test_intuition_calibrated_abi.py",
+                          "test_intuition_admission_abi.py",
                           "test_neuron_runtime_config_abi.py",
                           "test_neuron_output_plan_abi.py",
                           "test_neuron_calibration_profile_abi.py",

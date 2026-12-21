@@ -432,3 +432,8 @@ pub use objective_timestamp::objective_timestamp;
 mod intuition_calibrated;
 #[cfg(feature = "intuition-calibrated")]
 pub use intuition_calibrated::intuition_calibrated;
+
+#[cfg(feature = "intuition-calibrated")]
+mod intuition_admission;
+#[cfg(feature = "intuition-calibrated")]
+pub use intuition_admission::intuition_admission;

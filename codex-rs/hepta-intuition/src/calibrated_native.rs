@@ -1,4 +1,4 @@
-//! Typed boundary for the calibrated integer decision; admission stays in Rust.
+//! Typed boundary for the calibrated integer decision; admission has its own HIA boundary.
 use super::*;
 
 pub(super) fn reduce(

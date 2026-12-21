@@ -76,7 +76,7 @@
     "5": "ProbabilityForIneligibleCandidate at the exact row index"
   },
   "error_order": [
-    "unchanged typed validate_request precedes native invocation",
+    "ordered request admission precedes the numeric native invocation",
     "raw shape/scalar/workspace checks",
     "output capacity",
     "counter stream nonzero",
@@ -94,5 +94,5 @@
   "maximum_input_bytes": 6224,
   "maximum_reply_bytes": 1088,
   "arithmetic": "At most 128 candidate probabilities plus abstain, each <= 2^32: checked-u64 sums are exact below 2^40. Signed utility ordering preserves the full i64 range; exact utility/confidence ties retain the first canonical ID.",
-  "scope": "Numeric reduction only. Existing request identity, completeness, canonical order, artifact checks, validity windows, quality checks, receipt encodings, RNG source and DENY_ALL authority remain in their original typed callers. No new writer, activation or external effect is introduced."
+  "scope": "Numeric reduction only. Ordered request checks are provided by the separate intuition_admission component under the same opt-in feature. Typed identity construction, canonical encoding and hashing, artifact authentication, outer V2/V3/V4 checks, receipt encodings, RNG source and DENY_ALL authority retain their existing host boundaries. No new writer or external effect."
 }
