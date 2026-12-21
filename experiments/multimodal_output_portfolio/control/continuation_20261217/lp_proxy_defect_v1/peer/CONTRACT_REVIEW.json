@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.LP-proxy-defect-independent-static-contract-review.v1",
+  "source": {
+    "bytes": 29892,
+    "sha256": "e4e451e175158454a848821e903097dbb5b9f143bae503ea9bdcaf69618c6651",
+    "git_blob": "ba0437d5a36d3b5ccbcf39d67508607ba3aa6cd4"
+  },
+  "spec_template": {
+    "bytes": 13449,
+    "sha256": "e90baf9b25fb6161cdb37fa0c48856dd7e107c406fe9379cf8cdc240eae73c8a",
+    "git_blob": "0bb6819060af668a03ee84114bcb758f4316aa52"
+  },
+  "RUN": {
+    "bytes": 4552,
+    "sha256": "b991bc0dca43900f38a9344fd836ab603ac64b5438211ffce02300f661377512",
+    "git_blob": "6ce265d2efd3140fcf8a889af9ed8082eee3d4a1"
+  },
+  "CALL": {
+    "bytes": 1600,
+    "sha256": "313f0a5cbff8fcab2636d10f7524786594142ea5d6e8c6c12625951e61044940",
+    "git_blob": "009d46c9a5cf14ca3731b475751397c248420f59"
+  },
+  "exact_work_caps": {
+    "wall_ms": 20000,
+    "checks": 2000000,
+    "report_file_bytes": 2097152,
+    "total_input_bytes": 8388608,
+    "source_bytes": 65536,
+    "spec_bytes": 65536,
+    "rational_products": 84672,
+    "integer_products": 3000000,
+    "gcd_steps": 100000000,
+    "input_integer_bits": 8192,
+    "result_integer_bits": 65536,
+    "intermediate_integer_bits": 131072
+  },
+  "fixed_menu": {
+    "contexts": 8,
+    "candidate_labels": [
+      "lambda_1",
+      "lambda_1_2",
+      "lambda_1_4"
+    ],
+    "lambda_pairs": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "1",
+        "4"
+      ]
+    ],
+    "laws": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "modalities": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "physical_leaves": 73,
+    "archive_records": 32,
+    "quality_values": 9344,
+    "probability_law_positions": 96,
+    "coordinate_positions": 288,
+    "prediction_products": 288,
+    "leaf_products_per_available_coordinate": 292,
+    "TV_products_per_available_coordinate": 1,
+    "maximum_rational_products": 84672,
+    "law_mode_groups": 36,
+    "law_context_groups": 72,
+    "law_groups": 9,
+    "aggregate_memberships": 864,
+    "new_candidate_or_selection_calls": 0,
+    "cross_term_computed_separately": false
+  },
+  "candidate_execution_count": 0,
+  "actual_diagnostic_status": "NOT_RUN_BY_T",
+  "concrete_binding": {
+    "allowed_fields": [
+      "binding_state",
+      "report_pins.rational",
+      "report_pins.model",
+      "report_pins.structure"
+    ],
+    "required_state": "complete_normal_receiver_pins",
+    "required_complete_originals": [
+      "RESULT.json",
+      "MANIFEST.json",
+      "RATIONAL_AND_QUALITY.json",
+      "REPRESENTED_MODEL.json",
+      "STRUCTURE_AND_DECISION.json"
+    ],
+    "root_must_bind_full_bytes_SHA_Git": true,
+    "three_detail_manifest_links_required": true,
+    "reverse_clearing_only_allowed_fields_must_equal_template": true,
+    "source_budget_menu_archive_identity_and_existing_two_report_pins_unchanged": true,
+    "exact_concrete_SPEC_pin_must_be_frozen_before_invocation": true,
+    "future_concrete_SPEC_read_by_T": false
+  },
+  "arithmetic": {
+    "coordinate_formula": "3 candidates * 3 laws * 8 contexts * 4 modalities = 288",
+    "rational_product_formula": "288 + 293 * available_coordinates <= 84672",
+    "aggregate_formula": "36 + 72 + 9 = 117 groups; 3*288=864 memberships",
+    "exact_identity": "DeltaQ=M+P; M=sum p1*(q1-q0); P=sum (p1-p0)*q0; R=DeltaQ-lambda*(saved Ac)",
+    "cross_term_belongs_entirely_to_M": true,
+    "deficit_identity": "kappa-Q1=(kappa-Q0)-lambda*(saved Ac)-R",
+    "TV_bound": "abs(P) <= (max(q0)-min(q0))*TV(p1,p0)",
+    "unavailable_law_retains_all_32_positions": true,
+    "signed_kappa_original_gate_unchanged": true,
+    "nonregression_diagnostic_only": true,
+    "actual_leaf_or_model_arithmetic_executed_in_peer": false
+  },
+  "lifecycle": {
+    "dispatch_authority": "ROOT_ONLY",
+    "once": true,
+    "automatic_replay": false,
+    "RUN_has_intrinsic_entered_or_existing_result_guard": false,
+    "outer_ROOT_unique_dispatch_and_complete_result_preservation_required": true,
+    "cooperation_wall_not_OS_CPU_RSS": true,
+    "GCD_wall_check_period_steps": 1024,
+    "wall_field_excludes_final_serialization_and_hash": true,
+    "final_normal_return_tick_after_serialization_and_hash": true,
+    "failure_does_not_reclassify_original_science": true,
+    "actual_normal_diagnostic_not_thetaF_or_deployment": true
+  },
+  "preserved_original_scientific_status": {
+    "status": "PARTIAL_RESTORATION",
+    "selected": "lambda_1_2",
+    "thetaF": null,
+    "historical_origin": "previous_norm2d_round",
+    "historical_label": "lambda_1"
+  }
+}

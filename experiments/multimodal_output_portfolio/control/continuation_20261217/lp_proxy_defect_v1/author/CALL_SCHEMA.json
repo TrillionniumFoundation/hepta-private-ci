@@ -1,0 +1,37 @@
+{
+  "schema": "ROOT-functions-pure-rational-LP-proxy-defect-call.v1",
+  "callable": "diagnoseProxyDefect(bundle)",
+  "source_format": "complete named function source ending in one LF; evaluate only after metadata pin check",
+  "bundle_fields": {
+    "source_text": "complete exact diagnose_proxy_defect.js text",
+    "spec_text": "complete concrete SPEC.json text; template cannot be executed",
+    "spec_pin": "exact {bytes,sha256,git_blob} for concrete SPEC",
+    "texts": "exact keys result,manifest,rational,model,structure; each value a complete original UTF-8 JSON text"
+  },
+  "import_or_IO_inside_function": false,
+  "original_sources_imported": false,
+  "result_cases": {
+    "normal": "{normal:true,result,result_text,result_pin}; exact whole canonical JSON also returned",
+    "failure": "{normal:false,failure,failure_text,failure_pin}; preserve original science/receiver status"
+  },
+  "execution_authority": "ROOT_ONLY",
+  "budget": {
+    "wall_ms": 20000,
+    "checks": 2000000,
+    "report_file_bytes": 2097152,
+    "total_input_bytes": 8388608,
+    "source_bytes": 65536,
+    "spec_bytes": 65536,
+    "rational_products": 84672,
+    "integer_products": 3000000,
+    "gcd_steps": 100000000,
+    "input_integer_bits": 8192,
+    "result_integer_bits": 65536,
+    "intermediate_integer_bits": 131072,
+    "outer_functions_initial_yield_ms": 30000,
+    "author_claims_OS_CPU_or_RSS_enforcement": false,
+    "cooperative_wall_guard": true,
+    "output_text_bytes_max": 4194304
+  },
+  "lifecycle": "One ROOT invocation after full static review and concrete binding; no automatic replay."
+}

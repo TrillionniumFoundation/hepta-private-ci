@@ -1,0 +1,9 @@
+# 静态理论的状态追加
+
+THEORY_ZH.md（Git e65f9b2d3c9a22d02a4885655e952075cf2d4c20，15560B，SHA50e996a15ee4ee2b40ac08aeb91e7d501b9b6f7c45d28c03052fd7ddfa3dde3c）保留编写时 receiver 尚未运行的时间顺序事实，不覆盖旧文。
+
+之后 ROOT 已报告独立 receiver job1a296dd0645-d253-242a normal exit0、23,181,025 checks、CPU29.228911354/wall42.814661149s/RSS105021440。RESULT为8118B，SHAf460009b52ee14e91fd655a6f8d166f8edb7455294ae52ddcc072ecbac540584，Git a2a2cc676c17d0f6633b4b89b9b1f1df3fbc73d3；MANIFEST为1164B，SHA1f24c746cca57cd7a506eb0434fedae58c47e08672f6339509c11c7392d6a7a4，Git041794afba938efc23762ce1f8abef8e5d176ff5。thetaF仍null，原old lambda_1保留。
+
+这段状态来自ROOT的正常接收消息；本作者的这两个新Git只读查询尚未取得完整正文（RESULT返回404）。本JS诊断不先填任何M/P/R结果，也不把已有producer汇总当这些量的独立值。
+
+新JS合同只替代未发布、未运行的Python诊断草稿；原科学源、原独立receiver源码、原96门与所有原件不变。算法建议仍是前瞻静态方法，未成为科学启动授权。

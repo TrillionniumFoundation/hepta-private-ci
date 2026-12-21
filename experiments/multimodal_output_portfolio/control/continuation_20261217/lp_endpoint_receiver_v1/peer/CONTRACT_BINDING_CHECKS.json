@@ -1,0 +1,536 @@
+{
+  "schema": "LP-endpoint-receiver-static-binding-metadata.v1",
+  "normal": true,
+  "checks": 145,
+  "items": [
+    "INPUT whole JSON reverse-binding exact",
+    "INPUT whole original text reverse-binding exact",
+    "PROCESS whole JSON reverse-binding exact",
+    "PROCESS whole original text reverse-binding exact",
+    "Actual request only substitutes actual INPUT SHA",
+    "Actual request contains no template placeholder",
+    "No HOME or CODEX_HOME override",
+    "Manifest bound bytes",
+    "Terminal bound bytes",
+    "PROCESS INPUT bytes",
+    "Manifest bound sha256",
+    "Terminal bound sha256",
+    "PROCESS INPUT sha256",
+    "Manifest bound git_blob",
+    "Terminal bound git_blob",
+    "PROCESS INPUT git_blob",
+    "Original generation terminal job exact",
+    "Native terminal exit_code",
+    "Native terminal state",
+    "Native terminal audit_recorded",
+    "Native terminal automatic_retry",
+    "Native terminal cancelled",
+    "Native terminal timed_out",
+    "Native terminal output_complete",
+    "Native terminal output_durable",
+    "Native terminal terminal_publication_confirmed",
+    "Native terminal terminal_publication_protocol",
+    "Terminal stdout not truncated",
+    "Terminal stdout no log error",
+    "Terminal stdout synced",
+    "Terminal stdout full byte count",
+    "Terminal stderr not truncated",
+    "Terminal stderr no log error",
+    "Terminal stderr synced",
+    "Terminal stderr full byte count",
+    "Author concrete payload count",
+    "Author concrete payload byte total",
+    "Known concrete payload receive_lp_endpoints.py",
+    "Complete payload receive_lp_endpoints.py bytes",
+    "Complete payload receive_lp_endpoints.py sha256",
+    "Complete payload receive_lp_endpoints.py git_blob",
+    "Known concrete payload lp_phase_data.py",
+    "Complete payload lp_phase_data.py bytes",
+    "Complete payload lp_phase_data.py sha256",
+    "Complete payload lp_phase_data.py git_blob",
+    "Known concrete payload lp_model_data.py",
+    "Complete payload lp_model_data.py bytes",
+    "Complete payload lp_model_data.py sha256",
+    "Complete payload lp_model_data.py git_blob",
+    "Known concrete payload WRAPPER_EXACT_DELTA.patch",
+    "Complete payload WRAPPER_EXACT_DELTA.patch bytes",
+    "Complete payload WRAPPER_EXACT_DELTA.patch sha256",
+    "Complete payload WRAPPER_EXACT_DELTA.patch git_blob",
+    "Known concrete payload PHASE_EXACT_DELTA.patch",
+    "Complete payload PHASE_EXACT_DELTA.patch bytes",
+    "Complete payload PHASE_EXACT_DELTA.patch sha256",
+    "Complete payload PHASE_EXACT_DELTA.patch git_blob",
+    "Known concrete payload SOURCE_RELATION.json",
+    "Complete payload SOURCE_RELATION.json bytes",
+    "Complete payload SOURCE_RELATION.json sha256",
+    "Complete payload SOURCE_RELATION.json git_blob",
+    "Known concrete payload FIXED_MENU.json",
+    "Complete payload FIXED_MENU.json bytes",
+    "Complete payload FIXED_MENU.json sha256",
+    "Complete payload FIXED_MENU.json git_blob",
+    "Known concrete payload WORK_BUDGET.json",
+    "Complete payload WORK_BUDGET.json bytes",
+    "Complete payload WORK_BUDGET.json sha256",
+    "Complete payload WORK_BUDGET.json git_blob",
+    "Known concrete payload INPUT_TEMPLATE.json",
+    "Complete payload INPUT_TEMPLATE.json bytes",
+    "Complete payload INPUT_TEMPLATE.json sha256",
+    "Complete payload INPUT_TEMPLATE.json git_blob",
+    "Known concrete payload PROCESS_TEMPLATE.json",
+    "Complete payload PROCESS_TEMPLATE.json bytes",
+    "Complete payload PROCESS_TEMPLATE.json sha256",
+    "Complete payload PROCESS_TEMPLATE.json git_blob",
+    "Known concrete payload THEORY_ZH.md",
+    "Complete payload THEORY_ZH.md bytes",
+    "Complete payload THEORY_ZH.md sha256",
+    "Complete payload THEORY_ZH.md git_blob",
+    "Known concrete payload README_ZH.md",
+    "Complete payload README_ZH.md bytes",
+    "Complete payload README_ZH.md sha256",
+    "Complete payload README_ZH.md git_blob",
+    "Known concrete payload CONTRACT_BINDING_ZH.md",
+    "Complete payload CONTRACT_BINDING_ZH.md bytes",
+    "Complete payload CONTRACT_BINDING_ZH.md sha256",
+    "Complete payload CONTRACT_BINDING_ZH.md git_blob",
+    "Known concrete payload RECEPTION_PLAN_ZH.md",
+    "Complete payload RECEPTION_PLAN_ZH.md bytes",
+    "Complete payload RECEPTION_PLAN_ZH.md sha256",
+    "Complete payload RECEPTION_PLAN_ZH.md git_blob",
+    "Known concrete payload SCOPE.json",
+    "Complete payload SCOPE.json bytes",
+    "Complete payload SCOPE.json sha256",
+    "Complete payload SCOPE.json git_blob",
+    "Known concrete payload INPUT.json",
+    "Complete payload INPUT.json bytes",
+    "Complete payload INPUT.json sha256",
+    "Complete payload INPUT.json git_blob",
+    "Known concrete payload PROCESS.json",
+    "Complete payload PROCESS.json bytes",
+    "Complete payload PROCESS.json sha256",
+    "Complete payload PROCESS.json git_blob",
+    "Known concrete payload BINDING_RECEIPT.json",
+    "Complete payload BINDING_RECEIPT.json bytes",
+    "Complete payload BINDING_RECEIPT.json sha256",
+    "Complete payload BINDING_RECEIPT.json git_blob",
+    "11 stage paths",
+    "303860 stage bytes",
+    "11 unique stage paths",
+    "Stage source wrapper bytes",
+    "Stage source wrapper sha256",
+    "Stage source wrapper git_blob",
+    "Stage source core bytes",
+    "Stage source core sha256",
+    "Stage source core git_blob",
+    "Stage source identity bytes",
+    "Stage source identity sha256",
+    "Stage source identity git_blob",
+    "Stage source rational bytes",
+    "Stage source rational sha256",
+    "Stage source rational git_blob",
+    "Stage source media bytes",
+    "Stage source media sha256",
+    "Stage source media git_blob",
+    "Stage source phase bytes",
+    "Stage source phase sha256",
+    "Stage source phase git_blob",
+    "Stage source lp_model bytes",
+    "Stage source lp_model sha256",
+    "Stage source lp_model git_blob",
+    "Seven source byte total",
+    "Original manifest 58 payload entries",
+    "Original manifest names unique",
+    "Original manifest payload byte sum",
+    "Original manifest plus payload bytes 48121675",
+    "Original full-menu publication flags",
+    "Original manifest complete generation status",
+    "Generation INPUT nine dependency identities reverse-binding exact JSON",
+    "Generation INPUT reverse-binding exact original text",
+    "Original LP terminal bound bytes",
+    "Original LP terminal bound sha256",
+    "Original LP terminal bound git_blob"
+  ],
+  "template_input": {
+    "bytes": 19593,
+    "sha256": "e0f42d4b21dfbb7a513a9f953c2b7a996c78afa76b562e3e671d5997d40363d9",
+    "git_blob": "8263bf4412dcdee2f47432cb09ca9874ff29296f"
+  },
+  "concrete_input": {
+    "bytes": 20352,
+    "sha256": "813e225b146bd3770d16863cafbbd21c3e6a4d23a43523edc7db218be6633f06",
+    "git_blob": "490db86fc235ba5a87660b2b478513919f81f757"
+  },
+  "template_process": {
+    "bytes": 6859,
+    "sha256": "f463186f782e2e10e1bb5253aeb4516571b69daa705ff694528f432c3b7879f7",
+    "git_blob": "e4f6ddeac915ebe5914f7acbd76ee7eeb93b25f2"
+  },
+  "concrete_process": {
+    "bytes": 10675,
+    "sha256": "d6163b7289cd92439613c5a238aacfaa2866ba941686b3f4a891e6edb3765ba1",
+    "git_blob": "c774cf87df37100fbd41d857f46ef8cc4cfc16d4"
+  },
+  "author_concrete_delivery": {
+    "bytes": 20341,
+    "sha256": "318eb9d371302c06bea231c498a851b7b18a97aa802e2ff1350b17ed3b338e6f",
+    "git_blob": "7ed23142f29f78ac1a70ee4e547978b1f0611871"
+  },
+  "original_terminal": {
+    "bytes": 734,
+    "sha256": "6869d331cf2a4ebe407caf8a7a65f3f79fe6b5a248f915aa78718e88ab2fe477",
+    "git_blob": "79d992a6a5f6581eb928dda372312637930f66f5"
+  },
+  "manifest": {
+    "bytes": 7759,
+    "sha256": "48a8687df16bcca4fecc4283240de9ccb3d1abc2d4a63e47936b01f0bae30d3a",
+    "git_blob": "a3b1419afd3f43efaceb22b4f91a39a9fc493bbe"
+  },
+  "input_dynamic_differences": [
+    {
+      "path": "$.producer.manifest.bytes",
+      "before": null,
+      "after": 7759
+    },
+    {
+      "path": "$.producer.manifest.sha256",
+      "before": null,
+      "after": "48a8687df16bcca4fecc4283240de9ccb3d1abc2d4a63e47936b01f0bae30d3a"
+    },
+    {
+      "path": "$.producer.manifest.git_blob",
+      "before": null,
+      "after": "a3b1419afd3f43efaceb22b4f91a39a9fc493bbe"
+    },
+    {
+      "path": "$.producer.observed_total_bytes",
+      "before": null,
+      "after": 48121675
+    },
+    {
+      "path": "$.producer.original_job_id",
+      "before": null,
+      "after": "1a296caa0c5-d253-2328"
+    },
+    {
+      "path": "$.producer.terminal_representation",
+      "before": null,
+      "after": "direct_native_status"
+    },
+    {
+      "path": "$.producer.terminal_observation.bytes",
+      "before": null,
+      "after": 734
+    },
+    {
+      "path": "$.producer.terminal_observation.sha256",
+      "before": null,
+      "after": "6869d331cf2a4ebe407caf8a7a65f3f79fe6b5a248f915aa78718e88ab2fe477"
+    },
+    {
+      "path": "$.producer.terminal_observation.git_blob",
+      "before": null,
+      "after": "79d992a6a5f6581eb928dda372312637930f66f5"
+    },
+    {
+      "path": "$.producer.terminal_observation.origin_path",
+      "before": null,
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-lp-endpoints-v1/ROOT_PROCESS_STATUS.original.json"
+    },
+    {
+      "path": "$.producer.normal_observation_pins.0",
+      "added": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-lp-endpoints-receiver-v1/inputs/PRODUCER_TERMINAL.original.json",
+        "bytes": 734,
+        "sha256": "6869d331cf2a4ebe407caf8a7a65f3f79fe6b5a248f915aa78718e88ab2fe477",
+        "git_blob": "79d992a6a5f6581eb928dda372312637930f66f5",
+        "origin_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-lp-endpoints-v1/ROOT_PROCESS_STATUS.original.json"
+      }
+    },
+    {
+      "path": "$.binding_state",
+      "before": "TEMPLATE_PENDING_GENERATION_NORMAL_MANIFEST_TERMINAL_AND_TOTAL_BYTES",
+      "after": "CONCRETE_ROOT_RECEIVED_GENERATION_PINS"
+    }
+  ],
+  "process_dynamic_differences": [
+    {
+      "path": "$.source_admission.actual_input_contract_bytes",
+      "before": null,
+      "after": 20352
+    },
+    {
+      "path": "$.input.bytes",
+      "before": null,
+      "after": 20352
+    },
+    {
+      "path": "$.input.sha256",
+      "before": null,
+      "after": "813e225b146bd3770d16863cafbbd21c3e6a4d23a43523edc7db218be6633f06"
+    },
+    {
+      "path": "$.input.git_blob",
+      "before": null,
+      "after": "490db86fc235ba5a87660b2b478513919f81f757"
+    },
+    {
+      "path": "$.stage.complete_stage_payload_bytes",
+      "before": null,
+      "after": 303860
+    },
+    {
+      "path": "$.request",
+      "before": null,
+      "after": {
+        "args": [
+          "--user",
+          "--no-ask-password",
+          "--unit=hepta-phase1-lp-endpoints-receiver-v1.service",
+          "--wait",
+          "--pipe",
+          "--service-type=exec",
+          "--description=hepta-LP-endpoint-data:37869e21f814a2bc882f5e3bc63c490dca48dea51c189d00539f7986624d28cc:813e225b146bd3770d16863cafbbd21c3e6a4d23a43523edc7db218be6633f06",
+          "--working-directory=/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-lp-endpoints-receiver-v1",
+          "--property=Restart=no",
+          "--property=MemoryAccounting=yes",
+          "--property=CPUAccounting=yes",
+          "--property=MemoryMax=1073741824",
+          "--property=MemorySwapMax=0",
+          "--property=CPUQuota=100%",
+          "--property=CPUQuotaPeriodSec=100ms",
+          "--property=RuntimeMaxSec=155s",
+          "--property=CPUAffinity=0",
+          "--property=TimeoutStartSec=10s",
+          "--property=TimeoutStopSec=5s",
+          "--property=KillMode=control-group",
+          "--property=SendSIGKILL=yes",
+          "--property=NoNewPrivileges=yes",
+          "--property=Nice=15",
+          "--property=UnsetEnvironment=ATEN_CPU_CAPABILITY DNNL_DEFAULT_FPMATH_MODE MKL_CBWR MKL_DEBUG_CPU_TYPE MKL_NUM_THREADS OMP_NUM_THREADS ONEDNN_DEFAULT_FPMATH_MODE OPENBLAS_NUM_THREADS LD_LIBRARY_PATH LD_PRELOAD PYTHONPATH PYTHONHOME",
+          "--setenv=TMPDIR=/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-lp-endpoints-receiver-v1/tmp",
+          "--setenv=PATH=/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin:/usr/bin:/bin",
+          "--setenv=PYTHONNOUSERSITE=1",
+          "--setenv=PYTHONDONTWRITEBYTECODE=1",
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+          "-I",
+          "-B",
+          "-u",
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-lp-endpoints-receiver-v1/source/receive_lp_endpoints.py",
+          "--input",
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-lp-endpoints-receiver-v1/INPUT.json",
+          "--input-sha256",
+          "813e225b146bd3770d16863cafbbd21c3e6a4d23a43523edc7db218be6633f06"
+        ],
+        "cpu_quota_percent": 100,
+        "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-lp-endpoints-receiver-v1",
+        "env": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "XDG_RUNTIME_DIR": "/run/user/1000"
+        },
+        "executable": "/usr/bin/systemd-run",
+        "host": "desktop",
+        "idempotency_key": "ndu-phase1-lp-endpoints-receiver-data-v1",
+        "memory_max_bytes": 134217728,
+        "nice": 15,
+        "stdin": "",
+        "timeout_seconds": 170
+      }
+    },
+    {
+      "path": "$.binding_state",
+      "before": "TEMPLATE_PENDING_GENERATION_ACTUAL_PINS",
+      "after": "CONCRETE_ROOT_RECEIVED_GENERATION_PINS_PENDING_EXCLUSIVE_STAGE"
+    },
+    {
+      "path": "$.concrete_dispatch_instruction",
+      "added": "The preserved template instruction described the pre-binding state. This concrete request is prepared only for ROOT's complete review, exclusive metadata staging and one data-receiver execution; it never reruns the producer."
+    },
+    {
+      "path": "$.original_normal_generation",
+      "added": {
+        "job_id": "1a296caa0c5-d253-2328",
+        "manifest": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-lp-endpoints-v1/actual_one/ARTIFACT_MANIFEST.json",
+          "bytes": 7759,
+          "sha256": "48a8687df16bcca4fecc4283240de9ccb3d1abc2d4a63e47936b01f0bae30d3a",
+          "git_blob": "a3b1419afd3f43efaceb22b4f91a39a9fc493bbe"
+        },
+        "files": 59,
+        "total_bytes": 48121675,
+        "terminal": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-lp-endpoints-receiver-v1/inputs/PRODUCER_TERMINAL.original.json",
+          "bytes": 734,
+          "sha256": "6869d331cf2a4ebe407caf8a7a65f3f79fe6b5a248f915aa78718e88ab2fe477",
+          "git_blob": "79d992a6a5f6581eb928dda372312637930f66f5",
+          "origin_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-lp-endpoints-v1/ROOT_PROCESS_STATUS.original.json"
+        },
+        "terminal_representation": "direct_native_status",
+        "original_terminal_bytes_preserved": true
+      }
+    }
+  ],
+  "new_receiver_executions": 0,
+  "scientific_executions": 0,
+  "H_calls": 0,
+  "project_tests": 0,
+  "refs": 0,
+  "AST_import_compile": false,
+  "source_evaluated": false,
+  "generation_input": {
+    "bytes": 30317,
+    "sha256": "5855dccde0fc18d7fb66f23e74eebba1523edbcacd481792bd8a01b23afe9de3",
+    "git_blob": "ae6d2c1c77216b1b3a06e1b3183e61fb684bb69d"
+  },
+  "generation_input_dynamic_differences": [
+    {
+      "path": "$.binding_state",
+      "before": "TEMPLATE_PENDING_ACTUAL_LP_8FILES_AND_ORIGINAL_TERMINAL",
+      "after": "CONCRETE_ROOT_RECEIVED_LP_PINS"
+    },
+    {
+      "path": "$.lp_publication.ADMISSION.json.bytes",
+      "before": null,
+      "after": 2411
+    },
+    {
+      "path": "$.lp_publication.ADMISSION.json.sha256",
+      "before": null,
+      "after": "37cee25108fd2a969fa3672d0ca6296e5d5e56e6270c4289817f5965643bb5f5"
+    },
+    {
+      "path": "$.lp_publication.ADMISSION.json.git_blob",
+      "before": null,
+      "after": "f59e4b8190adfaa4871e5d592df23fd6dadb0764"
+    },
+    {
+      "path": "$.lp_publication.LP_SYSTEM.json.bytes",
+      "before": null,
+      "after": 446664
+    },
+    {
+      "path": "$.lp_publication.LP_SYSTEM.json.sha256",
+      "before": null,
+      "after": "d4351639b9c9b95da7497a59c2b03051e683bd93e4ecb7098c828b7dbfaf72bc"
+    },
+    {
+      "path": "$.lp_publication.LP_SYSTEM.json.git_blob",
+      "before": null,
+      "after": "9ac58d97bf0a8b2136652391f0ca2f312bf47c1e"
+    },
+    {
+      "path": "$.lp_publication.NUMERICAL.json.bytes",
+      "before": null,
+      "after": 16304
+    },
+    {
+      "path": "$.lp_publication.NUMERICAL.json.sha256",
+      "before": null,
+      "after": "2e8ed4eafeb7cf502f88db3e1c485dbf3f309fe252ad801a027efaed3da8df46"
+    },
+    {
+      "path": "$.lp_publication.NUMERICAL.json.git_blob",
+      "before": null,
+      "after": "efb37071e52a9fbc90eacd8b188e59181e806311"
+    },
+    {
+      "path": "$.lp_publication.CERTIFICATE.json.bytes",
+      "before": null,
+      "after": 120537
+    },
+    {
+      "path": "$.lp_publication.CERTIFICATE.json.sha256",
+      "before": null,
+      "after": "c7d74b04f2c8d605aa4bab1bb8188e85ff887bbfa922755e4477b003cb3bc922"
+    },
+    {
+      "path": "$.lp_publication.CERTIFICATE.json.git_blob",
+      "before": null,
+      "after": "dc0e55f6c9611a5fdc81e3690efd268005c372ab"
+    },
+    {
+      "path": "$.lp_publication.COEFFICIENTS.f64le.bytes",
+      "before": null,
+      "after": 384
+    },
+    {
+      "path": "$.lp_publication.COEFFICIENTS.f64le.sha256",
+      "before": null,
+      "after": "84c2ef89043fb3b2aae4832faf7dcca4bc0d12455ce8f55a9c06c04aa7ab95f3"
+    },
+    {
+      "path": "$.lp_publication.COEFFICIENTS.f64le.git_blob",
+      "before": null,
+      "after": "6b45889dfb58d6a67bcaea52bb47f69390b992e5"
+    },
+    {
+      "path": "$.lp_publication.RESULT.json.bytes",
+      "before": null,
+      "after": 1783
+    },
+    {
+      "path": "$.lp_publication.RESULT.json.sha256",
+      "before": null,
+      "after": "ec1084249bd126bcfcbbfdadeb5e9f26892c00b97a7006f52f4ceb2b3c6cb513"
+    },
+    {
+      "path": "$.lp_publication.RESULT.json.git_blob",
+      "before": null,
+      "after": "bea723d9b9f61368ed9725352332c611110052bd"
+    },
+    {
+      "path": "$.lp_publication.RUNTIME.json.bytes",
+      "before": null,
+      "after": 1031
+    },
+    {
+      "path": "$.lp_publication.RUNTIME.json.sha256",
+      "before": null,
+      "after": "173904d4894752808d1be823935951d00311709132bd5b3fb06ec1b801430569"
+    },
+    {
+      "path": "$.lp_publication.RUNTIME.json.git_blob",
+      "before": null,
+      "after": "2dfecf0e8fcb2474312f6d07f39536ffba448df7"
+    },
+    {
+      "path": "$.lp_publication.ARTIFACT_MANIFEST.json.bytes",
+      "before": null,
+      "after": 1441
+    },
+    {
+      "path": "$.lp_publication.ARTIFACT_MANIFEST.json.sha256",
+      "before": null,
+      "after": "142eb60342841bab0d70e70cdec24bc2a0ece4f856e4daa896e6b282f2f73e56"
+    },
+    {
+      "path": "$.lp_publication.ARTIFACT_MANIFEST.json.git_blob",
+      "before": null,
+      "after": "58ed27d5286e117be66bbe0e4d75e27dcd883aa9"
+    },
+    {
+      "path": "$.lp_external_observation.bytes",
+      "before": null,
+      "after": 734
+    },
+    {
+      "path": "$.lp_external_observation.sha256",
+      "before": null,
+      "after": "e3d721d4695b8d48124a611ccaf16801c4c6ab68f0ad0ec77477a970c887e8b5"
+    },
+    {
+      "path": "$.lp_external_observation.git_blob",
+      "before": null,
+      "after": "6153fab2d77fc0191aeee17329e3f99a24343833"
+    },
+    {
+      "path": "$.lp_external_observation.origin_path",
+      "before": null,
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-lp-endpoints-v1/lp_runtime_origin/PROCESS_STATUS.json"
+    }
+  ],
+  "original_lp_terminal": {
+    "bytes": 734,
+    "sha256": "e3d721d4695b8d48124a611ccaf16801c4c6ab68f0ad0ec77477a970c887e8b5",
+    "git_blob": "6153fab2d77fc0191aeee17329e3f99a24343833"
+  }
+}
