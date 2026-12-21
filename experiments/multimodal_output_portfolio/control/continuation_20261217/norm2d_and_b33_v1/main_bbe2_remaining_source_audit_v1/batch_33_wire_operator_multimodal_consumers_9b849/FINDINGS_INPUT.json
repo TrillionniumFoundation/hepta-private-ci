@@ -1,0 +1,92 @@
+{
+  "schema": "hepta-batch33-static-candidates-v1",
+  "candidates": [
+    {
+      "id": "stream_error_prefix_contract",
+      "status": "provisional consumer-contract question, not a confirmed defect",
+      "path": "codex-rs/hepta-wire/src/stream.rs",
+      "lines": [
+        [
+          66,
+          107
+        ]
+      ],
+      "observation": "push intentionally drains decoded prefix before returning a later error; callers need an explicit terminal-error/no-retry or partial-results contract. No consumer contradiction or reproduction established."
+    },
+    {
+      "id": "runner_partial_observation_contract",
+      "status": "ordinary API/consumer contract question; no runtime incident asserted",
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime.rs",
+      "lines": [
+        [
+          75,
+          85
+        ],
+        [
+          107,
+          155
+        ],
+        [
+          202,
+          208
+        ]
+      ],
+      "observation": "The consuming runner returns only error after partial external operations; completed observations/runtime are not returned. Need actual consumer/owner durability evidence before assigning a production blocker. Preserve UNKNOWN and never automatically re-execute."
+    },
+    {
+      "id": "windows_sidecar_lock_parity",
+      "status": "static ordinary cross-platform mutual-exclusion gap",
+      "paths": [
+        "codex-rs/hepta-operator-acceptance/src/durable.rs",
+        "codex-rs/hepta-operator-acceptance/src/durable_windows.rs"
+      ],
+      "lines": [
+        [
+          272,
+          343
+        ],
+        [
+          26,
+          28
+        ]
+      ],
+      "observation": "The actual exclusive flock/unlock is Unix-only; Windows configure_open supplies only FILE_FLAG_OPEN_REPARSE_POINT. Standard OpenOptions Windows share mode defaults to shared read/write/delete, so the returned Windows guard does not implement the intended same-file process exclusion.",
+      "official_url": "https://doc.rust-lang.org/std/os/windows/fs/trait.OpenOptionsExt.html#tymethod.share_mode",
+      "read_only_document_ref": "turn258357994view0",
+      "boundary": "No contention run, exploit, permissions change, or project execution. Confirm ordinary consumers and normal regression requirements.",
+      "consumer_context": "lib.rs prepare195–251, verify_and_seal254–329 and verify_receipt331–358 use the guard, but ceremony.rs14–18/69–86 pins the V1 formal roots to exact /Volumes/T5 paths; test_support non-Unix SSHSIG remains unsupported. Classify library Windows parity, not current deployed Windows incident."
+    },
+    {
+      "id": "windows_nested_manifest_normalization",
+      "status": "static ordinary Windows nested-path compatibility gap",
+      "path": "codex-rs/hepta-operator-acceptance/src/manifest_inventory.rs",
+      "lines": [
+        [
+          205,
+          212
+        ],
+        [
+          254,
+          266
+        ]
+      ],
+      "observation": "Actual relative platform Path is converted directly to text while manifest keys reject backslash across platforms; normalize already-validated Normal components to '/' for Windows nested evidence. Existing nested path appears only in parser test text, not an actual nested inventory round trip.",
+      "boundary": "No filesystem exercise, exploit, permissions change or project test. Preserve all path containment/component checks."
+    },
+    {
+      "id": "metadata_wire_size_contract",
+      "status": "confirmed static conservative wire-size accounting mismatch",
+      "path": "codex-rs/protocol/src/models/executed_tool_calls.rs",
+      "lines": [
+        16,
+        45
+      ],
+      "ordinary_issue": "Wrapper retention depends on all non-executed passthrough fields (turn_id, create_time, content_item_kinds), but helper tests only turn_id. With create_time or content_item_kinds and no turn_id, wrapper remains after clear, so helper overcounts instead of exact wire-size delta; potential earlier conservative truncation, no budget bypass claim.",
+      "context_path": "codex-rs/protocol/src/models.rs",
+      "context_lines": [
+        912,
+        931
+      ]
+    }
+  ]
+}

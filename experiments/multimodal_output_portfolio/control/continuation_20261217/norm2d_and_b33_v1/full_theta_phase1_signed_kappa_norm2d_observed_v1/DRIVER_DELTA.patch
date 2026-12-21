@@ -1,0 +1,371 @@
+--- frozen-v1/run_signed_kappa_restoration.py
++++ norm2d-observed/run_signed_kappa_restoration.py
+@@ -26,8 +26,8 @@
+ import zipfile
+ 
+ START, CPU_START = time.monotonic(), time.process_time()
+-TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-signed-kappa-restoration-v1"
+-SCHEMA = "neural-media-full-theta-phase1-signed-kappa-restoration.v1"
++TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-signed-kappa-norm2d-observed-v1"
++SCHEMA = "neural-media-full-theta-phase1-signed-kappa-norm2d-observed.v1"
+ WORK_CPU, WORK_WALL, FINAL_CPU, FINAL_WALL = 180, 240, 189, 250
+ FILE_CAP, TOTAL_CAP, RESERVE = 8 << 20, 256 << 20, 8 << 20
+ EXPECTED_BASELINE = "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+@@ -46,6 +46,121 @@
+     pass
+ 
+ 
++class ObservationSpan:
++    """Read-only phase boundaries; never suppresses a scientific exception."""
++    def __init__(self, owner, phase, label):
++        self.owner, self.phase, self.label, self.token = owner, phase, label, None
++
++    def __enter__(self):
++        self.token = self.owner.begin(self.phase, self.label)
++        return None
++
++    def __exit__(self, exception_type, exception, traceback_object):
++        try:
++            self.owner.end(self.token, exception_type)
++        except BaseException as recording_error:
++            if exception_type is None:
++                raise
++            # Preserve the original scientific error if its closing observation fails.
++            self.owner.recording_failed = True
++            try:
++                self.owner.note_recording_error(type(recording_error).__name__)
++            except BaseException:
++                pass  # The original scientific exception must still propagate.
++        return False
++
++
++class PhaseObservations:
++    """Bounded raw process observations. No elapsed value controls science."""
++    EXPECTED = {
++        "admission": 1, "data_load": 1, "native_admission": 1, "proposal": 1,
++        "norm": 56, "basis_row": 48, "native_read": 96, "gram": 1,
++        "model_build": 1, "finite_solver": 1, "model_check": 1,
++        "direction_composition": 1, "endpoint_freeze": 1, "endpoint": 3,
++        "postimage": 1,
++    }
++    EVENT_CAP = 512
++
++    def __init__(self):
++        self.events, self.stack, self.recording_errors = [], [], []
++        self.recording_failed = False
++        self.entered = {name: 0 for name in self.EXPECTED}
++        self.closed = {name: 0 for name in self.EXPECTED}
++        self.normal = {name: 0 for name in self.EXPECTED}
++        self.next_id = 0
++        self.origin = self.snapshot()
++
++    @staticmethod
++    def snapshot():
++        usage = resource.getrusage(resource.RUSAGE_SELF)
++        return {
++            "process_cpu_seconds": time.process_time(),
++            "monotonic_seconds": time.monotonic(),
++            "ru_utime_seconds": usage.ru_utime, "ru_stime_seconds": usage.ru_stime,
++            "ru_minflt": usage.ru_minflt, "ru_majflt": usage.ru_majflt,
++            "ru_inblock": usage.ru_inblock, "ru_oublock": usage.ru_oublock,
++            "ru_nvcsw": usage.ru_nvcsw, "ru_nivcsw": usage.ru_nivcsw,
++            "ru_maxrss_KiB": usage.ru_maxrss,
++        }
++
++    def phase(self, name, label):
++        if name not in self.EXPECTED or type(label) is not str or not 1 <= len(label) <= 128:
++            raise ValueError("fixed bounded observation phase and label")
++        return ObservationSpan(self, name, label)
++
++    def begin(self, name, label):
++        if (self.entered[name] >= self.EXPECTED[name] or len(self.events) >= self.EVENT_CAP
++                or len(self.stack) >= 8):
++            raise ValueError("fixed observation event/count/depth cap")
++        token = {"id": self.next_id, "phase": name, "label": label,
++                 "parent_id": self.stack[-1]["id"] if self.stack else None}
++        event = dict(token, edge="begin", raw=self.snapshot())
++        self.events.append(event)
++        self.stack.append(token)
++        self.next_id += 1
++        self.entered[name] += 1
++        return token
++
++    def end(self, token, exception_type):
++        if not self.stack or self.stack[-1] != token or len(self.events) >= self.EVENT_CAP:
++            raise ValueError("observation nesting or event cap")
++        kind = None if exception_type is None else exception_type.__name__[:80]
++        event = dict(token, edge="end", outcome="normal" if kind is None else "exception",
++                     exception_type=kind, raw=self.snapshot())
++        self.events.append(event)
++        self.stack.pop()
++        self.closed[token["phase"]] += 1
++        self.normal[token["phase"]] += int(kind is None)
++
++    def note_recording_error(self, kind):
++        if len(self.recording_errors) < 8:
++            self.recording_errors.append(kind[:80])
++
++    def require_complete(self):
++        if (self.entered != self.EXPECTED or self.closed != self.EXPECTED
++                or self.normal != self.EXPECTED or self.stack or self.recording_errors or self.recording_failed
++                or len(self.events) != 428):
++            raise ValueError("complete fixed observation menu required for normal publication")
++
++    def report(self):
++        return {
++            "schema": "signed-kappa-norm2d-raw-phase-observations.v1",
++            "raw_origin": self.origin, "raw_publication_snapshot": self.snapshot(),
++            "expected_phase_entries": dict(self.EXPECTED), "event_capacity": self.EVENT_CAP,
++            "expected_complete_boundary_events": 428,
++            "entered": dict(self.entered), "closed": dict(self.closed), "normal": dict(self.normal),
++            "open_phases": list(self.stack), "recording_errors": list(self.recording_errors),
++            "recording_failed": self.recording_failed,
++            "events": list(self.events), "events_are_raw_cumulative_observations": True,
++            "clock_and_rusage_values_used_for_candidate_or_control_selection": False,
++            "no_old_phase_timings_reconstructed": True,
++            "resource_scope": "RUSAGE_SELF; ru_maxrss units KiB on the admitted Linux host",
++        }
++
++
++OBSERVATIONS = PhaseObservations()
++
++
+ def need(ok, reason):
+     COUNTS["checks"] += 1
+     if not ok:
+@@ -758,6 +873,49 @@
+          and spec["science_output"] == TASK + "/actual_one", "frozen task/source/output identity")
+     need(spec["bank_root"] == "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/bank_01"
+          and spec["bank_manifest"]["sha256"] == BANK_SHA, "full original sixteen-packet bank")
++    need(spec["implementation"] == {
++        "norm": "five-lane-int64-scatter-dim1",
++        "norm_primitive_calls_per_norm": 1,
++        "fixed_total_norm_calls": 56,
++        "fixed_total_scatter_primitive_calls": 56,
++        "old_failed_source_unchanged": True,
++        "additional_stack_bytes_at_most": 33084920,
++        "phase_entries": {
++            "admission": 1,
++            "data_load": 1,
++            "native_admission": 1,
++            "proposal": 1,
++            "norm": 56,
++            "basis_row": 48,
++            "native_read": 96,
++            "gram": 1,
++            "model_build": 1,
++            "finite_solver": 1,
++            "model_check": 1,
++            "direction_composition": 1,
++            "endpoint_freeze": 1,
++            "endpoint": 3,
++            "postimage": 1
++        },
++        "complete_boundary_events": 428,
++        "boundary_event_capacity": 512,
++        "observation_JSON_cap_bytes": 1048576,
++        "clock_fields": "raw process_time and monotonic",
++        "rusage_scope": "RUSAGE_SELF",
++        "rusage_fields": [
++            "ru_utime",
++            "ru_stime",
++            "ru_minflt",
++            "ru_majflt",
++            "ru_inblock",
++            "ru_oublock",
++            "ru_nvcsw",
++            "ru_nivcsw",
++            "ru_maxrss"
++        ],
++        "observations_affect_control_or_candidate_selection": False
++    },
++         "fixed norm primitive and bounded read-only observation contract")
+     need(spec["menu"] == MENU and tuple(spec["train_ids"]) == TRAIN_IDS
+          and spec["eval_ids"] == [], "complete new fixed train-only restoration menu")
+     need(spec["selection"] == {
+@@ -985,8 +1143,9 @@
+     WRITER.json("ORIGINAL_TRAIN_FLOORS.json", {
+         "mapping_sha256": "f01eab5190e4ce0cb02c93e6f3cdd02776dae1f02f566969fc92e2e2d05067e5",
+         "context_ids": list(TRAIN_IDS), "floors": floors_pairs, "threshold_changes": False})
+-    train, train_inputs = load_training_packets(spec, modules)
+-    anchors = load_anchors(spec, train, baseline, modules)
++    with OBSERVATIONS.phase("data_load", "train_bank_and_saved_anchors"):
++        train, train_inputs = load_training_packets(spec, modules)
++        anchors = load_anchors(spec, train, baseline, modules)
+     baseline_status = quality_status(baseline, baseline, floors, modules)
+     need(not baseline_status["all96_original_kappa_pass"]
+          and baseline_status["all96_baseline_nonregression_pass"], "explicit infeasible baseline admission")
+@@ -994,12 +1153,19 @@
+         "source_assessment": spec["baseline_assessment"], "quality": baseline_status,
+         "no_new_baseline_model_or_NDU_run": True, "no_strict_Slater_assumed": True})
+     binding = parse(read_pin(spec["native_reuse_binding"]))
+-    gradient_records, gradient_root, read_gradient, gradient_report = reuse.admit_reuse(
+-        binding, read_pin, parse, media.SHAPES, checkpoint_raw, check, PROPOSAL_PROGRESS)
++    with OBSERVATIONS.phase("native_admission", "saved_48_native_rows"):
++        gradient_records, gradient_root, native_read_gradient, gradient_report = reuse.admit_reuse(
++            binding, read_pin, parse, media.SHAPES, checkpoint_raw, check, PROPOSAL_PROGRESS)
++
++    def read_gradient(pin):
++        with OBSERVATIONS.phase("native_read", pin["sha256"]):
++            return native_read_gradient(pin)
++
+     need(COUNTS["bank_splits_loaded"] == 1, "one training-only anchor; no new VJP graph")
+-    direction, report = finite.propose_direction(
+-        checkpoint_raw, layout, gradient_records, baseline, floors_pairs,
+-        gradient_root, read_gradient, check, PROPOSAL_PROGRESS)
++    with OBSERVATIONS.phase("proposal", "single_fixed_signed_kappa_round"):
++        direction, report = finite.propose_direction(
++            checkpoint_raw, layout, gradient_records, baseline, floors_pairs,
++            gradient_root, read_gradient, check, PROPOSAL_PROGRESS, OBSERVATIONS)
+     need(report["solver"]["row_visits"] == 49920
+          and report["model"]["exact_scaling_checks"] == 2401
+          and report["fixed_norm_functional_contract"]["fixed_functional_cases"] == 8
+@@ -1009,6 +1175,13 @@
+          and report["model"]["row_preconditioner"]["exact_word_scale_checks"] == 19110
+          and report["exact_model_check"]["rational_multiply_terms"] == 9312,
+          "complete masked L2, signed-tau, row-scale, exact-check and finite menus")
++    norm_records = [row["norm_record"] for row in report["fixed_norm_functional_contract"]["records"]]
++    norm_records += [row["exact_norm"] for row in report["basis"]["basis"]]
++    need(len(norm_records) == 56 and all(row["integer_scatter_calls"] == 1
++         and row["integer_coefficient_lanes"] == 5 and row["expanded_index_is_read_only"] is True
++         and row["additional_stack_int64_words"] == 5 * row["nonzero_words"] for row in norm_records),
++         "all 56 exact norm calls use the fixed five-lane implementation")
++    del norm_records
+     validation = gradient_report["validation"]
+     need(validation["complete_gradient_validation_calls"] == 96
+          and validation["complete_gradient_validation_bytes"] == 317615232
+@@ -1023,7 +1196,8 @@
+     report_pin = WRITER.json("FINITE_PROPOSAL.json", report)
+     model_check = report["exact_model_check"]
+     # Proxy checks may be false. They never skip the complete actual three-endpoint menu.
+-    saved = freeze_endpoints(checkpoint_raw, layout, direction, modules)
++    with OBSERVATIONS.phase("endpoint_freeze", "all_three_F32_checkpoints"):
++        saved = freeze_endpoints(checkpoint_raw, layout, direction, modules)
+     frozen_pin = WRITER.json("CANDIDATES_FROZEN.json", {
+         "schema": "three-text-safe-signed-kappa-F32-endpoints-before-actual-selection.v1",
+         "baseline": spec["checkpoint"], "baseline_assessment": spec["baseline_assessment"],
+@@ -1042,28 +1216,29 @@
+     gc.collect()
+     endpoints = {}
+     for label, _lambda in LAMBDAS:
+-        check()
+-        row = saved[label]
+-        raw, loaded_layout = read_created(row["checkpoint"]), parse(read_created(row["layout"]))
+-        candidate = media.from_checkpoint(raw, loaded_layout)
+-        need(candidate.checkpoint() == (raw, loaded_layout), "actual endpoint loads complete frozen F32 bytes")
+-        with torch.no_grad():
+-            cohort, _, archives = actual_cohort(label, "train", candidate, train, modules, sha(raw))
+-        structure = structural_report(cohort, anchors, modules)
+-        structure_pin = WRITER.json("structures/" + label + ".json", structure)
+-        # This follows the full tree law/partition receipt, including domain
+-        # failures. Unavailable profile values are kept as unavailable.
+-        actual = assess_endpoint(label, cohort, modules, floors)
+-        status = quality_status(actual, baseline, floors, modules)
+-        comparison = assessment.comparison(baseline, actual)
+-        endpoint = {"checkpoint": row["checkpoint"], "layout": row["layout"],
+-                    "edit": row["edit"], "quality": status, "structure": structure,
+-                    "comparison": comparison, "archives": archives, "structure_file": structure_pin}
+-        WRITER.json("endpoints/" + label + ".json", endpoint)
+-        endpoints[label] = endpoint
+-        need(candidate.checkpoint() == (raw, loaded_layout), "endpoint inference leaves complete parameters unchanged")
+-        del candidate, raw, loaded_layout, cohort, actual
+-        gc.collect()
++        with OBSERVATIONS.phase("endpoint", label):
++            check()
++            row = saved[label]
++            raw, loaded_layout = read_created(row["checkpoint"]), parse(read_created(row["layout"]))
++            candidate = media.from_checkpoint(raw, loaded_layout)
++            need(candidate.checkpoint() == (raw, loaded_layout), "actual endpoint loads complete frozen F32 bytes")
++            with torch.no_grad():
++                cohort, _, archives = actual_cohort(label, "train", candidate, train, modules, sha(raw))
++            structure = structural_report(cohort, anchors, modules)
++            structure_pin = WRITER.json("structures/" + label + ".json", structure)
++            # This follows the full tree law/partition receipt, including domain
++            # failures. Unavailable profile values are kept as unavailable.
++            actual = assess_endpoint(label, cohort, modules, floors)
++            status = quality_status(actual, baseline, floors, modules)
++            comparison = assessment.comparison(baseline, actual)
++            endpoint = {"checkpoint": row["checkpoint"], "layout": row["layout"],
++                        "edit": row["edit"], "quality": status, "structure": structure,
++                        "comparison": comparison, "archives": archives, "structure_file": structure_pin}
++            WRITER.json("endpoints/" + label + ".json", endpoint)
++            endpoints[label] = endpoint
++            need(candidate.checkpoint() == (raw, loaded_layout), "endpoint inference leaves complete parameters unchanged")
++            del candidate, raw, loaded_layout, cohort, actual
++            gc.collect()
+     need(COUNTS["actual_trees_entered"] == COUNTS["actual_trees_returned"] == 24
+          and COUNTS["cohort_assessments"] == COUNTS["legacy_enclosures"] == 3
+          and COUNTS["bank_splits_loaded"] == 1 and COUNTS["bank_codec_decodes"] == 64
+@@ -1085,25 +1260,26 @@
+     decision_pin = WRITER.json("TRAIN_DECISION_FROZEN.json", decision)
+     PROGRESS.update(stage="fixed_menu_complete", decision=decision_pin)
+     need(bytes(torch.get_rng_state().tolist()) == initial_rng, "no Torch random draw")
+-    modules["worker_helpers"].unchanged(Path(spec["bank_root"]), train_inputs)
+-    need(sha(read_regular(spec["bank_manifest"]["path"], spec["bank_manifest"]["bytes"])) == BANK_SHA,
+-         "original bank manifest postimage")
+-    for path, pin in list(READS.items()):
+-        check()
+-        read_pin({"path": path, **pin})
+-    need(sha(read_pin(spec["checkpoint"])) == EXPECTED_BASELINE,
+-         "original baseline bytes unchanged; no new trainable baseline model constructed")
+-    # Re-read every previously written scientific payload; no numerical replay.
+-    output_postimages = []
+-    for pin in list(WRITER.entries):
+-        check()
+-        read_created(pin)
+-        output_postimages.append(pin)
+-    WRITER.json("INPUT_OUTPUT_POSTIMAGES.json", {
+-        "fixed_input_files": dict(READS), "bank_root": spec["bank_root"],
+-        "bank_train_files": train_inputs, "bank_train_file_count": len(train_inputs),
+-        "prior_scientific_output_files": output_postimages, "all_readback_equal": True,
+-        "baseline_unchanged": True, "all16_shared_blocks_present_in_every_checkpoint": True})
++    with OBSERVATIONS.phase("postimage", "all_original_inputs_and_created_payloads"):
++        modules["worker_helpers"].unchanged(Path(spec["bank_root"]), train_inputs)
++        need(sha(read_regular(spec["bank_manifest"]["path"], spec["bank_manifest"]["bytes"])) == BANK_SHA,
++             "original bank manifest postimage")
++        for path, pin in list(READS.items()):
++            check()
++            read_pin({"path": path, **pin})
++        need(sha(read_pin(spec["checkpoint"])) == EXPECTED_BASELINE,
++             "original baseline bytes unchanged; no new trainable baseline model constructed")
++        # Re-read every previously written scientific payload; no numerical replay.
++        output_postimages = []
++        for pin in list(WRITER.entries):
++            check()
++            read_created(pin)
++            output_postimages.append(pin)
++        WRITER.json("INPUT_OUTPUT_POSTIMAGES.json", {
++            "fixed_input_files": dict(READS), "bank_root": spec["bank_root"],
++            "bank_train_files": train_inputs, "bank_train_file_count": len(train_inputs),
++            "prior_scientific_output_files": output_postimages, "all_readback_equal": True,
++            "baseline_unchanged": True, "all16_shared_blocks_present_in_every_checkpoint": True})
+     return {"status": "COMPLETE_FIXED_THREE_ENDPOINT_SIGNED_KAPPA_RESTORATION",
+             "fixed_menu_completed": True, "restoration_status": decision["restoration_status"],
+             "candidates_frozen": frozen_pin, "training_decision_frozen": decision_pin,
+@@ -1137,8 +1313,10 @@
+     WRITER = Writer(Path(TASK) / "actual_one")
+     result, code = {}, 1
+     try:
+-        modules = admit(spec, input_raw, args.input_sha256)
++        with OBSERVATIONS.phase("admission", "exact_source_input_and_runtime"):
++            modules = admit(spec, input_raw, args.input_sha256)
+         result = run(spec, modules)
++        OBSERVATIONS.require_complete()
+         code = 0
+     except Exception as error:
+         result = {"status": "INCOMPLETE_FIXED_MENU", "fixed_menu_completed": False,
+@@ -1148,8 +1326,13 @@
+                   "no_retry_or_omitted_case_success": True}
+     publication = False
+     try:
++        observation_report = OBSERVATIONS.report()
++        need(len(canonical(observation_report)) <= 1 << 20, "fixed one-MiB observation JSON cap")
+         WRITER.json("PROGRESS_FINAL.json", {"progress": PROGRESS, "proposal_progress": PROPOSAL_PROGRESS,
+-                    "counters": COUNTS}, final=True)
++                    "counters": COUNTS, "phase_observations": observation_report}, final=True)
++        RUNTIME["phase_observation_summary"] = {key: value for key, value in observation_report.items()
++                                               if key != "events"}
++        RUNTIME["phase_observation_summary"]["event_count"] = len(observation_report["events"])
+         RUNTIME["actual"] = {"wall_seconds": time.monotonic() - START,
+             "cpu_seconds": time.process_time() - CPU_START,
+             "peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,

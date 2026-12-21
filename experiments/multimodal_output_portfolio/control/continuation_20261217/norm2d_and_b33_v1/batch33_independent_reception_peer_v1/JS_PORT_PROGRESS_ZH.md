@@ -1,0 +1,11 @@
+# B33 JS 接收器移植暂停记录
+
+ROOT在本地恢复后要求优先恢复原580行Python receiver；JS移植暂停，尚未完成可执行JS receiver，也没有执行任何候选接收器。原Python同样尚未运行。
+
+已完成静态准备：完整重读9ed28d7274195143e1bde1e956ca84568cde5d80的580行，按原顺序列出字节/JSON重复键/范围覆盖/2拒绝4替代/7零信用context/21partial/固定和DD25并集/树转换/7646原回执与作者预执行修正/所有后像断言。新JS若将来恢复，必须保留这些断言，不能仅核总数或Git编号。
+
+已完整静态读B34普通metadata hash helper 1fbd35d69d8e24fd9fa5d09de2212a68bf77990a（3103B）及作者hash观察92624b6deb0e5354a21179003e71713f5df3767d（218B、声明154checks和50既有Python pins相等）。本peer未运行这些helper，没有把作者观察冒充自己的新验算。现helper将未配对surrogate替换成U+FFFD；未来本接收器的原始Git正文编码应明确拒绝这类输入，不默默替换。完整标准hash只用于文件身份，不涉及密码分析。
+
+设计待完成事项包括：严格UTF8字节数组；与Python bytes.splitlines(keepends=True)一致的分段；拒绝重复JSON键及非有限值、保留integer/float类型边界；全字段deep equality与安全大整数处理；新有限metadata预算；原目录stat/fstat证据改为不可变快照身份时的明确范围。没有新JS源、成功INPUT、运行结果或正式覆盖增量。
+
+保留B33静态DEL ce0537e515d376cdca661d5078c95ba84f46c95b和其中运输说明。ROOT已随后真实观察本地恢复，原INPUT和源重新按正常Git原字落盘；这是独立后继事件，不改写离线记录。后续由ROOT唯一dispatch本地metadata receiver。

@@ -1,0 +1,13 @@
+# B33 本地恢复与唯一执行入口
+
+冻结580行 receive_metadata.py 与原INPUT已经准确落盘，分别保持 Git9ed28d7274195143e1bde1e956ca84568cde5d80 和 a98e6032c700e6a9539aab79387127d4f8298c74。旧静态DEL/离线记录不覆盖。新文件通过exclusive创建；既有不同字节会使准备脚本失败，没有替换旧原件。
+
+本地metadata预检999454正常exit0，100件10,615,960B全部bytes/SHA256/Git与清单相等，missing/different均空，actual_one不存在。只做文件身份检查，未执行receiver、作者verifier或被审项目。完整39,492B预检原件和4批落盘工具原响应已保存；源码及launcher的完整回读另经b6117a正常逐字相等，路径和实际Python经c8c2f0正常观察。
+
+原receiver自带15CPU/30wall的process_time/monotonic协作检查、8MiB单读、64MiB累计读、8MiB输出。原B32计划/回执和新环境观测均不支持“此前已有硬RLIMIT”这一说法，当前继承值为(-1,-1)。本次独立新增53行launch_metadata.py明确设置RLIMIT_CPU(15,16)，在exec进入原receiver前核源/INPUT完整身份、Python3.12.16和输出缺失；这是真实可执行但尚未执行的新外层限制，不能倒填成原门已通过。原source和INPUT预算不变，没有增加科学预算。没有新增外层wall watchdog的声明。
+
+ROOT实际命令完整保存在PROCESS.json的request中：固定当前主runtime Python，以-I -B执行新launcher；launcher再以同一Python、-I -B和准确INPUT SHA exec原receiver。本次prepared-only，ROOT完整审源码与合同后唯一dispatch；若返回session，仅对原session取终态，未观测不得重放。
+
+正常输出须完整验RESULT/UNIONS/READ_COVERAGE/INPUT_POSTIMAGES/MANIFEST五件及原终态。实际checkcount仍未知。成功只验证B33候选1643/1645并集及完整数据证据，正式基线仍1593/1595，须ROOT再接受；不增加接收器语义阅读信用、不声称全仓完成。
+
+JS移植在本地恢复时按ROOT指示暂停，进度和完整已读hash原件身份另存JS_PORT_PROGRESS_ZH.md，没有完成或执行JS receiver。旧stage的UNKNOWN/正式future-fence仅按ROOT原记录保留，本包没有H调用或旧请求重放。

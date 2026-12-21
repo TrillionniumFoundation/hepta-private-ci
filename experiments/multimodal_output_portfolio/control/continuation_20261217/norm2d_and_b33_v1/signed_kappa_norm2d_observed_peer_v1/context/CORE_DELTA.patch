@@ -1,0 +1,282 @@
+--- frozen-v1/signed_kappa_restoration.py
++++ norm2d-observed/signed_kappa_restoration.py
+@@ -157,12 +157,21 @@
+          and bool(((c >= 0) & (c < (1 << 17))).all()), "18/18/17 bit limbs")
+     parts = (a * a, 2 * a * b, b * b + 2 * a * c, 2 * b * c, c * c)
+     bins = torch.zeros((5, 299), dtype=torch.int64, device="cpu")
+-    for r, part in enumerate(parts):
++    for part in parts:
+         check()
+         need(part.dtype == torch.int64 and part.shape == index.shape
+              and bool(((part >= 0) & (part < (1 << 37))).all()),
+              "each square limb coefficient below 2^37")
+-        bins[r].scatter_add_(0, index, part)
++    source = torch.stack(parts, dim=0)
++    indices = index.unsqueeze(0).expand(5, -1)  # Read-only stride-zero view.
++    need(source.dtype == indices.dtype == torch.int64
++         and source.device.type == indices.device.type == "cpu"
++         and source.shape == indices.shape == (5, active.numel()),
++         "five exact coefficient lanes and read-only matching indices")
++    check()
++    bins.scatter_add_(1, indices, source)
++    del source, indices
++    for r in range(5):
+         need(bool(((bins[r] >= 0) & (bins[r] < (1 << 57))).all()),
+              "positive int64 bin sum below 2^57, no overflow")
+     integers = bins.tolist()
+@@ -179,7 +188,10 @@
+               "coefficient_shifts": [0, 18, 36, 54, 72], "integer_bins": integers,
+               "grid_denominator_power": 446, "grid_numerator": str(numerator),
+               "exact_square_sum": rational(F(numerator, 1 << 446)),
+-              "integer_scatter_calls": 5, "float_norm_used_for_scale": False}
++              "integer_scatter_calls": 1, "integer_coefficient_lanes": 5,
++              "expanded_index_is_read_only": True,
++              "additional_stack_int64_words": 5 * active.numel(),
++              "float_norm_used_for_scale": False}
+     return numerator, record
+ 
+ 
+@@ -227,7 +239,7 @@
+     return scale, exponent
+ 
+ 
+-def fixed_norm_functional_contract(check):
++def fixed_norm_functional_contract(check, observe):
+     largest_f32 = math.ldexp(2.0 - 2.0 ** -23, 127)
+     fixtures = (
+         ("zero_and_signed_zero", (0.0, -0.0), 0.0, 0),
+@@ -244,7 +256,8 @@
+     for name, values, gmax, expected in fixtures:
+         check()
+         vector = torch.tensor(values, dtype=torch.float64, device="cpu")
+-        numerator, norm_record = exact_square_sum(vector, check, "fixture:" + name)
++        with observe.phase("norm", "fixture:" + name):
++            numerator, norm_record = exact_square_sum(vector, check, "fixture:" + name)
+         reference = sum((F.from_float(x) ** 2 for x in values), F(0))
+         need(F(numerator, 1 << 446) == reference, "independent direct Fraction norm fixture")
+         scale, exponent, witness = least_l2_scale(gmax, numerator)
+@@ -260,96 +273,99 @@
+     return {"fixed_functional_cases": 8, "input_words": 13,
+             "not_neural_or_quality_cases": True, "records": records}
+ 
+-def build_coefficients(theta_raw, gradient_records, read_gradient, root, check, progress):
++def build_coefficients(theta_raw, gradient_records, read_gradient, root, check, progress, observe):
+     need(len(gradient_records) == ROWS, "all 48 gradient records")
+     theta = f32_vector(theta_raw).double()
+     h = headroom(theta)
+     scales, basis_records = [], []
+     progress["l2_basis_records"] = basis_records
+     for k, record in enumerate(gradient_records):
+-        check()
+-        need(record["ordinal"] == k and record["context"] == k // 6
+-             and record["modality"] == 1 + (k % 6) // 2
+-             and record["family"] == ("continuous_q" if k % 2 == 0 else "legacy_cell"),
+-             "immutable context/modality/family gradient order")
+-        progress.update(stage="l2_basis_metadata", row=k)
+-        raw = read_gradient(record["file"])
+-        g = mask_full_vector(f32_vector(raw).double())
+-        v = h * g
+-        finite(v, "exact dyadic headroom times native gradient")
+-        gmax, vmax = float(g.abs().max()), float(v.abs().max())
+-        numerator, norm_record = exact_square_sum(v, check, "native:" + str(k))
+-        scale, exponent, witness = least_l2_scale(gmax, numerator)
+-        basis = v / scale
+-        finite(basis, "new dyadic basis")
+-        need(bool((basis.abs() <= h).all()) and float(basis.abs().max()) <= 127 / 1024,
+-             "new basis headroom and component bounds")
+-        need(F(numerator, 1 << 446) <= F(127, 1024) ** 2 * F.from_float(scale) ** 2,
+-             "exact per-basis L2 bound")
+-        basis_records.append({"row": k, "source_gradient_sha256": record["file"]["sha256"],
+-            "scale_pow2_exponent": exponent, "scale_f64_hex": hexes([scale]),
+-            "max_gradient_f64_hex": hexes([gmax]),
+-            "max_headroom_gradient_f64_hex": hexes([vmax]),
+-            "max_basis_f64_hex": hexes([float(basis.abs().max())]),
+-            "exact_norm": norm_record, "scale_witness": witness,
+-            "text_projection_before_exact_norm_and_scale": True,
+-            "nominal_L2_radius": ["127", "1024"],
+-            "F32_word_image_inclusion_claimed": False})
+-        scales.append(scale)
+-        del raw, g, v, basis
+-    matrix = torch.zeros((ROWS, ROWS), dtype=torch.float64, device="cpu")
+-    scale_tensor = torch.tensor(scales, dtype=torch.float64, device="cpu")
+-    handles, stamps, stream_hashes = [], [], []
+-    try:
+-        for record in gradient_records:
+-            path = Path(root) / record["file"]["name"]
+-            need(path.resolve() == path and path.is_file(), "created gradient regular path")
+-            handle = path.open("rb")
+-            handles.append(handle)
+-            stream_hashes.append(hashlib.sha256())
+-            stat = os.fstat(handle.fileno())
+-            need(stat.st_size == 4 * P, "full gradient stream length")
+-            stamps.append((stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns))
+-        blocks = 0
+-        for start in range(0, P, CHUNK):
++        with observe.phase("basis_row", str(k)):
+             check()
+-            width = min(CHUNK, P - start)
+-            parts = []
+-            for handle, digest in zip(handles, stream_hashes):
+-                raw = handle.read(4 * width)
+-                need(len(raw) == 4 * width, "no padding or truncated gradient words")
+-                digest.update(raw)
+-                parts.append(torch.frombuffer(bytearray(raw), dtype=torch.float32))
+-            g = torch.stack(parts).double()
+-            b = mask_basis_block((g * h[start:start + width][None, :]) / scale_tensor[:, None], start)
+-            block_product = g @ b.T
+-            finite(block_product, "F64 proxy coefficient block")
+-            matrix.add_(block_product)
+-            finite(matrix, "ordered coefficient accumulation")
+-            blocks += 1
+-            progress.update(stage="coefficient_stream", completed_blocks=blocks, last_width=width)
+-        need(blocks == 202 and width == 3827, "fixed 202 exact parameter blocks")
+-        for handle, stamp, digest, record in zip(handles, stamps, stream_hashes, gradient_records):
+-            stat = os.fstat(handle.fileno())
+-            need(handle.read(1) == b"" and stamp ==
+-                 (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns),
+-                 "complete stable gradient stream")
+-            need(digest.hexdigest() == record["file"]["sha256"], "complete original gradient stream SHA256")
+-    finally:
+-        for handle in handles:
+-            handle.close()
+-    return matrix, scales, {
+-        "basis": basis_records, "rows": ROWS, "parameter_words": P,
+-        "chunk_words": CHUNK, "blocks": 202, "last_block_words": 3827,
+-        "unique_coefficient_matrix_f64_hex": hexes(matrix.reshape(-1).tolist()),
+-        "float_contraction_not_exact_neural_derivative_certificate": True,
+-        "nominal_basis_proof": "exact integer squared norm and least dyadic scale; each L2 <=127/1024",
+-        "stream_sha256_verified_files": 48, "new_VJP_calls": 0,
+-        "contains_projection_of_prior_nominal_family_only": True,
+-        "contains_prior_unprojected_family_claimed": False,
+-        "text_mask_applied_before_new_scale_and_all_contractions": True,
+-        "F32_word_image_inclusion_claimed": False,
+-    }
++            need(record["ordinal"] == k and record["context"] == k // 6
++                 and record["modality"] == 1 + (k % 6) // 2
++                 and record["family"] == ("continuous_q" if k % 2 == 0 else "legacy_cell"),
++                 "immutable context/modality/family gradient order")
++            progress.update(stage="l2_basis_metadata", row=k)
++            raw = read_gradient(record["file"])
++            g = mask_full_vector(f32_vector(raw).double())
++            v = h * g
++            finite(v, "exact dyadic headroom times native gradient")
++            gmax, vmax = float(g.abs().max()), float(v.abs().max())
++            with observe.phase("norm", "native:" + str(k)):
++                numerator, norm_record = exact_square_sum(v, check, "native:" + str(k))
++            scale, exponent, witness = least_l2_scale(gmax, numerator)
++            basis = v / scale
++            finite(basis, "new dyadic basis")
++            need(bool((basis.abs() <= h).all()) and float(basis.abs().max()) <= 127 / 1024,
++                 "new basis headroom and component bounds")
++            need(F(numerator, 1 << 446) <= F(127, 1024) ** 2 * F.from_float(scale) ** 2,
++                 "exact per-basis L2 bound")
++            basis_records.append({"row": k, "source_gradient_sha256": record["file"]["sha256"],
++                "scale_pow2_exponent": exponent, "scale_f64_hex": hexes([scale]),
++                "max_gradient_f64_hex": hexes([gmax]),
++                "max_headroom_gradient_f64_hex": hexes([vmax]),
++                "max_basis_f64_hex": hexes([float(basis.abs().max())]),
++                "exact_norm": norm_record, "scale_witness": witness,
++                "text_projection_before_exact_norm_and_scale": True,
++                "nominal_L2_radius": ["127", "1024"],
++                "F32_word_image_inclusion_claimed": False})
++            scales.append(scale)
++            del raw, g, v, basis
++    with observe.phase("gram", "all_2304_entries"):
++        matrix = torch.zeros((ROWS, ROWS), dtype=torch.float64, device="cpu")
++        scale_tensor = torch.tensor(scales, dtype=torch.float64, device="cpu")
++        handles, stamps, stream_hashes = [], [], []
++        try:
++            for record in gradient_records:
++                path = Path(root) / record["file"]["name"]
++                need(path.resolve() == path and path.is_file(), "created gradient regular path")
++                handle = path.open("rb")
++                handles.append(handle)
++                stream_hashes.append(hashlib.sha256())
++                stat = os.fstat(handle.fileno())
++                need(stat.st_size == 4 * P, "full gradient stream length")
++                stamps.append((stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns))
++            blocks = 0
++            for start in range(0, P, CHUNK):
++                check()
++                width = min(CHUNK, P - start)
++                parts = []
++                for handle, digest in zip(handles, stream_hashes):
++                    raw = handle.read(4 * width)
++                    need(len(raw) == 4 * width, "no padding or truncated gradient words")
++                    digest.update(raw)
++                    parts.append(torch.frombuffer(bytearray(raw), dtype=torch.float32))
++                g = torch.stack(parts).double()
++                b = mask_basis_block((g * h[start:start + width][None, :]) / scale_tensor[:, None], start)
++                block_product = g @ b.T
++                finite(block_product, "F64 proxy coefficient block")
++                matrix.add_(block_product)
++                finite(matrix, "ordered coefficient accumulation")
++                blocks += 1
++                progress.update(stage="coefficient_stream", completed_blocks=blocks, last_width=width)
++            need(blocks == 202 and width == 3827, "fixed 202 exact parameter blocks")
++            for handle, stamp, digest, record in zip(handles, stamps, stream_hashes, gradient_records):
++                stat = os.fstat(handle.fileno())
++                need(handle.read(1) == b"" and stamp ==
++                     (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns),
++                     "complete stable gradient stream")
++                need(digest.hexdigest() == record["file"]["sha256"], "complete original gradient stream SHA256")
++        finally:
++            for handle in handles:
++                handle.close()
++        return matrix, scales, {
++            "basis": basis_records, "rows": ROWS, "parameter_words": P,
++            "chunk_words": CHUNK, "blocks": 202, "last_block_words": 3827,
++            "unique_coefficient_matrix_f64_hex": hexes(matrix.reshape(-1).tolist()),
++            "float_contraction_not_exact_neural_derivative_certificate": True,
++            "nominal_basis_proof": "exact integer squared norm and least dyadic scale; each L2 <=127/1024",
++            "stream_sha256_verified_files": 48, "new_VJP_calls": 0,
++            "contains_projection_of_prior_nominal_family_only": True,
++            "contains_prior_unprojected_family_claimed": False,
++            "text_mask_applied_before_new_scale_and_all_contractions": True,
++            "F32_word_image_inclusion_claimed": False,
++        }
+ 
+ 
+ def dyadic_row_precondition(mat, rhs, check):
+@@ -727,14 +743,16 @@
+         "actual_quality_or_NDU_optimum_bound_claimed": False}
+ 
+ 
+-def propose_direction(theta_raw, layout, gradient_records, baseline, floors, root, read_gradient, check, progress):
++def propose_direction(theta_raw, layout, gradient_records, baseline, floors, root, read_gradient, check, progress, observe):
+     protection = validate_protected_layout(layout)
+-    functional = fixed_norm_functional_contract(check)
++    functional = fixed_norm_functional_contract(check, observe)
+     progress["fixed_norm_functional_contract"] = functional
+     unique, scales, basis_report = build_coefficients(
+-        theta_raw, gradient_records, read_gradient, root, check, progress)
+-    mat, rhs, start, gamma, model = build_local_model(unique, baseline, floors, check)
+-    iterate, solver = finite_projection_steps(mat, rhs, start, gamma, check, progress)
++        theta_raw, gradient_records, read_gradient, root, check, progress, observe)
++    with observe.phase("model_build", "fixed_signed_195_rows"):
++        mat, rhs, start, gamma, model = build_local_model(unique, baseline, floors, check)
++    with observe.phase("finite_solver", "fixed_16_by_16_by_195"):
++        iterate, solver = finite_projection_steps(mat, rhs, start, gamma, check, progress)
+     coefficients, cleanup = repair_coefficient_simplex(iterate)
+     represented = torch.tensor(coefficients, dtype=torch.float64)
+     mapped = torch.zeros(48, dtype=torch.float64)
+@@ -757,11 +775,15 @@
+     model["after_cleanup_max_nonregression_violation"] = max(0.0, -min(model_changes))
+     model["after_cleanup_residual_is_actual_proxy_not_pre_cleanup_Hildreth"] = True
+     model["after_cleanup_nonregression_is_diagnostic_not_a_hard_model_row"] = True
+-    model_check = exact_model_check(unique, coefficients, model, solver, check)
++    with observe.phase("model_check", "exact_and_upper_RHS"):
++        model_check = exact_model_check(unique, coefficients, model, solver, check)
+     progress["exact_represented_model_check"] = model_check
+-    direction, composition = compose_direction(
+-        theta_raw, gradient_records, scales, coefficients, read_gradient, check, progress)
+-    return direction, {"schema": "bounded-text-safe-signed-kappa-restoration-proposal.v1",
++    with observe.phase("direction_composition", "all_48_native_columns"):
++        direction, composition = compose_direction(
++            theta_raw, gradient_records, scales, coefficients, read_gradient, check, progress)
++    return direction, {"schema": "bounded-text-safe-signed-kappa-restoration-proposal.norm2d-observed.v1",
++                       "norm_implementation": "five-lane-int64-scatter-dim1",
++                       "phase_observations_owned_by_driver": True,
+                        "text_protection": protection, "exact_model_check": model_check,
+                        "fixed_norm_functional_contract": functional,
+                        "basis_projection_rescaling_and_coordinate_change_are_distinct": True,

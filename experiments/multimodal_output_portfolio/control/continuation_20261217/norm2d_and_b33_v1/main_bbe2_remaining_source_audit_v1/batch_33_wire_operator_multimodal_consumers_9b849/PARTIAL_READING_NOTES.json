@@ -1,0 +1,941 @@
+{
+  "schema": "hepta-batch33-incremental-partial-reading-notes-v1",
+  "notes": [
+    {
+      "id": "b33p001",
+      "path": "codex-rs/app-server/tests/suite/v2/realtime_conversation.rs",
+      "git_blob": "d642a8641c7158b000c627ba7e484a7a3652747b",
+      "read_ids": [
+        "b33r064",
+        "b33r065",
+        "b33r066"
+      ],
+      "read_ranges": [
+        [
+          1,
+          122
+        ],
+        [
+          123,
+          284
+        ],
+        [
+          285,
+          418
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "导入公共JSON-RPC realtime音频/文本/SDP/transcript类型及真实TestAppServer，但两路上游均由scripted SSE和WebSocket mock提供。Harness创建临时config、测试登录与thread，捕获WebRTC call请求；start helper通过真实公共RPC再按10秒timeout等待started及SDP通知。",
+      "key_facts": [
+        "main-loop Responses与realtime sideband是两套独立mock，不是同一个模型过程。",
+        "read-only为默认测试sandbox；其他sandbox仅显式fixture参数。",
+        "GatedSseResponse用测试channel暂停响应，当前只读，不运行。",
+        "output modality Audio和test request参数不意味着本轮真实声学生成或NDU推理。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p001.json",
+        "bytes": 1109,
+        "characters": 863,
+        "sha256": "072109b72466d5093f559848b912ca46b777c652496ac3a400920d058fd2cdaf",
+        "git_blob": "117a9ff7b501454bbd5a5c16e2a8448b5a64c61f",
+        "write_chunk": "d6cdfd"
+      }
+    },
+    {
+      "id": "b33p002",
+      "path": "codex-rs/app-server/tests/suite/v2/realtime_conversation.rs",
+      "git_blob": "d642a8641c7158b000c627ba7e484a7a3652747b",
+      "read_ids": [
+        "b33r067",
+        "b33r068"
+      ],
+      "read_ranges": [
+        [
+          419,
+          542
+        ],
+        [
+          543,
+          704
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "Harness补齐WebSocket/V3 frameless-bidi启动、普通turn和append audio/text/speech公共RPC；输入输出均按mock请求/通知捕获。关闭helper只显式shutdown mock realtime server，其他owned对象由其自身owner析构。首个streaming test开始注入固定音频、转录、后台agent和error事件。",
+      "key_facts": [
+        "append_audio使用固定base64片段及24kHz字段；此处验证协议流，不是实际声学质量。",
+        "V3/bidi与V1/V2参数通路被明确分开。",
+        "既有skip_if_no_network是测试条件，不构成本批被运行或被跳过的回执。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p002.json",
+        "bytes": 981,
+        "characters": 735,
+        "sha256": "199cc420b3d896f22fc7f7097ee8e73678e7d578d63d246da78402874186c388",
+        "git_blob": "fd7d7c2a72dd39022da1a4a14b5cd72d50ef9b65",
+        "write_chunk": "cd5381"
+      }
+    },
+    {
+      "id": "b33p003",
+      "path": "codex-rs/app-server/tests/suite/v2/realtime_conversation.rs",
+      "git_blob": "d642a8641c7158b000c627ba7e484a7a3652747b",
+      "read_ids": [
+        "b33r171",
+        "b33r172",
+        "b33r173",
+        "b33r174",
+        "b33r071"
+      ],
+      "read_ranges": [
+        [
+          705,
+          780
+        ],
+        [
+          781,
+          841
+        ],
+        [
+          842,
+          912
+        ],
+        [
+          913,
+          992
+        ],
+        [
+          993,
+          1135
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "V2 public RPC 流用固定 WebSocket 事件核对音频/转录/背景 handoff/error/closed 通知，以及 developer/assistant 输入的精确请求类型；另核 include_startup_context=false 不追加上下文，开始 text 输出模式例。",
+      "key_facts": [
+        "四个补读段完整替换两次被截断显示；原 b33r069/070 永久零信用。",
+        "输出音频 AQID、输入 BQYH、文字和 upstream boom 都是 mock 固定值。",
+        "测试断言传输事件和协议字段，不验证模型质量、数值 encoder 或 NDU。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p003.json",
+        "bytes": 1071,
+        "characters": 845,
+        "sha256": "eb61bfdbb91d8ffea24d988c64dd889c100d640c9d56b4fea27575ea0c56c6f6",
+        "git_blob": "51f5432a3303af1d3704c08d74d0a3bbc85acd82",
+        "write_chunk": "4c23fc"
+      }
+    },
+    {
+      "id": "b33p004",
+      "path": "codex-rs/app-server/tests/suite/v2/realtime_conversation.rs",
+      "git_blob": "d642a8641c7158b000c627ba7e484a7a3652747b",
+      "read_ids": [
+        "b33r072",
+        "b33r073",
+        "b33r074",
+        "b33r075"
+      ],
+      "read_ranges": [
+        [
+          1136,
+          1294
+        ],
+        [
+          1295,
+          1434
+        ],
+        [
+          1435,
+          1576
+        ],
+        [
+          1577,
+          1726
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "测试核 text 转录去重、固定 voice 列表、stop closed、客户端 realtime 进入/退出指令只注入一次；WebRTC fixture验证 multipart offer/answer 和 sideband join，已有 call 按版本区分。",
+      "key_facts": [
+        "100/200 ms timeout 用于测试无重复通知/无立即关闭的有限观察，不等于长期生命周期证明。",
+        "SDP v=offer/v=answer 与 voice、server事件均是 fixture。",
+        "ExistingCall 接口只支持 V1/V3，V2错误断言开始于本段，未执行。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p004.json",
+        "bytes": 1001,
+        "characters": 801,
+        "sha256": "7c79f9a19cc781759b6099c9e1dfc3ae59834b14c8ef16ce633dbe659bb2c5ec",
+        "git_blob": "8fa9be105e13d25add93d751a10f9e77270bc76e",
+        "write_chunk": "17a69c"
+      }
+    },
+    {
+      "id": "b33p005",
+      "path": "codex-rs/app-server/tests/suite/v2/realtime_conversation.rs",
+      "git_blob": "d642a8641c7158b000c627ba7e484a7a3652747b",
+      "read_ids": [
+        "b33r076",
+        "b33r077",
+        "b33r078",
+        "b33r079"
+      ],
+      "read_ranges": [
+        [
+          1727,
+          1877
+        ],
+        [
+          1878,
+          2036
+        ],
+        [
+          2037,
+          2170
+        ],
+        [
+          2171,
+          2326
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "已有call不重复create、不重写client-owned session；V3 live握手与无session.update；V1/V2自动输出、client-managed handoff、手动speech与后台delegate请求的协议区分均有mock断言。",
+      "key_facts": [
+        "已有call选项拒绝是正常所有权契约，不放松授权或测试限制。",
+        "固定transcript被序列化为realtime_delegation上下文，后续Responses再由mock回包。",
+        "standalone自动item不自动request speech，manual append才发对应response.create。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p005.json",
+        "bytes": 1003,
+        "characters": 817,
+        "sha256": "190cf96f6d7f8fc103d7696cd1e450c695a6a34e2eb704e5125b23bf22291d34",
+        "git_blob": "6c549a2322f9744a7604effd8ecf0bcf26c70e01",
+        "write_chunk": "1501a5"
+      }
+    },
+    {
+      "id": "b33p006",
+      "path": "codex-rs/app-server/tests/suite/v2/realtime_conversation.rs",
+      "git_blob": "d642a8641c7158b000c627ba7e484a7a3652747b",
+      "read_ids": [
+        "b33r080",
+        "b33r081",
+        "b33r082",
+        "b33r083"
+      ],
+      "read_ranges": [
+        [
+          2327,
+          2480
+        ],
+        [
+          2481,
+          2629
+        ],
+        [
+          2630,
+          2765
+        ],
+        [
+          2766,
+          2893
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "测试覆盖 standalone 输出裁剪、V3初始items和handoff channel模式、V2双向音频/文字传输；active或cancelled response期间文字是append-only，不应额外create response。后台agent最终function output例开始。",
+      "key_facts": [
+        "输出转为 developer input_text 的内容来自脚本，长输出断言≤4000 bytes并含truncated标记。",
+        "V3 BEM/custom prefix映射是协议路由策略，不是NDU最优组合选择。",
+        "append-only测试按fake上游帧顺序验证，不调用真实声学网络。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p006.json",
+        "bytes": 1033,
+        "characters": 819,
+        "sha256": "933df36e3d9194f49d5a53ea4d6534d5ce8e4ab337b3f4c771e46babe86d7735",
+        "git_blob": "e96f5273b89d7ce6a60742f2f5eb9d6ac64c1560",
+        "write_chunk": "6f0ae2"
+      }
+    },
+    {
+      "id": "b33p007",
+      "path": "codex-rs/app-server/tests/suite/v2/realtime_conversation.rs",
+      "git_blob": "d642a8641c7158b000c627ba7e484a7a3652747b",
+      "read_ids": [
+        "b33r084",
+        "b33r085",
+        "b33r086",
+        "b33r087"
+      ],
+      "read_ranges": [
+        [
+          2894,
+          3011
+        ],
+        [
+          3012,
+          3147
+        ],
+        [
+          3148,
+          3288
+        ],
+        [
+          3289,
+          3430
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "V2后台agent转录上下文与control inject排除、active task steering保留到下一Responses请求、progress-before-final和sideband音频不中断均由gate/mock断言；普通shell plumbing测试有remote skip注释和单独30秒预算。WebRTC后端错误和feature flag拒绝有typed通知断言。",
+      "key_facts": [
+        "shell是固定普通测试工具调用，本审计未运行或复现。",
+        "remote cwd TODO表明该集成case尚非跨远端环境通用证明。",
+        "test名称和既有断言不等于本轮通过；gate release仅测试调度机制。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p007.json",
+        "bytes": 1061,
+        "characters": 823,
+        "sha256": "55213c18bfa308a535e81bf2c95f21dd3e75edea2e24af5fa02816202b5f822e",
+        "git_blob": "2471dd70d7fb429d64c521b4997dce47cedca2da",
+        "write_chunk": "17dd7e"
+      }
+    },
+    {
+      "id": "b33p008",
+      "path": "codex-rs/core/tests/suite/realtime_conversation.rs",
+      "git_blob": "daaf1dbcfd4844c260fb626b4c35ac0e37fca5a7",
+      "read_ids": [
+        "b33r099",
+        "b33r100",
+        "b33r101",
+        "b33r102"
+      ],
+      "read_ranges": [
+        [
+          1,
+          145
+        ],
+        [
+          146,
+          299
+        ],
+        [
+          300,
+          447
+        ],
+        [
+          448,
+          581
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "Core realtime integration帮助函数与首批正常会话测试：固定WebSocket/Responses mock、2/10秒等待、subprocess隔离测试env、直接seed最近线程metadata；覆盖默认V1fixture/默认配置V2区别、音频文字close往返和V3ExistingCall无重复create。",
+      "key_facts": [
+        "seed_recent_thread只写SQLite metadata和占位rollout路径，源码明确不走真实rollout写入。",
+        "Bearer dummy及测试API key只是fixture值，未访问当前凭据。",
+        "User name替换/启动prompt为文本上下文，不是encoder状态或训练。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p008.json",
+        "bytes": 1042,
+        "characters": 826,
+        "sha256": "7f99d494294b4f91fb808758cbb666f72e159a12b66e15ec0a73b01778cbe0fc",
+        "git_blob": "dda1fd0138429d34e8ff95fcc19728d0ecaf327a",
+        "write_chunk": "706408"
+      }
+    },
+    {
+      "id": "b33p009",
+      "path": "codex-rs/core/tests/suite/realtime_conversation.rs",
+      "git_blob": "daaf1dbcfd4844c260fb626b4c35ac0e37fca5a7",
+      "read_ids": [
+        "b33r103",
+        "b33r104",
+        "b33r105",
+        "b33r106"
+      ],
+      "read_ranges": [
+        [
+          582,
+          719
+        ],
+        [
+          720,
+          844
+        ],
+        [
+          845,
+          994
+        ],
+        [
+          995,
+          1124
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "WebRTC/frameless的API-key与dummy ChatGPT测试路径核对backend路由、session/thread headers、explicit/default model、multipart/JSON session及先返回SDP再连sideband；另开始正常断线重连与双向调度回归。",
+      "key_facts": [
+        "已有call和core-created call拥有不同create路径，测试保留不重复创建语义。",
+        "重连case为既有loopback模拟fixture，仅静态阅读其公平性、terminal response停止重试契约；不运行或提供风险复现。",
+        "网络协议中的model名称不等于本地加载的神经参数。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p009.json",
+        "bytes": 1046,
+        "characters": 814,
+        "sha256": "c1309ea9091aa87a87aea263b7fd2abfba62575f74766ae3137cddbb9082b6b6",
+        "git_blob": "404e8a436ba684c9f43dfcfb73e6eff467eecec4",
+        "write_chunk": "7c4b50"
+      }
+    },
+    {
+      "id": "b33p010",
+      "path": "codex-rs/core/tests/suite/realtime_conversation.rs",
+      "git_blob": "daaf1dbcfd4844c260fb626b4c35ac0e37fca5a7",
+      "read_ids": [
+        "b33r107",
+        "b33r108",
+        "b33r109",
+        "b33r110"
+      ],
+      "read_ranges": [
+        [
+          1125,
+          1247
+        ],
+        [
+          1248,
+          1386
+        ],
+        [
+          1387,
+          1519
+        ],
+        [
+          1520,
+          1649
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "重连保留输入转录并在terminal transport response后关闭；AVAS路由、V1默认voice与显式不兼容voice拒绝、独立call base URL、连接中close取消pending join均有普通集成测试结构。",
+      "key_facts": [
+        "closed requested/transport_closed是typed event语义，测试还在关键pending-join路径等待mock握手任务结束。",
+        "configured V2 voice被V1 fallback忽略，但显式V2 voice被V1拒绝，二者有不同预期。",
+        "本批仅静态验证现有普通生命周期边界，不执行断线/竞争流程。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p010.json",
+        "bytes": 1036,
+        "characters": 806,
+        "sha256": "07c68db48ea0dec10ab57229bda6ae7050ec1815f98ab4b68890f4248132f73a",
+        "git_blob": "fb8500387c6b0b18d81e883a426dc8906762d8b8",
+        "write_chunk": "c87564"
+      }
+    },
+    {
+      "id": "b33p011",
+      "path": "codex-rs/core/tests/suite/realtime_conversation.rs",
+      "git_blob": "daaf1dbcfd4844c260fb626b4c35ac0e37fca5a7",
+      "read_ids": [
+        "b33r111",
+        "b33r112",
+        "b33r113",
+        "b33r114"
+      ],
+      "read_ranges": [
+        [
+          1650,
+          1779
+        ],
+        [
+          1780,
+          1927
+        ],
+        [
+          1928,
+          2051
+        ],
+        [
+          2052,
+          2200
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "pending-join close后要求无stale error/duplicate close并等待core termination；started之后sideband失败产生error+closed，preflight/direct connect失败则只有error；tail flush是显式opt-in；audio/text-before-start拒绝及second-start替换例开始。",
+      "key_facts": [
+        "preflight失败与曾经started后失败的通知差异为已明确的生命周期合同，不应统一成相同终态。",
+        "env-key fallback通过子进程注入固定测试字符串；本审计未读取真实环境凭据。",
+        "tail flush把剩余转录串行化为普通user delegation文本，不是数值状态/权重恢复。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p011.json",
+        "bytes": 1109,
+        "characters": 865,
+        "sha256": "3192ed54c2ade453e01b6fb2178406b5ff0a1cea629906fa328eada9bb6e8d96",
+        "git_blob": "7484dfc5e23c6dd91b8b1579a21bcc53449d5faf",
+        "write_chunk": "ed70e0"
+      }
+    },
+    {
+      "id": "b33p012",
+      "path": "codex-rs/core/tests/suite/realtime_conversation.rs",
+      "git_blob": "daaf1dbcfd4844c260fb626b4c35ac0e37fca5a7",
+      "read_ids": [
+        "b33r115",
+        "b33r116",
+        "b33r117",
+        "b33r118"
+      ],
+      "read_ranges": [
+        [
+          2201,
+          2339
+        ],
+        [
+          2340,
+          2492
+        ],
+        [
+          2493,
+          2636
+        ],
+        [
+          2637,
+          2775
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "second-start以新runtime/session接收后续音频；实验base URL与默认backend prompt、null/empty prompt的明确区分、explicit/configured voice与版本不兼容拒绝均有固定协议断言。",
+      "key_facts": [
+        "配置覆盖与per-op显式选择并非同一优先级；测试逐项固定。",
+        "所有模型/voice选择仍只是请求字段，不含训练或最优控制求解。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p012.json",
+        "bytes": 876,
+        "characters": 700,
+        "sha256": "ca8b8dfbc7055ace1924239b8ac46e06d8065efa97aed7f6ed1db811d0aa0446",
+        "git_blob": "58aa2a512f25f7f8ea6ad928065add3e912411d8",
+        "write_chunk": "ac9ebf"
+      }
+    },
+    {
+      "id": "b33p013",
+      "path": "codex-rs/core/tests/suite/realtime_conversation.rs",
+      "git_blob": "daaf1dbcfd4844c260fb626b4c35ac0e37fca5a7",
+      "read_ids": [
+        "b33r119",
+        "b33r120",
+        "b33r121",
+        "b33r122"
+      ],
+      "read_ranges": [
+        [
+          2776,
+          2904
+        ],
+        [
+          2905,
+          3030
+        ],
+        [
+          3031,
+          3163
+        ],
+        [
+          3164,
+          3297
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "配置prompt/startup context覆盖与empty-disable；从seeded最近线程/工作区map/恢复的手工history生成启动文本，按每turn近似token预算裁剪并通过snapshot断言。",
+      "key_facts": [
+        "近似token定义是文本bytes.div_ceil(4)，不是encoder tokenizer的实测预算。",
+        "resumed InitialHistory::Forked来自源码构造ResponseItem fixture；不能称模型训练或数值checkpoint冷开。",
+        "文本memory/workspace上下文没有给出对未来reward/transition的Markov充分性证明。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p013.json",
+        "bytes": 1010,
+        "characters": 820,
+        "sha256": "e6c5a22e497e333488d3215b34a9ce89bac7962d947307ef416f7f225c29d013",
+        "git_blob": "0063f7a2e41b94442edf35a4145d402c1fd57854",
+        "write_chunk": "d07797"
+      }
+    },
+    {
+      "id": "b33p014",
+      "path": "codex-rs/core/tests/suite/realtime_conversation.rs",
+      "git_blob": "daaf1dbcfd4844c260fb626b4c35ac0e37fca5a7",
+      "read_ids": [
+        "b33r123",
+        "b33r124",
+        "b33r125",
+        "b33r126"
+      ],
+      "read_ranges": [
+        [
+          3298,
+          3435
+        ],
+        [
+          3436,
+          3585
+        ],
+        [
+          3586,
+          3723
+        ],
+        [
+          3724,
+          3877
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "startup context≤20500 bytes与普通typed user turn不直接发送realtime；remain_silent tool回空output且不request response；assistant结果镜像handoff，V3 gated streaming验证完成前flush及channel prefix跨delta拼接。",
+      "key_facts": [
+        "普通main-loop user text与显式RealtimeConversationText是不同入口，测试保留该区分。",
+        "名为every_200ms的case用有界等待验证完成前flush与无重复，不应当作精确200ms性能回执。",
+        "所有streaming内容是固定SSE chunks，无神经实时输出质量测量。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p014.json",
+        "bytes": 1045,
+        "characters": 849,
+        "sha256": "b23e7b64431d158086b3af13ec65d71c983e3b618c8392f40605292c3861f8fc",
+        "git_blob": "e913add082afb4467eb8ef32903044f28b1b296a",
+        "write_chunk": "569251"
+      }
+    },
+    {
+      "id": "b33p015",
+      "path": "codex-rs/core/tests/suite/realtime_conversation.rs",
+      "git_blob": "daaf1dbcfd4844c260fb626b4c35ac0e37fca5a7",
+      "read_ids": [
+        "b33r127",
+        "b33r128",
+        "b33r129",
+        "b33r130"
+      ],
+      "read_ranges": [
+        [
+          3878,
+          4020
+        ],
+        [
+          4021,
+          4172
+        ],
+        [
+          4173,
+          4315
+        ],
+        [
+          4316,
+          4454
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "完成后不重发全文；handoff状态跨item.done持续到turn.complete；inbound handoff创建UUID turn、将active transcript作为增量送入Responses，并在每次handoff后推进transcript游标。",
+      "key_facts": [
+        "item终态与turn终态不同，现有测试明确不提前清handoff。",
+        "transcript增量是在文本会话语义层面去重；不提供动态NDU或组合质量优化。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p015.json",
+        "bytes": 885,
+        "characters": 717,
+        "sha256": "ec603628becd2aafa084a9e73f50bd3785fb69d9bf995ea2db6a739a87459d97",
+        "git_blob": "7b75aecff50466ee2afc79448d9cdeb51d1551dd",
+        "write_chunk": "257442"
+      }
+    },
+    {
+      "id": "b33p016",
+      "path": "codex-rs/core/tests/suite/realtime_conversation.rs",
+      "git_blob": "daaf1dbcfd4844c260fb626b4c35ac0e37fca5a7",
+      "read_ids": [
+        "b33r131",
+        "b33r132",
+        "b33r133",
+        "b33r134"
+      ],
+      "read_ranges": [
+        [
+          4455,
+          4585
+        ],
+        [
+          4586,
+          4728
+        ],
+        [
+          4729,
+          4880
+        ],
+        [
+          4881,
+          5027
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "close只flush剩余transcript一次；echoed conversation item不触发额外turn，delegate user-role echo不重复delegate，active handoff期间音频仍转发；最后active turn steering例开始。",
+      "key_facts": [
+        "这里的去重/调度是普通协议状态正确性；没有实际资源性能或端到端模型质量数据。",
+        "500ms和既有最终化断言仅源码合同，未执行或改阈值。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p016.json",
+        "bytes": 895,
+        "characters": 717,
+        "sha256": "596c65b795d7df6a59abdcb6949c41c185c7a903ccdb771d57b2098f93642013",
+        "git_blob": "7bd8dafcebc11e79a092a0e09615157f7204f6df",
+        "write_chunk": "d6f68d"
+      }
+    },
+    {
+      "id": "b33p017",
+      "path": "codex-rs/core/tests/suite/view_image.rs",
+      "git_blob": "f1237cb21eab689bbcece1500b71f0c482a7c1e5",
+      "read_ids": [
+        "b33r139",
+        "b33r140",
+        "b33r141",
+        "b33r142"
+      ],
+      "read_ranges": [
+        [
+          1,
+          139
+        ],
+        [
+          140,
+          298
+        ],
+        [
+          299,
+          458
+        ],
+        [
+          459,
+          608
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "整个文件cfg排除Windows。帮助函数通过exec-server fs写普通PNG fixture；测试detail/unified/responses-lite三image预算与resize notice，view_image工具以function output附图而不另注入image message，并核started/completed/legacy事件及PNG解码尺寸。",
+      "key_facts": [
+        "resize/PNG/base64是真实编解码接口测试结构，不是训练视觉encoder。",
+        "既有30秒turn timeout保持，本批无执行。",
+        "工具输出内容与resize notice作为相邻developer message分别验证。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p017.json",
+        "bytes": 990,
+        "characters": 804,
+        "sha256": "02a689f3d450b4875a8f20e90e2d73b8a23745061d9cba10de3d7a453bf9c079",
+        "git_blob": "271014e073e92e7cfed7aa1bdad198414d3a93e5",
+        "write_chunk": "f410ac"
+      }
+    },
+    {
+      "id": "b33p018",
+      "path": "codex-rs/core/tests/suite/view_image.rs",
+      "git_blob": "f1237cb21eab689bbcece1500b71f0c482a7c1e5",
+      "read_ids": [
+        "b33r143",
+        "b33r144",
+        "b33r145",
+        "b33r146"
+      ],
+      "read_ranges": [
+        [
+          609,
+          754
+        ],
+        [
+          755,
+          922
+        ],
+        [
+          923,
+          1086
+        ],
+        [
+          1087,
+          1251
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "本地/remote环境选择及普通sandbox deny保留；original-detail支持时保留尺寸，unified budget隐藏detail参数但接受legacy hint，null等价omitted，unsupported detail错误与模型不支持original时回退resize。",
+      "key_facts": [
+        "remote案例显式选择REMOTE_ENVIRONMENT_ID，源中local同名文件只是环境路由fixture，未调用远端。",
+        "source cfg排除Windows，不能把这组case写成Windows实际覆盖。",
+        "模型能力由ModelInfo/fixture决定；没有数值视觉head加载。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p018.json",
+        "bytes": 1000,
+        "characters": 798,
+        "sha256": "95c8dccec66035a821bcf976671bfb01d89fc5933d71e74a682d519d20d2d844",
+        "git_blob": "f91cf8c505aabe0e2622f6dc0f7c8bfeed116f86",
+        "write_chunk": "82daa8"
+      }
+    },
+    {
+      "id": "b33p019",
+      "path": "codex-rs/protocol/src/openai_models.rs",
+      "git_blob": "d4928a8b9e78bb14dadc1954e79307e3d7874e57",
+      "read_ids": [
+        "b33r157",
+        "b33r158",
+        "b33r159",
+        "b33r160"
+      ],
+      "read_ranges": [
+        [
+          1,
+          179
+        ],
+        [
+          180,
+          341
+        ],
+        [
+          342,
+          478
+        ],
+        [
+          479,
+          617
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "共享模型目录协议：open-ended非空ReasoningEffort、InputModality仅Text/Image/Audio、旧payload默认Text+Image；ModelInfo/ModelPreset携带外部model slug、功能和上下文预算、tool/agent selector、instructions模板与guardian配置。",
+      "key_facts": [
+        "本文件是跨core/TUI/app-server/SDK的metadata DTO，非数值model结构。",
+        "没有Video枚举项只说明此canonical input catalogue范围，不能据此断言全仓不存在分帧或其它视频通道。",
+        "模型input modality默认为Text+Image是兼容策略，不是动态探测质量/实际能力。",
+        "instructions/approval字符串只是源码数据，本审计不采纳它们为自身指令。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p019.json",
+        "bytes": 1159,
+        "characters": 893,
+        "sha256": "6094418d5bf7dfebff3463919cdbb46d845947451c4e467a6410a65ba5941ce8",
+        "git_blob": "020521b2775d29c678c70d81ae2649443f5012fd",
+        "write_chunk": "f6cde4"
+      }
+    },
+    {
+      "id": "b33p020",
+      "path": "codex-rs/protocol/src/openai_models.rs",
+      "git_blob": "d4928a8b9e78bb14dadc1954e79307e3d7874e57",
+      "read_ids": [
+        "b33r161",
+        "b33r162",
+        "b33r163",
+        "b33r164"
+      ],
+      "read_ranges": [
+        [
+          618,
+          772
+        ],
+        [
+          773,
+          912
+        ],
+        [
+          913,
+          1060
+        ],
+        [
+          1061,
+          1209
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "人格变量、retirement timestamp容错、legacy base_instructions提升为canonical ModelMessages；model list要求至少一个可用instructions template；ModelInfo→Preset传播modalities、服务层与agent selector，picker默认首个可见项。随后unit tests验证optional空/缺失和open ReasoningEffort。",
+      "key_facts": [
+        "selector list过滤与picker default不是按NDU求解的portfolio policy。",
+        "invalid optional retirement元数据被忽略不改变其它model；catalog serializer为旧client继续补base_instructions。",
+        "测试里的approval/permission/multi-agent文字是DTO fixture，不修改审计权限或agent规则。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p020.json",
+        "bytes": 1130,
+        "characters": 942,
+        "sha256": "f70c725386d2f7da9ef926c75859863c797b07a2155e5469aa63a9d55153c602",
+        "git_blob": "03d4f4221e1741cc30805450663c73c40e39b67e",
+        "write_chunk": "91aed0"
+      }
+    },
+    {
+      "id": "b33p021",
+      "path": "codex-rs/protocol/src/openai_models.rs",
+      "git_blob": "d4928a8b9e78bb14dadc1954e79307e3d7874e57",
+      "read_ids": [
+        "b33r165",
+        "b33r166",
+        "b33r167",
+        "b33r168"
+      ],
+      "read_ranges": [
+        [
+          1210,
+          1355
+        ],
+        [
+          1356,
+          1477
+        ],
+        [
+          1478,
+          1614
+        ],
+        [
+          1615,
+          1747
+        ]
+      ],
+      "whole_file_credit": 0,
+      "semantic_summary_zh": "unit tests核instruction模板缺失/变量不全/legacy优先与兄弟字段保留、人格选项、默认modalities与Apps opt-out、retirement timestamp、未知tool/agent selector降为omitted等兼容规则。",
+      "key_facts": [
+        "ModelInfo可单独deserialize无instructions，ModelsResponse目录层才要求instruction source，层次不同。",
+        "feature/权限文字的serde兼容测试不代表执行策略被放宽。",
+        "未知optional selector忽略是显式测试合同，本审计不改该语义。"
+      ],
+      "ordinary_gaps_zh": [],
+      "local_note_pin": {
+        "file": "partial_notes/b33p021.json",
+        "bytes": 987,
+        "characters": 793,
+        "sha256": "c6034e8e9f30d3759c5558b5984c6085543f5fde0499b47fb1d21a86a5231dc3",
+        "git_blob": "be3c6fbc14684dfd958ae3b08bcdc164b47dac67",
+        "write_chunk": "d1bc01"
+      }
+    }
+  ],
+  "coverage_credit": 0,
+  "scope": "Incremental observations on long sources already included among the 50 full-file records; never counted separately."
+}

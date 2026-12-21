@@ -1,0 +1,323 @@
+{
+  "schema": "hepta-batch34-fixed-unread-scope-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "status": "Metadata-only prospective queue; no source fetch or semantic reading credited by this plan.",
+  "previous_paths_after_batch33_candidate": 1643,
+  "previous_paths_formally_root_accepted": 1543,
+  "pending_prior_batches": [
+    "B32",
+    "B33"
+  ],
+  "file_count": 50,
+  "total_bytes": 873201,
+  "priorities": [
+    "Follow actual model-provider selection, metadata endpoint, response routing, context/history projection and image/audio/realtime consumers.",
+    "Distinguish numerical model training/checkpoint loading from provider transport, model catalogs, prompt/history and test fixtures.",
+    "Review ordinary functional and defensive implementation only; no cryptanalysis, vulnerability reproduction, H, project/tests/science execution or refs."
+  ],
+  "source_semantics_unread": true,
+  "files": [
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/thread_history.rs",
+      "git_blob": "9b2028f8dcdb1bd4beddbc43681edcafd27f283e",
+      "bytes": 221958,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/thread_history_projection.rs",
+      "git_blob": "5d24f30ddf86ff1030b21efc6f542472c6c9de7f",
+      "bytes": 4002,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/thread_history_projection_tests.rs",
+      "git_blob": "42624fa4084f8ad81feb4b2b0c1d9abc112fcada",
+      "bytes": 8284,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/model.rs",
+      "git_blob": "f59451e3ac69879b7ab5dcbf397011f8824d154d",
+      "bytes": 6376,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/realtime.rs",
+      "git_blob": "12355c96d36632500fc3bf763eb9a90b79c68026",
+      "bytes": 12680,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/history_notes_extension.rs",
+      "git_blob": "5fb505b56347737c5c5f08181e4d6a736ed5fcac",
+      "bytes": 2900,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/model_auto_review.rs",
+      "git_blob": "2a5b6fc98ea7465e9b89efdee1919bdc749b11c5",
+      "bytes": 13807,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/model_list.rs",
+      "git_blob": "0ccfe8e8e441649f28586bebf2f12131834ceb85",
+      "bytes": 12933,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/model_provider_capabilities_read.rs",
+      "git_blob": "8a497bfbbd5ba169175cffc2bc5ebf688c1c6727",
+      "bytes": 2963,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/models.rs",
+      "git_blob": "ecd50a0f1d3ce5b253e61da56e436cd97b920279",
+      "bytes": 8765,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/methods_common_tests.rs",
+      "git_blob": "f23b24d77f9462efb0c948d606e8d7118dbdad4a",
+      "bytes": 5326,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/methods_frameless_bidi_tests.rs",
+      "git_blob": "d187e2edc7b3d98c79e927c6034133f6798e95cb",
+      "bytes": 2857,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/protocol_frameless_bidi_tests.rs",
+      "git_blob": "7b95c0a79a3a3862c9a5c5c2af5dc17e4e37efed",
+      "bytes": 2077,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/codex-api/tests/models_integration.rs",
+      "git_blob": "bbed42a8c013b06ddc9b649b3d1363831e7e5936",
+      "bytes": 5497,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/codex-api/tests/realtime_websocket_e2e.rs",
+      "git_blob": "696d0f5052584aaadc01e003a17ad58492c2e8e7",
+      "bytes": 20747,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/compact_remote_history.rs",
+      "git_blob": "39f3aa0212aa9d1f868557b5cd6ca0e0cf2bf2bb",
+      "bytes": 1808,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/context/internal_model_context.rs",
+      "git_blob": "90d688cb58e657e115cdcea2ea59aeff2a7b7b70",
+      "bytes": 4158,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/context/legacy_model_mismatch_warning.rs",
+      "git_blob": "7f69bb02e75acdfa122a4a34f72c916afef9ac8b",
+      "bytes": 938,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/context/model_switch_instructions.rs",
+      "git_blob": "3c121e5314d898a516a39619eb0083b57264d7a0",
+      "bytes": 1153,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/model.rs",
+      "git_blob": "c353034160fa601ad6077bc9215c8ae39d80cf28",
+      "bytes": 1958,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/model_tests.rs",
+      "git_blob": "806718cc4f98cc0d0e5d30b401ae0ceb9a78ea72",
+      "bytes": 1041,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/realtime_tests.rs",
+      "git_blob": "f172e19bf22b9400a8f77ecf8ddc72a5a4f60acd",
+      "bytes": 1554,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/context_manager/history.rs",
+      "git_blob": "10de43f8a655dec31c7a21db9070e2f74400d977",
+      "bytes": 39965,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/context_manager/history_tests.rs",
+      "git_blob": "8b5e5a9a4b53caddc065202c83ceed3ec0144b23",
+      "bytes": 101404,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/exec_policy/model_policy.rs",
+      "git_blob": "9ca8bc200ee22dc076778341518aebe80b52e3dc",
+      "bytes": 1796,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/exec_policy/model_policy_tests.rs",
+      "git_blob": "b094db40e526f07a093d01a998a947829ccc1a5d",
+      "bytes": 7700,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/model_provider_policy/attempt_owner_tests.rs",
+      "git_blob": "bddec1c10a6e978cbc00840fc421613276e4baf4",
+      "bytes": 2613,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/model_provider_policy/lifecycle_tests.rs",
+      "git_blob": "bd6b0aa5ff16375e49e9d48672650c420667845c",
+      "bytes": 15376,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/model_provider_policy/response_terminal_tests.rs",
+      "git_blob": "cebcca91cf37b16dd59ca5f86ff554836785ece6",
+      "bytes": 4315,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/realtime_conversation/bem_tests.rs",
+      "git_blob": "cccf8e722ce1bc23a7a9c289e9898c02dfa14cd4",
+      "bytes": 3157,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/src/realtime_conversation/sideband_tests.rs",
+      "git_blob": "47f60fd91232149436846333b5cd2e115b42c9fd",
+      "bytes": 955,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/injected_models_cache.rs",
+      "git_blob": "599c273a373867ed975a9e8790b3638cb9cf8a4f",
+      "bytes": 7676,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/model_overrides.rs",
+      "git_blob": "f70c0ae1c262f01da453e1ab1aec8dacb97205dc",
+      "bytes": 2742,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/model_provider_policy.rs",
+      "git_blob": "f4e6e2b60ddddce2c8d4b89c8315a5cc4568b1d3",
+      "bytes": 16815,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/model_provider_policy_compaction.rs",
+      "git_blob": "e18553474b9d24c05aa5a35198babf0bcab4c149",
+      "bytes": 16111,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral.rs",
+      "git_blob": "d34e4c243d3bd4f09b8fffd18a7121f11ee9abf9",
+      "bytes": 17049,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral_retry.rs",
+      "git_blob": "a01abd0a73a0d45d156e40e72cc4682debba9cc9",
+      "bytes": 5178,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/model_runtime_selectors.rs",
+      "git_blob": "2c3de12486e776ad8f1f2da7ca64b7c339a20ec7",
+      "bytes": 15964,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/model_switching.rs",
+      "git_blob": "e5232fe7360cfda36a4f6ec82f63f1ede569e165",
+      "bytes": 53466,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/model_visible_layout.rs",
+      "git_blob": "a3c6da14454b5a2a883ee0bab36e8c595f45c2d8",
+      "bytes": 26107,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/models_cache_ttl.rs",
+      "git_blob": "9dc2c9a76da9497effa4407be306049db5ade18a",
+      "bytes": 19391,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/models_etag_responses.rs",
+      "git_blob": "ffc69e98e1b9bca6741babbfb75ac7beafea6cb3",
+      "bytes": 6286,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/core/tests/suite/remote_models.rs",
+      "git_blob": "b1c77fe359ee6442eff0e316f2f5d7ae9c2eee7f",
+      "bytes": 47291,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/model-provider/src/lib.rs",
+      "git_blob": "16367d5e96843c8ff14ea68ace5694218e06be19",
+      "bytes": 1919,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/model-provider/src/models_endpoint.rs",
+      "git_blob": "4ccb5b782384e82e287c4c6407edd49a40cd00e3",
+      "bytes": 17242,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/model-provider/src/provider.rs",
+      "git_blob": "571cee4dce8693c56e29ce1c3fe3c147f3788f91",
+      "bytes": 46972,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/model-provider/src/provider_effect.rs",
+      "git_blob": "e6edec8572740f88c16fd9f26427c58c0f8d1380",
+      "bytes": 38888,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/model-provider/src/shared_state.rs",
+      "git_blob": "13d348819c2b08cc95562c075471d9ab279d5426",
+      "bytes": 1484,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/model-provider/src/amazon_bedrock/catalog.rs",
+      "git_blob": "9230f31611a5d15253ec8e19f7d18a459193c98b",
+      "bytes": 10489,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/model-provider/src/amazon_bedrock/runtime.rs",
+      "git_blob": "7a4d7f410eb260094b75e201c6363f713fe490ee",
+      "bytes": 1068,
+      "read_credit": 0
+    }
+  ],
+  "execution_forbidden": true
+}

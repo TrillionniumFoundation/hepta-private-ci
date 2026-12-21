@@ -1,0 +1,172 @@
+{
+  "schema": "norm2d-observed-static-peer.read-scope.v1",
+  "status": "STATIC_COMPLETE_NO_BLOCKING_SOURCE_FINDING",
+  "local_executor_state": "offline; no local file materialization in this new package yet",
+  "source_full_reads": [
+    {
+      "role": "core",
+      "git_blob": "e4e26ebb2498bf8839db8e6d6c92059269591c31",
+      "bytes": 43360,
+      "lines": 795,
+      "character_ranges": [
+        [
+          0,
+          12500
+        ],
+        [
+          12500,
+          25000
+        ],
+        [
+          25000,
+          37500
+        ],
+        [
+          37500,
+          43360
+        ]
+      ],
+      "all_ascii": true
+    },
+    {
+      "role": "driver",
+      "git_blob": "437d509f24305e894c3ca8e2935832ae36a74a27",
+      "bytes": 77758,
+      "lines": 1365,
+      "character_ranges": [
+        [
+          0,
+          13000
+        ],
+        [
+          13000,
+          26000
+        ],
+        [
+          26000,
+          39000
+        ],
+        [
+          39000,
+          52000
+        ],
+        [
+          52000,
+          65000
+        ],
+        [
+          65000,
+          77758
+        ]
+      ],
+      "all_ascii": true
+    }
+  ],
+  "complete_diff_reads": [
+    {
+      "name": "CORE_DELTA.patch",
+      "git_blob": "6a935cdd0331179adff0717e2bc68040d0a9ac80",
+      "bytes": 16610,
+      "hunks": 7,
+      "character_ranges": [
+        [
+          0,
+          9000
+        ],
+        [
+          9000,
+          16610
+        ]
+      ]
+    },
+    {
+      "name": "DRIVER_DELTA.patch",
+      "git_blob": "e93cd5ba56225dc70e8bdf9f04aefbb8b1f4306a",
+      "bytes": 20370,
+      "hunks": 11,
+      "character_ranges": [
+        [
+          0,
+          8500
+        ],
+        [
+          8500,
+          14000
+        ],
+        [
+          14000,
+          20370
+        ]
+      ],
+      "replaced_truncated_range": [
+        8500,
+        20370
+      ],
+      "truncated_display_credit": 0
+    }
+  ],
+  "full_contract_reads": [
+    {
+      "role": "INPUT",
+      "git_blob": "7ac4e79a850053cfec9774ebfc7f9cdc5b5d16db",
+      "bytes": 21421,
+      "sha256_root_metadata": "15c2cb9cd1ad25784e2b53ca6d16bb8e62e8bd77a21b3e9f022d08796985821c",
+      "ranges": [
+        [
+          0,
+          10500
+        ],
+        [
+          10500,
+          21421
+        ]
+      ]
+    },
+    {
+      "role": "THEORY",
+      "git_blob": "146ec45e17a5c7d406e49891106b4b4015f04d54",
+      "full": true
+    },
+    {
+      "role": "WORK_BUDGET",
+      "git_blob": "c518a570133052132b7b922888a838d23b395601",
+      "full": true
+    },
+    {
+      "role": "RECEPTION",
+      "git_blob": "9280ed063ec04395ea06e340b57daf449188fb85",
+      "full": true
+    }
+  ],
+  "inherited_full_read_context": {
+    "old_core": "ddfb0cf722002fa83daed9919f73ea9103d30760",
+    "old_driver": "6457f798f8cd4220dc8e4e628e7fad699d26f8a2",
+    "old_input": "42363325e70fbac1e28d1a404b24ac7a970849f4",
+    "old_delivery": "7baa43b240818d1ae075435db963fd3285b6d107",
+    "prior_signed_peer": "ccadf8407dcc52acfda4abc304d5f4e7302221a5",
+    "prior_norm2d_peer": "968fcd30d2c15cd9be119fb97f7546b71e8f1a91"
+  },
+  "performed_metadata": [
+    "in-memory exact line-based unified diff forward and reverse reconstruction",
+    "in-memory JSON comparison of old/new INPUT",
+    "Git immutable create and complete exact-text fetch"
+  ],
+  "did_not_execute": [
+    "audited Python",
+    "Python import/AST/compile",
+    "Torch",
+    "model",
+    "norm",
+    "solver",
+    "codec",
+    "receiver",
+    "H",
+    "project tests",
+    "ref mutation"
+  ],
+  "PROCESS_reviewed": false,
+  "actual_stage_or_runtime_verified": false,
+  "scientific_success_claim": false,
+  "new_repository_coverage_credit": 0,
+  "SHA256_provenance": "source SHA256 declarations copied from INPUT backed by ROOT metadata observation; not independently rehashed by this offline peer"
+}

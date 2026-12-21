@@ -1,0 +1,47 @@
+{
+  "schema": "batch33-local-control-preparation-originals.v1",
+  "receiver_and_launcher_executions_by_this_peer": 0,
+  "metadata_writes": [
+    {
+      "chunk_id": "013191",
+      "wall_time_seconds": 0.000032129,
+      "exit_code": 0,
+      "original_token_count": 265,
+      "output": "{\"normal\": true, \"metadata_only\": true, \"files\": [{\"name\": \"launch_metadata.py\", \"path\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch33_independent_reception_peer_v1/launch_metadata.py\", \"bytes\": 2561, \"sha256\": \"4543958aaff83ff9fefed8f9a884aa2418b0b41d2d45e17371c1c031a1e8382e\", \"git_blob\": \"381b33351b236b8586087bf6f6b6519b18899c39\"}, {\"name\": \"JS_PORT_PROGRESS_ZH.md\", \"path\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch33_independent_reception_peer_v1/JS_PORT_PROGRESS_ZH.md\", \"bytes\": 1762, \"sha256\": \"9386340dabeb993eeee8134ad8821d0af783490453709b3d0f5eb681836a3a8e\", \"git_blob\": \"8db344ae7e33e832fe114437629fa45a56811e6b\"}, {\"name\": \"LOCAL_RECOVERY_ORIGINALS.json\", \"path\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch33_independent_reception_peer_v1/LOCAL_RECOVERY_ORIGINALS.json\", \"bytes\": 8682, \"sha256\": \"547989d946950145611ecfa9fa1c94666dd60ad14e11c61333f8d064200f0e37\", \"git_blob\": \"27909b825458db643fab4222cc56b8184cfa7371\"}], \"launcher_or_receiver_executions\": 0}\n"
+    },
+    {
+      "chunk_id": "9d131f",
+      "wall_time_seconds": 0.000037026,
+      "exit_code": 0,
+      "original_token_count": 182,
+      "output": "{\"normal\": true, \"metadata_only\": true, \"files\": [{\"name\": \"PROCESS.json\", \"path\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch33_independent_reception_peer_v1/PROCESS.json\", \"bytes\": 4456, \"sha256\": \"682b9239a54a35668d62f385d977fe778cd7449ad01988ed99e001468f0e1621\", \"git_blob\": \"528906221d00fe65b6493a7ba1550c99ed747e7a\"}, {\"name\": \"LOCAL_PREPARATION_REVIEW_ZH.md\", \"path\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch33_independent_reception_peer_v1/LOCAL_PREPARATION_REVIEW_ZH.md\", \"bytes\": 2225, \"sha256\": \"4be0cf25ee47905544964533a01e3aae9e157fe37155afcd04d8534dafc12c73\", \"git_blob\": \"a6ed2caad48304bddb93c8ca2dccabff4f3c7495\"}], \"launcher_or_receiver_executions\": 0}\n"
+    }
+  ],
+  "launcher_full_read": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "b6117a",
+      "wall_time_seconds": 0.000046841,
+      "exit_code": 0,
+      "original_token_count": 641,
+      "output": "\"\"\"ROOT-only local B33 metadata carrier; audited project sources remain data.\"\"\"\nimport hashlib\nimport os\nfrom pathlib import Path\nimport resource\nimport stat\nimport sys\n\nROOT = Path(\"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch33_independent_reception_peer_v1\")\nPYTHON = \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3\"\nSOURCE = ROOT / \"receive_metadata.py\"\nINPUT = ROOT / \"INPUT.json\"\nPINS = (\n    (SOURCE, 35223, \"a77923b007d8f4817e51fdb20ebc31bfe1cc5af92af55362447b3716b97f1db1\",\n     \"9ed28d7274195143e1bde1e956ca84568cde5d80\"),\n    (INPUT, 5641, \"b25dbf7471cef86754153097c8bea40afd448d6d4ecab2e4ebe733d96b4bc69c\",\n     \"a98e6032c700e6a9539aab79387127d4f8298c74\"),\n)\n\n\ndef require(ok, label):\n    if not ok:\n        raise ValueError(label)\n\n\ndef main():\n    require(Path(sys.executable).resolve() == Path(PYTHON).resolve(), \"exact observed metadata Python\")\n    require(sys.version_info[:3] == (3, 12, 16), \"observed metadata Python version\")\n    require(ROOT.is_dir() and ROOT.resolve() == ROOT, \"existing exact peer root\")\n    require(not (ROOT / \"actual_one\").exists(), \"new receiver output must be absent\")\n    for path, size, expected_sha, expected_git in PINS:\n        require(path.resolve() == path, \"fixed regular input location\")\n        with path.open(\"rb\") as stream:\n            before = os.fstat(stream.fileno())\n            require(stat.S_ISREG(before.st_mode) and before.st_size == size, \"exact regular input size\")\n            raw = stream.read(size + 1)\n            after = os.fstat(stream.fileno())\n        stamp = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)\n        require(stamp(before) == stamp(after) == stamp(path.stat()), \"stable source or INPUT\")\n        require(len(raw) == size and hashlib.sha256(raw).hexdigest() == expected_sha, \"complete SHA256\")\n        require(hashlib.sha1(b\"blob \" + str(size).encode() + b\"\\0\" + raw).hexdigest() == expected_git,\n                \"complete immutable Git identity\")\n    inherited_soft, inherited_hard = resource.getrlimit(resource.RLIMIT_CPU)\n    require(inherited_hard == resource.RLIM_INFINITY or inherited_hard >= 16,\n            \"carrier cannot increase an inherited CPU hard limit\")\n    resource.setrlimit(resource.RLIMIT_CPU, (15, 16))\n    require(resource.getrlimit(resource.RLIMIT_CPU) == (15, 16), \"new explicit CPU carrier limit\")\n    os.execv(PYTHON, [PYTHON, \"-I\", \"-B\", str(SOURCE), \"--input\", str(INPUT),\n                     \"--input-sha256\", PINS[1][2]])\n\n\nif __name__ == \"__main__\":\n    main()\n"
+    }
+  },
+  "runtime_path_observation": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "c8c2f0",
+      "wall_time_seconds": 0.000034642,
+      "exit_code": 0,
+      "original_token_count": 115,
+      "output": "{\"root\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch33_independent_reception_peer_v1\", \"resolved\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch33_independent_reception_peer_v1\", \"same\": true, \"python\": \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3\", \"python_resolved\": \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\", \"actual_one_exists\": false}\n"
+    }
+  },
+  "full_preflight_read": {
+    "chunk_id": "78e368",
+    "exit_code": 0,
+    "exact_content_file": "DEPENDENCIES_PREFLIGHT.json",
+    "exact_content_git_blob": "323d1a367ef61fcc1f388e886b10fc3e9341467b"
+  },
+  "scope": "Preparation evidence only; any later ROOT execution is a separate authoritative record."
+}

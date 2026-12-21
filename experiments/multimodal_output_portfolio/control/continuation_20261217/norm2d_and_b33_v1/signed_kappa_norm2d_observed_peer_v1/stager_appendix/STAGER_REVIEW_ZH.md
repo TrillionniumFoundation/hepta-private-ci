@@ -1,0 +1,13 @@
+# 新 norm2d-observed stager 的独立差分审阅
+
+完整读取新源 c8ed847dbae074539a4f2f0a5514710e848c66de（8465 B、98行）、精确旧源4954a6f40011e6b4e24b7620e28dec2ed47369e3（8107 B、96行）及delta fd2774676042e2aa9c76a030bb97291cc225c82f（6095 B、3 hunks、9增7删）。纯文本正反应用均逐字重建完整前后像。未发现阻断性静态问题。
+
+变化限于新task/schema/receipt身份、INPUT 21421B/15c2cb9cd1ad25784e2b53ca6d16bb8e62e8bd77a21b3e9f022d08796985821c、PROCESS 13645B/653baf56ef9ef52d31aa1634344127dde280f163b6a5d86348c6b43c29342b29、旧helper复制来源从L2目录转为已保存signed-κ目录，以及两条只核implementation/CPU0/240wall/428事件的新断言。INPUT和PROCESS正文已在父peer ce3231e4…及PROCESS附录3048435d…完整审阅；现场SHA来自ROOT元数据，本peer未发H求hash。
+
+原5个嵌入件、10个就地helper、15个最终文件的集合门保持：两个新source + INPUT + PROCESS +原binding嵌入，十个继承helper全文read_pin；全部source逐个再次核INPUT的bytes/SHA。145个bank消费闭包仍由原manifest和ROOT receipt集合严格相等，并逐件完整读。该集合不冒充295件物理目录清点，不删除额外原件。48个native从原manifest与NATIVE记录逐项同名同pin后全hash，158807616B；这次metadata读数不计入科学四轮读取。旧negative receiver normal身份、八baseline树、assessment、checkpoint、bundle、四类接收原件、Python可执行文件均保留。
+
+唯一subprocess仍为带8秒timeout的systemctl --user show，只观察新unit不存在；没有执行Python科学源、模型、solver或codec。原root缺失/非symlink/父目录真实、源regular与稳定fstat、独占xb写入、fsync/chmod、全文postimage和actual_one仍不存在等门未改。所有原数据只读。没有HOME覆盖、profile修改、下载或预算变化。
+
+实际stage envelope和H调用由ROOT后续构造、全文核准并唯一执行，本peer没有执行stager或核现场存在性。原assert依赖metadata调用不使用-O，原H carrier预算与实际工具schema仍须ROOT保留。stage若在新目录创建后失败可能留下真实前缀，仍须保留和对账；静态通过不证明运行成功，也不能自动重放旧stage/science身份。
+
+本次唯一执行是源文本diff与字面pin元数据检查。stage/H/science/import/AST/compile/项目测试/ref均0；新源与旧失败历史不改。

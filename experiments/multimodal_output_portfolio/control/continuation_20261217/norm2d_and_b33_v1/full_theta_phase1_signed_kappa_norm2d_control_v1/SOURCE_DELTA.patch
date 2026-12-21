@@ -1,0 +1,46 @@
+--- frozen-v1/stage_only.py
++++ norm2d-observed/stage_only.py
+@@ -2,9 +2,9 @@
+ start=time.monotonic();cpu0=time.process_time();stdin_raw=sys.stdin.buffer.read((1<<20)+1)
+ assert len(stdin_raw)<=(1<<20)
+ v=json.loads(stdin_raw)
+-assert v['schema']=='root-phase1-signed-kappa-minimal-source-stage-v1'
++assert v['schema']=='root-phase1-signed-kappa-norm2d-observed-source-stage-v1'
+ root=pathlib.Path(v['task_root'])
+-assert str(root)=='/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-signed-kappa-restoration-v1'
++assert str(root)=='/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-signed-kappa-norm2d-observed-v1'
+ assert root.parent.resolve()==root.parent and root.parent.is_dir() and not root.exists() and not root.is_symlink()
+ checks=0;reads=[]
+ def need(ok):
+@@ -30,16 +30,18 @@
+  need(hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==row['git_blob'])
+  need(str(p) not in prepared);prepared[str(p)]=(raw,{k:row[k] for k in ('path','bytes','sha256','git_blob')})
+ need(v['input_pin']['path']==str(root/'INPUT.json') and v['process_pin']['path']==str(root/'PROCESS.json'))
+-need(v['input_pin']['sha256']=='8e995562ce6242c7eddbe71d9f11acd8190c1292cff5a73887d2ef01fef904ea' and v['input_pin']['bytes']==19101)
++need(v['input_pin']['sha256']=='15c2cb9cd1ad25784e2b53ca6d16bb8e62e8bd77a21b3e9f022d08796985821c' and v['input_pin']['bytes']==21421)
+ input_raw=prepared[v['input_pin']['path']][0];pin(input_raw,v['input_pin']);spec=json.loads(input_raw)
+-need(v['process_pin']['sha256']=='3bae200dad18401901ed92c93c29393525feedbdee3fddf7bbb81c84d9a36af9' and v['process_pin']['bytes']==11028)
++need(v['process_pin']['sha256']=='653baf56ef9ef52d31aa1634344127dde280f163b6a5d86348c6b43c29342b29' and v['process_pin']['bytes']==13645)
+ process_raw=prepared[v['process_pin']['path']][0];pin(process_raw,v['process_pin']);process=json.loads(process_raw)
+ need(process['task_root']==str(root) and process['input']['sha256']==v['input_pin']['sha256'] and process['unit']==v['unit'])
+-need(v['old_source_root']=='/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-l2-restoration-v1/source')
+-need(spec['schema']=='neural-media-full-theta-phase1-signed-kappa-restoration.v1' and spec['task_root']==str(root) and len(spec['sources'])==12)
++need(v['old_source_root']=='/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-signed-kappa-restoration-v1/source')
++need(spec['schema']=='neural-media-full-theta-phase1-signed-kappa-norm2d-observed.v1' and spec['task_root']==str(root) and len(spec['sources'])==12)
+ need(spec['budget']['work_cpu_seconds']==180 and spec['budget']['service_runtime_max_seconds']==255 and spec['budget']['source_file_cap_bytes']==131072)
+ need(spec['menu']['local_rows']==195 and spec['menu']['hildreth_row_visits']==49920 and spec['menu']['reused_quality_VJP_rows']==48)
+ need(spec['selection']['target']=='original_kappa' and spec['selection']['baseline_nonregression_all96'] is False)
++need(process['implementation']==spec['implementation'] and spec['implementation']['norm_primitive_calls_per_norm']==1 and spec['implementation']['fixed_total_norm_calls']==56)
++need(spec['budget']['cpu_affinity']==[0] and spec['budget']['work_wall_seconds']==240 and spec['implementation']['complete_boundary_events']==428)
+ need(v['cloud_protocol_decision']['selection']=='authorized desktop fallback subject to final frozen source/input/process review')
+ need(spec['cloud_priority_status']['colab']['current_private_contract']['protocol_source_sha256']==v['cloud_protocol_decision']['protocol_sha256'])
+ for name,row in spec['sources'].items():
+@@ -90,7 +92,7 @@
+  os.chmod(p,0o600);need(read_pin(row)==raw)
+  staged.append({'path':path,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'git_blob':hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()})
+ need(not (root/'actual_one').exists())
+-result={'schema':'root-phase1-signed-kappa-source-stage-receipt-v1','normal':True,'scientific_execution':False,'stage_input_sha256':hashlib.sha256(stdin_raw).hexdigest(),'input_sha256':v['input_pin']['sha256'],'process_sha256':v['process_pin']['sha256'],'checks':checks,'root':str(root),'staged_files':staged,'full_read_pins':reads,'bank_model_input_closure_verified':145,'bank_physical_inventory_claimed_complete':False,'bank_extra_files_not_consumed_by_model':True,'native_gradient_files_full_hash_verified':48,'native_stage_read_bytes':158807616,'native_scientific_four_pass_budget_is_separate':True,'originals_modified':False,'unit_before':{'exit_code':unit.returncode,'stdout':unit.stdout.decode(),'stderr':unit.stderr.decode()},'cloud_protocol_decision':v['cloud_protocol_decision'],'actual_one_created':False,'cpu_seconds':time.process_time()-cpu0,'wall_seconds':time.monotonic()-start}
++result={'schema':'root-phase1-signed-kappa-norm2d-observed-stage-receipt-v1','normal':True,'scientific_execution':False,'stage_input_sha256':hashlib.sha256(stdin_raw).hexdigest(),'input_sha256':v['input_pin']['sha256'],'process_sha256':v['process_pin']['sha256'],'checks':checks,'root':str(root),'staged_files':staged,'full_read_pins':reads,'bank_model_input_closure_verified':145,'bank_physical_inventory_claimed_complete':False,'bank_extra_files_not_consumed_by_model':True,'native_gradient_files_full_hash_verified':48,'native_stage_read_bytes':158807616,'native_scientific_four_pass_budget_is_separate':True,'originals_modified':False,'unit_before':{'exit_code':unit.returncode,'stdout':unit.stdout.decode(),'stderr':unit.stderr.decode()},'cloud_protocol_decision':v['cloud_protocol_decision'],'actual_one_created':False,'cpu_seconds':time.process_time()-cpu0,'wall_seconds':time.monotonic()-start}
+ raw=(json.dumps(result,indent=2)+'\n').encode()
+ with (root/'ROOT_STAGE.json').open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())
+ print(json.dumps({'normal':True,'stage_receipt':str(root/'ROOT_STAGE.json'),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'staged_files':len(prepared),'checks':checks,'scientific_execution':False,'native_files':48,'cpu_seconds':result['cpu_seconds'],'wall_seconds':result['wall_seconds']}))

@@ -1,0 +1,18 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "import hashlib,io,os,stat,sys\ndef exact(path,size,sha,git):\n assert os.path.realpath(path)==path\n with open(path,'rb') as f:\n  a=os.fstat(f.fileno());assert stat.S_ISREG(a.st_mode) and a.st_nlink==1 and a.st_size==size\n  data=f.read(size+1);b=os.fstat(f.fileno())\n stamp=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)\n assert stamp(a)==stamp(b)==stamp(os.lstat(path))\n assert len(data)==size and hashlib.sha256(data).hexdigest()==sha\n assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\0'+data).hexdigest()==git\n return data\nstage=exact(\"/home/qian-qi/HeptaRuntimeTasks/ndu-norm2d-observed-05b4b3725856b3f8.py\",8465,\"05b4b3725856b3f83ea342e3de6bbbcbf62d8110f5a406cf1b30b19ec0abdbea\",\"c8ed847dbae074539a4f2f0a5514710e848c66de\")\nenvelope=exact(\"/home/qian-qi/HeptaRuntimeTasks/ndu-norm2d-observed-2443aa8a24dd648f.json\",171048,\"2443aa8a24dd648f631a24ca1a42e2b50220fae7cc0138ac0765801945b53f1b\",\"d0b8ee0445d2285fd6de58eddd745b7e571843e4\")\nsys.stdin=io.TextIOWrapper(io.BytesIO(envelope),encoding='utf-8')\nexec(compile(stage,\"/home/qian-qi/HeptaRuntimeTasks/ndu-norm2d-observed-05b4b3725856b3f8.py\",'exec'),{'__name__':'__main__'})\n"
+  ],
+  "stdin": "",
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+  "idempotency_key": "ndu-signed-kappa-norm2d-observed-pinned-file-stage-v1",
+  "timeout_seconds": 120,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 15
+}
