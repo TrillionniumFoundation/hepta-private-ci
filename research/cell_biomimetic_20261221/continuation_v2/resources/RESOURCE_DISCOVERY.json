@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.cell-continuation.resources.v2",
+  "observed_start_utc": "2026-12-21T14:30:36Z",
+  "code_base": "6f07a16cbaecdee6820dea40dbd0e7077d738909",
+  "observed_main": "6007681c4e37a4d99ea03890a670628737e0cb5f",
+  "adapter_repository_revision": "7c9ed8d93ea3e5b976375315abef3526135ece5b",
+  "primary_provider": "colab",
+  "account_alias": "qiqian",
+  "provision_key": "hepta-cell-8250-cont2-cpu-20261221",
+  "redaction": "Account email and SSH routing omitted; no credential files read or copied.",
+  "scope": "Resource readiness and owned CPU runtime/kernel binding only; no scientific compute claimed.",
+  "colab_readiness": {
+    "allocation_blockers": [],
+    "authorized": true,
+    "can_create": true,
+    "job_profile_supported": true,
+    "resource_profiles": [
+      "legacy-600s-32m-v1",
+      "research-3600s-128m-v1"
+    ],
+    "status": "ready"
+  },
+  "kaggle_readiness": {
+    "ok": true,
+    "result": {
+      "schema": "hepta-kaggle-readiness-v1",
+      "provider": "kaggle",
+      "observed_at": "2026-12-21T14:34:17.947788+00:00",
+      "ready": false,
+      "request_id": "hepta-cell-8250-cont2-fair-budget-v1",
+      "request_id_is_correlation_only": true,
+      "authorization_verified": false,
+      "readiness_scope": "authentication_and_targetless_creation_protocol",
+      "creation_protocol": "SaveKernel.targetless-new-title.v1",
+      "inventory_verified": false,
+      "quota_checked": false,
+      "cloud_mutation_performed": false,
+      "allocation_guaranteed": false,
+      "submission_must_recheck": true,
+      "new_notebook_only": true,
+      "existing_notebook_update_supported": false,
+      "error": {
+        "code": "HTTP_ERROR",
+        "message": "Kaggle HTTP request failed.",
+        "details": {
+          "rpc_action": "refresh",
+          "api_error_code": 401,
+          "api_error_status": "UNAUTHENTICATED",
+          "http_status": 401,
+          "remote_effect_unknown": true
+        }
+      }
+    }
+  },
+  "colab_creation": {
+    "actual_spec": {
+      "accelerator": "NONE",
+      "shape": "STANDARD",
+      "variant": "DEFAULT"
+    },
+    "client_session_id": "5796bd54-b561-4ab3-a76f-1a0b13be46a5",
+    "created_at": "2026-12-21T14:35:50.304127+00:00",
+    "endpoint": "m-s-ass1b3-3jyxouvqn9qns",
+    "kernel_submit_attempts": 0,
+    "key": "hepta-cell-8250-cont2-cpu-20261221",
+    "notebook_hash": "0dc7d7d5-a29d-4356-ad29-8d64cf836e86",
+    "owned_kernel": false,
+    "owned_runtime": true,
+    "phase": "runtime_ready",
+    "requested_spec": {
+      "accelerator": "NONE",
+      "shape": "STANDARD",
+      "variant": "DEFAULT"
+    },
+    "resource_contract": {
+      "limits": {
+        "max_artifact_bytes": 134217728,
+        "max_output_bytes": 8388608,
+        "max_wall_seconds": 3600
+      },
+      "name": "research-3600s-128m-v1",
+      "schema": "hepta-colab-resource-v1",
+      "sha256": "9f75cbf3fc26a1b8f99e79fd89c6446f5d021cd4e94cfc6bcab66dcbc9143eb3"
+    },
+    "runtime_submit_attempts": 1,
+    "session_name": "hepta-2f84a4abd5dc4085b24a1c349e539a8d",
+    "updated_at": "2026-12-21T14:35:55.025817+00:00"
+  },
+  "colab_binding": {
+    "actual_spec": {
+      "accelerator": "NONE",
+      "shape": "STANDARD",
+      "variant": "DEFAULT"
+    },
+    "bound_resource_contract_sha256": "9f75cbf3fc26a1b8f99e79fd89c6446f5d021cd4e94cfc6bcab66dcbc9143eb3",
+    "client_session_id": "5796bd54-b561-4ab3-a76f-1a0b13be46a5",
+    "created_at": "2026-12-21T14:35:50.304127+00:00",
+    "endpoint": "m-s-ass1b3-3jyxouvqn9qns",
+    "jobs_ledger_initialized_before_kernel": true,
+    "jobs_state_dir": "/home/qian-qi/.local/state/hepta-colab/jobs",
+    "kernel_id": "663fc306-807b-4ca8-b28a-41d6fa445be5",
+    "kernel_submit_attempts": 1,
+    "key": "hepta-cell-8250-cont2-cpu-20261221",
+    "notebook_hash": "0dc7d7d5-a29d-4356-ad29-8d64cf836e86",
+    "owned_kernel": true,
+    "owned_runtime": true,
+    "phase": "bound",
+    "profile_hash": "4ab932c6c2082190b7d8eb48a3a3574ce7df4235eb22b3cead17110cc8df0e49",
+    "profile_path": "/home/qian-qi/.local/state/hepta-colab/profiles/dacb60c3599b3d1cf84f0fb26cf1097217d658e8d138ef3c835200d563c245e8.json",
+    "requested_spec": {
+      "accelerator": "NONE",
+      "shape": "STANDARD",
+      "variant": "DEFAULT"
+    },
+    "resource_contract": {
+      "limits": {
+        "max_artifact_bytes": 134217728,
+        "max_output_bytes": 8388608,
+        "max_wall_seconds": 3600
+      },
+      "name": "research-3600s-128m-v1",
+      "schema": "hepta-colab-resource-v1",
+      "sha256": "9f75cbf3fc26a1b8f99e79fd89c6446f5d021cd4e94cfc6bcab66dcbc9143eb3"
+    },
+    "runtime_submit_attempts": 1,
+    "server_session_id": "73b798ce-aa51-45fe-844c-199bb4734bf5",
+    "session_name": "hepta-2f84a4abd5dc4085b24a1c349e539a8d",
+    "updated_at": "2026-12-21T14:37:31.004789+00:00"
+  },
+  "colab_readiness_process": {
+    "job_id": "1a299063850-d253-3fb9",
+    "launch_state": "launched",
+    "idempotency_key": "hepta-cell-8250-cont2-colab-readiness-v1"
+  },
+  "kaggle_readiness_process": {
+    "job_id": "1a299064eec-d253-3fbd",
+    "launch_state": "launched",
+    "idempotency_key": "hepta-cell-8250-cont2-kaggle-readiness-v1"
+  },
+  "colab_create_process": {
+    "job_id": "1a299078f40-d253-3fd9",
+    "launch_state": "launched",
+    "idempotency_key": "hepta-cell-8250-cont2-colab-create-v1"
+  },
+  "colab_bind_process": {
+    "job_id": "1a29908552d-d253-3fec",
+    "launch_state": "launched",
+    "idempotency_key": "hepta-cell-8250-cont2-colab-bind-v1"
+  }
+}
+
