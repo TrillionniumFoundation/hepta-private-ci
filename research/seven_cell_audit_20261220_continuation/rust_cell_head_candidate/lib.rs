@@ -17,7 +17,8 @@ pub use codec::HeadAdapterError;
 pub use codec::decode_head_v1;
 pub use codec::encode_head_v1;
 pub use credit_update::{
-    ScalarCreditAttemptV1, ScalarCreditInputsV1, ScalarCreditRowV1, ScalarCreditUpdatePortV1,
+    ScalarCreditAttemptV1, ScalarCreditInputIdentityV1, ScalarCreditInputsV1, ScalarCreditRowV1,
+    ScalarCreditUpdatePortV1,
 };
 
 #[cfg(test)]
