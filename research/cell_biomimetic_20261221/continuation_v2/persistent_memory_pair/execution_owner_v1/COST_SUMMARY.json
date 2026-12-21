@@ -1,0 +1,131 @@
+{
+  "native_calls_per_macro_histogram": {
+    "0": 3156,
+    "2": 697,
+    "3": 155,
+    "4": 16,
+    "5": 68,
+    "7": 4
+  },
+  "outer_runner_wall_ns": 3565362684,
+  "pending_kill": {
+    "native_calls": 4,
+    "native_ns": "not recorded; not reconstructed",
+    "pid": 2803048
+  },
+  "per_phase": [
+    {
+      "exit_code": 0,
+      "phase": "live",
+      "wall_ns": 2582065176
+    },
+    {
+      "exit_code": 0,
+      "phase": "cold",
+      "wall_ns": 191941128
+    },
+    {
+      "exit_code": 79,
+      "phase": "pending-kill",
+      "wall_ns": 145924834
+    },
+    {
+      "exit_code": 0,
+      "phase": "pending-cold",
+      "wall_ns": 179331743
+    }
+  ],
+  "phase_reports": [
+    {
+      "native_calls": 2309,
+      "phase": "live",
+      "pid": 2802976,
+      "process_cpu_ns": 3766473435,
+      "process_peak_rss_bytes": 56205312,
+      "wall_ns": 2481148186
+    },
+    {
+      "native_calls": 4,
+      "phase": "cold",
+      "pid": 2803016,
+      "process_cpu_ns": 1419870221,
+      "process_peak_rss_bytes": 51900416,
+      "wall_ns": 95824751
+    },
+    {
+      "native_calls": 0,
+      "phase": "pending-cold",
+      "pid": 2803080,
+      "process_cpu_ns": 1465172979,
+      "process_peak_rss_bytes": 50974720,
+      "wall_ns": 87891687
+    }
+  ],
+  "scientific_macro_events": 4096,
+  "scientific_native_calls": 2291,
+  "scientific_operation_counts": {
+    "capture_events": 160,
+    "expected_native_calls": 2291,
+    "first:first-write": 227,
+    "first:global-reset": 244,
+    "first:read": 160,
+    "first_writes": 227,
+    "global_resets": 244,
+    "latest:global-reset": 244,
+    "latest:latest-reset": 628,
+    "latest:latest-write": 628,
+    "latest:read": 160,
+    "macro_events": 4096,
+    "native_calls": 2291,
+    "writes": 628
+  },
+  "scientific_totals": {
+    "component_invocation_ns": 567688748,
+    "inspection_ns": 441254182,
+    "native_ns": 5139577,
+    "output_json_bytes": 2958625,
+    "owner_framework_ns": 1048819509,
+    "owner_roundtrip_ns": 1616508257,
+    "receipt_json_bytes": 5687278,
+    "work_units": 8678
+  },
+  "scope": "scientific instrumentation and owner overhead; not equal-compute comparison or component-only RSS; inspection/evidence work separate from native work",
+  "serialized_and_buffer_ranges": {
+    "input_json_bytes": {
+      "max": 271,
+      "min": 264,
+      "sum": 1100772
+    },
+    "max_active_ctypes_buffer_bytes": {
+      "max": 323,
+      "min": 0,
+      "sum": 303620
+    },
+    "max_active_native_abi_bytes": {
+      "max": 224,
+      "min": 0,
+      "sum": 210560
+    },
+    "output_json_bytes": {
+      "max": 2483,
+      "min": 569,
+      "sum": 2958625
+    },
+    "planned_command_bytes": {
+      "max": 476,
+      "min": 0,
+      "sum": 155788
+    },
+    "receipt_json_bytes": {
+      "max": 3150,
+      "min": 1234,
+      "sum": 5687278
+    },
+    "state_json_bytes": {
+      "max": 629,
+      "min": 612,
+      "sum": 2542848
+    }
+  },
+  "status": "READ_ONLY_REDUCTION_OF_RETAINED_MEASUREMENTS"
+}

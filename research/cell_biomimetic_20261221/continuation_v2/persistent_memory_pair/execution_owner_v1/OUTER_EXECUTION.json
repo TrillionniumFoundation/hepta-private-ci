@@ -1,0 +1,112 @@
+{
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "/home/qian-qi/hepta-cell-8250-pair-source-v1/workspace/research/cell_biomimetic_20261221/continuation_v2/persistent_memory_pair/run_four_phases.py",
+        "--build",
+        "/home/qian-qi/hepta-cell-8250-mem-v2/build",
+        "--numeric-evidence",
+        "/home/qian-qi/hepta-cell-8250-mem-v2/qualification",
+        "--fair-inputs",
+        "/home/qian-qi/hepta-cell-8250-fair-budget-20261221-v2/run/evidence_v1",
+        "--fair-pin",
+        "/home/qian-qi/hepta-cell-8250-pair-source-v1/preflight/FAIR_INPUT_PIN.json",
+        "--expected-fair-pin-sha256",
+        "ada78d5dca45b399832572adab2a0db855646f8c6d750a54e5264ecc44792a06",
+        "--output",
+        "/tmp/hepta-pair-8250-owner-v1"
+      ],
+      "created_unix_ms": 1797871329645,
+      "cwd": "/home/qian-qi/hepta-cell-8250-pair-source-v1/workspace",
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2997b616d-d253-480a",
+      "idempotency_key": "hepta-pair-8250-four-phase-owner-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2997b616d-d253-480a",
+      "request_digest": "01e52961cba46c618b486e8f87ddd98066ff271d4d00651cc14e5d326a4b5a62",
+      "request_fingerprint": 136560863709785180,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2997b616d-d253-480a"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2997b616d-d253-480a"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "request": {
+    "args": [
+      "/home/qian-qi/hepta-cell-8250-pair-source-v1/workspace/research/cell_biomimetic_20261221/continuation_v2/persistent_memory_pair/run_four_phases.py",
+      "--build",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/build",
+      "--numeric-evidence",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/qualification",
+      "--fair-inputs",
+      "/home/qian-qi/hepta-cell-8250-fair-budget-20261221-v2/run/evidence_v1",
+      "--fair-pin",
+      "/home/qian-qi/hepta-cell-8250-pair-source-v1/preflight/FAIR_INPUT_PIN.json",
+      "--expected-fair-pin-sha256",
+      "ada78d5dca45b399832572adab2a0db855646f8c6d750a54e5264ecc44792a06",
+      "--output",
+      "/tmp/hepta-pair-8250-owner-v1"
+    ],
+    "cwd": "/home/qian-qi/hepta-cell-8250-pair-source-v1/workspace",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3",
+    "host": "rog",
+    "idempotency_key": "hepta-pair-8250-four-phase-owner-v1",
+    "timeout_seconds": 1800
+  },
+  "stderr": "",
+  "stdout": "{\"status\": \"PASS\", \"wall_ns\": 3565362684}\n",
+  "terminal_status": {
+    "at_unix_ms": 1797871333698,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2997b616d-d253-480a",
+    "launch_nonce": "866ef9fb1127209fa4f0a0014387c505",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 42,
+        "stored": 42
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

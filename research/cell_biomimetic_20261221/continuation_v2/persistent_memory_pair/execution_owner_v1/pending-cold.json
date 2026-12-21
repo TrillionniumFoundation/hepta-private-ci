@@ -1,0 +1,68 @@
+{
+  "attempts": [
+    {
+      "elapsed_ns": null,
+      "outcome": "outcome_unknown",
+      "phase": "readback",
+      "readback_elapsed_ns": 481,
+      "work_units": null
+    }
+  ],
+  "fair_input_pin_sha256": "ada78d5dca45b399832572adab2a0db855646f8c6d750a54e5264ecc44792a06",
+  "library_sha256": "22eb4b16ef2102a866361c76cbbbb9d06b936dfb9b3192b4d1d084e3507844b8",
+  "native_calls": 0,
+  "native_ns": 0,
+  "native_returns_not_used_as_readback": true,
+  "original_pair_retained": true,
+  "owner_status": {
+    "budget_halt": null,
+    "epoch": 0,
+    "identity": {
+      "bundle_digest": "9ce247ac0772afa7e8130e1ca590023bbf47b5ff149c8f9845ac3250762d6099",
+      "configuration_digest": "e043233ea7120746845fddcc28c5ac90ef0b334a1846461206673a946271393a",
+      "effectful": false,
+      "implementation": "hepta.native-persistent-pair.v1"
+    },
+    "pending": [
+      "pending:macro"
+    ],
+    "remaining_work_units": 99964,
+    "sequence": 2
+  },
+  "phase": "pending-cold",
+  "pid": 2803080,
+  "process_cpu_ns": 1465172979,
+  "process_peak_rss_bytes": 50974720,
+  "rejected": [
+    "same-request",
+    "new-request",
+    "checkpoint",
+    "unknown-readback"
+  ],
+  "retained": {
+    "owner_epoch": 0,
+    "owner_sequence": 2,
+    "remaining": 99964,
+    "state": {
+      "execution_binding": {
+        "cell_id": "mem",
+        "episode_id": "pending",
+        "schema": "hepta.cell.persistent-pair-execution.v1"
+      },
+      "first_checkpoint_hex": "0100000000000000010000000000000007000000000000000100000000000000030000000000000003000000000000000100000000000000000000000000000000000001",
+      "identity": "4f62d0dcd01072806fdf08e0adbf240d92a49adbf1398b36f1e764ddc0f23124",
+      "latest_checkpoint_hex": "01000000000000000100000000000000070000000000000003000000000000000600000000000000060000000000000001000000000000000000000000000000000000ff",
+      "macro_revision": 2,
+      "macro_sequence": 2,
+      "schema": "hepta.cell.persistent-pair-state.v1"
+    }
+  },
+  "rss_scope": "whole qualification process including evidence arrays, Python, SQLite and library; not component-only",
+  "schema": "hepta.persistent-pair.owner-qualification.v1",
+  "scope": "two kernel instances, one research SQLite owner; no distributed owner atomicity, Rust integration, learned gates or RSI",
+  "source_freeze_sha256": "945101b98b5c5e85db1e2d1388ec39e81bf9d9cce7311fb06c326bf756a4b7ee",
+  "source_manifest_sha256": "a859be87c005c2114b14e356db353c5a8fe8906f6f2b312295554c755378cc71",
+  "sqlite_main_file_bytes_after_close": 13385728,
+  "status": "PASS",
+  "wall_ns": 87891687
+}
