@@ -6,6 +6,9 @@ use std::collections::BTreeMap;
 use std::future::Future;
 use std::sync::Arc;
 
+#[path = "cognitive_candidate_delivery.rs"]
+mod delivery;
+
 use codex_hepta_cognitive_read::MAX_ENCODED_READ_RESULT_BYTES_V2;
 use codex_hepta_cognitive_read::ReadFieldV1;
 use codex_hepta_cognitive_read::ReadIdsRequestV1;
@@ -58,6 +61,7 @@ pub(crate) enum CandidateReadBoundary {
     Materialization,
     FinalSnapshot,
     FinalPolicy,
+    Delivery,
 }
 
 /// The private callback reads this daemon's actual Objective and authority
@@ -73,7 +77,7 @@ pub(crate) async fn read_objective_candidates<F, G>(
     ranker: Option<&Arc<PinnedCognitiveRanker>>,
     authority_digest: Option<Digest32>,
     revalidate: F,
-) -> Result<ObjectiveMemoryCandidatesV1, CandidateReadError>
+) -> Result<delivery::PlannedObjectiveCandidates, CandidateReadError>
 where
     F: Fn(CandidateReadBoundary) -> G,
     G: Future<Output = Result<(), CandidateReadError>>,
@@ -283,7 +287,9 @@ where
             maximum_encoded_bytes: crate::MAX_COGNITIVE_CONTEXT_BYTES,
         })
         .map_err(map_read_ids_error)?;
-    response.memory_read_receipt_digest = selected.receipt_digest().to_string();
+    let selected_snapshot_digest = selected.snapshot_digest();
+    let selected_read_digest = selected.receipt_digest();
+    response.memory_read_receipt_digest = selected_read_digest.to_string();
     response.candidate_receipt_digest =
         response.recompute_candidate_receipt().map_err(json_error)?;
     if serde_json::to_vec(&response).map_err(json_error)?.len() > crate::MAX_COGNITIVE_CONTEXT_BYTES
@@ -301,7 +307,14 @@ where
         return Err(CognitiveContextError::RankerUnavailable.into());
     }
     revalidate(CandidateReadBoundary::FinalPolicy).await?;
-    Ok(response)
+    delivery::plan_verified_delivery(
+        response,
+        owner,
+        body_generation,
+        selected_snapshot_digest,
+        selected_read_digest,
+    )
+    .map_err(CandidateReadError::Cognitive)
 }
 
 fn json_error(error: serde_json::Error) -> CognitiveStoreError {

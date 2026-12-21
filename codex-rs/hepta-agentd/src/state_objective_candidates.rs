@@ -73,6 +73,18 @@ impl ObjectiveCandidateGuard<'_> {
                 hook();
             }
         }
+        #[cfg(test)]
+        if boundary == CandidateReadBoundary::Delivery {
+            let hook = self
+                .state
+                .objective_candidates_after_delivery
+                .lock()
+                .map_err(|error| CandidateReadError::Owner(poisoned_state(error)))?
+                .take();
+            if let Some(hook) = hook {
+                hook();
+            }
+        }
         #[cfg(not(test))]
         let _ = boundary;
         // Store errors precede this callback. A typed live authority failure
@@ -234,10 +246,16 @@ impl AgentdState {
                 |boundary| guard.check(boundary),
             )
             .await?;
+            // The delivery planner is advisory. Re-read actual live authority
+            // and Objective ownership before consuming its immutable result.
+            guard.check(CandidateReadBoundary::Delivery).await?;
             // No await follows this final actual input/generation/readiness read.
             guard
                 .require_objective()
                 .map_err(CandidateReadError::Owner)?;
+            let response = response
+                .into_response()
+                .map_err(CandidateReadError::Cognitive)?;
             Ok::<_, CandidateReadError>(response)
         }
         .await;

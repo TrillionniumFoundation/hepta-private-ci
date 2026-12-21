@@ -59,6 +59,8 @@ pub(crate) struct AgentdState {
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
     #[cfg(test)]
     pub(crate) objective_candidates_after_observation: Mutex<Option<Box<dyn FnOnce() + Send>>>,
+    #[cfg(test)]
+    pub(crate) objective_candidates_after_delivery: Mutex<Option<Box<dyn FnOnce() + Send>>>,
     pub(crate) objective_runtime:
         std::sync::OnceLock<Arc<crate::objective_runtime::ObjectiveRuntimeHost>>,
     plasticity_runtime: std::sync::OnceLock<
@@ -211,6 +213,8 @@ impl AgentdState {
             objective_input_owner: std::sync::OnceLock::new(),
             #[cfg(test)]
             objective_candidates_after_observation: Mutex::new(None),
+            #[cfg(test)]
+            objective_candidates_after_delivery: Mutex::new(None),
             cognitive_ranker: std::sync::OnceLock::new(),
             production_writer: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),

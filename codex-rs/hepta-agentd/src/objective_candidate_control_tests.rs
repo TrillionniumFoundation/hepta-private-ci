@@ -3,6 +3,9 @@
 #[path = "objective_submission_control_tests.rs"]
 mod submission;
 
+#[path = "objective_candidate_delivery_tests.rs"]
+mod delivery;
+
 use codex_hepta_memory::CognitiveAccess;
 use codex_hepta_memory::CognitiveEngramMutationV1;
 use codex_hepta_memory::CognitiveScope;
