@@ -88,6 +88,9 @@ pub(crate) use retained_fence::RetainedArtifactOwnerFence;
 #[path = "owner_current_reader.rs"]
 mod current_reader;
 
+#[path = "owner_current_validity.rs"]
+mod current_validity;
+
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
 pub(crate) use pft_sidecars::PublicationPayloadV1;
@@ -304,6 +307,7 @@ impl ArtifactOwnerVerifierV1 {
             verified.witness_digest,
             verified.trust_digest,
             verified.signed,
+            self.current_validity(signed_head, requirement.now)?,
         ))
     }
 
@@ -2317,6 +2321,10 @@ mod tests {
 #[cfg(test)]
 #[path = "owner_current_reader_tests.rs"]
 mod current_reader_tests;
+
+#[cfg(test)]
+#[path = "owner_current_validity_tests.rs"]
+mod current_validity_tests;
 
 #[cfg(test)]
 #[path = "owner_host_open_tests.rs"]

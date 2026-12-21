@@ -45,7 +45,7 @@ impl AgentdSelectedGenerationV1 {
             return Err(invalid("original artifact selection changed"));
         }
         self.candidate
-            .with_current(current, |_| ())
+            .with_current(current, now, |_| ())
             .map_err(invalid)?;
         let after = reader.read_original_withdrawals().map_err(invalid)?;
         if after.snapshot() != withdrawal.snapshot() {

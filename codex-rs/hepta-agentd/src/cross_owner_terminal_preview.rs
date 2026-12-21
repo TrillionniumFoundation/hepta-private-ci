@@ -62,7 +62,14 @@ impl PreparedCrossOwnerTerminalReuseV1 {
         admission: &(impl Fn() -> Result<(), CrossOwnerTerminalReuseErrorV1> + Sync),
     ) -> Result<CrossOwnerTerminalPreviewV1, CrossOwnerTerminalReuseErrorV1> {
         let current = self
-            .with_current_admission(host, recipient_policy, learning, owner, admission, Ok)
+            .with_current_admission(
+                host,
+                recipient_policy,
+                learning,
+                owner,
+                admission,
+                |current, _now| Ok(current),
+            )
             .await?;
         let validated = &self
             .request
@@ -104,7 +111,7 @@ impl PreparedCrossOwnerTerminalReuseV1 {
             learning,
             owner,
             admission,
-            |current| Ok(cache.with_current(current, |_| ())?),
+            |current, now| Ok(cache.with_current(current, now, |_| ())?),
         )
         .await?;
         Ok(CrossOwnerTerminalPreviewV1 {
@@ -166,7 +173,9 @@ impl CrossOwnerTerminalPreviewV1 {
                 learning,
                 owner,
                 admission,
-                |current| Ok(cache.with_current(current, |_| self.model.predict(sensor, action))??),
+                |current, now| {
+                    Ok(cache.with_current(current, now, |_| self.model.predict(sensor, action))??)
+                },
             )
             .await?;
         if prediction.authority.grants_any() {

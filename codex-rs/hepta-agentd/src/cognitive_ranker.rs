@@ -10,6 +10,8 @@ use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
+use std::time::SystemTime;
+use std::time::UNIX_EPOCH;
 
 use codex_hepta_bellman_operator::LoadedTabularOperatorV1;
 use codex_hepta_bellman_operator::TabularPayloadError;
@@ -32,6 +34,7 @@ use crate::CognitiveContextItem;
 /// The artifact authority, not the model or a caller-supplied receipt,
 /// determines currentness. Implementations must return an opaque view issued
 /// only after signed CURRENT verification and exact snapshot binding.
+/// Signed head and signer times at this boundary use Unix seconds.
 pub trait CurrentCognitiveRegistry: Send + Sync {
     fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String>;
 }
@@ -52,6 +55,7 @@ pub(crate) fn verified_fixture_current_view(
     use ed25519_dalek::Signer;
     use ed25519_dalek::SigningKey;
 
+    let now = current_unix_micros()? / 1_000_000;
     let key = SigningKey::from_bytes(&[23_u8; 32]);
     let verifying_key = key.verifying_key().to_bytes();
     let signer_id = StableId::new("agentd-current-fixture-signer".to_owned())
@@ -65,7 +69,7 @@ pub(crate) fn verified_fixture_current_view(
         minimum_authority_epoch: 1,
         maximum_authority_epoch: 10,
         valid_from: 1,
-        expires_at: 1_000,
+        expires_at: 4_102_444_800,
         revoked_at: None,
     };
     let verifier = ArtifactOwnerVerifierV1::new(ArtifactOwnerTrustV1 {
@@ -93,8 +97,8 @@ pub(crate) fn verified_fixture_current_view(
             authority_epoch: 1,
             signer_id,
             signing_key_digest: Digest32::of_bytes(&verifying_key),
-            issued_at: 20,
-            expires_at: 1_000,
+            issued_at: now,
+            expires_at: 4_102_444_800,
         },
         signature: [0; 64],
     };
@@ -104,7 +108,7 @@ pub(crate) fn verified_fixture_current_view(
         minimum_generation: generation,
         expected_predecessor_head_digest,
         minimum_authority_epoch: 1,
-        now: 20,
+        now,
     };
     verifier
         .verify_current_registry_view(snapshot, receipt, &signed, &requirement)
@@ -353,7 +357,11 @@ impl PinnedCognitiveRanker {
                 return Err(error);
             }
         };
-        let result = match candidate.with_current(current, |_| consume()) {
+        let result = match candidate.with_current(
+            current,
+            current_unix_micros()? / 1_000_000,
+            |_| consume(),
+        ) {
             Ok(result) => result?,
             Err(error) => {
                 self.metrics
@@ -484,6 +492,13 @@ mod metric_tests {
             }
         );
     }
+}
+
+fn current_unix_micros() -> Result<u64, String> {
+    let elapsed = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|error| error.to_string())?;
+    u64::try_from(elapsed.as_micros()).map_err(|error| error.to_string())
 }
 
 #[cfg(test)]

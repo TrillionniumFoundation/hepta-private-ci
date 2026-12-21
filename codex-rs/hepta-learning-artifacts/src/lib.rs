@@ -266,6 +266,7 @@ pub use pin_accounting::ArtifactPinGuardV1;
 pub use pin_accounting::ArtifactPinMetricsV1;
 pub use pin_accounting::ArtifactPinStatusV1;
 pub use pin_accounting::load_accounted_pinned_candidate_v1;
+pub use pinned::CurrentRegistryValidityV1;
 pub use pinned::LoadedPinnedCandidate;
 pub use pinned::PinnedCandidateLoadError;
 pub use pinned::PinnedCandidateSpec;

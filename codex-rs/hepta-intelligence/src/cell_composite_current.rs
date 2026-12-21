@@ -98,7 +98,7 @@ impl SelectedCellCompositeV1 {
             load_selected_candidate(request.registry_file, request.payload_file, verified)
                 .map_err(E::Selection)?;
         let composite = candidate
-            .with_current(view, |bytes| {
+            .with_current(view, now, |bytes| {
                 CellCompositeHeadV1::from_artifact(bytes, request.manifest.bytes_digest)
             })
             .map_err(E::Candidate)?
@@ -141,7 +141,7 @@ impl SelectedCellCompositeV1 {
         }
         let output = self
             .candidate
-            .with_current(before, |_| self.composite.evaluate(batch))
+            .with_current(before, started_at, |_| self.composite.evaluate(batch))
             .map_err(E::Candidate)?
             .map_err(E::Composite)?;
         let observed_at = host_clock();
@@ -187,7 +187,7 @@ impl SelectedCellCompositeV1 {
         bytes.extend_from_slice(&self.selection.signature);
         bytes.extend_from_slice(&checked_at.to_be_bytes());
         self.candidate
-            .with_current(after, |_| ())
+            .with_current(after, checked_at, |_| ())
             .map_err(E::Candidate)?;
         let receipt = CellCompositeReadReceiptV1 {
             winner_action: self.composite.action_ids()[output.winner_index()].clone(),

@@ -71,6 +71,7 @@ fn current_view_acquisition_error_closes_accounted_candidate_without_consuming()
         Err(PinnedCandidateLoadError::Storage(
             ArtifactStorageError::Corrupt,
         )),
+        /*now*/ 20,
         |_| consumed.set(true),
     );
     assert!(matches!(
@@ -81,7 +82,7 @@ fn current_view_acquisition_error_closes_accounted_candidate_without_consuming()
     ));
     assert!(!consumed.get());
     assert!(matches!(
-        candidate.with_current_result(Err(PinnedCandidateLoadError::Ineligible), |_| consumed
+        candidate.with_current_result(Err(PinnedCandidateLoadError::Ineligible), /*now*/ 20, |_| consumed
             .set(true)),
         Err(AccountedPinnedCandidateError::Load(
             PinnedCandidateLoadError::Unavailable
@@ -101,7 +102,7 @@ fn ineligible_view_acquisition_marks_one_pin_and_drop_releases_it() {
     let mut candidate = candidate(&accounting);
     let consumed = Cell::new(false);
     assert!(matches!(
-        candidate.with_current_result(Err(PinnedCandidateLoadError::Ineligible), |_| consumed
+        candidate.with_current_result(Err(PinnedCandidateLoadError::Ineligible), /*now*/ 20, |_| consumed
             .set(true)),
         Err(AccountedPinnedCandidateError::Load(
             PinnedCandidateLoadError::Ineligible
@@ -112,7 +113,7 @@ fn ineligible_view_acquisition_marks_one_pin_and_drop_releases_it() {
     assert_eq!(before.pinned_bytes, b"accounted payload".len() as u64);
     assert_eq!(before.pending_erasure_bytes, before.pinned_bytes);
     assert!(matches!(
-        candidate.with_current_result(Err(PinnedCandidateLoadError::Ineligible), |_| consumed
+        candidate.with_current_result(Err(PinnedCandidateLoadError::Ineligible), /*now*/ 20, |_| consumed
             .set(true)),
         Err(AccountedPinnedCandidateError::Load(
             PinnedCandidateLoadError::Unavailable

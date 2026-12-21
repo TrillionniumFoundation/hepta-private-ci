@@ -146,7 +146,7 @@ impl AgentdSelectedGenerationV1 {
             load_selected_candidate(files.registry_snapshot, files.payload, verified)
                 .map_err(invalid)?;
         let manifest = candidate
-            .with_current(current, |bytes| {
+            .with_current(current, now, |bytes| {
                 let manifest: CellBackendManifestV2 =
                     serde_json::from_slice(bytes).map_err(invalid)?;
                 let canonical = serde_json::to_vec(&manifest).map_err(invalid)?;
@@ -229,7 +229,7 @@ impl AgentdSelectedGenerationV1 {
             return Err(invalid("generation selection identity changed"));
         }
         self.candidate
-            .with_current(current, |_| ())
+            .with_current(current, now, |_| ())
             .map_err(invalid)?;
         self.observed_at = now;
         Ok(())

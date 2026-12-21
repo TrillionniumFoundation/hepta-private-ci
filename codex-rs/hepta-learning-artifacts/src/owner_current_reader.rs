@@ -194,6 +194,7 @@ impl ArtifactOwnerStoreReader<'_> {
                 current.witness_digest,
                 current.trust_digest,
                 current.signed.clone(),
+                self.verifier.current_validity(&current.signed, now)?,
             ),
             current,
         ))

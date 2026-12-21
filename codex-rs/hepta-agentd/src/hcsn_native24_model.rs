@@ -279,8 +279,11 @@ impl AgentdSharedReplayHostV1 {
             &current,
             SharedTerminalClockV1::NativeMilliseconds.now()?,
         )?;
-        let model =
-            cache.with_current(current, |bytes| HcsnNative24CyclicV1::load(bytes, scope))??;
+        let model = cache.with_current(
+            current,
+            SharedTerminalClockV1::NativeMilliseconds.now()?,
+            |bytes| HcsnNative24CyclicV1::load(bytes, scope),
+        )??;
         let mut state = Native24State {
             source,
             manifest: validated,
@@ -297,7 +300,11 @@ impl AgentdSharedReplayHostV1 {
             &selection,
             SharedTerminalClockV1::NativeMilliseconds.now()?,
         )?;
-        state.cache.with_current(current, |_| ())?;
+        state.cache.with_current(
+            current,
+            SharedTerminalClockV1::NativeMilliseconds.now()?,
+            |_| (),
+        )?;
         Ok(PublishedHcsnNative24ModelV1 { state: Some(state) })
     }
 
@@ -321,9 +328,11 @@ impl AgentdSharedReplayHostV1 {
             signed,
             SharedTerminalClockV1::NativeMilliseconds.now()?,
         )?;
-        let outputs = state
-            .cache
-            .with_current(current, |_| state.model.predict_fixed_contexts())??;
+        let outputs = state.cache.with_current(
+            current,
+            SharedTerminalClockV1::NativeMilliseconds.now()?,
+            |_| state.model.predict_fixed_contexts(),
+        )??;
         let prediction = HcsnNative24ModelPredictionV1 {
             artifact_id: state.manifest.manifest.artifact_id.clone(),
             manifest_digest: state.manifest.manifest_digest,

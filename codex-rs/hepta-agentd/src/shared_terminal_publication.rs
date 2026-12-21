@@ -221,7 +221,7 @@ impl PublishedTerminalArtifactV1 {
         )?;
         let trust_digest = current.trust_digest();
         let mut cache = RevalidatingCandidate::new(candidate);
-        cache.with_current(current, |_| ())?;
+        cache.with_current(current, now, |_| ())?;
         Ok(LoadedPublishedTerminalV1 {
             manifest: self.manifest,
             model,
@@ -254,7 +254,7 @@ impl LoadedPublishedTerminalV1 {
                 "current publication",
             ));
         }
-        let prediction = cache.with_current(current, |_| self.model.predict(sensor, action))?;
+        let prediction = cache.with_current(current, now, |_| self.model.predict(sensor, action))?;
         self.cache = Some(cache);
         Ok(prediction?)
     }

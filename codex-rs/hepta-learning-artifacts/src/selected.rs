@@ -59,7 +59,7 @@ impl GuardedSelectedCandidateV1 {
         verifier.revalidate_selection(&self.selected, now)?;
         let result = self
             .candidate
-            .with_current(current, consume)
+            .with_current(current, now, consume)
             .map_err(ArtifactSelectionError::Load)?;
         // Unwinding from consume keeps this cache closed.
         self.last_checked_at = now;

@@ -231,7 +231,7 @@ impl AgentdSharedReplayHostV1 {
         }
         let mut pinned = RevalidatingCandidate::new(loaded);
         pinned
-            .with_current(current, |_| ())
+            .with_current(current, now, |_| ())
             .map_err(|_| SharedMemoryTrainingError::Invalid("current artifact rejected"))?;
         Ok(SharedMemoryTensorModelV1 {
             candidate: candidate.candidate,
@@ -259,7 +259,7 @@ impl AgentdSharedReplayHostV1 {
         .await?;
         let result = model
             .pinned
-            .with_current(current, consume)
+            .with_current(current, now, consume)
             .map_err(|_| SharedMemoryTrainingError::Invalid("current artifact rejected"))?;
         self.revalidate_memory_source(
             &model.source,

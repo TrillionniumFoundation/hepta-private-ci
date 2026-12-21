@@ -262,9 +262,10 @@ impl AccountedRevalidatingCandidateV1 {
     pub fn with_current<T>(
         &mut self,
         current: VerifiedCurrentRegistryViewV1,
+        now: u64,
         consume: impl FnOnce(&[u8]) -> T,
     ) -> Result<T, AccountedPinnedCandidateError> {
-        self.with_current_result(Ok(current), consume)
+        self.with_current_result(Ok(current), now, consume)
     }
 
     /// Forward current-view acquisition directly to the underlying candidate.
@@ -273,9 +274,10 @@ impl AccountedRevalidatingCandidateV1 {
     pub fn with_current_result<T>(
         &mut self,
         current: Result<VerifiedCurrentRegistryViewV1, PinnedCandidateLoadError>,
+        now: u64,
         consume: impl FnOnce(&[u8]) -> T,
     ) -> Result<T, AccountedPinnedCandidateError> {
-        match self.candidate.with_current_result(current, consume) {
+        match self.candidate.with_current_result(current, now, consume) {
             Ok(value) => Ok(value),
             Err(PinnedCandidateLoadError::Ineligible) => {
                 self.guard.mark_pending_erasure()?;
