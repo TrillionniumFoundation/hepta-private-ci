@@ -4,13 +4,14 @@
 
 ## 1. 实际结论与交付
 
-直接编辑权重适合作为 Hepta 的一个受约束求解工具；本轮尚未得到“GPT 已理解完整电路并修复六模块、提高全局 NDU”的证据。实际执行得到三个决定后续开发方向的结果：
+直接编辑权重适合作为 Hepta 的一个受约束求解工具；本轮尚未得到“GPT 已理解完整电路并修复六模块、提高全局 NDU”的证据。实际执行得到四个决定后续开发方向的结果：
 
 1. pocket4 的实际对象是 Laya/mmBERT 加低秩 adapter，没有源码证据将其等同于六个 Hepta Neuron 模块组成的统一 checkpoint。驻留训练器当时无运行任务，等待新成熟标签。
 2. 两个真实 HCSNQ001 checkpoint 的固定 body 七臂对照全部完成。12 个非零候选的官方划分准确率都低于原模型，已全部拒绝。闭式解降低代理 logit MSE，却恶化了分类、交叉熵与概率 Brier。
 3. 已实现并实际执行原生 HIA 因果作用域内核，配套真实模型上下文绑定与缓存失效规划。它能提前拒绝“修改无法影响所声称指标”的方案。完整生产 owner/MCP 接线仍需完成。
+4. 固定b87源码的原owner完整成员投影已在真实历史patch/restore归档上执行通过；它复用原读回与inverse校验路径。该功能验证独立于模型质量和生产服务部署。
 
-运行时成果已发布为 [hepta-runtime 提交 889f970fb030831a34d5d78d0ebf293288e616a8](https://github.com/TrillionniumFoundation/hepta-runtime/commit/889f970fb030831a34d5d78d0ebf293288e616a8)，分支 research/wsp-causal-scope-20261220-ef9a。参见[完整组件与重建入口](https://github.com/TrillionniumFoundation/hepta-runtime/tree/889f970fb030831a34d5d78d0ebf293288e616a8/experiments/weight/hia_causal_scope_20261220)。
+运行时成果已发布为 [hepta-runtime 提交 a08e56c0504d621a0bfaa639565f02d10d331b0c](https://github.com/TrillionniumFoundation/hepta-runtime/commit/a08e56c0504d621a0bfaa639565f02d10d331b0c)，分支 research/wsp-causal-scope-20261220-ef9a。参见[完整组件与重建入口](https://github.com/TrillionniumFoundation/hepta-runtime/tree/a08e56c0504d621a0bfaa639565f02d10d331b0c/experiments/weight/hia_causal_scope_20261220)。
 
 本目录保留科学协议、全部候选冻结身份、负结果和复现入口。主证据：[PROTOCOL.json](study/PROTOCOL.json)、[TEST_RESULT.json](study/TEST_RESULT.json)、[DECISION_RECEIPT.json](study/DECISION_RECEIPT.json)、[REPRODUCE.md](study/REPRODUCE.md)。拒绝候选是研究验收决定，没有激活线上权重，不能据此声称生产原子回滚已执行。
 
@@ -66,7 +67,7 @@ $$
 
 主模型的F32 temperature=[1,1,1] buffer不参与此forward；独立ACT temperature=2688.9150390625实际用于float64 softmax。不能仅凭大logits诊断“缺温度”。
 
-来源和完整图见[已发布Laya绑定](https://github.com/TrillionniumFoundation/hepta-runtime/tree/889f970fb030831a34d5d78d0ebf293288e616a8/experiments/weight/hia_causal_scope_20261220/laya)。
+来源和完整图见[已发布Laya绑定](https://github.com/TrillionniumFoundation/hepta-runtime/tree/a08e56c0504d621a0bfaa639565f02d10d331b0c/experiments/weight/hia_causal_scope_20261220/laya)。
 
 ### 2.4 后续追溯：历史输入身份、Reset 与 ACT 语义
 
@@ -274,7 +275,7 @@ scope通过仅允许进入后续评估，始终不声明model_quality_proven或p
 
 ### 7.3 复用既有事务
 
-既有Rust artifact/cohort事务记录完整文件SHA、tensor descriptor与声明的五项identity、精确字节写集、journal、预算和恢复源文件身份。HIA补丁与EvaluationSubject读回接口在[固定研究提交b87cdd](https://github.com/TrillionniumFoundation/hepta-runtime/tree/b87cddaffb3afe1d7c9d854a77f9d74af7e6a0d8/src/mcp)。本轮另将[真实归档读回验证器](https://github.com/TrillionniumFoundation/hepta-runtime/tree/889f970fb030831a34d5d78d0ebf293288e616a8/experiments/weight/hia_causal_scope_20261220/owner_projection)发布到889f970；它与原入口执行、生产部署分别记录。
+既有Rust artifact/cohort事务记录完整文件SHA、tensor descriptor与声明的五项identity、精确字节写集、journal、预算和恢复源文件身份。HIA补丁与EvaluationSubject读回接口在[固定研究提交b87cdd](https://github.com/TrillionniumFoundation/hepta-runtime/tree/b87cddaffb3afe1d7c9d854a77f9d74af7e6a0d8/src/mcp)。本轮另将[真实归档读回验证器](https://github.com/TrillionniumFoundation/hepta-runtime/tree/a08e56c0504d621a0bfaa639565f02d10d331b0c/experiments/weight/hia_causal_scope_20261220/owner_projection)发布到a08e56c；它与原入口执行、生产部署分别记录。
 
 该验证器以真实Belief49私有owner归档为正例，共18种独立情形通过。核对两份owner记录、每份完整的两个成员和49个已编辑F32值，重建候选全文件及恢复文件，验证描述符、编辑索引、原生artifact身份与原始五项identity；12个原私有文件在验证后保持不变。重复格式/布局验收没有算作36种情形。
 
@@ -285,6 +286,26 @@ scope通过仅允许进入后续评估，始终不声明model_quality_proven或p
 完整流程是：真实loader读取→机制假设→scope检查→确定性编辑程序→影子patch与读回→失效缓存重算→旧能力/任务/风险/NDU验收→owner原子发布影子artifact；失败时另建恢复artifact并核对原始全文件SHA。现有restore不覆盖源/候选，也不切换生产incumbent。scope/context是其中新增的前置环节。
 
 编译bootstrap、host适配器和实验器仍有Python；整个WSP系统尚未HIA自举，生产MCP也未全部接通。不同模型需要真实loader和完整算子/数据契约，不能混用Laya、Fit53、HCSN参数格式。
+
+### 7.4 原owner的实际入口读回已执行通过
+
+新增源码与完整收据已推送到独立[原owner集成提交 4af0b72](https://github.com/TrillionniumFoundation/hepta-runtime/tree/4af0b72f7e221ea0d6e3ca8f0b3bd8c0fef25bbc/experiments/weight/native_owner_complete_subject_20261220_ef9a)，其父提交固定为b87cddaffb3afe1d7c9d854a77f9d74af7e6a0d8。三个源码文件中，原cohort仅增加63字节模块声明；新增evaluation模块和显式忽略的私有fixture定向测试。原v1接口、旧事务行为与默认入口保留。
+
+新Rust入口为 `weight_artifact::cohort::evaluation::complete_subject(id)`。测试实际调用隔离的 `complete_with_state` 核心，经原 `evaluation_subject_with_state`、`read_cohort`、`open_pinned` 读回；检查完整且唯一的request/patch集合、真实retained header和descriptor，以原 `weight_tensor::prepare` 重建完整patch并逐项相等验证，最后以原streaming inverse、`output=None` 核对target词值和完整source SHA。
+
+**恰好1个指定Rust测试通过，另外2854个被过滤、没有执行。** 此测试包含2份真实artifact，每份2个tensor、49个编辑元素，以及4项仅在内存中的metadata负例。它与上节standalone的18种情形分开计数。12个私有输入和13个源码文件验证前后不变，没有新增owner journal。
+
+成功的第4次尝试包含缓存库编译，用时80.2466秒，child CPU79.5143秒，峰值RSS4,932,996 KiB（约4.7045 GiB），实际cgroup限额8GiB及1CPU。前三次2GiB、2GiB、4GiB构建均由kernel OOM终止，未执行指定测试；准备阶段的两次lazy-transfer超时也保留。第3次supervisor被杀而缺少operator终态收据，报告没有把unknown伪写成完整terminal。第4次获得succeeded、exit0、terminal_publication_confirmed；成功后没有再次运行测试。独立静态审查和执行收据复核均已发布。
+
+这次执行覆盖原owner的只读归档路径，仍有明确边界：
+
+- 配置态 `complete_subject(id)` wrapper和live MCP服务未运行；不可把收据中 `new_complete_subject_calls=2` 解释为两个生产调用。
+- `cfg(test)` 下使用原descriptor的进程内parser，生产隔离worker未执行。
+- 保留原64MiB evaluation snapshot上限，实测文件17,592字节；没有由此验证643,835,514字节Laya主文件的全量owner接线。适配器作为独立组件仍需真实base依赖绑定。
+- 预算norm与完整历史journal request digest未重新合格。原五项identity不变，新源码identity独立记录；不声明旧在途journal续跑兼容。
+- 没有新模型前向、训练、HIA调用、patch/restore事务或生产切换。返回的behavior_evaluated、scope_admitted、production_eligible仍为false。
+
+该门补齐的是“真实编辑成员和底层文件是否完整一致”的功能证据。它没有改变本轮HCSN的拒绝决定，也没有授予Laya独立质量或全局NDU准入。
 
 ## 8. NDU优化应怎样落地
 
@@ -329,14 +350,16 @@ $
 | 干净恢复科学输入 | 已完成 | 10个输入逐字节一致 |
 | 原生scope与host边界 | 已完成组件验证 | 29292原生用例、33上下文用例和实际绑定 |
 | 真实owner归档完整投影 | 已完成独立验证器 | 18种情形、两个完整成员与49个编辑值；未等同原read_cohort入口 |
+| 原owner完整成员读回 | 已完成隔离原入口功能验证 | 1个真实归档定向测试、2854个未运行；独立分支4af0b72，无生产部署 |
 | Laya新增独立质量证据 | 未闭合 | 无新成熟标签，行情陈旧；历史五类证据已追溯，完整live数值/loader上下文仍不足 |
 | 局部编辑到全局NDU的条件性比较 | 已完成源码约束的推导 | 有限时域单调比较、critic/算子误差裕量；当前模型未验满足 |
 | 全局NDU实际闭环 | 未闭合 | 目标、状态、执行和transition统一绑定不足 |
 | 完整HIA WSP owner/MCP集成 | 未闭合 | 新scope/context尚未接入全模型生产链 |
+| GPT自主候选与完整训练成本对照 | 未闭合 | 本轮未运行外部GPT候选生成，也未完成全模型端到端训练的同总预算比较 |
 | WISP官方机器人复现 | 代码可用性阻断 | 作者页当时仍标代码待发布 |
 | Colab/Kaggle路由 | 当前不可用 | 3个Colab AUTH_KEYRING_LOCKED，3个Kaggle HTTP_ERROR |
 
-已优先实际检查hepta-runtime的Colab/Kaggle入口，未绕过认证或改写配置。科学计算回退至获授权ROG，单线程、nice10、1GiB限制，没有改动pocket4训练服务、线上权重或交易路径。
+已优先实际检查hepta-runtime的Colab/Kaggle入口，未绕过认证或改写配置。科学计算回退至获授权ROG，单线程、nice10、1GiB限制；原owner库编译另按上节8GiB/1CPU资源收据记录，没有改动pocket4训练服务、线上权重或交易路径。
 
 可核验的工作是以上实际执行、代码与收据。本报告不将周期任务或长计算当持续研究，也不声称已经连续工作满20小时或全部原目标闭合。
 
@@ -347,6 +370,7 @@ $
 - [目标语义与有限集间隔保护](OBJECTIVE_ANALYSIS.md)
 - [NDU条件性准入推导](NDU_EDIT_ADMISSION.md)
 - [固定实验结果图](figures/HCSN_Weight_Edit_Accuracy.svg)
+- [原owner完整成员源码与执行收据](https://github.com/TrillionniumFoundation/hepta-runtime/tree/4af0b72f7e221ea0d6e3ca8f0b3bd8c0fef25bbc/experiments/weight/native_owner_complete_subject_20261220_ef9a)
 - [实际Laya五类身份追溯](pocket4/IDENTITY_GROUNDING_REVIEW.md)
 - [科学源码](study/study.py)
 - [收敛对照源码](study/posttest_convergence.py)
