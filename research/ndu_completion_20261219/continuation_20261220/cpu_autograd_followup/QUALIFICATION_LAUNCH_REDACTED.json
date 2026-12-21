@@ -1,0 +1,44 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/qualification_source/check_autograd.py",
+      "--production",
+      "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/qualification_source/PRODUCTION_MODULES.json",
+      "--protocol",
+      "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/qualification_source/PROTOCOL.json",
+      "--expected-torch-version",
+      "2.14.1+cpu",
+      "--output",
+      "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/CPU_AUTOGRAD_RESULT.json"
+    ],
+    "created_unix_ms": 1797824540967,
+    "cwd": "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf",
+    "env_keys": [
+      "CUDA_VISIBLE_DEVICES",
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/venv/bin/python",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a296b17127-d253-2161",
+    "idempotency_key": "ndu-v4-cpu-autograd-qualification-cbdf-20261220-1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "<remote_home>/.local/state/hepta-runtime-mac-worker/jobs/1a296b17127-d253-2161",
+    "request_digest": "675830c3b1f276fcf3b22af6f449e38b8c3b32f58dd14ab7a97e565f7c5b99b1",
+    "request_fingerprint": 7446755600919329000,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a296b17127-d253-2161"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a296b17127-d253-2161"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.ndu.v4.cpu-environment-setup.v1",
+  "complete": true,
+  "started_utc": "2026-12-20T07:13:54.919347+00:00",
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "python_executable": "/usr/bin/python3",
+  "source_sha256": "df96575ff9ca019add03f17fe6691e823abef08e16eae49575b5cbe00ca7e8c9",
+  "private_root": "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf",
+  "steps": [
+    {
+      "name": "create_new_venv",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "venv",
+        "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/venv"
+      ],
+      "completed": true,
+      "exit_code": 0,
+      "wall_seconds": 5.076669948641211
+    },
+    {
+      "name": "install_official_cpu_torch",
+      "argv": [
+        "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--disable-pip-version-check",
+        "--no-input",
+        "--no-cache-dir",
+        "--retries",
+        "0",
+        "--timeout",
+        "30",
+        "--index-url",
+        "https://download.pytorch.org/whl/cpu",
+        "--report",
+        "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/TORCH_INSTALL_REPORT.json",
+        "torch==2.14.1"
+      ],
+      "completed": true,
+      "exit_code": 0,
+      "wall_seconds": 254.75255991518497
+    },
+    {
+      "name": "install_required_numpy",
+      "argv": [
+        "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--disable-pip-version-check",
+        "--no-input",
+        "--no-cache-dir",
+        "--retries",
+        "0",
+        "--timeout",
+        "30",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--report",
+        "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/NUMPY_INSTALL_REPORT.json",
+        "numpy==2.4.6"
+      ],
+      "completed": true,
+      "exit_code": 0,
+      "wall_seconds": 68.48758484609425
+    }
+  ],
+  "torch_imported": false,
+  "qualification_executed": false,
+  "model_weights_downloaded": false,
+  "original_cloud_request_touched": false,
+  "installed_metadata": {
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "executable": "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/venv/bin/python",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.4.6",
+    "pip": "24.0",
+    "torch_imported": false
+  },
+  "elapsed_seconds": 328.6680688946508,
+  "finished_utc": "2026-12-20T07:19:23.585492+00:00",
+  "artifacts": {
+    "SETUP.log": {
+      "bytes": 5399,
+      "sha256": "32bcbc9bda95cddc749d57d22014a6918144572785c7edce84dc2979731f7675"
+    },
+    "TORCH_INSTALL_REPORT.json": {
+      "bytes": 99045,
+      "sha256": "c7bfdce8a88badb2663e76f7f43ff0475eabc578d2c75d2627e2fc7499860931"
+    },
+    "NUMPY_INSTALL_REPORT.json": {
+      "bytes": 7147,
+      "sha256": "7178112374f5c5747355387f73e5fe8a0777ffea3466c0142ce18db7aacedef0"
+    }
+  },
+  "actual_currency_cost": null,
+  "download_wire_bytes": null
+}
+

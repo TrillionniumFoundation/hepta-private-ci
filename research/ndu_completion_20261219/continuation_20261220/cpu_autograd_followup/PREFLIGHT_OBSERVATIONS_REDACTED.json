@@ -1,0 +1,102 @@
+{
+  "observation_note": "Read-only source, installation and incomplete durable-job inventory observations; no qualification has been dispatched by this follow-up at this observation.",
+  "original_job_inventory": [
+    {
+      "content": [
+        {
+          "text": "{\"has_more\":true,\"inventory_complete\":false,\"jobs\":[],\"next_cursor\":\"pending:88f3c812a7911c01d577045bd77f6f627636b1b51e34c1110868a0c005b1e488:0\",\"observation_atomic\":false,\"observation_deadline_seconds\":30,\"observation_started_unix_ms\":null,\"observer_mode\":\"continuous_background\",\"snapshot_semantics\":\"registry_metadata_at_observation\",\"snapshot_sha256\":null,\"status_authoritative\":false,\"total\":null,\"validation_pending\":true}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    },
+    {
+      "content": [
+        {
+          "text": "durable inventory source entry bound exceeded",
+          "type": "text"
+        }
+      ],
+      "isError": true,
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      }
+    }
+  ],
+  "production_file_info": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 432,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 432,
+    "path": "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/qualification_source/PRODUCTION_MODULES.json",
+    "sha256": "64eaff1f0533b7dc303532b09c97e02d0c699006a4816277fd3c4ed9cc61c954",
+    "size": 34897,
+    "version": "2050:57028253:34897:1797751127748770596:1797751129206070408"
+  },
+  "publication": {
+    "content": "{\"actual_torch_qualification_executed\":false,\"files\":{\"ENVIRONMENT_DISCOVERY.json\":{\"bytes\":6996,\"sha256\":\"96815f49e977cf99871078e02b797f25fc4a9f15f2233ee7cdbc0045c1ac6562\"},\"PRODUCTION_MODULES.json\":{\"bytes\":34897,\"sha256\":\"64eaff1f0533b7dc303532b09c97e02d0c699006a4816277fd3c4ed9cc61c954\"},\"PROTOCOL.json\":{\"bytes\":6960,\"sha256\":\"981e17c3ba0a48cf04644ac4175b9744fef3ba0d68954bac458f85fd239c526e\"},\"READ_ONLY_AUDIT_ZH.md\":{\"bytes\":9549,\"sha256\":\"8f1b582175ef0b014fd54732c274a9dbd735557164225161f3af9668599f6069\"},\"check_autograd.py\":{\"bytes\":29544,\"sha256\":\"dc90c0bbdeab3291fe7c23f762c92bd490f498b52f5b211a1e95707a89afe37d\"},\"setup_environment.py\":{\"bytes\":4199,\"sha256\":\"df96575ff9ca019add03f17fe6691e823abef08e16eae49575b5cbe00ca7e8c9\"}},\"only_AST_syntax_check_executed_locally\":true,\"original_cloud_effects_remain_unknown\":true,\"original_production_modified\":false,\"schema\":\"hepta.ndu.v4.cpu-autograd-source-freeze.v1\",\"setup_is_separate_authorized_installation_not_tensor_qualification\":true,\"source_and_protocol_require_external_retention_before_qualification\":true}",
+    "display_title": "SOURCE_FREEZE.json",
+    "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5030a5af/research/ndu_completion_20261219/generative_controller/neural_adapter_v4/cpu_autograd_qualification_20261220/SOURCE_FREEZE.json",
+    "encoding": "utf-8",
+    "sha": "e4e5457537c563539e5df512595b65dd408f500d"
+  },
+  "read_operation_cancel": {
+    "content": [
+      {
+        "text": "{\"authenticated_chatgpt_caller_isolation\":false,\"automatic_retry\":false,\"cancel_requested\":true,\"cancellation_scope\":\"this_controller_owned_rust_future_only\",\"credential_metadata_resume\":true,\"cross_session_resume\":true,\"effect_may_continue\":true,\"observation\":\"owned_future_cancellation_requested\",\"operation_id\":\"af6dfb6a6c2a3d7ce91c509834f529bf9ecf81516bf8c6c92395a0c4c7b3559b\",\"ownership_scope\":\"authenticated_private_operator_credential\",\"remote_termination_confirmed\":false,\"session_scope\":\"authenticated_private_operator_credential\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "read_operation_status": {
+    "content": [
+      {
+        "text": "{\"async_state\":\"failed\",\"audit_metadata_available\":true,\"authenticated_chatgpt_caller_isolation\":false,\"automatic_retry\":false,\"cancellation_does_not_prove_remote_effect_stopped\":true,\"credential_metadata_resume\":true,\"cross_session_resume\":true,\"delivery_proven\":false,\"early_return_async_start_supported\":true,\"execution_resume_after_restart\":false,\"operation_id\":\"af6dfb6a6c2a3d7ce91c509834f529bf9ecf81516bf8c6c92395a0c4c7b3559b\",\"original_payload_is_not_transport_delivery_proof\":true,\"owned_future_active\":false,\"ownership_scope\":\"authenticated_private_operator_credential\",\"payload_available\":true,\"remote_termination_confirmed\":false,\"result_state\":\"stored_observed\",\"retention_max_original_bytes\":1048576,\"session_scope\":\"authenticated_private_operator_credential\",\"tool_name\":\"process_list\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "schema": "hepta.ndu.cpu-autograd-followup.observations.v1",
+  "source_read": {
+    "atomic_snapshot": false,
+    "encoding": "utf-8",
+    "files": [
+      {
+        "eof": true,
+        "path": "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/SETUP_RECEIPT.json",
+        "sha256": "bdb4b382ce58b149df8262fa9313755ac47edc6c2bf23a54bcd85de7c5bde37d",
+        "size": 3151,
+        "version": "2050:56904767:3151:1797751163588017195:1797751163588017195"
+      },
+      {
+        "eof": true,
+        "path": "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/qualification_source/PROTOCOL.json",
+        "sha256": "981e17c3ba0a48cf04644ac4175b9744fef3ba0d68954bac458f85fd239c526e",
+        "size": 6960,
+        "version": "2050:57028252:6960:1797751073718207662:1797751074102830103"
+      },
+      {
+        "eof": true,
+        "path": "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/qualification_source/check_autograd.py",
+        "sha256": "dc90c0bbdeab3291fe7c23f762c92bd490f498b52f5b211a1e95707a89afe37d",
+        "size": 29544,
+        "version": "2050:57028251:29544:1797751067201464728:1797751067270034560"
+      }
+    ],
+    "snapshot_scope": "independent_file",
+    "truncated": false
+  },
+  "source_read_note": "Complete UTF-8 reads were observed and exact source hashes bound to the already published unchanged files; duplicate source bodies are omitted from this receipt."
+}

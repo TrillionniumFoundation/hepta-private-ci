@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.ndu.cpu-autograd-followup.launch-request.v1",
+  "state": "prepared_before_dispatch",
+  "request": {
+    "host": "desktop",
+    "executable": "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/venv/bin/python",
+    "args": [
+      "-B",
+      "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/qualification_source/check_autograd.py",
+      "--production",
+      "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/qualification_source/PRODUCTION_MODULES.json",
+      "--protocol",
+      "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/qualification_source/PROTOCOL.json",
+      "--expected-torch-version",
+      "2.14.1+cpu",
+      "--output",
+      "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf/CPU_AUTOGRAD_RESULT.json"
+    ],
+    "cwd": "<remote_home>/HeptaRuntimeTasks/ndu-v4-cpu-qualification-20261220-cbdf",
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "ndu-v4-cpu-autograd-qualification-cbdf-20261220-1",
+    "timeout_seconds": 180,
+    "memory_max_bytes": 4294967296,
+    "cpu_quota_percent": 100
+  },
+  "parent_authorization": "Proceed with one qualification dispatch under existing user authorization, the frozen source/protocol and fixed output/journal; incomplete machine-wide inventory is retained as a limitation, not asserted to prove an existing unknown launch.",
+  "source_publication": "5030a5af",
+  "source_sha256": "dc90c0bbdeab3291fe7c23f762c92bd490f498b52f5b211a1e95707a89afe37d",
+  "protocol_sha256": "981e17c3ba0a48cf04644ac4175b9744fef3ba0d68954bac458f85fd239c526e",
+  "production_payload_sha256": "64eaff1f0533b7dc303532b09c97e02d0c699006a4816277fd3c4ed9cc61c954",
+  "output_and_journal_absence_observations": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'CPU_AUTOGRAD_RESULT.json'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'CPU_AUTOGRAD_RESULT.json.events.jsonl'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ],
+  "inventory_limitation": "Full host-filtered inventory exceeded both original 1 MiB response and bounded inventory source-entry limits. No claim of historical first execution.",
+  "repeat_policy": "Do not overwrite existing result/journal, change key, or replay launch_unknown. Any already-existing request is observed under its returned identity."
+}
