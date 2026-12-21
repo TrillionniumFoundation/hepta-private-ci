@@ -1,0 +1,147 @@
+{
+  "actual_HIA_native_calls": 0,
+  "archive_accounting": "sealed before packing; archive wall/CPU/hash in cwd final receipt and captured stdout",
+  "automatic_retry": false,
+  "driver_source_identity": "outer frozen wrapper manifest/submission digest; no notebook __file__ inference",
+  "fit_observations": {
+    "completed_seed_progress": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "exact_completed_fit_count": 8,
+    "fit_count_lower_bound": 8,
+    "fit_count_upper_bound_from_single_frozen_run": 8,
+    "incomplete_fit_count_is_not_assumed_exact": false,
+    "invalid_training_archives": [],
+    "planned_fit_calls": 8,
+    "producer_completed_and_reported": true,
+    "producer_reported_fits": 8,
+    "retries": 0,
+    "valid_training_archives": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "verifier_new_fits": 0
+  },
+  "intended_provider": {
+    "account": "qiqian",
+    "actual_provider_evidence": "outer hepta-runtime receipt",
+    "attested_by_driver": false,
+    "endpoint_expected": "m-s-euw4b4-2apqei2w5h6ma",
+    "kernel_expected": "3ff9f7b6-8776-41e1-a8f1-e7091bc8eb06",
+    "provision_key": "hepta-cell-8250-gate-proof-cpu-20261221-v1",
+    "service": "hepta-runtime Colab"
+  },
+  "original_cwd": "/content/hepta_jobs/49867612-9f47-4753-984e-59ed42e7958a/work",
+  "schema": "hepta.learned_gate.capsule.v1",
+  "scientific_budget_seconds_shared": 600,
+  "scientific_stages": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/content/hepta_jobs/49867612-9f47-4753-984e-59ed42e7958a/work/learned_gate_capsule_run_v1/source/run_study.py",
+        "--reviewed-freeze",
+        "3ac75e5a5e873aa8111add481b5109f971f120fdaf1a88d20b48e4e4c66b7c5e",
+        "--out",
+        "/content/hepta_jobs/49867612-9f47-4753-984e-59ed42e7958a/work/learned_gate_capsule_run_v1/evidence_v1"
+      ],
+      "attempts": 1,
+      "cwd": "/content/hepta_jobs/49867612-9f47-4753-984e-59ed42e7958a/work/learned_gate_capsule_run_v1/source",
+      "pid": 38521,
+      "resource_usage": {
+        "involuntary_context_switches": 3739,
+        "major_faults": 19,
+        "minor_faults": 83918,
+        "peak_rss_bytes": 86867968,
+        "system_cpu_seconds": 0.455644,
+        "total_cpu_seconds": 36.955554,
+        "user_cpu_seconds": 36.49991,
+        "voluntary_context_switches": 19
+      },
+      "returncode": 0,
+      "stage": "stage_0",
+      "status": "SUCCEEDED",
+      "stderr": "stage_0.stderr.txt",
+      "stdout": "stage_0.stdout.txt",
+      "wait4_status": 0,
+      "wall_seconds": 38.31551127499915
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/content/hepta_jobs/49867612-9f47-4753-984e-59ed42e7958a/work/learned_gate_capsule_run_v1/source/verify_saved.py",
+        "--source",
+        "/content/hepta_jobs/49867612-9f47-4753-984e-59ed42e7958a/work/learned_gate_capsule_run_v1/source",
+        "--evidence",
+        "/content/hepta_jobs/49867612-9f47-4753-984e-59ed42e7958a/work/learned_gate_capsule_run_v1/evidence_v1",
+        "--out",
+        "/content/hepta_jobs/49867612-9f47-4753-984e-59ed42e7958a/work/learned_gate_capsule_run_v1/verification_v1"
+      ],
+      "attempts": 1,
+      "cwd": "/content/hepta_jobs/49867612-9f47-4753-984e-59ed42e7958a/work/learned_gate_capsule_run_v1/source",
+      "pid": 38675,
+      "resource_usage": {
+        "involuntary_context_switches": 1395,
+        "major_faults": 1,
+        "minor_faults": 361774,
+        "peak_rss_bytes": 90480640,
+        "system_cpu_seconds": 0.888446,
+        "total_cpu_seconds": 16.939674999999998,
+        "user_cpu_seconds": 16.051229,
+        "voluntary_context_switches": 1
+      },
+      "returncode": 0,
+      "stage": "stage_1",
+      "status": "SUCCEEDED",
+      "stderr": "stage_1.stderr.txt",
+      "stdout": "stage_1.stdout.txt",
+      "wait4_status": 0,
+      "wall_seconds": 17.25358796999899
+    }
+  ],
+  "shared_scientific_wall_seconds": 55.57668508799907,
+  "source_after": {
+    "checked_files": 20,
+    "mismatched_members": [],
+    "missing_files": [],
+    "status": "UNCHANGED",
+    "unexpected_files": []
+  },
+  "source_before": {
+    "checked_files": 20,
+    "mismatched_members": [],
+    "missing_files": [],
+    "status": "UNCHANGED",
+    "unexpected_files": []
+  },
+  "source_freeze_sha256": "3ac75e5a5e873aa8111add481b5109f971f120fdaf1a88d20b48e4e4c66b7c5e",
+  "source_preparation_wall_seconds": 0.015696348000346916,
+  "source_unmodified": true,
+  "source_zip_sha256": "1d5f590867d58601095c05f11dc6ea678383c32b564f5fd34c04118ad7b63de0",
+  "status": "SUCCEEDED_REFERENCE_AND_SAVED_VERIFICATION",
+  "timing": {
+    "all_attempted_children_have_wait4_usage": true,
+    "children_known_cpu_seconds_sum": 53.895229,
+    "children_peak_rss_bytes_max_not_sum": 90480640,
+    "children_total_cpu_seconds": 53.895229,
+    "driver_cpu_seconds_before_archive": 0.07711169600000001,
+    "driver_peak_rss_bytes_before_archive": 112336896,
+    "prearchive_wall_seconds": 55.60193824500129,
+    "rss_scope": "exact per-child wait4 highwater; max is not simultaneous parent+child RSS",
+    "shared_scientific_wall_seconds": 55.57668508799907,
+    "source_preparation_wall_seconds": 0.015696348000346916
+  },
+  "work_dir": "/content/hepta_jobs/49867612-9f47-4753-984e-59ed42e7958a/work/learned_gate_capsule_run_v1"
+}

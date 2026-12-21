@@ -1,0 +1,4181 @@
+{
+  "scope": "actual reference stages; shared scores are not independent policy runtimes",
+  "stages": [
+    {
+      "phase": "training_generation",
+      "process_cpu_seconds": 0.012768344999999987,
+      "seed_index": 0,
+      "wall_seconds": 0.027878431999852182
+    },
+    {
+      "phase": "sole_supervised_fit",
+      "process_cpu_seconds": 0.0025732679999999897,
+      "seed_index": 0,
+      "wall_seconds": 0.01029765800012683
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.009981872999999974,
+      "seed_index": 0,
+      "wall_seconds": 0.010111678999237483
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.009781400999999995,
+      "seed_index": 0,
+      "wall_seconds": 0.014856409999993048
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.04409968399999997,
+      "seed_index": 0,
+      "wall_seconds": 0.04760386700036179
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11484324099999998,
+      "seed_index": 0,
+      "wall_seconds": 0.12072252899997693
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.110211493,
+      "seed_index": 0,
+      "wall_seconds": 0.1236317950006196
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.102669597,
+      "seed_index": 0,
+      "wall_seconds": 0.1073885829991923
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.08344238199999998,
+      "seed_index": 0,
+      "wall_seconds": 0.08418205000089074
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.088555583,
+      "seed_index": 0,
+      "wall_seconds": 0.0899397550001595
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07782016800000002,
+      "seed_index": 0,
+      "wall_seconds": 0.07829999000023236
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0033282690000000503,
+      "seed_index": 0,
+      "wall_seconds": 0.0034924679985124385
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.073946648,
+      "seed_index": 0,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.07419937300073798
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.01746843099999995,
+      "seed_index": 0,
+      "wall_seconds": 0.026938298000459326
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.009071718000000062,
+      "seed_index": 0,
+      "wall_seconds": 0.009175326000331552
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.04516735599999999,
+      "seed_index": 0,
+      "wall_seconds": 0.04565631700097583
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.14025521800000007,
+      "seed_index": 0,
+      "wall_seconds": 0.16500162800002727
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.10562231899999985,
+      "seed_index": 0,
+      "wall_seconds": 0.11392462700132455
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.1084321399999999,
+      "seed_index": 0,
+      "wall_seconds": 0.12697455000125046
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.11542495699999988,
+      "seed_index": 0,
+      "wall_seconds": 0.16878668100071081
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.11808802600000012,
+      "seed_index": 0,
+      "wall_seconds": 0.17184727200037742
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.1681225179999999,
+      "seed_index": 0,
+      "wall_seconds": 0.21297872499962978
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0028796019999999256,
+      "seed_index": 0,
+      "wall_seconds": 0.0029602299982798286
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.08456496099999988,
+      "seed_index": 0,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.08584205900115194
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.012012460999999863,
+      "seed_index": 0,
+      "wall_seconds": 0.012509489000876783
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.008705506000000085,
+      "seed_index": 0,
+      "wall_seconds": 0.010575213998890831
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.057484432000000085,
+      "seed_index": 0,
+      "wall_seconds": 0.08659363900005701
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.1659049480000001,
+      "seed_index": 0,
+      "wall_seconds": 0.18166306899911433
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.12469440699999979,
+      "seed_index": 0,
+      "wall_seconds": 0.14391322899973602
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.14640640700000018,
+      "seed_index": 0,
+      "wall_seconds": 0.1788255379997281
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.18554283799999993,
+      "seed_index": 0,
+      "wall_seconds": 0.20876030799990986
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.15136555399999985,
+      "seed_index": 0,
+      "wall_seconds": 0.17056971800047904
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.149420718,
+      "seed_index": 0,
+      "wall_seconds": 0.16983611999967252
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0019264519999997454,
+      "seed_index": 0,
+      "wall_seconds": 0.0019226870008424157
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.12776531800000002,
+      "seed_index": 0,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.14408979600011662
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.01218041999999997,
+      "seed_index": 0,
+      "wall_seconds": 0.012260475999937626
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.010743838999999866,
+      "seed_index": 0,
+      "wall_seconds": 0.01355809900087479
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.07261736699999988,
+      "seed_index": 0,
+      "wall_seconds": 0.0920828350008378
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.15683694999999975,
+      "seed_index": 0,
+      "wall_seconds": 0.16291036900111067
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.19280183899999992,
+      "seed_index": 0,
+      "wall_seconds": 0.22519175100023858
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.1494435369999998,
+      "seed_index": 0,
+      "wall_seconds": 0.15787557600015134
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.160123048,
+      "seed_index": 0,
+      "wall_seconds": 0.16843321100168396
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.16924181399999982,
+      "seed_index": 0,
+      "wall_seconds": 0.1811148279994086
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.1550865560000001,
+      "seed_index": 0,
+      "wall_seconds": 0.1643269340002007
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0016208369999999306,
+      "seed_index": 0,
+      "wall_seconds": 0.0016174410011444706
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.18563704699999972,
+      "seed_index": 0,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.21133657400059747
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.01300516500000004,
+      "seed_index": 0,
+      "wall_seconds": 0.013358082998820464
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.010032823000000413,
+      "seed_index": 0,
+      "wall_seconds": 0.010918117999608512
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.06266041499999986,
+      "seed_index": 0,
+      "wall_seconds": 0.06556054999964545
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.16192712599999926,
+      "seed_index": 0,
+      "wall_seconds": 0.17658931100049813
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.13596357299999973,
+      "seed_index": 0,
+      "wall_seconds": 0.13750685899867676
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.14376605799999975,
+      "seed_index": 0,
+      "wall_seconds": 0.15696766499968362
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.15839134600000015,
+      "seed_index": 0,
+      "wall_seconds": 0.1704889410011674
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.13883290500000012,
+      "seed_index": 0,
+      "wall_seconds": 0.14558748200033733
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.13816669500000067,
+      "seed_index": 0,
+      "wall_seconds": 0.14169110800139606
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.002705728999999657,
+      "seed_index": 0,
+      "wall_seconds": 0.002893752000090899
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.14285579399999992,
+      "seed_index": 0,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.14640062299986312
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007330869999999656,
+      "seed_index": 0,
+      "wall_seconds": 0.007341817999986233
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.009624059000000074,
+      "seed_index": 0,
+      "wall_seconds": 0.009690638000392937
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.0640097879999999,
+      "seed_index": 0,
+      "wall_seconds": 0.06524154399994586
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11830312900000006,
+      "seed_index": 0,
+      "wall_seconds": 0.11915330700139748
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.11793009199999993,
+      "seed_index": 0,
+      "wall_seconds": 0.11974636199920496
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.12478187600000012,
+      "seed_index": 0,
+      "wall_seconds": 0.1379909540009976
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.09852529600000004,
+      "seed_index": 0,
+      "wall_seconds": 0.10205495300033363
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.08204790300000031,
+      "seed_index": 0,
+      "wall_seconds": 0.08242456100015261
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07734999400000042,
+      "seed_index": 0,
+      "wall_seconds": 0.07795688800069911
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0014903760000004596,
+      "seed_index": 0,
+      "wall_seconds": 0.0014867629997752374
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.14098528899999963,
+      "seed_index": 0,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.14784472599967557
+    },
+    {
+      "phase": "training_generation",
+      "process_cpu_seconds": 0.000646022999999829,
+      "seed_index": 1,
+      "wall_seconds": 0.0006457910003518919
+    },
+    {
+      "phase": "sole_supervised_fit",
+      "process_cpu_seconds": 0.0005641699999996419,
+      "seed_index": 1,
+      "wall_seconds": 0.0005621950003842358
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.013565826999999864,
+      "seed_index": 1,
+      "wall_seconds": 0.01422542200089083
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.004825716000000035,
+      "seed_index": 1,
+      "wall_seconds": 0.004822381999474601
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03564822500000009,
+      "seed_index": 1,
+      "wall_seconds": 0.03576608300136286
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11176751400000029,
+      "seed_index": 1,
+      "wall_seconds": 0.11929010700077924
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.07394610900000043,
+      "seed_index": 1,
+      "wall_seconds": 0.07437266400120279
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07685386100000002,
+      "seed_index": 1,
+      "wall_seconds": 0.0775666600002296
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07054730399999976,
+      "seed_index": 1,
+      "wall_seconds": 0.07071044799886295
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.07083244900000008,
+      "seed_index": 1,
+      "wall_seconds": 0.07114022499990824
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.08126308000000027,
+      "seed_index": 1,
+      "wall_seconds": 0.08272005999970133
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.002364233999999854,
+      "seed_index": 1,
+      "wall_seconds": 0.002464737999616773
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07227917500000025,
+      "seed_index": 1,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.07270902599884721
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007369653000000476,
+      "seed_index": 1,
+      "wall_seconds": 0.007367053000052692
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.006105863000000156,
+      "seed_index": 1,
+      "wall_seconds": 0.006466838998676394
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.0397843920000005,
+      "seed_index": 1,
+      "wall_seconds": 0.040080110000417335
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.08902613299999995,
+      "seed_index": 1,
+      "wall_seconds": 0.08991366699956416
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.07593951000000043,
+      "seed_index": 1,
+      "wall_seconds": 0.07671024599949305
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07418900999999956,
+      "seed_index": 1,
+      "wall_seconds": 0.0743140439990384
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.08414619499999976,
+      "seed_index": 1,
+      "wall_seconds": 0.08458331700057897
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.07001192799999956,
+      "seed_index": 1,
+      "wall_seconds": 0.07008843800031173
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07418324499999951,
+      "seed_index": 1,
+      "wall_seconds": 0.07471495999925537
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0019443310000006875,
+      "seed_index": 1,
+      "wall_seconds": 0.0021776989997306373
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07669953200000013,
+      "seed_index": 1,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.07801329299945792
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.006936942999999474,
+      "seed_index": 1,
+      "wall_seconds": 0.0069347690005088225
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.006012225000000093,
+      "seed_index": 1,
+      "wall_seconds": 0.006078247999539599
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03863472899999998,
+      "seed_index": 1,
+      "wall_seconds": 0.03876224200030265
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.1110892210000003,
+      "seed_index": 1,
+      "wall_seconds": 0.11146461299904331
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08099476900000013,
+      "seed_index": 1,
+      "wall_seconds": 0.0813470339999185
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.0795270480000001,
+      "seed_index": 1,
+      "wall_seconds": 0.07985224399999424
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.1040915370000004,
+      "seed_index": 1,
+      "wall_seconds": 0.10522228099944186
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.08626146699999993,
+      "seed_index": 1,
+      "wall_seconds": 0.0867826249996142
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.0726273329999998,
+      "seed_index": 1,
+      "wall_seconds": 0.07281927599979099
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0014399870000012527,
+      "seed_index": 1,
+      "wall_seconds": 0.0014368689990078565
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07596707499999944,
+      "seed_index": 1,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.07603144600034284
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.006972869000000159,
+      "seed_index": 1,
+      "wall_seconds": 0.0069695790007244796
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.005761208999999212,
+      "seed_index": 1,
+      "wall_seconds": 0.005786239998997189
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03987662199999953,
+      "seed_index": 1,
+      "wall_seconds": 0.04029352399993513
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.12937249599999845,
+      "seed_index": 1,
+      "wall_seconds": 0.1393825340001058
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08122527100000099,
+      "seed_index": 1,
+      "wall_seconds": 0.08176434200140648
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07826962100000046,
+      "seed_index": 1,
+      "wall_seconds": 0.07851487299922155
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.08257953299999876,
+      "seed_index": 1,
+      "wall_seconds": 0.08310424599949329
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.07535465299999977,
+      "seed_index": 1,
+      "wall_seconds": 0.07541058900096687
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.0707259699999998,
+      "seed_index": 1,
+      "wall_seconds": 0.0708976209989487
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.001534512000000987,
+      "seed_index": 1,
+      "wall_seconds": 0.0015306039986171527
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.08407994900000126,
+      "seed_index": 1,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.08457740300036676
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007813625000000712,
+      "seed_index": 1,
+      "wall_seconds": 0.007878675998654217
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.007433981000000145,
+      "seed_index": 1,
+      "wall_seconds": 0.007460603999788873
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.04344095400000114,
+      "seed_index": 1,
+      "wall_seconds": 0.04385363100118411
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11531384799999955,
+      "seed_index": 1,
+      "wall_seconds": 0.11576022500048566
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08550749099999955,
+      "seed_index": 1,
+      "wall_seconds": 0.08716474200082303
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07945997900000101,
+      "seed_index": 1,
+      "wall_seconds": 0.07977365400074632
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.08297191700000006,
+      "seed_index": 1,
+      "wall_seconds": 0.08343129499917268
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.0853304700000006,
+      "seed_index": 1,
+      "wall_seconds": 0.08600302800005011
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.06860114200000034,
+      "seed_index": 1,
+      "wall_seconds": 0.0686710949994449
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0020836059999993495,
+      "seed_index": 1,
+      "wall_seconds": 0.0020803439983865246
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.08665886200000017,
+      "seed_index": 1,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.08754779499940923
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007048747000000688,
+      "seed_index": 1,
+      "wall_seconds": 0.007045869000648963
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.007572260999999969,
+      "seed_index": 1,
+      "wall_seconds": 0.007970902999659302
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.038930242999999365,
+      "seed_index": 1,
+      "wall_seconds": 0.039720013999613
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11466139899999916,
+      "seed_index": 1,
+      "wall_seconds": 0.11501117499938118
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08667422200000097,
+      "seed_index": 1,
+      "wall_seconds": 0.08797580799910065
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.091300562999999,
+      "seed_index": 1,
+      "wall_seconds": 0.09257712999897194
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.11021251099999851,
+      "seed_index": 1,
+      "wall_seconds": 0.11387360200023977
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.08431887400000093,
+      "seed_index": 1,
+      "wall_seconds": 0.08493868999903498
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.0747641649999995,
+      "seed_index": 1,
+      "wall_seconds": 0.07525307000105386
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0017615649999989103,
+      "seed_index": 1,
+      "wall_seconds": 0.0017667539996182313
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.0798307720000011,
+      "seed_index": 1,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.08006207600010384
+    },
+    {
+      "phase": "training_generation",
+      "process_cpu_seconds": 0.0005691460000001314,
+      "seed_index": 2,
+      "wall_seconds": 0.0005697060005331878
+    },
+    {
+      "phase": "sole_supervised_fit",
+      "process_cpu_seconds": 0.0005765120000003066,
+      "seed_index": 2,
+      "wall_seconds": 0.0005746770002588164
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.006956755000000925,
+      "seed_index": 2,
+      "wall_seconds": 0.006946314999368042
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.004869913000000281,
+      "seed_index": 2,
+      "wall_seconds": 0.004867515001024003
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.038159953999999274,
+      "seed_index": 2,
+      "wall_seconds": 0.038381849000870716
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.09790257600000096,
+      "seed_index": 2,
+      "wall_seconds": 0.1021325120000256
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.0756490620000001,
+      "seed_index": 2,
+      "wall_seconds": 0.07624126900009287
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07490684800000125,
+      "seed_index": 2,
+      "wall_seconds": 0.07528447500044422
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07362470300000012,
+      "seed_index": 2,
+      "wall_seconds": 0.07401444800052559
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.07093251500000086,
+      "seed_index": 2,
+      "wall_seconds": 0.07097399399935966
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07130928700000005,
+      "seed_index": 2,
+      "wall_seconds": 0.07211495299998205
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.001530217999999195,
+      "seed_index": 2,
+      "wall_seconds": 0.0015271829997800523
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.0773913549999996,
+      "seed_index": 2,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.0779213459991297
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007734281000001175,
+      "seed_index": 2,
+      "wall_seconds": 0.00777483100137033
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.0061539169999988985,
+      "seed_index": 2,
+      "wall_seconds": 0.006268004000958172
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03928873099999919,
+      "seed_index": 2,
+      "wall_seconds": 0.03956778000065242
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.09020665000000072,
+      "seed_index": 2,
+      "wall_seconds": 0.09041198000159056
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.07584663299999939,
+      "seed_index": 2,
+      "wall_seconds": 0.07626243199956662
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07908349100000045,
+      "seed_index": 2,
+      "wall_seconds": 0.07973759100059397
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.09564167700000148,
+      "seed_index": 2,
+      "wall_seconds": 0.09774206100155425
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.07890521200000045,
+      "seed_index": 2,
+      "wall_seconds": 0.07932923699991079
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.0799902320000001,
+      "seed_index": 2,
+      "wall_seconds": 0.08155221500055632
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0015184730000008528,
+      "seed_index": 2,
+      "wall_seconds": 0.0015139959996304242
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.10096585900000044,
+      "seed_index": 2,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.10524443899885227
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.0071479009999997345,
+      "seed_index": 2,
+      "wall_seconds": 0.007157231999372016
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.005239992999999998,
+      "seed_index": 2,
+      "wall_seconds": 0.00523603399960848
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03855068499999881,
+      "seed_index": 2,
+      "wall_seconds": 0.0386999830006971
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11589400199999922,
+      "seed_index": 2,
+      "wall_seconds": 0.1167298269992898
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08368797800000038,
+      "seed_index": 2,
+      "wall_seconds": 0.08448357700035558
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.09606560300000133,
+      "seed_index": 2,
+      "wall_seconds": 0.09815791800065199
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.09060007599999942,
+      "seed_index": 2,
+      "wall_seconds": 0.09344711300036579
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.10202283499999965,
+      "seed_index": 2,
+      "wall_seconds": 0.10239412400005676
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07364183200000163,
+      "seed_index": 2,
+      "wall_seconds": 0.07391101400025946
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.002002678000000202,
+      "seed_index": 2,
+      "wall_seconds": 0.001999705998969148
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07903320399999991,
+      "seed_index": 2,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.07943336099924636
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007861269999999365,
+      "seed_index": 2,
+      "wall_seconds": 0.00787216000026092
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.006075707000000818,
+      "seed_index": 2,
+      "wall_seconds": 0.006104783000409952
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.039134277000000495,
+      "seed_index": 2,
+      "wall_seconds": 0.03926527700059523
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11577515599999977,
+      "seed_index": 2,
+      "wall_seconds": 0.11706911200053582
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08243772400000005,
+      "seed_index": 2,
+      "wall_seconds": 0.08296043600057601
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07475432299999873,
+      "seed_index": 2,
+      "wall_seconds": 0.07479530000091472
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.08304736000000013,
+      "seed_index": 2,
+      "wall_seconds": 0.08346257300036086
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.0776922889999998,
+      "seed_index": 2,
+      "wall_seconds": 0.07787709900003392
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07240527699999966,
+      "seed_index": 2,
+      "wall_seconds": 0.07262500400065619
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0015290380000010373,
+      "seed_index": 2,
+      "wall_seconds": 0.0015249110001605004
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.08192020299999925,
+      "seed_index": 2,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.08231098499891232
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.006930724000000055,
+      "seed_index": 2,
+      "wall_seconds": 0.006928214001163724
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.00522638600000036,
+      "seed_index": 2,
+      "wall_seconds": 0.005222760000833659
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03902994800000137,
+      "seed_index": 2,
+      "wall_seconds": 0.03923927100004221
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.12493569700000151,
+      "seed_index": 2,
+      "wall_seconds": 0.1281688019989815
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.09324106599999915,
+      "seed_index": 2,
+      "wall_seconds": 0.09403954499975953
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.08708807200000024,
+      "seed_index": 2,
+      "wall_seconds": 0.09119692800049961
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.09252197500000037,
+      "seed_index": 2,
+      "wall_seconds": 0.09418688900041161
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.09133500699999964,
+      "seed_index": 2,
+      "wall_seconds": 0.0932915020002838
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07692723899999976,
+      "seed_index": 2,
+      "wall_seconds": 0.07755183799963561
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0015009570000010797,
+      "seed_index": 2,
+      "wall_seconds": 0.00149734199840168
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.09510129400000089,
+      "seed_index": 2,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.09600512299948605
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007343850999999901,
+      "seed_index": 2,
+      "wall_seconds": 0.007340664998991997
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.008116064999999395,
+      "seed_index": 2,
+      "wall_seconds": 0.008719282999663847
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.04226726299999939,
+      "seed_index": 2,
+      "wall_seconds": 0.0431779339996865
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.1206261529999999,
+      "seed_index": 2,
+      "wall_seconds": 0.12235953300114488
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.10617338900000028,
+      "seed_index": 2,
+      "wall_seconds": 0.11988566799846012
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.09690580300000029,
+      "seed_index": 2,
+      "wall_seconds": 0.09903143500014266
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.12118475800000006,
+      "seed_index": 2,
+      "wall_seconds": 0.12906688899965957
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.09132807299999968,
+      "seed_index": 2,
+      "wall_seconds": 0.0933719540007587
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.08004657999999942,
+      "seed_index": 2,
+      "wall_seconds": 0.08089025799927185
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0023072549999998415,
+      "seed_index": 2,
+      "wall_seconds": 0.002438866999000311
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.09872519900000043,
+      "seed_index": 2,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.10595983599887404
+    },
+    {
+      "phase": "training_generation",
+      "process_cpu_seconds": 0.0005594769999994753,
+      "seed_index": 3,
+      "wall_seconds": 0.0005592389989033109
+    },
+    {
+      "phase": "sole_supervised_fit",
+      "process_cpu_seconds": 0.0006028899999996895,
+      "seed_index": 3,
+      "wall_seconds": 0.0006006129988236353
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.008005557999998913,
+      "seed_index": 3,
+      "wall_seconds": 0.00802197899974999
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.004789721999999941,
+      "seed_index": 3,
+      "wall_seconds": 0.004787986999872373
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.038413070000000715,
+      "seed_index": 3,
+      "wall_seconds": 0.03874652699960279
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11820946399999954,
+      "seed_index": 3,
+      "wall_seconds": 0.1236433260000922
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08375603300000023,
+      "seed_index": 3,
+      "wall_seconds": 0.08428174199980276
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07347138200000103,
+      "seed_index": 3,
+      "wall_seconds": 0.073644048999995
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.08327322900000134,
+      "seed_index": 3,
+      "wall_seconds": 0.08576834900122776
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.0921746419999998,
+      "seed_index": 3,
+      "wall_seconds": 0.0962358269989636
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.09152919799999992,
+      "seed_index": 3,
+      "wall_seconds": 0.09392896099961945
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0015437679999994458,
+      "seed_index": 3,
+      "wall_seconds": 0.0015393319990835153
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07519874299999962,
+      "seed_index": 3,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.07561096600147721
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.012701122000001064,
+      "seed_index": 3,
+      "wall_seconds": 0.013321917000212125
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.006852590999999464,
+      "seed_index": 3,
+      "wall_seconds": 0.006912574999660137
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.04415489299999997,
+      "seed_index": 3,
+      "wall_seconds": 0.04500311099945975
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.13345473300000066,
+      "seed_index": 3,
+      "wall_seconds": 0.14773599000000104
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.07636344900000047,
+      "seed_index": 3,
+      "wall_seconds": 0.07682206499885069
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.10099863900000017,
+      "seed_index": 3,
+      "wall_seconds": 0.10502883200024371
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07991590900000034,
+      "seed_index": 3,
+      "wall_seconds": 0.08044442800019169
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.07544433699999864,
+      "seed_index": 3,
+      "wall_seconds": 0.07580327999858127
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.10814915099999922,
+      "seed_index": 3,
+      "wall_seconds": 0.11206398200010881
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.001995206000000138,
+      "seed_index": 3,
+      "wall_seconds": 0.001991233000808279
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07846181199999869,
+      "seed_index": 3,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.07919395499993698
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.012200735000000407,
+      "seed_index": 3,
+      "wall_seconds": 0.01354996800000663
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.010882248999999788,
+      "seed_index": 3,
+      "wall_seconds": 0.012197018000733806
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.06032960399999965,
+      "seed_index": 3,
+      "wall_seconds": 0.06624789499983308
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.153680958999999,
+      "seed_index": 3,
+      "wall_seconds": 0.16136908900080016
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.1482549320000004,
+      "seed_index": 3,
+      "wall_seconds": 0.1574895240009937
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.13140442099999916,
+      "seed_index": 3,
+      "wall_seconds": 0.13319729599970742
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.13737129099999734,
+      "seed_index": 3,
+      "wall_seconds": 0.14003256099931605
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.1327216509999971,
+      "seed_index": 3,
+      "wall_seconds": 0.13525994799965702
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.14620081899999704,
+      "seed_index": 3,
+      "wall_seconds": 0.1553914199994324
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0017328940000034265,
+      "seed_index": 3,
+      "wall_seconds": 0.0017290099985984853
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.1518689379999998,
+      "seed_index": 3,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.1592525480009499
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.011340711000002557,
+      "seed_index": 3,
+      "wall_seconds": 0.011592479999308125
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.009681506999999812,
+      "seed_index": 3,
+      "wall_seconds": 0.009679201999460929
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.06269105899999872,
+      "seed_index": 3,
+      "wall_seconds": 0.06339980700067827
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.14358195500000193,
+      "seed_index": 3,
+      "wall_seconds": 0.14781578999827616
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.1364477579999992,
+      "seed_index": 3,
+      "wall_seconds": 0.1545435339994583
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.1343083010000008,
+      "seed_index": 3,
+      "wall_seconds": 0.13560713900005794
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.1281313209999979,
+      "seed_index": 3,
+      "wall_seconds": 0.12945569200019236
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.1321496900000021,
+      "seed_index": 3,
+      "wall_seconds": 0.13364700399870344
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.13817247000000066,
+      "seed_index": 3,
+      "wall_seconds": 0.1455953220010997
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0017239619999998013,
+      "seed_index": 3,
+      "wall_seconds": 0.0017195349992107367
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.1326294610000005,
+      "seed_index": 3,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.13765458499983652
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.009168005999999451,
+      "seed_index": 3,
+      "wall_seconds": 0.009166081999865128
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.008313255000000908,
+      "seed_index": 3,
+      "wall_seconds": 0.00836286900084815
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.056795110999999565,
+      "seed_index": 3,
+      "wall_seconds": 0.0597599579996313
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11380060600000164,
+      "seed_index": 3,
+      "wall_seconds": 0.11414951299957465
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.13777759099999898,
+      "seed_index": 3,
+      "wall_seconds": 0.14640393900117488
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.13093166999999895,
+      "seed_index": 3,
+      "wall_seconds": 0.13222687899906305
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.1396824169999995,
+      "seed_index": 3,
+      "wall_seconds": 0.14438110100127233
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.15003051700000114,
+      "seed_index": 3,
+      "wall_seconds": 0.16015074200004165
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.13929073999999986,
+      "seed_index": 3,
+      "wall_seconds": 0.14463767599954735
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0017294740000011188,
+      "seed_index": 3,
+      "wall_seconds": 0.0017256749997613952
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.12914938200000137,
+      "seed_index": 3,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.13211272899934556
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007717617000000843,
+      "seed_index": 3,
+      "wall_seconds": 0.007782392000081018
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.005821103999998911,
+      "seed_index": 3,
+      "wall_seconds": 0.005857673999344115
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03623213500000233,
+      "seed_index": 3,
+      "wall_seconds": 0.03634049399988726
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.12311804000000137,
+      "seed_index": 3,
+      "wall_seconds": 0.12625080600082583
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08065089999999842,
+      "seed_index": 3,
+      "wall_seconds": 0.08094917900052678
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.09503849400000064,
+      "seed_index": 3,
+      "wall_seconds": 0.09519734499917831
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07892949000000016,
+      "seed_index": 3,
+      "wall_seconds": 0.07920386200021312
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.07816940399999694,
+      "seed_index": 3,
+      "wall_seconds": 0.07827136700143456
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07515450000000001,
+      "seed_index": 3,
+      "wall_seconds": 0.07542495199959376
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0016209959999997636,
+      "seed_index": 3,
+      "wall_seconds": 0.0016171770002983976
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07736471499999809,
+      "seed_index": 3,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.07748744000127772
+    },
+    {
+      "phase": "training_generation",
+      "process_cpu_seconds": 0.0006613360000002899,
+      "seed_index": 4,
+      "wall_seconds": 0.0006614499998249812
+    },
+    {
+      "phase": "sole_supervised_fit",
+      "process_cpu_seconds": 0.000572377999997542,
+      "seed_index": 4,
+      "wall_seconds": 0.0005703049992007436
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007565501000001973,
+      "seed_index": 4,
+      "wall_seconds": 0.007563498000308755
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.005599085000000059,
+      "seed_index": 4,
+      "wall_seconds": 0.0059215659985056845
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03817202999999836,
+      "seed_index": 4,
+      "wall_seconds": 0.0385421850005514
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.09535934700000226,
+      "seed_index": 4,
+      "wall_seconds": 0.09564964899982442
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.07938425000000038,
+      "seed_index": 4,
+      "wall_seconds": 0.0806394219998765
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.0784377900000024,
+      "seed_index": 4,
+      "wall_seconds": 0.0794706380002026
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07795196500000046,
+      "seed_index": 4,
+      "wall_seconds": 0.07804974499958917
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.06999101199999913,
+      "seed_index": 4,
+      "wall_seconds": 0.07001034600034473
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07743438700000027,
+      "seed_index": 4,
+      "wall_seconds": 0.07814952300032019
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0015051249999977756,
+      "seed_index": 4,
+      "wall_seconds": 0.0015017980003904086
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.073502328,
+      "seed_index": 4,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.07433421399946383
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007244998000000891,
+      "seed_index": 4,
+      "wall_seconds": 0.0072414660007780185
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.006688139999997844,
+      "seed_index": 4,
+      "wall_seconds": 0.006700575000650133
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.04251751299999995,
+      "seed_index": 4,
+      "wall_seconds": 0.04265631700036465
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.09025827700000022,
+      "seed_index": 4,
+      "wall_seconds": 0.09052628000063123
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.07965514999999712,
+      "seed_index": 4,
+      "wall_seconds": 0.08097956799974781
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07962592199999818,
+      "seed_index": 4,
+      "wall_seconds": 0.08072457799971744
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.08925462699999898,
+      "seed_index": 4,
+      "wall_seconds": 0.09480716500002018
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.06937513600000145,
+      "seed_index": 4,
+      "wall_seconds": 0.06950394500017865
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07426852900000114,
+      "seed_index": 4,
+      "wall_seconds": 0.0746577919999254
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0016268000000003724,
+      "seed_index": 4,
+      "wall_seconds": 0.0016234329996223096
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07008880999999789,
+      "seed_index": 4,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.07017354000163323
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007653542999999985,
+      "seed_index": 4,
+      "wall_seconds": 0.007722999000179698
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.005763409000000053,
+      "seed_index": 4,
+      "wall_seconds": 0.005760227000791929
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.036148172999997286,
+      "seed_index": 4,
+      "wall_seconds": 0.03614842200113344
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11502288299999819,
+      "seed_index": 4,
+      "wall_seconds": 0.11671037100131798
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.0894736139999992,
+      "seed_index": 4,
+      "wall_seconds": 0.09072817400010535
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07849413199999944,
+      "seed_index": 4,
+      "wall_seconds": 0.07876519899946288
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07820161199999731,
+      "seed_index": 4,
+      "wall_seconds": 0.07836956299979647
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.11379090599999842,
+      "seed_index": 4,
+      "wall_seconds": 0.11572258600062924
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07157598199999882,
+      "seed_index": 4,
+      "wall_seconds": 0.07179488099973241
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0015246050000001787,
+      "seed_index": 4,
+      "wall_seconds": 0.0015216940009850077
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07983536700000116,
+      "seed_index": 4,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.08000556600018172
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.006934515000001085,
+      "seed_index": 4,
+      "wall_seconds": 0.006931621999683557
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.006108527000002084,
+      "seed_index": 4,
+      "wall_seconds": 0.0067091199998685624
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.044924861999998456,
+      "seed_index": 4,
+      "wall_seconds": 0.04790972199953103
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.10891516299999893,
+      "seed_index": 4,
+      "wall_seconds": 0.10915309799929673
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08477617900000212,
+      "seed_index": 4,
+      "wall_seconds": 0.08529248200102302
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.08110702000000103,
+      "seed_index": 4,
+      "wall_seconds": 0.08129817199915124
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.08442500499999994,
+      "seed_index": 4,
+      "wall_seconds": 0.08517853999910585
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.08248821399999784,
+      "seed_index": 4,
+      "wall_seconds": 0.08285664599861775
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07303889199999958,
+      "seed_index": 4,
+      "wall_seconds": 0.07341529800032731
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0015237299999988352,
+      "seed_index": 4,
+      "wall_seconds": 0.0015202230006252648
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.08553745000000035,
+      "seed_index": 4,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.08645864599930064
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007211190999999673,
+      "seed_index": 4,
+      "wall_seconds": 0.007209066001450992
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.0053288040000012415,
+      "seed_index": 4,
+      "wall_seconds": 0.005325489999449928
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.037095414999999576,
+      "seed_index": 4,
+      "wall_seconds": 0.03727946099934343
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11677781800000275,
+      "seed_index": 4,
+      "wall_seconds": 0.1176032250004937
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.0816866989999987,
+      "seed_index": 4,
+      "wall_seconds": 0.08187442200141959
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.0802698890000002,
+      "seed_index": 4,
+      "wall_seconds": 0.08059907399911026
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.08182036099999834,
+      "seed_index": 4,
+      "wall_seconds": 0.08223637500123004
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.08049548400000006,
+      "seed_index": 4,
+      "wall_seconds": 0.08068574000026274
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07213964399999995,
+      "seed_index": 4,
+      "wall_seconds": 0.07247396899947489
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0015858200000025136,
+      "seed_index": 4,
+      "wall_seconds": 0.0015824379988771398
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.10448022399999957,
+      "seed_index": 4,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.10556623999946169
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007008811999998699,
+      "seed_index": 4,
+      "wall_seconds": 0.007006505999015644
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.00588829399999824,
+      "seed_index": 4,
+      "wall_seconds": 0.005911348998779431
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03849813600000118,
+      "seed_index": 4,
+      "wall_seconds": 0.03851027599921508
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11492459999999838,
+      "seed_index": 4,
+      "wall_seconds": 0.11593408999942767
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.0807254360000016,
+      "seed_index": 4,
+      "wall_seconds": 0.08100465000097756
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07609615899999866,
+      "seed_index": 4,
+      "wall_seconds": 0.07626341300056083
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07621807800000013,
+      "seed_index": 4,
+      "wall_seconds": 0.07625708200066583
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.08227953800000165,
+      "seed_index": 4,
+      "wall_seconds": 0.08298775099865452
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.09040658300000004,
+      "seed_index": 4,
+      "wall_seconds": 0.09088721999978588
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.001511135000001218,
+      "seed_index": 4,
+      "wall_seconds": 0.0015071519992488902
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07745818000000071,
+      "seed_index": 4,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.0777213950004807
+    },
+    {
+      "phase": "training_generation",
+      "process_cpu_seconds": 0.0006060980000022198,
+      "seed_index": 5,
+      "wall_seconds": 0.0006055129997548647
+    },
+    {
+      "phase": "sole_supervised_fit",
+      "process_cpu_seconds": 0.000562075999997802,
+      "seed_index": 5,
+      "wall_seconds": 0.0005601869997917674
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.00709830599999961,
+      "seed_index": 5,
+      "wall_seconds": 0.0070964249989629025
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.0055471229999994875,
+      "seed_index": 5,
+      "wall_seconds": 0.005545988000449142
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.037540843999998685,
+      "seed_index": 5,
+      "wall_seconds": 0.03769663900129672
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.08977494500000205,
+      "seed_index": 5,
+      "wall_seconds": 0.08994718000030844
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.07423858099999947,
+      "seed_index": 5,
+      "wall_seconds": 0.07453772299959383
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07908553900000115,
+      "seed_index": 5,
+      "wall_seconds": 0.07944779900026333
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07527687800000038,
+      "seed_index": 5,
+      "wall_seconds": 0.07553778900000907
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.07366872299999727,
+      "seed_index": 5,
+      "wall_seconds": 0.07367200699991372
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.06729118799999867,
+      "seed_index": 5,
+      "wall_seconds": 0.06729452199942898
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0014872339999989492,
+      "seed_index": 5,
+      "wall_seconds": 0.0014844239994999953
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07376719800000231,
+      "seed_index": 5,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.07448229900001024
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.009871913999997872,
+      "seed_index": 5,
+      "wall_seconds": 0.010036133000539849
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.005171197999999322,
+      "seed_index": 5,
+      "wall_seconds": 0.0051683879992197035
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03513133999999951,
+      "seed_index": 5,
+      "wall_seconds": 0.0352578510010062
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.0886434869999988,
+      "seed_index": 5,
+      "wall_seconds": 0.08879575300124998
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.07514566000000045,
+      "seed_index": 5,
+      "wall_seconds": 0.0753953180010285
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.08806446999999906,
+      "seed_index": 5,
+      "wall_seconds": 0.0881764240002667
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07251502799999798,
+      "seed_index": 5,
+      "wall_seconds": 0.07329977600056736
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.08032124799999707,
+      "seed_index": 5,
+      "wall_seconds": 0.08165315499900316
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07369232099999934,
+      "seed_index": 5,
+      "wall_seconds": 0.07413987899963104
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0025293630000007283,
+      "seed_index": 5,
+      "wall_seconds": 0.0025666969995654654
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.06967807400000225,
+      "seed_index": 5,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.0697435250003764
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007140238000001631,
+      "seed_index": 5,
+      "wall_seconds": 0.007137369999327348
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.006503937999998044,
+      "seed_index": 5,
+      "wall_seconds": 0.006579307999345474
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.04208587799999819,
+      "seed_index": 5,
+      "wall_seconds": 0.04240602000027138
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.10836046100000019,
+      "seed_index": 5,
+      "wall_seconds": 0.10849416199926054
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08307907600000064,
+      "seed_index": 5,
+      "wall_seconds": 0.0837652350001008
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07725298800000147,
+      "seed_index": 5,
+      "wall_seconds": 0.07736908100014261
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07982438000000158,
+      "seed_index": 5,
+      "wall_seconds": 0.08013640299941471
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.0795053579999987,
+      "seed_index": 5,
+      "wall_seconds": 0.08002619200124172
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07172442999999973,
+      "seed_index": 5,
+      "wall_seconds": 0.07229434100008802
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.001570595000000452,
+      "seed_index": 5,
+      "wall_seconds": 0.0015678670006309403
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.08030614399999791,
+      "seed_index": 5,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.0803872410015174
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007594163999996795,
+      "seed_index": 5,
+      "wall_seconds": 0.007617617000505561
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.005771879999997509,
+      "seed_index": 5,
+      "wall_seconds": 0.0059185900008742465
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.05101464900000252,
+      "seed_index": 5,
+      "wall_seconds": 0.05173927499890851
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.1095406049999994,
+      "seed_index": 5,
+      "wall_seconds": 0.10965300300085801
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08641050700000008,
+      "seed_index": 5,
+      "wall_seconds": 0.0875264429996605
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07801992699999971,
+      "seed_index": 5,
+      "wall_seconds": 0.0785742919997574
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.08054411799999883,
+      "seed_index": 5,
+      "wall_seconds": 0.08072527699914644
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.07985288099999721,
+      "seed_index": 5,
+      "wall_seconds": 0.08000124499994854
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07411967299999844,
+      "seed_index": 5,
+      "wall_seconds": 0.0741352539989748
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0014816460000020015,
+      "seed_index": 5,
+      "wall_seconds": 0.0014777159994991962
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.09128081100000074,
+      "seed_index": 5,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.09349637200102734
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.009006745000000649,
+      "seed_index": 5,
+      "wall_seconds": 0.009181653000268852
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.005257853999999895,
+      "seed_index": 5,
+      "wall_seconds": 0.005253964000075939
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.035092922999997,
+      "seed_index": 5,
+      "wall_seconds": 0.03509221499916748
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.1372165100000018,
+      "seed_index": 5,
+      "wall_seconds": 0.14435799899911217
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08257581499999844,
+      "seed_index": 5,
+      "wall_seconds": 0.08352000699960627
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.08279388299999724,
+      "seed_index": 5,
+      "wall_seconds": 0.08336131000032765
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.08370934499999905,
+      "seed_index": 5,
+      "wall_seconds": 0.08455570099977194
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.1188369250000001,
+      "seed_index": 5,
+      "wall_seconds": 0.12750056900040363
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.09587697499999948,
+      "seed_index": 5,
+      "wall_seconds": 0.10055946200009203
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.00159924000000089,
+      "seed_index": 5,
+      "wall_seconds": 0.0015967189992807107
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07443289300000089,
+      "seed_index": 5,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.0745697910006129
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.008803839000002256,
+      "seed_index": 5,
+      "wall_seconds": 0.00893154500045057
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.005915763000000851,
+      "seed_index": 5,
+      "wall_seconds": 0.006000883000524482
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.038549366000001584,
+      "seed_index": 5,
+      "wall_seconds": 0.03925923799943121
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.16045506900000106,
+      "seed_index": 5,
+      "wall_seconds": 0.18439543200111075
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.10666050900000101,
+      "seed_index": 5,
+      "wall_seconds": 0.11575370599894086
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.08848144299999916,
+      "seed_index": 5,
+      "wall_seconds": 0.08978472499984491
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.0892284260000018,
+      "seed_index": 5,
+      "wall_seconds": 0.09144464500059257
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.08793589000000068,
+      "seed_index": 5,
+      "wall_seconds": 0.08946567999919353
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.08221598700000143,
+      "seed_index": 5,
+      "wall_seconds": 0.0830986059991119
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.002968772999999203,
+      "seed_index": 5,
+      "wall_seconds": 0.0033468750007159542
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.09414655800000205,
+      "seed_index": 5,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.09759569800007739
+    },
+    {
+      "phase": "training_generation",
+      "process_cpu_seconds": 0.0006675089999994555,
+      "seed_index": 6,
+      "wall_seconds": 0.0006672609997622203
+    },
+    {
+      "phase": "sole_supervised_fit",
+      "process_cpu_seconds": 0.0005808360000010282,
+      "seed_index": 6,
+      "wall_seconds": 0.0005796280001959531
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007218199000000425,
+      "seed_index": 6,
+      "wall_seconds": 0.007215671999801998
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.006805127999999883,
+      "seed_index": 6,
+      "wall_seconds": 0.007178361000114819
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03782682199999954,
+      "seed_index": 6,
+      "wall_seconds": 0.03850500900080078
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.09469556100000176,
+      "seed_index": 6,
+      "wall_seconds": 0.09618003200012026
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08104651600000068,
+      "seed_index": 6,
+      "wall_seconds": 0.08152311699996062
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.08492488100000273,
+      "seed_index": 6,
+      "wall_seconds": 0.0856098469994322
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07889788099999961,
+      "seed_index": 6,
+      "wall_seconds": 0.07951539200075786
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.07679883899999851,
+      "seed_index": 6,
+      "wall_seconds": 0.07733727499908127
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07626688999999942,
+      "seed_index": 6,
+      "wall_seconds": 0.07697250599994732
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.001495939000001556,
+      "seed_index": 6,
+      "wall_seconds": 0.0014929579992895015
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.0738451040000001,
+      "seed_index": 6,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.07410371200057853
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.014282753999999898,
+      "seed_index": 6,
+      "wall_seconds": 0.01625565599897527
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.00637557299999969,
+      "seed_index": 6,
+      "wall_seconds": 0.0064340110002376605
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03633563699999698,
+      "seed_index": 6,
+      "wall_seconds": 0.03660883599877707
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.12996306999999874,
+      "seed_index": 6,
+      "wall_seconds": 0.14220180899974366
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.071216162999999,
+      "seed_index": 6,
+      "wall_seconds": 0.07132554999952845
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.09106030299999901,
+      "seed_index": 6,
+      "wall_seconds": 0.09585902800063195
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.10029864100000196,
+      "seed_index": 6,
+      "wall_seconds": 0.10249019699949713
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.08613876700000134,
+      "seed_index": 6,
+      "wall_seconds": 0.08762621399910131
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.13679086499999826,
+      "seed_index": 6,
+      "wall_seconds": 0.1457774740010791
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.002231409000000184,
+      "seed_index": 6,
+      "wall_seconds": 0.0025257650013372768
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07524648300000081,
+      "seed_index": 6,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.0756224150009075
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.011440034999999682,
+      "seed_index": 6,
+      "wall_seconds": 0.01151915700029349
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.008238940999998334,
+      "seed_index": 6,
+      "wall_seconds": 0.008365690999198705
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.061598247000002715,
+      "seed_index": 6,
+      "wall_seconds": 0.0623008780003147
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.1440191000000013,
+      "seed_index": 6,
+      "wall_seconds": 0.1453572289992735
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.13935044399999796,
+      "seed_index": 6,
+      "wall_seconds": 0.14076675700016494
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.16046320799999947,
+      "seed_index": 6,
+      "wall_seconds": 0.18208707099984167
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.1515873790000022,
+      "seed_index": 6,
+      "wall_seconds": 0.16798100800042448
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.13824225600000162,
+      "seed_index": 6,
+      "wall_seconds": 0.14136024399886082
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.12403311699999975,
+      "seed_index": 6,
+      "wall_seconds": 0.12572856900078477
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0016796730000017135,
+      "seed_index": 6,
+      "wall_seconds": 0.00167576500098221
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.15725324900000004,
+      "seed_index": 6,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.1691290939997998
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.011616979999999444,
+      "seed_index": 6,
+      "wall_seconds": 0.011771379000492743
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.008859663000002627,
+      "seed_index": 6,
+      "wall_seconds": 0.00885557699984929
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.05949752500000116,
+      "seed_index": 6,
+      "wall_seconds": 0.06028087200138543
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.15329414800000052,
+      "seed_index": 6,
+      "wall_seconds": 0.15570807599942782
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.14980025600000246,
+      "seed_index": 6,
+      "wall_seconds": 0.1549481290003314
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.15123758899999729,
+      "seed_index": 6,
+      "wall_seconds": 0.15885427200009872
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.15509249500000166,
+      "seed_index": 6,
+      "wall_seconds": 0.1641924880004808
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.13519649500000241,
+      "seed_index": 6,
+      "wall_seconds": 0.13656454400006623
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.12675650499999946,
+      "seed_index": 6,
+      "wall_seconds": 0.13024644600045576
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0016786300000006804,
+      "seed_index": 6,
+      "wall_seconds": 0.001675251000051503
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.13806119899999914,
+      "seed_index": 6,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.1395702869995148
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007629641000001186,
+      "seed_index": 6,
+      "wall_seconds": 0.007649224000488175
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.009135718999999654,
+      "seed_index": 6,
+      "wall_seconds": 0.00971500599916908
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.059479081999999295,
+      "seed_index": 6,
+      "wall_seconds": 0.06051501199908671
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11357097999999866,
+      "seed_index": 6,
+      "wall_seconds": 0.1142554170000949
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.1433809910000008,
+      "seed_index": 6,
+      "wall_seconds": 0.14823967700067442
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.1385869839999998,
+      "seed_index": 6,
+      "wall_seconds": 0.14624750999973912
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.14576374600000008,
+      "seed_index": 6,
+      "wall_seconds": 0.15572945500025526
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.14545796299999836,
+      "seed_index": 6,
+      "wall_seconds": 0.14931885199985118
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.10930782099999803,
+      "seed_index": 6,
+      "wall_seconds": 0.1130440400011139
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0015740130000025943,
+      "seed_index": 6,
+      "wall_seconds": 0.0015701230004196987
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.15067121299999897,
+      "seed_index": 6,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.15714967100029753
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.0069222659999965686,
+      "seed_index": 6,
+      "wall_seconds": 0.006920431998878485
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.006698812999999859,
+      "seed_index": 6,
+      "wall_seconds": 0.007170730999860098
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03665550000000195,
+      "seed_index": 6,
+      "wall_seconds": 0.03685055000096327
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11439725099999976,
+      "seed_index": 6,
+      "wall_seconds": 0.11502064199885353
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.07793332899999683,
+      "seed_index": 6,
+      "wall_seconds": 0.07814308799970604
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.08439063599999486,
+      "seed_index": 6,
+      "wall_seconds": 0.08510038399981568
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.09828670699999975,
+      "seed_index": 6,
+      "wall_seconds": 0.10116289299912751
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.08979358100000212,
+      "seed_index": 6,
+      "wall_seconds": 0.09033047099910618
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.09682106500000032,
+      "seed_index": 6,
+      "wall_seconds": 0.09812774199963314
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0015275120000026732,
+      "seed_index": 6,
+      "wall_seconds": 0.0015239829990605358
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.08854947399999702,
+      "seed_index": 6,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.08989697099968907
+    },
+    {
+      "phase": "training_generation",
+      "process_cpu_seconds": 0.00092313100000041,
+      "seed_index": 7,
+      "wall_seconds": 0.0009832220002863323
+    },
+    {
+      "phase": "sole_supervised_fit",
+      "process_cpu_seconds": 0.0008230910000008862,
+      "seed_index": 7,
+      "wall_seconds": 0.0008330910004588077
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007296685999996555,
+      "seed_index": 7,
+      "wall_seconds": 0.007293554001080338
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.005201677000002292,
+      "seed_index": 7,
+      "wall_seconds": 0.005220391998591367
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.035192619000000036,
+      "seed_index": 7,
+      "wall_seconds": 0.03524064400153293
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.0938931150000002,
+      "seed_index": 7,
+      "wall_seconds": 0.09485848899930716
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.07585633299999728,
+      "seed_index": 7,
+      "wall_seconds": 0.07652894500097318
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07464229099999642,
+      "seed_index": 7,
+      "wall_seconds": 0.07490324399987003
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07986693099999798,
+      "seed_index": 7,
+      "wall_seconds": 0.08166829900073935
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.08074728999999792,
+      "seed_index": 7,
+      "wall_seconds": 0.08256432199959818
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07320689299999827,
+      "seed_index": 7,
+      "wall_seconds": 0.07349993800016819
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0024605579999956717,
+      "seed_index": 7,
+      "wall_seconds": 0.0025011489997268654
+    },
+    {
+      "family": "hold_suffix_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.086579712999999,
+      "seed_index": 7,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.0884667280006397
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007244169000003353,
+      "seed_index": 7,
+      "wall_seconds": 0.007241118000820279
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.006597267000003626,
+      "seed_index": 7,
+      "wall_seconds": 0.006773445000362699
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.036703545000001725,
+      "seed_index": 7,
+      "wall_seconds": 0.036817592999796034
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.0876480029999982,
+      "seed_index": 7,
+      "wall_seconds": 0.08786443200006033
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.07730800699999918,
+      "seed_index": 7,
+      "wall_seconds": 0.07763367000006838
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.09218890999999729,
+      "seed_index": 7,
+      "wall_seconds": 0.09268046199940727
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07180275099999989,
+      "seed_index": 7,
+      "wall_seconds": 0.07204059300056542
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.07315277000000009,
+      "seed_index": 7,
+      "wall_seconds": 0.07333696100067755
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07884386399999954,
+      "seed_index": 7,
+      "wall_seconds": 0.07987135000075796
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.001542266000001291,
+      "seed_index": 7,
+      "wall_seconds": 0.0015388159990834538
+    },
+    {
+      "family": "hold_suffix_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.0787921139999952,
+      "seed_index": 7,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.07898330199896009
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.006960415999998304,
+      "seed_index": 7,
+      "wall_seconds": 0.006957890000194311
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.005154491999995514,
+      "seed_index": 7,
+      "wall_seconds": 0.005150928998773452
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03661493599999943,
+      "seed_index": 7,
+      "wall_seconds": 0.036741754000104265
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11591424999999589,
+      "seed_index": 7,
+      "wall_seconds": 0.11611024100056966
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08519369900000129,
+      "seed_index": 7,
+      "wall_seconds": 0.08610669599875109
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.0802352529999979,
+      "seed_index": 7,
+      "wall_seconds": 0.08094897100090748
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07856232199999624,
+      "seed_index": 7,
+      "wall_seconds": 0.07922791999953915
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.08167907299999655,
+      "seed_index": 7,
+      "wall_seconds": 0.08189251200019498
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07417344699999973,
+      "seed_index": 7,
+      "wall_seconds": 0.07420168899989221
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0015876080000012394,
+      "seed_index": 7,
+      "wall_seconds": 0.0015843230012251297
+    },
+    {
+      "family": "mixed_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.08361922000000277,
+      "seed_index": 7,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.08473086600133684
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007119658000000584,
+      "seed_index": 7,
+      "wall_seconds": 0.007117130999176879
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.005152473999999074,
+      "seed_index": 7,
+      "wall_seconds": 0.005148684998857789
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03767899099999994,
+      "seed_index": 7,
+      "wall_seconds": 0.037851090000913246
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.10897379600000079,
+      "seed_index": 7,
+      "wall_seconds": 0.10974108200025512
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08121735599999624,
+      "seed_index": 7,
+      "wall_seconds": 0.08189834800032258
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.09395934700000197,
+      "seed_index": 7,
+      "wall_seconds": 0.09426829599942721
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.07466615999999959,
+      "seed_index": 7,
+      "wall_seconds": 0.07466953100083629
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.07932446800000292,
+      "seed_index": 7,
+      "wall_seconds": 0.07957453800008807
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.07526992799999732,
+      "seed_index": 7,
+      "wall_seconds": 0.07576453399997263
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.002227246000003902,
+      "seed_index": 7,
+      "wall_seconds": 0.002257463000205462
+    },
+    {
+      "family": "mixed_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07944878099999642,
+      "seed_index": 7,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.0797546619996865
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.007151649000000759,
+      "seed_index": 7,
+      "wall_seconds": 0.00714966200030176
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.005353960000000768,
+      "seed_index": 7,
+      "wall_seconds": 0.0053506089989241445
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.03677740500000226,
+      "seed_index": 7,
+      "wall_seconds": 0.03687841700048011
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11166485700000095,
+      "seed_index": 7,
+      "wall_seconds": 0.11191188100019644
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.08386855599999876,
+      "seed_index": 7,
+      "wall_seconds": 0.08389391399941815
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.07895955999999416,
+      "seed_index": 7,
+      "wall_seconds": 0.07926667499850737
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.09478508200000135,
+      "seed_index": 7,
+      "wall_seconds": 0.09510803500052134
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.07686012899999639,
+      "seed_index": 7,
+      "wall_seconds": 0.07717349299855414
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.06924414899999931,
+      "seed_index": 7,
+      "wall_seconds": 0.06946243899983529
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0015829690000046526,
+      "seed_index": 7,
+      "wall_seconds": 0.0015788860000611749
+    },
+    {
+      "family": "noise_shift_iid",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.07756158899999832,
+      "seed_index": 7,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.0777018289991247
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "metrics",
+      "process_cpu_seconds": 0.00747632000000209,
+      "seed_index": 7,
+      "wall_seconds": 0.0075454369998624315
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "confirmation_generation",
+      "process_cpu_seconds": 0.007926102999995521,
+      "seed_index": 7,
+      "wall_seconds": 0.007934396000564448
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "shared_three_head_scores_and_certificate",
+      "process_cpu_seconds": 0.04171609100000495,
+      "seed_index": 7,
+      "wall_seconds": 0.04201441500117653
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "raw_serialization",
+      "process_cpu_seconds": 0.11499864199999621,
+      "seed_index": 7,
+      "wall_seconds": 0.11586312299914425
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_float",
+      "process_cpu_seconds": 0.07946259599999905,
+      "seed_index": 7,
+      "wall_seconds": 0.07975378700029978
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_q24",
+      "process_cpu_seconds": 0.08303496200000637,
+      "seed_index": 7,
+      "wall_seconds": 0.08335413499844435
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "learned_margin_hold_q24",
+      "process_cpu_seconds": 0.08348122099999955,
+      "seed_index": 7,
+      "wall_seconds": 0.08414566200008267
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "fixed_centroid",
+      "process_cpu_seconds": 0.08417514700000339,
+      "seed_index": 7,
+      "wall_seconds": 0.08481232000121963
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "always_hold",
+      "process_cpu_seconds": 0.08170696500000219,
+      "seed_index": 7,
+      "wall_seconds": 0.08183781300067494
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "history2_no_gate",
+      "process_cpu_seconds": 0.0015050659999999993,
+      "seed_index": 7,
+      "wall_seconds": 0.0015016899997135624
+    },
+    {
+      "family": "noise_shift_shared",
+      "phase": "memory_or_history_trace",
+      "policy": "oracle_gate",
+      "process_cpu_seconds": 0.08489495800000668,
+      "seed_index": 7,
+      "trace_shared_with_evaluation_target": true,
+      "wall_seconds": 0.08615712700157019
+    }
+  ]
+}

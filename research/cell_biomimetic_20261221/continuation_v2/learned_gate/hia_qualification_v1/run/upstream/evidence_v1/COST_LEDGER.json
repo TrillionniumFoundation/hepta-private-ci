@@ -1,0 +1,68 @@
+{
+  "actual_shared_execution": {
+    "actual_batched_update_pair_python_calls": 147456,
+    "actual_vectorized_history_trace_calls": 48,
+    "certificate_magnitude_scalar_additions": 18874368,
+    "certificate_magnitude_scalar_multiplications": 18874368,
+    "certificate_row_bound_scale_multiplications": 4718592,
+    "confirmation_observation_events": 1572864,
+    "fit_cross_dot_products": 120,
+    "fit_dot_length": 1536,
+    "fit_gram_dot_products": 200,
+    "fit_linear_solves_5_by_5_three_rhs": 8,
+    "fits": 8,
+    "fixed_centroid_setup_scalar_additions": 1008,
+    "fixed_centroid_setup_scalar_multiplications": 1872,
+    "logical_pair_episode_event_updates": 9437184,
+    "native_calls": 0,
+    "score_dot_length": 4,
+    "score_dot_products": 14155776,
+    "score_integer_toward_zero_divisions": 4718592,
+    "score_scalar_additions": 56623104,
+    "score_scalar_multiplications": 56623248,
+    "six_pair_traces_per_family": 288
+  },
+  "clock_scope": {
+    "process_cpu_seconds_same_scope": 36.56352602,
+    "wall_seconds_through_science_and_main_outputs": 37.855308206999325
+  },
+  "counts_not_fully_resolved_as_scalar_ops": [
+    "RNG/generator, standardization/reductions, fit solver internals",
+    "argmax/sort library internals, boolean masks and array copies",
+    "outward nextafter, exact norm-report rational arithmetic",
+    "validation, oracle/provenance/metrics, lossless trace encoding and roundtrip, compression/hash/serialization"
+  ],
+  "future_hia_projection": {
+    "actual_native_calls": 0,
+    "guard_owner_transport_work_not_claimed_measured": true,
+    "initialization": "zero checkpoints constructed directly, 0 native RESET by default; optional two RESET microcommands reported separately",
+    "output_per_call_bytes": 88,
+    "owner_work_projection": "one settlement per input event plus one query/episode; total_work=macro_settlements+2*native_microcommands; assumes the stated future wrapper",
+    "pair_owner_macro": "WRITE expands to optional first WRITE + latest RESET+WRITE; RESET to two RESET; READ two READ",
+    "serial_checkpoint_plus_workspace_plus_output_bytes": 292,
+    "two_register_header_bytes": 128,
+    "two_width1_checkpoint_bytes": 136,
+    "workspace_per_call_bytes": 68
+  },
+  "independent_deployment_costs": "metrics_s*.csv logical_* fields; do not sum overlapping horizons or count shared-fit costs three times",
+  "memory": {
+    "audit_provenance_state_bytes_per_episode_pair_only": 8,
+    "history_actual_online_state_arrays_allocated": false,
+    "largest_explicit_live_array_snapshot_bytes": 22571240,
+    "protected_pair_online_array_bytes_per_episode": 10,
+    "raw_history_online_projected_array_bytes_per_episode": 10,
+    "rss_highwater_after_science_bytes": 86867968,
+    "rss_highwater_at_start_bytes": 35319808,
+    "snapshot_excludes_unobserved_temporaries_and_Python_allocator_overhead": true
+  },
+  "replay": {
+    "compressed_raw_bytes": 38948044,
+    "confirmation_rows_retained": 1572864,
+    "lossless_output_encoding": "all value/valid outputs recover exactly using payload+event-ID; canonical byte hashes in RAW_INDEX",
+    "raw_shards": 384,
+    "training_observations_retained": 12288,
+    "uncompressed_encoded_field_bytes": 99090432
+  },
+  "score_scalar_multiplications_scope": "36 per observation plus 3 Q-bias scale per family; centroid constant setup separately counted",
+  "unit": "source-level operation counts; not measured hardware FLOPs"
+}

@@ -1,0 +1,66 @@
+{
+  "fit_count": 1,
+  "fit_cross_dot_products": 15,
+  "fit_dot_length": 1536,
+  "fit_gram_dot_products": 25,
+  "fit_solve_shape": [
+    5,
+    5,
+    3
+  ],
+  "float_parameter_bytes": 120,
+  "native_eligibility_not_execution": true,
+  "native_full_five_rows_with_explicit_zero_auxiliary_rows_bytes": 100,
+  "native_output_division": "toward-zero once after bias*Q + full sum",
+  "native_parameter_bytes_three_action_rows_only": 60,
+  "pair_norms": {
+    "0-1": {
+      "l1_exact": "133378490748730115/72057594037927936",
+      "l1_float": 1.85099839273742,
+      "l2_float": 1.0144414154710908,
+      "l2_squared_exact": "10686695935354093310933974939300721/10384593717069655257060992658440192"
+    },
+    "0-2": {
+      "l1_exact": "251001319411889933/144115188075855872",
+      "l1_float": 1.741671525139834,
+      "l2_float": 1.0426139032189512,
+      "l2_squared_exact": "22577015417480647389177320971673849/20769187434139310514121985316880384"
+    },
+    "1-2": {
+      "l1_exact": "196715715577990685/144115188075855872",
+      "l1_float": 1.3649894796268678,
+      "l2_float": 0.7370316831117532,
+      "l2_squared_exact": "11282148730147632926981973528189817/20769187434139310514121985316880384"
+    }
+  },
+  "parameter_count": 15,
+  "q24_int64_parameter_bytes": 120,
+  "quantize": "nearest ties-to-even",
+  "rounding_environment_hardware_verified": false,
+  "row_norms": [
+    {
+      "l1_exact": "160075191007270003/144115188075855872",
+      "l1_float": 1.110744767047131,
+      "l2_float": 0.6402303900685848,
+      "l2_squared_exact": "8513185094025559313131407661493161/20769187434139310514121985316880384"
+    },
+    {
+      "l1_exact": "114793857703376381/144115188075855872",
+      "l1_float": 0.7965423994239522,
+      "l2_float": 0.4781411255501887,
+      "l2_squared_exact": "4748229531581220828469760164465977/20769187434139310514121985316880384"
+    },
+    {
+      "l1_exact": "8283279525080047/9007199254740992",
+      "l1_float": 0.919628764815,
+      "l2_float": 0.49793211504838364,
+      "l2_squared_exact": "40229979535198246128186825262035/162259276829213363391578010288128"
+    }
+  ],
+  "sensitivity": "ideal pair contrast changes by <= pair_L1 * ||delta_obs||_inf",
+  "tie_order": [
+    0,
+    1,
+    2
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema": "hepta.learned-memory-gate.protocol.v1",
+  "status": "complete pre-execution specification; no scientific execution until full source freeze and root review",
+  "primary_candidate_id": "learned_q24",
+  "training_seeds": [
+    2026122151,
+    2026122152,
+    2026122153,
+    2026122154,
+    2026122155,
+    2026122156,
+    2026122157,
+    2026122158
+  ],
+  "confirmation_seeds": [
+    2026122171,
+    2026122172,
+    2026122173,
+    2026122174,
+    2026122175,
+    2026122176,
+    2026122177,
+    2026122178
+  ],
+  "generation_gate": "train and confirmation data only after complete source freeze and root review; no data now",
+  "observation_interface": {
+    "policy_inputs": [
+      "obs_q24[4]"
+    ],
+    "forbidden_policy_inputs": [
+      "payload",
+      "memory contents",
+      "history",
+      "time index",
+      "true event",
+      "expected memory",
+      "confirmation labels"
+    ],
+    "action_ids": {
+      "HOLD": 0,
+      "WRITE": 1,
+      "RESET": 2
+    },
+    "tie_order": [
+      "HOLD",
+      "WRITE",
+      "RESET"
+    ],
+    "true_event_source": "declared synthetic latent event; labels exposed only to supervised fitting and evaluator",
+    "observation": "o=A*mu[event]+n*v+epsilon; common measured input is nearest-Q24(o), no clipping",
+    "class_signal": {
+      "HOLD": [
+        -0.75,
+        -0.75
+      ],
+      "WRITE": [
+        0.75,
+        -0.75
+      ],
+      "RESET": [
+        -0.75,
+        0.75
+      ]
+    },
+    "A": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0.5,
+        -0.5
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "nuisance_direction": [
+      1,
+      1,
+      -1,
+      -1
+    ],
+    "training_nuisance": "independent U[-0.5,0.5] per observation",
+    "training_sensor_noise": "four independent U[-0.5,0.5] components",
+    "payload": "independent integer code uniform -2048..2048; value code/2048; consumed only after action selection",
+    "measurement_rounding": "nearest ties-even, no clipping",
+    "causality": "independent row scoring; no future observation, batch standardization or memory state"
+  },
+  "training": {
+    "labelled_observations": 1536,
+    "class_balance": [
+      512,
+      512,
+      512
+    ],
+    "model": "one 4-feature plus bias, 3-output affine ridge fit per training seed",
+    "ridge_alpha": 0.001,
+    "standardization": "training-only mean/std, fold into raw-observation weights and bias",
+    "fits_per_seed": 1,
+    "hyperparameter_search": false,
+    "target": "one-hot synthetic labels, squared-loss ridge, unregularized intercept",
+    "label_availability": "offline supervised training only; no event labels in policy inputs"
+  },
+  "confirmation": {
+    "episodes_per_condition": 64,
+    "event_horizons": [
+      32,
+      128,
+      512
+    ],
+    "families": [
+      "hold_suffix_iid",
+      "hold_suffix_shared",
+      "mixed_iid",
+      "mixed_shared",
+      "noise_shift_iid",
+      "noise_shift_shared"
+    ],
+    "initial_event": "WRITE in latent generator; policies must infer it from observation, no forced oracle warm start",
+    "hold_suffix": "events after index0 all true HOLD",
+    "mixed_probabilities": {
+      "HOLD": 0.7,
+      "WRITE": 0.25,
+      "RESET": 0.05
+    },
+    "shared_nuisance": "one latent nuisance n per episode; per-event sensor noise remains independent",
+    "shifted_distribution": "nuisance U[-1,1], sensor components U[-0.75,0.75]",
+    "prefix_dependence": "horizons share prefixes; statistical independent unit is paired train/confirmation seed",
+    "acquisition": "report all episodes and initial-correct-WRITE diagnostic subgroup separately; subgroup never feeds execution",
+    "noise_shift_event_law": "mixed H=.70,W=.25,R=.05 after index0 WRITE",
+    "seed_pairing": "training_seeds[i] with confirmation_seeds[i]; pair latent draws across families",
+    "horizon_semantics": "N includes initial WRITE; hold suffix T=N-1;32/128/512 nested prefixes",
+    "subgroup_warning": "policy-specific diagnostic denominator, empty=NA; shared nuisance reweighted by acquisition; no cross-policy conditional ranking"
+  },
+  "candidates": [
+    {
+      "id": "learned_float",
+      "kind": "same fitted head on obs_q24/2^24; float64 scores"
+    },
+    {
+      "id": "learned_q24",
+      "kind": "same head quantized nearest-Q24, exact-integer affine shadow; primary"
+    },
+    {
+      "id": "learned_margin_hold_q24",
+      "kind": "same quantized head; gap<=0.125 score units routes to HOLD; fixed heuristic, not event-correctness certificate"
+    },
+    {
+      "id": "fixed_centroid",
+      "kind": "fixed nominal signal centroids; same four measured observations; no fitted parameters"
+    },
+    {
+      "id": "always_hold",
+      "kind": "HOLD regardless of measured observation"
+    },
+    {
+      "id": "history2_no_gate",
+      "kind": "last two payloads updated every event; first output older, latest output newest; no persistent first cue"
+    },
+    {
+      "id": "oracle_gate",
+      "kind": "privileged evaluator-only event truth; upper bound, excluded from equal-information claim"
+    }
+  ],
+  "memory": {
+    "two_independent_registers": true,
+    "WRITE": "first register writes only if empty; latest performs reset then write of current payload",
+    "RESET": "clear both registers and present flags",
+    "HOLD": "preserve both registers",
+    "oracle_target": "first and latest payload since most recent TRUE RESET; zero/invalid if none",
+    "policy_update_signature": "update(selected_action, payload_code, state); never receives latent event or target",
+    "numeric_slots": 2,
+    "internal_gate_features": "none from payload/MEM/history; observation-only classifier",
+    "provenance": "audit event-ID never enters decisions; equal payload does not imply same cue",
+    "validity": "invalid output0 plus separate invalid flag"
+  },
+  "certificate": {
+    "scope": "numerical argmax parity only, not true-event accuracy",
+    "Q": 16777216,
+    "rounding": "nearest-even coefficients; bias_q*Q+full sum then one toward-zero division",
+    "all_competitors": true,
+    "quant_error_per_row": "(sum(abs(xq))+3Q)/(2Q^2)",
+    "float_error_per_row": "outward gamma8*(abs(b)+sum(abs(w*x)))",
+    "strict_test": "every competing class: downward float gap > upward sum of both rows quant+float bounds",
+    "numeric_guard": "nonzero coefficients>=2^-900, binary64; exact products/cancellation on2^-976grid",
+    "environment_assumption": "IEEE nearest/no FTZ/reassociation; hardware fenv not audited",
+    "low_margin": "all samples kept; fixed secondary gap<=1/8 routes HOLD",
+    "norms": "exact-rational row/pair L1/L2-squared; contrast sensitivity L1_pair*delta_inf",
+    "abi": "actual range vs±8Q24, no clipping/rescaling; full3action ABI needs2aux rows; native_calls0"
+  },
+  "costs": [
+    "reference state bytes and two flags",
+    "history cursor metadata",
+    "gate parameters and score dot products",
+    "actual state writes and resets",
+    "fit work and replay bytes",
+    "two width1 HIA checkpoint headers and projected commands separately",
+    "actual native calls=0",
+    "wall/CPU/RSS with stage scope"
+  ],
+  "outcomes": [
+    "gate confusion matrix",
+    "false WRITE and false RESET",
+    "missed WRITE and missed RESET",
+    "retention and initial acquisition",
+    "first/latest payload-variance-normalized MSE",
+    "valid/invalid mismatch",
+    "memory corruption after gate errors",
+    "conditional IID versus shared nuisance results",
+    "length and distribution shift",
+    "Q24 parity and margin certificate coverage"
+  ],
+  "verification": "independent saved modules: Python bigint Q24/exact-IEEE rational bounds; reset-segment memory; normal equations without refit; all metric/cost/hash checks",
+  "constraints": {
+    "scientific_execution_before_root_review": false,
+    "native_calls": 0,
+    "RSI_claim": false,
+    "learned_general_gate_claim": false,
+    "max_git_file_bytes": 480000
+  },
+  "primary_comparison": {
+    "candidate_id": "learned_q24",
+    "baseline_id": "fixed_centroid",
+    "families": [
+      "hold_suffix_iid",
+      "hold_suffix_shared"
+    ],
+    "event_horizon": 512,
+    "aggregation": "equal average of two slot NMSEs in two conditions; all64episodes",
+    "statistical_unit": "8 index-paired training/confirmation seeds",
+    "report": [
+      "8 paired differences",
+      "mean",
+      "SD ddof1",
+      "min",
+      "max",
+      "count negative"
+    ],
+    "direction": "learned minus fixed; negative favors learned",
+    "test_selection": false,
+    "success_threshold": null
+  },
+  "normalization": {
+    "payload_codes_inclusive": [
+      -2048,
+      2048
+    ],
+    "value_scale": 2048,
+    "variance_value_exact": "2049/6144",
+    "variance_code_exact": "1398784",
+    "empirical_variance": false
+  },
+  "baseline_information": {
+    "fixed_centroid": "same4decision inputs plus known nominal generator centroids",
+    "history2_no_gate": "same external input available; ignores signals, shifts2payloads/event; not strongest possible history learner",
+    "oracle_gate": "privileged evaluator truth; not equal-information competitor"
+  },
+  "cost_accounting": {
+    "actual_shared": "onefit/seed, shared scores/family, independent policy state traces",
+    "deployment": "same2memoryslots, not equal parameters/prior/compute",
+    "history": "10B online state projected; actual reference vectorizes trace",
+    "provenance": "audit IDs charged separately, not decision inputs",
+    "native": "actual0; future checkpoints136B/workspace68B/output88B",
+    "initialization": "constructedzero checkpoint default0calls; optional2RESETs separate",
+    "macro_projection": "settlements=inputevents+onequery/episode; work=settlements+2*microcommands",
+    "timing": "staged actual wall/CPU, process RSS highwater; no hardwareFLOP/deployment-speed claim"
+  },
+  "storage": {
+    "observations": 1572864,
+    "shards": 384,
+    "episodes_per_shard": 8,
+    "uncompressed_field_bytes_per_observation": 63,
+    "uncompressed_field_bytes": 99090432,
+    "encoding": "payload/provenance retained; value/valid losslessly restored with producer canonical byte hashes",
+    "negative_low_margin_retained": true,
+    "max_file_bytes": 480000
+  },
+  "limitations": [
+    "finite supervised synthetic4D gate; no RSI/general semantic gate claim",
+    "same input does not mean same prior/compute",
+    "no confirmation tuning/regeneration",
+    "shared nuisance marginally dependent; pooled errors do not justify iid retention formula"
+  ]
+}

@@ -1,0 +1,460 @@
+"""Finite HIA qualification capsule. No training, rebuilding, retries or network.
+Reuse exact source/build bytes, snapshot pinned existing cloud data, run three
+independent stages, retain complete source/log/input/partial-output evidence.
+"""
+import base64,hashlib,io,json,os,pathlib,resource,signal,stat,subprocess
+import sys,tarfile,time,traceback,zipfile
+PAYLOAD_ZIP_B64="__EMBED_PAYLOAD_ZIP_BASE64__"
+PAYLOAD_ZIP_SHA256="316e2a31f6c12ad69b9fa960feeb4f0362a445eef4e7a9272121480db3e2b234"
+PAYLOAD_ZIP_BYTES=59511
+PAYLOAD_MANIFEST_SHA256="b35630a44dea9f74a00d78b20da6f3c46e870c9a28f8d1be450c0e2f0cbfb80d"
+PAYLOAD_TOTAL_BYTES=188414
+QUALIFICATION_FREEZE="4fdbbb2b34e1902e84822637f49d905e086f6f416755187bccc5d39fcf8829ef"
+UPSTREAM_ROOT=pathlib.Path("/content/hepta_jobs/49867612-9f47-4753-984e-59ed42e7958a/work/learned_gate_capsule_run_v1")
+UPSTREAM_SOURCE_FREEZE="3ac75e5a5e873aa8111add481b5109f971f120fdaf1a88d20b48e4e4c66b7c5e"
+UPSTREAM_EVIDENCE_MANIFEST="472b4f4bf3ef9919918840d3d5ea703144eca15e5940a62f46b96f5f939ef414"
+UPSTREAM_VERIFICATION="f8550492382901a0ece229ea05be967e2d9772b573874b92f9c85f6370e4e014"
+UPSTREAM_CAPSULE_RESULT="343e7163ea144e7c36a25f8afed8bf028163ed5373c336eaf440025bf298d46a"
+LIBRARY_SHA256="c8635ebdb6339ee380c46cce1d9aaabe6cb3391d7a8f17ea5f25135168f9c730"
+SCIENCE_BUDGET_SECONDS=180
+ARTIFACT_CAP_BYTES=128*1024*1024
+ARTIFACT_NAME="learned-gate-hia-evidence.tar.gz"
+INTENDED_PROVIDER={"service":"hepta-runtime Colab","account":"qiqian",
+ "provision_key":"hepta-cell-8250-gate-proof-cpu-20261221-v1",
+ "endpoint_expected":"m-s-euw4b4-2apqei2w5h6ma",
+ "kernel_expected":"3ff9f7b6-8776-41e1-a8f1-e7091bc8eb06",
+ "attested_by_driver":False,"actual_provider_evidence":"outer hepta-runtime receipt"}
+
+def digest_bytes(data):return hashlib.sha256(data).hexdigest()
+def digest_file(path):
+    h=hashlib.sha256()
+    with pathlib.Path(path).open("rb") as f:
+        for block in iter(lambda:f.read(1024*1024),b""):h.update(block)
+    return h.hexdigest()
+def dump(path,value):
+    path=pathlib.Path(path)
+    data=json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False)+"\n"
+    tmp=path.with_name(path.name+".writing")
+    with tmp.open("x",encoding="utf-8") as f:
+        f.write(data);f.flush();os.fsync(f.fileno())
+    os.replace(tmp,path)
+def regular_relative(name):
+    p=pathlib.PurePosixPath(name)
+    return bool(name) and "\\" not in name and "\0" not in name and not p.is_absolute() and ".." not in p.parts and "." not in p.parts and p.as_posix()==name
+def rss_bytes(u):return int(u.ru_maxrss*(1 if sys.platform=="darwin" else 1024))
+def usage_record(u):
+    return {"user_cpu_seconds":u.ru_utime,"system_cpu_seconds":u.ru_stime,
+      "total_cpu_seconds":u.ru_utime+u.ru_stime,"peak_rss_bytes":rss_bytes(u),
+      "minor_faults":u.ru_minflt,"major_faults":u.ru_majflt,
+      "voluntary_context_switches":u.ru_nvcsw,"involuntary_context_switches":u.ru_nivcsw}
+def event(log,kind,**fields):
+    record={"event":kind,"utc_unix_seconds":time.time(),**fields}
+    line=json.dumps(record,sort_keys=True)
+    with log.open("a",encoding="utf-8") as f:f.write(line+"\n");f.flush()
+    print(line,flush=True)
+
+def install_payload(run):
+    data=base64.b64decode(PAYLOAD_ZIP_B64,validate=True)
+    if len(data)!=PAYLOAD_ZIP_BYTES or digest_bytes(data)!=PAYLOAD_ZIP_SHA256:raise ValueError("payload ZIP pin")
+    (run/"INPUT_PAYLOAD.zip").write_bytes(data)
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        entries=z.infolist();names=[m.filename for m in entries]
+        if len(names)!=22 or len(set(names))!=22 or sum(m.file_size for m in entries)!=PAYLOAD_TOTAL_BYTES:raise ValueError("payload count/size")
+        for m in entries:
+            kind=stat.S_IFMT((m.external_attr>>16)&0xffff)
+            if not regular_relative(m.filename) or m.is_dir() or kind not in (0,stat.S_IFREG) or m.flag_bits&1 or m.file_size>=480000 or m.compress_type!=zipfile.ZIP_DEFLATED:raise ValueError("unsafe ZIP member")
+        raw=z.read("PAYLOAD_MANIFEST.json")
+        if digest_bytes(raw)!=PAYLOAD_MANIFEST_SHA256:raise ValueError("payload manifest pin")
+        cfg=json.loads(raw);pins=cfg["files"]
+        if len(pins)!=21 or len({p["path"] for p in pins})!=21 or {p["path"] for p in pins}|{"PAYLOAD_MANIFEST.json"}!=set(names):raise ValueError("payload exact set")
+        for p in pins:
+            raw=z.read(p["path"])
+            if len(raw)!=p["bytes"] or digest_bytes(raw)!=p["sha256"]:raise ValueError("payload member pin")
+        raw=z.read("source/FROZEN_QUALIFICATION.json")
+        if len(raw)!=2936 or digest_bytes(raw)!=QUALIFICATION_FREEZE:raise ValueError("qualification freeze")
+        q=json.loads(raw)
+        expected={"source/"+p["path"] for p in q["files"]}|{"source/FROZEN_QUALIFICATION.json"}
+        if len(q["files"])!=7 or {p["path"] for p in pins if p["path"].startswith("source/")}!=expected:raise ValueError("eight unchanged source files")
+        for p in q["files"]:
+            raw=z.read("source/"+p["path"])
+            if len(raw)!=p["bytes"] or digest_bytes(raw)!=p["sha256"]:raise ValueError("qualification pin")
+        for m in entries:
+            path=run/m.filename;path.parent.mkdir(parents=True,exist_ok=True)
+            with path.open("xb") as f:f.write(z.read(m.filename))
+    return cfg
+
+def check_payload(run,cfg):
+    pins=[*cfg["files"],{"path":"PAYLOAD_MANIFEST.json","bytes":3829,"sha256":PAYLOAD_MANIFEST_SHA256}]
+    expected={p["path"] for p in pins};bad=[]
+    for p in pins:
+        file=run/p["path"]
+        if not file.is_file() or file.is_symlink() or file.stat().st_size!=p["bytes"] or digest_file(file)!=p["sha256"]:bad.append(p["path"])
+    actual=set()
+    for name in ("source","build"):
+        root=run/name
+        if root.is_dir():actual.update(p.relative_to(run).as_posix() for p in root.rglob("*") if p.is_file())
+    if (run/"PAYLOAD_MANIFEST.json").is_file():actual.add("PAYLOAD_MANIFEST.json")
+    return {"status":"UNCHANGED" if not bad and actual==expected else "CHANGED",
+      "mismatched_members":bad,"unexpected_files":sorted(actual-expected),
+      "missing_files":sorted(expected-actual),"checked_files":22}
+
+
+def original_metadata(relative,pin):
+    if not regular_relative(relative):raise ValueError("unsafe original path")
+    p=UPSTREAM_ROOT/relative
+    if not p.is_file() or p.is_symlink() or p.stat().st_size>=480000:raise ValueError("missing retained cloud original: "+relative)
+    raw=p.read_bytes()
+    if digest_bytes(raw)!=pin:raise ValueError("retained cloud original pin: "+relative)
+    return raw
+
+def snapshot_upstream(run,log):
+    if not UPSTREAM_ROOT.is_dir() or UPSTREAM_ROOT.is_symlink():raise FileNotFoundError("original cloud data absent; never regenerate")
+    sf=original_metadata("source/FROZEN_SOURCE.json",UPSTREAM_SOURCE_FREEZE)
+    mf=original_metadata("evidence_v1/MANIFEST.json",UPSTREAM_EVIDENCE_MANIFEST)
+    vf=original_metadata("verification_v1/VERIFICATION.json",UPSTREAM_VERIFICATION)
+    cr=original_metadata("CAPSULE_RESULT.json",UPSTREAM_CAPSULE_RESULT)
+    v=json.loads(vf)
+    if v.get("status")!="PASS_SAVED_DATA_VERIFICATION" or v.get("source_freeze_sha256")!=UPSTREAM_SOURCE_FREEZE or v.get("evidence_manifest_sha256")!=UPSTREAM_EVIDENCE_MANIFEST:raise ValueError("original verification binding")
+    sp=json.loads(sf)["files"];mp=json.loads(mf)["files"]
+    if len(sp)!=19 or len(mp)!=416:raise ValueError("complete source and data manifests required")
+    pins=[]
+    for base,items in (("source",sp),("evidence_v1",mp)):
+        for p in items:
+            if not regular_relative(p["path"]):raise ValueError("unsafe original member")
+            pins.append({"path":base+"/"+p["path"],"bytes":p["bytes"],"sha256":p["sha256"]})
+    for name,raw,pin in (("source/FROZEN_SOURCE.json",sf,UPSTREAM_SOURCE_FREEZE),
+        ("evidence_v1/MANIFEST.json",mf,UPSTREAM_EVIDENCE_MANIFEST),
+        ("verification_v1/VERIFICATION.json",vf,UPSTREAM_VERIFICATION),
+        ("CAPSULE_RESULT.json",cr,UPSTREAM_CAPSULE_RESULT)):
+        pins.append({"path":name,"bytes":len(raw),"sha256":pin})
+    if len(pins)!=439 or len({p["path"] for p in pins})!=439:raise ValueError("original complete set")
+    destination=run/"upstream";destination.mkdir()
+    dump(run/"UPSTREAM_PINS.json",{"original_cloud_root":str(UPSTREAM_ROOT),"files":pins,
+        "copy_only":True,"data_regenerated":False,"original_fit_repeated":False})
+    total=0
+    for p in pins:
+        if type(p["bytes"]) is not int or not 0<=p["bytes"]<480000:raise ValueError("bounded original member")
+        original=UPSTREAM_ROOT/p["path"]
+        if not original.is_file() or original.is_symlink():raise ValueError("missing original member: "+p["path"])
+        raw=original.read_bytes()
+        target=destination/p["path"];target.parent.mkdir(parents=True,exist_ok=True)
+        with target.open("xb") as f:f.write(raw)
+        if len(raw)!=p["bytes"] or digest_bytes(raw)!=p["sha256"]:raise ValueError("changed original preserved: "+p["path"])
+        total+=len(raw)
+    event(log,"upstream_snapshot_admitted",copied_files=len(pins),copied_bytes=total)
+    return {"root":str(destination),"original_root":str(UPSTREAM_ROOT),"copied_files":439,"copied_bytes":total,
+        "source_freeze_sha256":UPSTREAM_SOURCE_FREEZE,"evidence_manifest_sha256":UPSTREAM_EVIDENCE_MANIFEST,
+        "verification_sha256":UPSTREAM_VERIFICATION,"data_regenerated":False}
+
+def check_snapshot(run):
+    path=run/"UPSTREAM_PINS.json"
+    if not path.is_file():return {"status":"NOT_INSTALLED","checked_files":0}
+    pins=json.loads(path.read_text())["files"];root=run/"upstream";bad=[]
+    expected={p["path"] for p in pins}
+    for p in pins:
+        f=root/p["path"]
+        if not f.is_file() or f.is_symlink() or f.stat().st_size!=p["bytes"] or digest_file(f)!=p["sha256"]:bad.append(p["path"])
+    actual={p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()} if root.is_dir() else set()
+    return {"status":"UNCHANGED" if not bad and actual==expected else "CHANGED","checked_files":len(pins),
+        "mismatched_members":bad,"unexpected_files":sorted(actual-expected),"missing_files":sorted(expected-actual)}
+
+
+def child_environment():
+    allowed=("PATH","LANG","LC_ALL","LC_CTYPE","TZ","LD_LIBRARY_PATH","VIRTUAL_ENV","CONDA_PREFIX","TMPDIR")
+    env={key:os.environ[key] for key in allowed if key in os.environ}
+    env.update(OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1",PYTHONDONTWRITEBYTECODE="1",
+               PYTHONUNBUFFERED="1",PYTHONIOENCODING="utf-8")
+    return env
+def terminate_and_reap(proc):
+    try:os.killpg(proc.pid,signal.SIGTERM)
+    except ProcessLookupError:pass
+    deadline=time.monotonic()+5
+    while True:
+        found,status,usage=os.wait4(proc.pid,os.WNOHANG)
+        if found:
+            proc.returncode=os.waitstatus_to_exitcode(status)
+            return status,usage
+        if time.monotonic()>=deadline:
+            try:os.killpg(proc.pid,signal.SIGKILL)
+            except ProcessLookupError:pass
+        time.sleep(.1)
+def run_child(name,argv,cwd,run,deadline,log,records):
+    stdout=run/(name+".stdout.txt");stderr=run/(name+".stderr.txt")
+    record={"stage":name,"argv":argv,"cwd":str(cwd),"stdout":stdout.name,"stderr":stderr.name,
+            "attempts":0,"status":"NOT_STARTED","returncode":None}
+    records.append(record)
+    if time.monotonic()>=deadline:
+        stdout.touch();stderr.touch();record["status"]="SKIPPED_SHARED_BUDGET_EXHAUSTED"
+        return record
+    start=time.monotonic();proc=None;term_at=None;timed_out=False
+    try:
+        with stdout.open("xb") as out,stderr.open("xb") as err:
+            proc=subprocess.Popen(argv,cwd=str(cwd),env=child_environment(),
+                                  stdout=out,stderr=err,start_new_session=True)
+            record.update(attempts=1,pid=proc.pid,status="RUNNING")
+            event(log,"stage_started",stage=name,pid=proc.pid,remaining_seconds=deadline-time.monotonic())
+            last_notice=start
+            while True:
+                found,status,usage=os.wait4(proc.pid,os.WNOHANG)
+                if found:
+                    proc.returncode=os.waitstatus_to_exitcode(status)
+                    break
+                now=time.monotonic()
+                if now>=deadline and term_at is None:
+                    timed_out=True;term_at=now
+                    try:os.killpg(proc.pid,signal.SIGTERM)
+                    except ProcessLookupError:pass
+                    event(log,"stage_deadline_sigterm",stage=name)
+                if term_at is not None and now-term_at>=5:
+                    try:os.killpg(proc.pid,signal.SIGKILL)
+                    except ProcessLookupError:pass
+                if now-last_notice>=15:
+                    event(log,"stage_running",stage=name,elapsed_seconds=now-start,
+                          remaining_seconds=max(0,deadline-now))
+                    last_notice=now
+                time.sleep(.1)
+        record.update(status="TIMED_OUT" if timed_out else ("SUCCEEDED" if proc.returncode==0 else "FAILED"),
+                      returncode=proc.returncode,wall_seconds=time.monotonic()-start,
+                      wait4_status=status,resource_usage=usage_record(usage))
+    except BaseException as exc:
+        record.update(status="INTERRUPTED" if proc else "LAUNCH_FAILED",
+                      exception_type=type(exc).__name__,exception=str(exc))
+        if proc is not None and proc.returncode is None:
+            status,usage=terminate_and_reap(proc)
+            record.update(returncode=proc.returncode,wait4_status=status,resource_usage=usage_record(usage))
+        record["wall_seconds"]=time.monotonic()-start
+        raise
+    event(log,"stage_finished",stage=name,status=record["status"],
+          returncode=record["returncode"],wall_seconds=record["wall_seconds"],
+          cpu_seconds=record["resource_usage"]["total_cpu_seconds"])
+    return record
+
+def skip_stage(run,records,name,reason):
+    for suffix in ("stdout","stderr"):(run/(name+"."+suffix+".txt")).touch(exist_ok=False)
+    records.append({"stage":name,"attempts":0,"status":"SKIPPED","returncode":None,"reason":reason,
+      "stdout":name+".stdout.txt","stderr":name+".stderr.txt"})
+
+def execute_pipeline(run,publish,result,records,log,start):
+    if os.name!="posix" or not hasattr(os,"wait4"):raise RuntimeError("POSIX wait4 required")
+    payload=install_payload(run);source=run/"source"
+    result["payload_before"]=check_payload(run,payload)
+    if result["payload_before"]["status"]!="UNCHANGED":raise ValueError("source/build admission")
+    result["upstream_origin"]=snapshot_upstream(run,log)
+    result["upstream_pins_sha256"]=digest_file(run/"UPSTREAM_PINS.json")
+    result["upstream_before"]=check_snapshot(run)
+    if result["upstream_before"]["status"]!="UNCHANGED":raise ValueError("complete copied input snapshot")
+    result["source_input_preparation_wall_seconds"]=time.monotonic()-start
+    event(log,"capsule_admitted",qualification_files=8,build_files=13,upstream_files=439)
+    begin=time.monotonic();deadline=begin+SCIENCE_BUDGET_SECONDS
+    try:
+        first=run_child("stage_0",[sys.executable,str(source/"prepare_inputs.py"),
+            "--reviewed-freeze",QUALIFICATION_FREEZE,"--run",str(run/"upstream"),
+            "--out",str(run/"inputs_v1")],source,run,deadline,log,records)
+        p=run/"inputs_v1/PREPARATION_RESULT.json"
+        prepared=json.loads(p.read_text()) if p.is_file() else {}
+        if first["status"]!="SUCCEEDED" or prepared.get("status")!="PASS_PINNED_INPUTS_AND_REFERENCE_ONLY" or prepared.get("rows_written")!=1536 or prepared.get("qualification_source_freeze_sha256")!=QUALIFICATION_FREEZE:
+            skip_stage(run,records,"stage_1","preparation failed or incomplete; native never retried")
+            skip_stage(run,records,"stage_2","native stage did not run")
+            result["status"]="FAILED_OR_INCOMPLETE_PREPARATION";return
+        input_pin=digest_file(run/"inputs_v1/MANIFEST.json")
+        result["input_manifest_sha256"]=input_pin
+        second=run_child("stage_1",[sys.executable,str(source/"run_native.py"),
+            "--reviewed-freeze",QUALIFICATION_FREEZE,"--inputs",str(run/"inputs_v1"),
+            "--input-manifest-sha256",input_pin,"--build",str(run/"build"),
+            "--out",str(run/"native_v1")],source,run,deadline,log,records)
+        p=run/"native_v1/NATIVE_RESULT.json"
+        native=json.loads(p.read_text()) if p.is_file() else {}
+        if second["status"]!="SUCCEEDED" or native.get("status")!="PASS_NATIVE_FIXED_OBSERVATIONS_VERIFICATION_PENDING" or native.get("actual_native_calls")!=1536 or native.get("library_sha256")!=LIBRARY_SHA256:
+            skip_stage(run,records,"stage_2","native failed or incomplete; preserve every original trace")
+            result["status"]="FAILED_OR_INCOMPLETE_NATIVE";return
+        native_pin=digest_file(run/"native_v1/MANIFEST.json")
+        result["native_manifest_sha256"]=native_pin
+        third=run_child("stage_2",[sys.executable,str(source/"verify_native_saved.py"),
+            "--reviewed-freeze",QUALIFICATION_FREEZE,"--run",str(run/"upstream"),
+            "--native",str(run/"native_v1"),"--native-manifest-sha256",native_pin,
+            "--input-manifest-sha256",input_pin,"--build",str(run/"build"),
+            "--out",str(run/"verification_v1")],source,run,deadline,log,records)
+        p=run/"verification_v1/VERIFICATION.json"
+        verified=json.loads(p.read_text()) if p.is_file() else {}
+        if (third["status"]=="SUCCEEDED" and verified.get("status")=="PASS_SAVED_NATIVE_QUALIFICATION"
+            and verified.get("qualification_source_freeze_sha256")==QUALIFICATION_FREEZE
+            and verified.get("original_observations_checked")==1536
+            and verified.get("actual_native_calls_by_this_verifier")==0 and verified.get("new_fits")==0):
+            result["status"]="SUCCEEDED_FIXED_HIA_AND_SAVED_VERIFICATION"
+        else:result["status"]="FAILED_OR_INCOMPLETE_SAVED_VERIFICATION"
+    finally:result["shared_scientific_wall_seconds"]=time.monotonic()-begin
+
+
+def native_observations(run,records):
+    stage=next((r for r in records if r["stage"]=="stage_1"),None)
+    before={};after={};bad=[]
+    for path in sorted((run/"native_v1").glob("trace_s*_*.jsonl")):
+        for number,line in enumerate(path.read_text(encoding="utf-8",errors="replace").splitlines(),1):
+            try:
+                row=json.loads(line);call=row["call"]
+                if type(call) is not int or not 1<=call<=1536:raise ValueError("call range")
+                table=before if row["event"]=="before" else after if row["event"]=="after" else None
+                if table is None or call in table:raise ValueError("trace phase/duplicate")
+                table[call]=row["id"]
+            except Exception as exc:bad.append({"path":path.name,"line":number,"error":str(exc)})
+    if any(c not in before or before[c]!=identity for c,identity in after.items()):bad.append({"error":"after without matching before"})
+    attempted=bool(stage and stage.get("attempts"))
+    if not attempted and (before or after):bad.append({"error":"unexpected trace without native stage"})
+    lower=len(after);upper=1536 if bad else len(before)
+    if not attempted and not bad:lower=upper=0
+    p=run/"native_v1/NATIVE_RESULT.json"
+    reported=json.loads(p.read_text()) if p.is_file() else None
+    return {"durable_before_records":len(before),"durable_after_records":len(after),
+      "trace_errors":bad,"native_call_count_interval":[lower,upper],
+      "exact_observed_native_calls":lower if lower==upper and not bad else None,
+      "unresolved_native_call_upper_bound":upper-lower,
+      "producer_original_result":reported,"automatic_retry":False,
+      "count_scope":"a complete after proves return; durable before without after remains possibly executed",
+      "qualification_scope":"1536 normal-domain fixed observations; no new dedicated rejection or rejection-zero-write validation"}
+
+def complete_observations(run,result,records,start,driver_cpu):
+    for name in ("stage_0","stage_1","stage_2"):
+        if not any(r["stage"]==name for r in records):skip_stage(run,records,name,"earlier setup/stage exception")
+    if (run/"source").is_dir():
+        with zipfile.ZipFile(io.BytesIO(base64.b64decode(PAYLOAD_ZIP_B64,validate=True))) as z:
+            cfg=json.loads(z.read("PAYLOAD_MANIFEST.json"))
+        result["payload_after"]=check_payload(run,cfg)
+        result["source_unmodified"]=result["payload_after"]["status"]=="UNCHANGED"
+        if not result["source_unmodified"]:result["status"]="FAILED_SOURCE_OR_BUILD_INTEGRITY"
+    if "upstream_pins_sha256" in result and digest_file(run/"UPSTREAM_PINS.json")!=result["upstream_pins_sha256"]:
+        raise ValueError("snapshot admission pins changed")
+    result["upstream_after"]=check_snapshot(run)
+    if result["upstream_after"]["status"]=="CHANGED":result["status"]="FAILED_ORIGINAL_INPUT_INTEGRITY"
+    observed=native_observations(run,records)
+    result["native_call_observations"]=observed
+    result["actual_HIA_native_calls"]=observed["exact_observed_native_calls"]
+    if not result.get("source_unmodified",False):result["actual_HIA_native_calls"]=None
+    if result["status"]=="SUCCEEDED_FIXED_HIA_AND_SAVED_VERIFICATION" and (result["actual_HIA_native_calls"]!=1536 or observed["trace_errors"]):
+        result["status"]="FAILED_NATIVE_OBSERVATION_CONSISTENCY"
+    usages=[r["resource_usage"] for r in records if "resource_usage" in r]
+    attempted=[r for r in records if r["attempts"]]
+    all_known=len(usages)==len(attempted);known_cpu=sum(u["total_cpu_seconds"] for u in usages)
+    result["timing"]={"source_input_preparation_wall_seconds":result.get("source_input_preparation_wall_seconds"),
+      "shared_scientific_wall_seconds":result.get("shared_scientific_wall_seconds"),
+      "children_total_cpu_seconds":known_cpu if all_known else None,
+      "children_known_cpu_seconds_sum":known_cpu,"all_attempted_children_have_wait4_usage":all_known,
+      "children_peak_rss_bytes_max_not_sum":max((u["peak_rss_bytes"] for u in usages),default=None) if all_known else None,
+      "driver_cpu_seconds_before_archive":time.process_time()-driver_cpu,
+      "driver_peak_rss_bytes_before_archive":rss_bytes(resource.getrusage(resource.RUSAGE_SELF)),
+      "prearchive_wall_seconds":time.monotonic()-start,
+      "rss_scope":"exact per-child wait4 highwater; max is not simultaneous whole-system RSS",
+      "driver_rss_scope":"executing Python process-lifetime highwater, possibly including earlier runtime allocations"}
+
+
+def collect_members(run):
+    members=[]
+    for p in sorted(run.rglob("*")):
+        if p.is_symlink():raise ValueError("unexpected output symlink: "+str(p.relative_to(run)))
+        if p.is_file():
+            name=p.relative_to(run).as_posix()
+            if not regular_relative(name):raise ValueError("unsafe output member")
+            members.append({"path":name,"bytes":p.stat().st_size,"sha256":digest_file(p)})
+    return members
+def archive_outputs(run,publish):
+    start=time.monotonic();cpu=time.process_time();members=collect_members(run)
+    inner=run/"ARCHIVE_MEMBERS.json"
+    dump(inner,{"schema":"hepta.learned_gate_hia.archive_members.v1",
+      "scope":"every original run member; excludes only this manifest itself",
+      "members":members,"data_regenerated":False,"fits_repeated":False})
+    expected={x["path"]:x for x in members}
+    expected[inner.name]={"path":inner.name,"bytes":inner.stat().st_size,"sha256":digest_file(inner)}
+    artifact=publish/ARTIFACT_NAME;partial=publish/(ARTIFACT_NAME+".partial")
+    if artifact.exists() or partial.exists():raise FileExistsError("create-only archive")
+    with partial.open("xb") as raw:
+        with tarfile.open(fileobj=raw,mode="w:gz",compresslevel=6) as tar:
+            for name in sorted(expected):
+                path=run/name;info=tar.gettarinfo(str(path),arcname="run/"+name)
+                info.uid=info.gid=0;info.uname=info.gname=""
+                with path.open("rb") as f:tar.addfile(info,f)
+        raw.flush();os.fsync(raw.fileno())
+    rows=[];mismatches=[]
+    with tarfile.open(partial,"r:gz") as tar:
+        for member in tar:
+            if not member.isfile() or not member.name.startswith("run/"):
+                raise ValueError("unexpected archive member")
+            name=member.name[4:]
+            if name not in expected:raise ValueError("unlisted archive member")
+            f=tar.extractfile(member);h=hashlib.sha256();size=0
+            for block in iter(lambda:f.read(1024*1024),b""):h.update(block);size+=len(block)
+            row={"path":member.name,"bytes":size,"sha256":h.hexdigest()};rows.append(row)
+            if size!=expected[name]["bytes"] or row["sha256"]!=expected[name]["sha256"]:
+                mismatches.append(member.name)
+    if len(rows)!=len(expected) or len({x["path"] for x in rows})!=len(expected):
+        raise ValueError("archive member count")
+    os.replace(partial,artifact);pin=digest_file(artifact)
+    external=publish/"ARCHIVE_MANIFEST.json"
+    dump(external,{"schema":"hepta.learned_gate_hia.complete_archive_manifest.v1",
+      "artifact":artifact.name,"artifact_bytes":artifact.stat().st_size,"artifact_sha256":pin,
+      "members":rows,"inventory_mismatches":mismatches,
+      "scope":"all actual tar members including inner manifest; external avoids self-reference"})
+    return {"artifact":artifact.name,"absolute_path":str(artifact),
+      "bytes":artifact.stat().st_size,"sha256":pin,"members":len(rows),
+      "archive_manifest":external.name,"archive_manifest_sha256":digest_file(external),
+      "inner_manifest_sha256":digest_file(inner),"inventory_mismatches":mismatches,
+      "within_artifact_cap":artifact.stat().st_size<=ARTIFACT_CAP_BYTES,
+      "archive_wall_seconds":time.monotonic()-start,
+      "archive_driver_cpu_seconds":time.process_time()-cpu,"archive_excludes_itself":True}
+
+
+def main():
+    publish=pathlib.Path.cwd().resolve();run=publish/"learned_gate_hia_capsule_run_v1"
+    if run.exists():raise FileExistsError("create-only capsule; no resume/retry")
+    if any((publish/n).exists() for n in (ARTIFACT_NAME,ARTIFACT_NAME+".partial","CAPSULE_RESULT.json","ARCHIVE_MANIFEST.json")):
+        raise FileExistsError("preserve previous fixed artifact")
+    run.mkdir();log=run/"WRAPPER_EVENTS.jsonl"
+    start=time.monotonic();driver_cpu=time.process_time();records=[]
+    result={"schema":"hepta.learned_gate_hia.capsule.v1","status":"PREPARING",
+      "payload_zip_sha256":PAYLOAD_ZIP_SHA256,"qualification_freeze_sha256":QUALIFICATION_FREEZE,
+      "intended_provider":INTENDED_PROVIDER,"original_cwd":str(publish),"work_dir":str(run),
+      "original_cloud_data_root":str(UPSTREAM_ROOT),"scientific_budget_seconds_shared":SCIENCE_BUDGET_SECONDS,
+      "actual_HIA_native_calls":None,"source_unmodified":None,"scientific_stages":records,
+      "new_fits":0,"new_builds":0,"new_random_data":False,"automatic_retry":False,
+      "driver_source_identity":"outer frozen capsule manifest and submission digest; no notebook __file__ inference",
+      "qualification_limits":["1536 fixed valid-domain input cases, not population accuracy evidence",
+        "no new dedicated rejection cases or rejection-output-zero-write validation",
+        "historical generic-kernel rejection qualification is separate evidence",
+        "no MEM or owner state integration in this slice"]}
+    dump(run/"REVIEW_SCOPE.json",{"source_unchanged":True,"root_and_arch_static_review":"reported PASS before capsule preparation",
+      "fixed_cases":1536,"new_dedicated_rejection_cases":0,
+      "unexpected_rejection":"complete original after is retained, then FAIL; no new zero-write-validation claim",
+      "old_generic_kernel_rejection_evidence":"separate previously qualified record, not rerun here"})
+    event(log,"capsule_started",science_budget_seconds=SCIENCE_BUDGET_SECONDS)
+    try:execute_pipeline(run,publish,result,records,log,start)
+    except BaseException as exc:
+        result.update(status="FAILED_OR_INCOMPLETE_CAPSULE",exception_type=type(exc).__name__,exception=str(exc))
+        (run/"WRAPPER_EXCEPTION.txt").write_text(traceback.format_exc(),encoding="utf-8")
+        event(log,"capsule_exception",exception_type=type(exc).__name__,exception=str(exc))
+    finally:
+        try:complete_observations(run,result,records,start,driver_cpu)
+        except BaseException as exc:
+            result["final_observation_error"]=repr(exc);result["status"]="FAILED_OR_INCOMPLETE_FINAL_OBSERVATION"
+        event(log,"science_sealed",status=result["status"],actual_native_calls=result["actual_HIA_native_calls"])
+        result["archive_accounting"]="sealed before packing; complete actual members, archive clocks and hash in original cwd final receipt"
+        dump(run/"CAPSULE_RESULT.json",result)
+        archive=None;archive_error=None
+        try:archive=archive_outputs(run,publish)
+        except BaseException as exc:
+            archive_error={"type":type(exc).__name__,"message":str(exc),"traceback":traceback.format_exc(),
+              "raw_run_directory_preserved":str(run)}
+        final=dict(result);final["scientific_status"]=result["status"]
+        final["archive"]=archive;final["archive_error"]=archive_error
+        final["timing"]=dict(result.get("timing",{}))
+        final["timing"].update(capsule_wall_seconds_to_final_receipt=time.monotonic()-start,
+            driver_cpu_seconds_to_final_receipt=time.process_time()-driver_cpu,
+            driver_peak_rss_bytes=rss_bytes(resource.getrusage(resource.RUSAGE_SELF)))
+        if archive_error or (archive and (archive["inventory_mismatches"] or not archive["within_artifact_cap"])):
+            final["status"]="FAILED_OR_INCOMPLETE_ARCHIVE"
+        dump(publish/"CAPSULE_RESULT.json",final)
+        print(json.dumps({"capsule_status":final["status"],"scientific_status":final["scientific_status"],
+            "actual_HIA_native_calls":final["actual_HIA_native_calls"],"artifact":archive,
+            "timing":final["timing"],"archive_error":archive_error},sort_keys=True),flush=True)
+    return 0 if final["status"]=="SUCCEEDED_FIXED_HIA_AND_SAVED_VERIFICATION" else 1
+
+if __name__=="__main__":
+    code=main()
+    if code:raise SystemExit(code)
