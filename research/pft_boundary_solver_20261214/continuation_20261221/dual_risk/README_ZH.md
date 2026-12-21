@@ -28,6 +28,7 @@
 |实际模型与独立复算|[冻结执行器](fresh64/run_actual.py)、[公共数据清单](fresh64/actual_v1/PUBLIC_ARTIFACTS.json)、[独立复核说明](fresh64/INDEPENDENT_ACTUAL_REVIEW_ZH.md)|实际安装、全词表NLL/KL/top1、父状态恢复与成本已记录；新面板质量未通过。|
 |覆盖几何|[覆盖与边界信息](COVERAGE_AND_BOUNDARY_INFORMATION_ZH.md)、[fresh64只读诊断](fresh64/coverage_diagnostic_v1/README_ZH.md)|保存F32矩阵的精确秩由112升到128，旧零风险方向不能得到统一的新面板风险倍数保证；不排除正风险或小NLL编辑。|
 |联合低风险预算|[切面下界证明](JOINT_COVERAGE_RISK_BOUND_PROOF_ZH.md)、[数值结果](joint_coverage_risk_bound_local_v1/RESULTS.json)、[独立复算](joint_coverage_risk_bound_local_v1/INDEPENDENT_REVIEW_ZH.md)|原路径门下的联合风险下界F64诊断为7.1136209874；保护容差修正后7.1135902142，明显高于两个预算之和0.00005。没有新候选拟合；直接NLL可行性仍开放。|
+|联合风险严格分离|[有理下界证明](EXACT_JOINT_MARGIN_BOUND_PROOF_ZH.md)、[整数验证结果](exact_joint_margin_bound/run_v1/RESULTS_V2.json)、[独立整数复核](EXACT_JOINT_MARGIN_INDEPENDENT_REVIEW_ZH.md)|计入保护容差后，严格证明联合风险大于19/5000=0.0038，超过十进制总预算的76倍。只使用保存F32常量的实数仿射模型、整数和Fraction；未判定完整F32 GEMM可达集或直接NLL门。|
 |直接能力约束|[精确NLL／KL表达与下一问题](EXACT_CAPABILITY_RISK_NEXT_PROBLEM_ZH.md)|保留原路径、保护、旧风险与原能量，直接约束已暴露64行mean ΔNLL；给出凸性、KKT及完整共享softmax/HVP。44个冻结真标签行仍有非零损失与导数贡献。|
 |HIA原生功能|[范围与证明](native/PROOF_AND_SCOPE_ZH.md)、[实际原生调用结果](native/qualification.json)|二维有界整数风险谓词完成27882次原生/oracle一致检查；包含保守量化接入，尚无完整浮点概率求解器或训练器。|
 |Hepta Neuron分解接口|[共享softmax分解](DECENTRALIZED_SHARED_SOFTMAX_PROOF_ZH.md)、[接口约束](NATIVE_COUPLED_ADAPTER_CONTRACT.json)、[分片结果](decentralized_coupling_local_v1/RESULTS.json)|18组逻辑分片比较、3次HVP差分检查通过；共享分母、HVP均值和全局风险预算不可省略。尚无此耦合问题的物理去中心化训练收益。|
@@ -59,7 +60,15 @@ python -B fresh64/verify_actual_results.py \
 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 python -B diagnose_fresh_coverage.py \
   --actual fresh64/actual_v1 --seal fresh64/SEALED_MANIFEST.json \
   --candidates fresh64/data/CANDIDATES.npz --output replay/fresh_coverage
+
+python -B exact_joint_margin_bound/verify_witness.py \
+  --parent fresh64/actual_v1/PARENT_STATISTICS.npz \
+  --seal fresh64/SEALED_MANIFEST.json \
+  --witness exact_joint_margin_bound/run_v1/WITNESS.json \
+  --output replay/exact_joint_margin.json
 ```
+
+最后一条命令仅用Python标准库，以整数和有理数验证既有见证；无需NumPy、Torch或模型权重。见证生成、六组精确测试和两种独立整数复核的身份均保存在 [MANIFEST.json](exact_joint_margin_bound/MANIFEST.json)。它不重新选择候选或生成新的数值见证。
 
 再重放已暴露缓存上的数值研究；这些命令不提供新的质量验收：
 
