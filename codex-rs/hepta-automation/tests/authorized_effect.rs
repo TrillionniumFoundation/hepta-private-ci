@@ -1340,3 +1340,172 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
 
 #[path = "authorized_effect/live_admission.rs"]
 mod live_admission;
+
+#[tokio::test]
+async fn indeterminate_absence_reconciliation_allows_only_new_fence_after_cold_open() {
+    use pretty_assertions::assert_eq;
+
+    let fixture = Fixture::new();
+    let (store, owner, effect, expected) = prepared_effect_store(&fixture).await;
+    let (authority, signed, _authority_dir) =
+        final_use(expected.clone(), "indeterminate-then-absent");
+    let mut driver =
+        RecordingDriver::receipt(AuthorizedEffectOutcome::Indeterminate, b"initial-unknown");
+    let first = store
+        .execute_authorized_taskflow_effect(
+            &authority,
+            &mut driver,
+            &effect,
+            EFFECT_PAYLOAD,
+            &owner,
+            &signed,
+            &expected,
+            "authorized-effect-dispatch",
+            /*now_ms*/ 30,
+        )
+        .await
+        .expect("record the original uncertain provider contact");
+    assert_eq!(
+        first.observation,
+        Some(TaskFlowStepObservation::Indeterminate)
+    );
+    assert_eq!(driver.calls, 1);
+    store.close().await;
+
+    let reopened = AutomationStore::open(&fixture.layout)
+        .await
+        .expect("cold open with unresolved provider evidence");
+    let before_absence = reopened
+        .taskflow_run(&effect.run_id)
+        .await
+        .expect("read the original uncertain run")
+        .expect("uncertain run");
+    assert_eq!(before_absence.state, TaskFlowRunState::Indeterminate);
+    let next_owner = TaskFlowFence::new(
+        owner.owner_agent_id.clone(),
+        "authorized-effect-next-owner",
+        /*owner_epoch*/ 2,
+        /*generation*/ 2,
+        "authorized-effect-next-fence",
+    )
+    .expect("next owner fence");
+    assert!(matches!(
+        reopened
+            .claim_taskflow_run(
+                &effect.run_id,
+                &next_owner,
+                /*now_ms*/ 31,
+                /*lease_duration_ms*/ 1_000,
+            )
+            .await,
+        Err(TaskFlowError::Conflict(_))
+    ));
+    assert_eq!(
+        reopened
+            .taskflow_run(&effect.run_id)
+            .await
+            .expect("unknown remains unchanged"),
+        Some(before_absence)
+    );
+    let proof = Sha256Digest::for_bytes(b"registered provider owner proved exact identity absent");
+    assert_eq!(
+        reopened
+            .recover_authorized_taskflow_effect(
+                &effect.run_id,
+                &effect.step_id,
+                effect.attempt,
+                &owner,
+                AuthorizedEffectRecovery::ProvenAbsent {
+                    proof_digest: proof.clone(),
+                },
+                /*observed_at_ms*/ 32,
+            )
+            .await
+            .expect("record owner absence and durably requeue"),
+        AuthorizedEffectRecoveryResult::ProvenAbsent
+    );
+    let settled = reopened
+        .read_settled_authorized_taskflow_effect_absence(
+            &effect.run_id,
+            &effect.step_id,
+            effect.attempt,
+        )
+        .await
+        .expect("read settled immutable evidence")
+        .expect("settled absence");
+    assert_eq!(
+        settled.observation,
+        Some(TaskFlowStepObservation::Indeterminate)
+    );
+    assert_eq!(
+        settled.final_outcome,
+        Some(TaskFlowReconcileOutcome::Cancelled)
+    );
+    assert_eq!(settled.receipt_digest.as_ref(), Some(&proof));
+    assert_eq!(settled.fence, owner);
+    let queued = reopened
+        .taskflow_run(&effect.run_id)
+        .await
+        .expect("read requeued run")
+        .expect("requeued run");
+    assert_eq!(queued.state, TaskFlowRunState::Queued);
+    assert_eq!(queued.generation, None);
+    assert_eq!(queued.lease_expires_at_ms, None);
+    assert_eq!(driver.calls, 1);
+    reopened.close().await;
+
+    let cold = AutomationStore::open(&fixture.layout)
+        .await
+        .expect("cold open after the durable absence transition");
+    assert_eq!(
+        cold.taskflow_run(&effect.run_id)
+            .await
+            .expect("absence requeue survives restart"),
+        Some(queued.clone())
+    );
+    assert!(matches!(
+        cold.claim_taskflow_run(
+            &effect.run_id,
+            &owner,
+            /*now_ms*/ 33,
+            /*lease_duration_ms*/ 1_000,
+        )
+        .await,
+        Err(TaskFlowError::StaleFence)
+    ));
+    assert_eq!(
+        cold.taskflow_run(&effect.run_id)
+            .await
+            .expect("the old fence cannot change the queued run"),
+        Some(queued)
+    );
+    let claimed = cold
+        .claim_taskflow_run(
+            &effect.run_id,
+            &next_owner,
+            /*now_ms*/ 34,
+            /*lease_duration_ms*/ 1_000,
+        )
+        .await
+        .expect("claim consumes the effective reconciled observation");
+    assert_eq!(claimed.generation, Some(next_owner.generation));
+    assert_eq!(claimed.owner_epoch, Some(next_owner.owner_epoch));
+    assert_eq!(
+        cold.read_settled_authorized_taskflow_effect_absence(
+            &effect.run_id,
+            &effect.step_id,
+            effect.attempt,
+        )
+        .await
+        .expect("new ownership preserves the original settled attempt"),
+        Some(settled)
+    );
+    assert!(
+        cold.pending_authorized_taskflow_effects(/*limit*/ 8)
+            .await
+            .expect("absence is no longer pending")
+            .is_empty()
+    );
+    assert_eq!(driver.calls, 1);
+    cold.close().await;
+}
