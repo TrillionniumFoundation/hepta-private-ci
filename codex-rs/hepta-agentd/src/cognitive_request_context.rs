@@ -132,9 +132,9 @@ impl MemoryRetrievalRequestV1 {
             (
                 approval.incarnation,
                 approval.publication_sequence,
-                approval.record_digest,
-                approval.chain_digest,
-                approval.observation_digest,
+                approval.record_digest.to_string(),
+                approval.chain_digest.to_string(),
+                approval.observation_digest.to_string(),
             ),
         ))
         .map_err(|error| error.to_string())?;
