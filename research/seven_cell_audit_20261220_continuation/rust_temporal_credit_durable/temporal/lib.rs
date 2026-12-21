@@ -17,3 +17,10 @@ mod source_fixture;
 #[cfg(test)]
 #[path = "material_tests.rs"]
 mod tests;
+
+mod completion;
+mod completion_wire;
+mod error_wire;
+pub use completion::ScalarCreditCompletionV1;
+#[cfg(test)]
+mod completion_tests;
