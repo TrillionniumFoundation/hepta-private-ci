@@ -18,10 +18,12 @@ import same_domain_obligations as SD
 import crash_fixture_policy as fixtures
 
 SUPPORTING = (
+    "codex-core", "codex-extension-api",
     "codex-hepta-agent-protocol", "codex-hepta-cognitive-types",
     "codex-hepta-contracts", "codex-hepta-infer-core",
     "codex-hepta-learning-ledger", E.PACKAGE, I.PACKAGE,
 )
+NATIVE_SUPPORTING = ("codex-core",)
 CAPSULES = {
     "agentd": ("qualification_agentd_original_ids.json",
                "5eac4d1c201885c0b7d8c62bb62eef1fd133955ebfcfc2c92dbde96bd469dd67"),
@@ -250,6 +252,33 @@ def additional_default_packages(run, repo, config, env, dependencies, owner_comm
                                  depends=(*dependencies, current), check=checked))
     return results
 
+def additional_native_packages(run, repo, config, env, dependencies, owner_command, junit_result, packages=None):
+    """Retain and execute each additional owner's complete native inventory."""
+    import tomllib
+    env = {**env, "CARGO_TARGET_DIR": run.summary["cargo_targets"]["native"]}
+    junit = Path(tomllib.loads(config.read_text())["store"]["dir"]) / "local/junit.xml"
+    results = []
+    for package in (NATIVE_SUPPORTING if packages is None else packages):
+        C.require(package in NATIVE_SUPPORTING, "unknown additional native owner: " + package)
+        label = "native-" + package + "-complete-support"
+        current = capture_stage(run, repo, package, True, config, env, dependencies, label)
+        if junit.exists():
+            C.put(run.output / "reports" / (label + "-previous.xml"), junit.read_bytes())
+            junit.unlink()
+        command = owner_command(package, True, config)
+        command.extend(["--test-threads", "2"])
+        def checked(item, current_stage=current, stage_label=label):
+            saved = run.output / "reports" / (stage_label + ".xml")
+            C.put(saved, junit.read_bytes())
+            exact = verify_execution(current_stage, saved)
+            result = junit_result(saved, Path(item["stderr"]))
+            result["exact_execution"] = exact
+            return result
+        results.append(run.stage(label, command, cwd=repo / "codex-rs", env=env,
+                                 depends=(*dependencies, current), check=checked))
+    return results
+
+
 def check_selection(stage, selection):
     compiled = stage["result"]["compiled_test_ids"]
     previous = selection.get("compiled_test_ids")
@@ -460,6 +489,11 @@ def supporting_packages(owners):
               'Evidence and Eval retain their original default parent protocols')
     C.require(A.PACKAGE in packages, 'Artifacts must retain its current complete two-mode owner')
     return tuple(package for package in SUPPORTING if package not in packages)
+
+
+def supporting_native_packages(owners):
+    packages = {row["package"] for row in owners}
+    return tuple(package for package in NATIVE_SUPPORTING if package not in packages)
 
 
 def capture_existing_stage(run, repo, package, native, config, inventory, dependencies, label):

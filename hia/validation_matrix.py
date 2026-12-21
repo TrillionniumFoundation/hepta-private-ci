@@ -145,6 +145,11 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
                 name = "default-" + package + "-complete-support"
                 names.append(name + "-compiled-custody")
                 cases[name] = {"package": package, "mode": "default", "complete_support": True}
+        if "native" in modes:
+            for package in qualification.supporting_native_packages(data["owners"]):
+                name = "native-" + package + "-complete-support"
+                names.append(name + "-compiled-custody")
+                cases[name] = {"package": package, "mode": "native", "complete_support": True}
         for selected in modes:
             for package in packages:
                 prefix = selected + "-" + package

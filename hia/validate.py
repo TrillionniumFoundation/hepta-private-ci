@@ -875,6 +875,14 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                 if "unified_diff" in owner["modules"]:
                     deps += (admitted,)
                 owner_tests(run, repo, [owner], True, config, env, deps, runtime_support)
+            if complete_consumers:
+                deps = (source, source_retained, obligations, rust, build, configured,
+                        claims["native"], admitted)
+                env = native_env if prepare["status"] == "passed" else {**base,
+                      "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
+                qualification.additional_native_packages(run, repo, config, env, deps,
+                    owner_command, junit_result,
+                    packages=qualification.supporting_native_packages(owners))
         def unchanged(_):
             require(sha(Path(__file__)) == run.summary["driver"]["sha256"],
                     "validation driver changed during execution")

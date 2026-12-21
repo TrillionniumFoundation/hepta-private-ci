@@ -348,6 +348,33 @@ class MatrixTests(unittest.TestCase):
                               complete_consumers=True)
         self.assertEqual(self.summaries, summaries)
 
+    def test_current_complete_matrix_covers_core_both_modes_and_sdk_default(self):
+        data = validate.manifest(REPO)
+        owners = {row["package"] for row in data["owners"]}
+        self.assertTrue({"codex-api", "codex-hepta-context-compiler"} <= owners)
+        plans = {mode: matrix.plan(data, mode, True, complete_consumers=True)
+                 for mode in ("all", *matrix.MODES)}
+        expected = {("codex-core", "default"), ("codex-core", "native"),
+                    ("codex-extension-api", "default")}
+        for mode, plan in plans.items():
+            with self.subTest(mode=mode):
+                covered = {(row["package"], row["mode"]) for row in plan["junit"].values()}
+                self.assertLessEqual({row for row in expected if row[1] in plan["consumer_modes"]}, covered)
+                self.assertNotIn(("codex-extension-api", "native"), covered)
+                for name, row in plan["junit"].items():
+                    if row.get("complete_support"):
+                        self.assertIn(name + "-compiled-custody", plan["stages"])
+                self.assertEqual(len(plan["stages"]), len(set(plan["stages"])))
+        self.assertEqual(set(plans["all"]["stages"]),
+                         set(plans["default"]["stages"]) | set(plans["native"]["stages"]))
+        future = [*data["owners"], {"package": "codex-core", "modules": []}]
+        self.assertNotIn("codex-core", matrix.qualification.supporting_packages(future))
+        self.assertNotIn("codex-core", matrix.qualification.supporting_native_packages(future))
+        import tomllib
+        sdk = tomllib.loads((REPO / "codex-rs/ext/extension-api/Cargo.toml").read_text())
+        self.assertNotIn("hia-native", sdk.get("features", {}))
+        self.assertTrue((REPO / "codex-rs/ext/extension-api/tests").is_dir())
+
     def test_current_manifest_modes_cover_the_same_union_and_archive_is_explicit(self):
         data = validate.manifest(REPO)
         plans = {mode: matrix.plan(data, mode, True) for mode in ("all", *matrix.MODES)}

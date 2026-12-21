@@ -6,6 +6,8 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from consumer_manifest import select_consumers
@@ -108,6 +110,100 @@ class ConsumerRouteTests(unittest.TestCase):
         path.write_text(self.files["domain"].replace("optional=true", "optional=false"))
         with self.assertRaisesRegex(ValueError, "optional"):
             self.select()
+
+
+class SupportingNativeConsumerTests(unittest.TestCase):
+    """Exercise routing and result admission; these fixtures do not execute Rust."""
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="hia-native-support-test-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.config = self.root / "nextest.toml"
+        self.config.write_text('[store]\ndir=' + json.dumps(str(self.root / "junit")) + '\n')
+        self.junit = self.root / "junit/local/junit.xml"
+        self.junit.parent.mkdir(parents=True)
+        self.ids = [["codex-core", "first"], ["codex-core", "second"]]
+
+    def invoke(self, label, body, *, compiled="passed", policy="passed", returncode=0):
+        output = self.root / label
+        output.mkdir()
+        run = validate.Run(output)
+        inventory = output / "inventory.json"
+        inventory.write_text(json.dumps(self.ids))
+        custody = validate.qualification.C
+        captured = {"name": "native-codex-core-complete-support-compiled-custody",
+                    "status": compiled,
+                    "result": {"inventory": custody.identity(inventory),
+                               "configuration": custody.identity(self.config),
+                               "compiled_test_ids": self.ids, "preserved": {}}}
+        prior = b"prior attempt JUnit must never qualify the new command"
+        self.junit.write_bytes(prior)
+        calls = []
+        def command(argv, **kwargs):
+            calls.append((argv, kwargs))
+            self.assertFalse(self.junit.exists())
+            self.junit.write_text(body)
+            kwargs["stderr"].write(b"2 passed, 0 skipped\n")
+            return SimpleNamespace(returncode=returncode)
+        environment = {"CARGO_TARGET_DIR": "wrong-default", "CODEX_HIA_NATIVE_LIB_DIR": "/native-fixture"}
+        dependencies = ({"name": "policy-admission", "status": policy},)
+        with patch.object(validate.qualification, "capture_stage", return_value=captured) as capture, \
+             patch.object(custody, "verify_preserved", return_value={"fixture_only": True}), \
+             patch.object(validate.subprocess, "run", side_effect=command):
+            result = validate.qualification.additional_native_packages(
+                run, self.root, self.config, environment, dependencies,
+                validate.owner_command, validate.junit_result)
+        self.assertEqual(capture.call_args.args[2:5], ("codex-core", True, self.config))
+        self.assertEqual(capture.call_args.args[5]["CARGO_TARGET_DIR"], run.summary["cargo_targets"]["native"])
+        self.assertEqual(environment["CARGO_TARGET_DIR"], "wrong-default")
+        self.assertEqual((output / "reports/native-codex-core-complete-support-previous.xml").read_bytes(), prior)
+        for argv, kwargs in calls:
+            self.assertEqual(argv[:4], ["just", "test", "-p", "codex-core"])
+            for flag, value in (("--features", "codex-core/hia-native"), ("--run-ignored", "all"),
+                                ("--no-tests", "fail"), ("--retries", "0"), ("--test-threads", "2")):
+                self.assertEqual(argv[argv.index(flag) + 1], value)
+            self.assertEqual(kwargs["env"]["CARGO_TARGET_DIR"], run.summary["cargo_targets"]["native"])
+            self.assertEqual(kwargs["env"]["CODEX_HIA_NATIVE_LIB_DIR"], "/native-fixture")
+        return result[0], calls
+
+    def xml(self, cases):
+        return '<testsuites><testsuite tests="' + str(len(cases)) + '">' + ''.join(cases) + '</testsuite></testsuites>'
+
+    def test_native_command_requires_full_compiled_identity_union(self):
+        cases = ['<testcase classname="codex-core" name="first"/>',
+                 '<testcase classname="codex-core" name="second"/>']
+        result, calls = self.invoke("complete", self.xml(cases))
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(len(calls), 1)
+        for name, changed in (("missing", cases[:1]), ("duplicate", [cases[0], cases[0]]),
+                              ("unknown", [cases[0], cases[1].replace("second", "other")]),
+                              ("skipped", [cases[0], '<testcase classname="codex-core" name="second"><skipped/></testcase>']),
+                              ("failed", [cases[0], '<testcase classname="codex-core" name="second"><failure/></testcase>'])):
+            with self.subTest(name=name):
+                rejected, calls = self.invoke(name, self.xml(changed))
+                self.assertEqual(rejected["status"], "failed")
+                self.assertEqual(len(calls), 1)
+        rejected, _ = self.invoke("exit-failure", self.xml(cases), returncode=1)
+        self.assertEqual(rejected["status"], "failed")
+
+    def test_failed_compilation_or_native_policy_blocks_execution(self):
+        for label, compiled, policy in (("compile", "failed", "passed"),
+                                         ("policy", "passed", "failed")):
+            with self.subTest(label=label):
+                result, calls = self.invoke(label, "unused", compiled=compiled, policy=policy)
+                self.assertEqual(result["status"], "blocked")
+                self.assertFalse(calls)
+
+    def test_sdk_cannot_be_sent_to_a_nonexistent_native_feature(self):
+        output = self.root / "sdk"
+        output.mkdir()
+        run = validate.Run(output)
+        with patch.object(validate.qualification, "capture_stage") as capture, \
+             self.assertRaisesRegex(ValueError, "unknown additional native owner"):
+            validate.qualification.additional_native_packages(
+                run, self.root, self.config, {}, (), validate.owner_command,
+                validate.junit_result, packages=("codex-extension-api",))
+        capture.assert_not_called()
 
 
 class CodexCliFixtureTests(unittest.TestCase):
