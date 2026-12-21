@@ -82,21 +82,36 @@ impl AgentdIntelligenceInvocationProviderV1 for SourceObserver {
         envelope.locale.push_str("-changed");
         assert!(
             objective
-                .require_exact_inputs(identity, &envelope, objective.profile(), objective.context())
+                .require_exact_inputs(
+                    identity,
+                    &envelope,
+                    objective.profile(),
+                    objective.context()
+                )
                 .is_err()
         );
         let mut profile = objective.profile().clone();
         profile.maximum_source_age_micros -= 1;
         assert!(
             objective
-                .require_exact_inputs(identity, objective.envelope(), &profile, objective.context())
+                .require_exact_inputs(
+                    identity,
+                    objective.envelope(),
+                    &profile,
+                    objective.context()
+                )
                 .is_err()
         );
         let mut context = objective.context().clone();
         context.now_unix_micros += 1;
         assert!(
             objective
-                .require_exact_inputs(identity, objective.envelope(), objective.profile(), &context)
+                .require_exact_inputs(
+                    identity,
+                    objective.envelope(),
+                    objective.profile(),
+                    &context
+                )
                 .is_err()
         );
         let mut other_owner = identity.clone();
@@ -112,14 +127,17 @@ impl AgentdIntelligenceInvocationProviderV1 for SourceObserver {
                 .is_err()
         );
 
-        self.observations.lock().expect("observations").push(ObservedHandoff {
-            owner: objective.owner().clone(),
-            record: objective.record().clone(),
-            publication: objective.publication().clone(),
-            envelope: objective.envelope().clone(),
-            profile: objective.profile().clone(),
-            context: objective.context().clone(),
-        });
+        self.observations
+            .lock()
+            .expect("observations")
+            .push(ObservedHandoff {
+                owner: objective.owner().clone(),
+                record: objective.record().clone(),
+                publication: objective.publication().clone(),
+                envelope: objective.envelope().clone(),
+                profile: objective.profile().clone(),
+                context: objective.context().clone(),
+            });
         Err(AgentdError::Invalid(STOP_BEFORE_OTHER_OWNERS.to_string()))
     }
 }
@@ -142,7 +160,9 @@ async fn signed_objective_handoff_keeps_exact_inputs_retry_and_pre_owner_rejecti
     let observer = Arc::new(SourceObserver::default());
     // No authority file is fabricated. The observer must return before the
     // runner accesses it or invokes any of the remaining owner algorithms.
-    let unavailable_authority = identity.home_root.join("unconfigured-intelligence-authority.json");
+    let unavailable_authority = identity
+        .home_root
+        .join("unconfigured-intelligence-authority.json");
     let runner = AgentdIntelligenceProductRunnerV1::new(
         unavailable_authority.clone(),
         IntelligenceAuthorityVerifierV1 {
@@ -151,8 +171,20 @@ async fn signed_objective_handoff_keeps_exact_inputs_retry_and_pre_owner_rejecti
         },
     )
     .unwrap();
-    assert!(fixture.state.intelligence_product.set(Arc::new(runner)).is_ok());
-    assert!(fixture.state.intelligence_invocation.set(observer.clone()).is_ok());
+    assert!(
+        fixture
+            .state
+            .intelligence_product
+            .set(Arc::new(runner))
+            .is_ok()
+    );
+    assert!(
+        fixture
+            .state
+            .intelligence_invocation
+            .set(observer.clone())
+            .is_ok()
+    );
     let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
     let valid = request(&fixture, 1, &["read"]);
     let expected_envelope =
@@ -160,7 +192,10 @@ async fn signed_objective_handoff_keeps_exact_inputs_retry_and_pre_owner_rejecti
     let expected_profile = decode_admission_profile_json_v1(&profile_json()).unwrap();
 
     let first_start = now_ms().unwrap() * 1_000;
-    let error = client.objective_start(valid.clone()).await.expect_err("other owners unavailable");
+    let error = client
+        .objective_start(valid.clone())
+        .await
+        .expect_err("other owners unavailable");
     let first_end = now_ms().unwrap() * 1_000;
     assert!(error.to_string().contains(STOP_BEFORE_OTHER_OWNERS));
     let first = observer.observations.lock().unwrap()[0].clone();
@@ -171,13 +206,22 @@ async fn signed_objective_handoff_keeps_exact_inputs_retry_and_pre_owner_rejecti
     assert_eq!(&first.record, durable.record());
     assert_eq!(first.publication.record_digest, durable.record_digest());
     assert_eq!(first.publication.chain_digest, durable.chain_digest());
-    assert_eq!(first.publication.disposition, RunStartAppendDisposition::Appended);
+    assert_eq!(
+        first.publication.disposition,
+        RunStartAppendDisposition::Appended
+    );
     assert!((first_start..=first_end).contains(&first.context.now_unix_micros));
-    assert_ne!(first.context.now_unix_micros, first.record.admission.observed_at_unix_micros);
+    assert_ne!(
+        first.context.now_unix_micros,
+        first.record.admission.observed_at_unix_micros
+    );
 
     tokio::time::sleep(Duration::from_millis(2)).await;
     let retry_start = now_ms().unwrap() * 1_000;
-    let error = client.objective_start(valid.clone()).await.expect_err("still no other owners");
+    let error = client
+        .objective_start(valid.clone())
+        .await
+        .expect_err("still no other owners");
     let retry_end = now_ms().unwrap() * 1_000;
     assert!(error.to_string().contains(STOP_BEFORE_OTHER_OWNERS));
     let retry = observer.observations.lock().unwrap()[1].clone();
@@ -209,10 +253,16 @@ async fn signed_objective_handoff_keeps_exact_inputs_retry_and_pre_owner_rejecti
     sign_request(&fixture, &mut expired);
     assert!(client.objective_start(expired).await.is_err());
     fixture.trust(/*revoked*/ true);
-    assert!(client.objective_start(request(&fixture, 5, &["read"])).await.is_err());
+    assert!(
+        client
+            .objective_start(request(&fixture, 5, &["read"]))
+            .await
+            .is_err()
+    );
     assert_eq!(observer.observations.lock().unwrap().len(), 2);
     assert_eq!(owner.get(&id("run.capture.1")).unwrap(), Some(durable));
-    assert_eq!(fixture.state.runs.lock().unwrap().active_run_count(), 0);
+    let run_state = fixture.state.run_state_snapshot("run.capture.1").unwrap();
+    assert_eq!(run_state.active_run_count, 0);
     assert!(!unavailable_authority.exists());
     cancellation.cancel();
     task.await.unwrap().unwrap();
@@ -351,8 +401,20 @@ async fn signed_state_rejects_substituted_objective_inputs_before_owner_work() {
         },
     )
     .unwrap();
-    assert!(fixture.state.intelligence_product.set(Arc::new(runner)).is_ok());
-    assert!(fixture.state.intelligence_invocation.set(provider.clone()).is_ok());
+    assert!(
+        fixture
+            .state
+            .intelligence_product
+            .set(Arc::new(runner))
+            .is_ok()
+    );
+    assert!(
+        fixture
+            .state
+            .intelligence_invocation
+            .set(provider.clone())
+            .is_ok()
+    );
     let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
 
     for (index, replacement) in cases.into_iter().enumerate() {
@@ -388,9 +450,9 @@ async fn signed_state_rejects_substituted_objective_inputs_before_owner_work() {
             .expect("the signed source was durably published before provider invocation");
         assert_eq!(observed.record().snapshot.run_id, run_id);
         {
-            let runs = fixture.state.runs.lock().unwrap();
-            assert_eq!(runs.active_run_count(), 0);
-            assert!(runs.run(run_id.as_str()).is_none());
+            let run_state = fixture.state.run_state_snapshot(run_id.as_str()).unwrap();
+            assert_eq!(run_state.active_run_count, 0);
+            assert!(!run_state.contains_run);
         }
         assert!(!unavailable_authority.exists());
     }

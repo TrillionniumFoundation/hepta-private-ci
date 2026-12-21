@@ -30,6 +30,10 @@ use crate::RuntimeComposition;
 #[path = "state_control.rs"]
 mod control;
 
+#[cfg(test)]
+#[path = "state_test_support.rs"]
+mod test_support;
+
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
     pub(crate) intelligence_product:
