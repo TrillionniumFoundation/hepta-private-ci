@@ -1262,7 +1262,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "Pure restart claim plan after original journal read and exact Duration backoff with nanosecond carry and overflow. Journal, clock, serialization, publication and recovery remain with the existing owner.",
+      "production_entry": "Pure restart claim plan after original journal read and exact Duration backoff with nanosecond carry and overflow, shared by the Matrix companion restart schedule. Matrix calls backoff only for attempts 1..=3 at 250ms: shift caps 7 and 16 both yield 0/1/2, and 250/500/1000ms remain below its unchanged 30s cap. Attempt/window state commits only after successful calculation; native calculation errors stop automatic retries through the existing degraded-state path. Journal, clock, serialization, publication and recovery remain with the existing owner.",
       "consumer_packages": [
         {
           "package": "codex-hepta-supervisor",

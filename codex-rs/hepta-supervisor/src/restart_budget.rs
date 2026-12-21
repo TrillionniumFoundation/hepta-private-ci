@@ -158,12 +158,12 @@ pub(crate) fn recover_restart_budget(
 }
 
 #[cfg(feature = "hia-native")]
-fn backoff_for(attempt: u32, base: Duration) -> Result<Duration, RestartBudgetError> {
+pub(crate) fn backoff_for(attempt: u32, base: Duration) -> Result<Duration, RestartBudgetError> {
     calculation::backoff(attempt, base)
 }
 
 #[cfg(not(feature = "hia-native"))]
-fn backoff_for(attempt: u32, base: Duration) -> Result<Duration, RestartBudgetError> {
+pub(crate) fn backoff_for(attempt: u32, base: Duration) -> Result<Duration, RestartBudgetError> {
     if attempt == 0 {
         return Ok(Duration::ZERO);
     }
