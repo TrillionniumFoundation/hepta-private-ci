@@ -5,7 +5,7 @@
 ## 固定来源与完整清单
 
 - main：`dd25ea192c1be82044066706d38d894f74865ee6`；tree：`7dbed7e359f00a64af682449c248624fe734c2d7`。
-- 根及全部 23 个一级目录均重新递归读取，全部 `truncated=false`。完整机器清单为本目录的 `main_inventory.json`。
+- 根及全部 23 个一级目录均重新递归读取，全部 `truncated=false`。完整机器清单保存在本目录 `repository_observation.json.gz` 解压后的 `main_inventory.json` 字段。
 - 14,307 个路径，包括 12,636 blobs、1,671 trees；逻辑大小 176,528,579 bytes；6,918 Rust 文件、239 Cargo.toml、0 .hepta/.hia。
 - 当前研究工作区 Cargo.toml 有 190 个显式成员，其中 52 个名称含 hepta；该数字与既有 main 报告一致。没有用文件数量替代语义完成度。
 - #8660 固定 head：`c11481263abbf48c01b4b5ae5c928df5b2810f0b`，分支 `research/ndu-completion-control-20261219-ec2b`。相对上述 main 为 ahead 226 / behind 10，merge base `a7c6c37848ffaddba8f4addd808c4a97945b3975`。比较接口只给有限文件窗口，不代表完整改动清单。
@@ -14,9 +14,9 @@
 - #8679 已合并到 completion 研究线，merge commit `da3f05d402d6946f52cc1aab73c442e5a0a50633`，不是 main。
 - HIA product #8733 首次 API 读取 head 为 `fc610a229202cd7f1e33146ef9c4c2af95250c8b`、open/draft、mergeable_state blocked；本轮稍后完整 refs 读取其分支又前进至 `4fe21d2b97134904548da4c2fa271dcf477c457e`。未把首次 PR 状态自动继承为新 head 的验证状态，不能沿用早前 ec0748d4 的最新状态。
 - main 的 required checks 为 `CI required` 与 `Architecture required`。
-- 另以保持 TLS 验证的 Git `ls-remote --heads` 完整读取 5,833 个远端分支名称、5,808 个唯一 head、25 个额外同 head 别名；名称含 hia 的 371、含 ndu 的 491。`remote_heads.tsv` 和 `remote_heads_summary.json` 保存原始清单与统计。它不代表已审阅所有 head 的独有内容。
+- 另以保持 TLS 验证的 Git `ls-remote --heads` 完整读取 5,833 个远端分支名称、5,808 个唯一 head、25 个额外同 head 别名；名称含 hia 的 371、含 ndu 的 491。同一压缩原件的 `remote_heads_tsv` 和 `remote_heads_summary.json` 字段保存原始清单与统计。它不代表已审阅所有 head 的独有内容。
 
-研究树完整列表分别保存为 `pr8660_research_tree.json`（2,203 条）与 `pr8583_experiments_tree.json`（566 条）。主线及研究树的完整结构读取不是逐行语义审核全部历史分支。
+研究树完整列表保存在同一压缩原件的 `pr8660_research_tree.json`（2,203 条）与 `pr8583_experiments_tree.json`（566 条）字段。主线及研究树的完整结构读取不是逐行语义审核全部历史分支。
 
 ## 任务相关源码事实
 
@@ -69,7 +69,7 @@
 
 随后已逐段读审 `frozen_generator.py` 和 `linear_actor.py`，并在 train 前两条（seed 1103）执行一次独立有限路径/全坐标导数检查。固定被审源码 SHA256：frozen_generator `1c013d4acff9b264255ca790c2ee1a6ca0b7c24d2b731778502409c23c5f7e2b`；linear_actor `24182d21bd64614252b035e427d6d99b370f7dc5c3785f57b35f59be8dc3c621`。
 
-独立单样本循环重建 640 个终端叶子，token 无差异，image 最大差 2.220446049250313e−16，静态路径概率最大差 3.3306690738754696e−16；直接 terminal-law 求和与 Bellman 值差 2.220446049250313e−16。全部 291 个参数的中央差分最大绝对误差为 1.7217306400030274e−10。只读 train、0 次训练或更新、未读 validation/test，前后源码身份一致。检查源为 `independent_low_cost_review.py`，结果为 `independent_low_cost_review_v2.json`。首次检查在所有断言通过后的最终 JSON 输出因 NumPy int64 不能序列化而退出；只补显式 int 转换后完成第二次检查，没有改被审源码或删断言。
+独立单样本循环重建 640 个终端叶子，token 无差异，image 最大差 2.220446049250313e−16，静态路径概率最大差 3.3306690738754696e−16；直接 terminal-law 求和与 Bellman 值差 2.220446049250313e−16。全部 291 个参数的中央差分最大绝对误差为 1.7217306400030274e−10。只读 train、0 次训练或更新、未读 validation/test，前后源码身份一致。检查源为本地审阅工作区 `inspection/independent_low_cost_review.py`，结果为 `inspection/independent_low_cost_review_v2.json`；独立审阅源和结果随本目录的 `independent_review.tar.xz` 保留。首次检查在所有断言通过后的最终 JSON 输出因 NumPy int64 不能序列化而退出；只补显式 int 转换后完成第二次检查，没有改被审源码或删断言。
 
 此结果检查 F64 实现，不是 Torch F32 等价或训练收益。当前实现连冻结 encoder/refiner 一起提升为 F64，需要将原 actor、静态路线和新 actor 在同一 F64 profile 上重新对照。旧 actor 必须使用 `actor_macs=1536` 的 tree 以保留它自己的预算特征；不能直接输入 288 MAC tree。
 
