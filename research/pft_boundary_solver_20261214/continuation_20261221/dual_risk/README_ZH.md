@@ -21,6 +21,7 @@
 |主题|主要入口|已经得到的结果及边界|
 |---|---|---|
 |参数场与边界条件|[端点与参数场推导](PARAMETER_FIELD_ENDPOINT_BRIDGE_ZH.md)、[双二次型](DUAL_QUADRATIC_BOUNDARY_ZH.md)|积分器参数动力学下端点能量与作用量的联系；明确可识别性、约束资格及适用条件。|
+|全参数固定J纠正诊断|[非收缩证明](FROZEN_J_NONCONTRACTION_ZH.md)、[独立精确复算](FROZEN_J_NONCONTRACTION_INDEPENDENT_REVIEW_ZH.md)|原36点失败轨迹的保存坐标给出严格欧氏Lipschitz下界q>3、13、2；排除包含展示点对的统一非扩张性，不推出不可达或所有方法失败。|
 |固定端点、独立风险预算|[dual_risk.py](dual_risk.py)、[Colab结果与成本](colab_run_v1/PUBLIC_COST_RESULTS_REVIEW_ZH.md)|Colab CPU完成10个案例，9个接受、1个因计算风险下界拒绝；这是已暴露缓存上的有限问题。|
 |完整路径概率与零风险可行性|[概率构造](ZERO_RISK_PROBABILITY_REVIEW_ZH.md)、[LP结果](zero_risk_local_v1/RESULTS.json)|28个可写类加冻结词表桶，保留完整词表概率；LP给出旧96零风险空间中的可行构造，不声称原能量最优。|
 |零风险最小能量|[推导与V1–V3记录](ZERO_RISK_MINIMUM_ENERGY_REVIEW_ZH.md)、[原0.95 V3](zero_risk_minimum_energy_local_v3/RESULTS.json)、[0.951设计点](zero_risk_design_energy_local_v1/RESULTS.json)|原0.95能量12.1390877431；实际主候选能量12.1962494137。保留V1/V2数值拒绝及原坐标残差。|
