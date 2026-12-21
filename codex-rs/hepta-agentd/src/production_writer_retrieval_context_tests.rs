@@ -1,6 +1,9 @@
 //! Reuse the genuine signed supervisor and exact-cut SQLite fixture above.
 //! Unrelated external CURRENT fields remain explicit test inputs, not product sources.
 
+#[path = "memory_request_authority_tests.rs"]
+mod memory_request;
+
 use codex_hepta_cognitive_types::lane_c::LaneCGenerationVectorV1;
 use codex_hepta_memory::CognitiveAccess;
 use codex_hepta_memory::CognitiveScope;
