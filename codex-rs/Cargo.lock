@@ -3788,6 +3788,7 @@ version = "0.0.0"
 dependencies = [
  "codex-utils-cargo-bin",
  "codex-utils-path",
+ "codex-utils-windows-private-state",
  "ed25519-dalek",
  "ml-dsa",
  "pretty_assertions",
@@ -3898,14 +3899,23 @@ version = "0.0.0"
 dependencies = [
  "codex-app-server-client",
  "codex-app-server-protocol",
+ "codex-arg0",
  "codex-hepta-agentd",
+ "codex-hepta-authbus",
  "codex-hepta-codex-adapter",
  "codex-hepta-contracts",
+ "codex-hepta-fleet",
  "codex-hepta-infer-core",
+ "codex-hepta-learning-artifacts",
+ "codex-hepta-memory",
  "codex-hepta-neuron",
+ "codex-hepta-operations",
+ "codex-hepta-paths",
  "codex-hepta-types",
+ "codex-state",
  "codex-utils-absolute-path",
  "codex-utils-cargo-bin",
+ "codex-utils-home-dir",
  "core_test_support",
  "ed25519-dalek",
  "libc",
@@ -3914,6 +3924,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "sqlx",
  "tempfile",
  "tokio",
  "tokio-util",
@@ -4022,6 +4033,7 @@ dependencies = [
 name = "codex-hepta-matrix-sdk"
 version = "0.0.0"
 dependencies = [
+ "blake3",
  "codex-hepta-contracts",
  "codex-hepta-matrix-protocol",
  "codex-hepta-matrix-store",
@@ -4032,6 +4044,7 @@ dependencies = [
  "matrix-sdk-crypto",
  "matrix-sdk-sqlite",
  "pretty_assertions",
+ "rusqlite",
  "serde",
  "serde_json",
  "tempfile",
@@ -4369,6 +4382,8 @@ dependencies = [
  "thiserror 2.0.21",
  "tokio",
  "toml 0.9.11+spec-1.1.0",
+ "winapi-util",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -4378,15 +4393,19 @@ dependencies = [
  "anyhow",
  "base64 0.22.1",
  "codex-hepta-agent-protocol",
+ "codex-hepta-agentd",
  "codex-hepta-contracts",
  "codex-hepta-control-plane",
  "codex-hepta-fleet",
+ "codex-hepta-infer-worker-host",
  "codex-hepta-intelligence-eval",
  "codex-hepta-matrix-protocol",
  "codex-hepta-memory",
  "codex-hepta-paths",
  "codex-hepta-types",
+ "codex-state",
  "codex-uds",
+ "codex-utils-absolute-path",
  "codex-utils-cargo-bin",
  "codex-utils-path",
  "constant_time_eq 0.3.1",
@@ -4398,6 +4417,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "sqlx",
  "tempfile",
  "thiserror 2.0.21",
  "tokio",
@@ -5901,6 +5921,13 @@ dependencies = [
  "tz-rs",
  "wasm-bindgen",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "codex-utils-windows-private-state"
+version = "0.0.0"
+dependencies = [
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
