@@ -30,6 +30,7 @@
 |联合低风险预算|[切面下界证明](JOINT_COVERAGE_RISK_BOUND_PROOF_ZH.md)、[数值结果](joint_coverage_risk_bound_local_v1/RESULTS.json)、[独立复算](joint_coverage_risk_bound_local_v1/INDEPENDENT_REVIEW_ZH.md)|原路径门下的联合风险下界F64诊断为7.1136209874；保护容差修正后7.1135902142，明显高于两个预算之和0.00005。没有新候选拟合；直接NLL可行性仍开放。|
 |联合风险严格分离|[有理下界证明](EXACT_JOINT_MARGIN_BOUND_PROOF_ZH.md)、[整数验证结果](exact_joint_margin_bound/run_v1/RESULTS_V2.json)、[独立整数复核](EXACT_JOINT_MARGIN_INDEPENDENT_REVIEW_ZH.md)|计入保护容差后，严格证明联合风险大于19/5000=0.0038，超过十进制总预算的76倍。只使用保存F32常量的实数仿射模型、整数和Fraction；未判定完整F32 GEMM可达集或直接NLL门。|
 |直接能力约束|[精确NLL／KL表达与下一问题](EXACT_CAPABILITY_RISK_NEXT_PROBLEM_ZH.md)|保留原路径、保护、旧风险与原能量，直接约束已暴露64行mean ΔNLL；给出凸性、KKT及完整共享softmax/HVP。44个冻结真标签行仍有非零损失与导数贡献。|
+|直接NLL后的独立实际验收准备|[next64执行入口](direct_nll_actual_v1/README_ZH.md)、[独立源码审阅](DIRECT_NLL_NEXT64_SOURCE_REVIEW_ZH.md)|固定第二64KiB语料、两臂顺序、同候选缓存身份、完整词表指标和父状态恢复；源码已审阅，模板尚未密封，未分词或调用模型。|
 |HIA原生功能|[范围与证明](native/PROOF_AND_SCOPE_ZH.md)、[实际原生调用结果](native/qualification.json)|二维有界整数风险谓词完成27882次原生/oracle一致检查；包含保守量化接入，尚无完整浮点概率求解器或训练器。|
 |Hepta Neuron分解接口|[共享softmax分解](DECENTRALIZED_SHARED_SOFTMAX_PROOF_ZH.md)、[接口约束](NATIVE_COUPLED_ADAPTER_CONTRACT.json)、[分片结果](decentralized_coupling_local_v1/RESULTS.json)|18组逻辑分片比较、3次HVP差分检查通过；共享分母、HVP均值和全局风险预算不可省略。尚无此耦合问题的物理去中心化训练收益。|
 

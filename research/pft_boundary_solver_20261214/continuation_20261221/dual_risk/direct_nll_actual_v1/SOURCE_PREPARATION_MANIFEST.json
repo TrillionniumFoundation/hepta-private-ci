@@ -1,0 +1,70 @@
+{
+  "schema": "pft.direct-nll.next64.source-preparation.v1",
+  "client_date": "2026-12-21",
+  "status": "SOURCE_PREPARED_AND_INDEPENDENTLY_REVIEWED_NOT_EXECUTED",
+  "paths_relative_to": "dual_risk",
+  "source_files": {
+    "run_actual.py": "b8107e945114a1930948fb32d39306a326e0a6059941c5a445e0ac7cd8ed2f85",
+    "preparation.py": "8c999bcedc7b3d3b325e76430c99fd4f02c08f1c3a70da7534973cee8fdc9587",
+    "NEXT64_DATA_PROTOCOL.json": "5ba72d210797276c7690b1f4d42b69d067016ffddd976c0b875a2d374338032f",
+    "../fresh64/admission.py": "771c5521626778b8e7e70e6d9e671fe5271d233810fbd7279406e5d7c7185916",
+    "../fresh64/evidence.py": "fd763c9b1579130461dd55d111d02ef28b9485eb58710b7877a611a16116950d",
+    "../fresh64/runtime.py": "59c66de3fd66698f396acc6ed11e5550af6c36cb04fc3ad1cf7dfc1c99efa618",
+    "../fresh64/RUNTIME_PROFILE.json": "6bc335e57e100ab6deafb70ac9414f6a8da227dddde320aea529877abb514a76"
+  },
+  "files": {
+    "direct_nll_actual_v1/NEXT64_DATA_PROTOCOL.json": {
+      "bytes": 5461,
+      "sha256": "5ba72d210797276c7690b1f4d42b69d067016ffddd976c0b875a2d374338032f"
+    },
+    "direct_nll_actual_v1/README_ZH.md": {
+      "bytes": 4670,
+      "sha256": "cd320e40601d7c4d7f20578b5daaf40f7d4ba9e0f54da316b3471feef2415be7"
+    },
+    "direct_nll_actual_v1/SEALED_MANIFEST.template.json": {
+      "bytes": 3674,
+      "sha256": "3657725cb16d8c2a3ddb86949968cd723f5bfaab1164e8b1c755eff3a5a1c56f"
+    },
+    "direct_nll_actual_v1/TEST_RECEIPT.json": {
+      "bytes": 658,
+      "sha256": "2c74fa302ad1640611a583370d771e053534d259c39fdc6f2aac87b96210b96d"
+    },
+    "direct_nll_actual_v1/TINY_SHAKESPEARE_BYTES_65536_131072.txt": {
+      "bytes": 65536,
+      "sha256": "f36adecf703f5c606c4249264c2d8cfb4b775d9e9bcbb432f613c326d004f197"
+    },
+    "direct_nll_actual_v1/preparation.py": {
+      "bytes": 11097,
+      "sha256": "8c999bcedc7b3d3b325e76430c99fd4f02c08f1c3a70da7534973cee8fdc9587"
+    },
+    "direct_nll_actual_v1/run_actual.py": {
+      "bytes": 27730,
+      "sha256": "b8107e945114a1930948fb32d39306a326e0a6059941c5a445e0ac7cd8ed2f85"
+    },
+    "direct_nll_actual_v1/test_preparation_contract.py": {
+      "bytes": 5752,
+      "sha256": "05eb0384b7d4cfc18e1aa2d00418b6d712afd378e550bca596de4c9b531d3ed2"
+    },
+    "DIRECT_NLL_NEXT64_SOURCE_REVIEW_ZH.md": {
+      "bytes": 4276,
+      "sha256": "9a3d891b4768f2caa564de55770d6e959baab1a0ac4159e5c88e9b1c12de2af3"
+    }
+  },
+  "raw_corpus_bytes_copied_and_hashed": true,
+  "raw_hash_read_is_not_tokenization": true,
+  "next64_tokenizations": 0,
+  "next64_labels_features_logits_read": false,
+  "model_calls": 0,
+  "actual_preflight_executions": 0,
+  "actual_model_executions": 0,
+  "necessary_synthetic_checks_passed": 2,
+  "candidate_manifest_still_unsealed": true,
+  "required_cached_receipt": "actual_admission.all_cached_joint_gates_passed=True with exact shape/dtype/raw SHA tied to direct_nll_update and original parent statistics; next64_tokenization_or_evaluation_used=False",
+  "primary_fit_and_numerical_candidate_not_supplied_by_this_preparation": true,
+  "fixed_primary": "direct_nll",
+  "fixed_arm_order": [
+    "direct_nll",
+    "design951"
+  ],
+  "implementation_scope": "Reuse pinned full-vocabulary evidence and reversible F32 runtime; add fixed next64 and same-candidate admission; no optimizer, fitting, model or tokenizer execution in preparation"
+}
