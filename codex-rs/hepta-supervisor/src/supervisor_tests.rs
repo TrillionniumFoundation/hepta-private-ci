@@ -2441,3 +2441,6 @@ mod launch_publication_tests;
 
 #[path = "process_exit_recovery_tests.rs"]
 mod process_exit_recovery_tests;
+
+#[path = "supervisor_signed_grant_tests.rs"]
+mod signed_grant;

@@ -1561,6 +1561,7 @@ mod tests {
     use codex_hepta_fleet::ResourceBudget;
     use codex_hepta_fleet::WorkspaceBinding;
     use codex_hepta_paths::HeptaFleetRoot;
+    use pretty_assertions::assert_eq;
 
     use super::*;
     use crate::MatrixSupervisorSnapshot;
@@ -1828,6 +1829,17 @@ mod tests {
                 /*mutation_started*/ false,
             ),
         ];
+        // The signed handler passes mutation_started=false; the typed error
+        // must still preserve the indeterminate wire classification.
+        assert_eq!(
+            cases.last(),
+            Some(&SupervisordPayload::Error {
+                code: "operation_indeterminate".to_string(),
+                message: "signed operation outcome is indeterminate; refresh before retry"
+                    .to_string(),
+                actual: None,
+            }),
+        );
         let allowed = [
             "unknown_agent",
             "invalid_transition",

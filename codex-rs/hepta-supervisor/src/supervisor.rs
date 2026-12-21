@@ -1,4 +1,5 @@
 use std::collections::BTreeMap;
+use std::path::Path;
 use std::time::Instant;
 
 use codex_hepta_contracts::AgentId;
@@ -38,10 +39,22 @@ use crate::signed_authority::ProductionMutationReceipt;
 use crate::signed_authority::ProductionMutationState;
 use crate::signed_authority::ProductionRecoveryDecision;
 use crate::signed_authority::ProductionRecoveryOutcome;
+use crate::signed_intent::SignedIntentError;
 use crate::signed_intent::SignedIntentStatus;
 use crate::signed_intent::SignedSupervisorIntent;
 use crate::signed_intent::read_intent;
 use crate::signed_intent::write_intent;
+
+/// Explicit authority and clock inputs for one signed lifecycle admission.
+struct SignedGrantAdmission<'a> {
+    agent_id: &'a AgentId,
+    grant: &'a H7H89ProductionGrant,
+    h7_envelope: &'a H7SignedArtifactEnvelope,
+    verifier: &'a H7H89ProductionGrantVerifier,
+    expected_authority_epoch: u64,
+    now_unix_seconds: u64,
+    now: Instant,
+}
 
 /// Lifecycle-only controller with one process handle and bounded buffers per agent.
 pub struct Supervisor<D: ProcessDriver> {
@@ -629,6 +642,34 @@ impl<D: ProcessDriver> Supervisor<D> {
         now_unix_seconds: u64,
         now: Instant,
     ) -> Result<ProductionMutationReceipt, SupervisorError> {
+        self.apply_production_grant_with_writer(
+            SignedGrantAdmission {
+                agent_id,
+                grant,
+                h7_envelope,
+                verifier,
+                expected_authority_epoch,
+                now_unix_seconds,
+                now,
+            },
+            write_intent,
+        )
+    }
+
+    fn apply_production_grant_with_writer(
+        &mut self,
+        admission: SignedGrantAdmission<'_>,
+        mut persist_intent: impl FnMut(&Path, &SignedSupervisorIntent) -> Result<(), SignedIntentError>,
+    ) -> Result<ProductionMutationReceipt, SupervisorError> {
+        let SignedGrantAdmission {
+            agent_id,
+            grant,
+            h7_envelope,
+            verifier,
+            expected_authority_epoch,
+            now_unix_seconds,
+            now,
+        } = admission;
         self.with_slot(agent_id, |supervisor, slot| {
             #[cfg(unix)]
             crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
@@ -705,17 +746,34 @@ impl<D: ProcessDriver> Supervisor<D> {
                 SignedIntentStatus::Prepared,
             )
             .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            // The journal can replace its file before reporting a sync error,
-            // and a failed read cannot rule out an earlier attempt. This owner
-            // has no proof of absence from either failure, so retain unknown
-            // outcome without inventing a durable Prepared receipt.
-            let indeterminate = || SupervisorError::SignedMutationIndeterminate(agent_id.clone());
-            write_intent(record.layout.run_root(), &intent).map_err(|_| indeterminate())?;
-            Self::set_control_revision_for_slot(slot, next_control_revision)
-                .map_err(|_| indeterminate())?;
-            slot.signed_intent = Some(intent.clone());
+            // Prepare both status records before crossing the durable effect boundary.
+            let queued = intent
+                .with_status(SignedIntentStatus::Queued)
+                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+            let recovery = intent
+                .with_status(SignedIntentStatus::RecoveryRequired)
+                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+            // An unreadable prior witness is still a pre-admission failure.
+            // Preserve its bytes and the current control fence without attempting
+            // a new intent write or claiming a recovery record for this grant.
+            read_intent(record.layout.run_root())
+                .map_err(|_| SupervisorError::SignedMutationIndeterminate(agent_id.clone()))?;
+            // A writer error may follow publication. Consume the checked
+            // revision before this attempt so a stale control token cannot
+            // re-enter an uncertain durable boundary.
+            Self::set_control_revision_for_slot(slot, next_control_revision)?;
+            if persist_intent(record.layout.run_root(), &intent).is_err() {
+                // No lifecycle call has run, but Prepared may already exist.
+                // Keep the live gate even if recovery cannot be persisted.
+                slot.signed_intent = Some(recovery.clone());
+                let _ = persist_intent(record.layout.run_root(), &recovery);
+                return Err(SupervisorError::SignedMutationIndeterminate(
+                    agent_id.clone(),
+                ));
+            }
+            slot.signed_intent = Some(intent);
             let explicit_rollback = grant.transition == H7H89ProductionTransition::Rollback;
-            if supervisor
+            let outcome = supervisor
                 .upgrade_slot(
                     agent_id,
                     slot,
@@ -724,19 +782,20 @@ impl<D: ProcessDriver> Supervisor<D> {
                     explicit_rollback,
                     Some((grant.digest().clone(), expected_authority_epoch)),
                 )
-                .is_err()
-            {
-                let recovery = intent
-                    .with_status(SignedIntentStatus::RecoveryRequired)
-                    .map_err(|_| indeterminate())?;
-                let _ = write_intent(record.layout.run_root(), &recovery);
-                slot.signed_intent = Some(recovery);
-                return Err(indeterminate());
+                .and_then(|()| {
+                    persist_intent(record.layout.run_root(), &queued)
+                        .map_err(|error| SupervisorError::Invalid(error.to_string()))
+                });
+            if outcome.is_err() {
+                // A returned error does not prove that the lifecycle or the
+                // Queued publication had no effect. Retain the live evidence
+                // and fence further admission even if recovery persistence fails.
+                slot.signed_intent = Some(recovery.clone());
+                let _ = persist_intent(record.layout.run_root(), &recovery);
+                return Err(SupervisorError::SignedMutationIndeterminate(
+                    agent_id.clone(),
+                ));
             }
-            let queued = intent
-                .with_status(SignedIntentStatus::Queued)
-                .map_err(|_| indeterminate())?;
-            write_intent(record.layout.run_root(), &queued).map_err(|_| indeterminate())?;
             slot.signed_intent = Some(queued);
             Ok(ProductionMutationReceipt::queued(
                 grant,
