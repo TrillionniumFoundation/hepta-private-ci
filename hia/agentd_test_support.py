@@ -445,6 +445,18 @@ def replay_support(root, prefix, selection, built, post, cargo_log):
     return replay_runtime(root, prefix, selection, built, post)
 
 
+def native_cli_cargo_log(cli):
+    """Bind the native CLI Cargo log to its admitted production policy receipt."""
+    expected = cli["result"]["native_policy"]["actual_cargo_log"]
+    cargo_log = Path(expected["path"])
+    actual = file_record(cargo_log)
+    require(cargo_log.is_absolute()
+            and all(actual[key] == expected[key] for key in ("path", "bytes", "sha256"))
+            and cli["result"]["input_hashes"].get(str(cargo_log)) == expected["sha256"],
+            "Agentd native CLI Cargo log differs from its policy receipt")
+    return cargo_log
+
+
 def prepare_profile(run, repo, native, profile, environment, dependencies, cli, selection):
     """Build and bind the actual process fixtures for one selected writer profile."""
     require(selection["profile"] == profile, "Agentd process selection profile differs")
@@ -461,13 +473,7 @@ def prepare_profile(run, repo, native, profile, environment, dependencies, cli, 
         state["support"] = freeze_artifacts(built["result"], directory / name)
         cargo_log = Path(cli["stdout"])
         if native:
-            expected = cli["result"]["native_policy"]["actual_cargo_log"]
-            cargo_log = Path(expected["path"])
-            actual = file_record(cargo_log)
-            require(cargo_log.is_absolute()
-                    and all(actual[key] == expected[key] for key in ("path", "bytes", "sha256"))
-                    and cli["result"]["input_hashes"].get(str(cargo_log)) == expected["sha256"],
-                    "Agentd native CLI Cargo log differs from its policy receipt")
+            cargo_log = native_cli_cargo_log(cli)
         bind_cli(state, cli["result"], cargo_log)
         return state["support"]
     frozen = run.stage(name + "-support-freeze", depends=(built, cli), check=freeze)
