@@ -106,6 +106,7 @@ def inspect_cargo_delta(before, after, policy):
         ("codex-hepta-contracts", "0.0.0", None),
         ("codex-hepta-infer-worker-host", "0.0.0", None),
         ("codex-hepta-matrix-sdk", "0.0.0", None),
+        ("codex-hepta-plasticity", "0.0.0", None),
         ("codex-hepta-shadow-qualification", "0.0.0", None),
         ("codex-hepta-supervisor", "0.0.0", None),
         ("codex-utils-windows-private-state", "0.0.0", None),

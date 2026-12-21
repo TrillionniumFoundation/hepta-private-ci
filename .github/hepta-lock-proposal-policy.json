@@ -74,6 +74,12 @@
         "bytes": 480,
         "gitBlob": "2e15ccd7e7b2ed90bbba3dfe457bba7d033e7f02",
         "sha256": "359b035366516762ad816106872d98d16bf0e78cb73fddf2c77aa0d90bdd34ec"
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/Cargo.toml",
+        "bytes": 359,
+        "sha256": "99e6ef2954ff08a32bc48302ed63581b171dadab1db804e9d7442a1cab11b42a",
+        "gitBlob": "1e81e5235e57996c765960a26a658168c7b6298f"
       }
     ],
     "beforeLock": {
@@ -1453,6 +1459,35 @@
         ],
         "addedNames": [
           "windows-sys"
+        ]
+      },
+      {
+        "identity": [
+          "codex-hepta-plasticity",
+          "0.0.0",
+          null
+        ],
+        "beforePackage": {
+          "dependencies": [
+            "codex-hepta-types"
+          ],
+          "name": "codex-hepta-plasticity",
+          "version": "0.0.0"
+        },
+        "afterTargets": [
+          [
+            "codex-hepta-types",
+            "0.0.0",
+            null
+          ],
+          [
+            "pretty_assertions",
+            "1.4.1",
+            "registry+https://github.com/rust-lang/crates.io-index"
+          ]
+        ],
+        "addedNames": [
+          "pretty_assertions"
         ]
       }
     ],
