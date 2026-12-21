@@ -1,0 +1,38 @@
+--- /tmp/wsp601614-causal-parameter-bridge-preparation-20261220-v1/source_drafts/capture_three.before_failure_prefix.py
++++ /tmp/wsp601614-causal-parameter-bridge-preparation-20261220-v1/source/capture_three.py
+@@ -133,7 +133,7 @@
+     cost={k:0 for k in COUNTER_NAMES}
+     evidence=Evidence(protocol["scientific_output_root"],4194304,4194304)
+     inp=None;observer=None;guard_attempts=[];current=None;head_capture={}
+-    partial_predict=False;row_results=[];all_differences=[];error=None
++    partial_predict=False;row_results=[];all_differences=[];error=None;raw_capture={}
+     result={"schema":"wsp.fixed177.three-state-h.result.v1","scientific_key":KEY,
+             "physical_venue":protocol["physical_venue"],
+             "scientific_completed":False,"bridge_admitted":False,
+@@ -205,6 +205,7 @@
+             pred=actor.predict(public,state)
+             cost["R3_predict_completed"]+=1;partial_predict=False
+             h,(z_words,h_words)=observer.finish_row()
++            raw_capture={"H48":h_words,"Z48":z_words}
+             need(all(math.isfinite(v) and -1<=v<=1
+                      for v in struct.unpack("<48d",h_words)),"finite bounded observed H")
+             r3_words=original50_words(pred)
+@@ -240,7 +241,7 @@
+                  "old_common_matrix_H_used":False,"candidate_weight_search":False}
+             row_results.append(row);evidence.json(prefix+"ROW_RESULT.json",row)
+             event("ROW_RETURNED",row=current,all100words_match=not differences)
+-            current=None;head_capture={}
++            current=None;head_capture={};raw_capture={}
+         need(cost==EXPECTED_COUNTERS,"all fixed calls and all300 output comparisons completed")
+         after=profile(np);evidence.json("NUMERIC_PROFILE_AFTER.json",after)
+         need(after==before,"numeric profile unchanged within actual run")
+@@ -253,6 +254,9 @@
+         result["errors"].append(error);result["status"]="FAILED_WITH_PREFIX"
+         # Keep an observed tanh or head prefix without repeating any numerical call.
+         try:
++            if raw_capture:
++                evidence.save("PARTIAL_COMPLETED_H48.f64le",raw_capture["H48"])
++                evidence.save("PARTIAL_COMPLETED_Z48.f64le",raw_capture["Z48"])
+             if observer is not None and observer.hidden is not None:
+                 evidence.save("PARTIAL_OBSERVED_H48.f64le",observer.hidden.tobytes(order="C"))
+                 if observer.z_words is not None:evidence.save("PARTIAL_OBSERVED_Z48.f64le",observer.z_words)
