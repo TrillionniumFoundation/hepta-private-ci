@@ -1,0 +1,197 @@
+[
+  {
+    "id": "F49-01",
+    "kind": "ordinary_resource_lifecycle_correctness",
+    "status": "source_confirmed_gap_not_runtime_reproduced",
+    "title_zh": "AgentRunner 已接收新线程后，首轮提交失败缺少对应清理责任",
+    "primary_path": "codex-rs/ext/agent/src/lib.rs",
+    "primary_git_blob": "bcd8fbb69ec5126ead8e663e95b9f2ce66e97da8",
+    "primary_ranges": [
+      [
+        65,
+        91
+      ]
+    ],
+    "evidence": [
+      {
+        "path": "codex-rs/core/src/thread_manager.rs",
+        "git_blob": "4991575aa14fce78eebb5eb5623e555ceac994da",
+        "ranges": [
+          [
+            155,
+            159
+          ],
+          [
+            1228,
+            1261
+          ],
+          [
+            2385,
+            2428
+          ],
+          [
+            2722,
+            2750
+          ],
+          [
+            1950,
+            1973
+          ],
+          [
+            1479,
+            1498
+          ]
+        ],
+        "meaning": "spawn 在 registry 放入强 Arc，并以 delivery acknowledgement 结束 core 未领取 startup 清理；实例匹配移除接口已存在。"
+      },
+      {
+        "path": "codex-rs/app-server/src/request_processors/turn_processor.rs",
+        "git_blob": "9fd203f3d16b03e5c7edafbdb45b63dc741badc5",
+        "ranges": [
+          [
+            1387,
+            1424
+          ],
+          [
+            1444,
+            1471
+          ]
+        ],
+        "meaning": "detached review 实际调用 AgentRunner；Err 提前返回，成功分支才有 thread ID/listener。"
+      },
+      {
+        "path": "codex-rs/ext/agent/tests/agent_service.rs",
+        "git_blob": "9b36d4a69bd1542e3056670c84d5de5311a6d9f9",
+        "ranges": [
+          [
+            11,
+            70
+          ]
+        ],
+        "meaning": "现有 fixture 只覆盖成功提交，非错误后资源归属。"
+      }
+    ],
+    "conclusion_zh": "如果正常初始化过程已返回 NewThread 而第一轮 start_turn_if_idle 返回 Err/NotSubmitted，AgentRunner 直接返回错误且不给调用方新线程身份；已登记的 manager Arc 不因局部 Arc 丢弃而释放。Core 的未领取 startup owner 覆盖的是 NewThread 交付之前，不覆盖这个已确认交付之后的窗口。这里只确认接口错误分支缺少清理责任，不声称历史作业由此失败或线程永远不会被进程级 shutdown 清理。",
+    "minimal_design_zh": "把 fork 成功至 AgentRun 成功交付作为独立初始化责任窗口；在明确未提交成功时保留原错误并经正常 shutdown_and_wait 后仅 remove_thread_if_matches。若等待取消要转移责任至有界/可观测 owner，不能在 Drop 中仅丢 Arc、直接删未知运行态，或删除替代实例/既有持久历史。成功转移不得重复清理。",
+    "normal_regressions_zh": [
+      "保持现有成功 prompt/fork/turn fixture。",
+      "正常受控首轮未受理/返回错误后等待清理，核原错误、精确实例归属与单次清理；不构造网络/攻击流程。",
+      "正常初始化等待取消只核责任已转交及 live runtime 下可观察的完成，不扩大成 runtime 关闭后的绝对保证。"
+    ],
+    "product_scope_zh": "app-server detached review 控制面；不是 NDU 训练器或已运行模型修复。",
+    "tests_executed": false,
+    "production_postimage_created": false,
+    "permission_or_fence_changes": false
+  },
+  {
+    "id": "F49-02",
+    "kind": "ordinary_goal_version_consistency",
+    "status": "source_confirmed_gap_not_runtime_reproduced",
+    "title_zh": "goal tool 的终态更新未沿用目标 ID 与外部修改串行窗口",
+    "primary_path": "codex-rs/ext/goal/src/tool.rs",
+    "primary_git_blob": "f15a5e90fbb4c870a30a5087f0cf354436aa58f3",
+    "primary_ranges": [
+      [
+        228,
+        298
+      ],
+      [
+        310,
+        395
+      ]
+    ],
+    "evidence": [
+      {
+        "path": "codex-rs/ext/goal/src/api.rs",
+        "git_blob": "149c95d0a1b1ddeaeea6fd6f735c441a71682da5",
+        "ranges": [
+          [
+            176,
+            238
+          ],
+          [
+            288,
+            328
+          ]
+        ],
+        "meaning": "外部 set/clear 使用 goal_state_permit；正常 clear 后新建可生成不同 goal_id。"
+      },
+      {
+        "path": "codex-rs/ext/goal/src/runtime.rs",
+        "git_blob": "4f6547aca71ae4ad63cc7f1b5578f02bbb0c2971",
+        "ranges": [
+          [
+            136,
+            167
+          ],
+          [
+            169,
+            245
+          ],
+          [
+            253,
+            264
+          ]
+        ],
+        "meaning": "goal-state 与 accounting 是不同同步责任；clear/set effect 更新记账，不隐式取消整个模型 turn。"
+      },
+      {
+        "path": "codex-rs/state/src/runtime/goals.rs",
+        "git_blob": "59415536d35eba2b303c20ad5358df7633cfe7b3",
+        "ranges": [
+          [
+            156,
+            270
+          ],
+          [
+            271,
+            419
+          ],
+          [
+            845,
+            910
+          ]
+        ],
+        "meaning": "持久层已有 expected_goal_id 条件与旧版本不更新的普通回归；None 明确使条件无版本限制。"
+      },
+      {
+        "path": "codex-rs/app-server/src/request_processors/thread_goal_processor.rs",
+        "git_blob": "83b7e414b06a037dadb864afccf95246bfdc0e85",
+        "ranges": [
+          [
+            123,
+            220
+          ],
+          [
+            244,
+            278
+          ]
+        ],
+        "meaning": "外部合法 live goal set/clear 实际消费者存在。"
+      },
+      {
+        "path": "codex-rs/ext/goal/src/extension.rs",
+        "git_blob": "c9f66df6a0031655cf862784e2a6933f51553057",
+        "ranges": [
+          [
+            414,
+            455
+          ]
+        ],
+        "meaning": "tool 构造传 accounting state 而非 goal-state permit/runtime handle。"
+      }
+    ],
+    "conclusion_zh": "account_active_goal_progress 在内部以 expected_goal_id 绑定记账并释放 accounting permit；随后 handle_update 重新读 metrics 并以 expected_goal_id=None 改当前 thread 的 goal。因 tool 不持 GoalService 的 goal-state permit，合法外部修改可在这些 await 边界间改变当前目标，终态写入与之前记账对象不构成同一版本操作。静态确认的是版本/原子性合同缺口，没有运行并发故障复现。",
+    "minimal_design_zh": "在 update 操作开始时确定本次目标身份，让终态工具使用与 GoalService 相同的 goal-state 串行责任，并保持既有 goal-state→accounting 锁顺序；metrics、usage/status 写入和运行态清理携同一 expected_goal_id。无 delta 的进度快照不能成为缺目标身份的理由，应独立读取/保存目标 ID。影响0行返回正常可恢复错误，不落到新目标；持久层 UPDATE 后独立 get 的结果也须版本一致，可用同一事务/RETURNING，或明确被共享窗口保护且对所有合法写入适用。",
+    "normal_regressions_zh": [
+      "原目标的正常 Complete/Blocked 和 token/time 记账不变。",
+      "正常外部 clear/new 之后，旧版本更新返回未应用且新目标及其记账保持；现有持久层 fixture 可复用typed对象。",
+      "零新增usage时仍能正确绑定目标；budget-limited状态的现有优先级不变。",
+      "同版本返回结果/事件/metrics一致，正常同步测试不依赖随机并发或网络。"
+    ],
+    "product_scope_zh": "文本 goal/accounting 控制面；不把线程 goal 状态当数学 NDU 或训练目标。",
+    "tests_executed": false,
+    "production_postimage_created": false,
+    "permission_or_fence_changes": false
+  }
+]

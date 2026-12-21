@@ -1,0 +1,90 @@
+{
+  "schema": "joint-f64-adjoint-receiver-fixed-menu.v2",
+  "source": {
+    "bytes": 27874,
+    "sha256": "01c5441d88213e4a31974914a4ceaa39c5d0861cf7e501353af2f3431c4ae67e",
+    "git_blob": "2ebf900fac911d03f524a1c4f1892a9b6dc91083"
+  },
+  "original_source": {
+    "bytes": 11778,
+    "sha256": "6931dc0e709b29c89dfabe7663a90fdec418d18dbeaac953c6a659a5c4f4ada0",
+    "git_blob": "09c14c6b0f19c9d30f2b1308a623eb8649ff98be"
+  },
+  "scientific_source_delivery": "d6ed97759db139105eb40ca96b2e255d02ca3218",
+  "scalar_directions": [
+    "flow1_b_e0",
+    "policy_b_e0_minus_e1",
+    "head2_b_all_ones"
+  ],
+  "roles": [
+    "quality_0",
+    "quality_1",
+    "quality_2",
+    "quality_3",
+    "quality_4",
+    "quality_5",
+    "mean",
+    "ndu",
+    "resource",
+    "ndu_terminal_only",
+    "ndu_raw_weight_only",
+    "same_text_alias_cancellation"
+  ],
+  "exact_fixed_counts": {
+    "contexts": 8,
+    "forward_containers": 16,
+    "forward_container_bytes": 58365696,
+    "forward_segments": 3392,
+    "finite_forward_words": 14580704,
+    "old_head_word_bindings": 1216,
+    "old_state_policy_word_bindings": 288,
+    "whole_parameter_receipt_metadata": 96,
+    "blocks_per_receipt": 16,
+    "policy_b_F64_words": 480,
+    "integer_RNE32_relations": 480,
+    "policy_contrast_projection_links": 72,
+    "policy_primal_records": 144,
+    "saved_slope_words_including_aliases": 720,
+    "distinct_native_policy_tanh_count_claim": 640,
+    "scalar_direction_rows": 216,
+    "raw_actor_rows": 960,
+    "original_value_rows": 24,
+    "resource_rational_products": 584
+  },
+  "bounded_counts": {
+    "policy_backward_records": 768,
+    "policy_backward_f64_words": 7680,
+    "actual_files_with_manifest": 37,
+    "scientific_fixed_input_files": 105
+  },
+  "invariants": {
+    "old_native_failure_count": 13,
+    "old_failure_not_reclassified": true,
+    "absolute_tolerance": "2^-32",
+    "relative_tolerance": "2^-10",
+    "value_tolerance": "2^-40*(1+max(abs(value),abs(lower),abs(upper)))",
+    "half_feasible_count_remains": 79,
+    "thetaF": null,
+    "new_checkpoints": 0,
+    "training_arms": 0
+  },
+  "preserved_menu_semantics": {
+    "quality_graphs": 8,
+    "objective_graphs": 8,
+    "scientific_heads": 1216,
+    "complete_full_gradient_calls": 96,
+    "additional_receiver_model_calls": 0
+  },
+  "explicit_nonclaims": [
+    "No VJP/JVP/model/codec/tanh/softmax/implicit-root replay.",
+    "Stored block hashes do not reconstruct all 827123 gradient words.",
+    "Channel/alias all-word summaries are received, not recomputed from unavailable full gradients.",
+    "F32 export is not the primary native comparison; formal lift is not a hard codec/Q32/Hamilton/F32-rounding derivative.",
+    "No quality threshold, scientific objective or candidate selection is changed."
+  ],
+  "outcomes": {
+    "complete_data_and_functional_true": "receiver exit0; original scientific pass retained",
+    "complete_data_and_functional_false": "receiver exit0; complete scientific mismatch retained",
+    "data_gate_failure": "receiver exit1 and original failure prefix; accepted_complete remains false"
+  }
+}

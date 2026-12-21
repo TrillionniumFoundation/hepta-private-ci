@@ -1,0 +1,57 @@
+{
+  "schema": "app-server-readonly-evidence-recovery-root-gate-plan.v1",
+  "prepared_only": true,
+  "dispatcher": "/root",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "crate": "codex-app-server",
+  "commands_from_repository_AGENTS": [
+    {
+      "cwd": "codex-rs",
+      "argv": [
+        "just",
+        "fmt"
+      ]
+    },
+    {
+      "cwd": "codex-rs",
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-app-server"
+      ]
+    },
+    {
+      "cwd": "codex-rs",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-app-server"
+      ]
+    }
+  ],
+  "notes": [
+    "ROOT selects an isolated checkout, verifies the current target equals the frozen preimage and preserves unrelated nine-source worktree.",
+    "If documented fmt requires an explicit base on a clean committed worktree, ROOT uses its normal repository-supported base mechanism and records exact formatted postimages.",
+    "Keep normal nextest configuration, retries, timeouts and platform behavior.",
+    "No all-features expansion, no cargo test substitute, no dependency or lockfile modification.",
+    "The new lifecycle unit regression is one case; no whole-crate test count or runtime is predicted.",
+    "No new native resources or existing UNKNOWN operations are dispatched by this author."
+  ],
+  "full_app_server_runtime_dependency_closure_verified": false,
+  "required_results": [
+    "exact patch application and postimage identity",
+    "normal formatting and scoped Clippy per repository gate",
+    "new same-processor recovery regression passes",
+    "all original applicable app-server gates retained",
+    "actual stdout/stderr/terminal and any failures preserved"
+  ],
+  "author_execution": {
+    "H": 0,
+    "Rust": 0,
+    "SQLite": 0,
+    "tests": 0,
+    "refs": 0
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "app-server-readonly-evidence-recovery-static-history.v1",
+  "initial_context_only_patch": {
+    "bytes": 5826,
+    "sha256": "adccee736e66bd38ddd3496517d42e153e979f4f0629033ad22f9b5e001ce0c7",
+    "git_blob": "096e2131d2a2849ee642372055c658143b63875d"
+  },
+  "final_patch": {
+    "bytes": 5744,
+    "sha256": "38aba33cf8ade64320e14e2c4705c5e1b357c1a13a71509ee89286051335da9c",
+    "git_blob": "facb529f1d98ce43402a7ea0fa3f7176df171fec"
+  },
+  "postimages_unchanged_between_patch_presentations": true,
+  "metadata_envelope_correction": {
+    "initial_error": "Error: test path not proven absent",
+    "cause": "checked error_code at top level instead of structuredContent.error_code",
+    "original_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+        }
+      ],
+      "structuredContent": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+        "error_code": "NOT_FOUND",
+        "error_data": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+          "status": "404"
+        }
+      },
+      "isError": true
+    },
+    "final_normal_404_confirmed": true,
+    "project_code_executed": false
+  },
+  "read_or_static_write_calls_aborted_before_dispatch": 4,
+  "unexecuted_science_or_project_reruns": 0
+}

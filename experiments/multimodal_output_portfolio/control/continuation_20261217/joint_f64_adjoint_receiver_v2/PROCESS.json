@@ -1,0 +1,157 @@
+{
+  "schema": "joint-f64-adjoint-independent-receiver-process.v2",
+  "prepared_statically": true,
+  "author_dispatched": false,
+  "all_actual_input_pins_bound": true,
+  "ROOT_is_sole_dispatcher": true,
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-joint-f64-adjoint-reception-v2",
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-joint-f64-adjoint-reception-v2/actual_one",
+  "source": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-joint-f64-adjoint-reception-v2/source/receive_joint_f64.py",
+    "bytes": 27862,
+    "sha256": "b4eac31de8ef86837c27c9ee8855aea6e2a652174b37d77710874b775fd999c9",
+    "git_blob": "3e170337c62ee27a6f421e313e56335089274de5"
+  },
+  "input": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-joint-f64-adjoint-reception-v2/INPUT.json",
+    "bytes": 56750,
+    "sha256": "586930a972be2fca89fbd972606321e815960380731bcca72836a90936b8b20e",
+    "git_blob": "85d6572d82e082dbe7d90ddf8755978624139578"
+  },
+  "fixed_menu": {
+    "bytes": 3097,
+    "sha256": "83dae04d0ec090926e324072d31bd770ce63c1f4cbca3d4630ff47875de6702c",
+    "git_blob": "3cb416c199e7054f78c8b49278e3dbaa7069dd90"
+  },
+  "work_budget": {
+    "bytes": 3875,
+    "sha256": "de9f40a7abe52e1fb7c9a88e5ea2d28a66d7e10bce604e1d06b6a6cec31968c7",
+    "git_blob": "d19f3710e362ea2c2606836b48407bfec5724958"
+  },
+  "python_executable": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "bytes": 8014048,
+    "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+  },
+  "python_version": "3.12.3",
+  "argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-joint-f64-adjoint-reception-v2/source/receive_joint_f64.py",
+    "--input-sha256",
+    "586930a972be2fca89fbd972606321e815960380731bcca72836a90936b8b20e"
+  ],
+  "stdin": {
+    "file": "/home/qian-qi/HeptaRuntimeTasks/ndu-joint-f64-adjoint-reception-v2/INPUT.json",
+    "bytes": 56750,
+    "sha256": "586930a972be2fca89fbd972606321e815960380731bcca72836a90936b8b20e",
+    "exact_file_bytes_required": true,
+    "append_newline": false,
+    "maximum_bytes": 262144
+  },
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-joint-f64-adjoint-reception-v2",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONOPTIMIZE": ""
+  },
+  "carrier": {
+    "real_cgroup_v2": true,
+    "CPUAffinity": [
+      0
+    ],
+    "CPUQuota_percent": 100,
+    "Nice": 15,
+    "MemoryMax_bytes": 536870912,
+    "MemorySwapMax": 0,
+    "RuntimeMaxSec": 45,
+    "source_RLIMIT_CPU": [
+      25,
+      26
+    ],
+    "source_wall_alarm_seconds": 43,
+    "extra_child_processes": 0
+  },
+  "stage": {
+    "exclusive_new_directory": true,
+    "do_not_modify_original_inputs_or_outputs": true,
+    "new_files": [
+      {
+        "name": "source/receive_joint_f64.py",
+        "bytes": 27862,
+        "sha256": "b4eac31de8ef86837c27c9ee8855aea6e2a652174b37d77710874b775fd999c9",
+        "git_blob": "3e170337c62ee27a6f421e313e56335089274de5"
+      },
+      {
+        "name": "inputs/SCIENTIFIC_INPUT_TEMPLATE.original.json",
+        "bytes": 34836,
+        "sha256": "c756ad23a31b6ef631004b19dd72e1625b76d1f5da45304d96004fc1005b8d49",
+        "git_blob": "8fde4c22d8ddc107c73fe5ec9ecb40493b578fb1"
+      },
+      {
+        "name": "INPUT.json",
+        "bytes": 56750,
+        "sha256": "586930a972be2fca89fbd972606321e815960380731bcca72836a90936b8b20e",
+        "git_blob": "85d6572d82e082dbe7d90ddf8755978624139578"
+      }
+    ],
+    "read_only_existing": {
+      "scientific_input": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2/INPUT.json",
+        "bytes": 34848,
+        "sha256": "fd76bd674fcf73f63748c61d604a45142d255f52c126db52d08bab7d320e9436",
+        "git_blob": "9528dd54ea10e7f5fbe47050c143f722967c63db"
+      },
+      "terminal": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2982e7dd8-d253-3311/exit.json",
+        "bytes": 502,
+        "sha256": "29bf7ff3c24feb64c0492803a6ce61be6426360aacdef4d8c2bdc6cacfa558b6",
+        "git_blob": "338aa126f764756b2534ca396eddb1a7fda4e9a1"
+      },
+      "actual_manifest": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-actual-joint-f64-adjoint-functional-v2/actual_one/ARTIFACT_MANIFEST.json",
+        "bytes": 5008,
+        "sha256": "26913f36cac11639d4c4de9863e5ae42981d143b3cc38051a7fca67eac5c0fd2",
+        "git_blob": "8be8bd86c4dab318c25c9b474fb03376e4c105e0"
+      },
+      "actual_files_from_manifest": 36,
+      "scientific_inputs_from_INPUT": 105
+    },
+    "checks": [
+      "Complete bytes/SHA/Git of the three new source/input files; source only treated as text.",
+      "All existing paths and pins, source scientific INPUT and exact native exit.json schema; no synthesized PROCESS_STATUS wrapper.",
+      "All37 actual artifacts including sixteen complete binary containers; missing bytes block this complete receiver.",
+      "Receiver output directory must be absent and outside original actual root.",
+      "No AST/compile/import/model/codec/VJP/JVP during staging."
+    ]
+  },
+  "outcomes": {
+    "data_normal": {
+      "receiver_exit_code": 0,
+      "RESULT_accepted_complete": true,
+      "scientific_functional_passed": "must equal independently reconstructed saved finite-menu verdict; can be true or false",
+      "thetaF": null
+    },
+    "data_failure": {
+      "receiver_exit_code": 1,
+      "accepted_complete": false,
+      "preserve_prefix_and_original_exception": true
+    },
+    "early_or_hard_failure": "Original external terminal/log and any existing outputs remain authoritative; no fabricated receiver success."
+  },
+  "output_delivery": {
+    "files": [
+      "actual_one/RESULT.json",
+      "actual_one/MANIFEST.json"
+    ],
+    "maximum_file_bytes": 1048576,
+    "maximum_total_bytes": 2097152,
+    "copy_stdout_stderr_and_native_terminal": true
+  },
+  "execution_count": 1,
+  "automatic_retries": 0,
+  "not_a_scientific_rerun": true,
+  "scientific_job": "1a2982e7dd8-d253-3311",
+  "previous_science_job_unchanged": "1a297eca272-d253-307b",
+  "original_13_failures_preserved": true,
+  "api_request_not_embedded": "ROOT constructs the currently verified native process request from this exact argv/stdin/carrier contract; no unverified H API schema is guessed."
+}

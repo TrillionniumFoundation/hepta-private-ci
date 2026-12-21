@@ -1,0 +1,164 @@
+{
+  "schema": "joint-f64-receiver-independent-peer-static-checks.v1",
+  "status": "NORMAL_STATIC_TEXT_AND_CONTRACT_CHECKS",
+  "checks_credited": 1702,
+  "raw_conditions_evaluated": 1703,
+  "excluded_non_evidential_self_comparison": 1,
+  "source_delta": {
+    "checks": 1214,
+    "forward": {
+      "hunks": 6,
+      "additions": 252,
+      "deletions": 30
+    },
+    "reverse": {
+      "hunks": 6,
+      "additions": 30,
+      "deletions": 252
+    },
+    "source": {
+      "bytes": 27862,
+      "sha256": "b4eac31de8ef86837c27c9ee8855aea6e2a652174b37d77710874b775fd999c9",
+      "git_blob": "3e170337c62ee27a6f421e313e56335089274de5"
+    },
+    "original": {
+      "bytes": 11778,
+      "sha256": "6931dc0e709b29c89dfabe7663a90fdec418d18dbeaac953c6a659a5c4f4ada0",
+      "git_blob": "09c14c6b0f19c9d30f2b1308a623eb8649ff98be"
+    },
+    "delta": {
+      "bytes": 28149,
+      "sha256": "591aef608cec4c8a6fc9eacb7558d0b69077e3784ac1578961bf5b436b4fde86",
+      "git_blob": "dd6eb28de2b40cef1ffaa19282d323670f029e23"
+    },
+    "executed_candidate": false,
+    "method": "text-only exact forward and reverse application; no Python import, AST, compile or receiver execution"
+  },
+  "contract": {
+    "schema": "joint-f64-receiver-peer-static-metadata.v1",
+    "checks": 394,
+    "only_text_JSON_pin_and_byte_accounting": true,
+    "source_import_AST_compile_execution": false,
+    "receiver_or_RNE_execution": false,
+    "payloads": [
+      {
+        "name": "receive_joint_f64.py",
+        "bytes": 27862,
+        "sha256": "b4eac31de8ef86837c27c9ee8855aea6e2a652174b37d77710874b775fd999c9",
+        "git_blob": "3e170337c62ee27a6f421e313e56335089274de5"
+      },
+      {
+        "name": "SOURCE_DELTA.patch",
+        "bytes": 28149,
+        "sha256": "591aef608cec4c8a6fc9eacb7558d0b69077e3784ac1578961bf5b436b4fde86",
+        "git_blob": "dd6eb28de2b40cef1ffaa19282d323670f029e23"
+      },
+      {
+        "name": "NATIVE_EXIT_SCHEMA_DELTA.patch",
+        "bytes": 1987,
+        "sha256": "ae5466cd9d76f1ca10f756501670b7aec3d8220d8ea02cb7288777d22d4a90be",
+        "git_blob": "c2c49890648d94bc17c66ab162a2669d4dd7da06"
+      },
+      {
+        "name": "INPUT.json",
+        "bytes": 56750,
+        "sha256": "586930a972be2fca89fbd972606321e815960380731bcca72836a90936b8b20e",
+        "git_blob": "85d6572d82e082dbe7d90ddf8755978624139578"
+      },
+      {
+        "name": "FIXED_MENU.json",
+        "bytes": 3097,
+        "sha256": "83dae04d0ec090926e324072d31bd770ce63c1f4cbca3d4630ff47875de6702c",
+        "git_blob": "3cb416c199e7054f78c8b49278e3dbaa7069dd90"
+      },
+      {
+        "name": "WORK_BUDGET.json",
+        "bytes": 3875,
+        "sha256": "de9f40a7abe52e1fb7c9a88e5ea2d28a66d7e10bce604e1d06b6a6cec31968c7",
+        "git_blob": "d19f3710e362ea2c2606836b48407bfec5724958"
+      },
+      {
+        "name": "PROCESS.json",
+        "bytes": 6352,
+        "sha256": "404314bfa7d38d08019db68525521295080fde75e8b8af28024dc45ebb26ab67",
+        "git_blob": "d25ba2d33e7e927209bf5ac797c7f3e3f3d9d8e4"
+      },
+      {
+        "name": "SOURCE_CLOSURE.json",
+        "bytes": 4034,
+        "sha256": "fb4742fb304d11cfc0b0c2d26b8a8224d6258ecadc467c6e6897ee472a50f24d",
+        "git_blob": "6f087633da35fa0d2bfcb051fe1d642d40d43392"
+      },
+      {
+        "name": "THEORY_ZH.md",
+        "bytes": 8874,
+        "sha256": "2b4038cc2e2064661f4460bb3770f221291385a625d69d76f548499b11cb4891",
+        "git_blob": "9ceff3f2688ddb3f63c4cb66a73c5137671472d8"
+      },
+      {
+        "name": "README_ZH.md",
+        "bytes": 2948,
+        "sha256": "b7ab3f0a2df1fd0a7ac1741e9afe531bcb06e920841c734556c1f85dc6b1dfb4",
+        "git_blob": "d4f71d03355e69dac3738322bc82ddfc513e6a3a"
+      },
+      {
+        "name": "SCOPE.json",
+        "bytes": 1597,
+        "sha256": "d9912995b936ce34bd4c33e5b789b9545fa372ed91252f1f7da3de7f18d17aa6",
+        "git_blob": "b4587c6aa7997bf847b13918d9dd55365e73fd5e"
+      },
+      {
+        "name": "STATIC_METADATA.json",
+        "bytes": 3189,
+        "sha256": "f26d6c4c98465f56e8ab1fbab5e2afdf332ec1d530ffd22b12f1c23eb17b31b7",
+        "git_blob": "d62485cf1054ceb73538c9856973ddb6dc324e7a"
+      }
+    ],
+    "read_accounting": {
+      "fixed_admission_bytes": 103056,
+      "unique_scientific_inputs": 105,
+      "unique_scientific_input_bytes": 19484358,
+      "normal_pin_reads": 251,
+      "normal_full_file_read_bytes": 99878764,
+      "stdin_bytes": 56750,
+      "total_with_stdin": 99935514,
+      "cap_bytes": 134217728
+    },
+    "observed_old_receiver": {
+      "cpu_seconds": 3.274159,
+      "wall_seconds": 4.136714048683643,
+      "rss_bytes": 58626048,
+      "normal_file_read_bytes": 99348385,
+      "pin_reads": 241
+    },
+    "nonblocking_documentation_note": "WORK_BUDGET.old_actual_basis.old_work_limits.cpu_seconds=25 is the old RLIMIT soft limit; old source check() actually used a 24-second CPU work condition. New current limits are explicitly 20/24 work/publication, RLIMIT25/26 and are consistent.",
+    "actual_receiver_result": null,
+    "checks_credited": 393,
+    "excluded_non_evidential_self_comparison": 1
+  },
+  "terminal_delta_and_original_identity": {
+    "checks": 95,
+    "patch": {
+      "hunks": 2,
+      "additions": 3,
+      "deletions": 4,
+      "both_full_images_equal": true
+    },
+    "old_input_selected_metadata_only": {
+      "bytes": 51711,
+      "sha256": "551b9d354596fd9881b18edea8494b4af4fd692472377b25939e892ba42f0ead",
+      "git_blob": "9cfe86bf9e1f1cc676e97fa0923e109f35fe5a61"
+    },
+    "source_execution": false
+  },
+  "author_metadata_checks_not_reexecuted": 318,
+  "source_code_execution": false,
+  "scientific_data_receiver_execution": false,
+  "metadata_scope": "JavaScript text/JSON comparison, immutable pin hashes, exact textual diff roundtrip and file length accounting only",
+  "review": {
+    "bytes": 13645,
+    "sha256": "cb4c83b389bb306fb1371922195da9c50ef5578afd7d77536f2c78ea05823a1e",
+    "git_blob": "29f9a35ef4543a4c0e1fc9fc112ff4f31548006f"
+  },
+  "independent_receiver_result": null
+}

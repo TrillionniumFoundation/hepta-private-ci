@@ -1,0 +1,52 @@
+{
+  "source_questions": [
+    {
+      "id": "P49-01",
+      "path": "codex-rs/ext/agent/src/lib.rs",
+      "git_blob": "bcd8fbb69ec5126ead8e663e95b9f2ce66e97da8",
+      "lines": [
+        65,
+        91
+      ],
+      "scope": "ordinary resource ownership after successful spawn before first turn accepted",
+      "status": "resolved_to_source_confirmed_ordinary_contract_gap",
+      "finding_id": "F49-01",
+      "runtime_reproduction": false
+    },
+    {
+      "id": "P49-02",
+      "status": "resolved_to_source_confirmed_ordinary_contract_gap",
+      "path": "codex-rs/ext/goal/src/tool.rs",
+      "git_blob": "f15a5e90fbb4c870a30a5087f0cf354436aa58f3",
+      "lines": [
+        228,
+        298
+      ],
+      "observation_zh": "handle_update在account函数返回/permit释放后以expected_goal_id=None改变当前thread goal；GoalService对外set/clear使用独立goal_state_permit，tool本身不携该permit。需只读持久层和合法调用序列确认是否需要目标身份绑定；未运行或复现。",
+      "finding_id": "F49-02",
+      "runtime_reproduction": false
+    }
+  ],
+  "prior_B48_collab_status": {
+    "status": "closed_no_new_defect_confirmed",
+    "evidence_path": "codex-rs/app-server/src/bespoke_event_handling.rs",
+    "git_blob": "e15d859cce6288c5c27986d65e37bf20364b299c",
+    "ranges": [
+      [
+        893,
+        919
+      ],
+      [
+        1010,
+        1065
+      ],
+      [
+        1336,
+        1380
+      ]
+    ],
+    "conclusion_zh": "V2消费canonical item，旧collab begin/end不作为本次成功依据；close/interrupted watch清理先核ThreadManager确实无该实例。旧previous status不足以推出新运行态成功，不为此改源码。"
+  },
+  "context_only_source_credit": 0,
+  "source_execution": false
+}

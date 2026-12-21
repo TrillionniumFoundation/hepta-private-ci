@@ -1,0 +1,25 @@
+--- a/receive_joint_f64_process_status.py
++++ b/receive_joint_f64.py
+@@ -155,11 +155,11 @@
+  assert S["old_manifest_path"]==scientific["receipts"]["original_joint_manifest"]["path"]
+  assert S["old_receiver_path"]==scientific["receipts"]["original_joint_receiver"]["path"]
+  q=S["terminal"];terminal=parse(read(q["path"],q["bytes"],q["sha256"]))
+- assert terminal["job_id"]==S["scientific_job"] and terminal["state"] in ("succeeded","failed")
++ assert terminal["job_id"]==S["scientific_job"] and terminal["launch_nonce"]==S["scientific_launch_nonce"]
+  assert type(terminal["exit_code"]) is int and terminal["exit_code"] in (0,1)
+  assert terminal["output_complete"] is True and terminal["output_durable"] is True
+- assert terminal["terminal_publication_confirmed"] is True and terminal["audit_recorded"] is True
+- assert terminal["cancelled"] is False and terminal["timed_out"] is False and terminal["automatic_retry"] is False
++ assert terminal["terminal_publication_protocol"]==1 and type(terminal["at_unix_ms"]) is int and terminal["at_unix_ms"]>0
++ assert terminal["cancelled"] is False and terminal["timed_out"] is False
+  for name in ("stdout","stderr"):
+   assert terminal["log_synced"][name] is True and terminal["log_truncated"][name] is False
+   assert terminal["log_errors"][name] is None and terminal["log_bytes"][name]["stored"]==terminal["log_bytes"][name]["seen"]
+@@ -170,7 +170,6 @@
+  reason="COMPLETE_F32_PRIMAL_F64_ADJOINT_FUNCTIONAL" if manifest["functional_passed"] else "COMPLETE_MENU_FUNCTIONAL_MISMATCH"
+  assert manifest["reason"]==reason and manifest["files"]==S["files"] and len(S["files"])==36
+  assert terminal["exit_code"]==(0 if manifest["functional_passed"] else 1)
+- assert terminal["state"]==("succeeded" if terminal["exit_code"]==0 else "failed")
+  assert root.is_absolute() and root.resolve()==root and root.is_dir()
+  assert S["manifest"]["path"]==str(root/"ARTIFACT_MANIFEST.json")
+  names=[r["name"] for r in S["files"]];assert len(set(names))==36

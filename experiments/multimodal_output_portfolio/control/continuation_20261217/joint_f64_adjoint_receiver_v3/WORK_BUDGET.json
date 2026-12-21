@@ -1,0 +1,108 @@
+{
+  "schema": "joint-f64-adjoint-data-reception-budget.v2",
+  "source": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-joint-f64-adjoint-reception-v3/source/receive_joint_f64.py",
+    "bytes": 27874,
+    "sha256": "01c5441d88213e4a31974914a4ceaa39c5d0861cf7e501353af2f3431c4ae67e",
+    "git_blob": "2ebf900fac911d03f524a1c4f1892a9b6dc91083"
+  },
+  "scientific_menu_extended": false,
+  "author_execution": false,
+  "process_limits": {
+    "work_cpu_seconds": 20,
+    "work_wall_seconds": 35,
+    "publication_total_cpu_seconds": 24,
+    "publication_total_wall_seconds": 43,
+    "source_RLIMIT_CPU_soft_hard": [
+      25,
+      26
+    ],
+    "source_real_time_alarm_seconds": 43,
+    "outer_wall_seconds": 45,
+    "memory_cgroup_bytes": 536870912,
+    "memory_swap_max": 0,
+    "cpu_quota_percent": 100,
+    "one_allowed_cpu": 0,
+    "nice": 15,
+    "subprocess_count": 0
+  },
+  "data_limits": {
+    "read_bytes_cap": 134217728,
+    "per_read_file_cap": 8388608,
+    "stdin_bytes_cap": 262144,
+    "result_file_cap": 1048576,
+    "manifest_file_cap": 1048576,
+    "total_report_cap": 2097152
+  },
+  "complete_run_accounting": {
+    "normal_pin_reads": 251,
+    "normal_full_file_read_bytes": 99878776,
+    "stdin_bytes": 56750,
+    "normal_total_read_plus_stdin": 99935526,
+    "scientific_fixed_inputs_unique": 105,
+    "scientific_fixed_inputs_bytes": 19484358,
+    "fixed_input_full_hash_passes": 2,
+    "actual_files": 37,
+    "actual_payload_bytes": 60806992,
+    "actual_manifest_bytes": 5008,
+    "forward_containers_bytes": 58365696,
+    "original_ZIP_members_each": 78,
+    "original_ZIP_uncompressed_cap_each": 2097152
+  },
+  "integer_work": {
+    "F64_to_F32_words": 480,
+    "F64_input_significand_bits": 53,
+    "rounding_shift_absolute_cap": 2048,
+    "no_parameter_gradient_recomputation": true
+  },
+  "same_finite_menu": {
+    "forward_finite_words": 14580704,
+    "segments": 3392,
+    "scalar_comparisons": 216,
+    "actor_comparisons": 960,
+    "original_values": 24,
+    "resource_Fraction_products": 584
+  },
+  "extra_diagnostic_menu": {
+    "policy_bias_saved_F64_words": 480,
+    "policy_bias_exact_RNE_relations": 480,
+    "native_contrast_links": 72,
+    "saved_policy_primal_records": 144,
+    "saved_policy_slope_words_including_duplicate_alias": 720,
+    "max_policy_reverse_records": 768,
+    "max_policy_reverse_F64_words": 7680
+  },
+  "old_actual_basis": {
+    "receipt_git": "32722d460ce411e578d3f9c0005643994b941749",
+    "source_git": "09c14c6b0f19c9d30f2b1308a623eb8649ff98be",
+    "old_work_limits": {
+      "cpu_seconds": 25,
+      "wall_seconds": 45,
+      "read_bytes": 134217728
+    },
+    "observed_cpu_seconds": 3.274159,
+    "observed_wall_seconds": 4.136714048683643,
+    "observed_rss_bytes": 58626048,
+    "observed_read_bytes": 99348385,
+    "observed_pin_reads": 241,
+    "scope": "Observed original complete-mismatch receiver only; not a timing guarantee for this new implementation."
+  },
+  "publication": {
+    "file_names": [
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "retains_complete_mismatch_as_data": true,
+    "exit0_requires_accepted_complete": true,
+    "failure_preserves_original_exception": true,
+    "work_read_budget_disabled_only_after_entering_publication": true,
+    "CPU_wall_and_output_caps_remain_active": true,
+    "early_stdin_or_output_root_admission_failure": "No fabricated result; original external terminal/log required.",
+    "hard_limit_or_publication_failure": "Retain existing files and external status. No automatic replay or invented completion."
+  },
+  "scope_boundary": [
+    "All shared-gradient arrays are not present in saved evidence; 96 policy_b five-word blocks are fully received, other gradient block hashes remain metadata.",
+    "No source import or model/codec/VJP/JVP/reverse replay.",
+    "No expanded candidate or training menu, and no tolerance change."
+  ]
+}
