@@ -1,0 +1,85 @@
+{
+  "plan": {
+    "actual_paths": 3231,
+    "baselines": [
+      "initial_dynamic",
+      "actor_only",
+      "generator_only",
+      "joint",
+      "static_T",
+      "initial_static_T"
+    ],
+    "budget": 18000,
+    "checkpoint_step": 600,
+    "export_batch_size": 64,
+    "feature_atol": 2e-11,
+    "fee": 5e-06,
+    "image_atol": 2e-11,
+    "input_sha256": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+    "law_batches": 54,
+    "mass_atol": 2e-13,
+    "numpy": "2.3.5",
+    "old_models_reexecuted": 0,
+    "policies": [
+      "path_zero",
+      "path_loo",
+      "event_bound_loo"
+    ],
+    "probability_atol": 2e-10,
+    "python": [
+      3,
+      14,
+      4
+    ],
+    "sample_seed_prefix": 20261221,
+    "seeds": [
+      1103,
+      2207,
+      3301
+    ],
+    "source_training_freeze": "02a1b7ced37f204aef2627ef05e61d2c143fd94c25aed92ec019c81b64f5d766",
+    "source_training_publication": "48d0160fee7c567fb0593591873050caa9832ff7",
+    "target_sha256": "dbcc2b795b939b1521b0dd7d5d2b6b4d796614d84129873fac6bdeb57fb49942",
+    "validation_previously_used": true,
+    "validation_rows": 359
+  },
+  "schema": "hepta.selected-trajectory-evaluation.freeze.v1",
+  "sources": {
+    "PROTOCOL.md": {
+      "bytes": 4893,
+      "sha256": "899e952b756adbe36ef6de823870c199fa47d700e74e57783f646b66ed5c31a3"
+    },
+    "baseline_gate.py": {
+      "bytes": 3850,
+      "sha256": "96b1c5b3cd9977d948e3c111a519cac256bb920a82de4108c7cb54861d366e5d"
+    },
+    "checkpoint_gate.py": {
+      "bytes": 10657,
+      "sha256": "e205f35ce3a0fbb93b24546188fc3655433c8db2453dd5fafca26b967799fc1a"
+    },
+    "eval_common.py": {
+      "bytes": 6783,
+      "sha256": "a4203f3793694cdbc5218b0c25e770755200f58686a4e75e1cee9212a398d8db"
+    },
+    "export.py": {
+      "bytes": 8850,
+      "sha256": "286f7428e6f50fa61a4d0da4fc1617b7b949641ecc831cc9a59126fa9c56316b"
+    },
+    "laws.py": {
+      "bytes": 3504,
+      "sha256": "d66f88d28b47ee286a1eeb6d0fbe86300b66f508ff9b3edd65ec5d9ea37f6ee0"
+    },
+    "paths.py": {
+      "bytes": 15392,
+      "sha256": "bfab4aab41cebead80f7c5c7ed937cba0a4c320029f8bce93e1017c40b5dfca7"
+    },
+    "score.py": {
+      "bytes": 16151,
+      "sha256": "4cdc491bd32188d833d5956274a0d8b12bbf5d7eb8c672ab9ae724a5209a7f5a"
+    },
+    "score_stats.py": {
+      "bytes": 7514,
+      "sha256": "dbfc51048a7305002d1bfa13d5cee3bbcf18e8f0eace2658948ed3e5e0a82e39"
+    }
+  }
+}
