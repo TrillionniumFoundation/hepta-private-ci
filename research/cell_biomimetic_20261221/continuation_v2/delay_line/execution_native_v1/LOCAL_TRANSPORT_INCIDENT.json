@@ -1,0 +1,31 @@
+{
+  "incidents": [
+    {
+      "all_17_download_chunks_previously_verified_in_tmp": true,
+      "complete_file": "EVIDENCE.tar.xz.part000",
+      "incomplete_file": "EVIDENCE.tar.xz.part001",
+      "observed_error": "OSError errno 28 ENOSPC",
+      "observed_filesystem": "/workspace /dev/vdb 20G, available 0",
+      "observed_incomplete_bytes": 0,
+      "phase": "local archive part storage",
+      "renamed_to": "EVIDENCE.tar.xz.part001.incomplete_enospc"
+    },
+    {
+      "causal_relation_to_prior_disk_exhaustion": "not established",
+      "observed_apply_patch_failure": "Failed to write /tmp/hepta-delay-8250-recovery/delay_line/execution_native_v1/README_ZH.md",
+      "observed_executor_state": "offline",
+      "parent_reported_workspace_free_bytes_approx": 69000000,
+      "pending_copy_command_executed": false,
+      "phase": "final local recovery"
+    }
+  ],
+  "native_execution_affected": false,
+  "original_local_completed_validation": "/tmp/hepta-delay-8250-recovery/delay_line/execution_native_v1/ARCHIVE_VALIDATION.json",
+  "original_local_evidence_dir": "/workspace/scratch/82501886f443/seven-research/research/cell_biomimetic_20261221/continuation_v2/delay_line/execution_native_v1",
+  "original_local_validation_file_retrievable_during_publication": false,
+  "publication_empty_marker_is_reconstruction_of_observed_zero_bytes": true,
+  "publication_revalidation_native_calls": 0,
+  "publication_uses_original_rog_parts_only": true,
+  "remote_archive_affected": false,
+  "schema": "hepta.ring-delay-q24.transport-incidents.v1"
+}

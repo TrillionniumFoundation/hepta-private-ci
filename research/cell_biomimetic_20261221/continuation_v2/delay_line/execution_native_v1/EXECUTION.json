@@ -1,0 +1,61 @@
+{
+  "boundary_cases": 97,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/hepta-cell-8250-delay-v1/source/build.py",
+        "--compiler-root",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_source",
+        "--bootstrap",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/B3.image.bin",
+        "--recovery-receipt",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/RECOVERY_BUILD_RESULT.json",
+        "--output",
+        "/home/qian-qi/hepta-cell-8250-delay-v1/build"
+      ],
+      "label": "build",
+      "pid": 2788307,
+      "returncode": 0,
+      "stderr": "build.stderr",
+      "stdout": "build.stdout",
+      "wall_ns": 167997992
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/hepta-cell-8250-delay-v1/source/verify_native.py",
+        "--build",
+        "/home/qian-qi/hepta-cell-8250-delay-v1/build",
+        "--output",
+        "/home/qian-qi/hepta-cell-8250-delay-v1/qualification"
+      ],
+      "label": "qualification",
+      "pid": 2788310,
+      "returncode": 0,
+      "stderr": "qualification.stderr",
+      "stdout": "qualification.stdout",
+      "wall_ns": 158509589
+    }
+  ],
+  "cpu_count": 32,
+  "execution_kind": "CPU fallback after parent-recorded cloud unavailability",
+  "execution_location": "rog",
+  "frozen_source_sha256": "a2fb307df4e0164ac185d6486c09197b0d294e64027aad39ef08cd04ce012416",
+  "library_bytes": 33576,
+  "library_sha256": "aaaf045d53b30fdf1d6f47f9b18aa25899395b5f9c00d6f41d7997b8b57121d0",
+  "native_calls": 2185,
+  "native_tests_repeated": false,
+  "native_trace_sha256": "1e671b399bb65260e74aea19a3ed274cc8f7a9bbc364c9f589b715e8e3500f73",
+  "object_sha256": "b8a11d008a4b03e0cb0eae4adcf67cdeb1fb35351d086e8b21901c52eee853bd",
+  "parent_pid": 2788303,
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "schema": "hepta.ring-delay-q24.execution.v1",
+  "source_files": 13,
+  "status": "PASS",
+  "wall_ns": 374492450,
+  "zero_write_rejections": 98
+}
