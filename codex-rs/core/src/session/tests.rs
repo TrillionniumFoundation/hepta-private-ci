@@ -11583,9 +11583,12 @@ async fn turn_aborted_flushes_terminal_event_after_delivery() {
     assert!(sess.has_pending_task_terminalization());
     abort_release.notify_one();
     abort_task.await.expect("abort task should finish");
-    timeout(Duration::from_secs(/*secs*/ 2), delivery.terminalization.wait())
-        .await
-        .expect("aborted event must retain its exact completion until cleanup finishes");
+    timeout(
+        Duration::from_secs(/*secs*/ 2),
+        delivery.terminalization.wait(),
+    )
+    .await
+    .expect("aborted event must retain its exact completion until cleanup finishes");
     // Expected flushes:
     // 1. Task-runner flush after the task body observes cancellation.
     // 2. Interrupted-marker flush before TurnAborted so abort observers can reread it.
@@ -12264,9 +12267,12 @@ async fn cancelled_finish_owner_keeps_terminalizer_alive() {
     })
     .await
     .expect("detached finish terminalizer should clear its exact fence");
-    timeout(Duration::from_secs(/*secs*/ 2), delivery.terminalization.wait())
-        .await
-        .expect("terminal event must retain the exact detached finish completion");
+    timeout(
+        Duration::from_secs(/*secs*/ 2),
+        delivery.terminalization.wait(),
+    )
+    .await
+    .expect("terminal event must retain the exact detached finish completion");
     assert_eq!(1, idle_calls.load(std::sync::atomic::Ordering::SeqCst));
 
     // Let the original runner observe completion after the direct finish owner
