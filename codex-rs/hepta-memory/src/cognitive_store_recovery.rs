@@ -336,13 +336,9 @@ impl CognitiveStore {
                 return Err(error);
             }
 
-            if let Err(error) = publication.publish(
-                &canonical_root,
-                &candidate,
-                expected,
-                authority,
-                verifier,
-            ) {
+            if let Err(error) =
+                publication.publish(&canonical_root, &candidate, expected, authority, verifier)
+            {
                 pool.close().await;
                 return Err(error);
             }

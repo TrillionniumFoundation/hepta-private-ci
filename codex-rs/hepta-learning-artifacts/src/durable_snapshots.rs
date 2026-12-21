@@ -669,7 +669,13 @@ mod tests {
             ..trained_event(&actor)
         };
         assert_eq!(
-            recovered.append(recovered.head_digest(), &id("producer"), actor, next, /*now*/ 101),
+            recovered.append(
+                recovered.head_digest(),
+                &id("producer"),
+                actor,
+                next,
+                /*now*/ 101
+            ),
             Err(crate::ArtifactLifecycleJournalError::InvalidActorEvidence)
         );
     }

@@ -128,7 +128,9 @@ def inspect_cargo_delta(before, after, policy):
             "version": key[1],
         }
         expected = {tuple(x) for x in row["afterTargets"]}
-        assert len(expected) == len(row["afterTargets"]) and expected <= (set(old) | new_local)
+        assert len(expected) == len(row["afterTargets"]) and expected <= (
+            set(old) | new_local
+        )
     registry = "registry+https://github.com/rust-lang/crates.io-index"
     old_pastey = ("pastey", "0.2.1", registry)
     new_pastey = ("pastey", "0.2.3", registry)

@@ -680,7 +680,9 @@ mod tests {
             transaction.acknowledge(&withdrawal_registry(), /*now*/ 20),
             Err(ArtifactPublicationError::InvalidPhase)
         );
-        if let Err(error) = transaction.record_payload_durable(digest("payload"), /*encoded_bytes*/ 7) {
+        if let Err(error) =
+            transaction.record_payload_durable(digest("payload"), /*encoded_bytes*/ 7)
+        {
             panic!("payload durability failed: {error}");
         }
         assert_eq!(
@@ -784,7 +786,9 @@ mod tests {
         };
         assert_eq!(prepared.phase(), ArtifactPublicationPhaseV1::Prepared);
 
-        if let Err(error) = transaction.record_payload_durable(digest("payload"), /*encoded_bytes*/ 7) {
+        if let Err(error) =
+            transaction.record_payload_durable(digest("payload"), /*encoded_bytes*/ 7)
+        {
             panic!("payload durability failed: {error}");
         }
         let mut recovered =
@@ -831,13 +835,19 @@ mod tests {
                 Ok(value) => value,
                 Err(error) => panic!("witness recovery failed: {error}"),
             };
-        assert!(recovered.acknowledge(&withdrawal_registry(), /*now*/ 21).is_ok());
+        assert!(
+            recovered
+                .acknowledge(&withdrawal_registry(), /*now*/ 21)
+                .is_ok()
+        );
     }
 
     #[test]
     fn art_07_withdrawal_advance_blocks_recovered_publication() {
         let mut transaction = prepared();
-        if let Err(error) = transaction.record_payload_durable(digest("payload"), /*encoded_bytes*/ 7) {
+        if let Err(error) =
+            transaction.record_payload_durable(digest("payload"), /*encoded_bytes*/ 7)
+        {
             panic!("payload durability failed: {error}");
         }
 
@@ -876,7 +886,9 @@ mod tests {
     #[test]
     fn art_07_registry_projection_cannot_swap_payload_or_identity() {
         let mut transaction = prepared();
-        if let Err(error) = transaction.record_payload_durable(digest("payload"), /*encoded_bytes*/ 7) {
+        if let Err(error) =
+            transaction.record_payload_durable(digest("payload"), /*encoded_bytes*/ 7)
+        {
             panic!("payload durability failed: {error}");
         }
         let mut registry = ArtifactRegistry::new();

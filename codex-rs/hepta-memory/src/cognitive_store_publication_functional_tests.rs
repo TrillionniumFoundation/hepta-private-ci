@@ -5,13 +5,11 @@ use std::fs;
 
 use pretty_assertions::assert_eq;
 
-use super::PreparedActiveDatabase;
 use super::super::COGNITIVE_ACTIVE_DB_POINTER;
+use super::PreparedActiveDatabase;
 
-const CANDIDATE_NAME: &str =
-    "cognitive_recovered_v1_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.sqlite3";
-const PREVIOUS_NAME: &str =
-    "cognitive_recovered_v1_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.sqlite3";
+const CANDIDATE_NAME: &str = "cognitive_recovered_v1_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.sqlite3";
+const PREVIOUS_NAME: &str = "cognitive_recovered_v1_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.sqlite3";
 
 #[test]
 fn prepared_pointer_becomes_active_only_when_published() -> Result<(), Box<dyn Error>> {

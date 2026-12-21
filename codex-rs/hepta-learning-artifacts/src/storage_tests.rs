@@ -177,7 +177,12 @@ fn snapshot_reopens_exact_history_and_revoked_ancestors() {
 #[test]
 fn payload_rejects_wrong_bytes_without_reusing_its_created_target() {
     let mut registry = ArtifactRegistry::new();
-    register(&mut registry, "policy", /*predecessor*/ None, b"policy-v1");
+    register(
+        &mut registry,
+        "policy",
+        /*predecessor*/ None,
+        b"policy-v1",
+    );
 
     let rejected = TestFile::new();
     assert_eq!(
@@ -348,7 +353,12 @@ fn bytes_appearing_after_atomic_creation_are_indeterminate() {
 #[test]
 fn every_truncation_and_wrong_external_witness_rejects_without_repair() {
     let mut registry = ArtifactRegistry::new();
-    register(&mut registry, "policy", /*predecessor*/ None, b"policy");
+    register(
+        &mut registry,
+        "policy",
+        /*predecessor*/ None,
+        b"policy",
+    );
     let file = TestFile::new();
     let receipt =
         write_registry_snapshot(file.create().fixture("test fixture"), &registry, binding())
@@ -419,7 +429,12 @@ fn sensor_core_kind_survives_durable_registry_roundtrip() {
 #[test]
 fn revoked_payload_cannot_be_loaded_from_current_registry() {
     let mut registry = ArtifactRegistry::new();
-    register(&mut registry, "policy", /*predecessor*/ None, b"policy");
+    register(
+        &mut registry,
+        "policy",
+        /*predecessor*/ None,
+        b"policy",
+    );
     let file = TestFile::new();
     write_candidate_payload(
         file.create().fixture("test fixture"),
@@ -445,7 +460,12 @@ fn revoked_payload_cannot_be_loaded_from_current_registry() {
 #[test]
 fn payload_corruption_and_invalid_receipt_reject() {
     let mut registry = ArtifactRegistry::new();
-    register(&mut registry, "policy", /*predecessor*/ None, b"policy");
+    register(
+        &mut registry,
+        "policy",
+        /*predecessor*/ None,
+        b"policy",
+    );
     let file = TestFile::new();
     write_candidate_payload(
         file.create().fixture("test fixture"),
@@ -491,7 +511,12 @@ fn contained_write_rejects_escape_and_validates_before_create() {
     let root = TestFile::new();
     fs::create_dir(&root.0).fixture("test fixture");
     let mut registry = ArtifactRegistry::new();
-    register(&mut registry, "policy", /*predecessor*/ None, b"policy-v1");
+    register(
+        &mut registry,
+        "policy",
+        /*predecessor*/ None,
+        b"policy-v1",
+    );
 
     assert_eq!(
         CreateOnlyArtifactFile::create_beneath_trusted_root(&root.0, "../escape").err(),

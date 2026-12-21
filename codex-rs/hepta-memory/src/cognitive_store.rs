@@ -71,10 +71,10 @@ mod checkpoint_bind;
 #[path = "cognitive_store_gate_tests.rs"]
 mod gate_tests;
 
-#[path = "cognitive_store_recovery.rs"]
-mod recovery;
 #[path = "cognitive_store_publication.rs"]
 mod publication;
+#[path = "cognitive_store_recovery.rs"]
+mod recovery;
 pub use publication::CognitiveRecoveryGrantProvider;
 pub use publication::CognitiveRecoveryPublication;
 #[cfg(windows)]

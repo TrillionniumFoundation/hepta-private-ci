@@ -356,7 +356,10 @@ async fn dispatched_source_redaction_quarantines_startup_and_late_projection() -
                 .begin_inbox_dispatch(&event_id, /*begun_at_ms*/ 12)
                 .await?;
         } else {
-            fixture.runtime.process_event(&event_id, /*now_ms*/ 12).await?;
+            fixture
+                .runtime
+                .process_event(&event_id, /*now_ms*/ 12)
+                .await?;
             if matches!(
                 state,
                 InboxDispatchState::Admitted | InboxDispatchState::Completed
@@ -396,7 +399,11 @@ async fn dispatched_source_redaction_quarantines_startup_and_late_projection() -
             .inbox_dispatch(&event_id)
             .await?
             .ok_or_else(|| anyhow::anyhow!("raw dispatch is missing"))?;
-        fixture.trace.lock().map_err(|error| anyhow::anyhow!("trace mutex poisoned: {error}"))?.clear();
+        fixture
+            .trace
+            .lock()
+            .map_err(|error| anyhow::anyhow!("trace mutex poisoned: {error}"))?
+            .clear();
         let decision = MatrixSyncDecisionV2::Commit {
             batch: MatrixSyncBatchV2 {
                 schema_version: MATRIX_SYNC_MUTATION_SCHEMA_VERSION_V2,
@@ -440,9 +447,18 @@ async fn dispatched_source_redaction_quarantines_startup_and_late_projection() -
             |_thread_id| async { panic!("quarantined thread must not be resumed") },
         )
         .await?;
-        assert_eq!(*fixture.trace.lock().map_err(|error| anyhow::anyhow!("trace mutex poisoned: {error}"))?, vec!["sync-commit"]);
+        assert_eq!(
+            *fixture
+                .trace
+                .lock()
+                .map_err(|error| anyhow::anyhow!("trace mutex poisoned: {error}"))?,
+            vec!["sync-commit"]
+        );
         assert!(matches!(
-            fixture.runtime.process_event(&event_id, /*now_ms*/ 21).await?,
+            fixture
+                .runtime
+                .process_event(&event_id, /*now_ms*/ 21)
+                .await?,
             MatrixDispatchOutcome::Quarantined { .. }
         ));
         for notification in [
@@ -487,7 +503,14 @@ async fn dispatched_source_redaction_quarantines_startup_and_late_projection() -
             fixture.runtime.store().inbox_dispatch(&event_id).await?,
             Some(original)
         );
-        assert!(fixture.runtime.store().pending_outbox(/*limit*/ 10).await?.is_empty());
+        assert!(
+            fixture
+                .runtime
+                .store()
+                .pending_outbox(/*limit*/ 10)
+                .await?
+                .is_empty()
+        );
         fixture.runtime.store().close().await;
     }
     Ok(())
