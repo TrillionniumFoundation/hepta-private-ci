@@ -171,6 +171,8 @@ fn product_receipt_rebinds_to_its_causal_ledger() -> TestResult {
         ),
         Ok(())
     );
+    append_retrieval(&mut writer)?;
+    writer.revalidate_dataset_snapshot(&receipt, /*now*/ 50)?;
     Ok(())
 }
 
@@ -216,6 +218,10 @@ fn product_receipts_rebind_each_objective_in_a_shared_ledger() -> TestResult {
     );
 
     rotate_objective(&mut writer, original_objective)?;
+    assert!(matches!(
+        writer.revalidate_dataset_snapshot(&other, /*now*/ 50),
+        Err(ProductionLedgerError::Binding("dataset objective"))
+    ));
     let original = freeze_current(&writer)?;
     assert_eq!(original.snapshot.source_record_digests, original_sources);
     assert_eq!(original.snapshot.eligible_frontier, 4);
