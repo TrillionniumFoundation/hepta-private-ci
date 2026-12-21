@@ -1,0 +1,65 @@
+--- v1/source/contract.py
++++ v2/source/contract.py
+@@ -1,7 +1,7 @@
+ """One already stored N2 checkpoint, one original-profile fixed177 evaluation."""
+ from value_io import need
+ 
+-KEY='wsp4f65-n2-original-profile-actual-value177-20261221-v1'
++KEY='wsp4f65-n2-original-profile-actual-value177-20261221-v2'
+ CANDIDATE_SHA='b34630c5a9aada30226d6f23d2389e2e5a680feaa3389022e2e7ae2c80c8dc6b'
+ N2_KEY='wsp4f65-n1-terminal-native-storage-fullsafe-20261221-v1'
+ E6_KEY='wsp601614-support1-actual-value-fixed177-20261220-v1'
+--- v1/source/n3_bridge.py
++++ v2/source/n3_bridge.py
+@@ -4,8 +4,40 @@
+ import gzip,json,struct
+ from value_io import need,sha,checked_file
+ from support_contract import LAWS
+-from contract import E6_KEY
++from contract import E6_KEY,N2_KEY
+ from n3_binding import same,parent_complete,bind_numeric_profile
++
++def _unique_n2_artifact_index(items,label):
++    need(type(items) is list,'N2 artifact list '+label)
++    index={}
++    for item in items:
++        need(type(item) is dict and type(item.get('name')) is str
++             and item['name'] not in index,'N2 unique artifact name '+label)
++        need(type(item.get('bytes')) is int and item['bytes']>=0
++             and type(item.get('sha256')) is str and len(item['sha256'])==64
++             and all(c in '0123456789abcdef' for c in item['sha256']),
++             'N2 artifact identity schema '+label)
++        index[item['name']]=item
++    return index
++
++def bind_n2_action_streams(result,protocol,parent,pins):
++    need(parent_complete(parent),'complete original N2 stream parent')
++    need(result['scientific_key']==protocol['scientific_key']==parent['key']==N2_KEY,
++         'one original N2 stream execution')
++    need(parent['protocol_sha256']==pins['N2_PROTOCOL.json']['sha256'],
++         'original N2 stream protocol pin')
++    need(result['scientific_completed'] is True and type(result['exit_code']) is int
++         and result['exit_code']==0 and result['status']=='STORED_EXACT_FULL_SAFE_FAILED',
++         'completed original N2 negative result retained')
++    pindex=_unique_n2_artifact_index(parent['artifacts'],'parent')
++    rindex=_unique_n2_artifact_index(result['retained_scientific_files'],'retained streams')
++    need('RESULT_PUBLIC.json' in pindex and same(pindex['RESULT_PUBLIC.json'],pins['N2_RESULT.json']),
++         'original N2 parent binds full result')
++    for role,name in (('STATE_ACTIONS.u8','N2_STATE_ACTIONS.u8'),('GROUP_ACTIONS.u8','N2_GROUP_ACTIONS.u8')):
++        need(role in rindex and role in pindex,'original N2 stream present in both inventories '+role)
++        need(same(rindex[role],pins[name]) and same(pindex[role],pins[name]),
++             'same original N2 stream bytes in result and parent '+role)
++    return True
+ 
+ class SavedE6Bridge:
+     def __init__(self,p,binding,cases,profile,cost):
+@@ -76,8 +108,7 @@
+              and safe['complete_groups']==48139 and safe['complete_states']==76984,'complete filtered safety goal')
+         for role,name in (('FULL_GROUP_ALLOWED_MASK.u8','SAFE_GROUPS.u8'),('FULL_ROW_ALLOWED_MASK_AFTER_OLD.u8','SAFE_ROWS.u8')):
+             need(same({x['name']:x for x in safe['artifacts']}[role],pins[name]),'exact old safe mask '+role)
+-        for role,name in (('STATE_ACTIONS.u8','N2_STATE_ACTIONS.u8'),('GROUP_ACTIONS.u8','N2_GROUP_ACTIONS.u8')):
+-            need(same({x['name']:x for x in nr['completed_artifacts']}[role],pins[name]),'saved N2 exact actions '+role)
++        bind_n2_action_streams(nr,np,d['N2_PARENT.json'],pins)
+         self.actions=[None]*48139;self.row_unsafe=[];self.action_differences=[];self.rows_done=0
+         self.meta={'original_e6_result':pins['E6_RESULT.json'],'original_e6_protocol':pins['E6_PROTOCOL.json'],
+             'old_values_recomputed':False,'old_Actor_calls':0,'old_DP_calls':0,'all_worlds_exposed':True,

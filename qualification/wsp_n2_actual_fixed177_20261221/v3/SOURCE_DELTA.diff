@@ -1,0 +1,552 @@
+--- v2/contract.py
++++ v3/contract.py
+@@ -1,7 +1,7 @@
+ """One already stored N2 checkpoint, one original-profile fixed177 evaluation."""
+ from value_io import need
+ 
+-KEY='wsp4f65-n2-original-profile-actual-value177-20261221-v2'
++KEY='wsp4f65-n2-original-profile-missing-only-completion177-20261221-v3'
+ CANDIDATE_SHA='b34630c5a9aada30226d6f23d2389e2e5a680feaa3389022e2e7ae2c80c8dc6b'
+ N2_KEY='wsp4f65-n1-terminal-native-storage-fullsafe-20261221-v1'
+ E6_KEY='wsp601614-support1-actual-value-fixed177-20261220-v1'
+@@ -9,33 +9,7 @@
+             'VECLIB_MAXIMUM_THREADS','BLIS_NUM_THREADS')
+ PROFILE_FIELDS=('python','python_executable','numpy','byteorder','pointer_bits','machine','uname',
+                 'FE_TONEAREST','numpy_core','numerical_libraries','thread_environment')
+-EXPECTED={
+- 'restored_old_membership_states':13452,'restored_new_membership_states':7140,
+- 'restored_old_group_records':8202,'restored_new_witness_records':4448,
+- 'Actor_started':76984,'Actor_returned':76984,'Actor_completed':76984,'actual_Actor_instances':1,
+- 'actual_argmax_started':177,'actual_argmax_completed':177,'actual_argmax_rows':76984,
+- 'observed_H48_rows':76984,'observed_H48_bytes':29561856,
+- 'same_call_H48_artifact_identity_checks':177,'fixed_terminal_projection_identity_checks':177,
+- 'fixed_nonQ_output_word_comparisons':3618248,'fixed_nonQ_output_word_mismatches':0,
+- 'old_forward_files_read':531,'old_forward_bytes_bound':92380800,'old_action_rows_read':230952,
+- 'old_exact_value_fraction_parses':461904,'e6_exact_value_fraction_parses':153968,
+- 'historical49_value_fraction_parses':109272,'paired_exact_value_difference_rows':725144,
+- 'e6_saved_action_rows_read':76984,'e6_value_files_read':354,'group_join_rows':76984,
+- 'actual_group_first_actions':48139,'actual_group_repeat_consistency_checks':28845,
+- 'actual_row_safe_membership_checks':76984,'actual_group_safe_membership_checks':48139,
+- 'N2_exact_action_row_comparisons':76984,'N2_exact_group_action_comparisons':48139,
+- 'retained_path_edge_identity_checks':11,'DP_started':354,'DP_completed':354,
+- 'fresh_value_passes':354,'fresh_value_updates':153968,'law_graphs_validated':354,
+- 'all_action_edges_validated':166956,'actual_model_F64_word_bindings':4324,
+- 'candidate_complete_nonQ_literal_bindings':1,'candidate_original_F32_word_lift_checks':147,
+- 'candidate_Q147_json_lift_word_checks':147,'candidate_model_JSON_parses':1,'reference_model_JSON_parses':1,
+- 'original_Actor_AST_loads':1,'original_exact_value_core_loads':1,
+- 'transient_Z48_snapshots_from_completed_rows':76984,'prior_argmin_started':153968,'prior_argmin_completed':153968,
+- 'prior_linspace_started':76984,'prior_linspace_completed':76984,'clip_started':76984,'clip_completed':76984,
+- 'exp_started':76984,'exp_completed':76984,'hidden_tanh_started':76984,'hidden_tanh_completed':76984,
+- **{k:0 for k in ('old_Actor_calls','old_DP_calls','old_argmax_calls','new_RN','new_checkpoints','solver_calls',
+-                  'training_steps','native_calls','candidate_selection','new_worlds','new_labels','new_advantage_rows')}
+-}
++EXPECTED={'Actor_completed': 9744, 'Actor_returned': 9744, 'Actor_started': 9744, 'DP_completed': 45, 'DP_started': 45, 'N2_exact_action_row_comparisons': 76984, 'N2_exact_group_action_comparisons': 48139, 'actual_Actor_instances': 1, 'actual_argmax_completed': 22, 'actual_argmax_rows': 9744, 'actual_argmax_started': 22, 'actual_group_first_actions': 48139, 'actual_group_repeat_consistency_checks': 28845, 'actual_group_safe_membership_checks': 48139, 'actual_model_F64_word_bindings': 4324, 'actual_row_safe_membership_checks': 76984, 'all_action_edges_validated': 21776, 'candidate_Q147_json_lift_word_checks': 147, 'candidate_complete_nonQ_literal_bindings': 1, 'candidate_model_JSON_parses': 1, 'candidate_original_F32_word_lift_checks': 147, 'candidate_selection': 0, 'clip_completed': 9744, 'clip_started': 9744, 'e6_exact_value_fraction_parses': 20612, 'e6_saved_action_rows_read': 10306, 'e6_value_files_read': 46, 'exp_completed': 9744, 'exp_started': 9744, 'fixed_nonQ_output_word_comparisons': 457968, 'fixed_nonQ_output_word_mismatches': 0, 'fixed_terminal_projection_identity_checks': 22, 'fresh_value_passes': 45, 'fresh_value_updates': 20050, 'group_join_rows': 76984, 'hidden_tanh_completed': 9744, 'hidden_tanh_started': 9744, 'historical49_value_fraction_parses': 0, 'law_graphs_validated': 45, 'native_calls': 0, 'new_RN': 0, 'new_advantage_rows': 0, 'new_checkpoints': 0, 'new_labels': 0, 'new_worlds': 0, 'observed_H48_bytes': 3741696, 'observed_H48_rows': 9744, 'old_Actor_calls': 0, 'old_DP_calls': 0, 'old_action_rows_read': 30918, 'old_argmax_calls': 0, 'old_exact_value_fraction_parses': 61836, 'old_forward_bytes_bound': 12367200, 'old_forward_files_read': 69, 'original_Actor_AST_loads': 1, 'original_exact_value_core_loads': 1, 'paired_exact_value_difference_rows': 80200, 'prior_argmin_completed': 19488, 'prior_argmin_started': 19488, 'prior_linspace_completed': 9744, 'prior_linspace_started': 9744, 'reference_model_JSON_parses': 1, 'restored_new_membership_states': 7140, 'restored_new_witness_records': 4448, 'restored_old_group_records': 8202, 'restored_old_membership_states': 13452, 'retained_path_edge_identity_checks': 0, 'same_call_H48_artifact_identity_checks': 22, 'solver_calls': 0, 'training_steps': 0, 'transient_Z48_snapshots_from_completed_rows': 9744, 'cached_actor_blocks_bound': 155, 'cached_actor_rows_bound': 67240, 'cached_DP_passes_bound': 309, 'cached_DP_updates_bound': 133918, 'cached_partial_files_copied': 13, 'cached_partial_delta_fraction_parses': 2248, 'cached_partial_action_bytes_decoded': 562, 'cached_complete_case_summaries': 154, 'merged_policy_action_rows_read': 76984, 'cached_policy_action_rows_rechecked': 67240, 'suffix_policy_action_rows_rechecked': 9744}
+ 
+ def validate_protocol(p):
+     need(type(p) is dict and p.get('scientific_key')==KEY and p.get('review_complete') is True,
+@@ -46,13 +20,15 @@
+     need(p['support']=={'worlds':177,'states':76984,'law_names':['independent','learned'],
+          'all_exposed':True,'Fresh6_read':False,'blind_data_read':False,'law_is_candidate_own_claimed':False},
+          'unchanged exposed fixed support')
+-    need(p['expected_counts']==EXPECTED,'complete frozen accounting contract')
++    need(p['expected_counts']==EXPECTED,'complete frozen missing-only accounting contract')
++    need(p['limits']['Actor_calls']==9744 and p['limits']['DP_calls']==45 and p['limits']['DP_updates']==20050,'missing-only science cap')
++    need(p['cached_v2_post_profile_available'] is False and p['old_v2_failure_reclassified'] is False,'old lifecycle gap retained')
+     l=p['limits']
+     need(l['CPU_soft_hard_seconds']==[45,46] and l['CPU_affinity']==[0]
+          and l['address_space_bytes']==1073741824 and l['file_bytes']==4194304,
+          'original scientific resource ABI')
+-    need(l['worker_process_cpu_stop_seconds']==42 and l['worker_wall_stop_seconds']==450
+-         and l['parent_wall_timeout_seconds']==480 and l['TERM_grace_seconds']==2 and l['KILL_reap_seconds']==5,
++    need(l['worker_process_cpu_stop_seconds']==42 and l['worker_wall_stop_seconds']==900
++         and l['parent_wall_timeout_seconds']==960 and l['TERM_grace_seconds']==2 and l['KILL_reap_seconds']==5,
+          'bounded CPU and separately accounted wall escalation')
+     need(l['child_output_bytes']==201326592 and l['prelaunch_free_bytes']==268435456,
+          'retention and space admission fixed')
+--- v2/prefix_cache.py
++++ v3/prefix_cache.py
+@@ -0,0 +1,152 @@
++"""Explicit failed-run byte reuse. This never promotes the old run or calls a model/DP."""
++from pathlib import Path,PurePosixPath
++from fractions import Fraction as F
++import gzip,json
++from value_io import need,checked_file
++from n3_binding import same,bind_numeric_profile
++
++PREFIX_KEY='wsp4f65-n2-original-profile-actual-value177-20261221-v2'
++PARTIAL_NAMES=('SAVED_BASELINE_PINS.json','candidate_FORWARD.f64le','candidate_H48.f64le',
++ 'FIXED_NONQ_WORD_COMPARISON.json','FULL_INPUT_IDENTITY.json','candidate_ACTIONS.u8',
++ 'ACTUAL_ACTION_BRIDGE.json','H48_IDENTITY.json','ACTION_CHANGES_FROM_SAVED_ENDPOINTS.json',
++ 'STRUCTURAL_DIAGNOSTIC.json','ORIGINAL_PATHS.json','candidate_independent_VALUES.json.gz',
++ 'candidate_independent_ALL_PAIRED_DELTAS.json.gz')
++SEMANTIC_FIELDS=('Python_binary','numeric_dependency_pins','profile_fields_before_model_or_world',
++ 'candidate_inputs','retained_inputs','baseline_arms','binding_pin','old_execution_root','e6_execution_root',
++ 'prior177','original_full_group_archive','group_identity','value_contract','quality','support')
++
++def planned_laws(ordinal):
++ need(type(ordinal) is int and 154<=ordinal<177,'only fixed missing suffix')
++ return ('learned',) if ordinal==154 else ('independent','learned')
++
++def unique_pins(rows):
++ need(type(rows) is list,'file pin list');out={}
++ for r in rows:
++  need(type(r) is dict and type(r.get('path')) is str,'file pin path')
++  n=r['path'];q=PurePosixPath(n)
++  need(not q.is_absolute() and '..' not in q.parts and '\\' not in n and str(q)==n and n not in out,'unique confined pin')
++  need(type(r.get('bytes')) is int and r['bytes']>=0 and type(r.get('sha256')) is str
++       and len(r['sha256'])==64 and all(c in '0123456789abcdef' for c in r['sha256']),'literal pin schema')
++  out[n]=r
++ return out
++
++def metadata_admission(p,cases,parent,entry,worker,old_protocol):
++ pins=p['prefix_inputs'];oldpin=pins['protocol']
++ need(parent['scientific_key']==entry['scientific_key']==worker['scientific_key']==old_protocol['scientific_key']==PREFIX_KEY,'one original failed key')
++ need(all(x['protocol']==oldpin for x in (parent,entry,worker)),'same full old protocol pin')
++ need(all(old_protocol[k]==p[k] for k in SEMANTIC_FIELDS),'all candidate/support/value/profile semantics unchanged')
++ need(parent['scientific_completed'] is False and worker['scientific_completed'] is False
++      and entry['scientific_completed'] is False and parent['status']==worker['status']=='FAILED_OR_INCOMPLETE_DIAGNOSTIC','original failures stay failures')
++ need(parent['work_accounting']=='unknown_partial_bounded_by_durable_intents_and_protocol'
++      and parent['terminal_admission']['passed'] is False and parent['terminal_admission']['unknown_partial_work'] is True,'old unknown is not zero or complete')
++ need(parent['terminal']['reaped'] is True and parent['terminal']['timed_out'] is True
++      and type(parent['terminal']['exit_code']) is int and parent['terminal']['exit_code']==-15,'original parent TERM and reaping retained')
++ need(parent['input_source_bytes_unchanged'] is True and entry['status']=='WORKER_RETURNED' and entry['worker_invoked'] is True,'original observed return and byte recheck')
++ for d in (worker['counts'],entry['worker_counts'],parent['worker_counts']):
++  need(type(d) is dict and all(type(v) is int and v>=0 for v in d.values()) and d==p['prefix_expected_counts'],'exact literal partial counters')
++ need(worker['completed_worlds']==154 and type(worker['completed_worlds']) is int
++      and worker['completed_cases']==[r['case_id'] for r in cases[:154]],'all and only complete old cases')
++ need(worker['partial_streams']=={} and worker['denied_events']==[] and worker['errors'] and
++      len(worker['errors'])==1 and worker['errors'][0]['message']=='whole worker wall stop','known original stop without incomplete streams')
++ need(worker['active']=={'case_id':cases[154]['case_id'],'completed_rows':562,'ordinal':154,'phase':'new_candidate_exact_DP'},'exact partial boundary')
++ end=parent['durable_prefix']['last_complete_event'];dp=parent['durable_prefix']['last_durable_operation_prefix']
++ need(end['kind']=='TERMINAL' and end['completed_body'] is False and end['counts']==worker['counts'],'durable failed terminal')
++ need(dp['kind']=='DP_COMPLETE' and dp['ordinal']==154 and dp['law']=='independent' and dp['states']==562 and dp['completed_passes']==309,'last complete DP only')
++ a=unique_pins(parent['files_before_parent_result']);b=unique_pins(worker['fully_completed_artifacts'])
++ need(len(a)==2488 and len(b)==2481,'full original inventories')
++ for n,r in b.items():need('worker/'+n in a and same(a['worker/'+n],r),'worker-parent artifact join')
++ for role,name in (('worker','worker/RESULT.json'),('entry','ENTRY_RESULT.json'),('profile','worker/NUMERIC_PROFILE_BEFORE.json'),('events','worker/EVENTS.jsonl')):
++  need(name in a and same(a[name],pins[role]),'frozen prefix input '+role)
++ need('worker/NUMERIC_PROFILE_AFTER.json' not in a,'missing old after snapshot remains explicit')
++ prefix='cases/154_'+cases[154]['case_id']+'/'
++ need({n[len(prefix):] for n in b if n.startswith(prefix)}==set(PARTIAL_NAMES),'exact partial outputs and no learned result')
++ return a,b
++
++class PrefixCache:
++ def __init__(self,p,cases,bridge,current_profile,cost):
++  self.p=p;self.cases=cases;self.cost=cost;self.root=Path(p['prefix_execution_root'])
++  self.stats={'verified_files_before':0,'verified_files_after':0,'verified_bytes':0,'member_reads':0,'member_read_bytes':0}
++  pins=p['prefix_inputs'];j={k:json.loads(checked_file(v)) for k,v in pins.items() if k in ('parent','entry','worker','protocol','profile')}
++  self.parent,self.worker=j['parent'],j['worker'];self.old_profile=j['profile']
++  self.all,self.records=metadata_admission(p,cases,j['parent'],j['entry'],j['worker'],j['protocol'])
++  self.all['PARENT_RESULT.json']={'path':'PARENT_RESULT.json','bytes':pins['parent']['bytes'],'sha256':pins['parent']['sha256']}
++  bind_numeric_profile(current_profile,self.old_profile)
++  self.verify_all('before')
++  self.verify_event_prefix()
++  for i,rec in enumerate(cases[:155]):
++   pre='cases/%03d_%s/'%(i,rec['case_id']);n=rec['states'];h=self.obj(pre+'H48_IDENTITY.json')
++   need(h['case_id']==rec['case_id'] and h['ordinal']==i and h['states']==n and h['shape']==[n,48]
++        and h['world_input']==rec['world'] and h['candidate']==p['candidate_inputs']['checkpoint']
++        and h['same_tanh_return_object'] is True and h['additional_body_or_forward_calls']==0,'cached actual observation identity')
++   for field,tail,size in (('H48','candidate_H48.f64le',384*n),('forward50','candidate_FORWARD.f64le',400*n),('actions','candidate_ACTIONS.u8',n)):
++    need(h[field]['path']==pre+tail and same(h[field],self.records[pre+tail]) and h[field]['bytes']==size,'cached full observation pin')
++   ident=self.obj(pre+'FULL_INPUT_IDENTITY.json');axis=bridge.axes[i]
++   need(same(ident['new_H48'],h['H48']) and same(ident['original_H48'],axis['H48'])
++        and ident['fixed_terminal_projection_sha256']==axis['projected_terminal_sha256'],'original full decision input identity retained')
++   nonq=self.obj(pre+'FIXED_NONQ_WORD_COMPARISON.json')
++   need(type(nonq['compared_words']) is int and nonq['compared_words']==47*n and type(nonq['different_words']) is int
++        and nonq['different_words']==0 and nonq['differences']==[],'cached non-Q identity')
++  cost['cached_actor_blocks_bound']=155;cost['cached_actor_rows_bound']=67240
++  cost['cached_DP_passes_bound']=309;cost['cached_DP_updates_bound']=133918
++ def verify_all(self,phase):
++  for name,r in self.all.items():
++   b=checked_file({'path':str(self.root/name),'bytes':r['bytes'],'sha256':r['sha256']})
++   self.stats['verified_files_'+phase]+=1;self.stats['verified_bytes']+=len(b)
++  need(self.stats['verified_files_'+phase]==2489,'complete original byte preservation')
++ def read(self,name):
++  need(name in self.records,'only fully completed cached member');r=self.records[name]
++  b=checked_file({'path':str(self.root/'worker'/name),'bytes':r['bytes'],'sha256':r['sha256']})
++  self.stats['member_reads']+=1;self.stats['member_read_bytes']+=len(b)
++  need(self.stats['member_reads']<=4096 and self.stats['member_read_bytes']<=67108864,'bounded cached metadata reads')
++  return b
++ def obj(self,name):
++  b=self.read(name);return json.loads(gzip.decompress(b) if name.endswith('.gz') else b)
++ def verify_event_prefix(self):
++  events=[json.loads(x) for x in self.read('EVENTS.jsonl').splitlines()]
++  need(len(events)==3480 and events[-1]['kind']=='TERMINAL','complete event log original count')
++  expected={(i,law) for i in range(154) for law in ('independent','learned')}|{(154,'independent')}
++  for kind in ('DP_BEGIN','DP_COMPLETE'):
++   rows=[(x['ordinal'],x['law']) for x in events if x['kind']==kind]
++   need(len(rows)==309 and len(set(rows))==309 and set(rows)==expected,'exact cached DP operation set '+kind)
++  for kind in ('ARGMAX_BEGIN','ARGMAX_COMPLETE'):
++   need([x['ordinal'] for x in events if x['kind']==kind]==list(range(155)),'exact cached actual argmax set')
++  need([x['ordinal'] for x in events if x['kind']=='CASE_COMPLETE']==list(range(154)),'exact cached complete cases')
++ def restore_partial(self,out,rec):
++  prefix='cases/154_'+rec['case_id']+'/'
++  for tail in PARTIAL_NAMES:
++   out.save(prefix+tail,self.read(prefix+tail));self.cost['cached_partial_files_copied']+=1
++  obj=self.obj(prefix+'candidate_independent_ALL_PAIRED_DELTAS.json.gz')
++  need(obj['case_id']==rec['case_id'] and obj['law']=='independent' and obj['root']==rec['root']
++       and obj['delta_order']=='original state list','saved independent difference identity')
++  paired=summarize_saved_deltas(obj['deltas'],rec['states'],rec['root'],self.cost)
++  acts=list(self.read(prefix+'candidate_ACTIONS.u8'));self.cost['cached_partial_action_bytes_decoded']+=len(acts)
++  return {'forward':out.records[prefix+'candidate_FORWARD.f64le'],'H48':out.records[prefix+'candidate_H48.f64le'],
++   'actions_pin':out.records[prefix+'candidate_ACTIONS.u8'],'actions':acts,'paired':paired,
++   'value_pin':out.records[prefix+'candidate_independent_VALUES.json.gz'],
++   'changes':self.obj(prefix+'ACTION_CHANGES_FROM_SAVED_ENDPOINTS.json'),
++   'structural':self.obj(prefix+'STRUCTURAL_DIAGNOSTIC.json'),'paths':self.obj(prefix+'ORIGINAL_PATHS.json')}
++ def complete_summaries(self):
++  reports=[];details=[]
++  for i,rec in enumerate(self.cases[:154]):
++   pre='cases/%03d_%s/'%(i,rec['case_id']);x=self.obj(pre+'CASE_SUMMARY.json');d=x['detail']
++   need(d['ordinal']==i and d['case_id']==rec['case_id'] and d['states']==rec['states']
++        and d['root']==rec['root'] and x['paired']['case_id']==rec['case_id'],'cached summary axes')
++   need(set(x['paired']['paired'])=={'independent','learned'} and set(d['values'])=={'independent','learned'},'both completed laws')
++   for field,tail in (('forward','candidate_FORWARD.f64le'),('H48','candidate_H48.f64le'),('actions','candidate_ACTIONS.u8')):
++    need(d[field]['path']==pre+tail and same(d[field],self.records[pre+tail]),'cached summary artifact')
++   for law in ('independent','learned'):
++    name=pre+'candidate_'+law+'_VALUES.json.gz';need(d['values'][law]['path']==name and same(d['values'][law],self.records[name]),'cached summary law artifact')
++   reports.append(x['paired']);details.append(d);self.cost['cached_complete_case_summaries']+=1
++  return reports,details
++
++def summarize_saved_deltas(deltas,n,root,cost):
++ need(type(n) is int and n>0 and type(root) is int and 0<=root<n,'saved delta extent')
++ need(type(deltas) is dict and set(deltas)=={'reference_r3','native_final','adam_final','shared_e6'},'same four saved endpoints')
++ out={}
++ for name,raw in deltas.items():
++  need(type(raw) is list and len(raw)==n and all(type(x) is str for x in raw),'complete saved exact differences')
++  ds=[F(x) for x in raw];cost['cached_partial_delta_fraction_parses']+=n
++  out[name]={'states':n,'positive':sum(x>0 for x in ds),'zero':sum(x==0 for x in ds),'negative':sum(x<0 for x in ds),
++   'minimum_exact':str(min(ds)),'maximum_exact':str(max(ds)),'root_delta_exact':str(ds[root]),
++   'negative_state_indices':[i for i,x in enumerate(ds) if x<0]}
++ return out
+--- v2/run_once.py
++++ v3/run_once.py
+@@ -49,8 +49,8 @@
+     for sig in (signal.SIGTERM,signal.SIGINT,signal.SIGHUP):signal.signal(sig,interrupted)
+     root.mkdir(mode=0o700);sync_directory(root.parent);sync_directory(root)
+     claim=durable(root/"CLAIM.json",{"scientific_key":KEY,"protocol":pin,"claim_unix_ns":time.time_ns(),
+-        "maximum_child_executions":1,"maximum_Actor_calls":76984,"maximum_DP_calls":354,
+-        "maximum_DP_state_updates":153968,"new_parameters_or_rounding":0,"automatic_retry":False,
++        "maximum_child_executions":1,"maximum_Actor_calls":9744,"maximum_DP_calls":45,
++        "maximum_DP_state_updates":20050,"new_parameters_or_rounding":0,"automatic_retry":False,
+         "scientific_calls_before_claim":0,"preclaim_free_bytes":free,
+         "preclaim_minimum_free_bytes":p["limits"]["prelaunch_free_bytes"]})
+     argv=[p["Python_binary"]["path"],"-B","-I",p["source_pins"]["entry.py"]["path"],str(path),str(pin["bytes"]),pin["sha256"]]
+@@ -104,8 +104,8 @@
+         "files_before_parent_result":records,"parent_CPU_seconds":time.process_time()-c0,
+         "parent_wall_seconds":time.monotonic()-w0,"parent_receipt_own_persistence_cost_excluded":True,
+         "work_accounting":"complete_result_and_durable_intents" if ok else "unknown_partial_bounded_by_durable_intents_and_protocol",
+-        "uncertain_work_upper_bounds":{"CPU_soft_seconds":45,"CPU_hard_seconds":46,"Actor_calls":76984,
+-            "DP_calls":354,"DP_state_updates":153968,"argmax_calls":177,"argmax_rows":76984},
++        "uncertain_work_upper_bounds":{"CPU_soft_seconds":45,"CPU_hard_seconds":46,"Actor_calls":9744,
++            "DP_calls":45,"DP_state_updates":20050,"argmax_calls":22,"argmax_rows":9744},
+         "parent_wall_threshold_is_entire_job_bound":False,"new_deployment_admission":False,
+         "N2_exact_fullsafe_failure_retained":True,"automatic_retry":False,"provider_attestation":False}
+     durable(root/"PARENT_RESULT.json",result)
+--- v2/terminal_contract.py
++++ v3/terminal_contract.py
+@@ -12,8 +12,8 @@
+     check(entry.get("protocol")==worker.get("protocol")==protocol_pin,"both complete protocol pins")
+     check(entry.get("status")=="WORKER_RETURNED" and entry.get("worker_invoked") is True
+           and entry.get("scientific_completed") is True,"successful entry")
+-    check(worker.get("schema")=="wsp.n2-existing-stored.fixed177.actual-value.v1","worker schema")
+-    check(worker.get("status")=="COMPLETE_N2_FIXED177_ACTUAL_VALUE_DIAGNOSTIC"
++    check(worker.get("schema")=="wsp.n2-existing-stored.fixed177.partial-completion.v3","worker schema")
++    check(worker.get("status")=="COMPLETE_N2_FIXED177_PRESERVED_PREFIX_PLUS_SUFFIX_DIAGNOSTIC"
+           and worker.get("scientific_completed") is True and worker.get("finalization_complete") is True,"complete worker terminal")
+     check(type(worker.get("completed_worlds")) is int and worker["completed_worlds"]==177,"all177 completed")
+     check(type(worker.get("completed_cases")) is list and len(worker["completed_cases"])==177
+@@ -33,4 +33,9 @@
+     bridge=worker.get("actual_full_safe_and_numeric_bridge")
+     check(type(bridge) is dict and bridge.get("complete") is True and type(bridge.get("groups")) is int
+           and bridge["groups"]==48139 and type(bridge.get("states")) is int and bridge["states"]==76984 and bridge.get("required_allowed_filter_retained") is True,"complete actual policy bridge")
++    check(worker.get("old_v2_scientific_completed") is False and worker.get("old_v2_unknown_partial_unchanged") is True
++          and worker.get("cached_v2_post_profile_available") is False and worker.get("new_run_before_after_profile_required") is True,"preserved old lifecycle gap")
++    verify=worker.get("cache_byte_verification")
++    check(type(verify) is dict and type(verify.get("verified_files_before")) is int and verify["verified_files_before"]==2489
++          and type(verify.get("verified_files_after")) is int and verify["verified_files_after"]==2489,"complete cached bytes before and after")
+     return {"passed":not errors,"errors":errors,"unknown_partial_work":bool(errors)}
+--- v2/worker_once.py
++++ v3/worker_once.py
+@@ -12,6 +12,7 @@
+ from n3_bridge import SavedE6Bridge
+ from saved_value_support import SavedRun,historical_values_only,candidate_paths,original49_predicates
+ from n3_summary import BASELINES,differences,aggregate
++from prefix_cache import PrefixCache,planned_laws
+ 
+ ROW=struct.Struct("<50d")
+ NON_Q_COLUMNS=(0,4,5)+tuple(range(6,50))
+@@ -22,7 +23,7 @@
+     out=Evidence(protocol["scientific_output_root"],protocol["limits"]["child_output_bytes"],protocol["limits"]["file_bytes"])
+     counts={k:0 for k in EXPECTED}
+     inp=None;observer=None;profile=None;oldrun=None;active=None;current_forward=None;current_hidden=None
+-    reports=[];details=[];completed=[];errors=[];partial={};stages=[];upstream=None;completed_body=False
++    reports=[];details=[];completed=[];errors=[];partial={};stages=[];upstream=None;completed_body=False;cache=None
+     def budget():
+         need(time.process_time()<protocol["limits"]["worker_process_cpu_stop_seconds"],"whole scientific CPU stop")
+         need(time.monotonic()-wall0<protocol["limits"]["worker_wall_stop_seconds"],"whole worker wall stop")
+@@ -31,8 +32,8 @@
+                        "completed_block":ok,"failure_prefix_in_total_cost":True})
+     try:
+         need(protocol["scientific_key"]==KEY and binding["worlds"]==177 and binding["states"]==76984,"fixed full support")
+-        need(protocol["limits"]["Actor_calls"]==76984 and protocol["limits"]["DP_calls"]==354
+-             and protocol["limits"]["DP_updates"]==153968 and protocol["limits"]["observed_H48_bytes"]==29561856,
++        need(protocol["limits"]["Actor_calls"]==9744 and protocol["limits"]["DP_calls"]==45
++             and protocol["limits"]["DP_updates"]==20050 and protocol["limits"]["observed_H48_bytes"]==3741696,
+              "fixed one-candidate workload")
+         out.json("INTENT.json",{"protocol":protocol_pin,"binding":binding_pin,"scientific_calls_before_intent":0,
+             "one_candidate_only":True,"old_results_unchanged":True,"H_source":"same original tanh return object"})
+@@ -43,6 +44,7 @@
+         out.json("NUMERIC_PROFILE_BEFORE.json",profile)
+         inp=Inputs(binding);support=Support(inp,counts)
+         bridge=SavedE6Bridge(protocol,binding,support.cases,profile,counts)
++        cache=PrefixCache(protocol,support.cases,bridge,profile,counts)
+         model,upstream=bind_candidate(protocol,inp,binding,exact_lift,counts)
+         raw_source={n:inp.raw(binding["original_sources"][n]["name"]) for n in ("legacy_task.py","joint_task.py","joint_deploy.py")}
+         observer=ObservingNumpy(np,counts);Actor=load_actor(observer,raw_source,counts)
+@@ -56,12 +58,14 @@
+             "all_nonQ_literal_fields_unchanged":True,"old_models_reexecuted":False,
+             "same_Actor_source_unmodified":True,"observer_changes_original_tanh_input_or_output":False,
+             "observer_source_has_unused_head_function_not_called":True,
+-            "H48_is_current_candidate_actual_body_not_preexisting_old_H":True,
++            "new_H48_is_current_candidate_actual_body":True,"cached_H48_is_same_N2_v2_capture":True,
++            "cached_v2_post_profile_available":False,
+             "H49_bias_not_appended":True,"parameter_family":"the sole stored shared Q147 point; fixed B49",
+             "N2_exact_fullsafe_failure_retained":True,
+             "coordinate_family_search_in_this_experiment":False})
+         budget()
+         for ordinal,rec in enumerate(support.cases):
++            if ordinal<154:continue
+             budget();rounding_check()
+             active={"ordinal":ordinal,"case_id":rec["case_id"],"phase":"prepare","completed_rows":0}
+             raw=support.raw_case(rec);n=rec["states"];masks=np.asarray(raw["masks"],dtype=bool)
+@@ -72,84 +76,100 @@
+             historical=historical_values_only(inp,rec,counts)
+             prefix="cases/%03d_%s"%(ordinal,rec["case_id"])
+             out.event({"kind":"CASE_BEGIN","ordinal":ordinal,"case_id":rec["case_id"],"states":n,"candidate":protocol["candidate_inputs"]["checkpoint"]})
+-            out.json(prefix+"/SAVED_BASELINE_PINS.json",{"original_outputs":saved["pins"],
+-                "original_three_endpoint_models":binding["models"],"old_values_recomputed":False})
+-            current_forward=prefix+"/candidate_FORWARD.f64le";current_hidden=prefix+"/candidate_H48.f64le"
+-            out.start(current_forward);out.start(current_hidden)
+-            c=time.process_time();w=time.monotonic();block_ok=False
+-            active["phase"]="full_Actor_and_same_call_H48"
+-            try:
+-                for j,state in enumerate(raw["states"]):
+-                    if j%64==0:
+-                        budget()
+-                        out.event({"kind":"ACTOR_BLOCK_BEGIN","case":ordinal,"row_start":j,
+-                            "row_stop_exclusive":min(j+64,n),"maximum_Actor_calls":min(64,n-j),
+-                            "Actor_started_before":counts["Actor_started"],"Actor_completed_before":counts["Actor_completed"]})
+-                    need(counts["Actor_started"]<76984,"no excess full Actor")
+-                    observer.begin_row({"ordinal":ordinal,"case_id":rec["case_id"],"state_index":j})
+-                    counts["Actor_started"]+=1
+-                    pred=actor.predict(raw["public"],state)
+-                    counts["Actor_returned"]+=1
+-                    need(set(pred)=={"q","belief","logit","mass","bank"} and len(pred["q"])==6
+-                         and len(pred["mass"])==33 and len(pred["bank"])==9,"complete original prediction")
+-                    words=list(pred["q"])+[pred["belief"],pred["logit"]]+list(pred["mass"])+list(pred["bank"])
+-                    need(len(words)==50 and all(type(x) in (int,float) for x in words),"fifty original numeric words")
+-                    raw50=ROW.pack(*words)
+-                    h,(transient_z,hwords)=observer.finish_row()
+-                    need(len(hwords)==384 and len(transient_z)==384,"complete same-call H48/Z48 observations")
+-                    out.append(current_forward,raw50);out.append(current_hidden,hwords)
+-                    counts["Actor_completed"]+=1;counts["observed_H48_rows"]+=1
+-                    counts["observed_H48_bytes"]+=384;counts["transient_Z48_snapshots_from_completed_rows"]+=1
+-                    active["completed_rows"]=j+1
+-                    need(all(math.isfinite(x) for x in words) and words[0]==0 and 0<=words[6]<=1,"finite original score/probability")
+-                    if (j+1)%64==0 or j+1==n:
+-                        out.sync(current_forward);out.sync(current_hidden)
+-                        out.event({"kind":"ACTOR_AND_H_PREFIX_DURABLE","case":ordinal,"completed_rows":j+1,
+-                                   "Actor_started":counts["Actor_started"],"Actor_completed":counts["Actor_completed"],
+-                                   "forward_bytes":out.streams[current_forward]["bytes"],
+-                                   "H48_bytes":out.streams[current_hidden]["bytes"]})
+-                fpin=out.finish(current_forward);hpin=out.finish(current_hidden)
+-                fraw=(out.root/current_forward).read_bytes();arr=np.frombuffer(fraw,dtype="<f8").reshape(n,50)
+-                need(len(fraw)==400*n and hpin["bytes"]==384*n,"complete aligned forward/H axes")
+-                mismatch=arr.view("<u8")[:,NON_Q_COLUMNS]!=saved["r3_words"][:,NON_Q_COLUMNS]
+-                count=int(np.count_nonzero(mismatch))
+-                counts["fixed_nonQ_output_word_comparisons"]+=47*n;counts["fixed_nonQ_output_word_mismatches"]+=count
+-                bad_rows,bad_cols=np.nonzero(mismatch)
+-                out.json(prefix+"/FIXED_NONQ_WORD_COMPARISON.json",{"compared_words":47*n,"different_words":count,
+-                    "differences":[[int(i),NON_Q_COLUMNS[int(k)]] for i,k in zip(bad_rows,bad_cols)],
+-                    "reference":"original completed R3 same numerical profile","all_original_raw_words_retained":True})
+-                need(count==0,"candidate non-Q output words exactly equal original completed R3")
+-                out.json(prefix+"/FULL_INPUT_IDENTITY.json",bridge.bind_current_inputs(ordinal,hpin,arr))
+-                out.event({"kind":"ARGMAX_BEGIN","ordinal":ordinal,"states":n,"maximum_calls":1})
+-                counts["actual_argmax_started"]+=1
+-                actions_array=np.where(masks,arr[:,:6],-np.inf).argmax(axis=1).astype(np.int64)
+-                counts["actual_argmax_completed"]+=1;counts["actual_argmax_rows"]+=n
+-                actions=[int(a) for a in actions_array]
+-                need(all(raw["masks"][j][a] for j,a in enumerate(actions)),"all candidate actions legal")
+-                apin=out.save(prefix+"/candidate_ACTIONS.u8",bytes(actions))
+-                out.event({"kind":"ARGMAX_COMPLETE","ordinal":ordinal,"states":n,"actions":apin})
+-                out.json(prefix+"/ACTUAL_ACTION_BRIDGE.json",bridge.bind_actions(ordinal,actions,raw["masks"]))
+-                out.json(prefix+"/H48_IDENTITY.json",{"case_id":rec["case_id"],"ordinal":ordinal,"states":n,
+-                    "shape":[n,48],"dtype":"little-endian binary64","state_order":"original raw states list index",
+-                    "world_input":rec["world"],"candidate":protocol["candidate_inputs"]["checkpoint"],
+-                    "H48":hpin,"forward50":fpin,"actions":apin,"same_tanh_return_object":True,
+-                    "additional_body_or_forward_calls":0,"bias_one_appended":False,"transient_Z48_saved":False})
+-                block_ok=True
+-            finally:finish_stage("case_%03d_full_Actor_argmax_H48"%ordinal,c,w,block_ok)
++            if ordinal>=155:
++                out.json(prefix+"/SAVED_BASELINE_PINS.json",{"original_outputs":saved["pins"],
++                    "original_three_endpoint_models":binding["models"],"old_values_recomputed":False})
++            if ordinal==154:
++                active["phase"]="reuse_preserved_Actor_and_independent"
++                c=time.process_time();w=time.monotonic();block_ok=False
++                try:
++                    restored=cache.restore_partial(out,rec)
++                    fpin,hpin,apin=restored["forward"],restored["H48"],restored["actions_pin"]
++                    actions=restored["actions"];active["completed_rows"]=len(actions)
++                    need(len(actions)==n and all(type(a) is int and 0<=a<6 and raw["masks"][j][a] for j,a in enumerate(actions)),"preserved legal actual actions")
++                    out.json(prefix+"/PRESERVED_ORIGIN.json",{"execution":protocol["prefix_execution_root"],"original_key":cache.worker["scientific_key"],"Actor_and_independent_recomputed":False})
++                    block_ok=True
++                finally:finish_stage("case_154_preserved_bytes_and_delta_summary",c,w,block_ok)
++            else:
++                current_forward=prefix+"/candidate_FORWARD.f64le";current_hidden=prefix+"/candidate_H48.f64le"
++                out.start(current_forward);out.start(current_hidden)
++                c=time.process_time();w=time.monotonic();block_ok=False
++                active["phase"]="full_Actor_and_same_call_H48"
++                try:
++                    for j,state in enumerate(raw["states"]):
++                        if j%64==0:
++                            budget()
++                            out.event({"kind":"ACTOR_BLOCK_BEGIN","case":ordinal,"row_start":j,
++                                "row_stop_exclusive":min(j+64,n),"maximum_Actor_calls":min(64,n-j),
++                                "Actor_started_before":counts["Actor_started"],"Actor_completed_before":counts["Actor_completed"]})
++                        need(counts["Actor_started"]<9744,"no excess full Actor")
++                        observer.begin_row({"ordinal":ordinal,"case_id":rec["case_id"],"state_index":j})
++                        counts["Actor_started"]+=1
++                        pred=actor.predict(raw["public"],state)
++                        counts["Actor_returned"]+=1
++                        need(set(pred)=={"q","belief","logit","mass","bank"} and len(pred["q"])==6
++                             and len(pred["mass"])==33 and len(pred["bank"])==9,"complete original prediction")
++                        words=list(pred["q"])+[pred["belief"],pred["logit"]]+list(pred["mass"])+list(pred["bank"])
++                        need(len(words)==50 and all(type(x) in (int,float) for x in words),"fifty original numeric words")
++                        raw50=ROW.pack(*words)
++                        h,(transient_z,hwords)=observer.finish_row()
++                        need(len(hwords)==384 and len(transient_z)==384,"complete same-call H48/Z48 observations")
++                        out.append(current_forward,raw50);out.append(current_hidden,hwords)
++                        counts["Actor_completed"]+=1;counts["observed_H48_rows"]+=1
++                        counts["observed_H48_bytes"]+=384;counts["transient_Z48_snapshots_from_completed_rows"]+=1
++                        active["completed_rows"]=j+1
++                        need(all(math.isfinite(x) for x in words) and words[0]==0 and 0<=words[6]<=1,"finite original score/probability")
++                        if (j+1)%64==0 or j+1==n:
++                            out.sync(current_forward);out.sync(current_hidden)
++                            out.event({"kind":"ACTOR_AND_H_PREFIX_DURABLE","case":ordinal,"completed_rows":j+1,
++                                       "Actor_started":counts["Actor_started"],"Actor_completed":counts["Actor_completed"],
++                                       "forward_bytes":out.streams[current_forward]["bytes"],
++                                       "H48_bytes":out.streams[current_hidden]["bytes"]})
++                    fpin=out.finish(current_forward);hpin=out.finish(current_hidden)
++                    fraw=(out.root/current_forward).read_bytes();arr=np.frombuffer(fraw,dtype="<f8").reshape(n,50)
++                    need(len(fraw)==400*n and hpin["bytes"]==384*n,"complete aligned forward/H axes")
++                    mismatch=arr.view("<u8")[:,NON_Q_COLUMNS]!=saved["r3_words"][:,NON_Q_COLUMNS]
++                    count=int(np.count_nonzero(mismatch))
++                    counts["fixed_nonQ_output_word_comparisons"]+=47*n;counts["fixed_nonQ_output_word_mismatches"]+=count
++                    bad_rows,bad_cols=np.nonzero(mismatch)
++                    out.json(prefix+"/FIXED_NONQ_WORD_COMPARISON.json",{"compared_words":47*n,"different_words":count,
++                        "differences":[[int(i),NON_Q_COLUMNS[int(k)]] for i,k in zip(bad_rows,bad_cols)],
++                        "reference":"original completed R3 same numerical profile","all_original_raw_words_retained":True})
++                    need(count==0,"candidate non-Q output words exactly equal original completed R3")
++                    out.json(prefix+"/FULL_INPUT_IDENTITY.json",bridge.bind_current_inputs(ordinal,hpin,arr))
++                    out.event({"kind":"ARGMAX_BEGIN","ordinal":ordinal,"states":n,"maximum_calls":1})
++                    counts["actual_argmax_started"]+=1
++                    actions_array=np.where(masks,arr[:,:6],-np.inf).argmax(axis=1).astype(np.int64)
++                    counts["actual_argmax_completed"]+=1;counts["actual_argmax_rows"]+=n
++                    actions=[int(a) for a in actions_array]
++                    need(all(raw["masks"][j][a] for j,a in enumerate(actions)),"all candidate actions legal")
++                    apin=out.save(prefix+"/candidate_ACTIONS.u8",bytes(actions))
++                    out.event({"kind":"ARGMAX_COMPLETE","ordinal":ordinal,"states":n,"actions":apin})
++                    out.json(prefix+"/H48_IDENTITY.json",{"case_id":rec["case_id"],"ordinal":ordinal,"states":n,
++                        "shape":[n,48],"dtype":"little-endian binary64","state_order":"original raw states list index",
++                        "world_input":rec["world"],"candidate":protocol["candidate_inputs"]["checkpoint"],
++                        "H48":hpin,"forward50":fpin,"actions":apin,"same_tanh_return_object":True,
++                        "additional_body_or_forward_calls":0,"bias_one_appended":False,"transient_Z48_saved":False})
++                    block_ok=True
++                finally:finish_stage("case_%03d_full_Actor_argmax_H48"%ordinal,c,w,block_ok)
+             budget();rounding_check()
+-            changes={arm:[[i,a,actions[i]] for i,a in enumerate(saved["actions"][arm]) if a!=actions[i]] for arm in BASELINES}
+-            out.json(prefix+"/ACTION_CHANGES_FROM_SAVED_ENDPOINTS.json",changes)
+-            structural=support.structural(rec,actions);out.json(prefix+"/STRUCTURAL_DIAGNOSTIC.json",structural)
+-            active["phase"]="prepare_original_fixed_laws";laws={}
+-            for law in LAWS:laws[law]=core.prepare_law(raw["raw_laws"][law],raw["states"],raw["masks"],counts)
+-            paths=candidate_paths(support,rec,laws,actions,counts);out.json(prefix+"/ORIGINAL_PATHS.json",paths)
+-            paired={};hist_summary={};valuepins={};active["phase"]="new_candidate_exact_DP"
+-            for law in LAWS:
++            active["phase"]="prepare_missing_original_fixed_laws";laws={}
++            for law in planned_laws(ordinal):laws[law]=core.prepare_law(raw["raw_laws"][law],raw["states"],raw["masks"],counts)
++            paired={};hist_summary={};valuepins={};active["phase"]="new_missing_candidate_exact_DP"
++            if ordinal==154:
++                changes=restored["changes"];structural=restored["structural"];paths=restored["paths"]
++                paired["independent"]=restored["paired"];valuepins["independent"]=restored["value_pin"]
++            else:
++                changes={arm:[[i,a,actions[i]] for i,a in enumerate(saved["actions"][arm]) if a!=actions[i]] for arm in BASELINES}
++                out.json(prefix+"/ACTION_CHANGES_FROM_SAVED_ENDPOINTS.json",changes)
++                structural=support.structural(rec,actions);out.json(prefix+"/STRUCTURAL_DIAGNOSTIC.json",structural)
++                paths=candidate_paths(support,rec,laws,actions,counts);out.json(prefix+"/ORIGINAL_PATHS.json",paths)
++            for law in planned_laws(ordinal):
+                 budget();rounding_check();c=time.process_time();w=time.monotonic();block_ok=False
+                 out.event({"kind":"DP_BEGIN","ordinal":ordinal,"law":law,"states":n,"DP_completed_before":counts["DP_completed"]})
+                 try:
+                     counts["DP_started"]+=1
+-                    value=core.evaluate(laws[law],actions,counts,354,153968)
++                    value=core.evaluate(laws[law],actions,counts,45,20050)
+                     counts["DP_completed"]+=1
+                     valuepins[law]=out.json(prefix+"/candidate_"+law+"_VALUES.json.gz",
+                         {"case_id":rec["case_id"],"arm":"N2_existing_stored","law":law,"root":rec["root"],"values_exact":[str(v) for v in value]},True)
+@@ -177,7 +197,20 @@
+             reports.append(report);details.append(detail);completed.append(rec["case_id"])
+             out.event({"kind":"CASE_COMPLETE","ordinal":ordinal,"completed_cases":len(completed),"counts":counts})
+             budget();rounding_check()
+-            del raw,masks,saved,e6,historical,arr,mismatch,actions_array,actions,changes,structural,laws,paired,value,deltas
++            del raw,masks,saved,e6,historical,actions,changes,structural,laws,paired,value,deltas
++        prefix_reports,prefix_details=cache.complete_summaries()
++        reports=prefix_reports+reports;details=prefix_details+details
++        completed=[r["case_id"] for r in support.cases[:154]]+completed
++        need(len(completed)==177 and completed==[r["case_id"] for r in support.cases],"one complete merged support")
++        for ordinal,rec in enumerate(support.cases):
++            budget();raw=support.raw_case(rec);name="cases/%03d_%s/candidate_ACTIONS.u8"%(ordinal,rec["case_id"])
++            if ordinal<154:action_bytes=cache.read(name)
++            else:
++                qpin=dict(out.records[name]);qpin["path"]=str(out.root/name);action_bytes=checked_file(qpin)
++            actions=list(action_bytes);need(len(actions)==rec["states"],"merged actual action extent")
++            counts["merged_policy_action_rows_read"]+=len(actions)
++            counts["cached_policy_action_rows_rechecked" if ordinal<155 else "suffix_policy_action_rows_rechecked"]+=len(actions)
++            out.json("merged_policy/case_%03d.json"%ordinal,bridge.bind_actions(ordinal,actions,raw["masks"]))
+         actual_safety=bridge.finish(out)
+         counts_valid(counts)
+         summary=aggregate(support.cases,reports);gates=original49_predicates(support,details)
+@@ -189,6 +222,7 @@
+         for pin in protocol["source_pins"].values():checked_file(pin)
+         for pin in protocol["all_input_pins"]:checked_file(pin)
+         for pin in protocol["numeric_dependency_pins"]:checked_file(pin)
++        cache.verify_all("after")
+         completed_body=True
+     except BaseException as e:
+         errors.append({"phase":"scientific_body","type":type(e).__name__,"message":str(e),"traceback":traceback.format_exc()})
+@@ -206,8 +240,8 @@
+         except BaseException as e:errors.append({"phase":"terminal_event","type":type(e).__name__,"message":str(e)})
+         partial=out.close_open()
+     ok=completed_body and not errors and not denied and not partial
+-    result={"schema":"wsp.n2-existing-stored.fixed177.actual-value.v1","protocol":protocol_pin,
+-            "scientific_key":KEY,"status":"COMPLETE_N2_FIXED177_ACTUAL_VALUE_DIAGNOSTIC" if ok else "FAILED_OR_INCOMPLETE_DIAGNOSTIC",
++    result={"schema":"wsp.n2-existing-stored.fixed177.partial-completion.v3","protocol":protocol_pin,
++            "scientific_key":KEY,"status":"COMPLETE_N2_FIXED177_PRESERVED_PREFIX_PLUS_SUFFIX_DIAGNOSTIC" if ok else "FAILED_OR_INCOMPLETE_DIAGNOSTIC",
+             "scientific_completed":ok,"finalization_complete":not errors and not partial,
+             "candidate":protocol["candidate_inputs"]["checkpoint"],"support_cases":177,"support_states":76984,
+             "completed_cases":completed,"completed_worlds":len(completed),"counts":counts,"errors":errors,"denied_events":list(denied),"partial_streams":partial,
+@@ -222,7 +256,14 @@
+             "old_failed_results_unchanged":True,"N2_exact_fullsafe_failure_retained":True,
+             "automatic_retry":False,"new_deployment_admission":False,
+             "optimizer_objectives_identical_claimed":False,"equal_generation_CPU_claimed":False,
+-            "input_candidate_generation_cost_source":protocol["candidate_inputs"]["result"]}
++            "input_candidate_generation_cost_source":protocol["candidate_inputs"]["result"],
++            "prefix_inputs":protocol["prefix_inputs"],"prefix_counts":protocol["prefix_expected_counts"],
++            "old_v2_scientific_completed":False,"old_v2_unknown_partial_unchanged":True,
++            "cached_v2_post_profile_available":False,"new_run_before_after_profile_required":True,
++            "cache_byte_verification":cache.stats if cache is not None else None,
++            "combined_actual_work_if_complete":{"Actor_calls":76984,"argmax_batches":177,"DP_passes":354,"DP_updates":153968},
++            "new_Actor_calls_cap":9744,"new_DP_passes_cap":45,"new_DP_updates_cap":20050,
++            "same_existing_point_no_new_selection":True}
+     if completed_body:
+         result["original49_predicates"]=gates
+         result["stratified_summary"]=summary

@@ -1,0 +1,639 @@
+{
+  "Fresh6_read": false,
+  "new_Actor_blocks": 22,
+  "new_Actor_rows": 9744,
+  "new_DP_passes": 45,
+  "new_DP_state_updates": 20050,
+  "new_argmax_batches": 22,
+  "new_candidates": 0,
+  "new_law_edges": 21776,
+  "new_law_graphs": 45,
+  "new_rounding": 0,
+  "new_solver": 0,
+  "new_training": 0,
+  "old_scientific_status_unchanged": true,
+  "original_case_ids": [
+    "old33_00_old_00",
+    "old33_01_train_00",
+    "old33_02_train_01",
+    "old33_03_train_02",
+    "old33_04_train_03",
+    "old33_05_train_04",
+    "old33_06_train_05",
+    "old33_07_train_06",
+    "old33_08_train_07",
+    "old33_09_train_08",
+    "old33_10_train_09",
+    "old33_11_train_10",
+    "old33_12_train_11",
+    "old33_13_train_12",
+    "old33_14_train_13",
+    "old33_15_train_14",
+    "old33_16_train_15",
+    "old33_17_validation_00",
+    "old33_18_validation_01",
+    "old33_19_validation_02",
+    "old33_20_validation_03",
+    "old33_21_validation_04",
+    "old33_22_validation_05",
+    "old33_23_validation_06",
+    "old33_24_validation_07",
+    "old33_25_validation_08",
+    "old33_26_validation_09",
+    "old33_27_validation_10",
+    "old33_28_validation_11",
+    "old33_29_validation_12",
+    "old33_30_validation_13",
+    "old33_31_validation_14",
+    "old33_32_validation_15",
+    "fresh5_00",
+    "fresh5_01",
+    "fresh5_02",
+    "fresh5_03",
+    "fresh5_04",
+    "fresh5_05",
+    "fresh5_06",
+    "fresh5_07",
+    "fresh5_08",
+    "fresh5_09",
+    "fresh5_10",
+    "fresh5_11",
+    "fresh5_12",
+    "fresh5_13",
+    "fresh5_14",
+    "fresh5_15",
+    "exposed128_iid_00",
+    "exposed128_iid_01",
+    "exposed128_iid_02",
+    "exposed128_iid_03",
+    "exposed128_iid_04",
+    "exposed128_iid_05",
+    "exposed128_iid_06",
+    "exposed128_iid_07",
+    "exposed128_iid_08",
+    "exposed128_iid_09",
+    "exposed128_iid_10",
+    "exposed128_iid_11",
+    "exposed128_iid_12",
+    "exposed128_iid_13",
+    "exposed128_iid_14",
+    "exposed128_iid_15",
+    "exposed128_iid_16",
+    "exposed128_iid_17",
+    "exposed128_iid_18",
+    "exposed128_iid_19",
+    "exposed128_iid_20",
+    "exposed128_iid_21",
+    "exposed128_iid_22",
+    "exposed128_iid_23",
+    "exposed128_iid_24",
+    "exposed128_iid_25",
+    "exposed128_iid_26",
+    "exposed128_iid_27",
+    "exposed128_iid_28",
+    "exposed128_iid_29",
+    "exposed128_iid_30",
+    "exposed128_iid_31",
+    "exposed128_iid_32",
+    "exposed128_iid_33",
+    "exposed128_iid_34",
+    "exposed128_iid_35",
+    "exposed128_iid_36",
+    "exposed128_iid_37",
+    "exposed128_iid_38",
+    "exposed128_iid_39",
+    "exposed128_iid_40",
+    "exposed128_iid_41",
+    "exposed128_iid_42",
+    "exposed128_iid_43",
+    "exposed128_iid_44",
+    "exposed128_iid_45",
+    "exposed128_iid_46",
+    "exposed128_iid_47",
+    "exposed128_iid_48",
+    "exposed128_iid_49",
+    "exposed128_iid_50",
+    "exposed128_iid_51",
+    "exposed128_iid_52",
+    "exposed128_iid_53",
+    "exposed128_iid_54",
+    "exposed128_iid_55",
+    "exposed128_iid_56",
+    "exposed128_iid_57",
+    "exposed128_iid_58",
+    "exposed128_iid_59",
+    "exposed128_iid_60",
+    "exposed128_iid_61",
+    "exposed128_iid_62",
+    "exposed128_iid_63",
+    "exposed128_ood_00",
+    "exposed128_ood_01",
+    "exposed128_ood_02",
+    "exposed128_ood_03",
+    "exposed128_ood_04",
+    "exposed128_ood_05",
+    "exposed128_ood_06",
+    "exposed128_ood_07",
+    "exposed128_ood_08",
+    "exposed128_ood_09",
+    "exposed128_ood_10",
+    "exposed128_ood_11",
+    "exposed128_ood_12",
+    "exposed128_ood_13",
+    "exposed128_ood_14",
+    "exposed128_ood_15",
+    "exposed128_ood_16",
+    "exposed128_ood_17",
+    "exposed128_ood_18",
+    "exposed128_ood_19",
+    "exposed128_ood_20",
+    "exposed128_ood_21",
+    "exposed128_ood_22",
+    "exposed128_ood_23",
+    "exposed128_ood_24",
+    "exposed128_ood_25",
+    "exposed128_ood_26",
+    "exposed128_ood_27",
+    "exposed128_ood_28",
+    "exposed128_ood_29",
+    "exposed128_ood_30",
+    "exposed128_ood_31",
+    "exposed128_ood_32",
+    "exposed128_ood_33",
+    "exposed128_ood_34",
+    "exposed128_ood_35",
+    "exposed128_ood_36",
+    "exposed128_ood_37",
+    "exposed128_ood_38",
+    "exposed128_ood_39",
+    "exposed128_ood_40",
+    "exposed128_ood_41",
+    "exposed128_ood_42",
+    "exposed128_ood_43",
+    "exposed128_ood_44",
+    "exposed128_ood_45",
+    "exposed128_ood_46",
+    "exposed128_ood_47",
+    "exposed128_ood_48",
+    "exposed128_ood_49",
+    "exposed128_ood_50",
+    "exposed128_ood_51",
+    "exposed128_ood_52",
+    "exposed128_ood_53",
+    "exposed128_ood_54",
+    "exposed128_ood_55",
+    "exposed128_ood_56",
+    "exposed128_ood_57",
+    "exposed128_ood_58",
+    "exposed128_ood_59",
+    "exposed128_ood_60",
+    "exposed128_ood_61",
+    "exposed128_ood_62",
+    "exposed128_ood_63"
+  ],
+  "partial_ordinal": 154,
+  "partial_states": 562,
+  "reused_Actor_blocks": 155,
+  "reused_Actor_rows": 67240,
+  "reused_DP_passes": 309,
+  "reused_DP_updates": 133918,
+  "reused_complete_cases": 154,
+  "rows": [
+    {
+      "case_id": "exposed128_ood_41",
+      "new_Actor": false,
+      "new_law_edge_counts": {
+        "learned": 630
+      },
+      "new_laws": [
+        "learned"
+      ],
+      "ordinal": 154,
+      "states": 562,
+      "world": {
+        "bytes": 20334,
+        "name": "worlds/exposed128_ood_41/INPUTS.json.gz",
+        "sha256": "72c3e8017ece132e62e637eee97b973fb5d55cd59f72c1fd1134cb3219961e9d"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_42",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 451,
+        "learned": 451
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 155,
+      "states": 434,
+      "world": {
+        "bytes": 10241,
+        "name": "worlds/exposed128_ood_42/INPUTS.json.gz",
+        "sha256": "c12d1e1ff2f634adebf92df23d06e6ab7fb2d914bae6a460d860262b1e23e606"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_43",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 512,
+        "learned": 512
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 156,
+      "states": 467,
+      "world": {
+        "bytes": 13420,
+        "name": "worlds/exposed128_ood_43/INPUTS.json.gz",
+        "sha256": "8fdfb63bbe5dd257c3de0fb1354356485beb6c12149429048c25db36818ac503"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_44",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 646,
+        "learned": 646
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 157,
+      "states": 601,
+      "world": {
+        "bytes": 15699,
+        "name": "worlds/exposed128_ood_44/INPUTS.json.gz",
+        "sha256": "240e787d69b90552f506cccc2dacc393ec4ffa34d14b1de6cda3d854ce6b0400"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_45",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 455,
+        "learned": 455
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 158,
+      "states": 390,
+      "world": {
+        "bytes": 12803,
+        "name": "worlds/exposed128_ood_45/INPUTS.json.gz",
+        "sha256": "f0fb20f686b9e381c1e2c9e2a1d5b842a5e8a002568a380553a0f6bb87c1b07a"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_46",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 343,
+        "learned": 343
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 159,
+      "states": 307,
+      "world": {
+        "bytes": 9280,
+        "name": "worlds/exposed128_ood_46/INPUTS.json.gz",
+        "sha256": "043d6f4a8bbf6105e56346037abc3d2650796d213af01dc54993e62ecd6a0407"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_47",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 534,
+        "learned": 534
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 160,
+      "states": 515,
+      "world": {
+        "bytes": 14006,
+        "name": "worlds/exposed128_ood_47/INPUTS.json.gz",
+        "sha256": "71505c852a9e9f16a175008e1ced6ac65e5d7bb7aceef510fee20f53ef437626"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_48",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 478,
+        "learned": 478
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 161,
+      "states": 445,
+      "world": {
+        "bytes": 13056,
+        "name": "worlds/exposed128_ood_48/INPUTS.json.gz",
+        "sha256": "7dd028972fc806d2d8cc015db6ac1384973c66f44c0c09308435196524878e9d"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_49",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 848,
+        "learned": 848
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 162,
+      "states": 772,
+      "world": {
+        "bytes": 23101,
+        "name": "worlds/exposed128_ood_49/INPUTS.json.gz",
+        "sha256": "23c41fd8b4ef4ffb40437dc2f5861cf674603943260d9af543f1ac5c7c1f666a"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_50",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 495,
+        "learned": 495
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 163,
+      "states": 457,
+      "world": {
+        "bytes": 16412,
+        "name": "worlds/exposed128_ood_50/INPUTS.json.gz",
+        "sha256": "ea048af86184e505366f8a7bfb9040d758ba8abf3eab5943c7203fbc85f4f1f5"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_51",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 497,
+        "learned": 497
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 164,
+      "states": 473,
+      "world": {
+        "bytes": 13830,
+        "name": "worlds/exposed128_ood_51/INPUTS.json.gz",
+        "sha256": "9098fceae3806541ee892a6402a3665c790ca8bbfb7a44aff0b20649304a1bc1"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_52",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 396,
+        "learned": 396
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 165,
+      "states": 374,
+      "world": {
+        "bytes": 9032,
+        "name": "worlds/exposed128_ood_52/INPUTS.json.gz",
+        "sha256": "78f5e17870e0ce01e37bd9d36c6836a9752fd7caff6ef565ffe4348d7db94cb7"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_53",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 450,
+        "learned": 450
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 166,
+      "states": 412,
+      "world": {
+        "bytes": 12364,
+        "name": "worlds/exposed128_ood_53/INPUTS.json.gz",
+        "sha256": "fb86b3a1b5626b7b3d60b326df03cbe1c21203c5bf8e4a6880dc600ff894b670"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_54",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 513,
+        "learned": 513
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 167,
+      "states": 465,
+      "world": {
+        "bytes": 13989,
+        "name": "worlds/exposed128_ood_54/INPUTS.json.gz",
+        "sha256": "f8a263b6a3fd5234a9c049deb4e1d8d330816df0f42ee8827463bb1ac3857689"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_55",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 511,
+        "learned": 511
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 168,
+      "states": 470,
+      "world": {
+        "bytes": 13693,
+        "name": "worlds/exposed128_ood_55/INPUTS.json.gz",
+        "sha256": "89e947c114cbaf65d9714db9b0a102138d15a9a9ed95bec11b6323ed83531cd8"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_56",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 323,
+        "learned": 323
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 169,
+      "states": 298,
+      "world": {
+        "bytes": 9363,
+        "name": "worlds/exposed128_ood_56/INPUTS.json.gz",
+        "sha256": "42ac9abd7e171e7253daf85c3eb0f37a952182457ff01beba5fdc59bffaa6f57"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_57",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 169,
+        "learned": 169
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 170,
+      "states": 163,
+      "world": {
+        "bytes": 6389,
+        "name": "worlds/exposed128_ood_57/INPUTS.json.gz",
+        "sha256": "1c8967ff53b5e03539b5092473127cdf2413dbb0ea44f01821a1952fe0a6fda4"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_58",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 463,
+        "learned": 463
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 171,
+      "states": 428,
+      "world": {
+        "bytes": 12915,
+        "name": "worlds/exposed128_ood_58/INPUTS.json.gz",
+        "sha256": "56c5517e2ce355b21438aef12149bba7f823ddbf68c0a8154bae26e53f207289"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_59",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 844,
+        "learned": 844
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 172,
+      "states": 772,
+      "world": {
+        "bytes": 22700,
+        "name": "worlds/exposed128_ood_59/INPUTS.json.gz",
+        "sha256": "9fb63cf3a61ea335bb75ccf7c253f9cab7e77afecbb992aae41c60798146cd40"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_60",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 403,
+        "learned": 403
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 173,
+      "states": 357,
+      "world": {
+        "bytes": 13281,
+        "name": "worlds/exposed128_ood_60/INPUTS.json.gz",
+        "sha256": "479828de6f340601567ffb6be84895aa21dd796b0fe1c840af6ee8a0a200a445"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_61",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 183,
+        "learned": 183
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 174,
+      "states": 176,
+      "world": {
+        "bytes": 6575,
+        "name": "worlds/exposed128_ood_61/INPUTS.json.gz",
+        "sha256": "41d63e72f10e9d88fb8684572fb5bda86ea8cf6834db42147e2afd4e2848a053"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_62",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 557,
+        "learned": 557
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 175,
+      "states": 517,
+      "world": {
+        "bytes": 14328,
+        "name": "worlds/exposed128_ood_62/INPUTS.json.gz",
+        "sha256": "ed3d6ae0d1d10fa57e0cd7df4615f500dea8675b7739f74a58eecf3bbfb95453"
+      }
+    },
+    {
+      "case_id": "exposed128_ood_63",
+      "new_Actor": true,
+      "new_law_edge_counts": {
+        "independent": 502,
+        "learned": 502
+      },
+      "new_laws": [
+        "independent",
+        "learned"
+      ],
+      "ordinal": 176,
+      "states": 451,
+      "world": {
+        "bytes": 13087,
+        "name": "worlds/exposed128_ood_63/INPUTS.json.gz",
+        "sha256": "2f551ce2dcaba09892e5d83f2f97996c637a16e88b96930a4289e716d76a8852"
+      }
+    }
+  ],
+  "schema": "wsp.n3-preserved-prefix-plus-suffix.plan.v1"
+}
