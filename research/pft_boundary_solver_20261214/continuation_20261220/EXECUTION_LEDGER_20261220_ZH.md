@@ -157,3 +157,8 @@ V3部署job1a2969f913e-d253-2053终态succeeded/exit0，46文件preflight、19mo
 [协方差质量约束推导](path_probability_floor/functional_kl/COVARIANCE_QUALITY_GUARD_ZH.md)补齐低校准KL不能自动保证总体质量的缺口。固定特征h、实际权重差U、C=E[hhᵀ]时，任意标签分布均有 |E ΔNLL|≤√(2 tr(UᵀCU))，且 forward KL≤‖Uᵀh‖²/4。给定可靠的C上界Q，tr(UᵀQU)≤ε²/2是一个充分质量预算；这是有条件的风险控制，未证明当前实际面板满足所需人口覆盖。
 
 文中给出零校准KL而新点NLL至少增加log10的精确反例、明确IID/固定backbone/已知全分布范数上界下的统一协方差界，以及边界要求与风险预算冲突的必要条件。参数列分片可用J·blockdiag(Ĉ_jj)+ηI保守上界，但交叉项相消使其相对损失没有统一J倍界。若保留原能量Q0，不能把风险矩阵投影当作原能量最优归约；这个双二次型问题需单独处理。15项独立解析检查完成，根只澄清了这一适用范围，公式未改；0新数值、模型或优化运行。
+
+
+## 旧 V2/V3 原始数组归档与复算闭合
+
+8份指定旧NPZ、79,936,225B全部保全，6个单一原blob和两个各35片的case03字节归档均已完整核对。两件大原件保留分片表示，没有伪称单blob创建成功。先发布的d2a4e9d程序在六个candidate全SHA匹配后唯一执行，150/150一致性检查通过；V2原概率/保护仍0/3通过，V3仍3/3通过。复算wall1.476916619秒、模型/solver调用0，只重算已经保存的真实logits/F32安装/能量与保护。旧64行观察logits未在这些NPZ中保存，不冒称补出观察质量分布。[复算结果与可移植入口](npz_transfer/root_offline_review/RESULTS_REVIEW_ZH.md)、[完整原件索引](npz_transfer/FINAL_INDEX.json)保留全部CLI/传输失败及未测量成本。
