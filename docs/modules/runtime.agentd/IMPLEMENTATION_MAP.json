@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "c29ad2528f3258979ba81c4705b2975254e84a47",
-    "tree": "578d8ab00ea806ec381ce662de2df79329d7a7ff"
+    "commit": "650ded3909799086d3791e7aff45b0c99251966f",
+    "tree": "c5ee852f175e83bfc1d46dd7e27d5480ec8a1c43"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "runtime.agentd",
@@ -1121,8 +1121,12 @@
       "object": "98a50c0009d95fb6844ea7134b3ec56eba99f171"
     },
     {
+      "path": "codex-rs/hepta-agent-protocol/src/objective_memory_submit_tests.rs",
+      "object": "40fa933ae0bba1d753f1c5c31969d6a1cfd07284"
+    },
+    {
       "path": "codex-rs/hepta-agentd",
-      "object": "83831d5201e916edd29da495d813b598873e2f53"
+      "object": "45fc30db4eeb0a352031274f7073a552e7a4f1fe"
     },
     {
       "path": "codex-rs/hepta-agentd/Cargo.toml",
@@ -1130,11 +1134,19 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/client.rs",
-      "object": "c67edf327c92aecf9f36377c35ade99d82bccfc2"
+      "object": "88b57bd297cb28d54b172e8a2cefa4c6e9543ae7"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/client_objective_submit.rs",
+      "object": "aa56a9b25fcf0c270b5fca1e566c8983493b8976"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_candidate_delivery.rs",
+      "object": "eca1f502f329bb784bb1628fd148b7306219712e"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
-      "object": "34f80ba036a5ea5b2f032969f0c4205e69c523fb"
+      "object": "02f429556fb30b5090ad41190ac55296d6416de3"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context_ack_identity_tests.rs",
@@ -1153,8 +1165,12 @@
       "object": "d6347cc9be5255e2b64dc07558f8efa31a87266d"
     },
     {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_candidates.rs",
+      "object": "c7d26f901a7ee22385e2702dad43125c1067d050"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
-      "object": "b9f85ded93d56c918368e0fdc2bb7abeed7e9aa1"
+      "object": "b6d61e33411a34afea66e5f9131aeb79ba0439a0"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context_delivery_native.rs",
@@ -1205,6 +1221,10 @@
       "object": "75004c234e0df5e16278e44ae6b0ad543a47d849"
     },
     {
+      "path": "codex-rs/hepta-agentd/src/cognitive_request_context.rs",
+      "object": "bfc57ee57306be5609da3f61a3b4f35eea8c63a9"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
       "object": "d3de1a69f98d1f340bcf2314fc2605f603b4762c"
     },
@@ -1218,15 +1238,19 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
-      "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
+      "object": "6750470121cc4577d58db7ca157508c089f85c47"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
-      "object": "eb2b078b13c1a99529927f4e12c538cc030ce4e4"
+      "object": "0aaaf199da6e5b1af4c75bdf554016d7327c2927"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lane_b_memory_input.rs",
+      "object": "198a158661ad21286cacc0337dec6bdf0a228793"
     },
     {
       "path": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
-      "object": "bf33115530b51d38f76b3000f8001230441c4099"
+      "object": "924775b3a3d3d46d8070d6fb87099243d7482144"
     },
     {
       "path": "codex-rs/hepta-agentd/src/lane_b_runtime_tests.rs",
@@ -1235,6 +1259,14 @@
     {
       "path": "codex-rs/hepta-agentd/src/main.rs",
       "object": "4e8523313a8ff49458c8c483b10a901475043b34"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/memory_request_authority_tests.rs",
+      "object": "215cc662ef39d863ffea5d62219165fda4c97f90"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/memory_request_control_tests.rs",
+      "object": "1f9c236f5b0f35e799eb41b1bd20e972a9345ac2"
     },
     {
       "path": "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture.rs",
@@ -1255,6 +1287,30 @@
     {
       "path": "codex-rs/hepta-agentd/src/neuron_runtime_tests.rs",
       "object": "c5d4f8dbf08ea3febcedd45d1d18be0e055379c4"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_candidate_control_tests.rs",
+      "object": "a585464d504f6ca1924445059e840b78c736318d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_candidate_delivery_tests.rs",
+      "object": "84ba82d5b1334db4b4180737d36d3c126e6a0c62"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input.rs",
+      "object": "98404d607ee54c3c5464c96e41926960ac70779b"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_publication.rs",
+      "object": "b8b60073731fb72c8cc0ee4c8f6bf7e33555e8fd"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_submission_control_tests.rs",
+      "object": "23b643f2f4a38238f1b7416bb4cfa8e2cd4b4aa9"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_submission_wire_tests.rs",
+      "object": "3f3e33f865cfd818af8449f0d6da6e83bdca6622"
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
@@ -1306,35 +1362,47 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/state.rs",
-      "object": "2e45a282ba796a1e49c951b742998f820ee33584"
+      "object": "a2b8c7cad17451955aa03d23a3c2d5ad307b1358"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_control.rs",
-      "object": "17e640e82d4046dfcbe3dd787065c03d0f8e7eb0"
+      "object": "7427d38e4eb7963a20d821eab20466e20faeba7e"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_isolation_tests.rs",
       "object": "42b4ef6dfa6af29790ead393e14071bc73b2a439"
     },
     {
+      "path": "codex-rs/hepta-agentd/src/state_memory_request.rs",
+      "object": "c21b5cce5245ced66723f32818579097b410b19e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_objective_candidates.rs",
+      "object": "d73595c54730066f05e22c61a7f9f27a66ef3933"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_objective_submit.rs",
+      "object": "b230d11b9122d0cb8655e99beb5b538b4902c4d2"
+    },
+    {
       "path": "codex-rs/hepta-agentd/tests/native_retrieval_terminal_capture_durable.rs",
-      "object": "3c182d88b9a1d81df06c724925d2dbeb71b4d282"
+      "object": "d22cfd8bad83e4188685592586d0b533602a5a35"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
-      "object": "b3bdb101fb4d265013150a2c178bf59b57e4a300"
+      "object": "c540bb2c1f78a472ae54b747485a6c1c79fb944c"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/support/native_evaluated_retrieval_candidate_loop_tests.rs",
-      "object": "bd4e39eb0c2574beda0836418220d285b7efa2cd"
+      "object": "f23027235a997033bb84b65b7313611cc70bb470"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/support/native_retrieval_candidate_loop_tests.rs",
-      "object": "60b4e570d2b716baee14c44b5be506ed667b27a3"
+      "object": "27d7410a9dcf97427aec6b699ef01db653b91cb7"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop_reopen.rs",
-      "object": "ba12d33027ce810c0f991d24a9b299fa94ad420a"
+      "object": "8144916f141eedac86b4a7c9914c88f2c2ef76c6"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
@@ -1366,11 +1434,15 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/lib.rs",
-      "object": "efb4b088c269a8c993a94f0dfc80331d090ea6ac"
+      "object": "026d323910cf0fb010c4389b6816ac64f4331689"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/lib_tests.rs",
       "object": "c9350dda2d75a4937fd77b1310cfaa2edafa8c59"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context.rs",
+      "object": "8526bf8b9afcd46c25c66fe173d341c222212999"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/production.rs",
@@ -1387,6 +1459,10 @@
     {
       "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
       "object": "2308ca13fef7fc862554860c2f6bc62c0e887745"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+      "object": "8564b7e9a2064e41ce427d944187fcf006413898"
     },
     {
       "path": "codex-rs/hepta-ndu/src/evaluator.rs",
@@ -1542,7 +1618,7 @@
     },
     {
       "path": "hia/validate.py",
-      "object": "98b2d8a80a4839f6bafc03781af42b92300bbf9d"
+      "object": "1ee2ca22adf40adf4f0135d9d12b101f500c93cd"
     }
   ]
 }

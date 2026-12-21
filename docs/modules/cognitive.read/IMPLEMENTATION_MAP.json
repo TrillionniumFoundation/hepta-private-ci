@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "c29ad2528f3258979ba81c4705b2975254e84a47",
-    "tree": "578d8ab00ea806ec381ce662de2df79329d7a7ff"
+    "commit": "650ded3909799086d3791e7aff45b0c99251966f",
+    "tree": "c5ee852f175e83bfc1d46dd7e27d5480ec8a1c43"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "cognitive.read",
@@ -169,15 +169,15 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agent-protocol/src/lib.rs",
-      "object": "e264cf4c16cb7a0991cfa5dc67cc81ee4a3d2dcc"
+      "object": "fe8d983ce20913317378b4362e7e2add3bfd43ed"
     },
     {
       "path": "codex-rs/hepta-agentd/src/client.rs",
-      "object": "c67edf327c92aecf9f36377c35ade99d82bccfc2"
+      "object": "88b57bd297cb28d54b172e8a2cefa4c6e9543ae7"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
-      "object": "34f80ba036a5ea5b2f032969f0c4205e69c523fb"
+      "object": "02f429556fb30b5090ad41190ac55296d6416de3"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
@@ -197,7 +197,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_control.rs",
-      "object": "17e640e82d4046dfcbe3dd787065c03d0f8e7eb0"
+      "object": "7427d38e4eb7963a20d821eab20466e20faeba7e"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_isolation_tests.rs",
@@ -279,25 +279,25 @@
   "productCallers": [
     {
       "role": "owner_read_adapter",
-      "blobSha": "34f80ba036a5ea5b2f032969f0c4205e69c523fb",
+      "blobSha": "02f429556fb30b5090ad41190ac55296d6416de3",
       "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context.rs",
       "nativeSymbol": "pub(crate) async fn read("
     },
     {
       "role": "owner_final_use_revalidation",
-      "blobSha": "34f80ba036a5ea5b2f032969f0c4205e69c523fb",
+      "blobSha": "02f429556fb30b5090ad41190ac55296d6416de3",
       "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context.rs",
       "nativeSymbol": "pub(crate) async fn revalidate("
     },
     {
       "role": "control_protocol",
-      "blobSha": "e264cf4c16cb7a0991cfa5dc67cc81ee4a3d2dcc",
+      "blobSha": "fe8d983ce20913317378b4362e7e2add3bfd43ed",
       "sourcePath": "codex-rs/hepta-agent-protocol/src/lib.rs",
       "nativeSymbol": "CognitiveContextRevalidate {"
     },
     {
       "role": "control_client",
-      "blobSha": "c67edf327c92aecf9f36377c35ade99d82bccfc2",
+      "blobSha": "88b57bd297cb28d54b172e8a2cefa4c6e9543ae7",
       "sourcePath": "codex-rs/hepta-agentd/src/client.rs",
       "nativeSymbol": "pub async fn revalidate_cognitive_context("
     },
@@ -320,8 +320,8 @@
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "c29ad2528f3258979ba81c4705b2975254e84a47",
-    "tree": "578d8ab00ea806ec381ce662de2df79329d7a7ff"
+    "commit": "650ded3909799086d3791e7aff45b0c99251966f",
+    "tree": "c5ee852f175e83bfc1d46dd7e27d5480ec8a1c43"
   },
   "canonicalMemoryEventReadMigration": {
     "state": "authoritative_shadow_adapter_source_candidate",
