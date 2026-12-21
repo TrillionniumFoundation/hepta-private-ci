@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.native.recovery-oom-public-projection.v1",
+  "fixed_source_commit": "b25aa6303de9c871d9fb9de797ed78251c08cede",
+  "original_job_id": "1a296fbbc92-d253-2596",
+  "original_unit": "hepta-runtime-job-1a296fbbc92-d253-2596.service",
+  "systemd_invocation_id": "5c2e1ae649f148eea9e0f704cfe3be87",
+  "invocation_matches_original_started_receipt": true,
+  "original_runtime_status_sha256": "f3476c0a05dd9c2083d10a62239e5931b6405c027fcec2bb9b6dd781db81543b",
+  "infrastructure_result": {
+    "observed_at_utc": "2026-12-21T05:12:29.542523+00:00",
+    "cause": "systemd-oomd memory-pressure termination",
+    "unit_result": "oom-kill",
+    "main_process_exit_code": "killed",
+    "main_process_signal": 9,
+    "unit_processes_killed": 8,
+    "parent_memory_pressure_percent": 77.74,
+    "pressure_threshold_percent": 50.0,
+    "pressure_duration_more_than_seconds": 20,
+    "reclaim_activity": true,
+    "wall_seconds": 539.184,
+    "cpu_usage_nanoseconds": 440221347000,
+    "memory_peak_bytes": 12183588864,
+    "swap_peak_bytes": 351629312
+  },
+  "later_process_observation": {
+    "helper_job_id": "1a2970b1c84-d253-2633",
+    "observed_at_utc": "2026-12-21T05:20:18.127180+00:00",
+    "same_boot_as_original": true,
+    "original_supervisor_present": false,
+    "original_child_present": false,
+    "matching_original_unit_cgroup_members": 0,
+    "helper_exit_code": 0,
+    "helper_stdout_bytes": 28614,
+    "helper_stderr_bytes": 0
+  },
+  "workload_result": {
+    "normal_exit_receipt_confirmed": false,
+    "raw_test_exit_code": null,
+    "test_start_or_pass_confirmed": false,
+    "original_unknown_history_preserved": true,
+    "original_request_retried": false
+  },
+  "reviewed_supervisor_source_sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1",
+  "interpretation": "The unit infrastructure termination is established independently of the missing child exit/output witness. It does not manufacture a test result.",
+  "scope": "Only this task journal metadata; no credentials, connection arguments, other-task entries, signals or status-file edits."
+}
