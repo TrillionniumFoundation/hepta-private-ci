@@ -757,6 +757,173 @@ class NduValidationTests(unittest.TestCase):
                     gate.assert_not_called()
 
 
+class NduSharedOriginalEnvironmentTests(unittest.TestCase):
+    def test_only_current_debug_profiles_are_separated(self):
+        base = {
+            "PATH": "/fixture/bin", "CARGO_HOME": "/fixture/cargo",
+            "CARGO_BUILD_JOBS": "2", "CARGO_INCREMENTAL": "0",
+            "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "1",
+            "RUST_BACKTRACE": "full",
+        }
+        original = base.copy()
+        environment, observation = validate.ndu_shared_original_environment(base)
+        self.assertEqual(environment, {
+            "PATH": "/fixture/bin", "CARGO_HOME": "/fixture/cargo",
+            "CARGO_BUILD_JOBS": "2", "CARGO_INCREMENTAL": "0",
+            "RUST_BACKTRACE": "full",
+        })
+        self.assertIsNot(environment, base)
+        self.assertEqual(base, original)
+        self.assertEqual(observation, {
+            "removed_current_overrides": {
+                "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "1",
+            },
+            "removed_current_override_keys": [
+                "CARGO_PROFILE_DEV_DEBUG", "CARGO_PROFILE_TEST_DEBUG",
+            ],
+            "absent_current_override_keys": [],
+            "remaining_profile_override_keys": [],
+            "historical_profiles_overridden": False,
+        })
+
+    def test_absent_and_empty_current_profiles_are_distinct(self):
+        cases = (
+            ({}, {}, ["CARGO_PROFILE_DEV_DEBUG", "CARGO_PROFILE_TEST_DEBUG"]),
+            ({"CARGO_PROFILE_DEV_DEBUG": ""}, {"CARGO_PROFILE_DEV_DEBUG": ""},
+             ["CARGO_PROFILE_TEST_DEBUG"]),
+            ({"CARGO_PROFILE_TEST_DEBUG": "0"}, {"CARGO_PROFILE_TEST_DEBUG": "0"},
+             ["CARGO_PROFILE_DEV_DEBUG"]),
+        )
+        for overrides, removed, absent in cases:
+            with self.subTest(overrides=overrides):
+                base = {"PATH": "/fixture/bin", **overrides}
+                original = base.copy()
+                environment, observation = validate.ndu_shared_original_environment(base)
+                self.assertEqual(environment, {"PATH": "/fixture/bin"})
+                self.assertEqual(base, original)
+                self.assertEqual(observation, {
+                    "removed_current_overrides": removed,
+                    "removed_current_override_keys": sorted(removed),
+                    "absent_current_override_keys": absent,
+                    "remaining_profile_override_keys": [],
+                    "historical_profiles_overridden": False,
+                })
+
+    def test_other_overrides_still_reach_original_admission(self):
+        import ndu_original_dependencies
+
+        for key in (
+            "CARGO_PROFILE_RELEASE_DEBUG", "CARGO_PROFILE_DEV_OPT_LEVEL",
+            "CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS",
+            "CARGO_SOURCE_CRATES_IO_REPLACE_WITH", "RUSTC_WRAPPER", "RUSTFLAGS",
+        ):
+            with self.subTest(key=key):
+                base = {
+                    "PATH": "/fixture/bin", "CARGO_PROFILE_DEV_DEBUG": "0",
+                    "CARGO_PROFILE_TEST_DEBUG": "0", key: "unchanged-override",
+                }
+                original = base.copy()
+                environment, observation = validate.ndu_shared_original_environment(base)
+                self.assertEqual(environment, {"PATH": "/fixture/bin", key: "unchanged-override"})
+                self.assertEqual(base, original)
+                self.assertEqual(observation["remaining_profile_override_keys"],
+                                 [key] if key.startswith("CARGO_PROFILE_") else [])
+                with self.assertRaises(ValueError) as rejected:
+                    ndu_original_dependencies.admit_inherited_environment(environment)
+                self.assertEqual(str(rejected.exception),
+                                 "inherited compiler/configuration override requires separate admission: " + key)
+
+    def test_both_shared_stages_receive_the_same_separated_environment(self):
+        repo, output = Path("/fixture/repo"), Path("/fixture/output")
+        bound = {"status": "passed", "result": {"candidate": "fixed"}}
+        rust = {"status": "passed", "result": {"path": "/fixture/rustc", "sha256": "rust-sha"}}
+        results = {
+            "ndu-original-candidate": {"status": "passed", "result": {"sha256": "candidate-sha"}},
+            "ndu-original-dependencies": {"status": "passed", "result": {"sha256": "dependency-sha"}},
+            "ndu-original-reference": {"status": "passed", "result": {"sha256": "reference-sha"}},
+        }
+
+        class RecordingRun:
+            def __init__(self):
+                self.summary = {}
+                self.calls = []
+
+            def stage(self, name, *arguments, **options):
+                # Record callbacks without invoking a writer, reader or child process.
+                self.calls.append((name, arguments, options))
+                return results[name]
+
+        run = RecordingRun()
+        base = {
+            "PATH": "/fixture/bin", "CARGO_HOME": "/fixture/cargo",
+            "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0",
+            "CARGO_PROFILE_RELEASE_DEBUG": "keep-for-original-rejection",
+        }
+        original = base.copy()
+        with patch.object(validate.Path, "home", return_value=Path("/unused-home")):
+            reference, arguments = validate.ndu_original_stages(run, repo, output, base, bound, rust)
+        self.assertEqual(base, original)
+        self.assertEqual([call[0] for call in run.calls], list(results))
+        candidate, dependency, reference_call = run.calls
+        self.assertEqual(candidate[1], ())
+        self.assertEqual(candidate[2]["depends"], (bound, rust))
+        self.assertEqual(set(candidate[2]), {"depends", "check"})
+        self.assertTrue(callable(candidate[2]["check"]))
+        selected = {
+            "PATH": "/fixture/bin", "CARGO_HOME": "/fixture/cargo",
+            "CARGO_PROFILE_RELEASE_DEBUG": "keep-for-original-rejection",
+        }
+        self.assertEqual(dependency[2]["env"], selected)
+        self.assertIs(dependency[2]["env"], reference_call[2]["env"])
+        self.assertIsNot(dependency[2]["env"], base)
+        common = [
+            "--candidate-identity", output / "reports/ndu-original-candidate.json",
+            "--candidate-identity-sha256", "candidate-sha",
+        ]
+        self.assertEqual(dependency[1], ([
+            sys.executable, "-B", repo / "hia/tests/ndu_original_dependencies.py",
+            "--rustc", "/fixture/rustc", "--rustc-observation",
+            '{"path": "/fixture/rustc", "sha256": "rust-sha"}',
+            "--archive-cache", Path("/fixture/cargo/registry/cache/index.crates.io-1949cf8c6b5b557f"),
+            *common, "--output", output / "ndu-original-dependencies",
+            "--report", output / "reports/ndu-original-dependencies.json",
+        ],))
+        self.assertEqual(reference_call[1], ([
+            sys.executable, "-B", repo / "hia/tests/ndu_original_reference.py",
+            "--rustc", "/fixture/rustc",
+            "--dependency-report", output / "reports/ndu-original-dependencies.json",
+            "--dependency-report-sha256", "dependency-sha", *common,
+            "--output", output / "ndu-original-reference",
+            "--report", output / "reports/ndu-original-reference.json",
+        ],))
+        for call, depends, limit in (
+            (dependency, (bound, rust, results["ndu-original-candidate"]), 130),
+            (reference_call, (bound, rust, results["ndu-original-candidate"],
+                              results["ndu-original-dependencies"]), 610),
+        ):
+            self.assertEqual(set(call[2]), {"cwd", "env", "depends", "wall_seconds", "check"})
+            self.assertEqual(call[2]["cwd"], repo)
+            self.assertEqual(call[2]["depends"], depends)
+            self.assertEqual(call[2]["wall_seconds"], limit)
+            self.assertTrue(callable(call[2]["check"]))
+        self.assertIs(reference, results["ndu-original-reference"])
+        self.assertEqual(arguments, [
+            "--original-report", output / "reports/ndu-original-reference.json",
+            "--original-report-sha256", "reference-sha", *common,
+        ])
+        self.assertEqual(run.summary, {"ndu_shared_original_profile_environment": {
+            "removed_current_overrides": {
+                "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0",
+            },
+            "removed_current_override_keys": [
+                "CARGO_PROFILE_DEV_DEBUG", "CARGO_PROFILE_TEST_DEBUG",
+            ],
+            "absent_current_override_keys": [],
+            "remaining_profile_override_keys": ["CARGO_PROFILE_RELEASE_DEBUG"],
+            "historical_profiles_overridden": False,
+        }})
+
+
 # These additional classes are pure data readers. They never start a compiler,
 # original oracle, native library or product consumer.
 from test_ndu_original_evidence import NduOriginalEvidenceTests

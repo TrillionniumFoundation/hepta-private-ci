@@ -471,8 +471,27 @@ class Run:
         return 0 if passed else 1
 
 
+def ndu_shared_original_environment(base):
+    """Separate only the current workflow's two debug overrides from frozen Cargo."""
+    environment = dict(base)
+    current_keys = ("CARGO_PROFILE_DEV_DEBUG", "CARGO_PROFILE_TEST_DEBUG")
+    removed = {key: environment.pop(key) for key in current_keys if key in environment}
+    observation = {
+        "removed_current_overrides": removed,
+        "removed_current_override_keys": sorted(removed),
+        "absent_current_override_keys": [key for key in current_keys if key not in removed],
+        "remaining_profile_override_keys": sorted(
+            key for key in environment if key.startswith("CARGO_PROFILE_")),
+        "historical_profiles_overridden": False,
+    }
+    # Leave every other override for the original admission rule to reject.
+    return environment, observation
+
+
 def ndu_original_stages(run, repo, output, base, bound, rust):
     """Write one current-candidate reference; neither ABI gate writes it."""
+    original_environment, observation = ndu_shared_original_environment(base)
+    run.summary["ndu_shared_original_profile_environment"] = observation
     identity_path = output / "reports/ndu-original-candidate.json"
 
     def save_candidate(_):
@@ -494,7 +513,7 @@ def ndu_original_stages(run, repo, output, base, bound, rust):
          "--rustc-observation", json.dumps(actual_rust, sort_keys=True),
          "--archive-cache", archive_cache, *common,
          "--output", output / "ndu-original-dependencies", "--report", dependency_path],
-        cwd=repo, env=base, depends=(bound, rust, candidate), wall_seconds=130,
+        cwd=repo, env=original_environment, depends=(bound, rust, candidate), wall_seconds=130,
         check=lambda _: ndu_report(dependency_path, "checks", live=True))
     reference_path = output / "reports/ndu-original-reference.json"
     reference = run.stage("ndu-original-reference",
@@ -503,7 +522,7 @@ def ndu_original_stages(run, repo, output, base, bound, rust):
          "--dependency-report", dependency_path,
          "--dependency-report-sha256", dependency.get("result", {}).get("sha256", "unavailable"),
          *common, "--output", output / "ndu-original-reference", "--report", reference_path],
-        cwd=repo, env=base, depends=(bound, rust, candidate, dependency), wall_seconds=610,
+        cwd=repo, env=original_environment, depends=(bound, rust, candidate, dependency), wall_seconds=610,
         check=lambda _: ndu_report(reference_path, "checks", live=True))
     arguments = ["--original-report", reference_path,
                  "--original-report-sha256", reference.get("result", {}).get("sha256", "unavailable"), *common]

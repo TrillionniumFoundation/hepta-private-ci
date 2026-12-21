@@ -9,6 +9,7 @@ import sys
 import tomllib
 
 from learning_ledger_dependencies import freeze
+from learning_ledger_types_source import compile_original_types, original_types_path
 from learning_ledger_support import copy_frozen, execute, read_json, record, recheck, require, save
 
 HERE = Path(__file__).resolve().parent
@@ -22,14 +23,14 @@ def original_inputs():
     require(manifest["schema"] == "codex.hia.learning-ledger.original-source-manifest.v1"
             and manifest["revision"] == REVISION and manifest["original_types_features"] == []
             and len(manifest["types_sources"]) == 23, "original Types source manifest differs")
-    proofs = [proof]
+    proofs = [proof, record(HERE / "learning_ledger_types_source.py")]
     for name, expected in manifest["types_sources"].items():
         require(name.startswith("codex-rs/hepta-types/") and ".." not in Path(name).parts,
                 "original Types path differs")
-        actual, raw = record(ROOT / name, expected["sha256"], raw=True)
+        actual, raw = record(original_types_path(name), expected["sha256"], raw=True)
         require(actual["bytes"] == expected["bytes"]
                 and hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
-                    == expected["git_blob"], "current Types bytes differ from the original fixed source")
+                    == expected["git_blob"], "frozen Types bytes differ from the original fixed source")
         proofs.append(actual)
     require(sum(name.endswith(".rs") for name in manifest["types_sources"]) == 22,
             "all 22 original production Types modules are required")
@@ -125,6 +126,7 @@ def build_original(work, rustc, report):
     for row in closure["files"]:
         proofs.extend((row["source_identity"], row["frozen_identity"]))
     proofs.append(record(work / "frozen-dependencies/report.json"))
+    roots = compile_original_types(work, rustc, cc, closure, manifest, proofs, env, report)
     original = work / "retained-source"
     original.mkdir()
     for name in manifest["fixtures"]:
@@ -137,13 +139,14 @@ def build_original(work, rustc, report):
                "-C", "overflow-checks=yes", "-C", "linker=" + cc,
                str(original / "original_codec_cli.rs"), "-L",
                "dependency=" + str(work / "frozen-dependencies/deps"), "-o", str(binary)]
-    for name, path in sorted(closure["roots"].items()):
+    for name, path in sorted(roots.items()):
         command.extend(["--extern", name + "=" + path])
     execute("original-direct-rustc", command, work, report, env, cwd=ROOT / "codex-rs", timeout=180)
     copied = copy_frozen(binary, work / "original-codec-cli.frozen")
     proofs.extend((copied["source_identity"], copied["frozen_identity"]))
     report["original_compilation"] = {
         "source_revision": REVISION, "types_features": [], "rustc": str(rustc),
+        "original_types": report["original_types_compilation"],
         "rustc_version": version, "cargo": str(cargo),
         "cargo_lock": record(ROOT / "codex-rs/Cargo.lock"),
         "dependency_freeze": record(work / "frozen-dependencies/report.json"),
