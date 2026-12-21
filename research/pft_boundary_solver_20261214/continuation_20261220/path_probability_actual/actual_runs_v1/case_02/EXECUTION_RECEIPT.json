@@ -1,0 +1,75 @@
+{
+  "schema": "pft.path-probability-actual-execution.v1",
+  "source_commit": "452474aeb09341a96916a1de04a84442d0df8497",
+  "source_freeze_sha256": "6da00b5010b494f6a976e11a84d42527e2894c92f5ec1808b0b9b55bc50421c5",
+  "case_id": "case_02",
+  "protocol": "pft-path-probability-actual-20261220-v1",
+  "argv": [
+    "/workspace/scratch/4864fb75520e/.venv-pft/bin/python",
+    "-u",
+    "-B",
+    "/dev/shm/pft-aa90530a/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_actual/run_model_experiment.py",
+    "--model",
+    "/workspace/scratch/4864fb75520e/model_cache/pythia-14m",
+    "--output",
+    "/dev/shm/pft-aa90530a/path_probability_actual_runs/case_02",
+    "--case-id",
+    "case_02",
+    "--source-commit",
+    "452474aeb09341a96916a1de04a84442d0df8497"
+  ],
+  "started_utc": "2026-12-21T02:08:29.542312+00:00",
+  "finished_utc": "2026-12-21T02:09:10.256138+00:00",
+  "timed_out": false,
+  "output_budget_stop": false,
+  "controller_error": null,
+  "timeout_seconds": 1200,
+  "termination_sent": null,
+  "pid": 5,
+  "process_group": 5,
+  "returncode": 0,
+  "wall_seconds": 40.43727436199697,
+  "controller_wall_seconds": 40.7138337840006,
+  "controller_preflight_seconds": 0.13287246099935146,
+  "controller_final_hash_seconds": 0.2718320179992588,
+  "child_user_cpu_seconds": 42.262851,
+  "child_system_cpu_seconds": 6.194091,
+  "child_max_rss_kib": 685312,
+  "environment_overrides": {
+    "MALLOC_ARENA_MAX": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2"
+  },
+  "source_input_model_bindings_verified_after_process": true,
+  "logs": {
+    "case_02.stdout.log": {
+      "bytes": 187,
+      "sha256": "3a36f9626feb04c63ea98b2d594d21bc49b89046c05dd6f4db677e947dc5b00c"
+    },
+    "case_02.stderr.log": {
+      "bytes": 50,
+      "sha256": "aaa09aab886de1f83917ae74ece127a8014d80045ef3ee7b773ad46683d03832"
+    }
+  },
+  "claim": {
+    "bytes": 819,
+    "sha256": "b42348e97aa655390f56bb481bc3bfe7c2b0b883695a6d61e73e5bdff89bf0e9"
+  },
+  "process_started": {
+    "bytes": 298,
+    "sha256": "fb20c45b496d791b3636e57a6d729f2484a92eb7249bdd0198faa209b808e59b"
+  },
+  "terminal_result": {
+    "bytes": 57241,
+    "sha256": "13932ebc1651773e009c3f157f163667219109056002b2c91204ebf57b62a397"
+  },
+  "errors": [],
+  "automatic_retries": 0,
+  "complete": true,
+  "scientific_success": true,
+  "publication_verification_is_the_root_controllers_responsibility": true,
+  "new_output_bytes_before_receipt": 12450250,
+  "output_size_within_budget": true
+}
