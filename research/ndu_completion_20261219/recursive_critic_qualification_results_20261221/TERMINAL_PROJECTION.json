@@ -1,0 +1,117 @@
+{
+  "actual_child_wait_exit_code": 0,
+  "cleanup": {
+    "complete": true,
+    "final_waitid": "ECHILD",
+    "live_polls": 0,
+    "observed": []
+  },
+  "derived_public_projection": true,
+  "final_waitid": "ECHILD",
+  "history": [
+    {
+      "actual_terminal": {
+        "cancelled": false,
+        "exit_code": 1,
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      },
+      "explanation": "Failed before scientific work: undeclared standard-library symlink entries.",
+      "private_source_identity": {
+        "bytes": 1005,
+        "sha256": "ef9325fc3e8ab8ac41188c4828b51b942d9dc2eb1fe7edb2ce73fbc9dd025ee8"
+      },
+      "scientific_child_started": false,
+      "stage": "metadata_v1"
+    },
+    {
+      "actual_terminal": {
+        "cancelled": false,
+        "exit_code": 0,
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      },
+      "explanation": "Succeeded after three exact system symlink chains and final bytes were explicitly bound.",
+      "private_source_identity": {
+        "bytes": 952,
+        "sha256": "95974735c4bd3f0ea5fa37dda6eeff2f01646c32f49361c0975654ebe2997fae"
+      },
+      "scientific_child_started": false,
+      "stage": "metadata_v2"
+    },
+    {
+      "actual_terminal": {
+        "cancelled": false,
+        "exit_code": 1,
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      },
+      "explanation": "Failed before scientific child creation: extra runtime control sidecars violated the closed-directory contract.",
+      "private_source_identity": {
+        "bytes": 949,
+        "sha256": "c7ebad1311c74fd8bec91b88129b983592a0de6b87688a99794d8c0df384b9e3"
+      },
+      "scientific_child_started": false,
+      "stage": "collector_bootstrap_v2"
+    },
+    {
+      "actual_terminal": {
+        "cancelled": false,
+        "exit_code": 0,
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      },
+      "explanation": "Succeeded: 19 declared ordinary files copied to a fresh closed tree, without changing source/freeze bytes or touching sidecars.",
+      "private_source_identity": {
+        "bytes": 952,
+        "sha256": "1a70fce4b4da333e825ef885f0b2dc0ed1a59494ad2b1094f38391d248996404"
+      },
+      "scientific_child_started": false,
+      "stage": "ordinary_file_transport_v3"
+    },
+    {
+      "actual_terminal": {
+        "cancelled": false,
+        "exit_code": 0,
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      },
+      "explanation": "Succeeded with actual child wait zero, complete saved outputs and final ECHILD.",
+      "private_source_identity": {
+        "bytes": 950,
+        "sha256": "d98aaaa7ed40ac21076e78344343acb2e5b9afb7cdcd8331406cb7b7e8be3c0e"
+      },
+      "scientific_child_started": true,
+      "stage": "qualification_v3"
+    }
+  ],
+  "owner_event_count": 9,
+  "owner_events_private_source_identity": {
+    "bytes": 1474,
+    "sha256": "69a885e4a154e61ed303ca63c3d9e392c2357ed64469fe02f9f1093b38b8ac3d"
+  },
+  "ownership_relations": {
+    "actual_wait_after_signal": 0,
+    "bounded_adopted_child_drain_complete": true,
+    "leader_retained_unreaped_before_signal": true,
+    "same_pid_namespace": true,
+    "signal_group_and_session_match_created_leader": true
+  },
+  "schema": "hepta.recursive-critic.public-terminal-projection.v1",
+  "scope": "Derived public projection of authoritative terminals and recorded ownership relations; no private host, process or capability identifiers."
+}
