@@ -259,7 +259,7 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 新facade三项功能测试、原历史字节冷读一项、原raw生命周期17项通过；原writer没有重跑，2 ignored不重复计数。保留初次测试类型推断编译错误及修正前源码。新数据测试的临时二进制按原Temp生命周期删除，证据为真实断言及完整日志；旧raw八份文件仍可回读。原Store/raw/strict代码未改，未新增产品Cargo依赖，Stage1的temporal-credit调用为0。
 
-原lib.rs为577行，本次仅增加两导出至579行，未满足执行前计划的字面全文件500行句子；新业务模块164行、测试179行。原AGENTS是500行目标及约800行的大模块拆分指导，根代理保留该实际偏差和最小改动，详见 [CONTRACT_QUALIFICATIONS_ZH.md](rust_temporal_credit_durable/CONTRACT_QUALIFICATIONS_ZH.md)。typed temporal材料、真实A2 attempt及冷恢复整链仍在独立阶段接线。
+原lib.rs为577行，本次仅增加两导出至579行，未满足执行前计划的字面全文件500行句子；新业务模块164行、测试179行。原AGENTS是500行目标及约800行的大模块拆分指导，根代理保留该实际偏差和最小改动，详见 [CONTRACT_QUALIFICATIONS_ZH.md](rust_temporal_credit_durable/CONTRACT_QUALIFICATIONS_ZH.md)。typed temporal材料、真实A2 attempt及冷恢复整链仍在独立阶段接线。 [独立Stage1复核](audit_20261220/a4b_data_facade_independent_review/REVIEW_ZH.md)已通过其功能及来源绑定范围：303份基线、306份实测输入、32文件交付和8份旧fixture一致，369份审阅文件未变；同样保留全部上述限制。
 
 ### 强线性基线已完成的原生数值资格
 
