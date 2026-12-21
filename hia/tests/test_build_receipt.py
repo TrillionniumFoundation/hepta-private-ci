@@ -1,5 +1,6 @@
 """Run the real Cargo helper against native builds and isolated input mutations."""
 import argparse
+from collections import Counter
 import hashlib
 import importlib.util
 import json
@@ -122,14 +123,20 @@ def main():
                 raise AssertionError("Cargo staging changed archive bytes")
         module = mutation_module
         receipt = native / f"{module}.link"
-        for path in [fixture_hia / "build.py", helper, fixture_hia / "toolchain.json",
+        primary_paths = [fixture_hia / "build.py", helper, fixture_hia / "toolchain.json",
                      *(fixture_hia / f"{m}.hepta" for m in modules), native / "build.json",
                      native / f"{module}.namespaced.o", native / f"libcodex_hia_{module}.a",
-                     *(native / "bootstrap" / f"B{i}.image.bin" for i in (1, 2, 3)), *mutation_paths(extra, module)]:
+                     *(native / "bootstrap" / f"B{i}.image.bin" for i in (1, 2, 3))]
+        mutations = [("primary", path) for path in primary_paths]
+        mutations += [("producer", path) for path in mutation_paths(extra, module)]
+        names = Counter(path.name for _, path in mutations)
+        for scope, path in mutations:
             original = path.read_bytes()
             path.write_bytes(original + b"\n")
             selected = path.stem if path.suffix == ".hepta" and path.stem in modules else module
-            run(f"changed-bytes-{path.name}", selected, False)
+            case = (path.name if names[path.name] == 1
+                    else f"{scope}-{path.relative_to(base).as_posix()}")
+            run(f"changed-bytes-{case}", selected, False)
             path.write_bytes(original)
         for key, value in [("mode", "seed-only"), ("symbol", "f0"), ("object", "../other.o"),
                            ("archive", "../other.a"), ("revision", "0" * 40)]:

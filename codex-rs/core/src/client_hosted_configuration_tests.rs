@@ -297,6 +297,7 @@ async fn hosted_configuration_actual_http_rechecks_after_memory_await_before_sen
         let session_store = ExtensionData::new("session-1");
         let thread_store = ExtensionData::new(&thread_id);
         let turn_store = ExtensionData::new("turn-1");
+        let input_cwd = tempfile::tempdir().expect("ephemeral input directory");
         let context = ModelProviderPolicyContext {
             registry: &registry,
             session_store: &session_store,
@@ -305,7 +306,7 @@ async fn hosted_configuration_actual_http_rechecks_after_memory_await_before_sen
             thread_id,
             turn_id: "turn-1".into(),
             request_kind: ModelProviderRequestKind::Turn,
-            ephemeral_input_cwd: Some(PathBuf::from("/")),
+            ephemeral_input_cwd: Some(input_cwd.path().to_path_buf()),
         };
         let session = client.new_session();
         let metadata = test_responses_metadata_for_client(

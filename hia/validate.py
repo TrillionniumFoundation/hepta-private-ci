@@ -813,6 +813,10 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             if script == "test_learning_ledger_envelope_abi.py":
                 deps += (checked_gates["learning_ledger_event-abi"],)
             gate_environment = native_env
+            if script == "test_cognitive_learned_order_abi.py":
+                # The fresh oracle must select the compiler admitted by this run,
+                # including when PATH resolves rustc to a rustup proxy.
+                gate_environment = {**native_env, "HIA_ORACLE_RUSTC": base["RUSTC"]}
             if script == "test_ndu_fixed_abi.py":
                 # The frozen Rust oracle must use its historical Cargo profiles.
                 # Current consumer build settings belong only to the current lane.

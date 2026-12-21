@@ -481,14 +481,25 @@ def p3_raw_result(path, kind, repo, native, rustc, lock, record):
     else:
         C.require(value.get('passed') is True and value.get('checks'), 'P3 original admission failed')
         if kind == 'admission':
+            build_path = Path(native['path']) / 'build.json'
+            record(build_path, value['build_report_sha256'])
+            build = json.loads(build_path.read_bytes())
+            C.require(value['bootstrap_sha256'] == build['compiler_sha256'] == lock['bootstrap_sha256'],
+                    'P3 current-build compiler identity differs')
             original_names = ['current-complete-network-admission', 'current-complete-unified-admission',
                 'current-build-cannot-claim-historical43', 'changed-B2-image',
                 'self-reported-compiler-without-lock-identity', 'seed-only-is-not-native',
                 'omitted-current-module', 'changed-producing-revision', 'changed-namespaced-library',
                 'changed-static-link-record', 'changed-unified-machine-object']
+            positive_names = set(original_names[:2])
+            if build.get('source_package_framing') == 'native-hia-source-package-layout-v1':
+                positive_names.add('source-layout-unchanged')
             C.require([row['name'] for row in value['checks'][:11]] == original_names
                     and len({row['name'] for row in value['checks']}) == len(value['checks'])
-                    and [row['accepted'] for row in value['checks']] == [True, True] + [False] * (len(value['checks']) - 2),
+                    and positive_names <= {row['name'] for row in value['checks']}
+                    and all(type(row['accepted']) is bool
+                            and row['accepted'] == (row['name'] in positive_names)
+                            for row in value['checks']),
                     'P3 original current-build controls differ')
     return {'report': report, 'checks': len(value['checks'])
             if isinstance(value['checks'], list) else value['checks']}
