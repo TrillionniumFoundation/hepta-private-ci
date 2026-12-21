@@ -1101,6 +1101,15 @@ async fn v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_proje
         "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23"
     );
 
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM shared_experience_use_events")
+            .fetch_one(&migrated.pool)
+            .await
+            .expect("new purpose-specific owner grants"),
+        0,
+        "migrating legacy memory must not invent shared-experience use authority"
+    );
+
     let shared_experience_migration =
         sqlx::query("SELECT description, success FROM _sqlx_migrations WHERE version = 15")
             .fetch_one(&migrated.pool)
