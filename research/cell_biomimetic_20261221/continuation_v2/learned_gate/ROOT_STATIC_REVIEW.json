@@ -1,0 +1,38 @@
+{
+  "status": "PASS_STATIC_REVIEW_ONLY",
+  "reviewer": "/root",
+  "source_freeze_sha256": "3ac75e5a5e873aa8111add481b5109f971f120fdaf1a88d20b48e4e4c66b7c5e",
+  "source_commit": "7d108bc197bd047c31892587ec52e16c95136581",
+  "source_files_including_freeze": 20,
+  "source_bytes": 123070,
+  "read_complete": [
+    "PROTOCOL.json",
+    "PROTOCOL_ZH.md",
+    "observations.py",
+    "gate.py",
+    "memory.py",
+    "metrics.py",
+    "run_study.py",
+    "verify_math.py",
+    "verify_metrics.py",
+    "verify_saved.py",
+    "materialize_traces.py"
+  ],
+  "review_scope": [
+    "head-only observation interface and independent payload",
+    "training/confirmation split and unique primary paired contrast",
+    "full-sum Q24 arithmetic and all-competitor margin bound",
+    "presence and cue identity distinct from payload equality",
+    "independent saved-data bigint and event-index verification",
+    "all metric fields and explicit cost units",
+    "lossless trace encoding and raw coverage"
+  ],
+  "fits": 0,
+  "random_data_generated": false,
+  "native_calls": 0,
+  "limitations": [
+    "static source review only; execution and saved-data verification pending",
+    "three-row reference head is not five-row native ABI qualification",
+    "future HIA costs are projections; no measured native result"
+  ]
+}

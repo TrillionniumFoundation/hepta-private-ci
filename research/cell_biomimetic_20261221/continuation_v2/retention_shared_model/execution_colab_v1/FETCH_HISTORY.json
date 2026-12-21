@@ -1,0 +1,31 @@
+[
+  {
+    "operation": "fetch_default_profile",
+    "host_job": "1a299de43d9-d253-514b",
+    "result": "profile_identity_changed",
+    "interpretation": "invocation omitted this task's provision key; no cloud rerun"
+  },
+  {
+    "operation": "fetch_owned_profile_before_destination_exists",
+    "host_job": "1a299deb0d9-d253-5158",
+    "result": "FileNotFoundError",
+    "observed_followup": "destination parent observed absent; cloud status still succeeded"
+  },
+  {
+    "operation": "create_destination",
+    "host_job": "1a299df32eb-d253-5162",
+    "result": "created absent parent"
+  },
+  {
+    "operation": "fetch_owned_profile_existing_destination",
+    "host_job": "1a299dff175-d253-5178",
+    "result": "retained_verified_artifact",
+    "science_attempts": 1
+  },
+  {
+    "operation": "local_reconstruction_first_attempt",
+    "result": "exec process creation rejected: argument list too long",
+    "executed": false,
+    "followup": "download chunks written separately; exact full archive hash checked"
+  }
+]
