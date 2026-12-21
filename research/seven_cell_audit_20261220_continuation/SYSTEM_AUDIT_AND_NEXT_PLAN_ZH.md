@@ -91,6 +91,8 @@ B 的候选应包括简单线性时间模型、GRU、对角或 2×2 状态空间
 
 这是七谱系与既有角色的兼容映射建议，尚不是运行路径迁移完成的声明。
 
+新增 [CELL_DIFFERENTIATION_AND_OPTIMIZER_ZH.md](CELL_DIFFERENTIATION_AND_OPTIMIZER_ZH.md) 明确了分化的数学合同：凸权重复制可保持当前输出，SGD和标准Adam的后续轨迹还需要各自的学习率或历史矩/epsilon变换，正则也要按目标分配。低秩adapter不能把两个因子及全部优化器历史都置零后期待纯梯度自行启动。[独立代数复核](audit_20261220/differentiation_algebra_review/REVIEW_ZH.md)已通过明确前提下的推导。这些是初始化和迁移条件，实际组织分化与任务收益仍需执行验证。
+
 分化由任务、时间尺度、输入输出及可塑参数共同决定：共享表征模板可形成多种语义专长；同一时间核可形成快响应、慢记忆和预测实例。共享基础权重与 worker，私有 adapter/状态，资源大致按共享基础加各实例增量增长。HCSN、reset/first-passage 及脉冲机制可作为模板 B 的研究候选，当前证据还不足以把某种固定动力学确认为全部 cell 的唯一基础。
 
 ## 5. 七谱系的真实进度与下一步
