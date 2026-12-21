@@ -54,6 +54,8 @@ impl Error for NativeAbiError {}
     feature = "tabular-grid-lookup",
     feature = "cognitive-learned-order",
     feature = "memory-engram-active-confidence",
+    feature = "memory-engram-path-compare",
+    feature = "memory-engram-resource-budget",
     feature = "tabular-cell-bounds",
     feature = "tabular-statistics",
     feature = "objective-timestamp",
