@@ -1290,6 +1290,26 @@ fn sparse_select(
     activation: &mut [FixedQ32],
     policy: &EngramDynamicsPolicyV1,
 ) -> Result<(), EngramErrorV1> {
+    #[cfg(feature = "hia-native")]
+    {
+        sparse_select_with(nodes, raw, activation, policy, sparse_order::order_ranked)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        sparse_select_with(nodes, raw, activation, policy, |ranked| {
+            ranked.sort_unstable();
+            Ok(())
+        })
+    }
+}
+
+fn sparse_select_with(
+    nodes: &[EngramNodeV1],
+    raw: &[FixedQ32],
+    activation: &mut [FixedQ32],
+    policy: &EngramDynamicsPolicyV1,
+    order: impl FnOnce(&mut [(std::cmp::Reverse<FixedQ32>, usize)]) -> Result<(), EngramErrorV1>,
+) -> Result<(), EngramErrorV1> {
     use std::cmp::Reverse;
 
     let mut groups = EngramPopulationV1::ALL.map(|_| Vec::new());
@@ -1319,7 +1339,7 @@ fn sparse_select(
             ranked.push((Reverse(inhibited), id));
         }
     }
-    ranked.sort_unstable();
+    order(&mut ranked)?;
     ranked.truncate(usize::try_from(policy.maximum_active_nodes).unwrap_or(usize::MAX));
     activation.fill(FixedQ32::ZERO);
     for (Reverse(value), id) in ranked {
@@ -1538,6 +1558,10 @@ const fn relation_code(value: SynapseRelationV1) -> u8 {
         SynapseRelationV1::Contradicts => 7,
     }
 }
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "engram_sparse_order.rs"]
+mod sparse_order;
 
 #[cfg(test)]
 #[path = "engram_tests.rs"]

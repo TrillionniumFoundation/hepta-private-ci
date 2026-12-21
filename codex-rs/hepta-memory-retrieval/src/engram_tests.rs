@@ -2250,3 +2250,6 @@ fn target_host_hnmf_receipt_alternating_outside_support() {
 
 #[path = "engram_active_order_tests.rs"]
 mod active_order_tests;
+
+#[path = "engram_sparse_order_tests.rs"]
+mod sparse_order_tests;

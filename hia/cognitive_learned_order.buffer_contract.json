@@ -4,7 +4,7 @@
   "symbol": "codex_hia_cognitive_learned_order",
   "source_bytes": 11842,
   "source_sha256": "ea941d12e63d13a2a0a44c9bd6e082fdfdde30b15a601a07b4ce6fea962cd4d1",
-  "scope": "Stable ordering of the existing PinnedCognitiveRanker predictions after every admitted action has a supported model value. Complete signed FixedQ32 raw values are ordered descending, with increasing original candidate index resolving ties. The existing signed-score kernel also orders the generation-bound retrieval union after all candidate validation and checked score construction.",
+  "scope": "Stable ordering of the existing PinnedCognitiveRanker predictions after every admitted action has a supported model value. Complete signed FixedQ32 raw values are ordered descending, with increasing original candidate index resolving ties. The existing signed-score kernel also orders the generation-bound retrieval union after all candidate validation and checked score construction. The global sparse-selection consumer encodes an exact bounded comparison key while retaining original FixedQ32 payloads.",
   "authority": "Agentd retains identity checks, the existing 1024-candidate bound, signed CURRENT verification, artifact revalidation, model prediction, whole-ranking abstention, item ownership and learning publication. This module performs no reads, writes, training or external effects. Generation-bound retrieval retains its 512-candidate and 16-result limits, policy/channel decisions, complete record and snapshot validation, checked weighting and accumulation, union and recall digests, abstention and sole persistent owners.",
   "input": {
     "exact_bytes": "16 + 8 * count",
@@ -22,7 +22,7 @@
         "maximum": 1024
       }
     ],
-    "records": "At offset 16 + 8 * index, the exact i64 raw prediction for the original candidate at index. No padding or trailing data."
+    "records": "At offset 16 + 8 * index, the exact i64 raw prediction for the original candidate at index. No padding or trailing data. For the sparse-selection consumer only, the word is the declared lossless comparison key; the original value and node ordinal remain with its caller."
   },
   "output": {
     "minimum_bytes": "16 + 8 * count",
@@ -137,8 +137,8 @@
     },
     {
       "path": "hia/tests/test_cognitive_learned_order_abi.py",
-      "bytes": 13993,
-      "sha256": "9bc05a3e05521a345605d5f72ddfbb910391c255d9b3462e528f8c7f0226b574"
+      "bytes": 14131,
+      "sha256": "c504bdf432a9d2abd12f9be554120ba40daa6fa9527f1a3dafd116b9e4417ffc"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
@@ -187,8 +187,8 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "bytes": 148382,
-      "sha256": "e4d470fc599e9ea44708192a802507d97ccd8841e17ea38dd4bf8d4f0b4fc0a0"
+      "bytes": 149035,
+      "sha256": "9457c9fbf6f9b1c6ab020f05180f7b2e9046cac42b26ca32322697d662181e35"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
@@ -217,13 +217,13 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
-      "bytes": 59586,
-      "sha256": "d727409589f1c1dc3832d85edabf526be6b7643c814f1afb0ba54786f32c1407"
+      "bytes": 60278,
+      "sha256": "b5e895c4e48d9c210c3bea76ebe9a5ceec613ba0adc8d71d5bad76a7be7456b7"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
-      "bytes": 85193,
-      "sha256": "fac376a9ce575abb38718ae3b70f34f972599cef6c510d211a632525ef46cad5"
+      "bytes": 85259,
+      "sha256": "5c3e040ffb1a61ab4d13a586b5325e17edc971135b798cb391bb542b494d3b04"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_order_tests.rs",
@@ -249,12 +249,22 @@
       "path": "codex-rs/hepta-memory-retrieval/src/engram_active_order_tests.rs",
       "bytes": 7513,
       "sha256": "ed32a8734ad5eb0409b4ed7a44f4a76f8497bf6a09a7ac767e16ac49c0647ab6"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_order.rs",
+      "bytes": 2225,
+      "sha256": "e56f9d50c05f55c29aec992725cc709c7b863b8ff6605d2a77527cb6d2316588"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_order_tests.rs",
+      "bytes": 12582,
+      "sha256": "ccc4f86c3b2a0b4feb061904705a1956ee180ab42821e64091dedfb6981b251c"
     }
   ],
   "validation": {
     "receiving_candidate": "not_executed",
     "historical_qualification_transferred": false,
-    "production_entry": "original per-item prediction loop followed by native ordering only; generation-bound build_candidate_union final union ordering under hia-native; Engram final activation ordering shared by producer and assignment verification under hia-native"
+    "production_entry": "original per-item prediction loop followed by native ordering only; generation-bound build_candidate_union final union ordering under hia-native; Engram final activation ordering shared by producer and assignment verification under hia-native; Engram sparse_select final global post-inhibition order under hia-native"
   },
   "generation_bound_consumer": {
     "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
@@ -349,6 +359,54 @@
       "function_and_original_test_prefix_preserved": true
     },
     "ordinary_host_tests": "Actual default settle and unchanged original full receipts for empty/no-active/one/448-node cases, exact single-bit activations and full 128-byte IDs; explicit replies exercise the real shared host codec, including a last-pair tie refusal with every complete object unchanged. These replies are protocol fixtures, not native qualification.",
+    "current_owner_qualification": "NOT_RUN",
+    "current_native_qualification": "NOT_RUN",
+    "historical_pass_transferred": false
+  },
+  "sparse_selection_consumer": {
+    "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "function": "sparse_select: complete global order after population inhibition",
+    "adapter": "codex-rs/hepta-memory-retrieval/src/engram_sparse_order.rs",
+    "production_chain": "Memory execute_owner_observation -> recall_generated_with_engram -> recall_with_engram -> settle_engram -> sparse_select",
+    "population_input_limit": 4096,
+    "per_population_cutoff": 64,
+    "populations": 7,
+    "maximum_ranked_rows": 448,
+    "typed_adapter_limit_unchanged": 512,
+    "kernel_limit_unchanged": 1024,
+    "bound_proof": "Every original population select_nth_unstable/truncate/sort runs first. Seven validated cutoffs <=64 produce at most 448 rows, including inhibited zeros; the global maximum_active_nodes cutoff is still applied only after the complete reply.",
+    "original_order": "Descending inhibited FixedQ32 value, then increasing original node ordinal. snapshot.indexed validates strict complete StableId order before policy validation, so ordinal is full identity rank.",
+    "comparison_key": {
+      "formula": "s*4096 + (4095-i)",
+      "s": "inhibited.raw() in [0, 2^32]",
+      "i": "canonical snapshot node ordinal in [0, 4095], not population-concatenation position",
+      "maximum": 17592186048511,
+      "equivalence": "A raw-score increment changes the high term by 4096, larger than every tie difference <=4095. Equal scores prefer smaller complete node ordinal. No score bit is discarded.",
+      "construction": "All bounds/conversions/multiplication/addition are checked after the unchanged original inhibition loop. Original FixedQ32/ordinal payloads are retained separately from the key."
+    },
+    "maximum_input_bytes": 3600,
+    "maximum_output_bytes": 3600,
+    "maximum_workspace_bytes": 3584,
+    "mutation": "Build a bounded local carrier; invoke the existing typed encoder/full reply checks/inverse permutation; copy original payloads back only after success. The original activation fill/write occurs later and is untouched on any refusal.",
+    "error_order": "Cue/union/snapshot/policy and all prior settling checks keep their original sequence. Every original scalar_mul, checked_sub, clamp and population inhibition completes before key encoding. Native/typed refusal becomes EngramErrorV1::Arithmetic without fallback.",
+    "default_feature": "Original ranked.sort_unstable is selected at the same location through the shared pure computation body; all population selection and arithmetic remain unchanged.",
+    "semantic_reference": {
+      "revision": "ef04ac6c05bdcfe75ecc25e0a5a240b75a7070a9",
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "bytes": 59586,
+      "sha256": "d727409589f1c1dc3832d85edabf526be6b7643c814f1afb0ba54786f32c1407",
+      "git_blob": "902c4a707b48d376062aa2f0e6f06f3c0b9dd373",
+      "original_function_bytes": 1682,
+      "original_function_sha256": "8d944a48a8aa2f040f797634518330a81b2de88aba08d4522b323c934b66efea",
+      "independent_reference_path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+      "independent_function": "tests::reference::sparse_select",
+      "independent_function_bytes": 2046,
+      "independent_function_sha256": "9ac8d82f265a6e83641c09ad1f6a79b07898e078a661eab944b55b636eae97d9",
+      "frozen_test_path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_order_tests.rs",
+      "frozen_test_function": "original_sparse_select",
+      "original_reference_body_preserved": true
+    },
+    "ordinary_host_tests": "Default production complete receipts plus the real shared sparse computation, checked key carrier and typed codec with explicit replies ordered by the original payload comparator. Covers 4096 population inputs, 448 global rows, cutoff-before/after distinctions, zero inhibition outputs, single raw bits, full ordinal 4095, a three-cycle, late refusal atomicity and original arithmetic error priority. Protocol replies do not execute or qualify HIA.",
     "current_owner_qualification": "NOT_RUN",
     "current_native_qualification": "NOT_RUN",
     "historical_pass_transferred": false
