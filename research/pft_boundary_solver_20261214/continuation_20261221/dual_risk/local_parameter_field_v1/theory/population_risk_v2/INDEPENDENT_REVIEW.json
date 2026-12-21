@@ -1,0 +1,83 @@
+{
+  "schema": "pft.population-risk.independent-source-review.v2",
+  "v1_review_independent": true,
+  "v2_authored_by_this_reviewer": true,
+  "v2_requires_separate_static_review": true,
+  "v2_checker_executions": 0,
+  "model_calls": 0,
+  "new_corpus_reads": 0,
+  "new_population_samples": 0,
+  "candidate_changes": 0,
+  "items": [
+    {
+      "item": "real_reference_bound",
+      "judgment": "passed",
+      "reason": "Fixed saved qbar; quartic gate inequality valid."
+    },
+    {
+      "item": "v1_runtime_normalizer",
+      "judgment": "material_gap",
+      "reason": "__init__ recomputes denominator; F64 alone does not imply equality with saved qbar."
+    },
+    {
+      "item": "v2_runtime_normalizer",
+      "judgment": "conditional_logic_passed",
+      "reason": "Exact F32 squares and ordinary positive sum give qhat >= rho*(1-gamma128)."
+    },
+    {
+      "item": "distance_gamma130",
+      "judgment": "conditional_logic_passed",
+      "reason": "Two subtraction factors, one square and <=127 additions."
+    },
+    {
+      "item": "expanded_support_disjointness",
+      "judgment": "logic_passed_pending_v2_numeric_check",
+      "reason": "Positive gap and squared-gap test exactly enforce strict sum-of-radii separation."
+    },
+    {
+      "item": "dot_sign_and_error",
+      "judgment": "conditional_logic_passed",
+      "reason": "Absolute dot error uses sumabs; center positive margin and gamma128<1/3."
+    },
+    {
+      "item": "gate_and_install_rounding",
+      "judgment": "conditional_logic_passed",
+      "reason": "Gate (1+u)^3, three further factors and monotone F64/F32 storage."
+    },
+    {
+      "item": "inactive_branch",
+      "judgment": "conditional_logic_passed",
+      "reason": "Finite F32 domain and magnitude limits keep eagerly computed branch finite."
+    },
+    {
+      "item": "G17_v2",
+      "judgment": "not_executed",
+      "reason": "All 33 new effective upper bounds must pass."
+    },
+    {
+      "item": "loss_KL_TV",
+      "judgment": "passed",
+      "reason": "Single nonnegative coordinate increment; arbitrary labels."
+    },
+    {
+      "item": "IID_n5092",
+      "judgment": "logic_passed_not_sampled",
+      "reason": "Exact integer tail checks required; zero new population samples."
+    },
+    {
+      "item": "autoregressive",
+      "judgment": "conditional_logic_passed",
+      "reason": "Forward KL under baseline prefixes and first-hit coupling; fixed horizon/termination."
+    },
+    {
+      "item": "backend_contract",
+      "judgment": "open",
+      "reason": "Conditional arithmetic theorem is not backend implementation evidence."
+    },
+    {
+      "item": "original_goal",
+      "judgment": "open",
+      "reason": "Population quality, full-weight recovery, full training and decentralized speedup remain separate."
+    }
+  ]
+}
