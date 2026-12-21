@@ -19,7 +19,7 @@ def sha(raw):
 
 def require(condition, message):
     if not condition:
-        raise ValueError(message)
+        raise RuntimeError(message)
 
 
 def admit(directory, build, producer, source_root):
@@ -152,4 +152,10 @@ def fixture_inputs(artifacts, source, native):
                   for name in FILES})
     for suffix in (".o", ".input.bin"):
         paths[native / (AUXILIARY + suffix)] = (artifacts / (AUXILIARY + suffix)).read_bytes()
+    for name, raw in unpack((artifacts / "native-producer/sources.hiapack").read_bytes()).items():
+        require(name.endswith(".hepta"), "source layout fixture requires prepared HIA members")
+        prepared = name.removesuffix(".hepta") + ".input.bin"
+        source_bytes = (artifacts / prepared).read_bytes()
+        require(source_bytes == raw, "source layout fixture member differs from the actual package")
+        paths[native / prepared] = source_bytes
     return paths
