@@ -217,7 +217,10 @@ fn legacy_v1_raw_authority_ingress_and_missing_opaque_digest_fail_closed() {
     let mut proposal = legacy_proposal();
     proposal.proposal_digest = Digest32::ZERO;
     assert_eq!(
-        read_versioned_proposal(/*version*/ 1, ProposalRecord::LegacyV1(Box::new(proposal))),
+        read_versioned_proposal(
+            /*version*/ 1,
+            ProposalRecord::LegacyV1(Box::new(proposal))
+        ),
         Err(Error::EmptyDigest("proposal"))
     );
 }
@@ -517,11 +520,18 @@ fn norm_profile_rejects_duplicate_zero_and_overflow_denominators() {
 #[test]
 fn per_layer_gate_is_not_implied_by_global_gate() {
     assert_eq!(
-        parameter_v2::within_relative_limit(/*delta_squared*/ 100, /*baseline_squared*/ 1_000_001_000_000, /*maximum_relative_ppm*/ 2_500),
+        parameter_v2::within_relative_limit(
+            /*delta_squared*/ 100,
+            /*baseline_squared*/ 1_000_001_000_000,
+            /*maximum_relative_ppm*/ 2_500
+        ),
         Ok(true)
     );
     assert_eq!(
-        parameter_v2::within_relative_limit(/*delta_squared*/ 100, /*baseline_squared*/ 1_000_000, /*maximum_relative_ppm*/ 5_000),
+        parameter_v2::within_relative_limit(
+            /*delta_squared*/ 100, /*baseline_squared*/ 1_000_000,
+            /*maximum_relative_ppm*/ 5_000
+        ),
         Ok(false)
     );
     let mut request = v2_request();
@@ -535,8 +545,12 @@ fn per_layer_gate_is_not_implied_by_global_gate() {
             baseline_squared_l2_raw_q64: 1_000_000_000_000,
         },
     ];
-    request.candidates[0].parameter_deltas =
-        vec![parameter_delta("layer:a", "parameter:a", /*value*/ 10, b"delta-a")];
+    request.candidates[0].parameter_deltas = vec![parameter_delta(
+        "layer:a",
+        "parameter:a",
+        /*value*/ 10,
+        b"delta-a",
+    )];
     assert_eq!(
         propose_v2(request),
         Err(Error::PerLayerTrustRegionExceeded(
@@ -548,15 +562,25 @@ fn per_layer_gate_is_not_implied_by_global_gate() {
 #[test]
 fn squared_relative_limit_accepts_the_boundary_and_fails_on_overflow() {
     assert_eq!(
-        parameter_v2::within_relative_limit(/*delta_squared*/ 25, /*baseline_squared*/ 1_000_000, /*maximum_relative_ppm*/ 5_000),
+        parameter_v2::within_relative_limit(
+            /*delta_squared*/ 25, /*baseline_squared*/ 1_000_000,
+            /*maximum_relative_ppm*/ 5_000
+        ),
         Ok(true)
     );
     assert_eq!(
-        parameter_v2::within_relative_limit(/*delta_squared*/ 26, /*baseline_squared*/ 1_000_000, /*maximum_relative_ppm*/ 5_000),
+        parameter_v2::within_relative_limit(
+            /*delta_squared*/ 26, /*baseline_squared*/ 1_000_000,
+            /*maximum_relative_ppm*/ 5_000
+        ),
         Ok(false)
     );
     assert_eq!(
-        parameter_v2::within_relative_limit(u128::MAX, u128::MAX, /*maximum_relative_ppm*/ 5_000),
+        parameter_v2::within_relative_limit(
+            u128::MAX,
+            u128::MAX,
+            /*maximum_relative_ppm*/ 5_000
+        ),
         Err(Error::Arithmetic)
     );
 }
@@ -564,11 +588,17 @@ fn squared_relative_limit_accepts_the_boundary_and_fails_on_overflow() {
 #[test]
 fn global_gate_is_not_replaced_by_per_layer_gates() {
     assert_eq!(
-        parameter_v2::within_relative_limit(/*delta_squared*/ 16, /*baseline_squared*/ 1_000_000, /*maximum_relative_ppm*/ 5_000),
+        parameter_v2::within_relative_limit(
+            /*delta_squared*/ 16, /*baseline_squared*/ 1_000_000,
+            /*maximum_relative_ppm*/ 5_000
+        ),
         Ok(true)
     );
     assert_eq!(
-        parameter_v2::within_relative_limit(/*delta_squared*/ 32, /*baseline_squared*/ 2_000_000, /*maximum_relative_ppm*/ 2_500),
+        parameter_v2::within_relative_limit(
+            /*delta_squared*/ 32, /*baseline_squared*/ 2_000_000,
+            /*maximum_relative_ppm*/ 2_500
+        ),
         Ok(false)
     );
     let mut request = v2_request();

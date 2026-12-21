@@ -1361,6 +1361,7 @@ async fn transient_failures_use_bounded_backoff_and_then_park_for_reconciliation
         .ok_or("parked outbox record disappeared")?;
     assert_eq!(unresolved.state, OutboxState::RetryScheduled);
     assert_eq!(unresolved.attempts, 3);
+    assert_eq!(unresolved.sent_event_id, None);
     assert_eq!(unresolved.next_attempt_at_ms, i64::MAX as u64);
     assert_eq!(
         store
@@ -1378,7 +1379,31 @@ async fn transient_failures_use_bounded_backoff_and_then_park_for_reconciliation
             original.stable_txn_id
         ]
     );
+    let parked_dispatch = store
+        .dispatch_for_txn(&unresolved.stable_txn_id)
+        .await?
+        .ok_or("parked dispatch disappeared before reopen")?;
     store.close().await;
+    let reopened = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
+    assert_eq!(
+        reopened.outbox_for_txn(&unresolved.stable_txn_id).await?,
+        Some(unresolved.clone())
+    );
+    assert_eq!(
+        reopened.dispatch_for_txn(&unresolved.stable_txn_id).await?,
+        Some(parked_dispatch)
+    );
+    let after_reopen = dispatch_outbox_once(
+        &reopened,
+        &transport,
+        &authorizer,
+        &config,
+        &cancel,
+        /*now_ms*/ 10_000,
+    )
+    .await?;
+    assert_eq!((after_reopen.claimed, transport.txn_ids()?.len()), (0, 3));
+    reopened.close().await;
     Ok(())
 }
 

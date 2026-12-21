@@ -221,7 +221,7 @@ id = "final_use_claim"
 symbol = "claim_final_use"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn claim_final_use(", "authority.claim(signed, expected)"]
-product_callers = ["codex-rs/hepta-bao-adapter/src/https_consumer.rs", "codex-rs/hepta-agentd/src/browser_servo.rs", "codex-rs/hepta-agentd/src/neuron_generation_current.rs", "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs"]
+product_callers = ["codex-rs/hepta-bao-adapter/src/https_consumer.rs", "codex-rs/hepta-agentd/src/browser_servo.rs", "codex-rs/hepta-agentd/src/neuron_generation_current.rs", "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs", "codex-rs/hepta-memory/src/cognitive_store_publication.rs"]
 caller_markers = ["claim_final_use"]
 
 [[boundary]]
@@ -722,7 +722,7 @@ symbol = "FinalUseAuthority::with_verified_effect"
 call_pattern = '\bauthority\s*\.\s*with_verified_effect\s*\('
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn with_verified_effect", "enter_verified_effect", "active_dispatches"]
-product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-infer-worker-host/src/model_worker_stem_final_use.rs", "codex-rs/hepta-operations/src/durable_store.rs"]
+product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-infer-worker-host/src/model_worker_stem_final_use.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-memory/src/cognitive_store_publication.rs"]
 caller_markers = ["with_verified_effect"]
 
 [[protected_file]]

@@ -166,7 +166,9 @@ fn missing_support_is_unavailable_and_failed_assumption_rejects() {
     let (verifier, producer, evaluator) = signed_pair(&missing);
     assert_eq!(
         must(
-            decide_ndu_well_posedness_v1(missing, &producer, &evaluator, &verifier, /*now*/ 50),
+            decide_ndu_well_posedness_v1(
+                missing, &producer, &evaluator, &verifier, /*now*/ 50
+            ),
             "decision"
         )
         .decision(),
@@ -193,7 +195,9 @@ fn conditional_mean_threshold_and_expiry_fail_closed() {
     let (verifier, producer, evaluator) = signed_pair(&threshold);
     assert_eq!(
         must(
-            decide_ndu_well_posedness_v1(threshold, &producer, &evaluator, &verifier, /*now*/ 50),
+            decide_ndu_well_posedness_v1(
+                threshold, &producer, &evaluator, &verifier, /*now*/ 50
+            ),
             "decision"
         )
         .decision(),
@@ -203,7 +207,9 @@ fn conditional_mean_threshold_and_expiry_fail_closed() {
     let expired = evidence();
     let (verifier, producer, evaluator) = signed_pair(&expired);
     assert_eq!(
-        match decide_ndu_well_posedness_v1(expired, &producer, &evaluator, &verifier, /*now*/ 90) {
+        match decide_ndu_well_posedness_v1(
+            expired, &producer, &evaluator, &verifier, /*now*/ 90
+        ) {
             Ok(value) => panic!("expired: {value:?}"),
             Err(error) => error,
         },

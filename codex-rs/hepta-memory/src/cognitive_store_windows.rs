@@ -14,6 +14,7 @@ use std::path::PathBuf;
 use codex_utils_path::PrivateFileAccess;
 use codex_utils_path::create_private_state_child;
 use codex_utils_path::open_existing_private_state_directory;
+use codex_utils_path::open_existing_private_state_directory_for_sync;
 use codex_utils_path::open_private_state_child;
 use codex_utils_path::open_private_state_directory;
 use codex_utils_path::replace_private_state_child;
@@ -149,7 +150,7 @@ pub(super) fn sync_recovery_candidate(root: &Path, candidate: &Path) -> io::Resu
                 "recovered cognitive database must name a generation in the private root",
             )
         })?;
-    let directory = open_existing_private_state_directory(root)?;
+    let directory = open_existing_private_state_directory_for_sync(root)?;
     let file = open_private_state_child(&directory, name, PrivateFileAccess::Write)?;
     file.sync_all()?;
     directory.sync_all()
@@ -232,7 +233,7 @@ pub(super) fn publish_active_database(
         std::process::id(),
         &generation[..generation.len().min(16)]
     );
-    let directory = open_existing_private_state_directory(root).map_err(unavailable)?;
+    let directory = open_existing_private_state_directory_for_sync(root).map_err(unavailable)?;
     let _database = open_private_state_child(&directory, file_name, PrivateFileAccess::Read)
         .map_err(unavailable)?;
     let mut file = create_private_state_child(&directory, &temporary_name).map_err(unavailable)?;

@@ -195,11 +195,21 @@ fn sealed_prefix_is_readable_while_the_new_segment_writer_remains_active() {
         prefix
     );
     assert!(matches!(
-        inspect_ledger_segments(f.files(/*count*/ 2), binding(), limits(), must(ledger.anchor())),
+        inspect_ledger_segments(
+            f.files(/*count*/ 2),
+            binding(),
+            limits(),
+            must(ledger.anchor())
+        ),
         Err(DurableLedgerError::Busy)
     ));
     assert!(matches!(
-        inspect_ledger_segments(f.files(/*count*/ 1), binding(), limits(), must(ledger.anchor())),
+        inspect_ledger_segments(
+            f.files(/*count*/ 1),
+            binding(),
+            limits(),
+            must(ledger.anchor())
+        ),
         Err(DurableLedgerError::AcknowledgedHistoryMissing)
     ));
     assert!(matches!(
@@ -371,9 +381,17 @@ fn witnessed_sealed_last_segment_can_rotate_but_never_append_after_restart() {
 #[test]
 fn original_v1_and_segmented_v2_share_the_real_durable_port_not_a_fixture() {
     let f = Fixture::new();
-    let mut v1 = must(DurableLedger::create(f.new_file("legacy"), binding(), /*max_records*/ 2));
+    let mut v1 = must(DurableLedger::create(
+        f.new_file("legacy"),
+        binding(),
+        /*max_records*/ 2,
+    ));
     let mut v2 = f.create();
-    must(DurableLedger::append(&mut v1, Digest32::ZERO, decision(/*number*/ 0)));
+    must(DurableLedger::append(
+        &mut v1,
+        Digest32::ZERO,
+        decision(/*number*/ 0),
+    ));
     must(SegmentedLedger::append(
         &mut v2,
         Digest32::ZERO,
@@ -383,7 +401,13 @@ fn original_v1_and_segmented_v2_share_the_real_durable_port_not_a_fixture() {
     drop(v1);
     drop(v2);
     assert!(
-        DurableLedger::recover(f.file("0"), binding(), /*max_records*/ 2, LedgerRecovery::Unacknowledged).is_err()
+        DurableLedger::recover(
+            f.file("0"),
+            binding(),
+            /*max_records*/ 2,
+            LedgerRecovery::Unacknowledged
+        )
+        .is_err()
     );
 }
 

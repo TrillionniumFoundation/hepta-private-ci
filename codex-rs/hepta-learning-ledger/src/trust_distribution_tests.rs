@@ -229,7 +229,9 @@ fn trust_distribution_rejects_retroactive_effective_time() {
     signed.signature = root_key.sign(&must(signed.signing_bytes())).to_bytes();
 
     assert_eq!(
-        must_err(activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50)),
+        must_err(activate_learning_trust(
+            &root, signed, /*previous*/ None, /*now*/ 50
+        )),
         LearningTrustDistributionError::DistributionWindow
     );
 }
@@ -270,7 +272,9 @@ fn trust_distribution_rejects_root_substitution_and_revocation() {
     let mut revoked = root;
     revoked.revoked_at = Some(40);
     assert_eq!(
-        must_err(activate_learning_trust(&revoked, signed, /*previous*/ None, /*now*/ 50)),
+        must_err(activate_learning_trust(
+            &revoked, signed, /*previous*/ None, /*now*/ 50
+        )),
         LearningTrustDistributionError::InvalidRoot
     );
 }

@@ -267,7 +267,11 @@ fn child_process_observes_lock_then_recovers_after_owner_exit() {
             Ok(file) => file,
             Err(error) => panic!("child open: {error}"),
         };
-        let result = LockedFileFinalHoldoutCasStoreV1::recover(file, digest("binding"), /*minimum*/ None);
+        let result = LockedFileFinalHoldoutCasStoreV1::recover(
+            file,
+            digest("binding"),
+            /*minimum*/ None,
+        );
         let expect_busy = std::env::var("HEPTA_FENCED_CAS_EXPECT_BUSY").is_ok();
         if expect_busy {
             assert_eq!(result.err(), Some(LockedFileCasErrorV1::Busy));
@@ -330,8 +334,12 @@ fn longer_divergent_history_cannot_skip_the_retained_minimum_prefix() {
     let pre_minimum =
         fs::read(&temp.path).unwrap_or_else(|error| panic!("read pre-minimum backup: {error}"));
 
-    let store = LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), /*minimum*/ None)
-        .unwrap_or_else(|error| panic!("recover store: {error}"));
+    let store = LockedFileFinalHoldoutCasStoreV1::recover(
+        temp.open(),
+        digest("binding"),
+        /*minimum*/ None,
+    )
+    .unwrap_or_else(|error| panic!("recover store: {error}"));
     let mut canonical = FencedFinalHoldoutOwnerV1::recover(store, digest("binding"), fence.clone())
         .unwrap_or_else(|error| panic!("recover canonical owner: {error}"));
     canonical
@@ -343,8 +351,12 @@ fn longer_divergent_history_cannot_skip_the_retained_minimum_prefix() {
 
     fs::write(&temp.path, pre_minimum)
         .unwrap_or_else(|error| panic!("restore pre-minimum backup: {error}"));
-    let store = LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), /*minimum*/ None)
-        .unwrap_or_else(|error| panic!("recover divergent base: {error}"));
+    let store = LockedFileFinalHoldoutCasStoreV1::recover(
+        temp.open(),
+        digest("binding"),
+        /*minimum*/ None,
+    )
+    .unwrap_or_else(|error| panic!("recover divergent base: {error}"));
     let mut divergent = FencedFinalHoldoutOwnerV1::recover(store, digest("binding"), fence)
         .unwrap_or_else(|error| panic!("recover divergent owner: {error}"));
     divergent

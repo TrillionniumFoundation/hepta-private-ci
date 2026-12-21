@@ -523,7 +523,8 @@ fn atomic_credit_rejects_legacy_outcome_and_credential_or_key_reuse() {
             /*value*/ 120,
         ))),
     );
-    let mut credential_batch = atomic_credit_batch("auth-outcome-credential", /*terminal*/ 120);
+    let mut credential_batch =
+        atomic_credit_batch("auth-outcome-credential", /*terminal*/ 120);
     credential_batch.allocator_credential_chain_digest =
         Digest32::of_bytes(b"generator-credential");
     assert_eq!(

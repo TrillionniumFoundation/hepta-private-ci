@@ -56,9 +56,9 @@ fn main() -> anyhow::Result<()> {
                         cognitive_bootstrap_descriptor_digest.is_none(),
                         "duplicate --cognitive-bootstrap-descriptor-digest"
                     );
-                    let value = path
-                        .into_string()
-                        .map_err(|_| anyhow::anyhow!("cognitive descriptor digest must be UTF-8"))?;
+                    let value = path.into_string().map_err(|_| {
+                        anyhow::anyhow!("cognitive descriptor digest must be UTF-8")
+                    })?;
                     cognitive_bootstrap_descriptor_digest =
                         Some(value.parse::<Digest32>().map_err(|error| {
                             anyhow::anyhow!("invalid cognitive descriptor digest: {error}")
@@ -269,8 +269,11 @@ fn main() -> anyhow::Result<()> {
                 cognitive_bootstrap_descriptor_digest,
             ) {
                 (Some(path), Some(expected_digest)) => {
-                    let bootstrap =
-                        load_cognitive_process_bootstrap_v1(&path, expected_digest, config.identity())?;
+                    let bootstrap = load_cognitive_process_bootstrap_v1(
+                        &path,
+                        expected_digest,
+                        config.identity(),
+                    )?;
                     config = config.with_evaluated_cognitive_bootstrap(bootstrap)?;
                 }
                 (None, None) => {}

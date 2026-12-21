@@ -54,6 +54,8 @@ const MATRIX_STARTUP_REQUEST_TIMEOUT: std::time::Duration = std::time::Duration:
 // requests retain the shorter timeout above.
 const MATRIX_STARTUP_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(20);
 const MATRIX_SESSION_MAX_BYTES: u64 = 16 * 1024;
+const MATRIX_MIN_SUCCESSFUL_SYNC_INTERVAL: std::time::Duration =
+    std::time::Duration::from_millis(/*millis*/ 100);
 
 pub struct MatrixSdkClient {
     client: Client,
@@ -466,9 +468,27 @@ impl MatrixSdkClient {
             if cancel.is_cancelled() {
                 return Ok(MatrixSyncExit::Cancelled);
             }
-            self.sync_durable_once(store, ingress).await?;
+            let started = tokio::time::Instant::now();
+            tokio::select! {
+                biased;
+                _ = cancel.cancelled() => {
+                    // The SDK may have advanced its private cursor before
+                    // the owner commit completed. Never reuse a cancelled client.
+                    self.sync_fenced.store(/*val*/ true, Ordering::Release);
+                    ingress.fence();
+                    return Ok(MatrixSyncExit::Cancelled);
+                }
+                result = self.sync_durable_once(store, ingress) => result?,
+            }
             if cancel.is_cancelled() {
                 return Ok(MatrixSyncExit::Cancelled);
+            }
+            // A homeserver may return an immediate empty response despite the
+            // requested long-poll timeout. Bound local successful-sync churn.
+            tokio::select! {
+                biased;
+                _ = cancel.cancelled() => return Ok(MatrixSyncExit::Cancelled),
+                _ = tokio::time::sleep_until(started + MATRIX_MIN_SUCCESSFUL_SYNC_INTERVAL) => {}
             }
         }
     }
@@ -1029,6 +1049,7 @@ mod session_publication_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
+    use pretty_assertions::assert_eq;
 
     #[derive(Debug)]
     struct TestConnectError(&'static str);
@@ -1061,6 +1082,32 @@ mod tests {
             classify_http_status(503),
             MatrixTransportError::ServerUnavailable
         );
+    }
+
+    #[test]
+    fn malformed_http_acknowledgement_cannot_prove_a_permanent_send_failure()
+    -> Result<(), Box<dyn StdError>> {
+        use matrix_sdk::ruma::api::error::FromHttpResponseError;
+
+        let malformed = serde_json::from_str::<Value>(r#"{"event_id":}"#)
+            .err()
+            .ok_or("a truncated send acknowledgement must fail decoding")?;
+        let error = HttpError::Api(Box::new(FromHttpResponseError::Deserialization(
+            malformed.into(),
+        )));
+        let direct = classify_http_error(&error);
+        let cached = HttpError::Cached(std::sync::Arc::new(error));
+        assert_eq!(
+            [
+                direct,
+                classify_sdk_send_error(&MatrixSdkTransportError::Http(Box::new(cached)))
+            ],
+            [
+                MatrixTransportError::ResponseLost,
+                MatrixTransportError::ResponseLost
+            ]
+        );
+        Ok(())
     }
 
     #[test]

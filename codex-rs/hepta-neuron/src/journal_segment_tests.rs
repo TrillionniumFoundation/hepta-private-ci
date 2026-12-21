@@ -271,7 +271,8 @@ fn plasticity_anchor_queries_preserve_global_sequence_across_rollover() {
         checkpoint_digest: second.checkpoint_after,
     })));
     drop(successor);
-    let recovered = checked(root.recover_successor(fixture.file("successor"), /*max_records*/ 2, current));
+    let recovered =
+        checked(root.recover_successor(fixture.file("successor"), /*max_records*/ 2, current));
     assert_eq!(checked(recovered.current_anchor()), Some(current));
     assert!(checked(recovered.contains_anchor(seed)));
 }

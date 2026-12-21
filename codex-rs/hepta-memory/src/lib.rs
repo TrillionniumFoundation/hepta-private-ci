@@ -281,6 +281,8 @@ pub use cognitive_runtime::MemoryFederationHostProfile;
 pub use cognitive_store::CognitiveCheckpointImage;
 pub use cognitive_store::CognitiveRecoveryAnchor;
 pub use cognitive_store::CognitiveRecoveryError;
+pub use cognitive_store::CognitiveRecoveryGrantProvider;
+pub use cognitive_store::CognitiveRecoveryPublication;
 pub use cognitive_store::CognitiveRecoveryRequirement;
 pub use cognitive_store::CognitiveSchemaUpgradeHostV1;
 pub use cognitive_store::CognitiveSchemaUpgradeTransitionV1;

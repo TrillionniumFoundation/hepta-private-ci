@@ -6,7 +6,10 @@ use std::time::Duration;
 fn histogram_retains_failures_without_global_lock() {
     let histogram = PhaseLatencyHistogramV1::default();
     histogram.observe(Duration::from_micros(/*micros*/ 1), /*succeeded*/ true);
-    histogram.observe(Duration::from_micros(/*micros*/ 7), /*succeeded*/ false);
+    histogram.observe(
+        Duration::from_micros(/*micros*/ 7),
+        /*succeeded*/ false,
+    );
     let observation = histogram.snapshot();
     assert_eq!(observation.observations, 2);
     assert_eq!(observation.failures, 1);

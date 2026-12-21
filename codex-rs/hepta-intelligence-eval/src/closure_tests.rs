@@ -791,7 +791,13 @@ fn signed_evaluation_binds_metrics_roles_and_host_identities() {
     // Valid signatures and future-looking IDs alone no longer admit an
     // external longitudinal claim. V3 additionally requires observed time.
     assert_eq!(
-        decide_with_signed_evidence_v2(value.clone(), roles.clone(), &evidence, &verifier, /*now*/ 50),
+        decide_with_signed_evidence_v2(
+            value.clone(),
+            roles.clone(),
+            &evidence,
+            &verifier,
+            /*now*/ 50
+        ),
         Err(SignedEvaluationError::MissingLongitudinalTiming)
     );
     let mut edited = value.clone();
@@ -809,7 +815,13 @@ fn signed_evaluation_binds_metrics_roles_and_host_identities() {
         },
     }];
     assert_eq!(
-        decide_with_signed_evidence_v2(value.clone(), edited_roles, &evidence, &verifier, /*now*/ 50),
+        decide_with_signed_evidence_v2(
+            value.clone(),
+            edited_roles,
+            &evidence,
+            &verifier,
+            /*now*/ 50
+        ),
         Err(SignedEvaluationError::Evidence(
             SignedEvidenceError::PayloadMismatch
         ))

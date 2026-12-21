@@ -73,6 +73,10 @@ mod gate_tests;
 
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
+#[path = "cognitive_store_publication.rs"]
+mod publication;
+pub use publication::CognitiveRecoveryGrantProvider;
+pub use publication::CognitiveRecoveryPublication;
 #[cfg(windows)]
 #[path = "cognitive_store_windows.rs"]
 mod windows;

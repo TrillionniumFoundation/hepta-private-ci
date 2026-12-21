@@ -164,7 +164,12 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
     }
     let rotated = must(LearningEvidenceVerifierV1::new(new_trust), "rotated trust");
     assert_eq!(
-        rotated.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", /*now*/ 50),
+        rotated.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &signed,
+            b"metrics",
+            /*now*/ 50
+        ),
         Err(SignedEvidenceError::ContextMismatch)
     );
     let mut revoked_trust = trust();
@@ -181,11 +186,21 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
         b"metrics",
     );
     assert_eq!(
-        revoked.verify(LearningEvidenceRoleV1::Evaluator, &resigned, b"metrics", /*now*/ 50),
+        revoked.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &resigned,
+            b"metrics",
+            /*now*/ 50
+        ),
         Err(SignedEvidenceError::Revoked)
     );
     let observer_before_revocation = must(
-        revoked.verify(LearningEvidenceRoleV1::Evaluator, &resigned, b"metrics", /*now*/ 30),
+        revoked.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &resigned,
+            b"metrics",
+            /*now*/ 30,
+        ),
         "not yet revoked",
     );
     let generator_before_revocation = must(
@@ -220,7 +235,12 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
         Err(SignedEvidenceError::ValidityWindow)
     );
     assert_eq!(
-        verifier.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", /*now*/ 91),
+        verifier.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &signed,
+            b"metrics",
+            /*now*/ 91
+        ),
         Err(SignedEvidenceError::ValidityWindow)
     );
     let mut wrong_scope = signed.clone();
@@ -235,7 +255,12 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
         Err(SignedEvidenceError::ContextMismatch)
     );
     assert_eq!(
-        verifier.verify(LearningEvidenceRoleV1::Observer, &signed, b"metrics", /*now*/ 50),
+        verifier.verify(
+            LearningEvidenceRoleV1::Observer,
+            &signed,
+            b"metrics",
+            /*now*/ 50
+        ),
         Err(SignedEvidenceError::RoleMismatch)
     );
 }

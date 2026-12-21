@@ -1065,9 +1065,13 @@ mod tests {
         let file = TestFile::new();
         let scope = digest("resume-scope");
         {
-            let store =
-                DurableTopologyProposalRegistryV1::bootstrap_empty(file.create(), scope, /*writer_fence*/ 31, /*maximum_records*/ 8)
-                    .expect("bootstrap");
+            let store = DurableTopologyProposalRegistryV1::bootstrap_empty(
+                file.create(),
+                scope,
+                /*writer_fence*/ 31,
+                /*maximum_records*/ 8,
+            )
+            .expect("bootstrap");
             drop(store);
         }
         {
@@ -1127,9 +1131,13 @@ mod tests {
         let first = governed("z-first");
         let second = governed("a-second");
         let (first_receipt, second_receipt, anchor) = {
-            let mut store =
-                DurableTopologyProposalRegistryV1::bootstrap_empty(file.create(), scope, /*writer_fence*/ 21, /*maximum_records*/ 8)
-                    .expect("bootstrap");
+            let mut store = DurableTopologyProposalRegistryV1::bootstrap_empty(
+                file.create(),
+                scope,
+                /*writer_fence*/ 21,
+                /*maximum_records*/ 8,
+            )
+            .expect("bootstrap");
             let first_receipt = store.append(Digest32::ZERO, first.clone()).expect("first");
             let second_receipt = store
                 .append(first_receipt.frame_digest, second)
@@ -1145,9 +1153,14 @@ mod tests {
         };
         assert_eq!(first_receipt.sequence, 1);
         assert_eq!(second_receipt.sequence, 2);
-        let reopened =
-            DurableTopologyProposalRegistryV1::reopen_anchored(file.open(), scope, /*writer_fence*/ 21, /*maximum_records*/ 8, anchor)
-                .expect("reopen");
+        let reopened = DurableTopologyProposalRegistryV1::reopen_anchored(
+            file.open(),
+            scope,
+            /*writer_fence*/ 21,
+            /*maximum_records*/ 8,
+            anchor,
+        )
+        .expect("reopen");
         assert_eq!(reopened.record_count(), Ok(2));
     }
 }

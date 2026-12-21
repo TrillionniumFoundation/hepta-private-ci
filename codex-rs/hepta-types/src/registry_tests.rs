@@ -63,7 +63,12 @@ fn immutable_registry_resolves_exact_definition_and_numeric_profile() {
 
 #[test]
 fn registry_digest_is_insertion_order_independent_and_definition_sensitive() {
-    let left = definition(RegistryKindV1::Schema, "schema:a", /*version*/ 1, "field=a:u64");
+    let left = definition(
+        RegistryKindV1::Schema,
+        "schema:a",
+        /*version*/ 1,
+        "field=a:u64",
+    );
     let right = definition(
         RegistryKindV1::Normalization,
         "normalization:b",
@@ -90,7 +95,12 @@ fn registry_digest_is_insertion_order_independent_and_definition_sensitive() {
         assert_eq!(first.registry_digest(), Ok(expected));
     }
 
-    let changed = definition(RegistryKindV1::Schema, "schema:a", /*version*/ 2, "field=a:u64");
+    let changed = definition(
+        RegistryKindV1::Schema,
+        "schema:a",
+        /*version*/ 2,
+        "field=a:u64",
+    );
     assert_ne!(changed.digest(), first.entries()[0].digest());
 }
 
@@ -159,7 +169,12 @@ fn registry_rejects_duplicate_identity_profile_version_capacity_and_aggregate_by
         Err(RegistryError::InvalidVersion)
     );
 
-    let entry = definition(RegistryKindV1::Schema, "schema:a", /*version*/ 1, "definition");
+    let entry = definition(
+        RegistryKindV1::Schema,
+        "schema:a",
+        /*version*/ 1,
+        "definition",
+    );
     assert_eq!(
         ContractRegistryV1::new(vec![entry.clone(), entry.clone()]),
         Err(RegistryError::DuplicateDefinition)

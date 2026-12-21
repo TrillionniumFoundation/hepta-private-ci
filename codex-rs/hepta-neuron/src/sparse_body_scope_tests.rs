@@ -97,7 +97,11 @@ impl Drop for Fixture {
 #[test]
 fn successor_rejects_body_scope_drift() {
     let config = config();
-    let (previous, _) = checked(sparse_tick(&config, &tick(/*sequence*/ 1), /*previous*/ None));
+    let (previous, _) = checked(sparse_tick(
+        &config,
+        &tick(/*sequence*/ 1),
+        /*previous*/ None,
+    ));
     let mut successor = tick(/*sequence*/ 2);
     successor.body_digest = Digest32::of_bytes(b"different-body");
     assert_eq!(
@@ -110,11 +114,21 @@ fn successor_rejects_body_scope_drift() {
 fn reopened_checkpoint_retains_body_scope_and_rejects_before_write() {
     let fixture = Fixture::new();
     let first = {
-        let mut journal = checked(SparseJournal::open(fixture.file(), config(), scope(), /*max_records*/ 4));
+        let mut journal = checked(SparseJournal::open(
+            fixture.file(),
+            config(),
+            scope(),
+            /*max_records*/ 4,
+        ));
         checked(journal.commit(Digest32::ZERO, &tick(/*sequence*/ 1)))
     };
     let before = checked(fs::read(fixture.path()));
-    let mut reopened = checked(SparseJournal::open(fixture.file(), config(), scope(), /*max_records*/ 4));
+    let mut reopened = checked(SparseJournal::open(
+        fixture.file(),
+        config(),
+        scope(),
+        /*max_records*/ 4,
+    ));
     let mut successor = tick(/*sequence*/ 2);
     successor.body_digest = Digest32::of_bytes(b"different-body-after-reopen");
     assert_eq!(
