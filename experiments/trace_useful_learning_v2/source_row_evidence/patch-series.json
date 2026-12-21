@@ -1,0 +1,151 @@
+{
+  "baseline": "69be5a4083944f4bed5c1cc6077933b006afd23b",
+  "final_tree": "5dd083b3898d8160eb4eb46a186013dad83f0546",
+  "tested_tree": "e5954bba0d96985c284ced7a3e985aadcd26ede8",
+  "stages": [
+    {
+      "file": "patches/01-extract-existing-artifact-owner.patch",
+      "sha256": "90f3c6c9f23547bf3b7dd81fd523719bf27bd9fbfd5fa0004f4e7e32493e8c53",
+      "bytes": 27178,
+      "additions": 352,
+      "deletions": 267,
+      "role": "Mechanical V1 owner extraction",
+      "numstat": "17\t267\tcodex-rs/hepta-intelligence/src/cell_ridge_artifact.rs\n335\t0\tcodex-rs/hepta-intelligence/src/cell_ridge_artifact_owner.rs"
+    },
+    {
+      "file": "patches/02-bind-artifact-row-sources-v2.patch",
+      "sha256": "bbd395323af030a7655505ac599166e0cf76e8e36bb72455d67c6d59502b5bbe",
+      "bytes": 11180,
+      "additions": 268,
+      "deletions": 0,
+      "role": "V2 row metadata using existing owner",
+      "numstat": "8\t0\tcodex-rs/hepta-intelligence/src/cell_ridge_artifact.rs\n254\t0\tcodex-rs/hepta-intelligence/src/cell_ridge_artifact_v2.rs\n6\t0\tcodex-rs/hepta-intelligence/src/lib.rs"
+    },
+    {
+      "file": "patches/03-test-v2-owner-source-withdrawal.patch",
+      "sha256": "a1472353562b14e72f4a0f4157cd7230488f9bcad8bda2dd2b1a474c81e32c02",
+      "bytes": 12924,
+      "additions": 312,
+      "deletions": 2,
+      "role": "Actual owner regression tests",
+      "numstat": "19\t2\tcodex-rs/hepta-intelligence/src/cell_ridge_artifact_tests.rs\n293\t0\tcodex-rs/hepta-intelligence/src/cell_ridge_artifact_v2_tests.rs"
+    },
+    {
+      "file": "patches/04-define-fixed-feature-and-action-profile.patch",
+      "sha256": "50d45af09ba2c804dfe618c2ee8c5719a9deca35f9cd801b7bfc9f96a7beb429",
+      "bytes": 12656,
+      "additions": 289,
+      "deletions": 0,
+      "role": "Identity encoder and bound Replay target",
+      "numstat": "5\t0\tcodex-rs/hepta-agentd/src/lib.rs\n60\t0\tcodex-rs/hepta-agentd/src/shared_ridge_error.rs\n224\t0\tcodex-rs/hepta-agentd/src/shared_ridge_profile.rs"
+    },
+    {
+      "file": "patches/05-compile-current-memory-and-decisions.patch",
+      "sha256": "86492314ee4219dd69c909cb0379c8762d0456d8146bcfe602ff7f7d1b194cdb",
+      "bytes": 13808,
+      "additions": 329,
+      "deletions": 0,
+      "role": "Actual source admission and exact row production",
+      "numstat": "2\t0\tcodex-rs/hepta-agentd/src/lib.rs\n327\t0\tcodex-rs/hepta-agentd/src/shared_ridge_source.rs"
+    },
+    {
+      "file": "patches/06-fit-publish-and-read-under-current-owners.patch",
+      "sha256": "beef98f6a520c46a5b60019dcc1975d21a99d8247c59ef6ba6a56c5cb82634a5",
+      "bytes": 15588,
+      "additions": 335,
+      "deletions": 0,
+      "role": "Native fit and checked publication/prediction",
+      "numstat": "6\t0\tcodex-rs/hepta-agentd/src/lib.rs\n135\t0\tcodex-rs/hepta-agentd/src/shared_ridge_cell.rs\n194\t0\tcodex-rs/hepta-agentd/src/shared_ridge_publication.rs"
+    },
+    {
+      "file": "patches/07-extend-real-owner-fixtures.patch",
+      "sha256": "a215a85dd18b1332ce5a520791da6f38c41ad358d28ec0493b1b9909a30749c1",
+      "bytes": 17253,
+      "additions": 352,
+      "deletions": 4,
+      "role": "Real owner fixtures with fixed action schemas",
+      "numstat": "30\t4\tcodex-rs/hepta-agentd/tests/decision_replay_binding.rs\n226\t0\tcodex-rs/hepta-agentd/tests/support/shared_ridge_fixture.rs\n96\t0\tcodex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs"
+    },
+    {
+      "file": "patches/08-test-source-row-integration-and-action-isolation.patch",
+      "sha256": "37347dff62378a15c1560aeb47f3d07675a7f087061d83b474404f8622e9011f",
+      "bytes": 25759,
+      "additions": 723,
+      "deletions": 0,
+      "role": "Eight source/fit/use integration regressions",
+      "numstat": "3\t0\tcodex-rs/hepta-agentd/tests/decision_replay_binding.rs\n720\t0\tcodex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs"
+    }
+  ],
+  "complete_patch_sha256": "530ef448a3626318f8db3dc2192e305e3a5837cc3b0d3f3391264ff369b2a86e",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "1d54f3c06f76313bd27d955741e75c77551e79c899af61f87a2b1ba48c63801e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_cell.rs",
+      "sha256": "a683a39f6cdc8744da2c32cd3be4b33e04a91b33424ea83799c32bb945a5b002"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_error.rs",
+      "sha256": "6ae41cf5d2549b28620e3eee547a2e3fc2e0e6bab15d162cd46dda2ce1668161"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_profile.rs",
+      "sha256": "32a3320950cbf5f4d958b197705818cf10413ea4ee646391c4c6548de3af72f6"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_publication.rs",
+      "sha256": "5968e9d69f1bdfd46ff3058bb849c0165f366466fb8d818c844d9cc127866207"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_source.rs",
+      "sha256": "13b52a1dc4cdf9f6d708f398f24065e79080a4c20215e9ddd5b75a41a23e943a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/decision_replay_binding.rs",
+      "sha256": "2830f43dbba69e80236e83b479da2d10f84f7f960afaa041352625bfed164150"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_fixture.rs",
+      "sha256": "48333b42abe9645660888b8bda20e484cb1a1f7da494b9cdcb111ca8a3e0aa57"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs",
+      "sha256": "7dfcf4983c18209a2f5e1b48cd17906269cbbcd8728f986ae6c3cd78593b3aef"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs",
+      "sha256": "24368aab96d4cc1d0b992e596d911466e8bd68bfc153e46427900157c96ff138"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+      "sha256": "009c7b40dc5dbf6b9160d1654c4af0785ed791760ac50b3595630084aab0b1ed"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_owner.rs",
+      "sha256": "c76eb61fdf7dd82e0a856fd4c173c6c15122af4090bdabc0f23c8bb9cf72c96f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_tests.rs",
+      "sha256": "0b9f8204ebaab1e05b79682538370c348c002a72fe03ef4b75d5dcbd12431a5f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_v2.rs",
+      "sha256": "3997cabca01aa4eb80b915ce9ed4f61f14c54e5754cda36b59572240c1401f93"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_v2_tests.rs",
+      "sha256": "2a4c15bb6d124df2a69c8b7df92f99387c2fab70ef5b553e86e0376eda0e85d3"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "sha256": "7a64d58cfacf560bab6844f932a1968356e69f5570d30c46c891a41be4471e66"
+    }
+  ],
+  "native_sequential_apply_verification": {
+    "status": "passed",
+    "receipt": "native-patch-apply-receipt.json",
+    "receipt_sha256": "59a199949ee6f8668bd931254b39afa6b7c84e854fcc63d3ca922a938ad6bf9f"
+  }
+}

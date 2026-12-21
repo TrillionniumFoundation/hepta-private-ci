@@ -1,0 +1,108 @@
+{
+  "baseline": "69be5a4083944f4bed5c1cc6077933b006afd23b",
+  "tested_revision": "v4-encoder-action-separation",
+  "tested_patch_sha256": "ad5442ff39f08a4685a9759e8a31cf6ee9e6cfe63393d47cbfd3124c738fdb54",
+  "tested_tree": "e5954bba0d96985c284ced7a3e985aadcd26ede8",
+  "tested_log_sha256": "53b02c077f30e0ff2fa49caa01e91cfb77c054baed24ba6761779fb2768a81a7",
+  "outcomes": [
+    {
+      "stage": "fix",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--offline"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 62.779441833496094,
+      "log_sha256": "ee0cb48851da1719910d24359fff249ed62280c2141d783b5e05793ac4eae1f1",
+      "finished_unix": 1797868404.4427788
+    },
+    {
+      "stage": "fmt",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.7100050449371338,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_unix": 1797868406.1726503
+    }
+  ],
+  "excluded_unrelated_autofix": [
+    "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs"
+  ],
+  "final_patch_sha256": "530ef448a3626318f8db3dc2192e305e3a5837cc3b0d3f3391264ff369b2a86e",
+  "final_patch_bytes": 133643,
+  "final_tree": "5dd083b3898d8160eb4eb46a186013dad83f0546",
+  "posttest_delta_sha256": "a1401c52c0da257899b6f5180f0f16d2b3b4f54d8aecbc74845c7f117b9e1eb4",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "1d54f3c06f76313bd27d955741e75c77551e79c899af61f87a2b1ba48c63801e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_cell.rs",
+      "sha256": "a683a39f6cdc8744da2c32cd3be4b33e04a91b33424ea83799c32bb945a5b002"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_error.rs",
+      "sha256": "6ae41cf5d2549b28620e3eee547a2e3fc2e0e6bab15d162cd46dda2ce1668161"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_profile.rs",
+      "sha256": "32a3320950cbf5f4d958b197705818cf10413ea4ee646391c4c6548de3af72f6"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_publication.rs",
+      "sha256": "5968e9d69f1bdfd46ff3058bb849c0165f366466fb8d818c844d9cc127866207"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_source.rs",
+      "sha256": "13b52a1dc4cdf9f6d708f398f24065e79080a4c20215e9ddd5b75a41a23e943a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/decision_replay_binding.rs",
+      "sha256": "2830f43dbba69e80236e83b479da2d10f84f7f960afaa041352625bfed164150"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_fixture.rs",
+      "sha256": "48333b42abe9645660888b8bda20e484cb1a1f7da494b9cdcb111ca8a3e0aa57"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs",
+      "sha256": "7dfcf4983c18209a2f5e1b48cd17906269cbbcd8728f986ae6c3cd78593b3aef"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs",
+      "sha256": "24368aab96d4cc1d0b992e596d911466e8bd68bfc153e46427900157c96ff138"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+      "sha256": "009c7b40dc5dbf6b9160d1654c4af0785ed791760ac50b3595630084aab0b1ed"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_owner.rs",
+      "sha256": "c76eb61fdf7dd82e0a856fd4c173c6c15122af4090bdabc0f23c8bb9cf72c96f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_tests.rs",
+      "sha256": "0b9f8204ebaab1e05b79682538370c348c002a72fe03ef4b75d5dcbd12431a5f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_v2.rs",
+      "sha256": "3997cabca01aa4eb80b915ce9ed4f61f14c54e5754cda36b59572240c1401f93"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_v2_tests.rs",
+      "sha256": "2a4c15bb6d124df2a69c8b7df92f99387c2fab70ef5b553e86e0376eda0e85d3"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "sha256": "7a64d58cfacf560bab6844f932a1968356e69f5570d30c46c891a41be4471e66"
+    }
+  ]
+}

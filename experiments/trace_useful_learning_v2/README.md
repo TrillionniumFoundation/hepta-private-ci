@@ -174,3 +174,13 @@ ICL 内化、Edit-Ready Training 与 ALTER，区分无梯度安装和含 BP 的�
 ## Circuit runtime source audit (2026-12-21)
 
 [The source audit](CIRCUIT_RUNTIME_AUDIT_20261221.md) distinguishes actual numerical routing, durable Circuit V2 execution/reconciliation, and the remaining production host connections at the fixed 69be baseline. It preserves the existing recovery behavior, records the exact Rust caller search, and gives explicit analytical communication budgets rather than claiming a network speedup.
+
+### 真实 Replay 到原生 ridge 首跳接线（2026-12-21）
+
+[实现说明与边界](SOURCE_ROW_IMPLEMENTATION_20261221.md) 记录了真实 Memory Replay、原始认证 Decision、原生 `CellHeadRidgeLearnerV1`、现有 Cell/artifact owner 与当前来源复核之间的有界接线。最终语义修订 v4 的 Agentd 集成测试 **15/15** 通过；此前 v3 的 Intelligence library **100/100** 通过，版本与日志分别保留。
+
+本轮支持固定 identity encoder、确定性零 prior 的一次 action readout 更新，包含真实撤回、历史 ACK、owner 冷重开和 payload 字节回读。相同 feature schema 的不同动作空间可共享 encoder，但 Replay 目标与实际训练 contract 仍分开绑定。
+
+持久化 pin/request 恢复、真正新进程自恢复、native 动态时钟调用链、外部完整轨迹、多代训练与 PoUW 效用证明仍是独立未闭合工作。历史 [source-row 审计](SOURCE_ROW_INTEGRATION_AUDIT_20261221.md) 保持当时记录；本轮实现追加说明不回写历史结论。
+
+[原生源码与验证包](source_row_evidence/README.md) 保留完整测试和版本对应。

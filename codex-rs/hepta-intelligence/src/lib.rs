@@ -9,10 +9,16 @@
 mod cell_ridge_artifact;
 pub use cell_ridge_artifact::CellRidgeArtifactErrorV1;
 pub use cell_ridge_artifact::CellRidgeArtifactPinV1;
+pub use cell_ridge_artifact::CellRidgeArtifactPinV2;
 pub use cell_ridge_artifact::CellRidgeArtifactV1;
+pub use cell_ridge_artifact::CellRidgeArtifactV2;
+pub use cell_ridge_artifact::CellRidgeRowSourcesV1;
 pub use cell_ridge_artifact::LoadedCellRidgeArtifactV1;
+pub use cell_ridge_artifact::LoadedCellRidgeArtifactV2;
 pub use cell_ridge_artifact::load_cell_ridge_artifact_v1;
+pub use cell_ridge_artifact::load_cell_ridge_artifact_v2;
 pub use cell_ridge_artifact::publish_cell_ridge_artifact_v1;
+pub use cell_ridge_artifact::publish_cell_ridge_artifact_v2;
 
 // `CanonicalRunOutcomeV1` intentionally keeps its bounded ready envelope inline.
 // Boxing that public product boundary would add heap allocation and break the

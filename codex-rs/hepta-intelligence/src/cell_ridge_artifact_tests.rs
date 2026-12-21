@@ -25,6 +25,20 @@ fn fitted_artifact_with_parent_sources(
     generation: u64,
     parent_sources: Vec<Digest32>,
 ) -> (CellHeadV1, CellRidgeArtifactV1) {
+    fitted_candidate(generation, parent_sources, |learner, update, parent| {
+        checked(CellRidgeArtifactV1::from_learner(learner, update, parent))
+    })
+}
+
+fn fitted_candidate<T>(
+    generation: u64,
+    parent_sources: Vec<Digest32>,
+    build: impl FnOnce(
+        &CellHeadRidgeLearnerV1<'_>,
+        &CellUpdateRequestV1,
+        ValidatedArtifactManifestV2,
+    ) -> T,
+) -> (CellHeadV1, T) {
     let mut native = crate::neuron_runtime::tests::native();
     native.generation = checked(Generation::new(generation));
     let mut runtime = crate::neuron_runtime::tests::config(&native);
@@ -160,11 +174,11 @@ fn fitted_artifact_with_parent_sources(
         parent.provenance_mode = ProvenanceModeV1::DatasetDerived;
         parent.source_dataset_digests = parent_sources;
     }
-    let artifact = checked(CellRidgeArtifactV1::from_learner(
+    let artifact = build(
         &learner,
         &update,
         checked(validate_artifact_manifest_v2(parent, /*now*/ 20)),
-    ));
+    );
     (prior, artifact)
 }
 
@@ -686,3 +700,6 @@ fn successor_generation_is_checked_even_with_consistent_payload_and_manifest_has
         ))
     ));
 }
+
+#[path = "cell_ridge_artifact_v2_tests.rs"]
+mod v2;
