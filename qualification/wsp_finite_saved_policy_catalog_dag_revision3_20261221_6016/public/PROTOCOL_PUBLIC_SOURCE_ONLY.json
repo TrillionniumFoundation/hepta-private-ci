@@ -1,0 +1,369 @@
+{
+  "arithmetic_budget": {
+    "count_caps": {
+      "action_extrema_comparisons": 3828,
+      "advantage_baseline_backup_reuses": 638,
+      "advantage_entries_constructed": 3828,
+      "advantage_sign_checks": 3828,
+      "allowed_action_members_validated": 5104,
+      "allowed_state_sets_validated": 3190,
+      "ancestor_parent_edges_scanned": 408320,
+      "ancestor_vertices_visited": 2552,
+      "baseline_equality_checks": 638,
+      "bound_states_recomputed": 3190,
+      "catalog_action_sets_constructed": 1595,
+      "catalog_member_action_reads": 2552,
+      "changed_action_states": 2552,
+      "child_bound_intents": 8,
+      "child_bounds_completed": 8,
+      "child_monotonicity_comparisons": 5104,
+      "child_subset_state_checks": 2552,
+      "common_safe_action_checks": 1914,
+      "common_safe_law_sign_checks": 3828,
+      "computed_bound_order_checks": 3190,
+      "full_bound_intents": 2,
+      "full_bounds_completed": 2,
+      "input_bytes_bound": 72463,
+      "input_files_bound": 12,
+      "json_objects_decoded": 9,
+      "policy_bfs_completed": 6,
+      "policy_bfs_intents": 6,
+      "policy_bfs_raw_edges_scanned": 122496,
+      "policy_bfs_vertices_visited": 1914,
+      "raw_law_edges_validated": 122496,
+      "raw_law_graphs_validated": 2,
+      "raw_law_prepare_intents": 2,
+      "reverse_graph_action_scans": 5104,
+      "reverse_graph_raw_edge_scans": 326656,
+      "reverse_graph_state_scans": 3190,
+      "reverse_graph_unique_edges": 326656,
+      "reverse_graphs_built": 10,
+      "row_backup_edge_terms": 898304,
+      "row_backups_advantage": 3190,
+      "row_backups_baseline": 638,
+      "row_backups_bounds": 10208,
+      "row_backups_total": 14036,
+      "saved_actions_validated": 957,
+      "saved_policy_local_sign_checks": 1914,
+      "saved_value_enclosure_comparisons": 10208,
+      "saved_value_fraction_parses": 1914,
+      "singleton_gold_equality_checks": 3828
+    },
+    "cpu_seconds": 6,
+    "max_fraction_bits": 8192,
+    "wall_seconds": 40
+  },
+  "child_profile": {
+    "affinity": [
+      0
+    ],
+    "as": [
+      536870912,
+      536870912
+    ],
+    "cpu": [
+      7,
+      8
+    ],
+    "float_layout": {
+      "mant_dig": 53,
+      "max_exp": 1024,
+      "min_exp": -1021,
+      "radix": 2
+    },
+    "fsize": [
+      8388608,
+      8388608
+    ],
+    "implementation": "cpython",
+    "nice": 15,
+    "nofile": [
+      64,
+      64
+    ],
+    "nproc": [
+      0,
+      0
+    ],
+    "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "domain": {
+    "arms": [
+      "reference_r3",
+      "native_final",
+      "adam_final"
+    ],
+    "case_id": "old33_08_train_07",
+    "checkpoint_coordinate_interval_claimed": false,
+    "kind": "finite_saved_policy_catalog",
+    "laws": [
+      "independent",
+      "learned"
+    ],
+    "max_decoded_json_bytes": 8388608,
+    "new_policy_or_checkpoint_selection": false,
+    "node_tree": [
+      {
+        "members": [
+          "reference_r3",
+          "native_final",
+          "adam_final"
+        ],
+        "node_id": "catalog_all",
+        "parent": null
+      },
+      {
+        "members": [
+          "reference_r3",
+          "native_final"
+        ],
+        "node_id": "pair_r3_native",
+        "parent": "catalog_all"
+      },
+      {
+        "members": [
+          "reference_r3"
+        ],
+        "node_id": "singleton_r3",
+        "parent": "pair_r3_native"
+      },
+      {
+        "members": [
+          "native_final"
+        ],
+        "node_id": "singleton_native",
+        "parent": "pair_r3_native"
+      },
+      {
+        "members": [
+          "adam_final"
+        ],
+        "node_id": "singleton_adam",
+        "parent": "catalog_all"
+      }
+    ],
+    "root": 0,
+    "states": 319
+  },
+  "expected_complete_counts": {
+    "advantage_baseline_backup_reuses": 638,
+    "allowed_state_sets_validated": 3190,
+    "baseline_equality_checks": 638,
+    "catalog_action_sets_constructed": 1595,
+    "catalog_member_action_reads": 2552,
+    "child_bound_intents": 8,
+    "child_bounds_completed": 8,
+    "child_monotonicity_comparisons": 5104,
+    "child_subset_state_checks": 2552,
+    "full_bound_intents": 2,
+    "full_bounds_completed": 2,
+    "input_bytes_bound": 72463,
+    "input_files_bound": 12,
+    "json_objects_decoded": 9,
+    "policy_bfs_completed": 6,
+    "policy_bfs_intents": 6,
+    "raw_law_graphs_validated": 2,
+    "raw_law_prepare_intents": 2,
+    "reverse_graph_state_scans": 3190,
+    "reverse_graphs_built": 10,
+    "saved_actions_validated": 957,
+    "saved_policy_local_sign_checks": 1914,
+    "saved_value_enclosure_comparisons": 10208,
+    "saved_value_fraction_parses": 1914,
+    "singleton_gold_equality_checks": 3828
+  },
+  "failure_semantics": {
+    "all_mathematical_bad_rows_retained": true,
+    "automatic_retry": false,
+    "hard_kill_may_leave_no_RESULT": true,
+    "structural_budget_IO_failure_retains_completed_prefix": true,
+    "worker_passed_does_not_replace_entry_or_parent_guards": true
+  },
+  "full_private_protocol_sha256": "9111334815c7ff315be2b454d3d36d0c698ce3fa34a9df21c59773d7aa4c85b4",
+  "inputs": {
+    "ORIGINAL_CASE_SUMMARY.json": {
+      "bytes": 16459,
+      "sha256": "5668a7aa9d02424cd51ce144d0ac9e02ea8dcf3186383117ebe160dfe2dcaddb"
+    },
+    "ORIGINAL_SELECTED_SUBSET_MANIFEST.json": {
+      "bytes": 26203,
+      "sha256": "a757b645481640d6c18d4f5fef2246ebd35b491cfc3b1949b75626c2c11b1b8a"
+    },
+    "adam_final_ACTIONS.u8": {
+      "bytes": 319,
+      "sha256": "c1fa7732b55be92ae799264c37b2ef334ab6a5a0606486a58cc454cefe02d453"
+    },
+    "adam_final_independent_VALUES.json.gz": {
+      "bytes": 2317,
+      "sha256": "bdb414c11887ea0cb1a4df338adfbdaee05f6d0793f0c16f8403b1a1552ee46b"
+    },
+    "adam_final_learned_VALUES.json.gz": {
+      "bytes": 2327,
+      "sha256": "f36ac1ef101df632bfd416204a14c3cd42e0853f33589d9d09dbfb145db2e35a"
+    },
+    "native_final_ACTIONS.u8": {
+      "bytes": 319,
+      "sha256": "5a319b8988e73f41e3accf7f3157f93a86ec953a3ee24f9d8fba504d640229df"
+    },
+    "native_final_independent_VALUES.json.gz": {
+      "bytes": 3585,
+      "sha256": "b1422d900150ccd15b5029a3ee060cfc2eb3627e5bd6fb2d4968915d96830953"
+    },
+    "native_final_learned_VALUES.json.gz": {
+      "bytes": 3672,
+      "sha256": "60dc0a2ba1cc2c15a69e04459fa110064c672ec7b9630c283e838f9b3440a760"
+    },
+    "old33_08_train_07_WORLD_RAW.json.gz": {
+      "bytes": 9972,
+      "sha256": "f9f118b5931dd7f1e57854c8b02893d08b9fe9657cd6a95c60bc84fc6b67206f"
+    },
+    "reference_r3_ACTIONS.u8": {
+      "bytes": 319,
+      "sha256": "c6441c15f65a3bb705a1d73ea386e954fa5b5a56eacda91db3d9ff5586570613"
+    },
+    "reference_r3_independent_VALUES.json.gz": {
+      "bytes": 3445,
+      "sha256": "b7db3e48efe2596f24501801034873121715fe997dffe8460da658aa8837b610"
+    },
+    "reference_r3_learned_VALUES.json.gz": {
+      "bytes": 3526,
+      "sha256": "a67b396abd83c3cbc6d7571ccfa2ca74248101b808bcdd3692b9fc391250097d"
+    }
+  },
+  "interpreter": {
+    "bytes": 13363368,
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+  },
+  "output_limits": {
+    "per_file_bytes": 8388608,
+    "total_bytes": 67108864
+  },
+  "prior_preexec_failure": {
+    "basis": "pinned CPython error-pipe control flow; original receipt unchanged",
+    "derived_target_entry_executions": 0,
+    "new_CPU_limits_only_decrease": true,
+    "original_key": "wsp601614-real-saved-policy-catalog319-dag-qualification-20261221-v2",
+    "original_raw_unknown_launch_outcome": true,
+    "pins": [
+      {
+        "bytes": 42634,
+        "name": "CPython_v3_12_16_posixsubprocess.c",
+        "sha256": "eb1074585ce62af638d15680bd13ba99aab25c9b6cbed7ac88ae21b60f060f3b"
+      },
+      {
+        "bytes": 767,
+        "name": "DERIVED_DISPOSITION.json",
+        "sha256": "07f1c8a62f84c4a46f1f7bf12c5221dd4a1c2d53d5902c698fba2f20a2d03c2e"
+      },
+      {
+        "bytes": 432,
+        "name": "FAILED_CLAIM_COPY.json",
+        "sha256": "589313c2584d2b8a24cf0ce1bf38ee5b38ceabfa04fe3920559bd98b5950cd61"
+      },
+      {
+        "bytes": 189528,
+        "name": "FAILED_OUTPUTS.zip",
+        "sha256": "4e1492f89d039813d66f8ec78eca994e5ccd3d4f9256add71dae1ee5a4124497"
+      },
+      {
+        "bytes": 2192,
+        "name": "FAILED_PROCESS_RECEIPT.json",
+        "sha256": "e5a2263f0ab7bea12b608e10b8511e418e25ca7e78b8d86499291cb2c538da45"
+      },
+      {
+        "bytes": 539,
+        "name": "FAILED_ROOT_EXEC_TOOL.json",
+        "sha256": "4759f8d519680a952842591ff3213c668f7c81873ef31ae6f3af132001892b08"
+      },
+      {
+        "bytes": 88747,
+        "name": "INSTALLED_OFFICIAL_MATCHING_subprocess.py",
+        "sha256": "85d29b2bf0249f5436838298c9a60ee93508b1102e9ac43b001f8a7e7ae8f375"
+      },
+      {
+        "bytes": 887,
+        "name": "OFFICIAL_SOURCE_BYTE_VALIDATION.json",
+        "sha256": "040f4f89e8e8f551bc455eb253da77103a6867b50d43e495f3008ef10b2bd215"
+      },
+      {
+        "bytes": 6409,
+        "name": "PREEXEC_CONTROL_FLOW_REVIEW_ZH.md",
+        "sha256": "2ef3bafc668a0041beeae389180085619cf12177875866c55c402e2eac8ec80a"
+      }
+    ],
+    "prior_child_system_seconds": 0.0,
+    "prior_child_user_seconds": 0.001117
+  },
+  "schema": "hepta.saved-policy-catalog.exact-dag-qualification.v2",
+  "scientific_key": "wsp601614-real-saved-policy-catalog319-dag-qualification-20261221-v3",
+  "scope": {
+    "R3_baseline_direct_substitution_rows": 638,
+    "all_legal_advantages_against_R3": true,
+    "forward_occupancy_propagations": 0,
+    "model_head_Actor_native_calls": 0,
+    "new_minmax_DAG_bounds": 10,
+    "new_worlds": 0,
+    "old_model_quality_decisions_changed": false,
+    "optimizer_training_new_candidates": 0,
+    "original_evaluate_calls": 0,
+    "positive_policy_BFS": 6,
+    "registered_NDU_or_Q_interval_qualified": false,
+    "saved_gold_value_vectors": 6,
+    "two_law_common_safe_action_export": true
+  },
+  "source_loader": {
+    "OS_syscall_sandbox_claimed": false,
+    "entire_stdlib_image_hashed": false,
+    "stdlib_preloaded_before_audit": true,
+    "unbound_cache_reads_allowed": false,
+    "verified_bytes_compile_with_real_pinned_origin": true
+  },
+  "sources": [
+    {
+      "bytes": 5568,
+      "path": "source/runtime_guard.py",
+      "sha256": "059a83d47f7dd9377779b266fa6763ef029a3fdabf3b967291c89634ba655683"
+    },
+    {
+      "bytes": 4938,
+      "path": "source/catalog_contracts.py",
+      "sha256": "083b393cbc1755c7bc66a4cd0b2e1a15d48841a2be634bc4607301f8b59088f6"
+    },
+    {
+      "bytes": 4912,
+      "path": "source/frozen_value_core.py",
+      "sha256": "b98f3c44bbb181f348d9e25e593ad2d160afbfb6a9ccd1af3d6e3c328e4e1314"
+    },
+    {
+      "bytes": 5655,
+      "path": "source/value_io.py",
+      "sha256": "c6380b14ae8add2bdc34376206cced13c75e2fd044567e048d8a3b2de2731cdf"
+    },
+    {
+      "bytes": 9613,
+      "path": "source/fixed_law_envelope_core.py",
+      "sha256": "d97de213398f7c2281d07a8133cc77c5566434bc7d14fa0ece75e5b78c91414b"
+    },
+    {
+      "bytes": 9710,
+      "path": "source/catalog_domain.py",
+      "sha256": "7d5bc1a4c9586b260532e8222d7a846275070280b5bc6d240fb0b9a8cd822a05"
+    },
+    {
+      "bytes": 3089,
+      "path": "source/catalog_qualification.py",
+      "sha256": "304fe122165afbdb3c36079384b6a83cbbeb455872fd0c5c5a3f376d8ffe2fcf"
+    },
+    {
+      "bytes": 7736,
+      "path": "source/bellman_safe_actions.py",
+      "sha256": "b142445b14add4cc3cf7eeb3d585cac850d07377fb2953f6357b18fc6d66b46e"
+    },
+    {
+      "bytes": 11400,
+      "path": "source/catalog_worker.py",
+      "sha256": "50adddd496083bf2d7d59fc7775496d3b853e5b83f754af8aca8da8cd886846c"
+    }
+  ],
+  "status_at_freeze": "SOURCE_ONLY_NOT_EXECUTED"
+}

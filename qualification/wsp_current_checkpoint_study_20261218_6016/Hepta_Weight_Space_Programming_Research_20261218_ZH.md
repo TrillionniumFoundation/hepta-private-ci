@@ -4,21 +4,19 @@
 
 ## 一、当前结论
 
-**V48：新增并独立复核了Bellman安全权重段与Belief/Reset区间理论；HIA owner实际完成3次正向编辑和2次逆向恢复；原177世界完整数组与输出已全部保全。** 这些结果分别推进规划、事务和复现基础。e6的扩展质量缺口仍在，尚未闭合全部目标。
+**V49：319状态双law的精确DAG/安全动作资格实际通过，ALTER官方最小算子实际复现通过；必要动作外域和单Q区间夹逼完成独立证明，研究MCP主程序构建成功。** 单Q新参数段、外域算法和本轮stdio传输尚待各自实际资格；e6扩展质量缺口及完整NDU目标未被宣称闭合。
 
-e6通过原46686条比较、R4、外盒及原49世界11个结构/价值谓词。唯一固定177评价执行76984次原Actor、177次argmax、354次精确DP。IID64两law平均根增量+0.04463398/+0.04517538，但仍6/5根、318/312状态下降；OOD64无下降根、各128下降状态。完整177仍446/440负状态。现有e6、R1与Adam1000的构造和选择预算不同，不能据其描述性比较推出总体质量或速度优势。所有177世界已经曝光，Fresh6尚未读取。
+唯一catalog V3使用old33_08_train_07、319状态、原R3/native/Adam三策略及两条固定law。10节点、10208包围比较、5104父子嵌套比较、3828 singleton原值相等比较和638个R3 Bellman等式全部通过。真实导出319个共同安全集合、403个动作成员；全部2346合法动作优势与六份可达/负行均保留。实际4678 backup、1050 bounds状态重算；workerCPU0.199297043秒，完整子进程CPU0.380927秒，Popen wall0.404085675秒。该有限策略目录没有被冒充Q坐标族，没有新Actor/native/训练。原V2 preexec失败与unknown字段、全部成本保留，V3只降低不相容的childCPU上限，22件科学代码和输入不变。
 
-新的单Q安全区间将单坐标一次切换与精确Bellman安全动作集结合：共同安全域是连续F32段或空集，两个聚合二分最多2+2ceil(log2 M)次完整策略查询求出。完整性只覆盖该充分内域，域外点不能据此判定真实价值不可行；最小改动与NDU最大值采用不同目标。独立复核补全signed-zero并列及全部SSE异常屏蔽前提。六个新Q区间源码模块及五个未改数值模块已完整静审，实际全域运行仍未发生。
+新理论给出一遍逆拓扑的必要动作外域：后继取允许改动的乐观上界后仍低于固定floor的动作可以排除；最大逐状态非空固定点、首次空集不可行和多law共同策略边界均已独立复核。对已证明单次动作切换的参数族，I_in⊆G_F⊆I_out；外域空可排除声明价值目标，内域空不能。两个固定集合共享端点，四聚合二分最多2+4ceil(log2 M)次完整策略查询。G_F本身可以多段，稿件给出精确反例。新外域没有偷偷追加到已完成catalog合同，54次上界未记作实际调用。
 
-Belief、law与Reset推导给出机器分数下的终端/继续/终端三段，参数相关raw-mass归一化区间与共同加权收缩界。B49不能直接使用Q两端点动作集合；固定law与candidate own-law的身份必须相同，循环误差须保留v_s/(1−κ)。真实319状态、双law、三保存策略的公共DAG/Bellman资格正在准备，不能用catalog编号冒充F32 rank。
+ALTER官方770e4828提交的九个原文件实际执行一次：闭式与独立稠密解差6.27084212603111e−13、广义特征路径最大差2.9393744364469544e−10、41强度单调性通过。全部输入/中间矩阵143877B与原stdout/stderr保存，子CPU0.513618秒。该例不训练模型，解析梯度仅检验最优性；其随机24维代理结果不是VLA/Hepta质量或同预算BP对照。官方WeightCode SCAN九臂和Theta200M三臂保持原结果。
 
-方向消费器修复后，唯一V3事务测试succeeded/exit0，真实3 forward+2 inverse，已完成负价值和证据UNKNOWN两分支均恢复完整162023B R3 gzip。完成对账及绑定拒绝不新增native；合成未返回inverse前缀保持未知。22项方向元数据检查6接受16拒绝。完整98成员归档已取回并独立核验所有97载荷、5个完整头输出和两份恢复模型。原24图、旧结构失败及六负根未重跑，模型与NDU质量仍未准入。原V2功能失败、V4编译失败及V5成功构建与新功能成本均保留。
+研究MCP main唯一离线构建成功，123353864B完整ELF身份已核；723源码、115保留对象、registry前后一致，391 Cargo记录唯一main。CargoCPU158.468603秒、wall120.211807115秒，整个cgroupCPU169.889592秒、峰值3882323968B。构建没有执行main、测试或native。真实stdio同完成owner对账正在独立准备；当前live profile仍限integer/bool。此前方向owner真实3 forward+2 inverse及两份完整R3 gzip恢复有效，不能由此替代本轮传输或在线F64准入。
 
-本轮实际live HIA发现与四profile读取均成功。当前安装profile仍限integer/bool scalar，未声明研究F64 buffer/seq48/raw-mass入口的同等支持；研究typed owner通过不等于最新MCP transport或在线F64准入。正在准备同完成事务的隔离wire只读对账。
+e6仍保留原46686/R4/外盒/原49的11谓词通过；唯一固定177评价76984 Actor、177 argmax、354精确DP。IID64两law平均根增量+0.04463398/+0.04517538，但6/5负根和318/312负状态仍在；完整177共446/440负状态。三臂与e6构造/选择预算不同，不能据描述性比较宣称总体优势。全部177已曝光、所有H48/forward/actions完整保全；Fresh6尚未读取。iid17原请求retired_unobserved且历史未知，不重放，也没有整族排除结果。
 
-原177成功job的完整32723568B归档、2492成员已全部恢复：2491工作输出65741896B，包括177份H48、forward及actions；父清单、2488项科学manifest和所有原字匹配。本轮恢复没有新增Actor、DP或候选。iid17原请求仍retired_unobserved且历史未知，不重放、无整族排除结果。origin-only2原件缺口保留，云未知请求保持原身份。
-
-Pocket4沿最近纽约12月21日02:07–02:08只读状态：114 completed、2 failed、0 running/admitted，候选不变；控制器拒绝新训练，新行情段236失败/0报价。本轮没有重复读取adapter或改生产环境。真实未来数据、成熟标签和独立未来窗口仍缺。官方WeightCode SCAN九臂与Theta200M三臂继续保留；新核ALTER先LoRA梯度再闭式编辑，不能称全流程零梯度。新理论、一手资料、原件与逐项边界见[V48完整索引](../wsp_research_continuation_20261221_v48_6016/README_ZH.md)。
+Pocket4保持最近一次纽约02:07–02:08只读证据：114 completed、2 failed、0 running/admitted，候选不变，新行情段236失败/0报价。本轮没有重复加载adapter或修改生产环境。未来成熟标签和独立窗口仍缺；origin-only2原件缺口及云未知请求保持原事实。详细结果、完整原件与范围见[V49索引](../wsp_research_continuation_20261221_v49_6016/README_ZH.md)。
 
 ## 二、Pocket4 实际模型和训练收益
 
@@ -2143,28 +2141,31 @@ collect后的完整36行阶段原件50,148 B、SHAce97cb5c5ec189c56e5da02fbf1a56
 
 v2实际exit0，shared_decodes_started/returned均1，7NPZ／13165行／1935255原字完整对应。process CPU1.442540989秒、worker CPU1.340482171秒、wall1.358225669秒，均为内部快照而非wait4。没有compiler、solver、model或native调用。实际ADMISSION10235B／SHAc9264b00f6d49a2565b0649ec3d5bda21c26754c398b59944d5dd8512b58c984；RESULT2039B／SHAca5db94d53140c94ece65e5f86178f8149a70aebc0339587cfdbf9b2a9d3232b。原生13后继输入6757222B满足原上限，HIA和Adam复用同一decode_expectations。
 
-## 十一、当前交付与未闭合目标（V48）
+## 十一、当前交付与未闭合目标（V49）
 
 当前已有可存储的解析修复和原49价值改善；扩展环境中的共享权重效应、完整原生集成和真实未来输入仍有实质缺口。下表中的完成范围均由固定模型、数据、law和数值语义限定。
 
 | 原目标 | 已有实质结果 | 尚需闭合 |
 | --- | --- | --- |
-| 最新方法复现 | 官方WeightCode SCAN九臂；Theta200M三臂及其500次latent backward；新增ALTER及作者代码说明核验 | WISP官方代码仍待发布；部分最新方法的完整官方实验尚未复现 |
+| 最新方法复现 | 官方WeightCode SCAN九臂；Theta200M三臂及其500次latent backward；ALTER官方最小例一次实际通过并保存全部矩阵 | WISP官方代码仍待发布；部分最新方法的完整官方实验尚未复现 |
 | 编辑与训练质量 | 同题BP4、Q147、固定177原三臂及新e6完整评估；保存了全部分层不利结果 | 同目标／修改域／选择预算的进一步对照；未见环境收益与总体成本优势 |
 | 状态表示 | 实际X85/H48来源、三点Gram rank3与98参数精确PAIR最小改动；不可区分表示的边界 | 全状态共享表示与六动作可实现性、完整F32存储和联合保护 |
 | First-Passage/Reset | 解析QVI、首达、FIFO/Erlang及DAG／循环适用条件；新增区间raw-mass与共同加权收缩推导 | 实际Reset/转移电路的权重修改、共同状态嵌入和原生端到端收益 |
 | Call/Put | 实际双终端分数、合法／同分顺序、共同偏移不可行与移动下界 | 有效共享Q/B候选的双通道质量，保持真实law语义 |
 | Belief | 三种语义、B49的5修复/86回退与完整inverse、14项原生数值链；机器三段及固定/候选law身份推导 | 有效共享B或Q/B、候选own law与独立收益 |
 | Continuation Q | 147族中95非空；e6原46686、R4、外盒及原49的11价值谓词全过 | 扩展IID仍6/5负根，完整177仍446/440负状态；iid17原启动已retired_unobserved、历史未知；更合适共享策略 |
-| NDU控制 | 固定177精确值、因果分解、真实24图严格负根界；价值优先、区间价值界/祖先增量源码、Bellman安全段与两聚合二分、当前Q32/NDU目标桥接证明 | 事前固定全局效用、部署law、保留条件与有效新权重；平均收益不能替代这些条件 |
+| NDU控制 | 固定177精确值、因果分解、真实24图严格负根界；真实319状态10节点DAG/安全集资格；必要外域与单Q内外夹逼证明；当前Q32/NDU目标桥接 | 事前固定全局效用、部署law、保留条件与有效新权重；平均收益不能替代这些条件 |
 | HCSN | 两坐标保护域、8维MSE上界及一次ULP的48精确/48F64改善 | 已曝光微小读出改善尚未闭合NDU收益 |
-| HIA与自动回滚 | 原生头、Belief/KKT、typed patch、DAG32/rawmass36/真实24图；修复后新3 forward+2 inverse全部完成，两完整R3 gzip恢复；22方向检查通过；live发现恢复 | 最新方向消费者MCP wire、在线F64 profile、一般Fraction floor、全Actor/Reset、统一消费者和生产指针恢复 |
+| HIA与自动回滚 | 原生头、Belief/KKT、typed patch、DAG32/rawmass36/真实24图；修复后新3 forward+2 inverse全部完成，两完整R3 gzip恢复；22方向检查通过；live发现恢复；研究MCP main构建成功 | 最新方向消费者MCP wire、在线F64 profile、一般Fraction floor、全Actor/Reset、统一消费者和生产指针恢复 |
 | Pocket4真实模型 | 底座/adapter与六次实际前向已核；最新02:08仍0运行、新段236失败/0报价 | 资源／数据源、新成熟标签、独立未来窗口与实际模型收益 |
-| 原件和资源 | V45及新报告/状态/失败资格已保全；原177完整32723568B、2492成员和所有H48/forward已恢复；新事务98成员全核 | origin-only2原件仍缺失；新大test ELF远端保留；云未知保持原身份 |
+| 原件和资源 | V45及新报告/状态/失败资格已保全；原177完整32723568B、2492成员和所有H48/forward已恢复；新事务98成员全核；319图原包79成员、ALTER完整矩阵和main构建原件已保全 | origin-only2原件仍缺失；新大test ELF远端保留；云未知保持原身份 |
 
 固定177全部已曝光，Fresh6仍未读取。对新方法的推进使用具体推导、固定实验、完整失败和成本记录；不把运行时长、功能用例数或文档数量当作模型质量的替代指标。
 
 ## 十二、复核入口
+
+- qualification/wsp_research_continuation_20261221_v49_6016：ALTER官方完整源码与实际矩阵、必要外域/区间夹逼及独审、MCP main构建实际结果。
+- qualification/wsp_catalog319_exact_dag_actual_20261221_6016：10节点精确DAG、全R3等式、共同安全集合和完整负例摘要；source见wsp_finite_saved_policy_catalog_dag_revision3_20261221_6016。
 
 - qualification/wsp_research_continuation_20261221_v48_6016：新安全区间/Belief/Reset推导与独审、真实五patch回滚及V5构建、live HIA profile、177全部原件保全和最新一手资料。
 - qualification/wsp_interval_value_planner_source_20261221_6016：六个新区间规划模块、五个未改精确模块与静态资格；尚无全域执行。
