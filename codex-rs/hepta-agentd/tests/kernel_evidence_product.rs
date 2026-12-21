@@ -682,7 +682,9 @@ fn base_evidence(
 ) -> Result<QualificationEvidenceEnvelopeV1> {
     Ok(QualificationEvidenceEnvelopeV1 {
         schema_version: 1,
-        evidence_id: EvidenceId::parse(id).map_err(anyhow::Error::msg)?,
+        evidence_id: EvidenceId::parse(id)
+            .map_err(anyhow::Error::msg)
+            .context("evidence id")?,
         candidate,
         claim_class,
         receipt_kind: EvidenceReceiptKindV1::Evidence,
@@ -726,7 +728,7 @@ fn independent_decision(
         issuer_role,
         observed,
         Some(expires),
-        serde_json::to_value(receipt)?,
+        serde_json::to_value(receipt).context("decision payload")?,
     )
 }
 

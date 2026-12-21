@@ -1,19 +1,25 @@
 //! Real local pipe/child-process fixtures. These scripts are not Chain nodes,
 //! signed operations, model evaluation, or ordinary-product acceptance evidence.
 use super::*;
+use anyhow::Context;
 use serde_json::json;
 use std::os::unix::fs::PermissionsExt;
 
 fn fixture(
     script: &str,
     timeout: Duration,
-) -> std::io::Result<(tempfile::TempDir, PonLocalProviderEffectAdapter)> {
-    let directory = tempfile::tempdir()?;
-    let root = directory.path().canonicalize()?;
+) -> anyhow::Result<(tempfile::TempDir, PonLocalProviderEffectAdapter)> {
+    let directory = tempfile::tempdir().context("temp root")?;
+    let root = directory
+        .path()
+        .canonicalize()
+        .context("canonical temp root")?;
     let binary = root.join("child");
-    fs::write(&binary, script)?;
-    fs::set_permissions(&binary, fs::Permissions::from_mode(0o700))?;
-    fs::write(root.join("native.sqlite"), b"fixture-not-a-ledger")?;
+    fs::write(&binary, script).context("write child fixture")?;
+    fs::set_permissions(&binary, fs::Permissions::from_mode(0o700))
+        .context("child fixture permissions")?;
+    fs::write(root.join("native.sqlite"), b"fixture-not-a-ledger")
+        .context("write store fixture")?;
     let adapter = PonLocalProviderEffectAdapter {
         binary,
         binary_sha256: Sha256Digest::for_bytes(script.as_bytes()),
@@ -56,7 +62,7 @@ fn invoke_pipe_fixture(
 }
 
 #[tokio::test]
-async fn pon_script_cannot_cross_production_executable_boundary() -> std::io::Result<()> {
+async fn pon_script_cannot_cross_production_executable_boundary() -> anyhow::Result<()> {
     let (_directory, adapter) = fixture("#!/bin/sh\nexit 0\n", Duration::from_secs(2))?;
     let outcome = tokio::task::spawn_blocking(move || adapter.invoke("submit", b"packet"))
         .await
@@ -66,7 +72,7 @@ async fn pon_script_cannot_cross_production_executable_boundary() -> std::io::Re
 }
 
 #[tokio::test]
-async fn pon_blocked_stdin_is_part_of_the_original_operation_deadline() -> std::io::Result<()> {
+async fn pon_blocked_stdin_is_part_of_the_original_operation_deadline() -> anyhow::Result<()> {
     let (_directory, adapter) = fixture("#!/bin/sh\nexec sleep 5\n", Duration::from_millis(150))?;
     let started = Instant::now();
     let outcome = tokio::task::spawn_blocking(move || {
@@ -83,7 +89,7 @@ async fn pon_blocked_stdin_is_part_of_the_original_operation_deadline() -> std::
 }
 
 #[tokio::test]
-async fn pon_stderr_limit_cannot_be_hidden_by_small_success_stdout() -> std::io::Result<()> {
+async fn pon_stderr_limit_cannot_be_hidden_by_small_success_stdout() -> anyhow::Result<()> {
     let script = "#!/bin/sh\ncat >/dev/null\nhead -c 65537 /dev/zero >&2\nprintf '{\"ok\":true}'\n";
     let (_directory, adapter) = fixture(script, Duration::from_secs(2))?;
     let outcome = tokio::task::spawn_blocking(move || {
@@ -99,7 +105,7 @@ async fn pon_stderr_limit_cannot_be_hidden_by_small_success_stdout() -> std::io:
 }
 
 #[tokio::test]
-async fn pon_success_drains_both_pipes_and_observes_stdin_eof() -> std::io::Result<()> {
+async fn pon_success_drains_both_pipes_and_observes_stdin_eof() -> anyhow::Result<()> {
     let script = "#!/bin/sh\ncat >/dev/null\nprintf diagnostic >&2\nprintf '{\"ok\":true}'\n";
     let (_directory, adapter) = fixture(script, Duration::from_secs(2))?;
     let outcome = tokio::task::spawn_blocking(move || {
@@ -117,7 +123,7 @@ async fn pon_success_drains_both_pipes_and_observes_stdin_eof() -> std::io::Resu
 }
 
 #[tokio::test]
-async fn pon_stdout_limit_nonzero_exit_and_partial_json_remain_unknown() -> std::io::Result<()> {
+async fn pon_stdout_limit_nonzero_exit_and_partial_json_remain_unknown() -> anyhow::Result<()> {
     for script in [
         "#!/bin/sh\ncat >/dev/null\nhead -c 65537 /dev/zero\n",
         "#!/bin/sh\ncat >/dev/null\nprintf '{\"ok\":true}'\nexit 7\n",
@@ -220,7 +226,7 @@ fn pon_distinct_active_ancestor_cannot_have_zero_required_work_distance() {
 }
 
 #[tokio::test]
-async fn pon_descendant_held_pipe_cannot_extend_the_exchange_deadline() -> std::io::Result<()> {
+async fn pon_descendant_held_pipe_cannot_extend_the_exchange_deadline() -> anyhow::Result<()> {
     // This trusted fixture descendant exits by itself. The adapter claims
     // bounded pipe handling, not arbitrary descendant supervision.
     let script = "#!/bin/sh\ncat >/dev/null\nsleep 1 &\nprintf '{\"ok\":true}'\nexit 0\n";
