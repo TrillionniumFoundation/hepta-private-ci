@@ -1,0 +1,65 @@
+{
+  "schema": "codex.hia.native-source-package-layout.v1",
+  "status": "component-contract",
+  "baseline": "76ac123443089594ed8960842134ed30fb637aa9",
+  "compiler": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "entry": "f0(source:readbuf,output:mutbuf,workspace:mutbuf)->u32",
+  "input": {
+    "byte_order": "little",
+    "header_bytes": 32,
+    "header_u64": ["version=1", "member_count", "reserved=0", "reserved=0"],
+    "descriptor_bytes": 160,
+    "descriptor_u64": ["name_is_string", "source_is_exact_bytes", "name_utf8_bytes", "source_bytes"],
+    "name_bytes_offset": 32,
+    "name_area_bytes": 128,
+    "name_padding": "zero from name length through the end of the 128-byte area",
+    "capture": "immutable ordered ordinary mapping of names and source byte strings; type flags capture host object types, not framing decisions",
+    "limits": "32..20512 bytes; exact 32+160*member_count after count validation"
+  },
+  "output": {
+    "header_bytes": 32,
+    "header": "original 24-byte HIAREL01 package header followed by total wire bytes as u64",
+    "descriptor_bytes": 192,
+    "descriptor_u64": ["wire_member_header_offset", "wire_source_offset", "source_bytes", "label_bytes"],
+    "member_header_offset": 32,
+    "member_header_bytes": 24,
+    "label_offset": 56,
+    "label": "original module name followed by .hepta",
+    "padding": "zero after the label to descriptor byte 191",
+    "success": "returns 32+192*member_count; output tail remains unchanged",
+    "capacity": "at most the existing borrowed-buffer limit 1048576; workspace must be empty"
+  },
+  "validation_order": [
+    "outer borrowed-buffer bounds, empty workspace and 32-byte metadata header",
+    "metadata version and reserved words",
+    "count in 1..128, then exact descriptor framing",
+    "each ordered member: string flag, name length 1..117 and [a-z][a-z0-9_]*, zero name padding, exact-bytes flag and source length 1..1048576",
+    "total HIAREL01 wire length at most 67108864 after every member has been checked",
+    "output capacity after all input and semantic checks; no output writes on failure"
+  ],
+  "errors": {
+    "invalid_metadata": "0xffffffff",
+    "output_capacity": "0xfffffffe",
+    "count": "0xfffffff0",
+    "name": "0xfffffff1",
+    "source": "0xfffffff2",
+    "total": "0xfffffff3"
+  },
+  "retained_host": [
+    "source selection and immutable object capture",
+    "copy the native-produced header and labels plus opaque source bytes into native-produced offsets",
+    "I/O, allocation, subprocess ownership, memfd sealing and receipts"
+  ],
+  "qualification": {
+    "compiler_path": "fresh locked B1/B2/B3 in the complete build; bootstrap and native source batch must compile the same kernel bytes",
+    "native_observer": "original ef784 qualifier.invoke and unchanged disposable child; linked-selfhost reference and explicit flat-x86-64 build selection with unchanged pinned .text",
+    "per_call_wall_seconds": 20,
+    "per_call_cpu_seconds": 10,
+    "per_call_address_bytes": 268435456,
+    "independent_oracle": "unchanged baseline native_source_producer.py::package",
+    "required": ["byte equality", "bounds", "ordered errors", "current source inventory", "no output mutation on failure", "source unchanged", "output tail unchanged", "complete native source producer batch", "actual Cargo admission", "legacy v5 compatibility"]
+  },
+  "production_selected": false,
+  "current_product_qualification_claimed": false,
+  "python_free_producer_claimed": false
+}
