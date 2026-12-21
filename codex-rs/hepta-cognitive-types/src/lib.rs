@@ -10,8 +10,10 @@ pub mod contract;
 pub mod hnmf;
 pub mod hnmf_learning;
 pub mod lane_c;
-mod memory_cell;
+// Preserve both the root projection API and historical shadow namespace.
+pub mod memory_cell;
 mod memory_cell_projection;
+mod memory_cell_shadow;
 mod memory_cell_values;
 mod memory_inventory;
 mod memory_inventory_values;

@@ -517,3 +517,66 @@ async fn unknown_dirty_or_occupied_listing_history_is_not_relabelled() {
         pool.close().await;
     }
 }
+
+#[tokio::test]
+async fn matching_metadata_does_not_migrate_foreign_task_owner() {
+    use pretty_assertions::assert_eq;
+
+    for displaced in [false, true] {
+        let (pool, _history_home) = historical_pool(displaced).await;
+        sqlx::query(
+            "INSERT INTO automation_tasks
+             (task_id, owner_agent_id, thread_id, prompt, schedule_kind, state,
+              next_occurrence, created_at_ms, updated_at_ms)
+             VALUES
+             ('018f4f72-5f8f-7cc1-8f55-df9fb3aa2c30',
+              '018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13',
+              'retained-thread', 'retained foreign task', 'once', 'cancelled', 1, 10, 20)",
+        )
+        .execute(&pool)
+        .await
+        .expect("foreign task in an otherwise matching historical owner");
+        let read_history = || {
+            sqlx::query_as::<_, (i64, String, String, Vec<u8>, bool, i64)>(
+                "SELECT version, description, CAST(installed_on AS TEXT), checksum,
+                        success, execution_time
+                 FROM _sqlx_migrations ORDER BY version",
+            )
+            .fetch_all(&pool)
+        };
+        let before = read_history().await.expect("original migration history");
+        let metadata_before: (i64, i64, String) =
+            sqlx::query_as("SELECT singleton, schema_version, owner_agent_id FROM automation_meta")
+                .fetch_one(&pool)
+                .await
+                .expect("original metadata");
+        let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("metadata owner");
+        assert!(matches!(
+            open::migrate_owner(&pool, &owner).await,
+            Err(AutomationError::AccessDenied)
+        ));
+        assert_eq!(
+            read_history().await.expect("unchanged migration history"),
+            before
+        );
+        let metadata: (i64, i64, String) =
+            sqlx::query_as("SELECT singleton, schema_version, owner_agent_id FROM automation_meta")
+                .fetch_one(&pool)
+                .await
+                .expect("unchanged metadata");
+        assert_eq!(metadata, metadata_before);
+        let tasks: Vec<(String, String)> =
+            sqlx::query_as("SELECT owner_agent_id, prompt FROM automation_tasks")
+                .fetch_all(&pool)
+                .await
+                .expect("unchanged task records");
+        assert_eq!(
+            tasks,
+            vec![(
+                "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13".to_owned(),
+                "retained foreign task".to_owned()
+            )]
+        );
+        pool.close().await;
+    }
+}

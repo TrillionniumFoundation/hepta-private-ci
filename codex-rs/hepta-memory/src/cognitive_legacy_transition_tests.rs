@@ -97,9 +97,10 @@ fn token(head: &CognitiveCheckpointHead) -> CognitiveCheckpointToken {
 
 impl Peer {
     async fn require_actual_writer_lock(&self) {
-        use sqlx::Connection;
+        use codex_state::SqliteConfig;
+        use sqlx::ConnectOptions;
         use sqlx::sqlite::SqliteConnectOptions;
-        use sqlx::sqlite::SqliteJournalMode;
+        use sqlx::sqlite::SqlitePoolOptions;
 
         let paths = std::fs::read_dir(&self.root)
             .unwrap()
@@ -114,21 +115,24 @@ impl Peer {
             .collect::<Vec<_>>();
         let mut locked = 0;
         for path in paths {
-            let options = SqliteConnectOptions::new()
-                .filename(path)
-                .create_if_missing(false)
-                .journal_mode(SqliteJournalMode::Wal)
-                .busy_timeout(Duration::ZERO);
-            let mut connection = sqlx::SqliteConnection::connect_with(&options)
+            let url = SqliteConnectOptions::new().filename(path).to_url_lossy();
+            let pool = SqliteConfig::open_existing_lazy_durable_evidence_url(
+                url.as_str(),
+                SqlitePoolOptions::new().max_connections(/*max*/ 1),
+            )
+            .unwrap();
+            let mut connection = pool.acquire().await.unwrap();
+            sqlx::query("PRAGMA busy_timeout = 0")
+                .execute(&mut *connection)
                 .await
                 .unwrap();
             match sqlx::query("BEGIN IMMEDIATE")
-                .execute(&mut connection)
+                .execute(&mut *connection)
                 .await
             {
                 Ok(_) => {
                     sqlx::query("ROLLBACK")
-                        .execute(&mut connection)
+                        .execute(&mut *connection)
                         .await
                         .unwrap();
                 }
@@ -138,6 +142,7 @@ impl Peer {
                 Err(error) => panic!("unexpected competing SQLite writer result: {error}"),
             }
             connection.close().await.unwrap();
+            pool.close().await;
         }
         assert_eq!(
             locked, 1,
@@ -360,7 +365,9 @@ impl Fixture {
             owner_agent_id: owner.clone(),
             path: layout.cognitive_root().join(COGNITIVE_DB_FILENAME),
             commit_gate: CognitiveCommitGate::default(),
+            federation_peer_pools: std::sync::Arc::default(),
             _open_guard: None,
+            local_lease_clock: crate::cognitive_store::lease_clock::LocalLeaseClock::default(),
         };
         let original_lease = if matches!(lease, LeaseFixture::Missing) {
             None

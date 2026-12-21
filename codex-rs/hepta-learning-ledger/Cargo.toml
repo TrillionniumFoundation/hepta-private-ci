@@ -15,7 +15,11 @@ workspace = true
 
 [features]
 default = []
+# Opt-in Linux calibration controllers. They never grant activation authority.
+review-host = []
 qualification-legacy-write = []
+# Read-only physical-byte observations for tests holding the original owners.
+qualification-state-observation = []
 qualification-ack-only-recovery = ["dep:codex-utils-path", "dep:same-file"]
 
 [dependencies]
@@ -36,3 +40,21 @@ same-file = { version = "1.0.6", optional = true }
 
 [dev-dependencies]
 pretty_assertions = { workspace = true }
+
+[[bin]]
+name = "hepta-evolution-review"
+path = "src/bin/hepta-evolution-review.rs"
+required-features = ["review-host"]
+test = false
+
+[[bin]]
+name = "hepta-native-generator"
+path = "src/bin/hepta-native-generator.rs"
+required-features = ["review-host"]
+test = false
+
+[[bin]]
+name = "hepta-custody-evaluator"
+path = "src/bin/hepta-custody-evaluator.rs"
+required-features = ["review-host"]
+test = false

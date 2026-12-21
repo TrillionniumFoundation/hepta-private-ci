@@ -8,7 +8,12 @@ publish = false
 [lib]
 name = "codex_hepta_bellman_operator"
 path = "src/lib.rs"
-doctest = false
+doctest = true
+
+[features]
+default = []
+# Enables the real structural qualification API in authoritative::compatibility.
+qualification-unverified-input = []
 
 [lints]
 workspace = true

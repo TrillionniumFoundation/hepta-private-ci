@@ -22,11 +22,14 @@ The canonical authority-free contract is `OperationIntentV1`. Its semantic diges
 
 ### Standalone durable qualification owner
 
-- `standalone_sqlite_qualification::StandaloneSqliteOperationStore`, its fenced source outbox and synchronous effect-entry qualification: `codex-rs/hepta-operations/src/durable_store.rs`;
+- `standalone_sqlite_qualification::StandaloneSqliteOperationStore` and `StandaloneAuthorizedDispatch`, including the fenced source outbox and synchronous effect-entry qualification: `codex-rs/hepta-operations/src/durable_store.rs`;
+- `standalone_sqlite_qualification::StandaloneSqliteOperationIntentV1`, `DispatchClaim` and `OperationBacklogMetrics`: `codex-rs/hepta-operations/src/durable_model.rs`;
+- `standalone_sqlite_qualification::StandaloneSqliteDispatcher`: `codex-rs/hepta-operations/src/dispatcher.rs`;
 - repository SQLite-shim composition: `codex-rs/hepta-operations/src/sqlite.rs`;
-- standalone destination dedupe helper: `codex-rs/hepta-operations/src/destination_dedupe.rs`.
+- `DestinationDedupeStore` and `DestinationApplyTransaction`: `codex-rs/hepta-operations/src/destination_dedupe.rs`;
+- source owner and destination dedupe schemas: `codex-rs/hepta-operations/migrations/0001_durable_operations.sql` and `codex-rs/hepta-operations/destination_migrations/0001_operation_dedupe.sql`.
 
-This surface exists for recovery, migration and fault qualification. Product Agentd callers do not write it.
+This surface exists for recovery, migration and fault qualification. Product Agentd callers do not write it. The standalone intent binds scope, operation, predecessor, destination and payload in its own semantic domain. Its owner generation is a dispatch fence; it does not replace that identity or make the standalone intent interchangeable with the canonical product `OperationIntentV1`.
 
 ### Durable integrated product owner
 
@@ -55,7 +58,7 @@ SQLite is required to be WAL with `synchronous=FULL`. Source tests cover atomic 
 
 Current-main `automation.taskflow` is a second producer-owned `OperationIntentV1` / final-use consumer with its own durable effect-dispatch lineage. It is not folded into the CognitiveStore transaction and does not make `kernel.operations` the owner of Automation facts.
 
-`AgentdProductionWriterHost` is final-use-only. Targets are attached with a `FinalUseAuthority`, and product dispatch requires either an externally supplied signed grant or an `AgentdFinalUseGrantProvider` that receives the exact derived `FinalUseBinding`. The Agentd lifecycle accepts this host through `AgentdConfig::with_production_operations(...)`; when explicitly supplied, runtime construction requires an available CognitiveStore, retains the recovered host in `AgentdState`, and supervises the `production-operation-reconciler` task with daemon cancellation. Each bounded pass calls `reauthorize_pending(256)` before `reconcile(256)`. Reauthorization requires the existing durable pre-boundary rejection proof and a fresh independently supplied grant; it does not resend an unknown external outcome. `reconcile` itself only observes terminal state. Default process-environment startup supplies no production-operation configuration and never synthesizes authority, signing keys or a grant source.
+`AgentdProductionWriterHost` is final-use-only. Targets are attached with a `FinalUseAuthority`, and product dispatch requires either an externally supplied signed grant or an `AgentdFinalUseGrantProvider` that receives the exact derived `FinalUseBinding`. The Agentd lifecycle accepts this host through `AgentdConfig::with_production_operations(...)`; when explicitly supplied, runtime construction requires an available CognitiveStore, retains the recovered host in `AgentdState`, and registers the `production-operation-reconciler` as a required `RuntimeTasks` task with daemon cancellation. Runtime construction attaches the explicit configuration to the already recovered writer and live verifier, retaining the same store fence and writer generation. Shutdown cancels and joins the task; required-task failure remains visible. The same required task drives two independent bounded loops: `reauthorize_pending(256)` renews eligible rejected operations, while `reconcile(256)` observes terminal results. A blocked grant-provider call does not serialize the observer behind renewal; cancellation or an error drops the sibling waiter, with no detached recovery task. Reauthorization requires the existing durable pre-boundary rejection proof and a fresh independently supplied grant; it does not resend an unknown external outcome. `reconcile` itself only observes terminal state. Default process-environment startup supplies no production-operation configuration and never synthesizes authority, signing keys or a grant source.
 
 Source composition is implemented; activation remains false until the separately governed authority, host and qualification gates are satisfied.
 
@@ -72,6 +75,8 @@ Target-host physical power-loss/storage qualification, independent acceptance, o
 The in-memory `OperationLedger` and `Outbox` remain deterministic reference oracles; they are not persistence or authority boundaries. Their 16,384-record ceilings are reference-model limits only.
 
 The durable profile is separately bounded at 100,000 operation/outbox identities per lease/shard and 400,000 event rows. Append paths reject exhaustion before visible mutation. These ceilings are engineering bounds, not proof that the target profile meets latency or storage objectives.
+
+The standalone qualification profile separately permits at most 100,000 pending identities, 16 dispatch attempts, 256 claims per batch and a 60,000 ms lease. Its host, destination pool, current authority and terminal observer remain explicit caller inputs; library tests do not establish product enrollment.
 
 Ordinary admit/outcome mutation uses targeted row/current-state checks after CognitiveStore open has performed integrity verification. Full append-only chain verification remains on open/reopen/recovery/audit and terminal lifecycle boundaries rather than every ordinary mutation. Physical history compaction is not yet implemented; deleting hash-chain rows in place is forbidden because it would destroy reopen/audit lineage.
 
@@ -95,7 +100,10 @@ Current source test identities cover the retained boundaries below. They are not
 - concurrent dispatch exclusion and owner-generation handoff;
 - tamper/corruption fail-closed reopening;
 - Automation final-use provider-at-most-once and durable recovery;
-- Agentd lifecycle composition and reconciler cancellation.
+- Agentd lifecycle composition and reconciler cancellation through `RuntimeTasks`;
+- standalone intent/outbox atomicity, lease takeover and indeterminate recovery;
+- destination-domain writes and dedupe receipts committed or rolled back together;
+- standalone migration checksum rejection, terminal tombstones and no resurrection.
 
 The integrated Memory changes require final-candidate verification of the async active-effect fence and the full-identity no-reinsert trigger. The required revocation boundary is zero target entries before admission, and `DispatchInProgress` while an admitted effect is still active. Terminal observation must preserve the exact-row compatibility path and must not infer rejection from absence. These requirements are not new pass receipts.
 

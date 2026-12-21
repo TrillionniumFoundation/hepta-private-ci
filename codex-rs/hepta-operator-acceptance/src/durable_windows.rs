@@ -1,30 +1,215 @@
 use std::fs::File;
-use std::fs::OpenOptions;
 use std::io;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::os::windows::ffi::OsStrExt;
-use std::os::windows::fs::OpenOptionsExt;
 use std::path::Path;
+use std::path::PathBuf;
+
+use codex_utils_path::PrivateFileAccess;
+use codex_utils_path::PrivateStateSnapshot;
+use codex_utils_path::create_new_private_state_child;
+use codex_utils_path::open_existing_private_state_directory;
+use codex_utils_path::open_existing_private_state_directory_for_sync;
+use codex_utils_path::open_frozen_private_state_child;
+use codex_utils_path::open_private_state_child;
+use codex_utils_path::private_state_directory_snapshot;
+use codex_utils_path::private_state_file_snapshot;
+use codex_utils_path::replace_private_state_child;
+
+use super::invalid;
+use super::sidecar_parent;
+use super::write_new_file;
+use crate::AcceptanceError;
+use crate::ceremony::random_hex;
 use windows_sys::Win32::Storage::FileSystem::MOVEFILE_REPLACE_EXISTING;
 use windows_sys::Win32::Storage::FileSystem::MOVEFILE_WRITE_THROUGH;
 use windows_sys::Win32::Storage::FileSystem::MoveFileExW;
 
-use super::invalid;
-use super::secure_read;
-use super::sidecar_parent;
-use super::verify_secure_directory;
-use super::write_new_file;
-use crate::AcceptanceError;
-use crate::ceremony::random_hex;
-
-// Windows SDK file flags. Keep the final path component as a reparse point so
-// its own handle attributes can reject it instead of inspecting its target.
-const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
-const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
 const FILE_ATTRIBUTE_DIRECTORY: u64 = 0x0010;
 const FILE_ATTRIBUTE_REPARSE_POINT: u64 = 0x0400;
 
-pub(super) fn configure_open(options: &mut OpenOptions) {
-    options.custom_flags(FILE_FLAG_OPEN_REPARSE_POINT);
+/// Keep the strict, existing NTFS directory and its namespace pinned throughout
+/// an operation. No read or write operation creates or repairs the directory.
+pub(super) struct DirectoryGuard {
+    file: File,
+    path: PathBuf,
+    identity: DirectoryIdentity,
+}
+
+#[derive(Debug, Eq, PartialEq)]
+struct DirectoryIdentity {
+    volume: u64,
+    index: u64,
+}
+
+impl DirectoryIdentity {
+    fn capture(file: &File) -> Result<Self, AcceptanceError> {
+        let information = winapi_util::file::information(file)?;
+        let attributes = information.file_attributes();
+        if attributes & FILE_ATTRIBUTE_DIRECTORY == 0
+            || attributes & FILE_ATTRIBUTE_REPARSE_POINT != 0
+        {
+            return Err(invalid("sidecar parent must be a retained real directory"));
+        }
+        Ok(Self {
+            volume: information.volume_serial_number(),
+            index: information.file_index(),
+        })
+    }
+}
+
+impl DirectoryGuard {
+    pub(super) fn open(path: &Path, writable: bool) -> Result<Self, AcceptanceError> {
+        let file = if writable {
+            open_existing_private_state_directory_for_sync(path)?
+        } else {
+            open_existing_private_state_directory(path)?
+        };
+        private_state_directory_snapshot(&file)?;
+        let identity = DirectoryIdentity::capture(&file)?;
+        Ok(Self {
+            file,
+            path: path.to_path_buf(),
+            identity,
+        })
+    }
+
+    pub(super) fn verify(&self) -> Result<(), AcceptanceError> {
+        // Recheck owner/DACL and both real handle identities. Directory mutation
+        // timestamps may legitimately change when publishing a child.
+        private_state_directory_snapshot(&self.file)?;
+        let current = open_existing_private_state_directory(&self.path)?;
+        if DirectoryIdentity::capture(&self.file)? != self.identity
+            || DirectoryIdentity::capture(&current)? != self.identity
+        {
+            return Err(invalid("sidecar parent changed its retained identity"));
+        }
+        Ok(())
+    }
+
+    pub(super) fn sync_all(&self) -> Result<(), AcceptanceError> {
+        self.verify()?;
+        self.file.sync_all()?;
+        self.verify()
+    }
+
+    pub(super) fn replace(&self, source: &Path, destination: &Path) -> Result<(), AcceptanceError> {
+        if source.parent() != Some(self.path.as_path())
+            || destination.parent() != Some(self.path.as_path())
+        {
+            return Err(invalid("replacement must remain in the retained directory"));
+        }
+        self.verify()?;
+        replace_private_state_child(&self.file, leaf(source)?, leaf(destination)?)?;
+        self.verify()
+    }
+}
+
+fn parent(path: &Path) -> Result<&Path, AcceptanceError> {
+    path.parent()
+        .ok_or_else(|| invalid("private artifact has no parent"))
+}
+
+fn leaf(path: &Path) -> Result<&str, AcceptanceError> {
+    path.file_name()
+        .and_then(|name| name.to_str())
+        .ok_or_else(|| invalid("private artifact needs one literal Unicode leaf"))
+}
+
+/// Immutable inputs refuse concurrent write/delete sharing while bytes are read.
+/// Both the file and parent remain held until the caller completes verification.
+pub(super) fn open_input(path: &Path) -> Result<(File, DirectoryGuard), AcceptanceError> {
+    let directory = DirectoryGuard::open(parent(path)?, false)?;
+    let file = open_frozen_private_state_child(&directory.file, leaf(path)?)?;
+    directory.verify()?;
+    Ok((file, directory))
+}
+
+pub(super) fn create_new(path: &Path) -> Result<(File, DirectoryGuard), AcceptanceError> {
+    let directory = DirectoryGuard::open(parent(path)?, true)?;
+    let file = create_new_private_state_child(&directory.file, leaf(path)?)?;
+    directory.verify()?;
+    Ok((file, directory))
+}
+
+pub(super) fn open_lock(
+    root: &Path,
+    create: bool,
+) -> Result<(File, DirectoryGuard), AcceptanceError> {
+    let directory = DirectoryGuard::open(root, create)?;
+    let name = super::SIDECAR_LOCK_FILE;
+    if create {
+        let created = open_private_state_child(&directory.file, name, PrivateFileAccess::Create)?;
+        created.sync_all()?;
+        drop(created);
+        directory.sync_all()?;
+    }
+    // No delete sharing: another process cannot replace the lock's pathname
+    // while the returned handle owns the exclusive OS lock.
+    let file = open_frozen_private_state_child(&directory.file, name).map_err(|error| {
+        if !create && error.kind() == std::io::ErrorKind::NotFound {
+            invalid("read-only receipt verification requires the existing sidecar lock")
+        } else {
+            error.into()
+        }
+    })?;
+    directory.verify()?;
+    Ok((file, directory))
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub(super) struct FileSnapshot {
+    private: PrivateStateSnapshot,
+}
+
+impl FileSnapshot {
+    pub(super) fn capture(file: &File, _label: &str) -> Result<Self, AcceptanceError> {
+        // This exact handle is checked for owner/DACL, one-link regular-file
+        // identity, reparse attributes, mutation metadata and deletion state.
+        Ok(Self {
+            private: private_state_file_snapshot(file)?,
+        })
+    }
+}
+
+pub(super) fn verify_unchanged(
+    file: &File,
+    path: &Path,
+    before: &FileSnapshot,
+    label: &str,
+) -> Result<(), AcceptanceError> {
+    let after_handle = FileSnapshot::capture(file, label)?;
+    let directory = DirectoryGuard::open(parent(path)?, false)?;
+    // Verification is also used by a retained CREATE_NEW writer. It must not
+    // conflict with that writer's own handle; public reads use frozen handles.
+    let current_path =
+        open_private_state_child(&directory.file, leaf(path)?, PrivateFileAccess::Read)?;
+    let after_path = FileSnapshot::capture(&current_path, label)?;
+    directory.verify()?;
+    if before != &after_handle || before != &after_path {
+        return Err(invalid(format!(
+            "{label} handle or path changed during verification"
+        )));
+    }
+    Ok(())
+}
+
+pub(super) fn verify_path(path: &Path, label: &str) -> Result<(), AcceptanceError> {
+    let (file, _directory) = open_input(path)?;
+    let before = FileSnapshot::capture(&file, label)?;
+    verify_unchanged(&file, path, &before, label)
+}
+
+#[cfg(test)]
+fn open_without_following(path: &Path) -> Result<File, AcceptanceError> {
+    let directory = DirectoryGuard::open(parent(path)?, false)?;
+    Ok(open_private_state_child(
+        &directory.file,
+        leaf(path)?,
+        PrivateFileAccess::Read,
+    )?)
 }
 
 pub(super) fn write_new(path: &Path, bytes: &[u8]) -> Result<(), AcceptanceError> {
@@ -36,29 +221,35 @@ pub(super) fn write_new_with_snapshot(
     bytes: &[u8],
 ) -> Result<std::fs::Metadata, AcceptanceError> {
     let parent = sidecar_parent(path)?;
-    verify_secure_directory(parent, "sidecar directory")?;
-    let parent_before = directory_identity(parent)?;
+    let directory = DirectoryGuard::open(parent, true)?;
     let staging = parent.join(format!(".operator-write-{}.tmp", random_hex::<16>()?));
-    let (file, snapshot) = write_new_file(&staging, bytes)?;
-    let windows_snapshot = FileSnapshot::capture(&file, "sidecar artifact")?;
-    verify_directory(parent, parent_before)?;
+    let (mut file, creation_snapshot) = write_new_file(&staging, bytes)?;
+    directory.verify()?;
     let result = publish(&staging, path, /*replace*/ false);
     if result.is_err() {
         let _ = std::fs::remove_file(&staging);
     }
     result?;
-    verify_directory(parent, parent_before)?;
-    verify_unchanged(&file, path, &windows_snapshot, "sidecar artifact")?;
-    if secure_read(path, bytes.len())? != bytes {
+    directory.verify()?;
+    // Publication can change namespace metadata. Retain the original writer
+    // descriptor, then compare its current identity with the published path.
+    let published_snapshot = FileSnapshot::capture(&file, "sidecar artifact")?;
+    verify_unchanged(&file, path, &published_snapshot, "sidecar artifact")?;
+    file.seek(SeekFrom::Start(0))?;
+    let mut persisted = Vec::with_capacity(bytes.len());
+    (&mut file)
+        .take(bytes.len().saturating_add(1) as u64)
+        .read_to_end(&mut persisted)?;
+    if persisted != bytes {
         return Err(invalid(
             "sidecar artifact differs after durable publication",
         ));
     }
-    Ok(snapshot)
+    verify_unchanged(&file, path, &published_snapshot, "sidecar artifact")?;
+    directory.verify()?;
+    Ok(creation_snapshot)
 }
 
-// Windows does not flush directory entries through a normal directory open.
-// Flush the staging file first, then commit its name with write-through.
 pub(super) fn publish(staging: &Path, destination: &Path, replace: bool) -> io::Result<()> {
     let absolute = std::path::absolute(staging)?;
     let parent = absolute
@@ -97,97 +288,6 @@ fn wide_leaf(canonical_parent: &Path, path: &Path) -> io::Result<Vec<u16>> {
     }
     wide.push(0);
     Ok(wide)
-}
-
-pub(super) fn directory_identity(path: &Path) -> Result<(u64, u64), AcceptanceError> {
-    let mut options = OpenOptions::new();
-    options
-        .read(true)
-        .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT);
-    let directory = options.open(path)?;
-    let info = winapi_util::file::information(&directory)?;
-    let attributes = info.file_attributes();
-    if attributes & FILE_ATTRIBUTE_DIRECTORY == 0 || attributes & FILE_ATTRIBUTE_REPARSE_POINT != 0
-    {
-        return Err(invalid(
-            "sidecar parent must be a directory without reparse points",
-        ));
-    }
-    Ok((info.volume_serial_number(), info.file_index()))
-}
-
-pub(super) fn verify_directory(path: &Path, expected: (u64, u64)) -> Result<(), AcceptanceError> {
-    if directory_identity(path)? != expected {
-        return Err(invalid("sidecar parent changed during durable publication"));
-    }
-    Ok(())
-}
-
-#[derive(Debug, Eq, PartialEq)]
-pub(super) struct FileSnapshot {
-    attributes: u64,
-    creation_time: Option<u64>,
-    file_index: u64,
-    last_write_time: Option<u64>,
-    number_of_links: u64,
-    size: u64,
-    volume_serial_number: u64,
-}
-
-impl FileSnapshot {
-    pub(super) fn capture(file: &File, label: &str) -> Result<Self, AcceptanceError> {
-        // The safe wrapper queries GetFileInformationByHandle on this exact
-        // borrowed handle; a separate pathname lookup cannot validate its links.
-        let information = winapi_util::file::information(file)?;
-        let attributes = information.file_attributes();
-        if attributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
-            return Err(invalid(format!(
-                "{label} must be a regular file without reparse points"
-            )));
-        }
-        if information.number_of_links() != 1 {
-            return Err(invalid(format!("{label} must have exactly one hard link")));
-        }
-        Ok(Self {
-            attributes,
-            creation_time: information.creation_time(),
-            file_index: information.file_index(),
-            last_write_time: information.last_write_time(),
-            number_of_links: information.number_of_links(),
-            size: information.file_size(),
-            volume_serial_number: information.volume_serial_number(),
-        })
-    }
-}
-
-pub(super) fn verify_unchanged(
-    file: &File,
-    path: &Path,
-    before: &FileSnapshot,
-    label: &str,
-) -> Result<(), AcceptanceError> {
-    let after_handle = FileSnapshot::capture(file, label)?;
-    let current_path = open_without_following(path)?;
-    let after_path = FileSnapshot::capture(&current_path, label)?;
-    if before != &after_handle || before != &after_path {
-        return Err(invalid(format!(
-            "{label} handle or path changed during verification"
-        )));
-    }
-    Ok(())
-}
-
-pub(super) fn verify_path(path: &Path, label: &str) -> Result<(), AcceptanceError> {
-    let file = open_without_following(path)?;
-    let before = FileSnapshot::capture(&file, label)?;
-    verify_unchanged(&file, path, &before, label)
-}
-
-fn open_without_following(path: &Path) -> Result<File, AcceptanceError> {
-    let mut options = OpenOptions::new();
-    options.read(true);
-    configure_open(&mut options);
-    Ok(options.open(path)?)
 }
 
 #[cfg(test)]

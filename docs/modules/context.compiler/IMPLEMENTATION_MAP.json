@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "86b3f716a8158085e982f88b02a9b949c3b18541",
-    "tree": "5999d012c9092f1408b1dbf7623101549fba8a77"
+    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
+    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "context.compiler",
@@ -33,7 +33,8 @@
       "sourcePathExists": true,
       "designOperation": "compile",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "331d2471564e7f3959f1a02e92140d52deb2d82e"
     },
     {
       "operation": "compile_with_requirements",
@@ -47,7 +48,8 @@
       "sourcePathExists": true,
       "designOperation": "compile_with_requirements",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "33f723317f83feec2b6e8be8c45d058f58288a7e"
     },
     {
       "operation": "compile_candidate_bound",
@@ -61,7 +63,8 @@
       "sourcePathExists": true,
       "designOperation": "compile_candidate_bound",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "52efe73b0da51c5cbb054e8cdcfe3e59e4b08ba6"
     },
     {
       "operation": "verify_admission_snapshot_v2",
@@ -75,7 +78,8 @@
       "sourcePathExists": true,
       "designOperation": "revalidate_attachment",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "fb02168eef351980e4845a5e9e3283adc36a2769"
     },
     {
       "operation": "verify_admission_snapshot_successor_v2",
@@ -89,7 +93,8 @@
       "sourcePathExists": true,
       "designOperation": "revalidate_attachment",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "fb02168eef351980e4845a5e9e3283adc36a2769"
     },
     {
       "operation": "verify_admission_v2",
@@ -103,7 +108,8 @@
       "sourcePathExists": true,
       "designOperation": "compile_context",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "fb02168eef351980e4845a5e9e3283adc36a2769"
     },
     {
       "operation": "compile_v2",
@@ -117,7 +123,8 @@
       "sourcePathExists": true,
       "designOperation": "compile_context",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "fb02168eef351980e4845a5e9e3283adc36a2769"
     },
     {
       "operation": "record_serialization",
@@ -131,7 +138,8 @@
       "sourcePathExists": true,
       "designOperation": "compile_context",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "fb02168eef351980e4845a5e9e3283adc36a2769"
     },
     {
       "operation": "build_attachment",
@@ -145,7 +153,8 @@
       "sourcePathExists": true,
       "designOperation": "revalidate_attachment",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "fb02168eef351980e4845a5e9e3283adc36a2769"
     },
     {
       "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
@@ -159,7 +168,8 @@
       "delegatedCallees": [],
       "operation": "prepare_delivery_v2",
       "nativeSymbol": "prepare_delivery_v2",
-      "designOperation": "revalidate_attachment"
+      "designOperation": "revalidate_attachment",
+      "sourceBlob": "fb02168eef351980e4845a5e9e3283adc36a2769"
     },
     {
       "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
@@ -173,7 +183,8 @@
       "delegatedCallees": [],
       "operation": "observe_delivery",
       "nativeSymbol": "observe_delivery",
-      "designOperation": "compile_context"
+      "designOperation": "compile_context",
+      "sourceBlob": "fb02168eef351980e4845a5e9e3283adc36a2769"
     },
     {
       "operation": "wire_v2_compatibility_receipt",
@@ -187,7 +198,8 @@
       "sourcePathExists": true,
       "designOperation": "compile_context",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "d31253432fd7f378d8015651d73a2d82c547291e"
     }
   ],
   "repositoryControlledGaps": [
@@ -217,19 +229,24 @@
   "sourceBaseMode": "module_local_strict",
   "productCallers": [
     {
-      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_owner_ports.rs",
       "nativeSymbol": "compile_context",
-      "state": "compiled_legacy_owner_adapter_not_verified_v2_ingress"
+      "state": "compiled_legacy_owner_adapter_not_verified_v2_ingress",
+      "blobSha": "6dbf854897ca14129ca59f6a10776adad8b33322"
     }
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/hepta-agentd/src/intelligence_owner_ports.rs",
+      "object": "6dbf854897ca14129ca59f6a10776adad8b33322"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
-      "object": "9da7daca31e12890781a09904d9c015b8f9b7cec"
+      "object": "1eb7cb7d66788e9b8ca9c4a10b1a11017be5a89c"
     },
     {
       "path": "codex-rs/hepta-context-compiler",
-      "object": "b0846ca16315bd5727a7913f1718173afa9bac21"
+      "object": "eb34e8a20af7b28f472aa449bcea1528fd051107"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/candidate_bound.rs",
@@ -237,15 +254,15 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/candidate_bound_tests.rs",
-      "object": "c4381382230d4504f6bf7ad09599ab1ab4fce745"
+      "object": "28c5a29b1dd4108c3570c3189a8a414ae5728795"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/lib.rs",
-      "object": "e9a046f93b4eb987ccca3c192c186205f088697a"
+      "object": "331d2471564e7f3959f1a02e92140d52deb2d82e"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/lib_tests.rs",
-      "object": "4824156f08aed4340193dab377f405cc24c11652"
+      "object": "c9350dda2d75a4937fd77b1310cfaa2edafa8c59"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/requirements.rs",
@@ -257,11 +274,11 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/v2.rs",
-      "object": "e47d9c98df94b05ca1fd179a019cc420774ac961"
+      "object": "fb02168eef351980e4845a5e9e3283adc36a2769"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/v2_tests.rs",
-      "object": "dae9b8bc25e699a25e01cb487db0ae6f15382d00"
+      "object": "d8f7712f641ec944545be5f4061d28173288a8c0"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/wire.rs",
@@ -269,11 +286,34 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
-      "object": "923c0b2fb9fdced8baf0b18505fbf2eeffc68f9d"
+      "object": "cface04709c5dee4f6cba410e137d4df3c1c46d6"
     },
     {
       "path": "docs/modules/context.compiler/TECHNICAL.md",
-      "object": "bba347eebcdf9a9e93afaf5ae26798dee368bd0e"
+      "object": "958ccf337e0b5df3b29b8b9d5d8fdaec5cae4ed9"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "d4edc480f540134ccc33adf12c94f2c05ba64687",
+    "tree": "889124aab7354db783ea94a099fac2764399e0c9"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/src/intelligence_product.rs",
+    "codex-rs/hepta-context-compiler",
+    "codex-rs/hepta-context-compiler/src/candidate_bound.rs",
+    "codex-rs/hepta-context-compiler/src/candidate_bound_tests.rs",
+    "codex-rs/hepta-context-compiler/src/lib.rs",
+    "codex-rs/hepta-context-compiler/src/lib_tests.rs",
+    "codex-rs/hepta-context-compiler/src/requirements.rs",
+    "codex-rs/hepta-context-compiler/src/requirements_tests.rs",
+    "codex-rs/hepta-context-compiler/src/v2.rs",
+    "codex-rs/hepta-context-compiler/src/v2_tests.rs",
+    "codex-rs/hepta-context-compiler/src/wire.rs",
+    "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+    "docs/modules/context.compiler/TECHNICAL.md"
   ]
 }

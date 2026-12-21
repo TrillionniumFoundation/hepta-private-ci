@@ -28,6 +28,7 @@ pub(super) fn combined_bytes(
 }
 
 impl DurableInferenceControl {
+    #[cfg(test)]
     pub(super) fn append(&mut self, encoded: &str) -> Result<(), Error> {
         self.append_with_optional_budgets(
             encoded,

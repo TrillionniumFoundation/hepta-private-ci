@@ -6,6 +6,8 @@ use crate::AgentdNotesPreviousRecoveryLaunch;
 use crate::notes_recovery_process::ProcessRecoveryChannel;
 use codex_hepta_memory::NotesRecoveryChannel;
 use pretty_assertions::assert_eq;
+use std::io::BufRead;
+use std::io::BufReader;
 use std::os::fd::FromRawFd;
 use std::path::Path;
 
@@ -266,7 +268,7 @@ async fn run_original_owner_checkpoint_recovery(
     old_session.instance = Some(old.session_instance.clone());
     let (host, _) = operations.attach(Arc::new(host)).await?;
     stage("original_dispatcher_attached");
-    let old_first_frame = old_session.wait_for_notes_layout(&old)?;
+    let old_first_frame = old_session.wait_for_notes_layout(&old).await?;
     stage("old_notes_first_frame");
     let app_pidfd = retained_app_pidfd(&old_session, &old)?;
     let operation_id = "notes-real-crash-original-owner";
@@ -373,7 +375,7 @@ async fn run_original_owner_checkpoint_recovery(
         .attach_notes_from_session_with_observer(bootstrap, final_use, issuer.clone())
         .await?;
     current_session.instance = Some(current.session_instance.clone());
-    let current_first_frame = current_session.wait_for_notes_layout(&current)?;
+    let current_first_frame = current_session.wait_for_notes_layout(&current).await?;
     stage("current_notes_first_frame");
     assert_ne!(old, current);
     let current_document = document_path(&state, &current);
@@ -538,6 +540,6 @@ async fn run_original_owner_checkpoint_recovery(
     drop(host);
     drop(traffic);
     drop(process);
-    current_session.cancel_notes()?;
+    current_session.cancel_notes().await?;
     Ok(())
 }

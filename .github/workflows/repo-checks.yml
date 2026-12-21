@@ -108,7 +108,12 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         working-directory: ${{ runner.temp }}
-        run: git config --global core.longpaths true
+        run: |
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git config --get --bool core.longpaths) -ne "true") {
+            throw "Git long paths were not enabled"
+          }
 
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2

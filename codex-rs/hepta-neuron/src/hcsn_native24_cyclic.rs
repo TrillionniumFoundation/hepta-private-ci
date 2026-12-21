@@ -118,7 +118,7 @@ impl HcsnNative24CyclicV1 {
         for (slot, chunk) in weights
             .iter_mut()
             .flatten()
-            .zip(bytes[200..].chunks_exact(8))
+            .zip(bytes[200..].as_chunks::<8>().0.iter())
         {
             let mut bits = [0; 8];
             bits.copy_from_slice(chunk);

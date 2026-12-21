@@ -67,7 +67,7 @@ impl AgentdState {
             {
                 return Err(invalid("durable objective is not a compiled read context"));
             }
-            self.require_current_run_start(record)?;
+            self.require_current_policy_run_start(record)?;
             let before = self
                 .runs
                 .lock()
@@ -76,7 +76,7 @@ impl AgentdState {
                 .ok_or_else(|| invalid("objective run is not admitted"))?;
             // Never refresh Fleet while holding runs: draining refresh takes
             // that lock too. Re-observe lifecycle after the authority refresh.
-            let now_ms = self.require_current_run_start(record)?;
+            let now_ms = self.require_current_policy_run_start(record)?;
             let runs = self.runs.lock().map_err(poisoned_state)?;
             if runs.run_observation(run_id.as_str()).as_ref() != Some(&before) {
                 return Err(invalid("objective run changed during current read"));

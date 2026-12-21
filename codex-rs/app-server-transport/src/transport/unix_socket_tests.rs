@@ -4,12 +4,16 @@ use super::TransportEvent;
 use super::acquire_app_server_startup_lock;
 use super::app_server_control_socket_path;
 use super::start_control_socket_acceptor;
+#[cfg(unix)]
 use codex_app_server_protocol::JSONRPCMessage;
+#[cfg(unix)]
 use codex_app_server_protocol::JSONRPCNotification;
 use codex_core::config::find_codex_home;
 use codex_uds::UnixStream;
 use codex_utils_absolute_path::AbsolutePathBuf;
+#[cfg(unix)]
 use futures::SinkExt;
+#[cfg(unix)]
 use futures::StreamExt;
 use pretty_assertions::assert_eq;
 use std::io::Result as IoResult;
@@ -18,7 +22,9 @@ use tokio::sync::mpsc;
 use tokio::time::Duration;
 use tokio::time::timeout;
 use tokio_tungstenite::client_async;
+#[cfg(unix)]
 use tokio_tungstenite::tungstenite::Bytes;
+#[cfg(unix)]
 use tokio_tungstenite::tungstenite::Message as WebSocketMessage;
 use tokio_util::sync::CancellationToken;
 
@@ -53,6 +59,7 @@ fn listen_unix_socket_accepts_relative_custom_path() {
     );
 }
 
+#[cfg(unix)]
 #[tokio::test]
 async fn control_socket_acceptor_upgrades_and_forwards_websocket_text_messages_and_pings() {
     let temp_dir = tempfile::TempDir::new().expect("temp dir");
@@ -134,6 +141,46 @@ async fn control_socket_acceptor_upgrades_and_forwards_websocket_text_messages_a
         TransportEvent::ConnectionClosed {
             connection_id: closed_connection_id,
         } if closed_connection_id == connection_id
+    ));
+
+    shutdown_token.cancel();
+    accept_handle.await.expect("acceptor should join");
+    assert_socket_path_removed(socket_path.as_path());
+}
+
+#[cfg(windows)]
+#[tokio::test]
+async fn control_socket_acceptor_rejects_windows_peers_without_identity_before_websocket_upgrade() {
+    let temp_dir = tempfile::TempDir::new().expect("temp dir");
+    let socket_path = test_socket_path(temp_dir.path());
+    let (transport_event_tx, mut transport_event_rx) =
+        mpsc::channel::<TransportEvent>(CHANNEL_CAPACITY);
+    let shutdown_token = CancellationToken::new();
+    let accept_handle = start_control_socket_acceptor(
+        socket_path.clone(),
+        transport_event_tx,
+        shutdown_token.clone(),
+    )
+    .await
+    .expect("control socket acceptor should start");
+
+    let stream = connect_to_socket(socket_path.as_path())
+        .await
+        .expect("client should connect");
+    let identity_error = stream
+        .ensure_current_user_peer()
+        .expect_err("Windows AF_UNIX must not claim an unverifiable peer identity");
+    assert_eq!(identity_error.kind(), std::io::ErrorKind::Unsupported);
+    let upgrade = timeout(
+        Duration::from_secs(1),
+        client_async("ws://localhost/rpc", stream),
+    )
+    .await
+    .expect("an unverifiable peer should be rejected without waiting for an upgrade");
+    assert!(upgrade.is_err(), "an unauthenticated peer must not upgrade");
+    assert!(matches!(
+        transport_event_rx.try_recv(),
+        Err(mpsc::error::TryRecvError::Empty)
     ));
 
     shutdown_token.cancel();

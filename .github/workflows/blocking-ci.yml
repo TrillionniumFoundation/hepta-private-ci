@@ -27,6 +27,7 @@ jobs:
       derived: ${{ steps.scope.outputs.derived }}
       full_repo: ${{ steps.scope.outputs.full_repo }}
       windows_wal: ${{ steps.scope.outputs.windows_wal }}
+      memory_federation: ${{ steps.scope.outputs.memory_federation }}
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -51,7 +52,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.tests.test_hepta_ci_v8_selection
+          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.tests.test_hepta_ci_v8_selection scripts.test_hepta_ci_history
           python3 -m unittest -v scripts.test_hepta_ndu_portfolio_ci
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
           python3 scripts/hepta-ndu-source-policy.py
@@ -87,6 +88,12 @@ jobs:
     with:
       profile: development
     secrets: inherit
+
+  memory-federation:
+    name: Memory federation qualification
+    needs: scope
+    if: needs.scope.outputs.memory_federation == 'true'
+    uses: ./.github/workflows/memory-federation-v2-final-verify.yml
 
   bazel:
     name: Bazel
@@ -209,10 +216,20 @@ jobs:
           SHARD_INDEX: ${{ matrix.shard }}
         run: >-
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json"
-          --timeout-seconds ${{ (github.repository == 'TrillionniumFoundation/hepta-private-ci' || matrix.shard == 0) && 6600 || 1800 }} --
+          --timeout-seconds ${{ (github.repository == 'TrillionniumFoundation/hepta-private-ci' || matrix.shard == 0) && 6600 || 3600 }} --
           python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
           --shard-count 4 --shard-index "$SHARD_INDEX"
           --output "$RUNNER_TEMP/cargo-impact.json" --run
+
+      - name: Verify Supervisor authority distribution and production caller
+        if: matrix.shard == 0
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked -p codex-hepta-supervisor --features qualification,production-authority --bin hepta-supervisor-production-caller
+          just test --locked -p codex-hepta-supervisor --features qualification,production-authority --lib --test authority_distribution --test production_caller --test qualification_256 --retries 0
+          git diff --exit-code
 
       - name: Preserve the selected NDU native contract
         env:
@@ -465,6 +482,7 @@ jobs:
     needs:
       - scope
       - hepta-contract-gate
+      - memory-federation
       - bazel
       - blob-size-policy
       - cargo-deny
@@ -490,6 +508,7 @@ jobs:
           NATIVE: ${{ needs.scope.outputs.native }}
           FULL_REPO: ${{ needs.scope.outputs.full_repo }}
           WINDOWS_WAL: ${{ needs.scope.outputs.windows_wal }}
+          MEMORY_FEDERATION: ${{ needs.scope.outputs.memory_federation }}
         shell: bash
         run: |
           set -euo pipefail

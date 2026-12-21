@@ -1,7 +1,35 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_library")
 load("//:defs.bzl", "codex_rust_crate")
+
+_FLEET_COMPILE_DATA = [
+    "//:docs/modules/MODULES.json",
+    "src/durable_execution_schema.sql",
+    "src/durable_schema.sql",
+]
 
 codex_rust_crate(
     name = "hepta-fleet",
-    compile_data = ["//:docs/modules/MODULES.json"],
+    compile_data = _FLEET_COMPILE_DATA,
     crate_name = "codex_hepta_fleet",
+    # Keep the production library's empty feature set; compile the original
+    # durable SQLite suite through the macro's separate test-only library.
+    unit_test_features = ["durable-store"],
+)
+
+# Explicit feature-enabled production API for deliberate durable consumers.
+# The default Fleet target and its existing leased binary keep their v1 APIs.
+rust_library(
+    name = "hepta-fleet-durable-lib",
+    srcs = glob(
+        ["src/**/*.rs"],
+        exclude = ["src/bin/**/*.rs"],
+    ),
+    compile_data = _FLEET_COMPILE_DATA,
+    crate_features = ["durable-store"],
+    crate_name = "codex_hepta_fleet",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    visibility = ["//visibility:public"],
+    deps = all_crate_deps(),
 )

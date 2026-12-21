@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "86b3f716a8158085e982f88b02a9b949c3b18541",
-    "tree": "5999d012c9092f1408b1dbf7623101549fba8a77"
+    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
   },
   "laneId": "LANE-A-FOUNDATION",
   "module": "kernel.evidence",
@@ -34,7 +34,8 @@
       "sourcePathExists": true,
       "designOperation": "append_receipt",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "d898c5d839bee67bdcb221635f8a9c2694a1d820"
     },
     {
       "operation": "query_claim",
@@ -49,7 +50,8 @@
       "sourcePathExists": true,
       "designOperation": "query_claim",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "d898c5d839bee67bdcb221635f8a9c2694a1d820"
     },
     {
       "operation": "verify_chain",
@@ -64,7 +66,8 @@
       "sourcePathExists": true,
       "designOperation": "verify_chain",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "d898c5d839bee67bdcb221635f8a9c2694a1d820"
     },
     {
       "operation": "recovery_snapshot",
@@ -85,7 +88,8 @@
           "role": "product_restore_verifier",
           "path": "codex-rs/hepta-agentd/src/evidence_frontier.rs"
         }
-      ]
+      ],
+      "sourceBlob": "f49f75782c4733354db709157d6fbe5c8a18452c"
     },
     {
       "operation": "append_provider_effect_intent",
@@ -99,7 +103,8 @@
       "sourcePathExists": true,
       "designOperation": "append_provider_effect_intent",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "45b1794ee80a8e4b1067b7b8fd86cb2f2d08c241"
     },
     {
       "operation": "reconcile_provider_effect_lookup",
@@ -113,7 +118,8 @@
       "sourcePathExists": true,
       "designOperation": "reconcile_provider_effect_lookup",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "45b1794ee80a8e4b1067b7b8fd86cb2f2d08c241"
     }
   ],
   "repositoryControlledGaps": [
@@ -155,15 +161,15 @@
     },
     {
       "path": "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs",
-      "object": "20e30718f6ec5e4d05bd23966cb9636583d82d83"
+      "object": "9f01a7ba6375e8e14b9b99bf844d1062434baeba"
     },
     {
       "path": "codex-rs/hepta-evidence",
-      "object": "5767948bbe4375263843222e61efa1217fd8eef7"
+      "object": "d7b9833275af07afb6653956b7838af615b643cf"
     },
     {
       "path": "codex-rs/hepta-evidence/src/provider_effect_store.rs",
-      "object": "e0c0278f45f86f73692ee7ad8d661741d77373d2"
+      "object": "45b1794ee80a8e4b1067b7b8fd86cb2f2d08c241"
     },
     {
       "path": "codex-rs/hepta-evidence/src/provider_effect_tests.rs",
@@ -171,11 +177,11 @@
     },
     {
       "path": "codex-rs/hepta-evidence/src/qualification.rs",
-      "object": "e448a6388f5fa04ad87bf2c4a7046f7bdbddb391"
+      "object": "d898c5d839bee67bdcb221635f8a9c2694a1d820"
     },
     {
       "path": "codex-rs/hepta-evidence/src/qualification_tests.rs",
-      "object": "fbf034b15c0dfdc2033dbbd623f69a6581545534"
+      "object": "55c82ffb0d34e83fbd3d36576163f4cdc72e73e9"
     },
     {
       "path": "codex-rs/hepta-evidence/src/recovery_frontier.rs",
@@ -185,5 +191,25 @@
       "path": "docs/modules/kernel.evidence/TECHNICAL.md",
       "object": "9e6543e32181d385de16565949449dd026b4343e"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+    "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/src/evidence_frontier.rs",
+    "codex-rs/hepta-agentd/src/evidence_host.rs",
+    "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs",
+    "codex-rs/hepta-evidence",
+    "codex-rs/hepta-evidence/src/provider_effect_store.rs",
+    "codex-rs/hepta-evidence/src/provider_effect_tests.rs",
+    "codex-rs/hepta-evidence/src/qualification.rs",
+    "codex-rs/hepta-evidence/src/qualification_tests.rs",
+    "codex-rs/hepta-evidence/src/recovery_frontier.rs",
+    "docs/modules/kernel.evidence/TECHNICAL.md"
   ]
 }

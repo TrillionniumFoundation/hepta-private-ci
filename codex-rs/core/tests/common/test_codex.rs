@@ -25,11 +25,13 @@ use codex_core::config::Config;
 use codex_core::resolve_installation_id;
 use codex_core::shell::Shell;
 use codex_core::shell::get_shell_by_model_provided_path;
+use codex_core::test_support::FirstPartyTestTransport;
 use codex_core::thread_store_from_config;
 use codex_exec_server::CreateDirectoryOptions;
 use codex_exec_server::ExecutorFileSystem;
 use codex_exec_server::RemoveOptions;
 use codex_extension_api::ExtensionRegistry;
+use codex_extension_api::ExtensionRegistryBuilder;
 use codex_extension_api::LoadUserInstructionsFuture;
 use codex_extension_api::UserInstructionsProvider;
 use codex_extension_api::empty_extension_registry;
@@ -37,6 +39,7 @@ use codex_features::Feature;
 use codex_home::CodexHomeUserInstructionsProvider;
 use codex_login::CodexAuth;
 use codex_model_provider_info::ModelProviderInfo;
+use codex_model_provider_info::OPENAI_API_BASE_URL;
 use codex_model_provider_info::built_in_model_providers;
 use codex_models_manager::bundled_models_response;
 use codex_models_manager::manager::SharedModelsManager;
@@ -87,6 +90,7 @@ use wiremock::matchers::path_regex;
 
 type ConfigMutator = dyn FnOnce(&mut Config) + Send;
 type PreBuildHook = dyn FnOnce(&Path) + Send + 'static;
+type ThreadStoreWrapper = dyn Fn(Arc<dyn ThreadStore>) -> Arc<dyn ThreadStore> + Send + Sync;
 type WorkspaceSetup = dyn FnOnce(AbsolutePathBuf, Arc<dyn ExecutorFileSystem>) -> BoxFuture<'static, Result<()>>
     + Send;
 const TEST_MODEL_WITH_EXPERIMENTAL_TOOLS: &str = "test-gpt-5.1-codex";
@@ -285,6 +289,56 @@ pub async fn test_env() -> Result<TestEnv> {
     }
 }
 
+// Command hooks run on the host, even when model tools use the Docker executor.
+// Give those explicit fixtures one cwd spelling backed by two owned directories;
+// no host files are mounted into or copied to the remote workspace.
+async fn test_env_with_host_command_hook_cwd() -> Result<TestEnv> {
+    let TestEnvironment::Docker { container_name } = test_environment() else {
+        return test_env().await;
+    };
+    let mut environment =
+        TestEnv::local_with_exec_server_url(Some(remote_exec_server_url()?)).await?;
+    let cwd_uri = environment.selection.cwd.clone();
+    anyhow::ensure!(
+        cwd_uri.infer_path_convention() == Some(PathConvention::Posix),
+        "Docker command-hook fixtures require a host POSIX cwd"
+    );
+    let parent = cwd_uri
+        .parent()
+        .context("temporary hook cwd has a parent")?;
+    let file_system = environment.environment.get_filesystem();
+    file_system
+        .create_directory(
+            &parent,
+            CreateDirectoryOptions {
+                recursive: true,
+                follow_symlinks: true,
+            },
+            /*sandbox*/ None,
+        )
+        .await?;
+    // Claim only the fresh random leaf. An existing remote leaf is a setup error.
+    file_system
+        .create_directory(
+            &cwd_uri,
+            CreateDirectoryOptions {
+                recursive: false,
+                follow_symlinks: false,
+            },
+            /*sandbox*/ None,
+        )
+        .await?;
+    environment._remote_workspace = Some(Arc::new(RemoteTestWorkspace {
+        container: container_name,
+        cwd: environment.cwd.clone(),
+    }));
+    assert_eq!(
+        environment.selection.environment_id,
+        codex_exec_server::REMOTE_ENVIRONMENT_ID
+    );
+    Ok(environment)
+}
+
 fn remote_exec_server_url() -> Result<String> {
     let listen_url = std::env::var(REMOTE_EXEC_SERVER_URL_ENV_VAR).with_context(|| {
         format!("{REMOTE_EXEC_SERVER_URL_ENV_VAR} must be set for remote tests")
@@ -352,6 +406,9 @@ pub struct TestCodexBuilder {
     code_mode_host_program: Option<PathBuf>,
     history_mode: Option<ThreadHistoryMode>,
     models_manager: Option<SharedModelsManager>,
+    first_party_http_fixture: Option<Arc<FirstPartyTestTransport>>,
+    host_command_hook_cwd: bool,
+    thread_store_wrapper: Option<Box<ThreadStoreWrapper>>,
 }
 
 struct ResumeTestThread {
@@ -360,11 +417,28 @@ struct ResumeTestThread {
 }
 
 impl TestCodexBuilder {
+    pub(crate) fn with_first_party_http_fixture(
+        mut self,
+        fixture: Arc<FirstPartyTestTransport>,
+    ) -> Self {
+        self.first_party_http_fixture = Some(fixture);
+        self
+    }
+
     pub fn with_config<T>(mut self, mutator: T) -> Self
     where
         T: FnOnce(&mut Config) + Send + 'static,
     {
         self.config_mutators.push(Box::new(mutator));
+        self
+    }
+
+    /// Keep the automatically selected executor while providing a real host cwd for hooks.
+    ///
+    /// Docker receives its own directory at the retained host TempDir's path. Files remain in
+    /// their original execution domains; local and Wine fixtures keep their existing setup.
+    pub fn with_host_command_hook_cwd(mut self) -> Self {
+        self.host_command_hook_cwd = true;
         self
     }
 
@@ -383,6 +457,15 @@ impl TestCodexBuilder {
         self.with_config(move |config| {
             config.model = Some(new_model);
         })
+    }
+
+    /// Wraps the configured store while retaining its real persistence implementation.
+    pub fn with_thread_store_wrapper<F>(mut self, wrapper: F) -> Self
+    where
+        F: Fn(Arc<dyn ThreadStore>) -> Arc<dyn ThreadStore> + Send + Sync + 'static,
+    {
+        self.thread_store_wrapper = Some(Box::new(wrapper));
+        self
     }
 
     pub fn with_history_mode(mut self, history_mode: ThreadHistoryMode) -> Self {
@@ -518,7 +601,11 @@ impl TestCodexBuilder {
             None => Arc::new(TempDir::new()?),
         };
         let base_url = format!("{}/v1", server.uri());
-        let test_env = test_env().await?;
+        let test_env = if self.host_command_hook_cwd {
+            test_env_with_host_command_hook_cwd().await?
+        } else {
+            test_env().await?
+        };
         Box::pin(self.build_with_home_and_base_url(
             base_url, home, /*resume_from*/ None, test_env,
             /*include_local_environment*/ false,
@@ -535,7 +622,11 @@ impl TestCodexBuilder {
             None => Arc::new(TempDir::new()?),
         };
         let base_url = format!("{}/v1", server.uri());
-        let test_env = test_env().await?;
+        let test_env = if self.host_command_hook_cwd {
+            test_env_with_host_command_hook_cwd().await?
+        } else {
+            test_env().await?
+        };
         Box::pin(self.build_with_home_and_base_url(
             base_url, home, /*resume_from*/ None, test_env,
             /*include_local_environment*/ true,
@@ -717,6 +808,10 @@ impl TestCodexBuilder {
         let auth = self.auth.clone();
         let state_db = codex_core::init_state_db(&config).await;
         let thread_store = thread_store_from_config(&config, state_db.clone());
+        let thread_store = match &self.thread_store_wrapper {
+            Some(wrapper) => wrapper(thread_store),
+            None => thread_store,
+        };
         let installation_id = resolve_installation_id(&config.codex_home).await?;
         let user_instructions_provider =
             self.user_instructions_provider.clone().unwrap_or_else(|| {
@@ -732,6 +827,13 @@ impl TestCodexBuilder {
             .models_manager
             .clone()
             .unwrap_or_else(|| codex_core::build_models_manager(&config, auth_manager.clone()));
+        let extensions = if let Some(fixture) = &self.first_party_http_fixture {
+            let mut builder = ExtensionRegistryBuilder::from_registry(self.extensions.as_ref());
+            builder.thread_lifecycle_contributor(fixture.clone());
+            Arc::new(builder.build())
+        } else {
+            Arc::clone(&self.extensions)
+        };
         let thread_manager = ThreadManager::new(
             &config,
             auth_manager.clone(),
@@ -739,7 +841,7 @@ impl TestCodexBuilder {
             codex_core::CodexAppsToolsCache::default(),
             SessionSource::Exec,
             Arc::clone(&environment_manager),
-            Arc::clone(&self.extensions),
+            extensions,
             user_instructions_provider,
             /*analytics_events_client*/ None,
             Arc::clone(&thread_store),
@@ -900,6 +1002,12 @@ impl TestCodexBuilder {
         config.model = Some("gpt-5.5".to_string());
         config.cwd = cwd_override;
         config.model_provider = model_provider;
+        if self.first_party_http_fixture.is_some() {
+            config.model_provider.base_url = Some(OPENAI_API_BASE_URL.to_string());
+            config.model_provider.supports_websockets = false;
+            config.model_catalog = Some(bundled_models_response()?);
+            config.features.enable(Feature::ContentItemKinds)?;
+        }
         if let Ok(path) = codex_utils_cargo_bin::cargo_bin("codex") {
             config.codex_self_exe = Some(path);
         } else if let Ok(path) = codex_utils_cargo_bin::cargo_bin("codex-exec") {
@@ -1054,17 +1162,18 @@ impl TestCodex {
             .await
     }
 
+    /// Submits a text turn while changing only the requested service tier.
     pub async fn submit_turn_with_service_tier(
         &self,
         prompt: &str,
         service_tier: Option<&str>,
     ) -> Result<()> {
-        self.submit_turn_with_permission_profile_context(
+        self.submit_turn_with_thread_settings(
             prompt,
-            AskForApproval::Never,
-            PermissionProfile::Disabled,
-            Some(service_tier.map(str::to_string)),
-            /*environments*/ None,
+            ThreadSettingsOverrides {
+                service_tier: Some(service_tier.map(str::to_string)),
+                ..Default::default()
+            },
         )
         .await
     }
@@ -1152,28 +1261,40 @@ impl TestCodex {
         let turn_environment_selections = environments.map(|environments| {
             TurnEnvironmentSelections::new(self.config.cwd.clone(), environments)
         });
+        self.submit_turn_with_thread_settings(
+            prompt,
+            ThreadSettingsOverrides {
+                environments: turn_environment_selections,
+                approval_policy: Some(approval_policy),
+                sandbox_policy: Some(sandbox_policy),
+                permission_profile,
+                service_tier,
+                collaboration_mode: Some(CollaborationMode {
+                    mode: ModeKind::Default,
+                    settings: Settings {
+                        model: session_model,
+                        reasoning_effort: None,
+                        developer_instructions: None,
+                    },
+                }),
+                ..Default::default()
+            },
+        )
+        .await
+    }
+
+    pub async fn submit_turn_with_thread_settings(
+        &self,
+        prompt: &str,
+        thread_settings: ThreadSettingsOverrides,
+    ) -> Result<()> {
         self.codex
             .start_or_steer_turn(
                 TurnInputRequest::user_input(vec![UserInput::Text {
                     text: prompt.into(),
                     text_elements: Vec::new(),
                 }])
-                .with_thread_settings(ThreadSettingsOverrides {
-                    environments: turn_environment_selections,
-                    approval_policy: Some(approval_policy),
-                    sandbox_policy: Some(sandbox_policy),
-                    permission_profile,
-                    service_tier,
-                    collaboration_mode: Some(CollaborationMode {
-                        mode: ModeKind::Default,
-                        settings: Settings {
-                            model: session_model,
-                            reasoning_effort: None,
-                            developer_instructions: None,
-                        },
-                    }),
-                    ..Default::default()
-                }),
+                .with_thread_settings(thread_settings),
             )
             .await?;
 
@@ -1449,6 +1570,9 @@ pub fn test_codex() -> TestCodexBuilder {
         code_mode_host_program: None,
         history_mode: None,
         models_manager: None,
+        first_party_http_fixture: None,
+        host_command_hook_cwd: false,
+        thread_store_wrapper: None,
     }
 }
 

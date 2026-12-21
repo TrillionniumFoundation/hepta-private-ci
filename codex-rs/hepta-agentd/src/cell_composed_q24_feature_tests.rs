@@ -252,7 +252,7 @@ fn q24_feature_original_pending_reopens_control_and_cell_without_native_reexecut
     let control_bytes = fs::read(root.path().join("control.journal"))?;
     let cell_bytes = fs::read(root.path().join("cell.journal"))?;
     let witness_bytes = fs::read(root.path().join("cell.witness"))?;
-    let mut cell = journal(root.path(), &definition, &input)?;
+    let cell = journal(root.path(), &definition, &input)?;
     assert_eq!(cell.pending_inference(&input.scope)?, Some(pending));
     let worker = CellQ24FeatureWorkerV1::new(Arc::clone(&model), &bundle, &definition)?;
     let mut control = ControlledNeuronFeaturePortV1::new(

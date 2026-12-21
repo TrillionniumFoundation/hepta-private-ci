@@ -544,6 +544,30 @@ impl AuthBusEffectPort<'_> {
             .await
     }
 
+    /// Claim an operation's first dispatch through the current owner guard.
+    pub async fn claim_dispatch_attempt(
+        &self,
+        reservation_id: &StableId,
+        expected_revision: u64,
+        dispatch_digest: Digest32,
+        time: TrustedTimeSample,
+    ) -> Result<QuotaReservation, AuthBusAuthorityError> {
+        self.owner
+            .mutate(|| {
+                let reservation_id = reservation_id.clone();
+                move |host| async move {
+                    host.claim_dispatch_attempt(
+                        &reservation_id,
+                        expected_revision,
+                        dispatch_digest,
+                        time,
+                    )
+                    .await
+                }
+            })
+            .await
+    }
+
     pub async fn mark_indeterminate(
         &self,
         reservation_id: &StableId,
@@ -665,6 +689,19 @@ impl AuthBusReadPort<'_> {
     ) -> Result<QuotaSnapshot, AuthBusAuthorityError> {
         self.owner.state.lease.assert_current()?;
         self.owner.state.host.quota_snapshot(quota_key).await
+    }
+
+    /// Read the original operation identity without reserving or dispatching.
+    pub async fn reservation_by_operation(
+        &self,
+        operation_id: &StableId,
+    ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
+        self.owner.state.lease.assert_current()?;
+        self.owner
+            .state
+            .host
+            .reservation_by_operation(operation_id)
+            .await
     }
 
     pub async fn reservation(

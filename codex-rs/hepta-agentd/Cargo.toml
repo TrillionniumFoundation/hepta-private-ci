@@ -18,6 +18,8 @@ default = ["production-cognitive-write"]
 production-cognitive-write = []
 # Adds an opt-in read-only response to the existing signed ObjectiveStart route.
 frozen-credit-preview = []
+# Explicit Linux desktop binding to an independently supplied original owner.
+desktop-objective-ui = ["dep:hepta-control-core"]
 # Adds the qualification-only turn-lifecycle witness seam on top of the real
 # product mutation profile. It never substitutes for production authority.
 qualification-cognitive-write = ["production-cognitive-write"]
@@ -65,6 +67,7 @@ codex-arg0 = { workspace = true }
 codex-config = { workspace = true }
 codex-features = { workspace = true }
 codex-history = { workspace = true }
+codex-hepta-agent-components = { workspace = true }
 codex-hepta-agent-protocol = { workspace = true }
 codex-hepta-automation = { workspace = true }
 codex-hepta-bellman-operator = { path = "../hepta-bellman-operator" }
@@ -105,6 +108,7 @@ codex-utils-cli = { workspace = true }
 codex-utils-home-dir = { workspace = true }
 codex-state = { workspace = true }
 ed25519-dalek = { workspace = true }
+getrandom = { version = "0.2.17" }
 http = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
@@ -131,10 +135,24 @@ rustix = { workspace = true, features = ["fs", "process"] }
 [target.'cfg(windows)'.dependencies]
 codex-utils-path = { workspace = true }
 winapi-util = { workspace = true }
+windows-sys = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+hepta-control-core = { path = "../../apps/hepta-control-ui/rust/core", optional = true }
 
 [dev-dependencies]
+codex-hepta-memory = { workspace = true, features = ["qualification-lease-clock"] }
+insta = { workspace = true }
+codex-hepta-operations = { workspace = true }
+codex-hepta-infer-core = { path = "../hepta-infer-core" }
 codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval", features = ["qualification-file-observation"] }
-codex-hepta-learning-ledger = { path = "../hepta-learning-ledger", features = ["qualification-legacy-write"] }
+codex-hepta-learning-ledger = { path = "../hepta-learning-ledger", features = ["qualification-legacy-write", "qualification-state-observation"] }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
 app_test_support = { workspace = true }
 codex-hepta-infer-worker-host = { path = "../hepta-infer-worker-host", default-features = false }

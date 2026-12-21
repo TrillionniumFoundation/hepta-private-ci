@@ -828,12 +828,46 @@ def main() -> None:
     if command is not None:
         environment = None
         if binary_plan:
+            preparation_failed = False
             try:
                 artifacts = runtime.build_binaries(
                     args.root / WORKSPACE, binary_plan, args.record_output
                 )
+            except BaseException as error:
+                preparation_failed = not isinstance(
+                    error, SystemExit
+                ) or error.code not in (None, 0)
+                raise
             finally:
-                git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+                try:
+                    git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+                except (OSError, subprocess.SubprocessError) as error:
+                    source_exit = (
+                        error.returncode
+                        if isinstance(error, subprocess.CalledProcessError)
+                        else 2
+                    )
+                    print(
+                        json.dumps(
+                            {
+                                "kind": "runtime_binary_source_check",
+                                "tested_sha": args.tested,
+                                "status": "failed",
+                                "source_unchanged": False if source_exit == 1 else None,
+                                "error_type": type(error).__name__,
+                                "preparation_failed": preparation_failed,
+                            },
+                            sort_keys=True,
+                        ),
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                    # The source gate still stops the suite. A secondary check
+                    # failure must not replace the original preparation failure.
+                    if not preparation_failed:
+                        raise SystemExit(
+                            source_exit if source_exit >= 0 else 128 - source_exit
+                        ) from error
             payload["runtime_binary_artifacts"] = artifacts
             git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
             text = json.dumps(payload, sort_keys=True) + "\n"

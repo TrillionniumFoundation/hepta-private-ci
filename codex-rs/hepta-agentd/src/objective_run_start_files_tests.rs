@@ -6,6 +6,8 @@ use std::os::unix::fs::PermissionsExt;
 use std::os::unix::fs::symlink;
 use std::path::PathBuf;
 
+use pretty_assertions::assert_eq;
+
 use super::RUN_START_DIRECTORY;
 use super::RUN_START_FILE;
 use super::open;
@@ -14,7 +16,7 @@ fn private_home() -> std::io::Result<(tempfile::TempDir, PathBuf)> {
     let temporary = tempfile::tempdir()?;
     let home = temporary.path().canonicalize()?.join("home");
     fs::create_dir(&home)?;
-    fs::set_permissions(&home, fs::Permissions::from_mode(0o700))?;
+    fs::set_permissions(&home, fs::Permissions::from_mode(/*mode*/ 0o700))?;
     Ok((temporary, home))
 }
 
@@ -26,7 +28,7 @@ fn directory_symlink_is_rejected_before_target_chmod() -> anyhow::Result<()> {
         .ok_or_else(|| anyhow::anyhow!("home parent"))?
         .join("outside");
     fs::create_dir(&outside)?;
-    fs::set_permissions(&outside, fs::Permissions::from_mode(0o750))?;
+    fs::set_permissions(&outside, fs::Permissions::from_mode(/*mode*/ 0o750))?;
     symlink(&outside, home.join(RUN_START_DIRECTORY))?;
 
     assert!(open(&home).is_err());
@@ -40,7 +42,7 @@ fn regular_file_cannot_become_the_run_start_directory() -> anyhow::Result<()> {
     let (_temporary, home) = private_home()?;
     let root = home.join(RUN_START_DIRECTORY);
     fs::write(&root, b"preserved")?;
-    fs::set_permissions(&root, fs::Permissions::from_mode(0o640))?;
+    fs::set_permissions(&root, fs::Permissions::from_mode(/*mode*/ 0o640))?;
 
     assert!(open(&home).is_err());
     assert_eq!(fs::read(&root)?, b"preserved");
@@ -60,7 +62,7 @@ fn journal_symlinks_are_rejected_without_touching_targets() -> anyhow::Result<()
             .join("outside.bin");
         if !dangling {
             fs::write(&outside, b"outside bytes")?;
-            fs::set_permissions(&outside, fs::Permissions::from_mode(0o640))?;
+            fs::set_permissions(&outside, fs::Permissions::from_mode(/*mode*/ 0o640))?;
         }
         symlink(&outside, root.join(RUN_START_FILE))?;
 
@@ -85,7 +87,7 @@ fn linked_regular_journal_is_rejected_without_modifying_its_alias() -> anyhow::R
         .ok_or_else(|| anyhow::anyhow!("home parent"))?
         .join("outside.bin");
     fs::write(&outside, b"outside bytes")?;
-    fs::set_permissions(&outside, fs::Permissions::from_mode(0o640))?;
+    fs::set_permissions(&outside, fs::Permissions::from_mode(/*mode*/ 0o640))?;
     fs::hard_link(&outside, root.join(RUN_START_FILE))?;
 
     assert!(open(&home).is_err());
@@ -122,7 +124,7 @@ fn existing_regular_journal_keeps_its_bytes_mode_and_identity() -> anyhow::Resul
     fs::create_dir(&root)?;
     let journal = root.join(RUN_START_FILE);
     fs::write(&journal, b"existing journal")?;
-    fs::set_permissions(&journal, fs::Permissions::from_mode(0o640))?;
+    fs::set_permissions(&journal, fs::Permissions::from_mode(/*mode*/ 0o640))?;
     let before = fs::metadata(&journal)?;
 
     let mut files = open(&home)?;

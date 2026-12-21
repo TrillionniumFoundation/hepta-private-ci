@@ -42,6 +42,7 @@ use super::secret_like;
 use crate::extension::HeptaMemoryThreadState;
 use crate::framing::digest_many;
 use crate::framing::path_identity_bytes;
+use crate::framing::registered_workspace_path;
 use crate::framing::workspace_digest;
 
 #[path = "combined_digest_table.rs"]
@@ -241,9 +242,11 @@ impl FederatedCognitiveExtension {
             return None;
         }
         let prepared = input.turn_store.get::<PreparedFederatedAttachment>()?;
+        let workspace = registered_workspace_path(input.cwd)?;
         if prepared.thread_id != input.thread_id
             || prepared.turn_id != input.turn_id
-            || path_identity_bytes(prepared.workspace.as_path()) != path_identity_bytes(input.cwd)
+            || path_identity_bytes(prepared.workspace.as_path())
+                != path_identity_bytes(workspace.as_path())
         {
             return None;
         }
@@ -258,7 +261,7 @@ impl FederatedCognitiveExtension {
         }
         let now = now_unix_seconds()?;
         let access =
-            FederationConsumerAccess::new(self.consumer_agent_id()?, workspace_digest(input.cwd));
+            FederationConsumerAccess::new(self.consumer_agent_id()?, workspace_digest(&workspace));
         let Ok(statuses) = self.revalidate_many(&access, &prepared.bindings, now).await else {
             return None;
         };
@@ -288,7 +291,7 @@ impl FederatedCognitiveExtension {
         let source_binding_sha256 = federation_source_binding(
             input.thread_id,
             input.turn_id,
-            input.cwd,
+            workspace.as_path(),
             &prepared.query_sha256,
             &prepared.coverage,
             &prepared.bindings,
@@ -395,10 +398,9 @@ impl TurnInputContributor for FederatedCognitiveExtension {
             if primary_environments.next().is_some() {
                 return Vec::new();
             }
-            let workspace = primary.cwd.to_path_buf();
-            if !workspace.is_absolute() {
+            let Some(workspace) = registered_workspace_path(&primary.cwd.to_path_buf()) else {
                 return Vec::new();
-            }
+            };
             let capture = capture_directive(&input.user_input);
             let Some(query) = capture.query else {
                 return Vec::new();
@@ -1479,9 +1481,10 @@ mod tests {
         let temp = tempfile::tempdir().expect("tempdir");
         let fleet_root = temp.path().join("fleet");
         #[cfg(windows)]
-        let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
-            .expect("private fixture fleet root");
-        #[cfg(not(windows))]
+        drop(
+            codex_utils_path::open_private_state_directory(&fleet_root)
+                .expect("private fixture fleet root"),
+        );
         std::fs::create_dir_all(&fleet_root).expect("fleet root");
         // Resolve temporary-directory aliases before the store's canonical-root
         // guard; the provider workspace below has its own PathUri wire identity.
@@ -1533,10 +1536,10 @@ mod tests {
         let workspace = temp.path().join("consumer-workspace");
         std::fs::create_dir_all(&workspace).expect("consumer workspace");
         let workspace = workspace.canonicalize().expect("canonical workspace");
-        // Model observations carry a PathUri, which is rendered back to a native
-        // path at the attachment boundary. On Windows, the canonical \\?\ prefix
-        // may be normalized during this round trip. Grant the exact workspace
-        // identity used at physical-send time; do not weaken the scope check.
+        // Agentd grants against the registry's canonical physical workspace.
+        // Keep the transported spelling for model input so this fixture covers
+        // the Windows PathUri roundtrip without changing the grant namespace.
+        let registered_workspace = workspace.clone();
         let workspace_uri = PathUri::from_host_native_path(&workspace).expect("workspace uri");
         let workspace = workspace_uri.to_path_buf();
         assert!(
@@ -1550,7 +1553,7 @@ mod tests {
                     consumer_agent_id: consumer_id.clone(),
                     scope: FederationGrantScope::new(
                         CognitiveScope::AgentPrivate,
-                        workspace_digest(&workspace),
+                        workspace_digest(&registered_workspace),
                     ),
                     effective_at_unix_seconds: now - 1,
                     expires_at_unix_seconds: now + 3_600,

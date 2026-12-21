@@ -6,11 +6,9 @@ use anyhow::Result;
 use anyhow::bail;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_supervisor::RecoveryDiagnosticContext;
-use codex_hepta_supervisor::SignedIntentRecoveryDirective;
 use codex_hepta_supervisor::SignedIntentStatus;
 use codex_hepta_supervisor::diagnose_recovery;
 use codex_hepta_supervisor::read_signed_intent;
-use codex_hepta_supervisor::write_signed_intent_recovery_directive;
 
 const USAGE: &str = "usage: hepta-supervisor-intent-recovery inspect <run-root>\n\
     hepta-supervisor-intent-recovery abort <run-root> <intent-sha256>\n\
@@ -58,9 +56,9 @@ fn main() -> Result<()> {
             if intent.intent_sha256.as_str() != expected_digest {
                 bail!("intent digest changed; inspect again before issuing an abort directive");
             }
-            let directive = SignedIntentRecoveryDirective::abort(intent.intent_sha256)?;
-            write_signed_intent_recovery_directive(&run_root, &directive)?;
-            println!("{}", serde_json::to_string_pretty(&directive)?);
+            bail!(
+                "digest-only abort cannot resolve a signed supervisor intent; an independently signed production recovery decision is required"
+            );
         }
         "diagnose" => {
             let diagnostic = diagnose_recovery(&run_root, &diagnostic_context(args)?);

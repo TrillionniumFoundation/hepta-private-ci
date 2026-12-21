@@ -147,9 +147,11 @@ pub fn select_output_portfolio_v1(
         weight = covariance_positive_gain_weight(
             index,
             weight,
-            &weights,
-            &scores,
-            &covariance,
+            CovariancePortfolioState {
+                weights: &weights,
+                scores: &scores,
+                covariance: &covariance,
+            },
             budget.risk_aversion,
             budget.switch_penalty,
             candidates[index].protocol.requires_whole_candidate(),
@@ -409,6 +411,12 @@ fn canonical_covariance(
     Ok(covariance)
 }
 
+struct CovariancePortfolioState<'a> {
+    weights: &'a [FixedQ32],
+    scores: &'a [FixedQ32],
+    covariance: &'a [FixedQ32],
+}
+
 /// Maximizes the one-dimensional incremental expected gain for one proposed
 /// direction while preserving the already accepted weights. The linear score
 /// prices the individual semantic risk and resource costs; the covariance
@@ -420,13 +428,16 @@ fn canonical_covariance(
 fn covariance_positive_gain_weight(
     index: usize,
     maximum: FixedQ32,
-    weights: &[FixedQ32],
-    scores: &[FixedQ32],
-    covariance: &[FixedQ32],
+    state: CovariancePortfolioState<'_>,
     risk_aversion: FixedQ32,
     switch_penalty: FixedQ32,
     atomic: bool,
 ) -> Result<FixedQ32, NduError> {
+    let CovariancePortfolioState {
+        weights,
+        scores,
+        covariance,
+    } = state;
     let count = weights.len();
     let diagonal = covariance[index * count + index];
     let mut cross = FixedQ32::ZERO;

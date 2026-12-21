@@ -59,6 +59,41 @@ impl<D: ProcessDriver> Supervisor<D> {
             }
             ProcessExitWitnessPhase::OwnerBound | ProcessExitWitnessPhase::LeasePublished => {
                 let lease = witness.lease().map_err(fault)?;
+                #[cfg(unix)]
+                if let Some(observed) =
+                    crate::observed_exit_witness::read(record.layout.run_root())?
+                {
+                    if observed.lease == lease {
+                        Self::require_exit_state(record, &observed)?;
+                        crate::observed_exit_witness::acknowledge(
+                            record.layout.run_root(),
+                            &observed,
+                        )?;
+                        // This older secondary proof already owns the full exit.
+                        // Import it into the portable coordinator before cleanup;
+                        // do not run a second lifecycle CAS through legacy settlement.
+                        let bridged = process_exit_witness::observe_bridged(
+                            record.layout.run_root(),
+                            &lease,
+                            ProcessExitObservationKind::PolledExit,
+                            observed.exit(),
+                            ExitCleanup {
+                                generation: observed.expected.generation,
+                                lifecycle: (observed.expected != observed.settled)
+                                    .then_some(observed.settled.lifecycle),
+                            },
+                            observed.bridge(),
+                        )
+                        .map_err(fault)?;
+                        self.finish_recovered_exit(agent_id, slot, record, &bridged)?;
+                        return Ok(WitnessRecovery::Recovered);
+                    }
+                    if !observed.completed() || observed.lease.agent_id != *agent_id {
+                        return Err(SupervisorError::CorruptLease(
+                            "another exact observed exit still owns settlement".to_owned(),
+                        ));
+                    }
+                }
                 validate_lease(
                     &lease,
                     agent_id,
@@ -90,6 +125,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                 ))
             }
             ProcessExitWitnessPhase::Completed | ProcessExitWitnessPhase::AbortedBeforeOwner => {
+                #[cfg(unix)]
+                self.retire_completed_exit_launch(agent_id)?;
                 Ok(WitnessRecovery::Continue)
             }
         }
@@ -127,6 +164,10 @@ impl<D: ProcessDriver> Supervisor<D> {
                     phase: RuntimePhase::Stopping { deadline: now },
                     healthy: false,
                     fenced: true,
+                    #[cfg(unix)]
+                    pending_exit: None,
+                    #[cfg(unix)]
+                    pending_launch_ack: false,
                 });
                 slot.exit_lease_removal = Some(ProcessLeaseRemoval::for_failed_publication(
                     record.layout.run_root(),
@@ -230,12 +271,39 @@ impl<D: ProcessDriver> Supervisor<D> {
             })?,
         )
         .map_err(fault)?;
+        #[cfg(unix)]
+        let proof = self.acknowledge_exit_bridge(agent_id, witness)?;
+        #[cfg(unix)]
+        if let Some(proof) = proof.as_ref() {
+            crate::observed_exit_witness::remove_observed_lease(proof)?;
+        }
         ProcessLeaseRemoval::for_observed_exit(record.layout.run_root(), &lease)
             .finish(record.layout.run_root(), &lease)?;
         let generation = self.apply_exit_cleanup(agent_id, slot, witness)?;
+        #[cfg(unix)]
+        if let Some(proof) = proof.as_ref() {
+            self.complete_exit_bridge(agent_id, proof)?;
+        }
         process_exit_witness::complete(record.layout.run_root(), &lease).map_err(fault)?;
+        #[cfg(unix)]
+        self.retire_completed_exit_launch(agent_id)?;
+        let mut exit_generation = generation;
+        if let Some(bridge) = &witness.observed_exit_bridge {
+            if !bridge.already_fenced && bridge.expected.generation != bridge.runtime_generation {
+                slot.event(
+                    bridge.runtime_generation,
+                    SupervisorEventKind::GenerationFenced {
+                        runtime: bridge.runtime_generation,
+                        registry: bridge.expected.generation,
+                    },
+                );
+            }
+            if bridge.already_fenced || bridge.expected.generation != bridge.runtime_generation {
+                exit_generation = bridge.runtime_generation;
+            }
+        }
         if let Some(exit) = witness.exit() {
-            slot.event(generation, SupervisorEventKind::Exited(exit));
+            slot.event(exit_generation, SupervisorEventKind::Exited(exit));
         }
         Ok(())
     }
@@ -248,6 +316,15 @@ impl<D: ProcessDriver> Supervisor<D> {
             SupervisorError::Invalid("exit witness has no cleanup observation".to_string())
         })?;
         let current = self.record(agent_id)?.lifecycle;
+        if let Some(bridge) = &witness.observed_exit_bridge
+            && current != bridge.expected
+            && current != bridge.settled
+        {
+            return Err(SupervisorError::CorruptLease(
+                "bridged exit does not own this complete lifecycle pre-state or successor"
+                    .to_owned(),
+            ));
+        }
         let generation_matches = current.generation == cleanup.generation
             || (cleanup.lifecycle == Some(current.lifecycle)
                 && cleanup.generation.checked_add(1) == Some(current.generation))

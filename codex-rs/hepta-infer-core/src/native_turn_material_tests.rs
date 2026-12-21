@@ -1,5 +1,6 @@
 //! Real control journal tests; fixture values do not authenticate teacher data.
 use super::*;
+use crate::durable_control::MAX_JOURNAL_BYTES;
 use crate::durable_control::material::MAX_TURN_MATERIAL_INPUT_BYTES_V1;
 use crate::durable_control::material::NativeTurnObservedMaterialV1;
 use codex_hepta_types::AuthorityPosture;
@@ -10,14 +11,30 @@ use std::io::SeekFrom;
 
 // Windows denies reads through a second handle while this owner holds its lock.
 // Borrow the original locked handle and restore its cursor even if reading fails.
-fn read_locked_journal(mut file: &std::fs::File) -> Vec<u8> {
-    let position = file.stream_position().unwrap();
-    file.rewind().unwrap();
-    let mut bytes = Vec::new();
-    let read_result = file.read_to_end(&mut bytes);
-    file.seek(SeekFrom::Start(position)).unwrap();
-    read_result.unwrap();
-    bytes
+fn owned_journal_bytes(mut file: &std::fs::File) -> std::io::Result<Vec<u8>> {
+    let original_position = file.stream_position()?;
+    let observed = (|| {
+        file.seek(SeekFrom::Start(/*offset*/ 0))?;
+        let mut bytes = Vec::new();
+        (&mut file)
+            .take(MAX_JOURNAL_BYTES + 1)
+            .read_to_end(&mut bytes)?;
+        if bytes.len() as u64 > MAX_JOURNAL_BYTES {
+            return Err(std::io::Error::other(
+                "journal exceeds its existing byte limit",
+            ));
+        }
+        Ok(bytes)
+    })();
+    let restored = file.seek(SeekFrom::Start(original_position));
+    match (observed, restored) {
+        (_, Err(error)) | (Err(error), Ok(_)) => Err(error),
+        (Ok(bytes), Ok(_)) => Ok(bytes),
+    }
+}
+
+fn read_locked_journal(file: &std::fs::File) -> Vec<u8> {
+    owned_journal_bytes(file).expect("bounded original owned journal read")
 }
 
 fn material_input(control: &mut DurableInferenceControl) -> (String, NativePreEffectAbortToken) {
@@ -381,6 +398,7 @@ fn fill_with_native_observations(control: &mut DurableInferenceControl, target_b
         observed.observed_output_tokens = Some(observed.observed_output_tokens.unwrap() + 1);
         observed.output.clear();
         let event = Event::Observe {
+            protected_output: None,
             request_id: "filler".to_string(),
             output: observed.clone(),
         };

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "lane": "LANE-A-FOUNDATION",
   "closureScope": "current executable capabilities only",
-  "entryCount": 42,
+  "entryCount": 47,
   "entries": [
     {
       "capabilityId": "platform.types.bounded-identity.v1",
@@ -527,10 +527,11 @@
         {
           "path": "codex-rs/hepta-contracts/src/final_use_claim.rs",
           "mustContain": [
-            "impl FinalUseAuthority {",
             "pub fn claim(",
-            "self.verify_exact_grant(signed, expected)?",
-            "candidate.key.verify_strict(&input, &signature).is_ok()"
+            "candidate.key.verify(&input, &signed.signature)",
+            "claim_verified",
+            "impl FinalUseAuthority {",
+            "self.verify_exact_grant(signed, expected)?"
           ]
         }
       ],
@@ -721,7 +722,7 @@
           "mustContain": [
             "pub struct FinalUseApprovalVerifier",
             "pub struct FinalUseRevocationFeedVerifier",
-            "verify_strict",
+            "candidate.key.verify(input, signature)",
             "update_revocations"
           ]
         }
@@ -850,6 +851,7 @@
         "FleetAuthorityPort",
         "FleetAuthorityPort::issue",
         "AuthorityLeaseVerifier::verify_use",
+        "dispatch_authority_lease_with_witness",
         "AuthorityLeaseVerifier::with_verified_use"
       ],
       "sourceEvidence": [
@@ -868,6 +870,7 @@
           "mustContain": [
             "pub struct AuthorityLeaseVerifier",
             "pub fn verify_use(",
+            "pub fn dispatch_authority_lease_with_witness",
             "pub fn with_verified_use"
           ]
         }
@@ -1056,7 +1059,8 @@
           "mustContain": [
             "run_production_operation_reconciler",
             "attach_production_operations",
-            "\"production-operation-reconciler\""
+            "\"production-operation-reconciler\"",
+            "tasks.spawn_required("
           ]
         }
       ],
@@ -1111,7 +1115,8 @@
           "mustContain": [
             "run_production_operation_reconciler",
             "attach_production_operations",
-            "\"production-operation-reconciler\""
+            "\"production-operation-reconciler\"",
+            "tasks.spawn_required("
           ]
         }
       ],
@@ -1176,7 +1181,8 @@
           "mustContain": [
             "run_production_operation_reconciler",
             "attach_production_operations",
-            "\"production-operation-reconciler\""
+            "\"production-operation-reconciler\"",
+            "tasks.spawn_required("
           ]
         }
       ],
@@ -1207,7 +1213,8 @@
       "summary": "explicit Agentd daemon lifecycle composition with observer-only reconciler and fail-closed default",
       "publicSymbols": [
         "AgentdConfig::with_production_operations",
-        "AgentdProductionOperationRuntimeConfig::open"
+        "AgentdProductionOperationRuntimeConfig::new",
+        "AgentdProductionWriterHost::open_with_recovery"
       ],
       "sourceEvidence": [
         {
@@ -1221,10 +1228,11 @@
         {
           "path": "codex-rs/hepta-agentd/src/runtime.rs",
           "mustContain": [
-            "operations.attach(Arc::clone(recovered_host))",
+            "operations.attach(Arc::clone(recovered_host)).await?",
             "attach_production_operations",
             "run_production_operation_reconciler",
-            "\"production-operation-reconciler\""
+            "\"production-operation-reconciler\"",
+            "tasks.spawn_required("
           ]
         },
         {
@@ -1234,14 +1242,30 @@
             "product_callers = [\"codex-rs/hepta-agentd/src/runtime.rs\"]",
             "forbidden = [\"ProductionAuthorityToken::from_verified_bytes\", \"SigningKey::from_bytes\"]"
           ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+          "mustContain": [
+            "impl AgentdProductionOperationRuntimeConfig",
+            "pub fn new(",
+            "pub(crate) async fn attach(",
+            "pub async fn open_with_recovery("
+          ]
         }
       ],
       "positiveTests": [
         {
-          "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
+          "path": "codex-rs/hepta-agentd/src/runtime_tasks_tests.rs",
           "mustContain": [
-            "drain_runtime_keeps_control_reconciliation_live_until_terminal_observation",
-            "terminal observation"
+            "cooperative_shutdown_precedes_forced_abort",
+            "shutdown_listener_error_does_not_detach_live_tasks",
+            "required_clean_exit_is_not_misreported_as_success"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/runtime_task_outcome_tests.rs",
+          "mustContain": [
+            "observed_required_failure_cannot_become_cancelled_success"
           ]
         }
       ],
@@ -1257,6 +1281,246 @@
       ],
       "durability": "sqlite_wal_full_integrated_owner",
       "activation": "explicit_daemon_runtime_source_composed_external_authority_not_enrolled",
+      "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "module": "kernel.operations",
+      "capabilityId": "kernel.operations.atomic-durable-ledger-outbox.v1",
+      "summary": "atomic durable operation ledger and source outbox co-commit",
+      "publicSymbols": [
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::open",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::prepare_intent",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationIntentV1"
+      ],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store.rs",
+          "mustContain": [
+            "pub struct StandaloneSqliteOperationStore",
+            "begin_with(\"BEGIN IMMEDIATE\")",
+            "pub async fn prepare_intent("
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/migrations/0001_durable_operations.sql",
+          "mustContain": [
+            "CREATE TABLE operation_ledger",
+            "CREATE TABLE cross_owner_outbox",
+            "FOREIGN KEY (scope_id, operation_id) REFERENCES operation_ledger"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/lib.rs",
+          "mustContain": [
+            "pub use crate::durable_model::StandaloneSqliteOperationIntentV1;",
+            "pub use model::OperationIntentV1;"
+          ]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store_tests.rs",
+          "mustContain": [
+            "prepare_is_atomic_and_survives_reopen",
+            "exact_multiwriter_prepare_is_idempotent_and_payload_drift_conflicts"
+          ]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store_tests.rs",
+          "mustContain": [
+            "migration_checksum_tamper_fails_reopen",
+            "corrupt_database_fails_closed"
+          ]
+        }
+      ],
+      "durability": "sqlite_wal_full_transactional",
+      "activation": "host_composition_required",
+      "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "module": "kernel.operations",
+      "capabilityId": "kernel.operations.leased-fenced-outbox.v1",
+      "summary": "bounded leased outbox claims with generation fencing and crash-reopen takeover",
+      "publicSymbols": [
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::claim_next",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::renew_claim",
+        "standalone_sqlite_qualification::StandaloneSqliteDispatcher"
+      ],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store.rs",
+          "mustContain": [
+            "pub async fn claim_next(",
+            "pub async fn renew_claim(",
+            "recover_expired_leases_tx"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/dispatcher.rs",
+          "mustContain": [
+            "pub struct StandaloneSqliteDispatcher",
+            "pub async fn claim_batch("
+          ]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store_tests.rs",
+          "mustContain": [
+            "expired_safe_lease_can_be_taken_over_by_higher_generation"
+          ]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store_tests.rs",
+          "mustContain": [
+            "DurableOperationError::StaleLease"
+          ]
+        }
+      ],
+      "durability": "sqlite_wal_full_transactional",
+      "activation": "host_composition_required",
+      "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "module": "kernel.operations",
+      "capabilityId": "kernel.operations.final-use-reconciliation.v1",
+      "summary": "final-use authority dispatch admission with indeterminate recovery and terminal reconciliation",
+      "publicSymbols": [
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::authorize_dispatch",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::execute_authorized",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::observe_terminal",
+        "standalone_sqlite_qualification::StandaloneAuthorizedDispatch"
+      ],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store.rs",
+          "mustContain": [
+            "authority.claim(signed, &binding)?",
+            ".with_verified_effect(token, &self.binding",
+            "pub async fn observe_terminal("
+          ]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store_tests.rs",
+          "mustContain": [
+            "acknowledgement_loss_stays_indeterminate_until_terminal_observer",
+            "proven_not_dispatched_requeues_with_a_new_fence"
+          ]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store_tests.rs",
+          "mustContain": [
+            "crash_after_dispatch_admission_recovers_as_indeterminate_not_retryable"
+          ]
+        }
+      ],
+      "durability": "sqlite_wal_full_transactional",
+      "activation": "host_composition_required",
+      "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "module": "kernel.operations",
+      "capabilityId": "kernel.operations.destination-transaction-dedupe.v1",
+      "summary": "destination-owner transaction dedupe primitive with immutable apply receipts",
+      "publicSymbols": [
+        "DestinationDedupeStore::from_migrated_pool",
+        "DestinationDedupeStore::begin_apply",
+        "DestinationApplyTransaction::commit_applied"
+      ],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-operations/src/destination_dedupe.rs",
+          "mustContain": [
+            "pub struct DestinationDedupeStore",
+            "pub async fn from_migrated_pool(",
+            "pub async fn begin_apply(",
+            "pub async fn commit_applied("
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/destination_migrations/0001_operation_dedupe.sql",
+          "mustContain": [
+            "CREATE TABLE destination_operation_dedupe",
+            "destination_operation_dedupe_immutable"
+          ]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-operations/src/destination_dedupe_tests.rs",
+          "mustContain": [
+            "domain_write_and_dedupe_receipt_commit_atomically"
+          ]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-operations/src/destination_dedupe_tests.rs",
+          "mustContain": [
+            "rollback_removes_domain_write_and_dedupe_together",
+            "semantic_identity_drift_conflicts"
+          ]
+        }
+      ],
+      "durability": "sqlite_wal_full_transactional",
+      "activation": "host_composition_required",
+      "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "module": "kernel.operations",
+      "capabilityId": "kernel.operations.retention-observability.v1",
+      "summary": "bounded retention tombstones and backlog metrics",
+      "publicSymbols": [
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::prune_terminal",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::backlog_metrics",
+        "standalone_sqlite_qualification::OperationBacklogMetrics"
+      ],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store.rs",
+          "mustContain": [
+            "pub async fn backlog_metrics(",
+            "pub async fn prune_terminal("
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/migrations/0001_durable_operations.sql",
+          "mustContain": [
+            "CREATE TABLE operation_tombstones"
+          ]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store_tests.rs",
+          "mustContain": [
+            "terminal_gc_writes_tombstone_and_prevents_resurrection"
+          ]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-operations/src/durable_store_tests.rs",
+          "mustContain": [
+            "DurableOperationError::Retired"
+          ]
+        }
+      ],
+      "durability": "sqlite_wal_full_transactional",
+      "activation": "host_composition_required",
       "productionCaller": null,
       "receiptStatus": "native_workflow_required"
     },
@@ -1300,7 +1564,7 @@
           ]
         }
       ],
-      "durability": "sqlite_migrations_0001_0012",
+      "durability": "sqlite_migrations_0001_0015_and_0018_0019",
       "activation": "agentd_product_composed_config_gated",
       "productionCaller": null,
       "receiptStatus": "native_workflow_required"
@@ -1340,7 +1604,7 @@
           ]
         }
       ],
-      "durability": "sqlite_migrations_0001_0012",
+      "durability": "sqlite_migrations_0001_0015_and_0018_0019",
       "activation": "agentd_product_composed_config_gated",
       "productionCaller": null,
       "receiptStatus": "native_workflow_required"
@@ -1379,7 +1643,7 @@
           ]
         }
       ],
-      "durability": "sqlite_migrations_0001_0012",
+      "durability": "sqlite_migrations_0001_0015_and_0018_0019",
       "activation": "agentd_product_composed_config_gated",
       "productionCaller": null,
       "receiptStatus": "native_workflow_required"
@@ -1462,7 +1726,7 @@
           ]
         }
       ],
-      "durability": "sqlite_migrations_0001_0012",
+      "durability": "sqlite_migrations_0001_0015_and_0018_0019",
       "activation": "agentd_product_composed_config_gated",
       "productionCaller": "runtime.agentd",
       "receiptStatus": "native_workflow_required",
@@ -1528,7 +1792,7 @@
           ]
         }
       ],
-      "durability": "sqlite_migrations_0001_0012",
+      "durability": "sqlite_migrations_0001_0015_and_0018_0019",
       "activation": "agentd_product_composed_config_gated",
       "productionCaller": "runtime.agentd",
       "receiptStatus": "native_workflow_required",
@@ -1610,7 +1874,7 @@
             "pub struct SignedMessageClaims",
             "pub struct AuthenticatedMessage",
             "pub fn authenticate(",
-            ".verify_strict("
+            ".signing_bytes_for(issuer.verifying_key.algorithm())"
           ]
         }
       ],
@@ -1765,8 +2029,10 @@
       "module": "auth.authbus",
       "summary": "durable revision-bound policy issuer and signed trusted-time ownership",
       "publicSymbols": [
-        "AuthBusAuthorityHost",
-        "AuthBusAuthorityStore",
+        "AuthBusAuthorityOwner",
+        "AuthBusAdminPort",
+        "AuthBusEffectPort",
+        "AuthBusReadPort",
         "PolicyDecision",
         "SignedTrustedTimeAttestation"
       ],
@@ -1774,7 +2040,7 @@
         {
           "path": "codex-rs/hepta-authbus/src/host.rs",
           "mustContain": [
-            "pub struct AuthBusAuthorityHost",
+            "pub(crate) struct AuthBusAuthorityHost",
             "observe_trusted_time_attestation",
             "pub async fn authorize("
           ]
@@ -1792,6 +2058,15 @@
           "mustContain": [
             "pub async fn rotate_issuer(",
             "observe_trusted_time_attestation"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-authbus/src/owner.rs",
+          "mustContain": [
+            "pub struct AuthBusAuthorityOwner",
+            "pub async fn open(",
+            "pub async fn bootstrap_new(",
+            "pub struct AuthBusEffectPort"
           ]
         }
       ],
@@ -1833,10 +2108,10 @@
       "module": "auth.authbus",
       "summary": "conservation-safe quota reservation cancellation settlement and restart reconciliation",
       "publicSymbols": [
-        "AuthBusAuthorityHost::reserve",
-        "AuthBusAuthorityHost::cancel_reservation",
-        "AuthBusAuthorityHost::mark_dispatch_attempted",
-        "AuthBusAuthorityHost::settle"
+        "AuthBusEffectPort::reserve",
+        "AuthBusEffectPort::cancel_reservation",
+        "AuthBusEffectPort::mark_dispatch_attempted",
+        "AuthBusEffectPort::settle"
       ],
       "sourceEvidence": [
         {
@@ -1902,7 +2177,7 @@
       "summary": "external rollback checkpoints for replay and authority semantic frontiers",
       "publicSymbols": [
         "AuthorityCheckpoint",
-        "AuthBusAuthorityHost::sync_checkpoint",
+        "AuthBusAdminPort::sync_checkpoint",
         "ReplayCheckpoint"
       ],
       "sourceEvidence": [

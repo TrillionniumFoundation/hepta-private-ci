@@ -57,7 +57,7 @@ jobs:
     runs-on: ${{ inputs.archive_runner_group != '' && fromJSON(format('{{"group":"{0}","labels":"{1}"}}', inputs.archive_runner_group, inputs.archive_runner_labels)) || inputs.archive_runner != '' && inputs.archive_runner || inputs.runner_group != '' && fromJSON(format('{{"group":"{0}","labels":"{1}"}}', inputs.runner_group, inputs.runner_labels)) || inputs.runner }}
     # Allow the observed Windows cold build, complete archive, and required helper build.
     # Shard budgets, per-test deadlines, and archive contents remain unchanged.
-    timeout-minutes: ${{ (inputs.target == 'x86_64-pc-windows-msvc' || inputs.target == 'aarch64-pc-windows-msvc') && 90 || 60 }}
+    timeout-minutes: ${{ inputs.target == 'aarch64-apple-darwin' && 120 || (inputs.target == 'x86_64-pc-windows-msvc' || inputs.target == 'aarch64-pc-windows-msvc') && 90 || 60 }}
     defaults:
       run:
         working-directory: codex-rs
@@ -78,7 +78,12 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         working-directory: ${{ runner.temp }}
-        run: git config --global core.longpaths true
+        run: |
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git config --get --bool core.longpaths) -ne "true") {
+            throw "Git long paths were not enabled"
+          }
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -180,13 +185,15 @@ jobs:
         with:
           target: ${{ inputs.target }}
 
-      - name: Limit macOS archive intermediate debug data
+      - name: Avoid discarded debug data in macOS test archives
         if: ${{ runner.os == 'macOS' && inputs.profile == 'ci-test' }}
         shell: bash
         run: |
-          # The ci-test profile already strips debug info from the final test binaries.
-          # Avoid accumulating that data in intermediate objects on the archive runner.
-          echo "CARGO_PROFILE_CI_TEST_DEBUG=none" >> "$GITHUB_ENV"
+          # ci-test already strips debuginfo from its executables. On macOS,
+          # generating it first retains unpacked object data beside hundreds
+          # of test binaries and can fill the disk while writing the archive.
+          # Keep the profile's assertions, overflow checks, and symbol table.
+          echo "CARGO_PROFILE_CI_TEST_DEBUG=0" >> "$GITHUB_ENV"
 
       - name: Build nextest archive
         shell: bash
@@ -199,7 +206,9 @@ jobs:
             archive_zstd_level=9
             df -Pk "${CARGO_TARGET_DIR}" "${RUNNER_TEMP}" || true
           fi
-          cargo nextest archive \
+          df -h . "${archive_dir}"
+          trap 'df -h . "${archive_dir}"' EXIT
+          cargo nextest archive --locked \
             --target "${CODEX_CI_TARGET}" \
             --cargo-profile "${CODEX_CI_PROFILE}" \
             --timings \
@@ -224,14 +233,20 @@ jobs:
           mkdir -p "${helper_dir}"
 
           if [[ "${RUNNER_OS}" == "Linux" ]]; then
-            cargo build \
+            cargo build --locked \
               --target "${CODEX_CI_TARGET}" \
               --profile "${CODEX_CI_PROFILE}" \
               -p codex-linux-sandbox \
-              --bin codex-linux-sandbox
+              -p codex-arg0 \
+              -p codex-shell-escalation \
+              --bin codex-linux-sandbox \
+              --bin test_arg0_preflight \
+              --bin codex-execve-wrapper
             cp "${CARGO_TARGET_DIR}/${CODEX_CI_TARGET}/${CODEX_CI_PROFILE}/codex-linux-sandbox" "${helper_dir}/"
+            cp "${CARGO_TARGET_DIR}/${CODEX_CI_TARGET}/${CODEX_CI_PROFILE}/test_arg0_preflight" "${helper_dir}/"
+            cp "${CARGO_TARGET_DIR}/${CODEX_CI_TARGET}/${CODEX_CI_PROFILE}/codex-execve-wrapper" "${helper_dir}/"
           else
-            cargo build \
+            cargo build --locked \
               --target "${CODEX_CI_TARGET}" \
               --profile "${CODEX_CI_PROFILE}" \
               -p codex-windows-sandbox \
@@ -329,7 +344,12 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         working-directory: ${{ runner.temp }}
-        run: git config --global core.longpaths true
+        run: |
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git config --get --bool core.longpaths) -ne "true") {
+            throw "Git long paths were not enabled"
+          }
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -405,7 +425,9 @@ jobs:
             helper_target_dir="${extract_dir}/target/${CODEX_CI_TARGET}/${CODEX_CI_PROFILE}"
             mkdir -p "${helper_target_dir}"
             cp "${helper_dir}/codex-linux-sandbox" "${helper_target_dir}/"
-            chmod +x "${helper_target_dir}/codex-linux-sandbox"
+            cp "${helper_dir}/test_arg0_preflight" "${helper_target_dir}/"
+            cp "${helper_dir}/codex-execve-wrapper" "${helper_target_dir}/"
+            chmod +x "${helper_target_dir}/codex-linux-sandbox" "${helper_target_dir}/test_arg0_preflight" "${helper_target_dir}/codex-execve-wrapper"
           elif [[ "${RUNNER_OS}" == "Windows" ]]; then
             helper_dir="${RUNNER_TEMP}/${TEST_HELPERS_ARTIFACT}"
             helper_target_dir="${extract_dir}/target/${CODEX_CI_TARGET}/${CODEX_CI_PROFILE}"
@@ -438,6 +460,9 @@ jobs:
               env
               "CARGO_BIN_EXE_codex-linux-sandbox=${sandbox_helper}"
               "CARGO_BIN_EXE_codex_linux_sandbox=${sandbox_helper}"
+              "CARGO_BIN_EXE_test_arg0_preflight=${helper_target_dir}/test_arg0_preflight"
+              "CARGO_BIN_EXE_codex-execve-wrapper=${helper_target_dir}/codex-execve-wrapper"
+              "CARGO_BIN_EXE_codex_execve_wrapper=${helper_target_dir}/codex-execve-wrapper"
               cargo nextest "${nextest_args[@]}"
             )
           elif [[ "${RUNNER_OS}" == "Windows" ]]; then

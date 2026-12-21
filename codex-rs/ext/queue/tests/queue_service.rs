@@ -75,6 +75,7 @@ use core_test_support::wait_for_event_match;
 use core_test_support::wait_for_event_with_timeout;
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
+use tokio::sync::Notify;
 use tokio::sync::oneshot;
 
 const TINY_PNG_BYTES: &[u8] = &[
@@ -87,6 +88,51 @@ const TINY_PNG_DATA_URL: &str = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA
 #[derive(Default)]
 struct RecordingEventSink {
     events: Mutex<Vec<Event>>,
+    changed: Notify,
+    nonempty_observed: Notify,
+}
+
+impl RecordingEventSink {
+    fn cursor(&self) -> usize {
+        self.events
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .len()
+    }
+
+    async fn wait_for_queue_empty(
+        &self,
+        queue: &QueuedItemService,
+        thread_id: ThreadId,
+        after: usize,
+    ) -> anyhow::Result<()> {
+        loop {
+            let changed = self.changed.notified();
+            tokio::pin!(changed);
+            changed.as_mut().enable();
+            let matching_change = self
+                .events
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .iter()
+                .skip(after)
+                .any(|event| {
+                    matches!(
+                        &event.msg,
+                        EventMsg::ThreadQueueChanged(event) if event.thread_id == thread_id
+                    )
+                });
+            if matching_change {
+                // Watchers and enqueues also emit changes; only the actual
+                // queue state establishes that the owned DB ack has finished.
+                if queue.list(thread_id).await?.is_empty() {
+                    return Ok(());
+                }
+                self.nonempty_observed.notify_waiters();
+            }
+            changed.await;
+        }
+    }
 }
 
 impl ExtensionEventSink for RecordingEventSink {
@@ -95,6 +141,7 @@ impl ExtensionEventSink for RecordingEventSink {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .push(event);
+        self.changed.notify_waiters();
     }
 
     fn emit_warning(&self, _warning: ExtensionWarning) {}
@@ -980,18 +1027,31 @@ async fn two_queue_services_across_state_runtimes_submit_one_exact_binding() -> 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence()
 -> anyhow::Result<()> {
+    let diagnostic_started = std::time::Instant::now();
+    let phase = |phase: &'static str| {
+        trace_remote15_fixture_phase(
+            diagnostic_started,
+            "caller_abort_after_core_started_keeps_exact_authority_until_persistence",
+            phase,
+        );
+    };
+    phase("setup.begin");
     let server = start_mock_server().await;
+    phase("mock.ready");
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("one-cancel-safe-owner")).await;
     let test = test_codex()
         .with_windows_cmd_shell()
+        .with_host_command_hook_cwd()
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
+    phase("setup.complete");
     let thread_id = test.session_configured.thread_id;
     let primary_runtime = test.codex.state_db().context("state runtime unavailable")?;
+    phase("competing.runtime.open");
     let competing_runtime = StateRuntime::init(
         primary_runtime.sqlite().clone(),
         "test-provider".to_string(),
@@ -1012,11 +1072,13 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
         Arc::downgrade(&test.thread_manager),
         Arc::new(NoopExtensionEventSink),
     );
+    phase("competing.runtime.ready");
     let input = structured_user_input("delay exact persistence");
     let TurnInput::UserInput { content, .. } = &input else {
         unreachable!("test input is user input");
     };
     let digest = user_input_payload_sha256(content)?;
+    phase("queue.reconcile.await");
     let admitted = owner
         .reconcile(
             thread_id,
@@ -1030,6 +1092,7 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
         anyhow::bail!("exact Matrix input was not queued");
     };
 
+    phase("queue.reconciled");
     let owner_start = tokio::spawn({
         let owner = Arc::clone(&owner);
         let codex = Arc::clone(&test.codex);
@@ -1046,14 +1109,19 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
     let release = test
         .codex_home_path()
         .join("queue_blocking_prompt_hook.release");
+    phase("hook.enter.await");
     wait_for_path(&entered).await?;
+    phase("hook.entered");
+    phase("caller.abort");
     owner_start.abort();
     let aborted = owner_start
         .await
         .expect_err("caller task must be cancelled");
     assert!(aborted.is_cancelled());
+    phase("caller.aborted");
 
     tokio::time::sleep(Duration::from_millis(400)).await;
+    phase("competitor.start.await");
     let competing = competitor
         .start(
             test.codex.as_ref(),
@@ -1067,12 +1135,19 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
         QueueServiceError::DispatchInProgress { .. }
     ));
     assert_eq!(0, response.requests().len());
+    phase("competitor.rejected");
 
     fs::write(&release, b"release")?;
+    phase("hook.released");
+    phase("turn.complete.await");
     wait_for_event_match(test.codex.as_ref(), |event| {
+        if matches!(event, EventMsg::Error(_)) {
+            phase("event.error");
+        }
         matches!(event, EventMsg::TurnComplete(_)).then_some(())
     })
     .await;
+    phase("turn.complete.observed");
     tokio::time::timeout(Duration::from_secs(10), async {
         loop {
             if competitor
@@ -1086,28 +1161,43 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
         }
     })
     .await?;
+    phase("queue.empty.observed");
     assert_eq!(1, response.requests().len());
     assert_eq!(
         1,
         persisted_client_message_count(test.codex.as_ref(), "stable-client-message").await?
     );
+    phase("assertions.verified");
     Ok(())
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow::Result<()> {
+    let diagnostic_started = std::time::Instant::now();
+    let phase = |phase: &'static str| {
+        trace_remote15_fixture_phase(
+            diagnostic_started,
+            "core_error_after_started_never_releases_ambiguous_dispatch",
+            phase,
+        );
+    };
+    phase("setup.begin");
     let server = start_mock_server().await;
+    phase("mock.ready");
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("must-not-run")).await;
     let test = test_codex()
         .with_windows_cmd_shell()
+        .with_host_command_hook_cwd()
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
+    phase("setup.complete");
     let thread_id = test.session_configured.thread_id;
     let primary_runtime = test.codex.state_db().context("state runtime unavailable")?;
+    phase("competing.runtime.open");
     let competing_runtime = StateRuntime::init(
         primary_runtime.sqlite().clone(),
         "test-provider".to_string(),
@@ -1128,11 +1218,13 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
         Arc::downgrade(&test.thread_manager),
         Arc::new(NoopExtensionEventSink),
     );
+    phase("competing.runtime.ready");
     let input = structured_user_input("delay exact rejection");
     let TurnInput::UserInput { content, .. } = &input else {
         unreachable!("test input is user input");
     };
     let digest = user_input_payload_sha256(content)?;
+    phase("queue.reconcile.await");
     let admitted = owner
         .reconcile(
             thread_id,
@@ -1146,6 +1238,7 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
         anyhow::bail!("exact Matrix input was not queued");
     };
 
+    phase("queue.reconciled");
     let owner_start = tokio::spawn({
         let owner = Arc::clone(&owner);
         let codex = Arc::clone(&test.codex);
@@ -1162,7 +1255,9 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     let release = test
         .codex_home_path()
         .join("queue_blocking_prompt_hook.release");
+    phase("hook.enter.await");
     wait_for_path(&entered).await?;
+    phase("hook.entered");
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
         .start(
@@ -1178,9 +1273,12 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     ));
 
     fs::write(&release, b"release")?;
+    phase("hook.released");
+    phase("owner.start.result.await");
     let error = tokio::time::timeout(Duration::from_secs(10), owner_start)
         .await??
         .expect_err("the delayed hook must reject the started Core task");
+    phase("owner.start.returned");
     assert!(matches!(error, QueueServiceError::CoreSubmissionError(_)));
     assert_eq!(
         0,
@@ -1189,6 +1287,7 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     );
     assert_eq!(vec![item.clone()], owner.list(thread_id).await?);
     assert!(response.requests().is_empty());
+    phase("ambiguity.preserved");
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
         .start(
@@ -1202,6 +1301,7 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
         competing,
         QueueServiceError::DispatchInProgress { .. }
     ));
+    phase("assertions.verified");
     Ok(())
 }
 
@@ -2538,18 +2638,30 @@ async fn externally_changed_queues_dispatch_independently_and_retry_failed_wakes
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow::Result<()> {
+    let diagnostic_started = std::time::Instant::now();
+    let phase = |phase: &'static str| {
+        trace_remote15_fixture_phase(
+            diagnostic_started,
+            "rejected_queue_messages_remain_durable_and_block_followups",
+            phase,
+        );
+    };
+    phase("setup.begin");
     let server = start_mock_server().await;
+    phase("mock.ready");
     let responses =
         responses::mount_sse_once(&server, responses::sse_completed("initial-turn")).await;
     let (installed, extensions) = registered_queue_extensions();
     let test = test_codex()
         .with_windows_cmd_shell()
+        .with_host_command_hook_cwd()
         .with_extensions(extensions)
         .with_pre_build_hook(write_rejecting_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
+    phase("setup.complete");
     let thread_id = test.session_configured.thread_id;
     let staging = QueuedItemService::new(
         loaded_thread_queue(&test)?,
@@ -2559,7 +2671,9 @@ async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow:
     let blocked = staging.enqueue(thread_id, user_input("blocked")).await?;
     let following = staging.enqueue(thread_id, user_input("C")).await?;
     let queue = install_registered_queue(&test, installed.as_ref())?;
+    phase("queue.installed");
 
+    phase("queue.rejection.await");
     tokio::time::timeout(Duration::from_secs(10), async {
         test.submit_text_turn("A").await?;
         for _ in 0..2 {
@@ -2571,6 +2685,7 @@ async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow:
         anyhow::Ok(())
     })
     .await??;
+    phase("queue.rejection.completed");
 
     let prompts = responses
         .requests()
@@ -2590,21 +2705,34 @@ async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow:
     assert!(hook_lines.len() >= 2);
     assert_eq!(vec![blocked, following], queue.list(thread_id).await?);
     assert_eq!(1, responses.requests().len());
+    phase("assertions.verified");
     Ok(())
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::Result<()> {
+    let diagnostic_started = std::time::Instant::now();
+    let phase = |phase: &'static str| {
+        trace_remote15_fixture_phase(
+            diagnostic_started,
+            "explicitly_started_rejected_queue_messages_remain_durable",
+            phase,
+        );
+    };
+    phase("setup.begin");
     let server = start_mock_server().await;
+    phase("mock.ready");
     let responses =
         responses::mount_sse_once(&server, responses::sse_completed("unexpected-turn")).await;
     let test = test_codex()
         .with_windows_cmd_shell()
+        .with_host_command_hook_cwd()
         .with_pre_build_hook(write_rejecting_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
+    phase("setup.complete");
     let thread_id = test.session_configured.thread_id;
     let queue = QueuedItemService::new(
         loaded_thread_queue(&test)?,
@@ -2613,6 +2741,8 @@ async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::
     );
 
     let rejected = queue.enqueue(thread_id, user_input("blocked")).await?;
+    phase("item.enqueued");
+    phase("queue.start.await");
     let error = tokio::time::timeout(
         Duration::from_secs(10),
         queue.start(
@@ -2623,6 +2753,7 @@ async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::
     )
     .await?
     .expect_err("hook rejection must not consume an unpersisted queue item");
+    phase("queue.start.returned");
     let QueueServiceError::CoreSubmissionError(error) = error else {
         anyhow::bail!("unexpected hook rejection error: {error:?}");
     };
@@ -2631,14 +2762,20 @@ async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::
         CodexErrorDetails::InvalidRequest(message)
             if message == "user message was rejected by a hook"
     ));
+    phase("turn.complete.await");
     wait_for_event_match(test.codex.as_ref(), |event| {
+        if matches!(event, EventMsg::Error(_)) {
+            phase("event.error");
+        }
         matches!(event, EventMsg::TurnComplete(_)).then_some(())
     })
     .await;
+    phase("turn.complete.observed");
     assert_eq!(vec![rejected], queue.list(thread_id).await?);
     let hook_log = std::fs::read_to_string(test.codex_home_path().join("queue_prompt_hook.log"))?;
     assert_eq!(vec!["blocked"], hook_log.lines().collect::<Vec<_>>());
     assert!(responses.requests().is_empty());
+    phase("assertions.verified");
     Ok(())
 }
 
@@ -3241,5 +3378,122 @@ async fn queued_input_precedes_an_older_automatic_notification_at_the_same_fence
         .with_context(|| format!("original ten-second queue budget expired while {phase}"))??;
     test.codex.shutdown_and_wait().await?;
     server.shutdown().await;
+    Ok(())
+}
+
+#[expect(
+    clippy::print_stderr,
+    reason = "fixed test phases locate original remote fixture timeouts without logging payloads"
+)]
+fn trace_remote15_fixture_phase(
+    started: std::time::Instant,
+    case: &'static str,
+    phase: &'static str,
+) {
+    eprintln!(
+        "[remote15 fixture] case={case} phase={phase} elapsed={:.3}s",
+        started.elapsed().as_secs_f64()
+    );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn queue_empty_observer_waits_for_owned_database_ack_after_turn_complete()
+-> anyhow::Result<()> {
+    let server = start_mock_server().await;
+    let response =
+        responses::mount_sse_once(&server, responses::sse_completed("turn-before-queue-ack")).await;
+    let test = test_codex()
+        .with_config(|config| config.include_environment_context = false)
+        .build_with_auto_env(&server)
+        .await?;
+    let thread_id = test.session_configured.thread_id;
+    let runtime = test.codex.state_db().context("state runtime unavailable")?;
+    let store = Arc::new(FailDeleteOnceQueueStore {
+        fail_next_delete: AtomicBool::new(false),
+        block_complete_after_panic: AtomicBool::new(true),
+        allow_blocked_complete: AtomicBool::new(false),
+        ..FailDeleteOnceQueueStore::new(LocalQueueStore::new(runtime))
+    });
+    let events = Arc::new(RecordingEventSink::default());
+    let staging = QueuedItemService::new(store.clone(), Weak::new(), events.clone());
+    let service = Arc::new(QueuedItemService::new(
+        store.clone(),
+        Arc::downgrade(&test.thread_manager),
+        events.clone(),
+    ));
+    let input = structured_user_input("wait for the actual queue ack");
+    let TurnInput::UserInput { content, .. } = &input else {
+        unreachable!("test input is user input");
+    };
+    let digest = user_input_payload_sha256(content)?;
+    let cursor = events.cursor();
+    let admitted = staging
+        .reconcile(
+            thread_id,
+            test.codex.rollout_path(),
+            input,
+            digest,
+            QueueReconcileMode::AllowIfAbsent,
+        )
+        .await?;
+    let QueueReconcileOutcome::Queued { item: queued, .. } = admitted.outcome else {
+        anyhow::bail!("the exact input was not queued");
+    };
+    assert!(
+        events.cursor() > cursor,
+        "reconciliation emits a change before DB ack"
+    );
+
+    tokio::time::timeout(Duration::from_secs(25), async {
+        let dispatch_service = Arc::clone(&service);
+        let dispatch_thread = Arc::clone(&test.codex);
+        let queued_id = queued.id.clone();
+        let dispatch = tokio::spawn(async move {
+            dispatch_service
+                .start(dispatch_thread.as_ref(), Some(queued_id), None)
+                .await
+        });
+        wait_for_event_with_timeout(
+            test.codex.as_ref(),
+            |event| matches!(event, EventMsg::TurnComplete(_)),
+            Duration::from_secs(25),
+        )
+        .await;
+        while store.complete_attempts.load(Ordering::SeqCst) == 0 {
+            tokio::task::yield_now().await;
+        }
+        assert_eq!(1, response.requests().len());
+        assert_eq!(vec![queued], service.list(thread_id).await?);
+        assert!(
+            !dispatch.is_finished(),
+            "the owned DB completion is still gated"
+        );
+
+        let nonempty = events.nonempty_observed.notified();
+        tokio::pin!(nonempty);
+        nonempty.as_mut().enable();
+        let waiting_events = Arc::clone(&events);
+        let waiting_service = Arc::clone(&service);
+        let waiting = tokio::spawn(async move {
+            waiting_events
+                .wait_for_queue_empty(waiting_service.as_ref(), thread_id, cursor)
+                .await
+        });
+        nonempty.await;
+        assert!(
+            !waiting.is_finished(),
+            "a reconciliation change and TurnComplete cannot stand in for the DB ack"
+        );
+        store.allow_blocked_complete.store(true, Ordering::SeqCst);
+        waiting.await??;
+        assert!(matches!(
+            dispatch.await??,
+            StartIfIdleSubmission::Started { .. }
+        ));
+        assert!(service.list(thread_id).await?.is_empty());
+        assert_eq!(1, response.requests().len());
+        Ok::<(), anyhow::Error>(())
+    })
+    .await??;
     Ok(())
 }

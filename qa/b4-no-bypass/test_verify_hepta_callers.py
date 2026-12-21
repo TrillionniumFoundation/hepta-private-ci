@@ -232,6 +232,40 @@ class CallerProofTests(unittest.TestCase):
         receipt = MODULE.verify(root, root / "CALLERS.toml")
         self.assertEqual(receipt["boundaries"][0]["productCallers"], ["codex-rs/caller/src/lib.rs"])
 
+
+    def test_file_cfg_test_helper_does_not_grant_a_product_callsite(self) -> None:
+        root = self.make_fixture()
+        extra = root / "codex-rs/extra/src"
+        extra.mkdir(parents=True)
+        (extra / "fixture_owner.rs").write_text(
+            "#![allow(dead_code)]\n#![cfg(all(test, unix))]\n"
+            "fn fixture() { Gate::enter(); }\n",
+            encoding="utf-8",
+        )
+        receipt = MODULE.verify(root, root / "CALLERS.toml")
+        self.assertEqual(
+            receipt["boundaries"][0]["productCallers"],
+            ["codex-rs/caller/src/lib.rs"],
+        )
+
+    def test_file_cfg_production_alternative_still_requires_registration(self) -> None:
+        root = self.make_fixture()
+        extra = root / "codex-rs/extra/src"
+        extra.mkdir(parents=True)
+        (extra / "fixture_owner.rs").write_text(
+            "#![cfg(any(test, unix))]\nfn bypass() { Gate::enter(); }\n",
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "unexpected"):
+            MODULE.verify(root, root / "CALLERS.toml")
+
+    def test_file_cfg_test_cannot_satisfy_the_declared_product_caller(self) -> None:
+        root = self.make_fixture()
+        caller = root / "codex-rs/caller/src/lib.rs"
+        caller.write_text("#![cfg(test)]\n" + caller.read_text(), encoding="utf-8")
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "missing"):
+            MODULE.verify(root, root / "CALLERS.toml")
+
     def test_cfg_test_fields_preserve_the_production_suffix(self) -> None:
         root = self.make_fixture()
         extra = root / "codex-rs/extra/src"
@@ -306,6 +340,29 @@ class CallerProofTests(unittest.TestCase):
         )
         with self.assertRaises(MODULE.VerificationFailure):
             MODULE.verify(root, manifest)
+
+
+    def test_file_cfg_preserves_newlines_after_leading_comments(self) -> None:
+        source = "// leading comment\n#![allow(dead_code)]\n#![cfg(test)]\nfn fixture() { Gate::enter(); }\n"
+        stripped = MODULE._strip_cfg_test_items(MODULE._strip_rust_non_code(source))
+        self.assertEqual(stripped.count("\n"), source.count("\n"))
+        self.assertFalse(stripped.strip())
+
+    def test_nested_inner_cfg_cannot_erase_a_product_suffix(self) -> None:
+        source = "mod nested { #![cfg(test)] fn fixture() {} }\nfn product() { Gate::enter(); }\n"
+        stripped = MODULE._strip_cfg_test_items(source)
+        self.assertIn("fn product() { Gate::enter(); }", stripped)
+
+    def test_unknown_file_cfg_conditions_remain_visible(self) -> None:
+        for attribute in ("cfg(not(test))", "cfg(feature = \"enabled\")", "cfg_attr(test, cfg(unix))"):
+            with self.subTest(attribute=attribute):
+                source = f"#![{attribute}]\nfn product() {{ Gate::enter(); }}\n"
+                stripped = MODULE._strip_cfg_test_items(MODULE._strip_rust_non_code(source))
+                self.assertIn("Gate::enter", stripped)
+
+    def test_unbalanced_file_cfg_is_rejected(self) -> None:
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "unbalanced Rust file attribute"):
+            MODULE._strip_cfg_test_items("#![cfg(test)\nfn fixture() { Gate::enter(); }")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 #[cfg(not(windows))]
 use std::fs;
 use std::fs::File;
+#[cfg(not(windows))]
 use std::fs::OpenOptions;
 use std::io::Read;
 use std::io::Write;
@@ -61,6 +62,11 @@ mod barrier;
 mod gate;
 pub(crate) use gate::CognitiveCommitGate;
 pub(crate) use gate::TransactionAttempt;
+
+#[path = "cognitive_lease_clock.rs"]
+mod lease_clock;
+#[cfg(any(test, feature = "qualification-lease-clock"))]
+pub use lease_clock::QualificationLeaseClock;
 
 #[path = "cognitive_checkpoint_bind.rs"]
 mod checkpoint_bind;
@@ -294,7 +300,9 @@ pub struct CognitiveStore {
     pub(crate) owner_agent_id: AgentId,
     path: PathBuf,
     pub(crate) commit_gate: CognitiveCommitGate,
+    pub(crate) federation_peer_pools: Arc<crate::cognitive_federation_pool::FederationPeerPools>,
     _open_guard: Option<Arc<CognitiveStoreOpenGuard>>,
+    local_lease_clock: lease_clock::LocalLeaseClock,
 }
 
 #[derive(Debug)]
@@ -388,7 +396,9 @@ impl CognitiveStore {
             owner_agent_id,
             path,
             commit_gate: CognitiveCommitGate::for_read_only_view(),
+            federation_peer_pools: Arc::default(),
             _open_guard: None,
+            local_lease_clock: lease_clock::LocalLeaseClock::default(),
         }
     }
 
@@ -404,6 +414,14 @@ impl CognitiveStore {
     pub async fn open(layout: &HeptaAgentLayout) -> Result<Self, CognitiveStoreError> {
         let root = create_private_directory(layout.cognitive_root())?;
         let open_guard = CognitiveStoreOpenGuard::acquire_shared(&root)?;
+        Self::open_guarded(layout, root, open_guard).await
+    }
+
+    async fn open_guarded(
+        layout: &HeptaAgentLayout,
+        root: PathBuf,
+        open_guard: Arc<CognitiveStoreOpenGuard>,
+    ) -> Result<Self, CognitiveStoreError> {
         let path = resolve_active_database_path(&root)?;
         let sqlite_home = AbsolutePathBuf::try_from(root.to_path_buf())
             .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?;
@@ -451,7 +469,9 @@ impl CognitiveStore {
             owner_agent_id: layout.agent_id().clone(),
             path,
             commit_gate,
+            federation_peer_pools: Arc::default(),
             _open_guard: Some(open_guard),
+            local_lease_clock: lease_clock::LocalLeaseClock::default(),
         })
     }
 
@@ -681,7 +701,10 @@ fn now_unix_seconds() -> Result<i64, CognitiveStoreError> {
         .map_err(|_| CognitiveStoreError::Unavailable("system clock overflow".to_string()))
 }
 
-async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), CognitiveStoreError> {
+pub(crate) async fn verify_store(
+    pool: &SqlitePool,
+    owner: &AgentId,
+) -> Result<(), CognitiveStoreError> {
     let quick_check = sqlx::query_scalar::<_, String>("PRAGMA quick_check(1)")
         .fetch_all(pool)
         .await
@@ -1669,7 +1692,7 @@ fn valid_recovered_database_filename(value: &str) -> bool {
 }
 
 #[cfg(not(windows))]
-fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreError> {
+pub(crate) fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreError> {
     let pointer = root.join(COGNITIVE_ACTIVE_DB_POINTER);
 
     #[cfg(unix)]
@@ -1752,7 +1775,7 @@ fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreEr
 }
 
 #[cfg(windows)]
-fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreError> {
+pub(crate) fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreError> {
     windows::resolve_active_database_path(root)
 }
 

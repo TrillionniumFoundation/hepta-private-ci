@@ -37,6 +37,7 @@ pub(super) async fn write_frame(
     }
     timeout(IO_TIMEOUT, async {
         writer.write_all(bytes).await?;
+        super::record_phase(super::ControlPhase::Shutdown);
         writer.shutdown().await
     })
     .await

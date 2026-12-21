@@ -39,6 +39,14 @@ currentness, FinalUse posture, idempotency key and rollback reference.
 Until these steps have real execution receipts and accepted CI gates, this is
 an **ABI foundation**, not a production cutover or a closed Phase 2-5.
 
+## Memory and durability limits
+
+Each serialized execution record is limited to 32 KiB. The in-memory journal
+stores accepted records in a `Vec` and enforces no aggregate event-count or byte
+budget. Consumers must bound the admitted workload independently; the record
+limit is not a total journal memory bound. Accepted events also require durable
+owner storage before they can support real execution or recovery.
+
 ## Shadow native Agent Loop cursor (P4 staging)
 
 `shadow_loop.rs` adds a strict, bounded, **volatile** Agentd integration seam.

@@ -310,6 +310,16 @@ impl LearningEvidenceVerifierV1 {
         Ok(())
     }
 
+    /// Recheck an already verified payload against this current trust snapshot.
+    /// Retain the original payload, signer, role and validity-window checks.
+    pub fn revalidate(
+        &self,
+        evidence: &VerifiedLearningEvidenceV1,
+        now: u64,
+    ) -> Result<(), SignedEvidenceError> {
+        evidence.revalidate_current(self, now)
+    }
+
     pub fn verify(
         &self,
         expected_role: LearningEvidenceRoleV1,

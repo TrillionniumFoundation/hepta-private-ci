@@ -96,3 +96,38 @@ async fn windows_sandbox_setup_start_rejects_relative_cwd() -> Result<()> {
     assert!(err.error.message.contains("Invalid request"));
     Ok(())
 }
+
+#[cfg(windows)]
+#[tokio::test]
+async fn windows_sandbox_readiness_refuses_unavailable_legacy_without_reconfiguring() -> Result<()>
+{
+    let codex_home = app_test_support::create_codex_home()?;
+    let config_path = codex_home.path().join("config.toml");
+    std::fs::write(&config_path, "[windows]\nsandbox = \"unelevated\"\n")?;
+    let mut mcp = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .without_auto_env()
+        .build()
+        .await?;
+    timeout(DEFAULT_READ_TIMEOUT, mcp.initialize()).await??;
+    let before = std::fs::read(&config_path)?;
+
+    let request_id = mcp
+        .send_raw_request("windowsSandbox/readiness", /*params*/ None)
+        .await?;
+    let err = timeout(
+        DEFAULT_READ_TIMEOUT,
+        mcp.read_stream_until_error_message(RequestId::Integer(request_id)),
+    )
+    .await??;
+
+    assert_eq!(err.error.code, -32600);
+    assert!(
+        err.error
+            .message
+            .contains("non-admin Windows sandbox is unavailable")
+    );
+    assert!(err.error.message.contains("explicit request"));
+    assert_eq!(std::fs::read(&config_path)?, before);
+    Ok(())
+}

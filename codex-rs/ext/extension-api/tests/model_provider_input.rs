@@ -152,3 +152,108 @@ fn proposal_constructor_rejects_empty_or_over_hard_bounds() {
         EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES as usize
     );
 }
+
+fn proposal_for_kind(
+    developer_policy: bool,
+    content: String,
+    claimed_token_count: u32,
+) -> Result<EphemeralModelInputProposal, codex_extension_api::ModelProviderPolicyError> {
+    let source = EphemeralModelInputSource::parse("hepta_context_compiler_v2").expect("source");
+    if developer_policy {
+        EphemeralModelInputProposal::new_developer_policy(
+            source,
+            "kind-attempt",
+            digest('a'),
+            "kind-thread",
+            "kind-turn",
+            digest('b'),
+            digest('c'),
+            content,
+            claimed_token_count,
+        )
+    } else {
+        EphemeralModelInputProposal::new(
+            source,
+            "kind-attempt",
+            digest('a'),
+            "kind-thread",
+            "kind-turn",
+            digest('b'),
+            digest('c'),
+            content,
+            claimed_token_count,
+        )
+    }
+}
+
+#[test]
+fn developer_policy_shares_host_bounds_and_keeps_legacy_kind_distinct() {
+    for developer_policy in [false, true] {
+        let boundary = proposal_for_kind(
+            developer_policy,
+            "x".repeat(EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES as usize),
+            EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS,
+        )
+        .expect("both modes retain the ordinary exact host ceiling");
+        assert_eq!(boundary.is_developer_policy(), developer_policy);
+        assert_eq!(
+            boundary.into_content().len(),
+            EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES as usize
+        );
+        for (content, tokens) in [
+            ("embedded\0nul".to_owned(), 1),
+            (
+                "x".repeat(EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES as usize + 1),
+                1,
+            ),
+            (
+                "content".to_owned(),
+                EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS + 1,
+            ),
+        ] {
+            let error = expect_invalid(proposal_for_kind(developer_policy, content, tokens));
+            assert_eq!(
+                error.reason_code(),
+                "ephemeral_model_input_proposal_invalid"
+            );
+        }
+    }
+}
+
+#[tokio::test]
+async fn developer_policy_preserves_the_consuming_final_use_guard() {
+    struct Guard(std::sync::Arc<std::sync::atomic::AtomicUsize>);
+    impl codex_extension_api::EphemeralModelInputFinalUseGuard for Guard {
+        fn revalidate(
+            self: Box<Self>,
+        ) -> codex_extension_api::ModelProviderPolicyFuture<'static, ()> {
+            Box::pin(async move {
+                self.0.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                Ok(())
+            })
+        }
+    }
+    let calls = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let proposal = proposal_for_kind(
+        /*developer_policy*/ true,
+        "approved policy".to_owned(),
+        /*claimed_token_count*/ 3,
+    )
+    .expect("developer proposal")
+    .with_final_use_guard(Box::new(Guard(std::sync::Arc::clone(&calls))));
+    assert!(proposal.is_developer_policy());
+    assert_eq!(proposal.attempt_id(), "kind-attempt");
+    assert_eq!(proposal.thread_id(), "kind-thread");
+    assert_eq!(proposal.turn_id(), "kind-turn");
+    assert_eq!(proposal.source_binding_sha256(), &digest('b'));
+    assert_eq!(proposal.content_sha256(), &digest('c'));
+    let (content, guard) = proposal.into_content_and_final_use_guard();
+    assert_eq!(content, "approved policy");
+    assert_eq!(calls.load(std::sync::atomic::Ordering::SeqCst), 0);
+    guard
+        .expect("the existing consuming guard must remain attached")
+        .revalidate()
+        .await
+        .expect("final-use callback");
+    assert_eq!(calls.load(std::sync::atomic::Ordering::SeqCst), 1);
+}

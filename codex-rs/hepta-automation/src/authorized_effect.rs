@@ -772,6 +772,10 @@ impl AutomationStore {
     ///
     /// If a process dies after step 3, a subsequent call returns
     /// `RecoveryRequired` and cannot re-dispatch even with a fresh grant.
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "Retain the original public signature; grouped request APIs own the implementation."
+    )]
     pub async fn execute_authorized_taskflow_effect<D: AuthorizedEffectDriver>(
         &self,
         authority: &FinalUseAuthority,
@@ -1076,39 +1080,13 @@ impl AutomationStore {
         signed_grant: &SignedFinalUseGrant,
         expected_binding: &FinalUseBinding,
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
-        self.execute_authorized_taskflow_effect_async(
-            authority,
-            driver,
-            request.intent,
-            request.wire_payload,
-            request.fence,
-            signed_grant,
-            expected_binding,
-            request.command_id,
-            request.now_ms,
-        )
-        .await
-    }
-
-    /// Async provider variant for exact caller-supplied wire bytes.
-    ///
-    /// The wire payload is hashed inside automation and must equal the durable
-    /// TaskFlow payload digest before a final-use nonce is consumed.  A
-    /// provider-stable logical key is then derived from destination + run +
-    /// step, deliberately excluding the local attempt so a safely retried
-    /// attempt reuses the same provider occurrence identity.
-    pub async fn execute_authorized_taskflow_effect_async<D: AsyncAuthorizedEffectDriver>(
-        &self,
-        authority: &FinalUseAuthority,
-        driver: &mut D,
-        intent: &AuthorizedEffectIntent,
-        wire_payload: &[u8],
-        fence: &TaskFlowFence,
-        signed_grant: &SignedFinalUseGrant,
-        expected_binding: &FinalUseBinding,
-        command_id: &str,
-        now_ms: u64,
-    ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        let AuthorizedEffectExecutionRequest {
+            intent,
+            wire_payload,
+            fence,
+            command_id,
+            now_ms,
+        } = request;
         let provider_intent = self
             .taskflow_provider_effect_intent(intent, wire_payload)
             .await?;
@@ -1278,6 +1256,45 @@ impl AutomationStore {
                 Err(AuthorizedEffectError::ProvenAbsentNeedsNewAttempt)
             }
         }
+    }
+
+    /// Async provider variant for exact caller-supplied wire bytes.
+    ///
+    /// The wire payload is hashed inside automation and must equal the durable
+    /// TaskFlow payload digest before a final-use nonce is consumed.  A
+    /// provider-stable logical key is then derived from destination + run +
+    /// step, deliberately excluding the local attempt so a safely retried
+    /// attempt reuses the same provider occurrence identity.
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "Retain the original public signature; grouped request APIs own the implementation."
+    )]
+    pub async fn execute_authorized_taskflow_effect_async<D: AsyncAuthorizedEffectDriver>(
+        &self,
+        authority: &FinalUseAuthority,
+        driver: &mut D,
+        intent: &AuthorizedEffectIntent,
+        wire_payload: &[u8],
+        fence: &TaskFlowFence,
+        signed_grant: &SignedFinalUseGrant,
+        expected_binding: &FinalUseBinding,
+        command_id: &str,
+        now_ms: u64,
+    ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        self.execute_authorized_taskflow_effect_request_async(
+            authority,
+            driver,
+            AuthorizedEffectExecutionRequest {
+                intent,
+                wire_payload,
+                fence,
+                command_id,
+                now_ms,
+            },
+            signed_grant,
+            expected_binding,
+        )
+        .await
     }
 
     /// Return bounded provider-contact attempts whose terminal observation has

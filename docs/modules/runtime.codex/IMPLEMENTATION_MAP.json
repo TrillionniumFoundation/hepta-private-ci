@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "faffc8b97ba8e3bb09409d8ddcc281b41b7db8a8",
-    "tree": "e0c028b58bdf5aef985a9612a8290feb3c27e583"
+    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "runtime.codex",
@@ -40,7 +40,8 @@
       "operation": "open_thread",
       "nativeSymbol": "pub(crate) async fn thread_start(",
       "sourcePath": "codex-rs/app-server/src/request_processors/thread_processor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "33342dade87180bcbd5e71a678330bd6a5041c5d"
     },
     {
       "designOperation": "submit_turn",
@@ -63,7 +64,8 @@
       "operation": "submit_turn",
       "nativeSymbol": "pub(crate) async fn turn_start(",
       "sourcePath": "codex-rs/app-server/src/request_processors/turn_processor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "9fd203f3d16b03e5c7edafbdb45b63dc741badc5"
     },
     {
       "designOperation": "dispatch_tool",
@@ -94,7 +96,8 @@
       "operation": "dispatch_tool",
       "nativeSymbol": "pub(crate) async fn turn_start(",
       "sourcePath": "codex-rs/app-server/src/request_processors/turn_processor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "9fd203f3d16b03e5c7edafbdb45b63dc741badc5"
     },
     {
       "designOperation": "observe_delivery",
@@ -125,7 +128,8 @@
       "operation": "observe_delivery",
       "nativeSymbol": "pub(crate) async fn turn_start(",
       "sourcePath": "codex-rs/app-server/src/request_processors/turn_processor.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "9fd203f3d16b03e5c7edafbdb45b63dc741badc5"
     }
   ],
   "repositoryControlledGaps": [
@@ -309,15 +313,15 @@
   "sourceObjects": [
     {
       "path": "codex-rs/app-server",
-      "object": "20252dd3c82fcea9f1a0e9ba8f2165a283064e9c"
+      "object": "9d5080f304ff9ed72f06e257f993752839f7eeb1"
     },
     {
       "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
-      "object": "c21eac2f9632547c456af1fb3aed74aa07642652"
+      "object": "33342dade87180bcbd5e71a678330bd6a5041c5d"
     },
     {
       "path": "codex-rs/app-server/src/request_processors/turn_processor.rs",
-      "object": "a9e1e68b78ddf57977eb70497951ca0ac107890e"
+      "object": "9fd203f3d16b03e5c7edafbdb45b63dc741badc5"
     },
     {
       "path": "codex-rs/app-server/tests/suite/v2/thread_start.rs",
@@ -325,7 +329,7 @@
     },
     {
       "path": "codex-rs/app-server/tests/suite/v2/turn_start.rs",
-      "object": "7cf967f0670c8d5b5e258e839e7a1f7a85833c00"
+      "object": "9027e7109db25231529700f5abcfa28df5cda179"
     },
     {
       "path": "codex-rs/codex-app-server/BINDING.json",
@@ -333,11 +337,11 @@
     },
     {
       "path": "codex-rs/core/src/codex_thread.rs",
-      "object": "db4b6b41b5ebe7990d749de7cf16114ac05d9b81"
+      "object": "5508286aebb2fa2a00bbdd87087b952f621c032f"
     },
     {
       "path": "codex-rs/core/src/tools/executed_tool_calls_tests.rs",
-      "object": "c266d7c39056e632333bf30863a6c9f2dfcc2cb9"
+      "object": "5f6000efaf34116e40abae14797df8fac30e4824"
     },
     {
       "path": "codex-rs/core/src/tools/router.rs",
@@ -345,15 +349,37 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/app_runtime.rs",
-      "object": "b25375be9219be18baba2ab4d3488658d0040897"
+      "object": "ee6918640cd980697c695bc73e4852c9e64f782c"
     },
     {
       "path": "codex-rs/hepta-codex-adapter",
-      "object": "2933463da7127f1188f19eee71e27770da667636"
+      "object": "e12b129f45a03f9048d46f3df6d47426c6753657"
     },
     {
       "path": "docs/modules/runtime.codex/TECHNICAL.md",
-      "object": "28590a009a9a3b47042547bb5c6fe23f60bdffad"
+      "object": "cc09842f378fa900454be710e96083c345fa21be"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "0145a8dc49d956d8cab18ae3f27d5c09eda39cea",
+    "tree": "8b7599ceefef40df4544ae93470c5fdc3ff2b255"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/app-server",
+    "codex-rs/app-server/src/request_processors/thread_processor.rs",
+    "codex-rs/app-server/src/request_processors/turn_processor.rs",
+    "codex-rs/app-server/tests/suite/v2/thread_start.rs",
+    "codex-rs/app-server/tests/suite/v2/turn_start.rs",
+    "codex-rs/codex-app-server/BINDING.json",
+    "codex-rs/core/src/codex_thread.rs",
+    "codex-rs/core/src/tools/executed_tool_calls_tests.rs",
+    "codex-rs/core/src/tools/router.rs",
+    "codex-rs/hepta-agentd/src/app_runtime.rs",
+    "codex-rs/hepta-codex-adapter",
+    "docs/modules/runtime.codex/TECHNICAL.md"
   ]
 }

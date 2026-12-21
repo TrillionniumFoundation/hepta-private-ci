@@ -126,7 +126,11 @@ impl PowershellParserProcess {
             .stdout(Stdio::piped())
             .stderr(Stdio::null());
         codex_protocol::shell_environment::scrub_non_inheritable_env_vars(&mut command);
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE parser_spawn_begin");
         let mut child = command.spawn()?;
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE parser_spawn_returned");
         let stdin = match take_child_stdin(&mut child) {
             Ok(stdin) => stdin,
             Err(error) => {
@@ -157,9 +161,15 @@ impl PowershellParserProcess {
         self.next_request_id = self.next_request_id.wrapping_add(1);
         let mut request_json = serialize_request(&request)?;
         request_json.push('\n');
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE request_write_begin");
         self.stdin.write_all(request_json.as_bytes())?;
         self.stdin.flush()?;
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE request_flush_returned");
 
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE response_read_begin");
         let mut response_line = String::new();
         if self.stdout.read_line(&mut response_line)? == 0 {
             return Err(std::io::Error::new(
@@ -168,6 +178,8 @@ impl PowershellParserProcess {
             ));
         }
 
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE response_read_returned");
         let response = deserialize_response(&response_line)?;
         // Requests are serialized today; the id still catches protocol desyncs if stdout is
         // contaminated or the child process is unexpectedly replaced mid-request. That turns an
@@ -182,13 +194,19 @@ impl PowershellParserProcess {
             ));
         }
 
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE response_id_validated");
         Ok(response.into_outcome())
     }
 }
 
 impl Drop for PowershellParserProcess {
     fn drop(&mut self) {
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE parser_drop_begin");
         kill_child(&mut self.child);
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE parser_drop_returned");
     }
 }
 

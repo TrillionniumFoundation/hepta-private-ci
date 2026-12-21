@@ -271,8 +271,8 @@ jobs:
     # Split the native Windows Bazel test leg across separate Windows hosts.
     # Build actions and host-loaded proc macros use the same MSVC ABI as the
     # test binaries, avoiding cross-ABI native archive linkage.
-    # Preserve private cache-fallback headroom and main's shard 3/4 allowance.
-    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || (matrix.shard == 3 || matrix.shard == 4) && 90 || 60 }}
+    # Preserve private cache-fallback headroom and the cold-build allowance for shards 2 through 4.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || (matrix.shard == 2 || matrix.shard == 3 || matrix.shard == 4) && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -292,7 +292,12 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         working-directory: ${{ runner.temp }}
-        run: git config --global core.longpaths true
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw "Failed to enable Git long paths" }
+          $longPaths = git config --get --bool core.longpaths
+          if ($LASTEXITCODE -ne 0 -or $longPaths -ne 'true') { throw "Git long paths verification failed" }
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -442,7 +447,12 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         working-directory: ${{ runner.temp }}
-        run: git config --global core.longpaths true
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw "Failed to enable Git long paths" }
+          $longPaths = git config --get --bool core.longpaths
+          if ($LASTEXITCODE -ne 0 -or $longPaths -ne 'true') { throw "Git long paths verification failed" }
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -540,7 +550,7 @@ jobs:
             target: aarch64-apple-darwin
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runs_on || matrix.os }}
     name: Bazel clippy on ${{ matrix.os }} for ${{ matrix.target }}
     environment:
       name: bazel
@@ -551,7 +561,12 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         working-directory: ${{ runner.temp }}
-        run: git config --global core.longpaths true
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw "Failed to enable Git long paths" }
+          $longPaths = git config --get --bool core.longpaths
+          if ($LASTEXITCODE -ne 0 -or $longPaths -ne 'true') { throw "Git long paths verification failed" }
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -655,7 +670,7 @@ jobs:
             target: aarch64-apple-darwin
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runs_on || matrix.os }}
     name: Verify release build on ${{ matrix.os }} for ${{ matrix.target }}
     environment:
       name: bazel
@@ -666,7 +681,12 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         working-directory: ${{ runner.temp }}
-        run: git config --global core.longpaths true
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw "Failed to enable Git long paths" }
+          $longPaths = git config --get --bool core.longpaths
+          if ($LASTEXITCODE -ne 0 -or $longPaths -ne 'true') { throw "Git long paths verification failed" }
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:

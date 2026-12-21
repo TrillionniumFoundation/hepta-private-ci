@@ -45,6 +45,8 @@ mod hcsn_job;
 mod hcsn_taskflow;
 mod lifecycle;
 mod model;
+#[cfg(target_os = "linux")]
+mod native_process_wait;
 mod neural_circuit;
 mod operation_destination;
 mod runtime_policy;
@@ -184,6 +186,14 @@ pub use model::AutomationTaskId;
 pub use model::AutomationTaskPageV1;
 pub use model::AutomationTaskState;
 pub use model::AutomationTick;
+#[cfg(target_os = "linux")]
+pub use native_process_wait::NativeProcessInputWaitEvidenceV1;
+#[cfg(target_os = "linux")]
+pub use native_process_wait::NativeProcessInputWaitObservationV1;
+#[cfg(target_os = "linux")]
+pub use native_process_wait::NativeProcessInputWaitObserver;
+#[cfg(target_os = "linux")]
+pub use native_process_wait::NativeProcessWaitError;
 pub use neural_circuit::CircuitCompilationReceiptV1;
 pub use neural_circuit::CircuitEdgeV1;
 pub use neural_circuit::CircuitExecutionRequirementsV1;

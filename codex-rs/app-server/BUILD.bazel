@@ -1,5 +1,6 @@
 load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules/testing:qualification_lease_clock.bzl", "qualification_lease_clock_library")
 
 copy_file(
     name = "windows_filesystem_helper_test_resource",
@@ -51,4 +52,9 @@ exports_files(
         "tests/suite/v2/thread_queue.rs",
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
+)
+
+qualification_lease_clock_library(
+    name = "app-server",
+    crate_name = "codex_app_server",
 )

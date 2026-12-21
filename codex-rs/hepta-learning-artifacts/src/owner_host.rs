@@ -24,6 +24,7 @@ use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::path::PathBuf;
 use std::str::FromStr;
+use std::sync::Arc;
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
@@ -76,6 +77,10 @@ pub use read_channel::RootArtifactCurrentReadV1;
 
 #[path = "owner_acknowledgement.rs"]
 mod acknowledgement;
+#[path = "owner_retained_fence.rs"]
+mod retained_fence;
+pub(crate) use retained_fence::RetainedArtifactOwnerFence;
+
 #[path = "owner_current_reader.rs"]
 mod current_reader;
 #[path = "owner_observation.rs"]
@@ -109,7 +114,7 @@ mod pft_sidecars;
 #[path = "owner_publication_suffix.rs"]
 mod publication_suffix;
 #[path = "owner_withdrawal_floor.rs"]
-mod withdrawal_floor;
+pub(crate) mod withdrawal_floor;
 
 pub(crate) use pft_sidecars::PublicationPayloadV1;
 
@@ -453,7 +458,7 @@ impl ArtifactOwnerVerifierV1 {
 /// generation requires constructing a new host.
 pub struct LearningArtifactOwnerHost {
     root: PathBuf,
-    writer_fence: File,
+    writer_fence: Arc<RetainedArtifactOwnerFence>,
     observation_fence: owner_observation::CurrentObservationFenceV1,
     #[cfg(test)]
     pub(crate) acknowledgement_sync_fault: std::sync::atomic::AtomicBool,
@@ -475,12 +480,6 @@ impl fmt::Debug for LearningArtifactOwnerHost {
             .field("trust_digest", &self.verifier.trust_digest())
             .field("producer_id", &self.verified_lease.producer_id)
             .finish()
-    }
-}
-
-impl Drop for LearningArtifactOwnerHost {
-    fn drop(&mut self) {
-        let _ = self.writer_fence.unlock();
     }
 }
 
@@ -527,6 +526,8 @@ impl LearningArtifactOwnerHost {
         required_current_head: Option<SignedCurrentArtifactHeadV1>,
         now: u64,
     ) -> Result<Self, ArtifactOwnerHostError> {
+        let verifier = ArtifactOwnerVerifierV1::new(trust)?;
+        let verified_lease = verifier.verify_writer_lease(&lease, now)?;
         // Creation permissions must not depend on the service manager's umask.
         // DirBuilder leaves existing paths and their permissions unchanged.
         let mut directories = fs::DirBuilder::new();
@@ -545,8 +546,6 @@ impl LearningArtifactOwnerHost {
         ] {
             ensure_real_directory(&root, directory)?;
         }
-        let verifier = ArtifactOwnerVerifierV1::new(trust)?;
-        let verified_lease = verifier.verify_writer_lease(&lease, now)?;
         let fence_path = root.join("writer").join("owner.lock");
         match owner_file_metadata(&fence_path) {
             Ok(_) | Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => {}
@@ -567,7 +566,7 @@ impl LearningArtifactOwnerHost {
             owner_observation::CurrentObservationFenceV1::create_for_writer(&root)?;
         Ok(Self {
             root,
-            writer_fence,
+            writer_fence: Arc::new(RetainedArtifactOwnerFence { file: writer_fence }),
             observation_fence,
             #[cfg(test)]
             acknowledgement_sync_fault: std::sync::atomic::AtomicBool::new(/*v*/ false),
@@ -2577,6 +2576,9 @@ mod current_reader_tests;
 #[path = "owner_nofollow_tests.rs"]
 mod nofollow_tests;
 
+#[cfg(test)]
+#[path = "owner_host_open_tests.rs"]
+mod open_tests;
 #[cfg(all(test, windows))]
 #[path = "owner_recovered_sync_tests.rs"]
 mod recovered_sync_tests;

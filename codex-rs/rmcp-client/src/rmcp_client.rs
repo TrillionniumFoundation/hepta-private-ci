@@ -246,7 +246,7 @@ where
             continue;
         }
 
-        let active_start = Instant::now();
+        let active_start = time::Instant::now();
         tokio::select! {
             result = &mut operation => return Ok(result),
             _ = time::sleep(remaining) => {
@@ -1585,7 +1585,7 @@ mod tests {
         assert_eq!(error.to_string(), "timed out awaiting tools/list after 30s");
     }
 
-    #[tokio::test]
+    #[tokio::test(start_paused = true)]
     async fn active_time_timeout_pauses_while_elicitation_is_pending() {
         let pause_state = ElicitationPauseState::new();
         let pause = pause_state.enter();
@@ -1607,3 +1607,7 @@ mod tests {
         assert_eq!(Ok("done"), operation.await);
     }
 }
+
+#[cfg(test)]
+#[path = "active_time_timeout_tests.rs"]
+mod active_time_timeout_tests;

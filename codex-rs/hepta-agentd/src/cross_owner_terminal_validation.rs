@@ -22,13 +22,17 @@ use crate::decision_replay_binding_payload_v1;
 use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
 use crate::verify_decision_replay_bindings_v1;
 
+pub(super) struct ValidationOwners<'a> {
+    pub(super) ledger: &'a LedgerWriter,
+    pub(super) evaluation_ledger: &'a LedgerWriter,
+    pub(super) owner: &'a LearningArtifactOwnerService,
+}
+
 pub(super) fn validate(
     request: &CrossOwnerTerminalReuseRequestV1,
     recipient: &SharedExperienceUseV1,
     recipient_policy: &CrossOwnerTerminalRecipientPolicyV1,
-    ledger: &LedgerWriter,
-    evaluation_ledger: &LedgerWriter,
-    owner: &LearningArtifactOwnerService,
+    owners: ValidationOwners<'_>,
     now: u64,
     now_unix_micros: u64,
     before_use: impl FnOnce() -> Result<(), CrossOwnerTerminalReuseErrorV1>,
@@ -36,6 +40,11 @@ pub(super) fn validate(
     (ArtifactPublicationReceiptV1, VerifiedCurrentRegistryViewV1),
     CrossOwnerTerminalReuseErrorV1,
 > {
+    let ValidationOwners {
+        ledger,
+        evaluation_ledger,
+        owner,
+    } = owners;
     let training = &request.training_source;
     let artifact = request.candidate.artifact();
     let SharedExperiencePurposeV1::Replay {

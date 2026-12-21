@@ -95,6 +95,16 @@ WINDOWS_WAL_INPUTS = frozenset(
 )
 
 
+# Preserve the former memory qualification's declarative-input triggers without
+# widening every prose edit to the shared native or full-repository jobs.
+MEMORY_FEDERATION_STATIC_INPUTS = frozenset(
+    {
+        "docs/modules/knowledge.graph/IMPLEMENTATION_MAP.json",
+        "qualification/module-execution-dossiers/detail/memory.federation.md",
+        "scripts/hepta-implementation-maps.py",
+    }
+)
+
 CANONICAL_DOC_GROUPS = {
     "docs/modules/MODULES.json": {"lifecycle"},
     "docs/architecture/ARCHITECTURE.json": set(GROUPS),
@@ -108,6 +118,7 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
     derived = force_full
     full_repo = force_full
     windows_wal = force_full
+    memory_federation = force_full
 
     for path in paths:
         parts = PurePosixPath(path).parts
@@ -119,6 +130,11 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
             or any(ord(char) < 32 or ord(char) == 127 for char in path)
         ):
             raise ValueError(f"invalid repository path: {path!r}")
+
+        if path in MEMORY_FEDERATION_STATIC_INPUTS or path.startswith(
+            "docs/modules/memory.federation/"
+        ):
+            memory_federation = True
 
         # The Role control WAL and its owner dependencies require native Windows.
         if path in WINDOWS_WAL_INPUTS or path.startswith("codex-rs/hepta-cell-roles/"):
@@ -242,6 +258,7 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
         "derived": derived,
         "full_repo": full_repo,
         "windows_wal": windows_wal or full_repo,
+        "memory_federation": memory_federation or bool(selected),
     }
 
 

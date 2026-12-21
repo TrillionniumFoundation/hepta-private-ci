@@ -2,8 +2,25 @@
 //! A reservation is one local in-flight slot, not a token or payment grant.
 //! Unknown execution retains that slot; unknown token usage remains `None`.
 
+use crate::control_contracts::OutputStorageMode;
+use crate::control_contracts::ProtectedOutput;
+use crate::control_contracts::ReconciledTerminalStatus;
+use crate::control_contracts::VerifiedExecutionPlan;
+use crate::control_contracts::VerifiedReconciliationReceipt;
+use crate::control_contracts::VerifiedRetirement;
+use sha2::Digest;
+use sha2::Sha256;
 use std::collections::BTreeMap;
+use std::ffi::OsString;
+use std::fs;
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::io::Write;
+use std::path::Path;
+use std::path::PathBuf;
 use std::sync::Arc;
+use std::time::SystemTime;
+use std::time::UNIX_EPOCH;
 
 use serde::Deserialize;
 use serde::Serialize;
@@ -240,6 +257,14 @@ pub struct NativeRunRecord {
     #[serde(default)]
     pub dispatch_rejection: Option<NativeDispatchRejection>,
     pub observation: Option<NativeRunOutput>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub execution_binding: Option<NativeExecutionBinding>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub protected_output: Option<ProtectedOutput>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reconciliation: Option<NativeReconciliationAudit>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub retirement: Option<NativeRetirementAudit>,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -247,6 +272,9 @@ pub(super) struct NativeJournal {
     instance: Arc<()>,
     maximum_in_flight: Option<usize>,
     active_reservations: usize,
+    checkpoint_generation: u64,
+    archive_chain_digest: Option<String>,
+    checkpoint_digest: Option<String>,
     pub(super) records: BTreeMap<String, NativeRunRecord>,
 }
 
@@ -288,6 +316,8 @@ enum Event {
     Observe {
         request_id: String,
         output: NativeRunOutput,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        protected_output: Option<ProtectedOutput>,
     },
     // Immutable terminal bodies need not be journaled again for usage alone.
     RefineUsage {
@@ -295,22 +325,47 @@ enum Event {
         expected_revision: u64,
         observed_output_tokens: u64,
     },
+
+    BindExecution {
+        request_id: String,
+        binding: NativeExecutionBinding,
+    },
+    Reconcile {
+        request_id: String,
+        output: NativeRunOutput,
+        audit: NativeReconciliationAudit,
+    },
+    Retire {
+        request_id: String,
+        audit: NativeRetirementAudit,
+    },
+    CheckpointReference {
+        generation: u64,
+        checkpoint_path: String,
+        checkpoint_digest: String,
+        archive_segment_digest: String,
+        archive_chain_digest: String,
+    },
 }
 
 impl Event {
-    fn request_id(&self) -> &str {
+    fn request_id(&self) -> Option<&str> {
         match self {
             Self::Reserve { request, .. } | Self::ReservePreparedV2 { request, .. } => {
-                &request.request_id
+                Some(&request.request_id)
             }
-            Self::Dispatch { request_id, .. }
+            Self::BindExecution { request_id, .. }
+            | Self::Reconcile { request_id, .. }
+            | Self::Retire { request_id, .. }
+            | Self::Dispatch { request_id, .. }
             | Self::Started { request_id, .. }
             | Self::RejectBeforeStart { request_id, .. }
             | Self::Cancel { request_id }
             | Self::Stop { request_id, .. }
             | Self::AbortBeforeEffect { request_id, .. }
             | Self::Observe { request_id, .. }
-            | Self::RefineUsage { request_id, .. } => request_id,
+            | Self::RefineUsage { request_id, .. } => Some(request_id),
+            Self::CheckpointReference { .. } => None,
         }
     }
 }
@@ -449,6 +504,32 @@ impl DurableInferenceControl {
         request_id: &str,
         dispatch: NativeDispatch,
     ) -> Result<(NativeRunRecord, NativePreEffectAbortToken), Error> {
+        if let Some(binding) = self
+            .native
+            .records
+            .get(request_id)
+            .and_then(|record| record.execution_binding.as_ref())
+        {
+            let now_unix_ms: u64 = SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .map_err(|_| Error::InvalidTime)?
+                .as_millis()
+                .try_into()
+                .map_err(|_| Error::ArithmeticOverflow)?;
+            let request = &self
+                .native
+                .records
+                .get(request_id)
+                .ok_or(Error::RequestNotFound)?
+                .request;
+            if binding.valid_until_unix_ms <= now_unix_ms
+                || binding.provider_id != dispatch.model_provider
+                || binding.worker_generation != request.worker_generation
+                || binding.model_id != request.model
+            {
+                return Err(Error::AssignmentMismatch);
+            }
+        }
         let record = self.dispatch_native(request_id, dispatch)?;
         Ok((
             record.clone(),
@@ -587,6 +668,17 @@ impl DurableInferenceControl {
         if record.observation.as_ref() == Some(&output) {
             return Ok(record.clone());
         }
+        // Every bound terminal or content-bearing refinement uses the authorized
+        // entrypoint. The qualified compact usage event must not bypass the
+        // incoming output policy or durable economic limits.
+        if record.execution_binding.is_some()
+            && (!output.output.is_empty() || output.terminal_observed)
+        {
+            if record.dispatch_rejection.is_some() {
+                return Err(Error::InvalidTransition);
+            }
+            return Err(Error::InvalidIdentity("native protected output"));
+        }
         if let Some(previous) = &record.observation
             && previous.terminal_observed
             && let Some(tokens) = output.observed_output_tokens
@@ -611,6 +703,7 @@ impl DurableInferenceControl {
             Event::Observe {
                 request_id: request_id.to_string(),
                 output,
+                protected_output: None,
             },
         )
     }
@@ -632,9 +725,7 @@ impl DurableInferenceControl {
             .and_then(|bytes| bytes.checked_add(self.neuron.pending_completion_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
             .ok_or(Error::ArithmeticOverflow)?;
-        if committed_and_reserved
-            > super::MAX_JOURNAL_BYTES - 2 * super::MAX_JOURNAL_LINE_BYTES as u64
-        {
+        if committed_and_reserved > super::MAX_JOURNAL_BYTES - COMPACTION_HEADROOM_BYTES {
             return Err(Error::CapacityExceeded);
         }
         Ok(())
@@ -644,7 +735,7 @@ impl DurableInferenceControl {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
-        if event.request_id() != request_id {
+        if event.request_id() != Some(request_id) {
             return Err(Error::AssignmentMismatch);
         }
         // Stage only the affected record. The admission count still covers
@@ -653,6 +744,9 @@ impl DurableInferenceControl {
             instance: Arc::clone(&self.native.instance),
             maximum_in_flight: self.native.maximum_in_flight,
             active_reservations: self.native.active_reservations,
+            checkpoint_generation: self.native.checkpoint_generation,
+            archive_chain_digest: self.native.archive_chain_digest.clone(),
+            checkpoint_digest: self.native.checkpoint_digest.clone(),
             records: BTreeMap::new(),
         };
         if let Some(previous) = self.native.records.get(request_id) {
@@ -671,6 +765,7 @@ impl DurableInferenceControl {
             && previous.state == updated.state
             && previous.turn_id == updated.turn_id
             && previous.observation == updated.observation
+            && previous.protected_output == updated.protected_output
         {
             return Ok(previous.clone());
         }
@@ -698,15 +793,31 @@ impl DurableInferenceControl {
 }
 
 impl NativeJournal {
-    pub(super) fn replay(&mut self, json: &str) -> Result<String, Error> {
+    pub(super) fn replay(&mut self, json: &str) -> Result<Option<String>, Error> {
         let event: Event =
             serde_json::from_str(json).map_err(|_| Error::CorruptJournal("native decode"))?;
-        let request_id = event.request_id().to_string();
+        let request_id = event.request_id().map(str::to_string);
         self.apply(event)?;
         Ok(request_id)
     }
 
     fn apply(&mut self, event: Event) -> Result<(), Error> {
+        if let Event::CheckpointReference {
+            generation,
+            checkpoint_path,
+            checkpoint_digest,
+            archive_segment_digest,
+            archive_chain_digest,
+        } = event
+        {
+            return self.apply_checkpoint_reference(
+                generation,
+                &checkpoint_path,
+                &checkpoint_digest,
+                &archive_segment_digest,
+                &archive_chain_digest,
+            );
+        }
         if let Event::ReservePreparedV2 {
             request,
             maximum_in_flight,
@@ -770,16 +881,25 @@ impl NativeJournal {
                     pre_dispatch_stop: None,
                     dispatch_rejection: None,
                     observation: None,
+                    execution_binding: None,
+                    protected_output: None,
+                    reconciliation: None,
+                    retirement: None,
                 },
             );
             self.active_reservations = active_reservations;
             return Ok(());
         }
         let id = match &event {
-            Event::Reserve { .. } | Event::ReservePreparedV2 { .. } => {
+            Event::Reserve { .. }
+            | Event::ReservePreparedV2 { .. }
+            | Event::CheckpointReference { .. } => {
                 return Err(Error::InvalidTransition);
             }
-            Event::Dispatch { request_id, .. }
+            Event::BindExecution { request_id, .. }
+            | Event::Reconcile { request_id, .. }
+            | Event::Retire { request_id, .. }
+            | Event::Dispatch { request_id, .. }
             | Event::Started { request_id, .. }
             | Event::RejectBeforeStart { request_id, .. }
             | Event::Cancel { request_id }
@@ -791,8 +911,19 @@ impl NativeJournal {
         let record = self.records.get_mut(id).ok_or(Error::RequestNotFound)?;
         let was_active = record.state != NativeReservationState::Released;
         match event {
-            Event::Reserve { .. } | Event::ReservePreparedV2 { .. } => {
+            Event::Reserve { .. }
+            | Event::ReservePreparedV2 { .. }
+            | Event::CheckpointReference { .. } => {
                 return Err(Error::InvalidTransition);
+            }
+            Event::BindExecution { binding, .. } => {
+                if record.state != NativeReservationState::Reserved
+                    || record.execution_binding.is_some()
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                validate_execution_binding(record, &binding)?;
+                record.execution_binding = Some(binding);
             }
             Event::Dispatch { dispatch, .. } => {
                 if record.state != NativeReservationState::Reserved {
@@ -886,6 +1017,11 @@ impl NativeJournal {
                 }
                 if let Some(digest) = &dispatch.codex_authority_witness_sha256 {
                     validate_digest(digest, "native codex authority witness")?;
+                }
+                if let Some(binding) = &record.execution_binding
+                    && dispatch.model_provider != binding.provider_id
+                {
+                    return Err(Error::AssignmentMismatch);
                 }
                 record.dispatch = Some(dispatch);
                 record.state = NativeReservationState::Dispatching;
@@ -984,7 +1120,11 @@ impl NativeJournal {
                 }
                 observation.observed_output_tokens = Some(observed_output_tokens);
             }
-            Event::Observe { output, .. } => {
+            Event::Observe {
+                output,
+                protected_output,
+                ..
+            } => {
                 // A proven pre-admission refusal cannot later acquire a turn.
                 // Uncertain dispatch retains its rejection evidence while the
                 // ordinary observation checks reconcile what actually happened.
@@ -995,7 +1135,74 @@ impl NativeJournal {
                 {
                     return Err(Error::InvalidTransition);
                 }
+                // Bound content must retain the policy-derived metadata.
+                // Keep the qualified reconciliation of uncertain dispatch refusals.
+                if record.execution_binding.is_some()
+                    && protected_output.is_none()
+                    && !output.output.is_empty()
+                {
+                    return Err(Error::InvalidIdentity("native protected output"));
+                }
+                if let Some(protected) = &protected_output {
+                    validate_protected_output_metadata(protected)?;
+                    if record.execution_binding.is_none()
+                        || protected
+                            .journal_marker()
+                            .map_err(|_| Error::InvalidIdentity("native protected output"))?
+                            != output.output
+                    {
+                        return Err(Error::InvalidIdentity("native protected output"));
+                    }
+                }
                 apply_observation(record, output)?;
+                record.protected_output = protected_output;
+            }
+            Event::Reconcile { output, audit, .. } => {
+                if !matches!(
+                    record.state,
+                    NativeReservationState::Dispatching
+                        | NativeReservationState::Running
+                        | NativeReservationState::Cancelling
+                        | NativeReservationState::Indeterminate
+                ) || record.execution_binding.is_none()
+                    || record.dispatch_rejection.is_some()
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                validate_digest(&audit.receipt_digest, "native reconciliation receipt")?;
+                validate_identity(&audit.authenticated_key_id, "native reconciliation key")?;
+                if audit.terminal_sequence == 0 {
+                    return Err(Error::InvalidIdentity(
+                        "native reconciliation terminal sequence",
+                    ));
+                }
+                if let Some(digest) = &audit.output_digest {
+                    validate_digest(digest, "native reconciliation output")?;
+                }
+                apply_observation(record, output)?;
+                record.reconciliation = Some(audit);
+            }
+            Event::Retire { audit, .. } => {
+                if record.execution_binding.is_none()
+                    || record.state != NativeReservationState::Indeterminate
+                    || record.retirement.is_some()
+                    || audit.reason.is_empty()
+                    || audit.reason.len() > 4096
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                validate_digest(&audit.retirement_digest, "native retirement")?;
+                validate_identity(&audit.operator_ids[0], "native retirement operator")?;
+                validate_identity(&audit.operator_ids[1], "native retirement operator")?;
+                validate_identity(&audit.key_ids[0], "native retirement key")?;
+                validate_identity(&audit.key_ids[1], "native retirement key")?;
+                if audit.operator_ids[0] == audit.operator_ids[1]
+                    || audit.key_ids[0] == audit.key_ids[1]
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                record.retirement = Some(audit);
+                record.state = NativeReservationState::Released;
             }
         }
         record.revision = record
@@ -1132,6 +1339,23 @@ fn apply_observation(
     record.observation = Some(output);
     Ok(())
 }
+
+include!("native_control_v2_types.rs");
+include!("native_control_v2_control_a.rs");
+include!("native_control_v2_control_b.rs");
+include!("native_control_v2_control_c.rs");
+include!("native_control_v2_host.rs");
+include!("native_control_v2_recovery.rs");
+include!("native_control_v2_journal.rs");
+include!("native_control_v2_helpers.rs");
+
+#[cfg(test)]
+#[path = "native_control_v2_tests.rs"]
+mod v2_tests;
+
+#[cfg(test)]
+#[path = "native_control_v2_economic_tests.rs"]
+mod economic_tests;
 
 #[cfg(test)]
 #[path = "native_control_tests.rs"]

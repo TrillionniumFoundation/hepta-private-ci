@@ -138,36 +138,16 @@ impl NeuralCircuitCandidateV1 {
         version: u32,
         predecessor_digest: Option<Sha256Digest>,
         entry_node: impl Into<String>,
-        nodes: Vec<CircuitNodeV1>,
-        edges: Vec<CircuitEdgeV1>,
-        requirements: CircuitExecutionRequirementsV1,
-    ) -> Result<Self, TaskFlowError> {
-        Self::new(
-            circuit_id,
-            version,
-            predecessor_digest,
-            entry_node,
-            nodes,
-            edges,
-            requirements.capability_set,
-            requirements.route_policy_digest,
-            requirements.parameter_bundle_digest,
-            requirements.resource_profile_digest,
-        )
-    }
-
-    pub fn new(
-        circuit_id: impl Into<String>,
-        version: u32,
-        predecessor_digest: Option<Sha256Digest>,
-        entry_node: impl Into<String>,
         mut nodes: Vec<CircuitNodeV1>,
         mut edges: Vec<CircuitEdgeV1>,
-        mut capability_set: Vec<String>,
-        route_policy_digest: Sha256Digest,
-        parameter_bundle_digest: Sha256Digest,
-        resource_profile_digest: Sha256Digest,
+        requirements: CircuitExecutionRequirementsV1,
     ) -> Result<Self, TaskFlowError> {
+        let CircuitExecutionRequirementsV1 {
+            mut capability_set,
+            route_policy_digest,
+            parameter_bundle_digest,
+            resource_profile_digest,
+        } = requirements;
         nodes.sort_by(|left, right| left.node_id.cmp(&right.node_id));
         edges.sort_by(|left, right| {
             left.from
@@ -191,6 +171,38 @@ impl NeuralCircuitCandidateV1 {
         candidate.validate_shape()?;
         candidate.circuit_digest = candidate.compute_digest()?;
         Ok(candidate)
+    }
+
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "Retain the original V1 constructor; grouped requirements own the implementation."
+    )]
+    pub fn new(
+        circuit_id: impl Into<String>,
+        version: u32,
+        predecessor_digest: Option<Sha256Digest>,
+        entry_node: impl Into<String>,
+        nodes: Vec<CircuitNodeV1>,
+        edges: Vec<CircuitEdgeV1>,
+        capability_set: Vec<String>,
+        route_policy_digest: Sha256Digest,
+        parameter_bundle_digest: Sha256Digest,
+        resource_profile_digest: Sha256Digest,
+    ) -> Result<Self, TaskFlowError> {
+        Self::new_with_requirements(
+            circuit_id,
+            version,
+            predecessor_digest,
+            entry_node,
+            nodes,
+            edges,
+            CircuitExecutionRequirementsV1 {
+                capability_set,
+                route_policy_digest,
+                parameter_bundle_digest,
+                resource_profile_digest,
+            },
+        )
     }
 
     pub fn validate(&self) -> Result<(), TaskFlowError> {

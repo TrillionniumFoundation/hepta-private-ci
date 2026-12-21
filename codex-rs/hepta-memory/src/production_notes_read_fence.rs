@@ -17,6 +17,19 @@ use crate::production_notes::NotesTerminalReceipt;
 const PAGE_SIZE: i64 = 64;
 const MAX_READ_FLOOR_ROWS: usize = 1024;
 
+type NotesReadFloorRow = (
+    String,
+    i64,
+    String,
+    String,
+    String,
+    String,
+    String,
+    Option<String>,
+    Option<String>,
+    Option<String>,
+);
+
 impl ProductionDurableWriter {
     /// Reject a document older than this original owner's known committed
     /// Notes results, or conflicting content at an already committed revision.
@@ -68,7 +81,7 @@ impl ProductionDurableWriter {
             let mut verified_leases = BTreeSet::new();
             let mut count = 0_usize;
             loop {
-                let rows: Vec<(String, i64, String, String, String, String, String, Option<String>, Option<String>, Option<String>)> = sqlx::query_as(
+                let rows: Vec<NotesReadFloorRow> = sqlx::query_as(
                     "SELECT e.lease_id, e.event_sequence, e.occurrence_key,
                             b.payload_json, b.payload_sha256, e.payload_json, e.payload_sha256,
                             o.destination_id, o.semantic_sha256, o.payload_sha256

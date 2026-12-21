@@ -326,6 +326,26 @@ impl LedgerWriter {
         Ok(self.backend.core()?.records().to_vec())
     }
 
+    /// Observe the two retained files for qualification without reopening paths,
+    /// releasing locks, repairing history, or changing either cursor.
+    /// Each file is bounded to 8 MiB; segmented backends are explicitly unsupported.
+    #[cfg(feature = "qualification-state-observation")]
+    pub fn durable_file_bytes_for_qualification(
+        &mut self,
+    ) -> Result<(Vec<u8>, Vec<u8>), ProductionLedgerError> {
+        let ledger_bytes = match &mut self.backend {
+            LedgerBackend::Durable(ledger) => ledger
+                .bytes_for_qualification()
+                .map_err(DurableLedgerError::from)?,
+            LedgerBackend::Segmented(_) => return Err(ProductionLedgerError::UnsupportedBackend),
+        };
+        let witness_bytes = self
+            .witness
+            .bytes_for_qualification()
+            .map_err(DurableLedgerError::from)?;
+        Ok((ledger_bytes, witness_bytes))
+    }
+
     /// Verify that a currently active authenticated Decision binds this exact
     /// product run identity to the supplied learning episode. Product callers
     /// use this before recording externally observed outcomes so a terminal fact
@@ -350,6 +370,72 @@ impl LedgerWriter {
         } else {
             Err(ProductionLedgerError::Binding(
                 "active decision run/episode binding",
+            ))
+        }
+    }
+
+    /// Verify the complete active intelligence Decision identity before an
+    /// Outcome append. This closes run/episode-only substitution: snapshot,
+    /// selected candidate and decision support must all match the active fact.
+    pub fn verify_active_intelligence_decision_binding(
+        &self,
+        record_id: &StableId,
+        episode_id: &StableId,
+        run_snapshot_digest: Digest32,
+        selected_candidate_id: &StableId,
+        decision_digest: Digest32,
+    ) -> Result<(), ProductionLedgerError> {
+        let ledger = self.backend.core()?;
+        if ledger
+            .active_record_by_id(record_id)?
+            .is_some_and(|record| {
+                matches!(
+                    &record.event,
+                    LedgerEvent::AuthenticatedDecisionV2(value)
+                        if &value.record_id == record_id
+                            && &value.episode_id == episode_id
+                            && value.run_snapshot_digest == run_snapshot_digest
+                            && &value.selected_candidate_id == selected_candidate_id
+                            && value.support_digest == decision_digest
+                )
+            })
+        {
+            Ok(())
+        } else {
+            Err(ProductionLedgerError::Binding(
+                "active intelligence decision binding",
+            ))
+        }
+    }
+
+    /// Check the recorded run relationship for historical Outcome reconciliation.
+    ///
+    /// This includes revoked history and grants no current append authority.
+    /// New Outcome admission must use the active check and normal signed append.
+    pub fn verify_recorded_intelligence_decision_binding(
+        &self,
+        record_id: &StableId,
+        episode_id: &StableId,
+        run_snapshot_digest: Digest32,
+        selected_candidate_id: &StableId,
+        decision_digest: Digest32,
+    ) -> Result<(), ProductionLedgerError> {
+        let ledger = self.backend.core()?;
+        if ledger.record_by_id(record_id)?.is_some_and(|record| {
+            matches!(
+                &record.event,
+                LedgerEvent::AuthenticatedDecisionV2(value)
+                    if &value.record_id == record_id
+                        && &value.episode_id == episode_id
+                        && value.run_snapshot_digest == run_snapshot_digest
+                        && &value.selected_candidate_id == selected_candidate_id
+                        && value.support_digest == decision_digest
+            )
+        }) {
+            Ok(())
+        } else {
+            Err(ProductionLedgerError::Binding(
+                "recorded intelligence decision binding",
             ))
         }
     }
@@ -630,12 +716,34 @@ impl LedgerWriter {
         self.append_retrieval_assignment(predecessor, assignment)
     }
 
+    /// Append an unexposed preparation using the existing writer/witness CAS.
+    pub fn append_retrieval_preparation_current(
+        &mut self,
+        assignment: crate::RetrievalPreparationFactV1,
+    ) -> Result<AppendReceipt, ProductionLedgerError> {
+        let core = self.backend.core()?;
+        let predecessor = core
+            .record_by_id(&assignment.assignment.record_id)?
+            .map_or_else(
+                || {
+                    core.records()
+                        .last()
+                        .map_or(Digest32::ZERO, |record| record.chain_digest)
+                },
+                |record| record.predecessor_chain_digest,
+            );
+        self.commit(predecessor, LedgerEvent::RetrievalPrepared(assignment))
+    }
+
     /// Revalidate a frozen dataset immediately before final artifact use.
     ///
-    /// The receipt first verifies its own immutable identity, then every frozen
-    /// source event must still be present in the current canonical active
+    /// Current root authority and objective must match. The receipt's immutable
+    /// prefix must be witnessed, and every frozen source must be within it and
+    /// still present in the current canonical active
     /// projection. A later correction, revocation or unlearning event therefore
     /// invalidates stale datasets without rewriting their historical receipts.
+    /// This checks metadata consistency, not signed receipt issuance; consumers
+    /// requiring issuance must retain freeze evidence and re-derive the receipt.
     pub fn revalidate_dataset_snapshot(
         &self,
         receipt: &DatasetSnapshotReceiptV3,

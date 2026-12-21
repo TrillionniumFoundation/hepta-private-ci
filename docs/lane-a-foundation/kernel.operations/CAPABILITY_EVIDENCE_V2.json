@@ -8,15 +8,15 @@
       "capabilityId": "kernel.operations.atomic-durable-ledger-outbox.v1",
       "summary": "atomic durable operation ledger and source outbox co-commit",
       "publicSymbols": [
-        "DurableOperationStore::open",
-        "DurableOperationStore::prepare_intent",
-        "OperationIntentV1"
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::open",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::prepare_intent",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationIntentV1"
       ],
       "sourceEvidence": [
         {
           "path": "codex-rs/hepta-operations/src/durable_store.rs",
           "mustContain": [
-            "pub struct DurableOperationStore",
+            "pub struct StandaloneSqliteOperationStore",
             "begin_with(\"BEGIN IMMEDIATE\")",
             "pub async fn prepare_intent("
           ]
@@ -27,6 +27,13 @@
             "CREATE TABLE operation_ledger",
             "CREATE TABLE cross_owner_outbox",
             "FOREIGN KEY (scope_id, operation_id) REFERENCES operation_ledger"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/lib.rs",
+          "mustContain": [
+            "pub use crate::durable_model::StandaloneSqliteOperationIntentV1;",
+            "pub use model::OperationIntentV1;"
           ]
         }
       ],
@@ -57,9 +64,9 @@
       "capabilityId": "kernel.operations.leased-fenced-outbox.v1",
       "summary": "bounded leased outbox claims with generation fencing and crash-reopen takeover",
       "publicSymbols": [
-        "DurableOperationStore::claim_next",
-        "DurableOperationStore::renew_claim",
-        "DurableDispatcher"
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::claim_next",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::renew_claim",
+        "standalone_sqlite_qualification::StandaloneSqliteDispatcher"
       ],
       "sourceEvidence": [
         {
@@ -73,7 +80,7 @@
         {
           "path": "codex-rs/hepta-operations/src/dispatcher.rs",
           "mustContain": [
-            "pub struct DurableDispatcher",
+            "pub struct StandaloneSqliteDispatcher",
             "pub async fn claim_batch("
           ]
         }
@@ -103,17 +110,17 @@
       "capabilityId": "kernel.operations.final-use-reconciliation.v1",
       "summary": "final-use authority dispatch admission with indeterminate recovery and terminal reconciliation",
       "publicSymbols": [
-        "DurableOperationStore::authorize_dispatch",
-        "DurableOperationStore::execute_authorized",
-        "DurableOperationStore::observe_terminal",
-        "AuthorizedDispatch"
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::authorize_dispatch",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::execute_authorized",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::observe_terminal",
+        "standalone_sqlite_qualification::StandaloneAuthorizedDispatch"
       ],
       "sourceEvidence": [
         {
           "path": "codex-rs/hepta-operations/src/durable_store.rs",
           "mustContain": [
             "authority.claim(signed, &binding)?",
-            ".with_verified_use(token, &self.binding",
+            ".with_verified_effect(token, &self.binding",
             "pub async fn observe_terminal("
           ]
         }
@@ -192,9 +199,9 @@
       "capabilityId": "kernel.operations.retention-observability.v1",
       "summary": "bounded retention tombstones and backlog metrics",
       "publicSymbols": [
-        "DurableOperationStore::prune_terminal",
-        "DurableOperationStore::backlog_metrics",
-        "OperationBacklogMetrics"
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::prune_terminal",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::backlog_metrics",
+        "standalone_sqlite_qualification::OperationBacklogMetrics"
       ],
       "sourceEvidence": [
         {

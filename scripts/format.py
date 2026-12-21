@@ -3,11 +3,13 @@
 
 import argparse
 import hashlib
+import io
 import os
 import shlex
 import subprocess
 import sys
 import json
+import zipfile
 
 try:
     import tomllib
@@ -120,6 +122,25 @@ FROZEN_SOURCE_SNAPSHOTS = {
 }
 
 
+# The original HCSN checkpoint was moved, byte for byte, into a complete
+# archive by 76bb27b90beeee9f3cbff6c42d9f2febf6826f9d. Preserve the original
+# checkpoint identity above and verify the inventory, every transport piece,
+# the complete archive, and its embedded checkpoint before accepting storage
+# without the obsolete expanded workspace.
+FROZEN_SOURCE_ARCHIVES = {
+    "qualification/hcsn_implicit_control_20261208/CHECKPOINT_MANIFEST.json": {
+        "inventory": "qualification/hcsn_implicit_control_20261208/ARCHIVE_MANIFEST.json",
+        "inventory_sha256": "5e958ff5560ba74c097ea2ba3792345a8b4f0a86d86a05144019384e43237a15",
+        "inventory_bytes": 220201,
+        "parts_manifest": "qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/manifest.json",
+        "parts_sha256": "f08e3dc8f7aa130a3ef183c6867ebcc335917e249965a0de45b2fa52acec17b1",
+        "parts_bytes": 4081,
+        "archive_sha256": "945fd5cf83eda310f5adcd8970af0697385710175a038c365f53d838d0105e09",
+        "archive_bytes": 12411780,
+    },
+}
+
+
 # The original research execution record binds this exact standalone Rust
 # source. Preserve both the failed first attempt and the recorded final bytes;
 # this is an integrity check, not a claim of new execution qualification.
@@ -169,6 +190,63 @@ def _frozen_snapshot_bytes(
         ) from error
 
 
+def _frozen_archive_checkpoint(
+    relative: str, expected_sha256: str, expected_size: int
+) -> tuple[bytes, set[str]]:
+    """Verify archived storage before reading its original checkpoint metadata."""
+    binding = FROZEN_SOURCE_ARCHIVES[relative]
+    inventory = binding["inventory"]
+    _frozen_snapshot_bytes(
+        inventory, binding["inventory_sha256"], binding["inventory_bytes"]
+    )
+    parts_path = binding["parts_manifest"]
+    parts = json.loads(
+        _frozen_snapshot_bytes(
+            parts_path, binding["parts_sha256"], binding["parts_bytes"]
+        )
+    )
+    if (
+        parts["schema"] != "hepta.blob-parts.v1"
+        or parts["artifact"]["sha256"] != binding["archive_sha256"]
+        or parts["artifact"]["bytes"] != binding["archive_bytes"]
+    ):
+        raise ValueError(f"frozen archive binding changed: {relative!r}")
+    verified = {inventory, parts_path}
+    digest = hashlib.sha256()
+    size = 0
+    chunks = []
+    for entry in parts["parts"]:
+        path = (Path(parts_path).parent / entry["path"]).as_posix()
+        if path in verified:
+            raise ValueError(f"duplicate frozen archive input: {path!r}")
+        data = _frozen_snapshot_bytes(path, entry["sha256"], entry["bytes"])
+        verified.add(path)
+        size += len(data)
+        if size > binding["archive_bytes"]:
+            raise ValueError(f"frozen archive size changed: {relative!r}")
+        digest.update(data)
+        chunks.append(data)
+    if (
+        size != binding["archive_bytes"]
+        or digest.hexdigest() != binding["archive_sha256"]
+    ):
+        raise ValueError(f"frozen archive bytes changed: {relative!r}")
+    try:
+        with zipfile.ZipFile(io.BytesIO(b"".join(chunks))) as archive:
+            entry = archive.getinfo(Path(relative).name)
+            if entry.file_size != expected_size:
+                raise ValueError(f"archived checkpoint size changed: {relative!r}")
+            checkpoint = archive.read(entry)
+    except (KeyError, zipfile.BadZipFile) as error:
+        raise ValueError(f"cannot read archived checkpoint: {relative!r}") from error
+    if (
+        len(checkpoint) != expected_size
+        or hashlib.sha256(checkpoint).hexdigest() != expected_sha256
+    ):
+        raise ValueError(f"archived checkpoint bytes changed: {relative!r}")
+    return checkpoint, verified
+
+
 # These existing publication/source manifests preserve exact historical Rust.
 # Their paths, sizes and bytes are reviewed individually; this is not a directory
 # exemption. New files remain normal formatter inputs, and changed or missing
@@ -198,8 +276,8 @@ FROZEN_RUST_SOURCE_CATALOGS = {
         "path",
     ),
     "qualification/pft-anchored-head-20261210/continuation/manifest.json": (
-        "83baa50b9d1a6f77a0421a64b0d992c2fdd1ec103022cc960614dd7b5a6c4a55",
-        15941,
+        "384e17deb32d31a1acf7e330edc96acff68271a0997ac3e0501b3d01b5f38009",
+        17170,
         "qualification/pft-anchored-head-20261210/continuation",
         "files",
         None,
@@ -316,10 +394,21 @@ def verified_frozen_snapshot_paths() -> frozenset[str]:
         _frozen_snapshot_bytes(path, record["final_source_hash"], source_size)
         verified.update((relative, path))
     for relative, (digest, size, prefix) in FROZEN_SOURCE_SNAPSHOTS.items():
-        manifest = json.loads(_frozen_snapshot_bytes(relative, digest, size))
+        source_manifest = REPO_ROOT / relative
+        expanded = source_manifest.exists() or source_manifest.is_symlink()
+        if relative in FROZEN_SOURCE_ARCHIVES:
+            checkpoint, archive_paths = _frozen_archive_checkpoint(
+                relative, digest, size
+            )
+            verified.update(archive_paths)
+        else:
+            checkpoint = _frozen_snapshot_bytes(relative, digest, size)
+        if expanded:
+            checkpoint = _frozen_snapshot_bytes(relative, digest, size)
+            verified.add(relative)
+        manifest = json.loads(checkpoint)
         if manifest["schema"] != "hcsn.research-checkpoint.v1":
             raise ValueError(f"unexpected frozen snapshot schema: {relative!r}")
-        verified.add(relative)
         directory = Path(relative).parent
         for name, expected in manifest["files"].items():
             if not Path(name).is_relative_to(Path(prefix)):
@@ -328,8 +417,10 @@ def verified_frozen_snapshot_paths() -> frozenset[str]:
             if expected["storage"] != "browsable":
                 if expected["storage"] not in manifest["bundles"]:
                     raise ValueError(f"unknown frozen snapshot storage: {path!r}")
-                # Numeric evidence and oversized source can remain bundled.
-                # A restored source still has to match the same original bytes.
+            if expected["storage"] != "browsable" or not expanded:
+                # Archived storage can retain the complete original checkpoint
+                # without rebuilding its old workspace. Any restored source
+                # still has to match its original bytes.
                 source = REPO_ROOT / path
                 if not source.exists() and not source.is_symlink():
                     continue
@@ -353,6 +444,16 @@ def rust_formatter_group(*, check: bool) -> FormatterGroup:
     return FormatterGroup("Rust", (command,))
 
 
+def is_starlark_path(path: str | Path) -> bool:
+    name = Path(path).name
+    return (
+        name in {"BUILD", "BUILD.bazel", "WORKSPACE", "WORKSPACE.bazel", "MODULE.bazel"}
+        or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
+        or ".bzl." in name
+        or ".sky." in name
+    )
+
+
 def buildifier_formatter_group(
     *, check: bool, paths: list[str] | None = None
 ) -> FormatterGroup:
@@ -369,14 +470,7 @@ def buildifier_formatter_group(
         if not encoded_path:
             continue
         path = Path(os.fsdecode(encoded_path))
-        name = path.name
-        if (
-            name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
-            or name.startswith(("BUILD.", "WORKSPACE."))
-            or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
-            or ".bzl." in name
-            or ".sky." in name
-        ):
+        if is_starlark_path(path):
             buildifier_files.append(path.as_posix())
     buildifier_files.sort()
 
@@ -563,6 +657,9 @@ def changed_paths(base: str | None = None) -> list[str]:
 def rust_file_command(
     path: str, *, check: bool, editions: dict[Path, str] | None = None
 ) -> Command:
+    source = (REPO_ROOT / path).resolve()
+    if not source.is_relative_to(REPO_ROOT.resolve()):
+        raise ValueError("Rust formatting source escapes repository")
     manifest = next(
         (
             parent / "Cargo.toml"
@@ -572,6 +669,28 @@ def rust_file_command(
         None,
     )
     edition = "2021"
+    standalone_config = None
+    if manifest is None:
+        standalone_config = next(
+            (
+                parent / name
+                for parent in (REPO_ROOT / path).parents
+                if parent.is_relative_to(REPO_ROOT)
+                for name in (".rustfmt.toml", "rustfmt.toml")
+                if (parent / name).is_file()
+            ),
+            None,
+        )
+        if standalone_config is not None:
+            if not standalone_config.resolve().is_relative_to(REPO_ROOT.resolve()):
+                raise ValueError("Rust formatter configuration escapes repository")
+            if tomllib is None:
+                raise ValueError(
+                    "Python 3.11+ is required to read standalone Rust formatter configuration"
+                )
+            edition = tomllib.loads(standalone_config.read_text()).get(
+                "edition", "2021"
+            )
     if manifest is not None and editions is not None and manifest in editions:
         edition = editions[manifest]
     elif manifest is not None and tomllib is None:
@@ -624,20 +743,16 @@ def rust_file_command(
                     break
             else:
                 raise ValueError(f"owning Rust workspace missing for {manifest}")
+    if not isinstance(edition, str) or edition not in {"2015", "2018", "2021", "2024"}:
+        raise ValueError(f"invalid Rust edition: {edition!r}")
     if manifest is not None and editions is not None:
         editions[manifest] = str(edition)
-    args = [
-        "rustfmt",
-        "--edition",
-        str(edition),
-        "--config",
-        "imports_granularity=Item,skip_children=true",
-    ]
+    args = ["rustfmt", "--edition", edition]
+    if standalone_config is not None:
+        args.extend(("--config-path", str(standalone_config)))
+    args.extend(("--config", "imports_granularity=Item,skip_children=true"))
     if check:
         args.append("--check")
-    source = (REPO_ROOT / path).resolve()
-    if not source.is_relative_to(REPO_ROOT.resolve()):
-        raise ValueError("Rust formatting source escapes repository")
     # rustup selects a pinned toolchain from the process working directory,
     # not the filename passed to rustfmt. Preserve the owning crate's context.
     directory = manifest.parent if manifest is not None else source.parent
@@ -726,15 +841,7 @@ def scoped_formatter_groups(
                 ),
             )
         )
-    build = [
-        path
-        for path in paths
-        if Path(path).name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
-        or Path(path).name.startswith(("BUILD.", "WORKSPACE."))
-        or path.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
-        or ".bzl." in Path(path).name
-        or ".sky." in Path(path).name
-    ]
+    build = [path for path in paths if is_starlark_path(path)]
     if build:
         groups.append(buildifier_formatter_group(check=check, paths=build))
     for roots, factory in (

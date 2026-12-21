@@ -50,18 +50,49 @@ impl<D: ProcessDriver> Supervisor<D> {
         now: Instant,
     ) {
         let Some(release) = slot.active_release.clone() else {
+            #[cfg(unix)]
+            {
+                slot.matrix.empty_restart_budget_ack = None;
+            }
             slot.matrix.configured = false;
             reset_matrix_restart_budget(slot);
             return;
         };
         let Some(command) = release.matrixd_command().cloned() else {
+            #[cfg(unix)]
+            let already_acknowledged = slot.matrix.empty_restart_budget_ack.as_ref()
+                == Some(release.release_id())
+                && slot.matrix.runtime.is_none()
+                && !slot.matrix.configured
+                && !slot.matrix.degraded
+                && slot.matrix.restart_attempt == 0
+                && slot.matrix.restart_window_started_at.is_none()
+                && slot.matrix.restart_window_started_unix_millis.is_none()
+                && slot.matrix.retry_at.is_none()
+                && !slot.matrix.restart_after_exit
+                && !slot.matrix.restart_exhausted
+                && slot.matrix.last_error.is_none();
             slot.matrix.configured = false;
             slot.matrix.degraded = false;
             slot.matrix.last_error = None;
             reset_matrix_restart_budget(slot);
+            #[cfg(unix)]
+            if !already_acknowledged {
+                // A visible rename is not an ACK. Failed requests stay pending,
+                // including the unchanged file-and-parent synchronization path.
+                slot.matrix.empty_restart_budget_ack = None;
+                if self.persist_restart_budget(agent_id, slot).is_ok() {
+                    slot.matrix.empty_restart_budget_ack = Some(release.release_id().clone());
+                }
+            }
+            #[cfg(not(unix))]
             let _ = self.persist_restart_budget(agent_id, slot);
             return;
         };
+        #[cfg(unix)]
+        {
+            slot.matrix.empty_restart_budget_ack = None;
+        }
         slot.matrix.configured = true;
         if slot.matrix.runtime.is_some() || slot.matrix.restart_exhausted {
             return;
@@ -335,6 +366,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                 });
                 slot.matrix.degraded = false;
                 slot.matrix.restart_exhausted = false;
+                slot.matrix.last_error = None;
                 slot.event(
                     record.lifecycle.generation,
                     SupervisorEventKind::MatrixOrphanAdopted,

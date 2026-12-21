@@ -377,6 +377,11 @@ fn write_record_with_io(
     Ok(())
 }
 
+/// Read and validate the complete current record, including companion-only state.
+pub(crate) fn restart_record_is_present(run_root: &Path) -> Result<bool, SupervisorError> {
+    Ok(read_record(run_root)?.is_some())
+}
+
 pub(crate) fn read_main_restart_budget(
     run_root: &Path,
 ) -> Result<Option<RestartBudgetState>, SupervisorError> {

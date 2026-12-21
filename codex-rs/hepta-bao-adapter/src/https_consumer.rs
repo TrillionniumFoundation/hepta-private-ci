@@ -90,6 +90,13 @@ pub struct BaoAuthBusAdmission {
     pub expires_at_ms: u64,
 }
 
+/// One provider request paired with its host-selected admission. This grouping
+/// carries borrowed inputs only; it does not validate or issue authority.
+pub struct BaoAuthBusRead<'a> {
+    pub admission: &'a BaoAuthBusAdmission,
+    pub request: &'a BaoReadRequest,
+}
+
 /// Independent evidence producer used by the product host. AuthBus verifies
 /// every returned signature; the Bao adapter never owns trusted-time or
 /// settlement signing keys.
@@ -238,16 +245,32 @@ impl BaoClient {
     /// Product composition for a quota-controlled Bao read:
     /// authenticated time -> policy -> reservation -> durable dispatch fence ->
     /// kernel final-use claim -> provider observation -> signed settlement.
-    pub async fn consume_kv_v2_with_authbus<E: BaoAuthBusEvidenceProvider>(
+    /// Group request and admission while preserving the established owner,
+    /// trusted-time challenge, dispatch and final-delivery checks.
+    pub async fn consume_kv_v2_with_authbus_read<E: BaoAuthBusEvidenceProvider>(
         &self,
         authbus: &AuthBusEffectPort<'_>,
-        admission: &BaoAuthBusAdmission,
+        read: BaoAuthBusRead<'_>,
         authority: &FinalUseAuthority,
         grant: &SignedFinalUseGrant,
-        request: &BaoReadRequest,
         evidence: &mut E,
         consumer: impl FnOnce(&[u8]) -> Result<(), ()>,
     ) -> Result<BaoSecretReceipt, BaoAuthBusError> {
+        self.consume_kv_v2_with_authbus(authbus, read, authority, grant, evidence, consumer)
+            .await
+    }
+
+    /// Consume the provider request and its admission as one borrowed input group.
+    pub async fn consume_kv_v2_with_authbus<E: BaoAuthBusEvidenceProvider>(
+        &self,
+        authbus: &AuthBusEffectPort<'_>,
+        read: BaoAuthBusRead<'_>,
+        authority: &FinalUseAuthority,
+        grant: &SignedFinalUseGrant,
+        evidence: &mut E,
+        consumer: impl FnOnce(&[u8]) -> Result<(), ()>,
+    ) -> Result<BaoSecretReceipt, BaoAuthBusError> {
+        let BaoAuthBusRead { admission, request } = read;
         if admission.policy_revision == 0
             || admission.expected_quota_revision == 0
             || admission.amount == 0
@@ -289,11 +312,11 @@ impl BaoClient {
             .await?;
 
         // Re-sample authenticated time immediately before the irreversible
-        // boundary. Once this transition commits, timeout/transport uncertainty
-        // can never refund quota without signed terminal evidence.
+        // boundary. Only the caller that first commits this transition may
+        // contact the provider. Later callers can reconcile, not dispatch.
         let dispatch_time = observe_provider_time(authbus, evidence).await?;
         let dispatched = authbus
-            .mark_dispatch_attempted(
+            .claim_dispatch_attempt(
                 &reservation.reservation_id,
                 reservation.revision,
                 effect_digest,
@@ -371,8 +394,9 @@ impl BaoClient {
     }
 
     /// Claim a kernel permit, fetch exactly one version, then deliver only to
-    /// the supplied trusted in-process consumer under a live revocation fence.
-    /// No automatic retry occurs. The consumer must not reenter the authority.
+    /// the supplied trusted in-process consumer after final live entry validation.
+    /// The entry mutex is released before the bounded callback; later revocation
+    /// cannot undo an entered effect. No automatic retry occurs.
     pub async fn consume_kv_v2(
         &self,
         authority: &FinalUseAuthority,
@@ -538,31 +562,27 @@ async fn settle_observed<E: BaoAuthBusEvidenceProvider>(
     terminal_evidence_digest: Digest32,
     receipt: Option<BaoSecretReceipt>,
 ) -> Result<Option<BaoSecretReceipt>, BaoAuthBusError> {
-    let time = match observe_provider_time(authbus, evidence).await {
-        Ok(time) => time,
-        Err(error) => {
-            return Err(BaoAuthBusError::SettlementPending {
-                reservation_id: reservation.reservation_id.clone(),
-                receipt,
-                control_error: error.to_string(),
-            });
-        }
-    };
-    let signed = evidence.settlement_evidence(
-        reservation,
-        status,
-        observed_cost,
-        terminal_evidence_digest,
-        time.wall_time_ms(),
-    )?;
-    if let Err(error) = authbus.settle(&signed, time).await {
-        return Err(BaoAuthBusError::SettlementPending {
+    let settlement = async {
+        let time = observe_provider_time(authbus, evidence).await?;
+        let signed = evidence.settlement_evidence(
+            reservation,
+            status,
+            observed_cost,
+            terminal_evidence_digest,
+            time.wall_time_ms(),
+        )?;
+        authbus.settle(&signed, time).await?;
+        Ok::<(), BaoAuthBusError>(())
+    }
+    .await;
+    match settlement {
+        Ok(()) => Ok(receipt),
+        Err(error) => Err(BaoAuthBusError::SettlementPending {
             reservation_id: reservation.reservation_id.clone(),
             receipt,
             control_error: error.to_string(),
-        });
+        }),
     }
-    Ok(receipt)
 }
 
 async fn observe_provider_time<E: BaoAuthBusEvidenceProvider>(

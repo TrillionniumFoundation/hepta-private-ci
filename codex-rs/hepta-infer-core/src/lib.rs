@@ -7,11 +7,13 @@
 /// Reusable state machine; does not install a second runtime owner.
 pub mod cell_batch;
 pub mod cell_worker;
+pub mod control_contracts;
 pub mod durable_control;
 mod generation_step;
 pub mod microbatch;
 mod neuron_feature;
 pub mod pinned_projection_v1;
+pub mod recovery_contracts;
 pub mod scoped_cache;
 pub mod sequence_feature_v3;
 pub mod shared_feature;
@@ -299,3 +301,17 @@ mod scaling_tests;
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+pub mod self_iteration_native_wire_v1;
+
+mod self_iteration_model;
+pub use self_iteration_model::MAX_SELF_ITERATION_MODEL_PROMPT_BYTES;
+pub use self_iteration_model::MAX_SELF_ITERATION_MODEL_RESPONSE_BYTES;
+pub use self_iteration_model::SelfIterationModelAssessmentV1;
+pub use self_iteration_model::SelfIterationModelErrorV1;
+pub use self_iteration_model::SelfIterationModelPortV1;
+pub use self_iteration_model::SelfIterationModelRequestV1;
+pub use self_iteration_model::SelfIterationModelRoleV1;
+
+mod self_iteration_failure;
+pub use self_iteration_failure::*;

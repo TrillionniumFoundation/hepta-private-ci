@@ -72,10 +72,12 @@ async fn pq_time_and_settlement_cross_the_existing_bao_product_path() {
     let receipt = client
         .consume_kv_v2_with_authbus(
             &authbus.effects(),
-            &admission,
+            BaoAuthBusRead {
+                admission: &admission,
+                request: &request,
+            },
             &authority,
             &grant,
-            &request,
             &mut evidence,
             |bytes| {
                 assert_eq!(bytes, SECRET.as_bytes());

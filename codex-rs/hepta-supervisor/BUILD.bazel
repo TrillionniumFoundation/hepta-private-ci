@@ -1,4 +1,5 @@
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules/testing:qualification_lease_clock.bzl", "qualification_lease_clock_library")
 
 codex_rust_crate(
     name = "hepta-supervisor",
@@ -8,6 +9,15 @@ codex_rust_crate(
     integration_test_timeout_overrides = {
         "hepta-supervisor-paired_process_product-test": "long",
         "hepta-supervisor-supervisor_hol_qualification-test": "long",
+    },
+    opt_in_binary_features = {
+        "production-authority": [
+            "hepta-authority-signer",
+            "hepta-final-use-approver",
+            "hepta-final-use-revocation-signer",
+            "hepta-final-use-signer",
+            "hepta-supervisor-production-caller",
+        ],
     },
     test_data_extra = glob(
         ["fixtures/robrix-control-v2/**"],
@@ -25,4 +35,11 @@ exports_files(
         "tests/robrix_control_projection.rs",
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
+)
+
+qualification_lease_clock_library(
+    name = "hepta-supervisor",
+    # Reuse the current script; its only link directive is scoped to the paired fixture binary.
+    build_script = ":hepta-supervisor-build-script",
+    crate_name = "codex_hepta_supervisor",
 )

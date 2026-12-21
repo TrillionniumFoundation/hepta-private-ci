@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "86b3f716a8158085e982f88b02a9b949c3b18541",
-    "tree": "5999d012c9092f1408b1dbf7623101549fba8a77"
+    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
   },
   "laneId": "LANE-A-FOUNDATION",
   "module": "kernel.authority",
@@ -34,7 +34,8 @@
       "sourcePathExists": true,
       "designOperation": "claim_deliver_dispatch_external_trust_and_epoch_issuer_rotation",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "f9db8060035429ac71b9616af50ff7183786ca06"
     },
     {
       "operation": "store",
@@ -48,7 +49,8 @@
       "sourcePathExists": true,
       "designOperation": "store",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "6515ffb33977160ba63dbceaa452cdca3fcbeb8b"
     },
     {
       "operation": "authority_lease_registry",
@@ -62,7 +64,8 @@
       "sourcePathExists": true,
       "designOperation": "put_verify_revoke_prune_with_retired_revision_lineage_epoch_authority_lease",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "2de127a11228844d2ef0f446c84399830b1983cc"
     },
     {
       "operation": "final_use_approval_verifier",
@@ -76,7 +79,8 @@
       "sourcePathExists": true,
       "designOperation": "independent_final_use_approval_with_epoch_key_rotation",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "ec9fc7fa36aa2e827e37c4e4a5171e96bae7e621"
     },
     {
       "operation": "final_use_revocation_feed_verifier",
@@ -90,7 +94,8 @@
       "sourcePathExists": true,
       "designOperation": "authenticated_fresh_revocation_ingestion_with_epoch_key_rotation",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "ec9fc7fa36aa2e827e37c4e4a5171e96bae7e621"
     },
     {
       "operation": "authority_external_trust",
@@ -105,7 +110,8 @@
       "sourcePathExists": true,
       "designOperation": "trusted_time_and_external_anti_rollback_frontier",
       "mappingClass": "owner_native_interface",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "043ffd75a20c42935959a98d37f40e3d7229c407"
     },
     {
       "operation": "final_use_revocation_convergence",
@@ -119,7 +125,8 @@
       "sourcePathExists": true,
       "designOperation": "verify_enrolled_node_revocation_convergence",
       "mappingClass": "owner_native_verifier",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "ec9fc7fa36aa2e827e37c4e4a5171e96bae7e621"
     },
     {
       "operation": "verified_use_witness_v1",
@@ -134,7 +141,8 @@
       "sourcePathExists": true,
       "designOperation": "serialize_consumer_entry_or_dispatch_linearization_evidence",
       "mappingClass": "owner_native_evidence",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "bb5847d7f1beabab6e179f0beba349e3278efbf3"
     },
     {
       "operation": "verified_use_token_witness_v1",
@@ -148,7 +156,8 @@
       "sourcePathExists": true,
       "designOperation": "decision_and_audit_projection",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "bb5847d7f1beabab6e179f0beba349e3278efbf3"
     }
   ],
   "repositoryControlledGaps": [
@@ -234,11 +243,11 @@
     },
     {
       "path": "codex-rs/hepta-contracts",
-      "object": "ef347131d464bf26c054d64380ceb80314bfa0d8"
+      "object": "a2a7ce768e15a85039714e649d864743de64f094"
     },
     {
       "path": "codex-rs/hepta-contracts/src/authority_lease.rs",
-      "object": "a057779b317904abf636cd68c850bd66f39b1ee7"
+      "object": "2de127a11228844d2ef0f446c84399830b1983cc"
     },
     {
       "path": "codex-rs/hepta-contracts/src/authority_trust.rs",
@@ -246,23 +255,23 @@
     },
     {
       "path": "codex-rs/hepta-contracts/src/final_use.rs",
-      "object": "b80658047bf1d059b912ec15685140096cacf227"
+      "object": "f9db8060035429ac71b9616af50ff7183786ca06"
     },
     {
       "path": "codex-rs/hepta-contracts/src/final_use_control.rs",
-      "object": "594e7e113b5d7a8428d50151450f3d8cffae9a5f"
+      "object": "ec9fc7fa36aa2e827e37c4e4a5171e96bae7e621"
     },
     {
       "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
-      "object": "b2856f85216e35f13197210523d110b8972c211a"
+      "object": "6515ffb33977160ba63dbceaa452cdca3fcbeb8b"
     },
     {
       "path": "codex-rs/hepta-contracts/src/final_use_tests.rs",
-      "object": "fcfab7c1f0b329290468ac94e1e5de01ec514847"
+      "object": "53b29e15e4baa1c7e6ec2c79af5063f4dc50a3ca"
     },
     {
       "path": "codex-rs/hepta-contracts/src/verified_use_witness.rs",
-      "object": "bd30c5ac0e93891ed7eed57f090babe0902f9382"
+      "object": "bb5847d7f1beabab6e179f0beba349e3278efbf3"
     },
     {
       "path": "codex-rs/hepta-contracts/tests/final_use_linearization.rs",
@@ -280,5 +289,28 @@
       "path": "docs/modules/kernel.authority/TECHNICAL.md",
       "object": "26694ea19236ed2260858c9c8ddd2bab8c420934"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+    "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/src/browser_servo.rs",
+    "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
+    "codex-rs/hepta-contracts",
+    "codex-rs/hepta-contracts/src/authority_lease.rs",
+    "codex-rs/hepta-contracts/src/authority_trust.rs",
+    "codex-rs/hepta-contracts/src/final_use.rs",
+    "codex-rs/hepta-contracts/src/final_use_control.rs",
+    "codex-rs/hepta-contracts/src/final_use_store.rs",
+    "codex-rs/hepta-contracts/src/final_use_tests.rs",
+    "codex-rs/hepta-contracts/src/verified_use_witness.rs",
+    "codex-rs/hepta-contracts/tests/final_use_linearization.rs",
+    "codex-rs/hepta-fleet/src/authority_port.rs",
+    "docs/modules/kernel.authority/TECHNICAL.md"
   ]
 }

@@ -15,6 +15,52 @@ from scripts.hepta_ci_scope import GROUPS, changed_paths, select
 
 
 class ScopeTests(unittest.TestCase):
+    def test_memory_contract_inputs_keep_qualification_without_shared_native_fanout(
+        self,
+    ):
+        for path in (
+            "docs/modules/memory.federation/TECHNICAL.md",
+            "docs/modules/memory.federation/IMPLEMENTATION_MAP.json",
+            "docs/modules/knowledge.graph/IMPLEMENTATION_MAP.json",
+            "qualification/module-execution-dossiers/detail/memory.federation.md",
+            "scripts/hepta-implementation-maps.py",
+        ):
+            with self.subTest(path=path):
+                scope = select([path])
+                self.assertTrue(scope["memory_federation"])
+                self.assertFalse(scope["native"] or scope["full_repo"])
+
+    def test_original_memory_source_and_build_triggers_require_qualification(self):
+        for path in (
+            ".github/workflows/blocking-ci.yml",
+            ".github/workflows/memory-federation-v2-final-verify.yml",
+            ".github/actions/hepta-synthetic-merge/action.yml",
+            "codex-rs/hepta-memory-federation/src/lib.rs",
+            "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+            "codex-rs/hepta-agentd/src/state.rs",
+            "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+            "codex-rs/app-server/src/lib.rs",
+            "qualification/memory-federation/V3_PRODUCTION_CLOSURE.md",
+            "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+            "codex-rs/Cargo.lock",
+        ):
+            with self.subTest(path=path):
+                self.assertTrue(select([path])["memory_federation"])
+        self.assertTrue(select([], force_full=True)["memory_federation"])
+        self.assertTrue(
+            select(["codex-rs/hepta-infer-core/src/lib.rs"])["memory_federation"]
+        )
+
+    def test_unrelated_static_docs_do_not_claim_memory_qualification(self):
+        for paths in (
+            [],
+            ["README.md"],
+            ["docs/modules/inference.control/TECHNICAL.md"],
+            ["docs/modules/SOURCE_BINDINGS.json"],
+        ):
+            with self.subTest(paths=paths):
+                self.assertFalse(select(paths)["memory_federation"])
+
     def test_wal_windows_inputs_keep_scoped_native_and_add_windows(self):
         for path in (
             "codex-rs/hepta-control-plane/src/scope_lane_wal.rs",
@@ -328,6 +374,39 @@ class ScopeTests(unittest.TestCase):
                 paths = changed_paths(base, head)
             finally:
                 os.chdir(previous)
+            # CI fetches the exact base and head independently at depth one.
+            with tempfile.TemporaryDirectory() as checkout:
+
+                def shallow_git(*args):
+                    return (
+                        subprocess.check_output(
+                            ["git", "-C", checkout, *args],
+                            stderr=subprocess.DEVNULL,
+                        )
+                        .decode()
+                        .strip()
+                    )
+
+                shallow_git("init", "-q")
+                for commit in (base, head):
+                    shallow_git(
+                        "fetch",
+                        "-q",
+                        "--no-tags",
+                        "--depth=1",
+                        root.as_uri(),
+                        commit,
+                    )
+                shallow_git("checkout", "-q", "--detach", head)
+                self.assertEqual(shallow_git("rev-parse", "HEAD"), head)
+                self.assertEqual(
+                    shallow_git("rev-parse", "--is-shallow-repository"), "true"
+                )
+                try:
+                    os.chdir(checkout)
+                    self.assertEqual(changed_paths(base, head), paths)
+                finally:
+                    os.chdir(previous)
             self.assertIn("codex-rs/hepta-infer-core/src/old.rs", paths)
             self.assertIn("docs/new name.md", paths)
             self.assertTrue(select(paths)["inference"])

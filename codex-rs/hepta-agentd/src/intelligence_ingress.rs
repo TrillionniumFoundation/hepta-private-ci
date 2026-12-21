@@ -6,8 +6,10 @@
 //! those inputs from the already-durable RunStart record and the current owner
 //! generation.
 
+use codex_hepta_intelligence::CanonicalIntelligenceError;
 use codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1;
 use codex_hepta_intelligence::IntuitionQualificationEvidenceV2;
+use codex_hepta_intelligence::build_legal_candidates;
 use codex_hepta_intuition::AssignmentCommitmentV2;
 use codex_hepta_intuition::CanonicalPolicyProfileV1;
 use codex_hepta_intuition::ScoringCommitmentV2;
@@ -35,6 +37,9 @@ pub struct AgentdIntuitionProductInvocationV1 {
     pub profile_qualification_evidence: SignedLearningEvidenceV1,
     pub runtime_evidence: SignedLearningEvidenceV1,
     pub expected_ledger_head: Digest32,
+    /// The ObjectiveStart Generator signs the original Decision payload using
+    /// agentd_intelligence_decision_snapshot_digest_v1(record, request.snapshot.digest()).
+    /// A canonical-only or different RunStart signature is refused, never rewritten.
     pub decision_evidence: Option<SignedLearningEvidenceV1>,
 }
 
@@ -190,4 +195,33 @@ mod tests {
         );
         let _: Arc<dyn AgentdIntelligenceInvocationProviderV1> = provider;
     }
+}
+
+/// Commit to the exact owner request without granting admission or effect authority.
+/// Candidate order is canonicalized by the existing bounded legal-set validator.
+pub(crate) fn canonical_intelligence_request_digest_v1(
+    request: &CanonicalIntelligenceRunRequestV1,
+) -> Result<Digest32, CanonicalIntelligenceError> {
+    let legal = build_legal_candidates(request.legal_candidates.clone())?;
+    let run_id = request.run_id.as_str().as_bytes();
+    let run_id_len =
+        u32::try_from(run_id.len()).map_err(|_| CanonicalIntelligenceError::Arithmetic)?;
+    let mut bytes = b"hepta.agentd.canonical-intelligence-request.v1\0".to_vec();
+    bytes.extend_from_slice(&run_id_len.to_be_bytes());
+    bytes.extend_from_slice(run_id);
+    bytes.extend_from_slice(request.snapshot.digest().as_array());
+    bytes.extend_from_slice(legal.candidate_set_digest.as_array());
+    for value in [
+        request.budget.total_micros,
+        request.budget.objective_micros,
+        request.budget.utility_micros,
+        request.budget.neural_micros,
+        request.budget.prompt_micros,
+        request.budget.intuition_micros,
+        request.budget.context_micros,
+        request.budget.evaluation_micros,
+    ] {
+        bytes.extend_from_slice(&value.to_be_bytes());
+    }
+    Ok(Digest32::of_bytes(&bytes))
 }

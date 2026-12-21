@@ -69,6 +69,24 @@ pub(super) async fn migrate_owner(
             return Err(AutomationError::AccessDenied);
         }
     }
+    let has_tasks: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM main.sqlite_schema
+                       WHERE type = 'table' AND name = 'automation_tasks')",
+    )
+    .fetch_one(&mut *transaction)
+    .await
+    .map_err(unavailable)?;
+    if has_tasks
+        && sqlx::query_scalar::<_, bool>(
+            "SELECT EXISTS(SELECT 1 FROM automation_tasks WHERE owner_agent_id IS NOT ?)",
+        )
+        .bind(owner_agent_id.as_str())
+        .fetch_one(&mut *transaction)
+        .await
+        .map_err(unavailable)?
+    {
+        return Err(AutomationError::AccessDenied);
+    }
     reconcile_legacy_migration_ids_connection(&mut transaction).await?;
     MIGRATOR
         .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)

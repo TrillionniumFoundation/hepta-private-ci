@@ -1,4 +1,5 @@
 //! Process-only fixtures never import torch or claim successful inference.
+use super::NativeMemoryProcessTerminal;
 use super::execute;
 use crate::native_memory_test_support::config;
 use codex_hepta_types::Digest32;
@@ -39,22 +40,29 @@ fn prepared_worker(temp: &tempfile::TempDir) -> anyhow::Result<crate::NativeMemo
 #[test]
 fn native_memory_timeout_includes_blocked_stdin_and_keeps_failure() {
     let temp = tempfile::tempdir().unwrap();
-    let mut c = prepared_worker(&temp).unwrap();
+    let mut c = prepared_worker(&temp).expect("prepare process-only worker");
     c.timeout_millis = 100;
-    // A 64 KiB payload can fit completely in a normal pipe without a reader.
-    // Keep the bounded fixture larger so the timeout must join a blocked writer.
+    // A 64 KiB payload can fit entirely in a Unix pipe without blocking.
     let input = vec![b'x'; 2 * 1024 * 1024];
     let directory = c
         .receipt_directory
         .join(Digest32::of_bytes(&input).to_string());
     let started = Instant::now();
-    assert!(execute(&c, input, &tokio_util::sync::CancellationToken::new()).is_err());
-    assert!(started.elapsed() < Duration::from_secs(/*secs*/ 3));
+    assert!(
+        execute(
+            &c,
+            input,
+            &tokio_util::sync::CancellationToken::new(),
+            || Ok(())
+        )
+        .is_err()
+    );
+    assert!(started.elapsed() < Duration::from_secs(3));
     let report: serde_json::Value =
         serde_json::from_slice(&std::fs::read(directory.join("process.json")).unwrap()).unwrap();
     assert!(
         report["timed_out"] == true && report["stdin_completed"] == false,
-        "retained process report: {report}",
+        "unexpected child process receipt: {report}"
     );
     assert!(directory.join("stderr.log").is_file());
 }
@@ -62,11 +70,11 @@ fn native_memory_timeout_includes_blocked_stdin_and_keeps_failure() {
 #[test]
 fn native_memory_daemon_lifetime_cancels_child_and_keeps_failure() {
     let temp = tempfile::tempdir().unwrap();
-    let c = prepared_worker(&temp).unwrap();
+    let c = prepared_worker(&temp).expect("prepare process-only worker");
     let cancellation = tokio_util::sync::CancellationToken::new();
     let other = cancellation.clone();
     let cancel = std::thread::spawn(move || {
-        std::thread::sleep(Duration::from_millis(/*millis*/ 100));
+        std::thread::sleep(Duration::from_millis(100));
         other.cancel();
     });
     let started = Instant::now();
@@ -74,10 +82,67 @@ fn native_memory_daemon_lifetime_cancels_child_and_keeps_failure() {
     let directory = c
         .receipt_directory
         .join(Digest32::of_bytes(&input).to_string());
-    assert!(execute(&c, input, &cancellation).is_err());
+    assert!(execute(&c, input, &cancellation, || Ok(())).is_err());
     cancel.join().unwrap();
-    assert!(started.elapsed() < Duration::from_secs(/*secs*/ 3));
+    assert!(started.elapsed() < Duration::from_secs(3));
     let report: serde_json::Value =
         serde_json::from_slice(&std::fs::read(directory.join("process.json")).unwrap()).unwrap();
     assert!(report["owner_cancelled"] == true);
 }
+
+#[test]
+fn native_memory_current_guard_runs_after_setup_and_refuses_child_spawn() {
+    let temp = tempfile::tempdir().unwrap();
+    let c = prepared_worker(&temp).expect("prepare process-only worker");
+    let input = b"pre-spawn guard fixture".to_vec();
+    let directory = c
+        .receipt_directory
+        .join(Digest32::of_bytes(&input).to_string());
+    let expected = input.clone();
+    let entered = std::cell::Cell::new(false);
+    let result = execute(
+        &c,
+        input,
+        &tokio_util::sync::CancellationToken::new(),
+        || {
+            assert_eq!(
+                std::fs::read(directory.join("request.json")).unwrap(),
+                expected
+            );
+            entered.set(true);
+            Err("fixture current owner changed before spawn".to_string())
+        },
+    );
+    let error = result.expect_err("changed owner must refuse spawn");
+    assert_eq!(error.message, "fixture current owner changed before spawn");
+    assert_eq!(error.terminal, NativeMemoryProcessTerminal::NotStarted);
+    assert!(entered.get());
+    assert!(!directory.join("process.json").exists());
+}
+
+#[test]
+fn native_memory_cancellation_during_final_guard_refuses_child_spawn() {
+    let temp = tempfile::tempdir().unwrap();
+    let c = prepared_worker(&temp).expect("prepare process-only worker");
+    let input = b"cancel inside final guard fixture".to_vec();
+    let directory = c
+        .receipt_directory
+        .join(Digest32::of_bytes(&input).to_string());
+    let cancellation = tokio_util::sync::CancellationToken::new();
+    let entered = std::cell::Cell::new(false);
+    let result = execute(&c, input, &cancellation, || {
+        assert!(directory.join("request.json").is_file());
+        entered.set(true);
+        cancellation.cancel();
+        Ok(())
+    });
+    assert!(entered.get());
+    let error = result.expect_err("cancelled owner must refuse spawn");
+    assert_eq!(error.message, "native owner is closed");
+    assert_eq!(error.terminal, NativeMemoryProcessTerminal::NotStarted);
+    assert!(!directory.join("process.json").exists());
+}
+
+#[cfg(unix)]
+#[path = "native_memory_process_pipe_tests.rs"]
+mod pipe_tests;

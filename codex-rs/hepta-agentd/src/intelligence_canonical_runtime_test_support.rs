@@ -1,4 +1,5 @@
 use super::*;
+use crate::intelligence_authority_test_support::fixture_runner;
 
 use std::fs::File;
 use std::fs::OpenOptions;
@@ -350,7 +351,7 @@ pub(super) async fn runtime_fixture(body_generation: u64, drain_on_build: bool) 
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
+    let runner = fixture_runner(authority, authority_verifier())
         .expect("runner")
         .with_evaluation_trust(trust)
         .expect("signed evaluator trust");

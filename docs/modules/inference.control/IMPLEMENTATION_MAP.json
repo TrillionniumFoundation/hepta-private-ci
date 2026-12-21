@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "c2898ad077e3701b69e1707b7d4b6e929c6f3294",
-    "tree": "114d81576c58f312b2ef5c00d6107ed3fef9ed5d"
+    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "inference.control",
@@ -40,7 +40,8 @@
       "operation": "reserve_request",
       "nativeSymbol": "pub fn reserve_native(",
       "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "10a20a8806c0f19c24f823e998ce02b5f0c1aab2"
     },
     {
       "designOperation": "schedule",
@@ -63,7 +64,8 @@
       "operation": "schedule",
       "nativeSymbol": "pub fn dispatch_native(",
       "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "10a20a8806c0f19c24f823e998ce02b5f0c1aab2"
     },
     {
       "designOperation": "cancel",
@@ -86,7 +88,8 @@
       "operation": "cancel",
       "nativeSymbol": "pub fn cancel_native(",
       "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "10a20a8806c0f19c24f823e998ce02b5f0c1aab2"
     },
     {
       "designOperation": "settle",
@@ -109,7 +112,8 @@
       "operation": "settle",
       "nativeSymbol": "pub fn settle_native(",
       "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "10a20a8806c0f19c24f823e998ce02b5f0c1aab2"
     }
   ],
   "repositoryControlledGaps": [
@@ -148,5 +152,20 @@
   "sourceRoot": [
     "codex-rs/hepta-infer-core",
     "codex-rs/hepta-inferd"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+    "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-infer-core",
+    "codex-rs/hepta-infer-core/src/native_control.rs",
+    "codex-rs/hepta-infer-core/src/native_control_tests.rs",
+    "codex-rs/hepta-inferd",
+    "docs/modules/inference.control/TECHNICAL.md"
   ]
 }

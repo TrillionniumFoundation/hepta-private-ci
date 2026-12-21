@@ -1503,6 +1503,10 @@ async fn reconcile_legacy_migration_ids_connection(
 #[path = "migration_convergence_tests.rs"]
 mod migration_convergence_tests;
 
+#[cfg(test)]
+#[path = "migration_process_recovery_tests.rs"]
+mod migration_process_recovery_tests;
+
 #[path = "store_open.rs"]
 mod open;
 

@@ -1,5 +1,9 @@
 # Objective admission history
 
+> Source integration note: this document retains the original recovered Rust interface
+> description and the later current-source adaptations. Test descriptions identify
+> coverage in source; current execution results belong to exact-revision gate receipts.
+
 `AgentdClient::objective_admission` reads one retained ObjectiveStart request through the existing
 control socket. The objective owner advertises `objective.admission.read` version 1.0 and owns
 the original RunStart journal. This API adds no store, witness, issuer or execution path.

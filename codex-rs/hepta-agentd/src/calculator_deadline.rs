@@ -45,8 +45,24 @@ impl Deadline {
     }
 }
 fn now() -> io::Result<u64> {
-    crate::root_observation_cache::boottime_ns()
-        .map_err(|_| io::Error::other("original Calculator boottime clock unavailable"))
+    // Preserve the original Linux suspend-aware clock without importing the
+    // unrelated Root observation cache or creating a replacement time source.
+    let mut stamp = libc::timespec {
+        tv_sec: 0,
+        tv_nsec: 0,
+    };
+    if unsafe { libc::clock_gettime(libc::CLOCK_BOOTTIME, &mut stamp) } != 0
+        || stamp.tv_sec < 0
+        || !(0..1_000_000_000).contains(&stamp.tv_nsec)
+    {
+        return Err(io::Error::other(
+            "original Calculator boottime clock unavailable",
+        ));
+    }
+    (stamp.tv_sec as u64)
+        .checked_mul(1_000_000_000)
+        .and_then(|seconds| seconds.checked_add(stamp.tv_nsec as u64))
+        .ok_or_else(|| io::Error::other("original Calculator boottime clock unavailable"))
 }
 fn expired() -> io::Error {
     io::Error::new(io::ErrorKind::TimedOut, "Calculator total deadline elapsed")

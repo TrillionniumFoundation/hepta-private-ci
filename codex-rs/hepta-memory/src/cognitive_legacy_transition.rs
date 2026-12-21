@@ -156,7 +156,9 @@ impl CognitiveStore {
                 owner_agent_id: layout.agent_id().clone(),
                 path: staging.clone(),
                 commit_gate: gate.clone(),
+                federation_peer_pools: std::sync::Arc::default(),
                 _open_guard: Some(Arc::new(exclusive)),
+                local_lease_clock: crate::cognitive_store::lease_clock::LocalLeaseClock::default(),
             };
             let mut transaction = store
                 .pool

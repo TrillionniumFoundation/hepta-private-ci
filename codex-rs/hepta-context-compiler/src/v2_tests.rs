@@ -358,9 +358,9 @@ fn deterministic_value_per_token_preserves_mandatory_floors() {
     reversed.reverse();
 
     let left = compile_v2(request(candidates, /*token_budget*/ 80))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     let right = compile_v2(request(reversed, /*token_budget*/ 80))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
 
     assert_eq!(left, right);
     assert_eq!(left.receipt().used_tokens(), 80);
@@ -429,15 +429,15 @@ fn mandatory_group_policy_is_bound_even_when_selected_set_is_identical() {
         vec![first.clone(), second.clone()],
         /*token_budget*/ 60,
     ))
-    .unwrap_or_else(|_| panic!("valid ungrouped compilation"));
+    .unwrap_or_else(|error| panic!("valid ungrouped compilation: {error}"));
     let mut grouped_request = request(vec![first, second], /*token_budget*/ 60);
     grouped_request.mandatory_groups = vec![MandatoryContextGroupV2 {
         group_id: id("group:evidence"),
         item_ids: vec![id("item:citation"), id("item:contradiction")],
         reason_digest: digest("citation-contradiction-obligation"),
     }];
-    let grouped =
-        compile_v2(grouped_request).unwrap_or_else(|_| panic!("valid grouped compilation"));
+    let grouped = compile_v2(grouped_request)
+        .unwrap_or_else(|error| panic!("valid grouped compilation: {error}"));
 
     assert_eq!(
         ungrouped.receipt().selected_item_ids(),
@@ -703,7 +703,7 @@ fn raw_candidate_and_realization_bytes_are_bounded_before_serialization() {
         &snapshot,
     );
     let compiled = compile_v2(request(vec![candidate], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     realized.content = vec![b'x'; MAX_CONTEXT_ITEM_BYTES_V2 + 1];
     assert_eq!(
         record_serialization(
@@ -737,7 +737,7 @@ fn attachment_revalidation_rejects_compile_then_revoke_toc_tou() {
     );
     let admission_id = trusted.admission.admission_id().clone();
     let compiled = compile_v2(request(vec![trusted], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     let serialization = record_serialization(
         &compiled,
         &profile(),
@@ -784,7 +784,7 @@ fn serialization_validates_real_bytes_and_tokenizes_final_payload() {
         &snapshot,
     );
     let compiled = compile_v2(request(vec![trusted], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
 
     let item_debug = format!("{realized:?}");
     assert!(item_debug.contains("content_bytes: 20"));
@@ -827,7 +827,7 @@ fn serialization_rejects_payload_realization_that_does_not_match_selected_digest
         &snapshot,
     );
     let compiled = compile_v2(request(vec![trusted], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     realized.content[0] ^= 1;
 
     assert_eq!(
@@ -861,7 +861,7 @@ fn final_serialized_token_count_must_fit_budget_including_framing() {
         &snapshot,
     );
     let compiled = compile_v2(request(vec![trusted], /*token_budget*/ 20))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
 
     assert_eq!(
         record_serialization(
@@ -895,7 +895,7 @@ fn provider_receipt_bound_to_exact_payload_and_pre_dispatch_witness_creates_deli
         &snapshot,
     );
     let compiled = compile_v2(request(vec![trusted], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     let serialization = record_serialization(
         &compiled,
         &profile(),
@@ -1052,7 +1052,7 @@ fn provider_owned_attempt_witness_is_authenticated_by_delivery_verifier() {
         &snapshot,
     );
     let compiled = compile_v2(request(vec![trusted], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     let serialization = record_serialization(
         &compiled,
         &profile(),
@@ -1129,7 +1129,7 @@ fn provider_payload_binding_must_match_exact_serialized_payload() {
         &snapshot,
     );
     let compiled = compile_v2(request(vec![candidate], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     let serialization = record_serialization(
         &compiled,
         &profile(),
@@ -1197,7 +1197,7 @@ fn provider_input_witness_must_bind_current_pre_dispatch_revalidation() {
         &snapshot,
     );
     let compiled = compile_v2(request(vec![candidate], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     let serialization = record_serialization(
         &compiled,
         &profile(),
@@ -1267,7 +1267,7 @@ fn provider_and_model_identity_must_match_exact_model_profile() {
         &snapshot,
     );
     let compiled = compile_v2(request(vec![candidate], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     let serialization = record_serialization(
         &compiled,
         &profile(),
@@ -1335,7 +1335,7 @@ fn independent_provider_evidence_verifier_is_required() {
         &snapshot,
     );
     let compiled = compile_v2(request(vec![candidate], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     let serialization = record_serialization(
         &compiled,
         &profile(),
@@ -1408,7 +1408,7 @@ fn delivery_preparation_rejects_snapshot_time_rollback_even_with_same_epoch() {
         &initial_snapshot,
     );
     let compiled = compile_v2(request(vec![trusted], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     let serialization = record_serialization(
         &compiled,
         &profile(),
@@ -1469,7 +1469,7 @@ fn delivery_preparation_revalidates_and_rejects_revocation_after_attachment() {
     );
     let admission_id = trusted.admission.admission_id().clone();
     let compiled = compile_v2(request(vec![trusted], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     let serialization = record_serialization(
         &compiled,
         &profile(),
@@ -1525,7 +1525,7 @@ fn indeterminate_provider_terminal_remains_indeterminate() {
         &snapshot,
     );
     let compiled = compile_v2(request(vec![candidate], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     let serialization = record_serialization(
         &compiled,
         &profile(),
@@ -1638,7 +1638,7 @@ fn tokenizer_generation_secret_and_profile_drift_fail_closed() {
         &snapshot,
     );
     let compiled = compile_v2(request(vec![candidate], /*token_budget*/ 100))
-        .unwrap_or_else(|_| panic!("valid compilation"));
+        .unwrap_or_else(|error| panic!("valid compilation: {error}"));
     let mut wrong_profile = profile();
     wrong_profile.template_digest = digest("different-template");
     assert_eq!(

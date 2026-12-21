@@ -1,4 +1,12 @@
-# One normal Git publication of the approved originals
+# Historical native Git publication preparation
+
+This directory preserves the source preparation and failure observations for an
+earlier fixed publication attempt. Its proposed workflow is absent from the
+active workflow set. The unchanged [preparation identity](../main-consolidation/history/official-generation-custody-native-20261201-fadf/IDENTITY.json)
+is retained with consolidation history; its source entries describe that
+original preparation. The original operation description follows.
+
+## Original publication contract
 
 This stage publishes the same 25 reviewed files, exact tree
 `db57095fb7c35aba451298fc0499fc607b931ddf`, and original commit

@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "7d4363d9f00d1b3088a6a882e4916bd95f95e0c5",
-    "tree": "cc8fb3799764e570f28b888bfc689fed39fd7432"
+    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "runtime.agentd",
@@ -38,7 +38,8 @@
       "operation": "compose_runtime",
       "nativeSymbol": "pub fn compose_runtime(",
       "sourcePath": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "a37c0ffeb304cf03e12609dfc0e7ac0223bf1513"
     },
     {
       "designOperation": "start_run",
@@ -61,7 +62,8 @@
       "operation": "start_run",
       "nativeSymbol": "pub fn start_run(",
       "sourcePath": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "a37c0ffeb304cf03e12609dfc0e7ac0223bf1513"
     },
     {
       "designOperation": "admit_revalidated_run_start",
@@ -86,13 +88,29 @@
           "path": "codex-rs/hepta-agentd/src/lane_b_runtime_tests.rs",
           "kind": "durable_run_start_projection",
           "command": "just test -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/intelligence_run_start_tests.rs",
+          "kind": "complete_original_run_start_binding",
+          "command": "just test -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/intelligence_product_deadline_tests.rs",
+          "kind": "non_resettable_remaining_budget",
+          "command": "just test -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/intuition_policy_recording_tests.rs",
+          "kind": "configured_signed_recording",
+          "command": "just test -p codex-hepta-agentd --lib"
         }
       ],
-      "sourceSemantics": "Projects only a product-revalidated durable RunStartRecordV1 into the sole daemon coordinator. request_digest is admitted_source_digest; body/artifact/authority/generation/fence/deadline are exact durable fields. ExplicitAbstain never enters runtime admission. Authentication/currentness remains a caller precondition.",
+      "sourceSemantics": "Projects only the exact product-revalidated original durable RunStartRecordV1 into the sole daemon coordinator. The shared projection preserves request/body/artifact/authority/generation/fence/deadline fields. The configured State caller authenticates full framed provenance and checks current authority plus the original microsecond deadline and retained non-resettable Instant after waiting; projection alone grants no authority. ExplicitAbstain never enters admission.",
       "operation": "admit_revalidated_run_start",
       "nativeSymbol": "pub(crate) fn start_revalidated_run_start(",
       "sourcePath": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "a37c0ffeb304cf03e12609dfc0e7ac0223bf1513"
     },
     {
       "designOperation": "cancel_run",
@@ -115,7 +133,8 @@
       "operation": "cancel_run",
       "nativeSymbol": "pub fn cancel_run(",
       "sourcePath": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "a37c0ffeb304cf03e12609dfc0e7ac0223bf1513"
     },
     {
       "designOperation": "attach_context",
@@ -138,7 +157,8 @@
       "operation": "attach_context",
       "nativeSymbol": "pub fn attach_context(",
       "sourcePath": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "a37c0ffeb304cf03e12609dfc0e7ac0223bf1513"
     },
     {
       "designOperation": "daemon_run_lifecycle_control",
@@ -174,7 +194,8 @@
       "operation": "daemon_run_lifecycle_control",
       "nativeSymbol": "crate::AgentdMethod::RunStart",
       "sourcePath": "codex-rs/hepta-agentd/src/state_control.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "8bd64b93d0cb16eb80c0e8207699a9d353d61854"
     },
     {
       "designOperation": "agentd_neuron_owner",
@@ -212,7 +233,8 @@
       "operation": "agentd_neuron_owner",
       "nativeSymbol": "pub struct AgentdNeuronOwner",
       "sourcePath": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "58b196367826f87b9a0c65f7d24fd229b8d47413"
     },
     {
       "operation": "shared_terminal_cell_train",
@@ -232,7 +254,8 @@
       "authority": "none",
       "sourcePathExists": true,
       "buildTarget": "codex-hepta-agentd",
-      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority."
+      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority.",
+      "sourceBlob": "3928e0539087f9e958ffcd1b9bbc51fbeac48d35"
     },
     {
       "operation": "shared_terminal_cell_load",
@@ -252,7 +275,8 @@
       "authority": "none",
       "sourcePathExists": true,
       "buildTarget": "codex-hepta-agentd",
-      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority."
+      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority.",
+      "sourceBlob": "3928e0539087f9e958ffcd1b9bbc51fbeac48d35"
     },
     {
       "operation": "shared_terminal_cell_predict",
@@ -272,12 +296,135 @@
       "authority": "none",
       "sourcePathExists": true,
       "buildTarget": "codex-hepta-agentd",
-      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority."
+      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority.",
+      "sourceBlob": "3928e0539087f9e958ffcd1b9bbc51fbeac48d35"
+    },
+    {
+      "operation": "record_configured_policy_decision",
+      "designOperation": "record_configured_policy_decision",
+      "nativeSymbol": "AgentdIntelligenceLearningHostV1::record_policy_decision",
+      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_policy_recording.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_explicit_configuration_default_provider_absent",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "symbol": "LedgerWriter",
+          "ownerModule": "learning.ledger",
+          "buildTarget": "codex-hepta-learning-ledger",
+          "role": "sole_writer_policy_recording"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-agentd/src/intuition_policy_recording_tests.rs",
+          "kind": "normal_native_source_fixture",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs",
+          "kind": "normal_native_source_fixture",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        }
+      ],
+      "sourceSemantics": "Locks outbox then the sole existing writer; full prepared proof and fresh admission are checked under that writer. Known committed and physically unknown facts remain distinct. Observation-only recovery cannot append without the missing proof.",
+      "sourcePathExists": true,
+      "sourceBlob": "ba0d43772b435e01ad9f86e5cbd942c8a9fd3d9b",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/intelligence_policy_recording.rs",
+        "symbol": "pub(crate) fn record_policy_decision(",
+        "buildTarget": "codex-hepta-agentd"
+      },
+      "buildTarget": "codex-hepta-agentd"
+    },
+    {
+      "operation": "advertise_configured_canonical_capability",
+      "designOperation": "advertise_configured_canonical_capability",
+      "nativeSymbol": "canonical_intelligence_enabled",
+      "sourcePath": "codex-rs/hepta-agentd/src/state.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_configuration_readiness_only",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-agentd/src/intuition_policy_capability_tests.rs",
+          "kind": "normal_native_source_fixture",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        }
+      ],
+      "sourceSemantics": "The actual response requires the runner/provider pair and the existing serving-profile host predicate. Missing or legacy Production host does not advertise; explicit Development/Test compatibility remains. This is configuration readiness, not current request admission.",
+      "sourcePathExists": true,
+      "sourceBlob": "bdce3fddf48bcedc2f3370461a622312122db95b",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/state.rs",
+        "symbol": "canonical_intelligence_enabled",
+        "buildTarget": "codex-hepta-agentd"
+      },
+      "buildTarget": "codex-hepta-agentd"
+    },
+    {
+      "operation": "retrieval_context_provider",
+      "designOperation": "retrieval_context_provider",
+      "nativeSymbol": "pub struct ProductMemoryRetrievalContextV1",
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_retrieval_provider.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_provider_tests.rs",
+          "kind": "normal_native_source_fixture",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        }
+      ],
+      "state": "source_implemented_explicit_host_adapter_not_ambiently_activated",
+      "authority": "none",
+      "sourcePathExists": true,
+      "buildTarget": "codex-hepta-agentd",
+      "sourceSemantics": "Host-managed typed snapshot and local revision CAS around an explicitly supplied authoritative current-context delegate. The delegate runs outside the local lock; use then rechecks exact context/generation, revision/digest, and the original lease interval. Snapshot export writes no file and does not authenticate recovery or establish independent rollback protection.",
+      "sourceBlob": "667642d6c4936eb61de17878d80e072004d2b854"
+    },
+    {
+      "operation": "cognitive_retrieval_profile_selection",
+      "designOperation": "cognitive_retrieval_profile_selection",
+      "nativeSymbol": "pub enum CognitiveRetrievalMode",
+      "sourcePath": "codex-rs/hepta-agentd/src/config.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "role": "delegated_callee",
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+          "symbol": "read_with_retrieval_context_and_learning",
+          "buildTarget": "codex-hepta-agentd",
+          "ownerModule": "runtime.agentd"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-agentd/src/config_tests.rs",
+          "kind": "normal_native_source_fixture",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_modes_tests.rs",
+          "kind": "real_learning_writer_fixture",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        }
+      ],
+      "state": "source_implemented_startup_profile_with_explicit_context_dependency",
+      "authority": "none",
+      "sourcePathExists": true,
+      "buildTarget": "codex-hepta-agentd",
+      "sourceSemantics": "Write-once compatibility, shadow, deterministic canary, and required profiles preserve existing authentication and owner final-use checks. Observation-only delivery keeps compatibility ordering and optional ranker, while the sole LedgerWriter records empty HNMF delivered candidates, false exposure, and no HNMF publication/downstream-policy digest. This source mapping is not a platform-execution, rollout, or efficacy claim.",
+      "sourceBlob": "be1acbc2b281960abd51fb2e291abb3a067099fd"
     }
   ],
   "repositoryControlledGaps": [
     "Compose the canonical caller through runtime.codex so physical turn start/interrupt and terminal observations are real invocation edges rather than design-only delegated targets.",
-    "Bind current AuthBus/trust revalidation to the durable RunStartRecordV1 before start_revalidated_run_start; raw journal records are not current authentication evidence. Post-dispatch recovery remains Indeterminate and non-redispatchable.",
+    "The configured State path binds full original durable RunStart provenance and current trust before admission; selected-host activation and end-to-end qualification remain separate. Raw journal records are not current authority, and post-dispatch recovery remains non-redispatchable.",
     "Compose AgentdNeuronOwner into the daemon-owned run lifecycle once the canonical runtime.agentd coordinator line converges, with selected-artifact/current inference.control/witness dependencies constructed by the registered owner composition rather than an ambient singleton."
   ],
   "externalEvidenceGates": [
@@ -344,23 +491,71 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "487f7f7322861cddb55875b010844e22769863be"
+      "object": "8b893084a7a2b7271a5acdf64e28cd038be51b26"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "object": "8f7f7b49be704930fa07e31fcf151c20e305d4ef"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_modes_tests.rs",
+      "object": "0a0fea43f970d0e09ff789c83f6e3e7238fe717f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_provider.rs",
+      "object": "667642d6c4936eb61de17878d80e072004d2b854"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_provider_tests.rs",
+      "object": "5a90c8b1e0bd539a000f008874e38f269f41f788"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "object": "be1acbc2b281960abd51fb2e291abb3a067099fd"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config_tests.rs",
+      "object": "4fcedf6028f885d9aff5954710e7a0d2333f38fb"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs",
+      "object": "f90e8dac677f81d2a0f9d9b891f76452a560b65b"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_policy_recording.rs",
+      "object": "ba0d43772b435e01ad9f86e5cbd942c8a9fd3d9b"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_deadline_tests.rs",
+      "object": "fdeb73602737ae00000072bce5780dc9447422e1"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_run_start_tests.rs",
+      "object": "01291296b88312308e95e2bb651f528e28cf9b9a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intuition_policy_capability_tests.rs",
+      "object": "95ce1c96a79d6c53d226ce44b549879d2b1b1f2f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intuition_policy_recording_tests.rs",
+      "object": "6adb6815a0051841773531fb46dd708653f36f92"
     },
     {
       "path": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
-      "object": "9648375d5ea0f902fdc9910719ba32d0e832b230"
+      "object": "a37c0ffeb304cf03e12609dfc0e7ac0223bf1513"
     },
     {
       "path": "codex-rs/hepta-agentd/src/lane_b_runtime_tests.rs",
-      "object": "ae7c6b15a0899c5c9882411a119634e60ed22eca"
+      "object": "67e8b7cca5b3dad8353646ae52b5163d798e3f93"
     },
     {
       "path": "codex-rs/hepta-agentd/src/main.rs",
-      "object": "fe9cf1951c3dae5432fe13d1985dfadad35358c6"
+      "object": "9e13021ceb87def9b04ba2d3406a9596b394efe0"
     },
     {
       "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
-      "object": "702efde317cc9a5f7904e1e2d863315cac9ecc08"
+      "object": "58b196367826f87b9a0c65f7d24fd229b8d47413"
     },
     {
       "path": "codex-rs/hepta-agentd/src/neuron_runtime_tests.rs",
@@ -368,43 +563,73 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
-      "object": "1233e01e8651e177542283ab6f384de8963c73fc"
+      "object": "d6dda656a877bdb16bca714f94996c8803a415ee"
     },
     {
       "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
-      "object": "2c8b4f22df3bbcb600a9d95cb250881b17850656"
+      "object": "3928e0539087f9e958ffcd1b9bbc51fbeac48d35"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state.rs",
-      "object": "50ee539b9ea9730170f1f083db194f2d27b680c1"
+      "object": "bdce3fddf48bcedc2f3370461a622312122db95b"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_control.rs",
-      "object": "7b6baa65a745ae9188e5e02e65195323e6b5c3b7"
+      "object": "8bd64b93d0cb16eb80c0e8207699a9d353d61854"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_isolation_tests.rs",
-      "object": "4651ad775c737f0aa792f502ddfd9f4ab91259a0"
+      "object": "ea86601c26df7a7f6c7246e5f106a1924254be16"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
-      "object": "a0f0bb85bbcdab2ab900cfb92d26de8931f4e5be"
+      "object": "6a578b19181c35527cc738fb5d22049e69de0016"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "object": "a0c1a27488c22109c89a6d2dd67021cc0983d97e"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
-      "object": "d3efe534f1585cbd812da7659fa18e205af8ab87"
+      "object": "c5b6cee6c460b0097c1bda6b341f213af340ba54"
     },
     {
       "path": "codex-rs/hepta-neuron/src/inference_control.rs",
-      "object": "671a21e7c2c0e99f3302d0c7e8fc8cbc1397546d"
+      "object": "4a18bed8ebb8299de2e23001f89924a14a6ecf03"
     },
     {
       "path": "codex-rs/hepta-neuron/src/runtime.rs",
-      "object": "48a2b5318b9358981cbdca0c1ab287d5f745d9fd"
+      "object": "efad15e8da0c1fd6aa3107e569fdb69eb6899163"
     },
     {
       "path": "docs/modules/runtime.agentd/TECHNICAL.md",
-      "object": "7292006066006db72b9b152e2f6a4045ab6506dc"
+      "object": "ff34a896354a5b7099923ffabcc69f8660b33ba8"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "4433bcef845fd4dbc649aada0ba3a3a0150fa37f",
+    "tree": "d68e9c81003b4cb2a66e668603376839d4c19c80"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd",
+    "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+    "codex-rs/hepta-agentd/src/lane_b_runtime_tests.rs",
+    "codex-rs/hepta-agentd/src/main.rs",
+    "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+    "codex-rs/hepta-agentd/src/neuron_runtime_tests.rs",
+    "codex-rs/hepta-agentd/src/runtime_tests.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+    "codex-rs/hepta-agentd/src/state.rs",
+    "codex-rs/hepta-agentd/src/state_control.rs",
+    "codex-rs/hepta-agentd/src/state_isolation_tests.rs",
+    "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
+    "codex-rs/hepta-learning-ledger/src/run_start.rs",
+    "codex-rs/hepta-neuron/src/inference_control.rs",
+    "codex-rs/hepta-neuron/src/runtime.rs",
+    "docs/modules/runtime.agentd/TECHNICAL.md"
   ]
 }

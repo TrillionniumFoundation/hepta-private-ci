@@ -436,3 +436,99 @@ fn failed_replacement_publication_consumes_one_canonical_attempt_without_retry_l
 
 #[path = "process_launch_failure_tests.rs"]
 mod launch_failure_tests;
+
+#[test]
+fn owned_failed_replacement_retries_only_its_canonical_claim_acknowledgement() -> Result<()> {
+    let fleet = TestFleet::new()?;
+    let state = Arc::new(Mutex::new(State::default()));
+    let now = Instant::now();
+    let config = config();
+    let (mut supervisor, report) = Supervisor::recover(
+        fleet.registry.clone(),
+        Driver(Arc::clone(&state)),
+        config.clone(),
+        now,
+    )?;
+    assert!(report.faults.is_empty());
+    let mut slot = AgentSlot::new(&config);
+    supervisor.start_slot(&fleet.first, &mut slot, command()?, now)?;
+    supervisor.tick_slot(&fleet.first, &mut slot, now)?;
+    state.lock().expect("process state").exited = true;
+    supervisor.tick_slot(&fleet.first, &mut slot, now)?;
+    assert!(slot.restart_pending);
+    let eligible = now + Duration::from_secs(/*secs*/ 1);
+    let record = fleet.registry.load()?.agents[&fleet.first].clone();
+    let root = record.layout.run_root();
+    let pending = crate::restart_journal::read_main_restart_budget(root)?.expect("pending claim");
+    // Construct the cut after the replacement returned its strong handle,
+    // before the caller could acknowledge completion of this exact claim.
+    assert!(
+        crate::durability::with_qualification_fault(
+            "process_lease.file_write",
+            ErrorKind::StorageFull,
+            || supervisor.start_slot(
+                &fleet.first,
+                &mut slot,
+                command().expect("valid command"),
+                eligible
+            ),
+        )
+        .is_err()
+    );
+    let runtime = slot.runtime.as_ref().expect("retained exact owner");
+    slot.owned_restart_completion = Some(crate::runtime::OwnedRestartCompletion {
+        lease: ProcessLease {
+            schema_version: PROCESS_LEASE_SCHEMA_VERSION,
+            agent_id: fleet.first.clone(),
+            spawn_generation: runtime.spawn_generation,
+            release_id: runtime.release_id.clone(),
+            identity: runtime.identity.clone(),
+        },
+        attempt: pending.attempts,
+        window_started_unix_ms: pending.window_started_unix_ms,
+    });
+    let before = {
+        let state = state.lock().expect("process state");
+        (state.spawns, state.polls, state.kills)
+    };
+    assert!(
+        crate::durability::with_qualification_fault(
+            "restart_journal.file_write",
+            ErrorKind::StorageFull,
+            || supervisor.tick_slot(&fleet.first, &mut slot, eligible),
+        )
+        .is_err()
+    );
+    assert!(slot.runtime.is_some());
+    assert!(slot.owned_restart_completion.is_some());
+    assert!(slot.restart_pending);
+    {
+        let state = state.lock().expect("process state");
+        assert_eq!((state.spawns, state.polls, state.kills), before);
+    }
+    assert_eq!(
+        crate::restart_journal::read_main_restart_budget(root)?,
+        Some(pending.clone())
+    );
+    supervisor.tick_slot(&fleet.first, &mut slot, eligible)?;
+    assert!(slot.runtime.is_some());
+    assert!(slot.owned_restart_completion.is_none());
+    assert!(!slot.restart_pending);
+    let completed =
+        crate::restart_journal::read_main_restart_budget(root)?.expect("completed claim");
+    assert_eq!((completed.attempts, completed.pending), (1, false));
+    assert_eq!(
+        completed.window_started_unix_ms,
+        pending.window_started_unix_ms
+    );
+    state.lock().expect("process state").exited = true;
+    supervisor.tick_slot(&fleet.first, &mut slot, eligible)?;
+    assert!(slot.runtime.is_none());
+    assert!(!slot.restart_pending);
+    assert_eq!(
+        crate::restart_journal::read_main_restart_budget(root)?,
+        Some(completed)
+    );
+    assert_eq!(state.lock().expect("process state").spawns, 2);
+    Ok(())
+}

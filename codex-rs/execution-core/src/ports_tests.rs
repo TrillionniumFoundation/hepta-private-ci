@@ -1,6 +1,8 @@
 //! Source-only contract tests; no physical model, tool or FinalUse authority.
 
 use super::ports::*;
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 fn dig(n: u8) -> String {

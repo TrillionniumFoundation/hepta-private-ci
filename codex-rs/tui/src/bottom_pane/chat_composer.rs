@@ -3615,6 +3615,11 @@ impl ChatComposer {
         self.handle_input_basic_with_time(input, Instant::now())
     }
 
+    #[cfg(test)]
+    pub(crate) fn handle_input_basic_with_time_for_test(&mut self, input: KeyEvent, now: Instant) {
+        let _ = self.handle_input_basic_with_time(input, now);
+    }
+
     fn handle_input_basic_with_time(
         &mut self,
         input: KeyEvent,

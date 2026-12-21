@@ -43,15 +43,11 @@ fn observed(notification: ServerNotification) -> RemoteAppServerObservedEvent {
 
 fn observe_for_test(
     output: &mut NativeRunOutput,
+    agent_output: &mut AgentOutput,
     notification: ServerNotification,
 ) -> std::result::Result<bool, String> {
     let binding = binding();
-    observe_event(
-        output,
-        &mut agent_output::AgentOutput::default(),
-        &observed(notification),
-        &binding,
-    )
+    observe_event(output, agent_output, &observed(notification), &binding)
 }
 
 fn output() -> NativeRunOutput {
@@ -187,9 +183,11 @@ fn lost_turn_start_ack_reconciles_only_the_exact_in_progress_thread() {
 #[test]
 fn only_the_bound_turn_can_complete_the_native_request() {
     let mut output = output();
+    let mut output_agent_output = AgentOutput::default();
     assert!(
         !observe_for_test(
             &mut output,
+            &mut output_agent_output,
             terminal("thread-b", "turn-a", TurnStatus::Completed)
         )
         .unwrap()
@@ -197,6 +195,7 @@ fn only_the_bound_turn_can_complete_the_native_request() {
     assert!(
         !observe_for_test(
             &mut output,
+            &mut output_agent_output,
             terminal("thread-a", "turn-b", TurnStatus::Completed)
         )
         .unwrap()
@@ -205,6 +204,7 @@ fn only_the_bound_turn_can_complete_the_native_request() {
     assert!(
         observe_for_test(
             &mut output,
+            &mut output_agent_output,
             terminal("thread-a", "turn-a", TurnStatus::Interrupted)
         )
         .unwrap()
@@ -218,6 +218,7 @@ fn only_the_bound_turn_can_complete_the_native_request() {
 #[test]
 fn output_is_observed_bounded_and_never_predeclares_success() {
     let mut output = output();
+    let mut output_agent_output = AgentOutput::default();
     let delta = |thread: &str, text: String| {
         ServerNotification::AgentMessageDelta(AgentMessageDeltaNotification {
             thread_id: thread.to_string(),
@@ -226,12 +227,27 @@ fn output_is_observed_bounded_and_never_predeclares_success() {
             delta: text,
         })
     };
-    observe_for_test(&mut output, delta("unrelated", "discard".to_string())).unwrap();
-    observe_for_test(&mut output, delta("thread-a", "model output".to_string())).unwrap();
+    observe_for_test(
+        &mut output,
+        &mut output_agent_output,
+        delta("unrelated", "discard".to_string()),
+    )
+    .unwrap();
+    observe_for_test(
+        &mut output,
+        &mut output_agent_output,
+        delta("thread-a", "model output".to_string()),
+    )
+    .unwrap();
     assert_eq!(output.output, "model output");
     assert_eq!(output.status, NativeRunStatus::Indeterminate);
     assert!(
-        observe_for_test(&mut output, delta("thread-a", "x".repeat(MAX_OUTPUT_BYTES))).is_err()
+        observe_for_test(
+            &mut output,
+            &mut output_agent_output,
+            delta("thread-a", "x".repeat(MAX_OUTPUT_BYTES))
+        )
+        .is_err()
     );
     assert_eq!(output.output, "model output");
     assert!(!output.terminal_observed);
@@ -240,9 +256,11 @@ fn output_is_observed_bounded_and_never_predeclares_success() {
 #[test]
 fn in_progress_is_not_a_terminal_observation() {
     let mut output = output();
+    let mut output_agent_output = AgentOutput::default();
     assert!(
         observe_for_test(
             &mut output,
+            &mut output_agent_output,
             terminal("thread-a", "turn-a", TurnStatus::InProgress)
         )
         .is_err()
@@ -276,11 +294,21 @@ fn actual_usage_is_bound_monotonic_and_survives_terminal_failure() {
         })
     };
     let mut output = output();
-    observe_for_test(&mut output, usage("unrelated", 99)).unwrap();
+    let mut output_agent_output = AgentOutput::default();
+    observe_for_test(
+        &mut output,
+        &mut output_agent_output,
+        usage("unrelated", 99),
+    )
+    .unwrap();
     assert_eq!(output.observed_output_tokens, None);
-    observe_for_test(&mut output, usage("thread-a", 42)).unwrap();
-    assert!(observe_for_test(&mut output, usage("thread-a", -1)).is_err());
-    assert!(observe_for_test(&mut output, usage("thread-a", 41)).is_err());
+    observe_for_test(&mut output, &mut output_agent_output, usage("thread-a", 42)).unwrap();
+    assert!(
+        observe_for_test(&mut output, &mut output_agent_output, usage("thread-a", -1)).is_err()
+    );
+    assert!(
+        observe_for_test(&mut output, &mut output_agent_output, usage("thread-a", 41)).is_err()
+    );
     assert_eq!(output.observed_output_tokens, Some(42));
     let mut failed = terminal("thread-a", "turn-a", TurnStatus::Failed);
     if let ServerNotification::TurnCompleted(ref mut notification) = failed {
@@ -290,7 +318,7 @@ fn actual_usage_is_bound_monotonic_and_survives_terminal_failure() {
             additional_details: None,
         });
     }
-    assert!(observe_for_test(&mut output, failed).unwrap());
+    assert!(observe_for_test(&mut output, &mut output_agent_output, failed).unwrap());
     assert_eq!(output.status, NativeRunStatus::Failed);
     assert_eq!(output.boundary_status, NativeBoundaryStatus::Failed);
     assert_eq!(output.observed_output_tokens, Some(42));
@@ -334,6 +362,7 @@ async fn owner_loss_stays_denied_after_interrupt_grace_observes_completed() {
         // This output is bound to the started thread/turn. The same health
         // reducer runs in observe(), before its error triggers TurnInterrupt.
         let mut output = output();
+        let mut output_agent_output = AgentOutput::default();
         verify_owner_health(
             &mut output,
             async { Ok(ready_owner()) },
@@ -353,6 +382,7 @@ async fn owner_loss_stays_denied_after_interrupt_grace_observes_completed() {
         assert!(
             observe_for_test(
                 &mut output,
+                &mut output_agent_output,
                 terminal("thread-a", "turn-a", TurnStatus::Completed)
             )
             .unwrap()
@@ -379,6 +409,7 @@ async fn owner_loss_stays_denied_after_interrupt_grace_observes_completed() {
 #[tokio::test]
 async fn owner_timeout_and_terminal_first_selection_cannot_authorize_success() {
     let mut timed_out = output();
+    let mut timed_out_agent_output = AgentOutput::default();
     verify_owner_health(
         &mut timed_out,
         async { Ok(ready_owner()) },
@@ -393,6 +424,7 @@ async fn owner_timeout_and_terminal_first_selection_cannot_authorize_success() {
     );
     observe_for_test(
         &mut timed_out,
+        &mut timed_out_agent_output,
         terminal("thread-a", "turn-a", TurnStatus::Completed),
     )
     .unwrap();
@@ -401,6 +433,7 @@ async fn owner_timeout_and_terminal_first_selection_cannot_authorize_success() {
     assert!(!timed_out.succeeded());
 
     let mut terminal_first = output();
+    let mut terminal_first_agent_output = AgentOutput::default();
     verify_owner_health(
         &mut terminal_first,
         async { Ok(ready_owner()) },
@@ -411,6 +444,7 @@ async fn owner_timeout_and_terminal_first_selection_cannot_authorize_success() {
     // select! can consume Completed before a simultaneously ready health tick.
     observe_for_test(
         &mut terminal_first,
+        &mut terminal_first_agent_output,
         terminal("thread-a", "turn-a", TurnStatus::Completed),
     )
     .unwrap();
@@ -433,8 +467,10 @@ async fn owner_timeout_and_terminal_first_selection_cannot_authorize_success() {
 #[tokio::test]
 async fn late_reconciliation_preserves_usage_and_durable_restrictions() {
     let mut completed = output();
+    let mut completed_agent_output = AgentOutput::default();
     observe_for_test(
         &mut completed,
+        &mut completed_agent_output,
         terminal("thread-a", "turn-a", TurnStatus::Completed),
     )
     .unwrap();
@@ -480,8 +516,10 @@ async fn late_reconciliation_preserves_usage_and_durable_restrictions() {
 #[tokio::test]
 async fn success_requires_both_matching_completion_and_final_ready_owner() {
     let mut output = output();
+    let mut output_agent_output = AgentOutput::default();
     observe_for_test(
         &mut output,
+        &mut output_agent_output,
         terminal("thread-a", "turn-a", TurnStatus::Completed),
     )
     .unwrap();
@@ -524,6 +562,12 @@ fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_s
     let physical_request = ".request_typed_observed(ClientRequest::TurnStart";
     assert!(!run.contains(physical_request));
     assert!(authorized_sender.contains(physical_request));
+    let helper = authorized_sender
+        .split_once("\n}")
+        .expect("bounded authorized helper body")
+        .0;
+    assert!(helper.contains("_entered: EnteredUseToken"));
+    assert!(helper.contains(physical_request));
     assert!(durable_dispatch < revalidation);
     assert!(revalidation < durable_stop);
     assert!(durable_stop < final_use_entry);
@@ -906,8 +950,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     assert!(capture.get(CORRECTION_REQUEST_ID)?.is_none());
     let second_response = responses::sse(vec![
         responses::ev_response_created("resp-native-capture-full"),
-        responses::ev_message_item_added("msg-native-capture-full", ""),
-        responses::ev_output_text_delta("capacity does not stop the model"),
+        // A completion-only item must reach output even without streamed deltas.
         responses::ev_assistant_message(
             "msg-native-capture-full",
             "capacity does not stop the model",
@@ -932,6 +975,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         second.succeeded(),
         "full observation cache must not stop the real ordinary turn"
     );
+    assert_eq!(second.output, "capacity does not stop the model");
     assert_eq!(second_mock.requests().len(), 1);
     assert!(capture.get(full_id)?.is_none());
     assert_eq!(capture.capacity_refusals()?, 1);
@@ -995,6 +1039,7 @@ fn late_completed_cannot_upgrade_cancelled_or_timed_out_boundary() {
         NativeBoundaryStatus::TimedOut,
     ] {
         let mut value = output();
+        let mut value_agent_output = AgentOutput::default();
         value.boundary_status = boundary_status;
         value.stop_reason = Some(match boundary_status {
             NativeBoundaryStatus::Cancelled => LOCAL_CANCELLED.to_string(),
@@ -1004,6 +1049,7 @@ fn late_completed_cannot_upgrade_cancelled_or_timed_out_boundary() {
         assert!(
             observe_for_test(
                 &mut value,
+                &mut value_agent_output,
                 terminal("thread-a", "turn-a", TurnStatus::Completed),
             )
             .unwrap()

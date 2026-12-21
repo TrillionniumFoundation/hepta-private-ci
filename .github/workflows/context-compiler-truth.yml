@@ -1,0 +1,84 @@
+name: context.compiler truth
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/context-compiler-qualification.yml
+      - .github/workflows/context-compiler-truth.yml
+      - .github/actions/setup-ci-build/**
+      - .github/actions/prepare-bazel-ci/**
+      - codex-rs/Cargo.toml
+      - codex-rs/Cargo.lock
+      - codex-rs/rust-toolchain.toml
+      - codex-rs/hepta-context-compiler/**
+      - codex-rs/hepta-prompt-registry/**
+      - codex-rs/hepta-intelligence/**
+      - codex-rs/hepta-agentd/**
+      - codex-rs/ext/hepta-prompt/**
+      - codex-rs/hepta-codex-adapter/**
+      - codex-rs/ext/extension-api/**
+      - codex-rs/core/src/model_provider_policy/**
+      - codex-rs/core/Cargo.toml
+      - codex-rs/codex-api/**
+      - MODULE.bazel
+      - MODULE.bazel.lock
+      - defs.bzl
+      - justfile
+      - docs/modules/context.compiler/**
+      - qualification/module-execution-dossiers/detail/context.compiler.md
+      - scripts/context_compiler_qualification.py
+      - scripts/context_compiler_qualification_tests.py
+      - scripts/verify-context-compiler-truth.py
+      - scripts/generate_context_compiler_module_docs.py
+      - scripts/run-nextest.py
+      - scripts/hepta_ci_v8.py
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/context-compiler-qualification.yml
+      - .github/workflows/context-compiler-truth.yml
+      - .github/actions/setup-ci-build/**
+      - .github/actions/prepare-bazel-ci/**
+      - codex-rs/Cargo.toml
+      - codex-rs/Cargo.lock
+      - codex-rs/rust-toolchain.toml
+      - codex-rs/hepta-context-compiler/**
+      - codex-rs/hepta-prompt-registry/**
+      - codex-rs/hepta-intelligence/**
+      - codex-rs/hepta-agentd/**
+      - codex-rs/ext/hepta-prompt/**
+      - codex-rs/hepta-codex-adapter/**
+      - codex-rs/ext/extension-api/**
+      - codex-rs/core/src/model_provider_policy/**
+      - codex-rs/core/Cargo.toml
+      - codex-rs/codex-api/**
+      - MODULE.bazel
+      - MODULE.bazel.lock
+      - defs.bzl
+      - justfile
+      - docs/modules/context.compiler/**
+      - qualification/module-execution-dossiers/detail/context.compiler.md
+      - scripts/context_compiler_qualification.py
+      - scripts/context_compiler_qualification_tests.py
+      - scripts/verify-context-compiler-truth.py
+      - scripts/generate_context_compiler_module_docs.py
+      - scripts/run-nextest.py
+      - scripts/hepta_ci_v8.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  truth:
+    name: context.compiler source truth
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify source, caller and proof-boundary truth
+        run: python3 scripts/verify-context-compiler-truth.py

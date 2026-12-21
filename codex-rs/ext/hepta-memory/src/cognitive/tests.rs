@@ -165,9 +165,10 @@ async fn cognitive_fixture() -> CognitiveFixture {
     let temp = tempfile::tempdir().expect("tempdir");
     let fleet_root = temp.path().join("fleet");
     #[cfg(windows)]
-    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
-        .expect("private fixture fleet root");
-    #[cfg(not(windows))]
+    drop(
+        codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root"),
+    );
     std::fs::create_dir_all(&fleet_root).expect("fleet root");
     let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000311").expect("agent id");
     let fleet_root = fleet_root.canonicalize().expect("canonical fleet root");

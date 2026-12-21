@@ -117,6 +117,10 @@ impl<D: ProcessDriver> Supervisor<D> {
             return Err(SupervisorError::AlreadyActive(agent_id.clone()));
         }
         let record = self.record(agent_id)?;
+        #[cfg(unix)]
+        crate::observed_exit_witness::acknowledge_startable(record.layout.run_root(), agent_id)?;
+        #[cfg(unix)]
+        crate::process_launch_witness::check_startable(record.layout.run_root(), agent_id)?;
         if read_lease(record.layout.run_root())?.is_some() {
             return Err(SupervisorError::UnresolvedLease(agent_id.clone()));
         }
@@ -158,26 +162,51 @@ impl<D: ProcessDriver> Supervisor<D> {
             release.release_id(),
         )
         .map_err(exit_witness_fault)?;
+        #[cfg(unix)]
+        let launch = crate::process_launch_witness::begin(
+            record.layout.run_root(),
+            starting.clone(),
+            release.release_id().clone(),
+            slot.restart_attempt,
+        )?;
         let spawned = match self.driver.spawn(&spec) {
             Ok(spawned) => spawned,
             Err(error) => {
-                // Unclassified driver errors may occur after child creation.
-                // Keep their prepared witness unresolved across daemon recovery.
+                // Generic creation-call failures preserve both prepared fences.
+                // An explicit no-child proof remains distinct from no attempt.
+                #[cfg(unix)]
                 if error.proves_no_spawn() {
-                    process_exit_witness::abort_before_owner(
-                        record.layout.run_root(),
-                        agent_id,
-                        starting.generation,
-                        release.release_id(),
-                    )
-                    .map_err(exit_witness_fault)?;
+                    let proof = if error.process_creation_was_not_attempted() {
+                        crate::process_launch_witness::record_before_creation(
+                            record.layout.run_root(),
+                            &launch,
+                        )?
+                    } else {
+                        crate::process_launch_witness::record_no_child_created(
+                            record.layout.run_root(),
+                            &launch,
+                        )?
+                    };
+                    self.settle_launch_refusal(agent_id, slot, proof)?;
                 }
-                self.transition_without_runtime(
-                    agent_id,
-                    slot,
-                    starting.generation,
-                    AgentLifecycle::Failed,
-                )?;
+                #[cfg(not(unix))]
+                {
+                    if error.proves_no_spawn() {
+                        process_exit_witness::abort_before_owner(
+                            record.layout.run_root(),
+                            agent_id,
+                            starting.generation,
+                            release.release_id(),
+                        )
+                        .map_err(exit_witness_fault)?;
+                    }
+                    self.transition_without_runtime(
+                        agent_id,
+                        slot,
+                        starting.generation,
+                        AgentLifecycle::Failed,
+                    )?;
+                }
                 return Err(driver_error(agent_id, error));
             }
         };
@@ -201,6 +230,10 @@ impl<D: ProcessDriver> Supervisor<D> {
             },
             healthy: false,
             fenced: false,
+            #[cfg(unix)]
+            pending_exit: None,
+            #[cfg(unix)]
+            pending_launch_ack: false,
         });
         let lease_publication = process_exit_witness::bind_owner(record.layout.run_root(), &lease)
             .map_err(exit_witness_fault)
@@ -231,7 +264,22 @@ impl<D: ProcessDriver> Supervisor<D> {
             }
             return Err(error);
         }
+        #[cfg(unix)]
+        {
+            // The portable owner is already retained and its lease acknowledged.
+            // A handoff ACK error keeps that same handle for the next tick.
+            runtime.pending_launch_ack = true;
+        }
         slot.event(starting.generation, SupervisorEventKind::Spawned);
+        #[cfg(unix)]
+        self.acknowledge_runtime_launch(
+            agent_id,
+            slot.runtime.as_mut().ok_or_else(|| {
+                SupervisorError::Invalid(
+                    "spawned runtime disappeared before lease handoff".to_owned(),
+                )
+            })?,
+        )?;
         Ok(())
     }
 
@@ -242,11 +290,34 @@ impl<D: ProcessDriver> Supervisor<D> {
         record: &AgentRecord,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        #[cfg(unix)]
+        {
+            self.retire_completed_exit_launch(agent_id)?;
+            let owner =
+                process_exit_witness::read(record.layout.run_root()).map_err(exit_witness_fault)?;
+            if owner.as_ref().is_some_and(|owner| {
+                matches!(
+                    owner.phase,
+                    process_exit_witness::ProcessExitWitnessPhase::LaunchPrepared
+                        | process_exit_witness::ProcessExitWitnessPhase::AbortedBeforeOwner
+                )
+            }) && self.recover_launch_attempt(agent_id, slot, record)?
+            {
+                return Ok(());
+            }
+        }
         if matches!(
             self.recover_process_exit_witness(agent_id, slot, record, now)?,
             WitnessRecovery::Recovered
         ) {
-            self.recover_matrix_companion(agent_id, slot, record, now)?;
+            return Ok(());
+        }
+        #[cfg(unix)]
+        if self.recover_launch_attempt(agent_id, slot, record)? {
+            return Ok(());
+        }
+        #[cfg(unix)]
+        if self.recover_observed_exit(agent_id, slot, record)? {
             return Ok(());
         }
         let Some(lease) = read_lease(record.layout.run_root())? else {
@@ -259,7 +330,6 @@ impl<D: ProcessDriver> Supervisor<D> {
                 )?;
                 slot.event(generation, SupervisorEventKind::OrphanMissing);
             }
-            self.recover_matrix_companion(agent_id, slot, record, now)?;
             return Ok(());
         };
         validate_lease(
@@ -294,6 +364,10 @@ impl<D: ProcessDriver> Supervisor<D> {
                     phase: RuntimePhase::Stopping { deadline: now },
                     healthy: false,
                     fenced: true,
+                    #[cfg(unix)]
+                    pending_exit: None,
+                    #[cfg(unix)]
+                    pending_launch_ack: false,
                 });
                 let admission = (|| -> Result<RuntimePhase, SupervisorError> {
                     process_exit_witness::ensure_bound_owner(
@@ -408,7 +482,6 @@ impl<D: ProcessDriver> Supervisor<D> {
                 slot.event(generation, SupervisorEventKind::OrphanRejected);
             }
         }
-        self.recover_matrix_companion(agent_id, slot, record, now)?;
         Ok(())
     }
 }

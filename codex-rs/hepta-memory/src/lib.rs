@@ -14,6 +14,8 @@ mod cognitive_checkpoint;
 mod cognitive_checkpoint_wire;
 mod cognitive_compact;
 mod cognitive_federation;
+mod cognitive_federation_maintenance;
+mod cognitive_federation_pool;
 mod cognitive_intelligence_writer;
 mod cognitive_kg_store;
 mod cognitive_memory_store;
@@ -123,8 +125,10 @@ pub use production_writer::Hos2RetirementPermit;
 pub use production_writer::NotesRetirementPermit;
 pub use production_writer::ProductionRetirementAck;
 
+pub use shared_experience::MAX_SHARED_EXPERIENCE_READBACK_BYTES_V1;
 pub use shared_experience::SharedExperienceGrantV1;
 pub use shared_experience::SharedExperiencePurposeV1;
+pub use shared_experience::SharedExperienceReadbackV1;
 pub use shared_experience::SharedExperienceUseV1;
 
 pub use lane_c_snapshot::CognitiveOwnerFrontiers;
@@ -243,6 +247,8 @@ pub use cognitive_store::CognitiveStore;
 pub use cognitive_store::CognitiveStoreError;
 #[cfg(target_os = "linux")]
 pub use cognitive_store::InstalledRootCheckpointImage;
+#[cfg(any(test, feature = "qualification-lease-clock"))]
+pub use cognitive_store::QualificationLeaseClock;
 pub use cognitive_store::RecoveredCognitiveReadOnly;
 pub use compact_persistence::COMPACT_PERSISTENCE_EXTERNAL_EFFECTS;
 pub use compact_persistence::COMPACT_PERSISTENCE_KG_WRITE_AUTHORITY;
@@ -443,6 +449,7 @@ pub use memory_cell_owner::MAX_MEMORY_CELL_OWNER_HEADS;
 pub use memory_cell_owner::MemoryCellAddressV1;
 pub use memory_cell_owner::MemoryCellOwnerRecordV1;
 pub use memory_cell_owner::MemoryCellOwnerSnapshotV1;
+pub use memory_cell_owner::MemoryCellReadoutValidationV1;
 pub use memory_cell_owner::MemoryCellRecordV1;
 pub use memory_cell_owner::memory_cell_scope_id;
 pub use memory_cell_write::MemoryCellWriteModeV1;

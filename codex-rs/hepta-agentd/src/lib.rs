@@ -196,6 +196,10 @@ mod private_directory_fd;
 mod production_writer_host;
 mod prompt_runtime;
 mod qualification_writer;
+pub mod retrieval_delivery;
+mod retrieval_delivery_append;
+mod retrieval_executor;
+mod retrieval_learning_bootstrap;
 #[cfg(target_os = "linux")]
 mod root_bound_socket;
 #[cfg(target_os = "linux")]
@@ -386,6 +390,8 @@ pub use cell_split_execution::advance_selected_cell_split_v1;
 #[cfg(all(unix, feature = "cell-split-operator-bridge"))]
 pub use cell_split_execution::read_original_cell_split_metric_candidate_v1;
 pub use client::AgentdClient;
+pub use codex_hepta_agent_components::learning_artifacts::IterationEnvelopeV1;
+pub use codex_hepta_agent_components::memory::RetrievalExecutionContextV1;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_LIST_PAGE_V1;
@@ -466,7 +472,6 @@ pub use codex_hepta_automation::AutomationTaskDraft;
 pub use codex_hepta_automation::AutomationTaskId;
 pub use codex_hepta_automation::AutomationTimeZoneProfileV1;
 pub use codex_hepta_automation::AutomationTimezoneTransitionV1;
-pub use codex_hepta_memory::RetrievalExecutionContextV1;
 pub use cognitive_bootstrap::EvaluatedCognitiveBootstrapV1;
 #[cfg(target_os = "linux")]
 pub use cognitive_checkpoint_unix::AgentdCognitiveCheckpointPeer;
@@ -723,11 +728,18 @@ pub use production_writer_host::AgentdFinalUseGrantProvider;
 pub use production_writer_host::AgentdProductionOperationRuntimeConfig;
 pub use production_writer_host::AgentdProductionWriterHost;
 pub use production_writer_host::AgentdProtectedCheckpointInputs;
+pub use prompt_runtime::AgentdCanonicalPromptPreparedV2;
+pub use prompt_runtime::AgentdCanonicalPromptProductError;
+pub use prompt_runtime::AgentdCanonicalPromptProductRequestV2;
 pub use prompt_runtime::AgentdPromptPipelineError;
 pub use prompt_runtime::AgentdPromptPipelineOwner;
 pub use prompt_runtime::AgentdPromptRuntimeError;
 pub use prompt_runtime::AgentdPromptRuntimeOwner;
 pub use prompt_runtime::PromptRuntimeStageDisposition;
+pub use prompt_runtime::append_canonical_prompt_terminal_v2;
+pub use prompt_runtime::run_canonical_prompt_product_v2;
+pub use retrieval_delivery_append::append_retrieval_lifecycle_projection_checked_v1;
+pub use retrieval_learning_bootstrap::load_retrieval_learning_bootstrap_v1;
 #[cfg(target_os = "linux")]
 pub use root_bound_socket::bind_root_agentd_socket;
 #[cfg(target_os = "linux")]
@@ -977,3 +989,135 @@ pub use cell_q24_dataset::OriginalCellQ24DatasetV1;
 pub use cell_temporal_q24::CellTemporalQ24GenerationWorkerV1;
 pub use cell_temporal_q24::CellTemporalQ24ModelFilesV1;
 pub use cell_temporal_q24::LoadedCellTemporalQ24ModelV1;
+
+mod cognitive_leased_retrieval_provider;
+mod cognitive_retrieval_provider;
+mod compaction_recovery_runtime;
+mod control_engineering_terminal_journal;
+mod control_engineering_terminal_records;
+mod intelligence_authority;
+mod intelligence_authority_files;
+mod intelligence_authority_rollback;
+#[cfg(test)]
+mod intelligence_authority_test_support;
+mod intelligence_learning_host;
+mod intelligence_learning_outbox;
+mod intelligence_observability;
+mod intelligence_run_start;
+#[cfg(target_os = "linux")]
+mod native_memory_host_bootstrap;
+#[cfg(target_os = "linux")]
+mod native_memory_host_control;
+#[cfg(target_os = "linux")]
+mod native_memory_host_session;
+#[cfg(target_os = "linux")]
+mod native_memory_process_schema;
+#[cfg(target_os = "linux")]
+mod native_memory_process_trust;
+pub mod provider_bound_prompt_runtime;
+mod self_iteration;
+pub use codex_hepta_agent_protocol::AutomationEffectChainObservation;
+pub use cognitive_leased_retrieval_provider::LeasedMemoryRetrievalProviderV1;
+pub use cognitive_leased_retrieval_provider::MemoryRetrievalFrontierOwnerV1;
+pub use cognitive_leased_retrieval_provider::MemoryRetrievalFrontierV1;
+pub use cognitive_leased_retrieval_provider::SignedMemoryRetrievalContextV1;
+pub use cognitive_retrieval_provider::MemoryRetrievalContextSnapshotV1;
+pub use cognitive_retrieval_provider::ProductMemoryRetrievalContextV1;
+pub use compaction_recovery_runtime::AgentdCompactionRecoveryRuntimeConfigV1;
+pub use config::COGNITIVE_RETRIEVAL_CANARY_DENOMINATOR;
+pub use control_engineering_terminal_journal::DurableIterationTerminalJournalV1;
+pub use control_engineering_terminal_records::DurableIterationJournalErrorV1;
+pub use control_engineering_terminal_records::IterationPlasticityKindV1;
+pub use control_engineering_terminal_records::IterationPlasticityTerminalDispositionV1;
+pub use control_engineering_terminal_records::IterationPlasticityTerminalReceiptV1;
+pub use intelligence_authority::intelligence_authority_manifest_digest_v1;
+pub use intelligence_authority::intelligence_authority_signing_payload_v2;
+pub use intelligence_authority_rollback::IntelligenceAuthorityRollbackErrorV1;
+pub use intelligence_authority_rollback::IntelligenceAuthorityRollbackGuardV1;
+pub use intelligence_learning_host::AgentdIntelligenceAppendKnowledgeV1;
+pub use intelligence_learning_host::AgentdIntelligenceDecisionAppendV1;
+pub use intelligence_learning_host::AgentdIntelligenceLearningDispositionV1;
+pub use intelligence_learning_host::AgentdIntelligenceLearningErrorV1;
+pub use intelligence_learning_host::AgentdIntelligenceLearningHostV1;
+pub use intelligence_learning_host::AgentdIntelligenceLearningReceiptV1;
+pub use intelligence_learning_host::AgentdIntelligenceOutcomeAppendV1;
+pub use intelligence_learning_host::AgentdIntelligenceReconciliationSummaryV1;
+pub use intelligence_learning_outbox::IntelligenceLearningIntentKindV1;
+pub use intelligence_learning_outbox::IntelligenceLearningIntentV1;
+pub use intelligence_learning_outbox::IntelligenceLearningOutboxError;
+pub use intelligence_learning_outbox::IntelligenceLearningOutboxRecordV1;
+pub use intelligence_learning_outbox::IntelligenceLearningOutboxStateV1;
+pub use intelligence_learning_outbox::IntelligenceLearningOutboxV1;
+pub use intelligence_observability::AgentdIntelligenceRunDwellSnapshotV1;
+pub use intelligence_observability::AgentdIntelligenceRunPhaseDurationV1;
+pub use intelligence_observability::AgentdIntelligenceStageTelemetrySnapshotV1;
+pub use intelligence_observability::AgentdIntelligenceTelemetrySnapshotV1;
+pub use intelligence_observability::AgentdIntelligenceTelemetryV1;
+pub use intelligence_observability::AgentdIntelligenceWorkerSnapshotV1;
+pub use intelligence_run_start::agentd_intelligence_decision_snapshot_digest_v1;
+#[cfg(target_os = "linux")]
+pub use native_memory_host_bootstrap::configure_native_memory_process_v1;
+pub use plasticity_host::AgentdPlasticityOwnersV1;
+pub use plasticity_host::replay_agentd_plasticity_v1;
+pub use plasticity_runtime::PlasticityRuntimeLimitsV1;
+pub use plasticity_runtime::PlasticityRuntimeMetricsV1;
+pub use plasticity_runtime::SelfIterationRuntimeErrorV1;
+pub use provider_bound_prompt_runtime::AgentdProviderBoundPromptRuntimeErrorV2;
+pub use provider_bound_prompt_runtime::AgentdProviderBoundPromptRuntimeV2;
+pub use provider_bound_prompt_runtime::ProviderBoundDispatchDispositionV2;
+pub use provider_bound_prompt_runtime::ProviderBoundDispatchLeaseV2;
+pub use provider_bound_prompt_runtime::ProviderBoundPromptStageV2;
+pub use provider_bound_prompt_runtime::ProviderBoundRuntimeSnapshotV2;
+pub use provider_bound_prompt_runtime::ProviderBoundStageDispositionV2;
+pub use provider_bound_prompt_runtime::ProviderBoundTerminalDispositionV2;
+pub use runtime::run_with_shutdown;
+pub use self_iteration::SelfIterationParameterReceiptV1;
+pub use self_iteration::SelfIterationParameterSubmissionV1;
+pub use self_iteration::SelfIterationPlasticityErrorV1;
+pub use self_iteration::SelfIterationPlasticityTerminalV1;
+pub use self_iteration::SelfIterationTopologyReceiptV1;
+pub use self_iteration::SelfIterationTopologySubmissionV1;
+pub use self_iteration::authenticate_self_iteration_parameter_v1;
+pub use self_iteration::finalize_self_iteration_parameter_receipt_v1;
+pub use self_iteration::finalize_self_iteration_topology_receipt_v1;
+pub use self_iteration::iteration_envelope_digest_v1;
+pub use self_iteration::parameter_iteration_proposal_id_v1;
+pub use self_iteration::topology_iteration_proposal_id_v1;
+pub use self_iteration::validate_self_iteration_parameter_bindings_v1;
+pub use self_iteration::validate_self_iteration_topology_bindings_v1;
+#[cfg(target_os = "linux")]
+mod calculator_host;
+#[cfg(target_os = "linux")]
+mod production_authority;
+#[cfg(target_os = "linux")]
+mod production_composition;
+#[cfg(target_os = "linux")]
+pub use client::AgentdObjectiveClient;
+#[cfg(target_os = "linux")]
+pub use client::AgentdObjectiveClientError;
+#[cfg(target_os = "linux")]
+pub use client::AgentdObjectiveHistory;
+#[cfg(target_os = "linux")]
+pub use client::AgentdObjectivePeer;
+#[cfg(target_os = "linux")]
+pub use client::AgentdObjectiveWindow;
+#[cfg(target_os = "linux")]
+pub use client::ObjectiveClientMode;
+#[cfg(target_os = "linux")]
+pub use production_authority::AgentdFinalUseHostInputs;
+#[cfg(target_os = "linux")]
+pub use production_composition::AgentdProductionHostAttachment;
+#[cfg(target_os = "linux")]
+pub use production_composition::AgentdProductionHostInputs;
+#[cfg(target_os = "linux")]
+pub use production_composition::AgentdProductionNotesInputs;
+#[cfg(target_os = "linux")]
+pub use production_composition::attach_production_operation_host;
+#[cfg(all(target_os = "linux", feature = "desktop-objective-ui"))]
+mod desktop_objective_ui;
+#[cfg(all(target_os = "linux", feature = "desktop-objective-ui"))]
+pub use desktop_objective_ui::AgentdObjectiveUiError;
+#[cfg(all(target_os = "linux", feature = "desktop-objective-ui"))]
+pub use desktop_objective_ui::AgentdObjectiveUiInputs;
+#[cfg(all(target_os = "linux", feature = "desktop-objective-ui"))]
+pub use desktop_objective_ui::install_original_objective_ui;

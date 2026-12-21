@@ -249,3 +249,9 @@ acceptance follows from this source integration. Production composition
 still requires its real `AuthorityClock` and external
 `AuthorityFrontierStore`, with uncertainty and failed persistence kept
 explicit.
+
+The retained Windows regression source also names future-frontier refusal,
+foreign-owner rejection, and NTFS hardlink alias rejection before state bytes
+are trusted. FinalUse retains its nonce replay, corrupt-claim, and issuer/epoch
+checks. These test identities require results tied to the actual source and
+executed cases; they do not establish a new platform or power-loss result.

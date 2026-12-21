@@ -461,6 +461,7 @@ pub fn feature_content_digest_v2(features_q24: &[i64]) -> Digest32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use pretty_assertions::assert_eq;
 
     fn identity(principal: &str, purpose: &str, epoch: u64) -> SharedFeatureIdentityV2 {
         SharedFeatureIdentityV2 {

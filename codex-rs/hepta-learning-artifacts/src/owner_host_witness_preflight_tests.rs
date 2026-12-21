@@ -137,7 +137,7 @@ fn stored_writer_fence(path: &Path, owner: &LearningArtifactOwnerHost) -> Vec<u8
             .fixture("held writer fence metadata");
         assert_eq!((named.dev(), named.ino()), (held.dev(), held.ino()));
     }
-    let mut held = &owner.writer_fence;
+    let mut held: &std::fs::File = &owner.writer_fence;
     let position = held.stream_position().fixture("writer fence cursor");
     held.rewind().fixture("rewind writer fence");
     let mut bytes = Vec::new();

@@ -240,3 +240,31 @@ fn expiry_is_durable_and_terminal_for_renewal() {
         SecretLeaseStateV1::Expired
     );
 }
+
+#[test]
+fn unavailable_storage_never_publishes_a_prepared_operation() {
+    let directory = tempfile::tempdir().unwrap();
+    let blocked_parent = directory.path().join("not-a-directory");
+    std::fs::write(&blocked_parent, b"existing bytes").unwrap();
+    #[cfg(not(windows))]
+    {
+        let mut registry =
+            DurableLeaseRegistryV1::open(blocked_parent.join("lease-registry.json")).unwrap();
+        assert_eq!(
+            registry.prepare_issue("op:issue:1".into(), [3; 32]),
+            Err(LeaseRegistryErrorV1::Unavailable)
+        );
+        assert_eq!(registry.operation("op:issue:1").unwrap(), None);
+        assert_eq!(registry.lease("lease:db:1").unwrap(), None);
+    }
+    #[cfg(windows)]
+    {
+        // The retained private-directory owner rejects this non-directory
+        // before a registry can be constructed or an operation prepared.
+        assert!(matches!(
+            DurableLeaseRegistryV1::open(blocked_parent.join("lease-registry.json")),
+            Err(LeaseRegistryErrorV1::Unavailable)
+        ));
+    }
+    assert_eq!(std::fs::read(blocked_parent).unwrap(), b"existing bytes");
+}

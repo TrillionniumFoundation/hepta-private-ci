@@ -210,6 +210,7 @@ fn completed_after_durable_cancel_keeps_terminal_facts_without_authorizing_succe
     // Preserve the literal historical event on disk. Reading it must apply
     // the cancellation restriction without rewriting older evidence.
     let event = Event::Observe {
+        protected_output: None,
         request_id: "r1".to_string(),
         output: completed.clone(),
     };
@@ -534,6 +535,7 @@ fn journal_byte_budget_rejects_before_append_and_replay_checks_actual_bytes() {
     drop(control);
     // A syntactically valid extra observation still exceeds the total budget.
     let event = Event::Observe {
+        protected_output: None,
         request_id: "r1".to_string(),
         output: observed,
     };
@@ -641,6 +643,7 @@ fn legacy_journal_completion_without_authority_cannot_be_replayed_as_success() {
     let mut old_output = output(NativeRunStatus::Completed, Some(19));
     old_output.owner_authority = NativeOwnerAuthority::ObservedReady;
     let event = Event::Observe {
+        protected_output: None,
         request_id: "r1".to_string(),
         output: old_output,
     };

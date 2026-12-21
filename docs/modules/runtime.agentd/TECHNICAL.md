@@ -71,6 +71,13 @@ Non-goals include becoming a general state store, bypassing the Codex execution 
 
 ## 4. Internal architecture and component decomposition
 
+Integration priority is the existing authenticated Objective ingress through
+bounded Memory/Context preparation, the Codex execution spine and original terminal
+observation. Exercise cancellation and restart on that same path. Keep Encoder,
+Memory Cell, inference and learning construction in their named owners; new
+features must not add another durable product store or independent execution loop
+to this lifecycle host. See the [global delivery order](../../DEVELOPMENT.md#19-delivery-roadmap).
+
 The bounded components are:
 
 - `bootstrap and configuration loader`
@@ -84,9 +91,15 @@ Ingress validates identity, version, size, scope and revision before domain logi
 
 Adapters translate one registered contract, verify final payload and grant immediately before the boundary, invoke one downstream capability, and map the observed terminal outcome. Queue acceptance or handler completion is never inferred as external success. Component interfaces support deterministic fixtures and fault injection.
 
+On Unix, the [Agentd control accept path](../../../codex-rs/hepta-agentd/src/control.rs)
+verifies the connected user's kernel credentials before allocating a connection
+permit or reading control frames. Socket path permissions protect rendezvous;
+they do not replace that peer check. This describes the current Unix call path,
+not a qualified Windows control transport.
+
 The default daemon in `codex-rs/hepta-agentd/src/runtime.rs` supervises its tasks through the existing `RuntimeTasks` host. The composition registers required tasks and invokes the automation-owned constructor; adding a normal optional task no longer adds a central completion enum or cleanup branch. Optional failure invokes its owner-local quarantine callback, while a failed quarantine, writer error or generation fence stops the host. Retirement uses cooperative cancellation and acknowledged owner cleanup, not a timeout relabeled as success.
 
-Typed owner attachments in `AgentdState` remain explicit fields. `RuntimeTasks` does not load plugins, issue authority, select topology, migrate a schema or hand off a durable writer. The typed runtime catalog and the standalone Supervisor module-lifecycle source are not evidence that default Agentd implements arbitrary live topology replacement. Canonical intelligence is now routed through the existing authenticated `ObjectiveStart` control ingress only when both the bounded runner and a host-owned seven-owner invocation provider are installed. That all-or-none profile advertises `intelligence.canonical_v1`; a runner by itself advertises nothing, compatibility `RunStart` remains distinct, and unsigned evaluation input remains rejected.
+Typed owner attachments in `AgentdState` remain explicit fields. `RuntimeTasks` does not load plugins, issue authority, select topology, migrate a schema or hand off a durable writer. The typed runtime catalog and the standalone Supervisor module-lifecycle source are not evidence that default Agentd implements arbitrary live topology replacement. Canonical intelligence uses the existing authenticated `ObjectiveStart` control ingress with a bounded runner and a host-owned seven-owner invocation provider. The daemon advertises `intelligence.canonical_v1` only when both are installed and the selected serving profile accepts the attached intuition host. Production requires a product-ready intuition host; explicit Development/Test profiles retain their hostless compatibility. This advertises configuration support, not current request authority or execution qualification. A runner by itself advertises nothing, compatibility `RunStart` remains distinct, and unsigned evaluation input remains rejected.
 
 Configuration is immutable for one process generation. Changes affecting authority, schema, compatibility, model identity, objective semantics or resource policy create a new revision or generation. Hidden mutable singletons, unbounded queues and implicit store fallback are prohibited.
 
@@ -94,8 +107,9 @@ Configuration is immutable for one process generation. Changes affecting authori
 
 [`AgentdHos2Device::read_usage(request_id)`](../../../codex-rs/hepta-agentd/src/hos2_device.rs)
 issues one synchronous read through the bootstrap's existing observe handle.
-It requires the explicitly supplied process-bound `File` and trusted bootstrap
-bytes; discovery data does not grant authority. The request ID correlates this
+It requires a nonzero request ID, the explicitly supplied process-bound `File`
+and trusted bootstrap bytes. It validates the response identity, revision and
+single-CPU accounting fields; discovery data does not grant authority. The request ID correlates this
 read and consumes no native delivery sequence. Transport failure returns an
 error without retry or a substitute snapshot.
 
@@ -234,6 +248,20 @@ export its private endpoint or register this writer automatically. No default
 signer, test issuer, read-only organ, environment switch, or ordinary IPC request
 fills those missing capabilities.
 
+Host integrations should use the protected factory described in
+[`PRODUCTION_COMPOSITION.md`](../../../codex-rs/hepta-agentd/PRODUCTION_COMPOSITION.md)
+and the existing
+[`FINAL_USE_ISSUER_PORT.md`](../../../codex-rs/hepta-agentd/FINAL_USE_ISSUER_PORT.md).
+The factory requires the independently authenticated current cut, the original
+live writer authority/verifier, protected FinalUse clock and external frontier,
+pinned issuer trust and revocations, and an authenticated issuer descriptor.
+It also requires the explicit checkpoint publisher and a positive ACK deadline
+of at most five seconds. The post-recovery cut is acknowledged through that
+same writer before both configuration handles are installed. Successful
+attachment returns the optional Notes identity and an Objective sender bound
+to the same writer and checkpoint. A local digest, fixture signer, ordinary
+control request or environment selector cannot provide those host inputs.
+
 The current Notes host uses `SignedFinalUseGrant` and the legacy
 `FinalUseAuthority::claim` entry. If the authority has a mandatory three-role
 `control_profile`, `claim` returns `ControlRequired` before modifying nonce or
@@ -341,7 +369,7 @@ down/reaps its Session and preserves the original owner's recovery rules.
 Direct embeddings that already dispatch through the original host can use
 `attach_notes_from_session(bootstrap, final_use, grants).await` for the first
 destination, or `attach_additional_notes_from_session(bootstrap, final_use).await`
-to retain their existing provider. These consume the handoff channel once.
+to retain their existing provider. These consume the handoff channel once and return the original host together with the fixed Notes identity.
 There is no replacement, second-offer, reconnect or automatic effect replay
 path. The source checks the remaining two-second handoff deadline around its bounded
 socket operations; synchronous owner verification is not a hard deadline.
@@ -530,8 +558,24 @@ The [module-specific implementation design](../../../qualification/module-execut
 
 ## 11. Observability and operations
 
-codex-hepta-agentd starts from AgentdConfig::from_process_environment; the optional --authbus-trust-file is protected host configuration. `HEPTA_COGNITIVE_RETRIEVAL_MODE` is a strict product-profile selector: absent/`compatibility` selects the compatibility path, `hnmf-required` selects HNMF-required mode, and any other value is rejected. The ordinary binary does not mint a `CurrentMemoryRetrievalContext`, so HNMF-required startup without an externally composed current context fails closed. The supervisor supplies the owner identity/generation and existing memory store. Stop new admissions before owner drain; an App Server interruption acknowledgement alone is not terminal task completion.
-The local control capability endpoint advertises the additive run lifecycle surface. SIGINT, SIGTERM, and supervisor Draining close run admission before teardown; terminal observation remains possible during the bounded drain/reconciliation window. An App Server interruption acknowledgement alone is never terminal task completion.
+codex-hepta-agentd starts from AgentdConfig::from_process_environment; the optional --authbus-trust-file is protected host configuration. `HEPTA_COGNITIVE_RETRIEVAL_MODE` selects one startup profile, installed once in the process state before the control server is composed:
+
+| Environment value | Per-request retrieval behavior |
+| --- | --- |
+| Absent, empty, or `compatibility` | Preserve the existing owner-ranked delivery and optional pinned ranker without an HNMF context. |
+| `shadow` | Validate the current HNMF context and evaluate its assignment while retaining the compatibility item ordering and optional pinned ranker. |
+| `canary` | Apply HNMF selection when the request ID is divisible by `COGNITIVE_RETRIEVAL_CANARY_DENOMINATOR = 16`; use the same observation-only path for other request IDs. |
+| `required` or the existing `hnmf-required` alias | Apply the validated HNMF selection for every request. |
+
+Every non-compatibility profile requires an externally composed `CurrentMemoryRetrievalContext`. Unknown values, a missing required context, or a context attached to the compatibility profile are rejected. The ordinary binary does not manufacture a current context. Canary routing is deterministic request-ID partitioning; no randomized allocation or measured efficacy is established by that rule.
+
+Given the same admitted owner snapshot and ranker, a successful observation-only read keeps compatibility's returned items and ordering. Its HNMF learning assignment records an empty `delivered_candidates`, `context_exposed = false`, no `published_context_digest`, no HNMF-attributed downstream policy digest, and `ProbabilityQ32::ONE` for that non-delivery observation. The existing sole `LedgerWriter` remains the append boundary. The apply path continues to record the exact selected candidates actually delivered and the actual response digest. Observation receipts still bind the evaluated context, so equal returned items do not imply byte-identical full response receipts.
+
+The exported [`ProductMemoryRetrievalContextV1`](../../../codex-rs/hepta-agentd/src/cognitive_retrieval_provider.rs) requires an explicit authoritative delegate both at construction and when recovering a [`MemoryRetrievalContextSnapshotV1`](../../../codex-rs/hepta-agentd/src/cognitive_retrieval_provider.rs). It exports typed local state for host-managed persistence and writes no file itself. Snapshot digests provide local integrity and revisions provide local compare-and-swap fencing; neither authenticates an imported snapshot or independently prevents rollback. Each read calls the delegate outside the local state lock, then checks the exact context and generation identity, unchanged local revision and digest, and the original `[issued_at_unix_ms, expires_at_unix_ms)` interval again. Recovery preserves the original lease. Delegate errors, expiry during the delegate call, and concurrent local rotation or revocation remain failures.
+
+The existing authenticated wrapper, complete owner cut, final-use revalidation, bounded context, and current ranker checks remain in place for these profiles. The [provider lease fixtures](../../../codex-rs/hepta-agentd/src/cognitive_retrieval_provider_tests.rs) and [real learning-writer fixtures](../../../codex-rs/hepta-agentd/src/cognitive_context_modes_tests.rs) identify normal source checks; their presence does not establish platform execution, activation, or efficacy.
+
+The supervisor supplies the owner identity/generation and existing memory store. Stop new admissions before owner drain; an App Server interruption acknowledgement alone is not terminal task completion.
 
 Current operating and state-format references:
 
@@ -679,7 +723,7 @@ The following additional work packages are source-planning envelopes introduced 
 
 The default `runtime.rs` path registers long-lived components through the existing `RuntimeTasks` host. Required component exit, generation fencing and rejected quarantine remain host-fatal; an optional scheduler failure removes its owner-local routes while unrelated App Server traffic remains available. Service retirement uses a child cancellation token, owner drain acknowledgement and a monotone service generation. Ordinary host shutdown must not permanently retire the durable timer. The real-process regression is `codex-rs/hepta-agentd/tests/optional_module_restart.rs`; shutdown outcome regressions are in `tests/runtime_shutdown_outcomes.rs`. These tests do not establish general dynamic code loading or authorize writer transfer.
 
-The configured product profile now routes authenticated `ObjectiveStart` through the canonical runner and a host-owned invocation provider, then freezes the exact prepared envelope into the existing Agentd run/context lifecycle. Bare/compatibility profiles do not install that provider, do not advertise `intelligence.canonical_v1`, and compatibility `RunStart` is never counted as canonical execution. Real provider dispatch, durable product Decision/Outcome recovery and target-host qualification remain separate boundaries.
+A configured canonical caller routes authenticated `ObjectiveStart` through the runner and a host-owned invocation provider, then retains the exact prepared envelope in the existing Agentd run/context lifecycle. Capability advertisement checks the same immutable serving-profile host requirement used by admission and recovery. Production without a product-ready intuition host is not advertised; explicit Development/Test compatibility is preserved. Bare compositions without the runner/provider pair do not advertise `intelligence.canonical_v1`, and compatibility `RunStart` is never counted as canonical execution. Every actual request still performs current trust, fence, qualification and deadline checks. Real provider dispatch, durable product Decision/Outcome recovery and target-host qualification remain separate boundaries.
 
 ## 17. Source implementation receipt
 
@@ -696,3 +740,15 @@ This receipt records repository source bindings for the current documentation ca
 - Exact module-local source/test provenance is recorded as `currentSourceEvidence` and is verified by the Agentd process qualification workflow; the legacy repository-wide `sourceBase` remains a separate common baseline until the repository-wide migration.
 - Consumer callsites and durable owner stores remain an explicit follow-up when not listed above.
 - Production implementation, runtime composition, independent acceptance, activation, and release remain false until their separate evidence gates pass.
+
+### Exact Objective publication history
+
+The schema-2 `ObjectiveAdmission` query reads publication metadata from the
+original Objective journal owner using the retained signed request and optional
+caller-retained sequence/chain anchor. A published result describes durable
+publication; current runtime admission and external effects remain separate.
+Unknown reasons are finite and must not trigger blind resubmission, recovery
+or historical run restart. The query performs no journal append or replay
+advance. See the [history reader](../../../codex-rs/hepta-agentd/src/objective_history.rs),
+[client reconciliation](../../../codex-rs/hepta-agentd/src/objective_client.rs)
+and [history tests](../../../codex-rs/hepta-agentd/src/objective_history_tests.rs).

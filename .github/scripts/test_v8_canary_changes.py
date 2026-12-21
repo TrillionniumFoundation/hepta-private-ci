@@ -60,6 +60,15 @@ version = "149.2.0"
                     windows_source_required(changed_files, "149.2.0", "149.2.0")
                 )
 
+    def test_v8_poc_changes_require_canary(self) -> None:
+        for path in (
+            "codex-rs/v8-poc/BUILD.bazel",
+            "codex-rs/v8-poc/Cargo.toml",
+            "codex-rs/v8-poc/src/lib.rs",
+        ):
+            with self.subTest(path=path):
+                self.assertTrue(canary_required({path}, "149.2.0", "149.2.0"))
+
     def test_v8_poc_bazel_sandbox_feature_change_requires_both_matrices(self) -> None:
         paths = {"codex-rs/v8-poc/BUILD.bazel"}
         self.assertTrue(canary_required(paths, "149.2.0", "149.2.0"))

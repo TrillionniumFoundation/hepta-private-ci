@@ -1144,3 +1144,6 @@ mod production_unlearning_recovery_tests;
 
 #[path = "production_observed_outcome_tests.rs"]
 mod observed_outcome;
+
+#[path = "production_retrieval_preparation_tests.rs"]
+mod retrieval_preparation;

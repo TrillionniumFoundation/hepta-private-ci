@@ -13,7 +13,8 @@ use crate::FinalHoldoutCasAnchorV1;
 use crate::FinalHoldoutCasRecordV1;
 use crate::FinalHoldoutCasStoreError;
 use crate::FinalHoldoutCasStoreV1;
-use crate::FinalHoldoutJournalV1;
+use crate::holdout_envelope::HoldoutJournalV2;
+use crate::holdout_envelope::HoldoutPlanEnvelopeV2;
 
 /// Immutable scope and cumulative family-risk limit for one authoritative owner.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -109,6 +110,11 @@ impl<S: FinalHoldoutCasStoreV1> BudgetedFinalHoldoutCasStoreV1<S> {
         }))
     }
 
+    #[cfg(test)]
+    pub(crate) fn inner_for_test(&self) -> &S {
+        &self.inner
+    }
+
     fn validate_record(
         &self,
         record: &FinalHoldoutCasRecordV1,
@@ -116,12 +122,19 @@ impl<S: FinalHoldoutCasStoreV1> BudgetedFinalHoldoutCasStoreV1<S> {
         record
             .validate(self.policy.binding)
             .map_err(|_| FinalHoldoutCasStoreError::Rejected)?;
-        let journal = FinalHoldoutJournalV1::from_snapshot(record.journal.clone())
-            .map_err(|_| FinalHoldoutCasStoreError::Rejected)?;
+        let journal = HoldoutJournalV2::from_snapshot_with_record_limit(
+            record.journal.clone(),
+            /*limit*/ 1_000_000,
+        )
+        .map_err(|_| FinalHoldoutCasStoreError::Rejected)?;
         let mut spent = 0_u32;
         for entry in journal.records() {
+            let family_alpha_ppm = match &entry.plan {
+                HoldoutPlanEnvelopeV2::CrossFold(plan) => plan.family_alpha_ppm,
+                HoldoutPlanEnvelopeV2::Paired(plan) => plan.spec().family_alpha_ppm,
+            };
             spent = spent
-                .checked_add(entry.plan.family_alpha_ppm)
+                .checked_add(family_alpha_ppm)
                 .filter(|total| *total <= self.policy.global_alpha_ppm)
                 .ok_or(FinalHoldoutCasStoreError::Rejected)?;
         }

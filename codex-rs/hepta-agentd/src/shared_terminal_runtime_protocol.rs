@@ -128,7 +128,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Loaded(SharedTerminalRuntimeModelV1),
     Prediction(TabularOperatorPredictionV1),
     PenPhasePrediction(HcsnPenModelPredictionV1),
-    Native24Prediction(HcsnNative24ModelPredictionV1),
+    Native24Prediction(Box<HcsnNative24ModelPredictionV1>),
 }
 
 /// A ledger commit whose independent witness failed is distinct from a complete

@@ -93,6 +93,7 @@ fn state_with(record: RunStartRecordV1) -> (TempDir, ObjectiveHostState) {
     )
 }
 
+#[cfg(unix)]
 pub(crate) fn current_host_with(
     mut record: RunStartRecordV1,
 ) -> (

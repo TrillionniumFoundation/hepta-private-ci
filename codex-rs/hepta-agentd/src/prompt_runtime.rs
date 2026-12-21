@@ -55,6 +55,15 @@ use serde::Serialize;
 #[path = "prompt_runtime_settlement.rs"]
 mod settlement;
 
+#[path = "prompt_optimizer_product.rs"]
+mod product;
+
+pub use product::AgentdCanonicalPromptPreparedV2;
+pub use product::AgentdCanonicalPromptProductError;
+pub use product::AgentdCanonicalPromptProductRequestV2;
+pub use product::append_canonical_prompt_terminal_v2;
+pub use product::run_canonical_prompt_product_v2;
+
 pub const AGENTD_PROMPT_REGISTRY_MAX_RECORDS: usize = 16_384;
 const MAX_STAGED_TURNS: usize = 256;
 const MAX_DISPATCH_RECORDS: usize = 1024;

@@ -101,7 +101,7 @@ impl AgentdNativeMemoryRegistrationV1 {
         let source = writer.writer();
         if writer.recovered_source_anchor().is_none()
             || source.owner_agent_id() != &state.identity().agent_id
-            || source.generation() != state.identity().spawn_generation
+            || writer.spawn_generation() != state.identity().spawn_generation
         {
             return Err(reject(
                 "native memory requires this runtime's recovered source owner",

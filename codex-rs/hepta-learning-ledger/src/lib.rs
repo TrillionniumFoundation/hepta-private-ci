@@ -31,6 +31,7 @@ mod production;
 mod protocol;
 mod reserved_decision;
 mod retrieval_assignment;
+mod retrieval_preparation;
 mod run_start;
 mod segment_codec;
 mod segments;
@@ -191,6 +192,8 @@ pub use retrieval_assignment::RetrievalAssignmentBridgeError;
 pub use retrieval_assignment::retrieval_assignment_event;
 pub use retrieval_assignment::retrieval_assignment_event_with_delivery;
 pub use retrieval_assignment::retrieval_assignment_event_with_delivery_policy;
+pub use retrieval_preparation::RetrievalPreparationFactV1;
+pub use retrieval_preparation::retrieval_preparation_event_v1;
 pub use run_start::DurableRunStartJournal;
 #[cfg(unix)]
 pub use run_start::OriginalRunStartPrefixV1;
@@ -258,3 +261,62 @@ mod shadow_tests;
 mod recovery_work;
 pub use recovery_work::LedgerRecoveryWorkV1;
 pub use recovery_work::measure_ledger_recovery_work;
+
+mod calibration_cut;
+pub use calibration_cut::CalibrationCutBindingV1;
+pub use calibration_cut::calibration_cut_signing_payload_v1;
+
+mod review_payload;
+pub use review_payload::decode_review_payload_hex;
+mod review_wire_primitives_v1;
+pub use review_wire_primitives_v1::PrincipalWire;
+mod review_transfer_v1;
+pub use review_transfer_v1::FixedCalibrationCutV1;
+pub use review_transfer_v1::FixedCalibrationPublicationV1;
+pub use review_transfer_v1::ReviewDatasetWireV1;
+pub use review_transfer_v1::ReviewEvidenceWireV1;
+pub use review_transfer_v1::ReviewSignerWireV1;
+pub use review_transfer_v1::ReviewTrustWireV1;
+
+#[cfg(all(target_os = "linux", feature = "review-host"))]
+mod review_host;
+#[cfg(all(target_os = "linux", feature = "review-host"))]
+pub use review_host::run_local_calibration_review;
+
+#[cfg(all(target_os = "linux", feature = "review-host"))]
+pub use review_host::NativeFrozenGeneratorRequestV1;
+#[cfg(all(target_os = "linux", feature = "review-host"))]
+pub use review_host::admit_fixed_custody_program;
+#[cfg(all(target_os = "linux", feature = "review-host"))]
+pub use review_host::execute_root_approved_frozen_generator;
+#[cfg(all(target_os = "linux", feature = "review-host"))]
+pub use review_host::initialize_native_generator_key;
+#[cfg(all(target_os = "linux", feature = "review-host"))]
+pub use review_host::observe_root_approved_frozen_generator;
+#[cfg(all(target_os = "linux", feature = "review-host"))]
+pub use review_host::original_numeric_input_causes_v1;
+#[cfg(all(target_os = "linux", feature = "review-host"))]
+pub use review_host::run_fixed_custody_evaluator;
+#[cfg(all(target_os = "linux", feature = "review-host"))]
+pub use review_host::run_native_frozen_generator;
+#[cfg(all(target_os = "linux", feature = "review-host"))]
+pub use review_host::run_native_generator;
+#[cfg(all(target_os = "linux", feature = "review-host"))]
+pub use review_host::sign_root_learning_unlearning_v1;
+
+mod calibration_cycle;
+pub use calibration_cycle::CalibrationCycleScopeV2;
+pub use calibration_cycle::calibration_cycle_cut_signing_payload_v2;
+
+mod review_cycle_transfer_v2;
+pub use review_cycle_transfer_v2::CalibrationCycleScopeWireV2;
+pub use review_cycle_transfer_v2::FixedCalibrationPublicationV2;
+
+#[cfg(target_os = "linux")]
+mod protected_review_files;
+#[cfg(target_os = "linux")]
+mod review_input;
+#[cfg(target_os = "linux")]
+pub use review_input::open_root_review_input;
+#[cfg(target_os = "linux")]
+pub use review_input::read_root_review_input;

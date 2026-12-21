@@ -61,10 +61,6 @@ pub use observation::CellQ24TrainingObservationV2;
 mod result_data;
 #[path = "cell_composed_q24_training_work.rs"]
 mod work;
-pub(crate) use work::OriginalQ24TrainingWorkDataV1;
-pub(crate) use work::OriginalQ24TrainingWorkObservedV1;
-#[cfg(test)]
-pub(crate) use work::original_q24_work_contract;
 
 #[cfg(test)]
 #[path = "cell_composed_q24_training_owner_test_support.rs"]

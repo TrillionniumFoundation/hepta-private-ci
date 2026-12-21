@@ -76,7 +76,9 @@ impl AgentdState {
                 self.identity.spawn_generation
             )));
         }
-        self.refresh_generation()?;
+        crate::control::record_phase(crate::control::ControlPhase::GenerationBefore);
+        self.refresh_generation_async().await?;
+        crate::control::record_phase(crate::control::ControlPhase::Dispatch);
         let (
             current_generation,
             lifecycle,
@@ -404,7 +406,8 @@ impl AgentdState {
                 };
                 // The model and context plan bind to the body that was launched.
                 // Current lifecycle authority remains fenced before and after I/O.
-                let result = crate::cognitive_context::read_with_retrieval_context_and_learning_and_execution(
+                crate::control::record_phase(crate::control::ControlPhase::CognitiveRead);
+                let result = crate::cognitive_context::read_with_retrieval_application_and_learning_and_execution(
                     &self.context_plans,
                     &store,
                     &self.identity.agent_id,
@@ -412,13 +415,19 @@ impl AgentdState {
                     &query,
                     limit,
                     self.cognitive_ranker.get(),
+                    self.cognitive_retrieval_mode
+                        .get()
+                        .copied()
+                        .unwrap_or(crate::CognitiveRetrievalMode::Compatibility)
+                        .application(request_id),
                     self.cognitive_retrieval_context.get(),
                     self.cognitive_retrieval_learning.get(),
                     Some(request_id),
                     execution,
                 )
                 .await;
-                self.refresh_generation()?;
+                crate::control::record_phase(crate::control::ControlPhase::GenerationAfter);
+                self.refresh_generation_async().await?;
                 {
                     let runtime = self.runtime.lock().map_err(poisoned_state)?;
                     require_cognitive_control_ready(
@@ -486,6 +495,7 @@ impl AgentdState {
                         cognitive_control_unavailable(),
                     );
                 };
+                crate::control::record_phase(crate::control::ControlPhase::CognitiveRevalidate);
                 let result =
                     crate::cognitive_context::revalidate_with_retrieval_context_and_execution(
                         &self.context_plans,
@@ -502,7 +512,8 @@ impl AgentdState {
                         execution,
                     )
                     .await;
-                self.refresh_generation()?;
+                crate::control::record_phase(crate::control::ControlPhase::GenerationAfter);
+                self.refresh_generation_async().await?;
                 {
                     let runtime = self.runtime.lock().map_err(poisoned_state)?;
                     require_cognitive_control_ready(
@@ -579,12 +590,11 @@ impl AgentdState {
                     snapshot.generation,
                     &snapshot.fence_digest,
                 )?;
-                let receipt = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let receipt = runs
                     .start_run(now_ms()?, internal_run_snapshot(snapshot))
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::RunAttachContext {
@@ -598,16 +608,15 @@ impl AgentdState {
                     attachment.generation,
                     &attachment.fence_digest,
                 )?;
-                let receipt = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let receipt = runs
                     .attach_context(
                         now_ms()?,
                         expected_revision,
                         internal_context_attachment(attachment),
                     )
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::RunMarkDispatched {
@@ -615,12 +624,11 @@ impl AgentdState {
                 expected_revision,
             } => {
                 require_run_admission_ready(lifecycle, app_server_ready, fenced)?;
-                let receipt = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let receipt = runs
                     .mark_dispatched(now_ms()?, &run_id, expected_revision)
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::RunCancel {
@@ -629,12 +637,11 @@ impl AgentdState {
                 reason,
             } => {
                 require_run_reconciliation_ready(lifecycle, fenced)?;
-                let (disposition, receipt) = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let (disposition, receipt) = runs
                     .cancel_run(now_ms()?, &run_id, expected_revision, &reason)
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunCancellation(crate::AgentRunCancellation {
                     disposition: wire_cancellation_disposition(disposition),
                     receipt: wire_run_receipt(receipt),
@@ -647,10 +654,8 @@ impl AgentdState {
                 terminal_observed,
             } => {
                 require_run_reconciliation_ready(lifecycle, fenced)?;
-                let receipt = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let receipt = runs
                     .observe_terminal(
                         &run_id,
                         expected_revision,
@@ -658,29 +663,30 @@ impl AgentdState {
                         terminal_observed,
                     )
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::RunStatus { run_id } => {
                 require_run_reconciliation_ready(lifecycle, fenced)?;
-                let run = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
-                    .run(&run_id)
-                    .map(wire_run_receipt);
-                AgentdPayload::RunStatus { run }
+                let runs = self.runs.lock().map_err(poisoned_state)?;
+                let run = runs.run(&run_id);
+                if let Some(receipt) = &run {
+                    self.observe_intelligence_receipt(receipt);
+                }
+                AgentdPayload::RunStatus {
+                    run: run.map(wire_run_receipt),
+                }
             }
             crate::AgentdMethod::RunReleaseClosed {
                 run_id,
                 expected_revision,
             } => {
                 require_run_reconciliation_ready(lifecycle, fenced)?;
-                let receipt = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let receipt = runs
                     .remove_closed_run(&run_id, expected_revision)
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::AutomationCreate { draft } => {
@@ -807,17 +813,27 @@ impl AgentdState {
                     ) => crate::AutomationEffectReconcileSnapshot {
                         state: crate::AutomationEffectReconcileState::Terminal,
                         effect: Some(effect_snapshot(*receipt)?),
+                        chain: None,
+                    },
+                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::ObservedWithChain(
+                        observed,
+                    ) => crate::AutomationEffectReconcileSnapshot {
+                        state: crate::AutomationEffectReconcileState::Terminal,
+                        effect: Some(effect_snapshot(observed.receipt)?),
+                        chain: Some(observed.chain),
                     },
                     crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::Indeterminate => {
                         crate::AutomationEffectReconcileSnapshot {
                             state: crate::AutomationEffectReconcileState::Indeterminate,
                             effect: None,
+                            chain: None,
                         }
                     }
                     crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::ProvenAbsent => {
                         crate::AutomationEffectReconcileSnapshot {
                             state: crate::AutomationEffectReconcileState::ProvenAbsent,
                             effect: None,
+                            chain: None,
                         }
                     }
                 };

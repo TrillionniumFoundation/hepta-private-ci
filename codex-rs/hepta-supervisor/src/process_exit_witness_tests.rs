@@ -228,3 +228,38 @@ fn acknowledged_lease_cannot_use_failed_publication_absence_authority() -> Resul
     assert!(removal.finish(dir.path(), &lease).is_err());
     Ok(())
 }
+
+#[test]
+fn qualified_v2_records_keep_exact_serialization_and_digest_inputs() -> Result<()> {
+    let dir = tempfile::tempdir()?;
+    let lease = lease()?;
+    prepared(dir.path(), &lease)?;
+    let path = dir.path().join(PROCESS_EXIT_WITNESS_FILE);
+    let expected_prepared: &[u8] = b"{\"schema_version\":2,\"agent_id\":\"018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12\",\"spawn_generation\":7,\"release_id\":\"release-a\",\"process_identity\":null,\"phase\":\"launch_prepared\",\"observation_kind\":null,\"exit_success\":null,\"exit_code\":null,\"cleanup\":null,\"operation_sha256\":\"3d01a5494b0b6ddf91b7a08522865cfb9c491ca560409df114199a04c30a60ba\",\"record_sha256\":\"c223b566a622bcd87e3a4c3208326d0abbb188eb0e0931eb3925beec46a79295\"}\n";
+    assert_eq!(std::fs::read(&path)?.as_slice(), expected_prepared);
+    prepared(dir.path(), &lease)?;
+    assert_eq!(std::fs::read(&path)?.as_slice(), expected_prepared);
+    bind_owner(dir.path(), &lease)?;
+    mark_lease_published(dir.path(), &lease)?;
+    observe(
+        dir.path(),
+        &lease,
+        ProcessExitObservationKind::PolledExit,
+        ProcessExit {
+            success: false,
+            code: Some(9),
+        },
+        ExitCleanup {
+            generation: 8,
+            lifecycle: Some(AgentLifecycle::Failed),
+        },
+    )?;
+    complete(dir.path(), &lease)?;
+    let expected_completed: &[u8] = b"{\"schema_version\":2,\"agent_id\":\"018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12\",\"spawn_generation\":7,\"release_id\":\"release-a\",\"process_identity\":{\"system_id\":41,\"incarnation\":\"witness-owner\"},\"phase\":\"completed\",\"observation_kind\":\"polled_exit\",\"exit_success\":false,\"exit_code\":9,\"cleanup\":{\"generation\":8,\"lifecycle\":\"failed\"},\"operation_sha256\":\"3d01a5494b0b6ddf91b7a08522865cfb9c491ca560409df114199a04c30a60ba\",\"record_sha256\":\"8060ad9ebb493f83923a34a6fa0da93e4eed8c5cce977c219befafcde73a0647\"}\n";
+    assert_eq!(std::fs::read(&path)?.as_slice(), expected_completed);
+    let stored = read(dir.path())?.expect("legacy v2 complete");
+    assert!(stored.observed_exit_bridge.is_none());
+    complete(dir.path(), &lease)?;
+    assert_eq!(std::fs::read(path)?.as_slice(), expected_completed);
+    Ok(())
+}

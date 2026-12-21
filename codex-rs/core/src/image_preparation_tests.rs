@@ -10,8 +10,12 @@ use codex_utils_image::data_url_from_bytes;
 use image::DynamicImage;
 use image::GenericImageView;
 use image::ImageBuffer;
+use image::ImageEncoder;
 use image::ImageFormat;
 use image::Rgba;
+use image::codecs::png::CompressionType;
+use image::codecs::png::FilterType as PngFilterType;
+use image::codecs::png::PngEncoder;
 use pretty_assertions::assert_eq;
 
 use super::*;
@@ -24,6 +28,21 @@ fn png_data_url(width: u32, height: u32) -> (String, Vec<u8>) {
         .expect("encode PNG");
     let bytes = encoded.into_inner();
     (data_url_from_bytes("image/png", &bytes), bytes)
+}
+
+fn budget_png_data_url(width: u32, height: u32) -> String {
+    let image = ImageBuffer::from_pixel(width, height, Rgba([10u8, 20, 30, 255]));
+    let mut encoded = Vec::new();
+    // These fixtures exercise image budgets, not adaptive PNG filter selection.
+    PngEncoder::new_with_quality(&mut encoded, CompressionType::Fast, PngFilterType::Sub)
+        .write_image(
+            image.as_raw(),
+            width,
+            height,
+            image::ColorType::Rgba8.into(),
+        )
+        .expect("encode budget PNG");
+    data_url_from_bytes("image/png", &encoded)
 }
 
 fn decoded_image(image_url: &str) -> (Vec<u8>, DynamicImage) {
@@ -105,7 +124,7 @@ fn preparation_preserves_small_image_bytes_and_replaces_remote_urls() {
 #[test]
 fn detail_policies_apply_the_expected_budgets() {
     // Reuse input bytes across the three high-budget detail variants.
-    let (high_image_url, _) = png_data_url(/*width*/ 2048, /*height*/ 2048);
+    let high_image_url = budget_png_data_url(/*width*/ 2048, /*height*/ 2048);
     for (detail, effective_detail, input_dimensions, expected_dimensions) in [
         (
             Some(ImageDetail::High),
@@ -136,7 +155,7 @@ fn detail_policies_apply_the_expected_budgets() {
         let image_url = if input_dimensions == (2048, 2048) {
             high_image_url.clone()
         } else {
-            png_data_url(input_dimensions.0, input_dimensions.1).0
+            budget_png_data_url(input_dimensions.0, input_dimensions.1)
         };
         let mut items = vec![ResponseItem::Message {
             id: None,

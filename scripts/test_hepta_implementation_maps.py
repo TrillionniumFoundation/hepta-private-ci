@@ -1082,6 +1082,43 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
                 self.rows["alpha"]["claimBoundary"][claim] = False
                 self.change_maps()
 
+    def test_explicit_verification_scope_keeps_global_failures_visible(self):
+        self.rows["beta"]["schemaVersion"] = 0
+        self.change_maps()
+        before = self.map_bytes()
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            maps.verify(selected_modules=["alpha"])
+        report = json.loads(output.getvalue())
+        self.assertEqual(report["modules"], 1)
+        self.assertEqual(report["moduleSelection"], "explicit")
+        self.assertEqual(report["selectedModules"], ["alpha"])
+        self.assertTrue(report["currentSourceIdentityRequired"])
+        self.assertFalse(report["productionImplementationProved"])
+        self.assertEqual(self.map_bytes(), before)
+        self.reject()
+
+    def test_invalid_verification_selection_cannot_pass_an_empty_scope(self):
+        before = self.map_bytes()
+        for selection in ([], ["unknown"], ["alpha", "alpha"], [""], ["alpha", 7]):
+            with self.subTest(selection=selection):
+                with self.assertRaises(SystemExit):
+                    maps.verify(selected_modules=selection)
+                self.assertEqual(self.map_bytes(), before)
+
+    def test_explicit_scope_retains_source_identity_and_checkout_checks(self):
+        self.write("src/alpha/lib.rs", "pub fn calculate() { let _revision = 1; }\n")
+        self.commit("selected module source drift")
+        with self.assertRaisesRegex(SystemExit, "FAIL_HEPTA_IMPLEMENTATION_MAPS"):
+            maps.verify(selected_modules=["alpha"])
+        self.migrate(["alpha"])
+        self.commit("rebind selected current source")
+        with contextlib.redirect_stdout(io.StringIO()):
+            maps.verify(selected_modules=["alpha"])
+        self.git("update-index", "--assume-unchanged", "README.md")
+        with self.assertRaisesRegex(SystemExit, "FAIL_HEPTA_IMPLEMENTATION_MAPS"):
+            maps.verify(selected_modules=["alpha"])
+
 
 class PublicReexportInventoryTests(unittest.TestCase):
     def setUp(self):

@@ -179,6 +179,7 @@ fn event_kind(event: &LedgerEvent) -> u8 {
         LedgerEvent::RetrievalAssignment(_) => 9,
         LedgerEvent::AuthenticatedInputReservationV1(_) => 10,
         LedgerEvent::AuthenticatedDecisionV3(_) => 11,
+        LedgerEvent::RetrievalPrepared(_) => 12,
     }
 }
 

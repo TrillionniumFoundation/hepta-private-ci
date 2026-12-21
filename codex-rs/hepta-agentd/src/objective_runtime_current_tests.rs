@@ -16,6 +16,7 @@ pub(crate) enum ClockCase {
     Current,
     ElapsedDeadline,
     ExpiredSignature,
+    FutureObservation,
 }
 
 pub(crate) struct CurrentFixture {
@@ -105,6 +106,9 @@ pub(crate) async fn unadmitted_fixture_with_state(
         now + 60_000
     };
     record.admission.deadline_unix_micros = deadline * 1_000;
+    if matches!(clock, ClockCase::FutureObservation) {
+        record.admission.observed_at_unix_micros = (now + 30_000) * 1_000;
+    }
     let claims = SignedMessageClaims {
         issuer_id: record.authentication.issuer_id.clone(),
         key_epoch: Generation::new(/*value*/ 1)?,
@@ -153,6 +157,7 @@ pub(crate) async fn unadmitted_fixture_with_state(
     let checkpoint = result
         ._owner
         .path()
+        .canonicalize()?
         .join("current-objective-checkpoint.json");
     std::fs::write(
         &checkpoint,
@@ -254,7 +259,11 @@ async fn current_read_rechecks_signature_epoch_and_fleet_without_readmission() -
             .phase,
         RunPhase::Cancelled
     );
-    for clock in [ClockCase::ElapsedDeadline, ClockCase::ExpiredSignature] {
+    for clock in [
+        ClockCase::ElapsedDeadline,
+        ClockCase::ExpiredSignature,
+        ClockCase::FutureObservation,
+    ] {
         let expired = fixture(clock).await?;
         assert!(
             expired

@@ -210,6 +210,38 @@ fn graph_conflicts_are_hard_constraints_and_receipt_binds_relation_view() {
 }
 
 #[test]
+fn explicit_compat_graph_receipt_binds_its_distinct_inner_profile() {
+    let factor_graph = graph();
+    let registry_digest = factor_graph.registry_snapshot_digest();
+    let request = OptimizationRequest {
+        decision_id: id("decision:compat-graph"),
+        objective_digest: digest("objective"),
+        registry_snapshot_digest: registry_digest,
+        budget: 3,
+        maximum_selected: 3,
+        candidates: vec![
+            candidate("candidate:a", "factor:a", /*gain*/ 30, registry_digest),
+            candidate("candidate:b", "factor:b", /*gain*/ 20, registry_digest),
+            candidate("candidate:c", "factor:c", /*gain*/ 10, registry_digest),
+        ],
+    };
+    let current =
+        optimize_with_factor_graph(request.clone(), &factor_graph).expect("current graph");
+    let explicit = crate::compat::optimize_with_factor_graph(request, &factor_graph)
+        .expect("explicit compatibility graph");
+    explicit.validate().expect("compatibility graph binding");
+    assert_ne!(
+        explicit.portfolio.receipt_digest,
+        current.portfolio.receipt_digest
+    );
+    assert_ne!(explicit.receipt_digest, current.receipt_digest);
+    let mut same_selection = explicit;
+    same_selection.portfolio.receipt_digest = current.portfolio.receipt_digest;
+    same_selection.receipt_digest = current.receipt_digest;
+    assert_eq!(same_selection, current);
+}
+
+#[test]
 fn candidate_factor_missing_from_complete_graph_fails_closed() {
     let factor_graph = graph();
     let registry_digest = factor_graph.registry_snapshot_digest();

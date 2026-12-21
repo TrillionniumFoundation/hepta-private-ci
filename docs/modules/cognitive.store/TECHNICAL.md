@@ -87,6 +87,15 @@ Non-goals include becoming a general state store, bypassing the Codex execution 
 
 ## 4. Internal architecture and component decomposition
 
+Source/revision records remain authoritative when Memory Cell projections or
+learned artifacts are added. Recovery, correction and deletion preserve their
+original owner lineage. Source presence alone changes no writer or activation
+state. The current registry's declared product-composition fact and an
+implementation map's historical evidence claim remain distinct: source,
+caller and test observations must not be presented as new execution or release
+qualification.
+
+
 The bounded components are:
 
 - `schema and migration owner`

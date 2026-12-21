@@ -446,6 +446,12 @@ pub enum PluginStartupTasks {
 
 #[derive(Clone)]
 pub struct AppServerRuntimeOptions {
+    /// Optional explicit configuration home owned by the embedding.
+    ///
+    /// Ordinary Codex resolves its existing process configuration. An embedding
+    /// can select its verified private home without mutating process-wide
+    /// environment. This does not override or relax required_sqlite_home.
+    pub codex_home: Option<AbsolutePathBuf>,
     pub code_mode_host_transport: CodeModeHostTransport,
     pub plugin_startup_tasks: PluginStartupTasks,
     pub remote_control_startup_mode: RemoteControlStartupMode,
@@ -516,6 +522,7 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         formatter
             .debug_struct("AppServerRuntimeOptions")
+            .field("codex_home", &self.codex_home)
             .field("code_mode_host_transport", &self.code_mode_host_transport)
             .field("plugin_startup_tasks", &self.plugin_startup_tasks)
             .field(
@@ -566,7 +573,8 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
 
 impl PartialEq for AppServerRuntimeOptions {
     fn eq(&self, other: &Self) -> bool {
-        self.code_mode_host_transport == other.code_mode_host_transport
+        self.codex_home == other.codex_home
+            && self.code_mode_host_transport == other.code_mode_host_transport
             && self.plugin_startup_tasks == other.plugin_startup_tasks
             && self.remote_control_startup_mode == other.remote_control_startup_mode
             && self.install_shutdown_signal_handler == other.install_shutdown_signal_handler
@@ -606,6 +614,7 @@ impl Eq for AppServerRuntimeOptions {}
 impl Default for AppServerRuntimeOptions {
     fn default() -> Self {
         Self {
+            codex_home: None,
             code_mode_host_transport: CodeModeHostTransport::Local,
             plugin_startup_tasks: PluginStartupTasks::Start,
             remote_control_startup_mode: RemoteControlStartupMode::ResolvePersisted,
@@ -641,6 +650,22 @@ async fn run_main_with_transport_options_inner(
     mut inherited_socket: Option<InheritedControlSocket>,
 ) -> IoResult<()> {
     validate_hepta_local_lifecycle_runtime_options(&runtime_options)?;
+    // Opt-in diagnostics preserve the original startup awaits and readiness budget.
+    let startup_started = std::time::Instant::now();
+    let startup_observation =
+        std::env::var_os("HEPTA_WORKER_STARTUP_PHASES").is_some_and(|value| value == "1");
+    let startup_phase = |phase: &str| {
+        if startup_observation {
+            use std::io::Write as _;
+            let _ = writeln!(
+                std::io::stderr().lock(),
+                "WORKER_APP_SERVER_STARTUP phase={phase} pid={} elapsed_us={}",
+                std::process::id(),
+                startup_started.elapsed().as_micros()
+            );
+        }
+    };
+    startup_phase("entry");
     let loader_overrides = loader_overrides_with_test_user_config_file(
         loader_overrides,
         test_user_config_file_from_env(),
@@ -659,7 +684,10 @@ async fn run_main_with_transport_options_inner(
             format!("error parsing -c overrides: {e}"),
         )
     })?;
-    let codex_home = find_codex_home()?;
+    let codex_home = match &runtime_options.codex_home {
+        Some(home) => home.clone(),
+        None => find_codex_home()?,
+    };
     let local_runtime_paths = ExecServerRuntimePaths::from_optional_paths(
         arg0_paths.codex_self_exe.clone(),
         arg0_paths.codex_linux_sandbox_exe.clone(),
@@ -701,6 +729,7 @@ async fn run_main_with_transport_options_inner(
             // startup continues without managed cloud config.
         }
     };
+    startup_phase("preload-complete");
     let mut config_warnings = Vec::new();
     let config = match config_manager
         .load_latest_config(/*fallback_cwd*/ None)
@@ -725,6 +754,7 @@ async fn run_main_with_transport_options_inner(
             })?
         }
     };
+    startup_phase("config-ready");
     config.auth_config().validate()?;
     enforce_required_sqlite_home(
         runtime_options.required_sqlite_home.as_ref(),
@@ -778,6 +808,7 @@ async fn run_main_with_transport_options_inner(
     }
     .map(Arc::new)
     .map_err(std::io::Error::other)?;
+    startup_phase("environment-ready");
 
     let otel = codex_core::otel_init::build_provider(
         &config,
@@ -796,12 +827,15 @@ async fn run_main_with_transport_options_inner(
     let unix_socket_startup_lock = match &transport {
         AppServerTransport::UnixSocket { socket_path } if inherited_socket.is_none() => {
             let startup_lock_path = app_server_startup_lock_path(&codex_home)?;
+            startup_phase("startup-lock-begin");
             let startup_lock = acquire_app_server_startup_lock(startup_lock_path).await?;
+            startup_phase("startup-lock-acquired");
             prepare_control_socket_path(socket_path.as_path()).await?;
             Some(startup_lock)
         }
         _ => None,
     };
+    startup_phase("state-init-begin");
     let state_db_init = match init_sqlite_state_db_with_fresh_start_on_corruption(&config).await {
         Ok(state_db_init) => state_db_init,
         Err(err) => {
@@ -811,6 +845,7 @@ async fn run_main_with_transport_options_inner(
             )));
         }
     };
+    startup_phase("state-init-ready");
     let state_db = state_db_init.state_db;
     if let Some(recovery_notice) = state_db_init.recovery_notice {
         config_warnings.push(ConfigWarningNotification {
@@ -908,7 +943,9 @@ async fn run_main_with_transport_options_inner(
             "remote control is disabled by managed requirements",
         ));
     }
+    startup_phase("installation-id-begin");
     let installation_id = resolve_installation_id(&config.codex_home).await?;
+    startup_phase("installation-id-ready");
     let transport_shutdown_token = CancellationToken::new();
     // Cancellation and early startup errors cancel every opened transport.
     // The inherited listener keeps its existing pathname cleanup ownership.
@@ -945,12 +982,15 @@ async fn run_main_with_transport_options_inner(
                     transport_shutdown_token.clone(),
                 ),
                 None => {
-                    start_control_socket_acceptor(
+                    startup_phase("listener-bind-begin");
+                    let handle = start_control_socket_acceptor(
                         socket_path.clone(),
                         transport_event_tx.clone(),
                         transport_shutdown_token.clone(),
                     )
-                    .await?
+                    .await?;
+                    startup_phase("listener-bind-ready");
+                    handle
                 }
             };
             transport_accept_handles.0.push(accept_handle);

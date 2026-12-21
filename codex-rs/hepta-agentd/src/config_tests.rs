@@ -5,6 +5,7 @@ use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_paths::HeptaFleetRoot;
+use pretty_assertions::assert_eq;
 
 use super::AgentdConfig;
 use super::CognitiveRetrievalMode;
@@ -50,6 +51,11 @@ fn config_binds_exact_registered_agent_roots_and_workspace() {
         workspace.clone(),
     )
     .expect("exact roots must load");
+    let profile = codex_hepta_memory::MemoryFederationHostProfile::default()
+        .with_per_owner_budget(std::time::Duration::from_millis(31))
+        .expect("validated owner budget");
+    config = config.with_memory_federation_host_profile(profile);
+    assert_eq!(config.memory_federation_host_profile(), profile);
     assert_eq!(config.identity().agent_id, agent_id);
     assert_eq!(config.identity().workspace, workspace);
     assert_eq!(config.identity().resources, resources);
@@ -136,9 +142,60 @@ fn cognitive_retrieval_process_profile_is_explicit_and_fail_closed() {
             .expect("HNMF profile"),
         CognitiveRetrievalMode::HnmfRequired
     );
+    assert_eq!(
+        parse_cognitive_retrieval_mode(Some(OsString::from("shadow"))).expect("shadow profile"),
+        CognitiveRetrievalMode::Shadow
+    );
+    assert_eq!(
+        parse_cognitive_retrieval_mode(Some(OsString::from("canary"))).expect("canary profile"),
+        CognitiveRetrievalMode::Canary
+    );
+    for name in ["required", "hnmf-required"] {
+        assert_eq!(
+            parse_cognitive_retrieval_mode(Some(OsString::from(name))).expect("required profile"),
+            CognitiveRetrievalMode::HnmfRequired
+        );
+    }
+    assert_eq!(
+        CognitiveRetrievalMode::Shadow.application(/*request_id*/ 16),
+        super::CognitiveRetrievalApplication::ObserveOnly
+    );
+    assert_eq!(
+        CognitiveRetrievalMode::Canary.application(/*request_id*/ 15),
+        super::CognitiveRetrievalApplication::ObserveOnly
+    );
+    assert_eq!(
+        CognitiveRetrievalMode::Canary.application(/*request_id*/ 16),
+        super::CognitiveRetrievalApplication::Apply
+    );
+    assert_eq!(
+        CognitiveRetrievalMode::HnmfRequired.application(/*request_id*/ 1),
+        super::CognitiveRetrievalApplication::Apply
+    );
     assert!(matches!(
         parse_cognitive_retrieval_mode(Some(OsString::from("auto"))),
         Err(AgentdError::Invalid(message))
-            if message.contains("compatibility or hnmf-required")
+            if message.contains("compatibility, shadow, canary, required or hnmf-required")
     ));
+}
+
+#[test]
+fn canary_routes_the_original_request_partition_deterministically() {
+    let applied = (0..32)
+        .filter(|request_id| {
+            CognitiveRetrievalMode::Canary.application(*request_id)
+                == super::CognitiveRetrievalApplication::Apply
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(applied, vec![0, 16]);
+    for request_id in 0..32 {
+        assert_eq!(
+            CognitiveRetrievalMode::Compatibility.application(request_id),
+            super::CognitiveRetrievalApplication::Compatibility,
+        );
+        assert_eq!(
+            CognitiveRetrievalMode::Shadow.application(request_id),
+            super::CognitiveRetrievalApplication::ObserveOnly,
+        );
+    }
 }

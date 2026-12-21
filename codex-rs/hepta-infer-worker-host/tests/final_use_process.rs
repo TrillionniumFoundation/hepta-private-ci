@@ -2,6 +2,7 @@
 
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
+use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::PermissionsExt;
 use std::path::PathBuf;
 use std::process::Stdio;
@@ -29,11 +30,29 @@ type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
 async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Result<()> {
     let socket_tmpdir = std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")
         .or_else(|| std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR"))
+        .or_else(|| std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR"))
         .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from);
+    if !socket_tmpdir.is_absolute() {
+        return Err(
+            "the configured socket temporary root must be an absolute existing directory".into(),
+        );
+    }
+    let socket_tmpdir = socket_tmpdir.canonicalize()?;
+    if !socket_tmpdir.is_dir() {
+        return Err("the configured socket temporary root must be a directory".into());
+    }
     let directory = tempfile::Builder::new()
         .permissions(std::fs::Permissions::from_mode(0o700))
         .tempdir_in(socket_tmpdir)?;
     let socket = directory.path().join("process-bound.sock");
+    if socket.as_os_str().as_bytes().len() >= 104 {
+        return Err(format!(
+            "fixture socket exceeds portable Unix limit: {}",
+            socket.display()
+        )
+        .into());
+    }
+    std::os::unix::net::SocketAddr::from_pathname(&socket)?;
     let signer = SigningKey::from_bytes(&[45; 32]);
     let issuer = codex_utils_cargo_bin::cargo_bin("test_final_use_issuer")?;
     let mut peer = Command::new(&issuer)

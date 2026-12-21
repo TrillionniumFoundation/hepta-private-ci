@@ -1,5 +1,5 @@
 {
-  "source": "sha256:13458e3f0dd9c84d07a0fb1f81bd1a9e3817fe0188f16ea2af7b26b48586463e",
+  "source": "sha256:0176ec03f4a70ed54e59a69984302fe45f5b942077d1006f062565d97a0a964f",
   "scope": "All continuation files except this list and verify.cjs, plus ../exact_head.cjs. Sorted JSON record digests. Legacy 71-file snapshot anchored at 488b9e96991a661d3f2294dfb5b4eaf595744873.",
   "files": {
     "../exact_head.cjs": {
@@ -23,8 +23,8 @@
       "bytes": 13327
     },
     "EXTENDED.zh-CN.md": {
-      "sha256": "37ea7df5512708778493dcac99f23a36f9f335db5c473f864a6c1e2f39528f0d",
-      "bytes": 7843
+      "sha256": "f946bfb524775e4690b00a085a4660a21e6004145ba886ad7e59af87a1fb7063",
+      "bytes": 7842
     },
     "FIELD.zh-CN.md": {
       "sha256": "1613c9835b134f47ade935d7174a1e08b1036514225f7cfe975062751a6cdbe0",
@@ -246,6 +246,10 @@
       "sha256": "6f2b01cf150a96a5d6dde9b27036eeceef2cc6b1c154ac117a25056ec77a6600",
       "bytes": 3789
     },
+    "hepta-parity/Cargo.lock": {
+      "sha256": "e6f4a5ae03a384ab0e6440451bcd67067b1343df006ff39c836b296fea12d6b7",
+      "bytes": 5285
+    },
     "hepta-parity/Cargo.toml": {
       "sha256": "040e683fcb184e10863b68e96c7ec2af35e3dc18070d1dff856f4d3473eee8ad",
       "bytes": 266
@@ -267,8 +271,8 @@
       "bytes": 29665
     },
     "hepta-parity/src/main.rs": {
-      "sha256": "f37ff6c964aa2cf541401ccd82a5ebc04ef0e1b2799026fc325ce7594c156b85",
-      "bytes": 3372
+      "sha256": "7af7c512b2af7b062fc80b4ab88e95954a677b872e1e4b0e5edd30d596095b85",
+      "bytes": 3956
     },
     "hepta-parity/start.json": {
       "sha256": "b5d5287d22e4bdf02fe6edaa90209f66caef3d171cdb0960cd619c4c13594c2d",
@@ -462,5 +466,18 @@
       "sha256": "9c2ece861bd2e5e8dc662bee69e8acec648c92112571efa87f2d66311f4b7917",
       "bytes": 105424
     }
+  },
+  "integration_provenance": {
+    "archive_commit": "b7d21651ae65d43de227b00a945d3cec066f7e0d",
+    "archive_manifest_sha256": "83baa50b9d1a6f77a0421a64b0d992c2fdd1ec103022cc960614dd7b5a6c4a55",
+    "archive_file_map_source": "sha256:13458e3f0dd9c84d07a0fb1f81bd1a9e3817fe0188f16ea2af7b26b48586463e",
+    "archive_main_rs_sha256": "f37ff6c964aa2cf541401ccd82a5ebc04ef0e1b2799026fc325ce7594c156b85",
+    "legacy_snapshot_commit": "488b9e96991a661d3f2294dfb5b4eaf595744873",
+    "changes": [
+      "Format hepta-parity/src/main.rs using the repository scoped Rust formatter.",
+      "Include the existing hepta-parity/Cargo.lock in the current file inventory.",
+      "Remove one redundant final blank line from EXTENDED.zh-CN.md for the repository whitespace check; preserve all historical research text."
+    ],
+    "verification_scope": "Current integration checks cover formatting, file inventory and byte digests. Archived numerical and research outcomes retain their historical scope; this inventory asserts no new study, training, holdout, native parity or model execution."
   }
 }

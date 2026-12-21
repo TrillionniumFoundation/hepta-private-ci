@@ -316,7 +316,9 @@ impl CognitiveStore {
                 owner_agent_id: layout.agent_id().clone(),
                 path: candidate.clone(),
                 commit_gate,
+                federation_peer_pools: std::sync::Arc::default(),
                 _open_guard: Some(std::sync::Arc::new(exclusive_guard)),
+                local_lease_clock: super::lease_clock::LocalLeaseClock::default(),
             })
         }
         .await;

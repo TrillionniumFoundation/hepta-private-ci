@@ -428,10 +428,12 @@ mod tests {
             BROKER_WIRE_SCHEMA_VERSION,
             MATRIX_FINAL_USE_REQUEST_SCHEMA_VERSION
         );
-        assert!(HOST_CONFIG_MAX_BYTES <= BROKER_FRAME_MAX_BYTES);
-        assert!(MIN_BROKER_TIMEOUT_MS > 0);
-        assert!(MAX_BROKER_TIMEOUT_MS <= 10_000);
-        assert!(REVOCATIONS_MAX_BYTES <= 2 * 1024 * 1024);
+        const {
+            assert!(HOST_CONFIG_MAX_BYTES <= BROKER_FRAME_MAX_BYTES);
+            assert!(MIN_BROKER_TIMEOUT_MS > 0);
+            assert!(MAX_BROKER_TIMEOUT_MS <= 10_000);
+            assert!(REVOCATIONS_MAX_BYTES <= 2 * 1024 * 1024);
+        }
     }
 
     #[cfg(unix)]

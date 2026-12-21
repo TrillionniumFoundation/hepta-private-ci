@@ -1,17 +1,10 @@
-//! Bounded, fresh local process invocation; no retries or model persistence.
-
-use std::io::Read;
-use std::io::Write;
-use std::process::Command;
-use std::process::Stdio;
-use std::thread;
-use std::time::Duration;
-use std::time::Instant;
-
-use codex_hepta_types::Digest32;
+//! Fresh local process invocation; no retries or model persistence.
+//!
+//! Unix and Windows share bounded nonblocking pipe I/O and retained Child
+//! custody. Other platforms retain the pre-existing implementation below;
+//! their blocking joins remain an explicit platform qualification gap.
 
 use crate::native_memory_types::NativeMemoryError;
-use crate::native_memory_types::NativeMemoryModelConfigV1;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) enum NativeMemoryProcessTerminal {
@@ -36,13 +29,50 @@ pub(super) struct NativeMemoryProcessError {
     pub(super) terminal: NativeMemoryProcessTerminal,
 }
 
+#[cfg(unix)]
+#[path = "native_memory_process_io.rs"]
+mod unix;
+
+#[cfg(unix)]
+pub(super) use unix::execute;
+
+#[cfg(windows)]
+#[path = "native_memory_process_io.rs"]
+mod windows;
+
+#[cfg(windows)]
+pub(super) use windows::execute;
+
+#[cfg(not(any(unix, windows)))]
+use std::io::Read;
+#[cfg(not(any(unix, windows)))]
+use std::io::Write;
+#[cfg(not(any(unix, windows)))]
+use std::process::Command;
+#[cfg(not(any(unix, windows)))]
+use std::process::Stdio;
+#[cfg(not(any(unix, windows)))]
+use std::thread;
+#[cfg(not(any(unix, windows)))]
+use std::time::Duration;
+#[cfg(not(any(unix, windows)))]
+use std::time::Instant;
+
+#[cfg(not(any(unix, windows)))]
+use codex_hepta_types::Digest32;
+
+#[cfg(not(any(unix, windows)))]
+use crate::native_memory_types::NativeMemoryModelConfigV1;
+
+#[cfg(not(any(unix, windows)))]
 pub(super) fn execute(
     config: &NativeMemoryModelConfigV1,
     input: Vec<u8>,
     cancellation: &tokio_util::sync::CancellationToken,
+    before_spawn: impl FnOnce() -> Result<(), String>,
 ) -> Result<Vec<u8>, NativeMemoryProcessError> {
     let mut terminal = NativeMemoryProcessTerminal::NotStarted;
-    match execute_tracked(config, input, cancellation, &mut terminal) {
+    match execute_tracked(config, input, cancellation, &mut terminal, before_spawn) {
         Ok(output) if terminal == NativeMemoryProcessTerminal::Joined => Ok(output),
         Ok(_) => Err(NativeMemoryProcessError {
             message: "worker returned without a confirmed terminal state".to_string(),
@@ -52,11 +82,13 @@ pub(super) fn execute(
     }
 }
 
+#[cfg(not(any(unix, windows)))]
 fn execute_tracked(
     config: &NativeMemoryModelConfigV1,
     input: Vec<u8>,
     cancellation: &tokio_util::sync::CancellationToken,
     terminal: &mut NativeMemoryProcessTerminal,
+    before_spawn: impl FnOnce() -> Result<(), String>,
 ) -> Result<Vec<u8>, String> {
     let worker = config
         .repo
@@ -70,7 +102,7 @@ fn execute_tracked(
             (&launcher, &config.pins.launcher_sha256),
         ] {
             let file = std::fs::File::open(path).map_err(|e| e.to_string())?;
-            if Digest32::of_reader(file, /*maximum_bytes*/ 256 * 1024)
+            if Digest32::of_reader(file, 256 * 1024)
                 .map_err(|e| e.to_string())?
                 .to_string()
                 != *pin
@@ -89,9 +121,8 @@ fn execute_tracked(
     std::fs::create_dir(&directory).map_err(|e| e.to_string())?;
     std::fs::write(directory.join("request.json"), &input).map_err(|e| e.to_string())?;
     let deadline = Instant::now() + Duration::from_millis(config.timeout_millis);
-    // A spawn attempt, including a failed attempt, is not a termination receipt.
-    *terminal = NativeMemoryProcessTerminal::Unconfirmed;
-    let mut child = Command::new(&config.python)
+    let mut command = Command::new(&config.python);
+    command
         .args(["-I", "-B"])
         .arg(&launcher)
         .arg("--parent-pid")
@@ -103,19 +134,30 @@ fn execute_tracked(
         .env("OMP_NUM_THREADS", "2")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .map_err(|e| e.to_string())?;
+        .stderr(Stdio::piped());
+    if cancellation.is_cancelled() {
+        return Err("native owner is closed".to_string());
+    }
+    // All pinned-file hashing and request persistence above precede this last
+    // current-owner check. It observes current authority; it is not an atomic
+    // lease over future process execution or proof of loaded dependency bytes.
+    before_spawn()?;
+    // The owner callback itself may observe or trigger cancellation.
+    if cancellation.is_cancelled() {
+        return Err("native owner is closed".to_string());
+    }
+    *terminal = NativeMemoryProcessTerminal::Unconfirmed;
+    let mut child = command.spawn().map_err(|e| e.to_string())?;
     let mut stdin = child.stdin.take().ok_or("worker stdin absent")?;
     let stdout = child.stdout.take().ok_or("worker stdout absent")?;
     let stderr = child.stderr.take().ok_or("worker stderr absent")?;
     let out = thread::spawn(move || {
         let mut v = Vec::new();
-        stdout.take(/*limit*/ 65_537).read_to_end(&mut v).map(|_| v)
+        stdout.take(65_537).read_to_end(&mut v).map(|_| v)
     });
     let err = thread::spawn(move || {
         let mut v = Vec::new();
-        stderr.take(/*limit*/ 65_537).read_to_end(&mut v).map(|_| v)
+        stderr.take(65_537).read_to_end(&mut v).map(|_| v)
     });
     // Writing a full pipe is included in the same timeout as model execution.
     let write = thread::spawn(move || stdin.write_all(&input));
@@ -124,7 +166,7 @@ fn execute_tracked(
         match child.try_wait() {
             Ok(Some(status)) => break Ok(status),
             Ok(None) if Instant::now() < deadline && !cancellation.is_cancelled() => {
-                thread::sleep(Duration::from_millis(/*millis*/ 10))
+                thread::sleep(Duration::from_millis(10))
             }
             Ok(None) => {
                 timed_out = Instant::now() >= deadline;
@@ -148,7 +190,7 @@ fn execute_tracked(
         .map_err(|_| "worker stderr reader panic")?
         .map_err(|e| e.to_string())?;
     let written = write.join().map_err(|_| "worker stdin writer panic")?;
-    // The child status and all three thread joins have now actually returned.
+    // All original owned I/O threads and the child have now joined.
     *terminal = NativeMemoryProcessTerminal::Joined;
     std::fs::write(directory.join("stdout.json"), &output).map_err(|e| e.to_string())?;
     std::fs::write(directory.join("stderr.log"), &errors).map_err(|e| e.to_string())?;
@@ -185,6 +227,6 @@ fn execute_tracked(
     Ok(output)
 }
 
-#[cfg(all(test, unix))]
+#[cfg(all(test, any(unix, windows)))]
 #[path = "native_memory_process_tests.rs"]
 mod tests;

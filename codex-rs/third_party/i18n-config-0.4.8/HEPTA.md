@@ -16,15 +16,17 @@ parse-error payload is `toml::de::Error`. The existing public error variant
 `CannotPaseI18nToml` and the remaining 0.4 API are preserved. Unrelated upstream
 API renames, package-wide dependency upgrades and CI changes are not included.
 
-Three added behavior tests cover Fluent/Gettext settings and defaults, actual
-crate/parent resolution, and malformed-file error identity. The existing package
-had no unit tests. The new tests run from the independent vendor harness in the
-project cloud, along with the unchanged Secrets, Keyring and Login package suites.
-The package stays out of the production workspace's member list. Its root
-Bazel alias points to `@crates//:i18n-config-0.4.8`, the native rules_rs library
-generated from this local path patch. This uses the same resolved dependencies
-and version as production consumers. Cloud evidence checks the generated
-library's type, version and actual dependency edges before building it.
+The current vendor package registers six parser and file-resolution tests in
+`src/parser_tests.rs`. The Secrets consumer separately retains the six original
+public-entry regressions in `codex-rs/secrets/src/i18n_config_tests.rs`, including
+parent selection and path-carrying parse failures.
+
+The package is an explicit member of the production Cargo workspace and remains
+a local `[patch.crates-io]` dependency. Its checked-in `BUILD.bazel` uses
+`codex_rust_crate` for the public `:i18n-config` target and exposes
+`:i18n-config-0.4.8` as an alias to that target. The root generated Cargo/Bazel
+locks govern the resolved dependencies. These source registrations do not by
+themselves establish a native or Bazel qualification result.
 
 The registry packaging lock, original workspace-inheriting manifest, `.gitignore`
 and registry VCS marker are omitted; the root generated Cargo/Bazel locks govern

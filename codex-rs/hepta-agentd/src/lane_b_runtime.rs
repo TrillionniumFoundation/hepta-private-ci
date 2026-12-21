@@ -9,6 +9,42 @@ const MAX_CANCEL_REASON_BYTES: usize = 512;
 const CANCEL_ACK_TIMEOUT_MS: u64 = 3_000;
 const DEADLINE_CANCEL_REASON: &str = "deadline_elapsed";
 
+/// Pure identity projection; callers still authenticate and revalidate the owner.
+pub(crate) fn revalidated_run_start_snapshot(
+    record: &RunStartRecordV1,
+) -> Result<RunSnapshot, AgentRunError> {
+    if record.objective_function_v1_digest.is_zero()
+        || record.objective_function_v1_bytes.is_empty()
+    {
+        return Err(AgentRunError::InvalidRunStart(
+            "canonical ObjectiveFunctionV1 identity",
+        ));
+    }
+    if record.disposition != RunStartObjectiveDispositionV1::Compiled {
+        return Err(AgentRunError::InvalidRunStart("objective disposition"));
+    }
+    if record.admission.authority.grants_any() {
+        return Err(AgentRunError::InvalidRunStart("authority"));
+    }
+    let deadline_ms = record
+        .admission
+        .deadline_unix_micros
+        .checked_add(999)
+        .map(|value| value / 1_000)
+        .ok_or(AgentRunError::ArithmeticOverflow)?;
+    Ok(RunSnapshot {
+        run_id: record.snapshot.run_id.to_string(),
+        request_digest: record.admission.admitted_source_digest.to_string(),
+        objective_digest: record.snapshot.objective_digest.to_string(),
+        body_digest: record.runtime_body_digest.to_string(),
+        artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
+        authority_epoch: record.snapshot.authority_epoch,
+        generation: record.snapshot.generation,
+        fence_digest: record.snapshot.fence_digest.to_string(),
+        deadline_ms,
+    })
+}
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum RunPhase {
     Admitted,
@@ -62,39 +98,9 @@ pub struct RunSnapshot {
 }
 
 impl RunSnapshot {
-    /// Project the original durable admission without consulting current owner
-    /// state. The caller must separately authenticate and revalidate the record.
+    /// Project the original durable admission without authenticating it.
     pub(crate) fn from_run_start(record: &RunStartRecordV1) -> Result<Self, AgentRunError> {
-        if record.objective_function_v1_digest.is_zero()
-            || record.objective_function_v1_bytes.is_empty()
-        {
-            return Err(AgentRunError::InvalidRunStart(
-                "canonical ObjectiveFunctionV1 identity",
-            ));
-        }
-        if record.disposition != RunStartObjectiveDispositionV1::Compiled {
-            return Err(AgentRunError::InvalidRunStart("objective disposition"));
-        }
-        if record.admission.authority.grants_any() {
-            return Err(AgentRunError::InvalidRunStart("authority"));
-        }
-        let deadline_ms = record
-            .admission
-            .deadline_unix_micros
-            .checked_add(999)
-            .map(|value| value / 1_000)
-            .ok_or(AgentRunError::ArithmeticOverflow)?;
-        Ok(Self {
-            run_id: record.snapshot.run_id.to_string(),
-            request_digest: record.admission.admitted_source_digest.to_string(),
-            objective_digest: record.snapshot.objective_digest.to_string(),
-            body_digest: record.runtime_body_digest.to_string(),
-            artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
-            authority_epoch: record.snapshot.authority_epoch,
-            generation: record.snapshot.generation,
-            fence_digest: record.snapshot.fence_digest.to_string(),
-            deadline_ms,
-        })
+        revalidated_run_start_snapshot(record)
     }
 }
 
@@ -247,7 +253,7 @@ impl AgentRunCoordinator {
         }
         let incarnation = self
             .admission_sequence
-            .checked_add(/*rhs*/ 1)
+            .checked_add(1)
             .ok_or(AgentRunError::ArithmeticOverflow)?;
         let record = RunRecord {
             snapshot: snapshot.clone(),
@@ -274,7 +280,7 @@ impl AgentRunCoordinator {
         now_ms: u64,
         record: &RunStartRecordV1,
     ) -> Result<RunReceipt, AgentRunError> {
-        self.start_run(now_ms, RunSnapshot::from_run_start(record)?)
+        self.start_run(now_ms, revalidated_run_start_snapshot(record)?)
     }
 
     pub fn attach_context(
@@ -377,11 +383,11 @@ impl AgentRunCoordinator {
                 CancellationDisposition::CancelledBeforeDispatch
             }
             RunPhase::Dispatched => {
-                let deadline = cancel_ack_deadline(now_ms)?;
+                let ack_deadline = cancel_ack_deadline(now_ms)?;
                 advance_revision(record)?;
                 record.phase = RunPhase::Cancelling;
                 record.cancel_reason = Some(reason.to_string());
-                record.cancel_ack_deadline_ms = Some(deadline);
+                record.cancel_ack_deadline_ms = Some(ack_deadline);
                 CancellationDisposition::CancellingAfterDispatch
             }
             RunPhase::Cancelling => {
@@ -436,6 +442,8 @@ impl AgentRunCoordinator {
         } else if phase != RunPhase::Indeterminate {
             return Err(AgentRunError::TerminalObservationRequired);
         }
+        // A rejected observation must leave the retained unresolved record
+        // intact, including its capacity hold and non-redispatchable phase.
         advance_revision(record)?;
         record.phase = phase;
         record.cancel_ack_deadline_ms = None;
@@ -466,7 +474,7 @@ impl AgentRunCoordinator {
         }
         let incarnation = self
             .admission_sequence
-            .checked_add(/*rhs*/ 1)
+            .checked_add(1)
             .ok_or(AgentRunError::ArithmeticOverflow)?;
         let record = RunRecord {
             snapshot: recovery.snapshot,
@@ -487,10 +495,11 @@ impl AgentRunCoordinator {
     pub fn expire_deadlines(&mut self, now_ms: u64) -> Result<usize, AgentRunError> {
         let mut changed = 0usize;
         for record in self.runs.values_mut() {
+            let next_changed = changed
+                .checked_add(1)
+                .ok_or(AgentRunError::ArithmeticOverflow)?;
             if expire_record(record, now_ms)? {
-                changed = changed
-                    .checked_add(1)
-                    .ok_or(AgentRunError::ArithmeticOverflow)?;
+                changed = next_changed;
             }
         }
         Ok(changed)
@@ -510,11 +519,11 @@ impl AgentRunCoordinator {
                     record.cancel_reason = Some(reason.to_string());
                 }
                 RunPhase::Dispatched => {
-                    let deadline = cancel_ack_deadline(now_ms)?;
+                    let ack_deadline = cancel_ack_deadline(now_ms)?;
                     advance_revision(record)?;
                     record.phase = RunPhase::Cancelling;
                     record.cancel_reason = Some(reason.to_string());
-                    record.cancel_ack_deadline_ms = Some(deadline);
+                    record.cancel_ack_deadline_ms = Some(ack_deadline);
                 }
                 RunPhase::Cancelling
                 | RunPhase::Cancelled
@@ -531,15 +540,16 @@ impl AgentRunCoordinator {
         let mut changed = 0usize;
         for record in self.runs.values_mut() {
             if matches!(record.phase, RunPhase::Dispatched | RunPhase::Cancelling) {
+                let next_changed = changed
+                    .checked_add(1)
+                    .ok_or(AgentRunError::ArithmeticOverflow)?;
                 advance_revision(record)?;
                 record.phase = RunPhase::Indeterminate;
                 record.cancel_ack_deadline_ms = None;
                 if record.cancel_reason.is_none() {
                     record.cancel_reason = Some(reason.to_string());
                 }
-                changed = changed
-                    .checked_add(1)
-                    .ok_or(AgentRunError::ArithmeticOverflow)?;
+                changed = next_changed;
             }
         }
         Ok(changed)
@@ -726,11 +736,11 @@ fn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunEr
             Ok(true)
         }
         RunPhase::Dispatched => {
-            let deadline = cancel_ack_deadline(now_ms)?;
+            let ack_deadline = cancel_ack_deadline(now_ms)?;
             advance_revision(record)?;
             record.phase = RunPhase::Cancelling;
             record.cancel_reason = Some(DEADLINE_CANCEL_REASON.to_string());
-            record.cancel_ack_deadline_ms = Some(deadline);
+            record.cancel_ack_deadline_ms = Some(ack_deadline);
             Ok(true)
         }
         RunPhase::Cancelling
@@ -747,6 +757,7 @@ fn cancel_ack_deadline(now_ms: u64) -> Result<u64, AgentRunError> {
         .ok_or(AgentRunError::ArithmeticOverflow)
 }
 
+// Validate all other fallible inputs before committing this record revision.
 fn advance_revision(record: &mut RunRecord) -> Result<(), AgentRunError> {
     record.revision = record
         .revision
@@ -776,3 +787,7 @@ fn receipt(record: &RunRecord, idempotent: bool) -> RunReceipt {
 #[cfg(test)]
 #[path = "lane_b_runtime_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "lane_b_runtime_fault_tests.rs"]
+mod fault_tests;

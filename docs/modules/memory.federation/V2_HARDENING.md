@@ -167,3 +167,13 @@ This hardening wave does not by itself establish:
 - promotion/release authority.
 
 Those remain separate gates in the module qualification framework.
+
+## 10. Recorded scoped execution
+
+The [canonical execution dossier](../../../qualification/module-execution-dossiers/detail/memory.federation.md#9-recorded-scoped-execution)
+records 825 passing native cases at `78c7abc4debf870826a0dd74a92e2c469fe75079`
+and the separate 16-case wire Bazel execution at
+`526e420820e41746a279c116a443fe9ebc8fd9b3`, with exact receipt hashes and
+scope boundaries. These observations do not renew historical verification
+files or qualify the final composed candidate, explicit product cancellation
+attribution, cross-host transport or operator activation.

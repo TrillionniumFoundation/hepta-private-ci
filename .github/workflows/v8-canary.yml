@@ -77,7 +77,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build:
-    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 30 }}
+    # Cold compilation and smoke have separate bounded budgets.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 360 || 30 }}
     name: Build ${{ matrix.variant }} ${{ matrix.target }}
     needs: metadata
     # Metadata always runs; only relevant changes pay for the large matrix.
@@ -199,6 +200,7 @@ jobs:
         uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input
         with:
           toolchain: "1.99.0"
+          components: rust-src
 
       - name: Pin installed Cargo binary
         shell: bash
@@ -213,6 +215,7 @@ jobs:
           echo "CARGO_WORKSPACE_TOOLCHAIN=${cargo_bin}" >> "${GITHUB_ENV}"
 
       - name: Build Bazel V8 release pair
+        timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 300 || 30 }}
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           PLATFORM: ${{ matrix.platform }}
@@ -294,6 +297,7 @@ jobs:
           python3 .github/scripts/rusty_v8_bazel.py stage-release-pair "${stage_args[@]}"
 
       - name: Smoke test staged artifact with Cargo
+        timeout-minutes: 30
         env:
           SANDBOX: ${{ matrix.sandbox }}
           TARGET: ${{ matrix.target }}
@@ -327,6 +331,12 @@ jobs:
             cd codex-rs
             # Use the workspace compiler even inside a registry crate's source tree.
             workspace_toolchain="$(env -u RUSTUP_TOOLCHAIN rustup show active-toolchain)"
+            cargo_version="$("${CARGO_WORKSPACE_TOOLCHAIN}" --version)"
+            rustc_version="$(RUSTUP_TOOLCHAIN="${workspace_toolchain%% *}" rustc --version)"
+            if [[ "${cargo_version}" != "cargo 1.99.0 "* || "${rustc_version}" != "rustc 1.99.0 "* ]]; then
+              printf 'Cargo/rustc toolchains differ from pinned 1.99.0: %s / %s\n' "${cargo_version}" "${rustc_version}" >&2
+              exit 1
+            fi
             # Isolate compiler artifacts and clear only this disposable smoke target.
             smoke_target_dir="${RUNNER_TEMP}/rusty-v8-cargo-smoke-${TARGET}-${SANDBOX}-rustc-${workspace_toolchain%% *}"
             rm -rf -- "${smoke_target_dir}"
@@ -349,7 +359,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 30 }}
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 240 || matrix.target == 'aarch64-pc-windows-msvc' && 90 || 30 }}
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
@@ -370,7 +380,12 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         working-directory: ${{ runner.temp }}
-        run: git config --global core.longpaths true
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw "Failed to enable Git long paths" }
+          $longPaths = git config --get --bool core.longpaths
+          if ($LASTEXITCODE -ne 0 -or $longPaths -ne 'true') { throw "Git long paths verification failed" }
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
@@ -468,6 +483,7 @@ jobs:
             --stats "${RUNNER_TEMP}/v8-source-cache-before.txt"
 
       - name: Build upstream rusty_v8 sandbox release pair
+        timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 180 || 90 }}
         env:
           SCCACHE_IDLE_TIMEOUT: 0
           TARGET: ${{ matrix.target }}
@@ -505,6 +521,7 @@ jobs:
             --sandbox
 
       - name: Smoke link staged artifact with Cargo
+        timeout-minutes: 30
         env:
           TARGET: ${{ matrix.target }}
         shell: bash

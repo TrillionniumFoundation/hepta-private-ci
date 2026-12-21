@@ -140,6 +140,14 @@ for arg in "\$@"; do
       args+=("-idirafter" "\${arg#-I}")
       continue
       ;;
+    -march=armv8-a+crypto)
+      # sha2-asm uses GCC's architecture spelling; Zig 0.14 parses -march
+      # as a CPU model. Keep Armv8-A and its AES/SHA2 crypto extensions.
+      if [[ "${zig_target}" == "aarch64-linux-musl" ]]; then
+        args+=("-mcpu=generic+v8a+crypto")
+        continue
+      fi
+      ;;
     -Wp,-U_FORTIFY_SOURCE)
       # aws-lc-sys emits this GCC preprocessor forwarding form in debug
       # builds, but zig cc expects the define flag directly.
@@ -198,6 +206,14 @@ for arg in "\$@"; do
       # Avoid making glibc headers win over musl headers.
       args+=("-idirafter" "\${arg#-I}")
       continue
+      ;;
+    -march=armv8-a+crypto)
+      # sha2-asm uses GCC's architecture spelling; Zig 0.14 parses -march
+      # as a CPU model. Keep Armv8-A and its AES/SHA2 crypto extensions.
+      if [[ "${zig_target}" == "aarch64-linux-musl" ]]; then
+        args+=("-mcpu=generic+v8a+crypto")
+        continue
+      fi
       ;;
     -Wp,-U_FORTIFY_SOURCE)
       # aws-lc-sys emits this GCC forwarding form in debug builds; zig c++

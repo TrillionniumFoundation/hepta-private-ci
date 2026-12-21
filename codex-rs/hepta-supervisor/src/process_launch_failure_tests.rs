@@ -79,6 +79,20 @@ fn proven_pre_owner_spawn_error_allows_a_later_generation() -> Result<()> {
     let root = record.layout.run_root();
     let aborted = witness::read(root)?.expect("definite abort");
     assert_eq!(aborted.phase, ProcessExitWitnessPhase::AbortedBeforeOwner);
+    #[cfg(unix)]
+    {
+        let launch = crate::process_launch_witness::read(root)?.expect("explicit no-child proof");
+        assert!(launch.completed());
+        assert!(launch.refused_without_child());
+        assert!(!launch.before_creation());
+        assert!(
+            !crate::process_launch_witness::failed_restart_was_before_creation(
+                root,
+                &record.lifecycle,
+                launch.restart_attempt,
+            )?
+        );
+    }
     assert!(state.lock().expect("process state").identity.is_none());
     supervisor.start(&fleet.first, command()?, now)?;
     let published = witness::read(root)?.expect("new published owner");
@@ -89,7 +103,7 @@ fn proven_pre_owner_spawn_error_allows_a_later_generation() -> Result<()> {
 }
 #[cfg(unix)]
 #[test]
-fn unix_missing_executable_reports_a_proven_pre_owner_failure() -> Result<()> {
+fn unix_creation_call_error_does_not_prove_child_absence() -> Result<()> {
     let fleet = TestFleet::new()?;
     let record = fleet.registry.load()?.agents[&fleet.first].clone();
     let spec = SpawnSpec {
@@ -114,7 +128,13 @@ fn unix_missing_executable_reports_a_proven_pre_owner_failure() -> Result<()> {
         Ok(_) => panic!("missing executable unexpectedly spawned"),
         Err(error) => error,
     };
-    assert!(error.proves_no_spawn());
+    // Command::spawn has crossed the OS creation-call boundary. Preserve the
+    // conservative incoming contract; an error is not an explicit absence proof.
+    assert!(!error.proves_no_spawn());
+    assert!(!error.process_creation_was_not_attempted());
+    let explicit_no_child = ProcessDriverError::before_spawn("trusted explicit no-child proof");
+    assert!(explicit_no_child.proves_no_spawn());
+    assert!(!explicit_no_child.process_creation_was_not_attempted());
     assert!(!ProcessDriverError::new("unknown boundary").proves_no_spawn());
     assert!(
         !ProcessDriverError::from(std::io::Error::from(ErrorKind::PermissionDenied))

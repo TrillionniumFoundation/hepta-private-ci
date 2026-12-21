@@ -123,7 +123,8 @@ async fn run_control_socket_acceptor(
             warn!(%error, "refused inherited control socket peer before protocol admission");
             continue;
         }
-        #[cfg(unix)]
+        // Ordinary listeners require same-user credentials before upgrading on
+        // every platform. Unsupported Windows AF_UNIX peer identity is refused.
         if !inherited && let Err(err) = stream.ensure_current_user_peer() {
             warn!("rejecting unauthenticated control socket peer: {err}");
             continue;

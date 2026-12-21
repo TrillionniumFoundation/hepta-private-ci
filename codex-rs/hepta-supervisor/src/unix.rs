@@ -1,4 +1,5 @@
 use std::io::Read;
+use std::os::unix::ffi::OsStrExt;
 use std::path::PathBuf;
 #[cfg(any(not(target_os = "macos"), test))]
 use std::process::Child;
@@ -43,6 +44,10 @@ use crate::driver::SpawnedProcess;
 #[cfg(target_os = "macos")]
 #[path = "unix_child_handoff_macos.rs"]
 mod child_handoff;
+
+#[cfg(test)]
+#[path = "unix_connect.rs"]
+mod connect;
 
 #[path = "unix_process.rs"]
 mod process;
@@ -106,6 +111,19 @@ impl ProcessDriver for UnixProcessDriver {
         &mut self,
         spec: &SpawnSpec,
     ) -> Result<SpawnedProcess<Self::Process>, ProcessDriverError> {
+        // Check the raw inputs before Command converts them to C strings.
+        // Errors returned by Command::spawn remain indeterminate.
+        if spec.command.program.as_os_str().as_bytes().contains(&0)
+            || spec
+                .command
+                .args
+                .iter()
+                .any(|arg| arg.as_bytes().contains(&0))
+        {
+            return Err(ProcessDriverError::before_process_creation(
+                "child program or argument contains NUL",
+            ));
+        }
         let mut command = Command::new(&spec.command.program);
         command
             .args(&spec.command.args)
@@ -124,13 +142,13 @@ impl ProcessDriver for UnixProcessDriver {
         let mut child = child_handoff::reserve(HealthProbeIdentity::Agentd(
             AgentHealthProbeIdentity::from_spawn(spec, /*process_id*/ 0),
         ))
-        .map_err(|error| ProcessDriverError::before_spawn(error.to_string()))?
+        .map_err(|error| ProcessDriverError::before_process_creation(error.to_string()))?
         .spawn(&mut command)
-        .map_err(|error| ProcessDriverError::before_spawn(error.to_string()))?;
+        .map_err(|error| ProcessDriverError::new(error.to_string()))?;
         #[cfg(not(target_os = "macos"))]
         let mut child = command
             .spawn()
-            .map_err(|error| ProcessDriverError::before_spawn(error.to_string()))?;
+            .map_err(|error| ProcessDriverError::new(error.to_string()))?;
         let agent_control = AgentHealthProbeIdentity::from_spawn(spec, child.id());
         let health_probe =
             match HealthProbe::spawn(HealthProbeIdentity::Agentd(agent_control.clone())) {

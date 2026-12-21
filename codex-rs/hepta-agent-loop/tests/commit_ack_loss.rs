@@ -8,6 +8,7 @@ use codex_hepta_agent_loop::*;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+use pretty_assertions::assert_eq;
 use std::fs;
 use std::io::Write;
 use std::path::Path;

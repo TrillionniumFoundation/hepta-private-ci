@@ -247,3 +247,28 @@ fn native_record_options_cannot_inherit_context_or_partial_intelligence() {
         }
     }
 }
+
+#[test]
+fn signed_execution_and_writer_flags_are_rejected_before_external_io() {
+    assert!(matches!(
+        parse(required_arguments()).unwrap(),
+        Invocation::Run(_)
+    ));
+    for (flag, value) in [
+        ("--execution-trust-store", "/execution-trust.json"),
+        ("--execution-authority-bundle", "/execution-bundle.json"),
+        ("--output-protector-config", "/output-protector.json"),
+        ("--writer-ordinary-capacity", "256"),
+        ("--writer-terminal-capacity", "64"),
+        ("--writer-record-observation-capacity", "1024"),
+        ("--writer-reply-timeout-ms", "30000"),
+        ("--writer-shutdown-timeout-ms", "30000"),
+    ] {
+        let mut arguments = required_arguments();
+        arguments.extend([flag.to_string(), value.to_string()]);
+        assert_eq!(
+            parse(arguments).unwrap_err().to_string(),
+            format!("unknown argument: {flag}")
+        );
+    }
+}

@@ -1,4 +1,5 @@
 [package]
+build = "build.rs"
 edition.workspace = true
 license.workspace = true
 name = "codex-hepta-supervisor"
@@ -24,6 +25,13 @@ name = "hepta-supervisord"
 path = "src/main.rs"
 test = false
 
+# A small private child program for the native paired-process tests. It is
+# compiled in the ordinary profile; no authority feature is enabled.
+[[bin]]
+name = "hepta-supervisor-paired-fixture"
+path = "src/bin/hepta-supervisor-paired-fixture.rs"
+test = false
+
 [[bin]]
 name = "hepta-supervisor-intent-recovery"
 path = "src/bin/hepta-supervisor-intent-recovery.rs"
@@ -38,6 +46,12 @@ test = false
 name = "hepta-supervisor-recovery-diagnose"
 path = "src/bin/hepta-supervisor-recovery-diagnose.rs"
 test = false
+
+[[bin]]
+name = "hepta-supervisor-production-caller"
+path = "src/bin/hepta-supervisor-production-caller.rs"
+test = false
+required-features = ["production-authority"]
 
 [[bin]]
 name = "hepta-authority-signer"

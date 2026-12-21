@@ -1,5 +1,7 @@
-//! Pure bounded journal routing. It never opens a path, obtains a file lock,
-//! releases a live owner's lock, or installs a replay incarnation into an owner.
+//! Bounded journal routing, including explicit native archive references.
+//! Native references validate their bounded private checkpoint descriptors.
+//! Replay never locks or reopens the live journal, releases an owner's lock,
+//! or installs a replay incarnation into that owner.
 use super::*;
 
 pub(super) struct DependencyCut {
@@ -213,7 +215,38 @@ pub(super) fn read(
                 generation.replay_checkpoint(json)?,
             ))
         } else if let Some(json) = line.strip_prefix(native::JOURNAL_PREFIX) {
-            Some((ReplayFamily::Native, native.replay(json)?))
+            match native.replay(json)? {
+                Some(id) => Some((ReplayFamily::Native, id)),
+                None => {
+                    // A native archive reference installs a bounded set, so
+                    // check every installed identity against the other families.
+                    for id in native.records.keys() {
+                        conflicts.check(
+                            ReplayFamily::Native,
+                            id,
+                            &records,
+                            &native,
+                            &neuron,
+                            &generation,
+                        )?;
+                    }
+                    // Its external checkpoint and subsequent event suffix are
+                    // inseparable provenance. Generic maintenance preserves the
+                    // whole suffix, just as it does Capture/Material cuts.
+                    if capture_dependency_cut && dependency_cut.is_none() {
+                        let prefix = maintenance::checkpoint_state_image(
+                            &records,
+                            &native::NativeJournal::default(),
+                            &generation,
+                        )?;
+                        dependency_cut = Some(DependencyCut {
+                            suffix_offset: journal_bytes - count as u64,
+                            prefix,
+                        });
+                    }
+                    None
+                }
+            }
         } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
             capture.replay(json, &native.records)?;
             None

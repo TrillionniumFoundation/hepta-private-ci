@@ -22,6 +22,7 @@ class LaneAFoundationTruthTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.matrix = verify.read_json(verify.MATRIX_PATH)
         cls.capability_map = verify.read_json(verify.CAPABILITY_MAP_PATH)
+        cls.operations_capability_map = verify.read_json(verify.OPS_CAPABILITY_MAP_PATH)
 
     def test_exact_repository_truth_is_valid(self) -> None:
         verify.validate_matrix(self.matrix)
@@ -44,13 +45,64 @@ class LaneAFoundationTruthTests(unittest.TestCase):
             (entry["module"], entry["summary"])
             for entry in self.capability_map["entries"]
         ]
+        standalone = verify.validate_operations_capability_map(
+            self.operations_capability_map
+        )
+        flat_by_id = {
+            entry["capabilityId"]: entry
+            for entry in self.capability_map["entries"]
+        }
+        for capability_id, entry in standalone.items():
+            self.assertEqual(
+                flat_by_id[capability_id], {"module": "kernel.operations", **entry}
+            )
         self.assertEqual(len(declared), len(set(declared)))
         self.assertEqual(len(mapped), len(set(mapped)))
         self.assertCountEqual(mapped, declared)
+        self.assertEqual(mapped, declared)
+        self.assertEqual(
+            self.operations_capability_map["entryCount"],
+            len(self.operations_capability_map["entries"]),
+        )
         self.assertEqual(
             self.capability_map["entryCount"],
             len(self.capability_map["entries"]),
         )
+
+    def test_standalone_operations_declaration_cannot_drop_or_promote_capabilities(
+        self,
+    ) -> None:
+        for mutation in (
+            lambda value: value["entries"].pop(),
+            lambda value: value["entries"][0].__setitem__("productionCaller", "unproven"),
+            lambda value: value["entries"][0].__setitem__("activation", "activated"),
+            lambda value: value["entries"][0].__setitem__("receiptStatus", "passed"),
+        ):
+            with self.subTest(mutation=mutation):
+                value = deepcopy(self.operations_capability_map)
+                mutation(value)
+                with self.assertRaises(verify.VerificationError):
+                    verify.validate_operations_capability_map(value)
+        value = deepcopy(self.capability_map)
+        standalone = next(
+            row for row in value["entries"]
+            if row["capabilityId"] == verify.OPS_CAPABILITY_IDS[0]
+        )
+        standalone["durability"] = self.matrix["modules"][3]["states"]["durability"]
+        with self.assertRaises(verify.VerificationError):
+            verify.validate_capability_map(self.matrix, value)
+
+        renamed = deepcopy(self.capability_map)
+        standalone = next(
+            row for row in renamed["entries"]
+            if row["capabilityId"] == verify.OPS_CAPABILITY_IDS[0]
+        )
+        standalone["capabilityId"] += ".unregistered"
+        state = self.matrix["modules"][3]["states"]
+        standalone["durability"] = state["durability"]
+        standalone["activation"] = state["activation"]
+        with self.assertRaises(verify.VerificationError):
+            verify.validate_capability_map(self.matrix, renamed)
 
     def test_operations_cannot_claim_unimplemented_durability(self) -> None:
         value = deepcopy(self.matrix)

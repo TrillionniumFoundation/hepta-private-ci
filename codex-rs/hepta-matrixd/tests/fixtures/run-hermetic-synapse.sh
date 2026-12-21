@@ -501,9 +501,291 @@ for current, directories, files in os.walk(resolved, topdown=True, followlinks=F
             os.chmod(path, stat.S_IRUSR | stat.S_IWUSR)
 PY
 }
+durable_install_file() {
+  local source_path=$1
+  local destination_path=$2
+  local expected_mode=$3
+  "$python_bin" - "$source_path" "$destination_path" "$expected_mode" <<'PY' || return 74
+import os
+import pathlib
+import shutil
+import sys
+import tempfile
+
+source = pathlib.Path(sys.argv[1])
+destination = pathlib.Path(sys.argv[2])
+mode = int(sys.argv[3], 8)
+if not source.is_file():
+    raise SystemExit("durable source is not a file")
+if destination.exists():
+    raise SystemExit("refusing to overwrite durable evidence")
+destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+fd, temporary = tempfile.mkstemp(prefix=f".{destination.name}.", dir=destination.parent)
+try:
+    with os.fdopen(fd, "wb") as output, source.open("rb") as input_file:
+        shutil.copyfileobj(input_file, output)
+        os.fchmod(output.fileno(), mode)
+        output.flush()
+        os.fsync(output.fileno())
+    # Publish without an overwrite window. A concurrent or stale destination
+    # must fail the qualification instead of being replaced.
+    os.link(temporary, destination, follow_symlinks=False)
+    os.unlink(temporary)
+    directory_fd = os.open(destination.parent, os.O_RDONLY)
+    try:
+        os.fsync(directory_fd)
+    finally:
+        os.close(directory_fd)
+except BaseException:
+    try:
+        os.unlink(temporary)
+    except FileNotFoundError:
+        pass
+    raise
+PY
+  [[ -f "$destination_path" ]] || return 74
+  [[ "$("$stat_bin" -f '%Lp' "$destination_path")" == "$expected_mode" ]] || return 74
+  [[ "$(sha256_file "$source_path")" == "$(sha256_file "$destination_path")" ]] || return 74
+}
+
+initialize_artifact_staging() {
+  [[ -n "$artifacts_dir_arg" ]] || return 0
+  local requested_parent
+  local requested_name
+  local staging_nonce
+  requested_parent=$("$dirname_bin" "$artifacts_dir_arg")
+  requested_name=$("$basename_bin" "$artifacts_dir_arg")
+  [[ -n "$requested_name" && "$requested_name" != . && "$requested_name" != .. ]] || {
+    echo 'artifact directory basename is invalid' >&2
+    return 73
+  }
+  "$mkdir_bin" -p "$requested_parent"
+  artifacts_parent_dir=$(cd "$requested_parent" && pwd -P)
+  artifacts_final_dir="$artifacts_parent_dir/$requested_name"
+  [[ ! -e "$artifacts_final_dir" && ! -L "$artifacts_final_dir" ]] || {
+    echo 'formal artifact directory must not already exist' >&2
+    return 73
+  }
+  staging_nonce=$("$openssl_bin" rand -hex 16)
+  artifacts_staging_dir="$artifacts_parent_dir/.$requested_name.staging.$staging_nonce"
+  "$python_bin" - "$artifacts_parent_dir" "$artifacts_staging_dir" <<'PY' || return 73
+import os
+import pathlib
+import stat
+import sys
+
+parent = pathlib.Path(sys.argv[1])
+staging = pathlib.Path(sys.argv[2])
+parent_metadata = parent.lstat()
+if not stat.S_ISDIR(parent_metadata.st_mode):
+    raise SystemExit("artifact parent is not a physical directory")
+os.mkdir(staging, 0o700)
+staging_metadata = staging.lstat()
+if not stat.S_ISDIR(staging_metadata.st_mode) or stat.S_IMODE(staging_metadata.st_mode) != 0o700:
+    raise SystemExit("artifact staging is not a private physical directory")
+parent_fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY)
+try:
+    os.fsync(parent_fd)
+finally:
+    os.close(parent_fd)
+PY
+  artifacts_dir=$artifacts_staging_dir
+}
+
+quarantine_artifact_staging() {
+  local failure_code=$1
+  [[ -n "$artifacts_staging_dir" && -d "$artifacts_staging_dir" ]] || return 0
+  local quarantine_nonce
+  quarantine_nonce=$("$openssl_bin" rand -hex 16) || return 74
+  artifacts_quarantine_dir="$artifacts_parent_dir/.$("$basename_bin" "$artifacts_final_dir").quarantine.$quarantine_nonce"
+  "$python_bin" - \
+    "$artifacts_parent_dir" "$artifacts_staging_dir" "$artifacts_quarantine_dir" "$failure_code" <<'PY' || return 74
+import ctypes
+import json
+import os
+import pathlib
+import sys
+
+parent = pathlib.Path(sys.argv[1])
+staging = pathlib.Path(sys.argv[2])
+quarantine = pathlib.Path(sys.argv[3])
+failure_code = int(sys.argv[4])
+if staging.parent != parent or quarantine.parent != parent or quarantine.exists():
+    raise SystemExit("artifact quarantine authority is invalid")
+tombstone = staging / "FAILURE.json"
+fd = os.open(tombstone, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+with os.fdopen(fd, "wb") as output:
+    output.write(json.dumps({
+        "schema_version": 1,
+        "qualification_failed": True,
+        "exit_code": failure_code,
+        "promotable": False,
+    }, separators=(",", ":"), sort_keys=True).encode())
+    output.write(b"\n")
+    output.flush()
+    os.fsync(output.fileno())
+staging_fd = os.open(staging, os.O_RDONLY | os.O_DIRECTORY)
+parent_fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY)
+try:
+    os.fsync(staging_fd)
+    libc = ctypes.CDLL(None, use_errno=True)
+    renamex_np = libc.renamex_np
+    renamex_np.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
+    renamex_np.restype = ctypes.c_int
+    if renamex_np(os.fsencode(staging), os.fsencode(quarantine), 0x00000004) != 0:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error), str(quarantine))
+    os.fsync(parent_fd)
+finally:
+    os.close(staging_fd)
+    os.close(parent_fd)
+PY
+  artifacts_staging_dir=''
+  artifacts_dir=''
+}
+
+# Early preparation failures happen before the formal artifact publisher is installed.
+# Preserve only compiler output and read-only artifact facts; never retain credentials
+# or the private fixture root. This quarantine is explicitly not qualification evidence.
+preserve_early_build_failure() {
+  local failure_code=$1
+  [[ "$failure_code" != 0 && -n "$artifacts_dir_arg" ]] || return 0
+  local artifacts_dir=''
+  local artifacts_final_dir=''
+  local artifacts_parent_dir=''
+  local artifacts_staging_dir=''
+  local artifacts_quarantine_dir=''
+  local observation_path="$fixture_root/build-failure-observation.json"
+  local evidence_name
+  local capture_failed=0
+  initialize_artifact_staging || return 74
+  "$python_bin" - "$fixture_root" "$observation_path" "$failure_code" "${candidate_sha:-}" "${candidate_tree_sha:-}" <<'PY' || capture_failed=1
+import hashlib
+import json
+import os
+import pathlib
+import stat
+import sys
+
+root = pathlib.Path(sys.argv[1]).resolve(strict=True)
+output = pathlib.Path(sys.argv[2])
+payload = {
+    "schema_version": 1,
+    "qualification_failed": True,
+    "promotable": False,
+    "phase": "early-preparation",
+    "exit_code": int(sys.argv[3]),
+    "candidate_sha": sys.argv[4],
+    "candidate_tree_sha": sys.argv[5],
+    "files": [],
+}
+specifications = (
+    ("agentd-build.jsonl", "codex-hepta-agentd", "bin", False),
+    ("matrixd-build.jsonl", "codex-hepta-matrixd", "bin", False),
+    ("test-build.jsonl", "real_synapse_e2e", "test", True),
+)
+for name, target_name, target_kind, expected_test in specifications:
+    for suffix in ("", ".tmp"):
+        path = root / (name + suffix)
+        try:
+            metadata = path.lstat()
+        except FileNotFoundError:
+            continue
+        if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
+            raise SystemExit("early Cargo evidence is not an independent regular file")
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(descriptor, "rb") as source:
+            opened = os.fstat(source.fileno())
+            if (opened.st_dev, opened.st_ino) != (metadata.st_dev, metadata.st_ino):
+                raise SystemExit("early Cargo evidence identity changed")
+            raw = source.read()
+            after = os.fstat(source.fileno())
+        if (opened.st_dev, opened.st_ino, opened.st_size, opened.st_mtime_ns) != (
+            after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns
+        ):
+            raise SystemExit("early Cargo evidence changed while reading")
+        row = {
+            "name": path.name,
+            "bytes": len(raw),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "records": [],
+            "parse_errors": [],
+        }
+        for line_number, line in enumerate(raw.splitlines(), 1):
+            try:
+                record = json.loads(line)
+            except (UnicodeDecodeError, json.JSONDecodeError) as error:
+                row["parse_errors"].append({"line": line_number, "error": str(error)})
+                continue
+            if not isinstance(record, dict):
+                row["parse_errors"].append({"line": line_number, "error": "non-object Cargo record"})
+                continue
+            if record.get("reason") != "compiler-artifact" or record.get("target", {}).get("name") != target_name:
+                continue
+            target = record.get("target", {})
+            profile = record.get("profile", {})
+            executable = record.get("executable")
+            item = {
+                "line": line_number,
+                "package_id": record.get("package_id"),
+                "target": target,
+                "profile": profile,
+                "features": record.get("features"),
+                "fresh": record.get("fresh"),
+                "executable": executable,
+                "matches_original_fields": target_kind in target.get("kind", [])
+                    and executable is not None and profile.get("test") is expected_test,
+            }
+            if isinstance(executable, str):
+                candidate = pathlib.Path(executable)
+                resolved = candidate.resolve(strict=False)
+                item["inside_private_fixture"] = candidate.is_absolute() and resolved.is_relative_to(root)
+                if item["inside_private_fixture"]:
+                    item["regular_file"] = candidate.is_file()
+                    item["executable_file"] = os.access(candidate, os.X_OK)
+                    try:
+                        actual = candidate.lstat()
+                        item["file_stat"] = {
+                            "mode": actual.st_mode, "bytes": actual.st_size,
+                            "device": actual.st_dev, "inode": actual.st_ino,
+                            "links": actual.st_nlink, "mtime_ns": actual.st_mtime_ns,
+                        }
+                    except OSError as error:
+                        item["file_stat_error"] = str(error)
+            row["records"].append(item)
+        payload["files"].append(row)
+fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+with os.fdopen(fd, "wb") as destination:
+    destination.write((json.dumps(payload, indent=2, sort_keys=True) + "\n").encode())
+    destination.flush()
+    os.fsync(destination.fileno())
+PY
+  for evidence_name in \
+    agentd-build.jsonl agentd-build.jsonl.tmp \
+    matrixd-build.jsonl matrixd-build.jsonl.tmp \
+    test-build.jsonl test-build.jsonl.tmp \
+    build-failure-observation.json; do
+    if [[ -e "$fixture_root/$evidence_name" || -L "$fixture_root/$evidence_name" ]]; then
+      if [[ ! -f "$fixture_root/$evidence_name" || -L "$fixture_root/$evidence_name" ]]; then
+        capture_failed=1
+        continue
+      fi
+      durable_install_file "$fixture_root/$evidence_name" "$artifacts_dir/$evidence_name" 600 || capture_failed=1
+    fi
+  done
+  quarantine_artifact_staging "$failure_code" || return 74
+  printf 'R4_EARLY_BUILD_FAILURE evidence=%s capture_failed=%s original_exit=%s\n' \
+    "$artifacts_quarantine_dir" "$capture_failed" "$failure_code" >&2
+  ((capture_failed == 0))
+}
+
 cleanup_fixture_root_early() {
   local fixture_rc=$1
   trap - EXIT INT TERM
+  if [[ "$fixture_rc" != 0 ]]; then
+    preserve_early_build_failure "$fixture_rc" || \
+      printf 'early build evidence preservation failed; original exit=%s\n' "$fixture_rc" >&2
+  fi
   case "$fixture_root" in
     "$fixture_tmp_base"/r4.*)
       make_runtime_tree_removable "$runtime_tmp_root" || true
@@ -574,6 +856,7 @@ fi
 cargo_lock="$source_root/codex-rs/Cargo.lock"
 workspace_manifest="$source_root/codex-rs/Cargo.toml"
 cargo_config="$source_root/codex-rs/.cargo/config.toml"
+root_cargo_config="$source_root/.cargo/config.toml"
 agentd_manifest="$source_root/codex-rs/hepta-agentd/Cargo.toml"
 matrixd_manifest="$source_root/codex-rs/hepta-matrixd/Cargo.toml"
 matrix_sdk_manifest="$source_root/codex-rs/hepta-matrix-sdk/Cargo.toml"
@@ -582,6 +865,7 @@ for source_manifest in \
   "$cargo_lock" \
   "$workspace_manifest" \
   "$cargo_config" \
+  "$root_cargo_config" \
   "$agentd_manifest" \
   "$matrixd_manifest" \
   "$matrix_sdk_manifest" \
@@ -594,6 +878,7 @@ done
 cargo_lock_sha256=$(sha256_file "$cargo_lock")
 workspace_manifest_sha256=$(sha256_file "$workspace_manifest")
 cargo_config_sha256=$(sha256_file "$cargo_config")
+root_cargo_config_sha256=$(sha256_file "$root_cargo_config")
 agentd_manifest_sha256=$(sha256_file "$agentd_manifest")
 matrixd_manifest_sha256=$(sha256_file "$matrixd_manifest")
 matrix_sdk_manifest_sha256=$(sha256_file "$matrix_sdk_manifest")
@@ -1245,29 +1530,49 @@ cargo_seed_file_count=$("$jq_bin" -er '.files | length' "$cargo_seed_ledger") ||
   exit 65
 }
 
-# Cargo also discovers configuration by walking cwd ancestors. The candidate-owned config above
-# is the sole allowed file; an untracked host/worktree-parent config would change the build.
+# Cargo discovers configuration by walking cwd ancestors. Only the two tracked
+# candidate configurations are bound; every additional or outside file is rejected.
 verify_bound_cargo_configs() {
   local cargo_config_scan_directory="$source_root/codex-rs"
   local discovered_cargo_config
+  local bound_cargo_config
+  for bound_cargo_config in "$cargo_config" "$root_cargo_config"; do
+    [[ -f "$bound_cargo_config" && ! -L "$bound_cargo_config" ]] || {
+      echo "bound Cargo config must be a physical regular file: $bound_cargo_config" >&2
+      return 65
+    }
+    "${runner_git[@]}" -C "$source_root" ls-files --error-unmatch -- \
+      "${bound_cargo_config#"$source_root"/}" >/dev/null || {
+      echo "bound Cargo config is not tracked by the candidate: $bound_cargo_config" >&2
+      return 65
+    }
+  done
   while :; do
     for discovered_cargo_config in \
       "$cargo_config_scan_directory/.cargo/config" \
       "$cargo_config_scan_directory/.cargo/config.toml"; do
       if [[ -e "$discovered_cargo_config" || -L "$discovered_cargo_config" ]]; then
         discovered_cargo_config=$(
-          cd "$("$dirname_bin" "$discovered_cargo_config")"
+          cd -P "$("$dirname_bin" "$discovered_cargo_config")" || exit 65
           printf '%s/%s\n' "$PWD" "$("$basename_bin" "$discovered_cargo_config")"
-        )
-        [[ "$discovered_cargo_config" == "$cargo_config" ]] || {
-          echo "qualification forbids Cargo config outside the bound candidate path: $discovered_cargo_config" >&2
-          return 65
-        }
+        ) || return 65
+        case "$discovered_cargo_config" in
+          "$cargo_config"|"$root_cargo_config") ;;
+          *)
+            echo "qualification forbids unbound Cargo config: $discovered_cargo_config" >&2
+            return 65
+            ;;
+        esac
       fi
     done
     [[ "$cargo_config_scan_directory" == / ]] && break
     cargo_config_scan_directory=$("$dirname_bin" "$cargo_config_scan_directory")
   done
+  [[ "$(sha256_file "$cargo_config")" == "$cargo_config_sha256" \
+    && "$(sha256_file "$root_cargo_config")" == "$root_cargo_config_sha256" ]] || {
+    echo 'bound candidate Cargo config changed during qualification' >&2
+    return 65
+  }
 }
 verify_bound_cargo_configs
 build_environment=(
@@ -1383,7 +1688,8 @@ run_cargo_json "$matrixd_build_json" "$product_build_target" \
 resolve_single_cargo_artifact "$agentd_build_json" codex-hepta-agentd bin false agentd_bin
 resolve_single_cargo_artifact "$matrixd_build_json" codex-hepta-matrixd bin false matrixd_bin
 resolve_single_cargo_artifact "$test_build_json" real_synapse_e2e test true test_bin
-assert_cargo_artifact_features "$agentd_build_json" codex-hepta-agentd bin '[]'
+# Cargo reports default and its declared product feature; the command requests no extras.
+assert_cargo_artifact_features "$agentd_build_json" codex-hepta-agentd bin '["default", "production-cognitive-write"]'
 assert_cargo_artifact_features \
   "$matrixd_build_json" codex-hepta-matrixd bin '["default", "real-synapse-e2e"]'
 assert_cargo_artifact_features \
@@ -1438,53 +1744,6 @@ artifacts_staging_dir=''
 artifacts_quarantine_dir=''
 release_copy_observation_count=0
 
-durable_install_file() {
-  local source_path=$1
-  local destination_path=$2
-  local expected_mode=$3
-  "$python_bin" - "$source_path" "$destination_path" "$expected_mode" <<'PY' || return 74
-import os
-import pathlib
-import shutil
-import sys
-import tempfile
-
-source = pathlib.Path(sys.argv[1])
-destination = pathlib.Path(sys.argv[2])
-mode = int(sys.argv[3], 8)
-if not source.is_file():
-    raise SystemExit("durable source is not a file")
-if destination.exists():
-    raise SystemExit("refusing to overwrite durable evidence")
-destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-fd, temporary = tempfile.mkstemp(prefix=f".{destination.name}.", dir=destination.parent)
-try:
-    with os.fdopen(fd, "wb") as output, source.open("rb") as input_file:
-        shutil.copyfileobj(input_file, output)
-        os.fchmod(output.fileno(), mode)
-        output.flush()
-        os.fsync(output.fileno())
-    # Publish without an overwrite window. A concurrent or stale destination
-    # must fail the qualification instead of being replaced.
-    os.link(temporary, destination, follow_symlinks=False)
-    os.unlink(temporary)
-    directory_fd = os.open(destination.parent, os.O_RDONLY)
-    try:
-        os.fsync(directory_fd)
-    finally:
-        os.close(directory_fd)
-except BaseException:
-    try:
-        os.unlink(temporary)
-    except FileNotFoundError:
-        pass
-    raise
-PY
-  [[ -f "$destination_path" ]] || return 74
-  [[ "$("$stat_bin" -f '%Lp' "$destination_path")" == "$expected_mode" ]] || return 74
-  [[ "$(sha256_file "$source_path")" == "$(sha256_file "$destination_path")" ]] || return 74
-}
-
 install_loopback_proxy_source() {
   [[ "$(sha256_file "$proxy_source_path")" == "$proxy_source_sha256" ]] || {
     echo 'loopback proxy source changed before launch' >&2
@@ -1495,50 +1754,6 @@ install_loopback_proxy_source() {
     echo 'installed loopback proxy source digest disagreed with candidate' >&2
     return 65
   }
-}
-
-initialize_artifact_staging() {
-  [[ -n "$artifacts_dir_arg" ]] || return 0
-  local requested_parent
-  local requested_name
-  local staging_nonce
-  requested_parent=$("$dirname_bin" "$artifacts_dir_arg")
-  requested_name=$("$basename_bin" "$artifacts_dir_arg")
-  [[ -n "$requested_name" && "$requested_name" != . && "$requested_name" != .. ]] || {
-    echo 'artifact directory basename is invalid' >&2
-    return 73
-  }
-  "$mkdir_bin" -p "$requested_parent"
-  artifacts_parent_dir=$(cd "$requested_parent" && pwd -P)
-  artifacts_final_dir="$artifacts_parent_dir/$requested_name"
-  [[ ! -e "$artifacts_final_dir" && ! -L "$artifacts_final_dir" ]] || {
-    echo 'formal artifact directory must not already exist' >&2
-    return 73
-  }
-  staging_nonce=$("$openssl_bin" rand -hex 16)
-  artifacts_staging_dir="$artifacts_parent_dir/.$requested_name.staging.$staging_nonce"
-  "$python_bin" - "$artifacts_parent_dir" "$artifacts_staging_dir" <<'PY' || return 73
-import os
-import pathlib
-import stat
-import sys
-
-parent = pathlib.Path(sys.argv[1])
-staging = pathlib.Path(sys.argv[2])
-parent_metadata = parent.lstat()
-if not stat.S_ISDIR(parent_metadata.st_mode):
-    raise SystemExit("artifact parent is not a physical directory")
-os.mkdir(staging, 0o700)
-staging_metadata = staging.lstat()
-if not stat.S_ISDIR(staging_metadata.st_mode) or stat.S_IMODE(staging_metadata.st_mode) != 0o700:
-    raise SystemExit("artifact staging is not a private physical directory")
-parent_fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY)
-try:
-    os.fsync(parent_fd)
-finally:
-    os.close(parent_fd)
-PY
-  artifacts_dir=$artifacts_staging_dir
 }
 
 publish_artifact_staging() {
@@ -1602,58 +1817,6 @@ if not stat.S_ISDIR(final_metadata.st_mode) or stat.S_IMODE(final_metadata.st_mo
 PY
   artifacts_dir=$artifacts_final_dir
   artifacts_staging_dir=''
-}
-
-quarantine_artifact_staging() {
-  local failure_code=$1
-  [[ -n "$artifacts_staging_dir" && -d "$artifacts_staging_dir" ]] || return 0
-  local quarantine_nonce
-  quarantine_nonce=$("$openssl_bin" rand -hex 16) || return 74
-  artifacts_quarantine_dir="$artifacts_parent_dir/.$("$basename_bin" "$artifacts_final_dir").quarantine.$quarantine_nonce"
-  "$python_bin" - \
-    "$artifacts_parent_dir" "$artifacts_staging_dir" "$artifacts_quarantine_dir" "$failure_code" <<'PY' || return 74
-import ctypes
-import json
-import os
-import pathlib
-import sys
-
-parent = pathlib.Path(sys.argv[1])
-staging = pathlib.Path(sys.argv[2])
-quarantine = pathlib.Path(sys.argv[3])
-failure_code = int(sys.argv[4])
-if staging.parent != parent or quarantine.parent != parent or quarantine.exists():
-    raise SystemExit("artifact quarantine authority is invalid")
-tombstone = staging / "FAILURE.json"
-fd = os.open(tombstone, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-with os.fdopen(fd, "wb") as output:
-    output.write(json.dumps({
-        "schema_version": 1,
-        "qualification_failed": True,
-        "exit_code": failure_code,
-        "promotable": False,
-    }, separators=(",", ":"), sort_keys=True).encode())
-    output.write(b"\n")
-    output.flush()
-    os.fsync(output.fileno())
-staging_fd = os.open(staging, os.O_RDONLY | os.O_DIRECTORY)
-parent_fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY)
-try:
-    os.fsync(staging_fd)
-    libc = ctypes.CDLL(None, use_errno=True)
-    renamex_np = libc.renamex_np
-    renamex_np.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
-    renamex_np.restype = ctypes.c_int
-    if renamex_np(os.fsencode(staging), os.fsencode(quarantine), 0x00000004) != 0:
-        error = ctypes.get_errno()
-        raise OSError(error, os.strerror(error), str(quarantine))
-    os.fsync(parent_fd)
-finally:
-    os.close(staging_fd)
-    os.close(parent_fd)
-PY
-  artifacts_staging_dir=''
-  artifacts_dir=''
 }
 
 write_artifact_set() {
@@ -2151,6 +2314,40 @@ cleanup_fixture() {
     fi
   fi
 
+  # Failed qualification logs are diagnostic-only and must never enter the
+  # formally published artifact directory. Preserve this fixed credential-free
+  # file set before deleting the private fixture; the existing quarantine
+  # tombstone marks every retained byte non-promotable.
+  if [[ -n "$artifacts_staging_dir" && "$artifacts_dir" == "$artifacts_staging_dir" ]] \
+    && ((fixture_rc != 0 || cleanup_error != 0)); then
+    local failure_evidence_name
+    for failure_evidence_name in \
+      test.log \
+      synapse.log \
+      synapse-loopback-proxy.log \
+      agentd-build.jsonl \
+      matrixd-build.jsonl \
+      test-build.jsonl \
+      process-identity-ledger.json; do
+      if [[ ! -e "$fixture_root/$failure_evidence_name" \
+        && ! -L "$fixture_root/$failure_evidence_name" ]]; then
+        continue
+      fi
+      if [[ -L "$fixture_root/$failure_evidence_name" \
+        || ! -f "$fixture_root/$failure_evidence_name" \
+        || "$("$stat_bin" -f '%Lp' "$fixture_root/$failure_evidence_name")" != 600 \
+        || "$("$stat_bin" -f '%l' "$fixture_root/$failure_evidence_name")" != 1 ]]; then
+        echo "failed qualification evidence has unsafe type/mode/links: $failure_evidence_name" >&2
+        cleanup_error=1
+      elif ! durable_install_file \
+        "$fixture_root/$failure_evidence_name" \
+        "$artifacts_staging_dir/failed-$failure_evidence_name" 600; then
+        echo "failed to retain diagnostic evidence: $failure_evidence_name" >&2
+        cleanup_error=1
+      fi
+    done
+  fi
+
   case "$fixture_root" in
     "$fixture_tmp_base"/r4.*)
       if ! make_runtime_tree_removable "$runtime_tmp_root"; then
@@ -2496,6 +2693,7 @@ generated_manifest="$fixture_root/fixture-manifest.generated.json"
   --arg cargo_lock_sha256 "$cargo_lock_sha256" \
   --arg workspace_manifest_sha256 "$workspace_manifest_sha256" \
   --arg cargo_config_sha256 "$cargo_config_sha256" \
+  --arg root_cargo_config_sha256 "$root_cargo_config_sha256" \
   --arg agentd_manifest_sha256 "$agentd_manifest_sha256" \
   --arg matrixd_manifest_sha256 "$matrixd_manifest_sha256" \
   --arg matrix_sdk_manifest_sha256 "$matrix_sdk_manifest_sha256" \
@@ -2597,7 +2795,7 @@ generated_manifest="$fixture_root/fixture-manifest.generated.json"
   --arg homeserver_config_sha256 "$config_sha256" \
   --argjson source_clean "$source_clean" \
   '{
-    schema_version: 8,
+    schema_version: 9,
     qualification_mode: $qualification_mode,
     source_root: $source_root,
     candidate_sha: $candidate_sha,
@@ -2607,6 +2805,7 @@ generated_manifest="$fixture_root/fixture-manifest.generated.json"
     cargo_lock_sha256: $cargo_lock_sha256,
     workspace_manifest_sha256: $workspace_manifest_sha256,
     cargo_config_sha256: $cargo_config_sha256,
+    root_cargo_config_sha256: $root_cargo_config_sha256,
     agentd_manifest_sha256: $agentd_manifest_sha256,
     matrixd_manifest_sha256: $matrixd_manifest_sha256,
     matrix_sdk_manifest_sha256: $matrix_sdk_manifest_sha256,
@@ -2780,6 +2979,7 @@ verify_provenance_snapshot() {
   [[ "$(sha256_file "$cargo_lock")" == "$cargo_lock_sha256" \
     && "$(sha256_file "$workspace_manifest")" == "$workspace_manifest_sha256" \
     && "$(sha256_file "$cargo_config")" == "$cargo_config_sha256" \
+    && "$(sha256_file "$root_cargo_config")" == "$root_cargo_config_sha256" \
     && "$(sha256_file "$agentd_manifest")" == "$agentd_manifest_sha256" \
     && "$(sha256_file "$matrixd_manifest")" == "$matrixd_manifest_sha256" \
     && "$(sha256_file "$matrix_sdk_manifest")" == "$matrix_sdk_manifest_sha256" \

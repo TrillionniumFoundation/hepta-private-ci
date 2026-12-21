@@ -338,3 +338,84 @@ fn retrieval_encoding_has_a_distinct_tag_and_bounded_roundtrip() {
     ambiguous_old_encoding[tag_offset] = 4;
     assert!(crate::durable_codec::decode_event(&ambiguous_old_encoding).is_err());
 }
+
+#[test]
+fn new_preparation_preserves_response_order_while_legacy_assignment_stays_canonical() {
+    let observation = observation(/*count*/ 3, /*complete*/ true);
+    let mut prepared_candidates = observation.selected_candidates.clone();
+    prepared_candidates.sort_by_key(candidate_identity_digest);
+    prepared_candidates.reverse();
+    let expected_order = prepared_candidates
+        .iter()
+        .map(candidate_identity_digest)
+        .collect::<Vec<_>>();
+    let record_id = id("record:prepared-order");
+    let event = must(
+        crate::retrieval_preparation_event_v1(
+            record_id.clone(),
+            id("episode:prepared-order"),
+            &observation,
+            &prepared_candidates,
+            Some(digest("exact-prepared-context")),
+            None,
+            ProbabilityQ32::ONE,
+        ),
+        "preparation bridge",
+    );
+    let LedgerEvent::RetrievalPrepared(preparation) = &event else {
+        panic!("preparation event kind");
+    };
+    let ordered = |value: &crate::RetrievalPreparationFactV1| {
+        value
+            .prepared_candidate_indices
+            .iter()
+            .map(|index| value.assignment.enumerated_candidate_digests[*index as usize])
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(ordered(preparation), expected_order);
+    assert!(!preparation.assignment.context_exposed);
+    let mut ledger = LearningLedger::new();
+    must(ledger.append(event), "append preparation");
+    let LedgerEvent::RetrievalPrepared(stored) = &ledger.records()[0].event else {
+        panic!("stored preparation event kind");
+    };
+    assert_eq!(ordered(stored), expected_order);
+    let checkpoint = must(
+        crate::build_ledger_index_checkpoint(&ledger.snapshot()),
+        "preparation checkpoint",
+    );
+    assert_eq!(
+        checkpoint
+            .lookup(&record_id)
+            .map(|entry| (entry.event_kind, entry.active)),
+        Some((12, true))
+    );
+    let legacy = must(
+        retrieval_assignment_event_with_delivery_policy(
+            id("record:legacy-order"),
+            id("episode:legacy-order"),
+            &observation,
+            &prepared_candidates,
+            true,
+            Some(digest("legacy-context")),
+            None,
+            ProbabilityQ32::ONE,
+        ),
+        "legacy bridge",
+    );
+    let LedgerEvent::RetrievalAssignment(assignment) = &legacy else {
+        panic!("legacy assignment event kind");
+    };
+    assert!(
+        assignment
+            .delivered_candidate_indices
+            .windows(2)
+            .all(|pair| pair[0] < pair[1])
+    );
+    let encoded = encode_event(&legacy);
+    assert_eq!(encoded[b"hepta.learning-ledger.event.v1".len()], 9);
+    assert_eq!(
+        must(crate::durable_codec::decode_event(&encoded), "legacy codec"),
+        legacy
+    );
+}

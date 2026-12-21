@@ -1,12 +1,14 @@
 """Check frozen source integrity without weakening live Rust formatting."""
 
 import importlib.util
+import io
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 
@@ -32,6 +34,33 @@ class FrozenSourceFormattingTests(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         self.manifest = next(iter(FMT.FROZEN_SOURCE_SNAPSHOTS))
+        self.archive_binding = FMT.FROZEN_SOURCE_ARCHIVES[self.manifest]
+        self.parts_manifest = self.archive_binding["parts_manifest"]
+        parts = json.loads((self.root / self.parts_manifest).read_bytes())
+        self.archive_part = (
+            Path(self.parts_manifest).parent / parts["parts"][0]["path"]
+        ).as_posix()
+        self.expanded_paths = []
+        if not (self.root / self.manifest).exists():
+            # The production checkout remains archived. The original expanded
+            # identity checks use only an isolated temporary fixture.
+            data = b"".join(
+                (
+                    self.root / Path(self.parts_manifest).parent / entry["path"]
+                ).read_bytes()
+                for entry in parts["parts"]
+            )
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                for name in archive.namelist():
+                    if name != Path(self.manifest).name and not name.startswith(
+                        "repo_audit/main_src/"
+                    ):
+                        continue
+                    target = self.root / Path(self.manifest).parent / name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(archive.read(name))
+                    self.expanded_paths.append(target)
+            snapshot = FMT.verified_frozen_snapshot_paths()
         self.source = next(
             path
             for path in sorted(snapshot)
@@ -123,9 +152,51 @@ class FrozenSourceFormattingTests(unittest.TestCase):
         path.write_text(json.dumps(data))
         self.assert_rejected()
 
-    def test_missing_manifest_is_not_an_empty_exemption(self):
+    def test_missing_archive_manifest_is_not_an_empty_exemption(self):
         (self.root / self.manifest).unlink()
+        (self.root / self.parts_manifest).unlink()
         self.assert_rejected()
+
+    def test_archive_preserves_identity_without_restoring_the_old_workspace(self):
+        self.assertTrue(self.expanded_paths)
+        for path in self.expanded_paths:
+            path.unlink()
+        verified = FMT.verified_frozen_snapshot_paths()
+        self.assertIn(self.parts_manifest, verified)
+        self.assertIn(self.archive_part, verified)
+        self.assertNotIn(self.manifest, verified)
+        self.assertTrue(all(not path.exists() for path in self.expanded_paths))
+        self.assertEqual(
+            FMT.scoped_formatter_groups([self.parts_manifest], check=True), ()
+        )
+
+    def test_changed_or_missing_archive_piece_fails_check_and_fix(self):
+        path = self.root / self.archive_part
+        original = path.read_bytes()
+        path.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
+        self.assert_rejected()
+        path.unlink()
+        self.assert_rejected()
+        path.write_bytes(original)
+        self.assertIn(self.archive_part, FMT.verified_frozen_snapshot_paths())
+
+    def test_archive_inventory_and_transport_catalog_remain_exact_inputs(self):
+        for relative in (self.archive_binding["inventory"], self.parts_manifest):
+            with self.subTest(relative=relative):
+                path = self.root / relative
+                original = path.read_bytes()
+                path.write_bytes(original + b"\n")
+                self.assert_rejected()
+                path.unlink()
+                self.assert_rejected()
+                path.write_bytes(original)
+
+    def test_archived_storage_retains_the_original_checkpoint_binding(self):
+        bindings = dict(FMT.FROZEN_SOURCE_SNAPSHOTS)
+        _, size, prefix = bindings[self.manifest]
+        bindings[self.manifest] = ("0" * 64, size, prefix)
+        with patch.object(FMT, "FROZEN_SOURCE_SNAPSHOTS", bindings):
+            self.assert_rejected()
 
     def test_manifest_and_source_symlinks_cannot_alias_frozen_input(self):
         for relative in (self.manifest, self.source):

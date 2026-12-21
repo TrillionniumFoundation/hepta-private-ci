@@ -29,7 +29,10 @@ fn published_with_profile(
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(scope());
     let scope_digest = withdrawals.scope_digest().fixture("scope");
     let config = LearningArtifactOwnerServiceConfigV1 {
-        root: directory.path().to_path_buf(),
+        root: directory
+            .path()
+            .canonicalize()
+            .fixture("canonical owner root"),
         trust: trust(&key, scope_digest),
         writer_lease: lease(&key, scope_digest),
         required_current_head: None,

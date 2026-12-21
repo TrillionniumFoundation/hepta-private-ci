@@ -10,6 +10,7 @@ use crate::authority_store::storage;
 impl AuthBusAuthorityStore {
     /// Open an authority domain whose persisted issuer policy requires ML-DSA-65.
     /// Existing classical domains cannot be relabeled or downgraded on reopen.
+    #[cfg(test)]
     pub async fn open_pq(path: &std::path::Path) -> Result<Self, AuthBusAuthorityError> {
         Self::open_with_algorithm(path, AuthBusAlgorithm::MlDsa65V2).await
     }

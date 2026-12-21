@@ -134,7 +134,7 @@ impl Fixture {
                 tokenization: tokens,
                 expected_value: FixedQ32::ONE,
                 admission: verify_admission_v2(record, &snapshot, &FixtureCodec)
-                    .unwrap_or_else(|_| panic!("verified admission")),
+                    .unwrap_or_else(|e| panic!("verified admission: {e}")),
             });
             realized.push(ContextRealizedItemV2 {
                 item_id: id(name),
@@ -160,7 +160,7 @@ impl Fixture {
                 reason_digest: digest("tool continuation"),
             }],
         })
-        .unwrap_or_else(|_| panic!("compile"));
+        .unwrap_or_else(|e| panic!("compile: {e}"));
         realized.retain(|item| {
             compiled
                 .receipt()

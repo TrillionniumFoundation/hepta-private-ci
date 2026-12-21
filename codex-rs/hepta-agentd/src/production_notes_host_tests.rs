@@ -194,16 +194,22 @@ async fn notes_recovered_writer_persists_lost_reply_and_retires_without_replay()
             iov_base: offer.as_ptr().cast_mut().cast(),
             iov_len: offer.len(),
         };
-        let mut control = [0_usize; 4];
-        // SAFETY: this test sends one borrowed live descriptor with a bounded
-        // JSON datagram. All pointers remain live throughout sendmsg.
+        let mut control = [0_usize; 8];
+        // SAFETY: CMSG_SPACE only calculates storage for two integer descriptors.
+        let control_len =
+            unsafe { libc::CMSG_SPACE((2 * mem::size_of::<libc::c_int>()) as u32) as usize };
+        if control_len > mem::size_of_val(&control) {
+            return Err("fixture ancillary buffer cannot hold two descriptors".to_string());
+        }
+        // SAFETY: this test sends two borrowed live descriptors with a bounded
+        // JSON datagram. The aligned buffer is capacity-checked above and all
+        // pointers remain live throughout sendmsg.
         let sent = unsafe {
             let mut message: libc::msghdr = mem::zeroed();
             message.msg_iov = &mut vector;
             message.msg_iovlen = 1;
             message.msg_control = control.as_mut_ptr().cast();
-            message.msg_controllen =
-                libc::CMSG_SPACE((2 * mem::size_of::<libc::c_int>()) as u32) as usize;
+            message.msg_controllen = control_len;
             let header = libc::CMSG_FIRSTHDR(&message);
             (*header).cmsg_level = libc::SOL_SOCKET;
             (*header).cmsg_type = libc::SCM_RIGHTS;

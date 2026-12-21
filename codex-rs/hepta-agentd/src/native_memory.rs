@@ -221,6 +221,19 @@ impl AgentdNativeMemoryCell {
         }))
     }
 
+    /// Qualification-only preconstructed-cell path. Default builds enroll
+    /// through AgentdNativeMemoryHostV1 with an exact checked context.
+    #[cfg(feature = "qualification-cognitive-write")]
+    pub async fn shadow_owner<C: crate::NativeMemoryContextAuthorityV1 + 'static>(
+        &self,
+        files: crate::NativeMemoryShadowFilesV1,
+        profile: crate::NativeMemoryShadowProfileV1,
+        context: C,
+    ) -> Result<Arc<crate::AgentdNativeMemoryShadowOwner<C>>, NativeMemoryError> {
+        crate::AgentdNativeMemoryShadowOwner::open(self.shadow_binding(), files, profile, context)
+            .await
+    }
+
     pub(crate) async fn open_shadow<C: crate::NativeMemoryContextAuthorityV1 + 'static>(
         &self,
         files: crate::NativeMemoryShadowFilesV1,

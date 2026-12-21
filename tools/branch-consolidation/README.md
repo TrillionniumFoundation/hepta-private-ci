@@ -12,7 +12,8 @@ are rejected; credentials and repository protections are never changed.
 The live default and `main` are never deleted.
 It freezes all branch heads, reports unmerged deltas and real Git merge previews,
 and creates and checks a local Git bundle before attempting any deletion.
-Only a frozen, unchanged head already retained by `main` is eligible. An explicit
+Only an explicitly selected, frozen, unchanged head already retained by `main`
+is eligible. An explicit
 per-ref lease and an atomic push for each batch of at most 100 heads reject
 candidate-ref races or server protection failures. Before each batch the tool
 refreshes the live heads and retains the last verified main across all batches.
@@ -41,12 +42,21 @@ push stops later batches. If main retention fails, recovery covers all actually
 attempted heads, including earlier batches; a recreated head is never overwritten.
 These checkpoints do not claim a filesystem-crash durability guarantee.
 
-HIA branches are always preserved, including merged heads: detection uses the
-case-insensitive branch name and recursive HIA entries in the source tree. Pass
-`--preserve-branch NAME` for each additional exact branch identified by the audit
-when creating the plan. These exclusions are retained in the hashed plan and
-checked again when applying it. They are not an assertion that every other
-branch contains only Rust; mixed branches still require content review.
+Receipt I/O failures stop subsequent batches. Once a deletion is attempted,
+recovery treats the pre-push inventory as stale. Failure to persist a recovery
+checkpoint does not prevent absent-ref restoration. If receipt storage remains
+unavailable, the operation still fails; retain the verified bundle and check the
+live refs independently.
+
+HIA preservation combines case-insensitive branch names, recursive source-tree
+inspection and branch-exclusive path history against a frozen premerge base.
+History includes merge changes, added-then-deleted files and paths renamed out
+of HIA directories. Both `.hia` and `.hepta` files and directories are covered.
+Explicit historical exclusions take priority over shared-baseline classification.
+Pass `--preserve-branch NAME` for additional exact names when creating the plan.
+These exclusions are retained in the hashed plan and rechecked when applying it.
+They do not assert that every other branch contains only Rust; mixed branches
+still require content review.
 The inventory accepts up to 20,000 heads, covering the current large repository
 without removing its resource bound. `singleMainRefVerified` remains false while
 any preserved HIA branch exists; it never describes Rust-only convergence as a
@@ -54,13 +64,53 @@ repository with literally one branch.
 The program never replaces source trees, resolves conflicts, changes protection,
 or treats ancestry, a successful cleanup, or a CI job as source qualification.
 
-Run `python3 -m unittest -v test_hepta_branch_consolidation.py` in this directory.
+Use Python 3.10 or newer. Run
+`python3 -m unittest -v test_hepta_branch_consolidation.py` in this directory.
 The CLI defaults to no action unless `plan` or `apply` is supplied; `apply` also
-requires the independently retained SHA-256 of `plan.json`. The CLI does not
+requires the independently retained SHA-256 of `plan.json`. Planning requires
+`--selection selection.json`; version 1 plans must be regenerated. The CLI does not
 upload artifacts or configure their retention. Keep the verified bundle and
 receipts in durable storage before retirement. Historical objects also remain in
 `main` ancestry. A deleted name can be restored using the exact branch/SHA pair
 in `plan.json`; the bundle contains `refs/remotes/origin/<original-name>`.
+
+## Frozen scope and historical exclusions
+
+Prepare the selection after reviewing source retention and before merging the
+selected branches. Keep the original classification base when generating a
+retirement plan after integration. All SHA values must be full Git object IDs:
+
+```json
+{
+  "schema": "hepta.branch-retirement-selection.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "classificationBase": "<premerge-main-SHA>",
+  "branches": {"<reviewed-Rust-branch>": "<frozen-head-SHA>"},
+  "excludedBranches": {"<historically-protected-name>": "<frozen-head-SHA>"}
+}
+```
+
+Selection and exclusion maps cannot overlap. Every selected branch must still
+match its frozen SHA when planning. Unselected names cannot become eligible by
+changing a plan row's disposition. An excluded name remains protected even if
+its head later moves. Additional `--preserve-branch` names are bound to the plan.
+
+Include the complete, monotonically retained historical HIA inventory, known
+aliases and verified descendant aliases in `excludedBranches`. Current names
+and source paths alone do not recover that history. Never remove such a name
+because its source also appears in the classification base. Historical and
+explicit protection is checked before any shared-baseline exception.
+
+For otherwise selected branches, unchanged HIA paths inherited from the frozen
+classification base do not exclude unrelated Rust work. New, modified, deleted
+or renamed HIA paths in branch-exclusive history still preserve the branch,
+including net-zero changes and content hidden by a later merge. `keep_preserved`
+rows identify the tree, history, name or explicit preservation reason;
+`keep_excluded` rows record explicit exclusions.
+
+An ancestry-only merge does not prove source changes survived. The selection is
+a reviewed scope declaration, not a source qualification certificate. The CLI
+does not merge branches or bypass repository protections.
 
 ## Independent backup verification
 

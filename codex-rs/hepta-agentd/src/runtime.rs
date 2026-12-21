@@ -10,6 +10,7 @@ use codex_hepta_automation::AutomationError;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
 use codex_hepta_memory::CognitiveRuntime;
+use codex_hepta_memory::MemoryFederationHostProfile;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use tokio::time::Instant;
 use tokio::time::sleep;
@@ -26,6 +27,10 @@ use crate::RuntimeTasks;
 use crate::app_runtime::run_app_server;
 use crate::automation::spawn_automation_service;
 
+#[cfg(unix)]
+#[path = "runtime_cognitive_maintenance.rs"]
+mod cognitive_maintenance;
+
 #[path = "production_operation_reconciler.rs"]
 mod production_operation_reconciler;
 
@@ -38,10 +43,22 @@ const RUN_RECONCILE_GRACE: Duration = Duration::from_secs(2);
 
 const TASK_SHUTDOWN_GRACE: Duration = Duration::from_secs(3);
 
-pub async fn run(
+pub async fn run(config: AgentdConfig, arg0_paths: Arg0DispatchPaths) -> Result<(), AgentdError> {
+    run_with_shutdown(config, arg0_paths, shutdown_signal()).await
+}
+
+/// Run the ordinary composition with an explicit embedded-host stop request.
+/// Startup, readiness, generation fences and the existing drain sequence remain
+/// unchanged. Completing the future requests shutdown; it grants no authority.
+pub async fn run_with_shutdown(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
+    shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
 ) -> Result<(), AgentdError> {
+    let compaction_recovery = config.take_compaction_recovery_runtime();
+    if let Some(recovery) = &compaction_recovery {
+        recovery.require_configuration(&config)?;
+    }
     let circuit_task_runtime = config.take_circuit_task_bootstrap()?;
     let sockets = config.take_socket_inputs();
     let production_operations = config.take_production_operations();
@@ -96,6 +113,8 @@ pub async fn run(
     let desktop_objective = config.desktop_objective();
     let native_memory_cell = config.native_memory_cell();
     let native_memory_registration = config.native_memory_registration();
+    #[cfg(target_os = "linux")]
+    let native_memory_process_host = config.native_memory_process_host();
     if native_memory_registration.is_some()
         && (production_writer_host.is_none() || objective_profile_file.is_none())
     {
@@ -151,8 +170,9 @@ pub async fn run(
             "finite Objective requires its original writer/profile without another canonical executor".into(),
         ));
     }
+    let memory_federation_host_profile = config.memory_federation_host_profile();
     let (identity, registry, writer_lock) = config.into_parts();
-    let _writer_lock = writer_lock;
+    let writer_lock = Arc::new(writer_lock);
     let federation_owner_layouts = registry
         .load()?
         .agents
@@ -165,6 +185,12 @@ pub async fn run(
         registry,
         EVENT_CAPACITY,
     )?);
+    state
+        .cognitive_retrieval_mode
+        .set(retrieval_mode)
+        .map_err(|_| {
+            AgentdError::Invalid("cognitive retrieval mode already attached".to_string())
+        })?;
     if let Some((owner, provider)) = circuit_task_runtime.as_ref() {
         state
             .circuit_task
@@ -217,6 +243,11 @@ pub async fn run(
         state.intelligence_invocation.set(provider).map_err(|_| {
             AgentdError::Invalid("intelligence invocation provider already attached".to_string())
         })?;
+    }
+    if let Some(runner) = state.intelligence_product.get() {
+        runner
+            .telemetry()
+            .set_provider_configured(state.intelligence_invocation.get().is_some());
     }
     if let Some(owner) = objective_input_owner {
         owner.require_identity(&identity)?;
@@ -367,12 +398,26 @@ pub async fn run(
         }
         None => None,
     };
+    let compaction_recovery = match compaction_recovery {
+        Some(recovery) => {
+            let writer = production_writer_host.as_ref().ok_or_else(|| {
+                AgentdError::Protocol(
+                    "compaction recovery lost its recovered writer owner".to_string(),
+                )
+            })?;
+            Some(recovery.attach(&identity, Arc::clone(writer))?)
+        }
+        None => None,
+    };
     let cognitive_runtime = attach_federation_after_generation_fence(
         &state,
         cognitive_runtime,
         federation_owner_layouts,
+        memory_federation_host_profile,
     )
     .await?;
+    #[cfg(unix)]
+    cognitive_maintenance::maintain_once(&state, &cognitive_runtime).await?;
     let automation_layout = identity.layout.clone();
     let automation_store = open_automation_store_after_generation_fence(&state, || async move {
         AutomationStore::open(&automation_layout).await
@@ -387,6 +432,9 @@ pub async fn run(
             crate::automation_effect_host::AgentdAutomationEffectHost::open(&identity, &path)?;
         state.refresh_generation()?;
         state.attach_automation_effect_host(Arc::new(host))?;
+    }
+    if let Some(owner) = &compaction_recovery {
+        owner.reconcile_once(state.as_ref()).await?;
     }
     state.mark_runtime_prerequisites_ready()?;
     let cancellation = CancellationToken::new();
@@ -417,6 +465,15 @@ pub async fn run(
                 AgentdError::Protocol("native Memory factory already attached".to_string())
             })?;
     }
+    #[cfg(target_os = "linux")]
+    let native_memory_control = native_memory_process_host
+        .map(|host| {
+            crate::native_memory_host_control::NativeMemoryProcessControl::bind(
+                host,
+                cancellation.clone(),
+            )
+        })
+        .transpose()?;
     let (control, app_server_socket) = match sockets {
         crate::config::AgentdSocketInputs::Bind => (
             AgentdControlServer::bind(
@@ -446,6 +503,10 @@ pub async fn run(
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
     let app_completion = state.app_server_drain_handle();
     let startup: Result<(), AgentdError> = async {
+        #[cfg(target_os = "linux")]
+        if let Some(control) = native_memory_control {
+            tasks.spawn_required("native-memory-current-control", control.run())?;
+        }
         if let Some((owner, _)) = circuit_task_runtime {
             tasks.spawn_required(
                 "circuit-task-owner",
@@ -470,6 +531,16 @@ pub async fn run(
                 run_production_operation_reconciler(host, interval, cancellation.clone()),
             )?;
         }
+        if let Some(owner) = compaction_recovery {
+            tasks.spawn_required(
+                "compaction-metadata-recovery",
+                owner.run(
+                    Arc::clone(&state),
+                    cancellation.clone(),
+                    Arc::clone(&writer_lock),
+                ),
+            )?;
+        }
         tasks.spawn_required("control-server", control.run())?;
         #[cfg(target_os = "linux")]
         if let Some(ui) = notes_ui {
@@ -487,6 +558,17 @@ pub async fn run(
             tasks.spawn_required(
                 "desktop-original-thread-tools",
                 tools.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
+        #[cfg(unix)]
+        if cognitive_runtime.has_federation() {
+            tasks.spawn_required(
+                "cognitive-federation-maintenance",
+                cognitive_maintenance::run(
+                    Arc::clone(&state),
+                    cognitive_runtime.clone(),
+                    cancellation.clone(),
+                ),
             )?;
         }
         let app_identity = identity.clone();
@@ -531,7 +613,11 @@ pub async fn run(
         if let Some(owner) = plasticity_runtime {
             tasks.spawn_required(
                 "plasticity-owner",
-                owner.run(Arc::clone(&state), cancellation.clone()),
+                owner.run(
+                    Arc::clone(&state),
+                    cancellation.clone(),
+                    Arc::clone(&writer_lock),
+                ),
             )?;
         }
         if let Some(owner) = shared_terminal_runtime {
@@ -582,7 +668,7 @@ pub async fn run(
     }
     let outcome = tasks
         .run_until(async move {
-            shutdown_signal().await?;
+            shutdown.await?;
             // Keep control and owner reconciliation alive throughout drain.
             drain_runtime(state).await
         })
@@ -610,10 +696,21 @@ fn require_cognitive_retrieval_context_for_mode(
 ) -> Result<(), AgentdError> {
     match (mode, configured) {
         (CognitiveRetrievalMode::Compatibility, false)
-        | (CognitiveRetrievalMode::HnmfRequired, true) => Ok(()),
+        | (
+            CognitiveRetrievalMode::Shadow
+            | CognitiveRetrievalMode::Canary
+            | CognitiveRetrievalMode::HnmfRequired,
+            true,
+        ) => Ok(()),
         (CognitiveRetrievalMode::Compatibility, true) => Err(AgentdError::Invalid(
             "compatibility retrieval profile forbids an HNMF current context; select HnmfRequired explicitly"
                 .to_string(),
+        )),
+        (CognitiveRetrievalMode::Shadow, false) => Err(AgentdError::Invalid(
+            "shadow retrieval profile requires a current authenticated retrieval context".to_string(),
+        )),
+        (CognitiveRetrievalMode::Canary, false) => Err(AgentdError::Invalid(
+            "canary retrieval profile requires a current authenticated retrieval context".to_string(),
         )),
         (CognitiveRetrievalMode::HnmfRequired, false) => Err(AgentdError::Invalid(
             "HNMF-required retrieval profile requires a current authenticated retrieval context"
@@ -668,12 +765,17 @@ async fn attach_federation_after_generation_fence(
     state: &AgentdState,
     runtime: CognitiveRuntime,
     owner_layouts: Vec<codex_hepta_paths::HeptaAgentLayout>,
+    host_profile: MemoryFederationHostProfile,
 ) -> Result<CognitiveRuntime, AgentdError> {
     if runtime.available_store().is_none() || owner_layouts.is_empty() {
         return Ok(runtime);
     }
     state.refresh_generation()?;
-    let runtime = runtime.with_federation_sources(state.identity().agent_id.clone(), owner_layouts);
+    let runtime = runtime.with_federation_sources_profile(
+        state.identity().agent_id.clone(),
+        owner_layouts,
+        host_profile,
+    );
     // Physical federation reads rediscover current grants. Fence the fleet
     // generation on both sides of composition without freezing a reader set.
     state.refresh_generation()?;
@@ -729,7 +831,12 @@ async fn monitor_runtime(
                 "agentd runtime was fenced by an owner or generation violation".to_string(),
             ));
         }
-        if let Err(error) = state.refresh_generation() {
+        let observation = tokio::select! {
+            biased;
+            () = cancellation.cancelled() => return Ok(()),
+            observation = state.refresh_generation_async() => observation,
+        };
+        if let Err(error) = observation {
             state.mark_fenced();
             return Err(error);
         }

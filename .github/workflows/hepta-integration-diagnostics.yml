@@ -8,13 +8,19 @@ on:
   # aggregate checks. Deep qualifications remain reusable and manually runnable.
   workflow_call:
   workflow_dispatch:
+    inputs:
+      synapse_linux_arm64:
+        description: Run the original native Linux ARM64 Synapse qualification only
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: hepta-integration-diagnostics-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ (github.event_name == 'workflow_dispatch' && inputs.synapse_linux_arm64) && format('hepta-integration-synapse-arm64-{0}', github.ref) || format('hepta-integration-diagnostics-{0}', github.ref) }}
+  cancel-in-progress: ${{ !(github.event_name == 'workflow_dispatch' && inputs.synapse_linux_arm64) }}
 
 env:
   SOURCE_SHA: ${{ github.sha }}
@@ -25,6 +31,7 @@ env:
 
 jobs:
   source-preflight:
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.synapse_linux_arm64) }}
     name: Integration source preflight (not qualification)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -128,6 +135,7 @@ jobs:
           retention-days: 7
 
   merge-diagnostics:
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.synapse_linux_arm64) }}
     name: Integration conflict diagnostics (not qualification)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -155,3 +163,8 @@ jobs:
           path: ${{ runner.temp }}/hepta-integration/
           if-no-files-found: warn
           retention-days: 7
+
+  synapse-linux-arm64:
+    name: Original Synapse native qualification
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.synapse_linux_arm64 }}
+    uses: ./.github/workflows/synapse-linux-arm64.yml

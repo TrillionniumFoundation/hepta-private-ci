@@ -1,5 +1,4 @@
 use std::fs;
-use std::time::Duration;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
@@ -77,9 +76,10 @@ async fn prepared_owner_inputs() -> (
     let temp = TempDir::new().expect("temp");
     let fleet_root = temp.path().join("fleet");
     #[cfg(windows)]
-    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
-        .expect("private fixture fleet root");
-    #[cfg(not(windows))]
+    drop(
+        codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root"),
+    );
     fs::create_dir_all(&fleet_root).expect("fleet root");
     let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
     let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
@@ -235,16 +235,18 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
     let temp = TempDir::new().expect("temp");
     let fleet_root = temp.path().join("fleet");
     #[cfg(windows)]
-    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
-        .expect("private fixture fleet root");
-    #[cfg(not(windows))]
+    drop(
+        codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root"),
+    );
     fs::create_dir_all(&fleet_root).expect("fleet root");
     let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
     let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
     let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000920").expect("owner id");
-    let store = CognitiveStore::open(&fleet.layout().agent(&owner_id))
-        .await
-        .expect("store");
+    let (store, clock) =
+        CognitiveStore::open_new_with_qualification_lease_clock(&fleet.layout().agent(&owner_id))
+            .await
+            .expect("fresh qualification store");
     let current_fence = CompactFence::new(
         /*authority_epoch*/ 7,
         /*owner_epoch*/ 8,
@@ -256,9 +258,10 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
     let other_temp = TempDir::new().expect("other temp");
     let other_root = other_temp.path().join("fleet");
     #[cfg(windows)]
-    let _other_fleet_directory = codex_utils_path::open_private_state_directory(&other_root)
-        .expect("private fixture other fleet root");
-    #[cfg(not(windows))]
+    drop(
+        codex_utils_path::open_private_state_directory(&other_root)
+            .expect("private fixture other fleet root"),
+    );
     fs::create_dir_all(&other_root).expect("other fleet root");
     let other_root = fs::canonicalize(&other_root).expect("canonical other fleet root");
     let other_fleet = HeptaFleetRoot::parse(other_root).expect("other fleet");
@@ -266,12 +269,7 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
         .await
         .expect("other store");
 
-    // Finish both stores before starting the real lease. Reserve five seconds
-    // for lease/executor/intent setup, rounded up to a whole Unix second.
-    // A slower setup must still fail the original successful-intent control.
-    let now = SystemTime::now().duration_since(UNIX_EPOCH).expect("clock");
-    let rounded_up_second = now.as_secs() + if now.subsec_nanos() == 0 { 0 } else { 1 };
-    let expires_at = rounded_up_second + 5;
+    let expires_at = clock.now_unix_seconds().expect("clock") + 1;
     let lease = match store
         .acquire_local_lease_bound(
             "lease:e21-owner",
@@ -304,33 +302,12 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
         Err(HeptaLocalDevelopmentLifecycleOwnerError::StoreBindingMismatch)
     ));
 
-    // Derive the wait from the actual persisted deadline. The monotonic
-    // timeout bounds scheduling delay; only the wall clock proves expiry.
-    let wait_budget = (UNIX_EPOCH + Duration::from_secs(expires_at))
-        .duration_since(SystemTime::now())
-        .unwrap_or_default()
-        + Duration::from_secs(3);
-    tokio::time::timeout(wait_budget, async {
-        loop {
-            if SystemTime::now()
-                .duration_since(UNIX_EPOCH)
-                .expect("clock")
-                .as_secs()
-                >= expires_at
-            {
-                break;
-            }
-            tokio::time::sleep(Duration::from_millis(25)).await;
-        }
-    })
-    .await
-    .expect("test lease did not reach its real expiry");
+    // Advance only after the live lease, executor and wrong-store checks pass.
+    clock
+        .advance_to(expires_at)
+        .expect("advance to lease expiry");
     assert!(
-        SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .expect("clock")
-            .as_secs()
-            >= expires_at,
+        clock.now_unix_seconds().expect("clock") >= expires_at,
         "test lease did not expire"
     );
 
@@ -377,11 +354,7 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
         Err(codex_hepta_memory::LocalLeaseOutboxError::StaleFence(_))
     ));
 
-    let next_expires_at = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .expect("clock")
-        .as_secs()
-        + 3_600;
+    let next_expires_at = clock.now_unix_seconds().expect("clock") + 3_600;
     let next = match store
         .acquire_local_lease_after_head_bound(
             "lease:e21-owner",
@@ -406,9 +379,10 @@ async fn explicit_owner_rejects_unbound_lease_expiry() {
     let temp = TempDir::new().expect("temp");
     let fleet_root = temp.path().join("fleet");
     #[cfg(windows)]
-    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
-        .expect("private fixture fleet root");
-    #[cfg(not(windows))]
+    drop(
+        codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root"),
+    );
     fs::create_dir_all(&fleet_root).expect("fleet root");
     let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
     let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");

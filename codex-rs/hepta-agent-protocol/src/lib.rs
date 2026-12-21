@@ -767,11 +767,56 @@ pub enum AutomationEffectReconcileState {
     ProvenAbsent,
 }
 
+/// Current read-only Chain observation attached to an already-owned effect.
+///
+/// This is not a provider acknowledgement, final-use token, confirmation/finality
+/// certificate, or proof that another peer did not receive the packet.  It exists
+/// so callers can distinguish an irreversible local submit fact from current
+/// active-chain state after a reorganization.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct AutomationEffectChainObservation {
+    pub schema_version: u32,
+    pub block_id: String,
+    pub stored_exact: bool,
+    pub block_height: Option<u64>,
+    pub block_chainwork_hex: Option<String>,
+    pub active_tip: String,
+    pub active_tip_height: u64,
+    pub active_tip_chainwork_hex: String,
+    pub active_chain_member: bool,
+    pub active_depth: Option<u64>,
+    pub active_work_depth_hex: Option<String>,
+    pub active_membership_sql_lookups: Option<u64>,
+    pub active_membership_sql_budget: u64,
+    /// Signed local confirmation policy result. This never represents
+    /// consensus finality, execution authority, or model-install authority.
+    pub confirmation_policy_min_depth: u64,
+    pub confirmation_policy_min_work_depth_hex: String,
+    pub confirmation_policy_satisfied: bool,
+    /// Exact durable provider-effect occurrence whose original wire bytes were
+    /// used for this observation. Older responses may omit this binding.
+    #[serde(default)]
+    pub provider_effect_key: Option<String>,
+    /// SHA-256 of the exact durable provider wire bytes used by packet-status.
+    /// This is an effect binding only; it grants no selection or final-use authority.
+    #[serde(default)]
+    pub payload_sha256: Option<String>,
+    pub owner_generation: u64,
+    pub local_target_only: bool,
+    pub global_absence_authority: bool,
+    pub confirmation_authority: bool,
+    pub finality_authority: bool,
+    pub execution_authority: bool,
+}
+
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct AutomationEffectReconcileSnapshot {
     pub state: AutomationEffectReconcileState,
     pub effect: Option<AutomationEffectSnapshot>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chain: Option<AutomationEffectChainObservation>,
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -1314,6 +1359,8 @@ mod tests {
             },
         })
         .expect("serialize original by-value effect layout");
+        let signed_grant_wire =
+            serde_json::to_value(&signed_grant).expect("serialize effect grant");
         let request = AgentdRequest::automation_execute_effect(
             /*request_id*/ 11,
             /*spawn_generation*/ 3,
@@ -1331,6 +1378,9 @@ mod tests {
             std::mem::size_of::<AgentdMethod>() < 512,
             "control envelope variant must not inline giant signed grants"
         );
+        let method_wire = serde_json::to_value(&request.method).expect("serialize effect method");
+        assert_eq!(method_wire["type"], "automation_execute_effect");
+        assert_eq!(method_wire["signed_grant"], signed_grant_wire);
         assert!(bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
             serde_json::from_slice::<AgentdRequest>(&bytes).expect("parse effect request"),
@@ -1348,6 +1398,7 @@ mod tests {
             AgentdPayload::AutomationEffectReconcile(AutomationEffectReconcileSnapshot {
                 state: AutomationEffectReconcileState::Indeterminate,
                 effect: None,
+                chain: None,
             });
         let response_bytes = serde_json::to_vec(&response).expect("serialize effect response");
         assert_eq!(
@@ -1363,6 +1414,7 @@ mod tests {
         let expected = AutomationEffectReconcileSnapshot {
             state: AutomationEffectReconcileState::Indeterminate,
             effect: None,
+            chain: None,
         };
         assert_eq!(
             serde_json::from_str::<AutomationEffectReconcileSnapshot>(wire)
@@ -1370,13 +1422,52 @@ mod tests {
             expected,
         );
 
-        let with_chain = r#"{"state":"indeterminate","effect":null,"chain":null}"#;
+        let with_chain = r#"{"state":"indeterminate","effect":null,"unsupported_chain":null}"#;
         let error = serde_json::from_str::<AutomationEffectReconcileSnapshot>(with_chain)
             .expect_err("an unsupported chain field must not be silently ignored");
         assert!(
-            error.to_string().contains("unknown field `chain`"),
+            error
+                .to_string()
+                .contains("unknown field `unsupported_chain`"),
             "{error}"
         );
+    }
+
+    #[test]
+    fn effect_reconcile_supports_typed_optional_chain_and_rejects_unknown_fields() {
+        let wire = r#"{"state":"indeterminate","effect":null}"#;
+        let expected = AutomationEffectReconcileSnapshot {
+            state: AutomationEffectReconcileState::Indeterminate,
+            effect: None,
+            chain: None,
+        };
+        assert_eq!(
+            serde_json::from_str::<AutomationEffectReconcileSnapshot>(wire)
+                .expect("parse the current reconcile snapshot"),
+            expected,
+        );
+        assert_eq!(
+            serde_json::to_string(&expected).expect("serialize legacy shape"),
+            wire
+        );
+
+        let with_chain = r#"{"state":"indeterminate","effect":null,"chain":null}"#;
+        assert_eq!(
+            serde_json::from_str::<AutomationEffectReconcileSnapshot>(with_chain)
+                .expect("parse an explicitly absent optional observation"),
+            expected,
+        );
+        let unknown = r#"{"state":"indeterminate","effect":null,"unsupported_chain":null}"#;
+        let error = serde_json::from_str::<AutomationEffectReconcileSnapshot>(unknown)
+            .expect_err("unknown fields must not be silently ignored");
+        assert!(
+            error
+                .to_string()
+                .contains("unknown field `unsupported_chain`"),
+            "{error}"
+        );
+        let malformed = r#"{"state":"indeterminate","effect":null,"chain":{}}"#;
+        assert!(serde_json::from_str::<AutomationEffectReconcileSnapshot>(malformed).is_err());
     }
 
     #[test]
@@ -1543,3 +1634,7 @@ mod tests {
 #[cfg(test)]
 #[path = "objective_tests.rs"]
 mod objective_tests;
+
+#[cfg(test)]
+#[path = "automation_effect_chain_tests.rs"]
+mod automation_effect_chain_tests;

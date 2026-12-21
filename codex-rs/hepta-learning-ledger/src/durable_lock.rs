@@ -56,6 +56,33 @@ impl LockedFile {
         read
     }
 
+    #[cfg(feature = "qualification-state-observation")]
+    pub(crate) fn bytes_for_qualification(&mut self) -> std::io::Result<Vec<u8>> {
+        use std::io::Read;
+        use std::io::Seek;
+        use std::io::SeekFrom;
+
+        const MAX_QUALIFICATION_BYTES: u64 = 8 * 1024 * 1024;
+        let offset = self.0.stream_position()?;
+        let result = (|| {
+            self.0.seek(SeekFrom::Start(0))?;
+            let mut bytes = Vec::new();
+            (&mut self.0)
+                .take(MAX_QUALIFICATION_BYTES + 1)
+                .read_to_end(&mut bytes)?;
+            if bytes.len() as u64 > MAX_QUALIFICATION_BYTES {
+                return Err(std::io::Error::new(
+                    std::io::ErrorKind::InvalidData,
+                    "qualification observation exceeds its byte limit",
+                ));
+            }
+            Ok(bytes)
+        })();
+        // Attempt restoration even if seeking or reading the snapshot failed.
+        self.0.seek(SeekFrom::Start(offset))?;
+        result
+    }
+
     #[cfg(test)]
     pub(crate) fn bytes_for_test(&mut self) -> std::io::Result<Vec<u8>> {
         use std::io::Read;

@@ -268,7 +268,9 @@ pub(crate) fn residual(h: &[f64], b: &[f64], theta: &[f64]) -> f64 {
         .map(|(value, expected)| (value - expected).abs())
         .fold(0.0, f64::max);
     let norm = h
-        .chunks_exact(P)
+        .as_chunks::<P>()
+        .0
+        .iter()
         .map(|row| row.iter().map(|value| value.abs()).sum::<f64>())
         .fold(0.0, f64::max);
     let largest = theta.iter().map(|value| value.abs()).fold(0.0, f64::max);

@@ -327,6 +327,15 @@ fn objective_payload(
     Ok(bytes)
 }
 
+#[cfg(all(test, target_os = "linux"))]
+pub(crate) fn objective_payload_for_test(
+    identity: &AgentdIdentity,
+    body: &AuthBusObjectiveBody,
+    current_generation: u64,
+) -> Result<Vec<u8>, AgentdError> {
+    objective_payload(identity, body, current_generation)
+}
+
 /// Build the exact preimage claims used by original Objective admission.
 /// This validates the structured body and binds the original owner/route; it
 /// neither signs, admits, advances replay state nor grants effect authority.

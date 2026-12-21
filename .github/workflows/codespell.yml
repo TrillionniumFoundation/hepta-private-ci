@@ -19,6 +19,20 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+      - name: Set up Python for Codespell
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.13"
+      - name: Install Codespell
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/codespell-venv"
+          cat > "$RUNNER_TEMP/codespell-requirements.txt" <<'REQUIREMENTS'
+          codespell[toml]==2.4.1 --hash=sha256:3dadafa67df7e4a3dbf51e0d7315061b80d265f9552ebd699b3dd6834b47e425
+          REQUIREMENTS
+          "$RUNNER_TEMP/codespell-venv/bin/python" -m pip install \
+            --disable-pip-version-check --only-binary=:all: \
+            --require-hashes -r "$RUNNER_TEMP/codespell-requirements.txt"
       - name: Annotate locations with typos
         uses: codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42 # v1.1.0
       - name: Verify the encoded V6 numerical fixture
@@ -27,11 +41,13 @@ jobs:
           cfcf1683ec971411a7918f85ad582ac4d8444ad05ec9b892d2989b0462c61798  codex-rs/hepta-neuron/tests/fixtures/associative-memory/procedure.v6.json
           SHA256
       - name: Codespell
-        uses: codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579 # v2.2
-        with:
-          ignore_words_file: .codespellignore
-          # These exact V6 objects contain compressed bytes or hash-bound numerical payloads.
-          skip: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704,./codex-rs/hepta-neuron/tests/fixtures/associative-memory/procedure.v6.json
+        shell: bash
+        env:
+          # Exact compressed archives and hash-bound fixture payloads are binary evidence.
+          CODESPELL_SKIP: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704,./qualification/rust_consolidation_20261209/context_lease_validation/complete-evidence.tar.gz.b64,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00003.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00004.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00005.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00008.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00019.bin,./codex-rs/hepta-neuron/tests/fixtures/associative-memory/procedure.v6.json
+        run: |
+          "$RUNNER_TEMP/codespell-venv/bin/codespell" --count \
+            --ignore-words .codespellignore --skip "$CODESPELL_SKIP"
 
       - name: Check for a clean worktree
         if: always() && !cancelled()

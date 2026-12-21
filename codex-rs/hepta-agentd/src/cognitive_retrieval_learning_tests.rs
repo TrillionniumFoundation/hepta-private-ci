@@ -151,7 +151,7 @@ fn observation(label: &str) -> RetrievalAssignmentObservationV1 {
     value
 }
 
-fn open_directory_for_sync(path: &std::path::Path) -> std::io::Result<File> {
+pub(super) fn open_directory_for_sync(path: &std::path::Path) -> std::io::Result<File> {
     #[cfg(windows)]
     {
         use std::os::windows::fs::OpenOptionsExt;
@@ -173,7 +173,7 @@ fn open_directory_for_sync(path: &std::path::Path) -> std::io::Result<File> {
     }
 }
 
-fn sink() -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
+pub(crate) fn sink() -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
     let temp = tempfile::tempdir().expect("temp");
     let binding = digest("agentd-retrieval-learning");
     let ledger_path = temp.path().join("learning.ledger");
@@ -366,4 +366,18 @@ fn indexed_historical_identity_does_not_accept_changed_assignment() {
     let writer = sink.writer.lock().expect("lock");
     assert_eq!(writer.witness_frontier().expect("frontier"), before);
     assert_eq!(writer.snapshot().expect("snapshot").records().len(), 2);
+}
+
+// Used by the legacy-format coexistence regression. Read the actual writer
+// snapshot; no fixture callback stands in for a durable ledger append.
+pub(crate) fn only_assignment(
+    sink: &CognitiveRetrievalLearningSink,
+) -> codex_hepta_learning_ledger::RetrievalAssignmentFact {
+    let writer = sink.writer.lock().expect("writer lock");
+    let snapshot = writer.snapshot().expect("durable snapshot");
+    pretty_assertions::assert_eq!(snapshot.records().len(), 1);
+    let LedgerEvent::RetrievalAssignment(assignment) = &snapshot.records()[0].event else {
+        panic!("expected one actual retrieval assignment");
+    };
+    assignment.clone()
 }

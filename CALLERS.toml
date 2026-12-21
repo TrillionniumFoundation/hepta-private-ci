@@ -19,6 +19,7 @@ required_boundary_ids = [
   "provider_effect_coordinator",
   "http_provider_effect_adapter",
   "final_use_open_state",
+  "final_use_open_state_with_issuer_keys",
   "final_use_claim",
   "final_use_claim_raw",
   "final_use_controlled_open",
@@ -101,8 +102,8 @@ id = "agentd_production_writer_host"
 symbol = "AgentdProductionWriterHost::open"
 definition_path = "codex-rs/hepta-agentd/src/production_writer_host.rs"
 definition_markers = ["pub struct AgentdProductionWriterHost", "pub async fn open", "CognitiveRecoveryRequirement"]
-product_callers = []
-caller_markers = []
+product_callers = ["codex-rs/hepta-agentd/src/native_memory_host_bootstrap.rs"]
+caller_markers = ["AgentdProductionWriterHost::open", "CognitiveRecoveryRequirement::ExactCurrentCut(&anchor)", "source.lease_id.clone()", "source.lease_generation"]
 
 [[boundary]]
 id = "agentd_production_operation_runtime"
@@ -159,7 +160,7 @@ id = "final_use_open_state"
 symbol = "FinalUseAuthority::open_state_dir"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn open_state_dir(", "pub fn open_state_dir_with_issuer_keys(", "InvalidTrust", "Store::open"]
-product_callers = ["codex-rs/hepta-agentd/src/automation_effect_host.rs", "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs", "codex-rs/hepta-contracts/src/final_use_control.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/automation_effect_host.rs", "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs", "codex-rs/hepta-contracts/src/final_use_control.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-agentd/src/automation_effect_host_pon_config.rs"]
 caller_markers = ["FinalUseAuthority", "verifying_key"]
 
 [[boundary]]
@@ -176,7 +177,7 @@ symbol = "FinalUseAuthority::claim"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
 definition_markers = ["pub fn claim(", "ControlRequired", "verify_exact_grant", "candidate.key.verify(&input, &signed.signature)", "claim_verified", "used_nonces"]
-product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs"]
+product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs", "codex-rs/hepta-memory/src/production_cognitive_entry.rs"]
 caller_markers = ["authority", "binding"]
 
 [[boundary]]
@@ -287,8 +288,8 @@ id = "final_use_revocation_feed_trust"
 symbol = "FinalUseRevocationFeedVerifier::new"
 definition_path = "codex-rs/hepta-contracts/src/final_use_control.rs"
 definition_markers = ["impl FinalUseRevocationFeedVerifier", "pub fn new(", "InvalidTrust"]
-product_callers = ["codex-rs/hepta-matrixd/src/final_use.rs"]
-caller_markers = ["FinalUseRevocationFeedVerifier::new", "revocation_distributor_id", "revocation_verifying_key"]
+product_callers = ["codex-rs/hepta-matrixd/src/final_use.rs", "codex-rs/hepta-agentd/src/native_memory_host_bootstrap.rs"]
+caller_markers = ["FinalUseRevocationFeedVerifier::new"]
 
 [[boundary]]
 id = "final_use_revocation_feed_open_authority"
@@ -615,7 +616,7 @@ symbol = "FinalUseAuthority::with_verified_use_async"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub async fn with_verified_use_async", "DispatchInProgress", "active_dispatches"]
-product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-memory/src/production_writer.rs"]
+product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-memory/src/production_cognitive_entry.rs"]
 caller_markers = ["with_verified_use_async"]
 
 
@@ -866,3 +867,35 @@ required = [
   "self.unavailable = false;",
 ]
 forbidden = []
+
+[[boundary]]
+id = "final_use_open_state_with_issuer_keys"
+symbol = "FinalUseAuthority::open_state_dir_with_issuer_keys"
+definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
+definition_markers = ["pub fn open_state_dir_with_issuer_keys(", "pin_issuer_keys(issuer_keys)?", "Store::open_key_ring_exact", "frontier_store.load(&signer_id)", "AntiRollbackViolation"]
+product_callers = ["codex-rs/hepta-agentd/src/production_authority.rs"]
+caller_markers = ["AgentdFinalUseHostInputs", "self.issuer_keys", "self.revocations", "self.clock", "self.frontier_store"]
+
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/native_memory_host_bootstrap.rs"
+required = ["config.native_memory_registration().is_some()", "config.production_writer_host().is_some()", "ProcessSourceVerifier", "verifier.current()", "CognitiveRecoveryRequirement::ExactCurrentCut(&anchor)", "source.lease_id.clone()", "source.lease_generation", "feed_key.is_weak()", "signed_feed.update.distributor_id != n.feed_distributor_id", "now < signed_feed.update.issued_at_unix_ms", "now >= signed_feed.update.expires_at_unix_ms", ".verify_strict(", "ndu_authority.revocation_head()", "with_current_reads(", "FinalUseRevocationFeedVerifier::new(n.feed_distributor_id.clone(), n.feed_verifying_key)", "ndu.apply_read_revocation_update(&signed_feed)"]
+forbidden = ["AllowVerifier", "permit_all"]
+
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/production_protected_host.rs"
+required = ["pub async fn open_with_protected_recovery", "receipt.head.writer_binding != binding", "receipt.head.phase != CognitiveCheckpointPhase::Current", ".verify_sender_process_binding(", "CognitiveRecoveryRequirement::ExactCurrentCut(&receipt.head.last_current)", ".bind_protected_checkpoint(", "Self::from_recovered_store("]
+forbidden = ["AllowVerifier", "permit_all", "CognitiveStore::open("]
+
+
+[[protected_file]]
+path = "codex-rs/hepta-matrixd/src/final_use.rs"
+required = ["FinalUseRevocationFeedVerifier::new", "revocation_distributor_id", "revocation_verifying_key"]
+forbidden = []
+
+
+[[protected_file]]
+path = "codex-rs/hepta-memory/src/production_cognitive_entry.rs"
+required = ["BoundCognitiveDispatch", ".require_compatible(", "CognitiveSourceWriteTransaction::begin(&self.store)", "operation_claims::require_entered_transaction(", ".require_dispatch_entry_transaction(", "FinalUseAuthority::claim(authority, signed, binding)", "FinalUseAuthority::with_verified_use_async(", "self.effect_entry_live_check(entered)", ".settle(result.commit)", "pending.take()", ".settle(false)"]
+forbidden = ["AllowVerifier", "permit_all", "FinalUseAuthority::open_state_dir"]

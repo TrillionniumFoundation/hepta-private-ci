@@ -578,6 +578,20 @@ async fn exec_windows_sandbox(
     use codex_windows_sandbox::run_windows_sandbox_capture_for_permission_profile_elevated;
     use codex_windows_sandbox::run_windows_sandbox_capture_with_filesystem_overrides;
 
+    match params.windows_sandbox_level {
+        codex_protocol::config_types::WindowsSandboxLevel::RestrictedToken => {
+            return Err(CodexErr::Io(io::Error::other(
+                codex_windows_sandbox::LegacyWindowsSandboxIsolationUnavailable,
+            )));
+        }
+        codex_protocol::config_types::WindowsSandboxLevel::Elevated => {}
+        codex_protocol::config_types::WindowsSandboxLevel::Disabled => {
+            return Err(CodexErr::Io(io::Error::other(
+                "disabled Windows sandbox level cannot launch a sandbox capture",
+            )));
+        }
+    }
+
     let ExecParams {
         command,
         cwd,
@@ -1180,3 +1194,7 @@ fn synthetic_exit_status_for_code(code: i32) -> ExitStatus {
 #[cfg(test)]
 #[path = "exec_tests.rs"]
 mod tests;
+
+#[cfg(all(test, target_os = "windows"))]
+#[path = "exec_windows_legacy_admission_tests.rs"]
+mod windows_legacy_admission_tests;

@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "86b3f716a8158085e982f88b02a9b949c3b18541",
-    "tree": "5999d012c9092f1408b1dbf7623101549fba8a77"
+    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "cognitive.store",
@@ -33,7 +33,8 @@
       "sourcePathExists": true,
       "designOperation": "append_event_append_correction_forget_open_snapshot",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "e9ec79e983aa4a125536f688e480293c8b7d3131"
     },
     {
       "operation": "durable_owner",
@@ -53,7 +54,8 @@
           "symbol": "hepta-memory::CognitiveStore",
           "path": "codex-rs/hepta-memory/src/cognitive_store.rs"
         }
-      ]
+      ],
+      "sourceBlob": "f558bd3043c1782965a50d218e7e51400fa57a9a"
     },
     {
       "operation": "lane_c_snapshot",
@@ -67,7 +69,8 @@
       "sourcePathExists": true,
       "designOperation": "open_snapshot",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "af66a5195f8a65635abe6c2abaf7b8e265bb6e9d"
     },
     {
       "operation": "writable_recovery",
@@ -82,7 +85,8 @@
       "sourcePathExists": true,
       "designOperation": "open_with_recovery",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "658890b17b5275f4a3dda670e5fbf8185d4cbcaf"
     },
     {
       "operation": "product_writer_host",
@@ -109,7 +113,8 @@
           "symbol": "cognitive.store::ProductionCognitiveMutationCapability",
           "path": "codex-rs/hepta-memory/src/production_writer.rs"
         }
-      ]
+      ],
+      "sourceBlob": "4f064498466957f74bd7ad421a57da76adb2b076"
     },
     {
       "operation": "production_mutation_capability",
@@ -130,7 +135,8 @@
           "symbol": "hepta-memory::CognitiveStore",
           "path": "codex-rs/hepta-memory/src/cognitive_store.rs"
         }
-      ]
+      ],
+      "sourceBlob": "e79216e0588cf50192d0ca63a6cfb855508c0b8e"
     },
     {
       "operation": "canonical_memory_event_shadow",
@@ -149,7 +155,8 @@
           "symbol": "AdmittedCognitiveStoreV2::append_admitted",
           "path": "codex-rs/hepta-cognitive-store/src/v2.rs"
         }
-      ]
+      ],
+      "sourceBlob": "e9ec79e983aa4a125536f688e480293c8b7d3131"
     },
     {
       "operation": "canonical_durable_memory_event_binding",
@@ -168,7 +175,8 @@
           "symbol": "ProductionCognitiveMutationReceiptV1",
           "path": "codex-rs/hepta-memory/src/production_writer.rs"
         }
-      ]
+      ],
+      "sourceBlob": "e9ec79e983aa4a125536f688e480293c8b7d3131"
     },
     {
       "operation": "grant_shared_experience",
@@ -182,7 +190,8 @@
       ],
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "635c8f30e9d098ade107318489c876aa78856ab9"
     },
     {
       "operation": "read_shared_experience",
@@ -196,7 +205,8 @@
       ],
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "635c8f30e9d098ade107318489c876aa78856ab9"
     },
     {
       "operation": "revalidate_shared_experience",
@@ -210,7 +220,8 @@
       ],
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "635c8f30e9d098ade107318489c876aa78856ab9"
     },
     {
       "operation": "revoke_shared_experience",
@@ -224,7 +235,8 @@
       ],
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "635c8f30e9d098ade107318489c876aa78856ab9"
     }
   ],
   "repositoryControlledGaps": [
@@ -289,27 +301,27 @@
   "sourceObjects": [
     {
       "path": "codex-rs/ext/hepta-memory/src/cognitive/tools_tests.rs",
-      "object": "dbb1c10b6f93cc498eeb8e62dca1f78447e2a7fc"
+      "object": "5c5800c61ef1a463b9b89b0ad68acea8ebc47275"
     },
     {
       "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
-      "object": "a63e2d2e28b7ef83964e1db27b8c446716d0650a"
+      "object": "4f064498466957f74bd7ad421a57da76adb2b076"
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime.rs",
-      "object": "ba85a3995a8567b925b5229c92a0a30ae1b0e115"
+      "object": "0f3281dffd3f4ae29957d9583c02bb612a3293e8"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
-      "object": "21ca7c5a5b1bde0bc1499403c2f1f015f95b1b3d"
+      "object": "f083acbfe4ac3d988849624c0aeddb28cf3ef711"
     },
     {
       "path": "codex-rs/hepta-cognitive-store",
-      "object": "b20242e90128ff431a588d9f3514b4b50a8370a9"
+      "object": "96c797d2d2183e18ada87c961101e5a507a92d45"
     },
     {
       "path": "codex-rs/hepta-cognitive-store/src/durable.rs",
-      "object": "6ace80385bed98c5306a00b63898214887e435bb"
+      "object": "f558bd3043c1782965a50d218e7e51400fa57a9a"
     },
     {
       "path": "codex-rs/hepta-cognitive-store/src/v2.rs",
@@ -317,23 +329,23 @@
     },
     {
       "path": "codex-rs/hepta-cognitive-store/src/v2_tests.rs",
-      "object": "495aae1560a249ef6793dfe7b106cba557777fe1"
+      "object": "d5c8aa47d3c9dfb86b9022ba786ae7b09cdea5c8"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
-      "object": "7a94149b979d20fa69e92a602f930d60f40ad5a6"
+      "object": "d453acc5eeafb103d850ceb51382f39cf4181625"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
-      "object": "92102616282eda83c39bc07cad2ce22e5fbf0364"
+      "object": "658890b17b5275f4a3dda670e5fbf8185d4cbcaf"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
-      "object": "a30680fd0a054e877e2f182ab18c95ed8e12b0dd"
+      "object": "fde4928c98062b592a93807e6b147b3a9605e3e5"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
-      "object": "c085d0031bc468de8acdfd3c420ffd6e0a5c48f4"
+      "object": "c10a83d37a3a8af9a5f233d3ef5f87aa8ae6d1c6"
     },
     {
       "path": "codex-rs/hepta-memory/src/lane_c_snapshot.rs",
@@ -341,19 +353,19 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/lane_c_snapshot_tests.rs",
-      "object": "3910dc532fddf13fbd78cc8aeeda8411a53bf917"
+      "object": "68f023de83eb31c8f32e5e84094d0b7797229920"
     },
     {
       "path": "codex-rs/hepta-memory/src/production_writer.rs",
-      "object": "de332a0acfe4a3d0be0f9dfe9dd795f726b64f13"
+      "object": "e79216e0588cf50192d0ca63a6cfb855508c0b8e"
     },
     {
       "path": "codex-rs/hepta-memory/src/shared_experience.rs",
-      "object": "8d30cdf47f2b6ba3da4c707705f01526221e8521"
+      "object": "635c8f30e9d098ade107318489c876aa78856ab9"
     },
     {
       "path": "codex-rs/hepta-memory/src/shared_experience_tests.rs",
-      "object": "49de0160a957f39fc30542911ccae2901d70fbe6"
+      "object": "301fd1e8f94d29f8cf661cd192be4c737f85fd5b"
     },
     {
       "path": "codex-rs/state/src/sqlite_recovery_tests.rs",
@@ -361,7 +373,36 @@
     },
     {
       "path": "docs/modules/cognitive.store/TECHNICAL.md",
-      "object": "df2b85789980b950511d8d7ac3ff56403095fe79"
+      "object": "6a824dfac9179db68bf0fdfc6a870955fe415053"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "4433bcef845fd4dbc649aada0ba3a3a0150fa37f",
+    "tree": "d68e9c81003b4cb2a66e668603376839d4c19c80"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/ext/hepta-memory/src/cognitive/tools_tests.rs",
+    "codex-rs/hepta-agentd/src/production_writer_host.rs",
+    "codex-rs/hepta-agentd/src/runtime.rs",
+    "codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
+    "codex-rs/hepta-cognitive-store",
+    "codex-rs/hepta-cognitive-store/src/durable.rs",
+    "codex-rs/hepta-cognitive-store/src/v2.rs",
+    "codex-rs/hepta-cognitive-store/src/v2_tests.rs",
+    "codex-rs/hepta-memory/src/cognitive_store.rs",
+    "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+    "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+    "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+    "codex-rs/hepta-memory/src/lane_c_snapshot.rs",
+    "codex-rs/hepta-memory/src/lane_c_snapshot_tests.rs",
+    "codex-rs/hepta-memory/src/production_writer.rs",
+    "codex-rs/hepta-memory/src/shared_experience.rs",
+    "codex-rs/hepta-memory/src/shared_experience_tests.rs",
+    "codex-rs/state/src/sqlite_recovery_tests.rs",
+    "docs/modules/cognitive.store/TECHNICAL.md"
   ]
 }
