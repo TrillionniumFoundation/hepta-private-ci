@@ -10,6 +10,8 @@ import consumer_qualification as qualification
 import qualification_transport as transport
 
 import app_server_test_support as app_support
+import core_test_support as core_support
+import core_runtime_workspace as core_workspace
 import agentd_fixture_policy as agentd
 import agentd_test_support
 import crash_fixture_policy as fixtures
@@ -17,6 +19,8 @@ import exec_server_version_support as exec_support
 import native_elf_shared_backend as shared
 
 MODES = ("default", "native")
+CORE_RUNTIME_SUFFIXES = ("-runtime-source-copy", "-runtime-binaries-metadata",
+                        "-runtime-cargo-metadata", "-runtime-compiled-custody", "-runtime-posthash")
 BASE_ABI = ("responses_dispatch", "responses_stream_state", "responses_websocket_state", "request_retry")
 
 
@@ -122,6 +126,10 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
                                "-support-admission", "-support-posthash")]
                 if package == fixtures.app_server_fixture_policy.PACKAGE:
                     names.append(prefix + "-zsh-fixture")
+                if package == core_support.PACKAGE:
+                    if not complete_consumers:
+                        names.append(prefix + "-compiled-custody")
+                    names += [prefix + suffix for suffix in (*core_support.STAGE_SUFFIXES, *CORE_RUNTIME_SUFFIXES)]
     if "native" in modes and agentd.PACKAGE in packages:
         names += ["native-agentd-codex" + suffix for suffix in
                   ("-rustc-sysroot", "-policy-configuration", "-policy-defining-crate-refresh",
@@ -144,11 +152,15 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
             for package in qualification.supporting_packages(data["owners"]):
                 name = "default-" + package + "-complete-support"
                 names.append(name + "-compiled-custody")
+                if package == core_support.PACKAGE:
+                    names += [name + suffix for suffix in (*core_support.STAGE_SUFFIXES, *CORE_RUNTIME_SUFFIXES)]
                 cases[name] = {"package": package, "mode": "default", "complete_support": True}
         if "native" in modes:
             for package in qualification.supporting_native_packages(data["owners"]):
                 name = "native-" + package + "-complete-support"
                 names.append(name + "-compiled-custody")
+                if package == core_support.PACKAGE:
+                    names += [name + suffix for suffix in (*core_support.STAGE_SUFFIXES, *CORE_RUNTIME_SUFFIXES)]
                 cases[name] = {"package": package, "mode": "native", "complete_support": True}
         for selected in modes:
             for package in packages:
@@ -209,6 +221,29 @@ def replay_exec_inventory(path, receipt, original=None):
     return {**selected, "record": receipt["record"]}
 
 
+def replay_core_custody(root, summary, stage):
+    """Recheck ordinary-mode retained files before the original bundle replay."""
+    result = stage["result"]
+    bundle = result["preserved"]
+    records = [result["configuration"],
+               *[item["preserved"] for item in
+                 (*bundle["executables"], *bundle["non_test_binaries"])]]
+    entries = {}
+    for original in records:
+        relative = transport.relative(summary, original["path"])
+        path = root / relative
+        require(path.is_file() and not path.is_symlink()
+                and path.resolve(strict=True).is_relative_to(root.resolve(strict=True)),
+                "ordinary Core retained file is missing or outside its evidence root")
+        actual = qualification.C.identity(path)
+        require({**actual, "path": original["path"]} == original,
+                "ordinary Core retained file bytes or mode changed: " + relative)
+        require(relative not in entries or entries[relative] == original,
+                "ordinary Core retained identities disagree")
+        entries[relative] = original
+    return transport.replay_bundle(root, summary, entries, stage)
+
+
 def check_evidence(repo, root, summary):
     """Re-admit downloaded XML, compiled selections and positive ABI reports."""
     import validate
@@ -267,9 +302,10 @@ def check_evidence(repo, root, summary):
                     stages[name + "-support-posthash"]["result"],
                     root / "logs" / (name + "-support-build.stdout"))
                 agentd_results[mode][owner["profile"]] = result
-        if complete and not owner.get("complete_support"):
+        if (complete or package == core_support.PACKAGE) and not owner.get("complete_support"):
             custody_name = (prefix if package == exec_support.PACKAGE else name) + "-compiled-custody"
-            raw, ids = transport.replay_bundle(root, summary, transported, stages[custody_name])
+            raw, ids = (transport.replay_bundle(root, summary, transported, stages[custody_name])
+                        if complete else replay_core_custody(root, summary, stages[custody_name]))
             chosen = (selected["selected"] if package == exec_support.PACKAGE else
                       selected["selected_test_ids"] if selected is not None else ids)
             qualification.C.exact_junit(xml, chosen)
@@ -287,6 +323,17 @@ def check_evidence(repo, root, summary):
             app_support.replay_runtime(root, prefix, selected,
                                        stages[prefix + "-support-build"]["result"],
                                        stages[prefix + "-support-posthash"]["result"])
+        if package == core_support.PACKAGE:
+            current_stage = stages[name + "-runtime-compiled-custody"]
+            core_workspace.replay_runtime(root, name, current_stage,
+                                          stages[name + "-runtime-posthash"])
+            current = current_stage["result"]
+            selected_core = {"inventory": current["inventory"]["path"],
+                             "inventory_sha256": current["inventory"]["sha256"],
+                             "selected_test_ids": current["compiled_test_ids"]}
+            core_support.replay_runtime(root, name, selected_core,
+                                        stages[name + "-support-build"]["result"],
+                                        stages[name + "-support-posthash"]["result"])
         if package == fixtures.artifact_fixture_policy.PACKAGE:
             current = {key: (row["bytes"], row["sha256"])
                        for key, row in result["fixture_reports"].items()}

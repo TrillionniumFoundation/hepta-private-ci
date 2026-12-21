@@ -32,6 +32,8 @@ import agentd_fixture_policy
 import agentd_test_support
 import app_server_fixture_policy
 import app_server_test_support
+import core_test_support
+import core_runtime_workspace as core_workspace
 import artifact_fixture_policy
 import exec_server_version_support
 from consumer_manifest import select_consumers
@@ -466,11 +468,14 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
             env = environment_holder
         support_module = None
         support_state = None
+        runtime_state, runtime_dependencies = None, ()
         support_dependencies = ()
         if owner["package"] == supervisor_fixture_policy.PACKAGE:
             support_module = supervisor_test_support
         elif owner["package"] == app_server_fixture_policy.PACKAGE:
             support_module = app_server_test_support
+        elif owner["package"] == core_test_support.PACKAGE:
+            support_module = core_test_support
         if support_module is not None:
             env, deps, support_state = support_module.prepare_support(
                 run, repo, native, owner_config, env, deps)
@@ -482,7 +487,7 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
             admitted = run.stage(name + "-configuration-admission", depends=deps,
                 check=lambda _: memory_fixture_policy.admit_configuration(owner_config, owner_config_sha256))
             deps += (admitted,)
-        if support_state is not None:
+        if support_state is not None and support_module is not core_test_support:
             def support_admission(_):
                 if support_module is app_server_test_support:
                     require(selection is not None and selection["status"] == "passed",
@@ -493,7 +498,8 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
             admitted = run.stage(name + "-support-admission", depends=deps, check=support_admission)
             deps += (admitted,)
         retained = None
-        if complete:
+        current_custody = complete or support_module is core_test_support
+        if current_custody:
             retained = qualification.capture_stage(run, repo, owner["package"], native, owner_config,
                 env, deps, name)
             deps += (retained,)
@@ -505,6 +511,18 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
                 original_protocols = run.stage(name + "-original-parent-protocols", depends=deps,
                     check=lambda _: qualification.artifact_original_admission(repo, retained, selection["result"]))
                 deps += (original_protocols,)
+        original_retained = retained
+        if support_module is core_test_support:
+            # Keep original custody, then bind the equally complete remapped
+            # inventory before Nextest installs per-test helper variables.
+            if retained is not None:
+                runtime_state, runtime_dependencies, retained = core_workspace.prepare_runtime(
+                    run, repo, native, owner_config, env, support_dependencies, retained, name)
+                deps = runtime_dependencies
+            bound = run.stage(name + "-support-admission", depends=deps,
+                check=lambda _: core_test_support.admit_runtime(
+                    repo, owner_config, env, support_state, retained, run.output, name, run=run))
+            deps += (bound,)
         # Preserve an earlier manual/cached run before requiring a fresh receipt.
         if junit.exists():
             shutil.copyfile(junit, run.output / "reports" / f"{name}-previous.xml")
@@ -517,17 +535,20 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
             if cli is not None:
                 admit_codex_cli(cli["result"], native)
             exact = (qualification.verify_execution(retained, saved,
-                selection["result"]["selected_test_ids"] if selection is not None else None)
-                if complete else None)
+                selection["result"]["selected_test_ids"] if selection is not None else None,
+                original_stage=original_retained if runtime_state is not None else None)
+                if current_custody else None)
             actual = junit_result(saved, Path(item["stderr"]),
                                   selection["result"] if selection is not None else None)
-            if complete:
+            if current_custody:
                 actual["exact_execution"] = exact
                 if owner["package"] == artifact_fixture_policy.PACKAGE:
                     actual["original_parent_protocols"] = qualification.artifact_original_execution(
                         repo, retained, selection["result"], saved, item["stderr"])
             return actual
         command = owner_command(owner["package"], native, owner_config)
+        if runtime_state is not None and runtime_state.get("ready") is True:
+            command = core_workspace.execution_command(command, runtime_state)
         if complete and owner["package"] == "codex-hepta-infer-worker-host":
             command.extend(["--test-threads", "2"])
         run.stage(name, command, cwd=repo / "codex-rs",
@@ -537,7 +558,12 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
             run.stage(name + "-support-posthash", depends=support_dependencies,
                 check=lambda _: support_module.recheck(
                     repo, owner_config, env, support_state,
-                    **({"completed": True} if support_module is app_server_test_support else {})))
+                    **({"completed": True, "run": run} if support_module is core_test_support else
+                       {"completed": True} if support_module is app_server_test_support else {})))
+        if runtime_state is not None:
+            run.stage(name + "-runtime-posthash", depends=runtime_dependencies,
+                check=lambda _: core_workspace.recheck(
+                    runtime_state, run=run, label=name, completed=True))
 
 
 

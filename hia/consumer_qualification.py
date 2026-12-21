@@ -16,6 +16,8 @@ import qualification_required_agentd as REQUIRED
 import qualification_custody as C
 import same_domain_obligations as SD
 import crash_fixture_policy as fixtures
+import core_test_support as core_support
+import core_runtime_workspace as core_workspace
 
 SUPPORTING = (
     "codex-core", "codex-extension-api",
@@ -156,13 +158,22 @@ def capture_stage(run, repo, package, native, config, env, dependencies, label,
         cwd=repo / "codex-rs", env=env, depends=dependencies, check=admitted)
 
 
-def verify_execution(stage, saved, expected=None):
+def verify_execution(stage, saved, expected=None, *, original_stage=None):
     result = stage["result"]
     C.require(C.identity(result["inventory"]["path"]) == result["inventory"],
               "compiled inventory changed before execution admission")
     C.require(C.identity(result["configuration"]["path"]) == result["configuration"],
               "nextest configuration changed during execution")
     result["actual_ELFs_after_execution"] = C.verify_preserved(result["preserved"], True)
+    if original_stage is not None:
+        original = original_stage["result"]
+        C.require(original["preserved"] == result["preserved"]
+                  and original["compiled_test_ids"] == result["compiled_test_ids"]
+                  and original["configuration"] == result["configuration"],
+                  "runtime execution does not belong to the original captured bundle")
+        # The original transport replayer reads this original capture.
+        # Copy only the result of the actual post-execution ELF check.
+        original["actual_ELFs_after_execution"] = dict(result["actual_ELFs_after_execution"])
     return C.exact_junit(saved, expected if expected is not None else result["compiled_test_ids"])
 
 
@@ -207,13 +218,28 @@ def additional_default_packages(run, repo, config, env, dependencies, owner_comm
     results = []
     for package in ((*SUPPORTING, A.PACKAGE) if packages is None else packages):
         label = "default-" + package + "-complete-support"
+        owner_env, owner_dependencies, support_state = dict(env), dependencies, None
+        runtime_state, runtime_dependencies = None, ()
+        if package == core_support.PACKAGE:
+            owner_env, owner_dependencies, support_state = core_support.prepare_support(
+                run, repo, False, config, owner_env, dependencies, label=label)
         policy = {A.PACKAGE: A, E.PACKAGE: E, I.PACKAGE: I}.get(package)
         admitted = None
         def extra(item, pkg=package):
             data = json.loads(Path(item["stdout"]).read_bytes())
             return delegated_admission(repo, data, pkg)
-        current = capture_stage(run, repo, package, False, config, env, dependencies, label,
+        current = capture_stage(run, repo, package, False, config, owner_env, owner_dependencies, label,
                                 selection_check=extra if policy else None)
+        original_current = current
+        execution_dependencies = (*owner_dependencies, current)
+        if package == core_support.PACKAGE:
+            runtime_state, runtime_dependencies, current = core_workspace.prepare_runtime(
+                run, repo, False, config, owner_env, owner_dependencies, current, label)
+            execution_dependencies = runtime_dependencies
+            bound = run.stage(label + "-support-admission", depends=execution_dependencies,
+                check=lambda _: core_support.admit_runtime(
+                    repo, config, owner_env, support_state, current, run.output, label, run=run))
+            execution_dependencies += (bound,)
         if junit.exists():
             C.put(run.output / "reports" / (label + "-previous.xml"), junit.read_bytes())
             junit.unlink()
@@ -227,12 +253,15 @@ def additional_default_packages(run, repo, config, env, dependencies, owner_comm
             command.extend(["--test-threads", "2"])
         else:
             command = None
+        if runtime_state is not None and runtime_state.get("ready") is True:
+            command = core_workspace.execution_command(command, runtime_state)
         def checked(item, pkg=package, current_stage=current, current_policy=policy,
-                    delegated=admitted, stage_label=label):
+                    delegated=admitted, stage_label=label, original_stage=original_current):
             saved = run.output / "reports" / (stage_label + ".xml")
             C.put(saved, junit.read_bytes())
             if current_policy is None:
-                exact = verify_execution(current_stage, saved)
+                exact = verify_execution(current_stage, saved,
+                    original_stage=original_stage if pkg == core_support.PACKAGE else None)
                 result = junit_result(saved, Path(item["stderr"]))
                 result["exact_execution"] = exact
                 return result
@@ -248,8 +277,17 @@ def additional_default_packages(run, repo, config, env, dependencies, owner_comm
                       current_policy.admit_execution(data, selected, cases, log, repo))
             return {**result, "tests": len(cases), "junit": str(saved), "sha256": C.sha(saved),
                     "exact_execution": exact, "historical_pass_transferred": False}
-        results.append(run.stage(label, command, cwd=repo / "codex-rs", env=env,
-                                 depends=(*dependencies, current), check=checked))
+        results.append(run.stage(label, command, cwd=repo / "codex-rs", env=owner_env,
+                                 depends=execution_dependencies, check=checked))
+        if support_state is not None:
+            # Test failure must not hide drift of helpers or the runtime audit.
+            run.stage(label + "-support-posthash", depends=owner_dependencies,
+                check=lambda _: core_support.recheck(
+                    repo, config, owner_env, support_state, completed=True, run=run))
+        if runtime_state is not None:
+            run.stage(label + "-runtime-posthash", depends=runtime_dependencies,
+                check=lambda _: core_workspace.recheck(
+                    runtime_state, run=run, label=label, completed=True))
     return results
 
 def additional_native_packages(run, repo, config, env, dependencies, owner_command, junit_result, packages=None):
@@ -261,21 +299,49 @@ def additional_native_packages(run, repo, config, env, dependencies, owner_comma
     for package in (NATIVE_SUPPORTING if packages is None else packages):
         C.require(package in NATIVE_SUPPORTING, "unknown additional native owner: " + package)
         label = "native-" + package + "-complete-support"
-        current = capture_stage(run, repo, package, True, config, env, dependencies, label)
+        owner_env, owner_dependencies, support_state = dict(env), dependencies, None
+        runtime_state, runtime_dependencies = None, ()
+        if package == core_support.PACKAGE:
+            owner_env, owner_dependencies, support_state = core_support.prepare_support(
+                run, repo, True, config, owner_env, dependencies, label=label)
+        current = capture_stage(run, repo, package, True, config, owner_env, owner_dependencies, label)
+        original_current = current
+        execution_dependencies = (*owner_dependencies, current)
+        if package == core_support.PACKAGE:
+            runtime_state, runtime_dependencies, current = core_workspace.prepare_runtime(
+                run, repo, True, config, owner_env, owner_dependencies, current, label)
+            execution_dependencies = runtime_dependencies
+            bound = run.stage(label + "-support-admission", depends=execution_dependencies,
+                check=lambda _: core_support.admit_runtime(
+                    repo, config, owner_env, support_state, current, run.output, label, run=run))
+            execution_dependencies += (bound,)
         if junit.exists():
             C.put(run.output / "reports" / (label + "-previous.xml"), junit.read_bytes())
             junit.unlink()
         command = owner_command(package, True, config)
         command.extend(["--test-threads", "2"])
-        def checked(item, current_stage=current, stage_label=label):
+        if runtime_state is not None and runtime_state.get("ready") is True:
+            command = core_workspace.execution_command(command, runtime_state)
+        def checked(item, current_stage=current, stage_label=label,
+                    original_stage=original_current, pkg=package):
             saved = run.output / "reports" / (stage_label + ".xml")
             C.put(saved, junit.read_bytes())
-            exact = verify_execution(current_stage, saved)
+            exact = verify_execution(current_stage, saved,
+                original_stage=original_stage if pkg == core_support.PACKAGE else None)
             result = junit_result(saved, Path(item["stderr"]))
             result["exact_execution"] = exact
             return result
-        results.append(run.stage(label, command, cwd=repo / "codex-rs", env=env,
-                                 depends=(*dependencies, current), check=checked))
+        results.append(run.stage(label, command, cwd=repo / "codex-rs", env=owner_env,
+                                 depends=execution_dependencies, check=checked))
+        if support_state is not None:
+            # Test failure must not hide drift of helpers or the runtime audit.
+            run.stage(label + "-support-posthash", depends=owner_dependencies,
+                check=lambda _: core_support.recheck(
+                    repo, config, owner_env, support_state, completed=True, run=run))
+        if runtime_state is not None:
+            run.stage(label + "-runtime-posthash", depends=runtime_dependencies,
+                check=lambda _: core_workspace.recheck(
+                    runtime_state, run=run, label=label, completed=True))
     return results
 
 
