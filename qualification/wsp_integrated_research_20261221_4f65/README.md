@@ -1,7 +1,5 @@
-# 实际检查点、解析诊断与原生 WSP 研究
+# Hepta WSP integrated research — current evidence
 
-主报告见 [Hepta_WSP_Integrated_Research_20261221_4f65_ZH.md](Hepta_WSP_Integrated_Research_20261221_4f65_ZH.md)。
+The Chinese report and execution ledger distinguish observed device state, historical reproductions, newly completed executions and pending work. The original fixed227 Q147 exact-domain exclusion has been independently reconstructed from original IEEE words. The runtime seven-file repair has 72 targeted test executions and a newly qualified five-request production-binary readback; the full current Rust matrix is still running. The genuinely matched B49 direct-edit/autograd comparison remains pre-execution while its control-chain review is completed.
 
-本目录整合已完成的设备、文献、实际训练对照、精确占用及原生功能结果。Execution Ledger 区分历史执行、新执行、合成功能调用与科学模型调用，并标明重叠成本。SVG 为已曝光数据上的精确图表。
-
-这是持续推进中的阶段提交：Q147 共享参数求解、完整 Rust 验证矩阵及设备最终观察尚待其实际终态。已完成和失败原件均保留，不将待完成项写成通过。各组件的确切 Git 提交列在主报告。
+Read [the integrated report](Hepta_WSP_Integrated_Research_20261221_4f65_ZH.md), [the execution ledger](Hepta_WSP_Execution_Ledger_20261221_4f65.json) and [the figure](Hepta_WSP_Key_Findings_20261221_4f65.svg). Raw checkpoints, hidden states and per-state private material remain in the identified Library archives. No production model admission, fresh out-of-sample improvement or complete release is claimed.
