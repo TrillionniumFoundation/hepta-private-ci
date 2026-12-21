@@ -148,6 +148,14 @@ class SupportingNativeConsumerTests(unittest.TestCase):
         environment = {"CARGO_TARGET_DIR": "wrong-default", "CODEX_HIA_NATIVE_LIB_DIR": "/native-fixture"}
         dependencies = ({"name": "policy-admission", "status": policy},)
         with patch.object(validate.qualification, "capture_stage", return_value=captured) as capture, \
+             patch.object(validate.core_test_support, "prepare_support",
+                          side_effect=lambda run, repo, native, config, env, deps, **kwargs: (dict(env), deps, {})), \
+             patch.object(validate.core_test_support, "admit_runtime", return_value={"fixture_only": True}), \
+             patch.object(validate.core_test_support, "recheck", return_value={"fixture_only": True}), \
+             patch.object(validate.core_workspace, "prepare_runtime",
+                          side_effect=lambda run, repo, native, cfg, env, deps, captured, name:
+                          ({}, (*deps, captured), captured)), \
+             patch.object(validate.core_workspace, "recheck", return_value={"fixture_only": True}), \
              patch.object(custody, "verify_preserved", return_value={"fixture_only": True}), \
              patch.object(validate.subprocess, "run", side_effect=command):
             result = validate.qualification.additional_native_packages(
@@ -745,6 +753,230 @@ print("Summary: 1 test run, 1 passed, 0 skipped", file=sys.stderr)
                          ["failed", "blocked", "blocked"])
         self.assertEqual(support["stage"]["status"], "blocked")
         self.assertFalse(Path(support["library"]).exists())
+
+
+class CoreRuntimeRouteTests(unittest.TestCase):
+    """Use the real stage machinery while mocking only Cargo and helper work."""
+    def exercise(self, native, direct, returncode):
+        with tempfile.TemporaryDirectory(prefix="core-route-") as directory:
+            root = Path(directory)
+            output = root / "output"
+            output.mkdir()
+            config = root / "nextest.toml"
+            config.write_text('[store]\ndir=' + json.dumps(str(root / "junit")) + '\n')
+            junit = root / "junit/local/junit.xml"
+            junit.parent.mkdir(parents=True)
+            run = validate.Run(output)
+            run.summary["complete_consumer_gate_enabled"] = True
+            mode = "native" if native else "default"
+            label = mode + "-codex-core" + ("" if direct else "-complete-support")
+            events = []
+            configuration = {"path": str(config), "sha256": "controller-fixture"}
+            def prepare(run, repo, actual_native, cfg, env, deps, label=None):
+                self.assertEqual(actual_native, native)
+                events.append("prepare")
+                name = label or mode + "-codex-core"
+                built = run.stage(name + "-support-build", check=lambda _: {"fixture_only": True}, depends=deps)
+                return {**env, "CORE_TEST_BINDING": "helpers-built"}, (*deps, built), {}
+            def capture(run, repo, package, actual_native, cfg, env, deps, name, **kwargs):
+                self.assertEqual((package, actual_native), ("codex-core", native))
+                self.assertEqual(env["CORE_TEST_BINDING"], "helpers-built")
+                events.append("capture")
+                return run.stage(name + "-compiled-custody", depends=deps,
+                    check=lambda _: {"compiled_test_ids": [["codex-core", "current::case"]],
+                                     "inventory": {}, "configuration": configuration, "preserved": {}})
+            def bind(repo, cfg, env, state, current, out, name, run=None):
+                self.assertIsNotNone(run)
+                self.assertEqual(current["status"], "passed")
+                self.assertEqual(current["result"]["compiled_test_ids"], [["codex-core", "current::case"]])
+                self.assertEqual(name, label)
+                events.append("bind")
+                env["CORE_TEST_BINDING"] = "fresh-inventory-bound"
+                return {"fixture_only": True}
+            def command(argv, **kwargs):
+                events.append("test")
+                self.assertEqual(argv[:4], ["just", "test", "-p", "codex-core"])
+                for flag, value in (("--run-ignored", "all"), ("--no-tests", "fail"), ("--retries", "0")):
+                    self.assertEqual(argv[argv.index(flag) + 1], value)
+                self.assertEqual("--features" in argv, native)
+                self.assertEqual(kwargs["env"]["CORE_TEST_BINDING"], "fresh-inventory-bound")
+                junit.write_text('<testsuites><testsuite tests="1"><testcase classname="codex-core" name="current::case"/></testsuite></testsuites>')
+                kwargs["stderr"].write(b"1 passed, 0 skipped\n")
+                return SimpleNamespace(returncode=returncode)
+            def post(repo, cfg, env, state, completed=False, run=None):
+                self.assertIsNotNone(run)
+                self.assertTrue(completed)
+                events.append("post")
+                return {"fixture_only": True}
+            core = validate.core_test_support
+            with patch.object(core, "prepare_support", side_effect=prepare), \
+                 patch.object(core, "admit_runtime", side_effect=bind), \
+                 patch.object(core, "recheck", side_effect=post), \
+                 patch.object(validate.core_workspace, "prepare_runtime",
+                              side_effect=lambda run, repo, native, cfg, env, deps, captured, name:
+                              ({}, (*deps, captured), captured)), \
+                 patch.object(validate.core_workspace, "recheck", return_value={"fixture_only": True}), \
+                 patch.object(validate.qualification, "capture_stage", side_effect=capture), \
+                 patch.object(validate.qualification, "verify_execution", return_value={"fixture_only": True}) as exact, \
+                 patch.object(validate.subprocess, "run", side_effect=command):
+                if direct:
+                    validate.owner_tests(run, root, [{"package": "codex-core"}], native, config, {}, ())
+                else:
+                    fn = (validate.qualification.additional_native_packages if native
+                          else validate.qualification.additional_default_packages)
+                    fn(run, root, config, {}, (), validate.owner_command, validate.junit_result,
+                       packages=("codex-core",))
+            self.assertEqual(events, ["prepare", "capture", "bind", "test", "post"])
+            exact.assert_called_once()
+            stages = {row["name"]: row for row in run.summary["stages"]}
+            self.assertEqual(stages[label]["status"], "passed" if returncode == 0 else "failed")
+            self.assertEqual(stages[label + "-support-posthash"]["status"], "passed")
+
+    def test_direct_default_and_native_owner_bind_after_current_custody(self):
+        for native in (False, True):
+            with self.subTest(native=native):
+                self.exercise(native, True, 0)
+
+    def test_ci_default_and_native_owner_bind_after_current_custody(self):
+        for native in (False, True):
+            with self.subTest(native=native):
+                self.exercise(native, False, 0)
+
+    def test_direct_and_ci_product_failure_still_rechecks_helpers(self):
+        for native in (False, True):
+            for direct in (False, True):
+                with self.subTest(native=native, direct=direct):
+                    self.exercise(native, direct, 7)
+
+
+
+class CoreWorkspaceRuntimeRouteTests(unittest.TestCase):
+    """Preserve full current IDs and policy while routing runtime metadata."""
+    def exercise(self, native, direct, returncode, helper_post_fails=False, complete=True):
+        with tempfile.TemporaryDirectory(prefix="core-workspace-route-") as directory:
+            root = Path(directory)
+            output = root / "output"
+            output.mkdir()
+            config = root / "nextest.toml"
+            config.write_text('[store]\ndir=' + json.dumps(str(root / "junit")) + '\n')
+            junit = root / "junit/local/junit.xml"
+            junit.parent.mkdir(parents=True)
+            run = validate.Run(output)
+            run.summary["complete_consumer_gate_enabled"] = complete
+            mode = "native" if native else "default"
+            label = mode + "-codex-core" + ("" if direct else "-complete-support")
+            ids = [["codex-core", "current::first"], ["codex-core", "current::second"]]
+            events = []
+            def helpers(run, repo, actual_native, cfg, env, deps, label=None):
+                self.assertEqual(actual_native, native)
+                events.append("helpers")
+                built = run.stage((label or mode + "-codex-core") + "-support-build", depends=deps,
+                                  check=lambda _: {"fixture_only": True})
+                return dict(env), (*deps, built), {}
+            def capture(run, repo, package, actual_native, cfg, env, deps, name, **kwargs):
+                self.assertEqual((package, actual_native), ("codex-core", native))
+                events.append("capture")
+                return run.stage(name + "-compiled-custody", depends=deps,
+                    check=lambda _: {"compiled_test_ids": ids, "inventory": {"path": "original"},
+                                     "configuration": {"path": str(config)}, "preserved": {}})
+            def workspace(run, repo, actual_native, cfg, env, deps, captured, name):
+                self.assertEqual(captured["result"]["compiled_test_ids"], ids)
+                self.assertEqual(actual_native, native)
+                events.append("workspace")
+                state = {"ready": True, "native": native, "runtime": str(root / "runtime-copy"),
+                         "configuration": {"path": str(config)},
+                         "cargo_metadata": {"path": str(root / "cargo-metadata.json")},
+                         "binaries_metadata": {"path": str(root / "binaries-metadata.json")}}
+                relocated = run.stage(name + "-runtime-compiled-custody", depends=(*deps, captured),
+                    check=lambda _: {**captured["result"], "inventory": {"path": "relocated"}})
+                return state, (*deps, captured, relocated), relocated
+            def bound(repo, cfg, env, state, captured, out, name, run=None):
+                self.assertEqual(captured["result"]["compiled_test_ids"], ids)
+                self.assertEqual(captured["result"]["inventory"]["path"], "relocated")
+                events.append("bind")
+                return {"fixture_only": True}
+            def command(argv, **kwargs):
+                events.append("test")
+                self.assertEqual(argv[:2], ["just", "test"])
+                self.assertEqual(argv[argv.index("--workspace-remap") + 1], str(root / "runtime-copy/codex-rs"))
+                self.assertEqual(argv[argv.index("--cargo-metadata") + 1], str(root / "cargo-metadata.json"))
+                self.assertEqual(argv[argv.index("--binaries-metadata") + 1], str(root / "binaries-metadata.json"))
+                self.assertFalse({"-p", "--locked", "--features"} & set(argv))
+                for flag, value in (("--config-file", str(config)), ("--profile", "local"),
+                                    ("--run-ignored", "all"), ("--no-tests", "fail"), ("--retries", "0")):
+                    self.assertEqual(argv[argv.index(flag) + 1], value)
+                self.assertIn("--ignore-default-filter", argv)
+                if not direct:
+                    self.assertEqual(argv[argv.index("--test-threads") + 1], "2")
+                junit.write_text('<testsuites><testsuite tests="2">' + ''.join(
+                    '<testcase classname="codex-core" name="' + name + '"/>' for _, name in ids
+                ) + '</testsuite></testsuites>')
+                kwargs["stderr"].write(b"2 passed, 0 skipped\n")
+                return SimpleNamespace(returncode=returncode)
+            def post_helpers(*args, **kwargs):
+                self.assertTrue(kwargs["completed"])
+                events.append("helper-post")
+                if helper_post_fails:
+                    raise ValueError("independent helper-post failure control")
+                return {"fixture_only": True}
+            def post_workspace(state, **kwargs):
+                self.assertTrue(kwargs["completed"])
+                self.assertEqual(kwargs["label"], label)
+                events.append("workspace-post")
+                return {"fixture_only": True}
+            core, remap = validate.core_test_support, validate.core_workspace
+            with patch.object(core, "prepare_support", side_effect=helpers), \
+                 patch.object(core, "admit_runtime", side_effect=bound), \
+                 patch.object(core, "recheck", side_effect=post_helpers), \
+                 patch.object(remap, "prepare_runtime", side_effect=workspace), \
+                 patch.object(remap, "recheck", side_effect=post_workspace), \
+                 patch.object(validate.qualification, "capture_stage", side_effect=capture), \
+                 patch.object(validate.qualification, "verify_execution", return_value={"fixture_only": True}) as exact, \
+                 patch.object(validate.subprocess, "run", side_effect=command):
+                if direct:
+                    validate.owner_tests(run, root, [{"package": "codex-core"}], native, config, {}, ())
+                else:
+                    fn = (validate.qualification.additional_native_packages if native
+                          else validate.qualification.additional_default_packages)
+                    fn(run, root, config, {}, (), validate.owner_command, validate.junit_result,
+                       packages=("codex-core",))
+            self.assertEqual(events, ["helpers", "capture", "workspace", "bind", "test", "helper-post", "workspace-post"])
+            self.assertEqual(exact.call_args.args[0]["result"]["inventory"]["path"], "relocated")
+            self.assertEqual(exact.call_args.args[0]["result"]["compiled_test_ids"], ids)
+            stages = {row["name"]: row for row in run.summary["stages"]}
+            self.assertIs(exact.call_args.kwargs["original_stage"], stages[label + "-compiled-custody"])
+            self.assertEqual(exact.call_args.kwargs["original_stage"]["result"]["inventory"]["path"], "original")
+            self.assertEqual(stages[label]["status"], "passed" if returncode == 0 else "failed")
+            self.assertEqual(stages[label + "-support-posthash"]["status"], "failed" if helper_post_fails else "passed")
+            self.assertEqual(stages[label + "-runtime-posthash"]["status"], "passed")
+
+    def test_direct_default_and_native_reuse_current_metadata_and_policy(self):
+        for native in (False, True):
+            with self.subTest(native=native):
+                self.exercise(native, True, 0)
+
+
+    def test_noncomplete_default_and_native_still_bind_full_current_custody(self):
+        for native in (False, True):
+            for returncode in (0, 7):
+                with self.subTest(native=native, returncode=returncode):
+                    self.exercise(native, True, returncode, complete=False)
+
+    def test_ci_default_and_native_reuse_current_metadata_and_policy(self):
+        for native in (False, True):
+            with self.subTest(native=native):
+                self.exercise(native, False, 0)
+
+    def test_product_failure_preserves_both_independent_postflights(self):
+        for native in (False, True):
+            for direct in (False, True):
+                with self.subTest(native=native, direct=direct):
+                    self.exercise(native, direct, 7)
+
+    def test_helper_postflight_failure_does_not_skip_workspace_postflight(self):
+        for direct in (False, True):
+            with self.subTest(direct=direct):
+                self.exercise(False, direct, 0, helper_post_fails=True)
 
 
 if __name__ == "__main__":

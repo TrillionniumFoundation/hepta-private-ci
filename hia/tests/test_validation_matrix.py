@@ -364,6 +364,9 @@ class MatrixTests(unittest.TestCase):
                 for name, row in plan["junit"].items():
                     if row.get("complete_support"):
                         self.assertIn(name + "-compiled-custody", plan["stages"])
+                    if row["package"] == "codex-core":
+                        for suffix in (*matrix.core_support.STAGE_SUFFIXES, *matrix.CORE_RUNTIME_SUFFIXES):
+                            self.assertIn(name + suffix, plan["stages"])
                 self.assertEqual(len(plan["stages"]), len(set(plan["stages"])))
         self.assertEqual(set(plans["all"]["stages"]),
                          set(plans["default"]["stages"]) | set(plans["native"]["stages"]))
@@ -753,6 +756,163 @@ class MatrixTests(unittest.TestCase):
             summary = json.loads((output / "summary.json").read_text())
             self.assertEqual(summary["plan"]["reports"]["native-elf-shared-budget"], "native_calls")
             self.assertEqual(summary["native_elf_shared_selection"]["sha256"], matrix.digest(selection))
+
+
+class CoreWorkspaceMatrixRouteTests(unittest.TestCase):
+    def test_core_replay_receives_complete_stage_and_inventory_bindings(self):
+        for mode in matrix.MODES:
+            for supporting in (False, True):
+                with self.subTest(mode=mode, supporting=supporting), tempfile.TemporaryDirectory() as temporary:
+                    root = Path(temporary)
+                    (root / "reports").mkdir()
+                    (root / "logs").mkdir()
+                    name = mode + "-codex-core" + ("-complete-support" if supporting else "")
+                    ids = [["codex-core::all", "first"], ["codex-core::all", "second"]]
+                    xml = root / "reports" / (name + ".xml")
+                    xml.write_text('<testsuites><testsuite tests="2">' + ''.join(
+                        '<testcase classname="codex-core::all" name="' + case + '"/>'
+                        for _, case in ids) + '</testsuite></testsuites>')
+                    (root / "logs" / (name + ".stderr")).write_text("2 passed, 0 skipped\n")
+                    inventory = {"path": "/bound/logs/" + name + "-runtime-compiled-custody.stdout",
+                                 "sha256": "e" * 64}
+                    current = {"name": name + "-runtime-compiled-custody", "status": "passed",
+                               "result": {"inventory": inventory, "compiled_test_ids": ids}}
+                    post = {"name": name + "-runtime-posthash", "status": "passed", "result": {}}
+                    stages = [{"name": name, "result": {"tests": 2, "sha256": matrix.digest(xml)}},
+                              {"name": name + "-compiled-custody", "result": {}}, current, post,
+                              {"name": name + "-support-build", "result": {"fixture_only": True}},
+                              {"name": name + "-support-posthash", "result": {"fixture_only": True}}]
+                    summary = {"stages": stages, "plan": {"complete_consumer_gate_enabled": True,
+                        "consumer_modes": [mode], "reports": {}, "junit": {name: {
+                            "package": "codex-core", "mode": mode, "complete_support": supporting}}}}
+                    def replay_workspace(actual_root, actual_name, actual_current, actual_post):
+                        self.assertEqual((actual_root, actual_name), (root, name))
+                        self.assertIs(actual_current, current)
+                        self.assertIs(actual_post, post)
+                        matrix.require(actual_current.get("status") == actual_post.get("status") == "passed",
+                                       "runtime stage status is not bound")
+                        self.assertEqual(actual_current["result"]["compiled_test_ids"], ids)
+                        return {"fixture_only": True}
+                    with patch.object(matrix.transport, "replay", return_value={}), \
+                         patch.object(matrix.transport, "replay_bundle", return_value=({}, ids)), \
+                         patch.object(matrix, "replay_supporting_owner", return_value={"tests": 2}), \
+                         patch.object(matrix.core_workspace, "replay_runtime", side_effect=replay_workspace), \
+                         patch.object(matrix.core_support, "replay_runtime", return_value={}) as helper:
+                        matrix.check_evidence(root, root, summary)
+                        selected = helper.call_args.args[2]
+                        self.assertEqual(selected, {"inventory": inventory["path"],
+                            "inventory_sha256": inventory["sha256"], "selected_test_ids": ids})
+                        post["status"] = "failed"
+                        with self.assertRaisesRegex(ValueError, "runtime stage status is not bound"):
+                            matrix.check_evidence(root, root, summary)
+
+
+
+
+class CoreOrdinaryCustodyTests(unittest.TestCase):
+    """Real retained-file/JUnit replay; synthetic ELFs are never executed."""
+    def fixture(self, native=False):
+        from types import SimpleNamespace
+        temporary = tempfile.TemporaryDirectory(prefix="ordinary-core-custody-")
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        output, target = root / "output", root / "target"
+        (output / "logs").mkdir(parents=True)
+        (output / "reports").mkdir()
+        target.mkdir()
+        for name in ("core-test", "core-helper"):
+            artifact = target / name
+            artifact.write_bytes(b"\x7fELFsynthetic custody fixture, never executed: " + name.encode())
+            artifact.chmod(0o700)
+        mode = "native" if native else "default"
+        name = mode + "-codex-core"
+        inventory = output / "logs" / (name + "-compiled-custody.stdout")
+        data = {"test-count": 2, "rust-build-meta": {
+            "target-directory": str(target), "build-directory": str(target),
+            "non-test-binaries": {"core-fixture": [{"name": "core-helper", "kind": "bin", "path": "core-helper"}]}},
+            "rust-suites": {"codex-core": {"binary-id": "codex-core", "package-name": "codex-core",
+                "status": "listed", "binary-path": str(target / "core-test"), "cwd": str(root / "source"),
+                "testcases": {case: {"kind": "test", "ignored": ignored,
+                    "filter-match": {"status": "matches"}} for case, ignored in (("first", False), ("ignored", True))}}}}
+        inventory.write_text(json.dumps(data))
+        configuration = output / "nextest.toml"
+        configuration.write_text('[profile.local]\nretries=0\n')
+        run = SimpleNamespace(output=output, summary={"output_root": str(output),
+                              "cargo_targets": {"default": str(target), "native": str(target)}})
+        C = matrix.qualification.C
+        bundle = C.capture(run, inventory, "codex-core", name)
+        original = {"name": name + "-compiled-custody", "status": "passed", "result": {
+            "inventory": C.identity(inventory), "configuration": C.identity(configuration),
+            "compiled_test_ids": bundle["compiled_test_ids"], "preserved": bundle}}
+        relocated = output / "logs" / (name + "-runtime-compiled-custody.stdout")
+        data["rust-suites"]["codex-core"]["cwd"] = str(root / "runtime")
+        relocated.write_text(json.dumps(data))
+        current = {"name": name + "-runtime-compiled-custody", "status": "passed",
+                   "result": {**original["result"], "inventory": C.identity(relocated)}}
+        xml = output / "reports" / (name + ".xml")
+        xml.write_text('<testsuites><testsuite tests="2"><testcase classname="codex-core" name="first"/>'
+                       '<testcase classname="codex-core" name="ignored"/></testsuite></testsuites>')
+        (output / "logs" / (name + ".stderr")).write_text("2 passed, 0 skipped\n")
+        return root, run, name, original, current, xml
+
+    def test_actual_execution_keeps_original_capture_replayable(self):
+        for native in (False, True):
+            with self.subTest(native=native):
+                root, run, name, original, current, xml = self.fixture(native)
+                self.assertNotIn("actual_ELFs_after_execution", original["result"])
+                with self.assertRaisesRegex(ValueError, "actual tested ELFs"):
+                    matrix.replay_core_custody(run.output, run.summary, original)
+                matrix.qualification.verify_execution(current, xml, original_stage=original)
+                self.assertEqual(original["result"]["actual_ELFs_after_execution"],
+                                 current["result"]["actual_ELFs_after_execution"])
+                raw, ids = matrix.replay_core_custody(run.output, run.summary, original)
+                self.assertEqual(ids, [["codex-core", "first"], ["codex-core", "ignored"]])
+                self.assertEqual(raw["rust-suites"]["codex-core"]["cwd"], str(root / "source"))
+                entry = next(row for row in run.summary["preserved_bundles"][0]["executables"])
+                preserved = Path(entry["preserved"]["path"])
+                preserved.write_bytes(preserved.read_bytes() + b"changed")
+                with self.assertRaisesRegex(ValueError, "bytes or mode changed"):
+                    matrix.replay_core_custody(run.output, run.summary, original)
+
+    def test_another_capture_cannot_receive_execution_proof(self):
+        root, run, name, original, current, xml = self.fixture()
+        foreign = copy.deepcopy(original)
+        foreign["result"]["compiled_test_ids"].append(["codex-core", "foreign"])
+        with self.assertRaisesRegex(ValueError, "original captured bundle"):
+            matrix.qualification.verify_execution(current, xml, original_stage=foreign)
+        self.assertNotIn("actual_ELFs_after_execution", foreign["result"])
+
+    def test_noncomplete_matrix_replays_full_custody_and_rejects_duplicate_junit(self):
+        root, run, name, original, current, xml = self.fixture()
+        matrix.qualification.verify_execution(current, xml, original_stage=original)
+        post = {"name": name + "-runtime-posthash", "status": "passed", "result": {}}
+        product = {"name": name, "status": "passed", "result": {"tests": 2, "sha256": matrix.digest(xml)}}
+        run.summary.update({"stages": [original, current, post, product,
+            {"name": name + "-support-build", "result": {}},
+            {"name": name + "-support-posthash", "result": {}}], "plan": {
+                "complete_consumer_gate_enabled": False, "consumer_modes": ["default"],
+                "reports": {}, "junit": {name: {"package": "codex-core", "mode": "default"}}}})
+        with patch.object(matrix.core_workspace, "replay_runtime", return_value={}), \
+             patch.object(matrix.core_support, "replay_runtime", return_value={}):
+            matrix.check_evidence(root, run.output, run.summary)
+            xml.write_text(xml.read_text().replace('name="ignored"', 'name="first"'))
+            product["result"]["sha256"] = matrix.digest(xml)
+            with self.assertRaisesRegex(ValueError, "JUnit differs from exact"):
+                matrix.check_evidence(root, run.output, run.summary)
+
+    def test_direct_core_plan_requires_custody_in_both_completeness_modes(self):
+        data = {"lock": {"modules": []}, "domain_abi_modules": [], "platform_components": [],
+                "owners": [{"package": package, "modules": []} for package in
+                           ("codex-core", matrix.fixtures.artifact_fixture_policy.PACKAGE)]}
+        for complete in (False, True):
+            for mode in matrix.MODES:
+                with self.subTest(complete=complete, mode=mode):
+                    plan = matrix.plan(data, mode, True, complete_consumers=complete)
+                    label = mode + "-codex-core"
+                    self.assertEqual(plan["stages"].count(label + "-compiled-custody"), 1)
+                    for suffix in (*matrix.core_support.STAGE_SUFFIXES, *matrix.CORE_RUNTIME_SUFFIXES):
+                        self.assertIn(label + suffix, plan["stages"])
+
 
 if __name__ == "__main__":
     unittest.main()
