@@ -2,10 +2,8 @@
 
 use std::fs::File;
 use std::fs::TryLockError;
-use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
-use std::io::Write;
 
 use codex_hepta_types::Digest32;
 
@@ -95,7 +93,7 @@ pub(crate) fn initialize(
     }
     let bytes = header(binding, limits, index, prior)?;
     file.seek(SeekFrom::Start(0))?;
-    file.write_all(&bytes)
+    crate::durable_io::write_all(file, &bytes)
         .and_then(|()| file.sync_all())
         .map_err(|_| DurableLedgerError::Indeterminate)
 }
@@ -130,7 +128,7 @@ pub(crate) fn replay(
     }
     file.seek(SeekFrom::Start(0))?;
     let mut stored = [0; HEADER];
-    file.read_exact(&mut stored)?;
+    crate::durable_io::read_exact(file, &mut stored)?;
     if stored.as_slice() != header(binding, limits, index, prior)? {
         return Err(DurableLedgerError::BindingMismatch);
     }
@@ -141,7 +139,7 @@ pub(crate) fn replay(
             break;
         }
         let mut prefix = [0; 8];
-        file.read_exact(&mut prefix)?;
+        crate::durable_io::read_exact(file, &mut prefix)?;
         #[cfg(feature = "hia-native")]
         let size = crate::durable_codec::frame_size(&prefix, true)?;
         #[cfg(not(feature = "hia-native"))]
@@ -167,7 +165,7 @@ pub(crate) fn replay(
             }
             let mut bytes = [0; FOOTER];
             bytes[..8].copy_from_slice(&prefix);
-            file.read_exact(&mut bytes[8..])?;
+            crate::durable_io::read_exact(file, &mut bytes[8..])?;
             if current_anchor(core).sequence == prior.sequence
                 || bytes.as_slice() != footer(binding, index, current_anchor(core))?
                 || cursor + FOOTER as u64 != length
@@ -189,7 +187,7 @@ pub(crate) fn replay(
         }
         let mut frame = vec![0; total];
         frame[..8].copy_from_slice(&prefix);
-        file.read_exact(&mut frame[8..])?;
+        crate::durable_io::read_exact(file, &mut frame[8..])?;
         #[cfg(feature = "hia-native")]
         let checksum_matches = crate::durable_codec::checksum_matches(&frame)?;
         #[cfg(not(feature = "hia-native"))]

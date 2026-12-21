@@ -29,6 +29,19 @@ NATIVE_KERNEL_TESTS = (
     "native_frame_rejections_preserve_output_and_input",
 )
 
+COMMON_LIFECYCLE_TESTS = (
+    "effective_plugin_change::tests::retained_plugin_callback_does_not_keep_runtime_owners_alive",
+    "effective_plugin_change::tests::queued_plugin_callback_does_not_retain_or_revive_retired_owners",
+    "effective_plugin_change::tests::shutdown_joins_entered_plugin_work_before_releasing_runtime_owners",
+    "effective_plugin_change::tests::shutdown_waits_for_entered_config_persistence_before_releasing_runtime_owners",
+    "effective_plugin_change::tests::plugin_worker_shutdown_joins_pending_owner_before_returning",
+    "thread_state::listener_shutdown_tests::shutdown_joins_a_listener_waiting_with_thread_state_locked",
+    "thread_state::listener_shutdown_tests::shutdown_joins_listener_tasks_after_their_thread_entry_is_removed",
+    "thread_state::listener_shutdown_tests::shutdown_rejects_late_listener_registration_without_polling_it",
+    "thread_state::listener_shutdown_tests::shutdown_cancellation_keeps_the_drain_and_later_waiters_join_it",
+    "otel_reloader::tests::shutdown_waits_for_retired_provider_after_current_provider_finishes",
+)
+
 
 def require(condition, message):
     if not condition:
@@ -50,7 +63,8 @@ def command_arguments():
 
 def new_ids(native):
     names = COMMON_KERNEL_TESTS + (NATIVE_KERNEL_TESTS if native else ())
-    return sorted([PACKAGE, "thread_status::kernel::tests::" + name] for name in names)
+    identities = [[PACKAGE, "thread_status::kernel::tests::" + name] for name in names]
+    return sorted(identities + [[PACKAGE, name] for name in COMMON_LIFECYCLE_TESTS])
 
 
 def identities_sha256(identities):
@@ -62,10 +76,10 @@ def validate_selected(selected, native):
     additions = new_ids(native)
     require(selected == sorted(selected) and len({tuple(key) for key in selected}) == len(selected),
             "App selection contains duplicate or unsorted identities")
-    require(all(key in selected for key in additions), "new App reducer regression is missing")
+    require(all(key in selected for key in additions), "new App regression is missing")
     baseline = [key for key in selected if key not in additions]
     require(len(baseline) == BASELINE_COUNT and identities_sha256(baseline) == BASELINE_IDS_SHA256,
-            "App identities differ from the complete f46 baseline plus reviewed reducer tests")
+            "App identities differ from the complete f46 baseline plus reviewed regressions")
     require([BINARY, PARENT] in selected, "real isolated App parent is missing")
     return additions
 

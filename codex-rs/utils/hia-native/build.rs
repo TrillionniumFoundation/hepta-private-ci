@@ -53,6 +53,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_INFERENCE_ADMISSION").is_some() {
         link_native("inference_admission");
     }
+    if std::env::var_os("CARGO_FEATURE_INFERENCE_JOURNAL_BUDGET").is_some() {
+        link_native("inference_journal_budget");
+    }
     if std::env::var_os("CARGO_FEATURE_NATIVE_RESERVE_ADMISSION").is_some() {
         link_native("native_reserve_admission");
     }
@@ -174,6 +177,9 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_FD_TRANSFER").is_some() {
         link_native_fd("fd_transfer");
+    }
+    if std::env::var_os("CARGO_FEATURE_FD_SYNC").is_some() {
+        link_native_fd("fd_sync");
     }
     if std::env::var_os("CARGO_FEATURE_LEARNING_LEDGER_EVENT").is_some() {
         link_native("learning_ledger_event");

@@ -14,17 +14,16 @@ impl ProductionOutboxTarget for NativeBoundaryTarget {
             let mut transaction = self
                 .inner
                 .store
-                .pool
-                .begin_with("BEGIN IMMEDIATE")
+                .begin_write_transaction()
                 .await
                 .expect("source transaction");
             self.inner
                 .store
-                .append_source_tx(&mut transaction, &self.inner.access, &draft)
+                .append_source_tx(transaction.transaction(), &self.inner.access, &draft)
                 .await
                 .expect("stage the source before the boundary failure");
             let staged: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM source_ledger")
-                .fetch_one(&mut *transaction)
+                .fetch_one(transaction.connection())
                 .await
                 .expect("staged source count");
             assert_eq!(staged, 1);

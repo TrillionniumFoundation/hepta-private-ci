@@ -288,15 +288,11 @@ async fn owner_engram_receipt_corruption_keeps_the_original_storage_dispatch() {
 
     // Test-only disk damage, not a second production writer. Restore the exact
     // original trigger so the observed failure is the receipt, not schema drift.
-    let fault = sqlx::sqlite::SqlitePoolOptions::new()
-        .max_connections(/*max*/ 1)
-        .connect_with(
-            sqlx::sqlite::SqliteConnectOptions::new()
-                .filename(store.path())
-                .create_if_missing(/*create*/ false),
-        )
-        .await
-        .expect("existing actual SQLite file");
+    let fault = codex_state::SqliteConfig::open_existing_lazy_durable_evidence_url(
+        &format!("sqlite://{}", store.path().display()),
+        sqlx::sqlite::SqlitePoolOptions::new().max_connections(/*max*/ 1),
+    )
+    .expect("existing actual SQLite file");
     let mut transaction = fault.begin().await.expect("fault transaction");
     let original_trigger: String = sqlx::query_scalar(
         "SELECT sql FROM sqlite_schema WHERE name = 'kg_projection_generation_semantics_no_update'",

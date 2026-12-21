@@ -14,6 +14,7 @@ use crate::LedgerSourceKind;
 use crate::SourceDraft;
 use crate::SourceEventId;
 use crate::SourceRevisionId;
+use crate::cognitive_store::CognitiveWriteTransaction;
 use crate::production_writer::FinalUseProductionOutboxTarget;
 use crate::production_writer::ProductionDispatchFuture;
 use crate::production_writer::ProductionDispatchRequest;
@@ -216,7 +217,7 @@ impl CognitiveSourceOutboxTarget {
     }
 
     async fn complete_append(
-        transaction: sqlx::Transaction<'_, sqlx::Sqlite>,
+        transaction: CognitiveWriteTransaction,
         appended: Result<SourceRevisionId, CognitiveStoreError>,
     ) -> ProductionTargetOutcome {
         let id = match appended {
@@ -225,18 +226,32 @@ impl CognitiveSourceOutboxTarget {
                 CognitiveStoreError::Invalid(reason)
                 | CognitiveStoreError::AccessDenied(reason)
                 | CognitiveStoreError::Conflict(reason),
-            ) => return ProductionTargetOutcome::Rejected { reason },
+            ) => {
+                return Self::complete_rollback(
+                    transaction,
+                    ProductionTargetOutcome::Rejected { reason },
+                )
+                .await;
+            }
             Err(
                 CognitiveStoreError::Corrupt(reason) | CognitiveStoreError::Unavailable(reason),
             ) => {
-                return ProductionTargetOutcome::Indeterminate { reason };
+                return Self::complete_rollback(
+                    transaction,
+                    ProductionTargetOutcome::Indeterminate { reason },
+                )
+                .await;
             }
             Err(error @ CognitiveStoreError::NativeBoundary(_)) => {
                 // Preserve the native integrity failure without committing the
                 // transaction or claiming a deterministic destination result.
-                return ProductionTargetOutcome::Indeterminate {
-                    reason: error.to_string(),
-                };
+                return Self::complete_rollback(
+                    transaction,
+                    ProductionTargetOutcome::Indeterminate {
+                        reason: error.to_string(),
+                    },
+                )
+                .await;
             }
         };
         if let Err(error) = transaction.commit().await {
@@ -246,6 +261,18 @@ impl CognitiveSourceOutboxTarget {
         }
         ProductionTargetOutcome::Committed {
             receipt: Self::receipt(&id),
+        }
+    }
+
+    async fn complete_rollback(
+        transaction: CognitiveWriteTransaction,
+        outcome: ProductionTargetOutcome,
+    ) -> ProductionTargetOutcome {
+        match transaction.rollback().await {
+            Ok(()) => outcome,
+            Err(error) => ProductionTargetOutcome::Indeterminate {
+                reason: error.to_string(),
+            },
         }
     }
 
@@ -332,7 +359,7 @@ impl ProductionOutboxTarget for CognitiveSourceOutboxTarget {
                 Ok(value) => value,
                 Err(reason) => return ProductionTargetOutcome::Rejected { reason },
             };
-            let mut transaction = match self.store.pool.begin_with("BEGIN IMMEDIATE").await {
+            let mut transaction = match self.store.begin_write_transaction().await {
                 Ok(transaction) => transaction,
                 Err(error) => {
                     return ProductionTargetOutcome::Indeterminate {
@@ -341,9 +368,13 @@ impl ProductionOutboxTarget for CognitiveSourceOutboxTarget {
                 }
             };
             if let Err(error) = self.store.authorize(&self.access, &draft.scope) {
-                return ProductionTargetOutcome::Rejected {
-                    reason: error.to_string(),
-                };
+                return Self::complete_rollback(
+                    transaction,
+                    ProductionTargetOutcome::Rejected {
+                        reason: error.to_string(),
+                    },
+                )
+                .await;
             }
 
             let source_id = SourceEventId::for_event(
@@ -368,7 +399,7 @@ impl ProductionOutboxTarget for CognitiveSourceOutboxTarget {
             .bind(&draft.content)
             .bind(content_sha256.as_str())
             .bind(draft.observed_at_unix_seconds)
-            .fetch_one(&mut *transaction)
+            .fetch_one(transaction.connection())
             .await;
             match exact {
                 Ok(1) => {
@@ -383,9 +414,13 @@ impl ProductionOutboxTarget for CognitiveSourceOutboxTarget {
                 }
                 Ok(_) => {}
                 Err(error) => {
-                    return ProductionTargetOutcome::Indeterminate {
-                        reason: error.to_string(),
-                    };
+                    return Self::complete_rollback(
+                        transaction,
+                        ProductionTargetOutcome::Indeterminate {
+                            reason: error.to_string(),
+                        },
+                    )
+                    .await;
                 }
             }
 
@@ -393,20 +428,28 @@ impl ProductionOutboxTarget for CognitiveSourceOutboxTarget {
                 "SELECT COUNT(*) FROM source_ledger WHERE source_id = ? AND source_revision = 1",
             )
             .bind(source_id.as_str())
-            .fetch_one(&mut *transaction)
+            .fetch_one(transaction.connection())
             .await;
             match same_identity {
                 Ok(0) => {}
                 Ok(_) => {
-                    return ProductionTargetOutcome::Rejected {
-                        reason: "destination source identity exists with different semantics"
-                            .to_string(),
-                    };
+                    return Self::complete_rollback(
+                        transaction,
+                        ProductionTargetOutcome::Rejected {
+                            reason: "destination source identity exists with different semantics"
+                                .to_string(),
+                        },
+                    )
+                    .await;
                 }
                 Err(error) => {
-                    return ProductionTargetOutcome::Indeterminate {
-                        reason: error.to_string(),
-                    };
+                    return Self::complete_rollback(
+                        transaction,
+                        ProductionTargetOutcome::Indeterminate {
+                            reason: error.to_string(),
+                        },
+                    )
+                    .await;
                 }
             }
 
@@ -415,16 +458,20 @@ impl ProductionOutboxTarget for CognitiveSourceOutboxTarget {
             // expectation while holding the same BEGIN IMMEDIATE transaction
             // that will publish the destination row.
             if expected_predecessor.is_some() {
-                return ProductionTargetOutcome::NotApplied {
-                    reason:
-                        "destination predecessor/CAS mismatch: source identity has no predecessor"
-                            .to_string(),
-                };
+                return Self::complete_rollback(
+                    transaction,
+                    ProductionTargetOutcome::NotApplied {
+                        reason:
+                            "destination predecessor/CAS mismatch: source identity has no predecessor"
+                                .to_string(),
+                    },
+                )
+                .await;
             }
 
             let appended = self
                 .store
-                .append_source_tx(&mut transaction, &self.access, &draft)
+                .append_source_tx(transaction.transaction(), &self.access, &draft)
                 .await;
             Self::complete_append(transaction, appended).await
         })

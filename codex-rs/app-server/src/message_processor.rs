@@ -10,6 +10,7 @@ use crate::attestation::app_server_attestation_provider;
 use crate::config_manager::ConfigManager;
 use crate::connection_rpc_gate::ConnectionRpcGate;
 use crate::current_time::app_server_time_provider;
+use crate::effective_plugin_change::PluginChangeTasks;
 use crate::error_code::internal_error;
 use crate::error_code::invalid_params;
 use crate::error_code::invalid_request;
@@ -160,6 +161,7 @@ fn reject_removed_permission_profile(request: &JSONRPCRequest) -> Result<(), JSO
 pub(crate) struct MessageProcessor {
     outgoing: Arc<OutgoingMessageSender>,
     models_refresh_worker: ModelsRefreshWorker,
+    plugin_change_tasks: PluginChangeTasks,
     turn_cost_worker: Option<TurnCostWorker>,
     skills_watcher: Arc<SkillsWatcher>,
     account_processor: AccountRequestProcessor,
@@ -178,7 +180,6 @@ pub(crate) struct MessageProcessor {
     marketplace_processor: MarketplaceRequestProcessor,
     mcp_processor: McpRequestProcessor,
     plugin_processor: PluginRequestProcessor,
-    effective_plugin_change_worker: crate::effective_plugin_change::EffectivePluginChangeWorker,
     project_processor: ProjectRequestProcessor,
     remote_control_processor: RemoteControlRequestProcessor,
     search_processor: SearchRequestProcessor,
@@ -289,6 +290,12 @@ pub(crate) struct MessageProcessorArgs {
     pub(crate) turn_queue_capacity: Option<NonZeroUsize>,
     pub(crate) external_session_observation: Option<crate::ExternalSessionObservationHost>,
     pub(crate) hepta: HeptaExtensionBindings,
+}
+
+impl Drop for MessageProcessor {
+    fn drop(&mut self) {
+        self.plugin_change_tasks.shutdown();
+    }
 }
 
 impl MessageProcessor {
@@ -429,13 +436,16 @@ impl MessageProcessor {
             thread_manager.clone(),
             analytics_events_client.clone(),
         );
-        let (effective_plugin_change_worker, on_effective_plugins_changed) =
+        let plugin_change_tasks = PluginChangeTasks::default();
+        let on_effective_plugins_changed =
             crate::effective_plugin_change::effective_plugins_changed_callback(
                 auth_manager.clone(),
                 Arc::clone(&thread_manager),
                 config_manager.clone(),
-                config_processor.clone(),
+                outgoing.clone(),
+                analytics_events_client.clone(),
                 request_serialization_queues.clone(),
+                plugin_change_tasks.clone(),
             );
         let account_processor = AccountRequestProcessor::new(
             auth_manager.clone(),
@@ -607,6 +617,7 @@ impl MessageProcessor {
         Self {
             outgoing,
             models_refresh_worker,
+            plugin_change_tasks,
             turn_cost_worker,
             skills_watcher,
             account_processor,
@@ -625,7 +636,6 @@ impl MessageProcessor {
             marketplace_processor,
             mcp_processor,
             plugin_processor,
-            effective_plugin_change_worker,
             project_processor,
             remote_control_processor,
             search_processor,
@@ -639,7 +649,7 @@ impl MessageProcessor {
     }
 
     pub(crate) fn clear_runtime_references(&self) {
-        self.effective_plugin_change_worker.stop();
+        self.plugin_change_tasks.shutdown();
         self.account_processor.clear_external_auth();
         self.apps_processor.shutdown();
         self.models_refresh_worker.shutdown();
@@ -819,11 +829,11 @@ impl MessageProcessor {
     }
 
     pub(crate) async fn drain_background_tasks(&self) {
-        self.effective_plugin_change_worker.shutdown().await;
         self.models_refresh_worker.shutdown();
         if let Some(worker) = &self.turn_cost_worker {
             worker.shutdown();
         }
+        self.plugin_change_tasks.shutdown_and_wait().await;
         self.thread_processor.drain_background_tasks().await;
     }
 

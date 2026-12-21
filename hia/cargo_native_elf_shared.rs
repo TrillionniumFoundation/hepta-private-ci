@@ -907,7 +907,10 @@ fn hia_admit_elf_shared_fd_boundary(
     link: &HiaLink<'_>,
 ) {
     if hia_shared_context(root, dir, report, link).is_some() {
-        assert_eq!(link.value("module"), "fd_transfer", "closed FD boundary");
+        assert!(
+            matches!(link.value("module"), "fd_transfer" | "fd_sync"),
+            "closed FD boundary"
+        );
         assert_eq!(
             link.value("shared_backend"),
             "gnu-ld-fd-boundary",

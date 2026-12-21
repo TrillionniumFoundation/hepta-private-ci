@@ -134,16 +134,17 @@ impl DurableInferenceControl {
         let encoded = encode(&event)?;
         // Keep the original native dispatch/output headroom, and leave space
         // for the bounded response before asking the external Observer.
-        let reserved = self
-            .journal_bytes
-            .checked_add(encoded.len() as u64)
-            .and_then(|bytes| bytes.checked_add(self.capture.pending_response_bytes()))
-            .and_then(|bytes| bytes.checked_add(RESPONSE_RESERVE_BYTES))
-            .and_then(|bytes| bytes.checked_add(2 * super::MAX_JOURNAL_LINE_BYTES as u64))
-            .ok_or(Error::ArithmeticOverflow)?;
-        if reserved > super::MAX_JOURNAL_BYTES {
-            return Err(Error::CapacityExceeded);
+        super::journal_budget::Budget {
+            journal_bytes: self.journal_bytes,
+            encoded_bytes: encoded.len() as u64,
+            capture_reserved_bytes: self.capture.pending_response_bytes(),
+            neuron_reserved_bytes: self.neuron.pending_receipt_bytes(),
+            new_response_reserved_bytes: RESPONSE_RESERVE_BYTES,
+            dispatch_output_headroom_bytes: 2 * super::MAX_JOURNAL_LINE_BYTES as u64,
+            maximum_line_bytes: u64::MAX,
+            maximum_journal_bytes: super::MAX_JOURNAL_BYTES,
         }
+        .validate()?;
         self.commit_capture(&id, event, encoded)
     }
 

@@ -30,7 +30,7 @@ pub(super) struct ObjectiveSource {
 
 impl ObjectiveSource {
     pub fn new(now_ms: u64) -> TestResult<Self> {
-        let profile_bytes = profile_json();
+        let profile_bytes = profile_json()?;
         let profile = decode_admission_profile_json_v1(&profile_bytes)?;
         let mut source = json!({
             "requestId":"objective.native.first-path","principalScopeDigest":digit_digest('3'),
@@ -202,7 +202,7 @@ fn resource(name: &str, class: &str, suffix: usize) -> serde_json::Value {
     })
 }
 
-fn profile_json() -> Vec<u8> {
+fn profile_json() -> TestResult<Vec<u8>> {
     let risk = json!({
         "evidenceSource": "profile.risk",
         "class": "principal",
@@ -226,7 +226,7 @@ fn profile_json() -> Vec<u8> {
         "abstentionAxis": "risk.abstention.value",
         "abstentionRules": [{ "sourceRule": "ask", "valueQ32": 1 }]
     });
-    serde_json::to_vec(&json!({
+    Ok(serde_json::to_vec(&json!({
         "profileId": "objective.profile.production.v1",
         "profileRevision": 1,
         "expectedInputSchemaDigest": digit_digest('1'),
@@ -273,6 +273,5 @@ fn profile_json() -> Vec<u8> {
             "externalEffectCount": resource("effects", "principal", 6)
         },
         "risk": risk
-    }))
-    .expect("profile json")
+    }))?)
 }

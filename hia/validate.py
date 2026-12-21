@@ -96,7 +96,7 @@ def manifest(repo):
         path = repo / row["hia_source"]
         sources[row["hia_source"]] = sha(path)
         require(sources[row["hia_source"]] == row["source_sha256"], f"source hash differs: {name}")
-        profile = (lock["fd_transfer_profile"] if name in platform_names else
+        profile = (lock[name + "_profile"] if name in platform_names else
                    lock.get("entry_profiles", {}).get(name, "borrowed-buffers-u32-v1"))
         require(row["entry_profile"] == profile, f"entry profile differs: {name}")
         if "raw_abi_gate" in row:
@@ -581,7 +581,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
     # or flags. Callers must make these choices in checked repository config.
     for name in ("RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER", "CARGO_BUILD_RUSTC_WRAPPER", "CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER",
                  "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "CODEX_HIA_SIMILAR_POLICY_CONFIG",
-                 "CODEX_HIA_NATIVE_LIB_DIR", "LD_PRELOAD", "CARGO_TARGET_DIR", "RUSTC", "CARGO_BUILD_RUSTC"):
+                 "CODEX_HIA_NATIVE_LIB_DIR", "LD_PRELOAD", "CARGO_TARGET_DIR", "RUSTC", "CARGO_BUILD_RUSTC",
+                 "HIA_ORACLE_RUSTC"):
         base.pop(name, None)
     try:
         source = run.stage("source", check=lambda _: source_state(repo))
@@ -639,6 +640,9 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         rust = run.stage("rustc", check=rust_tool)
         if rust["status"] == "passed":
             base["RUSTC"] = rust["result"]["path"]
+            # Environment-selected original oracles must use the same admitted
+            # executable, including its recorded entry point rather than a PATH shim.
+            base["HIA_ORACLE_RUSTC"] = rust["result"]["path"]
         native = output / "native"
         build_command = [sys.executable, repo / "hia/build.py", "--hepta-root", hepta, "--output", native]
         if native_source_producer is not None:
@@ -713,6 +717,9 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         if "fd_transfer" in data["platform_components"]:
             checks.append(("fd-build-receipt", "test_fd_transfer_build.py",
                            ["--artifacts", native], "checks"))
+        if "fd_sync" in data["platform_components"]:
+            checks.append(("fd-sync-build-receipt", "test_fd_sync_build.py",
+                           ["--artifacts", native], "checks"))
         domain_modules = list(run.summary["raw_abi_modules"][2:])
         if "learning_ledger_envelope" in domain_modules:
             require("learning_ledger_event" in domain_modules,
@@ -741,7 +748,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             command = [sys.executable, repo / "hia/tests" / script, *arguments, "--report", report]
             if script in ("test_hia_bridge_feature_routes.py",
                           "test_build_receipt.py", "test_seek_sequence.py",
-                          "test_fd_transfer_build.py", "test_supervisor_restart_abi.py",
+                          "test_fd_transfer_build.py", "test_fd_sync_build.py", "test_supervisor_restart_abi.py",
                           "test_agent_run_deadline_abi.py",
                           "test_neuron_plasticity_abi.py",
                           "test_neuron_temporal_credit_abi.py",
@@ -839,6 +846,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             native_gates = (checked_gates["current-admission"],)
             if "fd_transfer" in data["platform_components"]:
                 native_gates += (checked_gates["fd-build-receipt"],)
+            if "fd_sync" in data["platform_components"]:
+                native_gates += (checked_gates["fd-sync-build-receipt"],)
             claims["native"] = run.stage("native-target-origin",
                 depends=(source, rust, bound, build, *native_gates),
                 check=lambda _: claim("native", native_env))

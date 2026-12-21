@@ -10,6 +10,7 @@ import tempfile
 import tomllib
 import unittest
 from unittest.mock import patch
+import test_build_receipt as build_receipt
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -455,6 +456,90 @@ raise SystemExit(int(os.environ.get("EXIT_CODE", "0")))
         capture = output / "reports/supervisor_restart-abi.compiler.json"
         self.assertEqual(json.loads(capture.read_text()),
                          {"rustc": str(compiler), "profile": "current-locked"})
+
+
+    def test_environment_oracles_receive_qualified_compiler_and_wait_for_admission(self):
+        repo = self.root / "environment-oracle-repo"
+        (repo / "hia/tests").mkdir(parents=True)
+        modules = ("cognitive_learned_order", "tabular_statistics", "tabular_cell_bounds")
+        for module in modules:
+            script = repo / "hia/tests" / f"test_{module}_abi.py"
+            script.write_text(
+                "import json, os, sys\nfrom pathlib import Path\n"
+                "report = Path(sys.argv[sys.argv.index('--report') + 1])\n"
+                "report.with_suffix('.compiler.json').write_text(json.dumps({\n"
+                "    key: os.environ.get(key) for key in ('RUSTC', 'HIA_ORACLE_RUSTC')}))\n"
+                "report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))\n")
+        compiler = self.root / "qualified-real-compiler-path-fixture"
+        data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "domain_abi_modules": list(modules),
+                "platform_count": 0, "platform_components": []}
+        real_stage = validate.Run.stage
+
+        for admitted in (True, False):
+            with self.subTest(admitted=admitted):
+                def stage(run, name, command=None, **options):
+                    if name in {f"{module}-abi" for module in modules}:
+                        return real_stage(run, name, command, **options)
+                    result = {"temporary-directory": {"path": str(self.root)}, "manifest": data,
+                              "rustc": {"path": str(compiler)},
+                              "nextest-configuration": {"sha256": "fixture"}}.get(name, {})
+                    status = "failed" if name == "rustc" and not admitted else "passed"
+                    item = {"name": name, "status": status, "result": result}
+                    run.summary["stages"].append(item)
+                    return item
+
+                output = self.root / ("environment-admitted" if admitted else "environment-blocked")
+                output.mkdir()
+                with patch.dict(os.environ, {"RUSTC": "unqualified-inherited-compiler",
+                                             "HIA_ORACLE_RUSTC": "unqualified-inherited-oracle"}), \
+                     patch.object(validate.Run, "stage", stage), \
+                     patch.object(validate, "prepare_runtime_support", return_value={}), \
+                     patch.object(validate, "owner_tests"):
+                    returned = validate.validate(repo, output, self.root / "compiler", None)
+                self.assertEqual(returned, 0 if admitted else 1)
+                summary = json.loads((output / "summary.json").read_text())
+                for module in modules:
+                    capture = output / "reports" / f"{module}-abi.compiler.json"
+                    if admitted:
+                        self.assertEqual(json.loads(capture.read_text()),
+                                         {"RUSTC": str(compiler), "HIA_ORACLE_RUSTC": str(compiler)})
+                    else:
+                        self.assertFalse(capture.exists())
+                        gate = next(row for row in summary["stages"] if row["name"] == f"{module}-abi")
+                        self.assertEqual((gate["status"], gate["dependencies"]), ("blocked", ["rustc"]))
+
+
+    def test_receipt_keeps_repeated_mutations_and_rejects_duplicate_case_identities(self):
+        relative = ("artifacts/build.json", "artifacts/native-archive/selection.json",
+                    "artifacts/native-elf-shared/selection.json", "artifacts/build.json")
+        first = list(build_receipt.mutation_cases(self.root, [self.root / p for p in relative]))
+        relocated = self.root / "relocated"
+        second = list(build_receipt.mutation_cases(relocated, [relocated / p for p in relative]))
+        self.assertEqual([path for _, path in first], [self.root / p for p in relative])
+        self.assertEqual([label for label, _ in first], [label for label, _ in second])
+        self.assertEqual(len({label for label, _ in first}), len(relative))
+        self.assertTrue(all(str(self.root) not in label for label, _ in first))
+        report = self.root / "receipt.json"
+        modules = ("objective_timestamp", "network_host")
+        cases = ["accepted-" + module for module in modules] + [label for label, _ in first]
+
+        def admit(selected):
+            report.write_text(json.dumps({"status": "passed", "mutation_module": "objective_timestamp",
+                                          "checks": len(selected), "cases": selected}))
+            return validate.qualification.p3_raw_result(
+                report, "build", self.root, {}, Path(sys.executable), {"modules": modules},
+                lambda path: {"path": str(path), "sha256": validate.sha(path)})
+
+        self.assertEqual(admit(cases)["checks"], len(cases))
+        # Real native backends contain both identical basenames and repeated
+        # scheduled paths. All of those mutations remain required executions.
+        old_names = ["accepted-" + module for module in modules] + [
+            "changed-bytes-" + Path(path).name for path in relative]
+        with self.assertRaisesRegex(ValueError, "did not cover every current module"):
+            admit(old_names)
+        with self.assertRaisesRegex(ValueError, "did not cover every current module"):
+            admit(cases[1:])
 
 
 class NduValidationTests(unittest.TestCase):

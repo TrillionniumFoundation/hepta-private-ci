@@ -22,6 +22,7 @@ mod lease_native;
 mod ledger;
 mod model;
 mod outbox;
+mod schema_manifest;
 mod split_receipt_gate;
 mod sqlite;
 mod terminal_transition;

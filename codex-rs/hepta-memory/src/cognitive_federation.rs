@@ -303,119 +303,125 @@ impl CognitiveStore {
             &request.consumer_agent_id,
             &request.scope,
         );
-        let mut transaction = self.pool.begin().await.map_err(unavailable)?;
-        let previous = sqlx::query(
-            "SELECT e.*, e.owner_workspace_sha256 AS workspace_sha256
-             FROM memory_federation_heads h JOIN memory_federation_events e
-               ON e.capability_id = h.capability_id AND e.revision = h.revision
-             WHERE h.capability_id = ?",
-        )
-        .bind(capability_id.as_str())
-        .fetch_optional(&mut *transaction)
-        .await
-        .map_err(unavailable)?
-        .map(decode_event)
-        .transpose()?;
-        let (revision, generation) = match previous {
-            None => {
-                let identities: i64 =
-                    sqlx::query_scalar("SELECT COUNT(*) FROM memory_federation_heads")
-                        .fetch_one(&mut *transaction)
-                        .await
-                        .map_err(unavailable)?;
-                if identities
-                    >= to_i64(
-                        MAX_FEDERATION_CAPABILITIES_PER_STORE,
-                        "federation capability count",
-                    )?
-                {
-                    return Err(CognitiveStoreError::Invalid(
-                        "memory federation capability store is full".to_string(),
-                    ));
+        let mut transaction = self.begin_deferred_write_transaction().await?;
+        let result: Result<_, CognitiveStoreError> = async {
+            let previous = sqlx::query(
+                "SELECT e.*, e.owner_workspace_sha256 AS workspace_sha256
+                 FROM memory_federation_heads h JOIN memory_federation_events e
+                   ON e.capability_id = h.capability_id AND e.revision = h.revision
+                 WHERE h.capability_id = ?",
+            )
+            .bind(capability_id.as_str())
+            .fetch_optional(transaction.connection())
+            .await
+            .map_err(unavailable)?
+            .map(decode_event)
+            .transpose()?;
+            let (revision, generation) = match previous {
+                None => {
+                    let identities: i64 =
+                        sqlx::query_scalar("SELECT COUNT(*) FROM memory_federation_heads")
+                            .fetch_one(transaction.connection())
+                            .await
+                            .map_err(unavailable)?;
+                    if identities
+                        >= to_i64(
+                            MAX_FEDERATION_CAPABILITIES_PER_STORE,
+                            "federation capability count",
+                        )?
+                    {
+                        return Err(CognitiveStoreError::Invalid(
+                            "memory federation capability store is full".to_string(),
+                        ));
+                    }
+                    (1, 1)
                 }
-                (1, 1)
-            }
-            Some(previous) => {
-                require_stable_binding(
-                    &previous.capability,
-                    &self.owner_agent_id,
-                    &request.consumer_agent_id,
-                    &request.scope,
-                )?;
-                if previous.action == FederationAction::Grant
-                    && request.effective_at_unix_seconds
-                        < previous.capability.expires_at_unix_seconds
-                {
-                    return Err(CognitiveStoreError::Conflict(
-                        "an overlapping memory federation grant is already active".to_string(),
-                    ));
-                }
-                let revision = previous.capability.revision.checked_add(1).ok_or_else(|| {
-                    CognitiveStoreError::Conflict("memory federation revision overflow".to_string())
-                })?;
-                let generation =
-                    previous
-                        .capability
-                        .generation
-                        .checked_add(1)
-                        .ok_or_else(|| {
+                Some(previous) => {
+                    require_stable_binding(
+                        &previous.capability,
+                        &self.owner_agent_id,
+                        &request.consumer_agent_id,
+                        &request.scope,
+                    )?;
+                    if previous.action == FederationAction::Grant
+                        && request.effective_at_unix_seconds
+                            < previous.capability.expires_at_unix_seconds
+                    {
+                        return Err(CognitiveStoreError::Conflict(
+                            "an overlapping memory federation grant is already active".to_string(),
+                        ));
+                    }
+                    let revision =
+                        previous.capability.revision.checked_add(1).ok_or_else(|| {
                             CognitiveStoreError::Conflict(
-                                "memory federation generation overflow".to_string(),
+                                "memory federation revision overflow".to_string(),
                             )
                         })?;
-                if revision > MAX_FEDERATION_CAPABILITY_REVISIONS {
+                    let generation =
+                        previous
+                            .capability
+                            .generation
+                            .checked_add(1)
+                            .ok_or_else(|| {
+                                CognitiveStoreError::Conflict(
+                                    "memory federation generation overflow".to_string(),
+                                )
+                            })?;
+                    if revision > MAX_FEDERATION_CAPABILITY_REVISIONS {
+                        return Err(CognitiveStoreError::Conflict(
+                            "memory federation capability exhausted its revision bound".to_string(),
+                        ));
+                    }
+                    (revision, generation)
+                }
+            };
+            let capability = FederationCapability {
+                id: capability_id,
+                owner_agent_id: self.owner_agent_id.clone(),
+                consumer_agent_id: request.consumer_agent_id.clone(),
+                scope: request.scope.clone(),
+                generation,
+                revision,
+                effective_at_unix_seconds: request.effective_at_unix_seconds,
+                expires_at_unix_seconds: request.expires_at_unix_seconds,
+            };
+            insert_event(
+                transaction.transaction(),
+                &capability,
+                FederationAction::Grant,
+                request.effective_at_unix_seconds,
+            )
+            .await?;
+            if revision == 1 {
+                sqlx::query(
+                    "INSERT INTO memory_federation_heads (capability_id, revision) VALUES (?, ?)",
+                )
+                .bind(capability.id.as_str())
+                .bind(to_i64(revision, "federation revision")?)
+                .execute(transaction.connection())
+                .await
+                .map_err(unavailable)?;
+            } else {
+                let updated = sqlx::query(
+                    "UPDATE memory_federation_heads SET revision = ?
+                     WHERE capability_id = ? AND revision = ?",
+                )
+                .bind(to_i64(revision, "federation revision")?)
+                .bind(capability.id.as_str())
+                .bind(to_i64(revision - 1, "previous federation revision")?)
+                .execute(transaction.connection())
+                .await
+                .map_err(unavailable)?;
+                if updated.rows_affected() != 1 {
                     return Err(CognitiveStoreError::Conflict(
-                        "memory federation capability exhausted its revision bound".to_string(),
+                        "memory federation head changed during grant".to_string(),
                     ));
                 }
-                (revision, generation)
             }
-        };
-        let capability = FederationCapability {
-            id: capability_id,
-            owner_agent_id: self.owner_agent_id.clone(),
-            consumer_agent_id: request.consumer_agent_id.clone(),
-            scope: request.scope.clone(),
-            generation,
-            revision,
-            effective_at_unix_seconds: request.effective_at_unix_seconds,
-            expires_at_unix_seconds: request.expires_at_unix_seconds,
-        };
-        insert_event(
-            &mut transaction,
-            &capability,
-            FederationAction::Grant,
-            request.effective_at_unix_seconds,
-        )
-        .await?;
-        if revision == 1 {
-            sqlx::query(
-                "INSERT INTO memory_federation_heads (capability_id, revision) VALUES (?, ?)",
-            )
-            .bind(capability.id.as_str())
-            .bind(to_i64(revision, "federation revision")?)
-            .execute(&mut *transaction)
-            .await
-            .map_err(unavailable)?;
-        } else {
-            let updated = sqlx::query(
-                "UPDATE memory_federation_heads SET revision = ?
-                 WHERE capability_id = ? AND revision = ?",
-            )
-            .bind(to_i64(revision, "federation revision")?)
-            .bind(capability.id.as_str())
-            .bind(to_i64(revision - 1, "previous federation revision")?)
-            .execute(&mut *transaction)
-            .await
-            .map_err(unavailable)?;
-            if updated.rows_affected() != 1 {
-                return Err(CognitiveStoreError::Conflict(
-                    "memory federation head changed during grant".to_string(),
-                ));
-            }
+            Ok(capability)
         }
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(capability)
+        .await;
+        transaction.finish(result).await
     }
 
     pub async fn revoke_federated_recall(
@@ -439,59 +445,62 @@ impl CognitiveStore {
                 "memory federation capability exhausted its revision bound".to_string(),
             ));
         }
-        let mut transaction = self.pool.begin().await.map_err(unavailable)?;
-        let current = sqlx::query(
-            "SELECT e.*, e.owner_workspace_sha256 AS workspace_sha256
-             FROM memory_federation_heads h JOIN memory_federation_events e
-               ON e.capability_id = h.capability_id AND e.revision = h.revision
-             WHERE h.capability_id = ?",
-        )
-        .bind(capability.id.as_str())
-        .fetch_optional(&mut *transaction)
-        .await
-        .map_err(unavailable)?
-        .ok_or_else(|| {
-            CognitiveStoreError::Conflict("memory federation capability is missing".to_string())
-        })
-        .and_then(decode_event)?;
-        if current.action != FederationAction::Grant || current.capability != *capability {
-            return Err(CognitiveStoreError::Conflict(
-                "memory federation capability is no longer the current grant".to_string(),
-            ));
+        let mut transaction = self.begin_deferred_write_transaction().await?;
+        let result: Result<_, CognitiveStoreError> = async {
+            let current = sqlx::query(
+                "SELECT e.*, e.owner_workspace_sha256 AS workspace_sha256
+                 FROM memory_federation_heads h JOIN memory_federation_events e
+                   ON e.capability_id = h.capability_id AND e.revision = h.revision
+                 WHERE h.capability_id = ?",
+            )
+            .bind(capability.id.as_str())
+            .fetch_optional(transaction.connection())
+            .await
+            .map_err(unavailable)?
+            .ok_or_else(|| {
+                CognitiveStoreError::Conflict("memory federation capability is missing".to_string())
+            })
+            .and_then(decode_event)?;
+            if current.action != FederationAction::Grant || current.capability != *capability {
+                return Err(CognitiveStoreError::Conflict(
+                    "memory federation capability is no longer the current grant".to_string(),
+                ));
+            }
+            let revoked = FederationCapability {
+                revision: next_revision,
+                ..capability.clone()
+            };
+            insert_event(
+                transaction.transaction(),
+                &revoked,
+                FederationAction::Revoke,
+                revoked_at_unix_seconds,
+            )
+            .await?;
+            let updated = sqlx::query(
+                "UPDATE memory_federation_heads SET revision = ?
+                 WHERE capability_id = ? AND revision = ?",
+            )
+            .bind(to_i64(next_revision, "federation revision")?)
+            .bind(capability.id.as_str())
+            .bind(to_i64(capability.revision, "previous federation revision")?)
+            .execute(transaction.connection())
+            .await
+            .map_err(unavailable)?;
+            if updated.rows_affected() != 1 {
+                return Err(CognitiveStoreError::Conflict(
+                    "memory federation head changed during revoke".to_string(),
+                ));
+            }
+            Ok(FederationRevocation {
+                capability_id: capability.id.clone(),
+                generation: capability.generation,
+                revision: next_revision,
+                revoked_at_unix_seconds,
+            })
         }
-        let revoked = FederationCapability {
-            revision: next_revision,
-            ..capability.clone()
-        };
-        insert_event(
-            &mut transaction,
-            &revoked,
-            FederationAction::Revoke,
-            revoked_at_unix_seconds,
-        )
-        .await?;
-        let updated = sqlx::query(
-            "UPDATE memory_federation_heads SET revision = ?
-             WHERE capability_id = ? AND revision = ?",
-        )
-        .bind(to_i64(next_revision, "federation revision")?)
-        .bind(capability.id.as_str())
-        .bind(to_i64(capability.revision, "previous federation revision")?)
-        .execute(&mut *transaction)
-        .await
-        .map_err(unavailable)?;
-        if updated.rows_affected() != 1 {
-            return Err(CognitiveStoreError::Conflict(
-                "memory federation head changed during revoke".to_string(),
-            ));
-        }
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(FederationRevocation {
-            capability_id: capability.id.clone(),
-            generation: capability.generation,
-            revision: next_revision,
-            revoked_at_unix_seconds,
-        })
+        .await;
+        transaction.finish(result).await
     }
 
     pub async fn revoke_federated_recall_by_id(

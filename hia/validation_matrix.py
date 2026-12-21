@@ -75,6 +75,8 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         reports["native-elf-shared-budget"] = "native_calls"
     if "fd_transfer" in data["platform_components"]:
         reports["fd-build-receipt"] = "checks"
+    if "fd_sync" in data["platform_components"]:
+        reports["fd-sync-build-receipt"] = "checks"
     for module in (*BASE_ABI, *data["domain_abi_modules"]):
         reports[module + "-abi"] = "checks" if module == "learning_ledger_envelope" else "native_calls"
     if "ndu_fixed" in data["domain_abi_modules"]:
@@ -202,6 +204,41 @@ def replay_exec_inventory(path, receipt, original=None):
     prior = {key: value for key, value in receipt.items() if key not in ("record", "binaries")}
     require(selected == prior, "Exec compiled selection differs from its admitted receipt")
     return {**selected, "record": receipt["record"]}
+
+
+def admit_package_report(repo, path):
+    """Re-admit one complete local consumer report before packaging its CLI."""
+    import validate
+    summary = json.loads(path.read_text())
+    require(summary.get("schema") == "codex.hia.validation.v1" and
+            summary.get("status") == "passed" and summary.get("whole_product_qualified") is False,
+            "unsuccessful or overclaimed validation summary")
+    selected = summary.get("plan", {})
+    options = ("compiler_prepared", "native_archive", "native_elf_naming",
+               "native_source_preparation", "native_elf_shared")
+    require(all(type(selected.get(key)) is bool for key in options) and
+            selected.get("complete_consumer_gate_enabled") is True,
+            "packaging requires the complete current consumer qualification")
+    mode = summary.get("consumer_mode")
+    require(mode in MODES, "packaging requires one consumer mode")
+    source = validate.source_state(repo)
+    data = validate.manifest(repo)
+    expected = plan(data, mode, **{key: selected[key] for key in options}, complete_consumers=True)
+    admitted = coverage(summary, expected)
+    stages = {row["name"]: row for row in summary["stages"]}
+    bound = identity(repo, data, source)
+    require(summary.get("input_identity") == bound and
+            stages["input-identity"].get("result") == bound and
+            stages["source"].get("result") == source and
+            stages["manifest"].get("result") == data and
+            stages["plan-coverage"].get("result") == admitted,
+            "package qualification source or coverage receipts differ")
+    compiler = stages["hepta-source"].get("result", {})
+    require(compiler.get("revision") == data["lock"]["revision"] and
+            compiler.get("status") == "" and re.fullmatch(r"[0-9a-f]{40}", compiler.get("tree", "")),
+            "package qualification compiler pin or tree differs")
+    check_evidence(repo, path.parent, summary)
+    return admitted
 
 
 def check_evidence(repo, root, summary):

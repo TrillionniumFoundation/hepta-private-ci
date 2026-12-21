@@ -319,7 +319,7 @@ def admit(directory, build, source_root=HIA):
         if platform:
             from fd_build import FIELDS
             fields, prefix = FIELDS, "codex.hia.fd-static-link.v6"
-            require(name == "fd_transfer" and extensions["shared_backend"] == FD_BOUNDARY,
+            require(name in ("fd_transfer", "fd_sync") and extensions["shared_backend"] == FD_BOUNDARY,
                     "non-pure linker boundary differs")
         else:
             fields, prefix = LINK_FIELDS, "codex.hia.static-link.v6"

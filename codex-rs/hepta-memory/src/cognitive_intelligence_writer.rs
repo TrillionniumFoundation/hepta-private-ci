@@ -91,16 +91,11 @@ impl CognitiveStore {
         draft: &MemoryDraft,
         facts: &KgFactSetDraft,
     ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let receipt = self
-            .remember_with_kg_tx(&mut transaction, access, source, draft, facts)
-            .await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(receipt)
+            .remember_with_kg_tx(transaction.transaction(), access, source, draft, facts)
+            .await;
+        transaction.finish(receipt).await
     }
 
     pub(crate) async fn remember_with_kg_tx(
@@ -150,14 +145,10 @@ impl CognitiveStore {
         draft: &MemoryRevisionDraft,
         facts: &KgFactSetDraft,
     ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let receipt = self
             .correct_with_kg_tx(
-                &mut transaction,
+                transaction.transaction(),
                 access,
                 CorrectionTarget {
                     memory_id,
@@ -167,9 +158,8 @@ impl CognitiveStore {
                 draft,
                 facts,
             )
-            .await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(receipt)
+            .await;
+        transaction.finish(receipt).await
     }
 
     #[allow(
@@ -231,23 +221,18 @@ impl CognitiveStore {
         source: &SourceDraft,
         draft: &ForgetMemoryDraft,
     ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let receipt = self
             .forget_with_kg_tx(
-                &mut transaction,
+                transaction.transaction(),
                 access,
                 memory_id,
                 expected_revision,
                 source,
                 draft,
             )
-            .await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(receipt)
+            .await;
+        transaction.finish(receipt).await
     }
 
     pub(crate) async fn forget_with_kg_tx(

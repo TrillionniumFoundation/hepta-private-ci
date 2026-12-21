@@ -101,7 +101,10 @@ def compare_preference_consumers(work, directory, report, dependencies, bridge):
     libraries = list(dependencies.glob("libcodex_hepta_types-*.rlib"))
     require(len(libraries) == 1, "ambiguous real frozen primitive types")
     paths = [Path(__file__).resolve(), libraries[0], bridge,
-             directory / "libcodex_hia_types_fixed.a", directory / "libcodex_hia_ndu_pareto.a"]
+             directory / "libcodex_hia_types_fixed.a", directory / "libcodex_hia_ndu_pareto.a",
+             directory / "libcodex_hia_ndu_scalarization.a",
+             directory / "libcodex_hia_ndu_aggregation.a",
+             directory / "libcodex_hia_ndu_preference.a"]
     inputs.update({str(p): sha(p) for p in paths})
     outputs, binaries, commands = [], [], []
     rustc = os.environ.get("RUSTC", "rustc")
@@ -117,9 +120,10 @@ def compare_preference_consumers(work, directory, report, dependencies, bridge):
                 content = path.read_text()
             (folder / (name + ".rs")).write_text(content)
         if label == "current":
-            path = ROOT / "codex-rs/hepta-ndu/src/fixed_native.rs"
-            inputs[str(path)] = sha(path)
-            (folder / path.name).write_bytes(path.read_bytes())
+            for name in ("fixed_native", "preference_native"):
+                path = ROOT / "codex-rs/hepta-ndu/src" / (name + ".rs")
+                inputs[str(path)] = sha(path)
+                (folder / path.name).write_bytes(path.read_bytes())
         driver = folder / "main.rs"
         driver.write_text(DRIVER)
         binary = folder / "consumer"
@@ -129,6 +133,9 @@ def compare_preference_consumers(work, directory, report, dependencies, bridge):
         if label == "current":
             command.extend(["--cfg", 'feature="hia-native"', "-L", "native=" + str(directory),
                             "-l", "static=codex_hia_types_fixed", "-l", "static=codex_hia_ndu_pareto",
+                            "-l", "static=codex_hia_ndu_scalarization",
+                            "-l", "static=codex_hia_ndu_aggregation",
+                            "-l", "static=codex_hia_ndu_preference",
                             "--extern", "codex_utils_hia_native=" + str(bridge)])
         result = subprocess.run(command, capture_output=True, timeout=120)
         (folder / "compile.stdout").write_bytes(result.stdout)
@@ -163,6 +170,6 @@ def compare_preference_consumers(work, directory, report, dependencies, bridge):
     report["preference_consumer"] = {
         "cases": len(outputs[0]), "authority": authority, "commands": commands, "binaries": binaries,
         "errors": sorted(errors), "inputs": dict(inputs), "passed": True,
-        "scope": "Complete original/current solver, preference state, per-step revisions and digests, local termination, projection counts and typed failures with the actual native multiplication adapter. No durable owner or product activation.",
+        "scope": "Complete original/current solver, preference state, per-step revisions and digests, local termination, projection counts and typed failures with the current native preference adapter. No durable owner or product activation.",
     }
     return inputs

@@ -47,7 +47,7 @@ class MatrixTests(unittest.TestCase):
         return subprocess.check_output(["git", "-C", str(self.repo), *args], text=True).strip()
 
     def write_pair(self, native_elf_naming=False, native_archive=False, native_source_producer=False,
-                   native_elf_shared=False):
+                   native_elf_shared=False, complete_consumers=False):
         self.summaries = []
         self.prepared_reports = []
         for mode, path in zip(matrix.MODES, self.paths):
@@ -56,7 +56,8 @@ class MatrixTests(unittest.TestCase):
                 (root / name).mkdir(parents=True, exist_ok=True)
             plan = matrix.plan(self.data, mode, True, native_archive=native_archive,
                                native_elf_naming=native_elf_naming,
-                               native_source_preparation=native_source_producer, native_elf_shared=native_elf_shared)
+                               native_source_preparation=native_source_producer, native_elf_shared=native_elf_shared,
+                               complete_consumers=complete_consumers)
             rows = {name: {"name": name, "status": "passed", "result": {}} for name in plan["stages"]}
             # Routing and provenance fixture only, not a compiled build or resource witness.
             native_dir = root / "native"
@@ -191,6 +192,73 @@ class MatrixTests(unittest.TestCase):
         result = self.admit()
         self.assertEqual((result["status"], result["consumer_modes"], result["whole_product_qualified"]),
                          ("passed", ["default", "native"], False))
+
+    def test_sync_receipt_is_required_by_plan_coverage_and_replay(self):
+        self.data.update(platform_components=["fd_transfer", "fd_sync"], platform_count=2,
+                         domain_abi_modules=["fd_transfer", "fd_sync"])
+        self.write_pair()
+        name = "fd-sync-build-receipt"
+        for summary in self.summaries:
+            self.assertIn(name, summary["plan"]["reports"])
+            self.assertEqual(summary["plan"]["reports"][name], "checks")
+            self.assertIn("fd_sync-abi", summary["plan"]["reports"])
+            self.assertIn("fd-build-receipt", summary["plan"]["reports"])
+        self.assertEqual(self.admit()["status"], "passed")
+        original = copy.deepcopy(self.summaries)
+        for mode in range(2):
+            for corruption in ("missing", "shortened-plan", "zero-checks", "failed"):
+                with self.subTest(mode=mode, corruption=corruption):
+                    self.summaries = copy.deepcopy(original)
+                    row = self.row(name, mode)
+                    if corruption in ("missing", "shortened-plan"):
+                        self.summaries[mode]["stages"].remove(row)
+                        if corruption == "shortened-plan":
+                            self.summaries[mode]["plan"]["stages"].remove(name)
+                            del self.summaries[mode]["plan"]["reports"][name]
+                    elif corruption == "zero-checks":
+                        row["result"]["checks"] = 0
+                    else:
+                        row["status"] = "failed"
+                    with self.assertRaises(ValueError):
+                        self.admit()
+            self.summaries = copy.deepcopy(original)
+            report = self.paths[mode].parent / "reports" / (name + ".json")
+            previous = report.read_bytes()
+            report.write_text(json.dumps({"passed": True, "skipped": 0, "checks": 0}))
+            with self.subTest(mode=mode, corruption="report-replay"), self.assertRaises(ValueError):
+                self.admit()
+            report.write_bytes(previous)
+
+    def test_package_report_requires_the_current_full_plan_and_evidence_replay(self):
+        self.data["owners"].append({"package": matrix.qualification.A.PACKAGE, "modules": []})
+        self.write_pair(complete_consumers=True)
+        with patch.object(validate, "manifest", return_value=self.data), \
+             patch.object(matrix, "check_evidence") as replay:
+            admitted = matrix.admit_package_report(self.repo, self.paths[1])
+            self.assertGreater(admitted["owner_runs"], 0)
+            replay.assert_called_once_with(self.repo, self.paths[1].parent, self.summaries[1])
+        # The real plan/coverage checks must reject missing raw ABI or owner work,
+        # even if both the top-level status and the remaining rows say passed.
+        original = copy.deepcopy(self.summaries)
+        self.row("hepta-source", 1)["result"]["revision"] = "0" * 40
+        self.save()
+        with patch.object(validate, "manifest", return_value=self.data), \
+             self.assertRaisesRegex(ValueError, "compiler pin"):
+            matrix.admit_package_report(self.repo, self.paths[1])
+        for stage in ("responses_dispatch-abi", "native-codex-utils-string"):
+            for shorten_plan in (False, True):
+                self.summaries = copy.deepcopy(original)
+                self.summaries[1]["stages"].remove(self.row(stage, 1))
+                if shorten_plan:
+                    self.summaries[1]["plan"]["stages"].remove(stage)
+                self.save()
+                with self.subTest(stage=stage, shorten_plan=shorten_plan), \
+                     patch.object(validate, "manifest", return_value=self.data), \
+                     self.assertRaisesRegex(ValueError, "plan changed|applicable stages"):
+                    matrix.admit_package_report(self.repo, self.paths[1])
+        self.write_pair()
+        with self.assertRaisesRegex(ValueError, "complete current"):
+            matrix.admit_package_report(self.repo, self.paths[1])
 
     def test_missing_duplicate_or_wrong_mode_and_job_result_fail(self):
         for paths in ([], self.paths[:1], [self.paths[0], self.paths[0]]):

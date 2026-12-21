@@ -27,6 +27,7 @@ use crate::DurableOperationState;
 use crate::DurableOutboxState;
 use crate::MAX_DURABLE_CLAIM_BATCH;
 use crate::MAX_DURABLE_LEASE_MS;
+use crate::MAX_DURABLE_OUTBOX_ATTEMPTS;
 use crate::MAX_DURABLE_PENDING_OPERATIONS;
 use crate::OperationBacklogMetrics;
 use crate::OutboxStatusV1;
@@ -1404,7 +1405,393 @@ async fn verify_store(pool: &SqlitePool) -> Result<(), DurableOperationError> {
             "foreign key check failed".to_owned(),
         ));
     }
+    let mut tx = pool.begin().await.map_err(sqlx_error)?;
+    verify_ledger_outbox_parity(&mut tx).await?;
+    verify_operation_rows(&mut tx).await?;
+    tx.commit().await.map_err(sqlx_error)
+}
+
+async fn verify_ledger_outbox_parity(
+    tx: &mut Transaction<'_, Sqlite>,
+) -> Result<(), DurableOperationError> {
+    let missing_outbox = sqlx::query(
+        "SELECT l.scope_id, l.operation_id
+         FROM operation_ledger l
+         LEFT JOIN cross_owner_outbox o
+           ON o.scope_id = l.scope_id AND o.operation_id = l.operation_id
+         WHERE o.operation_id IS NULL
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = missing_outbox {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {scope}/{operation} has no outbox row"
+        )));
+    }
+    let orphan_outbox = sqlx::query(
+        "SELECT o.scope_id, o.operation_id
+         FROM cross_owner_outbox o
+         LEFT JOIN operation_ledger l
+           ON l.scope_id = o.scope_id AND l.operation_id = o.operation_id
+         WHERE l.operation_id IS NULL
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = orphan_outbox {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "outbox {scope}/{operation} has no operation row"
+        )));
+    }
+    let duplicate_outbox = sqlx::query(
+        "SELECT scope_id, operation_id, COUNT(*) AS row_count
+         FROM cross_owner_outbox
+         GROUP BY scope_id, operation_id
+         HAVING COUNT(*) != 1
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = duplicate_outbox {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        let count: i64 = row.try_get("row_count").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {scope}/{operation} has {count} outbox rows"
+        )));
+    }
+    let active_tombstone_collision = sqlx::query(
+        "SELECT l.scope_id, l.operation_id
+         FROM operation_ledger l
+         JOIN operation_tombstones t
+           ON t.scope_id = l.scope_id AND t.operation_id = l.operation_id
+         LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    if let Some(row) = active_tombstone_collision {
+        let scope: String = row.try_get("scope_id").map_err(sqlx_error)?;
+        let operation: String = row.try_get("operation_id").map_err(sqlx_error)?;
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {scope}/{operation} exists in both active and retired identity sets"
+        )));
+    }
     Ok(())
+}
+
+fn validate_operation_record(record: &DurableOperationRecord) -> Result<(), DurableOperationError> {
+    if record.semantic_digest != record.intent.semantic_digest() {
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {} semantic digest does not match its stored fields",
+            record.intent.operation_id
+        )));
+    }
+    if record.revision == 0
+        || record.updated_at_unix_ms < record.created_at_unix_ms
+        || record
+            .terminal_at_unix_ms
+            .is_some_and(|terminal| terminal < record.created_at_unix_ms)
+    {
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {} has invalid revision or timestamps",
+            record.intent.operation_id
+        )));
+    }
+    for (name, digest) in [
+        ("authority", record.authority_digest),
+        ("dispatch", record.dispatch_digest),
+        ("indeterminate", record.indeterminate_digest),
+        ("terminal evidence", record.terminal_evidence_digest),
+    ] {
+        if digest.is_some_and(Digest32::is_zero) {
+            return Err(DurableOperationError::Corrupt(format!(
+                "operation {} has a zero {name} digest",
+                record.intent.operation_id
+            )));
+        }
+    }
+    let terminal_fields_complete = record.terminal_outcome.is_some()
+        && record.terminal_evidence_digest.is_some()
+        && record.terminal_observer_id.is_some()
+        && record.terminal_observer_generation.is_some()
+        && record.terminal_at_unix_ms.is_some();
+    if record.state.is_terminal() != terminal_fields_complete {
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {} terminal fields disagree with state {:?}",
+            record.intent.operation_id, record.state
+        )));
+    }
+    if record.state.is_terminal()
+        && record.terminal_outcome
+            != Some(match record.state {
+                DurableOperationState::Applied => ReconciliationOutcome::Applied,
+                DurableOperationState::NotApplied => ReconciliationOutcome::NotApplied,
+                DurableOperationState::Quarantined => ReconciliationOutcome::Quarantined,
+                _ => unreachable!("terminal state checked above"),
+            })
+    {
+        return Err(DurableOperationError::Corrupt(format!(
+            "operation {} terminal outcome disagrees with terminal state",
+            record.intent.operation_id
+        )));
+    }
+    match record.state {
+        DurableOperationState::Prepared => {
+            if record.authority_epoch.is_some()
+                || record.authority_digest.is_some()
+                || record.dispatch_digest.is_some()
+                || record.indeterminate_digest.is_some()
+            {
+                return Err(DurableOperationError::Corrupt(format!(
+                    "prepared operation {} carries dispatch evidence",
+                    record.intent.operation_id
+                )));
+            }
+        }
+        DurableOperationState::Dispatching => {
+            if record.authority_epoch.is_none()
+                || record.authority_digest.is_none()
+                || record.dispatch_digest.is_some()
+                || record.indeterminate_digest.is_some()
+            {
+                return Err(DurableOperationError::Corrupt(format!(
+                    "dispatching operation {} has incomplete authority evidence",
+                    record.intent.operation_id
+                )));
+            }
+        }
+        DurableOperationState::Dispatched => {
+            if record.authority_epoch.is_none()
+                || record.authority_digest.is_none()
+                || record.dispatch_digest.is_none()
+                || record.indeterminate_digest.is_some()
+            {
+                return Err(DurableOperationError::Corrupt(format!(
+                    "dispatched operation {} has incomplete dispatch evidence",
+                    record.intent.operation_id
+                )));
+            }
+        }
+        DurableOperationState::Indeterminate => {
+            if record.indeterminate_digest.is_none() {
+                return Err(DurableOperationError::Corrupt(format!(
+                    "indeterminate operation {} lacks uncertainty evidence",
+                    record.intent.operation_id
+                )));
+            }
+        }
+        DurableOperationState::Applied
+        | DurableOperationState::NotApplied
+        | DurableOperationState::Quarantined => {}
+    }
+    Ok(())
+}
+
+fn validate_outbox_status(
+    status: &OutboxStatusV1,
+    operation: &DurableOperationRecord,
+) -> Result<(), DurableOperationError> {
+    if status.attempts > MAX_DURABLE_OUTBOX_ATTEMPTS
+        || status.fence < operation.writer_fence
+        || status.updated_at_unix_ms < status.created_at_unix_ms
+        || status.created_at_unix_ms != operation.created_at_unix_ms
+        || status.acknowledgement_digest.is_some_and(Digest32::is_zero)
+    {
+        return Err(DurableOperationError::Corrupt(format!(
+            "outbox metadata is invalid for operation {}",
+            operation.intent.operation_id
+        )));
+    }
+    let pair_is_legal = matches!(
+        (operation.state, status.state),
+        (
+            DurableOperationState::Dispatched,
+            DurableOutboxState::Leased
+        ) | (DurableOperationState::Prepared, DurableOutboxState::Queued)
+            | (DurableOperationState::Prepared, DurableOutboxState::Leased)
+            | (
+                DurableOperationState::Dispatching,
+                DurableOutboxState::Leased
+            )
+            | (
+                DurableOperationState::Dispatched,
+                DurableOutboxState::Acknowledged
+            )
+            | (
+                DurableOperationState::Indeterminate,
+                DurableOutboxState::Indeterminate
+            )
+            | (
+                DurableOperationState::Indeterminate,
+                DurableOutboxState::Acknowledged
+            )
+            | (
+                DurableOperationState::Applied,
+                DurableOutboxState::Acknowledged
+            )
+            | (
+                DurableOperationState::NotApplied,
+                DurableOutboxState::Acknowledged
+            )
+            | (
+                DurableOperationState::Quarantined,
+                DurableOutboxState::Acknowledged
+            )
+            | (
+                DurableOperationState::Quarantined,
+                DurableOutboxState::Quarantined
+            )
+    );
+    if !pair_is_legal {
+        return Err(DurableOperationError::Corrupt(format!(
+            "illegal operation/outbox state pair {:?}/{:?} for {}",
+            operation.state, status.state, operation.intent.operation_id
+        )));
+    }
+    match status.state {
+        DurableOutboxState::Queued => {
+            if status.worker_id.is_some()
+                || status.lease_until_unix_ms.is_some()
+                || status.terminal_at_unix_ms.is_some()
+                || status.acknowledgement_digest.is_some()
+            {
+                return Err(DurableOperationError::Corrupt(
+                    "queued outbox carries lease or terminal evidence".to_owned(),
+                ));
+            }
+        }
+        DurableOutboxState::Leased => {
+            if status.worker_id.is_none()
+                || status.lease_until_unix_ms.is_none()
+                || status.terminal_at_unix_ms.is_some()
+                || status.acknowledgement_digest.is_some()
+            {
+                return Err(DurableOperationError::Corrupt(
+                    "leased outbox has incomplete lease metadata".to_owned(),
+                ));
+            }
+        }
+        DurableOutboxState::Acknowledged => {
+            if status.worker_id.is_some()
+                || status.lease_until_unix_ms.is_some()
+                || status.terminal_at_unix_ms.is_none()
+                || status.acknowledgement_digest.is_none()
+            {
+                return Err(DurableOperationError::Corrupt(
+                    "acknowledged outbox has incomplete terminal metadata".to_owned(),
+                ));
+            }
+        }
+        DurableOutboxState::Indeterminate | DurableOutboxState::Quarantined => {
+            if status.worker_id.is_some()
+                || status.lease_until_unix_ms.is_some()
+                || status.terminal_at_unix_ms.is_none()
+                || status.acknowledgement_digest.is_some()
+            {
+                return Err(DurableOperationError::Corrupt(
+                    "terminal outbox state carries invalid lease or acknowledgement metadata"
+                        .to_owned(),
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
+async fn verify_operation_rows(
+    tx: &mut Transaction<'_, Sqlite>,
+) -> Result<(), DurableOperationError> {
+    let mut after: Option<(String, String)> = None;
+    loop {
+        let rows = match after.as_ref() {
+            Some((scope, operation)) => sqlx::query(
+                "SELECT scope_id, operation_id, semantic_digest, predecessor_operation_id,
+                        destination, payload_digest, owner_generation, revision, writer_fence,
+                        state, authority_epoch, authority_digest, dispatch_digest,
+                        indeterminate_digest, terminal_outcome, terminal_evidence_digest,
+                        terminal_observer_id, terminal_observer_generation,
+                        created_at_ms, updated_at_ms, terminal_at_ms
+                 FROM operation_ledger
+                 WHERE scope_id > ? OR (scope_id = ? AND operation_id > ?)
+                 ORDER BY scope_id, operation_id LIMIT 256",
+            )
+            .bind(scope)
+            .bind(scope)
+            .bind(operation)
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(sqlx_error)?,
+            None => sqlx::query(
+                "SELECT scope_id, operation_id, semantic_digest, predecessor_operation_id,
+                        destination, payload_digest, owner_generation, revision, writer_fence,
+                        state, authority_epoch, authority_digest, dispatch_digest,
+                        indeterminate_digest, terminal_outcome, terminal_evidence_digest,
+                        terminal_observer_id, terminal_observer_generation,
+                        created_at_ms, updated_at_ms, terminal_at_ms
+                 FROM operation_ledger
+                 ORDER BY scope_id, operation_id LIMIT 256",
+            )
+            .fetch_all(&mut **tx)
+            .await
+            .map_err(sqlx_error)?,
+        };
+        if rows.is_empty() {
+            return Ok(());
+        }
+        for row in &rows {
+            let operation = decode_operation(row)?;
+            operation.intent.validate().map_err(|_| {
+                DurableOperationError::Corrupt("invalid stored operation intent".to_owned())
+            })?;
+            if operation.intent.expected_predecessor.as_ref()
+                == Some(&operation.intent.operation_id)
+            {
+                return Err(DurableOperationError::Corrupt(
+                    "stored operation has a self predecessor".to_owned(),
+                ));
+            }
+            validate_operation_record(&operation)?;
+            let outbox = sqlx::query(OUTBOX_SELECT)
+                .bind(operation.intent.destination.as_str())
+                .bind(operation.intent.scope_id.as_str())
+                .bind(operation.intent.operation_id.as_str())
+                .fetch_optional(&mut **tx)
+                .await
+                .map_err(sqlx_error)?
+                .ok_or_else(|| {
+                    DurableOperationError::Corrupt(format!(
+                        "operation {}/{} has no exact outbox identity",
+                        operation.intent.scope_id, operation.intent.operation_id
+                    ))
+                })?;
+            let status = decode_outbox(&outbox, operation.intent.clone())?;
+            let payload_digest =
+                decode_digest(outbox.try_get("payload_digest").map_err(sqlx_error)?)?;
+            if payload_digest != operation.intent.payload_digest
+                || status.intent.owner_generation != operation.intent.owner_generation
+            {
+                return Err(DurableOperationError::Corrupt(format!(
+                    "outbox identity disagrees with operation {}",
+                    operation.intent.operation_id
+                )));
+            }
+            validate_outbox_status(&status, &operation)?;
+        }
+        let last = rows.last().ok_or(DurableOperationError::Capacity)?;
+        after = Some((
+            last.try_get("scope_id").map_err(sqlx_error)?,
+            last.try_get("operation_id").map_err(sqlx_error)?,
+        ));
+    }
 }
 
 async fn verify_quick_check(pool: &SqlitePool) -> Result<(), DurableOperationError> {
