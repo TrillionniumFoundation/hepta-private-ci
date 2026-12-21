@@ -1,0 +1,120 @@
+{
+  "schema": "hcsn.qvi-implicit-coupling.source-and-test-provenance.v1",
+  "scope": "One same-step finite margin-flow map with fixed local stationary QVI primitives; no full nonstationary joint stochastic control solution.",
+  "owned_directory": "research/hcsn_boundary_only_20261219/qvi_implicit_coupling_v1",
+  "requested_branch": "research/hcsn-boundary-only-20261219-56b1",
+  "initial_observed_head": "327ee8c1a40f8a02caccb9924782c0b7b7e0873c",
+  "post_test_observed_head": "d115518763ec3b48f7494d08c28ac1a7e8b68011",
+  "head_at_exact_test_start": null,
+  "head_note": "The shared branch advanced in other work. The exact test-start HEAD was not captured; all five runtime dependency bytes match the requested baseline.",
+  "artifacts": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_implicit_coupling_v1/implicit_coupling.py",
+      "bytes": 14831,
+      "sha256": "ec3e3cf21eedb89172105c6558451d1b6976370e9363c52ca95690996d629795"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_implicit_coupling_v1/test_implicit_coupling.py",
+      "bytes": 15531,
+      "sha256": "7cbb31d84343faa4630c94e7715358af59c56932700b28a354d5fe7a452c750c"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_implicit_coupling_v1/THEORY_ZH.md",
+      "bytes": 11770,
+      "sha256": "70286e20f9db19d3e4fd988e6599c28a358c61b0e93a5b96da2637c04bcd185d"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_implicit_coupling_v1/TEST_RESULTS.txt",
+      "bytes": 1154,
+      "sha256": "c23c72855a515ec0a20c2bca50ea0dfc1e1e39037973f25c032e5a04b23fd7a3"
+    }
+  ],
+  "runtime_dependencies": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/qvi_dynamic.py",
+      "bytes": 14850,
+      "sha256": "3c1a1508e3208f8674158e578ee50d86975548ea8abeea117daf9a1ab84cd463",
+      "unchanged_from_requested_baseline": true
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_boundary_layer.py",
+      "bytes": 10717,
+      "sha256": "5b5305d000ced35988733901c4f42bf2aa0e2198377fe12eee3d29d768d5eed8",
+      "unchanged_from_requested_baseline": true
+    },
+    {
+      "path": "research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "bytes": 10630,
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+      "unchanged_from_requested_baseline": true
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/two_regime.py",
+      "bytes": 13557,
+      "sha256": "2ec03b120dd68adecea24982c7c10ac9d4f37f5b3d9910ddb829495c2739d8a6",
+      "unchanged_from_requested_baseline": true
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/stationary_reset_qvi.py",
+      "bytes": 9004,
+      "sha256": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead",
+      "unchanged_from_requested_baseline": true
+    }
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux",
+    "machine": "x86_64"
+  },
+  "test_execution": {
+    "working_directory": "/workspace/scratch/f4360fd243d5/hcsn-repo/research/hcsn_boundary_only_20261219/qvi_implicit_coupling_v1",
+    "command": "python3 -B test_implicit_coupling.py",
+    "capture": "Combined stdout and stderr were captured once with tee TEST_RESULTS.txt and shell pipefail.",
+    "exit_code": 0,
+    "test_methods": 6,
+    "failures": 0,
+    "errors": 0,
+    "raw_log_preserved": true,
+    "metrics": {
+      "maximum_duality_error": 5.551115123125783e-17,
+      "maximum_forward_reference_error": 1.8696155734687636e-13,
+      "maximum_jvp_fd_error": 3.463905692228236e-11,
+      "maximum_mass_error": 5.551115123125783e-16,
+      "maximum_vjp_fd_error": 1.5099649124366427e-11
+    },
+    "oracle": "Independent column probability flow assembly, Brent scalar roots, and SciPy multivariable root; no production flow, fixed-point solver, JVP or VJP reused.",
+    "fixture_kind": "Synthetic unit fixtures only; fixed generator seed 684203.",
+    "central_difference_comparisons": 32,
+    "difference_step_sizes": [
+      0.00002,
+      0.00001
+    ],
+    "composition_steps": 80,
+    "qualification_or_training_runs": 0,
+    "timing_or_performance_claim": false
+  },
+  "static_validation": {
+    "python_ast_parse": "passed",
+    "one_letter_alphabetic_variable_names": 0,
+    "python_comment_tokens": 0,
+    "future_imports": 0,
+    "owned_file_whitespace_check": "passed",
+    "checker_correction": "The first ad-hoc whitespace wrapper misclassified git diff --no-index exit 1 as a failure. The corrected wrapper accepts exit 0/1 with no diagnostics. No unit test failed and no source was changed for this wrapper issue.",
+    "repository_formatter": "Not available in the materialized checkout: just and the referenced scripts/format.py were absent. No files outside the owned directory were formatted."
+  },
+  "parallel_review": {
+    "completed_agent_reviews": 0,
+    "attempts": [
+      "Automatic approval review rejected the remote CLI reviewer because private repository content might be transmitted to the unverified destination ab.chatgpt.com.",
+      "The second read-only CLI reviewer failed to initialize its in-process app-server client on a read-only filesystem."
+    ],
+    "fallback": "Local derivation and independent numerical oracle; main agent will perform independent recheck."
+  },
+  "delivery": {
+    "commits_by_this_worker": 0,
+    "pushes_by_this_worker": 0,
+    "manifest_self_hash_omitted": true
+  }
+}
