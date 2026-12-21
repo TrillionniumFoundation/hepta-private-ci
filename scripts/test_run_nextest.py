@@ -134,11 +134,13 @@ class ScopedNextestTests(unittest.TestCase):
         self.addCleanup(self.stack.close)
         self.stack.enter_context(contextlib.chdir(self.root))
         self.stack.enter_context(
-            controlled_environment({
+            controlled_environment(
+                {
                     "CARGO_TARGET_DIR": str(self.root / "target"),
                     "NEXTEST_PROFILE": "default",
                     "HEPTA_NEXTTEST_FULL_METADATA": "0",
-                })
+                }
+            )
         )
         self.stack.enter_context(
             patch.object(RUNNER.subprocess, "call", side_effect=observe)
@@ -386,7 +388,7 @@ class ConfigMetadataStrategyTests(unittest.TestCase):
         repository = Path(RUNNER.__file__).resolve().parents[1]
         original = (repository / "codex-rs/.config/nextest.toml").read_bytes()
         prefix = (
-            '[store]\ndir = '
+            "[store]\ndir = "
             + json.dumps(str(self.root / "reports"), ensure_ascii=False)
             + "\n\n"
         )
@@ -421,7 +423,7 @@ class ConfigMetadataStrategyTests(unittest.TestCase):
         for literal in filters:
             for template in (
                 '["profile"."unused"]\n"default-filter" = VALUE\n',
-                '[[profile.unused.overrides]]\nfilter = VALUE\nretries = 0\n',
+                "[[profile.unused.overrides]]\nfilter = VALUE\nretries = 0\n",
             ):
                 with self.subTest(literal=literal, template=template):
                     self.config.write_text(
@@ -435,7 +437,6 @@ class ConfigMetadataStrategyTests(unittest.TestCase):
             encoding="utf-8",
         )
         self.assertTrue(self.selected())
-
 
     def test_unknown_nested_schema_scripts_and_wrong_types_keep_full_metadata(self):
         self.require_parser()
@@ -530,9 +531,7 @@ class ConfigMetadataStrategyTests(unittest.TestCase):
     def test_missing_optional_parser_keeps_the_original_full_strategy(self):
         with patch.object(RUNNER, "tomllib", None):
             self.assertFalse(self.selected())
-            self.assertFalse(
-                RUNNER.use_scoped_metadata(["-p", "fixture"], self.root)
-            )
+            self.assertFalse(RUNNER.use_scoped_metadata(["-p", "fixture"], self.root))
 
 
 @unittest.skipUnless(
@@ -553,7 +552,7 @@ class ExplicitConfigNextestTests(unittest.TestCase):
         sources = {
             "a": (
                 '[package]\nname="nextest-config-a"\nversion="0.1.0"\nedition="2021"\n'
-                '[features]\nnegative=[]\n[dependencies]\n'
+                "[features]\nnegative=[]\n[dependencies]\n"
                 'external_fixture={package="nextest-external",path="../external"}\n',
                 "#[test]\nfn selected_pass() { assert_eq!(external_fixture::value(), 7); }\n"
                 "#[test]\n#[ignore]\nfn selected_ignored() { assert_eq!(external_fixture::value(), 7); }\n"
@@ -604,16 +603,28 @@ class ExplicitConfigNextestTests(unittest.TestCase):
             else ["--config-file", str(self.config)]
         )
         return [
-            "-p", "nextest-config-a", "--offline", "--lib", *config,
-            "--profile", "local", "--no-tests", "fail", "--retries", "0",
-            "--run-ignored", "all", *extra,
+            "-p",
+            "nextest-config-a",
+            "--offline",
+            "--lib",
+            *config,
+            "--profile",
+            "local",
+            "--no-tests",
+            "fail",
+            "--retries",
+            "0",
+            "--run-ignored",
+            "all",
+            *extra,
         ]
-
 
     def invoke(self, args, *, full=False, scoped=None):
         before = self.config.read_bytes()
         original_args = args[:]
-        with controlled_environment({"HEPTA_NEXTTEST_FULL_METADATA": "1" if full else "0"}):
+        with controlled_environment(
+            {"HEPTA_NEXTTEST_FULL_METADATA": "1" if full else "0"}
+        ):
             status = RUNNER.run(args)
         self.assertEqual(args, original_args)
         self.assertEqual(self.config.read_bytes(), before)
@@ -636,7 +647,8 @@ class ExplicitConfigNextestTests(unittest.TestCase):
         for case in cases:
             self.assertFalse(
                 any(
-                    child.tag in {"flakyFailure", "flakyError", "rerunFailure", "rerunError"}
+                    child.tag
+                    in {"flakyFailure", "flakyError", "rerunFailure", "rerunError"}
                     for child in case
                 )
             )

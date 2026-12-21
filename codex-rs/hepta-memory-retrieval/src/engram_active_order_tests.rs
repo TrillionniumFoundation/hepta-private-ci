@@ -185,8 +185,8 @@ fn active_node_codec_refuses_the_last_tie_reversal_without_mutating_any_object()
 }
 
 #[test]
-fn active_node_settling_retains_snapshot_before_policy_error_priority()
--> Result<(), EngramErrorV1> {
+fn active_node_settling_retains_snapshot_before_policy_error_priority() -> Result<(), EngramErrorV1>
+{
     let fixture = active_order_fixture(/*count*/ 2, &[FixedQ32::ONE.raw()])?;
     let mut invalid_snapshot = fixture.snapshot.clone();
     invalid_snapshot.nodes.swap(/*a*/ 0, /*b*/ 1);
