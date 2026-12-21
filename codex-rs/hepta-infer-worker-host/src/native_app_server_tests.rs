@@ -54,7 +54,7 @@ fn observe_for_test(
     )
 }
 
-fn output() -> NativeRunOutput {
+pub(super) fn output() -> NativeRunOutput {
     NativeRunOutput {
         thread_id: "thread-a".to_string(),
         turn_id: "turn-a".to_string(),
@@ -1118,3 +1118,145 @@ mod remote_memory_tests;
 mod replay_physical_tests;
 #[path = "native_turn_replay_tests.rs"]
 mod replay_tests;
+
+#[test]
+fn completed_message_without_streamed_deltas_is_retained() {
+    use codex_app_server_protocol::ItemCompletedNotification;
+    use codex_app_server_protocol::ThreadItem;
+
+    let mut output = output();
+    let message = ServerNotification::ItemCompleted(ItemCompletedNotification {
+        item: ThreadItem::AgentMessage {
+            id: "item-1".to_string(),
+            text: "Completed response".to_string(),
+            phase: None,
+            memory_citation: None,
+            delivery: None,
+        },
+        thread_id: "thread-a".to_string(),
+        turn_id: "turn-a".to_string(),
+        completed_at_ms: 2,
+    });
+
+    assert!(!observe_for_test(&mut output, message).unwrap());
+    assert!(!output.terminal_observed);
+    assert_eq!(output.output, "Completed response");
+}
+
+#[test]
+fn verified_terminal_summary_merges_started_items_without_promoting_local_authority() {
+    use codex_app_server_protocol::ItemStartedNotification;
+    use codex_app_server_protocol::ThreadItem;
+
+    let message = |id: &str, text: &str| ThreadItem::AgentMessage {
+        id: id.to_string(),
+        text: text.to_string(),
+        phase: None,
+        memory_citation: None,
+        delivery: None,
+    };
+    let started = |id: &str| {
+        ServerNotification::ItemStarted(ItemStartedNotification {
+            item: message(id, ""),
+            thread_id: "thread-a".to_string(),
+            turn_id: "turn-a".to_string(),
+            started_at_ms: 1,
+        })
+    };
+    let mut value = output();
+    value.boundary_status = NativeBoundaryStatus::TimedOut;
+    value.observed_output_tokens = Some(17);
+    value.stop_reason = Some(LOCAL_DEADLINE_ELAPSED.to_string());
+    let mut messages = agent_output::AgentOutput::default();
+    let binding = binding();
+    for event in [
+        started("first"),
+        started("second"),
+        ServerNotification::AgentMessageDelta(AgentMessageDeltaNotification {
+            thread_id: "thread-a".to_string(),
+            turn_id: "turn-a".to_string(),
+            item_id: "second".to_string(),
+            delta: "second".to_string(),
+        }),
+    ] {
+        assert!(!observe_event(&mut value, &mut messages, &observed(event), &binding).unwrap());
+    }
+    let mut event = terminal("thread-a", "turn-a", TurnStatus::Completed);
+    if let ServerNotification::TurnCompleted(completed) = &mut event {
+        // A partial terminal summary must retain the earlier second message.
+        completed.turn.items = vec![message("first", "first "), message("third", ";third")];
+    }
+    assert!(observe_event(&mut value, &mut messages, &observed(event), &binding).unwrap());
+    assert_eq!(value.output, "first second;third");
+    assert_eq!(value.status, NativeRunStatus::Completed);
+    assert_eq!(value.boundary_status, NativeBoundaryStatus::TimedOut);
+    assert_eq!(value.observed_output_tokens, Some(17));
+    assert_eq!(value.stop_reason.as_deref(), Some(LOCAL_DEADLINE_ELAPSED));
+    assert_eq!(value.owner_authority, NativeOwnerAuthority::Unverified);
+    assert!(value.terminal_observed);
+    assert!(value.codex_terminal_correlation_digest.is_some());
+    assert!(!value.succeeded());
+}
+
+#[test]
+fn rejected_terminal_summary_preserves_output_and_terminal_state_until_a_valid_summary() {
+    use codex_app_server_protocol::ItemCompletedNotification;
+    use codex_app_server_protocol::ThreadItem;
+
+    let message = |id: &str, text: &str| ThreadItem::AgentMessage {
+        id: id.to_string(),
+        text: text.to_string(),
+        phase: None,
+        memory_citation: None,
+        delivery: None,
+    };
+    for conflicting_completion in [false, true] {
+        let mut value = output();
+        value.observed_output_tokens = Some(17);
+        let mut messages = agent_output::AgentOutput::default();
+        let binding = binding();
+        let completed = ServerNotification::ItemCompleted(ItemCompletedNotification {
+            item: message("locked", "retained "),
+            thread_id: "thread-a".to_string(),
+            turn_id: "turn-a".to_string(),
+            completed_at_ms: 1,
+        });
+        assert!(!observe_event(&mut value, &mut messages, &observed(completed), &binding).unwrap());
+        let before = value.clone();
+        let mut event = terminal("thread-a", "turn-a", TurnStatus::Completed);
+        if let ServerNotification::TurnCompleted(completed) = &mut event {
+            let rejected = if conflicting_completion {
+                message("locked", "conflicting completion")
+            } else {
+                message("oversized", &"x".repeat(MAX_OUTPUT_BYTES))
+            };
+            completed.turn.items = vec![message("new", "candidate "), rejected];
+        }
+        assert!(observe_event(&mut value, &mut messages, &observed(event), &binding).is_err());
+        assert_eq!(value, before);
+
+        let retry = ServerNotification::AgentMessageDelta(AgentMessageDeltaNotification {
+            thread_id: "thread-a".to_string(),
+            turn_id: "turn-a".to_string(),
+            item_id: "new".to_string(),
+            delta: "retry".to_string(),
+        });
+        assert!(!observe_event(&mut value, &mut messages, &observed(retry), &binding).unwrap());
+        assert_eq!(value.output, "retained retry");
+        assert_eq!(value.status, NativeRunStatus::Indeterminate);
+        assert!(!value.terminal_observed);
+        assert!(value.codex_terminal_correlation_digest.is_none());
+
+        let mut valid = terminal("thread-a", "turn-a", TurnStatus::Completed);
+        if let ServerNotification::TurnCompleted(completed) = &mut valid {
+            completed.turn.items = vec![message("locked", "retained "), message("new", "retry")];
+        }
+        assert!(observe_event(&mut value, &mut messages, &observed(valid), &binding).unwrap());
+        assert_eq!(value.output, "retained retry");
+        assert_eq!(value.status, NativeRunStatus::Completed);
+        assert_eq!(value.observed_output_tokens, Some(17));
+        assert!(value.terminal_observed);
+        assert!(value.codex_terminal_correlation_digest.is_some());
+        assert!(!value.succeeded());
+    }
+}

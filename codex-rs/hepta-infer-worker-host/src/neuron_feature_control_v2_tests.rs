@@ -405,3 +405,6 @@ mod failure;
 
 #[path = "neuron_feature_sequence_integration_tests.rs"]
 mod sequence_integration;
+
+#[path = "neuron_feature_execution_v2_tests.rs"]
+mod execution;
