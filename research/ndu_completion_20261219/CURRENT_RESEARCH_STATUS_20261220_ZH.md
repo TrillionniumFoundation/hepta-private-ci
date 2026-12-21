@@ -2,7 +2,15 @@
 
 更新日期：2026-12-21，America/New_York。本文统一说明原目标、当前代码、实际实验与剩余工作。
 
-## 最新增量：虚拟预算修复与完整合同检查已经完成
+## 当前增量：合成HIA功能结果与18个真实整数profile
+
+固定Hepta a2bc7的全新checkout已完成一次预发布合成整数核运行：内层driver exit0，两次build、437次native调用（399正常借用、26预定拒绝、8正常标量、4预定SIGABRT）符合声明。外层收尾读取procfs children失败，实际exit1，因此整体资格仍failed。原件、全部425行借用案例与.o/.so身份发布于5e023fd；独立保存结果审阅122,953项检查一致，但没有把审核通过写成原资格通过。[完整分层结果](low_cost_control_20261220/hia_direct_actor_qualification_results_20261221/RESULTS_ZH.md)及[独立审阅](low_cost_control_20261220/hia_direct_actor_qualification_results_20261221/INDEPENDENT_REVIEW_ZH.md)。旧源/失败记录保持，后续包装器修复独立冻结。
+
+真实raw/pre×三个seed×三种arm共18个96×3 actor的五份量化源码已经静态审阅、冻结并发布于7ac4d010。唯一weight-only prepare exit0、6.953646651秒，解码36个weight/bias数组，33项身份及freeze前后相同，18个profile全部生成；没有样本、目标、模型推理或训练。完整profile/执行结果发布于923bf106，见[格式准备结果](low_cost_control_20261220/quantized_actor_profiles_results_20261221/RESULTS_ZH.md)。精确Fraction判据只保证实数线性argmax，旧F64 softmax舍入单独比较；新责任预留576，实际native/F64收288或576，费用进入下一状态。真实常量HIA build、loader、逐整数输出和单路径资格继续推进，当前没有速度或策略全域等价结论。
+
+03:04–03:07 America/New_York的有界GitHub核对显示，指定4da4/ebf历史blocking run均已cancelled，各6取消/7跳过，steps为空；实际排队与取消原因unknown。main固定7e6060e2的blocking push仍queued，保护配置所列CI required/Architecture required没有精确main成功记录。源码允许同分支并发取消，不等于掌握本次取消操作者。本地2bc必要包通过保持原范围，未触发、重跑或修改GitHub门禁。[CI观察](ci_queue_review_20261221/REVIEW_ZH.md)发布于2e627b6。
+
+## 已完成：虚拟预算修复与完整合同检查
 
 已实现固定训练参考预算坐标、保留真实预算准入/mask/STOP责任的修复。全部θ、φ冻结，复用train/validation，零参数更新。先发布0a19089源码，资格及五个正式阶段均首跑exit0，正式阶段108.258秒；结果、全部负值、图与独立审计发布于142c02f。validation、pre_confidence、三seed及每MAC价格5e−6下，B=9,568相对static的平均ΔJ由−0.083841749245变为+0.015310011665，B=14,496由−0.003074704026变为+0.015272304199。[完整结果](low_cost_control_20261220/virtual_budget_results_20261221/RESULTS_ZH.md)
 
@@ -24,7 +32,7 @@
 
 下一独立修复明确分离训练时的虚拟预算坐标与物理账本：后者负责准入、实际mask和完成预留；固定坐标只在相同菜单范围支持路径不变论证，不自动保证菜单扩大后的效用单调。全部原始结果与执行/审核/首版图保存到91,082,928-byte完整包，SHA256`899596d8f4b119bfe47c000e6e65e7f9eba7d7b36fd594297d42bf1089cbc0b8`；另有645,376-byte便携重放包，54项依赖和62个成员均逐字核验。构建归档没有重新运行模型。[归档清单](low_cost_control_20261220/active_budget_results_20261221/ARCHIVES.json)
 
-## 最新增量：实际时间测量暴露控制开销
+## 已完成：实际时间测量暴露控制开销
 
 固定模型、全部3,823个既有外部公共输入和原生成随机数，执行四配置×三seed×四轮，共48个串行独立worker、183,504条正式路径；全部exit0，无超时、无重试。源码先冻结于80c6af8，完整结果、独立审核和科学图已发布于342cb84。输入在此前已经用于外部评价，重复计时不增加泛化样本数。
 
@@ -41,7 +49,7 @@ HIA正式选择实际调用63,480次，含首请求/暖机64,052次；本次与F
 
 事后将已发布同路径质量与实测平均时间组合，两个固定选择的`G−λ_time×time`交点为confidence对T约41.83、HIA桥对T约26.29效用单位/秒；这只是均值代入的价格敏感性，没有重新训练、重新择优或估计用户偏好。全套[费用结果与边界](low_cost_control_20261220/runtime_cost_results_20261221/RESULTS_ZH.md)以及22,703,912-byte完整原件/便携依赖包已持久保存，SHA256为`d20f7da5f39d533a6add76e25358178a38b98852547e6053e6b8791c2ef89f52`。
 
-## 最新增量：冻结策略在 3,823 个独立写者输入上取得正净收益
+## 已完成：冻结策略在 3,823 个独立写者输入上取得正净收益
 
 在读取新数据前已发布十个评测源文件、协议和全部 42 项模型/依赖身份。随后从官方 UCI 下载 optical digits，逐行验证旧 1,797 输入等于官方 `.tes`，新 `.tra` 全部 3,823 输入无旧集像素重叠、无内部重复、排除 0 行。官方说明两部分分别来自不同的 13 与 30 名写者；逐行 writer ID 不可得。三个生成器、九个 actor、评价器、归一化量和 validation 选择全部固定，外部数据上参数更新为 0。
 
