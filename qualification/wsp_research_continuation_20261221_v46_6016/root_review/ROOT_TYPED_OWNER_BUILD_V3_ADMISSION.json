@@ -1,0 +1,61 @@
+{
+  "authorized_maximum": {
+    "DP": 0,
+    "HIA_native": 0,
+    "cargo_starts": 1,
+    "models": 0,
+    "tests": 0
+  },
+  "build_started_in_this_review": false,
+  "conditions": [
+    "Exact frozen V3 request and key only; observe any unknown original job, never replace key or retry the scientific/build work.",
+    "Offline locked lib --no-run build in already prepared isolated source; preserve full logs and actual artifact SHA.",
+    "Failure remains failure; no binary execution allowed by this admission.",
+    "Success permits preparing a distinct actual-binary-SHA-bound one-test five-native-patch contract for separate review."
+  ],
+  "full_driver_method_protocol_request_read": true,
+  "inputs": {
+    "METHOD_BUILD_V3_ZH.md": {
+      "bytes": 7757,
+      "sha256": "d9df8e3728eea5308b26ce0d48429693d0da24e7f11fda44ceecabbf68b45584"
+    },
+    "PROTOCOL_FROZEN.json": {
+      "bytes": 13481,
+      "sha256": "5bcfddc2849711e3dbfd9bcf754b865ee10f35fbc521aa043b85f70d93383b7f"
+    },
+    "REQUEST_FROZEN.json": {
+      "bytes": 676,
+      "sha256": "ff9e24704329906fb8d4d28166428c0905693cb8ee9f6979eb930c4e8689f1c1"
+    },
+    "build_lib_tests_once_v3.py": {
+      "bytes": 21370,
+      "sha256": "fb25950f67e72e9f4a8fe2bfd79295414198698848c32b0433e859b26882a9d9"
+    }
+  },
+  "request": {
+    "args": [
+      "-I",
+      "/home/qian-qi/.local/state/hepta-research/wsp601614-real24-value-owner-20261220-v1/build_lib_tests_once_v3.py",
+      "/home/qian-qi/.local/state/hepta-research/wsp601614-real24-value-owner-20261220-v1/BUILD_PROTOCOL_FROZEN_V3.json",
+      "5bcfddc2849711e3dbfd9bcf754b865ee10f35fbc521aa043b85f70d93383b7f"
+    ],
+    "cpu_quota_percent": 200,
+    "cwd": "/home/qian-qi/.local/state/hepta-research/wsp601614-real24-value-owner-20261220-v1",
+    "executable": "/usr/bin/python3.12",
+    "host": "desktop",
+    "idempotency_key": "wsp601614-real24-value-owner-lib-test-build-20261220-v1",
+    "memory_max_bytes": 12884901888,
+    "nice": 10,
+    "timeout_seconds": 650
+  },
+  "review_notes": [
+    "Full 723-file source and original source preparation manifest/result plus archive/toolchain/preserved files checked before and after.",
+    "Unpacked Cargo cache and mutable index are explicitly not whole-byte pinned; do not claim a hermetic build.",
+    "Unique artifact parsing and complete EOF required. Resource cost separates cgroup aggregate, Cargo wait4, and driver.",
+    "Runtime preparation source publication is not MCP live integration or production admission."
+  ],
+  "reviewed_existing_functional_source": "ROOT_TYPED_OWNER_FUNCTIONAL_SOURCE_REVIEW.json",
+  "reviewer": "root",
+  "schema": "hepta.wsp.root-build-review.v1",
+  "status": "ADMITTED_BUILD_ONLY"
+}

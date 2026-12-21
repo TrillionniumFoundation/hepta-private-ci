@@ -1,0 +1,144 @@
+--- preserved_v1/run_qualification_once.py
++++ source_only/ORIGINAL18_LOADER_INTEGRATION_REVIEW_ONLY.py
+@@ -8,6 +8,7 @@
+ import sys
+ import time
+ import traceback
++from types import ModuleType
+ 
+ KEY = 'wsp601614-coordinate56-policy-dp-functional18-20261220-v1'
+ CPU_BEGIN = time.process_time()
+@@ -33,6 +34,85 @@
+     with path.open('xb') as stream:
+         stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+     return dict(name=path.name, **pin(raw))
++
++
++def load_verified_source_modules(specs, counts):
++    """Verify/compile the full bundle, then execute in its fixed dependency order.
++
++    Each spec has exactly name/origin/source/bytes/sha256. Source is bytes already
++    read by the caller. On failure remove only names installed by this call;
++    preexisting module identities are never replaced or removed. No automatic retry.
++    """
++    def need(ok, message):
++        if not ok:
++            raise ValueError(message)
++    def mark(name):
++        counts[name] = counts.get(name, 0) + 1
++    need(type(counts) is dict, 'loader counts dictionary')
++    mark('load_intents')
++    created = []
++    try:
++        need(type(specs) is tuple and 0 < len(specs) <= 8, 'bounded fixed module tuple')
++        seen, total, verified = set(), 0, []
++        for spec in specs:
++            mark('source_spec_intents')
++            need(type(spec) is dict and set(spec) == {'name', 'origin', 'source', 'bytes', 'sha256'},
++                 'closed source spec fields')
++            name, origin, raw = spec['name'], spec['origin'], spec['source']
++            need(type(name) is str and 0 < len(name) <= 64 and name.isascii()
++                 and name.isidentifier() and name not in seen, 'closed distinct module name')
++            need(name not in sys.modules, 'preexisting module collision')
++            need(type(origin) is str and len(origin) <= 4096 and origin.startswith('/')
++                 and '\x00' not in origin and origin.split('/')[-1] == name + '.py'
++                 and all(x not in ('', '.', '..') for x in origin.split('/')[1:]),
++                 'absolute canonical source origin')
++            need(type(raw) is bytes and type(spec['bytes']) is int
++                 and 0 < len(raw) == spec['bytes'] <= 1048576, 'complete source byte extent')
++            expected = spec['sha256']
++            need(type(expected) is str and len(expected) == 64
++                 and all(c in '0123456789abcdef' for c in expected)
++                 and hashlib.sha256(raw).hexdigest() == expected, 'complete source byte SHA')
++            total += len(raw)
++            need(total <= 1048576, 'total source byte cap')
++            seen.add(name); verified.append((name, origin, raw, expected))
++            mark('source_specs_verified')
++        compiled = []
++        for name, origin, raw, expected in verified:
++            mark('compile_intents')
++            code = compile(raw, origin, 'exec', dont_inherit=True, optimize=0)
++            compiled.append((name, origin, code, expected))
++            mark('compile_returns')
++        loaded = {}
++        for name, origin, code, expected in compiled:
++            need(name not in sys.modules, 'module collision before install')
++            module = ModuleType(name)
++            module.__file__ = origin
++            module.__package__ = ''
++            module.__spec__ = None
++            module.__loader__ = None
++            module.__cached__ = None
++            sys.modules[name] = module
++            created.append(name)
++            mark('modules_installed')
++            mark('module_exec_intents')
++            exec(code, module.__dict__)
++            mark('module_exec_returns')
++            need(sys.modules.get(name) is module and module.__name__ == name
++                 and module.__file__ == origin and module.__package__ == ''
++                 and module.__spec__ is None and module.__loader__ is None
++                 and module.__cached__ is None, 'executed module identity unchanged')
++            loaded[name] = module
++        mark('load_returns')
++        return loaded
++    except BaseException:
++        for name in reversed(created):
++            existed = name in sys.modules
++            sys.modules.pop(name, None)
++            mark('failed_module_cleanup_steps')
++            if existed:
++                mark('failed_modules_removed')
++        mark('load_failures')
++        raise
+ 
+ 
+ def main():
+@@ -78,6 +158,7 @@
+     sys.stdout, sys.stderr = stdout, stderr
+     completed, started, denied, event_count = [], 0, [], 0
+     runner = None
++    loader_counts = {}
+     code = 2
+     result = dict(key=KEY, passed=False, Python=sys.version, uname=list(os.uname()),
+                   protocol=pin(protocol_raw), resources=limits,
+@@ -125,13 +206,17 @@
+                     raise PermissionError('no scientific data/account files in synthetic qualification')
+         sys.addaudithook(audit)
+         source_root = Path(p['source_root']).resolve()
+-        sys.path.insert(0, str(source_root))
+-        import functional_cases as functional
+-        import exact_affine_policy_cells as affine
+-        import exact_incremental_fixed_law as incremental
+-        import f32_coordinate_interval as rank
+-        import rational_f32 as rational
+-        import frozen_value_core as original
++        names = ('rational_f32', 'f32_coordinate_interval', 'exact_affine_policy_cells',
++                 'exact_incremental_fixed_law', 'frozen_value_core', 'functional_cases')
++        pins_by_role = {item['role']: item for item in p['files']}
++        verified = tuple(dict(name=name, origin=str(source_root / (name + '.py')),
++                              source=originals[name], bytes=pins_by_role[name]['bytes'],
++                              sha256=pins_by_role[name]['sha256']) for name in names)
++        loaded = load_verified_source_modules(verified, loader_counts)
++        functional, affine, incremental, rank, rational, original = (
++            loaded[name] for name in ('functional_cases', 'exact_affine_policy_cells',
++                'exact_incremental_fixed_law', 'f32_coordinate_interval',
++                'rational_f32', 'frozen_value_core'))
+         modules = (functional, affine, incremental, rank, rational, original)
+         for module in modules:
+             need(Path(module.__file__).resolve() == source_root / (module.__name__ + '.py'),
+@@ -197,7 +282,7 @@
+                       old25_RN32_and_old18_rank_ball_tests_rerun=0,
+                       original_177_Actor_DP_evaluations=0, actual_BLAS_qualification=False,
+                       model_quality_claim=False, automatic_retry=False,
+-                      source_files=p['files'])
++                      source_files=p['files'], verified_source_loader_counts=dict(loader_counts))
+         result['events_file'] = pin((output / 'CASE_AND_DP_EVENTS.jsonl').read_bytes())
+         rp = write(output / 'RESULT.json', result)
+         stdout.write(json.dumps(dict(key=KEY, status=result['status'], exit_code=code, RESULT=rp),
+@@ -215,4 +300,4 @@
+ 
+ 
+ if __name__ == '__main__':
+-    raise SystemExit(main())
++    raise SystemExit('SOURCE_ONLY integration: the completed old18 must never be rerun')
