@@ -188,3 +188,7 @@ ICL 内化、Edit-Ready Training 与 ALTER，区分无梯度安装和含 BP 的�
 ## Fixed-anchor online ridge recurrence (2026-12-21)
 
 The [fixed-anchor recurrence diagnostic](online_ridge_recurrence_20261221/README.md) derives exact addition/removal updates for the same linear objective, documents moving-anchor and Q24 inverse-storage counterexamples, and records 126 independently checked states. It does not alter the first-hop production eligibility rule or claim full-model BP speedup.
+
+## 最新 main 推进与研究分叉核查（2026-12-21）
+
+[最新主线静态审计](HEPTA_MAIN_DELTA_STATIC_AUDIT_20261221.md) 核对了本轮期间 main 的6个提交/10文件变化，以及真实共同祖先下的研究分叉。研究侧 ridge 求解器与 artifact 是独有增量；不能用主线覆盖，也不能把无直接覆盖视为已完成合并兼容。完整固定对象与未应用的三方预览保存在[证据包](main_delta_evidence/README.md)。
