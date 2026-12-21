@@ -27,6 +27,7 @@ use codex_hepta_supervisor::SupervisorConfig;
 use codex_hepta_supervisor::SupervisorError;
 use codex_hepta_supervisor::read_signed_intent;
 use codex_hepta_supervisor::write_signed_intent_recovery_directive;
+use pretty_assertions::assert_eq;
 use tempfile::TempDir;
 
 const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";

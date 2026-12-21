@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 
 fn health(lifecycle: AgentLifecycle) -> HealthSnapshot {
     HealthSnapshot {
@@ -48,10 +49,14 @@ fn stale_unsupported_or_non_draining_requests_never_acknowledge() {
     let request = AgentdRequest::drain(/*request_id*/ 17, /*spawn_generation*/ 7);
     let mut bad_schema = request.clone();
     bad_schema.schema_version = AGENTD_CONTROL_SCHEMA_VERSION + 1;
+    let mut ingress = request.clone();
+    ingress.method = AgentdMethod::SessionIngress;
     for invalid in [
         bad_schema,
+        ingress,
         AgentdRequest::drain(/*request_id*/ 0, /*spawn_generation*/ 7),
         AgentdRequest::drain(/*request_id*/ 17, /*spawn_generation*/ 6),
+        AgentdRequest::drain(/*request_id*/ 17, /*spawn_generation*/ 8),
         AgentdRequest::capabilities(/*request_id*/ 17, /*spawn_generation*/ 7),
     ] {
         assert!(matches!(
@@ -66,6 +71,7 @@ fn stale_unsupported_or_non_draining_requests_never_acknowledge() {
     }
     for (generation, lifecycle) in [
         (8, AgentLifecycle::Running),
+        (9, AgentLifecycle::Running),
         (8, AgentLifecycle::Draining),
         (10, AgentLifecycle::Stopped),
     ] {
