@@ -1,0 +1,11 @@
+--- round1/anchored_phase_data.py
++++ round2/anchored_phase_data.py
+@@ -225,7 +225,7 @@
+          and proposal["one_LP"] is True
+          and proposal["proxy_certificate_does_not_replace_actual_endpoints"] is True,
+          "saved current proposal declares the original anchored work menu")
+-    need(result["schema"] == "neural-media-full-theta-phase1-anchored-feedback.v1"
++    need(result["schema"] == "neural-media-full-theta-phase1-anchored-feedback-round2.v1"
+          and result["status"] == "COMPLETE_FIXED_FRESH_ANCHORED_PROXY_ONE_LP_THREE_ENDPOINTS"
+          and result["fixed_menu_completed"] is True and result["proposal_completed"] is True
+          and result["publication_complete"] is True

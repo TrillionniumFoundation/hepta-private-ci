@@ -1,0 +1,193 @@
+{
+  "schema": "ROOT-round2-original-retirement-observation.v1",
+  "request": {
+    "host": "desktop",
+    "job_id": "1a297693a1a-d253-2b53",
+    "expected_request_digest": "c0062359223ec9d3ac9017101b1e7ae3c757fe1b94abcb9757ad1c8b80d6b769",
+    "acknowledge_historical_unknown": true
+  },
+  "result": {
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "future_original_launch_fenced": null,
+    "historical_execution_outcome": "unknown",
+    "job_id": "1a297693a1a-d253-2b53",
+    "original_request_must_not_be_replayed": true,
+    "outcome": "unknown",
+    "reconcile_via": "process_status or same-identity process_retire_unobserved",
+    "state": "retirement_unknown",
+    "status_authoritative": false
+  },
+  "original_units": {
+    "services": [
+      {
+        "exit_code": 0,
+        "name": "hepta-runtime-job-1a297693a1a-d253-2b53.service",
+        "observations": [
+          {
+            "exit_code": 0,
+            "observation_complete": true,
+            "properties": {
+              "ActiveState": "inactive",
+              "Description": "hepta-runtime-job-1a297693a1a-d253-2b53.service",
+              "ExecMainStatus": "0",
+              "InvocationID": "",
+              "LoadState": "not-found",
+              "MainPID": "0",
+              "Result": "success",
+              "SubState": "dead",
+              "UnitFileState": ""
+            },
+            "properties_truncated": [],
+            "scope": "system",
+            "stderr": "",
+            "stderr_truncated": false
+          },
+          {
+            "exit_code": 0,
+            "observation_complete": true,
+            "properties": {
+              "ActiveState": "inactive",
+              "Description": "hepta-runtime-job-1a297693a1a-d253-2b53.service",
+              "ExecMainStatus": "0",
+              "InvocationID": "",
+              "LoadState": "not-found",
+              "MainPID": "0",
+              "Result": "success",
+              "SubState": "dead",
+              "UnitFileState": ""
+            },
+            "properties_truncated": [],
+            "scope": "user",
+            "stderr": "",
+            "stderr_truncated": false
+          }
+        ],
+        "properties": {
+          "LoadState": "not-found"
+        },
+        "resolution": "not_found",
+        "resolution_complete": true,
+        "scope": null,
+        "stderr": ""
+      },
+      {
+        "exit_code": 0,
+        "name": "hepta-full-theta-phase1-anchored-feedback-round2-v1.service",
+        "observations": [
+          {
+            "exit_code": 0,
+            "observation_complete": true,
+            "properties": {
+              "ActiveState": "inactive",
+              "Description": "hepta-full-theta-phase1-anchored-feedback-round2-v1.service",
+              "ExecMainStatus": "0",
+              "InvocationID": "",
+              "LoadState": "not-found",
+              "MainPID": "0",
+              "Result": "success",
+              "SubState": "dead",
+              "UnitFileState": ""
+            },
+            "properties_truncated": [],
+            "scope": "system",
+            "stderr": "",
+            "stderr_truncated": false
+          },
+          {
+            "exit_code": 0,
+            "observation_complete": true,
+            "properties": {
+              "ActiveState": "inactive",
+              "Description": "hepta-full-theta-phase1-anchored-feedback-round2-v1.service",
+              "ExecMainStatus": "0",
+              "InvocationID": "",
+              "LoadState": "not-found",
+              "MainPID": "0",
+              "Result": "success",
+              "SubState": "dead",
+              "UnitFileState": ""
+            },
+            "properties_truncated": [],
+            "scope": "user",
+            "stderr": "",
+            "stderr_truncated": false
+          }
+        ],
+        "properties": {
+          "LoadState": "not-found"
+        },
+        "resolution": "not_found",
+        "resolution_complete": true,
+        "scope": null,
+        "stderr": ""
+      }
+    ]
+  },
+  "known_stage_file": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-anchored-feedback-round2-v1/ROOT_STAGE_RESULT.json",
+    "sha256": "3c52109196dc1faeb279c07c7f594375b635127b1589d3176559647e69e3b233",
+    "size": 18990,
+    "version": "2050:419142:18990:1797836445140031663:1797836445140031663"
+  },
+  "known_stage_job": {
+    "at_unix_ms": 1797836445239,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a297670fd6-d253-2b3b",
+    "launch_nonce": "b8461983d1aaa527e7ff0da07688380e",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 265,
+        "stored": 265
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "directory_listing_observation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "INPUT.json\t25KB\nROOT_STAGE_RESULT.json\t18KB\nsource/actual_ndu_assessment.py\t21KB\nsource/anchored_feedback.py\t4KB\nsource/anchored_norm_matrix.py\t27KB\nsource/anchored_restoration_proxy.py\t15KB\nsource/empirical_entropic_interval.py\t8KB\nsource/neural_media_codecs.py\t11KB\nsource/neural_media_model.py\t41KB\nsource/neural_media_tree.py\t24KB\nsource/neural_ndu_bridge.py\t8KB\nsource/recursive_ndu_adjoint.py\t8KB\nsource/run_anchored_restoration.py\t111KB\nsource/shared_ndu_step.py\t24KB\nsource/solve_anchored_lp.py\t41KB\nsource/worker_helpers.py\t52KB"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "interpretation": "Unit not-found and a listing without published result files do not establish historical non-execution. Retirement is UNKNOWN and no fence completion is claimed. Original job is not replayed.",
+  "scientific_replay": false
+}

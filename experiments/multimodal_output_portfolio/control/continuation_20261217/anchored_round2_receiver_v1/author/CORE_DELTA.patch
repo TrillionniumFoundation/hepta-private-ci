@@ -1,0 +1,20 @@
+--- round1/anchored_endpoint_data_core.py
++++ round2/anchored_endpoint_data_core.py
+@@ -825,10 +825,14 @@
+     need(digest(origin) == origin_sha and digest(anchor) == anchor_sha, "origin and anchor exact identity")
+     need(saved_parameters["normal"] is True and len(saved_parameters["endpoints"]) == 3,
+          "complete earlier independent parameter receipt")
+-    saved = saved_parameters["endpoints"][0]
+-    need(saved["normal"] is True and saved["index"] == 0
++    saved = saved_parameters["endpoints"][1]
++    need(saved["schema"] == "phase-I-anchored-kappa-endpoint-bytes.v1"
++         and saved["normal"] is True and saved["index"] == 1
+          and saved["baseline_sha256"] == origin_sha and saved["checkpoint_sha256"] == anchor_sha
+-         and saved["verified_parameter_words"] == P, "same received historical endpoint")
++         and saved["generation_anchor_sha256"] ==
++         "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2"
++         and saved["actual_radius_reference"] == "original_theta0"
++         and saved["verified_parameter_words"] == P, "same received round-one half and original radius")
+     before, current = words("I", origin), words("I", anchor)
+     squared = changed = 0
+     for i, (a, b) in enumerate(zip(before, current)):

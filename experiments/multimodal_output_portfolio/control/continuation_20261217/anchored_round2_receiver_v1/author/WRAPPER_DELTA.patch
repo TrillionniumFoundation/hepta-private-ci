@@ -1,0 +1,243 @@
+--- round1/receive_anchored.py
++++ round2/receive_anchored.py
+@@ -25,19 +25,19 @@
+ 
+ LABELS = ("lambda_1", "lambda_1_2", "lambda_1_4")
+ IDS = ("P06_02", "P09_01", "P14_03", "P08_25", "P15_11", "P16_02", "P12_05", "P22_105")
+-PRODUCER_SHA = "c04fc0865551e7f1e72342bd7b40b674031258f4e9d5a82d9dcea85e1a62afc3"
+-SCIENCE_INPUT_SHA = "cca0c6835851bdd2c156183707f69e105a0ccb06c2a87a91558160ece026b00e"
+-ANCHOR_SHA = "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2"
++PRODUCER_SHA = "34dfd5e454ce5f058aff1b3e67d18ef6dc39b3773204c12ba8b078bf32ae67a9"
++SCIENCE_INPUT_SHA = "c8631cca1d301d4ce1b4eab9b2fc94c0e75308630aff2c8dcec7c1a588ba468e"
++ANCHOR_SHA = "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b"
+ BASELINE_SHA = "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+ BASELINE_ASSESSMENT_SHA = "df1315513267fef0f1a3eb2651e134d4c16b6f5379c8dbd1576edf6df442f4b0"
+ OLD_MANIFEST_SHA = "fe18c36851b20d97e39b3662a9e3ee6ce4934997bd5fb07470cb5bcc78a607ce"
+ BANK_SHA = "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c"
+ DATA_MODULES = {
+-    "core": ("anchored_endpoint_data_core.py", 55533, "983dc3657d0c2e89a97c2fcc73d80e4f128701eac21e09c23454e27aa627a277"),
++    "core": ("anchored_endpoint_data_core.py", 55816, "1f35fab9d6e31e9e0482f246833bcaffc90514e1057425408028bb70531d1c2d"),
+     "identity": ("identity_data.py", 43860, "59dfa7e83e807a3bf886ad7742076f759134a6c5f6d707c7aa46eff67a37024e"),
+     "rational": ("rational_data.py", 48958, "6900cb547f15c4ce06bfbd7adc7baba5ced5ce2d69e1a17694bb77f82e4506c4"),
+     "media": ("media_data.py", 29802, "d4259b7d274fb58d50fd41fb324041f4186b3dd600928a0626a8f0594d621337"),
+-    "phase": ("anchored_phase_data.py", 20180, "abffa134bd522fa44746733b890c1d607c8d0ffbc8c0d5f118c27732a2752dd3"),
++    "phase": ("anchored_phase_data.py", 20187, "280fc5ffa8d6186d95452c11b0db80a5772a7145eb51fe6d11c2261e62be6bd7"),
+     "lp_model": ("anchored_model_data.py", 12561, "98e14ab5c90a31ef6b7207b49dda7b534f2c08a1a2475317ac255830f84d8c6c"),
+ }
+ START_CPU, START_WALL = time.process_time(), time.monotonic()
+@@ -234,7 +234,7 @@
+ def source_admission(files):
+     original = parse(read_pin(SPEC["producer"]["input"]))
+     need(SPEC["producer"]["input"]["sha256"] == SCIENCE_INPUT_SHA
+-         and original["schema"] == "neural-media-full-theta-phase1-anchored-feedback.v1"
++         and original["schema"] == "neural-media-full-theta-phase1-anchored-feedback-round2.v1"
+          and original["sources"]["run_anchored_restoration.py"]["sha256"] == PRODUCER_SHA,
+          "same complete fresh anchored source and input")
+     need(original["train_ids"] == list(IDS) and original["eval_ids"] == []
+@@ -579,13 +579,13 @@
+ def anchor_inputs(original, packets, targets, text_targets, origin):
+     manifest = parse(read_pin(original["retained_manifest"]))
+     need(original["retained_manifest"]["sha256"] ==
+-         "3af1ed899695e42d232bfda82bffcfeac78767cbffcfc97900a15359420e233b"
++         "eb2b55e45439a989558cae4a66b6502ac8460db44192f4ff58e82f2f436c17f0"
+          and manifest["publication_complete"] is True and manifest["fixed_menu_completed"] is True,
+          "complete unchanged prior anchor publication")
+     old_files = {row["name"]: row for row in manifest["files"]}
+-    mapping = {"anchor_checkpoint": "checkpoints/lambda_1.f32le",
+-               "anchor_layout": "checkpoints/lambda_1.layout.json",
+-               "anchor_assessment": "assessments/lambda_1-train.json"}
++    mapping = {"anchor_checkpoint": "checkpoints/lambda_1_2.f32le",
++               "anchor_layout": "checkpoints/lambda_1_2.layout.json",
++               "anchor_assessment": "assessments/lambda_1_2-train.json"}
+     for role, name in mapping.items():
+         pin = original[role]
+         need((pin["bytes"], pin["sha256"]) == (old_files[name]["bytes"], old_files[name]["sha256"]),
+@@ -617,7 +617,7 @@
+     trees, media, shared_actor = [], [], {}
+     need(len(original["anchor_trees"]) == 8, "all eight retained anchor archives")
+     for context, (packet, pin) in enumerate(zip(packets, original["anchor_trees"])):
+-        old_name = "trees/lambda_1/train/%02d.zip" % context
++        old_name = "trees/lambda_1_2/train/%02d.zip" % context
+         need((pin["bytes"], pin["sha256"]) ==
+              (old_files[old_name]["bytes"], old_files[old_name]["sha256"]), "published anchor archive identity")
+         tree, payloads = full_tree_data(read_pin(pin), "anchor/" + old_name,
+@@ -906,33 +906,50 @@
+ 
+ 
+ def receive_historical_reference(original, baseline_status, files, endpoints, decision):
+-    """Re-link the prior independent result; never replay its model or codecs."""
++    """Re-link the received round-one half; keep original theta0 and old filter distinct."""
+     pins = original["previous_partial"]
+     need(set(pins) == {"result", "rational", "structure"}, "three pinned prior data reports")
+     prior = {key: parse(read_pin(pin)) for key, pin in pins.items()}
+     result, rational, structure = prior["result"], prior["rational"], prior["structure"]
+-    need(result["normal"] is True and result["independent_checks"] == 23279212
+-         and result["selected_restoration_label"] == "lambda_1" and result["thetaF_label"] is None
+-         and result["restoration_status"] == "PARTIAL_RESTORATION",
+-         "prior normal reception retained as partial progress")
++    need(result["schema"] == "phase-I-anchored-three-endpoint-independent-data-reception.v1"
++         and result["normal"] is True and result["independent_checks"] == 30126092
++         and result["selected_restoration_label"] == "lambda_1_2" and result["thetaF_label"] is None
++         and result["restoration_status"] == "PARTIAL_RESTORATION"
++         and result["historically_retained_progress_origin"] == "new_anchored_proxy_round"
++         and result["historically_retained_label"] == "lambda_1_2",
++         "prior normal received half retained as partial progress")
++    need(result["receiver_source"]["bytes"] == 99771
++         and result["receiver_source"]["sha256"] ==
++         "f3f451c7a433e140294da22f6c6020e7715d5f8a419d82260549164573a69ab2"
++         and result["input_sha256"] ==
++         "e1b40c727ee007483c9110b2b1325257672a026e3afa3825ea57cceec0495f6d"
++         and result["original_manifest"]["sha256"] ==
++         "eb2b55e45439a989558cae4a66b6502ac8460db44192f4ff58e82f2f436c17f0",
++         "exact earlier independent receiver and complete original producer identity")
+     detail = {row["name"]: row for row in result["complete_detail_reports"]}
+     for key, filename in (("rational", "RATIONAL_AND_QUALITY.json"),
+                           ("structure", "STRUCTURE_AND_DECISION.json")):
+         need(detail[filename]["bytes"] == pins[key]["bytes"]
+              and detail[filename]["sha256"] == pins[key]["sha256"], "whole prior detail identity")
+-    need(rational["normal"] is True and structure["normal"] is True
++    need(rational["schema"] == "anchored-feedback-restoration-full-rational-reception.v1"
++         and structure["schema"] == "anchored-feedback-restoration-structure-and-selection-reception.v1"
++         and rational["normal"] is True and structure["normal"] is True
+          and len(rational["classifications"]) == 3, "complete prior fixed family")
+-    old = rational["classifications"][0]
++    old = rational["classifications"][1]
+     old_decision = structure["training_decision"]
+-    accepted = old_decision["candidates"][0]
+-    need(old["index"] == 0 and accepted["label"] == "lambda_1"
+-         and old["checkpoint_sha256"] == accepted["checkpoint"]["sha256"]
+-         == "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2"
+-         and old_decision["selected_restoration_label"] == "lambda_1"
++    need(len(old_decision["candidates"]) == 3, "complete prior candidate menu")
++    accepted = old_decision["candidates"][1]
++    old_filter = "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2"
++    need(old["index"] == 1 and accepted["label"] == "lambda_1_2"
++         and old["checkpoint_sha256"] == accepted["checkpoint"]["sha256"] == ANCHOR_SHA
++         and old_decision["selected_restoration_label"] == "lambda_1_2"
+          and old_decision["thetaF_label"] is None
+-         and old_decision["baseline_residual"] ==
+-             [baseline_status["max_deficit"], baseline_status["sum_deficit"]],
+-         "prior reference and new endpoint radius both use the same original theta0")
++         and old_decision["filter_reference_checkpoint_sha256"] == old_filter
++         and old_decision["norm_reference_checkpoint_sha256"] == BASELINE_SHA
++         and old["filter_reference_checkpoint_sha256"] == old_filter
++         and old_decision["anchor_residual"] ==
++             [rational["anchor_quality"]["max_deficit"], rational["anchor_quality"]["sum_deficit"]],
++         "prior old-filter anchor, new generation anchor and original radius are distinct")
+     fields = ("actual_F32_edit_L2_pass", "actual_domain_and_complete", "all_actual_text_equalities",
+               "all_five_actions", "protected_four_blocks_byte_identical",
+               "eligible_actual_restoration_point", "fixed_exact_filter_pass")
+@@ -956,8 +973,11 @@
+     need(pass_count == 79 and accepted["quality_residual"] == before_pair
+          and old["quality_max_deficit"] == before_pair[0]
+          and old["quality_total_deficit"] == before_pair[1], "whole prior exact H,S and pass count")
+-    reference = {"schema": "prior-received-lambda1-train-reference.v1",
++    reference = {"schema": "prior-received-anchored-half-train-reference.v1",
+         "source_records": pins, "checkpoint": accepted["checkpoint"], "layout": accepted["layout"],
++        "received_index": 1, "received_label": "lambda_1_2",
++        "prior_filter_reference_checkpoint_sha256": old_filter,
++        "new_filter_reference_checkpoint_sha256": ANCHOR_SHA,
+         "quality_residual": before_pair, "original_kappa_pass_count": pass_count,
+         "thetaF": None, "actual_reference_gates_received": True,
+         "old_models_or_media_reexecuted": False, "new_baseline_or_new_radius_origin": False}
+@@ -980,11 +1000,11 @@
+     keep_new = chosen is not None and (
+         RAT.rat(endpoints[chosen]["quality"]["max_deficit"]),
+         RAT.rat(endpoints[chosen]["quality"]["sum_deficit"])) < before
+-    history = {"schema": "same-theta0-new-anchored-endpoints-vs-prior-lambda1.v1",
++    history = {"schema": "same-theta0-round2-endpoints-vs-prior-anchored-half.v1",
+         "reference": reference, "all_three_new_comparisons": comparisons,
+         "new_round_selected_restoration_label": chosen,
+-        "historically_retained_progress_origin": "new_anchored_proxy_round" if keep_new else "previous_norm2d_round",
+-        "historically_retained_label": chosen if keep_new else "lambda_1",
++        "historically_retained_progress_origin": "new_anchored_proxy_round2" if keep_new else "previous_anchored_proxy_round",
++        "historically_retained_label": chosen if keep_new else "lambda_1_2",
+         "tie_rule_for_historical_progress": "equal exact H,S retains the old point",
+         "formula_unchanged_and_filter_referenced_to_current_anchor": True,
+         "old_decision_modified": False, "old_media_replayed": False,
+@@ -1141,7 +1161,7 @@
+     need(current_record["previous_received_reference"] == history["reference"]
+          and [anchor_status["max_deficit"], anchor_status["sum_deficit"]] == history["reference"]["quality_residual"]
+          and all(old["actual_quality"] == new["expected"] for old, new in zip(
+-             parse(read_pin(original["previous_partial"]["rational"]))["classifications"][0]["rows"], anchor_rows)),
++             parse(read_pin(original["previous_partial"]["rational"]))["classifications"][1]["rows"], anchor_rows)),
+          "full newly decoded anchor agrees with independently received historical coordinates")
+     need(history["comparison"]["historically_retained_progress_origin"] ==
+          original_result["historically_retained_progress_origin"]
+@@ -1223,7 +1243,7 @@
+          and input_read_ledger["external_total_read_bytes"] <= 256 << 20
+          and sum(PATH_READ_BYTES.values()) == READ_BYTES, "whole distinct read-ledger allowances and total")
+     check()
+-    admission = {"schema": "anchored-feedback-restoration-independent-data-admission.v1", "normal": True,
++    admission = {"schema": "anchored-feedback-round2-restoration-independent-data-admission.v1", "normal": True,
+         "original_manifest": SPEC["producer"]["manifest"], "original_files": 125,
+         "original_total_bytes": sum(pin["bytes"] for pin in files.values()),
+         "original_input": SPEC["producer"]["input"], "original_job_id": SPEC["producer"]["original_job_id"],
+@@ -1232,14 +1252,14 @@
+         "complete_dependency_postimages": len(before_postimage),
+         "native_provenance_scope": native_scope, "input_read_ledger": input_read_ledger,
+         "actor_sharing": "one dictionary per checkpoint, across all eight contexts of that checkpoint"}
+-    media_report = {"schema": "anchored-feedback-restoration-complete-media-reception.v1", "normal": True,
++    media_report = {"schema": "anchored-feedback-round2-restoration-complete-media-reception.v1", "normal": True,
+         "targets": target_proof, "archives": OBSERVATIONS["media_trees"],
+         "byte_comparisons": OBSERVATIONS["media_byte_comparisons"], "work": dict(MEDIA.WORK),
+         "raw_input_media_decodes": 0, "eval_payload_decodes": 0,
+         "all_media_redecoded_even_if_equal": True, "semantics": "original byte-edit and sample-MSE quality",
+         "feedback_arithmetic": "explicit original CPython3.12.3 compensated-sum order",
+         "raw_head_tensors_or_encoder_features_recomputed": False}
+-    rational_report = {"schema": "anchored-feedback-restoration-full-rational-reception.v1", "normal": True,
++    rational_report = {"schema": "anchored-feedback-round2-restoration-full-rational-reception.v1", "normal": True,
+         "baseline_quality": baseline_status, "baseline_profiles": RAT.summarize("baseline", "train", old_assessment),
+         "anchor_quality": anchor_status, "anchor_profiles": RAT.summarize("anchor", "train", anchor_assessment),
+         "candidate_profiles": summaries, "classifications": classifications,
+@@ -1248,13 +1268,13 @@
+         "all96_positions_per_endpoint_retained": True,
+         "new_inverse_searches": 0, "strict_entropic_exp_log_recomputations": 0,
+         "legacy_comparison_conditions_on_original_saved_entropic_certificate": True}
+-    structures = {"schema": "anchored-feedback-restoration-structure-and-selection-reception.v1", "normal": True,
++    structures = {"schema": "anchored-feedback-round2-restoration-structure-and-selection-reception.v1", "normal": True,
+         "literal_partitions": OBSERVATIONS["literal_partitions"],
+         "identity_trees": OBSERVATIONS["identity_trees"],
+         "structures": {label: endpoints[label]["structure"] for label in LABELS},
+         "training_decision": decision, "scientific_gates_are_separate_from_algorithm_cell_status": True,
+          "prior_partial_reference_and_history": history}
+-    result = {"schema": "phase-I-anchored-three-endpoint-independent-data-reception.v1", "normal": True,
++    result = {"schema": "phase-I-anchored-round2-three-endpoint-independent-data-reception.v1", "normal": True,
+         "original_manifest": SPEC["producer"]["manifest"],
+         "restoration_status": decision["restoration_status"],
+         "selected_restoration_label": decision["selected_restoration_label"], "thetaF_label": decision["thetaF_label"],
+@@ -1360,7 +1380,7 @@
+     raw = read(args.input, cap=65536)
+     need(sha(raw) == args.input_sha256, "ROOT-fixed complete receiver input SHA256")
+     SPEC = parse(raw)
+-    need(SPEC["schema"] == "phase-I-anchored-three-endpoint-data-input.v1"
++    need(SPEC["schema"] == "phase-I-anchored-round2-three-endpoint-data-input.v1"
+          and SPEC["execution_authority"] == "ROOT-only-reviewed-data-reception"
+          and SPEC["original_science_reexecution_authorized"] is False,
+          "new fixed data receiver with no authority to rerun science")
+@@ -1443,14 +1463,14 @@
+         result["complete_detail_reports"] = report_pins
+         result_pin = write_exclusive(output, "RESULT.json", canonical(result))
+         manifest_pin = write_exclusive(output, "MANIFEST.json", canonical({
+-            "schema": "bounded-anchored-data-reception-publication.v1", "normal": True,
++            "schema": "bounded-anchored-round2-data-reception-publication.v1", "normal": True,
+             "input_sha256": args.input_sha256, "files": list(PUBLICATION), "publication_complete": True}))
+         print(canonical({"normal": True, "result": result_pin, "manifest": manifest_pin,
+                          "independent_checks": result["independent_checks"],
+                          "scientific_status": result["restoration_status"]}).decode("ascii"), end="", flush=True)
+         return 0
+     except BaseException as error:
+-        failure = {"schema": "phase-I-anchored-three-endpoint-data-failure.v1", "normal": False,
++        failure = {"schema": "phase-I-anchored-round2-three-endpoint-data-failure.v1", "normal": False,
+             "input_sha256": args.input_sha256, "error_type": type(error).__name__, "error": str(error),
+             "traceback": traceback.format_exc(limit=12), "observations": OBSERVATIONS,
+             "wrapper_checks": CHECKS, "endpoint_checks": CORE.CHECKS if CORE else 0,
+@@ -1468,7 +1488,7 @@
+         try:
+             pin = write_exclusive(output, "FAILURE.json", canonical(failure))
+             manifest_pin = write_exclusive(output, "MANIFEST.json", canonical({
+-                "schema": "bounded-anchored-data-reception-publication.v1", "normal": False,
++                "schema": "bounded-anchored-round2-data-reception-publication.v1", "normal": False,
+                 "input_sha256": args.input_sha256, "files": list(PUBLICATION), "publication_complete": True}))
+             print(canonical({"normal": False, "failure": pin, "manifest": manifest_pin}).decode("ascii"), end="", flush=True)
+         except BaseException as publication_error:

@@ -1,0 +1,205 @@
+--- round1/run_anchored_restoration.py
++++ round2/run_anchored_restoration.py
+@@ -25,12 +25,12 @@
+ import zipfile
+ 
+ START, CPU_START = time.monotonic(), time.process_time()
+-TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-anchored-feedback-v1"
+-SCHEMA = "neural-media-full-theta-phase1-anchored-feedback.v1"
++TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-anchored-feedback-round2-v1"
++SCHEMA = "neural-media-full-theta-phase1-anchored-feedback-round2.v1"
+ WORK_CPU, WORK_WALL, FINAL_CPU, FINAL_WALL = 180, 240, 189, 250
+ FILE_CAP, TOTAL_CAP, RESERVE = 8 << 20, 256 << 20, 8 << 20
+ EXPECTED_BASELINE = "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+-EXPECTED_ANCHOR = "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2"
++EXPECTED_ANCHOR = "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b"
+ CGROUP_CPU_FILE = None
+ BANK_SHA = "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c"
+ BUNDLE_SHA = "74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d"
+@@ -43,7 +43,7 @@
+ WRITER, RUNTIME, PROPOSAL_PROGRESS = None, {}, {}
+ 
+ 
+-EXPECTED_SOURCE_PINS = {"actual_ndu_assessment.py": [21617, "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d"], "empirical_entropic_interval.py": [8862, "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"], "neural_media_codecs.py": [11489, "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"], "neural_media_model.py": [42699, "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"], "neural_media_tree.py": [24665, "d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d"], "neural_ndu_bridge.py": [8779, "d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6"], "recursive_ndu_adjoint.py": [8999, "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71"], "shared_ndu_step.py": [25353, "dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13"], "worker_helpers.py": [53465, "069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165"], "anchored_feedback.py": [5060, "310cb6d7df7d0d56b3f41e5531b2e113c4a684394d7a1dc704bcbea43c6c4ade"], "anchored_restoration_proxy.py": [16030, "190c0faf4add11f68165480e0d42ab7fa860d102bfbfe78ea3f4497c6a9df132"], "anchored_norm_matrix.py": [27867, "ffa6d42bd46724aa53c1ff8457f3b784001c8fc8b8b51f51562f6afeb1f5858a"], "solve_anchored_lp.py": [42094, "a2f0acf34090cb8607fc2853b8bee60ea722faa52a31ebe0df53a4d859c0f174"]}
++EXPECTED_SOURCE_PINS = {"actual_ndu_assessment.py":[21617,"7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d"],"empirical_entropic_interval.py":[8862,"bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"],"neural_media_codecs.py":[11489,"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"],"neural_media_model.py":[42699,"4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"],"neural_media_tree.py":[24665,"d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d"],"neural_ndu_bridge.py":[8779,"d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6"],"recursive_ndu_adjoint.py":[8999,"25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71"],"shared_ndu_step.py":[25353,"dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13"],"worker_helpers.py":[53465,"069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165"],"anchored_feedback.py":[5060,"310cb6d7df7d0d56b3f41e5531b2e113c4a684394d7a1dc704bcbea43c6c4ade"],"anchored_restoration_proxy.py":[16030,"92800ae4a64aa7d3d9c24996ac06c867d4bb362ea8db6aee79275549f493f6d4"],"anchored_norm_matrix.py":[28053,"a965f7c8efac1cc60016a553b2107ed3bca379704afe91eb8ef1b7a0bb0403ec"],"solve_anchored_lp.py":[42094,"a2f0acf34090cb8607fc2853b8bee60ea722faa52a31ebe0df53a4d859c0f174"]}
+ IMPLEMENTATION = {"fresh_VJP_rows": 48, "new_masked_basis_columns": 48, "all_new_Gram_entries": 2304, "original_theta0_radius_origin": True, "nominal_radius_rule": "(127-ceil(1024*sqrt(received_exact_anchor_edit_squared)))/1024", "dyadic_scale_exponent_menu": [-149, 148], "one_existing_isolated_SciPy_child": True, "whole_parent_child_cgroup_CPU_budget": True, "fixed_feedback_functional_menu_unchanged": True, "old_VJP_or_Gram_reuse": False, "phase_entries": {"admission": 1, "data_load": 1, "radius": 1, "proxy": 1, "proposal": 1, "basis_row": 48, "norm": 56, "gram": 1, "model_build": 1, "lp_child": 1, "model_check": 1, "direction_composition": 1, "native_read": 96, "endpoint_freeze": 1, "endpoint": 3, "postimage": 1}, "complete_boundary_events": 430, "boundary_event_capacity": 512, "observation_JSON_cap_bytes": 1048576, "CPU_placement_must_be_ROOT_frozen_before_dispatch": True}
+ SELECTION = {"rank": ["exact_max_original_kappa_deficit", "exact_sum_original_kappa_deficit", "exact_F32_edit_squared_norm", "fixed_lambda_order"], "target": "original_kappa", "baseline_nonregression_all96": False, "text_equalities_actual": True, "text_adapter_four_blocks_byte_identical": True, "domain_and_complete_required": True, "actual_edit_L2_at_most": ["1", "8"], "filter_fraction": ["1", "16"], "filter": "H<=Hbar and (H<=(15/16)*Hbar or S<=Sbar-Hbar/16)", "proxy_exact_and_upper_rhs_checks_reported_separately": True, "proxy_model_pass_required_for_actual_assessment": False, "proxy_model_pass_required_for_actual_selection": False, "cross_cell_actual_validated_candidate_may_be_retained": True, "CELL_EXIT_and_PARTITION_CHANGED_reported_separately": True, "NDU_used_for_restoration_selection": False, "eval_loaded": False, "objective_arms_started": 0, "automatic_adoption": False, "filter_reference": "received_historical_theta_bar", "total_edit_reference": "original_theta0", "heldout_or_NDU_used_for_ranking": False}
+ LP_OPTIONS = {"maxiter": 10000, "time_limit": 4, "presolve": True, "dual_feasibility_tolerance": 1e-10, "primal_feasibility_tolerance": 1e-10, "simplex_dual_edge_weight_strategy": "steepest-devex", "disp": False, "threads": 1, "parallel": False, "small_matrix_value": 1e-12}
+@@ -847,51 +847,68 @@
+         "no_positive_real_common_feasible_point_claimed_before_actual_assessment": True}
+ 
+ def admitted_previous_partial(spec, baseline_status, modules):
+-    """Read the previously received train result; no old neural/codec replay."""
++    """Consume the received round-one half; keep theta0 as radius/Q0 origin."""
+     assessment = modules["actual_ndu_assessment"]
+     pins = spec["previous_partial"]
+     need(set(pins) == {"result", "rational", "structure"}, "three complete prior receiver records")
+     prior = {name: parse(read_pin(pin)) for name, pin in pins.items()}
+     result, rational_report, structural = prior["result"], prior["rational"], prior["structure"]
+-    need(result["normal"] is True and result["independent_checks"] == 23279212
+-         and result["selected_restoration_label"] == "lambda_1" and result["thetaF_label"] is None
+-         and result["restoration_status"] == "PARTIAL_RESTORATION",
+-         "normal prior partial result, not a feasible starting checkpoint")
++    need(result["schema"] == "phase-I-anchored-three-endpoint-independent-data-reception.v1"
++         and result["normal"] is True and result["independent_checks"] == 30126092
++         and result["selected_restoration_label"] == "lambda_1_2" and result["thetaF_label"] is None
++         and result["restoration_status"] == "PARTIAL_RESTORATION"
++         and result["historically_retained_progress_origin"] == "new_anchored_proxy_round"
++         and result["historically_retained_label"] == "lambda_1_2",
++         "normal received round-one half, still not a common feasible checkpoint")
++    need(result["receiver_source"]["bytes"] == 99771
++         and result["receiver_source"]["sha256"] ==
++         "f3f451c7a433e140294da22f6c6020e7715d5f8a419d82260549164573a69ab2"
++         and result["input_sha256"] ==
++         "e1b40c727ee007483c9110b2b1325257672a026e3afa3825ea57cceec0495f6d"
++         and result["original_manifest"]["sha256"] ==
++         "eb2b55e45439a989558cae4a66b6502ac8460db44192f4ff58e82f2f436c17f0",
++         "same complete independent reception and original producer manifest")
+     details = {row["name"]: row for row in result["complete_detail_reports"]}
+     for role, name in (("rational", "RATIONAL_AND_QUALITY.json"),
+                        ("structure", "STRUCTURE_AND_DECISION.json")):
+         need(details[name]["bytes"] == pins[role]["bytes"] and details[name]["sha256"] == pins[role]["sha256"],
+              "prior detail belongs to that independent result")
+-    need(rational_report["normal"] is True and structural["normal"] is True
++    need(rational_report["schema"] == "anchored-feedback-restoration-full-rational-reception.v1"
++         and structural["schema"] == "anchored-feedback-restoration-structure-and-selection-reception.v1"
++         and rational_report["normal"] is True and structural["normal"] is True
+          and len(rational_report["classifications"]) == 3, "complete prior three-endpoint reception")
+-    old = rational_report["classifications"][0]
++    old = rational_report["classifications"][1]
+     old_decision = structural["training_decision"]
+-    record = old_decision["candidates"][0]
+-    need(old["index"] == 0 and record["label"] == "lambda_1"
+-         and old["checkpoint_sha256"] == record["checkpoint"]["sha256"]
+-         == "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2",
+-         "same old lambda1 checkpoint identity")
+-    need(old_decision["selected_restoration_label"] == "lambda_1"
++    need(len(old_decision["candidates"]) == 3, "all prior candidates retained")
++    record = old_decision["candidates"][1]
++    need(old["index"] == 1 and record["label"] == "lambda_1_2"
++         and old["checkpoint_sha256"] == record["checkpoint"]["sha256"] == EXPECTED_ANCHOR,
++         "same received half checkpoint and index1")
++    previous_generation_anchor = "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2"
++    need(old_decision["selected_restoration_label"] == "lambda_1_2"
+          and old_decision["thetaF_label"] is None
+-         and old_decision["baseline_residual"] == [
+-             baseline_status["max_deficit"], baseline_status["sum_deficit"]],
+-         "same original theta0 residual, no moving anchor")
++         and old_decision["filter_reference_checkpoint_sha256"] == previous_generation_anchor
++         and old_decision["norm_reference_checkpoint_sha256"] == EXPECTED_BASELINE
++         and old_decision["anchor_residual"] == [rational_report["anchor_quality"]["max_deficit"],
++                                                rational_report["anchor_quality"]["sum_deficit"]]
++         and old["filter_reference_checkpoint_sha256"] == previous_generation_anchor,
++         "prior filter anchor is distinct from new anchor and original theta0")
+     for field in ("actual_F32_edit_L2_pass", "actual_domain_and_complete", "all_actual_text_equalities",
+                   "all_five_actions", "protected_four_blocks_byte_identical",
+                   "eligible_actual_restoration_point", "fixed_exact_filter_pass"):
+-        need(record[field] is True, "previous point retains its independently received actual gates")
++        need(record[field] is True, "previous half retains its independently received actual gates")
+     need(len(old["rows"]) == len(baseline_status["rows"]) == 96, "all previous original coordinates")
+     deficits, pass_count = [], 0
+     for current, before in zip(old["rows"], baseline_status["rows"]):
+         coordinate = (before["law"], before["context"], before["modality"])
+         need(current["available"] is True and current["law"] == coordinate[0]
+              and current["context"] == coordinate[1] and current["modality"] == coordinate[2],
+-             "same previous coordinate without a new media decode")
++             "same previous coordinate without new media decode")
+         kappa = assessment.fraction(before["kappa"])
+         q = assessment.fraction(current["actual_quality"])
+         need(assessment.fraction(current["original_kappa"]) == kappa
+              and assessment.fraction(current["baseline_quality"]) == assessment.fraction(before["quality"]),
+-             "same original kappa and baseline actual quality")
++             "same original kappa and original theta0 actual quality")
+         delta = max(F(0), kappa-q)
+         need(assessment.pair(delta) == current["deficit"], "prior positive deficit arithmetic")
+         deficits.append(delta); pass_count += int(q >= kappa)
+@@ -899,14 +916,16 @@
+     need(pass_count == 79 and [assessment.pair(x) for x in value] == record["quality_residual"]
+          and old["quality_max_deficit"] == assessment.pair(value[0])
+          and old["quality_total_deficit"] == assessment.pair(value[1]),
+-         "previous 79-of96 reference re-linked to complete original rows")
+-    return {"schema": "prior-received-lambda1-train-reference.v1",
++         "received half79-of96 reference linked to every original row")
++    return {"schema": "prior-received-anchored-half-train-reference.v1",
+             "source_records": pins, "checkpoint": record["checkpoint"], "layout": record["layout"],
++            "received_index": 1, "received_label": "lambda_1_2",
++            "prior_filter_reference_checkpoint_sha256": previous_generation_anchor,
++            "new_filter_reference_checkpoint_sha256": EXPECTED_ANCHOR,
+             "quality_residual": [assessment.pair(x) for x in value], "original_kappa_pass_count": pass_count,
+             "thetaF": None, "actual_reference_gates_received": True,
+             "old_models_or_media_reexecuted": False, "new_baseline_or_new_radius_origin": False}
+ 
+-
+ def compare_previous_partial(reference, endpoints, decision, modules):
+     """Report new-vs-old progress without replacing old records or changing the filter."""
+     assessment = modules["actual_ndu_assessment"]
+@@ -931,11 +950,11 @@
+         status = endpoints[chosen]["quality"]
+         candidate = (assessment.fraction(status["max_deficit"]), assessment.fraction(status["sum_deficit"]))
+         keep_new = candidate < previous
+-    return {"schema": "same-theta0-new-anchored-endpoints-vs-prior-lambda1.v1",
++    return {"schema": "same-theta0-round2-endpoints-vs-prior-anchored-half.v1",
+             "reference": reference, "all_three_new_comparisons": rows,
+             "new_round_selected_restoration_label": chosen,
+-            "historically_retained_progress_origin": "new_anchored_proxy_round" if keep_new else "previous_norm2d_round",
+-            "historically_retained_label": chosen if keep_new else "lambda_1",
++            "historically_retained_progress_origin": "new_anchored_proxy_round2" if keep_new else "previous_anchored_proxy_round",
++            "historically_retained_label": chosen if keep_new else "lambda_1_2",
+             "tie_rule_for_historical_progress": "equal exact H,S retains the old point",
+             "formula_unchanged_and_filter_referenced_to_current_anchor": True,
+             "old_decision_modified": False, "old_media_replayed": False,
+@@ -985,8 +1004,8 @@
+     reference = admitted_previous_partial(spec, original_status, modules)
+     status = quality_status(anchor, baseline, floors, modules)
+     reception = parse(read_pin(spec["previous_partial"]["rational"]))
+-    current = reception["classifications"][0]
+-    need(current["index"] == 0 and current["checkpoint_sha256"] == EXPECTED_ANCHOR
++    current = reception["classifications"][1]
++    need(current["index"] == 1 and current["checkpoint_sha256"] == EXPECTED_ANCHOR
+          and status["all_laws_available"], "same complete actual retained quality")
+     for old, row in zip(current["rows"], status["rows"]):
+         need(old["available"] is True and row["available"] is True
+@@ -1055,10 +1074,10 @@
+         read_pin(spec[role])
+     current = {
+         "anchor_checkpoint": (3308492, EXPECTED_ANCHOR),
+-        "anchor_layout": (1234, "f4fab5950a799cd3893491e7cae4991c660f62ffceca33750434c6d5765b59a5"),
+-        "anchor_assessment": (1258685, "ddbfa8b3911e8456db98ebc9b14a3f3b7d6b772c1e46b4214804ca19e1f87f95"),
+-        "retained_parameters": (18026, "c75b3a1c12488c26c0309b8d1bbeface46729df3335046bd9ffa92cfa4d81ecf"),
+-        "retained_manifest": (7500, "3af1ed899695e42d232bfda82bffcfeac78767cbffcfc97900a15359420e233b"),
++        "anchor_layout": (1234, "78055d91dc2846df63d230ba9b61f9d9a51fa32b94ef1d2841e2be4009a2bd52"),
++        "anchor_assessment": (1254532, "826094fea13724d208c3c8ac49bb0ab89b9ae860c54383a03a34832397e4aa4a"),
++        "retained_parameters": (21355, "179423c945080ebdc6eb85402f8a78167234d94566e0d8249023e8f5fa5c7ad3"),
++        "retained_manifest": (15887, "eb2b55e45439a989558cae4a66b6502ac8460db44192f4ff58e82f2f436c17f0"),
+     }
+     for role, value in current.items():
+         need((spec[role]["bytes"], spec[role]["sha256"]) == value, "preselected complete current anchor input")
+@@ -1066,21 +1085,21 @@
+     need(manifest["publication_complete"] is True and manifest["fixed_menu_completed"] is True,
+          "normal original anchor producer publication")
+     saved = {row["name"]: row for row in manifest["files"]}
+-    mapping = {"anchor_checkpoint": "checkpoints/lambda_1.f32le",
+-               "anchor_layout": "checkpoints/lambda_1.layout.json",
+-               "anchor_assessment": "assessments/lambda_1-train.json"}
++    mapping = {"anchor_checkpoint": "checkpoints/lambda_1_2.f32le",
++               "anchor_layout": "checkpoints/lambda_1_2.layout.json",
++               "anchor_assessment": "assessments/lambda_1_2-train.json"}
+     for role, name in mapping.items():
+         need((saved[name]["bytes"], saved[name]["sha256"]) == current[role], "same published anchor file")
+     need(len(spec["anchor_trees"]) == 8, "complete eight original anchor archives")
+     for c, pin in enumerate(spec["anchor_trees"]):
+-        old_pin = saved[f"trees/lambda_1/train/{c:02d}.zip"]
++        old_pin = saved[f"trees/lambda_1_2/train/{c:02d}.zip"]
+         need(pin["bytes"] == old_pin["bytes"] and pin["sha256"] == old_pin["sha256"],
+              "complete original retained tree identity")
+         read_pin(pin)
+     expected_previous = {
+-        "result": (7384, "426374e6437889e5f4362bd078b9b80e142f56e2c93c16037e054ed7693bd62c"),
+-        "rational": (947447, "4e72ed007ab055828434ae7d63f2bb047b56e279699527aeabf7e0443c204c9f"),
+-        "structure": (299291, "70d2a34a1da1471680bd4d6ddb17b661185283c14f52a1a38b0ca9c2fcf446b1")}
++        "result": (8781, "af14d8a94611572df46a39ea8802ee14446ca6029c0fb010efb1015dc1a31f3f"),
++        "rational": (1234701, "33023b3a10eb32ff15bbd02063f5612389be22920c46467a7c25feb6e42db5d8"),
++        "structure": (318818, "d1c47e117329a73e124db13bb61521f04bdfbe67d049a3d722ac1bc615237be1")}
+     need(set(spec["previous_partial"]) == set(expected_previous), "whole previous independent train reference")
+     for role, pair in expected_previous.items():
+         pin = spec["previous_partial"][role]

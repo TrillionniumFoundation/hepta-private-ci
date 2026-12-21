@@ -1,0 +1,280 @@
+{
+  "schema": "HIA-native-fixed-functional-recovery-plan.v1",
+  "state": "STATIC_SOURCE_ASSETS_IDENTIFIED_RUNTIME_BINDINGS_PENDING_NO_DISPATCH",
+  "sole_execution_owner": "ROOT",
+  "core_assets": {
+    "core_original": {
+      "bytes": 100655,
+      "sha256": "bb265d3b7e4cf70a552f527059ca84949a60627ed2a061552052f2dfe4b59a0c",
+      "git_blob": "3ee019b1a4d479e3f4d698a9a676e68832e712f9"
+    },
+    "core_optional_compact": {
+      "bytes": 34700,
+      "sha256": "0c6e27886ae10a25977f81f3c40de0ac5b91723967ccf072744dbede41dd568f",
+      "git_blob": "d938cd1e2a7d97d0142fd97674b9d67655329b61"
+    },
+    "expected_workload": {
+      "bytes": 3175,
+      "sha256": "9678f5d60f9f046e2dddbc57b4689734bd2d65fd9927412e6a4dceb1431a9be1",
+      "git_blob": "cbde69ced1113ef1b377d1e938eca5909f3895ff"
+    },
+    "original_reference_result": {
+      "bytes": 368,
+      "sha256": "a43ef899e3fb0fcc185bd8a029280f571cd00d67039b65904573e2ccec0a56fb",
+      "git_blob": "9eab14f024b84b4ab0f34110ec4317a2e5eb5687"
+    },
+    "original_reference_certificates": {
+      "bytes": 7720,
+      "sha256": "3c3713aab0468807587ce66e7e61911244179c6e1e3a8257b2a7fbdb42e803a5",
+      "git_blob": "2aef6e751c9540e4c6e1b41b4b8138ec1d4dba8b"
+    },
+    "original_reference_manifest": {
+      "bytes": 735,
+      "sha256": "4b472798ac4d5838cd95d828482cd6a2d0f71862be6672d5ca24e92488300833",
+      "git_blob": "330ee77d5db36995a279f00a4d5992ae083b8057"
+    },
+    "guards": {
+      "bytes": 628,
+      "sha256": "4dc261b3db641d479edf56cb71f3190dadfd27e6873384993e740aa1f5728b86",
+      "git_blob": "4e1b98808b2a887437285e0ace70003f20323af0"
+    },
+    "original_fixed_budget": {
+      "bytes": 2612,
+      "sha256": "80ef7aebf36a48ad782f47a1c2b7a7cad6cb19f877ef7edb2470fb58bf06c68d",
+      "git_blob": "d52bcdff3dc5f8e86994dfcfb29fc7271fbd2503"
+    }
+  },
+  "old_requests": {
+    "missing_interpreter_probe": {
+      "source": "ROOT-reported original observation; not independently re-dispatched",
+      "host": "x230",
+      "job_id": "1a1be0a1440-138b0-7f5",
+      "exit_code": 127,
+      "missing_path": "/home/qian/hepta-hia-release-321daf28-6d5c/venv/bin/python",
+      "does_not_identify_current_installation": true
+    },
+    "artifact_unknown": {
+      "record": {
+        "bytes": 68874,
+        "sha256": "3b8812416b87b35b4e70c73c7cb6ac0e95ca37bfe0ce33a1df054f0b65a97961",
+        "git_blob": "c77732a73f82f79a0d132aca8205a3e15e9a1de3"
+      },
+      "host": "x230",
+      "job_id": "1a2948b4485-d253-393",
+      "request_sha256": "7e8b55728d2eeb33107baa2462b43d9a0800103587f566144eff22f299f67654",
+      "saved_status": "unknown",
+      "saved_retry_action": "observe_original",
+      "current_state_not_inferred": true,
+      "new_key_replay_permitted": false
+    },
+    "reference": {
+      "saved_terminal_chunk": "67aa10",
+      "saved_exit_code": 0,
+      "reexecution_planned": false
+    }
+  },
+  "read_only_next_steps": [
+    {
+      "order": 1,
+      "purpose": "Reuse ROOT's already normal current HIA manifest/profiles if complete and still same installation; do not launch a duplicate pending describe",
+      "tool": "mcp__codex_apps__h_hia_describe",
+      "new_request_only_if_no_current_normal_original": {
+        "section": "manifest",
+        "max_bytes": 65536
+      },
+      "complete_response_and_original_terminal_required": true
+    },
+    {
+      "order": 2,
+      "purpose": "Only if current provider availability/host aliases are still unknown",
+      "tool": "mcp__codex_apps__h_effective_config",
+      "request": {},
+      "does_not_disclose_interpreter_or_private_working_directory": true
+    },
+    {
+      "order": 3,
+      "purpose": "Read complete server-issued backend/target/validation/catalog references, preserving original text and digest",
+      "tool": "mcp__codex_apps__h_hia_read",
+      "request_shape": {
+        "artifact": "COPY_EXACT_SERVER_ISSUED_OBJECT",
+        "catalog_sha256": "COPY_EXACT_CURRENT_MANIFEST_CATALOG",
+        "max_bytes": 65536,
+        "cursor": "ONLY_RETURNED_NEXT_CURSOR_OR_OMIT"
+      },
+      "derive_or_guess_URI": false,
+      "old_retained_refs_not_current_authorization": true
+    },
+    {
+      "order": 4,
+      "purpose": "If direct native route requires locating existing tools, bounded read-only command lookup; no installation, no environment dump",
+      "commands": [
+        [
+          "/bin/sh",
+          "-c",
+          "command -v hia"
+        ],
+        [
+          "/bin/sh",
+          "-c",
+          "command -v python3"
+        ],
+        [
+          "/bin/sh",
+          "-c",
+          "command -v ld"
+        ]
+      ],
+      "host": "ROOT-selected previously configured host",
+      "per_lookup_timeout_seconds": 5,
+      "per_lookup_output_bytes": 4096,
+      "do_not_use_stale_probe_executable": true
+    },
+    {
+      "order": 5,
+      "purpose": "After concrete actual paths are known, ROOT binds regular-file versions/full SHA and source revision, rather than treating a template or Git HEAD as an installation",
+      "operations": [
+        "file_info on resolved observed interpreter and linker paths",
+        "existing interpreter --version; existing linker --version",
+        "existing source checkout git rev-parse HEAD and tracked status",
+        "bounded installed Hepta installation-manifest only when independently requested/needed; use exact installed interpreter and working directory"
+      ],
+      "installation_manifest_argv_suffix": [
+        "-B",
+        "-E",
+        "-s",
+        "-m",
+        "hepta.hia_agent_worker",
+        "--installation-manifest"
+      ],
+      "unbounded_file_search": false
+    },
+    {
+      "order": 6,
+      "purpose": "Reconcile the existing UNKNOWN artifact using its original identity or consume an already completed authoritative retirement/fence receipt; never replay under a new key",
+      "original_job_id": "1a2948b4485-d253-393",
+      "original_request_sha256": "7e8b55728d2eeb33107baa2462b43d9a0800103587f566144eff22f299f67654",
+      "current_resolution_binding": null
+    }
+  ],
+  "current_runtime_required": {
+    "host": null,
+    "interpreter": {
+      "path": null,
+      "bytes": null,
+      "sha256": null,
+      "version": null
+    },
+    "Hepta_source": {
+      "path": null,
+      "commit": null,
+      "full_selected_implementation_identity": null,
+      "dirty_status": null
+    },
+    "linker": {
+      "path": null,
+      "bytes": null,
+      "sha256": null,
+      "version": null
+    },
+    "operating_system": "Linux",
+    "architecture": "x86_64 or amd64",
+    "byteorder": "little",
+    "pointer_long_size_t_bits": 64,
+    "selected_native_helper_manifests": null,
+    "current_worker_backend_catalog_pins": null,
+    "old_unknown_authoritative_resolution": null,
+    "meaning": "Nulls are deliberate execution blockers, not permissive values."
+  },
+  "finite_native_plan": {
+    "valid_cases": 14,
+    "warmup_iterations": 0,
+    "repetitions": 1,
+    "original_reference_rerun": 0,
+    "Core_regeneration": 0,
+    "profile": {
+      "Q": 65536,
+      "alpha": "1/4",
+      "F_linear": "9/8",
+      "F_cubic": "1/32",
+      "input_semantics": "p/Q chooses a/Q versus b/Q; u32 p,a,b in[0,Q]",
+      "output_semantics": "u32 floor(Q*U), F(U)=mean-variance/4"
+    },
+    "native_kernel_source_schema": "hepta.hia.program.v1",
+    "native_kernel_function": "ndu_q16_exact",
+    "C_argument_types": [
+      "uint32_t",
+      "uint32_t",
+      "uint32_t"
+    ],
+    "C_return_type": "uint32_t",
+    "new_native_kernel_builds": 1,
+    "valid_native_calls": 14,
+    "optional_guards": {
+      "all_or_none": true,
+      "cases": 3,
+      "isolated_from_valid_case_process": true,
+      "expected": "normal functional out-of-domain rejection/termination; do not infer detailed trap code merely from process signal",
+      "not_run_to_reproduce_an_exploit": true
+    },
+    "shared_library_codegen_route": {
+      "reviewed_repository": "TrillionniumFoundation/Hepta",
+      "reviewed_commit": "a2bc7dd6d479ca667098b83bc4c9fcce87e92580",
+      "actual_source_must_match_or_receive_separate_delta_review": true,
+      "verification_API": "hepta.hia_program.verify_program(original_Core_bytes)",
+      "emission_API": "hepta.hia_program_native.emit_program_machine(verified, target='x86_64-linux', machine_plan=None)",
+      "compile_API": "hepta.hia_program_native.compile_program_machine(image, program=verified, output=exclusive_new_so_path, kind='shared', linker=observed_pinned_linker, command_log=full_command_log, timeout_seconds=frozen_remaining_build_deadline)",
+      "reason_not_convenience_API": "build_program_machine does not expose timeout_seconds in this reviewed version",
+      "export_must_equal": [
+        "ndu_q16_exact"
+      ],
+      "foreign_buffer_exports": [],
+      "artifact_and_full_build_receipt_retained": true,
+      "native_execution_qualified_not_inferred_from_emission": true
+    },
+    "official_CLI_available_after_binding": {
+      "module": "hepta.__main__",
+      "verify_argv_suffix": [
+        "-B",
+        "-E",
+        "-s",
+        "-m",
+        "hepta",
+        "verify",
+        "CORE.json"
+      ],
+      "object_build_argv_suffix": [
+        "-B",
+        "-E",
+        "-s",
+        "-m",
+        "hepta",
+        "build",
+        "CORE.json",
+        "--backend",
+        "native",
+        "--kind",
+        "object",
+        "--output",
+        "NEW_OBJECT.o"
+      ],
+      "cwd": "observed pinned Hepta source root, or independently verified installed package context",
+      "CLI_build_is_object_only": true,
+      "module_hepta_cli_not_a_command_entry": true,
+      "selfhost_v8_v9_not_compatible_with_old_v1_without_new_review": true
+    },
+    "runtime_budget_status": "ROOT must freeze explicit native CPU/wall/memory/output/service/parent-child envelope against actual observed assets before first dispatch. Original oracle/receiver 10/12CPU20wall128MiB limits are preserved, not relabelled as already executed native limits.",
+    "fixed_total_case_ceiling": 17,
+    "if_official_service_runs_baseline_and_candidate": "This is a different counted invocation menu; freeze and report both. Do not call28 evaluations14.",
+    "result_requirements": [
+      "new exclusive namespace and raw launch/terminal/output lineage",
+      "all14 input rows in original order, actual uint32 return words and identity matched to the existing EXPECTED_WORKLOAD",
+      "all source/input/interpreter/linker/artifact postimages and complete build command log",
+      "optional3guards complete or explicitly NOT_OBSERVED",
+      "separate Core admission, finite native functional equivalence, encoding evidence, mathematical algorithm proof and unsupported whole-domain native lowering proof",
+      "no global NDU, all96kappa, full sharedtheta, foundation encoder, or deployment-success claim"
+    ]
+  },
+  "ready_for_dispatch": false,
+  "ref_updates_by_author": 0,
+  "H_calls_by_author": 0
+}

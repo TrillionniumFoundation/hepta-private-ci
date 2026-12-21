@@ -1,0 +1,57 @@
+{
+  "schema": "ROOT-round2-original-science-observation.v1",
+  "state": "UNRESOLVED_LAUNCH_UNKNOWN",
+  "original_job_id": "1a297693a1a-d253-2b53",
+  "original_request_digest": "c0062359223ec9d3ac9017101b1e7ae3c757fe1b94abcb9757ad1c8b80d6b769",
+  "original_idempotency_key": "ndu-full-theta-phase1-anchored-feedback-round2-science-v1",
+  "launch_result": {
+    "automatic_retry": false,
+    "job_id": "1a297693a1a-d253-2b53",
+    "outcome": "unknown",
+    "reconcile_via": "process_status",
+    "state": "launch_unknown",
+    "status_authoritative": false
+  },
+  "stage_normal": true,
+  "stage_result_git": "f85cbee94db148c1b3090b6bb3a2ad8973ccfb0c",
+  "stage_ROOT_admission_git": "5001fd3d0508ef6487ef4643ee7b3379e8e81237",
+  "science_request_git": "9a4dd7d867146f813c2ebc60e4618f7c4bcccd66",
+  "original_process_status_responses": [
+    {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    {
+      "error_code": "INVALID_ARGUMENT"
+    }
+  ],
+  "original_log_read": {
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "original_result_file_read": {
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "current_authenticated_host_health": {
+    "authenticated": true,
+    "diagnostics_redacted": true,
+    "host": "desktop",
+    "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+    "platform": "linux",
+    "reachable": true,
+    "schema": "hepta-host-health-v1",
+    "ssh_roundtrip_ms": 72.51608399999999,
+    "status": "healthy",
+    "timeout_ms": 10000,
+    "transport": "ssh"
+  },
+  "current_capability_summary": "Desktop execute/write/operator capabilities remain configured; this does not establish argument authorization or scientific completion.",
+  "actual_scientific_result_received": false,
+  "normal_terminal_received": false,
+  "possible_prior_execution_not_excluded": true,
+  "science_replayed": false,
+  "new_replacement_key_started": false,
+  "first_combined_read_only_health_config_call_terminated": "Only the model-side waiting cell for read-only observations was terminated; no scientific process cancellation or signal was issued.",
+  "resolution_required": "Observe original job and native output by same identity. Do not turn UNKNOWN or INVALID_ARGUMENT into failure, absence, success or permission to replay."
+}

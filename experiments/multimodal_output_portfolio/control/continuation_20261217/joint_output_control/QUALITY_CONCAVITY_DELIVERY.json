@@ -1,0 +1,58 @@
+{
+  "schema": "fixed-probability-NDU-quality-concavity-independent-theory-delivery.v1",
+  "author": "/root/torch_finalize_v3",
+  "intended_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/fixed_probability_ndu_quality_concavity_peer_v1",
+  "storage": "Normal immutable Git blobs; no local materialization claim.",
+  "status": "COMPLETE_STATIC_PROOFS_WITH_EXPLICIT_BOUNDARIES",
+  "payload_count": 2,
+  "payload_bytes": 24584,
+  "payloads": [
+    {
+      "name": "THEORY_ZH.md",
+      "bytes": 20442,
+      "sha256": "9c214461b2246ee3ac51d5a3a3c5f91d1a3e34c2bd31a15e0572440a1dea85fb",
+      "git_blob": "835dd910b0140bd307e30f78c38f5333e9753263",
+      "normal_create_fullfetch": true
+    },
+    {
+      "name": "SOURCE_READSET.json",
+      "bytes": 4142,
+      "sha256": "acc0e99d0b5961d2cdca34ce0119b1d001638532f40fd70ba2f64940e2fa7bc0",
+      "git_blob": "499348775029bcdad321e868b90bfa09c751e5a0",
+      "normal_create_fullfetch": true
+    }
+  ],
+  "proved": [
+    "Ambient joint-quality superdifferential, coordinate monotonicity, exact infinity-norm Lipschitz constant1 and tie directional derivative",
+    "Fixed-probability CE existence/invariance, concavity, nonnegative derivative and1/a sup-Lipschitz under0<=alpha<=1/2,a>=1,b>=0",
+    "Fixed finite DAG/public partition/probabilities/costs yields concavity in unquantized quality coordinates on a convex common domain",
+    "Nonnegative adjoint accumulation gives valid global supergradient support; unique-min case is a gradient",
+    "Separable concave quality resource subproblem KKT under explicit differentiability, compact-feasibility and constraint qualification",
+    "Analytic mean-versus-joint-quality example: unique optima and7/20 versus17/40 joint quality",
+    "Terminal-only Q32 root error <=max_path eps*product1/a, and <=a_min^(-d_min)*2^-33 for a_min>=1"
+  ],
+  "corrections_and_counterexamples": [
+    "alpha lower bound0 is essential",
+    "Box-restricted superdifferential includes separate normal-cone terms",
+    "Chosen tie supergradient does not certify positive directional improvement",
+    "Q32/hard codec is not concavity-preserving despite a bounded approximation error",
+    "Variable probabilities can be strictly convex even under actual9/8+u^3/64 profile",
+    "Negative cubic inverse branch, shared parameter maps and Bellman max can invalidate extrapolated concavity",
+    "Unweighted resource beta sum1/2 belongs to single joint-quality subproblem; global resource marginals require adjoint weights"
+  ],
+  "current_source_scope": "Full byte identity, targeted source ranges as recorded, no new whole-repository coverage claim.",
+  "phase_or_experiment_claim": "No new experiment, common feasible thetaF, global network optimum, or current UNKNOWN job resolution claimed.",
+  "narrow_independent_paper_input": "N provided selected counterexamples; T checked their constants. Not a full independent review of T's final document.",
+  "author_activity": {
+    "H": 0,
+    "model": 0,
+    "receiver": 0,
+    "codec": 0,
+    "norm_Gram": 0,
+    "solver": 0,
+    "compiler": 0,
+    "AST_import_project_tests": 0,
+    "ref_updates": 0
+  },
+  "execution_contract": "None: pure static theory deliverable."
+}

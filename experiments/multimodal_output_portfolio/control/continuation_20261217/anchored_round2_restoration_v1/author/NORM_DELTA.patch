@@ -1,0 +1,24 @@
+--- round1/anchored_norm_matrix.py
++++ round2/anchored_norm_matrix.py
+@@ -383,15 +383,17 @@
+     original_sha = hashlib.sha256(original_raw).hexdigest()
+     anchor_sha = hashlib.sha256(anchor_raw).hexdigest()
+     need(original_sha == "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+-         and anchor_sha == "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2",
++         and anchor_sha == "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+          "same original total-radius origin and preselected historical anchor")
+     need(parameters["normal"] is True and len(parameters["endpoints"]) == 3,
+          "complete original independent parameter receipt")
+-    entry = parameters["endpoints"][0]
+-    need(entry["normal"] is True and entry["index"] == 0
+-         and entry["schema"] == "phase-I-signed-kappa-endpoint-bytes.v1"
++    entry = parameters["endpoints"][1]
++    need(entry["normal"] is True and entry["index"] == 1
++         and entry["schema"] == "phase-I-anchored-kappa-endpoint-bytes.v1"
+          and entry["baseline_sha256"] == original_sha
+          and entry["checkpoint_sha256"] == anchor_sha
++         and entry["generation_anchor_sha256"] == "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2"
++         and entry["actual_radius_reference"] == "original_theta0"
+          and entry["verified_parameter_words"] == P
+          and entry["protected_words_checked"] == PROTECTED_WORDS
+          and entry["free_RNE_words_checked"] == FREE_WORDS

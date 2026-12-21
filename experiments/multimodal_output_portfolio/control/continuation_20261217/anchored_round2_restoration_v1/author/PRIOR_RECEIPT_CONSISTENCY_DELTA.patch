@@ -1,0 +1,12 @@
+--- preview/run_anchored_restoration.py
++++ final/run_anchored_restoration.py
+@@ -888,6 +888,9 @@
+     need(old_decision["selected_restoration_label"] == "lambda_1_2"
+          and old_decision["thetaF_label"] is None
+          and old_decision["filter_reference_checkpoint_sha256"] == previous_generation_anchor
++         and old_decision["norm_reference_checkpoint_sha256"] == EXPECTED_BASELINE
++         and old_decision["anchor_residual"] == [rational_report["anchor_quality"]["max_deficit"],
++                                                rational_report["anchor_quality"]["sum_deficit"]]
+          and old["filter_reference_checkpoint_sha256"] == previous_generation_anchor,
+          "prior filter anchor is distinct from new anchor and original theta0")
+     for field in ("actual_F32_edit_L2_pass", "actual_domain_and_complete", "all_actual_text_equalities",
