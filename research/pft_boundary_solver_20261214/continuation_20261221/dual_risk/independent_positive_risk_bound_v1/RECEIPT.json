@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.pft.positive-risk-tangent-bound.tests.v1",
+  "tests_run": 3,
+  "failures": 0,
+  "errors": 0,
+  "successful": true,
+  "source_unchanged": true,
+  "source_sha256": {
+    "test_positive_risk_tangent_bound.py": "3f12a8a14d849eb372d23283545cf2efaf077111c1816f976158e0b0dc878e06",
+    "positive_risk_tangent_bound.py": "f10936256ba9924b3d9ddb7f2ac85c29b7e2b480eae8c3086a1b56e1c68c3c1a"
+  },
+  "observations": {
+    "analytic_active_risk": {
+      "multiplier": 5.931471805599455,
+      "exact_multiplier": 5.931471805599454,
+      "exact_tangent_bound": 0.703647155612425,
+      "equality_multiplier": 1.3862943611198908,
+      "oracles": {
+        "exact": {
+          "energy": 0.7236471556124244,
+          "lower": 0.7036471556124255,
+          "gap": 0.019999999999998908
+        },
+        "relaxed": {
+          "energy": 0.6889583247788275,
+          "lower": 0.6620583247788288,
+          "gap": 0.026899999999998703
+        }
+      }
+    },
+    "scalar_boundary_cases": {
+      "eta_zero_checked": true,
+      "mu_zero_checked": true,
+      "dependent_protection_rejected": true,
+      "invalid_real_inputs_rejected": true
+    },
+    "multioutput_original_space": {
+      "oracle_energy": 17.61228818536477,
+      "tangent_lower": 17.60379635264269,
+      "oracle_stationarity": 4.1024324117324884e-07,
+      "oracle_probability_multiplier": 81.75809441213862,
+      "oracle_risk_multiplier": 9.762744007976412,
+      "tangent_risk_multiplier": 10.045634858919572,
+      "oracle_risk": 0.030000000001978788,
+      "spectral_original_disagreement": 7.105427357601002e-15
+    }
+  },
+  "synthetic_data_only": true,
+  "new_model_forward_calls": 0,
+  "wall_seconds": 0.020452060001844075
+}
