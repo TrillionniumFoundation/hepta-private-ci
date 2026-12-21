@@ -1,0 +1,74 @@
+[
+  {
+    "phase": "live",
+    "command": [
+      "/usr/bin/python3",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v1/workspace/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_owner.py",
+      "--phase",
+      "live",
+      "--build",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/build",
+      "--numeric-evidence",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/qualification",
+      "--evidence",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v1/owner"
+    ],
+    "returncode": 0,
+    "expected_returncode": 0,
+    "wall_seconds": 0.2746953081805259
+  },
+  {
+    "phase": "cold",
+    "command": [
+      "/usr/bin/python3",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v1/workspace/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_owner.py",
+      "--phase",
+      "cold",
+      "--build",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/build",
+      "--numeric-evidence",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/qualification",
+      "--evidence",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v1/owner"
+    ],
+    "returncode": 0,
+    "expected_returncode": 0,
+    "wall_seconds": 0.157819835934788
+  },
+  {
+    "phase": "pending-kill",
+    "command": [
+      "/usr/bin/python3",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v1/workspace/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_owner.py",
+      "--phase",
+      "pending-kill",
+      "--build",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/build",
+      "--numeric-evidence",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/qualification",
+      "--evidence",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v1/owner"
+    ],
+    "returncode": 79,
+    "expected_returncode": 79,
+    "wall_seconds": 0.10518822097219527
+  },
+  {
+    "phase": "pending-cold",
+    "command": [
+      "/usr/bin/python3",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v1/workspace/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_owner.py",
+      "--phase",
+      "pending-cold",
+      "--build",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/build",
+      "--numeric-evidence",
+      "/home/qian-qi/hepta-cell-8250-mem-v2/qualification",
+      "--evidence",
+      "/home/qian-qi/hepta-cell-8250-memory-owner-v1/owner"
+    ],
+    "returncode": 0,
+    "expected_returncode": 0,
+    "wall_seconds": 0.08937940001487732
+  }
+]

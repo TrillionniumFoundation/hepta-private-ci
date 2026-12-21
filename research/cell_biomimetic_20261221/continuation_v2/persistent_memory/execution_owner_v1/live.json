@@ -1,0 +1,758 @@
+{
+  "binding": {
+    "execution_binding": {
+      "cell_id": "mem",
+      "episode_id": "main",
+      "schema": "hepta.cell.persistent-memory-execution.v1"
+    },
+    "identity": {
+      "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+      "configuration_digest": "fd702f0ae6e87310b6db721b2d351e2e35a7d10b50798a802421882840a72089",
+      "effectful": false,
+      "implementation": "hepta.native-persistent-memory.v1"
+    },
+    "partition": {
+      "agent_id": "persistent:agent",
+      "cell_id": "mem",
+      "principal_id": "persistent:principal",
+      "run_id": "main"
+    }
+  },
+  "checkpoint": {
+    "budget": {
+      "max_elapsed_ms": 60000,
+      "max_input_bytes": 65536,
+      "max_output_bytes": 65536,
+      "max_state_bytes": 65536,
+      "max_work_units": 8
+    },
+    "digest": "6c13af9652c306e3ee5b6e8c6ce0e907859db70aefc5a1c7d5528c47bfa3ed4f",
+    "epoch": 0,
+    "identity": {
+      "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+      "configuration_digest": "fd702f0ae6e87310b6db721b2d351e2e35a7d10b50798a802421882840a72089",
+      "effectful": false,
+      "implementation": "hepta.native-persistent-memory.v1"
+    },
+    "partition": {
+      "agent_id": "persistent:agent",
+      "cell_id": "mem",
+      "principal_id": "persistent:principal",
+      "run_id": "main"
+    },
+    "population": {
+      "cell_id": "mem",
+      "lineage": "MEM",
+      "logical_epoch": 0,
+      "plan_digest": "b7bfc680c1342adb9718279ddb3ba5637fb692e0fede850e853cec35de7a9f1a",
+      "trainable": "frozen"
+    },
+    "remaining_work_units": 9968,
+    "retrieval_view": null,
+    "sequence": 7,
+    "state": {
+      "checkpoint_hex": "0100000000000000050000000000000007000000000000000100000000000000030000000000000003000000000000000100000000000000000000000000000000000008000000f801000000ffffffff00000000",
+      "execution_binding": {
+        "cell_id": "mem",
+        "episode_id": "main",
+        "schema": "hepta.cell.persistent-memory-execution.v1"
+      },
+      "identity": "9ddd544ce2de80163276655890ddea5296d773e2b6750e110f4434533fee60a5",
+      "schema": "hepta.cell.persistent-memory-state.v1"
+    }
+  },
+  "inputs": {
+    "first": {
+      "kernel_generation": 7,
+      "memory_epoch": 1,
+      "operation": "write",
+      "owner_epoch": 0,
+      "request_sequence": 1,
+      "revision": 0,
+      "schema": "hepta.cell.persistent-memory-command.v1",
+      "source_checkpoint_sha256": "1f1fbeaa1bad55bf0b9d2a43098f55838523a00a856d68333e2bf104be266386",
+      "target_epoch": 1,
+      "values_q24": [
+        134217728,
+        -134217728,
+        1,
+        -1,
+        0
+      ]
+    },
+    "hold": {
+      "kernel_generation": 7,
+      "memory_epoch": 1,
+      "operation": "hold",
+      "owner_epoch": 0,
+      "request_sequence": 2,
+      "revision": 1,
+      "schema": "hepta.cell.persistent-memory-command.v1",
+      "source_checkpoint_sha256": "78b270f5730d06cfc6765c6220871a7f80797572ffbe43b3712983f552de79c9",
+      "target_epoch": 1,
+      "values_q24": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "occupied": {
+      "kernel_generation": 7,
+      "memory_epoch": 1,
+      "operation": "write",
+      "owner_epoch": 0,
+      "request_sequence": 4,
+      "revision": 3,
+      "schema": "hepta.cell.persistent-memory-command.v1",
+      "source_checkpoint_sha256": "ae5ab52cbae3b91642d316628a72821444dfbf4e306f75dfa20d46909581008b",
+      "target_epoch": 1,
+      "values_q24": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "read": {
+      "kernel_generation": 7,
+      "memory_epoch": 1,
+      "operation": "read",
+      "owner_epoch": 0,
+      "request_sequence": 3,
+      "revision": 2,
+      "schema": "hepta.cell.persistent-memory-command.v1",
+      "source_checkpoint_sha256": "d40f2ebf74f840d9fb392ee1fd9bed8f153c9d14c1511fd68f884d02af30af43",
+      "target_epoch": 1,
+      "values_q24": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "stale-checkpoint": {
+      "kernel_generation": 7,
+      "memory_epoch": 1,
+      "operation": "hold",
+      "owner_epoch": 0,
+      "request_sequence": 4,
+      "revision": 3,
+      "schema": "hepta.cell.persistent-memory-command.v1",
+      "source_checkpoint_sha256": "1f1fbeaa1bad55bf0b9d2a43098f55838523a00a856d68333e2bf104be266386",
+      "target_epoch": 1,
+      "values_q24": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "stale-native-revision": {
+      "kernel_generation": 7,
+      "memory_epoch": 1,
+      "operation": "hold",
+      "owner_epoch": 0,
+      "request_sequence": 4,
+      "revision": 2,
+      "schema": "hepta.cell.persistent-memory-command.v1",
+      "source_checkpoint_sha256": "ae5ab52cbae3b91642d316628a72821444dfbf4e306f75dfa20d46909581008b",
+      "target_epoch": 1,
+      "values_q24": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "stale-owner": {
+      "kernel_generation": 7,
+      "memory_epoch": 1,
+      "operation": "hold",
+      "owner_epoch": 1,
+      "request_sequence": 4,
+      "revision": 3,
+      "schema": "hepta.cell.persistent-memory-command.v1",
+      "source_checkpoint_sha256": "ae5ab52cbae3b91642d316628a72821444dfbf4e306f75dfa20d46909581008b",
+      "target_epoch": 1,
+      "values_q24": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "library_sha256": "22eb4b16ef2102a866361c76cbbbb9d06b936dfb9b3192b4d1d084e3507844b8",
+  "native_calls": 10,
+  "native_ns": 85770,
+  "owner_source_manifest_sha256": "09c0a264dfb4697bf7381d60c91529053597219fe91021684ac3fc230b9fdc72",
+  "phase": "live",
+  "pid": 2711452,
+  "process_cpu_ns": 2717212474,
+  "receipts": {
+    "first": {
+      "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+      "elapsed_ns": 307364,
+      "epoch": 0,
+      "identity_digest": "9ddd544ce2de80163276655890ddea5296d773e2b6750e110f4434533fee60a5",
+      "output": {
+        "accepted": true,
+        "checkpoint_sha256": "78b270f5730d06cfc6765c6220871a7f80797572ffbe43b3712983f552de79c9",
+        "execution_binding_digest": "d485f0d4f54a8ba49d3e46f1100af8792737a9735b41f94fe5d7e58cff485ed4",
+        "native_calls": 1,
+        "native_ns": 29506,
+        "native_status": 120,
+        "owner_epoch": 0,
+        "read_epoch": 0,
+        "read_valid": 0,
+        "reason": "accepted",
+        "source_checkpoint_sha256": "1f1fbeaa1bad55bf0b9d2a43098f55838523a00a856d68333e2bf104be266386",
+        "values_q24": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "partition_digest": "df1178a29bb58183dcacd9abc91cf67e4a4174cda774677464fa98e15e5bc1bc",
+      "population": {
+        "cell_id": "mem",
+        "lineage": "MEM",
+        "logical_epoch": 0,
+        "plan_digest": "b7bfc680c1342adb9718279ddb3ba5637fb692e0fede850e853cec35de7a9f1a",
+        "trainable": "frozen"
+      },
+      "request_id": "first",
+      "requires_recovery": false,
+      "sequence": 1,
+      "state_applied": true,
+      "state_digest": "e8b355d38d98c05aa77e0ee10ce8f01431da7381eaff6b1778c9c711c3c27aa7",
+      "status": "committed",
+      "work_units": 6
+    },
+    "hold": {
+      "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+      "elapsed_ns": 153737,
+      "epoch": 0,
+      "identity_digest": "9ddd544ce2de80163276655890ddea5296d773e2b6750e110f4434533fee60a5",
+      "output": {
+        "accepted": true,
+        "checkpoint_sha256": "d40f2ebf74f840d9fb392ee1fd9bed8f153c9d14c1511fd68f884d02af30af43",
+        "execution_binding_digest": "d485f0d4f54a8ba49d3e46f1100af8792737a9735b41f94fe5d7e58cff485ed4",
+        "native_calls": 1,
+        "native_ns": 10590,
+        "native_status": 120,
+        "owner_epoch": 0,
+        "read_epoch": 0,
+        "read_valid": 0,
+        "reason": "accepted",
+        "source_checkpoint_sha256": "78b270f5730d06cfc6765c6220871a7f80797572ffbe43b3712983f552de79c9",
+        "values_q24": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "partition_digest": "df1178a29bb58183dcacd9abc91cf67e4a4174cda774677464fa98e15e5bc1bc",
+      "population": {
+        "cell_id": "mem",
+        "lineage": "MEM",
+        "logical_epoch": 0,
+        "plan_digest": "b7bfc680c1342adb9718279ddb3ba5637fb692e0fede850e853cec35de7a9f1a",
+        "trainable": "frozen"
+      },
+      "request_id": "hold",
+      "requires_recovery": false,
+      "sequence": 2,
+      "state_applied": true,
+      "state_digest": "17ec21d551c230ea7b971cae7e43981f12f99c9074ab7ea128461402017c4aea",
+      "status": "committed",
+      "work_units": 6
+    },
+    "occupied": {
+      "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+      "elapsed_ns": 89176,
+      "epoch": 0,
+      "identity_digest": "9ddd544ce2de80163276655890ddea5296d773e2b6750e110f4434533fee60a5",
+      "output": {
+        "accepted": false,
+        "execution_binding_digest": "d485f0d4f54a8ba49d3e46f1100af8792737a9735b41f94fe5d7e58cff485ed4",
+        "native_calls": 1,
+        "native_ns": 7234,
+        "native_status": 4294967293,
+        "owner_epoch": 0,
+        "reason": "occupied_write",
+        "source_checkpoint_sha256": "ae5ab52cbae3b91642d316628a72821444dfbf4e306f75dfa20d46909581008b"
+      },
+      "partition_digest": "df1178a29bb58183dcacd9abc91cf67e4a4174cda774677464fa98e15e5bc1bc",
+      "population": {
+        "cell_id": "mem",
+        "lineage": "MEM",
+        "logical_epoch": 0,
+        "plan_digest": "b7bfc680c1342adb9718279ddb3ba5637fb692e0fede850e853cec35de7a9f1a",
+        "trainable": "frozen"
+      },
+      "request_id": "occupied",
+      "requires_recovery": false,
+      "sequence": 7,
+      "state_applied": true,
+      "state_digest": "914b832add5ff5904826ad483593248e79c1b34fcbe327d1953abc80070993a8",
+      "status": "committed",
+      "work_units": 6
+    },
+    "read": {
+      "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+      "elapsed_ns": 89838,
+      "epoch": 0,
+      "identity_digest": "9ddd544ce2de80163276655890ddea5296d773e2b6750e110f4434533fee60a5",
+      "output": {
+        "accepted": true,
+        "checkpoint_sha256": "ae5ab52cbae3b91642d316628a72821444dfbf4e306f75dfa20d46909581008b",
+        "execution_binding_digest": "d485f0d4f54a8ba49d3e46f1100af8792737a9735b41f94fe5d7e58cff485ed4",
+        "native_calls": 1,
+        "native_ns": 5971,
+        "native_status": 120,
+        "owner_epoch": 0,
+        "read_epoch": 1,
+        "read_valid": 1,
+        "reason": "accepted",
+        "source_checkpoint_sha256": "d40f2ebf74f840d9fb392ee1fd9bed8f153c9d14c1511fd68f884d02af30af43",
+        "values_q24": [
+          134217728,
+          -134217728,
+          1,
+          -1,
+          0
+        ]
+      },
+      "partition_digest": "df1178a29bb58183dcacd9abc91cf67e4a4174cda774677464fa98e15e5bc1bc",
+      "population": {
+        "cell_id": "mem",
+        "lineage": "MEM",
+        "logical_epoch": 0,
+        "plan_digest": "b7bfc680c1342adb9718279ddb3ba5637fb692e0fede850e853cec35de7a9f1a",
+        "trainable": "frozen"
+      },
+      "request_id": "read",
+      "requires_recovery": false,
+      "sequence": 3,
+      "state_applied": true,
+      "state_digest": "914b832add5ff5904826ad483593248e79c1b34fcbe327d1953abc80070993a8",
+      "status": "committed",
+      "work_units": 6
+    },
+    "request-conflict": {
+      "observed": "RequestConflict"
+    },
+    "stale-checkpoint": {
+      "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+      "elapsed_ns": 72445,
+      "epoch": 0,
+      "identity_digest": "9ddd544ce2de80163276655890ddea5296d773e2b6750e110f4434533fee60a5",
+      "output": {
+        "accepted": false,
+        "execution_binding_digest": "d485f0d4f54a8ba49d3e46f1100af8792737a9735b41f94fe5d7e58cff485ed4",
+        "native_calls": 0,
+        "owner_epoch": 0,
+        "reason": "stale_checkpoint",
+        "source_checkpoint_sha256": "ae5ab52cbae3b91642d316628a72821444dfbf4e306f75dfa20d46909581008b"
+      },
+      "partition_digest": "df1178a29bb58183dcacd9abc91cf67e4a4174cda774677464fa98e15e5bc1bc",
+      "population": {
+        "cell_id": "mem",
+        "lineage": "MEM",
+        "logical_epoch": 0,
+        "plan_digest": "b7bfc680c1342adb9718279ddb3ba5637fb692e0fede850e853cec35de7a9f1a",
+        "trainable": "frozen"
+      },
+      "request_id": "stale-checkpoint",
+      "requires_recovery": false,
+      "sequence": 4,
+      "state_applied": true,
+      "state_digest": "914b832add5ff5904826ad483593248e79c1b34fcbe327d1953abc80070993a8",
+      "status": "committed",
+      "work_units": 1
+    },
+    "stale-native-revision": {
+      "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+      "elapsed_ns": 137326,
+      "epoch": 0,
+      "identity_digest": "9ddd544ce2de80163276655890ddea5296d773e2b6750e110f4434533fee60a5",
+      "output": {
+        "accepted": false,
+        "execution_binding_digest": "d485f0d4f54a8ba49d3e46f1100af8792737a9735b41f94fe5d7e58cff485ed4",
+        "native_calls": 1,
+        "native_ns": 10319,
+        "native_status": 4294967294,
+        "owner_epoch": 0,
+        "reason": "stale_kernel_state",
+        "source_checkpoint_sha256": "ae5ab52cbae3b91642d316628a72821444dfbf4e306f75dfa20d46909581008b"
+      },
+      "partition_digest": "df1178a29bb58183dcacd9abc91cf67e4a4174cda774677464fa98e15e5bc1bc",
+      "population": {
+        "cell_id": "mem",
+        "lineage": "MEM",
+        "logical_epoch": 0,
+        "plan_digest": "b7bfc680c1342adb9718279ddb3ba5637fb692e0fede850e853cec35de7a9f1a",
+        "trainable": "frozen"
+      },
+      "request_id": "stale-native-revision",
+      "requires_recovery": false,
+      "sequence": 6,
+      "state_applied": true,
+      "state_digest": "914b832add5ff5904826ad483593248e79c1b34fcbe327d1953abc80070993a8",
+      "status": "committed",
+      "work_units": 6
+    },
+    "stale-owner": {
+      "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+      "elapsed_ns": 68067,
+      "epoch": 0,
+      "identity_digest": "9ddd544ce2de80163276655890ddea5296d773e2b6750e110f4434533fee60a5",
+      "output": {
+        "accepted": false,
+        "execution_binding_digest": "d485f0d4f54a8ba49d3e46f1100af8792737a9735b41f94fe5d7e58cff485ed4",
+        "native_calls": 0,
+        "owner_epoch": 0,
+        "reason": "stale_owner_epoch",
+        "source_checkpoint_sha256": "ae5ab52cbae3b91642d316628a72821444dfbf4e306f75dfa20d46909581008b"
+      },
+      "partition_digest": "df1178a29bb58183dcacd9abc91cf67e4a4174cda774677464fa98e15e5bc1bc",
+      "population": {
+        "cell_id": "mem",
+        "lineage": "MEM",
+        "logical_epoch": 0,
+        "plan_digest": "b7bfc680c1342adb9718279ddb3ba5637fb692e0fede850e853cec35de7a9f1a",
+        "trainable": "frozen"
+      },
+      "request_id": "stale-owner",
+      "requires_recovery": false,
+      "sequence": 5,
+      "state_applied": true,
+      "state_digest": "914b832add5ff5904826ad483593248e79c1b34fcbe327d1953abc80070993a8",
+      "status": "committed",
+      "work_units": 1
+    }
+  },
+  "reset_sequence": [
+    {
+      "payload": {
+        "kernel_generation": 7,
+        "memory_epoch": 1,
+        "operation": "write",
+        "owner_epoch": 0,
+        "request_sequence": 1,
+        "revision": 0,
+        "schema": "hepta.cell.persistent-memory-command.v1",
+        "source_checkpoint_sha256": "1f1fbeaa1bad55bf0b9d2a43098f55838523a00a856d68333e2bf104be266386",
+        "target_epoch": 1,
+        "values_q24": [
+          134217728,
+          -134217728,
+          1,
+          -1,
+          0
+        ]
+      },
+      "receipt": {
+        "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+        "elapsed_ns": 84978,
+        "epoch": 0,
+        "identity_digest": "9ddd544ce2de80163276655890ddea5296d773e2b6750e110f4434533fee60a5",
+        "output": {
+          "accepted": true,
+          "checkpoint_sha256": "78b270f5730d06cfc6765c6220871a7f80797572ffbe43b3712983f552de79c9",
+          "execution_binding_digest": "a77f5fb806e54244af23117642f13516ded35de190a8e6461d55601e0d25b659",
+          "native_calls": 1,
+          "native_ns": 5500,
+          "native_status": 120,
+          "owner_epoch": 0,
+          "read_epoch": 0,
+          "read_valid": 0,
+          "reason": "accepted",
+          "source_checkpoint_sha256": "1f1fbeaa1bad55bf0b9d2a43098f55838523a00a856d68333e2bf104be266386",
+          "values_q24": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "partition_digest": "13bd751cdc90157315b35fe3ae67cfae19bc46e890e0cdddc87f57dd035d2a9b",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "b7bfc680c1342adb9718279ddb3ba5637fb692e0fede850e853cec35de7a9f1a",
+          "trainable": "frozen"
+        },
+        "request_id": "reset:1",
+        "requires_recovery": false,
+        "sequence": 1,
+        "state_applied": true,
+        "state_digest": "09b40ed077f7f95954a496fef48c27a3d363b189dcb3d62dfa6e1a46ef2724b0",
+        "status": "committed",
+        "work_units": 6
+      }
+    },
+    {
+      "payload": {
+        "kernel_generation": 7,
+        "memory_epoch": 1,
+        "operation": "reset",
+        "owner_epoch": 0,
+        "request_sequence": 2,
+        "revision": 1,
+        "schema": "hepta.cell.persistent-memory-command.v1",
+        "source_checkpoint_sha256": "78b270f5730d06cfc6765c6220871a7f80797572ffbe43b3712983f552de79c9",
+        "target_epoch": 2,
+        "values_q24": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "receipt": {
+        "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+        "elapsed_ns": 76192,
+        "epoch": 0,
+        "identity_digest": "9ddd544ce2de80163276655890ddea5296d773e2b6750e110f4434533fee60a5",
+        "output": {
+          "accepted": true,
+          "checkpoint_sha256": "27e31aad95391db3d2f283f2039164c7145c57c497d110f381dbccd8754d528c",
+          "execution_binding_digest": "a77f5fb806e54244af23117642f13516ded35de190a8e6461d55601e0d25b659",
+          "native_calls": 1,
+          "native_ns": 3426,
+          "native_status": 120,
+          "owner_epoch": 0,
+          "read_epoch": 0,
+          "read_valid": 0,
+          "reason": "accepted",
+          "source_checkpoint_sha256": "78b270f5730d06cfc6765c6220871a7f80797572ffbe43b3712983f552de79c9",
+          "values_q24": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "partition_digest": "13bd751cdc90157315b35fe3ae67cfae19bc46e890e0cdddc87f57dd035d2a9b",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "b7bfc680c1342adb9718279ddb3ba5637fb692e0fede850e853cec35de7a9f1a",
+          "trainable": "frozen"
+        },
+        "request_id": "reset:2",
+        "requires_recovery": false,
+        "sequence": 2,
+        "state_applied": true,
+        "state_digest": "32367f629d66fb6a6b009af765952d339407867baa5ec682816c9d0069520ee5",
+        "status": "committed",
+        "work_units": 6
+      }
+    },
+    {
+      "payload": {
+        "kernel_generation": 7,
+        "memory_epoch": 2,
+        "operation": "read",
+        "owner_epoch": 0,
+        "request_sequence": 3,
+        "revision": 2,
+        "schema": "hepta.cell.persistent-memory-command.v1",
+        "source_checkpoint_sha256": "27e31aad95391db3d2f283f2039164c7145c57c497d110f381dbccd8754d528c",
+        "target_epoch": 2,
+        "values_q24": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "receipt": {
+        "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+        "elapsed_ns": 73167,
+        "epoch": 0,
+        "identity_digest": "9ddd544ce2de80163276655890ddea5296d773e2b6750e110f4434533fee60a5",
+        "output": {
+          "accepted": true,
+          "checkpoint_sha256": "824237a4183cc9e4fc6464bd18b210c569d6f44fa118074e2bbf18418ba9baa1",
+          "execution_binding_digest": "a77f5fb806e54244af23117642f13516ded35de190a8e6461d55601e0d25b659",
+          "native_calls": 1,
+          "native_ns": 3286,
+          "native_status": 120,
+          "owner_epoch": 0,
+          "read_epoch": 2,
+          "read_valid": 0,
+          "reason": "accepted",
+          "source_checkpoint_sha256": "27e31aad95391db3d2f283f2039164c7145c57c497d110f381dbccd8754d528c",
+          "values_q24": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "partition_digest": "13bd751cdc90157315b35fe3ae67cfae19bc46e890e0cdddc87f57dd035d2a9b",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "b7bfc680c1342adb9718279ddb3ba5637fb692e0fede850e853cec35de7a9f1a",
+          "trainable": "frozen"
+        },
+        "request_id": "reset:3",
+        "requires_recovery": false,
+        "sequence": 3,
+        "state_applied": true,
+        "state_digest": "3061d8b3a14380c9ebd611f0c353a4176b60c668ff031da535ab89bd81c71ee6",
+        "status": "committed",
+        "work_units": 6
+      }
+    },
+    {
+      "payload": {
+        "kernel_generation": 7,
+        "memory_epoch": 2,
+        "operation": "write",
+        "owner_epoch": 0,
+        "request_sequence": 4,
+        "revision": 3,
+        "schema": "hepta.cell.persistent-memory-command.v1",
+        "source_checkpoint_sha256": "824237a4183cc9e4fc6464bd18b210c569d6f44fa118074e2bbf18418ba9baa1",
+        "target_epoch": 2,
+        "values_q24": [
+          -134217728,
+          134217728,
+          -1,
+          1,
+          0
+        ]
+      },
+      "receipt": {
+        "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+        "elapsed_ns": 107401,
+        "epoch": 0,
+        "identity_digest": "9ddd544ce2de80163276655890ddea5296d773e2b6750e110f4434533fee60a5",
+        "output": {
+          "accepted": true,
+          "checkpoint_sha256": "0f5de548d552f7d58d224719c9775aef0319361662610e420670a2590e04d42b",
+          "execution_binding_digest": "a77f5fb806e54244af23117642f13516ded35de190a8e6461d55601e0d25b659",
+          "native_calls": 1,
+          "native_ns": 5871,
+          "native_status": 120,
+          "owner_epoch": 0,
+          "read_epoch": 0,
+          "read_valid": 0,
+          "reason": "accepted",
+          "source_checkpoint_sha256": "824237a4183cc9e4fc6464bd18b210c569d6f44fa118074e2bbf18418ba9baa1",
+          "values_q24": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "partition_digest": "13bd751cdc90157315b35fe3ae67cfae19bc46e890e0cdddc87f57dd035d2a9b",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "b7bfc680c1342adb9718279ddb3ba5637fb692e0fede850e853cec35de7a9f1a",
+          "trainable": "frozen"
+        },
+        "request_id": "reset:4",
+        "requires_recovery": false,
+        "sequence": 4,
+        "state_applied": true,
+        "state_digest": "b860b8e235026dc7a82cbf29ad273a27c561f40a17fd2ee44942c991e661aa72",
+        "status": "committed",
+        "work_units": 6
+      }
+    },
+    {
+      "payload": {
+        "kernel_generation": 7,
+        "memory_epoch": 2,
+        "operation": "read",
+        "owner_epoch": 0,
+        "request_sequence": 5,
+        "revision": 4,
+        "schema": "hepta.cell.persistent-memory-command.v1",
+        "source_checkpoint_sha256": "0f5de548d552f7d58d224719c9775aef0319361662610e420670a2590e04d42b",
+        "target_epoch": 2,
+        "values_q24": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "receipt": {
+        "bundle_digest": "8cbff5f52cca837f17d170026167201aae380bade22a8b77f9bff9b876214e3e",
+        "elapsed_ns": 88435,
+        "epoch": 0,
+        "identity_digest": "9ddd544ce2de80163276655890ddea5296d773e2b6750e110f4434533fee60a5",
+        "output": {
+          "accepted": true,
+          "checkpoint_sha256": "11c2a1faf60ce65fc944edec47a3f08bcf251a04d7f76d6c0e22079bc84d0037",
+          "execution_binding_digest": "a77f5fb806e54244af23117642f13516ded35de190a8e6461d55601e0d25b659",
+          "native_calls": 1,
+          "native_ns": 4067,
+          "native_status": 120,
+          "owner_epoch": 0,
+          "read_epoch": 2,
+          "read_valid": 1,
+          "reason": "accepted",
+          "source_checkpoint_sha256": "0f5de548d552f7d58d224719c9775aef0319361662610e420670a2590e04d42b",
+          "values_q24": [
+            -134217728,
+            134217728,
+            -1,
+            1,
+            0
+          ]
+        },
+        "partition_digest": "13bd751cdc90157315b35fe3ae67cfae19bc46e890e0cdddc87f57dd035d2a9b",
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 0,
+          "plan_digest": "b7bfc680c1342adb9718279ddb3ba5637fb692e0fede850e853cec35de7a9f1a",
+          "trainable": "frozen"
+        },
+        "request_id": "reset:5",
+        "requires_recovery": false,
+        "sequence": 5,
+        "state_applied": true,
+        "state_digest": "cebcecefa6de84d6d091be77d309f14b6b68eaf75482c895988c0301ecf3d72b",
+        "status": "committed",
+        "work_units": 6
+      }
+    }
+  ],
+  "schema": "hepta.persistent-memory-owner.qualification.v1",
+  "scope": "research SQLite owner only; no Rust owner, learned policy or RSI claim",
+  "status": "PASS",
+  "wall_ns": 198765001
+}

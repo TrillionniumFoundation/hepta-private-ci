@@ -1,0 +1,10 @@
+{
+  "schema": "hepta.persistent-memory.transport-attempt.v1",
+  "status": "FAILED_BEFORE_SOURCE_MATERIALIZATION",
+  "job_id": "1a29912b1b6-d253-40a2",
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n    assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\\\0'+data).hexdigest()==item['blob_sha']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "reason": "Transport used literal backslash-zero instead of the Git blob NUL separator. First source assertion failed before materialization, compilation, or native execution.",
+  "native_calls": 0,
+  "recovery": "Corrected transport serialization only; immutable numeric inputs then passed in separate hepta-cell-8250-mem-v2 execution."
+}

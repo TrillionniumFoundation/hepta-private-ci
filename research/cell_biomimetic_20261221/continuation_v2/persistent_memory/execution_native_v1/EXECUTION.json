@@ -1,0 +1,37 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/qian-qi/hepta-cell-8250-mem-v2/source/build.py",
+        "--compiler-root",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_source",
+        "--bootstrap",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/B3.image.bin",
+        "--recovery-receipt",
+        "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/RECOVERY_BUILD_RESULT.json",
+        "--output",
+        "/home/qian-qi/hepta-cell-8250-mem-v2/build"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.1690843019168824,
+      "stdout": "{\"status\": \"PASS\", \"wall_ns\": 131059347}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/qian-qi/hepta-cell-8250-mem-v2/source/verify_native.py",
+        "--build",
+        "/home/qian-qi/hepta-cell-8250-mem-v2/build",
+        "--output",
+        "/home/qian-qi/hepta-cell-8250-mem-v2/qualification"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.042933558113873005,
+      "stdout": "{\"boundary_cases\": 43, \"exact_readouts\": [{\"accepted_transitions_after_write\": 1, \"values_q24\": [134217728, -134217728, 1, -1, 0]}, {\"accepted_transitions_after_write\": 2, \"values_q24\": [134217728, -134217728, 1, -1, 0]}, {\"accepted_transitions_after_write\": 3, \"values_q24\": [134217728, -134217728, 1, -1, 0]}, {\"accepted_transitions_after_write\": 5, \"values_q24\": [134217728, -134217728, 1, -1, 0]}, {\"accepted_transitions_after_write\": 9, \"values_q24\": [134217728, -134217728, 1, -1, 0]}, {\"accepted_transitions_after_write\": 17, \"values_q24\": [134217728, -134217728, 1, -1, 0]}, {\"accepted_transitions_after_write\": 33, \"values_q24\": [134217728, -134217728, 1, -1, 0]}, {\"accepted_transitions_after_write\": 65, \"values_q24\": [134217728, -134217728, 1, -1, 0]}, {\"accepted_transitions_after_write\": 129, \"values_q24\": [134217728, -134217728, 1, -1, 0]}], \"final_checkpoint_sha256\": \"87c0ddb6b041c9fa7b9036ecd671ad48d8267f0d2f628e79d09f0aac81a89cf4\", \"library_sha256\": \"22eb4b16ef2102a866361c76cbbbb9d06b936dfb9b3192b4d1d084e3507844b8\", \"native_calls\": 173, \"native_ns\": 258506, \"schema\": \"hepta.persistent-memory-q24.qualification.v1\", \"scope\": \"bounded native ABI and finite exact-cue trajectory; SQLite owner qualification is separate\", \"status\": \"PASS\", \"wall_ns\": 3735111, \"zero_write_rejections\": 34}\n",
+      "stderr": ""
+    }
+  ],
+  "source_commit": "bc437e11b46ed714e1342d5a2cb0937845842fd1"
+}
