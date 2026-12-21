@@ -1,0 +1,39 @@
+{
+  "schema": "pft.actual-v2-inherited-mock-subset.v1",
+  "all_executed_passed": true,
+  "tests_run": 14,
+  "selected_before_execution": [
+    "v2_mock_subset.RunnerChecks.test_arm_success_counts_and_observation_is_not_selection",
+    "v2_mock_subset.RunnerChecks.test_candidate_exception_restores_mutated_nonpersistent_state",
+    "v2_mock_subset.RunnerChecks.test_failed_stage_keeps_forward_counts_and_prevents_replay",
+    "v2_mock_subset.RunnerChecks.test_fresh_teacher_feature_mismatch_is_failure_not_refit",
+    "v2_mock_subset.RunnerChecks.test_full_head_words_include_nonwritable_and_signed_zero",
+    "v2_mock_subset.RunnerChecks.test_greedy_appends_actual_argmax_and_stops_first_mismatch",
+    "v2_mock_subset.RunnerChecks.test_independent_floor_contradiction_never_installs_model",
+    "v2_mock_subset.RunnerChecks.test_installation_is_registered_two_rounding_steps",
+    "v2_mock_subset.RunnerChecks.test_nonfinite_rejection_diagnostics_are_preserved",
+    "v2_mock_subset.RunnerChecks.test_nonwritable_head_corruption_is_detected_and_restored",
+    "v2_mock_subset.RunnerChecks.test_snapshot_restores_nonpersistent_buffers_and_all_parameters",
+    "v2_mock_subset.RunnerChecks.test_solver_rejection_never_imports_model_and_keeps_numerical_report",
+    "v2_mock_subset.RunnerChecks.test_strict_probability_has_no_tolerance",
+    "v2_mock_subset.RunnerChecks.test_wrapper_terminates_its_owned_timed_out_child"
+  ],
+  "not_executed": [
+    "v2_mock_subset.RunnerChecks.test_F16_checkpoint_storage_promotes_exactly_to_registered_parent_F32"
+  ],
+  "not_executed_reason": "Pinned Torch2.10.0+cpu is absent from rebuilt primary; F16 torch comparison was not run here. It remains a separate execution check.",
+  "source_sha256": "4f15159f10e30145ba4779b21b37337c78cbc61c6c6383930d0536ed9017917d",
+  "source_freeze_sha256": "fd9d0f7d8fd155a037b977da19c55fe4eaa2df51eab50c70700c11ec64a7cd49",
+  "wall_seconds": 0.5418861910000032,
+  "process_cpu_seconds": 0.38805819399999997,
+  "peak_rss_kib": 51300,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "actual_model_runs": 0,
+  "actual_saved_NPZ_members_opened": 0,
+  "test_log": "test_arm_success_counts_and_observation_is_not_selection (v2_mock_subset.RunnerChecks.test_arm_success_counts_and_observation_is_not_selection) ... ok\ntest_candidate_exception_restores_mutated_nonpersistent_state (v2_mock_subset.RunnerChecks.test_candidate_exception_restores_mutated_nonpersistent_state) ... ok\ntest_failed_stage_keeps_forward_counts_and_prevents_replay (v2_mock_subset.RunnerChecks.test_failed_stage_keeps_forward_counts_and_prevents_replay) ... ok\ntest_fresh_teacher_feature_mismatch_is_failure_not_refit (v2_mock_subset.RunnerChecks.test_fresh_teacher_feature_mismatch_is_failure_not_refit) ... ok\ntest_full_head_words_include_nonwritable_and_signed_zero (v2_mock_subset.RunnerChecks.test_full_head_words_include_nonwritable_and_signed_zero) ... ok\ntest_greedy_appends_actual_argmax_and_stops_first_mismatch (v2_mock_subset.RunnerChecks.test_greedy_appends_actual_argmax_and_stops_first_mismatch) ... ok\ntest_independent_floor_contradiction_never_installs_model (v2_mock_subset.RunnerChecks.test_independent_floor_contradiction_never_installs_model) ... ok\ntest_installation_is_registered_two_rounding_steps (v2_mock_subset.RunnerChecks.test_installation_is_registered_two_rounding_steps) ... ok\ntest_nonfinite_rejection_diagnostics_are_preserved (v2_mock_subset.RunnerChecks.test_nonfinite_rejection_diagnostics_are_preserved) ... ok\ntest_nonwritable_head_corruption_is_detected_and_restored (v2_mock_subset.RunnerChecks.test_nonwritable_head_corruption_is_detected_and_restored) ... ok\ntest_snapshot_restores_nonpersistent_buffers_and_all_parameters (v2_mock_subset.RunnerChecks.test_snapshot_restores_nonpersistent_buffers_and_all_parameters) ... ok\ntest_solver_rejection_never_imports_model_and_keeps_numerical_report (v2_mock_subset.RunnerChecks.test_solver_rejection_never_imports_model_and_keeps_numerical_report) ... ok\ntest_strict_probability_has_no_tolerance (v2_mock_subset.RunnerChecks.test_strict_probability_has_no_tolerance) ... ok\ntest_wrapper_terminates_its_owned_timed_out_child (v2_mock_subset.RunnerChecks.test_wrapper_terminates_its_owned_timed_out_child) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.428s\n\nOK\n"
+}
