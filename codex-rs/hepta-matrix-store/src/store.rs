@@ -1787,6 +1787,21 @@ impl MatrixDurableStore {
                      state = 'in_flight' AND lease_until_ms <= ?
                     )
                    )
+               AND NOT EXISTS (
+                    SELECT 1
+                    FROM outbox_txns AS current_txn
+                    JOIN outbox_txns AS root_txn
+                      ON root_txn.logical_outbox_id = current_txn.logical_outbox_id
+                     AND root_txn.revision = (
+                         SELECT MIN(candidate.revision) FROM outbox_txns AS candidate
+                         WHERE candidate.logical_outbox_id = current_txn.logical_outbox_id
+                     )
+                    JOIN outbox_messages AS root_message
+                      ON root_message.outbox_id = root_txn.outbox_id
+                    WHERE current_txn.txn_id = outbox.stable_txn_id
+                      AND current_txn.revision != root_txn.revision
+                      AND root_message.state IN ('pending', 'in_flight', 'retry_scheduled')
+                   )
              ORDER BY next_attempt_at_ms, outbox_id LIMIT ?",
         )
         .bind(to_i64(now_ms)?)
@@ -4421,7 +4436,7 @@ fn validate_stored_identity(value: &str) -> Result<(), MatrixDurableError> {
 }
 
 fn validate_sync_token(value: &str) -> Result<(), MatrixDurableError> {
-    if !(1..=4096).contains(&value.len()) || !value.bytes().all(|byte| byte.is_ascii_graphic()) {
+    if !sync_v2_tombstone::valid_sync_token(value) {
         return Err(MatrixDurableError::Invalid);
     }
     Ok(())
