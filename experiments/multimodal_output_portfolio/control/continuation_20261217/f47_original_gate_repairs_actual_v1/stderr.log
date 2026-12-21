@@ -1,0 +1,704 @@
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+warning: unexpected `cfg` condition value: `bench`
+  --> third_party/x25519-dalek-2.0.1-curve5/src/lib.rs:18:13
+   |
+18 | #![cfg_attr(feature = "bench", feature(test))]
+   |             ^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `alloc`, `default`, `getrandom`, `precomputed-tables`, `reusable_secrets`, `serde`, `static_secrets`, and `zeroize`
+   = help: consider adding `bench` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `x25519-dalek` (lib) generated 1 warning
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:144:9
+    |
+144 |         &self,
+    |         ^^^^^ the lifetime is elided here
+145 |     ) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |  |
+    |                          |  the same lifetime is hidden here
+    |                          the same lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+145 |     ) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                  ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:155:26
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^^^^                     ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |                         |  |
+    |                          |                         |  the same lifetime is hidden here
+    |                          |                         the same lifetime is elided here
+    |                          the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                                            ++++
+
+warning: `i18n-config` (lib) generated 2 warnings (run `cargo clippy --fix --lib -p i18n-config -- --no-deps` to apply 2 suggestions)
+warning: unexpected `cfg` condition name: `fuzzing`
+   --> third_party/age-0.11.5-i18n/src/lib.rs:452:7
+    |
+452 | #[cfg(fuzzing)]
+    |       ^^^^^^^
+    |
+    = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fuzzing)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(fuzzing)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `age` (lib) generated 1 warning
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:204:55
+    |
+204 |     use time::format_description::BorrowedFormatItem::Literal;
+    |                                                       ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated tuple variant `time::format_description::Component::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:208:52
+    |
+208 |     const YEAR: BorrowedFormatItem<'_> = Component(Year({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:209:35
+    |
+209 |         let mut value = modifier::Year::default();
+    |                                   ^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::YearRepr::Full`: used only in the deprecated `Year` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:42
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |                                          ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:217:53
+    |
+217 |     const MONTH: BorrowedFormatItem<'_> = Component(Month({
+    |                                                     ^^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:218:35
+    |
+218 |         let mut value = modifier::Month::default();
+    |                                   ^^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::MonthRepr::Numerical`: used only in the deprecated `Month` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:43
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |                                           ^^^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:231:52
+    |
+231 |     const HOUR: BorrowedFormatItem<'_> = Component(Hour({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:232:35
+    |
+232 |         let mut value = modifier::Hour::default();
+    |                                   ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:272:13
+    |
+272 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:274:13
+    |
+274 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:276:23
+    |
+276 |             Optional(&Literal(b" ")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:277:23
+    |
+277 |             Optional(&Literal(b"T")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:279:13
+    |
+279 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:281:23
+    |
+281 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:283:23
+    |
+283 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:286:23
+    |
+286 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:294:13
+    |
+294 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:296:13
+    |
+296 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:298:13
+    |
+298 |             Literal(b" "),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:300:13
+    |
+300 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:302:23
+    |
+302 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:304:23
+    |
+304 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:306:23
+    |
+306 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:313:13
+    |
+313 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:315:13
+    |
+315 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:317:13
+    |
+317 |             Literal(b"T"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:319:13
+    |
+319 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:321:23
+    |
+321 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:323:23
+    |
+323 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:325:23
+    |
+325 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::padding`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:210:9
+    |
+210 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::repr`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:9
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::iso_week_based`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:212:9
+    |
+212 |         value.iso_week_based = false;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::sign_is_mandatory`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:213:9
+    |
+213 |         value.sign_is_mandatory = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::padding`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:219:9
+    |
+219 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::repr`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:9
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::case_sensitive`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:221:9
+    |
+221 |         value.case_sensitive = true;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::padding`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:233:9
+    |
+233 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::is_12_hour_clock`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:234:9
+    |
+234 |         value.is_12_hour_clock = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `sqlx-sqlite` (lib) generated 40 warnings
+warning: `sqlx-sqlite` (lib) generated 40 warnings (40 duplicates)
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:708:29
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest
+    |                             ^^^^^                  ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest<'_>
+    |                                                                        ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:775:29
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest, ConfigurationError>
+    |                             ^^^^^                         ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest<'_>, ConfigurationError>
+    |                                                                               ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:817:40
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<TE, TR> {
+    |                                        ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                                        |
+    |                                        the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<'_, TE, TR> {
+    |                                                                                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:830:26
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<TE, TR> {
+    |                          ^^^^^ the lifetime is elided here  ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<'_, TE, TR> {
+    |                                                                              +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:916:9
+    |
+916 |         &self,
+    |         ^^^^^ the lifetime is elided here
+917 |     ) -> Result<ClientCredentialsTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+917 |     ) -> Result<ClientCredentialsTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                               +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:935:9
+    |
+935 |         &self,
+    |         ^^^^^ the lifetime is elided here
+936 |         code: AuthorizationCode,
+937 |     ) -> Result<CodeTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+937 |     ) -> Result<CodeTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                  +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1045:33
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<TE> {
+     |                                 ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |                                 |
+     |                                 the lifetime is elided here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<'_, TE> {
+     |                                                                      +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1094:9
+     |
+1094 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1095 |     ) -> Result<DeviceAuthorizationRequest<TE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1095 |     ) -> Result<DeviceAuthorizationRequest<'_, TE>, ConfigurationError> {
+     |                                            +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1234:9
+     |
+1234 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1235 |         token: RT,
+1236 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1236 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1282:9
+     |
+1282 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1283 |         token: RT,
+1284 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1284 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: `oauth2` (lib) generated 10 warnings (run `cargo clippy --fix --lib -p oauth2 -- --no-deps` to apply 10 suggestions)
+warning: constant `JSON_RPC_BODY_PREVIEW_LEN` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:280:18
+    |
+280 | pub(crate) const JSON_RPC_BODY_PREVIEW_LEN: usize = 256;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `json_rpc_body_preview` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:283:15
+    |
+283 | pub(crate) fn json_rpc_body_preview(body: &[u8]) -> Cow<'static, str> {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `json_rpc_parse_error_message` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:300:15
+    |
+300 | pub(crate) fn json_rpc_parse_error_message(err: &serde_json::Error, body: &[u8]) -> String {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `legacy_discover_response` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:431:15
+    |
+431 | pub(super) fn legacy_discover_response(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_custom_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:31:15
+   |
+31 | pub(crate) fn validate_custom_header(name: &http::HeaderName) -> Result<(), String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `extract_scope_from_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:50:15
+   |
+50 | pub(crate) fn extract_scope_from_header(header: &str) -> Option<String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:41:8
+   |
+40 | impl SseEventSizeLimiter {
+   | ------------------------ associated function in this implementation
+41 |     fn new(max_size: usize) -> Self {
+   |        ^^^
+
+warning: function `bounded_sse_stream` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:147:15
+    |
+147 | pub(crate) fn bounded_sse_stream<S, E>(stream: S, max_event_size: usize) -> BoxedSseResponse
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: `rmcp` (lib) generated 8 warnings
+warning: associated function `new` is never used
+   --> ext/hepta-memory/src/cognitive/mod.rs:274:19
+    |
+273 | impl CognitiveExtension {
+    | ----------------------- associated function in this implementation
+274 |     pub(crate) fn new(runtime: CognitiveRuntime) -> Self {
+    |                   ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `codex-hepta-memory-extension` (lib) generated 1 warning
+    Checking codex-app-server v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/app-server)
+warning: large size difference between variants
+   --> app-server/src/external_agent_migration/session_observation.rs:153:1
+    |
+153 | / enum CaptureState {
+154 | |     NotRequested,
+    | |     ------------ the second-largest variant carries no data at all
+155 | |     Rejected,
+156 | |     Prepared(Option<PendingSessionImport>),
+    | |     -------------------------------------- the largest variant contains at least 208 bytes
+157 | | }
+    | |_^ the entire enum is at least 208 bytes
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+    = note: `#[warn(clippy::large_enum_variant)]` on by default
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+    |
+156 -     Prepared(Option<PendingSessionImport>),
+156 +     Prepared(Box<Option<PendingSessionImport>>),
+    |
+
+warning: `codex-app-server` (lib) generated 1 warning
+    Checking codex-core v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/f44-threadstore-initialization-lifecycle-v1/repo/codex-rs/core)
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/app_installed.rs:30:18
+   |
+30 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/app_installed.rs:250:27
+    |
+250 |     fn get_info(&self) -> ServerInfo {
+    |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/app_installed.rs:251:9
+    |
+251 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/app_list.rs:46:18
+   |
+46 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/app_list.rs:1513:27
+     |
+1513 |     fn get_info(&self) -> ServerInfo {
+     |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/app_list.rs:1514:9
+     |
+1514 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+     |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/executor_mcp.rs:39:18
+   |
+39 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/executor_mcp.rs:1096:27
+     |
+1096 |     fn get_info(&self) -> ServerInfo {
+     |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/executor_mcp.rs:1097:9
+     |
+1097 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+     |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/mcp_resource.rs:57:18
+   |
+57 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_resource.rs:833:27
+    |
+833 |     fn get_info(&self) -> ServerInfo {
+    |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_resource.rs:834:24
+    |
+834 |         let mut info = ServerInfo::new(ServerCapabilities::builder().enable_resources().build())
+    |                        ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/mcp_server_elicitation.rs:67:18
+   |
+67 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_server_elicitation.rs:987:27
+    |
+987 |     fn get_info(&self) -> ServerInfo {
+    |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_server_elicitation.rs:988:9
+    |
+988 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/mcp_server_status.rs:45:18
+   |
+45 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_server_status.rs:823:27
+    |
+823 |     fn get_info(&self) -> ServerInfo {
+    |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_server_status.rs:824:9
+    |
+824 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build()).with_server_info(
+    |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_server_status.rs:857:27
+    |
+857 |     fn get_info(&self) -> ServerInfo {
+    |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+   --> app-server/tests/suite/v2/mcp_server_status.rs:858:9
+    |
+858 |         ServerInfo::new(
+    |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/mcp_tool.rs:69:18
+   |
+69 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/mcp_tool.rs:1262:27
+     |
+1262 |     fn get_info(&self) -> ServerInfo {
+     |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/mcp_tool.rs:1263:9
+     |
+1263 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+     |         ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+  --> app-server/tests/suite/v2/plugin_install.rs:46:18
+   |
+46 | use rmcp::model::ServerInfo;
+   |                  ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/plugin_install.rs:2330:27
+     |
+2330 |     fn get_info(&self) -> ServerInfo {
+     |                           ^^^^^^^^^^
+
+warning: use of deprecated type alias `rmcp::model::ServerInfo`: use `ServerConfig` instead
+    --> app-server/tests/suite/v2/plugin_install.rs:2331:9
+     |
+2331 |         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+     |         ^^^^^^^^^^
+
+warning: `codex-app-server` (test "all") generated 26 warnings
+warning: `codex-app-server` (lib test) generated 1 warning (1 duplicate)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2m 59s

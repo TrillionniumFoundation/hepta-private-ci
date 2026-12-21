@@ -20,6 +20,7 @@ use crate::analytics::GoalAnalytics;
 use crate::analytics::GoalEventAttribution;
 use crate::events::GoalEventEmitter;
 use crate::metrics::GoalMetrics;
+use crate::runtime::GoalRuntimeHandle;
 use crate::spec::CREATE_GOAL_TOOL_NAME;
 use crate::spec::GET_GOAL_TOOL_NAME;
 use crate::spec::UPDATE_GOAL_TOOL_NAME;
@@ -30,6 +31,7 @@ use crate::spec::create_update_goal_tool;
 #[derive(Clone)]
 pub(crate) struct GoalToolExecutor {
     kind: GoalToolKind,
+    runtime: Arc<GoalRuntimeHandle>,
     thread_id: ThreadId,
     state_db: Arc<codex_state::StateRuntime>,
     accounting_state: Arc<GoalAccountingState>,
@@ -75,18 +77,18 @@ enum CompletionBudgetReport {
 
 impl GoalToolExecutor {
     pub(crate) fn get(
-        thread_id: ThreadId,
+        runtime: Arc<GoalRuntimeHandle>,
         state_db: Arc<codex_state::StateRuntime>,
-        accounting_state: Arc<GoalAccountingState>,
         analytics: GoalAnalytics,
         event_emitter: GoalEventEmitter,
         metrics: GoalMetrics,
     ) -> Self {
         Self {
             kind: GoalToolKind::Get,
-            thread_id,
+            thread_id: runtime.thread_id(),
+            accounting_state: runtime.accounting_state(),
+            runtime,
             state_db,
-            accounting_state,
             analytics,
             event_emitter,
             metrics,
@@ -95,9 +97,8 @@ impl GoalToolExecutor {
     }
 
     pub(crate) fn create(
-        thread_id: ThreadId,
+        runtime: Arc<GoalRuntimeHandle>,
         state_db: Arc<codex_state::StateRuntime>,
-        accounting_state: Arc<GoalAccountingState>,
         analytics: GoalAnalytics,
         event_emitter: GoalEventEmitter,
         metrics: GoalMetrics,
@@ -105,9 +106,10 @@ impl GoalToolExecutor {
     ) -> Self {
         Self {
             kind: GoalToolKind::Create,
-            thread_id,
+            thread_id: runtime.thread_id(),
+            accounting_state: runtime.accounting_state(),
+            runtime,
             state_db,
-            accounting_state,
             analytics,
             event_emitter,
             metrics,
@@ -116,18 +118,18 @@ impl GoalToolExecutor {
     }
 
     pub(crate) fn update(
-        thread_id: ThreadId,
+        runtime: Arc<GoalRuntimeHandle>,
         state_db: Arc<codex_state::StateRuntime>,
-        accounting_state: Arc<GoalAccountingState>,
         analytics: GoalAnalytics,
         event_emitter: GoalEventEmitter,
         metrics: GoalMetrics,
     ) -> Self {
         Self {
             kind: GoalToolKind::Update,
-            thread_id,
+            thread_id: runtime.thread_id(),
+            accounting_state: runtime.accounting_state(),
+            runtime,
             state_db,
-            accounting_state,
             analytics,
             event_emitter,
             metrics,
@@ -194,6 +196,20 @@ impl GoalToolExecutor {
         validate_goal_budget(request.token_budget, self.max_goal_token_budget)
             .map_err(FunctionCallError::RespondToModel)?;
 
+        // Match GoalService's goal-state -> accounting lock order.
+        let _goal_state_permit = self.runtime.goal_state_permit().await.map_err(|err| {
+            FunctionCallError::Fatal(format!("goal state semaphore closed: {err}"))
+        })?;
+        let _accounting_permit = self
+            .accounting_state
+            .progress_accounting_permit()
+            .await
+            .map_err(|err| {
+                FunctionCallError::Fatal(format!(
+                    "goal progress accounting semaphore closed: {err}"
+                ))
+            })?;
+
         let goal = self
             .state_db
             .thread_goals()
@@ -240,21 +256,65 @@ impl GoalToolExecutor {
             ));
         }
 
-        self.account_active_goal_progress(
-            match args.status {
-                ThreadGoalStatus::Complete => codex_state::GoalAccountingMode::ActiveOrComplete,
-                ThreadGoalStatus::Blocked => codex_state::GoalAccountingMode::ActiveOrStopped,
-                ThreadGoalStatus::Active
-                | ThreadGoalStatus::Paused
-                | ThreadGoalStatus::UsageLimited
-                | ThreadGoalStatus::BudgetLimited => unreachable!("status validated above"),
-            },
-            invocation.call_id.as_str(),
-            BudgetLimitedGoalDisposition::ClearActive,
-        )
-        .await?;
+        // Capture the target even when there is no usage delta. Waiting for
+        // the shared permit must not retarget this operation to a new goal.
+        let expected_goal_id = self
+            .state_db
+            .thread_goals()
+            .get_thread_goal(self.thread_id)
+            .await
+            .map_err(|err| {
+                FunctionCallError::RespondToModel(format!("failed to read goal: {err}"))
+            })?
+            .ok_or_else(|| {
+                FunctionCallError::RespondToModel(
+                    "cannot update goal because this thread has no goal".to_string(),
+                )
+            })?
+            .goal_id;
+        // Match GoalService's goal-state -> accounting lock order.
+        let _goal_state_permit = self.runtime.goal_state_permit().await.map_err(|err| {
+            FunctionCallError::Fatal(format!("goal state semaphore closed: {err}"))
+        })?;
+        let _accounting_permit = self
+            .accounting_state
+            .progress_accounting_permit()
+            .await
+            .map_err(|err| {
+                FunctionCallError::Fatal(format!(
+                    "goal progress accounting semaphore closed: {err}"
+                ))
+            })?;
+
+        if self
+            .current_goal_status_for_metrics(Some(expected_goal_id.as_str()))
+            .await?
+            .is_none()
+        {
+            return Err(FunctionCallError::RespondToModel(
+                "cannot update goal because the original goal was cleared or replaced".to_string(),
+            ));
+        }
+        let turn_id = self.accounting_state.current_turn_id();
+        if let Some(turn_id) = turn_id.as_deref() {
+            self.account_active_goal_progress(
+                turn_id,
+                expected_goal_id.as_str(),
+                match args.status {
+                    ThreadGoalStatus::Complete => codex_state::GoalAccountingMode::ActiveOrComplete,
+                    ThreadGoalStatus::Blocked => codex_state::GoalAccountingMode::ActiveOrStopped,
+                    ThreadGoalStatus::Active
+                    | ThreadGoalStatus::Paused
+                    | ThreadGoalStatus::UsageLimited
+                    | ThreadGoalStatus::BudgetLimited => unreachable!("status validated above"),
+                },
+                invocation.call_id.as_str(),
+                BudgetLimitedGoalDisposition::ClearActive,
+            )
+            .await?;
+        }
         let previous_status = self
-            .current_goal_status_for_metrics(/*expected_goal_id*/ None)
+            .current_goal_status_for_metrics(Some(expected_goal_id.as_str()))
             .await?;
         let goal = self
             .state_db
@@ -265,7 +325,7 @@ impl GoalToolExecutor {
                     objective: None,
                     status: Some(state_status_from_protocol(args.status)),
                     token_budget: None,
-                    expected_goal_id: None,
+                    expected_goal_id: Some(expected_goal_id.clone()),
                 },
             )
             .await
@@ -274,7 +334,8 @@ impl GoalToolExecutor {
             })?
             .ok_or_else(|| {
                 FunctionCallError::RespondToModel(
-                    "cannot update goal because this thread has no goal".to_string(),
+                    "cannot update goal because the original goal was cleared or replaced"
+                        .to_string(),
                 )
             })?;
         self.metrics
@@ -285,7 +346,8 @@ impl GoalToolExecutor {
             GoalEventAttribution::Turn(invocation.turn_id.as_str()),
         );
         let goal = protocol_goal_from_state(goal);
-        let turn_id = self.accounting_state.clear_current_turn_goal();
+        self.accounting_state
+            .clear_active_goal_if_matches(expected_goal_id.as_str());
         self.emit_goal_updated_from_tool_call(&invocation, turn_id, goal.clone());
         goal_response(
             Some(goal),
@@ -309,25 +371,19 @@ impl GoalToolExecutor {
 
     async fn account_active_goal_progress(
         &self,
+        turn_id: &str,
+        expected_goal_id: &str,
         mode: codex_state::GoalAccountingMode,
         event_id: &str,
         budget_limited_goal_disposition: BudgetLimitedGoalDisposition,
     ) -> Result<Option<ThreadGoal>, FunctionCallError> {
-        let Some(turn_id) = self.accounting_state.current_turn_id() else {
+        // The caller holds both permits through the terminal write and event.
+        let Some(snapshot) = self.accounting_state.progress_snapshot(turn_id) else {
             return Ok(None);
         };
-        let _accounting_permit = self
-            .accounting_state
-            .progress_accounting_permit()
-            .await
-            .map_err(|err| {
-                FunctionCallError::Fatal(format!(
-                    "goal progress accounting semaphore closed: {err}"
-                ))
-            })?;
-        let Some(snapshot) = self.accounting_state.progress_snapshot(turn_id.as_str()) else {
+        if snapshot.expected_goal_id != expected_goal_id {
             return Ok(None);
-        };
+        }
         let previous_status = self
             .current_goal_status_for_metrics(Some(snapshot.expected_goal_id.as_str()))
             .await?;
@@ -350,14 +406,14 @@ impl GoalToolExecutor {
                 self.metrics
                     .record_terminal_if_status_changed(previous_status, &goal);
                 self.analytics
-                    .usage_accounted(&goal, GoalEventAttribution::Turn(turn_id.as_str()));
+                    .usage_accounted(&goal, GoalEventAttribution::Turn(turn_id));
                 self.analytics.status_changed(
                     &goal,
                     previous_status,
-                    GoalEventAttribution::Turn(turn_id.as_str()),
+                    GoalEventAttribution::Turn(turn_id),
                 );
                 self.accounting_state.mark_progress_accounted_for_status(
-                    turn_id.as_str(),
+                    turn_id,
                     &snapshot,
                     goal.status,
                     budget_limited_goal_disposition,
@@ -365,7 +421,7 @@ impl GoalToolExecutor {
                 let goal = protocol_goal_from_state(goal);
                 self.event_emitter.thread_goal_updated(
                     event_id.to_string(),
-                    Some(turn_id),
+                    Some(turn_id.to_string()),
                     goal.clone(),
                 );
                 Some(goal)

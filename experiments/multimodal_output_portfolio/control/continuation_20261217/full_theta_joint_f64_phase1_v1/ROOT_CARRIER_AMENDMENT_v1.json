@@ -1,0 +1,54 @@
+{
+  "schema": "root-fresh-F64-phaseI-direct-H-carrier-amendment-v1",
+  "original_process": "bce5b578a62048b0930114550556750ff26cdaaa",
+  "source": "d6e2e208ac4546c4e54ae36804c974d55c843891",
+  "input": "00248b393cd6de4e708762f16011c72934ed8c88",
+  "bootstrap": {
+    "bytes": 3451,
+    "sha256": "f1ef33bef2905840c8434ce869d0fe96ae0af8bbff05185bbf1be218cc781e1a",
+    "git_blob": "425dc505c6067afc4feb8feb441bfd3ea85aa5b3"
+  },
+  "prepared": true,
+  "executed": false,
+  "reason": "Use previously normal observed direct H carrier. Source and single LP child stay under the same authoritative H job cgroup; no detached systemd-run scientific service.",
+  "scientific_budget": {
+    "work_cpu_seconds": 180,
+    "work_wall_seconds": 240,
+    "publication_cpu_deadline": 189,
+    "publication_wall_deadline": 250,
+    "rlimit_cpu_soft": 189,
+    "rlimit_cpu_hard": 190,
+    "service_runtime_max_seconds": 255,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "cpu_affinity": [
+      5
+    ],
+    "nice": 15,
+    "file_cap_bytes": 8388608,
+    "total_output_cap_bytes": 536870912,
+    "source_file_cap_bytes": 131072,
+    "no_rlimit_as_override": true
+  },
+  "direct_H": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 270,
+    "affinity": [
+      5
+    ]
+  },
+  "own_new_H_unit_narrowing": {
+    "MemorySwapMax": 0,
+    "RuntimeMaxSec": 255
+  },
+  "old_units_modified": false,
+  "source_scientific_code_changed_by_amendment": false,
+  "prior_H_science_execution_count": 0,
+  "hardware_memory_available_kB": 41936108,
+  "root_stage_job": "1a298622e59-d253-34df",
+  "root_pre_execution_update_job": "1a29868bf8d-d253-351d",
+  "bootstrap_source_is_separately_fully_reviewed": true
+}

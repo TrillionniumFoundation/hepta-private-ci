@@ -1,0 +1,29 @@
+--- ee5c1665/verify_cold_endpoints.py
++++ final/verify_cold_endpoints.py
+@@ -40,7 +40,7 @@
+ PROTECTED = ((0,12288,"adapter_w"),(12288,12304,"adapter_b"),
+              (14387,277555,"head0_w"),(277555,294003,"head0_b"))
+ EXPECTED_SOURCE_PINS = {"neural_media_codecs.py":[11489,"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"],"neural_media_model.py":[42699,"4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"],"neural_media_tree.py":[24665,"d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d"],"recursive_ndu_adjoint.py":[8999,"25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71"],"neural_ndu_bridge.py":[8779,"d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6"],"worker_helpers.py":[53465,"069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165"],"empirical_entropic_interval.py":[8862,"bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"],"actual_ndu_assessment.py":[21617,"7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d"],"shared_ndu_step.py":[25353,"dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13"]}
+-PRODUCER_INPUT_PIN = {"bytes":28583,"sha256":"0e04a8d8a5c2cd901de2fe2df54f1bc8d06a8bcebd1c6ae109ac9b19a069a13f"}
++PRODUCER_INPUT_PIN = {"bytes":28583,"sha256":"5322cc799926d0b6177f1d8e84d5295d2f1671bc8179320a7f0f601053ac8f86"}
+ READS, PROGRESS, COUNTS = {}, {"stage":"admission"}, {"checks":0,"actual_trees_entered":0,
+     "actual_trees_returned":0,"cohort_assessments":0,"local_evaluations":0,
+     "inverse_calls":0,"inverse_comparisons":0,"legacy_enclosures":0,
+@@ -824,6 +824,8 @@
+     need(type(admitted["job_id"]) is str and 1 <= len(admitted["job_id"]) <= 128,
+          "actual unique producer job identifier")
+     for role, filename in (("manifest","ARTIFACT_MANIFEST.json"),("result","RESULT.json")):
++        need(type(admitted[role]["bytes"]) is int and 0 < admitted[role]["bytes"] <= FILE_CAP,
++             "complete producer result and manifest within fixed read cap")
+         need(admitted[role]["path"] == PRODUCER_ROOT + "/actual_one/" + filename,
+              "actual result path under exact producer namespace")
+     need(admitted["terminal"]["path"] == TASK + "/inputs/PRODUCER_TERMINAL.original.json"
+@@ -1074,7 +1076,7 @@
+              "complete actual cold codec menu")
+     positions = sum(len(item["quality"]["rows"]) for item in endpoints.values())
+     available = sum(row["available"] for item in endpoints.values() for row in item["quality"]["rows"])
+-    need(positions == 288 and COUNTS["exact_quality_rows"] == available,
++    need(positions == 288 and COUNTS.get("exact_quality_rows", 0) == available,
+          "all 288 fixed quality positions, no unavailable-to-zero conversion")
+     decision = restoration_decision(anchor_status,endpoints,modules,model_check)
+     decision["all_candidates_frozen"] = files["CANDIDATES_FROZEN.json"]

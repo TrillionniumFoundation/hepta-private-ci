@@ -54,6 +54,9 @@ use tempfile::TempDir;
 
 const TEST_INSTALLATION_ID: &str = "11111111-1111-4111-8111-111111111111";
 
+#[path = "goal_extension_backend/goal_version_updates_tests.rs"]
+mod goal_version_updates_tests;
+
 #[tokio::test]
 async fn installed_goal_tools_create_goal_and_fill_empty_preview() -> anyhow::Result<()> {
     let runtime = test_runtime().await?;

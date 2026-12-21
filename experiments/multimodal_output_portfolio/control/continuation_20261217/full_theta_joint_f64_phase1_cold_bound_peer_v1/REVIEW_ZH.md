@@ -1,0 +1,42 @@
+# Fresh F64 Phase I：三端点冷验具体绑定与 direct-H 载体增量 peer
+
+## 结论
+
+本轮完整读具体 INPUT、PROCESS、bootstrap、amendment，对照原冷验模板与已完整审阅的原冷验源码，未发现新的静态阻断。原冷验源码9794b4fa68251ce25cd5323195df529e18f5e46f保持73237 B / SHA256 b417bdec710be061d8d9f9f12aafe0c3d8654c36deb605cd555e4a6192a7d759；不重复声称重新运行过该程序。原完整peer DEL c6ed887c611814e278d19c441c243bb923f124a2 的科学/冷验范围仍有效。
+
+此结论适用于**具体PROCESS加显式direct-H amendment的组合**。原PROCESS.request仍保存systemd-run155/外层170历史形式；ROOT须用新bootstrap构造同一新H作业、memory1GiB、CPU100%、nice15、timeout155的实际请求，不能把旧request原样dispatch后又声称已经改用新载体。未提供给本peer的最终H请求外层及远端实际资源/终态仍由ROOT核验。
+
+## 正常 immutable 身份
+
+- INPUT：ebab6fb4a1fcf7654cdf9138c70fde354ff0aa14，9461 B，SHA bf7cd3c91d0aecb658135ab29fd5cdca2dd03329f6775da9d54dfdc28d05b031。
+- PROCESS：309b091e253c9f7cfe5e67e4f622a7b20383cf9d，6532 B，SHA29251a08c3ade9de64949962e25df7c08ffb8e3cb086a4d0a9ed938e5a81c5e8。
+- bootstrap：ab4782bc6eab51e93d9c4e590f8f9feef91d6cb0，3757 B，SHA4c95bc83be9af2821e0453ddee3f71d63c8442875495e4332bb6446592f429bb。
+- amendment：bc9349fe7ee850efba657e2e6bb1689a505cf000，2447 B，SHA8036a867314ccd48c36defaf201c73a46d87cdc7f1bd40e526fde8862b283a7b。
+- 原INPUT模板b914a6a56b2fe2341f75e0593100386b8518cc76；原PROCESS模板10ff133324961e1c026d1c969fa8962aecb7287b。
+
+上述全部及三件实际原始记录都正常Git全文读取，并独立核UTF-8字节、SHA256、Git blob。没有H调用、Python/import/AST执行、模型/codec、LP、冷验或工程测试。
+
+## 具体绑定
+
+INPUT相对原模板恰11个预声明字段：complete、job_id及terminal/manifest/RESULT三组bytes/SHA/Git。逐项反填原false/null后，完整序列化字节等于原模板。全部sources、路径、菜单、预算、θ0/anchor引用和所有原门不变。PROCESS仅complete、actual_INPUT三针及两个argv哈希位置变化；逆变换亦逐字等于原模板。
+
+实际producer身份：
+job1a298780242-d253-35bf；502 B原始exit c378155857d8556adcff5c381a5accb45a51d232；manifest7e6e07025c69b24b510c81f5fb73ee89bf682d29，17196 B；RESULT cb27de31577e70c00546ecdedfcde7b809abdf00，14497 B。原exit是直接native JSON，不伪造旧connector wrapper。其job/exit0/protocol1/输出完整耐久、非取消非超时、两日志未截断且完整同步字段相容原冷验original_terminal准入。
+
+原manifest与RESULT的status、完整出版、RESULT的bytes/SHA相合。RESULT原声明为PARTIAL_RESTORATION、selected_restoration_label=lambda_1_2、selected_common_feasible_label_pending_cold=null、thetaF_label=null，288个位置可用，cold_reloads_performed=0、objective_arms_started=0。这只是原JSON字段接收，不是我独立重算80/96或科学质量。冷验按三个冻结候选全部重建，不能因已有半步选择只跑半步。
+
+## direct-H 载体与预算
+
+bootstrap全文37行：第10–14行固定自身冷验源码、具体INPUT、原producer job、全部10source pins，并要求新root的actual_one/ROOT_BOOTSTRAP/tmp均不存在。第15–28行从本PID实际cgroup取唯一自身hepta-runtime-job service，仅一次systemctl设置MemorySwapMax=0，失败输出原returncode/stdout/stderr并非零退出；之后重新核实际memory.max=1GiB、swap0、cpu.max=100000 100000、CPU5和nice15。无RuntimeMaxSec setter，record明确systemd_RuntimeMaxSec_set=false。
+
+随后排他mkdir tmp、清理原后端变量、设置原单线程环境、切同一cold root并exec同一固定解释器/冷验源码/-I -B -u/具体INPUT SHA。没有HOME/home/CODEX_HOME覆盖。bootstrap只有这一管理子进程；冷验数学程序没有LP/梯度/方向更新子进程。旧producer与失败/UNKNOWN历史不被修改。
+
+源whole_cpu_seconds第102–109行取本进程加已回收子进程CPU与实际完整cgroup累计CPU的max，不减去bootstrap消耗；因此同组systemctl与导入成本未获得免费CPU。work90CPU140wall、publication99CPU150wall、RLIMIT99/100、file8MiB/output128MiB/read256MiB/1024calls和全部科学菜单逐字保留。原外层170变为155是更紧的总期限；它含bootstrap耗时，不保证科学入口总可取得150秒。单层H1GiB代替原独立轻载体128MiB加科学service1GiB，不把载体128MiB误称原科学内存上限。
+
+NoNewPrivileges、Restart及KillMode等旧systemd命令文字不能仅因旧PROCESS仍存在就宣称已在新H层落实；本peer只确认新载体显式核验的资源与原源自身门，H终止/运行隔离语义仍依据ROOT正式载体。没有以此新增未声明科学能力或改变验收。
+
+## 仍需实际证明的范围
+
+冷验维持3checkpoint×827123词、24树、1824完整媒体发射/解码、三law/三profile、288质量位置、θ0精确半径、四保护块、完整ZIP与原rational/structures/decision比较。它仍是已审原codec/assessor的独立进程确定性重构，不能独立证明该算法或fresh VJP/Gram/norm内核。通过冷验也不能把producer部分可行写成96κ全过，不能产生θF或自动启动目标臂。
+
+本增量有34个纯文本/JSON/hash断言，保存于STATIC_CHECKS；不是冷验checkcount。原首bootstrap RuntimeMax属性失败与旧UNKNOWN保留，本轮没有重放它们。

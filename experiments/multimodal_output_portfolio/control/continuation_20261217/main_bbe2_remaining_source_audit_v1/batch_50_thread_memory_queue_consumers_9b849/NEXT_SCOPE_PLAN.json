@@ -1,0 +1,276 @@
+{
+  "schema": "hepta-fixed-next-scope-batch51-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "status": "fixed_unread_menu_not_credit",
+  "previous_paths_after_batch50_candidate": 2493,
+  "previous_paths_formally_root_accepted": 1793,
+  "file_count": 50,
+  "total_bytes": 623554,
+  "priorities": [
+    "F49 actual integration fixture and app-server-client shutdown owner",
+    "multi-agent consumer/control and context/world-state actual model input assembly",
+    "ordinary functionality only; no exploitation or cryptanalysis"
+  ],
+  "files": [
+    {
+      "path": "codex-rs/app-server-client/src/lib.rs",
+      "bytes": 82980,
+      "git_blob": "9be31a89278ac77d67d488bf9f45f6e1905796bb"
+    },
+    {
+      "path": "codex-rs/app-server-client/src/path.rs",
+      "bytes": 1592,
+      "git_blob": "b2d782ecc7df16f8ce86710d5bc079f87c20850a"
+    },
+    {
+      "path": "codex-rs/app-server-client/src/remote.rs",
+      "bytes": 57963,
+      "git_blob": "7935dbe2ce86c2f3760e39380b389f637246e0e3"
+    },
+    {
+      "path": "codex-rs/ext/agent/tests/agent_service.rs",
+      "bytes": 2276,
+      "git_blob": "9b36d4a69bd1542e3056670c84d5de5311a6d9f9"
+    },
+    {
+      "path": "codex-rs/core/tests/common/test_codex.rs",
+      "bytes": 51397,
+      "git_blob": "3b5bc28daafb58cfd3dbc16953babecec01d97c7"
+    },
+    {
+      "path": "codex-rs/core/tests/common/test_codex_exec.rs",
+      "bytes": 1400,
+      "git_blob": "4020a4d9acf8c3379f3d6c2bbe178e2035dc9d89"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_common.rs",
+      "bytes": 16680,
+      "git_blob": "843030b274730b9e48e57f87e6d15d6c14ecaf50"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_spec.rs",
+      "bytes": 36311,
+      "git_blob": "ac1b79e50116fb47384f779425f9cc77ed8e3189"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_spec_tests.rs",
+      "bytes": 16932,
+      "git_blob": "b8a6f31f67867fd4c13c38896537dcdbf452c31e"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_tests.rs",
+      "bytes": 161398,
+      "git_blob": "22de7d3e8eaba238d04e3702b9a439660b066d1a"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_v2.rs",
+      "bytes": 2931,
+      "git_blob": "ad9f38927d1639fcc3c3e261daad4ce957712893"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_v2/followup_task.rs",
+      "bytes": 1337,
+      "git_blob": "bd4dafe7c26be0a83ad3b85c5f373e9b8cce7134"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_v2/interrupt_agent.rs",
+      "bytes": 3761,
+      "git_blob": "7c22fc21eb9f4ab9e75d83d81348f3aeae4c5d07"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_v2/list_agents.rs",
+      "bytes": 2278,
+      "git_blob": "d1348d804dce63e481450a45978a1e708c72e2ee"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_v2/message_tool.rs",
+      "bytes": 4366,
+      "git_blob": "553dced00d1969d4ea657ff6e80abd398dafe298"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_v2/send_message.rs",
+      "bytes": 1330,
+      "git_blob": "717e3bc92034426c6c276207f61e86c0ae882ea5"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_v2/spawn.rs",
+      "bytes": 12168,
+      "git_blob": "394d0a57e99ef68bfa7d2161183a59bc53376893"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/multi_agents_v2/wait.rs",
+      "bytes": 6663,
+      "git_blob": "14715ad3264ac8056bbd9fd7992ea436ba7e3167"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/extension_tools.rs",
+      "bytes": 22169,
+      "git_blob": "d31872a5256d873941b13696845d82eaf9239de9"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/get_context_remaining.rs",
+      "bytes": 2902,
+      "git_blob": "1bc4c33b34a4b962a16aa4ebc5722cf20b1246a8"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/get_context_remaining_spec.rs",
+      "bytes": 1215,
+      "git_blob": "4ff54243f19f72662d41d75a5a45160a6173e0e5"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/new_context_window.rs",
+      "bytes": 1628,
+      "git_blob": "e1cd6563990240f29f4c601113cb75953afeab09"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/new_context_window_spec.rs",
+      "bytes": 658,
+      "git_blob": "d2bde1f1377f0d4b1a2a6e2704460b481ae20bfb"
+    },
+    {
+      "path": "codex-rs/core/src/context/token_budget_context.rs",
+      "bytes": 6327,
+      "git_blob": "c52993b3a980169dca9099af2f8004d8c98c1714"
+    },
+    {
+      "path": "codex-rs/core/src/context/mod.rs",
+      "bytes": 5506,
+      "git_blob": "e0d8d727e94f3374840387b22ca150345da55021"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/agents_md.rs",
+      "bytes": 2901,
+      "git_blob": "1b9a1680106fe2bbf88ab1bb7d74eccb0c2bac25"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/agents_md_tests.rs",
+      "bytes": 1071,
+      "git_blob": "d5644ec42c54f8905eaca8759eadfac539e4c55b"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/apps_instructions.rs",
+      "bytes": 1454,
+      "git_blob": "767e1c584e9ca6fa6443399549ccd8a7a7ff2b9f"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/apps_instructions_tests.rs",
+      "bytes": 1907,
+      "git_blob": "dc67acf04868e2e5772bf72eb4dbd9d7cb96c0f9"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/collaboration_mode.rs",
+      "bytes": 5061,
+      "git_blob": "9963ad7aa9f4173e42bcd11526bc7293c16720df"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/collaboration_mode_tests.rs",
+      "bytes": 6335,
+      "git_blob": "ece7d8234b9aa98be13c3ef390cd5517b799747d"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/context_window_guidance.rs",
+      "bytes": 1468,
+      "git_blob": "6228a06b7f77bc3030315452733beaa0a5a1bfad"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/context_window_guidance_tests.rs",
+      "bytes": 1839,
+      "git_blob": "67c960de79fdef33f1bfdb44e9710feb908a8cd3"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/environment.rs",
+      "bytes": 14601,
+      "git_blob": "7a1edd68c6ead7d0864952e28db841421bbce1f0"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/environment_render_tests.rs",
+      "bytes": 11477,
+      "git_blob": "5cece76b128ac9f790bce50d6fadb00d3f6eaffe"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/environment_tests.rs",
+      "bytes": 11101,
+      "git_blob": "043dd67839df198a19193b52ca28d1e6b99b5444"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/environments_instructions.rs",
+      "bytes": 1519,
+      "git_blob": "47576ed53cfb4499b9d404e568463ff99c3f1b7d"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/environments_instructions_tests.rs",
+      "bytes": 1863,
+      "git_blob": "c3013494e4a533aeb8c740cde3745fed63827ad0"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/managed_developer_instructions.rs",
+      "bytes": 5417,
+      "git_blob": "665596290e7f69867a18a5a3d9d70d3607b9cf55"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/managed_developer_instructions_tests.rs",
+      "bytes": 3472,
+      "git_blob": "4df1a8ed9b6df857cab708ca1d38578529f15ad4"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/mod.rs",
+      "bytes": 18951,
+      "git_blob": "2ebd0ee4500b227ac1cce895c32b8f6a7772061e"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/multi_agent_mode.rs",
+      "bytes": 3195,
+      "git_blob": "bb63e02526e520454f041c369febfe59a78479bc"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/multi_agent_mode_tests.rs",
+      "bytes": 5242,
+      "git_blob": "fa73781bc30532b900ef9331fa49ddae93e4c122"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/multi_agent_usage_hint.rs",
+      "bytes": 1720,
+      "git_blob": "acdde8a9f629c05877205c8eff049cb304209f80"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/personality.rs",
+      "bytes": 3295,
+      "git_blob": "b8672327de1f91bccfa140b134be2bb1dc59dcc7"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/personality_tests.rs",
+      "bytes": 2959,
+      "git_blob": "57970497c1aa68acaed2e07870041819e745b508"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/plugins_instructions.rs",
+      "bytes": 1507,
+      "git_blob": "303307317db84f8ac47a077899d7892de77f73c2"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/plugins_instructions_tests.rs",
+      "bytes": 1943,
+      "git_blob": "c9a5e1d2514fc91534c0fcc86b6ddcb2b6b82069"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/test_support.rs",
+      "bytes": 3000,
+      "git_blob": "62bbae4d5b81f655d8e8fe9ece195195388f315d"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/tools.rs",
+      "bytes": 6088,
+      "git_blob": "f43c3420fd57467b754d5877bd1c3b1cd54c2a61"
+    }
+  ],
+  "whole_file_semantic_credit_awarded": 0,
+  "execution_forbidden": [
+    "H",
+    "science",
+    "project",
+    "tests",
+    "refs"
+  ],
+  "cryptanalysis_or_exploitation": false
+}

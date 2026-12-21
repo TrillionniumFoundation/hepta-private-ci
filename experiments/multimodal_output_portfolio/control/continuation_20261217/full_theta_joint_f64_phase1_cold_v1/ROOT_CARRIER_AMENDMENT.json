@@ -1,0 +1,61 @@
+{
+  "schema": "root-joint-F64-cold-direct-H-carrier-v1",
+  "original_concrete_process": "309b091e253c9f7cfe5e67e4f622a7b20383cf9d",
+  "bootstrap": {
+    "bytes": 3757,
+    "sha256": "4c95bc83be9af2821e0453ddee3f71d63c8442875495e4332bb6446592f429bb",
+    "git_blob": "ab4782bc6eab51e93d9c4e590f8f9feef91d6cb0"
+  },
+  "input": {
+    "bytes": 9461,
+    "sha256": "bf7cd3c91d0aecb658135ab29fd5cdca2dd03329f6775da9d54dfdc28d05b031",
+    "git_blob": "ebab6fb4a1fcf7654cdf9138c70fde354ff0aa14"
+  },
+  "science_source": {
+    "bytes": 73237,
+    "sha256": "b417bdec710be061d8d9f9f12aafe0c3d8654c36deb605cd555e4a6192a7d759",
+    "git_blob": "9794b4fa68251ce25cd5323195df529e18f5e46f"
+  },
+  "producer_actual": {
+    "job_id": "1a298780242-d253-35bf",
+    "terminal": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-cold-v1/inputs/PRODUCER_TERMINAL.original.json",
+      "bytes": 502,
+      "sha256": "f4456fd4ca9220d7859a4c30e3d9897ca595106982f9ace47370bfae3ce10270",
+      "git_blob": "c378155857d8556adcff5c381a5accb45a51d232"
+    },
+    "manifest": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-v1/actual_one/ARTIFACT_MANIFEST.json",
+      "bytes": 17196,
+      "sha256": "681aa78182ffce7b005824944c001616a714adfb0b67df7c7f7f58d5e7553013",
+      "git_blob": "7e6e07025c69b24b510c81f5fb73ee89bf682d29"
+    },
+    "result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-v1/actual_one/RESULT.json",
+      "bytes": 14497,
+      "sha256": "41b5071411c65adf36d7ca7483e11e5dfb95d8724e216ceab523b1980e0b87d4",
+      "git_blob": "cb27de31577e70c00546ecdedfcde7b809abdf00"
+    }
+  },
+  "reason": "Use actual normal direct-H carrier semantics, with H155 replacing separate systemd-run155 and outer170. Memory1GiB/swap0/CPU5/nice15 unchanged; do not set or claim systemd RuntimeMaxSec. One authoritative H job, no scientific child.",
+  "scientific_internal_bounds": {
+    "work_cpu_seconds": 90,
+    "work_wall_seconds": 140,
+    "publication_cpu_seconds": 99,
+    "publication_wall_seconds": 150,
+    "rlimit_cpu_soft": 99,
+    "rlimit_cpu_hard": 100
+  },
+  "direct_H": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 155
+  },
+  "scientific_menu_changed": false,
+  "all_three_points_required": true,
+  "raw_producer_science_modified": false,
+  "thetaF": null,
+  "prepared": true,
+  "executed": false
+}

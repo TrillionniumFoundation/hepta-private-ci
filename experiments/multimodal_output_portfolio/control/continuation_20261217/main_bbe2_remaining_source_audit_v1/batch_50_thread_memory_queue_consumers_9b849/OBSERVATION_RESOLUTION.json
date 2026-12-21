@@ -1,0 +1,135 @@
+{
+  "pending_original_observations": [
+    {
+      "id": "P50-01",
+      "path": "codex-rs/core/src/codex_delegate.rs",
+      "git_blob": "70c9fda4381bbeb3db0fe4a9bc893412d58e9c8e",
+      "lines": [
+        [
+          197,
+          230
+        ],
+        [
+          278,
+          364
+        ]
+      ],
+      "status": "awaiting_actual_caller_cancellation_ownership_context",
+      "kind": "ordinary_initial_submission_lifecycle",
+      "runtime_reproduction": false
+    },
+    {
+      "id": "P50-02",
+      "path": "codex-rs/ext/memories/src/local/ad_hoc_note.rs",
+      "git_blob": "3410f6e176b1d5315a7bfda64a885e31cbd9be7a",
+      "lines": [
+        [
+          42,
+          82
+        ]
+      ],
+      "status": "awaiting_actual_tool_registration_and_normal_concurrent_call_contract",
+      "kind": "ordinary_first_note_directory_initialization",
+      "runtime_reproduction": false
+    },
+    {
+      "id": "P50-03",
+      "path": "codex-rs/app-server/src/thread_status.rs",
+      "git_blob": "4f0a83e7056b987b52ae372a49ade989a5c527e6",
+      "lines": [
+        [
+          47,
+          57
+        ],
+        [
+          164,
+          190
+        ],
+        [
+          209,
+          220
+        ],
+        [
+          262,
+          281
+        ],
+        [
+          336,
+          367
+        ]
+      ],
+      "status": "local_state_inconsistency_confirmed_actual_caller_order_pending",
+      "kind": "ordinary_late_status_guard_release",
+      "runtime_reproduction": false,
+      "not_an_authorization_claim": true
+    }
+  ],
+  "resolutions": [
+    {
+      "observation": "P50-02",
+      "resolved_to": "F50-01",
+      "evidence": "normal shared backend and Io→Fatal consumer chain fully read"
+    },
+    {
+      "observation": "max_results_zero",
+      "resolved_to": "no_production_defect",
+      "evidence": "tools/mod.rs91–93 clamps to at least1"
+    },
+    {
+      "id": "P50-03",
+      "resolved_as": "F50-03",
+      "reason": "B50 context full visible excerpts show actual detached response owner and guard release, plus shutdown/remove consumers. Scope is display/status/counter correctness, no privilege claim."
+    },
+    {
+      "id": "P50-01",
+      "resolved_as": "pending_not_promoted_to_confirmed_finding",
+      "reason": "SessionIo owns submission sender and shared shutdown observation; one-shot forwarding cleanup requires full actual caller cancellation ownership. Do not infer permanent leak from early-return syntax or count this pending observation as fixed."
+    }
+  ],
+  "fixture_candidates": [
+    {
+      "path": "codex-rs/ext/goal/tests/idle_continuation.rs",
+      "git_blob": "6a6790be0f2f88b845d1f1aabd25955ce4c8dbed",
+      "ranges": [
+        [
+          44,
+          69
+        ],
+        [
+          166,
+          177
+        ],
+        [
+          180,
+          267
+        ]
+      ],
+      "mechanism": "FirstIdleGate existing ThreadLifecycleContributor + Notify",
+      "actual_window": "after a real initial turn is admitted, while its idle cleanup owns fence",
+      "sufficient_for_F49_01_NewThread_to_first_submit_return": false
+    },
+    {
+      "path": "codex-rs/ext/queue/tests/queue_service.rs",
+      "git_blob": "b240797319b11a858614656b20f8b80bc58d0330",
+      "ranges": [
+        [
+          234,
+          286
+        ],
+        [
+          349,
+          361
+        ],
+        [
+          950,
+          1059
+        ]
+      ],
+      "mechanism": "existing blocking UserPromptSubmit hook + entered/release files",
+      "actual_window": "Core Started before persisted admission completes",
+      "sufficient_for_F49_01_NewThread_to_first_submit_return": "not established; regular start_if_idle acknowledgment may precede hook"
+    }
+  ],
+  "f49_proved_fixture_document": "F49_FIRST_SUBMISSION_FIXTURE_ZH.md",
+  "no_reproduction": true
+}

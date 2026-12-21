@@ -1,0 +1,620 @@
+{
+  "schema": "hepta.goal-version-serialization.static-metadata.v1",
+  "normal": true,
+  "scope": "Pure string/hash/JSON/diff verification only; no Rust/project/SQLite/candidate execution or AST/import; no H/ref.",
+  "check_count": 135,
+  "checks": [
+    {
+      "id": "tool: exact preimage",
+      "passed": true
+    },
+    {
+      "id": "tool: exact postimage",
+      "passed": true
+    },
+    {
+      "id": "tool: LF text",
+      "passed": true
+    },
+    {
+      "id": "tool: normal immutable create",
+      "passed": true
+    },
+    {
+      "id": "tool: entire immutable readback",
+      "passed": true
+    },
+    {
+      "id": "tool: exact forward patch",
+      "passed": true
+    },
+    {
+      "id": "tool: exact reverse patch",
+      "passed": true
+    },
+    {
+      "id": "tool: additions count",
+      "passed": true
+    },
+    {
+      "id": "tool: removals count",
+      "passed": true
+    },
+    {
+      "id": "tool: exact7e606 precondition",
+      "passed": true
+    },
+    {
+      "id": "extension: exact preimage",
+      "passed": true
+    },
+    {
+      "id": "extension: exact postimage",
+      "passed": true
+    },
+    {
+      "id": "extension: LF text",
+      "passed": true
+    },
+    {
+      "id": "extension: normal immutable create",
+      "passed": true
+    },
+    {
+      "id": "extension: entire immutable readback",
+      "passed": true
+    },
+    {
+      "id": "extension: exact forward patch",
+      "passed": true
+    },
+    {
+      "id": "extension: exact reverse patch",
+      "passed": true
+    },
+    {
+      "id": "extension: additions count",
+      "passed": true
+    },
+    {
+      "id": "extension: removals count",
+      "passed": true
+    },
+    {
+      "id": "extension: exact7e606 precondition",
+      "passed": true
+    },
+    {
+      "id": "accounting: exact preimage",
+      "passed": true
+    },
+    {
+      "id": "accounting: exact postimage",
+      "passed": true
+    },
+    {
+      "id": "accounting: LF text",
+      "passed": true
+    },
+    {
+      "id": "accounting: normal immutable create",
+      "passed": true
+    },
+    {
+      "id": "accounting: entire immutable readback",
+      "passed": true
+    },
+    {
+      "id": "accounting: exact forward patch",
+      "passed": true
+    },
+    {
+      "id": "accounting: exact reverse patch",
+      "passed": true
+    },
+    {
+      "id": "accounting: additions count",
+      "passed": true
+    },
+    {
+      "id": "accounting: removals count",
+      "passed": true
+    },
+    {
+      "id": "accounting: exact7e606 precondition",
+      "passed": true
+    },
+    {
+      "id": "runtime: exact preimage",
+      "passed": true
+    },
+    {
+      "id": "runtime: exact postimage",
+      "passed": true
+    },
+    {
+      "id": "runtime: LF text",
+      "passed": true
+    },
+    {
+      "id": "runtime: normal immutable create",
+      "passed": true
+    },
+    {
+      "id": "runtime: entire immutable readback",
+      "passed": true
+    },
+    {
+      "id": "runtime: exact forward patch",
+      "passed": true
+    },
+    {
+      "id": "runtime: exact reverse patch",
+      "passed": true
+    },
+    {
+      "id": "runtime: additions count",
+      "passed": true
+    },
+    {
+      "id": "runtime: removals count",
+      "passed": true
+    },
+    {
+      "id": "runtime: exact7e606 precondition",
+      "passed": true
+    },
+    {
+      "id": "state_goals: exact preimage",
+      "passed": true
+    },
+    {
+      "id": "state_goals: exact postimage",
+      "passed": true
+    },
+    {
+      "id": "state_goals: LF text",
+      "passed": true
+    },
+    {
+      "id": "state_goals: normal immutable create",
+      "passed": true
+    },
+    {
+      "id": "state_goals: entire immutable readback",
+      "passed": true
+    },
+    {
+      "id": "state_goals: exact forward patch",
+      "passed": true
+    },
+    {
+      "id": "state_goals: exact reverse patch",
+      "passed": true
+    },
+    {
+      "id": "state_goals: additions count",
+      "passed": true
+    },
+    {
+      "id": "state_goals: removals count",
+      "passed": true
+    },
+    {
+      "id": "state_goals: exact7e606 precondition",
+      "passed": true
+    },
+    {
+      "id": "backend_tests: exact preimage",
+      "passed": true
+    },
+    {
+      "id": "backend_tests: exact postimage",
+      "passed": true
+    },
+    {
+      "id": "backend_tests: LF text",
+      "passed": true
+    },
+    {
+      "id": "backend_tests: normal immutable create",
+      "passed": true
+    },
+    {
+      "id": "backend_tests: entire immutable readback",
+      "passed": true
+    },
+    {
+      "id": "backend_tests: exact forward patch",
+      "passed": true
+    },
+    {
+      "id": "backend_tests: exact reverse patch",
+      "passed": true
+    },
+    {
+      "id": "backend_tests: additions count",
+      "passed": true
+    },
+    {
+      "id": "backend_tests: removals count",
+      "passed": true
+    },
+    {
+      "id": "backend_tests: exact7e606 precondition",
+      "passed": true
+    },
+    {
+      "id": "accounting_tests: exact preimage",
+      "passed": true
+    },
+    {
+      "id": "accounting_tests: exact postimage",
+      "passed": true
+    },
+    {
+      "id": "accounting_tests: LF text",
+      "passed": true
+    },
+    {
+      "id": "accounting_tests: normal immutable create",
+      "passed": true
+    },
+    {
+      "id": "accounting_tests: entire immutable readback",
+      "passed": true
+    },
+    {
+      "id": "accounting_tests: exact forward patch",
+      "passed": true
+    },
+    {
+      "id": "accounting_tests: exact reverse patch",
+      "passed": true
+    },
+    {
+      "id": "accounting_tests: additions count",
+      "passed": true
+    },
+    {
+      "id": "accounting_tests: removals count",
+      "passed": true
+    },
+    {
+      "id": "accounting_tests: exact7e606 precondition",
+      "passed": true
+    },
+    {
+      "id": "version_tests: exact preimage",
+      "passed": true
+    },
+    {
+      "id": "version_tests: exact postimage",
+      "passed": true
+    },
+    {
+      "id": "version_tests: LF text",
+      "passed": true
+    },
+    {
+      "id": "version_tests: normal immutable create",
+      "passed": true
+    },
+    {
+      "id": "version_tests: entire immutable readback",
+      "passed": true
+    },
+    {
+      "id": "version_tests: exact forward patch",
+      "passed": true
+    },
+    {
+      "id": "version_tests: exact reverse patch",
+      "passed": true
+    },
+    {
+      "id": "version_tests: additions count",
+      "passed": true
+    },
+    {
+      "id": "version_tests: removals count",
+      "passed": true
+    },
+    {
+      "id": "version_tests: exact7e606 precondition",
+      "passed": true
+    },
+    {
+      "id": "new child absent at fixed9b849",
+      "passed": true
+    },
+    {
+      "id": "source region     pub async fn update_thread_goal( to     pub async fn pause_active_thread_goal(",
+      "passed": true
+    },
+    {
+      "id": "source region     pub async fn update_thread_goal( to     pub async fn pause_active_thread_goal(",
+      "passed": true
+    },
+    {
+      "id": "    pub async fn update_thread_goal(: query count",
+      "passed": true
+    },
+    {
+      "id": "    pub async fn update_thread_goal(: one RETURNING 0",
+      "passed": true
+    },
+    {
+      "id": "    pub async fn update_thread_goal(: exact WHERE/SET SQL retained 0",
+      "passed": true
+    },
+    {
+      "id": "    pub async fn update_thread_goal(: one RETURNING 1",
+      "passed": true
+    },
+    {
+      "id": "    pub async fn update_thread_goal(: exact WHERE/SET SQL retained 1",
+      "passed": true
+    },
+    {
+      "id": "    pub async fn update_thread_goal(: one RETURNING 2",
+      "passed": true
+    },
+    {
+      "id": "    pub async fn update_thread_goal(: exact WHERE/SET SQL retained 2",
+      "passed": true
+    },
+    {
+      "id": "    pub async fn update_thread_goal(: one RETURNING 3",
+      "passed": true
+    },
+    {
+      "id": "    pub async fn update_thread_goal(: exact WHERE/SET SQL retained 3",
+      "passed": true
+    },
+    {
+      "id": "    pub async fn update_thread_goal(: original binds unchanged",
+      "passed": true
+    },
+    {
+      "id": "    pub async fn update_thread_goal(: statement fetch count",
+      "passed": true
+    },
+    {
+      "id": "    pub async fn update_thread_goal(: no affected-row then read path",
+      "passed": true
+    },
+    {
+      "id": "source region     async fn update_active_thread_goal_status( to     pub async fn delete_thread_goal(",
+      "passed": true
+    },
+    {
+      "id": "source region     async fn update_active_thread_goal_status( to     pub async fn delete_thread_goal(",
+      "passed": true
+    },
+    {
+      "id": "    async fn update_active_thread_goal_status(: query count",
+      "passed": true
+    },
+    {
+      "id": "    async fn update_active_thread_goal_status(: one RETURNING 0",
+      "passed": true
+    },
+    {
+      "id": "    async fn update_active_thread_goal_status(: exact WHERE/SET SQL retained 0",
+      "passed": true
+    },
+    {
+      "id": "    async fn update_active_thread_goal_status(: original binds unchanged",
+      "passed": true
+    },
+    {
+      "id": "    async fn update_active_thread_goal_status(: statement fetch count",
+      "passed": true
+    },
+    {
+      "id": "    async fn update_active_thread_goal_status(: no affected-row then read path",
+      "passed": true
+    },
+    {
+      "id": "tool serializers validation protocol conversion unchanged",
+      "passed": true
+    },
+    {
+      "id": "source region     async fn handle_get( to     async fn handle_create(",
+      "passed": true
+    },
+    {
+      "id": "source region     async fn handle_get( to     async fn handle_create(",
+      "passed": true
+    },
+    {
+      "id": "get tool body byte-identical",
+      "passed": true
+    },
+    {
+      "id": "source region     async fn handle_create( to     async fn handle_update(",
+      "passed": true
+    },
+    {
+      "id": "    async fn handle_create(: textual state-before-accounting",
+      "passed": true
+    },
+    {
+      "id": "    async fn handle_create(: permits before write",
+      "passed": true
+    },
+    {
+      "id": "source region     async fn handle_update( to     fn emit_goal_updated_from_tool_call(",
+      "passed": true
+    },
+    {
+      "id": "    async fn handle_update(: textual state-before-accounting",
+      "passed": true
+    },
+    {
+      "id": "    async fn handle_update(: permits before write",
+      "passed": true
+    },
+    {
+      "id": "source region     async fn handle_update( to     fn emit_goal_updated_from_tool_call(",
+      "passed": true
+    },
+    {
+      "id": "target captured before permit wait independently of usage",
+      "passed": true
+    },
+    {
+      "id": "terminal conditional target",
+      "passed": true
+    },
+    {
+      "id": "no unversioned terminal write",
+      "passed": true
+    },
+    {
+      "id": "terminal cleanup captured ID",
+      "passed": true
+    },
+    {
+      "id": "source region     async fn account_active_goal_progress( to     async fn current_goal_status_for_metrics(",
+      "passed": true
+    },
+    {
+      "id": "snapshot target equality before usage",
+      "passed": true
+    },
+    {
+      "id": "no double accounting permit acquisition",
+      "passed": true
+    },
+    {
+      "id": "shared runtime get",
+      "passed": true
+    },
+    {
+      "id": "shared runtime create",
+      "passed": true
+    },
+    {
+      "id": "shared runtime update",
+      "passed": true
+    },
+    {
+      "id": "owner-scoped helper crate-private",
+      "passed": true
+    },
+    {
+      "id": "turn receipt owner predicate",
+      "passed": true
+    },
+    {
+      "id": "both clock receipt owner predicates",
+      "passed": true
+    },
+    {
+      "id": "parent test exact three-line module addition",
+      "passed": true
+    },
+    {
+      "id": "old accounting tests byte-preserved",
+      "passed": true
+    },
+    {
+      "id": "three integration regression functions",
+      "passed": true
+    },
+    {
+      "id": "two old plus two accounting regression functions",
+      "passed": true
+    },
+    {
+      "id": "three stages cover8targets once",
+      "passed": true
+    },
+    {
+      "id": "01_state_returning.patch: under500preformat lines",
+      "passed": true
+    },
+    {
+      "id": "02_accounting_ownership.patch: under500preformat lines",
+      "passed": true
+    },
+    {
+      "id": "03_tool_goal_version.patch: under500preformat lines",
+      "passed": true
+    }
+  ],
+  "fixed_ref": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "compared_ref": "7e6060e2290d126527565933ba74a50836990ed0",
+  "target_count": 8,
+  "production_files": 5,
+  "existing_test_files_modified": 2,
+  "new_test_files": 1,
+  "new_test_functions": 5,
+  "changed_lines": {
+    "added": 473,
+    "removed": 78,
+    "total": 551
+  },
+  "stages": [
+    {
+      "name": "01_state_returning.patch",
+      "keys": [
+        "state_goals"
+      ],
+      "purpose": "Each persistent update returns the exact row written.",
+      "pin": {
+        "bytes": 4711,
+        "sha256": "71e890b1172c1cec76104cf2fcd21a3ba56be924d8b18c7e1dc3d1bbb4e6746d",
+        "git_blob": "6db3d034ff4a6f7b2560693e01516155ffddc9e0"
+      },
+      "added_lines": 59,
+      "removed_lines": 17
+    },
+    {
+      "name": "02_accounting_ownership.patch",
+      "keys": [
+        "accounting",
+        "runtime",
+        "accounting_tests"
+      ],
+      "purpose": "Old accounting and clear receipts only alter state they still own.",
+      "pin": {
+        "bytes": 6738,
+        "sha256": "ac9bdb5d79db9b1ffd52c49214111b7abec6aaf5cf5c10e7f7b36ea890706d87",
+        "git_blob": "b4566a21bda0bf5ce6a1d6530b6c2d91b170e961"
+      },
+      "added_lines": 105,
+      "removed_lines": 10
+    },
+    {
+      "name": "03_tool_goal_version.patch",
+      "keys": [
+        "tool",
+        "extension",
+        "backend_tests",
+        "version_tests"
+      ],
+      "purpose": "Tool operations share the GoalService permit and preserve one target ID through accounting, persistence, reply and events.",
+      "pin": {
+        "bytes": 21242,
+        "sha256": "1272a33105d0d466eee1e3a18e88673ce4b29ecf211eb06559075014ecb04c6f",
+        "git_blob": "b352f94362ce31d3232c0ef17a26f870d268979f"
+      },
+      "added_lines": 309,
+      "removed_lines": 51
+    }
+  ],
+  "source_execution_count": 0,
+  "project_test_count": 0,
+  "local_worktree_mutations": 0,
+  "git_ref_mutations": 0,
+  "metadata_hash_helper_git": "1fbd35d69d8e24fd9fa5d09de2212a68bf77990a",
+  "patch_metadata_helper_pin": {
+    "bytes": 3419,
+    "sha256": "39d28ccb00005dbe9cd130ae988a404bfece8eeb6327e3f3587d26b6bd94381d",
+    "git_blob": "234f28d8bce313832cbdb09f9f4908ecfb5e9301"
+  },
+  "read_truncation_correction": "Prior tests/accounting70,state1481-1728,defs553-669 model-context truncation not credited; all three have now been re-displayed in small complete ranges."
+}

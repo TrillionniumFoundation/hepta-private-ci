@@ -1,0 +1,11 @@
+--- b87c3c3d/run_anchored_restoration.py
++++ final/run_anchored_restoration.py
+@@ -1748,7 +1748,7 @@
+          and COUNTS["cold_context_exact_matches"] == 0, "whole fixed actual operation menu")
+     positions = sum(len(item["quality"]["rows"]) for item in endpoints.values())
+     available_positions = sum(row["available"] for item in endpoints.values() for row in item["quality"]["rows"])
+-    need(positions == 288 and COUNTS["exact_quality_rows"] == available_positions,
++    need(positions == 288 and COUNTS.get("exact_quality_rows", 0) == available_positions,
+          "all 288 quality gate positions, exact values or explicit unavailable law")
+     for name, expected in {"initial": 24, "advance": 192, "policy": 216, "head": 1824}.items():
+         need(COUNTS["model_" + name + "_entered"] == COUNTS["model_" + name + "_returned"] == expected,

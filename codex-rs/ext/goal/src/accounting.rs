@@ -193,6 +193,23 @@ impl GoalAccountingState {
         inner.budget_limit_reported_goal_id = None;
     }
 
+    /// Clears only accounting state still owned by the supplied goal.
+    pub(crate) fn clear_active_goal_if_matches(&self, expected_goal_id: &str) {
+        let mut inner = self.inner();
+        if let Some(turn_id) = inner.current_turn_id.clone()
+            && let Some(turn) = inner.turns.get_mut(turn_id.as_str())
+            && turn.active_goal_id.as_deref() == Some(expected_goal_id)
+        {
+            turn.active_goal_id = None;
+        }
+        if inner.wall_clock.active_goal_id.as_deref() == Some(expected_goal_id) {
+            inner.wall_clock.clear_active_goal();
+        }
+        if inner.budget_limit_reported_goal_id.as_deref() == Some(expected_goal_id) {
+            inner.budget_limit_reported_goal_id = None;
+        }
+    }
+
     pub(crate) fn progress_snapshot(&self, turn_id: &str) -> Option<GoalProgressSnapshot> {
         let inner = self.inner();
         let turn = inner.turns.get(turn_id)?;
@@ -240,17 +257,24 @@ impl GoalAccountingState {
     ) {
         let clear_active_goal = should_clear_active_goal(status, budget_limited_goal_disposition);
         let mut inner = self.inner();
-        if let Some(turn) = inner.turns.get_mut(turn_id) {
+        if let Some(turn) = inner.turns.get_mut(turn_id)
+            && turn.active_goal_id.as_deref() == Some(snapshot.expected_goal_id.as_str())
+        {
             turn.last_accounted_token_usage = snapshot.current_token_usage.clone();
             if clear_active_goal {
                 turn.active_goal_id = None;
             }
         }
-        inner.wall_clock.mark_accounted(snapshot.time_delta_seconds);
-        if clear_active_goal {
-            inner.wall_clock.clear_active_goal();
+        if inner.wall_clock.active_goal_id.as_deref() == Some(snapshot.expected_goal_id.as_str()) {
+            inner.wall_clock.mark_accounted(snapshot.time_delta_seconds);
+            if clear_active_goal {
+                inner.wall_clock.clear_active_goal();
+            }
         }
-        if status != ThreadGoalStatus::BudgetLimited {
+        if status != ThreadGoalStatus::BudgetLimited
+            && inner.budget_limit_reported_goal_id.as_deref()
+                == Some(snapshot.expected_goal_id.as_str())
+        {
             inner.budget_limit_reported_goal_id = None;
         }
     }
@@ -271,11 +295,16 @@ impl GoalAccountingState {
     ) {
         let clear_active_goal = should_clear_active_goal(status, budget_limited_goal_disposition);
         let mut inner = self.inner();
-        inner.wall_clock.mark_accounted(snapshot.time_delta_seconds);
-        if clear_active_goal {
-            inner.wall_clock.clear_active_goal();
+        if inner.wall_clock.active_goal_id.as_deref() == Some(snapshot.expected_goal_id.as_str()) {
+            inner.wall_clock.mark_accounted(snapshot.time_delta_seconds);
+            if clear_active_goal {
+                inner.wall_clock.clear_active_goal();
+            }
         }
-        if status != ThreadGoalStatus::BudgetLimited {
+        if status != ThreadGoalStatus::BudgetLimited
+            && inner.budget_limit_reported_goal_id.as_deref()
+                == Some(snapshot.expected_goal_id.as_str())
+        {
             inner.budget_limit_reported_goal_id = None;
         }
     }

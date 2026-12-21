@@ -241,7 +241,9 @@ impl GoalRuntimeHandle {
         }
 
         self.inner.analytics.cleared(&goal);
-        self.inner.accounting_state.clear_active_goal();
+        self.inner
+            .accounting_state
+            .clear_active_goal_if_matches(goal.goal_id.as_str());
         Ok(())
     }
 

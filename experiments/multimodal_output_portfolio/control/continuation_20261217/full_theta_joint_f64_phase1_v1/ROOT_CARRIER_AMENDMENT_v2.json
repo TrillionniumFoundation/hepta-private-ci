@@ -1,0 +1,48 @@
+{
+  "schema": "root-fresh-F64-phaseI-direct-H-carrier-amendment-v2",
+  "supersedes_pre_execution_carrier": "5047bf7dc9cd062342a4dd4a1d93d258393b2e95",
+  "original_process": "bce5b578a62048b0930114550556750ff26cdaaa",
+  "source": "d6e2e208ac4546c4e54ae36804c974d55c843891",
+  "input": "00248b393cd6de4e708762f16011c72934ed8c88",
+  "bootstrap": {
+    "bytes": 4162,
+    "sha256": "5e411e1164a2fce913eb0f04eaa5557add7a83784fc0843a0692844b68639645",
+    "git_blob": "2bdd1f296b34ee6d750c6a05a2c3d8caa8a7e60e"
+  },
+  "prior_failed_known_job": "1a29872bd8a-d253-357f",
+  "prior_science_executions": 0,
+  "diagnostic_job": "1a298738196-d253-3586",
+  "diagnostic_error": "Cannot set property RuntimeMaxUSec, or unknown property.",
+  "diagnostic_before_after_swap": "max",
+  "reason": "Systemd set-property rejects this runtime duration property before changing the resource set. Keep the same original scientific code and use authoritative H supervisor timeout255 as the outer deadline, narrowed from270. Set only supported MemorySwapMax=0 on the own new H unit; verify actual cgroup/affinity/nice before exec.",
+  "direct_H": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 255,
+    "affinity": [
+      5
+    ]
+  },
+  "scientific_internal_bounds": {
+    "work_cpu_seconds": 180,
+    "work_wall_seconds": 240,
+    "publication_cpu_seconds": 189,
+    "publication_wall_seconds": 250,
+    "rlimit_cpu_soft": 189,
+    "rlimit_cpu_hard": 190
+  },
+  "resource_semantics": {
+    "original_service_runtime_max_seconds_field": 255,
+    "actual_outer_deadline_enforcer": "H supervisor timeout_seconds255; no claim that systemd RuntimeMaxSec was set",
+    "whole_cgroup_CPU_includes_bootstrap": true,
+    "MemorySwapMax": 0,
+    "single_LP_child_same_cgroup": true
+  },
+  "scientific_source_changed": false,
+  "source_input_menu_thresholds_radius_changed": false,
+  "old_units_or_unknown_jobs_modified": false,
+  "original_failure_retained": true,
+  "prepared": true,
+  "executed": false
+}

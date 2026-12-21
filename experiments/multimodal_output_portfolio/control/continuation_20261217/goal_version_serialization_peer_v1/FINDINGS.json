@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.goal-version-serialization.independent-peer-findings.v1",
+  "conclusion": "No static blocker found for the eight-target bounded correction; native gates remain ROOT-owned.",
+  "new_patch_required_for_this_bounded_change": false,
+  "remaining": [
+    {
+      "id": "F49-02-peer-R1",
+      "status": "UNRESOLVED_EXISTING_SCOPE",
+      "path": "codex-rs/ext/goal/src/runtime.rs",
+      "lines": [
+        588,
+        590
+      ],
+      "dependency": "codex-rs/ext/goal/src/accounting.rs:312–317",
+      "claim": "Unchanged idle cleanup is unconditional, outside updated-receipt ownership guards."
+    },
+    {
+      "id": "F49-02-peer-R2",
+      "status": "UNRESOLVED_DECLARED_SCOPE",
+      "path": "codex-rs/app-server/src/request_processors/thread_goal_processor.rs",
+      "lines": [
+        151,
+        219
+      ],
+      "claim": "Delayed set runtime effects outlive API goal-state permit; lifecycle goal ID is not objective/status revision."
+    },
+    {
+      "id": "F49-02-peer-R3",
+      "status": "FOLLOWUP_LOCK_DESIGN_CONSTRAINT",
+      "path": "codex-rs/ext/goal/src/runtime/idle_continuation.rs",
+      "lines": [
+        118,
+        118
+      ],
+      "claim": "continue_if_idle enters continue_on_thread which reacquires goal-state; do not hold that permit across the continuation in a future fix."
+    }
+  ],
+  "metadata_checks": 3595,
+  "new_test_functions_reviewed": 5,
+  "rust_tests_executed": 0,
+  "sqlite_executed": 0,
+  "h_calls": 0,
+  "ref_writes": 0,
+  "new_audit_coverage": 0
+}

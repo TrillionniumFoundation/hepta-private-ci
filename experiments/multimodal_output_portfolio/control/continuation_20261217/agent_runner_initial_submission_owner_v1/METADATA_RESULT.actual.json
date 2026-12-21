@@ -1,0 +1,49 @@
+{
+  "schema": "agent-runner-static-metadata-result-v1",
+  "status": "passed",
+  "checks": 763,
+  "targets": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "hunks": 1,
+      "bytes": 419861,
+      "git_blob": "211e456ac74320db8b05e60ec641168adcccd919"
+    },
+    {
+      "path": "codex-rs/ext/agent/Cargo.toml",
+      "hunks": 2,
+      "bytes": 665,
+      "git_blob": "53fdefa54e4e15d14c69e6ef6ab9f5b57db8ba6e"
+    },
+    {
+      "path": "codex-rs/ext/agent/src/initial_submission_tests.rs",
+      "hunks": 1,
+      "bytes": 2694,
+      "git_blob": "673bf94498717a3a25a15fda1d964212d734a2d5"
+    },
+    {
+      "path": "codex-rs/ext/agent/src/lib.rs",
+      "hunks": 3,
+      "bytes": 5417,
+      "git_blob": "a164670f165994a97206a3d8dfb10ccb1027ea8b"
+    },
+    {
+      "path": "codex-rs/ext/agent/tests/agent_lifecycle_tests.rs",
+      "hunks": 1,
+      "bytes": 8741,
+      "git_blob": "8f033a9910c4c2e6ceea1793b8d24fa5c36b6bcb"
+    }
+  ],
+  "new_test_names": [
+    "initial_submission_error_removes_the_exact_closed_child",
+    "cancellation_after_delivery_closes_and_removes_only_the_child",
+    "successful_start_keeps_the_child_available_for_the_next_turn"
+  ],
+  "expected_crate_test_count": 4,
+  "project_tests_run": 0,
+  "project_source_evaluated": false,
+  "compilation_performed": false,
+  "source_or_ref_applied": false,
+  "module_bazel_lock_generated": false,
+  "remaining_gate": "ROOT original fmt/fix/clippy/just test and real bazel-lock-update"
+}

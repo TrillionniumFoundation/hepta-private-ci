@@ -1,0 +1,60 @@
+--- lp_child/solve_anchored_lp.py
++++ joint_f64/solve_anchored_lp.py
+@@ -20,7 +20,7 @@
+ import warnings
+ from fractions import Fraction as F
+ 
+-SCHEMA = "single-highs-ds-fresh-anchored-kappa-child.v1"
++SCHEMA = "single-highs-ds-fresh-joint-F64-kappa-child.v1"
+ LAWS = ("continuous_q", "fine64_q", "legacy_hamilton16")
+ FORWARDED = {"threads": 1, "parallel": False, "small_matrix_value": 1e-12}
+ OPTIONS = {
+@@ -228,7 +228,7 @@
+ 
+ def admit(args):
+     global OUTPUT
+-    root = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-anchored-feedback-v1")
++    root = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-v1")
+     input_path = Path(args.input)
+     need(input_path == root / "actual_one" / "lp_request" / "INPUT.json"
+          and input_path.resolve() == input_path, "one current parent-created LP request")
+@@ -274,9 +274,9 @@
+ 
+ 
+ def original_model(p):
+-    need(p["schema"] == "fresh-anchored-feedback-signed-kappa-LP-data.v1",
++    need(p["schema"] == "fresh-joint-F64-signed-kappa-LP-data.v1",
+          "new current anchored represented model")
+-    need(p["anchor_checkpoint_sha256"] == "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2"
++    need(p["anchor_checkpoint_sha256"] == "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b"
+          and p["original_theta0_sha256"] == "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+          "fixed current anchor and unchanged total-radius origin")
+     need(p["new_VJP_rows"] == 48 and p["new_Gram_contractions"] == 2304
+@@ -328,13 +328,22 @@
+                        "unique_gradient_row": index, "zero_solver_replacement": redundant,
+                        "kappa": rational(kappa), "anchor_quality": rational(q0)})
+         WORK["scientific_quality_rows"] += 1
++    full_basis_pin = p["provenance"]["fresh_basis_file"]
++    need(full_basis_pin["name"] == "FRESH_BASIS_AND_MATRIX.json"
++         and type(full_basis_pin["bytes"]) is int and 0 < full_basis_pin["bytes"] <= 8 << 20
++         and len(full_basis_pin["sha256"]) == 64,
++         "compact model binds separate complete basis report; child does not replay it")
+     for i, entry in enumerate(p["basis"]):
+-        scale = decode_words(entry["scale_f64_hex"], 1)[0]
+-        need(entry["row"] == i and scale > 0 and math.frexp(scale)[0] == 0.5
+-             and entry["scale_pow2_exponent"] == math.frexp(scale)[1]-1,
+-             "complete current positive dyadic scales")
++        exponent, shift = entry["normalization_exponent"], entry["basis_shift"]
++        need(entry["row"] == i and type(exponent) is int and -1074 <= exponent <= 1024
++             and type(shift) is int and 0 <= shift <= 20,
++             "complete integer normalization and scaled-basis provenance")
+         need(entry["text_projection_before_exact_norm_and_scale"] is True
+-             and len(entry["source_gradient_sha256"]) == 64, "declared fresh projected column provenance")
++             and len(entry["source_gradient_sha256"]) == 64
++             and entry["rounded_scaled_basis_norm_is_not_Q"] is True
++             and entry["full_record_in_pinned_basis_report"] is True
++             and entry["represented_v_grid_denominator_power"] == 2148,
++             "declared masked F64 column, not an independent norm/VJP reconstruction")
+     zero_c = [0.0]*48
+     changes = [mulsum(a, [F(0)]*48, "anchor_primal_products") for a in a_rows]
+     need(changes == [F(0)]*96, "complete explicit current-zero-coefficient witness")

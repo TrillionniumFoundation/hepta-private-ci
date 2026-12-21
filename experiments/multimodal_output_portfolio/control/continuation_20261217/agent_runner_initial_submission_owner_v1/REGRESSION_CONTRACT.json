@@ -1,0 +1,50 @@
+{
+  "schema": "agent-runner-initial-submission-regressions-v1",
+  "project_execution": false,
+  "expected_full_crate_count": 4,
+  "new_tests": 3,
+  "ordinary_scenarios": [
+    {
+      "name": "initial_submission_error_removes_the_exact_closed_child",
+      "target": "lib",
+      "scope": "real private production phase after a normal host close",
+      "not_claimed": "public start fork-to-error integration",
+      "observer_does_not_close_or_remove": true
+    },
+    {
+      "name": "cancellation_after_delivery_closes_and_removes_only_the_child",
+      "target": "agent_lifecycle_tests",
+      "scope": "public start at on_turn_start/Notify after NewThread delivery",
+      "identity": "isolated single-parent difference + get_thread + forked_from + exact Arc",
+      "observer_does_not_close_or_remove": true
+    },
+    {
+      "name": "successful_start_keeps_the_child_available_for_the_next_turn",
+      "target": "agent_lifecycle_tests",
+      "scope": "public success and two real SSE turns; observed normal finish barriers",
+      "response_body_checks": 2
+    }
+  ],
+  "original_test": {
+    "path": "codex-rs/ext/agent/tests/agent_service.rs",
+    "git_blob": "9b36d4a69bd1542e3056670c84d5de5311a6d9f9",
+    "modified": false
+  },
+  "production_cleanup_timeout_seconds": 5,
+  "production_timeout_kind": "cooperative Tokio deadline, not OS termination",
+  "new_observation_timeout_seconds": 10,
+  "original_nextest": {
+    "slow_period_seconds": 30,
+    "terminate_after": 2,
+    "retries": 1,
+    "changed": false
+  },
+  "new_public_test_api": false,
+  "environment_or_permission_mutation": false,
+  "runtime_teardown_guarantee": false,
+  "closed_error_is_public_full_chain": false,
+  "peer": {
+    "F49_01": "optional independent review requested; none received at this document freeze",
+    "F49_02": "not independently reviewed by this agent"
+  }
+}

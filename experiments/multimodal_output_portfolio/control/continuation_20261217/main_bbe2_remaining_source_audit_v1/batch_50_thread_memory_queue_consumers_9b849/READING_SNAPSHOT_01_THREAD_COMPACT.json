@@ -1,0 +1,582 @@
+{
+  "schema": "hepta-b50-partial-reading-snapshot-v1",
+  "complete_file_count": 4,
+  "notes": [
+    {
+      "path": "codex-rs/core/src/codex_thread.rs",
+      "bytes": 48775,
+      "sha256": "aa66764494e7667be070577b1d0ff8308b94884870305cf51722dcf55c343585",
+      "git_blob": "017d71c84dc6d880864811b46eb7e095f11563e7",
+      "lines": 1286,
+      "normal_fullfetch": true,
+      "source_origin": "B50_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b50r001",
+        "b50r002",
+        "b50r003",
+        "b50r004",
+        "b50r005",
+        "b50r006",
+        "b50r007",
+        "b50r008"
+      ],
+      "read_ranges": [
+        [
+          1,
+          158
+        ],
+        [
+          159,
+          338
+        ],
+        [
+          339,
+          503
+        ],
+        [
+          504,
+          665
+        ],
+        [
+          666,
+          830
+        ],
+        [
+          831,
+          1013
+        ],
+        [
+          1014,
+          1187
+        ],
+        [
+          1188,
+          1286
+        ]
+      ],
+      "semantic_summary_zh": "实际Core线程门面：持Session与IO，转发普通turn、精确Hepta admission、恢复/暂停、历史持久化、settings与runtime资源接口。admission返回必须与mode和精确turn身份一致；持久输入须非空且有client ID，正常NotSubmitted不写输入。暂停由session接管并在成功后等loop终止；只读完成future不授予新准入。",
+      "key_ranges": [
+        [
+          221,
+          286
+        ],
+        [
+          325,
+          348
+        ],
+        [
+          375,
+          508
+        ],
+        [
+          525,
+          674
+        ],
+        [
+          676,
+          799
+        ],
+        [
+          920,
+          974
+        ],
+        [
+          995,
+          1069
+        ],
+        [
+          1191,
+          1254
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实产品输入/事件/会话生命周期与Hepta精确admission接通；restore恢复模型名称、环境和会话settings，load_history读取StoredThreadHistory；这里没有数值encoder/θ/递归NDU或模型checkpoint加载器。",
+      "limitations": [
+        "1286行完整只读，未调用任何线程/MCP/恢复接口。",
+        "emit_thread_ready_lifecycle保留为expect(dead_code)入口，不能仅据声明认定所有host已调用；resume/idle事件转发另有实际函数。",
+        "suspend注释明确并发后代准入未封闭、部分waiters是best effort；按原合同记录，不扩大成全部退出保证。"
+      ],
+      "evidence_origin": "B50_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/core/src/codex_delegate.rs",
+      "bytes": 13693,
+      "sha256": "3bcd287dfeb7526080e81e24f4185507de15bcd2950a134c7373ae4e6044a9e8",
+      "git_blob": "70c9fda4381bbeb3db0fe4a9bc893412d58e9c8e",
+      "lines": 368,
+      "normal_fullfetch": true,
+      "source_origin": "B50_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b50r009",
+        "b50r010",
+        "b50r011"
+      ],
+      "read_ranges": [
+        [
+          1,
+          145
+        ],
+        [
+          146,
+          335
+        ],
+        [
+          336,
+          368
+        ]
+      ],
+      "semantic_summary_zh": "子Session委派沿父auth/models/env/exec policy/context启动；Guardian reviewer使用空extension registry，其他委派继承registry，固定禁止交互审批且禁用再多代理版本。事件过滤startup/token等私有项，普通事件和ops经有界通道转发；取消/下游发送失败请求Interrupt+Shutdown并最多500ms读到turn终态。one-shot成功后桥接终态事件并关闭再次提交入口。",
+      "key_ranges": [
+        [
+          45,
+          138
+        ],
+        [
+          150,
+          173
+        ],
+        [
+          179,
+          276
+        ],
+        [
+          278,
+          368
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "待调用方核对：one-shot首轮submit Err/非Started在建立终态bridge前返回；forward_ops对caller通道关闭只退出，forward_events依赖取消或后来可见事件的发送失败才shutdown。不能在核父cancel owner前把它写成已确认长期遗留。"
+      ],
+      "product_chain_zh": "真实委派模型会话与父配置/工具消费链；沿provider模型运行，不含当前研究bank→numericNDU/联合权重训练接口。",
+      "limitations": [
+        "368行全读；没有启动委派、网络或故障复现。",
+        "500ms等待只观察TurnComplete/TurnAborted并忽略timeout结果，不能等同session loop终止或OS资源完全回收。"
+      ],
+      "evidence_origin": "B50_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/core/src/codex_delegate_tests.rs",
+      "bytes": 10922,
+      "sha256": "f640ffd874a4cda75dbbe04da26f374d738edaac6c50923e8cdf2897f1802dd4",
+      "git_blob": "f79ff413fb81d6f3bbf4bcac20063cc0e32b543e",
+      "lines": 309,
+      "normal_fullfetch": true,
+      "source_origin": "B50_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b50r012",
+        "b50r013"
+      ],
+      "read_ranges": [
+        [
+          1,
+          188
+        ],
+        [
+          189,
+          309
+        ]
+      ],
+      "semantic_summary_zh": "既有五项普通委派回归：私有startup事件过滤和blocked send取消请求Interrupt/Shutdown；ops完整保留trace与parent metadata；pre-cancel spawn；Guardian不继承extension而普通Review继承；可交互approval policy按原要求拒绝。均使用真实辅助session或受控通道。",
+      "key_ranges": [
+        [
+          36,
+          129
+        ],
+        [
+          131,
+          182
+        ],
+        [
+          184,
+          217
+        ],
+        [
+          219,
+          275
+        ],
+        [
+          277,
+          309
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "本文件没有one-shot首轮提交失败后的清理责任回归；该窗口仍作为P50-01待实际调用方核对。"
+      ],
+      "product_chain_zh": "实际provider委派/extension宿主行为的测试源码，不是NDU或encoder训练菜单。",
+      "limitations": [
+        "309行全读，未执行测试；断言请求Interrupt/Shutdown不证明完整OS/session终止。"
+      ],
+      "evidence_origin": "B50_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/core/src/compact.rs",
+      "bytes": 29821,
+      "sha256": "233760979e59f2a1d9ba279190c64691679a0e257d5b7d4890d2bd71de39dafe",
+      "git_blob": "017143a0f62562957802b8f3387374e45fb97e88",
+      "lines": 819,
+      "normal_fullfetch": true,
+      "source_origin": "B50_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b50r014",
+        "b50r015",
+        "b50r016",
+        "b50r017",
+        "b50r018"
+      ],
+      "read_ranges": [
+        [
+          1,
+          176
+        ],
+        [
+          177,
+          351
+        ],
+        [
+          352,
+          528
+        ],
+        [
+          529,
+          707
+        ],
+        [
+          708,
+          819
+        ]
+      ],
+      "semantic_summary_zh": "本地compaction确实向当前provider发Responses请求并套ModelProviderPolicyContext；前后hook、取消/预算/不可重试错误各有原路径，context overflow删除最旧item后有限输入缩减，普通stream retry保留provider原max。成功后以用户文本、metadata和assistant summary构造替代历史，mid-turn按既有位置插入canonical context并同步world-state baseline与reference context。",
+      "key_ranges": [
+        [
+          66,
+          116
+        ],
+        [
+          176,
+          245
+        ],
+        [
+          247,
+          358
+        ],
+        [
+          360,
+          406
+        ],
+        [
+          499,
+          578
+        ],
+        [
+          584,
+          741
+        ],
+        [
+          743,
+          815
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "模型历史压缩→live/persisted会话表示→后续provider输入的实际链；此处的compaction checkpoint是历史/metadata，不是数字参数checkpoint或多模态encoder初值。",
+      "limitations": [
+        "819行完整只读；没有运行provider、hooks、retry或compaction。",
+        "本地构造保留用户文本与metadata；音频/图片在content_items_to_text中不参与文本拼接。其他remote/V2策略需另按实际源码读，不能据此泛化全产品媒体丢失。",
+        "context-window输入缩减和provider retry是既有合同，本批不改阈值或把回执当NDU优化。"
+      ],
+      "evidence_origin": "B50_new_visible_full_source"
+    }
+  ],
+  "reads": [
+    {
+      "planned_id": "b50r001",
+      "path": "codex-rs/core/src/codex_thread.rs",
+      "git_blob": "017d71c84dc6d880864811b46eb7e095f11563e7",
+      "start_line": 1,
+      "end_line": 158,
+      "range_bytes": 6472,
+      "range_sha256": "2329bd087d098a90336e7d306f0ea3b166bb6b4c326aa5aa49e002e532ef909b",
+      "id": "b50r001",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r002",
+      "path": "codex-rs/core/src/codex_thread.rs",
+      "git_blob": "017d71c84dc6d880864811b46eb7e095f11563e7",
+      "start_line": 159,
+      "end_line": 338,
+      "range_bytes": 6445,
+      "range_sha256": "41d5845cfb3b99b48ace83e29928da6bbabf459a2d8b34f61b2f37fc23762782",
+      "id": "b50r002",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r003",
+      "path": "codex-rs/core/src/codex_thread.rs",
+      "git_blob": "017d71c84dc6d880864811b46eb7e095f11563e7",
+      "start_line": 339,
+      "end_line": 503,
+      "range_bytes": 6459,
+      "range_sha256": "6f9d94c476395267150b14b84e898da55e4f27da3d36831d0ae09a7ff87be273",
+      "id": "b50r003",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r004",
+      "path": "codex-rs/core/src/codex_thread.rs",
+      "git_blob": "017d71c84dc6d880864811b46eb7e095f11563e7",
+      "start_line": 504,
+      "end_line": 665,
+      "range_bytes": 6442,
+      "range_sha256": "c8b8b1a1ed0ea2be90e93db2a393399a39f10d3643090a3065b0fb1f57b64030",
+      "id": "b50r004",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r005",
+      "path": "codex-rs/core/src/codex_thread.rs",
+      "git_blob": "017d71c84dc6d880864811b46eb7e095f11563e7",
+      "start_line": 666,
+      "end_line": 830,
+      "range_bytes": 6496,
+      "range_sha256": "35bb2e33b8efc02dd5754a4d3c5b2eb420c93d815c019001a652153902e2d392",
+      "id": "b50r005",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r006",
+      "path": "codex-rs/core/src/codex_thread.rs",
+      "git_blob": "017d71c84dc6d880864811b46eb7e095f11563e7",
+      "start_line": 831,
+      "end_line": 1013,
+      "range_bytes": 6488,
+      "range_sha256": "ef487347bc8cfdf930db6c80e35f82b34104e06bc3b27c12895972c646cfa5a6",
+      "id": "b50r006",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r007",
+      "path": "codex-rs/core/src/codex_thread.rs",
+      "git_blob": "017d71c84dc6d880864811b46eb7e095f11563e7",
+      "start_line": 1014,
+      "end_line": 1187,
+      "range_bytes": 6497,
+      "range_sha256": "e9c4166762053330ca1c95803a4732f3fa0673b5f0776b1d55c17478c21845f9",
+      "id": "b50r007",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r008",
+      "path": "codex-rs/core/src/codex_thread.rs",
+      "git_blob": "017d71c84dc6d880864811b46eb7e095f11563e7",
+      "start_line": 1188,
+      "end_line": 1286,
+      "range_bytes": 3476,
+      "range_sha256": "733cda09ed516877132fdf8aa49dd3e90ab4395b22e74ae8e19b3e2b352d3ff7",
+      "id": "b50r008",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r009",
+      "path": "codex-rs/core/src/codex_delegate.rs",
+      "git_blob": "70c9fda4381bbeb3db0fe4a9bc893412d58e9c8e",
+      "start_line": 1,
+      "end_line": 145,
+      "range_bytes": 6473,
+      "range_sha256": "2897fa561bea3aa20f1570297869269037485e2763aa78d8ea6ba1fdb59335ed",
+      "id": "b50r009",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r010",
+      "path": "codex-rs/core/src/codex_delegate.rs",
+      "git_blob": "70c9fda4381bbeb3db0fe4a9bc893412d58e9c8e",
+      "start_line": 146,
+      "end_line": 335,
+      "range_bytes": 6376,
+      "range_sha256": "a94992b1b2ddd54b9d2ac475829c7bb515133f6c5cab356f50476c38d5985251",
+      "id": "b50r010",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r011",
+      "path": "codex-rs/core/src/codex_delegate.rs",
+      "git_blob": "70c9fda4381bbeb3db0fe4a9bc893412d58e9c8e",
+      "start_line": 336,
+      "end_line": 368,
+      "range_bytes": 844,
+      "range_sha256": "759586e0050f1d2e09187704d5e515cdc7a85dedd07a8bd4e91314d4e9122a07",
+      "id": "b50r011",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r012",
+      "path": "codex-rs/core/src/codex_delegate_tests.rs",
+      "git_blob": "f79ff413fb81d6f3bbf4bcac20063cc0e32b543e",
+      "start_line": 1,
+      "end_line": 188,
+      "range_bytes": 6435,
+      "range_sha256": "23c63f816f8e7f62f77fd560e5571a07b9e0887076c72a86ec3b84f9499e09d8",
+      "id": "b50r012",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r013",
+      "path": "codex-rs/core/src/codex_delegate_tests.rs",
+      "git_blob": "f79ff413fb81d6f3bbf4bcac20063cc0e32b543e",
+      "start_line": 189,
+      "end_line": 309,
+      "range_bytes": 4487,
+      "range_sha256": "f2da3f37c66f16940bfda7a6336d2c6f30eb23dfa0a88f9fc3f745de84b7c71b",
+      "id": "b50r013",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r014",
+      "path": "codex-rs/core/src/compact.rs",
+      "git_blob": "017143a0f62562957802b8f3387374e45fb97e88",
+      "start_line": 1,
+      "end_line": 176,
+      "range_bytes": 6497,
+      "range_sha256": "b7f9411b44e25a1e1637645265100ecd673bbe78a02658aa240061f373c3ffe0",
+      "id": "b50r014",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r015",
+      "path": "codex-rs/core/src/compact.rs",
+      "git_blob": "017143a0f62562957802b8f3387374e45fb97e88",
+      "start_line": 177,
+      "end_line": 351,
+      "range_bytes": 6487,
+      "range_sha256": "d4ee598ca55d7e6058b73383dfff05052414d2517756659d6093dd3469352d9e",
+      "id": "b50r015",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r016",
+      "path": "codex-rs/core/src/compact.rs",
+      "git_blob": "017143a0f62562957802b8f3387374e45fb97e88",
+      "start_line": 352,
+      "end_line": 528,
+      "range_bytes": 6499,
+      "range_sha256": "ebadf513c4ad0f44741f54488fe83d25178df9459a3060470918584eb8d40d08",
+      "id": "b50r016",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r017",
+      "path": "codex-rs/core/src/compact.rs",
+      "git_blob": "017143a0f62562957802b8f3387374e45fb97e88",
+      "start_line": 529,
+      "end_line": 707,
+      "range_bytes": 6498,
+      "range_sha256": "bbbb3c1b5701f7d28fbb100ff4c9fcf26aea8e0e61d2fa95dbe4eccb63d7434a",
+      "id": "b50r017",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b50r018",
+      "path": "codex-rs/core/src/compact.rs",
+      "git_blob": "017143a0f62562957802b8f3387374e45fb97e88",
+      "start_line": 708,
+      "end_line": 819,
+      "range_bytes": 3840,
+      "range_sha256": "756e820305381303794c314c51b155bf9f0a418f1ee8197249df02c42687b046",
+      "id": "b50r018",
+      "evidence_origin": "normal_visible_full_source_display_B50",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    }
+  ],
+  "pending_observations": [
+    {
+      "id": "P50-01",
+      "path": "codex-rs/core/src/codex_delegate.rs",
+      "git_blob": "70c9fda4381bbeb3db0fe4a9bc893412d58e9c8e",
+      "lines": [
+        [
+          197,
+          230
+        ],
+        [
+          278,
+          364
+        ]
+      ],
+      "status": "awaiting_actual_caller_cancellation_ownership_context",
+      "kind": "ordinary_initial_submission_lifecycle",
+      "runtime_reproduction": false
+    }
+  ],
+  "fixed_scope_git": "2e17159356a843be7047369bd19f12b60676b4da",
+  "local_exact": false,
+  "formal_coverage_changed": false
+}

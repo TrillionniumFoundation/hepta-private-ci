@@ -1,0 +1,166 @@
+diff --git a/codex-rs/ext/goal/src/accounting.rs b/codex-rs/ext/goal/src/accounting.rs
+index ea942ea..45275ee 100644
+--- a/codex-rs/ext/goal/src/accounting.rs
++++ b/codex-rs/ext/goal/src/accounting.rs
+@@ -193,6 +193,23 @@
+         inner.budget_limit_reported_goal_id = None;
+     }
+ 
++    /// Clears only accounting state still owned by the supplied goal.
++    pub(crate) fn clear_active_goal_if_matches(&self, expected_goal_id: &str) {
++        let mut inner = self.inner();
++        if let Some(turn_id) = inner.current_turn_id.clone()
++            && let Some(turn) = inner.turns.get_mut(turn_id.as_str())
++            && turn.active_goal_id.as_deref() == Some(expected_goal_id)
++        {
++            turn.active_goal_id = None;
++        }
++        if inner.wall_clock.active_goal_id.as_deref() == Some(expected_goal_id) {
++            inner.wall_clock.clear_active_goal();
++        }
++        if inner.budget_limit_reported_goal_id.as_deref() == Some(expected_goal_id) {
++            inner.budget_limit_reported_goal_id = None;
++        }
++    }
++
+     pub(crate) fn progress_snapshot(&self, turn_id: &str) -> Option<GoalProgressSnapshot> {
+         let inner = self.inner();
+         let turn = inner.turns.get(turn_id)?;
+@@ -240,17 +257,24 @@
+     ) {
+         let clear_active_goal = should_clear_active_goal(status, budget_limited_goal_disposition);
+         let mut inner = self.inner();
+-        if let Some(turn) = inner.turns.get_mut(turn_id) {
++        if let Some(turn) = inner.turns.get_mut(turn_id)
++            && turn.active_goal_id.as_deref() == Some(snapshot.expected_goal_id.as_str())
++        {
+             turn.last_accounted_token_usage = snapshot.current_token_usage.clone();
+             if clear_active_goal {
+                 turn.active_goal_id = None;
+             }
+         }
+-        inner.wall_clock.mark_accounted(snapshot.time_delta_seconds);
+-        if clear_active_goal {
+-            inner.wall_clock.clear_active_goal();
++        if inner.wall_clock.active_goal_id.as_deref() == Some(snapshot.expected_goal_id.as_str()) {
++            inner.wall_clock.mark_accounted(snapshot.time_delta_seconds);
++            if clear_active_goal {
++                inner.wall_clock.clear_active_goal();
++            }
+         }
+-        if status != ThreadGoalStatus::BudgetLimited {
++        if status != ThreadGoalStatus::BudgetLimited
++            && inner.budget_limit_reported_goal_id.as_deref()
++                == Some(snapshot.expected_goal_id.as_str())
++        {
+             inner.budget_limit_reported_goal_id = None;
+         }
+     }
+@@ -271,11 +295,16 @@
+     ) {
+         let clear_active_goal = should_clear_active_goal(status, budget_limited_goal_disposition);
+         let mut inner = self.inner();
+-        inner.wall_clock.mark_accounted(snapshot.time_delta_seconds);
+-        if clear_active_goal {
+-            inner.wall_clock.clear_active_goal();
++        if inner.wall_clock.active_goal_id.as_deref() == Some(snapshot.expected_goal_id.as_str()) {
++            inner.wall_clock.mark_accounted(snapshot.time_delta_seconds);
++            if clear_active_goal {
++                inner.wall_clock.clear_active_goal();
++            }
+         }
+-        if status != ThreadGoalStatus::BudgetLimited {
++        if status != ThreadGoalStatus::BudgetLimited
++            && inner.budget_limit_reported_goal_id.as_deref()
++                == Some(snapshot.expected_goal_id.as_str())
++        {
+             inner.budget_limit_reported_goal_id = None;
+         }
+     }
+diff --git a/codex-rs/ext/goal/src/runtime.rs b/codex-rs/ext/goal/src/runtime.rs
+index 4f6547a..24cdb5f 100644
+--- a/codex-rs/ext/goal/src/runtime.rs
++++ b/codex-rs/ext/goal/src/runtime.rs
+@@ -241,7 +241,9 @@
+         }
+ 
+         self.inner.analytics.cleared(&goal);
+-        self.inner.accounting_state.clear_active_goal();
++        self.inner
++            .accounting_state
++            .clear_active_goal_if_matches(goal.goal_id.as_str());
+         Ok(())
+     }
+ 
+diff --git a/codex-rs/ext/goal/tests/accounting.rs b/codex-rs/ext/goal/tests/accounting.rs
+index d5b601c..9190214 100644
+--- a/codex-rs/ext/goal/tests/accounting.rs
++++ b/codex-rs/ext/goal/tests/accounting.rs
+@@ -68,3 +68,67 @@
+         codex_rollout_budget_units: None,
+     }
+ }
++
++#[test]
++fn previous_goal_receipts_preserve_replacement_token_baseline() {
++    for status in [
++        codex_state::ThreadGoalStatus::Active,
++        codex_state::ThreadGoalStatus::Complete,
++    ] {
++        let state = GoalAccountingState::default();
++        state.start_turn("turn-1", ModeKind::Default, &TokenUsage::default());
++        state.mark_turn_goal_active("turn-1", "previous");
++        assert_eq!(
++            state.record_token_usage("turn-1", &token_usage(10, 0, 0, 0, 10))
++                .map(|delta| delta.turn_delta),
++            Some(10)
++        );
++        let previous = state.progress_snapshot("turn-1").expect("previous usage exists");
++
++        assert_eq!(
++            state.mark_current_turn_goal_active("replacement"),
++            Some("turn-1".to_string())
++        );
++        let current = token_usage(30, 0, 0, 0, 30);
++        assert_eq!(
++            state.record_token_usage("turn-1", &current).map(|delta| delta.turn_delta),
++            Some(20)
++        );
++        state.mark_progress_accounted_for_status(
++            "turn-1",
++            &previous,
++            status,
++            accounting::BudgetLimitedGoalDisposition::ClearActive,
++        );
++
++        let pending = state.progress_snapshot("turn-1").expect("replacement usage remains");
++        assert_eq!(
++            (pending.expected_goal_id, pending.current_token_usage, pending.token_delta),
++            ("replacement".to_string(), current, 20)
++        );
++        assert!(state.turn_is_current_active_goal("turn-1"));
++    }
++}
++
++#[test]
++fn previous_goal_cleanup_preserves_replacement_budget_report() {
++    let state = GoalAccountingState::default();
++    state.mark_idle_goal_active("replacement");
++    assert!(state.mark_budget_limit_reported_if_new("replacement"));
++    let previous = accounting::IdleGoalProgressSnapshot {
++        expected_goal_id: "previous".to_string(),
++        time_delta_seconds: 1,
++    };
++
++    state.mark_idle_progress_accounted_for_status(
++        &previous,
++        codex_state::ThreadGoalStatus::Complete,
++        accounting::BudgetLimitedGoalDisposition::ClearActive,
++    );
++    assert!(!state.mark_budget_limit_reported_if_new("replacement"));
++    state.clear_active_goal_if_matches("previous");
++    assert!(!state.mark_budget_limit_reported_if_new("replacement"));
++
++    state.clear_active_goal_if_matches("replacement");
++    assert!(state.mark_budget_limit_reported_if_new("replacement"));
++}

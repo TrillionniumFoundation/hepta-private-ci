@@ -26,7 +26,7 @@ use crate::error_code::method_not_found;
 pub(crate) struct HeptaEvidenceRequestProcessor {
     enabled: bool,
     state_db: Option<StateDbHandle>,
-    evidence: tokio::sync::OnceCell<Result<Arc<HeptaEvidenceStore>, Arc<str>>>,
+    evidence: tokio::sync::OnceCell<Arc<HeptaEvidenceStore>>,
 }
 
 impl HeptaEvidenceRequestProcessor {
@@ -82,7 +82,7 @@ impl HeptaEvidenceRequestProcessor {
     async fn evidence(&self) -> Result<Arc<HeptaEvidenceStore>, JSONRPCErrorError> {
         let evidence = self
             .evidence
-            .get_or_init(|| async {
+            .get_or_try_init(|| async {
                 match self.state_db.as_ref() {
                     Some(state_db) => {
                         { HeptaEvidenceStore::open_existing_read_only(state_db.sqlite()) }
@@ -94,7 +94,7 @@ impl HeptaEvidenceRequestProcessor {
                 }
             })
             .await;
-        evidence.clone().map_err(|detail| {
+        evidence.map(Arc::clone).map_err(|detail| {
             tracing::error!(%detail, "Hepta evidence store failed to open");
             internal_error("Hepta evidence store is unavailable")
         })
@@ -190,6 +190,10 @@ fn summary_response(summary: EvidenceSummary) -> HeptaEvidenceSummaryReadRespons
         },
     }
 }
+
+#[cfg(test)]
+#[path = "hepta_evidence_processor_recovery_tests.rs"]
+mod recovery_tests;
 
 #[cfg(test)]
 mod tests {

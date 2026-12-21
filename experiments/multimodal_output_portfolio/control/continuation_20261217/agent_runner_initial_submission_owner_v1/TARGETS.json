@@ -1,0 +1,115 @@
+{
+  "schema": "agent-runner-initial-submission-owner-targets-v1",
+  "fixed_source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "compatible_observed_main": "7e6060e2290d126527565933ba74a50836990ed0",
+  "targets": [
+    {
+      "repo_path": "codex-rs/Cargo.lock",
+      "kind": "modify",
+      "preimage": {
+        "bytes": 419825,
+        "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+        "git_blob": "f6e76802cbc4c30923a7324a28086d9860588155"
+      },
+      "postimage": {
+        "bytes": 419861,
+        "sha256": "022e841e642fe2f7bad4370faf6e807f3b450483933d8d20de435ee6943ad1c6",
+        "git_blob": "211e456ac74320db8b05e60ec641168adcccd919"
+      },
+      "preimage_payload": "preimages/codex-rs/Cargo.lock",
+      "postimage_payload": "proposed/codex-rs/Cargo.lock",
+      "mode": "100644",
+      "current_ref": "7e6060e2290d126527565933ba74a50836990ed0",
+      "current_preimage_verified": true,
+      "current_new_path_absence_verified": false,
+      "inherited_tree_changed_paths_exclude_target": true
+    },
+    {
+      "repo_path": "codex-rs/ext/agent/Cargo.toml",
+      "kind": "modify",
+      "preimage": {
+        "bytes": 520,
+        "sha256": "684fe7c7a41900dd8c394b6cee6d1fcfd206a44c661811f356c846dcc07d51db",
+        "git_blob": "6c3f10a43319a122e2da129e31ba34aa4f1df49a"
+      },
+      "postimage": {
+        "bytes": 665,
+        "sha256": "25af67dc2fb040c1fec059ea7059d7dc5792c01e783e20ec8193c692bf6d0a97",
+        "git_blob": "53fdefa54e4e15d14c69e6ef6ab9f5b57db8ba6e"
+      },
+      "preimage_payload": "preimages/codex-rs/ext/agent/Cargo.toml",
+      "postimage_payload": "proposed/codex-rs/ext/agent/Cargo.toml",
+      "mode": "100644",
+      "current_ref": "7e6060e2290d126527565933ba74a50836990ed0",
+      "current_preimage_verified": true,
+      "current_new_path_absence_verified": false,
+      "inherited_tree_changed_paths_exclude_target": true
+    },
+    {
+      "repo_path": "codex-rs/ext/agent/src/initial_submission_tests.rs",
+      "kind": "new",
+      "preimage": null,
+      "postimage": {
+        "bytes": 2694,
+        "sha256": "02a3181a7c0148b3c370ea65307ddc7fcb1a21fd85be28451f6384767a4fabf9",
+        "git_blob": "673bf94498717a3a25a15fda1d964212d734a2d5"
+      },
+      "preimage_payload": null,
+      "postimage_payload": "proposed/codex-rs/ext/agent/src/initial_submission_tests.rs",
+      "mode": "100644",
+      "current_ref": "7e6060e2290d126527565933ba74a50836990ed0",
+      "current_preimage_verified": false,
+      "current_new_path_absence_verified": true,
+      "inherited_tree_changed_paths_exclude_target": true
+    },
+    {
+      "repo_path": "codex-rs/ext/agent/src/lib.rs",
+      "kind": "modify",
+      "preimage": {
+        "bytes": 3027,
+        "sha256": "85a3fc028b0f82994bef7294d7af24562a1200eb23db7bd844e61d1521b685b5",
+        "git_blob": "bcd8fbb69ec5126ead8e663e95b9f2ce66e97da8"
+      },
+      "postimage": {
+        "bytes": 5417,
+        "sha256": "ead320e267b1bdd997b1e4ca52bd230e915fe35e9d4a42605207f628cf5898d6",
+        "git_blob": "a164670f165994a97206a3d8dfb10ccb1027ea8b"
+      },
+      "preimage_payload": "preimages/codex-rs/ext/agent/src/lib.rs",
+      "postimage_payload": "proposed/codex-rs/ext/agent/src/lib.rs",
+      "mode": "100644",
+      "current_ref": "7e6060e2290d126527565933ba74a50836990ed0",
+      "current_preimage_verified": true,
+      "current_new_path_absence_verified": false,
+      "inherited_tree_changed_paths_exclude_target": true
+    },
+    {
+      "repo_path": "codex-rs/ext/agent/tests/agent_lifecycle_tests.rs",
+      "kind": "new",
+      "preimage": null,
+      "postimage": {
+        "bytes": 8741,
+        "sha256": "2a2b724830b5c9e9bf97ffdb6c917685d9680ea9749eaff6d4894ea61dcb5edb",
+        "git_blob": "8f033a9910c4c2e6ceea1793b8d24fa5c36b6bcb"
+      },
+      "preimage_payload": null,
+      "postimage_payload": "proposed/codex-rs/ext/agent/tests/agent_lifecycle_tests.rs",
+      "mode": "100644",
+      "current_ref": "7e6060e2290d126527565933ba74a50836990ed0",
+      "current_preimage_verified": false,
+      "current_new_path_absence_verified": true,
+      "inherited_tree_changed_paths_exclude_target": true
+    }
+  ],
+  "source_status": "static proposal; none applied or compiled by this agent",
+  "generated_bazel_lock_required": true,
+  "module_bazel_lock_catalog_identity": {
+    "path": "MODULE.bazel.lock",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f936f3864e540dd8e6b80fe80274bfd77b31a08a",
+    "size": 1750757
+  },
+  "module_bazel_lock_postimage": null,
+  "module_bazel_lock_reason": "ROOT must run original root just bazel-lock-update and include the normally generated result; no synthetic lock generated here."
+}

@@ -1,0 +1,72 @@
+# B50 固定树完整源码审阅：线程、队列、记忆与实际反馈消费者
+
+## 交付结论
+
+固定 `9b849ab60cb26677831b3fcac409317093e9585e`（tree `87bc796d1993c52fb13ebd1a45edd7b0cc446af2`）的本批50件、763771字节、21252行已经逐段完整阅读。实际151次显示中146段完整、5段截断零信用；替代段均以新ID完整显示，最终每文件1..EOF仅计一次。38件按实现、12件按测试/测试支持记录。全部原文件正常Git完整取回并核字节，原源码未改，项目/测试/H/科学执行均为零。
+
+正式ROOT接受仍是B36固定1793、DD25快照1795。B49前置2443是作者候选，加入本批后候选2493/2493；这不是ROOT正式接受。固定全仓12636文件仍余10143未完成候选全读；Hepta前缀仍余172。本批不增Hepta前缀覆盖，也不解决继承的25个原分类合同未决路径。当前main的7e606身份来自ROOT先前正常ref观察，本代理没有把固定覆盖自动迁移到它。
+
+本批找到三项普通功能正确性缺口，给出最小修复和正常回归需求，但没有运行旧故障或生成攻击流程。另外为已发现F49-01证明了一个准确的现有受控等待入口，可直接用于下一项真实integration回归源码。
+
+## 与最初研究目标的关系
+
+当前研究小模型已存在每叶四输出、joint mean/min以及至多两次修订。B50没有推翻该事实。这里的审阅集中在真实产品消费者：哪些状态确实输入模型请求、哪些只是日志/展示/远端调用，以及它们是否已与递归NDU、数值weights、Hepta cell接上。完整映射见GOAL_INTERFACE_BOUNDARY_ZH.md。
+
+- `core/src/codex_thread.rs`（017d71c84dc6d880864811b46eb7e095f11563e7）是真正Session facade，有普通、exact、persisted admission与事件消费。配置snapshot里的model/provider名称不能替代tensor checkpoint loader。
+- `ext/queue/src/service.rs`（55a7636525b629027396f1e53e66e9f6095ba428）1307–1345会把实际本地图片、声音转成稳定data URL，随后由既有Core提交路径消费。3114行queue integration源含合法媒体快照和exact admission回归；本次未执行。
+- `core/src/compact_remote_v2.rs`（476439f7ab55b446ca3755d98691b7ec898ec44f）与attempt模块在压缩请求中保留输入媒体与每项metadata，使用provider模型做上下文压缩。它不是本地四模态encoder联合训练，也不是NDU portfolio solver。
+- `app-server/src/in_process.rs`（4efbf17c895ca6411d720d97ad9e41cc12f0f01f）474–495的这个嵌入式构造明确传入HeptaExtensionBindings::absent()。范围仅此构造，不能推论所有host/stdio/websocket入口均无Hepta绑定。
+- `turn_cost_worker.rs`（08c9b82bf0f5229de1b487d83d2982132e32a329）是后台账单遥测；`request_processors/feedback_processor.rs`（8de82abdb0b781fef1af88a51488381f816ea6ea）是实际诊断上传。二者未把质量/风险/资源成本变成研究递归效用的训练输入。
+- `ext/memories`是文件笔记、substring search与工具结果；`token_usage_replay.rs`是连接局部历史token统计。都不能因名称memory/replay被当作学习权重冷恢复。
+
+这些接口提供实现接入点，但“有可复用接口”和“已经有统一数学与执行合同”是两种不同证据。NDU/HIA集成仍需要固定状态含义、模态codec/质量、budget/stop/jump语义、正向/伴随/更新与冷加载合同，而不能仅加一个同名字段。
+
+## F50-01：首次笔记共享目录的正常并发初始化
+
+原 `ext/memories/src/local/ad_hoc_note.rs`（3410f6e176b1d5315a7bfda64a885e31cbd9be7a）42–82中，ensure_directory在metadata缺失后直接create_dir?。正常两个调用为同一codex_home写两个不同有效文件名，都观察到父目录缺失时，其中一个先创建，另一个的AlreadyExists会在既有metadata复核之前返回。local.rs（f4b6cbf1c4cbabf617fb9e5ac58b50a3b937af48）与tools/ad_hoc_note.rs（0ce9cade6767dec9efaa1e8dc02c91004fa800d3）连到真实tool注册；tools/mod.rs（768f2788666cf2d32bfef8e5636f11fa39947517）把Io映射为Fatal。
+
+最小修复只将create_dir的AlreadyExists送入原有metadata重新验证。仍拒绝非目录/链接；最终笔记仍create_new，禁止同名覆盖；其他Io原样传播。普通回归应覆盖共享目录下不同文件名首次初始化、已存在目录、同名笔记仍拒绝、非目录仍原typed错误。无需改访问控制或新增公共API。这里是源码推导，未实际并发复现。
+
+## F50-02：InProcess shutdown有一段不在既有期限内
+
+in_process.rs333–356先await client_tx.send(Shutdown)，之后才启动35秒ACK期限和5秒runtime join期限。consuming self仍保有event_rx。运行时在715–741对必达事件await有界event_tx.send；在这个内部await期间不能继续接收client控制队列。
+
+因此正常事件消费者停止drain而请求shutdown时，若事件和控制队列均还有未处理项，关停的第一段send等待没有被这两个timeout覆盖。这个结论限定于内存通道生命周期，不是网络利用，也不声称历史实际测试因此失败。
+
+建议让consuming shutdown明确结束事件接收责任，并把控制提交纳入原有限预算，同时保留runtime及子任务真实清理责任。实现前仍需核对上层app-server-client owner的合同；不能仅改成abort就声称已终态。原34秒analytics正常完成测试以及原deadline/retry必须保留。新增回归用普通受控in-memory channel等待，不需外部网络。
+
+## F50-03：旧status guard释放可影响新/已关闭视图
+
+thread_status.rs（4f0a83e7056b987b52ae372a49ade989a5c527e6）25–57的guard Drop独立spawn release。shutdown/clear在164–190重置状态，但guard没有代身份。release262–281调用同一个update_runtime；350–367的entry().or_default与无条件is_loaded=true可能重建已删除视图，或让已关闭thread回到Idle。旧guard也可能递减后来turn的pending计数。
+
+实际消费者已核：bespoke_event_handling.rs（e15d859cce6288c5c27986d65e37bf20364b299c）589–616把guard移入普通异步response任务；1956–1975等待response及listener处理后drop；1251–1255处理ShutdownComplete，1370–1379移除已无runtime的watch。即使drop调用在shutdown之前，Drop所spawn的release仍未被join，晚获取state锁的顺序没有代身份保护。
+
+范围是状态展示/计数正确性，不是授予权限。最小方向：guard捕获watch/turn代身份；关闭/清空/重建责任推进代；release只更新已有匹配代的entry，不创建、不把loaded设true。正常回归包括旧guard晚释放后保持NotLoaded、重开新turn不受旧guard减计数、当前guard仍正确释放。没有运行生命周期故障或变更任何权限。
+
+## F49-01：准确可用的既有回归等待窗口
+
+单独补充F49_FIRST_SUBMISSION_FIXTURE_ZH.md已正常Git封存27414e4ff717b66f9c6f2469a0cf5eb8f76a0951。
+
+AgentRunner先收到NewThread，之后发起普通TurnInput；SessionIo等待reply；handlers只在turn_input::handle结束后回复；StartIfIdle await start_task_with_recovery_owned；其在最终attach之前await on_turn_start。原Core turn_input_tests.rs1056–1136已有BlockingStartContributor及Notify；TestCodexBuilder::with_extensions是真实现有入口，ThreadManager把同一registry传给child Session。
+
+因此可在NewThread已交付、first-submit尚未返回处取消调用方，release受控gate后检查修复owner是否真正shutdown并按Arc身份移除child，parent保持可用。测试不可自行shutdown child替修复履责；不能用idle/persistence/pre-delivery窗口代替。integration crate当前lib.test=false，需要真正integration目标；若直接使用extension-api类型，显式dev-dependency及Cargo/Bazel锁定变化都必须列清。ROOT已经指派后继静态修复包，本批本身未包含生产postimage。
+
+## 非结论与保留观察
+
+P50-01 codex_delegate早退后的责任仍需完整实际caller取消链；未将它升为确认缺陷或称永久泄漏。SessionIo拥有submission sender和共享shutdown观察，不能只读一个?就推定全部责任丢失。
+
+文件search的零max_results已在tool层钳制至1，不计生产零分页缺陷。所有原pending观察和后来resolution分别保存，未重写历史。成本遥测try_send/Running条目策略是best-effort边界，本报告没有负载运行或把其丢包当实测事实。
+
+## 证据与阅读保全
+
+SOURCE_IDENTITY_MANIFEST记录50原文件精确pins；SOURCE_READ_NOTES逐文件完整语义；COMPLETE_READ_LEDGER保留151次真实显示；RANGE_PLAN.final覆盖所有原段和替代段。拒绝b50r029/030由147/148替代；b50r125/126/127由149/150/151替代。两个DISPLAY_RECOVERY原件及六次阅读快照都保留。没有把截断文本补成伪造原回执。
+
+14个跨批原件仅供有限上下文或搜索；CROSS_BATCH_CONTEXT_READS记录27个完整可见范围。即使其中短文件完整可见，也额外全文件覆盖0；只有本批固定50路径加信用。2个只取回供搜索而未显示的context文件仍明确无阅读信用。
+
+snapshot05/06的raw pin line_count字段因把数值lines当数组访问而被JSON省略；原件不改。最终manifest和notes保留准确数值21252行，metadata验证按实际字段核验，不推造一个原先不存在字段。
+
+所有文档Git-only/local_exact=false。正常blob存在不等于分支已提交，ROOT唯一负责正式接收和发布。作者metadata验证只处理字符串/JSON/普通文件完整性，不执行任何项目源码。其实际次数与结果将在DELIVERY/VERIFICATION_STATUS列明，不计科学/项目测试。
+
+## 后续固定范围
+
+NEXT_SCOPE_PLAN已固定50个未完成全读路径、623554字节，优先app-server-client真实关停owner、AgentRunner/core-test-support、multi-agent普通消费者与context/world-state。已读有限上下文不被提前当作下一批完整覆盖。ROOT要求先完成F49-01生产候选与正常回归静态包，再继续该队列。

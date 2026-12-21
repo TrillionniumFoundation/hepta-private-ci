@@ -428,26 +428,23 @@ where
 
         vec![
             Arc::new(GoalToolExecutor::get(
-                runtime.thread_id(),
+                Arc::clone(&runtime),
                 Arc::clone(&self.state_dbs),
-                runtime.accounting_state(),
                 self.analytics.clone(),
                 self.event_emitter.clone(),
                 self.metrics.clone(),
             )),
             Arc::new(GoalToolExecutor::create(
-                runtime.thread_id(),
+                Arc::clone(&runtime),
                 Arc::clone(&self.state_dbs),
-                runtime.accounting_state(),
                 self.analytics.clone(),
                 self.event_emitter.clone(),
                 self.metrics.clone(),
                 max_goal_token_budget,
             )),
             Arc::new(GoalToolExecutor::update(
-                runtime.thread_id(),
+                Arc::clone(&runtime),
                 Arc::clone(&self.state_dbs),
-                runtime.accounting_state(),
                 self.analytics.clone(),
                 self.event_emitter.clone(),
                 self.metrics.clone(),

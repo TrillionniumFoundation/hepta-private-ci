@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.goal-version-serialization.native-gate-plan.v1",
+  "status": "NOT_EXECUTED_STATIC_PLAN",
+  "dispatcher": "ROOT only",
+  "independent_peer_status": "P has exact immutable sources; a separate eventual peer is not prefilled as passed.",
+  "apply": {
+    "source_manifest": {
+      "bytes": 8649,
+      "sha256": "21afdcf12eb6f91df8ed4fe6e929996480a56fcf8d13257b4dfa57afe712210e",
+      "git_blob": "16ac2555370d31419ec226e649aab85d18244b74"
+    },
+    "ordered_patches": [
+      {
+        "name": "01_state_returning.patch",
+        "keys": [
+          "state_goals"
+        ],
+        "purpose": "Each persistent update returns the exact row written.",
+        "pin": {
+          "bytes": 4711,
+          "sha256": "71e890b1172c1cec76104cf2fcd21a3ba56be924d8b18c7e1dc3d1bbb4e6746d",
+          "git_blob": "6db3d034ff4a6f7b2560693e01516155ffddc9e0"
+        },
+        "added_lines": 59,
+        "removed_lines": 17
+      },
+      {
+        "name": "02_accounting_ownership.patch",
+        "keys": [
+          "accounting",
+          "runtime",
+          "accounting_tests"
+        ],
+        "purpose": "Old accounting and clear receipts only alter state they still own.",
+        "pin": {
+          "bytes": 6738,
+          "sha256": "ac9bdb5d79db9b1ffd52c49214111b7abec6aaf5cf5c10e7f7b36ea890706d87",
+          "git_blob": "b4566a21bda0bf5ce6a1d6530b6c2d91b170e961"
+        },
+        "added_lines": 105,
+        "removed_lines": 10
+      },
+      {
+        "name": "03_tool_goal_version.patch",
+        "keys": [
+          "tool",
+          "extension",
+          "backend_tests",
+          "version_tests"
+        ],
+        "purpose": "Tool operations share the GoalService permit and preserve one target ID through accounting, persistence, reply and events.",
+        "pin": {
+          "bytes": 21242,
+          "sha256": "1272a33105d0d466eee1e3a18e88673ce4b29ecf211eb06559075014ecb04c6f",
+          "git_blob": "b352f94362ce31d3232c0ef17a26f870d268979f"
+        },
+        "added_lines": 309,
+        "removed_lines": 51
+      }
+    ],
+    "combined_patch": {
+      "bytes": 32691,
+      "sha256": "7bc73dae2183340d70a1619f58f62278a266b6ee7c3834c42bda2d801f4c656b",
+      "git_blob": "269badee678582a5a1eae074b12dfadc410ca567"
+    },
+    "required": "Compare all exact preimages against chosen isolated checkout, preserve other edits and current running worktrees, apply exact hunks; no force whole-file replacement of changed files."
+  },
+  "cwd": "codex-rs",
+  "commands": [
+    "just fmt",
+    "just fix -p codex-state",
+    "just fix -p codex-goal-extension",
+    "just test -p codex-state",
+    "just test -p codex-goal-extension"
+  ],
+  "command_scope": "Existing root AGENTS recipes, with repository test configuration, retries, thread limits, timeout and skip policy unchanged. ROOT schedules after its current gate; this file executes nothing.",
+  "compilation_wiring": {
+    "cargo": "Existing goal_extension_backend integration target explicitly includes new nested module; accounting.rs remains existing integration target.",
+    "bazel": "defs.bzl 557 and 612-613/653-654 include tests/*.rs targets and tests/** compile_data; goal/BUILD.bazel already exposes src/accounting.rs. No new BUILD/dependency/feature changes."
+  },
+  "new_regressions": [
+    {
+      "name": "zero_progress_update_returns_and_emits_the_same_goal",
+      "scope": "Real installed GoalToolExecutor without a turn/accounting snapshot; persistent goal ID, zero usage, complete response and full event agree."
+    },
+    {
+      "name": "terminal_tool_update_keeps_the_accounted_goal_and_budget_status",
+      "scope": "Real SQLite/extension, usage23 and budget20; terminal blocked request preserves BudgetLimited and row/response/events/turn stop agree."
+    },
+    {
+      "name": "clear_then_new_goal_keeps_old_receipts_bound_to_the_old_goal",
+      "scope": "Normal public clear/new lifecycle, prior-ID persistent update/usage are ignored, completed old clear effect does not detach replacement accounting; new real usage event belongs to replacement."
+    },
+    {
+      "name": "previous_goal_receipts_preserve_replacement_token_baseline",
+      "scope": "Real accounting component with old positive usage snapshot and subsequent replacement; Active/Complete old receipts cannot reset replacement baseline or active owner."
+    },
+    {
+      "name": "previous_goal_cleanup_preserves_replacement_budget_report",
+      "scope": "Typed prior idle receipt and clear vs replacement budget-report owner. No elapsed-clock measurement claim."
+    }
+  ],
+  "preserve": [
+    "All prior test bodies and assertions byte-preserved except three module declaration lines added.",
+    "No permission/owner/fence/sandbox policy, status admission, budget limit, timeout/retry/skip relaxation.",
+    "All actual failures, stdout/stderr, source/format postimages and terminal identity must be retained; no static metadata result promoted to Rust pass."
+  ],
+  "not_proven": [
+    "Compilation, rustfmt/clippy output, native tests and measured runtime remain pending.",
+    "No global durable outbox or DB/event cancellation atomicity.",
+    "No general stale apply_external_goal_set ordering fix; no full objective-revision CAS."
+  ]
+}

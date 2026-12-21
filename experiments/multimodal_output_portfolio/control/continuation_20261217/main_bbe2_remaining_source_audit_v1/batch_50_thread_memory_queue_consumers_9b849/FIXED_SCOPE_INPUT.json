@@ -1,0 +1,277 @@
+{
+  "schema": "hepta-next-full-source-scope-batch50-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "status": "Fixed uncredited ordinary source only; no semantic credit until complete visible reading",
+  "previous_paths_after_batch49_candidate": 2443,
+  "previous_paths_formally_root_accepted": 1793,
+  "file_count": 50,
+  "total_bytes": 763771,
+  "priorities": [
+    "Core thread/delegate and actual model-context compaction consumers; distinguish session memory from numeric checkpoint",
+    "Goal and durable user-input queue complete normal fixtures and service consumers",
+    "Local/hosted memories plus app-server thread state, real cost accounting and feedback upload; determine actual data flow without calling services"
+  ],
+  "files": [
+    {
+      "path": "codex-rs/core/src/codex_thread.rs",
+      "bytes": 48775,
+      "git_blob": "017d71c84dc6d880864811b46eb7e095f11563e7"
+    },
+    {
+      "path": "codex-rs/core/src/codex_delegate.rs",
+      "bytes": 13693,
+      "git_blob": "70c9fda4381bbeb3db0fe4a9bc893412d58e9c8e"
+    },
+    {
+      "path": "codex-rs/core/src/codex_delegate_tests.rs",
+      "bytes": 10922,
+      "git_blob": "f79ff413fb81d6f3bbf4bcac20063cc0e32b543e"
+    },
+    {
+      "path": "codex-rs/core/src/compact.rs",
+      "bytes": 29821,
+      "git_blob": "017143a0f62562957802b8f3387374e45fb97e88"
+    },
+    {
+      "path": "codex-rs/core/src/compact_remote.rs",
+      "bytes": 20444,
+      "git_blob": "eb686725c967bde2fb517699fead09b53c00e96a"
+    },
+    {
+      "path": "codex-rs/core/src/compact_remote_request.rs",
+      "bytes": 4370,
+      "git_blob": "ca1d7cd8ee0792fe2adcbb172c748b1255a56c1e"
+    },
+    {
+      "path": "codex-rs/core/src/compact_remote_v2.rs",
+      "bytes": 44644,
+      "git_blob": "476439f7ab55b446ca3755d98691b7ec898ec44f"
+    },
+    {
+      "path": "codex-rs/core/src/compact_remote_v2_attempt.rs",
+      "bytes": 5291,
+      "git_blob": "6b567801b189a2292180a44550a3328a168bc3c2"
+    },
+    {
+      "path": "codex-rs/core/src/compact_token_budget.rs",
+      "bytes": 4004,
+      "git_blob": "2abb6b0b24cbbc8d49da34c2ea676f1e0f24d7c3"
+    },
+    {
+      "path": "codex-rs/core/src/compact_tests.rs",
+      "bytes": 26313,
+      "git_blob": "44cfad1995696e8d2a7cf75fab6fe822b0b9ef07"
+    },
+    {
+      "path": "codex-rs/core/src/compact_remote_metadata_tests.rs",
+      "bytes": 876,
+      "git_blob": "c1dde7d9d67c56b070e28448485c4afe392f849b"
+    },
+    {
+      "path": "codex-rs/ext/goal/tests/accounting.rs",
+      "bytes": 1918,
+      "git_blob": "d5b601c997ced8bd3ca2a6f2a1ce5353b06dc751"
+    },
+    {
+      "path": "codex-rs/ext/goal/tests/goal_extension_backend.rs",
+      "bytes": 52338,
+      "git_blob": "5703f0e397e8984c26e2bfbef3a4224896dc7086"
+    },
+    {
+      "path": "codex-rs/ext/goal/tests/idle_continuation.rs",
+      "bytes": 17425,
+      "git_blob": "6a6790be0f2f88b845d1f1aabd25955ce4c8dbed"
+    },
+    {
+      "path": "codex-rs/ext/queue/src/idle_dispatch.rs",
+      "bytes": 5084,
+      "git_blob": "1c02a899604e7bf0ec1f185fcf528940ffef93b6"
+    },
+    {
+      "path": "codex-rs/ext/queue/src/lib.rs",
+      "bytes": 755,
+      "git_blob": "843e2d436eced2931ac9f6be584530b7d187c306"
+    },
+    {
+      "path": "codex-rs/ext/queue/src/service.rs",
+      "bytes": 81745,
+      "git_blob": "55a7636525b629027396f1e53e66e9f6095ba428"
+    },
+    {
+      "path": "codex-rs/ext/queue/tests/queue_service.rs",
+      "bytes": 112770,
+      "git_blob": "b240797319b11a858614656b20f8b80bc58d0330"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/backend.rs",
+      "bytes": 5629,
+      "git_blob": "acac8ebad8543485a50bdad67bc5d1bef45f1294"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/extension.rs",
+      "bytes": 4293,
+      "git_blob": "0904604079d29e170e152fae2c062cd4178d7a0b"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/lib.rs",
+      "bytes": 784,
+      "git_blob": "25120c7a3aeb1b8d10fe0b5c9727a65bbe0072fe"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/local.rs",
+      "bytes": 4041,
+      "git_blob": "f4b6cbf1c4cbabf617fb9e5ac58b50a3b937af48"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/local/ad_hoc_note.rs",
+      "bytes": 4739,
+      "git_blob": "3410f6e176b1d5315a7bfda64a885e31cbd9be7a"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/local/list.rs",
+      "bytes": 2706,
+      "git_blob": "f5b1acabcbc13e47dc725b8b84f26aa560570be1"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/local/path.rs",
+      "bytes": 2076,
+      "git_blob": "9766d2b64c350383371d6ec180bbc847388c7170"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/local/read.rs",
+      "bytes": 2827,
+      "git_blob": "d2e22bd1a813e1925361400d00d14404479bd815"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/local/search.rs",
+      "bytes": 11011,
+      "git_blob": "2a539aa7dc96950aa2ec18a9330302285c9efec6"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/metrics.rs",
+      "bytes": 1931,
+      "git_blob": "443156b724805fd6467f89ece29e300d652eee8f"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/prompts.rs",
+      "bytes": 1860,
+      "git_blob": "6546206b1cf605a698d2da99e9af55c9e45d3de6"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/prompts_tests.rs",
+      "bytes": 1103,
+      "git_blob": "b4a8cef1340c4c7f36db0c67e9258cf7c2542fe9"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/schema.rs",
+      "bytes": 1293,
+      "git_blob": "977cd5679a805fe8c3b9ec2585120a16769eb295"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/tests.rs",
+      "bytes": 19884,
+      "git_blob": "de581de6e4b2d3e5f1941e5558b4981bf7a91e9b"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/tools/ad_hoc_note.rs",
+      "bytes": 2822,
+      "git_blob": "0ce9cade6767dec9efaa1e8dc02c91004fa800d3"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/tools/list.rs",
+      "bytes": 2793,
+      "git_blob": "b7b9ad0586282f620379470b34f5ecc22548bd30"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/tools/mod.rs",
+      "bytes": 3823,
+      "git_blob": "768f2788666cf2d32bfef8e5636f11fa39947517"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/tools/read.rs",
+      "bytes": 2735,
+      "git_blob": "6625cdaf8bdd9c5630ca88250c437415e7a9d76d"
+    },
+    {
+      "path": "codex-rs/ext/memories/src/tools/search.rs",
+      "bytes": 3525,
+      "git_blob": "928c98b475d98d9ff29274db20ec0966101c0956"
+    },
+    {
+      "path": "codex-rs/app-server/src/in_process.rs",
+      "bytes": 47869,
+      "git_blob": "4efbf17c895ca6411d720d97ad9e41cc12f0f01f"
+    },
+    {
+      "path": "codex-rs/app-server/src/thread_state.rs",
+      "bytes": 22695,
+      "git_blob": "3795638cdd36d377afcbf4d7026d15d77dbf64ca"
+    },
+    {
+      "path": "codex-rs/app-server/src/thread_status.rs",
+      "bytes": 28222,
+      "git_blob": "4f0a83e7056b987b52ae372a49ade989a5c527e6"
+    },
+    {
+      "path": "codex-rs/app-server/src/turn_cost_worker.rs",
+      "bytes": 17494,
+      "git_blob": "08c9b82bf0f5229de1b487d83d2982132e32a329"
+    },
+    {
+      "path": "codex-rs/app-server/src/turn_cost_worker_tests.rs",
+      "bytes": 14060,
+      "git_blob": "2fa57fbd608427a95e2ae617c58ff28843f16c92"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/feedback_processor.rs",
+      "bytes": 31694,
+      "git_blob": "8de82abdb0b781fef1af88a51488381f816ea6ea"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/feedback_doctor_report.rs",
+      "bytes": 8852,
+      "git_blob": "9350357e57eb1087b84e848e6234617b3ef4f3de"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/token_usage_replay.rs",
+      "bytes": 7244,
+      "git_blob": "e9b8c13adfaf56c2c14fd3ed420c03b83f566f00"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_summary.rs",
+      "bytes": 9182,
+      "git_blob": "66543eec98185188ea5d5d7a34708e1d48fd59d8"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_summary_tests.rs",
+      "bytes": 2101,
+      "git_blob": "cca4b5e5375c9f737cce8f7fbcfc29bb8bd3a81e"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_enrichment.rs",
+      "bytes": 2927,
+      "git_blob": "30e3fb377e2cfb0ba9bdc42ea2e0dd53462ffbfe"
+    },
+    {
+      "path": "codex-rs/app-server/src/server_request_error.rs",
+      "bytes": 1307,
+      "git_blob": "524b50e44b5a6985490da525b75a58cb6adce866"
+    },
+    {
+      "path": "codex-rs/ext/history-notes/tests/history_notes_extension.rs",
+      "bytes": 9061,
+      "git_blob": "fae9e50f6aecebba5ae30032c69b7a2d8632b4b2"
+    }
+  ],
+  "whole_file_semantic_credit_awarded": false,
+  "execution_forbidden": [
+    "project",
+    "tests",
+    "science",
+    "H",
+    "native",
+    "Git tree/commit/ref"
+  ],
+  "cryptanalysis_or_exploitation": "excluded; ordinary functional and defensive review only"
+}

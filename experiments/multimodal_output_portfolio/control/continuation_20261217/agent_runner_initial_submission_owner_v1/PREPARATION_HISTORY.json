@@ -1,0 +1,27 @@
+{
+  "schema": "agent-runner-static-preparation-history-v1",
+  "history": [
+    {
+      "event": "read_display_rejected",
+      "source": "last pre-compaction combined public-function/context display",
+      "reason": "tool returned Output exceeded the available model context and was truncated; no displayed-body credit; no source coverage credit",
+      "recovery": "fresh bounded reads under new F49 identity"
+    },
+    {
+      "event": "unfrozen_draft_correction",
+      "file": "codex-rs/ext/agent/Cargo.toml",
+      "reason": "unanchored test = false replacement matched the suffix in doctest; visible complete draft showed doctest true/test false. Corrected before any Git freeze; doctest remains false and exact test key becomes true."
+    },
+    {
+      "event": "dispatch_aborted_before_execution",
+      "description": "Two read/document preparations returned aborted before dispatch after inbound task messages. No project execution; completed immutable source objects unchanged. Contract text was subsequently prepared under the same fresh names."
+    }
+  ],
+  "local_files_written": false,
+  "local_exact": false,
+  "project_tests_run": 0,
+  "project_source_evaluation": 0,
+  "H_calls": 0,
+  "refs_written": 0,
+  "T_F49_02_independent_peer_completed": false
+}

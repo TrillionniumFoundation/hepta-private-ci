@@ -1,0 +1,51 @@
+{
+  "schema": "agent-runner-cargo-package-delta-v1",
+  "start_offset": 45969,
+  "end_offset": 46148,
+  "before": "[[package]]\nname = \"codex-agent-extension\"\nversion = \"0.0.0\"\ndependencies = [\n \"anyhow\",\n \"codex-core\",\n \"codex-protocol\",\n \"core_test_support\",\n \"pretty_assertions\",\n \"tokio\",\n]\n",
+  "after": "[[package]]\nname = \"codex-agent-extension\"\nversion = \"0.0.0\"\ndependencies = [\n \"anyhow\",\n \"codex-core\",\n \"codex-extension-api\",\n \"codex-protocol\",\n \"core_test_support\",\n \"pretty_assertions\",\n \"tokio\",\n \"tracing\",\n]\n",
+  "no_package_version_or_checksum_changes": true,
+  "generated_by": "literal package-block editing only; no Cargo execution",
+  "existing_packages": [
+    {
+      "name": "codex-extension-api",
+      "version": "0.0.0",
+      "source": "workspace",
+      "checksum": null
+    },
+    {
+      "name": "tokio",
+      "version": "1.53.3",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "ce3335fa71841cda333a58d7615b03901380ecf09d59b3296d21f8bbac0dde4e"
+    },
+    {
+      "name": "tracing",
+      "version": "0.1.44",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100"
+    }
+  ],
+  "normal_execution": false,
+  "production_tokio_features": [
+    "rt",
+    "time"
+  ],
+  "dev_tokio_features": [
+    "macros",
+    "rt-multi-thread",
+    "sync",
+    "time"
+  ],
+  "cargo_library_test_target": {
+    "before": false,
+    "after": true,
+    "doctest_before": false,
+    "doctest_after": false
+  },
+  "new_resolved_external_package_versions": [],
+  "new_lock_dependency_names": [
+    "codex-extension-api",
+    "tracing"
+  ]
+}

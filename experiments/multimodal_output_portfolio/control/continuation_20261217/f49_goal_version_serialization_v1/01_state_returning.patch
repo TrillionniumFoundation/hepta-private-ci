@@ -1,0 +1,172 @@
+diff --git a/codex-rs/state/src/runtime/goals.rs b/codex-rs/state/src/runtime/goals.rs
+index 5941553..5aea7ad 100644
+--- a/codex-rs/state/src/runtime/goals.rs
++++ b/codex-rs/state/src/runtime/goals.rs
+@@ -282,7 +282,7 @@
+         let objective = objective.as_deref();
+         let expected_goal_id = expected_goal_id.as_deref();
+         let now_ms = datetime_to_epoch_millis(codex_utils_time::Timestamp::now());
+-        let result = match (status, token_budget) {
++        let row = match (status, token_budget) {
+             (Some(status), Some(token_budget)) => {
+                 sqlx::query(
+                     r#"
+@@ -298,6 +298,16 @@
+     updated_at_ms = ?
+ WHERE thread_id = ?
+   AND (? IS NULL OR goal_id = ?)
++RETURNING
++    thread_id,
++    goal_id,
++    objective,
++    status,
++    token_budget,
++    tokens_used,
++    time_used_seconds,
++    created_at_ms,
++    updated_at_ms
+             "#,
+                 )
+                 .bind(objective)
+@@ -315,7 +325,7 @@
+                 .bind(thread_id.to_string())
+                 .bind(expected_goal_id)
+                 .bind(expected_goal_id)
+-                .execute(self.pool.as_ref())
++                .fetch_optional(self.pool.as_ref())
+                 .await?
+             }
+             (Some(status), None) => {
+@@ -332,6 +342,16 @@
+     updated_at_ms = ?
+ WHERE thread_id = ?
+   AND (? IS NULL OR goal_id = ?)
++RETURNING
++    thread_id,
++    goal_id,
++    objective,
++    status,
++    token_budget,
++    tokens_used,
++    time_used_seconds,
++    created_at_ms,
++    updated_at_ms
+             "#,
+                 )
+                 .bind(objective)
+@@ -346,7 +366,7 @@
+                 .bind(thread_id.to_string())
+                 .bind(expected_goal_id)
+                 .bind(expected_goal_id)
+-                .execute(self.pool.as_ref())
++                .fetch_optional(self.pool.as_ref())
+                 .await?
+             }
+             (None, Some(token_budget)) => {
+@@ -363,6 +383,16 @@
+     updated_at_ms = ?
+ WHERE thread_id = ?
+   AND (? IS NULL OR goal_id = ?)
++RETURNING
++    thread_id,
++    goal_id,
++    objective,
++    status,
++    token_budget,
++    tokens_used,
++    time_used_seconds,
++    created_at_ms,
++    updated_at_ms
+             "#,
+                 )
+                 .bind(objective)
+@@ -374,7 +404,7 @@
+                 .bind(thread_id.to_string())
+                 .bind(expected_goal_id)
+                 .bind(expected_goal_id)
+-                .execute(self.pool.as_ref())
++                .fetch_optional(self.pool.as_ref())
+                 .await?
+             }
+             (None, None) => {
+@@ -387,6 +417,16 @@
+     updated_at_ms = ?
+ WHERE thread_id = ?
+   AND (? IS NULL OR goal_id = ?)
++RETURNING
++    thread_id,
++    goal_id,
++    objective,
++    status,
++    token_budget,
++    tokens_used,
++    time_used_seconds,
++    created_at_ms,
++    updated_at_ms
+             "#,
+                     )
+                     .bind(objective)
+@@ -394,7 +434,7 @@
+                     .bind(thread_id.to_string())
+                     .bind(expected_goal_id)
+                     .bind(expected_goal_id)
+-                    .execute(self.pool.as_ref())
++                    .fetch_optional(self.pool.as_ref())
+                     .await?
+                 } else {
+                     let goal = self.get_thread_goal(thread_id).await?;
+@@ -410,11 +450,7 @@
+             }
+         };
+ 
+-        if result.rows_affected() == 0 {
+-            return Ok(None);
+-        }
+-
+-        self.get_thread_goal(thread_id).await
++        row.map(|row| thread_goal_from_row(&row)).transpose()
+     }
+ 
+     pub async fn pause_active_thread_goal(
+@@ -439,7 +475,7 @@
+         status: crate::ThreadGoalStatus,
+     ) -> anyhow::Result<Option<crate::ThreadGoal>> {
+         let now_ms = datetime_to_epoch_millis(codex_utils_time::Timestamp::now());
+-        let result = sqlx::query(
++        let row = sqlx::query(
+             r#"
+ UPDATE thread_goals
+ SET
+@@ -453,20 +489,26 @@
+           AND status = 'budget_limited'
+       )
+   )
++RETURNING
++    thread_id,
++    goal_id,
++    objective,
++    status,
++    token_budget,
++    tokens_used,
++    time_used_seconds,
++    created_at_ms,
++    updated_at_ms
+             "#,
+         )
+         .bind(status.as_str())
+         .bind(now_ms)
+         .bind(thread_id.to_string())
+         .bind(status.as_str())
+-        .execute(self.pool.as_ref())
++        .fetch_optional(self.pool.as_ref())
+         .await?;
+ 
+-        if result.rows_affected() == 0 {
+-            return Ok(None);
+-        }
+-
+-        self.get_thread_goal(thread_id).await
++        row.map(|row| thread_goal_from_row(&row)).transpose()
+     }
+ 
+     pub async fn delete_thread_goal(
