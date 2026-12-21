@@ -9,3 +9,7 @@
 V1 依赖失败、752 件原运行时文件恢复成本及不同 V2 请求身份均保留。六份原始控制/恢复回执已从 Library 完整恢复且全 SHA-256 相同。离线发布不执行训练、forward、AUC 或资格重放。
 
 完整科学 RESULT 与 ENTRY 在原 Library ZIP 内；带 SELECTED 的 JSON 为明确字段摘录。离线前完成的 61026 B BYTE_REVIEW 全文未在本次重新恢复，状态见 [BYTE_REVIEW_AND_RETENTION_STATUS.json](BYTE_REVIEW_AND_RETENTION_STATUS.json)。附带源码保留原固定路径，是历史 after-only 工作的可审来源，未在 Git 发布过程中再执行。
+
+## 恢复后补充
+
+原 61026 B BYTE_REVIEW 全文现已恢复、全 SHA-256 核验并保存 Library；见报告第8节及 BYTE_REVIEW_LIBRARY_ORIGINAL.json。上文的离线缺口属于提交6351b170的历史状态，未改写该提交。此补全不增加科学调用。

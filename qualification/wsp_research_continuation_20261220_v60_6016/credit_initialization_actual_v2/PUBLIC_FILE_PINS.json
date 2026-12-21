@@ -1,12 +1,13 @@
 {
   "schema": "credit-init-v2-public-text-whitelist-v1",
   "private_inputs_excluded": true,
-  "scope": "Every file below except this manifest itself. The final commit/readback receipt identifies this manifest.",
+  "scope": "Every file below except this manifest itself; post-offline original review recovery updates preserve the preceding commit.",
+  "preceding_offline_commit": "6351b170798da632ccd3ac5b898650ff3a03dbe2",
   "files": [
     {
       "path": "REPORT_CREDIT_INITIALIZATION_ACTUAL_ZH.md",
-      "bytes": 9225,
-      "sha256": "827fe458264a682dc87119f5eb03d3fa88c972c8d9fca908bc093ab640afd35f"
+      "bytes": 10069,
+      "sha256": "43f32cff2b22fe8faf9a1eaf129cab8452176796d9d40fd450e30099d6550904"
     },
     {
       "path": "ACTUAL_SELECTED_METRICS_AND_COSTS.json",
@@ -85,8 +86,8 @@
     },
     {
       "path": "BYTE_REVIEW_AND_RETENTION_STATUS.json",
-      "bytes": 3768,
-      "sha256": "ec0d5745044638ea25b6f9555bb358ac3a545708221d51f96a1358596c1e5607"
+      "bytes": 4237,
+      "sha256": "66a29fbf9f633eea7d621f665c88a0cbcb8ba071c7999f45bdeeda5a3eee5014"
     },
     {
       "path": "source/credit_initialization_v2_report_template.md",
@@ -95,8 +96,28 @@
     },
     {
       "path": "README.md",
-      "bytes": 1494,
-      "sha256": "da1fc3c7ca58d6946b9994347fcfa0a3e6e2cc1463159449f1f5d291071d16d8"
+      "bytes": 1768,
+      "sha256": "6cfeaff6c8547560402ca0aa39593f291c213880fa22288a6e0c85c092f74b88"
+    },
+    {
+      "path": "PUBLIC_FILE_PINS.json",
+      "bytes": 3524,
+      "sha256": "1b3a70d20e75a5fe2d6d4e7318e6a0bf6a32378a39120353e3fab5612c51458b"
+    },
+    {
+      "path": "BYTE_REVIEW_LIBRARY_ORIGINAL.json",
+      "bytes": 1031,
+      "sha256": "fc09c27c4472e20c3d66b4162d3e0ba7760f64e97959fc181e87c82bcce8542e"
+    },
+    {
+      "path": "COMPLETE_CLOSEOUT_LIBRARY_ORIGINAL.json",
+      "bytes": 4634,
+      "sha256": "44200ff0a8c97d6329f282dfe1b1bde4bcd73f0beb5f2fe75d539a4c5b06faed"
+    },
+    {
+      "path": "POST_RECOVERY_BYTE_RETENTION_REVIEW.json",
+      "bytes": 6935,
+      "sha256": "6c0000a308e92e9318b2c30416cfe7e65c9acdbd270be0ae2afe19384fc00984"
     }
   ]
 }

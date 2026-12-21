@@ -91,3 +91,9 @@ V2父/子采用独立新key，启动前完整绑定V1原12件及恢复1506行jou
 - 原W/current-pre RESULT：19358 B，SHA 2813d3cc3e448a61c057829b420646cdece30c51e3f110dfdae94845a24d0c77。
 
 原 BYTE_REVIEW.json 已在离线前完成并保留实际指标的完整十进制和F64小端字；其全文未在本次离线发布中重新取得，不能把摘要代替完整原件。环境离线期间，本报告及 ACTUAL_SELECTED_METRICS_AND_COSTS.json、SAVED_AUC_AND_BCE_WORDS.json 直接由此前完整读取的保存结果生成并发布到 Git；不是重新执行训练或评价。三份 V2 控制回执和 V1/依赖恢复回执从 Library 完整读取，补回唯一末尾换行后与原长度、SHA-256 逐项一致。本文表格仅作舍入展示；没有从标签或 logit 重算任何 AUC。
+
+## 8. 环境恢复后的原件补全
+
+在提交 6351b170798da632ccd3ac5b898650ff3a03dbe2 的离线状态记录之后，正常文件环境恢复。再次仅读原 BYTE_REVIEW.json，确认 61026 B、SHA 44ca3ee863915bf62a813213c7bb0505c604c23e406c806a5b40c9fc841915fa 完全一致，并已保存 [BYTE_REVIEW(8).json](https://chatgpt.com/library?file_id=libfile_fde3_f-943989ec2f7881918da668d8c75ecbd1_8da960a3c0b48191a74898256d846263&account_id=personal)。此前“离线未取得全文”是当时的保全状态，作为历史记录保留；当前原件已补齐，不再是未取得。完整私有 raw ZIP 和四件最初 Library 原件未重复创建。
+
+本次补全只核验原文件字节、保存报告与保全包；未重算训练、BCE、AUC、forward 或资格。所有科学数值、调用数、负结果与费用保持原样。
