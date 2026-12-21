@@ -173,9 +173,11 @@ async fn websocket_pump_revalidates_after_permit_before_real_socket_write() {
     let address = listener.local_addr().expect("local address");
     let server = tokio::spawn(async move {
         let (socket, _) = listener.accept().await.expect("local connection");
-        let mut websocket = tokio_tungstenite::accept_async(socket)
-            .await
-            .expect("real websocket handshake");
+        // Match the production client's permessage-deflate handshake.
+        let mut websocket =
+            tokio_tungstenite::accept_async_with_config(socket, Some(websocket_config()))
+                .await
+                .expect("real websocket handshake");
         let mut application_frames = 0;
         while let Some(message) = websocket.next().await {
             match message {
