@@ -110,6 +110,9 @@ def main():
     require(sha(ev/"MANIFEST.json") == args.expected_manifest_sha256, "expected original manifest")
     verification = json.loads(args.verification.read_text())
     require(verification["status"] == "PASS_SAVED_DATA_VERIFICATION", "original saved verifier passed")
+    require(verification["source_freeze_sha256"] ==
+            "3ac75e5a5e873aa8111add481b5109f971f120fdaf1a88d20b48e4e4c66b7c5e",
+            "original learned-gate source freeze")
     require(verification["evidence_manifest_sha256"] == args.expected_manifest_sha256, "verification bound to original manifest")
     manifest = json.loads((ev/"MANIFEST.json").read_text())
     pins = {r["path"]: r for r in manifest["files"]}
