@@ -1,0 +1,451 @@
+{
+  "schema": "hepta.temporal-study.lossless-storage.v1",
+  "created_utc": "2026-12-21T07:22:56.016056+00:00",
+  "blob_gate_bytes": 512000,
+  "part_cap_bytes": 491520,
+  "scope": "Original byte streams, including NPZ ZIP metadata, preserved; no data regeneration or training",
+  "original_files": {
+    "DELIVERABLE_MANIFEST.json": {
+      "bytes": 3693,
+      "sha256": "e9e82095c37a6055dcaa33756d0bf5cba342914f6a929627bc5696382d45ac44",
+      "storage": "direct"
+    },
+    "MATH_ZH.md": {
+      "bytes": 7782,
+      "sha256": "b11bb7bd0f775832a4de3b82c6d137d039c6f75688515e1d9bd757726bf86778",
+      "storage": "direct"
+    },
+    "PROTOCOL.json": {
+      "bytes": 3640,
+      "sha256": "7e994ced8124cf606f3c62df5464583ea50a7bafead938de5c5e4013dc40efc2",
+      "storage": "direct"
+    },
+    "PROTOCOL_ZH.md": {
+      "bytes": 7650,
+      "sha256": "3b9e39cb4dc569de3bad568819f71470467cbff866fb1b12612d405e0f523d74",
+      "storage": "direct"
+    },
+    "RESULT_ZH.md": {
+      "bytes": 13956,
+      "sha256": "d24b297211a0b22e070efb7e9815f07416632de3204d240742256dde76562fc8",
+      "storage": "direct"
+    },
+    "SOURCE_FREEZE.json": {
+      "bytes": 710,
+      "sha256": "4cbde7cf4b18ec09c4a352518dedcc9882b70024064ed63cabaf7d06d14887e5",
+      "storage": "direct"
+    },
+    "analyze.py": {
+      "bytes": 4237,
+      "sha256": "170326cfea6d0df233b9e38a01651a74f28aff678a0b24e5d8008ebbe53955e8",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/DELIVERABLE_MANIFEST.json": {
+      "bytes": 3660,
+      "sha256": "9abddc825cbe94b5ec2d8b28fe7e453d24c3586cace8a76638e87d382b5f2453",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/INDEPENDENT_REVIEW_ZH.md": {
+      "bytes": 2372,
+      "sha256": "4de3f42503fa407721f856ffc62e080364c2ea92851a20add16afc6153a90e17",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/PROTOCOL.json": {
+      "bytes": 5058,
+      "sha256": "a27dfecc58b851595e630414134eb8bf2bc9f16f0b9a8ca67204cace646bde67",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/PROTOCOL_ZH.md": {
+      "bytes": 8544,
+      "sha256": "83ad5808bd5895370e18be618ecdb167571653c44b59214391130b9811e67af8",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/RESULT_ZH.md": {
+      "bytes": 9730,
+      "sha256": "41e15d0d80d5a13ec0cb8138a73ce0adb33abf46d816d27a56eb9cf554b1a070",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/SOURCE_FREEZE.json": {
+      "bytes": 638,
+      "sha256": "ddd1b04e507a4c1cce56b19de6c3c2cbbde8595d9ce53e3d9e06f542920e9c15",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/analyze_calibration.py": {
+      "bytes": 5404,
+      "sha256": "79b92ca128532c52c4dba4e0ca41326ef949fe57cd5c58852783c259bd841cdb",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/calibration.py": {
+      "bytes": 5478,
+      "sha256": "6435d6246ecf61a90535371a254c340a4f5912aa1349272ad7c25d9198c2273c",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/evidence_v1/ALL_RESULTS_ZH.md": {
+      "bytes": 33366,
+      "sha256": "3d655ccb9be0f316c43b68f8f663aa88ef5536cfaa644d3e2ed83319ca4658be",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/evidence_v1/MANIFEST.json": {
+      "bytes": 1465,
+      "sha256": "29c1d72cc8a6b7276084c0a05d64a0599fc7ed96348e2e5889e32208b9ace5e9",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/evidence_v1/RESULT.json": {
+      "bytes": 1145,
+      "sha256": "10adf15090ec53eb9d849c7c60877a67ee31d2cd54341ddb0e9a785dbd2c6c6e",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/evidence_v1/STARTED.json": {
+      "bytes": 150,
+      "sha256": "a861fb06df6ba23d555009f8818c01bbc92bec52dfdc040e0d93e1293e9f491d",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/evidence_v1/aggregate_metrics.csv": {
+      "bytes": 215793,
+      "sha256": "000468c54f6e615e13812020f6ce97eb02eba533ed04b14e2f9875fe233a52c9",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/evidence_v1/fit_ledger.csv": {
+      "bytes": 6671,
+      "sha256": "cc30327b7309e9cdcdb123586ded78057f43541ade6d369a04496970ac3fd125",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/evidence_v1/frozen_readouts.npz": {
+      "bytes": 78780,
+      "sha256": "b3633d059972e6a05617e9dea2581aff548a0f4eb75ce03939d091770673f1a5",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/evidence_v1/grid_mechanism_diagnostics.json": {
+      "bytes": 17402,
+      "sha256": "97808b421eb6ac0b30cc2f353249fa4c2cd94a8aec6ee52d0befd334470c9238",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/evidence_v1/heldout_paired_contrasts.csv": {
+      "bytes": 6804,
+      "sha256": "1c0b3345f90296fb5a60a63443924ca6e9b3c935e5f80fc4853c3d7baa13aff6",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/evidence_v1/heldout_per_seed.csv": {
+      "bytes": 39817,
+      "sha256": "d3b06c7c60b54c64c9f2bff9ece1c0d350bb7a397f1dc92609966334e5f1e912",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/evidence_v1/heldout_summary.csv": {
+      "bytes": 5359,
+      "sha256": "37b8bd7c6db9f28789db05e85bbd614875e3c25cf2b28730693ff8bcd1b405c9",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/evidence_v1/inputs_and_labels.npz": {
+      "bytes": 1303315,
+      "sha256": "91d1307e706a23876cda2f00a69df68f4c6100fe3ae731495afe1f9581121f65",
+      "storage": "calibration-inputs"
+    },
+    "calibration_followup_v1/evidence_v1/per_seed_metrics.csv": {
+      "bytes": 2124486,
+      "sha256": "1b633661efb057741611a6d148acba7b7ad2698d8d9037c117eed969cb55c7f7",
+      "storage": "calibration-metrics"
+    },
+    "calibration_followup_v1/evidence_v1/response_operators.npz": {
+      "bytes": 555471,
+      "sha256": "595fc8d15e17eea0a8be2a50d9d828cb5d8b72aae4018515c051cc888c20ff99",
+      "storage": "calibration-responses"
+    },
+    "calibration_followup_v1/evidence_v1/training_costs.json": {
+      "bytes": 1199,
+      "sha256": "2f015ef303d83bc654f2f6e562e9408e67ca73ac90f7e3cbe7e786edfcdd8596",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/evidence_v1/transport_identity_checks.json": {
+      "bytes": 6955,
+      "sha256": "037fef24165d8409817906caf72ce6b627abab272165c592cf3c035c0d0aaf17",
+      "storage": "direct"
+    },
+    "calibration_followup_v1/run_calibration.py": {
+      "bytes": 9849,
+      "sha256": "b3e215f0dbe950fc2774fccc273267b3e0e6e36db158c4897aed59e6b9fc6dba",
+      "storage": "direct"
+    },
+    "evidence_v1/ALL_RESULTS_ZH.md": {
+      "bytes": 8725,
+      "sha256": "dc003bcd52368412316f36425f7b667c0d21493b168f78f8754818e2e1919246",
+      "storage": "direct"
+    },
+    "evidence_v1/ARTIFACT_MANIFEST.json": {
+      "bytes": 1402,
+      "sha256": "c16d23bc6c952f006ba07b9a4a5a57f1302402bc335d818d1fb6ecdee445c83d",
+      "storage": "direct"
+    },
+    "evidence_v1/POSTRUN_CHECKS.json": {
+      "bytes": 586,
+      "sha256": "21294ebbd061126f55751c3e51874eb3c48fb5a441dbaab1ed21a6060264dc29",
+      "storage": "direct"
+    },
+    "evidence_v1/RESULT.json": {
+      "bytes": 1086,
+      "sha256": "5afc903a48a06959e6c2ebb75cb6d0818f171c533b4c5690018ea84e896fe3dc",
+      "storage": "direct"
+    },
+    "evidence_v1/STARTED.json": {
+      "bytes": 243,
+      "sha256": "f2954925603132563e60129b8f13eea1ac33c2160380afb6242852f768de1a81",
+      "storage": "direct"
+    },
+    "evidence_v1/aggregate_metrics.csv": {
+      "bytes": 121530,
+      "sha256": "188cfc15917320e2f02a7026fa6aa7e15fd774838664243086c0de9c214b2b22",
+      "storage": "direct"
+    },
+    "evidence_v1/conditional_observability.json": {
+      "bytes": 25784,
+      "sha256": "fcb016479b70b71855b14af697bec260d5653e334e33821ab353191754df4f18",
+      "storage": "direct"
+    },
+    "evidence_v1/frozen_readouts.npz": {
+      "bytes": 98463,
+      "sha256": "16a14938dfacb5a0f8b2f7d81c2374bb1673721020de72099dc2960c086b06d8",
+      "storage": "direct"
+    },
+    "evidence_v1/inputs_and_labels.npz": {
+      "bytes": 895418,
+      "sha256": "765f35188ef7023c6b031086dfee31f688cde354ef678b408f1e9f478b6514e1",
+      "storage": "mechanism-inputs"
+    },
+    "evidence_v1/linear_input_response_operators.npz": {
+      "bytes": 161120,
+      "sha256": "eedaf5a027c5b3e9ca453443ba2f69b000e3aebfe8b33bad9fc3b1b4371c2e9d",
+      "storage": "direct"
+    },
+    "evidence_v1/native_probe_inputs_and_integer_oracle.json": {
+      "bytes": 103089,
+      "sha256": "824c33d1979a4bd817bc7a84c28c27752a571d53ead0f8819a0cd151688d7c63",
+      "storage": "direct"
+    },
+    "evidence_v1/paired_contrasts.csv": {
+      "bytes": 118151,
+      "sha256": "1e1eb5230f37a3b478ff344c747c67798272276143d08fb6ad41a754fa93469c",
+      "storage": "direct"
+    },
+    "evidence_v1/per_seed_metrics.csv": {
+      "bytes": 876024,
+      "sha256": "d2e8b975b341c46c5307014d767dae8b6892eac00e0fb160271913ce7259de40",
+      "storage": "mechanism-metrics"
+    },
+    "evidence_v1/population_diagnostics.json": {
+      "bytes": 75906,
+      "sha256": "b255eb3626afcd1bc0bc83fe29cac5194c01e0df30b385176c71ed54323e1197",
+      "storage": "direct"
+    },
+    "evidence_v1/quantization_drift.csv": {
+      "bytes": 255107,
+      "sha256": "bf1337ec8f749ad4039b1ea9e9b4c0e9f56045d3029c27a56820d7da5812ecaf",
+      "storage": "direct"
+    },
+    "figures/FIGURE_PROVENANCE.json": {
+      "bytes": 2731,
+      "sha256": "0ab2afbb429faec382c0bb7a447f40dd9aa27c4807f37e23b791b0b6cd3f6866",
+      "storage": "direct"
+    },
+    "figures/PLOTTED_POINTS.csv": {
+      "bytes": 4518,
+      "sha256": "d6a13f2ab72bdb99abdb4775ae2e88fcf5ed2f0274984b67af4d8bde39c7d257",
+      "storage": "direct"
+    },
+    "figures/README_ZH.md": {
+      "bytes": 3426,
+      "sha256": "f80c8e105084bb45525bcba7bf7d941ac9be3e9681fb42d8a0cb0cb9e81822f4",
+      "storage": "direct"
+    },
+    "figures/plot_temporal_resolution.py": {
+      "bytes": 12404,
+      "sha256": "6833df500aa6eb954a473b65732b8b944775a178fa40052a46e110c9e9a9faa5",
+      "storage": "direct"
+    },
+    "figures/temporal_generalization_and_first_cue.png": {
+      "bytes": 470457,
+      "sha256": "6864eb865f76168a4c581556d7d6801f1bb7c612e5f4b4568886119523aa5990",
+      "storage": "direct"
+    },
+    "figures/temporal_generalization_and_first_cue.svg": {
+      "bytes": 49357,
+      "sha256": "eb7dafcdcb8b5d4f42c1e28234c1622ed83e922374685c80d56a695648db3699",
+      "storage": "direct"
+    },
+    "mechanics.py": {
+      "bytes": 8067,
+      "sha256": "99829c39dda229182088dd21ac8494d54abd91d1551b6db1a8f08653e3bd1bbd",
+      "storage": "direct"
+    },
+    "native_probe_execution_v1/DELIVERABLE_MANIFEST.json": {
+      "bytes": 1681,
+      "sha256": "7c27f77cf70aa257ed041f3dfebc1beaceb750f7bb49aec28bb7a4c44cb0fadc",
+      "storage": "direct"
+    },
+    "native_probe_execution_v1/NATIVE_PROTOCOL.json": {
+      "bytes": 1595,
+      "sha256": "cbfdcdb355adf75c4bc89e91f08bbe21bde7340ecc13de3f25bf1767bdbe774f",
+      "storage": "direct"
+    },
+    "native_probe_execution_v1/README_ZH.md": {
+      "bytes": 2388,
+      "sha256": "310f6d9a3e781a5ccd0c3c813c8bd5527939b56e4cb7eb34a3c07774a30c6de7",
+      "storage": "direct"
+    },
+    "native_probe_execution_v1/TRACE_AUDIT.json": {
+      "bytes": 377,
+      "sha256": "958141f8ebbb65ac6d8729ff50d1b298434cf848a9f55a0e7915c20fa4b97988",
+      "storage": "direct"
+    },
+    "native_probe_execution_v1/audit_trace.py": {
+      "bytes": 3817,
+      "sha256": "39806eb4d8e020f286f9b20f482ac508145ed5f5ff80e94e7b889a1e7fd49f43",
+      "storage": "direct"
+    },
+    "native_probe_execution_v1/evidence_v1/ELF_METADATA.txt": {
+      "bytes": 1186,
+      "sha256": "2707fab88f8330e351746eacbd84dc89c5901328001dd1240a2baa66b2de0a9a",
+      "storage": "direct"
+    },
+    "native_probe_execution_v1/evidence_v1/MANIFEST.json": {
+      "bytes": 484,
+      "sha256": "d3dc7ec72353c1020af0c7d880a976f7dad8d595e690983e39378ff9333fc667",
+      "storage": "direct"
+    },
+    "native_probe_execution_v1/evidence_v1/NATIVE_TRACE.jsonl": {
+      "bytes": 176417,
+      "sha256": "ae9304546b289c5ad701e701d2ea36692f327205ab4f65dcf650151b802d5bc9",
+      "storage": "direct"
+    },
+    "native_probe_execution_v1/evidence_v1/ORIGIN_VERIFICATION.json": {
+      "bytes": 744,
+      "sha256": "e86ec0e8ab66e70999be9e377f2a97522b92bd48449775973a2b32a394a52854",
+      "storage": "direct"
+    },
+    "native_probe_execution_v1/evidence_v1/RESULT.json": {
+      "bytes": 1602,
+      "sha256": "d1f99d2df6af01e8d039aa21db01f5eacde101a2dc30f8868b74809e924b394a",
+      "storage": "direct"
+    },
+    "native_probe_execution_v1/evidence_v1/RUN_INPUT.json": {
+      "bytes": 481,
+      "sha256": "95b723be414471e53ee2ba33dc53f9f672ed3e87c46dcdb5058171c892fd99cd",
+      "storage": "direct"
+    },
+    "native_probe_execution_v1/run_native_probe.py": {
+      "bytes": 10878,
+      "sha256": "bcb51b938ae46c528e52fad56ea29e19b12611aa00ac9085e30b5e50de378fec",
+      "storage": "direct"
+    },
+    "run_study.py": {
+      "bytes": 11015,
+      "sha256": "bbe6898a42587be9c7f7f79c114ea02deb891e094712f2648c851208d958b75d",
+      "storage": "direct"
+    },
+    "verify_evidence.py": {
+      "bytes": 4458,
+      "sha256": "7b89413f39ab46e5c59bf6c74c9694d100eedc755842ba7cc37c58e3e575572b",
+      "storage": "direct"
+    }
+  },
+  "packages": [
+    {
+      "id": "mechanism-inputs",
+      "encoding": "tar.xz",
+      "members": [
+        "evidence_v1/inputs_and_labels.npz"
+      ],
+      "compressed_bytes": 892272,
+      "compressed_sha256": "b0b4df5f08f6ea64b300f1f760b5aa393af8fdb42bfa113f86a1e5aed66f20bf",
+      "archive_bytes": 901120,
+      "parts": [
+        {
+          "path": "packs/mechanism-inputs.tar.xz.part01",
+          "bytes": 491520,
+          "sha256": "2f81549393c1cc1e4894b0d3f4c6a3bdb9487754846f5feb98ff75645d9aae62"
+        },
+        {
+          "path": "packs/mechanism-inputs.tar.xz.part02",
+          "bytes": 400752,
+          "sha256": "34944d02a2962af6b52813d57774cc479a1e7046f145b42989bd8bf64eb71b82"
+        }
+      ]
+    },
+    {
+      "id": "mechanism-metrics",
+      "encoding": "gzip",
+      "members": [
+        "evidence_v1/per_seed_metrics.csv"
+      ],
+      "compressed_bytes": 136566,
+      "compressed_sha256": "d35308e9ed16b2ffa618603954541b170a5ce1db31b8593d222a65c7761329b6",
+      "archive_bytes": null,
+      "parts": [
+        {
+          "path": "packs/mechanism-metrics.csv.gz",
+          "bytes": 136566,
+          "sha256": "d35308e9ed16b2ffa618603954541b170a5ce1db31b8593d222a65c7761329b6"
+        }
+      ]
+    },
+    {
+      "id": "calibration-inputs",
+      "encoding": "tar.xz",
+      "members": [
+        "calibration_followup_v1/evidence_v1/inputs_and_labels.npz"
+      ],
+      "compressed_bytes": 1299144,
+      "compressed_sha256": "ae2bdf5dc36097b4513e7d7a600fa7c24cbaec8972675a28b98ae340dfa05e97",
+      "archive_bytes": 1310720,
+      "parts": [
+        {
+          "path": "packs/calibration-inputs.tar.xz.part01",
+          "bytes": 491520,
+          "sha256": "fb5dd8c0ca9998eb9f6bb9fcd97362914d5b88f241123e2353d5eaae73f62429"
+        },
+        {
+          "path": "packs/calibration-inputs.tar.xz.part02",
+          "bytes": 491520,
+          "sha256": "fb1185418ee86421d2b9d636af7644451e9399318511ad86bfc51b625345e88f"
+        },
+        {
+          "path": "packs/calibration-inputs.tar.xz.part03",
+          "bytes": 316104,
+          "sha256": "67de2ebf6b296ee8ebf054ab4c86620f33142d2814d7f2b3b2ff90a3646c5b75"
+        }
+      ]
+    },
+    {
+      "id": "calibration-metrics",
+      "encoding": "gzip",
+      "members": [
+        "calibration_followup_v1/evidence_v1/per_seed_metrics.csv"
+      ],
+      "compressed_bytes": 348792,
+      "compressed_sha256": "e07d0adbcc470fbd66b82ee68ffbcfecd42b63ade391c376b3b9d44bd3165571",
+      "archive_bytes": null,
+      "parts": [
+        {
+          "path": "packs/calibration-metrics.csv.gz",
+          "bytes": 348792,
+          "sha256": "e07d0adbcc470fbd66b82ee68ffbcfecd42b63ade391c376b3b9d44bd3165571"
+        }
+      ]
+    },
+    {
+      "id": "calibration-responses",
+      "encoding": "gzip",
+      "members": [
+        "calibration_followup_v1/evidence_v1/response_operators.npz"
+      ],
+      "compressed_bytes": 379165,
+      "compressed_sha256": "8e786280eb94d6c0e66dfc80af0cc19f2f538aa037a53d3bc4a2b625810d2d67",
+      "archive_bytes": null,
+      "parts": [
+        {
+          "path": "packs/calibration-responses.npz.gz",
+          "bytes": 379165,
+          "sha256": "8e786280eb94d6c0e66dfc80af0cc19f2f538aa037a53d3bc4a2b625810d2d67"
+        }
+      ]
+    }
+  ]
+}

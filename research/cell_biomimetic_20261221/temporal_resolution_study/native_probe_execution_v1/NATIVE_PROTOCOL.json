@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.temporal-resolution.native-probe.v1",
+  "purpose": "Fresh native execution of an existing pinned HIA artifact on a previously frozen driven probe",
+  "build_policy": "Reuse the archived shared library; no compiler or linker invocation; no binary committed",
+  "platform": "Linux x86_64",
+  "abi": "hepta.hia.temporal-be-q24.v1",
+  "entry": "f0",
+  "arguments": "source_ptr, source_len, output_ptr, output_len, workspace_ptr, workspace_len",
+  "return": "zero-extended u32 observed as u64; expect 32 bytes for four blocks",
+  "archive_sha256": "f154324dd7dc690ee22d1230efa6a8d10afb2f53756f14a1a218caf68e5be1c3",
+  "build_result_sha256": "6f4ab976983727604dfc35cbd0488075e803099e8ca67f2cd3b35b117a296da8",
+  "compiler_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "source_sha256": "a9e74e318b19f5c6c8ee0367184856069dc51935781194e6713c212ac009eba2",
+  "library_sha256": "d3147671163fc34e17f01646d11fc86b1c4702577c0654951e647fa52ef5d9e3",
+  "probe_sha256": "824c33d1979a4bd817bc7a84c28c27752a571d53ead0f8819a0cd151688d7c63",
+  "expected_native_calls": 86,
+  "expected_block_updates": 344,
+  "expected_coordinate_outputs": 688,
+  "state_advance": "Every next source comes from the previous actual native output, never from the oracle",
+  "guards": "Three disjoint live buffers, each with sixteen distinct prefix and suffix guard bytes; source and workspace must stay unchanged",
+  "retention": "Every attempted call receives a flushed before frame and an after frame; before/after payloads, guards, actual status, elapsed ns and state-chain identities are retained"
+}

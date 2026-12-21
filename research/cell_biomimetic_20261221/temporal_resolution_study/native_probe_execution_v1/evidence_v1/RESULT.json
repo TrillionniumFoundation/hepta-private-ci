@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "completed_utc": "2026-12-21T06:54:03.581629+00:00",
+  "execution": "actual ctypes calls to reused pinned HIA shared library",
+  "native_calls": 86,
+  "block_updates": 344,
+  "coordinate_outputs": 688,
+  "all_oracle_matches": true,
+  "all_guards_unchanged": true,
+  "all_source_and_workspace_bytes_unchanged": true,
+  "actual_native_state_chained": true,
+  "native_elapsed_ns_total": 393912,
+  "new_builds": 0,
+  "temporary_library_removed": true,
+  "duplicate_binary_in_deliverable": false,
+  "library_sha256": "d3147671163fc34e17f01646d11fc86b1c4702577c0654951e647fa52ef5d9e3",
+  "final_states": {
+    "diag_be": {
+      "calls": 43,
+      "final_state_q24": [
+        [
+          1824739,
+          0
+        ],
+        [
+          1836399,
+          0
+        ],
+        [
+          743820,
+          0
+        ],
+        [
+          -224480,
+          0
+        ]
+      ],
+      "chain_sha256": "c4dd3d61f3a7bb596a672df70277ef2a58021deb3a8140760376b3c11a05468e"
+    },
+    "rot_be": {
+      "calls": 43,
+      "final_state_q24": [
+        [
+          3685998,
+          2806043
+        ],
+        [
+          -683946,
+          2412937
+        ],
+        [
+          -1255944,
+          693332
+        ],
+        [
+          -1036464,
+          -10089
+        ]
+      ],
+      "chain_sha256": "8610bff5b45db5f3b8e86acb48313cde3f00c23102b6970db2343ffcd9acbe76"
+    }
+  },
+  "limitations": [
+    "valid frozen inputs only",
+    "Linux x86_64 only",
+    "finite driven probe",
+    "does not make host matched-q controls native",
+    "does not prove task generalization"
+  ]
+}

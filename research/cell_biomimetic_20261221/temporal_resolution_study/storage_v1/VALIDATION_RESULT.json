@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "restored_directory": "/workspace/scratch/82501886f443/temporal_study_materialized",
+  "original_files_sha256_verified": 68,
+  "historical_evidence_manifest_entries_verified": 34,
+  "original_checks": [
+    {
+      "check": "original verify_evidence.py",
+      "returncode": 0,
+      "stdout": "{\"status\": \"pass\", \"classification\": \"post-run integrity and algebra audit; no new scientific trials\", \"frozen_source_files_verified\": 6, \"evidence_files_verified_before_audit\": 14, \"exact_fraction_probe_steps\": 86, \"exact_fraction_block_updates\": 344, \"native_execution\": false, \"constant_grid_G_coordinate_identity_max_error\": 4.163336342344337e-17, \"script_sha256\": \"7b89413f39ab46e5c59bf6c74c9694d100eedc755842ba7cc37c58e3e575572b\", \"limitations\": \"finite floating identity checks support but do not replace the analytic lemma; no theorem about unseen tasks\"}",
+      "stderr": ""
+    },
+    {
+      "check": "original native audit_trace.py; saved bytes only",
+      "returncode": 0,
+      "stdout": "{\"status\": \"PASS\", \"saved_native_calls_audited\": 86, \"trace_frames\": 172, \"coordinate_outputs_checked\": 688, \"unchanged_guard_segments_checked\": 516, \"oracle_used_only_for_comparison\": true, \"actual_output_chain_verified\": true, \"new_native_calls_in_this_audit\": 0, \"audit_script_sha256\": \"39806eb4d8e020f286f9b20f482ac508145ed5f5ff80e94e7b889a1e7fd49f43\"}",
+      "stderr": ""
+    },
+    {
+      "check": "original calibration verify_freezes(); no experiment",
+      "returncode": 0,
+      "stdout": "{\"status\": \"PASS\", \"verified_seed_count\": 8, \"training_runs\": 0, \"native_calls\": 0}",
+      "stderr": ""
+    }
+  ],
+  "verifier_copy_metadata_rewritten": [
+    "evidence_v1/ARTIFACT_MANIFEST.json",
+    "evidence_v1/POSTRUN_CHECKS.json"
+  ],
+  "pristine_snapshot_unchanged": true,
+  "scientific_bytes_changed": 0,
+  "new_training_runs": 0,
+  "new_native_calls": 0,
+  "explanation": "The original verify_evidence.py updates its own post-check receipt and artifact manifest; it ran only on a disposable copy, preserving the byte-identical restored snapshot."
+}

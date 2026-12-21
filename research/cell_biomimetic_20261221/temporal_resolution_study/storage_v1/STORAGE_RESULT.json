@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "scope": "temporal_resolution_study working-tree preflight; authoritative commit-range gate remains a root step",
+  "policy_file": "scripts/check_blob_size.py",
+  "policy_limit_bytes": 512000,
+  "removed_uncommitted_redundant_raw_files": [
+    {
+      "path": "evidence_v1/inputs_and_labels.npz",
+      "bytes": 895418,
+      "sha256": "765f35188ef7023c6b031086dfee31f688cde354ef678b408f1e9f478b6514e1"
+    },
+    {
+      "path": "evidence_v1/per_seed_metrics.csv",
+      "bytes": 876024,
+      "sha256": "d2e8b975b341c46c5307014d767dae8b6892eac00e0fb160271913ce7259de40"
+    },
+    {
+      "path": "calibration_followup_v1/evidence_v1/inputs_and_labels.npz",
+      "bytes": 1303315,
+      "sha256": "91d1307e706a23876cda2f00a69df68f4c6100fe3ae731495afe1f9581121f65"
+    },
+    {
+      "path": "calibration_followup_v1/evidence_v1/per_seed_metrics.csv",
+      "bytes": 2124486,
+      "sha256": "1b633661efb057741611a6d148acba7b7ad2698d8d9037c117eed969cb55c7f7"
+    },
+    {
+      "path": "calibration_followup_v1/evidence_v1/response_operators.npz",
+      "bytes": 555471,
+      "sha256": "595fc8d15e17eea0a8be2a50d9d828cb5d8b72aae4018515c051cc888c20ff99"
+    }
+  ],
+  "removed_bytes": 5754714,
+  "stored_blob_count": 8,
+  "stored_bytes": 3055939,
+  "largest_stored_blob_bytes": 491520,
+  "working_tree_oversized_files": [],
+  "original_files_byte_identical_in_materialized_snapshot": 68,
+  "source_or_data_content_changes": 0,
+  "allowlist_changes": 0,
+  "new_training_runs": 0,
+  "new_native_calls": 0,
+  "materialized_snapshot": "/workspace/scratch/82501886f443/temporal_study_materialized",
+  "package_manifest_sha256": "5aa4ab6d48c113b039a07efd17e8b0e2dbdf23d6ea92becddce9b5f0097cb6db",
+  "post_removal_reconstruction_verified": true,
+  "post_removal_validation_sha256": "181620aeae39abaea517c2f2f5c024c66e5a68f9bf981a62c00e429d2457639c",
+  "post_removal_snapshot": "/workspace/scratch/82501886f443/temporal_study_materialized_after_storage"
+}

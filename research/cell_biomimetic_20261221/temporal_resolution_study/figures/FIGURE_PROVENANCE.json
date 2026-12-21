@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.temporal-resolution.figure.v1",
+  "source_sha256": {
+    "SOURCE_FREEZE.json": "4cbde7cf4b18ec09c4a352518dedcc9882b70024064ed63cabaf7d06d14887e5",
+    "PROTOCOL.json": "7e994ced8124cf606f3c62df5464583ea50a7bafead938de5c5e4013dc40efc2",
+    "analyze.py": "170326cfea6d0df233b9e38a01651a74f28aff678a0b24e5d8008ebbe53955e8",
+    "evidence_v1/ARTIFACT_MANIFEST.json": "c16d23bc6c952f006ba07b9a4a5a57f1302402bc335d818d1fb6ecdee445c83d",
+    "evidence_v1/aggregate_metrics.csv": "188cfc15917320e2f02a7026fa6aa7e15fd774838664243086c0de9c214b2b22",
+    "evidence_v1/per_seed_metrics.csv": "d2e8b975b341c46c5307014d767dae8b6892eac00e0fb160271913ce7259de40"
+  },
+  "plot_script_sha256": "6833df500aa6eb954a473b65732b8b944775a178fa40052a46e110c9e9a9faa5",
+  "software": {
+    "python": "3.12.16",
+    "matplotlib": "3.10.8"
+  },
+  "data_mode": "float64_reference",
+  "selection": "Requested post-run illustration; selected arms were present in the frozen protocol.",
+  "arm_labels": {
+    "rot_be": "Rotational BE",
+    "diag_q_rot_input": "Matched q, same $G_R$",
+    "diag8_shared_input": "8 scalar decays",
+    "history8": "Latest 8 events",
+    "history7_first": "Latest 7 + first event"
+  },
+  "panel_A": {
+    "target": "exact_oscillator",
+    "horizon": 32,
+    "grids": [
+      "coarse",
+      "fine",
+      "irregular"
+    ],
+    "arms": [
+      "rot_be",
+      "diag_q_rot_input",
+      "diag8_shared_input",
+      "history8"
+    ]
+  },
+  "panel_B": {
+    "target": "first_cue",
+    "grid": "coarse",
+    "horizons": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "arms": [
+      "rot_be",
+      "diag_q_rot_input",
+      "diag8_shared_input",
+      "history8",
+      "history7_first"
+    ],
+    "y_display": "log10",
+    "x_display": "log2"
+  },
+  "statistics": {
+    "mean": "Arithmetic mean of retained per-seed NMSE values",
+    "error_bars": "Sample standard deviation across the same 8 fixed seeds; ddof = 1",
+    "nmse_recomputed": false,
+    "aggregate_rechecked_against_all_6912_seed_rows": true,
+    "validated_aggregate_profiles": 864,
+    "selected_points": 32,
+    "log_transform_before_averaging": false,
+    "error_bar_clipping": false,
+    "confidence_interval_or_significance_claim": false
+  },
+  "scope": {
+    "new_training": false,
+    "new_trials": false,
+    "native_calls": 0,
+    "frozen_inputs_unchanged_after_render": true
+  },
+  "output_sha256": {
+    "temporal_generalization_and_first_cue.svg": "eb7dafcdcb8b5d4f42c1e28234c1622ed83e922374685c80d56a695648db3699",
+    "temporal_generalization_and_first_cue.png": "6864eb865f76168a4c581556d7d6801f1bb7c612e5f4b4568886119523aa5990",
+    "PLOTTED_POINTS.csv": "d6a13f2ab72bdb99abdb4775ae2e88fcf5ed2f0274984b67af4d8bde39c7d257"
+  }
+}
