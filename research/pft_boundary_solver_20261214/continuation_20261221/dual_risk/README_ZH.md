@@ -27,6 +27,7 @@
 |正风险预算下界|[切面下界推导](POSITIVE_RISK_TANGENT_BOUND_PROOF_ZH.md)、[结果](positive_risk_tangent_bound_local_v1/RESULTS.json)|原等式保护问题的F64下界12.0483508421；主候选相对下界差约1.22754%。保护容差另有修正；未进行区间误差包围。|
 |实际模型与独立复算|[冻结执行器](fresh64/run_actual.py)、[公共数据清单](fresh64/actual_v1/PUBLIC_ARTIFACTS.json)、[独立复核说明](fresh64/INDEPENDENT_ACTUAL_REVIEW_ZH.md)|实际安装、全词表NLL/KL/top1、父状态恢复与成本已记录；新面板质量未通过。|
 |覆盖几何|[覆盖与边界信息](COVERAGE_AND_BOUNDARY_INFORMATION_ZH.md)、[fresh64只读诊断](fresh64/coverage_diagnostic_v1/README_ZH.md)|保存F32矩阵的精确秩由112升到128，旧零风险方向不能得到统一的新面板风险倍数保证；不排除正风险或小NLL编辑。|
+|联合低风险预算|[切面下界证明](JOINT_COVERAGE_RISK_BOUND_PROOF_ZH.md)、[数值结果](joint_coverage_risk_bound_local_v1/RESULTS.json)、[独立复算](joint_coverage_risk_bound_local_v1/INDEPENDENT_REVIEW_ZH.md)|原路径门下的联合风险下界F64诊断为7.1136209874；保护容差修正后7.1135902142，明显高于两个预算之和0.00005。没有新候选拟合；直接NLL可行性仍开放。|
 |HIA原生功能|[范围与证明](native/PROOF_AND_SCOPE_ZH.md)、[实际原生调用结果](native/qualification.json)|二维有界整数风险谓词完成27882次原生/oracle一致检查；包含保守量化接入，尚无完整浮点概率求解器或训练器。|
 |Hepta Neuron分解接口|[共享softmax分解](DECENTRALIZED_SHARED_SOFTMAX_PROOF_ZH.md)、[接口约束](NATIVE_COUPLED_ADAPTER_CONTRACT.json)、[分片结果](decentralized_coupling_local_v1/RESULTS.json)|18组逻辑分片比较、3次HVP差分检查通过；共享分母、HVP均值和全局风险预算不可省略。尚无此耦合问题的物理去中心化训练收益。|
 
@@ -74,9 +75,10 @@ python -B run_zero_risk_design_energy.py --inputs inputs/INPUTS.npz \
   --initial zero_risk_local_v1/CANDIDATE.npz --output replay/design951
 python -B run_positive_risk_tangent_bound.py --output replay/positive_risk_bound
 python -B decentralized_coupling_check.py --output replay/logical_shards
+python -B run_joint_coverage_risk_bound.py --output replay/joint_risk_bound
 ```
 
-正风险下界与分片脚本读取源码声明的**既有固定归档**，不会自动改用上述新重放输出。Colab的原科学提交为 `492e60cd3dc549c70eea94e503880962d247aa55`；上面是本地数值复现与原云端产物复核，不会创建云任务。云端材料化入口为 [prepare_colab_runner.py](cloud/prepare_colab_runner.py)。
+正风险下界、联合风险下界与分片脚本读取源码声明的**既有固定归档**，不会自动改用上述新重放输出。联合风险使用已经暴露的fresh64，仅作回顾性几何诊断；其概率核限定于既有高概率锚点，见[实现范围](joint_coverage_risk_bound_local_v1/IMPLEMENTATION_SCOPE_ZH.md)。Colab的原科学提交为 `492e60cd3dc549c70eea94e503880962d247aa55`；上面是本地数值复现与原云端产物复核，不会创建云任务。云端材料化入口为 [prepare_colab_runner.py](cloud/prepare_colab_runner.py)。
 
 HIA重放另需Linux x86-64、Python3.12、GNU ld，以及包含 `hepta/` 包的固定编译器提交 `a2bc7dd6d479ca667098b83bc4c9fcce87e92580`。把 `PFT_HEPTA_CHECKOUT` 指向该检出目录后：
 
