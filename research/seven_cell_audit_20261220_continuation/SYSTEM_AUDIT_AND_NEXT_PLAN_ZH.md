@@ -22,7 +22,7 @@
 
 完整枚举 5,831 个远端 heads，对应 5,806 个不同 tip；完整读取并索引上述 main 与研究树的全部 blob。main 跟踪内容为 176,528,579 bytes，研究树为 366,117,222 bytes。语义精读集中在愿景、学习、七细胞、owner、状态/版本迁移、HIA 和实际实验调用链。
 
-覆盖是**全树结构审计与关键链路深审**，没有声称逐行完成所有源码、全部分支或整个工作区测试。结构化摘要见 [COVERAGE_SUMMARY.json](audit_20261220/COVERAGE_SUMMARY.json)。完整本地清单在执行环境离线前已生成；其原始归档尚需恢复同步。
+覆盖是**全树结构审计与关键链路深审**，没有声称逐行完成所有源码、全部分支或整个工作区测试。结构化摘要见 [COVERAGE_SUMMARY.json](audit_20261220/COVERAGE_SUMMARY.json)。完整本地内容清单在执行环境离线前已生成；原逐 blob SHA-256 归档尚不可访问。已从上述两个固定 Git 树恢复并同步 [完整结构索引](audit_20261220/structure_recovery/README_ZH.md)：两次 API 均 truncated=false，分别 12,636/15,142 个 blob。恢复件保留 path、mode、Git object SHA、size 和树归属，不能替代原逐文件内容 SHA-256 清单，也不构成一次新的全仓语义审计。
 
 main 与研究实际分叉：研究 ahead 502、behind 15,792，merge base 为 da959a4f229bf042310cef10e2827edfb453464a。GitHub compare 返回的 300 项文件是截断列表，不能用于声称完整文件差异。
 
@@ -257,7 +257,7 @@ F(\theta-\eta(g+e))
 - ceff07444dc0252083a77f428e9fa9e3938eda4c：原生内核与合约。
 - 4e43ba73b6addfbe2e0da97c594c940c177f3531：独立验证、原始 traces、构建制品与修正前后证据。
 
-本地 Git 缺少推送凭据，改用已授权 GitHub 写入接口；更新 ref 时检查预期父提交，没有强制覆盖 main。Rust 成果及其原始验证材料已从 ROG 恢复并保存于 [A2_README_ZH.md](rust_cell_head_candidate/A2_README_ZH.md) 所索引的 43 文件子树；原 A1 的 13 个文件完整保留，只有已验证的 lib.rs 注册与测试 fixture 可见性修改。恢复来源区分原字节与重新整理的说明。正式实验原完整包和全树详细清单所在执行环境离线，仍有原始交付缺口。
+本地 Git 缺少推送凭据，改用已授权 GitHub 写入接口；更新 ref 时检查预期父提交，没有强制覆盖 main。Rust 成果及其原始验证材料已从 ROG 恢复并保存于 [A2_README_ZH.md](rust_cell_head_candidate/A2_README_ZH.md) 所索引的 43 文件子树；原 A1 的 13 个文件完整保留，只有已验证的 lib.rs 注册与测试 fixture 可见性修改。恢复来源区分原字节与重新整理的说明。正式实验原完整包和原逐 blob SHA-256 内容清单所在执行环境离线，仍有原始字节交付缺口；固定 Git 树的完整结构清单已另行恢复并同步，恢复范围见上文。
 
 本报告记录实际完成的工作，未声称持续运行已达 20 小时，也未把全体科学或产品 blocker 写成已闭合。已完成的数学与数值切片继续保存，剩余工作以上表的可检验结果为准。
 
