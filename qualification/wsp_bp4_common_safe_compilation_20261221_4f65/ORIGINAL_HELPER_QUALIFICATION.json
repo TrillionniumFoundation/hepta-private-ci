@@ -1,0 +1,164 @@
+{
+  "status": "PASS_SYNTHETIC_HELPERS_AND_TYPED_TERMINALS",
+  "helper_cases": [
+    "same-input plain retains baseline; protected empty retains every exclusion witness",
+    "same H with changed legal mask separates groups",
+    "different hidden words separate groups",
+    "inconsistent baseline rejected before mutation",
+    "required may contain illegal actions; actual intersection stays legal"
+  ],
+  "valid_terminal_fixtures": 1,
+  "malformed_terminal_fixtures": [
+    {
+      "name": "entry bool zero",
+      "errors": [
+        "exact ordinary integer counts"
+      ]
+    },
+    {
+      "name": "entry float zero",
+      "errors": [
+        "exact ordinary integer counts"
+      ]
+    },
+    {
+      "name": "worker bool zero",
+      "errors": [
+        "exact ordinary integer counts"
+      ]
+    },
+    {
+      "name": "worker float zero",
+      "errors": [
+        "exact ordinary integer counts"
+      ]
+    },
+    {
+      "name": "missing count",
+      "errors": [
+        "exact count names",
+        "exact ordinary integer counts"
+      ]
+    },
+    {
+      "name": "extra count",
+      "errors": [
+        "exact count names",
+        "exact ordinary integer counts"
+      ]
+    },
+    {
+      "name": "float worlds",
+      "errors": [
+        "complete worlds"
+      ]
+    },
+    {
+      "name": "integer scope flag",
+      "errors": [
+        "scope source_required_allowed_retained"
+      ]
+    },
+    {
+      "name": "float restored metadata",
+      "errors": [
+        "complete typed protection metadata"
+      ]
+    },
+    {
+      "name": "bool group count",
+      "errors": [
+        "complete group cover",
+        "complete typed plain histogram",
+        "complete typed protected histogram"
+      ]
+    },
+    {
+      "name": "negative histogram",
+      "errors": [
+        "complete typed protected histogram",
+        "empty protected histogram agreement"
+      ]
+    },
+    {
+      "name": "missing summary",
+      "errors": [
+        "complete group summary required"
+      ]
+    },
+    {
+      "name": "wrong key",
+      "errors": [
+        "keys"
+      ]
+    }
+  ],
+  "fixture_counts_are_synthetic_not_scientific_execution": true,
+  "source_pins": [
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/consume_case.py",
+      "bytes": 3726,
+      "sha256": "de475a5f51654698abab95d84c8ec9318c1846dcbf3b406850fb5dac03e1a13d"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/contract.py",
+      "bytes": 4240,
+      "sha256": "55be5ece7020e2a0f056d45109e5eebb0d562874381689f358693281cdb2063e"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/durability.py",
+      "bytes": 913,
+      "sha256": "f4b390f3a0c7d535732e6cdaff66fac37b5f879c452a941ee47e8c65f1ba7aa6"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/entry.py",
+      "bytes": 2996,
+      "sha256": "754ab7c78e013583db0a87da50dc2be409ea8a4439098f3ca52ebd44ed471f1d"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/export_groups.py",
+      "bytes": 2851,
+      "sha256": "7a29a579a1dacbd11dde7ff306338e8bf1b04af009a317878d4a7d513107405c"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/parent_control.py",
+      "bytes": 3260,
+      "sha256": "ea28b751dbd4c49752faf281d03c484e30d8031419fd832804d0a2ff17620000"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/run_once.py",
+      "bytes": 5594,
+      "sha256": "dd0981600e17557be13173f35c5ce280f53f39144f141f42ac1a686154739171"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/runtime_guard.py",
+      "bytes": 4566,
+      "sha256": "1d6ee5a6dca6d7bd4dfa540658c9167e0910d69b512bbdbe649114bad0cab94a"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/safe_groups.py",
+      "bytes": 3441,
+      "sha256": "8b57bfa5314a081b38d8a371a150c22d2149aef3a6a26ccec18dde09c002893a"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/terminal_contract.py",
+      "bytes": 3543,
+      "sha256": "349bdd2434ccd02e236cd45185a76f058212199fc60bca48ae975dd41c4896a1"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/value_io.py",
+      "bytes": 5656,
+      "sha256": "e3cfba4afe7bc2ccca3e4a9b78aacf64c15ad7cec0117c69fbadd37fa88efaf2"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/worker_once.py",
+      "bytes": 3885,
+      "sha256": "d948411ebb506435f68954d52973c54f38df9088490a0aa61b21f5d1bd94eac6"
+    }
+  ],
+  "actual_saved_H_A_required_rows_decoded": 0,
+  "new_Actor_model_DP_solver_training_native_calls": 0,
+  "parent_control_reexecutions": 0,
+  "CPU_seconds": 0.007802258000000006,
+  "wall_seconds": 0.014864677999867126
+}
