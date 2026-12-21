@@ -358,3 +358,359 @@ fn original_sparse_select(
         })
         .collect())
 }
+
+#[test]
+fn population_order_matches_original_activation_and_complete_recall_after_cutoffs()
+-> Result<(), EngramErrorV1> {
+    let cue = cue();
+    let retrieval = retrieval_policy(/*maximum_results*/ 16);
+    let candidates = vec![candidate(/*number*/ 1, FixedQ32::ONE.raw())];
+    let union = build_candidate_union(&cue, &retrieval, candidates.clone())
+        .map_err(EngramErrorV1::Recall)?;
+    let bits = [1, 2, FixedQ32::ONE.raw() - 1, FixedQ32::ONE.raw()];
+    let ones = [FixedQ32::ONE.raw()];
+    let smallest = [1_i64];
+    use PopulationLayout::Interleaved;
+    use PopulationLayout::OnePopulation;
+    for (count, layout, per_population, total, inhibition, values) in [
+        (0, Interleaved, 64, 448, FixedQ32::ZERO, bits.as_slice()),
+        (1, Interleaved, 1, 1, FixedQ32::ZERO, bits.as_slice()),
+        (448, Interleaved, 64, 448, FixedQ32::ZERO, bits.as_slice()),
+        (448, Interleaved, 64, 1, FixedQ32::ZERO, ones.as_slice()),
+        (
+            4096,
+            OnePopulation,
+            64,
+            448,
+            FixedQ32::ZERO,
+            bits.as_slice(),
+        ),
+        (448, Interleaved, 1, 448, FixedQ32::ZERO, bits.as_slice()),
+        (
+            448,
+            Interleaved,
+            64,
+            448,
+            FixedQ32::from_raw(/*raw*/ 1),
+            smallest.as_slice(),
+        ),
+    ] {
+        let (snapshot, raw) = sparse_fixture(&cue, count, values, layout)?;
+        let mut policy = EngramDynamicsPolicyV1::product_default()?;
+        policy.maximum_settling_steps = 1;
+        policy.maximum_graph_hops = 0;
+        policy.leak = FixedQ32::ZERO;
+        policy.minimum_activation = FixedQ32::ZERO;
+        policy.maximum_active_per_population = per_population;
+        policy.maximum_active_nodes = total;
+        policy.lateral_inhibition = inhibition;
+        policy.validate()?;
+        let expected_receipt = reference::settle_engram(&cue, &union, &snapshot, &policy)?;
+        assert_eq!(
+            settle_engram(&cue, &union, &snapshot, &policy)?,
+            expected_receipt
+        );
+        assert_eq!(
+            recall_with_engram(&cue, &retrieval, candidates.clone(), &snapshot, &policy)?,
+            reference::recall_with_engram(
+                &cue,
+                &retrieval,
+                candidates.clone(),
+                &snapshot,
+                &policy,
+            )?
+        );
+        let raw_by_id = snapshot
+            .nodes
+            .iter()
+            .zip(&raw)
+            .map(|(node, value)| (node.node_id.clone(), *value))
+            .collect::<BTreeMap<_, _>>();
+        let node_map = snapshot
+            .nodes
+            .iter()
+            .map(|node| (node.node_id.clone(), node))
+            .collect::<BTreeMap<_, _>>();
+        let expected = original_sparse_select(&raw_by_id, &node_map, &policy)?;
+        let expected = snapshot
+            .nodes
+            .iter()
+            .map(|node| expected[&node.node_id])
+            .collect::<Vec<_>>();
+        let expected_groups = EngramPopulationV1::ALL.map(|population| {
+            let mut selected = snapshot
+                .nodes
+                .iter()
+                .zip(&raw)
+                .enumerate()
+                .filter(|(_, (node, value))| {
+                    node.population == population && **value > FixedQ32::ZERO
+                })
+                .map(|(ordinal, (_, value))| (Reverse(*value), ordinal))
+                .collect::<Vec<_>>();
+            // Independent full-payload order, before taking the original cut.
+            selected.sort_unstable();
+            selected.truncate(per_population as usize);
+            selected
+        });
+        let mut activation = vec![FixedQ32::from_raw(/*raw*/ 17); count];
+        let mut group_lengths = Vec::new();
+        let final_calls = Cell::new(/*value*/ 0);
+        sparse_select_with_orders(
+            &snapshot.nodes,
+            &raw,
+            &mut activation,
+            &policy,
+            |group| {
+                let population = group_lengths.len();
+                group_lengths.push(group.len());
+                let mut observed = group.to_vec();
+                observed.sort_unstable();
+                assert_eq!(observed, expected_groups[population]);
+                sparse_order::order_ranked_with(group, |rows| {
+                    let order = original_order(rows);
+                    let source = key_frame(&rows.iter().map(|row| row.0).collect::<Vec<_>>());
+                    apply_reply(rows, &source, &order)
+                })?;
+                assert_eq!(&*group, expected_groups[population].as_slice());
+                Ok(())
+            },
+            |ranked| {
+                final_calls.set(final_calls.get() + 1);
+                sparse_order::order_ranked_with(ranked, |rows| {
+                    let order = original_order(rows);
+                    let source = key_frame(&rows.iter().map(|row| row.0).collect::<Vec<_>>());
+                    apply_reply(rows, &source, &order)
+                })
+            },
+        )?;
+        assert_eq!(
+            group_lengths,
+            expected_groups.iter().map(Vec::len).collect::<Vec<_>>()
+        );
+        assert_eq!(final_calls.get(), 1);
+        assert_eq!(activation, expected);
+    }
+    Ok(())
+}
+
+#[test]
+fn population_order_preserves_full_ordinals_after_partition_and_a_three_cycle()
+-> Result<(), EngramErrorV1> {
+    let cue = cue();
+    let mut values = vec![0_i64; MAX_ENGRAM_NODES];
+    values[0] = 2;
+    values[1] = 1;
+    values[2048] = 2;
+    values[4095] = 2;
+    let (snapshot, raw) = sparse_fixture(
+        &cue,
+        MAX_ENGRAM_NODES,
+        &values,
+        PopulationLayout::OnePopulation,
+    )?;
+    let mut policy = EngramDynamicsPolicyV1::product_default()?;
+    policy.maximum_active_per_population = 3;
+    policy.maximum_active_nodes = 3;
+    policy.minimum_activation = FixedQ32::ZERO;
+    policy.lateral_inhibition = FixedQ32::from_raw(/*raw*/ 1);
+    policy.validate()?;
+    let mut expected = vec![FixedQ32::ZERO; MAX_ENGRAM_NODES];
+    expected[0] = FixedQ32::from_raw(/*raw*/ 2);
+    expected[2048] = FixedQ32::from_raw(/*raw*/ 1);
+    let mut activation = vec![FixedQ32::from_raw(/*raw*/ 17); MAX_ENGRAM_NODES];
+    let mut group_calls = 0;
+    sparse_select_with_orders(
+        &snapshot.nodes,
+        &raw,
+        &mut activation,
+        &policy,
+        |group| {
+            group_calls += 1;
+            if group_calls == 1 {
+                let mut observed = group.to_vec();
+                observed.sort_unstable();
+                assert_eq!(
+                    observed,
+                    [0, 2048, 4095]
+                        .map(|ordinal| (Reverse(FixedQ32::from_raw(/*raw*/ 2)), ordinal))
+                );
+                // Exercise an allowed retained permutation, independently of
+                // the implementation-specific select_nth output arrangement.
+                group.sort_unstable();
+                group.rotate_left(/*mid*/ 1);
+                let before = group.to_vec();
+                sparse_order::order_ranked_with(group, |rows| {
+                    assert_eq!(
+                        rows.iter()
+                            .map(|row| (Reverse(row.1), row.2))
+                            .collect::<Vec<_>>(),
+                        before
+                    );
+                    apply_reply(rows, &key_frame(&[10239, 8192, 12287]), &[2, 0, 1])
+                })
+            } else {
+                assert!(group.is_empty());
+                sparse_order::order_ranked_with(group, |rows| {
+                    apply_reply(rows, &key_frame(&[]), &[])
+                })
+            }
+        },
+        |ranked| {
+            ranked.sort_unstable();
+            Ok(())
+        },
+    )?;
+    assert_eq!(group_calls, EngramPopulationV1::ALL.len());
+    assert_eq!(activation, expected);
+    Ok(())
+}
+
+#[test]
+fn population_last_group_reply_refusal_keeps_activation_and_skips_final_order()
+-> Result<(), EngramErrorV1> {
+    enum Refusal {
+        LastPair,
+        Bridge,
+    }
+
+    let cue = cue();
+    let (snapshot, raw) = sparse_fixture(
+        &cue,
+        MAX_ACTIVE_NODES,
+        &[FixedQ32::ONE.raw()],
+        PopulationLayout::Interleaved,
+    )?;
+    let policy = EngramDynamicsPolicyV1::product_default()?;
+    for refusal in [Refusal::LastPair, Refusal::Bridge] {
+        let mut activation = vec![FixedQ32::from_raw(/*raw*/ 17); snapshot.nodes.len()];
+        let before = activation.clone();
+        let group_calls = Cell::new(/*value*/ 0);
+        let successful_groups = Cell::new(/*value*/ 0);
+        let final_called = Cell::new(/*value*/ false);
+        let result = sparse_select_with_orders(
+            &snapshot.nodes,
+            &raw,
+            &mut activation,
+            &policy,
+            |group| {
+                group_calls.set(group_calls.get() + 1);
+                assert_eq!(group.len(), MAX_ACTIVE_PER_POPULATION);
+                let before_group = group.to_vec();
+                let result = sparse_order::order_ranked_with(group, |rows| {
+                    let before_rows = rows.to_vec();
+                    let mut order = original_order(rows);
+                    let source = key_frame(&rows.iter().map(|row| row.0).collect::<Vec<_>>());
+                    if group_calls.get() < EngramPopulationV1::ALL.len() {
+                        return apply_reply(rows, &source, &order);
+                    }
+                    let result = match refusal {
+                        Refusal::LastPair => {
+                            let count = order.len();
+                            order.swap(count - 2, count - 1);
+                            apply_reply(rows, &source, &order)
+                        }
+                        Refusal::Bridge => crate::generation_bound::order_admitted_scores_with(
+                            rows,
+                            |row| row.0,
+                            |actual_source, _, _| {
+                                assert_eq!(actual_source, source);
+                                Err(RecallErrorV1::Arithmetic)
+                            },
+                        ),
+                    };
+                    assert_eq!(&*rows, before_rows.as_slice());
+                    result
+                });
+                if group_calls.get() == EngramPopulationV1::ALL.len() {
+                    assert_eq!(&*group, before_group.as_slice());
+                } else {
+                    assert_eq!(result, Ok(()));
+                    successful_groups.set(successful_groups.get() + 1);
+                }
+                result
+            },
+            |_| {
+                final_called.set(/*val*/ true);
+                Ok(())
+            },
+        );
+        assert_eq!(result, Err(EngramErrorV1::Arithmetic));
+        assert_eq!(group_calls.get(), EngramPopulationV1::ALL.len());
+        assert_eq!(successful_groups.get(), EngramPopulationV1::ALL.len() - 1);
+        assert!(!final_called.get());
+        assert_eq!(activation, before);
+    }
+    Ok(())
+}
+
+#[test]
+fn population_order_retains_private_wide_values_and_public_validation_priority()
+-> Result<(), EngramErrorV1> {
+    let cue = cue();
+    let (snapshot, _) = sparse_fixture(
+        &cue,
+        /*count*/ 65,
+        &[FixedQ32::ONE.raw()],
+        PopulationLayout::OnePopulation,
+    )?;
+    let union = build_candidate_union(
+        &cue,
+        &retrieval_policy(/*maximum_results*/ 16),
+        vec![candidate(/*number*/ 1, FixedQ32::ONE.raw())],
+    )
+    .map_err(EngramErrorV1::Recall)?;
+    let mut policy = EngramDynamicsPolicyV1::product_default()?;
+    policy.maximum_active_per_population = 65;
+    policy.maximum_active_nodes = 65;
+    policy.lateral_inhibition = FixedQ32::ZERO;
+    assert_eq!(
+        policy.validate(),
+        Err(EngramErrorV1::ActivePopulationLimitExceeded)
+    );
+    assert_eq!(
+        settle_engram(&cue, &union, &snapshot, &policy),
+        Err(EngramErrorV1::ActivePopulationLimitExceeded)
+    );
+    assert_eq!(
+        reference::settle_engram(&cue, &union, &snapshot, &policy),
+        Err(EngramErrorV1::ActivePopulationLimitExceeded)
+    );
+    let mut malformed = snapshot.clone();
+    malformed.nodes.swap(/*a*/ 0, /*b*/ 1);
+    assert_eq!(
+        settle_engram(&cue, &union, &malformed, &policy),
+        Err(EngramErrorV1::NonCanonical("nodes"))
+    );
+    // This deliberately wider private input is not public admission. The old
+    // wrapper retains Rust group ordering and the original post-inhibition clamp.
+    let raw = vec![FixedQ32::from_raw(2 * FixedQ32::ONE.raw()); snapshot.nodes.len()];
+    let raw_by_id = snapshot
+        .nodes
+        .iter()
+        .zip(&raw)
+        .map(|(node, value)| (node.node_id.clone(), *value))
+        .collect::<BTreeMap<_, _>>();
+    let node_map = snapshot
+        .nodes
+        .iter()
+        .map(|node| (node.node_id.clone(), node))
+        .collect::<BTreeMap<_, _>>();
+    let expected = original_sparse_select(&raw_by_id, &node_map, &policy)?;
+    let expected = snapshot
+        .nodes
+        .iter()
+        .map(|node| expected[&node.node_id])
+        .collect::<Vec<_>>();
+    assert_eq!(expected, vec![FixedQ32::ONE; snapshot.nodes.len()]);
+    let mut activation = vec![FixedQ32::from_raw(/*raw*/ 17); snapshot.nodes.len()];
+    let final_calls = Cell::new(/*value*/ 0);
+    sparse_select_with(&snapshot.nodes, &raw, &mut activation, &policy, |ranked| {
+        final_calls.set(final_calls.get() + 1);
+        ranked.sort_unstable();
+        Ok(())
+    })?;
+    assert_eq!(final_calls.get(), 1);
+    assert_eq!(activation, expected);
+    Ok(())
+}

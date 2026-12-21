@@ -1,6 +1,6 @@
-//! Exact global sparse ordering after all original population inhibition.
+//! Exact sparse ordering after each population cutoff and after inhibition.
 //!
-//! Population concatenation does not preserve node identity order. Encode the
+//! Partitioning and population concatenation can change identity order. Encode the
 //! complete canonical node ordinal below every Q32 raw bit, retain the original
 //! value/ordinal payload, and commit it only after the typed ordering succeeds.
 

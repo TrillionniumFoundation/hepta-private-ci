@@ -187,8 +187,8 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "bytes": 160425,
-      "sha256": "4fcf6c8c957f191b5848301d8173ffb7d36221bed5c643c04561fd5d194561ef"
+      "bytes": 160862,
+      "sha256": "a6446b2a921efbc8522428a2b0b6e5eb19b21ca5e13caa3d6eb78361599763df"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
@@ -217,8 +217,8 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
-      "bytes": 62284,
-      "sha256": "002016117980aea2e293457efdf80aefa1c2de908e770ed0a6cc62de0824eec6"
+      "bytes": 63057,
+      "sha256": "a1e9ad647a676efef82b1e612762055de24ce0bc9a709466415613e15d853314"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
@@ -252,13 +252,13 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_order.rs",
-      "bytes": 2225,
-      "sha256": "e56f9d50c05f55c29aec992725cc709c7b863b8ff6605d2a77527cb6d2316588"
+      "bytes": 2232,
+      "sha256": "fd890b7399baab859bc17a69ddaca623a13d6f456f258c13e2fd0a40932f79b9"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_order_tests.rs",
-      "bytes": 12582,
-      "sha256": "ccc4f86c3b2a0b4feb061904705a1956ee180ab42821e64091dedfb6981b251c"
+      "bytes": 26208,
+      "sha256": "13fb4990cf74fa12a638fd1b1c1e489c1c72e01a935716b6f772668d4239f07c"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_coverage.rs",
@@ -410,7 +410,7 @@
   },
   "sparse_selection_consumer": {
     "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
-    "function": "sparse_select: complete global order after population inhibition",
+    "function": "sparse_select: population order after its cutoff and before inhibition, then complete global order after population inhibition",
     "adapter": "codex-rs/hepta-memory-retrieval/src/engram_sparse_order.rs",
     "production_chain": "Memory execute_owner_observation -> recall_generated_with_engram -> recall_with_engram -> settle_engram -> sparse_select",
     "population_input_limit": 4096,
@@ -419,22 +419,22 @@
     "maximum_ranked_rows": 448,
     "typed_adapter_limit_unchanged": 512,
     "kernel_limit_unchanged": 1024,
-    "bound_proof": "Every original population select_nth_unstable/truncate/sort runs first. Seven validated cutoffs <=64 produce at most 448 rows, including inhibited zeros; the global maximum_active_nodes cutoff is still applied only after the complete reply.",
-    "original_order": "Descending inhibited FixedQ32 value, then increasing original node ordinal. snapshot.indexed validates strict complete StableId order before policy validation, so ordinal is full identity rank.",
+    "bound_proof": "Each original population select_nth_unstable/truncate runs before its new ordering callback. The validated cutoff leaves at most 64 positive rows for that call; all seven population positions, including empty groups, retain their original order. The unchanged inhibition loops produce at most 448 ranked rows including inhibited zeros, followed by the existing complete global order and only then the original maximum_active_nodes cutoff.",
+    "original_order": "For each retained population, descending original positive FixedQ32 value then increasing canonical node ordinal; globally, descending inhibited FixedQ32 value then the same ordinal. snapshot.indexed validates strict complete StableId order before policy validation, so the ordinal is the full identity rank at both sites.",
     "comparison_key": {
       "formula": "s*4096 + (4095-i)",
-      "s": "inhibited.raw() in [0, 2^32]",
-      "i": "canonical snapshot node ordinal in [0, 4095], not population-concatenation position",
+      "s": "Original positive value.raw() in [1, 2^32] for a retained population, or inhibited.raw() in [0, 2^32] for the global order",
+      "i": "canonical snapshot node ordinal in [0, 4095], not partition position or population-concatenation position",
       "maximum": 17592186048511,
       "equivalence": "A raw-score increment changes the high term by 4096, larger than every tie difference <=4095. Equal scores prefer smaller complete node ordinal. No score bit is discarded.",
-      "construction": "All bounds/conversions/multiplication/addition are checked after the unchanged original inhibition loop. Original FixedQ32/ordinal payloads are retained separately from the key."
+      "construction": "The same checked bounds/conversions/multiplication/addition run at each original sort location: after population partition/cutoff but before that population inhibition, and after all inhibition for the global order. Original FixedQ32/ordinal payloads remain separate from the key."
     },
     "maximum_input_bytes": 3600,
     "maximum_output_bytes": 3600,
     "maximum_workspace_bytes": 3584,
-    "mutation": "Build a bounded local carrier; invoke the existing typed encoder/full reply checks/inverse permutation; copy original payloads back only after success. The original activation fill/write occurs later and is untouched on any refusal.",
-    "error_order": "Cue/union/snapshot/policy and all prior settling checks keep their original sequence. Rank inhibition uses the existing types_fixed operation 2 for rank <=63 and the unchanged wide scalar_mul for larger private-domain ranks; every multiplication, checked_sub, clamp and population inhibition still completes before key encoding. Native/typed refusal becomes EngramErrorV1::Arithmetic without fallback.",
-    "default_feature": "Original ranked.sort_unstable is selected at the same location through the shared pure computation body. Population selection and inhibition semantics are unchanged; the bounded rank adapter uses the existing non-native FixedQ32 operation while the wide original helper and frozen reference remain intact.",
+    "mutation": "Each order builds a bounded local carrier, invokes the existing typed encoder/full reply checks/inverse permutation, and copies original payloads back only after success. Population vectors and final ranked rows are local. The original activation fill/write occurs only after every population, inhibition calculation and final order succeeds; a last-population refusal leaves the full activation input unchanged.",
+    "error_order": "Cue/union/snapshot/policy and preceding settling checks keep their original sequence. Each population preserves partition/cutoff, order, rank inhibition, checked_sub and clamp order; native group refusal is a new Arithmetic boundary exactly at that original sort site, without fallback. Rank inhibition still uses types_fixed operation 2 for rank <=63 and unchanged wide scalar_mul for larger private ranks. The existing final global native order remains after all population inhibition. No prior validation or arithmetic is moved across population boundaries.",
+    "default_feature": "The original Rust group and global sorts remain at their original locations through the shared computation body. The original sparse_select_with signature supplies Rust group sorting, retaining wider private cutoffs/raw values and the original inhibition-error behavior. The bounded rank adapter and frozen references remain unchanged.",
     "semantic_reference": {
       "revision": "ef04ac6c05bdcfe75ecc25e0a5a240b75a7070a9",
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
@@ -451,10 +451,22 @@
       "frozen_test_function": "original_sparse_select",
       "original_reference_body_preserved": true
     },
-    "ordinary_host_tests": "Default production complete receipts plus the real shared sparse computation, checked key carrier and typed codec with explicit replies ordered by the original payload comparator. Covers 4096 population inputs, 448 global rows, cutoff-before/after distinctions, zero inhibition outputs, single raw bits, full ordinal 4095, a three-cycle, late refusal atomicity and original arithmetic error priority. Protocol replies do not execute or qualify HIA.",
+    "ordinary_host_tests": "Original four sparse-order methods and frozen original_sparse_select remain byte-identical. Four appended methods cover both real shared order callbacks with independent full-payload replies, 4096-to-64 cutoff before group encoding, seven groups including empty groups, full 128-byte IDs, ordinal 4095 and one-bit priority, a hand-written three-cycle with visible rank inhibition, last-group late adjacency/bridge refusal without activation mutation, and the retained private 65-row/raw>ONE wrapper plus public validation priority. Complete public receipts/recall packets are compared with the existing reference. Injected replies do not execute or qualify HIA.",
     "current_owner_qualification": "NOT_RUN",
     "current_native_qualification": "NOT_RUN",
-    "historical_pass_transferred": false
+    "historical_pass_transferred": false,
+    "population_order": {
+      "shared_function": "sparse_select_with_orders",
+      "group_callback": "FnMut; original seven population positions, including N=0",
+      "maximum_rows_per_call": 64,
+      "maximum_input_bytes": 528,
+      "maximum_output_bytes": 528,
+      "maximum_workspace_bytes": 512,
+      "maximum_additional_calls_per_settling_step": 7,
+      "maximum_additional_calls_per_four_step_settle": 28,
+      "public_empty_snapshot": "The existing earlier empty-snapshot return is unchanged; seven callback positions describe the shared sparse body when reached.",
+      "original_private_wrapper": "sparse_select_with retains its original signature and Rust population sort for default production and tests, including wider private raw values/cutoffs."
+    }
   },
   "activation_path_consumer": {
     "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",

@@ -1329,7 +1329,14 @@ fn sparse_select(
 ) -> Result<(), EngramErrorV1> {
     #[cfg(feature = "hia-native")]
     {
-        sparse_select_with(nodes, raw, activation, policy, sparse_order::order_ranked)
+        sparse_select_with_orders(
+            nodes,
+            raw,
+            activation,
+            policy,
+            sparse_order::order_ranked,
+            sparse_order::order_ranked,
+        )
     }
     #[cfg(not(feature = "hia-native"))]
     {
@@ -1340,11 +1347,35 @@ fn sparse_select(
     }
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn sparse_select_with(
     nodes: &[EngramNodeV1],
     raw: &[FixedQ32],
     activation: &mut [FixedQ32],
     policy: &EngramDynamicsPolicyV1,
+    order: impl FnOnce(&mut [(std::cmp::Reverse<FixedQ32>, usize)]) -> Result<(), EngramErrorV1>,
+) -> Result<(), EngramErrorV1> {
+    sparse_select_with_orders(
+        nodes,
+        raw,
+        activation,
+        policy,
+        |group| {
+            group.sort_unstable();
+            Ok(())
+        },
+        order,
+    )
+}
+
+fn sparse_select_with_orders(
+    nodes: &[EngramNodeV1],
+    raw: &[FixedQ32],
+    activation: &mut [FixedQ32],
+    policy: &EngramDynamicsPolicyV1,
+    mut order_group: impl FnMut(
+        &mut [(std::cmp::Reverse<FixedQ32>, usize)],
+    ) -> Result<(), EngramErrorV1>,
     order: impl FnOnce(&mut [(std::cmp::Reverse<FixedQ32>, usize)]) -> Result<(), EngramErrorV1>,
 ) -> Result<(), EngramErrorV1> {
     use std::cmp::Reverse;
@@ -1365,7 +1396,7 @@ fn sparse_select_with(
             group.select_nth_unstable(maximum);
             group.truncate(maximum);
         }
-        group.sort_unstable();
+        order_group(&mut group)?;
         for (rank, (Reverse(value), id)) in group.into_iter().enumerate() {
             let inhibition = rank_inhibition::for_rank(policy.lateral_inhibition, rank)?;
             let inhibited = value
