@@ -97,6 +97,8 @@ B 的候选应包括简单线性时间模型、GRU、对角或 2×2 状态空间
 
 ## 5. 七谱系的真实进度与下一步
 
+各谱系的下一实施切片、对照设计、HIA边界和六阶段完成判据详见 [SEVEN_LINEAGE_HIA_PLAN_ZH.md](SEVEN_LINEAGE_HIA_PLAN_ZH.md)。该计划保持正式实验和真实产品接线的结果边界。
+
 | 谱系 | 当前证据 | 下一项 HIA／框架工作 | 任务验收 |
 |---|---|---|---|
 | PERC | closure 中主要是 identity/shared feature；产品另有共享 encoder 接口 | 固定预处理、时间戳、缺失模态；原生投影/adapter；共享权重一次驻留 | 真实多模态输入；共享/独立 encoder、表示瓶颈、质量、内存和延迟 |
