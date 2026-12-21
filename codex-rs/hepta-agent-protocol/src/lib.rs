@@ -7,6 +7,7 @@ mod capabilities;
 mod cognitive_retrieval_selector;
 mod evidence;
 pub mod frozen_credit;
+mod objective_memory_candidates;
 pub use authbus::AuthBusObjectiveBody;
 pub use authbus::AuthBusObjectiveIngress;
 pub use authbus::AuthBusTextBody;
@@ -35,6 +36,12 @@ pub use evidence::KernelEvidenceResult;
 pub use evidence::KernelEvidenceVerifyV1;
 pub use evidence::MAX_KERNEL_EVIDENCE_ENVELOPE_BYTES;
 pub use evidence::MAX_KERNEL_EVIDENCE_REQUIRED_ROLES;
+pub use objective_memory_candidates::OBJECTIVE_MEMORY_CANDIDATES_CAPABILITY_V1;
+pub use objective_memory_candidates::ObjectiveMemoryCandidateStageV1;
+pub use objective_memory_candidates::ObjectiveMemoryCandidateV1;
+pub use objective_memory_candidates::ObjectiveMemoryCandidatesV1;
+pub use objective_memory_candidates::ObjectiveMemoryFrontiersV1;
+pub use objective_memory_candidates::ObjectiveMemoryInputIdentityV1;
 
 use std::path::PathBuf;
 
@@ -608,6 +615,17 @@ pub enum AgentdMethod {
         query: String,
         limit: u16,
     },
+    /// First forward read: an authenticated Objective publication, before a
+    /// runtime run or final ContextPlan exists. Returns candidate observations.
+    CognitiveCandidatesForObjectiveV1 {
+        objective_id: String,
+        objective_revision: u64,
+        /// Optional exact publication pin. Without it the owner must resolve
+        /// exactly one real publication for the Objective ID and revision.
+        publication_digest: Option<String>,
+        query: String,
+        limit: u16,
+    },
     /// A later read bound to one already-approved runtime input. This is not
     /// the initial Objective-to-Memory admission or a caller-supplied context.
     CognitiveContextForRunV1 {
@@ -783,6 +801,7 @@ pub enum AgentdPayload {
     },
     ProductionWriterRecoverySnapshot(ProductionWriterRecoverySnapshotV1),
     CognitiveContext(CognitiveContextSnapshot),
+    ObjectiveMemoryCandidatesV1(ObjectiveMemoryCandidatesV1),
     CognitiveContextRevalidated(CognitiveContextRevalidation),
     CognitiveContextAcknowledgedV1(CognitiveContextAcknowledgmentV1),
     CognitiveRetrievalAssignmentCurrentV1(CognitiveRetrievalAssignmentCurrentV1),
