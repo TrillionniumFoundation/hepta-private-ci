@@ -7,6 +7,12 @@ codex_rust_crate(
         "//hia:cargo_fd_build.rs",
         "//hia:cargo_fd_elf.rs",
     ],
-    build_script_data = ["//hia:build_inputs"],
+    build_script_data = [
+        "//hia:build_inputs",
+        "//hia:toolchain.json",
+    ],
+    build_script_env = {
+        "CODEX_HIA_TOOLCHAIN_JSON": "$(execpath //hia:toolchain.json)",
+    },
     crate_name = "codex_utils_hia_native",
 )

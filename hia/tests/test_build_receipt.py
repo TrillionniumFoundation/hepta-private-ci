@@ -112,13 +112,58 @@ def main():
             observed.append(label)
 
         run("feature-disabled-needs-no-files-or-target", modules[0], True,
-            {"CARGO_MANIFEST_DIR": "/nonexistent", "CARGO_CFG_TARGET_OS": "windows"},
+            {"CARGO_MANIFEST_DIR": "/nonexistent", "CARGO_CFG_TARGET_OS": "windows",
+             "CODEX_HIA_TOOLCHAIN_JSON": "/missing/explicit/toolchain.json"},
             ("CARGO_FEATURE_HIA_NATIVE", "CODEX_HIA_NATIVE_LIB_DIR", "OUT_DIR"))
         for module in modules:
             run(f"accepted-{module}", module, True)
             staged = base / "out" / f"libcodex_hia_{module}.a"
             if staged.read_bytes() != inputs[native / staged.name]:
                 raise AssertionError("Cargo staging changed archive bytes")
+        # Bazel's build-script manifest lives in a synthetic runfiles directory.
+        # The declared lock input locates the same checked source tree directly.
+        relocated = base / "build-script.crf" / "m"
+        relocated.mkdir(parents=True)
+        declared = {"CODEX_HIA_TOOLCHAIN_JSON": str(fixture_hia / "toolchain.json"),
+                    "CARGO_MANIFEST_DIR": str(relocated), "OUT_DIR": str(base / "declared-out")}
+        run("declared-source-outside-manifest-ancestors", mutation_module, True, declared)
+        staged = base / "declared-out" / f"libcodex_hia_{mutation_module}.a"
+        if staged.read_bytes() != inputs[native / staged.name]:
+            raise AssertionError("Declared source input changed captured archive bytes")
+        run("declared-source-without-cargo-manifest", mutation_module, True, declared,
+            ("CARGO_MANIFEST_DIR",))
+        run("unrelated-manifest-without-declared-source", mutation_module, False, declared,
+            ("CODEX_HIA_TOOLCHAIN_JSON",))
+        directory_lock = base / "directory-input" / "toolchain.json"
+        directory_lock.mkdir(parents=True)
+        for label, lock_path in [
+                ("relative", "hia/toolchain.json"),
+                ("missing", str(base / "missing" / "toolchain.json")),
+                ("directory", str(directory_lock)),
+                ("wrong-basename", str(helper))]:
+            output = base / ("rejected-declared-" + label)
+            run("declared-source-" + label, mutation_module, False,
+                {"CODEX_HIA_TOOLCHAIN_JSON": lock_path, "OUT_DIR": str(output)})
+            if output.exists():
+                raise AssertionError("Rejected declared source staged an archive")
+        wrong_hia = base / "wrong-source" / "hia"
+        wrong_hia.mkdir(parents=True)
+        (wrong_hia / "toolchain.json").write_bytes(inputs[fixture_hia / "toolchain.json"] + b"\n")
+        output = base / "rejected-wrong-source"
+        run("declared-source-does-not-fall-back-to-valid-manifest", mutation_module, False,
+            {"CODEX_HIA_TOOLCHAIN_JSON": str(wrong_hia / "toolchain.json"), "OUT_DIR": str(output)})
+        if output.exists():
+            raise AssertionError("Wrong declared source staged an archive")
+        source_path = fixture_hia / f"{mutation_module}.hepta"
+        output = base / "rejected-declared-module"
+        try:
+            source_path.write_bytes(inputs[source_path] + b"\n")
+            run("declared-source-still-checks-current-module", mutation_module, False,
+                {**declared, "OUT_DIR": str(output)})
+            if output.exists():
+                raise AssertionError("Changed declared module staged an archive")
+        finally:
+            source_path.write_bytes(inputs[source_path])
         module = mutation_module
         receipt = native / f"{module}.link"
         for path in [fixture_hia / "build.py", helper, fixture_hia / "toolchain.json",

@@ -194,14 +194,16 @@ pub fn link_native_fd(module: &str) {
         std::env::var_os("CODEX_HIA_NATIVE_LIB_DIR")
             .unwrap_or_else(|| panic!("FD feature requires CODEX_HIA_NATIVE_LIB_DIR")),
     );
-    let manifest = std::path::PathBuf::from(
-        std::env::var_os("CARGO_MANIFEST_DIR")
-            .unwrap_or_else(|| panic!("FD Cargo manifest directory")),
-    );
-    let root = manifest
-        .ancestors()
-        .find(|path| path.join("hia/toolchain.json").is_file())
-        .unwrap_or_else(|| panic!("FD source root"))
-        .join("hia");
+    let root = hia_declared_source_root().unwrap_or_else(|| {
+        let manifest = std::path::PathBuf::from(
+            std::env::var_os("CARGO_MANIFEST_DIR")
+                .unwrap_or_else(|| panic!("FD Cargo manifest directory")),
+        );
+        manifest
+            .ancestors()
+            .find(|path| path.join("hia/toolchain.json").is_file())
+            .unwrap_or_else(|| panic!("FD source root"))
+            .join("hia")
+    });
     hia_link_fd(&root, &dir);
 }
