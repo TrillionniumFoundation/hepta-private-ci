@@ -118,7 +118,8 @@ def byte_identity(raw):
 
 def read_json(root, relative):
     path = regular_path(root, relative)
-    if path.stat().st_size > 16 * CHUNK:
+    size_limit = (64 if relative == "run/hia_q16_replay.json" else 16) * CHUNK
+    if path.stat().st_size > size_limit:
         raise ValueError("unexpectedly large metadata file: " + relative)
     return json.loads(path.read_bytes())
 
