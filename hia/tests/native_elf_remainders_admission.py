@@ -44,6 +44,14 @@ def fixed(actual, expected, label):
     require(all(exact(actual.get(key), value) for key, value in expected.items()), label)
 
 
+def producer_schema(build):
+    if "source_package_framing" in build:
+        require(build["source_package_framing"] == "native-hia-source-package-layout-v1",
+                "ELF remainder source framing selection differs")
+        return "codex.hia.native-source-producer.v6"
+    return "codex.hia.native-source-producer.v5"
+
+
 def request(raw, image_hash, source_hash, capacity, workspace, image_suffix, source_suffix, output_suffix, image_format):
     row = decode(raw)
     require(set(row) == {"format", "image", "image_sha256", "source", "source_sha256",
@@ -243,7 +251,7 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
                     "startup-budget request or fixed original object differs")
             producer = decode(bind(directory / "native-producer/producer-receipt.json",
                                    build["native_producer_receipt_sha256"]))
-            fixed(producer, {"schema": "codex.hia.native-source-producer.v5",
+            fixed(producer, {"schema": producer_schema(build),
                              "startup_object_backend": MODE, "budget_object_recipe_sha256": digest,
                              "runtime_startup_assembler": False, "startup_commands": [],
                              "budget_object_sha256": sha(product)},
@@ -269,7 +277,7 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
             require(product == original[64:308], "native launcher text differs from its input section")
             receipt = decode(bind(directory / "native-producer/producer-receipt.json",
                                   build["native_producer_receipt_sha256"]))
-            fixed(receipt, {"schema": "codex.hia.native-source-producer.v5",
+            fixed(receipt, {"schema": producer_schema(build),
                             "startup_text_backend": MODE, "launcher_text_recipe_sha256": digest},
                   "source producer did not use the selected native launcher extraction")
             image = bind(directory / "native-producer/producer.elf", receipt["producer_sha256"])
@@ -427,7 +435,7 @@ def admit_entry_packing(directory, build, backend, selection, bind):
     require(driver["runtime_job_id"] is None or type(driver["runtime_job_id"]) is str,
             "entry packing runtime job identity differs")
     producer = decode(bind(directory / "native-producer/producer-receipt.json", build["native_producer_receipt_sha256"]))
-    fixed(producer, {"schema": "codex.hia.native-source-producer.v5",
+    fixed(producer, {"schema": producer_schema(build),
                     "entry_packing_backend": "native-hia-producer-entry-window-v1",
                     "entry_packing_recipe_sha256": recipe_hash, "producer_sha256": sha(image),
                     "execution_image_sha256": sha(product)}, "producer did not consume the exact packed image")

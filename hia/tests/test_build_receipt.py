@@ -17,6 +17,7 @@ from native_elf_naming_admission import selected as naming_selected
 from native_elf_naming_mutations import rejected_cases as rejected_naming_cases
 from native_elf_shared_admission import selected as shared_selected
 from native_elf_shared_mutations import rejected_cases as rejected_shared_cases
+from native_source_layout_mutations import selected as layout_selected, rejected_cases as rejected_layout_cases
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -166,6 +167,9 @@ def main():
             rejected_naming_cases(native, module, lambda label: run(label, module, False))
         if shared_selected(json.loads(inputs[native / "build.json"])):
             rejected_shared_cases(native, module, lambda label: run(label, module, False))
+        if layout_selected(json.loads(inputs[native / "build.json"])):
+            run("source-layout-unchanged", module, True)
+            rejected_layout_cases(native, module, lambda label: run(label, module, False))
         for raw in [inputs[receipt] + b"extra=value\n", inputs[receipt].replace(b"\n", b"\r\n"),
                     inputs[receipt].replace(b"module=" + module.encode(), b"other=" + module.encode())]:
             receipt.write_bytes(raw)
