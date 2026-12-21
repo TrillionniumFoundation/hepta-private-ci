@@ -1,6 +1,8 @@
-# Critic V2：只读身份准备协议
+# Critic 科学 V2：身份准备修订 V2 协议
 
 本组只生成将来的身份冻结，不运行 62 例、366 项数学检查，不导入四个 critic 科学模块或旧 finite_oracle。编写和 AST 解析不构成执行授权。
+
+准备程序 V1 已真实 failed/exit1，错误为拒绝标准库链接，未生成 freeze、未运行科学。原源码、实际回包和输出保留。只读诊断在固定 stdlib 中发现下列三个入口；本修订尚未执行，须重新审阅、发布与明确新版本授权，不复用失败 V1 的 key 或输出。
 
 ## 固定内容
 
@@ -16,13 +18,15 @@
 
 准备、外层和科学进程均使用 -I -S -B -X pycache_prefix=<新任务空目录>，保留 assertions。-B 只禁止写入 pyc，因此额外空缓存前缀用来避免读取旧未绑定 pyc；不修改用户全局缓存。缓存目录必须 canonical、普通目录、首末为空。-S 明确关闭 site 初始化，不删除或伪装现有环境变量。若非空 LD_PRELOAD、LD_LIBRARY_PATH 或 LD_AUDIT 存在，拒绝并只记录键名。
 
-runtime_identity 只做正常标准库导入（包括 fractions/decimal/ctypes 的模块加载），不生成数学案例。它枚举已解析 stdlib 目录全部普通文件，排除任意层级的 site-packages 和 __pycache__，拒绝其他 symlink/special entry，界限为 4096 文件、256 MiB。实际导入的非内建模块必须在该树中；可选 stdlib zip 若实际用于模块来源而不满足文件归属门，将失败，不临时放宽。
+runtime_identity 只做正常标准库导入（包括 fractions/decimal/ctypes 的模块加载），不生成数学案例。固定 stdlib 根为 /usr/lib/python3.14，枚举全部普通文件，排除任意层级的 site-packages 和 __pycache__，界限仍为 4096 普通文件、256 MiB。仅允许精确入口 _sysconfigdata__x86_64-linux-gnu.py、sitecustomize.py、config-3.14-x86_64-linux-gnu/libpython3.14.so 的既观察 readlink 首层文本；最终目标分别必须为同树 _sysconfigdata__linux_x86_64-linux-gnu.py、/etc/python3.14/sitecustomize.py、/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0。第三条唯一额外链节点允许 /usr/lib/x86_64-linux-gnu/libpython3.14.so.1。
 
-同时保存 isolated sys.path、缺失的可选查找路径、模块来源、builtins 及本进程 /proc/self/maps 指向的实际文件身份。只读自己的映射，不枚举其他进程。冻结范围是 stdlib 普通文件、声明 zip 和元数据导入后的已映射文件；不声称冻结 OS 服务、未来任意动态库或整个操作系统。
+每条链逐层记录路径与原 readlink 文本；拒绝未列链节点、循环、超过8层、链接目录和非普通最终文件，父目录也不得通过链接。冻结包含全部链与最终普通目标的 bytes/SHA，首末必须相同；读取权限错误直接失败，不扩大权限。三个入口必须恰好出现，其他链接继续拒绝。-S 保持，且 sitecustomize/usercustomize 必须不在 sys.modules；读取其文件身份不等于导入或执行它。实际导入的非内建模块仍须在 stdlib 树中；可选 stdlib zip 若用于模块来源而不满足文件归属门，将失败。
+
+同时保存 isolated sys.path、缺失的可选查找路径、模块来源、builtins 及本进程 /proc/self/maps 指向的实际文件身份。只读自己的映射，不枚举其他进程。冻结范围是 stdlib 普通文件、三条显式链接链及普通目标、声明 zip 和元数据导入后的已映射文件；不声称冻结 OS 服务、未来任意动态库或整个操作系统。
 
 ## 持久布局与输出
 
-建议任务根为 /home/qian-qi/.cache/ndu-recursive-critic-282018167c22-v1。fixed 下是 recursive_critic_qualification_20261221、recursive_critic_bounds_20261221、recursive_reach_adjoint_20261221、execution、ownership；其中源码和旧参考目录必须恰含所声明普通文件。准备时科学/外层目录尚无 SOURCE_FREEZE.json。
+本修订建议使用全新任务根 /home/qian-qi/.cache/ndu-recursive-critic-282018167c22-v2；V1根不变。fixed 下是 recursive_critic_qualification_20261221、recursive_critic_bounds_20261221、recursive_reach_adjoint_20261221、execution、ownership；其中源码和旧参考目录继续只允许所声明普通非链接文件，三个系统链接例外绝不扩展到源码或 Owner。准备时科学/外层目录尚无 SOURCE_FREEZE.json。
 
 准备 output 必须是全新目录且位于 fixed 树之外；pycache_prefix 也应使用任务根下的独立新空目录。将来 qualification_v1 与 fixed 同级，满足科学程序禁止输出落入其 source parent 的条件。
 
