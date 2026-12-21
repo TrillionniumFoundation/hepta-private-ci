@@ -56,10 +56,10 @@ episode使用固定父checkpoint，不是114次连续累积更新。历史完成
 - 外部原生Neuron只进入另一条冻结32→16→2、562参数的bootstrap比较器，没有进入Laya raw PRICE支路的已证实连边。
 
 校准为
-\[
+$$
 p_{\mathrm{served}}=\pi+w(p_{\mathrm{raw}}-\bar p),\quad
 w=0.0397510467570488.
-\]
+$$
 如果重新拟合profile，raw PRICE会影响profile，必须换用新的依赖绑定。固定profile下输出变化不能直接归入raw Brier改善。
 
 当前predictive utility接收raw Brier的负损失事件instant=-loss/n，折扣exp(-Δanchor_ms/3600000)。该指标不能直接解释为实际交易利润或完整NDU效用。
@@ -67,6 +67,18 @@ w=0.0397510467570488.
 主模型的F32 temperature=[1,1,1] buffer不参与此forward；独立ACT temperature=2688.9150390625实际用于float64 softmax。不能仅凭大logits诊断“缺温度”。
 
 来源和完整图见[已发布Laya绑定](https://github.com/TrillionniumFoundation/hepta-runtime/tree/62ab28dd2035b14e573a5e2f80bf503e5566f418/experiments/weight/hia_causal_scope_20261220/laya)。
+
+### 2.4 后续追溯：历史输入身份、Reset 与 ACT 语义
+
+进一步只读核验了冻结dataset（6,280,109字节、512行）与历史capture的6,241个payload文件（30,615,774字节），全部SHA一致。32条PRICE训练选择和480条capture的输入身份/类别均可重建；这两组不相交。40条ACT训练行与capture的重合仍未验证，480条又已用于历史研究，因此不称为全体训练独立或新的heldout。
+
+Laya单行网络没有跨行循环状态，但quote→row确有Reset：超过30秒断点则保留最近连续后缀，选点至少相隔10秒，最多24点，构造行至少6点，live末报价要求5秒内。该输入窗口法则不等同于外部Hepta Neuron的First-Passage/Reset。
+
+ACT在这里是ACT/ESCALATE的父模型答案处理判定，不是BUY/SELL或交易许可。PRICE标签使用300秒horizon、限定结果时间与七类bps边界；没有据此建立完整交易收益法则。
+
+五类身份已有真实源码、tokenizer、数据和部分执行记录；历史capture未记录完整autocast、确定性算法、attention/backend及相关实现依赖。不能把11月4日训练、12月20日capture和当前live环境拼成一个完整运行上下文，也没有据此强行生成可准入的BehaviorContext。
+
+证据：[IDENTITY_GROUNDING_REVIEW.md](pocket4/IDENTITY_GROUNDING_REVIEW.md)、[IDENTITY_GROUNDING_PUBLIC.json](pocket4/IDENTITY_GROUNDING_PUBLIC.json)、[历史字节核验](pocket4/HISTORICAL_DATA_READBACK_PUBLIC.json)。
 
 ## 3. 最新论文支持的方法和边界
 
@@ -132,11 +144,11 @@ development已用于原checkpoint选择和历史诊断，不独立。official te
 | ridge_no_bias / adam_no_bias | 80个readout；原offset不变 |
 | ridge_bias_only / adam_bias_only | 10个offset |
 
-no_bias不把偏置置零，也不采用方法私有归一化。令原logits为\(Z_0\)，写集设计矩阵为\(X_M\)，one-hot为\(Y\)，残差\(R=Y-Z_0\)：
+no_bias不把偏置置零，也不采用方法私有归一化。令原logits为$Z_0$，写集设计矩阵为$X_M$，one-hot为$Y$，残差$R=Y-Z_0$：
 
-\[
+$$
 J(D)=\frac{1}{2n}\|X_MD-R\|_F^2+\frac{\lambda}{2}\|D\|_F^2.
-\]
+$$
 
 正则作用于相对原参数的改变量，包括可写bias。预定λ为10⁻⁸、10⁻⁶、10⁻⁴、10⁻²、1；每个body/写集由ridge development logit MSE选λ，配对Adam共用。Adam固定512步、学习率0.02、解析全批梯度，无body backward。
 
@@ -182,16 +194,16 @@ Full ridge比原模型分别下降3.316和8.433个百分点。全部12个非零�
 - L-BFGS-B：1.8633×10⁻¹⁴。
 - CG：2.3394×10⁻²¹。
 
-数学原因：对\(\lambda>0\)，
+数学原因：对$\lambda>0$，
 
-\[
+$$
 H=X_M^\top X_M/n+\lambda I\succ0,\qquad
 D^*=H^{-1}X_M^\top R/n,
-\]
-\[
+$$
+$$
 J(D)-J(D^*)=
 \tfrac12\operatorname{tr}((D-D^*)^\top H(D-D^*))\ge0.
-\]
+$$
 
 固定body、写集和二次目标后，充分收敛的直接解与梯度解达到同一唯一最优点。求解效率可以不同，不能把有限步梯度未收敛造成的差异解释为直接编辑固有质量优势。更快求解错误代理目标，仍会得到不合格模型。
 
@@ -256,7 +268,7 @@ scope通过仅允许进入后续评估，始终不声明model_quality_proven或p
 
 ### 7.3 复用既有事务
 
-已发布62ab28…包含既有Rust artifact/cohort事务：完整文件SHA、tensor descriptor与声明的五项identity、精确字节写集、journal、预算和恢复源文件身份。HIA补丁与EvaluationSubject读回接口在另一个研究分支，不能把两条分支独立通过的组件视为已集成。
+已发布62ab28…包含既有Rust artifact/cohort事务：完整文件SHA、tensor descriptor与声明的五项identity、精确字节写集、journal、预算和恢复源文件身份。HIA补丁与EvaluationSubject读回接口在[固定研究提交b87cdd](https://github.com/TrillionniumFoundation/hepta-runtime/tree/b87cddaffb3afe1d7c9d854a77f9d74af7e6a0d8/src/mcp)，不能把两条分支独立通过的组件视为已集成。
 
 完整流程是：真实loader读取→机制假设→scope检查→确定性编辑程序→影子patch与读回→失效缓存重算→旧能力/任务/风险/NDU验收→owner原子发布影子artifact；失败时另建恢复artifact并核对原始全文件SHA。现有restore不覆盖源/候选，也不切换生产incumbent。scope/context是其中新增的前置环节。
 
@@ -264,11 +276,11 @@ scope通过仅允许进入后续评估，始终不声明model_quality_proven或p
 
 ## 8. NDU优化应怎样落地
 
-在合法候选空间\(\mathcal C\)中，目标可写为：
+在合法候选空间$\mathcal C$中，目标可写为：
 
-\[
+$$
 \max_{\Delta\in\mathcal C}U_{\mathrm{NDU}}(\theta+\Delta)
-\]
+$$
 
 并满足旧能力、风险、资源和解析约束。该式不等于全局最优算法。实际求解前需要固定状态、目标、transition/Reset/观察律、执行费用及独立验收方法。
 
@@ -287,7 +299,7 @@ Hepta解析结构适合缩小写集、检查概率与单调性、构造可直接
 | 候选验收决定 | 已完成 | 保留两个原模型，拒绝12个非零候选 |
 | 干净恢复科学输入 | 已完成 | 10个输入逐字节一致 |
 | 原生scope与host边界 | 已完成组件验证 | 29292原生用例、33上下文用例和实际绑定 |
-| Laya新增独立质量证据 | 未闭合 | 无新成熟标签，行情陈旧，完整评估身份缺5项 |
+| Laya新增独立质量证据 | 未闭合 | 无新成熟标签，行情陈旧；历史五类证据已追溯，完整live数值/loader上下文仍不足 |
 | 全局NDU实际闭环 | 未闭合 | 目标、状态、执行和transition统一绑定不足 |
 | 完整HIA WSP owner/MCP集成 | 未闭合 | 新scope/context尚未接入全模型生产链 |
 | WISP官方机器人复现 | 代码可用性阻断 | 作者页当时仍标代码待发布 |
@@ -302,6 +314,7 @@ Hepta解析结构适合缩小写集、检查概率与单调性、构造可直接
 按[REPRODUCE.md](study/REPRODUCE.md)在新目录恢复输入，依次prepare、qualify、fit-dev。已完成的目录不再用于测试。
 
 - [目标语义与有限集间隔保护](OBJECTIVE_ANALYSIS.md)
+- [实际Laya五类身份追溯](pocket4/IDENTITY_GROUNDING_REVIEW.md)
 - [科学源码](study/study.py)
 - [收敛对照源码](study/posttest_convergence.py)
 - [固定公开输入恢复器](study/restore_inputs.py)

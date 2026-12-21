@@ -6,16 +6,16 @@
 
 设K分类的logits为z，one-hot标签为e_y。概率为标准温度T=1的softmax(z)，与本次HCSN评分函数一致。任意实数c都满足：
 
-\[
+$$
 \mathrm{softmax}(z+c\mathbf1)=\mathrm{softmax}(z).
-\]
+$$
 
 但采用按K个坐标平均的logit平方误差时：
 
-\[
+$$
 L(z+c\mathbf1,e_y)-L(z,e_y)
 =2c\,\mathrm{mean}(z-e_y)+c^2.
-\]
+$$
 
 这一平移式针对所定义MSE指标，不直接等于含正则的完整优化目标差。因此相同的分类概率、交叉熵和决策，可以对应不同的logit MSE。降低该MSE不能单独作为行为质量改善依据。这是目标定义的性质，与使用闭式解还是梯度法无关。
 
@@ -23,17 +23,17 @@ L(z+c\mathbf1,e_y)-L(z,e_y)
 
 假设某个输入上恰好z=e_y。此时logit MSE=0，且无并列情况下分类正确。但softmax输出为：
 
-\[
+$$
 p_y=\frac{e}{e+K-1},\qquad
 p_j=\frac1{e+K-1}\quad(j\ne y).
-\]
+$$
 
 相应交叉熵和每行概率Brier（各类别平方误差之和，不除以K）为：
 
-\[
+$$
 \mathrm{CE}=\log(e+K-1)-1,\qquad
 \mathrm{Brier}=\frac{K(K-1)}{(e+K-1)^2}.
-\]
+$$
 
 K=10时：
 
@@ -54,34 +54,34 @@ K=10时：
 
 固定表示，将bias合入设计向量x_i，输出为：
 
-\[
+$$
 z_{ij}=x_i^\top\theta_j.
-\]
+$$
 
 令原唯一argmax类别为a_i，原成对间隔为：
 
-\[
+$$
 m_{ij}=x_i^\top(\theta_{a_i}-\theta_j)>0\quad(j\ne a_i).
-\]
+$$
 
-编辑后列增量为\(\Delta_j\)。在指定保护输入上保持原预测的充分条件是：
+编辑后列增量为$\Delta_j$。在指定保护输入上保持原预测的充分条件是：
 
-\[
+$$
 x_i^\top(\Delta_{a_i}-\Delta_j)>-m_{ij}
 \quad\text{对所有保护输入和所有 }j\ne a_i.
-\]
+$$
 
 证明：新成对间隔等于左侧增量加旧间隔，仍严格为正。保护的是原预测，不自动代表原预测正确。该约束可由保存的固定特征直接检查，无需对body反向传播。这里保持的是margin严格为正，不是margin的原数值。
 
 由Cauchy–Schwarz还得到保守范数门：
 
-\[
+$$
 \|\Delta\|_F<
 \min_i\frac{\min_{j\ne a_i}m_{ij}}{\sqrt2\|x_i\|_2}.
-\]
+$$
 
 因为
-\(\|\Delta_{a_i}-\Delta_j\|_2\le\sqrt2\|\Delta\|_F\)。
+$\|\Delta_{a_i}-\Delta_j\|_2\le\sqrt2\|\Delta\|_F$。
 该门只有在指定输入具有严格正间隔时提供正半径；并列决策需单独处理，不能用正半径结论覆盖。
 
 ### 适用范围
