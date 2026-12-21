@@ -5,6 +5,11 @@ name = "codex-hepta-infer-worker-host"
 version.workspace = true
 publish = false
 
+[package.metadata.cargo-shear]
+# Linux tests include hepta-agentd/tests/support/recovery.rs, which uses anyhow.
+# Keep the direct dev-dependency for that shared fixture module.
+ignored = ["anyhow"]
+
 [features]
 # Normal workers retain the Agentd product profile. Agentd's own development
 # dependency disables this forwarding to preserve its explicit read-only build.
