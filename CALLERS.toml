@@ -227,7 +227,7 @@ id = "final_use_claim_raw"
 symbol = "FinalUseAuthority::claim"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
-definition_markers = ["pub fn claim(", "ControlRequired", "verify_strict", "used_nonces"]
+definition_markers = ["pub fn claim(", "ControlRequired", "verify_exact_grant", "candidate.key.verify(&input, &signed.signature)", "used_nonces"]
 product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs", "codex-rs/hepta-memory/src/production_hos2_dispatch.rs", "codex-rs/hepta-memory/src/production_cognitive_entry.rs", "codex-rs/hepta-memory/src/production_typed_memory.rs"]
 caller_markers = ["authority", "binding"]
 
@@ -330,7 +330,7 @@ id = "final_use_approval_verify"
 symbol = "FinalUseApprovalVerifier::verify"
 call_pattern = "approval_verifier\\s*\\.\\s*verify\\s*\\("
 definition_path = "codex-rs/hepta-contracts/src/final_use_control.rs"
-definition_markers = ["pub struct FinalUseApprovalVerifier", "pub fn verify(", "verify_strict"]
+definition_markers = ["pub struct FinalUseApprovalVerifier", "pub fn verify(", "self.verify_with_key_id(grant, signed)", "candidate.key.verify(input, signature)"]
 product_callers = ["codex-rs/hepta-bao-adapter/src/final_use_host.rs"]
 caller_markers = ["approval_verifier", ".verify(grant, approval)", "BaoFinalUseHostError::Control"]
 
@@ -592,7 +592,13 @@ forbidden = ["impl Default for FinalUseAuthority", "pub fn permit_all"]
 
 [[protected_file]]
 path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
-required = ["pub fn claim(", "pub fn claim_controlled(", "verify_strict", "used_nonces", "validate_grant_live"]
+required = ["pub fn claim(", "pub fn claim_controlled(", "verify_exact_grant", "candidate.key.verify(&input, &signed.signature)", "used_nonces", "validate_grant_live"]
+required_function_order = [
+  { function = "fn claim(", sequence = ["self.0.control_profile.is_some()", "return Err(FinalUseError::ControlRequired)", "self.verify_exact_grant(signed, expected)?", "self.claim_verified(signed, input,"] },
+  { function = "fn claim_controlled(", sequence = [".ok_or(FinalUseError::ControlProfileMismatch)?", "self.verify_exact_grant(&envelope.grant, expected)?", "profile.verify_control(envelope, self.now_unix_ms()?)?", "self.claim_verified(&envelope.grant, input, Some(control))"] },
+  { function = "fn verify_exact_grant(", sequence = ["signed.grant.schema_version != self.0.profile.grant_schema()", "signed.grant.signing_bytes()?", "signed.grant.signer_id != self.0.signer_id || &signed.grant.binding != expected", "signed.grant.authority_epoch >= candidate.not_before_authority_epoch", "signed.grant.authority_epoch <= candidate.not_after_authority_epoch", "candidate.key.verify(&input, &signed.signature)", "if !verified", "return Err(FinalUseError::InvalidSignature)", "Ok(input)"] },
+  { function = "fn claim_verified(", sequence = ["self.0.ensure_current_effect_state(state)?", "self.0.validate_grant_live(", "state.used_nonces.contains(&signed.grant.nonce)", "state.used_nonces.len() >= MAX_CLAIMS", "state.used_nonces.insert(signed.grant.nonce)", "frontier_store.compare_and_set(", ".append_claim(state.head.authority_epoch, signed.grant.nonce)", "self.0.validate_grant_live(", "Ok(VerifiedUseToken"] },
+]
 forbidden = ["impl Default for FinalUseAuthority", "pub fn permit_all"]
 
 [[protected_file]]
@@ -602,8 +608,23 @@ forbidden = ["impl Default for FinalUseAuthority", "pub fn permit_all"]
 
 [[protected_file]]
 path = "codex-rs/hepta-contracts/src/final_use_control.rs"
-required = ["pub struct FinalUseApprovalVerifier", "pub struct FinalUseRevocationFeedVerifier", "pub struct FinalUseRevocationConvergenceVerifier", "pub struct FinalUseTrustKey", "pub fn new_with_keys(", "RevocationFeedStale", "verify_strict", "update_revocations", "missing_nodes"]
+required = ["pub struct FinalUseApprovalVerifier", "pub struct FinalUseRevocationFeedVerifier", "pub struct FinalUseRevocationConvergenceVerifier", "pub struct FinalUseTrustKey", "pub fn new_with_keys(", "RevocationFeedStale", "self.verify_with_key_id(grant, signed)", "candidate.key.verify(input, signature)", "update_revocations", "missing_nodes"]
+required_function_order = [
+  { function = "fn verify_with_key_id(", sequence = ["signed.approval.schema_version != self.profile.grant_schema()", "grant.grant.schema_version != self.profile.grant_schema()", "signed.approval.signer_id != grant.grant.signer_id", "signed.approval.grant_id != grant.grant.grant_id", "signed.approval.authority_epoch != grant.grant.authority_epoch", "signed.approval.grant_sha256 != grant_digest(&grant.grant)?", "return Err(FinalUseControlError::InvalidApproval)", "signed.approval.signing_bytes()?", "verify_key_ring("] },
+]
+required_order = [
+  ["fn verify_key_ring<'a>(", "authority_epoch < candidate.not_before_authority_epoch", "authority_epoch > candidate.not_after_authority_epoch", "continue;", "candidate.key.verify(input, signature)", "return Ok(&candidate.key_id);", "Err(FinalUseControlError::InvalidSignature)"],
+]
 forbidden = ["impl Default for FinalUseApprovalVerifier", "impl Default for FinalUseRevocationFeedVerifier", "permit_all"]
+
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/authority_authentication.rs"
+required = ["pub(crate) enum PinnedAuthorityKey", "pub(crate) fn verify(", "Self::Classical(key) => Signature::from_slice(signature)", "key.verify_strict(message, &signature).is_ok()", "Self::MlDsa65(key) => key.verify_exact_message(message, signature).is_ok()"]
+required_function_order = [
+  { function = "fn verify(", sequence = ["Self::Classical(key)", "Signature::from_slice(signature)", "key.verify_strict(message, &signature).is_ok()"] },
+  { function = "fn verify(", sequence = ["Self::MlDsa65(key)", "key.verify_exact_message(message, signature).is_ok()"] },
+]
+forbidden = ["impl Default for PinnedAuthorityKey", "pub fn permit_all"]
 
 [[protected_file]]
 path = "codex-rs/hepta-contracts/src/authority_lease.rs"
