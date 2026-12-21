@@ -1,23 +1,40 @@
 # Rust UI workspace
 
-This standalone workspace retains `core`, `web` and `robrix-ui` with its exact
-lock. `robrix-ui` is the shared Rust/Makepad renderer; `core` contains bounded
-state and owner-facing types; `web` is internal Rust compatibility code.
+This standalone workspace retains `core`, `web` and `robrix-ui` and its
+normally generated lock. The Robrix-derived Rust/Makepad renderer shares the
+bounded core. The retained Rust DOM application keeps its authenticated
+controller, transport, recovery and tests.
 
-Use the standalone UI manifest and its explicit stable toolchain. The gateway
-separately follows the canonical backend toolchain manifest:
+Host checks use Rust 1.99.0. From `apps/hepta-control-ui`:
 
 ```sh
-cargo +1.95.0 check --locked --manifest-path Cargo.toml --target wasm32-unknown-unknown -p hepta-robrix-ui
-cargo +1.95.0 nextest run --locked --manifest-path Cargo.toml -p hepta-control-core -p hepta-robrix-ui --no-default-features --lib
+npm test
+npm run test:robrix:rust
+npm run test:rust
+npm run build
+npm run test:tooling
+npm run test:python
 ```
 
-Run `npm run build` from the parent application directory for the owned WASM
-package. Run `npm run desktop` for the shared native preview with verified font
-resources and per-invocation staging; a direct unprepared `cargo run` is not a
-supported resource-complete build. Platform development libraries are required.
+`npm test` retains the JavaScript contract tests. The Rust script uses the
+repository's `just test` entry with the explicit standalone manifest and
+nextest configuration, a 60-second case budget and zero retries. Browser
+packaging and SDK checks require the exact built artifact; source compilation
+does not qualify rendered pixels.
 
-The builder's exact SDK/nightly pins, patches, licenses and source guards are
-part of the build contract. Keep generated HTML, framework glue, WASM and font
-assets from one verified build. See the [application guide](../README.md) for
-product integration, owner and qualification limits.
+Run `npm run desktop` for the staged shared native preview with verified font
+resources. Platform development libraries are required. Direct unprepared
+`cargo run` is not a resource-complete build.
+
+The WASM packager independently retains `nightly-2026-10-02` and
+`rustc 1.101.0-nightly (c36f14571 2026-10-01)`. Exact SDK transformations,
+licenses, source guards and resource hashes remain part of the build contract.
+Keep generated HTML, glue, WASM and fonts from one verified build. See the
+[application guide](../README.md) for the gateway modes and qualification limits.
+
+The existing shared `chat` public types retain their original identity;
+`robrix_chat` remains a public alias for existing renderer callers. Browser and
+desktop staging both retain the two real `apps/hepta-ui-shared` source files and
+their repository-relative layout. The old automatic UI workflow is archived.
+These commands are explicit manual entrypoints and do not reuse historical
+source/merge, physical-input or native-rendering acceptance results.

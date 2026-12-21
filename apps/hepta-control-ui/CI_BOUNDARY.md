@@ -1,5 +1,40 @@
 # UI test and CI boundaries
 
+## Current reviewed functional union
+
+This section describes the current source candidate. The sections below retain
+earlier integration checkpoints, including their original source identities and
+results. Those historical results do not qualify this later source tree.
+
+`npm test` retains the existing three compatibility test files. `test:tooling`
+now explicitly selects the two normal owner-response helper suites, browser
+identity checks, workspace patch relocation, and owned artifact lifetime tests.
+`test:python` explicitly selects evidence grouping and native-composition JUnit
+contract tests. Neither new entrypoint uses a diagnostic-discovering wildcard.
+The existing archived SDK probes and newly unprocessed archived paths remain
+outside this reviewed functional execution scope. No archived workflow is
+reactivated or represented as a current required check.
+
+The original Page.Route helper and its test remain unchanged. The separate
+`hold-original-owner-response.mjs` helper retains the actual original bounded
+response through CDP and waits for all accepted response callbacks before
+finishing cleanup. Both helpers are test controls; they provide no production
+owner authority or physical browser/device acceptance.
+
+Current Rust commands select 1.99.0. The retained UI installer pins nextest
+0.9.146. The two complete native-composition test vectors are preserved in
+`test/fixtures/native-composition-commands.6e571e5d.json`, projected from workflow
+blob `8e112acbb251feba73174e9616d66027de0c004c` at the recorded source commit.
+The new Python test checks the fixture hash, origin, both exact commands and the
+explicit UI configuration. It does not need an active copy of that old workflow.
+
+The current merge still needs source-bound formatting, Rust tests, and the
+explicit normal tooling tests. Declaring these entrypoints or retaining older
+receipts does not provide a current passing result. Native renderer, fonts, IME,
+accessibility, and browser product acceptance remain separate scopes.
+
+## Preserved earlier integration checkpoints
+
 This integration keeps the current control UI and adds the separate Robrix implementation. Historical test source does not constitute a current qualification result.
 
 ## Current entrypoints

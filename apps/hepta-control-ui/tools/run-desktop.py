@@ -46,6 +46,6 @@ if __name__ == "__main__":
     # subprocess.run waits for (and on interruption terminates) its child before
     # the context removes this invocation's files. Other previews are untouched.
     with staged_workspace(source, fonts.prepare) as staged:
-        subprocess.run(["cargo", "+1.95.0", "run", "--locked", "--manifest-path", str(staged / "Cargo.toml"),
+        subprocess.run(["cargo", "+1.99.0", "run", "--locked", "--manifest-path", str(staged / "Cargo.toml"),
                         "-p", "hepta-robrix-ui", "--bin", "hepta-robrix", *(["--offline"] if args.offline else []), *remaining],
                        env=env, check=True)

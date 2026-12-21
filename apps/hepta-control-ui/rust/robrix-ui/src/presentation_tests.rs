@@ -13,6 +13,16 @@ use hepta_control_core::chat_timeline::History;
 use hepta_control_core::chat_timeline::Message;
 use hepta_control_core::chat_timeline::ProjectionError;
 use hepta_control_core::chat_timeline::ViewFence;
+use hepta_control_core::objective_ui::ObjectiveUiBinding;
+use hepta_control_core::objective_ui::ObjectiveUiCommand;
+use hepta_control_core::objective_ui::ObjectiveUiError;
+use hepta_control_core::objective_ui::ObjectiveUiObservation;
+use hepta_control_core::objective_ui::ObjectiveUiPhase;
+use hepta_control_core::objective_ui::ObjectiveUiPort;
+use hepta_control_core::objective_ui::ObjectiveUiRequest;
+use std::sync::Arc;
+use std::sync::atomic::AtomicUsize;
+use std::sync::atomic::Ordering;
 
 fn source(workspace: &ChatWorkspace) -> RoomKey {
     project(workspace, 1000, TimelineWindow::default()).active_room
@@ -50,6 +60,96 @@ fn install(workspace: &mut ChatWorkspace, principal: &str) {
             1000,
         )
         .unwrap();
+}
+
+#[derive(Default)]
+struct ObjectiveProjectionCalls {
+    requests: AtomicUsize,
+    polls: AtomicUsize,
+    closes: AtomicUsize,
+}
+
+impl ObjectiveProjectionCalls {
+    fn snapshot(&self) -> [usize; 3] {
+        [
+            self.requests.load(Ordering::SeqCst),
+            self.polls.load(Ordering::SeqCst),
+            self.closes.load(Ordering::SeqCst),
+        ]
+    }
+}
+
+struct ObservedObjectivePort {
+    binding: ObjectiveUiBinding,
+    observation: Option<ObjectiveUiObservation>,
+    calls: Arc<ObjectiveProjectionCalls>,
+}
+
+impl ObjectiveUiPort for ObservedObjectivePort {
+    fn binding(&self) -> &ObjectiveUiBinding {
+        &self.binding
+    }
+
+    fn request(
+        &mut self,
+        _command: ObjectiveUiCommand,
+        _presentation_epoch: u64,
+        _room: u64,
+        _draft: &str,
+    ) -> Result<ObjectiveUiRequest, ObjectiveUiError> {
+        self.calls.requests.fetch_add(1, Ordering::SeqCst);
+        Err(ObjectiveUiError::Unavailable)
+    }
+
+    fn poll(&mut self) -> Option<ObjectiveUiObservation> {
+        self.calls.polls.fetch_add(1, Ordering::SeqCst);
+        self.observation.take()
+    }
+
+    fn close(&mut self) {
+        self.calls.closes.fetch_add(1, Ordering::SeqCst);
+    }
+}
+
+fn workspace_with_observed_objective() -> (ChatWorkspace, Arc<ObjectiveProjectionCalls>) {
+    let mut workspace = ChatWorkspace::default();
+    install(&mut workspace, "human:one");
+    assert!(workspace.edit("hello".into()));
+    let calls = Arc::new(ObjectiveProjectionCalls::default());
+    let binding = ObjectiveUiBinding {
+        owner: scope("human:one"),
+        owner_expires_at_ms: 100_000,
+        window_id: "presentation-expiry".into(),
+        window_generation: 1,
+        presentation_epoch: workspace.presentation_epoch(),
+        room: workspace.active_id(),
+        // SHA-256 of the unchanged local draft "hello"; this fixture grants nothing.
+        draft_sha256: [
+            0x2c, 0xf2, 0x4d, 0xba, 0x5f, 0xb0, 0xa3, 0x0e, 0x26, 0xe8, 0x3b, 0x2a, 0xc5, 0xb9,
+            0xe2, 0x9e, 0x1b, 0x16, 0x1e, 0x5c, 0x1f, 0xa7, 0x42, 0x5e, 0x73, 0x04, 0x33, 0x62,
+            0x93, 0x8b, 0x98, 0x24,
+        ],
+    };
+    let observation = ObjectiveUiObservation {
+        binding: binding.clone(),
+        sequence: 1,
+        phase: ObjectiveUiPhase::Prepared,
+        retained_publication: None,
+        can_cancel: true,
+        can_refresh: true,
+    };
+    workspace
+        .install_objective_owner(
+            Box::new(ObservedObjectivePort {
+                binding,
+                observation: Some(observation),
+                calls: Arc::clone(&calls),
+            }),
+            1000,
+        )
+        .unwrap();
+    assert_eq!(calls.snapshot(), [0, 1, 0]);
+    (workspace, calls)
 }
 
 fn history(
@@ -674,4 +774,163 @@ fn parent_tail_redraw_deduplicates_layout_and_does_not_replace_user_intent() {
     assert!(tracker.request_tail_redraw(true, 10.0, false, 60, -140.0, [1280.0, 600.0]));
     assert!(!tracker.request_tail_redraw(true, 10.0, false, 60, f64::NAN, size));
     assert!(!tracker.request_tail_redraw(true, 10.0, false, 60, -140.0, [0.0, 0.0]));
+}
+
+#[test]
+fn objective_presentation_controls_expire_at_original_owner_deadline() {
+    let (workspace, _calls) = workspace_with_observed_objective();
+    let before = project(&workspace, 99_999, TimelineWindow::default()).composer;
+    assert_eq!(
+        [
+            before.objective_installed,
+            before.objective_can_submit,
+            before.objective_can_cancel,
+            before.objective_can_refresh,
+        ],
+        [true, true, true, true]
+    );
+    assert_eq!(
+        before.owner_status,
+        "An independently authorized request is ready."
+    );
+    for now_ms in [100_000, 100_001] {
+        let expired = project(&workspace, now_ms, TimelineWindow::default()).composer;
+        assert_eq!(
+            [
+                expired.objective_installed,
+                expired.objective_can_submit,
+                expired.objective_can_cancel,
+                expired.objective_can_refresh,
+            ],
+            [true, false, false, false]
+        );
+        assert_eq!(
+            expired.owner_status,
+            "The original owner session is no longer current."
+        );
+    }
+    // Existing no-clock queries remain available to callers with their own clock contract.
+    assert_eq!(
+        [
+            workspace.objective_can_submit(),
+            workspace.objective_can_cancel(),
+            workspace.objective_can_refresh(),
+        ],
+        [true, true, true]
+    );
+}
+
+#[test]
+fn objective_presentation_controls_reject_regressed_owner_clock() {
+    let (workspace, _calls) = workspace_with_observed_objective();
+    let regressed = project(&workspace, 999, TimelineWindow::default()).composer;
+    assert_eq!(
+        [
+            regressed.objective_installed,
+            regressed.objective_can_submit,
+            regressed.objective_can_cancel,
+            regressed.objective_can_refresh,
+        ],
+        [true, false, false, false]
+    );
+    assert_eq!(
+        regressed.owner_status,
+        "The original owner session is no longer current."
+    );
+    let current = project(&workspace, 1000, TimelineWindow::default()).composer;
+    assert_eq!(
+        [
+            current.objective_installed,
+            current.objective_can_submit,
+            current.objective_can_cancel,
+            current.objective_can_refresh,
+        ],
+        [true, true, true, true]
+    );
+}
+
+#[test]
+fn objective_projection_does_not_dispatch_poll_close_or_mutate_the_draft() {
+    let (workspace, calls) = workspace_with_observed_objective();
+    let before = project(&workspace, 1000, TimelineWindow::default());
+    let draft = workspace.draft().clone();
+    let identity = (workspace.presentation_epoch(), workspace.active_id());
+    for now_ms in [1000, 99_999, 100_000, 100_001, 999] {
+        let _view = project(&workspace, now_ms, TimelineWindow::default());
+    }
+    assert_eq!(workspace.draft(), &draft);
+    assert_eq!(
+        (workspace.presentation_epoch(), workspace.active_id()),
+        identity
+    );
+    assert_eq!(calls.snapshot(), [0, 1, 0]);
+    // A read-only projection neither advances the owner's clock nor retires its port.
+    assert_eq!(project(&workspace, 1000, TimelineWindow::default()), before);
+    drop(workspace);
+    assert_eq!(calls.snapshot(), [0, 1, 1]);
+}
+
+#[test]
+fn ordinary_send_without_objective_preserves_original_refusal_and_draft() {
+    for install_chat_owner in [false, true] {
+        let mut workspace = ChatWorkspace::default();
+        if install_chat_owner {
+            install(&mut workspace, "human:one");
+        }
+        assert_eq!(
+            act(
+                &mut workspace,
+                PresentationCommand::Edit("ordinary local draft".into())
+            ),
+            ActionResult::Applied
+        );
+        let before = project(&workspace, 1000, TimelineWindow::default()).composer;
+        assert_eq!(
+            [
+                before.objective_installed,
+                before.objective_can_submit,
+                before.objective_can_cancel,
+                before.objective_can_refresh,
+            ],
+            [false, false, false, false]
+        );
+        let identity = (workspace.presentation_epoch(), workspace.active_id());
+        let mut expected_draft = workspace.draft().clone();
+        expected_draft.status = ComposeStatus::TransportUnavailable;
+        // The original Enter path reports unavailability; no Objective port exists.
+        assert_eq!(
+            act(&mut workspace, PresentationCommand::RequestSend),
+            ActionResult::SendUnavailable
+        );
+        assert_eq!(workspace.draft(), &expected_draft);
+        assert_eq!(
+            (workspace.presentation_epoch(), workspace.active_id()),
+            identity
+        );
+        let after = project(&workspace, 1000, TimelineWindow::default());
+        assert!(!after.composer.objective_can_submit);
+        assert_eq!(after.composer.delivery, None);
+        assert_eq!(after.timeline.total, 0);
+        assert!(after.timeline.messages.is_empty());
+    }
+}
+
+#[test]
+fn objective_port_for_another_room_keeps_all_objective_controls_disabled() {
+    let (mut workspace, calls) = workspace_with_observed_objective();
+    let original_room = workspace.active_id();
+    assert!(workspace.new_draft());
+    assert_ne!(workspace.active_id(), original_room);
+    assert!(workspace.edit("hello".into()));
+    let view = project(&workspace, 1000, TimelineWindow::default()).composer;
+    assert_eq!(
+        [
+            view.objective_installed,
+            view.objective_can_submit,
+            view.objective_can_cancel,
+            view.objective_can_refresh,
+        ],
+        [false, false, false, false]
+    );
+    assert_eq!(calls.snapshot(), [0, 1, 0]);
 }

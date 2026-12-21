@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,readFile,rm,rename,symlink,readdir} from 'node:fs/promises';
+import {mkdtemp,mkdir,writeFile,readFile,rm,rename,symlink,readdir,realpath} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -9,11 +9,24 @@ import {spawn,spawnSync} from 'node:child_process';
 import {withStagedArtifact,recoverArtifact,loadArtifactSnapshot} from '../tools/owned-artifact-lease.mjs';
 const helper=new URL('../tools/owned-artifact-lease.mjs',import.meta.url).href;
 const runner=fileURLToPath(new URL('../tools/artifact-lock.py',import.meta.url));
+const snapshotChild=fileURLToPath(new URL('./artifact-snapshot-child.mjs',import.meta.url));
+const previewChild=fileURLToPath(new URL('./artifact-preview-child.mjs',import.meta.url));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 async function fixture(t){const root=await mkdtemp(join(tmpdir(),'hepta-artifact-'));t.after(()=>rm(root,{recursive:true,force:true}));return root;}
 async function artifact(path,text,extra={}){await mkdir(path,{recursive:true});const files={'index.html':text,...extra};const pins={};for(const [name,body] of Object.entries(files)){await writeFile(join(path,name),body);pins[name]={bytes:Buffer.byteLength(body),sha256:sha(body)};}const manifest=JSON.stringify({schema:'hepta.robrix-ui.build.v1',browserRuntime:'rust-makepad-wasm',sourceIdentity:{sha256:'a'.repeat(64)},files:pins});await writeFile(join(path,'build-manifest.json'),manifest);return sha(manifest);}
-const locked=(root,script,args=[])=>spawnSync('python3',[runner,root,process.execPath,'--input-type=module','-e',script,'--',...args],{encoding:'utf8',timeout:5000});
+const locked=(root,script)=>spawnSync('python3',[runner,root,process.execPath,'--input-type=module','-e',script],{encoding:'utf8',timeout:5000});
+const lockedModule=(root,module,...args)=>spawnSync('python3',[runner,root,process.execPath,module,...args],{encoding:'utf8',timeout:5000});
 async function waitFor(check){const end=Date.now()+5000;while(Date.now()<end){try{if(await check())return;}catch{}await new Promise(r=>setTimeout(r,20));}throw new Error('Process fixture timed out');}
+
+test('canonical owner root aliases reuse the inherited lock without relaunching',async t=>{
+ const root=await fixture(t),owner=join(root,'owner'),alias=join(root,'owner-alias');
+ await mkdir(owner);await symlink(owner,alias);
+ const script=`import{withArtifactLease}from ${JSON.stringify(helper)};await withArtifactLease(${JSON.stringify(alias)},'build',async lease=>console.log(lease.root));`;
+ const result=locked(alias,script);
+ assert.equal(result.status,0,result.stderr??String(result.error));
+ assert.equal(result.stdout.trim(),await realpath(owner));
+ assert.equal(locked(owner,'').status,0);
+});
 
 test('kernel lock survives killed parent and child, then releases after final grandchild',{skip:process.platform==='win32',timeout:12000},async t=>{
  const root=await fixture(t);
@@ -45,8 +58,7 @@ test('SIGINT, SIGTERM and startup exceptions release the kernel lock',{skip:proc
 
 test('verified snapshot survives replacement and does not retain a preview lock',async t=>{
  const root=await fixture(t);await artifact(join(root,'dist'),'old');
- const script=`import{join}from'node:path';const[helper,root]=process.argv.slice(1);const{withArtifactLease,loadArtifactSnapshot}=await import(helper);const snapshot=await withArtifactLease(root,'preview',()=>loadArtifactSnapshot(join(root,'dist')));console.log(snapshot.buffers.get('index.html').toString());`;
- assert.equal(locked(root,script,[helper,root]).stdout.trim(),'old');assert.equal(locked(root,'').status,0);
+ assert.equal(lockedModule(root,snapshotChild,root,join(root,'dist')).stdout.trim(),'old');assert.equal(locked(root,'').status,0);
  const snapshot=await loadArtifactSnapshot(join(root,'dist'));
  await withStagedArtifact({root},'dist',stage=>artifact(stage,'new'));
  assert.equal(snapshot.buffers.get('index.html').toString(),'old');assert.equal((await loadArtifactSnapshot(join(root,'dist'))).buffers.get('index.html').toString(),'new');
@@ -118,8 +130,7 @@ test('two live previews keep immutable bytes while a rebuild publishes new outpu
  t.after(()=>{for(const server of servers)server.kill('SIGTERM');});
  for(let i=0;i<2;i++){
   const marker=join(root,`preview-${i}`);
-  const script=`import{createServer}from'node:http';import{writeFileSync}from'node:fs';import{join}from'node:path';const[helper,root,marker]=process.argv.slice(1);const{withArtifactLease,loadArtifactSnapshot}=await import(helper);const snapshot=await withArtifactLease(root,'preview',()=>loadArtifactSnapshot(join(root,'dist')));const server=createServer((req,res)=>res.end(snapshot.buffers.get('index.html')));server.listen(0,'127.0.0.1',()=>writeFileSync(marker,String(server.address().port)));`;
-  servers.push(spawn('python3',[runner,root,process.execPath,'--input-type=module','-e',script,'--',helper,root,marker],{stdio:'ignore'}));
+  servers.push(spawn('python3',[runner,root,process.execPath,previewChild,root,join(root,'dist'),marker],{stdio:'ignore'}));
   await waitFor(()=>readFile(marker));
  }
  const rebuild=locked(root,`import{withArtifactLease}from ${JSON.stringify(helper)};await withArtifactLease(${JSON.stringify(root)},'build',async()=>{});`);
@@ -132,7 +143,7 @@ test('two live previews keep immutable bytes while a rebuild publishes new outpu
 test('real Rust Command descendant retains the compiler lock after both parents die',{skip:process.platform==='win32',timeout:30000},async t=>{
  const root=await fixture(t),source=join(root,'child.rs'),binary=join(root,'child');
  await writeFile(source,`fn main(){let a:Vec<String>=std::env::args().collect();std::fs::write(&a[1],std::process::id().to_string()).unwrap();let status=std::process::Command::new(&a[2]).args(&a[3..]).status().unwrap();std::process::exit(status.code().unwrap_or(1));}`);
- const compile=spawnSync('rustup',['run','1.95.0','rustc','--edition=2024',source,'-o',binary],{encoding:'utf8',timeout:20000});
+ const compile=spawnSync('rustup',['run','1.99.0','rustc','--edition=2024',source,'-o',binary],{encoding:'utf8',timeout:20000});
  assert.equal(compile.status,0,compile.stderr??String(compile.error));
  for(const mode of ['parent-sigkill','wrapper-sigterm']){
  const marker=join(root,mode+'.pid'),rustMarker=join(root,mode+'-rust.pid');

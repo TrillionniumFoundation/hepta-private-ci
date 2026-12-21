@@ -115,3 +115,100 @@ retains the actual generated lock, source identities, inputs, raw generation
 exit and complete diff for review. No generated lock is claimed yet; it must
 be reviewed and committed before this candidate is eligible to merge. The
 ordinary source-bound UI job and the repository blocking checks remain in place.
+
+## Reviewed composition after source restoration
+
+The historical record above remains byte-for-byte intact. This section describes
+the combined source contract, without transferring any historical test result or
+reactivating the archived UI workflow. Stable host commands select Rust 1.99.0;
+the independent exact WASM nightly and upstream SDK/resource pins remain.
+
+The current shared `chat` public types are still the original shared types.
+`robrix_chat` remains a public alias for the renderer model, so existing callers
+and the new original-App composition use one type and one state owner. The
+optional Objective port requires an already-authorized host, its exact current
+session/window/draft binding and nonblocking callbacks. The default bundle still
+has no attached chat owner, signer or mutation authority.
+
+The qualified browser and desktop staging geometry retains both actual
+`apps/hepta-ui-shared` inputs. Workspace crate patches are relocated to their
+original sources rather than resolved against a generated parent directory.
+Both source identity and the existing resource/SDK guards remain required.
+
+## Owning sources
+
+| Area | Current responsibility |
+| --- | --- |
+| `src/control.js`, `src/runtime-client.js`, `src/agentd_bridge.js` | Existing compatibility contracts and the narrow injected Agentd adapter |
+| `rust/core` | Bounded chat state, typed owner observations, canonical encoding and controller semantics |
+| `rust/web` | Retained authenticated DOM application, same-origin session transport and recovery |
+| `rust/robrix-ui` | Shared Robrix-derived Rust/Makepad widgets and optional native adapters |
+| `tools/build-robrix.mjs` and exact SDK patch manifests | Owned WASM packaging, source/resource guards and static platform glue |
+| `test`, `e2e`, explicit UI nextest configuration | Contract, SDK, resource, process-lifetime and actual-browser checks |
+| `codex-rs/hepta-native-gateway` | Separately reviewed gateway composition and read-only status boundary |
+
+The gateway integration retains both supported entry modes. An explicit valid
+bundle serves its verified immutable assets; an invalid selected bundle fails.
+Without a bundle, valid existing runtime state preserves the legacy HTML shell.
+Missing legacy state is never manufactured for a preview. The owner-status
+adapter uses a weak link to an already-owning host, has bounded single-flight
+inspection and cannot mint authority, reopen a store or dispatch chat.
+
+## JavaScript reference boundary
+
+The retained JavaScript `RuntimeClient` and `NativeShellRuntime` are compatibility
+references imported by their corresponding contract tests. The explicitly built Robrix
+variant uses the Rust `runtime_status::RuntimeClient`. The control package
+does not export the JavaScript reference modules as an installed runtime API.
+
+These references preserve the original sequential request, view and injected
+adapter examples. Their asynchronous methods do not provide the Rust client's
+epoch fencing or a pre-await reservation for concurrent requests, and ambiguous
+failures do not establish a durable unknown-operation record. The native-shell
+updater example likewise does not qualify concurrent or uncertain real updates.
+Reference tests and source mapping therefore do not transfer Rust product,
+browser, platform-permission, updater or deployment qualifications.
+
+## Toolchain and commands
+
+Stable host commands use Rust 1.99.0. The independent WASM packager still uses
+`nightly-2026-10-02` and
+`rustc 1.101.0-nightly (c36f14571 2026-10-01)`.
+The exact upstream packager lock, SDK patch before/after hashes, resource catalog,
+font pins and browser pins remain unchanged. The gateway builder reads the
+canonical backend toolchain manifest instead of substituting the WASM compiler.
+
+From `apps/hepta-control-ui`:
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
+npm run test:robrix:rust
+npm run test:rust
+npm run build
+npm run test:tooling
+npm run test:python
+```
+
+The existing Node test glob and the test:robrix:rust alias keep their own entries. The Rust entry invokes the
+repository `just test` recipe with the explicit UI manifest/config, the current
+60-second case budget and zero retries. SDK tests require the current build;
+synthetic transport fixtures do not replace actual Rust adoption or browser
+pixels. Browser/production-gateway suites retain their original assertions,
+timeouts, source identities and original-request completion requirements.
+
+The old automatic UI workflow remains archived. Any explicitly selected new
+validation must bind both its exact source and separately identified merge candidate. Native-window rendering, installed packaging,
+physical IME, accessibility and real authenticated owner composition require
+their corresponding evidence; compilation or a NotAttached observation does not
+establish them.
+
+
+The product original-response control is in
+`tools/hold-original-owner-response.mjs`; the previous Page.Route API and its
+contract test remain in `tools/hold-owner-response.mjs`. Cleanup failures remain
+test failures. The original six product cases and ten SDK transport arms keep
+their response-completion, cancellation, identity and rendered-state assertions.
+The shared Linux Chromium selector accepts `HEPTA_CHROMIUM_EXECUTABLE` or the
+existing `HEPTA_PRODUCT_BROWSER` alias, rejects conflicting paths and checks the
+same fixed bytes. Neither selection restores the archived automatic workflow.

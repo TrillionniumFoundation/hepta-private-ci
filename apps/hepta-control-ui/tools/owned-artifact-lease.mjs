@@ -2,7 +2,7 @@
 // inheriting compiler exits, including when its Node parent is killed.
 import {execFileSync,spawn} from 'node:child_process';
 import {closeSync,fstatSync,statSync,constants} from 'node:fs';
-import {mkdtemp,rename,rm,lstat,open,readdir} from 'node:fs/promises';
+import {mkdtemp,rename,rm,lstat,open,readdir,realpath} from 'node:fs/promises';
 import {createHash,randomUUID} from 'node:crypto';
 import {join,resolve,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -21,7 +21,9 @@ export function execOwned(file,args,options={}){
  return execFileSync(file,args,{...options,stdio:[mode,mode,mode,3]});
 }
 export async function withArtifactLease(root,kind,work){
- root=resolve(root);
+ // The launcher binds the owner to its canonical root. Match that identity
+ // for platform directory aliases before deciding to enter another process.
+ root=await realpath(resolve(root));
  if(process.env.HEPTA_ARTIFACT_LOCK_ROOT!==root){
   const child=spawn('python3',[runner,root,process.execPath,...process.argv.slice(1)],{stdio:'inherit'});
   const interrupt=()=>child.kill('SIGINT'),terminate=()=>child.kill('SIGTERM');

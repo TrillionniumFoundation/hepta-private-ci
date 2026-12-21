@@ -10,9 +10,9 @@ use crate::presentation::TimelineWindow;
 use crate::presentation::UserScrollTracker;
 use crate::presentation::apply_action;
 use crate::presentation::project;
+use hepta_control_core::chat::ChatWorkspace;
+use hepta_control_core::chat::ComposeStatus;
 use hepta_control_core::chat_timeline::Role;
-use hepta_control_core::robrix_chat::ChatWorkspace;
-use hepta_control_core::robrix_chat::ComposeStatus;
 #[cfg(feature = "ui-fixtures")]
 use makepad_widgets::makepad_platform::script::res::CxScriptResourceData;
 use makepad_widgets::*;
@@ -118,6 +118,11 @@ script_mod! {
     empty_state := Label {width: Fill height: Fit padding: 24 flow: Flow.Right{wrap: true} draw_text.color: COLOR_TEXT text: "Your conversation starts here. Write a local draft below."}
     timeline := mod.widgets.Timeline {}
     jump_to_latest := mod.widgets.AuroraButton {visible: false text: "Jump to latest"}
+    objective_controls := View {
+     visible: false width: Fill height: Fit flow: Right spacing: 8 padding: Inset{left:20,right:20,top:4,bottom:4}
+     objective_cancel := mod.widgets.AuroraButton {text:"Cancel request"}
+     objective_refresh := mod.widgets.AuroraButton {text:"Refresh request"}
+    }
     room_input_bar := mod.widgets.RoomInputBar {}
    }
   }
@@ -257,7 +262,7 @@ pub(crate) fn finish_fixture_geometry(cx: &mut Cx) {
         }
     }
 }
-#[derive(Script, ScriptHook, Widget)]
+#[derive(Script, Widget)]
 pub struct RoomScreen {
     #[deref]
     view: View,
@@ -267,6 +272,20 @@ pub struct RoomScreen {
     scroll_tracker: UserScrollTracker,
     #[rust]
     pending_tail_redraw: Option<(NextFrame, RoomKey, f64)>,
+    #[rust]
+    objective_controls_rendered: Option<([WidgetUid; 4], [bool; 4])>,
+}
+impl ScriptHook for RoomScreen {
+    fn on_after_apply(
+        &mut self,
+        _vm: &mut ScriptVm,
+        _apply: &Apply,
+        _scope: &mut Scope,
+        _value: ScriptValue,
+    ) {
+        // LiveEdit and ScriptReapply can reset properties without changing UIDs.
+        self.objective_controls_rendered = None;
+    }
 }
 impl Widget for RoomScreen {
     fn handle_event(&mut self, cx: &mut Cx, event: &Event, scope: &mut Scope) {
@@ -377,6 +396,30 @@ impl Widget for RoomScreen {
                 apply(PresentationCommand::Edit(text));
                 self.view.redraw(cx);
             }
+            if self
+                .view
+                .button(cx, ids!(send_message_button))
+                .clicked(actions)
+            {
+                apply(PresentationCommand::RequestSend);
+                self.view.redraw(cx);
+            }
+            if self
+                .view
+                .button(cx, ids!(objective_cancel))
+                .clicked(actions)
+            {
+                apply(PresentationCommand::RequestObjectiveCancel);
+                self.view.redraw(cx);
+            }
+            if self
+                .view
+                .button(cx, ids!(objective_refresh))
+                .clicked(actions)
+            {
+                apply(PresentationCommand::RequestObjectiveRefresh);
+                self.view.redraw(cx);
+            }
             if input.returned(actions).is_some() && !input.is_composing() {
                 apply(PresentationCommand::RequestSend);
                 self.view.redraw(cx);
@@ -437,6 +480,30 @@ impl Widget for RoomScreen {
             self.view
                 .label(cx, ids!(presentation_note))
                 .set_text(cx, presentation.presentation_note.unwrap_or(""));
+            let controls = [
+                self.view.widget(cx, ids!(objective_controls)),
+                self.view.widget(cx, ids!(send_message_button)),
+                self.view.widget(cx, ids!(objective_cancel)),
+                self.view.widget(cx, ids!(objective_refresh)),
+            ];
+            let identities = controls.each_ref().map(|control| control.widget_uid());
+            let state = [
+                presentation.composer.objective_installed,
+                presentation.composer.objective_can_submit,
+                presentation.composer.objective_can_cancel,
+                presentation.composer.objective_can_refresh,
+            ];
+            // The SDK button setters redraw even for equal values. Apply once
+            // per live control set and state, including replacement widgets.
+            if !controls.iter().any(WidgetRef::is_empty)
+                && self.objective_controls_rendered != Some((identities, state))
+            {
+                controls[0].set_visible(cx, state[0]);
+                controls[1].as_button().set_enabled(cx, state[1]);
+                controls[2].as_button().set_visible(cx, state[2]);
+                controls[3].as_button().set_visible(cx, state[3]);
+                self.objective_controls_rendered = Some((identities, state));
+            }
             let status = match presentation.composer.status {
                 ComposeStatus::InputLimit => {
                     "Draft exceeds the input limit or contains an unsupported NUL. Last valid text retained."
