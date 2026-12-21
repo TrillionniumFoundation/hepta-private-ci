@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.ndu.risk-training-summary.v1",
+  "scope": "mechanistic training-subset diagnostic, not large-model or four-modal validation",
+  "baseline_fits": 9,
+  "followup_fits": 6,
+  "model_updates": 900,
+  "additional_critic_only_updates": 600,
+  "shared_generator_actor_initialization": true,
+  "critic_hidden_layer_initialization_varies_with_seed": true,
+  "validation_or_test_used": false,
+  "all_arms_use_backpropagation": true,
+  "all_arms_enumerate_full_graph": true,
+  "new_training_speedup_proved": false,
+  "greedy_changes_controller_only": true,
+  "seed_means": [
+    {
+      "arm": "affine",
+      "fits": 3,
+      "metrics": {
+        "stochastic_ce0": 0.7886186647138315,
+        "stochastic_ce5": 0.6271447107266374,
+        "greedy_ce0": 0.7903167947425574,
+        "greedy_ce5": 0.6317112198670155,
+        "stochastic_quality": 0.8247614432988531,
+        "critic_gap": null
+      }
+    },
+    {
+      "arm": "entropic",
+      "fits": 3,
+      "metrics": {
+        "stochastic_ce0": 0.786483456129368,
+        "stochastic_ce5": 0.6349833517973554,
+        "greedy_ce0": 0.7878036503630413,
+        "greedy_ce5": 0.6389946304747443,
+        "stochastic_quality": 0.8225428797639881,
+        "critic_gap": null
+      }
+    },
+    {
+      "arm": "oce",
+      "fits": 3,
+      "metrics": {
+        "stochastic_ce0": 0.7859493192294601,
+        "stochastic_ce5": 0.6238263754676101,
+        "greedy_ce0": 0.7875038079357761,
+        "greedy_ce5": 0.6284269781967885,
+        "stochastic_quality": 0.8220809531716634,
+        "critic_gap": 0.27159256587702263
+      }
+    },
+    {
+      "arm": "oracle_oce",
+      "fits": 3,
+      "metrics": {
+        "stochastic_ce0": 0.7826384929410423,
+        "stochastic_ce5": 0.6216180587756988,
+        "greedy_ce0": 0.7845338578480606,
+        "greedy_ce5": 0.6263062856603572,
+        "stochastic_quality": 0.8187532879554688,
+        "critic_gap": null
+      }
+    },
+    {
+      "arm": "calibrated_oce",
+      "fits": 3,
+      "metrics": {
+        "stochastic_ce0": 0.785120603895666,
+        "stochastic_ce5": 0.6228520230946281,
+        "greedy_ce0": 0.7867710236817557,
+        "greedy_ce5": 0.6276407190059975,
+        "stochastic_quality": 0.8212695989253168,
+        "critic_gap": 0.26938370660780636
+      }
+    }
+  ],
+  "no_surrogate_loss_comparisons": true,
+  "baseline_optimizer_states_retained": false,
+  "followup_joint_optimizer_states_retained": true,
+  "failed_attempt": {
+    "source_sha256": "fd251be2ccd9e8ccb4a0c088798de6a9ca6667457406c9a665940c2b6ce4d121",
+    "tests_run": 3,
+    "errors": 1,
+    "reason": "K1 qualification conflicted with samples>=2 validation",
+    "model_updates": 0,
+    "repair": "Allow K1 with zero score baseline; K4 training design unchanged"
+  },
+  "artifacts": [
+    {
+      "round": "pilot_v2",
+      "sha256": "8844364347d439cc04493a4ccfd9365c9f4be5a97d36256743388117df454eeb",
+      "bytes": 1137854
+    },
+    {
+      "round": "followup_v1",
+      "sha256": "412ac2f9a8766735664b46129088bf9edbc59e4ade7451e0db1cf2fe77d1ea7b",
+      "bytes": 2020101
+    }
+  ],
+  "artifact_location": "retained on the authorized ROG host; archive bytes not included in this source commit",
+  "qualification_tests_distinct": {
+    "numpy": 12,
+    "torch": 4
+  },
+  "limitations": [
+    "Only512 reused training rows; no held-out generalization claim",
+    "Same generator/controller initialization; not3 independent datasets or model initializations",
+    "Runtime source hash and terminal status do not prove deployment or global correctness",
+    "No claim of20 continuous working hours or all original blockers closed"
+  ]
+}
