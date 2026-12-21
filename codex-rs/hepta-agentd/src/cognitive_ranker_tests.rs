@@ -226,6 +226,9 @@ fn fixture_with_lineage(
 #[path = "cognitive_ranker_selection_tests.rs"]
 mod evaluated_selection;
 
+#[path = "cognitive_three_generation_tests.rs"]
+mod three_generation_learning;
+
 #[test]
 fn current_revoked_during_read_rejects_before_permutation_is_visible() {
     struct InterleavedCurrent {
