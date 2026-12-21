@@ -13,6 +13,7 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+mod artifact_tokenizer;
 mod candidate_bound;
 #[cfg(feature = "hia-native")]
 mod context_v1_selection_native;
@@ -21,6 +22,8 @@ mod requirements;
 mod v2;
 mod wire;
 
+pub use artifact_tokenizer::ExactTokenizerArtifactRuntimeV1;
+pub use artifact_tokenizer::ExactTokenizerArtifactV1;
 pub use candidate_bound::CandidateBoundContextCompilationReceipt;
 pub use candidate_bound::compile_candidate_bound;
 pub use candidate_bound::compile_candidate_bound_with_requirements;
