@@ -1,0 +1,170 @@
+{
+  "schema": "single-highs-ds-signed-kappa-data-lp.v1.input",
+  "execution_authority": "ROOT only",
+  "prepared_statically": true,
+  "execute_now": false,
+  "runtime_root_from": "input_parent_parent",
+  "source": {
+    "relative_path": "source/solve_saved_model.py",
+    "bytes": 44272,
+    "sha256": "96376d1ccccb13bb4b0c788de8823f15c335acf6c22ea5195fe6a4062a747474",
+    "git_blob": "31ede930ab32a1a48a7f4a9824b8bf76efbf4330"
+  },
+  "method": "highs-ds",
+  "required_scipy_version": "1.17.0",
+  "options": {
+    "maxiter": 10000,
+    "time_limit": 4,
+    "presolve": true,
+    "dual_feasibility_tolerance": 1e-10,
+    "primal_feasibility_tolerance": 1e-10,
+    "simplex_dual_edge_weight_strategy": "steepest-devex",
+    "disp": false,
+    "threads": 1,
+    "parallel": false,
+    "small_matrix_value": 1e-12
+  },
+  "caps": {
+    "work_cpu_seconds": 12,
+    "work_wall_seconds": 20,
+    "publish_cpu_seconds": 15,
+    "publish_wall_seconds": 25,
+    "rlimit_cpu_soft": 15,
+    "rlimit_cpu_hard": 16,
+    "address_space_bytes": 1073741824,
+    "source_bytes": 131072,
+    "input_json_bytes": 65536,
+    "single_input_bytes": 2097152,
+    "input_bytes_two_pass_total": 8388608,
+    "single_output_bytes": 1048576,
+    "total_output_bytes": 4194304,
+    "checks": 500000,
+    "rational_multiply_terms": 32931,
+    "solver_calls": 1
+  },
+  "inputs": {
+    "proposal": {
+      "relative_path": "inputs/FINITE_PROPOSAL.json",
+      "bytes": 1320887,
+      "sha256": "a6ac42e64434c7e8a0bc466fc774325df7f4b23760f298f6b499e93a0b3b1bd1",
+      "git_blob": "f6703b2dcfb8f9592165a01cf5dba377d5579034",
+      "origin_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-signed-kappa-norm2d-observed-v1/actual_one/FINITE_PROPOSAL.json"
+    },
+    "model": {
+      "relative_path": "inputs/REPRESENTED_MODEL.json",
+      "bytes": 23938,
+      "sha256": "29f3f53abc94999161f6b583ef2492c82d629aea201d97fcacb01a462bc5b542",
+      "git_blob": "213df7a02549dcc06d3a8b9fe6c709e6f8d98714",
+      "origin_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-signed-kappa-norm2d-receiver-v1/actual_one/REPRESENTED_MODEL.json"
+    },
+    "reception": {
+      "relative_path": "inputs/RECEPTION_RESULT.json",
+      "bytes": 7384,
+      "sha256": "426374e6437889e5f4362bd078b9b80e142f56e2c93c16037e054ed7693bd62c",
+      "git_blob": "a24e93d04a6525ab573894288d92e66f618429d2",
+      "origin_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-signed-kappa-norm2d-receiver-v1/actual_one/RESULT.json"
+    },
+    "manifest": {
+      "relative_path": "inputs/PRODUCER_ARTIFACT_MANIFEST.json",
+      "bytes": 7500,
+      "sha256": "3af1ed899695e42d232bfda82bffcfeac78767cbffcfc97900a15359420e233b",
+      "git_blob": "70fcff8aa485390980c8b97c2df6e5314d7c8801",
+      "origin_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-signed-kappa-norm2d-observed-v1/actual_one/ARTIFACT_MANIFEST.json"
+    }
+  },
+  "original_receiver_observation": {
+    "job_id": "1a29679c42e-d253-1d07",
+    "root_reported_normal_exit": 0,
+    "independent_checks": 23279212,
+    "scope": "ROOT supplied normal terminal and complete 9-file reception; this source validates pinned data, not the external service again"
+  },
+  "model": {
+    "unique_rows": 48,
+    "coefficient_columns": 48,
+    "quality_rows": 96,
+    "variables": 97,
+    "solver_row_positions": 195,
+    "law_order": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "gamma_rule": "least power of two >= tbar0; zero maps to 1",
+    "row_scale_rule": "least power of two >= full row infinity norm; zero maps to 1",
+    "coefficient_norm": "exact represented L1<=1",
+    "exact_rhs": "original kappa-Q(theta0), signed",
+    "numerical_rhs": "least binary64 value >= exact signed deficit",
+    "quality_screen_rule": "keep zero solver position iff dbar<=-norm_inf(A_i)",
+    "additional_nonregression_rows": 0,
+    "original_quality_rows_all_checked": true
+  },
+  "future_actual_endpoint_lambdas": [
+    [
+      "1",
+      "1"
+    ],
+    [
+      "1",
+      "2"
+    ],
+    [
+      "1",
+      "4"
+    ]
+  ],
+  "root_paths_in_origin_metadata_are_not_opened": true,
+  "runtime": {
+    "affinity": [
+      0
+    ],
+    "nice": 15,
+    "python_major_minor": [
+      3,
+      12
+    ],
+    "scipy_exact": "1.17.0",
+    "numpy_version": "record actual installed compatible dependency; no neural arithmetic is run",
+    "required_cgroup_values": {
+      "cpu.max": "100000 100000",
+      "memory.max": "1073741824",
+      "memory.swap.max": "0"
+    },
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "official_wheel_admission": {
+      "distribution": "scipy",
+      "version": "1.17.0",
+      "python_tag": "cp312",
+      "platform": "Linux x86_64",
+      "sha256": "9eeb9b5f5997f75507814ed9d298ab23f62cf79f5a3ef90031b1ee2506abdb5b",
+      "installed_at_authoring": false,
+      "dependency_recovery_is_not_an_LP_execution": true
+    }
+  },
+  "candidate_rule": {
+    "one_call_only": true,
+    "eligible": "SciPy status=0, success=true, finite 97-word primal, exact expected option-forwarding warning only",
+    "missing_primal": "empty COEFFICIENTS.f64le and explicit no numerical candidate; no followup model task",
+    "cleanup": "downward parts/simplex then represented difference; exact 48-word L1 checked",
+    "proxy_flags": "record exact-d and dbar original-t-bound flags independently; neither vetoes future actual endpoint assessment"
+  },
+  "scope": {
+    "Torch_imports": 0,
+    "model_calls": 0,
+    "VJP_calls": 0,
+    "codec_calls": 0,
+    "heldout_reads": 0,
+    "original_Gram_recomputed": false,
+    "new_basis_or_norm_recomputed": false,
+    "neural_feasibility_or_global_NDU_claimed": false,
+    "old_lambda1_remains_partial": true,
+    "thetaF": null
+  }
+}

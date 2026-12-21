@@ -1,0 +1,210 @@
+{
+  "schema": "ROOT-only-single-highs-ds-signed-kappa-data-lp-process.v1",
+  "prepared_only": true,
+  "ROOT_is_unique_launcher": true,
+  "author_solver_or_H_or_model_dispatches": 0,
+  "dependency_state_at_preparation": "BLOCKED: isolated venv exists; SciPy installation has not yet completed. Prior normal dependency failures are retained, not LP attempts.",
+  "dependency_gate": {
+    "python": "/home/qian-qi/HeptaRuntimeTasks/ndu-signed-kappa-lp-deps-v1/venv/bin/python",
+    "required_python_major_minor": [
+      3,
+      12
+    ],
+    "scipy_exact": "1.17.0",
+    "official_cp312_linux_x86_64_wheel_sha256": "9eeb9b5f5997f75507814ed9d298ab23f62cf79f5a3ef90031b1ee2506abdb5b",
+    "all_installation_normal_receipts_required_before_LP_launch": true,
+    "original_Torch_environment_unchanged": true,
+    "source_self_checks_two_official_python_wrappers": true
+  },
+  "request_preconditions": [
+    "ROOT full source and contract review",
+    "peer review and any blockers resolved",
+    "complete metadata-only new exclusive stage, all source/input pins equal",
+    "normal official dependency restoration and actual installed SciPy1.17.0 confirmed",
+    "new actual_one directory absent; no prior same request execution"
+  ],
+  "dispatch_instruction": "After all preconditions, pass exactly request to H process_start once. Read original job status/results; do not resubmit a timed-out or unknown job under another identity.",
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-signed-kappa-lp-data-v1",
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-signed-kappa-lp-data-v1/work/actual_one",
+  "source": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-signed-kappa-lp-data-v1/source/solve_saved_model.py",
+    "bytes": 44272,
+    "sha256": "96376d1ccccb13bb4b0c788de8823f15c335acf6c22ea5195fe6a4062a747474",
+    "git_blob": "31ede930ab32a1a48a7f4a9824b8bf76efbf4330"
+  },
+  "input": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-signed-kappa-lp-data-v1/inputs/INPUT.json",
+    "bytes": 5945,
+    "sha256": "777d786718e6afb7d5a2f70f547d30af21d24356347c3ff178b5c73a6b2ca9f9",
+    "git_blob": "4871412d460c975cecae1f43a2c0ddeca78d715d"
+  },
+  "source_admission": {
+    "whole_source_required": true,
+    "source_cap_bytes": 131072,
+    "input_cap_bytes": 65536,
+    "no_AST_compile_import_solver_in_metadata_stage": true
+  },
+  "fixed_menu": {
+    "bytes": 1967,
+    "sha256": "22777efa01a4d1a4dba784faeb4c75d43a0dd87ae493a112be7d18c1319b0295",
+    "git_blob": "6f88edafe6cb468c5f6315febec2806b46e45076"
+  },
+  "work_budget": {
+    "bytes": 3426,
+    "sha256": "0d4d6826209d0a2480000132574dfd6c8156f8f00387e4599f27670ae3655ca4",
+    "git_blob": "036184cc80849728db54e44cc6ab78884b10c102"
+  },
+  "limits": {
+    "work_cpu_seconds": 12,
+    "work_wall_seconds": 20,
+    "publish_cpu_seconds": 15,
+    "publish_wall_seconds": 25,
+    "rlimit_cpu_soft": 15,
+    "rlimit_cpu_hard": 16,
+    "service_wall_seconds": 30,
+    "outer_H_timeout_seconds": 45,
+    "one_LP_time_limit_seconds": 4,
+    "LP_maxiter": 10000,
+    "actual_memory_bytes": 1073741824,
+    "outer_control_memory_bytes": 134217728,
+    "single_cpu": 0,
+    "nice": 15
+  },
+  "stage": {
+    "files": [
+      {
+        "relative_path": "source/solve_saved_model.py",
+        "bytes": 44272,
+        "sha256": "96376d1ccccb13bb4b0c788de8823f15c335acf6c22ea5195fe6a4062a747474",
+        "git_blob": "31ede930ab32a1a48a7f4a9824b8bf76efbf4330"
+      },
+      {
+        "relative_path": "inputs/INPUT.json",
+        "bytes": 5945,
+        "sha256": "777d786718e6afb7d5a2f70f547d30af21d24356347c3ff178b5c73a6b2ca9f9",
+        "git_blob": "4871412d460c975cecae1f43a2c0ddeca78d715d"
+      },
+      {
+        "relative_path": "inputs/FIXED_MENU.json",
+        "bytes": 1967,
+        "sha256": "22777efa01a4d1a4dba784faeb4c75d43a0dd87ae493a112be7d18c1319b0295",
+        "git_blob": "6f88edafe6cb468c5f6315febec2806b46e45076"
+      },
+      {
+        "relative_path": "inputs/WORK_BUDGET.json",
+        "bytes": 3426,
+        "sha256": "0d4d6826209d0a2480000132574dfd6c8156f8f00387e4599f27670ae3655ca4",
+        "git_blob": "036184cc80849728db54e44cc6ab78884b10c102"
+      },
+      {
+        "relative_path": "inputs/FINITE_PROPOSAL.json",
+        "bytes": 1320887,
+        "sha256": "a6ac42e64434c7e8a0bc466fc774325df7f4b23760f298f6b499e93a0b3b1bd1",
+        "git_blob": "f6703b2dcfb8f9592165a01cf5dba377d5579034",
+        "origin_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-signed-kappa-norm2d-observed-v1/actual_one/FINITE_PROPOSAL.json"
+      },
+      {
+        "relative_path": "inputs/REPRESENTED_MODEL.json",
+        "bytes": 23938,
+        "sha256": "29f3f53abc94999161f6b583ef2492c82d629aea201d97fcacb01a462bc5b542",
+        "git_blob": "213df7a02549dcc06d3a8b9fe6c709e6f8d98714",
+        "origin_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-signed-kappa-norm2d-receiver-v1/actual_one/REPRESENTED_MODEL.json"
+      },
+      {
+        "relative_path": "inputs/RECEPTION_RESULT.json",
+        "bytes": 7384,
+        "sha256": "426374e6437889e5f4362bd078b9b80e142f56e2c93c16037e054ed7693bd62c",
+        "git_blob": "a24e93d04a6525ab573894288d92e66f618429d2",
+        "origin_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-phase1-signed-kappa-norm2d-receiver-v1/actual_one/RESULT.json"
+      },
+      {
+        "relative_path": "inputs/PRODUCER_ARTIFACT_MANIFEST.json",
+        "bytes": 7500,
+        "sha256": "3af1ed899695e42d232bfda82bffcfeac78767cbffcfc97900a15359420e233b",
+        "git_blob": "70fcff8aa485390980c8b97c2df6e5314d7c8801",
+        "origin_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-signed-kappa-norm2d-observed-v1/actual_one/ARTIFACT_MANIFEST.json"
+      }
+    ],
+    "copy_4_fixed_data_files_by_full_SHA_from_original_paths_or_normal_immutable_blobs": true,
+    "original_native_gradient_files_opened": 0,
+    "model_parameters_opened": 0,
+    "source_execution_in_stage": 0,
+    "tmp_directory_required": true,
+    "input_origin_paths_are_metadata_only_after_copy": true,
+    "stage_transport_pieces_not_independent_sources": true
+  },
+  "normal_outputs": [
+    "ADMISSION.json",
+    "LP_SYSTEM.json",
+    "NUMERICAL.json",
+    "CERTIFICATE.json",
+    "COEFFICIENTS.f64le",
+    "RESULT.json",
+    "RUNTIME.json",
+    "ARTIFACT_MANIFEST.json"
+  ],
+  "no_candidate_exit": "exit0 may report COMPLETE_SINGLE_LP_NO_NUMERICAL_CANDIDATE; this is completed bounded data work, not numerical optimality and not a successful model restoration. Empty coefficient file blocks a model followup.",
+  "failure_exit": "exit1 preserves bounded FAILURE/RUNTIME/ARTIFACT_MANIFEST and already finished outputs when possible. Early pre-admission failures remain stdout/external terminal only. A hard kill may leave an incomplete prefix; no normal result is inferred.",
+  "numerical_warnings": "Exactly the expected SciPy passed-verbatim warning is permitted for candidate eligibility. C++ small-entry log messages are not assumed to appear as Python warnings; full input matrix small-entry positions are saved independently.",
+  "future_actual_assessment": "A later separately frozen task composes only eligible exported coefficients from original theta0 and the same48basis, then evaluates all3lambdas and all96kappa. This request performs none of it.",
+  "request": {
+    "args": [
+      "--user",
+      "--no-ask-password",
+      "--unit=hepta-phase1-signed-kappa-lp-data-v1.service",
+      "--wait",
+      "--pipe",
+      "--service-type=exec",
+      "--description=hepta-signed-kappa-data-lp:96376d1ccccb13bb4b0c788de8823f15c335acf6c22ea5195fe6a4062a747474:777d786718e6afb7d5a2f70f547d30af21d24356347c3ff178b5c73a6b2ca9f9",
+      "--working-directory=/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-signed-kappa-lp-data-v1",
+      "--property=Restart=no",
+      "--property=MemoryAccounting=yes",
+      "--property=CPUAccounting=yes",
+      "--property=MemoryMax=1073741824",
+      "--property=MemorySwapMax=0",
+      "--property=CPUQuota=100%",
+      "--property=CPUQuotaPeriodSec=100ms",
+      "--property=RuntimeMaxSec=30s",
+      "--property=CPUAffinity=0",
+      "--property=TimeoutStartSec=10s",
+      "--property=TimeoutStopSec=5s",
+      "--property=KillMode=control-group",
+      "--property=SendSIGKILL=yes",
+      "--property=NoNewPrivileges=yes",
+      "--property=Nice=15",
+      "--property=UnsetEnvironment=ATEN_CPU_CAPABILITY DNNL_DEFAULT_FPMATH_MODE MKL_CBWR MKL_DEBUG_CPU_TYPE ONEDNN_DEFAULT_FPMATH_MODE LD_LIBRARY_PATH LD_PRELOAD PYTHONPATH PYTHONHOME",
+      "--setenv=TMPDIR=/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-signed-kappa-lp-data-v1/tmp",
+      "--setenv=PATH=/home/qian-qi/HeptaRuntimeTasks/ndu-signed-kappa-lp-deps-v1/venv/bin:/usr/bin:/bin",
+      "--setenv=PYTHONNOUSERSITE=1",
+      "--setenv=PYTHONDONTWRITEBYTECODE=1",
+      "--setenv=OMP_NUM_THREADS=1",
+      "--setenv=OPENBLAS_NUM_THREADS=1",
+      "--setenv=MKL_NUM_THREADS=1",
+      "--setenv=NUMEXPR_NUM_THREADS=1",
+      "--setenv=VECLIB_MAXIMUM_THREADS=1",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-signed-kappa-lp-deps-v1/venv/bin/python",
+      "-I",
+      "-B",
+      "-u",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-signed-kappa-lp-data-v1/source/solve_saved_model.py",
+      "--input",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-signed-kappa-lp-data-v1/inputs/INPUT.json",
+      "--input-sha256",
+      "777d786718e6afb7d5a2f70f547d30af21d24356347c3ff178b5c73a6b2ca9f9"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-signed-kappa-lp-data-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "XDG_RUNTIME_DIR": "/run/user/1000"
+    },
+    "executable": "/usr/bin/systemd-run",
+    "host": "desktop",
+    "idempotency_key": "ndu-signed-kappa-saved-model-single-highs-ds-v1",
+    "memory_max_bytes": 134217728,
+    "nice": 15,
+    "stdin": "",
+    "timeout_seconds": 45
+  }
+}

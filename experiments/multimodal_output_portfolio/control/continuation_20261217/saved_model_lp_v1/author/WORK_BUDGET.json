@@ -1,0 +1,115 @@
+{
+  "schema": "single-highs-ds-signed-kappa-data-lp.v1.work-budget",
+  "work_cpu_seconds": 12,
+  "work_wall_seconds": 20,
+  "publish_cpu_seconds": 15,
+  "publish_wall_seconds": 25,
+  "rlimit_cpu_soft": 15,
+  "rlimit_cpu_hard": 16,
+  "address_space_bytes": 1073741824,
+  "source_bytes": 44272,
+  "input_json_bytes": 65536,
+  "single_input_bytes": 2097152,
+  "input_bytes_two_pass_total": 8388608,
+  "single_output_bytes": 1048576,
+  "total_output_bytes": 4194304,
+  "checks": 500000,
+  "rational_multiply_terms": 32931,
+  "solver_calls": 1,
+  "solver": {
+    "calls": 1,
+    "wall_time_limit_seconds": 4,
+    "maxiter": 10000,
+    "method": "highs-ds",
+    "threads": 1,
+    "parallel": false
+  },
+  "fixed_operation_menu": {
+    "schema": "single-highs-ds-signed-kappa-data-lp.v1.fixed-menu",
+    "four_input_roles": [
+      "proposal",
+      "model",
+      "reception",
+      "manifest"
+    ],
+    "scientific_quality_positions": "law-major 3 x context8 x modality4, including all24 text positions",
+    "model_unique_F64_words": 2304,
+    "coefficient_variables": 48,
+    "nonnegative_part_variables": 96,
+    "tau_variables": 1,
+    "full_rows": 195,
+    "full_scaled_matrix_entries": 18915,
+    "full_scaled_entries_scanned_for_HiGHS_threshold": 18915,
+    "numerical_solver_calls": 1,
+    "method": "highs-ds",
+    "maxiter": 10000,
+    "time_limit_seconds": 4,
+    "reference_primal_products": 4608,
+    "raw_195_by_97_primal_products_if_finite": 18915,
+    "new_96_by_48_primal_products_if_eligible": 4608,
+    "dual_products_always": {
+      "A_transpose_weights": 4608,
+      "exact_d": 96,
+      "upper_F64_d": 96,
+      "total": 4800
+    },
+    "maximum_rational_multiply_terms": 32931,
+    "downward_part_words_if_candidate": 96,
+    "exact_model_scope": "represented A; both d and dbar; never true codec linearization proof",
+    "normal_outputs": [
+      "ADMISSION.json",
+      "LP_SYSTEM.json",
+      "NUMERICAL.json",
+      "CERTIFICATE.json",
+      "COEFFICIENTS.f64le",
+      "RESULT.json",
+      "RUNTIME.json",
+      "ARTIFACT_MANIFEST.json"
+    ],
+    "no_candidate_coefficients_bytes": 0,
+    "candidate_coefficients_bytes": 384,
+    "no_random_starts_or_line_search_or_resolves": true,
+    "success_modes": [
+      "COMPLETE_SINGLE_LP_WITH_EXACT_MODEL_WITNESSES",
+      "COMPLETE_SINGLE_LP_NO_NUMERICAL_CANDIDATE"
+    ],
+    "incomplete_mode": "INCOMPLETE_DATA_LP_PREFIX",
+    "future_model_menu_not_run_here": {
+      "lambdas": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "4"
+        ]
+      ],
+      "train_contexts": 8,
+      "actual_trees": 24,
+      "all_quality_rows": 288,
+      "original_laws": [
+        "continuous_q",
+        "fine64_q",
+        "legacy_hamilton16"
+      ],
+      "objective_arms": 0
+    }
+  },
+  "finite_candidate_product_total": "4608+18915+4608+4608+96+96=32931",
+  "no_candidate_product_total": "4608+4800; a finite ineligible raw vector may also cause 18915 full-row products",
+  "input_data_bytes": 1359709,
+  "expected_input_read_rounds": 2,
+  "wrappers_read_once_total_bytes": 28436,
+  "source_hard_cap_bytes": 131072,
+  "per_output_bytes": 1048576,
+  "output_normal_files": 8,
+  "library_peak_memory_not_predicted": true,
+  "actual_runtime_required": true,
+  "claimed_performance_improvement": false,
+  "scientific_phase_B_budget_not_consumed_or_authorized_here": true
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "single-highs-ds-signed-kappa-data-lp.v1.sources",
+  "data": {
+    "proposal": {
+      "bytes": 1320887,
+      "sha256": "a6ac42e64434c7e8a0bc466fc774325df7f4b23760f298f6b499e93a0b3b1bd1",
+      "git_blob": "f6703b2dcfb8f9592165a01cf5dba377d5579034"
+    },
+    "manifest": {
+      "bytes": 7500,
+      "sha256": "3af1ed899695e42d232bfda82bffcfeac78767cbffcfc97900a15359420e233b",
+      "git_blob": "70fcff8aa485390980c8b97c2df6e5314d7c8801"
+    },
+    "model": {
+      "bytes": 23938,
+      "sha256": "29f3f53abc94999161f6b583ef2492c82d629aea201d97fcacb01a462bc5b542",
+      "git_blob": "213df7a02549dcc06d3a8b9fe6c709e6f8d98714"
+    },
+    "receipt": {
+      "bytes": 7384,
+      "sha256": "426374e6437889e5f4362bd078b9b80e142f56e2c93c16037e054ed7693bd62c",
+      "git_blob": "a24e93d04a6525ab573894288d92e66f618429d2"
+    }
+  },
+  "primary_public_sources": [
+    {
+      "url": "https://docs.scipy.org/doc/scipy-1.17.0/reference/optimize.linprog-highs-ds.html",
+      "use": "documented single-LP method/options/result interface"
+    },
+    {
+      "path": "scipy/optimize/_linprog_highs.py",
+      "bytes": 17142,
+      "sha256": "e3dd49b7bf9809018a3346109d681d32961854a67cb4100f0c509d5fdfb5bc63",
+      "git_blob": "98a70ef8b1d42ca7d23e57a2a608ac336443e25f",
+      "url": "https://github.com/scipy/scipy/blob/v1.17.0/scipy/optimize/_linprog_highs.py",
+      "repository": "scipy/scipy",
+      "ref": "v1.17.0",
+      "use": "unknown option forwarding, status mapping, matrix delivery and marginal convention"
+    },
+    {
+      "path": "scipy/optimize/_highspy/_highs_wrapper.py",
+      "bytes": 11294,
+      "sha256": "c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303",
+      "git_blob": "c88f0fb14c627b10584995fbde17f3a0e445b0cf",
+      "url": "https://github.com/scipy/scipy/blob/v1.17.0/scipy/optimize/_highspy/_highs_wrapper.py",
+      "repository": "scipy/scipy",
+      "ref": "v1.17.0",
+      "use": "bool parallel conversion, option validation/default warnings, nonOptimal LP x=None"
+    }
+  ],
+  "peer_primary_source_notes": {
+    "options_precheck_git": "0d297b86ead1f2893327b6bee3085bdec39e6e1a",
+    "exact_certificate_precheck_git": "19941fcab785ca01c3dd3dd2474d0c36d7db2a8f",
+    "bundled_HiGHS_commit": "222cce79a2bca866dbfbcd91b55da11336ae88f4",
+    "reported_bundled_version": "1.8.0",
+    "actual_installed_wheel_must_be_received_separately": true,
+    "source_peer_is_not_execution_proof": true
+  },
+  "citations_scope": "model proof is derived in THEORY; published API claims use pinned official source, not third-party examples"
+}

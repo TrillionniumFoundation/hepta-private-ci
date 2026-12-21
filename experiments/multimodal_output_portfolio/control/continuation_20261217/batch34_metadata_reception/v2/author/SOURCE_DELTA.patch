@@ -1,0 +1,166 @@
+--- a/receive_metadata.js
++++ b/receive_metadata.js
+@@ -1,4 +1,4 @@
+-/* B34 independent Git-text metadata adapter. SOURCE ONLY until ROOT approves.
++/* B34 v2 independent Git-text metadata adapter. SOURCE ONLY until ROOT approves.
+  * Standard SHA_GIT_HELPER.original.js is a separate fixed dependency.
+  * No audited source or original Python receiver is imported/evaluated.
+  */
+@@ -9,9 +9,12 @@
+  const OLD="9b849ab60cb26677831b3fcac409317093e9585e",OLD_TREE="87bc796d1993c52fb13ebd1a45edd7b0cc446af2";
+  const CURRENT="dd25ea192c1be82044066706d38d894f74865ee6",CURRENT_TREE="7dbed7e359f00a64af682449c248624fe734c2d7";
+  const LIMIT={single:8388608,total:67108864,output:8388608,wall_ms:30000,checks:4000000};
+- let CHECKS=0,READ_BYTES=0;
+- const READS=Object.create(null),CACHE=new Map(),inputRows=new Map(),used=new Set();
+- function need(ok,why){CHECKS++;if(!ok)throw Error(why);if(CHECKS>LIMIT.checks)throw Error("JS metadata check cap");if(Date.now()-started>LIMIT.wall_ms)throw Error("JS cooperative wall cap; CPU unmeasured");}
++ const FAILURE_LIMIT={wall_ms:5000,bytes:131072,checks:32};
++ let CHECKS=0,READ_BYTES=0,PHASE="admission",LAST_CHECK=null,LAST_READ_PATH=null,FAILURE_PUBLICATION_CHECKS=0;
++ let ORIGINAL_PINS=0,POSTIMAGE_PINS=0,PIN_CACHE_HITS=0,LINE_REQUESTS=0,LINE_COMPUTATIONS=0;
++ const READS=Object.create(null),CACHE=new Map(),LINE_CACHE=new Map(),inputRows=new Map(),used=new Set();
++ function statistics(){return {original_pin_computations:ORIGINAL_PINS,independent_postimage_pin_computations:POSTIMAGE_PINS,original_pin_cache_hits:PIN_CACHE_HITS,line_requests:LINE_REQUESTS,line_computations:LINE_COMPUTATIONS};}
++ function need(ok,why){CHECKS++;LAST_CHECK=why;if(!ok)throw Error(why);if(CHECKS>LIMIT.checks)throw Error("JS metadata check cap");if(Date.now()-started>LIMIT.wall_ms)throw Error("JS cooperative wall cap; CPU unmeasured");}
+  function own(x,k){return x!==null&&typeof x==="object"&&Object.hasOwn(x,k);}
+  function same(a,b){if(a===b)return true;if(typeof a==="bigint"&&typeof b==="number")return Number.isInteger(b)&&BigInt(b)===a;if(typeof b==="bigint"&&typeof a==="number")return Number.isInteger(a)&&BigInt(a)===b;
+   if(a===null||b===null||typeof a!=="object"||typeof b!=="object"||Array.isArray(a)!==Array.isArray(b))return false;
+@@ -35,10 +38,12 @@
+   const out=value(0);ws();need(p===text.length,"complete parse");return out;
+  }
+  function rawRead(path,expected=null,fresh=false){
++  LAST_READ_PATH=typeof path==="string"?path:null;
+   need(typeof path==="string"&&path.startsWith(BASE+"/")&&!path.split("/").some(x=>x==="."||x===".."),"fixed logical path");
+-  need(inputRows.has(path),"explicit complete transport input");const row=inputRows.get(path);let text;
+-  if(CACHE.has(path)&&!fresh)text=CACHE.get(path);else{text=fresh?row.postimage_text:row.original_text;need(typeof text==="string","full Git text");const b=utf8(text);READ_BYTES+=b.length;need(b.length<=LIMIT.single&&READ_BYTES<=LIMIT.total,"complete read caps");if(!fresh)CACHE.set(path,text);}
+-  const pin=pinText(text);for(const k of ["bytes","sha256","git_blob"])need(pin[k]===row.pin[k],"Git object pin "+k);
++  need(inputRows.has(path),"explicit complete transport input");const row=inputRows.get(path);let text,pin;
++  if(CACHE.has(path)&&!fresh){const c=CACHE.get(path);text=c.text;pin=c.pin;PIN_CACHE_HITS++;}
++  else{text=fresh?row.postimage_text:row.original_text;need(typeof text==="string","full Git text");const b=utf8(text);READ_BYTES+=b.length;need(b.length<=LIMIT.single&&READ_BYTES<=LIMIT.total,"complete read caps");pin=Object.freeze(pinText(text));if(fresh)POSTIMAGE_PINS++;else{ORIGINAL_PINS++;CACHE.set(path,Object.freeze({text,pin}));}}
++  for(const k of ["bytes","sha256","git_blob"])need(pin[k]===row.pin[k],"Git object pin "+k);
+   if(expected)for(const k of ["bytes","sha256","git_blob"])if(own(expected,k))need(pin[k]===expected[k],"original pin "+k);
+   if(own(READS,path))need(same(READS[path],pin),"one path one identity");READS[path]=pin;used.add(path);return text;
+  }
+@@ -49,7 +54,7 @@
+  function disjoint(a,b){const bb=new Set(b);return [...a].every(x=>!bb.has(x));}
+  function within(base,name){need(typeof name==="string"&&name.length&&!name.startsWith("/")&&name.split("/").every(x=>x!==""&&x!=="."&&x!==".."),"relative components");return base+"/"+name;}
+  function sum(rows,key){return rows.reduce((a,x)=>a+x[key],0);}
+- function lines(s){const b=utf8(s),a=[];let start=0;for(let i=0;i<b.length;i++)if(b[i]===10||b[i]===13){if(b[i]===13&&i+1<b.length&&b[i+1]===10)i++;a.push(b.slice(start,i+1));start=i+1;}if(start<b.length)a.push(b.slice(start));return a;}
++ function lines(s){LINE_REQUESTS++;if(LINE_CACHE.has(s))return LINE_CACHE.get(s);const b=utf8(s),a=[];let start=0;for(let i=0;i<b.length;i++)if(b[i]===10||b[i]===13){if(b[i]===13&&i+1<b.length&&b[i+1]===10)i++;a.push(b.slice(start,i+1));start=i+1;}if(start<b.length)a.push(b.slice(start));LINE_COMPUTATIONS++;LINE_CACHE.set(s,Object.freeze(a));return a;}
+  function join(parts){const n=parts.reduce((a,x)=>a+x.length,0),b=new Uint8Array(n);let p=0;for(const x of parts){b.set(x,p);p+=x.length;}return b;}
+  function verifySlice(raw,row,label){need(Number.isSafeInteger(row.start_line)&&Number.isSafeInteger(row.end_line)&&1<=row.start_line&&row.start_line<=row.end_line,"slice range "+label);const a=lines(raw);need(row.end_line<=a.length,"slice EOF");const b=join(a.slice(row.start_line-1,row.end_line));need(b.length===row.range_bytes&&sha256(b)===row.range_sha256,"full slice "+label);return b;}
+  function verifyPayload(row){return rawRead(within(BATCH,row.file),row);}
+@@ -100,7 +105,7 @@
+   need(supplement.original_plan_unchanged===true&&supplement.rejected_credit===0&&setEq(supplement.original_rejected_ids,rejected.map(x=>x.id)),"replacement scope");
+   const rawByPath=new Map(),coverageRows=[];
+   for(const [path,note] of noteMap){
+-   const sourcePath=within(BATCH+"/sources",path),raw=rawRead(sourcePath,sourceMap.get(path)),pin=pinText(raw),i=identityMap.get(path),f=fetchMap.get(path),s=sourceMap.get(path),q=scopeMap.get(path);rawByPath.set(path,raw);
++   const sourcePath=within(BATCH+"/sources",path),raw=rawRead(sourcePath,sourceMap.get(path)),pin=READS[sourcePath],i=identityMap.get(path),f=fetchMap.get(path),s=sourceMap.get(path),q=scopeMap.get(path);rawByPath.set(path,raw);
+    need(s.file==="sources/"+path&&note.local_path===sourcePath&&i.local_path===sourcePath&&f.local_path===sourcePath,"source logical location");
+    for(const k of ["bytes","sha256","git_blob"])need(pin[k]===note[k]&&pin[k]===i[k]&&pin[k]===f[k],"shared source identity");
+    need(fixed.has(path)&&pin.git_blob===fixed.get(path).sha&&pin.git_blob===q.git_blob&&pin.bytes===fixed.get(path).size&&pin.bytes===q.bytes,"source tree membership");
+@@ -209,9 +214,12 @@
+   need(o.session_id===49905&&o.initial_chunk_id==="51e38c"&&o.second_chunk_id==="51f060"&&o.final.chunk_id==="8a98d1"&&o.uncertain_until_verified===true&&o.session_no_longer_available===true&&o.local_state_requires_read_only_reconciliation===true&&interruption.project_execution===false,"original interrupted metadata retained");
+   need(d.static_product_changes===false,"no applied product patch");
+   need(used.size===101&&setEq(used,inputRows.keys()),"complete original101input closure");
++  PHASE="postimage-validation";
+   for(const [path,pin] of Object.entries(READS))rawRead(path,pin,true);
+   need(READ_BYTES===30600096,"two whole passes of15300048 bytes");
+-  const result={schema:"hepta.batch34.git-js-independent-metadata-reception.v1",normal:true,checks:CHECKS,
++  need(ORIGINAL_PINS===101&&POSTIMAGE_PINS===101,"one original and independent postimage hash for every path");
++  need(LINE_COMPUTATIONS<=56,"50sources plus4context plus2fixture texts");
++  const result={schema:"hepta.batch34.git-js-independent-metadata-reception.v2",normal:true,checks:CHECKS,
+    source_files:50,source_bytes:873201,source_lines:24146,payloads:32,payload_bytes:3169462,
+    complete_display_segments:199,rejected_zero_credit_segments:5,complete_replacement_segments:7,
+    context_files:4,context_spans:4,context_new_credit:0,partial_notes:9,partial_notes_new_credit:0,
+@@ -225,7 +233,7 @@
+    next_source_files:50,next_source_bytes:391075,all_input_postimages_equal:true,project_tests_models_solvers_H_ref_calls:0,
+    actual_cpu_seconds:null,original_Python_receiver_executed:false,original_Python_RLIMIT_enforced:false,
+    carrier:"functions V8 pure metadata on two complete immutable Git text fetches",filesystem_stability_or_local_file_presence_claimed:false,
+-   cooperative_core_wall_ms:Date.now()-started,total_input_bytes_read:READ_BYTES,network_fetches_excluded_from_core_timer:true};
++   cooperative_core_wall_ms:Date.now()-started,total_input_bytes_read:READ_BYTES,network_fetches_excluded_from_core_timer:true,cache_statistics:statistics()};
+   function cpCompare(a,b){const x=Array.from(a),y=Array.from(b);for(let i=0;i<Math.min(x.length,y.length);i++){const d=x[i].codePointAt(0)-y[i].codePointAt(0);if(d)return d;}return x.length-y.length;}
+   const unions={schema:"hepta.batch34.verified-candidate-unions.v1",ROOT_acceptance_pending:true,
+    fixed:{commit:OLD,tree:OLD_TREE,rows:[...currentMap.keys()].sort(cpCompare).map(path=>({path,git_blob:currentMap.get(path).git_blob}))},
+@@ -242,16 +250,21 @@
+   outputs.push({name,...pin,text});return {name,...pin};
+  }
+  try {
+-  need(pack&&pack.schema==="hepta.batch34.git-js-transport.v1","new JS transport identity");
+-  need(typeof pack.input_text==="string"&&pinText(pack.input_text).sha256===pack.input_sha256,"ROOT-fixed new input");
++  need(pack&&pack.schema==="hepta.batch34.git-js-transport.v2","new JS transport identity");
++  need(typeof pack.input_text==="string","whole ROOT-fixed new input");const controlPin=pinText(pack.input_text);
++  need(controlPin.sha256===pack.input_sha256,"ROOT-fixed new input");
+   const control=parseJSON(pack.input_text);
+   let controlAdmissionBytes=utf8(pack.input_text).length;
+-  need(control.schema==="hepta.batch34.git-js-independent-input.v1"&&control.execution_authority==="ROOT-only"&&control.source_execution_authorized===false,"metadata-only authority");
+-  need(same(control.limits,LIMIT)&&control.original_python_receiver_executed===false,"new carrier budget, no old Python claim");
+-  for(const [field,pin] of [["adapter_source_text",control.adapter_source],["hash_helper_text",control.hash_helper],["dependency_plan_text",control.dependency_plan]]){
++  need(control.schema==="hepta.batch34.git-js-independent-input.v2"&&control.execution_authority==="ROOT-only"&&control.source_execution_authorized===false,"metadata-only authority");
++  need(same(control.limits,LIMIT)&&same(control.failure_publication_limits,FAILURE_LIMIT)&&control.original_python_receiver_executed===false,"unchanged work budget and separate bounded failure publication");
++  for(const [field,pin] of [["adapter_source_text",control.adapter_source],["hash_helper_text",control.hash_helper],["dependency_plan_text",control.dependency_plan],["prior_failure_text",control.prior_failure]]){
+    need(typeof pack[field]==="string"&&same(pinText(pack[field]),{bytes:pin.bytes,sha256:pin.sha256,git_blob:pin.git_blob}),"complete new source/plan admission");
+    controlAdmissionBytes+=utf8(pack[field]).length;
+   }
++  need(control.prior_failure.bytes===1029&&control.prior_failure.sha256==="5d96c12e50bd85ae671e35aa4b2ecfcefd1cb9b6347b08ee9da9b2334bdcf028"&&control.prior_failure.git_blob==="da4a6a979e0e69b6812fb354f4d316dec8f2c3c4","exact original failed ROOT receipt");
++  const priorFailure=parseJSON(pack.prior_failure_text);
++  need(priorFailure.normal===false&&priorFailure.receiver_calls===1&&priorFailure.old_Python_receiver_executed===false,"v1 failure preserved, no old Python execution");
++  need(control.transport.mode==="reuse-completed-v1-two-fetch-strings"&&control.transport.new_dependency_fetches===0&&control.transport.full_fetches_per_path===2,"explicit transport reuse, new full hash checks");
+   need(control.dependency_plan.bytes===39552&&control.dependency_plan.sha256==="8ced7c70e592da81cd1490b05a4ee38f2ff7be7568968a3dbc4aa948dd18cb0e"&&control.dependency_plan.git_blob==="a39838a0e2255be88792fc5754f344e6b3dd8221","exact preserved101plan");
+   const plan=parseJSON(pack.dependency_plan_text);
+   need(plan.normal===true&&plan.files===101&&plan.bytes===15300048&&plan.receiver_executed===false,"historical metadata dependency plan");
+@@ -262,9 +275,10 @@
+    const r=planRows.get(item.path);need(same(item.pin,{bytes:r.bytes,sha256:r.sha256,git_blob:r.git_blob}),"complete transport pin");
+    need(item.normal_original_full_fetch===true&&item.normal_postimage_full_fetch===true,"two separately completed Git reads");
+    need(typeof item.original_text==="string"&&typeof item.postimage_text==="string"&&utf8(item.original_text).length<=LIMIT.single&&utf8(item.postimage_text).length<=LIMIT.single,"full bounded transport strings");
+-   inputRows.set(item.path,item);
++   inputRows.set(item.path,Object.freeze({path:item.path,pin:Object.freeze({bytes:r.bytes,sha256:r.sha256,git_blob:r.git_blob}),original_text:item.original_text,postimage_text:item.postimage_text}));
+   }
+   need(setEq(inputRows.keys(),planRows.keys()),"whole input map");
++  PHASE="metadata-functional-fixtures";
+   // Normal functional fixtures for the metadata engine only, not project tests.
+   need(sha256(utf8(""))==="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"&&sha256(utf8("abc"))==="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","standard SHA256 vectors");
+   need(pinText("").git_blob==="e69de29bb2d1d6434b8b29ae775ad8c2e48c5391","standard empty Git blob");
+@@ -272,6 +286,7 @@
+   const exact=parseJSON('{"n":9007199254740993,"s":"\\u00e9\\ud83d\\ude00","x":-0.25}');
+   need(exact.n===9007199254740993n&&exact.s==="é😀"&&exact.x===-0.25,"exact JSON integer and UTF8 fixture");
+   need(lines("a\r\nb\nc\rd").length===4&&lines("").length===0&&same([...join(lines("a\r\nb\nc\rd"))],[...utf8("a\r\nb\nc\rd")]),"complete CRLF/LF/CR byte ranges");
++  PHASE="original-input-and-data-validation";
+   const oldInputPath=PEER+"/INPUT.json";
+   const raw=rawRead(oldInputPath,{bytes:9168,sha256:"22a1411232b56d61dc5543a46c00c7f104bef7b227fa8dfe4dcaf732201878fd",git_blob:"0aba7e9eeed4bf97f00e47eb8864beecb30139b2"});
+   const spec=parseJSON(raw);
+@@ -280,20 +295,28 @@
+   need(spec.output===PEER+"/actual_one","original output identity recorded only; no FS claim");
+   const {result,unions,coverageRows}=receive(spec);
+   need(READ_BYTES+controlAdmissionBytes<=LIMIT.total,"all original and control input bytes within same read cap");
+-  result.input={path:oldInputPath,...pinText(raw)};
++  result.input={path:oldInputPath,...READS[oldInputPath]};
+   result.control_admission_bytes=controlAdmissionBytes;
+   result.combined_input_bytes_read=READ_BYTES+controlAdmissionBytes;
+-  result.JS_input=pinText(pack.input_text);
++  result.JS_input=controlPin;
+   result.JS_receiver=control.adapter_source;result.hash_helper=control.hash_helper;
+   result.execution_attempt_id=control.execution_attempt_id;
+-  result.git_input_fetches=202;result.immutable_Git_postimages_not_filesystem_postimages=true;
++  result.git_input_fetches_in_this_attempt=0;result.retained_normal_git_input_fetches=202;result.prior_failed_attempt_receipt=control.prior_failure;result.immutable_Git_postimages_not_filesystem_postimages=true;
++  PHASE="normal-publication";
+   put("VERIFIED_UNIONS.json",unions);put("READ_COVERAGE.json",coverageRows);put("INPUT_POSTIMAGES.json",READS);put("RESULT.json",result);
+-  put("MANIFEST.json",{schema:"hepta.batch34.git-js-peer-metadata-manifest.v1",normal:true,payloads:outputs.map(({text,...pin})=>pin),payload_bytes:outputs.reduce((a,x)=>a+x.bytes,0),ROOT_acceptance_pending:true,Python_receiver_executed:false});
+-  return {normal:true,checks:result.checks,publication_checks:CHECKS,outputs,receiver_calls:1,project_science_H_ref_calls:0};
++  put("MANIFEST.json",{schema:"hepta.batch34.git-js-peer-metadata-manifest.v2",normal:true,payloads:outputs.map(({text,...pin})=>pin),payload_bytes:outputs.reduce((a,x)=>a+x.bytes,0),ROOT_acceptance_pending:true,Python_receiver_executed:false});
++  return {normal:true,publication_complete:true,checks:result.checks,publication_checks:CHECKS,phase:PHASE,cache_statistics:statistics(),outputs,receiver_calls:1,project_science_H_ref_calls:0};
+  } catch(error) {
+-  const failure={schema:"hepta.batch34.git-js-peer-metadata-failure.v1",normal:false,checks:CHECKS,type:error.name,reason:String(error.message),known_outputs:outputs.map(({text,...pin})=>pin),input_identities_observed:READS,total_original_input_bytes_read:READ_BYTES,
+-   Python_receiver_executed:false,project_science_H_ref_calls:0,no_original_failure_or_unknown_reclassified:true};
+-  try{put("FAILURE.json",failure);}catch(publicationError){return {normal:false,publication_complete:false,reason:String(error.message),publication_error:String(publicationError.message),outputs};}
+-  return {normal:false,publication_complete:true,checks:CHECKS,outputs};
++  const failureStarted=Date.now(),failure={schema:"hepta.batch34.git-js-peer-metadata-failure.v2",normal:false,checks:CHECKS,phase:PHASE,last_work_check:LAST_CHECK,last_read_path:LAST_READ_PATH,type:error.name,reason:String(error.message),known_outputs:outputs.map(({text,...pin})=>pin),input_identities_observed:READS,total_original_input_bytes_read:READ_BYTES,
++   cache_statistics:statistics(),work_wall_ms:Date.now()-started,failure_publication_limits:FAILURE_LIMIT,Python_receiver_executed:false,project_science_H_ref_calls:0,no_original_failure_or_unknown_reclassified:true};
++  function failureNeed(ok,why){FAILURE_PUBLICATION_CHECKS++;if(!ok)throw Error(why);if(FAILURE_PUBLICATION_CHECKS>FAILURE_LIMIT.checks)throw Error("failure publication check cap");if(Date.now()-failureStarted>FAILURE_LIMIT.wall_ms)throw Error("failure publication cooperative wall cap");}
++  try{
++   failureNeed(!outputs.some(x=>x.name==="FAILURE.json"),"one failure output name");
++   const text=dump(failure)+"\n",pin=pinText(text);
++   failureNeed(pin.bytes<=FAILURE_LIMIT.bytes,"bounded failure detail");
++   failureNeed(outputs.reduce((a,x)=>a+x.bytes,0)+pin.bytes<=LIMIT.output,"same total output cap including failure");
++   outputs.push({name:"FAILURE.json",...pin,text});
++  }catch(publicationError){return {normal:false,publication_complete:false,checks:CHECKS,phase:PHASE,last_work_check:LAST_CHECK,last_read_path:LAST_READ_PATH,cache_statistics:statistics(),reason:String(error.message),publication_error:String(publicationError.message),failure_publication_checks:FAILURE_PUBLICATION_CHECKS,outputs};}
++  return {normal:false,publication_complete:true,checks:CHECKS,phase:PHASE,last_work_check:LAST_CHECK,last_read_path:LAST_READ_PATH,cache_statistics:statistics(),reason:String(error.message),failure_publication_checks:FAILURE_PUBLICATION_CHECKS,outputs};
+  }
+ }

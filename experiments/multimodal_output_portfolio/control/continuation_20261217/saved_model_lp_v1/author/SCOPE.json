@@ -1,0 +1,65 @@
+{
+  "schema": "single-highs-ds-signed-kappa-data-lp.v1.scope",
+  "author_status": "STATIC_PREPARED_NOT_EXECUTED",
+  "target_library_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_saved_model_lp_v1",
+  "local_materialization_after_disconnect_claimed": false,
+  "normal_immutable_blobs": true,
+  "ROOT_unique_execution_and_ref_dispatcher": true,
+  "scientific_change": "one bounded HiGHS-ds solve of the same saved represented48-column signed-kappa model; new equivalent gamma/row parameterization",
+  "unchanged": [
+    "original theta0",
+    "all96 original kappa and row identities",
+    "48 masked directions and saved dyadic scales",
+    "exact represented coefficientL1<=1",
+    "24 text equality positions",
+    "continuous/fine64/legacy16 actual law identities",
+    "future3 actual endpoint lambdas",
+    "original actual parameter box4 and totalF32 L2<=1/8"
+  ],
+  "new_neural_or_codec_calls": 0,
+  "new_VJP_calls": 0,
+  "prior_Hildreth_replayed": false,
+  "old_negative_or_partial_results_changed": false,
+  "original_normal_reception": {
+    "job_id": "1a29679c42e-d253-1d07",
+    "checks": 23279212,
+    "result": {
+      "bytes": 7384,
+      "sha256": "426374e6437889e5f4362bd078b9b80e142f56e2c93c16037e054ed7693bd62c",
+      "git_blob": "a24e93d04a6525ab573894288d92e66f618429d2"
+    },
+    "model": {
+      "bytes": 23938,
+      "sha256": "29f3f53abc94999161f6b583ef2492c82d629aea201d97fcacb01a462bc5b542",
+      "git_blob": "213df7a02549dcc06d3a8b9fe6c709e6f8d98714"
+    },
+    "external_terminal_is_ROOT_observation": true
+  },
+  "current_actual_scientific_result": {
+    "selected": "lambda_1",
+    "original_kappa_pass_count": 79,
+    "total": 96,
+    "thetaF": null,
+    "scope": "prior independently received result, not new computation"
+  },
+  "dependency_state_at_preparation": "isolatedvenv exists; official wheel restoration pending; prior download failures retained",
+  "not_proved": [
+    "native VJP correctness",
+    "new or original Gram/norm correctness",
+    "proxy equals F32/codec Jacobian",
+    "actual96kappa feasibility of LP coefficients",
+    "global NDU optimality",
+    "new thetaF",
+    "full encoder training or deployment"
+  ],
+  "author_runtime_calls": {
+    "model": 0,
+    "VJP": 0,
+    "solver": 0,
+    "receiver": 0,
+    "AST": 0,
+    "compile": 0,
+    "H": 0,
+    "ref_mutation": 0
+  }
+}

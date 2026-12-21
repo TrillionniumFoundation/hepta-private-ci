@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.batch34.git-js-ROOT-process-contract.v2",
+  "prepared_only": true,
+  "author_receiver_executions": 0,
+  "ROOT_unique_executor": true,
+  "input": {
+    "name": "INPUT.json",
+    "bytes": 5469,
+    "sha256": "787cfcdae711b8da22561b8a476003bbcca2d244fcb20a88a1b97220b42f2d1a",
+    "git_blob": "92cf372359aab8503a3288629a249cf30c685b58"
+  },
+  "source": {
+    "bytes": 42401,
+    "sha256": "988401584cb6760d5759bd257bb80a7c0277fbe1c73f67f629b9eb4dd0add315",
+    "git_blob": "75a175e133af6c90eeac94e993ae289a34f15ac2"
+  },
+  "run": {
+    "name": "RUN.js",
+    "bytes": 6347,
+    "sha256": "8a36d28009cbfdd2d8340f092487fba9e31575e7e3e350ca40946916fdd10e58",
+    "git_blob": "5b0da209a850a65a2adefa9d3b2cd09366add5df"
+  },
+  "prior_failed_ROOT_original": {
+    "bytes": 1029,
+    "sha256": "5d96c12e50bd85ae671e35aa4b2ecfcefd1cb9b6347b08ee9da9b2334bdcf028",
+    "git_blob": "da4a6a979e0e69b6812fb354f4d316dec8f2c3c4"
+  },
+  "carrier": "functions.exec JavaScript metadata; not exec_command, Python or H",
+  "functions_exec_bootstrap": "const r = await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:\"TrillionniumFoundation/hepta-private-ci\",blob_sha:\"5b0da209a850a65a2adefa9d3b2cd09366add5df\"});\nconst h = await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:\"TrillionniumFoundation/hepta-private-ci\",blob_sha:\"1fbd35d69d8e24fd9fa5d09de2212a68bf77990a\"});\nif (r.isError===true||h.isError===true||typeof r.structuredContent?.content!==\"string\"||typeof h.structuredContent?.content!==\"string\") throw Error(\"Complete reviewed control text required\");\nconst H = new Function(h.structuredContent.content+\"\\nreturn {pinText};\")();\nconst p=H.pinText(r.structuredContent.content);\nif(p.bytes!==6347||p.sha256!==\"8a36d28009cbfdd2d8340f092487fba9e31575e7e3e350ca40946916fdd10e58\"||p.git_blob!==\"5b0da209a850a65a2adefa9d3b2cd09366add5df\")throw Error(\"ROOT-reviewed v2 run identity\");\nconst AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;\nawait new AsyncFunction(\"tools\",\"store\",\"load\",\"text\",r.structuredContent.content)(tools,store,load,text);\n",
+  "limits": {
+    "single": 8388608,
+    "total": 67108864,
+    "output": 8388608,
+    "wall_ms": 30000,
+    "checks": 4000000
+  },
+  "failure_publication_limits": {
+    "wall_ms": 5000,
+    "bytes": 131072,
+    "checks": 32
+  },
+  "dispatch": "ROOT full-reads source/helper/INPUT/RUN/diff and this contract, verifies the retained v1 transport array is present, then executes this new bootstrap once. It never evaluates old receiver code.",
+  "transport": {
+    "retained_source_key": "b34-git-js-independent-reception-v1:transport_files",
+    "original_logical_paths": 101,
+    "normal_completed_original_fetches": 202,
+    "new_dependency_fetches": 0,
+    "original_and_postimage_strings_hashed_again_inside_v2": true,
+    "one_pass_original_bytes": 15300048,
+    "two_pass_original_bytes": 30600096,
+    "missing_cache": "stop, no automatic fresh transport, no historical attempt replay"
+  },
+  "clock_scope": "Same30s cooperative work and normal serialization/hash; separate failure-only5s,32checks,128KiB detail within unchanged8MiB total output. Network latency excluded. No CPU/process-memory/RLIMIT claim.",
+  "work_counts": {
+    "normal_original_full_pin_computations": 101,
+    "normal_independent_postimage_full_pin_computations": 101,
+    "line_decompositions_at_most": 56,
+    "original_line_function_calls_on_complete_fixed_menu": 268,
+    "range_hashes_and_replacement_hashes_preserved": true,
+    "no_runtime_speedup_measurement": true
+  },
+  "publication": {
+    "normal_data_outputs": 5,
+    "possible_failure_detail": "FAILURE.json",
+    "failure_top_level_preserves_checks_phase_reason_even_if_detail_cannot_fit": true,
+    "normal_Git_create_fullfetch_receipt_required": true,
+    "ROOT_final_coverage_acceptance_required": true,
+    "no_local_filesystem_claim": true
+  },
+  "failure": "New attempt does not replace da4a6a979e0e69b6812fb354f4d316dec8f2c3c4 or the old30s failure. No automatic retry. Cache absence prevents core dispatch. Work/failure-publication checks are separate; all original predicates still gate normal=true. Hard tool interruption or publication transport failure may retain only prefix; reconcile that original attempt before new work.",
+  "forbidden": [
+    "H",
+    "exec_command",
+    "old Python receiver or launcher",
+    "old JS receiver execution",
+    "audited source import/evaluation",
+    "project/model/solver/codec run",
+    "ref mutation"
+  ],
+  "state_of_old_Python": {
+    "calls_by_adapter": 0,
+    "old_CPU_RLIMIT_executed": false,
+    "old_actual_one_existence_not_inferred": true
+  }
+}

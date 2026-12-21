@@ -1,0 +1,39 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "#!/usr/bin/env python3\n\"\"\"ROOT-only metadata stage; copies frozen bytes, never imports candidate code.\"\"\"\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport signal\nimport sys\nimport time\n\nROOT = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-signed-kappa-lp-data-v1\")\nINPUT_SHA = \"777d786718e6afb7d5a2f70f547d30af21d24356347c3ff178b5c73a6b2ca9f9\"\nSOURCE_SHA = \"96376d1ccccb13bb4b0c788de8823f15c335acf6c22ea5195fe6a4062a747474\"\nNAMES = (\n    \"source/solve_saved_model.py\", \"inputs/INPUT.json\", \"inputs/FIXED_MENU.json\",\n    \"inputs/WORK_BUDGET.json\", \"inputs/FINITE_PROPOSAL.json\", \"inputs/REPRESENTED_MODEL.json\",\n    \"inputs/RECEPTION_RESULT.json\", \"inputs/PRODUCER_ARTIFACT_MANIFEST.json\",\n)\nSTART = time.monotonic()\nCHECKS = 0\n\n\ndef need(ok, label):\n    global CHECKS\n    CHECKS += 1\n    if not ok:\n        raise ValueError(label)\n    if time.monotonic() - START > 20:\n        raise RuntimeError(\"fixed metadata wall bound\")\n\n\ndef digest(body):\n    return {\"bytes\": len(body), \"sha256\": hashlib.sha256(body).hexdigest(),\n            \"git_blob\": hashlib.sha1(b\"blob \" + str(len(body)).encode(\"ascii\") + b\"\\0\" + body).hexdigest()}\n\n\ndef reject(value):\n    raise ValueError(\"nonfinite JSON\")\n\n\ndef decode(raw):\n    return json.loads(raw, parse_constant=reject)\n\n\ndef canonical(value):\n    return (json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(\",\", \":\"))+\"\\n\").encode(\"ascii\")\n\n\ndef regular(path, size):\n    need(path.is_file() and not path.is_symlink(), \"regular source file\")\n    need(path.stat().st_size == size and size <= 2097152, \"fixed byte size\")\n    return path.read_bytes()\n\n\ndef main():\n    envelope_raw = sys.stdin.buffer.read(1048577)\n    need(len(envelope_raw) <= 1048576, \"metadata envelope <=1MiB\")\n    envelope = decode(envelope_raw)\n    need(envelope[\"schema\"] == \"single-highs-ds-signed-kappa-data-lp.v1.stage-envelope\", \"stage schema\")\n    need(envelope[\"task_root\"] == str(ROOT), \"new fixed task root\")\n    need(os.getuid() == 1000 and ROOT.parent.resolve() == Path(\"/home/qian-qi/HeptaRuntimeTasks\"),\n         \"original user and task parent\")\n    items = envelope[\"files\"]\n    need([item[\"relative_path\"] for item in items] == list(NAMES), \"all8 fixed file positions\")\n    need(not ROOT.exists() and not ROOT.is_symlink(), \"exclusive new task root\")\n    prepared = []\n    for item in items:\n        name = item[\"relative_path\"]\n        rel = Path(name)\n        need(len(rel.parts) == 2 and rel.parts[0] in (\"source\", \"inputs\")\n             and rel.name not in (\".\", \"..\"), \"flat fixed paths\")\n        if \"text\" in item:\n            need(\"copy_from\" not in item and isinstance(item[\"text\"], str), \"one text source\")\n            body = item[\"text\"].encode(\"utf-8\")\n        else:\n            need(\"copy_from\" in item, \"one original file source\")\n            original = Path(item[\"copy_from\"])\n            need(original.is_absolute() and original.resolve() == original, \"resolved original input path\")\n            body = regular(original, item[\"bytes\"])\n        actual = digest(body)\n        need(all(actual[k] == item[k] for k in actual), \"full input identity\")\n        prepared.append((item, body))\n    source_raw, input_raw = prepared[0][1], prepared[1][1]\n    need(hashlib.sha256(source_raw).hexdigest() == SOURCE_SHA, \"one fixed whole scientific source\")\n    need(hashlib.sha256(input_raw).hexdigest() == INPUT_SHA, \"one fixed whole INPUT\")\n    cfg = decode(input_raw)\n    need(cfg[\"schema\"] == \"single-highs-ds-signed-kappa-data-lp.v1.input\", \"input schema\")\n    need(cfg[\"source\"][\"sha256\"] == SOURCE_SHA, \"self source pin\")\n    need(cfg[\"runtime_root_from\"] == \"input_parent_parent\", \"portable root convention\")\n    fixed_roles = (\"proposal\", \"model\", \"reception\", \"manifest\")\n    for role, (item, body) in zip(fixed_roles, prepared[4:]):\n        pin = cfg[\"inputs\"][role]\n        need(pin[\"relative_path\"] == item[\"relative_path\"]\n             and all(pin[k] == item[k] for k in (\"bytes\", \"sha256\", \"git_blob\")), \"original role binding\")\n        need(item[\"copy_from\"] == pin[\"origin_path\"], \"fixed observed old input path\")\n    need(sum(len(body) for _, body in prepared) <= 2097152, \"fixed total stage bytes\")\n    ROOT.mkdir(mode=0o700)\n    for folder in (\"source\", \"inputs\", \"tmp\", \"work\"):\n        (ROOT/folder).mkdir(mode=0o700)\n    written = []\n    for item, body in prepared:\n        path = ROOT/item[\"relative_path\"]\n        with path.open(\"xb\") as stream:\n            stream.write(body)\n            stream.flush()\n            os.fsync(stream.fileno())\n        path.chmod(0o600)\n        post = regular(path, len(body))\n        need(post == body and digest(post)[\"sha256\"] == item[\"sha256\"], \"full staged readback\")\n        written.append({\"relative_path\": item[\"relative_path\"], **digest(post)})\n    for item, original_body in prepared[4:]:\n        again = regular(Path(item[\"copy_from\"]), item[\"bytes\"])\n        need(again == original_body, \"original data postimage\")\n    need(not (ROOT/\"work\"/\"actual_one\").exists(), \"no science output created\")\n    receipt = {\"schema\": \"single-highs-ds-signed-kappa-data-lp.v1.metadata-stage\",\n        \"normal\": True, \"files\": written, \"file_count\": 8,\n        \"payload_bytes\": sum(item[\"bytes\"] for item in written),\n        \"source_sha256\": SOURCE_SHA, \"input_sha256\": INPUT_SHA,\n        \"envelope\": digest(envelope_raw), \"checks\": CHECKS,\n        \"wall_seconds\": time.monotonic()-START, \"scientific_source_imports\": 0,\n        \"AST_or_compile_calls\": 0, \"solver_model_VJP_codec_calls\": 0,\n        \"scipy_installed_or_science_ready_claimed\": False}\n    raw = canonical(receipt)\n    need(len(raw) <= 65536, \"bounded stage receipt\")\n    with (ROOT/\"ROOT_STAGE.json\").open(\"xb\") as stream:\n        stream.write(raw)\n        stream.flush()\n        os.fsync(stream.fileno())\n    print(raw.decode(\"ascii\"), end=\"\", flush=True)\n\n\ndef alarm(signum, frame):\n    raise RuntimeError(\"metadata stage alarm\")\n\n\nif __name__ == \"__main__\":\n    signal.signal(signal.SIGALRM, alarm)\n    signal.setitimer(signal.ITIMER_REAL, 22)\n    try:\n        main()\n    except Exception as error:\n        print(canonical({\"normal\": False, \"error_type\": type(error).__name__,\n            \"error\": str(error), \"known_checks\": CHECKS, \"scientific_calls\": 0}).decode(\"ascii\"),\n            end=\"\", flush=True)\n        sys.exit(1)\n    finally:\n        signal.setitimer(signal.ITIMER_REAL, 0)\n"
+    ],
+    "created_unix_ms": 1797823553167,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "env_keys": [
+      "LANG",
+      "LC_ALL",
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a296a25e8f-d253-2094",
+    "idempotency_key": "ndu-signed-kappa-lp-data-source-stage-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a296a25e8f-d253-2094",
+    "request_digest": "7d30719e9bee1e13a1187f4e195720a567a29ba07b62060522d8a3e81d0c4f1c",
+    "request_fingerprint": 9020834979657949000,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a296a25e8f-d253-2094"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a296a25e8f-d253-2094"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
