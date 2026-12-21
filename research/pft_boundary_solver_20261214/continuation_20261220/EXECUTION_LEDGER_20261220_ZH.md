@@ -120,3 +120,10 @@ V3部署job1a2969f913e-d253-2053终态succeeded/exit0，46文件preflight、19mo
 - 物理阶段2旧操作job 1a296cf78f1-d253-2375为错误解释器import失败，0科学求解，原件保留。预注册唯一纠正job 1a296dc598b-d253-2424已取得succeeded/exit0权威终态；phase3随后完成。三阶段6 owner + 3协调科学执行全部成功，owner replay=0、未知终态=0。12原门通过、p=.9500000353944954、3,584拟安装F32字与V3一致；完整118原件878424B、独立30输入绑定/24数组复核及全部成本归档。0新模型前向或安装；协调器大输入尚未Git归档，complete_offline_package=false。
 - 四κ实际33文件/153515B ZIP部署完成，精确venv及27源/5输入/6模型hash检查通过；preflight阶段0模型/NPZ成员读取。e5ac42b后唯一实际job 1a296eeb09c-d253-2503结束：完整RESULTS已由root读回，complete=true、scientific_success=false。四κ目标/保护/恢复均通过，四组新32面板NLL增量均>.01；主κ10为+.6276838530848439。新面板从首次测试后成为已暴露开发数据，不得继续标作未见测试。小原件与全部候选正在归档，尚未宣称完整离线包。
 - 六核心main再读回完成；private-ci与Torch变化的范围和测试证据级别详见RELATED_REPOSITORY_POST_MOCK_RECHECK_ZH.md，未重跑原生或Torch。
+
+
+## 矩阵随机边界与硬端点适定性
+
+[矩阵随机边界完整推导](path_probability_floor/MATRIX_STOCHASTIC_BOUNDARY_ZH.md)将标量结果推广到确定系数线性系统 dZ=D(t)u dt+G(t)dB，Q(t)正定、W(t)=∫_t^T DQ⁻¹Dᵀ ds在t<T正定。有限加权能量精确端点可达当且仅当 I₁=∫tr(W⁻¹GGᵀ)<∞，最优反馈u*=Q⁻¹DᵀW⁻¹(y−Z)，最小值为½(y−z₀)ᵀW₀⁻¹(y−z₀)+½I₁。标准L²终端伴随另需且仅需 I₂=∫‖W⁻¹G‖²_F<∞；两条件不可互换。
+
+证明补齐非交换矩阵顺序、奇异终端加权余项、实际连续终态、软边界Riccati/FBSDE与软到硬强收敛，以及有线性状态漂移和部分终端输出的变换。21项主张逐项独立审阅，其中“端点识别历史控制”判为一般不成立，“自动推广随机系数/全网络/物理训练/HIA”明确没有证明。仅引用核验的正式SIAM、ESAIM和IEEE出版记录；0新solver、模型或随机模拟。

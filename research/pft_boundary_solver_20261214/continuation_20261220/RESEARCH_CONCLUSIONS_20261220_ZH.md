@@ -223,3 +223,10 @@ V3 fresh设计源码e398b3b…的ROG46文件preflight、19项完整模拟检查�
 owner wall总和0.041464秒、协调器wall总和23.012428秒，其中solver1.180239秒已经计入协调器；同ROG时钟观测编排窗口2021.438174秒包含失败、传输、审阅和发布等待，并非速度基准。逻辑F64传输含初始特征与回传更新为162480B，实际线上字节未测。12,340,029B协调器输入仍仅在ROG持有冻结SHA，因此当前归档不声明完整离线包或端到端训练提速。
 
 [核心仓库再核对](RELATED_REPOSITORY_POST_MOCK_RECHECK_ZH.md)显示private-ci main推进至7e6060e…（9提交、4个测试fixture净变化），HeptaTorch至3df1af4…（1提交、18文件，包括factory None dtype和复数构造binding）。其他四个main未变。完整17门仍开放；该新有限factory报告不是本研究的HIA全训练运行结果。
+
+
+## 矩阵随机边界与硬端点适定性
+
+[矩阵随机边界完整推导](path_probability_floor/MATRIX_STOCHASTIC_BOUNDARY_ZH.md)将标量结果推广到确定系数线性系统 dZ=D(t)u dt+G(t)dB，Q(t)正定、W(t)=∫_t^T DQ⁻¹Dᵀ ds在t<T正定。有限加权能量精确端点可达当且仅当 I₁=∫tr(W⁻¹GGᵀ)<∞，最优反馈u*=Q⁻¹DᵀW⁻¹(y−Z)，最小值为½(y−z₀)ᵀW₀⁻¹(y−z₀)+½I₁。标准L²终端伴随另需且仅需 I₂=∫‖W⁻¹G‖²_F<∞；两条件不可互换。
+
+证明补齐非交换矩阵顺序、奇异终端加权余项、实际连续终态、软边界Riccati/FBSDE与软到硬强收敛，以及有线性状态漂移和部分终端输出的变换。21项主张逐项独立审阅，其中“端点识别历史控制”判为一般不成立，“自动推广随机系数/全网络/物理训练/HIA”明确没有证明。仅引用核验的正式SIAM、ESAIM和IEEE出版记录；0新solver、模型或随机模拟。
