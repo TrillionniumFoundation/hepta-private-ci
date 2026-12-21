@@ -1456,3 +1456,6 @@ async fn non_chatgpt_codex_endpoints_omit_attestation_generation() {
     );
     assert_eq!(attestation_calls.load(Ordering::Relaxed), 0);
 }
+
+#[path = "client_hosted_configuration_tests.rs"]
+mod hosted_configuration;
