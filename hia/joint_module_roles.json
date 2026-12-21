@@ -743,7 +743,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw; NDU mul_q32_ties_even through separate nearest-even operation 6",
+      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw; NDU mul_q32_ties_even through separate nearest-even operation 6; MemoryRetrieval forwards its standalone hia-native feature to the existing checked score accumulation, channel weighting and engram Q32 arithmetic. Existing owners retain ordering, u128 aggregate ratios, floating-point updates, snapshot validation and durable state",
       "consumer_packages": [
         {
           "package": "codex-hepta-types",
@@ -792,6 +792,16 @@
         {
           "package": "codex-hepta-ndu",
           "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_types_fixed_abi.py",
@@ -809,7 +819,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "validate_id_profile_raw and existing StableId/namespace public callers for eight profile grammars; profile-name lookup, monotonic counters and authority postures remain outside this migration",
+      "production_entry": "validate_id_profile_raw and existing StableId/namespace public callers for eight profile grammars; profile-name lookup, monotonic counters and authority postures remain outside this migration; MemoryRetrieval forwards its standalone hia-native feature to existing StableId consumers through codex-hepta-types. Existing owners retain digest hashing, snapshot validation and durable state",
       "consumer_packages": [
         {
           "package": "codex-hepta-types",
@@ -878,6 +888,16 @@
         {
           "package": "codex-hepta-agentd",
           "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval",
           "via": [
             {
               "package": "codex-hepta-types",

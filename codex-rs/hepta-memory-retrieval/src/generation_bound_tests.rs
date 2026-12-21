@@ -754,3 +754,132 @@ fn recomputed_public_receipts_bound_nested_evidence_and_policy_omissions() {
         ))
     );
 }
+
+#[test]
+fn fractional_channel_scores_truncate_before_accumulation_and_ordering() {
+    let cue = cue();
+    let mut policy = policy();
+    policy.channel_weights.truncate(2);
+    policy.minimum_total_score = FixedQ32::from_raw(/*raw*/ 2);
+    policy.minimum_distinct_channels = 1;
+    policy.maximum_results = 2;
+    let mut first_lexical = candidate(
+        record(/*number*/ 1),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 2,
+    );
+    first_lexical.normalized_score = FixedQ32::from_raw(/*raw*/ 3);
+    let mut first_entity = candidate(
+        record(/*number*/ 1),
+        RetrievalChannelV1::Entity,
+        /*rank*/ 1,
+    );
+    first_entity.normalized_score = FixedQ32::from_raw(/*raw*/ 3);
+    let mut tied = candidate(
+        record(/*number*/ 2),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 3,
+    );
+    tied.normalized_score = FixedQ32::from_raw(/*raw*/ 5);
+    let mut highest = candidate(
+        record(/*number*/ 3),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 1,
+    );
+    highest.normalized_score = FixedQ32::from_raw(/*raw*/ 7);
+    let candidates = vec![tied, first_entity, highest, first_lexical];
+    let union = build_candidate_union(&cue, &policy, candidates.clone())
+        .unwrap_or_else(|error| panic!("valid fractional union: {error}"));
+    // Each channel truncates independently: floor(3/2) + floor(3/2) = 2.
+    // Nearest-even or truncating the sum instead changes the scores and ordering.
+    assert_eq!(
+        union
+            .entries
+            .iter()
+            .map(|row| (row.record.record_id.as_str(), row.weighted_score.raw()))
+            .collect::<Vec<_>>(),
+        vec![("memory:3", 3), ("memory:1", 2), ("memory:2", 2)]
+    );
+    let packet = recall(&cue, &policy, candidates.clone())
+        .unwrap_or_else(|error| panic!("valid fractional recall: {error}"));
+    assert_eq!(
+        packet
+            .selections
+            .iter()
+            .map(|row| (row.record_id.as_str(), row.weighted_score.raw()))
+            .collect::<Vec<_>>(),
+        vec![("memory:3", 3), ("memory:1", 2)]
+    );
+    assert_eq!(
+        (packet.disposition, packet.omitted_count),
+        (RecallDispositionV1::Recalled, 1)
+    );
+    let mut reversed = candidates;
+    reversed.reverse();
+    assert_eq!(
+        build_candidate_union(&cue, &policy, reversed.clone()),
+        Ok(union)
+    );
+    assert_eq!(recall(&cue, &policy, reversed), Ok(packet));
+}
+
+#[test]
+fn channel_score_clamp_preserves_coverage_and_omitted_input_validation() {
+    let cue = cue();
+    let mut policy = policy();
+    policy.channel_weights.truncate(2);
+    for row in &mut policy.channel_weights {
+        row.weight = FixedQ32::ONE;
+        row.maximum_candidates = 1;
+    }
+    let candidates = vec![
+        candidate(
+            record(/*number*/ 1),
+            RetrievalChannelV1::Lexical,
+            /*rank*/ 1,
+        ),
+        candidate(
+            record(/*number*/ 1),
+            RetrievalChannelV1::Entity,
+            /*rank*/ 1,
+        ),
+    ];
+    let packet = recall(&cue, &policy, candidates.clone())
+        .unwrap_or_else(|error| panic!("clamped score keeps its channel evidence: {error}"));
+    assert_eq!(
+        (
+            packet.disposition,
+            packet.distinct_channels,
+            packet.omitted_count
+        ),
+        (RecallDispositionV1::Recalled, 2, 0)
+    );
+    assert_eq!(
+        packet
+            .selections
+            .iter()
+            .map(|row| (
+                row.record_id.as_str(),
+                row.weighted_score,
+                row.channels.clone()
+            ))
+            .collect::<Vec<_>>(),
+        vec![(
+            "memory:1",
+            FixedQ32::ONE,
+            vec![RetrievalChannelV1::Lexical, RetrievalChannelV1::Entity]
+        )]
+    );
+    let mut invalid = candidate(
+        record(/*number*/ 2),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 2,
+    );
+    invalid.normalized_score = FixedQ32::from_raw(FixedQ32::ONE.raw() + 1);
+    let mut with_omitted = candidates;
+    with_omitted.push(invalid);
+    assert_eq!(
+        recall(&cue, &policy, with_omitted),
+        Err(RecallErrorV1::ScoreOutOfRange("candidate_score"))
+    );
+}
