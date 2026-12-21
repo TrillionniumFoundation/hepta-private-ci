@@ -5,6 +5,7 @@ use crate::common::ResponseStream;
 use crate::common::ResponsesWsRequest;
 use crate::common::SafetyBufferingTreatment;
 use crate::common::WS_REQUEST_HEADER_TRACEPARENT_CLIENT_METADATA_KEY;
+use crate::dispatch_metadata::RequestDispatchGuard;
 use crate::dispatch_metadata::RequestDispatchMetadata;
 use crate::error::ApiError;
 use crate::provider::Provider;
@@ -59,12 +60,14 @@ struct WsStream {
     tx_command: mpsc::Sender<WsCommand>,
     rx_message: mpsc::UnboundedReceiver<Result<Message, WsError>>,
     pump_task: tokio::task::JoinHandle<()>,
+    dispatch_guard: Option<Arc<dyn RequestDispatchGuard>>,
 }
 
 enum WsCommand {
     Send {
         message: Message,
         tx_result: oneshot::Sender<Result<(), WsError>>,
+        dispatch_guard: Option<Arc<dyn RequestDispatchGuard>>,
     },
 }
 
@@ -82,8 +85,18 @@ impl WsStream {
                             break;
                         };
                         match command {
-                            WsCommand::Send { message, tx_result } => {
-                                let result = inner.send(message).await;
+                            WsCommand::Send { message, tx_result, dispatch_guard } => {
+                                // The queue may have waited after the Core/API handoff.
+                                // Recheck at the actual socket invocation as well.
+                                let admission = dispatch_guard.as_ref().map_or(Ok(()), |guard| {
+                                    guard.revalidate().map_err(|error| {
+                                        WsError::Io(std::io::Error::other(error))
+                                    })
+                                });
+                                let result = match admission {
+                                    Ok(()) => inner.send(message).await,
+                                    Err(error) => Err(error),
+                                };
                                 let should_break = result.is_err();
                                 let _ = tx_result.send(result);
                                 if should_break {
@@ -130,6 +143,7 @@ impl WsStream {
             tx_command,
             rx_message,
             pump_task,
+            dispatch_guard: None,
         }
     }
 
@@ -145,8 +159,12 @@ impl WsStream {
     }
 
     async fn send(&self, message: Message) -> Result<(), WsError> {
-        self.request(|tx_result| WsCommand::Send { message, tx_result })
-            .await
+        self.request(|tx_result| WsCommand::Send {
+            message,
+            tx_result,
+            dispatch_guard: self.dispatch_guard.clone(),
+        })
+        .await
     }
 
     async fn next(&mut self) -> Option<Result<Message, WsError>> {
@@ -258,6 +276,7 @@ impl ResponsesWebsocketConnection {
             connection_reused,
             turn_state,
             /*dispatch_metadata*/ None,
+            /*dispatch_guard*/ None,
         )
         .await
     }
@@ -279,6 +298,27 @@ impl ResponsesWebsocketConnection {
             connection_reused,
             turn_state,
             Some(dispatch_metadata),
+            /*dispatch_guard*/ None,
+        )
+        .await
+    }
+
+    /// Checks the actual host configuration after waiting for the connection
+    /// task and before handing it the synchronous dispatch permit.
+    pub async fn stream_request_with_dispatch_guard(
+        &self,
+        request: ResponsesWsRequest<'_>,
+        connection_reused: bool,
+        turn_state: Option<Arc<OnceLock<String>>>,
+        dispatch_metadata: Option<RequestDispatchMetadata>,
+        dispatch_guard: Arc<dyn RequestDispatchGuard>,
+    ) -> Result<ResponseStream, ApiError> {
+        self.stream_request_with_optional_dispatch(
+            request,
+            connection_reused,
+            turn_state,
+            dispatch_metadata,
+            Some(dispatch_guard),
         )
         .await
     }
@@ -289,6 +329,7 @@ impl ResponsesWebsocketConnection {
         connection_reused: bool,
         turn_state: Option<Arc<OnceLock<String>>>,
         dispatch_metadata: Option<RequestDispatchMetadata>,
+        dispatch_guard: Option<Arc<dyn RequestDispatchGuard>>,
     ) -> Result<ResponseStream, ApiError> {
         let (tx_event, rx_event) =
             mpsc::channel::<std::result::Result<ResponseEvent, ApiError>>(1600);
@@ -323,13 +364,15 @@ impl ResponsesWebsocketConnection {
             connection_reused,
         };
         let request_text = serialize_websocket_request(&request)?;
-        let (dispatch_ready_tx, dispatch_ready_rx) = if dispatch_metadata.is_some() {
-            let (tx, rx) = oneshot::channel();
-            (Some(tx), Some(rx))
-        } else {
-            (None, None)
-        };
+        let (dispatch_ready_tx, dispatch_ready_rx) =
+            if dispatch_metadata.is_some() || dispatch_guard.is_some() {
+                let (tx, rx) = oneshot::channel();
+                (Some(tx), Some(rx))
+            } else {
+                (None, None)
+            };
 
+        let transport_dispatch_guard = dispatch_guard.clone();
         let current_span = Span::current();
         tokio::spawn(
             #[expect(
@@ -373,6 +416,7 @@ impl ResponsesWebsocketConnection {
                         }
                     }
 
+                    ws_stream.dispatch_guard = transport_dispatch_guard;
                     let mut machine = stream_state::Machine::default();
                     let result = tokio::select! {
                         biased;
@@ -403,15 +447,18 @@ impl ResponsesWebsocketConnection {
             .instrument(current_span),
         );
 
-        if let (Some(dispatch_metadata), Some(dispatch_ready_rx)) =
-            (dispatch_metadata, dispatch_ready_rx)
-        {
+        if let Some(dispatch_ready_rx) = dispatch_ready_rx {
             let dispatch_permit = dispatch_ready_rx.await.map_err(|_| {
                 ApiError::Stream("websocket request became unavailable before dispatch".to_string())
             })?;
+            if let Some(guard) = dispatch_guard {
+                guard.revalidate().map_err(ApiError::Stream)?;
+            }
             // Mark before releasing the task. The permit send is synchronous,
             // but the spawned task may run on another worker immediately.
-            dispatch_metadata.mark_transport_invoked();
+            if let Some(dispatch_metadata) = dispatch_metadata {
+                dispatch_metadata.mark_transport_invoked();
+            }
             dispatch_permit.send(()).map_err(|_| {
                 ApiError::Stream("websocket request dispatch task stopped".to_string())
             })?;
@@ -916,6 +963,7 @@ mod tests {
             tx_command,
             rx_message,
             pump_task,
+            dispatch_guard: None,
         };
         let connection = connection_with_stream(Some(stream));
         let dispatch_metadata = RequestDispatchMetadata::new();
@@ -1282,3 +1330,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "responses_websocket_dispatch_tests.rs"]
+mod configuration_dispatch_tests;
