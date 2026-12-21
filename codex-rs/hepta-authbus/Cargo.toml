@@ -13,6 +13,10 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+qualification-issuer-retirement = ["dep:tempfile"]
+
 [dependencies]
 codex-hepta-contracts = { workspace = true }
 codex-hepta-types = { path = "../hepta-types" }
@@ -23,8 +27,9 @@ rand = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 sqlx = { workspace = true }
+tempfile = { workspace = true, optional = true }
 thiserror = { workspace = true }
-tokio = { workspace = true, features = ["sync"] }
+tokio = { workspace = true, features = ["rt", "sync"] }
 
 [target.'cfg(windows)'.dependencies]
 codex-utils-path = { workspace = true }

@@ -409,3 +409,45 @@ async fn altered_replay_checkpoint_schema_is_rejected_before_recovery() {
         );
     }
 }
+
+#[tokio::test]
+async fn isolated_issuer_retirement_proof_keeps_the_replay_tombstone() {
+    let temp = TempDir::new().unwrap();
+    let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
+    let mut external = initialize(&store, /*generation*/ 1).await;
+    let (key, issuer, message) = fixture(/*sequence*/ 1);
+    admit(&store, &issuer, &message).await.unwrap();
+    let pending = store
+        .pending_authbus_restore_checkpoint()
+        .await
+        .unwrap()
+        .unwrap();
+    store
+        .advance_authbus_restore_checkpoint(external.generation, pending)
+        .await
+        .unwrap();
+    external = pending;
+
+    let retirement = codex_hepta_authbus::retire_message_issuer_in_isolated_store(IssuerSpec {
+        issuer_id: issuer.issuer_id.clone(),
+        key_epoch: issuer.key_epoch,
+        verifying_key: key.verifying_key().into(),
+    })
+    .await
+    .unwrap();
+
+    let retirement_pending = store
+        .retire_authbus_replay_epoch(&retirement, external)
+        .await
+        .unwrap();
+    store
+        .advance_authbus_restore_checkpoint(external.generation, retirement_pending)
+        .await
+        .unwrap();
+
+    let (_, stale_registration, replacement) = fixture(/*sequence*/ 2);
+    assert!(matches!(
+        admit(&store, &stale_registration, &replacement).await,
+        Err(AuthBusAdmissionError::Authentication(Error::Revoked))
+    ));
+}
