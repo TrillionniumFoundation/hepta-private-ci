@@ -1,0 +1,44 @@
+{
+  "automatic_retry": false,
+  "exact_head_dots": 48,
+  "fixed_rule": "For each out-of-original-unit-box saved F64 weight, take exactly one nextafter toward original base; reject if still outside. No line search or candidate selection.",
+  "inputs": [
+    {
+      "bytes": 5390,
+      "path": "/tmp/wsp601614-hcsn-source-trace-review-20261220-v1/originals/hcsn-readout-contract.json",
+      "role": "contract",
+      "sha256": "3938e14184cc480039927eaaf8f33254b66b54a172be9230da23dfee7119a0da"
+    },
+    {
+      "bytes": 9963,
+      "path": "/tmp/wsp601614-hcsn-source-trace-review-20261220-v1/originals/hcsn-readout-rows.json",
+      "role": "rows",
+      "sha256": "8afb1ff7564bbe7fb4a33fabe23adc4cdf4be5009b615cd1ab84e60eec6d54a8"
+    },
+    {
+      "bytes": 53925,
+      "path": "/tmp/wsp601614-hcsn-source-trace-review-20261220-v1/analysis/RESULT.json",
+      "role": "analysis",
+      "sha256": "85e61c3020f499064376b6280633238ea207bc1a708698243536a6615f9eddf7"
+    },
+    {
+      "bytes": 1084,
+      "path": "/tmp/wsp601614-hcsn-joint-direction-20261220-v1/actual/HCSN_SHADOW_READOUT_CANDIDATE.json",
+      "role": "candidate",
+      "sha256": "22d98570fb560ec098a56a1f21679b9e913aeeb4e6a375f3fc5e2bcce8b64f56"
+    },
+    {
+      "bytes": 12406,
+      "path": "/tmp/wsp601614-hcsn-protected-gain-bound-20261220-v1/actual/RESULT.json",
+      "role": "bound",
+      "sha256": "a32a25e1f2dc1ca9fb6bc9b7b013d6100055379ea6114b2fca85908c626a82d4"
+    }
+  ],
+  "key": "wsp601614-hcsn-unit-box-repair-20261220-v1",
+  "maximum_new_candidates": 1,
+  "maximum_nextafter_calls": 8,
+  "new_body_LP_backward_labels": 0,
+  "schema": "hepta.hcsn.stored-unit-box-repair.frozen.v1",
+  "sequential_F64_heads": 48,
+  "worker_sha256": "ecff1dd671f8c5e24a0938af577919b7e8636b9840e595ddda4f352958b8837d"
+}
