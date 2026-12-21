@@ -1,6 +1,6 @@
-# 固定 Critic V2：唯一科学进程的独立外层
+# 固定 Critic V2：独立外层的系统链接绑定修订 V2
 
-本组是 SOURCE ONLY。没有运行 checker、旧 reference、元数据准备或 Owner；仅源码写入和 AST。原科学六源保持 d61c6bb6a834cc6c222c7ac8c47755e3b01dcc48，数学预算保持 62 例 / 366 具名检查。
+本修订是 SOURCE ONLY，没有运行 checker、旧 reference、新元数据准备或 Owner。此前 V1 元数据已因标准库链接门真实 failed/exit1，原件完整保留；本修订只写源码和 AST，不把该失败改成通过。原科学六源保持 d61c6bb6a834cc6c222c7ac8c47755e3b01dcc48，数学预算保持 62 例 / 366 具名检查。
 
 ## 绑定与启动
 
@@ -9,6 +9,8 @@
 fixed 根恰含 execution、ownership、recursive_critic_qualification_20261221、recursive_critic_bounds_20261221、recursive_reach_adjoint_20261221 五目录。各自目录清单、六科学源、七输入、两个 freeze 和 Owner 首末核对。不存在科学导入或原参考运行前的路径扩展。
 
 实际解释器必须是准备所得的 CPython 3.14.4 / 52e0a13e…，使用 -I -S -B -X pycache_prefix=<准备绑定的新任务空目录>。标准库完整普通文件清单/字节、原缺失查找路径、实际 sys.path、环境 loader 键、所有已导入模块和本进程映射文件都按 runtime 检查。运行中可加载已冻结的标准库/Owner 模块，因此首末实际 loaded 列表分别保存；要求相等的是完整 frozen 身份集合，且两次 loaded 都必须落在声明集合内。
+
+系统 stdlib 根固定 /usr/lib/python3.14，只接受已观察的三入口：_sysconfigdata__x86_64-linux-gnu.py、sitecustomize.py、config-3.14-x86_64-linux-gnu/libpython3.14.so。首层文本、唯一允许的 libpython.so.1 中间节点及三个普通最终目标与准备代码相同；逐层 readlink 链、最终 bytes/SHA 必须完全等于 runtime.stdlib_links。其他/目录链接、循环、未知链节点和非普通目标一律拒绝，目标权限错误直接失败。-S不变，sitecustomize/usercustomize 必须不在 sys.modules。系统链接例外不应用到科学、外层或 Owner 源码目录，亦不修改系统链接。
 
 冻结不提供并发写锁，不把首末字节检查宣称为抵抗所有并发源码替换的机制。没有更改环境变量来制造通过，也不修改用户缓存、全局解释器、MCP 配置或原科学文件。
 

@@ -19,6 +19,16 @@ LIMITS = {"child_wait_seconds": 180, "leader_reap_seconds": 5, "adopted_drain_se
           "supervisor_seconds": 300, "memory_max_bytes": 536870912,
           "cpu_quota_percent": 100, "nice": 10}
 OWNER = {"bytes": 7343, "sha256": "a242cbb4618a7db9f4fbad0cfe928137ec27b2637024e3e87c1710e8bd7bb372"}
+STDLIB_ROOT = Path("/usr/lib/python3.14")
+ALLOWED_STDLIB_LINKS = {
+    "_sysconfigdata__x86_64-linux-gnu.py": (
+        "_sysconfigdata__linux_x86_64-linux-gnu.py",
+        "/usr/lib/python3.14/_sysconfigdata__linux_x86_64-linux-gnu.py"),
+    "sitecustomize.py": ("/etc/python3.14/sitecustomize.py", "/etc/python3.14/sitecustomize.py"),
+    "config-3.14-x86_64-linux-gnu/libpython3.14.so": (
+        "../../x86_64-linux-gnu/libpython3.14.so.1", "/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0"),
+}
+LIBPYTHON_INTERMEDIATE = Path("/usr/lib/x86_64-linux-gnu/libpython3.14.so.1")
 
 
 def need(ok, why):
@@ -50,8 +60,34 @@ def directory(path, names):
     return {name: identity(path / name) for name in sorted(names)}
 
 
+def bound_link(path, root):
+    """Read only an explicit entry/chain and its ordinary final file; never import it."""
+    name = str(path.relative_to(root))
+    need(name in ALLOWED_STDLIB_LINKS, "unlisted standard-library link: " + str(path))
+    first_text, final_name = ALLOWED_STDLIB_LINKS[name]
+    final, current, chain, seen = Path(final_name), path, [], set()
+    allowed = {path}
+    if name == "config-3.14-x86_64-linux-gnu/libpython3.14.so":
+        allowed.add(LIBPYTHON_INTERMEDIATE)
+    while current.is_symlink():
+        need(current in allowed and current not in seen and len(chain) < 8, "unlisted/cyclic link chain")
+        need(current.parent.resolve(strict=True) == current.parent, "ordinary link parent")
+        seen.add(current)
+        text = os.readlink(current)
+        need(chain or text == first_text, "exact first readlink text")
+        chain.append({"path": str(current), "link_text": text})
+        target = Path(text) if Path(text).is_absolute() else current.parent / text
+        current = Path(os.path.normpath(target))
+        need(current == final or current in allowed, "declared link-chain target")
+    need(chain and current == final and path.resolve(strict=True) == final, "declared final target")
+    need(final.parent.resolve(strict=True) == final.parent
+         and stat.S_ISREG(final.lstat().st_mode), "ordinary final file; no directory links")
+    return {"chain": chain, "target": str(final), "target_identity": identity(final)}
+
+
 def runtime_check(runtime, allowed_sources):
     need(sys.implementation.name == "cpython" and tuple(sys.version_info[:3]) == (3, 14, 4), "CPython version")
+    need("sitecustomize" not in sys.modules and "usercustomize" not in sys.modules, "no site customization import")
     need(sys.flags.isolated == 1 and sys.flags.no_site == 1
          and sys.dont_write_bytecode and not sys.flags.optimize, "I/S/B and assertions")
     executable = Path(sys.executable).resolve()
@@ -65,11 +101,15 @@ def runtime_check(runtime, allowed_sources):
     need([str(Path(p).resolve()) for p in sys.path] == runtime["sys_path"], "isolated lookup paths")
     need(all(not Path(p).exists() for p in runtime["absent_search_paths"]), "absent lookup paths remain absent")
     root, pending, inventory, total = Path(runtime["stdlib_root"]), [Path(runtime["stdlib_root"])], [], 0
+    need(root == STDLIB_ROOT, "fixed observed standard-library root")
+    links = {}
     while pending:
         for path in sorted(pending.pop().iterdir()):
             if path.name in {"site-packages", "__pycache__"}:
                 continue
-            need(not path.is_symlink(), "nonlink standard library")
+            if path.is_symlink():
+                links[str(path)] = bound_link(path, root)
+                continue
             mode = path.stat().st_mode
             if stat.S_ISDIR(mode):
                 pending.append(path)
@@ -79,6 +119,8 @@ def runtime_check(runtime, allowed_sources):
                 total += path.stat().st_size
                 need(len(inventory) <= 4096 and total <= 256 << 20, "bounded standard library")
     need(sorted(inventory) == runtime["stdlib_inventory"], "same complete stdlib inventory")
+    need(set(links) == {str(root / n) for n in ALLOWED_STDLIB_LINKS}
+         and links == runtime["stdlib_links"], "all three exact readlink chains and target bytes")
     actual = {p: identity(p) for p in runtime["files"]}
     need(actual == runtime["files"], "all frozen runtime bytes")
     module_paths = {}
