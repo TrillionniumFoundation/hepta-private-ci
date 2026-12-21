@@ -9,6 +9,16 @@ pub(super) struct RecoveredProjection<'a> {
     attempt: u64,
 }
 
+impl<'a> RecoveredProjection<'a> {
+    pub(super) fn new(
+        inbox: &'a InboxRecord,
+        dispatch: &'a InboxDispatchRecord,
+        attempt: u64,
+    ) -> Self {
+        Self { inbox, dispatch, attempt }
+    }
+}
+
 impl MatrixDurableStore {
     /// Append one idempotent prefix under the same running recovery attempt.
     /// This does not claim that all output items form one transaction.

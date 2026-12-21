@@ -66,6 +66,8 @@ mod admission_diagnostics;
 mod recovered_projection;
 #[path = "recovery.rs"]
 mod recovery;
+#[path = "turn_recovery.rs"]
+mod turn_recovery;
 use recovered_projection::RecoveredProjection;
 pub use recovery::MatrixRecoveryDisposition;
 pub use recovery::MatrixRecoveryFailure;
@@ -97,6 +99,7 @@ const MATRIX_DISPATCH_SCHEMA_SOURCES: &[&str] = &[
     include_str!("../migrations/0013_matrix_inbox_recovery.sql"),
     include_str!("../migrations/0016_outbox_fragment_length_index.sql"),
     include_str!("../migrations/0017_remove_legacy_outbox_message_index.sql"),
+    include_str!("../migrations/0019_matrix_turn_recovery.sql"),
 ];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]
@@ -4015,6 +4018,7 @@ async fn verify_store(
     verify_matrix_v2_schema(pool).await?;
     verify_matrix_dispatch_schema(pool).await?;
     crate::outbox_unresolved::verify_storage(pool).await?;
+    turn_recovery::verify_storage(pool).await?;
     let row =
         sqlx::query("SELECT schema_version, owner_agent_id FROM matrix_meta WHERE singleton = 1")
             .fetch_one(pool)
