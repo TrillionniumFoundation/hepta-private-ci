@@ -1,0 +1,895 @@
+{
+  "schema": "anchored-real-chain-peer.read-scope.v1",
+  "status": "static_complete_no_unresolved_execution_blocker",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "intended_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_anchored_real_chain_peer_v1",
+  "storage": "Normal immutable Git objects; this peer does not assert local materialization.",
+  "author_DEL": {
+    "bytes": 11963,
+    "sha256": "e41bf9c09cc001c9a73a55d113faddb925ca4e008b076c3e1da3dca40bac36a1",
+    "git_blob": "559b439b698aae46774b8fcc53e61a2330971d1c"
+  },
+  "new_scientific_sources": [
+    {
+      "name": "run_anchored_restoration.py",
+      "bytes": 112718,
+      "sha256": "c04fc0865551e7f1e72342bd7b40b674031258f4e9d5a82d9dcea85e1a62afc3",
+      "git_blob": "c9fc25b68862716430dbc495baef5af68bf64608",
+      "content_lines": 1728,
+      "semantic_full_read": true,
+      "basis": {
+        "full_base": {
+          "pin": {
+            "bytes": 112546,
+            "sha256": "7d74403e070f8c9324c52c5cbe22c420587b514f1aa34ea059291e2f299682c1",
+            "git_blob": "ec400b490f5b2f4a77e9049ce83b6e02f08eab32"
+          },
+          "ranges": [
+            [
+              1,
+              1726
+            ]
+          ]
+        },
+        "exact_two_line_addition": {
+          "bytes": 826,
+          "sha256": "f0e26cc0b3096f077cf30e95dcfc78c259b39952b49ce61c285ea819dbc6ea28",
+          "git_blob": "7bf39f8767db427ac767343a770feeddd3ce3db1"
+        },
+        "final": {
+          "bytes": 112718,
+          "sha256": "c04fc0865551e7f1e72342bd7b40b674031258f4e9d5a82d9dcea85e1a62afc3",
+          "git_blob": "c9fc25b68862716430dbc495baef5af68bf64608"
+        },
+        "full_final_semantic_coverage": true
+      }
+    },
+    {
+      "name": "anchored_norm_matrix.py",
+      "bytes": 27867,
+      "sha256": "ffa6d42bd46724aa53c1ff8457f3b784001c8fc8b8b51f51562f6afeb1f5858a",
+      "git_blob": "bc98f810dc528246bd07f38d6ed93a5cd653bbdd",
+      "content_lines": 517,
+      "semantic_full_read": true,
+      "read_ranges": [
+        [
+          1,
+          517
+        ]
+      ]
+    },
+    {
+      "name": "solve_anchored_lp.py",
+      "bytes": 42094,
+      "sha256": "a2f0acf34090cb8607fc2853b8bee60ea722faa52a31ebe0df53a4d859c0f174",
+      "git_blob": "c985d90eb3f5137b5f92c97f3f7524ba0fee5391",
+      "content_lines": 769,
+      "semantic_full_read": true,
+      "read_ranges": [
+        [
+          1,
+          769
+        ]
+      ]
+    }
+  ],
+  "previously_full_read_anchored_modules": [
+    {
+      "name": "anchored_feedback.py",
+      "bytes": 5060,
+      "sha256": "310cb6d7df7d0d56b3f41e5531b2e113c4a684394d7a1dc704bcbea43c6c4ade",
+      "git_blob": "da83ea30476329cf4bb751005b7e6295ee08c425",
+      "content_lines": 107,
+      "semantic_full_read": true,
+      "unchanged_from_functional_peer": "279e327621f55fb5a45ae68afb479132061541b0"
+    },
+    {
+      "name": "anchored_restoration_proxy.py",
+      "bytes": 16030,
+      "sha256": "190c0faf4add11f68165480e0d42ab7fa860d102bfbfe78ea3f4497c6a9df132",
+      "git_blob": "db4d5a2a4f00264b5a5f7417f05dfa40134e2832",
+      "content_lines": 287,
+      "semantic_full_read": true,
+      "also_reread_in_current_source_review": true
+    }
+  ],
+  "unchanged_helper_closure": {
+    "bytes": 5910,
+    "sha256": "8ac87f1b341a755dd9af5fc409e488777a0c689a7e0e9aada9f55e933443d9f3",
+    "git_blob": "5dd96c6f01e13db7d40a04206521f24b7f3e23eb",
+    "helper_count": 9,
+    "relation": "All nine source pins compared with current INPUT; inherited prior semantic review, not nine new repository coverage credits.",
+    "current_fourteen_source_closure": {
+      "bytes": 8012,
+      "sha256": "0d95a8981041bd4d9037b23dbfd3c7f16f74fb66f443f474cd235dba39656145",
+      "git_blob": "0282bb2d3bf54c7c466bb36174c491f656b54aba"
+    }
+  },
+  "full_contract_texts": [
+    {
+      "key": "INPUT",
+      "bytes": 26943,
+      "sha256": "cca0c6835851bdd2c156183707f69e105a0ccb06c2a87a91558160ece026b00e",
+      "git_blob": "7f805d59a8dd4bfe1198d05fb5f59de3b9d96800",
+      "full_text_read": true
+    },
+    {
+      "key": "PROCESS",
+      "bytes": 17807,
+      "sha256": "be556a9c8914560f64b43e5e5dde17b7f0f296307281b8923d69d8f6b7aa04d0",
+      "git_blob": "2a5c638269cceb147df8ac8f0a121513b2fa7bd6",
+      "full_text_read": true
+    },
+    {
+      "key": "WORK",
+      "bytes": 5118,
+      "sha256": "3a5964d334c04d826cab95baf401494f1283c3e9e39bb3fb6a5f5ce55370ae7c",
+      "git_blob": "35a21ab87214780f62e95b8534364e2dab6bcfd9",
+      "full_text_read": true
+    },
+    {
+      "key": "MENU",
+      "bytes": 2592,
+      "sha256": "4f6f41e2a594ba0ca37f68c7b03b9d609a85037382ebc0613628e74003f56e2b",
+      "git_blob": "c5fe2cbb775476bb130e8a3ee74fa6d877cd1ee2",
+      "full_text_read": true
+    },
+    {
+      "key": "THEORY",
+      "bytes": 13867,
+      "sha256": "a49a270df2310414e02a28cbf58c1e3f3629e9c0a903111a96d09c3f02b05a59",
+      "git_blob": "2d67efbf0175a50141177be591c55afd8b491ba1",
+      "full_text_read": true
+    },
+    {
+      "key": "author_DEL",
+      "bytes": 11963,
+      "sha256": "e41bf9c09cc001c9a73a55d113faddb925ca4e008b076c3e1da3dca40bac36a1",
+      "git_blob": "559b439b698aae46774b8fcc53e61a2330971d1c",
+      "full_text_read": true
+    },
+    {
+      "key": "RECEPTION",
+      "bytes": 2533,
+      "sha256": "8c53ab6bfa2e7a5e051b9cc09e579d26ff48e12a094c5eb74fd0dd424686d000",
+      "git_blob": "0597d56cb21c75721260865317bec0ef24894d0b",
+      "full_text_read": true
+    },
+    {
+      "key": "SCOPE",
+      "bytes": 973,
+      "sha256": "c7b434fe750acd5140c661fed48f8b803fd991bc91e5d8f1db0e585020f9447d",
+      "git_blob": "5872a9c2232ff8f034d0755bdd7da7889ade50da",
+      "full_text_read": true
+    },
+    {
+      "key": "CONTROL",
+      "bytes": 780,
+      "sha256": "5ed70b93b4d5bb5992a73acd0e0d01ffa949d19d8eb995b233ba678de3d71523",
+      "git_blob": "84382a9b7fc5361b31eb645ba53a4d1baed5f6f1",
+      "full_text_read": true
+    },
+    {
+      "key": "AUTHOR_METADATA",
+      "bytes": 4764,
+      "sha256": "0f084353e6fe1d893565d7ad592ff7955c782c6602d4eed42c6a9a05aa65abf3",
+      "git_blob": "bee90cf24e719370f04e6bf5756214483c0c5b50",
+      "full_text_read": true
+    },
+    {
+      "key": "README",
+      "bytes": 963,
+      "sha256": "e9aeb10fd06d70b7d450cf8df8704b3f9eba46a26fc94520819bd9fb27e1c52f",
+      "git_blob": "a70abb71634bbb8bbcae134c149152bfe7a33d64",
+      "full_text_read": true
+    },
+    {
+      "key": "SOURCE_CLOSURE",
+      "bytes": 8012,
+      "sha256": "0d95a8981041bd4d9037b23dbfd3c7f16f74fb66f443f474cd235dba39656145",
+      "git_blob": "0282bb2d3bf54c7c466bb36174c491f656b54aba",
+      "full_text_read": true
+    }
+  ],
+  "root_carrier": {
+    "wrapper": {
+      "bytes": 15533,
+      "sha256": "0f7a3f4329a98e493ed16f0bb8d8858fbc4df020e6afbd9aa0a9eb21d5fd8de9",
+      "git_blob": "bb974bc4f7269ed71f97744b6fd0f63ac844b6e3",
+      "content_lines": 85,
+      "full_text_read": true
+    },
+    "actual_request": {
+      "bytes": 19476,
+      "sha256": "a2594766128b001d89baf6e19941863bc619ab959237938a0989139ed2023a32",
+      "git_blob": "a4e31b78af41dbd72941a9d01e9a55e6ec87b687",
+      "full_JSON_read": true
+    },
+    "stage_receipt": {
+      "bytes": 15593,
+      "sha256": "c618f8a449d6f1eaabe194f0087845b2deec535607c661a22faca0d0bab4c3d9",
+      "git_blob": "0821ac4f11efa955cfd2f4f6079fd348362f66e9",
+      "full_JSON_read": true,
+      "remote_payloads_read_by_ROOT_not_peer": true
+    },
+    "actual_request_equals_original_except_declared_entry_and_description": true,
+    "scientific_execv_tail_exact": true
+  },
+  "original_evidence": [
+    {
+      "role": "functional ROOT receipt",
+      "bytes": 2086,
+      "sha256": "4138d80a0b5f76b14e8fa3b90fc052d1fae52b28c7cedcea1991e51393567a53",
+      "git_blob": "f31aba56c14603db825d8455c12fee2a6603988e",
+      "read_scope": "entire JSON"
+    },
+    {
+      "role": "functional native terminal",
+      "bytes": 734,
+      "sha256": "bbcf5158a81161c727e4eab85d5b99a14adbca0dad92bc7e169d97185b279fb3",
+      "git_blob": "488770e0d5ac38a345c33a3984568bb0ef0c415f",
+      "read_scope": "entire JSON"
+    },
+    {
+      "role": "functional RESULT",
+      "bytes": 13612,
+      "sha256": "f320ee2a51ed639efb2b0c3c8f3718a37b2ba4d41b3ad2a8bf57a677d96b22e6",
+      "git_blob": "17a13e002473efb14c1f5b1dec9a4727fe9920b4",
+      "read_scope": "entire JSON"
+    },
+    {
+      "role": "functional MANIFEST",
+      "bytes": 694,
+      "sha256": "47cb2d759c3f07dfb8a4b492d93cb148ace0ded2e8f100d77a37c8eea48c76a2",
+      "git_blob": "8403dea908de11e04d68c8e6639ce9e7282fb094",
+      "read_scope": "entire JSON"
+    },
+    {
+      "role": "retained original parameter report",
+      "bytes": 18026,
+      "sha256": "c75b3a1c12488c26c0309b8d1bbeface46729df3335046bd9ffa92cfa4d81ecf",
+      "git_blob": "23eec31ae9c0f91d85e7096baa50cc37f59c94d5",
+      "read_scope": "full byte identity; top-level schema and complete first endpoint with 16 blocks/four protected ranges semantically read. Remaining endpoints not claimed independently recalculated."
+    },
+    {
+      "role": "previous independent receiver RESULT",
+      "bytes": 7384,
+      "sha256": "426374e6437889e5f4362bd078b9b80e142f56e2c93c16037e054ed7693bd62c",
+      "git_blob": "a24e93d04a6525ab573894288d92e66f618429d2",
+      "read_scope": "entire JSON; historical evidence, no repeated receiver"
+    }
+  ],
+  "text_delta_evidence": {
+    "complete_forward_reverse_identities": true,
+    "original_three": {
+      "schema": "anchored-real-peer.exact-text-delta.v1",
+      "scope": "inert UTF-8 text comparison only; no imports, AST, candidate execution, model, LP, H or refs",
+      "records": [
+        {
+          "key": "driver",
+          "old": {
+            "bytes": 87790,
+            "sha256": "a27cf2ecefeb930410877e3f6a16f82283e09c4aac4e2c1add6440c5c73f2699",
+            "git_blob": "cc3daea598129b95d432422760c15bb182842886"
+          },
+          "current": {
+            "bytes": 112546,
+            "sha256": "7d74403e070f8c9324c52c5cbe22c420587b514f1aa34ea059291e2f299682c1",
+            "git_blob": "ec400b490f5b2f4a77e9049ce83b6e02f08eab32"
+          },
+          "delta": {
+            "bytes": 77467,
+            "sha256": "b6076e1a04d5c082005276a14811934fe4eead07b2de25dcb64ad7582a12be26",
+            "git_blob": "155e8ccc6c908024bf2f98feb9bfe1e631bdaf88"
+          },
+          "forward_full_text_equal": true,
+          "reverse_full_text_equal": true,
+          "hunks": 25,
+          "added": 552,
+          "deleted": 316,
+          "context": 246,
+          "matched_forward_lines": 562,
+          "matched_reverse_lines": 798,
+          "ranges": [
+            {
+              "old": [
+                1,
+                9
+              ],
+              "current": [
+                1,
+                7
+              ]
+            },
+            {
+              "old": [
+                20,
+                17
+              ],
+              "current": [
+                18,
+                20
+              ]
+            },
+            {
+              "old": [
+                42,
+                6
+              ],
+              "current": [
+                43,
+                12
+              ]
+            },
+            {
+              "old": [
+                72,
+                20
+              ],
+              "current": [
+                79,
+                8
+              ]
+            },
+            {
+              "old": [
+                145,
+                22
+              ],
+              "current": [
+                140,
+                22
+              ]
+            },
+            {
+              "old": [
+                195,
+                16
+              ],
+              "current": [
+                190,
+                40
+              ]
+            },
+            {
+              "old": [
+                259,
+                11
+              ],
+              "current": [
+                278,
+                26
+              ]
+            },
+            {
+              "old": [
+                274,
+                9
+              ],
+              "current": [
+                308,
+                12
+              ]
+            },
+            {
+              "old": [
+                462,
+                49
+              ],
+              "current": [
+                499,
+                7
+              ]
+            },
+            {
+              "old": [
+                564,
+                13
+              ],
+              "current": [
+                559,
+                13
+              ]
+            },
+            {
+              "old": [
+                581,
+                7
+              ],
+              "current": [
+                576,
+                7
+              ]
+            },
+            {
+              "old": [
+                655,
+                7
+              ],
+              "current": [
+                650,
+                7
+              ]
+            },
+            {
+              "old": [
+                829,
+                8
+              ],
+              "current": [
+                824,
+                10
+              ]
+            },
+            {
+              "old": [
+                934,
+                157
+              ],
+              "current": [
+                931,
+                173
+              ]
+            },
+            {
+              "old": [
+                1121,
+                7
+              ],
+              "current": [
+                1134,
+                7
+              ]
+            },
+            {
+              "old": [
+                1149,
+                7
+              ],
+              "current": [
+                1162,
+                8
+              ]
+            },
+            {
+              "old": [
+                1171,
+                19
+              ],
+              "current": [
+                1185,
+                209
+              ]
+            },
+            {
+              "old": [
+                1191,
+                7
+              ],
+              "current": [
+                1395,
+                7
+              ]
+            },
+            {
+              "old": [
+                1219,
+                14
+              ],
+              "current": [
+                1423,
+                14
+              ]
+            },
+            {
+              "old": [
+                1236,
+                7
+              ],
+              "current": [
+                1440,
+                7
+              ]
+            },
+            {
+              "old": [
+                1246,
+                91
+              ],
+              "current": [
+                1450,
+                113
+              ]
+            },
+            {
+              "old": [
+                1349,
+                9
+              ],
+              "current": [
+                1575,
+                11
+              ]
+            },
+            {
+              "old": [
+                1373,
+                10
+              ],
+              "current": [
+                1601,
+                10
+              ]
+            },
+            {
+              "old": [
+                1399,
+                31
+              ],
+              "current": [
+                1627,
+                36
+              ]
+            },
+            {
+              "old": [
+                1459,
+                9
+              ],
+              "current": [
+                1692,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "key": "norm",
+          "old": {
+            "bytes": 43360,
+            "sha256": "37add4cc788fa1b8d495f92d15dc23302fe4a32bc231eca2398c9e10dede42d6",
+            "git_blob": "e4e26ebb2498bf8839db8e6d6c92059269591c31"
+          },
+          "current": {
+            "bytes": 27867,
+            "sha256": "ffa6d42bd46724aa53c1ff8457f3b784001c8fc8b8b51f51562f6afeb1f5858a",
+            "git_blob": "bc98f810dc528246bd07f38d6ed93a5cd653bbdd"
+          },
+          "delta": {
+            "bytes": 39933,
+            "sha256": "0aba4a7aa3e871bf7cb6a1dfc478f0599c2ab6af6aa4dd372f3e077bc681ef1c",
+            "git_blob": "b8533fd9875b83baaad2e3e72bded49c74aae3d6"
+          },
+          "forward_full_text_equal": true,
+          "reverse_full_text_equal": true,
+          "hunks": 11,
+          "added": 135,
+          "deleted": 413,
+          "context": 95,
+          "matched_forward_lines": 508,
+          "matched_reverse_lines": 230,
+          "ranges": [
+            {
+              "old": [
+                1,
+                9
+              ],
+              "current": [
+                1,
+                7
+              ]
+            },
+            {
+              "old": [
+                16,
+                7
+              ],
+              "current": [
+                14,
+                7
+              ]
+            },
+            {
+              "old": [
+                195,
+                8
+              ],
+              "current": [
+                193,
+                9
+              ]
+            },
+            {
+              "old": [
+                207,
+                25
+              ],
+              "current": [
+                206,
+                25
+              ]
+            },
+            {
+              "old": [
+                260,
+                7
+              ],
+              "current": [
+                259,
+                7
+              ]
+            },
+            {
+              "old": [
+                273,
+                7
+              ],
+              "current": [
+                272,
+                8
+              ]
+            },
+            {
+              "old": [
+                294,
+                21
+              ],
+              "current": [
+                294,
+                26
+              ]
+            },
+            {
+              "old": [
+                359,
+                274
+              ],
+              "current": [
+                364,
+                77
+              ]
+            },
+            {
+              "old": [
+                638,
+                7
+              ],
+              "current": [
+                446,
+                7
+              ]
+            },
+            {
+              "old": [
+                649,
+                7
+              ],
+              "current": [
+                457,
+                7
+              ]
+            },
+            {
+              "old": [
+                660,
+                136
+              ],
+              "current": [
+                468,
+                50
+              ]
+            }
+          ]
+        },
+        {
+          "key": "child",
+          "old": {
+            "bytes": 44272,
+            "sha256": "96376d1ccccb13bb4b0c788de8823f15c335acf6c22ea5195fe6a4062a747474",
+            "git_blob": "31ede930ab32a1a48a7f4a9824b8bf76efbf4330"
+          },
+          "current": {
+            "bytes": 42094,
+            "sha256": "a2f0acf34090cb8607fc2853b8bee60ea722faa52a31ebe0df53a4d859c0f174",
+            "git_blob": "c985d90eb3f5137b5f92c97f3f7524ba0fee5391"
+          },
+          "delta": {
+            "bytes": 24295,
+            "sha256": "0bce64501874ee787bdd1bf3325faadb82d41d22e39cb9ddb82fede8e09b969e",
+            "git_blob": "f01565b745c94f3536f30e6c65bb09b6e6081394"
+          },
+          "forward_full_text_equal": true,
+          "reverse_full_text_equal": true,
+          "hunks": 14,
+          "added": 92,
+          "deleted": 126,
+          "context": 136,
+          "matched_forward_lines": 262,
+          "matched_reverse_lines": 228,
+          "ranges": [
+            {
+              "old": [
+                1,
+                5
+              ],
+              "current": [
+                1,
+                5
+              ]
+            },
+            {
+              "old": [
+                20,
+                7
+              ],
+              "current": [
+                20,
+                7
+              ]
+            },
+            {
+              "old": [
+                36,
+                12
+              ],
+              "current": [
+                36,
+                6
+              ]
+            },
+            {
+              "old": [
+                56,
+                7
+              ],
+              "current": [
+                50,
+                7
+              ]
+            },
+            {
+              "old": [
+                207,
+                8
+              ],
+              "current": [
+                201,
+                10
+              ]
+            },
+            {
+              "old": [
+                219,
+                101
+              ],
+              "current": [
+                215,
+                80
+              ]
+            },
+            {
+              "old": [
+                322,
+                65
+              ],
+              "current": [
+                297,
+                52
+              ]
+            },
+            {
+              "old": [
+                452,
+                9
+              ],
+              "current": [
+                414,
+                10
+              ]
+            },
+            {
+              "old": [
+                478,
+                7
+              ],
+              "current": [
+                441,
+                8
+              ]
+            },
+            {
+              "old": [
+                635,
+                9
+              ],
+              "current": [
+                599,
+                9
+              ]
+            },
+            {
+              "old": [
+                648,
+                12
+              ],
+              "current": [
+                612,
+                12
+              ]
+            },
+            {
+              "old": [
+                695,
+                7
+              ],
+              "current": [
+                659,
+                7
+              ]
+            },
+            {
+              "old": [
+                720,
+                7
+              ],
+              "current": [
+                684,
+                7
+              ]
+            },
+            {
+              "old": [
+                728,
+                6
+              ],
+              "current": [
+                692,
+                8
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "final_two_line_tail": {
+      "bytes": 826,
+      "sha256": "f0e26cc0b3096f077cf30e95dcfc78c259b39952b49ce61c285ea819dbc6ea28",
+      "git_blob": "7bf39f8767db427ac767343a770feeddd3ce3db1",
+      "hunks": 1,
+      "added": 2,
+      "deleted": 0,
+      "forward_full_equal": true,
+      "reverse_full_equal": true
+    },
+    "final_driver_whole_delta": {
+      "bytes": 77669,
+      "sha256": "38f13ba4e5350a1f5b320e50104b0a1408990a7b6c213c06bff50c20b96e0eb7",
+      "git_blob": "08658edcafad75dbeb999477c64b33fe32ba7a5d",
+      "hunks": 25,
+      "added": 554,
+      "deleted": 316,
+      "forward_full_equal": true,
+      "reverse_full_equal": true
+    }
+  },
+  "semantic_limits": [
+    "Static source, mathematics and execution-contract review; no new scientific result is certified.",
+    "Represented rational primal/dual checks do not certify underlying VJP, F64 Gram calculation, hard codec derivative, or global neural optimality.",
+    "Old theta0 remains the total F32 radius origin; the retained current checkpoint is the feedback anchor.",
+    "All three actual endpoints remain required; proxy certificate failure does not itself veto actual finite filter acceptance.",
+    "Full 96 original kappa gates, text bytes, protected raw F32 words including minus zero, domain, support and exact final theta0 radius remain actual output gates.",
+    "Fixed 14 functional requests certify only their normal recorded menu, not this future model trajectory.",
+    "No new repository source coverage credit is taken for this peer package."
+  ],
+  "peer_actions": {
+    "H_calls": 0,
+    "science_calls": 0,
+    "model_or_codec_calls": 0,
+    "LP_solver_calls": 0,
+    "candidate_import_AST_compile": 0,
+    "receiver_runs": 0,
+    "project_tests": 0,
+    "ref_mutations": 0,
+    "immutable_blob_create_and_fullfetch": true
+  }
+}

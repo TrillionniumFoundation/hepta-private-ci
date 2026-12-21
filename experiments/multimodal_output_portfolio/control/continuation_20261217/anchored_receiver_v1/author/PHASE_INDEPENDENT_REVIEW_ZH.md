@@ -1,0 +1,11 @@
+# 新 phase helper 独立静态审阅
+
+作者 T 提交的 anchored_phase_data.py 为354行/20180B，Git fce7860fc636129078748ff75b72897730e80aac，SHA abffa134bd522fa44746733b890c1d607c8d0ffbc8c0d5f118c27732a2752dd3。本审阅者是 ndu_phase2_v3，已正常 Git 全文读取1–354；未执行、导入、AST、编译或调用科学程序。
+
+对照已固定 coordinator c9fc25b68862716430dbc495baef5af68bf64608 和 norm bc98f810dc528246bd07f38d6ed93a5cd653bbdd 的真实 phase 调用，日程为215范围/430边界/432 snapshots：proposal内8 fixture norm，48次basis-row各含native-read和norm，随后Gram/model/LP/primal/composition；composition内再48 native-read；3实际endpoint。最大栈深度3、16种phase以及原label/parent关系均相符。正常计数4752snapshot fields、4741逐点域比较、430秒数差和1505资源计数差吻合静态菜单。
+
+56×1495 bins 的有限形状/非负值/格分数一致性检查未做加权和；fresh norm和Gram不重算。native字段/文件顺序和source-progress别名均按完整记录比对。8个固定fixture的保存expected exponent与来源相同，但其passed字段仅是原件声明，不被本helper当独立fixture重跑。
+
+RUSAGE_SELF时间明确不含childCPU，phase wall含等待和嵌套；同cgroup计费与child终态另由wrapper验收。没有从recording_failed=false单独推正常完整性，也没有把时序观测当候选可行。所有正常边界逐个/LIFO全匹配，失败原前缀不补正常日程。源与本审阅均没有实际运行结论。
+
+在以上scope内未见阻断。该helper由T作者实现，本审阅是对此实现的独立静态审阅；T后续对wrapper/model的peer不应把本人phase源码列为独立审阅通过。

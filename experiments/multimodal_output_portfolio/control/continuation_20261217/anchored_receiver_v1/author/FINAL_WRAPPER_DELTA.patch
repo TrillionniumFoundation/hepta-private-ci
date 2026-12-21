@@ -1,0 +1,63 @@
+--- review-draft/receive_anchored.py
++++ final/receive_anchored.py
+@@ -37,13 +37,13 @@
+     "identity": ("identity_data.py", 43860, "59dfa7e83e807a3bf886ad7742076f759134a6c5f6d707c7aa46eff67a37024e"),
+     "rational": ("rational_data.py", 48958, "6900cb547f15c4ce06bfbd7adc7baba5ced5ce2d69e1a17694bb77f82e4506c4"),
+     "media": ("media_data.py", 29802, "d4259b7d274fb58d50fd41fb324041f4186b3dd600928a0626a8f0594d621337"),
+-    "phase": ("lp_phase_data.py", 11638, "8f89775ef892ec7091b929ed2d1da5cea29b234f4d86e52956629af2be6ebf59"),
++    "phase": ("anchored_phase_data.py", 20180, "abffa134bd522fa44746733b890c1d607c8d0ffbc8c0d5f118c27732a2752dd3"),
+     "lp_model": ("anchored_model_data.py", 12561, "98e14ab5c90a31ef6b7207b49dda7b534f2c08a1a2475317ac255830f84d8c6c"),
+ }
+ START_CPU, START_WALL = time.process_time(), time.monotonic()
+ CHECKS, READ_BYTES = 0, 0
+ CORE, RAT, I, MEDIA, PHASE, LPDATA, SPEC = None, None, None, None, None, None, None
+-OBSERVATIONS, RUNTIME, READS, JSON_CACHE = {}, {}, {}, {}
++OBSERVATIONS, RUNTIME, READS, JSON_CACHE, PATH_READ_BYTES = {}, {}, {}, {}, {}
+ FILE_CAP, READ_CAP, CHECK_CAP = 8 << 20, 1 << 30, 64000000
+ SOURCE_CAP = 131072
+ PUBLICATION = []
+@@ -110,6 +110,7 @@
+     need(stamp(before) == stamp(opened) == stamp(closed) == stamp(after)
+          and len(raw) == before.st_size, "stable complete byte read")
+     READ_BYTES += len(raw)
++    PATH_READ_BYTES[str(path)] = PATH_READ_BYTES.get(str(path), 0) + len(raw)
+     identity = {"bytes": len(raw), "sha256": sha(raw)}
+     need(READS.setdefault(str(path), identity) == identity, "same input path has one complete identity")
+     if pin is not None:
+@@ -203,6 +204,7 @@
+         need(all(not (Path(directory) / name).is_symlink() for name in directories), "ordinary actual subdirectories")
+         observed.extend((Path(directory) / name).relative_to(root).as_posix() for name in names)
+     need(len(observed) == 125 and set(observed) == set(files), "dedicated original output inventory")
++    need(sum(pin["bytes"] for pin in files.values()) <= 256 << 20, "fixed maximum unique producer bytes")
+     for name in sorted(files):
+         read_pin(files[name])
+     return files, obj
+@@ -1207,8 +1209,19 @@
+     need(CORE.WORK["anchor_parameter_words"] == 827123 and CORE.WORK["filter_reference_rows"] == 288,
+          "whole original-to-anchor parameter distance and three complete anchor filter menus")
+     before_postimage = dict(READS)
++    producer_paths = {pin["path"] for pin in files.values()}
++    external_unique = sum(pin["bytes"] for path, pin in before_postimage.items() if path not in producer_paths)
++    need(external_unique <= 128 << 20, "fixed unique external input bound")
+     for path, pin in sorted(before_postimage.items()):
+         read(path, pin, pin["bytes"])
++    input_read_ledger = {
++        "producer_unique_bytes": sum(pin["bytes"] for pin in files.values()),
++        "external_unique_bytes": external_unique,
++        "producer_total_read_bytes": sum(value for path, value in PATH_READ_BYTES.items() if path in producer_paths),
++        "external_total_read_bytes": sum(value for path, value in PATH_READ_BYTES.items() if path not in producer_paths)}
++    need(input_read_ledger["producer_total_read_bytes"] <= 768 << 20
++         and input_read_ledger["external_total_read_bytes"] <= 256 << 20
++         and sum(PATH_READ_BYTES.values()) == READ_BYTES, "whole distinct read-ledger allowances and total")
+     check()
+     admission = {"schema": "anchored-feedback-restoration-independent-data-admission.v1", "normal": True,
+         "original_manifest": SPEC["producer"]["manifest"], "original_files": 125,
+@@ -1217,7 +1230,7 @@
+         "persisted_original_terminal": SPEC["producer"]["terminal_observation"],
+         "all125_original_files_full_hash_passes_at_least": 2,
+         "complete_dependency_postimages": len(before_postimage),
+-        "native_provenance_scope": native_scope,
++        "native_provenance_scope": native_scope, "input_read_ledger": input_read_ledger,
+         "actor_sharing": "one dictionary per checkpoint, across all eight contexts of that checkpoint"}
+     media_report = {"schema": "anchored-feedback-restoration-complete-media-reception.v1", "normal": True,
+         "targets": target_proof, "archives": OBSERVATIONS["media_trees"],

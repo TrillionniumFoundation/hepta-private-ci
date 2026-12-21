@@ -1,0 +1,189 @@
+--- 4e9d565983861ad3f4e07e4ce46323500a8adffd/signed_endpoint_data_core.py
++++ anchored_endpoint_data_core.py
+@@ -35,7 +35,8 @@
+         "exact_coordinate_scale_checks": 0, "row_norm_square_terms": 0,
+         "row_divisor_comparisons": 0, "exact_row_word_checks": 0,
+         "model_primal_weak_dual_products": 0, "cleanup_directed_words": 0,
+-        "solver_steps_bound_without_replay": 0}
++        "solver_steps_bound_without_replay": 0, "anchor_parameter_words": 0,
++        "filter_reference_rows": 0}
+ 
+ 
+ class DataMismatch(ValueError):
+@@ -734,3 +735,176 @@
+             "work": dict(WORK)}
+ 
+ 
++
++
++def verify_anchored_endpoint(index, origin, origin_sha, anchor, anchor_sha, direction_raw,
++                             candidate, candidate_sha, budget=None):
++    need(type(index) is int and 0 <= index < 3, "fixed lambda index")
++    need(type(origin) is bytes and len(origin) == ROW_BYTES and digest(origin) == origin_sha,
++         "full unchanged original total-radius checkpoint")
++    need(type(anchor) is bytes and len(anchor) == ROW_BYTES and digest(anchor) == anchor_sha,
++         "complete generation anchor, distinct from total-radius origin")
++    need(type(candidate) is bytes and len(candidate) == ROW_BYTES and digest(candidate) == candidate_sha,
++         "full frozen endpoint binding")
++    need(type(direction_raw) is bytes and len(direction_raw) == DIRECTION_BYTES, "whole saved F64 direction")
++    before_words, base_words, after_words = words("I", origin), words("I", anchor), words("I", candidate)
++    direction = words("d", direction_raw)
++    layout_rows = layout()
++    by_name = {row["name"]: row for row in layout_rows}
++    for left, right, name in PROTECTED:
++        need(by_name[name]["offset"] == 4 * left and by_name[name]["bytes"] == 4 * (right - left),
++             "protected ranges are the original four complete parameter blocks")
++    step = LAMBDAS[index]
++    blocks, protected = [], []
++    changed = nonzero = clipped = squared = largest = 0
++    for block in layout_rows:
++        fixed = block["name"] in PROTECTED_NAMES
++        start, stop = block["offset"] // 4, (block["offset"] + block["bytes"]) // 4
++        row_changed = row_nonzero = row_clipped = row_squared = row_largest = 0
++        for i in range(start, stop):
++            before_value = f32_value(before_words[i])
++            base_value = f32_value(base_words[i])
++            need(abs(before_value) <= 4 and abs(base_value) <= 4 and math.isfinite(direction[i]),
++                 "finite original origin and generation anchor in box4")
++            if fixed:
++                need(direction[i] == 0.0 and after_words[i] == before_words[i] == base_words[i],
++                     "protected word is original bytes, including sign of zero; no add-zero")
++                was_clipped = False
++                WORK["protected_endpoint_words"] += 1
++            else:
++                product = step * direction[i]
++                updated = base_value + product
++                need(math.isfinite(product) and math.isfinite(updated), "two distinct finite F64 operations")
++                was_clipped = updated > 4.0 or updated < -4.0
++                bounded = 4.0 if updated > 4.0 else -4.0 if updated < -4.0 else updated
++                need(rne_f32(bounded) == after_words[i], "independent software F32 nearest-even free word")
++                WORK["free_endpoint_RNE_words"] += 1
++            after_value = f32_value(after_words[i])
++            need(abs(after_value) <= 4, "actual full checkpoint box4")
++            difference = f32_units(after_words[i]) - f32_units(before_words[i])
++            row_changed += int(after_words[i] != before_words[i])
++            row_nonzero += int(difference != 0)
++            row_clipped += int(was_clipped)
++            row_squared += difference * difference
++            row_largest = max(row_largest, abs(difference))
++            WORK["all_endpoint_words"] += 1
++            if i % 16384 == 0:
++                tick(budget, "endpoint_words", index * P + i)
++        changed += row_changed
++        nonzero += row_nonzero
++        clipped += row_clipped
++        squared += row_squared
++        largest = max(largest, row_largest)
++        blocks.append({**block, "changed_bit_words": row_changed, "nonzero_numeric_edits": row_nonzero,
++                       "clipped_before_RNE_words": row_clipped, "protected_original_bytes": fixed,
++                       "edit_l2_squared": pair(F(row_squared, 1 << 298)),
++                       "edit_linf": pair(F(row_largest, 1 << 149))})
++        if fixed:
++            raw = origin[4 * start:4 * stop]
++            need(anchor[4 * start:4 * stop] == raw, "whole protected anchor matches original bytes")
++            need(candidate[4 * start:4 * stop] == raw, "whole protected block byte equality")
++            protected.append({"name": block["name"], "offset_words": start, "parameter_words": stop - start,
++                              "bytes": len(raw), "sha256": digest(raw), "original_bytes_preserved": True})
++    actual_squared = F(squared, 1 << 298)
++    return {"schema": "phase-I-anchored-kappa-endpoint-bytes.v1", "normal": True, "index": index,
++            "lambda_f64_hex": struct.pack("<d", step).hex(), "baseline_sha256": origin_sha,
++            "generation_anchor_sha256": anchor_sha, "actual_radius_reference": "original_theta0",
++            "direction_sha256": digest(direction_raw), "checkpoint_sha256": candidate_sha,
++            "verified_parameter_words": P, "protected_words_checked": 291920, "free_RNE_words_checked": 535203,
++            "changed_bit_words": changed, "nonzero_numeric_edits": nonzero, "clipped_before_RNE_words": clipped,
++            "edit_l2_squared": pair(actual_squared), "actual_L2_at_most_one_eighth": actual_squared <= F(1, 64),
++            "protected_parameter_blocks_byte_identical": True,
++            "edit_linf": pair(F(largest, 1 << 149)), "blocks": blocks, "protected_blocks": protected,
++            "actual_quality_or_NDU_verified_here": False}
++
++
++def receive_anchor_parameter_distance(origin, origin_sha, anchor, anchor_sha, saved_parameters, budget=None):
++    """Recompute only checkpoint distance, not a neural-gradient norm."""
++    need(type(origin) is type(anchor) is bytes and len(origin) == len(anchor) == ROW_BYTES,
++         "both full F32 checkpoint arrays")
++    need(digest(origin) == origin_sha and digest(anchor) == anchor_sha, "origin and anchor exact identity")
++    need(saved_parameters["normal"] is True and len(saved_parameters["endpoints"]) == 3,
++         "complete earlier independent parameter receipt")
++    saved = saved_parameters["endpoints"][0]
++    need(saved["normal"] is True and saved["index"] == 0
++         and saved["baseline_sha256"] == origin_sha and saved["checkpoint_sha256"] == anchor_sha
++         and saved["verified_parameter_words"] == P, "same received historical endpoint")
++    before, current = words("I", origin), words("I", anchor)
++    squared = changed = 0
++    for i, (a, b) in enumerate(zip(before, current)):
++        need(abs(f32_value(a)) <= 4 and abs(f32_value(b)) <= 4, "finite original and anchor box4")
++        delta = f32_units(b)-f32_units(a)
++        squared += delta*delta
++        changed += int(a != b)
++        WORK["anchor_parameter_words"] += 1
++        if i % 16384 == 0:
++            tick(budget, "original_to_anchor_parameter_words", i)
++    exact = F(squared, 1 << 298)
++    need(pair(exact) == saved["edit_l2_squared"] and 0 <= exact <= F(1, 64)
++         and saved["actual_L2_at_most_one_eighth"] is True, "old exact parameter distance independently matches")
++    protected = []
++    for left, right, name in PROTECTED:
++        raw = origin[4*left:4*right]
++        need(anchor[4*left:4*right] == raw, "all original protected bytes, including signed zero")
++        protected.append({"name": name, "offset_words": left, "parameter_words": right-left,
++                          "sha256": digest(raw), "bitwise_equal": True})
++    numerator, denominator = exact.numerator << 20, exact.denominator
++    floor = math.isqrt(numerator//denominator)
++    n = floor if floor*floor*denominator == numerator else floor+1
++    need(n*n*denominator >= numerator and (n == 0 or (n-1)*(n-1)*denominator < numerator),
++         "least exact dyadic upper bound on original-to-anchor norm")
++    need(0 <= n < 127, "this complete scientific path requires the frozen positive radius allowance")
++    return {"schema": "independent-original-to-anchor-parameter-distance.v1", "normal": True,
++            "baseline_sha256": origin_sha, "anchor_sha256": anchor_sha,
++            "verified_parameter_words": P, "changed_bit_words": changed,
++            "exact_edit_l2_squared": pair(exact), "ceil_1024_times_norm": n,
++            "remaining_radius_numerator": 127-n, "nominal_radius": [str(127-n), "1024"],
++            "parameter_distance_is_not_fresh_basis_gradient_norm": True,
++            "protected_blocks": protected}
++
++
++def classify_anchored_endpoint(index, checkpoint_sha, original_rows, filter_rows, anchor_sha,
++                               original_floors, actual_rows, law_available, structural_complete,
++                               original_domain_valid, text_bytes_equal, all_actions_supported,
++                               anchor_counts, current_counts, anchor_partition, current_partition,
++                               acceptance_rule):
++    """Original q0 diagnostics, historical-anchor H/S filter, same original kappa."""
++    result = classify_actual_endpoint(
++        index, checkpoint_sha, original_rows, original_floors, actual_rows, law_available,
++        structural_complete, original_domain_valid, text_bytes_equal, all_actions_supported,
++        anchor_counts, current_counts, anchor_partition, current_partition, acceptance_rule)
++    need(type(anchor_sha) is str and len(anchor_sha) == 64 and len(filter_rows) == 96,
++         "explicit historical checkpoint and all96 reference positions")
++    maximum = total = F(0)
++    for ordinal, row in enumerate(filter_rows):
++        law, context, mode = LAWS[ordinal//32], (ordinal % 32)//4, ordinal % 4
++        need((row["law"], row["context"], row["modality"]) == (law, context, mode),
++             "complete fixed current anchor coordinate order")
++        q, kappa = fraction(row["expected"]), fraction(original_floors[context][mode])
++        need(0 <= q <= 1 and 0 <= kappa <= 1, "original kappa and received current anchor domain")
++        deficit = max(F(0), kappa-q)
++        maximum, total = max(maximum, deficit), total+deficit
++        WORK["filter_reference_rows"] += 1
++    need(maximum > 0, "preselected historical anchor still infeasible; no feasible-seed assumption")
++    available = all(law_available.values())
++    h = fraction(result["quality_max_deficit"]) if available else None
++    s = fraction(result["quality_total_deficit"]) if available else None
++    h_limit, s_limit = F(15, 16)*maximum, total-maximum/16
++    not_worse = available and h <= maximum
++    h_reduced, s_reduced = available and h <= h_limit, available and s <= s_limit
++    passed = not_worse and (h_reduced or s_reduced)
++    strict = available and (h, s) < (maximum, total)
++    need(not passed or strict, "fixed positive-anchor filter implies strict lexicographic progress")
++    physical = (structural_complete and original_domain_valid and text_bytes_equal
++                and all_actions_supported and available)
++    result.update(
++        filter_reference_checkpoint_sha256=anchor_sha,
++        filter_reference_role="historical_theta_bar",
++        baseline_nonregression_reference="original_theta0",
++        initial_quality_max_deficit=pair(maximum), initial_quality_total_deficit=pair(total),
++        filter_H_bound=pair(h_limit), filter_S_bound=pair(s_limit),
++        filter_H_not_increased=not_worse, filter_H_fraction_reduction=h_reduced,
++        filter_S_absolute_reduction=s_reduced, fixed_exact_filter_pass=passed,
++        strict_actual_lexicographic_residual_descent=strict,
++        eligible_filter_progress_before_parameter_gates=physical and passed)
++    return result
