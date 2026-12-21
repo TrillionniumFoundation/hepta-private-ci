@@ -1,6 +1,6 @@
 # 本轮研究续审：有效数据、结构成本与闭环收益
 
-复核日期：2026-12-21。本文件为 cloud 环境离线后恢复的新 revision，不声称与原文逐字节相同。历史 v1 数字来自所列证据；v2 数字为离线前已独立核验结果。desktop 新运行须另记产物和身份，不能继承历史 PASS。
+复核日期：2026-12-21。本文件为 cloud 环境离线后恢复的新 revision，不声称与原文逐字节相同。历史 v1 数字来自所列证据。v2 已在 desktop 按原冻结协议重新运行并独立复核；当前 evidence 来自该次新运行，身份与成本见 [README](README.md) 和 [原生桥](closed_loop/NATIVE_BRIDGE.md)。原 cloud 原始证据未恢复，已观测历史记录与当前可复现证据分开保留。
 
 ## 1. 规模收益来自新增信息，固定数据拆成更多 cell 没有增加能力
 
@@ -42,7 +42,7 @@
 
 ## 4. 教师状态一致率不变，闭环成功率显著变化
 
-历史来源：`closed_loop/PROTOCOL.md`、`closed_loop/evidence/summary.json`、`verification.json`及20个study。恢复复跑以新产物另作确认。
+当前来源：[冻结协议](closed_loop/PROTOCOL.md)、[恢复运行汇总](closed_loop/evidence/summary.json)、[独立 replay](closed_loop/evidence/verification.json)及20个study。正式结果来自 desktop 新执行，原 run.py 和协议保持不变。
 
 每个种子用256条expert-state标签拟合初始模型，该种子内两条continuation共享起点。各追加两轮、每轮256次计入成本的synthetic expert query；表示、head大小与拟合规则相同。学生在自己访问的状态请求标签，当前动作不偷用标签。完整候选与实际installed parent比较，拒绝保留权重和generation。
 
@@ -52,15 +52,17 @@
 | 追加教师路径 | 3/32=9.375% | 1/4=25% | 22 | 4223/7680 |
 | 学生访问状态补标签 | 3/32=9.375% | 1=100% | 35/2=17.5 | 7/96 |
 
-各seed离散行为相同，Q24参数不必相同。历史额外教师40候选均拒绝；学生首轮20/20接受、次轮20/20拒绝。共80个gate、60次拒绝保持、25,600训练query、69,700总体记录。旧floor仅覆盖无instruction锚点。
+各seed离散行为相同，Q24参数不必相同。额外教师40候选均拒绝；学生首轮20/20接受、次轮20/20拒绝。共80个gate、60次拒绝保持、25,600训练query、69,700总体记录。旧floor仅覆盖无instruction锚点。
 
 697公开已知模拟任务完整枚举，统计alpha为零；20seeds改变训练采样，并非真实独立部署。总体policy forward1,526,720次；teacher-state probe forward及真值标签各669,120次，不能只报告训练query。
 
 ### 4.1 独立复核与恢复身份
 
-离线前第二路未导入run/verify，从CSV重建训练、总体、gates、拒绝状态；100次拟合用独立Schur有理数解对照。最坏误差480/961≈0.4994797086368366 Q24单位。原始证据未改。
+当前第二路分析不导入run/verify，从CSV及随机数流独立重建训练、总体、gates、拒绝状态；100次拟合用独立Schur有理数解对照。最坏误差480/961≈0.4994797086368366 Q24单位。保存的Q24参数是量化近似，精确的是有理数对照。
 
-原脚本记录SHA256：`564ac3de83f1a1648656eca37bd420d90821de78e2d5880b8d98f5e5e77a88fb`；原输出记录SHA256：`d3501ec7057961acab9dd3289e42a985ae231cb78700d1dc7e369824f38ee894`。它们不能替代当前字节实测。[恢复脚本](closed_loop/analyze_policy_class.py)为新revision，须重跑；[数学推导](closed_loop/POLICY_CLASS_ANALYSIS.md)保留方法和边界。
+[恢复脚本](closed_loop/analyze_policy_class.py)SHA256：`23204bf048596b42ea111d5b05e24fbf949f3920ffcf6018022747df6e87f805`；当前[分析输出](closed_loop/evidence/policy_class_analysis.json)SHA256：`0da8076c06f85bc4869c4a8a2d24b1936e4dd1174bb80e950e3e639284654df4`。正常与Python -O运行输出相同；两个独立篡改副本（错误summary、改变训练action后重算文件hash）均被拒绝，见[检查记录](closed_loop/evidence/policy_analysis_recovery_checks.json)。[数学推导](closed_loop/POLICY_CLASS_ANALYSIS.md)保留方法和边界。
+
+离线前曾记录的脚本SHA `564ac3de83f1a1648656eca37bd420d90821de78e2d5880b8d98f5e5e77a88fb`与输出SHA `d3501ec7057961acab9dd3289e42a985ae231cb78700d1dc7e369824f38ee894`只保留为历史身份；其原始文件未恢复，不用于替代当前证据。
 
 令bin计数n_j、标签计数s_{ja}、Q24 prior p_{ja},p_{ba}，Q=2^24，则
 
@@ -129,6 +131,8 @@ V_n=O\!\left((M+1)n^{4/(d+2)}
 有效新数据仍需可用表示、可学目标、实际净收益与验证预算。Cell数、不同数据量、通信量、验证调用量必须分别报告。
 
 ## 6. 最新权重编辑证据
+
+另见[新能力安装及可复用程序的正向证据](WSP_RECENT_EVIDENCE_20261221.md)：WeightCode、WSP Writes In-Context Learning、Edit-Ready Training 和 ALTER。它们扩展了值得实现的候选机制，包括示范/规则到新计算的安装和慢训练—快编辑；下列较早材料与本项目 ridge 成本对照不能被解读为“WSP 只能修复已有能力”。四项均为预印本，任务条件、是否使用 BP 及完整成本在补充文档分别列明。
 
 - [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/)，作者博客，2026-11-02、11-12澄清。WSP范式不排除梯度；Qwen突出改善涉及循环修复，Gemma270M一般推理改善未确立，不构成全网络BP替代证明。
 - [Exploring Weight-Space Programming](https://arxiv.org/abs/2611.09382)，2026-11-06 **预印本**：16轨迹中6条保留原权重，迁移不均；相同forward request数不等于相同计算量。

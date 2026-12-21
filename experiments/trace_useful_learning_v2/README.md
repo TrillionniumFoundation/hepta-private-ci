@@ -137,7 +137,12 @@ threadpoolctl 的首次启动失败，再在独立依赖目录安装后复现。
 恢复后的 SHA 与云端已审版本完全一致；独立 analyzer 重建为明确的新 revision。
 已观察的云端结果不代替这次新运行的原始数据。
 
-最新 WSP 来源和范围见[研究续审](RESEARCH_UPDATE_20261221_ZH.md)。2026 年
-11、12 月资料标明博客或预印本；AlphaEdit ICLR 2025 官方 target-latent 实现
-仍含 Adam/backward。已有 ridge 0.01135 秒、强 L-BFGS 0.00461 秒的负对照保留。
-完整加速比较必须包含 encoder、教师、搜索、验证、通信、安装与失败候选。
+[最新 WSP 正向证据](WSP_RECENT_EVIDENCE_20261221.md)补入 WeightCode 的条件化新计算安装、
+ICL 内化、Edit-Ready Training 与 ALTER，区分无梯度安装和含 BP 的准备/学习阶段。
+可复用的 `p(W,I)` 在目标 cell 上重新测量并构造更新，支持研究能力安装和跨 cell 适配。
+四项均为预印本，本轮未复现其 LLM/VLA 实验；现有 ridge 数值桥也不是 WeightCode 主协议复现。
+
+[研究续审](RESEARCH_UPDATE_20261221_ZH.md)保留此前证据和成本结果：AlphaEdit ICLR 2025
+官方 target-latent 实现仍含 Adam/backward；本项目 ridge 0.01135 秒、强 L-BFGS 0.00461 秒
+的既有对照保留。程序发现、目标测量、教师、验证、通信、安装与失败候选必须计入总成本；
+新文档给出相同效果门槛下的复用摊销条件。
