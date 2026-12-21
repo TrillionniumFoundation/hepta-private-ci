@@ -1,0 +1,19 @@
+cargo fetch --locked
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> candidate/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+18 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+   |
+warning: `codex-hepta-head-candidate-research` (manifest) generated 1 warning
+ Downloading crates ...
+  Downloaded ed25519-dalek v2.2.0
+  Downloaded fiat-crypto v0.2.9

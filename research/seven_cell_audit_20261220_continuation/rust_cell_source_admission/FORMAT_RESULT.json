@@ -1,0 +1,41 @@
+{
+  "command": [
+    "just",
+    "fmt"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "rustfmt --edition 2024 --config skip_children=true admission/*.rs\n",
+  "before_sha256": {
+    "lib.rs": "cd7d5f0964709176e04e71c585d2a3155ab13cfd548ef40f34ce83cef0727836",
+    "source_admission.rs": "5ec6fdbde2cb090137650c4487799df9931f39aa267b9d4beba7814b1ec16a4d",
+    "source_admission_tests.rs": "48775dd15b3b06e9770ba02bb6d73a8d52771aa39e34ae000d8d143be01691d4",
+    "source_fixture.rs": "a12d5f42f257b9066ae709299d2bab6e519384706497e5d006f4e5e67e14bbe7"
+  },
+  "after_sha256": {
+    "lib.rs": "eeef7d16de18f5ba1634b53e8560bd7c5ae06080d1af025e2a1ccb75e92595ee",
+    "source_admission.rs": "ff7aba0970ca07f14cd566e388d4daf576e6ab3bcc3da78125367efddd876a62",
+    "source_admission_tests.rs": "d51f2cfe729f8868ddc3c056118606b2d9c6b23320c125859327b86ee61fb163",
+    "source_fixture.rs": "3d96b8dc5327e6def17bab351750a44f1c8dbf2cbeca15617e3866d1b06e446a"
+  },
+  "line_counts": {
+    "lib.rs": {
+      "before": 11,
+      "after": 11
+    },
+    "source_admission.rs": {
+      "before": 180,
+      "after": 195
+    },
+    "source_admission_tests.rs": {
+      "before": 119,
+      "after": 169
+    },
+    "source_fixture.rs": {
+      "before": 311,
+      "after": 482
+    }
+  },
+  "source_drift_outside_admission": [],
+  "tests_rerun_after_fmt": false
+}

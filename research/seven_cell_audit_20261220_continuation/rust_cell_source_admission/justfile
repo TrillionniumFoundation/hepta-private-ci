@@ -1,0 +1,12 @@
+# Isolated source-admission harness. Product and A2 source remain byte-identical.
+prepare:
+    cargo generate-lockfile --offline
+
+test:
+    cargo test --offline --locked -p codex-hepta-source-admission-research --lib -- --nocapture --test-threads=1
+
+fmt:
+    rustfmt --edition 2024 --config skip_children=true admission/*.rs
+
+fetch:
+    cargo fetch --locked

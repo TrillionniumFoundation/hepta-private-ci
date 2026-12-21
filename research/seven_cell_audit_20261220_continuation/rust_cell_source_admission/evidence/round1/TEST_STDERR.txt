@@ -1,0 +1,36 @@
+cargo test --offline --locked -p codex-hepta-source-admission-research --lib -- --nocapture --test-threads=1
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> candidate/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+18 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+   |
+warning: `codex-hepta-head-candidate-research` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> admission/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+19 ~ pretty_assertions.workspace = true
+20 + [lints]
+21 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+19 ~ pretty_assertions.workspace = true
+20 + [lints]
+   |
+warning: `codex-hepta-source-admission-research` (manifest) generated 1 warning
+error: failed to download `ed25519-dalek v2.2.0`
+
+Caused by:
+  attempting to make an HTTP request, but --offline was specified
+error: recipe `test` failed on line 6 with exit code 101
