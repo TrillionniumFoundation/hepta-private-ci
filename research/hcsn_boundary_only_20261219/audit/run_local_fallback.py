@@ -37,6 +37,31 @@ def save(path, value):
         stream.write("\n")
 
 
+def group_exists(process):
+    try:
+        os.killpg(process.pid, 0)
+    except ProcessLookupError:
+        return False
+    return True
+
+
+def stop_group(process):
+    signals = []
+    for action in (signal.SIGTERM, signal.SIGKILL):
+        try:
+            os.killpg(process.pid, action)
+            signals.append(action.name)
+        except ProcessLookupError:
+            break
+        if process.poll() is None:
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                pass
+    return {"signals": signals, "parent_process_stopped": process.poll() is not None,
+            "process_group_present_after_cleanup": group_exists(process)}
+
+
 def prepare(intent_commit):
     if committed(intent_commit, LAUNCHER) != Path(__file__).read_bytes():
         raise ValueError("Launcher differs from the published intent commit")
@@ -120,14 +145,10 @@ def main():
     except BaseException as error:
         receipt["error"] = type(error).__name__ + ": " + str(error)
     finally:
-        if process is not None and process.poll() is None:
-            os.killpg(process.pid, signal.SIGTERM)
-            try:
-                process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                os.killpg(process.pid, signal.SIGKILL)
-                process.wait(timeout=5)
-        receipt["process_stopped"] = process is None or process.poll() is not None
+        cleanup = ({"signals": [], "parent_process_stopped": True,
+                    "process_group_present_after_cleanup": False} if process is None else stop_group(process))
+        receipt["process_cleanup"] = cleanup
+        receipt["process_stopped"] = cleanup["parent_process_stopped"] and not cleanup["process_group_present_after_cleanup"]
         receipt["exit_code"] = None if process is None else process.returncode
         receipt["external_wall_seconds_before_final_receipt"] = time.perf_counter() - started
         receipt["finished_at_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -137,7 +158,7 @@ def main():
         save(output / "EXECUTION_RECEIPT.json", receipt)
     print(json.dumps({"output_directory": str(output), "exit_code": receipt["exit_code"],
         "process_stopped": receipt["process_stopped"], "provider": "local_cpu"}), flush=True)
-    return 0 if receipt["exit_code"] == 0 and "error" not in receipt else 2
+    return 0 if receipt["exit_code"] == 0 and receipt["process_stopped"] and "error" not in receipt else 2
 
 
 if __name__ == "__main__":
