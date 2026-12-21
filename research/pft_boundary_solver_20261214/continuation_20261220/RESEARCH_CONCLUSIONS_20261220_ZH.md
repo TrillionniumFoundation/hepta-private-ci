@@ -208,3 +208,16 @@ V3 fresh设计源码e398b3b…的ROG46文件preflight、19项完整模拟检查�
 实际对照的数据协议已在aad17b0…先冻结，唯一tokenization在0.180756秒内完成。32行TinyShakespeare固定面板与旧输入无完全相同上下文，原始NPZ及终态已在aa51380…发布。旧64行在此新实验中明确改为开发KL校准集，四κ全部数值候选先冻结后才读新面板，主比较κ10及NLL增量≤.01预先固定。该面板不声明预训练未见或IID泛化。
 
 物理概率求解的实际输入准备及manifest亦已发布aad17b0…，单次prepare0.835174秒，35项读回复核通过。两个owner的下一阶段按冻结源码和输入运行；准备完成不能替代实际分布式求解或模型质量结果。
+
+
+## 新增闭合结果与当前执行阻碍（20组mock之后）
+
+[精确校准与转移界](path_probability_floor/functional_kl/EXACT_CALIBRATION_AND_TRANSFER_ZH.md)及独立审阅已发布9141958：在完整有限softmax与非空真子集可写词表下，校准KL=0 iff RU=0；给出硬校准可达条件、κ→∞的唯一解极限与能量/KL单调性，以及校准标签偏差和新特征残余的NLL界。父分布等于真实标签分布是偏差项消失的充分条件，并非必要条件；独立审阅提出的这一措辞错误已经修正。
+
+[联合目标/校准分片归约](path_probability_floor/functional_kl/DISTRIBUTED_JOINT_REDUCTION_ZH.md)及审阅已发布fd732df。块正定Q、共享行/模型身份、非负κ/路径乘子及非空可行集下，保护投影后的联合Gram给出精确最小能量提升，原坐标残差平方可逐owner相加。97行联合Gram比33行目标Gram增加约8.64倍元素；尚无本扩展的物理执行或加速结论。
+
+实际功能质量实验源已先冻结d7fb3b6：固定case03、κ=[0,.1,1,10]、主臂κ10、原严格概率/保护门，以及新32行平均NLL增量≤.01。所有数值候选和失败先封存，随后才读取新面板成员；原64行明确作为已暴露校准集，不再冒充未见测试。首轮20组纯mock全部通过，373份原件完整封装并逐文件复核，结果发布701fcdd。模拟没有Torch导入、真实模型或solver调用，实际四κ模型结果仍未执行。
+
+物理概率floor实验的四个owner阶段1/2作业已成功。原阶段2协调器操作启动因错误解释器在导入threadpoolctl时失败，未进入科学求解；失败原件发布dd6deb3。纠正方案先发布afba0ab，唯一纠正job 1a296dc598b-d253-2424已经启动，但后续ROG SSH状态/输出读取超时。当前终态未知，不能认定成功、失败或取消；没有重新启动它，phase3尚未调度。新实际模型作业也等待权威终态恢复后再进入ROG。
+
+[核心仓库再核对](RELATED_REPOSITORY_POST_MOCK_RECHECK_ZH.md)显示private-ci main推进至7e6060e…（9提交、4个测试fixture净变化），HeptaTorch至3df1af4…（1提交、18文件，包括factory None dtype和复数构造binding）。其他四个main未变。完整17门仍开放；该新有限factory报告不是本研究的HIA全训练运行结果。
