@@ -1,0 +1,104 @@
+{
+  "schema": "pft.matched-readout-recovery-independent-source-review.v1",
+  "date": "2026-12-20",
+  "reviewer": "root",
+  "reviewed_source_freeze_sha256": "e3f66e57626e28f7bec6ac68d6f9104b1e8bf51723e4eb15c2f8a7a5970d28e6",
+  "passed": true,
+  "scope": "Independent read-only comparison of original and recovered preparer, frozen identities, new recovery driver, unchanged worker/controller, and recovery protocol. No scientific arrays or model read and no execution by this review.",
+  "unchanged_source_hash_checks": [
+    {
+      "name": "matched_readout.py",
+      "pass": true,
+      "sha256": "998eac9485fe8dc20c6652be54aef9952eab48b2397dbd6cb99f410cf6be7ef2"
+    },
+    {
+      "name": "run_registered_arrays.py",
+      "pass": true,
+      "sha256": "8f5952842a0c5d0aa72a113b0feab70e19a4b633618af2dd50d186bbd723e577"
+    },
+    {
+      "name": "run_registered_study.py",
+      "pass": true,
+      "sha256": "e7ac3fcb16756616f18e4f402dc2c7a2fce33dbc08200ad7372ce682ae1277e0"
+    },
+    {
+      "name": "PROTOCOL.json",
+      "pass": true,
+      "sha256": "8b21ca2fa35b52f786afc310e4b42df0ddd1765dee3d87adf58a80284728fb7c"
+    },
+    {
+      "name": "check_synthetic.py",
+      "pass": true,
+      "sha256": "bdf189993f5c4c2d1eefac31d737d1e3bc9796b8f9c3a94d2f2ecd3619df661c"
+    },
+    {
+      "name": "check_independent_review.py",
+      "pass": true,
+      "sha256": "97852fb809bfb2e0da9faea4387b9c80529adf689a56df2796752dbffc709ba0"
+    },
+    {
+      "name": "SOURCE_REFERENCES.json",
+      "pass": true,
+      "sha256": "7caf2b149ce265b1b79a72076b3b7c57abd41ac28dd04cfc8f0bf8726bf9677d"
+    },
+    {
+      "name": "THEORY_ZH.md",
+      "pass": true,
+      "sha256": "d763035d4a4d48c8d3a9e4637f62a1dc702e0609011a18141a8e966fd4a88637"
+    },
+    {
+      "name": "README_ZH.md",
+      "pass": true,
+      "sha256": "3dbac77a5acb071c9fe0876a734c893efa8fac8d3235502b751dd2520d3aec48"
+    }
+  ],
+  "checks": [
+    {
+      "name": "preparer_only_storage_and_original_identity_separation",
+      "pass": true,
+      "detail": "UPSTREAM points to the current checkout sibling. Historical receipt model/output/script identities remain original constants. All numerical/copy/validation/finalization functions are preserved."
+    },
+    {
+      "name": "allowed_arrays_only",
+      "pass": true,
+      "detail": "The preparer reads hidden, protection_hidden, logodds_boundary, targets and writable only; prior update, parent rows and installed rows are not accessed."
+    },
+    {
+      "name": "three_original_prepared_archives_pinned_before_and_after",
+      "pass": true,
+      "detail": "Both manifest-declared and actual archive hashes must match the original e48a/eafa/5993 full digests. A mismatch stops the recovery."
+    },
+    {
+      "name": "genuine_git_source_validation_retained",
+      "pass": true,
+      "detail": "The unchanged validator uses git show for every bound source, checks the exact published freeze and the original upstream freeze, verifies NumPy/Torch versions and the original LBFGS source."
+    },
+    {
+      "name": "full_27_plan_and_failure_retention_preserved",
+      "pass": true,
+      "detail": "The unchanged controller fixes case/repetition/arm order, fresh sequential processes and 120 second worker limits. No selective resume or retries."
+    },
+    {
+      "name": "outer_wall_and_completion_distinguished",
+      "pass": true,
+      "detail": "The new outer wrapper has a 3600 second limit, kills its own process group on timeout, rechecks sources/inputs, requires the exact source/input identities and all 27 terminal records."
+    },
+    {
+      "name": "scientific_success_interpretation",
+      "pass": true,
+      "detail": "Scientific success means all primary SVD/shared-SVD-LBFGS pairs pass the original quality gates. It does not assert every native conditioning-control arm succeeded. Per-arm failures remain in the unchanged study report."
+    },
+    {
+      "name": "same_exposed_cases_and_incomplete_original_disclosed",
+      "pass": true,
+      "detail": "The original 19-record observation is not called a completed batch. The new full recovery is not pooled with unavailable original results or called independent confirmation."
+    }
+  ],
+  "remaining_execution_gates": [
+    "Publish this freeze before actual array preparation.",
+    "Run selected-runtime checks, real Git/source/upstream/model preflight and exact archive validation.",
+    "Complete one full registered recovery batch without concurrent model/training work in this task.",
+    "Report conditional fixed-readout timings only for quality-matched pairs; no full-pipeline or whole-path-floor speed claim."
+  ],
+  "blocking_findings": []
+}
