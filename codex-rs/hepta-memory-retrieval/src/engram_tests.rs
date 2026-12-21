@@ -2253,3 +2253,6 @@ mod active_order_tests;
 
 #[path = "engram_sparse_order_tests.rs"]
 mod sparse_order_tests;
+
+#[path = "engram_coverage_tests.rs"]
+mod coverage_tests;
