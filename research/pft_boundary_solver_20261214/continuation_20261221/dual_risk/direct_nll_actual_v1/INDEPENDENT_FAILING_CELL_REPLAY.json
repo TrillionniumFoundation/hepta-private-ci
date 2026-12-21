@@ -1,0 +1,36 @@
+{
+  "schema": "pft.direct-nll.independent-protection-cell-replay.v1",
+  "passed": true,
+  "method": "Fraction.from_float after exact F32-to-F64 conversion; no bit decoder or diagnostic module imported",
+  "input_sha256": {
+    "PARENT_STATISTICS.npz": "f965359b5e3c28d8a3544ebcba3fc4fada2f9673a4ff2d35e8e4fa776cf2bb1d",
+    "direct_nll/ACTUAL_EVIDENCE.npz": "7b1bbaf3c8ac18e83004efc95e93266966d33e32e2582e6cea472488f84d37fe"
+  },
+  "row_index": 4,
+  "writable_column_index": 11,
+  "token_id": 390,
+  "dot_dimension": 128,
+  "fractions": {
+    "observed_change": "-11/1048576",
+    "exact_affine_change": "-51461807533/144115188075855872",
+    "evaluation_residual_difference": "-1460366680659/144115188075855872",
+    "parent_evaluation_residual": "28210873/8796093022208",
+    "new_evaluation_residual": "-998159737427/144115188075855872"
+  },
+  "checks": {
+    "decimal": {
+      "observed_exceeds": true,
+      "affine_within": true
+    },
+    "binary64": {
+      "observed_exceeds": true,
+      "affine_within": true
+    }
+  },
+  "model_calls": 0,
+  "candidate_fits": 0,
+  "next64_arrays_accessed": 0,
+  "ordinary_F64_arithmetic_used_for_dot": false,
+  "candidate_hidden_identity_is_execution_record_assumption": true,
+  "wall_seconds": 0.013963600002171006
+}

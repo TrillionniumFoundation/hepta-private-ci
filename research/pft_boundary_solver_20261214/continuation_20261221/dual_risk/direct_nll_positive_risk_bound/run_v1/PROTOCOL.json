@@ -1,0 +1,47 @@
+{
+  "schema": "pft.direct-nll.positive-risk-bound.protocol.v1",
+  "inputs": {
+    "parent": {
+      "sha256": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc",
+      "bytes": 184236
+    },
+    "candidate": {
+      "sha256": "b341c22aa9bbb5fdaaf1b8169365c4a55262e82624bb7e455bba96e8a55bf7c8",
+      "bytes": 72958
+    },
+    "runner": {
+      "sha256": "ebdb04691a16c8ba04a3c5e963e9e2ccc0f50160ebde0c34f31a7fdc28513201",
+      "bytes": 6991
+    },
+    "kernel": {
+      "sha256": "d6a1b2ca19c65adc6ecb5abd7d50fdfd7180ab8303a30fd57a30b22bc32a2cba",
+      "bytes": 8591
+    },
+    "multiplier_result": {
+      "sha256": "a123380944125f9719e64d791f576f72d44f6298992ed3a45be59a6cf6ed24f1",
+      "bytes": 82209
+    }
+  },
+  "update_key": "direct_nll_update",
+  "lambda_path": 148.01237822856973,
+  "nu_nll": 24.180876651135776,
+  "original": {
+    "rho": 0.95,
+    "delta": 0.01
+  },
+  "design": {
+    "rho": 0.951,
+    "delta": 0.009
+  },
+  "old_risk_budget": 2.5e-05,
+  "protection_tolerance": 1e-05,
+  "multipliers_are_caller_supplied_retained_values_not_optimized": true,
+  "multiplier_result_binding_only": true,
+  "scalar_eta_only": true,
+  "ordinary_F64_diagnostic": true,
+  "strict_interval_bound": false,
+  "next64_access": false,
+  "candidate_fits": 0,
+  "model_calls": 0,
+  "network_backprop_calls": 0
+}
