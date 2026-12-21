@@ -34,7 +34,8 @@ url = { workspace = true }
 [dev-dependencies]
 ed25519-dalek = { workspace = true }
 matrix-sdk-crypto = { version = "=0.19.1", default-features = false }
-matrix-sdk-sqlite = { version = "=0.19.1", default-features = false }
+matrix-sdk-sqlite = { version = "=0.19.1", default-features = false, features = ["event-cache-store"] }
 pretty_assertions = { workspace = true }
+rusqlite = { version = "=0.41.1", default-features = false }
 tempfile = { workspace = true }
 wiremock = { workspace = true }
