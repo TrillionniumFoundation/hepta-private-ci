@@ -2256,3 +2256,12 @@ mod sparse_order_tests;
 
 #[path = "engram_coverage_tests.rs"]
 mod coverage_tests;
+
+#[path = "engram_abs_tests.rs"]
+mod abs_tests;
+
+#[path = "engram_confidence_tests.rs"]
+mod confidence_tests;
+
+#[path = "engram_rank_inhibition_tests.rs"]
+mod rank_inhibition_tests;

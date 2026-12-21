@@ -136,6 +136,11 @@ QUALIFICATION_PATHS = (
     "codex-rs/hepta-memory-retrieval/src/engram_sparse_order_tests.rs",
     "codex-rs/hepta-memory-retrieval/src/engram_coverage.rs",
     "codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram_abs_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram_confidence.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram_confidence_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram_rank_inhibition.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram_rank_inhibition_tests.rs",
 )
 
 

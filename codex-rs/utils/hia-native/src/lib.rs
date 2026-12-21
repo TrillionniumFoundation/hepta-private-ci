@@ -53,6 +53,7 @@ impl Error for NativeAbiError {}
 #[cfg(any(
     feature = "tabular-grid-lookup",
     feature = "cognitive-learned-order",
+    feature = "memory-engram-active-confidence",
     feature = "tabular-cell-bounds",
     feature = "tabular-statistics",
     feature = "objective-timestamp",
@@ -423,6 +424,11 @@ pub use tabular_cell_bounds::tabular_cell_bounds;
 mod learned_order;
 #[cfg(feature = "cognitive-learned-order")]
 pub use learned_order::cognitive_learned_order;
+
+#[cfg(feature = "memory-engram-active-confidence")]
+mod engram_active_confidence;
+#[cfg(feature = "memory-engram-active-confidence")]
+pub use engram_active_confidence::memory_engram_active_confidence;
 
 #[cfg(feature = "tabular-grid-lookup")]
 mod tabular_grid_lookup;

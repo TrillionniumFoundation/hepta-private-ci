@@ -8,6 +8,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_COGNITIVE_LEARNED_ORDER").is_some() {
         link_native("cognitive_learned_order");
     }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_ACTIVE_CONFIDENCE").is_some() {
+        link_native("memory_engram_active_confidence");
+    }
     if std::env::var_os("CARGO_FEATURE_TABULAR_CELL_BOUNDS").is_some() {
         link_native("tabular_cell_bounds");
     }

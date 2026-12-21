@@ -754,7 +754,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw; NDU mul_q32_ties_even through separate nearest-even operation 6; Objective adapt_evidence_requirement and encode_objective_function_v1 use operation 3 for their original confidence PPM bounds. The raw ratio computes floor(ppm * 2^32 / 1_000_000) without overflow across all u32 PPM values; admission retains its prior 1_000_000 limit. Mapping/range/identifier and projection error order, source bindings, canonical bytes, complete-call budgets and all writers stay with their existing owners. Native rejection follows the existing arithmetic or projection error, without a Rust fallback. The standalone memory-retrieval feature and owner-test selector explicitly reach the same types route used by score accumulation, generation-bound channel weighting and existing engram Q32 dynamics. Engram settle_engram and EngramRecallReceiptV1::validate additionally route their already-validated coverage counts through private engram_coverage, after establishing 0 <= numerator <= denominator <= 512. A zero denominator returns ProbabilityQ32::ZERO before count bounds or native admission. Nonzero native calls pass unshifted integer counts through existing operation 3 (checked division toward zero), followed by operation 5 (probability validation). The default feature retains the original usize/u128 ratio; that wide original helper and the test reference remain intact. Arithmetic refusal propagates without fallback, preserving prior caller validation and error order. This bounded coverage migration does not migrate arbitrary usize/u128 ratios, floating-point fast-memory updates, snapshot validation, sorting or a durable writer.",
+      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw; NDU mul_q32_ties_even through separate nearest-even operation 6; Objective adapt_evidence_requirement and encode_objective_function_v1 use operation 3 for their original confidence PPM bounds. The raw ratio computes floor(ppm * 2^32 / 1_000_000) without overflow across all u32 PPM values; admission retains its prior 1_000_000 limit. Mapping/range/identifier and projection error order, source bindings, canonical bytes, complete-call budgets and all writers stay with their existing owners. Native rejection follows the existing arithmetic or projection error, without a Rust fallback. The standalone memory-retrieval feature and owner-test selector explicitly reach the same types route used by score accumulation, generation-bound channel weighting and existing engram Q32 dynamics. Engram settle_engram and EngramRecallReceiptV1::validate additionally route their already-validated coverage counts through private engram_coverage, after establishing 0 <= numerator <= denominator <= 512. A zero denominator returns ProbabilityQ32::ZERO before count bounds or native admission. Nonzero native calls pass unshifted integer counts through existing operation 3 (checked division toward zero), followed by operation 5 (probability validation). The default feature retains the original usize/u128 ratio; that wide original helper and the test reference remain intact. Arithmetic refusal propagates without fallback, preserving prior caller validation and error order. This bounded coverage migration does not migrate arbitrary usize/u128 ratios, floating-point fast-memory updates, snapshot validation, sorting or a durable writer. Engram contribution and EngramRecallReceiptV1::validate also share abs_fixed over the complete i64 raw domain. The original i64::MIN Arithmetic rejection precedes all native admission; nonnegative values including zero return unchanged. Negative values use ZERO.checked_sub through existing operation 1 without truncation, saturation or fallback. All prior caller validations, toward-zero multiplication, relation-sign subtraction and late receipt checks keep their order. The absolute-value change itself preserves scalar_mul, unsigned magnitude sorting, capacities, ABI and toolchain selection. The separately registered confidence module handles the bounded weighted confidence calculation. Engram sparse_select_with now passes population rank inhibition through private engram_rank_inhibition::for_rank. Validated policies retain at most 64 nodes per population, so ranks 0..63 encode exactly as rank * 2^32 and call existing FixedQ32::checked_mul_toward_zero (types_fixed operation 2). The signed 128-bit intermediate divides exactly to inhibition.raw() * rank, with the original i64 overflow decision and no fractional rounding. The adapter accepts every original i64 inhibition value in this bounded rank domain, including invalid-policy private calls. Ranks >=64 select the byte-identical original usize/i128 scalar_mul before any Q32 encoding; this is a preserved wide domain, not a retry after a failed native operation. No input is clamped or narrowed. Multiplication remains in the original per-population loop before subtraction, clamp and the global order callback; activation is committed only after that callback succeeds. The original policy validation, reference algorithms, all caps and writers remain unchanged. The ordinary feature exercises the same adapter with the existing non-native FixedQ32 implementation. New source is not native or owner qualification.",
       "consumer_packages": [
         {
           "package": "codex-hepta-types",
@@ -3080,6 +3080,52 @@
       "source_sha256": "d98d6efc1e9fa4000bf0f45fb75e5ca76bcd44276a58e0c497fd90c2836a4b2d",
       "authored_from_revision": "3f4167c505d15a06cb6a3a41d52b0ec507c6920c",
       "abi_contract": "hia/agent_run_context.buffer_contract.json"
+    },
+    {
+      "module": "memory_engram_active_confidence",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_engram_active_confidence.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "EngramRecallReceiptV1::validate and settle_engram call the private bounded confidence adapter at the original confidence expressions, after coverage and every earlier validation or settling step. Under hia-native, the adapter encodes at most 448 positive activations and typed probability confidences. The HIA kernel accumulates complete products in a 73-bit integer and divides once by the complete activation sum. Empty input returns ZERO before any backend call. The original wide Rust helper remains for the default owner and independent tests; malformed/native replies become EngramErrorV1::Arithmetic without fallback. Node identities, population, support, resources, receipt construction, digest and persistent owners remain unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_engram_active_confidence_abi.py",
+      "source_revision": null,
+      "source_origin": "New HIA source preserving the exact original active_confidence integer order; fixed parent Rust sources and complete original helper are retained independently.",
+      "source_git_blob": "7f8dcc0493f7d5fd921dff561e2cd818d22004b4",
+      "source_sha256": "aaf9d0993a9539d9bc352f8a44352994fe71a1a389de6a8163c23f112b7be14d",
+      "authored_from_revision": "93f49478b7056c33f1dd11ef837af70db24594f6",
+      "integration_parent": "93f49478b7056c33f1dd11ef837af70db24594f6",
+      "abi_contract": "hia/memory_engram_active_confidence.buffer_contract.json"
     }
   ],
   "platform_components": [

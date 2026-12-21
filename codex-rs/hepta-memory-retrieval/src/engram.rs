@@ -655,7 +655,7 @@ impl EngramRecallReceiptV1 {
         if self.coverage != expected_coverage {
             return Err(EngramErrorV1::NonCanonical("engram_coverage"));
         }
-        if self.confidence != active_confidence(&self.active_nodes)? {
+        if self.confidence != confidence::probability(&self.active_nodes)? {
             return Err(EngramErrorV1::NonCanonical("engram_confidence"));
         }
         if self.receipt_digest != self.compute_receipt_digest() {
@@ -956,7 +956,7 @@ pub fn settle_engram(
         .into_iter()
         .collect::<Vec<_>>();
     let coverage = coverage::probability(selected_support.len(), candidate_scores.len())?;
-    let confidence = active_confidence(&active_nodes)?;
+    let confidence = confidence::probability(&active_nodes)?;
     let mut resources = EngramResourceReceiptV1 {
         candidate_records: u32::try_from(union.entries.len()).unwrap_or(u32::MAX),
         expanded_nodes: u32::try_from(expanded.len()).unwrap_or(u32::MAX),
@@ -1330,7 +1330,7 @@ fn sparse_select_with(
         }
         group.sort_unstable();
         for (rank, (Reverse(value), id)) in group.into_iter().enumerate() {
-            let inhibition = scalar_mul(policy.lateral_inhibition, rank)?;
+            let inhibition = rank_inhibition::for_rank(policy.lateral_inhibition, rank)?;
             let inhibited = value
                 .checked_sub(inhibition)
                 .unwrap_or(FixedQ32::ZERO)
@@ -1381,6 +1381,7 @@ fn active_support_strength(
     values
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn active_confidence(active_nodes: &[ActiveEngramNodeV1]) -> Result<ProbabilityQ32, EngramErrorV1> {
     if active_nodes.is_empty() {
         return Ok(ProbabilityQ32::ZERO);
@@ -1438,7 +1439,12 @@ fn abs_fixed(value: FixedQ32) -> Result<FixedQ32, EngramErrorV1> {
     if value.raw() == i64::MIN {
         return Err(EngramErrorV1::Arithmetic);
     }
-    Ok(FixedQ32::from_raw(value.raw().abs()))
+    if value >= FixedQ32::ZERO {
+        return Ok(value);
+    }
+    FixedQ32::ZERO
+        .checked_sub(value)
+        .map_err(|_| EngramErrorV1::Arithmetic)
 }
 
 fn scalar_mul(value: FixedQ32, scalar: usize) -> Result<FixedQ32, EngramErrorV1> {
@@ -1562,6 +1568,12 @@ const fn relation_code(value: SynapseRelationV1) -> u8 {
 
 #[path = "engram_coverage.rs"]
 mod coverage;
+
+#[path = "engram_confidence.rs"]
+mod confidence;
+
+#[path = "engram_rank_inhibition.rs"]
+mod rank_inhibition;
 
 #[cfg(any(feature = "hia-native", test))]
 #[path = "engram_sparse_order.rs"]

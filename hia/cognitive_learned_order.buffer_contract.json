@@ -137,8 +137,8 @@
     },
     {
       "path": "hia/tests/test_cognitive_learned_order_abi.py",
-      "bytes": 14261,
-      "sha256": "be051b92dffe2e7c8757ce184d1a870e8ddbbd074a94f3bf594013e822f2f4bd"
+      "bytes": 14602,
+      "sha256": "972030f5448fc4c546d3d61f160ca75096ee4fec9ad179dc0efa59e49e5d43c3"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
@@ -167,8 +167,8 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
-      "bytes": 594,
-      "sha256": "9c7e09373c2752bf639985e30b52ad22ef244d4c4e9aa6461ddbf23c85a02e2d"
+      "bytes": 656,
+      "sha256": "e9bf926b621f00521bfc961b993263e62163850d38c8eb2c6fb796e531efa8f9"
     },
     {
       "path": "codex-rs/hepta-memory/Cargo.toml",
@@ -187,8 +187,8 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "bytes": 149700,
-      "sha256": "f6760926f54b9093909b6ce9c3029bccda39756bb33109236615e1111b4b48e0"
+      "bytes": 154135,
+      "sha256": "ed20f99287844f4d42338e87537d2ffe44b3d6530edc3ac8c914f5e3ae3482d5"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
@@ -202,28 +202,28 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "bytes": 2668,
-      "sha256": "8034c9faa04b0e5befeeba0146e2a3793d9bd3ad8b589059ed83c9e1f367481f"
+      "bytes": 2717,
+      "sha256": "4fe9a7aff72d58ea8758ded96b56e46ce4b1f6a3fb8439593c143a7af47e2d5d"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "bytes": 8185,
-      "sha256": "6fe180c700bcaeea137c4894f7dfc51879a8d2ea38fad4eed76ecda3581c25ed"
+      "bytes": 8332,
+      "sha256": "275c6a0abfb234fe48ce2b943a63f625ef2c461a1dcea2262731df40b9539bb8"
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "bytes": 14279,
-      "sha256": "8e19499bc562b4ee007a96115db94de555e1a26e449ed0249d1a272c08e75d27"
+      "bytes": 14530,
+      "sha256": "0c19e771f7f669af5bd0f4e0a203872608893c2da77b6d2d5a5d85e2f90c46ed"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
-      "bytes": 60379,
-      "sha256": "6fea156882a195a48f8fb8aa3d64985481151a504f16a5f2a72e4a2b59489daf"
+      "bytes": 60677,
+      "sha256": "5b271c7ef63475fc7a49ef6914fa71051b9c62ffb71ce26211a68fd1dfb00f33"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
-      "bytes": 85317,
-      "sha256": "512a64c1f93990ff7907016ed02edf6a8beb2f85f770025848bdfd8a623fe5a4"
+      "bytes": 85499,
+      "sha256": "d64448b723d3d81313f071f21fa606566571f123c8388eefe27995fd8957106d"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_order_tests.rs",
@@ -269,6 +269,31 @@
       "path": "codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs",
       "bytes": 12415,
       "sha256": "d074270eaa3cd5a216e87aa58219c1a27b413eb831f013f76b99340d862224f5"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_abs_tests.rs",
+      "bytes": 11092,
+      "sha256": "3a206d982a47dd033fcc525ebf8f8cce5d5e1fe171807181437e1810aa7d1679"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence.rs",
+      "bytes": 3159,
+      "sha256": "4459b688ac1e895c9707cc545ff62336d6567515bf643bb0afd8904a709c9040"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence_tests.rs",
+      "bytes": 14082,
+      "sha256": "72173ee479454d0d24cf3861ebe7f861c76b450f98437872f6eb13b7ee0c086a"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_rank_inhibition.rs",
+      "bytes": 888,
+      "sha256": "906b230a96c99e19f06ffe3f99e4253f3f3576d8a6481157d699ea43448df063"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_rank_inhibition_tests.rs",
+      "bytes": 11902,
+      "sha256": "1acaa7ac402c5d567d1b7face5c1c59f60974b03a2c1e78868e12b4560a2a9b9"
     }
   ],
   "validation": {
@@ -398,8 +423,8 @@
     "maximum_output_bytes": 3600,
     "maximum_workspace_bytes": 3584,
     "mutation": "Build a bounded local carrier; invoke the existing typed encoder/full reply checks/inverse permutation; copy original payloads back only after success. The original activation fill/write occurs later and is untouched on any refusal.",
-    "error_order": "Cue/union/snapshot/policy and all prior settling checks keep their original sequence. Every original scalar_mul, checked_sub, clamp and population inhibition completes before key encoding. Native/typed refusal becomes EngramErrorV1::Arithmetic without fallback.",
-    "default_feature": "Original ranked.sort_unstable is selected at the same location through the shared pure computation body; all population selection and arithmetic remain unchanged.",
+    "error_order": "Cue/union/snapshot/policy and all prior settling checks keep their original sequence. Rank inhibition uses the existing types_fixed operation 2 for rank <=63 and the unchanged wide scalar_mul for larger private-domain ranks; every multiplication, checked_sub, clamp and population inhibition still completes before key encoding. Native/typed refusal becomes EngramErrorV1::Arithmetic without fallback.",
+    "default_feature": "Original ranked.sort_unstable is selected at the same location through the shared pure computation body. Population selection and inhibition semantics are unchanged; the bounded rank adapter uses the existing non-native FixedQ32 operation while the wide original helper and frozen reference remain intact.",
     "semantic_reference": {
       "revision": "ef04ac6c05bdcfe75ecc25e0a5a240b75a7070a9",
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
