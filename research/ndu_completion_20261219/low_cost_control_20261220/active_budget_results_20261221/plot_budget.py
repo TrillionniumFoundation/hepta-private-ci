@@ -156,9 +156,9 @@ def render(values, output):
                   [str(r["left"]) + "→" + str(r["right"]) for r in changes], rotation=65)
     ax.set_ylim(0, 104)
     ax.set_ylabel("Share of model–input pairs (%)")
-    ax.set_title("D  Adjacent-budget sensitivity at fixed weights", loc="left")
+    ax.set_title("D  Adjacent-budget sensitivity at fixed weights", loc="left", pad=34)
     ax.set_xlabel("Preconditioned confidence; both budgets admitted")
-    ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper center")
+    ax.legend(frameon=False, fontsize=8, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.01))
     fig.suptitle("Binding budgets change admission, available routes, and frozen-policy behavior",
                  fontsize=16, weight="bold", y=0.995)
     fig.text(0.02, 0.012,
