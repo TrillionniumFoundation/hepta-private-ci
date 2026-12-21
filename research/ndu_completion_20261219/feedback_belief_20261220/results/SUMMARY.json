@@ -1,0 +1,97 @@
+{
+  "models": 54,
+  "enumerated_policies": 12690,
+  "plan_counts_by_budget": {
+    "1": 4,
+    "2": 25,
+    "3": 676
+  },
+  "strict_feedback_gain_models": 10,
+  "maximum_feedback_gain": "129/800",
+  "selected_noisy_feedback": {
+    "prior": "1/2",
+    "accuracy": "3/4",
+    "probe_fee": "1/32",
+    "budget": 2,
+    "plans": 25,
+    "belief": "353/800",
+    "weighted": "353/800",
+    "enumerated": "353/800",
+    "feedback_erased": "83/200",
+    "feedback_gain": "21/800",
+    "root_action": "probe",
+    "action_values": {
+      "stop": "1/4",
+      "text": "83/200",
+      "image": "83/200",
+      "probe": "353/800"
+    },
+    "optimal_plan": [
+      "probe",
+      [
+        "text",
+        [
+          "stop"
+        ]
+      ],
+      [
+        "image",
+        [
+          "stop"
+        ]
+      ]
+    ],
+    "ties": 1,
+    "enumerated_plan_values_sha256": "243acfe60edf3c2488da3df798e1c57160ffe4a2ecb7e603cd0f9b6833ede9c0"
+  },
+  "hidden_discount": {
+    "branches": [
+      {
+        "observed": 0,
+        "physical": [
+          "1/2",
+          "1/2"
+        ],
+        "weighted_branch": [
+          "1/4",
+          "1/16"
+        ],
+        "tilted": [
+          "4/5",
+          "1/5"
+        ]
+      },
+      {
+        "observed": 1,
+        "physical": [
+          "1/2",
+          "1/2"
+        ],
+        "weighted_branch": [
+          "1/16",
+          "1/4"
+        ],
+        "tilted": [
+          "1/5",
+          "4/5"
+        ]
+      }
+    ],
+    "history_value": "1/2",
+    "collapsed_posterior_value": "5/16",
+    "loss": "3/16",
+    "zero_discount_physical_legal": false,
+    "zero_discount_weighted_legal": true
+  },
+  "status": "PASS",
+  "started_utc": "2026-12-21T03:19:54.308953+00:00",
+  "python": "3.12.16",
+  "elapsed_seconds": 0.36053180600038104,
+  "inputs": {
+    "check_feedback_belief.py": "8467c16953a92e8acf67959746720a99620517f655b316ff56bfa5f83995fb4a",
+    "THEORY_ZH.md": "c84f34d43e62bea1ad125e0ac6b460ed1177077ebfaaf9852b0e039af759ade3",
+    "PROTOCOL.json": "4af126cb250869fd96e9163a97f64ea9411e582c1fe5ac119008db49fbf38246"
+  },
+  "scope": "Exact finite artificial models; no neural or HIA execution",
+  "models_sha256": "a2a3f248ede69acef46f540159e9e43579e2f7036e507bbd0619e8390f4310a0"
+}
