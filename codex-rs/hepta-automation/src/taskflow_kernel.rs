@@ -641,3 +641,7 @@ fn invalid_transition(message: impl Into<String>) -> TaskFlowError {
 fn corrupt(message: impl Into<String>) -> TaskFlowError {
     TaskFlowError::Corrupt(message.into())
 }
+
+#[cfg(test)]
+#[path = "taskflow_kernel_tests.rs"]
+mod tests;
