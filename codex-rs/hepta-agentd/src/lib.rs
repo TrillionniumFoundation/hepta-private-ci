@@ -29,6 +29,7 @@ mod cell_head_source_set_model_update_lease;
 mod cell_learning_cold_start;
 mod cell_learning_dataset;
 mod cell_learning_runtime;
+mod cell_learning_source_policy;
 #[cfg(unix)]
 mod cell_learning_training;
 mod cell_semantic_binding;
@@ -135,6 +136,10 @@ pub use cell_learning_runtime::AgentdCellLearningObservationOwnerV1;
 pub use cell_learning_runtime::AgentdCellLearningObservationV1;
 pub use cell_learning_runtime::CellLearningObservationCapacityV1;
 pub use cell_learning_runtime::CellLearningSampleUseV1;
+pub use cell_learning_source_policy::CellHeadCurrentSourceAttemptV1;
+pub use cell_learning_source_policy::CellHeadSourceColdAttemptV1;
+pub use cell_learning_source_policy::CellHeadSourceColdPolicyV1;
+pub use cell_learning_source_policy::CurrentCellHeadPolicySourceV1;
 #[cfg(unix)]
 pub use cell_learning_training::CellLearningCandidateRouteV1;
 #[cfg(unix)]
