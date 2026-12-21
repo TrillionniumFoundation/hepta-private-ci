@@ -686,6 +686,27 @@ impl UnifiedExecProcess {
                     }
                     ExecProcessEvent::Failed(message) => {
                         state_tx.send_modify(|state| *state = state.failed(message));
+                        // Replay failure does not erase independently retained exit facts.
+                        // Read only this same process, within the existing confirmation
+                        // budget; missing or invalid evidence keeps ownership fenced.
+                        if let Ok(Ok(response)) = tokio::time::timeout(
+                            EARLY_EXIT_GRACE_PERIOD,
+                            process.read(
+                                Some(last_seq),
+                                /*max_bytes*/ None,
+                                /*wait_ms*/ Some(0),
+                            ),
+                        )
+                        .await
+                            && response.validate_exit_observation().is_ok()
+                        {
+                            state_tx.send_modify(|state| {
+                                state.sandbox_denied |= response.sandbox_denied;
+                                if let Some(exit_code) = response.exit_code {
+                                    *state = state.exited(Some(exit_code));
+                                }
+                            });
+                        }
                         output_closed.store(true, Ordering::Release);
                         output_closed_notify.notify_waiters();
                         cancellation_token.cancel();

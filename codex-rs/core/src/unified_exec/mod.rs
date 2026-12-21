@@ -52,6 +52,9 @@ mod head_tail_buffer;
 mod process;
 mod process_manager;
 mod process_state;
+#[cfg(test)]
+#[path = "process_retained_exit_tests.rs"]
+mod process_retained_exit_tests;
 mod shell_snapshot;
 
 pub(crate) fn set_deterministic_process_ids_for_tests(enabled: bool) {

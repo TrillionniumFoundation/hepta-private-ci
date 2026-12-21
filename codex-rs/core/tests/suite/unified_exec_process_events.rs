@@ -117,7 +117,7 @@ async fn accept_initialized_exec_server(listener: TcpListener) -> WebSocketStrea
         &mut websocket,
         json!({
             "id": initialize["id"],
-            "result": { "sessionId": "test-session" }
+            "result": { "sessionId": "test-session", "processExitObservationV1": true }
         }),
     )
     .await;

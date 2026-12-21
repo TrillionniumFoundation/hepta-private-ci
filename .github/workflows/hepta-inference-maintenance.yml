@@ -125,6 +125,13 @@ jobs:
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/implementation-maps.json" -- python3 scripts/hepta-implementation-maps.py verify --module inference.control --module inference.worker --expected-sha "$TESTED_SHA" --expected-tree "$(git rev-parse HEAD^{tree})"
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/implementation-map-tests.json" --minimum-tests 96 -- python3 scripts/test_hepta_implementation_maps.py
+      - name: Build Codex CLI for physical worker tests
+        if: steps.execution.outputs.run_native == 'true'
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/codex-cli-build.json" -- cargo build --locked -p codex-cli --bin codex
       - name: Run complete control and worker package tests
         if: steps.execution.outputs.run_native == 'true'
         shell: bash
