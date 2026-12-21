@@ -1,0 +1,113 @@
+{
+  "schema": "dense_field_amplitude_independent_static_review_v1",
+  "source_manifest_sha256": "a0171a405b8594ed6464df65bad26004c03fb861ed95bc043974084801e111fe",
+  "reviewed_files": [
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 856,
+      "sha256": "a0171a405b8594ed6464df65bad26004c03fb861ed95bc043974084801e111fe"
+    },
+    {
+      "path": "PROOF_ZH.md",
+      "bytes": 7891,
+      "sha256": "8ab551733d72bce8aad1c47d8c6cbe90edbb03c7dbd38fc90b02fb3b32312a1c"
+    },
+    {
+      "path": "dense_field.py",
+      "bytes": 3726,
+      "sha256": "6965aeded342c8873d676bd30dc8824f30ccce8c7bec34fd4771ebcdeabf1ab0"
+    },
+    {
+      "path": "check_bound.py",
+      "bytes": 11233,
+      "sha256": "c407192e44c6b1ccb74d203b11ffddc8fb958e2ab672f1c9229ee48189f918b6"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 2929,
+      "sha256": "140fa4454e1483746bfba04e23a499f62c574a35f5f710772084e078bbd33f02"
+    },
+    {
+      "path": "prepare_checks.py",
+      "bytes": 2465,
+      "sha256": "ec340685f4726d1d021554e231aec04a434856c8c257da38dd4c19e16d343456"
+    }
+  ],
+  "decision": "no_critical_static_defect_found",
+  "checks": [
+    {
+      "id": "full_vocab_envelope",
+      "status": "no_static_error_found_under_stated_contract",
+      "reason": "For finite logits and any label, log E_p exp(d) is between min(d) and max(d); absolute NLL and either KL are bounded by osc(d)."
+    },
+    {
+      "id": "runtime_normalizer",
+      "status": "no_static_error_found_under_stated_contract",
+      "reason": "Runtime sum of exact F32 squared coordinates is enclosed by rho*(1+-gamma128); no equality to archived qbar is assumed."
+    },
+    {
+      "id": "signed_dot",
+      "status": "no_static_error_found_under_stated_contract",
+      "reason": "sum|h_j*c_j| <= rho+sqrt(rho*R2)*t controls absolute error. Expanded radius less than half center norm makes the computed active dot positive."
+    },
+    {
+      "id": "gate_and_rounding",
+      "status": "no_static_error_found_under_stated_contract",
+      "reason": "The gate contributes (1+u)^3 and division/gain/vector product contribute three more factors. The proof's C_run contains all six."
+    },
+    {
+      "id": "extrema_and_sign",
+      "status": "no_static_error_found_under_stated_contract",
+      "reason": "The frozen check requires min(v)<0<max(v). A common nonnegative gain with bounded coordinate rounding therefore gives lower and upper endpoints using the same C_run."
+    },
+    {
+      "id": "underflow_scope",
+      "status": "no_static_error_found_under_stated_contract",
+      "reason": "Finite F32 hidden/centers, positive nonzero gate about 2^-106, active ratio >1/4 and nonzero coefficient >=2^-256 keep gain-vector products in normal F64 range."
+    },
+    {
+      "id": "inactive_intermediates",
+      "status": "no_static_error_found_under_stated_contract",
+      "reason": "Frozen r2>=2^-32 and finite F32 inputs keep distance, inactive np.where branch, dots and ratios finite. This is a frozen-parameter conditional guarantee, not a claim for all constructor inputs."
+    },
+    {
+      "id": "f32_output",
+      "status": "no_static_error_found_under_stated_contract",
+      "reason": "Bias-free head norm and active hidden bound give |parent logit|<513. F64 addition plus F32 storage incurs per-coordinate epsilon; full-vocabulary oscillation requires 2*epsilon."
+    },
+    {
+      "id": "bypass",
+      "status": "no_static_error_found_under_stated_contract",
+      "reason": "All-inactive batch returns the original ndarray; inactive rows in mixed batches are copied without arithmetic and checked by uint32 equality."
+    },
+    {
+      "id": "support_and_probability",
+      "status": "no_static_error_found_under_stated_contract",
+      "reason": "All 528 enlarged-ball separations are checked exactly; G is newly computed. Fixed-support probability bounds may transfer only with the same support, representation and distribution, and must be multiplied by the new G."
+    },
+    {
+      "id": "sample_size",
+      "status": "no_static_error_found_under_stated_contract",
+      "reason": "20*(100G-1)^n <= (100G)^n is equivalent to the fixed-n zero-hit 95% upper probability condition at risk .01; no new samples or concatenated protocol are claimed."
+    },
+    {
+      "id": "identity_and_failure",
+      "status": "no_static_error_found_under_stated_contract",
+      "reason": "Source and four frozen inputs are checked before/after; old dense_stored scientific failure is required and cannot be replaced by the archived dense_mixed secondary result."
+    }
+  ],
+  "checker_runs": 0,
+  "preparation_runs": 0,
+  "model_calls": 0,
+  "optimization_calls": 0,
+  "real_candidate_array_reads": 0,
+  "new_corpus_reads": 0,
+  "iid_array_reads": 0,
+  "numerical_bound_result_verified": false,
+  "scope_limits": [
+    "The constructor is generic; only the source and exact parameters admitted by check_bound.py have this proof.",
+    "Ordinary F64/F32 rounding, reduction and bias-free head assumptions remain external runtime conditions.",
+    "No result for G or n is asserted before the one authorized checker run.",
+    "No actual teacher/free generation/protection/quality evaluation has been performed for this new dense field."
+  ]
+}
