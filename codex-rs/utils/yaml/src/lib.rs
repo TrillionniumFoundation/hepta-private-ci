@@ -38,6 +38,19 @@ pub fn from_str<'de, T: Deserialize<'de>>(input: &'de str) -> Result<T, Error> {
     serde_saphyr::from_str_with_options(input, options())
 }
 
+/// Deserialize typed frontmatter with the shared scalar compatibility rules
+/// while rejecting unsupported explicit YAML tags.
+pub fn from_str_strict<'de, T: Deserialize<'de>>(input: &'de str) -> Result<T, Error> {
+    let mut options = options();
+    options.reject_unsupported_tags = true;
+    serde_saphyr::from_str_with_options(input, options)
+}
+
+/// Validate a complete YAML value using [`from_str_strict`].
+pub fn validate_strict(input: &str) -> Result<(), Error> {
+    from_str_strict::<Node>(input).map(|_| ())
+}
+
 /// Deserialize a UTF-8 YAML document using the same options as [`from_str`].
 pub fn from_slice<'de, T: Deserialize<'de>>(input: &'de [u8]) -> Result<T, Error> {
     serde_saphyr::from_slice_with_options(input, options())
