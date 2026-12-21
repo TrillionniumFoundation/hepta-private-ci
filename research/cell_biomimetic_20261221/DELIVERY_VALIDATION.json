@@ -1,0 +1,123 @@
+{
+  "base": "feee57e21565ac71db95f61cb86b10a2c55580fc",
+  "payload_head": "d09c10cd3b9ab001d7a2f03bdefc177034058547",
+  "checks": [
+    {
+      "argv": [
+        "python",
+        "scripts/check_blob_size.py",
+        "--base",
+        "feee57e21565ac71db95f61cb86b10a2c55580fc",
+        "--head",
+        "d09c10cd3b9ab001d7a2f03bdefc177034058547",
+        "--allowlist",
+        ".github/blob-size-allowlist.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "Checked 137 changed file(s) against the 512000-byte limit.\n- research/cell_biomimetic_20261221/ARCHITECTURE_RSI_AUDIT_ZH.md: 31569 bytes (30.8 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/CELL_COMPOSITION_AND_RSI_PROTOCOL_ZH.md: 51846 bytes (50.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/CELL_IMPLEMENTATION_AUDIT_ZH.md: 15475 bytes (15.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/NEUROSCIENCE_UPDATE_ZH.md: 19914 bytes (19.4 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/README_ZH.md: 20608 bytes (20.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/audit/COVERAGE.json: 5277 bytes (5.2 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/audit/audit-targeted-tests.json: 671 bytes (0.7 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/audit/audit-targeted-tests.log: 130 bytes (0.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/audit/main_cargo_manifests.json.gz: 9456 bytes (9.2 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/audit/main_inventory_01.json.gz: 351361 bytes (343.1 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/audit/main_inventory_02.json.gz: 348881 bytes (340.7 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/audit/main_inventory_03.json.gz: 287364 bytes (280.6 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/audit/main_to_research.numstat.gz: 55994 bytes (54.7 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/audit/remote_heads.tsv.gz: 219680 bytes (214.5 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/audit/seven_research_delta.json.gz: 387835 bytes (378.7 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/handoff_validation/A5A_TEST_EVIDENCE.tar.xz: 85896 bytes (83.9 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/handoff_validation/FORMAT_SUPPORT.json: 3010 bytes (2.9 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/handoff_validation/PREFORMAT_OVERLAY.json.gz: 65333 bytes (63.8 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/handoff_validation/README_ZH.md: 12214 bytes (11.9 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/handoff_validation/REPLAY.py: 16307 bytes (15.9 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/handoff_validation/REPLAY_PREPARE_CHECK.json: 3356 bytes (3.3 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/handoff_validation/ROUND3_INPUT_DELTA.json.gz: 4191 bytes (4.1 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/handoff_validation/ROUND4_INPUT_DELTA.json.gz: 6469 bytes (6.3 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/handoff_validation/RUN_SCOPED.py: 6022 bytes (5.9 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/native_head/CONTRACT_ZH.md: 7967 bytes (7.8 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/native_head/EMITTER_ORIGIN.json: 365 bytes (0.4 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/native_head/HEPTA_Q24_NATIVE_HEAD_EVIDENCE.tar.xz: 50384 bytes (49.2 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/native_head/README_ZH.md: 4977 bytes (4.9 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/native_head/REVIEW_ZH.md: 9584 bytes (9.4 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/native_head/SOURCE_CHECK.json: 4659 bytes (4.5 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/native_head/build.py: 6017 bytes (5.9 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/native_head/cell_head_affine_q24.hepta: 12177 bytes (11.9 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/native_head/emitter.py: 2408 bytes (2.4 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/native_head/execution_v1/BUILD_RESULT.json: 3876 bytes (3.8 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/native_head/execution_v1/QUALIFICATION_RESULT.json: 1941 bytes (1.9 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/native_head/generate_source.py: 8812 bytes (8.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/native_head/reference.py: 4486 bytes (4.4 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/native_head/verify_native.py: 10691 bytes (10.4 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_publication/A5B_PUBLICATION_EVIDENCE.tar.xz: 185920 bytes (181.6 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_publication/CONTRACT_ZH.md: 12904 bytes (12.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_publication/FINALIZE_PUBLICATION.py: 6460 bytes (6.3 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_publication/INPUT_DELTA_V2.json.gz: 9964 bytes (9.7 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_publication/INPUT_OVERLAY_V1.json.gz: 9660 bytes (9.4 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_publication/README_ZH.md: 10315 bytes (10.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_publication/execution_v2/FINALIZATION_RESULT.json: 4909 bytes (4.8 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_publication/execution_v2/POSTCHECK_RESULT.json: 781 bytes (0.8 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_publication/execution_v2/PUBLICATION_RESULT.json: 1047 bytes (1.0 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_publication/execution_v2/TEST_RESULT_SUMMARY.json: 3591 bytes (3.5 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/DELIVERABLE_MANIFEST.json: 3693 bytes (3.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/MATH_ZH.md: 7782 bytes (7.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/PROTOCOL.json: 3640 bytes (3.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/PROTOCOL_ZH.md: 7650 bytes (7.5 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/RESULT_ZH.md: 13956 bytes (13.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/SOURCE_FREEZE.json: 710 bytes (0.7 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/STORAGE_ZH.md: 4712 bytes (4.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/analyze.py: 4237 bytes (4.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/DELIVERABLE_MANIFEST.json: 3660 bytes (3.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/INDEPENDENT_REVIEW_ZH.md: 2372 bytes (2.3 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/PROTOCOL.json: 5058 bytes (4.9 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/PROTOCOL_ZH.md: 8544 bytes (8.3 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/RESULT_ZH.md: 9730 bytes (9.5 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/SOURCE_FREEZE.json: 638 bytes (0.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/analyze_calibration.py: 5404 bytes (5.3 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/calibration.py: 5478 bytes (5.3 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/ALL_RESULTS_ZH.md: 33366 bytes (32.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/MANIFEST.json: 1465 bytes (1.4 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/RESULT.json: 1145 bytes (1.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/STARTED.json: 150 bytes (0.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/aggregate_metrics.csv: 215793 bytes (210.7 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/fit_ledger.csv: 6671 bytes (6.5 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/frozen_readouts.npz: 78780 bytes (76.9 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/grid_mechanism_diagnostics.json: 17402 bytes (17.0 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/heldout_paired_contrasts.csv: 6804 bytes (6.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/heldout_per_seed.csv: 39817 bytes (38.9 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/heldout_summary.csv: 5359 bytes (5.2 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/training_costs.json: 1199 bytes (1.2 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/transport_identity_checks.json: 6955 bytes (6.8 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/run_calibration.py: 9849 bytes (9.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/ALL_RESULTS_ZH.md: 8725 bytes (8.5 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/ARTIFACT_MANIFEST.json: 1402 bytes (1.4 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/POSTRUN_CHECKS.json: 586 bytes (0.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/RESULT.json: 1086 bytes (1.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/STARTED.json: 243 bytes (0.2 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/aggregate_metrics.csv: 121530 bytes (118.7 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/conditional_observability.json: 25784 bytes (25.2 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/frozen_readouts.npz: 98463 bytes (96.2 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/linear_input_response_operators.npz: 161120 bytes (157.3 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/native_probe_inputs_and_integer_oracle.json: 103089 bytes (100.7 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/paired_contrasts.csv: 118151 bytes (115.4 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/population_diagnostics.json: 75906 bytes (74.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/quantization_drift.csv: 255107 bytes (249.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/figures/FIGURE_PROVENANCE.json: 2731 bytes (2.7 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/figures/PLOTTED_POINTS.csv: 4518 bytes (4.4 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/figures/README_ZH.md: 3426 bytes (3.3 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/figures/plot_temporal_resolution.py: 12404 bytes (12.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/figures/temporal_generalization_and_first_cue.png: 470457 bytes (459.4 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/figures/temporal_generalization_and_first_cue.svg: 49357 bytes (48.2 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/mechanics.py: 8067 bytes (7.9 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/native_probe_execution_v1/DELIVERABLE_MANIFEST.json: 1681 bytes (1.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/native_probe_execution_v1/NATIVE_PROTOCOL.json: 1595 bytes (1.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/native_probe_execution_v1/README_ZH.md: 2388 bytes (2.3 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/native_probe_execution_v1/TRACE_AUDIT.json: 377 bytes (0.4 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/native_probe_execution_v1/audit_trace.py: 3817 bytes (3.7 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/native_probe_execution_v1/evidence_v1/ELF_METADATA.txt: 1186 bytes (1.2 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/native_probe_execution_v1/evidence_v1/MANIFEST.json: 484 bytes (0.5 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/native_probe_execution_v1/evidence_v1/NATIVE_TRACE.jsonl: 176417 bytes (172.3 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/native_probe_execution_v1/evidence_v1/ORIGIN_VERIFICATION.json: 744 bytes (0.7 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/native_probe_execution_v1/evidence_v1/RESULT.json: 1602 bytes (1.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/native_probe_execution_v1/evidence_v1/RUN_INPUT.json: 481 bytes (0.5 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/native_probe_execution_v1/run_native_probe.py: 10878 bytes (10.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/run_study.py: 11015 bytes (10.8 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/DELIVERABLE_MANIFEST.json: 2622 bytes (2.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/PACKAGE_MANIFEST.json: 16462 bytes (16.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/POST_REMOVAL_VALIDATION.json: 2158 bytes (2.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/STORAGE_RESULT.json: 1973 bytes (1.9 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/VALIDATION_RESULT.json: 2144 bytes (2.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/build_storage.py: 4628 bytes (4.5 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/materialize.py: 6763 bytes (6.6 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/packs/calibration-inputs.tar.xz.part01: 491520 bytes (480.0 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/packs/calibration-inputs.tar.xz.part02: 491520 bytes (480.0 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/packs/calibration-inputs.tar.xz.part03: 316104 bytes (308.7 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/packs/calibration-metrics.csv.gz: 348792 bytes (340.6 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/packs/calibration-responses.npz.gz: 379165 bytes (370.3 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/packs/mechanism-inputs.tar.xz.part01: 491520 bytes (480.0 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/packs/mechanism-inputs.tar.xz.part02: 400752 bytes (391.4 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/packs/mechanism-metrics.csv.gz: 136566 bytes (133.4 KiB) [binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/storage_v1/verify_restored.py: 4216 bytes (4.1 KiB) [non-binary, ok]\n- research/cell_biomimetic_20261221/temporal_resolution_study/verify_evidence.py: 4458 bytes (4.4 KiB) [non-binary, ok]\n- research/seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/handoff.rs: 11082 bytes (10.8 KiB) [non-binary, ok]\n- research/seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/handoff_tests.rs: 18315 bytes (17.9 KiB) [non-binary, ok]\n- research/seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/lib.rs: 1741 bytes (1.7 KiB) [non-binary, ok]\n- research/seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/publication.rs: 14847 bytes (14.5 KiB) [non-binary, ok]\n- research/seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/publication_fixture.rs: 8612 bytes (8.4 KiB) [non-binary, ok]\n- research/seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/publication_lineage.rs: 5999 bytes (5.9 KiB) [non-binary, ok]\n- research/seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/publication_tests.rs: 14773 bytes (14.4 KiB) [non-binary, ok]\n- research/seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/training_tests.rs: 9539 bytes (9.3 KiB) [non-binary, ok]\n- research/seven_cell_audit_20261220_continuation/rust_temporal_credit_durable/temporal/training_wire.rs: 5104 bytes (5.0 KiB) [non-binary, ok]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "feee57e21565ac71db95f61cb86b10a2c55580fc",
+        "d09c10cd3b9ab001d7a2f03bdefc177034058547",
+        "--",
+        "*.rs",
+        "*.py",
+        "*.hepta"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "raw_artifact_whitespace": {
+    "exit_code": 2,
+    "diagnostics": 4958,
+    "by_file": [
+      {
+        "path": "research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/ALL_RESULTS_ZH.md",
+        "kind": "new blank line at EOF.",
+        "count": 1
+      },
+      {
+        "path": "research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/aggregate_metrics.csv",
+        "kind": "trailing whitespace.",
+        "count": 1681
+      },
+      {
+        "path": "research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/fit_ledger.csv",
+        "kind": "trailing whitespace.",
+        "count": 57
+      },
+      {
+        "path": "research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/heldout_paired_contrasts.csv",
+        "kind": "trailing whitespace.",
+        "count": 65
+      },
+      {
+        "path": "research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/heldout_per_seed.csv",
+        "kind": "trailing whitespace.",
+        "count": 321
+      },
+      {
+        "path": "research/cell_biomimetic_20261221/temporal_resolution_study/calibration_followup_v1/evidence_v1/heldout_summary.csv",
+        "kind": "trailing whitespace.",
+        "count": 41
+      },
+      {
+        "path": "research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/ALL_RESULTS_ZH.md",
+        "kind": "new blank line at EOF.",
+        "count": 1
+      },
+      {
+        "path": "research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/aggregate_metrics.csv",
+        "kind": "trailing whitespace.",
+        "count": 865
+      },
+      {
+        "path": "research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/paired_contrasts.csv",
+        "kind": "trailing whitespace.",
+        "count": 769
+      },
+      {
+        "path": "research/cell_biomimetic_20261221/temporal_resolution_study/evidence_v1/quantization_drift.csv",
+        "kind": "trailing whitespace.",
+        "count": 865
+      },
+      {
+        "path": "research/cell_biomimetic_20261221/temporal_resolution_study/figures/PLOTTED_POINTS.csv",
+        "kind": "trailing whitespace.",
+        "count": 33
+      },
+      {
+        "path": "research/cell_biomimetic_20261221/temporal_resolution_study/figures/temporal_generalization_and_first_cue.svg",
+        "kind": "trailing whitespace.",
+        "count": 257
+      },
+      {
+        "path": "research/cell_biomimetic_20261221/temporal_resolution_study/native_probe_execution_v1/evidence_v1/ELF_METADATA.txt",
+        "kind": "trailing whitespace.",
+        "count": 2
+      }
+    ],
+    "explanation": "Original frozen CSV CRLF, generated SVG/text whitespace and terminal blank lines are preserved byte-for-byte; the unfiltered whitespace check is not reported as passing. No gate or allowlist was changed."
+  },
+  "payload_worktree_clean": true,
+  "changed_paths": 137,
+  "diff_stat": "137 files changed, 28193 insertions(+), 3 deletions(-)",
+  "new_commits": [
+    "990c90d06b46b559a9c51d3d3317bdb73811eacc",
+    "4ab461ec00f7e02eda3e0fd82a574ddd668983bb",
+    "c18385f3189d5702f4a8de42d5696dd33f2be5d2",
+    "3880fdaa49d4cb0ed02a78b87971fcafd922122a",
+    "a73450284a70585acc43574b8d78990b53d45d06",
+    "f59d297773b3f31628e6bb26b87b20e9d7258e55",
+    "6c72251349ca0ad9cddd9ac1e802e294a689beb6",
+    "be8e0ef8762ba958592d1acc3e0057ed67586962",
+    "d09c10cd3b9ab001d7a2f03bdefc177034058547"
+  ]
+}
