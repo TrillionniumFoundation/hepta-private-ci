@@ -1,0 +1,7 @@
+# F57 修复协作的有限只读上下文（零新增覆盖）
+
+已向作者T指出：仅让staging容器根没有scope.json，并不能保证memories公共list/search隐藏它。list.rs 40–55枚举非hidden目录；search.rs 107–123递归非hidden目录，它们不要求scope.json。path.rs 45–55的既有is_hidden_entry按名称以点开头判断。因此正常临时容器应保留明确的dot前缀，且rollback失败时保留唯一旧副本；这一隐藏结论只针对已读的memories backend枚举，不扩成所有shell/model工具都不可见。
+
+原件：list f5b1acabcbc13e47dc725b8b84f26aa560570be1；search 2a539aa7dc96950aa2ec18a9330302285c9efec6；path 9766d2b64c350383371d6ec180bbc847388c7170，正常全文fetch。B58 prune.rs原blob8a32a18c11f56af1155970536e70daf6d9734978只处理顶层普通markdown，不递归清理这些备份目录。
+
+这不是对最终F57修复源码的独立peer通过，最终候选尚待另行有限审阅。没有网络/故障/攻击复现，没有更改源件或资格规则。全部上下文已读事实计零本批新增路径。

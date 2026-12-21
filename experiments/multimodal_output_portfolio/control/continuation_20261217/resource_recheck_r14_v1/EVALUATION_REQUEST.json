@@ -1,0 +1,60 @@
+{
+  "schema": "ROOT-NDU-R14-normal-cloud-readiness-requests-v1",
+  "normal_live_wrapper": [
+    {
+      "path": "/home/qian-qi/.local/bin/hepta-compute",
+      "bytes": 468,
+      "sha256": "0bef35e8979494b225d2524eb262d3768e8377b33eea10d20bce80c996eedefe"
+    },
+    {
+      "path": "/home/qian-qi/.config/hepta-colab/release-map.json",
+      "bytes": 19465,
+      "sha256": "f21a77fe04f205897b59ae18de266b5b238c51f8d33f80b89990f7673801dce2"
+    }
+  ],
+  "live_release": "v14-colab-private-inputs-process-v1",
+  "normal_control": "private-inputs-phase-chunks-stage-abi-v2",
+  "requests": [
+    {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "evaluate",
+        "--provider",
+        "colab",
+        "--account",
+        "qiqian",
+        "--accelerator",
+        "T4",
+        "--timeout",
+        "120",
+        "--json"
+      ],
+      "idempotency_key": "ndu-R14-live-resource-evaluate-colab-v1",
+      "timeout_seconds": 150,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 100,
+      "nice": 15
+    },
+    {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "evaluate",
+        "--provider",
+        "kaggle",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "120",
+        "--json"
+      ],
+      "idempotency_key": "ndu-R14-live-resource-evaluate-kaggle-v1",
+      "timeout_seconds": 150,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 100,
+      "nice": 15
+    }
+  ],
+  "scope": "Normal evaluate only; no plan, allocation, execute, old-job replay, credential read or policy/profile change. Availability results do not establish payload or scientific equivalence."
+}

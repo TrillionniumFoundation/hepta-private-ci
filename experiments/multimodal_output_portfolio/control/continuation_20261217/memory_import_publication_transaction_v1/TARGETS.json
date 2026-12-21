@@ -1,0 +1,98 @@
+{
+  "schema": "f57-resource-publication-targets-v1",
+  "author": "torch_finalize_v3",
+  "base_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "base_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "local_exact": false,
+  "targets": [
+    {
+      "path": "codex-rs/external-agent-migration/src/memory_import.rs",
+      "bytes": 16970,
+      "sha256": "c46e3b256ca8acc003b6b42fb8e1058865dcbe146ff8cbad5f413066fc800ca3",
+      "git_blob": "afd68dfba04029cb401ffebfa4790b088782c257",
+      "lines": 424,
+      "normal_create_fullfetch": true,
+      "preimage": {
+        "bytes": 15517,
+        "sha256": "654bef8268e78b65e9e2623652cab334bd4af7f4500ecdce13f3495a78741638",
+        "git_blob": "08f48b792f2f7137e04edd572906dd718c752dee"
+      },
+      "action": "modify_exact_preimage"
+    },
+    {
+      "path": "codex-rs/external-agent-migration/src/memory_import_sync.rs",
+      "bytes": 8650,
+      "sha256": "d415f362943e64a85de1e54459671938c97887dce9bc9f6eb40c07c3839b1b9e",
+      "git_blob": "8fffd515f04776de0afe035fbc870915b302e6a3",
+      "lines": 268,
+      "normal_create_fullfetch": true,
+      "preimage": null,
+      "action": "create_only"
+    },
+    {
+      "path": "codex-rs/external-agent-migration/src/memory_import_sync_tests.rs",
+      "bytes": 16410,
+      "sha256": "54fb36034145a724f65444da0cd9fe1386bd6cf437c2e05b03ba123d66742363",
+      "git_blob": "1e5329fb4708ab4adb6569bf09f4a4a3c2992e4f",
+      "lines": 459,
+      "normal_create_fullfetch": true,
+      "preimage": null,
+      "action": "create_only"
+    },
+    {
+      "path": "codex-rs/external-agent-migration/Cargo.toml",
+      "bytes": 1329,
+      "sha256": "c3879f35e4ddc655e076989358647e2e79ae309b61c5ed05cc134c54dac9821b",
+      "git_blob": "681bf4352f8778b396b56d5f690c082dd7b08721",
+      "lines": 43,
+      "normal_create_fullfetch": true,
+      "preimage": {
+        "bytes": 1329,
+        "sha256": "46f2f49b9f4cf6f4e84383769684a54799d126795f7ff210ce3e6c2690e3ff22",
+        "git_blob": "98151f4ffee2025195c3865c16c1c399e1c48e58"
+      },
+      "action": "modify_exact_preimage"
+    }
+  ],
+  "unchanged_original_tests": {
+    "path": "codex-rs/external-agent-migration/src/memory_import_tests.rs",
+    "bytes": 15381,
+    "sha256": "7182f40a0c8b90bbe9aa95e693be8c5b45e5237d791daaa81344dd212589e3a0",
+    "git_blob": "9bf57f3ae1161ffeae9718afbd0009ccb5bd2f09"
+  },
+  "patches": [
+    {
+      "name": "PATCH.patch",
+      "bytes": 34957,
+      "sha256": "26f55d45988177bdfcd20d4a6fd97bdc4fc151fcd5bb193c1e6c17d913f29788",
+      "git_blob": "72aceadcb05e352926f61fe3644c6aa6afde264f",
+      "hunks": 10,
+      "added": 817,
+      "deleted": 46,
+      "normal_create_fullfetch": true
+    },
+    {
+      "name": "PRODUCTION.patch",
+      "bytes": 17660,
+      "sha256": "fcabea8db11054c89e210864738d3834d75a2620e285415fc2d91f21b5b9db80",
+      "git_blob": "f98427b490d80f2abbd1567d2ce6ccaff817a7ee",
+      "hunks": 8,
+      "added": 354,
+      "deleted": 46,
+      "normal_create_fullfetch": true
+    },
+    {
+      "name": "REGRESSIONS.patch",
+      "bytes": 17544,
+      "sha256": "d72619380c1413185832501bebcd1e77b8d589db6ac7bc8b4de2af3ce4ceb8e9",
+      "git_blob": "3bea458f0e3bf2fc87e02e357bf6023819715f96",
+      "hunks": 2,
+      "added": 463,
+      "deleted": 0,
+      "normal_create_fullfetch": true
+    }
+  ],
+  "application_rule": "Apply the combined patch once OR production then regressions, never both. Verify final four complete byte identities before formatting. Use a fresh ROOT-selected isolated checkout; no assumed transfer of repository-wide coverage to another HEAD.",
+  "new_files_must_be_absent": true,
+  "actual_execution_count": 0
+}

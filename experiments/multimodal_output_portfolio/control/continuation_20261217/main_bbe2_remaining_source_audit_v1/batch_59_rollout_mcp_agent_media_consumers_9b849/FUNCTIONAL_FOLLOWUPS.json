@@ -1,0 +1,132 @@
+{
+  "schema": "b59-ordinary-static-followups-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "candidate_source_changes": 0,
+  "project_execution": false,
+  "findings": [
+    {
+      "id": "F59-02",
+      "status": "confirmed static error-versus-absence loss; no runtime incident reproduced",
+      "title_zh": "reconcile读取错误被合并为不存在，随后upsert可能改写未知选定rollout",
+      "primary": {
+        "path": "codex-rs/rollout/src/state_db.rs",
+        "git_blob": "321096849e99c94a3d7c72d304fefb217f26b7b2",
+        "ranges": [
+          [
+            543,
+            600
+          ],
+          [
+            603,
+            673
+          ]
+        ]
+      },
+      "support": {
+        "path": "codex-rs/state/src/runtime/threads.rs",
+        "git_blob": "4ed89c1e84c79fae6c10d0a1cd095d6d995fdc53",
+        "ranges": [
+          [
+            8,
+            62
+          ],
+          [
+            595,
+            599
+          ],
+          [
+            874,
+            1012
+          ]
+        ],
+        "new_coverage_credit": 0
+      },
+      "minimal_design": "Return with existing diagnostic on get_thread Err; only Ok(None) may seed; keep Some selected path/title/memory behavior and original upsert error handling. This alone does not make the read-modify-write transaction atomic.",
+      "ordinary_regression": "Private typed read-result/repair action seam verifies Err yields zero mutation; existing current/alternate immutable rollout and missing-row normal fixtures remain. No public test API or fault/attack reproduction.",
+      "execution": false
+    },
+    {
+      "id": "F59-03",
+      "status": "confirmed static missing callback completion for JSON-RPC error; no network reproduction",
+      "title_zh": "客户端JSON-RPC error未完成已发出的elicitation callback",
+      "primary": {
+        "path": "codex-rs/mcp-server/src/message_processor.rs",
+        "git_blob": "35243556cb1d909e170846821071ad2e1c2ea788",
+        "ranges": [
+          [
+            224,
+            258
+          ]
+        ]
+      },
+      "support": [
+        {
+          "path": "codex-rs/mcp-server/src/outgoing_message.rs",
+          "git_blob": "8e8a2c683cb9bc2f5042456eb7bbb58306226222",
+          "ranges": [
+            [
+              42,
+              80
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/mcp-server/src/exec_approval.rs",
+          "git_blob": "529631536363d4e5c19e3ea6f5f9d393fc8285a1",
+          "ranges": [
+            [
+              110,
+              145
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/mcp-server/src/patch_approval.rs",
+          "git_blob": "9cc18159088fa91d28db25eed36931f00162829b",
+          "ranges": [
+            [
+              101,
+              140
+            ]
+          ]
+        }
+      ],
+      "minimal_design": "Route matching error ID to the existing pending callback, remove exactly once, preserve typed error and stop its waiter; failed enqueue likewise must release callback. Preserve existing explicit approval decisions; negative completion must not authorize work. Align exec transport-error termination with existing patch denied behavior only after ordinary lifecycle review.",
+      "ordinary_regression": "In-memory channel/request fixture: normal response, matching ordinary RPC error, unrelated ID, duplicate terminal, closed outbound channel; assert callback removed and no positive approval emitted. No real commands or network.",
+      "execution": false
+    }
+  ],
+  "resolved_or_bounded": [
+    {
+      "id": "F59-01",
+      "status": "withdrawn as new defect after original tests read",
+      "evidence": "codex-rs/rollout/src/tests.rs:1540-1677 expressly fixes timestamp-only filesystem fallback skipping same-second remaining entries",
+      "action": "Preserve original compatibility. Future lossless cursor would be a separate versioned API decision."
+    },
+    {
+      "topic": "ordinal canonical decoder",
+      "status": "follow-up required; no runtime failure claim",
+      "evidence": "rollout/lib.rs documents canonical float fallback; ordinal.rs uses generic flattened RolloutLine in reverse scanner",
+      "action": "Read history payload and existing decoder consumers in B60; normal numeric JSON/cold-resume regression only."
+    },
+    {
+      "topic": "compressed search semantic difference",
+      "status": "static divergence; intended API semantics not yet established",
+      "evidence": "plain raw JSON substring versus compressed valid conversation-text snippets",
+      "action": "Trace UI actual search consumer and normal same-rollout compressed/uncompressed expectation; no blanket bug claim."
+    },
+    {
+      "topic": "MCP cancellation/multiple steered requests",
+      "status": "ownership contract incomplete; not reproduced",
+      "evidence": "reply Steered retains same turn with separate next_event loops; cancellation unregisters route but worker has no saved cancellation ownership",
+      "action": "Define one event-stream owner and normal cancellation/final fanout before proposing change."
+    },
+    {
+      "topic": "AgentControl spawn after-delivery responsibility",
+      "status": "local committed owner and subsequent await observed; complete caller cleanup contract pending",
+      "evidence": "spawn.rs704-774 commit/notify/persist/initial submit",
+      "action": "Do not assume F49 different entry closes this path; preserve parent/owner boundaries in later normal regression."
+    }
+  ]
+}

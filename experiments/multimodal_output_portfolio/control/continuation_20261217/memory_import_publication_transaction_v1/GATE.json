@@ -1,0 +1,136 @@
+{
+  "schema": "f57-resource-publication-root-gate-v1",
+  "status": "STATIC_CANDIDATE_NOT_EXECUTED",
+  "author_dispatch": false,
+  "root_only_execution": true,
+  "base_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "targets": {
+    "bytes": 3655,
+    "sha256": "c02662876ce50c488ca939cc0551cf039280901fa066f373a6244030149a00c9",
+    "git_blob": "464c1d51086c79404e35f1058985fa83e5d78614"
+  },
+  "applicable_instructions": {
+    "path": "AGENTS.md",
+    "bytes": 22519,
+    "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+    "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "scope": "only applicable ancestor found in complete fixed root/codex-rs/package/src directory inventories"
+  },
+  "command_source": {
+    "path": "justfile",
+    "bytes": 7838,
+    "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+    "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+  },
+  "prepare": {
+    "isolated_checkout_required": true,
+    "verify_actual_preimages_and_new_path_absence": true,
+    "apply_choice": [
+      "PATCH.patch",
+      "PRODUCTION.patch then REGRESSIONS.patch"
+    ],
+    "hash_all_four_complete_postimages": true,
+    "record_before_worktree_status": true,
+    "do_not_touch_other_root_worktrees": true
+  },
+  "commands": [
+    {
+      "ordinal": 1,
+      "argv": [
+        "just",
+        "bazel-lock-update"
+      ],
+      "cwd": "REPO_ROOT",
+      "required": true,
+      "reason": "tempfile moves from dev-dependency to normal dependency; normal Cargo.lock already resolves it, but MODULE.bazel.lock must be refreshed by the repository command"
+    },
+    {
+      "ordinal": 2,
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "REPO_ROOT/codex-rs",
+      "required": true
+    },
+    {
+      "ordinal": 3,
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-external-agent-migration"
+      ],
+      "cwd": "REPO_ROOT/codex-rs",
+      "required": true
+    },
+    {
+      "ordinal": 4,
+      "argv": [
+        "just",
+        "clippy",
+        "-p",
+        "codex-external-agent-migration"
+      ],
+      "cwd": "REPO_ROOT/codex-rs",
+      "required": true
+    },
+    {
+      "ordinal": 5,
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-external-agent-migration"
+      ],
+      "cwd": "REPO_ROOT/codex-rs",
+      "required": true
+    }
+  ],
+  "settings": {
+    "test_runner": "existing scripts/run-nextest.py via just test",
+    "profile": "local inherited from justfile",
+    "test_scope": "entire changed crate; no case-name filter",
+    "preserve_existing_threads_timeouts_retries_skip_filters": true,
+    "no_direct_cargo_test": true,
+    "no_all_features": true,
+    "no_new_platform_exclusions": true,
+    "one_gate_attempt_requires_new_explicit_root_request": true
+  },
+  "fixtures": {
+    "new_test_declarations": 11,
+    "new_private_filesystem_scenarios": 12,
+    "unchanged_memory_import_tests": 8,
+    "minimum_memory_import_module_test_declarations": 19,
+    "crate_total_not_predeclared": true,
+    "temp_roots": "one independently owned TempDir per case; the combined cleanup case creates two independent TempDirs sequentially",
+    "normal_operations": "only small local writes, directory entries, renames and removals inside owned temporary roots",
+    "no_network_process_database_model_or_permission_changes": true,
+    "no_sleeps_or_unbounded_polling": true,
+    "operation_limits": "fixed fixture tables and 2-row cleanup loop; each supplied path tree contains only the explicit source/target/staging files, no traversal of user workspace"
+  },
+  "post_gate": {
+    "capture_complete_stdout_stderr_exit_and_test_inventory": true,
+    "record_each_command_exit_and_modified_path_set": true,
+    "source_changes_allowed_only_after_root_review_of_full_actual_diff": true,
+    "original_test_source_must_remain_identical": true,
+    "cargo_lock_rule": "No authored Cargo.lock update; preserve actual baseline and reject unrelated changes. If a standard tool changes it, preserve full actual postimage and require ROOT review rather than silently accepting.",
+    "module_lock_rule": "Pin actual MODULE.bazel.lock before required refresh; save complete after image and exact diff if changed. Do not predeclare no change or success. Only actual dependency update may enter after ROOT review.",
+    "fmt_fix_rule": "Preserve frozen candidate identities; capture formatted/fixed source postimages and complete differences independently before attributing tests to them.",
+    "acceptance": "All required commands complete normally; original and new tests are present with their real statuses; no skipped-case or test-count success inferred from source alone."
+  },
+  "resource_binding": {
+    "dispatchable": false,
+    "actual_checkout_path": null,
+    "actual_process_contract": null,
+    "reason": "ROOT binds the current bounded build/test carrier and disk resources. This static package does not invent measured CPU/wall/RSS or launch any command."
+  },
+  "execution_claims": {
+    "rust_builds": 0,
+    "rust_tests": 0,
+    "filesystem_fixture_runs": 0,
+    "h_calls": 0,
+    "worktree_writes": 0,
+    "ref_writes": 0
+  }
+}

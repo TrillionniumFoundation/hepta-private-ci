@@ -1,0 +1,945 @@
+diff --git a/codex-rs/external-agent-migration/Cargo.toml b/codex-rs/external-agent-migration/Cargo.toml
+--- a/codex-rs/external-agent-migration/Cargo.toml
++++ b/codex-rs/external-agent-migration/Cargo.toml
+@@ -32,6 +32,7 @@
+ serde_json = { workspace = true }
+ codex-utils-yaml = { workspace = true }
+ sha2 = { workspace = true }
++tempfile = { workspace = true }
+ toml = { workspace = true }
+ tokio = { workspace = true, features = ["rt", "sync"] }
+ tracing = { workspace = true }
+@@ -39,5 +40,4 @@
+ [dev-dependencies]
+ codex-app-server-protocol = { workspace = true }
+ pretty_assertions = { workspace = true }
+-tempfile = { workspace = true }
+ tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+diff --git a/codex-rs/external-agent-migration/src/memory_import.rs b/codex-rs/external-agent-migration/src/memory_import.rs
+--- a/codex-rs/external-agent-migration/src/memory_import.rs
++++ b/codex-rs/external-agent-migration/src/memory_import.rs
+@@ -9,6 +9,9 @@
+ use std::path::Path;
+ use std::path::PathBuf;
+ 
++#[path = "memory_import_sync.rs"]
++mod resource_sync;
++
+ const EXTENSION_NAME: &str = "external_agent_import";
+ const PROJECT_SCOPE_FILE: &str = "scope.json";
+ const EXTENSION_INSTRUCTIONS: &str = r#"# Imported external-agent memory
+@@ -123,26 +126,47 @@
+     memory_files: &[ExternalMemoryFile],
+     selected_memory: &BTreeSet<&str>,
+ ) -> io::Result<MemoryImportOutcome> {
++    copy_resources_with_operations(
++        codex_home,
++        memory_files,
++        selected_memory,
++        &mut resource_sync::FileOperations,
++    )
++}
++
++fn copy_resources_with_operations(
++    codex_home: &Path,
++    memory_files: &[ExternalMemoryFile],
++    selected_memory: &BTreeSet<&str>,
++    operations: &mut impl resource_sync::Operations,
++) -> io::Result<MemoryImportOutcome> {
+     let files_by_project = group_memory_files(memory_files);
+     let mut workspace_changed = false;
+     let mut synchronized_projects = Vec::new();
+     let mut failures = Vec::new();
+     for &project_key in selected_memory {
++        let sync_result = (|| {
++            match files_by_project.get(project_key) {
++                Some(project_files) => {
++                    if let Some(project_cwd) = project_cwd(project_files) {
++                        replace_project_resources(
++                            codex_home,
++                            project_key,
++                            project_cwd,
++                            project_files,
++                            operations,
++                        )
++                    } else if project_has_unscoped_target(codex_home, project_key)? {
++                        remove_project_resources(codex_home, project_key, operations)
++                    } else {
++                        Err(invalid_data_error(format!(
++                            "selected memory project has no reliable cwd: {project_key}"
++                        )).into())
++                    }
+-        let sync_result = match files_by_project.get(project_key) {
+-            Some(project_files) => {
+-                if let Some(project_cwd) = project_cwd(project_files) {
+-                    replace_project_resources(codex_home, project_key, project_cwd, project_files)
+-                        .map(|()| true)
+-                } else if project_has_unscoped_target(codex_home, project_key)? {
+-                    remove_project_resources(codex_home, project_key)
+-                } else {
+-                    Err(invalid_data_error(format!(
+-                        "selected memory project has no reliable cwd: {project_key}"
+-                    )))
+                 }
++                None => remove_project_resources(codex_home, project_key, operations),
+             }
++        })();
+-            None => remove_project_resources(codex_home, project_key),
+-        };
+         match sync_result {
+             Ok(true) => {
+                 synchronized_projects.push(project_key.to_string());
+@@ -152,17 +176,30 @@
+                 project_key: project_key.to_string(),
+                 message: format!("selected memory was not found: {project_key}"),
+             }),
++            Err(err) => {
++                workspace_changed |= err.workspace_changed;
++                if err.target_synchronized {
++                    synchronized_projects.push(project_key.to_string());
++                }
++                failures.push(MemoryImportFailure {
++                    project_key: project_key.to_string(),
++                    message: format!("failed to synchronize selected memory {project_key}: {err}"),
++                });
++            }
+-            Err(err) => failures.push(MemoryImportFailure {
+-                project_key: project_key.to_string(),
+-                message: format!("failed to synchronize selected memory {project_key}: {err}"),
+-            }),
+         }
+     }
++    if let Some(project_key) = synchronized_projects.first() {
+-    if !synchronized_projects.is_empty() {
+         let instructions_path = extension_root(codex_home).join("instructions.md");
+         if fs::read_to_string(&instructions_path).ok().as_deref() != Some(EXTENSION_INSTRUCTIONS) {
++            match operations.write(&instructions_path, EXTENSION_INSTRUCTIONS.as_bytes()) {
++                Ok(()) => workspace_changed = true,
++                Err(err) => failures.push(MemoryImportFailure {
++                    project_key: project_key.clone(),
++                    message: format!(
++                        "failed to update memory instructions after synchronizing {project_key}: {err}"
++                    ),
++                }),
++            }
+-            fs::write(instructions_path, EXTENSION_INSTRUCTIONS)?;
+-            workspace_changed = true;
+         }
+     }
+     Ok(MemoryImportOutcome {
+@@ -283,7 +320,8 @@
+     project_key: &str,
+     project_cwd: &Path,
+     memory_files: &[&ExternalMemoryFile],
++    operations: &mut impl resource_sync::Operations,
++) -> Result<bool, resource_sync::SyncFailure> {
+-) -> io::Result<()> {
+     let source_files = memory_files
+         .iter()
+         .map(|memory_file| {
+@@ -292,34 +330,36 @@
+         })
+         .collect::<io::Result<Vec<_>>>()?;
+     let scope_content = project_scope_content(project_cwd)?;
+-
+-    remove_project_resources(codex_home, project_key)?;
+     let target_root = resources_root(codex_home).join(project_key);
++    resource_sync::replace(
++        &target_root,
++        |prepared, operations| {
++            fs::create_dir(prepared)?;
++            operations.write(&prepared.join(PROJECT_SCOPE_FILE), &scope_content)?;
++            for (relative_path, content) in source_files {
++                let target_path = prepared.join(relative_path);
++                let target_parent = target_path.parent().ok_or_else(|| {
++                    invalid_data_error(format!(
++                        "memory target path has no parent: {}",
++                        target_path.display()
++                    ))
++                })?;
++                fs::create_dir_all(target_parent)?;
++                operations.write(&target_path, &content)?;
++            }
++            Ok(())
++        },
++        operations,
++    )
+-    fs::create_dir_all(&target_root)?;
+-    fs::write(target_root.join(PROJECT_SCOPE_FILE), scope_content)?;
+-    for (relative_path, content) in source_files {
+-        let target_path = target_root.join(relative_path);
+-        let target_parent = target_path.parent().ok_or_else(|| {
+-            invalid_data_error(format!(
+-                "memory target path has no parent: {}",
+-                target_path.display()
+-            ))
+-        })?;
+-        fs::create_dir_all(target_parent)?;
+-        fs::write(target_path, content)?;
+-    }
+-    Ok(())
+ }
+ 
++fn remove_project_resources(
++    codex_home: &Path,
++    project_key: &str,
++    operations: &mut impl resource_sync::Operations,
++) -> Result<bool, resource_sync::SyncFailure> {
+-fn remove_project_resources(codex_home: &Path, project_key: &str) -> io::Result<bool> {
+     let target_root = resources_root(codex_home).join(project_key);
++    resource_sync::remove(&target_root, operations)
+-    match fs::symlink_metadata(&target_root) {
+-        Ok(metadata) if metadata.file_type().is_dir() => fs::remove_dir_all(&target_root)?,
+-        Ok(_) => fs::remove_file(&target_root)?,
+-        Err(err) if err.kind() == io::ErrorKind::NotFound => return Ok(false),
+-        Err(err) => return Err(err),
+-    }
+-    Ok(true)
+ }
+ 
+ fn collect_relative_paths(
+@@ -378,3 +418,7 @@
+ #[cfg(test)]
+ #[path = "memory_import_tests.rs"]
+ mod tests;
++
++#[cfg(test)]
++#[path = "memory_import_sync_tests.rs"]
++mod sync_tests;
+diff --git a/codex-rs/external-agent-migration/src/memory_import_sync.rs b/codex-rs/external-agent-migration/src/memory_import_sync.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/external-agent-migration/src/memory_import_sync.rs
+@@ -0,0 +1,268 @@
++//! Owns same-parent staging, publication, and rollback for imported memory.
++
++use std::fmt;
++use std::fs;
++use std::io;
++use std::path::Path;
++use tempfile::TempDir;
++
++/// File operations used by the publication transaction.
++///
++/// Implementations operate only on the supplied target or this transaction's
++/// owned staging paths. The normal implementation delegates to the filesystem;
++/// private filesystem fixtures can return a specific ordinary I/O failure.
++pub(super) trait Operations {
++    fn write(&mut self, path: &Path, contents: &[u8]) -> io::Result<()> {
++        fs::write(path, contents)
++    }
++
++    fn rename(&mut self, from: &Path, to: &Path) -> io::Result<()> {
++        fs::rename(from, to)
++    }
++
++    fn remove_owned(&mut self, path: &Path) -> io::Result<()> {
++        fs::remove_dir_all(path)
++    }
++}
++
++pub(super) struct FileOperations;
++
++impl Operations for FileOperations {}
++
++#[derive(Debug)]
++pub(super) struct SyncFailure {
++    pub(super) error: io::Error,
++    pub(super) workspace_changed: bool,
++    pub(super) target_synchronized: bool,
++    details: Vec<String>,
++}
++
++impl From<io::Error> for SyncFailure {
++    fn from(error: io::Error) -> Self {
++        Self {
++            error,
++            workspace_changed: false,
++            target_synchronized: false,
++            details: Vec::new(),
++        }
++    }
++}
++
++impl fmt::Display for SyncFailure {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(formatter, "{}", self.error)?;
++        for detail in &self.details {
++            write!(formatter, "; {detail}")?;
++        }
++        Ok(())
++    }
++}
++
++impl std::error::Error for SyncFailure {
++    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
++        Some(&self.error)
++    }
++}
++
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum TargetState {
++    Unchanged,
++    Changed,
++    Synchronized,
++}
++
++fn exists(path: &Path) -> io::Result<bool> {
++    match fs::symlink_metadata(path) {
++        Ok(_) => Ok(true),
++        Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(false),
++        Err(error) => Err(error),
++    }
++}
++
++fn staging_directory(target: &Path) -> io::Result<TempDir> {
++    let parent = target.parent().ok_or_else(|| {
++        io::Error::new(
++            io::ErrorKind::InvalidInput,
++            format!("memory target has no parent: {}", target.display()),
++        )
++    })?;
++    fs::create_dir_all(parent)?;
++    tempfile::Builder::new()
++        .prefix(".memory-import-")
++        .tempdir_in(parent)
++}
++
++fn finish(
++    staging: TempDir,
++    operation: io::Result<()>,
++    target_state: TargetState,
++    operations: &mut impl Operations,
++) -> Result<bool, SyncFailure> {
++    let staging_path = staging.keep();
++    let cleanup = operations.remove_owned(&staging_path);
++    let workspace_changed = target_state != TargetState::Unchanged;
++    let target_synchronized = target_state == TargetState::Synchronized;
++    match (operation, cleanup) {
++        (Ok(()), Ok(())) => Ok(target_synchronized),
++        (Err(error), Ok(())) => Err(SyncFailure {
++            error,
++            workspace_changed,
++            target_synchronized,
++            details: Vec::new(),
++        }),
++        (operation, Err(cleanup_error)) => {
++            let detail = format!(
++                "staging cleanup failed at {}: {cleanup_error}",
++                staging_path.display(),
++            );
++            Err(SyncFailure {
++                error: operation.err().unwrap_or(cleanup_error),
++                // Partial staging or previous resources may still remain.
++                workspace_changed: true,
++                target_synchronized,
++                details: vec![detail],
++            })
++        }
++    }
++}
++
++fn retain_failed(
++    staging: TempDir,
++    error: io::Error,
++    detail: String,
++) -> SyncFailure {
++    let retained_path = staging.keep();
++    SyncFailure {
++        error,
++        workspace_changed: true,
++        target_synchronized: false,
++        details: vec![
++            detail,
++            format!("staging retained at {}", retained_path.display()),
++        ],
++    }
++}
++
++fn rollback(
++    staging: TempDir,
++    target: &Path,
++    previous: &Path,
++    error: io::Error,
++    operations: &mut impl Operations,
++) -> Result<bool, SyncFailure> {
++    let result = match exists(target) {
++        Ok(false) => operations.rename(previous, target),
++        Ok(true) => Err(io::Error::new(
++            io::ErrorKind::AlreadyExists,
++            format!("rollback target is occupied: {}", target.display()),
++        )),
++        Err(rollback_error) => Err(rollback_error),
++    };
++    match result {
++        Ok(()) => finish(staging, Err(error), TargetState::Unchanged, operations),
++        Err(rollback_error) => Err(retain_failed(
++            staging,
++            error,
++            format!(
++                "rollback failed: {rollback_error}; recovery paths are {} and {}",
++                target.display(),
++                previous.display(),
++            ),
++        )),
++    }
++}
++
++fn failed_previous_move(
++    staging: TempDir,
++    target: &Path,
++    previous: &Path,
++    error: io::Error,
++    operations: &mut impl Operations,
++) -> Result<bool, SyncFailure> {
++    // Do not delete a saved target merely because a move reported an error.
++    match exists(previous) {
++        Ok(true) => rollback(staging, target, previous, error, operations),
++        Ok(false) => match exists(target) {
++            Ok(true) => finish(staging, Err(error), TargetState::Unchanged, operations),
++            Ok(false) => Err(retain_failed(
++                staging,
++                error,
++                format!("both recovery paths are absent: {} and {}", target.display(), previous.display()),
++            )),
++            Err(inspect_error) => Err(retain_failed(
++                staging,
++                error,
++                format!("could not inspect target {}: {inspect_error}", target.display()),
++            )),
++        },
++        Err(inspect_error) => Err(retain_failed(
++            staging,
++            error,
++            format!("could not inspect previous target {}: {inspect_error}", previous.display()),
++        )),
++    }
++}
++
++/// Prepares a complete replacement before moving the old target.
++///
++/// The two renames are not a cross-platform atomic directory transaction. A
++/// failed publication restores the previous target when that path is absent.
++/// If restoration fails, its only saved copy is kept at the reported path.
++pub(super) fn replace<O: Operations>(
++    target: &Path,
++    prepare: impl FnOnce(&Path, &mut O) -> io::Result<()>,
++    operations: &mut O,
++) -> Result<bool, SyncFailure> {
++    let mut staging = staging_directory(target)?;
++    let prepared = staging.path().join("prepared");
++    let previous = staging.path().join("previous");
++    if let Err(error) = prepare(&prepared, operations) {
++        return finish(staging, Err(error), TargetState::Unchanged, operations);
++    }
++    let had_previous = match exists(target) {
++        Ok(value) => value,
++        Err(error) => {
++            return finish(staging, Err(error), TargetState::Unchanged, operations);
++        }
++    };
++
++    // From this point an unwind must never recursively delete the saved target.
++    // All handled paths explicitly clean up or retain this owned directory.
++    staging.disable_cleanup(true);
++    if had_previous
++        && let Err(error) = operations.rename(target, &previous)
++    {
++        return failed_previous_move(staging, target, &previous, error, operations);
++    }
++    if let Err(error) = operations.rename(&prepared, target) {
++        if had_previous {
++            return rollback(staging, target, &previous, error, operations);
++        }
++        let target_state = match exists(target) {
++            Ok(false) => TargetState::Unchanged,
++            Ok(true) | Err(_) => TargetState::Changed,
++        };
++        return finish(staging, Err(error), target_state, operations);
++    }
++    finish(staging, Ok(()), TargetState::Synchronized, operations)
++}
++
++/// Removes a selected target from the published namespace before cleanup.
++///
++/// A cleanup error still reports a synchronized removal and a changed
++/// workspace. Remaining owned cleanup data is not silently retried.
++pub(super) fn remove(
++    target: &Path,
++    operations: &mut impl Operations,
++) -> Result<bool, SyncFailure> {
++    if !exists(target)? {
++        return Ok(false);
++    }
++    let mut staging = staging_directory(target)?;
++    let previous = staging.path().join("previous");
++    staging.disable_cleanup(true);
++    if let Err(error) = operations.rename(target, &previous) {
++        return failed_previous_move(staging, target, &previous, error, operations);
++    }
++    finish(staging, Ok(()), TargetState::Synchronized, operations)
++}
+diff --git a/codex-rs/external-agent-migration/src/memory_import_sync_tests.rs b/codex-rs/external-agent-migration/src/memory_import_sync_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/external-agent-migration/src/memory_import_sync_tests.rs
+@@ -0,0 +1,459 @@
++use super::*;
++use pretty_assertions::assert_eq;
++use std::collections::VecDeque;
++use tempfile::TempDir;
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++enum Step {
++    WriteResource,
++    MovePrevious,
++    Publish,
++    Rollback,
++    Cleanup,
++    Instructions,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++enum Fault {
++    Before(Step),
++    AfterMovePrevious,
++}
++
++#[derive(Default)]
++struct FixtureOperations {
++    faults: VecDeque<Fault>,
++    moves: Vec<(PathBuf, PathBuf)>,
++    cleanup_paths: Vec<PathBuf>,
++}
++
++impl FixtureOperations {
++    fn with_faults(faults: impl IntoIterator<Item = Fault>) -> Self {
++        Self {
++            faults: faults.into_iter().collect(),
++            ..Self::default()
++        }
++    }
++
++    fn fails_before(&mut self, step: Step) -> bool {
++        if self.faults.front() == Some(&Fault::Before(step)) {
++            self.faults.pop_front();
++            true
++        } else {
++            false
++        }
++    }
++
++    fn error(step: Step) -> io::Error {
++        io::Error::other(format!("fixture {step:?} failure"))
++    }
++}
++
++impl resource_sync::Operations for FixtureOperations {
++    fn write(&mut self, path: &Path, contents: &[u8]) -> io::Result<()> {
++        let step = if path.file_name().is_some_and(|name| name == "instructions.md") {
++            Some(Step::Instructions)
++        } else if path.file_name().is_some_and(|name| name == "MEMORY.md") {
++            Some(Step::WriteResource)
++        } else {
++            None
++        };
++        if let Some(step) = step
++            && self.fails_before(step)
++        {
++            fs::write(path, b"partial write")?;
++            return Err(Self::error(step));
++        }
++        fs::write(path, contents)
++    }
++
++    fn rename(&mut self, from: &Path, to: &Path) -> io::Result<()> {
++        self.moves.push((from.to_path_buf(), to.to_path_buf()));
++        let step = if to.file_name().is_some_and(|name| name == "previous") {
++            Step::MovePrevious
++        } else if from.file_name().is_some_and(|name| name == "previous") {
++            Step::Rollback
++        } else {
++            Step::Publish
++        };
++        if self.fails_before(step) {
++            return Err(Self::error(step));
++        }
++        fs::rename(from, to)?;
++        if step == Step::MovePrevious
++            && self.faults.front() == Some(&Fault::AfterMovePrevious)
++        {
++            self.faults.pop_front();
++            return Err(Self::error(step));
++        }
++        Ok(())
++    }
++
++    fn remove_owned(&mut self, path: &Path) -> io::Result<()> {
++        self.cleanup_paths.push(path.to_path_buf());
++        if self.fails_before(Step::Cleanup) {
++            return Err(Self::error(Step::Cleanup));
++        }
++        fs::remove_dir_all(path)
++    }
++}
++
++struct Fixture {
++    root: TempDir,
++    codex_home: PathBuf,
++    files: Vec<ExternalMemoryFile>,
++}
++
++impl Fixture {
++    fn new() -> io::Result<Self> {
++        let root = TempDir::new()?;
++        let codex_home = root.path().join(".codex");
++        let mut fixture = Self {
++            root,
++            codex_home,
++            files: Vec::new(),
++        };
++        fixture.add_source("project-a")?;
++        let target = fixture.target("project-a");
++        fs::create_dir_all(target.join("notes"))?;
++        fs::write(target.join(PROJECT_SCOPE_FILE), b"{\"cwd\":\"old-scope\"}")?;
++        fs::write(target.join("MEMORY.md"), b"old main")?;
++        fs::write(target.join("notes/old-only.md"), b"old detail")?;
++        fs::write(
++            extension_root(&fixture.codex_home).join("instructions.md"),
++            EXTENSION_INSTRUCTIONS,
++        )?;
++        Ok(fixture)
++    }
++
++    fn add_source(&mut self, project_key: &str) -> io::Result<()> {
++        let cwd = self.root.path().join(format!("cwd-{project_key}"));
++        let source = self.root.path().join("source").join(project_key);
++        fs::create_dir_all(&cwd)?;
++        fs::create_dir_all(source.join("notes"))?;
++        for (relative, contents) in [
++            ("MEMORY.md", b"new main".as_slice()),
++            ("notes/new-only.md", b"new detail".as_slice()),
++        ] {
++            let source_path = source.join(relative);
++            fs::write(&source_path, contents)?;
++            self.files.push(ExternalMemoryFile {
++                project_key: project_key.to_string(),
++                project_cwd: Some(cwd.clone()),
++                source_path,
++                relative_path: PathBuf::from(relative),
++            });
++        }
++        Ok(())
++    }
++
++    fn target(&self, key: &str) -> PathBuf {
++        resources_root(&self.codex_home).join(key)
++    }
++
++    fn run(
++        &self,
++        selected: &[&str],
++        operations: &mut FixtureOperations,
++    ) -> io::Result<MemoryImportOutcome> {
++        copy_resources_with_operations(
++            &self.codex_home,
++            &self.files,
++            &selected.iter().copied().collect(),
++            operations,
++        )
++    }
++
++    fn staging_paths(&self) -> io::Result<Vec<PathBuf>> {
++        let mut paths = fs::read_dir(resources_root(&self.codex_home))?
++            .map(|entry| entry.map(|entry| entry.path()))
++            .collect::<io::Result<Vec<_>>>()?;
++        paths.retain(|path| {
++            path.file_name()
++                .is_some_and(|name| name.to_string_lossy().starts_with(".memory-import-"))
++        });
++        paths.sort();
++        Ok(paths)
++    }
++
++    fn expected_new_tree(&self, key: &str) -> io::Result<Option<BTreeMap<PathBuf, Vec<u8>>>> {
++        Ok(Some(BTreeMap::from([
++            (PathBuf::from("MEMORY.md"), b"new main".to_vec()),
++            (PathBuf::from("notes/new-only.md"), b"new detail".to_vec()),
++            (
++                PathBuf::from(PROJECT_SCOPE_FILE),
++                serde_json::to_vec(&serde_json::json!({
++                    "cwd": self.root.path().join(format!("cwd-{key}")),
++                })).map_err(io::Error::other)?,
++            ),
++        ])))
++    }
++}
++
++fn tree(path: &Path) -> io::Result<Option<BTreeMap<PathBuf, Vec<u8>>>> {
++    let metadata = match fs::symlink_metadata(path) {
++        Ok(metadata) => metadata,
++        Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(None),
++        Err(error) => return Err(error),
++    };
++    if !metadata.is_dir() {
++        return Ok(Some(BTreeMap::from([(PathBuf::new(), fs::read(path)?)])));
++    }
++    fn collect(
++        root: &Path,
++        directory: &Path,
++        files: &mut BTreeMap<PathBuf, Vec<u8>>,
++    ) -> io::Result<()> {
++        for entry in fs::read_dir(directory)? {
++            let entry = entry?;
++            let path = entry.path();
++            if entry.file_type()?.is_dir() {
++                collect(root, &path, files)?;
++            } else {
++                files.insert(
++                    path.strip_prefix(root).map_err(io::Error::other)?.to_path_buf(),
++                    fs::read(&path)?,
++                );
++            }
++        }
++        Ok(())
++    }
++    let mut files = BTreeMap::new();
++    collect(path, path, &mut files)?;
++    Ok(Some(files))
++}
++
++enum Workspace {
++    Unchanged,
++    Changed,
++}
++
++fn failed_result(
++    synchronized: &[&str],
++    project_key: &str,
++    message: impl Into<String>,
++    workspace: Workspace,
++) -> MemoryImportOutcome {
++    MemoryImportOutcome {
++        synchronized_projects: synchronized.iter().map(|key| (*key).to_string()).collect(),
++        failures: vec![MemoryImportFailure {
++            project_key: project_key.to_string(),
++            message: message.into(),
++        }],
++        workspace_changed: matches!(workspace, Workspace::Changed),
++    }
++}
++
++fn failed_outcome(step: Step) -> MemoryImportOutcome {
++    failed_result(
++        &[],
++        "project-a",
++        format!("failed to synchronize selected memory project-a: fixture {step:?} failure"),
++        Workspace::Unchanged,
++    )
++}
++
++fn assert_unchanged_after_fault(fault: Fault, primary_step: Step) -> io::Result<()> {
++    let fixture = Fixture::new()?;
++    let old = tree(&fixture.target("project-a"))?;
++    let mut operations = FixtureOperations::with_faults([fault]);
++    let outcome = fixture.run(&["project-a"], &mut operations)?;
++    assert_eq!(outcome, failed_outcome(primary_step));
++    assert_eq!(tree(&fixture.target("project-a"))?, old);
++    assert_eq!(fixture.staging_paths()?, Vec::<PathBuf>::new());
++    assert_eq!(operations.cleanup_paths.len(), 1);
++    assert_eq!(operations.faults, VecDeque::new());
++    Ok(())
++}
++
++#[test]
++fn partial_staging_write_preserves_old_project_and_removes_owned_staging() -> io::Result<()> {
++    assert_unchanged_after_fault(Fault::Before(Step::WriteResource), Step::WriteResource)
++}
++
++#[test]
++fn failed_move_preserves_old_project_and_removes_owned_staging() -> io::Result<()> {
++    assert_unchanged_after_fault(Fault::Before(Step::MovePrevious), Step::MovePrevious)
++}
++
++#[test]
++fn late_move_error_restores_the_actual_saved_project_before_cleanup() -> io::Result<()> {
++    assert_unchanged_after_fault(Fault::AfterMovePrevious, Step::MovePrevious)
++}
++
++#[test]
++fn failed_publication_rolls_back_all_old_resource_and_scope_bytes() -> io::Result<()> {
++    assert_unchanged_after_fault(Fault::Before(Step::Publish), Step::Publish)
++}
++
++#[test]
++fn failed_rollback_retains_the_only_old_copy_and_reports_changed() -> io::Result<()> {
++    let fixture = Fixture::new()?;
++    let old = tree(&fixture.target("project-a"))?;
++    let mut operations = FixtureOperations::with_faults([
++        Fault::Before(Step::Publish),
++        Fault::Before(Step::Rollback),
++    ]);
++    let outcome = fixture.run(&["project-a"], &mut operations)?;
++    let paths = fixture.staging_paths()?;
++    assert_eq!(paths.len(), 1);
++    let previous = paths[0].join("previous");
++    assert_eq!(
++        outcome,
++        failed_result(&[], "project-a", format!(
++            "failed to synchronize selected memory project-a: fixture Publish failure; rollback failed: fixture Rollback failure; recovery paths are {} and {}; staging retained at {}",
++            fixture.target("project-a").display(), previous.display(), paths[0].display(),
++        ), Workspace::Changed)
++    );
++    assert_eq!(tree(&fixture.target("project-a"))?, None);
++    assert_eq!(tree(&previous)?, old);
++    assert_eq!(owned_project_keys(&fixture.codex_home)?, BTreeSet::new());
++    assert_eq!(operations.cleanup_paths, Vec::<PathBuf>::new());
++    assert_eq!(operations.faults, VecDeque::new());
++    Ok(())
++}
++
++#[test]
++fn first_publication_failure_leaves_no_partial_project() -> io::Result<()> {
++    let mut fixture = Fixture::new()?;
++    fixture.add_source("project-b")?;
++    let mut operations = FixtureOperations::with_faults([Fault::Before(Step::Publish)]);
++    let outcome = fixture.run(&["project-b"], &mut operations)?;
++    assert_eq!(
++        outcome,
++        failed_result(&[], "project-b",
++            "failed to synchronize selected memory project-b: fixture Publish failure",
++            Workspace::Unchanged)
++    );
++    assert_eq!(tree(&fixture.target("project-b"))?, None);
++    assert_eq!(fixture.staging_paths()?, Vec::<PathBuf>::new());
++    assert_eq!(operations.cleanup_paths.len(), 1);
++    assert_eq!(operations.faults, VecDeque::new());
++    Ok(())
++}
++
++#[test]
++fn cleanup_failure_preserves_the_completed_publication_or_removal() -> io::Result<()> {
++    for removing in [false, true] {
++        let mut fixture = Fixture::new()?;
++        let old = tree(&fixture.target("project-a"))?;
++        if removing {
++            fixture.files.clear();
++        }
++        let mut operations = FixtureOperations::with_faults([Fault::Before(Step::Cleanup)]);
++        let outcome = fixture.run(&["project-a"], &mut operations)?;
++        let paths = fixture.staging_paths()?;
++        assert_eq!(paths.len(), 1);
++        assert_eq!(
++            outcome,
++            failed_result(&["project-a"], "project-a", format!(
++                "failed to synchronize selected memory project-a: fixture Cleanup failure; staging cleanup failed at {}: fixture Cleanup failure",
++                paths[0].display(),
++            ), Workspace::Changed)
++        );
++        let expected = if removing { None } else { fixture.expected_new_tree("project-a")? };
++        assert_eq!(tree(&fixture.target("project-a"))?, expected);
++        assert_eq!(tree(&paths[0].join("previous"))?, old);
++        assert_eq!(
++            owned_project_keys(&fixture.codex_home)?,
++            if removing { BTreeSet::new() } else { BTreeSet::from(["project-a".to_string()]) }
++        );
++        assert_eq!(operations.cleanup_paths, paths);
++        assert_eq!(operations.faults, VecDeque::new());
++    }
++    Ok(())
++}
++
++#[test]
++fn one_project_failure_preserves_another_projects_success() -> io::Result<()> {
++    let mut fixture = Fixture::new()?;
++    fixture.add_source("project-b")?;
++    let old = tree(&fixture.target("project-a"))?;
++    let mut operations = FixtureOperations::with_faults([Fault::Before(Step::WriteResource)]);
++    let outcome = fixture.run(&["project-a", "project-b"], &mut operations)?;
++    assert_eq!(
++        outcome,
++        MemoryImportOutcome {
++            synchronized_projects: vec!["project-b".to_string()],
++            failures: failed_outcome(Step::WriteResource).failures,
++            workspace_changed: true,
++        }
++    );
++    assert_eq!(tree(&fixture.target("project-a"))?, old);
++    assert_eq!(tree(&fixture.target("project-b"))?, fixture.expected_new_tree("project-b")?);
++    assert_eq!(fixture.staging_paths()?, Vec::<PathBuf>::new());
++    assert_eq!(operations.faults, VecDeque::new());
++    Ok(())
++}
++
++#[test]
++fn instructions_error_does_not_discard_published_projects_or_changed_flag() -> io::Result<()> {
++    let mut fixture = Fixture::new()?;
++    fixture.add_source("project-b")?;
++    let instructions = extension_root(&fixture.codex_home).join("instructions.md");
++    fs::write(&instructions, b"old generated instructions")?;
++    let mut operations = FixtureOperations::with_faults([Fault::Before(Step::Instructions)]);
++    let outcome = fixture.run(&["project-a", "project-b"], &mut operations)?;
++    assert_eq!(
++        outcome,
++        failed_result(&["project-a", "project-b"], "project-a",
++            "failed to update memory instructions after synchronizing project-a: fixture Instructions failure",
++            Workspace::Changed)
++    );
++    assert_eq!(tree(&fixture.target("project-a"))?, fixture.expected_new_tree("project-a")?);
++    assert_eq!(tree(&fixture.target("project-b"))?, fixture.expected_new_tree("project-b")?);
++    // The existing instructions write remains a write, not a new atomic API.
++    assert_eq!(fs::read(instructions)?, b"partial write");
++    assert_eq!(fixture.staging_paths()?, Vec::<PathBuf>::new());
++    assert_eq!(operations.faults, VecDeque::new());
++    Ok(())
++}
++
++#[test]
++fn existing_plain_file_is_moved_before_publishing_the_project_directory() -> io::Result<()> {
++    let fixture = Fixture::new()?;
++    let target = fixture.target("project-a");
++    fs::remove_dir_all(&target)?;
++    fs::write(&target, b"previous unscoped file")?;
++    let mut operations = FixtureOperations::default();
++    let outcome = fixture.run(&["project-a"], &mut operations)?;
++    assert_eq!(
++        outcome,
++        MemoryImportOutcome {
++            synchronized_projects: vec!["project-a".to_string()],
++            failures: Vec::new(),
++            workspace_changed: true,
++        }
++    );
++    assert_eq!(tree(&target)?, fixture.expected_new_tree("project-a")?);
++    assert_eq!(fixture.staging_paths()?, Vec::<PathBuf>::new());
++    assert_eq!(operations.moves.len(), 2);
++    Ok(())
++}
++
++#[test]
++fn failed_staging_cleanup_is_reported_without_touching_the_old_project() -> io::Result<()> {
++    let fixture = Fixture::new()?;
++    let old = tree(&fixture.target("project-a"))?;
++    let mut operations = FixtureOperations::with_faults([
++        Fault::Before(Step::WriteResource),
++        Fault::Before(Step::Cleanup),
++    ]);
++    let outcome = fixture.run(&["project-a"], &mut operations)?;
++    let paths = fixture.staging_paths()?;
++    assert_eq!(paths.len(), 1);
++    assert_eq!(
++        outcome,
++        failed_result(&[], "project-a", format!(
++            "failed to synchronize selected memory project-a: fixture WriteResource failure; staging cleanup failed at {}: fixture Cleanup failure",
++            paths[0].display(),
++        ), Workspace::Changed)
++    );
++    assert_eq!(tree(&fixture.target("project-a"))?, old);
++    assert_eq!(
++        owned_project_keys(&fixture.codex_home)?,
++        BTreeSet::from(["project-a".to_string()])
++    );
++    assert_eq!(operations.cleanup_paths, paths);
++    assert_eq!(operations.faults, VecDeque::new());
++    Ok(())
++}

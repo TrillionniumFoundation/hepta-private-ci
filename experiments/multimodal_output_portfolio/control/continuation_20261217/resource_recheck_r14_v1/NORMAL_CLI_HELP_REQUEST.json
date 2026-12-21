@@ -1,0 +1,32 @@
+{
+  "schema": "ROOT-NDU-R14-normal-cloud-binding-help-v1",
+  "requests": [
+    {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "evaluate",
+        "--help"
+      ],
+      "timeout_seconds": 30,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "nice": 15,
+      "idempotency_key": "ndu-R14-normal-compute-evaluate-help-v1"
+    },
+    {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "plan",
+        "--help"
+      ],
+      "timeout_seconds": 30,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "nice": 15,
+      "idempotency_key": "ndu-R14-normal-compute-plan-help-v1"
+    }
+  ],
+  "reason": "Observed existing-runtime binding requirement; inspect supported ordinary CLI fields without modifying/binding any runtime."
+}

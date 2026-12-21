@@ -1,0 +1,282 @@
+{
+  "schema": "hepta-next-fixed-scope-batch59-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "status": "prepared fifty unread paths; no semantic credit",
+  "previous_paths_formally_root_accepted": 2793,
+  "previous_paths_after_batch58_candidate": 2893,
+  "formal_predecessor_receipt": "1fa00f696440efd9fd3213f2895e30412d746ba2",
+  "file_count": 50,
+  "total_bytes": 566184,
+  "priorities": [
+    "Trace text-memory read/citation and rollout persistence consumers after B58 text-memory writer.",
+    "Review actual MCP turn lifecycle and native thread spawning, keeping policy/owner/UNKNOWN boundaries.",
+    "Distinguish model inference transport and durable event data from numerical theta checkpoints or multimodal training."
+  ],
+  "files": [
+    {
+      "path": "codex-rs/memories/read/src/citations.rs",
+      "bytes": 2520,
+      "git_blob": "ca32b6e6dc7918d030ecef83d3de7e491515479a"
+    },
+    {
+      "path": "codex-rs/memories/read/src/citations_tests.rs",
+      "bytes": 2196,
+      "git_blob": "1513c8d11edae407e1810cd5b40926079f7b7e0f"
+    },
+    {
+      "path": "codex-rs/memories/read/src/lib.rs",
+      "bytes": 449,
+      "git_blob": "4965dfd2b66927767c3f8d970cd894014e441384"
+    },
+    {
+      "path": "codex-rs/memories/read/src/metrics.rs",
+      "bytes": 64,
+      "git_blob": "1e3645104e0bd2e233d0bae10d21a39c39cf0906"
+    },
+    {
+      "path": "codex-rs/memories/read/src/usage.rs",
+      "bytes": 1932,
+      "git_blob": "cb9503efca4e2b768074f929da93454fcab27705"
+    },
+    {
+      "path": "codex-rs/rollout/src/compression.rs",
+      "bytes": 39477,
+      "git_blob": "64d1745495e08c6c3507130080164ab422a227b8"
+    },
+    {
+      "path": "codex-rs/rollout/src/compression_tests.rs",
+      "bytes": 28129,
+      "git_blob": "00cba45b42fb04ee162ba0ab42d9fbdb3294e60b"
+    },
+    {
+      "path": "codex-rs/rollout/src/config.rs",
+      "bytes": 2330,
+      "git_blob": "59d2b6453b2c3f0cece46a36411ec226f98159a9"
+    },
+    {
+      "path": "codex-rs/rollout/src/lib.rs",
+      "bytes": 5216,
+      "git_blob": "9f38cd569af6a1bc0cd1e0475df882a900caa13b"
+    },
+    {
+      "path": "codex-rs/rollout/src/list.rs",
+      "bytes": 54679,
+      "git_blob": "f31fb25fafdfd9e7c7529fecf99da8941dc23345"
+    },
+    {
+      "path": "codex-rs/rollout/src/maintenance.rs",
+      "bytes": 1501,
+      "git_blob": "35b792874096835b65097850a774eae2d6edd1c9"
+    },
+    {
+      "path": "codex-rs/rollout/src/ordinal.rs",
+      "bytes": 4276,
+      "git_blob": "3f002aec8a64bbc47d470c6bca77ed6068e31100"
+    },
+    {
+      "path": "codex-rs/rollout/src/reverse_jsonl_scanner.rs",
+      "bytes": 5456,
+      "git_blob": "70919a7e61c3f76154003f5b4ec3d9c5aa6ad913"
+    },
+    {
+      "path": "codex-rs/rollout/src/reverse_jsonl_scanner_tests.rs",
+      "bytes": 4932,
+      "git_blob": "044fd68e7c55064cffee1669e42deaa511ca5861"
+    },
+    {
+      "path": "codex-rs/rollout/src/rollout_file_name.rs",
+      "bytes": 2621,
+      "git_blob": "61ad43cdef23e62a23838993b4ba875555827bfe"
+    },
+    {
+      "path": "codex-rs/rollout/src/rollout_file_name_tests.rs",
+      "bytes": 1096,
+      "git_blob": "9a62a16fd31838f9357df0e5a96728af7fc6b748"
+    },
+    {
+      "path": "codex-rs/rollout/src/rollout_reference_index.rs",
+      "bytes": 6080,
+      "git_blob": "1e94bd03df03d0273eef7a3eee55701deed100f0"
+    },
+    {
+      "path": "codex-rs/rollout/src/rollout_reference_index_tests.rs",
+      "bytes": 6321,
+      "git_blob": "1c4a57cd851fa6d1d71cd2e7f191ca94930b19ed"
+    },
+    {
+      "path": "codex-rs/rollout/src/search.rs",
+      "bytes": 11309,
+      "git_blob": "fb086a79f9ae91d017e1741b7d393a14127415bd"
+    },
+    {
+      "path": "codex-rs/rollout/src/session_index.rs",
+      "bytes": 9885,
+      "git_blob": "ecfcf44796bd86b21598fa970f5ff3d59b1b9a8e"
+    },
+    {
+      "path": "codex-rs/rollout/src/session_index_tests.rs",
+      "bytes": 14597,
+      "git_blob": "419701e5371cc525b206b6a35df5d23d31ca3ae6"
+    },
+    {
+      "path": "codex-rs/rollout/src/sqlite_metrics.rs",
+      "bytes": 1171,
+      "git_blob": "7601e797291def15faca52ba15dcbe79a9b1cbfe"
+    },
+    {
+      "path": "codex-rs/rollout/src/state_db.rs",
+      "bytes": 24770,
+      "git_blob": "321096849e99c94a3d7c72d304fefb217f26b7b2"
+    },
+    {
+      "path": "codex-rs/rollout/src/state_db_tests.rs",
+      "bytes": 11912,
+      "git_blob": "866b6aed5136f7e6f8ce65bce2a3c1460954efc9"
+    },
+    {
+      "path": "codex-rs/rollout/src/tests.rs",
+      "bytes": 59627,
+      "git_blob": "a4496eae8541861ce57fb9df11e4ade3a696b28a"
+    },
+    {
+      "path": "codex-rs/mcp-server/src/active_turn_registry.rs",
+      "bytes": 2855,
+      "git_blob": "74652810b472bf7d7d4c268bc177dacd94057873"
+    },
+    {
+      "path": "codex-rs/mcp-server/src/active_turn_registry_tests.rs",
+      "bytes": 2438,
+      "git_blob": "55c7ffe3df31775a599c18eb0a33910d189fe55c"
+    },
+    {
+      "path": "codex-rs/mcp-server/src/codex_tool_config.rs",
+      "bytes": 15317,
+      "git_blob": "b9c8aa850551f091708191498a4cb4b443edd7d9"
+    },
+    {
+      "path": "codex-rs/mcp-server/src/codex_tool_runner.rs",
+      "bytes": 17136,
+      "git_blob": "e8c04b96ab58aa64359f0f89e7be2714db0d0087"
+    },
+    {
+      "path": "codex-rs/mcp-server/src/exec_approval.rs",
+      "bytes": 4799,
+      "git_blob": "529631536363d4e5c19e3ea6f5f9d393fc8285a1"
+    },
+    {
+      "path": "codex-rs/mcp-server/src/extension_event_sink.rs",
+      "bytes": 2869,
+      "git_blob": "7c802cd246dde22f4529d4d2edaa1ce49cdabca9"
+    },
+    {
+      "path": "codex-rs/mcp-server/src/extension_event_sink_tests.rs",
+      "bytes": 6330,
+      "git_blob": "806b573a6d0bf3700ffc928b3e706e06e65f52d5"
+    },
+    {
+      "path": "codex-rs/mcp-server/src/lib.rs",
+      "bytes": 9896,
+      "git_blob": "b972521ddcca345a50f7b476886c663e24759f5b"
+    },
+    {
+      "path": "codex-rs/mcp-server/src/main.rs",
+      "bytes": 455,
+      "git_blob": "350647441af326579ecc2cf8b125da69c3d058a9"
+    },
+    {
+      "path": "codex-rs/mcp-server/src/message_processor.rs",
+      "bytes": 23970,
+      "git_blob": "35243556cb1d909e170846821071ad2e1c2ea788"
+    },
+    {
+      "path": "codex-rs/mcp-server/src/outgoing_message.rs",
+      "bytes": 18992,
+      "git_blob": "8e8a2c683cb9bc2f5042456eb7bbb58306226222"
+    },
+    {
+      "path": "codex-rs/mcp-server/src/patch_approval.rs",
+      "bytes": 4402,
+      "git_blob": "9cc18159088fa91d28db25eed36931f00162829b"
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/all.rs",
+      "bytes": 153,
+      "git_blob": "fdf98aa9455bffb74f4dc11df6d237aa948248ef"
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/common/lib.rs",
+      "bytes": 542,
+      "git_blob": "503e75311897933a5ad25f2921008be242a7a634"
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/common/mcp_process.rs",
+      "bytes": 14602,
+      "git_blob": "f1ad725d24b04b5b54476c5c75078b3081c529ad"
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/common/mock_model_server.rs",
+      "bytes": 1373,
+      "git_blob": "7734ae12cd8c603272e37171c97e67ab2bfdce54"
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/common/responses.rs",
+      "bytes": 1866,
+      "git_blob": "099919a838193e867bec92391dd70a0772c5afd1"
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/suite/codex_tool.rs",
+      "bytes": 24120,
+      "git_blob": "42f799fb2134f5f133f15296811592fe7f78ade6"
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/suite/mod.rs",
+      "bytes": 16,
+      "git_blob": "6b50853b165b5e940a5514b0919bcb45fdb05acb"
+    },
+    {
+      "path": "codex-rs/core/src/agent/control/spawn.rs",
+      "bytes": 53544,
+      "git_blob": "b901073f6d1a3e7159bbe6a5b9ab9dd575b6b106"
+    },
+    {
+      "path": "codex-rs/core/src/event_mapping.rs",
+      "bytes": 9696,
+      "git_blob": "7682c219eb8ba0ce66b304a72ae6aca864915dcd"
+    },
+    {
+      "path": "codex-rs/core/src/rollout.rs",
+      "bytes": 1873,
+      "git_blob": "ca1dcdeb17e5aae098211cabe2b9dc8b3557cb46"
+    },
+    {
+      "path": "codex-rs/core/src/rollout_budget.rs",
+      "bytes": 4204,
+      "git_blob": "cb4b9f8bd404670cae5b18114e6b2b4043c81a59"
+    },
+    {
+      "path": "codex-rs/protocol/src/items.rs",
+      "bytes": 25937,
+      "git_blob": "feaf06387eb075152fb8e348bc4470ff717fd294"
+    },
+    {
+      "path": "codex-rs/thread-manager-sample/src/main.rs",
+      "bytes": 16253,
+      "git_blob": "123cf96340602db20fa9a8ef96bb056de7d2053c"
+    }
+  ],
+  "whole_file_semantic_credit_awarded": 0,
+  "execution_forbidden": [
+    "H",
+    "project",
+    "tests",
+    "science",
+    "native",
+    "AST",
+    "import",
+    "tree",
+    "commit",
+    "refs"
+  ],
+  "cryptanalysis_or_exploitation": "not authorized; ordinary correctness only"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "full-exact-line-delta.v1",
+  "old_lines": 36,
+  "new_lines": 36,
+  "hunk_count": 4,
+  "hunks": [
+    {
+      "old_start_line": 3,
+      "new_start_line": 3,
+      "removed": "root=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-cell-reserve-v1\")\n",
+      "added": "root=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v1\")\n"
+    },
+    {
+      "old_start_line": 10,
+      "new_start_line": 10,
+      "removed": "check(source,122983,\"cb40fbae7835b2b15504ccf4662a67eb9044dd22fee82a3248d52246cf955145\");cfg=json.loads(check(inputs,41507,\"de2c59b965950d29ce7fe2179ee3892d49b5759375622882a42678d0fdba0c3b\"))\nassert cfg[\"schema\"]==\"neural-media-full-theta-phase1-cell-reserve.v1\" and cfg[\"task_root\"]==str(root)\n",
+      "added": "check(source,122333,\"4684ca839f143193946876e1b6eb992f26b7f424f7e6d53d9c8dbf0a627712d5\");cfg=json.loads(check(inputs,37511,\"b5db209b803659d7c11a9b41446afb845fffbdfface5a48950c9c7e4b7770153\"))\nassert cfg[\"schema\"]==\"neural-media-full-theta-phase1-video-null-tail.v1\" and cfg[\"task_root\"]==str(root)\n"
+    },
+    {
+      "old_start_line": 32,
+      "new_start_line": 32,
+      "removed": "record={\"schema\":\"root-direct-H-cell-reserve-phaseI-bootstrap-v1\",\"input_sha256\":\"de2c59b965950d29ce7fe2179ee3892d49b5759375622882a42678d0fdba0c3b\",\"source_sha256\":\"cb40fbae7835b2b15504ccf4662a67eb9044dd22fee82a3248d52246cf955145\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[5],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"changes_only_own_new_H_unit\":True,\"H_supervisor_timeout_seconds\":255,\"systemd_RuntimeMaxSec_set\":False,\"new_contract_nonce\":\"891d994f3d59d511452acffccfbc3015\",\"prior_jobs_replayed\":False,\"scientific_child_processes_maximum\":1,\"scientific_parent_child_same_H_cgroup\":True,\"whole_unit_CPU_charged_by_science\":True,\"old_units_modified\":False}\n",
+      "added": "record={\"schema\":\"root-direct-H-video-null-tail-phaseI-bootstrap-v1\",\"input_sha256\":\"b5db209b803659d7c11a9b41446afb845fffbdfface5a48950c9c7e4b7770153\",\"source_sha256\":\"4684ca839f143193946876e1b6eb992f26b7f424f7e6d53d9c8dbf0a627712d5\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[5],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"changes_only_own_new_H_unit\":True,\"H_supervisor_timeout_seconds\":255,\"systemd_RuntimeMaxSec_set\":False,\"new_contract_nonce\":\"bd1b9a458ee559b6b6ecae86657c52b1\",\"prior_jobs_replayed\":False,\"scientific_child_processes_maximum\":1,\"scientific_parent_child_same_H_cgroup\":True,\"whole_unit_CPU_charged_by_science\":True,\"old_units_modified\":False}\n"
+    },
+    {
+      "old_start_line": 36,
+      "new_start_line": 36,
+      "removed": "os.execv(exe,[exe,\"-I\",\"-B\",\"-u\",str(source),\"--input\",str(inputs),\"--input-sha256\",\"de2c59b965950d29ce7fe2179ee3892d49b5759375622882a42678d0fdba0c3b\"])\n",
+      "added": "os.execv(exe,[exe,\"-I\",\"-B\",\"-u\",str(source),\"--input\",str(inputs),\"--input-sha256\",\"b5db209b803659d7c11a9b41446afb845fffbdfface5a48950c9c7e4b7770153\"])\n"
+    }
+  ],
+  "forward_full_bytes_equal": true,
+  "reverse_full_bytes_equal": true,
+  "metadata_only": true,
+  "no_AST_import_compile_or_science": true,
+  "before_git_blob": "e2eea497c52cf22916b4347b082a3b1e2b108a47",
+  "after_git_blob": "7d97264d824d3a89dfbd6143cb1c45b1635651e2",
+  "before_sha256": "982cdc315b3ac335af89fee1032c0b1120c86992cd98c1c859a42a3fa82e7b76",
+  "after_sha256": "8a87cf3a66f34c5bb861bef29981976b7ab542f44a1afbe0e959bb8203c576b1"
+}

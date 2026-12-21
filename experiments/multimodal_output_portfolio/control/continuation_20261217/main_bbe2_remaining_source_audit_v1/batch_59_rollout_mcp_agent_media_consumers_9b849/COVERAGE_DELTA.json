@@ -1,0 +1,909 @@
+{
+  "schema": "b59-fixed-source-coverage-delta-only-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "formal_predecessor_count": 2893,
+  "formal_predecessor_receipt": "2408895e76d058de5656ec974aa6308abc4fc6ff",
+  "formal_predecessor_delta": "9b8650a86cea649cdafa2b16b8f496278b765530",
+  "formal_predecessor_range_receipt": "db23eabecb72ba33146fb33bab3411b30bbae8d0",
+  "reconstruct_prior": {
+    "base_full_2693": "cd5ff621f0bd4cb14797d58089db2f7e9b7da199",
+    "ordered_accepted_delta_blobs": [
+      "5e9d78e39abda1c92b026682691fd6f9051a4acd",
+      "5196c2bee89957f94be1433f52efc0c7135c702e",
+      "9d7ce15274e4e278f38ce8497005ec111f82e98f",
+      "9b8650a86cea649cdafa2b16b8f496278b765530"
+    ],
+    "union_semantics": "append50 unique same-fixed-tree paths each; existing semantic records referenced rather than duplicated"
+  },
+  "new_source_manifest": "e6c3920cb150de702f51678ee6ac287bf77ee147",
+  "new_notes": "b2e19ce8616547393cc356152c370b26aaab375c",
+  "new_read_ledger": "7454e4191648c0b7eb79f76306fc8422f16743e3",
+  "new_read_receipt": "38e2ba5dff368f98f0269b7fb283d1915b20d2ac",
+  "new_files": [
+    {
+      "path": "codex-rs/memories/read/src/citations.rs",
+      "git_blob": "ca32b6e6dc7918d030ecef83d3de7e491515479a",
+      "bytes": 2520,
+      "sha256": "96549a57473f683a6c9d383a69bc30816ba177307dd2b01f6270eddfafa07156",
+      "lines": 85,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r001"
+      ]
+    },
+    {
+      "path": "codex-rs/memories/read/src/citations_tests.rs",
+      "git_blob": "1513c8d11edae407e1810cd5b40926079f7b7e0f",
+      "bytes": 2196,
+      "sha256": "99bff775ed93feffb9a4d59e13b4329619bd6fe420ca29b5d72208d0a01f31a2",
+      "lines": 71,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r002"
+      ]
+    },
+    {
+      "path": "codex-rs/memories/read/src/lib.rs",
+      "git_blob": "4965dfd2b66927767c3f8d970cd894014e441384",
+      "bytes": 449,
+      "sha256": "08d65a132bcf11f439bf251620dedafcefbea713cf9e8569cfe4abcf6f23956a",
+      "lines": 15,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r003"
+      ]
+    },
+    {
+      "path": "codex-rs/memories/read/src/metrics.rs",
+      "git_blob": "1e3645104e0bd2e233d0bae10d21a39c39cf0906",
+      "bytes": 64,
+      "sha256": "ba10b5a9e344ca973946f9e313f5d02d5b263210e574f339f85adc95abc443f3",
+      "lines": 1,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r004"
+      ]
+    },
+    {
+      "path": "codex-rs/memories/read/src/usage.rs",
+      "git_blob": "cb9503efca4e2b768074f929da93454fcab27705",
+      "bytes": 1932,
+      "sha256": "496738dac44d09f193c5cb47a3aa362d82d7e9a7c8d9c4e36d72d882cd70293f",
+      "lines": 60,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r005"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/compression.rs",
+      "git_blob": "64d1745495e08c6c3507130080164ab422a227b8",
+      "bytes": 39477,
+      "sha256": "acc9db683f3bdfe2128a7ee96a3e03b6b3abcd6db4b1a266c29c42cc7869c937",
+      "lines": 1102,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r006",
+        "b59r007",
+        "b59r008",
+        "b59r009",
+        "b59r010",
+        "b59r011",
+        "b59r012",
+        "b59r013",
+        "b59r014",
+        "b59r015"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/compression_tests.rs",
+      "git_blob": "00cba45b42fb04ee162ba0ab42d9fbdb3294e60b",
+      "bytes": 28129,
+      "sha256": "2512e80a254103d8b2a7fabe6d2457c4d50dc2666f6c95e6e80eb6d89d25d9ec",
+      "lines": 784,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r016",
+        "b59r017",
+        "b59r018",
+        "b59r019",
+        "b59r020",
+        "b59r021",
+        "b59r022"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/config.rs",
+      "git_blob": "59d2b6453b2c3f0cece46a36411ec226f98159a9",
+      "bytes": 2330,
+      "sha256": "be2ad1e4fa2c410c062df7616ca535843df4c90b1034b921433dcd60196336af",
+      "lines": 101,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r023"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/lib.rs",
+      "git_blob": "9f38cd569af6a1bc0cd1e0475df882a900caa13b",
+      "bytes": 5216,
+      "sha256": "aff84bc75344e076cf29c169acaa3377a12b2933ef3d4f0f9bcce30b2638b089",
+      "lines": 144,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r024",
+        "b59r025"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/list.rs",
+      "git_blob": "f31fb25fafdfd9e7c7529fecf99da8941dc23345",
+      "bytes": 54679,
+      "sha256": "687a46a9c2c00f17544ad558f46e67efa511c24a9967b231b432a70d25626f19",
+      "lines": 1632,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r026",
+        "b59r027",
+        "b59r028",
+        "b59r029",
+        "b59r030",
+        "b59r031",
+        "b59r032",
+        "b59r033",
+        "b59r034",
+        "b59r035",
+        "b59r036",
+        "b59r037",
+        "b59r038",
+        "b59r039"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/maintenance.rs",
+      "git_blob": "35b792874096835b65097850a774eae2d6edd1c9",
+      "bytes": 1501,
+      "sha256": "abdbd690732aaee671609fc0540c9e845a15116c0de183b0dd976d560f55c404",
+      "lines": 41,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r040"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/ordinal.rs",
+      "git_blob": "3f002aec8a64bbc47d470c6bca77ed6068e31100",
+      "bytes": 4276,
+      "sha256": "5301dcaaf2a22486a97ac9c31e8292b5b6d16b7858a154c66151b5149d3ab82f",
+      "lines": 132,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r041",
+        "b59r042"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/reverse_jsonl_scanner.rs",
+      "git_blob": "70919a7e61c3f76154003f5b4ec3d9c5aa6ad913",
+      "bytes": 5456,
+      "sha256": "3c5f425981590def6cdd8bd46ada040133d8989a6e09762ca89622f92dc20bd3",
+      "lines": 151,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r043",
+        "b59r044"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/reverse_jsonl_scanner_tests.rs",
+      "git_blob": "044fd68e7c55064cffee1669e42deaa511ca5861",
+      "bytes": 4932,
+      "sha256": "4552c73ad5ad11bbd243f9f922447202dd669317eecfc56323b57e8620c3f8cd",
+      "lines": 168,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r045",
+        "b59r046"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/rollout_file_name.rs",
+      "git_blob": "61ad43cdef23e62a23838993b4ba875555827bfe",
+      "bytes": 2621,
+      "sha256": "c3ef4b386fcbb28f8b8a9235e685ece9f9c4bc42931ba1e84d38d11826f19112",
+      "lines": 87,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r047"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/rollout_file_name_tests.rs",
+      "git_blob": "9a62a16fd31838f9357df0e5a96728af7fc6b748",
+      "bytes": 1096,
+      "sha256": "980f12195d56c148efda391fada9383d4491ce2961c169e6e3100953622f0868",
+      "lines": 29,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r048"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/rollout_reference_index.rs",
+      "git_blob": "1e94bd03df03d0273eef7a3eee55701deed100f0",
+      "bytes": 6080,
+      "sha256": "0b2ec02dc6f475cfca877f2d4c07e9cd8cb15f5e19afae7944899fcccedf5b95",
+      "lines": 187,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r049",
+        "b59r050"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/rollout_reference_index_tests.rs",
+      "git_blob": "1c4a57cd851fa6d1d71cd2e7f191ca94930b19ed",
+      "bytes": 6321,
+      "sha256": "43386f33a60075446fdc1c32328c005f3c09bafa3f94f89c2168ea3441e29acd",
+      "lines": 196,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r051",
+        "b59r052"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/search.rs",
+      "git_blob": "fb086a79f9ae91d017e1741b7d393a14127415bd",
+      "bytes": 11309,
+      "sha256": "0ebb4432d3cebc7e4fa905165615c328f6a4111fc05b15ab08f3dc36cf1576ad",
+      "lines": 351,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r053",
+        "b59r054",
+        "b59r055"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/session_index.rs",
+      "git_blob": "ecfcf44796bd86b21598fa970f5ff3d59b1b9a8e",
+      "bytes": 9885,
+      "sha256": "a89138f2add77249ed7c6c48bfb7536052dd371277c1b3a28fe57df28b8c3239",
+      "lines": 300,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r056",
+        "b59r057",
+        "b59r058"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/session_index_tests.rs",
+      "git_blob": "419701e5371cc525b206b6a35df5d23d31ca3ae6",
+      "bytes": 14597,
+      "sha256": "96d9afcfc0c515a09f3bd456137452e30b5feb45b42b027b4ec3e35a71c34828",
+      "lines": 435,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r059",
+        "b59r060",
+        "b59r061",
+        "b59r062"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/sqlite_metrics.rs",
+      "git_blob": "7601e797291def15faca52ba15dcbe79a9b1cbfe",
+      "bytes": 1171,
+      "sha256": "841dfe55da698e3967359c157b28b4369f84341057d4165995427ad1a0936be6",
+      "lines": 40,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r063"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/state_db.rs",
+      "git_blob": "321096849e99c94a3d7c72d304fefb217f26b7b2",
+      "bytes": 24770,
+      "sha256": "0d98379fc9f538015912791de99e0982a5f8eef43be6ba87773375e842f3d76d",
+      "lines": 742,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r064",
+        "b59r065",
+        "b59r066",
+        "b59r067",
+        "b59r068",
+        "b59r069",
+        "b59r070"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/state_db_tests.rs",
+      "git_blob": "866b6aed5136f7e6f8ce65bce2a3c1460954efc9",
+      "bytes": 11912,
+      "sha256": "5f262aca783794c93f217b39034822604208fc0e13f0f4780aba5843dad64a4e",
+      "lines": 366,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r071",
+        "b59r072",
+        "b59r073",
+        "b59r074"
+      ]
+    },
+    {
+      "path": "codex-rs/rollout/src/tests.rs",
+      "git_blob": "a4496eae8541861ce57fb9df11e4ade3a696b28a",
+      "bytes": 59627,
+      "sha256": "b629f240458f98aee1567a3aa2a4fe64d88e478cb2689432edf8a8a746dcc17d",
+      "lines": 1860,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r075",
+        "b59r076",
+        "b59r077",
+        "b59r078",
+        "b59r079",
+        "b59r080",
+        "b59r081",
+        "b59r082",
+        "b59r083",
+        "b59r084",
+        "b59r085",
+        "b59r086",
+        "b59r087",
+        "b59r088",
+        "b59r089",
+        "b59r090"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/src/active_turn_registry.rs",
+      "git_blob": "74652810b472bf7d7d4c268bc177dacd94057873",
+      "bytes": 2855,
+      "sha256": "5b9a73f89c7929f8a12f4d74aeb06460a10c0fa0f54e6f08ec6f175c60175177",
+      "lines": 97,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r167"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/src/active_turn_registry_tests.rs",
+      "git_blob": "55c7ffe3df31775a599c18eb0a33910d189fe55c",
+      "bytes": 2438,
+      "sha256": "3e5f8c6e7fc0ddb5026289d0fcc4dbba0fe4268c21cf1edab05a913a5ccd2a20",
+      "lines": 70,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r168"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/src/codex_tool_config.rs",
+      "git_blob": "b9c8aa850551f091708191498a4cb4b443edd7d9",
+      "bytes": 15317,
+      "sha256": "bd88e7778e37af06fee3491421f100d9926c3ad701373eabd58d629279b5f670",
+      "lines": 432,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r169",
+        "b59r094",
+        "b59r095",
+        "b59r096"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/src/codex_tool_runner.rs",
+      "git_blob": "e8c04b96ab58aa64359f0f89e7be2714db0d0087",
+      "bytes": 17136,
+      "sha256": "80327d371bdf6f1648688ffa2f6e2c7fae68ba1835337f3e9bc7bba156fcebb7",
+      "lines": 421,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r097",
+        "b59r098",
+        "b59r099",
+        "b59r100"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/src/exec_approval.rs",
+      "git_blob": "529631536363d4e5c19e3ea6f5f9d393fc8285a1",
+      "bytes": 4799,
+      "sha256": "b51246f83113b63973fd5b2518f2bf297101642cc2a5d2bbdc6237caf908cdf8",
+      "lines": 145,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r101",
+        "b59r102"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/src/extension_event_sink.rs",
+      "git_blob": "7c802cd246dde22f4529d4d2edaa1ce49cdabca9",
+      "bytes": 2869,
+      "sha256": "0aabafca8649bf8e69dce69fe6bafa2e8a3ccc01d5ac724ca1cba030b66b9926",
+      "lines": 89,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r103"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/src/extension_event_sink_tests.rs",
+      "git_blob": "806b573a6d0bf3700ffc928b3e706e06e65f52d5",
+      "bytes": 6330,
+      "sha256": "b5c8c4474371e227095a361d2978db619cdbf06ac10f24203b513a1062ae58db",
+      "lines": 190,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r104",
+        "b59r105"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/src/lib.rs",
+      "git_blob": "b972521ddcca345a50f7b476886c663e24759f5b",
+      "bytes": 9896,
+      "sha256": "347891192d0a2e748a21d0225e25a36a3de7bc5f9105c609bae42b3c023dddab",
+      "lines": 275,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r106",
+        "b59r107",
+        "b59r108"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/src/main.rs",
+      "git_blob": "350647441af326579ecc2cf8b125da69c3d058a9",
+      "bytes": 455,
+      "sha256": "439b50c46af355efb5bb6eb145e7a8e7e01167603af8c74f35fb6c184892ab9a",
+      "lines": 18,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r109"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/src/message_processor.rs",
+      "git_blob": "35243556cb1d909e170846821071ad2e1c2ea788",
+      "bytes": 23970,
+      "sha256": "a65a3543ea4033c22d103e7a2fd9506d9da3caa879b279c82bf18ee5549293f0",
+      "lines": 614,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r110",
+        "b59r111",
+        "b59r112",
+        "b59r113",
+        "b59r114",
+        "b59r115"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/src/outgoing_message.rs",
+      "git_blob": "8e8a2c683cb9bc2f5042456eb7bbb58306226222",
+      "bytes": 18992,
+      "sha256": "4dca0bc047665b4d37b114605b7321af4d084c5a297d5fb6cda17fd8c6d65252",
+      "lines": 492,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r116",
+        "b59r117",
+        "b59r118",
+        "b59r119",
+        "b59r120"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/src/patch_approval.rs",
+      "git_blob": "9cc18159088fa91d28db25eed36931f00162829b",
+      "bytes": 4402,
+      "sha256": "646132fc3ac04697c0b1f22dfa9fb5ffd73fa9e808e17cb02a130fdc221f48b4",
+      "lines": 140,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r121",
+        "b59r122"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/all.rs",
+      "git_blob": "fdf98aa9455bffb74f4dc11df6d237aa948248ef",
+      "bytes": 153,
+      "sha256": "f484e46e22db99bab05787768d047b60251f6ba95e24387f75034c1dfa1980a3",
+      "lines": 5,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r123"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/common/lib.rs",
+      "git_blob": "503e75311897933a5ad25f2921008be242a7a634",
+      "bytes": 542,
+      "sha256": "d8a2258a8d36207144c8712ca89be505cea563c0dd33653e192199e29efc73ea",
+      "lines": 14,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r124"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/common/mcp_process.rs",
+      "git_blob": "f1ad725d24b04b5b54476c5c75078b3081c529ad",
+      "bytes": 14602,
+      "sha256": "e437b90dac12fda18291c79d326c7e1a41974d7b208d65bf17b1c600ba143fe9",
+      "lines": 398,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r125",
+        "b59r126",
+        "b59r127",
+        "b59r128"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/common/mock_model_server.rs",
+      "git_blob": "7734ae12cd8c603272e37171c97e67ab2bfdce54",
+      "bytes": 1373,
+      "sha256": "e08ea9aac06dc93abc44624f4a13590c69ff8d166dfba1f786aecf8a3e12b095",
+      "lines": 48,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r129"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/common/responses.rs",
+      "git_blob": "099919a838193e867bec92391dd70a0772c5afd1",
+      "bytes": 1866,
+      "sha256": "52425d8bf9e34da953854b830af0e6d8acf5254224d9b262fd37679b4f562a55",
+      "lines": 52,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r130"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/suite/codex_tool.rs",
+      "git_blob": "42f799fb2134f5f133f15296811592fe7f78ade6",
+      "bytes": 24120,
+      "sha256": "092e8a70c5dbcf6f2d99063c1ed046abdd824eaa2e5f16f2b8cc30af8e0d1f4a",
+      "lines": 685,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r131",
+        "b59r132",
+        "b59r133",
+        "b59r134",
+        "b59r135",
+        "b59r136"
+      ]
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/suite/mod.rs",
+      "git_blob": "6b50853b165b5e940a5514b0919bcb45fdb05acb",
+      "bytes": 16,
+      "sha256": "2471fec0b27c67892070bef36a37c2124d590cf676ebf6052bfb608e9b6e4a39",
+      "lines": 1,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r137"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/agent/control/spawn.rs",
+      "git_blob": "b901073f6d1a3e7159bbe6a5b9ab9dd575b6b106",
+      "bytes": 53544,
+      "sha256": "866185b265c2fb4bc4eec8a471a12fcc4febcf5a596aa442252ab44063bd6f9f",
+      "lines": 1264,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r138",
+        "b59r139",
+        "b59r140",
+        "b59r141",
+        "b59r142",
+        "b59r143",
+        "b59r144",
+        "b59r145",
+        "b59r146",
+        "b59r147",
+        "b59r148",
+        "b59r149"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/event_mapping.rs",
+      "git_blob": "7682c219eb8ba0ce66b304a72ae6aca864915dcd",
+      "bytes": 9696,
+      "sha256": "3bc11da93d715a9bb974d3b3cffbcea7d82c3930e2c45f515edecdeaaf0487d9",
+      "lines": 259,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r150",
+        "b59r151",
+        "b59r152"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/rollout.rs",
+      "git_blob": "ca1dcdeb17e5aae098211cabe2b9dc8b3557cb46",
+      "bytes": 1873,
+      "sha256": "1aa136709f80968ee68f4430efcffd6442a2837c34c7c7c78cc43bd83e738bf3",
+      "lines": 61,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r153"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/rollout_budget.rs",
+      "git_blob": "cb4b9f8bd404670cae5b18114e6b2b4043c81a59",
+      "bytes": 4204,
+      "sha256": "6a64a08e1a4db9ed21b81b5891719de08b13fbf34c45a7b74089811067e11963",
+      "lines": 127,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r154",
+        "b59r155"
+      ]
+    },
+    {
+      "path": "codex-rs/protocol/src/items.rs",
+      "git_blob": "feaf06387eb075152fb8e348bc4470ff717fd294",
+      "bytes": 25937,
+      "sha256": "8ccab0dcfc6cab58daab7c078c463aab3aa4579ff04b0a4b7c58e7822f13ce9b",
+      "lines": 799,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r156",
+        "b59r157",
+        "b59r158",
+        "b59r159",
+        "b59r160",
+        "b59r161",
+        "b59r162"
+      ]
+    },
+    {
+      "path": "codex-rs/thread-manager-sample/src/main.rs",
+      "git_blob": "123cf96340602db20fa9a8ef96bb056de7d2053c",
+      "bytes": 16253,
+      "sha256": "f6038e1061ecf30cc2e3aad83fabe2401ea35969846de71af2a5dac47806102a",
+      "lines": 419,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b59r163",
+        "b59r164",
+        "b59r165",
+        "b59r166"
+      ]
+    }
+  ],
+  "new_full_source_count": 50,
+  "new_full_source_bytes": 566184,
+  "new_full_source_lines": 16195,
+  "candidate_total": 2943,
+  "total_fixed_repository_paths": 12636,
+  "remaining_after_candidate": 9693,
+  "remaining_hepta_paths_after_candidate": 117,
+  "classification_pending": 217,
+  "ROOT_formally_accepted_at_delivery": 2893,
+  "new_fifty_ROOT_acceptance": false,
+  "DD25_coverage_transfer": false,
+  "current_main_coverage_transfer": false,
+  "whole_repository_audit_complete": false,
+  "project_tests_executed": 0,
+  "scientific_experiments": 0,
+  "H_calls": 0,
+  "ref_updated": false,
+  "local_exact": false
+}

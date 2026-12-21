@@ -1,14 +1,14 @@
 # NDU 多模态输出组合：研究、实现与实际验证状态
 
-## R13 当前结论
+## R14 当前结论
 
-**encoder → 受控生成初值 → 全局递归 NDU → 动态多输出资源分配，是可以严格定义并实现的研究路线。仓库已有四输出有限生成、真实媒体解码、递归价值、共享参数更新候选、完整冷重算和 HIA 局部原生算子；共同质量可行点与完整全模态模型训练仍未闭合。**
+**encoder → 受控生成初值 → 全局递归 NDU → 动态多输出资源分配，是可以严格定义并实现的研究路线。仓库已有四输出有限生成、真实媒体解码、递归价值、共享参数候选、完整冷重算和 HIA 局部原生算子；共同质量可行点与完整全模态模型训练仍未闭合。**
 
-本轮实际完成48次新质量VJP、2304个新Gram元素、1次LP、1个方向和原三个步长；全部真实生成、完整评价并独立冷重建。三个候选分别通过93/96、90/96、79/96，原H/S规则接受四分之一步作为下一Phase I参照，thetaF仍为空。ROOT另以原F32词与精确有理数完成14947项独立核验。三个完整checkpoint及layout已无损归档并保存正常Git分片。
+已完成的 R3 运行包含48次新质量VJP、2304个新Gram元素、1次LP、1个方向和原三个步长。三个真实候选为93/96、90/96、79/96，全部独立冷重建；原H/S规则接受quarter作为下一Phase I参照，thetaF仍为空。ROOT另完成14947项独立精确数据核验，三个完整checkpoint已无损归档。
 
-固定版本静态审计新增150路径，正式覆盖 **2843/12636**，剩余9793。MEM-1资源所有权修复通过原formatter和 **13/13** 生命周期回归，最终三份源码随本提交进入正常项目路径。F49原生构建V8已过完整前检，正在实际CLI构建；尚未声称原生回归全过。
+R14正式接收B58、B59共100个新路径，固定版本覆盖为 **2943/12636**，剩余9693。新视频null方向的46件完整源码/输入包已冻结，40件已在独立目录完成原字节准入，科学运行与完整冷验仍待执行。F57内存资源导入修复已有四份候选源码及独立peer，实际工程门待执行。F49 V8实际被取消，尚无完成的二进制构建；完整中间日志、原生终态与缓存消失证据一并发布。
 
-本提交以R12的0fef4ef0671c5d2dd8e52b37795966a6795a7e31为父。旧拒绝点、失败日志与冻结时的理论原件保留，新的实际结论另记。没有创建按小时续研任务，也未声明已完成20小时或所有blocker。
+本提交以R13的385b8d116ba4e815da10ccc735673518d6444cb1为父。本状态冻结于R4科学运行前，后续实际结果另附。未创建按小时续研任务，未把工具运行时间等同于连续研究时长，也未声明所有blocker已闭合。
 
 ## 1. 原目标怎样落到可训练、可推理的系统
 
@@ -87,7 +87,11 @@ ROOT另写算术接收器，从原raw F32 hex与精确整数/有理数重建288�
 
 **共享head的零空间提供受限方向，不提供自动成功。** 每个numeric输出行是16权重加1偏置。八context的正负first-refine形成16×17的实际输入矩阵，实数零空间必非零；某后继view可沿该空间改变，当且仅当它不在十六行的行空间内。这是理想仿射关系，F32写入、linear、tanh和codec仍必须逐点验证。
 
-下一视频head提议将full93绑定为提议/VJP起点、quarter绑定为接受参照、原theta0绑定为范数中心。有限行选择、一次LP、一个方向、原三个步长和全部96门固定。完整新包仍在形成，R13不声称已经运行。旧anchor后继trace不能无条件转到full93；未选参数包括负零须原字复制。
+新视频head提议已冻结为full_theta_phase1_video_null_tail_v1：full93为提议/VJP起点，quarter为H/S接受参照，原theta0为总范数中心。新图捕获16个实际private view，16×17矩阵求一个canonical null向量，按固定评分选48个video输出行，形成816词支持。新算48个完整F64 VJP及2304个收缩，再解一次未buffer的signed-κ LP；一个方向、原三个步长和全部96门保持。未写词包括未选head3负零从full93原字复制。实数null残差和实际反馈、state/actor、三law不变性分开记录，新诊断不替代原门。
+
+ROOT已完整接收46件894160字节静态包，其中20件科学源538730字节。独立核心peer仅覆盖basis与METHOD，完整parent/child/cold链peer正在单独完成。byte-stage作业1a299aae742-d253-4c58正常exit0：40新件1158948字节、21只读依赖与145件bank完整前后像相等，453次读取60468172字节；CPU0.575950132秒、墙时2.024563768秒，零model/VJP/LP/codec。本状态没有新的科学候选结果。
+
+见[冻结完整包](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_tail_v1/DELIVERY.json)、[实际字节准入](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_tail_v1/root_stage/ROOT_STAGE.json)及[核心独立审阅](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_core_peer_v1/)。
 
 H/S的既有势函数结论仍为：m=96、eta=1/16、Phi=1425H+S；任一按原过滤器接受的步满足Phi'≤(24335/24336)Phi。条件下降不保证下一合格方向存在，也不保证有限步精确共同可行。
 
@@ -105,33 +109,35 @@ HIA适合承担状态推进、预算和动作检查、精确离散路由、局�
 
 ## 6. 普通功能修复与原生构建
 
-MEM-1的native.py在部分构造、clone/restore、restart/readback失败时保留新对象的局部所有权，完成必要清理后再转交；run.py独立清理memory、anchor与事件文件。保留原异常和清理错误，取消保持取消语义；成功close幂等，已失败的close再次报告原失败、不暗中重复不确定操作。
-
-原quit/wait2/terminate/wait2/kill/wait2、reader join1、command10不变。原ARMS、种子、预算、HOLD/NoUpdate保持。隔离checkout的原just fmt及完整unittest discover全部正常：13passed、0failed/error/skipped，测试0.291秒。mock worker不等于真实native kernel或所有OS终止路径证明。
-
-formatter只改新测试五处版式，ROOT已完整复核；两生产postimage与作者原字节一致。后续只读验收确认Python3.12.3、三个最终源与四上下文文件，完整Git状态只有预期三路径变化。最终三文件已随本提交放到scripts/memory_cell_mem1/。见[作者与实际门](experiments/multimodal_output_portfolio/control/continuation_20261217/mem1_local_resource_owner_v1/)及[独立peer](experiments/multimodal_output_portfolio/control/continuation_20261217/mem1_local_resource_owner_peer_v1/)。
+R13已发布MEM-1资源所有权修复：原just fmt、完整13项生命周期回归均正常，0failed/error/skipped。最终两生产源与作者原字节一致，新测试只有五处formatter版式差异，ROOT已核；后续只读验收确认Python3.12.3、三最终源与四上下文文件，以及只有三预期路径变化。原quit/wait2/terminate/wait2/kill/wait2、reader join1、command10、ARMS、种子、HOLD/NoUpdate保持。mock回归不等于真实native kernel。见[MEM-1](experiments/multimodal_output_portfolio/control/continuation_20261217/mem1_local_resource_owner_v1/)与[独立peer](experiments/multimodal_output_portfolio/control/continuation_20261217/mem1_local_resource_owner_peer_v1/)。
 
 R12的HNMF五处successor checked_add及饱和有效增量修复继续保留：原七门全过、reference19/19。浏览器真实class-host接口修复保留fmt及完整npm test90/90。这些普通功能结果不扩成NDU训练完成。
 
-F49旧V4/V6在构建中取消且target随后消失，原因无归因证据。V7正常exit1，明确在完整git status超过30秒时失败，零编译完成。只读诊断同27路径实际约56.7秒；V8将该读取预算改为120秒，绑定失败与诊断原件，保留before/after完整源码检查。HEAD读取、六项Cargo --locked、七个二进制和后续测试选择不变。
+F49旧V4/V6在构建中取消且target随后消失，原因无归因证据。V7在完整git status超过30秒时正常exit1，零编译完成；只读诊断该状态读取实际约56.7秒。V8只将该读取预算改为120秒，HEAD、六项Cargo --locked、七个二进制及后续测试选择不变。
 
-V8作业1a2998923c6-d253-4960已过源码、V8配对和磁盘前检并进入CLI实际编译；冻结本状态时仍运行，未声称scoped/core/app回归通过。资源为两个Cargo job、16GiB cgroup和独占target。旧core/app的5164pass、1fixture fail、3timeout、另12skip保留。见[V7与诊断](experiments/multimodal_output_portfolio/control/continuation_20261217/f49_native_dependency_build_v7/)和[V8固定请求](experiments/multimodal_output_portfolio/control/continuation_20261217/f49_native_dependency_build_v8/)。
+V8作业1a2998923c6-d253-4960通过前检并实际编译CLI，随后原生终态为cancelled=true、exit=-15、timed_out=false。取消marker与exit/witness的同一nonce相符，没有动作方或原因证据。ROOT完整收到Cargo stdout 523682字节、601条记录，其中539条compiler-artifact、零build-finished；stderr16203字节。它们是中间依赖产物，不能计为二进制或回归通过。
+
+只读观察作业1a299a28074-d253-4b9d正常exit0：27份源未变，旧unit inactive/dead，target仅剩177字节CACHEDIR.TAG，debug/deps/build/.fingerprint/incremental均不存在，RESULT未生成。没有可直接续接的增量缓存，没有盲目重发V9。先解决正常可用的构建承载与缓存保留，再继续原六构建菜单。旧core/app的5164pass、1fixture fail、3timeout、另12skip按原范围保留。见[V7与诊断](experiments/multimodal_output_portfolio/control/continuation_20261217/f49_native_dependency_build_v7/)和[V8完整日志及终态](experiments/multimodal_output_portfolio/control/continuation_20261217/f49_native_dependency_build_v8/)。
+
+F57候选把完整新项目先写入同父隐藏暂存目录，保留previous旧副本，发布失败显式回滚；恢复失败保留路径，成功项目和清理错误可同时报告。原异步consolidation条件与8项旧测试保持，新添11个测试声明覆盖12个有限文件生命周期场景。四候选源、原门和独立peer已冻结，实际编译、lint与整crate测试待执行。本提交仅保留候选包，不将其置入已验收生产路径。分拆patch与full patch的关系是四个最终后像相同，拼接patch文本长度本身并不相等。见[候选与原门](experiments/multimodal_output_portfolio/control/continuation_20261217/memory_import_publication_transaction_v1/)。
 
 ## 7. 正式全仓审计和产品接线
 
-正式覆盖固定提交9b849ab60cb26677831b3fcac409317093e9585e、树87bc796d1993c52fb13ebd1a45edd7b0cc446af2。B55–57新增150原件共1146335字节、30773行，完成完整语义阅读、ROOT原件/连续区间与固定树/无重复集合核验。327有效区间，9条截断历史保持零信用；并集2843，剩余9793，原类别减项192项待归类。
+正式覆盖固定提交9b849ab60cb26677831b3fcac409317093e9585e、树87bc796d1993c52fb13ebd1a45edd7b0cc446af2。R13的B55–57已正式接收。本轮B58–59新增100原件，共994256字节、28594行，完成代理逐段语义阅读及ROOT原件、连续区间、固定树、唯一并集核验。300有效区间，6条截断历史零信用；正式并集2943，剩余9693，分类未决217。ROOT分别执行1472和1619项纯字节/范围核对，它们不是项目测试或科学运行。
 
-紧凑索引绑定R12完整覆盖、三份语义delta及ROOT接受记录。曾观察main为6007681c4e37a4d99ea03890a670628737e0cb5f，17修改加1新增的树差已核，完整旧新上下文移交仍未完成；不能将固定计数转记为当前main全覆盖。
+紧凑索引绑定R13正式集合及B58、B59的语义delta与ROOT接受记录。曾观察main为6007681c4e37a4d99ea03890a670628737e0cb5f，17修改加1新增的树差已核，完整旧新上下文移交仍未完成；不能将固定计数转记为当前main全覆盖。
 
-与研究接线最相关的发现：
+与研究接线最相关的事实：
 
 - 真实raw pen→48维F32 feature、first-hit/reset、有限belief/CTMC和本地memory更新存在，尚不是原始四模态encoder。
-- 有限Input/Linear/ReLU DAG、精确动作最大化/tie、固定law和外部utility求解存在；它们未直接成为共享theta、真实codec、递归方差/cubic的同一训练路径。
-- CodeMode cell actor和JS/V8生命周期是实际工程实现；Text/Image/Audio消息支持不等于数值neuron完成全模态训练。
-- F32 affine buffer编译已有实际表示，但完整设备浮点forward和梯度语义仍需对照。
-- memory import的删除后写入失败可能已改变workspace却未准确报告changed；事务性修复与失败注入门正在准备，未宣称闭合。
+- 有限Input/Linear/ReLU DAG、精确动作最大化/tie、固定law和外部utility求解存在，未直接成为共享theta、真实codec、递归方差/cubic的同一训练路径。
+- CodeMode actor和JS/V8生命周期是实际工程实现，消息支持本身不证明数值neuron训练。
+- B58确认实际memories phase1/phase2调用外部ModelClient、租约和consolidation，产物为文本记忆。
+- B59核到MCP构造器使用CognitiveRuntime::Absent且local_turn_lifecycle=false。真实ThreadManager和媒体事件存在，研究四输出decoder、递归NDU和权重训练尚未由该入口接通。
+- B59确认读取错误被.ok().flatten()折成不存在后进入rollout upsert，以及JSON-RPC error没有完成对应pending callback的普通功能缺口。本批没有运行复现或修改源。原同秒分页已有测试明文固定，已撤销为新缺陷，避免改掉原兼容。
+- F57静态事务候选已完成；F58有界读取与上述F59普通功能跟进仍单独保留。
 
-见[B55](experiments/multimodal_output_portfolio/control/continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_55_memory_native_lifecycle_schema_9b849/GOAL_INTEGRATION_ZH.md)、[B56](experiments/multimodal_output_portfolio/control/continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_56_numeric_qualification_memory_consumers_9b849/GOAL_INTEGRATION_ZH.md)、[B57](experiments/multimodal_output_portfolio/control/continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_57_phase_belief_memory_runtime_consumers_9b849/GOAL_INTEGRATION_ZH.md)。
+见[B58](experiments/multimodal_output_portfolio/control/continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_58_memory_pipeline_policy_guard_consumers_9b849/REPORT_ZH.md)、[B59报告](experiments/multimodal_output_portfolio/control/continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_59_rollout_mcp_agent_media_consumers_9b849/REPORT_ZH.md)与[产品和NDU实际接线](experiments/multimodal_output_portfolio/control/continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_59_rollout_mcp_agent_media_consumers_9b849/GOAL_INTEGRATION_ZH.md)。
 
 ## 8. 剩余实质目标
 
@@ -143,6 +149,8 @@ V8作业1a2998923c6-d253-4960已过源码、V8配对和磁盘前检并进入CLI�
 | 参数与控制耦合 | 实际共享参数、单方向LP、原球心核验 | 大模型及长期控制的稳定性、可达性和训练证据 |
 | HIA | 局部inverse的18例、72VM/native一致 | 全树符号域、tensor/设备与导数、完整成本收益 |
 | 普通工程修复 | HNMF19/19、浏览器90/90、MEM-1 13/13 | F49实际构建与既定回归、memory import修复 |
-| 全仓审计 | 固定2843/12636 | 其余9793、分类192、main18文件完整移交 |
+| 全仓审计 | 固定2943/12636 | 其余9693、分类217、main18文件完整移交 |
 
-计算优先级保留HeptaRuntime Colab/Kaggle。原Colab UNKNOWN、Kaggle HTTP_ERROR及云profile的4MiB单文件/8MiB输入限制已有实际记录；约317MB梯度载荷不能直接使用该入口，已完成实验采用原生fallback。新的运行仍需明确可用入口与资源账目。后续通过推导、实际失败定位和修复推进，不扩大时长或修改原质量门来宣称闭合。
+已重新通过普通hepta-compute CLI实际检查优先云资源，两次evaluate正常退出。Colab当前认证正常、T4合格，但已有一个runtime，返回EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING且ready=false。Kaggle三个已配置账号均HTTP_ERROR、ready=false。普通evaluate/plan帮助未提供既有runtime绑定参数，没有占用或重绑其他任务runtime，也未修改账号或release配置。
+
+当前明确私有进程合同为60墙时/45CPU、4MiB单件/8MiB总输入；R4固定180CPU/240墙时且单个完整梯度6616984字节，不能直接塞入此入口。云重查、普通CLI帮助及实际exit随[资源重查包](experiments/multimodal_output_portfolio/control/continuation_20261217/resource_recheck_r14_v1/)保存。R4按声明使用独立CPU5原生fallback，科学执行仍需完整链审阅与当前准入。继续以推导、实测和修复推进，各原目标按独立证据闭合。

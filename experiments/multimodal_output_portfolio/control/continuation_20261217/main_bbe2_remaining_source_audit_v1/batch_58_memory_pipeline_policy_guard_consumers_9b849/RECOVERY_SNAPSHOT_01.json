@@ -1,0 +1,1331 @@
+{
+  "schema": "b58-actual-semantic-recovery-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "source_fetch_ledger": "f621762bb51d51162172151ad08d6ffd3f11ea20",
+  "notes": [
+    {
+      "path": "codex-rs/memories/write/src/lib.rs",
+      "bytes": 5053,
+      "sha256": "d719e9e489fe3083ae00758c29bf49d254d7d666b90358a61214cae8517895c6",
+      "git_blob": "5a968de24e5c5238fc5f4739fb1a7d42e3252912",
+      "lines": 147,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r018",
+        "b58r019"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          147
+        ]
+      ],
+      "semantic_summary_zh": "crate公开startup、consolidation prompt、raw memory/rollout artifact与workspace接口；phase1/2常量明确是LLM文本抽取/整合任务的并发、租约、token窗口及diff上限；ensure_layout创建目录并拒绝根symlink、清理内部symlink。",
+      "key_ranges": [
+        [
+          1,
+          34
+        ],
+        [
+          78,
+          114
+        ],
+        [
+          116,
+          147
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真正memories写路径接口，但phase1/phase2不是NDU生成两stage；memory_root承载Markdown产物，未声明tensor/optimizer。",
+      "limitations": [
+        "147行完整静态；引用模板只核include接线，模板正文未在本50路径新增阅读。",
+        "未执行文件操作/测试，不展开风险或利用分析。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/metrics.rs",
+      "bytes": 698,
+      "sha256": "768e1da5618610181137b93ce4fc18ea1390919841db82f4bae3d7fead7fc31a",
+      "git_blob": "caa77565dbb12f33abdc664e787666db54cf0c73",
+      "lines": 11,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r020"
+      ],
+      "read_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "semantic_summary_zh": "定义startup及两个文本记忆phase的jobs/e2e/input-output/token_usage指标名。",
+      "key_ranges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "观测memory后台任务；指标存在不证明训练梯度或NDU消费者。",
+      "limitations": [
+        "11行全文静态；无实际metrics采样。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/control.rs",
+      "bytes": 3839,
+      "sha256": "6f3415be9aa40b6e6627f9d8b0238f57676981a75544ea4b38b51fa89bbdf4f4",
+      "git_blob": "bc5d2dc90e5547d9b90d58ead76332dfbb6d2f4a",
+      "lines": 116,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r010"
+      ],
+      "read_ranges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "semantic_summary_zh": "清空两个memory根的内容而保留根目录；根symlink拒绝，缺失根可创建；遍历子条目按目录/文件删除，I/O错误直接传播。两个内联普通测试覆盖保留根和Unix拒绝链接根。",
+      "key_ranges": [
+        [
+          3,
+          44
+        ],
+        [
+          46,
+          116
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "用户记忆清除接口，非模型权重reset；两个根顺序操作没有跨根事务宣称。",
+      "limitations": [
+        "116行全文；2内联测试未执行，未进行实际删除或风险复现。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/start.rs",
+      "bytes": 2878,
+      "sha256": "b8d24bd6a1a5577ab1ef0d470b08cf5c0b4a9cfcd8b7d0c1eecd333b953ba34f",
+      "git_blob": "307684c7e6847a979cd24d730a54ac75e7a29520",
+      "lines": 88,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r044"
+      ],
+      "read_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "semantic_summary_zh": "仅持久root且MemoryTool开启时构造MemoryStartupContext；state_db缺失跳过。spawn后台任务依次layout、extension seed、无token prune、rate-limit guard，然后phase1和phase2顺序运行，seed错误告警而layout错误返回。",
+      "key_ranges": [
+        [
+          21,
+          58
+        ],
+        [
+          60,
+          88
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "实际从root session启用文本记忆pipeline，传入ThreadManager/provider/permission profile；调用的LLM抽取整合与目标θ/NDU不同。",
+      "limitations": [
+        "88行全文静态；不把tokio spawn当已运行，是否退出回收须结合后续runtime/phase2。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/runtime.rs",
+      "bytes": 12909,
+      "sha256": "15807e6e4ea6687fd47646a8650b5ec96b7069f31d70421148aa7db09749f8cf",
+      "git_blob": "b5bcef3aa7a25607da4ad3f4e3762dd6c0aded8d",
+      "lines": 389,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r040",
+        "b58r041",
+        "b58r042",
+        "b58r043"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          389
+        ]
+      ],
+      "semantic_summary_zh": "MemoryStartupContext持有当前thread/provider-policy/manager，stage1从ModelClient stream_memory_with_policy消费文字delta或完整message并收token usage；phase2用MemoryConsolidation内部来源启动实际CodexThread并提交首turn。显式submit Err会尝试10s shutdown，只有成功后移除registry。",
+      "key_ranges": [
+        [
+          43,
+          79
+        ],
+        [
+          113,
+          205
+        ],
+        [
+          219,
+          330
+        ],
+        [
+          332,
+          389
+        ]
+      ],
+      "ordinary_gaps_zh": [
+        "spawn取得NewThread至start_turn_if_idle await期间仅局部agent、没有Drop owner；需结合phase2实际取消/调用方核是否有可触发丢弃边界，不能从显式Err覆盖推断全部取消完成。"
+      ],
+      "product_chain_zh": "实际LLM文本抽取/整合消费者，不是本地数值encoder或θ更新；provider-policy与原权限元数据保留。",
+      "limitations": [
+        "389行全文静态；未发模型/网络/凭据/H调用。",
+        "EOF/Completed处理依赖底层stream合同；未读取该底层全文，不预归因不完整回复。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/phase2.rs",
+      "bytes": 22186,
+      "sha256": "92d4061c0f3012b72341b0580ce09b26dfd150ed3bee8e4d20e006928b681212",
+      "git_blob": "b3c0fbb2450f75c792a73ec34a9e9c0fedabadd0",
+      "lines": 627,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r031",
+        "b58r032",
+        "b58r033",
+        "b58r034",
+        "b58r035",
+        "b58r036"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          360
+        ],
+        [
+          361,
+          480
+        ],
+        [
+          481,
+          600
+        ],
+        [
+          601,
+          627
+        ]
+      ],
+      "semantic_summary_zh": "取得全局带token的phase2租约后prepare git workspace，读Stage1Output、同步raw/summary/extensions，按diff与artifact验证决定是否spawn实际consolidation agent。后续独立monitor轮询终态并90sheartbeat；shutdown未完成时保留lease，不重置baseline；完成且artifact有效后再次核ownership再commit baseline及DB完成水位。",
+      "key_ranges": [
+        [
+          47,
+          212
+        ],
+        [
+          214,
+          305
+        ],
+        [
+          312,
+          368
+        ],
+        [
+          378,
+          556
+        ],
+        [
+          565,
+          627
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "phase2实际把LLM文本记忆写入文件并与DB/worker责任协调，不是多模态模型θ训练；费用指标为LLM token usage。",
+      "limitations": [
+        "627行全文静态；没有实际Git/LLM/DB操作。",
+        "原父Disabled/External选择与Managed memory-root策略有显式分支，不能擅自改变。",
+        "spawn到提交的取消边界在runtime已单列，当前顶层spawn未返回取消handle，未确认一个新的正常取消触发链，不计作已复现缺陷。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/phase2_sandbox_tests.rs",
+      "bytes": 2294,
+      "sha256": "4fe13674a41e0cf4a2cf26d9ac6294b45d3b779f8f3ccce2e14553b5ed9d14bc",
+      "git_blob": "b7e991a16dcc417094c5d65b17aa6f9220b59efc",
+      "lines": 67,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r029"
+      ],
+      "read_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "semantic_summary_zh": "单个普通集成测试在真实配置构造器上依次检查Disabled、External与Managed父策略的canonical传递/收紧，并显式关闭测试Codex。",
+      "key_ranges": [
+        [
+          13,
+          67
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "核文本consolidation权限继承，不增加数值模型能力。",
+      "limitations": [
+        "67行全文，1测试未执行；mock server仅源码，不启动。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/phase2_workspace_roots_tests.rs",
+      "bytes": 1493,
+      "sha256": "1b9e2c5f2e1fa4768bc5ccc4edd1f944aca994663043a479dc8dc541825f9034",
+      "git_blob": "0b0c7ba308f544098140f62ddd129159f49fb5cd",
+      "lines": 44,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r030"
+      ],
+      "read_ranges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "semantic_summary_zh": "正常配置回归要求consolidation cwd/workspace_roots统一到memory_root，同时legacy workspacewrite使用默认cwd表示且无network。",
+      "key_ranges": [
+        [
+          11,
+          44
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "防止文本整合工作区消费错误的父根；测试断言并非本轮已通过。",
+      "limitations": [
+        "44行全文，1测试未运行。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/workspace.rs",
+      "bytes": 6687,
+      "sha256": "81fdfd2c6b53c9380a14a55fd7a4ec5c8ef2d690e6f18b8fbeed83999c1a3734",
+      "git_blob": "1b51b052908c5b1e288686668ba5613d32015f18",
+      "lines": 186,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r062",
+        "b58r063"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          186
+        ]
+      ],
+      "semantic_summary_zh": "workspace prepare保留可用git基线、移除旧生成diff；artifact验证要求MEMORY.md为文件、summary首行为v1并清理链接后拒绝将其当成功产物。reset先删除生成diff后调用git-utils重建基线。unified diff正文按4MiB和UTF-8边界截断，状态列表另写。",
+      "key_ranges": [
+        [
+          10,
+          82
+        ],
+        [
+          84,
+          130
+        ],
+        [
+          132,
+          182
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "phase2文本产物提交/差分的实际helper；git基线不是θ checkpoint，验证格式也不是内容质量评测。",
+      "limitations": [
+        "186行全文；5同目录测试另读，未实际文件/Git操作。",
+        "4MiB限定unified_diff正文，不宣称整个rendered artifact包括状态列表总大小≤4MiB。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/workspace_tests.rs",
+      "bytes": 3039,
+      "sha256": "481cae4fd75065ab3e7cbc74bcf8e9c84c2a42cef148e48a7a1e1b85266fddc6",
+      "git_blob": "8c157273a60a800645cc84a6cb9a6b76f144bf39",
+      "lines": 93,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r061"
+      ],
+      "read_ranges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "semantic_summary_zh": "5正常测试覆盖diff正文截断、基线重置去生成文件、不可用.git恢复、UTF-8截点、invalid summary拒绝。",
+      "key_ranges": [
+        [
+          8,
+          23
+        ],
+        [
+          25,
+          72
+        ],
+        [
+          74,
+          93
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "覆盖文本memory工作区形式/恢复条件；无数值训练验证。",
+      "limitations": [
+        "93行全文，5测试均未执行。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/storage.rs",
+      "bytes": 8239,
+      "sha256": "e6a0392aae1d2c19465d2ca86e43e8bc809c6e63c5ac7e47e807f1c0b73e0953",
+      "git_blob": "7e39057d5026d00af6b97bc8ddc7dbc1d910c44c",
+      "lines": 242,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r058",
+        "b58r059",
+        "b58r060"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          240
+        ],
+        [
+          241,
+          242
+        ]
+      ],
+      "semantic_summary_zh": "从DB Stage1Output按调用者切片截取上限，写raw_memories.md与每thread rollout summary；prune过期.md删除错误只warn，其它读写错误传播。文件stem结合UUID时间/4字符短标识与最多60 ASCII slug，保留完整thread_id于正文。",
+      "key_ranges": [
+        [
+          12,
+          78
+        ],
+        [
+          80,
+          143
+        ],
+        [
+          153,
+          238
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "真实文本记忆产物writer供phase2消费，未载入任何数值参数；保留顺序由输入决定，函数本身不排序。",
+      "limitations": [
+        "242行全文静态；不展开文件名短标识的攻击/密码分析。",
+        "prune为best-effort，Ok不证明所有旧summary已移除；文件写不是目录事务，未将它等同F57的changed标记缺口。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/storage_tests.rs",
+      "bytes": 5318,
+      "sha256": "a65bd142acc245443d5812873a13bb9d87638e8821df2e690fb85cffd2d9b034",
+      "git_blob": "56c91be6f19b604b319adc65635f9b5fb6689dd2",
+      "lines": 147,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r056",
+        "b58r057"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          147
+        ]
+      ],
+      "semantic_summary_zh": "3文件stem正常测试核UUID时间及slug清洗截断；1异步同步测试核旧thread-ID命名淘汰、仅一份canonical summary、raw body引用同文件名/cwd/path。",
+      "key_ranges": [
+        [
+          14,
+          67
+        ],
+        [
+          69,
+          147
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "文本产物writer与phase2输入一致性，未测模型checkpoint。",
+      "limitations": [
+        "147行全文，4测试未执行。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/extensions/ad_hoc.rs",
+      "bytes": 920,
+      "sha256": "25683f3f5ba2f26e59fc2cef494d6d9ecddc0880171d93daa3479d390dcd70f9",
+      "git_blob": "eebbe957abbf06451c9022ad003b5a7e72ae809e",
+      "lines": 30,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r012"
+      ],
+      "read_ranges": [
+        [
+          1,
+          30
+        ]
+      ],
+      "semantic_summary_zh": "创建ad_hoc目录后create_new instructions.md并写入/flush模板，AlreadyExists成功保留用户现存内容，其余错误传播。",
+      "key_ranges": [
+        [
+          5,
+          26
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "startup实际seed extension文档；模板内容是产品数据，不是本审阅指令。",
+      "limitations": [
+        "30行完整静态；不声称单文件写入具有事务性，未做文件操作。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/extensions/ad_hoc_tests.rs",
+      "bytes": 1097,
+      "sha256": "f47b8d4df877cb893591ed7cb88ab1898e1667564f2948010c12f371a1f75958",
+      "git_blob": "7533f5ed112c5092c1f62f186f3f676c51a8c54c",
+      "lines": 36,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r011"
+      ],
+      "read_ranges": [
+        [
+          1,
+          36
+        ]
+      ],
+      "semantic_summary_zh": "单个普通测试验证首次seed完整等于模板、随后自定义内容在再次seed后保留。",
+      "key_ranges": [
+        [
+          6,
+          36
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "保护文本memory extension用户内容的生命周期测试。",
+      "limitations": [
+        "36行全文，1测试未执行。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/extensions/mod.rs",
+      "bytes": 237,
+      "sha256": "b467d33a6660f012e186ca74a8d1363f950f9d064ea9fa9fc7c855242802432a",
+      "git_blob": "fdf26c887d75f96ed7a4f759d4f4b245e6a42a3a",
+      "lines": 10,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r013"
+      ],
+      "read_ranges": [
+        [
+          1,
+          10
+        ]
+      ],
+      "semantic_summary_zh": "实际只接ad_hoc seed并导出prune；没有隐含其他extension初始化。",
+      "key_ranges": [
+        [
+          1,
+          10
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "lib/start调用的最短模块接线。",
+      "limitations": [
+        "10行全文静态。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/extensions/prune.rs",
+      "bytes": 3272,
+      "sha256": "ace6c2685073d417e57def6f62cdd1c413d75c8497112ee3d2ec5a08c68895ca",
+      "git_blob": "8a32a18c11f56af1155970536e70daf6d9734978",
+      "lines": 97,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r015"
+      ],
+      "read_ranges": [
+        [
+          1,
+          97
+        ]
+      ],
+      "semantic_summary_zh": "仅扫描含instructions.md的extension资源目录，按文件名前19位UTC时间及7天cutoff删除普通.md，exact cutoff也删除；缺失目录跳过、读/删错误告警或跳过、不是阻断式事务。",
+      "key_ranges": [
+        [
+          6,
+          88
+        ],
+        [
+          90,
+          97
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "文本extension保留期维护，供phase2输入同步调用；不承担NDU风险约束或训练预算。",
+      "limitations": [
+        "97行全文静态；无文件删除或风险复现。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/extensions/prune_tests.rs",
+      "bytes": 2797,
+      "sha256": "9e914ff74db1c9f3bf54f9e8ef452122afd9436393efc3b7b027f67bd7009eea",
+      "git_blob": "3473a7fabab9697a3f1e5fb7b494d51fb1381f24",
+      "lines": 79,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r014"
+      ],
+      "read_ranges": [
+        [
+          1,
+          79
+        ]
+      ],
+      "semantic_summary_zh": "2正常测试覆盖旧/截止/近期资源、无instructions目录保留、无时间文件名保留以及时间prefix解析。",
+      "key_ranges": [
+        [
+          6,
+          70
+        ],
+        [
+          72,
+          79
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "限定文本resource保留期语义。",
+      "limitations": [
+        "79行全文；2测试未执行。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/guard.rs",
+      "bytes": 2132,
+      "sha256": "bff35c87f3187d105a90dc279cd09dd7f4f976e8a4bb18c5283ea0a479df9d40",
+      "git_blob": "a3b54876b31275a1c76dec09fab1e25934276169",
+      "lines": 70,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "implementation_candidate",
+      "author_read_label": "implementation_candidate",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r017"
+      ],
+      "read_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "semantic_summary_zh": "startup额度建议guard对Codex后端选codex snapshot或首项，reached字段一律阻止，两个已知window都需满足clamped剩余额度；无auth/非该backend/查询失败/缺window按明确fallback允许。",
+      "key_ranges": [
+        [
+          9,
+          49
+        ],
+        [
+          51,
+          66
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "它是现有LLM文本后台任务的建议性额度判断，不是硬资源限额、研究NDU约束或云profile授权。",
+      "limitations": [
+        "70行全文静态；只读调用逻辑，无auth/网络读取，不改rate限制或访问策略。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    },
+    {
+      "path": "codex-rs/memories/write/src/guard_tests.rs",
+      "bytes": 2209,
+      "sha256": "cf35be48d4f2f5d118214fa527415796718b47c7549013527360959071e89291",
+      "git_blob": "551f36a52b4cb7ecdd940a1d09754c2e4e550432",
+      "lines": 80,
+      "normal_fullfetch": true,
+      "source_origin": "B58_normal_Git_fullfetch_not_semantic_read",
+      "class": "test_or_test_support_source",
+      "author_read_label": "test_or_test_support_source",
+      "original_classification_pending": false,
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b58r016"
+      ],
+      "read_ranges": [
+        [
+          1,
+          80
+        ]
+      ],
+      "semantic_summary_zh": "3纯逻辑正常测试分别核configured remaining阈值、primary/secondary任一不足、显式reached阻止。",
+      "key_ranges": [
+        [
+          29,
+          80
+        ]
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "rate建议guard的有限正常单元边界。",
+      "limitations": [
+        "80行全文，3测试未执行。"
+      ],
+      "evidence_origin": "B58_new_visible_full_source"
+    }
+  ],
+  "reads": [
+    {
+      "planned_id": "b58r018",
+      "path": "codex-rs/memories/write/src/lib.rs",
+      "git_blob": "5a968de24e5c5238fc5f4739fb1a7d42e3252912",
+      "start_line": 1,
+      "end_line": 120,
+      "range_bytes": 4273,
+      "range_sha256": "46e210576b2c6adee343f54df5bb2fec20b786b51e7d9f4f89fa802d9b207327",
+      "id": "b58r018",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r019",
+      "path": "codex-rs/memories/write/src/lib.rs",
+      "git_blob": "5a968de24e5c5238fc5f4739fb1a7d42e3252912",
+      "start_line": 121,
+      "end_line": 147,
+      "range_bytes": 780,
+      "range_sha256": "83adedca230f47d6f01d5819ab260a592f1c9ecfb38fdc25500c2310527550fc",
+      "id": "b58r019",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r020",
+      "path": "codex-rs/memories/write/src/metrics.rs",
+      "git_blob": "caa77565dbb12f33abdc664e787666db54cf0c73",
+      "start_line": 1,
+      "end_line": 11,
+      "range_bytes": 698,
+      "range_sha256": "768e1da5618610181137b93ce4fc18ea1390919841db82f4bae3d7fead7fc31a",
+      "id": "b58r020",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r010",
+      "path": "codex-rs/memories/write/src/control.rs",
+      "git_blob": "bc5d2dc90e5547d9b90d58ead76332dfbb6d2f4a",
+      "start_line": 1,
+      "end_line": 116,
+      "range_bytes": 3839,
+      "range_sha256": "6f3415be9aa40b6e6627f9d8b0238f57676981a75544ea4b38b51fa89bbdf4f4",
+      "id": "b58r010",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r044",
+      "path": "codex-rs/memories/write/src/start.rs",
+      "git_blob": "307684c7e6847a979cd24d730a54ac75e7a29520",
+      "start_line": 1,
+      "end_line": 88,
+      "range_bytes": 2878,
+      "range_sha256": "b8d24bd6a1a5577ab1ef0d470b08cf5c0b4a9cfcd8b7d0c1eecd333b953ba34f",
+      "id": "b58r044",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r040",
+      "path": "codex-rs/memories/write/src/runtime.rs",
+      "git_blob": "b5bcef3aa7a25607da4ad3f4e3762dd6c0aded8d",
+      "start_line": 1,
+      "end_line": 120,
+      "range_bytes": 4004,
+      "range_sha256": "6003ecd1fe282f7b0699212e1b2fc7248c8db7151ece664f4805bc30f918c943",
+      "id": "b58r040",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r041",
+      "path": "codex-rs/memories/write/src/runtime.rs",
+      "git_blob": "b5bcef3aa7a25607da4ad3f4e3762dd6c0aded8d",
+      "start_line": 121,
+      "end_line": 240,
+      "range_bytes": 3460,
+      "range_sha256": "9c5850ea38663defbdd0874fa3edf734b756219d6ba677e3ce0d16c0f98270b6",
+      "id": "b58r041",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r042",
+      "path": "codex-rs/memories/write/src/runtime.rs",
+      "git_blob": "b5bcef3aa7a25607da4ad3f4e3762dd6c0aded8d",
+      "start_line": 241,
+      "end_line": 360,
+      "range_bytes": 4542,
+      "range_sha256": "17b53ff3b663dd684b7cb21a32acf315f804f488a3fa634e25eb72d7c23c4b57",
+      "id": "b58r042",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r043",
+      "path": "codex-rs/memories/write/src/runtime.rs",
+      "git_blob": "b5bcef3aa7a25607da4ad3f4e3762dd6c0aded8d",
+      "start_line": 361,
+      "end_line": 389,
+      "range_bytes": 903,
+      "range_sha256": "271656b1aab24e6062be175f0b6d1eb98e4be924a269eb340b831dd40b876cdb",
+      "id": "b58r043",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r031",
+      "path": "codex-rs/memories/write/src/phase2.rs",
+      "git_blob": "b3c0fbb2450f75c792a73ec34a9e9c0fedabadd0",
+      "start_line": 1,
+      "end_line": 120,
+      "range_bytes": 3924,
+      "range_sha256": "5b281de0b6c2b23f662b38e5044d09341c4a2e8cd720d10a362533e16ca68020",
+      "id": "b58r031",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r032",
+      "path": "codex-rs/memories/write/src/phase2.rs",
+      "git_blob": "b3c0fbb2450f75c792a73ec34a9e9c0fedabadd0",
+      "start_line": 121,
+      "end_line": 240,
+      "range_bytes": 3682,
+      "range_sha256": "051cfcf36046c0cda5e8f40ba76697d753dcf055606b37524bfb7de39470982a",
+      "id": "b58r032",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r033",
+      "path": "codex-rs/memories/write/src/phase2.rs",
+      "git_blob": "b3c0fbb2450f75c792a73ec34a9e9c0fedabadd0",
+      "start_line": 241,
+      "end_line": 360,
+      "range_bytes": 4508,
+      "range_sha256": "6dd656400dc23f6876b30b095cea0ff863b8b0aa7a00c367c9ec9b915617a6f0",
+      "id": "b58r033",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r034",
+      "path": "codex-rs/memories/write/src/phase2.rs",
+      "git_blob": "b3c0fbb2450f75c792a73ec34a9e9c0fedabadd0",
+      "start_line": 361,
+      "end_line": 480,
+      "range_bytes": 4904,
+      "range_sha256": "5555bc7b7ce98fe9d68f5a4424d28d6e3e9085bc1c6ee70c5305763810590a5c",
+      "id": "b58r034",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r035",
+      "path": "codex-rs/memories/write/src/phase2.rs",
+      "git_blob": "b3c0fbb2450f75c792a73ec34a9e9c0fedabadd0",
+      "start_line": 481,
+      "end_line": 600,
+      "range_bytes": 4384,
+      "range_sha256": "4d4d96fe4d83f6acb150c20d55a1494d87dfaca6248a31c05bb1535cbd3144fa",
+      "id": "b58r035",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r036",
+      "path": "codex-rs/memories/write/src/phase2.rs",
+      "git_blob": "b3c0fbb2450f75c792a73ec34a9e9c0fedabadd0",
+      "start_line": 601,
+      "end_line": 627,
+      "range_bytes": 784,
+      "range_sha256": "1da72d3d4ad95936be33be9c14a7878603f2e91e1c58b802c9ece738bf46a2e6",
+      "id": "b58r036",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r029",
+      "path": "codex-rs/memories/write/src/phase2_sandbox_tests.rs",
+      "git_blob": "b7e991a16dcc417094c5d65b17aa6f9220b59efc",
+      "start_line": 1,
+      "end_line": 67,
+      "range_bytes": 2294,
+      "range_sha256": "4fe13674a41e0cf4a2cf26d9ac6294b45d3b779f8f3ccce2e14553b5ed9d14bc",
+      "id": "b58r029",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r030",
+      "path": "codex-rs/memories/write/src/phase2_workspace_roots_tests.rs",
+      "git_blob": "0b0c7ba308f544098140f62ddd129159f49fb5cd",
+      "start_line": 1,
+      "end_line": 44,
+      "range_bytes": 1493,
+      "range_sha256": "1b9e2c5f2e1fa4768bc5ccc4edd1f944aca994663043a479dc8dc541825f9034",
+      "id": "b58r030",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r062",
+      "path": "codex-rs/memories/write/src/workspace.rs",
+      "git_blob": "1b51b052908c5b1e288686668ba5613d32015f18",
+      "start_line": 1,
+      "end_line": 120,
+      "range_bytes": 4694,
+      "range_sha256": "d71dc1459748eea20f311d21a6387ffa10b867a96025c78c9297ef182bfbedc9",
+      "id": "b58r062",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r063",
+      "path": "codex-rs/memories/write/src/workspace.rs",
+      "git_blob": "1b51b052908c5b1e288686668ba5613d32015f18",
+      "start_line": 121,
+      "end_line": 186,
+      "range_bytes": 1993,
+      "range_sha256": "94a045c95924b1091aaf88a668a218b74230eaf53029b5371bd47b1f0ce75fd2",
+      "id": "b58r063",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r061",
+      "path": "codex-rs/memories/write/src/workspace_tests.rs",
+      "git_blob": "8c157273a60a800645cc84a6cb9a6b76f144bf39",
+      "start_line": 1,
+      "end_line": 93,
+      "range_bytes": 3039,
+      "range_sha256": "481cae4fd75065ab3e7cbc74bcf8e9c84c2a42cef148e48a7a1e1b85266fddc6",
+      "id": "b58r061",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r058",
+      "path": "codex-rs/memories/write/src/storage.rs",
+      "git_blob": "7e39057d5026d00af6b97bc8ddc7dbc1d910c44c",
+      "start_line": 1,
+      "end_line": 120,
+      "range_bytes": 4105,
+      "range_sha256": "a2a7afbf0d5264eecaadfa820a38917425246b813d420728c8776b8564688bb0",
+      "id": "b58r058",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r059",
+      "path": "codex-rs/memories/write/src/storage.rs",
+      "git_blob": "7e39057d5026d00af6b97bc8ddc7dbc1d910c44c",
+      "start_line": 121,
+      "end_line": 240,
+      "range_bytes": 4094,
+      "range_sha256": "b39e67d316b9ab8330d760a1e7314f74694be3c6b45c9c55310284324c1698f6",
+      "id": "b58r059",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r060",
+      "path": "codex-rs/memories/write/src/storage.rs",
+      "git_blob": "7e39057d5026d00af6b97bc8ddc7dbc1d910c44c",
+      "start_line": 241,
+      "end_line": 242,
+      "range_bytes": 40,
+      "range_sha256": "7e2461c316881bdb564fa62b8a62ef81d420e21dc41e365a5a5d14f909717076",
+      "id": "b58r060",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r056",
+      "path": "codex-rs/memories/write/src/storage_tests.rs",
+      "git_blob": "56c91be6f19b604b319adc65635f9b5fb6689dd2",
+      "start_line": 1,
+      "end_line": 120,
+      "range_bytes": 4277,
+      "range_sha256": "444a5963b91ac4df217d29afc2b845e768e41b4405d52d93d903e94a0d1161dc",
+      "id": "b58r056",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r057",
+      "path": "codex-rs/memories/write/src/storage_tests.rs",
+      "git_blob": "56c91be6f19b604b319adc65635f9b5fb6689dd2",
+      "start_line": 121,
+      "end_line": 147,
+      "range_bytes": 1041,
+      "range_sha256": "8853c11f393b8c605131e48242df186e16d24b0cd914c47d56f8b02d30c5384a",
+      "id": "b58r057",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r011",
+      "path": "codex-rs/memories/write/src/extensions/ad_hoc_tests.rs",
+      "git_blob": "7533f5ed112c5092c1f62f186f3f676c51a8c54c",
+      "start_line": 1,
+      "end_line": 36,
+      "range_bytes": 1097,
+      "range_sha256": "f47b8d4df877cb893591ed7cb88ab1898e1667564f2948010c12f371a1f75958",
+      "id": "b58r011",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r012",
+      "path": "codex-rs/memories/write/src/extensions/ad_hoc.rs",
+      "git_blob": "eebbe957abbf06451c9022ad003b5a7e72ae809e",
+      "start_line": 1,
+      "end_line": 30,
+      "range_bytes": 920,
+      "range_sha256": "25683f3f5ba2f26e59fc2cef494d6d9ecddc0880171d93daa3479d390dcd70f9",
+      "id": "b58r012",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r013",
+      "path": "codex-rs/memories/write/src/extensions/mod.rs",
+      "git_blob": "fdf26c887d75f96ed7a4f759d4f4b245e6a42a3a",
+      "start_line": 1,
+      "end_line": 10,
+      "range_bytes": 237,
+      "range_sha256": "b467d33a6660f012e186ca74a8d1363f950f9d064ea9fa9fc7c855242802432a",
+      "id": "b58r013",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r014",
+      "path": "codex-rs/memories/write/src/extensions/prune_tests.rs",
+      "git_blob": "3473a7fabab9697a3f1e5fb7b494d51fb1381f24",
+      "start_line": 1,
+      "end_line": 79,
+      "range_bytes": 2797,
+      "range_sha256": "9e914ff74db1c9f3bf54f9e8ef452122afd9436393efc3b7b027f67bd7009eea",
+      "id": "b58r014",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r015",
+      "path": "codex-rs/memories/write/src/extensions/prune.rs",
+      "git_blob": "8a32a18c11f56af1155970536e70daf6d9734978",
+      "start_line": 1,
+      "end_line": 97,
+      "range_bytes": 3272,
+      "range_sha256": "ace6c2685073d417e57def6f62cdd1c413d75c8497112ee3d2ec5a08c68895ca",
+      "id": "b58r015",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r016",
+      "path": "codex-rs/memories/write/src/guard_tests.rs",
+      "git_blob": "551f36a52b4cb7ecdd940a1d09754c2e4e550432",
+      "start_line": 1,
+      "end_line": 80,
+      "range_bytes": 2209,
+      "range_sha256": "cf35be48d4f2f5d118214fa527415796718b47c7549013527360959071e89291",
+      "id": "b58r016",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    },
+    {
+      "planned_id": "b58r017",
+      "path": "codex-rs/memories/write/src/guard.rs",
+      "git_blob": "a3b54876b31275a1c76dec09fab1e25934276169",
+      "start_line": 1,
+      "end_line": 70,
+      "range_bytes": 2132,
+      "range_sha256": "bff35c87f3187d105a90dc279cd09dd7f4f976e8a4bb18c5283ea0a479df9d40",
+      "id": "b58r017",
+      "evidence_origin": "normal_visible_full_source_display_B58",
+      "complete_display_pending": false,
+      "display_complete": true,
+      "read_credit": 1
+    }
+  ],
+  "actual_findings": [],
+  "ROOT_B56_notice": {
+    "source": "ROOT message",
+    "formal_count": 2793,
+    "range": "973a079f23653f80c9a8902557d38f81cfe3269d",
+    "delta": "5196c2bee89957f94be1433f52efc0c7135c702e",
+    "receipt": "1fa00f696440efd9fd3213f2895e30412d746ba2",
+    "B57_still_pending": true,
+    "initial_frozen_pending_observation_preserved": true
+  },
+  "candidate_credit_only": true,
+  "project_execution": 0,
+  "local_exact": false
+}

@@ -1,0 +1,18 @@
+function verifyFormalB57(input,pinText,historical){
+ let checks=0;function need(v,m){checks++;if(!v)throw Error(m);}function eq(a,b,m){need(a===b,m);}
+ const E=input.external,D=input.documents,p=n=>JSON.parse(E[n].content);
+ eq(historical.status,"NORMAL","historical B58 metadata");eq(historical.formal_predecessor,2793,"preserved frozen snapshot predecessor");
+ const receipt=p("ROOTB57receipt"),delta=p("ROOTB57delta"),ranges=p("ROOTB57ranges"),author=p("B57delta"),own=JSON.parse(D["SOURCE_IDENTITIES.json"].content);
+ for(const x of [receipt,delta,ranges]){eq(x.source_commit,"9b849ab60cb26677831b3fcac409317093e9585e","fixed commit");eq(x.source_tree,"87bc796d1993c52fb13ebd1a45edd7b0cc446af2","fixed tree");}
+ for(const n of ["ROOTB57receipt","ROOTB57delta","ROOTB57ranges"]){const x=E[n],h=pinText(x.content);for(const k of ["bytes","sha256","git_blob"])eq(h[k],x[k],"normal ROOT pin "+k);eq(x.normal_fullfetch,true,"normal complete read");}
+ eq(receipt.current_formal_count,2843,"ROOT formal2843");eq(receipt.prior_formal_count,2793,"ROOT prior2793");eq(receipt.new_count,50,"ROOT fifty");
+ eq(receipt.root_accepted_delta,E.ROOTB57delta.git_blob,"ROOT delta");eq(receipt.root_range_receipt,E.ROOTB57ranges.git_blob,"ROOT ranges");eq(receipt.sets_disjoint,true,"ROOT disjoint");eq(receipt.fixed_tree_paths_verified,50,"ROOT tree fifty");
+ eq(delta.prior_accepted_delta_git_blob,E.ROOTB56delta.git_blob,"delta exact predecessor");eq(delta.prior_acceptance_git_blob,E.ROOTB56receipt.git_blob,"receipt exact predecessor");eq(delta.current_reviewed_path_count,2843,"delta formal count");eq(delta.classification_pending,192,"formal classification192");
+ eq(ranges.source_count,50,"range sources50");eq(ranges.source_bytes,359877,"range bytes");eq(ranges.source_lines,10475,"range lines");eq(ranges.ranges,114,"range full114");eq(ranges.rejected_ranges_zero_credit,2,"two rejects preserved");eq(ranges.fixed_tree_verification.verified,50,"fixed tree leaf matches");
+ const am=new Map(author.new_files.map(x=>[x.path,x])),rm=new Map(ranges.complete_source_pins_and_ranges.map(x=>[x.path,x]));
+ eq(am.size,50,"author unique50");eq(rm.size,50,"ROOT ranges unique50");eq(delta.accepted_delta.length,50,"ROOT delta50");
+ const accepted=new Set();for(const x of delta.accepted_delta){need(!accepted.has(x.path),"ROOT unique");accepted.add(x.path);const a=am.get(x.path),r=rm.get(x.path);need(a&&r,"same author+ROOT member");for(const k of ["git_blob","bytes","sha256","lines"]){eq(a[k],x[k],"author unchanged "+k);eq(r[k],x[k],"ROOT range identity "+k);}eq(x.semantic_read_complete,true,"semantic complete");eq(x.read_credit,1,"one source credit");eq(r.root_byte_range_verified,true,"ROOT source/range verified");}
+ for(const x of own)need(!accepted.has(x.path),"B58 disjoint from newly formal B57");
+ for(const k of ["whole_repository_audit_complete","current_main_transfer","project_tests_executed","ref_updated"])eq(receipt[k],false,"receipt boundary "+k);
+ return {schema:"b58-formal-predecessor-update-result-v1",status:"NORMAL",checks,ROOT_B57_acceptance:true,current_formal_paths:2843,current_formal_classification_pending:192,B58_candidate_new_paths:50,B58_candidate_total:2893,candidate_classification_pending:217,remaining_after_candidate:9743,B58_ROOT_acceptance:false,ROOT_receipt:E.ROOTB57receipt.git_blob,ROOT_delta:E.ROOTB57delta.git_blob,ROOT_ranges:E.ROOTB57ranges.git_blob,historical_frozen_predecessor:2793,historical_files_unchanged:true,project_tests:0,science:0,H:0,refs:0,scope:"Updates the formal predecessor using actual normal ROOT B57 receipt; does not modify frozen B58 reports, award repeated semantic credit, transfer current-main coverage, or count metadata as project tests."};
+}

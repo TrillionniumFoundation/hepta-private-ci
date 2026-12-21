@@ -1,0 +1,2930 @@
+[
+  {
+    "path": "codex-rs/memories/read/src/citations.rs",
+    "bytes": 2520,
+    "sha256": "96549a57473f683a6c9d383a69bc30816ba177307dd2b01f6270eddfafa07156",
+    "git_blob": "ca32b6e6dc7918d030ecef83d3de7e491515479a",
+    "lines": 85,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r001"
+    ],
+    "read_ranges": [
+      [
+        1,
+        85
+      ]
+    ],
+    "semantic_summary_zh": "将文本中的 citation_entries 和 rollout_ids/旧 thread_ids 转为 MemoryCitation；条目以最后一个 note/冒号分隔，rollout ID去重且保序，另一个接口只保留可解析 ThreadId。",
+    "key_ranges": [
+      [
+        6,
+        43
+      ],
+      [
+        45,
+        69
+      ],
+      [
+        72,
+        85
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "实际文本记忆引用解析与会话 ID 关联；无原始模态编码、权重读取、NDU或训练更新。",
+    "limitations": [
+      "85行完整静态；条目路径/行范围仅解析，未在此验证文件内容或数值范围，不能把格式解析当来源有效性保证。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/memories/read/src/citations_tests.rs",
+    "bytes": 2196,
+    "sha256": "99bff775ed93feffb9a4d59e13b4329619bd6fe420ca29b5d72208d0a01f31a2",
+    "git_blob": "1513c8d11edae407e1810cd5b40926079f7b7e0f",
+    "lines": 71,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r002"
+    ],
+    "read_ranges": [
+      [
+        1,
+        71
+      ]
+    ],
+    "semantic_summary_zh": "三项既有普通测试覆盖旧 thread_ids、rollout_ids、条目字段及重复 ID 保序去重；无效UUID在转换为ThreadId时被滤掉。",
+    "key_ranges": [
+      [
+        6,
+        34
+      ],
+      [
+        36,
+        71
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "验证记忆文本引用协议的消费，不是模型输出质量或训练验收。",
+    "limitations": [
+      "71行完整静态；3测试未执行。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/memories/read/src/lib.rs",
+    "bytes": 449,
+    "sha256": "08d65a132bcf11f439bf251620dedafcefbea713cf9e8569cfe4abcf6f23956a",
+    "git_blob": "4965dfd2b66927767c3f8d970cd894014e441384",
+    "lines": 15,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r003"
+    ],
+    "read_ranges": [
+      [
+        1,
+        15
+      ]
+    ],
+    "semantic_summary_zh": "只导出 citation/usage 与 codex_home/memories 路径构造；文档声明读路径独立于写流水线。",
+    "key_ranges": [
+      [
+        1,
+        15
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "模块与记忆根路径接口；单凭该crate不能证明摘要注入或数值checkpoint加载。",
+    "limitations": [
+      "15行完整静态；未跨到未读调用点推断实际注入。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/memories/read/src/metrics.rs",
+    "bytes": 64,
+    "sha256": "ba10b5a9e344ca973946f9e313f5d02d5b263210e574f339f85adc95abc443f3",
+    "git_blob": "1e3645104e0bd2e233d0bae10d21a39c39cf0906",
+    "lines": 1,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r004"
+    ],
+    "read_ranges": [
+      [
+        1,
+        1
+      ]
+    ],
+    "semantic_summary_zh": "声明 codex.memories.usage 指标名称。",
+    "key_ranges": [
+      [
+        1,
+        1
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "仅遥测命名，无训练目标或奖励计算。",
+    "limitations": [
+      "1行全文静态。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/memories/read/src/usage.rs",
+    "bytes": 1932,
+    "sha256": "496738dac44d09f193c5cb47a3aa362d82d7e9a7c8d9c4e36d72d882cd70293f",
+    "git_blob": "cb9503efca4e2b768074f929da93454fcab27705",
+    "lines": 60,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r005"
+    ],
+    "read_ranges": [
+      [
+        1,
+        60
+      ]
+    ],
+    "semantic_summary_zh": "解析shell脚本为命令种类；存在Unknown时全部不记遥测，否则按Read/Search路径子串分类为五类memory文件。",
+    "key_ranges": [
+      [
+        6,
+        25
+      ],
+      [
+        27,
+        60
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "粗粒度使用遥测；不授予文件权限、不打开文件、不计算NDU或更新参数。",
+    "limitations": [
+      "60行完整静态；路径contains是分类近似，不将其视为访问控制或精确使用量。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/compression.rs",
+    "bytes": 39477,
+    "sha256": "acc9db683f3bdfe2128a7ee96a3e03b6b3abcd6db4b1a266c29c42cc7869c937",
+    "git_blob": "64d1745495e08c6c3507130080164ab422a227b8",
+    "lines": 1102,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r006",
+      "b59r007",
+      "b59r008",
+      "b59r009",
+      "b59r010",
+      "b59r011",
+      "b59r012",
+      "b59r013",
+      "b59r014",
+      "b59r015"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        360
+      ],
+      [
+        361,
+        480
+      ],
+      [
+        481,
+        600
+      ],
+      [
+        601,
+        718
+      ],
+      [
+        719,
+        838
+      ],
+      [
+        839,
+        958
+      ],
+      [
+        959,
+        1078
+      ],
+      [
+        1079,
+        1102
+      ]
+    ],
+    "semantic_summary_zh": "真实rollout明文/压缩表示适配：读优先明文并对NotFound短重试；追加先zstd解压到临时文件、sync及noclobber发布。后台冷压缩同时持maintenance锁/运行marker，扫描引用保护父history，2个blocking jobs并发、7天冷阈值，压缩后解码验证及两次元数据检查，保权限/mtime；最佳努力记录单文件失败。",
+    "key_ranges": [
+      [
+        41,
+        123
+      ],
+      [
+        195,
+        225
+      ],
+      [
+        254,
+        325
+      ],
+      [
+        346,
+        415
+      ],
+      [
+        432,
+        529
+      ],
+      [
+        632,
+        743
+      ],
+      [
+        770,
+        843
+      ],
+      [
+        944,
+        1063
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "压缩next_line在await前把reader从slot取出；该future取消或JoinError后，保留的同一reader对象会停在busy。这里只确认公开异步接口状态不对称，尚未确认生产消费者在该取消后复用，后续查调用链，不复现。"
+    ],
+    "product_chain_zh": "持久化的是会话JSONL记录，zstd是数据存储表示；不读取神经权重，不产生NDU概率或训练梯度。",
+    "limitations": [
+      "1102行全文静态，0压缩/文件操作执行。5小时仅遍历检查且drain等待已有blocking任务，不称硬时限；维护锁与同inode并发写互斥范围不能由此扩张。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/compression_tests.rs",
+    "bytes": 28129,
+    "sha256": "2512e80a254103d8b2a7fabe6d2457c4d50dc2666f6c95e6e80eb6d89d25d9ec",
+    "git_blob": "00cba45b42fb04ee162ba0ab42d9fbdb3294e60b",
+    "lines": 784,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r016",
+      "b59r017",
+      "b59r018",
+      "b59r019",
+      "b59r020",
+      "b59r021",
+      "b59r022"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        360
+      ],
+      [
+        361,
+        480
+      ],
+      [
+        481,
+        600
+      ],
+      [
+        601,
+        720
+      ],
+      [
+        721,
+        784
+      ]
+    ],
+    "semantic_summary_zh": "完整既有回归覆盖zstd读/追加/恢复、首元数据早停与错误语义、明文优先、逻辑搜索路径、冷文件worker、maintenance互斥、父fork引用保留、权限/mtime、noclobber与run-marker、压缩文件路径查找。fixture使用临时目录和真实RolloutRecorder入口。",
+    "key_ranges": [
+      [
+        31,
+        179
+      ],
+      [
+        181,
+        263
+      ],
+      [
+        265,
+        411
+      ],
+      [
+        413,
+        591
+      ],
+      [
+        594,
+        680
+      ],
+      [
+        682,
+        784
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "持久会话内容读写兼容回归；不验证数字权重或NDU训练。",
+    "limitations": [
+      "784行全文静态；既有测试未执行。没有新增取消后复用compressed reader的回归证据。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/config.rs",
+    "bytes": 2330,
+    "sha256": "be2ad1e4fa2c410c062df7616ca535843df4c90b1034b921433dcd60196336af",
+    "git_blob": "59d2b6453b2c3f0cece46a36411ec226f98159a9",
+    "lines": 101,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r023"
+    ],
+    "read_ranges": [
+      [
+        1,
+        101
+      ]
+    ],
+    "semantic_summary_zh": "RolloutConfigView精确投影home/sqlite/cwd/provider/generate_memories五项；owned配置和&T/Arc<T>委托实现。",
+    "key_ranges": [
+      [
+        6,
+        35
+      ],
+      [
+        37,
+        101
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "generate_memories决定文本记忆资格；无模型参数、encoder或数值训练配置。",
+    "limitations": [
+      "101行全文静态；未执行类型检查。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/lib.rs",
+    "bytes": 5216,
+    "sha256": "aff84bc75344e076cf29c169acaa3377a12b2933ef3d4f0f9bcce30b2638b089",
+    "git_blob": "9f38cd569af6a1bc0cd1e0475df882a900caa13b",
+    "lines": 144,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r024",
+      "b59r025"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        144
+      ]
+    ],
+    "semantic_summary_zh": "明确rollout持久化/发现模块与公共导出；decode_rollout_line在JSON边界单独取timestamp/optional ordinal再解RolloutItem，避开Serde arbitrary_precision flatten缓冲限制。引用父历史前公开materialize调用压缩追加适配。",
+    "key_ranges": [
+      [
+        9,
+        65
+      ],
+      [
+        67,
+        90
+      ],
+      [
+        91,
+        144
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "实际会话history/persistence接口及memory资格过滤导出，不是训练checkpoint、网络encoder或效用计算器。",
+    "limitations": [
+      "144行完整静态；引用的外部Serdeissue未作为本轮外部事实核验，只记录仓内注释。未导出的module内部本次不自动算全读。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/list.rs",
+    "bytes": 54679,
+    "sha256": "687a46a9c2c00f17544ad558f46e67efa511c24a9967b231b432a70d25626f19",
+    "git_blob": "f31fb25fafdfd9e7c7529fecf99da8941dc23345",
+    "lines": 1632,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r026",
+      "b59r027",
+      "b59r028",
+      "b59r029",
+      "b59r030",
+      "b59r031",
+      "b59r032",
+      "b59r033",
+      "b59r034",
+      "b59r035",
+      "b59r036",
+      "b59r037",
+      "b59r038",
+      "b59r039"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        360
+      ],
+      [
+        361,
+        480
+      ],
+      [
+        481,
+        600
+      ],
+      [
+        601,
+        720
+      ],
+      [
+        721,
+        840
+      ],
+      [
+        841,
+        960
+      ],
+      [
+        961,
+        1080
+      ],
+      [
+        1081,
+        1186
+      ],
+      [
+        1187,
+        1304
+      ],
+      [
+        1305,
+        1424
+      ],
+      [
+        1425,
+        1544
+      ],
+      [
+        1545,
+        1632
+      ]
+    ],
+    "semantic_summary_zh": "完整文件实现会话目录/压缩表示发现、三排序键与双目录布局、provider/source/cwd过滤、摘要/预览、timestamp+optional ID游标和SQLite路径查询/文件回退。创建/更新按timestamp和UUID排序，但AnchorState只保留timestamp；创建/更新的next cursor也只有timestamp。稳定thread ID与不可变rollout ID的最新文件查找分离。",
+    "key_ranges": [
+      [
+        123,
+        214
+      ],
+      [
+        243,
+        279
+      ],
+      [
+        342,
+        422
+      ],
+      [
+        498,
+        774
+      ],
+      [
+        776,
+        855
+      ],
+      [
+        923,
+        1077
+      ],
+      [
+        1105,
+        1315
+      ],
+      [
+        1332,
+        1622
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "F59-01待既有测试全文核对：文件列表按(ts,id)排序却在页边界丢掉id，AnchorState忽略同timestamp所有其余文件；不同正常线程同秒创建或同毫秒mtime跨页可被漏列。应保留旧timestamp-only cursor兼容并让新cursor/anchor使用相同tuple，不放宽原过滤/扫描门。"
+    ],
+    "product_chain_zh": "真实rollout发现和数据恢复入口；会话JSON、parent/history合同与provider元数据并非numeric checkpoint。这里没有递归NDU或Hepta neuron训练调用。",
+    "limitations": [
+      "1632行全文静态，0文件查询/测试执行。MAX_SCAN_FILES是访问候选数量门，单日先collect全目录不等于OS总操作硬预算。compressed next_line在此均直接await，没有确认取消后复用同reader。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/maintenance.rs",
+    "bytes": 1501,
+    "sha256": "abdbd690732aaee671609fc0540c9e845a15116c0de183b0dd976d560f55c404",
+    "git_blob": "35b792874096835b65097850a774eae2d6edd1c9",
+    "lines": 41,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r040"
+    ],
+    "read_ranges": [
+      [
+        1,
+        41
+      ]
+    ],
+    "semantic_summary_zh": "在home/.tmp打开不截断的maintenance锁文件，try_lock成功返回持File的RAII owner，WouldBlock返回None；文档明确与live per-thread writer锁及压缩marker职责分离。",
+    "key_ranges": [
+      [
+        1,
+        41
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "协调rollout压缩/迁移替换；无encoder/训练资源调度。",
+    "limitations": [
+      "41行全文静态，未实际申请锁，不外推其为所有writer的互斥。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/ordinal.rs",
+    "bytes": 4276,
+    "sha256": "5301dcaaf2a22486a97ac9c31e8292b5b6d16b7858a154c66151b5149d3ab82f",
+    "git_blob": "3f002aec8a64bbc47d470c6bca77ed6068e31100",
+    "lines": 132,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r041",
+      "b59r042"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        132
+      ]
+    ],
+    "semantic_summary_zh": "Legacy与Paginated ordinal状态分离；初始从history_base边界开始，每advance checked_add，耗尽后current typed IO Err。恢复先核首SessionMeta，再逆扫最后可解析记录并要求ordinal；检查继承parent prefix完整后才允许续写。",
+    "key_ranges": [
+      [
+        17,
+        54
+      ],
+      [
+        56,
+        101
+      ],
+      [
+        103,
+        132
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "会话事件序号/冷恢复资格，不是训练step或权重版本。",
+    "limitations": [
+      "132行全文静态；逆扫拒绝行继续是原行为，不把该恢复路径等同每个历史payload已经验真。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/reverse_jsonl_scanner.rs",
+    "bytes": 5456,
+    "sha256": "3c5f425981590def6cdd8bd46ada040133d8989a6e09762ca89622f92dc20bd3",
+    "git_blob": "70919a7e61c3f76154003f5b4ec3d9c5aa6ad913",
+    "lines": 151,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r043",
+      "b59r044"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        151
+      ]
+    ],
+    "semantic_summary_zh": "只读Read+Seek的JSONL逆向扫描器；固定64KiB块，new_at约束logical end不超过当前长度；可配置记录字节上限，超限记录不缓存/不解析；解析拒绝与I/O错误区分且后续可继续。",
+    "key_ranges": [
+      [
+        19,
+        66
+      ],
+      [
+        68,
+        145
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "给历史ordinal/名称尾查等消费的存储扫描；没有模型权重解码。",
+    "limitations": [
+      "151行全文静态；new默认不限制单记录大小，limit仅按调用者选择；未执行文件读取。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/reverse_jsonl_scanner_tests.rs",
+    "bytes": 4932,
+    "sha256": "4552c73ad5ad11bbd243f9f922447202dd669317eecfc56323b57e8620c3f8cd",
+    "git_blob": "044fd68e7c55064cffee1669e42deaa511ca5861",
+    "lines": 168,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r045",
+      "b59r046"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        168
+      ]
+    ],
+    "semantic_summary_zh": "九项既有测试覆盖倒序、JSON拒绝后继续、记录大小门、无尾换行、固定前缀、截断末记录、空白、64KiB边界及跨三块。",
+    "key_ranges": [
+      [
+        41,
+        119
+      ],
+      [
+        121,
+        168
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "持久JSONL扫描功能回归，不是模型/科学检验。",
+    "limitations": [
+      "168行全文静态；9测试未执行。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/rollout_file_name.rs",
+    "bytes": 2621,
+    "sha256": "c3ef4b386fcbb28f8b8a9235e685ece9f9c4bc42931ba1e84d38d11826f19112",
+    "git_blob": "61ad43cdef23e62a23838993b4ba875555827bfe",
+    "lines": 87,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r047"
+    ],
+    "read_ranges": [
+      [
+        1,
+        87
+      ]
+    ],
+    "semantic_summary_zh": "canonical文件名解析/渲染保留秒级timestamp、稳定thread ID、独立rollout ID；普通文件两ID同值，revert后用下划线后缀表示新不可变rollout；支持compressed suffix统一解析。",
+    "key_ranges": [
+      [
+        10,
+        20
+      ],
+      [
+        26,
+        87
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "准确区分会话身份与历史文件身份；均非模型parameter checkpoint ID。",
+    "limitations": [
+      "87行全文静态；未执行文件名roundtrip。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/rollout_file_name_tests.rs",
+    "bytes": 1096,
+    "sha256": "980f12195d56c148efda391fada9383d4491ce2961c169e6e3100953622f0868",
+    "git_blob": "9a62a16fd31838f9357df0e5a96728af7fc6b748",
+    "lines": 29,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r048"
+    ],
+    "read_ranges": [
+      [
+        1,
+        29
+      ]
+    ],
+    "semantic_summary_zh": "单项已有测试用普通/不同rollout ID两组精确canonical文件名验证render和parse往返。",
+    "key_ranges": [
+      [
+        7,
+        29
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "持久命名格式回归。",
+    "limitations": [
+      "29行完整静态；1测试2正常案例未执行。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/rollout_reference_index.rs",
+    "bytes": 6080,
+    "sha256": "0b2ec02dc6f475cfca877f2d4c07e9cd8cb15f5e19afae7944899fcccedf5b95",
+    "git_blob": "1e94bd03df03d0273eef7a3eee55701deed100f0",
+    "lines": 187,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r049",
+      "b59r050"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        187
+      ]
+    ],
+    "semantic_summary_zh": "扫active+archived实际metadata，按不可变rollout ID保留首次条目，建立direct history_base引用计数和thread到rollouts映射；跳过不可读/非法发现，限时scan遇deadline返回None而不交部分index。",
+    "key_ranges": [
+      [
+        19,
+        90
+      ],
+      [
+        92,
+        161
+      ],
+      [
+        164,
+        182
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "给压缩与历史维护提供direct reference消费者；不是递归NDU图或模型依赖图。",
+    "limitations": [
+      "187行全文静态；deadline在目录/entry边界检查，不能表述为每次I/O硬截止；索引是扫描时可发现直接边，未认证全历史。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/rollout_reference_index_tests.rs",
+    "bytes": 6321,
+    "sha256": "43386f33a60075446fdc1c32328c005f3c09bafa3f94f89c2168ea3441e29acd",
+    "git_blob": "1c4a57cd851fa6d1d71cd2e7f191ca94930b19ed",
+    "lines": 196,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r051",
+      "b59r052"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        196
+      ]
+    ],
+    "semantic_summary_zh": "五项既有回归覆盖active/archive/压缩直接history_base、active同ID优先、同thread多rollout、自引用不计数和已过期deadline返回None；普通临时JSONL fixture。",
+    "key_ranges": [
+      [
+        15,
+        138
+      ],
+      [
+        140,
+        196
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "对会话历史direct reference index作功能回归；无NDU/参数DAG。",
+    "limitations": [
+      "196行完整静态；5测试未执行。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/search.rs",
+    "bytes": 11309,
+    "sha256": "0ebb4432d3cebc7e4fa905165615c328f6a4111fc05b15ab08f3dc36cf1576ad",
+    "git_blob": "fb086a79f9ae91d017e1741b7d393a14127415bd",
+    "lines": 351,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r053",
+      "b59r054",
+      "b59r055"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        351
+      ]
+    ],
+    "semantic_summary_zh": "按active/archive做literal大小写不敏感rollout查找：plain优先真实rg，缺可执行才用行扫；compressed经透明reader解码并只从user/assistant文本生成snippet。JSON转义与正则escape分离，UTF8按字符截前48/后96。",
+    "key_ranges": [
+      [
+        43,
+        118
+      ],
+      [
+        120,
+        176
+      ],
+      [
+        178,
+        240
+      ],
+      [
+        250,
+        351
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "静态范围差异待消费者核对：plain命中原始JSONL任意字段，compressed必须产生conversation文本snippet才入集；不能预先称外部搜索结果完全表示无关。"
+    ],
+    "product_chain_zh": "明确只读文本conversation；InputImage/InputAudio在snippet提取被排除，不是多模态encoder或输出portfolio评价。",
+    "limitations": [
+      "351行全文静态；0rg/文件/测试执行。compressed next_line各调用直接await，没有看到取消后复用。rg子进程取消终态未在该文件证明。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/session_index.rs",
+    "bytes": 9885,
+    "sha256": "a89138f2add77249ed7c6c48bfb7536052dd371277c1b3a28fe57df28b8c3239",
+    "git_blob": "ecfcf44796bd86b21598fa970f5ff3d59b1b9a8e",
+    "lines": 300,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r056",
+      "b59r057",
+      "b59r058"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        300
+      ]
+    ],
+    "semantic_summary_zh": "append-only会话名称JSONL，进程内mutex序列化append/remove，remove以temp rename重写。按ID逆扫最新名称、batch顺扫覆盖；按名称逆扫先见ID去重，候选必须实际loadable并在source/provider过滤后按mtime排序，避免较新不可恢复项遮住旧正常项。",
+    "key_ranges": [
+      [
+        31,
+        105
+      ],
+      [
+        107,
+        153
+      ],
+      [
+        173,
+        233
+      ],
+      [
+        246,
+        296
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "真实名称→thread→rollout恢复选择链；不读取numeric head或参数checkpoint。",
+    "limitations": [
+      "300行全文静态；mutex限本进程，不表述为跨进程事务。名称解析/SQLite路径回退的状态与新神经训练无关。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/session_index_tests.rs",
+    "bytes": 14597,
+    "sha256": "96d9afcfc0c515a09f3bd456137452e30b5feb45b42b027b4ec3e35a71c34828",
+    "git_blob": "419701e5371cc525b206b6a35df5d23d31ca3ae6",
+    "lines": 435,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r059",
+      "b59r060",
+      "b59r061",
+      "b59r062"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        360
+      ],
+      [
+        361,
+        435
+      ]
+    ],
+    "semantic_summary_zh": "十项既有回归覆盖append顺序最新名称、missing/partial rollout不会遮住旧同名可恢复项、rename不复用历史名、provider/source先过滤后排序、单/批ID尾查和无换行有效EOF及坏行容忍。",
+    "key_ranges": [
+      [
+        69,
+        200
+      ],
+      [
+        202,
+        272
+      ],
+      [
+        274,
+        435
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "真实thread名称与恢复候选查询功能；非权重恢复。",
+    "limitations": [
+      "435行全文静态；10测试未执行。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/sqlite_metrics.rs",
+    "bytes": 1171,
+    "sha256": "841dfe55da698e3967359c157b28b4369f84341057d4165995427ad1a0936be6",
+    "git_blob": "7601e797291def15faca52ba15dcbe79a9b1cbfe",
+    "lines": 40,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r063"
+    ],
+    "read_ranges": [
+      [
+        1,
+        40
+      ]
+    ],
+    "semantic_summary_zh": "把codex_state DbTelemetry转发至MetricsClient，追加有界originator标签；统计发送错误被忽略保持best-effort。",
+    "key_ranges": [
+      [
+        9,
+        40
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "SQLite观测适配，不是NDU训练指标producer或成功门。",
+    "limitations": [
+      "40行全文静态；无遥测发送。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/state_db.rs",
+    "bytes": 24770,
+    "sha256": "0d98379fc9f538015912791de99e0982a5f8eef43be6ba87773375e842f3d76d",
+    "git_blob": "321096849e99c94a3d7c72d304fefb217f26b7b2",
+    "lines": 742,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r064",
+      "b59r065",
+      "b59r066",
+      "b59r067",
+      "b59r068",
+      "b59r069",
+      "b59r070"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        360
+      ],
+      [
+        361,
+        480
+      ],
+      [
+        481,
+        600
+      ],
+      [
+        601,
+        720
+      ],
+      [
+        721,
+        742
+      ]
+    ],
+    "semantic_summary_zh": "真实SQLite状态入口与startup backfill门，owner init失败显式close；可选非owner查询要求backfill已complete。把Cursor的optional ID送到DB anchor，按相同SQLite home过滤list、补足有效rollout条目。reconcile/read-repair保护已选择rollout路径、显式title/git信息、Paginated memory_mode；增量apply与touch日志错误。",
+    "key_ranges": [
+      [
+        38,
+        190
+      ],
+      [
+        202,
+        286
+      ],
+      [
+        292,
+        481
+      ],
+      [
+        516,
+        601
+      ],
+      [
+        603,
+        718
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "F59-02待具体写接口上下文核对：reconcile的get_thread(...).await.ok().flatten()把数据库读取Err当作没有现存行，read_repair快路径也在读取Err后落到slow reconcile。与“不知道selected rollout便不可切换”的注释合同不一致；最小方向是保留未知并提前返回而非当缺失。"
+    ],
+    "product_chain_zh": "会话metadata/selected-history冷恢复的实际消费者；memory_mode是文本记忆资格，不是数值θ或encoder参数。DB list保留ID与文件fallback丢ID有明确分支差异。",
+    "limitations": [
+      "742行全文静态；0SQLite/回归执行。30秒startup门是backfill调用之间检查，不声称硬终止I/O。没有把错误路径静态分析写成实际数据损坏。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/state_db_tests.rs",
+    "bytes": 11912,
+    "sha256": "5f262aca783794c93f217b39034822604208fc0e13f0f4780aba5843dad64a4e",
+    "git_blob": "866b6aed5136f7e6f8ce65bce2a3c1460954efc9",
+    "lines": 366,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r071",
+      "b59r072",
+      "b59r073",
+      "b59r074"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        360
+      ],
+      [
+        361,
+        366
+      ]
+    ],
+    "semantic_summary_zh": "八项既有回归覆盖timestamp/ID cursor投影、错SQLite home不访问/清理、等待并发backfill完成及超时、显式title保护、filesystem repair不切换selected rollout、Paginated memory_mode保持。fixture用真实临时StateRuntime和普通JSONL。",
+    "key_ranges": [
+      [
+        16,
+        90
+      ],
+      [
+        92,
+        155
+      ],
+      [
+        157,
+        306
+      ],
+      [
+        308,
+        366
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "SQLite恢复契约的实际功能测试入口；selected rollout保护是明确已有意图。",
+    "limitations": [
+      "366行完整静态；8测试未执行；未覆盖lookup Err与确定None的分流。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/rollout/src/tests.rs",
+    "bytes": 59627,
+    "sha256": "b629f240458f98aee1567a3aa2a4fe64d88e478cb2689432edf8a8a746dcc17d",
+    "git_blob": "a4496eae8541861ce57fb9df11e4ade3a696b28a",
+    "lines": 1860,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r075",
+      "b59r076",
+      "b59r077",
+      "b59r078",
+      "b59r079",
+      "b59r080",
+      "b59r081",
+      "b59r082",
+      "b59r083",
+      "b59r084",
+      "b59r085",
+      "b59r086",
+      "b59r087",
+      "b59r088",
+      "b59r089",
+      "b59r090"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        360
+      ],
+      [
+        361,
+        480
+      ],
+      [
+        481,
+        600
+      ],
+      [
+        601,
+        720
+      ],
+      [
+        721,
+        840
+      ],
+      [
+        841,
+        960
+      ],
+      [
+        961,
+        1080
+      ],
+      [
+        1081,
+        1200
+      ],
+      [
+        1201,
+        1320
+      ],
+      [
+        1321,
+        1440
+      ],
+      [
+        1441,
+        1560
+      ],
+      [
+        1561,
+        1680
+      ],
+      [
+        1681,
+        1800
+      ],
+      [
+        1801,
+        1860
+      ]
+    ],
+    "semantic_summary_zh": "完整既有crate回归覆盖canonical JSON浮点token_count decoder、SQLite stale/mismatched/missing/custom路径回退、stable thread与immutable rollout ID、未知history_mode拒绝、完整summary/preview/provider/source/mtime与分页。特别1540–1677明确固定timestamp-only文件fallback跳过同秒剩余项，是原兼容限制而非本批新缺陷。",
+    "key_ranges": [
+      [
+        51,
+        73
+      ],
+      [
+        125,
+        343
+      ],
+      [
+        643,
+        1056
+      ],
+      [
+        1058,
+        1377
+      ],
+      [
+        1379,
+        1538
+      ],
+      [
+        1540,
+        1677
+      ],
+      [
+        1680,
+        1860
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "前置list.rs笔记的暂定F59-01现撤销为“原测试明确承认的限制”，不准备不兼容修复；若未来需要无遗漏新cursor应独立版本化兼容需求。canonical decoder既有浮点fixture不等于ordinal恢复已使用同decoder。"
+    ],
+    "product_chain_zh": "会话发现/恢复与文本事件兼容回归；有实际model用量字段JSON例子但无权重训练或NDU代码。",
+    "limitations": [
+      "1860行全部静态；未执行原测试；没有以本轮schema元数据核对替代Rust gate。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/src/active_turn_registry.rs",
+    "bytes": 2855,
+    "sha256": "5b9a73f89c7929f8a12f4d74aeb06460a10c0fa0f54e6f08ec6f175c60175177",
+    "git_blob": "74652810b472bf7d7d4c268bc177dacd94057873",
+    "lines": 97,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r167"
+    ],
+    "read_ranges": [
+      [
+        1,
+        97
+      ]
+    ],
+    "semantic_summary_zh": "MCP request ID与(thread,turn)双向路由，注册替换旧request路由；warning入队、finish删除路由+响应入队均在同一Mutex内，保证warning排在最终响应之前或丢弃。numeric/string RequestId保持typed区分。",
+    "key_ranges": [
+      [
+        9,
+        13
+      ],
+      [
+        30,
+        45
+      ],
+      [
+        54,
+        79
+      ],
+      [
+        82,
+        97
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "同(thread,turn)被不同request注册时的互反映射依赖caller唯一turn合同；本文件没有验证，待真实runner消费确认，不能直接算产品缺陷。"
+    ],
+    "product_chain_zh": "把实际Codex turn事件关联到MCP请求和取消；不包含NDU或模型数值计算。",
+    "limitations": [
+      "97行完整静态，无并发或毒化复现、无测试执行。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/src/active_turn_registry_tests.rs",
+    "bytes": 2438,
+    "sha256": "3e5f8c6e7fc0ddb5026289d0fcc4dbba0fe4268c21cf1edab05a913a5ccd2a20",
+    "git_blob": "55c7ffe3df31775a599c18eb0a33910d189fe55c",
+    "lines": 70,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r168"
+    ],
+    "read_ranges": [
+      [
+        1,
+        70
+      ]
+    ],
+    "semantic_summary_zh": "两项既有正常回归覆盖数字7与字符串7的独立turn路由、同request ID复用替换旧turn。",
+    "key_ranges": [
+      [
+        7,
+        49
+      ],
+      [
+        51,
+        70
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "未覆盖同一(thread,turn)不同request情形；是否允许仍需caller合同。"
+    ],
+    "product_chain_zh": "验证MCP路由类型及替换语义，没有模型训练。",
+    "limitations": [
+      "70行完整静态；未执行测试。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/src/codex_tool_config.rs",
+    "bytes": 15317,
+    "sha256": "bd88e7778e37af06fee3491421f100d9926c3ad701373eabd58d629279b5f670",
+    "git_blob": "b9c8aa850551f091708191498a4cb4b443edd7d9",
+    "lines": 432,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r169",
+      "b59r094",
+      "b59r095",
+      "b59r096"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        360
+      ],
+      [
+        361,
+        432
+      ]
+    ],
+    "semantic_summary_zh": "codex工具接受严格kebab-case文本prompt、模型名、cwd、审批/sandbox及配置覆盖，经ConfigBuilder正常构建effectiveConfig；reply兼容conversationId但优先threadId。JSONSchema明确最终结果threadId/content。内联三测试固定schema与已移除profile拒绝。",
+    "key_ranges": [
+      [
+        21,
+        63
+      ],
+      [
+        103,
+        137
+      ],
+      [
+        139,
+        187
+      ],
+      [
+        189,
+        240
+      ],
+      [
+        243,
+        272
+      ],
+      [
+        274,
+        432
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "本接口仅字符串prompt和模型provider配置，未暴露原始四模态encoder/共享数值θ或NDU参数；typed配置存在不等于该科学模型已接入。"
+    ],
+    "product_chain_zh": "MCP文本请求→core ConfigBuilder→后继ThreadManager；输出schema文本content，无四输出portfolio的tensor/utility合同。",
+    "limitations": [
+      "432行完整静态；原审批与sandbox语义原字保留，未调用/修改配置。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/src/codex_tool_runner.rs",
+    "bytes": 17136,
+    "sha256": "80327d371bdf6f1648688ffa2f6e2c7fae68ba1835337f3e9bc7bba156fcebb7",
+    "git_blob": "e8c04b96ab58aa64359f0f89e7be2714db0d0087",
+    "lines": 421,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r097",
+      "b59r098",
+      "b59r099",
+      "b59r100"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        340
+      ],
+      [
+        341,
+        421
+      ]
+    ],
+    "semantic_summary_zh": "实际MCP worker以文本UserInput构造TurnInputRequest，start_thread后start_turn_if_idle；reply用start_or_steer_turn。注册typed request→turn，独立next_event消费并把全部事件通知，只有Error/TurnComplete/next_event Err结束并finish，审批转专用handler。最终结果是threadId与文本。",
+    "key_ranges": [
+      [
+        33,
+        60
+      ],
+      [
+        66,
+        134
+      ],
+      [
+        136,
+        195
+      ],
+      [
+        196,
+        299
+      ],
+      [
+        312,
+        398
+      ],
+      [
+        400,
+        421
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "TurnAborted/ShutdownComplete只转通知，不结束request；需与取消通知及registry生命周期合读，暂不声明实际挂起。reply Steered可复用同turn，需核多请求对应与next_event消费者独占合同。新thread初始提交失败后保留可恢复threadId是现有行为，不自动称泄漏。"
+    ],
+    "product_chain_zh": "真实外部模型session/事件执行通路；ImageGeneration/Realtime事件转发不等于研究四输出joint min/mean、递归NDU或827123参数head已接入。",
+    "limitations": [
+      "421行完整静态；一项结构化返回回归未运行，无并发重现或状态放宽。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/src/exec_approval.rs",
+    "bytes": 4799,
+    "sha256": "b51246f83113b63973fd5b2518f2bf297101642cc2a5d2bbdc6237caf908cdf8",
+    "git_blob": "529631536363d4e5c19e3ea6f5f9d393fc8285a1",
+    "lines": 145,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r101",
+      "b59r102"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        145
+      ]
+    ],
+    "semantic_summary_zh": "把core exec审批事件序列化为带thread/call/event身份的elicitation请求，后台oneshot接收decision后提交原ExecApproval；解析错误转为拒绝。源码明确此响应shape仍是自有decision而非MCP标准action/content。",
+    "key_ranges": [
+      [
+        17,
+        48
+      ],
+      [
+        50,
+        108
+      ],
+      [
+        110,
+        145
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "传输oneshot关闭仅日志return，与解析失败的显式denied不同；普通断开后的审批终结由core/连接生命周期决定，本批不扩成权限或安全结论。"
+    ],
+    "product_chain_zh": "执行审批控制面；保持原授权语义，不是NDU约束、encoder或模型训练。",
+    "limitations": [
+      "145行完整静态；没有调用审批工具或改变权限。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/src/extension_event_sink.rs",
+    "bytes": 2869,
+    "sha256": "0aabafca8649bf8e69dce69fe6bafa2e8a3ccc01d5ac724ca1cba030b66b9926",
+    "git_blob": "7c802cd246dde22f4529d4d2edaa1ce49cdabca9",
+    "lines": 89,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r103"
+    ],
+    "read_ranges": [
+      [
+        1,
+        89
+      ]
+    ],
+    "semantic_summary_zh": "MCP extension sink只支持有合法threadId+turnId且仍在active registry的warning；UTF-8边界256B截断，锁内发送使警告与最终响应顺序一致，其余事件明确丢弃。",
+    "key_ranges": [
+      [
+        14,
+        38
+      ],
+      [
+        40,
+        84
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "类型实现不代表通用extension所有事件均已输送；只有warning走这一adapter。"
+    ],
+    "product_chain_zh": "扩展状态通知适配器，不是数值utility/权重梯度消费。",
+    "limitations": [
+      "89行完整静态；边界与权限保持。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/src/extension_event_sink_tests.rs",
+    "bytes": 6330,
+    "sha256": "b5c8c4474371e227095a361d2978db619cdbf06ac10f24203b513a1062ae58db",
+    "git_blob": "806b573a6d0bf3700ffc928b3e706e06e65f52d5",
+    "lines": 190,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r104",
+      "b59r105"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        190
+      ]
+    ],
+    "semantic_summary_zh": "五项既有正常fixture验证warning排响应之前、typed requestId区分、匹配active turn、UTF-8 256B截断、generic extension事件丢弃。",
+    "key_ranges": [
+      [
+        20,
+        65
+      ],
+      [
+        67,
+        132
+      ],
+      [
+        134,
+        190
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "使用当前线程通道yield验证局部adapter；不等于真实多request并行runner已完成或关闭。"
+    ],
+    "product_chain_zh": "warning数据合同与MCP响应顺序的库内测试。",
+    "limitations": [
+      "190行完整静态，无测试执行。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/src/lib.rs",
+    "bytes": 9896,
+    "sha256": "347891192d0a2e748a21d0225e25a36a3de7bc5f9105c609bae42b3c023dddab",
+    "git_blob": "b972521ddcca345a50f7b476886c663e24759f5b",
+    "lines": 275,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r106",
+      "b59r107",
+      "b59r108"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        275
+      ]
+    ],
+    "semantic_summary_zh": "MCP executable实际初始化effectiveConfig、auth/residency、otel、stateDB、EnvironmentManager及MessageProcessor；stdin有界128，outgoing为无界；三Tokio任务读JSONL/串行dispatch/写stdout，join等待关闭。初始化明确拒绝workload身份。",
+    "key_ranges": [
+      [
+        62,
+        112
+      ],
+      [
+        126,
+        178
+      ],
+      [
+        180,
+        219
+      ],
+      [
+        225,
+        275
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "退出依赖所有outgoing Arc释放；spawned session请求的持有者要与processor生命周期合读，不能仅据join注释认定所有任务已清理。128只适用于incoming，不是全服务队列上限。"
+    ],
+    "product_chain_zh": "真实MCP进程→ThreadManager/provider/执行环境控制链；并无研究encoder/checkpoint/NDU后端加载。",
+    "limitations": [
+      "275行完整静态；两内联otel测试未运行，外部workload测试未在此文件覆盖。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/src/main.rs",
+    "bytes": 455,
+    "sha256": "439b50c46af355efb5bb6eb145e7a8e7e01167603af8c74f35fb6c184892ab9a",
+    "git_blob": "350647441af326579ecc2cf8b125da69c3d058a9",
+    "lines": 18,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r109"
+    ],
+    "read_ranges": [
+      [
+        1,
+        18
+      ]
+    ],
+    "semantic_summary_zh": "18行入口通过arg0_dispatch_or_else启动run_main，空CLIoverrides、strict_config=false；没有独立模型或训练逻辑。",
+    "key_ranges": [
+      [
+        1,
+        18
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "MCP可执行启动接线。",
+    "limitations": [
+      "静态全读；未启动可执行。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/src/message_processor.rs",
+    "bytes": 23970,
+    "sha256": "a65a3543ea4033c22d103e7a2fd9506d9da3caa879b279c82bf18ee5549293f0",
+    "git_blob": "35243556cb1d909e170846821071ad2e1c2ea788",
+    "lines": 614,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r110",
+      "b59r111",
+      "b59r112",
+      "b59r113",
+      "b59r114",
+      "b59r115"
+    ],
+    "read_ranges": [
+      [
+        1,
+        116
+      ],
+      [
+        117,
+        231
+      ],
+      [
+        232,
+        351
+      ],
+      [
+        352,
+        471
+      ],
+      [
+        472,
+        591
+      ],
+      [
+        592,
+        614
+      ]
+    ],
+    "semantic_summary_zh": "实际装配git attribution、HeptaGovernance、HeptaMemory、图像生成与skills，并创建SessionSource::Mcp的ThreadManager。HeptaMemory明确CognitiveRuntime::Absent、local_turn_lifecycle_enabled=false。codex/reply各spawn独立worker；取消仅向core提交Interrupt后unregister warning路由，没有保存JoinHandle或worker取消令牌。",
+    "key_ranges": [
+      [
+        47,
+        152
+      ],
+      [
+        154,
+        258
+      ],
+      [
+        260,
+        399
+      ],
+      [
+        401,
+        538
+      ],
+      [
+        549,
+        614
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "确认本MCP入口尚无认知runtime实例/本地turn生命周期；不能把安装HeptaMemory类型说成neuron训练接通。部分已识别resource/prompt/logging请求仅日志，无响应，仍是prototype未完成接口。取消worker是否会继续等待需结合core终态与suite，不宣称已实测挂起。reply允许Steered而每请求独立事件consumer，需补当前turn多请求的明确所有权合同。"
+    ],
+    "product_chain_zh": "这是实际消费者层的断点证据：text config→provider core可运行、memory扩展安装但cognitive absent；无研究checkpoint→recursive NDU调用。",
+    "limitations": [
+      "614行完整静态；0 H/模型/项目执行，未改变feature、owner或权限。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/src/outgoing_message.rs",
+    "bytes": 18992,
+    "sha256": "4dca0bc047665b4d37b114605b7321af4d084c5a297d5fb6cda17fd8c6d65252",
+    "git_blob": "8e8a2c683cb9bc2f5042456eb7bbb58306226222",
+    "lines": 492,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r116",
+      "b59r117",
+      "b59r118",
+      "b59r119",
+      "b59r120"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        353
+      ],
+      [
+        354,
+        464
+      ],
+      [
+        465,
+        492
+      ]
+    ],
+    "semantic_summary_zh": "无界outgoing sender管理typed request→oneshot callbacks；标准响应删除resultType=complete以保持旧wire合同；Event平铺并加入request/thread meta。六个内联正常序列化/metadata测试完整。",
+    "key_ranges": [
+      [
+        26,
+        80
+      ],
+      [
+        82,
+        144
+      ],
+      [
+        146,
+        235
+      ],
+      [
+        237,
+        492
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "send_request入map后发送结果被忽略；客户端JSON-RPC error在processor只日志，未与callback完成关联。该控制面错误路径缺少终结/清理合同，待普通单元回归设计，不进行断连/攻击复现。unbounded队列不能称128消息全局资源上限。"
+    ],
+    "product_chain_zh": "MCP消息适配与异步审批回调，不消费NDU、tensor或checkpoint。",
+    "limitations": [
+      "492行静态完整；0执行。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/src/patch_approval.rs",
+    "bytes": 4402,
+    "sha256": "646132fc3ac04697c0b1f22dfa9fb5ffd73fa9e808e17cb02a130fdc221f48b4",
+    "git_blob": "9cc18159088fa91d28db25eed36931f00162829b",
+    "lines": 140,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r121",
+      "b59r122"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        140
+      ]
+    ],
+    "semantic_summary_zh": "原patch审批事件传送changes/reason/grant_root与typed身份；oneshot接收关闭或反序列化失败都明确提交denied，正常decision交原core Op::PatchApproval。",
+    "key_ranges": [
+      [
+        20,
+        41
+      ],
+      [
+        43,
+        99
+      ],
+      [
+        101,
+        140
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "patch在transport失败明确拒绝，与exec_approval仅日志返回形成普通终结行为差异；不修改批准条件或进行绕过分析。"
+    ],
+    "product_chain_zh": "工具审批控制面，非研究输出portfolio优化。",
+    "limitations": [
+      "140行完整静态；无审批执行或权限变更。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/tests/all.rs",
+    "bytes": 153,
+    "sha256": "f484e46e22db99bab05787768d047b60251f6ba95e24387f75034c1dfa1980a3",
+    "git_blob": "fdf98aa9455bffb74f4dc11df6d237aa948248ef",
+    "lines": 5,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r123"
+    ],
+    "read_ranges": [
+      [
+        1,
+        5
+      ]
+    ],
+    "semantic_summary_zh": "集成二进制唯一tests/suite模块入口，并在test crate允许expect。",
+    "key_ranges": [
+      [
+        1,
+        5
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "原测试接线。",
+    "limitations": [
+      "5行完整静态；未执行。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/tests/common/lib.rs",
+    "bytes": 542,
+    "sha256": "d8a2258a8d36207144c8712ca89be505cea563c0dd33653e192199e29efc73ea",
+    "git_blob": "503e75311897933a5ad25f2921008be242a7a634",
+    "lines": 14,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r124"
+    ],
+    "read_ranges": [
+      [
+        1,
+        14
+      ]
+    ],
+    "semantic_summary_zh": "公开McpProcess、mock响应server和3种SSE响应构造器，复用core shell格式化辅助。",
+    "key_ranges": [
+      [
+        1,
+        14
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "正常MCP集成fixture，不是模型训练数据。",
+    "limitations": [
+      "14行完整静态。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/tests/common/mcp_process.rs",
+    "bytes": 14602,
+    "sha256": "e437b90dac12fda18291c79d326c7e1a41974d7b208d65bf17b1c600ba143fe9",
+    "git_blob": "f1ad725d24b04b5b54476c5c75078b3081c529ad",
+    "lines": 398,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r125",
+      "b59r126",
+      "b59r127",
+      "b59r128"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        360
+      ],
+      [
+        361,
+        398
+      ]
+    ],
+    "semantic_summary_zh": "集成fixture真实寻找codex-mcp-server二进制、piped JSONL通信与初始化；读取函数按request/event过滤，Drop请求kill并5秒try_wait观察。源码明确kill_on_drop不是已reaped保证。",
+    "key_ranges": [
+      [
+        35,
+        111
+      ],
+      [
+        113,
+        181
+      ],
+      [
+        183,
+        305
+      ],
+      [
+        307,
+        398
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "真实fixture依赖可用native binary；本次只有静态审阅，不能称进程已运行。Drop错误/超时仍无完整OS终态证据。read函数无自身deadline，后续完整suite第40–42行给定原60秒DEFAULT_READ_TIMEOUT。"
+    ],
+    "product_chain_zh": "MCP外部进程正常回归支架，不是实际encoder/模型训练。",
+    "limitations": [
+      "398行全读；不执行spawn/env设置或修改测试。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source",
+    "author_note_correction": {
+      "reason": "After reading actual consumer suite, replace unsupported 15-second assumption with exact 60-second constant; no source or read-credit change.",
+      "source": "codex-rs/mcp-server/tests/suite/codex_tool.rs:40-42"
+    }
+  },
+  {
+    "path": "codex-rs/mcp-server/tests/common/mock_model_server.rs",
+    "bytes": 1373,
+    "sha256": "e08ea9aac06dc93abc44624f4a13590c69ff8d166dfba1f786aecf8a3e12b095",
+    "git_blob": "7734ae12cd8c603272e37171c97e67ab2bfdce54",
+    "lines": 48,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r129"
+    ],
+    "read_ranges": [
+      [
+        1,
+        48
+      ]
+    ],
+    "semantic_summary_zh": "顺序wiremock /v1/responses SSE响应，Atomic计数并expect固定调用次数；请求数多于fixture会触发测试expect。",
+    "key_ranges": [
+      [
+        11,
+        48
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "本机mock provider接口；响应是静态文本，无模型forward计算。",
+    "limitations": [
+      "48行完整静态。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/tests/common/responses.rs",
+    "bytes": 1866,
+    "sha256": "52425d8bf9e34da953854b830af0e6d8acf5254224d9b262fd37679b4f562a55",
+    "git_blob": "099919a838193e867bec92391dd70a0772c5afd1",
+    "lines": 52,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r130"
+    ],
+    "read_ranges": [
+      [
+        1,
+        52
+      ]
+    ],
+    "semantic_summary_zh": "三个正常SSE构造器生成exec_command、finalassistant、apply_patch模型事件，统一core_test_support响应格式。",
+    "key_ranges": [
+      [
+        6,
+        29
+      ],
+      [
+        31,
+        38
+      ],
+      [
+        40,
+        52
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "工具执行/审批集成fixture；不等于训练输出或模型数值预测。",
+    "limitations": [
+      "52行静态；未执行所构造shell文本。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/tests/suite/codex_tool.rs",
+    "bytes": 24120,
+    "sha256": "092e8a70c5dbcf6f2d99063c1ed046abdd824eaa2e5f16f2b8cc30af8e0d1f4a",
+    "git_blob": "42f799fb2134f5f133f15296811592fe7f78ade6",
+    "lines": 685,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r131",
+      "b59r132",
+      "b59r133",
+      "b59r134",
+      "b59r135",
+      "b59r136"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        360
+      ],
+      [
+        361,
+        480
+      ],
+      [
+        481,
+        600
+      ],
+      [
+        601,
+        685
+      ]
+    ],
+    "semantic_summary_zh": "四个原真实MCP进程+mock provider集成回归：exec审批允许后文件出现、patch拒绝后不应用、base/developer/skills/attribution指令传递、skills预算warning前于完成。固定DEFAULT_READ_TIMEOUT=60s；有原network/Windows条件。",
+    "key_ranges": [
+      [
+        40,
+        202
+      ],
+      [
+        232,
+        368
+      ],
+      [
+        370,
+        520
+      ],
+      [
+        522,
+        601
+      ],
+      [
+        603,
+        685
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "没有codex-reply Steered、多请求共享turn、取消/JSON-RPC error审批关闭的回归。model是顺序SSE mock而非实际数值forward；network条件与timeout保持原样。"
+    ],
+    "product_chain_zh": "可核验的正常consumer测试覆盖provider文本与工具事件；没有研究四模态joint/NDU或checkpoint训练。",
+    "limitations": [
+      "685行全读；0测试/网络/凭据读取，fixture源码中的假auth只作为数据。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/mcp-server/tests/suite/mod.rs",
+    "bytes": 16,
+    "sha256": "2471fec0b27c67892070bef36a37c2124d590cf676ebf6052bfb608e9b6e4a39",
+    "git_blob": "6b50853b165b5e940a5514b0919bcb45fdb05acb",
+    "lines": 1,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "test_or_test_support_source",
+    "author_read_label": "test_or_test_support_source",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r137"
+    ],
+    "read_ranges": [
+      [
+        1,
+        1
+      ]
+    ],
+    "semantic_summary_zh": "单行引入codex_tool集成模块。",
+    "key_ranges": [
+      [
+        1,
+        1
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "测试模块接线。",
+    "limitations": [
+      "静态，未执行。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/core/src/agent/control/spawn.rs",
+    "bytes": 53544,
+    "sha256": "866185b265c2fb4bc4eec8a471a12fcc4febcf5a596aa442252ab44063bd6f9f",
+    "git_blob": "b901073f6d1a3e7159bbe6a5b9ab9dd575b6b106",
+    "lines": 1264,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r138",
+      "b59r139",
+      "b59r140",
+      "b59r141",
+      "b59r142",
+      "b59r143",
+      "b59r144",
+      "b59r145",
+      "b59r146",
+      "b59r147",
+      "b59r148",
+      "b59r149"
+    ],
+    "read_ranges": [
+      [
+        1,
+        113
+      ],
+      [
+        114,
+        233
+      ],
+      [
+        234,
+        353
+      ],
+      [
+        354,
+        451
+      ],
+      [
+        452,
+        536
+      ],
+      [
+        537,
+        656
+      ],
+      [
+        657,
+        773
+      ],
+      [
+        774,
+        891
+      ],
+      [
+        892,
+        994
+      ],
+      [
+        995,
+        1101
+      ],
+      [
+        1102,
+        1219
+      ],
+      [
+        1220,
+        1264
+      ]
+    ],
+    "semantic_summary_zh": "完整agent spawn/fork/resume生产链：V2身份metadata恢复与runtime reload分离，owner parent/live registry/Arc身份/ready环境复核；保留当前权限snapshot、按父执行策略和环境边界恢复。fork flush后读history，按full/lastN保留上下文、删旧multiagent hints、重建child开发指令，最后ThreadManager fork。非V2恢复后代图与完成watcher。",
+    "key_ranges": [
+      [
+        24,
+        151
+      ],
+      [
+        153,
+        223
+      ],
+      [
+        243,
+        590
+      ],
+      [
+        592,
+        796
+      ],
+      [
+        798,
+        1077
+      ],
+      [
+        1079,
+        1264
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "所有history/rollout checkpoint都是上下文，不是θ权重。spawn 704–708提交metadata/residency后仍有analytics、edge持久化、initial-input await，输入Err/cancel后本函数未补偿已交付child；是否由上层保留/回收需独立owner合同与普通生命周期测试，不能把已有F49另一入口修复自动覆盖这里。"
+    ],
+    "product_chain_zh": "把持久文本会话和执行环境恢复为agent runtime，模型配置仅provider/model/reasoning，不加载研究NDU/4head数值checkpoint。",
+    "limitations": [
+      "1264行全读；不复现权限/竞争/异常流程，原owner/交集边界不改。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/core/src/event_mapping.rs",
+    "bytes": 9696,
+    "sha256": "3bc11da93d715a9bb974d3b3cffbcea7d82c3930e2c45f515edecdeaaf0487d9",
+    "git_blob": "7682c219eb8ba0ce66b304a72ae6aca864915dcd",
+    "lines": 259,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r150",
+      "b59r151",
+      "b59r152"
+    ],
+    "read_ranges": [
+      [
+        1,
+        112
+      ],
+      [
+        113,
+        232
+      ],
+      [
+        233,
+        259
+      ]
+    ],
+    "semantic_summary_zh": "ResponseItem→UI/turn事件适配：用户ContentItem的Text/Image URL+detail/Audio URL转UserInput并去相邻媒体标签；assistant仅Text内容，reasoning/websearch/imagegeneration各自独立typed item；上下文developer前缀用于rollback baseline判别。",
+    "key_ranges": [
+      [
+        40,
+        95
+      ],
+      [
+        97,
+        146
+      ],
+      [
+        148,
+        177
+      ],
+      [
+        179,
+        255
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "InputImage/InputAudio在此是URL协议还原，不做encoder；图像生成另typed item，不是音图视频四模态joint portfolio或数值奖励。未认领外部event_mapping_tests全文。"
+    ],
+    "product_chain_zh": "可连接媒体协议层，但与研究bank预编码初值、真实四headdecoder、NDU递归仍缺明确adapter/consumer。",
+    "limitations": [
+      "259行完整静态，未修改任何上下文/权限解释。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/core/src/rollout.rs",
+    "bytes": 1873,
+    "sha256": "1aa136709f80968ee68f4430efcffd6442a2837c34c7c7c78cc43bd83e738bf3",
+    "git_blob": "ca1dcdeb17e5aae098211cabe2b9dc8b3557cb46",
+    "lines": 61,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r153"
+    ],
+    "read_ranges": [
+      [
+        1,
+        61
+      ]
+    ],
+    "semantic_summary_zh": "core Config实现RolloutConfigView，并重导出会话索引/查找/Recorder/分页API；generate_memories是配置布尔值，非训练开关。",
+    "key_ranges": [
+      [
+        1,
+        46
+      ],
+      [
+        48,
+        61
+      ]
+    ],
+    "ordinary_gaps_zh": [],
+    "product_chain_zh": "core直接消费本批rollout持久化与发现库；保存会话context而非模型数值权重。",
+    "limitations": [
+      "61行全读，测试导出不代表本轮执行。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/core/src/rollout_budget.rs",
+    "bytes": 4204,
+    "sha256": "6a64a08e1a4db9ed21b81b5891719de08b13fbf34c45a7b74089811067e11963",
+    "git_blob": "cb4b9f8bd404670cae5b18114e6b2b4043c81a59",
+    "lines": 127,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r154",
+      "b59r155"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        127
+      ]
+    ],
+    "semantic_summary_zh": "一个root-thread会话树共享OnceLock/Mutex加权token账本；优先使用provider明确codex_rollout_budget_units并校finite/nonnegative，否则按采样/未缓存输入权重累计。每thread+window阈值提醒，写history后才标delivered，rearm可重提示。",
+    "key_ranges": [
+      [
+        16,
+        65
+      ],
+      [
+        67,
+        118
+      ],
+      [
+        120,
+        127
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "这是已实现的总token资源计费/提醒，不是多模态成本向量或Merton/NDU最优资源配置；f64账本不提供研究utility的exact-rational保证。config权重有效性需其定义独立核，不凭本文件推未知缺陷。"
+    ],
+    "product_chain_zh": "现有forward资源控制可作为后续typed预算adapter的消费点，但未与NDU策略选择/梯度联结。",
+    "limitations": [
+      "127行完整静态；无配置修改/预算提高/测试执行。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/protocol/src/items.rs",
+    "bytes": 25937,
+    "sha256": "8ccab0dcfc6cab58daab7c078c463aab3aa4579ff04b0a4b7c58e7822f13ce9b",
+    "git_blob": "feaf06387eb075152fb8e348bc4470ff717fd294",
+    "lines": 799,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r156",
+      "b59r157",
+      "b59r158",
+      "b59r159",
+      "b59r160",
+      "b59r161",
+      "b59r162"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        240
+      ],
+      [
+        241,
+        360
+      ],
+      [
+        361,
+        480
+      ],
+      [
+        481,
+        600
+      ],
+      [
+        601,
+        720
+      ],
+      [
+        721,
+        799
+      ]
+    ],
+    "semantic_summary_zh": "完整TurnItem协议定义覆盖用户text/image/audio、assistant文本、reasoning、命令/协作/工具、独立imagegeneration/extension及文件变化。UserMessage保留原content，另提供text、image/audio URL/local path提取；hook XML typed roundtrip和五项内联回归。",
+    "key_ranges": [
+      [
+        40,
+        174
+      ],
+      [
+        175,
+        443
+      ],
+      [
+        466,
+        586
+      ],
+      [
+        588,
+        694
+      ],
+      [
+        696,
+        799
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "schema表达媒体附件和异步工具状态，不包含NDU utility/law、4head joint生成、优化器状态或checkpoint加载合同；AgentMessageContent只有Text，图片独立typed item。路径wireshape验证自身不建立真实plugin来源，源注释边界保持。"
+    ],
+    "product_chain_zh": "产品媒体输入/输出typed传输层，可作为后续研究模型adapter接口；当前没有原始encoder→h0转换或训练梯度。",
+    "limitations": [
+      "799行全读；不做路径攻击复现，不执行tests。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  },
+  {
+    "path": "codex-rs/thread-manager-sample/src/main.rs",
+    "bytes": 16253,
+    "sha256": "f6038e1061ecf30cc2e3aad83fabe2401ea35969846de71af2a5dac47806102a",
+    "git_blob": "123cf96340602db20fa9a8ef96bb056de7d2053c",
+    "lines": 419,
+    "normal_fullfetch": true,
+    "source_origin": "B59_normal_Git_fullfetch_not_semantic_read",
+    "class": "implementation_candidate",
+    "author_read_label": "implementation_candidate",
+    "original_classification_pending": false,
+    "hepta": false,
+    "semantic_read_complete": true,
+    "read_credit": 1,
+    "read_ids": [
+      "b59r163",
+      "b59r164",
+      "b59r165",
+      "b59r166"
+    ],
+    "read_ranges": [
+      [
+        1,
+        120
+      ],
+      [
+        121,
+        239
+      ],
+      [
+        240,
+        352
+      ],
+      [
+        353,
+        419
+      ]
+    ],
+    "semantic_summary_zh": "可执行sample经公开core-api手工构造Config/外部provider/EnvironmentManager，只装image generation扩展，ephemeral会话单次文本turn，把selected item事件转JSONL；普通run_turn无论Err都随后shutdown_and_wait、remove_thread，再传播原turn或shutdown错误。",
+    "key_ranges": [
+      [
+        75,
+        177
+      ],
+      [
+        179,
+        324
+      ],
+      [
+        326,
+        419
+      ]
+    ],
+    "ordinary_gaps_zh": [
+      "sample不是生产NDU模型；没有torch/checkpoint/optimizer，也没有原始多模态encoder。只有普通return路径清理，future取消/runtime退出未由本函数guard覆盖；remove_thread在shutdown Err后仍调用，不能扩大为确认终态。"
+    ],
+    "product_chain_zh": "真实ThreadManager API使用样例，证明provider事件循环可接，但尚未消费研究4head joint/NDU/HIA实现。",
+    "limitations": [
+      "419行全部静态；未运行sample/网络/模型，未改read-only权限。"
+    ],
+    "evidence_origin": "B59_new_visible_full_source"
+  }
+]

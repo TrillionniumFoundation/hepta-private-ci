@@ -1,0 +1,107 @@
+{
+  "schema": "f57-independent-peer-delivery-v1",
+  "directory": "external_memory_import_publication_peer_v1",
+  "planned_library_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/external_memory_import_publication_peer_v1",
+  "local_exact": false,
+  "author": "promise_finalize_v3",
+  "author_delivery": "5f50f0e849e15c824222d4d1c175d3fb04dbd13e",
+  "conclusion": "No new static correctness blocker found in exact four candidates; unchanged source, actual ROOT gates still required.",
+  "payload_count": 5,
+  "payload_bytes": 58872,
+  "payloads": [
+    {
+      "name": "check_text_metadata.js",
+      "bytes": 4852,
+      "sha256": "93c87a99b6d0eb16539bd664e6e5f38566e6897339e0d26cd0b785256597c438",
+      "git_blob": "9e50fcc78324a4d01a7a55aaa6e1af1c12e385a9",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "name": "REPORT_ZH.md",
+      "bytes": 9004,
+      "sha256": "a88b3b997f2171189ae697c4e20f4d30e0ee3e3cb4bd85c6cacd88194c90fadc",
+      "git_blob": "caa5d28d99dc5789906c9a7b4ebd99fdf7c381bd",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "name": "READSET.json",
+      "bytes": 37537,
+      "sha256": "1d49c1f3224797edc44788c61ee12f21a295826b832de735c3e8ccf5838f9be6",
+      "git_blob": "5239e2e69a8e691b891890a5f76fd2383ff5d368",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "name": "TEXT_METADATA_RESULT.json",
+      "bytes": 558,
+      "sha256": "d2448ccb6eccfbe1df02c741cd36a8989ed2d2c9d60e1867edc90f1a78e3367e",
+      "git_blob": "d5ecb6809929b34df0bd7dbe51ed4afe80c9ebcc",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    },
+    {
+      "name": "TEXT_METADATA_INPUT_PINS.json",
+      "bytes": 6921,
+      "sha256": "184d7da891044a953b3b6184522e8d4077f4371323e5d28658599c20d1ea2827",
+      "git_blob": "dc3648484ace8949167fd5223000472e829bbde5",
+      "normal_create": true,
+      "normal_fullfetch": true,
+      "local_exact": false
+    }
+  ],
+  "independent_text_metadata": {
+    "schema": "f57-independent-text-metadata-v1",
+    "status": "NORMAL",
+    "checks": 5923,
+    "author_payloads": 13,
+    "author_payload_bytes": 153174,
+    "targets": 4,
+    "full_hunks": 10,
+    "added": 817,
+    "deleted": 46,
+    "forward_reverse_exact": true,
+    "staged_final_four_files_equal": true,
+    "patch_strings_not_concatenation_equal": true,
+    "unchanged_regions": 5,
+    "old_test_declarations": 8,
+    "new_test_declarations": 11,
+    "peer_ranges": 53,
+    "additional_coverage": 0,
+    "project_execution": 0,
+    "rust_tests": 0,
+    "H_calls": 0,
+    "ref_writes": 0
+  },
+  "reading": {
+    "complete_actual_ranges": 53,
+    "rejected_source_displays": 0,
+    "additional_repo_coverage": 0,
+    "metadata_inventory_output_prior_truncated": true,
+    "metadata_inventory_was_not_source_display": true
+  },
+  "precision_notes": [
+    "REPORT resource_sync.rs references mean the private resource_sync module in memory_import_sync.rs; its complete candidate identity is in the report table.",
+    "Combined patch and staged patches produce identical four complete postimages. Concatenated patch byte strings differ (35204 versus34957 bytes).",
+    "Whole dependency files were normal fetched; source read scope is only what READSET lists. tempfile tag version mapping is attributed to author READSET; API blob was independently fetched/read."
+  ],
+  "remaining": [
+    "ROOT actual bazel-lock-update/fmt/fix/clippy/entire changed crate just test",
+    "Actual platform/rollback/cleanup behavior; no crash, concurrency or universal atomic transaction guarantee"
+  ],
+  "execution": {
+    "H": 0,
+    "local_process": 0,
+    "project": 0,
+    "Rust_compile": 0,
+    "Rust_tests": 0,
+    "science": 0,
+    "ref": 0
+  },
+  "immutability": "All five peer payloads normal create_blob then exact complete fetch; author files unchanged. Final DEL itself receives the same check."
+}

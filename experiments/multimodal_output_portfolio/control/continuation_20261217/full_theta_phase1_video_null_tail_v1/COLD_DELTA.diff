@@ -1,0 +1,184 @@
+{
+  "schema": "full-exact-line-delta.v1",
+  "old_lines": 1201,
+  "new_lines": 1254,
+  "hunk_count": 28,
+  "hunks": [
+    {
+      "old_start_line": 29,
+      "new_start_line": 29,
+      "removed": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-cold-v1\"\nPRODUCER_ROOT = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1\"\nSCHEMA = \"joint-F64-phase-I-three-endpoint-cold-reconstruction-round-context.v2\"\n",
+      "added": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-cold-v1\"\nPRODUCER_ROOT = \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v1\"\nSCHEMA = \"video-null-tail-three-endpoint-cold-reconstruction.v1\"\n"
+    },
+    {
+      "old_start_line": 41,
+      "new_start_line": 41,
+      "removed": "EXPECTED_SOURCE_PINS = {\"neural_media_codecs.py\":[11489,\"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36\"],\"neural_media_model.py\":[42699,\"4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8\"],\"neural_media_tree.py\":[24665,\"d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d\"],\"recursive_ndu_adjoint.py\":[8999,\"25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71\"],\"neural_ndu_bridge.py\":[8779,\"d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6\"],\"worker_helpers.py\":[53465,\"069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165\"],\"empirical_entropic_interval.py\":[8862,\"bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a\"],\"actual_ndu_assessment.py\":[21617,\"7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d\"],\"shared_ndu_step.py\":[25353,\"dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13\"],\"round_context.py\":[19362,\"918e0e629478396a6aa0bb83fd0a77632cb5cc36aef4d95da03f75777acd0dc3\"]}\nPRODUCER_INPUT_PIN = {\"bytes\":36048,\"sha256\":\"bfb1169aa8677967dd8d47b8d23f8be0ad9773f104aa0b9fe38174015e7db592\"}\n",
+      "added": "EXPECTED_SOURCE_PINS = {\"neural_media_codecs.py\":[11489,\"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36\"],\"neural_media_model.py\":[42699,\"4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8\"],\"neural_media_tree.py\":[24665,\"d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d\"],\"recursive_ndu_adjoint.py\":[8999,\"25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71\"],\"neural_ndu_bridge.py\":[8779,\"d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6\"],\"worker_helpers.py\":[53465,\"069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165\"],\"empirical_entropic_interval.py\":[8862,\"bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a\"],\"actual_ndu_assessment.py\":[21617,\"7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d\"],\"shared_ndu_step.py\":[25353,\"dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13\"],\"round_context.py\":[17536,\"190b155bb3ac8e9cc56f8df3535ea4944c02ce659fac989b863d30f27175333b\"],\"video_invariance.py\":[6276,\"37fdce79f7af4df55d76e473ff02733a35436925f9b095cad86386c5d2f95def\"]}\nPRODUCER_INPUT_PIN = {\"bytes\":37511,\"sha256\":\"b5db209b803659d7c11a9b41446afb845fffbdfface5a48950c9c7e4b7770153\"}\n"
+    },
+    {
+      "old_start_line": 52,
+      "new_start_line": 52,
+      "removed": "MENU = {\"train_contexts\":8,\"endpoint_labels\":[\"lambda_1\",\"lambda_1_2\",\"lambda_1_4\"],\"law_names\":[\"continuous_q\",\"fine64_q\",\"legacy_hamilton16\"],\"profile_names\":[\"mean\",\"recursive_mean_variance\",\"implicit_cubic_q8over9\"],\"cold_checkpoints\":3,\"cold_trees\":24,\"model_initial\":24,\"model_advance\":192,\"model_policy\":216,\"model_head\":1824,\"codec_emit\":1824,\"codec_decode_generated\":1824,\"codec_feedback\":1824,\"codec_quality\":1824,\"train_input_target_decodes\":64,\"text_payload_checks\":456,\"prior_text_bytes_comparisons\":152,\"quality_positions\":288,\"candidate_parameter_words\":2481369,\"exact_total_radius_comparisons\":3,\"original_kappa_changes\":0,\"heldout_contexts\":0,\"gradient_calls\":0,\"new_solver_calls\":0,\"new_norm_kernel_calls\":0,\"new_Gram_contractions\":0,\"objective_training_arms\":0,\"candidate_generations\":0,\"automatic_retries\":0}\n",
+      "added": "MENU = {\"train_contexts\":8,\"endpoint_labels\":[\"lambda_1\",\"lambda_1_2\",\"lambda_1_4\"],\"law_names\":[\"continuous_q\",\"fine64_q\",\"legacy_hamilton16\"],\"profile_names\":[\"mean\",\"recursive_mean_variance\",\"implicit_cubic_q8over9\"],\"cold_checkpoints\":3,\"cold_trees\":24,\"model_initial\":24,\"model_advance\":192,\"model_policy\":216,\"model_head\":1824,\"codec_emit\":1824,\"codec_decode_generated\":1824,\"codec_feedback\":1824,\"codec_quality\":1824,\"train_input_target_decodes\":64,\"text_payload_checks\":456,\"prior_text_bytes_comparisons\":152,\"quality_positions\":288,\"candidate_parameter_words\":2481369,\"exact_total_radius_comparisons\":3,\"original_kappa_changes\":0,\"heldout_contexts\":0,\"gradient_calls\":0,\"new_solver_calls\":0,\"new_norm_kernel_calls\":0,\"new_Gram_contractions\":0,\"objective_training_arms\":0,\"candidate_generations\":0,\"automatic_retries\":0,\"sparse_basis_columns_metadata\":48,\"selected_video_support_words\":816,\"nonupdated_word_ranges_per_candidate_at_most\":817,\"invariance_contexts\":24,\"invariance_payload_positions\":1824,\"invariance_nonvideo_positions\":1368,\"invariance_first_feedback_positions\":192,\"invariance_state_actor_positions\":216,\"invariance_leaf_mass_pairs\":5256,\"modality_names\":[\"text\",\"image\",\"audio\",\"video\"],\"additional_gradient_or_codec_calls\":0}\n"
+    },
+    {
+      "old_start_line": 69,
+      "new_start_line": 69,
+      "removed": "",
+      "added": "def filter_reference_sha256():\n    return RUNTIME[\"round_identity\"][\"filter_reference_checkpoint_sha256\"]\n\n\n"
+    },
+    {
+      "old_start_line": 354,
+      "new_start_line": 358,
+      "removed": "    need(split == \"train\" and original is None and not compact, \"this task has train endpoints only\")\n",
+      "added": "    need(split == \"train\" and original is None and not compact and len(historical) == 8,\n         \"this task has train endpoints plus same-full93 invariance data only\")\n"
+    },
+    {
+      "old_start_line": 383,
+      "new_start_line": 388,
+      "removed": "",
+      "added": "            reduced[\"video_invariance\"] = modules[\"video_invariance\"].compare_context(c,actual,record,historical[c])\n"
+    },
+    {
+      "old_start_line": 678,
+      "new_start_line": 684,
+      "removed": "         \"original anchor is infeasible for the common three-law kappa problem\")\n",
+      "added": "         \"retained quarter is partial for the common three-law kappa problem\")\n"
+    },
+    {
+      "old_start_line": 732,
+      "new_start_line": 738,
+      "removed": "        \"filter_reference_checkpoint_sha256\": current_anchor_sha256(),\n",
+      "added": "        \"filter_reference_checkpoint_sha256\": filter_reference_sha256(),\n        \"proposal_origin_checkpoint_sha256\": current_anchor_sha256(),\n"
+    },
+    {
+      "old_start_line": 801,
+      "new_start_line": 808,
+      "removed": "         \"cold entry, nine unchanged actual runtime helpers and pure-data RoundContext adapter\")\n",
+      "added": "         \"cold entry, nine actual runtime helpers, three-origin adapter and invariance helper\")\n"
+    },
+    {
+      "old_start_line": 816,
+      "new_start_line": 823,
+      "removed": "    need(producer_spec[\"schema\"] == \"neural-media-full-theta-phase1-joint-F64-round-context.v2\"\n",
+      "added": "    need(producer_spec[\"schema\"] == \"neural-media-full-theta-phase1-video-null-tail.v1\"\n"
+    },
+    {
+      "old_start_line": 821,
+      "new_start_line": 828,
+      "removed": "         \"same original theta0 and received half, not a rebased problem\")\n",
+      "added": "         \"same theta0 norm center, full93 proposal and retained quarter filter\")\n"
+    },
+    {
+      "old_start_line": 849,
+      "new_start_line": 856,
+      "removed": "         and manifest[\"scientific_status\"] == \"COMPLETE_FIXED_FRESH_JOINT_F64_ONE_LP_THREE_ENDPOINTS\",\n",
+      "added": "         and manifest[\"scientific_status\"] == \"COMPLETE_FIXED_VIDEO_NULL_TAIL_ONE_LP_THREE_ENDPOINTS\",\n"
+    },
+    {
+      "old_start_line": 924,
+      "new_start_line": 931,
+      "removed": "                 \"actual_ndu_assessment\",\"shared_ndu_step\"):\n",
+      "added": "                 \"actual_ndu_assessment\",\"shared_ndu_step\",\"video_invariance\"):\n"
+    },
+    {
+      "old_start_line": 940,
+      "new_start_line": 947,
+      "removed": "def cold_parameter_receipt(raw, layout, original_raw, original_layout, old_edit, label, modules):\n",
+      "added": "def cold_parameter_receipt(raw, layout, original_raw, anchor_raw, original_layout, old_edit, label, support, modules):\n"
+    },
+    {
+      "old_start_line": 950,
+      "new_start_line": 957,
+      "removed": "",
+      "added": "    declared = old_edit[\"selected_support_indices\"]\n    writes = old_edit[\"nonzero_direction_write_indices\"]\n    need(declared == support and len(support) == 816\n         and type(writes) is list and writes == sorted(set(writes))\n         and all(type(k) is int for k in writes) and set(writes) <= set(support)\n         and old_edit[\"exact_zero_direction_copy_including_negative_zero\"] is True,\n         \"complete declared sparse support and bounded write set\")\n    cursor = 0\n    for index in writes+[827123]:\n        need(raw[4*cursor:4*index] == anchor_raw[4*cursor:4*index],\n             \"cold every nonupdated word copied from full93, including negative zero\")\n        cursor = index+1\n    COUNTS[\"algorithm_nonupdated_byte_ranges\"] = COUNTS.get(\"algorithm_nonupdated_byte_ranges\",0)+len(writes)+1\n"
+    },
+    {
+      "old_start_line": 962,
+      "new_start_line": 982,
+      "removed": "                     protected_parameter_words=291920,free_parameter_words=535203)\n",
+      "added": "                     protected_parameter_words=291920,free_parameter_words=535203,\n                     algorithm_support_words=816,algorithm_nonupdated_words_copied_from_proposal=True,\n                     algorithm_actual_write_words=len(writes))\n"
+    },
+    {
+      "old_start_line": 965,
+      "new_start_line": 987,
+      "removed": "",
+      "added": "         and old_edit[\"filter_reference_sha256\"] == filter_reference_sha256()\n"
+    },
+    {
+      "old_start_line": 999,
+      "new_start_line": 1022,
+      "removed": "             previous[\"original_kappa_pass_count\"]\n",
+      "added": "             previous[\"proposal_origin_kappa_pass_count\"]\n"
+    },
+    {
+      "old_start_line": 1001,
+      "new_start_line": 1024,
+      "removed": "         \"cold reference is exactly the received current partial point, never a hardcoded pass count\")\n",
+      "added": "         \"cold proposal quality equals rejected full93; quarter filter stays separate\")\n"
+    },
+    {
+      "old_start_line": 1019,
+      "new_start_line": 1042,
+      "removed": "",
+      "added": "    proposal = parse(producer_file(\"ANCHORED_PROPOSAL.json\",files))\n    basis = parse(producer_file(\"FRESH_BASIS_AND_MATRIX.json\",files))\n    need(proposal[\"basis_report\"] == files[\"FRESH_BASIS_AND_MATRIX.json\"]\n         and basis[\"schema\"] == \"current-video-null-48-basis-and-matrix.v1\"\n         and basis[\"proposal_origin_sha256\"] == current_anchor_sha256()\n         and len(basis[\"basis\"]) == 48,\"same complete declared finite sparse family\")\n    pixels,support = [],[]\n    for i,column in enumerate(basis[\"basis\"]):\n        pixel = column[\"video_output_row\"]\n        need(type(pixel) is int and 0 <= pixel < 12288 and column[\"row\"] == i,\n             \"complete declared video output positions\")\n        indices = list(range(618227+16*pixel,618227+16*(pixel+1)))+[814835+pixel]\n        need(column[\"indices\"] == indices,\"actual shared head3 layout, not arbitrary coordinates\")\n        pixels.append(pixel); support.extend(indices)\n    support.sort()\n    need(len(set(pixels)) == 48 and len(set(support)) == 816\n         and proposal[\"composition\"][\"support_indices\"] == support,\"complete disjoint sparse support\")\n"
+    },
+    {
+      "old_start_line": 1032,
+      "new_start_line": 1072,
+      "removed": "        edit = cold_parameter_receipt(raw,loaded_layout,original_raw,layout,edit_document,label,modules)\n",
+      "added": "        edit = cold_parameter_receipt(raw,loaded_layout,original_raw,anchor_raw,layout,edit_document,label,support,modules)\n"
+    },
+    {
+      "old_start_line": 1038,
+      "new_start_line": 1078,
+      "removed": "            cohort, _, archives = actual_cohort(label,\"train\",candidate,train,modules,sha(raw))\n",
+      "added": "            cohort, _, archives = actual_cohort(label,\"train\",candidate,train,modules,sha(raw),historical=anchors)\n"
+    },
+    {
+      "old_start_line": 1058,
+      "new_start_line": 1098,
+      "removed": "",
+      "added": "        invariance = modules[\"video_invariance\"].finish(label,cohort,actual,anchor)\n        invariance.update(proposal_origin_sha256=current_anchor_sha256(),\n                          filter_reference_sha256=filter_reference_sha256())\n        invariance_pin = WRITER.json(\"invariance/\"+label+\".json\",invariance)\n        need(read_created(invariance_pin) == producer_file(\"invariance/\"+label+\".json\",files),\n             \"whole actual first-feedback, state, actor, nonvideo and three-law invariance data\")\n"
+    },
+    {
+      "old_start_line": 1062,
+      "new_start_line": 1108,
+      "removed": "                    \"archives\":archives,\"structure_file\":structure_pin}\n",
+      "added": "                    \"archives\":archives,\"structure_file\":structure_pin,\n                    \"video_invariance_file\":invariance_pin,\n                    \"video_invariance_condition_pass\":invariance[\"all_conditional_invariance_checks_pass\"]}\n"
+    },
+    {
+      "old_start_line": 1071,
+      "new_start_line": 1119,
+      "removed": "",
+      "added": "            \"full_video_invariance\":invariance_pin,\n"
+    },
+    {
+      "old_start_line": 1095,
+      "new_start_line": 1144,
+      "removed": "    decision = restoration_decision(anchor_status,endpoints,modules,model_check)\n",
+      "added": "    decision = restoration_decision(modules[\"round_state\"][\"filter_endpoint\"][\"quality\"],endpoints,modules,model_check)\n"
+    },
+    {
+      "old_start_line": 1107,
+      "new_start_line": 1156,
+      "removed": "",
+      "added": "        \"filter_reference_sha256\":filter_reference_sha256(),\n"
+    },
+    {
+      "old_start_line": 1128,
+      "new_start_line": 1178,
+      "removed": "",
+      "added": "        \"all3_entire_video_invariance_reports_byte_identical\":True,\n        \"all_nonupdated_candidate_words_copied_from_full93\":True,\n        \"basis_or_direction_derivation_not_reexecuted\":True,\n"
+    }
+  ],
+  "forward_full_bytes_equal": true,
+  "reverse_full_bytes_equal": true,
+  "metadata_only": true,
+  "no_AST_import_compile_or_science": true,
+  "before_git_blob": "1ff80f7e1f01898b0a1bde83ddd99839f4fed6c8",
+  "after_git_blob": "f0ecc3d1fc74655e6933fe6f2a737b14d4a64616",
+  "before_sha256": "75d41e33f519d69d6c2c08a73d6f1d00513e3c4dfa2b79a94622f8a08e84ce1a",
+  "after_sha256": "6cfc8225b99239934fdc33902d22539fd631fa3f7a8969841b6658d5729036c2"
+}

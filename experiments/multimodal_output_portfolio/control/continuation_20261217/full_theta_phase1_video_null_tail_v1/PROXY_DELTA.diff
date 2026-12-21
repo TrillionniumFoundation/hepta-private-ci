@@ -1,0 +1,70 @@
+{
+  "schema": "full-exact-line-delta.v1",
+  "old_lines": 205,
+  "new_lines": 207,
+  "hunk_count": 9,
+  "hunks": [
+    {
+      "old_start_line": 1,
+      "new_start_line": 1,
+      "removed": "\"\"\"Fresh complete F64 quality VJPs at the received partial half checkpoint.\n",
+      "added": "\"\"\"Fresh complete F64 quality VJPs at the fixed rejected full93 proposal origin.\n"
+    },
+    {
+      "old_start_line": 38,
+      "new_start_line": 38,
+      "removed": "                             round_identity, policy_tangents, check, progress):\n",
+      "added": "                             round_identity, first_views, check, progress):\n"
+    },
+    {
+      "old_start_line": 42,
+      "new_start_line": 42,
+      "removed": "         and type(anchor_sha) is str and len(anchor_sha) == 64,\n",
+      "added": "         and anchor_sha == \"acac681858970a22da8d23e1b706f783a628e9c4dc1eb32f150f41bed1d9dab6\"\n         and round_identity[\"filter_reference_checkpoint_sha256\"]\n         == \"129e5fc1c5f1f4ac826e8fc4c42512902f59814a2d95afcb1d566dbfcb6d2f38\",\n"
+    },
+    {
+      "old_start_line": 56,
+      "new_start_line": 58,
+      "removed": "         \"one fixed previously received partial checkpoint\")\n",
+      "added": "         \"one fixed cold-verified full93 proposal origin, not the retained filter\")\n"
+    },
+    {
+      "old_start_line": 94,
+      "new_start_line": 96,
+      "removed": "        policy_tangents.capture(bundle, anchor)\n",
+      "added": "        first_views.capture(bundle, anchor)\n"
+    },
+    {
+      "old_start_line": 124,
+      "new_start_line": 126,
+      "removed": "                              accepted_current_archive=dict(anchor[\"archive_pin\"]),\n",
+      "added": "                              cold_verified_proposal_archive=dict(anchor[\"archive_pin\"]),\n"
+    },
+    {
+      "old_start_line": 193,
+      "new_start_line": 195,
+      "removed": "    need(model.checkpoint() == (before, layout), \"all VJPs leave original retained bytes unchanged\")\n    return dict(schema=\"joint-f64-phase-I-native-quality-cell-reserve.v1\",\n",
+      "added": "    need(model.checkpoint() == (before, layout), \"all VJPs leave the full93 proposal bytes unchanged\")\n    return dict(schema=\"joint-f64-video-null-native-quality.v1\",\n"
+    },
+    {
+      "old_start_line": 198,
+      "new_start_line": 200,
+      "removed": "                retained_checkpoint_sha256=anchor_sha, round_identity=dict(round_identity),\n",
+      "added": "                proposal_origin_checkpoint_sha256=anchor_sha, round_identity=dict(round_identity),\n"
+    },
+    {
+      "old_start_line": 204,
+      "new_start_line": 206,
+      "removed": "                 new_quality_scalar_products=1752, raw_policy_tangent_capture_contexts=8,\n",
+      "added": "                 new_quality_scalar_products=1752, charged_first_view_capture_contexts=8,\n"
+    }
+  ],
+  "forward_full_bytes_equal": true,
+  "reverse_full_bytes_equal": true,
+  "metadata_only": true,
+  "no_AST_import_compile_or_science": true,
+  "before_git_blob": "58b444a12883782d1b11bf3238fec2b59a609f11",
+  "after_git_blob": "39e9706ed0f55222103503da82da1dc48da13d25",
+  "before_sha256": "d09a3d7236ab9713045b3b3d13c54d34644d2f7ab860ee3258ffab2f233e0c92",
+  "after_sha256": "9b4e9e29fc8427f37c8bcb3766d00e45fdbd6fb8363a25e01d61768e8714619b"
+}

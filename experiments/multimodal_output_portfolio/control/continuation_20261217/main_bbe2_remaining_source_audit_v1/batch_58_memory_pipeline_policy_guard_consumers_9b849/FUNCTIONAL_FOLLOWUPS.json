@@ -1,0 +1,55 @@
+{
+  "schema": "b58-ordinary-functional-followups-v1",
+  "findings": [
+    {
+      "id": "F58-01",
+      "path": "qualification/wsp_robust_actual_replay_20261201/sparse_guard.rs",
+      "git_blob": "64fe4870eb77b81dd8b8dd9deb474c0ff6b1ca1e",
+      "lines": [
+        [
+          140,
+          145
+        ],
+        [
+          293,
+          297
+        ]
+      ],
+      "kind": "ordinary_resource_contract_correctness",
+      "status": "static_confirmed_ordering_only_no_reproduction",
+      "summary_zh": "FILE_BUDGET检查发生在fs::read完整分配之后，入口内存读取未被该字节阈值限制。",
+      "minimal_design_zh": "共用原16MiB常数；File::open后用Read::take(cap+1)读取并在parse前检查实际长度；parse保留相同byte门。普通有限reader测试覆盖cap以内、恰cap及cap+1/读错误，保持4×4科学菜单不变。",
+      "consumer_scope": "Standalone frozen-policy qualification CLI, not production multimodal runtime",
+      "execution": false
+    }
+  ],
+  "related_prior_finding": {
+    "id": "F57-01",
+    "prior_delivery": "c4c7363a6b57d260e8a5e884d7872f869d11adb4",
+    "source": "codex-rs/external-agent-migration/src/memory_import.rs",
+    "source_blob": "08f48b792f2f7137e04edd572906dd718c752dee",
+    "new_caller": "codex-rs/external-agent-migration/src/service.rs",
+    "new_caller_blob": "129ee8f01d90711110d40ab68caf8c104a7e5fd6",
+    "new_lines": [
+      394,
+      432
+    ],
+    "conclusion": "Memory dispatch consumes import result/report but does not recompute workspace_changed or requeue after a partial publication error. This supports the earlier local repair design; no repair is applied or executed here."
+  },
+  "bounded_observations": [
+    {
+      "path": "codex-rs/memories/write/src/runtime.rs",
+      "status": "no_new_confirmed_normal_cancellation_trigger",
+      "text": "Explicit initial-submit Err shutdown path exists. Generic dropped future after NewThread is not covered by an RAII guard here; the current startup task is detached, so no newly verified public normal cancellation fixture has been established in this batch."
+    },
+    {
+      "path": "qualification/wsp_robust_actual_replay_20261201/sparse_guard.rs",
+      "status": "outer_environment_contract_not_established",
+      "text": "One-ULP outward interval arithmetic needs compatible floating environment/compiler behavior. Unlike the adjacent roundoff machine module, this file does not observe MXCSR. No execution or historical unsoundness claim is made."
+    }
+  ],
+  "candidate_source_changes": 0,
+  "project_tests_executed": 0,
+  "H_calls": 0,
+  "refs": 0
+}

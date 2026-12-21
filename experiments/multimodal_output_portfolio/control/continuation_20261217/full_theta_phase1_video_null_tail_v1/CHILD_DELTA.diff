@@ -1,0 +1,76 @@
+{
+  "schema": "full-exact-line-delta.v1",
+  "old_lines": 782,
+  "new_lines": 806,
+  "hunk_count": 10,
+  "hunks": [
+    {
+      "old_start_line": 23,
+      "new_start_line": 23,
+      "removed": "SCHEMA = \"single-highs-ds-fresh-joint-F64-kappa-child-round-context.v2\"\n",
+      "added": "SCHEMA = \"single-highs-ds-video-null-kappa-child.v1\"\n"
+    },
+    {
+      "old_start_line": 47,
+      "new_start_line": 47,
+      "removed": "    \"rational_multiply_terms\": 32931, \"solver_calls\": 1,\n",
+      "added": "    \"rational_multiply_terms\": 33747, \"solver_calls\": 1,\n"
+    },
+    {
+      "old_start_line": 55,
+      "new_start_line": 55,
+      "removed": "",
+      "added": "        \"sparse_basis_norm_products\": 0,\n"
+    },
+    {
+      "old_start_line": 231,
+      "new_start_line": 232,
+      "removed": "    root = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-joint-f64-round2-v1\")\n",
+      "added": "    root = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v1\")\n"
+    },
+    {
+      "old_start_line": 277,
+      "new_start_line": 278,
+      "removed": "    need(p[\"schema\"] == \"fresh-joint-F64-signed-kappa-LP-data-round-context.v2\",\n",
+      "added": "    need(p[\"schema\"] == \"fresh-video-null-signed-kappa-LP-data.v1\",\n"
+    },
+    {
+      "old_start_line": 340,
+      "new_start_line": 341,
+      "removed": "",
+      "added": "    need(p[\"anchor_checkpoint_sha256\"]\n         == \"acac681858970a22da8d23e1b706f783a628e9c4dc1eb32f150f41bed1d9dab6\"\n         and p[\"filter_reference_checkpoint_sha256\"] == cfg[\"filter_reference_checkpoint_sha256\"]\n         == \"129e5fc1c5f1f4ac826e8fc4c42512902f59814a2d95afcb1d566dbfcb6d2f38\"\n         and p[\"proposal_origin_is_retained_reference\"] is False\n         and p[\"old_empirical_reserve_reused\"] is False,\n         \"all current coefficients and signed deficits use full93; filter alone uses quarter\")\n    rho = fraction([str(p[\"radius\"][\"remaining_radius_numerator\"]), \"1024\"])\n    need(0 < rho <= F(127,1024), \"bounded positive original-ball allowance\")\n    used = set()\n"
+    },
+    {
+      "old_start_line": 341,
+      "new_start_line": 352,
+      "removed": "        exponent, shift = entry[\"normalization_exponent\"], entry[\"basis_shift\"]\n        need(entry[\"row\"] == i and type(exponent) is int and -1074 <= exponent <= 1024\n             and type(shift) is int and 0 <= shift <= 20,\n             \"complete integer normalization and scaled-basis provenance\")\n        need(entry[\"text_projection_before_exact_norm_and_scale\"] is True\n             and len(entry[\"source_gradient_sha256\"]) == 64\n             and entry[\"rounded_scaled_basis_norm_is_not_Q\"] is True\n             and entry[\"full_record_in_pinned_basis_report\"] is True\n             and entry[\"represented_v_grid_denominator_power\"] == 2148,\n             \"declared masked F64 column, not an independent norm/VJP reconstruction\")\n",
+      "added": "        pixel, shift = entry[\"video_output_row\"], entry[\"basis_shift\"]\n        need(type(pixel) is int and 0 <= pixel < 12288 and entry[\"row\"] == i\n             and type(shift) is int and 0 <= shift <= 32,\n             \"48 fixed sparse video rows and finite uniform scale menu\")\n        expected_indices = list(range(618227+16*pixel,618227+16*(pixel+1)))+[814835+pixel]\n        need(entry[\"indices\"] == expected_indices and not (used & set(expected_indices)),\n             \"complete disjoint 16-weight-plus-bias column support\")\n        used.update(expected_indices)\n        basis = decode_words(entry[\"basis_f64_hex\"],17)\n        bf = list(map(F.from_float,basis))\n        norm2 = mulsum(bf,bf,\"sparse_basis_norm_products\")\n        need(any(v != 0 for v in basis)\n             and norm2 == fraction(entry[\"represented_basis_squared_norm\"]) <= rho*rho\n             and fraction(entry[\"nominal_L2_radius\"]) == rho\n             and entry[\"box_bound_exact\"] is True\n             and entry[\"column_scaling_uniform_not_coordinate_headroom_multiplication\"] is True,\n             \"actual represented sparse norm; saved box proof remains parent provenance\")\n    need(len(used) == 816 and WORK[\"sparse_basis_norm_products\"] == 816,\n         \"complete fixed 48 by 17 exact squared-norm products\")\n"
+    },
+    {
+      "old_start_line": 675,
+      "new_start_line": 695,
+      "removed": "    need(WORK[\"anchor_primal_products\"] == 4608 and WORK[\"weak_dual_products\"] == 4800,\n",
+      "added": "    need(WORK[\"anchor_primal_products\"] == 4608 and WORK[\"weak_dual_products\"] == 4800\n         and WORK[\"sparse_basis_norm_products\"] == 816,\n"
+    },
+    {
+      "old_start_line": 679,
+      "new_start_line": 700,
+      "removed": "             and WORK[\"cleanup_part_words\"] == 96 and WORK[\"rational_multiply_terms\"] == 32931,\n",
+      "added": "             and WORK[\"cleanup_part_words\"] == 96 and WORK[\"rational_multiply_terms\"] == 33747,\n"
+    },
+    {
+      "old_start_line": 701,
+      "new_start_line": 722,
+      "removed": "        \"new_Gram_or_native_VJP_or_basis_norm_reconstruction\": False,\n        \"ROOT_accepted_anchor_not_promoted_to_thetaF\": True,\n",
+      "added": "        \"new_Gram_or_native_VJP_reconstruction\": False,\n        \"represented_sparse_basis_norms_independently_recomputed\": 48,\n        \"box_headroom_and_nullspace_not_independently_recomputed\": True,\n        \"proposal_origin_is_retained_reference\": False,\n        \"thetaF_not_inferred_from_model\": True,\n"
+    }
+  ],
+  "forward_full_bytes_equal": true,
+  "reverse_full_bytes_equal": true,
+  "metadata_only": true,
+  "no_AST_import_compile_or_science": true,
+  "before_git_blob": "5cd04179a29b7c4705a0ef88f8a9cde17f79b1ee",
+  "after_git_blob": "4296ab06d86cf8fe50bafbdd1a5a41de0f69a5ba",
+  "before_sha256": "639573f2eb9421815589eab0ad3084968b52b244e22f9081846b8922ba415a43",
+  "after_sha256": "a385e1018c32ec4a9b3ee1f382d06ab6eae4ab7cd33e7f71df629384e5937ae4"
+}
