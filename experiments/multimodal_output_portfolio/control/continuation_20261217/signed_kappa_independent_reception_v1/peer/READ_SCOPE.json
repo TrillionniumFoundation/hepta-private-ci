@@ -1,0 +1,164 @@
+{
+  "schema": "signed-kappa-norm2d-receiver-independent-static-read-scope.v1",
+  "reviewer": "/root/torch_finalize_v3",
+  "author": "/root/ndu_phase2_v3",
+  "full_new_sources": {
+    "observation_complete_ranges": [
+      [
+        1,
+        125
+      ],
+      [
+        126,
+        205
+      ],
+      [
+        206,
+        296
+      ]
+    ],
+    "wrapper_complete_ranges": [
+      [
+        1,
+        115
+      ],
+      [
+        116,
+        235
+      ],
+      [
+        236,
+        355
+      ],
+      [
+        356,
+        475
+      ],
+      [
+        476,
+        595
+      ],
+      [
+        596,
+        715
+      ],
+      [
+        716,
+        835
+      ],
+      [
+        836,
+        955
+      ],
+      [
+        956,
+        1075
+      ],
+      [
+        1076,
+        1131
+      ]
+    ],
+    "core_new_complete_ranges": [
+      [
+        1,
+        115
+      ],
+      [
+        116,
+        235
+      ],
+      [
+        236,
+        355
+      ],
+      [
+        356,
+        475
+      ],
+      [
+        476,
+        595
+      ],
+      [
+        596,
+        715
+      ],
+      [
+        716,
+        736
+      ]
+    ],
+    "note": "Earlier truncated phase126-296 credit was explicitly removed and fully replaced by smaller complete displays. All three new sources and core delta are now complete.",
+    "observation_complete": true,
+    "wrapper_complete": true,
+    "core_delta_read": true,
+    "core_new_complete": true
+  },
+  "additional_full_reads": [
+    "INPUT.json 1-321",
+    "PROCESS.json 1-129",
+    "FIXED_MENU.json 1-119",
+    "WORK_BUDGET.json 1-47",
+    "ROOT_SCIENCE_STATUS_1.original.json complete956B",
+    "CORE_DELTA.patch complete13lines"
+  ],
+  "wrapper_diff_scope": "Both complete endpoints read; all31hunks independently parsed with exact forward/reverse roundtrip. Not separate585line semantic coverage.",
+  "inherited_unchanged_helpers": [
+    {
+      "name": "identity_data.py",
+      "bytes": 43860,
+      "sha256": "59dfa7e83e807a3bf886ad7742076f759134a6c5f6d707c7aa46eff67a37024e",
+      "git_blob": "a929d590a4715c1296c3b91cab47be314437656c",
+      "lines": 735,
+      "ascii": true
+    },
+    {
+      "name": "rational_data.py",
+      "bytes": 48958,
+      "sha256": "6900cb547f15c4ce06bfbd7adc7baba5ced5ce2d69e1a17694bb77f82e4506c4",
+      "git_blob": "6f019091f3d165d553e78aeb0a97bd4f17f0f60d",
+      "lines": 829,
+      "ascii": true
+    },
+    {
+      "name": "media_data.py",
+      "bytes": 29802,
+      "sha256": "d4259b7d274fb58d50fd41fb324041f4186b3dd600928a0626a8f0594d621337",
+      "git_blob": "a676f183652e7661005528fd0059470c35868e7e",
+      "lines": 565,
+      "ascii": true
+    }
+  ],
+  "producer_crosscheck": {
+    "driver": "437d509f24305e894c3ca8e2935832ae36a74a27",
+    "ranges": [
+      [
+        56,
+        190
+      ],
+      [
+        1296,
+        1355
+      ]
+    ],
+    "scope": "Previous complete producer peer inherited; these repeated excerpts check observation schedule, summary and publication ordering."
+  },
+  "read_credit_correction": "The earlier truncated phase126-296 was explicitly uncredited; later126-205 and206-296 were displayed fully.",
+  "executed": {
+    "metadata_only": true,
+    "receiver": 0,
+    "model": 0,
+    "VJP": 0,
+    "norm_kernel": 0,
+    "solver": 0,
+    "codec": 0,
+    "H": 0,
+    "project_tests": 0,
+    "AST_or_compile": 0,
+    "ref_mutations": 0
+  },
+  "actual_original_payload_bytes_read_by_this_peer": 0,
+  "actual_receiver_still_ROOT_only": true,
+  "local_materialization_verified": false
+}

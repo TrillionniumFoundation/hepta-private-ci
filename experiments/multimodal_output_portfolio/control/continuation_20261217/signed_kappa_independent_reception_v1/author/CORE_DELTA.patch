@@ -1,0 +1,13 @@
+--- /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_signed_kappa_norm2d_receiver_v1/references/signed_endpoint_data_core.original.py
++++ /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_signed_kappa_norm2d_receiver_v1/signed_endpoint_data_core.py
+@@ -443,7 +443,9 @@
+ 
+ def verify_signed_model(proposal, baseline_rows, original_floors, budget=None):
+     """Reconstruct the represented model from saved A; do not recompute G^T B."""
+-    need(proposal["schema"] == "bounded-text-safe-signed-kappa-restoration-proposal.v1"
++    need(proposal["schema"] == "bounded-text-safe-signed-kappa-restoration-proposal.norm2d-observed.v1"
++         and proposal["norm_implementation"] == "five-lane-int64-scatter-dim1"
++         and proposal["phase_observations_owned_by_driver"] is True
+          and proposal["text_protection"] == protected_layout_record()
+          and proposal["basis_projection_rescaling_and_coordinate_change_are_distinct"] is True
+          and proposal["scientific_gate_evaluation_here"] is False

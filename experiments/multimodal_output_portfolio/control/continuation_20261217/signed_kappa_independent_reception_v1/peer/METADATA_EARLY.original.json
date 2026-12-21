@@ -1,0 +1,98 @@
+{
+  "schema": "signed-observed-receiver-static-text-metadata.v1",
+  "normal": true,
+  "checks": 2282,
+  "files": [
+    {
+      "name": "receive_signed_observed.py",
+      "bytes": 73470,
+      "sha256": "13e477bf5ccf3a002f526c8f02a4f91878744e06bb051185c7ca8b8a7e832ba7",
+      "git_blob": "4f2d71e26ad486e7206ca06715bd3b61147f14ed",
+      "lines": 1131,
+      "ascii": true
+    },
+    {
+      "name": "signed_endpoint_data_core.py",
+      "bytes": 44112,
+      "sha256": "065c3e6512a6c3d029163464f75ea87659dda99a1178cb625448b43090d50bf6",
+      "git_blob": "4e9d565983861ad3f4e07e4ce46323500a8adffd",
+      "lines": 736,
+      "ascii": true
+    },
+    {
+      "name": "phase_observation_data.py",
+      "bytes": 16192,
+      "sha256": "ca1ecbf61f9370409b18590ed0d4ebd17210bc4e5ef161f8edb1570dd62cba83",
+      "git_blob": "9906a2f6245c904d44b6134c45df943248992abd",
+      "lines": 296,
+      "ascii": true
+    },
+    {
+      "name": "CORE_DELTA.patch",
+      "bytes": 1077,
+      "sha256": "87166c37fec0e0e9b2e4ebecea1e74cc9478ac8d3611d5ad67f7ce4bb8ce8a69",
+      "git_blob": "afc6ad43d86133a2b381be9e9e27b65e1cb1065d",
+      "lines": 13,
+      "ascii": true
+    },
+    {
+      "name": "WRAPPER_DELTA.patch",
+      "bytes": 42220,
+      "sha256": "f9f36f58b0242e0b2c4512d92d45e4f9b3bc3021bf2c3951c7ba01b05f40b879",
+      "git_blob": "f86c7233035fdfdc33229f0ed99a059fc5219293",
+      "lines": 585,
+      "ascii": true
+    },
+    {
+      "name": "FIXED_MENU.json",
+      "bytes": 4394,
+      "sha256": "543e0ef59d3baac93814d401cc17e7d23937e0713808882bfb02a3e3ba56135e",
+      "git_blob": "fa9fa689c5e0f62914702cd16ba90b89d96a894b",
+      "lines": 119,
+      "ascii": true
+    },
+    {
+      "name": "WORK_BUDGET.json",
+      "bytes": 1804,
+      "sha256": "8d1a39e1c7759d1c7c77de0c6f9391fb0d3442b4af0777082c03c2abdc3850ae",
+      "git_blob": "775a83184e6d7a5019b542da0b0edf2548873555",
+      "lines": 47,
+      "ascii": true
+    },
+    {
+      "name": "old_signed_endpoint_data_core.py",
+      "bytes": 43949,
+      "sha256": "9cba7c7b095bdf5848f4b944622bae7ef898fc6ec8cb7582359bf8c3e1384d9b",
+      "git_blob": "07c0af1af10b81397ba1af0f0bf9169461080b88",
+      "lines": 734,
+      "ascii": true
+    },
+    {
+      "name": "old_receive_l2.py",
+      "bytes": 66362,
+      "sha256": "0440e7f608faebec90f687469ce541f0850d0e26fd852257e440a73742731e7f",
+      "git_blob": "0b7f05ebe9e0f82354011d77ef66f31eaf953a01",
+      "lines": 1047,
+      "ascii": true
+    }
+  ],
+  "deltas": [
+    {
+      "name": "core",
+      "hunks": 1,
+      "additions": 3,
+      "deletions": 1,
+      "forward_complete_equal": true,
+      "reverse_complete_equal": true
+    },
+    {
+      "name": "wrapper",
+      "hunks": 31,
+      "additions": 169,
+      "deletions": 85,
+      "forward_complete_equal": true,
+      "reverse_complete_equal": true
+    }
+  ],
+  "scope": "only complete supplied text hashes, normal immutable Git identities, exact patch round trips; no import, AST, receiver/model/solver/codec execution or filesystem/ref/H action"
+}

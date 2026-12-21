@@ -1,0 +1,585 @@
+--- /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_signed_kappa_norm2d_receiver_v1/references/receive_l2.original.py
++++ /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_signed_kappa_norm2d_receiver_v1/receive_signed_observed.py
+@@ -1,4 +1,4 @@
+-"""Independent data reception of three frozen L2/tau restoration endpoints.
++"""Independent data reception of signed-kappa norm2d restoration endpoints.
+ 
+ All actual media is decoded afresh, including bytes equal to the baseline.
+ Only pinned standard-library data helpers are imported. No producer, Torch,
+@@ -25,21 +25,22 @@
+ 
+ LABELS = ("lambda_1", "lambda_1_2", "lambda_1_4")
+ IDS = ("P06_02", "P09_01", "P14_03", "P08_25", "P15_11", "P16_02", "P12_05", "P22_105")
+-PRODUCER_SHA = "e6849b10dd17417eecd266587cbe48734b4164b5f3d02e4b634dacc81dc2b060"
+-SCIENCE_INPUT_SHA = "928392f8d788e790dfe58bf317d29570f3de597e506432a40410dfb9e087209f"
++PRODUCER_SHA = "3aca815526562347aefdd56428a4b6cdb5ba25af711645c3a7775bf440fb7b2c"
++SCIENCE_INPUT_SHA = "15c2cb9cd1ad25784e2b53ca6d16bb8e62e8bd77a21b3e9f022d08796985821c"
+ BASELINE_SHA = "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+ BASELINE_ASSESSMENT_SHA = "df1315513267fef0f1a3eb2651e134d4c16b6f5379c8dbd1576edf6df442f4b0"
+ OLD_MANIFEST_SHA = "fe18c36851b20d97e39b3662a9e3ee6ce4934997bd5fb07470cb5bcc78a607ce"
+ BANK_SHA = "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c"
+ DATA_MODULES = {
+-    "core": ("endpoint_data_core.py", 53014, "ca755257b1d024116e8098abbbb5658b5e77d2960e49526c0e9d5c20c064b6b8"),
++    "core": ("signed_endpoint_data_core.py", 44112, "065c3e6512a6c3d029163464f75ea87659dda99a1178cb625448b43090d50bf6"),
+     "identity": ("identity_data.py", 43860, "59dfa7e83e807a3bf886ad7742076f759134a6c5f6d707c7aa46eff67a37024e"),
+     "rational": ("rational_data.py", 48958, "6900cb547f15c4ce06bfbd7adc7baba5ced5ce2d69e1a17694bb77f82e4506c4"),
+     "media": ("media_data.py", 29802, "d4259b7d274fb58d50fd41fb324041f4186b3dd600928a0626a8f0594d621337"),
++    "phase": ("phase_observation_data.py", 16192, "ca1ecbf61f9370409b18590ed0d4ebd17210bc4e5ef161f8edb1570dd62cba83"),
+ }
+ START_CPU, START_WALL = time.process_time(), time.monotonic()
+ CHECKS, READ_BYTES = 0, 0
+-CORE, RAT, I, MEDIA, SPEC = None, None, None, None, None
++CORE, RAT, I, MEDIA, PHASE, SPEC = None, None, None, None, None, None
+ OBSERVATIONS, RUNTIME, READS = {}, {}, {}
+ FILE_CAP, READ_CAP, CHECK_CAP = 8 << 20, 768 << 20, 48000000
+ SOURCE_CAP = 131072
+@@ -48,13 +49,13 @@
+ 
+ 
+ def total_checks():
+-    return CHECKS + sum(module.CHECKS for module in (CORE, RAT, I, MEDIA) if module is not None)
++    return CHECKS + sum(module.CHECKS for module in (CORE, RAT, I, MEDIA, PHASE) if module is not None)
+ 
+ 
+ def check(_phase=None, _count=None):
+     if (time.process_time() - START_CPU > 90 or time.monotonic() - START_WALL > 140
+             or READ_BYTES > READ_CAP or total_checks() > CHECK_CAP):
+-        raise RuntimeError("fixed full L2 endpoint data reception work budget exceeded")
++        raise RuntimeError("fixed full signed-kappa norm2d endpoint data reception work budget exceeded")
+     if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024 > 1 << 30:
+         raise RuntimeError("observed receiver RSS exceeds one GiB")
+ 
+@@ -157,7 +158,7 @@
+         names += ["trees/" + label + "/train/%02d.zip" % i for i in range(8)]
+         names += ["structures/" + label + ".json", "assessments/" + label + "-train.json",
+                   "endpoints/" + label + ".json"]
+-    need(len(names) == len(set(names)) == 57, "whole fixed L2 artifact menu")
++    need(len(names) == len(set(names)) == 57, "whole fixed signed-kappa norm2d artifact menu")
+     return set(names)
+ 
+ 
+@@ -165,9 +166,9 @@
+     pin = SPEC["producer"]["manifest"]
+     obj = parse(read_pin(pin))
+     need(obj["schema"] == "complete-normal-or-failure-prefix.v1"
+-         and obj["scientific_status"] == "COMPLETE_FIXED_THREE_ENDPOINT_L2_TAU_PHASEI_RESTORATION"
++         and obj["scientific_status"] == "COMPLETE_FIXED_THREE_ENDPOINT_SIGNED_KAPPA_RESTORATION"
+          and obj["fixed_menu_completed"] is True and obj["publication_complete"] is True
+-         and obj["all_files_created_exclusively"] is True, "complete original L2 publication")
++         and obj["all_files_created_exclusively"] is True, "complete original signed-kappa norm2d publication")
+     root = Path(SPEC["producer"]["actual_root"])
+     need(root.is_absolute() and root.resolve() == root
+          and Path(pin["path"]) == root / "ARTIFACT_MANIFEST.json", "fixed actual data root")
+@@ -196,9 +197,9 @@
+ def source_admission(files):
+     original = parse(read_pin(SPEC["producer"]["input"]))
+     need(SPEC["producer"]["input"]["sha256"] == SCIENCE_INPUT_SHA
+-         and original["schema"] == "neural-media-full-theta-phase1-l2-restoration.v1"
+-         and original["sources"]["run_l2_restoration.py"]["sha256"] == PRODUCER_SHA,
+-         "fixed L2 scientific source and input")
++         and original["schema"] == "neural-media-full-theta-phase1-signed-kappa-norm2d-observed.v1"
++         and original["sources"]["run_signed_kappa_restoration.py"]["sha256"] == PRODUCER_SHA,
++         "fixed signed-kappa norm2d scientific source and input")
+     need(original["train_ids"] == list(IDS) and original["eval_ids"] == []
+          and original["menu"]["endpoint_labels"] == list(LABELS)
+          and original["menu"]["quality_rows"] == 288
+@@ -207,7 +208,7 @@
+          and original["menu"]["recomputed_unique_contractions"] == 2304
+          and original["menu"]["law_names"] == list(RAT.LAWS)
+          and original["menu"]["profile_names"] == list(RAT.PROFILES),
+-         "complete original fixed train-only L2 menu")
++         "complete original fixed train-only signed-kappa menu")
+     need(set(SPEC["producer"]["sources"]) == set(original["sources"]) and len(original["sources"]) == 12,
+          "complete original twelve-source closure, read as bytes only")
+     for name, pin in SPEC["producer"]["sources"].items():
+@@ -225,7 +226,7 @@
+          and len(terminal_raw["content"]) == 1 and terminal_raw["content"][0]["type"] == "text",
+          "exact persisted original terminal response representation")
+     terminal = parse(terminal_raw["content"][0]["text"].encode("utf-8"))
+-    need(terminal["job_id"] == "1a295b4904e-d253-118e"
++    need(terminal["job_id"] == "1a29655ea98-d253-1a6f"
+          == SPEC["producer"]["original_job_id"] and terminal["exit_code"] == 0
+          and terminal["state"] == "succeeded" and terminal["terminal_publication_confirmed"] is True
+          and terminal["output_complete"] is True and terminal["output_durable"] is True
+@@ -235,7 +236,7 @@
+          "actual normal original job, not an inferred terminal")
+     result = load_json(files, "RESULT.json")
+     need(result["schema"] == original["schema"]
+-         and result["status"] == "COMPLETE_FIXED_THREE_ENDPOINT_L2_TAU_PHASEI_RESTORATION"
++         and result["status"] == "COMPLETE_FIXED_THREE_ENDPOINT_SIGNED_KAPPA_RESTORATION"
+          and result["fixed_menu_completed"] is True and result["publication_complete"] is True
+          and result["input_sha256"] == SCIENCE_INPUT_SHA,
+          "same actual completed fixed producer menu, without presupposing scientific acceptance")
+@@ -244,11 +245,13 @@
+ 
+ def proposal_identity(files, original, binding):
+     frozen = load_json(files, "CANDIDATES_FROZEN.json")
+-    need(frozen["schema"] == "three-L2-tau-PhaseI-F32-endpoints-before-actual-selection.v1"
++    need(frozen["schema"] == "three-text-safe-signed-kappa-F32-endpoints-before-actual-selection.v1"
+          and frozen["all_three_checkpoints_frozen_before_first_new_actual_tree"] is True
+          and frozen["train_context_ids"] == list(IDS) and frozen["eval_loaded"] is False
+          and frozen["automatic_additional_rounds"] == 0 and frozen["fixed_menu"] == original["menu"]
+-         and frozen["quality_targets"] == "max(original_kappa, original_theta0_quality)"
++         and frozen["quality_targets"] == "original_kappa"
++         and frozen["protected_parameter_names"] == list(CORE.PROTECTED_NAMES)
++         and frozen["proxy_model_failure_does_not_skip_actual_endpoints"] is True
+          and frozen["new_VJP_calls"] == 0 and frozen["reused_native_rows"] == 48,
+          "fixed all-candidate producer records; execution order relies on the bound producer/terminal")
+     need(frozen["baseline"] == original["checkpoint"]
+@@ -268,8 +271,11 @@
+          and native["binding"] == binding and native["new_VJP_calls"] == 0
+          and native["VJP_correctness_reproved"] is False
+          and native["serialized_objective_exact_gradient"] is False
+-         and proposal["schema"] == "bounded-shared-quality-l2-tau-restoration-proposal.v1"
+-         and proposal["basis_expansion_and_coordinate_change_are_distinct"] is True
++         and proposal["schema"] == "bounded-text-safe-signed-kappa-restoration-proposal.norm2d-observed.v1"
++         and proposal["norm_implementation"] == "five-lane-int64-scatter-dim1"
++         and proposal["phase_observations_owned_by_driver"] is True
++         and proposal["basis_projection_rescaling_and_coordinate_change_are_distinct"] is True
++         and frozen["exact_model_check"] == proposal["exact_model_check"]
+          and proposal["endpoint_lambda"] == ["1", "1/2", "1/4"],
+          "original reuse/proxy proposal declarations retained without certifying contractions")
+     identities = {}
+@@ -298,7 +304,7 @@
+              and record["file"] == old_files["gradients/%02d.f32le" % k]
+              and record["file"]["bytes"] == 3308492,
+              "unchanged original 48 native file identities and declared derivative order")
+-    return frozen, {
++    return frozen, proposal, native, {
+         "original_native_metadata": binding["native_metadata"],
+         "previous_ROOT_reception": binding["root_normal"],
+         "previous_result": binding["negative_result"],
+@@ -308,6 +314,19 @@
+         "new_Hildreth_updates_replayed_here": 0,
+         "saved_direction_origin_is_bound_not_algebraically_reproved": True,
+         "complete_proposal_and_gradient_declarations_retained_by_SHA": True}
++
++
++def phase_observation_reception(files, original, original_result, proposal, native):
++    progress = load_json(files, "PROGRESS_FINAL.json")
++    runtime = load_json(files, "RUNTIME.json")
++    # Preserve the original trace if any independent structural check fails.
++    OBSERVATIONS["raw_phase_observations"] = progress["phase_observations"]
++    report = PHASE.receive(proposal, native, progress, runtime, original_result,
++                           original["implementation"], check)
++    report["original_progress"] = {key: files["PROGRESS_FINAL.json"][key] for key in ("path", "bytes", "sha256")}
++    report["original_runtime"] = {key: files["RUNTIME.json"][key] for key in ("path", "bytes", "sha256")}
++    report["complete_proposal"] = {key: files["FINITE_PROPOSAL.json"][key] for key in ("path", "bytes", "sha256")}
++    return report
+ 
+ 
+ def media_members(raw):
+@@ -503,7 +522,16 @@
+          and original == frozen["candidates"][label]["edit"], "exact original edit report binding")
+     need(CORE.fraction(original["actual_L2_squared"]) == CORE.fraction(receipt["edit_l2_squared"])
+          and original["actual_L2_at_most_one_eighth"] is receipt["actual_L2_at_most_one_eighth"]
+-         and original["actual_post_F32_edit_checked"] is True, "actual F32 L2, separately from nominal Linf")
++         and original["actual_post_F32_edit_checked"] is True
++         and original["nominal_step_radius_is_pre_F32"] is True, "independent actual F32 L2 gate")
++    need(original["protected_parameter_blocks_byte_identical"] is receipt["protected_parameter_blocks_byte_identical"]
++         and original["protected_parameter_words"] == 291920 and original["free_parameter_words"] == 535203
++         and saved["text_protection"] == CORE.protected_layout_record(), "all four protected original blocks")
++    expected_protection = [{"name": row["name"], "offset_words": row["offset_words"],
++                           "parameter_words": row["parameter_words"], "original_sha256": row["sha256"],
++                           "byte_identical": row["original_bytes_preserved"]}
++                          for row in receipt["protected_blocks"]]
++    need(saved["protected_blocks"] == expected_protection, "full protected-block original SHA and byte-copy receipt")
+     exact_units = CORE.fraction(receipt["edit_l2_squared"]) * (1 << 298)
+     need(exact_units.denominator == 1 and str(exact_units.numerator) ==
+          original["squared_edit_units_2pow_minus298"]
+@@ -517,10 +545,13 @@
+             "name": actual["name"], "parameter_words": actual["bytes"] // 4,
+             "changed_words": actual["changed_bit_words"],
+             "squared_edit_units_2pow_minus298": str(square.numerator)}, "every original block edit")
++        fixed = actual["protected_original_bytes"]
+         need(arithmetic == {"name": actual["name"], "offset_words": actual["offset"] // 4,
+             "parameter_words": actual["bytes"] // 4,
+             "box_projected_coordinates": actual["clipped_before_RNE_words"],
+-            "separate_F64_multiply_add_then_box_then_F32_RNE": True}, "original actual update arithmetic")
++            "protected_original_bytes": fixed,
++            "separate_F64_multiply_add_then_box_then_F32_RNE": not fixed},
++            "protected copy and free-word arithmetic are distinct")
+     return receipt
+ 
+ 
+@@ -595,92 +626,109 @@
+                "available": item["available"]}
+         if item["available"]:
+             row.update(q0=item["baseline_quality"], quality=item["actual_quality"],
+-                       kappa=item["original_kappa"], target=item["new_nonregression_bound"],
++                       kappa=item["original_kappa"], target=item["quality_target"],
+                        kappa_margin=item["original_kappa_margin"],
+                        baseline_nonregression_margin=item["baseline_nonregression_margin"],
+-                       target_margin=RAT.pair(RAT.rat(item["actual_quality"]) -
+-                                              RAT.rat(item["new_nonregression_bound"])),
+-                       deficit=item["deficit"], original_kappa_pass=item["original_kappa_pass"],
++                       target_margin=item["original_kappa_margin"], deficit=item["deficit"],
++                       original_kappa_pass=item["original_kappa_pass"],
+                        baseline_nonregression_pass=item["baseline_nonregression_pass"])
+         rows.append(row)
+-    all_available = all(classification["law_available"].values())
+-    return {"rows": rows, "all_laws_available": all_available,
++    available = all(classification["law_available"].values())
++    return {"rows": rows, "all_laws_available": available,
+             "max_deficit": classification["quality_max_deficit"],
+             "sum_deficit": classification["quality_total_deficit"],
+             "all96_original_kappa_pass": classification["all_original_96_quality_gates_pass"],
+-            "all96_baseline_nonregression_pass": classification["all_96_added_baseline_nonregression_gates_pass"],
+-            "all96_target_pass": all_available and RAT.rat(classification["quality_max_deficit"]) == 0,
++            "all96_baseline_nonregression_pass": classification["all_96_baseline_nonregression_diagnostic"],
++            "all96_target_pass": available and RAT.rat(classification["quality_max_deficit"]) == 0,
+             "quality_anchor_is_original_theta0": True,
+-            "nonregression_is_explicit_additional_PhaseI_requirement": True}
+-
+-
+-def decision_record(baseline_status, endpoints, classifications, parameters, files):
++            "nonregression_is_explicit_additional_PhaseI_requirement": False,
++            "nonregression_is_reported_diagnostic_only": True,
++            "target_is_original_kappa_not_max_with_baseline": True}
++
++
++def decision_record(baseline_status, endpoints, classifications, parameters, files, model_check):
+     selection = CORE.choose_restoration(classifications, parameters)
+     start = (RAT.rat(baseline_status["max_deficit"]), RAT.rat(baseline_status["sum_deficit"]))
++    need(start[0] > 0 and not baseline_status["all96_original_kappa_pass"], "same original infeasible anchor")
++    h_bound, s_bound = F(15, 16) * start[0], start[1] - start[0] / 16
+     rows, eligible, feasible, inside = [], [], [], []
+     for index, label in enumerate(LABELS):
+-        item, classification = endpoints[label], classifications[index]
++        item, classification, words_record = endpoints[label], classifications[index], parameters[index]
+         status, structure = item["quality"], item["structure"]
+         full_domain = item["comparison"]["complete_candidate"] and item["comparison"]["domain_valid_candidate"]
+         all_text = all(c["all73_actual_text_qualities_one"] and c["all19_actual_text_bytes_equal"]
+                        for c in structure["contexts"])
+         all_actions = all(c["all_five_actions"] for c in structure["contexts"])
+-        common_quality = status["all96_target_pass"] and full_domain and all_text and all_actions
+-        nonregression = status["all96_baseline_nonregression_pass"]
+-        norm = item["edit"]["actual_L2_at_most_one_eighth"]
++        norm = words_record["actual_L2_at_most_one_eighth"]
++        protected = words_record["protected_parameter_blocks_byte_identical"]
+         value = (RAT.rat(status["max_deficit"]), RAT.rat(status["sum_deficit"])) if status["all_laws_available"] else None
+         descent = value is not None and value < start
+-        accepted = descent and full_domain and all_text and all_actions and nonregression and norm
+-        need(accepted == (classification["eligible_strict_restoration_progress"] and norm),
+-             "independent complete scientific and parameter acceptance agree")
++        h_not_increased = value is not None and value[0] <= start[0]
++        h_reduced = value is not None and value[0] <= h_bound
++        s_reduced = value is not None and value[1] <= s_bound
++        filter_pass = h_not_increased and (h_reduced or s_reduced)
++        actual_valid = full_domain and all_text and all_actions and norm and protected
++        common_quality = status["all96_original_kappa_pass"] and actual_valid
++        accepted = actual_valid and filter_pass
++        need(filter_pass == classification["fixed_exact_filter_pass"]
++             and accepted == (classification["eligible_filter_progress_before_parameter_gates"] and norm and protected),
++             "independent exact finite filter and full actual parameter/physical gates agree")
+         primary = item["comparison"]["laws"]["continuous_q"]["profiles"]["implicit_cubic_q8over9"]
+         original_gate = status["all96_original_kappa_pass"] and full_domain and primary.get("strict_unquantized_improvement", False)
+         rows.append({"label": label, "checkpoint": item["checkpoint"], "layout": item["layout"],
+-                     "quality_residual": None if value is None else [RAT.pair(x) for x in value],
+-                     "strict_actual_lexicographic_residual_descent": descent,
+-                     "all96_baseline_nonregression": nonregression,
+-                     "actual_domain_and_complete": full_domain, "all_actual_text_equalities": all_text,
+-                     "all_five_actions": all_actions, "actual_F32_edit_L2_pass": norm,
+-                     "original_training_gate_pass": original_gate,
+-                     "new_PhaseI_common_quality_gate_pass": common_quality,
+-                     "local_fixed_cell_accept": structure["algorithm_fixed_cell_accept"],
+-                     "algorithm_cell_status": structure["algorithm_cell_status"],
+-                     "algorithm_partition_status": structure["algorithm_partition_status"],
+-                     "eligible_actual_restoration_point": accepted})
++            "quality_residual": None if value is None else [RAT.pair(x) for x in value],
++            "strict_actual_lexicographic_residual_descent": descent,
++            "fixed_exact_filter_pass": filter_pass, "filter_H_not_increased": h_not_increased,
++            "filter_H_fraction_reduction": h_reduced, "filter_S_absolute_reduction": s_reduced,
++            "all96_baseline_nonregression_diagnostic": status["all96_baseline_nonregression_pass"],
++            "actual_domain_and_complete": full_domain, "all_actual_text_equalities": all_text,
++            "all_five_actions": all_actions, "actual_F32_edit_L2_pass": norm,
++            "protected_four_blocks_byte_identical": protected, "original_training_gate_pass": original_gate,
++            "new_PhaseI_common_original_kappa_gate_pass": common_quality,
++            "local_fixed_cell_accept": structure["algorithm_fixed_cell_accept"],
++            "algorithm_cell_status": structure["algorithm_cell_status"],
++            "algorithm_partition_status": structure["algorithm_partition_status"],
++            "eligible_actual_restoration_point": accepted})
+         if common_quality:
+             feasible.append(label)
+         if accepted:
+-            eligible.append((value[0], value[1], RAT.rat(parameters[index]["edit_l2_squared"]), index, label))
++            need(descent, "fixed filter strictly reduces original-kappa residual")
++            eligible.append((value[0], value[1], RAT.rat(words_record["edit_l2_squared"]), index, label))
+             if structure["algorithm_fixed_cell_accept"]:
+                 inside.append(label)
+     selected_index = selection["accepted_progress_index"]
+     selected = None if selected_index is None else LABELS[selected_index]
+-    feasible_selected = selected is not None and endpoints[selected]["quality"]["all96_target_pass"]
++    feasible_selected = selected is not None and endpoints[selected]["quality"]["all96_original_kappa_pass"]
+     state = ("COMMON_FEASIBLE_CHECKPOINT_PENDING_ROOT_RECEPTION" if feasible_selected else
+              "PARTIAL_RESTORATION" if selected is not None else "NO_ACCEPTED_RESTORATION_DIRECTION")
+-    need(selected == (min(eligible)[-1] if eligible else None), "complete train-only lexicographic selection")
+-    return {"schema": "actual-train-only-three-law-PhaseI-decision.v1",
++    need(selected == (min(eligible)[-1] if eligible else None), "complete train-only finite filter selection")
++    return {"schema": "actual-train-only-original-kappa-filter-decision.v1",
+             "baseline_residual": [RAT.pair(x) for x in start], "candidates": rows,
++            "filter_fraction": ["1", "16"], "filter_H_bound": RAT.pair(h_bound), "filter_S_bound": RAT.pair(s_bound),
+             "eligible_labels": [row[-1] for row in sorted(eligible)],
+             "eligible_labels_inside_old_cell": inside,
+-            "all_scientifically_common_quality_feasible_labels": feasible,
++            "all_scientifically_common_original_kappa_feasible_labels": feasible,
+             "selected_restoration_label": selected, "thetaF_label": selected if feasible_selected else None,
+             "restoration_status": state, "automatic_adoption": False,
++            "proxy_exact_rhs_original_t_bound_pass": model_check["exact_rhs_candidate_satisfies_original_t_bound"],
++            "proxy_upper_F64_rhs_original_t_bound_pass": model_check["upper_F64_rhs_candidate_satisfies_original_t_bound"],
++            "proxy_checks_are_separate_from_actual_filter_and_thetaF": True,
++            "actual_endpoints_and_selection_not_short_circuited_by_proxy_failure": True,
+             "original_training_gate_not_substituted_by_PhaseI_feasibility": True,
+-            "NDU_not_used_to_rank_restoration_points": True, "eval_used": False,
+-            "objective_arms_started": 0, "cold_reloads_performed": 0,
++            "NDU_not_used_to_rank_restoration_points": True, "baseline_nonregression_is_diagnostic_only": True,
++            "eval_used": False, "objective_arms_started": 0, "cold_reloads_performed": 0,
+             "fixed_cell_exit_is_reported_not_relabelled_as_scientific_failure": True,
+             "new_contract_allows_actual_validated_cross_cell_retention": True,
+             "no_positive_real_common_feasible_point_claimed_before_actual_assessment": True,
+             "all_candidates_frozen": {"name": "CANDIDATES_FROZEN.json",
+-                                       "bytes": files["CANDIDATES_FROZEN.json"]["bytes"],
+-                                       "sha256": files["CANDIDATES_FROZEN.json"]["sha256"]}}
++                "bytes": files["CANDIDATES_FROZEN.json"]["bytes"], "sha256": files["CANDIDATES_FROZEN.json"]["sha256"]}}
+ 
+ 
+ def run():
+     files, manifest = manifest_admission()
+     original, original_result, binding = source_admission(files)
+-    frozen, native_scope = proposal_identity(files, original, binding)
++    frozen, proposal, native, native_scope = proposal_identity(files, original, binding)
++    phase_report = phase_observation_reception(files, original, original_result, proposal, native)
+     packets, targets, text_targets, target_proof, train_identities = train_bank(original, files)
+     baseline, old_trees, old_media, old_assessment = baseline_inputs(
+         original, packets, targets, text_targets)
+@@ -698,14 +746,17 @@
+          and not old_assessment["incomplete_paths"], "fixed original baseline has complete legal objective domains")
+     old_classification = CORE.classify_actual_endpoint(
+         0, BASELINE_SHA, anchors, floors_pairs, anchors, old_available,
+-        True, True, True, original_partition["counts"], original_partition["counts"],
++        True, True, True, True, original_partition["counts"], original_partition["counts"],
+         original_partition["nested"], original_partition["nested"],
+-        "actual-endpoint-gates-with-cell-changes-reported-v1")
++        "original-kappa-exact-filter-with-cell-changes-reported-v1")
+     baseline_status = quality_status(old_classification)
+     need(load_json(files, "BASELINE_PHASEI_STATUS.json") == {
+         "source_assessment": original["baseline_assessment"], "quality": baseline_status,
+         "no_new_baseline_model_or_NDU_run": True, "no_strict_Slater_assumed": True},
+         "same original infeasible anchor, without changing any floor")
++    model_receipt = CORE.verify_signed_model(proposal, anchors, floors_pairs, check)
++    model_check = model_receipt["exact_model_check"]
++    need(model_check == frozen["exact_model_check"], "same independently checked model record in all frozen endpoints")
+     direction = read_pin(files["DIRECTION.f64le"])
+     endpoints, classifications, parameters, summaries, comparisons = {}, [], [], [], []
+     available_candidate_positions = 0
+@@ -739,9 +790,10 @@
+         classification = CORE.classify_actual_endpoint(
+             index, checkpoint_sha, anchors, floors_pairs, actual, available,
+             not checked["incomplete_paths"], not checked["domain_failures"], text_equal,
++            all(node["legal_actions"] == list(range(5)) for tree in cohort for node in tree["original_record"]["policy_nodes"]),
+             original_partition["counts"], current_partition["counts"],
+             original_partition["nested"], current_partition["nested"],
+-            "actual-endpoint-gates-with-cell-changes-reported-v1")
++            "original-kappa-exact-filter-with-cell-changes-reported-v1")
+         classifications.append(classification)
+         quality = quality_status(classification)
+         comparison = RAT.compare(old_assessment, checked)
+@@ -772,7 +824,11 @@
+             "CELL_EXIT": classification["algorithm_guards"]["CELL_EXIT"],
+             "PARTITION_CHANGED": classification["algorithm_guards"]["PARTITION_CHANGED"]})
+         del cohort, checked
+-    decision = decision_record(baseline_status, endpoints, classifications, parameters, files)
++    need(CORE.WORK["protected_endpoint_words"] == 875760
++         and CORE.WORK["free_endpoint_RNE_words"] == 1605609
++         and CORE.WORK["all_endpoint_words"] == 2481369,
++         "all three protected-byte and free-RNE checkpoint menus completed")
++    decision = decision_record(baseline_status, endpoints, classifications, parameters, files, model_check)
+     need(decision == load_json(files, "TRAIN_DECISION_FROZEN.json"),
+          "entire original train-only selection independently reconstructed")
+     need(decision["restoration_status"] == original_result["restoration_status"]
+@@ -831,7 +887,7 @@
+     for path, pin in sorted(before_postimage.items()):
+         read(path, pin, pin["bytes"])
+     check()
+-    admission = {"schema": "L2-restoration-independent-data-admission.v1", "normal": True,
++    admission = {"schema": "signed-kappa-norm2d-restoration-independent-data-admission.v1", "normal": True,
+         "original_manifest": SPEC["producer"]["manifest"], "original_files": 57,
+         "original_total_bytes": sum(pin["bytes"] for pin in files.values()),
+         "original_input": SPEC["producer"]["input"], "original_job_id": SPEC["producer"]["original_job_id"],
+@@ -840,14 +896,14 @@
+         "complete_dependency_postimages": len(before_postimage),
+         "native_provenance_scope": native_scope,
+         "actor_sharing": "one dictionary per checkpoint, across all eight contexts of that checkpoint"}
+-    media_report = {"schema": "L2-restoration-complete-media-reception.v1", "normal": True,
++    media_report = {"schema": "signed-kappa-norm2d-restoration-complete-media-reception.v1", "normal": True,
+         "targets": target_proof, "archives": OBSERVATIONS["media_trees"],
+         "byte_comparisons": OBSERVATIONS["media_byte_comparisons"], "work": dict(MEDIA.WORK),
+         "raw_input_media_decodes": 0, "eval_payload_decodes": 0,
+         "all_media_redecoded_even_if_equal": True, "semantics": "original byte-edit and sample-MSE quality",
+         "feedback_arithmetic": "explicit original CPython3.12.3 compensated-sum order",
+         "raw_head_tensors_or_encoder_features_recomputed": False}
+-    rational_report = {"schema": "L2-restoration-full-rational-reception.v1", "normal": True,
++    rational_report = {"schema": "signed-kappa-norm2d-restoration-full-rational-reception.v1", "normal": True,
+         "baseline_quality": baseline_status, "baseline_profiles": RAT.summarize("baseline", "train", old_assessment),
+         "candidate_profiles": summaries, "classifications": classifications,
+         "comparisons": comparisons, "work": dict(RAT.WORK),
+@@ -855,16 +911,20 @@
+         "all96_positions_per_endpoint_retained": True,
+         "new_inverse_searches": 0, "strict_entropic_exp_log_recomputations": 0,
+         "legacy_comparison_conditions_on_original_saved_entropic_certificate": True}
+-    structures = {"schema": "L2-restoration-structure-and-selection-reception.v1", "normal": True,
++    structures = {"schema": "signed-kappa-norm2d-restoration-structure-and-selection-reception.v1", "normal": True,
+         "literal_partitions": OBSERVATIONS["literal_partitions"],
+         "identity_trees": OBSERVATIONS["identity_trees"],
+         "structures": {label: endpoints[label]["structure"] for label in LABELS},
+         "training_decision": decision, "scientific_gates_are_separate_from_algorithm_cell_status": True}
+-    result = {"schema": "phase-I-L2-three-endpoint-independent-data-reception.v1", "normal": True,
++    result = {"schema": "phase-I-signed-kappa-norm2d-three-endpoint-independent-data-reception.v1", "normal": True,
+         "original_manifest": SPEC["producer"]["manifest"],
+         "restoration_status": decision["restoration_status"],
+         "selected_restoration_label": decision["selected_restoration_label"], "thetaF_label": decision["thetaF_label"],
+         "original_producer_counters_retained": original_counts,
++         "endpoint_and_model_data_work": dict(CORE.WORK), "phase_data_work": dict(PHASE.WORK),
++         "proxy_exact_rhs_original_t_bound_pass": model_check["exact_rhs_candidate_satisfies_original_t_bound"],
++         "proxy_upper_F64_rhs_original_t_bound_pass": model_check["upper_F64_rhs_candidate_satisfies_original_t_bound"],
++         "original_nonregression_requirement_reintroduced": False,
+         "scope": {"model_or_producer_imports": 0, "Torch_imports": 0, "new_model_or_VJP_calls": 0,
+             "optimizer_or_Hildreth_calls": 0, "new_NDU_inverse_solves": 0,
+             "new_inverse_search_iterations": 0, "strict_entropic_exp_log_recomputations": 0,
+@@ -873,12 +933,18 @@
+             "new_Gram_entrywise_reconstruction": False, "new_basis_exact_norm_reconstruction": False,
+             "original_VJP_correctness_reproved": False, "saved_direction_algebraically_reconstructed": False,
+             "actual_F32_updates_and_norms_independently_checked": True,
++             "protected_words_compared_as_original_bytes_including_signed_zero": True,
++             "represented_signed_model_rebuilt_from_saved_A": True,
++             "two_proxy_flags_independent_of_actual_filter": True,
++             "phase_observation_complete_normal_schedule_checked": True,
++             "native_norm_kernel_or_functional_fixture_executions": 0,
+             "decoder_raw_head_tensor_or_neural_forward_recomputed": False,
+             "external_process_terminal_independently_observed_here": False,
+             "heldout_used_for_reception_or_selection": False, "deployment_accepted": False}}
+     return {"ADMISSION.json": admission, "PARAMETERS.json": {"normal": True, "endpoints": parameters},
+             "MEDIA.json": media_report, "RATIONAL_AND_QUALITY.json": rational_report,
+-            "STRUCTURE_AND_DECISION.json": structures}, result
++            "STRUCTURE_AND_DECISION.json": structures,
++            "REPRESENTED_MODEL.json": model_receipt, "PHASE_OBSERVATIONS.json": phase_report}, result
+ 
+ 
+ def carrier_admission():
+@@ -916,7 +982,8 @@
+     if time.process_time() - START_CPU >= 99 or time.monotonic() - START_WALL >= 150:
+         raise RuntimeError("fixed receiver publication reserve exhausted")
+     allowed = ("ADMISSION.json", "PARAMETERS.json", "MEDIA.json", "RATIONAL_AND_QUALITY.json",
+-               "STRUCTURE_AND_DECISION.json", "RESULT.json", "FAILURE.json", "MANIFEST.json")
++               "STRUCTURE_AND_DECISION.json", "REPRESENTED_MODEL.json", "PHASE_OBSERVATIONS.json",
++               "RESULT.json", "FAILURE.json", "MANIFEST.json")
+     if name not in allowed or len(raw) > 8 << 20 or PUBLICATION_BYTES + len(raw) > 32 << 20:
+         raise ValueError("fixed bounded receiver output")
+     path = output / name
+@@ -935,7 +1002,7 @@
+ 
+ 
+ def main():
+-    global CORE, RAT, I, MEDIA, SPEC
++    global CORE, RAT, I, MEDIA, PHASE, SPEC
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--input", required=True)
+     parser.add_argument("--input-sha256", required=True)
+@@ -947,7 +1014,7 @@
+     raw = read(args.input, cap=65536)
+     need(sha(raw) == args.input_sha256, "ROOT-fixed complete receiver input SHA256")
+     SPEC = parse(raw)
+-    need(SPEC["schema"] == "phase-I-L2-three-endpoint-data-input.v1"
++    need(SPEC["schema"] == "phase-I-signed-kappa-norm2d-three-endpoint-data-input.v1"
+          and SPEC["execution_authority"] == "ROOT-only-reviewed-data-reception"
+          and SPEC["original_science_reexecution_authorized"] is False,
+          "new fixed data receiver with no authority to rerun science")
+@@ -970,7 +1037,14 @@
+              and menu["actual_payload_decodes"] == 2432 and menu["actual_checkpoint_updates"] == 3
+              and menu["actual_parameter_words_reconstructed"] == 2481369
+              and menu["all_media_redecoded_even_if_bytes_equal_baseline"] is True
+-             and menu["eval_contexts"] == 0 and menu["new_model_forwards"] == 0,
++             and menu["eval_contexts"] == 0 and menu["new_model_forwards"] == 0
++             and menu["protected_endpoint_words"] == 875760 and menu["free_endpoint_RNE_words"] == 1605609
++             and menu["represented_model_rows"] == 195 and menu["represented_model_variables"] == 97
++             and menu["model_primal_weak_dual_products"] == 9312
++             and menu["phase_observation_scopes"] == 214 and menu["phase_observation_boundaries"] == 428
++             and menu["phase_observation_snapshots"] == 430 and menu["norm_bin_shape_values"] == 83720
++             and menu["original_quality_gates_per_candidate"] == 96
++             and menu["additional_baseline_nonregression_gates_per_candidate"] == 0,
+              "unchanged complete fixed reception menu")
+         need(budget["work_cpu_seconds"] == 90 and budget["work_wall_seconds"] == 140
+              and budget["publication_cpu_soft_seconds"] == 99 and budget["publication_cpu_hard_seconds"] == 100
+@@ -980,18 +1054,24 @@
+              and budget["total_input_read_cap_bytes"] == READ_CAP
+              and budget["aggregate_check_cap"] == CHECK_CAP
+              and budget["output_file_cap_bytes"] == 8 << 20
+-             and budget["total_output_cap_bytes"] == 32 << 20,
++             and budget["total_output_cap_bytes"] == 32 << 20
++             and budget["normal_output_files_max"] == 9,
+              "unchanged fixed work/publication limits")
+         sys.dont_write_bytecode = True
+-        need(set(SPEC["data_modules"]) == set(DATA_MODULES), "four data-only dependency closure")
++        need(set(SPEC["data_modules"]) == set(DATA_MODULES), "five data-only dependency closure")
+         loaded = {}
+         for role, (name, size, expected_sha) in DATA_MODULES.items():
+             pin = SPEC["data_modules"][role]
+             need(Path(pin["path"]).name == name and 0 < size <= SOURCE_CAP, "reviewed bounded data-helper source")
+-            loaded[role] = import_data_module("l2_endpoint_data_" + role, pin, size, expected_sha)
+-        CORE, I, RAT, MEDIA = (loaded[key] for key in ("core", "identity", "rational", "media"))
++            loaded[role] = import_data_module("signed_kappa_norm2d_endpoint_data_" + role, pin, size, expected_sha)
++        CORE, I, RAT, MEDIA, PHASE = (loaded[key] for key in ("core", "identity", "rational", "media", "phase"))
++        need(CORE.CHECKS == 0 and all(value == 0 for value in CORE.WORK.values())
++             and PHASE.CHECKS == 0 and all(value == 0 for value in PHASE.WORK.values()),
++             "fresh single-use data helpers; no earlier receiver work inherited")
+         need(menu["laws"] == list(RAT.LAWS) and menu["profiles"] == list(RAT.PROFILES),
+              "all three original laws and objective profiles")
++        need(menu["expected_phase_entries"] == PHASE.EXPECTED,
++             "same complete fifteen-kind observation schedule")
+         need(not any(name == "torch" or name.startswith("torch.") or name == "numpy"
+                      or name.startswith("scipy") for name in sys.modules),
+              "no neural or numerical-solver package imported")
+@@ -1002,7 +1082,8 @@
+                       root_original_observation_pins=SPEC["producer"]["normal_observation_pins"],
+                       independent_checks=total_checks(),
+                       check_components={"wrapper": CHECKS, "endpoint": CORE.CHECKS,
+-                          "identity": I.CHECKS, "rational": RAT.CHECKS, "media": MEDIA.CHECKS},
++                          "identity": I.CHECKS, "rational": RAT.CHECKS, "media": MEDIA.CHECKS,
++                           "phase": PHASE.CHECKS},
+                       input_bytes_read=READ_BYTES, cpu_seconds=time.process_time() - START_CPU,
+                       wall_seconds=time.monotonic() - START_WALL,
+                       peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024)
+@@ -1011,19 +1092,22 @@
+         result["complete_detail_reports"] = report_pins
+         result_pin = write_exclusive(output, "RESULT.json", canonical(result))
+         manifest_pin = write_exclusive(output, "MANIFEST.json", canonical({
+-            "schema": "bounded-L2-data-reception-publication.v1", "normal": True,
++            "schema": "bounded-signed-kappa-norm2d-data-reception-publication.v1", "normal": True,
+             "input_sha256": args.input_sha256, "files": list(PUBLICATION), "publication_complete": True}))
+         print(canonical({"normal": True, "result": result_pin, "manifest": manifest_pin,
+                          "independent_checks": result["independent_checks"],
+                          "scientific_status": result["restoration_status"]}).decode("ascii"), end="", flush=True)
+         return 0
+     except BaseException as error:
+-        failure = {"schema": "phase-I-L2-three-endpoint-data-failure.v1", "normal": False,
++        failure = {"schema": "phase-I-signed-kappa-norm2d-three-endpoint-data-failure.v1", "normal": False,
+             "input_sha256": args.input_sha256, "error_type": type(error).__name__, "error": str(error),
+             "traceback": traceback.format_exc(limit=12), "observations": OBSERVATIONS,
+             "wrapper_checks": CHECKS, "endpoint_checks": CORE.CHECKS if CORE else 0,
+             "identity_checks": I.CHECKS if I else 0, "rational_checks": RAT.CHECKS if RAT else 0,
+             "media_checks": MEDIA.CHECKS if MEDIA else 0,
++            "phase_checks": PHASE.CHECKS if PHASE else 0,
++            "phase_work": dict(PHASE.WORK) if PHASE else None,
++            "endpoint_work": dict(CORE.WORK) if CORE else None,
+             "rational_work": dict(RAT.WORK) if RAT else None,
+             "media_work": dict(MEDIA.WORK) if MEDIA else None, "input_bytes_read": READ_BYTES,
+             "already_published": list(PUBLICATION), "science_reexecuted": False,
+@@ -1031,7 +1115,7 @@
+         try:
+             pin = write_exclusive(output, "FAILURE.json", canonical(failure))
+             manifest_pin = write_exclusive(output, "MANIFEST.json", canonical({
+-                "schema": "bounded-L2-data-reception-publication.v1", "normal": False,
++                "schema": "bounded-signed-kappa-norm2d-data-reception-publication.v1", "normal": False,
+                 "input_sha256": args.input_sha256, "files": list(PUBLICATION), "publication_complete": True}))
+             print(canonical({"normal": False, "failure": pin, "manifest": manifest_pin}).decode("ascii"), end="", flush=True)
+         except BaseException as publication_error:
