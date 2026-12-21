@@ -69,6 +69,10 @@ verify.py 现在把 summary 与独立 replay 结果绑定，拒绝 Python -O 禁
 五 bin、无额外记忆的 32 种确定性策略中的唯一最优策略。完整指令教师的 loss
 为 1/15，学生仍多 1/160。继续缩小差距需要改变表示或策略类。
 
+[保护编辑与 Cell 生长判据](CIRCUIT_EDITABILITY.md)给出固定表示下保持旧输出、安装新目标的精确可解条件，
+并用10个有理数例子核对最小范数解、软约束更新及Q24舍入误差。两个分别有益的Cell更新
+合并后可能使完整电路变差；该构造支持联合版本与完整策略评价，不代表自动路由已经学成。
+
 [上下文版本理论](THEORY.md)给出完整旧 native filter state 相同、换 head 后
 正确 posterior 不同的反例。静态上下文可保留 Gram/交叉矩支持新 affine heads；
 switching context 通常还需要顺序。head/encoder/router 与 recurrent state 的

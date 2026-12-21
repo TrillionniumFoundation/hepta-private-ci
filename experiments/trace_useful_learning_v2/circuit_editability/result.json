@@ -1,0 +1,820 @@
+{
+  "arithmetic": "Python Fraction, with explicit four pseudoinverse identities",
+  "case_count": 10,
+  "cases": [
+    {
+      "dimension": 2,
+      "exact_target_feasible": true,
+      "minimum_norm_exact_edit": [
+        [
+          "3",
+          "-3"
+        ]
+      ],
+      "name": "nonorthogonal_protection",
+      "new_features": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "parent": [
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "projected_new_rank": 1,
+      "projector": [
+        [
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "-1/2",
+          "1/2"
+        ]
+      ],
+      "protected_features": [
+        [
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "protected_rank": 1,
+      "residual": [
+        [
+          "3"
+        ]
+      ],
+      "soft_edit": [
+        [
+          "1",
+          "-1"
+        ]
+      ],
+      "soft_lambda": "1",
+      "soft_objective": "6",
+      "soft_target_residual": [
+        [
+          "-2"
+        ]
+      ],
+      "targets": [
+        [
+          "4"
+        ]
+      ],
+      "zero_edit_objective": "9"
+    },
+    {
+      "dimension": 2,
+      "exact_target_feasible": true,
+      "minimum_norm_exact_edit": [
+        [
+          "0",
+          "3"
+        ]
+      ],
+      "name": "orthogonal_spare_coordinate",
+      "new_features": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "parent": [
+        [
+          "3",
+          "4"
+        ]
+      ],
+      "projected_new_rank": 1,
+      "projector": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "protected_features": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "protected_rank": 1,
+      "residual": [
+        [
+          "3"
+        ]
+      ],
+      "soft_edit": [
+        [
+          "0",
+          "3/2"
+        ]
+      ],
+      "soft_lambda": "1",
+      "soft_objective": "9/2",
+      "soft_target_residual": [
+        [
+          "-3/2"
+        ]
+      ],
+      "targets": [
+        [
+          "7"
+        ]
+      ],
+      "zero_edit_objective": "9"
+    },
+    {
+      "dimension": 2,
+      "exact_target_feasible": false,
+      "minimum_norm_exact_edit": null,
+      "name": "saturated_incompatible",
+      "new_features": [
+        [
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "parent": [
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "projected_new_rank": 0,
+      "projector": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "protected_features": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "protected_rank": 2,
+      "residual": [
+        [
+          "1"
+        ]
+      ],
+      "soft_edit": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "soft_lambda": "1",
+      "soft_objective": "1",
+      "soft_target_residual": [
+        [
+          "-1"
+        ]
+      ],
+      "targets": [
+        [
+          "4"
+        ]
+      ],
+      "zero_edit_objective": "1"
+    },
+    {
+      "dimension": 3,
+      "exact_target_feasible": true,
+      "minimum_norm_exact_edit": [
+        [
+          "0",
+          "3",
+          "0"
+        ]
+      ],
+      "name": "collinear_consistent_targets",
+      "new_features": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "2"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "parent": [
+        [
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "projected_new_rank": 1,
+      "projector": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "protected_features": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "protected_rank": 1,
+      "residual": [
+        [
+          "3",
+          "6"
+        ]
+      ],
+      "soft_edit": [
+        [
+          "0",
+          "5/2",
+          "0"
+        ]
+      ],
+      "soft_lambda": "1",
+      "soft_objective": "15/2",
+      "soft_target_residual": [
+        [
+          "-1/2",
+          "-1"
+        ]
+      ],
+      "targets": [
+        [
+          "5",
+          "10"
+        ]
+      ],
+      "zero_edit_objective": "45"
+    },
+    {
+      "dimension": 3,
+      "exact_target_feasible": false,
+      "minimum_norm_exact_edit": null,
+      "name": "collinear_inconsistent_targets",
+      "new_features": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "2"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "parent": [
+        [
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "projected_new_rank": 1,
+      "projector": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "protected_features": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "protected_rank": 1,
+      "residual": [
+        [
+          "3",
+          "7"
+        ]
+      ],
+      "soft_edit": [
+        [
+          "0",
+          "17/6",
+          "0"
+        ]
+      ],
+      "soft_lambda": "1",
+      "soft_objective": "59/6",
+      "soft_target_residual": [
+        [
+          "-1/6",
+          "-4/3"
+        ]
+      ],
+      "targets": [
+        [
+          "5",
+          "11"
+        ]
+      ],
+      "zero_edit_objective": "58"
+    },
+    {
+      "dimension": 3,
+      "exact_target_feasible": true,
+      "minimum_norm_exact_edit": [
+        [
+          "0",
+          "5",
+          "5"
+        ],
+        [
+          "0",
+          "4",
+          "4"
+        ]
+      ],
+      "name": "multiple_outputs",
+      "new_features": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "parent": [
+        [
+          "1",
+          "2",
+          "3"
+        ],
+        [
+          "4",
+          "5",
+          "6"
+        ]
+      ],
+      "projected_new_rank": 2,
+      "projector": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "protected_features": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "protected_rank": 1,
+      "residual": [
+        [
+          "5",
+          "5"
+        ],
+        [
+          "4",
+          "4"
+        ]
+      ],
+      "soft_edit": [
+        [
+          "0",
+          "5/2",
+          "5/2"
+        ],
+        [
+          "0",
+          "2",
+          "2"
+        ]
+      ],
+      "soft_lambda": "1",
+      "soft_objective": "41",
+      "soft_target_residual": [
+        [
+          "-5/2",
+          "-5/2"
+        ],
+        [
+          "-2",
+          "-2"
+        ]
+      ],
+      "targets": [
+        [
+          "7",
+          "8"
+        ],
+        [
+          "9",
+          "10"
+        ]
+      ],
+      "zero_edit_objective": "82"
+    },
+    {
+      "dimension": 2,
+      "exact_target_feasible": true,
+      "minimum_norm_exact_edit": [
+        [
+          "2",
+          "2"
+        ]
+      ],
+      "name": "zero_protected_span",
+      "new_features": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "parent": [
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "projected_new_rank": 2,
+      "projector": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "protected_features": [
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "protected_rank": 0,
+      "residual": [
+        [
+          "2",
+          "2"
+        ]
+      ],
+      "soft_edit": [
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "soft_lambda": "1",
+      "soft_objective": "4",
+      "soft_target_residual": [
+        [
+          "-1",
+          "-1"
+        ]
+      ],
+      "targets": [
+        [
+          "3",
+          "4"
+        ]
+      ],
+      "zero_edit_objective": "8"
+    },
+    {
+      "dimension": 2,
+      "exact_target_feasible": true,
+      "minimum_norm_exact_edit": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "name": "saturated_already_satisfied",
+      "new_features": [
+        [
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "parent": [
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "projected_new_rank": 0,
+      "projector": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "protected_features": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "protected_rank": 2,
+      "residual": [
+        [
+          "0"
+        ]
+      ],
+      "soft_edit": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "soft_lambda": "1",
+      "soft_objective": "0",
+      "soft_target_residual": [
+        [
+          "0"
+        ]
+      ],
+      "targets": [
+        [
+          "3"
+        ]
+      ],
+      "zero_edit_objective": "0"
+    },
+    {
+      "dimension": 2,
+      "exact_target_feasible": true,
+      "minimum_norm_exact_edit": [
+        [
+          "1/3",
+          "-1/6"
+        ]
+      ],
+      "name": "q24_protection_rounding",
+      "new_features": [
+        [
+          "3"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "parent": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "projected_new_rank": 1,
+      "projector": [
+        [
+          "4/5",
+          "-2/5"
+        ],
+        [
+          "-2/5",
+          "1/5"
+        ]
+      ],
+      "protected_features": [
+        [
+          "1"
+        ],
+        [
+          "2"
+        ]
+      ],
+      "protected_rank": 1,
+      "q24": {
+        "new_target_residual": [
+          [
+            "-1/16777216"
+          ]
+        ],
+        "per_output_bound": "3/33554432",
+        "protected_output_drift": [
+          [
+            "-1/16777216"
+          ]
+        ],
+        "scale": 16777216,
+        "stored_integer_edit": [
+          [
+            5592405,
+            -2796203
+          ]
+        ]
+      },
+      "residual": [
+        [
+          "1"
+        ]
+      ],
+      "soft_edit": [
+        [
+          "12/41",
+          "-6/41"
+        ]
+      ],
+      "soft_lambda": "1",
+      "soft_objective": "5/41",
+      "soft_target_residual": [
+        [
+          "-5/41"
+        ]
+      ],
+      "targets": [
+        [
+          "1"
+        ]
+      ],
+      "zero_edit_objective": "1"
+    },
+    {
+      "dimension": 2,
+      "exact_target_feasible": true,
+      "minimum_norm_exact_edit": [
+        [
+          "3",
+          "-3"
+        ]
+      ],
+      "name": "dependent_protected_columns",
+      "new_features": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "parent": [
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "projected_new_rank": 1,
+      "projector": [
+        [
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "-1/2",
+          "1/2"
+        ]
+      ],
+      "protected_features": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "protected_rank": 1,
+      "residual": [
+        [
+          "3"
+        ]
+      ],
+      "soft_edit": [
+        [
+          "1",
+          "-1"
+        ]
+      ],
+      "soft_lambda": "1",
+      "soft_objective": "6",
+      "soft_target_residual": [
+        [
+          "-2"
+        ]
+      ],
+      "targets": [
+        [
+          "4"
+        ]
+      ],
+      "zero_edit_objective": "9"
+    }
+  ],
+  "feasible_case_count": 8,
+  "schema": "hepta.research.constrained-readout-editability.v1",
+  "scope": "Frozen small algebraic fixtures; no neural model, native execution or timing comparison.",
+  "script_sha256": "d45e6eeee15a9001fb7717e1b1cbf26f74a781c9c9973045d4dc8aa8ce07e668",
+  "serial_cell_interference": {
+    "(1, 1)": "1",
+    "(1, 2)": "0",
+    "(2, 1)": "0",
+    "(2, 2)": "4"
+  },
+  "status": "PASS_EXACT_RATIONAL_DIAGNOSTIC"
+}

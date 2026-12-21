@@ -1,0 +1,25 @@
+{
+  "python": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+  "commands": [
+    {
+      "name": "exact",
+      "returncode": 0,
+      "stdout": "{\"status\": \"PASS_EXACT_RATIONAL_DIAGNOSTIC\", \"cases\": 10, \"feasible\": 8, \"output_sha256\": \"0acf80581c37d11742a06acab91e61024d0a834f6ac72aa4b476a0f4e5ff00f3\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "optimization-rejected",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Python optimization disables required checks; rerun without -O.\n"
+    },
+    {
+      "name": "wrong-exact-edit-rejected",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/hepta-circuit-editability-d01ae8c518bc/revision2/changed_expected_control.py\", line 232, in <module>\n    main()\n    ~~~~^^\n  File \"/tmp/hepta-circuit-editability-d01ae8c518bc/revision2/changed_expected_control.py\", line 209, in main\n    reports = [analyze(item) for item in fixtures()]\n               ~~~~~~~^^^^^^\n  File \"/tmp/hepta-circuit-editability-d01ae8c518bc/revision2/changed_expected_control.py\", line 158, in analyze\n    assert exact == item[\"expected\"], (item[\"name\"], encode(exact))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('nonorthogonal_protection', [['3', '-3']])\n"
+    }
+  ],
+  "control_source_sha256": "8012805e25fe7b72daeb6bf3226551047a10e03c7ae08d88b2cb4b1038d7cf0e"
+}
