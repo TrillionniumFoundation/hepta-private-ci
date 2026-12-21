@@ -4,6 +4,7 @@
 mod attempt;
 mod candidate;
 mod codec;
+mod credit_update;
 
 pub use attempt::ConstructionAttemptV1;
 pub use attempt::measure_action_candidate_v1;
@@ -15,6 +16,17 @@ pub use candidate::construct_action_candidate_v1;
 pub use codec::HeadAdapterError;
 pub use codec::decode_head_v1;
 pub use codec::encode_head_v1;
+pub use credit_update::{
+    ScalarCreditAttemptV1, ScalarCreditInputsV1, ScalarCreditRowV1, ScalarCreditUpdatePortV1,
+};
+
+#[cfg(test)]
+#[path = "credit_update_tests.rs"]
+mod credit_update_tests;
+
+#[cfg(test)]
+#[path = "outer_update_tests.rs"]
+mod outer_update_tests;
 
 #[cfg(test)]
 #[path = "candidate_tests.rs"]

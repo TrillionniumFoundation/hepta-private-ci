@@ -1,0 +1,45 @@
+cargo test --offline --locked -p codex-hepta-head-candidate-research --lib -- --nocapture --test-threads=1
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> candidate/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+18 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+   |
+warning: `codex-hepta-head-candidate-research` (manifest) generated 1 warning
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.7
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling zmij v1.0.23
+   Compiling digest v0.10.7
+   Compiling syn v3.0.10
+   Compiling cfg-if v1.0.5
+   Compiling serde v1.0.230
+   Compiling cpufeatures v0.2.17
+   Compiling serde_json v1.0.157
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.230
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a2-83250/hepta-types)
+   Compiling diff v0.1.13
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a2-83250/hepta-infer-core)
+   Compiling yansi v1.0.1
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a2-83250/hepta-neuron)
+   Compiling codex-hepta-head-candidate-research v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a2-83250/candidate)
+    Finished `test` profile [unoptimized] target(s) in 6.14s
+     Running unittests lib.rs (target/debug/build/codex-hepta-head-candidate-research/f736fd8fc6680c8a/out/codex_hepta_head_candidate_research-f736fd8fc6680c8a)

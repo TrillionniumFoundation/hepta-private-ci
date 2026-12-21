@@ -37,7 +37,7 @@ fn head(generation: u64, input: usize, action: usize, weights: Vec<i64>) -> Cell
     .unwrap()
 }
 
-fn source() -> CellHeadV1 {
+pub(super) fn source() -> CellHeadV1 {
     head(
         /*generation*/ 7,
         /*input*/ 2,
@@ -314,7 +314,7 @@ impl SharedEncoderDriver for IdentityEncoder {
     }
 }
 
-fn batch(head: &CellHeadV1) -> SharedFeatureBatchV1 {
+pub(super) fn batch(head: &CellHeadV1) -> SharedFeatureBatchV1 {
     let features = vec![Q / 2, Q / 4];
     let request = SharedEncoderRequestV1 {
         request_id: StableId::new("request.fixture").unwrap(),

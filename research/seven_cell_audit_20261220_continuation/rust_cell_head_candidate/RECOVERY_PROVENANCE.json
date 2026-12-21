@@ -1,0 +1,406 @@
+{
+  "schema": "hepta.a2.recovery-provenance.v1",
+  "recovery_date": "2026-12-20",
+  "original_a1_tree_sha": "a0f46d09662025c94bb85ea67f2a1a3719da7d5a",
+  "repository_commit_checked": "4e43ba73b6addfbe2e0da97c594c940c177f3531",
+  "original_a1_entries": [
+    {
+      "path": "CONTRACT_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f7fd2cd3b06d5d2aadb504f0e2af5beb2d302d5"
+    },
+    {
+      "path": "Cargo.lock",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73a309658477d644ba3d4f0c6b0516154c5218a7"
+    },
+    {
+      "path": "Cargo.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c609a3bb3a8b8822eabc1a3ebe50b8e6217e5c56"
+    },
+    {
+      "path": "README_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "121dcdc1153c3608d61e15d5010db78dade5ff20"
+    },
+    {
+      "path": "Workspace.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82606d4b39ad384843967d7f72ed0fd0094131ed"
+    },
+    {
+      "path": "attempt.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e26260dd7606cc73c80dad33886a2f068ee7381"
+    },
+    {
+      "path": "candidate.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28b3971cb4eebe16e44b8d1f4d14d879ac57b5b6"
+    },
+    {
+      "path": "candidate_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f94735c83832d8977f9fd051142d9a76c6aa67d7"
+    },
+    {
+      "path": "codec.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc03f7ed381681abbcfafb22d34dff3f3267be71"
+    },
+    {
+      "path": "justfile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f759e90a93af4471dec4ebba3c1c54dc98a10590"
+    },
+    {
+      "path": "lib.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0b97713415d54e28959c10f1900a599e303f89f"
+    },
+    {
+      "path": "prepare_harness.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93ebc49991f1a7f5f566dcd10ca848c7ed939a31"
+    },
+    {
+      "path": "product_sources.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "900bb4781e13f41672d0a7361684e3ee66577ecf"
+    }
+  ],
+  "original_a1_changed_entries": [
+    {
+      "path": "candidate_tests.rs",
+      "original_blob_sha": "f94735c83832d8977f9fd051142d9a76c6aa67d7",
+      "final_blob_sha": "8f976f0aba4efa2a451c095bcc2a1a13c01dc20d",
+      "reason": "Previously verified fixture visibility for shared functional tests"
+    },
+    {
+      "path": "lib.rs",
+      "original_blob_sha": "a0b97713415d54e28959c10f1900a599e303f89f",
+      "final_blob_sha": "896c095cbffd71c459887ce2befcbf7841452afe",
+      "reason": "Previously verified A2 module export and test registration"
+    }
+  ],
+  "evidence_status": "Original remote source/log bytes recovered; no new Rust test or training execution during recovery",
+  "notes": [
+    "All eight final Rust files were read directly from the retained ROG compatibility workspace and matched FORMAT_RESULT.json after_sha256.",
+    "All four SOURCE_MANIFEST.json files were read with version-pinned binary chunks; a read-only remote digest pass matched their original TEST_RESULT.json source_manifest_sha256.",
+    "round3/PREFORMAT_SOURCES.json is recovered from compatibility_83250/PREFORMAT_SOURCES.json after proving every candidate-source input SHA in the round3 manifest equals the compatibility format before_sha256.",
+    "PREPARATION_SCRIPT.py and RUN_SCOPED_TESTS.py are the actual scripts retained in this conversation's tool execution records; they are not claimed to have been fetched as pre-existing ROG files.",
+    "A2_CONTRACT_ZH.md and A2_README_ZH.md are reconstructed explanatory documents, not claimed byte-identical to the unavailable local drafts.",
+    "Original A1 README_ZH.md and CONTRACT_ZH.md retain the original A1 scope. All original A1 files remain present; only the previously tested lib.rs and candidate_tests.rs integration changes differ.",
+    "This recovery creates Git objects only; commit/reference integration is performed separately by the parent."
+  ],
+  "recovered_files": [
+    {
+      "path": "attempt.rs",
+      "mode": "100644",
+      "blob_sha": "1e26260dd7606cc73c80dad33886a2f068ee7381",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/candidate/attempt.rs",
+      "sha256": "20a229120a6d22f4be57565b34f61b2f57e1af3796ddfbf1f85e9d6c56e90252"
+    },
+    {
+      "path": "candidate.rs",
+      "mode": "100644",
+      "blob_sha": "28b3971cb4eebe16e44b8d1f4d14d879ac57b5b6",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/candidate/candidate.rs",
+      "sha256": "5161c2199c40ba7631da0452b37aa3b16b06dfdf918b33901fad617e515884f1"
+    },
+    {
+      "path": "candidate_tests.rs",
+      "mode": "100644",
+      "blob_sha": "8f976f0aba4efa2a451c095bcc2a1a13c01dc20d",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/candidate/candidate_tests.rs",
+      "sha256": "2045ae6a463171e129168c24c8cb15d99db2cea6fa417b0e2a2fee6fcbc56dc8"
+    },
+    {
+      "path": "codec.rs",
+      "mode": "100644",
+      "blob_sha": "bc03f7ed381681abbcfafb22d34dff3f3267be71",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/candidate/codec.rs",
+      "sha256": "262a7594360143e828b56d3ce255e99ed3e5c2a9b03cd91af7047899f0129aef"
+    },
+    {
+      "path": "credit_update.rs",
+      "mode": "100644",
+      "blob_sha": "6ff250b552fdd3b2db3d9d2a18b097d590bc0f53",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/candidate/credit_update.rs",
+      "sha256": "cb8e6bfed2d5b024b7578eaf82cdf137f49a3da5030176ec41399e236b3e9f08"
+    },
+    {
+      "path": "credit_update_tests.rs",
+      "mode": "100644",
+      "blob_sha": "7c17ac79a1533605b8942b3a8d587daf71362b28",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/candidate/credit_update_tests.rs",
+      "sha256": "801028f524612260ab16d7328e9cd60cbc3c9fa9f59ab5ae17cd9002f7002395"
+    },
+    {
+      "path": "lib.rs",
+      "mode": "100644",
+      "blob_sha": "896c095cbffd71c459887ce2befcbf7841452afe",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/candidate/lib.rs",
+      "sha256": "0883bb24df2336d5bf89f2e2d1914625f450808947620d305dd2094769eb4856"
+    },
+    {
+      "path": "outer_update_tests.rs",
+      "mode": "100644",
+      "blob_sha": "b5721bab449d323f465f4246b7c8a1df82d4a537",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/candidate/outer_update_tests.rs",
+      "sha256": "ff67c60190aa8b338a2bc7b4aa83545c88aee1c11a5a2f8f1b49acd67a3ee69b"
+    },
+    {
+      "path": "Cargo.lock",
+      "mode": "100644",
+      "blob_sha": "73a309658477d644ba3d4f0c6b0516154c5218a7",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/Cargo.lock",
+      "sha256": "0176e9cb9441044d45ed2f686714d9f63f5be733fb6ab7d301072bb6301d861c"
+    },
+    {
+      "path": "a2_evidence/compatibility_83250/FORMAT_RESULT.json",
+      "mode": "100644",
+      "blob_sha": "62e83597e4181849db630bc90597a03c6f421782",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/FORMAT_RESULT.json",
+      "sha256": "8fe5985ea1d5c3cbf82fda9e1169ead3cbb6da522507ad02c844c3cd4cac607a"
+    },
+    {
+      "path": "a2_evidence/compatibility_83250/TEST_RESULT.json",
+      "mode": "100644",
+      "blob_sha": "0c1451bdc14a7ef9680d97577a12d8df9977baa3",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/TEST_RESULT.json",
+      "sha256": "5f918c7c3023edbd95463a11a95ab0316b079efbca0b78aab8c81f315b72bca3"
+    },
+    {
+      "path": "a2_evidence/compatibility_83250/TEST_STDOUT.txt",
+      "mode": "100644",
+      "blob_sha": "71c2a0403a24955797d1eea3dc6801bc54582056",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/TEST_STDOUT.txt",
+      "sha256": "b1fd649b4e42b6fdf18ae30b78b93698d46282bb27e2c16a9e8d6a63287268d6"
+    },
+    {
+      "path": "a2_evidence/compatibility_83250/TEST_STDERR.txt",
+      "mode": "100644",
+      "blob_sha": "40dba4c56196cc89620b6bdb7154265dcd02c865",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/TEST_STDERR.txt",
+      "sha256": "4640904a81720deb8db17c1ab5d291dfc3cc35b2e3d0929544bad040e8901895"
+    },
+    {
+      "path": "a2_evidence/compatibility_83250/COMPATIBILITY.json",
+      "mode": "100644",
+      "blob_sha": "f49eebeccf15b8a905730b4c1df1239723e9fe44",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/COMPATIBILITY.json",
+      "sha256": "4a114736007c82a482fea4eaa11646fb7e444cc6cddeef64e41a76b94bac2eb6"
+    },
+    {
+      "path": "a2_evidence/compatibility_83250/PREFORMAT_SOURCES.json",
+      "mode": "100644",
+      "blob_sha": "1b4d3b5afd24814e2d09ccfc38ee3676a43bd474",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/PREFORMAT_SOURCES.json",
+      "sha256": "b48fe38dd8f3a2ff3c7caaae516bb2c494167fd17f0daa49a4b785a705df5ca2"
+    },
+    {
+      "path": "a2_evidence/round1/TEST_RESULT.json",
+      "mode": "100644",
+      "blob_sha": "0340629e6bac9a2e085a71ce472902ef893645b9",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2/TEST_RESULT.json",
+      "sha256": "46d25bd7f75501e053ba9bc340df6042e5d2c63e35760e701007833be61e8ebf"
+    },
+    {
+      "path": "a2_evidence/round1/TEST_STDOUT.txt",
+      "mode": "100644",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2/TEST_STDOUT.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "a2_evidence/round1/TEST_STDERR.txt",
+      "mode": "100644",
+      "blob_sha": "45a233b75d2c28484a7874b0cba235df09cda7eb",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2/TEST_STDERR.txt",
+      "sha256": "9066a516d0250188b3cc4809fea8affdd3ed92cbae66f28e918e07246473cae0"
+    },
+    {
+      "path": "a2_evidence/round2/TEST_RESULT.json",
+      "mode": "100644",
+      "blob_sha": "323375db6bd9ac888089c78a2bfa5a768d8b5608",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-round2/TEST_RESULT.json",
+      "sha256": "ad3cae1c2cb9336d22c799af44d0a0451af776ec10b1c88f00f0c58d0d1904c2"
+    },
+    {
+      "path": "a2_evidence/round2/TEST_STDOUT.txt",
+      "mode": "100644",
+      "blob_sha": "d79dd0e0cb0dc63aecb24524d3b14324c3a5c52b",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-round2/TEST_STDOUT.txt",
+      "sha256": "76e8d79ce53098674453889e597a1f112b37fab1d0c9300791569dc824b0298d"
+    },
+    {
+      "path": "a2_evidence/round2/TEST_STDERR.txt",
+      "mode": "100644",
+      "blob_sha": "10acbd3f417cb9f7d9e2833d19e5e6b47d980c16",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-round2/TEST_STDERR.txt",
+      "sha256": "281ebd65b99554f36f6e3529fa9fbf15f2181dcff21e89282d18ab45cf40367c"
+    },
+    {
+      "path": "a2_evidence/round2/FORMAT_RESULT.json",
+      "mode": "100644",
+      "blob_sha": "0062bca0b9ef979a313e13f862fe166ed74e38e6",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-round2/FORMAT_RESULT.json",
+      "sha256": "beff35a24a016949696dabd8722a32ac9816fe41c241072458531385786d0637"
+    },
+    {
+      "path": "a2_evidence/round2/PREFORMAT_SOURCES.json",
+      "mode": "100644",
+      "blob_sha": "6a620aa61ae010d119bb99f992cacec8f610c496",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-round2/PREFORMAT_SOURCES.json",
+      "sha256": "b5d0a75ffa5baab37b42d17ed01d98c6abf80417112491c8710105df4ae2604e"
+    },
+    {
+      "path": "a2_evidence/round3/TEST_RESULT.json",
+      "mode": "100644",
+      "blob_sha": "2112b6d92d802a8fa8642db41642f0fad50e58e3",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-round3/TEST_RESULT.json",
+      "sha256": "3f6117878f9e42034f325203e8eed4ca590edf5d1774dede63cb4f61f7cc45d3"
+    },
+    {
+      "path": "a2_evidence/round3/TEST_STDOUT.txt",
+      "mode": "100644",
+      "blob_sha": "46caca9d1c335d2c0c747be175f4b6ad772cfdf0",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-round3/TEST_STDOUT.txt",
+      "sha256": "c99768a4fd261ac8388d3240af1db676d2824afb2a4201f5a904814a734ac916"
+    },
+    {
+      "path": "a2_evidence/round3/TEST_STDERR.txt",
+      "mode": "100644",
+      "blob_sha": "44961c17031d2431dd0b0393cf31ef2e4f275357",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-round3/TEST_STDERR.txt",
+      "sha256": "157ed37bac5872decd66855e3429c26d4df21327645933c680675bd094a6d392"
+    },
+    {
+      "path": "a2_evidence/round1/SOURCE_MANIFEST.json",
+      "mode": "100644",
+      "blob_sha": "1bd0fa9bf9d795bcdf1671119e692ec2aa20ccef",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2/SOURCE_MANIFEST.json",
+      "sha256": "ce10fe2f2145de9ea77d764d7752a6a32a9279ea1e04eeae5f092a4208cc0382"
+    },
+    {
+      "path": "a2_evidence/round2/SOURCE_MANIFEST.json",
+      "mode": "100644",
+      "blob_sha": "8ba73ac29684e69a68e3b2325d9c0ca32c127bc3",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-round2/SOURCE_MANIFEST.json",
+      "sha256": "f604fecfa7b61932a32698429f0656acba7dacf980dc02c75dac83092d560825"
+    },
+    {
+      "path": "a2_evidence/round3/SOURCE_MANIFEST.json",
+      "mode": "100644",
+      "blob_sha": "dc448a8b3492829346f3fd5554711c2ea7a79e32",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-round3/SOURCE_MANIFEST.json",
+      "sha256": "594f7fd3793feefa509e4e08ee72c7ab248bb2faa68e5b9eeb4cab2d4b647a28"
+    },
+    {
+      "path": "a2_evidence/compatibility_83250/SOURCE_MANIFEST.json",
+      "mode": "100644",
+      "blob_sha": "0070c25b8e985481a7a4b0fd0fd56bb420272cee",
+      "origin": "retained_remote",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/SOURCE_MANIFEST.json",
+      "sha256": "b5f6fa9d3b094526fc4daad1e401b0d5a9baaff0de5c35e93f52838250783cd1"
+    },
+    {
+      "path": "a2_evidence/round3/PREFORMAT_SOURCES.json",
+      "mode": "100644",
+      "blob_sha": "1b4d3b5afd24814e2d09ccfc38ee3676a43bd474",
+      "origin": "recovered_from_identical_pinned_candidate_sources",
+      "remote_path": "/home/qian-qi/hepta-seven-cell-4f93-a2-83250/PREFORMAT_SOURCES.json",
+      "sha256": "b48fe38dd8f3a2ff3c7caaae516bb2c494167fd17f0daa49a4b785a705df5ca2"
+    },
+    {
+      "path": "a2_evidence/compatibility_83250/PREPARATION_SCRIPT.py",
+      "mode": "100644",
+      "blob_sha": "37352e43d8f2e6d21fc79cf6f244700446985cfa",
+      "origin": "execution_script_from_tool_transcript"
+    },
+    {
+      "path": "a2_evidence/compatibility_83250/RUN_SCOPED_TESTS.py",
+      "mode": "100644",
+      "blob_sha": "7776b20f3fc7204f035ddc41d4ff99e0a08a633b",
+      "origin": "execution_script_from_tool_transcript"
+    },
+    {
+      "path": "A2_CONTRACT_ZH.md",
+      "mode": "100644",
+      "blob_sha": "403df5af8c62dceba38ed847eb656f3c41e41c7b",
+      "origin": "reconstructed_document"
+    },
+    {
+      "path": "A2_README_ZH.md",
+      "mode": "100644",
+      "blob_sha": "b8fdbf00293628e5222f178e61535e73ea38b51c",
+      "origin": "reconstructed_document"
+    }
+  ],
+  "manifest_hash_verification": {
+    "round1": {
+      "sha256": "ce10fe2f2145de9ea77d764d7752a6a32a9279ea1e04eeae5f092a4208cc0382",
+      "bytes": 83512,
+      "version": "66306:35136573:83512:1797815336185224224:1797815336185224224"
+    },
+    "round2": {
+      "sha256": "f604fecfa7b61932a32698429f0656acba7dacf980dc02c75dac83092d560825",
+      "bytes": 83512,
+      "version": "66306:38673226:83512:1797815442952017297:1797815442952017297"
+    },
+    "round3": {
+      "sha256": "594f7fd3793feefa509e4e08ee72c7ab248bb2faa68e5b9eeb4cab2d4b647a28",
+      "bytes": 83664,
+      "version": "66306:38687309:83664:1797815960669428224:1797815960669428224"
+    },
+    "compatibility_83250": {
+      "sha256": "b5f6fa9d3b094526fc4daad1e401b0d5a9baaff0de5c35e93f52838250783cd1",
+      "bytes": 114101,
+      "version": "66306:38694625:114101:1797816070456791348:1797816070456791348"
+    }
+  }
+}

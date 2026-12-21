@@ -75,7 +75,9 @@ B 的候选应包括简单线性时间模型、GRU、对角或 2×2 状态空间
 | LEARN | Plasticity |
 | 跨谱系公共能力 | Communication |
 
-这是兼容设计建议，尚不是迁移完成的 wire schema。
+这是七谱系与既有角色的兼容映射建议，尚不是运行路径迁移完成的声明。
+
+分化由任务、时间尺度、输入输出及可塑参数共同决定：共享表征模板可形成多种语义专长；同一时间核可形成快响应、慢记忆和预测实例。共享基础权重与 worker，私有 adapter/状态，资源大致按共享基础加各实例增量增长。HCSN、reset/first-passage 及脉冲机制可作为模板 B 的研究候选，当前证据还不足以把某种固定动力学确认为全部 cell 的唯一基础。
 
 ## 5. 七谱系的真实进度与下一步
 
@@ -95,13 +97,13 @@ B 的候选应包括简单线性时间模型、GRU、对角或 2×2 状态空间
 
 现有 CellScopeV1 已包含 agent/cell/run/principal 身份；prepare→推理→决策→提交、owner snapshot、journal、恢复和版本固定已有主干。共享 worker、既有数据 owner、Codex App Server 的会话与工具执行可以继续使用。
 
-限制主要出现在具体计算和状态绑定：CellDefinitionV1.native 仍使用 SparseConfig，CellOwnerSnapshotV1.checkpoint 仍为 Option<SparseCheckpoint>。建议在保留 V1 的同时逐项新增 V2 profile：
+限制主要出现在具体计算和状态绑定：CellDefinitionV1.native 仍使用 SparseConfig，CellOwnerSnapshotV1.checkpoint 仍为 Option<SparseCheckpoint>。main 的 cell_role.rs 已有 CellCapabilityProfileV1 和 CellDefinitionV2 声明／身份合同。应复用这些类型，把它们接到真实 kernel、状态和迁移消费者；需要补充的是缺失的运行后端描述与状态封装，避免再造同名 V2：
 
 | 对象 | 必须明确的内容 | 迁移方式 |
 |---|---|---|
 | Kernel descriptor | ABI、目标、数值精度、输入输出、状态布局、资源界 | 原 SparseConfig 成为 V1 backend；新内核按版本接纳 |
 | State envelope | kernel/schema、shape、clock/boot、量化、状态与优化器版本 | 显式转换及失败行为；旧请求绑定旧版本 |
-| Role profile | 功能、能力、可塑参数、端口 | 与物理内核、实例和权限分别登记 |
+| Role profile | 功能、能力、可塑参数、端口 | 复用 CellCapabilityProfileV1，补实际消费者；与内核、实例及权限分别登记 |
 | Learning profile | 目标、数据可用时点、局部信用、参数 mask、优化器和成本 | 复用 learner/training owner，新增规则 profile |
 | Circuit profile | 有类型的端口、有限反馈、路由、终止和实例预算 | 复用已有 TaskFlow/Neural Circuit 消费者 |
 | Topology migration | split/merge 的状态、优化器、在途请求及外部端口 | 在边界生成新组织版本，并验证恢复与旧请求 |
@@ -204,7 +206,7 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 现有 HIA product 的 memory_cell_q12_dot 可以设 n=26、h=1，表达 ordinary26 的线性 margin，无须经过 memory clip 或重新实现 dot。可用固定输入范围 R=16、由已封存 beta 决定的权重尺度 W、原校准 alpha，比较全部已有 6,144 行。域外输入明确 HOLD，不能静默裁剪 Gaussian 特征。
 
-令 Q=4096，量化后点积的逐行保守误差界为：
+令 Q=4096，使用最近舍入：φ̂=(R/Q)round(Qφ/R)、β̂=(W/Q)round(Qβ/W)，并要求 R,W>0、‖φ‖∞≤R、‖β‖∞≤W，且没有裁剪或饱和。全零 beta 可固定 W=1，避免零尺度。原核直接保留整数点积，理想反量化为 m̂=(RW/Q²)(u64_out−2^40)，没有额外输出量化。真实 caller 的浮点缩放误差需另计，或用二进制尺度及范围证明缩放精确。逐行保守误差界为：
 
 \[
 \epsilon\le \frac{R}{2Q}\|\beta\|_1+
@@ -212,13 +214,13 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 \frac{26RW}{4Q^2}.
 \]
 
-保留原 alpha 时，校准 margin 误差不超过 alpha·epsilon；二分类 NLL 对 margin 为 1-Lipschitz，因此逐行 NLL 差也被该量控制。只有原 margin 绝对值大于 epsilon 时才保证分类符号不变。
+保留原 alpha 时，校准 margin 误差不超过 alpha·epsilon；二分类 NLL 对 margin 为 1-Lipschitz，因此逐行 NLL 差也被该量控制。原始 margin 满足 |m|>epsilon 时保证 raw 分类符号不变；原 alpha>0 时继承该保证，alpha=0 时按 uniform 的 tie 规则处理。
 
 这是可执行的下一切片设计，尚未完成实际资格；原始数据和 B3 所在容器离线阻挡了该步骤。即使通过，它也只说明强基线能以 HIA cell 表达及数值等价，不会产生新的学习胜出证据。
 
 ## 10. 数值正确性怎样连接到学习改进
 
-若固定训练目标 F 的梯度为 L-Lipschitz，实际梯度为 g+e，0<η≤1/L，且没有投影、裁剪或其他优化器变换，则：
+若固定训练目标 F 的梯度为 L-Lipschitz，g=∇F(θ)、实际梯度为 g+e，0<η≤1/L，且没有投影、裁剪或其他优化器变换，则：
 
 \[
 F(\theta-\eta(g+e))
@@ -239,7 +241,7 @@ F(\theta-\eta(g+e))
 | P0 | 接入强普通线性 cell 并完成 HIA 数值资格 | 全量逐行误差/域外/符号/成本记录，既有 kernel 与实际 caller 一致 |
 | P1 | PRED 的有界累加器、优化器及时间状态版本 | 连续梯度到更新制品的真实闭环，重启一致，任务损失和旧任务保持 |
 | P1 | 扩展任务族并识别 PRED 负贡献原因 | 保留线性对照，新增隐藏状态/非线性/不规则时间；容量、损失、正则、replay 分因素比较 |
-| P1 | Kernel/State V2 与 capability registry | 两种以上内核沿同一 owner 执行，旧请求/状态迁移语义清晰，避免复制 executor |
+| P1 | Kernel/State 封装与既有 capability/DefinitionV2 合同接线 | 两种以上内核沿同一 owner 执行，旧请求/状态迁移语义清晰，避免复制 executor |
 | P1 | 七类真实能力逐项形成 | 每类有可观察任务结果，而非只有角色名或字段检查 |
 | P2 | 组织分化、split/merge、路由 | 相同预算下优于固定组织，并有状态/优化器及在途请求迁移证据 |
 | P2 | 元改进研究 | 相同起点与完整预算，多代改进器在未参与选择的任务族上提高后续学习效率 |
@@ -255,7 +257,7 @@ F(\theta-\eta(g+e))
 - ceff07444dc0252083a77f428e9fa9e3938eda4c：原生内核与合约。
 - 4e43ba73b6addfbe2e0da97c594c940c177f3531：独立验证、原始 traces、构建制品与修正前后证据。
 
-本地 Git 缺少推送凭据，改用已授权 GitHub 写入接口；更新 ref 时检查预期父提交，没有强制覆盖 main。Rust 成果及其原始验证材料保存在 ROG，可继续同步。正式实验原完整包和全树详细清单所在执行环境离线，仍有原始交付缺口。
+本地 Git 缺少推送凭据，改用已授权 GitHub 写入接口；更新 ref 时检查预期父提交，没有强制覆盖 main。Rust 成果及其原始验证材料已从 ROG 恢复并保存于 [A2_README_ZH.md](rust_cell_head_candidate/A2_README_ZH.md) 所索引的 43 文件子树；原 A1 的 13 个文件完整保留，只有已验证的 lib.rs 注册与测试 fixture 可见性修改。恢复来源区分原字节与重新整理的说明。正式实验原完整包和全树详细清单所在执行环境离线，仍有原始交付缺口。
 
 本报告记录实际完成的工作，未声称持续运行已达 20 小时，也未把全体科学或产品 blocker 写成已闭合。已完成的数学与数值切片继续保存，剩余工作以上表的可检验结果为准。
 
