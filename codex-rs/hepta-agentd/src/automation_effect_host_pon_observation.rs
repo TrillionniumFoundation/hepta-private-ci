@@ -1,4 +1,5 @@
 //! Read-only, bounded Chain observations do not grant execution or finality.
+use super::pon_task_acceptance;
 use codex_hepta_contracts::ProviderEffectIntent;
 use serde_json::Value;
 
@@ -188,8 +189,12 @@ pub(super) fn parse_pon_chain_observation(
         && active_work_depth_hex
             .as_deref()
             .is_some_and(|depth| depth >= min_confirmation_work_depth_hex);
+    let accepted_task = pon_task_acceptance::parse(result)?;
+    if accepted_task.is_some() && (!stored_exact || !active_chain_member) {
+        return None;
+    }
     Some(crate::AutomationEffectChainObservation {
-        schema_version: 3,
+        schema_version: codex_hepta_agent_protocol::AUTOMATION_EFFECT_CHAIN_OBSERVATION_VERSION,
         block_id,
         stored_exact,
         block_height,
@@ -207,6 +212,7 @@ pub(super) fn parse_pon_chain_observation(
         confirmation_policy_satisfied,
         provider_effect_key: None,
         payload_sha256: None,
+        accepted_task,
         owner_generation,
         local_target_only: true,
         global_absence_authority: false,

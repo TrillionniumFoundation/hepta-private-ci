@@ -52,6 +52,9 @@ use serde::Deserialize;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 
+#[path = "automation_effect_host_pon_task_acceptance.rs"]
+mod pon_task_acceptance;
+
 #[path = "automation_effect_host_pon_adapter.rs"]
 mod pon_adapter;
 #[path = "automation_effect_host_pon_config.rs"]

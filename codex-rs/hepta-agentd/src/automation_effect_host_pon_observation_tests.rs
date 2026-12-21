@@ -62,7 +62,10 @@ fn pon_chain_observation_keeps_reorg_state_separate_from_terminal_effect() {
         &format!("{}03", "00".repeat(63)),
     )
     .expect("valid work depth");
-    assert_eq!(observed.schema_version, 3);
+    assert_eq!(
+        observed.schema_version,
+        codex_hepta_agent_protocol::AUTOMATION_EFFECT_CHAIN_OBSERVATION_VERSION
+    );
     assert_eq!(observed.provider_effect_key, None);
     assert_eq!(observed.payload_sha256, None);
     assert_eq!(
