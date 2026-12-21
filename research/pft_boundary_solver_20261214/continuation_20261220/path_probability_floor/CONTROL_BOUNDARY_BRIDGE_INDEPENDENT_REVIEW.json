@@ -1,0 +1,54 @@
+{
+  "schema": "pft.control-boundary-bridge-independent-review.v1",
+  "review_date": "2026-12-20",
+  "document_git_blob_sha": "e8472ae4c52133bc0849e6b24bb9579cf3160b10",
+  "scope": "Independent mathematical text review; no numerical experiment, model call, or new generic FBSDE algorithm.",
+  "passed": true,
+  "checks": [
+    {
+      "claim": "Input, checkpoint, and increment initial value distinguished; rank-one observation counterexample",
+      "result": "pass",
+      "reason": "Displayed affine family satisfies Wx=y and retains the orthogonal nullspace; qualification correctly permits identification under sufficiently informative observations."
+    },
+    {
+      "claim": "Control/static equivalence, horizon scaling and unique path",
+      "result": "pass",
+      "reason": "Weighted integral Cauchy–Schwarz gives J>=E(U)/T; equality requires v=U/T a.e. Nonempty closed feasible set gives attainment by coercivity; convexity gives unique endpoint."
+    },
+    {
+      "claim": "Global protected Gram solution",
+      "result": "pass",
+      "reason": "Gamma is Q-inverse on ker(P), K=H Gamma H^T; range(K) consistency is necessary and sufficient; U*=Gamma H^T K-dagger R minimizes weighted energy uniquely."
+    },
+    {
+      "claim": "Linear terminal costate signs and multiplier scaling",
+      "result": "pass",
+      "reason": "Lambda=-K-dagger R/T and Xi=M-dagger P Q-inverse H^T K-dagger R/T yield Y=-QU*/T; Hamiltonian minimizer v=-Q-inverse Y restores U*."
+    },
+    {
+      "claim": "Whole-path probability convexity, KKT and terminal boundary",
+      "result": "pass",
+      "reason": "Fixed features and affine logits make each summed full-softmax cross entropy convex. Slater or another constraint qualification is explicitly required for finite nonlinear multipliers; boundary is gradient plus multiplier terms, not target text."
+    },
+    {
+      "claim": "Protection reachability and rho=1 obstruction",
+      "result": "pass",
+      "reason": "Full-column-rank P leaves only U=0; H=BP implies ||R||F<=||B||2||PU||F; finite nontrivial softmax has path probability below 1."
+    },
+    {
+      "claim": "FBSDE scope",
+      "result": "pass",
+      "reason": "The resolved system is explicitly the deterministic sigma=0 special case. General stochastic terminal derivative depends on the unknown endpoint and chosen dynamics/objective; the text does not infer those from one I/O pair."
+    },
+    {
+      "claim": "Evidence scope and implementation separation",
+      "result": "pass",
+      "reason": "Fixed-head NumPy/SciPy results, distributed arithmetic contracts, and HIA implementation are separated; no new model run, broader training success, or generic acceleration is claimed."
+    }
+  ],
+  "blocking_findings": [],
+  "nonblocking_notes": [
+    "Equation (3) is read on the stated nonempty feasible case when writing min; for an empty terminal set both infimum values use the standard extended-real convention +infinity.",
+    "Equality-constraint Slater is relative to the affine subspace PU=0. The document already separates mere feasibility from finite-multiplier existence."
+  ]
+}

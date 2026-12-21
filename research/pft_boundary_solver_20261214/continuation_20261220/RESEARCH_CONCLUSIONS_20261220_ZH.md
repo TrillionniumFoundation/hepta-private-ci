@@ -142,3 +142,7 @@ HeptaTorch已有部分F64 tensor/reverse-AD路径，不能说全部能力不存�
 - [真实模型V1完整结果与56项离线核对](path_probability_actual/actual_runs_v1/README_ZH.md)。
 - [V2驻点修复的单次固定矩阵开发结果](path_probability_floor/v2/cached_case03/actual_v1/RESULT_REVIEW_ZH.md)。
 - [HIA与Runtime固定版本容量审计](RUNTIME_HIA_AUDIT_RECOMPILED_ZH.md)。
+
+## 控制边界桥接的明确解
+
+新增的[控制边界桥接](path_probability_floor/CONTROL_BOUNDARY_BRIDGE_ZH.md)给出任意控制时长𝒯>0的静态终点与动态最小能量等价、线性终端乘子的显式解、完整轨迹概率约束下的终端伴随条件，并明确非线性约束资格及σ=0适用范围。[独立数学审查](path_probability_floor/CONTROL_BOUNDARY_BRIDGE_INDEPENDENT_REVIEW.json)核对了8组结论；这是推导结果，没有新增模型实验。

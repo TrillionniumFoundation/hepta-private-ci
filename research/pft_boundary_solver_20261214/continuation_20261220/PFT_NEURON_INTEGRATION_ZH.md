@@ -1,5 +1,7 @@
 # 输入输出反问题、Hepta Neuron 与 HIA：当前可实施边界
 
+> 本文件保留本轮前期的方案与审计快照。后续实际双owner运行、真实模型V1、V2数值结果及更新后的源码版本，统一以[综合结论](RESEARCH_CONCLUSIONS_20261220_ZH.md)、[执行台账](EXECUTION_LEDGER_20261220_ZH.md)和[Runtime/HIA复核](RUNTIME_HIA_AUDIT_RECOMPILED_ZH.md)为准。下文“尚未执行”等状态属于该前期快照。
+
 2026-12-20，America/New_York。固定来源见 `AUDIT_SOURCES.json`。本轮重新盘点了当前连接可见的37个组织仓库，深入审查PFT论文／研究分支、Hepta Neuron、Runtime、HIA、HeptaTorch与Chain的相关源码和执行记录。目录盘点不代表每个仓库每一行均已审完。
 
 ## 数学对象与结论
