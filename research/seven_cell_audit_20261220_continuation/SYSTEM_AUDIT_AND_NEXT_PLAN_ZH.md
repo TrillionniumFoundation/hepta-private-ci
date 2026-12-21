@@ -263,6 +263,12 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 原lib.rs为577行，本次仅增加两导出至579行，未满足执行前计划的字面全文件500行句子；新业务模块164行、测试179行。原AGENTS是500行目标及约800行的大模块拆分指导，根代理保留该实际偏差和最小改动，详见 [CONTRACT_QUALIFICATIONS_ZH.md](rust_temporal_credit_durable/CONTRACT_QUALIFICATIONS_ZH.md)。typed temporal材料、真实A2 attempt及冷恢复整链仍在独立阶段接线。 [独立Stage1复核](audit_20261220/a4b_data_facade_independent_review/REVIEW_ZH.md)已通过其功能及来源绑定范围：303份基线、306份实测输入、32文件交付和8份旧fixture一致，369份审阅文件未变；同样保留全部上述限制。
 
+### typed材料及无执行的输入身份检查
+
+[A4b Stage2a](rust_temporal_credit_durable/stage2a_material/README_ZH.md)新增完整历史材料：从真实A3 CURRENT入口取得源head、各自来源身份、request、单坐标与全部rows，冷读采用相同A2纯输入检查及canonical往返。A2新增inspect_inputs/borrowed_inputs，原propose实现逐字不变。
+
+材料3项与原A2/A1/outer 17项定向测试均首轮通过，使用313项固定输入的隔离缩减workspace；公开justfile是cargo test --offline --locked的包装入口，不是完整monorepo/nextest资格。Stage2a没有typed completion或live permit。原不确定封存任务未被记为成功，另从匹配实测manifest的源建立独立sealed目录并完成fmt；最终格式化后未重测。完整26文件证据、失败/unknown口径及锁文件均已保存。
+
 ### 强线性基线已完成的原生数值资格
 
 现有 HIA product 的 memory_cell_q12_dot 可以设 n=26、h=1，表达 ordinary26 的线性 margin，无须经过 memory clip 或重新实现 dot。本轮采用固定输入范围 R=16、由已封存 beta 决定的权重尺度 W 和原校准 alpha，实际执行全部 6,144 行。域外输入明确 HOLD，不能静默裁剪 Gaussian 特征。

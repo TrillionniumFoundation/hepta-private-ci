@@ -1,0 +1,26 @@
+cargo test --offline --locked -p codex-hepta-head-candidate-research --lib -- --nocapture --test-threads=1
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> candidate/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+18 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+   |
+warning: `codex-hepta-head-candidate-research` (manifest) generated 1 warning
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.230
+   Compiling serde v1.0.230
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-temporal/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-temporal/hepta-neuron)
+   Compiling codex-hepta-head-candidate-research v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-temporal/candidate)
+    Finished `test` profile [unoptimized] target(s) in 7.40s
+     Running unittests lib.rs (target/debug/build/codex-hepta-head-candidate-research/f736fd8fc6680c8a/out/codex_hepta_head_candidate_research-f736fd8fc6680c8a)

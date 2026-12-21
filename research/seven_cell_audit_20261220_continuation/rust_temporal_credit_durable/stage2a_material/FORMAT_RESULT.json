@@ -1,0 +1,32 @@
+{
+  "command": [
+    "just",
+    "fmt"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "rustfmt --edition 2024 --config skip_children=true candidate/credit_update.rs candidate/lib.rs temporal/*.rs\n",
+  "before_sha256": {
+    "candidate/credit_update.rs": "e60ded15b4d25f45bcff748af182969392eda2197373182c4575a69fc872447a",
+    "candidate/lib.rs": "cd272791dd3f9e7c5e64d6d79b1eae27da996dc6aeebd46165c7c31782f61cda",
+    "temporal/fixture_projection.rs": "fbc00fd4fd433dbc0c1925ad287181c1d1a5f38d169ce77acbe34e2dafc6aa33",
+    "temporal/lib.rs": "3e8e0b498f96928b7fc7c1c05b8e6d7fea0065eee54ca880f07f4d5b13fd9724",
+    "temporal/material.rs": "25813e550f2d4f4a93a14c115567525447f0e613dbc3dfe5fe37d7f7fe4b09e8",
+    "temporal/material_tests.rs": "eaecbdb882b241056b3b31b635d8a0790ba2655b2c3f5ce041d2ad1d563e1bb0",
+    "temporal/material_wire.rs": "224364456c809aa680c4355584ce26ee27f5a9af59af7d6995f25302dbae1272",
+    "temporal/request_wire.rs": "c8bf1e2eba16b00c6331196849e258a4d6c77ca4161c42920cad71035a250edc"
+  },
+  "after_sha256": {
+    "candidate/credit_update.rs": "e60ded15b4d25f45bcff748af182969392eda2197373182c4575a69fc872447a",
+    "candidate/lib.rs": "cd272791dd3f9e7c5e64d6d79b1eae27da996dc6aeebd46165c7c31782f61cda",
+    "temporal/fixture_projection.rs": "fbc00fd4fd433dbc0c1925ad287181c1d1a5f38d169ce77acbe34e2dafc6aa33",
+    "temporal/lib.rs": "2981fbdbdc1b87e33bdf8da2bc7d64c6cd68f6989d6066c39890bb94169d30ce",
+    "temporal/material.rs": "e1a74c3a90691913dc21946ba7178cb2a07043be40cd2c0219cba78f753f979a",
+    "temporal/material_tests.rs": "f4f4e934b5b80811d45e36d3af9b695560220c65525acd9eb5b8d33f6295611f",
+    "temporal/material_wire.rs": "9b74057ab94a2c68421de55fc83b562b9750f8d8badba383fdac4d3d3aea821c",
+    "temporal/request_wire.rs": "416bf2306fec359804e4f85768b0046fdec5c0b4dfd3574f11ac4bf78a5f4a3f"
+  },
+  "source_drift_outside_changed_files": [],
+  "tests_rerun_after_fmt": false,
+  "a2_propose_byte_equal": true
+}

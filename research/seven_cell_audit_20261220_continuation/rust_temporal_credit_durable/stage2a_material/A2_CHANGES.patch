@@ -1,0 +1,77 @@
+--- a/research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/credit_update.rs
++++ b/research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/credit_update.rs
+@@ -48,6 +48,15 @@
+     pub result: Result<CellUpdateOutcomeV1, CellExecutionError>,
+ }
+ 
++/// Pure input identity. It records no attempt and conveys no permission.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct ScalarCreditInputIdentityV1 {
++    pub working_bytes_bound: u64,
++    pub dataset_digest: Digest32,
++    pub dataset_bytes: u64,
++    pub credit_profile_digest: Digest32,
++}
++
+ /// One scalar coordinate, 1..=64 paired rows, one immutable candidate at most.
+ /// This is an additional credit profile, not a replacement for existing learners.
+ pub struct ScalarCreditUpdatePortV1<'a> {
+@@ -60,7 +69,11 @@
+ }
+ 
+ impl<'a> ScalarCreditUpdatePortV1<'a> {
+-    pub fn new(input: ScalarCreditInputsV1<'a>) -> Result<Self, CellExecutionError> {
++    /// Inspect canonical source and row identity without constructing a learner
++    /// or running credit. Cold readers may validate historical material here.
++    pub fn inspect_inputs(
++        input: &ScalarCreditInputsV1<'_>,
++    ) -> Result<ScalarCreditInputIdentityV1, CellExecutionError> {
+         let source = decode_head_v1(input.source_payload, input.source_pin)
+             .map_err(|_| CellExecutionError::InvalidInput)?;
+         let c = input.contract;
+@@ -125,14 +138,30 @@
+                 data.extend_from_slice(&value.to_be_bytes());
+             }
+         }
++        Ok(ScalarCreditInputIdentityV1 {
++            working_bytes_bound: 262_144 + input.rows.len() as u64 * 4096,
++            dataset_digest: Digest32::of_bytes(&data),
++            dataset_bytes: data.len() as u64,
++            credit_profile_digest: profile_digest,
++        })
++    }
++
++    pub fn new(input: ScalarCreditInputsV1<'a>) -> Result<Self, CellExecutionError> {
++        let identity = Self::inspect_inputs(&input)?;
+         Ok(Self {
+             input,
+-            dataset_digest: Digest32::of_bytes(&data),
+-            dataset_bytes: data.len() as u64,
+-            profile_digest,
++            dataset_digest: identity.dataset_digest,
++            dataset_bytes: identity.dataset_bytes,
++            profile_digest: identity.credit_profile_digest,
+             attempt: None,
+             candidate: None,
+         })
++    }
++
++    /// Borrow the exact immutable material; this is neither source permission
++    /// nor a durable attempt, and cannot mutate the original inputs.
++    pub fn borrowed_inputs(&self) -> &ScalarCreditInputsV1<'a> {
++        &self.input
+     }
+ 
+     pub fn dataset_digest(&self) -> Digest32 {
+--- a/research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/lib.rs
++++ b/research/seven_cell_audit_20261220_continuation/rust_cell_head_candidate/lib.rs
+@@ -17,7 +17,8 @@
+ pub use codec::decode_head_v1;
+ pub use codec::encode_head_v1;
+ pub use credit_update::{
+-    ScalarCreditAttemptV1, ScalarCreditInputsV1, ScalarCreditRowV1, ScalarCreditUpdatePortV1,
++    ScalarCreditAttemptV1, ScalarCreditInputIdentityV1, ScalarCreditInputsV1, ScalarCreditRowV1,
++    ScalarCreditUpdatePortV1,
+ };
+ 
+ #[cfg(test)]
