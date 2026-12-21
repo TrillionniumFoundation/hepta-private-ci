@@ -1,0 +1,961 @@
+{
+  "schema": "b61-fixed-source-coverage-delta-only-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "formal_predecessor_count": 2993,
+  "formal_predecessor_receipt": "ef76618a260b966fcf5f75ecf4f5699e3fa5feb4",
+  "formal_predecessor_delta": "5d0273acced7ebb9c6d27d4ec8560184268efab0",
+  "formal_predecessor_range_receipt": "d8dd9cfce5104f0a9c75697fb75d821206e0484c",
+  "reconstruct_prior": {
+    "base_full_2693": "cd5ff621f0bd4cb14797d58089db2f7e9b7da199",
+    "ordered_accepted_delta_blobs": [
+      "5e9d78e39abda1c92b026682691fd6f9051a4acd",
+      "5196c2bee89957f94be1433f52efc0c7135c702e",
+      "9d7ce15274e4e278f38ce8497005ec111f82e98f",
+      "9b8650a86cea649cdafa2b16b8f496278b765530",
+      "ae9c31dc03e069f88fb6ae75fd54523d670f0e25",
+      "5d0273acced7ebb9c6d27d4ec8560184268efab0"
+    ],
+    "union_semantics": "Reconstruct exact-path disjoint accepted additions to ROOT2693. Prior semantic notes remain at original immutable objects; no full old notes/coverage copy is emitted.",
+    "canonical_identity_projection": {
+      "recipe": "Map to {path,git_blob,bytes}, sort by JS ordinal path, JSON.stringify(array,null,2)+'\\n'. Digest of reproducible metadata; not an uploaded prior-coverage duplicate.",
+      "bytes": 460834,
+      "sha256": "c436f76ec6a5f9c53950eeb4ea277f1d261831a4e408731073571fca9566c4c5",
+      "git_blob": "549fec39598b36fe05ccf9c51e4601be9411a198",
+      "artifact_uploaded": false,
+      "count": 2993
+    }
+  },
+  "new_source_manifest": "5f6dac9bd5c00c091cbd23b2558b16799929ecc1",
+  "new_notes": "40b1d1fb23af089c2a860d54c910fe561dd37171",
+  "new_read_ledger": "5a0b21f4854ac4c165f5c6f3c7c24dd3676c71e3",
+  "new_read_receipt": "fc864ce1786a587ee1a01d7996259e68f8976bac",
+  "new_files": [
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
+      "git_blob": "2f83785c7482139a77e9b8de823e41d8357ecceb",
+      "bytes": 256029,
+      "sha256": "5f5b9fa95d4b82687daf420a0aafdbc45220e77945855b67b7bec9f4aefc6bda",
+      "lines": 6535,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r001",
+        "b61r002",
+        "b61r003",
+        "b61r004",
+        "b61r005",
+        "b61r006",
+        "b61r007",
+        "b61r008",
+        "b61r009",
+        "b61r010",
+        "b61r011",
+        "b61r012",
+        "b61r013",
+        "b61r014",
+        "b61r015",
+        "b61r016",
+        "b61r017",
+        "b61r018",
+        "b61r019",
+        "b61r020",
+        "b61r021",
+        "b61r022",
+        "b61r023",
+        "b61r024",
+        "b61r025",
+        "b61r026",
+        "b61r027",
+        "b61r028",
+        "b61r029",
+        "b61r030",
+        "b61r031",
+        "b61r032",
+        "b61r033",
+        "b61r034",
+        "b61r035",
+        "b61r036",
+        "b61r037",
+        "b61r038",
+        "b61r039",
+        "b61r040",
+        "b61r041",
+        "b61r042",
+        "b61r043",
+        "b61r044",
+        "b61r045",
+        "b61r046",
+        "b61r047",
+        "b61r048",
+        "b61r049",
+        "b61r050",
+        "b61r051",
+        "b61r052",
+        "b61r053",
+        "b61r054"
+      ]
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor_tests.rs",
+      "git_blob": "5c060234aadd78876fdda30305b9d6e0fe0f9b76",
+      "bytes": 57748,
+      "sha256": "a0c7bb26dbc8f6b51ac98702976f642187c235353fd592b355c9009e0ec22337",
+      "lines": 1583,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r055",
+        "b61r056",
+        "b61r057",
+        "b61r212",
+        "b61r213",
+        "b61r214",
+        "b61r215",
+        "b61r216",
+        "b61r217",
+        "b61r061",
+        "b61r062",
+        "b61r063",
+        "b61r064",
+        "b61r065",
+        "b61r066",
+        "b61r067"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/tools/context.rs",
+      "git_blob": "dafb4a3dccb0bcdfa2993e5cf42e2029ac8e0a10",
+      "bytes": 18010,
+      "sha256": "2c281bc277560f7e82cfa5f7b0465e75349525ceebf1c9bbc17e6b618276a3e9",
+      "lines": 538,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r068",
+        "b61r069",
+        "b61r070",
+        "b61r071"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/tools/context_tests.rs",
+      "git_blob": "60c6382b5c5b8c29443bebf315093f04354b9902",
+      "bytes": 18411,
+      "sha256": "fd47bd86a52667f242b89c7dab474af33a70424c5606074ce9a2f93587c53d4e",
+      "lines": 547,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r072",
+        "b61r073",
+        "b61r074",
+        "b61r075"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/approved_command_prefix_saved.rs",
+      "git_blob": "c4b7324631e5201d2eb82dd3ad6377b3038a49fe",
+      "bytes": 1056,
+      "sha256": "5723d9d246f0f04639148d10a654add82e083447aa94ad0494a341805f1503de",
+      "lines": 43,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r076"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/apps_instructions.rs",
+      "git_blob": "be0cee5598d462bf6dec36eb86c1166c57d022d5",
+      "bytes": 1476,
+      "sha256": "da51d991ef362af53733d086367243be891455b2ba6c715ac9053554b8191bf2",
+      "lines": 33,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r077"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/available_plugins_instructions.rs",
+      "git_blob": "e9f31bc12d3c80ad399da60b0decec4f9634d4ba",
+      "bytes": 2064,
+      "sha256": "2f14e50282ba06716ee70ec724476e1654af610c4e653ba165eef0b85f1e9f00",
+      "lines": 49,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r078"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/base_instructions.rs",
+      "git_blob": "b4dc3677cebec80e78546f6bba92650029c0c2b8",
+      "bytes": 729,
+      "sha256": "d3c394eb1fc677328c973e0558007aca01fc9c1f819d3eedd0a442775972dc6c",
+      "lines": 31,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r079"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/compaction_summary.rs",
+      "git_blob": "5c576275f9e2322e0bcca6fd2484bcbf325aba40",
+      "bytes": 802,
+      "sha256": "f41b7f9529c70cb414227dff5e376385daa8d3ff4e85d00bd8a64c37e8dc9ff0",
+      "lines": 37,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r080"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/current_time_reminder.rs",
+      "git_blob": "c1906628eef1998dd3b27297fabdc478909a8b3d",
+      "bytes": 1007,
+      "sha256": "43265f4cbafc2215cf22f0305544083aa0618a2b11f593db5a2cc36fc11ea808",
+      "lines": 39,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r081"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/developer_instructions.rs",
+      "git_blob": "6ccb83e85a673e86861ed2de0911cddc23fc9402",
+      "bytes": 856,
+      "sha256": "65924b2320a5c0109e969cdee598d69ced087fe32bca282af13c793ed31f4836",
+      "lines": 37,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r082"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/environments_instructions.rs",
+      "git_blob": "b613a62a012c71b4c7932883347f1f608483a12c",
+      "bytes": 1380,
+      "sha256": "08324667e4e1ba0425aa6797d3466e11c937b6766be64a1cdde009a95dd0d693",
+      "lines": 38,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r083"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/guardian_approved_action.rs",
+      "git_blob": "b206b058b3bd41042996e47f171aac9895392a90",
+      "bytes": 1324,
+      "sha256": "d01282bb757e94567c33dac5ceb8b987a3ebbad5fdbff25cf1efa2366b93a121",
+      "lines": 48,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r084"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/guardian_followup_review_reminder.rs",
+      "git_blob": "4cbb86f4a9c6d08b305bd115515abba4c14275a5",
+      "bytes": 1053,
+      "sha256": "15cf4ccb3b47a371b6dc6aa61d68b12e3664f2addc82eae56a3c18048fc9c837",
+      "lines": 34,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r085"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/guardian_node_repl_policy.rs",
+      "git_blob": "0353cf0826e5ebcbc71c3d3343c100b8f8592d82",
+      "bytes": 689,
+      "sha256": "4855ee1ad4cd732e72ffa37c045818ccb0c7ff59fcd36859f1ca7db4c2cde374",
+      "lines": 27,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r086"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/guardian_policy.rs",
+      "git_blob": "6476c5a9047733ab818c119938c6cacf261069cb",
+      "bytes": 927,
+      "sha256": "7a8bee0e3261789268f2e1b391c62e892c874c120d61c38e79cebeaf312f22ac",
+      "lines": 42,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r087"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/guardian_review_evidence.rs",
+      "git_blob": "d9c9853ad1e3b8bc9a9583425e50d16b3ad28188",
+      "bytes": 3902,
+      "sha256": "fc670ff2d9eadafdae7657b329b2b5108321e833b24304f4db344eb5a321b477",
+      "lines": 118,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r088"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/hook_additional_context.rs",
+      "git_blob": "9fe2bcc299eced3819b07a94e3fef793cf0a4aa2",
+      "bytes": 785,
+      "sha256": "be670648feaf8b07afde43270407a936f4d79e7cf05e5f1f4aa8e81afae307af",
+      "lines": 35,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r089"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/inter_agent_completion_message.rs",
+      "git_blob": "ec04c4f1b51480a3f441be80bb86d1c6bb21b578",
+      "bytes": 1162,
+      "sha256": "088fe92cda9882606abbdb9afa8d6d4eff8b111c0bc5ac7a6636c2f095060f39",
+      "lines": 46,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r090"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/legacy_apply_patch_exec_command_warning.rs",
+      "git_blob": "c6b5db24c659228ced5cdfcbbf3a065a1e5e816d",
+      "bytes": 1016,
+      "sha256": "6198c619ff05df5a9dc3fdd3ea78035b24124d2ab4f6d70bfbeacf9ba1869ba3",
+      "lines": 34,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r091"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/legacy_unified_exec_process_limit_warning.rs",
+      "git_blob": "1d11e11dec21b6e6cf0047632e20448daca08a1f",
+      "bytes": 963,
+      "sha256": "9a42ce8c54031b7e5b9eed59bafd5cfacdf2a7d3b6be12b4cf4fae8b37ca8950",
+      "lines": 34,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r092"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/multi_agent_mode_instructions.rs",
+      "git_blob": "a03f125e3ea28ebc34d70156f183386f08dc4796",
+      "bytes": 2213,
+      "sha256": "ac7f439151b37bb52777e507b57181825dc0942c28994bc22cea920d04504ac7",
+      "lines": 54,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r093"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/multi_agent_role_instructions.rs",
+      "git_blob": "6979b6cbd92ae2e6ee08ba76287743349de5c0f8",
+      "bytes": 1214,
+      "sha256": "cfcc97dfd9c2a98fa1bfd36cd640f4c5f37d1ac826d6b84844c6607384e97948",
+      "lines": 54,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r094"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/multi_agent_usage_hint.rs",
+      "git_blob": "7739b51af1eae38adecdbebe24a8bbf0af44a104",
+      "bytes": 947,
+      "sha256": "ae8828c954b364f5132a657d3f4e112f00b403936375ae78305ab8e2bd229e7c",
+      "lines": 42,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r095"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/network_rule_saved.rs",
+      "git_blob": "5826c410960cae21ceba2821d3601c752289ace8",
+      "bytes": 1303,
+      "sha256": "036bdec27923009eb5aaef2222612d884ce50bb0e41b40621bc913365c71c08f",
+      "lines": 48,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r096"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/node_repl_review_evidence.rs",
+      "git_blob": "cdd794235092d0438730f1fdb85119520c94c950",
+      "bytes": 15571,
+      "sha256": "faf2ea8a766246ff34d5f7df35cbe13531a3ffef8f87fe42136993a222e5a949",
+      "lines": 437,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r097",
+        "b61r098",
+        "b61r099",
+        "b61r100"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/node_repl_review_evidence_tests.rs",
+      "git_blob": "ee36f4ea1ae32bfc9f965c5850060382c3943295",
+      "bytes": 6114,
+      "sha256": "65d51227291e87bddfff2e029b9011e87749189fc27fb4e2257c1d5757cf43f0",
+      "lines": 149,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r101",
+        "b61r102"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/permissions_instructions.rs",
+      "git_blob": "3dd1bbac92f9cf848c273225f013c26662560df6",
+      "bytes": 94,
+      "sha256": "6c68d1c0bd1fcefbb83b9641575356f7293d6b621c485a4ee43d6c5ce1aaef95",
+      "lines": 2,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r103"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/personality_spec_instructions.rs",
+      "git_blob": "856a4e0b54256078e0aace38f1d8967e6328ef74",
+      "bytes": 1070,
+      "sha256": "f37d7ff7133b7c7809410365b8108a36905b86a3dd97d197f96e5df6c54f4f8e",
+      "lines": 42,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r104"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/plugin_instructions.rs",
+      "git_blob": "dab4f60abd91ac35fb400a02c239da9f88b29d64",
+      "bytes": 772,
+      "sha256": "02628417f74b54c2606591cb2906d2a6517302a24f882697b25101f439c48bbb",
+      "lines": 35,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r105"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/recommended_plugins_instructions.rs",
+      "git_blob": "829c56fb61671ba4188e82167ba665798ba9888b",
+      "bytes": 1536,
+      "sha256": "d7eff621e5383989524debf67909ba81a91d5e010f04841dc07151cc38a4c7fe",
+      "lines": 55,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r106"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/rollout_budget.rs",
+      "git_blob": "9b717da2b709a44c23c88c26df7892c3b617bcd4",
+      "bytes": 840,
+      "sha256": "24cb86cff5a16f07f4770015042d7f2bad6fb9adbde767e58ac863a39e13df31",
+      "lines": 32,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r107"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/user_instructions.rs",
+      "git_blob": "f75cb24d577c2fc46f4c9a16fa1fe65f3715eac8",
+      "bytes": 936,
+      "sha256": "fd331f381cd81c788c50b951fb7f5641581cdd5593ff1cc92dd47428b42ea7b9",
+      "lines": 35,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r108"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/context/user_shell_command.rs",
+      "git_blob": "cdc96f64129d2a30a42e4bc27f691e3b864f4b9b",
+      "bytes": 1382,
+      "sha256": "da53ea5b48e3bfce73130e8fa531eb08592838c740e15ed4fbe078acb9dc15da",
+      "lines": 53,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r109"
+      ]
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/core/tests/canonical_differential.rs",
+      "git_blob": "75b70e01f45529f9dede5a0a9e06a5539e3f4d3a",
+      "bytes": 3545,
+      "sha256": "b8c5081395c2a278c7a06a3ba149fb97697e515851be8212ef8c48fe3fc6d35e",
+      "lines": 106,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r110"
+      ]
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/core/tests/chat.rs",
+      "git_blob": "4a11460da7516ca74c62d9960818faa595daaa56",
+      "bytes": 4044,
+      "sha256": "7a4ffeeae3497355eb94fdcc4717da971fdfd5956f57bbdd3773a7e4ec1e7b0e",
+      "lines": 141,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r111"
+      ]
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/core/tests/chat_transport.rs",
+      "git_blob": "5666d34db47cfadc3f799624be9b8ac129f678a2",
+      "bytes": 7902,
+      "sha256": "369caed088f2548fdcf455c554cd7191e0d3a5e95b6d604f65ba40009bf31a5b",
+      "lines": 248,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r112",
+        "b61r113"
+      ]
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/core/tests/controller.rs",
+      "git_blob": "566bf79484a4975d42b1652cd759dc26812a2742",
+      "bytes": 14770,
+      "sha256": "6ccf856188d6de1fa95c627e174129dc2a799b4956a586b971b4d7d48f5eb418",
+      "lines": 420,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r114",
+        "b61r115",
+        "b61r116",
+        "b61r117"
+      ]
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/core/tests/unit/confirmation_tests.rs",
+      "git_blob": "90b71930ee493c699afcbd0286e20b923d134778",
+      "bytes": 4311,
+      "sha256": "e465d61e90aba364097169300c50b457d7f176aad2541674db53346b2bafc0c4",
+      "lines": 91,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r118"
+      ]
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/core/tests/unit/projection_tests.rs",
+      "git_blob": "88e1bf1951570ca090b9502c17de1a44e693adb6",
+      "bytes": 8538,
+      "sha256": "a2169c5795854d68fc9e4476a458cef1fad2243507d87c605228e29544701868",
+      "lines": 214,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r119",
+        "b61r120"
+      ]
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/dom.rs",
+      "git_blob": "cf73f75a14272af82815f9baa76194b409843d95",
+      "bytes": 10643,
+      "sha256": "c1f486d8e65217acbe48d72ad37b2864f31bdf46bcf7fc911f7aa1a651ca1a31",
+      "lines": 306,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r121",
+        "b61r122",
+        "b61r123"
+      ]
+    },
+    {
+      "path": "apps/hepta-control-ui/rust/web/src/dom/lists.rs",
+      "git_blob": "0e807a82c5a3001fcd75ca680dcf446434530653",
+      "bytes": 12634,
+      "sha256": "1e6b113c8fa5f3eced228c00512913c07a8508dab5a0c352a78a6a94fea01d69",
+      "lines": 320,
+      "class": "implementation_candidate",
+      "author_read_label": "implementation",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r124",
+        "b61r125",
+        "b61r126"
+      ]
+    },
+    {
+      "path": "codex-rs/core/tests/suite/turn_input_submission.rs",
+      "git_blob": "973e3db31c9e156718a4c20a67b67c4fdd5be967",
+      "bytes": 22654,
+      "sha256": "c579eb5acf252079ab69b5bbc15e9b21232509bac4c82415298b285db73a77b0",
+      "lines": 626,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r127",
+        "b61r128",
+        "b61r129",
+        "b61r130",
+        "b61r131"
+      ]
+    },
+    {
+      "path": "codex-rs/core/tests/suite/additional_context.rs",
+      "git_blob": "485a9f50a610f893f8ae3862f4ace122bab649fb",
+      "bytes": 18838,
+      "sha256": "1d81ef0b190bf967fff30ac2a60d48ccaa02a5138929b85739aac1b70fb1c1f6",
+      "lines": 545,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r132",
+        "b61r133",
+        "b61r134",
+        "b61r135"
+      ]
+    },
+    {
+      "path": "codex-rs/core/tests/suite/context_annotations.rs",
+      "git_blob": "ba43fd5bf8182f6323721bdf72c68472178604f9",
+      "bytes": 9839,
+      "sha256": "a62b3838b28268816038b91caa34a239272a74075c1808a6794e5170c3c7e011",
+      "lines": 253,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r136",
+        "b61r137",
+        "b61r138"
+      ]
+    },
+    {
+      "path": "codex-rs/core/tests/suite/pending_input.rs",
+      "git_blob": "33a73b8ba59723d70c68e7c4a4b38a4dce084a73",
+      "bytes": 47959,
+      "sha256": "64e981582de8019aaf2f755aa8acfffb00491fff04648aa71d5f8881bbcca58b",
+      "lines": 1381,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r139",
+        "b61r140",
+        "b61r141",
+        "b61r142",
+        "b61r143",
+        "b61r144",
+        "b61r145",
+        "b61r146",
+        "b61r147",
+        "b61r148",
+        "b61r149"
+      ]
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/thread_start.rs",
+      "git_blob": "a89cc6ba53e664ca30f592ac156e57fad24bcb86",
+      "bytes": 63156,
+      "sha256": "1ca7e041b4e2978270dfc1d10253d2e1d3b51ecfff38f5a7e7e5d141773b4bfe",
+      "lines": 1936,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r150",
+        "b61r151",
+        "b61r152",
+        "b61r153",
+        "b61r154",
+        "b61r155",
+        "b61r156",
+        "b61r157",
+        "b61r158",
+        "b61r159",
+        "b61r160",
+        "b61r161",
+        "b61r162",
+        "b61r163"
+      ]
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/turn_start.rs",
+      "git_blob": "7cf967f0670c8d5b5e258e839e7a1f7a85833c00",
+      "bytes": 181249,
+      "sha256": "c6766a9dce3127768f8fffa9adc78f539405ac6aa02aacbabbd41a0acd5663d9",
+      "lines": 5143,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r164",
+        "b61r165",
+        "b61r166",
+        "b61r167",
+        "b61r168",
+        "b61r169",
+        "b61r170",
+        "b61r171",
+        "b61r172",
+        "b61r173",
+        "b61r174",
+        "b61r175",
+        "b61r176",
+        "b61r177",
+        "b61r178",
+        "b61r179",
+        "b61r180",
+        "b61r181",
+        "b61r182",
+        "b61r183",
+        "b61r184",
+        "b61r185",
+        "b61r186",
+        "b61r187",
+        "b61r188",
+        "b61r189",
+        "b61r190",
+        "b61r191",
+        "b61r192",
+        "b61r193",
+        "b61r194",
+        "b61r195",
+        "b61r196",
+        "b61r197",
+        "b61r198",
+        "b61r199",
+        "b61r200",
+        "b61r201"
+      ]
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/output_schema.rs",
+      "git_blob": "00176f4d3a6c610ac21f0acfb919a727f7f4832f",
+      "bytes": 7159,
+      "sha256": "b9959545a0d6deb714112458486fee7c7cc2f50a2b354f93d349a68775e35495",
+      "lines": 220,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r202",
+        "b61r203"
+      ]
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/turn_recover.rs",
+      "git_blob": "af70ab94db0b39ada78811f8d3e1734503b2df52",
+      "bytes": 37020,
+      "sha256": "c2a625232cd6cf44b4af25bcdc541853239703ae473f46686828bbd02d3ac91f",
+      "lines": 1059,
+      "class": "test_or_test_support_source",
+      "author_read_label": "test",
+      "original_classification_pending": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b61r204",
+        "b61r205",
+        "b61r206",
+        "b61r207",
+        "b61r208",
+        "b61r209",
+        "b61r210",
+        "b61r211"
+      ]
+    }
+  ],
+  "candidate_total": 3043,
+  "remaining_after_candidate": 9593,
+  "ROOT_formally_accepted_at_delivery": 2993,
+  "new_fifty_ROOT_acceptance": false,
+  "classification_pending": 217,
+  "DD25_coverage_transfer": false,
+  "current_main_coverage_transfer": false,
+  "whole_repository_audit_complete": false,
+  "project_tests_executed": 0,
+  "scientific_experiments": 0,
+  "H_calls": 0,
+  "ref_updated": false
+}

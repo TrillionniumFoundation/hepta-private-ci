@@ -1,0 +1,22 @@
+{
+  "schema": "b61-static-preparation-history-v1",
+  "events": [
+    {
+      "event": "unfrozen next-menu preparation1",
+      "status": "FAILED_GUARD",
+      "reason": "Error: next menu mismatch. No next plan stored/frozen; candidate source reading unaffected."
+    },
+    {
+      "event": "unfrozen next-menu preparation2",
+      "status": "FAILED_GUARD",
+      "observed_processors": 25,
+      "observed_selected": 48,
+      "missing": [],
+      "duplicates": [],
+      "reason": "Error: new menu mismatch. No next plan stored/frozen; subsequently added two ordinary unread sources."
+    }
+  ],
+  "source_read_credit_affected": 0,
+  "project_execution": 0,
+  "scope_frozen_after_guards": true
+}

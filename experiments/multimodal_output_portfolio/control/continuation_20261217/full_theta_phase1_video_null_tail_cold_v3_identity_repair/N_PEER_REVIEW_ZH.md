@@ -1,0 +1,27 @@
+# Cold v3 最小身份修复的独立审阅
+
+## 结论
+
+没有发现本次两常量及合同联动的新增静态阻断。原 cold-v2 准入失败保留；producer正常退出、既有数值历史及93/96不被此修复改判。本侧未运行cold、模型、codec、LP、VJP、Python、AST或任何H作业，也未修改ref。
+
+## 完整源增量
+
+新source 4e3125b3c2c93ff5304b9a9964b9e57a318be47a，78,485 B，SHA256 b8cbe368334be01bc562a99cd72c0344a12c6ed48c5e39edb1e3f58b7a9db178；旧source 5c1c5b100cf377730cf9a6fc4c3f264ceddd0348。delta 9bd300efb96c4d6599951e7343992b9225f47412全文已读。完整正向替换等于新全文、反向替换等于旧全文；不同内容行严格只有29和42。
+
+第29行仅将独立cold TASK改为cold-v3，producer根仍是实际成功的video-null-tail-v2。第42行将固定producer INPUT SHA改为 e37ad235b128840ad3902ff3f6692c2b78386e25b9aae70dfde88b3cef7ac59d，37,511 B不变。第819–821行的INPUT准入与875–876行的RESULT准入共用这一常量，两个消费点同时闭合。11个固定helper bytes/SHA与实际producer和cold模板一致；schema、RoundContext、三身份、三点循环、288行、全部archive与invariance比较不变。
+
+此轮重新读了全部固定身份引用、admit 792–900及1011–1085的anchor/frozen/basis/三候选连接；未将不变的大段科学函数记作一次新的全文人工审阅。已有全文阅读信用只保留原范围。
+
+## 完整合同
+
+具体INPUT e44ace1e7cd12463d1209c5ea38332630e8cd3b5（9,385 B，SHA cf79960ff9a10e8c96f1e0eaaef69c3a59488ae4babcca275ed951793bed42da）、PROCESS d19066e0ed7590fca1ab2a205ee47bfcb0686f5b（12,086 B）及bootstrap 6d7d41789a478f12bdc72aa09d3a8768d2e35bbd（3,892 B）已完整读。PROCESS内联bootstrap逐字等于独立blob；source/template/actual-input/bootstrap的声明bytes/SHA/Git均一致。
+
+旧实际INPUT 881b7cc52afa044e02d7a759a417e92f0e90ff58仅替换cold命名空间和新source SHA/Git即可逐字得到新INPUT。将声明的11个实际字段还原为新模板73f66895278c7d1c540445329a85db59a24fd3f6，完整JSON相等。原producer终态7491dcb762ebcc7c1eb48dc586ff7e7dc71e3b56（502 B）、manifest47d7633ffda8877e593c950998888491cd98b495与RESULT82baafe429881b86d78cba68a3432b10167b56be均正常全文取得并核pin，保留同一实际job1a299e2fb33-d253-51d9。
+
+原H155秒/1GiB/单CPU/nice15，内部90CPU/140wall工作、99CPU/150wall出版原样。bootstrap只设置自身新建unit的swap0并核CPU5，未试图修改旧unit或使用不支持的RuntimeMaxUSec。新key、root、source、INPUT、argv大小/SHA/job均一致。原actual三针没有借新命名空间重写。
+
+## 边界与元数据历史
+
+普通文本/JSON身份核对共105项，其中源及既有身份62项，新增具体合同43项；这不是运行覆盖或科学正确性证明。一次本侧metadata预检把缓存pin的git_blob误按git读取，失败在manifest身份字段比较，未执行任何科学，也未改source；改metadata访问器后完整43项正常。原失败记录于STATIC_METADATA，不计通过信用。
+
+仍须ROOT独占stage与唯一cold执行，按原全部三点24树完成后才能发布冷验结果。没有把producer的invariance sidecar升级为独立cold验收；所有93/96候选仍未过原quarter H/S，thetaF=null。新v3不会变更原96κ、677d总范数、full93 proposal或quarter filter。

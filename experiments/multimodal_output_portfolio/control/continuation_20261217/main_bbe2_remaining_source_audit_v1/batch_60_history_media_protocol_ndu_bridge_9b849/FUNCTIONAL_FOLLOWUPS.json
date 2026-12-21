@@ -1,0 +1,45 @@
+{
+  "schema": "b60-ordinary-functional-followups-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "findings": [
+    {
+      "id": "F60-01",
+      "path": "codex-rs/core/src/agents_md.rs",
+      "type": "ordinary content byte-accounting correctness",
+      "status": "static source-supported candidate; no execution",
+      "source_ranges": [
+        [
+          154,
+          191
+        ]
+      ],
+      "tests": "codex-rs/core/src/agents_md_tests.rs:625–703,1261–1354",
+      "issue": "Raw-byte truncation before lossy UTF8 can expand content; inner accounting subtracts raw bytes while content cap is tested as entry.contents.len.",
+      "minimal_direction": "Retain source/cwd/order/trust behavior and lossy conversion policy, cap final UTF8 text at a character boundary within remaining content bytes, subtract actual emitted content bytes. Bound I/O independently only after exact ExecutorFileSystem contract. Normal small Unicode/encoding and multi-environment regression; no external input reproduction.",
+      "not_claimed": "No runtime incident, allocation bound or global prompt cap beyond the project's content portion.",
+      "source_git_blob": "1cbbc5bfcf1f4d0af5a26661a16cce85e6bc7609",
+      "execution": false,
+      "production_postimage_prepared": false
+    }
+  ],
+  "bounded_questions": [
+    {
+      "name": "Rollout generic serde flatten vs exact numerical decoder",
+      "status": "B59 pending; B60 history fixtures mainly serde Value do not independently settle direct textual f64 parity; no new defect claim"
+    },
+    {
+      "name": "Command output per-chunk lossy UTF8",
+      "status": "Event mapper has independent chunk conversion; source producer boundary contract not yet fully traced, so no confirmed corruption claim"
+    },
+    {
+      "name": "Config layer PartialOrd identity/precedence and experimental output fields",
+      "status": "Need actual ordering/sender gate consumers before proposing behavior changes; no reproduction or defect claim"
+    }
+  ],
+  "candidate_source_changes": 0,
+  "tests_executed": 0,
+  "H_calls": 0,
+  "scientific_experiments": 0,
+  "scope": "Ordinary byte-accounting correctness and integration limitations. No exploitation, malformed-input reproduction, access-control changes, cryptanalysis or source execution."
+}

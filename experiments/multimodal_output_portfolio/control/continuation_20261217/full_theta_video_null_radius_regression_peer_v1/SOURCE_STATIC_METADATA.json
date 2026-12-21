@@ -1,0 +1,80 @@
+{
+  "schema": "T-r4-radius-minimal-source-delta-metadata.v1",
+  "normal": true,
+  "checks": 21,
+  "log": [
+    "child exact one hunk",
+    "child unique old span",
+    "child unique new span",
+    "child entire forward bytes",
+    "child entire reverse bytes",
+    "child exact line counts",
+    "child old line offset",
+    "child new line offset",
+    "core exact one hunk",
+    "core unique old span",
+    "core unique new span",
+    "core entire forward bytes",
+    "core entire reverse bytes",
+    "core exact line counts",
+    "core old line offset",
+    "core new line offset",
+    "strict external parser exactly unchanged",
+    "integer non-bool original range",
+    "exact internal constructor and original radius bound",
+    "producer canonical Fraction serialization",
+    "existing canonical serializer unchanged"
+  ],
+  "rows": [
+    {
+      "kind": "child",
+      "path": "source/solve_anchored_lp.py",
+      "old_pin": {
+        "bytes": 44539,
+        "sha256": "a385e1018c32ec4a9b3ee1f382d06ab6eae4ab7cd33e7f71df629384e5937ae4",
+        "git_blob": "4296ab06d86cf8fe50bafbdd1a5a41de0f69a5ba"
+      },
+      "new_pin": {
+        "bytes": 44660,
+        "sha256": "87c11a9890392922f061f584b2b23a6f7bda7c12a85452fdcddcac4bf02c34b0",
+        "git_blob": "6b5649ab1c50ed4391d514d2690af17be3db9eb8"
+      },
+      "delta_pin": {
+        "bytes": 661,
+        "sha256": "6a91d9c70ee9d646bef4a1743fa84827f9676c5aa1927c5aa4fc189c95138371",
+        "git_blob": "b1a4558d16b40b20e491b891c00889389da6637d"
+      },
+      "forward_full_bytes_equal": true,
+      "reverse_full_bytes_equal": true,
+      "old_lines": 806,
+      "new_lines": 808
+    },
+    {
+      "kind": "core",
+      "path": "source/anchored_norm_matrix.py",
+      "old_pin": {
+        "bytes": 27658,
+        "sha256": "83c8142ade2b3e2e5bf4765b9a1ea8c1d85180971ffc00a84ccaaed36d5c7d4d",
+        "git_blob": "dfc5dcfa91b0d382d5cd0710855177fbc502d1c7"
+      },
+      "new_pin": {
+        "bytes": 27658,
+        "sha256": "de828bb6bbd9828db80e763834b28125229eca8e5d9eea86ba17dc44dc839c42",
+        "git_blob": "261a52849f2c2caa0eebdec82b88da83e37fdea0"
+      },
+      "delta_pin": {
+        "bytes": 586,
+        "sha256": "9b173cbd48e846269d2c8e5ad068f53f708c4d5faadb03cef06bcf67cd56f6e1",
+        "git_blob": "929905afc9d7deee74c2ed04cc4eaa88d0eae661"
+      },
+      "forward_full_bytes_equal": true,
+      "reverse_full_bytes_equal": true,
+      "old_lines": 498,
+      "new_lines": 498
+    }
+  ],
+  "candidate_source_execution": 0,
+  "regression_execution": 0,
+  "external_parser_relaxed": false,
+  "cold_unchanged": true
+}

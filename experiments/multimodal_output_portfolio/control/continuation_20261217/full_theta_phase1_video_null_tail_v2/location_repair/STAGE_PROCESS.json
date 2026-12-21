@@ -1,0 +1,124 @@
+{
+  "schema": "video-null-tail-fixed-metadata-stage-process.v2",
+  "prepared_only": true,
+  "author_H_calls": 0,
+  "science_dispatch": false,
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2",
+  "stage_source": {
+    "path": "stage_only.py",
+    "bytes": 11380,
+    "sha256": "ae45f308c61ed810fbd26a8cbab147f9028637d1a834bef3cc5ff3ba361ad726",
+    "git_blob": "c46cfc7565c17ef22f9757b33eb05e71aa006ffa",
+    "normal_create_fullfetch": true
+  },
+  "plan": {
+    "path": "STAGE_PLAN.json",
+    "bytes": 25158,
+    "sha256": "0c49559ba0dacaff0e0951e572b6de83010d838e070019996e2408b14bdd32fb",
+    "git_blob": "9dc2ebdbd3326ceadb6d10c3cad110b0ee0977e7",
+    "normal_create_fullfetch": true
+  },
+  "transport_files": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/.transport/261a52849f2c2caa0eebdec82b88da83e37fdea0.utf8",
+      "bytes": 27658,
+      "sha256": "de828bb6bbd9828db80e763834b28125229eca8e5d9eea86ba17dc44dc839c42",
+      "git_blob": "261a52849f2c2caa0eebdec82b88da83e37fdea0"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/.transport/147600cec2c1cc5e8715b62e00b661c53835643b.utf8",
+      "bytes": 44660,
+      "sha256": "7cf019d060d71184e6f7093e5f8c960010f6ab4969b0f483db541fd5bcb8bf37",
+      "git_blob": "147600cec2c1cc5e8715b62e00b661c53835643b"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/.transport/65751830ba03a057b4e270a43654d402091d8e9d.utf8",
+      "bytes": 122333,
+      "sha256": "8f79ffe74373798f81f7e9f61c6d9354198d8888ac7ef6f16987f56301751381",
+      "git_blob": "65751830ba03a057b4e270a43654d402091d8e9d"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/.transport/4a6d0ad7cec87af3758858c51896354a223cf4d4.utf8",
+      "bytes": 37511,
+      "sha256": "e37ad235b128840ad3902ff3f6692c2b78386e25b9aae70dfde88b3cef7ac59d",
+      "git_blob": "4a6d0ad7cec87af3758858c51896354a223cf4d4"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/.transport/8c48dbe4696b504df77eca554cdc9645c91a7ec1.utf8",
+      "bytes": 5912,
+      "sha256": "50fc774fa8b856b07a000c60679b560a57de98c685e8085f32985327c03593dd",
+      "git_blob": "8c48dbe4696b504df77eca554cdc9645c91a7ec1"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/.transport/27ab59d8a51a23ed87fb1af2aa1eacc40b77b907.utf8",
+      "bytes": 3895,
+      "sha256": "25d75d4de91787726cc8a53bf84f894d2a2dd346bd5f81ad8e87328df8890004",
+      "git_blob": "27ab59d8a51a23ed87fb1af2aa1eacc40b77b907"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/.transport/STAGE_PLAN.json",
+      "bytes": 25158,
+      "sha256": "0c49559ba0dacaff0e0951e572b6de83010d838e070019996e2408b14bdd32fb",
+      "git_blob": "9dc2ebdbd3326ceadb6d10c3cad110b0ee0977e7"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/.transport/stage_only.py",
+      "bytes": 11380,
+      "sha256": "ae45f308c61ed810fbd26a8cbab147f9028637d1a834bef3cc5ff3ba361ad726",
+      "git_blob": "c46cfc7565c17ef22f9757b33eb05e71aa006ffa"
+    }
+  ],
+  "transport_bytes": 278507,
+  "normal_immutable_fulltext_transport_only": true,
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import hashlib,pathlib,runpy,sys\np=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/.transport/stage_only.py\")\nassert p.resolve()==p and p.is_file() and not p.is_symlink()\nb=p.read_bytes();assert len(b)==11380 and hashlib.sha256(b).hexdigest()==\"ae45f308c61ed810fbd26a8cbab147f9028637d1a834bef3cc5ff3ba361ad726\"\nsys.argv=[str(p)]\nrunpy.run_path(str(p),run_name=\"__main__\")\n"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "timeout_seconds": 65,
+    "idempotency_key": "ndu-full-theta-phase1-video-null-tail-metadata-stage-v2",
+    "stdin": ""
+  },
+  "serialized_request_bytes": 796,
+  "stdin_bytes": 0,
+  "after_stage_original_science_process_separate": true,
+  "full_reads": 453,
+  "full_read_bytes": 60468517,
+  "expected_created_files": 40,
+  "expected_created_bytes": 1159069,
+  "read_only_files": 21,
+  "bank_files": 145,
+  "resources": {
+    "work_CPU_seconds": 10,
+    "work_wall_seconds": 55,
+    "publication_CPU_seconds": 12,
+    "publication_wall_seconds": 60,
+    "RLIMIT_CPU": [
+      12,
+      13
+    ],
+    "H_timeout_seconds": 65,
+    "read_bytes_cap": 134217728,
+    "read_calls_cap": 1024
+  },
+  "original_data_or_unit_mutations": 0,
+  "failure_prefix_retained_no_automatic_retry": true,
+  "reuse_from_old_failed_namespace": {
+    "unchanged_source_or_evidence_files": 34,
+    "read_only_originals": true,
+    "original_failed_actual_never_copied_as_new_science": true,
+    "old_stage_and_failed_results_preserved": true
+  }
+}

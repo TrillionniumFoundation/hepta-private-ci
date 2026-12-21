@@ -1,0 +1,13 @@
+# 两源最小修复静态意见
+
+已正常完整Git读取 child6b5649ab1c50ed4391d514d2690af17be3db9eb8（44660B/SHA87c11a9890392922f061f584b2b23a6f7bda7c12a85452fdcddcac4bf02c34b0）与core261a52849f2c2caa0eebdec82b88da83e37fdea0（27658B/SHAde828bb6bbd9828db80e763834b28125229eca8e5d9eea86ba17dc44dc839c42）。相对实际失败原child4296ab06/core dfc5dcfa，各唯一hunk；独立整文件正反重建相等，21项普通文本检查正常。
+
+child348–350改为读取整数n，type(n)isint且1≤n≤127，然后F(n,1024)。外部fraction110–117逐字不动；原rho≤127/1024检查仍在。bool不因直接Fraction构造而新获准入，已保存半径120数学值仍为15/128。
+
+core327仅把nominal_L2_radius改为pair(F(rho_numerator,1024))；现有pair38–40未改。48列现能生产strict child所要求的规范表示。新child367仍严格解析该外部字段，未用reader归一掩盖producer格式错误。
+
+完整源码逐字差分证明其它数学计算、参数/半径、G/A、科学菜单、LP选项、caps及helper名字都未变。core113、旧anchored_radius及cold数值源不在本修复内。两源修改静态未见新增阻断；这是修复源的结论，不表示真实full-model构造或科学执行已通过。
+
+实际失败原件、T前peer漏检事实与定位证据见DEL8a4f0a934cffa8c0d663a707b0272936b7451716。之后须审N完整focused回归source/contract；ROOT唯一实际执行原original_model→prepare_lp，0solver/model。该回归可以规范实际模型的48字段构造派生view，但必须保存原pin与明确delta，不能冒称为原完整basis报告的未改compact原件。成功构造也不等于96κ可行、cold通过或θF。
+
+本次0 H/进程/Python import/AST/科学/solver/测试/工作树/ref；只immutable Git及字符串元数据。不可将当前未收到的回归包算作已审。

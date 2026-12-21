@@ -1,0 +1,386 @@
+{
+  "schema": "video-null-tail-fixed-scientific-process.v2",
+  "prepared_only": true,
+  "author_execution_calls": 0,
+  "ROOT_unique_launcher": true,
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2",
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/actual_one",
+  "input": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/INPUT.json",
+    "git_blob": "4a6d0ad7cec87af3758858c51896354a223cf4d4",
+    "bytes": 37511,
+    "sha256": "e37ad235b128840ad3902ff3f6692c2b78386e25b9aae70dfde88b3cef7ac59d",
+    "normal_create_fullfetch": true
+  },
+  "entrypoint": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/source/run_anchored_restoration.py",
+    "git_blob": "65751830ba03a057b4e270a43654d402091d8e9d",
+    "bytes": 122333,
+    "sha256": "8f79ffe74373798f81f7e9f61c6d9354198d8888ac7ef6f16987f56301751381",
+    "normal_create_fullfetch": true
+  },
+  "bootstrap": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/science_bootstrap.py",
+    "git_blob": "27ab59d8a51a23ed87fb1af2aa1eacc40b77b907",
+    "bytes": 3895,
+    "sha256": "25d75d4de91787726cc8a53bf84f894d2a2dd346bd5f81ad8e87328df8890004",
+    "normal_create_fullfetch": true
+  },
+  "contract_nonce": "55340204efa5acf08cb0d73dd65b2d20",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,pathlib,json,subprocess,re,hashlib,stat\nos.umask(0o077)\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2\")\nsource=root/\"source\"/\"run_anchored_restoration.py\";inputs=root/\"INPUT.json\"\ndef check(p,size,digest):\n s=p.lstat();assert p.resolve()==p and stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size==size\n b=p.read_bytes();t=p.lstat();assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns)\n assert len(b)==size and hashlib.sha256(b).hexdigest()==digest\n return b\ncheck(source,122333,\"8f79ffe74373798f81f7e9f61c6d9354198d8888ac7ef6f16987f56301751381\");cfg=json.loads(check(inputs,37511,\"e37ad235b128840ad3902ff3f6692c2b78386e25b9aae70dfde88b3cef7ac59d\"))\nassert cfg[\"schema\"]==\"neural-media-full-theta-phase1-video-null-tail.v1\" and cfg[\"task_root\"]==str(root)\nassert not (root/\"actual_one\").exists() and not (root/\"ROOT_BOOTSTRAP.json\").exists() and not (root/\"tmp\").exists()\nfor p in cfg[\"sources\"].values():check(pathlib.Path(p[\"path\"]),p[\"bytes\"],p[\"sha256\"])\nrows=[line[3:] for line in pathlib.Path(\"/proc/self/cgroup\").read_text().splitlines() if line.startswith(\"0::\")];assert len(rows)==1\ncg=pathlib.Path(\"/sys/fs/cgroup\")/rows[0].lstrip(\"/\");unit=cg.name\nassert unit.startswith(\"hepta-runtime-job-\") and unit.endswith(\".service\") and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",unit[len(\"hepta-runtime-job-\"):-len(\".service\")])\nassert 5 in os.sched_getaffinity(0)\nassert (cg/\"memory.max\").read_text().strip()==\"1073741824\" and (cg/\"cpu.max\").read_text().strip()==\"100000 100000\"\nchange=subprocess.run([\"/usr/bin/systemctl\",\"--user\",\"set-property\",\"--runtime\",unit,\"MemorySwapMax=0\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)\nassert len(change.stdout)<=4096 and len(change.stderr)<=4096\nif change.returncode:\n print(json.dumps({\"carrier_setup_failure\":True,\"returncode\":change.returncode,\"stdout\":change.stdout.decode(),\"stderr\":change.stderr.decode()},sort_keys=True),flush=True)\n raise SystemExit(1)\nos.sched_setaffinity(0,{5})\nlimits={n:(cg/n).read_text().strip() for n in (\"memory.max\",\"memory.swap.max\",\"cpu.max\")}\nassert limits=={\"memory.max\":\"1073741824\",\"memory.swap.max\":\"0\",\"cpu.max\":\"100000 100000\"}\nassert os.sched_getaffinity(0)=={5} and os.getpriority(os.PRIO_PROCESS,0)==15\n(root/\"tmp\").mkdir(exist_ok=False)\nfor k in (\"ATEN_CPU_CAPABILITY\",\"DNNL_DEFAULT_FPMATH_MODE\",\"MKL_CBWR\",\"MKL_DEBUG_CPU_TYPE\",\"ONEDNN_DEFAULT_FPMATH_MODE\",\"LD_LIBRARY_PATH\",\"LD_PRELOAD\",\"PYTHONPATH\",\"PYTHONHOME\"):os.environ.pop(k,None)\nexe=\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\"\nos.environ.update(TMPDIR=str(root/\"tmp\"),PATH=str(pathlib.Path(exe).parent)+\":/usr/bin:/bin\",PYTHONNOUSERSITE=\"1\",PYTHONDONTWRITEBYTECODE=\"1\",OMP_NUM_THREADS=\"1\",MKL_NUM_THREADS=\"1\",OPENBLAS_NUM_THREADS=\"1\",NUMEXPR_NUM_THREADS=\"1\",VECLIB_MAXIMUM_THREADS=\"1\")\nrecord={\"schema\":\"root-direct-H-video-null-tail-phaseI-bootstrap-v2\",\"input_sha256\":\"e37ad235b128840ad3902ff3f6692c2b78386e25b9aae70dfde88b3cef7ac59d\",\"source_sha256\":\"8f79ffe74373798f81f7e9f61c6d9354198d8888ac7ef6f16987f56301751381\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[5],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"changes_only_own_new_H_unit\":True,\"H_supervisor_timeout_seconds\":255,\"systemd_RuntimeMaxSec_set\":False,\"new_contract_nonce\":\"55340204efa5acf08cb0d73dd65b2d20\",\"prior_jobs_replayed\":False,\"scientific_child_processes_maximum\":1,\"scientific_parent_child_same_H_cgroup\":True,\"whole_unit_CPU_charged_by_science\":True,\"old_units_modified\":False}\nwith (root/\"ROOT_BOOTSTRAP.json\").open(\"x\") as f:json.dump(record,f,sort_keys=True)\nprint(json.dumps(record,sort_keys=True),flush=True)\nos.chdir(root)\nos.execv(exe,[exe,\"-I\",\"-B\",\"-u\",str(source),\"--input\",str(inputs),\"--input-sha256\",\"e37ad235b128840ad3902ff3f6692c2b78386e25b9aae70dfde88b3cef7ac59d\"])\n"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "XDG_RUNTIME_DIR": "/run/user/1000"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 255,
+    "idempotency_key": "ndu-full-theta-phase1-video-null-tail-science-direct-H-v2",
+    "stdin": ""
+  },
+  "serialized_request_bytes": 4535,
+  "request_stdin_bytes": 0,
+  "resources": {
+    "work_cpu_seconds": 180,
+    "work_wall_seconds": 240,
+    "publication_cpu_deadline": 189,
+    "publication_wall_deadline": 250,
+    "rlimit_cpu_soft": 189,
+    "rlimit_cpu_hard": 190,
+    "service_runtime_max_seconds": 255,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "cpu_affinity": [
+      5
+    ],
+    "nice": 15,
+    "file_cap_bytes": 8388608,
+    "total_output_cap_bytes": 536870912,
+    "source_file_cap_bytes": 131072,
+    "no_rlimit_as_override": true,
+    "outer_H_timeout_seconds": 255,
+    "whole_parent_child_cgroup": true,
+    "own_new_unit_only_MemorySwapMax_change": true,
+    "systemd_RuntimeMaxUSec_not_used": true,
+    "child_budget_included_in_parent": true
+  },
+  "child": {
+    "source": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/source/solve_anchored_lp.py",
+      "bytes": 44660,
+      "sha256": "7cf019d060d71184e6f7093e5f8c960010f6ab4969b0f483db541fd5bcb8bf37",
+      "git_blob": "147600cec2c1cc5e8715b62e00b661c53835643b",
+      "staging_origin": "normal_immutable_Git_complete_source"
+    },
+    "python_executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-signed-kappa-lp-deps-v1/venv/bin/python",
+    "options": {
+      "maxiter": 10000,
+      "time_limit": 4,
+      "presolve": true,
+      "dual_feasibility_tolerance": 1e-10,
+      "primal_feasibility_tolerance": 1e-10,
+      "simplex_dual_edge_weight_strategy": "steepest-devex",
+      "disp": false,
+      "threads": 1,
+      "parallel": false,
+      "small_matrix_value": 1e-12
+    },
+    "caps": {
+      "work_cpu_seconds": 12,
+      "work_wall_seconds": 20,
+      "publish_cpu_seconds": 15,
+      "publish_wall_seconds": 25,
+      "rlimit_cpu_soft": 15,
+      "rlimit_cpu_hard": 16,
+      "address_space_bytes": 1073741824,
+      "source_bytes": 131072,
+      "input_json_bytes": 65536,
+      "single_input_bytes": 2097152,
+      "input_bytes_two_pass_total": 8388608,
+      "single_output_bytes": 1048576,
+      "total_output_bytes": 4194304,
+      "checks": 500000,
+      "rational_multiply_terms": 33747,
+      "solver_calls": 1
+    },
+    "Python": "3.12.3",
+    "SciPy": "1.17.0",
+    "NumPy": "1.26.4",
+    "same_parent_cgroup": true,
+    "same_frozen_affinity": true,
+    "maximum_dispatches": 1,
+    "work_budget_not_additive_to_parent": true
+  },
+  "prerequisites": [
+    "ROOT receives normal complete focused internal-ratio regression under frozen source/INPUT/PROCESS and its original two expected failures plus complete195x97 construction; failure or unknown blocks this new scientific launch",
+    "Normal immutable full source/input byte review and independent full-parent/contract peer",
+    "ROOT complete metadata-only source/input/evidence staging in this new namespace, exact all-file SHA identities",
+    "Original theta0/bank/function receipts; full93 cold proposal files; separately ROOT accepted quarter H/S reference all match exact three-origin evidence",
+    "Fresh unique output,tmp,bootstrap paths absent",
+    "ROOT resource admission under the exact direct-H CPU5 profile"
+  ],
+  "fixed_menu": {
+    "train_contexts": 8,
+    "eval_contexts": 0,
+    "parameter_words": 827123,
+    "policy_words": 115,
+    "restoration_rounds": 1,
+    "gradient_dtype": "native_f64le",
+    "coefficient_columns": 48,
+    "endpoint_labels": [
+      "lambda_1",
+      "lambda_1_2",
+      "lambda_1_4"
+    ],
+    "endpoint_lambda": [
+      "1",
+      "1/2",
+      "1/4"
+    ],
+    "actual_trees": 24,
+    "soft_graphs": 8,
+    "proxy_head_calls": 608,
+    "actual_head_calls": 1824,
+    "exact_endpoint_cohorts": 3,
+    "quality_rows": 288,
+    "original_quality_rows_per_law": 32,
+    "law_names": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "profile_names": [
+      "mean",
+      "recursive_mean_variance",
+      "implicit_cubic_q8over9"
+    ],
+    "cold_reconstructions": 0,
+    "objective_arms_started": 0,
+    "foundation_encoder_forwards": 0,
+    "RNG_draws": 0,
+    "automatic_additional_rounds": 0,
+    "reused_quality_VJP_rows": 0,
+    "new_quality_VJP_rows": 48,
+    "new_Gram_contractions": 2304,
+    "new_norm_functional_fixtures": 8,
+    "new_solver_calls": 1,
+    "reused_original_basis_scales": 0,
+    "reported_baseline_difference_rows_per_law": 32,
+    "protected_parameter_words": 291920,
+    "free_parameter_words": 535203,
+    "text_frozen_blocks": 4,
+    "extra_hard_nonregression_rows": 0,
+    "exact_saved_model_primal_multiply_terms": 4608,
+    "previous_independent_reference_coordinates": 192,
+    "previous_model_or_codec_replays": 0,
+    "LP_artifact_files": 8,
+    "feedback_forward_calls": 48,
+    "feedback_backward_calls": 288,
+    "single_isolated_LP_process": 1,
+    "fresh_native_dtype_block_assertions": 768,
+    "native_row_bytes": 6616984,
+    "native_total_bytes": 317615232,
+    "quality_forward_containers": 8,
+    "quality_forward_container_bytes": 29182848,
+    "quality_forward_segments": 1696,
+    "new_LP_model_compact_basis_provenance": true,
+    "cold_reconstructions_in_separate_contract": 24,
+    "new_sparse_basis_norm_families": 48,
+    "algorithm_selected_video_words": 816,
+    "algorithm_copied_words": 826307,
+    "native_file_read_calls_before_postimages": 50,
+    "native_file_postimage_read_calls": 48,
+    "native_file_bytes_read_total": 648464432,
+    "first_private_views": 16,
+    "exact_RREF_calls": 1,
+    "canonical_nullvectors": 1,
+    "score_F64_products": 417792,
+    "new_Gram_F64_products": 39168,
+    "basis_shift_trials_per_column_at_most": 33,
+    "sparse_norm_fixture_terms": 136,
+    "sparse_child_norm_terms": 816,
+    "invariance_contexts": 24,
+    "invariance_payload_positions": 1824,
+    "invariance_nonvideo_positions": 1368,
+    "invariance_first_feedback_positions": 192,
+    "invariance_state_actor_positions": 216,
+    "invariance_leaf_mass_pairs": 5256,
+    "modality_names": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "new_unbuffered_full_step_target": true,
+    "old_empirical_reserve_reused": false
+  },
+  "selection": {
+    "rank": [
+      "exact_max_original_kappa_deficit",
+      "exact_sum_original_kappa_deficit",
+      "exact_F32_edit_squared_norm",
+      "fixed_lambda_order"
+    ],
+    "target": "original_kappa",
+    "baseline_nonregression_all96": false,
+    "text_equalities_actual": true,
+    "text_adapter_four_blocks_byte_identical": true,
+    "domain_and_complete_required": true,
+    "actual_edit_L2_at_most": [
+      "1",
+      "8"
+    ],
+    "filter_fraction": [
+      "1",
+      "16"
+    ],
+    "filter": "H<=Hbar and (H<=(15/16)*Hbar or S<=Sbar-Hbar/16)",
+    "proxy_exact_and_upper_rhs_checks_reported_separately": true,
+    "proxy_model_pass_required_for_actual_assessment": false,
+    "proxy_model_pass_required_for_actual_selection": false,
+    "cross_cell_actual_validated_candidate_may_be_retained": true,
+    "CELL_EXIT_and_PARTITION_CHANGED_reported_separately": true,
+    "NDU_used_for_restoration_selection": false,
+    "eval_loaded": false,
+    "objective_arms_started": 0,
+    "automatic_adoption": false,
+    "filter_reference": "ROOT_retained_quarter_distinct_from_proposal_full93",
+    "total_edit_reference": "original_theta0",
+    "heldout_or_NDU_used_for_ranking": false
+  },
+  "material_new_work": {
+    "fresh_full_VJPs": 48,
+    "first_private_views": 16,
+    "exact_canonical_RREF": 1,
+    "selected_video_rows": 48,
+    "support_words": 816,
+    "new_GtB_contractions": 2304,
+    "score_F64_products": 417792,
+    "Gram_F64_products": 39168,
+    "basis_read_files": 50,
+    "child_exact_multiply_terms": 33747,
+    "core_budgeted_exact_products_or_divisions": 200000,
+    "fixture_exact_squares": 136,
+    "composition_exact_squares": 816,
+    "child_proposal_target": "full step signed kappa minus full93 quality",
+    "empirical_reserve_or_routing_K": false
+  },
+  "publication": "Complete actual finite prefix on failure; unchanged original evidence. No coefficient or incomplete child causes an explicit incomplete parent prefix. Finite coefficients continue all three endpoints regardless of proxy flag values. Actual model/codec failures remain their original failures.",
+  "cold_requirement": {
+    "source": {
+      "git_blob": "5c1c5b100cf377730cf9a6fc4c3f264ceddd0348",
+      "bytes": 78485,
+      "sha256": "c6b8716b2eb5c0cd204420b46bb2ec6084b042948ae88242d90b448220644729",
+      "normal_create_fullfetch": true
+    },
+    "future_template": {
+      "git_blob": "90bad1bf4913b4b767183286198ba45b9b0a9598",
+      "bytes": 9066,
+      "sha256": "40fc89286e85f6cab3b3cd821d9a03afaab655119ee59d77956d6a3c99574e62",
+      "normal_create_fullfetch": true
+    },
+    "separate_ROOT_dispatch_only": true,
+    "three_full_checkpoints": 3,
+    "trees": 24,
+    "actual_quality_coordinates": 288,
+    "whole_invariance_reports": 3,
+    "all_nonupdated_words_copy_checked": true,
+    "no_common_feasible_label_before_cold_and_ROOT_acceptance": true
+  },
+  "claims": {
+    "training_success": false,
+    "common_feasible_thetaF_claimed": false,
+    "global_NDU_optimization": false,
+    "original_96_kappa_unchanged": true,
+    "original_theta0_radius_and_four_protected_blocks": true,
+    "actual_H_S_selection_unchanged": true,
+    "proposal_origin": "cold_verified_rejected_full93",
+    "filter_reference": "ROOT_retained_quarter",
+    "fresh_48_complete_F64_VJP": true,
+    "fresh_2304_contractions": true,
+    "legacy_proxy": "fixed_full93_leaf_mass_with_complete_live_media_feedback_chain",
+    "fine_proxy": "continuous proposal only; exact fine64 endpoints still evaluated",
+    "exact_real_first_affine_nullity_does_not_certify_F32_invariance": true,
+    "actual_nonselected_parameter_words_copied_from_full93": true,
+    "actual_invariance_reports_not_added_quality_gates": true,
+    "one_unbuffered_signed_kappa_LP_full_step_target": true,
+    "empirical_E_or_raw_policy_guard_reused": false,
+    "heldout_used": false,
+    "old_failed_or_unknown_requests_replayed": false,
+    "full_three_cold_reconstructions_before_ROOT_adoption": true
+  },
+  "peer_status": {
+    "prior_full_chain_peer": "25f0fc25bdd289cf2367c6ae787c34b233bb6fd5",
+    "two_hunk_fix_review": "760026105a66bc0da7fa2adad7ac9708febcc187",
+    "new_namespace_and_complete_contract_peer": "pending independent immutable appendix"
+  },
+  "source_closure": {
+    "git_blob": "782736eb6be642399c91dd4a8767e77b3ebafa33",
+    "bytes": 6684,
+    "sha256": "f2e6e27b5feca16cced04f09f898d57ae37b71f953814a9f3986ea89e90d0fe2",
+    "normal_create_fullfetch": true
+  },
+  "regression_prerequisite": {
+    "delivery": {
+      "bytes": 5757,
+      "sha256": "67fbc14a72ff78d4b368384045b1b5ef9acfb8a9529aa8a2105b5b1864bfbaa3",
+      "git_blob": "c57d7a31c394a0b018ccc0d544e824fddef1b635"
+    },
+    "source": {
+      "git_blob": "6c994051942b47680060fda7bcd30e646017dde3",
+      "bytes": 29342,
+      "sha256": "325ae99629ac60cd28a3b1f66c3f01965fc20f20f478c2f4e89809c26d255c71",
+      "normal_create_fullfetch": true
+    },
+    "input": {
+      "git_blob": "b7204b07076d056ea8a1dfc542c5502835efc0eb",
+      "bytes": 3980,
+      "sha256": "d0bd3ce63b6483aefb86083fa620e3cfd940137d7b0e407ccf04d5467e965181",
+      "normal_create_fullfetch": true
+    },
+    "process": {
+      "git_blob": "098f778b4e2482b16c078f41d40cab3655700883",
+      "bytes": 3582,
+      "sha256": "3025ae52ee90f0cc556d9bfb0fd07701a671816dba8b53254b2919a5cbe1c1f0",
+      "normal_create_fullfetch": true
+    },
+    "normal_actual_receipt_required_in_ROOT_launch_admission": true,
+    "actual_result_not_prefilled": true,
+    "no_science_auto_dispatch": true
+  },
+  "serialization_repair": {
+    "old_failed_job": "1a299bcff98-d253-4e08",
+    "old_source_delivery": "3b16bcbf8dd1e72d4f7ee5b68537189eea378efa",
+    "old_failed_result": {
+      "git_blob": "7ad2f01e19160cd2ae4fb1b536065b7c27d100df",
+      "bytes": 1776,
+      "sha256": "6b7b2e747f598a22fbfc364e56431ae84eb966a19ed39897f985ea2b98cc5fb6"
+    },
+    "old_failed_child": {
+      "git_blob": "f70ea82fc4d7db210d61a2fa2b1420556ab446bd",
+      "bytes": 1618,
+      "sha256": "72ae2f1308680db62d8e8a59f10abfe3f50ee0ddef636cedfa6bf26b5c0e3068"
+    },
+    "changes": [
+      "internal positive int radius -> F(n,1024)",
+      "nominal_L2_radius serialized using pair(F(n,1024))",
+      "new task namespace/source pins/nonce"
+    ],
+    "external_parser_unchanged": true,
+    "old_source_actual_and_request_never_overwritten_or_replayed": true,
+    "original_math_menu_budgets_unchanged": true,
+    "old_A_VJP_not_reused_for_science": true
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "b61-ordinary-static-followups-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "candidate_source_changes": 0,
+  "project_execution": false,
+  "findings": [
+    {
+      "id": "F61-01",
+      "status": "confirmed static operational-error versus absence loss; no runtime incident or final model change demonstrated",
+      "title_zh": "冷恢复持久元数据读取错误被折叠为不存在",
+      "primary": {
+        "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
+        "git_blob": "2f83785c7482139a77e9b8de823e41d8357ecceb",
+        "ranges": [
+          [
+            358,
+            375
+          ],
+          [
+            4097,
+            4182
+          ],
+          [
+            4406,
+            4476
+          ]
+        ]
+      },
+      "test_context": {
+        "path": "codex-rs/app-server/src/request_processors/thread_processor_tests.rs",
+        "git_blob": "5c060234aadd78876fdda30305b9d6e0fe0f9b76",
+        "ranges": [
+          [
+            797,
+            1055
+          ]
+        ],
+        "gap": "Six pure metadata-merge fixtures supply an already constructed ThreadMetadata; none covers get_thread operational Err."
+      },
+      "code_fact": "get_thread(...).await.ok().flatten() erases an operational Err, skips metadata merge, and permits the ordinary config/resume path to continue. This proves loss of error distinction, not the final effective model in every possible history/backend.",
+      "minimal_design": "Return Result from the private load helper; preserve absent optional DB and genuine Ok(None); propagate operational Err at the existing request error boundary before ThreadManager resume. Preserve explicit override precedence, current permission reconciliation, hard-delete fences and all original timeouts. If best-effort lookup is intentional, specify it explicitly and expose a diagnostic rather than silently equating failure with absence.",
+      "ordinary_regression": "Private typed-result seam or existing mock store: Err produces original typed request error and zero replacement-runtime start; Ok(None), Some persisted model/provider/effort, explicit override and missing optional DB retain normal behavior. Existing canonical history and recovery guards remain unchanged.",
+      "duplicate_relation": "Same error-versus-absence family as F59-02, but a distinct app-server pre-resume consumer. F59 concerns rollout projection upsert; fixing it alone does not change this private helper.",
+      "execution": false
+    }
+  ],
+  "resolved_or_bounded": [
+    {
+      "id": "F60-01",
+      "status": "prior confirmed content-budget gap; actual caller/bytes contract now traced",
+      "evidence": "AgentsMdManager refresh at session startup and step capture; load_project_instructions/LoadedAgentsMd; AgentsMdState→UserInstructions→model history",
+      "action": "See F60_CALLER_BYTES_ZH.md; no new defect credit and no source postimage."
+    },
+    {
+      "topic": "Hepta UI redacted identifier byte slicing",
+      "status": "not established as defect",
+      "evidence": "dom.rs272–288 uses byte slices, but upstream identifier admissibility contract is not completely established here.",
+      "action": "Do not manufacture a Unicode failure or relax ID rules; inspect the existing typed domain before proposing a change."
+    },
+    {
+      "topic": "legacy history full hydration",
+      "status": "explicit compatibility cost, not new correctness bug",
+      "evidence": "thread_processor legacy page/full-view routines reconstruct materialized history; pagination of transport does not prove bounded total work.",
+      "action": "Preserve original API; future budget/version decision separate."
+    },
+    {
+      "topic": "context evidence memory accounting",
+      "status": "local queue/accounting bound only",
+      "evidence": "node_repl_review_evidence retains8MiB of accounted entries, while Arc snapshots and renderer outputs have distinct ownership.",
+      "action": "Do not claim a whole-process RSS bound from this constant."
+    }
+  ]
+}

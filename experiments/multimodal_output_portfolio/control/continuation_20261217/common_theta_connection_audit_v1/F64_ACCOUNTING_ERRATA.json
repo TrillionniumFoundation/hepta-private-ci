@@ -1,0 +1,126 @@
+{
+  "schema": "common-theta-f64-static-contract-accounting-errata.v1",
+  "applied_to_existing_source": false,
+  "old_interface": "69391f956c6592d944d7b23086e32caa21639ea0",
+  "old_plan": "7b345ebe6b0d081e8d45991821e17e2fadb02142",
+  "current_collector": "99920a3a3f9c60c573c1703699776ec1e40a7f92",
+  "explicit_future_type_amendment": {
+    "class": "NativeGradient",
+    "old_field": "words_f32le",
+    "required_future_field": "words_f64le",
+    "reason": "16-block native adjoint and complete emitted vectors are F64; old 4byte descriptor cannot bind their actual data"
+  },
+  "plan_field_correction": {
+    "path": "exact_counts.native_VJP_bytes",
+    "historical_value": 238211424,
+    "actual_F64_value": 476422848,
+    "words_unchanged": 59552856
+  },
+  "quantities": {
+    "schema": "common-theta-f64-output-accounting.static.v1",
+    "scientific_execution": false,
+    "inputs": "Frozen cardinalities, parameter layout and byte widths only.",
+    "parameter_words": 827123,
+    "rows": [
+      {
+        "name": "72 native F64",
+        "count": 72,
+        "words": 827123,
+        "unit": 8,
+        "bytes": 476422848
+      },
+      {
+        "name": "3 averaged gradients",
+        "count": 3,
+        "words": 827123,
+        "unit": 8,
+        "bytes": 19850952
+      },
+      {
+        "name": "16 forward containers",
+        "count": 16,
+        "bytes_each": 3647856,
+        "bytes": 58365696
+      },
+      {
+        "name": "3 F64 directions",
+        "count": 3,
+        "words": 827123,
+        "unit": 8,
+        "bytes": 19850952
+      },
+      {
+        "name": "9 F32 checkpoints",
+        "count": 9,
+        "words": 827123,
+        "unit": 4,
+        "bytes": 29776428
+      }
+    ],
+    "three_part_bytes": 554639496,
+    "five_part_bytes": 604266876,
+    "old_cap_bytes": 536870912,
+    "three_part_excess": 17768584,
+    "five_part_excess": 67395964,
+    "excludes": [
+      "new decoded media and archives",
+      "LP/certificate/trace JSON",
+      "per-file manifests",
+      "cold outputs",
+      "original input residency",
+      "carrier copies"
+    ],
+    "computational_counts": {
+      "native_vectors": 72,
+      "quality_VJPs": 48,
+      "objective_VJPs": 24,
+      "proxy_graphs": 16,
+      "proxy_heads": 1216,
+      "common_quality_contractions": 2304,
+      "common_objective_contractions": 144,
+      "complete_streams_objective_contraction": 51,
+      "complete_stream_bytes_objective_contraction": 337466184,
+      "blocks": 202,
+      "final_block_words": 3827,
+      "three_target_solvers": 3,
+      "new_candidates": 9,
+      "warm_trees": 72,
+      "cold_trees": 72,
+      "warm_quality_coordinates": 864,
+      "cold_recomputed_quality_coordinates": 864,
+      "unique_new_plus_seed_coordinates": 960
+    },
+    "no_CPU_or_wall_completion_claim": true
+  },
+  "historical_unimplemented_list_update": {
+    "already_implemented_in_newer_joint": [
+      "joint_bundle_terminal_edge_quality_adapter",
+      "canonical_public_alias_tangent within declared cohort",
+      "anchored_legacy_probability_proxy"
+    ],
+    "available_static_functions": [
+      "three_objective_VJP_collector",
+      "objective_same_basis_contraction",
+      "represented_target_exact_certificate"
+    ],
+    "still_unimplemented": [
+      "complete seed/radius/source binding adapter",
+      "three-target numerical LP worker",
+      "nine-candidate producer/selection",
+      "nine-candidate cold verifier",
+      "explicit online critic/ActionValue/runtime interoperability"
+    ]
+  },
+  "historical_actual_context_not_current": {
+    "old_plan_d082": true,
+    "old_delivery_half80_pending": true,
+    "preserved_without_rewrite": true,
+    "current_normal_reference_git": "5bf03036a6a86e4d75a32eeaecf4202a581f443d",
+    "current_partial_passed": 79,
+    "current_total": 96,
+    "current_thetaF": null
+  },
+  "runtime_budget_note": "Old common plan budget values are null; no active contract is being enlarged. A future complete contract must cover raw outputs, media, reports, cold, input residency and publication.",
+  "scientific_menu_or_R4_changes": 0,
+  "no_H_science_ref": true
+}

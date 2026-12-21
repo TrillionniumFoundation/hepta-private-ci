@@ -1,0 +1,76 @@
+{
+  "schema": "common-theta-f64-output-accounting.static.v1",
+  "scientific_execution": false,
+  "inputs": "Frozen cardinalities, parameter layout and byte widths only.",
+  "parameter_words": 827123,
+  "rows": [
+    {
+      "name": "72 native F64",
+      "count": 72,
+      "words": 827123,
+      "unit": 8,
+      "bytes": 476422848
+    },
+    {
+      "name": "3 averaged gradients",
+      "count": 3,
+      "words": 827123,
+      "unit": 8,
+      "bytes": 19850952
+    },
+    {
+      "name": "16 forward containers",
+      "count": 16,
+      "bytes_each": 3647856,
+      "bytes": 58365696
+    },
+    {
+      "name": "3 F64 directions",
+      "count": 3,
+      "words": 827123,
+      "unit": 8,
+      "bytes": 19850952
+    },
+    {
+      "name": "9 F32 checkpoints",
+      "count": 9,
+      "words": 827123,
+      "unit": 4,
+      "bytes": 29776428
+    }
+  ],
+  "three_part_bytes": 554639496,
+  "five_part_bytes": 604266876,
+  "old_cap_bytes": 536870912,
+  "three_part_excess": 17768584,
+  "five_part_excess": 67395964,
+  "excludes": [
+    "new decoded media and archives",
+    "LP/certificate/trace JSON",
+    "per-file manifests",
+    "cold outputs",
+    "original input residency",
+    "carrier copies"
+  ],
+  "computational_counts": {
+    "native_vectors": 72,
+    "quality_VJPs": 48,
+    "objective_VJPs": 24,
+    "proxy_graphs": 16,
+    "proxy_heads": 1216,
+    "common_quality_contractions": 2304,
+    "common_objective_contractions": 144,
+    "complete_streams_objective_contraction": 51,
+    "complete_stream_bytes_objective_contraction": 337466184,
+    "blocks": 202,
+    "final_block_words": 3827,
+    "three_target_solvers": 3,
+    "new_candidates": 9,
+    "warm_trees": 72,
+    "cold_trees": 72,
+    "warm_quality_coordinates": 864,
+    "cold_recomputed_quality_coordinates": 864,
+    "unique_new_plus_seed_coordinates": 960
+  },
+  "no_CPU_or_wall_completion_claim": true
+}

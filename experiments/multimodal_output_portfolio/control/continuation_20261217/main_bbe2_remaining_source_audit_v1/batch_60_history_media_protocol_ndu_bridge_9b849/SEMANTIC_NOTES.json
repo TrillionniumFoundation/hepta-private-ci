@@ -1,0 +1,933 @@
+{
+  "schema": "b60-fifty-complete-static-source-notes-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "formal_predecessor": 2943,
+  "ROOT_new_fifty_acceptance": false,
+  "source_count": 50,
+  "source_bytes": 578791,
+  "source_lines": 16453,
+  "files": [
+    {
+      "path": "codex-rs/history/src/lib.rs",
+      "git_blob": "f519f52822b5aeb371111959b86fcc89d9c02cca",
+      "bytes": 16646,
+      "sha256": "258e055a84d0ece96bd7ead626a943913c5422806eb2839e83a96666a8bc7316",
+      "lines": 491,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r001",
+        "b60r002",
+        "b60r003",
+        "b60r004",
+        "b60r005"
+      ],
+      "summary": "Persisted rollout/history domain: ResponseItemEnvelope keeps harness metadata beside raw provider ResponseItem; RolloutItem delegates wire serde/schema. Recovery request binding stores optional history/replay boundaries, explicitly readable legacy absence without granting recovery authority (107–169). InitialHistory is New/Cleared/Resumed/Forked model-history state, not numerical model weights.",
+      "actual_consumer": "265–272 flatten timestamp/ordinal around RolloutItem; 289–451 accessors recover metadata/tools/capability roots/history modes. multi-agent version alone scans newest present matching session meta then turn context (460–485). CompactedItem conversion emits assistant text and does not preserve the sidecar in the provider item.",
+      "limitations": "Do not call this encoder state or a theta checkpoint. No activation tensors, optimizer, NDU or numerical head loader. Generic flatten-vs-canonical rollout numeric decoder parity remains an ordinary compatibility follow-up; this type alone does not prove a live failure.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/history/src/rollout_payload.rs",
+      "git_blob": "3831d86072083f0f02fafbf3d3ff7262db7262f7",
+      "bytes": 10015,
+      "sha256": "8d68ec68867e41cb8c8665afcf42899bbb27fc2c13ce99fe8e6ea06dde449bee",
+      "lines": 261,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r006",
+        "b60r007",
+        "b60r008"
+      ],
+      "summary": "Canonical tagged persisted shapes use type/payload and optional sibling harness metadata; every RolloutItem variant has symmetric borrowed/owned conversion (20–130). Compaction sidecar is emitted only if some metadata exists and fills missing entries with default, retaining legacy raw response shape (157–191).",
+      "actual_consumer": "194–231 rejects mismatched sidecar length and sidecar without replacement history. Numeric legacy window_id maps to window_number if absent, preserves an explicit newer number, and drops legacy numeric id (233–261). This is context/history compaction persistence.",
+      "limitations": "No encoder/decode computation or utility aggregation. The normalization of None metadata to Some(default) when a sidecar exists is deliberate representation compatibility, not byte identity of original Rust Option values. Boundaries must follow canonical consumer; no tests run.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/history/src/tests.rs",
+      "git_blob": "64fe5d13f02cf80a853c20e5e15b07d9aa6368cc",
+      "bytes": 19320,
+      "sha256": "dae14392b2f89190d12e5c2f7391ef665a412b55b091a8fac8e086b7eb3ef413",
+      "lines": 593,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r009",
+        "b60r010",
+        "b60r011",
+        "b60r012",
+        "b60r013"
+      ],
+      "summary": "Static fixtures cover envelope item access, raw rollout shape, sidecar placement, ignored future metadata, aligned metadata/default filling, sidecar rejection, legacy raw-reader compatibility, every tagged payload variant/schema, legacy recovery absence, compacted window migration, persisted history mode and newest-present multi-agent version.",
+      "actual_consumer": "Fixtures use serde_json::from_value / to_value and normal typed items (including risk floating scores), with no project execution here. Recovery absence remains None; test does not establish readiness authorization.",
+      "limitations": "No scientific checkpoint/optimizer or multimodal quality tests. Existing roundtrips are not direct evidence that all textual flattened number formats equal the rollout decoder special handling. All 593 lines read, zero runtime pass claim.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/src/event_mapping_tests.rs",
+      "git_blob": "972df5e400bc815357661eaeafcd8e33e9df250a",
+      "bytes": 22174,
+      "sha256": "c507a8de96f1f1eb497253d1a5867620d096a5ccfeea686d603ce4aa9eb01606",
+      "lines": 645,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r014",
+        "b60r015",
+        "b60r016",
+        "b60r017",
+        "b60r018",
+        "b60r019"
+      ],
+      "summary": "Normal typed mapping fixtures exercise user text+two images, local/unnamed image and audio label removal, backward-compatible assistant InputText, hidden contextual AGENTS/env/skills/internal fragments, distinct hook prompts, assistant text, reasoning and web-search actions/partial calls.",
+      "actual_consumer": "Uses parse_turn_item and protocol ContentItem/UserInput variants, proving intended mapping shape at source level. Audio/image cases check URL/detail preservation; contextual labels are excluded from visible turn content.",
+      "limitations": "No encoder execution or joint output generation. Reasoning/test fixture text is data, not assistant instructions. No Rust tests run; input/media wire tests cannot certify numerical NDU inference.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/src/agents_md_manager.rs",
+      "git_blob": "7117fd8f6dac68ab7fe68a56339c15eb61f7cb1f",
+      "bytes": 2983,
+      "sha256": "a5f4b8e781ac7f38ac07ca0b776f3ee57eb5ccc49e9300dca9b419b65f85c02c",
+      "lines": 85,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r020"
+      ],
+      "summary": "Session owner caches loaded AGENTS/user instructions under a Tokio mutex. Empty configured user instructions are filtered; refresh key is environment selections plus active project trust and Windows sandbox level (28–59).",
+      "actual_consumer": "Refresh clears prior key/loaded before async discovery, then publishes successful loaded Arc and key; failed load leaves invalid cache for next retry (62–75). get_loaded clones the Arc and user_instructions exposes original typed input.",
+      "limitations": "No numerical encoder cache; this is instruction/context discovery. Concurrent refresh completion ordering and on-disk changes without selection changes would require caller/desired refresh contract before alleging a defect. No runtime or permission behavior changed.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/src/agents_md.rs",
+      "git_blob": "1cbbc5bfcf1f4d0af5a26661a16cce85e6bc7609",
+      "bytes": 18926,
+      "sha256": "d72d328603f9799d113d2ed8ca4c66d77e7737dc1a01f7e23950428a7b90d899",
+      "lines": 529,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r021",
+        "b60r022",
+        "b60r023",
+        "b60r024",
+        "b60r025"
+      ],
+      "summary": "Discovers project instructions from trusted environments in root-to-cwd order; root markers ignore project config layers, fallback preference is override→AGENTS→deduplicated configured names, concurrent ancestor probes use ordered buffered256. Permission-specific FS context is retained; untrusted project returns host user instructions only.",
+      "actual_consumer": "57–128 shares project content budget across environments; 137–198 reads/truncates each file, applies lossy UTF-8, stores source/environment/cwd provenance. LoadedAgentsMd renders legacy single-contributor or labeled multiple-environment text and preserves source order (299–525).",
+      "limitations": "This is prompt/context assembly, not an encoder. Static ordinary byte-accounting gap: 169 truncates raw bytes, 180 may expand them via lossy UTF-8, 190 charges raw length, while tests define summed entry.contents.len as project-byte limit. Thus rendered project content can exceed its declared content cap at Unicode/decoding boundaries. Separators/host instructions are deliberately outside that content-only cap. Read allocation bound needs actual backend contract; no reproduction/execution.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/src/agents_md_tests.rs",
+      "git_blob": "c4c77ff2a504e960ee016a40d138aceaddd4bb34",
+      "bytes": 57677,
+      "sha256": "7fa212eba5d78a8512ae651757fe8463ebf640fc50839f08e3ef276644602365",
+      "lines": 1738,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r026",
+        "b60r027",
+        "b60r028",
+        "b60r029",
+        "b60r030",
+        "b60r031",
+        "b60r032",
+        "b60r033",
+        "b60r034",
+        "b60r035",
+        "b60r036",
+        "b60r037",
+        "b60r038",
+        "b60r039",
+        "b60r040"
+      ],
+      "summary": "Full1738-line suite supplies typed filesystem/Notify/semaphore adapters and real local fixture helpers. It covers URI-native rendering, root marker traversal/concurrency order, unreadable/removal errors, single/multiple environment layouts and shared budgets, fallback/override/root/symlink semantics and instruction source order.",
+      "actual_consumer": "625–703 checks ordinary small/ASCII truncation and multi-doc total; 1261–1354 checks shared environments, sum of project entry.contents.len and lossy invalid UTF-8 with ample budget. Existing tests preserve UTF-8 lossy policy but do not combine it with a tight byte boundary.",
+      "limitations": "No tests run here. Type-safe normal fixtures can extend content-cap coverage without changing permissions, root traversal, timeouts or special-file rules. Apps/skills are intentionally not automatically appended into this instruction loader (1687–1730).",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/src/lib.rs",
+      "git_blob": "3933dff6750ba15fbfeea04e4fb302ffb09dda4a",
+      "bytes": 7781,
+      "sha256": "c3f8a5a41ed1d5ebff8fc9861b801d73f867ff7e25db907663f204a298d4172b",
+      "lines": 220,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r041",
+        "b60r042"
+      ],
+      "summary": "Actual codex-core module/export root connects client/response streams, session/thread manager, agent/context, history/rollout and resource policy modules. It exports ThreadManager, NewThread, ModelClient/ModelClientSession, Prompt and typed turn input/state interfaces.",
+      "actual_consumer": "142–148 owns AGENTS/cache and rollout budget modules;193–220 exports client and parser boundaries, while callers use provider/agent orchestration. This is a compiled module map with many private modules, not evidence that every exposed type has executed.",
+      "limitations": "No direct numerical NDU/encoder/optimizer/head checkpoint interface is declared in this root file. That is a local boundary, not proof of absence in every implementation or externally supplied cognitive runtime. No compile/test.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/src/apps/mod.rs",
+      "git_blob": "5a58d22204ed524ae7f149335f8e08214bbad1c9",
+      "bytes": 25,
+      "sha256": "4f21edbefb2977b04c2d36fe2f160814eba59109e07d8789f0b1f41785ed07da",
+      "lines": 2,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r043"
+      ],
+      "summary": "The only declaration is #[cfg(test)] mod render. This exact module therefore does not compile render into the normal core library.",
+      "actual_consumer": "Parents core/lib.rs declares apps; this child gates the remaining render fixture on test configuration.",
+      "limitations": "Role is ordinary Rust module glue; semantic behavior is test-only. Do not infer active product app prompting from render.rs merely existing.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/core/src/apps/render.rs",
+      "git_blob": "b3d47913f6d7306f64deb385d348fc30a9f24110",
+      "bytes": 2062,
+      "sha256": "464f3a51b2137c791ff79f2df55041c4dff220ae7c43bef440d25c0d824ec6bf",
+      "lines": 66,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r044"
+      ],
+      "summary": "Under its parent's cfg(test), render_apps_section emits generic AppsInstructions only if at least one connector is both accessible and enabled. Inline fixtures exercise empty/inaccessible/disabled vs enabled behavior and wrapper tags.",
+      "actual_consumer": "The module itself contains a helper and two tests, but apps/mod.rs gates the entire module to test builds. Actual app/server routes must be traced separately.",
+      "limitations": "No production encoder or portfolio routing. Source-only tests do not establish runtime feature availability; no permissions or app access altered.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/lib.rs",
+      "bytes": 2447,
+      "sha256": "60ccfaa6e8f3319966fb86150f51722ed9160e1fcf92aced3a8a326d287efd5f",
+      "git_blob": "eb2b76de07971fdc13c8a470415aa70a8a6cf120",
+      "lines": 71,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r045"
+      ],
+      "summary": "Exports the protocol/common/event/item/history/v1/v2/RPC surface and schema/TypeScript generators. The JsonSchema/TS macro wrappers perform real derives under test configuration and become no-ops in ordinary library builds.",
+      "actual_consumer": "Consumers receive public typed wire structures through these re-exports; runtime handlers and schema generation remain separate contracts.",
+      "limitations": "Protocol presence and schema-generation fixtures do not establish model availability, numeric NDU execution, or trained encoders.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/experimental_api.rs",
+      "bytes": 5934,
+      "sha256": "e2f0e4dbee5f0ddcb8c2a47f92df629ee02765c57348cbb4188e950dd1253889",
+      "git_blob": "af7a1efbe681dbbd915f2fc87ca0eff1c0ab4522",
+      "lines": 195,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r046",
+        "b60r047"
+      ],
+      "summary": "ExperimentalApi reports the first relevant experimental reason, recursively traversing options, vectors and maps. Inline fixtures cover explicit experimental fields, nested structs/enums and collections; an explicitly marked Some(empty) remains experimental while an empty nested collection may have no reason.",
+      "actual_consumer": "The protocol-level experimental-field inventory and traits support API feature gating; their actual enforcement belongs to consuming handlers.",
+      "limitations": "This is a feature annotation/gating contract, not authorization or a runtime capability proof. No guard, permission or tests changed.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/rpc.rs",
+      "bytes": 2656,
+      "sha256": "78c516097c55b665e375807be6dcdceba232805c9ae9fa48420b0a537f0df705",
+      "git_blob": "23920864dd3fc7e09a64fc46909ef598f6f3b7ae",
+      "lines": 88,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r048"
+      ],
+      "summary": "Defines a deliberately relaxed JSON-RPC wire shape without requiring the jsonrpc field. RequestId is string or signed i64; untagged message variants cover requests, notifications, responses and errors with optional parameters/trace and signed error codes.",
+      "actual_consumer": "App-server transport can deserialize these public request/notification/response/error structures. Pending callback ownership is not implemented in this data-only file.",
+      "limitations": "No new compatibility failure established. B59 negative-response callback lifecycle finding remains separate; no model/control execution here.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/event_mapping.rs",
+      "bytes": 25483,
+      "sha256": "16cbca2e29c6b396e4a2e6d7ff4f5c7860a63d98b3e6859822adce5422298c27",
+      "git_blob": "b32b15272ba4791db5a253ecc50555bf29b4ef14",
+      "lines": 614,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r049",
+        "b60r167",
+        "b60r168",
+        "b60r169",
+        "b60r170",
+        "b60r052",
+        "b60r053",
+        "b60r054"
+      ],
+      "summary": "Stateless one-to-one mapping for supported core item events: dynamic tool text/image/audio results, collaboration begin/end and subagent activity, message/reasoning/plan deltas, item lifecycle, patches and command output. Collaboration tool completion and the retained per-agent state are separate fields. Unknown event kinds intentionally panic under the caller's supported-event contract.",
+      "actual_consumer": "Public item_event_to_server_notification builds app-server ServerNotification and delegates command/file-change details to item builders. Callers retain ownership of state checks and side effects, as the source contract states.",
+      "limitations": "Tool-call Completed is not proof that an agent or remote process is terminal; agent state remains present. Command output chunks decode lossy UTF8 independently; a producer-boundary/streaming compatibility regression would need the actual producer contract, so no incident or new confirmed defect is asserted. No numerical encoder, recursive NDU, gradient or checkpoint restoration performed.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/item_builders.rs",
+      "bytes": 15047,
+      "sha256": "af2aba43ae6b0187c9b6da68750253d43cc8fe3b1849755d4dd62dc848743d40",
+      "git_blob": "c71c65fa92d25434061a626a2aeabb99bad9d1fd",
+      "lines": 374,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r055",
+        "b60r056",
+        "b60r057",
+        "b60r058"
+      ],
+      "summary": "Shared presentation builders serve approval/pre-execution and legacy history alongside live notifications. They map commands, file changes, guardian reviews and status/timing fields. Commands and parsed actions use recognizable-secret redaction on the ordinary raw-command path; paths resolve against executor PathUri rather than local app-server filesystem. Patch output is deterministically sorted.",
+      "actual_consumer": "event_mapping delegates command item begin/end; public helpers support approval and rebuilt thread/read history. Guardian synthesis is limited to Command/Execve and retains review lifecycle distinctions.",
+      "limitations": "Synthetic items do not mean the underlying command began or ran. Guardian upstream sanitization and opaque/non-UTF8 path behavior require their producer contracts; no new exposure or execution claim is made. None of these display projections implements multimodal model training.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/item_builders_tests.rs",
+      "bytes": 2761,
+      "sha256": "90fe5ecc1a2e59ade89a5256a018d4ded2287b3ab55f736024af4bbe9abfd242",
+      "git_blob": "5de4bc30144b16956ad1c5d3a3a9e0892a9b046c",
+      "lines": 85,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r059"
+      ],
+      "summary": "One table-driven normal fixture checks native POSIX, Windows drive-relative and UNC executor paths plus normal search/list/read presentations and placeholder secret redaction.",
+      "actual_consumer": "Included by item_builders.rs under cfg(test); expected output exercises the shared display helper.",
+      "limitations": "Source-only fixture review; no tests or external programs run. Does not establish actual remote path existence or numeric model behavior.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/mappers.rs",
+      "bytes": 808,
+      "sha256": "e2677cb7a669e2bb13e45e09a448e8c149123d3b8de6292ab4fe2814fdeba3ce",
+      "git_blob": "dae91e650f904e728a8fad628dc3d2bc515eb4a1",
+      "lines": 24,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r060"
+      ],
+      "summary": "Maps legacy ExecOneOffCommandParams to CommandExecParams with all streaming/TTY extensions disabled and no process_id/env/size/profile. A u64 timeout not representable as i64 is explicitly mapped to 60000ms.",
+      "actual_consumer": "From conversion is wired privately under protocol/mod.rs and supplies the newer public command request shape.",
+      "limitations": "Compatibility mapping does not execute commands or authorize them. The overflow fallback is explicit behavior, not a proven defect without a contrary API contract.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/mod.rs",
+      "bytes": 320,
+      "sha256": "42f66558c2656808cd59e8aa58c5979314bf5897f349cf15f92811cdacdb47fd",
+      "git_blob": "3a90aa704512f892f2961c891fa3928aead027b8",
+      "lines": 12,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r061"
+      ],
+      "summary": "Declares public common/event/item/history/v1/v2 protocol modules and private mapper/serde helpers.",
+      "actual_consumer": "lib.rs re-exports these protocol pieces.",
+      "limitations": "Module availability alone is not handler or model-runtime integration.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/serde_helpers.rs",
+      "bytes": 1019,
+      "sha256": "6081d74e44cbae3c483dbb3806a7fd02cb604728c544e96b67ef43b9740839b1",
+      "git_blob": "57a2ce100499c967f7f0d2df2832667078051b46",
+      "lines": 40,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r062"
+      ],
+      "summary": "Defines nullable-string schema in tests, filters an empty deserialized path into None, and delegates nested Option serialization to serde_with double_option so omission and explicit null can differ.",
+      "actual_consumer": "Shared protocol fields import these serializers/deserializers; no filesystem access occurs.",
+      "limitations": "Representation helpers alone do not validate executor paths or implement updates; no numerical model code.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v1.rs",
+      "bytes": 8639,
+      "sha256": "6177fc28441f759181feee0eb983d46fc2b8864a7ede6686503b1f8b74cd12af",
+      "git_blob": "17013b528f92e67dcbef37731989a21dbd3d1108",
+      "lines": 243,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r063",
+        "b60r064",
+        "b60r065"
+      ],
+      "summary": "Legacy wire structures cover initialization capabilities, thread summary, approval callbacks, one-off commands, saved config and interruption. Type shape preserves optional client-declared experimental/extension settings and explicit request/response fields.",
+      "actual_consumer": "The legacy API types feed app-server compatibility handlers and the reviewed v1-to-v2 mapper; initialization capabilities are declarations requiring negotiation.",
+      "limitations": "No credentials were accessed; only field definitions read. Auth/approval fields and model names do not establish effective authorization or a loaded/trained model. The source itself flags uncertain grant_root semantics, so no unsupported capability claim is made.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/apps.rs",
+      "bytes": 9378,
+      "sha256": "6c2c1652434fc12784ceb1e5b7e9b2e8139b73355aaaf2c7376f9b2e01247a91",
+      "git_blob": "1993c27b759e9e402ba200b89dc1f67984bfd55b",
+      "lines": 271,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r066",
+        "b60r067",
+        "b60r068"
+      ],
+      "summary": "Separates metadata listing/reading from InstalledApp's committed runtime snapshot. Enabled means effective configuration, callable additionally requires a non-synthetic model-visible permitted tool. AppInfo defaults accessible=false/enabled=true; category chooses first nonempty branding/category value; pagination is opaque.",
+      "actual_consumer": "App list/read/installed responses and metadata conversions; server handlers enforce documented request limits and freshness.",
+      "limitations": "Display tool summaries are explicitly not callable capability. A connector tool snapshot is not a local multimodal numerical model or training receipt.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/browser_use_config.rs",
+      "bytes": 890,
+      "sha256": "79824568442c1e634a26d3bc1c71f7f682c7605f614be152b50255cbe9d55d11",
+      "git_blob": "0045f7b22ae41a63b278dcf11c7fa183e49e7c6d",
+      "lines": 25,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r069"
+      ],
+      "summary": "Wire configuration carries optional history access, default origin policy and per-origin allow/deny requirements for access/download/upload/full CDP.",
+      "actual_consumer": "Browser-use configuration serializer/deserializer and consumer config merge.",
+      "limitations": "No browser startup, access decision or policy changes happen in this file.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/collaboration_mode.rs",
+      "bytes": 1550,
+      "sha256": "1edf8056787546dacb4764fe6c5d6fbffe5668f04d8222a2fb7e91b2ca5be7ef",
+      "git_blob": "250719229e8d365b6914d7694f5137594b0b798e",
+      "lines": 45,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r070"
+      ],
+      "summary": "Public preset metadata maps core collaboration mask fields including model name and nested optional reasoning effort without creating a new model instance.",
+      "actual_consumer": "From<CoreCollaborationModeMask> backs collaboration-mode list responses.",
+      "limitations": "Preset metadata does not establish checkpoint loading or coordinated output portfolio control.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/command_exec.rs",
+      "bytes": 8395,
+      "sha256": "e655da7da2984ad6ea198b55829b21db01e05993725dea0f11e9e3de7fb66784",
+      "git_blob": "15d747bd2121b1cdbff353cb04601fe775a87811",
+      "lines": 213,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r071",
+        "b60r072"
+      ],
+      "summary": "Documents buffered and streaming standalone execution, connection-scoped process IDs, explicit stdin/PTY/output options and incompatible timeout/cap/profile options. Stream bytes use base64 and carry cap_reached; final response follows emitted output notifications.",
+      "actual_consumer": "Public command request/response types for exec/write/resize/terminate and outputDelta. The stated disconnect cleanup contract belongs to its server implementation.",
+      "limitations": "Types alone do not enforce invalid combinations or prove process termination. No execution, resource-limit change, timeout extension or permissions modification undertaken.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/computer_use_config.rs",
+      "bytes": 1348,
+      "sha256": "cd28ea05d5c4721de52fefb39e436fcfef541e282c9ef6d622aca8911ba3bb18",
+      "git_blob": "27399954f9d3148814534f07b11973257ea14bd7",
+      "lines": 40,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r073"
+      ],
+      "summary": "Defines optional default application access plus macOS bundle IDs and Windows AUMID/executable publisher/product matching requirements.",
+      "actual_consumer": "Configuration wire types passed to platform policy consumers.",
+      "limitations": "No platform matching or OS process operation is implemented here; no authorization semantics altered.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/config.rs",
+      "bytes": 39740,
+      "sha256": "e15196bd8167797494042f1e4bc232fa651c2c05d08ac0df843a8017a13f4832",
+      "git_blob": "2e1fe1f564df28ea2c8bbe7290f70722b95b5304",
+      "lines": 1107,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r074",
+        "b60r075",
+        "b60r076",
+        "b60r077",
+        "b60r078",
+        "b60r079",
+        "b60r080",
+        "b60r081",
+        "b60r082",
+        "b60r083"
+      ],
+      "summary": "Defines configuration-layer provenance/precedence, effective config, requirements, versioned writes, migration detection/import/progress/history and warning locations. ConfigBatchWrite's runtime reload explicitly excludes session-static model/reasoning/service-tier/personality defaults. Memory/session migration fields describe records, not numerical weights.",
+      "actual_consumer": "Config APIs and external-agent import callers consume these public structures. ConfigLayerSource precedence compares layer classes; requirements are represented separately from effective config values.",
+      "limitations": "No loader, permissions change or import performed. PartialOrd compares only precedence whereas derived Eq includes source identity; inspect actual ordering callers before proposing a compatibility change, and do not infer an observed ordering failure. Reload metadata is not checkpoint hot-loading.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/current_time.rs",
+      "bytes": 560,
+      "sha256": "650f1fad3a255d28b51ac2ff7f6ff64d626e1e683f5accda55c6a71b392f79fb",
+      "git_blob": "830b05b862f37e45953f93f647a8dde0adec9043",
+      "lines": 20,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r084"
+      ],
+      "summary": "Thread-scoped time-read request returns signed whole Unix seconds.",
+      "actual_consumer": "Current-time API handler supplies this response.",
+      "limitations": "No clock sampling was executed, and no continuous-time numerical solver is present.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/diagnostics.rs",
+      "bytes": 1143,
+      "sha256": "da8b2b284727c14b6166e2c88d71b74c8bbcf27216ca06921859625168496e31",
+      "git_blob": "f1b1f319bae3b3b18a949af8fdf31d9d17a8d880",
+      "lines": 37,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r085"
+      ],
+      "summary": "Response exposes process id, optional resident/physical memory observations and named unsigned gauges.",
+      "actual_consumer": "Server diagnostic handler populates these data fields.",
+      "limitations": "Metrics are observations rather than enforcement, per-process terminal evidence or scientific budgets; no diagnostic request executed.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/environment.rs",
+      "bytes": 4002,
+      "sha256": "ab041305a85c9f7e9f3daf38f8ea7d761d5b07790d29f6ad129dafe929893663",
+      "git_blob": "43511992241a0de330fd15ec3eb57ff3c7f74031",
+      "lines": 101,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r086"
+      ],
+      "summary": "Environment add/info/status wire contracts use stable IDs and executor-native shell/path data. Status explicitly observes existing connections without starting/recovering environments; Ready/Pending/Disconnected/Unknown have distinct documented meanings.",
+      "actual_consumer": "Normal environment handlers must preserve the nonrecovering status contract and canonical PathUri cwd.",
+      "limitations": "Disconnected does not establish terminal failure and Unknown means unconfigured ID in this API. Neither is automatically equivalent to HeptaRuntime durable-job state; no status probe or recovery launched.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/experimental_feature.rs",
+      "bytes": 3512,
+      "sha256": "b9c2ae2c29b8c3681ac4c72253134cfae542865c25cde93c17020e72d218ad0e",
+      "git_blob": "1ea8fc777901041fc16d7ec09c3cb5817b603922",
+      "lines": 90,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r087"
+      ],
+      "summary": "List response separates lifecycle stage, effective enabled and default_enabled. Enablement update only touches explicitly named process-wide runtime feature keys; empty maps are documented no-ops.",
+      "actual_consumer": "Feature list and enablement handlers use these typed messages and thread-aware config selection.",
+      "limitations": "A flag or Stable stage is not evidence of an installed numerical model, usable remote resource, or validated NDU training. No feature setting changed.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/feedback.rs",
+      "bytes": 925,
+      "sha256": "517b0e020ac3eb3e3c84c356b11c1cac919811e6fd85d468e4e337b914ddff1c",
+      "git_blob": "4c5fae405999f2f998edd43910e0c91dd35bbe77",
+      "lines": 30,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r088"
+      ],
+      "summary": "Defines classified user feedback upload metadata, optional reason/thread/tags and an opt-in include_logs flag with optional extra file paths.",
+      "actual_consumer": "Feedback-upload handler receives these request fields and returns thread_id.",
+      "limitations": "This feedback API is distinct from numerical codec feedback or training gradient targets. No logs, private files or uploads accessed.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/fs.rs",
+      "bytes": 7270,
+      "sha256": "08b692b8162438c7563459d38daa5a4561ab392f03179b0d4bb6886f619b32e0",
+      "git_blob": "951b7af9b6ff3831676ce28836f37ef0ab447d9a",
+      "lines": 204,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r089",
+        "b60r090"
+      ],
+      "summary": "Host filesystem API types expose absolute-path file IO/metadata/directory/copy/remove plus connection-scoped watches and changed-path notifications. File contents travel as base64; watch response carries canonical path.",
+      "actual_consumer": "Host filesystem handlers must implement the declared recursive/force defaults, typed path and watch lifetimes.",
+      "limitations": "These definitions do not implement bounded reads, atomic publication or checkpoint validation. No IO or destructive request executed; do not infer effective resource caps from missing fields alone.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/hook.rs",
+      "bytes": 4683,
+      "sha256": "90c887c2fd211e76a18e946bc0ac3d05ae2d9beb0615f5a061c602f5906fb872",
+      "git_blob": "41e34a3f8f11f34c12c8f880f029e734442f0400",
+      "lines": 158,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r091",
+        "b60r092"
+      ],
+      "summary": "Maps core hook event/handler/execution mode/scope/source/trust/run status into public enums and preserves run identifiers, status/timing/output entries in started/completed notifications. Missing historical source defaults to Unknown.",
+      "actual_consumer": "Hook event consumers emit these wire notifications from CoreHookRunSummary.",
+      "limitations": "A status field is an observation supplied by the hook runtime, not independently checked process termination; hook feedback is text/context and not an NDU numerical derivative.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/item.rs",
+      "bytes": 60937,
+      "sha256": "564da9a731ff7ab79860de9e7d53518a731591f46e88074705330cf6a6a4ae5e",
+      "git_blob": "6881d12099d8cd6228530170100184a757825eb5",
+      "lines": 1703,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r093",
+        "b60r094",
+        "b60r095",
+        "b60r096",
+        "b60r097",
+        "b60r098",
+        "b60r099",
+        "b60r100",
+        "b60r101",
+        "b60r102",
+        "b60r103",
+        "b60r104",
+        "b60r105",
+        "b60r106",
+        "b60r107"
+      ],
+      "summary": "Defines typed thread items, core-to-wire conversion, tool/collaboration states, approval and progress messages, dynamic tool content and user-input requests. First-class and compatibility items share presentation builders. Collaboration states preserve PendingInit/Running/Interrupted/Completed/Errored/Shutdown/NotFound separately from call status; old user-input payloads default is_blocking=true.",
+      "actual_consumer": "From<CoreTurnItem> is the concrete projection into ThreadItem; dynamic tool responses preserve text/image/audio URLs, while image generation extensions retain their own item type and payload. Server clients consume these notifications and reply via typed responses.",
+      "limitations": "No video variant in this specific dynamic-tool enum does not imply the whole product cannot transport video via other structured payloads. There is no typed numerical joint-portfolio state, NDU certificate, gradient or weight identity in this mapping. strip_experimental_fields only clears additional_permissions and documents a generic outbound-compatibility TODO; inspect sender gates before calling that an observed defect.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/mcp.rs",
+      "bytes": 28967,
+      "sha256": "d9889d85408e22e9c8a99d889b15af9056793c7570ed6c914fc0556d7f7fee72",
+      "git_blob": "adfd8509a392cd31be665c374c331e27ec11c528",
+      "lines": 857,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r108",
+        "b60r109",
+        "b60r110",
+        "b60r111",
+        "b60r112",
+        "b60r113",
+        "b60r114",
+        "b60r115"
+      ],
+      "summary": "Defines MCP inventory/status/resource/tool/event stream and elicitation wire types. Thread runtime connection status is optional when unavailable/configuration changed. Tool responses preserve structured content/is_error/meta; display McpToolCallResult retains content/meta with call status represented separately. Elicitation forms use typed primitive schemas and JsonNumber for exact integer data, plus bounded integral-f64 normalization on serialization.",
+      "actual_consumer": "Core MCP results/errors and elicitation requests convert through explicit From/TryFrom bridges; forms may reject unsupported shapes, while OpenAI form schema remains JSON. Unknown rmcp elicitation actions map to Cancel.",
+      "limitations": "No authentication, MCP invocation or remote resource probe occurred. Elicitation request turn_id is correlation, not request identity; the source explicitly lacks associated tool-call item id. Exact Rust JSON integers do not by themselves prove arbitrary client-language numerical fidelity or HIA/NDU arithmetic support.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/mcp_integer_tests.rs",
+      "bytes": 2762,
+      "sha256": "809e58ec7a459924a186e83afede2274e0c4e55aaf9b6e7f5052d54ca6e5b2c4",
+      "git_blob": "ed4a61f01258a524622a63a72f7ce496bccc90d8",
+      "lines": 77,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r116"
+      ],
+      "summary": "Three source fixtures preserve signed values beyond binary64's exact-integer range and i64 bounds through vendor/core/app-server JSON conversions, reject nonnumeric bound/default types, and retain fractional number schema values.",
+      "actual_consumer": "Included by mcp.rs under cfg(test); tests use serde_json and rmcp values.",
+      "limitations": "Not executed; fixtures cover Rust protocol conversion, not a JavaScript client round trip, tensor training or cryptographic operations.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/mod.rs",
+      "bytes": 1342,
+      "sha256": "71fa8f976e3ff523b2208089334d1cc93420a143c51973b43585a39ae78e8c7d",
+      "git_blob": "a96890a0d2dbfbe98f83dc815dce74063cf6d3c5",
+      "lines": 75,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r117"
+      ],
+      "summary": "Enumerates and re-exports v2 domain modules, including hepta, model, realtime, permissions and the files reviewed in this batch; test module remains cfg(test).",
+      "actual_consumer": "Public v2 namespace reaches these actual modules through concrete declarations.",
+      "limitations": "The hepta/model/realtime names are not evidence that their implementations share the research model's numerical contract. Their prior/full source evidence must be consulted separately; no duplicate semantic credit granted.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/notification.rs",
+      "bytes": 2194,
+      "sha256": "a514af3960b8b18f716a894941aa170ef80660d86ba494ed625921b64cfae22a",
+      "git_blob": "8cca97ccd163b132a705f91135260a0bfe473812",
+      "lines": 67,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r118"
+      ],
+      "summary": "Typed warnings, guardian/strict review events, TurnError with will_retry, and server-request-resolved notifications. will_retry is documented as transient automatic retry without interrupting a turn.",
+      "actual_consumer": "App-server response/event consumers deliver these notices to clients.",
+      "limitations": "will_retry is not an execution receipt and a resolved request is not necessarily success. No retry, approval or process action initiated.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/plugin.rs",
+      "bytes": 33241,
+      "sha256": "250b51145e22ab0912ab7cf29f37dbd5ba2012437856f9dd74ab13166cb48f2c",
+      "git_blob": "de2bdc3a4e391b1f9b70e7c220b5840c223ba0dc",
+      "lines": 1007,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r119",
+        "b60r120",
+        "b60r121",
+        "b60r122",
+        "b60r123",
+        "b60r124",
+        "b60r125",
+        "b60r126",
+        "b60r127"
+      ],
+      "summary": "Wire types cover local/remote marketplaces, installed/read/share/install states, skills/hooks, source kinds and metadata conversions. Availability, installed, enabled, remote/local version, auth policy and unavailable reasons are distinct. Skill conversion initializes enabled=true for the consuming config layer to refine; local changes send an invalidation signal. Scheduled-task fields are metadata only.",
+      "actual_consumer": "Plugin/skill/hook management handlers use these messages and convert CoreSkillMetadata/Interface/Dependencies/Scope.",
+      "limitations": "No marketplace operation, scheduling, installation, remote sharing or credential access performed. Capabilities strings, dependency metadata and installed booleans do not demonstrate that a scientific backend is configured or a model can train.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/plugin_search.rs",
+      "bytes": 1405,
+      "sha256": "d7eb01f7f5db50baffe096e6cf56187202df3cedfbc0562d11f6ad719d6b136b",
+      "git_blob": "c7f103f4bf2fc6260ad89781e2d5cb287e8eff5f",
+      "lines": 47,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r128"
+      ],
+      "summary": "Defines search term/scope/cwd/cursor/limit and results with optional local marketplace path.",
+      "actual_consumer": "Plugin search endpoint returns paginated PluginSummary plus marketplace identity.",
+      "limitations": "No search was executed; display results are separate from installation and effective tool capability.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/process.rs",
+      "bytes": 8040,
+      "sha256": "bac6371c774f081c75da0b65ce56a702762c9e8a3ff404f73fa8a4731146bc23",
+      "git_blob": "11a8d687d43a84ac0cce208f0a27ffc2994b4de5",
+      "lines": 204,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r129",
+        "b60r130"
+      ],
+      "summary": "Defines host process spawn/write/kill/resize and byte-stream/exit notifications. Spawn acknowledgment is distinct from exit; connection-scoped handles are registered before return. Nested optional cap/timeout fields distinguish omission, explicit null and specified values via shared serializers.",
+      "actual_consumer": "Host process API handlers own process lifetime and output/cap reporting.",
+      "limitations": "This contract is distinct from sandboxed command/exec and from durable HeptaRuntime jobs. It is not a substitute for the authorized scientific launcher, owner fencing or UNKNOWN reconciliation. No process or limit change requested.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/project.rs",
+      "bytes": 5361,
+      "sha256": "39a08135a001c781dc5c3f15575146dbc5d1ae83fde71cb6ae09782e5e57df11",
+      "git_blob": "7cfc07d7d54d62e0934a662e100ebf87a46ec818",
+      "lines": 176,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r131",
+        "b60r132"
+      ],
+      "summary": "Project CRUD/import/move and membership notifications include explicit idempotency keys for create/import and nullable project assignment.",
+      "actual_consumer": "Project registry handlers and clients consume these public types.",
+      "limitations": "Presence of idempotency_key does not implement transactional replay; no registry write executed. Projects organize threads rather than numerical parameter states.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/remote_control.rs",
+      "bytes": 6511,
+      "sha256": "26a76375d0b9286de8740ff6550801cf85c22563e6d68b8734f86f5ba17f372f",
+      "git_blob": "f089126cf33c008a8fc1faea7d79eb529e27f8bf",
+      "lines": 204,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r133",
+        "b60r134"
+      ],
+      "summary": "Remote-control status/pairing/client-list/revoke structures retain installation/server/environment identity; response conversions preserve notification fields. Connection states are Disabled/Connecting/Connected/Errored.",
+      "actual_consumer": "Remote-control manager and transport clients populate these data-only contracts.",
+      "limitations": "No pairing codes, credentials or live client list accessed; no remote control activated or access modified. Remote connection status is not a model/science completion receipt.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/remote_control_tests.rs",
+      "bytes": 1427,
+      "sha256": "5283fd7dff63065c9d32f8033d3dd86939dd8804fa53ec1129599d592e6b8052",
+      "git_blob": "ff6b26d236d819e2c14d758c8d11f98b642ddd5b",
+      "lines": 50,
+      "role": "test",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r135"
+      ],
+      "summary": "Three normal serde fixtures check nullable list fields, camelCase/enum decoding and empty revoke response.",
+      "actual_consumer": "cfg(test) module linked from remote_control.rs.",
+      "limitations": "No client revoke, network operation or test execution; no new authorization claim.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/review.rs",
+      "bytes": 2090,
+      "sha256": "5cc7eeb237277b5a9f1e6431148b63567ecb2d89aa7be5e392d6cf183fd1d1c8",
+      "git_blob": "2896418e22dc451729177b7e6d422cb31039a9ec",
+      "lines": 65,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r136"
+      ],
+      "summary": "Review request selects uncommitted/base-branch/commit/custom target and optional inline/detached delivery; response returns the actual review thread id.",
+      "actual_consumer": "Review start handler must create or reuse the corresponding thread and turn.",
+      "limitations": "A requested review type or returned Turn is not independent verification of code, model training or scientific bounds.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/shared.rs",
+      "bytes": 12069,
+      "sha256": "21ce79f0e572adea270093673512361186b0aa4f34cb7cc1c22b36da81134fd6",
+      "git_blob": "ddcf232b47d599c3fcba002ed3b30c768cc8d942",
+      "lines": 327,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r137",
+        "b60r138",
+        "b60r139"
+      ],
+      "summary": "Shared enum-conversion macro requires explicit core variants; error translation preserves status-code and non-steerable-turn detail. Approval/sandbox adapters preserve all granular fields and reviewer legacy alias. Test-only schema includes the supported alias.",
+      "actual_consumer": "Protocol submodules reuse v2_enum_from_core and convert these types at core/API boundaries.",
+      "limitations": "These are representations of existing access/error contracts, not new permission grants or policy changes. They do not provide HIA model lowering or numeric training support.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/thread.rs",
+      "bytes": 74103,
+      "sha256": "f60b28d2a64d04fab93ce428e9b68006aa2bd909b199bb6af06b13acce330a60",
+      "git_blob": "61ea73a23c2f3ccbdde2dabb31e088eadea9eb76",
+      "lines": 1965,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r140",
+        "b60r141",
+        "b60r142",
+        "b60r143",
+        "b60r144",
+        "b60r145",
+        "b60r146",
+        "b60r147",
+        "b60r148",
+        "b60r149",
+        "b60r150",
+        "b60r151",
+        "b60r152",
+        "b60r153",
+        "b60r154",
+        "b60r155",
+        "b60r156"
+      ],
+      "summary": "Complete thread API surface specifies start/settings/resume/fork, named model/provider/config, environments/dynamic tools, goals/budgets, queue reconciliation, history/sections/search/pagination and usage/status notifications. Resume distinguishes active-thread consistency from inactive history/path precedence; empty paths normalize absent. Goal and token/time usage are task-accounting records. History rollback/revert explicitly does not undo filesystem changes.",
+      "actual_consumer": "App-server thread handlers consume these public structures and return effective settings/history. Goal continuation deferral, queued-input payload identity, stable IDs and typed status must be enforced by the actual owners; advisory instruction paths may be omitted without failing thread creation.",
+      "limitations": "A thread model string and ResponseItem history do not restore numerical theta or encoder hidden state. Public ThreadGoal is objective text/status/token/time accounting, not an NDU objective or a joint output allocation. No numerical utility/quality/covariance/budget-state certificate or training/checkpoint identity is added by this file. Existing source-owner/goal revision findings remain distinct and no contract or permissions changed.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/thread_data.rs",
+      "bytes": 14442,
+      "sha256": "1be0259992fc27255fa31fafe52f97b767aad2313bbdfb2de2c1c096ce985eea",
+      "git_blob": "d538c8b7e13ae25e926bd81826459d6cbe8a4311",
+      "lines": 397,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r157",
+        "b60r158",
+        "b60r159",
+        "b60r160"
+      ],
+      "summary": "Defines source/history-mode conversions, thread metadata and history items. A compatibility decoder preserves old omitted projectId behavior; internal core SessionSource intentionally projects to Unknown. Thread/Turn distinguish current status, partial/not-loaded history and available direct-input capability.",
+      "actual_consumer": "App-server Thread/Turn response assembly and clients rely on explicit history views and effective runtime fields.",
+      "limitations": "Full items view means every persisted app-server history item, not every OS side effect or exact replay of model weights. ThreadExtra is currently empty, and no numerical head/encoder or NDU state is encoded here.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/thread_usage.rs",
+      "bytes": 941,
+      "sha256": "2db92f8cc8f9dba23aad89089aae72d1ca95c9c53868501aa2e808af3bb67afa",
+      "git_blob": "249cfa969b2d74e2ef92b99af907e82bddb5230c",
+      "lines": 29,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r161"
+      ],
+      "summary": "Defines estimated usage in credit/USD micros and model/reasoning/speed/token group breakdown.",
+      "actual_consumer": "Usage accounting API returns these records.",
+      "limitations": "Estimated billing usage is not a multidimensional compute budget or Merton-style allocation state. No price lookup, billing action or training performed.",
+      "execution": 0
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/turn.rs",
+      "bytes": 16840,
+      "sha256": "b6cba4b2634ba24792244846aadbc66f60b7a132a890f2c96e12ab92ef313f01",
+      "git_blob": "75bdcb47e305b1b0fb1f192d537bed94042b9564",
+      "lines": 486,
+      "role": "implementation",
+      "full_semantic_read": true,
+      "read_ids": [
+        "b60r162",
+        "b60r163",
+        "b60r164",
+        "b60r165",
+        "b60r166"
+      ],
+      "summary": "Defines start/steer/interrupt/recover with expected active turn identity, explicit user-input variants and conversions, additional-context kinds and environment/model overrides. UserInput carries text, image/audio URLs or local paths, skill/mention; output_schema constrains the final assistant message. TextElement uses byte ranges, while text_char_count counts Unicode scalar values.",
+      "actual_consumer": "UserInput::into_core maps into CoreUserInput; reverse conversion maps supported variants and rejects unsupported ones via caller invariant. Turn recover preserves original turn identity rather than resubmitting user input.",
+      "limitations": "The conversion forwards references and strings; it does not invoke a raw-media encoder. This particular enum has no direct Video input, and no typed joint-portfolio controls or gradients, but other payload/tool paths may support video. Output JSON schema is not numerical feasibility, semantic consistency or NDU optimality. No model request or recovery executed.",
+      "execution": 0
+    }
+  ],
+  "reviewer": "/root/promise_finalize_v3",
+  "extra_credit": 0,
+  "source_evaluation": false
+}

@@ -1,156 +1,118 @@
-# NDU 多模态输出组合：研究、实现与实际验证状态
+# NDU 多模态输出组合：R15 研究、实现与实际验证
 
-## R14 当前结论
+## 当前结论
 
-**encoder → 受控生成初值 → 全局递归 NDU → 动态多输出资源分配，是可以严格定义并实现的研究路线。仓库已有四输出有限生成、真实媒体解码、递归价值、共享参数候选、完整冷重算和 HIA 局部原生算子；共同质量可行点与完整全模态模型训练仍未闭合。**
+**encoder → 受控生成初值 → 全局递归 NDU → 动态输出资源分配，在数学上可以构成一致的训练与推理框架。当前仓库已实现有限四输出生成、递归价值与共享参数伴随；实际共同质量可行点 θF 仍未取得，完整基础模型训练和生产运行时接线仍在推进。**
 
-已完成的 R3 运行包含48次新质量VJP、2304个新Gram元素、1次LP、1个方向和原三个步长。三个真实候选为93/96、90/96、79/96，全部独立冷重建；原H/S规则接受quarter作为下一Phase I参照，thetaF仍为空。ROOT另完成14947项独立精确数据核验，三个完整checkpoint已无损归档。
+本轮完成了原 R4 内部有理数故障的修复与真实定向回归，随后重新完成48次质量VJP、2304个收缩、一次LP和原三个步长的实际生成。三个候选都是93/96，但均未通过原quarter H/S接受条件，未采用新权重。冷验v2在模型运行前发现旧producer输入SHA常量；原失败保留，两行修复和独立审阅后，新cold-v3完成全部三点冷重算，完整原件一致。固定仓库正式审计新增50路径，累计2993/12636；B61的50路径报告已收到，尚未计入正式覆盖。F57原bazel锁和fmt门通过，desktop上的fix作业被取消；同一固定源码与四份后像已完整重建到ROG，原fix命令正在运行。
 
-R14正式接收B58、B59共100个新路径，固定版本覆盖为 **2943/12636**，剩余9693。新视频null方向的46件完整源码/输入包已冻结，40件已在独立目录完成原字节准入，科学运行与完整冷验仍待执行。F57内存资源导入修复已有四份候选源码及独立peer，实际工程门待执行。F49 V8实际被取消，尚无完成的二进制构建；完整中间日志、原生终态与缓存消失证据一并发布。
+本次研究分支增量以1bcb29a0a94b7c9ecd5905cf1753fce95ea4cb5c为父。R14全文作为历史保留，本页更新当前结论；静态审阅、实际执行、冷重算和正式接受分别给出证据。没有创建按小时续研任务，也没有以单个作业持续时间冒充持续研究时长。
 
-本提交以R13的385b8d116ba4e815da10ccc735673518d6444cb1为父。本状态冻结于R4科学运行前，后续实际结果另附。未创建按小时续研任务，未把工具运行时间等同于连续研究时长，也未声明所有blocker已闭合。
+## 1. 原构想怎样成为一个精确定义的问题
 
-## 1. 原目标怎样落到可训练、可推理的系统
+设输入x包含文字、声音、图片和视频，初态为X₀=Eφ(x)。状态X需要包含各模态已有内容、共享语义、后续生成所需上下文、剩余计算和时限预算。控制同时包含生成或修订哪个过程、何时停止，以及允许并行时各过程获得的资源份额。受控转移为Xₜ₊₁=Tθ(Xₜ,aₜ,ξₜ)，终端值评价实际联合输出和费用。
 
-输入 encoder E_phi 应把文字、声音、图片、视频转换为生成过程的初始状态 X_0。完整状态需要描述各模态当前内容、未完成内容、共享上下文、剩余时间和算力预算；必要时包含信念状态。控制 a_t 决定生成、继续、修订、停止和跨模态资源分配，共享参数 theta 决定受控 forward 和 decoder。终端质量 G 评价联合输出，过程代价按合同记账。
-
-有限版本的核心是带状态和预算的递归控制：
-- X_0 = E_phi(input)；
-- X_{t+1} = T_theta(X_t,a_t,noise_t)，其中动作有离散选择与连续资源量；
-- U_T = G(四份最终输出、实际费用)；
-- U_t = A_t^NDU(U_{t+1},X_t,a_t)，并在可容许动作中选取满足质量与预算约束的最优控制。
-
-Merton 类问题在这里提供动态资源分配、收益相关性和风险控制的建模结构。连续 HJB/BSDE 形式需要先证明状态充分性、受控动力学适定性和递归效用的时间一致性。token、STOP、reset 与配额跳变保留其离散或跳跃结构。现有连续极限、变分和伴随文档继续作为理论基础；金融模型的闭式比例不直接给出共享神经网络权重的闭式解。
-
-训练与推理共享同一状态、动作、效用和物理输出合同。训练阶段以真实 rollout 与 decoder 质量估计价值和约束，用共享 theta 更新改善未来的动态选择，再将原始 encoder 参数 phi 接入同一预算比较。推理阶段根据训练后的价值、预算和实际反馈重新选择后续动作。只有在相同输入、费用和评估预算下胜过固定组合、普通期望目标与现有方法，才能建立端到端收益结论。
-
-当前研究模型有 827123 个参数、16 个块，其中四个受保护块共 291920 参数。输入 bank 仍是预编码 embedding/mask；现有 adapter 接收四组 768 维输入。模型确实先产生文字、图片、音频、视频，再最多执行两次模态修订或 STOP，终端仍保留四份输出。有限树包含 9 个 actor 节点、73 条叶路径和 76 份载荷；联合质量为 sum(q)/8+min(q)/2，费用按固定合同扣除。原始四模态 encoder 的联合训练尚待接入。
-
-源码审阅还确认：生产侧存在 Q24 NativeInferencePort、prepare/resume、版本与恢复绑定以及动态选择消费者。但该端口的 profile 明确 fresh_encoder_forwards=0、production_authority_claimed=false，它尚未与当前 F32 研究模型、真实 decoder 和递归 NDU 数值合同构成同一端到端运行时。已有 Bellman build_targets 也不等于完成了策略或模型训练。具体源码对应见 B52/B53 的 GOAL_INTEGRATION_ZH.md。
-
-
-模态编号统一为 **0文字、1图片、2音频、3视频**。Hamilton的1↔3换位是图片/视频换位；本轮half候选的modality2失败属于音频。训练、实际decoder、推理控制和生产端口仍需消费同一数值合同，不能由消息类型支持推断数值模型已经接线。
-
-## 2. R3 完整实际实验与接受逻辑
-
-生产作业1a2995f83a1-d253-45bb正常exit0，输出完整持久化。固定菜单包括48次新F64质量VJP、2304个Gram元素、1个LP、1个方向和3个原步长；生成24棵树、1824份媒体并验证288项质量、216个候选策略节点与原完整参数合同。
-
-| 步长 | 原质量门通过 | 最大缺口H | 缺口总和S | 相对原theta0的L2 | Hamilton counts改变节点 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 93/96 | 3.165225867780221e-8 | 5.087991963730605e-8 | 0.006201736988592295 | 38/72 |
-| 1/2 | 90/96 | 1.56270197372082e-8 | 3.175092454779767e-8 | 0.005032837433483677 | 31/72 |
-| 1/4 | 79/96 | 1.2793277531025293e-8 | 1.1976889568202345e-7 | 0.0044489831971241045 | 26/72 |
-
-原anchor通过80/96，H约1.8722181397e-8、S约2.07300755096e-7。原过滤器要求
-
+离散递归可以写成
 \[
-H'\le\bar H,\qquad
-H'\le(15/16)\bar H\quad\text{或}\quad S'\le\bar S-\bar H/16.
+V_T=G,\qquad
+V_t(x,b)=\sup_{a\in\mathcal A(x,b)}
+\mathcal R_{t,a}\!\left[V_{t+1}(X',b-c(x,a))\right].
 \]
+这里预算是状态，输出之间的共同随机性必须进入同一转移分布；质量、格式、延迟等要求应明确为可容许控制或终端约束。训练优化φ、θ及策略/价值参数；推理固定已训练模型，根据当前状态与预算重新选择动作。这个区别决定了“解一次Merton公式”不能替代共享神经网络的训练。
 
-合格点按(H,S,F32 edit squared norm,预定步长顺序)排序。full扩大了H，必须拒绝；half和quarter合格，quarter的H最小，所以选为下一Phase I比较参照。通过行数不是过滤器的排序目标，不能为93/96事后改规则。
+Merton提供动态预算与相关风险的建模结构；递归效用研究提供时间一致性及相应Bellman/HJB条件。连续极限需有正确的时间缩放，STOP、reset、token和资源配额的离散跳变需保留。项目已有continuous_time_ndu_scaling_v2理论及20条确定性轨迹、4092步的有限验证；当前固定最多两次refine的媒体模型尚未接入h→0的连续网格。
 
-full只在context2/video三种law的三行失败。half的legacy已32/32，六项失败来自continuous/fine的context0/audio、context2/video、context7/audio。quarter仍有17项失败。三点都没有同时满足原96项：
+参考：[Merton (1971), Journal of Economic Theory](https://www.sfu.ca/~kkasa/Merton_71.pdf)；[Duffie and Epstein (1992), Econometrica](https://people.bu.edu/lepstein/files-research/SDU1992.pdf)。它们支持建模原理，不提供本仓库共享θ的全局最优性结论。
 
-- 已接受的quarter checkpoint SHA256为129e5fc1c5f1f4ac826e8fc4c42512902f59814a2d95afcb1d566dbfcb6d2f38，仅作为下一比较参照。
-- full checkpoint acac681858970a22da8d23e1b706f783a628e9c4dc1eb32f150f41bed1d9dab6可以成为预先声明的另一个提议起点，不能冒充已接受点。
-- 原范数中心始终为677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8，半径仍1/8。
-- thetaF=null；尚未从共同可行点开展NDU提升或生产采用。
+### 动作概率q与输出资源份额w
 
-三点的保护块、文字、domain、动作与范数门均通过；它们都实际退出原Hamilton cell，而公共partition保持。全部仿射guard通过不意味着F32端点保持cell，经验reserve仍不是下一方向的统一误差界。
+当前actor的q是四类refine加STOP的分类动作概率，每条终端仍含四份输出。它不是同时投入四种生成过程的资源组合w。若只随机选择一个具有固定后续收益Yₐ的动作，则
+\[
+\mathrm{CE}(Y_A)
+=\sum_a q_a(\mu_a-\gamma v_a)-\gamma\operatorname{Var}_q(\mu_a)
+\le \max_a(\mu_a-\gamma v_a).
+\]
+这说明自由动作单纯形下仅靠随机混合不会自动产生Merton式分散收益。该结论有共同信息、干预分布固定等前提；仓库共享θ、q下限、公共别名及原96约束不能直接由它消除。
 
-生产全cgroup CPU124.314327秒、墙时206.9343984秒，自身峰值RSS559742976字节；原科学预算180CPU/240墙时、发布189/250、H限时255秒保持。一次完成的有限实验不代替持续研究。
+若实际同时分配w并获得wᵀY，方差为wᵀΣw，才直接体现输出间协方差与资源分散。即使最优w是状态的确定函数，也仍可同时分配多个过程。因此下一实现应明示q控制离散选择、w控制同时资源投入，允许两者共同出现，并使用同一实际成本和联合质量评估。见[源码语义与有限命题](experiments/multimodal_output_portfolio/control/continuation_20261217/actor_portfolio_semantics_v1/REPORT_ZH.md)。
 
-见[完整R3包](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_cell_reserve_v1/)、[实际结果](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_cell_reserve_v1/root_actual/RESULT.json)、[接受记录](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_cell_reserve_v1/root_actual/ROOT_PARTIAL_ACCEPTANCE.json)。
+## 2. 已有模型与尚缺接线
 
-## 3. 冷重建、独立核验和完整权重
+研究模型有827123个参数、16块；四个受保护块共291920参数。输入仍是四组768维embedding及mask，未执行原始四模态encoder联合训练。真实模型先生成文字、图片、音频、视频，再最多进行两次模态修订或STOP。有限树有9个actor节点、73条叶路径及76份载荷；终端联合质量为sum(q)/8+min(q)/2，并按原合同扣费用。模态编号始终为0文字、1图片、2音频、3视频。
 
-冷进程1a2996c6388-d253-46e7正常exit0，加载三个完整checkpoint，重建全部24归档，并重新做288质量、216cell及原选择。完整评估、端点、cell和决策逐字节一致。CPU55.040279秒、墙时61.0904976秒、自身峰值RSS388907008字节；没有新VJP/LP/方向。它使用同一已固定cell kernel，提供独立进程重执行证据。
+共享参数的joint F32 primal/F64 adjoint链已经实现。终端质量通道与raw-weight策略通道共同通过head、实际锚定反馈、flow、后继head/policy传播；同一公共节点汇合伴随。这个连续lift为提议方向提供导数，真实F32、codec、Q32、Hamilton配额及公共分区仍逐候选重建。
 
-ROOT另写算术接收器，从原raw F32 hex与精确整数/有理数重建288项kappa/quality/deficit/H/S，216节点两端共2160个F32字及3456条精确Hamilton不等式，合计14947项一致。没有把可能损失精度的大JSON number当原整数，也没有重执行神经网络/VJP/Gram。
+共同θF后的三臂比较可复用collector、共同basis收缩与目标LP精确弱对偶检查。最小剩余接口是合格seed与通用radius适配、三个无elastic变量的目标LP、同一θF出发的九候选driver、72棵独立冷树及角色选择器。mean、NDU、resource三角色应共享数据、方向预算和候选步长；NDU提升必须比较真实联合净收益上的递归NDU，不能以恢复阶段H/S下降代替。
 
-三个checkpoint各3308492字节，各有1234字节layout，六原件共9929178字节。打包前后六件逐字节保持并与ZIP解包一致；ROOT完整接收9197784字节ZIP，SHA256为fa8c5b0263087f3edfdf5bfc9046b2cd0f2a9d217d69c7d3c1d3fa353c222f56。Git保存part00、part01、part02三份base64文本，依次连接后解码一次恢复原ZIP。
+F64产物账也已明确：72条完整VJP、三条均值向量和16个forward容器合计554639496字节；加三条方向和九checkpoint后为604266876字节，尚未包括媒体、JSON和冷验。旧512MiB总帽不足，需要完整的新预算。该差额已单独记录，不覆盖原F32历史。
 
-本提交保存核心结果、全部三点质量/节点明细、完整权重归档、源与过程证据。原生产143文件共404217992字节，清单绑定各文件身份；没有声称这404MB全部进入本提交。
+见[共同目标实现接线审计](experiments/multimodal_output_portfolio/control/continuation_20261217/common_theta_connection_audit_v1/CURRENT_IMPLEMENTATION_AUDIT_ZH.md)。生产侧MP1/ActionValue、Rust恢复及消息接口与研究数值模型仍缺真实权重加载、在线critic、输出单位和端到端互操作；消息支持本身不能替代这些接口。
 
-见[冷结果](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_cell_reserve_v1/root_cold/RESULT.json)、[独立核验](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_cell_reserve_v1/root_actual/ROOT_EXACT_RECEIVER_RESULT.json)、[完整权重交付](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_cell_reserve_v1/root_actual/checkpoints/DELIVERY.json)。
+## 3. 原R4故障、最小修复和实际回归
 
-## 4. 新推导与下一方向
+原producer作业1a299bcff98-d253-4e08正常到达exit1，非取消、非超时。它完成48次新VJP和2304个矩阵收缩，但在进入LP前将内部120/1024送入要求最简外部编码的parser；另一内部整数比构造存在同类问题。原失败保持为未完成固定菜单，未产新候选。
 
-旧精确分解Delta Q=M+P已定位context2/video的Hamilton单配额换位。图片/视频路由项约-5.076e-7，大于约1e-9量级的内容变化。R3减小问题，但仍实测跨cell，继续单纯缩步不保证离散配额保持。
+修复仅使内部整数比先构造有理数，再按规范形式编码；外部严格parser保持。定向回归作业1a299d57b6e-d253-5059正常exit0，实际调用原model构造的三个控制分支，重建195×97 LP系统，独立比较19305乘项、576字段、135内部整数比边界，四个非法外部pair仍被拒绝。没有新Torch、VJP、LP优化或媒体生成。ROOT另核只改变48个数值相等的内部pair，所有其余结构相同。
 
-**量化器必须保留中间舍入。** 图像/视频先做两次binary64运算再取最近偶数整数，理想127.5(v+1)不能替代实际机器cell。真实F32的v=-2^-149给出理想整数127、实际整数128的阈值例。音频32767×F32的特殊乘积在声明的binary64域内精确。
+见[原失败](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_tail_v1/root_actual/RESULT.json)、[回归原件](experiments/multimodal_output_portfolio/control/continuation_20261217/video_null_internal_ratio_regression_v1/root_actual/RESULT.json)及[ROOT接受](experiments/multimodal_output_portfolio/control/continuation_20261217/video_null_internal_ratio_regression_v1/root_actual/ROOT_ACCEPTANCE.json)。
 
-**整数SSE预算可严格表达质量。** 已证明包含实际head word的区间，经原单调codec得到整数端点，再以两端平方误差最大值构造质量下界。固定legacy counts后，73叶可用分母1024通分，质量门转为精确加权整数SSE预算。固定所有相关媒体与law的坏行不可能改善，这只排除该受限族。
+## 4. R4 v2完成的真实实验
 
-**固定路由需要真实状态不变。** 同输入、同数值环境下，冻结adapter/flow/policy/text并逐字保持全部first-feedback实际F32词，才能归纳得到h0、八个h1、九个actor及三law保持。仅冻结policy权重不够。first payload bytes参与公共alias key，反馈与物理law保持时仍需重建公共partition。
+producer-v2作业1a299e2fb33-d253-51d9正常exit0、输出完整持久化。固定菜单为48条新F64质量VJP、2304收缩、一次LP、一个方向、原步长1、1/2、1/4；共24棵树、1824份媒体和288质量位置。全cgroup CPU112.015829秒，墙时125.607350514秒，自身峰值RSS457818112字节。原180CPU/240墙时及发布预算保持。
 
-**共享head的零空间提供受限方向，不提供自动成功。** 每个numeric输出行是16权重加1偏置。八context的正负first-refine形成16×17的实际输入矩阵，实数零空间必非零；某后继view可沿该空间改变，当且仅当它不在十六行的行空间内。这是理想仿射关系，F32写入、linear、tanh和codec仍必须逐点验证。
+| 步长 | 原质量门通过 | 最大缺口H | 相对原θ₀参数平方距离 | 原quarter过滤器 |
+| --- | ---: | --- | --- | --- |
+| 1 | 93/96 | 11431/409101926400 | 16429744201583901592175469159413916419 / 1361129467683753853853498429727072845824 | 拒绝 |
+| 1/2 | 93/96 | 12949/409101926400 | 4146699073852291179977819140775158531 / 1361129467683753853853498429727072845824 | 拒绝 |
+| 1/4 | 93/96 | 12949/409101926400 | 1075938000258414306951904544936108803 / 1361129467683753853853498429727072845824 | 拒绝 |
 
-新视频head提议已冻结为full_theta_phase1_video_null_tail_v1：full93为提议/VJP起点，quarter为H/S接受参照，原theta0为总范数中心。新图捕获16个实际private view，16×17矩阵求一个canonical null向量，按固定评分选48个video输出行，形成816词支持。新算48个完整F64 VJP及2304个收缩，再解一次未buffer的signed-κ LP；一个方向、原三个步长和全部96门保持。未写词包括未选head3负零从full93原字复制。实数null残差和实际反馈、state/actor、三law不变性分开记录，新诊断不替代原门。
+三个候选均保持原cell及partition。每个候选选定支持816词，实际只有17词发生新写入；其余参数从既定full93提议点原字复制。full改善了未采用full93的H，但仍大于已接受quarter的H≈1.2793277531e-8，所以不能采用。原quarter继续只作为恢复比较参照；θF=null，objective training arms=0，adoption=false。
 
-ROOT已完整接收46件894160字节静态包，其中20件科学源538730字节。独立核心peer仅覆盖basis与METHOD，完整parent/child/cold链peer正在单独完成。byte-stage作业1a299aae742-d253-4c58正常exit0：40新件1158948字节、21只读依赖与145件bank完整前后像相等，453次读取60468172字节；CPU0.575950132秒、墙时2.024563768秒，零model/VJP/LP/codec。本状态没有新的科学候选结果。
+更关键的是：保存模型的精确primal/dual缺口同为正数
+71597391795354402233 / 3684862566583184160246988800。
+“模型检查通过”表示候选不超过其原elastic上界，并不表示零缺口。当前受限48列/L1模型自身仍没有达到共同线性可行，不能把全部失败归因于codec舍入；这个下界也不能扩大为原神经网络问题不可行。
 
-见[冻结完整包](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_tail_v1/DELIVERY.json)、[实际字节准入](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_tail_v1/root_stage/ROOT_STAGE.json)及[核心独立审阅](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_core_peer_v1/)。
+完整basis显示16×17约束rank16/nullity1；48列是同一17词方向在不同视频位置上的互不交支持。原L1解只使用一个位置。下一方法正在推导允许分散系数的新有限方向集合，同时保持原96κ、原θ₀总半径1/8、box与保护块；尚无新实际结果。
 
-H/S的既有势函数结论仍为：m=96、eta=1/16、Phi=1425H+S；任一按原过滤器接受的步满足Phi'≤(24335/24336)Phi。条件下降不保证下一合格方向存在，也不保证有限步精确共同可行。
+见[v2实际结果](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_tail_v2/root_actual/RESULT.json)、[精确模型检查](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_tail_v2/root_actual/PARENT_EXACT_MODEL_CHECK.json)、[完整basis](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_tail_v2/root_actual/FRESH_BASIS_AND_MATRIX.json)。137个生产payload共400156365字节；本提交保留源码、核心结果与完整清单，不宣称全部400MB均已进入Git。
 
-细节见[严格codec与方向边界](experiments/multimodal_output_portfolio/control/continuation_20261217/hard_codec_direction_bounds_v1/)及[独立反馈/可达性审阅](experiments/multimodal_output_portfolio/control/continuation_20261217/hard_codec_feedback_invariant_peer_v1/)。fine64的2^64是单actor分母，最深物理叶可通分到2^130；atanh走廊保留开闭端点、空收缩与±1单侧无界约定；重叠音频事件先按sample汇总delta再平方。冻结原件保留原时态，后续cold和编号澄清单列证据更新。
+## 5. 冷验身份故障与新完整重算
 
-## 5. HIA 的实际用途和已验证范围
+cold-v2作业1a299eda2fa-d253-5295正常exit1，非取消、非超时；错误为frozen producer input。失败发生于模型进入前，零tree、零decode、零VJP。原因是源码常量仍绑定旧producer INPUT SHA，即使外部模板已正确更新。旧peer没有覆盖这处消费者，这一遗漏也保留。
 
-HIA已真实实现局部NDU inverse：F(u)=9u/8+u^3/64、CE=mean-variance/4，输入p,a,b在[0,65536]，输出floor(65536 F^-1(CE))。原3blocks、284operations完成直接生成、链接与执行。
+新cold-v3只改两行：独立cold目录及producer INPUT SHA。两个实际消费点、11helper硬针、20producer源码身份、三实际原件与inline bootstrap已重新审阅。ROOT核完整正反源码差分及具体INPUT最小变更，16件331070字节完成惰性stage，原producer/失败目录不改。新cold作业1a299faaa17-d253-53bc正常exit0，完整重载三checkpoint、重建24树和1824媒体、重算288质量；全部archive、端点、完整有理评估、不变性报告及原选择记录逐字一致。全cgroup CPU68.280789秒、墙时80.686435621秒、自身峰值RSS390336512字节。ROOT核原生终态、输入与原件身份，接受这次完整冷重算；它不另行重证VJP/Gram/LP。三个候选仍均未被接受，θF=null。
 
-18固定例含15标量和3历史真实局部值；独立Fraction参考1304项检查、288次比较。两个角色36次VM及36次native，72返回逐一一致。作业1a298e856b5-d253-3d3b正常exit0；ELF21912字节、机器文本9611字节、frame2400字节，target x86_64-unknown-linux-gnu。两个角色同一ELF，outcome=unchanged、adopted=false。
+见[失败原件](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_tail_cold_v2/root_actual/RESULT.json)、[修复及遗漏记录](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_tail_cold_v3_identity_repair/REPAIR_REVIEW_ZH.md)、[独立peer](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_tail_cold_v3_identity_repair/N_PEER_REVIEW_ZH.md)和[完整冷验接受](experiments/multimodal_output_portfolio/control/continuation_20261217/full_theta_phase1_video_null_tail_cold_v3/root_actual/ROOT_ACCEPTANCE.json)。
 
-HIA适合承担状态推进、预算和动作检查、精确离散路由、局部效用逆、参数应用与回滚等有清楚合同的内核。语言实现仍需对照参考的舍入、边界、费用和失败行为。它不会代替多模态encoder、tensor/设备执行、可训练导数及端到端收益评估。
+## 6. HIA用途及实际范围
 
-全树带符号NDU、tensor/GPU、反向导数、原始encoder和完整训练尚待接通；外部discovery/model成本未完成独立测量。当前支持局部正确性，不支持净加速或完整HIA模型已完成。既有完整记录见[HIA原生算子包](experiments/multimodal_output_portfolio/control/continuation_20261217/hia_local_cubic64_managed_v2/)。
+HIA已有局部NDU inverse原生实现：F(u)=9u/8+u³/64、CE=mean−variance/4，非负Q16域。18固定例、1304独立有理数检查、36次VM与36次native均一致；原3blocks/284ops，实际ELF21912字节，adopted=false。
 
-## 6. 普通功能修复与原生构建
+它可以用于状态推进、预算检查、离散路由、局部效用、权重应用和回滚等数值内核。当前还需全树带符号域、tensor/设备执行、伴随、原始encoder和实际净成本验证。局部正确性不等于全HIA基础模型或训练加速已完成。完整原件见R14保留的hia_local_cubic64_managed_v2目录。
 
-R13已发布MEM-1资源所有权修复：原just fmt、完整13项生命周期回归均正常，0failed/error/skipped。最终两生产源与作者原字节一致，新测试只有五处formatter版式差异，ROOT已核；后续只读验收确认Python3.12.3、三最终源与四上下文文件，以及只有三预期路径变化。原quit/wait2/terminate/wait2/kill/wait2、reader join1、command10、ARMS、种子、HOLD/NoUpdate保持。mock回归不等于真实native kernel。见[MEM-1](experiments/multimodal_output_portfolio/control/continuation_20261217/mem1_local_resource_owner_v1/)与[独立peer](experiments/multimodal_output_portfolio/control/continuation_20261217/mem1_local_resource_owner_peer_v1/)。
+## 7. 全仓审计及普通功能验证
 
-R12的HNMF五处successor checked_add及饱和有效增量修复继续保留：原七门全过、reference19/19。浏览器真实class-host接口修复保留fmt及完整npm test90/90。这些普通功能结果不扩成NDU训练完成。
+正式固定审计提交仍为9b849ab60cb26677831b3fcac409317093e9585e，树87bc796d1993c52fb13ebd1a45edd7b0cc446af2。B60新增50路径、578791字节、16453行。代理逐段阅读后，ROOT验证完整原字节、168有效区间、两条截断历史零信用、固定树及唯一并集，正式2993/12636，剩余9643，分类未决217。B61已交50路径859642字节23975行，ROOT尚未接受，不能计成3043。
 
-F49旧V4/V6在构建中取消且target随后消失，原因无归因证据。V7在完整git status超过30秒时正常exit1，零编译完成；只读诊断该状态读取实际约56.7秒。V8只将该读取预算改为120秒，HEAD、六项Cargo --locked、七个二进制及后续测试选择不变。
+B60定位AGENTS.md字节预算在lossy UTF8后可能因replacement扩张越界；候选修复及有限回归源已准备，尚待独立审阅和原生门。B61定位线程恢复读取错误被.ok().flatten()折成不存在，可能跳过元数据合并；其修复与来源核仍在跟进。这些是可修的实际工程缺口；文本记忆或会话恢复本身不是数值权重训练。
 
-V8作业1a2998923c6-d253-4960通过前检并实际编译CLI，随后原生终态为cancelled=true、exit=-15、timed_out=false。取消marker与exit/witness的同一nonce相符，没有动作方或原因证据。ROOT完整收到Cargo stdout 523682字节、601条记录，其中539条compiler-artifact、零build-finished；stderr16203字节。它们是中间依赖产物，不能计为二进制或回归通过。
+F57事务式memory导入修复的原bazel-lock-update和fmt门已正常通过。fmt仅24版式hunk，ROOT完整核对。desktop原fix作业1a299c84da0-d253-4f4d被取消，exit143、非超时；没有完成构建，不归因给未知动作方。取消后四源及七上下文保持。
 
-只读观察作业1a299a28074-d253-4b9d正常exit0：27份源未变，旧unit inactive/dead，target仅剩177字节CACHEDIR.TAG，debug/deps/build/.fingerprint/incremental均不存在，RESULT未生成。没有可直接续接的增量缓存，没有盲目重发V9。先解决正常可用的构建承载与缓存保留，再继续原六构建菜单。旧core/app的5164pass、1fixture fail、3timeout、另12skip按原范围保留。见[V7与诊断](experiments/multimodal_output_portfolio/control/continuation_20261217/f49_native_dependency_build_v7/)和[V8完整日志及终态](experiments/multimodal_output_portfolio/control/continuation_20261217/f49_native_dependency_build_v8/)。
+为接续验证，ROOT从固定树导出全部12636文件及1671子树的14065个唯一Git对象，72,429,680字节pack完整SHA一致地传到已配置ROG，重建同一提交和四份格式化后像，七上下文逐件匹配。两个已验证V8依赖也完整迁移。ROG使用原1.96.0工具链和相同just fix -p codex-external-agent-migration，作业1a299fa0b88-d253-53ab正在运行。后续原clippy和crate tests仍待执行；全源码传输不增加语义审计信用。
 
-F57候选把完整新项目先写入同父隐藏暂存目录，保留previous旧副本，发布失败显式回滚；恢复失败保留路径，成功项目和清理错误可同时报告。原异步consolidation条件与8项旧测试保持，新添11个测试声明覆盖12个有限文件生命周期场景。四候选源、原门和独立peer已冻结，实际编译、lint与整crate测试待执行。本提交仅保留候选包，不将其置入已验收生产路径。分拆patch与full patch的关系是四个最终后像相同，拼接patch文本长度本身并不相等。见[候选与原门](experiments/multimodal_output_portfolio/control/continuation_20261217/memory_import_publication_transaction_v1/)。
+见[B60正式报告](experiments/multimodal_output_portfolio/control/continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_60_history_media_protocol_ndu_bridge_9b849/REPORT_ZH.md)、[正式覆盖](experiments/multimodal_output_portfolio/control/continuation_20261217/root_r15/COVERAGE_INDEX.json)及[F57 ROG重建原件](experiments/multimodal_output_portfolio/control/continuation_20261217/memory_import_publication_transaction_v1/root_rog/RECONSTRUCTION.json)。
 
-## 7. 正式全仓审计和产品接线
+## 8. 接下来闭合什么
 
-正式覆盖固定提交9b849ab60cb26677831b3fcac409317093e9585e、树87bc796d1993c52fb13ebd1a45edd7b0cc446af2。R13的B55–57已正式接收。本轮B58–59新增100原件，共994256字节、28594行，完成代理逐段语义阅读及ROOT原件、连续区间、固定树、唯一并集核验。300有效区间，6条截断历史零信用；正式并集2943，剩余9693，分类未决217。ROOT分别执行1472和1619项纯字节/范围核对，它们不是项目测试或科学运行。
-
-紧凑索引绑定R13正式集合及B58、B59的语义delta与ROOT接受记录。曾观察main为6007681c4e37a4d99ea03890a670628737e0cb5f，17修改加1新增的树差已核，完整旧新上下文移交仍未完成；不能将固定计数转记为当前main全覆盖。
-
-与研究接线最相关的事实：
-
-- 真实raw pen→48维F32 feature、first-hit/reset、有限belief/CTMC和本地memory更新存在，尚不是原始四模态encoder。
-- 有限Input/Linear/ReLU DAG、精确动作最大化/tie、固定law和外部utility求解存在，未直接成为共享theta、真实codec、递归方差/cubic的同一训练路径。
-- CodeMode actor和JS/V8生命周期是实际工程实现，消息支持本身不证明数值neuron训练。
-- B58确认实际memories phase1/phase2调用外部ModelClient、租约和consolidation，产物为文本记忆。
-- B59核到MCP构造器使用CognitiveRuntime::Absent且local_turn_lifecycle=false。真实ThreadManager和媒体事件存在，研究四输出decoder、递归NDU和权重训练尚未由该入口接通。
-- B59确认读取错误被.ok().flatten()折成不存在后进入rollout upsert，以及JSON-RPC error没有完成对应pending callback的普通功能缺口。本批没有运行复现或修改源。原同秒分页已有测试明文固定，已撤销为新缺陷，避免改掉原兼容。
-- F57静态事务候选已完成；F58有界读取与上述F59普通功能跟进仍单独保留。
-
-见[B58](experiments/multimodal_output_portfolio/control/continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_58_memory_pipeline_policy_guard_consumers_9b849/REPORT_ZH.md)、[B59报告](experiments/multimodal_output_portfolio/control/continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_59_rollout_mcp_agent_media_consumers_9b849/REPORT_ZH.md)与[产品和NDU实际接线](experiments/multimodal_output_portfolio/control/continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_59_rollout_mcp_agent_media_consumers_9b849/GOAL_INTEGRATION_ZH.md)。
-
-## 8. 剩余实质目标
-
-| 目标 | 已有结果 | 下一闭合条件 |
+| 目标 | 当前有证据的结果 | 尚缺结果 |
 | --- | --- | --- |
-| 全局NDU动态组合 | 四输出、动态修订、递归价值、条件下降 | 同一点原96质量门全过，随后同预算训练与泛化 |
-| 离散数值可靠性 | 完整三点、真实cell/质量诊断、冷重算、14947独立检查 | 新方向实际改善video并保留其余全部门 |
-| 原始多模态输入 | 预编码bank、共享827123参数模型、真实decoder | 四模态encoder与数据、成本和梯度接入 |
-| 参数与控制耦合 | 实际共享参数、单方向LP、原球心核验 | 大模型及长期控制的稳定性、可达性和训练证据 |
-| HIA | 局部inverse的18例、72VM/native一致 | 全树符号域、tensor/设备与导数、完整成本收益 |
-| 普通工程修复 | HNMF19/19、浏览器90/90、MEM-1 13/13 | F49实际构建与既定回归、memory import修复 |
-| 全仓审计 | 固定2943/12636 | 其余9693、分类217、main18文件完整移交 |
+| 共同质量可行性 | R3有接受quarter；R4 v2三点实际完成 | 一点原96门、参数与完整cold全部通过 |
+| NDU训练收益 | joint伴随、common collector/收缩/目标检查器 | 同一θF上的三角色九候选、真实收益及强mean对照 |
+| 多输出组合控制 | 四输出与refine/STOP、递归风险 | 同时资源份额w、费用/协方差/物理转移的统一实现与比较 |
+| 原始全模态训练 | 预编码bank与827123参数小模型 | 四模态encoder联合训练、数据规模与泛化 |
+| 推理部署 | target-free研究生成器；独立产品端口 | 在线critic、真实latency、checkpoint/数值协议互操作 |
+| HIA | 局部inverse VM/native一致 | 全树/tensor/设备/导数/端到端成本 |
+| 工程可靠性 | 既有HNMF19/19、browser90/90、MEM-1 13/13；F57前两门 | F57后续原生门、F49构建、F60/F61修复 |
+| 全仓覆盖 | 固定2993/12636 | 9643路径及当前main差异完整移交 |
 
-已重新通过普通hepta-compute CLI实际检查优先云资源，两次evaluate正常退出。Colab当前认证正常、T4合格，但已有一个runtime，返回EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING且ready=false。Kaggle三个已配置账号均HTTP_ERROR、ready=false。普通evaluate/plan帮助未提供既有runtime绑定参数，没有占用或重绑其他任务runtime，也未修改账号或release配置。
-
-当前明确私有进程合同为60墙时/45CPU、4MiB单件/8MiB总输入；R4固定180CPU/240墙时且单个完整梯度6616984字节，不能直接塞入此入口。云重查、普通CLI帮助及实际exit随[资源重查包](experiments/multimodal_output_portfolio/control/continuation_20261217/resource_recheck_r14_v1/)保存。R4按声明使用独立CPU5原生fallback，科学执行仍需完整链审阅与当前准入。继续以推导、实测和修复推进，各原目标按独立证据闭合。
+优先云资源的最新实际重查仍为：Colab认证及T4资格正常，但现有runtime需显式绑定，ready=false；Kaggle三个已配置账号HTTP_ERROR、ready=false。当前普通入口45CPU/60墙时、4MiB单件/8MiB输入与本轮完整梯度和菜单不匹配。独立原生fallback已明确记录，未把云运行写成成功。继续依据每轮实际结果推进推导、实现和实验，所有原目标按各自证据闭合。

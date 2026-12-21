@@ -1,0 +1,101 @@
+{
+  "schema": "ROOT-video-null-tail-v2-concrete-cold-process-v1",
+  "frozen_process": "4b6cf088fb949b02d490f74ea938673525adf423",
+  "frozen_input_template": "90bad1bf4913b4b767183286198ba45b9b0a9598",
+  "source": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-cold-v2/source/verify_cold_endpoints.py",
+    "bytes": 78485,
+    "sha256": "c6b8716b2eb5c0cd204420b46bb2ec6084b042948ae88242d90b448220644729",
+    "git_blob": "5c1c5b100cf377730cf9a6fc4c3f264ceddd0348"
+  },
+  "actual_input": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-cold-v2/INPUT.json",
+    "bytes": 9385,
+    "sha256": "daf5a301e000242d0f80a19f9eaeacaedaa150e850ff7e3637d8abf1b1d3310f",
+    "git_blob": "881b7cc52afa044e02d7a759a417e92f0e90ff58"
+  },
+  "binding_fields": [
+    "execution_binding_complete",
+    "producer_actual.job_id",
+    "producer_actual.terminal.bytes",
+    "producer_actual.terminal.sha256",
+    "producer_actual.terminal.git_blob",
+    "producer_actual.manifest.bytes",
+    "producer_actual.manifest.sha256",
+    "producer_actual.manifest.git_blob",
+    "producer_actual.result.bytes",
+    "producer_actual.result.sha256",
+    "producer_actual.result.git_blob"
+  ],
+  "producer_actual": {
+    "job_id": "1a299e2fb33-d253-51d9",
+    "terminal": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-cold-v2/inputs/PRODUCER_TERMINAL.original.json",
+      "bytes": 502,
+      "sha256": "6c31adf5e6be723428e3ca2b44edcd352a1bcc7b45e09bc7281663176dc27489",
+      "git_blob": "7491dcb762ebcc7c1eb48dc586ff7e7dc71e3b56"
+    },
+    "manifest": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/actual_one/ARTIFACT_MANIFEST.json",
+      "bytes": 17714,
+      "sha256": "17a9193b00de59396e9b834ee629d4cb838ef05c20d712f8adba52c7437b6990",
+      "git_blob": "47d7633ffda8877e593c950998888491cd98b495"
+    },
+    "result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-v2/actual_one/RESULT.json",
+      "bytes": 15655,
+      "sha256": "35cce4f3ed3678c97e75cb1e4541a9f1d2250b4459e3e0cad42e45830bfa53af",
+      "git_blob": "82baafe429881b86d78cba68a3432b10167b56be"
+    }
+  },
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,pathlib,json,subprocess,re,hashlib,stat\nos.umask(0o077)\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-cold-v2\")\nsource=root/\"source\"/\"verify_cold_endpoints.py\";inputs=root/\"INPUT.json\"\ndef check(p,size,digest):\n s=p.lstat();assert p.resolve()==p and stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size==size\n b=p.read_bytes();t=p.lstat();assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns)\n assert len(b)==size and hashlib.sha256(b).hexdigest()==digest\n return b\nassert len(sys.argv)==4 and sys.argv[1].isdigit() and re.fullmatch(\"[0-9a-f]{64}\",sys.argv[2]) and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",sys.argv[3])\ncheck(source,78485,\"c6b8716b2eb5c0cd204420b46bb2ec6084b042948ae88242d90b448220644729\")\nassert 0<int(sys.argv[1])<=65536\ncfg=json.loads(check(inputs,int(sys.argv[1]),sys.argv[2]))\nassert cfg[\"execution_binding_complete\"] is True and cfg[\"producer_actual\"][\"job_id\"]==sys.argv[3]\nassert not (root/\"actual_one\").exists() and not (root/\"ROOT_BOOTSTRAP.json\").exists() and not (root/\"tmp\").exists()\nfor p in cfg[\"sources\"].values():check(pathlib.Path(p[\"path\"]),p[\"bytes\"],p[\"sha256\"])\nrows=[line[3:] for line in pathlib.Path(\"/proc/self/cgroup\").read_text().splitlines() if line.startswith(\"0::\")];assert len(rows)==1\ncg=pathlib.Path(\"/sys/fs/cgroup\")/rows[0].lstrip(\"/\");unit=cg.name\nassert unit.startswith(\"hepta-runtime-job-\") and unit.endswith(\".service\") and re.fullmatch(\"[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\",unit[len(\"hepta-runtime-job-\"):-len(\".service\")])\nassert 5 in os.sched_getaffinity(0)\nassert (cg/\"memory.max\").read_text().strip()==\"1073741824\" and (cg/\"cpu.max\").read_text().strip()==\"100000 100000\"\nchange=subprocess.run([\"/usr/bin/systemctl\",\"--user\",\"set-property\",\"--runtime\",unit,\"MemorySwapMax=0\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)\nassert len(change.stdout)<=4096 and len(change.stderr)<=4096\nif change.returncode:\n print(json.dumps({\"carrier_setup_failure\":True,\"returncode\":change.returncode,\"stdout\":change.stdout.decode(),\"stderr\":change.stderr.decode()},sort_keys=True),flush=True)\n raise SystemExit(1)\nos.sched_setaffinity(0,{5})\nlimits={n:(cg/n).read_text().strip() for n in (\"memory.max\",\"memory.swap.max\",\"cpu.max\")}\nassert limits=={\"memory.max\":\"1073741824\",\"memory.swap.max\":\"0\",\"cpu.max\":\"100000 100000\"}\nassert os.sched_getaffinity(0)=={5} and os.getpriority(os.PRIO_PROCESS,0)==15\n(root/\"tmp\").mkdir(exist_ok=False)\nfor k in (\"ATEN_CPU_CAPABILITY\",\"DNNL_DEFAULT_FPMATH_MODE\",\"MKL_CBWR\",\"MKL_DEBUG_CPU_TYPE\",\"ONEDNN_DEFAULT_FPMATH_MODE\",\"LD_LIBRARY_PATH\",\"LD_PRELOAD\",\"PYTHONPATH\",\"PYTHONHOME\"):os.environ.pop(k,None)\nexe=\"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\"\nos.environ.update(TMPDIR=str(root/\"tmp\"),PATH=str(pathlib.Path(exe).parent)+\":/usr/bin:/bin\",PYTHONNOUSERSITE=\"1\",PYTHONDONTWRITEBYTECODE=\"1\",OMP_NUM_THREADS=\"1\",MKL_NUM_THREADS=\"1\",OPENBLAS_NUM_THREADS=\"1\",NUMEXPR_NUM_THREADS=\"1\",VECLIB_MAXIMUM_THREADS=\"1\")\nrecord={\"schema\":\"root-direct-H-video-null-tail-cold-bootstrap-v2\",\"frozen_input_template_sha256\":\"40fc89286e85f6cab3b3cd821d9a03afaab655119ee59d77956d6a3c99574e62\",\"input_sha256\":sys.argv[2],\"source_sha256\":\"c6b8716b2eb5c0cd204420b46bb2ec6084b042948ae88242d90b448220644729\",\"own_unit\":unit,\"limits\":limits,\"affinity\":[5],\"nice\":15,\"bootstrap_systemctl_calls\":1,\"changes_only_own_new_H_unit\":True,\"H_supervisor_timeout_seconds\":155,\"systemd_RuntimeMaxSec_set\":False,\"scientific_child_processes_maximum\":0,\"whole_unit_CPU_charged_by_science\":True,\"old_units_modified\":False}\nwith (root/\"ROOT_BOOTSTRAP.json\").open(\"x\") as f:json.dump(record,f,sort_keys=True)\nprint(json.dumps(record,sort_keys=True),flush=True)\nos.chdir(root)\nos.execv(exe,[exe,\"-I\",\"-B\",\"-u\",str(source),\"--input\",str(inputs),\"--input-sha256\",sys.argv[2]])\n",
+      "9385",
+      "daf5a301e000242d0f80a19f9eaeacaedaa150e850ff7e3637d8abf1b1d3310f",
+      "1a299e2fb33-d253-51d9"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-video-null-tail-cold-v2",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "XDG_RUNTIME_DIR": "/run/user/1000"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 155,
+    "idempotency_key": "ndu-full-theta-phase1-video-null-tail-cold-direct-H-v2",
+    "stdin": ""
+  },
+  "budget": {
+    "work_cpu_seconds": 90,
+    "work_wall_seconds": 140,
+    "publication_cpu_deadline": 99,
+    "publication_wall_deadline": 150,
+    "rlimit_cpu_soft": 99,
+    "rlimit_cpu_hard": 100,
+    "service_runtime_max_seconds": 155,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "cpu_affinity": [
+      5
+    ],
+    "nice": 15,
+    "file_cap_bytes": 8388608,
+    "total_output_cap_bytes": 134217728,
+    "source_file_cap_bytes": 131072,
+    "instrumented_read_bytes": 268435456,
+    "instrumented_read_calls": 1024,
+    "bank_helper_extra_read_bytes_bound": 3579054,
+    "no_rlimit_as_override": true
+  },
+  "all_three_required": true,
+  "models_or_new_candidates_already_executed": false
+}

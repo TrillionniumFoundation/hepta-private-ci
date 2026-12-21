@@ -1,0 +1,105 @@
+{
+  "schema": "video-null-internal-ratio-regression.process.v1",
+  "prepared_only": true,
+  "author_execution_calls": 0,
+  "ROOT_unique_launcher": true,
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-video-null-internal-ratio-regression-v1",
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-video-null-internal-ratio-regression-v1/actual_one",
+  "source": {
+    "path": "regress_internal_ratio.py",
+    "bytes": 29342,
+    "sha256": "325ae99629ac60cd28a3b1f66c3f01965fc20f20f478c2f4e89809c26d255c71",
+    "git_blob": "6c994051942b47680060fda7bcd30e646017dde3",
+    "normal_create_fullfetch": true
+  },
+  "input": {
+    "path": "INPUT.json",
+    "bytes": 3980,
+    "sha256": "d0bd3ce63b6483aefb86083fa620e3cfd940137d7b0e407ccf04d5467e965181",
+    "git_blob": "b7204b07076d056ea8a1dfc542c5502835efc0eb",
+    "normal_create_fullfetch": true
+  },
+  "request": {
+    "host": "desktop",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-signed-kappa-lp-deps-v1/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-video-null-internal-ratio-regression-v1/regress_internal_ratio.py",
+      "--input",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-video-null-internal-ratio-regression-v1/INPUT.json",
+      "--input-sha256",
+      "d0bd3ce63b6483aefb86083fa620e3cfd940137d7b0e407ccf04d5467e965181"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-video-null-internal-ratio-regression-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 20,
+    "idempotency_key": "ndu-video-null-internal-ratio-regression-v1",
+    "stdin": ""
+  },
+  "resources": {
+    "work_cpu_seconds": 6,
+    "work_wall_seconds": 10,
+    "publish_cpu_seconds": 8,
+    "publish_wall_seconds": 12,
+    "rlimit_cpu_soft": 8,
+    "rlimit_cpu_hard": 9,
+    "address_space_bytes": 536870912,
+    "file_bytes": 1048576,
+    "total_output_bytes": 4194304,
+    "input_two_pass_bytes": 2097152,
+    "wrapper_checks": 200000,
+    "independent_exact_products": 20000
+  },
+  "execution_scope": {
+    "loaded_pinned_child_definitions": 4,
+    "original_model_calls": 3,
+    "prepare_lp_calls": 1,
+    "child_main_admit_runtime_admission_calls": 0,
+    "solve_once_calls": 0,
+    "subprocesses": 0,
+    "neural_imports": 0,
+    "LP_solver_imports": 0,
+    "model_VJP_codec_calls": 0,
+    "core_imports": 0
+  },
+  "required_stage": {
+    "files": 12,
+    "complete_source_INPUT_and_10_input_pins": true,
+    "create_only_new_namespace": true,
+    "do_not_modify_original_R4_actual": true,
+    "total_file_bytes": 339703
+  },
+  "outputs": {
+    "normal_files": 11,
+    "normal_payload_files": 10,
+    "manifest": "MANIFEST.json",
+    "all_payloads": [
+      "ADMISSION.json",
+      "FIELD_AUDIT.json",
+      "NORMALIZATION_VIEW.json",
+      "NORMALIZATION_PATCH.json",
+      "EXPECTED_FAILURE_CONTROLS.json",
+      "prepared/LP_SYSTEM.json",
+      "LP_CONSTRUCTION_RECHECK.json",
+      "INTERNAL_RATIO_CASES.json",
+      "RESULT.json",
+      "RUNTIME.json"
+    ],
+    "failure": "FAILURE.json plus every completed prefix, unchanged nonzero exit",
+    "original_child_writer_preserved": true,
+    "derived_model_is_not_replacement_for_original": true
+  },
+  "admission": {
+    "external_normal_exit0_and_complete_manifest_required": true,
+    "normal_expected_failure_controls_are_not_original_scientific_success": true,
+    "no_science_followup_automatically_launched": true,
+    "next_scientific_source_and_contract_review_separate": true
+  }
+}

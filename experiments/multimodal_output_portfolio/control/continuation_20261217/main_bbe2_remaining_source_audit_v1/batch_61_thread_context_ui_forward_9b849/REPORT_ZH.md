@@ -1,0 +1,43 @@
+# B61 固定源码语义审计报告
+
+## 结果与覆盖
+
+本批完成50件固定原源、859,642字节、23,975行的全文语义审阅，重点是实际thread processor、context片段、Hepta UI消费与turn/start/recover正常fixture。原固定提交9b849ab60cb26677831b3fcac409317093e9585e，根树87bc796d1993c52fb13ebd1a45edd7b0cc446af2；没有转到当前main。
+
+截至封存，ROOT已正式接受到B60共2993/12636。本批50路径与该集合无交集，作者候选并集3043，候选余9593；正式增加仍待ROOT。分类待核217保持；33实现候选、17测试是本批有限角色标签，不是替换原分类器。
+
+初始211范围产生217条实际显示事件：214完整、3截断零信用、6完整替换、0pending。r058–r060拒绝保留，r212–r217精确补全。完整阅读证据由SOURCE_IDENTITIES、RANGE_PLAN.final、READ_LEDGER.actual、SEMANTIC_NOTES及READ_RECEIPT组成。source取回、元数据检查和测试源码定义都不当作项目测试通过。
+
+## 一项明确的普通错误语义缺口
+
+F61-01位于thread_processor.rs4459–4465（blob2f83785c7482139a77e9b8de823e41d8357ecceb）。get_thread运行错误经.ok().flatten()被合并为不存在；358–375的持久model/provider/reasoning合并因此跳过，4097–4182可继续构造config并调用真实cold resume。可确认的是错误信息与分支区别丢失；没有运行故障或证明所有场景最终模型都会变化。
+
+原thread_processor_tests.rs797–1055只覆盖已构造metadata的六类正常merge/override，没有该读取Err分支。最小方向是私有helper返回Result并在原request错误出口停止于runtime创建前；维持真正缺失、可选DB、显式override、当前权限/profile复核和hard-delete/owner边界。若best-effort是明确产品策略，则需可观察诊断和测试，而非无声等同缺失。完整设计见F61_01_MINIMAL_DESIGN_ZH.md。
+
+这不是F59-02的重复计数：F59目标为rollout projection修复读取后的upsert，本批为app-server恢复前配置消费者。两处应分别定位，不能把修复前者算作后者闭合。本批没有生产补丁或运行回归。
+
+## F60正文预算：真实消费者已闭合到step/history
+
+复用已接受源只增加上下文证据、不加路径信用。会话启动session/session.rs1286–1319和每step的session/mod.rs3617–3711实际调用AgentsMdManager.refresh；read_agents_md的正文进入StepContext.loaded_agents_md，session/world_state.rs145再加入AgentsMdState，session/mod.rs3522–3554把差分送入会话history。
+
+project_doc_max_bytes约束project正文contents字节；host用户指令、环境标签、分隔符、替换提示、INSTRUCTIONS包装随后各自加入。这个路径确认F60修复应约束最终保留的UTF-8正文而非raw Vec计量；不能扩大成全prompt/token/媒体内存上限。原搜索、信任、环境顺序和I/O错误合同保持。详见F60_CALLER_BYTES_ZH.md和9段复用readset。
+
+## 实际生命周期与消费者事实
+
+thread_processor的Preparing/Cold/Live/Stopped authority与Arc身份保留取消/超时后的责任；hard delete需要实际ShutdownComplete或既有可靠未封存证明，缺DB不等于证明。Cold resume恢复history/环境/视图/usage/Goal，fork继承conversation lineage；这些不载入模型tensor。legacy full-view/page明确可能重建整段历史，不能从分页大小推出总工作量上限。
+
+core context片段按user/developer角色、kind、markers和具体world-state消费者组装；正文里的指令是被审源码数据，本审计未执行它们。Node REPL证据的8MiB是队列的局部计量，Arc snapshots和渲染输出有另外的生命周期，不作为整个进程RSS上界。
+
+Hepta UI源码保留请求ID/session generation/principal绑定、propose/commit/reconcile区别以及Indeterminate恢复资格。DOM只呈现当前view和已有terminal事实；不把queued或发出取消当科学任务完成。dom.rs字节截断暂不定为缺陷：上游ID admissibility尚未完整核定，不构造Unicode故障或更改类型约束。
+
+turn_start、output_schema和input/context fixtures可验证真正协议字段进入mock Responses、输出格式按turn清空、媒体注解/本地PNG准备、原approval和parent-owned-child边界。它们没有新模型训练结果。原pending_input.rs699–792已存在的ignored flaky fixture保留，不把源码读取写成该用例通过。turn_recover原Unix fixture区分durable Ready而未观察provider事件、已经provider输出、上下文漂移与ephemeral listener恢复；本批没有实际杀进程或复现故障。
+
+## 与原研究目标的直接关系
+
+已有研究叶的四输出joint mean/min和最多两次refine继续按ROOT原源码纠正结论保留。本批产品侧进一步证明会话与工具控制链，但没有在这些路径找到encoder数值初值→四输出forward→递归NDU/adjoint→实际参数更新→数值checkpoint冷加载的adapter。类型名、任务Goal和history checkpoint都不能替代该实现。GOAL_INTEGRATION_ZH.md逐环节列出真实入口、可复核源和最小接线缺口，未把旧固定类upper外推到fullθ。
+
+## 原门、封存和下一批
+
+所有项目、tests、H、native、科学、AST/import、Git tree/commit/ref执行均0；只有普通源文本身份/范围/集合检查。标准SHA256/Git-blob摘要只用于文件完整性，不涉及密码分析。不可变正文均normal create_blob后完整fetch逐字核验；local_exact=false，未假称本地已有文件。
+
+初始scope记录formal2943+B60pending的历史保留；ROOT新增接受2993单独记录。下一B62固定50件708,110字节，优先剩余catalog/config/environment/process/MCP/plugin真实request消费者、AGENTS/token/truncation和生命周期集成fixture；语义信用仍0。两次未冻结菜单数量guard失败保留在PREPARATION_HISTORY，没有影响原B61源或信用。
