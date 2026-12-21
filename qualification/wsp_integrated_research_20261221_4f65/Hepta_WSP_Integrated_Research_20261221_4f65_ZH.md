@@ -2,18 +2,20 @@
 
 日期：2026-12-21；用户时区 America/New_York。本文区分设备观察、历史结果、此次新增执行和仍需完成的工作。各项结论只依赖已绑定的真实模型、数据及数值语义。
 
-当前接续状态：实际 checkpoint 审计、原 B49 Adam 对照、PRICE 联合界、Q147 占用与目标一致性、HIA 原生规划及合成失败恢复均已有终态。pocket4 的输入阻塞进一步定位到02:25 EST的执行服务恢复校验、工具网关超时和缺失 socket 链。一次共享Q147求解的负结果已推进为原实数合同的严格排除证明，并通过独立整数重建；正在检查允许额外安全回退的新动作集合。真正同目标B49对照已冻结可执行包，独立数学审查通过，执行控制链作最后修订。运行时七文件修复的两种配置共72项针对性测试、新二进制MCP完整回读均通过；新完整Rust矩阵已启动，旧失败与取消原件均保留。
+本版汇总时点：2026-12-21 05:04:43 EST（10:04:43 UTC）。正在执行的release与待独审的full196原生资格保留为未完成状态。
+
+当前接续状态：真实 checkpoint 审计、同目标 B49 直接编辑与真实 autograd/Adam 对照、PRICE 联合界、Q147 原域排除、全部六动作安全集及 HIA F64/dyadic128 盒投影均已完成实际执行和独立复核。B49 两臂都降低同一损失，但分别新增52和47个行为退化，均拒绝晋级。Q147新增422,406个精确优势，得到允许额外安全回退的完整动作集合；其共享权重可实现性仍在研究。pocket4已完成部署二进制与发布清单核对，并取得47,519条账本的稳定副本，恢复检查点后仅5条相关外汇事件。运行时七文件修复的72项针对性测试和新二进制MCP回读通过，完整all-features测试2,938项通过；两配置严格Clippy仍失败，其余完整矩阵继续核验。完整196维原生R4处于已审设计、实现准备阶段。
 
 ## 1. 主要判断
 
 Hepta 适合发展“代理提出可检验机制假设、解析程序生成受约束参数、HIA 执行、完整回读、全局价值决定是否保留”的 WSP 系统。最新公开研究已经提供新组合能力安装和程序跨检查点复用的正面证据；本次实际检查则发现了四个具体问题：
 
 - pocket4 多次观察只见训练守护进程，未发现实际训练 worker；01:53:47 EST内存资源准入已恢复，02:25 EST查明上游执行恢复校验失败、行情工具 socket 缺失，24/24输入 readiness 仍失败。
-- B49 固定 Adam1000 降低了平均 CE，但存储修复后只保留 1,481/2,288 个正确动作，修复 3 个、回退 789 个。
+- B49 的先前 CE 对照曾出现789个回退。随后完成的公平区间目标对照中，直接法修复3个、回退52个，Adam修复2个、回退47个；共同的平均损失下降仍未保住原保护行为。
 - PRICE 两层编辑受真实位置和预算限制；新条件必要界仍排除全部 31 个原错误行。
 - Q147的平均值改善掩盖了两个law合计227个不安全动作切换，以及原根不可达状态中的损失；已严格证明，在冻结表示、B49及原保护/预算内，恰好回退227点且保留其余e6动作的完整目标表无共享参数解。
 
-运行时已新增并真实执行完整 subject 的 MCP 回读；新增纯 HIA 最近 F32 盒投影也已编译成机器码，39 次实际调用及独立逐字审查通过。Q147 完整输入组的一致性预检通过。局部算子正确、参数几何可行和闭环 NDU 改善是不同验收项。
+运行时已真实执行完整 subject 的 MCP 回读。第一版纯 HIA 最近 F32 盒投影完成39次调用；后续F64中心与原dyadic128半径扩展另完成44次调用，保留独立证据，未将两版执行混计。局部算子正确、参数几何可行和闭环 NDU 改善是不同验收项。
 
 ![实际 B49 行为与 PRICE 联合必要界](Hepta_WSP_Key_Findings_20261221_4f65.svg)
 
@@ -23,7 +25,7 @@ Hepta 适合发展“代理提出可检验机制假设、解析程序生成受�
 
 观察到 116 个候选目录，最新完成候选来自 2026-11-04，仍为 `REQUIRES_INDEPENDENT_FUTURE_EVALUATION`。其历史 64 个 PRICE 更新和 80 个 ACT-only 更新不算本次新训练，也没有独立确认它已成为 live incumbent。这些是该窗口的状态，不能扩展成所有过去时段的训练历史。
 
-**收尾刷新：01:53:47 EST（06:53:47 UTC）**，trainer 的新 admission 已为 `admit_new_worker=true`、`reasons=[]`，full PSI avg60=0.0，可用内存约9.06 GiB。此刻内存门已恢复；仍只匹配到相同 trainer/evaluator/readiness 守护进程，三项服务 active/running，未匹配到实际训练 worker。最新 readiness 仍为24/24 `INPUT_UNAVAILABLE`，三个输入原因和 `latest_source_quote_ms=1793768352990` 保持；候选目录数仍116，所比较的目录名称和mtime未变。刷新没有重读权重或重新计算643 MB基座哈希。evaluator 的 admission 文件时间仍是旧值，不用于代表即时资源状态。
+**资源刷新：01:53:47 EST（06:53:47 UTC）**，trainer 的新 admission 已为 `admit_new_worker=true`、`reasons=[]`，full PSI avg60=0.0，可用内存约9.06 GiB。此刻内存门已恢复；仍只匹配到相同 trainer/evaluator/readiness 守护进程，三项服务 active/running，未匹配到实际训练 worker。最新 readiness 仍为24/24 `INPUT_UNAVAILABLE`，三个输入原因和 `latest_source_quote_ms=1793768352990` 保持；候选目录数仍116，所比较的目录名称和mtime未变。刷新没有重读权重或重新计算643 MB基座哈希。evaluator 的 admission 文件时间仍是旧值，不用于代表即时资源状态。
 
 ### 02:25 EST 的数据供给根因
 
@@ -31,7 +33,19 @@ Hepta 适合发展“代理提出可检验机制假设、解析程序生成受�
 
 02:25:08 EST的只读核对发现 `$XDG_RUNTIME_DIR/heptatrader/tools.sock` 缺失，feed与collector的运行目录均为 `/run/user/1000`。`execution.service` 在重启恢复检查处以6/NOTCONFIGURED退出，日志反复出现 `IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID`；随后 gateway 报 `TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT:connect failed` 并以7重启。短暂 active 是重启过程中的状态，不能作为端点健康证据。
 
-已经确认的链路为：执行恢复校验失败 → gateway 等待超时 → socket 缺失 → FAILURE-only采集 → 训练输入不可用。具体哪条财务事件触发校验，以及部署二进制与干净源码的完整绑定仍待确认；诊断完成不等于服务恢复。本轮没有新行情请求、socket调用、服务修改或训练启动。[供给链原件与逐项来源](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/04aa98801fa9d1977ff93042b608167d9a7ea111/qualification/wsp_laya_bound_20261221_4f65/supply_chain_0225_EST/Pocket4_Data_Supply_Root_Cause_20261221_0225_EST_ZH.md)。
+已经确认的链路为：执行恢复校验失败 → gateway 等待超时 → socket 缺失 → FAILURE-only采集 → 训练输入不可用。02:25阶段尚未核清具体恢复事件及实际二进制身份，后续只读进展如下；诊断完成不等于服务恢复。[02:25供给链原件与逐项来源](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/04aa98801fa9d1977ff93042b608167d9a7ea111/qualification/wsp_laya_bound_20261221_4f65/supply_chain_0225_EST/Pocket4_Data_Supply_Root_Cause_20261221_0225_EST_ZH.md)。
+
+### 04:04–04:32 EST 的实际发布包与完整账本核对
+
+04:04:05 EST读取当前部署文件，`hepta-ib-executiond`为5,832,328字节，SHA256 `b18eb6e57e421803442927c0f81312d13bf5c13423f50dfd3b38c753e29b3370`；实际字节数和摘要与发布清单一致。清单声明源码为`9682ccade08f936c1ffe48952e3036d06244a684`，profile为`ib-paper`。这建立了实际文件到发布清单的对应关系，尚不构成从干净源码独立重建出同一二进制的证明。build-info中的历史授权字段仅是构建元数据，不用于判断当前账户或服务权限。
+
+04:29:13 EST确认实际配置的状态目录和账本位置。04:32:25 EST执行一次受限只读扫描，稳定保留完整53,092,563字节、47,519条JSON记录的账本；读取前后inode、长度和mtime一致，完整SHA256为`1ca0aac88a70ba36cac799b2e6b91805f2a08ab2debc5cf0682a8048a04a2e80`。192字节的HFXR1恢复检查点校验和及内部余额关系通过，检查点SHA256为`d8cd76d6474bd318bbc30b7be80399fbb017f58cd8ec755bb9f942b17e57b447`。原操作员基线凭据未读取。
+
+全部账本中有12条事件晚于检查点，其中仅5条落入该版本的外汇恢复范围：订单意图、发送尝试、broker接受、已发送、`PreSubmitted`状态各一条。它们属于同一笔EUR/USD订单，实际事件时间为纽约2026-11-03 17:32:00–17:32:02；没有成交执行事件，也没有符合该恢复分支要求的零成交取消事件。其余7条是连接或数据农场状态通知。
+
+独立源码级复核现已完成：提交和接受的全部真实关联谓词通过；accepted记录的correlation为空在该分支允许，且accepted比sent早1毫秒，符合源码时间条件。唯一`PreSubmitted`不是合格取消终态，0执行事件无法填充`completedOrders`。因此最终`accepted && !completedOrders.contains(order) && !zeroFillCancellations.contains(order)`分支准确返回`IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID`，未到达恢复基线交换步骤。独立报告SHA256 `32b43485e39ab990216b67ea32608d7e6439b158aacc53747e176baa0c5ca5c5`，CPU0.002854889秒、wall0.002853106秒；只复核保存的5行及源码谓词，完整账本选择范围继承已固定的扫描与索引，没有重放生产程序。缺少历史终结证据不意味着可以推定今日真实成交为零、伪造取消或前移检查点。[所核对的历史恢复源码](https://github.com/TrillionniumFoundation/heptatrader/blob/9682ccade08f936c1ffe48952e3036d06244a684/HeptaTrade/execution/ib_paper_fx_cash_restart_catchup.cpp)。
+
+扫描CPU0.716750054秒、wall0.721158703秒；含打包的总CPU0.766679593秒、wall0.774698136秒，前者已包含在后者中。私有压缩包1,922,467字节、7成员，SHA256 `f563f04ee2887884d39a55279db00ba667d786e1f025e40de34c06319eb5af59`，传输后逐成员及解压后的完整账本摘要均已核对。上述观察没有发起报价、broker或socket请求，没有改变服务、财务检查点、模型或训练状态。
 
 | 对象 | 真实结构与大小 | SHA256 |
 |---|---|---|
@@ -111,14 +125,37 @@ q_i=\operatorname{clip}(\operatorname{RN32}(\theta_i),L_i,U_i).
 
 历史 Protected2271 已确认单状态允许区间均非空、2,271 个 H 原字均不同，随后仍得到共享 B49 的精确排除结果：固定 Q/H、原目标与 η=1/2 时，理想模型及指定 native 实现无法同时满足全部要求，甚至不需要加入 R4。该结论不自动覆盖全部 NumPy 执行域。[原共享排除与范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/521b5886a30f86fbc4421a8a25f7c7c1c526a285/qualification/wsp_current_checkpoint_study_20261218_6016/Hepta_B49_Eta_Box_Exclusion_Without_Radius_20261220_ZH.md)。
 
-为补齐比较公平性，正在准备两臂使用同一 H、同一原保存区间、同一 B49 盒与球、同一目标的实验：
+为补齐比较公平性，已完成两臂使用同一H、同一2,271条原保存区间、同一B49盒与完整196维R4、同一末点存储规则的真实对照。两臂均优化：
 
 \[
 J(b)=\frac1{2\cdot2271}\sum_i
 \bigl([\ell_i-h_i^Tb]_+^2+[h_i^Tb-u_i]_+^2\bigr).
 \]
 
-一臂为固定一次 Clarabel QP+SOC，另一臂为固定1,000步真实 CPU F64 Torch backward/Adam；末点采用相同存储规则、完整196维几何门和实际逐行 head 验证。这比较同目标下的近似误差、行为和成本，不能用旧CE数值替代，也不预设严格全保护晋级。当前已发布的是待审准备方案，实际可执行包、环境与独立功能审查另行完成，没有把准备工作计作新求解或训练。[同目标比较准备](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8db6e372c44e380b10d2916a60df301757f87371)。
+直接臂固定一次Clarabel QP+SOC，4,591个变量、9,232行约束，33次迭代返回数值`Solved`，未据此声明精确最优。训练臂固定1,000步真实CPU F64 Torch backward/Adam，学习率0.001、betas=(0.9,0.999)、eps=1e-8，无weight decay，foreach/fused均关闭。只比较各自最终点，不选最佳中间点、不重启或二次修复。两臂使用相同RN32与保守区间规则，实际均零裁剪；全部非B参数保持原字。完整196维R4均通过。
+
+| 指标 | 原BP4 | 直接QP+SOC | 真实autograd/Adam1000 |
+|---|---:|---:|---:|
+| 同一精确区间目标J | 4.0338247326e-5 | 6.1745825691e-6 | 8.0626802203e-6 |
+| 相对原点目标下降 | — | 84.69298% | 80.01232% |
+| 2,288状态正确数 | 2,267 | 2,218 | 2,222 |
+| 2,271保护状态正确数 | 2,267 | 2,216 | 2,221 |
+| 修复 / 新增退化 | — | 3 / 52 | 2 / 47 |
+| 保护失败数 | 4 | 55 | 50 |
+| 原SAME50正确数 | 46 | 36 | 36 |
+| 其余17状态正确数 | 0 | 2 | 1 |
+| 完整196维距离平方 | 0.01061321599 | 4.18510307499 | 1.00067776714 |
+| 质量门 | 原比较基线 | 拒绝 | 拒绝 |
+
+直接法的J比Adam低23.41774%，但实际正确动作少4个；两者都通过几何门，仍因行为保护失败被拒绝。平均平方违约目标可在状态之间重新分配损失，不能代替逐状态保护。这次结果补齐了同输入、同域、同目标的比较，也明确当前目标仍不够。两臂没有产生已获准晋级的新策略，17个外围状态和全部2,288状态均已曝光，不能标成OOS。
+
+![同一目标下降与行为保护的分离](Hepta_B49_Matched_Loss_And_Behavior_20261221_4f65.svg)
+
+实际工作合计：1次求解器调用、1,000次autograd backward与更新、1,001次训练代理目标forward、2,000次投影范数检查、98个RN32查询，以及三份参数共6,864次实际head计算。独立后验从原IEEE字重新完成6,813个目标行点积、333,837次整数乘积，并核对98个舍入结果和196个相邻值；没有重跑head、优化器或训练。
+
+直接臂完整子进程CPU1.985767秒、阶段wall2.086899065秒；其中数值及持久化阶段CPU1.474099973秒、wall1.527225625秒，求解器自报1.447489694秒。Adam臂完整子进程CPU8.832237秒、wall9.070756954秒；数值与trace阶段CPU3.270664183秒、wall3.429956312秒。共同验证子进程CPU2.000488秒。三个子进程合计CPU12.818492秒，加互不重叠的父进程CPU8.244961658秒，共21.063453658秒；从入口到终态wall22.311973750秒。独立后验CPU0.374732199秒、wall0.378554121秒另列。上述成本不含方法发现、安装、准备或编辑器推理，不构成通用等FLOP或等wall加速结论。
+
+唯一执行的结果、固定依赖、逐行原件和完整失败判定已保存并发布；协议SHA256为`0891d3c0c94882e7e0e81e2e6dca2b7057d20ae507f84ea759d4ea0627f732d2`，标量比较SHA256为`f07ba6c3242bc8d0109117e67b923dccf61099836a152e5fdee7cd7047395b5b`。[实际对照与独立后验](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/c1c6e7c7af9ef8d42796aff7fd420640620d586f)。
 
 ## 5. PRICE 两层联合可达性必要界
 
@@ -264,14 +301,52 @@ u 固定为保存的 upper 乘子正部减 lower 乘子正部。它只是任意�
 
 完整输入别名预检通过只排除了相同输入要求两个动作，没有保证共享 head 在保护与预算内可实现全部目标。本次闭合的是这张冻结修复表的可行性。去掉临时舍入守卫或继续同受限合同内训练，都不能实现它。
 
-下一问题可允许在 227 之外额外回退或选择其他双 law 安全动作，同时保持全部原旧保护。先核原精确 R3 q0 的参数域与组内安全动作交集，再明确新合同；不能先量化 q0 后仍称原点。新策略的 NDU 价值仍需独立评价，非负 R3 优势是充分条件，并非所有价值改善策略的必要条件。
+下一问题允许在227之外额外回退或选择其他双law安全动作，同时保持全部原旧保护。其动作集合、R3→e6线段结构及全部六动作优势已依次计算，详见下文；不能先量化原精确R3 q0后仍称原点。非负R3优势是该冻结有限图上的充分条件，并非所有价值改善策略的必要条件，新策略的共享权重可实现性及NDU质量仍需各自检验。
 
 本阶段固定 First-Passage/Reset、Call/Put、Belief 和 H48，未据此证明其中某个权重缺陷已被修复。结论针对共享 Q147、表示、目标与保护合同的联合边界。
 
 
 [原域证明、独立检查器与实际终态](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4bf760a66d7a6307f38744f016c3d6f38813aeed/qualification/wsp_e6_shared147_dual_bound_20261221)。
 
-原精确R3 q0已单独通过原参数域检查：最大坐标变化约0.0342141571、完整196维距离平方约0.01120338719。这个参数域结果没有计算旧行为门，也没有将q0舍入。下一阶段检查逐组双law安全动作集合及旧保护条件，允许227之外发生额外安全回退；不能把“q0在参数域”当成新策略已获质量准入。
+原精确R3 q0先前通过原参数域检查：最大坐标变化约0.0342141571、完整196维距离平方约0.01120338719；当时没有计算旧行为门，也没有将q0舍入。随后线段阶段补做的旧保护检验发现q0违反2条、e6违反0条，进一步说明参数域通过不能代替行为准入。
+
+### 允许额外回退的安全动作集合
+
+第一阶段仅使用已保存的R3/e6优势，完整覆盖177个世界的76,984个状态和48,139个输入组。组键保留完整H48原字、mask和终端语义，再与原`required_allowed`求交。各组安全集合非空；164个不安全组涉及227个必须改动状态。此外497个输入组、750个状态可在R3/e6之间安全选择。此阶段CPU1.531836144秒，没有重算优势、head、Actor或DP。[二元安全集实际结果](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9c864ec69550ced935146b4dbc547970b4f6a0df)。
+
+第二阶段精确分析`q(t)=(1-t)q_R3+t q_e6`。26,330个精确点积、1,390,522次非零整数乘积表明，保留原旧保护所允许的整条线段为：
+
+\[
+t\in\left[
+\frac{81666034880375028948201432038931719}{81666269406321555172625229256228103},1\right]
+\approx[0.9999971282397466,1].
+\]
+
+该段宽约2.8717602534e-6，下界唯一由原第9,266行支配。两端原盒及完整196维R4都通过，凸性保证这两项几何约束在线段上保持；旧保护几乎只留下e6附近极窄的一段。实际CPU6.693161346秒、独立复核CPU0.889724221秒，无新head/argmax、候选或模型执行。此结论关于理想精确实数线段，不能自动扩展为所有F32舍入后动作。[线段结构原件与范围](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/120d677c5724931d34f2f150530e23b05a1e075f)。
+
+### 全部六动作的精确优势与可选动作扩展
+
+第三阶段从已有354份双law保存值表，对211,203个尚未覆盖的合法动作分别在两种law下计算优势，共新增422,406个精确Fraction结果。continuation严格使用原支付语义：`sum(p*(V_R3(child)-fee))-V_R3(state)`；terminal使用原终端支付减去R3值，不增设折扣因子。所有166,956条边重新核对，有限DAG的tick为0..6，child索引严格向后。计算没有重新执行策略DP或模型。
+
+双law均满足非负优势的状态动作出现次数为31,259，落在18,436个状态；加上原保护和完整输入组交集后，涉及18,417个状态、12,530个组、21,026个组动作选项。48,139个组的最终安全动作数分布如下：
+
+| 每组允许动作数 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| 输入组数 | 35,420 | 5,774 | 5,544 | 943 | 458 | 0 |
+
+原164个坏组中，126组仍只有R3安全动作，36组允许2个安全动作，2组允许3个；因此38组存在额外安全选项。原227个坏状态中48个拥有R3/e6之外的第三个状态动作选择，但组内共享语义和旧保护仍会收紧可选范围。原两处强制旧保护组仍分别锁定动作5和2。六个动作是STOP、WAIT、READ、REPAIR、SUBMIT_0、SUBMIT_1，不能直接当作金融Call/Put。
+
+在同一有限DAG和每一种固定law下，若新策略在每个状态选择`A_R3(s,a)>=0`的动作，则从末端向前递推可得`V_new(s)>=V_R3(s)`。该充分条件不保证达到e6值，不证明这些动作能由一个共享Q147实现，也不覆盖改变分布后的NDU或真实交易表现。48,139个组安全集合均非空只证明逐组选择存在；固定147参数、原盒、完整196维R4、旧保护和存储语义仍需联合求解。
+
+完整执行workerCPU18.119742986秒；wait/reaped子进程CPU18.300670秒与父CPU0.171903251秒互不重叠，合计18.472573251秒，入口wall21.678462815秒，峰值184,488KiB。独立后验CPU2.022464596秒，检查392个输入/源pin、367个执行文件、422,406份保存结果的符号与48,139个组交集，没有重算这些优势。另一次已保存mask汇总CPU0.831065054秒单列。全阶段0新head、0argmax、0Actor、0策略DP、0求解器、0训练、0参数解码或候选。[完整六动作结果和独立后验](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/6fc89814dc109be1b20e26a47d86685c23364932)。
+
+### 完整安全集合对原保护线段的排除
+
+使用预先固定的16组顺序，唯一执行在第一组gid196、保存行64347（已曝光`exposed128_ood_34/state30`）即找到精确见证，余15组没有计算新Q形式。该组完整六动作安全集合只有动作1 WAIT；合法但不安全的动作4 SUBMIT_0在原保护闭区间两端均严格领先WAIT，分差分别约0.009543690268819767与0.00954372220142842。分差是t的仿射函数，因此整个闭区间上都严格为正，新安全集合在线段上没有实现点。
+
+这排除了原精确实数`q_R3→q_e6`线段同时满足冻结逐状态双law安全集合的可能性。它不排除整个Q147参数域，也未据此排除RN32舍入后离开理想线段的像、NumPy/native浮点argmax域或所有能改善根值的策略。下一步对真实舍入与原Fraction盒裁剪另立合同。
+
+实际仅1组、6个新精确Q线性形式、294个乘积、2次端点比较；父子互不重叠CPU合计2.457159966秒，入口wall2.500581816秒。独立后验另解码6个形式并计算294个整数乘积，CPU0.895864762秒、wall0.900271129秒；0head、0argmax、0Actor、0DP、0新增优势、0求解器、0训练或候选。协议SHA256 `7be59217577534e22dcc8c731f438dc834142d49c44e96504e67fec8cdc748cb`，结果SHA256 `bf38c2fac0cb7c3e60d83c929b95e38013decfcf7daa893ed5a75727c3e08367`，独审SHA256 `8cf80f2db40a5d18ffe3dc4276088d61be8339a466f74f0f65a7daf9c0962900`。[完整见证、原件及独立后验](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c89680138cb0cca4c643d706245666bb87e3e922/qualification/wsp_e6_segment_safe_witness_20261221)。
 
 ## 7. 六模块的代码级判断
 
@@ -308,9 +383,25 @@ u 固定为保存的 upper 乘子正部减 lower 乘子正部。它只是任意�
 
 这次资格覆盖有限 F32 父参数、有限 F64 查询、非负有限 F64 η、符号零、次正规数、精确端点和 ties-to-even；查询超出有限 F32 数值范围时明确拒绝。HIA 核没有借助宿主浮点舍入产生端点。编译器和编排仍使用 Python，完整 R4 仍由外部完整 196 维精确检查承担；它不是已部署的完整纯 HIA WSP 产品或盒与球交集最优求解器。[源码、协议及实际终态](https://github.com/TrillionniumFoundation/hepta-runtime/tree/258afbf8f6df0c2b2a073989154e1eec468e7f82/experiments/weight/hia_f32_box_project_20261221_v1)。
 
-目前 planner 单次最多 1,024 个坐标；既有 cohort 合同为 1–32 个唯一 tensor、合计最多 1,024 个精确元素编辑，HIA 写入后端固定为 F32。B49 与 Q147 的参数数目在这个规模内，但 Q147 的原中心和半径不满足此 planner 的输入合同，不能据规模适配声称其科学问题已原生覆盖。当前 Q147 使用精确宿主端点；原生接受 F64 中心和原 dyadic 半径需要另行扩展与验证。完整 Laya adapter 的 2,379 参数和文献中的十万级编辑也需要更大的事务合同。完整 subject 的 64 MiB 上限仍保留。[当前公开接口与限制](https://github.com/TrillionniumFoundation/hepta-runtime/blob/c6cefc305ee2255522d67ebf297d83c9c4f84e4f/src/mcp/server.rs)。
+该版planner单次最多1,024个坐标；既有cohort合同为1–32个唯一tensor、合计最多1,024个精确元素编辑，HIA写入后端固定为F32。B49与Q147的参数数目在这个规模内，但该第一版不能接收Q147的原F64中心与原半径。后续v2扩展已单独实现并验证，见下一节。完整Laya adapter的2,379参数和文献中的十万级编辑仍需更大的事务合同；完整subject的64MiB上限保持。[当前公开接口与限制](https://github.com/TrillionniumFoundation/hepta-runtime/blob/c6cefc305ee2255522d67ebf297d83c9c4f84e4f/src/mcp/server.rs)。
 
-原源码对应的 format、非 test build、MCP 功能路径和两种feature的all-target check已有通过记录。严格 Clippy 发现五项既有问题：余数式、两个大型 enum、复杂 tuple 返回类型及未使用的参考 receipt 方法。相关 gzip owner 有明确的原源码身份保留门，当前未修改预期哈希或增加宽泛 lint 豁免。
+### F64中心、dyadic128原半径与F32存储的原生v2
+
+新增独立导出`hia_f64_dyadic128_f32_box_project_v2`，接受有限F64中心和查询、规范的无符号128位分子`N/2^q`半径，`q`为0..1074；q>0时N必须奇数，零只采用q=0。它覆盖本次Q147原半径`112263146002103006206191890674319089359/2^128`，不声称覆盖全部任意F64半径。输入还须落入既定F32可存储范围。34个u64以`2^-1074`单位精确保留端点，通过有序F32格点求上下界，再将RN32查询裁到该闭区间；不使用普通浮点端点近似。
+
+最终协议在执行前发布于`31aeb8c4a8826baf1bd5274c11f197c7cc7e3c22`，SHA256为`508297ed83f7eb94967f10473b6cc2a6659b92a98aaac0caa0072f78a0ae7d4e`。新HIA共23个函数、2,296个SSA操作，使用固定compiler闭包汇编、发射和链接为100,736字节ELF，SHA256 `fcd3c164e66bd7ddeef2285dda172c2789ad6d5a0c61486bbe57e5d3c0a3447c`。
+
+唯一native执行44次：4个合法批次、1,360个坐标；33个结构/非有限拒绝例；7个无F32可行格点的空区间例。130,651个实际搜索步骤与独立预期逐字一致。结构拒绝完整保留哨兵；空区间status8拒绝，完成magic保持零，但允许已经开始的部分行或scratch变化。所有失败都不能消费输出。原件、输入、canary和277个源/工具/数据pin保持。44次调用的完整浮点环境字节前后一致，这是本次观察，不外推为所有环境的结论。
+
+1次assembler、1次顶层machine emission及1次wrapper重发射，共2次机器发射；1次linker身份查询、1次shared link、1次ELF load，132次FENV读取、44次恢复。wait4子树CPU1.450060秒与父CPU0.236860秒合计1.686920秒；fork到终态wall1.734400840秒，完整launcher wall1.901676748秒。独立后验CPU0.103681483秒、wall0.110691611秒，无native重跑。0模型、0训练、0Actor、0DP、0NDU评价、0候选参数编辑。
+
+首份待审协议因status8被上层误译、父进程结果解析不在保护分支而被阻止，未进入native。修订保留原22个内部数值函数与141个输入，另做49个纯控制检查；4次符号生成尝试及其失败成本完整保留，没有把首次失败覆盖成最终通过。最终541成员私包包含代码、工具闭包、首次阻止、修订、完整44次输出及独立后验，8,243,543字节，SHA256 `90342d9205f0d699f4a08c1dd46ddf9d4866f33289efce43546a283fed4736f2`。[v2实际执行、公开代码与复核](https://github.com/TrillionniumFoundation/hepta-runtime/commit/e0712bc5ac74761b9d85becd4e2ce6adc5ac36aa)。
+
+v2闭合了原F64/dyadic128盒到F32格点的规划步骤。原参考R与候选的完整196维R4仍需独立数学门。当前已完成新原生R4设计复核：全部392个有限F64原字解码为整数，66个u64保留完整平方和，阈值精确为`1<<2152`；32个有效例、44个native拒绝例及4个宿主绑定拒绝例的规格已写好，处于实现准备，尚未运行native。不能以盒投影通过替代原R4或行为质量。
+
+### Runtime修复与完整工程门
+
+原源码对应的format、非test build、MCP功能路径和两种feature的all-target check已有通过记录。严格Clippy发现五项既有问题：余数式、两个大型enum、复杂tuple返回类型及未使用的参考receipt方法。相关gzip owner有明确的原源码身份保留门。后续四文件兼容提案在保留核心八文件身份的条件下处理这些问题，具体lint范围与尚待验证的部分列于下文。
 
 第一次完整 nextest 在 2,936 项中运行了 1,316 项：1,314 通过，一项旧工具分类断言失败，一项被 SIGTERM 中断，1,620 未运行。另有 47 项原本跳过。逐路源码核查后，仅更新遗漏的owner工具分类测试。
 
@@ -320,7 +411,13 @@ u 固定为保存的 upper 乘子正部减 lower 乘子正部。它只是任意�
 
 补充MCP首次尝试因Cargo构建后的可变入口指向另一份二进制，在启动MCP前被SHA核验拒绝，0进程、0请求，失败保留。随后从`target/debug/deps`核定已构建的all-features二进制并复制为只读固定路径，SHA256 `84a727e0aaba7f75749e8241ecee43ccec3bec1d3e044b319ab288d3c70c92ec`。仅补做MCP：1进程、5工具请求（3完整读回、2拒绝）全部通过，正常EOF，原12输入及模型/清单保持原字节，0新patch/restore/model/训练。实测wall3.398799秒、子CPU1.085682秒；未据此声称全部worker派生数已直接测量。
 
-72项测试、旧补充失败、二进制保全和新MCP终态共63成员原件已逐字保全，私包SHA256 `852df185662d1211d0d716434ead4a8c21d2ceb2e7e8b697ba3f0e9bd4de2361`。相同1078文件源快照上的完整Rust矩阵另以新key执行，要求两种feature全目标check、严格Clippy、单线程且0重试的nextest，以及release bins/examples；它与针对性通过分开计数。既有五项Clippy仍如实保留，其他Python/平台发行检查另验。
+72项测试、旧补充失败、二进制保全和新MCP终态共63成员原始执行文件已逐字保全，原远端私包SHA256 `852df185662d1211d0d716434ead4a8c21d2ceb2e7e8b697ba3f0e9bd4de2361`。加入方案、源码与交付记录后的最终Library包为1,167,440字节、114成员，SHA256 `bbd12a64f8073800517840d0ab485cc21f3994c1bec9eed44721419dccc48a97`。两包层次和成员不同，不互相替代。
+
+相同1,078文件源快照的完整Rust矩阵以独立key执行，要求两种feature全目标check、严格Clippy、单线程且0重试的nextest，以及release bins/examples。已确认format、两种check通过，all-features nextest **2,938/2,938通过、47 skipped**；该测试步骤wall2,047.483946秒、CPU737.161945秒。no-default nextest也已**2,893/2,893通过、35 skipped**，步骤wall2,403.980112秒、CPU720.524054秒，完整日志摘要为`e2203956854009a1332940b4cbfb60ae6a3ce76f049f274a87a6b92a5532bc91`。两种Clippy均exit101，失败日志同为4,199字节，SHA256 `6171655cc5fce8beb3721eb12bcd2d8c6a0cf5987858427bb7182ac1a7a3723e`。最后release步骤已启动、尚未取得终态，不能称完整矩阵通过。
+
+后续四文件overlay已在独立目录格式化、核对原1,078文件与核心八文件未变。它以`is_multiple_of`替换等价余数判断、删除未用的仅测试receipt方法；在`Gate`项局部加`large_enum_variant` expectation，在最近未锁定的`weight_artifact`模块声明处加入`large_enum_variant/type_complexity` expectations。后者覆盖该模块子树，属于明示lint兼容处理，没有结构性消除大型enum或复杂类型问题。为核清实际覆盖范围，新矩阵另设`--force-warn` JSON审计，逐项核验完整源跨度，不能只按文件/警告代码去重；同时仍运行原两种严格`-D warnings`命令。未通过的新二进制不能继承旧72项或旧MCP的资格。
+
+四文件准备阶段只运行format，CPU5.258189秒、wall5.328402547秒，未编译或测试。最终待执行协议SHA256 `86a4107ff085d4dca276b8a30e1b3cb8af3d1adc2c975ecd124004ef0264988c`，driver SHA256 `5705d1465f6bfc573154485c63e548b144d87520ade7ce7525676bb11a6e8c9a`；独立静审通过，仍要求旧完整矩阵自然终态、完整8步原件及固定二进制身份后才能复用构建cache。其他Python及平台发行检查单列。
 
 ### 原生规划到质量拒绝和完整恢复的实际闭环
 
@@ -338,7 +435,7 @@ u 固定为保存的 upper 乘子正部减 lower 乘子正部。它只是任意�
 
 这里闭合的是合成对象的规划、存储、质量拒绝和恢复流程。原生 planner 优化给定连续候选的 F32 盒内最近点，连续候选生成与质量控制仍由宿主代理/程序承担；真实模型的 NDU 最优参数规划和前瞻质量提升继续单独验收。桥接成果已发布于 [e0f6b2ce](https://github.com/TrillionniumFoundation/hepta-runtime/commit/e0f6b2cedd505a9f10556e89d03a3ae2b811ccb2)。
 
-完整回读、路由测试修订、原生 planner 与桥接文件现已整合到 [c6cefc30](https://github.com/TrillionniumFoundation/hepta-runtime/commit/c6cefc305ee2255522d67ebf297d83c9c4f84e4f)。该三父提交保留两条组件线的原历史，逐个核验99个导入 blob；相对 `86607edd` 只增加101个实验/索引文件，生产和测试 Rust 源码均无新差异，没有重复原生、模型或训练执行。
+完整回读、路由测试修订、第一版planner与桥接文件先前整合到[c6cefc30](https://github.com/TrillionniumFoundation/hepta-runtime/commit/c6cefc305ee2255522d67ebf297d83c9c4f84e4f)，该三父提交逐个核验99个导入blob。随后七文件修复及针对性资格另行发布，再顺序加入v2冻结代码与实际证据。当前集成分支为[e0712bc5](https://github.com/TrillionniumFoundation/hepta-runtime/commit/e0712bc5ac74761b9d85becd4e2ce6adc5ac36aa)。最新v2提交只增加实验/证据文件，不改变旧完整Rust矩阵的1,078文件输入；四文件lint overlay尚未并入该已发布身份。
 
 ## 9. 如何形成可解释、节省计算的参数程序
 
@@ -367,21 +464,22 @@ u 固定为保存的 upper 乘子正部减 lower 乘子正部。它只是任意�
 
 ## 10. 资源、成本与剩余工作
 
-纽约时间 00:22，通过 HeptaRuntime 实际检查了六个 T4 资源候选，零 ready：三个 Kaggle 路径为 HTTP_ERROR，三个 Colab 为 AUTH_KEYRING_LOCKED。没有提交云训练或修改凭据；轻量精确计算和构建使用当时可用的 CPU。资源状态绑定该观察时刻，不当作永久不可用判断。
+纽约时间00:22，通过HeptaRuntime实际检查六个T4资源候选，零ready：三个Kaggle路径为HTTP_ERROR，三个Colab为AUTH_KEYRING_LOCKED。05:00:20 EST再次通过同一主机已安装的`hepta-compute evaluate`刷新：两个Colab T4候选已经authenticated/ready，另一个Colab已认证但存在需显式绑定的已有runtime；三个Kaggle仍为HTTP_ERROR。此次evaluate耗时18.308秒，wrapper wall18.439514秒，0分配、0训练、0凭据修改。ready表示当次可计划资格，实际分配和设备可用性仍须另核。后续需要GPU的实质模型实验优先使用可用Colab，现有冻结CPU实验不迁移或重复。资源状态按观察时刻保存。
 
 科学 worker、wrapper、构建、传输和编辑器推理是不同成本。报告保留各自实测口径，不重复相加，也不把并行任务 wall 相加写成连续工作时长。短暂本地离线只中断发布，恢复后按原件与远端身份接续，未重复旧科学 key。
 
 | 实质缺口 | 现有边界 | 闭合要求 |
 |---|---|---|
-| pocket4 新鲜输入 | 资源准入恢复；执行恢复校验失败→gateway超时→socket缺失，24/24输入不可用 | 核清实际恢复事件和部署源码，恢复数据供给，再按原跨度、新鲜度及覆盖要求准入 |
+| pocket4 新鲜输入 | 资源准入恢复，24/24输入仍不可用；实际二进制与清单一致，独审确认已接受订单缺少终结证据的拒绝分支 | 取得可信的订单终结证据并按原恢复规则处理，再重验供给与输入 |
 | 独立未来质量 | 32 行、2,288 状态、177 世界均已曝光 | 封存新时间窗口/支持，冻结候选后独立评价 |
 | PRICE 表示与编辑域 | 前四行及紧预算的条件必要界 | 明确改表示、位置或预算的新合同，保留公平对照 |
-| Q147 共享参数可实现性 | 原完整227回退目标在原实数域严格无解，独立整数重建通过 | 允许额外安全回退的双law动作集合；保持旧保护和原预算 |
+| Q147 共享参数可实现性 | 原固定227回退表严格无解；完整六动作安全集也无原精确实数保护线段实现点 | 核RN32像；研究线段之外、原预算及保护内的共享参数与析取动作选择 |
 | 全族数值保证 | merged F32、unmerged BA 与 kernel 误差已分清 | 限定实际因子与算术合同，验证 capture 和 native 误差 |
 | 全模型 owner 与大范围编辑 | 评估上限 64 MiB；单 cohort 最多32 tensor/1024元素 | 有界完整身份、loader 验证及更大事务合同，覆盖643 MB基座和更多编辑位置 |
 | 全局 NDU | 有局部和固定图结果 | 完整行为上下文、费用、风险、闭环价值及泛化 |
-| 同目标编辑/训练比较 | 原CE对照不与直接法同目标；新固定区间目标方案已准备 | 完成真实autograd与直接QP的同输入、同域、同末点规则比较 |
-| 当前接续工程 | 七文件修复72项针对性测试及新二进制5请求回读通过；新完整矩阵运行中 | 完成全矩阵，处理剩余Clippy与身份兼容，补发行验证 |
+| 同目标编辑/训练比较 | 同输入/同域/同区间目标已完成；直接法3修复/52退化，Adam2修复/47退化，均拒绝 | 将逐状态保护和全局价值纳入下一候选合同，不能用更低平均J替代保护 |
+| 原生完整预算 | F64/dyadic128盒投影44调用通过；full196原参考R4设计已审，尚无native终态 | 完成全196精确整数实现与独立功能资格，再接同一来源的owner/质量门 |
+| 当前接续工程 | 七文件修复72项针对性及MCP通过；完整all-features2,938项通过，两Clippy仍失败 | 保全原矩阵终态，执行四文件修订后的全门和显式lint覆盖审计，补发行验证 |
 
 本次没有将失败候选晋级，也没有改变 live 模型、数据健康门或效用定义。现有成果尚不是纯 HIA、全模型、跨设备、自主质量改进均闭合的完整产品。
 
@@ -390,11 +488,12 @@ u 固定为保存的 upper 乘子正部减 lower 乘子正部。它只是任意�
 | 内容 | 分支及确切提交 |
 |---|---|
 | B49、F32 修复、文献 | `hepta-private-ci/research/wsp-b49-adam-f32box-20261221-4f65` — `3f1c46d8bdb0e2fee59143994ad148b1f6065c53` |
-| pocket4、联合界、状态与供给链根因 | `hepta-private-ci/research/wsp-laya-bound-20261221-4f65` — `04aa98801fa9d1977ff93042b608167d9a7ea111` |
-| Q147 占用、完整输入、共享求解及原域严格排除 | `hepta-private-ci/research/wsp-e6-occupancy-20261221-4f65` — `4bf760a66d7a6307f38744f016c3d6f38813aeed` |
-| 同目标B49对照准备 | `hepta-private-ci/research/wsp-b49-matched-plan-20261221-4f65` — `8db6e372c44e380b10d2916a60df301757f87371` |
-| 完整 subject、原生planner/桥接与七文件修复 | `hepta-runtime/research/wsp-integration-20261221-4f65` — `482d393f9ff737e76080cdcb25a6629f0852a3ce` |
+| pocket4、联合界、完整账本与恢复拒绝分支 | `hepta-private-ci/research/wsp-laya-bound-20261221-4f65` — `50c110da240ea904d1694ab5a00b96d1115b8c99` |
+| Q147占用、原域排除、完整六动作集与保护线段见证 | `hepta-private-ci/research/wsp-e6-occupancy-20261221-4f65` — `c89680138cb0cca4c643d706245666bb87e3e922` |
+| 同目标B49直接法与真实autograd实际对照 | `hepta-private-ci/research/wsp-b49-matched-ready-20261221-4f65` — `c1c6e7c7af9ef8d42796aff7fd420640620d586f` |
+| 完整subject、两版planner、合成桥接与七文件修复 | `hepta-runtime/research/wsp-integration-20261221-4f65` — `e0712bc5ac74761b9d85becd4e2ce6adc5ac36aa` |
+| F64/dyadic128中心与半径的原生F32盒规划器v2 | `hepta-runtime/research/wsp-hia-dyadic128-20261221-4f65` — `e0712bc5ac74761b9d85becd4e2ce6adc5ac36aa` |
 | 纯 HIA F32 盒规划器 | `hepta-runtime/research/wsp-hia-f32box-20261221-4f65` — `258afbf8f6df0c2b2a073989154e1eec468e7f82` |
 | 原生规划、质量拒绝与恢复的合成闭环 | `hepta-runtime/research/wsp-f32box-owner-bridge-20261221-4f65` — `e0f6b2cedd505a9f10556e89d03a3ae2b811ccb2` |
 
-独立报告、真实原件包和可导出 PNG/SVG 图已经保存。公开代码包含方法、冻结协议、哈希和汇总；实际权重、隐藏向量及逐状态私有材料保留在对应私包。本次接续原生规划器、验证矩阵和目标一致性结果的最终身份将在交付清单中补齐。
+独立报告、真实原件包、成本账本和可导出PNG/SVG图已保存。公开代码包含方法、冻结协议、哈希和汇总；实际权重、隐藏向量、逐状态私有材料及财务账本保留在对应私包。各分支提交均指向已完成的确切内容；后续矩阵、full196原生实现与新安全集合可实现性研究继续按独立阶段记账。本报告记录实际进展，不将运行中的步骤、准备方案或短时计算计作原目标全部闭合，也不将并行wall相加作为持续工作时长。
