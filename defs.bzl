@@ -340,6 +340,7 @@ def codex_rust_crate(
         cargo_build_script(
             name = name + "-build-script",
             srcs = ["build.rs"],
+            crate_features = crate_features,
             aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS, build = True),
             deps = all_crate_deps(build = True),
             data = build_script_data,
@@ -454,6 +455,7 @@ def codex_rust_crate(
         rust_binary(
             name = binary,
             crate_name = binary.replace("-", "_"),
+            crate_features = crate_features,
             crate_root = main,
             aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS),
             deps = all_crate_deps() + maybe_deps + deps_extra,
