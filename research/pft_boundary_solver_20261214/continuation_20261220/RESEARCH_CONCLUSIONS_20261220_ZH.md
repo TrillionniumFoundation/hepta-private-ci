@@ -146,3 +146,9 @@ HeptaTorch已有部分F64 tensor/reverse-AD路径，不能说全部能力不存�
 ## 控制边界桥接的明确解
 
 新增的[控制边界桥接](path_probability_floor/CONTROL_BOUNDARY_BRIDGE_ZH.md)给出任意控制时长𝒯>0的静态终点与动态最小能量等价、线性终端乘子的显式解、完整轨迹概率约束下的终端伴随条件，并明确非线性约束资格及σ=0适用范围。[独立数学审查](path_probability_floor/CONTROL_BOUNDARY_BRIDGE_INDEPENDENT_REVIEW.json)核对了8组结论；这是推导结果，没有新增模型实验。
+
+## 共享目标兼容性与非线性延拓
+
+实际读回确认case01/02/03的prompt逐元素相同，三个含EOS目标互斥。同一条件分布的三项概率总和≤1，三项各.95不能直接累计到一个未条件化模型。各例独立编辑并恢复仍然有效，但不证明共同训练兼容；多Cell协议需要明确条件、任务语义与联合可达性。见[目标兼容性与6成员读回](path_probability_floor/SAME_PROMPT_COMPATIBILITY_ZH.md)。
+
+[非线性延拓](path_probability_floor/NONLINEAR_BOUNDARY_CONTINUATION_ZH.md)给出满行秩、Lipschitz和小初始残差条件下的局部求根，分别约束相对线性残差与步长，并量化过期Jacobian误差。固定四参数问题的精确、近似线性、扰动导数变体分别2、9、6步达到预设残差门；反例证明最小步长不保证全局最小终点能量。没有LLM调用或HIA实验，保留局部范围和导数成本说明。
