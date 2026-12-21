@@ -24,6 +24,7 @@ use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::path::PathBuf;
 use std::str::FromStr;
+use std::sync::Arc;
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
@@ -57,6 +58,10 @@ use crate::validate_registry_head_witness;
 use crate::write_candidate_payload_beneath;
 use crate::write_registry_head_witness_beneath;
 use crate::write_registry_snapshot_beneath;
+
+#[path = "owner_retained_fence.rs"]
+mod retained_fence;
+pub(crate) use retained_fence::RetainedArtifactOwnerFence;
 
 #[cfg(target_os = "linux")]
 #[path = "owner_read_channel.rs"]
@@ -453,7 +458,7 @@ impl ArtifactOwnerVerifierV1 {
 /// generation requires constructing a new host.
 pub struct LearningArtifactOwnerHost {
     root: PathBuf,
-    writer_fence: File,
+    writer_fence: Arc<RetainedArtifactOwnerFence>,
     observation_fence: owner_observation::CurrentObservationFenceV1,
     #[cfg(test)]
     pub(crate) acknowledgement_sync_fault: std::sync::atomic::AtomicBool,
@@ -475,12 +480,6 @@ impl fmt::Debug for LearningArtifactOwnerHost {
             .field("trust_digest", &self.verifier.trust_digest())
             .field("producer_id", &self.verified_lease.producer_id)
             .finish()
-    }
-}
-
-impl Drop for LearningArtifactOwnerHost {
-    fn drop(&mut self) {
-        let _ = self.writer_fence.unlock();
     }
 }
 
@@ -567,7 +566,7 @@ impl LearningArtifactOwnerHost {
             owner_observation::CurrentObservationFenceV1::create_for_writer(&root)?;
         Ok(Self {
             root,
-            writer_fence,
+            writer_fence: Arc::new(RetainedArtifactOwnerFence { file: writer_fence }),
             observation_fence,
             #[cfg(test)]
             acknowledgement_sync_fault: std::sync::atomic::AtomicBool::new(/*v*/ false),
@@ -601,7 +600,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<VerifiedArtifactWriterLeaseV1, ArtifactOwnerHostError> {
         verify_owner_file(
-            &self.writer_fence,
+            &self.writer_fence.file,
             &self.root.join("writer").join("owner.lock"),
         )?;
         self.verifier.verify_writer_lease(&self.lease, now)

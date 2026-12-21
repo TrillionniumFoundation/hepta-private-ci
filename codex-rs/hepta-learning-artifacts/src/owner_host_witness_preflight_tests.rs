@@ -123,7 +123,7 @@ fn stored_writer_fence(path: &Path, owner: &LearningArtifactOwnerHost) -> Vec<u8
     let named = File::open(path).fixture("open named writer fence for identity");
     #[cfg(windows)]
     assert!(
-        codex_utils_path::same_file_handles(&owner.writer_fence, &named)
+        codex_utils_path::same_file_handles(&owner.writer_fence.file, &named)
             .fixture("compare writer fence identity")
     );
     #[cfg(unix)]
@@ -133,11 +133,12 @@ fn stored_writer_fence(path: &Path, owner: &LearningArtifactOwnerHost) -> Vec<u8
         let named = named.metadata().fixture("named writer fence metadata");
         let held = owner
             .writer_fence
+            .file
             .metadata()
             .fixture("held writer fence metadata");
         assert_eq!((named.dev(), named.ino()), (held.dev(), held.ino()));
     }
-    let mut held = &owner.writer_fence;
+    let mut held = &owner.writer_fence.file;
     let position = held.stream_position().fixture("writer fence cursor");
     held.rewind().fixture("rewind writer fence");
     let mut bytes = Vec::new();

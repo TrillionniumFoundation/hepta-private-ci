@@ -40,6 +40,22 @@ use crate::owner_host::PublicationPayloadV1;
 use crate::validate_registry_head_witness;
 use crate::verify_artifact_admission_v3;
 
+#[path = "owner_request_journal.rs"]
+mod request_journal;
+#[path = "owner_request_journal_codec.rs"]
+mod request_journal_codec;
+pub use request_journal::OwnerRequestDispositionV1;
+pub use request_journal::OwnerRequestIdentityV1;
+pub use request_journal::OwnerRequestJournalV1;
+pub use request_journal::OwnerRequestOutcomeV1;
+
+#[path = "owner_request_store.rs"]
+mod request_store;
+pub use request_store::FsOwnerDurableStoreV1;
+pub use request_store::OwnerDurableStoreV1;
+pub use request_store::OwnerJournalBindingV1;
+pub use request_store::OwnerJournalError;
+
 #[cfg(target_os = "linux")]
 #[path = "owner_service_read_channel.rs"]
 mod read_channel;
@@ -1169,3 +1185,15 @@ mod original_publication_tests;
 #[cfg(test)]
 #[path = "owner_service_observation_tests.rs"]
 mod observation_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_request_store_tests.rs"]
+mod request_store_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_request_prepared_tests.rs"]
+mod request_prepared_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_request_terminal_tests.rs"]
+mod request_terminal_tests;

@@ -90,8 +90,11 @@ impl LearningArtifactOwnerHost {
             Err(error) => return Err(error.into()),
             Ok(_) => {}
         }
-        verify_owner_file(&self.writer_fence, &self.root.join("writer/owner.lock"))?;
-        let owner_uid = self.writer_fence.metadata()?.uid();
+        verify_owner_file(
+            &self.writer_fence.file,
+            &self.root.join("writer/owner.lock"),
+        )?;
+        let owner_uid = self.writer_fence.file.metadata()?.uid();
         let parent = path.parent().ok_or(ArtifactOwnerHostError::PathBoundary)?;
         let directory = fs::symlink_metadata(parent)?;
         if !directory.is_dir() || directory.uid() != owner_uid || directory.mode() & 0o022 != 0 {
