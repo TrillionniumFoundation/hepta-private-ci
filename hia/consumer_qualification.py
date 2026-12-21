@@ -398,6 +398,24 @@ def formal_report(run, repo, path, name, key, rustc, lock, positive_report):
                   "formal evidence changed during this run")
         entries[str(path)] = row
         return row
+    if name == "native-source-layout-abi":
+        value = json.loads(path.read_bytes())
+        C.require(value.get("schema") == "codex.hia.native-source-layout-abi.v1" and value.get("passed") is True
+                  and value.get("native_calls") == value.get("case_count") == len(value.get("cases", [])) == 563
+                  and value.get("inputs_unchanged") is True and value.get("original_limits_preserved") is True,
+                  "source layout original full ABI population differs")
+        labels = [row["label"] for row in value["cases"]]
+        C.require(len(set(labels)) == 563 and hashlib.sha256(json.dumps(labels, separators=(",", ":")).encode()).hexdigest()
+                  == "e7b88015e65a59b7ea530e356da45b6aaee6ae624f1d8f33834b488f1bc284b3",
+                  "source layout original case identities differ")
+        record(path)
+        work = path.parent / (path.stem + "-work")
+        C.require(work.is_dir() and not work.is_symlink(), "source layout actual observer evidence is missing")
+        for artifact in sorted(work.rglob("*")):
+            C.require(not artifact.is_symlink(), "source layout observer evidence symlink")
+            if artifact.is_file():
+                record(artifact)
+        return positive_report(path, key)
     if name == "objective-timestamp-receipt":
         return p3_raw_result(path, "build", repo, native, rustc, lock, record)
     if name == "objective_timestamp-abi":

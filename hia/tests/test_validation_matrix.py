@@ -31,7 +31,8 @@ class MatrixTests(unittest.TestCase):
                          "hia/validation_matrix.py", "hia/consumer_manifest.py",
                          "codex-rs/Cargo.lock", "codex-rs/rust-toolchain.toml",
                          "hia/native_elf_naming.selection.json", "hia/native_archive.selection.json",
-                         "hia/native_source_preparation.py", "hia/native_elf_shared.selection.json"):
+                         "hia/native_source_preparation.py", "hia/native_elf_shared.selection.json",
+                         "hia/native_source_layout.selection.json"):
             path = self.repo / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("fixture\n")
@@ -629,11 +630,13 @@ class MatrixTests(unittest.TestCase):
         self.assertIn("--native-archive source/hia/native_archive.selection.json", source)
         self.assertIn("--native-elf-naming source/hia/native_elf_naming.selection.json", source)
         self.assertIn("--native-elf-shared source/hia/native_elf_shared.selection.json", source)
+        self.assertIn("--native-source-layout source/hia/native_source_layout.selection.json", source)
         aggregate = source.split("  native:\n", 1)[1]
         self.assertIn("--native-source-producer", aggregate)
         self.assertIn("--native-archive", aggregate)
         self.assertIn("--native-elf-naming", aggregate)
         self.assertIn("--native-elf-shared", aggregate)
+        self.assertIn("--native-source-layout", aggregate)
         self.assertIn('--job-result "$MATRIX_RESULT"', aggregate)
         self.assertIn('MATRIX_RESULT: "${{ needs.consumers.result }}"', aggregate)
         self.assertNotIn("/home/alex/", source)
@@ -756,6 +759,60 @@ class MatrixTests(unittest.TestCase):
             summary = json.loads((output / "summary.json").read_text())
             self.assertEqual(summary["plan"]["reports"]["native-elf-shared-budget"], "native_calls")
             self.assertEqual(summary["native_elf_shared_selection"]["sha256"], matrix.digest(selection))
+
+
+
+    def test_source_layout_adds_abi_gate_and_preserves_every_existing_stage(self):
+        for mode in ("all", *matrix.MODES):
+            before = matrix.plan(self.data, mode, True, native_elf_naming=True)
+            after = matrix.plan(self.data, mode, True, native_elf_naming=True, native_source_layout=True)
+            self.assertEqual(set(after["stages"]) - set(before["stages"]), {"native-source-layout-abi"})
+            self.assertEqual(after["junit"], before["junit"])
+            self.assertEqual(after["reports"]["native-source-layout-abi"], "native_calls")
+            self.assertFalse(before["native_source_layout"])
+        for value in (1, "true", True):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                matrix.plan(self.data, "all", True, native_source_layout=value)
+
+    def test_source_layout_requires_dependencies_before_any_run(self):
+        selection = self.repo / "hia/native_source_layout.selection.json"
+        for extra in ({}, {"native_source_producer": selection}, {"native_elf_naming": selection}):
+            with self.subTest(extra=extra), patch.object(validate, "Run") as run, self.assertRaises(ValueError):
+                validate.validate(self.repo, self.root / "unused", None, None,
+                                  native_source_layout=selection, **extra)
+            run.assert_not_called()
+
+    def test_source_layout_routes_builder_and_original_gate_in_every_mode(self):
+        for mode in ("all", *matrix.MODES):
+            output = self.root / ("layout-route-" + mode)
+            output.mkdir()
+            commands = {}
+            def stage(run, name, command=None, **options):
+                commands[name] = command
+                result = {"temporary-directory": {"path": str(self.root)}, "manifest": self.data,
+                          "rustc": {"path": sys.executable},
+                          "nextest-configuration": {"sha256": "fixture"}}.get(name, {})
+                item = {"name": name, "status": "passed", "result": result}
+                run.summary["stages"].append(item)
+                return item
+            selection = self.repo / "hia/native_source_layout.selection.json"
+            naming = self.repo / "hia/native_elf_naming.selection.json"
+            producer = self.repo / "hia/native_archive.selection.json"
+            with patch.object(validate.Run, "stage", stage), \
+                 patch.object(validate, "prepare_runtime_support", return_value=None), \
+                 patch.object(validate, "owner_tests"):
+                self.assertEqual(validate.validate(self.repo, output, self.root / "compiler", None,
+                    consumer_mode=mode, native_source_producer=producer, native_elf_naming=naming,
+                    native_source_layout=selection), 0)
+            builder = commands["native-build"]
+            self.assertEqual(builder[builder.index("--native-source-layout") + 1], selection)
+            self.assertEqual(builder[builder.index("--native-source-producer") + 1], producer)
+            self.assertEqual(builder[builder.index("--native-elf-naming") + 1], naming)
+            self.assertEqual(commands["native-source-layout-abi"][1].name, "test_native_source_layout_abi.py")
+            summary = json.loads((output / "summary.json").read_text())
+            self.assertTrue(summary["plan"]["native_source_layout"])
+            self.assertEqual(summary["native_source_layout_selection"]["sha256"], matrix.digest(selection))
+            self.assertEqual(summary["external_configuration_hashes"][str(selection)], matrix.digest(selection))
 
 
 class CoreWorkspaceMatrixRouteTests(unittest.TestCase):
@@ -912,6 +969,67 @@ class CoreOrdinaryCustodyTests(unittest.TestCase):
                     self.assertEqual(plan["stages"].count(label + "-compiled-custody"), 1)
                     for suffix in (*matrix.core_support.STAGE_SUFFIXES, *matrix.CORE_RUNTIME_SUFFIXES):
                         self.assertIn(label + suffix, plan["stages"])
+
+
+
+class SourceLayoutAdmissionTests(unittest.TestCase):
+    """File-based admission fixtures; these never claim native execution."""
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.repo, self.run = self.root / "repo", self.root / "run"
+        for name in (self.repo / "hia", self.run / "native/native-producer", self.run / "reports"):
+            name.mkdir(parents=True)
+        self.selection = self.repo / "hia/native_source_layout.selection.json"
+        self.selection.write_text(json.dumps({"kernel_image_sha256": "a" * 64}))
+        self.producer = self.run / "native/native-producer/producer-receipt.json"
+        self.build = self.run / "native/build.json"
+        self.report = self.run / "reports/native-source-layout-abi.json"
+
+    def positive(self):
+        self.producer.write_text(json.dumps({"schema": "codex.hia.native-source-producer.v6"}))
+        self.build.write_text(json.dumps({"status": "built", "source_package_framing": matrix.layout.MODE,
+            "native_producer_receipt_sha256": matrix.digest(self.producer)}))
+        value = {"schema": "codex.hia.native-source-layout-abi.v1", "passed": True, "skipped": 0,
+                 "native_calls": 563, "case_count": 563, "inputs_unchanged": True,
+                 "original_limits_preserved": True, "product_qualified": False, "production_selected": False,
+                 "build_report_sha256": matrix.digest(self.build),
+                 "selection_sha256": matrix.digest(self.selection), "library_sha256": "a" * 64}
+        self.report.write_text(json.dumps(value))
+        return value, {"native_source_layout_selection": {"path": str(self.selection),
+                       "sha256": matrix.digest(self.selection)}}
+
+    def test_selection_build_and_full_count_bindings_are_required(self):
+        value, summary = self.positive()
+        matrix.admit_source_layout(self.repo, self.run, summary, True)
+        for key, bad in (("native_calls", 562), ("case_count", 562), ("skipped", 1), ("passed", False),
+                         ("inputs_unchanged", False), ("original_limits_preserved", False),
+                         ("product_qualified", True), ("production_selected", True),
+                         ("build_report_sha256", "0" * 64), ("selection_sha256", "0" * 64),
+                         ("library_sha256", "0" * 64)):
+            value, summary = self.positive()
+            value[key] = bad
+            self.report.write_text(json.dumps(value))
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                matrix.admit_source_layout(self.repo, self.run, summary, True)
+
+    def test_unselected_missing_and_rehashed_legacy_claims_are_rejected(self):
+        value, summary = self.positive()
+        with self.assertRaises(ValueError):
+            matrix.admit_source_layout(self.repo, self.run, summary, False)
+        with self.assertRaises(ValueError):
+            matrix.admit_source_layout(self.repo, self.run, {}, False)
+        with self.assertRaises(ValueError):
+            matrix.admit_source_layout(self.repo, self.run, {}, True)
+        self.producer.write_text(json.dumps({"schema": "codex.hia.native-source-producer.v5"}))
+        build = json.loads(self.build.read_bytes())
+        build["native_producer_receipt_sha256"] = matrix.digest(self.producer)
+        self.build.write_text(json.dumps(build))
+        value["build_report_sha256"] = matrix.digest(self.build)
+        self.report.write_text(json.dumps(value))
+        with self.assertRaises(ValueError):
+            matrix.admit_source_layout(self.repo, self.run, summary, True)
 
 
 if __name__ == "__main__":

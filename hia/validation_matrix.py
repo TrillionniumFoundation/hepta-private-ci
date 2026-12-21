@@ -17,6 +17,7 @@ import agentd_test_support
 import crash_fixture_policy as fixtures
 import exec_server_version_support as exec_support
 import native_elf_shared_backend as shared
+import native_source_layout_backend as layout
 
 MODES = ("default", "native")
 CORE_RUNTIME_SUFFIXES = ("-runtime-source-copy", "-runtime-binaries-metadata",
@@ -52,11 +53,14 @@ def identity(repo, data, source):
 
 
 def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=False,
-         native_source_preparation=False, native_elf_shared=False, complete_consumers=False):
+         native_source_preparation=False, native_elf_shared=False, complete_consumers=False,
+         native_source_layout=False):
     """Generate every applicable stage from current consumers and their existing policies."""
     require(type(native_elf_naming) is bool, "ELF naming selection must be explicit")
     require(type(native_elf_shared) is bool, "ELF shared selection must be explicit")
     require(type(native_source_preparation) is bool, "source preparation selection must be explicit")
+    require(type(native_source_layout) is bool and (not native_source_layout or native_elf_naming),
+            "source layout selection requires explicit ELF naming")
     modes = consumer_modes(mode)
     require(type(complete_consumers) is bool, "complete consumer selection must be explicit")
     names = ["temporary-directory", "source", "manifest", "input-identity", "dispatch-original",
@@ -77,6 +81,8 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         reports["native-elf-remainders-budget"] = "checks"
     if native_elf_shared:
         reports["native-elf-shared-budget"] = "native_calls"
+    if native_source_layout:
+        reports["native-source-layout-abi"] = "native_calls"
     if "fd_transfer" in data["platform_components"]:
         reports["fd-build-receipt"] = "checks"
     for module in (*BASE_ABI, *data["domain_abi_modules"]):
@@ -184,7 +190,8 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
             "consumer_modes": list(modes), "compiler_prepared": compiler_prepared,
             "native_archive": native_archive, "native_elf_naming": native_elf_naming,
             "native_source_preparation": native_source_preparation,
-            "native_elf_shared": native_elf_shared, "owner_packages": packages,
+            "native_elf_shared": native_elf_shared, "native_source_layout": native_source_layout,
+            "owner_packages": packages,
             "complete_consumer_gate_enabled": complete_consumers,
             "stages": sorted(names), "junit": cases, "reports": reports}
 
@@ -357,9 +364,42 @@ def check_evidence(repo, root, summary):
         require(result[key] == recorded[key], "ABI report count differs: " + name)
 
 
+
+def admit_source_layout(repo, root, summary, selected):
+    """Bind the selected matrix lane to its actual build and full ABI population."""
+    require(type(selected) is bool, "explicit matrix source layout selection required")
+    build_path = root / "native/build.json"
+    build = json.loads(build_path.read_bytes())
+    if not selected:
+        require("native_source_layout_selection" not in summary and "source_package_framing" not in build,
+                "unselected matrix claims native source layout")
+        return
+    selection = summary.get("native_source_layout_selection", {})
+    canonical = repo / "hia/native_source_layout.selection.json"
+    require(set(selection) == {"path", "sha256"} and isinstance(selection["path"], str) and
+            Path(selection["path"]).is_absolute() and selection["sha256"] == digest(canonical),
+            "matrix source layout selection differs from checked canonical bytes")
+    require(build.get("status") == "built" and build.get("source_package_framing") == layout.MODE,
+            "matrix did not execute the selected source layout build")
+    producer = root / "native/native-producer/producer-receipt.json"
+    require(digest(producer) == build["native_producer_receipt_sha256"] and
+            json.loads(producer.read_bytes()).get("schema") == "codex.hia.native-source-producer.v6",
+            "matrix selected source layout producer differs")
+    value = json.loads((root / "reports/native-source-layout-abi.json").read_bytes())
+    require(value.get("schema") == "codex.hia.native-source-layout-abi.v1" and value.get("passed") is True and
+            value.get("skipped") == 0 and value.get("native_calls") == value.get("case_count") == 563 and
+            value.get("inputs_unchanged") is True and value.get("original_limits_preserved") is True and
+            value.get("product_qualified") is False and value.get("production_selected") is False,
+            "matrix source layout did not retain its original complete ABI gate")
+    require(value.get("build_report_sha256") == digest(build_path) and
+            value.get("selection_sha256") == selection["sha256"] and
+            value.get("library_sha256") == json.loads(canonical.read_bytes())["kernel_image_sha256"],
+            "source layout ABI evidence belongs to another build, selection or image")
+
+
 def admit_pair(repo, paths, revision, job_result, native_archive=False, native_elf_naming=False,
                native_source_producer=False, hepta_root=None, native_elf_shared=False,
-               complete_consumers=False):
+               complete_consumers=False, native_source_layout=False):
     import validate
     require(job_result == "success", "one or more matrix jobs did not succeed")
     require(len(paths) == 2, "exactly two matrix summaries are required")
@@ -369,6 +409,9 @@ def admit_pair(repo, paths, revision, job_result, native_archive=False, native_e
     bound = identity(repo, data, source)
     require(type(native_source_producer) is bool and (not native_source_producer or hepta_root is not None),
             "prepared source producer admission requires the exact compiler checkout")
+    require(type(native_source_layout) is bool and (not native_source_layout or
+            (native_source_producer and native_elf_naming)),
+            "matrix source layout requires the explicit prepared producer and ELF naming")
     seen, compiler, rust, producer_identity = set(), None, None, None
     for path in paths:
         summary = json.loads(path.read_text())
@@ -380,8 +423,9 @@ def admit_pair(repo, paths, revision, job_result, native_archive=False, native_e
                 "unsuccessful or overclaimed validation summary")
         expected = plan(data, mode, True, native_archive, native_elf_naming,
                         native_source_preparation=native_source_producer, native_elf_shared=native_elf_shared,
-                        complete_consumers=complete_consumers)
+                        complete_consumers=complete_consumers, native_source_layout=native_source_layout)
         admitted = coverage(summary, expected)
+        admit_source_layout(repo, path.parent, summary, native_source_layout)
         if native_archive:
             selection = summary.get("native_archive_selection", {})
             require(set(selection) == {"path", "sha256"} and isinstance(selection["path"], str) and
@@ -480,7 +524,7 @@ def admit_pair(repo, paths, revision, job_result, native_archive=False, native_e
             "input_identity": bound, "consumer_modes": list(MODES),
             "owner_packages": [owner["package"] for owner in data["owners"]],
             "native_source_identity": producer_identity,
-            "native_elf_shared": native_elf_shared,
+            "native_elf_shared": native_elf_shared, "native_source_layout": native_source_layout,
             "whole_product_qualified": False}
 
 
@@ -513,6 +557,7 @@ def main():
     parser.add_argument("--expected-revision", required=True)
     parser.add_argument("--job-result", required=True)
     parser.add_argument("--native-source-producer", action="store_true")
+    parser.add_argument("--native-source-layout", action="store_true")
     parser.add_argument("--hepta-root", type=Path)
     parser.add_argument("--native-archive", action="store_true")
     parser.add_argument("--native-elf-naming", action="store_true")
@@ -523,7 +568,8 @@ def main():
                                args.expected_revision, args.job_result, args.native_archive,
                                args.native_elf_naming, args.native_source_producer,
                                args.hepta_root.resolve(strict=True) if args.hepta_root else None,
-                               native_elf_shared=args.native_elf_shared, complete_consumers=True), indent=2))
+                               native_elf_shared=args.native_elf_shared, complete_consumers=True,
+                               native_source_layout=args.native_source_layout), indent=2))
 
 
 if __name__ == "__main__":

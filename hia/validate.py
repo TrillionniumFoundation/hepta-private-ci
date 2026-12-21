@@ -583,9 +583,11 @@ def write_nextest_configuration(repo, config, store):
 def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=None,
              ndu_original_workspace=None, native_source_producer=None, native_archive=None, consumer_mode="all",
              native_elf_naming=None, native_source_preparation=None, native_elf_shared=None,
-             complete_consumers=False):
+             complete_consumers=False, native_source_layout=None):
     require(native_source_preparation is None or native_source_producer is not None,
             "prepared source evidence requires an explicit native source producer")
+    require(native_source_layout is None or (native_source_producer is not None and native_elf_naming is not None),
+            "native source layout requires explicit source producer and ELF naming selections")
     modes = validation_matrix.consumer_modes(consumer_mode)
     run = Run(output)
     leases, claims = {}, {}
@@ -629,7 +631,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                                                         native_elf_naming=native_elf_naming is not None,
                                                         native_source_preparation=native_source_preparation is not None,
                                                         native_elf_shared=native_elf_shared is not None,
-                                                        complete_consumers=complete_consumers)
+                                                        complete_consumers=complete_consumers,
+                                                        native_source_layout=native_source_layout is not None)
         bound = run.stage("input-identity", depends=(source, inventory),
                           check=lambda _: validation_matrix.identity(repo, data, source["result"]))
         run.summary["input_identity"] = bound.get("result")
@@ -687,6 +690,12 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             run.summary["native_elf_shared_selection"] = {
                 "path": str(native_elf_shared), "sha256": selection_hash}
             run.summary["external_configuration_hashes"][str(native_elf_shared)] = selection_hash
+        if native_source_layout is not None:
+            build_command.extend(["--native-source-layout", native_source_layout])
+            selection_hash = sha(native_source_layout)
+            run.summary["native_source_layout_selection"] = {
+                "path": str(native_source_layout), "sha256": selection_hash}
+            run.summary["external_configuration_hashes"][str(native_source_layout)] = selection_hash
         build = run.stage("native-build", build_command, cwd=repo, env=base, depends=(source, compiler))
         preparation_dependency = ()
         if native_source_preparation is not None:
@@ -736,6 +745,9 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         if native_elf_shared is not None:
             checks.append(("native-elf-shared-budget", "test_native_elf_shared_budget.py",
                            ["--artifacts", native], "native_calls"))
+        if native_source_layout is not None:
+            checks.append(("native-source-layout-abi", "test_native_source_layout_abi.py",
+                           ["--artifacts", native, "--hepta-root", hepta], "native_calls"))
         if "fd_transfer" in data["platform_components"]:
             checks.append(("fd-build-receipt", "test_fd_transfer_build.py",
                            ["--artifacts", native], "checks"))
@@ -960,6 +972,8 @@ def main():
     parser.add_argument("--rustc", type=Path, help="actual rustc binary; default: rustup which rustc")
     parser.add_argument("--native-source-producer", type=Path,
                         help="explicit pinned native producer selection; forwarded without fallback")
+    parser.add_argument("--native-source-layout", type=Path,
+                        help="explicit HIA source-package layout; requires producer and ELF naming")
     parser.add_argument("--native-source-preparation", type=Path,
                         help="fresh official cold/bootstrap preparation directory; capture for matrix replay")
     parser.add_argument("--native-archive", type=Path,
@@ -996,6 +1010,8 @@ def main():
     if hepta and output.is_relative_to(hepta):
         parser.error("--output must be outside the Hepta checkout")
     preparation = args.native_source_preparation.resolve(strict=True) if args.native_source_preparation else None
+    if args.native_source_layout and (not args.native_source_producer or not args.native_elf_naming):
+        parser.error("native source layout requires explicit source producer and ELF naming selections")
     if preparation and (not args.native_source_producer or output.is_relative_to(preparation)):
         parser.error("source preparation requires an explicit producer and a separate output")
     targets = {mode: (getattr(args, mode + "_target_dir") or output / "cargo" / mode).resolve()
@@ -1018,11 +1034,12 @@ def main():
     archive = args.native_archive.resolve(strict=True) if args.native_archive else None
     naming = args.native_elf_naming.resolve(strict=True) if args.native_elf_naming else None
     shared = args.native_elf_shared.resolve(strict=True) if args.native_elf_shared else None
+    layout = args.native_source_layout.resolve(strict=True) if args.native_source_layout else None
     return validate(repo, output, hepta, args.rustc, targets=targets,
                     original_workspace=original, ndu_original_workspace=ndu_original,
                     native_source_producer=producer, native_archive=archive, consumer_mode=args.consumer_mode,
                     native_elf_naming=naming, native_source_preparation=preparation, native_elf_shared=shared,
-                    complete_consumers=True)
+                    complete_consumers=True, native_source_layout=layout)
 
 
 if __name__ == "__main__":

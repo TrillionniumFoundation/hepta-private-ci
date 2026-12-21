@@ -249,6 +249,7 @@ jobs:
             --native-archive source/hia/native_archive.selection.json \
             --native-elf-naming source/hia/native_elf_naming.selection.json \
             --native-elf-shared source/hia/native_elf_shared.selection.json \
+            --native-source-layout source/hia/native_source_layout.selection.json \
             --consumer-mode "${{ matrix.consumer_mode }}" \
             --default-target-dir "$qualifier_default_target" \
             --operations-original-workspace "${{ runner.temp }}/hia-native-original-operations-claim" \
@@ -374,5 +375,6 @@ jobs:
             --native-archive \
             --native-elf-naming \
             --native-elf-shared \
+            --native-source-layout \
             --expected-revision "$EXPECTED_REVISION" \
             --job-result "$MATRIX_RESULT"

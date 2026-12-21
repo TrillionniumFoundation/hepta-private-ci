@@ -658,6 +658,18 @@ the actual arithmetic-policy admission. Each added owner retains its complete
 compiled inventory and must execute exactly those test identities; controller
 regressions and Rust consumer qualification remain separate evidence.
 
+The source-package layout is selected explicitly with `--native-source-layout`
+in `hia/build.py` and `hia/validate.py`, together with the pinned source producer
+and ELF naming backend. Its HIA kernel owns metadata validation, error precedence,
+member labels, headers and offsets; the host copies the captured opaque source
+bytes into those checked ranges. Qualification retains the original 563 ABI
+cases, the complete ordered package comparison, original resource limits and
+coherently rehashed rejection cases in both Python and Cargo admission. The
+matrix binds the selector, actual build, native image and complete ABI result in
+each consumer mode. Fresh B1/B2/B3 generation and equal bootstrap/batch kernel
+objects are required. The legacy source-package path remains independently
+qualified while product hosts and state ownership follow their domain gates.
+
 Numerical kernels and end-to-end probes may use the existing Rust product hosts
 while the HIA substrate is developed. P6 qualifies their replacements and P7
 retires the temporary hosts. Numerical equivalence and migration compatibility
