@@ -952,7 +952,8 @@
         "qualification/memory-real-expiry-fixture-20261130/README.md",
         "qualification/native-cell-main-20261130/README.md",
         "qualification/test-observation-byte-relation-20261201-fadf/README.md",
-        "scripts/test_restore_retained_file.py"
+        "scripts/test_restore_retained_file.py",
+        "scripts/restore_retained_tree.py"
       ],
       "entrypointKinds": ["manual", "indirect"],
       "status": "active"
@@ -995,6 +996,21 @@
       "script": "scripts/hepta_cell_split_evidence_observer.py",
       "callers": [".github/scripts/test_hepta_cell_split_evidence_observer.py"],
       "entrypointKinds": ["manual", "indirect"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/restore_retained_tree.py",
+      "callers": [
+        "qualification/main-consolidation/rust_native_owner_residual54_20261211/README.md",
+        "scripts/test_restore_retained_tree.py"
+      ],
+      "entrypointKinds": ["manual", "indirect"],
+      "status": "active"
+    },
+    {
+      "script": "scripts/test_restore_retained_tree.py",
+      "callers": [".github/workflows/blob-size-policy.yml"],
+      "entrypointKinds": ["CI"],
       "status": "active"
     }
   ]
