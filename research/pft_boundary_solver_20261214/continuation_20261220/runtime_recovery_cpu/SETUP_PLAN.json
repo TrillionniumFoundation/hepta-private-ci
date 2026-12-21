@@ -1,0 +1,34 @@
+{
+  "schema": "pft.isolated-cpu-environment-plan.v1",
+  "purpose": "Stable task-owned recovery environment; no scientific experiment or model inference is launched by setup.",
+  "required_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "python_executable": "/usr/bin/python3.12",
+  "official_package_indexes": [
+    "https://pypi.org/simple",
+    "https://download.pytorch.org/whl/cpu"
+  ],
+  "model": "EleutherAI/pythia-14m",
+  "model_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "model_files": {
+    "config.json": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+    "generation_config.json": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090",
+    "model.safetensors": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "special_tokens_map.json": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c",
+    "tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+    "tokenizer_config.json": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+  },
+  "model_public_protocol_commit": "452474aeb09341a96916a1de04a84442d0df8497",
+  "cached_checkpoint_relative_to_tasks": "pft-path-actual-preparation-aa90530a/model/pythia-14m/model.safetensors",
+  "maximum_model_file_bytes": 67108864,
+  "maximum_total_model_bytes": 67108864,
+  "maximum_setup_seconds": 1185,
+  "outer_runtime_timeout_seconds": 1200,
+  "system_or_existing_environments_modified": false,
+  "GPU_requested": false
+}

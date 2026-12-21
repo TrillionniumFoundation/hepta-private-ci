@@ -1,0 +1,95 @@
+{
+  "schema": "pft.matched-readout-recovery-preparation-handoff.v2",
+  "source_commit": "881672a5aaee5e9318a3674f9e99975bc7503cf7",
+  "source_freeze_sha256": "e3f66e57626e28f7bec6ac68d6f9104b1e8bf51723e4eb15c2f8a7a5970d28e6",
+  "complete": true,
+  "preparation_runs": 1,
+  "preflight_runs": 1,
+  "scientific_workers_started": 0,
+  "actual_model_calls": 0,
+  "old_update_read": false,
+  "actual_candidate_archives_opened": 3,
+  "copied_allowed_arrays": 15,
+  "input_manifest_sha256": "8c6a911cfb310ec154500e4664efc87b297d68d58f0efaaf89509df0cef56e14",
+  "prepared_archive_sha256": {
+    "case_01": "e48a015e9e215971e58c0891df68315fabec7d0b92651ee7632ab09fd53f6f05",
+    "case_02": "eafa07ebf3ad29f28992310c158c39a22a9da73fbc7a6bdd31bff3c856b33bb5",
+    "case_03": "59931c62702afa78224b23fd222dfe942c95b018daaf6294ed8b7e3536b7063a"
+  },
+  "git_identity": {
+    "real_fetched_commits": [
+      "1613f69c3ae2d9f19f5a4d955e30f4aef9058893",
+      "881672a5aaee5e9318a3674f9e99975bc7503cf7"
+    ],
+    "commits_reconstructed": false,
+    "tree_objects_reconstructed_from_GitHub_API_and_exact_SHA_verified": 10,
+    "blob_objects_exact_SHA_verified": 29,
+    "new_and_historical_git_show_verified": true,
+    "source_and_upstream_verification_bypassed": false
+  },
+  "execution_events": [
+    {
+      "job_id": "1a29682ab2d-d253-1dc4",
+      "action": "fetch genuine commit objects",
+      "state": "succeeded",
+      "exit_code": 0
+    },
+    {
+      "job_id": "1a29683aff3-d253-1de6",
+      "action": "partial clone restore",
+      "state": "failed",
+      "exit_code": 1,
+      "error": "180-second git restore timeout; zero NPZ members read and no scientific execution"
+    },
+    {
+      "job_id": "1a29688a79d-d253-1e61",
+      "action": "exact Git trees/blobs materialization",
+      "state": "succeeded",
+      "exit_code": 0
+    },
+    {
+      "job_id": "1a296898e6b-d253-1e7a",
+      "action": "upstream staging",
+      "state": "failed",
+      "exit_code": 1,
+      "error": "missing probability_boundary/SOURCE_FREEZE.json; failure preceded first preflight and any NPZ member read"
+    },
+    {
+      "job_id": "1a2968a495c-d253-1e8d",
+      "action": "complete immutable upstream staging and first preflight",
+      "state": "succeeded",
+      "exit_code": 0,
+      "bound_files_checked": 40,
+      "npz_members_opened": 0
+    },
+    {
+      "job_id": "1a2968aa50d-d253-1e97",
+      "action": "one registered preparation",
+      "state": "succeeded",
+      "exit_code": 0
+    },
+    {
+      "job_id": "1a2968b37ff-d253-1ea8",
+      "action": "prepared archive hard gate",
+      "state": "succeeded",
+      "exit_code": 0,
+      "npz_members_opened": 0,
+      "workers_started": 0
+    }
+  ],
+  "scientific_launch_executable": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+  "scientific_launch_argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-matched-recovery-v2/repo/research/pft_boundary_solver_20261214/continuation_20261220/matched_readout_training_recovery_v2/run_recovery_study.py",
+    "--source-commit",
+    "881672a5aaee5e9318a3674f9e99975bc7503cf7",
+    "--input-manifest",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-matched-recovery-v2/inputs_v1/REGISTERED_INPUTS.json",
+    "--input-manifest-sha256",
+    "8c6a911cfb310ec154500e4664efc87b297d68d58f0efaaf89509df0cef56e14",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-matched-recovery-v2/study_v1"
+  ],
+  "scientific_launch_status": "Awaiting parent coordination after all actual model V2 cases; no 27-worker launch in this preparation record.",
+  "preparation_wall_seconds": 0.14175222790800035,
+  "platform_disclosure": "Recovery Python3.12.3 GCC13.3.0; original primary Python3.12.16 Clang23.1.3. Same pinned NumPy2.3.5, Torch2.10.0+cpu and exact LBFGS source; raw prepared archive identities equal original."
+}
