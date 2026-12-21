@@ -1,10 +1,11 @@
 [codespell]
 # Ref: https://github.com/codespell-project/codespell#using-a-config-file
-skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new,*.parts/part-*.bin
+skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new,*.parts/part-*.bin,qualification/public-initial-v2/ci-008-f75bf1ac/records-011.pack
 check-hidden = true
 # The R19 artifact manifest binds this exact quotation in ERRATA.json.
 # PFT qualification stores checksummed F32/Q22 arrays and Python bytes as base64.
 # localL denotes the archived mathematical L bound in the PFT evidence.
 # Preserve upstream ancillary URLs, tensor subscripts and archived code identifiers.
-ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)|^[A-Za-z0-9+/]{64171}=$|(?<="payload": ")(?:[A-Za-z0-9+/]{207531}|[A-Za-z0-9+/]{51883})=(?=")|^    b"[A-Za-z0-9+/]{80,120}={0,2}"$|(?<=const )localL(?==\[A,B\])|(?<=length,)localL(?=,naive:trial)|(?<=Math.max\(\.\.\.)localL(?=\)\))|(?<=")localL(?=": \[)|(?<=/llm-weight-editing-surrogates/blob/main/)anc(?=/)|(?<=einsum\(")nd(?=,ncd->nc")|\bot(?=\s*,\s*ov\s*=\s*net\()|(?<=array\()ot(?=\[)|(?<=arm, )pres\b|(?<=presentation=)pres\b
+# Retained gzip evidence is byte-exact; check its metadata, not Base64 payloads.
+ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)|^[A-Za-z0-9+/]{64171}=$|(?<="payload": ")(?:[A-Za-z0-9+/]{207531}|[A-Za-z0-9+/]{51883})=(?=")|^    b"[A-Za-z0-9+/]{80,120}={0,2}"$|(?<=const )localL(?==\[A,B\])|(?<=length,)localL(?=,naive:trial)|(?<=Math.max\(\.\.\.)localL(?=\)\))|(?<=")localL(?=": \[)|(?<=/llm-weight-editing-surrogates/blob/main/)anc(?=/)|(?<=einsum\(")nd(?=,ncd->nc")|\bot(?=\s*,\s*ov\s*=\s*net\()|(?<=array\()ot(?=\[)|(?<=arm, )pres\b|(?<=presentation=)pres\b|^\s*"data": "H4sI[A-Za-z0-9+/]*={0,2}",?\s*$
 ignore-words-list = ratatui,ser,iTerm,iterm2,iterm,te,TE,PASE,SEH,disjointness,regraded
