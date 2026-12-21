@@ -1,0 +1,11 @@
+# 九组selected-only训练：根代理静态审阅
+
+train.py已全文阅读347行、22092字节，SHA256为088693e96035952220f83e408f8e6c4f5a773071de1b36247b8881c0e616f53b。候选STAGE_D清单SHA为58e848fc5a8f06afd67c3e3ded4f57d45dc2627bfaacd35a7061ce3f8388d1e0。静态AST及普通全局名称绑定检查通过，未import或执行模型／资格／训练。未发现确定功能错误。正式运行须先完成全部源冻结、外层真实退出收据及资格。
+
+每seed的三arm共享初值、批次和相同初始两份Generator状态；各fit重建参数与Adam。更新只调用sample_pair及其真实路径目标，不展开完整树。5400更新、691200π路径、每fit600步／76800路径分别核定。完整诊断只在每seed初始一次及每fit末尾一次，共12次；与更新成本分别记录。固定mean／scale和费用buffer逐字保持，最终checkpoint固定第600步而非择优。
+
+实际未执行refiner可产生None梯度，只有确认为未执行的refiner参数才允许显式填零，以保证标准全参数Adam的moment和step继续推进。已执行参数缺梯度直接失败。每步记录零填充名称、全部18参数时钟、梯度及前后参数身份、真实两随机流、路径概率／logp／动作／费用／F与事件。optimizer进入、返回、更新完整记录分别计数，失败保存partial状态；没有将尝试数补成成功数。
+
+完整诊断的same-generator staticT由T与TI质量相加、除以正的first-T actor概率得到p0(i)pt(j|i)，再使用T分支终端质量和8992费用。这是当前同一生成器的staticT条件分布，不能当作先前独立训练的static_T模型。显式质量正值／归一化门保留，未通过floor掩盖下溢。
+
+训练分别记录前向及评分、反向、梯度核验与零填充、optimizer、参数校验、hash／状态拷贝、序列化、journal和完整诊断的wall与CPU。反向MAC未实测，标记为null；RSS为整个进程累计峰值，不声称每fit独立内存。forward MAC也不代表总训练成本或速度提升。每步只记录访问到的confidence／greedy间距，不把它扩展为全支持平滑性证明；event目标的梯度解释仍以局部固定支持条件为前提。
