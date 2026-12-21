@@ -1,0 +1,89 @@
+{
+  "error": "ValueError('unexpected original content changes preserved in actual delta')",
+  "completed_stages": [
+    {
+      "argv": [
+        "just",
+        "test",
+        "--offline",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "--success-output",
+        "final",
+        "-E",
+        "test(/::temporal_consumer_process_warm_export$/)"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-8250-cold-process-workspace-v2",
+      "started_unix_ns": 1797878323633163349,
+      "parent_pid": 2896615,
+      "retries": 0,
+      "child_pid": 2896618,
+      "returncode": 0,
+      "ended_unix_ns": 1797878455752088179
+    },
+    {
+      "argv": [
+        "just",
+        "test",
+        "--offline",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "--success-output",
+        "final",
+        "-E",
+        "test(/::temporal_consumer_process_missing_frontier_refuses$/)",
+        "--locked",
+        "--run-ignored",
+        "only"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-8250-cold-process-workspace-v2",
+      "started_unix_ns": 1797878455920586209,
+      "parent_pid": 2896615,
+      "retries": 0,
+      "child_pid": 2902507,
+      "returncode": 0,
+      "ended_unix_ns": 1797878457131869643
+    },
+    {
+      "argv": [
+        "just",
+        "test",
+        "--offline",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "--success-output",
+        "final",
+        "-E",
+        "test(/::temporal_consumer_process_cold_adoption$/)",
+        "--locked",
+        "--run-ignored",
+        "only"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-8250-cold-process-workspace-v2",
+      "started_unix_ns": 1797878457147616017,
+      "parent_pid": 2896615,
+      "retries": 0,
+      "child_pid": 2902632,
+      "returncode": 0,
+      "ended_unix_ns": 1797878459575235870
+    }
+  ],
+  "retry_performed": false,
+  "partial_runtime_retained": "/home/qian-qi/hepta-cell-8250-cold-process-qualification-v2/runtime",
+  "parent_pid": 2896615
+}

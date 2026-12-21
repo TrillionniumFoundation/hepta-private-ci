@@ -1,0 +1,38 @@
+{
+  "actual_correct_junit": "/home/qian-qi/hepta-cell-8250-cold-process-workspace-v1/codex-rs/target/nextest/local/junit.xml",
+  "actual_outer_job": "1a299d619d0-d253-5068",
+  "actual_warm_junit": {
+    "bytes": 580,
+    "sha256": "7f7e8b19082269d650b4f584f903b4769f15d5d1c6434b46f3bde087f0fb8ae6"
+  },
+  "actual_warm_test_pid": 2889907,
+  "archive": {
+    "bytes": 20575948,
+    "members": 11347,
+    "path": "/home/qian-qi/hepta-cell-8250-cold-process-v1-failure-preserved/FAILURE_AND_ACTUAL_WARM_SOURCE_V1.tar.xz",
+    "sha256": "fce2535133a64ce12ef423f1e6244a5d8860243e013c29cac5a406c078a7a5af"
+  },
+  "failure": {
+    "completed_stages": [],
+    "error": "FileNotFoundError(2, 'No such file or directory')",
+    "parent_pid": 2867746,
+    "partial_runtime_retained": "/home/qian-qi/hepta-cell-8250-cold-process-qualification-v1/runtime",
+    "retry_performed": false
+  },
+  "failure_reason": "The supplied --junit path used CARGO_TARGET_DIR; actual nextest JUnit was under workspace/codex-rs/target. No Rust failure or quality-rule change.",
+  "incorrect_caller_junit": "/home/qian-qi/hepta-cell-8250-cold-process-target-v1/nextest/local/junit.xml",
+  "later_stages_executed": 0,
+  "member_manifest": {
+    "bytes": 2446920,
+    "sha256": "68defcc13d4e53991c32166261513aead3572845e5789eec68471ad1eb49dea4"
+  },
+  "observed_at_utc": "2026-12-21T18:37:00.500428+00:00",
+  "original_roots_unchanged": true,
+  "outer_exit": 1,
+  "proposed_v2_cost": "A new complete three-target run includes a second actual warm export. The first warm compilation, training, owner, and scorer are retained costs, not missing evidence.",
+  "schema": "hepta.temporal-cold.collector-path-failure.v1",
+  "status": "PRESERVED_FAILED_COLLECTOR_AND_ACTUAL_WARM_PASS",
+  "v1_warm_seal_created": false,
+  "warm_child_exit": 0,
+  "warm_source_and_owner_are_present_and_preserved": true
+}

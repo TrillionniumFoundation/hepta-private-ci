@@ -1,0 +1,81 @@
+{
+  "collector_exits": {
+    "v1": 1,
+    "v2": 1
+  },
+  "finalization": {
+    "fix_exit": 0,
+    "fmt_exit": 0,
+    "tests_after_fix_or_fmt": 0
+  },
+  "readonly_reconciliation": {
+    "extra_task_scores": 0,
+    "extra_testcases": 0,
+    "extra_training": 0
+  },
+  "runs": [
+    {
+      "child_exit": 0,
+      "junit_test_seconds": 3.074,
+      "just_child_pid": 2867749,
+      "new_task_scorer_calls": 0,
+      "nextest_retries": 0,
+      "quality_scorer_calls": 1,
+      "stage": "v1 warm",
+      "stage_wall_ns": 204973764054,
+      "test_pid": 2889907,
+      "training_entries": 1
+    },
+    {
+      "child_exit": 0,
+      "junit_test_seconds": 3.102,
+      "just_child_pid": 2896618,
+      "new_task_scorer_calls": 0,
+      "nextest_retries": 0,
+      "quality_scorer_calls": 1,
+      "stage": "v2 warm",
+      "stage_wall_ns": 132118924830,
+      "test_pid": 2902485,
+      "training_entries": 1
+    },
+    {
+      "child_exit": 0,
+      "junit_test_seconds": 0.037,
+      "just_child_pid": 2902507,
+      "new_task_scorer_calls": 0,
+      "nextest_retries": 0,
+      "quality_scorer_calls": 0,
+      "stage": "v2 missing frontier",
+      "stage_wall_ns": 1211283434,
+      "test_pid": 2902630,
+      "training_entries": 0
+    },
+    {
+      "child_exit": 0,
+      "junit_test_seconds": 1.731,
+      "just_child_pid": 2902632,
+      "new_task_scorer_calls": 1,
+      "nextest_retries": 0,
+      "quality_scorer_calls": 0,
+      "stage": "v2 cold adoption",
+      "stage_wall_ns": 2427619853,
+      "test_pid": 2902753,
+      "training_entries": 0
+    }
+  ],
+  "schema": "hepta.temporal-cold.actual-cost-ledger.v2",
+  "source_of_counts": "warm original counter JSON; refusal original counters; cold scoped no-learner source plus actual task-scorer counter; not a unified FLOP budget.",
+  "totals": {
+    "actual_testcases": 4,
+    "cold_baseline_head_evaluations": 1,
+    "cold_candidate_head_evaluations": 1,
+    "new_cold_task_scorer_calls": 1,
+    "nextest_retries": 0,
+    "quality_scorer_calls": 2,
+    "stage_wall_ns_sum": 340731592171,
+    "third_warm_exports": 0,
+    "training_entries": 2,
+    "warm_exports": 2
+  },
+  "v1_model_owner_and_cost_retained": true
+}

@@ -1,0 +1,86 @@
+{
+  "actual_plan": {
+    "bytes": 1361,
+    "sha256": "709a520fb9b02319db57c41c7aea25e66d537b219353e7886e7bcc5762e61249"
+  },
+  "after_all_pass": "Preserve as-tested state, just fix -p codex-hepta-agentd --locked --offline then just fmt; no post-fix/fmt tests.",
+  "argv": [
+    "-B",
+    "/home/qian-qi/hepta-cell-8250-cold-process-workspace-v2/research/cell_biomimetic_20261221/continuation_v2/temporal_consumer/cold_process_v1/RUN.py",
+    "--prepared",
+    "/home/qian-qi/hepta-cell-8250-cold-process-qualification-v2/preparation/PREPARED.json",
+    "--prepared-sha256",
+    "30559d9419e56c09f785b922a4881787b08efa8a994566808adb801cc9252feb",
+    "--runtime",
+    "/home/qian-qi/hepta-cell-8250-cold-process-qualification-v2/runtime",
+    "--evidence",
+    "/home/qian-qi/hepta-cell-8250-cold-process-qualification-v2/execution",
+    "--junit",
+    "/home/qian-qi/hepta-cell-8250-cold-process-workspace-v2/codex-rs/target/nextest/local/junit.xml",
+    "--run"
+  ],
+  "compiled_cache_reused": "/home/qian-qi/hepta-cell-8250-cold-process-target-v1",
+  "complete_as_tested_manifest": {
+    "bytes": 600766,
+    "sha256": "063e580d163252bfd34dad6d34eb4e484419932193d7922ed155549e977ec24f"
+  },
+  "correct_junit": "workspace/codex-rs/target/nextest/local/junit.xml",
+  "cwd": "/home/qian-qi/hepta-cell-8250-cold-process-workspace-v2",
+  "environment": {
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_HOME": "/home/qian-qi/hepta-cell-8250-a5c-cargo-home",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-cell-8250-cold-process-target-v1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HEPTA_CELL_LEARNING_KEEP_ARTIFACTS": "1",
+    "HEPTA_TEMPORAL_CONSUMER_ROOT": "/home/qian-qi/hepta-cell-8250-cold-process-qualification-v2/runtime",
+    "HEPTA_TEMPORAL_PROCESS_ROOT": "/home/qian-qi/hepta-cell-8250-cold-process-qualification-v2/runtime",
+    "PATH": "/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/home/qian-qi/hepta-seven-cell-4f93-runner-integration/tools/bin:/usr/local/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTUP_TOOLCHAIN": "1.96.0"
+  },
+  "executable": "/usr/bin/python3",
+  "lossless_source_delta": {
+    "bytes": 228004,
+    "members": 83,
+    "path": "/home/qian-qi/hepta-cell-8250-cold-process-qualification-v2/SOURCE_AS_TESTED_DELTA.tar.xz",
+    "sha256": "f87080d83e9913f74742b71a50eaf823957b83637586c97e7ddc4f52902b918f"
+  },
+  "observed_at_utc": "2026-12-21T18:38:36.019010+00:00",
+  "prepared": {
+    "bytes": 176075,
+    "sha256": "30559d9419e56c09f785b922a4881787b08efa8a994566808adb801cc9252feb"
+  },
+  "prepared_inputs_checked": 755,
+  "prior_25_test_suite": false,
+  "retained_v1_actual_cost": {
+    "activation_lease_issues": 1,
+    "actual_quality_scorer_calls": 1,
+    "model_owner_exists": true,
+    "outer_stage_wall_ns": 204973764054,
+    "real_training_entries": 1,
+    "retained": true,
+    "selector_signatures": 1,
+    "warm_test_passed": 1,
+    "warm_test_pid": 2889907
+  },
+  "retries": 0,
+  "rust_tests_executed_by_this_prepare_job": 0,
+  "schema": "hepta.temporal-cold.root-run-admission.v2",
+  "shared_git_original_metadata_unchanged": true,
+  "source_and_quality_rules_unchanged": true,
+  "source_basis": {
+    "bytes": 19109008,
+    "path": "/home/qian-qi/hepta-cell-8250-cold-process-qualification-v1/CANONICAL_WORKSPACE_BEFORE_PREPARE.tar.xz",
+    "sha256": "3adb7e9b208007051add9e33a670585912c57676e6df12b24715c9d6a35b4a97"
+  },
+  "source_freeze_sha256": "2f7421ef8c2df68ec89f6d5fa4a8294ede9568bc36f2a8d788794b46caee057a",
+  "status": "ADMITTED_THREE_NEW_TARGETS_AFTER_PRESERVED_CALLER_PATH_FAILURE",
+  "targets": 3,
+  "v1_collector_failure_preserved": "/home/qian-qi/hepta-cell-8250-cold-process-v1-failure-preserved/FAILURE_ANALYSIS.json",
+  "v1_failed_outer_job": "1a299d619d0-d253-5068",
+  "v2_additional_work": "Second real warm export, then first missing-frontier refusal and first cold adoption; v1 is retained cost, not missing evidence."
+}

@@ -1,0 +1,111 @@
+{
+  "all_observed_original_rows_unchanged_during_readback": 84,
+  "claim": "Supplemental historical verification, not a claim that the original v2 driver passed.",
+  "correction": "Exact existing new-task journal append validated by original public Rust owner; no path wildcard exemption.",
+  "direct_link_inputs": {
+    "codex_hepta_learning_ledger": {
+      "bytes": 7460244,
+      "sha256": "bba626e4fd411f56530bb5046e48392ef48b48bc74cfb07ec17522e6735a2672"
+    },
+    "codex_hepta_objective": {
+      "bytes": 7805902,
+      "sha256": "0e590030bd7ad21c23976ac61b4d186a829108789dd95fc8e2145ed68c26db43"
+    },
+    "codex_hepta_types": {
+      "bytes": 1931218,
+      "sha256": "333fc2e6f0a23b3e99cd8bd886345048fc493abd1a5c78e2330519f3e59fb656"
+    },
+    "serde_json": {
+      "bytes": 2889768,
+      "sha256": "1635206ff620cc67f11dc2a0c433c02c60801d534ce41785b243bee3229a9397"
+    }
+  },
+  "new_rust_tests": 0,
+  "new_task_scorer_calls": 0,
+  "new_training_calls": 0,
+  "original_driver_changed": false,
+  "original_driver_exit": 1,
+  "original_driver_unexpected_path": "/tmp/.tmpZfhDrh/fleet/agents/018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12/home/objective-run-start-v1/journal.bin",
+  "original_journal_after": {
+    "bytes": 11553,
+    "sha256": "0e2d315c94a651ca0e67b46b50df5aa00f04aed8341d340a75db6f5f7b9a3065"
+  },
+  "original_journal_before": {
+    "bytes": 7726,
+    "sha256": "4fae0201db5b897de38f4b8374c22adfaef305b9028822d2bf6ecd364f10d690"
+  },
+  "processes": [
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2024",
+        "--crate-name",
+        "hepta_cold_journal_readonly",
+        "-C",
+        "debuginfo=0",
+        "-L",
+        "dependency=/home/qian-qi/hepta-cell-8250-cold-process-target-v1/debug/deps",
+        "--extern",
+        "codex_hepta_learning_ledger=/home/qian-qi/hepta-cell-8250-cold-process-target-v1/debug/deps/libcodex_hepta_learning_ledger-93fc518447576c7c.rlib",
+        "--extern",
+        "codex_hepta_objective=/home/qian-qi/hepta-cell-8250-cold-process-target-v1/debug/deps/libcodex_hepta_objective-651bb1c6a33d2735.rlib",
+        "--extern",
+        "codex_hepta_types=/home/qian-qi/hepta-cell-8250-cold-process-target-v1/debug/deps/libcodex_hepta_types-b9f897a9dbb2d487.rlib",
+        "--extern",
+        "serde_json=/home/qian-qi/hepta-cell-8250-cold-process-target-v1/debug/deps/libserde_json-01ff3742d56674c0.rlib",
+        "/home/qian-qi/hepta-cell-8250-cold-process-journal-review-v1/verify_journal.rs",
+        "-o",
+        "/home/qian-qi/hepta-cell-8250-cold-process-journal-review-v1/execution_v1/verify-journal"
+      ],
+      "ended_ns": 1797878972004965690,
+      "returncode": 0,
+      "started_ns": 1797878971859998465
+    },
+    {
+      "argv": [
+        "/home/qian-qi/hepta-cell-8250-cold-process-journal-review-v1/execution_v1/verify-journal",
+        "/home/qian-qi/hepta-cell-8250-cold-process-qualification-v2/execution/warm_inputs/0028.bin",
+        "/tmp/.tmpZfhDrh/fleet/agents/018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12/home/objective-run-start-v1/journal.bin",
+        "/home/qian-qi/hepta-cell-8250-cold-process-qualification-v2/runtime",
+        "/home/qian-qi/hepta-cell-8250-cold-process-qualification-v2/execution/warm_inputs/0027.bin"
+      ],
+      "ended_ns": 1797878972008683097,
+      "returncode": 0,
+      "started_ns": 1797878972005133129
+    }
+  ],
+  "protected_files": 64,
+  "readback": {
+    "appended_records": 1,
+    "binding": "6b76bd23346f3f8e0e9f18c0e2f3bbe27817480c03eb31a6530dc2c3506804e6",
+    "capture_checkpoint": "9f39e83edac59bea5ee4755a43788637b5759c54bdf1c6744d188afd7783aad6",
+    "full_old_records_equal": true,
+    "historical_authentication_is_not_reissued": true,
+    "live_task_scorer_calls": 0,
+    "live_training_calls": 0,
+    "new_bytes": 11553,
+    "new_head": "8ca56b2c56cf870355a32445477d1754edec845c2fe4e6f454990931a7623fac",
+    "new_records": 3,
+    "new_run": "run.capture.3",
+    "new_signature_or_authority": false,
+    "objective_digest": "38ff585399356ba07a7660aa194b81429132a6d350661192e43a0a01400dbbb8",
+    "old_head": "11ad0123c1b8ae38b7852062904345cce6dbc7d2c281599cb92d4d759c4fd4a6",
+    "old_prefix_bytes": 7726,
+    "old_records": 2,
+    "original_public_codec_recover_calls": 2,
+    "read_only_file_descriptors": true,
+    "record_digest": "ede1d6cbc547bf72287380da2cbcb308eabdba34e9809d3942e7b2355079bb0d",
+    "run_generation": 2,
+    "status": "PASS_ORIGINAL_PUBLIC_JOURNAL_READBACK"
+  },
+  "status": "PASS_RETAINED_ARTIFACT_RECONCILIATION",
+  "v2_actual_test_processes": [
+    2902485,
+    2902630,
+    2902753
+  ],
+  "validator_binary": {
+    "bytes": 6810272,
+    "sha256": "75489611d3c59730da1b5081e5d93713dd83c2b5b616bd4a3b437f55b48b3b1f"
+  }
+}

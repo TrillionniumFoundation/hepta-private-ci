@@ -1,0 +1,49 @@
+{
+  "as_tested_code_and_finalized_code_are_separate": true,
+  "as_tested_inputs": 11230,
+  "as_tested_manifest": {
+    "bytes": 604609,
+    "sha256": "1b8066552deda999244198b72932e729bea1ac14e0de5114ac73515853086ff5"
+  },
+  "cargo_lock_unchanged": true,
+  "changed_files": 17,
+  "changed_files_manifest": {
+    "bytes": 6657,
+    "sha256": "30f631726f818a9e8cd33e45fc7540d5bf418365796c36afdff8bd16a4bc1fae"
+  },
+  "final_manifest": {
+    "bytes": 604621,
+    "sha256": "a18edc3298cf0bdf086a5fe747322ea5583b278d9ca1ef5f3e53924b973f2241"
+  },
+  "shared_original_git_metadata_unchanged": true,
+  "status": "PASS_FIX_AND_FMT_NO_RETEST",
+  "steps": [
+    {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-8250-cold-process-workspace-v2",
+      "ended_ns": 1797879307833703694,
+      "pid": 2906654,
+      "returncode": 0,
+      "started_ns": 1797879178509026422
+    },
+    {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-8250-cold-process-workspace-v2",
+      "ended_ns": 1797879309368737705,
+      "pid": 2911984,
+      "returncode": 0,
+      "started_ns": 1797879307984597040
+    }
+  ],
+  "tests_after_fix_or_fmt": 0
+}
