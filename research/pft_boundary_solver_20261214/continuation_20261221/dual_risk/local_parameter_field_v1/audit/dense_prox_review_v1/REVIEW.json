@@ -1,0 +1,70 @@
+{
+  "schema": "pft.dense-prox.independent-theory-review.v1",
+  "reviewed_proof_sha256": "d344cab28e38d36b052adbf1f8a1e9310ce7245844f2f436681b5a551c743e13",
+  "proof_review_passed": true,
+  "review_mode": "bounded independent mathematical reading",
+  "checks": [
+    {
+      "name": "sherman_morrison_positive",
+      "passed": true,
+      "condition": "Exact normalized probabilities, fixed finite q>0 and lambda>=0; delta>=1/(1+lambda*q)."
+    },
+    {
+      "name": "hessian_and_derivative",
+      "passed": true,
+      "condition": "Covariance spectral upper 1/2, inverse and negative boundary derivative; nondegenerate softmax."
+    },
+    {
+      "name": "finite_slater_upper",
+      "passed": true,
+      "condition": "Verified Lbar<=alpha/2 and upward stored 4Ebar/alpha; division only for lambda>0."
+    },
+    {
+      "name": "residual_intervals",
+      "passed": true,
+      "condition": "Strong convexity, sqrt(2) loss and 1/2 gradient Lipschitz; includes lambda=0."
+    },
+    {
+      "name": "dual_lower_bound",
+      "passed": true,
+      "condition": "Lower loss, upper residual penalty, same declared rational q and coordinate problem."
+    },
+    {
+      "name": "zero_initialized_contraction",
+      "passed": true,
+      "condition": "Final text explicitly fixes v0=0 and handles lambda=0 directly."
+    },
+    {
+      "name": "mixing_and_storage",
+      "passed": true,
+      "condition": "Exact rational convex mix plus separately bounded storage displacement <= slack."
+    },
+    {
+      "name": "original_probability",
+      "passed": true,
+      "condition": "Use alpha lower for feasibility and alpha upper in dual penalty."
+    },
+    {
+      "name": "dense_envelope_and_scope",
+      "passed": true,
+      "condition": "Full logit oscillation; fixed support uniform class. Old scalar G17 is not inherited."
+    }
+  ],
+  "clarifications_fixed": [
+    "Explicit finite positive q and nonnegative lambda",
+    "Zero initialization in equation (8)",
+    "Direct lambda=0 branch",
+    "Upward finite-precision multiplier upper endpoint"
+  ],
+  "numerical_solver_calls": 0,
+  "model_calls": 0,
+  "new_data_reads": 0,
+  "formal_proof_assistant_used": false,
+  "limitations": [
+    "Actual interval implementations need separate review and execution evidence.",
+    "Unbounded precision or real-arithmetic convergence is not a bounded machine guarantee.",
+    "Cached bucket constants need true mass error intervals for full-vocabulary claims.",
+    "Actual F32 installation and a uniform dense amplitude require separate bounds.",
+    "No general-language, full-weight recovery, or distributed training speed conclusion."
+  ]
+}

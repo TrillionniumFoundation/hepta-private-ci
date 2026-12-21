@@ -1,0 +1,629 @@
+{
+  "automatic_retries": 0,
+  "batch_artifact": {
+    "bytes": 17896,
+    "sha256": "2ca097fd29d5ce43ac43919fae538ee6700ffc8610a3874091e5aa7bcce4128b"
+  },
+  "batch_qualification": {
+    "bytes": 2108,
+    "sha256": "3bbf6859d76cebec4b52364f90d130b2cd9f12fd2079d5cd47b1fdfcdc4c77c0"
+  },
+  "benchmark": [
+    {
+      "batch33_stats": {
+        "calls": 31,
+        "fallback_calls": 0,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {},
+        "fallback_wall_seconds": 0.0,
+        "fast_returns": 31,
+        "native_calls": 31,
+        "native_errors": 0,
+        "native_wall_seconds": 0.0018359047826379538,
+        "quantize_wall_seconds": 0.0001908666454255581,
+        "total_wall_seconds": 0.002835857681930065
+      },
+      "batch_over_reference": 4.245998954706081,
+      "batch_over_single_pair": 0.7574001977772599,
+      "calls_per_round_each": 10,
+      "cells": 33,
+      "exact_logit_words_equal": true,
+      "logit_columns": 64,
+      "median_per_call_seconds": {
+        "batch33": 9.19280108064413e-05,
+        "reference": 2.165050245821476e-05,
+        "single_pair": 0.00012137310113757849
+      },
+      "mode": "all_outside",
+      "per_call_samples_seconds": {
+        "batch33": [
+          9.024590253829956e-05,
+          9.19280108064413e-05,
+          9.273560717701912e-05
+        ],
+        "reference": [
+          2.1066400222480297e-05,
+          2.1772715263068677e-05,
+          2.165050245821476e-05
+        ],
+        "single_pair": [
+          0.00012137310113757849,
+          0.00012079309672117234,
+          0.0001232517184689641
+        ]
+      },
+      "prepare_wall_seconds": {
+        "batch33": 0.00021160580217838287,
+        "single_pair": 0.00034215115010738373
+      },
+      "rounds": 3,
+      "rows": 1,
+      "single_pair_stats": {
+        "calls": 31,
+        "fallback_calls": 0,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {},
+        "fallback_wall_seconds": 0.0,
+        "fast_returns": 31,
+        "native_calls": 1023,
+        "native_errors": 0,
+        "native_wall_seconds": 0.0026762059424072504,
+        "quantize_wall_seconds": 0.00018863240256905556,
+        "total_wall_seconds": 0.003777942154556513
+      },
+      "synthetic_input_sha256": "bc89186c965d337fe5ea5daad3da11af0a23e08391d511e35fd7cb4a55a40638",
+      "warmups_each": 1,
+      "width": 128
+    },
+    {
+      "batch33_stats": {
+        "calls": 31,
+        "fallback_calls": 31,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {
+          "uncertain_support": 31
+        },
+        "fallback_wall_seconds": 0.0008584696333855391,
+        "fast_returns": 0,
+        "native_calls": 31,
+        "native_errors": 0,
+        "native_wall_seconds": 0.00012613879516720772,
+        "quantize_wall_seconds": 0.00019175047054886818,
+        "total_wall_seconds": 0.0019922759383916855
+      },
+      "batch_over_reference": 2.3799005283995234,
+      "batch_over_single_pair": 1.0083467884886324,
+      "calls_per_round_each": 10,
+      "cells": 33,
+      "exact_logit_words_equal": true,
+      "logit_columns": 64,
+      "median_per_call_seconds": {
+        "batch33": 6.390560884028673e-05,
+        "reference": 2.685221843421459e-05,
+        "single_pair": 6.337661761790514e-05
+      },
+      "mode": "first_cell_requires_f64",
+      "per_call_samples_seconds": {
+        "batch33": [
+          6.533919367939234e-05,
+          6.390560884028673e-05,
+          6.347880698740483e-05
+        ],
+        "reference": [
+          2.846629358828068e-05,
+          2.685221843421459e-05,
+          2.6606814935803412e-05
+        ],
+        "single_pair": [
+          6.38886122033e-05,
+          6.337661761790514e-05,
+          6.257710047066211e-05
+        ]
+      },
+      "prepare_wall_seconds": {
+        "batch33": 0.00019498495385050774,
+        "single_pair": 0.0002551979850977659
+      },
+      "rounds": 3,
+      "rows": 1,
+      "single_pair_stats": {
+        "calls": 31,
+        "fallback_calls": 31,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {
+          "uncertain_support": 31
+        },
+        "fallback_wall_seconds": 0.0008670210372656584,
+        "fast_returns": 0,
+        "native_calls": 31,
+        "native_errors": 0,
+        "native_wall_seconds": 9.356043301522732e-05,
+        "quantize_wall_seconds": 0.00019395886920392513,
+        "total_wall_seconds": 0.001969088101759553
+      },
+      "synthetic_input_sha256": "13ce3e4b20d6c4ef88479ba779d48d194b749946cfd9f52ee30eb3542a3a8435",
+      "warmups_each": 1,
+      "width": 128
+    },
+    {
+      "batch33_stats": {
+        "calls": 31,
+        "fallback_calls": 0,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {},
+        "fallback_wall_seconds": 0.0,
+        "fast_returns": 31,
+        "native_calls": 248,
+        "native_errors": 0,
+        "native_wall_seconds": 0.014517202973365784,
+        "quantize_wall_seconds": 0.00023252656683325768,
+        "total_wall_seconds": 0.01564803346991539
+      },
+      "batch_over_reference": 8.609699569962956,
+      "batch_over_single_pair": 0.6674109563168894,
+      "calls_per_round_each": 10,
+      "cells": 33,
+      "exact_logit_words_equal": true,
+      "logit_columns": 64,
+      "median_per_call_seconds": {
+        "batch33": 0.0005046033998951316,
+        "reference": 5.86087116971612e-05,
+        "single_pair": 0.0007560610072687268
+      },
+      "mode": "all_outside",
+      "per_call_samples_seconds": {
+        "batch33": [
+          0.0005043077981099486,
+          0.0005046033998951316,
+          0.0005052495980635285
+        ],
+        "reference": [
+          5.756269674748182e-05,
+          6.116440054029226e-05,
+          5.86087116971612e-05
+        ],
+        "single_pair": [
+          0.0007560610072687268,
+          0.0007558415876701474,
+          0.0007581177866086364
+        ]
+      },
+      "prepare_wall_seconds": {
+        "batch33": 0.00018780119717121124,
+        "single_pair": 0.00022350787185132504
+      },
+      "rounds": 3,
+      "rows": 8,
+      "single_pair_stats": {
+        "calls": 31,
+        "fallback_calls": 0,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {},
+        "fallback_wall_seconds": 0.0,
+        "fast_returns": 31,
+        "native_calls": 8184,
+        "native_errors": 0,
+        "native_wall_seconds": 0.021494727581739426,
+        "quantize_wall_seconds": 0.00023470190353691578,
+        "total_wall_seconds": 0.02345430408604443
+      },
+      "synthetic_input_sha256": "d688452559ef3e1ff4b8a51a4232a574ba7e112b8df55bc9ee5a5575d6bc48f5",
+      "warmups_each": 1,
+      "width": 128
+    },
+    {
+      "batch33_stats": {
+        "calls": 31,
+        "fallback_calls": 31,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {
+          "uncertain_support": 31
+        },
+        "fallback_wall_seconds": 0.0020745499059557915,
+        "fast_returns": 0,
+        "native_calls": 31,
+        "native_errors": 0,
+        "native_wall_seconds": 0.00014192750677466393,
+        "quantize_wall_seconds": 0.0002478845417499542,
+        "total_wall_seconds": 0.0033245517406612635
+      },
+      "batch_over_reference": 1.6472784291100608,
+      "batch_over_single_pair": 1.0079433197973735,
+      "calls_per_round_each": 10,
+      "cells": 33,
+      "exact_logit_words_equal": true,
+      "logit_columns": 64,
+      "median_per_call_seconds": {
+        "batch33": 0.00010742910671979189,
+        "reference": 6.52161194011569e-05,
+        "single_pair": 0.00010658248793333769
+      },
+      "mode": "first_cell_requires_f64",
+      "per_call_samples_seconds": {
+        "batch33": [
+          0.00010742910671979189,
+          0.00010782370809465646,
+          0.00010645119473338128
+        ],
+        "reference": [
+          6.52161194011569e-05,
+          6.624599918723107e-05,
+          6.466698832809925e-05
+        ],
+        "single_pair": [
+          0.00010658248793333769,
+          0.00010977149941027164,
+          0.0001054252963513136
+        ]
+      },
+      "prepare_wall_seconds": {
+        "batch33": 0.00019665714353322983,
+        "single_pair": 0.00034320191480219364
+      },
+      "rounds": 3,
+      "rows": 8,
+      "single_pair_stats": {
+        "calls": 31,
+        "fallback_calls": 31,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {
+          "uncertain_support": 31
+        },
+        "fallback_wall_seconds": 0.0020954180508852005,
+        "fast_returns": 0,
+        "native_calls": 31,
+        "native_errors": 0,
+        "native_wall_seconds": 0.00011174031533300877,
+        "quantize_wall_seconds": 0.0002540640998631716,
+        "total_wall_seconds": 0.003333019558340311
+      },
+      "synthetic_input_sha256": "456491654aebbdc674c27bc85ee42ca837f345d330e8537163e97f9e9ee52bea",
+      "warmups_each": 1,
+      "width": 128
+    },
+    {
+      "batch33_stats": {
+        "calls": 31,
+        "fallback_calls": 0,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {},
+        "fallback_wall_seconds": 0.0,
+        "fast_returns": 31,
+        "native_calls": 1984,
+        "native_errors": 0,
+        "native_wall_seconds": 0.11641724477522075,
+        "quantize_wall_seconds": 0.00047105224803090096,
+        "total_wall_seconds": 0.11847717827185988
+      },
+      "batch_over_reference": 3.8619669076955825,
+      "batch_over_single_pair": 0.6599874019303203,
+      "calls_per_round_each": 10,
+      "cells": 33,
+      "exact_logit_words_equal": true,
+      "logit_columns": 64,
+      "median_per_call_seconds": {
+        "batch33": 0.0038240466034039854,
+        "reference": 0.000990181090310216,
+        "single_pair": 0.005794120603241026
+      },
+      "mode": "all_outside",
+      "per_call_samples_seconds": {
+        "batch33": [
+          0.0038240466034039854,
+          0.0038265072973445056,
+          0.003816530597396195
+        ],
+        "reference": [
+          0.000990181090310216,
+          0.0010127041954547168,
+          0.000983519689179957
+        ],
+        "single_pair": [
+          0.005797314504161477,
+          0.005794120603241026,
+          0.005709534208290279
+        ]
+      },
+      "prepare_wall_seconds": {
+        "batch33": 0.00019452394917607307,
+        "single_pair": 0.00028273905627429485
+      },
+      "rounds": 3,
+      "rows": 64,
+      "single_pair_stats": {
+        "calls": 31,
+        "fallback_calls": 0,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {},
+        "fallback_wall_seconds": 0.0,
+        "fast_returns": 31,
+        "native_calls": 65472,
+        "native_errors": 0,
+        "native_wall_seconds": 0.1701416838914156,
+        "quantize_wall_seconds": 0.000480439281091094,
+        "total_wall_seconds": 0.17888755607418716
+      },
+      "synthetic_input_sha256": "533e39bdb5d90f940081635f1a63a778f9303befbd50064bab4830c330a07cec",
+      "warmups_each": 1,
+      "width": 128
+    },
+    {
+      "batch33_stats": {
+        "calls": 31,
+        "fallback_calls": 31,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {
+          "uncertain_support": 31
+        },
+        "fallback_wall_seconds": 0.01094545773230493,
+        "fast_returns": 0,
+        "native_calls": 31,
+        "native_errors": 0,
+        "native_wall_seconds": 0.00014513148926198483,
+        "quantize_wall_seconds": 0.00046022352762520313,
+        "total_wall_seconds": 0.012441136641427875
+      },
+      "batch_over_reference": 1.1479725630566886,
+      "batch_over_single_pair": 1.0051509909326608,
+      "calls_per_round_each": 10,
+      "cells": 33,
+      "exact_logit_words_equal": true,
+      "logit_columns": 64,
+      "median_per_call_seconds": {
+        "batch33": 0.00040135912131518127,
+        "reference": 0.000349624315276742,
+        "single_pair": 0.0003993023186922073
+      },
+      "mode": "first_cell_requires_f64",
+      "per_call_samples_seconds": {
+        "batch33": [
+          0.00040206750854849816,
+          0.000400029681622982,
+          0.00040135912131518127
+        ],
+        "reference": [
+          0.0003494289005175233,
+          0.0003522080834954977,
+          0.000349624315276742
+        ],
+        "single_pair": [
+          0.00040265959687530995,
+          0.0003988123033195734,
+          0.0003993023186922073
+        ]
+      },
+      "prepare_wall_seconds": {
+        "batch33": 0.00020375102758407593,
+        "single_pair": 0.00035635591484606266
+      },
+      "rounds": 3,
+      "rows": 64,
+      "single_pair_stats": {
+        "calls": 31,
+        "fallback_calls": 31,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {
+          "uncertain_support": 31
+        },
+        "fallback_wall_seconds": 0.010948382085189223,
+        "fast_returns": 0,
+        "native_calls": 31,
+        "native_errors": 0,
+        "native_wall_seconds": 0.00011096661910414696,
+        "quantize_wall_seconds": 0.00046283798292279243,
+        "total_wall_seconds": 0.012422768864780664
+      },
+      "synthetic_input_sha256": "6bdcd69f4bbd1a34474b7ef21a91d6a831db98687037c3022506804e86bdb36e",
+      "warmups_each": 1,
+      "width": 128
+    }
+  ],
+  "benchmark_scope": "Synthetic 64-column component; no inference or training speed claim",
+  "candidate_file_reads": 0,
+  "completed": true,
+  "cpu_seconds": 0.5622939220000001,
+  "environment": {
+    "numpy": "2.3.5",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.12.3",
+    "scipy": "1.17.0",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "threadpools": [
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas",
+        "version": "0.3.30"
+      }
+    ]
+  },
+  "field_source": {
+    "bytes": 8344,
+    "sha256": "38b235a5dff9c8620a5af6628eefca4f4d75f0804d9739264a3be58a6c6efa91"
+  },
+  "functional": [
+    {
+      "name": "outside_1_cells_1_rows",
+      "passed": true
+    },
+    {
+      "name": "outside_1_cells_8_rows",
+      "passed": true
+    },
+    {
+      "name": "outside_1_cells_64_rows",
+      "passed": true
+    },
+    {
+      "name": "active_first_last_1_0",
+      "passed": true
+    },
+    {
+      "name": "active_first_last_1_0",
+      "passed": true
+    },
+    {
+      "name": "outside_2_cells_1_rows",
+      "passed": true
+    },
+    {
+      "name": "outside_2_cells_8_rows",
+      "passed": true
+    },
+    {
+      "name": "outside_2_cells_64_rows",
+      "passed": true
+    },
+    {
+      "name": "active_first_last_2_0",
+      "passed": true
+    },
+    {
+      "name": "active_first_last_2_1",
+      "passed": true
+    },
+    {
+      "name": "outside_33_cells_1_rows",
+      "passed": true
+    },
+    {
+      "name": "outside_33_cells_8_rows",
+      "passed": true
+    },
+    {
+      "name": "outside_33_cells_64_rows",
+      "passed": true
+    },
+    {
+      "name": "active_first_last_33_0",
+      "passed": true
+    },
+    {
+      "name": "active_first_last_33_32",
+      "passed": true
+    },
+    {
+      "name": "strict_radius_neighbor_0.9999999403953552",
+      "passed": true
+    },
+    {
+      "name": "strict_radius_neighbor_1.0",
+      "passed": true
+    },
+    {
+      "name": "strict_radius_neighbor_1.0000001192092896",
+      "passed": true
+    },
+    {
+      "name": "fault_injection_last_high_byte",
+      "passed": true
+    },
+    {
+      "name": "fault_injection_truncated_record",
+      "passed": true
+    },
+    {
+      "name": "fault_injection_wrong_count",
+      "passed": true
+    },
+    {
+      "name": "native_error_int21",
+      "passed": true
+    },
+    {
+      "name": "native_error_int22",
+      "passed": true
+    },
+    {
+      "name": "native_error_RuntimeError23",
+      "passed": true
+    },
+    {
+      "name": "changed_field_uses_original_correction",
+      "passed": true
+    },
+    {
+      "name": "nan_hidden",
+      "passed": true
+    },
+    {
+      "name": "nan_logits",
+      "passed": true
+    },
+    {
+      "name": "f64_hidden",
+      "passed": true
+    },
+    {
+      "name": "quantization_range",
+      "passed": true
+    },
+    {
+      "name": "large_or_subnormal_3.4028234663852886e+38",
+      "passed": true
+    },
+    {
+      "name": "large_or_subnormal_1.401298464324817e-45",
+      "passed": true
+    },
+    {
+      "name": "64_fixed_random_radial_comparisons",
+      "passed": true
+    }
+  ],
+  "functional_checks": 32,
+  "max_internal_seconds": 60,
+  "maximum_rss_kib": 64848,
+  "model_calls": 0,
+  "native_evaluate_calls": {
+    "batch33_completed": 2651,
+    "batch33_started": 2651,
+    "single_pair_completed": 78985,
+    "single_pair_started": 78985
+  },
+  "old_sources_or_results_modified": false,
+  "passed": true,
+  "real_panel_reads": 0,
+  "scalar_artifact": {
+    "bytes": 13760,
+    "sha256": "e0b84235a517a42c8659c9cc20e36d6a92b4d48446c495a056d241bb5e1bb001"
+  },
+  "schema": "pft.hia-gate33.synthetic-comparison.v1",
+  "source_manifest": {
+    "bytes": 1505,
+    "sha256": "0ff2a616b88a79f12600d771253c6c23c43c19df66c92a1068a34a0526268db1"
+  },
+  "sources": {
+    "PLAN_ZH.md": {
+      "bytes": 2419,
+      "sha256": "418ccca30a3d463ebe80544a327cd9c1770f5548a07e9ab0b16544167275b7c6"
+    },
+    "PROTOCOL_ZH.md": {
+      "bytes": 3037,
+      "sha256": "18a2998dc95392d362e35f349b03c0790dbe40587ba74c78ab057467f89d1280"
+    },
+    "batch_prefilter.py": {
+      "bytes": 4569,
+      "sha256": "ba7bcfd46ceb0030da1357967994e86b7805079e82202bf8ffa5a2f81d4d9c95"
+    },
+    "gate33.hepta": {
+      "bytes": 6685,
+      "sha256": "3941eea9f77d81c0ff90ad265116c389bfb4382b38282be488a821588cd2719e"
+    },
+    "qualify_batch.py": {
+      "bytes": 8810,
+      "sha256": "029aac97af32f34e894bed80596df7a92ff5a26fac6a4746e07c9fd31e141277"
+    },
+    "run_batch_checks.py": {
+      "bytes": 17036,
+      "sha256": "2f5bf7c282b6b3604b8c404f190844ad96a734d0d3a4de7def429876e914cbd8"
+    }
+  },
+  "wall_budget_exceeded": false,
+  "wall_seconds": 0.5679568978957832
+}
