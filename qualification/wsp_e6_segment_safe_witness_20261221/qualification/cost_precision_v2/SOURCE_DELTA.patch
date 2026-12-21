@@ -1,0 +1,11 @@
+--- v1/affine_dominance.py
++++ v2/affine_dominance.py
+@@ -19,7 +19,7 @@
+         right=scores1[unsafe]-scores1[action]
+         margins=[left+t*(right-left) for t in (lower,upper)]
+         strict=unsafe > action
+-        good=all(x > 0 if strict else x >= 0 for x in margins)
++        good=all([x > 0 if strict else x >= 0 for x in margins])
+         comparisons.append(dict(allowed_action=action,unsafe_action=unsafe,strict=strict,
+             q0_margin_exact=str(left),e6_margin_exact=str(right),
+             lower_margin_exact=str(margins[0]),upper_margin_exact=str(margins[1]),passed=good))

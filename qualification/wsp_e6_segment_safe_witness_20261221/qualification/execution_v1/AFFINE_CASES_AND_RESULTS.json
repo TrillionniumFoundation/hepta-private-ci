@@ -1,0 +1,331 @@
+{
+  "cases": [
+    {
+      "name": "lower_index_zero_tie_passes",
+      "b": 1,
+      "allowed": [
+        2
+      ],
+      "left": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "want": true
+    },
+    {
+      "name": "higher_index_zero_tie_fails",
+      "b": 2,
+      "allowed": [
+        1
+      ],
+      "left": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "want": false
+    },
+    {
+      "name": "strict_both_endpoints_pass",
+      "b": 3,
+      "allowed": [
+        1,
+        2
+      ],
+      "left": [
+        0,
+        0,
+        1,
+        2,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "want": true
+    },
+    {
+      "name": "one_endpoint_crossing_fails",
+      "b": 3,
+      "allowed": [
+        1
+      ],
+      "left": [
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "want": false
+    },
+    {
+      "name": "other_unsafe_higher_is_irrelevant",
+      "b": 2,
+      "allowed": [
+        0,
+        1
+      ],
+      "left": [
+        0,
+        0,
+        1,
+        7,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0,
+        1,
+        8,
+        0,
+        0
+      ],
+      "want": true
+    },
+    {
+      "name": "tail_only_strict_passes",
+      "b": 2,
+      "allowed": [
+        1
+      ],
+      "left": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "lower": "3/4",
+      "want": true
+    },
+    {
+      "name": "closed_lower_strict_zero_fails",
+      "b": 2,
+      "allowed": [
+        1
+      ],
+      "left": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "lower": "1/2",
+      "want": false
+    }
+  ],
+  "outcomes": [
+    {
+      "case": "lower_index_zero_tie_passes",
+      "result": {
+        "excludes_every_allowed_winner": true,
+        "comparisons": [
+          {
+            "allowed_action": 2,
+            "unsafe_action": 1,
+            "strict": false,
+            "q0_margin_exact": "0",
+            "e6_margin_exact": "0",
+            "lower_margin_exact": "0",
+            "upper_margin_exact": "0",
+            "passed": true
+          }
+        ],
+        "endpoint_comparisons": 2
+      }
+    },
+    {
+      "case": "higher_index_zero_tie_fails",
+      "result": {
+        "excludes_every_allowed_winner": false,
+        "comparisons": [
+          {
+            "allowed_action": 1,
+            "unsafe_action": 2,
+            "strict": true,
+            "q0_margin_exact": "0",
+            "e6_margin_exact": "0",
+            "lower_margin_exact": "0",
+            "upper_margin_exact": "0",
+            "passed": false
+          }
+        ],
+        "endpoint_comparisons": 2
+      }
+    },
+    {
+      "case": "strict_both_endpoints_pass",
+      "result": {
+        "excludes_every_allowed_winner": true,
+        "comparisons": [
+          {
+            "allowed_action": 1,
+            "unsafe_action": 3,
+            "strict": true,
+            "q0_margin_exact": "2",
+            "e6_margin_exact": "2",
+            "lower_margin_exact": "2",
+            "upper_margin_exact": "2",
+            "passed": true
+          },
+          {
+            "allowed_action": 2,
+            "unsafe_action": 3,
+            "strict": true,
+            "q0_margin_exact": "1",
+            "e6_margin_exact": "1",
+            "lower_margin_exact": "1",
+            "upper_margin_exact": "1",
+            "passed": true
+          }
+        ],
+        "endpoint_comparisons": 4
+      }
+    },
+    {
+      "case": "one_endpoint_crossing_fails",
+      "result": {
+        "excludes_every_allowed_winner": false,
+        "comparisons": [
+          {
+            "allowed_action": 1,
+            "unsafe_action": 3,
+            "strict": true,
+            "q0_margin_exact": "-1",
+            "e6_margin_exact": "2",
+            "lower_margin_exact": "-1",
+            "upper_margin_exact": "2",
+            "passed": false
+          }
+        ],
+        "endpoint_comparisons": 2
+      }
+    },
+    {
+      "case": "other_unsafe_higher_is_irrelevant",
+      "result": {
+        "excludes_every_allowed_winner": true,
+        "comparisons": [
+          {
+            "allowed_action": 0,
+            "unsafe_action": 2,
+            "strict": true,
+            "q0_margin_exact": "1",
+            "e6_margin_exact": "1",
+            "lower_margin_exact": "1",
+            "upper_margin_exact": "1",
+            "passed": true
+          },
+          {
+            "allowed_action": 1,
+            "unsafe_action": 2,
+            "strict": true,
+            "q0_margin_exact": "1",
+            "e6_margin_exact": "1",
+            "lower_margin_exact": "1",
+            "upper_margin_exact": "1",
+            "passed": true
+          }
+        ],
+        "endpoint_comparisons": 4
+      }
+    },
+    {
+      "case": "tail_only_strict_passes",
+      "result": {
+        "excludes_every_allowed_winner": true,
+        "comparisons": [
+          {
+            "allowed_action": 1,
+            "unsafe_action": 2,
+            "strict": true,
+            "q0_margin_exact": "-1",
+            "e6_margin_exact": "1",
+            "lower_margin_exact": "1/2",
+            "upper_margin_exact": "1",
+            "passed": true
+          }
+        ],
+        "endpoint_comparisons": 2
+      }
+    },
+    {
+      "case": "closed_lower_strict_zero_fails",
+      "result": {
+        "excludes_every_allowed_winner": false,
+        "comparisons": [
+          {
+            "allowed_action": 1,
+            "unsafe_action": 2,
+            "strict": true,
+            "q0_margin_exact": "-1",
+            "e6_margin_exact": "1",
+            "lower_margin_exact": "0",
+            "upper_margin_exact": "1",
+            "passed": false
+          }
+        ],
+        "endpoint_comparisons": 2
+      }
+    }
+  ]
+}
