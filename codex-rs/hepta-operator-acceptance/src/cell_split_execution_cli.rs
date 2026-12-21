@@ -416,6 +416,8 @@ fn read_private_config(path: &Path) -> Result<Vec<u8>, String> {
 
 #[cfg(test)]
 mod tests {
+    use pretty_assertions::assert_eq;
+
     use super::*;
 
     #[test]
@@ -453,6 +455,7 @@ mod tests {
         assert!(revalidate_post_effect_admission("transcript", None, &mut admission).is_ok());
         assert_eq!(observations.get(), 1);
         assert!(revalidate_post_effect_admission("advance", None, &mut admission).is_err());
+        assert_eq!(observations.get(), 1);
     }
 
     #[test]
@@ -601,6 +604,24 @@ mod tests {
         // No original socket means no independently signed negative effect
         // readback, even when the local frozen plan has no prepared step.
         assert!(run_pinned_cell_split_execution_v1("transcript", &config_path, &pin).is_err());
+        assert!(!pending.exists());
+        assert!(!committed.exists());
+
+        // Mutation admission is not queried by the public historical transcript
+        // path. Original owner readback is still required: this fixture has no
+        // owner sockets, so it must retain the current refusal.
+        let transcript_admissions = std::cell::Cell::new(0_usize);
+        let transcript = run_pinned_cell_split_execution_with_admission_v1(
+            "transcript",
+            &config_path,
+            &pin,
+            |_| {
+                transcript_admissions.set(transcript_admissions.get() + 1);
+                Err("Selector revoked mutation admission".to_string())
+            },
+        );
+        assert!(transcript.is_err());
+        assert_eq!(transcript_admissions.get(), 0);
         assert!(!pending.exists());
         assert!(!committed.exists());
 

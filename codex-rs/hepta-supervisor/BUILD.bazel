@@ -2,6 +2,9 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-supervisor",
+    binary_compile_data_extra = {
+        "hepta-supervisor-paired-fixture": ["tests/support/paired_fixture.rs"],
+    },
     crate_name = "codex_hepta_supervisor",
     # This target serially exercises two- and five-pair process fleets.
     # The five-minute default has cut off real adoption on macOS ARM.

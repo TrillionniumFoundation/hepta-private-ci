@@ -2559,6 +2559,10 @@ where
     } else {
         journal.clone()
     };
+    // Legacy prepared histories keep their exact frozen-plan binding. This
+    // check grants no dispatch authority and does not require current typed
+    // owners to manufacture a different predecessor or repeat an effect.
+    let _ = retirement_predecessor.retirement_pending(&evaluated_split)?;
     let request = phase_request(
         &observation_owner_id,
         &evaluated_split,
@@ -2627,7 +2631,7 @@ fn lifecycle_prefix_before(
     let index = journal
         .events
         .iter()
-        .rposition(|event| event.to == target)
+        .rposition(|event| event.to == target && event.from != target)
         .ok_or(CellSplitAutomationErrorV1::Binding(
             "recorded lifecycle predecessor",
         ))?;
@@ -2814,6 +2818,8 @@ mod role_ledger_positive_tests;
 
 #[cfg(test)]
 mod tests {
+    mod legacy_retirement_tests;
+
     use super::*;
     use crate::CellSplitEvaluationDispositionV1;
     use codex_hepta_contracts::AgentId;
@@ -3202,6 +3208,9 @@ mod tests {
         )
         .expect("canary receipt");
         journal.finish_canary(&canary).expect("canary finish");
+        journal
+            .begin_retirement(&split)
+            .expect("retirement prepare");
         journal.retire(&split).expect("retire");
 
         // A single commit must advance each predecessor state in order. This
