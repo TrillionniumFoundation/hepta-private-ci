@@ -1,0 +1,1061 @@
+{
+  "aggregate_fit_timings": {
+    "backward": {
+      "cpu_seconds": 8.269848994000244,
+      "wall_seconds": 4.104711494874209
+    },
+    "complete_training_diagnostic": {
+      "cpu_seconds": 2.781840142000009,
+      "wall_seconds": 1.3949331580661237
+    },
+    "data_conversion": {
+      "cpu_seconds": 0.24137690500025633,
+      "wall_seconds": 0.24140214594081044
+    },
+    "gradient_validation_and_zero_materialization": {
+      "cpu_seconds": 1.8255664319999712,
+      "wall_seconds": 0.924827961018309
+    },
+    "hashing_and_failure_state_copy": {
+      "cpu_seconds": 3.4465213219999016,
+      "wall_seconds": 2.2496117756236345
+    },
+    "initialization": {
+      "cpu_seconds": 0.021207831999993765,
+      "wall_seconds": 0.02164949686266482
+    },
+    "journaling": {
+      "cpu_seconds": 6.213813317999497,
+      "wall_seconds": 19.788831442361698
+    },
+    "optimizer": {
+      "cpu_seconds": 3.51955114999985,
+      "wall_seconds": 1.7792173512279987
+    },
+    "parameter_and_optimizer_validation": {
+      "cpu_seconds": 4.1743379799996365,
+      "wall_seconds": 2.0498323359061033
+    },
+    "recording": {
+      "cpu_seconds": 47.780412509999955,
+      "wall_seconds": 27.453660138184205
+    },
+    "selected_forward_and_return": {
+      "cpu_seconds": 31.518667804999936,
+      "wall_seconds": 17.613414051244035
+    }
+  },
+  "backward_macs": null,
+  "elapsed_before_result_and_manifest": {
+    "cpu_seconds": 115.127644516,
+    "wall_seconds": 82.58789130509831
+  },
+  "initial_timings": {
+    "1103": {
+      "complete_training_diagnostic": {
+        "cpu_seconds": 0.34609755899999994,
+        "wall_seconds": 0.19647335703484714
+      },
+      "final_recording": {
+        "cpu_seconds": 0.09508430999999984,
+        "wall_seconds": 0.09294860507361591
+      },
+      "initial_recording": {
+        "cpu_seconds": 0.012520150999999924,
+        "wall_seconds": 0.01253217994235456
+      },
+      "initialization": {
+        "cpu_seconds": 0.003996481999999801,
+        "wall_seconds": 0.01705161901190877
+      }
+    },
+    "2207": {
+      "complete_training_diagnostic": {
+        "cpu_seconds": 0.30184215399999914,
+        "wall_seconds": 0.15165527095086873
+      },
+      "final_recording": {
+        "cpu_seconds": 0.0964486210000004,
+        "wall_seconds": 0.09401225205510855
+      },
+      "initial_recording": {
+        "cpu_seconds": 0.012620658999999534,
+        "wall_seconds": 0.012618563137948513
+      },
+      "initialization": {
+        "cpu_seconds": 0.0027345550000035246,
+        "wall_seconds": 0.004680248908698559
+      }
+    },
+    "3301": {
+      "complete_training_diagnostic": {
+        "cpu_seconds": 0.2707530579999968,
+        "wall_seconds": 0.13571817590855062
+      },
+      "final_recording": {
+        "cpu_seconds": 0.0953225780000082,
+        "wall_seconds": 0.09239892987534404
+      },
+      "initial_recording": {
+        "cpu_seconds": 0.01217231100000049,
+        "wall_seconds": 0.012231972999870777
+      },
+      "initialization": {
+        "cpu_seconds": 0.002634077000010393,
+        "wall_seconds": 0.004563811933621764
+      }
+    }
+  },
+  "returned_diagnostic_forward_macs": 2624869632,
+  "returned_full_training_diagnostics": 12,
+  "rows": [
+    {
+      "arm": "event_bound_loo",
+      "change_from_initial": {
+        "greedy_utility": 0.011872017946715219,
+        "h": 0.005892486281481979,
+        "lower": 0.018529069868374437,
+        "same_generator_static_utility": 0.0141232470555136,
+        "stochastic_utility": 0.012388627764167603,
+        "tv": -0.005892486281481899
+      },
+      "changed_parameter_count": 18,
+      "final": {
+        "greedy_macs": 7219.569416730139,
+        "greedy_minus_same_generator_static": 0.026650474248320403,
+        "greedy_quality": 0.8319069566420432,
+        "greedy_route_probability": [
+          0.6745672884154007,
+          0.3245276550255364,
+          0.0009050565590623051,
+          0.0,
+          0.0
+        ],
+        "greedy_utility": 0.7958091095583925,
+        "h": 0.9865740534088628,
+        "h_greedy": 0.9865740534088628,
+        "lower": 0.7802213798825232,
+        "minimum_confidence_gap": 1.5010443993514887e-06,
+        "minimum_greedy_gap": 0.11285980378527229,
+        "same_generator_static_quality": 0.814118635310072,
+        "same_generator_static_utility": 0.769158635310072,
+        "stochastic_macs": 7221.7521477138935,
+        "stochastic_minus_same_generator_static": 0.025053654996143402,
+        "stochastic_quality": 0.8303210510447849,
+        "stochastic_route_probability": [
+          0.6753345569819186,
+          0.3227720445811445,
+          0.0018881295055603487,
+          3.6203219992523965e-06,
+          1.6486093770325915e-06
+        ],
+        "stochastic_utility": 0.7942122903062154,
+        "tv": 0.013425946591137255,
+        "tv_l1": 0.013425946591137253
+      },
+      "key": "1103_event_bound_loo",
+      "progress": {
+        "actual_training_forward_macs": 333781184,
+        "attempted_updates": 600,
+        "backward_attempts": 600,
+        "backward_returned": 600,
+        "closed_updates": 600,
+        "completed_pi_paths": 76800,
+        "logical_inference_macs": 556193984,
+        "optimizer_attempts": 600,
+        "optimizer_returned": 600
+      },
+      "seed": 1103,
+      "timings": {
+        "backward": {
+          "cpu_seconds": 0.8726831259999592,
+          "wall_seconds": 0.4206004934385419
+        },
+        "complete_training_diagnostic": {
+          "cpu_seconds": 0.2903470819999967,
+          "wall_seconds": 0.14568951120600104
+        },
+        "data_conversion": {
+          "cpu_seconds": 0.02301649600006428,
+          "wall_seconds": 0.02300469484180212
+        },
+        "gradient_validation_and_zero_materialization": {
+          "cpu_seconds": 0.19310147999991756,
+          "wall_seconds": 0.09806967270560563
+        },
+        "hashing_and_failure_state_copy": {
+          "cpu_seconds": 0.38630578399992643,
+          "wall_seconds": 0.2330152012873441
+        },
+        "initialization": {
+          "cpu_seconds": 0.0024145970000013506,
+          "wall_seconds": 0.0024124549236148596
+        },
+        "journaling": {
+          "cpu_seconds": 0.7052557129997439,
+          "wall_seconds": 2.1456796238198876
+        },
+        "optimizer": {
+          "cpu_seconds": 0.3064330979999532,
+          "wall_seconds": 0.17535131727345288
+        },
+        "parameter_and_optimizer_validation": {
+          "cpu_seconds": 0.4585539270000112,
+          "wall_seconds": 0.2188238948583603
+        },
+        "recording": {
+          "cpu_seconds": 5.2727280180000875,
+          "wall_seconds": 3.02991457702592
+        },
+        "selected_forward_and_return": {
+          "cpu_seconds": 3.2434069660000624,
+          "wall_seconds": 1.8279619356617332
+        }
+      }
+    },
+    {
+      "arm": "path_loo",
+      "change_from_initial": {
+        "greedy_utility": 0.013160455987780595,
+        "h": 0.0026776817548103127,
+        "lower": 0.016461879378879996,
+        "same_generator_static_utility": 0.014247439902827841,
+        "stochastic_utility": 0.013671520775827117,
+        "tv": -0.0026776817548103196
+      },
+      "changed_parameter_count": 18,
+      "final": {
+        "greedy_macs": 7215.703562170389,
+        "greedy_minus_same_generator_static": 0.027814719442071496,
+        "greedy_quality": 0.8331760654103099,
+        "greedy_route_probability": [
+          0.6766158835741217,
+          0.3218135474167624,
+          0.0015705690091163689,
+          0.0,
+          0.0
+        ],
+        "greedy_utility": 0.7970975475994578,
+        "h": 0.9833592488821912,
+        "h_greedy": 0.9833592488821912,
+        "lower": 0.7781541893930287,
+        "minimum_confidence_gap": 1.3198812720375573e-06,
+        "minimum_greedy_gap": 0.22729067723090643,
+        "same_generator_static_quality": 0.8142428281573864,
+        "same_generator_static_utility": 0.7692828281573862,
+        "stochastic_macs": 7223.297656184335,
+        "stochastic_minus_same_generator_static": 0.02621235516048865,
+        "stochastic_quality": 0.8316116715987966,
+        "stochastic_route_probability": [
+          0.6756231670177484,
+          0.32196576269603516,
+          0.0024065323066896353,
+          3.2786338225071173e-06,
+          1.2593457044449963e-06
+        ],
+        "stochastic_utility": 0.7954951833178749,
+        "tv": 0.016640751117808834,
+        "tv_l1": 0.016640751117808834
+      },
+      "key": "1103_path_loo",
+      "progress": {
+        "actual_training_forward_macs": 334965632,
+        "attempted_updates": 600,
+        "backward_attempts": 600,
+        "backward_returned": 600,
+        "closed_updates": 600,
+        "completed_pi_paths": 76800,
+        "logical_inference_macs": 557378432,
+        "optimizer_attempts": 600,
+        "optimizer_returned": 600
+      },
+      "seed": 1103,
+      "timings": {
+        "backward": {
+          "cpu_seconds": 0.9798683859999855,
+          "wall_seconds": 0.4849915015511215
+        },
+        "complete_training_diagnostic": {
+          "cpu_seconds": 0.32964598799999933,
+          "wall_seconds": 0.16524457093328238
+        },
+        "data_conversion": {
+          "cpu_seconds": 0.029698121000024003,
+          "wall_seconds": 0.029686938039958477
+        },
+        "gradient_validation_and_zero_materialization": {
+          "cpu_seconds": 0.20954368200001738,
+          "wall_seconds": 0.10553641035221517
+        },
+        "hashing_and_failure_state_copy": {
+          "cpu_seconds": 0.40107601800004744,
+          "wall_seconds": 0.26293260836973786
+        },
+        "initialization": {
+          "cpu_seconds": 0.002385322000002077,
+          "wall_seconds": 0.0023893520701676607
+        },
+        "journaling": {
+          "cpu_seconds": 0.7337697800001095,
+          "wall_seconds": 2.3118064228910953
+        },
+        "optimizer": {
+          "cpu_seconds": 0.4510477750000348,
+          "wall_seconds": 0.21587301441468298
+        },
+        "parameter_and_optimizer_validation": {
+          "cpu_seconds": 0.45853311199994806,
+          "wall_seconds": 0.23363671079277992
+        },
+        "recording": {
+          "cpu_seconds": 5.354732865000074,
+          "wall_seconds": 3.0897474221419543
+        },
+        "selected_forward_and_return": {
+          "cpu_seconds": 3.70272740700004,
+          "wall_seconds": 2.0678203443530947
+        }
+      }
+    },
+    {
+      "arm": "path_zero",
+      "change_from_initial": {
+        "greedy_utility": 0.01749250032888383,
+        "h": 0.0031683727789763028,
+        "lower": 0.021127503437495698,
+        "same_generator_static_utility": 0.019552350578666777,
+        "stochastic_utility": 0.017825805531979988,
+        "tv": -0.003168372778976341
+      },
+      "changed_parameter_count": 18,
+      "final": {
+        "greedy_macs": 7209.545775785836,
+        "greedy_minus_same_generator_static": 0.02684185310733598,
+        "greedy_quality": 0.8374773208194903,
+        "greedy_route_probability": [
+          0.6779880025814706,
+          0.3207198040764005,
+          0.0012921933421281896,
+          0.0,
+          0.0
+        ],
+        "greedy_utility": 0.8014295919405611,
+        "h": 0.9838499399063572,
+        "h_greedy": 0.9838499399063572,
+        "lower": 0.7828198134516444,
+        "minimum_confidence_gap": 1.206941237201635e-06,
+        "minimum_greedy_gap": 0.14834404137968626,
+        "same_generator_static_quality": 0.8195477388332252,
+        "same_generator_static_utility": 0.7745877388332252,
+        "stochastic_macs": 7218.334804206747,
+        "stochastic_minus_same_generator_static": 0.025061729240802643,
+        "stochastic_quality": 0.8357411420950616,
+        "stochastic_route_probability": [
+          0.6770536911896022,
+          0.32053043694015754,
+          0.002412795851960064,
+          2.2929688976499073e-06,
+          7.830493837130459e-07
+        ],
+        "stochastic_utility": 0.7996494680740278,
+        "tv": 0.016150060093642813,
+        "tv_l1": 0.016150060093642813
+      },
+      "key": "1103_path_zero",
+      "progress": {
+        "actual_training_forward_macs": 332953280,
+        "attempted_updates": 600,
+        "backward_attempts": 600,
+        "backward_returned": 600,
+        "closed_updates": 600,
+        "completed_pi_paths": 76800,
+        "logical_inference_macs": 555366080,
+        "optimizer_attempts": 600,
+        "optimizer_returned": 600
+      },
+      "seed": 1103,
+      "timings": {
+        "backward": {
+          "cpu_seconds": 0.9463402030000032,
+          "wall_seconds": 0.47400933876633644
+        },
+        "complete_training_diagnostic": {
+          "cpu_seconds": 0.36827104000000155,
+          "wall_seconds": 0.18460388202220201
+        },
+        "data_conversion": {
+          "cpu_seconds": 0.028135998999994083,
+          "wall_seconds": 0.0282543464563787
+        },
+        "gradient_validation_and_zero_materialization": {
+          "cpu_seconds": 0.1973100330000408,
+          "wall_seconds": 0.10324105620384216
+        },
+        "hashing_and_failure_state_copy": {
+          "cpu_seconds": 0.3663132030000136,
+          "wall_seconds": 0.2514048144221306
+        },
+        "initialization": {
+          "cpu_seconds": 0.0023433129999999025,
+          "wall_seconds": 0.0027891278732568026
+        },
+        "journaling": {
+          "cpu_seconds": 0.7370247229999705,
+          "wall_seconds": 2.301852782955393
+        },
+        "optimizer": {
+          "cpu_seconds": 0.40143421499999254,
+          "wall_seconds": 0.20381402294151485
+        },
+        "parameter_and_optimizer_validation": {
+          "cpu_seconds": 0.47879395400000524,
+          "wall_seconds": 0.22959138872101903
+        },
+        "recording": {
+          "cpu_seconds": 5.332661777,
+          "wall_seconds": 3.0602080901153386
+        },
+        "selected_forward_and_return": {
+          "cpu_seconds": 3.600393698000009,
+          "wall_seconds": 2.005664832191542
+        }
+      }
+    },
+    {
+      "arm": "event_bound_loo",
+      "change_from_initial": {
+        "greedy_utility": 0.011756256317892344,
+        "h": 0.007298982696427481,
+        "lower": 0.019270260734797207,
+        "same_generator_static_utility": 0.009315273021944903,
+        "stochastic_utility": 0.011664136846504136,
+        "tv": -0.00729898269642743
+      },
+      "changed_parameter_count": 18,
+      "final": {
+        "greedy_macs": 7220.118645957601,
+        "greedy_minus_same_generator_static": 0.024272118168798384,
+        "greedy_quality": 0.8590045749292606,
+        "greedy_route_probability": [
+          0.6753719427132235,
+          0.32304202194965864,
+          0.0015860353371189042,
+          0.0,
+          0.0
+        ],
+        "greedy_utility": 0.8229039816994727,
+        "h": 0.9912123170327188,
+        "h_greedy": 0.9912123170327186,
+        "lower": 0.8129950788194804,
+        "minimum_confidence_gap": 1.2546557941350488e-06,
+        "minimum_greedy_gap": 0.12762532480094907,
+        "same_generator_static_quality": 0.8435918635306742,
+        "same_generator_static_utility": 0.7986318635306743,
+        "stochastic_macs": 7218.888524090968,
+        "stochastic_minus_same_generator_static": 0.02352068395535058,
+        "stochastic_quality": 0.8582469901064796,
+        "stochastic_route_probability": [
+          0.6762475661034798,
+          0.3217888047162412,
+          0.0019505825246240842,
+          1.1478106408684541e-05,
+          1.5685492459671343e-06
+        ],
+        "stochastic_utility": 0.8221525474860248,
+        "tv": 0.008787682967281248,
+        "tv_l1": 0.00878768296728124
+      },
+      "key": "2207_event_bound_loo",
+      "progress": {
+        "actual_training_forward_macs": 332568064,
+        "attempted_updates": 600,
+        "backward_attempts": 600,
+        "backward_returned": 600,
+        "closed_updates": 600,
+        "completed_pi_paths": 76800,
+        "logical_inference_macs": 554980864,
+        "optimizer_attempts": 600,
+        "optimizer_returned": 600
+      },
+      "seed": 2207,
+      "timings": {
+        "backward": {
+          "cpu_seconds": 0.8440983400001443,
+          "wall_seconds": 0.42894801194779575
+        },
+        "complete_training_diagnostic": {
+          "cpu_seconds": 0.2655957810000018,
+          "wall_seconds": 0.13334556599147618
+        },
+        "data_conversion": {
+          "cpu_seconds": 0.023852265000144257,
+          "wall_seconds": 0.023841984570026398
+        },
+        "gradient_validation_and_zero_materialization": {
+          "cpu_seconds": 0.2135296780000573,
+          "wall_seconds": 0.09975063218735158
+        },
+        "hashing_and_failure_state_copy": {
+          "cpu_seconds": 0.3680048690001172,
+          "wall_seconds": 0.237944912398234
+        },
+        "initialization": {
+          "cpu_seconds": 0.0021807889999934105,
+          "wall_seconds": 0.0021801709663122892
+        },
+        "journaling": {
+          "cpu_seconds": 0.5755611590001735,
+          "wall_seconds": 1.9970952973235399
+        },
+        "optimizer": {
+          "cpu_seconds": 0.3734995709999822,
+          "wall_seconds": 0.17843063571490347
+        },
+        "parameter_and_optimizer_validation": {
+          "cpu_seconds": 0.43147127799966256,
+          "wall_seconds": 0.2206034876871854
+        },
+        "recording": {
+          "cpu_seconds": 5.256492658999775,
+          "wall_seconds": 2.986061681061983
+        },
+        "selected_forward_and_return": {
+          "cpu_seconds": 3.3443073540001222,
+          "wall_seconds": 1.86446747998707
+        }
+      }
+    },
+    {
+      "arm": "path_loo",
+      "change_from_initial": {
+        "greedy_utility": 0.01570748845035219,
+        "h": 0.004048443827107895,
+        "lower": 0.01949925502767591,
+        "same_generator_static_utility": 0.013108532171720144,
+        "stochastic_utility": 0.01528045268432332,
+        "tv": -0.004048443827107867
+      },
+      "changed_parameter_count": 18,
+      "final": {
+        "greedy_macs": 7212.644906124145,
+        "greedy_minus_same_generator_static": 0.024430091151482945,
+        "greedy_quality": 0.8629184383625532,
+        "greedy_route_probability": [
+          0.6775903969295255,
+          0.3207699499425647,
+          0.0016396531279087908,
+          0.0,
+          0.0
+        ],
+        "greedy_utility": 0.8268552138319325,
+        "h": 0.9879617781633993,
+        "h_greedy": 0.9879617781633993,
+        "lower": 0.8132240731123591,
+        "minimum_confidence_gap": 1.0316474761726694e-06,
+        "minimum_greedy_gap": 0.12262663788882677,
+        "same_generator_static_quality": 0.8473851226804496,
+        "same_generator_static_utility": 0.8024251226804495,
+        "stochastic_macs": 7218.420963087461,
+        "stochastic_minus_same_generator_static": 0.023343740643394464,
+        "stochastic_quality": 0.8618609681392813,
+        "stochastic_route_probability": [
+          0.6768442168019102,
+          0.320870015370913,
+          0.002281747868517014,
+          3.3351749398714234e-06,
+          6.847837203623754e-07
+        ],
+        "stochastic_utility": 0.825768863323844,
+        "tv": 0.012038221836600811,
+        "tv_l1": 0.012038221836600803
+      },
+      "key": "2207_path_loo",
+      "progress": {
+        "actual_training_forward_macs": 335203296,
+        "attempted_updates": 600,
+        "backward_attempts": 600,
+        "backward_returned": 600,
+        "closed_updates": 600,
+        "completed_pi_paths": 76800,
+        "logical_inference_macs": 557616096,
+        "optimizer_attempts": 600,
+        "optimizer_returned": 600
+      },
+      "seed": 2207,
+      "timings": {
+        "backward": {
+          "cpu_seconds": 0.9364290639999808,
+          "wall_seconds": 0.4614050730597228
+        },
+        "complete_training_diagnostic": {
+          "cpu_seconds": 0.2681156650000105,
+          "wall_seconds": 0.13432055106386542
+        },
+        "data_conversion": {
+          "cpu_seconds": 0.028468015000044034,
+          "wall_seconds": 0.02846200461499393
+        },
+        "gradient_validation_and_zero_materialization": {
+          "cpu_seconds": 0.20287077999992675,
+          "wall_seconds": 0.10380233591422439
+        },
+        "hashing_and_failure_state_copy": {
+          "cpu_seconds": 0.3759751239997584,
+          "wall_seconds": 0.25456646690145135
+        },
+        "initialization": {
+          "cpu_seconds": 0.002329527999997083,
+          "wall_seconds": 0.0023288389202207327
+        },
+        "journaling": {
+          "cpu_seconds": 0.6795944720001401,
+          "wall_seconds": 2.1475573675706983
+        },
+        "optimizer": {
+          "cpu_seconds": 0.3783259379999464,
+          "wall_seconds": 0.19656018214300275
+        },
+        "parameter_and_optimizer_validation": {
+          "cpu_seconds": 0.4656396089998296,
+          "wall_seconds": 0.22831254452466965
+        },
+        "recording": {
+          "cpu_seconds": 5.377543746000043,
+          "wall_seconds": 3.1175006919074804
+        },
+        "selected_forward_and_return": {
+          "cpu_seconds": 3.501265924999899,
+          "wall_seconds": 1.9603463562671095
+        }
+      }
+    },
+    {
+      "arm": "path_zero",
+      "change_from_initial": {
+        "greedy_utility": 0.016919474493672704,
+        "h": 0.004346313460755757,
+        "lower": 0.020773804257527062,
+        "same_generator_static_utility": 0.014559581661083953,
+        "stochastic_utility": 0.016244597926342808,
+        "tv": -0.0043463134607557435
+      },
+      "changed_parameter_count": 14,
+      "final": {
+        "greedy_macs": 7202.245768176744,
+        "greedy_minus_same_generator_static": 0.024191027705439693,
+        "greedy_quality": 0.8640784287161368,
+        "greedy_route_probability": [
+          0.6798671046684603,
+          0.31899202088747863,
+          0.0011408744440612355,
+          0.0,
+          0.0
+        ],
+        "greedy_utility": 0.828067199875253,
+        "h": 0.9882596477970471,
+        "h_greedy": 0.9882596477970471,
+        "lower": 0.8144986223422103,
+        "minimum_confidence_gap": 1.0828303949666153e-06,
+        "minimum_greedy_gap": 0.10398973039021883,
+        "same_generator_static_quality": 0.8488361721698133,
+        "same_generator_static_utility": 0.8038761721698133,
+        "stochastic_macs": 7202.865878502969,
+        "stochastic_minus_same_generator_static": 0.02285683639605016,
+        "stochastic_quality": 0.8627473379583783,
+        "stochastic_route_probability": [
+          0.6805792865071891,
+          0.3176485605565702,
+          0.0017697570774403283,
+          2.1061967988670965e-06,
+          2.8966200256160696e-07
+        ],
+        "stochastic_utility": 0.8267330085658635,
+        "tv": 0.011740352202952935,
+        "tv_l1": 0.011740352202952928
+      },
+      "key": "2207_path_zero",
+      "progress": {
+        "actual_training_forward_macs": 334023680,
+        "attempted_updates": 600,
+        "backward_attempts": 600,
+        "backward_returned": 600,
+        "closed_updates": 600,
+        "completed_pi_paths": 76800,
+        "logical_inference_macs": 556436480,
+        "optimizer_attempts": 600,
+        "optimizer_returned": 600
+      },
+      "seed": 2207,
+      "timings": {
+        "backward": {
+          "cpu_seconds": 0.8727451710000267,
+          "wall_seconds": 0.4266936043277383
+        },
+        "complete_training_diagnostic": {
+          "cpu_seconds": 0.2829359879999984,
+          "wall_seconds": 0.1420896949712187
+        },
+        "data_conversion": {
+          "cpu_seconds": 0.023702577999969776,
+          "wall_seconds": 0.023689857684075832
+        },
+        "gradient_validation_and_zero_materialization": {
+          "cpu_seconds": 0.1923622830000511,
+          "wall_seconds": 0.09927918994799256
+        },
+        "hashing_and_failure_state_copy": {
+          "cpu_seconds": 0.36269822700009513,
+          "wall_seconds": 0.23767947452142835
+        },
+        "initialization": {
+          "cpu_seconds": 0.0024095480000028147,
+          "wall_seconds": 0.00240855710580945
+        },
+        "journaling": {
+          "cpu_seconds": 0.7103835309999269,
+          "wall_seconds": 2.230339496396482
+        },
+        "optimizer": {
+          "cpu_seconds": 0.35198140400004263,
+          "wall_seconds": 0.18085643462836742
+        },
+        "parameter_and_optimizer_validation": {
+          "cpu_seconds": 0.47097982700001495,
+          "wall_seconds": 0.2229770552366972
+        },
+        "recording": {
+          "cpu_seconds": 5.259553245000092,
+          "wall_seconds": 3.0028313738293946
+        },
+        "selected_forward_and_return": {
+          "cpu_seconds": 3.265371664000142,
+          "wall_seconds": 1.833750172285363
+        }
+      }
+    },
+    {
+      "arm": "event_bound_loo",
+      "change_from_initial": {
+        "greedy_utility": 0.006248765883361762,
+        "h": 0.006956211593494688,
+        "lower": 0.014320674820632484,
+        "same_generator_static_utility": 0.004855446156704968,
+        "stochastic_utility": 0.007071745843283406,
+        "tv": -0.0069562115934948
+      },
+      "changed_parameter_count": 18,
+      "final": {
+        "greedy_macs": 7053.977426923423,
+        "greedy_minus_same_generator_static": 0.02418339021069603,
+        "greedy_quality": 0.8656405047469692,
+        "greedy_route_probability": [
+          0.7230034061838155,
+          0.27541110118376383,
+          0.0015854926324210112,
+          0.0,
+          0.0
+        ],
+        "greedy_utility": 0.8303706176123521,
+        "h": 0.9932642748962949,
+        "h_greedy": 0.9932642748962949,
+        "lower": 0.8225659990606496,
+        "minimum_confidence_gap": 1.430607046461183e-06,
+        "minimum_greedy_gap": 0.11231559972848167,
+        "same_generator_static_quality": 0.851147227401656,
+        "same_generator_static_utility": 0.8061872274016559,
+        "stochastic_macs": 7059.618758762796,
+        "stochastic_minus_same_generator_static": 0.02339793607506232,
+        "stochastic_quality": 0.8648832572705324,
+        "stochastic_route_probability": [
+          0.7222140525953457,
+          0.2756123286292499,
+          0.002169828475752907,
+          3.1934718219840763e-06,
+          5.968278293525098e-07
+        ],
+        "stochastic_utility": 0.8295851634767184,
+        "tv": 0.006735725103704908,
+        "tv_l1": 0.006735725103704909
+      },
+      "key": "3301_event_bound_loo",
+      "progress": {
+        "actual_training_forward_macs": 321768416,
+        "attempted_updates": 600,
+        "backward_attempts": 600,
+        "backward_returned": 600,
+        "closed_updates": 600,
+        "completed_pi_paths": 76800,
+        "logical_inference_macs": 544181216,
+        "optimizer_attempts": 600,
+        "optimizer_returned": 600
+      },
+      "seed": 3301,
+      "timings": {
+        "backward": {
+          "cpu_seconds": 0.9435816479998635,
+          "wall_seconds": 0.4744399287737906
+        },
+        "complete_training_diagnostic": {
+          "cpu_seconds": 0.3322950329999941,
+          "wall_seconds": 0.16654505184851587
+        },
+        "data_conversion": {
+          "cpu_seconds": 0.02932746800007635,
+          "wall_seconds": 0.029311448568478227
+        },
+        "gradient_validation_and_zero_materialization": {
+          "cpu_seconds": 0.21229898399990077,
+          "wall_seconds": 0.10527980304323137
+        },
+        "hashing_and_failure_state_copy": {
+          "cpu_seconds": 0.4223477980002457,
+          "wall_seconds": 0.25900064408779144
+        },
+        "initialization": {
+          "cpu_seconds": 0.002469529999999054,
+          "wall_seconds": 0.002467527985572815
+        },
+        "journaling": {
+          "cpu_seconds": 0.6620622129998566,
+          "wall_seconds": 2.145216627512127
+        },
+        "optimizer": {
+          "cpu_seconds": 0.4378243669999762,
+          "wall_seconds": 0.2140579556580633
+        },
+        "parameter_and_optimizer_validation": {
+          "cpu_seconds": 0.43868509799987976,
+          "wall_seconds": 0.23089585034176707
+        },
+        "recording": {
+          "cpu_seconds": 5.295917643999928,
+          "wall_seconds": 3.049947352381423
+        },
+        "selected_forward_and_return": {
+          "cpu_seconds": 3.646378430000084,
+          "wall_seconds": 2.029516977025196
+        }
+      }
+    },
+    {
+      "arm": "path_loo",
+      "change_from_initial": {
+        "greedy_utility": 0.008963993425240124,
+        "h": 0.003932390574086342,
+        "lower": 0.01347363939388646,
+        "same_generator_static_utility": 0.007725898350294691,
+        "stochastic_utility": 0.009375773824442879,
+        "tv": -0.003932390574086106
+      },
+      "changed_parameter_count": 18,
+      "final": {
+        "greedy_macs": 7038.980308357542,
+        "greedy_minus_same_generator_static": 0.024028165558984953,
+        "greedy_quality": 0.8682807466960183,
+        "greedy_route_probability": [
+          0.7277420547570413,
+          0.2703617205371759,
+          0.0018962247057835485,
+          0.0,
+          0.0
+        ],
+        "greedy_utility": 0.8330858451542305,
+        "h": 0.9902404538768865,
+        "h_greedy": 0.9902404538768865,
+        "lower": 0.8217189636339036,
+        "minimum_confidence_gap": 1.5648382608082917e-06,
+        "minimum_greedy_gap": 0.1285429360750514,
+        "same_generator_static_quality": 0.8540176795952457,
+        "same_generator_static_utility": 0.8090576795952457,
+        "stochastic_macs": 7042.111269516357,
+        "stochastic_minus_same_generator_static": 0.022831511862632173,
+        "stochastic_quality": 0.8670997478054595,
+        "stochastic_route_probability": [
+          0.7277479048583452,
+          0.2697149933540143,
+          0.002534675244502004,
+          2.148733508237333e-06,
+          2.778096303237353e-07
+        ],
+        "stochastic_utility": 0.8318891914578779,
+        "tv": 0.009759546123113602,
+        "tv_l1": 0.009759546123113605
+      },
+      "key": "3301_path_loo",
+      "progress": {
+        "actual_training_forward_macs": 320424384,
+        "attempted_updates": 600,
+        "backward_attempts": 600,
+        "backward_returned": 600,
+        "closed_updates": 600,
+        "completed_pi_paths": 76800,
+        "logical_inference_macs": 542837184,
+        "optimizer_attempts": 600,
+        "optimizer_returned": 600
+      },
+      "seed": 3301,
+      "timings": {
+        "backward": {
+          "cpu_seconds": 1.0079927580001282,
+          "wall_seconds": 0.5055200029164553
+        },
+        "complete_training_diagnostic": {
+          "cpu_seconds": 0.3374608780000017,
+          "wall_seconds": 0.1689746140036732
+        },
+        "data_conversion": {
+          "cpu_seconds": 0.030807359999982964,
+          "wall_seconds": 0.03079230897128582
+        },
+        "gradient_validation_and_zero_materialization": {
+          "cpu_seconds": 0.21522308199998008,
+          "wall_seconds": 0.11031909682787955
+        },
+        "hashing_and_failure_state_copy": {
+          "cpu_seconds": 0.4127526540000872,
+          "wall_seconds": 0.27116044028662145
+        },
+        "initialization": {
+          "cpu_seconds": 0.002449190999996631,
+          "wall_seconds": 0.002448032144457102
+        },
+        "journaling": {
+          "cpu_seconds": 0.6951206350000803,
+          "wall_seconds": 2.2601076213177294
+        },
+        "optimizer": {
+          "cpu_seconds": 0.4490652749997963,
+          "wall_seconds": 0.22758281510323286
+        },
+        "parameter_and_optimizer_validation": {
+          "cpu_seconds": 0.5044569220000739,
+          "wall_seconds": 0.24314241344109178
+        },
+        "recording": {
+          "cpu_seconds": 5.394519172000173,
+          "wall_seconds": 3.1441940874792635
+        },
+        "selected_forward_and_return": {
+          "cpu_seconds": 3.890853441999809,
+          "wall_seconds": 2.153935150243342
+        }
+      }
+    },
+    {
+      "arm": "path_zero",
+      "change_from_initial": {
+        "greedy_utility": 0.009549001141782032,
+        "h": 0.0033767416687303653,
+        "lower": 0.014103528009429267,
+        "same_generator_static_utility": 0.009444717351298593,
+        "stochastic_utility": 0.010584693051278737,
+        "tv": -0.003376741668730303
+      },
+      "changed_parameter_count": 18,
+      "final": {
+        "greedy_macs": 7073.769885393315,
+        "greedy_minus_same_generator_static": 0.022894354274522796,
+        "greedy_quality": 0.869039702297739,
+        "greedy_route_probability": [
+          0.7173533826257674,
+          0.2810438405901444,
+          0.0016027767840886653,
+          0.0,
+          0.0
+        ],
+        "greedy_utility": 0.8336708528707724,
+        "h": 0.9896848049715306,
+        "h_greedy": 0.9896848049715306,
+        "lower": 0.8223488522494464,
+        "minimum_confidence_gap": 1.4518892540412732e-06,
+        "minimum_greedy_gap": 0.09336875651031291,
+        "same_generator_static_quality": 0.8557364985962496,
+        "same_generator_static_utility": 0.8107764985962496,
+        "stochastic_macs": 7083.594062295702,
+        "stochastic_minus_same_generator_static": 0.02232161208846419,
+        "stochastic_quality": 0.8685160809961924,
+        "stochastic_route_probability": [
+          0.7156518634426209,
+          0.28195475761583283,
+          0.0023909924939023975,
+          2.127950118156054e-06,
+          2.5849752599984554e-07
+        ],
+        "stochastic_utility": 0.8330981106847137,
+        "tv": 0.010315195028469405,
+        "tv_l1": 0.010315195028469405
+      },
+      "key": "3301_path_zero",
+      "progress": {
+        "actual_training_forward_macs": 320196256,
+        "attempted_updates": 600,
+        "backward_attempts": 600,
+        "backward_returned": 600,
+        "closed_updates": 600,
+        "completed_pi_paths": 76800,
+        "logical_inference_macs": 542609056,
+        "optimizer_attempts": 600,
+        "optimizer_returned": 600
+      },
+      "seed": 3301,
+      "timings": {
+        "backward": {
+          "cpu_seconds": 0.8661102980001516,
+          "wall_seconds": 0.4281035400927067
+        },
+        "complete_training_diagnostic": {
+          "cpu_seconds": 0.3071726870000049,
+          "wall_seconds": 0.15411971602588892
+        },
+        "data_conversion": {
+          "cpu_seconds": 0.02436860299995658,
+          "wall_seconds": 0.02435856219381094
+        },
+        "gradient_validation_and_zero_materialization": {
+          "cpu_seconds": 0.18932643000007943,
+          "wall_seconds": 0.09954976383596659
+        },
+        "hashing_and_failure_state_copy": {
+          "cpu_seconds": 0.3510476449996105,
+          "wall_seconds": 0.2419072133488953
+        },
+        "initialization": {
+          "cpu_seconds": 0.0022260140000014417,
+          "wall_seconds": 0.002225434873253107
+        },
+        "journaling": {
+          "cpu_seconds": 0.7150410919994954,
+          "wall_seconds": 2.249176202574745
+        },
+        "optimizer": {
+          "cpu_seconds": 0.3699395070001259,
+          "wall_seconds": 0.18669097335077822
+        },
+        "parameter_and_optimizer_validation": {
+          "cpu_seconds": 0.46722425300021087,
+          "wall_seconds": 0.2218489903025329
+        },
+        "recording": {
+          "cpu_seconds": 5.236263383999784,
+          "wall_seconds": 2.973254862241447
+        },
+        "selected_forward_and_return": {
+          "cpu_seconds": 3.3239629189997686,
+          "wall_seconds": 1.8699508032295853
+        }
+      }
+    }
+  ],
+  "scope": "saved full training-input diagnostic summaries; no validation/test evaluation",
+  "totals": {
+    "actual_training_forward_macs": 2965884192,
+    "attempted_updates": 5400,
+    "backward_attempts": 5400,
+    "backward_returned": 5400,
+    "closed_updates": 5400,
+    "completed_pi_paths": 691200,
+    "logical_inference_macs": 4967599392,
+    "optimizer_attempts": 5400,
+    "optimizer_returned": 5400
+  }
+}
