@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.native-head-q24.source-check.v1",
+  "kind": "syntax_generation_and_host_reference_only",
+  "native_calls": 0,
+  "boundary_reference_cases": 24,
+  "status_counts": {
+    "32": 15,
+    "4294967294": 2,
+    "152": 1,
+    "4294967295": 6
+  },
+  "generated_source_sha256": "e65d4d387cb7df803a1121c4252c4eb339ec34c32504457211842b592c3a9a29",
+  "cases": [
+    {
+      "label": "toward-zero--16777217",
+      "reference_status": 32,
+      "output_hex": "ffffffffffffffff000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "toward-zero--16777216",
+      "reference_status": 32,
+      "output_hex": "ffffffffffffffff000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "toward-zero--16777215",
+      "reference_status": 32,
+      "output_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "toward-zero--8388608",
+      "reference_status": 32,
+      "output_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "toward-zero--1",
+      "reference_status": 32,
+      "output_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "toward-zero-0",
+      "reference_status": 32,
+      "output_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "toward-zero-1",
+      "reference_status": 32,
+      "output_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "toward-zero-8388608",
+      "reference_status": 32,
+      "output_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "toward-zero-16777215",
+      "reference_status": 32,
+      "output_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "toward-zero-16777216",
+      "reference_status": 32,
+      "output_hex": "0100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "toward-zero-16777217",
+      "reference_status": 32,
+      "output_hex": "0100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "maximum-output--1",
+      "reference_status": 32,
+      "output_hex": "000000f8ffffffff000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "maximum-output-1",
+      "reference_status": 32,
+      "output_hex": "0000000800000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "threshold-4194304",
+      "reference_status": 32,
+      "output_hex": "0000000000000000000000000000000000004000000000000000000000000000"
+    },
+    {
+      "label": "threshold-4194303",
+      "reference_status": 32,
+      "output_hex": "0000000000000000000000000000000000004000000000000100000000000000"
+    },
+    {
+      "label": "negative-uncertainty",
+      "reference_status": 4294967294,
+      "output_hex": "6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d"
+    },
+    {
+      "label": "output-range",
+      "reference_status": 4294967294,
+      "output_hex": "6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d"
+    },
+    {
+      "label": "max-width-cancellation",
+      "reference_status": 152,
+      "output_hex": "0000000800000000000000080000000000000008000000000000000800000000000000080000000000000008000000000000000800000000000000080000000000000008000000000000000800000000000000080000000000000008000000000000000800000000000000080000000000000008000000000000000800000000000000080000000000000008000000000100000000000000"
+    },
+    {
+      "label": "parameter-range",
+      "reference_status": 4294967295,
+      "output_hex": "6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d"
+    },
+    {
+      "label": "feature-range",
+      "reference_status": 4294967295,
+      "output_hex": "6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d"
+    },
+    {
+      "label": "threshold-range",
+      "reference_status": 4294967295,
+      "output_hex": "6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d"
+    },
+    {
+      "label": "short-workspace",
+      "reference_status": 4294967295,
+      "output_hex": "6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d"
+    },
+    {
+      "label": "source-shape",
+      "reference_status": 4294967295,
+      "output_hex": "6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d"
+    },
+    {
+      "label": "output-shape",
+      "reference_status": 4294967295,
+      "output_hex": "6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d"
+    }
+  ]
+}
