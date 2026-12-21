@@ -1,0 +1,3459 @@
+{
+  "schema": "pft.related-repository-incremental-audit.v1",
+  "client_date": "2026-12-20",
+  "timezone": "America/New_York",
+  "heads": [
+    {
+      "repository": "hepta-private-ci",
+      "ref": "refs/heads/main",
+      "sha": "dd25ea192c1be82044066706d38d894f74865ee6"
+    },
+    {
+      "repository": "hepta-papers",
+      "ref": "refs/heads/main",
+      "sha": "4ba80cae8f831747a7df2a07fedfd315ed1aeb5c"
+    },
+    {
+      "repository": "Hepta",
+      "ref": "refs/heads/main",
+      "sha": "a2bc7dd6d479ca667098b83bc4c9fcce87e92580"
+    },
+    {
+      "repository": "hepta-runtime",
+      "ref": "refs/heads/main",
+      "sha": "7c9ed8d93ea3e5b976375315abef3526135ece5b"
+    },
+    {
+      "repository": "HeptaTorch",
+      "ref": "refs/heads/main",
+      "sha": "30e8d649009b0b5a82dffc2c973a417fe3b89ae4"
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "ref": "refs/heads/main",
+      "sha": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+    }
+  ],
+  "comparisons": [
+    {
+      "repository": "Hepta",
+      "base": "e3ff51605c1bb3cdfce11f734d9b73096b1fa20b",
+      "head": "a2bc7dd6d479ca667098b83bc4c9fcce87e92580",
+      "status": "ahead",
+      "ahead": 23,
+      "returned_files": 108,
+      "file_list_may_be_capped": false,
+      "files": [
+        {
+          "filename": ".github/workflows/hia-core.yml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/hia-cross-host-preflight.yml",
+          "status": "added",
+          "additions": 47,
+          "deletions": 0,
+          "changes": 47,
+          "previous_filename": null
+        },
+        {
+          "filename": ".github/workflows/hia-formal.yml",
+          "status": "modified",
+          "additions": 173,
+          "deletions": 0,
+          "changes": 173,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_BRANCH_CALLEE_OBSERVATIONS.md",
+          "status": "added",
+          "additions": 73,
+          "deletions": 0,
+          "changes": 73,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_CROSS_HOST_CANDIDATE_PREFLIGHT.md",
+          "status": "added",
+          "additions": 130,
+          "deletions": 0,
+          "changes": 130,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_CROSS_HOST_PREFLIGHT.md",
+          "status": "added",
+          "additions": 123,
+          "deletions": 0,
+          "changes": 123,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_CROSS_HOST_PREFLIGHT_REPORT_CONTRACT.json",
+          "status": "added",
+          "additions": 283,
+          "deletions": 0,
+          "changes": 283,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_OBSERVED_CALL_BINDINGS.md",
+          "status": "added",
+          "additions": 135,
+          "deletions": 0,
+          "changes": 135,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_OBSERVED_CALL_ENDPOINTS.md",
+          "status": "added",
+          "additions": 119,
+          "deletions": 0,
+          "changes": 119,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_OBSERVED_CALL_ENTRIES.md",
+          "status": "added",
+          "additions": 141,
+          "deletions": 0,
+          "changes": 141,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_OBSERVED_HEAP_DETERMINISM.md",
+          "status": "added",
+          "additions": 60,
+          "deletions": 0,
+          "changes": 60,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_OBSERVED_MEMORY_ENDPOINTS.md",
+          "status": "added",
+          "additions": 35,
+          "deletions": 0,
+          "changes": 35,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_OBSERVED_MEMORY_EVENTS.md",
+          "status": "modified",
+          "additions": 70,
+          "deletions": 13,
+          "changes": 83,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_OBSERVED_MEMORY_WALK.md",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_OBSERVED_RETURNED_LOANS.md",
+          "status": "added",
+          "additions": 112,
+          "deletions": 0,
+          "changes": 112,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_OBSERVED_RETURN_CONTRACTS.md",
+          "status": "added",
+          "additions": 100,
+          "deletions": 0,
+          "changes": 100,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_SELECTED_HEAP_MODEL_CI.md",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0,
+          "changes": 42,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_SELFHOST_CORE_SUPPORT.json",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/hia_native_counted_admission.md",
+          "status": "added",
+          "additions": 86,
+          "deletions": 0,
+          "changes": 86,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qualification/observed-heap-determinism-20261219/model-validation.json",
+          "status": "added",
+          "additions": 83,
+          "deletions": 0,
+          "changes": 83,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/qualification/observed-memory-walk-20261219/model-validation.json",
+          "status": "added",
+          "additions": 39,
+          "deletions": 0,
+          "changes": 39,
+          "previous_filename": null
+        },
+        {
+          "filename": "formal/selected/HiaBranchCalleeMeteredControl.lean",
+          "status": "added",
+          "additions": 313,
+          "deletions": 0,
+          "changes": 313,
+          "previous_filename": null
+        },
+        {
+          "filename": "formal/selected/HiaLinearCalleeMeteredControl.lean",
+          "status": "added",
+          "additions": 262,
+          "deletions": 0,
+          "changes": 262,
+          "previous_filename": null
+        },
+        {
+          "filename": "formal/selected/HiaNestedCountedMeteredControl.lean",
+          "status": "added",
+          "additions": 236,
+          "deletions": 0,
+          "changes": 236,
+          "previous_filename": null
+        },
+        {
+          "filename": "formal/selected/HiaObservedCallBindings.lean",
+          "status": "added",
+          "additions": 135,
+          "deletions": 0,
+          "changes": 135,
+          "previous_filename": null
+        },
+        {
+          "filename": "formal/selected/HiaObservedCallEndpoints.lean",
+          "status": "added",
+          "additions": 92,
+          "deletions": 0,
+          "changes": 92,
+          "previous_filename": null
+        },
+        {
+          "filename": "formal/selected/HiaObservedCallEntries.lean",
+          "status": "added",
+          "additions": 54,
+          "deletions": 0,
+          "changes": 54,
+          "previous_filename": null
+        },
+        {
+          "filename": "formal/selected/HiaObservedHeapDeterminism.lean",
+          "status": "added",
+          "additions": 109,
+          "deletions": 0,
+          "changes": 109,
+          "previous_filename": null
+        },
+        {
+          "filename": "formal/selected/HiaObservedMemoryEndpoints.lean",
+          "status": "added",
+          "additions": 56,
+          "deletions": 0,
+          "changes": 56,
+          "previous_filename": null
+        },
+        {
+          "filename": "formal/selected/HiaObservedMemoryWalk.lean",
+          "status": "added",
+          "additions": 124,
+          "deletions": 0,
+          "changes": 124,
+          "previous_filename": null
+        },
+        {
+          "filename": "formal/selected/HiaObservedReturnContracts.lean",
+          "status": "added",
+          "additions": 134,
+          "deletions": 0,
+          "changes": 134,
+          "previous_filename": null
+        },
+        {
+          "filename": "formal/selected/HiaObservedReturnedLoans.lean",
+          "status": "added",
+          "additions": 242,
+          "deletions": 0,
+          "changes": 242,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/fixtures/hia_call_cfg/branch_callee_mutable_returned_loans.hepta",
+          "status": "added",
+          "additions": 904,
+          "deletions": 0,
+          "changes": 904,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/fixtures/hia_call_cfg/branch_callee_returned_loans.hepta",
+          "status": "added",
+          "additions": 796,
+          "deletions": 0,
+          "changes": 796,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/fixtures/hia_call_cfg/branch_callee_shared_returned_loans.hepta",
+          "status": "added",
+          "additions": 777,
+          "deletions": 0,
+          "changes": 777,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/fixtures/hia_call_cfg/linear_callee_mutable_returned_loans.hepta",
+          "status": "added",
+          "additions": 807,
+          "deletions": 0,
+          "changes": 807,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/fixtures/hia_call_cfg/linear_callee_returned_loans.hepta",
+          "status": "added",
+          "additions": 700,
+          "deletions": 0,
+          "changes": 700,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/fixtures/hia_call_cfg/linear_callee_shared_returned_loans.hepta",
+          "status": "added",
+          "additions": 686,
+          "deletions": 0,
+          "changes": 686,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/fixtures/hia_call_cfg/nested_mutable_returned_loans.hepta",
+          "status": "added",
+          "additions": 761,
+          "deletions": 0,
+          "changes": 761,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/fixtures/hia_call_cfg/nested_returned_loans.hepta",
+          "status": "added",
+          "additions": 659,
+          "deletions": 0,
+          "changes": 659,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/fixtures/hia_call_cfg/nested_shared_returned_loans.hepta",
+          "status": "added",
+          "additions": 645,
+          "deletions": 0,
+          "changes": 645,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/hia_cross_host_preflight_integration.py",
+          "status": "added",
+          "additions": 394,
+          "deletions": 0,
+          "changes": 394,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_branch_callee_complete.py",
+          "status": "added",
+          "additions": 117,
+          "deletions": 0,
+          "changes": 117,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_branch_callee_observation.py",
+          "status": "added",
+          "additions": 202,
+          "deletions": 0,
+          "changes": 202,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_core_arm64_composition_native.py",
+          "status": "modified",
+          "additions": 39,
+          "deletions": 0,
+          "changes": 39,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_counted_call_bindings.py",
+          "status": "added",
+          "additions": 87,
+          "deletions": 0,
+          "changes": 87,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_counted_call_endpoints.py",
+          "status": "added",
+          "additions": 90,
+          "deletions": 0,
+          "changes": 90,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_counted_call_entries.py",
+          "status": "added",
+          "additions": 133,
+          "deletions": 0,
+          "changes": 133,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_counted_return_contracts.py",
+          "status": "added",
+          "additions": 71,
+          "deletions": 0,
+          "changes": 71,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_counted_return_events.py",
+          "status": "added",
+          "additions": 62,
+          "deletions": 0,
+          "changes": 62,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_lean_module_replay.py",
+          "status": "added",
+          "additions": 241,
+          "deletions": 0,
+          "changes": 241,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_linear_callee_complete.py",
+          "status": "added",
+          "additions": 93,
+          "deletions": 0,
+          "changes": 93,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_linear_callee_observation.py",
+          "status": "added",
+          "additions": 172,
+          "deletions": 0,
+          "changes": 172,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_native_counted_admission.py",
+          "status": "added",
+          "additions": 71,
+          "deletions": 0,
+          "changes": 71,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_nested_call_observation.py",
+          "status": "added",
+          "additions": 172,
+          "deletions": 0,
+          "changes": 172,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_nested_observed_complete.py",
+          "status": "added",
+          "additions": 84,
+          "deletions": 0,
+          "changes": 84,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_selected_heap_models.py",
+          "status": "added",
+          "additions": 145,
+          "deletions": 0,
+          "changes": 145,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_worker_source_observation.py",
+          "status": "added",
+          "additions": 495,
+          "deletions": 0,
+          "changes": 495,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_branch_callee_call_cfg.py",
+          "status": "added",
+          "additions": 149,
+          "deletions": 0,
+          "changes": 149,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_branch_callee_memory_events.py",
+          "status": "added",
+          "additions": 176,
+          "deletions": 0,
+          "changes": 176,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_branch_callee_metered_control.py",
+          "status": "added",
+          "additions": 255,
+          "deletions": 0,
+          "changes": 255,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_branch_callee_observed_complete.py",
+          "status": "added",
+          "additions": 353,
+          "deletions": 0,
+          "changes": 353,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_branch_callee_observed_heap.py",
+          "status": "added",
+          "additions": 105,
+          "deletions": 0,
+          "changes": 105,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_branch_callee_qualification_controls.py",
+          "status": "added",
+          "additions": 329,
+          "deletions": 0,
+          "changes": 329,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_branch_callee_shape.py",
+          "status": "added",
+          "additions": 76,
+          "deletions": 0,
+          "changes": 76,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_candidate_cross_host.py",
+          "status": "added",
+          "additions": 406,
+          "deletions": 0,
+          "changes": 406,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_counted_call_bindings.py",
+          "status": "added",
+          "additions": 169,
+          "deletions": 0,
+          "changes": 169,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_counted_call_endpoints.py",
+          "status": "added",
+          "additions": 137,
+          "deletions": 0,
+          "changes": 137,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_counted_call_entries.py",
+          "status": "added",
+          "additions": 163,
+          "deletions": 0,
+          "changes": 163,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_counted_memory_events.py",
+          "status": "modified",
+          "additions": 187,
+          "deletions": 50,
+          "changes": 237,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_counted_observed_heap.py",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 3,
+          "changes": 26,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_counted_resource_witness.py",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 2,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_counted_return_contracts.py",
+          "status": "added",
+          "additions": 180,
+          "deletions": 0,
+          "changes": 180,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_counted_return_events.py",
+          "status": "added",
+          "additions": 299,
+          "deletions": 0,
+          "changes": 299,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_counted_vm_observation.py",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 4,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_cross_host_preflight.py",
+          "status": "added",
+          "additions": 625,
+          "deletions": 0,
+          "changes": 625,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_lean_module_replay.py",
+          "status": "added",
+          "additions": 475,
+          "deletions": 0,
+          "changes": 475,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_linear_callee_call_cfg.py",
+          "status": "added",
+          "additions": 121,
+          "deletions": 0,
+          "changes": 121,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_linear_callee_memory_events.py",
+          "status": "added",
+          "additions": 176,
+          "deletions": 0,
+          "changes": 176,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_linear_callee_metered_control.py",
+          "status": "added",
+          "additions": 225,
+          "deletions": 0,
+          "changes": 225,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_linear_callee_observed_complete.py",
+          "status": "added",
+          "additions": 324,
+          "deletions": 0,
+          "changes": 324,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_linear_callee_observed_heap.py",
+          "status": "added",
+          "additions": 105,
+          "deletions": 0,
+          "changes": 105,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_linear_callee_qualification_controls.py",
+          "status": "added",
+          "additions": 252,
+          "deletions": 0,
+          "changes": 252,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_linear_callee_shape.py",
+          "status": "added",
+          "additions": 52,
+          "deletions": 0,
+          "changes": 52,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_native_counted_admission.py",
+          "status": "added",
+          "additions": 78,
+          "deletions": 0,
+          "changes": 78,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_nested_counted_call_cfg.py",
+          "status": "added",
+          "additions": 193,
+          "deletions": 0,
+          "changes": 193,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_nested_counted_metered_control.py",
+          "status": "added",
+          "additions": 197,
+          "deletions": 0,
+          "changes": 197,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_nested_memory_events.py",
+          "status": "added",
+          "additions": 176,
+          "deletions": 0,
+          "changes": 176,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_nested_observed_complete.py",
+          "status": "added",
+          "additions": 274,
+          "deletions": 0,
+          "changes": 274,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_nested_observed_heap.py",
+          "status": "added",
+          "additions": 105,
+          "deletions": 0,
+          "changes": 105,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_nested_qualification_controls.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_worker_source_evidence.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/hia_worker_source_observer.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_branch_callee_memory_events.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_call_bindings.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_call_endpoints.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_call_entries.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_capability_trace.py",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_counted_call_cfg.py",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_linear_callee_memory_events.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_memory_events.py",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_native_counted_admission.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_nested_memory_events.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_observed_complete.py",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_observed_heap.py",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_return_contracts.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_return_events.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/qualify_hia_selected_heap_models.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        }
+      ]
+    },
+    {
+      "repository": "hepta-runtime",
+      "base": "818d86257d05f859e81ceff25f2f86e8f78e9d4c",
+      "head": "7c9ed8d93ea3e5b976375315abef3526135ece5b",
+      "status": "ahead",
+      "ahead": 1,
+      "returned_files": 3,
+      "file_list_may_be_capped": false,
+      "files": [
+        {
+          "filename": ".github/workflows/hia-common-native-integration.yml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/HIA_SOURCE_PAIR_INTEGRATION.md",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 3,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "tests/test_hia_explicit_product_integration.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        }
+      ]
+    },
+    {
+      "repository": "HeptaTorch",
+      "base": "b865ba773ff84999e10c45f67ba4379729d0d0af",
+      "head": "30e8d649009b0b5a82dffc2c973a417fe3b89ae4",
+      "status": "ahead",
+      "ahead": 13,
+      "returned_files": 300,
+      "file_list_may_be_capped": true,
+      "files": [
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 31,
+          "deletions": 2,
+          "changes": 33,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/README.md",
+          "status": "added",
+          "additions": 62,
+          "deletions": 0,
+          "changes": 62,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0000.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0001.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0002.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0003.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0004.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0005.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0006.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0007.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0008.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0009.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0010.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0011.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0012.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0013.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0014.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0015.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0016.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0017.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0018.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/archive/part-0019.b64",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/complete-index.json",
+          "status": "added",
+          "additions": 5583,
+          "deletions": 0,
+          "changes": 5583,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/cold-build.json",
+          "status": "added",
+          "additions": 1376,
+          "deletions": 0,
+          "changes": 1376,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/cold-readback-report.json",
+          "status": "added",
+          "additions": 748,
+          "deletions": 0,
+          "changes": 748,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/model-report.json",
+          "status": "added",
+          "additions": 136,
+          "deletions": 0,
+          "changes": 136,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/new-forward32-report.json",
+          "status": "added",
+          "additions": 32,
+          "deletions": 0,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/new-nested24-report.json",
+          "status": "added",
+          "additions": 167,
+          "deletions": 0,
+          "changes": 167,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/new-regressions322-report.json",
+          "status": "added",
+          "additions": 593,
+          "deletions": 0,
+          "changes": 593,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/new-reverse32-report.json",
+          "status": "added",
+          "additions": 32,
+          "deletions": 0,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/new-selection143-report.json",
+          "status": "added",
+          "additions": 888,
+          "deletions": 0,
+          "changes": 888,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/new640-report.json",
+          "status": "added",
+          "additions": 118,
+          "deletions": 0,
+          "changes": 118,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/original-526-of-640-report.json",
+          "status": "added",
+          "additions": 231,
+          "deletions": 0,
+          "changes": 231,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/original114-failed-cases.json",
+          "status": "added",
+          "additions": 3080,
+          "deletions": 0,
+          "changes": 3080,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/seal-report.json",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/source-report.json",
+          "status": "added",
+          "additions": 376,
+          "deletions": 0,
+          "changes": 376,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/evidence/upstream-provenance.json",
+          "status": "added",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/publication-manifest.json",
+          "status": "added",
+          "additions": 311,
+          "deletions": 0,
+          "changes": 311,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/cold-controller-inverse.json",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/cold_controller.original.py",
+          "status": "added",
+          "additions": 36,
+          "deletions": 0,
+          "changes": 36,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/cold_controller.py",
+          "status": "added",
+          "additions": 36,
+          "deletions": 0,
+          "changes": 36,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/div64-import.hepta",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/forward.after.hepta",
+          "status": "added",
+          "additions": 241,
+          "deletions": 0,
+          "changes": 241,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/forward.before.hepta",
+          "status": "added",
+          "additions": 172,
+          "deletions": 0,
+          "changes": 172,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/generate.py",
+          "status": "added",
+          "additions": 101,
+          "deletions": 0,
+          "changes": 101,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/manifest.after.json",
+          "status": "added",
+          "additions": 170,
+          "deletions": 0,
+          "changes": 170,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/manifest.before.json",
+          "status": "added",
+          "additions": 170,
+          "deletions": 0,
+          "changes": 170,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/model.py",
+          "status": "added",
+          "additions": 81,
+          "deletions": 0,
+          "changes": 81,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/run_candidate_tests.py",
+          "status": "added",
+          "additions": 60,
+          "deletions": 0,
+          "changes": 60,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/run_ieee.original.py",
+          "status": "added",
+          "additions": 149,
+          "deletions": 0,
+          "changes": 149,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/run_native_subject.py",
+          "status": "added",
+          "additions": 157,
+          "deletions": 0,
+          "changes": 157,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/seal.py",
+          "status": "added",
+          "additions": 135,
+          "deletions": 0,
+          "changes": 135,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/source-change.json",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0,
+          "changes": 42,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/subject-binding.json",
+          "status": "added",
+          "additions": 77,
+          "deletions": 0,
+          "changes": 77,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/verify-cold-inverse.json",
+          "status": "added",
+          "additions": 30,
+          "deletions": 0,
+          "changes": 30,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/verify_cold.original.py",
+          "status": "added",
+          "additions": 86,
+          "deletions": 0,
+          "changes": 86,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/verify_cold.py",
+          "status": "added",
+          "additions": 91,
+          "deletions": 0,
+          "changes": 91,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/verify_ieee.original.py",
+          "status": "added",
+          "additions": 233,
+          "deletions": 0,
+          "changes": 233,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/verify_new_subject.py",
+          "status": "added",
+          "additions": 242,
+          "deletions": 0,
+          "changes": 242,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/source/whole-file-inverses.json",
+          "status": "added",
+          "additions": 93,
+          "deletions": 0,
+          "changes": 93,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/upstream/LICENSE",
+          "status": "added",
+          "additions": 84,
+          "deletions": 0,
+          "changes": 84,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_operation_order_v1/verify.py",
+          "status": "added",
+          "additions": 119,
+          "deletions": 0,
+          "changes": 119,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_reproduce_v1/README.md",
+          "status": "added",
+          "additions": 43,
+          "deletions": 0,
+          "changes": 43,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_reproduce_v1/build.py",
+          "status": "added",
+          "additions": 240,
+          "deletions": 0,
+          "changes": 240,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_reproduce_v1/inputs-index.json",
+          "status": "added",
+          "additions": 26,
+          "deletions": 0,
+          "changes": 26,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_reproduce_v1/inputs.json.gz",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_reproduce_v1/recorded-job.json",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_reproduce_v1/recorded-reproduction.json",
+          "status": "added",
+          "additions": 158,
+          "deletions": 0,
+          "changes": 158,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_reproduce_v1/reference/archive.json",
+          "status": "added",
+          "additions": 29,
+          "deletions": 0,
+          "changes": 29,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_reproduce_v1/reference/files.json.gz",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_ieee640_reproduce_v1/reference/part-0000.tar.gz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/README.md",
+          "status": "added",
+          "additions": 96,
+          "deletions": 0,
+          "changes": 96,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/archive.json",
+          "status": "added",
+          "additions": 3501,
+          "deletions": 0,
+          "changes": 3501,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/capture-final-nine-roots.json",
+          "status": "added",
+          "additions": 67,
+          "deletions": 0,
+          "changes": 67,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/capture-seven-roots.json",
+          "status": "added",
+          "additions": 55,
+          "deletions": 0,
+          "changes": 55,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/initial-inventory.json",
+          "status": "added",
+          "additions": 471,
+          "deletions": 0,
+          "changes": 471,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/layout-inspection-complete-stdout.json.gz",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/layout-inspection-summary.json",
+          "status": "added",
+          "additions": 838,
+          "deletions": 0,
+          "changes": 838,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/products/checked-inputs.json.gz",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/products/report.json",
+          "status": "added",
+          "additions": 744,
+          "deletions": 0,
+          "changes": 744,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/products/request.json",
+          "status": "added",
+          "additions": 14,
+          "deletions": 0,
+          "changes": 14,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/products/stderr.bin",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/products/stdout.bin",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/products/terminal.json",
+          "status": "added",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/publication-copy-map.json",
+          "status": "added",
+          "additions": 227,
+          "deletions": 0,
+          "changes": 227,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/recovery/report.json",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/recovery/request.json",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/recovery/stderr.bin",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/recovery/stdout.bin",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/recovery/terminal.json",
+          "status": "added",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/selection-before-final-nine-roots.json.gz",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/selection-before-seven-roots.json.gz",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/evidence/source-git-sdk-validation.json",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/operator/assembly-records-identity.json",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/operator/assembly-records.json.gz",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/operator/source-publication-tail.json.gz",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/originals.json.gz",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00000.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00001.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00002.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00003.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00004.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00005.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00006.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00007.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00008.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00009.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00010.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00011.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00012.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00013.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00014.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00015.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00016.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00017.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00018.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00019.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00020.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00021.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00022.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00023.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00024.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00025.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00026.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00027.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00028.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00029.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00030.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00031.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00032.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00033.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00034.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00035.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00036.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00037.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00038.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00039.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00040.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00041.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00042.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00043.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00044.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00045.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00046.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00047.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00048.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00049.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00050.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00051.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00052.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00053.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00054.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00055.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00056.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00057.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00058.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00059.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00060.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00061.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00062.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00063.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00064.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00065.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00066.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00067.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00068.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00069.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00070.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00071.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00072.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00073.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00074.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00075.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00076.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00077.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00078.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00079.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00080.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00081.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00082.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00083.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00084.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00085.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00086.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00087.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00088.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00089.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00090.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00091.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00092.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00093.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00094.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00095.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00096.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00097.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00098.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00099.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00100.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00101.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00102.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00103.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00104.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00105.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00106.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00107.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00108.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00109.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00110.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00111.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00112.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00113.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00114.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00115.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00116.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00117.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00118.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00119.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00120.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00121.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00122.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00123.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00124.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00125.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00126.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00127.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00128.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00129.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00130.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00131.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00132.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00133.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00134.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00135.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00136.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00137.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00138.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00139.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00140.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00141.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00142.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00143.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00144.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00145.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00146.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00147.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00148.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00149.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00150.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00151.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00152.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00153.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00154.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00155.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00156.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00157.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00158.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00159.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00160.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00161.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00162.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00163.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00164.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00165.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00166.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00167.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00168.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00169.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00170.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00171.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00172.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00173.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00174.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00175.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00176.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00177.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00178.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00179.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00180.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00181.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00182.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00183.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00184.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00185.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00186.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00187.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00188.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00189.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00190.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00191.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00192.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00193.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00194.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00195.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00196.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00197.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00198.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00199.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00200.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00201.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "tools/current_runtime/complex_scalar_binary_evidence_v1/parts/00202.xz.part",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        }
+      ]
+    }
+  ],
+  "support_json_differences": [
+    {
+      "path": "/source_identity/files/.github/workflows/hia-core.yml",
+      "old": "d9620e1234ba37af25b6a897a2391eae79add8281c7ba919d597fb37ffaea05a",
+      "new": "2aba5e616dcc49e9d2cc399364b05dd59220feca24083d998fe87a85242fc692"
+    },
+    {
+      "path": "/source_identity/files/.github/workflows/hia-formal.yml",
+      "old": "26ac723cad362b7bafb6e9abe61d88ba94f394b350fb249cfeb435761fdeb516",
+      "new": "8a13d3c66afc4f611ac6d209c293d0afbc842a578df7d4d46dbd987bce3d65fa"
+    },
+    {
+      "path": "/source_identity/files/tests/test_hia_core_arm64_composition_native.py",
+      "old": "9689460251c917f371da846ac822eaedd576e762507350e163e9c250d6fae8f1",
+      "new": "420f3ae8146162815d2c33639f835a23f18fdb2b6c455b9be149abf237bea118"
+    },
+    {
+      "path": "/source_identity/files/tools/qualify_hia_capability_trace.py",
+      "old": "3b72b2c619ca5804932cde4f1c399e054463cb3306e943135a45085001721caa",
+      "new": "f82db6c395215762bd72abf46c95671ae0fefe25ee55552725f42cdeece24fe0"
+    }
+  ],
+  "torch_acceptance": {
+    "status": "HOLD",
+    "whole_pytorch_rewrite_complete": false,
+    "closes_any_full_gate": false,
+    "gates": [
+      {
+        "id": "module-abi",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "id": "storage-lifetime",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "id": "dtype-layout",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "id": "native-schemas",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "id": "views-mutation",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "id": "autodiff-transforms",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "id": "frontend-dispatch",
+        "status": "OPEN"
+      },
+      {
+        "id": "neural-networks",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "id": "optimizers",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "id": "rng-determinism",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "id": "serialization",
+        "status": "OPEN"
+      },
+      {
+        "id": "accelerators",
+        "status": "OPEN"
+      },
+      {
+        "id": "distributed",
+        "status": "OPEN"
+      },
+      {
+        "id": "compiler-export",
+        "status": "OPEN"
+      },
+      {
+        "id": "data-pipelines",
+        "status": "OPEN"
+      },
+      {
+        "id": "platform-packaging",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "id": "final-integration",
+        "status": "OPEN"
+      }
+    ]
+  },
+  "new_executions": 0,
+  "scope": "Fixed-source incremental documentary review, not all branches or a deployment qualification"
+}

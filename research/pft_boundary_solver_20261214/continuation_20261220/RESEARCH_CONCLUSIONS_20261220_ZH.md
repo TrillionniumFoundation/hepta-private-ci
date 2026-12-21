@@ -174,3 +174,9 @@ HeptaTorch已有部分F64 tensor/reverse-AD路径，不能说全部能力不存�
 后端导入/warmup另记，并进入数组和新进程总成本。shared基线新进程中位时间约1.868/1.826/2.169秒，直接SVD约.164/.164/.215秒；这些差异主要包含新进程Torch初始化，不能转授给常驻训练。每方法每案例仅3次重复，不报告稳健总体加速结论。全部full_pipeline_speedup仍null。
 
 V3 fresh设计源码e398b3b…的ROG46文件preflight、19项完整模拟检查和11项集成检查全部通过；三组真实模型验证另行记账。
+
+## 源码进度增量
+
+后段重新读取六个相关仓库main，并复核Hepta、Runtime、HeptaTorch的新增变化。[增量审计](RELATED_REPOSITORY_INCREMENTAL_AUDIT_ZH.md)保留确切源码版本和覆盖范围：HIA增加调用/借用及跨host观测流程，Runtime修复显式源码配对，HeptaTorch新增有限IEEE矩阵通过；当前完整17门仍HOLD，不能将这些进展写成完整训练部署。PFT研究分支成果未冒充main产品。
+
+[冻结词表压缩独立推导](path_probability_floor/feature_uncertainty/FROZEN_VOCABULARY_COMPRESSION_REVIEW_ZH.md)明确相对logit算术误差界，并给出0≤压缩NLL−支持上界NLL≤2ε‖Σ^(1/2)U_y‖及更紧的已知量上界。范数零点不光滑，现有Newton–CG不能直接替换损失即宣称实现鲁棒算法。
