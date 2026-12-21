@@ -1,0 +1,180 @@
+{
+  "fresh_blind_claim": false,
+  "history": "UNKNOWN_PRIOR_EXPOSURE_NOT_EXCLUDED",
+  "models": {
+    "trained_anchored_folded": {
+      "feature_cost": {
+        "examples": 3498,
+        "maximum_mass_error": 3.1086244689504383e-15,
+        "minimum_probability": 0.0,
+        "seconds": 11.300283810822293
+      },
+      "paired": {
+        "bias_only": {
+          "adam_only_correct": 237,
+          "both_correct": 2182,
+          "both_wrong": 1078,
+          "ridge_only_correct": 1
+        },
+        "full": {
+          "adam_only_correct": 109,
+          "both_correct": 2035,
+          "both_wrong": 613,
+          "ridge_only_correct": 741
+        },
+        "no_bias": {
+          "adam_only_correct": 1023,
+          "both_correct": 1396,
+          "both_wrong": 806,
+          "ridge_only_correct": 273
+        }
+      },
+      "scores": {
+        "adam_bias_only": {
+          "accuracy": 0.691538021726701,
+          "correct": 2419,
+          "cross_entropy": 1.3665847087904133,
+          "logit_mse": 60.53011313900041,
+          "probability_brier_per_row": 0.49784420945517566,
+          "rows": 3498
+        },
+        "adam_full": {
+          "accuracy": 0.6129216695254431,
+          "correct": 2144,
+          "cross_entropy": 1.7727360336371785,
+          "logit_mse": 33.27755776376492,
+          "probability_brier_per_row": 0.6269770987710066,
+          "rows": 3498
+        },
+        "adam_no_bias": {
+          "accuracy": 0.691538021726701,
+          "correct": 2419,
+          "cross_entropy": 1.1703172378397437,
+          "logit_mse": 37.25184076134151,
+          "probability_brier_per_row": 0.4743949655514072,
+          "rows": 3498
+        },
+        "ridge_bias_only": {
+          "accuracy": 0.6240708976558034,
+          "correct": 2183,
+          "cross_entropy": 2.241590487757584,
+          "logit_mse": 58.34013499602245,
+          "probability_brier_per_row": 0.6512687335349565,
+          "rows": 3498
+        },
+        "ridge_full": {
+          "accuracy": 0.793596340766152,
+          "correct": 2776,
+          "cross_entropy": 1.961469810171524,
+          "logit_mse": 0.05642127912283751,
+          "probability_brier_per_row": 0.8201872105598045,
+          "rows": 3498
+        },
+        "ridge_no_bias": {
+          "accuracy": 0.47712978845054316,
+          "correct": 1669,
+          "cross_entropy": 1.9855189092927097,
+          "logit_mse": 0.2252309221226274,
+          "probability_brier_per_row": 0.8247571299126061,
+          "rows": 3498
+        },
+        "zero_edit": {
+          "accuracy": 0.8779302458547742,
+          "correct": 3071,
+          "cross_entropy": 0.4196882528607694,
+          "logit_mse": 78.69289488582223,
+          "probability_brier_per_row": 0.19025562059943238,
+          "rows": 3498
+        }
+      }
+    },
+    "trained_raw": {
+      "feature_cost": {
+        "examples": 3498,
+        "maximum_mass_error": 3.219646771412954e-15,
+        "minimum_probability": 0.0,
+        "seconds": 9.520202676067129
+      },
+      "paired": {
+        "bias_only": {
+          "adam_only_correct": 0,
+          "both_correct": 1955,
+          "both_wrong": 1543,
+          "ridge_only_correct": 0
+        },
+        "full": {
+          "adam_only_correct": 88,
+          "both_correct": 1892,
+          "both_wrong": 1004,
+          "ridge_only_correct": 514
+        },
+        "no_bias": {
+          "adam_only_correct": 179,
+          "both_correct": 1470,
+          "both_wrong": 1147,
+          "ridge_only_correct": 702
+        }
+      },
+      "scores": {
+        "adam_bias_only": {
+          "accuracy": 0.5588907947398514,
+          "correct": 1955,
+          "cross_entropy": 1.5969248921194537,
+          "logit_mse": 10.201818094157147,
+          "probability_brier_per_row": 0.6327701063404741,
+          "rows": 3498
+        },
+        "adam_full": {
+          "accuracy": 0.5660377358490566,
+          "correct": 1980,
+          "cross_entropy": 1.841365409702063,
+          "logit_mse": 0.12140719611440715,
+          "probability_brier_per_row": 0.7754599067833512,
+          "rows": 3498
+        },
+        "adam_no_bias": {
+          "accuracy": 0.47141223556317896,
+          "correct": 1649,
+          "cross_entropy": 1.8950414540247003,
+          "logit_mse": 0.1712976446701938,
+          "probability_brier_per_row": 0.7905094259700948,
+          "rows": 3498
+        },
+        "ridge_bias_only": {
+          "accuracy": 0.5588907947398514,
+          "correct": 1955,
+          "cross_entropy": 1.5969249317760899,
+          "logit_mse": 10.201818092833165,
+          "probability_brier_per_row": 0.6327701061144515,
+          "rows": 3498
+        },
+        "ridge_full": {
+          "accuracy": 0.6878216123499142,
+          "correct": 2406,
+          "cross_entropy": 1.9750827000565758,
+          "logit_mse": 0.05594774934267534,
+          "probability_brier_per_row": 0.8210667685702969,
+          "rows": 3498
+        },
+        "ridge_no_bias": {
+          "accuracy": 0.6209262435677531,
+          "correct": 2172,
+          "cross_entropy": 1.9929876764196388,
+          "logit_mse": 0.06701987089254498,
+          "probability_brier_per_row": 0.8276017532213699,
+          "rows": 3498
+        },
+        "zero_edit": {
+          "accuracy": 0.7209834190966267,
+          "correct": 2522,
+          "cross_entropy": 0.9728119840341275,
+          "logit_mse": 13.272727877933189,
+          "probability_brier_per_row": 0.4350170040459823,
+          "rows": 3498
+        }
+      }
+    }
+  },
+  "source": "https://archive.ics.uci.edu/static/public/81/pen%2Bbased%2Brecognition%2Bof%2Bhandwritten%2Bdigits.zip",
+  "test_sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015"
+}

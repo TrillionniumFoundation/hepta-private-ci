@@ -1,0 +1,107 @@
+{
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "adam_epsilon": 1e-08,
+  "adam_gradient": "Explicit analytic full-batch quadratic gradient; no autograd and no body backward",
+  "adam_learning_rate": 0.02,
+  "adam_steps": 512,
+  "arms_per_body": [
+    "zero_edit",
+    "ridge_full",
+    "adam_full",
+    "ridge_no_bias",
+    "adam_no_bias",
+    "ridge_bias_only",
+    "adam_bias_only"
+  ],
+  "budget": "Same cached body features, labeled rows, 5 lambdas and writable coordinates; direct 1 linear solve vs Adam exactly 512 updates; shared feature cost and distinct optimization time reported",
+  "cpu": "rog fallback after all 3 Colab AUTH_KEYRING_LOCKED and all 3 Kaggle HTTP_ERROR; one CPU thread, nice10, <=1GiB",
+  "development_independent": false,
+  "development_reason": "Original checkpoint selection and repeated historical diagnostics",
+  "development_rows": 1495,
+  "fit_rows": 5999,
+  "fixed_body": "First 76 f64 words, file bytes [198:806]; exact byte equality for every candidate",
+  "interpretation": "Finite-step solver comparison, not equal-wall-time or converged-Adam superiority; inspect gradient residual and objective gap before attributing quality differences",
+  "lambda_selection": "Per checkpoint and mask, lowest direct-ridge dev logit MSE; declaration-order exact tie; same lambda for matched Adam",
+  "lambdas": [
+    1e-08,
+    1e-06,
+    0.0001,
+    0.01,
+    1.0
+  ],
+  "masks": {
+    "bias_only": [
+      8
+    ],
+    "full": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "no_bias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "models": [
+    "trained_raw",
+    "trained_anchored_folded"
+  ],
+  "no_bias": "Original 10 offsets remain fixed; they are not set to zero",
+  "normalizer": "f32 xy/50-1, diff with first delta=0, position linspace(-1,1,8), each spatial point repeated 10 numerical ticks; cast f64 after normalization",
+  "objective": "sum((X@(theta0+delta)-onehot(y))^2)/(2*n)+lambda*sum(delta^2)/2",
+  "official_test_opened": false,
+  "official_test_rows": 3498,
+  "parameterization": "Original deployed f64 features/head; no method-specific centering, scaling, or whitening",
+  "parity_gates": {
+    "trained_anchored_folded": {
+      "correct": 1357,
+      "max": 0.0002,
+      "rms": 3e-05
+    },
+    "trained_raw": {
+      "correct": 1135,
+      "max": 3e-05,
+      "rms": 4e-06
+    }
+  },
+  "pins": {
+    "model_format.py": "85ffa65a857a44df54cbc4b7705d47ece6b3d441fe8cd06e01ca53e4ad806d48",
+    "numpy_oracle.py": "57dbe6a76220da09e29e55ca53a071c67cd9d25bff9e0ea447449e6475ede199",
+    "original_anchored_selected.npz": "664fb57393192de45959107c0549165ee41df953a629878f37801a0ab4be528a",
+    "original_raw_selected.npz": "c896435c592be5eab59f12d0045c684af2dae93dc6b34a7f454ae5dc67bbfaa2",
+    "split.npz": "ebfc06efe1a440a93699e851fe9a31801e87290337905a02ad7781ef06732e20",
+    "train.npz": "f2fa113df27bcb7b79f8131e0477b7560b5d44c6788aeccd9bbe92bcb9e47160",
+    "trained_anchored_folded.hcsnq": "0ceae27ca0dab28d059612fc88d395475e543f349c71c4122eafb3f1204e3f26",
+    "trained_raw.hcsnq": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299"
+  },
+  "regularization": "Same delta-centered ridge penalty on every editable coordinate, including editable offsets",
+  "runner_sha256": "00398958374dca631066d596e82b8d4ec112580b90ee9ccc3bb69a687898b085",
+  "runtime": {
+    "numpy": "2.3.5",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "schema": "hcsn.fixed-body.seven-arm.ridge-adam.v1",
+  "scientific_scope": "Supervised no-backprop head fitting; not no-training WSP, body-circuit repair, a trading model, or NDU validation",
+  "source_commit": "c3a090dc05ece8a6c821cd9fc39fd489ec33d38b",
+  "split_seed": 20261208851,
+  "test_history": "UNKNOWN_PRIOR_EXPOSURE_NOT_EXCLUDED",
+  "test_policy": "All 14 arms frozen before one test attempt. Test does not select lambda, body, mask, step count, or candidate. Retain failures; no silent retry.",
+  "uncertainty": "Paired disagreement counts only; absent writer IDs prohibit treating per-row observations as independent writers"
+}
