@@ -2,7 +2,19 @@
 
 更新日期：2026-12-21，America/New_York。本文统一说明原目标、当前代码、实际实验与剩余工作。
 
-## 最新增量：紧预算的账本通过，但冻结策略出现负收益
+## 最新增量：虚拟预算修复与完整合同检查已经完成
+
+已实现固定训练参考预算坐标、保留真实预算准入/mask/STOP责任的修复。全部θ、φ冻结，复用train/validation，零参数更新。先发布0a19089源码，资格及五个正式阶段均首跑exit0，正式阶段108.258秒；结果、全部负值、图与独立审计发布于142c02f。validation、pre_confidence、三seed及每MAC价格5e−6下，B=9,568相对static的平均ΔJ由−0.083841749245变为+0.015310011665，B=14,496由−0.003074704026变为+0.015272304199。[完整结果](low_cost_control_20261220/virtual_budget_results_20261221/RESULTS_ZH.md)
+
+新增357,813个动态输入律、37,695条实际路径、266,694次Linear调用和57,657次actor决策；完整菜单的86,220个输入律、8,616条路径共同字段等于旧18k。330个相邻同菜单转移逐元素相同，独立审计6,315,815项检查通过。B=8,992仍存在费用缺口；主价格仍有7个菜单扩张负均值转移，全部七价格仍有34个三seed平均的新旧坐标负比较单元，均保留。[独立审计](low_cost_control_20261220/virtual_budget_results_20261221/INDEPENDENT_REVIEW_ZH.md)
+
+完整原件170,676,524 bytes、873成员，SHA256`7ce94dc5549a9dd5e917a8544be405d18e59a8e17f916e768323aa8a3d5afdbe`；独立离线复现包90,465,660 bytes、458成员，SHA256`5bed350c267d1ff41a9303681a8a6f269a52b5cba26759680f63d486d2b7efd8`。均已保存Library并逐成员核验，包含451项冻结依赖；制作归档未运行模型，便携入口未另跑。[归档清单](low_cost_control_20261220/virtual_budget_results_20261221/ARCHIVES.json)
+
+新增[完整合同理论](low_cost_control_20261220/policy_library_embedding_20261221/THEORY_ZH.md)分别证明条件输出规律嵌入、固定合同库的预算价值单调性和同时有效区间下的有费用改进判据。新增成本不因输出等同而消失，付费判断后回退也不等于免费旧策略。先发布源和冻结身份，再唯一执行3,408个精确有理数案例、14,960项断言，全部通过并保留六类反例；512个旧合同不可准入案例明确不适用。[结果](low_cost_control_20261220/policy_library_embedding_results_20261221/RESULTS_ZH.md)发布于0f58c1d，实际神经Q的区间校准仍需完成。
+
+固定2bc源码的本地必要门禁也已闭合：原四项精确lib回归4通过，infer-core默认完整包125通过/1原ignored，agentd补齐相同版本codex前置程序后332通过/6原ignored，Bazel锁检查成功且diff为空。首次agentd的329通过/3失败/6ignored完整保留；没有修改测试或移植main后继LocalSet。独立审核核对163原件、22固定Git blob与完整流/terminal，1,478项检查通过。最新公开记录于7662afd，见[必要门禁结果](native_final_gates_20261221/RESULTS_ZH.md)和[独立审核](native_final_gates_20261221/INDEPENDENT_REVIEW_ZH.md)。本地固定源码通过不替代GitHub/main required checks。
+
+## 前一增量：紧预算的账本通过，但冻结策略出现负收益
 
 固定全部生成器和actor，零参数更新地复用train 1,078及validation 359输入，检查14个真实预算和7个价格。源码先发布于76e990，正式五阶段首跑exit0、合计112.613秒；完整结果与图已发布于d98c313。全部1,008个split×seed×预算×策略单元有732个可以完成、276个明确拒绝；525,942个320叶概率律与51,696条真实路径保留。实际338,040次Linear调用、55,595次actor决策全部符合预算；独立审计7,050,595项断言通过，没有重跑模型或目标评分。
 
