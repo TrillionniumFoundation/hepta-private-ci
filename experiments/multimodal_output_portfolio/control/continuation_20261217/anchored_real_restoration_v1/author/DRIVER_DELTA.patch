@@ -1,0 +1,1143 @@
+--- cc3daea598129b95d432422760c15bb182842886/run_lp_endpoints.py
++++ run_anchored_restoration.py
+@@ -1,9 +1,7 @@
+-"""One ROOT-owned LP-coefficient composition and three real training endpoints.
++"""One fresh anchored-proxy restoration round with one isolated data LP.
+ 
+-This source was prepared statically. It never replays a previous job, changes a
+-repository ref, installs dependencies, or substitutes heldout information for
+-training. The original model, codecs, tree builder and two-output adjoint bridge
+-are loaded only after their complete bytes and the runtime have been admitted.
++Theta_bar is a received historical point. Every final parameter distance is
++measured from original theta0. ROOT owns the sole scientific launch.
+ """
+ import argparse
+ import gc
+@@ -20,17 +18,20 @@
+ import signal
+ import stat
+ import struct
++import subprocess
+ import sys
+ import time
+ import traceback
+ import zipfile
+ 
+ START, CPU_START = time.monotonic(), time.process_time()
+-TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-lp-endpoints-v1"
+-SCHEMA = "neural-media-full-theta-phase1-LP-endpoints.v1"
++TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-anchored-feedback-v1"
++SCHEMA = "neural-media-full-theta-phase1-anchored-feedback.v1"
+ WORK_CPU, WORK_WALL, FINAL_CPU, FINAL_WALL = 180, 240, 189, 250
+ FILE_CAP, TOTAL_CAP, RESERVE = 8 << 20, 256 << 20, 8 << 20
+ EXPECTED_BASELINE = "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
++EXPECTED_ANCHOR = "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2"
++CGROUP_CPU_FILE = None
+ BANK_SHA = "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c"
+ BUNDLE_SHA = "74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d"
+ TRAIN_IDS = ("P06_02", "P09_01", "P14_03", "P08_25", "P15_11", "P16_02", "P12_05", "P22_105")
+@@ -42,6 +43,12 @@
+ WRITER, RUNTIME, PROPOSAL_PROGRESS = None, {}, {}
+ 
+ 
++EXPECTED_SOURCE_PINS = {"actual_ndu_assessment.py": [21617, "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d"], "empirical_entropic_interval.py": [8862, "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"], "neural_media_codecs.py": [11489, "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"], "neural_media_model.py": [42699, "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"], "neural_media_tree.py": [24665, "d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d"], "neural_ndu_bridge.py": [8779, "d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6"], "recursive_ndu_adjoint.py": [8999, "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71"], "shared_ndu_step.py": [25353, "dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13"], "worker_helpers.py": [53465, "069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165"], "anchored_feedback.py": [5060, "310cb6d7df7d0d56b3f41e5531b2e113c4a684394d7a1dc704bcbea43c6c4ade"], "anchored_restoration_proxy.py": [16030, "190c0faf4add11f68165480e0d42ab7fa860d102bfbfe78ea3f4497c6a9df132"], "anchored_norm_matrix.py": [27867, "ffa6d42bd46724aa53c1ff8457f3b784001c8fc8b8b51f51562f6afeb1f5858a"], "solve_anchored_lp.py": [42094, "a2f0acf34090cb8607fc2853b8bee60ea722faa52a31ebe0df53a4d859c0f174"]}
++IMPLEMENTATION = {"fresh_VJP_rows": 48, "new_masked_basis_columns": 48, "all_new_Gram_entries": 2304, "original_theta0_radius_origin": True, "nominal_radius_rule": "(127-ceil(1024*sqrt(received_exact_anchor_edit_squared)))/1024", "dyadic_scale_exponent_menu": [-149, 148], "one_existing_isolated_SciPy_child": True, "whole_parent_child_cgroup_CPU_budget": True, "fixed_feedback_functional_menu_unchanged": True, "old_VJP_or_Gram_reuse": False, "phase_entries": {"admission": 1, "data_load": 1, "radius": 1, "proxy": 1, "proposal": 1, "basis_row": 48, "norm": 56, "gram": 1, "model_build": 1, "lp_child": 1, "model_check": 1, "direction_composition": 1, "native_read": 96, "endpoint_freeze": 1, "endpoint": 3, "postimage": 1}, "complete_boundary_events": 430, "boundary_event_capacity": 512, "observation_JSON_cap_bytes": 1048576, "CPU_placement_must_be_ROOT_frozen_before_dispatch": True}
++SELECTION = {"rank": ["exact_max_original_kappa_deficit", "exact_sum_original_kappa_deficit", "exact_F32_edit_squared_norm", "fixed_lambda_order"], "target": "original_kappa", "baseline_nonregression_all96": False, "text_equalities_actual": True, "text_adapter_four_blocks_byte_identical": True, "domain_and_complete_required": True, "actual_edit_L2_at_most": ["1", "8"], "filter_fraction": ["1", "16"], "filter": "H<=Hbar and (H<=(15/16)*Hbar or S<=Sbar-Hbar/16)", "proxy_exact_and_upper_rhs_checks_reported_separately": True, "proxy_model_pass_required_for_actual_assessment": False, "proxy_model_pass_required_for_actual_selection": False, "cross_cell_actual_validated_candidate_may_be_retained": True, "CELL_EXIT_and_PARTITION_CHANGED_reported_separately": True, "NDU_used_for_restoration_selection": False, "eval_loaded": False, "objective_arms_started": 0, "automatic_adoption": False, "filter_reference": "received_historical_theta_bar", "total_edit_reference": "original_theta0", "heldout_or_NDU_used_for_ranking": False}
++LP_OPTIONS = {"maxiter": 10000, "time_limit": 4, "presolve": True, "dual_feasibility_tolerance": 1e-10, "primal_feasibility_tolerance": 1e-10, "simplex_dual_edge_weight_strategy": "steepest-devex", "disp": False, "threads": 1, "parallel": False, "small_matrix_value": 1e-12}
++LP_CAPS = {"work_cpu_seconds": 12, "work_wall_seconds": 20, "publish_cpu_seconds": 15, "publish_wall_seconds": 25, "rlimit_cpu_soft": 15, "rlimit_cpu_hard": 16, "address_space_bytes": 1073741824, "source_bytes": 131072, "input_json_bytes": 65536, "single_input_bytes": 2097152, "input_bytes_two_pass_total": 8388608, "single_output_bytes": 1048576, "total_output_bytes": 4194304, "checks": 500000, "rational_multiply_terms": 32931, "solver_calls": 1}
++
+ class Limited(RuntimeError):
+     pass
+ 
+@@ -72,20 +79,8 @@
+ 
+ class PhaseObservations:
+     """Bounded raw process observations. No elapsed value controls science."""
+-    EXPECTED = {
+-        "admission": 1,
+-        "data_load": 1,
+-        "native_admission": 1,
+-        "proposal": 1,
+-        "lp_admission": 1,
+-        "model_check": 1,
+-        "direction_composition": 1,
+-        "native_read": 48,
+-        "endpoint_freeze": 1,
+-        "endpoint": 3,
+-        "postimage": 1
+-    }
+-    EVENT_CAP = 160
++    EXPECTED = {"admission": 1, "data_load": 1, "radius": 1, "proxy": 1, "proposal": 1, "basis_row": 48, "norm": 56, "gram": 1, "model_build": 1, "lp_child": 1, "model_check": 1, "direction_composition": 1, "native_read": 96, "endpoint_freeze": 1, "endpoint": 3, "postimage": 1}
++    EVENT_CAP = 512
+ 
+     def __init__(self):
+         self.events, self.stack, self.recording_errors = [], [], []
+@@ -145,22 +140,22 @@
+     def require_complete(self):
+         if (self.entered != self.EXPECTED or self.closed != self.EXPECTED
+                 or self.normal != self.EXPECTED or self.stack or self.recording_errors or self.recording_failed
+-                or len(self.events) != 120):
++                or len(self.events) != 430):
+             raise ValueError("complete fixed observation menu required for normal publication")
+ 
+     def report(self):
+         return {
+-            "schema": "LP-coefficient-endpoints-raw-phase-observations.v1",
++            "schema": "anchored-feedback-round-raw-phase-observations.v1",
+             "raw_origin": self.origin, "raw_publication_snapshot": self.snapshot(),
+             "expected_phase_entries": dict(self.EXPECTED), "event_capacity": self.EVENT_CAP,
+-            "expected_complete_boundary_events": 120,
++            "expected_complete_boundary_events": 430,
+             "entered": dict(self.entered), "closed": dict(self.closed), "normal": dict(self.normal),
+             "open_phases": list(self.stack), "recording_errors": list(self.recording_errors),
+             "recording_failed": self.recording_failed,
+             "events": list(self.events), "events_are_raw_cumulative_observations": True,
+             "clock_and_rusage_values_used_for_candidate_or_control_selection": False,
+             "no_old_phase_timings_reconstructed": True,
+-            "resource_scope": "RUSAGE_SELF; ru_maxrss units KiB on the admitted Linux host",
++            "resource_scope": "RUSAGE_SELF snapshots are inclusive; child and common-cgroup totals are separate",
+         }
+ 
+ 
+@@ -195,16 +190,40 @@
+                       parse_constant=lambda _: (_ for _ in ()).throw(ValueError("nonfinite JSON")))
+ 
+ 
++def cgroup_cpu_snapshot():
++    if CGROUP_CPU_FILE is None:
++        return None
++    raw = CGROUP_CPU_FILE.read_text("ascii")
++    need(len(raw) <= 4096, "bounded cpu.stat observation")
++    values = {}
++    for line in raw.splitlines():
++        key, value = line.split()
++        need(key not in values and value.isdecimal(), "complete nonnegative cpu.stat fields")
++        values[key] = int(value)
++    need("usage_usec" in values, "cgroup total parent-plus-child CPU counter")
++    return {"raw": raw, "usage_usec": values["usage_usec"]}
++
++
++def whole_cpu_seconds():
++    own = time.process_time() - CPU_START
++    children = resource.getrusage(resource.RUSAGE_CHILDREN)
++    observed = own + children.ru_utime + children.ru_stime
++    group = cgroup_cpu_snapshot()
++    # The unique scientific cgroup is charged in full, including interpreter/carrier
++    # work before Python's START. No earlier task CPU can be subtracted as credit.
++    return max(observed, 0.0 if group is None else group["usage_usec"] / 1000000)
++
++
+ def check():
+-    if time.monotonic() - START >= WORK_WALL or time.process_time() - CPU_START >= WORK_CPU:
+-        raise Limited("fixed scientific work time")
++    if time.monotonic() - START >= WORK_WALL or whole_cpu_seconds() >= WORK_CPU:
++        raise Limited("fixed whole-scientific-cgroup work time")
+     if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024 > 1 << 30:
+-        raise Limited("observed peak RSS exceeds scientific memory cap")
++        raise Limited("observed parent peak RSS exceeds common cgroup memory cap")
+ 
+ 
+ def final_check():
+-    if time.monotonic() - START >= FINAL_WALL or time.process_time() - CPU_START >= FINAL_CPU:
+-        raise Limited("fixed publication reserve time")
++    if time.monotonic() - START >= FINAL_WALL or whole_cpu_seconds() >= FINAL_CPU:
++        raise Limited("fixed whole-cgroup publication reserve time")
+ 
+ 
+ def alarm(_signum, _frame):
+@@ -259,11 +278,26 @@
+         self.bytes += len(raw)
+         return row
+ 
++    def adopt_external(self, name, final=False):
++        """Register actual completed child bytes; never overwrite or normalize."""
++        final_check() if final else check()
++        need(name and not name.startswith("/") and all(v not in ("", ".", "..") for v in name.split("/")),
++             "relative external output name")
++        need(name not in {row["name"] for row in self.entries}, "one external output admission")
++        raw = read_regular(self.root / name, FILE_CAP)
++        ceiling = TOTAL_CAP if final else TOTAL_CAP-RESERVE
++        need(self.bytes + len(raw) <= ceiling, "external bytes count in same total budget")
++        row = {"name": name, "bytes": len(raw), "sha256": sha(raw)}
++        self.entries.append(row)
++        self.bytes += len(raw)
++        return row, raw
++
+     def json(self, name, value, final=False):
+         return self.write(name, canonical(value), final)
+ 
+ 
+-def cgroup_admission():
++def cgroup_admission(expected_affinity):
++    global CGROUP_CPU_FILE
+     lines = Path("/proc/self/cgroup").read_text().splitlines()
+     matches = [line[3:] for line in lines if line.startswith("0::")]
+     need(len(matches) == 1 and matches[0].startswith("/"), "actual cgroup v2 membership")
+@@ -274,9 +308,12 @@
+          "real 1GiB cgroup and zero swap, not an address-space surrogate")
+     quota, period = values["cpu.max"].split()
+     need(quota != "max" and int(quota) == int(period), "actual 100 percent CPU quota")
+-    need(os.sched_getaffinity(0) == {0} and os.getpriority(os.PRIO_PROCESS, 0) == 15,
+-         "actual CPU 0 single-core and nice 15")
+-    return {"path": str(root), "values": values, "affinity": [0], "nice": 15}
++    need(os.sched_getaffinity(0) == set(expected_affinity) and os.getpriority(os.PRIO_PROCESS, 0) == 15,
++         "actual frozen single-core placement and nice 15")
++    CGROUP_CPU_FILE = root / "cpu.stat"
++    return {"path": str(root), "values": values, "affinity": list(expected_affinity), "nice": 15,
++            "whole_cgroup_CPU_charged_without_subtraction": True,
++            "initial_cpu_stat": cgroup_cpu_snapshot()}
+ 
+ 
+ def zip_bytes(members):
+@@ -462,49 +499,7 @@
+     return cohort, references, archives
+ 
+ 
+-MENU = {
+-    "train_contexts": 8,
+-    "eval_contexts": 0,
+-    "parameter_words": 827123,
+-    "policy_words": 115,
+-    "restoration_rounds": 1,
+-    "gradient_dtype": "native_f32le",
+-    "coefficient_columns": 48,
+-    "endpoint_labels": ["lambda_1", "lambda_1_2", "lambda_1_4"],
+-    "endpoint_lambda": ["1", "1/2", "1/4"],
+-    "actual_trees": 24,
+-    "soft_graphs": 0,
+-    "proxy_head_calls": 0,
+-    "actual_head_calls": 1824,
+-    "exact_endpoint_cohorts": 3,
+-    "quality_rows": 288,
+-    "original_quality_rows_per_law": 32,
+-    "law_names": ["continuous_q", "fine64_q", "legacy_hamilton16"],
+-    "profile_names": ["mean", "recursive_mean_variance", "implicit_cubic_q8over9"],
+-    "cold_reconstructions": 0,
+-    "objective_arms_started": 0,
+-    "foundation_encoder_forwards": 0,
+-    "RNG_draws": 0,
+-    "automatic_additional_rounds": 0,
+-    "reused_quality_VJP_rows": 48,
+-    "new_quality_VJP_rows": 0,
+-    "new_Gram_contractions": 0,
+-    "new_exact_native_norms": 0,
+-    "new_norm_functional_fixtures": 0,
+-    "new_solver_calls": 0,
+-    "reused_original_basis_scales": 48,
+-    "native_complete_validation_passes": 1,
+-    "native_complete_hash_passes": 2,
+-    "reported_baseline_difference_rows_per_law": 32,
+-    "protected_parameter_words": 291920,
+-    "free_parameter_words": 535203,
+-    "text_frozen_blocks": 4,
+-    "extra_hard_nonregression_rows": 0,
+-    "exact_saved_model_primal_multiply_terms": 4608,
+-    "previous_independent_reference_coordinates": 96,
+-    "previous_model_or_codec_replays": 0,
+-    "LP_artifact_files": 8
+-}
++MENU = {"train_contexts": 8, "eval_contexts": 0, "parameter_words": 827123, "policy_words": 115, "restoration_rounds": 1, "gradient_dtype": "native_f32le", "coefficient_columns": 48, "endpoint_labels": ["lambda_1", "lambda_1_2", "lambda_1_4"], "endpoint_lambda": ["1", "1/2", "1/4"], "actual_trees": 24, "soft_graphs": 8, "proxy_head_calls": 608, "actual_head_calls": 1824, "exact_endpoint_cohorts": 3, "quality_rows": 288, "original_quality_rows_per_law": 32, "law_names": ["continuous_q", "fine64_q", "legacy_hamilton16"], "profile_names": ["mean", "recursive_mean_variance", "implicit_cubic_q8over9"], "cold_reconstructions": 0, "objective_arms_started": 0, "foundation_encoder_forwards": 0, "RNG_draws": 0, "automatic_additional_rounds": 0, "reused_quality_VJP_rows": 0, "new_quality_VJP_rows": 48, "new_Gram_contractions": 2304, "new_exact_native_norms": 48, "new_norm_functional_fixtures": 8, "new_solver_calls": 1, "reused_original_basis_scales": 0, "native_complete_hash_passes": 4, "reported_baseline_difference_rows_per_law": 32, "protected_parameter_words": 291920, "free_parameter_words": 535203, "text_frozen_blocks": 4, "extra_hard_nonregression_rows": 0, "exact_saved_model_primal_multiply_terms": 4608, "previous_independent_reference_coordinates": 96, "previous_model_or_codec_replays": 0, "LP_artifact_files": 8, "feedback_forward_calls": 48, "feedback_backward_calls": 288, "dyadic_scale_exponents": 298, "dyadic_scale_exponent_min": -149, "dyadic_scale_exponent_max": 148, "single_isolated_LP_process": 1, "native_readback_complete_finite_passes": 2, "fresh_native_dtype_block_assertions": 768}
+ 
+ 
+ def load_training_packets(spec, modules):
+@@ -564,13 +559,13 @@
+ 
+ 
+ def load_anchors(spec, packets, baseline, modules):
+-    """Read old complete training artifacts; do not regenerate the baseline."""
++    """Read retained complete actual archives; never regenerate old media."""
+     tree_module, step, media = (modules[k] for k in ("neural_media_tree", "shared_ndu_step", "neural_media_model"))
+     need(tuple(baseline["video_ids"]) == TRAIN_IDS and not baseline["domain_failures"]
+          and not baseline["incomplete_paths"], "received original train baseline domain and identities")
+-    need(len(spec["baseline_trees"]) == 8, "eight independently pinned old baseline archives")
++    need(len(spec["anchor_trees"]) == 8, "eight independently pinned old baseline archives")
+     anchors, audits, text_checks = [], [], 0
+-    for c, (pin, packet) in enumerate(zip(spec["baseline_trees"], packets)):
++    for c, (pin, packet) in enumerate(zip(spec["anchor_trees"], packets)):
+         check()
+         raw = read_pin(pin)
+         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+@@ -581,7 +576,7 @@
+             record = parse(archive.read("TREE.json"))
+             calls = parse(archive.read("CALLS.json"))
+             need(record["video_id"] == TRAIN_IDS[c] == packet["video_id"]
+-                 and record["checkpoint_sha256"] == EXPECTED_BASELINE
++                 and record["checkpoint_sha256"] == EXPECTED_ANCHOR
+                  and record["targets_sha256"] == packet["target_sha256"]
+                  and record["inputs_sha256"] == packet["input_sha256"]
+                  and record["decoder_route"] == "text-initial-memory-v1",
+@@ -655,7 +650,7 @@
+     WRITER.json("ANCHOR_ADMISSION.json", {
+         "contexts": audits, "exact_text_byte_checks": text_checks,
+         "baseline_kappa_feasible_under_all_laws": False,
+-        "prior_root_normal_reception": spec["anchor_provenance"],
++        "prior_root_normal_reception": spec["previous_partial"],
+         "prior_receipt_not_reexecuted_here": True,
+     })
+     return anchors
+@@ -829,8 +824,10 @@
+     selected_feasible = selected is not None and endpoints[selected]["quality"]["all96_original_kappa_pass"]
+     state = ("COMMON_FEASIBLE_CHECKPOINT_PENDING_ROOT_RECEPTION" if selected_feasible else
+              "PARTIAL_RESTORATION" if selected is not None else "NO_ACCEPTED_RESTORATION_DIRECTION")
+-    return {"schema": "actual-train-only-original-kappa-filter-decision.v1",
+-        "baseline_residual": [assessment.pair(v) for v in start], "candidates": rows,
++    return {"schema": "actual-train-only-current-anchor-kappa-filter-decision.v1",
++        "filter_reference_checkpoint_sha256": EXPECTED_ANCHOR,
++        "norm_reference_checkpoint_sha256": EXPECTED_BASELINE,
++        "anchor_residual": [assessment.pair(v) for v in start], "candidates": rows,
+         "filter_fraction": ["1", "16"], "filter_H_bound": assessment.pair(h_bound),
+         "filter_S_bound": assessment.pair(s_bound),
+         "eligible_labels": [v[-1] for v in sorted(eligible)],
+@@ -934,157 +931,173 @@
+         status = endpoints[chosen]["quality"]
+         candidate = (assessment.fraction(status["max_deficit"]), assessment.fraction(status["sum_deficit"]))
+         keep_new = candidate < previous
+-    return {"schema": "same-theta0-new-LP-endpoints-vs-prior-lambda1.v1",
++    return {"schema": "same-theta0-new-anchored-endpoints-vs-prior-lambda1.v1",
+             "reference": reference, "all_three_new_comparisons": rows,
+             "new_round_selected_restoration_label": chosen,
+-            "historically_retained_progress_origin": "new_LP_round" if keep_new else "previous_norm2d_round",
++            "historically_retained_progress_origin": "new_anchored_proxy_round" if keep_new else "previous_norm2d_round",
+             "historically_retained_label": chosen if keep_new else "lambda_1",
+             "tie_rule_for_historical_progress": "equal exact H,S retains the old point",
+-            "within_new_round_original_rank_and_filter_unchanged": True,
++            "formula_unchanged_and_filter_referenced_to_current_anchor": True,
+             "old_decision_modified": False, "old_media_replayed": False,
+             "NDU_or_heldout_used_to_rank": False, "automatic_adoption": False}
+ 
+ 
++def admit_functional(record):
++    """Consume the completed fixed functional record; never run it here."""
++    need(record["ROOT_normal_terminal_observed_before_scientific_dispatch"] is True,
++         "ROOT must bind a normal actual functional terminal before this job")
++    read_pin(record["external_terminal"])
++    result_raw, manifest_raw = read_pin(record["result"]), read_pin(record["manifest"])
++    result, manifest = parse(result_raw), parse(manifest_raw)
++    need(result["schema"] == "anchored-feedback-fixed-functional-result.v1"
++         and result["status"] == "COMPLETE_FIXED_SYNTHETIC_FIRST_ORDER_CHECKS"
++         and result["normal"] is True and result["outer_real_model_driver_executed"] is False,
++         "actual completed fixed synthetic functional result")
++    need(result["counters"] == {"requests_entered": 14, "requests_returned": 14,
++         "expected_ValueError": 5, "autograd_calls": 8, "finite_difference_evaluations": 2,
++         "smooth_feedback_calls": 3, "smooth_feedback_raw_values": 31360},
++         "same unchanged fourteen scientific functional requests")
++    need(result["source_postimages"]["kernel"]["bytes"] == 5060
++         and result["source_postimages"]["kernel"]["sha256"] ==
++         "310cb6d7df7d0d56b3f41e5531b2e113c4a684394d7a1dc704bcbea43c6c4ade"
++         and result["source_postimages"]["tests"]["bytes"] == 10129
++         and result["source_postimages"]["tests"]["sha256"] ==
++         "573e4d8589c1a999dba0751e314c0aa4c66a8d93516bf58362d861717149673f",
++         "same frozen feedback kernel and fixed test menu")
++    need(manifest["normal"] is True and manifest["publication_complete"] is True,
++         "complete normal functional publication")
++    found = [r for r in manifest["files"] if r["name"] == "RESULT.json"]
++    need(len(found) == 1 and found[0]["bytes"] == len(result_raw)
++         and found[0]["sha256"] == sha(result_raw), "same full functional result in manifest")
++    need(manifest["input_sha256"] == result["input_sha256"], "same actual functional input")
++    WRITER.json("FUNCTIONAL_ACCEPTANCE.json", {
++        "complete_pins": record, "kernel_and_fourteen_request_identity_checked": True,
++        "external_terminal_semantics_owned_by_ROOT_before_dispatch": True,
++        "functional_reexecution": False, "actual_model_graph_prevalidated_by_toy_fixture_claimed": False})
++
++
++def validate_current_anchor(spec, baseline, anchor, floors, layout, anchor_layout, raw, original_raw, modules):
++    assessment, finite = modules["actual_ndu_assessment"], modules["anchored_norm_matrix"]
++    need({**layout, "sha256": EXPECTED_ANCHOR} == anchor_layout
++         and sha(raw) == EXPECTED_ANCHOR and sha(original_raw) == EXPECTED_BASELINE,
++         "complete current and original layouts/bytes remain distinct")
++    original_status = quality_status(baseline, baseline, floors, modules)
++    reference = admitted_previous_partial(spec, original_status, modules)
++    status = quality_status(anchor, baseline, floors, modules)
++    reception = parse(read_pin(spec["previous_partial"]["rational"]))
++    current = reception["classifications"][0]
++    need(current["index"] == 0 and current["checkpoint_sha256"] == EXPECTED_ANCHOR
++         and status["all_laws_available"], "same complete actual retained quality")
++    for old, row in zip(current["rows"], status["rows"]):
++        need(old["available"] is True and row["available"] is True
++             and (old["law"], old["context"], old["modality"]) ==
++                 (row["law"], row["context"], row["modality"])
++             and assessment.fraction(old["actual_quality"]) == assessment.fraction(row["quality"])
++             and assessment.fraction(old["original_kappa"]) == assessment.fraction(row["kappa"]),
++             "all96 anchor quantities agree with normal independent receipt")
++    need(len(current["rows"]) == len(status["rows"]) == 96
++         and [status["max_deficit"], status["sum_deficit"]] == reference["quality_residual"]
++         and sum(row["original_kappa_pass"] for row in status["rows"]) == 79,
++         "retained actual residual/reference, not a newly feasible point")
++    parameters = parse(read_pin(spec["retained_parameters"]))
++    with OBSERVATIONS.phase("radius", "received_exact_theta0_to_anchor"):
++        rho_numerator, radius = finite.remaining_radius(parameters, original_raw, raw, layout)
++    radius_pin = WRITER.json("RADIUS_ALLOWANCE.json", radius)
++    need(rho_numerator > 0, "NO_POSITIVE_ALLOWANCE_UNDER_FIXED_RADIUS_RULE")
++    qualities = []
++    for context in range(8):
++        current_values = []
++        for mode in (1, 2, 3):
++            for law in ("continuous_q", "legacy_hamilton16"):
++                row = anchor["laws"][law]["quality"][4*context+mode]
++                value = assessment.fraction(row["expected"])
++                current_values.append([value.numerator, value.denominator])
++        qualities.append(current_values)
++    WRITER.json("CURRENT_ANCHOR_STATUS.json", {
++        "checkpoint": spec["anchor_checkpoint"], "original_theta0": spec["checkpoint"],
++        "actual_quality": status, "previous_received_reference": reference, "radius": radius_pin,
++        "all96_original_kappa_feasible": False, "thetaF": None,
++        "new_quality_proxy_anchor_is_this_point": True, "total_distance_origin_changed": False,
++        "raw_archive_or_model_replay_here": False})
++    return reference, status, qualities, rho_numerator, radius, radius_pin
++
++
+ def admit(spec, input_raw, input_sha):
+     need(spec["schema"] == SCHEMA and spec["task_root"] == TASK
+-         and spec["science_output"] == TASK + "/actual_one", "frozen task/source/output identity")
++         and spec["science_output"] == TASK + "/actual_one", "fixed new anchored task identity")
+     need(spec["bank_root"] == "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/bank_01"
+-         and spec["bank_manifest"]["sha256"] == BANK_SHA, "full original sixteen-packet bank")
+-    need(spec["implementation"] == {
+-        "composition": "same-original-masked-dyadic-basis-ordered-F64-multiply-add",
+-        "original_basis_scales_changed": 0,
+-        "new_VJP_calls": 0,
+-        "new_Gram_contractions": 0,
+-        "new_exact_norm_calls": 0,
+-        "new_solver_calls": 0,
+-        "complete_native_validation_calls": 48,
+-        "complete_native_hash_passes": 2,
+-        "phase_entries": {
+-            "admission": 1,
+-            "data_load": 1,
+-            "native_admission": 1,
+-            "proposal": 1,
+-            "lp_admission": 1,
+-            "model_check": 1,
+-            "direction_composition": 1,
+-            "native_read": 48,
+-            "endpoint_freeze": 1,
+-            "endpoint": 3,
+-            "postimage": 1
+-        },
+-        "complete_boundary_events": 120,
+-        "boundary_event_capacity": 160,
+-        "observation_JSON_cap_bytes": 1048576,
+-        "clock_fields": "raw process_time and monotonic",
+-        "rusage_scope": "RUSAGE_SELF",
+-        "rusage_fields": ["ru_utime", "ru_stime", "ru_minflt", "ru_majflt", "ru_inblock", "ru_oublock", "ru_nvcsw", "ru_nivcsw", "ru_maxrss"],
+-        "observations_affect_control_or_candidate_selection": False
+-    },
+-         "fixed saved-basis composition and bounded read-only observation contract")
++         and spec["bank_manifest"]["sha256"] == BANK_SHA, "same original bank identity")
+     need(spec["menu"] == MENU and tuple(spec["train_ids"]) == TRAIN_IDS
+-         and spec["eval_ids"] == [], "complete new fixed train-only restoration menu")
+-    need(spec["selection"] == {
+-    "rank": [
+-        "exact_max_original_kappa_deficit",
+-        "exact_sum_original_kappa_deficit",
+-        "exact_F32_edit_squared_norm",
+-        "fixed_lambda_order"
+-    ],
+-    "target": "original_kappa",
+-    "baseline_nonregression_all96": False,
+-    "text_equalities_actual": True,
+-    "text_adapter_four_blocks_byte_identical": True,
+-    "domain_and_complete_required": True,
+-    "actual_edit_L2_at_most": [
+-        "1",
+-        "8"
+-    ],
+-    "filter_fraction": [
+-        "1",
+-        "16"
+-    ],
+-    "filter": "H<=H0 and (H<=(15/16)*H0 or S<=S0-H0/16)",
+-    "proxy_exact_and_upper_rhs_checks_reported_separately": True,
+-    "proxy_model_pass_required_for_actual_assessment": False,
+-    "proxy_model_pass_required_for_actual_selection": False,
+-    "cross_cell_actual_validated_candidate_may_be_retained": True,
+-    "CELL_EXIT_and_PARTITION_CHANGED_reported_separately": True,
+-    "NDU_used_for_restoration_selection": False,
+-    "eval_loaded": False,
+-    "objective_arms_started": 0,
+-    "automatic_adoption": False
+-},
+-         "signed original-kappa filter; proxy checks do not replace actual endpoint gates")
++         and spec["eval_ids"] == [], "complete new fixed train-only menu")
++    need(spec["implementation"] == IMPLEMENTATION and spec["selection"] == SELECTION,
++         "fixed anchored method and unchanged original science gates")
++    affinity = spec["budget"]["cpu_affinity"]
++    need(type(affinity) is list and len(affinity) == 1 and type(affinity[0]) is int
++         and 0 <= affinity[0] < 48, "one explicit ROOT-frozen CPU; source does not choose placement")
+     need(spec["budget"] == {"work_cpu_seconds": WORK_CPU, "work_wall_seconds": WORK_WALL,
+          "publication_cpu_deadline": FINAL_CPU, "publication_wall_deadline": FINAL_WALL,
+          "rlimit_cpu_soft": 189, "rlimit_cpu_hard": 190, "service_runtime_max_seconds": 255,
+          "memory_max_bytes": 1 << 30, "memory_swap_max_bytes": 0, "cpu_quota_percent": 100,
+-         "cpu_affinity": [0], "nice": 15, "file_cap_bytes": FILE_CAP, "total_output_cap_bytes": TOTAL_CAP,
+-         "source_file_cap_bytes": 131072, "no_rlimit_as_override": True}, "frozen explicit experiment budget")
++         "cpu_affinity": affinity, "nice": 15, "file_cap_bytes": FILE_CAP, "total_output_cap_bytes": TOTAL_CAP,
++         "source_file_cap_bytes": 131072, "no_rlimit_as_override": True}, "same total bounded experiment")
+     source_root = Path(TASK) / "source"
+-    expected_sources = {"run_lp_endpoints.py", "native_gradient_reuse.py", "lp_direction_composition.py",
+-                        "shared_ndu_step.py", "actual_ndu_assessment.py",
+-                        "neural_media_codecs.py", "neural_media_model.py", "neural_media_tree.py",
+-                        "recursive_ndu_adjoint.py", "neural_ndu_bridge.py", "worker_helpers.py",
+-                        "empirical_entropic_interval.py"}
+-    need(set(spec["sources"]) == expected_sources, "exact twelve-source import closure")
++    expected_sources = set(EXPECTED_SOURCE_PINS) | {"run_anchored_restoration.py"}
++    need(set(spec["sources"]) == expected_sources, "fourteen complete source files")
+     for name in sorted(expected_sources):
+-        row = spec["sources"][name]
+-        need(row["path"] == str(source_root / name) and row["bytes"] <= 131072, "pinned bounded source location")
+-        read_pin(row)
+-    need(Path(__file__).resolve() == source_root / "run_lp_endpoints.py", "executing the admitted driver")
++        pin = spec["sources"][name]
++        need(pin["path"] == str(source_root / name) and pin["bytes"] <= 131072, "canonical bounded source")
++        if name in EXPECTED_SOURCE_PINS:
++            need((pin["bytes"], pin["sha256"]) == tuple(EXPECTED_SOURCE_PINS[name]), "fixed original/new helper identity")
++        read_pin(pin)
++    need(Path(__file__).resolve() == source_root / "run_anchored_restoration.py", "pinned coordinator")
+     for role in ("bank_manifest", "bank_root_normal", "checkpoint", "original_bundle", "baseline_assessment",
+-                 "native_reuse_binding"):
++                 "anchor_checkpoint", "anchor_layout", "anchor_assessment", "retained_parameters", "retained_manifest"):
+         read_pin(spec[role])
+-    lp_names = {"ADMISSION.json", "LP_SYSTEM.json", "NUMERICAL.json", "CERTIFICATE.json",
+-                "COEFFICIENTS.f64le", "RESULT.json", "RUNTIME.json", "ARTIFACT_MANIFEST.json"}
+-    need(set(spec["lp_publication"]) == lp_names, "whole single-LP normal publication")
+-    for name, pin in spec["lp_publication"].items():
+-        need(pin["path"] == TASK + "/inputs/lp/" + name and pin["bytes"] <= 1 << 20,
+-             "bounded complete LP artifact in this task")
++    current = {
++        "anchor_checkpoint": (3308492, EXPECTED_ANCHOR),
++        "anchor_layout": (1234, "f4fab5950a799cd3893491e7cae4991c660f62ffceca33750434c6d5765b59a5"),
++        "anchor_assessment": (1258685, "ddbfa8b3911e8456db98ebc9b14a3f3b7d6b772c1e46b4214804ca19e1f87f95"),
++        "retained_parameters": (18026, "c75b3a1c12488c26c0309b8d1bbeface46729df3335046bd9ffa92cfa4d81ecf"),
++        "retained_manifest": (7500, "3af1ed899695e42d232bfda82bffcfeac78767cbffcfc97900a15359420e233b"),
++    }
++    for role, value in current.items():
++        need((spec[role]["bytes"], spec[role]["sha256"]) == value, "preselected complete current anchor input")
++    manifest = parse(read_pin(spec["retained_manifest"]))
++    need(manifest["publication_complete"] is True and manifest["fixed_menu_completed"] is True,
++         "normal original anchor producer publication")
++    saved = {row["name"]: row for row in manifest["files"]}
++    mapping = {"anchor_checkpoint": "checkpoints/lambda_1.f32le",
++               "anchor_layout": "checkpoints/lambda_1.layout.json",
++               "anchor_assessment": "assessments/lambda_1-train.json"}
++    for role, name in mapping.items():
++        need((saved[name]["bytes"], saved[name]["sha256"]) == current[role], "same published anchor file")
++    need(len(spec["anchor_trees"]) == 8, "complete eight original anchor archives")
++    for c, pin in enumerate(spec["anchor_trees"]):
++        old_pin = saved[f"trees/lambda_1/train/{c:02d}.zip"]
++        need(pin["bytes"] == old_pin["bytes"] and pin["sha256"] == old_pin["sha256"],
++             "complete original retained tree identity")
+         read_pin(pin)
+-    observation = spec["lp_external_observation"]
+-    need(observation["path"] == TASK + "/inputs/LP_EXECUTION_STATUS.original.json"
+-         and 0 < observation["bytes"] <= 65536,
+-         "bounded complete original LP execution observation")
+-    read_pin(observation)
+-    # The raw observation is pinned provenance. Its external terminal semantics
+-    # are checked by ROOT before dispatch, not inferred by rerunning an old job.
+-    need(spec["lp_followup_requirement"] == {
+-        "ROOT_must_receive_one_normal_LP_terminal_before_dispatch": True,
+-        "all8_LP_artifacts_must_be_complete_and_hash_bound": True,
+-        "eligible_48_coefficient_artifact_required": True,
+-        "no_candidate_or_incomplete_LP_does_not_authorize_generation": True,
+-        "LP_source_and_input_unchanged": True,
+-        "proxy_flags_do_not_veto_actual_endpoints": True
+-    }, "explicit nonautomatic LP-to-generation boundary")
+-    need(spec["original_signed_proposal"]["sha256"] ==
+-         "a6ac42e64434c7e8a0bc466fc774325df7f4b23760f298f6b499e93a0b3b1bd1"
+-         and spec["original_signed_proposal"]["bytes"] == 1320887,
+-         "same complete saved basis and represented matrix")
+-    read_pin(spec["original_signed_proposal"])
+-    need(set(spec["previous_partial"]) == {"result", "rational", "structure"},
+-         "three complete old independently received train reference files")
+-    reference_expected = {
++    expected_previous = {
+         "result": (7384, "426374e6437889e5f4362bd078b9b80e142f56e2c93c16037e054ed7693bd62c"),
+         "rational": (947447, "4e72ed007ab055828434ae7d63f2bb047b56e279699527aeabf7e0443c204c9f"),
+-        "structure": (299291, "70d2a34a1da1471680bd4d6ddb17b661185283c14f52a1a38b0ca9c2fcf446b1"),
+-    }
+-    for role, (size, digest) in reference_expected.items():
++        "structure": (299291, "70d2a34a1da1471680bd4d6ddb17b661185283c14f52a1a38b0ca9c2fcf446b1")}
++    need(set(spec["previous_partial"]) == set(expected_previous), "whole previous independent train reference")
++    for role, pair in expected_previous.items():
+         pin = spec["previous_partial"][role]
+-        need(pin["bytes"] == size and pin["sha256"] == digest, "unchanged prior partial reference identity")
++        need((pin["bytes"], pin["sha256"]) == pair, "unchanged independent reference")
+         read_pin(pin)
+-    need(spec["history_comparison"] == {
+-        "prior_checkpoint_sha256": "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2",
+-        "prior_original_kappa_pass_count": 79,
+-        "old_point_is_not_thetaF": True,
+-        "same_original_theta0_and_total_radius": True,
+-        "new_round_filter_and_rank_unchanged": True,
+-        "retain_new_history_only_if_exact_H_S_strictly_lexicographically_smaller": True,
+-        "equal_H_S_keeps_old_reference": True,
+-        "old_model_and_codec_replay": False,
+-        "heldout_or_NDU_used_for_ranking": False
+-    }, "prior partial result is an explicit reference, not a new anchor or gate")
++    result = parse(read_pin(spec["previous_partial"]["result"]))
++    details = {row["name"]: row for row in result["complete_detail_reports"]}
++    need(details["PARAMETERS.json"]["bytes"] == spec["retained_parameters"]["bytes"]
++         and details["PARAMETERS.json"]["sha256"] == spec["retained_parameters"]["sha256"],
++         "exact radius receipt belongs to same normal independent reception")
++    admit_functional(spec["functional_acceptance"])
++    need(spec["lp_child"]["source"] == spec["sources"]["solve_anchored_lp.py"]
++         and spec["lp_child"]["python_executable"] ==
++         "/home/qian-qi/HeptaRuntimeTasks/ndu-signed-kappa-lp-deps-v1/venv/bin/python",
++         "one existing isolated child interpreter/source")
++    need(spec["lp_child"]["options"] == LP_OPTIONS and spec["lp_child"]["caps"] == LP_CAPS,
++         "complete fixed one-LP child options and envelope")
+     bank_receipt = parse(read_pin(spec["bank_root_normal"]))
+     need(bank_receipt["normal"] is True and bank_receipt["metadata_only"] is True
+          and bank_receipt["model_imports"] == bank_receipt["decoder_calls"] == bank_receipt["training_steps"] == 0
+@@ -1121,7 +1134,7 @@
+     need(platform.python_implementation() == "CPython" and platform.python_version() == "3.12.3"
+          and platform.system() == "Linux", "observed original Python version and operating system")
+     RUNTIME.update(python_executable=sys.executable, python_version=sys.version,
+-                   python_binary_sha256=sha(executable_bytes), cgroup=cgroup_admission())
++                   python_binary_sha256=sha(executable_bytes), cgroup=cgroup_admission(affinity))
+     as_limits = resource.getrlimit(resource.RLIMIT_AS)
+     need(as_limits == (resource.RLIM_INFINITY, resource.RLIM_INFINITY),
+          "retain original unlimited address-space limits, enforce actual cgroup memory")
+@@ -1149,7 +1162,8 @@
+     modules = {"torch": torch}
+     ordered = ("neural_media_codecs", "neural_media_model", "neural_media_tree", "recursive_ndu_adjoint",
+                "neural_ndu_bridge", "worker_helpers", "empirical_entropic_interval",
+-               "actual_ndu_assessment", "shared_ndu_step", "native_gradient_reuse", "lp_direction_composition")
++               "actual_ndu_assessment", "shared_ndu_step", "anchored_feedback", "anchored_restoration_proxy",
++               "anchored_norm_matrix")
+     for name in ordered:
+         check()
+         need(name not in sys.modules or Path(sys.modules[name].__file__).resolve() == source_root / (name + ".py"),
+@@ -1171,19 +1185,211 @@
+     return raw
+ 
+ 
+-def freeze_endpoints(checkpoint_raw, layout, direction, modules):
++def full_identity(raw):
++    return {"bytes": len(raw), "sha256": sha(raw),
++            "git_blob": hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()}
++
++
++def isolated_lp(spec, model_pin):
++    """One bounded child, same scientific cgroup; no H or provider call."""
++    check()
++    need(PROPOSAL_PROGRESS.get("lp_dispatch_attempts", 0) == 0, "single actual LP child dispatch")
++    need(WORK_WALL-(time.monotonic()-START) >= 27 and WORK_CPU-whole_cpu_seconds() >= 17,
++         "reserve whole fixed child envelope before its sole start")
++    lp = spec["lp_child"]
++    cfg = {"schema": "single-highs-ds-fresh-anchored-kappa-child.v1.input", "task_root": TASK,
++           "source": {k: lp["source"][k] for k in ("bytes", "sha256", "git_blob")},
++           "model": {"relative_path": "actual_one/" + model_pin["name"], **full_identity(read_created(model_pin))},
++           "method": "highs-ds", "required_scipy_version": "1.17.0",
++           "options": lp["options"], "caps": lp["caps"],
++           "future_actual_endpoint_lambdas": [["1", "1"], ["1", "2"], ["1", "4"]],
++           "parent_cgroup_directory": RUNTIME["cgroup"]["path"], "cpu_affinity": list(spec["budget"]["cpu_affinity"])}
++    request_pin = WRITER.json("lp_request/INPUT.json", cfg)
++    request_path = WRITER.root / request_pin["name"]
++    argv = [lp["python_executable"], "-I", "-B", lp["source"]["path"],
++            "--input", str(request_path), "--input-sha256", request_pin["sha256"]]
++    process_directory = WRITER.root / "lp_process"
++    process_directory.mkdir(exist_ok=False)
++    stdout_path, stderr_path = process_directory / "stdout.txt", process_directory / "stderr.txt"
++    before = {"cgroup": cgroup_cpu_snapshot(), "whole_cpu_seconds": whole_cpu_seconds(),
++              "monotonic_seconds": time.monotonic()}
++    PROPOSAL_PROGRESS["lp_dispatch_attempts"] = 1
++    observations, child, returncode, interrupted = [], None, None, None
++    launch_wall = time.monotonic()
++    stdout_stream = stdout_path.open("xb")
++    stderr_stream = stderr_path.open("xb")
++    try:
++        child = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=stdout_stream,
++                                 stderr=stderr_stream, cwd=TASK, env=dict(os.environ),
++                                 close_fds=True, start_new_session=True)
++        PROPOSAL_PROGRESS["lp_child_pid"] = child.pid
++        while True:
++            returncode = child.poll()
++            current = cgroup_cpu_snapshot()
++            observations.append({"monotonic_seconds": time.monotonic(),
++                                 "cgroup_usage_usec": current["usage_usec"],
++                                 "returncode": returncode})
++            need(len(observations) <= 256, "fixed bounded child observation menu")
++            if returncode is not None:
++                break
++            check()
++            need(stdout_path.stat().st_size <= 1 << 20 and stderr_path.stat().st_size <= 1 << 20,
++                 "complete bounded child stdout and stderr")
++            if time.monotonic()-launch_wall >= 25:
++                raise Limited("fixed child wall publication envelope")
++            time.sleep(0.125)
++        returncode = child.wait(timeout=1)
++    except BaseException as error:
++        interrupted = type(error).__name__ + ": " + str(error)
++        if child is not None and child.poll() is None:
++            try:
++                os.killpg(child.pid, signal.SIGKILL)
++            except ProcessLookupError:
++                pass
++            returncode = child.wait(timeout=2)
++        raise
++    finally:
++        stdout_stream.close()
++        stderr_stream.close()
++        after = {"cgroup": cgroup_cpu_snapshot(), "whole_cpu_seconds": whole_cpu_seconds(),
++                 "monotonic_seconds": time.monotonic()}
++        if child is not None and child.poll() is None:
++            # No normal publication is possible while a child remains alive.
++            raise Limited("child process terminal not observed")
++        known = []
++        child_directory = WRITER.root / "lp_child"
++        allowed = {"ADMISSION.json", "LP_SYSTEM.json", "NUMERICAL.json", "CERTIFICATE.json",
++                   "COEFFICIENTS.f64le", "RESULT.json", "RUNTIME.json", "FAILURE.json", "ARTIFACT_MANIFEST.json"}
++        if child_directory.exists():
++            need(child_directory.is_dir() and not child_directory.is_symlink(), "regular child output directory")
++            for path in sorted(child_directory.iterdir(), key=lambda x: x.name):
++                need(path.name in allowed and path.is_file() and not path.is_symlink()
++                     and path.stat().st_size <= 1 << 20, "bounded actual child file, including failure prefix")
++                known.append(WRITER.adopt_external("lp_child/" + path.name, final=True)[0])
++        need(stdout_path.stat().st_size <= 1 << 20 and stderr_path.stat().st_size <= 1 << 20,
++             "complete terminal child stdout and stderr within one MiB each")
++        logs = [WRITER.adopt_external("lp_process/" + name, final=True)[0]
++                for name in ("stdout.txt", "stderr.txt")]
++        process = {"schema": "one-isolated-LP-child-process-reception.v1", "argv": argv,
++                   "dispatch_attempts": 1, "pid": None if child is None else child.pid,
++                   "returncode": returncode, "terminal_observed": child is not None and returncode is not None,
++                   "interruption": interrupted, "same_parent_cgroup_directory": RUNTIME["cgroup"]["path"],
++                   "before": before, "after": after, "polls": observations,
++                   "cgroup_usage_delta_usec": after["cgroup"]["usage_usec"]-before["cgroup"]["usage_usec"],
++                   "stdout_stderr": logs, "actual_child_prefix_files": known,
++                   "child_files_are_original_bytes_not_rewritten": True,
++                   "normal_result_not_inferred_from_process_exit_alone": True}
++        WRITER.json("LP_CHILD_PROCESS.json", process, final=True)
++        PROPOSAL_PROGRESS["lp_process"] = process
++    need(returncode == 0 and interrupted is None, "one LP child actually exited zero")
++    files = {row["name"].removeprefix("lp_child/"): row for row in known}
++    expected = {"ADMISSION.json", "LP_SYSTEM.json", "NUMERICAL.json", "CERTIFICATE.json",
++                "COEFFICIENTS.f64le", "RESULT.json", "RUNTIME.json", "ARTIFACT_MANIFEST.json"}
++    need(set(files) == expected, "whole normal eight-file LP child publication")
++    raw = {name: read_created(pin) for name, pin in files.items()}
++    data = {name: parse(body) for name, body in raw.items() if name.endswith(".json")}
++    manifest, result = data["ARTIFACT_MANIFEST.json"], data["RESULT.json"]
++    need(manifest["publication_complete"] is True and len(manifest["files"]) == 7
++         and {r["name"] for r in manifest["files"]} == expected-{"ARTIFACT_MANIFEST.json"},
++         "complete exact child manifest positions")
++    for row in manifest["files"]:
++        need(full_identity(raw[row["name"]]) == {k: row[k] for k in ("bytes", "sha256", "git_blob")},
++             "every complete child payload identity")
++    need(data["ADMISSION.json"]["model"] == cfg["model"]
++         and data["ADMISSION.json"]["source"] == cfg["source"]
++         and data["ADMISSION.json"]["runtime"]["cgroup_directory"] == cfg["parent_cgroup_directory"],
++         "same supplied current matrix/source/cgroup")
++    need(result["data_task_normal"] is True and result["fixed_menu_completed"] is True
++         and result["work"]["solver_calls"] == 1, "complete single LP result, not a prefix")
++    need(result["numerical_candidate_available"] is True
++         and result["coefficient_artifact"]["bytes"] == 384,
++         "no finite numerical coefficient candidate: preserve current model and no fabricated endpoint")
++    return raw, data, files, request_pin
++
++
++def accept_lp_coefficients(model, child_raw, child, modules):
++    """Recheck all current primal coordinates; do not rerun HiGHS or infer codec quality."""
++    assessment = modules["actual_ndu_assessment"]
++    system, certificate, numeric = (child[k] for k in ("LP_SYSTEM.json", "CERTIFICATE.json", "NUMERICAL.json"))
++    need(system["unique_A_f64_hex"] == model["unique_A_f64_hex"]
++         and len(model["scientific_quality_rows"]) == 96, "same complete fresh represented matrix")
++    need(numeric["status"] == 0 and numeric["success"] is True
++         and numeric["only_expected_option_forwarding_warning"] is True
++         and numeric["eligible_finite_numerical_primal"] is True
++         and numeric["solver_calls"] == 1, "one actual eligible numerical primal")
++    raw = child_raw["COEFFICIENTS.f64le"]
++    need(len(raw) == 384 and raw.hex() == certificate["cleanup"]["coefficients_f64_hex"],
++         "complete cleaned coefficient artifact and certificate")
++    coefficients = list(struct.unpack("<48d", raw))
++    need(all(math.isfinite(v) for v in coefficients), "all coefficient words finite")
++    represented = [F.from_float(v) for v in coefficients]
++    coefficient_l1 = sum(map(abs, represented), F(0))
++    need(coefficient_l1 <= 1 and coefficient_l1 == assessment.fraction(certificate["cleanup"]["exact_coefficient_l1"]),
++         "exact L1, no tolerance or silent expansion")
++    values = struct.unpack("<2304d", bytes.fromhex(model["unique_A_f64_hex"]))
++    need(all(math.isfinite(v) for v in values), "finite complete matrix")
++    rows = [[F.from_float(v) for v in values[48*i:48*(i+1)]] for i in range(48)]
++    changes, deficits, upper_deficits, products = [], [], [], 0
++    for ordinal, row in enumerate(model["scientific_quality_rows"]):
++        check()
++        index = row["unique_gradient_row"]
++        a = [F(0)]*48 if index is None else rows[index]
++        value = F(0)
++        for left, right in zip(a, represented):
++            value += left*right
++            products += 1
++        changes.append(value)
++        deficit = assessment.fraction(row["signed_exact_target_deficit"])
++        upper = struct.unpack("<d", bytes.fromhex(row["represented_deficit_f64_hex"]))[0]
++        need(math.isfinite(upper), "finite signed deficit enclosure")
++        deficits.append(deficit); upper_deficits.append(F.from_float(upper))
++        need(system["exact_signed_d"][ordinal] == assessment.pair(deficit)
++             and system["upper_F64_d"][ordinal] == assessment.pair(F.from_float(upper)),
++             "current exact and upper-F64 RHS identity")
++    need(products == 4608 and certificate["candidate"] is not None,
++         "complete fixed parent primal recheck")
++    required = max(F(0), max(d-v for d, v in zip(deficits, changes)))
++    bar_required = max(F(0), max(d-v for d, v in zip(upper_deficits, changes)))
++    t0, bar_t0 = max(F(0), max(deficits)), max(F(0), max(upper_deficits))
++    saved = certificate["candidate"]
++    need(saved["quality_changes_exact"] == [assessment.pair(v) for v in changes]
++         and assessment.fraction(saved["t_required_exact_rhs"]) == required
++         and assessment.fraction(saved["t_required_upper_F64_rhs"]) == bar_required
++         and assessment.fraction(system["original_t0_exact"]) == t0
++         and assessment.fraction(system["original_t0_upper_F64"]) == bar_t0,
++         "new whole original-unit primal agrees with actual child result")
++    exact_pass, upper_pass = required <= t0, bar_required <= bar_t0
++    need(saved["exact_rhs_original_t_bound_pass"] == exact_pass
++         and saved["upper_F64_rhs_original_t_bound_pass"] == upper_pass,
++         "both actual proxy predicates preserved without veto")
++    result = {"schema": "current-anchored-parent-exact-primal-recheck.v1",
++              "rational_multiply_terms": products, "coefficient_l1": assessment.pair(coefficient_l1),
++              "quality_changes_exact": [assessment.pair(v) for v in changes],
++              "signed_deficits_exact": [assessment.pair(v) for v in deficits],
++              "upper_F64_deficits_exact": [assessment.pair(v) for v in upper_deficits],
++              "t_required_exact_rhs": assessment.pair(required), "t0_exact_rhs": assessment.pair(t0),
++              "t_required_upper_F64_rhs": assessment.pair(bar_required), "t0_upper_F64_rhs": assessment.pair(bar_t0),
++              "exact_rhs_candidate_satisfies_original_t_bound": exact_pass,
++              "upper_F64_rhs_candidate_satisfies_original_t_bound": upper_pass,
++              "actual_endpoints_run_even_if_either_proxy_flag_is_false": True,
++              "weak_dual_is_child_exact_certificate_not_parent_recomputed": True,
++              "neural_derivative_and_actual_feasibility_claimed": False}
++    return coefficients, result
++
++
++def freeze_endpoints(anchor_raw, original_raw, anchor_layout, direction, modules):
+     media, step, torch, finite = (
+-        modules[k] for k in ("neural_media_model", "shared_ndu_step", "torch", "lp_direction_composition"))
++        modules[k] for k in ("neural_media_model", "shared_ndu_step", "torch", "anchored_norm_matrix"))
+     need(direction.dtype == torch.float64 and tuple(direction.shape) == (827123,)
+          and bool(torch.isfinite(direction).all()), "one shared finite complete masked direction")
+-    protection = finite.validate_protected_layout(layout)
++    protection = finite.validate_protected_layout(anchor_layout)
+     need(all(bool((direction[a:b] == 0).all()) for a, b, _ in finite.PROTECTED_RANGES),
+          "text-safe direction before all three endpoint writes")
+     saved = {}
+     for label, scale in LAMBDAS:
+         check()
+         PROGRESS.update(stage="freeze_F32_endpoint", label=label)
+-        candidate = media.from_checkpoint(checkpoint_raw, layout)
++        candidate = media.from_checkpoint(anchor_raw, anchor_layout)
+         offset, arithmetic = 0, []
+         with torch.no_grad():
+             for name, shape in media.SHAPES:
+@@ -1191,7 +1397,7 @@
+                 parameter = candidate.weights[name]
+                 size = math.prod(shape)
+                 if name in finite.PROTECTED_NAMES:
+-                    original = checkpoint_raw[4 * offset:4 * (offset + size)]
++                    original = original_raw[4 * offset:4 * (offset + size)]
+                     need(media.tensor_words(parameter) == original
+                          and bool((direction[offset:offset + size] == 0).all()),
+                          "protected block loaded unchanged; no add-zero or projection")
+@@ -1219,14 +1425,14 @@
+         transported = bytearray(raw)
+         protected_records = []
+         for left, right, name in finite.PROTECTED_RANGES:
+-            original = checkpoint_raw[4 * left:4 * right]
++            original = original_raw[4 * left:4 * right]
+             need(raw[4 * left:4 * right] == original, "protected block already byte-identical")
+             transported[4 * left:4 * right] = original  # Explicit original-byte copy, including signed zero.
+             protected_records.append({"name": name, "offset_words": left, "parameter_words": right - left,
+                                       "original_sha256": sha(original), "byte_identical": True})
+         raw = bytes(transported)
+         need(sha(raw) == candidate_layout["sha256"], "original-byte copy does not conceal a changed block")
+-        edit = step.exact_parameter_edit(checkpoint_raw, raw)
++        edit = step.exact_parameter_edit(original_raw, raw)
+         squared = int(edit["squared_edit_units_2pow_minus298"])
+         edit.update(actual_L2_at_most_one_eighth=squared * 64 <= (1 << 298),
+                     actual_L2_squared=modules["actual_ndu_assessment"].pair(F(squared, 1 << 298)),
+@@ -1236,7 +1442,7 @@
+         checkpoint_pin = WRITER.write("checkpoints/" + label + ".f32le", raw)
+         layout_pin = WRITER.json("checkpoints/" + label + ".layout.json", candidate_layout)
+         edit_pin = WRITER.json("checkpoints/" + label + ".edit.json", {
+-            "baseline_sha256": EXPECTED_BASELINE, "candidate_sha256": sha(raw),
++            "baseline_sha256": EXPECTED_BASELINE, "proposal_anchor_sha256": EXPECTED_ANCHOR, "candidate_sha256": sha(raw),
+             "lambda_f64_hex": struct.pack("<d", scale).hex(), "arithmetic": arithmetic,
+             "text_protection": protection, "protected_blocks": protected_records, "edit": edit})
+         saved[label] = {"checkpoint": checkpoint_pin, "layout": layout_pin, "edit_file": edit_pin, "edit": edit}
+@@ -1246,91 +1452,113 @@
+ 
+ 
+ def run(spec, modules):
+-    assessment, media, step, reuse, finite, torch = (
++    assessment, media, step, proxy, finite, torch = (
+         modules[name] for name in ("actual_ndu_assessment", "neural_media_model", "shared_ndu_step",
+-                                  "native_gradient_reuse", "lp_direction_composition", "torch"))
++                                  "anchored_restoration_proxy", "anchored_norm_matrix", "torch"))
+     initial_rng = bytes(torch.get_rng_state().tolist())
+-    checkpoint_raw, bundle_raw = read_pin(spec["checkpoint"]), read_pin(spec["original_bundle"])
++    original_raw, bundle_raw = read_pin(spec["checkpoint"]), read_pin(spec["original_bundle"])
+     layout, floors, _originals = original_bundle(bundle_raw, assessment)
+     baseline = parse(read_pin(spec["baseline_assessment"]))
++    anchor_raw = read_pin(spec["anchor_checkpoint"])
++    anchor_layout = parse(read_pin(spec["anchor_layout"]))
++    anchor = parse(read_pin(spec["anchor_assessment"]))
+     floors_pairs = [[assessment.pair(v) for v in row] for row in floors]
+     WRITER.json("ORIGINAL_TRAIN_FLOORS.json", {
+         "mapping_sha256": "f01eab5190e4ce0cb02c93e6f3cdd02776dae1f02f566969fc92e2e2d05067e5",
+         "context_ids": list(TRAIN_IDS), "floors": floors_pairs, "threshold_changes": False})
+-    with OBSERVATIONS.phase("data_load", "train_bank_and_saved_anchors"):
++    with OBSERVATIONS.phase("data_load", "train_bank_and_received_anchor_archives"):
+         train, train_inputs = load_training_packets(spec, modules)
+-        anchors = load_anchors(spec, train, baseline, modules)
+-    baseline_status = quality_status(baseline, baseline, floors, modules)
+-    need(not baseline_status["all96_original_kappa_pass"]
+-         and baseline_status["all96_baseline_nonregression_pass"], "explicit infeasible baseline admission")
+-    WRITER.json("BASELINE_PHASEI_STATUS.json", {
+-        "source_assessment": spec["baseline_assessment"], "quality": baseline_status,
+-        "no_new_baseline_model_or_NDU_run": True, "no_strict_Slater_assumed": True})
+-    previous_reference = admitted_previous_partial(spec, baseline_status, modules)
+-    previous_reference_pin = WRITER.json("PRIOR_PARTIAL_REFERENCE.json", previous_reference)
+-    binding = parse(read_pin(spec["native_reuse_binding"]))
+-    with OBSERVATIONS.phase("native_admission", "saved_48_native_rows"):
+-        gradient_records, gradient_root, native_read_gradient, gradient_report = reuse.admit_reuse(
+-            binding, read_pin, parse, media.SHAPES, checkpoint_raw, check, PROPOSAL_PROGRESS)
+-
+-    # The reused helper's 2304-contraction field described its original basis-building
+-    # consumer. This task explicitly consumes the already saved A and basis scales.
+-    need(gradient_report["new_complete_contractions_required"] == 2304,
+-         "unchanged historical native helper scope")
+-    gradient_report["historical_helper_new_complete_contractions_required"] = 2304
+-    gradient_report["new_complete_contractions_required"] = 0
+-    gradient_report["this_task_reuses_saved_A_and_original_basis_scales"] = True
+-    gradient_report["new_task_scope"] = "complete native finite/layout check and ordered composition only"
+-
++        anchors = load_anchors(spec, train, anchor, modules)
++    reference, anchor_status, quality_pairs, rho_numerator, radius, radius_pin = validate_current_anchor(
++        spec, baseline, anchor, floors, layout, anchor_layout, anchor_raw, original_raw, modules)
++    reference_pin = WRITER.json("PRIOR_PARTIAL_REFERENCE.json", reference)
++    model = media.from_checkpoint(anchor_raw, anchor_layout)
++    trainable = []
++    for name, shape in media.SHAPES:
++        parameter = model.weights[name]
++        parameter.requires_grad_(True)  # from_checkpoint deliberately freezes policy; this new task enables its VJP.
++        need(parameter.is_leaf and parameter.dtype == torch.float32 and parameter.device.type == "cpu"
++             and tuple(parameter.shape) == tuple(shape), "same full sixteen shared F32 parameter leaves")
++        trainable.append({"name": name, "shape": list(shape), "autograd_enabled": True,
++                          "actual_update_protected": name in finite.PROTECTED_NAMES})
++    need(model.checkpoint() == (anchor_raw, anchor_layout), "new trainable factory preserves complete anchor bytes")
++    WRITER.json("TRAINABLE_SHARED_PARAMETERS.json", {
++        "anchor_sha256": EXPECTED_ANCHOR, "original_theta0_sha256": EXPECTED_BASELINE,
++        "blocks": trainable, "parameters": 827123, "policy_parameters": 115,
++        "fresh_graph_not_old_factory_with_hardcoded_theta0": True,
++        "four_protected_blocks_only_differentiated_not_updated": True,
++        "foundation_encoder_forward_or_train": False})
++    def write_gradient(ordinal, raw):
++        need(type(ordinal) is int and 0 <= ordinal < 48 and len(raw) == 3308492,
++             "complete fixed fresh native gradient")
++        return WRITER.write(f"gradients/{ordinal:02d}.f32le", raw)
++    with OBSERVATIONS.phase("proxy", "fresh_shared8_graphs_48_native_VJPs"):
++        gradient_report = proxy.collect_native_gradients(
++            model, train, anchors, quality_pairs, original_raw, write_gradient, check, PROPOSAL_PROGRESS)
++    need(gradient_report["totals"]["VJP_entered"] == gradient_report["totals"]["VJP_returned"] == 48
++         and gradient_report["feedback_forward_calls"] == 48
++         and gradient_report["feedback_backward_calls"] == 288
++         and model.checkpoint() == (anchor_raw, anchor_layout), "complete actual fresh proxy VJP menu")
++    gradient_pin = WRITER.json("NATIVE_ANCHORED_GRADIENTS.json", gradient_report)
++    gradient_records = gradient_report["records"]
++    del model
++    gc.collect()
+     def read_gradient(pin):
+         with OBSERVATIONS.phase("native_read", pin["sha256"]):
+-            return native_read_gradient(pin)
+-
+-    need(COUNTS["bank_splits_loaded"] == 1, "one training-only anchor; no new VJP graph")
+-    lp_raw = {name: read_pin(pin) for name, pin in spec["lp_publication"].items()}
+-    original_proposal_raw = read_pin(spec["original_signed_proposal"])
+-    with OBSERVATIONS.phase("proposal", "single_fixed_saved_LP_composition"):
+-        direction, report = finite.compose_from_lp(
+-            checkpoint_raw, layout, gradient_records, baseline, floors_pairs,
+-            lp_raw, original_proposal_raw, parse, read_gradient, check, PROPOSAL_PROGRESS, OBSERVATIONS)
+-    need(report["new_VJP_calls"] == report["new_Gram_contractions"]
+-         == report["new_exact_norm_calls"] == report["new_solver_calls"] == 0
+-         and report["original_basis_scales_preserved"] is True
+-         and len(report["direction"]["trace"]) == 48
+-         and report["exact_model_check"]["rational_multiply_terms"] == 4608,
+-         "whole fixed coefficient composition, no solver or basis reoptimization")
+-    validation = gradient_report["validation"]
+-    need(validation["complete_gradient_validation_calls"] == 48
+-         and validation["complete_gradient_validation_bytes"] == 158807616
+-         and validation["block_sha256_checks"] == 768
+-         and validation["row_validation_calls"] == [1] * 48
+-         and validation["new_VJP_calls"] == 0,
+-         "one complete native finite/layout composition pass; postimage is a second full SHA pass")
+-    gradient_pin = WRITER.json("NATIVE_REUSE.json", gradient_report)
++            return read_created(pin)
++    with OBSERVATIONS.phase("proposal", "same_current_proxy_basis_one_LP_and_direction"):
++        functional = finite.fixed_norm_functional_contract(check, OBSERVATIONS)
++        PROPOSAL_PROGRESS["fixed_norm_functional_contract"] = functional
++        unique, scales, basis_report = finite.build_coefficients(
++            anchor_raw, gradient_records, read_gradient, WRITER.root, check,
++            PROPOSAL_PROGRESS, OBSERVATIONS, rho_numerator)
++        basis_pin = WRITER.json("FRESH_BASIS_AND_MATRIX.json", basis_report)
++        with OBSERVATIONS.phase("model_build", "same_current96_signed_rows"):
++            current_model = finite.make_fresh_lp_input(
++                unique, basis_report, anchor, floors_pairs, radius,
++                {"fresh_gradients": gradient_pin, "basis": basis_pin, "anchor_checkpoint": spec["anchor_checkpoint"],
++                 "anchor_assessment": spec["anchor_assessment"], "original_kappa_bundle": spec["original_bundle"],
++                 "current_proxy_sources": {name: spec["sources"][name] for name in (
++                     "anchored_feedback.py", "anchored_restoration_proxy.py", "anchored_norm_matrix.py")}},
++                check)
++            model_pin = WRITER.json("ANCHORED_MODEL.json", current_model)
++        with OBSERVATIONS.phase("lp_child", "single_existing_isolated_HiGHS"):
++            child_raw, child, child_files, child_request = isolated_lp(spec, model_pin)
++        with OBSERVATIONS.phase("model_check", "full96_exact_current_primal"):
++            coefficients, model_check = accept_lp_coefficients(current_model, child_raw, child, modules)
++        with OBSERVATIONS.phase("direction_composition", "all48_fresh_anchored_columns"):
++            direction, composition = finite.compose_direction(
++                anchor_raw, gradient_records, scales, coefficients, read_gradient, check,
++                PROPOSAL_PROGRESS, rho_numerator)
++    model_check_pin = WRITER.json("PARENT_EXACT_MODEL_CHECK.json", model_check)
+     direction_raw = step.float64_words(direction)
+-    need(len(direction_raw) == 6616984, "whole P-word F64 direction, not a hash-only direction")
++    need(len(direction_raw) == 6616984, "complete P-word F64 direction")
+     direction_pin = WRITER.write("DIRECTION.f64le", direction_raw)
+-    report_pin = WRITER.json("LP_COMPOSITION.json", report)
+-    model_check = report["exact_model_check"]
+-    # Proxy checks may be false. They never skip the complete actual three-endpoint menu.
+-    with OBSERVATIONS.phase("endpoint_freeze", "all_three_F32_checkpoints"):
+-        saved = freeze_endpoints(checkpoint_raw, layout, direction, modules)
++    report_pin = WRITER.json("ANCHORED_PROPOSAL.json", {
++        "schema": "fresh-anchored-single-LP-restoration-proposal.v1", "anchor_checkpoint": spec["anchor_checkpoint"],
++        "original_theta0": spec["checkpoint"], "radius": radius_pin, "gradient_report": gradient_pin,
++        "basis_report": basis_pin, "current_model": model_pin, "single_LP_files": child_files,
++        "single_LP_request": child_request, "parent_exact_model_check": model_check_pin,
++        "composition": composition, "direction": direction_pin, "fixed_norm_functional_contract": functional,
++        "fresh_VJP_rows": 48, "all_new_Gram_entries": 2304, "one_LP": True,
++        "proxy_certificate_does_not_replace_actual_endpoints": True})
++    PROPOSAL_PROGRESS["stage"] = "coefficient_composition_complete_pending_actual_acceptance"
++    with OBSERVATIONS.phase("endpoint_freeze", "all_three_new_F32_checkpoints"):
++        saved = freeze_endpoints(anchor_raw, original_raw, anchor_layout, direction, modules)
+     frozen_pin = WRITER.json("CANDIDATES_FROZEN.json", {
+-        "schema": "three-text-safe-LP-coefficient-F32-endpoints-before-actual-selection.v1",
+-        "baseline": spec["checkpoint"], "baseline_assessment": spec["baseline_assessment"],
+-        "native_gradient_reuse": gradient_pin, "direction": direction_pin, "LP_composition": report_pin,
+-        "prior_received_partial_reference": previous_reference_pin,
+-        "new_VJP_calls": 0, "reused_native_rows": 48,
++        "schema": "three-anchored-LP-F32-endpoints-before-actual-selection.v1",
++        "original_theta0": spec["checkpoint"], "proposal_anchor": spec["anchor_checkpoint"],
++        "anchor_assessment": spec["anchor_assessment"], "radius": radius_pin,
++        "new_native_gradients": gradient_pin, "direction": direction_pin, "proposal": report_pin,
++        "prior_received_partial_reference": reference_pin,
+         "candidates": saved, "all_three_checkpoints_frozen_before_first_new_actual_tree": True,
+         "train_context_ids": list(TRAIN_IDS), "eval_loaded": False,
+-        "quality_targets": "original_kappa",
+-        "protected_parameter_names": list(finite.PROTECTED_NAMES),
+-        "exact_model_check": model_check,
+-        "proxy_model_failure_does_not_skip_actual_endpoints": True,
++        "quality_targets": "original_kappa", "protected_parameter_names": list(finite.PROTECTED_NAMES),
++        "exact_model_check": model_check, "proxy_model_failure_does_not_skip_actual_endpoints": True,
+         "fixed_menu": MENU, "automatic_additional_rounds": 0})
+     PROGRESS["candidates_frozen"] = frozen_pin
+-    PROPOSAL_PROGRESS["stage"] = "coefficient_composition_complete_pending_actual_acceptance"
+-    del direction, direction_raw, report, gradient_report, _originals, bundle_raw, lp_raw, original_proposal_raw
++    del direction, direction_raw, gradient_report, unique, scales, basis_report, current_model
++    del child_raw, child, _originals, bundle_raw
+     gc.collect()
+     endpoints = {}
+     for label, _lambda in LAMBDAS:
+@@ -1349,9 +1577,11 @@
+             actual = assess_endpoint(label, cohort, modules, floors)
+             status = quality_status(actual, baseline, floors, modules)
+             comparison = assessment.comparison(baseline, actual)
++            anchor_comparison = assessment.comparison(anchor, actual)
+             endpoint = {"checkpoint": row["checkpoint"], "layout": row["layout"],
+                         "edit": row["edit"], "quality": status, "structure": structure,
+-                        "comparison": comparison, "archives": archives, "structure_file": structure_pin}
++                        "comparison": comparison, "comparison_to_current_anchor": anchor_comparison,
++                         "archives": archives, "structure_file": structure_pin}
+             WRITER.json("endpoints/" + label + ".json", endpoint)
+             endpoints[label] = endpoint
+             need(candidate.checkpoint() == (raw, loaded_layout), "endpoint inference leaves complete parameters unchanged")
+@@ -1373,10 +1603,10 @@
+     for name in ("emit", "decode", "feedback", "quality"):
+         need(COUNTS["codec_" + name + "_entered"] == COUNTS["codec_" + name + "_returned"] == 1824,
+              "complete actual codec menu")
+-    decision = restoration_decision(baseline_status, endpoints, modules, model_check)
++    decision = restoration_decision(anchor_status, endpoints, modules, model_check)
+     decision["all_candidates_frozen"] = frozen_pin
+     decision_pin = WRITER.json("TRAIN_DECISION_FROZEN.json", decision)
+-    historical_comparison = compare_previous_partial(previous_reference, endpoints, decision, modules)
++    historical_comparison = compare_previous_partial(reference, endpoints, decision, modules)
+     historical_pin = WRITER.json("PRIOR_PARTIAL_COMPARISON.json", historical_comparison)
+     PROGRESS.update(stage="fixed_menu_complete", decision=decision_pin)
+     need(bytes(torch.get_rng_state().tolist()) == initial_rng, "no Torch random draw")
+@@ -1399,31 +1629,36 @@
+             "fixed_input_files": dict(READS), "bank_root": spec["bank_root"],
+             "bank_train_files": train_inputs, "bank_train_file_count": len(train_inputs),
+             "prior_scientific_output_files": output_postimages, "all_readback_equal": True,
+-            "baseline_unchanged": True, "all16_shared_blocks_present_in_every_checkpoint": True})
+-    return {"status": "COMPLETE_FIXED_THREE_ENDPOINT_LP_COEFFICIENT_RESTORATION",
+-            "fixed_menu_completed": True, "restoration_status": decision["restoration_status"],
+-            "candidates_frozen": frozen_pin, "training_decision_frozen": decision_pin,
+-            "prior_partial_reference": previous_reference_pin, "prior_partial_comparison": historical_pin,
+-            "historically_retained_progress_origin": historical_comparison["historically_retained_progress_origin"],
+-            "historically_retained_label": historical_comparison["historically_retained_label"],
+-            "selected_restoration_label": decision["selected_restoration_label"],
+-            "thetaF_label": decision["thetaF_label"], "checkpoint_pins": saved,
+-            "all_quality_gate_positions": positions, "exact_available_quality_positions": available_positions,
+-            "source_quality_gradient_is_frozen_feedback_proxy": True,
+-            "new_VJP_calls": 0, "reused_native_rows": 48,
+-            "same_original_text_projection_and_saved_basis_scales": True,
+-            "new_exact_norm_calls": 0, "new_Gram_contractions": 0, "new_solver_calls": 0,
+-            "LP_data_solver_not_replayed_and_no_new_gradient_computed": True,
+-            "signed_original_kappa_with_no_added_baseline_nonregression_gate": True,
+-            "proxy_checks_separate_from_actual_endpoint_selection": True,
+-            "original_theta0_and_total_actual_F32_radius_remain_unchanged": True,
+-            "actual_cpu_rng_state_unchanged_sha256": sha(initial_rng),
+-            "objective_arms_started": 0, "heldout_contexts_loaded": 0, "cold_reloads_performed": 0,
+-            "encoder_forward_or_training": False, "actual_sampling_calls": 0,
+-            "normal_completion_does_not_imply_a_feasible_thetaF": True,
+-            "next_paired_objective_task_requires_ROOT_received_common_feasible_checkpoint": True,
+-            "global_optimality_claimed": False, "deployment_accepted": False}
++            "baseline_unchanged": True, "received_anchor_unchanged": sha(read_pin(spec["anchor_checkpoint"])) == EXPECTED_ANCHOR,
++            "all16_shared_blocks_present_in_every_checkpoint": True})
++    return {"status": "COMPLETE_FIXED_FRESH_ANCHORED_PROXY_ONE_LP_THREE_ENDPOINTS",
++             "fixed_menu_completed": True, "restoration_status": decision["restoration_status"],
++             "candidates_frozen": frozen_pin, "training_decision_frozen": decision_pin,
++             "prior_partial_reference": reference_pin, "prior_partial_comparison": historical_pin,
++             "historically_retained_progress_origin": historical_comparison["historically_retained_progress_origin"],
++             "historically_retained_label": historical_comparison["historically_retained_label"],
++             "selected_restoration_label": decision["selected_restoration_label"],
++             "thetaF_label": decision["thetaF_label"], "checkpoint_pins": saved,
++             "all_quality_gate_positions": positions, "exact_available_quality_positions": available_positions,
++             "new_VJP_calls": 48, "new_shared_proxy_graphs": 8, "reused_native_rows": 0,
++             "new_exact_native_norm_calls": 48, "fixed_norm_fixtures": 8,
++             "new_Gram_contractions": 2304, "new_solver_calls": 1,
++             "feedback_forward_calls": 48, "feedback_backward_calls": 288,
++             "all_current_model_rows_use_same_new_anchored_proxy": True,
++             "legacy_count_cell_proxy_does_not_predict_Hamilton_jumps": True,
++             "actual_serialized_or_hard_codec_gradient_claimed": False,
++             "signed_original_kappa_with_no_added_baseline_nonregression_gate": True,
++             "proxy_checks_separate_from_actual_endpoint_selection": True,
++             "original_theta0_and_total_actual_F32_radius_remain_unchanged": True,
++             "proposal_anchor_is_received_historical_point": True,
++             "actual_cpu_rng_state_unchanged_sha256": sha(initial_rng),
++             "objective_arms_started": 0, "heldout_contexts_loaded": 0, "cold_reloads_performed": 0,
++             "encoder_forward_or_training": False, "actual_sampling_calls": 0,
++             "normal_completion_does_not_imply_a_feasible_thetaF": True,
++             "next_paired_objective_task_requires_ROOT_received_common_feasible_checkpoint": True,
++             "global_optimality_claimed": False, "deployment_accepted": False}
+ 
++
+ def main():
+     global WRITER
+     parser = argparse.ArgumentParser(description=__doc__)
+@@ -1459,9 +1694,12 @@
+                                                if key != "events"}
+         RUNTIME["phase_observation_summary"]["event_count"] = len(observation_report["events"])
+         RUNTIME["actual"] = {"wall_seconds": time.monotonic() - START,
+-            "cpu_seconds": time.process_time() - CPU_START,
++            "cpu_seconds": whole_cpu_seconds(),
++            "parent_cpu_seconds": time.process_time() - CPU_START,
++            "reaped_children_cpu_seconds": resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime + resource.getrusage(resource.RUSAGE_CHILDREN).ru_stime,
++            "whole_cgroup_cpu_stat": cgroup_cpu_snapshot(),
+             "peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
+-            "scope": "single scientific process through work/prefix handling; before final RESULT/manifest serialization"}
++            "scope": "whole unique scientific cgroup, parent and child; self RSS is not combined cgroup peak; before final RESULT/manifest serialization"}
+         WRITER.json("RUNTIME.json", RUNTIME, final=True)
+         result.update(schema=SCHEMA, input_sha256=args.input_sha256, counters=dict(COUNTS),
+                       proposal_completed=PROPOSAL_PROGRESS.get("stage") == "coefficient_composition_complete_pending_actual_acceptance",

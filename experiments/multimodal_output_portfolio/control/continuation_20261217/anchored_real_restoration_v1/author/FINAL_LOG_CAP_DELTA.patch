@@ -1,0 +1,11 @@
+--- ec400b490f5b2f4a77e9049ce83b6e02f08eab32/run_anchored_restoration.py
++++ final/run_anchored_restoration.py
+@@ -1266,6 +1266,8 @@
+                 need(path.name in allowed and path.is_file() and not path.is_symlink()
+                      and path.stat().st_size <= 1 << 20, "bounded actual child file, including failure prefix")
+                 known.append(WRITER.adopt_external("lp_child/" + path.name, final=True)[0])
++        need(stdout_path.stat().st_size <= 1 << 20 and stderr_path.stat().st_size <= 1 << 20,
++             "complete terminal child stdout and stderr within one MiB each")
+         logs = [WRITER.adopt_external("lp_process/" + name, final=True)[0]
+                 for name in ("stdout.txt", "stderr.txt")]
+         process = {"schema": "one-isolated-LP-child-process-reception.v1", "argv": argv,

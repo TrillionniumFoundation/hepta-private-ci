@@ -1,0 +1,370 @@
+--- old/original_lp_source
++++ new/solve_anchored_lp.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One pinned data LP. No neural, VJP, codec, receiver, or candidate-model import.
++"""One fresh anchored data LP child. No neural, VJP, codec or candidate import.
+ 
+ This file is an unexecuted preparation until ROOT launches the frozen PROCESS.
+ Exact checks certify the represented matrix only. They do not certify its VJP
+@@ -20,7 +20,7 @@
+ import warnings
+ from fractions import Fraction as F
+ 
+-SCHEMA = "single-highs-ds-signed-kappa-data-lp.v1"
++SCHEMA = "single-highs-ds-fresh-anchored-kappa-child.v1"
+ LAWS = ("continuous_q", "fine64_q", "legacy_hamilton16")
+ FORWARDED = {"threads": 1, "parallel": False, "small_matrix_value": 1e-12}
+ OPTIONS = {
+@@ -36,12 +36,6 @@
+     "optimize/_highspy/_highs_wrapper.py": (
+         11294, "c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303"),
+ }
+-FIXED_INPUTS = {
+-    "proposal": (1320887, "a6ac42e64434c7e8a0bc466fc774325df7f4b23760f298f6b499e93a0b3b1bd1"),
+-    "model": (23938, "29f3f53abc94999161f6b583ef2492c82d629aea201d97fcacb01a462bc5b542"),
+-    "reception": (7384, "426374e6437889e5f4362bd078b9b80e142f56e2c93c16037e054ed7693bd62c"),
+-    "manifest": (7500, "3af1ed899695e42d232bfda82bffcfeac78767cbffcfc97900a15359420e233b"),
+-}
+ CAPS = {
+     "work_cpu_seconds": 12, "work_wall_seconds": 20,
+     "publish_cpu_seconds": 15, "publish_wall_seconds": 25,
+@@ -56,7 +50,7 @@
+ WORK = {"checks": 0, "input_bytes": 0, "unique_A_words": 0,
+         "scientific_quality_rows": 0, "exact_scaled_words": 0,
+         "scaled_matrix_entries_scanned": 0, "solver_calls": 0,
+-        "previous_primal_products": 0, "raw_primal_products": 0,
++        "anchor_primal_products": 0, "raw_primal_products": 0,
+         "new_primal_products": 0, "weak_dual_products": 0,
+         "cleanup_part_words": 0, "rational_multiply_terms": 0}
+ STATE, ENTRIES, OUTPUT = {}, [], None
+@@ -207,8 +201,10 @@
+ def runtime_admission(cfg):
+     need(sys.version_info[:2] == (3, 12), "CPython 3.12 data carrier")
+     need(sys.implementation.name == "cpython" and sys.byteorder == "little", "data carrier implementation")
+-    need(list(sorted(os.sched_getaffinity(0))) == [0] and os.getpriority(os.PRIO_PROCESS, 0) == 15,
+-         "single CPU0 and nice15")
++    affinity = cfg["cpu_affinity"]
++    need(type(affinity) is list and len(affinity) == 1 and type(affinity[0]) is int
++         and 0 <= affinity[0] < 48 and list(sorted(os.sched_getaffinity(0))) == affinity
++         and os.getpriority(os.PRIO_PROCESS, 0) == 15, "same ROOT-frozen single CPU and nice15")
+     entries = Path("/proc/self/cgroup").read_text("ascii").splitlines()
+     unified = [line.split(":", 2)[2] for line in entries if line.startswith("0::")]
+     need(len(unified) == 1, "one cgroup v2 placement")
+@@ -219,101 +215,80 @@
+     resource.setrlimit(resource.RLIMIT_CPU, (CAPS["rlimit_cpu_soft"], CAPS["rlimit_cpu_hard"]))
+     resource.setrlimit(resource.RLIMIT_AS, (CAPS["address_space_bytes"], CAPS["address_space_bytes"]))
+     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
++    resource.setrlimit(resource.RLIMIT_FSIZE, (CAPS["single_output_bytes"], CAPS["single_output_bytes"]))
+     for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+                  "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+         need(os.environ.get(name) == "1", "single-thread library environment " + name)
+     return {"python_version": sys.version, "python_executable": sys.executable,
+-            "affinity": [0], "nice": 15, "cgroup_directory": str(cg), "cgroup_values": values,
++            "cgroup_cpu_stat_at_admission": (cg / "cpu.stat").read_text("ascii"),
++            "affinity": list(affinity), "nice": 15, "cgroup_directory": str(cg), "cgroup_values": values,
+             "configured_RLIMIT_CPU": list(resource.getrlimit(resource.RLIMIT_CPU)),
+             "configured_RLIMIT_AS": list(resource.getrlimit(resource.RLIMIT_AS))}
+ 
+ 
+ def admit(args):
+     global OUTPUT
+-    input_path = Path(args.input).resolve()
+-    need(input_path.name == "INPUT.json" and input_path.parent.name == "inputs", "fixed input layout")
+-    root = input_path.parent.parent
++    root = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-anchored-feedback-v1")
++    input_path = Path(args.input)
++    need(input_path == root / "actual_one" / "lp_request" / "INPUT.json"
++         and input_path.resolve() == input_path, "one current parent-created LP request")
+     need(input_path.is_file() and not input_path.is_symlink()
+-         and input_path.stat().st_size <= CAPS["input_json_bytes"], "input metadata file")
++         and input_path.stat().st_size <= CAPS["input_json_bytes"], "bounded complete child INPUT")
+     raw = input_path.read_bytes()
+     WORK["input_bytes"] += len(raw)
+-    need(hashlib.sha256(raw).hexdigest() == args.input_sha256, "whole INPUT SHA256")
++    need(hashlib.sha256(raw).hexdigest() == args.input_sha256, "whole generated request pin")
+     cfg = parse_json(raw)
+-    need(cfg["schema"] == SCHEMA + ".input" and cfg["runtime_root_from"] == "input_parent_parent",
+-         "input schema and root rule")
+-    need(cfg["options"] == OPTIONS and cfg["caps"] == CAPS, "fixed solver options and budgets")
+-    need(cfg["method"] == "highs-ds" and cfg["required_scipy_version"] == "1.17.0",
+-         "fixed numerical method and version")
++    need(cfg["schema"] == SCHEMA + ".input" and cfg["task_root"] == str(root),
++         "fixed fresh anchored child identity")
++    need(cfg["options"] == OPTIONS and cfg["caps"] == CAPS
++         and cfg["method"] == "highs-ds" and cfg["required_scipy_version"] == "1.17.0",
++         "unchanged fixed one-LP numerical contract")
+     need(cfg["future_actual_endpoint_lambdas"] == [["1", "1"], ["1", "2"], ["1", "4"]],
+-         "unchanged prospective three endpoints")
++         "complete prospective real endpoint menu")
+     source = Path(__file__).resolve()
+-    need(source == root / "source" / "solve_saved_model.py", "new task source location")
++    need(source == root / "source" / "solve_anchored_lp.py", "admitted new LP source location")
+     read_pinned(source, cfg["source"], CAPS["source_bytes"])
+     READBACK.append((input_path, digest(raw), CAPS["input_json_bytes"]))
+-    need(set(cfg["inputs"]) == set(FIXED_INPUTS), "exact four data roles")
+-    data, pins = {}, {}
+-    for role, (size, sha) in FIXED_INPUTS.items():
+-        item = cfg["inputs"][role]
+-        need(item["bytes"] == size and item["sha256"] == sha, "original fixed role identity")
+-        relative = Path(item["relative_path"])
+-        need(len(relative.parts) == 2 and relative.parts[0] == "inputs"
+-             and relative.name not in ("INPUT.json", ".", ".."), "flat dependency path")
+-        path = root / relative
+-        need(path.resolve() == path and path.parent == input_path.parent, "dependency containment")
+-        body = read_pinned(path, item, CAPS["single_input_bytes"])
+-        data[role] = parse_json(body)
+-        pins[role] = dict(item)
++    item = cfg["model"]
++    need(item["relative_path"] == "actual_one/ANCHORED_MODEL.json", "one new current matrix")
++    path = root / item["relative_path"]
++    need(path.resolve() == path, "current model canonical path")
++    body = read_pinned(path, item, CAPS["single_input_bytes"])
++    current = parse_json(body)
++    need(sys.executable == "/home/qian-qi/HeptaRuntimeTasks/ndu-signed-kappa-lp-deps-v1/venv/bin/python",
++         "existing isolated SciPy carrier, no installation into Torch environment")
+     runtime = runtime_admission(cfg)
+-    out = root / "work" / "actual_one"
+-    need(not out.exists() and not out.is_symlink(), "new exclusive output directory")
+-    out.parent.mkdir(parents=True, exist_ok=True)
++    need(runtime["cgroup_directory"] == cfg["parent_cgroup_directory"], "same admitted parent/child cgroup")
++    out = root / "actual_one" / "lp_child"
++    need(not out.exists() and not out.is_symlink(), "one exclusive child output, no retry")
+     out.mkdir()
+     OUTPUT = out
+     state = {"schema": SCHEMA + ".admission", "normal": True,
+-             "input_sha256": args.input_sha256, "source": cfg["source"], "inputs": pins,
+-             "runtime": runtime, "data_root": str(root),
+-             "old_absolute_paths_are_identity_metadata_only": True,
+-             "model_VJP_codec_calls": 0, "new_Gram_reconstruction": False}
++             "input_sha256": args.input_sha256, "source": cfg["source"], "model": item,
++             "runtime": runtime, "task_root": str(root), "parent_cgroup_directory": cfg["parent_cgroup_directory"],
++             "model_VJP_codec_calls": 0, "new_Gram_reconstruction_in_child": False,
++             "source_matrix_produced_by_current_parent_not_historic_saved_A": True}
+     STATE["admission"] = state
+     write_json("ADMISSION.json", state)
+-    return cfg, data
++    return cfg, current
+ 
+ 
+-def original_model(data):
+-    p, accepted, reception, manifest = (data[k] for k in ("proposal", "model", "reception", "manifest"))
+-    need(p["schema"] == "bounded-text-safe-signed-kappa-restoration-proposal.norm2d-observed.v1",
+-         "fixed original proposal")
+-    need(accepted["schema"] == "signed-kappa-independent-represented-model-reception.v1"
+-         and accepted["normal"] is True and accepted["row_count"] == 195
+-         and accepted["variable_count"] == 97, "normal represented model reception")
+-    need(reception["normal"] is True and reception["independent_checks"] == 23279212
+-         and reception["schema"] == "phase-I-signed-kappa-norm2d-three-endpoint-independent-data-reception.v1",
+-         "original complete independent reception")
+-    need(reception["thetaF_label"] is None and reception["restoration_status"] == "PARTIAL_RESTORATION",
+-         "old actual result remains partial")
+-    detail = [x for x in reception["complete_detail_reports"] if x["name"] == "REPRESENTED_MODEL.json"]
+-    need(len(detail) == 1 and (detail[0]["bytes"], detail[0]["sha256"]) == FIXED_INPUTS["model"],
+-         "model is in the accepted reception")
+-    original_manifest = reception["original_manifest"]
+-    need((original_manifest["bytes"], original_manifest["sha256"]) == FIXED_INPUTS["manifest"],
+-         "same producer manifest")
+-    need(manifest["publication_complete"] is True and manifest["fixed_menu_completed"] is True
+-         and manifest["scientific_status"] == "COMPLETE_FIXED_THREE_ENDPOINT_SIGNED_KAPPA_RESTORATION",
+-         "complete original scientific menu")
+-    files = manifest["files"]
+-    need(len(files) == 56 and len({x["name"] for x in files}) == 56, "all original manifest payload positions")
+-    proposal_file = [x for x in files if x["name"] == "FINITE_PROPOSAL.json"]
+-    need(len(proposal_file) == 1
+-         and (proposal_file[0]["bytes"], proposal_file[0]["sha256"]) == FIXED_INPUTS["proposal"],
+-         "original proposal pin in the original manifest")
+-    need(accepted["all_original_quality_rows_retained"] is True
+-         and accepted["stored_A_assumed_as_received_data_not_recomputed_from_VJP"] is True,
+-         "represented-data scope retained")
+-    matrix = decode_words(p["basis"]["unique_coefficient_matrix_f64_hex"], 2304)
++def original_model(p):
++    need(p["schema"] == "fresh-anchored-feedback-signed-kappa-LP-data.v1",
++         "new current anchored represented model")
++    need(p["anchor_checkpoint_sha256"] == "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2"
++         and p["original_theta0_sha256"] == "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
++         "fixed current anchor and unchanged total-radius origin")
++    need(p["new_VJP_rows"] == 48 and p["new_Gram_contractions"] == 2304
++         and p["saved_old_A_or_old_VJP_reused"] is False
++         and p["current_anchor_is_shared_across_all_rows"] is True
++         and p["no_added_baseline_nonregression_rows"] is True,
++         "current source scope, not an independent VJP or Gram proof")
++    matrix = decode_words(p["unique_A_f64_hex"], 2304)
+     WORK["unique_A_words"] = len(matrix)
+     unique = [[F.from_float(v) for v in matrix[48*i:48*(i+1)]] for i in range(48)]
+-    rows = p["model"]["scientific_quality_rows"]
+-    need(len(rows) == 96 and len(p["basis"]["basis"]) == 48, "complete quality and basis positions")
++    rows = p["scientific_quality_rows"]
++    need(len(rows) == 96 and len(p["basis"]) == 48, "all original quality and fresh basis positions")
+     a_rows, exact_d, upper_d, zero_flags, labels = [], [], [], [], []
+     floors = {}
+     for i, row in enumerate(rows):
+@@ -322,65 +297,52 @@
+         context, mode = (i % 32) // 4, i % 4
+         index = None if mode == 0 else 6*context + 2*(mode-1) + int(law == LAWS[2])
+         need((row["ordinal"], row["law"], row["context"], row["modality"])
+-             == (i, law, context, mode) and row["unique_gradient_row"] == index, "fixed original row mapping")
+-        need(row["original_scientific_row_retained"] is True, "retain scientific row")
+-        q0, kappa = fraction(row["baseline_quality"]), fraction(row["kappa"])
+-        need(0 <= q0 <= 1 and 0 <= kappa <= 1, "original quality range")
++             == (i, law, context, mode) and row["unique_gradient_row"] == index,
++             "unchanged complete original row mapping")
++        need(row["original_scientific_row_retained"] is True, "retain every original scientific coordinate")
++        q0, kappa = fraction(row["anchor_quality"]), fraction(row["kappa"])
++        need(0 <= q0 <= 1 and 0 <= kappa <= 1, "current actual quality range")
+         key = (context, mode)
+         if key not in floors:
+             floors[key] = kappa
+-        need(floors[key] == kappa, "one unchanged kappa per context/modality")
+-        delta = kappa - q0
+-        need(delta == fraction(row["signed_exact_target_deficit"]), "exact signed original deficit")
++        need(floors[key] == kappa, "one original kappa per context/modality")
++        delta = kappa-q0
++        need(delta == fraction(row["signed_exact_target_deficit"]), "current exact signed deficit")
+         upper = decode_words(row["represented_deficit_f64_hex"], 1)[0]
+         represented = F.from_float(upper)
+-        need(represented >= delta
+-             and F.from_float(math.nextafter(upper, -math.inf)) < delta, "least upward F64 deficit")
++        need(represented >= delta and F.from_float(math.nextafter(upper, -math.inf)) < delta,
++             "least upward F64 endpoint of current signed deficit")
+         a = [F(0)]*48 if index is None else unique[index]
+         magnitude = max(map(abs, a))
+         redundant = represented <= -magnitude
+         need(redundant == row["solver_zero_replacement"]
+-             == row["redundant_on_L1_ball_and_nonnegative_t"], "exact redundancy criterion")
+-        need(fraction(row["row_coefficient_linf_exact"]) == magnitude, "original row norm")
+-        need(fraction(row["upward_representation_error"]) == represented - delta, "upward error")
+-        need(row["fine_uses_continuous_proposal_only"] == (law == LAWS[1]), "fine proposal mapping")
++             == row["redundant_on_L1_ball_and_nonnegative_t"], "exact valid zero-row screening")
++        need(fraction(row["row_coefficient_linf_exact"]) == magnitude
++             and fraction(row["upward_representation_error"]) == represented-delta,
++             "complete row metadata re-evaluated")
++        need(row["fine_uses_continuous_proposal_only"] == (law == LAWS[1]), "fine proxy is declared separately")
+         if mode == 0:
+-            need(q0 == kappa == 1 and index is None and redundant, "full-support text equality retained")
++            need(q0 == kappa == 1 and index is None and redundant, "text equality retained")
+         a_rows.append(a); exact_d.append(delta); upper_d.append(represented); zero_flags.append(redundant)
+         labels.append({"ordinal": i, "law": law, "context": context, "modality": mode,
+                        "unique_gradient_row": index, "zero_solver_replacement": redundant,
+-                       "kappa": rational(kappa), "original_quality": rational(q0)})
++                       "kappa": rational(kappa), "anchor_quality": rational(q0)})
+         WORK["scientific_quality_rows"] += 1
+-    for i, entry in enumerate(p["basis"]["basis"]):
++    for i, entry in enumerate(p["basis"]):
+         scale = decode_words(entry["scale_f64_hex"], 1)[0]
+         need(entry["row"] == i and scale > 0 and math.frexp(scale)[0] == 0.5
+              and entry["scale_pow2_exponent"] == math.frexp(scale)[1]-1,
+-             "stored positive dyadic basis scale")
++             "complete current positive dyadic scales")
+         need(entry["text_projection_before_exact_norm_and_scale"] is True
+-             and len(entry["source_gradient_sha256"]) == 64, "fixed protected basis provenance")
+-    old_c = decode_words(p["coefficient_cleanup"]["coefficients_f64_hex"], 48)
+-    old_cf = list(map(F.from_float, old_c))
+-    old_l1 = sum(map(abs, old_cf), F(0))
+-    need(old_l1 <= 1 and old_l1 == fraction(accepted["coefficient_cleanup"]["exact_coefficient_l1"]),
+-         "previous represented coefficient L1")
+-    changes = [mulsum(a, old_cf, "previous_primal_products") for a in a_rows]
+-    check = accepted["exact_model_check"]
+-    need([rational(x) for x in changes] == check["quality_changes_exact"]
+-         == p["exact_model_check"]["quality_changes_exact"], "previous primal witness independently re-evaluated")
+-    need([rational(x) for x in exact_d] == check["signed_deficits_exact"]
+-         and [rational(x) for x in upper_d] == check["upper_F64_deficits_exact"], "both original RHS menus")
+-    required = max(F(0), max(d-v for d, v in zip(exact_d, changes)))
+-    upper_required = max(F(0), max(d-v for d, v in zip(upper_d, changes)))
++             and len(entry["source_gradient_sha256"]) == 64, "declared fresh projected column provenance")
++    zero_c = [0.0]*48
++    changes = [mulsum(a, [F(0)]*48, "anchor_primal_products") for a in a_rows]
++    need(changes == [F(0)]*96, "complete explicit current-zero-coefficient witness")
+     t0, bar_t0 = max(F(0), max(exact_d)), max(F(0), max(upper_d))
+-    need(required == fraction(check["t_required_exact_rhs"])
+-         and upper_required == fraction(check["t_required_upper_F64_rhs"])
+-         and t0 == fraction(check["t0_exact_rhs"])
+-         and bar_t0 == fraction(check["t0_upper_F64_rhs"]), "previous and anchor exact witnesses")
+-    need(required <= t0 and upper_required <= bar_t0, "previous model upper witnesses")
+     return {"unique": unique, "unique_words": matrix, "a": a_rows, "d": exact_d, "dbar": upper_d,
+             "zero": zero_flags, "labels": labels, "t0": t0, "bar_t0": bar_t0,
+-            "old_c": old_c, "previous_required": required, "previous_upper_required": upper_required,
+-            "previous_changes": changes, "basis": p["basis"]["basis"]}
++            "anchor_c": zero_c, "anchor_required": t0, "anchor_upper_required": bar_t0,
++            "anchor_changes": changes, "basis": p["basis"]}
+ 
+ 
+ def prepare_lp(original):
+@@ -452,9 +414,10 @@
+         "small_entries_removed_by_this_producer": 0,
+         "HiGHS_may_treat_those_entries_as_zero": True,
+         "finite_solver_trajectory_not_equivalent_to_old_Hildreth": True,
++        "new_anchor_and_fresh_proxy_matrix_not_reused_from_previous_round": True,
+         "coefficient_L1_domain_and_48_basis_scales_unchanged": True,
+-        "previous_model_upper_exact": rational(original["previous_required"]),
+-        "previous_model_upper_upper_F64": rational(original["previous_upper_required"])}
++        "current_zero_model_upper_exact": rational(original["anchor_required"]),
++        "current_zero_model_upper_upper_F64": rational(original["anchor_upper_required"])}
+     STATE["system"] = report
+     write_json("LP_SYSTEM.json", report)
+     return rows, right, divisors, gamma_q
+@@ -478,7 +441,8 @@
+     from scipy.optimize import OptimizeWarning
+ 
+     need(scipy.__version__ == "1.17.0", "pinned SciPy version")
+-    need(np.dtype(np.float64).itemsize == 8 and np.finfo(np.float64).nmant == 52, "binary64 NumPy")
++    need(np.__version__ == "1.26.4" and np.dtype(np.float64).itemsize == 8
++         and np.finfo(np.float64).nmant == 52, "pinned isolated NumPy binary64")
+     wrapper_records = []
+     for relative, (size, sha) in WRAPPERS.items():
+         path = Path(scipy.__file__).resolve().parent / relative
+@@ -635,9 +599,9 @@
+     wbar = mulsum(weights, original["dbar"], "weak_dual_products")
+     lower, bar_lower = max(F(0), wd-z), max(F(0), wbar-z)
+     uppers = [("zero_anchor", original["t0"]),
+-              ("previous_cleaned_coefficient", original["previous_required"])]
++              ("current_zero_reference", original["anchor_required"])]
+     bar_uppers = [("zero_anchor", original["bar_t0"]),
+-                  ("previous_cleaned_coefficient", original["previous_upper_required"])]
++                  ("current_zero_reference", original["anchor_upper_required"])]
+     if candidate_info is not None:
+         uppers.append(("new_cleaned_coefficient", fraction(candidate_info["t_required_exact_rhs"])))
+         bar_uppers.append(("new_cleaned_coefficient", fraction(candidate_info["t_required_upper_F64_rhs"])))
+@@ -648,12 +612,12 @@
+     errors = [b-d for d, b in zip(original["d"], original["dbar"])]
+     need(all(v >= 0 for v in errors), "upper RHS monotonicity")
+     report = {"schema": SCHEMA + ".exact_certificate",
+-        "scope": "same saved represented A and signed d; not neural/media feasibility",
++        "scope": "same freshly supplied represented A and signed d; not neural/media feasibility",
+         "quality_positions": original["labels"], "raw_scaled_primal": raw_feasibility,
+         "cleanup": cleaning, "candidate": candidate_info,
+         "coefficient_file_available": candidate is not None,
+-        "old_reference_coefficients_f64_hex": words(original["old_c"]),
+-        "previous_quality_changes_exact": [rational(v) for v in original["previous_changes"]],
++        "current_zero_reference_coefficients_f64_hex": words(original["anchor_c"]),
++        "current_zero_quality_changes_exact": [rational(v) for v in original["anchor_changes"]],
+         "raw_quality_dual_weights": [rational(v) for v in raw_weights],
+         "weak_dual_normalizer": rational(normalizer),
+         "weak_dual_weights": [rational(v) for v in weights],
+@@ -695,7 +659,7 @@
+     need(WORK["unique_A_words"] == 2304 and WORK["scientific_quality_rows"] == 96
+          and WORK["scaled_matrix_entries_scanned"] == 18915 and WORK["solver_calls"] == 1,
+          "fixed full data and single-solve menu")
+-    need(WORK["previous_primal_products"] == 4608 and WORK["weak_dual_products"] == 4800,
++    need(WORK["anchor_primal_products"] == 4608 and WORK["weak_dual_products"] == 4800,
+          "full reference and weak-dual products")
+     if available:
+         need(WORK["new_primal_products"] == 4608 and WORK["raw_primal_products"] == 18915
+@@ -720,7 +684,7 @@
+         "no_candidate_means_no_followup_model_run_authorized_by_this_result": not available,
+         "thetaF": None, "actual_candidate_accepted": False, "objective_arms": 0,
+         "heldout_reads": 0, "Torch_imports": 0, "model_VJP_codec_calls": 0,
+-        "original_48_basis_and_96_kappa_unchanged": True,
++        "all48_current_basis_and96_original_kappa_retained": True,
+         "new_Gram_or_native_VJP_or_basis_norm_reconstruction": False,
+         "old_independently_received_lambda1_79_of_96_remains_partial": True,
+         "work": dict(WORK), "input_postimages_match": True}
+@@ -728,6 +692,8 @@
+                "wall_seconds": time.monotonic()-START_WALL,
+                "peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
+                "timing_origin": "script entry before admission and numerical imports",
++                "cgroup_cpu_stat_at_publication": (Path(STATE["admission"]["runtime"]["cgroup_directory"]) / "cpu.stat").read_text("ascii"),
++                "parent_counts_child_in_same_cgroup_CPU_budget": True,
+                "publication_tail_not_included_in_snapshot": True,
+                "work": dict(WORK), "caps": CAPS}
+     remaining = CAPS["publish_wall_seconds"]-(time.monotonic()-START_WALL)
