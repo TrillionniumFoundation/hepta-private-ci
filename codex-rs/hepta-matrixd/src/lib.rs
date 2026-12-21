@@ -28,6 +28,7 @@ use std::pin::Pin;
 use std::sync::Arc;
 use std::sync::atomic::AtomicI64;
 use std::sync::atomic::Ordering;
+use std::time::Duration;
 
 use codex_app_server_client::AppServerEvent;
 use codex_app_server_client::RemoteAppServerClient;
@@ -123,6 +124,7 @@ const DEFAULT_PAGE_SIZE: u32 = 100;
 const DEFAULT_COMMAND_CAPACITY: usize = 64;
 const DEFAULT_EVENT_CAPACITY: usize = 512;
 const MAX_RECONCILIATION_PAGES: usize = 1_024;
+const HISTORY_REQUEST_TIMEOUT: Duration = Duration::from_secs(/*secs*/ 5);
 const JSON_RPC_INVALID_REQUEST_CODE: i64 = -32_600;
 
 /// The strongest admission guarantee this bridge and Core queue jointly make.
@@ -817,6 +819,21 @@ impl RemoteMatrixAppServerTransport {
             .map_err(|error| MatrixBridgeError::AppServer(error.to_string()))
     }
 
+    // Bound each history RPC separately: a multi-page recovery window may
+    // legitimately take longer than one request's deadline.
+    async fn history_request<T>(&self, request: ClientRequest) -> Result<T, MatrixBridgeError>
+    where
+        T: serde::de::DeserializeOwned,
+    {
+        tokio::time::timeout(HISTORY_REQUEST_TIMEOUT, self.request(request))
+            .await
+            .map_err(|_| {
+                MatrixBridgeError::AppServer(
+                    "persisted Matrix turn observation timed out".to_string(),
+                )
+            })?
+    }
+
     async fn interrupt_turn(
         &self,
         thread_id: String,
@@ -957,7 +974,7 @@ impl MatrixAppServerTransport for RemoteMatrixAppServerTransport {
     fn read_thread(&self, thread_id: String) -> BridgeFuture<'_, BridgeHistoryThread> {
         Box::pin(async move {
             let response: ThreadReadResponse = self
-                .request(ClientRequest::ThreadRead {
+                .history_request(ClientRequest::ThreadRead {
                     request_id: self.request_id(),
                     params: ThreadReadParams {
                         thread_id,
@@ -977,7 +994,7 @@ impl MatrixAppServerTransport for RemoteMatrixAppServerTransport {
         request: ThreadTurnsListParams,
     ) -> BridgeFuture<'_, ThreadTurnsListResponse> {
         Box::pin(async move {
-            self.request(ClientRequest::ThreadTurnsList {
+            self.history_request(ClientRequest::ThreadTurnsList {
                 request_id: self.request_id(),
                 params: request,
             })
@@ -990,7 +1007,7 @@ impl MatrixAppServerTransport for RemoteMatrixAppServerTransport {
         request: ThreadItemsListParams,
     ) -> BridgeFuture<'_, ThreadItemsListResponse> {
         Box::pin(async move {
-            self.request(ClientRequest::ThreadItemsList {
+            self.history_request(ClientRequest::ThreadItemsList {
                 request_id: self.request_id(),
                 params: request,
             })
@@ -1211,6 +1228,9 @@ pub enum MatrixBridgeError {
     #[error(transparent)]
     Io(#[from] std::io::Error),
 }
+
+#[cfg(test)]
+mod remote_history_timeout_tests;
 
 #[cfg(test)]
 mod tests;

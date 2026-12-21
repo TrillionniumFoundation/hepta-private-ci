@@ -461,6 +461,16 @@ async fn persisted_input_turn_and_completeness_mismatches_leave_input_pending() 
             Err(MatrixRuntimeError::IdentityConflict)
         ));
         fixture.assert_pending_without_output().await?;
+        assert_eq!(
+            fixture
+                .runtime
+                .store()
+                .inbox(&fixture.id)
+                .await?
+                .ok_or_else(|| anyhow::anyhow!("pending inbox"))?
+                .state,
+            InboxState::Pending
+        );
         fixture.runtime.store().close().await;
     }
     Ok(())
@@ -830,3 +840,6 @@ async fn incomplete_history_delays_the_same_attempt_without_readmitting_input() 
 
 #[path = "persisted_turn_window_tests.rs"]
 mod window_tests;
+
+#[path = "persisted_turn_recovery_regression_tests.rs"]
+mod recovery_regression_tests;
