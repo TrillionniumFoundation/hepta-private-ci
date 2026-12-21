@@ -32,6 +32,8 @@ pub const MAX_FEDERATION_CAPABILITIES_PER_STORE: u64 = 128;
 pub const MAX_FEDERATION_CAPABILITY_REVISIONS: u64 = 1024;
 pub const MAX_FEDERATION_GRANT_LIFETIME_SECONDS: i64 = 31 * 24 * 60 * 60;
 pub const MAX_FEDERATION_SOURCES_PER_AGENT: usize = 16;
+// Reserve one successor only for terminating the last ordinary grant.
+const MAX_FEDERATION_TERMINAL_REVISION: u64 = MAX_FEDERATION_CAPABILITY_REVISIONS + 1;
 const MAX_FEDERATION_OWNER_LAYOUTS_PER_AGENT: usize = 128;
 const FEDERATION_REFRESH_TIMEOUT: Duration = Duration::from_secs(2);
 
@@ -434,7 +436,7 @@ impl CognitiveStore {
         let next_revision = capability.revision.checked_add(1).ok_or_else(|| {
             CognitiveStoreError::Conflict("memory federation revision overflow".to_string())
         })?;
-        if next_revision > MAX_FEDERATION_CAPABILITY_REVISIONS {
+        if next_revision > MAX_FEDERATION_TERMINAL_REVISION {
             return Err(CognitiveStoreError::Conflict(
                 "memory federation capability exhausted its revision bound".to_string(),
             ));
@@ -1038,6 +1040,7 @@ fn decode_event(
             .map_err(unavailable)?,
     )
     .map_err(CognitiveStoreError::Corrupt)?;
+    let action = FederationAction::parse(row.try_get("action").map_err(unavailable)?)?;
     let revision = from_i64(row.try_get("revision").map_err(unavailable)?, "revision")?;
     let generation = from_i64(
         row.try_get("generation").map_err(unavailable)?,
@@ -1064,17 +1067,16 @@ fn decode_event(
     );
     if capability.id != expected_id
         || capability.revision == 0
-        || capability.revision > MAX_FEDERATION_CAPABILITY_REVISIONS
+        || capability.revision > MAX_FEDERATION_TERMINAL_REVISION
+        || (capability.revision > MAX_FEDERATION_CAPABILITY_REVISIONS
+            && action != FederationAction::Revoke)
         || capability.generation == 0
     {
         return Err(CognitiveStoreError::Corrupt(
             "memory federation capability binding is inconsistent".to_string(),
         ));
     }
-    Ok(StoredCapabilityEvent {
-        capability,
-        action: FederationAction::parse(row.try_get("action").map_err(unavailable)?)?,
-    })
+    Ok(StoredCapabilityEvent { capability, action })
 }
 
 fn decode_status(

@@ -267,7 +267,7 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ),
 ];
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1";
+    "4241310d3094a566044eb1a2f45ce17fa589663925d67b41b5d88f8010fff61f";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {

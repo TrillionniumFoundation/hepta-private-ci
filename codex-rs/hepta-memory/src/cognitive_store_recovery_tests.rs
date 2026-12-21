@@ -713,10 +713,10 @@ async fn retirement_schema_oracle_rejects_legacy_cut_before_recovery_io() {
     let temp = TempDir::new().expect("temp dir");
     let owner = agent_id(235);
     let (store, _, _) = seeded(&temp, &owner).await;
-    let current = store.recovery_anchor().await.expect("schema22 current cut");
+    let current = store.recovery_anchor().await.expect("schema23 current cut");
     assert_eq!(
         current.schema_digest.as_str(),
-        "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1"
+        "4241310d3094a566044eb1a2f45ce17fa589663925d67b41b5d88f8010fff61f"
     );
     // This is a negative lineage input, not an authenticated legacy witness.
     // Only the schema digest is changed; current state/owner/profile stay exact.
@@ -744,7 +744,7 @@ async fn retirement_schema_oracle_rejects_legacy_cut_before_recovery_io() {
 
     let reopened = CognitiveStore::open(&owner_layout)
         .await
-        .expect("unchanged schema22 store reopens");
+        .expect("unchanged schema23 store reopens");
     assert_eq!(
         reopened.recovery_anchor().await.expect("same current cut"),
         current
