@@ -288,6 +288,8 @@ pub use ipc_framed::write_frame;
 #[cfg(target_os = "windows")]
 pub use legacy_admission::LegacyWindowsSandboxIsolationUnavailable;
 #[cfg(target_os = "windows")]
+pub use legacy_boundary::WindowsFilesystemIsolationUnavailable as LegacyFilesystemIsolationUnavailable;
+#[cfg(target_os = "windows")]
 pub use legacy_boundary::WindowsFilesystemIsolationUnavailable;
 #[cfg(target_os = "windows")]
 #[doc(hidden)]
