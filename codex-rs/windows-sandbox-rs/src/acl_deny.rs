@@ -183,5 +183,11 @@ pub(super) unsafe fn add_deny_ace(
         std::ptr::null_mut(),
     );
     acl_api_result(path, "SetSecurityInfo", code)?;
+    let (_readback_descriptor, readback_dacl) = read_dacl(&writable, path)?;
+    anyhow::ensure!(
+        kind.already_present(readback_dacl, sid, target),
+        "deny ACL readback differs for {}",
+        path.display()
+    );
     Ok(true)
 }
