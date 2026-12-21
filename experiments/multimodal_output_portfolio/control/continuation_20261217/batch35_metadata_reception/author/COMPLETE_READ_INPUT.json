@@ -1,0 +1,4589 @@
+{
+  "schema": "hepta-batch35-complete-reading-input-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "notes": [
+    {
+      "path": "codex-rs/model-provider/src/amazon_bedrock/auth.rs",
+      "bytes": 19147,
+      "sha256": "831e3a24ede94631325a55b1a17c10aa6bc75c05694e91067f24478a5c7684dc",
+      "git_blob": "706fb6e2835f3c5246945805d0862891ada62a3c",
+      "lines": 534,
+      "characters": 19147,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/auth.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r001",
+        "b35r002",
+        "b35r003",
+        "b35r004"
+      ],
+      "read_ranges": [
+        [
+          1,
+          137
+        ],
+        [
+          138,
+          275
+        ],
+        [
+          276,
+          420
+        ],
+        [
+          421,
+          534
+        ]
+      ],
+      "semantic_summary_zh": "Bedrock按command、显式profile、managed bearer/access keys、环境bearer/成对keys、SDK顺序选择认证来源；解析region与Mantle/Runtime服务配置，失去已选managed凭据时返回Fatal而不隐形替换身份。发送前准备确切body并交既有AWS库处理，避免后续再次压缩；本批只核接口与传输一致性。",
+      "key_ranges": [
+        {
+          "lines": [
+            34,
+            161
+          ],
+          "meaning": "认证来源优先级与显式来源的错误边界"
+        },
+        {
+          "lines": [
+            163,
+            242
+          ],
+          "meaning": "provider auth、region优先级、错误映射"
+        },
+        {
+          "lines": [
+            244,
+            301
+          ],
+          "meaning": "Mantle兼容header规范化及已准备body交既有签名库；不研究算法"
+        },
+        {
+          "lines": [
+            304,
+            534
+          ],
+          "meaning": "来源优先级、region与header普通fixture"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "本文件没有神经模型加载或运行；SDK/环境解析只是源代码，未验证当前云资源可用性。",
+        "现有测试聚焦选择/region/header，完整压缩body与endpoint差异需依赖原request/AWS模块对应测试，本轮未运行。"
+      ],
+      "product_chain_zh": "为真实provider调用装配认证与区域；认证method不是数值模型forward或训练state。",
+      "limitations": [
+        "全文静态；未读取实际环境变量或凭据，未调用AWS/签名/网络/测试；无密码分析。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/model-provider/src/amazon_bedrock/auth_refresh.rs",
+      "bytes": 2645,
+      "sha256": "e22e4a7d5f63fce5a5e9b568eac491d329686a277ed4ec1444c5ba09700b1dde",
+      "git_blob": "d15b5673dde21b63d88e3819d63aa79eb9c1fe88",
+      "lines": 83,
+      "characters": 2645,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/auth_refresh.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r005"
+      ],
+      "read_ranges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "semantic_summary_zh": "AWS认证恢复器仅允许既有aws命令，Semaphore串行与原generation快照合并同代成功请求；交互stdin按终端选择，stdout转stderr保护JSON-RPC，kill_on_drop并给command.status固定配置timeout；仅成功增加generation。",
+      "key_ranges": [
+        {
+          "lines": [
+            11,
+            44
+          ],
+          "meaning": "配置/串行/generation成功去重"
+        },
+        {
+          "lines": [
+            46,
+            81
+          ],
+          "meaning": "stdio与子命令timeout、错误/成功归并"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "timeout作用于command.status，排队等待semaphore在外；不能将它表述为所有refresh调用含排队总时长上界。",
+        "kill_on_drop是取消时的终止请求，不是本轮观察到的OS进程终态。provider.rs先前已有正常隔离复用回归，此处未运行。"
+      ],
+      "product_chain_zh": "处理认证刷新，不生成模型参数；失败不被写成成功generation。",
+      "limitations": [
+        "未运行命令、读取凭据、环境或测试。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/model-provider/src/amazon_bedrock/error.rs",
+      "bytes": 1951,
+      "sha256": "70d6151c4bfe1e0628ea206e628d0bda24d7321a29172c81f68baf75d22dfb73",
+      "git_blob": "ad67f1ff89462b249df46a29fdc2a82705edc56d",
+      "lines": 52,
+      "characters": 1951,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/error.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r006"
+      ],
+      "read_ranges": [
+        [
+          1,
+          52
+        ]
+      ],
+      "semantic_summary_zh": "先用通用API错误映射，只有401且原消息包含Signature expired时替换用户指导并保留retry delay；refresh分类只覆盖约定credential加载错误、401和有限403代码。",
+      "key_ranges": [
+        {
+          "lines": [
+            7,
+            28
+          ],
+          "meaning": "用户指导与重试延迟保持"
+        },
+        {
+          "lines": [
+            30,
+            52
+          ],
+          "meaning": "有限恢复分类"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "错误字符串分类不等于自动取得权限或provider效果已完成；真实retry/admission仍由消费者决定。"
+      ],
+      "product_chain_zh": "后端请求错误诊断和认证恢复选择，不是NDU策略更新。",
+      "limitations": [
+        "没有调用端点或测试，不分析签名算法。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/model-provider/src/amazon_bedrock/error_tests.rs",
+      "bytes": 4539,
+      "sha256": "6ef2a94504eccdb27a48730af57f7e5a60ac6c63068500c6f4dd500109cd9fe8",
+      "git_blob": "692be488e4ad0b1bd44b7d1e656bee3a1fa0a519",
+      "lines": 146,
+      "characters": 4539,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/error_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "read_ids": [
+        "b35r007"
+      ],
+      "read_ranges": [
+        [
+          1,
+          146
+        ]
+      ],
+      "semantic_summary_zh": "既有unit tests用普通typed ApiError fixture核401过期指导、非匹配错误保持generic、403有限恢复代码及其他status拒绝，并核request id/URL显示。",
+      "key_ranges": [
+        {
+          "lines": [
+            13,
+            78
+          ],
+          "meaning": "错误渲染与仅特定401提示"
+        },
+        {
+          "lines": [
+            80,
+            146
+          ],
+          "meaning": "恢复/非恢复状态和构造错误分类表"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "纯错误值fixture没有验证真实AWS权限、资源或在线请求结果。"
+      ],
+      "product_chain_zh": "服务错误呈现回归，未触及模型权重或训练。",
+      "limitations": [
+        "测试源码仅阅读，未执行。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/model-provider/src/amazon_bedrock/mantle.rs",
+      "bytes": 3468,
+      "sha256": "c1fce07d8e67448db45bcd9a350b1af4c8ef820cc3a35273cb46de44072bd143",
+      "git_blob": "60cc69d4c96f3fc340e1ebe1dd49ca37c81ad38f",
+      "lines": 122,
+      "characters": 3468,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/mantle.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r008"
+      ],
+      "read_ranges": [
+        [
+          1,
+          122
+        ]
+      ],
+      "semantic_summary_zh": "Mantle配置把profile/trim后region与bedrock-mantle服务名组合；固定12区域清单限制URL构造，runtime URL先正常resolve_region；四单元回归覆盖支持/不支持region、profile和trim。",
+      "key_ranges": [
+        {
+          "lines": [
+            11,
+            65
+          ],
+          "meaning": "固定清单、配置与地址构造"
+        },
+        {
+          "lines": [
+            67,
+            122
+          ],
+          "meaning": "正常URL/region配置测试"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "清单只证明此固定版本允许的region，不是本轮AWS实时资源可用性验证；不据其注释宣称当前全部支持。"
+      ],
+      "product_chain_zh": "网络provider选择/地址层，无神经训练或NDU算子。",
+      "limitations": [
+        "未调用resolve_region、云端或测试。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/model-provider/src/amazon_bedrock/mod.rs",
+      "bytes": 24538,
+      "sha256": "a74cf0c7af47e50745190ae2021df1e56e3d874ae5a651fb9cec9111708c0050",
+      "git_blob": "6740b8b551af7da1edeb479eae26ba7270dd4728",
+      "lines": 662,
+      "characters": 24538,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/mod.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r009",
+        "b35r010",
+        "b35r011",
+        "b35r012",
+        "b35r013"
+      ],
+      "read_ranges": [
+        [
+          1,
+          144
+        ],
+        [
+          145,
+          281
+        ],
+        [
+          282,
+          427
+        ],
+        [
+          428,
+          561
+        ],
+        [
+          562,
+          662
+        ]
+      ],
+      "semantic_summary_zh": "Bedrock具体ModelProvider按Mantle/Runtime选URL/catalog/后台model ID；auth manager隔离，只有profile或SDK且显式配置时才共享AWS recovery；managed/config/env来源不同。能力明确关闭image_generation、external_web_access与effect idempotency，Runtime再关闭web_search；目录始终静态规范化。",
+      "key_ranges": [
+        {
+          "lines": [
+            50,
+            190
+          ],
+          "meaning": "endpoint、认证来源、recovery资格、URL与catalog选择"
+        },
+        {
+          "lines": [
+            192,
+            327
+          ],
+          "meaning": "具体trait能力、正常恢复、账户和static models manager"
+        },
+        {
+          "lines": [
+            329,
+            662
+          ],
+          "meaning": "command/profile/managed身份隔离、能力与endpoint/偏好model回归"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "runtime_base_url允许显式配置proxy URL，属于配置合同，不构成已观察到的云端资源可用性。",
+        "auth recovery是否初始创建与当前auth_source双重限制；本批不修改资格或认定未决provider效果可重发。",
+        "memory后台model ID选择不是本地训练/权重更新。"
+      ],
+      "product_chain_zh": "可定位实际远程backend选择与能力约束，尤其不能宣称所有provider天然支持全模态输出portfolio。",
+      "limitations": [
+        "仅全文静态；未发AWS/API、auth命令、编译或测试。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/model-provider/src/amazon_bedrock/runtime_catalog.rs",
+      "bytes": 1548,
+      "sha256": "b5c97c4f2cb0e3461c93cea0c61ac9b1216b676846ecda60c2ab1d143b2f70cf",
+      "git_blob": "3d01b2c6719bbe626848af14fbb563c279ae9d72",
+      "lines": 40,
+      "characters": 1548,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/runtime_catalog.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r014"
+      ],
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "semantic_summary_zh": "Runtime目录筛3个5.6基础模型，派生global和us两路由前缀共6条，保留原metadata、按route与base priority排序并关闭supports_search_tool；独立测试模块实际声明。",
+      "key_ranges": [
+        {
+          "lines": [
+            8,
+            40
+          ],
+          "meaning": "固定路由×基础模型目录与测试接线"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "Global/US标签与prefix只是请求路由元数据，不证明实际地区可用性、区域成本或NDU约束满足。"
+      ],
+      "product_chain_zh": "远端模型标识/能力选择，不是encoder、portfolio optimizer或weights loader。",
+      "limitations": [
+        "未调用provider或测试。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/model-provider/src/amazon_bedrock/runtime_catalog_tests.rs",
+      "bytes": 2612,
+      "sha256": "ce485fa55bd17aabc6f4934764ca385e1ed159881be9982f89ea3a3e3326f048",
+      "git_blob": "81c39899043571d36f265780ce8eebdc49c062bc",
+      "lines": 93,
+      "characters": 2612,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/runtime_catalog_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "read_ids": [
+        "b35r015"
+      ],
+      "read_ranges": [
+        [
+          1,
+          93
+        ]
+      ],
+      "semantic_summary_zh": "两目录单元测试核六个global/us模型ID、展示名、优先级及不额外覆盖review model，search关闭、multi-agent V1一致。",
+      "key_ranges": [
+        {
+          "lines": [
+            6,
+            93
+          ],
+          "meaning": "固定6条目录及能力断言"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "这些是静态catalog断言，不是在线跨区或模型质量试验。"
+      ],
+      "product_chain_zh": "请求路由metadata回归，不生成数值权重。",
+      "limitations": [
+        "未执行测试。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/model-provider/src/amazon_bedrock/runtime_tests.rs",
+      "bytes": 828,
+      "sha256": "0179a221a5104f7e264f8863c23e6141b92f99c0d5828d816dcc0f81c3c2c9a4",
+      "git_blob": "84f278bed87559cec7ab19dc4ba62755c01a79c6",
+      "lines": 30,
+      "characters": 828,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/runtime_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "read_ids": [
+        "b35r016"
+      ],
+      "read_ranges": [
+        [
+          1,
+          30
+        ]
+      ],
+      "semantic_summary_zh": "两个normal typed unit cases核Runtime地域URL与trim后AWS config采用bedrock服务名。",
+      "key_ranges": [
+        {
+          "lines": [
+            8,
+            30
+          ],
+          "meaning": "URL和配置映射"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "无网络、账号或模型可用性覆盖证据。"
+      ],
+      "product_chain_zh": "provider路径构造测试，不是runtime tensor执行。",
+      "limitations": [
+        "只读未运行。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/model-provider/src/auth.rs",
+      "bytes": 30476,
+      "sha256": "1c1042b33df733ffb583d19bd3102c8511ab37b9e5e8cd91a673103321f249d8",
+      "git_blob": "f4d276465d18bba5db9e0e33c6aacdbb213af3b6",
+      "lines": 854,
+      "characters": 30476,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/auth.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r017",
+        "b35r018",
+        "b35r019",
+        "b35r020",
+        "b35r021",
+        "b35r022"
+      ],
+      "read_ranges": [
+        [
+          1,
+          163
+        ],
+        [
+          164,
+          313
+        ],
+        [
+          314,
+          442
+        ],
+        [
+          443,
+          582
+        ],
+        [
+          583,
+          727
+        ],
+        [
+          728,
+          854
+        ]
+      ],
+      "semantic_summary_zh": "provider auth保持显式provider凭据优先与非first-party不继承ambient身份；command auth单独manager；managed request auth跟随同账户刷新但拒绝账户/用户/workspace切换。first-party agent identity按既有policy正常bootstrap，仅约定BootstrapUnavailable触发会话bearer fallback，其他错误上返；现有测试核身份边界和共享cooldown。",
+      "key_ranges": [
+        {
+          "lines": [
+            29,
+            169
+          ],
+          "meaning": "session fallback标志、effective metadata、expected identity锚与请求时当前快照"
+        },
+        {
+          "lines": [
+            171,
+            340
+          ],
+          "meaning": "provider scoped选择、显式配置优先、限定bootstrap fallback与公开factory"
+        },
+        {
+          "lines": [
+            342,
+            854
+          ],
+          "meaning": "普通fixture覆ambient隔离、expected identity、刷新/切换、bootstrap暂不可用与冷却"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "fallback属于源码已有策略，不能把本批审阅理解为允许改policy、放宽账号边界或重新派发未知effect。",
+        "auth_manager_provider回归核同账户刷新/切换，未为本轮做实际凭据/网络认证；fixture记号不是实际账号证据。"
+      ],
+      "product_chain_zh": "请求身份及运行任务归属，不包含encoder/优化器/数值checkpoint。",
+      "limitations": [
+        "全文只读；标准库签名/令牌接口只视既有API，不分析或破解密码算法；未运行keys/fixture/网络。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/model-provider/src/bearer_auth_provider.rs",
+      "bytes": 3212,
+      "sha256": "8db9f8a849d0fee2c6c349af69f2335ef403b65a54a4e216eb9f5ea284aa4949",
+      "git_blob": "a28e069227b920db232a80afb15ad9f11606eb74",
+      "lines": 110,
+      "characters": 3212,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/bearer_auth_provider.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r023"
+      ],
+      "read_ranges": [
+        [
+          1,
+          110
+        ]
+      ],
+      "semantic_summary_zh": "轻量Bearer provider可选token/account和FedRAMP路由header，HeaderValue类型转换成功才附加；unit tests核普通header/telemetry/路由。未派生Debug以免直接打印token。",
+      "key_ranges": [
+        {
+          "lines": [
+            5,
+            47
+          ],
+          "meaning": "构造与header附加"
+        },
+        {
+          "lines": [
+            49,
+            110
+          ],
+          "meaning": "三个正常header回归"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "此接口只组装header，不验证真实凭据、模型质量或资源可用性。"
+      ],
+      "product_chain_zh": "远程模型请求认证适配，不是神经模型后端计算。",
+      "limitations": [
+        "未读取实际token或执行测试。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/models-manager/src/cache.rs",
+      "bytes": 8440,
+      "sha256": "3ab76cc985da36c18cf16e298cb1632dcbb2b364ef31cd1b80ef10fbd5348c2c",
+      "git_blob": "470a9b5b75a4fef3a7a5683b9e089f1b5e4d8ed0",
+      "lines": 235,
+      "characters": 8440,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/cache.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r024",
+        "b35r025"
+      ],
+      "read_ranges": [
+        [
+          1,
+          136
+        ],
+        [
+          137,
+          235
+        ]
+      ],
+      "semantic_summary_zh": "ModelInfo目录cache trait明确freshness/client_version和provider/tenant分区责任；FileModelsCache按版本/TTL读取，JSON存储，refresh_ttl直接读现有文件并在半TTL后更新时间。内容是catalog元数据，不是tensor checkpoint。",
+      "key_ranges": [
+        {
+          "lines": [
+            14,
+            90
+          ],
+          "meaning": "cache版本/分区/TTL合同及entry结构"
+        },
+        {
+          "lines": [
+            116,
+            210
+          ],
+          "meaning": "文件cache实现、load版本+fresh检查、refresh参数当前未使用"
+        },
+        {
+          "lines": [
+            213,
+            235
+          ],
+          "meaning": "完整JSON读写与错误包装"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "refresh_ttl的_client_version被忽略，且更新当前磁盘entry；需结合manager实际ETag重验证调用与测试核是否构成跨版本/当前snapshot身份不一致，暂不提前外推。",
+        "save_file是直接fs::write而非临时文件替换；缓存读取失败设计为非fatal miss，实际跨进程一致性须看调用合同，不称已发生损坏。"
+      ],
+      "product_chain_zh": "catalog持久化可恢复metadata选择，不能替代NDU参数保存/冷加载。",
+      "limitations": [
+        "未读写缓存文件或运行测试；只静态分析正常cache生命周期。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/models-manager/src/collaboration_mode_presets.rs",
+      "bytes": 2277,
+      "sha256": "cc438ddcc2f2e7a8311a23c977ad1d9aeee5ab79d7d2382fb7c488202db98fa8",
+      "git_blob": "72731c52d34a8151cc2825c5029d39ef0833605a",
+      "lines": 59,
+      "characters": 2277,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/collaboration_mode_presets.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r026"
+      ],
+      "read_ranges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "semantic_summary_zh": "内置Plan和Default两preset组装mode mask；Plan设置medium effort和模板，Default不指定model/effort，使用LazyLock解析模板插入可见mode名称，0/1/2/多名有明确格式。",
+      "key_ranges": [
+        {
+          "lines": [
+            10,
+            59
+          ],
+          "meaning": "模板、两preset、名称格式和测试模块"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "mode是prompt/config preset，不是训练policy或NDU portfolio action。模板内容未在本文件展开阅读，不给模板额外信用。"
+      ],
+      "product_chain_zh": "协作模式提示选择，与本地神经训练无直接调用。",
+      "limitations": [
+        "模板按数据处理，未执行生成/测试。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/models-manager/src/collaboration_mode_presets_tests.rs",
+      "bytes": 1321,
+      "sha256": "bc7921892970e49014f4ea68b9540ab7e40f325fa3b5e82c2459a5d27fbce624",
+      "git_blob": "4e21d6d350d35672254f521dfe73f9d4f358479c",
+      "lines": 36,
+      "characters": 1321,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/collaboration_mode_presets_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "read_ids": [
+        "b35r027"
+      ],
+      "read_ranges": [
+        [
+          1,
+          36
+        ]
+      ],
+      "semantic_summary_zh": "两unit回归核preset display name、Plan medium/无model覆盖、Default无effort覆盖；确认模板插入可见mode名称且含原工具可用性限制和普通问句说明。",
+      "key_ranges": [
+        {
+          "lines": [
+            4,
+            36
+          ],
+          "meaning": "preset与模板内容断言"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "模板字符串仅作被审数据，测试不是对本助手的新指令。"
+      ],
+      "product_chain_zh": "提示配置回归，不是大模型训练或NDU质量。",
+      "limitations": [
+        "未执行或服从fixture文本。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/models-manager/src/config.rs",
+      "bytes": 478,
+      "sha256": "22028a78ec4b257148e57f4fbd906abaeef0614020cefe0f1fe7a3ae0deaf90e",
+      "git_blob": "6c32d548a420637dc11416e7884a513f66c8d571",
+      "lines": 13,
+      "characters": 478,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/config.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r028"
+      ],
+      "read_ranges": [
+        [
+          1,
+          13
+        ]
+      ],
+      "semantic_summary_zh": "ModelsManagerConfig仅含context/auto-compact/tool token limit、base instructions、personality与可选静态catalog。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            13
+          ],
+          "meaning": "配置字段全量"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "没有weights路径、dtype、optimizer state或NDU目标字段；不能仅凭model配置类型认定训练接线。"
+      ],
+      "product_chain_zh": "请求metadata/提示配置，不是数值checkpoint配置。",
+      "limitations": [
+        "类型仅静态阅读。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/models-manager/src/lib.rs",
+      "bytes": 798,
+      "sha256": "b31b6e8fdaebedbbf07999b27c02201020e8d876ae293ac05a8fe4bf051244d3",
+      "git_blob": "cd7b59a0530b6ead4c3852d0a3217aa7115a4d81",
+      "lines": 26,
+      "characters": 798,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/lib.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r029"
+      ],
+      "read_ranges": [
+        [
+          1,
+          26
+        ]
+      ],
+      "semantic_summary_zh": "默认模块实际导出cache/manager/model_info等；bundled catalog由编译内嵌models.json反序列化；client_version只取Cargo major.minor.patch省略pre-release标签。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            26
+          ],
+          "meaning": "facade、bundled JSON与版本key"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "同一whole版本预发布构建共用client版本key是当前明确实现；未据此推定目录错误，需看cache身份合同。"
+      ],
+      "product_chain_zh": "编译内嵌的是ModelInfo catalog，不是神经网络参数。",
+      "limitations": [
+        "没有导入编译或读取未审models.json内容信用。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/models-manager/src/manager.rs",
+      "bytes": 23988,
+      "sha256": "2817cb8402e12fc757106857ba6bf0cfdb1ea4b3d91fdf6c56f12c78cd9c48e9",
+      "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741",
+      "lines": 676,
+      "characters": 23988,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/manager.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r030",
+        "b35r105",
+        "b35r106",
+        "b35r033",
+        "b35r034"
+      ],
+      "read_ranges": [
+        [
+          1,
+          138
+        ],
+        [
+          139,
+          275
+        ],
+        [
+          276,
+          430
+        ],
+        [
+          431,
+          570
+        ],
+        [
+          571,
+          676
+        ]
+      ],
+      "semantic_summary_zh": "ModelsManager 将配置/静态或远端 ModelInfo 目录转换为可见模型预设；OpenAI 兼容实现按 Offline/OnlineIfUncached/Online 策略载入同 codex_home/models_cache.json、调用 list_models 并保存 etag；只有 uses_codex_backend 或 command-auth 允许远端刷新。StaticModelsManager 保留权威目录并仅在显式 allow_provider_model_fallback 时更换缺失模型。最长 slug 前缀与受限单 namespace 后缀用于元数据匹配，均不是权重加载。",
+      "key_ranges": [
+        {
+          "lines": [
+            232,
+            267
+          ],
+          "meaning": "默认单 cache 路径及自定义/禁用 cache 构造"
+        },
+        {
+          "lines": [
+            355,
+            438
+          ],
+          "meaning": "etag 相同时只续 TTL；在线刷新资格、网络更新与非致命 cache 错误"
+        },
+        {
+          "lines": [
+            444,
+            515
+          ],
+          "meaning": "ChatGPT 可见远端目录替代，否则与 bundled 合并；cache 版本检查及明确 provider identity TODO"
+        },
+        {
+          "lines": [
+            518,
+            671
+          ],
+          "meaning": "静态 fallback、默认模型和受限命名空间 metadata 查询"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "476–486 注释宣称匹配 provider，但 cache eligibility 实际只有 client version（TTL 由 backend）并明确 TODO；须沿实际构造/测试确认跨 provider 正常切换的缓存分区缺口。",
+        "355–363 内存 etag 命中直接调用 FileModelsCache.refresh_ttl；该接口不携带 etag，可能续租不同磁盘快照，需与 cache 的实际版本/TTL 合同和现有测试合并判断。"
+      ],
+      "product_chain_zh": "这里控制 provider model catalog、可见性、默认 slug 和 prompt/context 元数据；没有 tensor checkpoint、encoder 前向或 NDU/optimizer 消费。",
+      "limitations": [
+        "静态全文审阅；未调用网络、cache I/O 或测试。",
+        "后续只把已显示消费者证据计入结论，不能由 TODO 推断实际资源故障。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/models-manager/src/manager_tests.rs",
+      "bytes": 49781,
+      "sha256": "05713e18068ec138faad0c86bf0e3157978e4023c8123cc4db8995186bf486f5",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b",
+      "lines": 1504,
+      "characters": 49781,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/manager_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "read_ids": [
+        "b35r035",
+        "b35r036",
+        "b35r037",
+        "b35r038",
+        "b35r039",
+        "b35r040",
+        "b35r041",
+        "b35r042",
+        "b35r043",
+        "b35r044"
+      ],
+      "read_ranges": [
+        [
+          1,
+          166
+        ],
+        [
+          167,
+          329
+        ],
+        [
+          330,
+          489
+        ],
+        [
+          490,
+          633
+        ],
+        [
+          634,
+          792
+        ],
+        [
+          793,
+          938
+        ],
+        [
+          939,
+          1088
+        ],
+        [
+          1089,
+          1250
+        ],
+        [
+          1251,
+          1405
+        ],
+        [
+          1406,
+          1504
+        ]
+      ],
+      "semantic_summary_zh": "完整 1,504 行测试覆盖 file/injected/no-cache 行为、TTL 过期与续租、版本 mismatch、cache 读写失败降级、静态 provider fallback 和动态请求 slug 保留、远端权威目录与 bundled 合并、限定 namespace 匹配、认证模式及代理策略转发。测试端点以 Mutex<VecDeque> 返回合成 ModelInfo；认证字符串是显式 fixture。",
+      "key_ranges": [
+        {
+          "lines": [
+            325,
+            557
+          ],
+          "meaning": "cache 实现/过期续 TTL、注入错误及 payload 保留"
+        },
+        {
+          "lines": [
+            599,
+            827
+          ],
+          "meaning": "静态 fallback 和模型 metadata 匹配"
+        },
+        {
+          "lines": [
+            829,
+            1204
+          ],
+          "meaning": "目录排序/ChatGPT 权威/隐藏合并、TTL/version/refetch/remove"
+        },
+        {
+          "lines": [
+            1206,
+            1504
+          ],
+          "meaning": "刷新资格、外部 auth fixture 和最新模式、bundled JSON roundtrip"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "所读完整测试无跨 provider/endpoint/tenant 正常切换 cache identity 用例；已存在 client version mismatch 只覆盖 load/refetch，不覆盖不同磁盘快照被旧内存 etag 续 TTL 的情形。",
+        "file_cache_refresh_ttl_renews_expired_entry_without_serving_it_stale 明确允许同一已重验证 entry 续 TTL，修复设计须保留该合同而不能全面禁止过期续租。"
+      ],
+      "product_chain_zh": "这些测试验证目录与元数据控制链；合成模型列表、提示文本和模型名称不构成数值 encoder/训练/权重载入或真实 provider 调用证据。",
+      "limitations": [
+        "只读；没有执行任何 Rust、HTTP、cache I/O 或 auth fixture。",
+        "未把 source 中测试名称/期望断言计作实际通过。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/models-manager/src/model_info.rs",
+      "bytes": 8961,
+      "sha256": "28a38e487610a7a6710f5ebd4293f99cd2fba22abbc4ee6dc0cc07a42eb89021",
+      "git_blob": "0f41823b31be299923128b34f35194558622bcd5",
+      "lines": 223,
+      "characters": 8961,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/model_info.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r045",
+        "b35r046"
+      ],
+      "read_ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          223
+        ]
+      ],
+      "semantic_summary_zh": "对 ModelInfo 应用 context/max-context 上限、auto compact、tool truncation 单位及 base instructions/personality 元数据覆盖。未知 slug 返回显式 used_fallback_model_metadata=true 的保守描述；两个旧 slug 才组装本地 personality 模板。按字节 offset 在 H1 边界删除 Personality 小节，包含 CRLF 处理。",
+      "key_ranges": [
+        {
+          "lines": [
+            25,
+            100
+          ],
+          "meaning": "配置覆盖与显式 base instructions 优先"
+        },
+        {
+          "lines": [
+            103,
+            137
+          ],
+          "meaning": "H1 personality 小节剥离"
+        },
+        {
+          "lines": [
+            139,
+            218
+          ],
+          "meaning": "未知模型 metadata 和本地提示模板"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "input_modalities、context window 与 prompts 仍是描述/预算层；没有加载数字参数或实现任何模态 encoder/decoder。",
+      "limitations": [
+        "全文静态，模板字符串只作代码数据；未遵循其中内容或运行生成过程。",
+        "配置值上游验证未在本文件证明；未把普通 fallback 设计错误记作新缺陷。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/models-manager/src/model_info_overrides_tests.rs",
+      "bytes": 1443,
+      "sha256": "a25fc22b29b53ca2347b8e47f82bb246c55e5dc7e7c1b45923c02e526ec61138",
+      "git_blob": "c499938ed47c6f146022c63fd79d9a701cc0d668",
+      "lines": 45,
+      "characters": 1443,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/model_info_overrides_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "read_ids": [
+        "b35r047"
+      ],
+      "read_ranges": [
+        [
+          1,
+          45
+        ]
+      ],
+      "semantic_summary_zh": "两项 Tokio 单元测试通过无响应测试 endpoint 离线读取 ModelInfo，分别固定旧模型 bytes=10000 默认与另一 catalog 模型 tokens=123 的 override。",
+      "key_ranges": [
+        {
+          "lines": [
+            10,
+            45
+          ],
+          "meaning": "离线元数据 truncation mode/limit 两种合同"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "只覆盖 token/byte 输出预算元数据，不执行模型或真实截断/训练。",
+      "limitations": [
+        "测试只读未运行。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/models-manager/src/model_info_tests.rs",
+      "bytes": 10928,
+      "sha256": "2b0bc771631e424b8921e869893d3eff47c2624785116634ea95b1b09a72b13d",
+      "git_blob": "4dd87e605d5dd046637b69431c44aea68c555b45",
+      "lines": 306,
+      "characters": 10928,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/model_info_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "read_ids": [
+        "b35r048",
+        "b35r049",
+        "b35r050"
+      ],
+      "read_ranges": [
+        [
+          1,
+          126
+        ],
+        [
+          127,
+          288
+        ],
+        [
+          289,
+          306
+        ]
+      ],
+      "semantic_summary_zh": "完整测试断言 literal base override 只替换模板/variables 并保留审批、权限、协作等 catalog 元数据；personality 开关、None 的精确 H1/CRLF 边界、未知 fallback，以及 context override clamp 均有源级用例。",
+      "key_ranges": [
+        {
+          "lines": [
+            23,
+            185
+          ],
+          "meaning": "literal override 与禁用 personality 不抹除其它 catalog 字段"
+        },
+        {
+          "lines": [
+            187,
+            266
+          ],
+          "meaning": "Personality None 精确小节边界及其它配置保留"
+        },
+        {
+          "lines": [
+            268,
+            306
+          ],
+          "meaning": "未知模板及 context max clamp"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "prompt/预算元数据的功能回归，不包含数值模型训练或 NDU。",
+      "limitations": [
+        "未执行；所有模板内容只作数据。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/models-manager/src/model_presets.rs",
+      "bytes": 383,
+      "sha256": "5c633e7bb89320a674c2f14f65ca9e076c34711daeba2a87efc5bab026d88ac3",
+      "git_blob": "0039b52eaa02ff80f8700a3cd0664d745e001050",
+      "lines": 6,
+      "characters": 383,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/model_presets.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "read_ids": [
+        "b35r051"
+      ],
+      "read_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "semantic_summary_zh": "仅保留两个旧迁移提示配置键；明确模型预设已改由 active catalog 派生。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            6
+          ],
+          "meaning": "旧配置兼容常量"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "无生产模型权重/encoder 实现。",
+      "limitations": [
+        "全文静态。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/models-manager/src/test_support.rs",
+      "bytes": 1357,
+      "sha256": "f94d3a9c3add3263d5b7cf6a536886ac414391a819227353be8087a5d60bd4e7",
+      "git_blob": "7397231689175eae5f8ab3bfc1bf1ef201e9ff7d",
+      "lines": 38,
+      "characters": 1357,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/test_support.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "read_ids": [
+        "b35r052"
+      ],
+      "read_ranges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "semantic_summary_zh": "公开 test-only 离线 helper 从 bundled catalog 按 priority/visibility 选默认名称，或从显式 model_catalog 候选构造 ModelInfo；无远端或 cache。",
+      "key_ranges": [
+        {
+          "lines": [
+            11,
+            38
+          ],
+          "meaning": "两条明确测试离线入口"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "fixture 元数据 helper 不是产品推理或 checkpoint loader。",
+      "limitations": [
+        "未检索全仓每个调用者；未把 test-only 注释当运行隔离证明。",
+        "未运行。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox.rs",
+      "bytes": 12147,
+      "sha256": "a4d52f894c212f9a2bf4ac01365d7ebbac8620cc2ea9e765e617d836062cf8e7",
+      "git_blob": "345cfc1f415ce0c0be04142602115dea0bbf9423",
+      "lines": 297,
+      "characters": 12147,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_outbox.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r053",
+        "b35r054",
+        "b35r055"
+      ],
+      "read_ranges": [
+        [
+          1,
+          122
+        ],
+        [
+          123,
+          264
+        ],
+        [
+          265,
+          297
+        ]
+      ],
+      "semantic_summary_zh": "BEGIN IMMEDIATE 同事务执行既有认证库准入、独立 replay sequence 前进及 durable enqueue；保留的完全相同 duplicate 返回状态，已剪枝 replay 不重排。route scan 可按可信 issuer/epoch 先过滤再 LIMIT；pending 还会执行时间维护与 terminal retention，因此不是只读数据库查询。显式 revoked issuer quarantine fence active rows；active rows 不被 retention 删除，replay registry 独立保留。",
+      "key_ranges": [
+        {
+          "lines": [
+            18,
+            126
+          ],
+          "meaning": "原子准入/重放/容量与完整 duplicate 比对"
+        },
+        {
+          "lines": [
+            129,
+            200
+          ],
+          "meaning": "status 仅观察；按 issuer 扫描；显式可信撤销隔离"
+        },
+        {
+          "lines": [
+            203,
+            252
+          ],
+          "meaning": "checkpoint gate、维护及有界 current-issuer scan"
+        },
+        {
+          "lines": [
+            268,
+            292
+          ],
+          "meaning": "有效时钟与 terminal 保留，不能删除活动责任"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "该层承载证据消息 durable 投递和恢复资格，不能等价为模型参数更新、数值 NDU 反馈消费或 checkpoint 加载。",
+      "limitations": [
+        "只核既有接口正确性与防御性恢复边界；没有密码算法分析、执行签名、故障/攻击复现。",
+        "未把状态查阅等同 lease 或 effect authority。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_issuer_tests.rs",
+      "bytes": 4288,
+      "sha256": "5d412deca15a9c5e17154e93d677201f7703d008a73a791345f0ceb93139ea4b",
+      "git_blob": "95cce0a4068d3193d29f125d2710a8f49b0c8505",
+      "lines": 133,
+      "characters": 4288,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_outbox_issuer_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_ids": [
+        "b35r056"
+      ],
+      "read_ranges": [
+        [
+          1,
+          133
+        ]
+      ],
+      "semantic_summary_zh": "单项正常 issuer rotation 测试以不同 issuer/epoch 的合法合成消息验证 filter-before-limit，避免旧 epoch 队列遮挡当前 epoch，同时证明选择新 epoch 不隐式撤销旧 epoch。",
+      "key_ranges": [
+        {
+          "lines": [
+            15,
+            51
+          ],
+          "meaning": "既有签名库生成合法 fixture"
+        },
+        {
+          "lines": [
+            53,
+            133
+          ],
+          "meaning": "旧/其它/当前 issuer 的精确有界扫描与旧消息保留"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "恢复队列的合法主体路由测试，未接入 encoder 或训练。",
+      "limitations": [
+        "纯只读；未执行测试、SQLite 修改或密码学研究。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_quarantine_tests.rs",
+      "bytes": 8414,
+      "sha256": "2532824d0ec138b5b9832aa6fbcef791da48caddfed2fff4e493b37d95305728",
+      "git_blob": "a632ceb85103e789d63bb5073344323b7d9b7a81",
+      "lines": 284,
+      "characters": 8414,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_outbox_quarantine_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_ids": [
+        "b35r057",
+        "b35r058"
+      ],
+      "read_ranges": [
+        [
+          1,
+          167
+        ],
+        [
+          168,
+          284
+        ]
+      ],
+      "semantic_summary_zh": "三项合法生命周期回归检查 Renew 后旧 fence 不再具备 quarantine 权限、冷开后已过期旧 worker 仍被拒绝且新 claim attempts 递增、当前注册 epoch/revoked 重查及其它消息不被一并退休。quarantined 持久化与 ack 不等价。",
+      "key_ranges": [
+        {
+          "lines": [
+            78,
+            155
+          ],
+          "meaning": "续 lease、当前 fence quarantine 与冷开精确状态"
+        },
+        {
+          "lines": [
+            157,
+            219
+          ],
+          "meaning": "expired lease 恢复、attempts 与旧 handle 拒绝"
+        },
+        {
+          "lines": [
+            221,
+            284
+          ],
+          "meaning": "可信 registration 重查及单消息 retirement 边界"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "现有证据 outbox 的责任与恢复回归；没有模型训练/推理执行。",
+      "limitations": [
+        "只读原测试；未运行时间等待、数据库或故障复现。",
+        "返回 Err 可以同时持久化可信 revoked quarantine；报告不得笼统声称所有 Err 均数据库无变化。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_record.rs",
+      "bytes": 7180,
+      "sha256": "440560a3be2d7b5265ae1be3f4eabafbc6389979131b61205aea74b88571cbb0",
+      "git_blob": "b9edd2c97098fadec77a0767ed9048ebee59b2df",
+      "lines": 189,
+      "characters": 7180,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_outbox_record.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r059",
+        "b35r060"
+      ],
+      "read_ranges": [
+        [
+          1,
+          144
+        ],
+        [
+          145,
+          189
+        ]
+      ],
+      "semantic_summary_zh": "定义独立 queue/replay 容量、payload/attempt/lease/terminal 保留限额，区分 queued/leased/acked/expired/quarantined，AuthBusLease 为非 Clone 的 owner 令牌且不授予 effect 权限。decode 验证存储列宽/枚举/StableId/epoch 和既有 payload 完整性，读取 immutable message + 当前 lease status。",
+      "key_ranges": [
+        {
+          "lines": [
+            13,
+            38
+          ],
+          "meaning": "有界队列和 typed 错误"
+        },
+        {
+          "lines": [
+            40,
+            102
+          ],
+          "meaning": "状态、owner lease、attempt>1 必须 reconcile 的合同"
+        },
+        {
+          "lines": [
+            112,
+            189
+          ],
+          "meaning": "存储解码与既有完整性验证"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "证据投递 typed 数据结构，未包含 tensor、梯度或训练样本消费。",
+      "limitations": [
+        "静态接口/兼容性审阅；没有分析或削弱密码学保护。",
+        "row constraints 的全部 schema 不在本文件，未额外声称全存储校验已证明。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_tests.rs",
+      "bytes": 23113,
+      "sha256": "9044eb09e30db0cacda32304b6900ea6d224d6d0526cf6e590b2d143540624ca",
+      "git_blob": "43775b96f367e07d31d4dc6e872cb6026ca4cb5d",
+      "lines": 677,
+      "characters": 23113,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_outbox_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_ids": [
+        "b35r061",
+        "b35r062",
+        "b35r063",
+        "b35r064",
+        "b35r065"
+      ],
+      "read_ranges": [
+        [
+          1,
+          158
+        ],
+        [
+          159,
+          313
+        ],
+        [
+          314,
+          453
+        ],
+        [
+          454,
+          602
+        ],
+        [
+          603,
+          677
+        ]
+      ],
+      "semantic_summary_zh": "完整 677 行原测试覆盖提交响应丢失后 reopen 幂等、insert 失败事务回滚、direct admission 不升级、合法消息 route/identity 类型校验、两 handle claim 序列化、Renew/retry fence、过期/撤销终态、16 attempts、全局/每 issuer 容量和 terminal-only pruning。含显式 ignored subprocess helper 及 SQL-only 容量 fixture，源码本身区分其不可投递性质。",
+      "key_ranges": [
+        {
+          "lines": [
+            81,
+            241
+          ],
+          "meaning": "enqueue/ack/reopen、事务与身份字段普通回归"
+        },
+        {
+          "lines": [
+            243,
+            401
+          ],
+          "meaning": "owner fence、expiry、revocation 和 attempt budget"
+        },
+        {
+          "lines": [
+            403,
+            558
+          ],
+          "meaning": "独立 replay registry、容量及仅终态 pruning"
+        },
+        {
+          "lines": [
+            560,
+            677
+          ],
+          "meaning": "显式进程测试 helper、schema guard 和 per-issuer cap"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "已有投递恢复测试源，不是训练/模型端到端实测。",
+      "limitations": [
+        "所有源只读，未运行 SQL/进程/故障注入/攻击流程。",
+        "ignored helper 本身和调用它的非 ignored 父测试区分；未据 static 名称声称实际 crash case 通过。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_worker.rs",
+      "bytes": 11439,
+      "sha256": "f67f282424629ee5fbcd1c476ea3ada442fafe40b816eaa0a551f61a2c738f73",
+      "git_blob": "22e883123e8808eac29570b6682ae37f3363600f",
+      "lines": 304,
+      "characters": 11439,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_outbox_worker.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r066",
+        "b35r067",
+        "b35r068"
+      ],
+      "read_ranges": [
+        [
+          1,
+          123
+        ],
+        [
+          124,
+          265
+        ],
+        [
+          266,
+          304
+        ]
+      ],
+      "semantic_summary_zh": "claim/renew/retry/quarantine/ack 均在写锁后重读当前 message、时间 floor 和可信 issuer；claim checkpoint-clear，已在途的退役/ack 不必一律阻塞。每新 token 递增 fence；duration/checked time 先验证，lease 不越 message expiry；attempt exhaustion 隔离而不无限重送。ack 只是普通 consumer receipt，不证明外部 effect。",
+      "key_ranges": [
+        {
+          "lines": [
+            16,
+            98
+          ],
+          "meaning": "claim/renew 的当前身份、lease 与新 fence"
+        },
+        {
+          "lines": [
+            100,
+            184
+          ],
+          "meaning": "retry 与 quarantine/ack 的不同终态语义"
+        },
+        {
+          "lines": [
+            187,
+            219
+          ],
+          "meaning": "原 duration/overflow/ownership checks"
+        },
+        {
+          "lines": [
+            221,
+            304
+          ],
+          "meaning": "写锁内重查、允许的鉴别失败终态化及条件 checkpoint gate"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "可恢复投递 owner 状态机实际存在，但训练/NDU 是否消费 payload 仍由下游决定；不能从 delivery success 推出参数更新。",
+      "limitations": [
+        "不执行认证或错误流程；仅验证既有防御性状态合同。",
+        "当前委托 issuer 必须来自可信 host；本文件不负责所有调用者的注册来源证明。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_recovery.rs",
+      "bytes": 17882,
+      "sha256": "ed82a10b1be86627c5f6a5bbb8a35693f8e5dce77e15d8ee151fa449f96f85d5",
+      "git_blob": "fa4887be1e08ad9ffc7390c50439aaed896db953",
+      "lines": 494,
+      "characters": 17882,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_recovery.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r069",
+        "b35r070",
+        "b35r071",
+        "b35r072"
+      ],
+      "read_ranges": [
+        [
+          1,
+          139
+        ],
+        [
+          140,
+          267
+        ],
+        [
+          268,
+          429
+        ],
+        [
+          430,
+          494
+        ]
+      ],
+      "semantic_summary_zh": "ReplayCheckpoint 是独立外部 witness 与 SQLite replay/tombstone frontier 的两阶段握手。初始化必须精确当前 frontier；本地 mutation stage generation+1 pending；重启时 external=current 返回待写 pending，external=exact pending 且 frontier/generation 匹配才 promote。retire replay epoch 要 opaque Message 退役证明、外部 witness 当前、无 active delivery，并保留永久 tombstone 及下一 pending。",
+      "key_ranges": [
+        {
+          "lines": [
+            36,
+            115
+          ],
+          "meaning": "初始 checkpoint 与只读观察 API"
+        },
+        {
+          "lines": [
+            117,
+            191
+          ],
+          "meaning": "原身份 reconcile/advance 的精确前置"
+        },
+        {
+          "lines": [
+            194,
+            283
+          ],
+          "meaning": "合法退役与原子 tombstone/frontier mutation"
+        },
+        {
+          "lines": [
+            286,
+            494
+          ],
+          "meaning": "pending gate、generation checked_add、序列化及固定校验"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这是 replay 元数据的恢复 checkpoint，不是 encoder/模型参数、optimizer 或 NDU 数值状态快照；外部 witness 持久化由 host 实际消费者完成。",
+      "limitations": [
+        "未进行密码分析、外部 witness/数据库调用或状态漂白。",
+        "仅检查正常恢复事务合同；不声称独立 witness 在所有实际部署已经接通。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_recovery_schema.rs",
+      "bytes": 3230,
+      "sha256": "3d5ee620f2a8bdb46f43027a0a71ff2fff5fc1bbb28afb7166a44a07be78959f",
+      "git_blob": "9ee84afbb992f366b775cc85c6b98bb7f94d1a15",
+      "lines": 84,
+      "characters": 3230,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_recovery_schema.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r073"
+      ],
+      "read_ranges": [
+        [
+          1,
+          84
+        ]
+      ],
+      "semantic_summary_zh": "列出恢复 checkpoint/pending/tombstone/time-floor 四表和 time-floor 三个 trigger 的 required SQL fragments，供 schema binding 验收。generation/digest 使用固定宽 BLOB，time floor singleton/revision/monotonic 与 no-delete 约束显式。",
+      "key_ranges": [
+        {
+          "lines": [
+            5,
+            84
+          ],
+          "meaning": "所需表/trigger 结构绑定"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "数据库恢复 schema 合同；不是模型权重格式或 optimizer 状态。",
+      "limitations": [
+        "未运行 migration/schema validation；required fragments 不等同本次已验证数据库对象存在。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_recovery_tests.rs",
+      "bytes": 8663,
+      "sha256": "1e4a5b0e2c313b7284583fe03faf6a90581f2087955c51742b8a287dbe69f7ee",
+      "git_blob": "c6c5879894576349d40b728658b65397b20584eb",
+      "lines": 268,
+      "characters": 8663,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_recovery_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_ids": [
+        "b35r074",
+        "b35r075"
+      ],
+      "read_ranges": [
+        [
+          1,
+          160
+        ],
+        [
+          161,
+          268
+        ]
+      ],
+      "semantic_summary_zh": "原四项测试覆盖每次 replay mutation 必须精确 external checkpoint ack、旧备份恢复被检测、通过权威 issuer retirement 后保留 tombstone、恢复 schema 不符拒绝。fixture 使用标准签名库提供正常注册/消息；外部 witness 在测试里为受控值。",
+      "key_ranges": [
+        {
+          "lines": [
+            74,
+            111
+          ],
+          "meaning": "pending 必须完成握手才能下一 mutation"
+        },
+        {
+          "lines": [
+            113,
+            158
+          ],
+          "meaning": "原备份恢复与 external witness 不符检查的现有测试"
+        },
+        {
+          "lines": [
+            160,
+            225
+          ],
+          "meaning": "生命周期退役和永久 tombstone"
+        },
+        {
+          "lines": [
+            227,
+            268
+          ],
+          "meaning": "schema 结构前置验证"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "所读四项源测试没有覆盖 external=current 返回 pending、external=exact pending 自动 promote 的两种重启握手分支；这只是本文件回归范围，不等于全仓没有覆盖。"
+      ],
+      "product_chain_zh": "证据 replay checkpoint 的回归，不能充当数值模型 checkpoint 恢复测试。",
+      "limitations": [
+        "未运行备份/restore、测试或任何密码学工作。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_store.rs",
+      "bytes": 5485,
+      "sha256": "305a716eec0abea7b69c4dbcc5ff08d68f876ef9903428641d6baa4039970808",
+      "git_blob": "d5819315f4f61098f0eeec1985f43c15e179bdc2",
+      "lines": 132,
+      "characters": 5485,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_store.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r076",
+        "b35r077"
+      ],
+      "read_ranges": [
+        [
+          1,
+          118
+        ],
+        [
+          119,
+          132
+        ]
+      ],
+      "semantic_summary_zh": "direct admission 与 durable enqueue 共用 advance_replay，receipt 只在 COMMIT 后释放。写锁后取持久时间，host expected route 与既有 authenticate 通过后检查 pending checkpoint、退休 epoch、原 u64 sequence 单调和独立 16384-key 容量；同事务 upsert 并 stage checkpoint。",
+      "key_ranges": [
+        {
+          "lines": [
+            16,
+            59
+          ],
+          "meaning": "有界 direct admission、当前时间和提交后 receipt"
+        },
+        {
+          "lines": [
+            62,
+            127
+          ],
+          "meaning": "共享 replay 所有权、旧序列拒绝及原子 checkpoint stage"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "消息证据准入没有授予 external effect，也不是训练消费或权重 update。",
+      "limitations": [
+        "纯接口维护/功能正确性阅读；没有运行或研究密码学弱点。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_store_tests.rs",
+      "bytes": 4684,
+      "sha256": "7d6d65d451af440ae0efc089d7f2a6266a18552294e333e55f625b624785ffa5",
+      "git_blob": "748f0d9419dff9aadc617376423134f2b4a504c1",
+      "lines": 137,
+      "characters": 4684,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_store_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_ids": [
+        "b35r078"
+      ],
+      "read_ranges": [
+        [
+          1,
+          137
+        ]
+      ],
+      "semantic_summary_zh": "四项现有单元测试覆盖 u64 完整序列跨 reopen、两独立 handle 同序列排他、认证拒绝不消耗序列、容量失败不消耗新 replay key。",
+      "key_ranges": [
+        {
+          "lines": [
+            55,
+            137
+          ],
+          "meaning": "持久 replay 与事务原子性回归源"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "存储准入普通回归，未包含模型或训练。",
+      "limitations": [
+        "仅静态读已有测试；未执行签名测试、SQL/容量流程。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_time.rs",
+      "bytes": 5720,
+      "sha256": "45872143fa6e6ba7f1857290e57e7387b0dab33496a47961741153a493b5a9ab",
+      "git_blob": "b76ae3edd98e102b042f73c31ff2ad8b17c02914",
+      "lines": 162,
+      "characters": 5720,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_time.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r079",
+        "b35r080"
+      ],
+      "read_ranges": [
+        [
+          1,
+          147
+        ],
+        [
+          148,
+          162
+        ]
+      ],
+      "semantic_summary_zh": "Evidence-owned 持久 time floor 取 max(当前时间,既存floor)，只有前进时 checked revision+1/CAS 更新；clock rollback 不使 lease 年轻化。公开名为 time_floor 的 API 会写数据库。内联测试以 100→50→150 验证 clamp 和 revision。",
+      "key_ranges": [
+        {
+          "lines": [
+            18,
+            97
+          ],
+          "meaning": "当前时间的持久 monotonic floor/事务 CAS"
+        },
+        {
+          "lines": [
+            99,
+            162
+          ],
+          "meaning": "内存 schema 和 clamp 功能回归"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "运行恢复时间合同，不是连续时间 NDU 算子或模型状态演化实现。",
+      "limitations": [
+        "静态阅读；未执行 SQLite/时间测试。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/canonical.rs",
+      "bytes": 448,
+      "sha256": "6b7c3c38a35f9c45e73c875caff6f40e43f06d896cd6dd3f1d42c156d7b373d7",
+      "git_blob": "8f82d7f7f24ef2d3d481581aac2b9165cc6d55a1",
+      "lines": 14,
+      "characters": 448,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/canonical.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r081"
+      ],
+      "read_ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "semantic_summary_zh": "Serialize→serde_json::Value→sort_all_objects→JSON bytes，递归对象键规范化，数组顺序保持。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            14
+          ],
+          "meaning": "现有 JSON canonical helper 及测试模块"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "证据稳定字节格式工具，没有模型计算。",
+      "limitations": [
+        "只读已有函数；未进行哈希/密码学性质研究。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/canonical_tests.rs",
+      "bytes": 680,
+      "sha256": "dd921bd2b8818762093d34d21175978e3658abef5cfa974c322ecf659c33d3be",
+      "git_blob": "1496f94eeac4a847f2d117a840b7967bd60199db",
+      "lines": 19,
+      "characters": 680,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/canonical_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_ids": [
+        "b35r082"
+      ],
+      "read_ranges": [
+        [
+          1,
+          19
+        ]
+      ],
+      "semantic_summary_zh": "两种嵌套 object 插入顺序须产生同一固定 JSON 字节，包含数组顺序与换行/引号转义。",
+      "key_ranges": [
+        {
+          "lines": [
+            5,
+            19
+          ],
+          "meaning": "稳定 JSON 兼容性 fixture"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "序列化功能测试，不是科学计算或 cryptanalysis。",
+      "limitations": [
+        "未执行。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-intent-recovery.rs",
+      "bytes": 4758,
+      "sha256": "e6607dfc87d4bf36a26f387810c38e53637f095d33a0379dd3b9156906a334e3",
+      "git_blob": "2574cd28c81cfcb7752974187b4f1b8aa54a7a51",
+      "lines": 115,
+      "characters": 4758,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/src/bin/hepta-supervisor-intent-recovery.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r083"
+      ],
+      "read_ranges": [
+        [
+          1,
+          115
+        ]
+      ],
+      "semantic_summary_zh": "CLI inspect 读取签名 intent；abort 只接受 Prepared/Queued/RecoveryRequired 且 exact inspected digest，写 owner recovery directive，并不直接执行进程终止。diagnose 将显式当前观察参数传给诊断器，recovery_required 以 exit2 表示。参数重复、缺值或非 UTF8 被拒绝。",
+      "key_ranges": [
+        {
+          "lines": [
+            15,
+            74
+          ],
+          "meaning": "三命令与 digest-bound abort directive"
+        },
+        {
+          "lines": [
+            77,
+            115
+          ],
+          "meaning": "当前观察上下文解析，不能当自动观测"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "监督器恢复 CLI 接线；非 encoder/模型 checkpoint loader。",
+      "limitations": [
+        "未执行 CLI 或写 directive；未把用户提供 live flag 当真实进程扫描。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-recovery-diagnose.rs",
+      "bytes": 3244,
+      "sha256": "346622b3d02517a3e098768dd7fcacbfd1176fb4b6b858d6e1cf26d5d67916eb",
+      "git_blob": "2057385fa590b0fbfe07a85cad7a1c24205e478d",
+      "lines": 89,
+      "characters": 3244,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/src/bin/hepta-supervisor-recovery-diagnose.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r084"
+      ],
+      "read_ranges": [
+        [
+          1,
+          89
+        ]
+      ],
+      "semantic_summary_zh": "独立只诊断 CLI 解析 run-root 和可选当前 release/epoch/frontier/live observations，调用 diagnose_recovery 输出 JSON，存在恢复责任时返回2。没有启动、kill、reconcile mutation 或真实性 probe。",
+      "key_ranges": [
+        {
+          "lines": [
+            7,
+            23
+          ],
+          "meaning": "diagnostic 输出与退出状态"
+        },
+        {
+          "lines": [
+            25,
+            89
+          ],
+          "meaning": "有限选项解析、显式上下文"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "证据/运行恢复观察，不是数值权重恢复。",
+      "limitations": [
+        "静态；未执行任何诊断或进程调用。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/daemon_platform_tests.rs",
+      "bytes": 1663,
+      "sha256": "51c6435258e28a761ca647ec64cde553a0915deb45023abee1c64379a5e25fb6",
+      "git_blob": "be2ebddb695b0835a9fbd4711a942ca0c35459f1",
+      "lines": 51,
+      "characters": 1663,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/src/daemon_platform_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_ids": [
+        "b35r085"
+      ],
+      "read_ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "semantic_summary_zh": "两项 unsupported-host 测试要求默认 daemon 与 pinned verifier 入口都在触碰 fleet root 及取消 token 前返回 ErrorKind::Unsupported；verifier 对象不能使不支持平台获得 daemon 能力。",
+      "key_ranges": [
+        {
+          "lines": [
+            13,
+            51
+          ],
+          "meaning": "平台拒绝与无状态副作用的原回归"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "监督器平台 admission 回归，非实际资源可用性或模型执行证明。",
+      "limitations": [
+        "只读；本文件的编译 cfg/目标选择由外部模块决定，未运行。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix_drain_tests.rs",
+      "bytes": 5806,
+      "sha256": "1b61500e174ef8922f2c3def046ae3c0fbbdbe7e5de4360eec0b1f76f1a9998a",
+      "git_blob": "41b4e1b7cddeb548c291fc57805cc7f73989ed4e",
+      "lines": 162,
+      "characters": 5806,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/src/unix_drain_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_ids": [
+        "b35r086",
+        "b35r087"
+      ],
+      "read_ranges": [
+        [
+          1,
+          146
+        ],
+        [
+          147,
+          162
+        ]
+      ],
+      "semantic_summary_zh": "Unix drain 原测试核 missing/closed socket 不能当成功、当前 generation/request/typed Drain snapshot 精确匹配、无running且admission closed才 drained、fenced拒绝、完整回复先关闭仍能读回，以及 typed I/O source 保存 errno。",
+      "key_ranges": [
+        {
+          "lines": [
+            25,
+            78
+          ],
+          "meaning": "合法Unix fixture 与 exact reply"
+        },
+        {
+          "lines": [
+            80,
+            139
+          ],
+          "meaning": "socket/身份/终态普通回归"
+        },
+        {
+          "lines": [
+            142,
+            162
+          ],
+          "meaning": "合成错误 source/errno 保留"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "运行终止观测合同；drained 不是模型训练完成或外部科学任务终态。",
+      "limitations": [
+        "静态阅读现有测试；未创建 socket、启动线程或发送网络消息。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix_tests.rs",
+      "bytes": 14901,
+      "sha256": "d39f406a9a1d3b15de042f204bbec0f177095e7c1be542e9fcb8e2eb1a123874",
+      "git_blob": "766362baec91f72bc6938c09e90c3ddddbd1f4d6",
+      "lines": 410,
+      "characters": 14901,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/src/unix_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_ids": [
+        "b35r088",
+        "b35r089",
+        "b35r090"
+      ],
+      "read_ranges": [
+        [
+          1,
+          144
+        ],
+        [
+          145,
+          280
+        ],
+        [
+          281,
+          410
+        ]
+      ],
+      "semantic_summary_zh": "原 Unix driver 测试覆盖 stdout/stderr 有界收集、每 agent CODEX_SQLITE_HOME 路由隔离、精确 adoption 失败不得 signal 无关 live PID、agent health identity/generation/lifecycle 与 Matrix frame 上限。测试使用自建 child/socket，源中清理 test-owned 子进程。",
+      "key_ranges": [
+        {
+          "lines": [
+            41,
+            101
+          ],
+          "meaning": "shutdown error 分类与有限日志"
+        },
+        {
+          "lines": [
+            103,
+            186
+          ],
+          "meaning": "标准子进程隔离 SQLite home 回归"
+        },
+        {
+          "lines": [
+            188,
+            249
+          ],
+          "meaning": "精确 adoption 被拒绝仍保留无关进程"
+        },
+        {
+          "lines": [
+            251,
+            410
+          ],
+          "meaning": "typed health identity 和 frame 限制"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "运行载体的健康/隔离回归，不能由 fixture ready 推断真实模型权重加载或云端任务可用。",
+      "limitations": [
+        "仅静态，未运行 shell/process/socket/测试，也未修改任何环境变量。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/isolated_execution_handoff_unix.rs",
+      "bytes": 5341,
+      "sha256": "10c0dbd18cfecc4b3bf6d0ece227ec634b5fd2d380089ac2bc010320a52ca5c8",
+      "git_blob": "c7b32044b17c04f7a973a1cab898b62c4ace80a3",
+      "lines": 138,
+      "characters": 5341,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/tests/isolated_execution_handoff_unix.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_ids": [
+        "b35r091",
+        "b35r092"
+      ],
+      "read_ranges": [
+        [
+          1,
+          133
+        ],
+        [
+          134,
+          138
+        ]
+      ],
+      "semantic_summary_zh": "Linux-only integration 源组合真实 Unix driver 子进程 deadline 与合成 WriterHandoffCheckpoint：三 generation 均先观察进程退出再进入下一代；Drained 拒绝旧结果 fence，RoutePublished 接受新结果 fence。KillRequestedAtDeadline 与后续 ProcessState::Exited 分开验证。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            59
+          ],
+          "meaning": "Linux gating 与手工 checkpoint fixture"
+        },
+        {
+          "lines": [
+            62,
+            138
+          ],
+          "meaning": "deadline request、有限终态观测与新旧 result fence"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "进程隔离/typed writer handoff 测试，不是 durable migration 全链或模型 encoder/NDU 验证。",
+      "limitations": [
+        "现有源码只读；没有启动/kill/轮询任何进程或执行测试。",
+        "手工构造 checkpoint 的阶段不算真实持久 recovery 实测。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/sigkill_crash_matrix.rs",
+      "bytes": 2713,
+      "sha256": "a2ca218d00e8f54b503ddadc72a722d08017e5d92345a932fee94f44b3438e83",
+      "git_blob": "40a110c5e292055ea33a0d752ad35f0faba356d9",
+      "lines": 72,
+      "characters": 2713,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/tests/sigkill_crash_matrix.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_ids": [
+        "b35r093"
+      ],
+      "read_ranges": [
+        [
+          1,
+          72
+        ]
+      ],
+      "semantic_summary_zh": "Unix 且 qualification feature 的父测试启动精确 ignored child，等待同步 ready，SIGKILL 后检查实际 supervisor journals 的 process lease/restart pending；child 必须由原父测试显式调用。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            52
+          ],
+          "meaning": "feature gate、有限 readiness wait 和已拥有 child lifecycle"
+        },
+        {
+          "lines": [
+            55,
+            72
+          ],
+          "meaning": "ignored helper 发布/同步原 journals"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "资格/恢复测试源，其测试名 actual 不构成本轮运行证据。",
+      "limitations": [
+        "未执行进程、信号或 fault injection。",
+        "未把 feature-gated 测试视为默认门必然运行。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/ceremony.rs",
+      "bytes": 6170,
+      "sha256": "8b2181e16a1292c07b310db7ab304a5686c13fabb368b50eca8e2ea85d99d075",
+      "git_blob": "cdd5ce0e9b56c7b49f8b5ce053153812808337b3",
+      "lines": 178,
+      "characters": 6170,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-operator-acceptance/src/ceremony.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r094",
+        "b35r095"
+      ],
+      "read_ranges": [
+        [
+          1,
+          156
+        ],
+        [
+          157,
+          178
+        ]
+      ],
+      "semantic_summary_zh": "V1 acceptance 强绑定两个固定历史 qualification/product-audit canonical root，sidecar 必须为既定 store 严格子目录且证据/sidecar disjoint；外部 trust files 路径独立。时间与随机材料使用标准 host/OS API，nonce只验形状。内联测试固定路径边界。",
+      "key_ranges": [
+        {
+          "lines": [
+            14,
+            87
+          ],
+          "meaning": "V1 精确历史路径与信任材料边界"
+        },
+        {
+          "lines": [
+            90,
+            149
+          ],
+          "meaning": "existing/path/time/nonce 和 UTF8 helper"
+        },
+        {
+          "lines": [
+            152,
+            178
+          ],
+          "meaning": "精确路径合同测试"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "明确是冻结历史验收 ceremony，不是当前 main 通用训练或云端 deployment 功能。",
+      "limitations": [
+        "未改既定 root/trust/随机/限额；未执行或进行密码学分析。",
+        "固定历史路径属显式 V1 范围，不能当普通 bug 或通用能力宣称。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/evidence.rs",
+      "bytes": 124,
+      "sha256": "6aed7f7fa1306158595db6f43431490a5ddd6ae69936ea8cc2f0374c1b6a29c0",
+      "git_blob": "09931083b27043016dd57291ae6707e83c0dfa1f",
+      "lines": 2,
+      "characters": 124,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-operator-acceptance/src/evidence.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r096"
+      ],
+      "read_ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "semantic_summary_zh": "仅 re-export qualification_evidence 的 EvidenceBinding/load_evidence。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            2
+          ],
+          "meaning": "内部 facade"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "facade 本身无训练/模型消费。",
+      "limitations": [
+        "全文静态，无执行。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/qualification_evidence.rs",
+      "bytes": 10805,
+      "sha256": "e5ed590959b157b7749ec5baabd657b198b0232c956e997c1de09bc1419e7caf",
+      "git_blob": "1cfd017102ca4111c4715d42254fafe8c01bb5db",
+      "lines": 253,
+      "characters": 10805,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-operator-acceptance/src/qualification_evidence.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r097",
+        "b35r098",
+        "b35r099"
+      ],
+      "read_ranges": [
+        [
+          1,
+          105
+        ],
+        [
+          106,
+          237
+        ],
+        [
+          238,
+          253
+        ]
+      ],
+      "semantic_summary_zh": "load_evidence 要求固定 3110 candidate/2f704 frozen product、固定 manifest sizes/hashes、非 SUPERSEDED、完整 status/identity/product/soak 校验后构造 EvidenceBinding。状态还显式要求 Windows/GitHub/memory/proof/S2/S5 gates 未跑，以及 authority/enforce/operator acceptance/outbound/promotion/qualification authority/retirement 均 false。",
+      "key_ranges": [
+        {
+          "lines": [
+            13,
+            46
+          ],
+          "meaning": "历史 candidate/product/oracle 精确身份"
+        },
+        {
+          "lines": [
+            56,
+            116
+          ],
+          "meaning": "manifest/证据绑定构造"
+        },
+        {
+          "lines": [
+            118,
+            211
+          ],
+          "meaning": "固定 status、候选与 binary 审计，限制声明"
+        },
+        {
+          "lines": [
+            214,
+            253
+          ],
+          "meaning": "newline/重复/字段严格解析"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "冻结历史资格证据装配，不能推出 current main 全仓门、全模态训练或部署已完成。",
+      "limitations": [
+        "未访问实际历史证据目录或执行校验；标准完整性pin只作为既有接口，不做密码分析。",
+        "源码中 true/false 是要求值，不是本轮观察结果。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/qualification_runs.rs",
+      "bytes": 12450,
+      "sha256": "048d923d2773dbb69af5c734df84f9475601f5b26501c78ec4c5d211be21079a",
+      "git_blob": "1e51096da82101d458caf7c898b837eefd56cee7",
+      "lines": 351,
+      "characters": 12450,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-operator-acceptance/src/qualification_runs.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r100",
+        "b35r101",
+        "b35r102"
+      ],
+      "read_ranges": [
+        [
+          1,
+          121
+        ],
+        [
+          122,
+          269
+        ],
+        [
+          270,
+          351
+        ]
+      ],
+      "semantic_summary_zh": "固定历史 soak receipt validator 要求恰三次唯一 run、原300秒以内每run及总duration有界、候选/product固定pins、完整4 semantic样本和238 transport artifacts，report/seal canonical字节与manifest一致，authority flags全部false。typed serde deny_unknown_fields，finite duration与精确schema/runroot字段验证。",
+      "key_ranges": [
+        {
+          "lines": [
+            21,
+            131
+          ],
+          "meaning": "固定三 run header 与manifest/路径/receipt绑定"
+        },
+        {
+          "lines": [
+            134,
+            205
+          ],
+          "meaning": "四语义样本和terminal seal完整匹配"
+        },
+        {
+          "lines": [
+            207,
+            351
+          ],
+          "meaning": "strict receipt schemas及显式无权限标志"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "这里只验证历史资格 receipt 的结构/身份，不执行当前模型或重新推导NDU；soak与当前训练质量/最优性不可混同。",
+      "limitations": [
+        "源级true/计数要求不是本轮实际产物。",
+        "没有运行验收或构造替代回执。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/agent_id.rs",
+      "bytes": 3196,
+      "sha256": "456b322e28ab0ab6f26f7ae5b2fde5d6d8a9a28b9bb467371664e185e2a88650",
+      "git_blob": "98c9426a2cd7da43cd07458b1472b79acda1f474",
+      "lines": 116,
+      "characters": 3196,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-contracts/src/agent_id.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_ids": [
+        "b35r103"
+      ],
+      "read_ranges": [
+        [
+          1,
+          116
+        ]
+      ],
+      "semantic_summary_zh": "AgentId 将字符串收敛为36字节小写UUID、固定hyphen位置、version1..8与RFC variant，Display/FromStr/serde均保持同一typed parse路径。",
+      "key_ranges": [
+        {
+          "lines": [
+            10,
+            74
+          ],
+          "meaning": "稳定filesystem component与wire typed admission"
+        },
+        {
+          "lines": [
+            76,
+            116
+          ],
+          "meaning": "显示/解析/serde复用"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "agent身份合同不等于数值模型/encoder状态。",
+      "limitations": [
+        "普通功能兼容性阅读，无攻击输入执行或密码分析。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/agent_id_tests.rs",
+      "bytes": 1412,
+      "sha256": "687f2c2c3a22f914da5c8c8e0b5f6262b5b3ed388b1226575b3aeb23799b23c4",
+      "git_blob": "55a3b88b39e7bbc555355a2c265d24f47e857cb6",
+      "lines": 49,
+      "characters": 1412,
+      "normal_full_git_fetch": true,
+      "cache_identity_exact": true,
+      "local_exact": true,
+      "local_materialization_pending": false,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-contracts/src/agent_id_tests.rs",
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_ids": [
+        "b35r104"
+      ],
+      "read_ranges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "semantic_summary_zh": "三项测试核 canonical UUID display/parse/serde一致、非规范表示拒绝，以及反序列化必须重新走typed验证。",
+      "key_ranges": [
+        {
+          "lines": [
+            7,
+            49
+          ],
+          "meaning": "正常roundtrip和既有拒绝合同"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "product_chain_zh": "身份类型测试，非模型训练/推理。",
+      "limitations": [
+        "静态未运行。"
+      ],
+      "identity_chunk_id": "380e88",
+      "local_identity_receipt": "LOCAL_SOURCE_RECEPTION.actual.json"
+    }
+  ],
+  "reads": [
+    {
+      "id": "b35r001",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/auth.rs",
+      "git_blob": "706fb6e2835f3c5246945805d0862891ada62a3c",
+      "start_line": 1,
+      "end_line": 137,
+      "range_bytes": 5163,
+      "range_sha256": "d628d5421d4a037e2c8db81f37ae78f3656997b617b09f0a84a797769844ffff",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_001",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r002",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/auth.rs",
+      "git_blob": "706fb6e2835f3c5246945805d0862891ada62a3c",
+      "start_line": 138,
+      "end_line": 275,
+      "range_bytes": 5174,
+      "range_sha256": "6f6e0d6913978cb8a87952dfcb6083b98ace46062f67ee4948d47e55bd33bbc9",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_002",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r003",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/auth.rs",
+      "git_blob": "706fb6e2835f3c5246945805d0862891ada62a3c",
+      "start_line": 276,
+      "end_line": 420,
+      "range_bytes": 5181,
+      "range_sha256": "e437686e552e88e80342db654ab5981ceb86844e3813a1c53c531a5342d0fc97",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_003",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r004",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/auth.rs",
+      "git_blob": "706fb6e2835f3c5246945805d0862891ada62a3c",
+      "start_line": 421,
+      "end_line": 534,
+      "range_bytes": 3629,
+      "range_sha256": "7b37fb3deb685fe4b59ba344fc03f5db5602e9f49dbb38ad5ad37099e57287cf",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_004",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r005",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/auth_refresh.rs",
+      "git_blob": "d15b5673dde21b63d88e3819d63aa79eb9c1fe88",
+      "start_line": 1,
+      "end_line": 83,
+      "range_bytes": 2645,
+      "range_sha256": "e22e4a7d5f63fce5a5e9b568eac491d329686a277ed4ec1444c5ba09700b1dde",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_005",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r006",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/error.rs",
+      "git_blob": "ad67f1ff89462b249df46a29fdc2a82705edc56d",
+      "start_line": 1,
+      "end_line": 52,
+      "range_bytes": 1951,
+      "range_sha256": "70d6151c4bfe1e0628ea206e628d0bda24d7321a29172c81f68baf75d22dfb73",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_006",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r007",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/error_tests.rs",
+      "git_blob": "692be488e4ad0b1bd44b7d1e656bee3a1fa0a519",
+      "start_line": 1,
+      "end_line": 146,
+      "range_bytes": 4539,
+      "range_sha256": "6ef2a94504eccdb27a48730af57f7e5a60ac6c63068500c6f4dd500109cd9fe8",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_007",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r008",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/mantle.rs",
+      "git_blob": "60cc69d4c96f3fc340e1ebe1dd49ca37c81ad38f",
+      "start_line": 1,
+      "end_line": 122,
+      "range_bytes": 3468,
+      "range_sha256": "c1fce07d8e67448db45bcd9a350b1af4c8ef820cc3a35273cb46de44072bd143",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_008",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r009",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/mod.rs",
+      "git_blob": "6740b8b551af7da1edeb479eae26ba7270dd4728",
+      "start_line": 1,
+      "end_line": 144,
+      "range_bytes": 5184,
+      "range_sha256": "5662fb9a40ebed9d7acd0443cb43415805ce4255a313c4e7b4dfcca898616285",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_009",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r010",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/mod.rs",
+      "git_blob": "6740b8b551af7da1edeb479eae26ba7270dd4728",
+      "start_line": 145,
+      "end_line": 281,
+      "range_bytes": 5198,
+      "range_sha256": "167c46b09b81087d3d20dc9d97c1ceae9d020815dbd218728cc153505dc5f7a8",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_010",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r011",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/mod.rs",
+      "git_blob": "6740b8b551af7da1edeb479eae26ba7270dd4728",
+      "start_line": 282,
+      "end_line": 427,
+      "range_bytes": 5185,
+      "range_sha256": "8dc4a73f2cd74eb998d6de01d739a79bfb8014eecb9980115cb6dc2a134e3de4",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_011",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r012",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/mod.rs",
+      "git_blob": "6740b8b551af7da1edeb479eae26ba7270dd4728",
+      "start_line": 428,
+      "end_line": 561,
+      "range_bytes": 5197,
+      "range_sha256": "4b47dd4a9e4f630df34603671926f8d5a4e8647ad2e2239467a0577275f2112d",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_012",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r013",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/mod.rs",
+      "git_blob": "6740b8b551af7da1edeb479eae26ba7270dd4728",
+      "start_line": 562,
+      "end_line": 662,
+      "range_bytes": 3774,
+      "range_sha256": "84bb618a880b4ab1f625fe5bf8dd46d0e18413d5a47f25827671c3e68b514ef0",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_013",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r014",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/runtime_catalog.rs",
+      "git_blob": "3d01b2c6719bbe626848af14fbb563c279ae9d72",
+      "start_line": 1,
+      "end_line": 40,
+      "range_bytes": 1548,
+      "range_sha256": "b5c97c4f2cb0e3461c93cea0c61ac9b1216b676846ecda60c2ab1d143b2f70cf",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_014",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r015",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/runtime_catalog_tests.rs",
+      "git_blob": "81c39899043571d36f265780ce8eebdc49c062bc",
+      "start_line": 1,
+      "end_line": 93,
+      "range_bytes": 2612,
+      "range_sha256": "ce485fa55bd17aabc6f4934764ca385e1ed159881be9982f89ea3a3e3326f048",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_015",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r016",
+      "path": "codex-rs/model-provider/src/amazon_bedrock/runtime_tests.rs",
+      "git_blob": "84f278bed87559cec7ab19dc4ba62755c01a79c6",
+      "start_line": 1,
+      "end_line": 30,
+      "range_bytes": 828,
+      "range_sha256": "0179a221a5104f7e264f8863c23e6141b92f99c0d5828d816dcc0f81c3c2c9a4",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_016",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r017",
+      "path": "codex-rs/model-provider/src/auth.rs",
+      "git_blob": "f4d276465d18bba5db9e0e33c6aacdbb213af3b6",
+      "start_line": 1,
+      "end_line": 163,
+      "range_bytes": 5132,
+      "range_sha256": "40eda6135d218666863fa8d1478f52fe80152715a4f07f4d2fa029b383d6f304",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_017",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r018",
+      "path": "codex-rs/model-provider/src/auth.rs",
+      "git_blob": "f4d276465d18bba5db9e0e33c6aacdbb213af3b6",
+      "start_line": 164,
+      "end_line": 313,
+      "range_bytes": 5164,
+      "range_sha256": "8332ae47101bde722426e0fd00169d6ba061e406e78a83de376e6b7b1aeff29b",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_018",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r019",
+      "path": "codex-rs/model-provider/src/auth.rs",
+      "git_blob": "f4d276465d18bba5db9e0e33c6aacdbb213af3b6",
+      "start_line": 314,
+      "end_line": 442,
+      "range_bytes": 5170,
+      "range_sha256": "2b3b81da1232f7f10726d092e95696de0e735f4c088f51d27fdcde4f776df193",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_019",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r020",
+      "path": "codex-rs/model-provider/src/auth.rs",
+      "git_blob": "f4d276465d18bba5db9e0e33c6aacdbb213af3b6",
+      "start_line": 443,
+      "end_line": 582,
+      "range_bytes": 5190,
+      "range_sha256": "b62fc9d5e4bbf4ba9ea117111bd1e201fc97c45f87b5053dcba748ae02cbff33",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_020",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r021",
+      "path": "codex-rs/model-provider/src/auth.rs",
+      "git_blob": "f4d276465d18bba5db9e0e33c6aacdbb213af3b6",
+      "start_line": 583,
+      "end_line": 727,
+      "range_bytes": 5181,
+      "range_sha256": "c8fa8e529080e474e20824b5b0169d4703d090259b2e0da958e59bcdf1ac2579",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_021",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r022",
+      "path": "codex-rs/model-provider/src/auth.rs",
+      "git_blob": "f4d276465d18bba5db9e0e33c6aacdbb213af3b6",
+      "start_line": 728,
+      "end_line": 854,
+      "range_bytes": 4639,
+      "range_sha256": "f90c60e242002d1100e3b86e61f94e603715b7169f932f68dafbbeda0cf2cafd",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_022",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r023",
+      "path": "codex-rs/model-provider/src/bearer_auth_provider.rs",
+      "git_blob": "a28e069227b920db232a80afb15ad9f11606eb74",
+      "start_line": 1,
+      "end_line": 110,
+      "range_bytes": 3212,
+      "range_sha256": "8db9f8a849d0fee2c6c349af69f2335ef403b65a54a4e216eb9f5ea284aa4949",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_023",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r024",
+      "path": "codex-rs/models-manager/src/cache.rs",
+      "git_blob": "470a9b5b75a4fef3a7a5683b9e089f1b5e4d8ed0",
+      "start_line": 1,
+      "end_line": 136,
+      "range_bytes": 5153,
+      "range_sha256": "e6a9f27a759afde118ffaed92c207603e0ac763dbda94224d19d7bf254e3b819",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_024",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r025",
+      "path": "codex-rs/models-manager/src/cache.rs",
+      "git_blob": "470a9b5b75a4fef3a7a5683b9e089f1b5e4d8ed0",
+      "start_line": 137,
+      "end_line": 235,
+      "range_bytes": 3287,
+      "range_sha256": "588a2884eacb051b2fafc34a2baa9c4596e021c29c51cb17d8e7b099e78ddf31",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_025",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r026",
+      "path": "codex-rs/models-manager/src/collaboration_mode_presets.rs",
+      "git_blob": "72731c52d34a8151cc2825c5029d39ef0833605a",
+      "start_line": 1,
+      "end_line": 59,
+      "range_bytes": 2277,
+      "range_sha256": "cc438ddcc2f2e7a8311a23c977ad1d9aeee5ab79d7d2382fb7c488202db98fa8",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_026",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r027",
+      "path": "codex-rs/models-manager/src/collaboration_mode_presets_tests.rs",
+      "git_blob": "4e21d6d350d35672254f521dfe73f9d4f358479c",
+      "start_line": 1,
+      "end_line": 36,
+      "range_bytes": 1321,
+      "range_sha256": "bc7921892970e49014f4ea68b9540ab7e40f325fa3b5e82c2459a5d27fbce624",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_027",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r028",
+      "path": "codex-rs/models-manager/src/config.rs",
+      "git_blob": "6c32d548a420637dc11416e7884a513f66c8d571",
+      "start_line": 1,
+      "end_line": 13,
+      "range_bytes": 478,
+      "range_sha256": "22028a78ec4b257148e57f4fbd906abaeef0614020cefe0f1fe7a3ae0deaf90e",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_028",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r029",
+      "path": "codex-rs/models-manager/src/lib.rs",
+      "git_blob": "cd7b59a0530b6ead4c3852d0a3217aa7115a4d81",
+      "start_line": 1,
+      "end_line": 26,
+      "range_bytes": 798,
+      "range_sha256": "b31b6e8fdaebedbbf07999b27c02201020e8d876ae293ac05a8fe4bf051244d3",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_029",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r030",
+      "path": "codex-rs/models-manager/src/manager.rs",
+      "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741",
+      "start_line": 1,
+      "end_line": 138,
+      "range_bytes": 5166,
+      "range_sha256": "f5373c08a55b486424f7c9de7248c328dcaa681e3cabf789096a11f6cf1cd8b4",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_030",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r031",
+      "path": "codex-rs/models-manager/src/manager.rs",
+      "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741",
+      "start_line": 139,
+      "end_line": 275,
+      "range_bytes": 5196,
+      "range_sha256": "cab9b9ca2e4ac096b1484676eabff6addb467cca068f9ed50c6d9e84c2d129f4",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_031",
+      "display_complete": false,
+      "complete_display_pending": false,
+      "read_credit": 0,
+      "display_rejected": true,
+      "rejection_reason": "functions.exec output exceeded available model context and was truncated; no complete visible source credit",
+      "replacement_ids": [
+        "b35r105"
+      ],
+      "replaced_by": [
+        "b35r105"
+      ]
+    },
+    {
+      "id": "b35r032",
+      "path": "codex-rs/models-manager/src/manager.rs",
+      "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741",
+      "start_line": 276,
+      "end_line": 430,
+      "range_bytes": 5191,
+      "range_sha256": "64ca669337d180c283c794b499e6375a256c90b35a3120559fb6c5651d6f8594",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_032",
+      "display_complete": false,
+      "complete_display_pending": false,
+      "read_credit": 0,
+      "display_rejected": true,
+      "rejection_reason": "functions.exec output exceeded available model context and was truncated; no complete visible source credit",
+      "replacement_ids": [
+        "b35r106"
+      ],
+      "replaced_by": [
+        "b35r106"
+      ]
+    },
+    {
+      "id": "b35r105",
+      "path": "codex-rs/models-manager/src/manager.rs",
+      "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741",
+      "start_line": 139,
+      "end_line": 275,
+      "range_bytes": 5196,
+      "range_sha256": "cab9b9ca2e4ac096b1484676eabff6addb467cca068f9ed50c6d9e84c2d129f4",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_033",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r106",
+      "path": "codex-rs/models-manager/src/manager.rs",
+      "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741",
+      "start_line": 276,
+      "end_line": 430,
+      "range_bytes": 5191,
+      "range_sha256": "64ca669337d180c283c794b499e6375a256c90b35a3120559fb6c5651d6f8594",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_034",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r033",
+      "path": "codex-rs/models-manager/src/manager.rs",
+      "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741",
+      "start_line": 431,
+      "end_line": 570,
+      "range_bytes": 5179,
+      "range_sha256": "cc22dc1287519e39479d2f493af97dacd706e8ffa8493af93d99fd5ca3de2c50",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_035",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r034",
+      "path": "codex-rs/models-manager/src/manager.rs",
+      "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741",
+      "start_line": 571,
+      "end_line": 676,
+      "range_bytes": 3256,
+      "range_sha256": "0a2fd0cafc65743c8b8c4cde45f92360155e5dd065d416c10f6963168dca28b9",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_036",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r035",
+      "path": "codex-rs/models-manager/src/manager_tests.rs",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b",
+      "start_line": 1,
+      "end_line": 166,
+      "range_bytes": 5186,
+      "range_sha256": "e6f2cbd1b4a3707f5c11bdd2d13cf0f2309c1b8fac59b6318b36a6e3e9ab6356",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_037",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r036",
+      "path": "codex-rs/models-manager/src/manager_tests.rs",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b",
+      "start_line": 167,
+      "end_line": 329,
+      "range_bytes": 5191,
+      "range_sha256": "ca30112679773a442304797029691df30483f165217a87f1e9de0606a2158d3e",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_038",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r037",
+      "path": "codex-rs/models-manager/src/manager_tests.rs",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b",
+      "start_line": 330,
+      "end_line": 489,
+      "range_bytes": 5169,
+      "range_sha256": "a13f88fddec001c939ec8f83a31dc848b4a9d72590d0fe8306e54f79604376af",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_039",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r038",
+      "path": "codex-rs/models-manager/src/manager_tests.rs",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b",
+      "start_line": 490,
+      "end_line": 633,
+      "range_bytes": 5160,
+      "range_sha256": "cc118a0401a491c373258af056d06fb9ec8c1dc8c068d50a1b17b0164669fb35",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_040",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r039",
+      "path": "codex-rs/models-manager/src/manager_tests.rs",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b",
+      "start_line": 634,
+      "end_line": 792,
+      "range_bytes": 5161,
+      "range_sha256": "3a5993d0a758483681bb64f4a94d2996c143e1658981217e732b1911ee90bf7d",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_041",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r040",
+      "path": "codex-rs/models-manager/src/manager_tests.rs",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b",
+      "start_line": 793,
+      "end_line": 938,
+      "range_bytes": 5188,
+      "range_sha256": "05cf943389bfdaa77eac9335d63a4a443f235e2cf58e61b9c5b6d8426123a18c",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_042",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r041",
+      "path": "codex-rs/models-manager/src/manager_tests.rs",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b",
+      "start_line": 939,
+      "end_line": 1088,
+      "range_bytes": 5200,
+      "range_sha256": "5198d4742b5fff6e42e8523f3c8826bda680d4f6147438ce07f48025a3585e91",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_043",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r042",
+      "path": "codex-rs/models-manager/src/manager_tests.rs",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b",
+      "start_line": 1089,
+      "end_line": 1250,
+      "range_bytes": 5167,
+      "range_sha256": "3959c00e81548b54aa2352f0df921b58790b0d5ead655bdc98887a3397fff520",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_044",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r043",
+      "path": "codex-rs/models-manager/src/manager_tests.rs",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b",
+      "start_line": 1251,
+      "end_line": 1405,
+      "range_bytes": 5144,
+      "range_sha256": "a6d005b3c05dda185a478f8547a1d1f33b35737a0251701b9a58daa7b0925bd6",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_045",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r044",
+      "path": "codex-rs/models-manager/src/manager_tests.rs",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b",
+      "start_line": 1406,
+      "end_line": 1504,
+      "range_bytes": 3215,
+      "range_sha256": "c06e8c28bf2b752746ecc8a2ba624754ee6285e59d935fd94f4b07aac8208f52",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_046",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r045",
+      "path": "codex-rs/models-manager/src/model_info.rs",
+      "git_blob": "0f41823b31be299923128b34f35194558622bcd5",
+      "start_line": 1,
+      "end_line": 120,
+      "range_bytes": 5188,
+      "range_sha256": "769e1c541241ec9f3f9f510d9bd65b551741432833729ab1a802d3370bc185ae",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_047",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r046",
+      "path": "codex-rs/models-manager/src/model_info.rs",
+      "git_blob": "0f41823b31be299923128b34f35194558622bcd5",
+      "start_line": 121,
+      "end_line": 223,
+      "range_bytes": 3773,
+      "range_sha256": "4a37b45e4d58e53f7a01e91b12377fd0e44e2e32f2057ad783c5de98fd0cf87a",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_048",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r047",
+      "path": "codex-rs/models-manager/src/model_info_overrides_tests.rs",
+      "git_blob": "c499938ed47c6f146022c63fd79d9a701cc0d668",
+      "start_line": 1,
+      "end_line": 45,
+      "range_bytes": 1443,
+      "range_sha256": "a25fc22b29b53ca2347b8e47f82bb246c55e5dc7e7c1b45923c02e526ec61138",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_049",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r048",
+      "path": "codex-rs/models-manager/src/model_info_tests.rs",
+      "git_blob": "4dd87e605d5dd046637b69431c44aea68c555b45",
+      "start_line": 1,
+      "end_line": 126,
+      "range_bytes": 5199,
+      "range_sha256": "fea0497f2f9eb95d208731f5d1bdce4cffe9f5a33e2675ac5fbf372639b351c8",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_050",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r049",
+      "path": "codex-rs/models-manager/src/model_info_tests.rs",
+      "git_blob": "4dd87e605d5dd046637b69431c44aea68c555b45",
+      "start_line": 127,
+      "end_line": 288,
+      "range_bytes": 5183,
+      "range_sha256": "43349eb6c69a3c82557f91bb470adf648d26b8ad268b69184e657e6bf9183a29",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_051",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r050",
+      "path": "codex-rs/models-manager/src/model_info_tests.rs",
+      "git_blob": "4dd87e605d5dd046637b69431c44aea68c555b45",
+      "start_line": 289,
+      "end_line": 306,
+      "range_bytes": 546,
+      "range_sha256": "c99f2b80f9cbc6956242810f3da279305f968831f03e3aba31b5791b99aec917",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_052",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r051",
+      "path": "codex-rs/models-manager/src/model_presets.rs",
+      "git_blob": "0039b52eaa02ff80f8700a3cd0664d745e001050",
+      "start_line": 1,
+      "end_line": 6,
+      "range_bytes": 383,
+      "range_sha256": "5c633e7bb89320a674c2f14f65ca9e076c34711daeba2a87efc5bab026d88ac3",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_053",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r052",
+      "path": "codex-rs/models-manager/src/test_support.rs",
+      "git_blob": "7397231689175eae5f8ab3bfc1bf1ef201e9ff7d",
+      "start_line": 1,
+      "end_line": 38,
+      "range_bytes": 1357,
+      "range_sha256": "f94d3a9c3add3263d5b7cf6a536886ac414391a819227353be8087a5d60bd4e7",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_054",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r053",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox.rs",
+      "git_blob": "345cfc1f415ce0c0be04142602115dea0bbf9423",
+      "start_line": 1,
+      "end_line": 122,
+      "range_bytes": 5163,
+      "range_sha256": "30d60a52cda0ad2043a26cc70d64aaf718260f10ec8aa8a94b315d355720044d",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_055",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r054",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox.rs",
+      "git_blob": "345cfc1f415ce0c0be04142602115dea0bbf9423",
+      "start_line": 123,
+      "end_line": 264,
+      "range_bytes": 5192,
+      "range_sha256": "16cbb302efdc5ec8d1d4350e4eb9f61d5a0e6a58a85727e5d0e204fcd9460a6a",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_056",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r055",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox.rs",
+      "git_blob": "345cfc1f415ce0c0be04142602115dea0bbf9423",
+      "start_line": 265,
+      "end_line": 297,
+      "range_bytes": 1792,
+      "range_sha256": "069fef7b70e2b720be509ef4d5039dce361dd62570ffa856c97a1f38ce4c2811",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_057",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r056",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_issuer_tests.rs",
+      "git_blob": "95cce0a4068d3193d29f125d2710a8f49b0c8505",
+      "start_line": 1,
+      "end_line": 133,
+      "range_bytes": 4288,
+      "range_sha256": "5d412deca15a9c5e17154e93d677201f7703d008a73a791345f0ceb93139ea4b",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_058",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r057",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_quarantine_tests.rs",
+      "git_blob": "a632ceb85103e789d63bb5073344323b7d9b7a81",
+      "start_line": 1,
+      "end_line": 167,
+      "range_bytes": 5161,
+      "range_sha256": "163cd2ebd5d46bd0e735e94f5be90d485f144b46baff8460c5e7a4c829d66c97",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_059",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r058",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_quarantine_tests.rs",
+      "git_blob": "a632ceb85103e789d63bb5073344323b7d9b7a81",
+      "start_line": 168,
+      "end_line": 284,
+      "range_bytes": 3253,
+      "range_sha256": "849a04146a0d724131a5101afe95af71dbacbdefd033a47032c17d3413bc80fb",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_060",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r059",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_record.rs",
+      "git_blob": "b9edd2c97098fadec77a0767ed9048ebee59b2df",
+      "start_line": 1,
+      "end_line": 144,
+      "range_bytes": 5196,
+      "range_sha256": "98e8e2090a8cdf3dbe563e8397fdcc1e621e544d43eb1c4dea364faf8cb03228",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_061",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r060",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_record.rs",
+      "git_blob": "b9edd2c97098fadec77a0767ed9048ebee59b2df",
+      "start_line": 145,
+      "end_line": 189,
+      "range_bytes": 1984,
+      "range_sha256": "62c8f757a72584a259d4dd04e608287f7507a9f842673a1cd73ecf9cbf9d3a6e",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_062",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r061",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_tests.rs",
+      "git_blob": "43775b96f367e07d31d4dc6e872cb6026ca4cb5d",
+      "start_line": 1,
+      "end_line": 158,
+      "range_bytes": 5181,
+      "range_sha256": "528cfba40d1926e5dede15bef0b8a2201bd7e6b4960e95c5cd0aeec6956dae25",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_063",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r062",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_tests.rs",
+      "git_blob": "43775b96f367e07d31d4dc6e872cb6026ca4cb5d",
+      "start_line": 159,
+      "end_line": 313,
+      "range_bytes": 5186,
+      "range_sha256": "6e1710e9c200ced7c18738a1d6bce1372b7e4b7e9764081572a32bbdc560e51c",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_064",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r063",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_tests.rs",
+      "git_blob": "43775b96f367e07d31d4dc6e872cb6026ca4cb5d",
+      "start_line": 314,
+      "end_line": 453,
+      "range_bytes": 5167,
+      "range_sha256": "bfead290c7083d854c071f687f711e139e776616aa2a3941ee8d24fe66d4354e",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_065",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r064",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_tests.rs",
+      "git_blob": "43775b96f367e07d31d4dc6e872cb6026ca4cb5d",
+      "start_line": 454,
+      "end_line": 602,
+      "range_bytes": 5199,
+      "range_sha256": "f651f38be174cb56480bef4ede73a6f8df8620cb86c6f8152e41e6796db3a677",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_066",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r065",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_tests.rs",
+      "git_blob": "43775b96f367e07d31d4dc6e872cb6026ca4cb5d",
+      "start_line": 603,
+      "end_line": 677,
+      "range_bytes": 2380,
+      "range_sha256": "cc7c603896ddae289d7e3ae44339e1530925e80660e23ed8d7cbc727027742b2",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_067",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r066",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_worker.rs",
+      "git_blob": "22e883123e8808eac29570b6682ae37f3363600f",
+      "start_line": 1,
+      "end_line": 123,
+      "range_bytes": 5129,
+      "range_sha256": "a1f5a3c515e64c02d927113926e8bc46b7940395f3206506ceae4d7e72a7b718",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_068",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r067",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_worker.rs",
+      "git_blob": "22e883123e8808eac29570b6682ae37f3363600f",
+      "start_line": 124,
+      "end_line": 265,
+      "range_bytes": 5195,
+      "range_sha256": "dcb795e3cab2a87556d156901b367ff565dd52d56bcac94c004f29a041ed65e6",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_069",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r068",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_worker.rs",
+      "git_blob": "22e883123e8808eac29570b6682ae37f3363600f",
+      "start_line": 266,
+      "end_line": 304,
+      "range_bytes": 1115,
+      "range_sha256": "d59769de6a8725d898d1d694a307d4a783e6a704d0874a67dc928d056d3ee5da",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_070",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r069",
+      "path": "codex-rs/hepta-evidence/src/authbus_recovery.rs",
+      "git_blob": "fa4887be1e08ad9ffc7390c50439aaed896db953",
+      "start_line": 1,
+      "end_line": 139,
+      "range_bytes": 5195,
+      "range_sha256": "350ef250ecbc0b9423ccea405a0fe60398d6350e081fa8ec2e710b444d0c3d4f",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_071",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r070",
+      "path": "codex-rs/hepta-evidence/src/authbus_recovery.rs",
+      "git_blob": "fa4887be1e08ad9ffc7390c50439aaed896db953",
+      "start_line": 140,
+      "end_line": 267,
+      "range_bytes": 5195,
+      "range_sha256": "9967420d5be3bcfc7459dbc33b4f14472be43bce6646ca75375c5ad692a31c52",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_072",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r071",
+      "path": "codex-rs/hepta-evidence/src/authbus_recovery.rs",
+      "git_blob": "fa4887be1e08ad9ffc7390c50439aaed896db953",
+      "start_line": 268,
+      "end_line": 429,
+      "range_bytes": 5195,
+      "range_sha256": "772f5e3747cd387623cc4a3a09feb426f2be9e45a80b365778653d8bd02a6537",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_073",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r072",
+      "path": "codex-rs/hepta-evidence/src/authbus_recovery.rs",
+      "git_blob": "fa4887be1e08ad9ffc7390c50439aaed896db953",
+      "start_line": 430,
+      "end_line": 494,
+      "range_bytes": 2297,
+      "range_sha256": "e8b19e738dc8e23f0e899f841a33bb28a99f85bcad32aa21cc702dd997f66bbf",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_074",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r073",
+      "path": "codex-rs/hepta-evidence/src/authbus_recovery_schema.rs",
+      "git_blob": "9ee84afbb992f366b775cc85c6b98bb7f94d1a15",
+      "start_line": 1,
+      "end_line": 84,
+      "range_bytes": 3230,
+      "range_sha256": "3d5ee620f2a8bdb46f43027a0a71ff2fff5fc1bbb28afb7166a44a07be78959f",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_075",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r074",
+      "path": "codex-rs/hepta-evidence/src/authbus_recovery_tests.rs",
+      "git_blob": "c6c5879894576349d40b728658b65397b20584eb",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 5148,
+      "range_sha256": "c738f802101acc1af1226ec521b747ccd4608592f9dcde6c23ed2c90df1462c1",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_076",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r075",
+      "path": "codex-rs/hepta-evidence/src/authbus_recovery_tests.rs",
+      "git_blob": "c6c5879894576349d40b728658b65397b20584eb",
+      "start_line": 161,
+      "end_line": 268,
+      "range_bytes": 3515,
+      "range_sha256": "c2bc6cd96c4e2ea64fae3ad371fde599c6a26622d5f7b3c61644e3ac5a36f9b9",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_077",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r076",
+      "path": "codex-rs/hepta-evidence/src/authbus_store.rs",
+      "git_blob": "d5819315f4f61098f0eeec1985f43c15e179bdc2",
+      "start_line": 1,
+      "end_line": 118,
+      "range_bytes": 5184,
+      "range_sha256": "361883fbbc61033b9b1eb1958fa21c0e86690ac3fb608f4ffba7253f802277a0",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_078",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r077",
+      "path": "codex-rs/hepta-evidence/src/authbus_store.rs",
+      "git_blob": "d5819315f4f61098f0eeec1985f43c15e179bdc2",
+      "start_line": 119,
+      "end_line": 132,
+      "range_bytes": 301,
+      "range_sha256": "cfdcf9516f3f3d0f3b11910f02d0648e6df69dcff69043c0f54b9dc82228175e",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_079",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r078",
+      "path": "codex-rs/hepta-evidence/src/authbus_store_tests.rs",
+      "git_blob": "748f0d9419dff9aadc617376423134f2b4a504c1",
+      "start_line": 1,
+      "end_line": 137,
+      "range_bytes": 4684,
+      "range_sha256": "7d6d65d451af440ae0efc089d7f2a6266a18552294e333e55f625b624785ffa5",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_080",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r079",
+      "path": "codex-rs/hepta-evidence/src/authbus_time.rs",
+      "git_blob": "b76ae3edd98e102b042f73c31ff2ad8b17c02914",
+      "start_line": 1,
+      "end_line": 147,
+      "range_bytes": 5170,
+      "range_sha256": "4ae6a54a9d9055080e32fdb92bda9c3a4c34879e97116f0d9673a78f82c9bf5c",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_081",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r080",
+      "path": "codex-rs/hepta-evidence/src/authbus_time.rs",
+      "git_blob": "b76ae3edd98e102b042f73c31ff2ad8b17c02914",
+      "start_line": 148,
+      "end_line": 162,
+      "range_bytes": 550,
+      "range_sha256": "4712e14a0f4b0cf6e4a39f37bb047a4fb52c1c3a1c21e06138d5fd23a82e73b6",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_082",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r081",
+      "path": "codex-rs/hepta-evidence/src/canonical.rs",
+      "git_blob": "8f82d7f7f24ef2d3d481581aac2b9165cc6d55a1",
+      "start_line": 1,
+      "end_line": 14,
+      "range_bytes": 448,
+      "range_sha256": "6b7c3c38a35f9c45e73c875caff6f40e43f06d896cd6dd3f1d42c156d7b373d7",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_083",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r082",
+      "path": "codex-rs/hepta-evidence/src/canonical_tests.rs",
+      "git_blob": "1496f94eeac4a847f2d117a840b7967bd60199db",
+      "start_line": 1,
+      "end_line": 19,
+      "range_bytes": 680,
+      "range_sha256": "dd921bd2b8818762093d34d21175978e3658abef5cfa974c322ecf659c33d3be",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_084",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r083",
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-intent-recovery.rs",
+      "git_blob": "2574cd28c81cfcb7752974187b4f1b8aa54a7a51",
+      "start_line": 1,
+      "end_line": 115,
+      "range_bytes": 4758,
+      "range_sha256": "e6607dfc87d4bf36a26f387810c38e53637f095d33a0379dd3b9156906a334e3",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_085",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r084",
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-recovery-diagnose.rs",
+      "git_blob": "2057385fa590b0fbfe07a85cad7a1c24205e478d",
+      "start_line": 1,
+      "end_line": 89,
+      "range_bytes": 3244,
+      "range_sha256": "346622b3d02517a3e098768dd7fcacbfd1176fb4b6b858d6e1cf26d5d67916eb",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_086",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r085",
+      "path": "codex-rs/hepta-supervisor/src/daemon_platform_tests.rs",
+      "git_blob": "be2ebddb695b0835a9fbd4711a942ca0c35459f1",
+      "start_line": 1,
+      "end_line": 51,
+      "range_bytes": 1663,
+      "range_sha256": "51c6435258e28a761ca647ec64cde553a0915deb45023abee1c64379a5e25fb6",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_087",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r086",
+      "path": "codex-rs/hepta-supervisor/src/unix_drain_tests.rs",
+      "git_blob": "41b4e1b7cddeb548c291fc57805cc7f73989ed4e",
+      "start_line": 1,
+      "end_line": 146,
+      "range_bytes": 5187,
+      "range_sha256": "3772832a4525a92c233b54090cacc73f4f1c4b5c22de9a47293bbe80bd2fea00",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_088",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r087",
+      "path": "codex-rs/hepta-supervisor/src/unix_drain_tests.rs",
+      "git_blob": "41b4e1b7cddeb548c291fc57805cc7f73989ed4e",
+      "start_line": 147,
+      "end_line": 162,
+      "range_bytes": 619,
+      "range_sha256": "f4d86d0fedd8dca9be968a19dacdd0bcdb480fa659e1ea1b711daf3fd0721d2a",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_089",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r088",
+      "path": "codex-rs/hepta-supervisor/src/unix_tests.rs",
+      "git_blob": "766362baec91f72bc6938c09e90c3ddddbd1f4d6",
+      "start_line": 1,
+      "end_line": 144,
+      "range_bytes": 5179,
+      "range_sha256": "2b493cf7b8000ff511458c3879762252ad53f861d77bcefd75225bd9e14ab9d1",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_090",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r089",
+      "path": "codex-rs/hepta-supervisor/src/unix_tests.rs",
+      "git_blob": "766362baec91f72bc6938c09e90c3ddddbd1f4d6",
+      "start_line": 145,
+      "end_line": 280,
+      "range_bytes": 5158,
+      "range_sha256": "24da5585d0847c546329e1c251d121cc4ab910a631804d4df31c216a409d44f2",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_091",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r090",
+      "path": "codex-rs/hepta-supervisor/src/unix_tests.rs",
+      "git_blob": "766362baec91f72bc6938c09e90c3ddddbd1f4d6",
+      "start_line": 281,
+      "end_line": 410,
+      "range_bytes": 4564,
+      "range_sha256": "7f223f61e5a5a7f336594da1f8cfc112655dd14624183bfe92fd7ed1600649ef",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_092",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r091",
+      "path": "codex-rs/hepta-supervisor/tests/isolated_execution_handoff_unix.rs",
+      "git_blob": "c7b32044b17c04f7a973a1cab898b62c4ace80a3",
+      "start_line": 1,
+      "end_line": 133,
+      "range_bytes": 5164,
+      "range_sha256": "722b4e8dcbe1277001c8ff6fba2334929584bdded3d5da72a8007340296bc4f3",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_093",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r092",
+      "path": "codex-rs/hepta-supervisor/tests/isolated_execution_handoff_unix.rs",
+      "git_blob": "c7b32044b17c04f7a973a1cab898b62c4ace80a3",
+      "start_line": 134,
+      "end_line": 138,
+      "range_bytes": 177,
+      "range_sha256": "258703cc19f19f115bd8f6f781456d5d6387f6996d4b27d09d0b021aef5dc82f",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_094",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r093",
+      "path": "codex-rs/hepta-supervisor/tests/sigkill_crash_matrix.rs",
+      "git_blob": "40a110c5e292055ea33a0d752ad35f0faba356d9",
+      "start_line": 1,
+      "end_line": 72,
+      "range_bytes": 2713,
+      "range_sha256": "a2ca218d00e8f54b503ddadc72a722d08017e5d92345a932fee94f44b3438e83",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_095",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r094",
+      "path": "codex-rs/hepta-operator-acceptance/src/ceremony.rs",
+      "git_blob": "cdd5ce0e9b56c7b49f8b5ce053153812808337b3",
+      "start_line": 1,
+      "end_line": 156,
+      "range_bytes": 5175,
+      "range_sha256": "aed1e737094ca34ca782e12d8129476914d6dca55be0c022961a1f46f3e991f0",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_096",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r095",
+      "path": "codex-rs/hepta-operator-acceptance/src/ceremony.rs",
+      "git_blob": "cdd5ce0e9b56c7b49f8b5ce053153812808337b3",
+      "start_line": 157,
+      "end_line": 178,
+      "range_bytes": 995,
+      "range_sha256": "336d111d06c75dd5a586f10b2c2f6972a7d30b639f50d6cdede47b458f6c76f1",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_097",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r096",
+      "path": "codex-rs/hepta-operator-acceptance/src/evidence.rs",
+      "git_blob": "09931083b27043016dd57291ae6707e83c0dfa1f",
+      "start_line": 1,
+      "end_line": 2,
+      "range_bytes": 124,
+      "range_sha256": "6aed7f7fa1306158595db6f43431490a5ddd6ae69936ea8cc2f0374c1b6a29c0",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_098",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r097",
+      "path": "codex-rs/hepta-operator-acceptance/src/qualification_evidence.rs",
+      "git_blob": "1cfd017102ca4111c4715d42254fafe8c01bb5db",
+      "start_line": 1,
+      "end_line": 105,
+      "range_bytes": 5133,
+      "range_sha256": "af725f5da06dfdf9cc63248d14b488bb0d60563ffa357a06faa4e65b5427176b",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_099",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r098",
+      "path": "codex-rs/hepta-operator-acceptance/src/qualification_evidence.rs",
+      "git_blob": "1cfd017102ca4111c4715d42254fafe8c01bb5db",
+      "start_line": 106,
+      "end_line": 237,
+      "range_bytes": 5184,
+      "range_sha256": "983ea0e41017a804c55f0518a5711be4bb407cee2bda6e6a58082e1e0e74b74d",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_100",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r099",
+      "path": "codex-rs/hepta-operator-acceptance/src/qualification_evidence.rs",
+      "git_blob": "1cfd017102ca4111c4715d42254fafe8c01bb5db",
+      "start_line": 238,
+      "end_line": 253,
+      "range_bytes": 488,
+      "range_sha256": "213cba120833d55a71716228ffbaa0f0ad38a714eff1b91fcbee0745fe99aeda",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_101",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r100",
+      "path": "codex-rs/hepta-operator-acceptance/src/qualification_runs.rs",
+      "git_blob": "1e51096da82101d458caf7c898b837eefd56cee7",
+      "start_line": 1,
+      "end_line": 121,
+      "range_bytes": 5127,
+      "range_sha256": "32a54909b23a9341b8d66781dfcfc191c18b51410fa60655f066c5c3ed9cbb1a",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_102",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r101",
+      "path": "codex-rs/hepta-operator-acceptance/src/qualification_runs.rs",
+      "git_blob": "1e51096da82101d458caf7c898b837eefd56cee7",
+      "start_line": 122,
+      "end_line": 269,
+      "range_bytes": 5189,
+      "range_sha256": "18bfe0aad04cf37713533e6652ce58ebd73dd2e688abf654cee4318ca91196f9",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_103",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r102",
+      "path": "codex-rs/hepta-operator-acceptance/src/qualification_runs.rs",
+      "git_blob": "1e51096da82101d458caf7c898b837eefd56cee7",
+      "start_line": 270,
+      "end_line": 351,
+      "range_bytes": 2134,
+      "range_sha256": "e6a4480f967537ad449ebcfb00b625f79636a53ae38b6e8c26ebcc3cfd1398f8",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_104",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r103",
+      "path": "codex-rs/hepta-contracts/src/agent_id.rs",
+      "git_blob": "98c9426a2cd7da43cd07458b1472b79acda1f474",
+      "start_line": 1,
+      "end_line": 116,
+      "range_bytes": 3196,
+      "range_sha256": "456b322e28ab0ab6f26f7ae5b2fde5d6d8a9a28b9bb467371664e185e2a88650",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_105",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    },
+    {
+      "id": "b35r104",
+      "path": "codex-rs/hepta-contracts/src/agent_id_tests.rs",
+      "git_blob": "55a3b88b39e7bbc555355a2c265d24f47e857cb6",
+      "start_line": 1,
+      "end_line": 49,
+      "range_bytes": 1412,
+      "range_sha256": "687f2c2c3a22f914da5c8c8e0b5f6262b5b3ed388b1226575b3aeb23799b23c4",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_106",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1
+    }
+  ],
+  "rejected": [
+    {
+      "id": "b35r031",
+      "path": "codex-rs/models-manager/src/manager.rs",
+      "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741",
+      "start_line": 139,
+      "end_line": 275,
+      "range_bytes": 5196,
+      "range_sha256": "cab9b9ca2e4ac096b1484676eabff6addb467cca068f9ed50c6d9e84c2d129f4",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_031",
+      "display_complete": false,
+      "complete_display_pending": false,
+      "read_credit": 0,
+      "display_rejected": true,
+      "rejection_reason": "functions.exec output exceeded available model context and was truncated; no complete visible source credit",
+      "replacement_ids": [
+        "b35r105"
+      ],
+      "replaced_by": [
+        "b35r105"
+      ]
+    },
+    {
+      "id": "b35r032",
+      "path": "codex-rs/models-manager/src/manager.rs",
+      "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741",
+      "start_line": 276,
+      "end_line": 430,
+      "range_bytes": 5191,
+      "range_sha256": "64ca669337d180c283c794b499e6375a256c90b35a3120559fb6c5651d6f8594",
+      "tool_chunk_id": null,
+      "display_transport": "functions.exec output from cached normal full Git blob, preplanned exact byte/hash range",
+      "cached_display_id": "b35_cached_display_032",
+      "display_complete": false,
+      "complete_display_pending": false,
+      "read_credit": 0,
+      "display_rejected": true,
+      "rejection_reason": "functions.exec output exceeded available model context and was truncated; no complete visible source credit",
+      "replacement_ids": [
+        "b35r106"
+      ],
+      "replaced_by": [
+        "b35r106"
+      ]
+    }
+  ],
+  "source_execution": false,
+  "tests_execution": false,
+  "context_full_file_credit": 0,
+  "cache_display_contract": "Normal full Git source data, exact planned UTF8 range bytes/SHA, displayed by functions.exec. cached_display_id is not a local exec chunk. Truncated displays stay zero until explicit full replacements."
+}

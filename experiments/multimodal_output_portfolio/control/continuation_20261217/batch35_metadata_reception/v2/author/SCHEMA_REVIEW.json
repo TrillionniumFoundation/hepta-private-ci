@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.batch35.v2.static-schema-review.v1",
+  "kind": "Readonly field-shape review and ordinary source reasoning; not receiver execution",
+  "failed_source": {
+    "bytes": 49135,
+    "sha256": "7c7093f4314f9da6312fe1fbc2201faa362284f0892d24be6d911635a9591353",
+    "git_blob": "d0c041a260884f53661daf8fc60821f23022f30e"
+  },
+  "fixed_source": {
+    "bytes": 49484,
+    "sha256": "6adaa9ec16421b01780ef044c970461c387281a85c70b0991f347edb4b591191",
+    "git_blob": "a31adff14f401e5454782ad7bb2c7adf2e22ffff"
+  },
+  "failure_receipt": {
+    "bytes": 3050,
+    "sha256": "80bddfadecae34afdf2b989f297b412f3f4c51283d07567a41b9287073c9394b",
+    "git_blob": "3264f514a6609d0ccb8022a561b9e485b14abf59"
+  },
+  "failure_detail": {
+    "bytes": 37585,
+    "sha256": "afc11af196785ea8904eac928ac4aab54e967f26f940b489f185d456be3241d0",
+    "git_blob": "73fdfffb33621318e0ad95bd825365819c1227b5"
+  },
+  "transfer_original": {
+    "bytes": 37262,
+    "sha256": "0a1054db8336f305dbba3fbe3218c3f1d731403e2b0bdc6b86d07f33d1561517",
+    "git_blob": "bcb40c5e46e6526562b2674a44fc6eef60caafa9"
+  },
+  "observed_new_rows": 50,
+  "observed_new_row_key_shapes": [
+    "bytes|dd25_git_blob|dd25_same_blob_by_four_path_transition|fixed_git_blob|git_blob|normal_fixed_tree_identity|path"
+  ],
+  "first_complete_new_row": {
+    "path": "codex-rs/model-provider/src/amazon_bedrock/auth.rs",
+    "git_blob": "706fb6e2835f3c5246945805d0862891ada62a3c",
+    "bytes": 19147,
+    "fixed_git_blob": "706fb6e2835f3c5246945805d0862891ada62a3c",
+    "dd25_git_blob": "706fb6e2835f3c5246945805d0862891ada62a3c",
+    "normal_fixed_tree_identity": true,
+    "dd25_same_blob_by_four_path_transition": true
+  },
+  "observed_pending_rows": 100,
+  "observed_pending_key_shapes": [
+    "bytes|git_blob|path"
+  ],
+  "repair": "Only the new_paths comparison changes from3fields to all7exact original fields. Before comparison, the source explicitly checks row bytes/blob equal the full fixed tree leaf and the same DD25 leaf under the already-verified four-leaf tree transition. Changed paths remain excluded. No original metadata is projected or rewritten.",
+  "unchanged_after_failure_review": [
+    {
+      "old_lines": [
+        204,
+        205
+      ],
+      "subject": "complete DD25 union and original transfer scope",
+      "observation": "ddCandidate retains prior complete objects; transfer false flags exist under original names."
+    },
+    {
+      "old_lines": [
+        206,
+        209
+      ],
+      "subject": "NEXT_SCOPE_PLAN.json",
+      "pin": {
+        "bytes": 9630,
+        "sha256": "cd242a8c98a1ae4c9469721996412f9509f0cfb9577264749580f0948cc8b9c9",
+        "git_blob": "db32058b3a546beb145c2d307ee4bd079366d818"
+      },
+      "observation": "50 path/git_blob/bytes rows,418691B, fixed source/tree,source_semantics_unread:true,execution_forbidden:true; no schema mismatch seen."
+    },
+    {
+      "old_lines": [
+        210,
+        211
+      ],
+      "subject": "DEL15direct+3nested aliases",
+      "observation": "All18 have file plus bytes/sha256/git_blob pointing to original payloads; no missing alias fields seen."
+    },
+    {
+      "old_lines": [
+        212,
+        216
+      ],
+      "subject": "VERIFICATION_INPUTS.json",
+      "pin": {
+        "bytes": 7867,
+        "sha256": "3d28eb9b016c2a21b2b2c22ee2a6243f960e430776561bfcb14141fb3d86b812",
+        "git_blob": "7f03a98de857059c22c471c4d1cc5ca893266125"
+      },
+      "observation": "28 files with file/bytes/SHA/Git. Four external original pin objects also include descriptive metadata; source intentionally compares their three pin fields. sources/context_sources locations match."
+    },
+    {
+      "old_lines": [
+        217,
+        226
+      ],
+      "subject": "original author metadata and launch/readback",
+      "pins": [
+        {
+          "bytes": 890,
+          "sha256": "a0ba8f8d89192356998a18c66a9aadb9a34f50ecea1c7d67b73b831d222ee1da",
+          "git_blob": "031c44a80afbe7829b3c04a2425b5c97facea6b5"
+        },
+        {
+          "bytes": 2781,
+          "sha256": "99d1058d96619726c92075920ba6446d61ac352b407858d573221f46a79700f9",
+          "git_blob": "9d21b58a824eab84814d267c9418edd2a0351d26"
+        }
+      ],
+      "observation": "Actual890B author JSON has8453checks and expected scope fields. Launch output is JSON text; actual_readback.output parses to content/bytes/sha256/git_blob. Full original content and pins retained. No new source-format substitution."
+    },
+    {
+      "old_lines": [
+        227,
+        234
+      ],
+      "subject": "LOCAL_DELIVERY_MATERIALIZATION.actual.json",
+      "pin": {
+        "bytes": 15021,
+        "sha256": "a313f1fad7f399df2b78fc9e0a1a30b56045fbe797affadf502d4cc6f564c091",
+        "git_blob": "6756ff06a77d862055e5205e3aafd399c324345d"
+      },
+      "observation": "34 full-absolute-path receipts consist of32originalpayloads+2contexts. Action=exclusive_created, declared3207717B/session11145/terminalfdece9. Source expects these field names; historical local delivery is not current local existence."
+    },
+    {
+      "old_lines": [
+        235,
+        238
+      ],
+      "subject": "PRE_FREEZE_REFINEMENT.actual.json and complete closure",
+      "pin": {
+        "bytes": 1372,
+        "sha256": "1895775ea3323ea97ea5a50f5deaea0dd2d6fefe79f1eae61a1151fe5ef192f8",
+        "git_blob": "6c1367782b71eb4ded9e7f5ed0261507e88ec9f0"
+      },
+      "observation": "old_next_menu frozen/delivered false,new50/418691,scope unchanged fields present. Exact97 input plan stays unchanged; original v1 had97 original pin computations before failure."
+    },
+    {
+      "old_lines": [
+        239,
+        337
+      ],
+      "subject": "postimages and publication",
+      "observation": "No schema-dependent source edit. All97fresh postimages and separate failure publication remain mandatory. Static source relation proves unchanged suffix; original v1 had0postimage checks, so no prior success claimed."
+    }
+  ],
+  "source_diff": {
+    "bytes": 1619,
+    "sha256": "98c6886c086043b2f0bb43a0f755bc349d4c98ed1b961010ea8f24a4f3d29e17",
+    "git_blob": "097c7907d59cd7f1c2093a82fc6987f5cc241c2f"
+  },
+  "diff_stats": {
+    "old_lines": 337,
+    "new_lines": 342,
+    "hunks": 1,
+    "added": 6,
+    "deleted": 1
+  },
+  "old_schema_version_kept": "Format schemas stay v1; actual new execution_attempt_id/key are v2. Source/input pins distinguish the repair. No old job/receiver replay.",
+  "B36_pending_template": "Retained unchanged. Its exact predecessor source/input/attempt guard must be rebound to the actual successful v2 after ROOT formal acceptance; no1743/1745promotion now.",
+  "candidate_receiver_calls": 0,
+  "AST_import_compile_calls": 0,
+  "project_H_science_ref_calls": 0,
+  "no_guarantee_of_future_runtime_success": true,
+  "preparation_history": [
+    {
+      "kind": "static_text_anchor_error",
+      "reason": "Literal source repair anchor expected three spaces; observed original indentation inspected next.",
+      "candidate_executed": false,
+      "artifact_written": false
+    }
+  ]
+}

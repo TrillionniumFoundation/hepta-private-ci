@@ -1,0 +1,61 @@
+{
+  "schema": "hepta-batch35-context-input-v1",
+  "sources": [
+    {
+      "path": "codex-rs/model-provider/src/provider.rs",
+      "bytes": 46972,
+      "sha256": "6b9d1e85cc9edb312ca5c79ce322b0ada25c9da934da63b49978a27c8bd480f1",
+      "git_blob": "571cee4dce8693c56e29ce1c3fe3c147f3788f91",
+      "file": "context_sources/codex-rs/model-provider/src/provider.rs",
+      "normal_full_git_fetch": true,
+      "full_file_coverage_credit": 0,
+      "prior_full_read_credit": "B34 frozen candidate full read",
+      "complete_context_reread": false,
+      "previous_full_file_read": true
+    },
+    {
+      "path": "codex-rs/models-manager/src/cache.rs",
+      "bytes": 8440,
+      "sha256": "3ab76cc985da36c18cf16e298cb1632dcbb2b364ef31cd1b80ef10fbd5348c2c",
+      "git_blob": "470a9b5b75a4fef3a7a5683b9e089f1b5e4d8ed0",
+      "file": "context_sources/codex-rs/models-manager/src/cache.rs",
+      "normal_full_git_fetch": true,
+      "full_file_coverage_credit": 0,
+      "prior_full_read_credit": "B35 same scope full read",
+      "complete_context_reread": false,
+      "previous_full_file_read": true
+    }
+  ],
+  "reads": [
+    {
+      "id": "b35c001",
+      "path": "codex-rs/model-provider/src/provider.rs",
+      "git_blob": "571cee4dce8693c56e29ce1c3fe3c147f3788f91",
+      "start_line": 450,
+      "end_line": 575,
+      "range_bytes": 4272,
+      "range_sha256": "226dafccea478ffe9d62eef13a47590730f30b30afab12c791a1a4551329c35c",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1,
+      "new_path_credit": 0,
+      "display_transport": "functions.exec cached normal full Git blob"
+    },
+    {
+      "id": "b35c002",
+      "path": "codex-rs/models-manager/src/cache.rs",
+      "git_blob": "470a9b5b75a4fef3a7a5683b9e089f1b5e4d8ed0",
+      "start_line": 1,
+      "end_line": 180,
+      "range_bytes": 6598,
+      "range_sha256": "ae51a2221cfa04734961ce77b999235701e49d1c2708be4e1e548052a43e2380",
+      "display_complete": true,
+      "complete_display_pending": false,
+      "read_credit": 1,
+      "new_path_credit": 0,
+      "display_transport": "functions.exec cached normal full Git blob"
+    }
+  ],
+  "new_full_file_credit": 0,
+  "scope": "Two limited displays; provider.rs was previously read in frozen B34 and cache.rs is already a B35 source. These repeats add no coverage."
+}

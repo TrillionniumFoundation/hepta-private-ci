@@ -1,0 +1,40 @@
+--- a/RUN.js
++++ b/RUN.js
+@@ -1,15 +1,15 @@
+ /* ROOT-only functions.exec body. Static preparation; author has not executed it.
+- * New B35 metadata receiver, not a replay of B34 or author Python.
++ * B35 v2 metadata receiver; separate attempt after preserved v1 schema failure.
+  */
+-const REPO="TrillionniumFoundation/hepta-private-ci",KEY="b35-git-js-independent-reception-v1";
+-if(load(KEY+":state")!==undefined)throw Error("Existing B35 attempt: reconcile retained state; do not replay");
++const REPO="TrillionniumFoundation/hepta-private-ci",KEY="b35-git-js-independent-reception-v2";
++if(load(KEY+":state")!==undefined)throw Error("Existing B35 v2 attempt: reconcile retained state; do not replay");
+ store(KEY+":state",{phase:"control-admission",receiver_calls:0});
+ async function get(sha){
+  const r=await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:REPO,blob_sha:sha});
+  if(r.isError===true||typeof r.structuredContent?.content!=="string")throw Error("Complete normal Git text required "+sha);
+  return r.structuredContent.content;
+ }
+-const inputText=await get("9e7d5eaf22591c0424d63a213e0269cd250688cd");
++const inputText=await get("077245dc7a28cc8cc2ffec85fee9d33aa6214bcc");
+ const helper=await get("1fbd35d69d8e24fd9fa5d09de2212a68bf77990a");
+ const H=new Function(helper+"\nreturn {pinText};")();
+ function checkPin(text,pin){
+@@ -17,7 +17,7 @@
+  for(const k of ["bytes","sha256","git_blob"])if(p[k]!==pin[k])throw Error("Complete body pin mismatch "+k);
+  return p;
+ }
+-checkPin(inputText,{bytes:9921,sha256:"ab5d0a929fbd5f83b5a68056b89120152ecb6ec59b8f220536140b5f7f1c5986",git_blob:"9e7d5eaf22591c0424d63a213e0269cd250688cd"});
++checkPin(inputText,{"bytes":11320,"sha256":"186937d9e0437ffd4e5c5a7d38acebe1e0053f3a9bfa8d15000688bb073ea026","git_blob":"077245dc7a28cc8cc2ffec85fee9d33aa6214bcc"});
+ const control=JSON.parse(inputText);
+ checkPin(helper,control.hash_helper);
+ const controls=await Promise.allSettled([get(control.adapter_source.git_blob),get(control.dependency_plan.git_blob)]);
+@@ -107,7 +107,7 @@
+  process_or_H_job:false,original_author_Python_not_replayed:true,prior_formally_accepted:control.prior_formally_accepted,
+  transport_statistics:stats,independent_full_original_and_postimage_hashes_required_in_core:true};
+ const attemptPin=await save("ROOT_ATTEMPT.json",JSON.stringify(attempt,null,2)+"\n");
+-const pack={schema:"hepta.batch35.git-js-transport.v1",input_text:inputText,input_sha256:"ab5d0a929fbd5f83b5a68056b89120152ecb6ec59b8f220536140b5f7f1c5986",
++const pack={schema:"hepta.batch35.git-js-transport.v1",input_text:inputText,input_sha256:"186937d9e0437ffd4e5c5a7d38acebe1e0053f3a9bfa8d15000688bb073ea026",
+  adapter_source_text:source,hash_helper_text:helper,dependency_plan_text:planText,files,transport_statistics:stats};
+ store(KEY+":state",{phase:"receiver_entered",receiver_calls:1,attempt:attemptPin});
+ const result=new Function("pack",helper+"\n"+source+"\nreturn receiveMetadata(pack);")(pack);

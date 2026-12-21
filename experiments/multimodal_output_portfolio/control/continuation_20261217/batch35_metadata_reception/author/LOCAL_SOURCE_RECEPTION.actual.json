@@ -1,0 +1,407 @@
+{
+  "schema": "hepta-batch35-local-source-reception-v1",
+  "status": "normal_metadata_only_terminal_exit0",
+  "observer": "/root/promise_finalize_v3",
+  "root_acceptance": false,
+  "source_execution": false,
+  "tests_execution": false,
+  "original_session49905": {
+    "status": "readback_error",
+    "error": "write_stdin failed: Unknown process id 49905",
+    "session_id": 49905,
+    "command_resubmitted": false
+  },
+  "original_session_terminal_proven": false,
+  "metadata_transport_preparation": {
+    "launch": {
+      "chunk_id": "7a90ba",
+      "wall_time_seconds": 1.00104916,
+      "session_id": 7826,
+      "original_token_count": 16,
+      "output": "{\"ready\": true, \"expected_files\": 87, \"metadata_only\": true}\r\n"
+    },
+    "explicit_close_before_payload": {
+      "chunk_id": "3be209",
+      "wall_time_seconds": 0.032633006,
+      "exit_code": 1,
+      "original_token_count": 34,
+      "output": "{\"finish\":true}\r\nTraceback (most recent call last):\r\n  File \"<string>\", line 12, in <module>\r\nRuntimeError: incomplete fixed file menu\r\n"
+    },
+    "files_written": 0,
+    "reason": "PTY line handling required raw mode before sending fixed file bytes; first receiver was explicitly closed without any payload and returned known incomplete-menu exit1."
+  },
+  "successful_receiver": {
+    "launch": {
+      "chunk_id": "c13ece",
+      "wall_time_seconds": 1.000987899,
+      "session_id": 21622,
+      "original_token_count": 16,
+      "output": "{\"ready\": true, \"expected_files\": 87, \"metadata_only\": true}\n"
+    },
+    "terminal": {
+      "chunk_id": "380e88",
+      "wall_time_seconds": 0.039737197,
+      "exit_code": 0,
+      "original_token_count": 20,
+      "output": "{\"complete\": true, \"files\": 87, \"bytes\": 3729074, \"project_execution\": false}\n"
+    },
+    "fixed_file_count": 87,
+    "total_bytes": 3729074,
+    "actions": "exclusive create or byte-identical existing; differing prior bytes would stop"
+  },
+  "b35_sources": [
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/auth.rs",
+      "action": "exclusive_created",
+      "bytes": 19147,
+      "sha256": "831e3a24ede94631325a55b1a17c10aa6bc75c05694e91067f24478a5c7684dc",
+      "git_blob": "706fb6e2835f3c5246945805d0862891ada62a3c"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/auth_refresh.rs",
+      "action": "exclusive_created",
+      "bytes": 2645,
+      "sha256": "e22e4a7d5f63fce5a5e9b568eac491d329686a277ed4ec1444c5ba09700b1dde",
+      "git_blob": "d15b5673dde21b63d88e3819d63aa79eb9c1fe88"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/error.rs",
+      "action": "exclusive_created",
+      "bytes": 1951,
+      "sha256": "70d6151c4bfe1e0628ea206e628d0bda24d7321a29172c81f68baf75d22dfb73",
+      "git_blob": "ad67f1ff89462b249df46a29fdc2a82705edc56d"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/error_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 4539,
+      "sha256": "6ef2a94504eccdb27a48730af57f7e5a60ac6c63068500c6f4dd500109cd9fe8",
+      "git_blob": "692be488e4ad0b1bd44b7d1e656bee3a1fa0a519"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/mantle.rs",
+      "action": "exclusive_created",
+      "bytes": 3468,
+      "sha256": "c1fce07d8e67448db45bcd9a350b1af4c8ef820cc3a35273cb46de44072bd143",
+      "git_blob": "60cc69d4c96f3fc340e1ebe1dd49ca37c81ad38f"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/mod.rs",
+      "action": "exclusive_created",
+      "bytes": 24538,
+      "sha256": "a74cf0c7af47e50745190ae2021df1e56e3d874ae5a651fb9cec9111708c0050",
+      "git_blob": "6740b8b551af7da1edeb479eae26ba7270dd4728"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/runtime_catalog.rs",
+      "action": "exclusive_created",
+      "bytes": 1548,
+      "sha256": "b5c97c4f2cb0e3461c93cea0c61ac9b1216b676846ecda60c2ab1d143b2f70cf",
+      "git_blob": "3d01b2c6719bbe626848af14fbb563c279ae9d72"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/runtime_catalog_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 2612,
+      "sha256": "ce485fa55bd17aabc6f4934764ca385e1ed159881be9982f89ea3a3e3326f048",
+      "git_blob": "81c39899043571d36f265780ce8eebdc49c062bc"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/amazon_bedrock/runtime_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 828,
+      "sha256": "0179a221a5104f7e264f8863c23e6141b92f99c0d5828d816dcc0f81c3c2c9a4",
+      "git_blob": "84f278bed87559cec7ab19dc4ba62755c01a79c6"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/auth.rs",
+      "action": "exclusive_created",
+      "bytes": 30476,
+      "sha256": "1c1042b33df733ffb583d19bd3102c8511ab37b9e5e8cd91a673103321f249d8",
+      "git_blob": "f4d276465d18bba5db9e0e33c6aacdbb213af3b6"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/model-provider/src/bearer_auth_provider.rs",
+      "action": "exclusive_created",
+      "bytes": 3212,
+      "sha256": "8db9f8a849d0fee2c6c349af69f2335ef403b65a54a4e216eb9f5ea284aa4949",
+      "git_blob": "a28e069227b920db232a80afb15ad9f11606eb74"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/cache.rs",
+      "action": "exclusive_created",
+      "bytes": 8440,
+      "sha256": "3ab76cc985da36c18cf16e298cb1632dcbb2b364ef31cd1b80ef10fbd5348c2c",
+      "git_blob": "470a9b5b75a4fef3a7a5683b9e089f1b5e4d8ed0"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/collaboration_mode_presets.rs",
+      "action": "exclusive_created",
+      "bytes": 2277,
+      "sha256": "cc438ddcc2f2e7a8311a23c977ad1d9aeee5ab79d7d2382fb7c488202db98fa8",
+      "git_blob": "72731c52d34a8151cc2825c5029d39ef0833605a"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/collaboration_mode_presets_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 1321,
+      "sha256": "bc7921892970e49014f4ea68b9540ab7e40f325fa3b5e82c2459a5d27fbce624",
+      "git_blob": "4e21d6d350d35672254f521dfe73f9d4f358479c"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/config.rs",
+      "action": "exclusive_created",
+      "bytes": 478,
+      "sha256": "22028a78ec4b257148e57f4fbd906abaeef0614020cefe0f1fe7a3ae0deaf90e",
+      "git_blob": "6c32d548a420637dc11416e7884a513f66c8d571"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/lib.rs",
+      "action": "exclusive_created",
+      "bytes": 798,
+      "sha256": "b31b6e8fdaebedbbf07999b27c02201020e8d876ae293ac05a8fe4bf051244d3",
+      "git_blob": "cd7b59a0530b6ead4c3852d0a3217aa7115a4d81"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/manager.rs",
+      "action": "exclusive_created",
+      "bytes": 23988,
+      "sha256": "2817cb8402e12fc757106857ba6bf0cfdb1ea4b3d91fdf6c56f12c78cd9c48e9",
+      "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/manager_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 49781,
+      "sha256": "05713e18068ec138faad0c86bf0e3157978e4023c8123cc4db8995186bf486f5",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/model_info.rs",
+      "action": "exclusive_created",
+      "bytes": 8961,
+      "sha256": "28a38e487610a7a6710f5ebd4293f99cd2fba22abbc4ee6dc0cc07a42eb89021",
+      "git_blob": "0f41823b31be299923128b34f35194558622bcd5"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/model_info_overrides_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 1443,
+      "sha256": "a25fc22b29b53ca2347b8e47f82bb246c55e5dc7e7c1b45923c02e526ec61138",
+      "git_blob": "c499938ed47c6f146022c63fd79d9a701cc0d668"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/model_info_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 10928,
+      "sha256": "2b0bc771631e424b8921e869893d3eff47c2624785116634ea95b1b09a72b13d",
+      "git_blob": "4dd87e605d5dd046637b69431c44aea68c555b45"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/model_presets.rs",
+      "action": "exclusive_created",
+      "bytes": 383,
+      "sha256": "5c633e7bb89320a674c2f14f65ca9e076c34711daeba2a87efc5bab026d88ac3",
+      "git_blob": "0039b52eaa02ff80f8700a3cd0664d745e001050"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/models-manager/src/test_support.rs",
+      "action": "exclusive_created",
+      "bytes": 1357,
+      "sha256": "f94d3a9c3add3263d5b7cf6a536886ac414391a819227353be8087a5d60bd4e7",
+      "git_blob": "7397231689175eae5f8ab3bfc1bf1ef201e9ff7d"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_outbox.rs",
+      "action": "exclusive_created",
+      "bytes": 12147,
+      "sha256": "a4d52f894c212f9a2bf4ac01365d7ebbac8620cc2ea9e765e617d836062cf8e7",
+      "git_blob": "345cfc1f415ce0c0be04142602115dea0bbf9423"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_outbox_issuer_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 4288,
+      "sha256": "5d412deca15a9c5e17154e93d677201f7703d008a73a791345f0ceb93139ea4b",
+      "git_blob": "95cce0a4068d3193d29f125d2710a8f49b0c8505"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_outbox_quarantine_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 8414,
+      "sha256": "2532824d0ec138b5b9832aa6fbcef791da48caddfed2fff4e493b37d95305728",
+      "git_blob": "a632ceb85103e789d63bb5073344323b7d9b7a81"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_outbox_record.rs",
+      "action": "exclusive_created",
+      "bytes": 7180,
+      "sha256": "440560a3be2d7b5265ae1be3f4eabafbc6389979131b61205aea74b88571cbb0",
+      "git_blob": "b9edd2c97098fadec77a0767ed9048ebee59b2df"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_outbox_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 23113,
+      "sha256": "9044eb09e30db0cacda32304b6900ea6d224d6d0526cf6e590b2d143540624ca",
+      "git_blob": "43775b96f367e07d31d4dc6e872cb6026ca4cb5d"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_outbox_worker.rs",
+      "action": "exclusive_created",
+      "bytes": 11439,
+      "sha256": "f67f282424629ee5fbcd1c476ea3ada442fafe40b816eaa0a551f61a2c738f73",
+      "git_blob": "22e883123e8808eac29570b6682ae37f3363600f"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_recovery.rs",
+      "action": "exclusive_created",
+      "bytes": 17882,
+      "sha256": "ed82a10b1be86627c5f6a5bbb8a35693f8e5dce77e15d8ee151fa449f96f85d5",
+      "git_blob": "fa4887be1e08ad9ffc7390c50439aaed896db953"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_recovery_schema.rs",
+      "action": "exclusive_created",
+      "bytes": 3230,
+      "sha256": "3d5ee620f2a8bdb46f43027a0a71ff2fff5fc1bbb28afb7166a44a07be78959f",
+      "git_blob": "9ee84afbb992f366b775cc85c6b98bb7f94d1a15"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_recovery_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 8663,
+      "sha256": "1e4a5b0e2c313b7284583fe03faf6a90581f2087955c51742b8a287dbe69f7ee",
+      "git_blob": "c6c5879894576349d40b728658b65397b20584eb"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_store.rs",
+      "action": "exclusive_created",
+      "bytes": 5485,
+      "sha256": "305a716eec0abea7b69c4dbcc5ff08d68f876ef9903428641d6baa4039970808",
+      "git_blob": "d5819315f4f61098f0eeec1985f43c15e179bdc2"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_store_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 4684,
+      "sha256": "7d6d65d451af440ae0efc089d7f2a6266a18552294e333e55f625b624785ffa5",
+      "git_blob": "748f0d9419dff9aadc617376423134f2b4a504c1"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/authbus_time.rs",
+      "action": "exclusive_created",
+      "bytes": 5720,
+      "sha256": "45872143fa6e6ba7f1857290e57e7387b0dab33496a47961741153a493b5a9ab",
+      "git_blob": "b76ae3edd98e102b042f73c31ff2ad8b17c02914"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/canonical.rs",
+      "action": "exclusive_created",
+      "bytes": 448,
+      "sha256": "6b7c3c38a35f9c45e73c875caff6f40e43f06d896cd6dd3f1d42c156d7b373d7",
+      "git_blob": "8f82d7f7f24ef2d3d481581aac2b9165cc6d55a1"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-evidence/src/canonical_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 680,
+      "sha256": "dd921bd2b8818762093d34d21175978e3658abef5cfa974c322ecf659c33d3be",
+      "git_blob": "1496f94eeac4a847f2d117a840b7967bd60199db"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/src/bin/hepta-supervisor-intent-recovery.rs",
+      "action": "exclusive_created",
+      "bytes": 4758,
+      "sha256": "e6607dfc87d4bf36a26f387810c38e53637f095d33a0379dd3b9156906a334e3",
+      "git_blob": "2574cd28c81cfcb7752974187b4f1b8aa54a7a51"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/src/bin/hepta-supervisor-recovery-diagnose.rs",
+      "action": "exclusive_created",
+      "bytes": 3244,
+      "sha256": "346622b3d02517a3e098768dd7fcacbfd1176fb4b6b858d6e1cf26d5d67916eb",
+      "git_blob": "2057385fa590b0fbfe07a85cad7a1c24205e478d"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/src/daemon_platform_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 1663,
+      "sha256": "51c6435258e28a761ca647ec64cde553a0915deb45023abee1c64379a5e25fb6",
+      "git_blob": "be2ebddb695b0835a9fbd4711a942ca0c35459f1"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/src/unix_drain_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 5806,
+      "sha256": "1b61500e174ef8922f2c3def046ae3c0fbbdbe7e5de4360eec0b1f76f1a9998a",
+      "git_blob": "41b4e1b7cddeb548c291fc57805cc7f73989ed4e"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/src/unix_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 14901,
+      "sha256": "d39f406a9a1d3b15de042f204bbec0f177095e7c1be542e9fcb8e2eb1a123874",
+      "git_blob": "766362baec91f72bc6938c09e90c3ddddbd1f4d6"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/tests/isolated_execution_handoff_unix.rs",
+      "action": "exclusive_created",
+      "bytes": 5341,
+      "sha256": "10c0dbd18cfecc4b3bf6d0ece227ec634b5fd2d380089ac2bc010320a52ca5c8",
+      "git_blob": "c7b32044b17c04f7a973a1cab898b62c4ace80a3"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-supervisor/tests/sigkill_crash_matrix.rs",
+      "action": "exclusive_created",
+      "bytes": 2713,
+      "sha256": "a2ca218d00e8f54b503ddadc72a722d08017e5d92345a932fee94f44b3438e83",
+      "git_blob": "40a110c5e292055ea33a0d752ad35f0faba356d9"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-operator-acceptance/src/ceremony.rs",
+      "action": "exclusive_created",
+      "bytes": 6170,
+      "sha256": "8b2181e16a1292c07b310db7ab304a5686c13fabb368b50eca8e2ea85d99d075",
+      "git_blob": "cdd5ce0e9b56c7b49f8b5ce053153812808337b3"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-operator-acceptance/src/evidence.rs",
+      "action": "exclusive_created",
+      "bytes": 124,
+      "sha256": "6aed7f7fa1306158595db6f43431490a5ddd6ae69936ea8cc2f0374c1b6a29c0",
+      "git_blob": "09931083b27043016dd57291ae6707e83c0dfa1f"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-operator-acceptance/src/qualification_evidence.rs",
+      "action": "exclusive_created",
+      "bytes": 10805,
+      "sha256": "e5ed590959b157b7749ec5baabd657b198b0232c956e997c1de09bc1419e7caf",
+      "git_blob": "1cfd017102ca4111c4715d42254fafe8c01bb5db"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-operator-acceptance/src/qualification_runs.rs",
+      "action": "exclusive_created",
+      "bytes": 12450,
+      "sha256": "048d923d2773dbb69af5c734df84f9475601f5b26501c78ec4c5d211be21079a",
+      "git_blob": "1e51096da82101d458caf7c898b837eefd56cee7"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-contracts/src/agent_id.rs",
+      "action": "exclusive_created",
+      "bytes": 3196,
+      "sha256": "456b322e28ab0ab6f26f7ae5b2fde5d6d8a9a28b9bb467371664e185e2a88650",
+      "git_blob": "98c9426a2cd7da43cd07458b1472b79acda1f474"
+    },
+    {
+      "file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_35_provider_catalog_evidence_recovery_9b849/sources/codex-rs/hepta-contracts/src/agent_id_tests.rs",
+      "action": "exclusive_created",
+      "bytes": 1412,
+      "sha256": "687f2c2c3a22f914da5c8c8e0b5f6262b5b3ed388b1226575b3aeb23799b23c4",
+      "git_blob": "55a3b88b39e7bbc555355a2c265d24f47e857cb6"
+    }
+  ],
+  "b34_canonical_recovery_file_count": 37,
+  "b34_frozen_bytes_modified": false,
+  "scope": "Integrity receipt only. Original B34 status texts are historical and remain unchanged. This does not convert the original session49905 UNKNOWN terminal to success."
+}

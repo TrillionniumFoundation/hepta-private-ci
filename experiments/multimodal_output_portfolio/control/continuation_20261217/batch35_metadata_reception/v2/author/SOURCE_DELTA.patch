@@ -1,0 +1,16 @@
+--- a/receive_metadata.js
++++ b/receive_metadata.js
+@@ -200,7 +200,12 @@
+   for(const [p,r] of pending){const e={path:p,git_blob:r.git_blob,bytes:r.bytes};need(same(pendingTransfer.get(p),e)&&same((previousPending.get(p)??previousNew.get(p)),e),"exact original pending transfer row");need(ddMap.has(p)&&ddMap.get(p).git_blob===r.git_blob,"pending row now formally accepted in B34");}
+   need(setEq(ddMap.keys(),[...formalDDMap.keys(),...pendingTransfer.keys()]),"complete accepted DD25 predecessor set derived without counts-only shortcut");
+   const ddCandidate=new Map(ddMap);
+-  for(const [p,r] of noteMap){need(same(newTransfer.get(p),{path:p,git_blob:r.git_blob,bytes:r.bytes}),"exact new same-blob transfer");ddCandidate.set(p,r);}
++  for(const [p,r] of noteMap){
++   const f=fixed.get(p),c=changed.has(p)?changed.get(p).new:f;
++   need(f&&c&&!changed.has(p)&&r.git_blob===f.sha&&r.bytes===f.size&&c.sha===f.sha&&c.size===f.size,"new source fixed/DD25 identical tree leaf");
++   need(same(newTransfer.get(p),{path:p,git_blob:r.git_blob,bytes:r.bytes,fixed_git_blob:f.sha,dd25_git_blob:c.sha,normal_fixed_tree_identity:true,dd25_same_blob_by_four_path_transition:true}),"exact new seven-field same-blob transfer");
++   ddCandidate.set(p,r);
++  }
+   need(ddCandidate.size===1745&&[...ddMap].every(([p,r])=>same(ddCandidate.get(p),r)),"complete DD25 candidate union");
+   need(transfer.changed_prompt_blobs_inherited_as_new===false&&transfer.whole_repository_complete===false&&transfer.project_execution===false,"transfer limits");
+   const next=data(BATCH+"/NEXT_SCOPE_PLAN.json"),future=unique(next.files,"path");

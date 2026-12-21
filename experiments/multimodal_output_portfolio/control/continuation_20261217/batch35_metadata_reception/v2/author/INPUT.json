@@ -1,0 +1,243 @@
+{
+  "schema": "hepta.batch35.git-js-independent-input.v1",
+  "execution_authority": "ROOT-only",
+  "prepared_only": true,
+  "source_execution_authorized": false,
+  "metadata_receiver_execution_by_ROOT": true,
+  "execution_attempt_id": "batch35-git-js-independent-reception-v2",
+  "intended_library_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch35_git_js_reception_v2",
+  "local_materialization_claimed": false,
+  "adapter_source": {
+    "name": "receive_metadata.js",
+    "bytes": 49484,
+    "sha256": "6adaa9ec16421b01780ef044c970461c387281a85c70b0991f347edb4b591191",
+    "git_blob": "a31adff14f401e5454782ad7bb2c7adf2e22ffff"
+  },
+  "hash_helper": {
+    "name": "SHA_GIT_HELPER.original.js",
+    "bytes": 3103,
+    "sha256": "9c6632db9e00b8bea8d2433eb2a5e988fd1ef370ae83ca9ab9e5ff39792d7dca",
+    "git_blob": "1fbd35d69d8e24fd9fa5d09de2212a68bf77990a"
+  },
+  "dependency_plan": {
+    "name": "DEPENDENCIES.json",
+    "bytes": 41414,
+    "sha256": "c9d3cff7916a29068ec70a12fce3c504357ef4d2fcad4ff3dd421f363d02c52e",
+    "git_blob": "9edc40b29faa7a3ac04c124538841acdddcd02ff"
+  },
+  "this_receiver_Python_executed": false,
+  "original_author_verifier_executed_by_this_receiver": false,
+  "original_author_metadata_result": {
+    "git_blob": "031c44a80afbe7829b3c04a2425b5c97facea6b5",
+    "checks": 8453,
+    "normal_receipt_preserved": true,
+    "new_execution": false
+  },
+  "limits": {
+    "single": 8388608,
+    "total": 67108864,
+    "output": 8388608,
+    "wall_ms": 60000,
+    "checks": 4000000
+  },
+  "failure_publication_limits": {
+    "wall_ms": 5000,
+    "bytes": 131072,
+    "checks": 32
+  },
+  "carrier": {
+    "name": "functions V8 pure metadata",
+    "CPU_time_measured": false,
+    "CPU_limit_enforced": false,
+    "memory_limit_enforced": false,
+    "wall_limit_kind": "60s cooperative Date.now work and normal serialization/hash; separate <=5s failure serialization/hash,32 checks,128KiB detail within8MiB combined output. Git transport/publication latency excluded.",
+    "no_Python_RLIMIT_equivalence_claim": true
+  },
+  "transport": {
+    "mode": "reuse-normal-immutable-by-blob-and-fetch-missing-twice",
+    "full_fetches_per_logical_path": 2,
+    "accepted_cache_store_keys": [
+      "b35-git-js-independent-reception-v1:transport_files",
+      "b34-git-js-independent-reception-v3:transport_files",
+      "b34-git-js-independent-reception-v1:transport_files"
+    ],
+    "normal_completed_pairs_only": true,
+    "cache_key_fields": [
+      "bytes",
+      "sha256",
+      "git_blob"
+    ],
+    "duplicate_identity_strings_must_match": true,
+    "missing_unique_objects_action": "two new complete normal Git fetches before receiver; no old receiver replay",
+    "incomplete_fetch_action": "stop with retained transport progress; no receiver dispatch; no automatic retry",
+    "maximum_new_unique_git_objects": 96,
+    "maximum_new_dependency_Git_fetches": 192,
+    "dependency_logical_paths": 97,
+    "dependency_unique_git_objects": 96,
+    "one_pass_original_bytes": 14995888,
+    "two_pass_original_bytes": 29991776,
+    "maximum_original_file_bytes": 2514237,
+    "new_complete_read_pairs_may_serve_identical_logical_aliases": true,
+    "original_and_postimage_strings_independently_hashed_inside_core": true,
+    "original_JSON_not_rewritten": true,
+    "existing_local_files_not_read_or_claimed": true,
+    "no_H_or_ref_calls": true
+  },
+  "cache": {
+    "original_pin_scope": "one complete immutable text and pin per logical path; expected identities checked on every read",
+    "postimage_scope": "all97 logical paths independently rehashed from complete second normal Git text",
+    "line_scope": "exact immutable source text -> Python str.splitlines(keepends=True); slice bytes and SHA independently checked",
+    "Unicode_character_count": "code points, not UTF-16 units",
+    "line_decompositions_at_most": 53
+  },
+  "output_files": [
+    "VERIFIED_UNIONS.json",
+    "READ_COVERAGE.json",
+    "INPUT_POSTIMAGES.json",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "scientific_and_project_calls": 0,
+  "audited_source_evaluation": false,
+  "prior_formally_accepted": {
+    "fixed": 1693,
+    "DD25": 1695,
+    "batch": 34,
+    "fixed_review": {
+      "bytes": 2918,
+      "sha256": "bebddeb4912da066302a3e8c1630e9357aa12a10e2fc860bffe77c8da24e75f9",
+      "git_blob": "ec75e90021fb53ba63cb9797d88f2883cf0a8ef0"
+    },
+    "DD25_review": {
+      "bytes": 803,
+      "sha256": "d0dfb699409dec1ee7cfe191a721d2528a22233961778a67d5d6dd8dfe67316e",
+      "git_blob": "29b1c588b9c7a782473e37bed4c34165f5f323bb"
+    },
+    "DD25_complete_coverage": {
+      "bytes": 2312743,
+      "sha256": "2908d0ef01d6f1645f14a9919fc32b019fcadc0fbfee9dc9bdce5c6e611aa5e0",
+      "git_blob": "ae4ec47e90aac16b9d6bd7d2247f191aaab824d2"
+    },
+    "original_author_pending_fields_preserved": true
+  },
+  "candidate_only": {
+    "fixed": 1743,
+    "DD25": 1745,
+    "new_paths": 50,
+    "ROOT_acceptance_pending": true,
+    "whole_repository_complete": false
+  },
+  "B36": {
+    "execution_in_this_package": false,
+    "concrete_admission_requires": "B35 actual normal receiver plus separate formal ROOT acceptance and complete fixed/DD25 sets",
+    "candidate_count_not_predecessor_acceptance": true
+  },
+  "failure_policy": "No automatic retry. Preserve every original unknown/truncated/failed observation. New receiver cannot reclassify author49905 UNKNOWN or the two B34 failed attempts. Independent bounded failure publication retains checks/phase/last read/reason. Any incomplete transport stops before core.",
+  "preserved_prior_failure_pins": {
+    "B34_v1_ROOT": "da4a6a979e0e69b6812fb354f4d316dec8f2c3c4",
+    "B34_v2_ROOT": "3a66ced0a4ac3efeba639a626d6a2ee9e983cf87",
+    "B34_v2_FAILURE": "959e522c73e1560efaa921041fa717721ffad176",
+    "B34_v3_normal_ROOT": "99246b042229bef6e064ebb6250b480188167717",
+    "B35_v1_ROOT": "3264f514a6609d0ccb8022a561b9e485b14abf59",
+    "B35_v1_FAILURE": "73fdfffb33621318e0ad95bd825365819c1227b5",
+    "B35_v1_ATTEMPT": "e97b1d5eba3c5e19800c2448004ff6c9449290d5"
+  },
+  "static_status": {
+    "author_receiver_calls": 0,
+    "source_not_executed_or_imported": true,
+    "no_runtime_completion_or_speedup_claim": true,
+    "ROOT_full_review_and_unique_execution_required": true
+  },
+  "data": {
+    "delivery": {
+      "bytes": 85650,
+      "sha256": "d194c25b6d822b83c7c3307d1696e5cfb3ed320564bbed0922e5e4204557e516",
+      "git_blob": "5446d842283356b0a18a9f441814f4aaf06b0c5c"
+    },
+    "external_inputs": {
+      "complete_old_tree": {
+        "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_08_objective_artifact_plasticity_9b849/RECOVERY_INPUTS/FULL_TREE_9B849.json",
+        "bytes": 2271779,
+        "sha256": "dd49c962b3c7f1f80765ae54e50ac9d4dbc5cb5bf75d6b920e2d24f858860ace",
+        "git_blob": "dd2065c4d76fe919e0f649046336ae1fd76b380a"
+      },
+      "prior_fixed_coverage": {
+        "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_34_provider_model_context_consumers_9b849/CURRENT_COVERAGE.json",
+        "bytes": 2420053,
+        "sha256": "7ed4494948d6ccedf926204359544c685ea4b42e70644f35aa92b4701e0f28b5",
+        "git_blob": "3519f3c3aa14c54a4ab94a49bfd65a90627269f7"
+      },
+      "prior_dd25_coverage": {
+        "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_34_provider_model_context_consumers_9b849/ROOT_CURRENT_COVERAGE_DD25.json",
+        "bytes": 2312743,
+        "sha256": "2908d0ef01d6f1645f14a9919fc32b019fcadc0fbfee9dc9bdce5c6e611aa5e0",
+        "git_blob": "ae4ec47e90aac16b9d6bd7d2247f191aaab824d2"
+      },
+      "prior_fixed_review": {
+        "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_34_provider_model_context_consumers_9b849/ROOT_REVIEW.json",
+        "bytes": 2918,
+        "sha256": "bebddeb4912da066302a3e8c1630e9357aa12a10e2fc860bffe77c8da24e75f9",
+        "git_blob": "ec75e90021fb53ba63cb9797d88f2883cf0a8ef0"
+      },
+      "prior_dd25_review": {
+        "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_34_provider_model_context_consumers_9b849/ROOT_DD25_TRANSFER_REVIEW.json",
+        "bytes": 803,
+        "sha256": "d0dfb699409dec1ee7cfe191a721d2528a22233961778a67d5d6dd8dfe67316e",
+        "git_blob": "29b1c588b9c7a782473e37bed4c34165f5f323bb"
+      },
+      "author_formal_fixed_coverage": {
+        "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_32_provider_evidence_handoff_consumers_9b849/CURRENT_COVERAGE.json",
+        "bytes": 2185876,
+        "sha256": "9cc13287072aee6de9cea651591ffcc957cc97c6d5aadc027876297d4d11d1f8",
+        "git_blob": "2d229bac1e3c257eeb8bfacad8af49dc655de837"
+      },
+      "author_formal_dd25_coverage": {
+        "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_32_provider_evidence_handoff_consumers_9b849/ROOT_CURRENT_COVERAGE_DD25.json",
+        "bytes": 2080155,
+        "sha256": "e78944d48303fd362379522de73db14dd694dc839a3b208977f92aae11301af6",
+        "git_blob": "bcb3856f703a1425eb432e3d8eff8576b3762d90"
+      },
+      "tree_transition_ROOT_review": {
+        "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/main_dd25_four_prompt_delta_v1/ROOT_REVIEW.json",
+        "bytes": 917,
+        "sha256": "eb11c638d43baba8bdc6af18d91222a6eae9098224d254089bce42fbd98df6af",
+        "git_blob": "ed7a2a3849c679a78664614a9dfa4a502ab26f38"
+      },
+      "prior_transfer": {
+        "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_34_provider_model_context_consumers_9b849/DD25_SAME_BLOB_TRANSFER.json",
+        "bytes": 17510,
+        "sha256": "5f67aa9a1fae8f3fc56b09d195b8ff0d1a076df924d9a8d13a5a4679faf22a20",
+        "git_blob": "fd3f08fff1805cf780ed4ffc4f70b311a22ab2ca"
+      }
+    }
+  },
+  "version_scope": "v2 exact seven-field new transfer, same schema/limits/dependency plan; new ROOT-only attempt",
+  "previous_B35_attempt": {
+    "receipt": {
+      "bytes": 3050,
+      "sha256": "80bddfadecae34afdf2b989f297b412f3f4c51283d07567a41b9287073c9394b",
+      "git_blob": "3264f514a6609d0ccb8022a561b9e485b14abf59"
+    },
+    "failure": {
+      "bytes": 37585,
+      "sha256": "afc11af196785ea8904eac928ac4aab54e967f26f940b489f185d456be3241d0",
+      "git_blob": "73fdfffb33621318e0ad95bd825365819c1227b5"
+    },
+    "attempt": {
+      "bytes": 1811,
+      "sha256": "baa4fa3d6f1f67d38b7c64ce339814b143d6fcbbf05e1d8a3cea9a11b002fcc6",
+      "git_blob": "e97b1d5eba3c5e19800c2448004ff6c9449290d5"
+    },
+    "normal": false,
+    "publication_complete": true,
+    "checks": 1765720,
+    "phase": "original-input-and-data-validation",
+    "reason": "exact new same-blob transfer",
+    "normal_original_pin_computations": 97,
+    "normal_postimage_pin_computations": 0,
+    "one_pass_bytes": 14995888,
+    "new_dependency_Git_fetches": 166,
+    "whole_receipt_preserved": true,
+    "new_attempt_does_not_reclassify_original": true
+  }
+}

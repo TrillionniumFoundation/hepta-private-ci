@@ -1,0 +1,77 @@
+--- a/INPUT.json
++++ b/INPUT.json
+@@ -4,14 +4,14 @@
+   "prepared_only": true,
+   "source_execution_authorized": false,
+   "metadata_receiver_execution_by_ROOT": true,
+-  "execution_attempt_id": "batch35-git-js-independent-reception-v1",
+-  "intended_library_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch35_git_js_reception_v1",
++  "execution_attempt_id": "batch35-git-js-independent-reception-v2",
++  "intended_library_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch35_git_js_reception_v2",
+   "local_materialization_claimed": false,
+   "adapter_source": {
+     "name": "receive_metadata.js",
+-    "bytes": 49135,
+-    "sha256": "7c7093f4314f9da6312fe1fbc2201faa362284f0892d24be6d911635a9591353",
+-    "git_blob": "d0c041a260884f53661daf8fc60821f23022f30e"
++    "bytes": 49484,
++    "sha256": "6adaa9ec16421b01780ef044c970461c387281a85c70b0991f347edb4b591191",
++    "git_blob": "a31adff14f401e5454782ad7bb2c7adf2e22ffff"
+   },
+   "hash_helper": {
+     "name": "SHA_GIT_HELPER.original.js",
+@@ -57,6 +57,7 @@
+     "mode": "reuse-normal-immutable-by-blob-and-fetch-missing-twice",
+     "full_fetches_per_logical_path": 2,
+     "accepted_cache_store_keys": [
++      "b35-git-js-independent-reception-v1:transport_files",
+       "b34-git-js-independent-reception-v3:transport_files",
+       "b34-git-js-independent-reception-v1:transport_files"
+     ],
+@@ -136,7 +137,10 @@
+     "B34_v1_ROOT": "da4a6a979e0e69b6812fb354f4d316dec8f2c3c4",
+     "B34_v2_ROOT": "3a66ced0a4ac3efeba639a626d6a2ee9e983cf87",
+     "B34_v2_FAILURE": "959e522c73e1560efaa921041fa717721ffad176",
+-    "B34_v3_normal_ROOT": "99246b042229bef6e064ebb6250b480188167717"
++    "B34_v3_normal_ROOT": "99246b042229bef6e064ebb6250b480188167717",
++    "B35_v1_ROOT": "3264f514a6609d0ccb8022a561b9e485b14abf59",
++    "B35_v1_FAILURE": "73fdfffb33621318e0ad95bd825365819c1227b5",
++    "B35_v1_ATTEMPT": "e97b1d5eba3c5e19800c2448004ff6c9449290d5"
+   },
+   "static_status": {
+     "author_receiver_calls": 0,
+@@ -206,5 +210,34 @@
+         "git_blob": "fd3f08fff1805cf780ed4ffc4f70b311a22ab2ca"
+       }
+     }
++  },
++  "version_scope": "v2 exact seven-field new transfer, same schema/limits/dependency plan; new ROOT-only attempt",
++  "previous_B35_attempt": {
++    "receipt": {
++      "bytes": 3050,
++      "sha256": "80bddfadecae34afdf2b989f297b412f3f4c51283d07567a41b9287073c9394b",
++      "git_blob": "3264f514a6609d0ccb8022a561b9e485b14abf59"
++    },
++    "failure": {
++      "bytes": 37585,
++      "sha256": "afc11af196785ea8904eac928ac4aab54e967f26f940b489f185d456be3241d0",
++      "git_blob": "73fdfffb33621318e0ad95bd825365819c1227b5"
++    },
++    "attempt": {
++      "bytes": 1811,
++      "sha256": "baa4fa3d6f1f67d38b7c64ce339814b143d6fcbbf05e1d8a3cea9a11b002fcc6",
++      "git_blob": "e97b1d5eba3c5e19800c2448004ff6c9449290d5"
++    },
++    "normal": false,
++    "publication_complete": true,
++    "checks": 1765720,
++    "phase": "original-input-and-data-validation",
++    "reason": "exact new same-blob transfer",
++    "normal_original_pin_computations": 97,
++    "normal_postimage_pin_computations": 0,
++    "one_pass_bytes": 14995888,
++    "new_dependency_Git_fetches": 166,
++    "whole_receipt_preserved": true,
++    "new_attempt_does_not_reclassify_original": true
+   }
+ }

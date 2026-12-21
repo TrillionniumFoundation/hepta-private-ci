@@ -1,0 +1,110 @@
+--- a/PROCESS.json
++++ b/PROCESS.json
+@@ -5,21 +5,21 @@
+   "ROOT_unique_executor": true,
+   "input": {
+     "name": "INPUT.json",
+-    "bytes": 9921,
+-    "sha256": "ab5d0a929fbd5f83b5a68056b89120152ecb6ec59b8f220536140b5f7f1c5986",
+-    "git_blob": "9e7d5eaf22591c0424d63a213e0269cd250688cd"
++    "bytes": 11320,
++    "sha256": "186937d9e0437ffd4e5c5a7d38acebe1e0053f3a9bfa8d15000688bb073ea026",
++    "git_blob": "077245dc7a28cc8cc2ffec85fee9d33aa6214bcc"
+   },
+   "source": {
+     "name": "receive_metadata.js",
+-    "bytes": 49135,
+-    "sha256": "7c7093f4314f9da6312fe1fbc2201faa362284f0892d24be6d911635a9591353",
+-    "git_blob": "d0c041a260884f53661daf8fc60821f23022f30e"
++    "bytes": 49484,
++    "sha256": "6adaa9ec16421b01780ef044c970461c387281a85c70b0991f347edb4b591191",
++    "git_blob": "a31adff14f401e5454782ad7bb2c7adf2e22ffff"
+   },
+   "run": {
+     "name": "RUN.js",
+-    "bytes": 10128,
+-    "sha256": "169ee563c3f90af529ced520ccd7e6e5312b27346fa0eb05eee8ff29d2ab6abc",
+-    "git_blob": "7a883813ae37c232b80aebe3022f93c23db96823"
++    "bytes": 10151,
++    "sha256": "fd35eee3eecfa261593d66cc6b32d2f4c3f6789678024c12f6d7b38f2de5feb2",
++    "git_blob": "7d04d2484d495d97b2f5e0d33d5397e44c6328cc"
+   },
+   "dependency_plan": {
+     "name": "DEPENDENCIES.json",
+@@ -28,9 +28,9 @@
+     "git_blob": "9edc40b29faa7a3ac04c124538841acdddcd02ff"
+   },
+   "carrier": "functions.exec JavaScript metadata; no exec_command, Python, H, project or scientific process",
+-  "functions_exec_bootstrap": "const r = await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:\"TrillionniumFoundation/hepta-private-ci\",blob_sha:\"7a883813ae37c232b80aebe3022f93c23db96823\"});\nconst h = await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:\"TrillionniumFoundation/hepta-private-ci\",blob_sha:\"1fbd35d69d8e24fd9fa5d09de2212a68bf77990a\"});\nif(r.isError===true||h.isError===true||typeof r.structuredContent?.content!==\"string\"||typeof h.structuredContent?.content!==\"string\")throw Error(\"Complete reviewed control text required\");\nconst H = new Function(h.structuredContent.content+\"\\nreturn {pinText};\")();\nconst p=H.pinText(r.structuredContent.content);\nif(p.bytes!==10128||p.sha256!==\"169ee563c3f90af529ced520ccd7e6e5312b27346fa0eb05eee8ff29d2ab6abc\"||p.git_blob!==\"7a883813ae37c232b80aebe3022f93c23db96823\")throw Error(\"ROOT-reviewed B35 RUN identity\");\nconst AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;\nawait new AsyncFunction(\"tools\",\"store\",\"load\",\"text\",r.structuredContent.content)(tools,store,load,text);\n",
+-  "run_store_key": "b35-git-js-independent-reception-v1",
+-  "dispatch": "ROOT full-reads source/helper/INPUT/RUN/delta and this contract, then executes bootstrap once. Existing attempt state prevents replay. Complete normal pairs may be reused; missing objects get two complete normal fetches before core.",
++  "functions_exec_bootstrap": "const r = await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:\"TrillionniumFoundation/hepta-private-ci\",blob_sha:\"7d04d2484d495d97b2f5e0d33d5397e44c6328cc\"});\nconst h = await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:\"TrillionniumFoundation/hepta-private-ci\",blob_sha:\"1fbd35d69d8e24fd9fa5d09de2212a68bf77990a\"});\nif(r.isError===true||h.isError===true||typeof r.structuredContent?.content!==\"string\"||typeof h.structuredContent?.content!==\"string\")throw Error(\"Complete reviewed control text required\");\nconst H = new Function(h.structuredContent.content+\"\\nreturn {pinText};\")();\nconst p=H.pinText(r.structuredContent.content);\nif(p.bytes!==10151||p.sha256!==\"fd35eee3eecfa261593d66cc6b32d2f4c3f6789678024c12f6d7b38f2de5feb2\"||p.git_blob!==\"7d04d2484d495d97b2f5e0d33d5397e44c6328cc\")throw Error(\"ROOT-reviewed B35 v2 RUN identity\");\nconst AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;\nawait new AsyncFunction(\"tools\",\"store\",\"load\",\"text\",r.structuredContent.content)(tools,store,load,text);\n",
++  "run_store_key": "b35-git-js-independent-reception-v2",
++  "dispatch": "ROOT full-reads the exact one-hunk source change, schema review, INPUT/RUN and this contract, then executes the new v2 bootstrap once. Existing v2 state prevents replay. Original v1 failure is preserved; complete v1 transport pairs may be reused but every97 original and postimage is independently rehashed.",
+   "limits": {
+     "single": 8388608,
+     "total": 67108864,
+@@ -68,7 +68,10 @@
+     "B34_v1_ROOT": "da4a6a979e0e69b6812fb354f4d316dec8f2c3c4",
+     "B34_v2_ROOT": "3a66ced0a4ac3efeba639a626d6a2ee9e983cf87",
+     "B34_v2_FAILURE": "959e522c73e1560efaa921041fa717721ffad176",
+-    "B34_v3_normal_ROOT": "99246b042229bef6e064ebb6250b480188167717"
++    "B34_v3_normal_ROOT": "99246b042229bef6e064ebb6250b480188167717",
++    "B35_v1_ROOT": "3264f514a6609d0ccb8022a561b9e485b14abf59",
++    "B35_v1_FAILURE": "73fdfffb33621318e0ad95bd825365819c1227b5",
++    "B35_v1_ATTEMPT": "e97b1d5eba3c5e19800c2448004ff6c9449290d5"
+   },
+   "transport": {
+     "logical_paths": 97,
+@@ -77,6 +80,7 @@
+     "two_pass_original_bytes": 29991776,
+     "maximum_new_dependency_fetches": 192,
+     "optional_retained_store_keys": [
++      "b35-git-js-independent-reception-v1:transport_files",
+       "b34-git-js-independent-reception-v3:transport_files",
+       "b34-git-js-independent-reception-v1:transport_files"
+     ],
+@@ -121,7 +125,7 @@
+     "no_local_materialization_claim": true
+   },
+   "source_semantics": "Original35 payloads,50 full raw sources,2 context objects and9 external predecessor/tree objects are data. No audited source or author verifier is evaluated. Metadata verification adds no semantic credit.",
+-  "B36_gate": "Do not execute or bind B36 to1743/1745 until this receiver is actually normal and ROOT separately accepts complete fixed/DD25 sets.",
++  "B36_gate": "Do not execute or bind B36 to1743/1745 until this v2 receiver is actually normal and ROOT separately accepts complete fixed/DD25 sets. Its pending template must bind the real v2 source/input/attempt identities, not the failed v1 identities.",
+   "forbidden": [
+     "H",
+     "exec_command",
+@@ -137,5 +141,34 @@
+     "receiver_calls": 0,
+     "static_text_roundtrip_only": true,
+     "measured_runtime_or_success_claim": false
++  },
++  "version_scope": "v2 seven-field transfer repair; no data/layout/limit/semantic-credit change",
++  "previous_B35_attempt": {
++    "receipt": {
++      "bytes": 3050,
++      "sha256": "80bddfadecae34afdf2b989f297b412f3f4c51283d07567a41b9287073c9394b",
++      "git_blob": "3264f514a6609d0ccb8022a561b9e485b14abf59"
++    },
++    "failure": {
++      "bytes": 37585,
++      "sha256": "afc11af196785ea8904eac928ac4aab54e967f26f940b489f185d456be3241d0",
++      "git_blob": "73fdfffb33621318e0ad95bd825365819c1227b5"
++    },
++    "attempt": {
++      "bytes": 1811,
++      "sha256": "baa4fa3d6f1f67d38b7c64ce339814b143d6fcbbf05e1d8a3cea9a11b002fcc6",
++      "git_blob": "e97b1d5eba3c5e19800c2448004ff6c9449290d5"
++    },
++    "normal": false,
++    "publication_complete": true,
++    "checks": 1765720,
++    "phase": "original-input-and-data-validation",
++    "reason": "exact new same-blob transfer",
++    "normal_original_pin_computations": 97,
++    "normal_postimage_pin_computations": 0,
++    "one_pass_bytes": 14995888,
++    "new_dependency_Git_fetches": 166,
++    "whole_receipt_preserved": true,
++    "new_attempt_does_not_reclassify_original": true
+   }
+ }

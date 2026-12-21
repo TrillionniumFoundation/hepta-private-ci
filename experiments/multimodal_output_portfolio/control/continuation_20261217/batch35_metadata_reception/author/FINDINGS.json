@@ -1,0 +1,140 @@
+{
+  "schema": "hepta-batch35-functional-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "findings": [
+    {
+      "id": "F35-01",
+      "category": "ordinary catalog cache identity correctness",
+      "title_zh": "默认目录 cache 未按 provider/tenant 绑定 lookup identity",
+      "status": "confirmed_static_contract_and_consumer_gap_no_runtime_reproduction",
+      "evidence": [
+        {
+          "path": "codex-rs/models-manager/src/cache.rs",
+          "git_blob": "470a9b5b75a4fef3a7a5683b9e089f1b5e4d8ed0",
+          "lines": [
+            14,
+            19
+          ]
+        },
+        {
+          "path": "codex-rs/models-manager/src/cache.rs",
+          "git_blob": "470a9b5b75a4fef3a7a5683b9e089f1b5e4d8ed0",
+          "lines": [
+            116,
+            140
+          ]
+        },
+        {
+          "path": "codex-rs/models-manager/src/manager.rs",
+          "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741",
+          "lines": [
+            232,
+            247
+          ]
+        },
+        {
+          "path": "codex-rs/models-manager/src/manager.rs",
+          "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741",
+          "lines": [
+            476,
+            515
+          ]
+        },
+        {
+          "path": "codex-rs/model-provider/src/provider.rs",
+          "git_blob": "571cee4dce8693c56e29ce1c3fe3c147f3788f91",
+          "lines": [
+            497,
+            519
+          ]
+        }
+      ],
+      "impact_zh": "默认工厂以同一个 codex_home/models_cache.json 提供 cache；version/TTL 合格即能成为当前目录输入，缺少当前 provider/tenant 身份条件。按正常切换场景可导出错目录/能力元数据风险；本轮没有运行、观察真实切换错误或做网络复现。",
+      "minimal_design": "MINIMAL_REPAIR_DESIGN_ZH.md",
+      "new_relative_to_prior": "与 F34-01/02 HTTP body/timeout、旧 roster 与 lease 问题独立；明确只关注 metadata cache。",
+      "executed": false,
+      "patch_applied": false,
+      "authorization_changed": false
+    },
+    {
+      "id": "F35-02",
+      "category": "ordinary revalidation snapshot correctness",
+      "title_zh": "FileModelsCache.refresh_ttl 忽略请求 client version，续租对象缺少快照条件",
+      "status": "confirmed_static_parameter_contract_mismatch",
+      "evidence": [
+        {
+          "path": "codex-rs/models-manager/src/cache.rs",
+          "git_blob": "470a9b5b75a4fef3a7a5683b9e089f1b5e4d8ed0",
+          "lines": [
+            43,
+            53
+          ]
+        },
+        {
+          "path": "codex-rs/models-manager/src/cache.rs",
+          "git_blob": "470a9b5b75a4fef3a7a5683b9e089f1b5e4d8ed0",
+          "lines": [
+            150,
+            165
+          ]
+        },
+        {
+          "path": "codex-rs/models-manager/src/manager.rs",
+          "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741",
+          "lines": [
+            355,
+            363
+          ]
+        },
+        {
+          "path": "codex-rs/models-manager/src/manager_tests.rs",
+          "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b",
+          "lines": [
+            355,
+            399
+          ]
+        },
+        {
+          "path": "codex-rs/models-manager/src/manager_tests.rs",
+          "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b",
+          "lines": [
+            520,
+            557
+          ]
+        }
+      ],
+      "impact_zh": "原 _client_version 不参与续 TTL 检查；内存 etag 相同也不保证当前磁盘 entry 就是被验证的 snapshot。应保留合法已过期同身份 snapshot 的续租，并防止另一 version/etag 的目录被误续期。单加 version 检查只关闭 version 子问题，不能宣称同时解决同版本 snapshot 竞态。",
+      "minimal_design": "MINIMAL_REPAIR_DESIGN_ZH.md",
+      "executed": false,
+      "patch_applied": false,
+      "old_ttl_thresholds_unchanged": true
+    }
+  ],
+  "bounded_observations": [
+    {
+      "id": "B35-auth-refresh-queue",
+      "evidence": [
+        {
+          "path": "codex-rs/model-provider/src/amazon_bedrock/auth_refresh.rs",
+          "git_blob": "d15b5673dde21b63d88e3819d63aa79eb9c1fe88",
+          "lines": [
+            1,
+            83
+          ]
+        }
+      ],
+      "observation_zh": "既有 command timeout 包围 status，不包括 Semaphore 排队；仅精确说明边界，未确认整体 deadline 合同缺陷。"
+    },
+    {
+      "id": "B35-replay-recovery-checkpoint",
+      "observation_zh": "AuthBus checkpoint 为 replay/tombstone 与 external witness 的握手；不是 numeric weights checkpoint。"
+    },
+    {
+      "id": "B35-historical-acceptance",
+      "observation_zh": "operator acceptance V1 明确绑定历史 candidate/product 和限制为 false 的权限字段，不是本次 main 全部验证已完成。"
+    }
+  ],
+  "neural_integration_newly_proven": false,
+  "whole_repository_complete": false,
+  "security_scope": "Defensive implementation maintenance and ordinary functional correctness only; no cryptanalysis, exploitation, bypass, malicious reproduction, credential access or execution."
+}
