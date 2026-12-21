@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.native-ridge-isolated-build.v1",
+  "source_commit": "69be5a4083944f4bed5c1cc6077933b006afd23b",
+  "archive_sha256": "1742a28eac1bdf23ca1b4d8b149fbbd96dc331c72cb875b99830d6493a9d0e7d",
+  "source_manifest_sha256": "46398561cad207dc4bff91f219c1288b68078e3460a07736bf59e172da78755a",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "events": [
+    {
+      "name": "rustc-version",
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.31637257197871804
+    },
+    {
+      "name": "cargo-version",
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "--version"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.11501017305999994
+    },
+    {
+      "name": "locked-graph",
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--offline",
+        "--format-version=1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.46579610789194703
+    },
+    {
+      "name": "build",
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "head_ridge_fit",
+        "--profile",
+        "dev-small",
+        "--target-dir",
+        "/tmp/hepta-native-build-d01ae8c518bc/target"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 17.711993522010744
+    }
+  ],
+  "full_workspace_ci": false,
+  "rust_source_bytes_unchanged": true,
+  "resolved_dependencies_match_original_lock": true,
+  "resolved_package_count": 27,
+  "unexpected_resolved_packages": [],
+  "resolved_lock_sha256": "3e34d79fa084b60ef09b8b2b79c4ec3c30298b507145471dab81be1eccf73a12",
+  "binary_path": "/tmp/hepta-native-build-d01ae8c518bc/target/dev-small/examples/head_ridge_fit",
+  "binary_sha256": "2760da05e70658059cbd5fa6993900fd33f88c249fb1e0e9387e62867c318298",
+  "binary_bytes": 1328584,
+  "compressed_binary_sha256": "a7b7d00c596aafaabc4b8768c880587a68a8a14533f62bbdfc2515c5b80bc035",
+  "compressed_binary_bytes": 382376,
+  "result": "PASS"
+}
