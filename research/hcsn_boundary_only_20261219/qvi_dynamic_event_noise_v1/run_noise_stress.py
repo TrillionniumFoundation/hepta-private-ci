@@ -1,4 +1,4 @@
-"""Paired noisy-event identification versus the frozen full-trajectory BP task."""
+"""Paired noisy-event inverse, forward sensitivity and reverse BP workflows."""
 
 import time
 
@@ -46,14 +46,16 @@ def save_json(path, value):
 def load_sources(commit):
     if len(commit) != 40 or any(character not in "0123456789abcdef" for character in commit):
         raise ValueError("An exact 40-character source commit is required")
-    for directory in (HERE.parent / "qvi_dynamic_v1", HERE.parent / "qvi_dynamic_event_id_v1", HERE):
+    for directory in (HERE.parent / "qvi_dynamic_v1", HERE.parent / "qvi_dynamic_event_id_v1",
+                      HERE.parent / "qvi_dynamic_forward_fit_v1", HERE):
         sys.path.insert(0, str(directory))
     training = importlib.import_module("run_training")
     identifier = importlib.import_module("event_identifier")
     geometry = importlib.import_module("noise_geometry")
+    forward_solver = importlib.import_module("forward_fit")
     paths = [ROOT / relative for relative in training.SOURCE_PATHS]
     paths += [HERE / name for name in ("run_noise_stress.py", "PROTOCOL.json", "noise_geometry.py")]
-    paths += [Path(identifier.__file__)]
+    paths += [Path(identifier.__file__), Path(forward_solver.__file__)]
     manifest = []
     for path in paths:
         relative = str(path.relative_to(ROOT))
@@ -62,21 +64,26 @@ def load_sources(commit):
         if actual != expected:
             raise ValueError("Local source differs from pinned commit: " + relative)
         manifest.append({"path": relative, "bytes": len(actual), "sha256": hashlib.sha256(actual).hexdigest()})
-    return training, identifier, geometry, manifest
+    return training, identifier, geometry, forward_solver, manifest
 
 
 def fit_bp(training, template, data, protocol):
     counts = training.counters()
     initial = np.asarray(protocol["initial_parameters"][0])
-    checked = training.objective(template, initial, data, counts, True)
-    differences = np.zeros(5)
-    for index in range(5):
-        shift = np.zeros(5)
-        shift[index] = protocol["gradient_difference_step"]
-        upper = training.objective(template, initial + shift, data, counts)["loss"]
-        lower = training.objective(template, initial - shift, data, counts)["loss"]
-        differences[index] = (upper - lower) / (2 * shift[index])
-    gradient_error = float(np.max(np.abs(checked["gradient"] - differences)))
+    try:
+        checked = training.objective(template, initial, data, counts, True)
+        differences = np.zeros(5)
+        for index in range(5):
+            shift = np.zeros(5)
+            shift[index] = protocol["gradient_difference_step"]
+            upper = training.objective(template, initial + shift, data, counts)["loss"]
+            lower = training.objective(template, initial - shift, data, counts)["loss"]
+            differences[index] = (upper - lower) / (2 * shift[index])
+        gradient_error = float(np.max(np.abs(checked["gradient"] - differences)))
+    except (ValueError, ArithmeticError, np.linalg.LinAlgError) as error:
+        return {"status": "rejected", "code": "gradient_check_failed", "error_type": type(error).__name__,
+                "message": str(error), "counts": counts, "partial_trace": getattr(error, "partial_trace", None),
+                "counts_scope": "returned calls only; failed-call internal work unknown"}
     if not np.isfinite(gradient_error) or gradient_error > protocol["gradient_absolute_tolerance"]:
         return {"status": "rejected", "code": "gradient_check", "gradient_max_error": gradient_error,
                 "analytic_gradient": checked["gradient"], "finite_difference": differences, "counts": counts}
@@ -102,7 +109,8 @@ def fit_bp(training, template, data, protocol):
                              "iterations": int(optimized.nit), "evaluations": int(optimized.nfev), "history": history})
         except (ValueError, ArithmeticError, np.linalg.LinAlgError) as error:
             attempts.append({"status": "rejected", "error_type": type(error).__name__, "message": str(error),
-                             "history": history, "counts_scope": "returned calls only; failed-call internal work unknown"})
+                             "history": history, "partial_trace": getattr(error, "partial_trace", None),
+                             "counts_scope": "returned calls only; failed-call internal work unknown"})
     available = [index for index, attempt in enumerate(attempts) if attempt["status"] == "candidate"]
     if not available:
         return {"status": "rejected", "code": "all_bp_attempts_failed", "attempts": attempts, "counts": counts}
@@ -122,9 +130,36 @@ def fit_direct(identifier, geometry, template, data, method, noise_std, protocol
     return result
 
 
+def fit_method(training, identifier, geometry, forward_solver, template, data, method, noise_std, protocol):
+    if method == "bp":
+        return fit_bp(training, template, data, protocol)
+    if method in ("prefix", "pair_gls"):
+        return fit_direct(identifier, geometry, template, data, method, noise_std, protocol)
+    if method not in ("prefix_forward", "fixed_forward"):
+        raise ValueError("Unknown fitting method: " + method)
+    initialization = None
+    starts = protocol["initial_parameters"]
+    if method == "prefix_forward":
+        initialization = fit_direct(identifier, geometry, template, data, "prefix", noise_std, protocol)
+        if initialization.get("status") != "candidate":
+            return {"status": "rejected", "code": "prefix_initialization_rejected",
+                    "initialization": initialization, "counts": {"prefix": initialization.get("counts")}}
+        starts = [initialization["parameters"]]
+    result = forward_solver.fit_forward(training, template, data, starts, protocol["bounds"], protocol["forward_optimizer"])
+    result["initialization_kind"] = "pooled_prefix" if initialization is not None else "two_fixed_starts"
+    if initialization is not None:
+        result["counts"] = {"prefix": initialization.get("counts"), "forward": result["counts"]}
+        result["initialization"] = initialization
+    return result
+
+
 def evaluate(training, template, parameters, data, noise_std, protocol):
     counts = training.counters()
-    result = training.objective(template, parameters, data, counts)
+    try:
+        result = training.objective(template, parameters, data, counts)
+    except (ValueError, ArithmeticError, np.linalg.LinAlgError) as error:
+        error.replay_counts = counts
+        raise
     target = np.stack([item["target"] for item in data])
     rmse = float(np.sqrt(np.mean((result["predictions"] - target) ** 2)))
     mass_error = float(np.max(np.abs(result["mass"] - 1.)))
@@ -134,13 +169,28 @@ def evaluate(training, template, parameters, data, noise_std, protocol):
             "counts": counts}, result["predictions"]
 
 
-def run_case(training, identifier, geometry, seed, level_index, directory, startup_seconds):
+def run_case(training, identifier, geometry, forward_solver, seed, level_index, directory, startup_seconds):
     shared_started = time.perf_counter()
     template = training.configuration()
     teacher = training.with_parameters(template, PROTOCOL["teacher_parameters"])
     generator = np.random.default_rng(seed)
-    clean, train_counts = training.observations(teacher, generator, PROTOCOL["train_trajectories"], PROTOCOL["train_steps"])
-    heldout, heldout_counts = training.observations(teacher, generator, PROTOCOL["heldout_trajectories"], PROTOCOL["heldout_steps"], True)
+    common_counts = {}
+    try:
+        clean, train_counts = training.observations(teacher, generator, PROTOCOL["train_trajectories"], PROTOCOL["train_steps"])
+        common_counts["train_generation"] = train_counts
+        heldout, heldout_counts = training.observations(teacher, generator, PROTOCOL["heldout_trajectories"], PROTOCOL["heldout_steps"], True)
+        common_counts["heldout_generation"] = heldout_counts
+    except (ValueError, ArithmeticError, np.linalg.LinAlgError) as error:
+        elapsed = time.perf_counter() - shared_started + startup_seconds
+        report = {"seed": seed, "noise_std": PROTOCOL["noise_standard_deviations"][level_index],
+                  "status": "generation_failed", "error_type": type(error).__name__, "message": str(error),
+                  "partial_trace": getattr(error, "partial_trace", None), "common_counts": common_counts,
+                  "failed_call_counts": "unknown except returned partial trace", "common_seconds_per_arm": elapsed,
+                  "methods": {name: {"status": "not_run", "endpoint_pass": False,
+                              "exclusive_seconds": 0., "inclusive_seconds": elapsed} for name in PROTOCOL["methods"]}}
+        save_json(directory / "result.json", report)
+        print(json.dumps({"seed": seed, "level": level_index, "status": "generation_failed", "message": str(error)}), flush=True)
+        return report
     data = training.learner_data(clean)
     heldout = training.learner_data(heldout)
     noise_std = PROTOCOL["noise_standard_deviations"][level_index]
@@ -156,18 +206,17 @@ def run_case(training, identifier, geometry, seed, level_index, directory, start
     np.savez_compressed(directory / "observations.npz", **arrays)
     common_seconds = time.perf_counter() - shared_started + startup_seconds
     report = {"seed": seed, "noise_std": noise_std, "common_seconds_per_arm": common_seconds,
-              "common_counts": {"train_generation": train_counts, "heldout_generation": heldout_counts},
+              "common_counts": common_counts,
               "learner_keys": list(data[0]), "available_training_labels": int(arrays["noisy_train_target"].size),
               "prefix_used_labels": 4 * len(data), "methods": {}}
     methods = PROTOCOL["methods"]
     offset = (seed + level_index) % len(methods)
     for method in methods[offset:] + methods[:offset]:
         started = time.perf_counter()
+        candidate, train_validation = None, None
         try:
-            if method == "bp":
-                candidate = fit_bp(training, template, copy.deepcopy(data), PROTOCOL)
-            else:
-                candidate = fit_direct(identifier, geometry, template, copy.deepcopy(data), method, noise_std, PROTOCOL)
+            candidate = fit_method(training, identifier, geometry, forward_solver, template,
+                                   copy.deepcopy(data), method, noise_std, PROTOCOL)
             save_json(directory / (method + "_before_heldout.json"), candidate)
             if candidate.get("status") != "candidate":
                 report["methods"][method] = {"status": "rejected", "evidence": candidate, "endpoint_pass": False}
@@ -193,6 +242,10 @@ def run_case(training, identifier, geometry, seed, level_index, directory, start
             report["methods"][method] = {"status": "rejected", "error_type": type(error).__name__,
                 "message": str(error), "code": getattr(error, "code", None),
                 "partial_evidence": getattr(error, "evidence", None), "endpoint_pass": False,
+                "fit_counts": candidate.get("counts") if candidate is not None else None,
+                "completed_training_replay": train_validation,
+                "failed_replay_counts": getattr(error, "replay_counts", None),
+                "partial_trace": getattr(error, "partial_trace", None),
                 "failed_call_counts": "unavailable unless present in partial_evidence; wall time retained"}
         result = report["methods"][method]
         result["exclusive_seconds"] = time.perf_counter() - started
@@ -229,7 +282,7 @@ def main():
     parser.add_argument("--development", action="store_true")
     arguments = parser.parse_args()
     arguments.output.mkdir(parents=True, exist_ok=False)
-    training, identifier, geometry, manifest = load_sources(arguments.source_commit)
+    training, identifier, geometry, forward_solver, manifest = load_sources(arguments.source_commit)
     receipt = {"source_commit": arguments.source_commit, "source_manifest": manifest, "protocol": PROTOCOL,
                "python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__,
                "platform": platform.platform(), "processor": platform.processor(), "mode": "development" if arguments.development else "qualification",
@@ -243,7 +296,7 @@ def main():
         for level_index in range(len(PROTOCOL["noise_standard_deviations"])):
             directory = arguments.output / f"seed{seed}_level{level_index}"
             directory.mkdir()
-            cases.append(run_case(training, identifier, geometry, seed, level_index, directory, startup_seconds))
+            cases.append(run_case(training, identifier, geometry, forward_solver, seed, level_index, directory, startup_seconds))
     save_json(arguments.output / "summary.json", {"rows": summary(cases), "wall_seconds": time.perf_counter() - IMPORT_STARTED})
 
 
