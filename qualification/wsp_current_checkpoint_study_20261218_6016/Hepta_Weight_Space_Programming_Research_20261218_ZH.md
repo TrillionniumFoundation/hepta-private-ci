@@ -2,98 +2,105 @@
 
 本轮用户日历基准：2026-12-20，America/New_York。设备时钟、归档文件名中的12月21日标签按原来源保留，不改写为用户日历时间。生产checkpoint和交易状态保持只读。
 
-## 一、当前结论：V58
+## 一、当前结论：V59
 
-本版完成三项公开开发任务的固定配对结果保全，取得 T4/C593 的精确仿射分离结果，并完成真实 all147 保存输入的 9,093 次 HIA 投影。Pocket4 的控制状态、评估状态和完整 adapter 也已重新读取。以上结果继续按不同任务、原始来源和实际费用分别报告。
+本版把“解析算子正确而端到端收益不足”的一个具体失败，推进到有精确依据的行为修复目标：在已保存 iid00 世界、共同278状态和两条固定评价 law 下，恢复4个负局部优势状态的R3动作，其余保留e6，可同时逐状态不低于R3和e6。另完成HIA逆加法48项实际功能验证，并把源、成功结果、先前封装失败和费用推送hepta-runtime。实现同一行为目标的共享机器权重仍在构造；没有将抽象策略的结论写成已改善生产checkpoint。
 
-### 1. 直接权重构造与固定 Adam：三任务实际结果
+### 1. 从最终损失定位到四个直接动作缺陷
 
-W 复播原官方 program 的统计构造；G 在相同每折预处理和相同架构上，使用三个固定种子、每次1000步 full-batch Adam，只取最后一步。没有 early stop、best-seed/iterate 或本轮调参。Credit-g 新问题明确使用两臂共享的 current pre，同时保留历史 pre 相等门失败。
+原保存差值为 Δ=V_e6−V_R3。前一轮原177世界评估显示e6仍有446/440个负价值状态，平均收益不能覆盖这些退化。本版在其中已经曝光的iid00固定世界，用原始law的精确概率归一化，完成
 
-| 数据集 | W 五折平均 AUC | G 三种子平均 CV AUC | G 三种子 CV 范围 | 实际观察 |
-|---|---:|---:|---|---|
-| Churn | 0.9267693756411562 | 0.872173119447587 | 0.868042872024524–0.8792755047328724 | W 高于三个 G 种子 |
-| Credit-g current-pre | 0.7711130176161062 | 0.7281634637382749 | 0.7204209563029055–0.7332915808739419 | W 高于三个 G 种子 |
-| Blood | 0.750309877955759 | 0.7501676519196542 | 0.7440956331045003–0.7575967772692602 | G seed1 高于 W，均值接近 |
+\[
+a=(I-P_{e6})\Delta=r_{e6}+P_{e6}V_{R3}-V_{R3}.
+\]
 
-Credit-g 的三个 G CV 值依次为 0.7307778540379776、0.7332915808739419、0.7204209563029055。其 W pooled AUC 为 0.7699785867237687；G pooled 值依次为 0.725610278372591、0.7442719486081371、0.7107922912205568。CV 均值、pooled AUC 和种子均值是不同量，不能替代彼此。
+两条law的负a集合均恰好为B={11,14,17,20}。另8个动作变化点30、43、59、73、101、114、150、153的a均正；532个动作未变化的检查全部精确为零。两个law各278行、合计556行完整保全。
 
-Credit-g 实际完成5次 build、15 fits、15000次 Adam更新、24 AUC；五折 W/G 共用训练子集构造的同一 pre，10次 pre 原字身份检查均通过。全部230个历史权重槽位及对应形状相同；五折1190个 pre 节点的比较发现 fold1 和 fold4 各有一处历史差异。fold1 独立诊断已给出具体值相差4个可表示数值间隔；后继完整逐字复核确认，fold4 的另一处差异也为4个可表示数值间隔。历史 Credit 原请求仍是两次 build 后拒绝、0训练/forward/AUC。
+两law的负Δ集合为{1,3,5,6,8,11,14,17,20}。前五点的a为零，损失主要由后续传播而来。因此，直接把全部9个负价值点当成9处局部权重缺陷，会混淆直接动作贡献和后续传播。现在得到的四个直接目标与此前T4/C593仿射分离中的四点完全对应。
 
-这证明的是固定程序与本次固定训练配置在这些已曝光任务上的表现。它没有证明直接编辑普遍优于充分调参的训练，也没有把成品 program 的复播费用当作 GPT 生成该 program 的总费用。Credit 的43→1→1 ReLU结构尤其需要进一步区分预处理贡献、构造初始化和梯度训练贡献。此前文献复现的范围与缺失项继续保留在后文。参见[新配对方法](../wsp_research_continuation_20261220_v58_6016/credit_currentpre/METHOD_CURRENT_PRE_CONTROL_ZH.md)、[实际保存字段](../wsp_research_continuation_20261220_v58_6016/credit_currentpre/actual/RESULT.json)和[Churn/Blood完整报告](../wsp_research_continuation_20261220_v58_6016/recovery/Hepta_CoreWSP_Churn_Blood_Recovery_Actual_Report_ZH.md)。
+这次扫描实际执行了2次全law归一化、578条合法动作边检查、5050个原词解码、306次选定边乘法/累加和556次减法。没有重跑Actor、DP、训练或神经权重生成。child wait4 CPU为0.162758秒，parent含归档0.124046644秒。此前V2因为错误地把任务文件owner条件用于平台解释器而在Popen之前失败；0子进程的原失败及费用完整保留，V3只改为严格核验平台解释器原有uid/gid/mode和完整字节，科学源、输入与资源门不变。参见[完整因果定位报告](../wsp_research_continuation_20261220_v59_6016/causal278/actual/Hepta_Saved278_Actual_Local_Advantage_Report_ZH.md)和[原实际字段](../wsp_research_continuation_20261220_v59_6016/causal278/actual/RESULT.json)。
 
-### 2. 原件恢复、成本及不可改写的历史
+### 2. 八行新比较：恢复方案同时保住两个端点
 
-原三次配对实验的旧 raw 曾在环境重置后丢失，其状态继续为 OBSERVED_TERMINAL_RAW_ARCHIVE_LOST。此次 Churn/Blood 是明示的恢复性复现：每项147原件完整保全，136个角色的 SHA 与旧完整核对报告一致，包括模型、初始化、末点、优化器、标准化和预测。所有已保存 AUC 字和计数一致。新原件没有被冒充为找回的旧原件，也没有增加独立样本量。
+设π_B在B内恢复R3动作，其余保持e6。只恢复负a可证明V_πB≥V_R3，却未必保住e6原有收益；本版给出并实际检查第二层比较：
 
-| 新执行 | 逻辑共享准备+W CPU秒 | 逻辑共享准备+G CPU秒 | 完整 child wait4 CPU秒 | parent自身 CPU秒 |
-|---|---:|---:|---:|---:|
-| Churn 恢复 | 0.157849011 | 7.017504568 | 12.453829 | 0.209160314 |
-| Blood 恢复 | 0.117608803 | 3.965268756 | 9.896694 | 0.218377656 |
-| Credit current-pre | 0.314981891 | 4.184979589 | 11.491337 | 0.248419822 |
+\[
+b=1_B(P_{R3}-I)\Delta,\qquad
+V_{\pi_B}-V_{e6}=(I-P_{\pi_B})^{-1}b.
+\]
 
-两个逻辑臂共享准备，不能把两个逻辑总数相加；完整进程还含导入、依赖原字核验、观察与保存。这些包含关系不同的时钟不相加。上游 Agent 生成、开发及选择 program 的历史费用未知，不记零，不据此宣称完整研发加速比。
+在共同有限DAG上，逆算子是非负矩阵的有限和。本次两条law、四个状态共8个精确b全部严格为正。因此，在原保存价值满足同一Bellman关系、共同DAG、合法动作、支付和固定law身份成立的前提下，
 
-相关原三请求、两次恢复、一次 capture 诊断及此次 current-pre 合计为28次 build、75 fits、75000 Adam更新、120 AUC；这一账本不包括更早官方功能门和 Hepta 其他研究。Credit current-pre 的182原件共1,142,049 B，ZIP为1,224,918 B，SHA bebfcf7a1eab928aa02c2769d999ff20025f6f7be60c11c3d881b6677d12b764。独立父进程已完成归档全成员 roundtrip，原 ZIP 与 PROCESS 在执行器离线之前已保存 Library。恢复后又完成182件原件的独立逐字复核，未重跑科学步骤；[完整实际报告](../wsp_research_continuation_20261220_v58_6016/credit_currentpre/actual/REPORT_ZH.md)与[BYTE_REVIEW](../wsp_research_continuation_20261220_v58_6016/credit_currentpre/actual/BYTE_REVIEW.json)保留全部逐折差异。
+\[
+V_{\pi_B}\ge \max(V_{R3},V_{e6})\quad\text{逐状态成立。}
+\]
 
-详见本版 recovery 两篇实际报告、credit_currentpre 的方法、源码、协议、实际字段与原 PROCESS。全数据/模型原件通过本版 LIBRARY_ORIGINALS.json 指向的已保存包获取。公开源码不包含私有 checkpoint 或状态矩阵。参见[Credit原PROCESS](../wsp_research_continuation_20261220_v58_6016/credit_currentpre/actual/PROCESS_RECEIPT.json)、[原始Library索引](../wsp_research_continuation_20261220_v58_6016/LIBRARY_ORIGINALS.json)及[单fold差异诊断](../wsp_research_continuation_20261220_v58_6016/recovery/Hepta_Credit_G_Fold1_Capture_Actual_Report_ZH.md)。
+四个恢复点本身相对e6严格改善。其他起点的严格改善还依赖新策略到达正b点的概率；本次未求新的到达概率或新价值向量。共同状态策略仍是原278字节计划，SHA c6edf7055a137ac07414cd067bcc33c8739d44f76ac4a058d7368f4ea858d43b。
 
-### 3. 四个动作变化点确实可由单个仿射门分开
+本次观测到的执行为f3caf7、exit0、1次child launch。仅处理8条基线动作边、16次保存Δ解码、各8次mass加法、概率除法、乘法、累加和减法；0全law归一化、0 Actor/训练/DP/LP、新神经参数0。child CPU0.145080秒，parent含归档0.311067511秒，完整父墙钟0.664045555秒。原ZIP140299 B、PROCESS4817 B及续接观察立即保存Library，随后只做40成员完整字节复核。
 
-固定 T={330,333,336,339}，对应第二世界局部状态11、14、17、20，C为其余593个保存状态。一次 phase-I LP 返回后，以原 F64 字解码的有理数检查全部597行；原始裕量和归一化裕量全部保留。
+续接时曾出现工具返回缺失：摘要称末次调用执行过，但原返回不可读，冻结claim/output均不存在。原父进程的独占claim写入和fsync在唯一Popen之前，且没有删除分支；这是有文件系统连续性前提的未launch证据，不能无条件把历史执行数记零。该未知前缀单独保留；本次原源码、限额和独占claim门不变，得到完整可核验终态。本版只对可观察调用计费，不虚构缺失历史成本。
 
-实际结果为 REAL_AFFINE_SEPARATOR_PROVED。最小 signed margin 精确为
+证明同时修正了路径上界的终端计数：H须使P^H=0并覆盖终止残差贡献；若只计H_c个非终止行，粗界应为(H_c+1)||b||∞。详见[完整证明](../wsp_research_continuation_20261220_v59_6016/theory/SAVED_DELTA_CANDIDATE_DOMINANCE_ZH.md)、[独立静审](../wsp_research_continuation_20261220_v59_6016/theory/Hepta_Saved_Delta_Candidate_Dominance_Static_Review_ZH.md)、[八行实际报告](../wsp_research_continuation_20261220_v59_6016/dominance8/actual/Hepta_Saved278_Dominance8_Actual_Report_ZH.md)与[原RESULT](../wsp_research_continuation_20261220_v59_6016/dominance8/actual/RESULT.json)。
 
-178405961588229015422502521615762025055826299 /
-178405961588244985132285746181186892047843328 > 0。
+### 3. 由行为目标到共享权重：原锚点与单门几何
 
-实际1次 LP、25次 solver iteration、103367次命名精确四则运算，0 RREF、0第二solver、0 Actor/DP/训练/神经权重候选。child wait4 CPU为3.286533秒，parent自身0.170736885秒，父流程墙钟3.643379788秒。59原件419,766 B，完整 ZIP 436,039 B，SHA639f240a8372ae6e006ef97cc4e0d40dce315df1f287a6cf9fa731d5f4ce8b3d，已立即 Library 保存。
+此前T4/C593的一次LP加597行精确后验已经证明这四点与其余593点实数仿射可分。归一化方向u的signed margin至少为1。令g_κ(x)=(1+tanh(κu·x̄))/2，则目标欠激活和保护点泄漏均有exp(−2κ)界；单个隐藏单元即可表达一个软门，但释放旧单元的功能损失必须同时计入。
 
-这排除了当前 T4/C593 问题中的“单实数仿射门不可分”障碍。得到的向量仍须检查原始锚点距离、机器误差、实际权重映射与完整保护集；可分离并不自动给出小范数权重编辑。T4 来自动作变化与负价值差的交集，仍不能直接称为完整负局部优势集合。
+固定被释放单元j和接收单元k，把旧w_j合入w_k、新门读出设为v/2、bias加v/2后，精确实数关系为
 
-完整原始状态图、两条 law 的原始转移概率和278个完整精确价值差已绑定到同一次原e6执行。后继因果扫描使用 a=(I−P_e6)Δ，严格复用原求值器的概率归一化和终端语义；不必重跑两套 DP。当前本版不填造尚未执行的 a、负支撑或“已修复”结果。参见[T4实际结果](../wsp_research_continuation_20261220_v58_6016/t4_gate/actual/RESULT.json)、[完整分离向量与最小裕量](../wsp_research_continuation_20261220_v58_6016/t4_gate/actual/PRIMAL_POSTERIOR.json)及[独立父进程回执](../wsp_research_continuation_20261220_v58_6016/t4_gate/actual/PROCESS_RECEIPT.json)。
+\[
+\Delta o=w_j(h_k-h_j)+v g_\kappa.
+\]
 
-### 4. 从定位到实际参数：多门构造与凸读出内层
+保存H的差不是理想tanh差的自动误差上界；机器计算和来源误差仍须显式保留。即使v的Belief分量取零，第一项也可能改变Belief。因此，固定law的价值比较不能直接升级为修改后模型自身belief/law下的完整NDU结论。
 
-已完成的推导给出有限不同目标输入的逐点窄带门。对已选且精确核验的投影方向，设最小目标分离间隔δ>0，取r=δ/3、κ=3m/δ。每个目标用两个 tanh 单元构造门，自身欠激活≤2exp(−2m)，其他目标和保护点的泄漏≤exp(−4m)。
+单门body相对原始锚点的平方距离可写为Aκ²−2B_jκ+C_j，固定κ下的读出距离也保留旧w_j合并、bias和原始head锚点的交叉项。这给出无梯度的必要预算下界，以及固定外层选择下的凸读出内层；不证明全外层或NDU全局最优。
 
-固定宽度合并必须计入被释放单元原有功能：Δo=Σ_j w_j(h_k(j)−h_j)+Σ_t v_t g_t。接收单元必须位于被重写集合之外，因此本具体方案要求2q<宽度；当前q=4、宽度48满足。共享接收单元的读出平方范数交叉项、两阈值输入/偏置，以及相对原始锚点的累计距离均显式保留。
+新原件谱系核对确认：原R4约束只覆盖196个W2/b2坐标，球心为原parent P的head；R3是初值和价值基线。原W1第3列清零单独计费，在该head半径之外。完整P、R3和e6的原字也已追溯；P只做上述列清零后，全部非head字段与R3一致，e6的非head字段与R3一致。因此新W1/b1编辑不能借用196维R4当全网络预算，也不能偷偷把R3改成新球心。完整385项R3原manifest与56项共同编译manifest已逐字核对，详见[原始锚点报告](../wsp_research_continuation_20261220_v59_6016/anchor/Hepta_Original_Head_Anchor_And_Body_Geometry_Boundary_ZH.md)。
 
-独立审阅还修正了一个重要来源条件：保存 F64 H 的精确差不是理想 tanh 差的自动上界。若有|H_j−h_j|≤d_j，则合并界须增加Σ|w_j|(d_j+d_k(j))；否则只能把它当保存激活替代问题，不能假设来源误差为零。固定外层选择且机器误差预算统一有效时，读出内层是严格凸二次目标加凸多面体约束；这不证明外层或真实 NDU 全局最优。
+本版发布完整[固定分离射线推导](../wsp_research_continuation_20261220_v59_6016/fixed_ray/Hepta_Fixed_Separator_Ray_Anchor_Budget_And_Safe_Gate_ZH.md)、[输入和算子预算](../wsp_research_continuation_20261220_v59_6016/fixed_ray/INPUT_INTERFACE_AND_OPERATION_BUDGET_ZH.md)与source-only几何内核。新的完整body几何绑定仍在准备，尚未执行新范数、内层求解或权重候选。T4的原一次LP结果与此次因果结果分开保存；旧报告的“因果尚未计算”属于该阶段历史，不覆盖本版的新实际结果。
 
-[完整证明](../wsp_research_continuation_20261220_v58_6016/theory/MULTIGATE_LOCAL_WEIGHT_REPAIR_ZH.md)和[独立审查](../wsp_research_continuation_20261220_v58_6016/theory/Hepta_Multigate_Independent_Static_Review_ZH.md)在本版 theory 目录。真实值非下降仍来自同一合法基线下每条 law 的全状态 forcing 非负，以及共同DAG或适当瞬态逆；NDU若另有风险、成本或非单调项，必须按实际定义验证。当前新证据主要针对状态门与Continuation Q动作选择，尚未把Belief、Call/Put或Reset统一判为已定位并修复。
+### 4. HIA逆加法48项通过，真实链接入继续推进
 
-### 5. HIA 真实投影完成，逆加法继续原生化
+在已完成真实9093次原生投影之后，HIA inverse-add64的首批48项实际功能验证全部通过：32项语义例、16项前置拒绝，完整返回字、输入、输出、832 B工作区和三页哨兵均与冻结期望一致。使用同一46952 B ELF，SHA ec92e22245338bfbed1837743bebb6ea8ab7b412e11458a252d9bdfcf20d4fa4。
 
-HIA 同一已保存 ELF 完成9,093次真实输入投影：8,901个非零H乘积阈值和192个偏置阈值，全部与原 all147 保存区间一致。21,212个常量分支只核对原件。9,093个完整输入/输出/workspace帧、18,189条事件和全部输入身份已保全。新增编译、reference、inverse、Actor、DP、训练及候选均0。
+内核在有界有限binary64输入上求使RN64(q+c)≥t的最小可表示q，保留ties-to-even和零规范。先前第一次尝试已经完成构建，却因测试工厂struct.pack的8字段只有7个实参而在reference/target之前失败。第二次只补保留零字段，消费原ELF，新增assembly/verify/emit/compile/link全部为零；48 reference与48 native实际完成。原失败的incomplete/unknown标志、异常、事件、构建产物和成本没有改写。
 
-wait4 child CPU5.679886秒，parent2.023311926秒，合计7.703197926秒，终态前墙钟29.023457887秒。局部原生采样与完整工作范围不同，不作加速倍数结论。
+本次144个映射全部关闭，147条事件完整，三条完整页流保全。两次尝试合计父+child CPU1.652323578秒；更早一次source_text生成另计0.024902093秒。局部target CPU记录为零是计时粒度问题，不能称零成本或据此宣称加速。
 
-实际结果已在 hepta-runtime 提交4f19363997d4cb84a7c231f85178b880f7141e78。后继 inverse-add v2 仅完成源码和独立静审，修复一个重复SSA标识，提交d6400b24ee140d5bb46323666ce808209a6e59ef；其48例新功能资格尚未作为本版实际结果。完整147族规划器仍有宿主逆加法与前后缀逻辑，不能由投影通过直接宣布全原生。参见[9093实际报告](https://github.com/TrillionniumFoundation/hepta-runtime/blob/4f19363997d4cb84a7c231f85178b880f7141e78/experiments/weight/hia_project26_real147_20261221_v1/README_ZH.md)和[inverse-add v2源码状态](https://github.com/TrillionniumFoundation/hepta-runtime/blob/d6400b24ee140d5bb46323666ce808209a6e59ef/experiments/weight/hia_inverse_add64_20261221_v2/README_ZH.md)。
+完整源码、两次实际小件、字节复核和Library索引已推送hepta-runtime提交[c1be5e6c6180219f75b120b5480b5ca489ebe3d8](https://github.com/TrillionniumFoundation/hepta-runtime/commit/c1be5e6c6180219f75b120b5480b5ca489ebe3d8)，50件702754 B已完整远端读回。详见[实际报告](https://github.com/TrillionniumFoundation/hepta-runtime/blob/c1be5e6c6180219f75b120b5480b5ca489ebe3d8/experiments/weight/hia_inverse_add64_actual48_20261221_v2/QUALIFICATION_REPORT_ZH.md)。下一步把同一ELF接到原all147保存的18117条真实逆加法链，直接消费原t/c/期望阈值字，不重跑已完成的48例、9093投影或宿主逆像。本版尚未把18117条列为实际通过。
 
-### 6. Pocket4 当前实际状态
+### 5. 直接编辑与训练的质量对照及消融方向
 
-此次全量读回仍是9,988 B adapter，SHA94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0，与先前完全相同。源控制时间为纽约2026-12-21 08:51:03.102，评估时间08:51:28.244；这些设备时钟单列，不覆盖用户日历基准2026-12-20。
+三项已曝光开发任务保持原固定比较结果：W复播官方统计权重构造，G同预处理、同架构、三个固定种子，各1000步full-batch Adam，只取末点。未增加新的AUC或把恢复性复现计成独立样本。
 
-控制器为 HOLD_NEW_TRAINING_FORWARD_WINDOW，114 completed、2 failed、0 running、0 admitted。当前两个阻塞是 HOST_FULL_MEMORY_PSI_PRESSURE 和 TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT。MemAvailable为13,065,105,408 B，full memory PSI avg10/avg60为0.42/0.56，manual hold=false，worker_launch_authority=false。不能据内存可用量单项推翻原资源门或从观察量推定压力因果。
+| 数据集 | W 五折平均AUC | G 三种子平均CV AUC | 已观察结果 |
+| --- | ---: | ---: | --- |
+| Churn | 0.9267693756411562 | 0.872173119447587 | W高于三个固定G种子 |
+| Credit-g current-pre | 0.7711130176161062 | 0.7281634637382749 | W高于三个固定G种子；部分fold由G胜出 |
+| Blood | 0.750309877955759 | 0.7501676519196542 | 均值接近，G seed1高于W |
 
-候选8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a仍是NO_FORWARD_TRIAL、future observations=0。71项历史REJECTED和1005 observed/3431 censored是旧评估池，非新候选的前向结果。automatic_trading=false、orders=0。本次未更改生产权重、服务、资源门或订单，也没有从source_scan_performed=false推断报价链已恢复。原字来源见[Pocket4公开观察摘要](../wsp_research_continuation_20261220_v58_6016/pocket4/PUBLIC_SUMMARY.json)。
+Credit-g共享当前训练折预处理的对照已经闭合；历史pre差异和原失败仍保留。下一项最小消融已形成[方法与映射源码](../wsp_research_continuation_20261220_v59_6016/initialization_source/METHOD_SOURCE_ONLY_ZH.md)：每折比较统计W初始化与原seed0初始化，均固定1000步Adam，计划10 fits、10000更新、12 AUC，实际尚未执行。训练折统计量直接复用并保留其原拟合成本，转换到同一标准化坐标；训练前保存初始logits的完整差异，不假设F64函数逐字等价。此实验只识别给定预处理下的初始化效果，预处理贡献仍是独立问题。原程序的类别监督统计位于pre、数值分箱证据位于权重，不能把它描述成无需标签的任意权重理解。完整driver和执行封套仍在准备，不用测试AUC选择种子或停止点。
 
-### 7. 剩余实质工作与执行状态
+当前COREWSP相关已观察账本仍为28 build、75 fits、75000 Adam更新、120 AUC。成品program的复播成本不包含历史GPT生成、调试和选择程序的费用，未知部分不记零。详见[上一版完整配对报告](../wsp_research_continuation_20261220_v58_6016/Hepta_WSP_Research_V58_20261220_ZH.md)。此前最新论文、官方代码与复现范围的审查继续保留在后文；本版新实际结果来自本项目，未冒称复现了ASPIRE的全部实验或通用REA能力。
 
-| 原目标 | 本版完成 | 仍需实测或证明 |
-|---|---|---|
-| 直接构造与训练质量 | 三任务固定配对；全部新原件持久化 | 预处理/初始化/梯度的贡献消融，不能由三任务外推交易 |
-| 权重级因果定位 | 同次P/Δ来源已绑定；精确分解和修复充分条件 | 278状态双law负advantage支撑实算 |
-| 表示与共享权重修复 | T4/C593严格可分；多门完整误差与范数推导 | 预算内实际参数、机器动作和全保护集验证 |
-| Hepta全局价值 | 原177世界与各端点结果保留 | e6仍有446/440负状态；新平均值不能覆盖回退 |
-| HIA原生WSP | 真实9093投影通过 | inverse-add、完整约束传播及规划器接入 |
-| Pocket4实际采用 | 当前状态与完整adapter重新核对 | 合格训练窗口、成熟标签和真实前向试验 |
-| 云资源 | 原请求和已观察终态保留 | 旧UNKNOWN上传/执行不能凭本地结果关闭 |
+### 6. 六类模块与原目标的实际状态
 
-新两项实验都在执行器离线前正常终态并进入Library；恢复后确认原workspace原件仍在。后继未启动科学任务保持未执行，不重跑已经完成的请求。此前Colab/Kaggle UNKNOWN对象没有被本地成功改写。没有建立每小时续研自动任务，也没有用长时间空跑代替推导。
+| 模块或目标 | 本版具体进展 | 仍需闭合的实质问题 |
+| --- | --- | --- |
+| 状态表示 | 四个直接负优势点可与593保护点分开；原参数锚点确认 | 在实际参数与机器误差约束内实现同一行为 |
+| First-Passage / Reset | 固定原图和终止语义纳入因果比较 | 新权重下的动态状态/重置及端到端验收；未声称新修复 |
+| Call / Put双通道 | 读出及合法动作、tie顺序纳入构造合同 | 共享参数修改后的通道耦合、对称性及保护集 |
+| Belief | 明确零新Belief门读出仍可能有merge影响 | 实际Belief输出、own-law变化及误差预算 |
+| Continuation Q | 四状态恢复在固定law下同时不低于R3/e6 | 真正机器Actor实现πB，并验证其他固定世界 |
+| NDU全局控制 | 固定law下逐状态价值比较有精确依据 | 风险、费用等非单调项和完整原NDU目标 |
+| HIA原生WSP | 9093真实投影、48逆加法功能项通过 | 18117真实逆加法、整个规划/写入/验证/回滚链 |
+| 质量与成本比较 | 三任务固定W/G结果和完整费用保全 | 初始化与梯度消融、更强等预算训练及交易效果 |
 
-本版保存真实进展、尚缺结果和可复核原件，不声称全部blocker闭合、生产收益提升或已完成连续20小时研究。
+Pocket4最后一次已保存只读观察仍为HOLD_NEW_TRAINING_FORWARD_WINDOW，114 completed、2 failed、0 running、0 admitted；候选8fe51f…仍是NO_FORWARD_TRIAL、future observations=0，automatic_trading=false、orders=0。原阻塞为host full memory PSI与训练/前向窗口不匹配。该段引用V58观察，不冒充本版重新采集；源时间单列保留，用户日历仍按2026-12-20 America/New_York。见[Pocket4原观察摘要](../wsp_research_continuation_20261220_v58_6016/pocket4/PUBLIC_SUMMARY.json)。
+
+Colab/Kaggle原UNKNOWN上传/执行没有被本地成功覆盖；不从未知状态推出云任务已静止，也不改变原资源门。已完成实验的完整原件优先持久化，source-only任务与实际终态分别记录。下一步沿新权重构造、真实18117接口、初始化消融并行继续；本版不声明所有blocker闭合、生产收益提高或已完成连续20小时研究。
 
 ## 二、Pocket4 实际模型和训练收益
 
