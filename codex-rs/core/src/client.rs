@@ -78,6 +78,7 @@ use codex_otel::SessionTelemetry;
 use codex_otel::current_span_w3c_trace_context;
 use codex_protocol::auth::AuthMode;
 
+use codex_extension_api::HostedModelConfigurationOwnerV1;
 use codex_extension_api::ModelProviderPolicyError;
 use codex_extension_api::ModelProviderRequestKind;
 use codex_extension_api::ModelProviderTerminal;
@@ -248,6 +249,9 @@ fn session_telemetry_for_request(
     )
 }
 
+#[path = "client_hosted_configuration.rs"]
+mod hosted_configuration;
+
 /// Session-scoped state shared by all [`ModelClient`] clones.
 ///
 /// This is intentionally kept minimal so `ModelClient` does not need to hold a full `Config`. Most
@@ -270,6 +274,7 @@ struct ModelClientState {
     disable_websockets: AtomicBool,
     agent_identity_session_fallback: AgentIdentitySessionFallback,
     cached_websocket_session: StdMutex<WebsocketSession>,
+    hosted_configuration: HostedModelConfigurationOwnerV1,
 }
 
 /// Resolved API client setup for a single request attempt.
@@ -653,6 +658,7 @@ impl ModelClient {
                 disable_websockets: AtomicBool::new(false),
                 agent_identity_session_fallback: AgentIdentitySessionFallback::default(),
                 cached_websocket_session: StdMutex::new(WebsocketSession::default()),
+                hosted_configuration: HostedModelConfigurationOwnerV1::default(),
             }),
             agent_identity_policy,
             prompt_cache_key_override: None,
@@ -1903,6 +1909,7 @@ impl ModelClientSession {
         let mut provider_auth_recovery_attempted = false;
         let mut pending_retry = PendingUnauthorizedRetry::default();
         let mut memory_retry_index = 0;
+        let mut hosted_configuration = None;
         loop {
             let client_setup = self.client.current_client_setup().await?;
             let retry_config = client_setup.api_provider.retry.clone();
@@ -1961,6 +1968,17 @@ impl ModelClientSession {
                 .prepare_response_items_for_request(&mut request.input, &client_setup.api_provider);
             let request_session_telemetry =
                 session_telemetry_for_request(session_telemetry, &request);
+            let configuration = self
+                .client
+                .hosted_configuration_for_attempt(
+                    &mut hosted_configuration,
+                    &client_setup.api_provider.name,
+                    provider_policy_context.map(|context| context.request_kind),
+                    prompt,
+                    model_info,
+                    &request,
+                )
+                .map_err(model_provider_policy_error)?;
             let mut effective_request = None;
             let mut has_ephemeral_input = false;
             let mut ephemeral_final_use_guard = None;
@@ -1996,6 +2014,9 @@ impl ModelClientSession {
                 let model_context_window = model_info.resolved_context_window().map(|window| {
                     window.saturating_mul(model_info.effective_context_window_percent) / 100
                 });
+                // Only the actual host can bind this private owner to this send.
+                // Contributors receive a read-only observation, not a writer.
+                context.turn_store.insert(configuration.clone());
                 let ephemeral_input = resolve_ephemeral_model_input(
                     context,
                     &attempt,
@@ -2004,6 +2025,18 @@ impl ModelClientSession {
                 )
                 .await
                 .map_err(model_provider_policy_error)?;
+                let attached_configuration = context
+                    .turn_store
+                    .get::<codex_extension_api::HostedModelConfigurationObservationV1>()
+                    .ok_or_else(|| {
+                        model_provider_policy_error(ModelProviderPolicyError::new(
+                            "hosted_model_configuration_binding_lost",
+                            "the host configuration observation was removed during contribution",
+                        ))
+                    })?;
+                configuration
+                    .require_same_observation(&attached_configuration)
+                    .map_err(model_provider_policy_error)?;
                 let ephemeral_binding = ephemeral_input.map(|prepared| {
                     let (item, binding, final_use_guard) = prepared.into_parts();
                     ephemeral_final_use_guard = final_use_guard;
@@ -2146,7 +2179,8 @@ impl ModelClientSession {
                 client_setup.api_provider,
                 client_setup.api_auth,
             )
-            .with_telemetry(Some(request_telemetry), Some(sse_telemetry));
+            .with_telemetry(Some(request_telemetry), Some(sse_telemetry))
+            .with_dispatch_guard(hosted_configuration::dispatch_guard(&configuration));
             let client = if has_ephemeral_input {
                 client.with_redacted_response_diagnostics()
             } else {
@@ -2164,6 +2198,18 @@ impl ModelClientSession {
                         .await
                 {
                     return Err(terminal_error);
+                }
+                return Err(model_provider_policy_error(error));
+            }
+
+            if let Err(error) = configuration.revalidate() {
+                if let Some(attempt) = admitted_provider_attempt.take() {
+                    attempt
+                        .finish_immediate(
+                            /*http_status*/ None,
+                            "hosted_model_configuration_revalidation",
+                        )
+                        .await?;
                 }
                 return Err(model_provider_policy_error(error));
             }
@@ -2375,6 +2421,7 @@ impl ModelClientSession {
             .map(AuthManager::unauthorized_recovery);
         let mut provider_auth_recovery_attempted = false;
         let mut pending_retry = PendingUnauthorizedRetry::default();
+        let mut hosted_configuration = None;
         loop {
             let client_setup = self.client.current_client_setup().await?;
             let active_provider_policies = provider_policy_context.map(|context| {
@@ -2395,6 +2442,21 @@ impl ModelClientSession {
                 responses_metadata,
                 &client_setup.api_provider,
             )?;
+            let configuration = self
+                .client
+                .hosted_configuration_for_attempt(
+                    &mut hosted_configuration,
+                    &client_setup.api_provider.name,
+                    if warmup {
+                        Some(ModelProviderRequestKind::Prewarm)
+                    } else {
+                        provider_policy_context.map(|context| context.request_kind)
+                    },
+                    prompt,
+                    model_info,
+                    &request,
+                )
+                .map_err(model_provider_policy_error)?;
             let mut websocket_metadata = responses_metadata.clone();
             websocket_metadata.routing_hint = self.client.build_routing_hint_header(
                 client_setup.auth.as_ref(),
@@ -2451,6 +2513,12 @@ impl ModelClientSession {
                 Err(err) => return Err(provider.map_api_error(err)),
             }
 
+            configuration
+                .revalidate()
+                .map_err(model_provider_policy_error)?;
+            if let Some(context) = provider_policy_context {
+                context.turn_store.insert(configuration.clone());
+            }
             let provider_policy_active = active_provider_policies
                 .as_ref()
                 .is_some_and(|active| !active.is_empty());
@@ -2622,29 +2690,18 @@ impl ModelClientSession {
                     "websocket connection is unavailable".to_string(),
                 )));
             };
-            let stream_result = match admitted_provider_attempt.as_ref() {
-                Some(attempt) => {
-                    websocket_connection
-                        .connection
-                        .stream_request_single_attempt(
-                            ws_request,
-                            self.websocket_session.connection_reused(),
-                            Some(Arc::clone(&self.turn_state)),
-                            attempt.dispatch_metadata(),
-                        )
-                        .await
-                }
-                None => {
-                    websocket_connection
-                        .connection
-                        .stream_request(
-                            ws_request,
-                            self.websocket_session.connection_reused(),
-                            Some(Arc::clone(&self.turn_state)),
-                        )
-                        .await
-                }
-            };
+            let stream_result = websocket_connection
+                .connection
+                .stream_request_with_dispatch_guard(
+                    ws_request,
+                    self.websocket_session.connection_reused(),
+                    Some(Arc::clone(&self.turn_state)),
+                    admitted_provider_attempt
+                        .as_ref()
+                        .map(|attempt| attempt.dispatch_metadata()),
+                    hosted_configuration::dispatch_guard(&configuration),
+                )
+                .await;
             if let Some(original_item_ids) = original_item_ids {
                 for (item, original_item_id) in request.input.iter_mut().zip(original_item_ids) {
                     item.set_id(original_item_id);
