@@ -10,7 +10,7 @@
 2. 两个真实 HCSNQ001 checkpoint 的固定 body 七臂对照全部完成。12 个非零候选的官方划分准确率都低于原模型，已全部拒绝。闭式解降低代理 logit MSE，却恶化了分类、交叉熵与概率 Brier。
 3. 已实现并实际执行原生 HIA 因果作用域内核，配套真实模型上下文绑定与缓存失效规划。它能提前拒绝“修改无法影响所声称指标”的方案。完整生产 owner/MCP 接线仍需完成。
 
-运行时成果已发布为 [hepta-runtime 提交 62ab28dd2035b14e573a5e2f80bf503e5566f418](https://github.com/TrillionniumFoundation/hepta-runtime/commit/62ab28dd2035b14e573a5e2f80bf503e5566f418)，分支 research/wsp-causal-scope-20261220-ef9a。参见[完整组件与重建入口](https://github.com/TrillionniumFoundation/hepta-runtime/tree/62ab28dd2035b14e573a5e2f80bf503e5566f418/experiments/weight/hia_causal_scope_20261220)。
+运行时成果已发布为 [hepta-runtime 提交 889f970fb030831a34d5d78d0ebf293288e616a8](https://github.com/TrillionniumFoundation/hepta-runtime/commit/889f970fb030831a34d5d78d0ebf293288e616a8)，分支 research/wsp-causal-scope-20261220-ef9a。参见[完整组件与重建入口](https://github.com/TrillionniumFoundation/hepta-runtime/tree/889f970fb030831a34d5d78d0ebf293288e616a8/experiments/weight/hia_causal_scope_20261220)。
 
 本目录保留科学协议、全部候选冻结身份、负结果和复现入口。主证据：[PROTOCOL.json](study/PROTOCOL.json)、[TEST_RESULT.json](study/TEST_RESULT.json)、[DECISION_RECEIPT.json](study/DECISION_RECEIPT.json)、[REPRODUCE.md](study/REPRODUCE.md)。拒绝候选是研究验收决定，没有激活线上权重，不能据此声称生产原子回滚已执行。
 
@@ -66,7 +66,7 @@ $$
 
 主模型的F32 temperature=[1,1,1] buffer不参与此forward；独立ACT temperature=2688.9150390625实际用于float64 softmax。不能仅凭大logits诊断“缺温度”。
 
-来源和完整图见[已发布Laya绑定](https://github.com/TrillionniumFoundation/hepta-runtime/tree/62ab28dd2035b14e573a5e2f80bf503e5566f418/experiments/weight/hia_causal_scope_20261220/laya)。
+来源和完整图见[已发布Laya绑定](https://github.com/TrillionniumFoundation/hepta-runtime/tree/889f970fb030831a34d5d78d0ebf293288e616a8/experiments/weight/hia_causal_scope_20261220/laya)。
 
 ### 2.4 后续追溯：历史输入身份、Reset 与 ACT 语义
 
@@ -97,6 +97,8 @@ ACT在这里是ACT/ESCALATE的父模型答案处理判定，不是BUY/SELL或交
 | [Reusable Neural Representations for HAR](https://arxiv.org/abs/2612.28354)，12月17日 | 确定性公式构造encoder，探针评价 | encoder无预训练不代表最终分类器无需拟合；代码下载本次未完全核验 |
 | [Beyond Training in HAR](https://arxiv.org/abs/2612.29121)，12月17日 | 与小数据预算常规训练对照 | 四个所测数据集上10%数据训练仍优于WSP |
 | [WISP](https://arxiv.org/abs/2612.29333)，12月17日 | 图像/传感器反馈、小型闭环控制器直接编写 | [作者页](https://um-arm-lab.github.io/wisp/)当时仍标代码待发布，不能称机器人结果已复现 |
+
+另核验了12月15日的KAN编程初始化与12月16日的Weight-Space Response Oracles，补充了结构化参数、编程后拟合以及执行语义与权重解释的区分；详见[LITERATURE_UPDATE.md](LITERATURE_UPDATE.md)。这两篇没有被计入本轮方法复现。
 
 本轮没有把历史归档中已经完成的WeightCode SCAN重放、WeightLoop测试或工具库验证重复计入。此前SCAN的99.8053%来自官方归档编辑程序重放，不能变成本轮GPT新发现电路。真正新增的是实际Laya绑定、HCSN受控实验、收敛补充与HIA原生组件。
 
@@ -268,7 +270,13 @@ scope通过仅允许进入后续评估，始终不声明model_quality_proven或p
 
 ### 7.3 复用既有事务
 
-已发布62ab28…包含既有Rust artifact/cohort事务：完整文件SHA、tensor descriptor与声明的五项identity、精确字节写集、journal、预算和恢复源文件身份。HIA补丁与EvaluationSubject读回接口在[固定研究提交b87cdd](https://github.com/TrillionniumFoundation/hepta-runtime/tree/b87cddaffb3afe1d7c9d854a77f9d74af7e6a0d8/src/mcp)，不能把两条分支独立通过的组件视为已集成。
+既有Rust artifact/cohort事务记录完整文件SHA、tensor descriptor与声明的五项identity、精确字节写集、journal、预算和恢复源文件身份。HIA补丁与EvaluationSubject读回接口在[固定研究提交b87cdd](https://github.com/TrillionniumFoundation/hepta-runtime/tree/b87cddaffb3afe1d7c9d854a77f9d74af7e6a0d8/src/mcp)。本轮另将[真实归档读回验证器](https://github.com/TrillionniumFoundation/hepta-runtime/tree/889f970fb030831a34d5d78d0ebf293288e616a8/experiments/weight/hia_causal_scope_20261220/owner_projection)发布到889f970；它与原入口执行、生产部署分别记录。
+
+该验证器以真实Belief49私有owner归档为正例，共18种独立情形通过。核对两份owner记录、每份完整的两个成员和49个已编辑F32值，重建候选全文件及恢复文件，验证描述符、编辑索引、原生artifact身份与原始五项identity；12个原私有文件在验证后保持不变。重复格式/布局验收没有算作36种情形。
+
+它拒绝成员遗漏、额外成员、重复成员以及任一评估身份差异。旧Belief49依赖身份与本轮Laya绑定不同，保持旧值并拒绝混用。原journal request digest依赖未纳入这12文件的旧根路径、状态及编译文件，未重算；预算范数也未重算，相关声明仍限定为原记录读回。
+
+该组件没有做模型前向、训练、重新patch或restore，也没有部署服务。其read_cohort执行标志、完整BehaviorContext、模型质量和生产准入均为false，不能将18个归档用例视为原生产入口已经接通。
 
 完整流程是：真实loader读取→机制假设→scope检查→确定性编辑程序→影子patch与读回→失效缓存重算→旧能力/任务/风险/NDU验收→owner原子发布影子artifact；失败时另建恢复artifact并核对原始全文件SHA。现有restore不覆盖源/候选，也不切换生产incumbent。scope/context是其中新增的前置环节。
 
@@ -299,6 +307,7 @@ Hepta解析结构适合缩小写集、检查概率与单调性、构造可直接
 | 候选验收决定 | 已完成 | 保留两个原模型，拒绝12个非零候选 |
 | 干净恢复科学输入 | 已完成 | 10个输入逐字节一致 |
 | 原生scope与host边界 | 已完成组件验证 | 29292原生用例、33上下文用例和实际绑定 |
+| 真实owner归档完整投影 | 已完成独立验证器 | 18种情形、两个完整成员与49个编辑值；未等同原read_cohort入口 |
 | Laya新增独立质量证据 | 未闭合 | 无新成熟标签，行情陈旧；历史五类证据已追溯，完整live数值/loader上下文仍不足 |
 | 全局NDU实际闭环 | 未闭合 | 目标、状态、执行和transition统一绑定不足 |
 | 完整HIA WSP owner/MCP集成 | 未闭合 | 新scope/context尚未接入全模型生产链 |
@@ -325,6 +334,7 @@ Hepta解析结构适合缩小写集、检查概率与单调性、构造可直接
 - [验收决定](study/DECISION_RECEIPT.json)
 - [逐行预测持久化限制](study/PREDICTION_PERSISTENCE_LIMITATION.json)
 - [研究文献](study/literature_review.md)
+- [结构化参数与混合求解文献补充](LITERATURE_UPDATE.md)
 - [公开文件清单](study/PUBLICATION_MANIFEST.json)
 
 仓库实际公开。发布原创代码、协议、汇总结果、身份与分析，不含私有Laya权重、行情行、订单、凭据、二进制候选或原数据归档。公开HCSN输入由固定来源恢复。
