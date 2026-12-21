@@ -1,10 +1,21 @@
 # Completion-aware NDU control
 
-The current consolidated report is [RESULTS_ZH.md](RESULTS_ZH.md). It includes
-the completed S32 and pre-frozen pure-supervised control, exact output/cost
-diagnostics, native Rust results, and remaining integration work.
+The current audit and continuation report is
+[continuation_20261220/REPORT_ZH.md](continuation_20261220/REPORT_ZH.md).
+It covers the fixed main/candidate source comparison, actual critic-intercept
+repair, participant-level task-risk selection, K-event recursive derivatives,
+signed-value native HIA checks, actual CPU autograd qualification of the frozen
+production functions, and unresolved real training/integration work.
 
-Current evidence:
+Completed conditional-generator, Qwen v2/v3 and prior v4 status are consolidated
+in [conditional_bridge_20261219/README.md](conditional_bridge_20261219/README.md).
+The earlier S32 record remains in [RESULTS_ZH.md](RESULTS_ZH.md).
+
+## Historical S32 checkpoint
+
+The following bullets describe the earlier S32 checkpoint. Later native HIA
+and conditional-generation evidence is linked above; these historical status
+statements should not be read as the current complete project status.
 
 - The completion solver, owner and CHOOSE_COMPLETION process protocol passed
   185 native tests at c00e737b, with zero skipped tests. Later formatting was

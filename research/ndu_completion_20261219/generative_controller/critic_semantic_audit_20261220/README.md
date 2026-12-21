@@ -92,6 +92,11 @@ does not establish held-out, subgroup, or conditional calibration.
 - Result summaries bind inputs, source and observed execution time. The audit
   verified 736 frozen decisions and 384 independently computed output scores.
 
+The retained audit summary's `source_commit: 5030a5af` identifies the audited
+repository baseline. The new analysis script is separately bound by
+`analysis_source_sha256`; it was added later and is not claimed to exist in
+that baseline commit or to have been preregistered before the old results.
+
 Each context has one observed path per action. Aggregate residual and proper-loss
 diagnostics do not prove pointwise conditional calibration or population-level
 significance. The hindsight envelope reads targets and both outputs, is
