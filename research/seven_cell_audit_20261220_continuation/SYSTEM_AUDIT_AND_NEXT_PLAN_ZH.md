@@ -212,6 +212,16 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 独立审阅发现 wrapper 返回类型比契约宽；已由 c_uint64 修为 c_uint32，并重新完成同一固定验收，保留修正前证据。最终以 evidence_v2 为准。该切片是连续平滑模型的导数近似，不是整数舍入映射的精确导数；不包含完整 optimizer、在线 eligibility 或真实任务收益。
 
+### 原生共享drive学习闭环已经实际执行
+
+[hia_temporal_drive_learning_native](hia_temporal_drive_learning_native/README_ZH.md)在执行前固定lambda=1、omega=1/2、四步时间、target=(1/8,-1/16)、eta=1/2和32次更新。新增HIA terminal loss/adjoint与有界shared-gradient sum/update，连接既有forward/VJP；宿主只调度和传递真实输出bytes，整数/Fraction oracle不回填数值。
+
+全部325次科学调用（132 forward、33 loss/adjoint、128 VJP、32 update）及34次控制实际完成。两个Q12 drive从[0,0]到[534,-538]，实际损失从5/512到2069729/35184372088832，约5.8825e−8。18轮参数变化且实际严格下降，15轮还满足预先保守误差界对实际下降的保证；后14轮量化平台完整保留，未修改协议。
+
+真实量化loss与连续shadow loss分开记录；范围检查、两阶段VJP舍入、共享累加和参数量化都进入误差预算。15项非法输入与2项域外候选保持全部buffer无写。四模块构建wall0.243667956s；验证进程wall0.028486367s，359入口累计0.000395490s含ctypes，均为本次成本记录，不是速度比较。
+
+完整ZIP为2,867,485 bytes，363个payload加内嵌manifest，SHA-256 f154324dd7dc690ee22d1230efa6a8d10afb2f53756f14a1a218caf68e5be1c3。保留实际编译器、四模块、全部before/after及32轮精确轨迹。执行前已修正JSON经JavaScript Number往返造成的精度错误，原被拒设计留存；执行使用字符串有理数与向上舍入显示。该结果关闭固定有界线性组件的原生学习路径，真实任务泛化、全部kernel参数学习和durable adoption仍另行验收。
+
 ### scalar 时间信用到真实产品 head
 
 新增 ScalarCreditUpdatePortV1：一个 action-weight 坐标、1–64 对训练观察，通过原产品 temporal-credit 算术生成 Q24 增量，再经真实 CellHeadV1 构造可重载候选。测试中的信用增量 1/4 将权重 1 改为 1.25，真实 head 输出由 1 改为 1.125；冻结的 value、uncertainty、abstain 和源 payload 保持不变。
@@ -273,7 +283,7 @@ F(\theta-\eta(g+e))
 
 关于多cell同时更新的交叉影响、共享参数所有权及有界误差下的协调条件，见 [CELL_CREDIT_AND_COMPOSITION_ZH.md](CELL_CREDIT_AND_COMPOSITION_ZH.md)。文中给出严格凸三参数反例：各cell单独的精确坐标更新都改善目标，而同时采用使目标增加到原来的9/4。这是解析反例，不是新增任务实验；局部正确不能代替全局信用与联合采用条件。
 
-固定时间核下共享drive的后续学习设计及误差推导见 [DRIVE_LEARNING_BOUND_ZH.md](hia_temporal_learning_native/DRIVE_LEARNING_BOUND_ZH.md)。既有forward驱动为Q12、VJP先舍入β再舍入δβ，推导已计入两次梯度舍入和参数舍入；设计文件不作为该学习循环已执行的证据。
+固定时间核下共享drive的推导见 [DRIVE_LEARNING_BOUND_ZH.md](hia_temporal_learning_native/DRIVE_LEARNING_BOUND_ZH.md)。既有forward驱动为Q12、VJP先舍入β再舍入δβ，推导计入两次梯度舍入和参数舍入。相应32轮实际闭环与完整证据已交付于 [README_ZH.md](hia_temporal_drive_learning_native/README_ZH.md)；其任务与参数域保持上述有限范围。
 
 ## 11. 下一阶段按依赖推进
 
@@ -282,7 +292,8 @@ F(\theta-\eta(g+e))
 | 已完成 | 完整固定协议复现及干净目录重建交付 | 全部源码/模型/预测/输入及独立审阅可回读；原历史字节仍未恢复 |
 | P0 | 把 scalar-credit 接到现有真实数据与工件接纳、训练 owner | 父工件与 bundle 真实匹配，attempt 可恢复，独立评价后由下一 run 消费 |
 | 已完成（数值） | 强普通线性基线的 HIA 数值资格 | 6,144行实际native、逐行精确误差及符号、完整trace/build；产品owner接入另行验收 |
-| P1 | PRED 的有界累加器、优化器及时间状态版本 | 连续梯度到更新制品的真实闭环，重启一致，任务损失和旧任务保持 |
+| 已完成（有限组件） | HIA共享drive的有界累加和Q12学习更新 | 固定32轮、325科学native调用、完整误差递推、18实际下降及14平台 |
+| P1 | PRED 的完整参数学习、优化器及时间状态版本 | 更多参数/真实任务，重启一致，未来任务损失和旧任务保持 |
 | P1 | 扩展任务族并识别 PRED 负贡献原因 | 保留线性对照，新增隐藏状态/非线性/不规则时间；容量、损失、正则、replay 分因素比较 |
 | P1 | Kernel/State 封装与既有 capability/DefinitionV2 合同接线 | 两种以上内核沿同一 owner 执行，旧请求/状态迁移语义清晰，避免复制 executor |
 | P1 | 七类真实能力逐项形成 | 每类有可观察任务结果，而非只有角色名或字段检查 |
