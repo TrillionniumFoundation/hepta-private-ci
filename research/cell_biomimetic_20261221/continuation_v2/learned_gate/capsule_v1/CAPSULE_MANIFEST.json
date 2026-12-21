@@ -1,0 +1,45 @@
+{
+  "archival_scope_note": "inner run/CAPSULE_RESULT sealed before packing; original cwd final receipt/stdout reports archive wall, CPU and hash; archive contains every original source/log/partial output plus member manifest and never itself",
+  "checks": [
+    "AST only",
+    "embedded ZIP exact byte hash",
+    "normalized runnable source equals reviewed core",
+    "20 safe ZIP entries and all frozen member hashes",
+    "original 20 source files unchanged"
+  ],
+  "created_at_utc": "2026-12-21T18:44:21.745304+00:00",
+  "data_generated": false,
+  "execution_contract": {
+    "artifact_in_original_cwd": "learned-gate-evidence.tar.gz",
+    "automatic_retry": false,
+    "create_only_subdir": "learned_gate_capsule_run_v1",
+    "new_verifier_fits": 0,
+    "planned_fit_calls": 8,
+    "root_outer_worker_seconds_intended": 900,
+    "science_children": 2,
+    "shared_scientific_timeout_seconds": 600
+  },
+  "files": [
+    {
+      "bytes": 22177,
+      "path": "DRIVER_CORE.py.txt",
+      "sha256": "148d71d9f88c41f01d3005d68c67937f4126bda9cbc64e51162f81db80844824"
+    },
+    {
+      "bytes": 90494,
+      "path": "capsule_driver.py",
+      "sha256": "68f183d253cde5571d775f218cdf53bbeb78070fe59a02d0dd5ce8e98b75cacf"
+    }
+  ],
+  "fits": 0,
+  "resource_scope_note": "child CPU/RSS from wait4 per child; driver CPU is parent-process delta and RSS lifetime highwater, potentially persistent Colab-kernel baseline/overhead; not capsule-exclusive in inline execution",
+  "root_review": "PASS_FINITE_STATIC_REVIEW_ONLY of exact core148d71d9...; no scientific execution implied",
+  "run_called": false,
+  "schema": "hepta.learned_gate.capsule_source_freeze.v1",
+  "scientific_execution": false,
+  "source_files_unchanged": 20,
+  "source_freeze_sha256": "3ac75e5a5e873aa8111add481b5109f971f120fdaf1a88d20b48e4e4c66b7c5e",
+  "source_zip_bytes": 51256,
+  "source_zip_sha256": "1d5f590867d58601095c05f11dc6ea678383c32b564f5fd34c04118ad7b63de0",
+  "submit_called": false
+}
