@@ -1,0 +1,136 @@
+{
+  "automatic_retry": false,
+  "checkpoint_loaded": false,
+  "cleanup_scope": "subprocess.run owns direct waits; cloud runtime release is separately observed",
+  "created_placeholders": [
+    {
+      "path": "ndu_nf4_probe.json",
+      "status": "not_started"
+    },
+    {
+      "path": "ndu_nf4_probe.stdout.log",
+      "status": "not_started"
+    },
+    {
+      "path": "ndu_nf4_probe.stderr.log",
+      "status": "not_started"
+    }
+  ],
+  "elapsed_seconds": 1.01880281199999,
+  "error": "Declared subprocess failed without retry: install",
+  "error_type": "RuntimeError",
+  "expected_subprocesses": 2,
+  "model_downloaded": false,
+  "parent_exit_requires_provider_terminal": true,
+  "passed": false,
+  "python": {
+    "executable": "/usr/bin/python3",
+    "version": "3.13.18"
+  },
+  "retained_artifacts": {
+    "ndu_nf4_install.stderr.log": {
+      "bytes": 80,
+      "sha256": "04c8ad8d521e99e93492fa15eda0db3dff3717de2461d6c3138a8186a6faed4e"
+    },
+    "ndu_nf4_install.stdout.log": {
+      "bytes": 628,
+      "sha256": "4aa3474d3d50e9e2517a15852bdd3ab0dbb2fb5317c1e956320f067e0a382230"
+    },
+    "ndu_nf4_probe.json": {
+      "bytes": 193,
+      "sha256": "e021b5fd9fd6c32b6294010c853be9a7b59a5adf13942594fbb12ac183e9fa07"
+    },
+    "ndu_nf4_probe.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ndu_nf4_probe.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "schema": "hepta.ndu.omni.nf4-compatibility.execution.v1",
+  "source_material": {
+    "child_sha256": "90f532154cf4de784b090b282f5c1eb44939ce321c703cef90031e403b98fc19",
+    "lock_sha256": "22f9defc5b0cce04638241934ae70775d646d93b713fc9e44c1dd6e7fa821c90"
+  },
+  "subprocesses": [
+    {
+      "actual_exit": 1,
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "install",
+        "--no-deps",
+        "--only-binary=:all:",
+        "--no-compile",
+        "--no-cache-dir",
+        "--disable-pip-version-check",
+        "--require-hashes",
+        "--target",
+        "/tmp/ndu_nf4_compat_1zgkco2g/deps",
+        "-r",
+        "/tmp/ndu_nf4_compat_1zgkco2g/requirements.lock"
+      ],
+      "elapsed_seconds": 1.0162552159999905,
+      "label": "install",
+      "stderr": {
+        "bytes": 80,
+        "sha256": "04c8ad8d521e99e93492fa15eda0db3dff3717de2461d6c3138a8186a6faed4e"
+      },
+      "stdout": {
+        "bytes": 628,
+        "sha256": "4aa3474d3d50e9e2517a15852bdd3ab0dbb2fb5317c1e956320f067e0a382230"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240
+    }
+  ],
+  "traceback": "Traceback (most recent call last):\n  File \"/content/hepta_jobs/d55e8c1e-3f85-416c-8d16-c00db1b4b6f5/code.py\", line 57, in <module>\n    run([sys.executable, \"-I\", \"-B\", \"-m\", \"pip\", \"install\", \"--no-deps\",\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         \"--only-binary=:all:\", \"--no-compile\", \"--no-cache-dir\", \"--disable-pip-version-check\",\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         \"--require-hashes\", \"--target\", str(deps), \"-r\", str(lock)], \"install\", 240)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/d55e8c1e-3f85-416c-8d16-c00db1b4b6f5/code.py\", line 46, in run\n    raise RuntimeError(\"Declared subprocess failed without retry: \" + label)\nRuntimeError: Declared subprocess failed without retry: install\n",
+  "training_performed": false,
+  "wheels": [
+    {
+      "filename": "transformers-4.51.3-py3-none-any.whl",
+      "name": "transformers",
+      "sha256": "fd3279633ceb2b777013234bbf0b4f5c2d23c4626b05497691f00cfda55e8a83",
+      "size": 10383940,
+      "url": "https://files.pythonhosted.org/packages/a9/b6/5257d04ae327b44db31f15cce39e6020cc986333c715660b1315a9724d82/transformers-4.51.3-py3-none-any.whl",
+      "version": "4.51.3"
+    },
+    {
+      "filename": "bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl",
+      "name": "bitsandbytes",
+      "sha256": "9ba3e1fdb5744408447501cdd47f65a348fe32701f4e93dc15e4896bff678fe4",
+      "size": 50225216,
+      "url": "https://files.pythonhosted.org/packages/e8/15/89ced4ff66a257326286e1bc0e95066d880fb468c3d376dbbec6300745bf/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl",
+      "version": "0.51.0"
+    },
+    {
+      "filename": "accelerate-1.6.0-py3-none-any.whl",
+      "name": "accelerate",
+      "sha256": "1aee717d3d3735ad6d09710a7c26990ee4652b79b4e93df46551551b5227c2aa",
+      "size": 354748,
+      "url": "https://files.pythonhosted.org/packages/63/b1/8198e3cdd11a426b1df2912e3381018c4a4a55368f6d0857ba3ca418ef93/accelerate-1.6.0-py3-none-any.whl",
+      "version": "1.6.0"
+    },
+    {
+      "filename": "huggingface_hub-0.30.2-py3-none-any.whl",
+      "name": "huggingface-hub",
+      "sha256": "68ff05969927058cfa41df4f2155d4bb48f5f54f719dd0390103eefa9b191e28",
+      "size": 481433,
+      "url": "https://files.pythonhosted.org/packages/93/27/1fb384a841e9661faad1c31cbfa62864f59632e876df5d795234da51c395/huggingface_hub-0.30.2-py3-none-any.whl",
+      "version": "0.30.2"
+    },
+    {
+      "filename": "tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "name": "tokenizers",
+      "sha256": "51b7eabb104f46c1c50b486520555715457ae833d5aee9ff6ae853d1130506ff",
+      "size": 3115426,
+      "url": "https://files.pythonhosted.org/packages/f2/90/273b6c7ec78af547694eddeea9e05de771278bd20476525ab930cecaf7d8/tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "version": "0.21.4"
+    }
+  ]
+}
