@@ -51,15 +51,44 @@
         "symbol": "pub(crate) async fn turn_start(",
         "buildTarget": "codex-app-server"
       },
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/core/src/client.rs",
+          "symbol": "fn build_responses_request(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/core/src/client_hosted_configuration.rs",
+          "symbol": "pub(super) fn hosted_configuration_for_attempt(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/ext/extension-api/src/hosted_model_configuration.rs",
+          "symbol": "pub fn revalidate_for_request(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/codex-api/src/endpoint/session.rs",
+          "symbol": "async fn stream_encoded_json_with_retry_mode<C>(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/codex-api/src/endpoint/responses_websocket.rs",
+          "symbol": "async fn send_websocket_request(",
+          "role": "supporting_algorithm"
+        }
+      ],
       "tests": [
         {
           "path": "codex-rs/app-server/tests/suite/v2/turn_start.rs",
           "kind": "product_protocol_integration",
           "command": "just test -p codex-app-server --test all turn_start"
-        }
+        },
+        "codex-rs/core/src/client_hosted_configuration_tests.rs",
+        "codex-rs/codex-api/src/endpoint/responses_dispatch_guard_tests.rs",
+        "codex-rs/codex-api/src/endpoint/responses_websocket_dispatch_tests.rs"
       ],
-      "sourceSemantics": "Admits a turn through the single App Server execution path.",
+      "sourceSemantics": "Admits a turn through the single App Server execution path. The actual ModelClient builds an observation from the selected model and provider configuration, base instructions, tools and request purpose. Owner incarnation distinguishes replacement and ABA changes. The original observation is retained through Memory contribution and asynchronous request preparation. The HTTP retry path and WebSocket physical send path revalidate it at final use, including the actual queued WebSocket pump. This is a hosted configuration observation; the exact tokenizer, model-role match, final serializer profile and full Context CURRENT projection remain separate required inputs.",
       "operation": "submit_turn",
       "nativeSymbol": "pub(crate) async fn turn_start(",
       "sourcePath": "codex-rs/app-server/src/request_processors/turn_processor.rs",
@@ -129,7 +158,11 @@
     }
   ],
   "repositoryControlledGaps": [
-    "current runtime.codex exact-head, deterministic synthetic-merge, focused product fault-matrix, and product E2E evidence are pending for this composed candidate"
+    "current runtime.codex exact-head, deterministic synthetic-merge, focused product fault-matrix, and product E2E evidence are pending for this composed candidate",
+    "Qualify the actual Core, API, extension API and Memory extension owners at the combined source. The thirteen new source-defined regressions are required members of the complete compiled inventories, not replacements for those inventories.",
+    "Supply the selected model role with a verified exact tokenizer artifact and matching final-payload serializer/profile. The current byte-count estimator cannot provide ExactTokenizerV2, and the hosted configuration observation alone is not a complete ContextModelProfileV2.",
+    "The concrete exact-tokenizer artifact adapter admits the pinned MiniLM retrieval-encoder role on Linux x86_64. The selected hosted generation model requires its own matching qualified tokenizer and final serializer before composing a hosted Context model profile.",
+    "Execute the complete Core inventory in default and hia-native modes and the extension-api inventory in its existing default mode on the final combined tree. The repository validator retains these additional owners, requires native arithmetic-policy admission, and compares every executed JUnit identity against the freshly compiled inventory. Its Python controller regressions do not replace actual Rust consumer execution."
   ],
   "externalEvidenceGates": [
     "independently operated final-use authority endpoint, signer-key custody, pathname plus connected-peer socket identity, trusted time/revocation distribution, and external anti-rollback recovery for replay/epoch state",

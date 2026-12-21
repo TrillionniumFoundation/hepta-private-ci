@@ -255,13 +255,47 @@
       "designOperation": "compile_context",
       "mappingClass": "owner_native",
       "delegatedCallees": []
+    },
+    {
+      "operation": "open_exact_tokenizer_artifact_v1",
+      "designOperation": "observe_and_count_exact_retrieval_encoder_artifact",
+      "nativeSymbol": "pub fn open(",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/artifact_tokenizer.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_composed_rust_unqualified_pinned_python_artifact_qualified",
+      "authority": "none",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-context-compiler/src/artifact_tokenizer.rs",
+        "symbol": "pub fn open(",
+        "buildTarget": "codex-hepta-context-compiler"
+      },
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-context-compiler/src/artifact_tokenizer.rs",
+          "symbol": "fn count_tokens(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "scripts/exact_tokenizer_artifact.py",
+          "symbol": "class ExactTokenizerArtifactOwnerV1:",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "scripts/test_exact_tokenizer_artifact.py"
+      ],
+      "sourceSemantics": "The owning host explicitly supplies the executable, producer, runtime and artifact paths. The adapter checks their admitted identities and selected model revision before invoking exact UTF-8 payload counting. The pinned tokenizers runtime and official MiniLM artifacts count the entire supplied payload with padding and truncation disabled; this processing choice is included in the tokenizer observation. The response binds complete payload bytes and digest, tokenizer digest and token result. Thirteen Python artifact cases were executed again on the actual formatted producer, separately from Rust qualification. This implements ExactTokenizerV2 for the admitted retrieval-encoder role. It does not mint a hosted model profile, provider serializer identity or Context CURRENT value."
     }
   ],
   "repositoryControlledGaps": [
     "Compose the verified V2 operations into one authenticated named product caller with the authoritative admission verifier, exact tokenizer/serializer/template/tool-schema profile, and runtime provider owner.",
     "At the real provider boundary consume current final-use authority in the same effect-bound ceremony that binds ContextDeliveryPreparationV2 to the exact serialized payload and canonical ProviderRequestBinding before physical send.",
     "Persist and independently resolve provider attempt/terminal evidence, then exercise revoke race, adapter death, provider indeterminate, process death and retry reconciliation without converting uncertainty into success.",
-    "Run exact-head, deterministic synthetic-merge, capacity and target-host qualification before changing productExecutionProved, activation or release."
+    "Run exact-head, deterministic synthetic-merge, capacity and target-host qualification before changing productExecutionProved, activation or release.",
+    "Compile and execute the concrete artifact adapter within the complete context-compiler default and hia-native inventories, then exercise the actual Rust subprocess with the same pinned runtime and artifacts. Python-only qualification does not establish Rust subprocess interoperability.",
+    "Supply a matching tokenizer artifact for the actual hosted model role and bind the exact final provider serializer, template and tool schema before composing a complete ContextModelProfileV2 and CURRENT."
   ],
   "externalEvidenceGates": [
     "independent semantic review",

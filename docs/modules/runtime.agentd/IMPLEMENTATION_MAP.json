@@ -337,6 +337,16 @@
         {
           "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
           "symbol": "pub(super) async fn prepare_read("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_request_context.rs",
+          "symbol": "pub(crate) async fn revalidate_request(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_request_context.rs",
+          "symbol": "pub(crate) async fn revalidate_after<T>(",
+          "role": "supporting_algorithm"
         }
       ],
       "tests": [
@@ -345,9 +355,11 @@
         "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
         "hia/tests/test_cognitive_context_delivery_abi.py",
         "hia/tests/cognitive_context_delivery_original.py",
-        "codex-rs/hepta-agentd/src/cognitive_context_ack_tests.rs"
+        "codex-rs/hepta-agentd/src/cognitive_context_ack_tests.rs",
+        "codex-rs/hepta-agentd/src/memory_request_control_tests.rs",
+        "codex-rs/hepta-agentd/src/memory_request_authority_tests.rs"
       ],
-      "sourceSemantics": "After the existing ordered, owner-authorized candidate has been materialized, pushed and serialized by real serde JSON, HIA decides DropOversized, Keep or KeepAndFinish. The original 8192-byte maximum, 1024-byte reserve, oversize-before-limit ordering, pop/continue/break, final complete owner-cut revalidation, receipt digests and idempotent learning remain in the caller. A native refusal is ReadUnavailable for this read and does not invalidate the storage owner. Context publication uses one monotonic clock per serving host. Production observes the real Instant clock; an explicitly constructed test host can advance the same clock for exact ACK-boundary checks at the original one-second lease. The existing read identity, expiry and learning acknowledgement checks remain in place. Production prepares through the current owner API and publishes only after the original outer owner and generation fences. The convenience read wrapper is test-only. Preparation itself does not append a learning event; negotiated ACK is a separately validated owner operation."
+      "sourceSemantics": "After the existing ordered, owner-authorized candidate has been materialized, pushed and serialized by real serde JSON, HIA decides DropOversized, Keep or KeepAndFinish. The original 8192-byte maximum, 1024-byte reserve, oversize-before-limit ordering, pop/continue/break, final complete owner-cut revalidation, receipt digests and idempotent learning remain in the caller. A native refusal is ReadUnavailable for this read and does not invalidate the storage owner. Context publication uses one monotonic clock per serving host. Production observes the real Instant clock; an explicitly constructed test host can advance the same clock for exact ACK-boundary checks at the original one-second lease. The existing read identity, expiry and learning acknowledgement checks remain in place. Production prepares through the current owner API and publishes only after the original outer owner and generation fences. The convenience read wrapper is test-only. Preparation itself does not append a learning event; negotiated ACK is a separately validated owner operation. Subsequent run-bound reads carry the immutable approved run input from completed canonical preparation. The opaque request handle rereads the original Agentd and Objective owners at every use; the new retrieval output never supplies its own input identity."
     },
     {
       "operation": "compile_canonical_context_v1",
@@ -874,12 +886,169 @@
       ],
       "sourceSemantics": "The negotiated ACK revalidates the existing serving registration and exact echoed response, samples the original per-host monotonic lease before durable work and retains the one actual retrieval-owner append result. After I/O it repeats current owner/generation/registration checks before returning the original selector. Cancellation or a later stale lease cannot undo or repeat an acknowledged append. The selector is an untrusted cross-owner coordinate, not a Decision, Outcome, model-use proof or permission to send. Nonlearning publications retain the original 97 V1 key and native lease cleanup; learning publications keep independent V2 receipt identity. All native cleanup replies are admitted before mutation.",
       "sourcePathExists": true
+    },
+    {
+      "operation": "read_context_for_approved_run",
+      "designOperation": "bind_subsequent_retrieval_to_approved_run_input",
+      "nativeSymbol": "pub(crate) async fn response_with_memory_request(",
+      "sourcePath": "codex-rs/hepta-agentd/src/state_memory_request.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_composed_not_product_qualified",
+      "authority": "existing_read_authority_only_no_new_writer_or_provider_effect",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/state_memory_request.rs",
+        "symbol": "pub(crate) async fn response_with_memory_request(",
+        "buildTarget": "codex-hepta-agentd"
+      },
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/state_memory_request.rs",
+          "symbol": "pub(crate) fn read_approved_memory_request(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_request_context.rs",
+          "symbol": "pub(crate) fn binding_digest(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/lane_b_memory_input.rs",
+          "symbol": "pub(crate) fn current_memory_input(",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/memory_request_control_tests.rs",
+        "codex-rs/hepta-agentd/src/memory_request_authority_tests.rs"
+      ],
+      "sourceSemantics": "The existing control connection supplies run identity and expected revision. The state owner requires a completed canonical preparation and its attached context, then binds immutable run, publication and approval observations to the read. Raw context attachment cannot mint the approved input. The existing request, AuthBus, Fleet, generation and owner checks are repeated after asynchronous work. Only the three Digest32 publication fields use their established string representation in the canonical request tuple; the tuple order and other fields are unchanged. This path preserves subsequent-run semantics and does not construct the first Objective input or the model and encoder CURRENT fields."
+    },
+    {
+      "operation": "read_candidates_for_published_objective",
+      "designOperation": "retrieve_before_run_or_prepared_context_exists",
+      "nativeSymbol": "pub(super) async fn objective_candidates_response(",
+      "sourcePath": "codex-rs/hepta-agentd/src/state_objective_candidates.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_composed_not_product_qualified",
+      "authority": "existing_read_authority_only_no_new_writer_or_provider_effect",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/state_objective_candidates.rs",
+        "symbol": "pub(super) async fn objective_candidates_response(",
+        "buildTarget": "codex-hepta-agentd"
+      },
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/objective_input.rs",
+          "symbol": "pub(crate) fn get_for_objective(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_candidates.rs",
+          "symbol": "pub(crate) async fn read_objective_candidates<F, G>(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+          "symbol": "pub fn generator_profile_sha256(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_candidate_delivery.rs",
+          "symbol": "pub(super) fn plan_verified_delivery(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_context.rs",
+          "symbol": "pub fn plan_observed_context(",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/objective_candidate_control_tests.rs",
+        "codex-rs/hepta-agentd/src/objective_candidate_delivery_tests.rs"
+      ],
+      "sourceSemantics": "The typed control request resolves an actual published signed Objective by ID and revision, with an optional expected publication digest. Ambiguous publications are refused. The existing SQLite generator returns at most four candidates for a bounded nonempty query, and the complete serialized response must fit the original 8192-byte bound. Exact read cuts, Objective publication, current policy and AuthBus/Fleet posture are rechecked after awaited work. The candidate response contains actual observed frontiers and no fabricated future RunReceipt, ContextPlan or learning acknowledgement. The explicit signed Objective submission now invokes the reader through the original publication owner. After the verified read, the existing read/abstain NDU policy evaluates actual record count and encoded response bytes. The state owner rechecks live Objective and authority at delivery and consumes a private, non-deserializable plan. General task utility, Neuron signals and the hosted Context profile still require their independently owned production inputs."
+    },
+    {
+      "operation": "evaluate_verified_candidate_delivery",
+      "designOperation": "apply_existing_read_or_abstain_policy_to_actual_candidate_bytes",
+      "nativeSymbol": "pub(super) fn plan_verified_delivery(",
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_candidate_delivery.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_composed_not_product_qualified",
+      "authority": "none_existing_read_authority_revalidated_by_state_owner",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/cognitive_candidate_delivery.rs",
+        "symbol": "pub(super) fn plan_verified_delivery(",
+        "buildTarget": "codex-hepta-agentd"
+      },
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_context.rs",
+          "symbol": "pub fn plan_observed_context(",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/objective_candidate_delivery_tests.rs"
+      ],
+      "sourceSemantics": "The actual completed candidate read supplies its selected snapshot and read digests, verified record count and exact serialized response bytes to the existing verified-context-delivery-v1 policy. The private immutable plan binds those complete bytes and keeps authority deny-all. Empty observations abstain; a nonempty response requires read admission. The original limit of four candidates and 8192 encoded bytes remains unchanged. The observation expires at the earlier of one second and the actual request deadline, using both wall-clock and monotonic checks. After planning, the state owner revalidates the live Objective, current authority and readiness before consuming the response, with no subsequent await. The existing version-one control response is unchanged. This retrieval delivery policy does not supply general task utility, trained Neuron features, hosted Context CURRENT, Run ACK or learning-event publication."
+    },
+    {
+      "operation": "submit_objective_with_candidates_v1",
+      "designOperation": "publish_signed_objective_then_read_current_candidates",
+      "nativeSymbol": "pub(super) async fn submit_objective_candidates_response(",
+      "sourcePath": "codex-rs/hepta-agentd/src/state_objective_submit.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_composed_not_product_qualified",
+      "authority": "existing_signed_objective_publication_writer_then_existing_read_authority",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/state_objective_submit.rs",
+        "symbol": "pub(super) async fn submit_objective_candidates_response(",
+        "buildTarget": "codex-hepta-agentd"
+      },
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/objective_publication.rs",
+          "symbol": "pub(crate) fn publish(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/state_objective_candidates.rs",
+          "symbol": "pub(super) async fn objective_candidates_response(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/client_objective_submit.rs",
+          "symbol": "pub async fn submit_objective_with_candidates_v1(",
+          "role": "supporting_algorithm"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/objective_submission_control_tests.rs",
+        "codex-rs/hepta-agentd/src/objective_submission_wire_tests.rs",
+        "codex-rs/hepta-agent-protocol/src/objective_memory_submit_tests.rs"
+      ],
+      "sourceSemantics": "The explicit signed submission validates the bounded query before using the original Objective publication writer. The original authentication, replay checks, durable journal publication and owner capture remain in their original order. The read uses the exact published Objective identity, revision and publication digest; a read refusal or oversized candidate result retains the actual publication observation. The typed client verifies the complete binding without automatically republishing or retrying the submission. The existing RunStart journal and restart reconciliation retain their original authority: this is an Objective submission operation, not a durable candidate-only mode. Original ObjectiveStart behavior and the single publication writer remain unchanged. Complete NDU, Neuron and Context composition still requires actual production owners."
     }
   ],
   "repositoryControlledGaps": [
     "Compose the canonical caller through runtime.codex so physical turn start/interrupt and terminal observations are real invocation edges rather than design-only delegated targets.",
     "Bind current AuthBus/trust revalidation to the durable RunStartRecordV1 before start_revalidated_run_start; raw journal records are not current authentication evidence. Post-dispatch recovery remains Indeterminate and non-redispatchable.",
-    "Compose AgentdNeuronOwner into the daemon-owned run lifecycle once the canonical runtime.agentd coordinator line converges, with selected-artifact/current inference.control/witness dependencies constructed by the registered owner composition rather than an ambient singleton."
+    "Compose AgentdNeuronOwner into the daemon-owned run lifecycle once the canonical runtime.agentd coordinator line converges, with selected-artifact/current inference.control/witness dependencies constructed by the registered owner composition rather than an ambient singleton.",
+    "Qualify the approved-run and published-Objective candidate control paths on the combined source in their complete default and native owner inventories, retaining every original authority, deadline, cancellation and failure gate.",
+    "Connect the published-Objective candidate response to the actual canonical production invocation with independently owned legal actions, task UtilityContribution, Neuron signal and Context profile; retrieval rank is not task utility.",
+    "Qualify the signed-submission owner and typed client through the complete original Agentd and Protocol inventories, including actual authentication, SQLite, replay and restart cases.",
+    "Execute all eight native DriverHost consumers and the original separately spawned cold-recovery child on the final source. Both actual Agentd start points use spawn_local and fixture-owned LocalSet; all original IDs, ignored-child selection, budgets and recovery rules are preserved.",
+    "Execute the three real signed-publication, SQLite and control-client delivery cases on the final combined tree, including empty-read abstention and actual publication withdrawal after NDU planning. Preserve every original Agentd test and budget."
   ],
   "externalEvidenceGates": [
     "deployed Agentd process and authenticated socket identity",

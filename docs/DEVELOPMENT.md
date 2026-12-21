@@ -613,6 +613,51 @@ Context construction and output. Existing learning events feed the next artifact
 candidate through their authoritative owners. Comparative reads must not create
 duplicate writes or repeat external effects.
 
+The first Objective read resolves an actual published signed Objective by ID,
+revision and, when supplied, publication digest. It returns bounded candidates
+with their observed owner cuts. A later run-bound read uses the input already
+approved by canonical preparation. Both paths recheck current owners after
+asynchronous work. Neither path derives input identity from its own retrieval
+output. Task legal actions, NDU utility, Neuron signals and the final Context
+profile enter through their actual production owners.
+
+The hosted ModelClient binds the selected provider/model configuration, base
+instructions, tools and purpose to an owner incarnation. Memory contribution,
+HTTP retries and the physical WebSocket send path retain and revalidate that
+observation. Exact token counts require the selected model role's tokenizer and
+the actual final payload serializer. The existing byte-count estimator is not an
+ExactTokenizerV2 implementation. Configuration identity, numerical source
+mapping, compiled owner tests and complete product execution remain distinct
+qualification results.
+
+The explicit signed Objective submission uses the existing publication writer
+and then invokes the candidate reader with the actual published identity. A read
+refusal retains the durable publication observation. The original RunStart
+journal and restart reconciliation remain authoritative; the submission is not
+a permanent candidate-only mode. The typed client verifies the complete binding
+and leaves any subsequent read or run action explicit.
+
+The completed candidate read supplies actual record count and serialized bytes
+to the existing NDU read/abstain policy. The state owner revalidates live Objective
+and authority after planning, then consumes the private immutable delivery
+observation. The version-one response, four-candidate limit and 8192-byte bound
+remain unchanged. Its expiry is at most one second and never exceeds the actual
+request deadline. General task utility, trained Neuron signals and hosted
+Context inputs remain explicit dependencies of the complete product path.
+
+A concrete ExactTokenizerV2 artifact adapter admits the pinned MiniLM retrieval
+encoder and tokenizers runtime on Linux x86_64. It counts the complete supplied
+payload with padding and truncation disabled and binds that choice to its
+observation. Actual Python artifact qualification remains separate from Rust
+subprocess and product qualification. The selected hosted generation model needs
+its matching tokenizer, final serializer, template and tool schema.
+
+Complete consumer validation includes Core in both default and hia-native modes
+and extension-api in its existing default mode. Core's native execution requires
+the actual arithmetic-policy admission. Each added owner retains its complete
+compiled inventory and must execute exactly those test identities; controller
+regressions and Rust consumer qualification remain separate evidence.
+
 Numerical kernels and end-to-end probes may use the existing Rust product hosts
 while the HIA substrate is developed. P6 qualifies their replacements and P7
 retires the temporary hosts. Numerical equivalence and migration compatibility
