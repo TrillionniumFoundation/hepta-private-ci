@@ -2888,11 +2888,15 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "Existing PinnedCognitiveRanker::rank under hia-native: descending full signed FixedQ32 prediction values with stable original candidate index ties, after original model support checks. The typed adapter validates the exact frame and complete permutation before updating context items. Signed CURRENT revalidation, artifact/model admission, authority, original whole-ranking abstention, learning and all writers remain with their existing owners.",
+      "production_entry": "Existing PinnedCognitiveRanker::rank under hia-native: descending full signed FixedQ32 prediction values with stable original candidate index ties, after original model support checks. The typed adapter validates the exact frame and complete permutation before updating context items. Signed CURRENT revalidation, artifact/model admission, authority, original whole-ranking abstention, learning and all writers remain with their existing owners. Generation-bound recall also uses this existing kernel at build_candidate_union: after all original candidate validation, policy filtering, checked weighting, accumulation and clamping, its BTreeMap<(StableId, Revision), _> emits at most 512 entries in complete identity order. The typed adapter orders exact weighted_score.raw() values, validates the full permutation and adjacent ordering before any mutation, then preserves the existing union digest and validation. Memory recall_generated_with_engram reaches this union through recall_with_engram; Memory and Agentd explicitly forward the Retrieval hia-native feature. Public migration-only V1/V2 retrieve APIs remain unchanged.",
       "consumer_packages": [
         {
           "package": "codex-hepta-agentd",
           "path": "codex-rs/hepta-agentd"
+        },
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
         }
       ],
       "raw_abi_gate": "test_cognitive_learned_order_abi.py",

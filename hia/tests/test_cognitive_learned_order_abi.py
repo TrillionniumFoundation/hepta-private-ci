@@ -111,6 +111,20 @@ QUALIFICATION_PATHS = (
     'hia/tests/fixtures/cognitive_learned_order/cognitive_ranker.rs.txt',
     'hia/tests/test_cognitive_learned_order_abi.py',
     'codex-rs/hepta-agentd/src/cognitive_context.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound_order_native.rs',
+    'codex-rs/hepta-memory-retrieval/src/generation_bound_order_native_tests.rs',
+    'codex-rs/hepta-memory-retrieval/Cargo.toml',
+    'codex-rs/hepta-memory/Cargo.toml',
+    'codex-rs/hepta-agentd/Cargo.toml',
+    'codex-rs/Cargo.lock',
+    'hia/joint_module_roles.json',
+    'codex-rs/hepta-memory-retrieval/src/generator.rs',
+    'codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs',
+    'codex-rs/utils/hia-native/Cargo.toml',
+    'codex-rs/utils/hia-native/build.rs',
+    'codex-rs/utils/hia-native/src/lib.rs',
 )
 
 
