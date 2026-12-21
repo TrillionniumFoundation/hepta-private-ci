@@ -10,6 +10,7 @@ import io
 from itertools import combinations
 import json
 from math import comb
+from math import isfinite
 from pathlib import Path
 
 H, LIMIT, Q = 16, 24, 1 << 24
@@ -177,11 +178,39 @@ def check_fit(rows, prior, candidate, diagnostic):
             "exact_objective_gap": float(exact_gap), "residual_gap_bound": float(gap)}
 
 
+def check_summary(summary, studies):
+    """Bind the published summary to the independently replayed seed results."""
+    methods = ("extra_expert", "learner_visited")
+    if set(summary) != {"studies", "cpu_seconds", "wall_seconds", "base_success", "methods"}:
+        raise ValueError("unexpected summary fields")
+    if summary["studies"] != len(studies):
+        raise ValueError("summary study count differs from replay")
+    for key in ("cpu_seconds", "wall_seconds"):
+        value = summary[key]
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or value < 0:
+            raise ValueError("invalid observed runtime")
+    expected_base = [study["base"]["metrics"]["success"]["decimal"] for study in studies]
+    if summary["base_success"] != expected_base or set(summary["methods"]) != set(methods):
+        raise ValueError("summary baseline or method identities differ from replay")
+    for name in methods:
+        expected = {
+            "success": [study["methods"][name]["metrics"]["success"]["decimal"] for study in studies],
+            "accepted": sum(trial["accepted"] for study in studies for trial in study["methods"][name]["trials"]),
+        }
+        if summary["methods"][name] != expected:
+            raise ValueError("summary method outcome differs from replay")
+
+
 def main():
+    if not __debug__:
+        raise RuntimeError("verification requires Python assertions; do not use -O")
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
     args = parser.parse_args()
     protocol = json.loads((args.directory / "protocol.json").read_text())
+    assert protocol["schema"] == "hepta.closed-loop.frozen-run.v1"
+    assert protocol["statistical_alpha_spent"] == 0
+    assert protocol["execution_authority"] is False and protocol["reward_authority"] is False
     assert protocol["seeds"] == list(range(620190, 620210))
     source = gzip.decompress((args.directory / "source.py.gz").read_bytes())
     assert hashlib.sha256(source).hexdigest() == protocol["source_sha256"]
@@ -190,11 +219,13 @@ def main():
     totals = {"studies": 0, "training_rows": 0, "candidate_gates": 0,
               "rejections_unchanged": 0, "population_tasks_replayed": 0}
     fits = []
+    studies = []
     zero = {"weights_q24": [[0, 0] for _ in range(6)], "generation": 0,
             "schema": "closed-loop.five-bin-affine.q24.v1"}
     for seed in protocol["seeds"]:
         directory = args.directory / str(seed)
         study = json.loads((directory / "study.json").read_text())
+        studies.append(study)
         assert study["seed"] == seed
         base = study["base"]
         base_rows = read_rows(directory, base["training"])
@@ -246,7 +277,10 @@ def main():
             "teacher_probe_simulator_truth_labels": 3 * 697 * H,
             "training_teacher_query_calls": 256 * 5,
         }
+    check_summary(json.loads((args.directory / "summary.json").read_text()), studies)
     result = {"result": "PASS", **totals, "statistical_alpha_spent": 0,
+              "summary_reconciled": True,
+              "verifier_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               "independent_rational_solves": len(fits),
               "maximum_fit_diagnostics": {key: max(fit[key] for fit in fits) for key in fits[0]}}
     (args.directory / "verification.json").write_text(json.dumps(result, indent=2) + "\n")

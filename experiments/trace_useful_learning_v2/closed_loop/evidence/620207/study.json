@@ -1,0 +1,927 @@
+{
+  "seed": 620207,
+  "base": {
+    "policy": {
+      "weights_q24": [
+        [
+          2722629,
+          622361
+        ],
+        [
+          4013184,
+          -668194
+        ],
+        [
+          3238851,
+          106139
+        ],
+        [
+          2464518,
+          880472
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          12439182,
+          940778
+        ]
+      ],
+      "generation": 1,
+      "schema": "closed-loop.five-bin-affine.q24.v1"
+    },
+    "digest": "a5855d6d5ebe352a6cce4ccfbb09b9dc351738fbfad6742a12ca48d6535aa161",
+    "cost": {
+      "teacher_queries": 256,
+      "environment_actions": 256,
+      "episodes_started": 16,
+      "budget_interrupted_episodes": 0,
+      "recovery_labels": 0
+    },
+    "fit": {
+      "rows": 256,
+      "prior_digest": "feb9ad4ad19247e4c390785f223f8a4f37a5f463f741b2041c17766237d31f7b",
+      "exact_normal_residual_q24": [
+        [
+          5,
+          -39
+        ],
+        [
+          0,
+          -34
+        ],
+        [
+          3,
+          -37
+        ],
+        [
+          6,
+          -40
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          14,
+          -150
+        ]
+      ],
+      "objective_gap_bound": {
+        "numerator": 7103,
+        "denominator": 70368744177664
+      },
+      "wall_seconds": 0.0005412311293184757,
+      "cpu_seconds": 0.0005413990000002755
+    },
+    "metrics": {
+      "risk": {
+        "numerator": 4223,
+        "denominator": 7680,
+        "decimal": 0.5498697916666667
+      },
+      "success": {
+        "numerator": 1,
+        "denominator": 4,
+        "decimal": 0.25
+      },
+      "actions": {
+        "numerator": 22,
+        "denominator": 1,
+        "decimal": 22.0
+      },
+      "old_loss": {
+        "numerator": 1,
+        "denominator": 15,
+        "decimal": 0.06666666666666667
+      },
+      "simulated_actions": 16720
+    },
+    "training": {
+      "path": "base_training.csv.gz",
+      "rows": 256,
+      "raw_sha256": "2e41027482b9aaa4b0308abb3fa62a82149220a1874d7dfc1e5692be3eaccd28",
+      "stored_sha256": "1db2afda5d8fde2b433775eed8616dffd95c34f6f9c403dc107f274f049aa7c9"
+    },
+    "population": {
+      "path": "base_population.csv.gz",
+      "rows": 697,
+      "raw_sha256": "c0de4822be12133cf5dab4d7da4d19b8837bff7d73403b4ddcd7f8fd077a81ef",
+      "stored_sha256": "cc04a4d586e420e436e66168849621289c37ccd710a45a4c9bec87cf43c82eba"
+    },
+    "teacher_state_error": {
+      "numerator": 3,
+      "denominator": 32,
+      "decimal": 0.09375
+    }
+  },
+  "methods": {
+    "extra_expert": {
+      "trials": [
+        {
+          "round": 1,
+          "before": "a5855d6d5ebe352a6cce4ccfbb09b9dc351738fbfad6742a12ca48d6535aa161",
+          "parent": {
+            "weights_q24": [
+              [
+                2722629,
+                622361
+              ],
+              [
+                4013184,
+                -668194
+              ],
+              [
+                3238851,
+                106139
+              ],
+              [
+                2464518,
+                880472
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                12439182,
+                940778
+              ]
+            ],
+            "generation": 1,
+            "schema": "closed-loop.five-bin-affine.q24.v1"
+          },
+          "parent_metrics": {
+            "risk": {
+              "numerator": 4223,
+              "denominator": 7680,
+              "decimal": 0.5498697916666667
+            },
+            "success": {
+              "numerator": 1,
+              "denominator": 4,
+              "decimal": 0.25
+            },
+            "actions": {
+              "numerator": 22,
+              "denominator": 1,
+              "decimal": 22.0
+            },
+            "old_loss": {
+              "numerator": 1,
+              "denominator": 15,
+              "decimal": 0.06666666666666667
+            },
+            "simulated_actions": 16720
+          },
+          "candidate": {
+            "weights_q24": [
+              [
+                3115888,
+                239538
+              ],
+              [
+                4166340,
+                -810913
+              ],
+              [
+                2469610,
+                885816
+              ],
+              [
+                2333552,
+                1021875
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                12085391,
+                1336316
+              ]
+            ],
+            "generation": 2,
+            "schema": "closed-loop.five-bin-affine.q24.v1"
+          },
+          "candidate_digest": "4650dfecb875959ee306359d7633a94184e766323aff0e9108ab0d9f652161f0",
+          "candidate_metrics": {
+            "risk": {
+              "numerator": 4223,
+              "denominator": 7680,
+              "decimal": 0.5498697916666667
+            },
+            "success": {
+              "numerator": 1,
+              "denominator": 4,
+              "decimal": 0.25
+            },
+            "actions": {
+              "numerator": 22,
+              "denominator": 1,
+              "decimal": 22.0
+            },
+            "old_loss": {
+              "numerator": 1,
+              "denominator": 15,
+              "decimal": 0.06666666666666667
+            },
+            "simulated_actions": 16720
+          },
+          "accepted": false,
+          "training_cost": {
+            "teacher_queries": 256,
+            "environment_actions": 256,
+            "episodes_started": 16,
+            "budget_interrupted_episodes": 0,
+            "recovery_labels": 0
+          },
+          "fit": {
+            "rows": 512,
+            "prior_digest": "a5855d6d5ebe352a6cce4ccfbb09b9dc351738fbfad6742a12ca48d6535aa161",
+            "exact_normal_residual_q24": [
+              [
+                -85,
+                -103
+              ],
+              [
+                -60,
+                1
+              ],
+              [
+                -89,
+                -99
+              ],
+              [
+                -22,
+                -37
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                -255,
+                -238
+              ]
+            ],
+            "objective_gap_bound": {
+              "numerator": 162679,
+              "denominator": 281474976710656
+            },
+            "wall_seconds": 0.0007090242579579353,
+            "cpu_seconds": 0.000707575999999932
+          },
+          "training": {
+            "path": "extra_expert_1_training.csv.gz",
+            "rows": 256,
+            "raw_sha256": "59f0f3472c7ba9a5e0f204780d8eec177d0438e8df9fc732cb906c40a69b6a5b",
+            "stored_sha256": "ecff25d389c60238863d1037749042b429d4d06d9b4bcb9878b46ad992c3017f"
+          },
+          "population": {
+            "path": "extra_expert_1_population.csv.gz",
+            "rows": 697,
+            "raw_sha256": "c0de4822be12133cf5dab4d7da4d19b8837bff7d73403b4ddcd7f8fd077a81ef",
+            "stored_sha256": "cc04a4d586e420e436e66168849621289c37ccd710a45a4c9bec87cf43c82eba"
+          },
+          "after": "a5855d6d5ebe352a6cce4ccfbb09b9dc351738fbfad6742a12ca48d6535aa161"
+        },
+        {
+          "round": 2,
+          "before": "a5855d6d5ebe352a6cce4ccfbb09b9dc351738fbfad6742a12ca48d6535aa161",
+          "parent": {
+            "weights_q24": [
+              [
+                2722629,
+                622361
+              ],
+              [
+                4013184,
+                -668194
+              ],
+              [
+                3238851,
+                106139
+              ],
+              [
+                2464518,
+                880472
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                12439182,
+                940778
+              ]
+            ],
+            "generation": 1,
+            "schema": "closed-loop.five-bin-affine.q24.v1"
+          },
+          "parent_metrics": {
+            "risk": {
+              "numerator": 4223,
+              "denominator": 7680,
+              "decimal": 0.5498697916666667
+            },
+            "success": {
+              "numerator": 1,
+              "denominator": 4,
+              "decimal": 0.25
+            },
+            "actions": {
+              "numerator": 22,
+              "denominator": 1,
+              "decimal": 22.0
+            },
+            "old_loss": {
+              "numerator": 1,
+              "denominator": 15,
+              "decimal": 0.06666666666666667
+            },
+            "simulated_actions": 16720
+          },
+          "candidate": {
+            "weights_q24": [
+              [
+                3247528,
+                107904
+              ],
+              [
+                3775787,
+                -420354
+              ],
+              [
+                2380917,
+                974515
+              ],
+              [
+                2724620,
+                630813
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                12128852,
+                1292877
+              ]
+            ],
+            "generation": 2,
+            "schema": "closed-loop.five-bin-affine.q24.v1"
+          },
+          "candidate_digest": "17e4afe2e53d29662eef6f599cc1d1881e7257dc71d6bee390d69879c11524db",
+          "candidate_metrics": {
+            "risk": {
+              "numerator": 4223,
+              "denominator": 7680,
+              "decimal": 0.5498697916666667
+            },
+            "success": {
+              "numerator": 1,
+              "denominator": 4,
+              "decimal": 0.25
+            },
+            "actions": {
+              "numerator": 22,
+              "denominator": 1,
+              "decimal": 22.0
+            },
+            "old_loss": {
+              "numerator": 1,
+              "denominator": 15,
+              "decimal": 0.06666666666666667
+            },
+            "simulated_actions": 16720
+          },
+          "accepted": false,
+          "training_cost": {
+            "teacher_queries": 256,
+            "environment_actions": 256,
+            "episodes_started": 16,
+            "budget_interrupted_episodes": 0,
+            "recovery_labels": 0
+          },
+          "fit": {
+            "rows": 768,
+            "prior_digest": "a5855d6d5ebe352a6cce4ccfbb09b9dc351738fbfad6742a12ca48d6535aa161",
+            "exact_normal_residual_q24": [
+              [
+                -157,
+                39
+              ],
+              [
+                -21,
+                96
+              ],
+              [
+                -142,
+                24
+              ],
+              [
+                6,
+                69
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                -314,
+                227
+              ]
+            ],
+            "objective_gap_bound": {
+              "numerator": 211489,
+              "denominator": 281474976710656
+            },
+            "wall_seconds": 0.0009075738489627838,
+            "cpu_seconds": 0.000906606000000032
+          },
+          "training": {
+            "path": "extra_expert_2_training.csv.gz",
+            "rows": 256,
+            "raw_sha256": "58fd33506774a0c40e4cc166595e1e068b3e22b1926c1c40fdcf17bd94c21ce9",
+            "stored_sha256": "427200f7f77c13dd9cc7d35eedb789947b0e1bdf2a7eec377b6634bf6ca82502"
+          },
+          "population": {
+            "path": "extra_expert_2_population.csv.gz",
+            "rows": 697,
+            "raw_sha256": "c0de4822be12133cf5dab4d7da4d19b8837bff7d73403b4ddcd7f8fd077a81ef",
+            "stored_sha256": "cc04a4d586e420e436e66168849621289c37ccd710a45a4c9bec87cf43c82eba"
+          },
+          "after": "a5855d6d5ebe352a6cce4ccfbb09b9dc351738fbfad6742a12ca48d6535aa161"
+        }
+      ],
+      "installed": {
+        "weights_q24": [
+          [
+            2722629,
+            622361
+          ],
+          [
+            4013184,
+            -668194
+          ],
+          [
+            3238851,
+            106139
+          ],
+          [
+            2464518,
+            880472
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            12439182,
+            940778
+          ]
+        ],
+        "generation": 1,
+        "schema": "closed-loop.five-bin-affine.q24.v1"
+      },
+      "installed_digest": "a5855d6d5ebe352a6cce4ccfbb09b9dc351738fbfad6742a12ca48d6535aa161",
+      "metrics": {
+        "risk": {
+          "numerator": 4223,
+          "denominator": 7680,
+          "decimal": 0.5498697916666667
+        },
+        "success": {
+          "numerator": 1,
+          "denominator": 4,
+          "decimal": 0.25
+        },
+        "actions": {
+          "numerator": 22,
+          "denominator": 1,
+          "decimal": 22.0
+        },
+        "old_loss": {
+          "numerator": 1,
+          "denominator": 15,
+          "decimal": 0.06666666666666667
+        },
+        "simulated_actions": 16720
+      },
+      "teacher_state_error": {
+        "numerator": 3,
+        "denominator": 32,
+        "decimal": 0.09375
+      }
+    },
+    "learner_visited": {
+      "trials": [
+        {
+          "round": 1,
+          "before": "a5855d6d5ebe352a6cce4ccfbb09b9dc351738fbfad6742a12ca48d6535aa161",
+          "parent": {
+            "weights_q24": [
+              [
+                2722629,
+                622361
+              ],
+              [
+                4013184,
+                -668194
+              ],
+              [
+                3238851,
+                106139
+              ],
+              [
+                2464518,
+                880472
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                12439182,
+                940778
+              ]
+            ],
+            "generation": 1,
+            "schema": "closed-loop.five-bin-affine.q24.v1"
+          },
+          "parent_metrics": {
+            "risk": {
+              "numerator": 4223,
+              "denominator": 7680,
+              "decimal": 0.5498697916666667
+            },
+            "success": {
+              "numerator": 1,
+              "denominator": 4,
+              "decimal": 0.25
+            },
+            "actions": {
+              "numerator": 22,
+              "denominator": 1,
+              "decimal": 22.0
+            },
+            "old_loss": {
+              "numerator": 1,
+              "denominator": 15,
+              "decimal": 0.06666666666666667
+            },
+            "simulated_actions": 16720
+          },
+          "candidate": {
+            "weights_q24": [
+              [
+                4696292,
+                -1896484
+              ],
+              [
+                5463658,
+                -2662667
+              ],
+              [
+                5542619,
+                -2740807
+              ],
+              [
+                4878905,
+                -2077093
+              ],
+              [
+                -10260200,
+                13038329
+              ],
+              [
+                10321273,
+                3661278
+              ]
+            ],
+            "generation": 2,
+            "schema": "closed-loop.five-bin-affine.q24.v1"
+          },
+          "candidate_digest": "5ffded24c355ec6fe865e48293ac6079999fddfc26b856d3c02240742ffd9dd4",
+          "candidate_metrics": {
+            "risk": {
+              "numerator": 7,
+              "denominator": 96,
+              "decimal": 0.07291666666666667
+            },
+            "success": {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal": 1.0
+            },
+            "actions": {
+              "numerator": 35,
+              "denominator": 2,
+              "decimal": 17.5
+            },
+            "old_loss": {
+              "numerator": 1,
+              "denominator": 15,
+              "decimal": 0.06666666666666667
+            },
+            "simulated_actions": 13088
+          },
+          "accepted": true,
+          "training_cost": {
+            "teacher_queries": 256,
+            "environment_actions": 256,
+            "episodes_started": 12,
+            "budget_interrupted_episodes": 1,
+            "recovery_labels": 168
+          },
+          "fit": {
+            "rows": 512,
+            "prior_digest": "a5855d6d5ebe352a6cce4ccfbb09b9dc351738fbfad6742a12ca48d6535aa161",
+            "exact_normal_residual_q24": [
+              [
+                33,
+                -57
+              ],
+              [
+                44,
+                -7
+              ],
+              [
+                8,
+                -14
+              ],
+              [
+                11,
+                -17
+              ],
+              [
+                64,
+                17
+              ],
+              [
+                159,
+                -78
+              ]
+            ],
+            "objective_gap_bound": {
+              "numerator": 42743,
+              "denominator": 281474976710656
+            },
+            "wall_seconds": 0.0006911009550094604,
+            "cpu_seconds": 0.0006901850000002874
+          },
+          "training": {
+            "path": "learner_visited_1_training.csv.gz",
+            "rows": 256,
+            "raw_sha256": "ac5ab02b85e2dd08f46b413c35ac5eb3b256d502a2289cfe2814fff1c71cdb3b",
+            "stored_sha256": "652101261386819c95472d85d95ef441f397761c5004b7c18f59668a13757961"
+          },
+          "population": {
+            "path": "learner_visited_1_population.csv.gz",
+            "rows": 697,
+            "raw_sha256": "6c65f2b76b2f8f68ecfc85be8752b5b971fcfa1b2d96a55555e0393ad624c5ed",
+            "stored_sha256": "07e8f8566d60d048962f81966747fad5e0b871b3ed43d301dc16f4cbce94ab33"
+          },
+          "after": "5ffded24c355ec6fe865e48293ac6079999fddfc26b856d3c02240742ffd9dd4"
+        },
+        {
+          "round": 2,
+          "before": "5ffded24c355ec6fe865e48293ac6079999fddfc26b856d3c02240742ffd9dd4",
+          "parent": {
+            "weights_q24": [
+              [
+                4696292,
+                -1896484
+              ],
+              [
+                5463658,
+                -2662667
+              ],
+              [
+                5542619,
+                -2740807
+              ],
+              [
+                4878905,
+                -2077093
+              ],
+              [
+                -10260200,
+                13038329
+              ],
+              [
+                10321273,
+                3661278
+              ]
+            ],
+            "generation": 2,
+            "schema": "closed-loop.five-bin-affine.q24.v1"
+          },
+          "parent_metrics": {
+            "risk": {
+              "numerator": 7,
+              "denominator": 96,
+              "decimal": 0.07291666666666667
+            },
+            "success": {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal": 1.0
+            },
+            "actions": {
+              "numerator": 35,
+              "denominator": 2,
+              "decimal": 17.5
+            },
+            "old_loss": {
+              "numerator": 1,
+              "denominator": 15,
+              "decimal": 0.06666666666666667
+            },
+            "simulated_actions": 13088
+          },
+          "candidate": {
+            "weights_q24": [
+              [
+                4853333,
+                -2057116
+              ],
+              [
+                5081186,
+                -2284958
+              ],
+              [
+                5303240,
+                -2507003
+              ],
+              [
+                5172105,
+                -2375868
+              ],
+              [
+                -10205075,
+                13001177
+              ],
+              [
+                10204788,
+                3776233
+              ]
+            ],
+            "generation": 3,
+            "schema": "closed-loop.five-bin-affine.q24.v1"
+          },
+          "candidate_digest": "2bd49797ab2ef75e3444a57e2d6cec2ee33b9d610a9c1ea0dd39c6b41e840064",
+          "candidate_metrics": {
+            "risk": {
+              "numerator": 7,
+              "denominator": 96,
+              "decimal": 0.07291666666666667
+            },
+            "success": {
+              "numerator": 1,
+              "denominator": 1,
+              "decimal": 1.0
+            },
+            "actions": {
+              "numerator": 35,
+              "denominator": 2,
+              "decimal": 17.5
+            },
+            "old_loss": {
+              "numerator": 1,
+              "denominator": 15,
+              "decimal": 0.06666666666666667
+            },
+            "simulated_actions": 13088
+          },
+          "accepted": false,
+          "training_cost": {
+            "teacher_queries": 256,
+            "environment_actions": 256,
+            "episodes_started": 15,
+            "budget_interrupted_episodes": 1,
+            "recovery_labels": 24
+          },
+          "fit": {
+            "rows": 768,
+            "prior_digest": "5ffded24c355ec6fe865e48293ac6079999fddfc26b856d3c02240742ffd9dd4",
+            "exact_normal_residual_q24": [
+              [
+                -57,
+                118
+              ],
+              [
+                4,
+                51
+              ],
+              [
+                -35,
+                4
+              ],
+              [
+                -60,
+                29
+              ],
+              [
+                21,
+                96
+              ],
+              [
+                -127,
+                299
+              ]
+            ],
+            "objective_gap_bound": {
+              "numerator": 140659,
+              "denominator": 281474976710656
+            },
+            "wall_seconds": 0.0008851797319948673,
+            "cpu_seconds": 0.0008843299999998777
+          },
+          "training": {
+            "path": "learner_visited_2_training.csv.gz",
+            "rows": 256,
+            "raw_sha256": "829963a7db1fc27fe356f1ec79965d8609aeefbeb41f4757066c14f0dd53488e",
+            "stored_sha256": "2994e134bd9a0bfdd1dcd4a59730e549d7ba8c3a87429cf09b5b9df09cc66790"
+          },
+          "population": {
+            "path": "learner_visited_2_population.csv.gz",
+            "rows": 697,
+            "raw_sha256": "6c65f2b76b2f8f68ecfc85be8752b5b971fcfa1b2d96a55555e0393ad624c5ed",
+            "stored_sha256": "07e8f8566d60d048962f81966747fad5e0b871b3ed43d301dc16f4cbce94ab33"
+          },
+          "after": "5ffded24c355ec6fe865e48293ac6079999fddfc26b856d3c02240742ffd9dd4"
+        }
+      ],
+      "installed": {
+        "weights_q24": [
+          [
+            4696292,
+            -1896484
+          ],
+          [
+            5463658,
+            -2662667
+          ],
+          [
+            5542619,
+            -2740807
+          ],
+          [
+            4878905,
+            -2077093
+          ],
+          [
+            -10260200,
+            13038329
+          ],
+          [
+            10321273,
+            3661278
+          ]
+        ],
+        "generation": 2,
+        "schema": "closed-loop.five-bin-affine.q24.v1"
+      },
+      "installed_digest": "5ffded24c355ec6fe865e48293ac6079999fddfc26b856d3c02240742ffd9dd4",
+      "metrics": {
+        "risk": {
+          "numerator": 7,
+          "denominator": 96,
+          "decimal": 0.07291666666666667
+        },
+        "success": {
+          "numerator": 1,
+          "denominator": 1,
+          "decimal": 1.0
+        },
+        "actions": {
+          "numerator": 35,
+          "denominator": 2,
+          "decimal": 17.5
+        },
+        "old_loss": {
+          "numerator": 1,
+          "denominator": 15,
+          "decimal": 0.06666666666666667
+        },
+        "simulated_actions": 13088
+      },
+      "teacher_state_error": {
+        "numerator": 3,
+        "denominator": 32,
+        "decimal": 0.09375
+      }
+    }
+  },
+  "wall_seconds": 0.1447593471966684,
+  "cpu_seconds": 0.14476619800000012,
+  "evaluation_cost": {
+    "population_policy_forwards": 76336,
+    "teacher_probe_policy_forwards": 33456,
+    "teacher_probe_simulator_truth_labels": 33456,
+    "training_teacher_query_calls": 1280
+  }
+}
