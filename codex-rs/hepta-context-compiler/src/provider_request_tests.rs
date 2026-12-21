@@ -567,3 +567,262 @@ fn final_request_receipt_changes_after_a_single_byte_mutation() {
         );
     }
 }
+
+fn proof_with_tokenizer(
+    fixture: &Fixture,
+    tokenizer: &impl ExactProviderRequestTokenizerV2,
+) -> ProviderFinalRequestProofV2 {
+    let final_request = b"prefix-alpha-suffix";
+    let selected_start = b"prefix-".len();
+    let selected_len = b"alpha".len();
+    let suffix_start = selected_start + selected_len;
+    let segments = vec![
+        segment(
+            final_request,
+            /*offset*/ 0,
+            selected_start,
+            ProviderRequestSegmentKindV2::TypedFraming {
+                framing_type: id("responses-json-prefix"),
+                framing_policy_digest: digest("responses-json-v1"),
+            },
+        ),
+        segment(
+            final_request,
+            selected_start,
+            selected_len,
+            ProviderRequestSegmentKindV2::SelectedContextItem {
+                item_id: id("item:developer"),
+                source_content_digest: digest("alpha"),
+            },
+        ),
+        segment(
+            final_request,
+            suffix_start,
+            final_request.len() - suffix_start,
+            ProviderRequestSegmentKindV2::HostCanonicalMaterial {
+                material_type: id("responses-json-suffix"),
+                semantic_digest: digest("host-request-semantics"),
+            },
+        ),
+    ];
+    ProviderFinalRequestProofV2::from_exact_request(
+        id("proof:provider-request"),
+        fixture.attachment.attachment_digest(),
+        fixture
+            .canonical
+            .serialized_context()
+            .receipt()
+            .payload_digest(),
+        fixture.canonical.coverage_digest(),
+        digest("wire-semantic-request"),
+        final_request,
+        segments,
+        &fixture.selected,
+        tokenizer,
+        /*prepared_at_unix_ms*/ 30,
+    )
+    .unwrap_or_else(|error| panic!("provider request proof: {error}"))
+}
+
+fn preparation_with(
+    fixture: &Fixture,
+    proof: ProviderFinalRequestProofV2,
+) -> Result<ProviderBoundDeliveryPreparationV2, ProviderRequestProofErrorV2> {
+    prepare_provider_bound_delivery_v2(
+        &fixture.compiled,
+        fixture.canonical.serialized_context(),
+        &fixture.attachment,
+        &profile(),
+        &fixture.successor,
+        proof,
+        id("preparation:checked"),
+    )
+}
+
+#[test]
+fn canonical_serialization_rejects_duplicate_realizations() {
+    let fixture = fixture();
+    let (_, realization) = candidate(
+        "item:developer",
+        ContextRoleV2::TrustedInstruction,
+        b"alpha",
+        &fixture.predecessor,
+    );
+    assert!(
+        record_canonical_serialization_v2(
+            &fixture.compiled,
+            &profile(),
+            id("serialization:duplicate"),
+            vec![realization.clone(), realization],
+            &ByteTokenizer,
+        )
+        .is_err()
+    );
+}
+
+struct OversizedTokenCount;
+
+impl ExactProviderRequestTokenizerV2 for OversizedTokenCount {
+    fn identity(&self) -> Result<ExactTokenizerIdentityV2, ProviderRequestProofErrorV2> {
+        FinalByteTokenizer {
+            provider: "provider-a".to_owned(),
+            model: "model-a".to_owned(),
+        }
+        .identity()
+    }
+    fn count_final_request_tokens(
+        &self,
+        _bytes: &[u8],
+    ) -> Result<u64, ProviderRequestProofErrorV2> {
+        Ok(profile().maximum_context_tokens + 1)
+    }
+}
+
+#[test]
+fn provider_preparation_checks_model_identity_and_final_token_budget() {
+    let fixture = fixture();
+    for (provider, model) in [("other-provider", "model-a"), ("provider-a", "other-model")] {
+        let proof = proof_with_tokenizer(
+            &fixture,
+            &FinalByteTokenizer {
+                provider: provider.to_owned(),
+                model: model.to_owned(),
+            },
+        );
+        assert_eq!(
+            preparation_with(&fixture, proof),
+            Err(ProviderRequestProofErrorV2::Context(
+                ContextCompilerV2Error::ProviderModelProfileMismatch
+            )),
+        );
+    }
+    let proof = proof_with_tokenizer(&fixture, &OversizedTokenCount);
+    assert_eq!(
+        preparation_with(&fixture, proof),
+        Err(
+            ProviderRequestProofErrorV2::FinalRequestTokenBudgetExceeded {
+                token_count: profile().maximum_context_tokens + 1,
+                token_budget: profile().maximum_context_tokens,
+            }
+        ),
+    );
+}
+
+#[test]
+fn provider_preparation_requires_the_attachment_snapshot_successor() {
+    let fixture = fixture();
+    let other = verify_admission_snapshot_v2(
+        snapshot(
+            "snapshot:other",
+            /*observed_unix_ms*/ 11,
+            /*revocation_epoch*/ 1,
+            /*predecessor*/ None,
+            Vec::new(),
+        ),
+        &AdmissionVerifier,
+    )
+    .expect("separate verified predecessor");
+    let successor = verify_typed_admission_snapshot_successor_v2(
+        snapshot(
+            "snapshot:other-successor",
+            /*observed_unix_ms*/ 21,
+            /*revocation_epoch*/ 2,
+            Some(other.snapshot_digest()),
+            Vec::new(),
+        ),
+        &other,
+        &AdmissionVerifier,
+    )
+    .expect("separate verified successor");
+    assert_eq!(
+        prepare_provider_bound_delivery_v2(
+            &fixture.compiled,
+            fixture.canonical.serialized_context(),
+            &fixture.attachment,
+            &profile(),
+            &successor,
+            exact_request_proof(&fixture),
+            id("preparation:wrong-predecessor"),
+        ),
+        Err(ProviderRequestProofErrorV2::SnapshotPredecessorMismatch),
+    );
+}
+
+#[test]
+fn canonical_serialization_reports_equal_count_duplicate_realizations() {
+    let predecessor = verified_snapshot();
+    let (candidate_a, realization_a) = candidate(
+        "item:a",
+        ContextRoleV2::TrustedInstruction,
+        b"alpha",
+        &predecessor,
+    );
+    let (candidate_b, _) = candidate("item:b", ContextRoleV2::Schema, b"beta", &predecessor);
+    let compiled = compile_v2(ContextCompilationRequestV2 {
+        compilation_id: id("compilation:equal-count-duplicate"),
+        objective_digest: digest("objective"),
+        prompt_portfolio_digest: digest("portfolio"),
+        generation_vector_digest: digest("generation-vector"),
+        scope_digest: digest("scope"),
+        authority_domain_digest: digest("authority-domain"),
+        admission_verifier_digest: digest("admission-verifier"),
+        model_profile: profile(),
+        token_budget: profile().maximum_context_tokens,
+        truncation_policy_digest: digest("truncation-policy"),
+        candidates: vec![candidate_a, candidate_b],
+        mandatory_groups: Vec::new(),
+    })
+    .expect("compile two selected items");
+    let duplicate_realizations = vec![realization_a.clone(), realization_a];
+    assert_eq!(
+        compiled.receipt().selected_item_ids().len(),
+        duplicate_realizations.len(),
+    );
+    assert_eq!(
+        record_canonical_serialization_v2(
+            &compiled,
+            &profile(),
+            id("serialization:equal-count-duplicate"),
+            duplicate_realizations,
+            &ByteTokenizer,
+        ),
+        Err(ProviderRequestProofErrorV2::Context(
+            ContextCompilerV2Error::DuplicateRealization("item:a".to_owned())
+        )),
+    );
+}
+
+struct ExactBudgetTokenCount;
+
+impl ExactProviderRequestTokenizerV2 for ExactBudgetTokenCount {
+    fn identity(&self) -> Result<ExactTokenizerIdentityV2, ProviderRequestProofErrorV2> {
+        FinalByteTokenizer {
+            provider: "provider-a".to_owned(),
+            model: "model-a".to_owned(),
+        }
+        .identity()
+    }
+
+    fn count_final_request_tokens(
+        &self,
+        _bytes: &[u8],
+    ) -> Result<u64, ProviderRequestProofErrorV2> {
+        Ok(profile().maximum_context_tokens)
+    }
+}
+
+#[test]
+fn provider_preparation_accepts_exact_final_token_budget() {
+    let fixture = fixture();
+    let proof = proof_with_tokenizer(&fixture, &ExactBudgetTokenCount);
+    let preparation = preparation_with(&fixture, proof.clone())
+        .expect("final request exactly at the model token budget");
+    assert_eq!(preparation.final_request_proof(), &proof);
+    assert_eq!(
+        preparation
+            .final_request_proof()
+            .tokenization()
+            .token_count(),
+        profile().maximum_context_tokens,
+    );
+}

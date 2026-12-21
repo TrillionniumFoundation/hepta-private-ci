@@ -362,10 +362,16 @@ pub fn record_canonical_serialization_v2(
     realizations: Vec<ContextRealizedItemV2>,
     tokenizer: &impl ExactTokenizerV2,
 ) -> Result<CanonicalSerializedContextV2, ProviderRequestProofErrorV2> {
-    let by_id = realizations
-        .into_iter()
-        .map(|item| (item.item_id.clone(), item))
-        .collect::<BTreeMap<_, _>>();
+    if realizations.len() != compiled.receipt().selected_item_ids().len() {
+        return Err(ProviderRequestProofErrorV2::SelectedSetMismatch);
+    }
+    let mut by_id = BTreeMap::new();
+    for item in realizations {
+        let item_id = item.item_id.clone();
+        if by_id.insert(item_id.clone(), item).is_some() {
+            return Err(ContextCompilerV2Error::DuplicateRealization(item_id.to_string()).into());
+        }
+    }
     if by_id.len() != compiled.receipt().selected_item_ids().len() {
         return Err(ProviderRequestProofErrorV2::SelectedSetMismatch);
     }
@@ -1039,6 +1045,21 @@ impl ProviderBoundDeliveryPreparationV2 {
         self.context_preparation
             .validate_for(attachment, serialization, profile)
             .map_err(ProviderRequestProofErrorV2::Context)?;
+        let tokenization = self.final_request_proof.tokenization();
+        let identity = tokenization.tokenizer_identity();
+        if Digest32::of_bytes(identity.provider_id().as_bytes()) != profile.provider_id_digest
+            || Digest32::of_bytes(identity.model().as_bytes()) != profile.provider_model_digest
+        {
+            return Err(ContextCompilerV2Error::ProviderModelProfileMismatch.into());
+        }
+        if tokenization.token_count() > profile.maximum_context_tokens {
+            return Err(
+                ProviderRequestProofErrorV2::FinalRequestTokenBudgetExceeded {
+                    token_count: tokenization.token_count(),
+                    token_budget: profile.maximum_context_tokens,
+                },
+            );
+        }
         if self.final_request_proof.context_attachment_digest != attachment.attachment_digest()
             || self.final_request_proof.canonical_context_payload_digest
                 != serialization.receipt().payload_digest()
@@ -1096,6 +1117,9 @@ pub fn prepare_provider_bound_delivery_v2(
     final_request_proof: ProviderFinalRequestProofV2,
     preparation_id: StableId,
 ) -> Result<ProviderBoundDeliveryPreparationV2, ProviderRequestProofErrorV2> {
+    if snapshot_successor.predecessor_snapshot_digest() != attachment.admission_snapshot_digest() {
+        return Err(ProviderRequestProofErrorV2::SnapshotPredecessorMismatch);
+    }
     if final_request_proof.context_attachment_digest != attachment.attachment_digest()
         || final_request_proof.canonical_context_payload_digest
             != serialization.receipt().payload_digest()
@@ -1474,6 +1498,7 @@ pub enum ProviderRequestProofErrorV2 {
     FinalRequestTooLarge,
     EmptyFinalRequest,
     InvalidTokenCount,
+    FinalRequestTokenBudgetExceeded { token_count: u64, token_budget: u64 },
     InvalidSegment,
     InvalidSegmentMap,
     SegmentLimitExceeded,
