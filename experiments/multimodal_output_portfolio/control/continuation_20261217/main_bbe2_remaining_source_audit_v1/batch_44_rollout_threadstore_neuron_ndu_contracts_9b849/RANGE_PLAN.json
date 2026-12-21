@@ -1,0 +1,1574 @@
+{
+  "schema": "hepta-b44-visible-full-source-range-plan-v1",
+  "source_order": [
+    "docs/design/shared-stem-multimodal-ndu-fastpath.md",
+    "codex-rs/rollout/src/model_context.rs",
+    "codex-rs/rollout/src/recorder.rs",
+    "codex-rs/rollout/src/recorder_tests.rs",
+    "codex-rs/rollout/src/policy.rs",
+    "codex-rs/rollout/src/metadata.rs",
+    "codex-rs/rollout/src/metadata_tests.rs",
+    "codex-rs/rollout/src/persistence_metrics.rs",
+    "codex-rs/rollout/src/persistence_metrics_tests.rs",
+    "codex-rs/thread-store/src/lib.rs",
+    "codex-rs/thread-store/src/error.rs",
+    "codex-rs/thread-store/src/live_thread.rs",
+    "codex-rs/thread-store/src/local/model_context.rs",
+    "codex-rs/thread-store/src/local/model_context_tests.rs",
+    "codex-rs/thread-store/src/local/live_writer.rs",
+    "codex-rs/thread-store/src/local/create_thread.rs",
+    "codex-rs/thread-store/src/local/archive_thread.rs",
+    "codex-rs/thread-store/src/local/helpers.rs",
+    "codex-rs/thread-store/src/local/list_threads.rs",
+    "docs/hnmf/MIGRATION.md",
+    "docs/hnmf/README.md",
+    "docs/hnmf/TECHNICAL.md",
+    "docs/lane-e/END_TO_END_LEARNING_SEQUENCE.md",
+    "docs/learning/ALGORITHM_STATUS.md",
+    "docs/learning/CAUSAL_LONGITUDINAL_SPEC.md",
+    "docs/learning/CELL_EXECUTION_IMPLEMENTATION.md",
+    "docs/learning/CELL_SCALE_BENCHMARK.md",
+    "docs/learning/HOLDER_BELLMAN_SPEC.md",
+    "docs/learning/NDU_FBSDE_SPEC.md",
+    "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+    "docs/learning/README.md",
+    "docs/learning/REFERENCE_CONFORMANCE_SPEC.md",
+    "docs/learning/SELF_ITERATION_SPEC.md",
+    "docs/learning/SHARED_ENCODER_STEM_CELL_EXPERIMENT.md",
+    "docs/modules/learning.artifacts/TECHNICAL.md",
+    "docs/modules/learning.eval/TECHNICAL.md",
+    "docs/modules/learning.ledger/TECHNICAL.md",
+    "docs/modules/learning.operator/TECHNICAL.md",
+    "docs/modules/learning.plasticity/CELL_SPLIT_V1.md",
+    "docs/modules/learning.plasticity/CURRENT_IMPLEMENTATION.md",
+    "docs/modules/learning.plasticity/OPERATIONS.md",
+    "docs/modules/learning.plasticity/TECHNICAL.md",
+    "docs/modules/neuron.runtime/TECHNICAL.md",
+    "docs/modules/utility.ndu/PRODUCTION_HARDENING.md",
+    "docs/modules/utility.ndu/STATUS.md",
+    "docs/modules/utility.ndu/TECHNICAL.md",
+    "docs/readiness/LEARNING_EVALUATION_EXECUTION.md",
+    "docs/readiness/NDU_SYSTEM_EXECUTION.md",
+    "docs/readiness/NEURON_RUNTIME_EXECUTION.md",
+    "docs/readiness/VALUE_LEARNING_CORE_IMPLEMENTATION.md"
+  ],
+  "max_nominal_bytes": 7000,
+  "max_lines": 160,
+  "per_line_oversize_is_not_truncated": true,
+  "ranges": [
+    {
+      "planned_id": "b44r001",
+      "path": "docs/design/shared-stem-multimodal-ndu-fastpath.md",
+      "git_blob": "dfac1dfdcd5696ba9fa7fbccd76b2aa6d453e468",
+      "start_line": 1,
+      "end_line": 143,
+      "range_bytes": 6766,
+      "range_sha256": "d6fdc49c5748e0c89dfafecc78ca70cabff0809e096425fa5701d37c7a4dd7d9"
+    },
+    {
+      "planned_id": "b44r002",
+      "path": "docs/design/shared-stem-multimodal-ndu-fastpath.md",
+      "git_blob": "dfac1dfdcd5696ba9fa7fbccd76b2aa6d453e468",
+      "start_line": 144,
+      "end_line": 298,
+      "range_bytes": 6909,
+      "range_sha256": "0af3e2bf294bd0c715124180fed4f2b00c3d17b786fbd456ce45fa2e48c8f527"
+    },
+    {
+      "planned_id": "b44r003",
+      "path": "docs/design/shared-stem-multimodal-ndu-fastpath.md",
+      "git_blob": "dfac1dfdcd5696ba9fa7fbccd76b2aa6d453e468",
+      "start_line": 299,
+      "end_line": 357,
+      "range_bytes": 3571,
+      "range_sha256": "1e916dcbc1c69f72f675eab1d96ce3d59020493a3e8d23bc0f5a538fa746d9bc"
+    },
+    {
+      "planned_id": "b44r004",
+      "path": "codex-rs/rollout/src/model_context.rs",
+      "git_blob": "df554f2847703d9b2b77b2cd03178d4c02d0c3fe",
+      "start_line": 1,
+      "end_line": 156,
+      "range_bytes": 6956,
+      "range_sha256": "e263ab1ee01609e37f2db8d08eec9498fd88c1db4f4386bfbcb20cd0dfa9e3c8"
+    },
+    {
+      "planned_id": "b44r005",
+      "path": "codex-rs/rollout/src/model_context.rs",
+      "git_blob": "df554f2847703d9b2b77b2cd03178d4c02d0c3fe",
+      "start_line": 157,
+      "end_line": 200,
+      "range_bytes": 1386,
+      "range_sha256": "ed8cfee8cb7b192cf86b04079e505e99d3cdc82d032e2bdbb4724bbd6fc28a6b"
+    },
+    {
+      "planned_id": "b44r006",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 5300,
+      "range_sha256": "d806bc4442c5793008aa9f1eb2a6503abca4d0e2b06ea483e223f8985ee0a62a"
+    },
+    {
+      "planned_id": "b44r007",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 161,
+      "end_line": 320,
+      "range_bytes": 4356,
+      "range_sha256": "af86d4a01ad4e934953d21429aa3f0d7b5fa2fcf2e708817337ed28cb993d715"
+    },
+    {
+      "planned_id": "b44r008",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 321,
+      "end_line": 480,
+      "range_bytes": 5097,
+      "range_sha256": "d6325248d0e60fbf9dc5579b4664dacd3b89bcb38ab7a8085cee86d75a54623a"
+    },
+    {
+      "planned_id": "b44r009",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 481,
+      "end_line": 640,
+      "range_bytes": 5671,
+      "range_sha256": "7d6caf0ddd6bc1785bac704bfee935831faa46af8330d4fbba387b5e34756e08"
+    },
+    {
+      "planned_id": "b44r010",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 641,
+      "end_line": 800,
+      "range_bytes": 6239,
+      "range_sha256": "a99460d0fd9c6227cf754a965f46af471d3bc1e4551a08db53ab71f377694629"
+    },
+    {
+      "planned_id": "b44r011",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 801,
+      "end_line": 960,
+      "range_bytes": 6574,
+      "range_sha256": "a4fbbbd49ddbd3dbc1d7457749a0ee9f832047b3c200f24dfc6a84ff202b8d2e"
+    },
+    {
+      "planned_id": "b44r012",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 961,
+      "end_line": 1120,
+      "range_bytes": 6630,
+      "range_sha256": "c84e317dc182e7a44218f9a43cb71873bc9f394438b4fa180d526df5b556c259"
+    },
+    {
+      "planned_id": "b44r013",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 1121,
+      "end_line": 1280,
+      "range_bytes": 5143,
+      "range_sha256": "f9cc6a14337428c02f6cef362e6b1a43c948386a5ba0790ceb89cc7a6250dd59"
+    },
+    {
+      "planned_id": "b44r014",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 1281,
+      "end_line": 1440,
+      "range_bytes": 4630,
+      "range_sha256": "e2ef6db90a97755d0205c1d8dd4a2d1b27cb4c6ea0f09cfccdfecbbfaf72bb32"
+    },
+    {
+      "planned_id": "b44r015",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 1441,
+      "end_line": 1600,
+      "range_bytes": 5016,
+      "range_sha256": "bb5b126d46fc7ee1db55e04b805aa8550665491f38744060ec7e5131d28e6cf2"
+    },
+    {
+      "planned_id": "b44r016",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 1601,
+      "end_line": 1760,
+      "range_bytes": 5520,
+      "range_sha256": "a267e3b12cf10c8a375b4bb67a75b7b30463c0db31a763879111f14f4d09f98e"
+    },
+    {
+      "planned_id": "b44r017",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 1761,
+      "end_line": 1920,
+      "range_bytes": 5264,
+      "range_sha256": "dfb89334bf48a2a019cc12b0204757adaa27c142c7ab2367fa9219ee9a8692f1"
+    },
+    {
+      "planned_id": "b44r018",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 1921,
+      "end_line": 2080,
+      "range_bytes": 5098,
+      "range_sha256": "15e5aea369a35458c100feceaf15678d28b1c3d45f4ea3af5a7d3bee29def635"
+    },
+    {
+      "planned_id": "b44r019",
+      "path": "codex-rs/rollout/src/recorder.rs",
+      "git_blob": "4a1abf2c48263cb569cdbb1a2d766e89b94ba1a8",
+      "start_line": 2081,
+      "end_line": 2121,
+      "range_bytes": 1147,
+      "range_sha256": "f62afe78f75fcdde895509a431629db537d99bef020e1f9aaeadebee4cf55382"
+    },
+    {
+      "planned_id": "b44r020",
+      "path": "codex-rs/rollout/src/recorder_tests.rs",
+      "git_blob": "60812b523684c5f174d981e82f697d25fe3e5950",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 5308,
+      "range_sha256": "0d47c6363d6d1bc2fc47b029d5d4f6b8ce78c1429a92d71a8f87daf01a5bc5f3"
+    },
+    {
+      "planned_id": "b44r021",
+      "path": "codex-rs/rollout/src/recorder_tests.rs",
+      "git_blob": "60812b523684c5f174d981e82f697d25fe3e5950",
+      "start_line": 161,
+      "end_line": 320,
+      "range_bytes": 5058,
+      "range_sha256": "10fa0c15022517ac2658403a217a0e6913ee30f5f3bbafac6a8a1992e38b655d"
+    },
+    {
+      "planned_id": "b44r022",
+      "path": "codex-rs/rollout/src/recorder_tests.rs",
+      "git_blob": "60812b523684c5f174d981e82f697d25fe3e5950",
+      "start_line": 321,
+      "end_line": 480,
+      "range_bytes": 5199,
+      "range_sha256": "a7e59b8f911e2488d5351ea399eb07a58a0b443d47f3ed48ff137bef4d240a42"
+    },
+    {
+      "planned_id": "b44r023",
+      "path": "codex-rs/rollout/src/recorder_tests.rs",
+      "git_blob": "60812b523684c5f174d981e82f697d25fe3e5950",
+      "start_line": 481,
+      "end_line": 640,
+      "range_bytes": 5042,
+      "range_sha256": "7168cea63db6c8451d1b67e39ee2496d3a504423010cc86fc45dcdd5f664e9fe"
+    },
+    {
+      "planned_id": "b44r024",
+      "path": "codex-rs/rollout/src/recorder_tests.rs",
+      "git_blob": "60812b523684c5f174d981e82f697d25fe3e5950",
+      "start_line": 641,
+      "end_line": 800,
+      "range_bytes": 5369,
+      "range_sha256": "2c62ea5d234715c67719d8e6eaaece8b3b94d18d43383be7c582d4761b734a13"
+    },
+    {
+      "planned_id": "b44r025",
+      "path": "codex-rs/rollout/src/recorder_tests.rs",
+      "git_blob": "60812b523684c5f174d981e82f697d25fe3e5950",
+      "start_line": 801,
+      "end_line": 960,
+      "range_bytes": 5225,
+      "range_sha256": "b7d682904a765bdcf7dc214f44e9f3bd7b03f26bf7e81eeace452178c997b1c6"
+    },
+    {
+      "planned_id": "b44r026",
+      "path": "codex-rs/rollout/src/recorder_tests.rs",
+      "git_blob": "60812b523684c5f174d981e82f697d25fe3e5950",
+      "start_line": 961,
+      "end_line": 1120,
+      "range_bytes": 6017,
+      "range_sha256": "1c4c08c958828abfaab3b6702caa86012978e9c27ee79fa8b88fa3f96990afb8"
+    },
+    {
+      "planned_id": "b44r027",
+      "path": "codex-rs/rollout/src/recorder_tests.rs",
+      "git_blob": "60812b523684c5f174d981e82f697d25fe3e5950",
+      "start_line": 1121,
+      "end_line": 1280,
+      "range_bytes": 5638,
+      "range_sha256": "cd4acf2dfa1eebe04380cdc18546a68fc5a38c3652ad8dc17ffa0a38fdd98a48"
+    },
+    {
+      "planned_id": "b44r028",
+      "path": "codex-rs/rollout/src/recorder_tests.rs",
+      "git_blob": "60812b523684c5f174d981e82f697d25fe3e5950",
+      "start_line": 1281,
+      "end_line": 1440,
+      "range_bytes": 5155,
+      "range_sha256": "e4e4c70d8534782117590b03a21f2952087ef56246ba4095310585f25f58518a"
+    },
+    {
+      "planned_id": "b44r029",
+      "path": "codex-rs/rollout/src/recorder_tests.rs",
+      "git_blob": "60812b523684c5f174d981e82f697d25fe3e5950",
+      "start_line": 1441,
+      "end_line": 1600,
+      "range_bytes": 6528,
+      "range_sha256": "ff3ad16fdf9d5777ad7cef62d269c1fbbba9ac117c5c82f23e1cdce001a52d53"
+    },
+    {
+      "planned_id": "b44r030",
+      "path": "codex-rs/rollout/src/recorder_tests.rs",
+      "git_blob": "60812b523684c5f174d981e82f697d25fe3e5950",
+      "start_line": 1601,
+      "end_line": 1726,
+      "range_bytes": 4227,
+      "range_sha256": "509f65c7fbbc1dca5f3fe0dc1d2da73a1bb0f89372075728f0120541ea47051e"
+    },
+    {
+      "planned_id": "b44r031",
+      "path": "codex-rs/rollout/src/policy.rs",
+      "git_blob": "fb577c80e3cd815460734cbf2a573540cb16fc4e",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 6506,
+      "range_sha256": "5a1cc32241d0064b594cf34753c6bb4b98d5683cb92d81f8a5d95e92669a4782"
+    },
+    {
+      "planned_id": "b44r032",
+      "path": "codex-rs/rollout/src/policy.rs",
+      "git_blob": "fb577c80e3cd815460734cbf2a573540cb16fc4e",
+      "start_line": 161,
+      "end_line": 199,
+      "range_bytes": 1564,
+      "range_sha256": "391d2d0900af62fd231b28629a64af039881d9662f4e2c154ebbadfb1568fbb5"
+    },
+    {
+      "planned_id": "b44r033",
+      "path": "codex-rs/rollout/src/metadata.rs",
+      "git_blob": "d9845b0995ed9024d381445ad33c42536b8d7c7e",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 6067,
+      "range_sha256": "2ec3fa283a8e6ed95d1cf94b053a888228d966a33a34ddbc2348abe94ea7ec29"
+    },
+    {
+      "planned_id": "b44r034",
+      "path": "codex-rs/rollout/src/metadata.rs",
+      "git_blob": "d9845b0995ed9024d381445ad33c42536b8d7c7e",
+      "start_line": 161,
+      "end_line": 320,
+      "range_bytes": 6587,
+      "range_sha256": "216b7b9e5de7bfb985b5076eb8a653e758651cc454a1a2f670a57f99ab60e337"
+    },
+    {
+      "planned_id": "b44r035",
+      "path": "codex-rs/rollout/src/metadata.rs",
+      "git_blob": "d9845b0995ed9024d381445ad33c42536b8d7c7e",
+      "start_line": 321,
+      "end_line": 456,
+      "range_bytes": 4081,
+      "range_sha256": "2948b46b8440142b982dd87a0872bcd421cfb2ce8b133045850e1153ed607d99"
+    },
+    {
+      "planned_id": "b44r036",
+      "path": "codex-rs/rollout/src/metadata_tests.rs",
+      "git_blob": "a445a71715c5c6b2da69cd6e6fd5648281097b1f",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 5555,
+      "range_sha256": "c682be62ca2bd6fc6c6d934f65e6771370eee9f963e9500fa0e58ff7be6ebe51"
+    },
+    {
+      "planned_id": "b44r037",
+      "path": "codex-rs/rollout/src/metadata_tests.rs",
+      "git_blob": "a445a71715c5c6b2da69cd6e6fd5648281097b1f",
+      "start_line": 161,
+      "end_line": 320,
+      "range_bytes": 5099,
+      "range_sha256": "b4f33613d2b298a46b8c88f8998ce0588a480e8eb943216d4449d76c6c5e8be8"
+    },
+    {
+      "planned_id": "b44r038",
+      "path": "codex-rs/rollout/src/metadata_tests.rs",
+      "git_blob": "a445a71715c5c6b2da69cd6e6fd5648281097b1f",
+      "start_line": 321,
+      "end_line": 480,
+      "range_bytes": 4996,
+      "range_sha256": "60e6c71de239a3811627ca6cb9cf591d9cbdbfb39e5ed165b66b590a479faba8"
+    },
+    {
+      "planned_id": "b44r039",
+      "path": "codex-rs/rollout/src/metadata_tests.rs",
+      "git_blob": "a445a71715c5c6b2da69cd6e6fd5648281097b1f",
+      "start_line": 481,
+      "end_line": 505,
+      "range_bytes": 835,
+      "range_sha256": "2537ccad6a17d5b71c92e001158474c75f906091f189ba033b41aaec66e572ec"
+    },
+    {
+      "planned_id": "b44r040",
+      "path": "codex-rs/rollout/src/persistence_metrics.rs",
+      "git_blob": "7590d4ebbcbdf77607935f4d3740beb6709b4a9e",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 4885,
+      "range_sha256": "e418e6d157db699b93b569f0fa819743ef83602e93094b9a5acadc247aadaedf"
+    },
+    {
+      "planned_id": "b44r041",
+      "path": "codex-rs/rollout/src/persistence_metrics.rs",
+      "git_blob": "7590d4ebbcbdf77607935f4d3740beb6709b4a9e",
+      "start_line": 161,
+      "end_line": 320,
+      "range_bytes": 6189,
+      "range_sha256": "4ca2983b7873960e3adc88a3696bfbb6f987129c3c72654a18519e6975ff23ed"
+    },
+    {
+      "planned_id": "b44r042",
+      "path": "codex-rs/rollout/src/persistence_metrics.rs",
+      "git_blob": "7590d4ebbcbdf77607935f4d3740beb6709b4a9e",
+      "start_line": 321,
+      "end_line": 422,
+      "range_bytes": 3413,
+      "range_sha256": "e3cf0c2bf59ab59e31c75e945366651d58838e8e130cb614fecf2a78bc753b6b"
+    },
+    {
+      "planned_id": "b44r043",
+      "path": "codex-rs/rollout/src/persistence_metrics_tests.rs",
+      "git_blob": "fed1b112e8267be7cf2a1bba9095118d449ca3a4",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 5652,
+      "range_sha256": "308a7e921a92d51c1c3e9c930755f4afd0dc5bc8dadb39751cebf73f12d64ca3"
+    },
+    {
+      "planned_id": "b44r044",
+      "path": "codex-rs/rollout/src/persistence_metrics_tests.rs",
+      "git_blob": "fed1b112e8267be7cf2a1bba9095118d449ca3a4",
+      "start_line": 161,
+      "end_line": 320,
+      "range_bytes": 5648,
+      "range_sha256": "e66db0d56b9508771b978a29777e5ff5ade7e27c49200757f488305243de7cc0"
+    },
+    {
+      "planned_id": "b44r045",
+      "path": "codex-rs/rollout/src/persistence_metrics_tests.rs",
+      "git_blob": "fed1b112e8267be7cf2a1bba9095118d449ca3a4",
+      "start_line": 321,
+      "end_line": 351,
+      "range_bytes": 1219,
+      "range_sha256": "b1238b4bff6aa4eefea74e40ac7e20b0f40b0da1fd3f15c76eb7e72d8f96aeb5"
+    },
+    {
+      "planned_id": "b44r046",
+      "path": "codex-rs/thread-store/src/lib.rs",
+      "git_blob": "9fb1540e765121b3cbe66ba0a3c8fb9862ca7649",
+      "start_line": 1,
+      "end_line": 110,
+      "range_bytes": 3970,
+      "range_sha256": "61fc8c0e492e4a94dda7a6486c6826202b9fb7d729e7857242202b350b1fe781"
+    },
+    {
+      "planned_id": "b44r047",
+      "path": "codex-rs/thread-store/src/error.rs",
+      "git_blob": "bc5e8ed7c4f9c8692fb19f6d94c623f6bc0f3335",
+      "start_line": 1,
+      "end_line": 55,
+      "range_bytes": 1790,
+      "range_sha256": "f4fa3ecb68c589eb75d30518d580f97940a970c6fbf2ec3df5cd4dc5ce8d12a7"
+    },
+    {
+      "planned_id": "b44r048",
+      "path": "codex-rs/thread-store/src/live_thread.rs",
+      "git_blob": "2f043800f252f1d32e1b22c4496fe42cec78f2be",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 5902,
+      "range_sha256": "bcbc64b294a376422023e58b9aa497479f1a43ff4410869705fd3010da9954bc"
+    },
+    {
+      "planned_id": "b44r049",
+      "path": "codex-rs/thread-store/src/live_thread.rs",
+      "git_blob": "2f043800f252f1d32e1b22c4496fe42cec78f2be",
+      "start_line": 161,
+      "end_line": 320,
+      "range_bytes": 5571,
+      "range_sha256": "440299374091f0718254df4a7077023013f17aec5bd937c05cf1337af63fd07e"
+    },
+    {
+      "planned_id": "b44r050",
+      "path": "codex-rs/thread-store/src/live_thread.rs",
+      "git_blob": "2f043800f252f1d32e1b22c4496fe42cec78f2be",
+      "start_line": 321,
+      "end_line": 417,
+      "range_bytes": 3174,
+      "range_sha256": "abc98d260dd3f9cf4d608928f6e7904c0f9f9a65368878270ddcfd38d91a24a0"
+    },
+    {
+      "planned_id": "b44r051",
+      "path": "codex-rs/thread-store/src/local/model_context.rs",
+      "git_blob": "ce70a00bf4faec36668de2d29f0c310cb95249e7",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 6010,
+      "range_sha256": "77aa924f7247e53a34d0bdb01593d73c817e5b3327b250d0c32171fd693522a0"
+    },
+    {
+      "planned_id": "b44r052",
+      "path": "codex-rs/thread-store/src/local/model_context.rs",
+      "git_blob": "ce70a00bf4faec36668de2d29f0c310cb95249e7",
+      "start_line": 161,
+      "end_line": 167,
+      "range_bytes": 252,
+      "range_sha256": "78aabe4b063a3ee73f5466f84e0d52fc7579462e63976ef16661d0ad8a7ba53e"
+    },
+    {
+      "planned_id": "b44r053",
+      "path": "codex-rs/thread-store/src/local/model_context_tests.rs",
+      "git_blob": "7e83d8a74f6752144b99c203db05996b270cb76b",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 5934,
+      "range_sha256": "4f32d178bfce86413aa8188a133c175a116b006094289c51b2c4805cb6b9f19c"
+    },
+    {
+      "planned_id": "b44r054",
+      "path": "codex-rs/thread-store/src/local/model_context_tests.rs",
+      "git_blob": "7e83d8a74f6752144b99c203db05996b270cb76b",
+      "start_line": 161,
+      "end_line": 320,
+      "range_bytes": 5778,
+      "range_sha256": "5ad003f7ac42f033b0cffa4a21ba2ce01d0f3c3c48756d264b17266789623ad7"
+    },
+    {
+      "planned_id": "b44r055",
+      "path": "codex-rs/thread-store/src/local/model_context_tests.rs",
+      "git_blob": "7e83d8a74f6752144b99c203db05996b270cb76b",
+      "start_line": 321,
+      "end_line": 480,
+      "range_bytes": 5381,
+      "range_sha256": "d7d9fdee15cd192269b2a944b2aa3c8187e5fdbc6e0f643a498b259675f7bf1c"
+    },
+    {
+      "planned_id": "b44r056",
+      "path": "codex-rs/thread-store/src/local/model_context_tests.rs",
+      "git_blob": "7e83d8a74f6752144b99c203db05996b270cb76b",
+      "start_line": 481,
+      "end_line": 632,
+      "range_bytes": 4854,
+      "range_sha256": "505e3c0490d0aeb13ccd2244e6c8b8d5ce8fb5460a1dbdb411a43af7fc72bbe9"
+    },
+    {
+      "planned_id": "b44r057",
+      "path": "codex-rs/thread-store/src/local/live_writer.rs",
+      "git_blob": "3c48136272acd090451d200dbeb4020d5cf147d2",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 5368,
+      "range_sha256": "8c04560b3b9b203b3a95d37ba259f7770d179ef9c3676a00b9681527233e2432"
+    },
+    {
+      "planned_id": "b44r058",
+      "path": "codex-rs/thread-store/src/local/live_writer.rs",
+      "git_blob": "3c48136272acd090451d200dbeb4020d5cf147d2",
+      "start_line": 161,
+      "end_line": 320,
+      "range_bytes": 5701,
+      "range_sha256": "a46db47e7245d47ded50063a05a6b84b3c14818f02d2364e4d332c09fb18a5f9"
+    },
+    {
+      "planned_id": "b44r059",
+      "path": "codex-rs/thread-store/src/local/live_writer.rs",
+      "git_blob": "3c48136272acd090451d200dbeb4020d5cf147d2",
+      "start_line": 321,
+      "end_line": 366,
+      "range_bytes": 1809,
+      "range_sha256": "e401e9b4fcd64ac30fcb6688dce24aaaf89de57c23b7d104db45fedf492ad6fe"
+    },
+    {
+      "planned_id": "b44r060",
+      "path": "codex-rs/thread-store/src/local/create_thread.rs",
+      "git_blob": "3fab5ea761f944db52f68e8b39be6707d45280de",
+      "start_line": 1,
+      "end_line": 52,
+      "range_bytes": 1867,
+      "range_sha256": "d9a3657c9ee65f54c320d82bcebc3f8b752f27568f356a370a01b8e9c6d5916d"
+    },
+    {
+      "planned_id": "b44r061",
+      "path": "codex-rs/thread-store/src/local/archive_thread.rs",
+      "git_blob": "957a6ea2d2854dd8c8efbd39e171509fd796e007",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 6312,
+      "range_sha256": "cf39d83a6e0e7a16f6d56435cc4da8de228e9b2312c5eb3f3952ff1b77338d7e"
+    },
+    {
+      "planned_id": "b44r062",
+      "path": "codex-rs/thread-store/src/local/archive_thread.rs",
+      "git_blob": "957a6ea2d2854dd8c8efbd39e171509fd796e007",
+      "start_line": 161,
+      "end_line": 320,
+      "range_bytes": 6341,
+      "range_sha256": "d548f2903e70dadffef7902d5fa5301c3713a2b7c139d064d1c56b31ddc777fd"
+    },
+    {
+      "planned_id": "b44r063",
+      "path": "codex-rs/thread-store/src/local/archive_thread.rs",
+      "git_blob": "957a6ea2d2854dd8c8efbd39e171509fd796e007",
+      "start_line": 321,
+      "end_line": 370,
+      "range_bytes": 2031,
+      "range_sha256": "0c649432c727151b4bb60f22ce6adccf69fcf6bd909f375c2b7d237f8406a69e"
+    },
+    {
+      "planned_id": "b44r064",
+      "path": "codex-rs/thread-store/src/local/helpers.rs",
+      "git_blob": "3847fcba612b02aa39540883f61be10ba5dd0839",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 5400,
+      "range_sha256": "8782166e1b58fbc64d48f54221e36b178b45aad38d623db40dac4cc6e76922f6"
+    },
+    {
+      "planned_id": "b44r065",
+      "path": "codex-rs/thread-store/src/local/helpers.rs",
+      "git_blob": "3847fcba612b02aa39540883f61be10ba5dd0839",
+      "start_line": 161,
+      "end_line": 320,
+      "range_bytes": 5618,
+      "range_sha256": "54b160ab9506ca4cc3b869f67da60af5a00af952ac74d5d69236e3ab3d5f1b30"
+    },
+    {
+      "planned_id": "b44r066",
+      "path": "codex-rs/thread-store/src/local/helpers.rs",
+      "git_blob": "3847fcba612b02aa39540883f61be10ba5dd0839",
+      "start_line": 321,
+      "end_line": 365,
+      "range_bytes": 1300,
+      "range_sha256": "e485fc2bc95d67413bac5138a46c05909f46751e90f98d2900f5cfa6ef9cbfcb"
+    },
+    {
+      "planned_id": "b44r067",
+      "path": "codex-rs/thread-store/src/local/list_threads.rs",
+      "git_blob": "a69ac147c0ceda9e74f75ac4a95aae243d0435b6",
+      "start_line": 1,
+      "end_line": 160,
+      "range_bytes": 5796,
+      "range_sha256": "c9fa2db64a47c2241f306e035fdaced39e53bf239d9cd5edec594a8edfb33f61"
+    },
+    {
+      "planned_id": "b44r068",
+      "path": "codex-rs/thread-store/src/local/list_threads.rs",
+      "git_blob": "a69ac147c0ceda9e74f75ac4a95aae243d0435b6",
+      "start_line": 161,
+      "end_line": 320,
+      "range_bytes": 5857,
+      "range_sha256": "f6b92a8f53958457cce3a0c03bcc785fc9777f105ff4bb2d6a32d6bce8c6392f"
+    },
+    {
+      "planned_id": "b44r069",
+      "path": "codex-rs/thread-store/src/local/list_threads.rs",
+      "git_blob": "a69ac147c0ceda9e74f75ac4a95aae243d0435b6",
+      "start_line": 321,
+      "end_line": 480,
+      "range_bytes": 5739,
+      "range_sha256": "f05e5fbaec9f5f0aaada7e52c34260cb32845bcede80247dd656d5c2a253ff8c"
+    },
+    {
+      "planned_id": "b44r070",
+      "path": "codex-rs/thread-store/src/local/list_threads.rs",
+      "git_blob": "a69ac147c0ceda9e74f75ac4a95aae243d0435b6",
+      "start_line": 481,
+      "end_line": 640,
+      "range_bytes": 6262,
+      "range_sha256": "2b8f6984448f05d1063c4aa752274929a9e611510a139a6ac2d7e312cb407595"
+    },
+    {
+      "planned_id": "b44r071",
+      "path": "codex-rs/thread-store/src/local/list_threads.rs",
+      "git_blob": "a69ac147c0ceda9e74f75ac4a95aae243d0435b6",
+      "start_line": 641,
+      "end_line": 789,
+      "range_bytes": 5542,
+      "range_sha256": "d3fc70adae43d4db346c7b27dc467c4e15b1622f2e5b1978c75c85c68f4f6752"
+    },
+    {
+      "planned_id": "b44r072",
+      "path": "docs/hnmf/MIGRATION.md",
+      "git_blob": "0783b7362a9cbafd55d15bfe96e3a2e421836a85",
+      "start_line": 1,
+      "end_line": 56,
+      "range_bytes": 5124,
+      "range_sha256": "028f4500546634e442bdf4bd4783538a26c2e1e54a69b352e381b0ab288e5a99"
+    },
+    {
+      "planned_id": "b44r073",
+      "path": "docs/hnmf/README.md",
+      "git_blob": "3350983b09f384d595f6e839881a1fc4433dd691",
+      "start_line": 1,
+      "end_line": 28,
+      "range_bytes": 2044,
+      "range_sha256": "216224f139ff919898cf6746d9a5c941d6bff962702e219ce7b3b84347e849d1"
+    },
+    {
+      "planned_id": "b44r074",
+      "path": "docs/hnmf/TECHNICAL.md",
+      "git_blob": "e9a4177929436f73dc89e117a8e724adf29cc655",
+      "start_line": 1,
+      "end_line": 115,
+      "range_bytes": 6999,
+      "range_sha256": "d5c4d0e34f598f33e44df4a26eae50c72c5c8d9221b28e0e6564b480ef80647c"
+    },
+    {
+      "planned_id": "b44r075",
+      "path": "docs/hnmf/TECHNICAL.md",
+      "git_blob": "e9a4177929436f73dc89e117a8e724adf29cc655",
+      "start_line": 116,
+      "end_line": 232,
+      "range_bytes": 6987,
+      "range_sha256": "5908c13f45cffd775a2266cee1701af8a8d0c4d3939b43d089525b12ad3a92b0"
+    },
+    {
+      "planned_id": "b44r076",
+      "path": "docs/hnmf/TECHNICAL.md",
+      "git_blob": "e9a4177929436f73dc89e117a8e724adf29cc655",
+      "start_line": 233,
+      "end_line": 344,
+      "range_bytes": 6981,
+      "range_sha256": "be512a6f6d3caab19e25ba7f556f3a3cb0fa7206ff55d3d5595ba80194469c2e"
+    },
+    {
+      "planned_id": "b44r077",
+      "path": "docs/hnmf/TECHNICAL.md",
+      "git_blob": "e9a4177929436f73dc89e117a8e724adf29cc655",
+      "start_line": 345,
+      "end_line": 474,
+      "range_bytes": 6929,
+      "range_sha256": "e9498608b732632e4fdee07ff0c5d239148d2dcff17db92515a6e701e4b1a96a"
+    },
+    {
+      "planned_id": "b44r078",
+      "path": "docs/hnmf/TECHNICAL.md",
+      "git_blob": "e9a4177929436f73dc89e117a8e724adf29cc655",
+      "start_line": 475,
+      "end_line": 586,
+      "range_bytes": 6955,
+      "range_sha256": "e71f221552ad6526b5bd591fc7d46a74a2e7c05001260819b5b06954ee70db02"
+    },
+    {
+      "planned_id": "b44r079",
+      "path": "docs/hnmf/TECHNICAL.md",
+      "git_blob": "e9a4177929436f73dc89e117a8e724adf29cc655",
+      "start_line": 587,
+      "end_line": 649,
+      "range_bytes": 2895,
+      "range_sha256": "24f0741f53eeaebac3c04b666c19a7375761b9d243a67f35fa444fc494791fd1"
+    },
+    {
+      "planned_id": "b44r080",
+      "path": "docs/lane-e/END_TO_END_LEARNING_SEQUENCE.md",
+      "git_blob": "a21f8768ac9e0bbe992a2b5bd5cb98a326df9461",
+      "start_line": 1,
+      "end_line": 122,
+      "range_bytes": 6978,
+      "range_sha256": "9d7e77eeb3a62d562e506a078628a2ae0629661c23c7cf39a3b955f6ad964c96"
+    },
+    {
+      "planned_id": "b44r081",
+      "path": "docs/lane-e/END_TO_END_LEARNING_SEQUENCE.md",
+      "git_blob": "a21f8768ac9e0bbe992a2b5bd5cb98a326df9461",
+      "start_line": 123,
+      "end_line": 250,
+      "range_bytes": 6631,
+      "range_sha256": "687857ee039449ba3cd6cd03b90d45437dda80b54bbaa5c2c9edeb53a1388939"
+    },
+    {
+      "planned_id": "b44r082",
+      "path": "docs/learning/ALGORITHM_STATUS.md",
+      "git_blob": "321043a74fb2984955228a740ed10d585f59eb75",
+      "start_line": 1,
+      "end_line": 44,
+      "range_bytes": 2492,
+      "range_sha256": "95256a87881a3a7a6164e30f1d8c34833792100fffd52d92339ebadd2849bf83"
+    },
+    {
+      "planned_id": "b44r083",
+      "path": "docs/learning/CAUSAL_LONGITUDINAL_SPEC.md",
+      "git_blob": "83af8e9b8b3a75aff25430ae4e3bbe4f0921b2e7",
+      "start_line": 1,
+      "end_line": 108,
+      "range_bytes": 6776,
+      "range_sha256": "eac841e90f7862b88d2054cec45a218b14bd0cd3516d20ea39fe49387862d19c"
+    },
+    {
+      "planned_id": "b44r084",
+      "path": "docs/learning/CAUSAL_LONGITUDINAL_SPEC.md",
+      "git_blob": "83af8e9b8b3a75aff25430ae4e3bbe4f0921b2e7",
+      "start_line": 109,
+      "end_line": 198,
+      "range_bytes": 6987,
+      "range_sha256": "d15cd3de1513f1f25ea92ad6245e48f91b61d1f1c9fdded050e25189ceda2142"
+    },
+    {
+      "planned_id": "b44r085",
+      "path": "docs/learning/CAUSAL_LONGITUDINAL_SPEC.md",
+      "git_blob": "83af8e9b8b3a75aff25430ae4e3bbe4f0921b2e7",
+      "start_line": 199,
+      "end_line": 326,
+      "range_bytes": 6863,
+      "range_sha256": "689c1da0cf15414247805325c0098d05c586d21f272adc4ce3ebe097013c47f0"
+    },
+    {
+      "planned_id": "b44r086",
+      "path": "docs/learning/CAUSAL_LONGITUDINAL_SPEC.md",
+      "git_blob": "83af8e9b8b3a75aff25430ae4e3bbe4f0921b2e7",
+      "start_line": 327,
+      "end_line": 405,
+      "range_bytes": 6973,
+      "range_sha256": "eea47ecefee893753b81d435736093e5dcfa13bde1ccc4a5896465b5d20b097a"
+    },
+    {
+      "planned_id": "b44r087",
+      "path": "docs/learning/CAUSAL_LONGITUDINAL_SPEC.md",
+      "git_blob": "83af8e9b8b3a75aff25430ae4e3bbe4f0921b2e7",
+      "start_line": 406,
+      "end_line": 513,
+      "range_bytes": 6658,
+      "range_sha256": "6502cef80c3c4a0e3e9c0c0c72865578045483edf8fd36a67f8e0eb01bd92b02"
+    },
+    {
+      "planned_id": "b44r088",
+      "path": "docs/learning/CAUSAL_LONGITUDINAL_SPEC.md",
+      "git_blob": "83af8e9b8b3a75aff25430ae4e3bbe4f0921b2e7",
+      "start_line": 514,
+      "end_line": 542,
+      "range_bytes": 2509,
+      "range_sha256": "4f7b3816d1ebfc76200b7521b1368ee32c5f956c56cf6b632672705d2d61dd3c"
+    },
+    {
+      "planned_id": "b44r089",
+      "path": "docs/learning/CELL_EXECUTION_IMPLEMENTATION.md",
+      "git_blob": "a3b96a3f5dd619ad89520f4849b58f7e37fe5211",
+      "start_line": 1,
+      "end_line": 81,
+      "range_bytes": 4303,
+      "range_sha256": "645a678f20b64b26cdd7fa068a3bd9fa76aed2b91877bdbd495f78fbf1e3cae2"
+    },
+    {
+      "planned_id": "b44r090",
+      "path": "docs/learning/CELL_SCALE_BENCHMARK.md",
+      "git_blob": "bc667ef41a1092da5817116cc33de65ba5671600",
+      "start_line": 1,
+      "end_line": 42,
+      "range_bytes": 2230,
+      "range_sha256": "df47d1dba92578192b59166e15a2184c003c441ff1a3cb12b137690861cebac7"
+    },
+    {
+      "planned_id": "b44r091",
+      "path": "docs/learning/HOLDER_BELLMAN_SPEC.md",
+      "git_blob": "ab3231bf861abfc2a5f67e7484b3454b81d794c7",
+      "start_line": 1,
+      "end_line": 110,
+      "range_bytes": 6942,
+      "range_sha256": "8ef502bdf7ea62e1ddbe9bea8aecc1922f53484d04e2c3046b846e54ffdab473"
+    },
+    {
+      "planned_id": "b44r092",
+      "path": "docs/learning/HOLDER_BELLMAN_SPEC.md",
+      "git_blob": "ab3231bf861abfc2a5f67e7484b3454b81d794c7",
+      "start_line": 111,
+      "end_line": 215,
+      "range_bytes": 6990,
+      "range_sha256": "659a841c4f6cbfddf66c32aa11d6226e01666090a645cff6b21cf216ec295273"
+    },
+    {
+      "planned_id": "b44r093",
+      "path": "docs/learning/HOLDER_BELLMAN_SPEC.md",
+      "git_blob": "ab3231bf861abfc2a5f67e7484b3454b81d794c7",
+      "start_line": 216,
+      "end_line": 243,
+      "range_bytes": 2527,
+      "range_sha256": "7f1147286d96ab5e200d11da807e7cb126db359eba6fe43734ba007545163488"
+    },
+    {
+      "planned_id": "b44r094",
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "start_line": 1,
+      "end_line": 87,
+      "range_bytes": 6849,
+      "range_sha256": "0a03a09086eebfa6e4024e3007c642565be5e2daef34e916bd4e7b51f805c3ac"
+    },
+    {
+      "planned_id": "b44r095",
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "start_line": 88,
+      "end_line": 166,
+      "range_bytes": 6999,
+      "range_sha256": "aee72d7bf6973a3bd649fa7445252882e20ce554921b6e3b7d98a3a6a8fca749"
+    },
+    {
+      "planned_id": "b44r096",
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "start_line": 167,
+      "end_line": 272,
+      "range_bytes": 6945,
+      "range_sha256": "961f34f1b29fec4df0cd863f976210c71e06391fc01960744432ed505cd45faf"
+    },
+    {
+      "planned_id": "b44r097",
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "start_line": 273,
+      "end_line": 326,
+      "range_bytes": 6966,
+      "range_sha256": "4d7f5b5d136c8c80f8d3400f47a8a49b2fe79bd49e3610324234f739f1ffb068"
+    },
+    {
+      "planned_id": "b44r098",
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "start_line": 327,
+      "end_line": 373,
+      "range_bytes": 4367,
+      "range_sha256": "1b5ea623f4655545a0e81e71cb4f77bc7f2e38b0e628ef65045f55df0041ff14"
+    },
+    {
+      "planned_id": "b44r099",
+      "path": "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "git_blob": "edd13a6bfe240b93fb2a7836c7f98de68a34660d",
+      "start_line": 1,
+      "end_line": 116,
+      "range_bytes": 6926,
+      "range_sha256": "0bb7e1b1c3ee5dd219ec7b7a28c3603e6c6d9f3d437d5cf197df02e29f700f7c"
+    },
+    {
+      "planned_id": "b44r100",
+      "path": "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "git_blob": "edd13a6bfe240b93fb2a7836c7f98de68a34660d",
+      "start_line": 117,
+      "end_line": 222,
+      "range_bytes": 6950,
+      "range_sha256": "762cf67dfc9510d7ba817c5eb12c91633c57564ad8d9b366b61f6362f6213732"
+    },
+    {
+      "planned_id": "b44r101",
+      "path": "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "git_blob": "edd13a6bfe240b93fb2a7836c7f98de68a34660d",
+      "start_line": 223,
+      "end_line": 336,
+      "range_bytes": 6976,
+      "range_sha256": "a2081cd2f9500c084d308bd0e629d34c5482ab6bc93d38a592f14cb1eb680794"
+    },
+    {
+      "planned_id": "b44r102",
+      "path": "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "git_blob": "edd13a6bfe240b93fb2a7836c7f98de68a34660d",
+      "start_line": 337,
+      "end_line": 398,
+      "range_bytes": 6808,
+      "range_sha256": "8e30b4b0d009af6e8069767606f90f646e1a1949c33af12e6cdd8774cb53b6d0"
+    },
+    {
+      "planned_id": "b44r103",
+      "path": "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "git_blob": "edd13a6bfe240b93fb2a7836c7f98de68a34660d",
+      "start_line": 399,
+      "end_line": 479,
+      "range_bytes": 6976,
+      "range_sha256": "df6e42680c316c593f9c5ca2d2f2a325ee4e8990cccd435688cd6f8f65f03f6d"
+    },
+    {
+      "planned_id": "b44r104",
+      "path": "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "git_blob": "edd13a6bfe240b93fb2a7836c7f98de68a34660d",
+      "start_line": 480,
+      "end_line": 572,
+      "range_bytes": 6996,
+      "range_sha256": "8f3f04203b844f1bdba75ca1f291603a547280041c622b3ca6655cd643db20c3"
+    },
+    {
+      "planned_id": "b44r105",
+      "path": "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "git_blob": "edd13a6bfe240b93fb2a7836c7f98de68a34660d",
+      "start_line": 573,
+      "end_line": 611,
+      "range_bytes": 2836,
+      "range_sha256": "e199332060a60c28d45260dee4fe9e914c943f9edec2f77ada181f8ae35656e2"
+    },
+    {
+      "planned_id": "b44r106",
+      "path": "docs/learning/README.md",
+      "git_blob": "2d9a2636ee3970c133f6b5cab8349762e81f7482",
+      "start_line": 1,
+      "end_line": 60,
+      "range_bytes": 5123,
+      "range_sha256": "afe1caa223fb08993d8164961fb413b76543c51ad26718d4a8b2f3e2e1a631e6"
+    },
+    {
+      "planned_id": "b44r107",
+      "path": "docs/learning/REFERENCE_CONFORMANCE_SPEC.md",
+      "git_blob": "233024a17b15c91ef9009b82d222b210876d2b4a",
+      "start_line": 1,
+      "end_line": 113,
+      "range_bytes": 6874,
+      "range_sha256": "4d29facb2aeeb6bb31d7ea25844398531bc6d4033acb64c6c0f411799bd909f5"
+    },
+    {
+      "planned_id": "b44r108",
+      "path": "docs/learning/REFERENCE_CONFORMANCE_SPEC.md",
+      "git_blob": "233024a17b15c91ef9009b82d222b210876d2b4a",
+      "start_line": 114,
+      "end_line": 186,
+      "range_bytes": 6960,
+      "range_sha256": "b5ab80fe8a1560c85a4a5b233a91c6862015e76d653afc287e52d915e6025307"
+    },
+    {
+      "planned_id": "b44r109",
+      "path": "docs/learning/REFERENCE_CONFORMANCE_SPEC.md",
+      "git_blob": "233024a17b15c91ef9009b82d222b210876d2b4a",
+      "start_line": 187,
+      "end_line": 248,
+      "range_bytes": 6412,
+      "range_sha256": "189a259afb4028141bf989fe60852c3f492afcaf304343d8182425ab10ecdcc8"
+    },
+    {
+      "planned_id": "b44r110",
+      "path": "docs/learning/REFERENCE_CONFORMANCE_SPEC.md",
+      "git_blob": "233024a17b15c91ef9009b82d222b210876d2b4a",
+      "start_line": 249,
+      "end_line": 257,
+      "range_bytes": 1699,
+      "range_sha256": "8f5bcc87ef9a52f6096889b577d0859000f882116c4d6d1c2035e9934dcf6c3a"
+    },
+    {
+      "planned_id": "b44r111",
+      "path": "docs/learning/SELF_ITERATION_SPEC.md",
+      "git_blob": "d6203577d9d8c6b073bd8b0fd06402d7461f8523",
+      "start_line": 1,
+      "end_line": 115,
+      "range_bytes": 6965,
+      "range_sha256": "e311ebc038a55f376dbfbbec9f6b3d39fbd631bcbf30a5676825fa14273916e7"
+    },
+    {
+      "planned_id": "b44r112",
+      "path": "docs/learning/SELF_ITERATION_SPEC.md",
+      "git_blob": "d6203577d9d8c6b073bd8b0fd06402d7461f8523",
+      "start_line": 116,
+      "end_line": 227,
+      "range_bytes": 6813,
+      "range_sha256": "37144363a8972830d4c4837d08e8203c068908ca70134e7b5c119b73bd0ab856"
+    },
+    {
+      "planned_id": "b44r113",
+      "path": "docs/learning/SELF_ITERATION_SPEC.md",
+      "git_blob": "d6203577d9d8c6b073bd8b0fd06402d7461f8523",
+      "start_line": 228,
+      "end_line": 303,
+      "range_bytes": 6862,
+      "range_sha256": "235854edaa16ddd56c234201449b613efd444298dae871064f461bb9442b7ec9"
+    },
+    {
+      "planned_id": "b44r114",
+      "path": "docs/learning/SHARED_ENCODER_STEM_CELL_EXPERIMENT.md",
+      "git_blob": "63972d4e099cc64cf9f7205db8b1505b19cb7be4",
+      "start_line": 1,
+      "end_line": 55,
+      "range_bytes": 6721,
+      "range_sha256": "e3483c30b556172eab23d3062c456d3a0936f62f1cf9c7697148cde5e6094689"
+    },
+    {
+      "planned_id": "b44r115",
+      "path": "docs/modules/learning.artifacts/TECHNICAL.md",
+      "git_blob": "1c4c39f3e01be7e2ae675fcffd5e728b0d781c4a",
+      "start_line": 1,
+      "end_line": 113,
+      "range_bytes": 6926,
+      "range_sha256": "0840ee964c093f6bfa326cb2f5a94532cf8f6e00f065f00fc0c16c89429c685f"
+    },
+    {
+      "planned_id": "b44r116",
+      "path": "docs/modules/learning.artifacts/TECHNICAL.md",
+      "git_blob": "1c4c39f3e01be7e2ae675fcffd5e728b0d781c4a",
+      "start_line": 114,
+      "end_line": 205,
+      "range_bytes": 6805,
+      "range_sha256": "fecc2c79b77b55754f55070be4c5fc2d4033738f0138da5edbc149d3274e1481"
+    },
+    {
+      "planned_id": "b44r117",
+      "path": "docs/modules/learning.artifacts/TECHNICAL.md",
+      "git_blob": "1c4c39f3e01be7e2ae675fcffd5e728b0d781c4a",
+      "start_line": 206,
+      "end_line": 279,
+      "range_bytes": 6865,
+      "range_sha256": "8dfdda5518d2fce7be9b0ac1341568ce06a0ec0e0de6176e291199b4f610793b"
+    },
+    {
+      "planned_id": "b44r118",
+      "path": "docs/modules/learning.artifacts/TECHNICAL.md",
+      "git_blob": "1c4c39f3e01be7e2ae675fcffd5e728b0d781c4a",
+      "start_line": 280,
+      "end_line": 422,
+      "range_bytes": 6998,
+      "range_sha256": "e27ae4dafed50bdc6e4c11a053376adda7d684b45d2bde316cd74e6912330d36"
+    },
+    {
+      "planned_id": "b44r119",
+      "path": "docs/modules/learning.artifacts/TECHNICAL.md",
+      "git_blob": "1c4c39f3e01be7e2ae675fcffd5e728b0d781c4a",
+      "start_line": 423,
+      "end_line": 550,
+      "range_bytes": 4884,
+      "range_sha256": "0d8e96e19a4aa6f67e44c361876759f8cda9d6397b1fedb9133743d75bbe85a9"
+    },
+    {
+      "planned_id": "b44r120",
+      "path": "docs/modules/learning.eval/TECHNICAL.md",
+      "git_blob": "9cc96e05394f08aca263048ecdd40bfc112f7601",
+      "start_line": 1,
+      "end_line": 110,
+      "range_bytes": 6829,
+      "range_sha256": "8b96ea193aa85a433c02c5dd86e0f2482b367e16b4a1f99dfd24ca9702df913f"
+    },
+    {
+      "planned_id": "b44r121",
+      "path": "docs/modules/learning.eval/TECHNICAL.md",
+      "git_blob": "9cc96e05394f08aca263048ecdd40bfc112f7601",
+      "start_line": 111,
+      "end_line": 225,
+      "range_bytes": 6960,
+      "range_sha256": "ccebf400621e6dc7ba5928fbad870e5ddee0389c79057ec821e2deca2c4353f5"
+    },
+    {
+      "planned_id": "b44r122",
+      "path": "docs/modules/learning.eval/TECHNICAL.md",
+      "git_blob": "9cc96e05394f08aca263048ecdd40bfc112f7601",
+      "start_line": 226,
+      "end_line": 300,
+      "range_bytes": 6917,
+      "range_sha256": "5365bfa4539f8212c86d46a7997dbe3df7ec80fbea5f87b73c29b6bc36ab525e"
+    },
+    {
+      "planned_id": "b44r123",
+      "path": "docs/modules/learning.eval/TECHNICAL.md",
+      "git_blob": "9cc96e05394f08aca263048ecdd40bfc112f7601",
+      "start_line": 301,
+      "end_line": 460,
+      "range_bytes": 4615,
+      "range_sha256": "5abec2e934c8b91a2d7c30a9636aa7ef75d2164953526dd8e46c96f1bebdb377"
+    },
+    {
+      "planned_id": "b44r124",
+      "path": "docs/modules/learning.eval/TECHNICAL.md",
+      "git_blob": "9cc96e05394f08aca263048ecdd40bfc112f7601",
+      "start_line": 461,
+      "end_line": 610,
+      "range_bytes": 5365,
+      "range_sha256": "8f0c97b403a75d22dea4b3d2418a5da45bf917ed2258c8f784482931ebc604f4"
+    },
+    {
+      "planned_id": "b44r125",
+      "path": "docs/modules/learning.ledger/TECHNICAL.md",
+      "git_blob": "9ddcc6bf01d6ce9a61a804f0c38fdbfa3d690d54",
+      "start_line": 1,
+      "end_line": 116,
+      "range_bytes": 6996,
+      "range_sha256": "f84583eb01953dbe1445e0537d9847d38023cca35e4a5c6a96a870e12ce07c6e"
+    },
+    {
+      "planned_id": "b44r126",
+      "path": "docs/modules/learning.ledger/TECHNICAL.md",
+      "git_blob": "9ddcc6bf01d6ce9a61a804f0c38fdbfa3d690d54",
+      "start_line": 117,
+      "end_line": 222,
+      "range_bytes": 6988,
+      "range_sha256": "4e910a74916c1e869caef43939785a2784e0ac988602df0f9556c2b4108e9c75"
+    },
+    {
+      "planned_id": "b44r127",
+      "path": "docs/modules/learning.ledger/TECHNICAL.md",
+      "git_blob": "9ddcc6bf01d6ce9a61a804f0c38fdbfa3d690d54",
+      "start_line": 223,
+      "end_line": 282,
+      "range_bytes": 6968,
+      "range_sha256": "f1c5d50c734d96f8a88d7f3b62294074ac7afd51c88d23dcbf38cd2f8d7fda49"
+    },
+    {
+      "planned_id": "b44r128",
+      "path": "docs/modules/learning.ledger/TECHNICAL.md",
+      "git_blob": "9ddcc6bf01d6ce9a61a804f0c38fdbfa3d690d54",
+      "start_line": 283,
+      "end_line": 442,
+      "range_bytes": 6314,
+      "range_sha256": "112c57aec18b386fc2275d7a5754ee04b90e43a3a4cbb4cd7087ed2e0e412dd3"
+    },
+    {
+      "planned_id": "b44r129",
+      "path": "docs/modules/learning.ledger/TECHNICAL.md",
+      "git_blob": "9ddcc6bf01d6ce9a61a804f0c38fdbfa3d690d54",
+      "start_line": 443,
+      "end_line": 488,
+      "range_bytes": 2926,
+      "range_sha256": "9e45ed27985025b83b340e494afcf1242da55f2e798ba2a3a7591f5f930caeae"
+    },
+    {
+      "planned_id": "b44r130",
+      "path": "docs/modules/learning.operator/TECHNICAL.md",
+      "git_blob": "9fa795685e26a6074e893d4d8ae6f514c554d2e3",
+      "start_line": 1,
+      "end_line": 113,
+      "range_bytes": 6973,
+      "range_sha256": "3118ba24a972765cdd235190ad2913a6007d6d5b0035311d7e32bc7f10ba46bd"
+    },
+    {
+      "planned_id": "b44r131",
+      "path": "docs/modules/learning.operator/TECHNICAL.md",
+      "git_blob": "9fa795685e26a6074e893d4d8ae6f514c554d2e3",
+      "start_line": 114,
+      "end_line": 223,
+      "range_bytes": 6657,
+      "range_sha256": "97e2c8f6be828866703d5442470f70a41e6f358eb08c1cc2ad826a8d98eabaed"
+    },
+    {
+      "planned_id": "b44r132",
+      "path": "docs/modules/learning.operator/TECHNICAL.md",
+      "git_blob": "9fa795685e26a6074e893d4d8ae6f514c554d2e3",
+      "start_line": 224,
+      "end_line": 335,
+      "range_bytes": 6985,
+      "range_sha256": "031a824c7bc6622cadb51ea4aa97a16d56f2aa80955a5ae703b4a9121308a11e"
+    },
+    {
+      "planned_id": "b44r133",
+      "path": "docs/modules/learning.operator/TECHNICAL.md",
+      "git_blob": "9fa795685e26a6074e893d4d8ae6f514c554d2e3",
+      "start_line": 336,
+      "end_line": 495,
+      "range_bytes": 4668,
+      "range_sha256": "88f8e9358fae46d2f08697bf833dcd1cfe6582a44c209a4f0d4d43cd18b690b8"
+    },
+    {
+      "planned_id": "b44r134",
+      "path": "docs/modules/learning.operator/TECHNICAL.md",
+      "git_blob": "9fa795685e26a6074e893d4d8ae6f514c554d2e3",
+      "start_line": 496,
+      "end_line": 551,
+      "range_bytes": 2425,
+      "range_sha256": "6db9b1c954d557b8515a56bf2aaa1318a2a49a5e64d38636b5c972cb9b0633c3"
+    },
+    {
+      "planned_id": "b44r135",
+      "path": "docs/modules/learning.plasticity/CELL_SPLIT_V1.md",
+      "git_blob": "18652cf8ebcd5f32ac3b0a07b079bebb60b875e1",
+      "start_line": 1,
+      "end_line": 28,
+      "range_bytes": 1627,
+      "range_sha256": "198a2195220478c0939025fb41076c45ac26473a4bcee588fe2ad7ecb0ec7257"
+    },
+    {
+      "planned_id": "b44r136",
+      "path": "docs/modules/learning.plasticity/CURRENT_IMPLEMENTATION.md",
+      "git_blob": "a66189d218261293ba565929d7841fc767f142f7",
+      "start_line": 1,
+      "end_line": 55,
+      "range_bytes": 6991,
+      "range_sha256": "1f89c32bbe057e1de1322f3526271bdfe5ffdc6976f3718f1b4f67c7bc99832a"
+    },
+    {
+      "planned_id": "b44r137",
+      "path": "docs/modules/learning.plasticity/CURRENT_IMPLEMENTATION.md",
+      "git_blob": "a66189d218261293ba565929d7841fc767f142f7",
+      "start_line": 56,
+      "end_line": 112,
+      "range_bytes": 6987,
+      "range_sha256": "351432a6102546ec96e248077b04f6aad1cf9c4a9de1900b468dc42b659a6733"
+    },
+    {
+      "planned_id": "b44r138",
+      "path": "docs/modules/learning.plasticity/CURRENT_IMPLEMENTATION.md",
+      "git_blob": "a66189d218261293ba565929d7841fc767f142f7",
+      "start_line": 113,
+      "end_line": 187,
+      "range_bytes": 6948,
+      "range_sha256": "fd30dc2f1351b0c3028b8f5484e813036f28785ccdf929b20691b5d8699e875d"
+    },
+    {
+      "planned_id": "b44r139",
+      "path": "docs/modules/learning.plasticity/CURRENT_IMPLEMENTATION.md",
+      "git_blob": "a66189d218261293ba565929d7841fc767f142f7",
+      "start_line": 188,
+      "end_line": 276,
+      "range_bytes": 6952,
+      "range_sha256": "f7ee0274200ed531c04ad96c486bd64b56c69a8399d910b27f94157c8dce65dd"
+    },
+    {
+      "planned_id": "b44r140",
+      "path": "docs/modules/learning.plasticity/CURRENT_IMPLEMENTATION.md",
+      "git_blob": "a66189d218261293ba565929d7841fc767f142f7",
+      "start_line": 277,
+      "end_line": 283,
+      "range_bytes": 576,
+      "range_sha256": "1c38d7c8d5a5ec1fa12928250ffab066e1537e89918ec3d1515db0446751fc6a"
+    },
+    {
+      "planned_id": "b44r141",
+      "path": "docs/modules/learning.plasticity/OPERATIONS.md",
+      "git_blob": "69bba7c984e90a91c1febbaef365f6a5ae4c5344",
+      "start_line": 1,
+      "end_line": 75,
+      "range_bytes": 6974,
+      "range_sha256": "596428822a905dcf7bcaacf88840fd4be6e602bd59a1efe0cbf497a9325659d8"
+    },
+    {
+      "planned_id": "b44r142",
+      "path": "docs/modules/learning.plasticity/OPERATIONS.md",
+      "git_blob": "69bba7c984e90a91c1febbaef365f6a5ae4c5344",
+      "start_line": 76,
+      "end_line": 167,
+      "range_bytes": 6988,
+      "range_sha256": "aee4e8bb5899b464ec36699aa6fd7678737e6f990ce8b838e4a0fab17894f9b1"
+    },
+    {
+      "planned_id": "b44r143",
+      "path": "docs/modules/learning.plasticity/TECHNICAL.md",
+      "git_blob": "cd8dcf7627aa1291a468607b96b8d5c69fec2908",
+      "start_line": 1,
+      "end_line": 117,
+      "range_bytes": 7000,
+      "range_sha256": "baf94deea50397991c8ab53fedc2cfc119e1f128a500d5287dad8a28a285505a"
+    },
+    {
+      "planned_id": "b44r144",
+      "path": "docs/modules/learning.plasticity/TECHNICAL.md",
+      "git_blob": "cd8dcf7627aa1291a468607b96b8d5c69fec2908",
+      "start_line": 118,
+      "end_line": 160,
+      "range_bytes": 6540,
+      "range_sha256": "3fee669ca1f193e56ec3af4afe25de03a271c9ebadaf572a9d1f938ddad2dcc0"
+    },
+    {
+      "planned_id": "b44r145",
+      "path": "docs/modules/learning.plasticity/TECHNICAL.md",
+      "git_blob": "cd8dcf7627aa1291a468607b96b8d5c69fec2908",
+      "start_line": 161,
+      "end_line": 230,
+      "range_bytes": 6853,
+      "range_sha256": "0ea157a252ee97410788bbf24dc228586df71ce4f342e8b7c91c9018d3b27305"
+    },
+    {
+      "planned_id": "b44r146",
+      "path": "docs/modules/learning.plasticity/TECHNICAL.md",
+      "git_blob": "cd8dcf7627aa1291a468607b96b8d5c69fec2908",
+      "start_line": 231,
+      "end_line": 370,
+      "range_bytes": 6989,
+      "range_sha256": "c9cf76da3f17dafb79c5e0f34b57d62109255a3d0273a9d5a3905843d1099bba"
+    },
+    {
+      "planned_id": "b44r147",
+      "path": "docs/modules/learning.plasticity/TECHNICAL.md",
+      "git_blob": "cd8dcf7627aa1291a468607b96b8d5c69fec2908",
+      "start_line": 371,
+      "end_line": 461,
+      "range_bytes": 3509,
+      "range_sha256": "4e11351d88d7a8650b5dd326dea2ff2717f089b21dee362991d661b04919ccd9"
+    },
+    {
+      "planned_id": "b44r148",
+      "path": "docs/modules/neuron.runtime/TECHNICAL.md",
+      "git_blob": "aff785fa12439d958f035ca8a069029004864c24",
+      "start_line": 1,
+      "end_line": 121,
+      "range_bytes": 6981,
+      "range_sha256": "57596a8baf1a4730852230f5ffd5e15289dba5b824622e430082544ed95bea93"
+    },
+    {
+      "planned_id": "b44r149",
+      "path": "docs/modules/neuron.runtime/TECHNICAL.md",
+      "git_blob": "aff785fa12439d958f035ca8a069029004864c24",
+      "start_line": 122,
+      "end_line": 196,
+      "range_bytes": 5878,
+      "range_sha256": "4323f71d879871a05cbb97da4d600eca5a405de8b39a6205f2e7768061caad91"
+    },
+    {
+      "planned_id": "b44r150",
+      "path": "docs/modules/neuron.runtime/TECHNICAL.md",
+      "git_blob": "aff785fa12439d958f035ca8a069029004864c24",
+      "start_line": 197,
+      "end_line": 262,
+      "range_bytes": 6994,
+      "range_sha256": "6c5161cca8d833a6fe8ed755b76c932d63fdcdf782577dcca88d10105a891ce4"
+    },
+    {
+      "planned_id": "b44r151",
+      "path": "docs/modules/neuron.runtime/TECHNICAL.md",
+      "git_blob": "aff785fa12439d958f035ca8a069029004864c24",
+      "start_line": 263,
+      "end_line": 422,
+      "range_bytes": 4605,
+      "range_sha256": "338556bbd1336a83e97c97d412700c01fecba4a61e53f83d9142437ef3725357"
+    },
+    {
+      "planned_id": "b44r152",
+      "path": "docs/modules/neuron.runtime/TECHNICAL.md",
+      "git_blob": "aff785fa12439d958f035ca8a069029004864c24",
+      "start_line": 423,
+      "end_line": 479,
+      "range_bytes": 2371,
+      "range_sha256": "4d7f3a254ed8bea375a4135c5993242bc5a243928eaa6227f3331a997b802c7e"
+    },
+    {
+      "planned_id": "b44r153",
+      "path": "docs/modules/utility.ndu/PRODUCTION_HARDENING.md",
+      "git_blob": "e1572cd277c9431a5e1ea874537cab842b659919",
+      "start_line": 1,
+      "end_line": 137,
+      "range_bytes": 6966,
+      "range_sha256": "b7495da9bc017ea8d5b291e5703e2adddb09aef41f733d62c7c3c4898c775dee"
+    },
+    {
+      "planned_id": "b44r154",
+      "path": "docs/modules/utility.ndu/PRODUCTION_HARDENING.md",
+      "git_blob": "e1572cd277c9431a5e1ea874537cab842b659919",
+      "start_line": 138,
+      "end_line": 138,
+      "range_bytes": 128,
+      "range_sha256": "151b25539f627f530320fc3689e36283cfceb64851e35bb88474a9f5f1115a1b"
+    },
+    {
+      "planned_id": "b44r155",
+      "path": "docs/modules/utility.ndu/STATUS.md",
+      "git_blob": "87ff3023dfbe5b89491284e4c9a491d5394b095b",
+      "start_line": 1,
+      "end_line": 61,
+      "range_bytes": 5938,
+      "range_sha256": "a78aa124bdcdd5166882c35cc0e8d185830d391887f1487b8c732e5b20390056"
+    },
+    {
+      "planned_id": "b44r156",
+      "path": "docs/modules/utility.ndu/TECHNICAL.md",
+      "git_blob": "ad0623f414e9ef4e53a5f431b9fe4a0625c09001",
+      "start_line": 1,
+      "end_line": 114,
+      "range_bytes": 6955,
+      "range_sha256": "0dd7158ebe9b336aa17f1f30c27d9d6e244e616f116dbbca11dd32e5b89f76e8"
+    },
+    {
+      "planned_id": "b44r157",
+      "path": "docs/modules/utility.ndu/TECHNICAL.md",
+      "git_blob": "ad0623f414e9ef4e53a5f431b9fe4a0625c09001",
+      "start_line": 115,
+      "end_line": 216,
+      "range_bytes": 6944,
+      "range_sha256": "26ad0921f2dcb6833b23b696c9163560340959f744c9bbabb2c88fc8329d78e1"
+    },
+    {
+      "planned_id": "b44r158",
+      "path": "docs/modules/utility.ndu/TECHNICAL.md",
+      "git_blob": "ad0623f414e9ef4e53a5f431b9fe4a0625c09001",
+      "start_line": 217,
+      "end_line": 337,
+      "range_bytes": 6970,
+      "range_sha256": "b1674c717245a223b1da6628b725ff81a6a0978231181b1e74638fea5c41d189"
+    },
+    {
+      "planned_id": "b44r159",
+      "path": "docs/modules/utility.ndu/TECHNICAL.md",
+      "git_blob": "ad0623f414e9ef4e53a5f431b9fe4a0625c09001",
+      "start_line": 338,
+      "end_line": 471,
+      "range_bytes": 4833,
+      "range_sha256": "bbea3cd073d8ef04775c61d8015e12352e976a86a592162eda467d5f8ffe2e25"
+    },
+    {
+      "planned_id": "b44r160",
+      "path": "docs/readiness/LEARNING_EVALUATION_EXECUTION.md",
+      "git_blob": "ee5c830f05b6069481a6076f7e07d387e0bf02bf",
+      "start_line": 1,
+      "end_line": 71,
+      "range_bytes": 6720,
+      "range_sha256": "1df8d408cfb447041a462b5482d0484cb08c372f240f065d6ce295d85c0b0677"
+    },
+    {
+      "planned_id": "b44r161",
+      "path": "docs/readiness/LEARNING_EVALUATION_EXECUTION.md",
+      "git_blob": "ee5c830f05b6069481a6076f7e07d387e0bf02bf",
+      "start_line": 72,
+      "end_line": 117,
+      "range_bytes": 2067,
+      "range_sha256": "4d43621734f4916a6563e19993f0782b45af569f74fd3f6e8bbe5af694ddf44e"
+    },
+    {
+      "planned_id": "b44r162",
+      "path": "docs/readiness/NDU_SYSTEM_EXECUTION.md",
+      "git_blob": "9e21bd587e229de3a0b51d11c3d6e8de81505c6b",
+      "start_line": 1,
+      "end_line": 104,
+      "range_bytes": 6946,
+      "range_sha256": "f55d3301abbeeb163e1bdabb8d23e03c59427dadf0e86d84a5cdbc5f7d029476"
+    },
+    {
+      "planned_id": "b44r163",
+      "path": "docs/readiness/NDU_SYSTEM_EXECUTION.md",
+      "git_blob": "9e21bd587e229de3a0b51d11c3d6e8de81505c6b",
+      "start_line": 105,
+      "end_line": 201,
+      "range_bytes": 6933,
+      "range_sha256": "514fed3e5b149de14a56ce59ef34ac9736f6fe5ef949ae70ee54cc09d84899e1"
+    },
+    {
+      "planned_id": "b44r164",
+      "path": "docs/readiness/NDU_SYSTEM_EXECUTION.md",
+      "git_blob": "9e21bd587e229de3a0b51d11c3d6e8de81505c6b",
+      "start_line": 202,
+      "end_line": 299,
+      "range_bytes": 6785,
+      "range_sha256": "b94fa12ba8b1294eff7391047328e3ec475e2fa69bef63050ac6917f51ad08d2"
+    },
+    {
+      "planned_id": "b44r165",
+      "path": "docs/readiness/NDU_SYSTEM_EXECUTION.md",
+      "git_blob": "9e21bd587e229de3a0b51d11c3d6e8de81505c6b",
+      "start_line": 300,
+      "end_line": 343,
+      "range_bytes": 3292,
+      "range_sha256": "dabe2296193d3b2eba67536cfc0ae320738e2036363ce3e8774862a65a0affde"
+    },
+    {
+      "planned_id": "b44r166",
+      "path": "docs/readiness/NEURON_RUNTIME_EXECUTION.md",
+      "git_blob": "4e5c6f9f19af21ae21ac76e9ba25f588e4002a3a",
+      "start_line": 1,
+      "end_line": 103,
+      "range_bytes": 6721,
+      "range_sha256": "39e24b3fcaee88bf88c1c2996461156971819546a134d2e7b4abbcff01d0fe20"
+    },
+    {
+      "planned_id": "b44r167",
+      "path": "docs/readiness/NEURON_RUNTIME_EXECUTION.md",
+      "git_blob": "4e5c6f9f19af21ae21ac76e9ba25f588e4002a3a",
+      "start_line": 104,
+      "end_line": 198,
+      "range_bytes": 5827,
+      "range_sha256": "8df5217f0f5f548625f40bd590860b92d16ee8c2c570472e3b94a616329cb8ca"
+    },
+    {
+      "planned_id": "b44r168",
+      "path": "docs/readiness/VALUE_LEARNING_CORE_IMPLEMENTATION.md",
+      "git_blob": "aea3964034b6529e6563dddb4a279c1c6b32f8cd",
+      "start_line": 1,
+      "end_line": 76,
+      "range_bytes": 3650,
+      "range_sha256": "2bcf45fbda86d04e1f37f5b07b0dbd5c30431ec171e869f1c3ddb418edbdbb28"
+    }
+  ],
+  "read_credit": 0,
+  "project_execution": false
+}

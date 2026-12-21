@@ -1,0 +1,236 @@
+{
+  "schema": "global-ndu-post-feasibility-interface-plan.v1",
+  "status": "STATIC_DESIGN_NOT_AN_EXECUTION_REQUEST",
+  "ready_for_dispatch": false,
+  "actual_qualified_seed": null,
+  "admission_blocker": "No currently received checkpoint satisfies all original 96 quality constraints. A partial restoration anchor is not thetaF.",
+  "authority": {
+    "scientific_executor": "ROOT",
+    "git_ref_writer": "ROOT",
+    "author_science_calls": 0,
+    "author_H_calls": 0
+  },
+  "original_model": {
+    "parameter_words": 827123,
+    "blocks": 16,
+    "free_parameter_words": 535203,
+    "protected_blocks": [
+      "adapter_w",
+      "adapter_b",
+      "head0_w",
+      "head0_b"
+    ],
+    "box_absolute_bound": 4,
+    "original_theta0_sha256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+    "original_radius_squared": [
+      "1",
+      "64"
+    ],
+    "raw_foundation_encoder_executed_or_trained": false
+  },
+  "actual_objective": {
+    "primary_law": "legacy_hamilton16",
+    "primary_profile": "implicit_cubic_q8over9",
+    "terminal": "original_Q32_of_joint_quality_minus_one_terminal_fee",
+    "joint_quality": "sum(q)/8 + min(q)/2",
+    "inverse_linear": [
+      "9",
+      "8"
+    ],
+    "inverse_cubic": [
+      "1",
+      "64"
+    ],
+    "alpha": [
+      "1",
+      "4"
+    ],
+    "maximum_refines": 2,
+    "complete_outputs_per_terminal": 4,
+    "negative_or_unavailable": "retain_failure_no_clip_no_partial_average",
+    "all_laws": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "all_profiles": [
+      "mean",
+      "recursive_mean_variance",
+      "implicit_cubic_q8over9"
+    ]
+  },
+  "fair_arms": [
+    {
+      "id": "mean",
+      "proposal": "mean_of_same_joint_Q32_net_surrogate",
+      "actual_selection": "maximum_actual_mean_among_all_scientifically_eligible_family_members"
+    },
+    {
+      "id": "ndu",
+      "proposal": "recursive_implicit_on_same_joint_surrogate",
+      "actual_selection": "maximum_actual_primary_NDU_among_all_scientifically_eligible_family_members"
+    },
+    {
+      "id": "resource",
+      "proposal": "mean_of_19_over_64_minus_fee",
+      "actual_selection": "minimum_actual_expected_fee_among_all_scientifically_eligible_family_members",
+      "not_a_replacement_for_strong_mean": true
+    }
+  ],
+  "shared_proxy": {
+    "seed": "one independently received thetaF",
+    "references": "same immutable captured values across all arms",
+    "feedback": "codec_scaled_anchored_and_canonical_shared_public_alias_tangent",
+    "primary_probability": "qH(thetaF)+qC(theta)-qC(thetaF)",
+    "probability_gradient_is_not_Hamilton_gradient": true,
+    "terminal": "Q32_anchor+g(anchored_leaf_quality)-g(anchor_leaf_quality)",
+    "constant_profiles": true,
+    "no_finite_difference_reference_recapture_away_from_anchor": true,
+    "quality_gradient_family": "fresh continuous and anchored-legacy; fine uses declared continuous derivative with own exact value anchor",
+    "reuse_old_gradients_or_Gram": false,
+    "current_fixed_training_root_classes": 8,
+    "root_class_identity_revalidated_before_per_context_graph_menu": true,
+    "root_merge_requires_new_cohort_graph_menu_not_a_scientific_infeasibility_claim": true
+  },
+  "exact_counts": {
+    "train_contexts": 8,
+    "quality_graphs": 8,
+    "objective_graphs": 8,
+    "total_graphs": 16,
+    "proxy_head_calls": 1216,
+    "proxy_policy_calls": 144,
+    "proxy_advance_calls": 128,
+    "native_quality_VJP": 48,
+    "native_objective_VJP": 24,
+    "total_native_VJP": 72,
+    "native_VJP_words": 59552856,
+    "native_VJP_bytes": 238211424,
+    "common_basis_columns": 48,
+    "unique_quality_contractions": 2304,
+    "objective_contractions": 144,
+    "total_contractions": 2448,
+    "global_objective_F64_average_files": 3,
+    "global_objective_F64_average_bytes": 19850952,
+    "linear_solver_calls": 3,
+    "new_checkpoint_count": 9,
+    "warm_actual_trees": 72,
+    "warm_actual_head_codec_calls": 5472,
+    "cold_actual_head_codec_calls": 5472,
+    "new_actual_quality_coordinates": 864,
+    "inherited_seed_quality_coordinates": 96,
+    "total_quality_coordinates": 960,
+    "profile_law_cohort_results_including_seed": 90,
+    "cold_actual_trees_before_selection": 72,
+    "total_actual_forward_trees": 144
+  },
+  "solver_contract": {
+    "problem": "max v_arm^T c subject A c >= d, ||c||1 <= 1",
+    "d": "original exact kappa-Q(thetaF), all96 nonpositive",
+    "common_basis": true,
+    "same_settings_all_arms": true,
+    "solver_name_proposed": "SciPy HiGHS-ds",
+    "calls_per_arm": 1,
+    "additional_retries": 0,
+    "solver_time_seconds_per_arm_required": 4,
+    "solver_iteration_limit_per_arm_required": 10000,
+    "small_matrix_entries_report_required": true,
+    "exact_saved_F64_L1_and_primal_required": true,
+    "dual_upper": "||v+A^T z||infinity-z^T d, z>=0",
+    "proof_scope": "represented linearized model only",
+    "failure_fallback": "record original failure; exact zero coefficients; still complete fixed three-endpoint family",
+    "threads": 1,
+    "split_nonnegative_variables": 96,
+    "quality_rows": 96,
+    "l1_rows": 1,
+    "all_zero_quality_rows_retained": true,
+    "exact_objective_gain_against_zero_anchor_required": true
+  },
+  "steps": [
+    [
+      "1",
+      "1"
+    ],
+    [
+      "1",
+      "2"
+    ],
+    [
+      "1",
+      "4"
+    ]
+  ],
+  "actual_acceptance": [
+    "all_original_96_quality_constraints",
+    "original_theta0_total_F32_radius",
+    "four_protected_blocks_exact_original_bytes_including_negative_zero",
+    "box4_and_complete_F32_layout",
+    "actual_text_quality_equality",
+    "complete_all_modality_payloads",
+    "all_required_laws_available",
+    "all_original_NDU_terminal_domains",
+    "actual_public_actor_consistency",
+    "complete_fixed_cold_word_and_payload_match_for_all_nine_candidates"
+  ],
+  "diagnostics_not_surrogate_success": [
+    "H",
+    "S",
+    "pass_count",
+    "cell_exit",
+    "partition_change",
+    "proxy_primal_dual_gap",
+    "mean_variance_and_secondary_law_NDU",
+    "expected_fee",
+    "cold_forward_word_consistency"
+  ],
+  "comparisons": {
+    "baseline_in_every_family": true,
+    "duplicate_roles_preserved": true,
+    "strong_mean_primary_comparison": "N_selected.lower > max(all_eligible_mean_family_primary.upper_including_seed)",
+    "interval_overlap": "not_separated_no_exact_winner_claim",
+    "resource_family_reported": true,
+    "no_HS_as_objective_ranking": true,
+    "cold_verify_all_nine_candidates_before_selection": true
+  },
+  "heldout": {
+    "used_for_any_proposal_or_selection": false,
+    "evaluate_only_after_all_recommendations_frozen": true,
+    "old_evaluation_set_is_not_new_unseen_data": true
+  },
+  "frontier": {
+    "old_selections_unchanged": true,
+    "record_all_fixed_candidates": true,
+    "partial_frontier_is_not_thetaF": true,
+    "multiple_anchor_followup_requires_new_equal_budget_contract": true
+  },
+  "budget": {
+    "scientific_CPU_seconds": null,
+    "scientific_wall_seconds": null,
+    "memory_bytes": null,
+    "aggregate_output_bytes": null,
+    "publication_CPU_seconds": null,
+    "publication_wall_seconds": null,
+    "status": "Must be fixed by ROOT after qualified thetaF, concrete implementation and carrier admission. Do not copy old restoration caps as a completion guarantee.",
+    "same_scientific_budget_per_arm": true,
+    "H_request": null
+  },
+  "unimplemented": [
+    "joint_bundle_terminal_edge_quality_adapter",
+    "canonical_public_alias_tangent",
+    "anchored_legacy_probability_proxy",
+    "three_objective_VJP_driver",
+    "target_LP_adapter_and_exact_certificate",
+    "nine_candidate_objective_selection",
+    "cold_three_role_verifier",
+    "target_free_online_critic_or_explicit_ActionValue_producer",
+    "exact_research_model_Runtime_MP1_loader_interoperability"
+  ],
+  "current_actual_context": {
+    "accepted_partial_checkpoint_sha256": "d0827d711b067bc0cc24d3e9737487fc4688d916a6170c8d2736d92efc43544b",
+    "passed_original_constraints": 79,
+    "total_original_constraints": 96,
+    "thetaF": null,
+    "source_result_git": "15ffd5caac3e08cc78a5fca72d86539a72bae335",
+    "source_root_reception_git": "42e44bf0795ce7676421c8d5e733faa2bffb031a",
+    "second_round_result_not_assumed": true
+  }
+}

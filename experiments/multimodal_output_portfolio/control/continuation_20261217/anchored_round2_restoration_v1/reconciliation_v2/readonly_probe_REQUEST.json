@@ -1,0 +1,21 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "import hashlib,json,os,resource,signal,stat,sys,time\nresource.setrlimit(resource.RLIMIT_CPU,(5,6))\nsignal.alarm(10)\nstarted=time.monotonic()\nspec=json.loads(sys.stdin.buffer.read(8193))\nassert set(spec)=={\"task_root\",\"original_job_dir\",\"files\"}\nassert spec[\"task_root\"]==\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-anchored-feedback-round2-v1\"\nassert spec[\"original_job_dir\"]==\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a297693a1a-d253-2b53\"\nrows=[]\nfor name in (spec[\"task_root\"]+\"/actual_one\",spec[\"original_job_dir\"]):\n    try: st=os.lstat(name)\n    except FileNotFoundError: rows.append({\"path\":name,\"observed_present\":False});continue\n    row={\"path\":name,\"observed_present\":True,\"directory\":stat.S_ISDIR(st.st_mode),\"mode\":stat.S_IMODE(st.st_mode),\"uid\":st.st_uid,\"inode\":st.st_ino}\n    if stat.S_ISDIR(st.st_mode) and not stat.S_ISLNK(st.st_mode):\n        names=[]\n        with os.scandir(name) as entries:\n            for e in entries:\n                names.append(e.name)\n                if len(names)>=33:break\n        row[\"entry_names\"]=sorted(names[:32]);row[\"entry_list_complete\"]=len(names)<33\n    rows.append(row)\npins=[]\nassert len(spec[\"files\"])==4\nfor entry in spec[\"files\"]:\n    path=spec[\"task_root\"]+\"/\"+entry[\"name\"]\n    assert os.path.realpath(path)==path and entry[\"bytes\"]<=131072\n    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)\n    try:\n        before=os.fstat(fd)\n        assert stat.S_ISREG(before.st_mode) and before.st_nlink==1\n        with os.fdopen(fd,\"rb\",closefd=False) as f:data=f.read(131073)\n        after=os.fstat(fd)\n        assert (before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)==(after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)\n        digest=hashlib.sha256(data).hexdigest()\n        assert len(data)==entry[\"bytes\"] and digest==entry[\"sha256\"]\n        pins.append({\"path\":path,\"bytes\":len(data),\"sha256\":digest})\n    finally:os.close(fd)\nprint(json.dumps({\"schema\":\"ROOT-round2-read-only-launch-observation.v1\",\"observations\":rows,\"unchanged_source_and_input\":pins,\"interpreter\":sys.executable,\"python\":sys.version,\"workload_models\":0,\"science\":0,\"writes_outside_runtime_logs\":0,\"historical_nonexecution_proved\":False,\"wall_seconds\":time.monotonic()-started},sort_keys=True),flush=True)\n"
+  ],
+  "stdin": "{\"task_root\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-anchored-feedback-round2-v1\",\"original_job_dir\":\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a297693a1a-d253-2b53\",\"files\":[{\"name\":\"source/run_anchored_restoration.py\",\"bytes\":114395,\"sha256\":\"34dfd5e454ce5f058aff1b3e67d18ef6dc39b3773204c12ba8b078bf32ae67a9\"},{\"name\":\"source/anchored_norm_matrix.py\",\"bytes\":28053,\"sha256\":\"a965f7c8efac1cc60016a553b2107ed3bca379704afe91eb8ef1b7a0bb0403ec\"},{\"name\":\"source/anchored_restoration_proxy.py\",\"bytes\":16030,\"sha256\":\"92800ae4a64aa7d3d9c24996ac06c867d4bb362ea8db6aee79275549f493f6d4\"},{\"name\":\"INPUT.json\",\"bytes\":25719,\"sha256\":\"c8631cca1d301d4ce1b4eab9b2fc94c0e75308630aff2c8dcec7c1a588ba468e\"}]}",
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+  "env": {
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8"
+  },
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 67108864,
+  "nice": 15,
+  "timeout_seconds": 15,
+  "idempotency_key": "ndu-round2-original-directory-readonly-observation-v1"
+}

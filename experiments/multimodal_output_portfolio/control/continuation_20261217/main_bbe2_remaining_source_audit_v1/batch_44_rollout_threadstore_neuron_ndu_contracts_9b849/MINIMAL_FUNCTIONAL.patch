@@ -1,0 +1,155 @@
+--- a/codex-rs/thread-store/src/live_thread.rs
++++ b/codex-rs/thread-store/src/live_thread.rs
+@@ -129,19 +129,23 @@
+                     message: "inherited model context is too large".to_string(),
+                 })?,
+         );
+-        let live_thread = Self::create(thread_store, params).await?;
+-        if let Err(err) = live_thread
+-            .persist_appended_items(inherited_model_context)
+-            .await
+-        {
+-            if let Err(discard_err) = live_thread.discard().await {
+-                warn!(
+-                    "failed to discard thread persistence after inherited context append failed: {discard_err}"
+-                );
+-            }
+-            return Err(err);
+-        }
+-        Ok(live_thread)
++        let live_thread = Self::create(thread_store, params).await?;
++        let mut init_guard = LiveThreadInitGuard::new(Some(live_thread.clone()));
++        if let Err(err) = live_thread
++            .persist_appended_items(inherited_model_context)
++            .await
++        {
++            // Preserve the existing explicit cleanup path without adding a retry.
++            init_guard.commit();
++            if let Err(discard_err) = live_thread.discard().await {
++                warn!(
++                    "failed to discard thread persistence after inherited context append failed: {discard_err}"
++                );
++            }
++            return Err(err);
++        }
++        init_guard.commit();
++        Ok(live_thread)
+     }
+ 
+     pub async fn resume(
+@@ -165,34 +169,39 @@
+         } else {
+             None
+         };
+-        let mut metadata_sync = ThreadMetadataSync::for_resume(&params, metadata.as_ref());
+-        thread_store.resume_thread(params).await?;
+-        if should_load_history {
+-            match thread_store
+-                .load_history(LoadThreadHistoryParams {
+-                    thread_id,
+-                    include_archived,
+-                })
+-                .await
+-            {
+-                Ok(history) => metadata_sync.record_resume_history(&history.items),
+-                Err(err) => {
+-                    if let Err(discard_err) = thread_store.discard_thread(thread_id).await {
+-                        warn!(
+-                            "failed to discard thread persistence after resume history load failed: {discard_err}"
+-                        );
+-                    }
+-                    return Err(err);
+-                }
+-            }
+-        }
+-        Ok(Self {
+-            thread_id,
+-            history_mode,
+-            thread_store,
+-            metadata_sync: Arc::new(Mutex::new(metadata_sync)),
+-            persistence_telemetry: RolloutPersistenceTelemetry::new(thread_id),
+-        })
++        let metadata_sync = ThreadMetadataSync::for_resume(&params, metadata.as_ref());
++        thread_store.resume_thread(params).await?;
++        let live_thread = Self {
++            thread_id,
++            history_mode,
++            thread_store,
++            metadata_sync: Arc::new(Mutex::new(metadata_sync)),
++            persistence_telemetry: RolloutPersistenceTelemetry::new(thread_id),
++        };
++        let mut init_guard = LiveThreadInitGuard::new(Some(live_thread.clone()));
++        if should_load_history {
++            match live_thread.load_history(include_archived).await {
++                Ok(history) => {
++                    live_thread
++                        .metadata_sync
++                        .lock()
++                        .await
++                        .record_resume_history(&history.items);
++                }
++                Err(err) => {
++                    // Preserve the existing explicit cleanup path without adding a retry.
++                    init_guard.commit();
++                    if let Err(discard_err) = live_thread.discard().await {
++                        warn!(
++                            "failed to discard thread persistence after resume history load failed: {discard_err}"
++                        );
++                    }
++                    return Err(err);
++                }
++            }
++        }
++        init_guard.commit();
++        Ok(live_thread)
+     }
+ 
+     #[tracing::instrument(
+--- a/codex-rs/core/src/session/session.rs
++++ b/codex-rs/core/src/session/session.rs
+@@ -920,9 +920,9 @@
+         // - initialize thread persistence with new or resumed session info
+         // - perform default shell discovery
+         // - load history metadata (skipped for subagents)
+-        let thread_persistence_fut = async {
+-            if config.ephemeral {
+-                Ok::<_, anyhow::Error>(None)
++        let thread_persistence_fut = async {
++            if config.ephemeral {
++                Ok::<_, anyhow::Error>(LiveThreadInitGuard::new(/*live_thread*/ None))
+             } else {
+                 let live_thread = match &initial_history {
+                     InitialHistory::New | InitialHistory::Cleared | InitialHistory::Forked(_) => {
+@@ -999,11 +999,11 @@
+                         .await?
+                     }
+                 };
+-                Ok(Some(live_thread))
+-            }
+-        }
+-        .instrument(info_span!(
+-            "session_init.thread_persistence",
++                Ok(LiveThreadInitGuard::new(Some(live_thread)))
++            }
++        }
++        .instrument(info_span!(
++            "session_init.thread_persistence",
+             otel.name = "session_init.thread_persistence",
+             session_init.ephemeral = config.ephemeral,
+         ));
+@@ -1064,11 +1064,10 @@
+         let (thread_persistence_result, state_db_ctx, (auth, mcp_projection)) =
+             tokio::join!(thread_persistence_fut, state_db_fut, auth_and_mcp_fut);
+ 
+-        let mut live_thread_init =
+-            LiveThreadInitGuard::new(thread_persistence_result.map_err(|e| {
+-                error!("failed to initialize thread persistence: {e:#}");
+-                e
+-            })?);
++        let mut live_thread_init = thread_persistence_result.map_err(|e| {
++            error!("failed to initialize thread persistence: {e:#}");
++            e
++        })?;
+         let session_result: anyhow::Result<Arc<Self>> = async {
+             let rollout_path = if let Some(live_thread) = live_thread_init.as_ref() {
+                 live_thread.local_rollout_path().await?

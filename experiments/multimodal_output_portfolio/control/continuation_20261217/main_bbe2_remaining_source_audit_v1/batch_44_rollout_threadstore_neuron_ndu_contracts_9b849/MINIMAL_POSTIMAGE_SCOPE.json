@@ -1,0 +1,88 @@
+{
+  "schema": "hepta-b44-minimal-normal-lifecycle-proposal-v1",
+  "finding": "F44-01",
+  "status": "static uncompiled two-file proposal; existing owner/init guard reused",
+  "targets": [
+    {
+      "path": "codex-rs/thread-store/src/live_thread.rs",
+      "bytes": 15157,
+      "sha256": "56420c66c4533590e979e88be3902b19ac09f79759eca80f7acc7eeaa1e48883",
+      "git_blob": "366a060ab543ac7d2dfe610efc56d65f1fd42a6f",
+      "lines": 426,
+      "preimage": {
+        "bytes": 14647,
+        "sha256": "2898a00fe99ddcb0bcd7ae6db320998eb614ff8170f244893374acccfb1dc7cc",
+        "git_blob": "2f043800f252f1d32e1b22c4496fe42cec78f2be"
+      },
+      "status": "static_uncompiled_proposal",
+      "tests_executed": false
+    },
+    {
+      "path": "codex-rs/core/src/session/session.rs",
+      "bytes": 80392,
+      "sha256": "a3f44ebb7f5775e9637b69502711fbad443aad45ca6f4ad9fbc6c169d898433e",
+      "git_blob": "e0e6a04af83b56312bf7a09f955acb446e839ffc",
+      "lines": 1711,
+      "preimage": {
+        "bytes": 80374,
+        "sha256": "25134661e10ab70076cf75a09262f07f09bf48a89275529c1d47d8aea1cd9bb8",
+        "git_blob": "c96cadf1d2300b2bffe807e5f4f89acece375e4e"
+      },
+      "status": "static_uncompiled_proposal",
+      "tests_executed": false
+    }
+  ],
+  "original_authority_scope": "No new writer rights, no new token/fence semantics, no persisted-data deletion, no cleanup retry after an explicit returned error.",
+  "covered_boundaries": [
+    "inherited-context append await after live writer creation",
+    "resume history loading and metadata capture after writer registration",
+    "completed thread-persistence future waiting for other session initialization futures"
+  ],
+  "excluded_boundaries": [
+    "cancellation inside a backend create/resume before it returns",
+    "cancellation while existing explicit error cleanup is already awaiting",
+    "runtime/process shutdown before best-effort Drop cleanup can run"
+  ],
+  "regressions_status": "design only; no tests or production/project code executed",
+  "resources_or_timeouts_changed": false,
+  "new_public_API": false,
+  "dependency_changes": false,
+  "hunk_count": 5,
+  "hunks": [
+    {
+      "path": "codex-rs/thread-store/src/live_thread.rs",
+      "old_start": 129,
+      "old_count": 19,
+      "new_start": 129,
+      "new_count": 23
+    },
+    {
+      "path": "codex-rs/thread-store/src/live_thread.rs",
+      "old_start": 165,
+      "old_count": 34,
+      "new_start": 169,
+      "new_count": 39
+    },
+    {
+      "path": "codex-rs/core/src/session/session.rs",
+      "old_start": 920,
+      "old_count": 9,
+      "new_start": 920,
+      "new_count": 9
+    },
+    {
+      "path": "codex-rs/core/src/session/session.rs",
+      "old_start": 999,
+      "old_count": 11,
+      "new_start": 999,
+      "new_count": 11
+    },
+    {
+      "path": "codex-rs/core/src/session/session.rs",
+      "old_start": 1064,
+      "old_count": 11,
+      "new_start": 1064,
+      "new_count": 10
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "hepta_static_exact_text_replacements_v1",
+  "base": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "edits": [
+    {
+      "path": "codex-rs/thread-store/src/live_thread.rs",
+      "old": "        let live_thread = Self::create(thread_store, params).await?;\n        if let Err(err) = live_thread\n            .persist_appended_items(inherited_model_context)\n            .await\n        {\n            if let Err(discard_err) = live_thread.discard().await {\n                warn!(\n                    \"failed to discard thread persistence after inherited context append failed: {discard_err}\"\n                );\n            }\n            return Err(err);\n        }\n        Ok(live_thread)\n",
+      "new": "        let live_thread = Self::create(thread_store, params).await?;\n        let mut init_guard = LiveThreadInitGuard::new(Some(live_thread.clone()));\n        if let Err(err) = live_thread\n            .persist_appended_items(inherited_model_context)\n            .await\n        {\n            // Preserve the existing explicit cleanup path without adding a retry.\n            init_guard.commit();\n            if let Err(discard_err) = live_thread.discard().await {\n                warn!(\n                    \"failed to discard thread persistence after inherited context append failed: {discard_err}\"\n                );\n            }\n            return Err(err);\n        }\n        init_guard.commit();\n        Ok(live_thread)\n"
+    },
+    {
+      "path": "codex-rs/thread-store/src/live_thread.rs",
+      "old": "        let mut metadata_sync = ThreadMetadataSync::for_resume(&params, metadata.as_ref());\n        thread_store.resume_thread(params).await?;\n        if should_load_history {\n            match thread_store\n                .load_history(LoadThreadHistoryParams {\n                    thread_id,\n                    include_archived,\n                })\n                .await\n            {\n                Ok(history) => metadata_sync.record_resume_history(&history.items),\n                Err(err) => {\n                    if let Err(discard_err) = thread_store.discard_thread(thread_id).await {\n                        warn!(\n                            \"failed to discard thread persistence after resume history load failed: {discard_err}\"\n                        );\n                    }\n                    return Err(err);\n                }\n            }\n        }\n        Ok(Self {\n            thread_id,\n            history_mode,\n            thread_store,\n            metadata_sync: Arc::new(Mutex::new(metadata_sync)),\n            persistence_telemetry: RolloutPersistenceTelemetry::new(thread_id),\n        })\n",
+      "new": "        let metadata_sync = ThreadMetadataSync::for_resume(&params, metadata.as_ref());\n        thread_store.resume_thread(params).await?;\n        let live_thread = Self {\n            thread_id,\n            history_mode,\n            thread_store,\n            metadata_sync: Arc::new(Mutex::new(metadata_sync)),\n            persistence_telemetry: RolloutPersistenceTelemetry::new(thread_id),\n        };\n        let mut init_guard = LiveThreadInitGuard::new(Some(live_thread.clone()));\n        if should_load_history {\n            match live_thread.load_history(include_archived).await {\n                Ok(history) => {\n                    live_thread\n                        .metadata_sync\n                        .lock()\n                        .await\n                        .record_resume_history(&history.items);\n                }\n                Err(err) => {\n                    // Preserve the existing explicit cleanup path without adding a retry.\n                    init_guard.commit();\n                    if let Err(discard_err) = live_thread.discard().await {\n                        warn!(\n                            \"failed to discard thread persistence after resume history load failed: {discard_err}\"\n                        );\n                    }\n                    return Err(err);\n                }\n            }\n        }\n        init_guard.commit();\n        Ok(live_thread)\n"
+    },
+    {
+      "path": "codex-rs/core/src/session/session.rs",
+      "old": "        let thread_persistence_fut = async {\n            if config.ephemeral {\n                Ok::<_, anyhow::Error>(None)\n",
+      "new": "        let thread_persistence_fut = async {\n            if config.ephemeral {\n                Ok::<_, anyhow::Error>(LiveThreadInitGuard::new(/*live_thread*/ None))\n"
+    },
+    {
+      "path": "codex-rs/core/src/session/session.rs",
+      "old": "                Ok(Some(live_thread))\n            }\n        }\n        .instrument(info_span!(\n            \"session_init.thread_persistence\",\n",
+      "new": "                Ok(LiveThreadInitGuard::new(Some(live_thread)))\n            }\n        }\n        .instrument(info_span!(\n            \"session_init.thread_persistence\",\n"
+    },
+    {
+      "path": "codex-rs/core/src/session/session.rs",
+      "old": "        let mut live_thread_init =\n            LiveThreadInitGuard::new(thread_persistence_result.map_err(|e| {\n                error!(\"failed to initialize thread persistence: {e:#}\");\n                e\n            })?);\n",
+      "new": "        let mut live_thread_init = thread_persistence_result.map_err(|e| {\n            error!(\"failed to initialize thread persistence: {e:#}\");\n            e\n        })?;\n"
+    }
+  ],
+  "files": [
+    {
+      "path": "codex-rs/thread-store/src/live_thread.rs",
+      "bytes": 15157,
+      "sha256": "56420c66c4533590e979e88be3902b19ac09f79759eca80f7acc7eeaa1e48883",
+      "git_blob": "366a060ab543ac7d2dfe610efc56d65f1fd42a6f",
+      "lines": 426,
+      "preimage": {
+        "bytes": 14647,
+        "sha256": "2898a00fe99ddcb0bcd7ae6db320998eb614ff8170f244893374acccfb1dc7cc",
+        "git_blob": "2f043800f252f1d32e1b22c4496fe42cec78f2be"
+      },
+      "status": "static_uncompiled_proposal",
+      "tests_executed": false
+    },
+    {
+      "path": "codex-rs/core/src/session/session.rs",
+      "bytes": 80392,
+      "sha256": "a3f44ebb7f5775e9637b69502711fbad443aad45ca6f4ad9fbc6c169d898433e",
+      "git_blob": "e0e6a04af83b56312bf7a09f955acb446e839ffc",
+      "lines": 1711,
+      "preimage": {
+        "bytes": 80374,
+        "sha256": "25134661e10ab70076cf75a09262f07f09bf48a89275529c1d47d8aea1cd9bb8",
+        "git_blob": "c96cadf1d2300b2bffe807e5f4f89acece375e4e"
+      },
+      "status": "static_uncompiled_proposal",
+      "tests_executed": false
+    }
+  ],
+  "new_science": false,
+  "compiler_or_test_executed": false
+}

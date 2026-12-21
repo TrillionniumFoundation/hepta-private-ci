@@ -1,0 +1,910 @@
+{
+  "normal_searches": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/core/src/session/session.rs",
+              "path": "codex-rs/core/src/session/session.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/core/src/session/session.rs",
+              "display_title": "codex-rs/core/src/session/session.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "                            && matches!(&fork_persistence, ForkPersistence::Copied)\n                            && let InitialHistory::Forked(items) = &initial_history\n                        {\n                            LiveThread::create_with_inherited_model_context(\n                                Arc::clone(&thread_store),\n                                params,\n                                items,",
+                  "matches": [
+                    {
+                      "text": "LiveThread::create_with_inherited_model_context",
+                      "indices": [
+                        222,
+                        269
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/thread-store/src/local/mod.rs",
+              "path": "codex-rs/thread-store/src/local/mod.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/thread-store/src/local/mod.rs",
+              "display_title": "codex-rs/thread-store/src/local/mod.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "            })\n        };\n\n        let live_thread = LiveThread::create_with_inherited_model_context(\n            store,\n            params,\n            &[turn_context(\"parent-model\", AskForApproval::Never)],",
+                  "matches": [
+                    {
+                      "text": "LiveThread::create_with_inherited_model_context",
+                      "indices": [
+                        53,
+                        100
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs",
+              "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs",
+              "display_title": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "//! CAS owner for immutable `CellParameterBundleV1` records.\n\nuse std::collections::BTreeMap;",
+                  "matches": [
+                    {
+                      "text": "CellParameterBundleV1",
+                      "indices": [
+                        29,
+                        50
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "use super::cell_parameter_bundle::CellParameterBundleReceiptV1;\nuse super::cell_parameter_bundle::CellParameterBundleV1;\nuse super::cell_parameter_bundle::digest_head;",
+                  "matches": [
+                    {
+                      "text": "CellParameterBundleV1",
+                      "indices": [
+                        98,
+                        119
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/docs/modules/learning.artifacts/TECHNICAL.md",
+              "path": "docs/modules/learning.artifacts/TECHNICAL.md",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/docs/modules/learning.artifacts/TECHNICAL.md",
+              "display_title": "docs/modules/learning.artifacts/TECHNICAL.md",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "\nThe first source-backed contract for this boundary is `CellParameterBundleV1`,\nowned by `learning.artifacts` in",
+                  "matches": [
+                    {
+                      "text": "CellParameterBundleV1",
+                      "indices": [
+                        56,
+                        77
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "- `LearningArtifactManifestV1`\n- `CellParameterBundleV1`\n- `ModulePort::learning.artifacts::intuition.policy`",
+                  "matches": [
+                    {
+                      "text": "CellParameterBundleV1",
+                      "indices": [
+                        34,
+                        55
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle.rs",
+              "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle.rs",
+              "display_title": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "//!\n//! `CellParameterBundleV1` is the artifact-owner contract used by a DecisionCell\n//! successor.  It is deliberately a composition record: tensor bytes and their",
+                  "matches": [
+                    {
+                      "text": "CellParameterBundleV1",
+                      "indices": [
+                        9,
+                        30
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "#[derive(Clone, Debug, Eq, PartialEq)]\npub struct CellParameterBundleV1 {\n    pub bundle_id: StableId,",
+                  "matches": [
+                    {
+                      "text": "CellParameterBundleV1",
+                      "indices": [
+                        50,
+                        71
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-learning-artifacts/src/lib.rs",
+              "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-learning-artifacts/src/lib.rs",
+              "display_title": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "pub use cell_parameter_bundle::CellParameterBundleErrorV1;\npub use cell_parameter_bundle::CellParameterBundlePublishRequestV1;\npub use cell_parameter_bundle::CellParameterBundleReceiptV1;\npub use cell_parameter_bundle::CellParameterBundleV1;\npub use cell_parameter_bundle_owner::CellParameterBundleOwnerV1;\npub use closure_v2::ArtifactClosureError;\npub use closure_v2::ArtifactLifecycleEventV1;",
+                  "matches": [
+                    {
+                      "text": "CellParameterBundleV1",
+                      "indices": [
+                        219,
+                        240
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/docs/learning/ARTIFACTS.json",
+              "path": "docs/learning/ARTIFACTS.json",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/docs/learning/ARTIFACTS.json",
+              "display_title": "docs/learning/ARTIFACTS.json",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "  },\n  \"parameterCompositionDesign\": {\n    \"status\": \"source_contract_registered_owner_only\",\n    \"contract\": \"CellParameterBundleV1\",\n    \"contractSchema\": \"hepta.learning-artifacts.cell-parameter-bundle.v1\",\n    \"contractOwner\": \"learning.artifacts\",\n    \"runtimeActivation\": \"not_granted\",",
+                  "matches": [
+                    {
+                      "text": "CellParameterBundleV1",
+                      "indices": [
+                        111,
+                        132
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_tests.rs",
+              "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_tests.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_tests.rs",
+              "display_title": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_tests.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "\nfn genesis() -> CellParameterBundleV1 {\n    let base = artifact(\"base\");",
+                  "matches": [
+                    {
+                      "text": "CellParameterBundleV1",
+                      "indices": [
+                        17,
+                        38
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "    let head = component(\"head-v1\", CellComponentModeV1::Reinitialized, None);\n    let mut bundle = CellParameterBundleV1 {\n        bundle_id: id(\"bundle:cell:1\"),",
+                  "matches": [
+                    {
+                      "text": "CellParameterBundleV1",
+                      "indices": [
+                        100,
+                        121
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  ],
+  "additional_searches": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/thread-store/src/lib.rs",
+              "path": "codex-rs/thread-store/src/lib.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/thread-store/src/lib.rs",
+              "display_title": "codex-rs/thread-store/src/lib.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "pub use in_memory::InMemoryThreadStore;\npub use in_memory::InMemoryThreadStoreCalls;\npub use live_thread::LiveThread;\npub use live_thread::LiveThreadInitGuard;\npub use local::LocalThreadStore;\npub use local::LocalThreadStoreConfig;\npub use local::RolloutMigrationFailureReason;",
+                  "matches": [
+                    {
+                      "text": "LiveThreadInitGuard",
+                      "indices": [
+                        139,
+                        158
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/thread-store/src/live_thread.rs",
+              "path": "codex-rs/thread-store/src/live_thread.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/thread-store/src/live_thread.rs",
+              "display_title": "codex-rs/thread-store/src/live_thread.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "/// session owns the live thread for normal operation.\npub struct LiveThreadInitGuard {\n    live_thread: Option<LiveThread>,",
+                  "matches": [
+                    {
+                      "text": "LiveThreadInitGuard",
+                      "indices": [
+                        66,
+                        85
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "\nimpl LiveThreadInitGuard {\n    pub fn new(live_thread: Option<LiveThread>) -> Self {",
+                  "matches": [
+                    {
+                      "text": "LiveThreadInitGuard",
+                      "indices": [
+                        6,
+                        25
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/core/src/session/mod.rs",
+              "path": "codex-rs/core/src/session/mod.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/core/src/session/mod.rs",
+              "display_title": "codex-rs/core/src/session/mod.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "use codex_terminal_detection::user_agent;\nuse codex_thread_store::CreateThreadParams;\nuse codex_thread_store::LiveThread;\nuse codex_thread_store::LiveThreadInitGuard;\nuse codex_thread_store::LocalThreadStore;\nuse codex_thread_store::PersistContext;\nuse codex_thread_store::ReadThreadParams;",
+                  "matches": [
+                    {
+                      "text": "LiveThreadInitGuard",
+                      "indices": [
+                        146,
+                        165
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/core/src/session/session.rs",
+              "path": "codex-rs/core/src/session/session.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/core/src/session/session.rs",
+              "display_title": "codex-rs/core/src/session/session.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "            tokio::join!(thread_persistence_fut, state_db_fut, auth_and_mcp_fut);\n\n        let mut live_thread_init =\n            LiveThreadInitGuard::new(thread_persistence_result.map_err(|e| {\n                error!(\"failed to initialize thread persistence: {e:#}\");\n                e\n            })?);",
+                  "matches": [
+                    {
+                      "text": "LiveThreadInitGuard",
+                      "indices": [
+                        130,
+                        149
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/docs/modules/learning.plasticity/CELL_SPLIT_V1.md",
+              "path": "docs/modules/learning.plasticity/CELL_SPLIT_V1.md",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/docs/modules/learning.plasticity/CELL_SPLIT_V1.md",
+              "display_title": "docs/modules/learning.plasticity/CELL_SPLIT_V1.md",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "# CellSplitV1 governed planner\n\n`codex-rs/hepta-plasticity/src/cell_split.rs` turns one\n`CellSplitProposalSignalV1` into a complete, deterministic `CellSplitV1`\nproposal. The signal is an observation, not an instruction to mutate the\nrunning topology. The planner emits exactly two candidates: the content-bound\nchange and a no-change competitor. Candidate order and all digests are",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        2,
+                        13
+                      ]
+                    },
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        148,
+                        159
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-plasticity/src/cell_split.rs",
+              "path": "codex-rs/hepta-plasticity/src/cell_split.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-plasticity/src/cell_split.rs",
+              "display_title": "codex-rs/hepta-plasticity/src/cell_split.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "//! `CellSplitProposalSignalV1` is an input observation.  This module expands\n//! one signal into a complete, deterministic `CellSplitV1` candidate set.  It\n//! does not select a candidate or perform acceptance, activation, promotion,",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        125,
+                        136
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "#[derive(Clone, Debug, Eq, PartialEq)]\npub struct CellSplitV1 {\n    pub plan_id: StableId,",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        50,
+                        61
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_split_proposal.rs",
+              "path": "codex-rs/hepta-types/src/cell_split_proposal.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_split_proposal.rs",
+              "display_title": "codex-rs/hepta-types/src/cell_split_proposal.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "//! proposer/evaluator and future-window fences, fills the independent\n//! evaluation receipts, and returns a validated `CellSplitV1`.  It never\n//! publishes an artifact, activates a route, or retires a parent cell.",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        121,
+                        132
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "use crate::CellRoleV1;\nuse crate::CellSplitV1;\nuse crate::Digest32;",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        34,
+                        45
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_role_split_admission.rs",
+              "path": "codex-rs/hepta-types/src/cell_role_split_admission.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_role_split_admission.rs",
+              "display_title": "codex-rs/hepta-types/src/cell_role_split_admission.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "//! Proposal-only, legacy Plasticity split admission.\n//!\n//! [`CellSplitV1`](crate::CellSplitV1) describes topology and\n//! state migration.  This module adds the role-side evidence join that is\n//! required before a Plasticity candidate can be considered by an independent\n//! evaluator. New role types must use [`crate::RoleSplitMetricAdmissionV1`],\n//! which binds every metric dynamically instead of reusing the historical",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        64,
+                        75
+                      ]
+                    },
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        85,
+                        96
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-plasticity/src/cell_split_topology.rs",
+              "path": "codex-rs/hepta-plasticity/src/cell_split_topology.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-plasticity/src/cell_split_topology.rs",
+              "display_title": "codex-rs/hepta-plasticity/src/cell_split_topology.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "use codex_hepta_types::CellSplitContractErrorV1;\nuse codex_hepta_types::CellSplitV1;\nuse codex_hepta_types::Digest32;",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        72,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "    pub candidate_graph_digest: Digest32,\n    pub split: CellSplitV1,\n}",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        57,
+                        68
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-neuron/src/cell_split.rs",
+              "path": "codex-rs/hepta-neuron/src/cell_split.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-neuron/src/cell_split.rs",
+              "display_title": "codex-rs/hepta-neuron/src/cell_split.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "\nuse codex_hepta_types::CellSplitV1;\nuse codex_hepta_types::CellStateTransformKindV1;",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        24,
+                        35
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "    pub fn from_contract(\n        contract: &CellSplitV1,\n        temporal_partitions: Vec<Vec<usize>>,",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        45,
+                        56
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_role_split_metrics.rs",
+              "path": "codex-rs/hepta-types/src/cell_role_split_metrics.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_role_split_metrics.rs",
+              "display_title": "codex-rs/hepta-types/src/cell_role_split_metrics.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "use crate::CellRoleV1;\nuse crate::CellSplitV1;\nuse crate::Digest32;",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        34,
+                        45
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "        &self,\n        split: &CellSplitV1,\n        profile: &CellRoleMetricProfileV1,",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        31,
+                        42
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-plasticity/src/cell_split_codec.rs",
+              "path": "codex-rs/hepta-plasticity/src/cell_split_codec.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-plasticity/src/cell_split_codec.rs",
+              "display_title": "codex-rs/hepta-plasticity/src/cell_split_codec.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "use super::CellSplitRollbackV1;\nuse super::CellSplitV1;\nuse codex_hepta_types::Digest32;",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        43,
+                        54
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "\npub(super) fn digest_plan(plan: &CellSplitV1) -> Result<Digest32, CellSplitPlannerErrorV1> {\n    let mut bytes = b\"hepta.plasticity.cell-split.plan.v1\\0\".to_vec();",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        34,
+                        45
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/lib.rs",
+              "path": "codex-rs/hepta-types/src/lib.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/lib.rs",
+              "display_title": "codex-rs/hepta-types/src/lib.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "pub use cell_split::CellRoutePartitionV1;\npub use cell_split::CellSplitContractErrorV1;\npub use cell_split::CellSplitEvaluationBindingV1;\npub use cell_split::CellSplitV1;\npub use cell_split::CellStateSplitPlanV1;\npub use cell_split::CellStateTransformKindV1;\npub use cell_split::CellStateTransformV1;",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        158,
+                        169
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-plasticity/src/lib.rs",
+              "path": "codex-rs/hepta-plasticity/src/lib.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-plasticity/src/lib.rs",
+              "display_title": "codex-rs/hepta-plasticity/src/lib.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "pub use cell_split::CellSplitQuarantineV1;\npub use cell_split::CellSplitRiskV1;\npub use cell_split::CellSplitRollbackV1;\npub use cell_split::CellSplitV1;\npub use cell_split::build_cell_split_plan_v1;\npub use cell_split::cell_split_generator_signing_payload_v1;\npub use cell_split::plan_cell_split_v1;",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        141,
+                        152
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_role_gates.rs",
+              "path": "codex-rs/hepta-types/src/cell_role_gates.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_role_gates.rs",
+              "display_title": "codex-rs/hepta-types/src/cell_role_gates.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "\n/// Explicit semantic-role transition used by role-specific split governance.\n///\n/// `CellSplitV1` remains unchanged.  A caller must present this record in\n/// addition to a topology split when a child has a different semantic role.\n#[derive(Clone, Debug, Eq, PartialEq)]\npub struct CellRoleTransitionV1 {",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        88,
+                        99
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_split.rs",
+              "path": "codex-rs/hepta-types/src/cell_split.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_split.rs",
+              "display_title": "codex-rs/hepta-types/src/cell_split.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "#[derive(Clone, Debug, Eq, PartialEq)]\npub struct CellSplitV1 {\n    pub split_id: StableId,",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        50,
+                        61
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "\nimpl CellSplitV1 {\n    /// Validate the complete split plan before evaluation receipts exist.",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        6,
+                        17
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/docs/modules/learning.plasticity/TECHNICAL.md",
+              "path": "docs/modules/learning.plasticity/TECHNICAL.md",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/docs/modules/learning.plasticity/TECHNICAL.md",
+              "display_title": "docs/modules/learning.plasticity/TECHNICAL.md",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "- `DomainRead::plasticity_proposal_registryV1`\n- `PlasticityProposalV1`\n- `TopologyProposalV1`\n- `CellSplitV1` (`docs/modules/learning.plasticity/CELL_SPLIT_V1_SCHEMA.json`)\n\nThe CellSplit V1 planner is a proposal-only bridge from a typed\n`CellSplitProposalSignalV1` to a complete candidate set. It binds distinct",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        98,
+                        109
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/docs/modules/learning.plasticity/CELL_SPLIT_V1_SCHEMA.json",
+              "path": "docs/modules/learning.plasticity/CELL_SPLIT_V1_SCHEMA.json",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/docs/modules/learning.plasticity/CELL_SPLIT_V1_SCHEMA.json",
+              "display_title": "docs/modules/learning.plasticity/CELL_SPLIT_V1_SCHEMA.json",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"hepta.learning-plasticity.cell-split.v1\",\n  \"title\": \"CellSplitV1\",\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"required\": [",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        127,
+                        138
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_role_split_admission_tests.rs",
+              "path": "codex-rs/hepta-types/src/cell_role_split_admission_tests.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_role_split_admission_tests.rs",
+              "display_title": "codex-rs/hepta-types/src/cell_role_split_admission_tests.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "\nfn metrics(split: &CellSplitV1, profile: &CellRoleMetricProfileV1) -> CellRoleMetricReceiptV1 {\n    CellRoleMetricReceiptV1 {",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        20,
+                        31
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "fn evidence(\n    split: &CellSplitV1,\n    profile: &CellRoleMetricProfileV1,",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        25,
+                        36
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-plasticity/src/cell_split_topology_tests.rs",
+              "path": "codex-rs/hepta-plasticity/src/cell_split_topology_tests.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-plasticity/src/cell_split_topology_tests.rs",
+              "display_title": "codex-rs/hepta-plasticity/src/cell_split_topology_tests.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "use codex_hepta_types::CellSplitEvaluationBindingV1;\nuse codex_hepta_types::CellSplitV1;\nuse codex_hepta_types::CellStateSplitPlanV1;",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        76,
+                        87
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "\nfn split() -> CellSplitV1 {\n    let children = vec![",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        15,
+                        26
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_split_tests.rs",
+              "path": "codex-rs/hepta-types/src/cell_split_tests.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_split_tests.rs",
+              "display_title": "codex-rs/hepta-types/src/cell_split_tests.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "\npub(super) fn split() -> CellSplitV1 {\n    let children = vec![",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        26,
+                        37
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "        .collect();\n    CellSplitV1 {\n        split_id: id(\"split.1\"),",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        24,
+                        35
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_role_split_metrics_tests.rs",
+              "path": "codex-rs/hepta-types/src/cell_role_split_metrics_tests.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e6060e2290d126527565933ba74a50836990ed0/codex-rs/hepta-types/src/cell_role_split_metrics_tests.rs",
+              "display_title": "codex-rs/hepta-types/src/cell_role_split_metrics_tests.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "use crate::cell_split_tests::split;\n\nfn communication_bindings(\n    split: &CellSplitV1,\n) -> (\n    CellRoleMetricProfileV1,\n    CellRoleMetricReceiptV1,",
+                  "matches": [
+                    {
+                      "text": "CellSplitV1",
+                      "indices": [
+                        76,
+                        87
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  ],
+  "scope": "Search covers default branch and guides path lookup only; all relied-on source reads use fixed9b849 tree pins. No source credit from excerpts."
+}

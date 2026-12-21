@@ -29,17 +29,27 @@
 
 完整证明见joint_output_control/FIXED_PROBABILITY_QUALITY_CONCAVITY_ZH.md，ROOT审阅见同目录ROOT_QUALITY_THEORY_REVIEW.json。
 
+## 连续控制与真正全局目标的新推导
+
+在共同合法值域、条件创新矩、统一C^{1,2}余项和随h变化的F_h前提下，已完成离散NDU的一阶局部一致性证明：候选生成元为V_t+L^aV−alpha||sigma^T∇V||²−beta V−gamma V³。STOP障碍、累计费用状态cV_C、有限跳变完整二阶项和量化误差尺度均给出。固定当前9/8与1/64不能直接当作h→0族；完整过程/PDE收敛和共享theta全局最优仍需另证。见joint_output_control/DISCRETE_NDU_CONTINUOUS_CONTROL_ZH.md。
+
+已冻结同一thetaF、共同48列方向、相同有限预算的三臂全局目标接口：72个VJP、2448个收缩、三次目标LP、九个实际候选及全部冷加载。mean强基线比较涵盖其完整合格家族，不能只挑其mean推荐点。完整公共图伴随、alias共同tangent及legacy概率代理的实现与独立验证仍待完成；当前接口是设计，未执行三臂训练，资源上限和可行thetaF尚未绑定。见full_theta_global_ndu_training_interface_v1。
+
 ## 第二轮的真实状态
 
 第二轮保持原theta0与全部96κ，以正常接收的半步为新锚，完整重建48VJP/2304矩阵/1LP/3实际步长。15个预备文件和29个只读依赖已正常核验。
 
 原科学job 1a297693a1a-d253-2b53返回launch_unknown；尚未收到正常科学终态或结果。原身份退役也返回retirement_unknown，未声称封存成功，未换key重放。源码和独立接收器均已审；接收器实际绑定保持空值，当前未执行。原观察记录见anchored_round2_restoration_v1。
 
+后续只读诊断job 1a297860553-d253-2c88正常exit0并完整持久化日志，证实观察当时actual_one和原作业目录均不存在，四个已预备源码/输入完整hash未变。状态查询原始错误为private_job_directory的FileNotFoundError。这些事实不证明历史从未执行，也不证明原退休已成功。当前Runtime main已有合法missing-directory退休处理；实际部署身份及retirement_unknown的内部原因仍未确认，未手工创建原目录/锁/fence，未换key重放。
+
 ## HIA与全仓审计
 
-当前HIA源码存在verify→emit→compile的直接原生入口，并已找回旧Q16 Core及既有14项参考。旧Q16使用cubic1/32，当前研究使用1/64；现有Rust桥、统计gate和Bellman示例也分别有不同数学合同。实际安装、helper、linker和原UNKNOWN任务仍需核定，不能将源码或Python参考当作本轮原生执行结果。详细计划见hia_current_native_recovery_v1。
+当前HIA源码存在verify→emit→compile的直接原生入口，并已找回旧Q16 Core及既有14项参考。旧Q16使用cubic1/32，当前研究使用1/64；现有Rust桥、统计gate和Bellman示例也分别有不同数学合同。本轮托管发现已正常读到语言v1—v8、直接Linux x86-64后端、安装worker/backend身份、GNU ld链接与独立native refinement范围。独立验证限定64个operation的单unsigned scalar acyclic函数；这不是整个语言或全部直接编译的上限。仍未执行本轮NDU原生核，也未消除旧failed127或另一UNKNOWN。原静态计划及新增托管原件见hia_current_native_recovery_v1与hia_managed_discovery_v1。
 
-固定仓库快照的正式审计覆盖仍为1793个blob；对应DD25快照为1795。B37—B43的增量为候选审阅，B44继续审阅，未提前计入正式验收。固定原总量12636，尚未全仓闭合；这些统计不自动转移到后续main提交。
+固定仓库快照的正式审计覆盖仍为1793个blob；对应DD25快照为1795。B37—B44的增量为候选审阅，B45正在继续；B44作者候选累计2193个固定路径，未提前计入正式验收。固定原总量12636，尚未全仓闭合；这些统计不自动转移到后续main提交。
+
+B44进一步确认真实产品链Agentd→Control→NDU V2已有上下文交付消费者，utility是verified-context-items、资源是JSON bytes；它尚不等于本研究四输出递归NDU。普通初始化writer清理责任修复已给两文件候选与回归设计，尚未编译或执行，未列为已闭合。
 
 ## 主要剩余工作
 

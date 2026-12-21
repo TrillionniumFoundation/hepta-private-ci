@@ -1,0 +1,57 @@
+{
+  "schema": "ROOT.round2.original-launch-readonly-reconciliation.v2",
+  "source_commit": "387d3d80fa6af462e0374835e2f702d2301377a7",
+  "original_job": {
+    "id": "1a297693a1a-d253-2b53",
+    "request_digest": "c0062359223ec9d3ac9017101b1e7ae3c757fe1b94abcb9757ad1c8b80d6b769",
+    "science_state": "UNKNOWN",
+    "retirement_state": "retirement_unknown",
+    "future_original_launch_fenced": null,
+    "historical_execution_outcome": "unknown",
+    "replay": false
+  },
+  "readonly_probe": {
+    "id": "1a297860553-d253-2c88",
+    "request_digest": "7998749f5e2aa71d49a422c662dc2d7a6d2f23d55d8c9ee847245cf6f51cfc7e",
+    "exit_code": 0,
+    "terminal_complete": true,
+    "output_bytes": 1478,
+    "output_sha256": "76d208bdd58ae7be8371d1b25dc245bc867ef3b2537f45bf7a7d8ed05d5ae9de",
+    "observed_science_output_directory_present": false,
+    "observed_original_job_directory_present": false,
+    "full_unchanged_source_input_pins": 4,
+    "scientific_work": 0,
+    "model_import_or_forward": 0,
+    "writes_outside_own_runtime_logs": 0,
+    "historical_nonexecution_proved": false
+  },
+  "status_original_payload": {
+    "bytes": 356,
+    "sha256": "74eb199aea0c157efe374de6f3f4c18e019bfca0dd70d28cc8d87d54e44c8d13",
+    "git_blob": "e8907b3065d29bfd4f0d02962faf3b37abfd5cab",
+    "interpretation": "Original SDK error payload retained, not a scientific result."
+  },
+  "runtime_source_review": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "7c9ed8d93ea3e5b976375315abef3526135ece5b",
+    "jobs_blob": "ea8699e69bb654988a78eb70e4a04bd4e2ac4aaa",
+    "retirement_helper_blob": "f0355fd521c2962d49c910615ae6532972cd845a",
+    "facts": [
+      "Original process_status failure is FileNotFoundError in private_job_directory for the exact original job id.",
+      "Current main retirement helper already handles the absent final original job directory under its original qualified ownership, locking and publication contract.",
+      "reconcile_retry_allowed in current main explicitly returns false for uncertain operator launches; same-key start is an observation, not a recovery run.",
+      "Current deployed helper identity and the remote cause of retirement_unknown have not been determined; source-main behavior is not asserted as deployed behavior.",
+      "A separate read-only observation process launched and exited normally; the original unknown is not evidence that every new process launch is unavailable."
+    ]
+  },
+  "next_allowed_original_identity_operations": [
+    "process_status",
+    "same-identity process_retire_unobserved"
+  ],
+  "not_performed": [
+    "No alternative-key scientific rerun",
+    "No manual original job directory, lock or fence creation",
+    "No original inputs or contracts changed",
+    "No inference that current directory absence proves historical nonexecution"
+  ]
+}

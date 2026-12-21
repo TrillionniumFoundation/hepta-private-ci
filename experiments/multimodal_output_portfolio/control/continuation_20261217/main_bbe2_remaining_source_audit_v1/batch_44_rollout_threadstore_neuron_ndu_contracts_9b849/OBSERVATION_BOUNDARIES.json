@@ -1,0 +1,85 @@
+{
+  "schema": "hepta-b44-nonfinding-observations-v1",
+  "recorder": [
+    {
+      "kind": "ordinary persistence ambiguity, not yet confirmed product defect",
+      "ranges": [
+        [
+          967,
+          1006
+        ],
+        [
+          1702,
+          1726
+        ],
+        [
+          1788,
+          1816
+        ],
+        [
+          1948,
+          1973
+        ]
+      ],
+      "text": "Returned write/flush error keeps current item pending and reopens append stream; there is no byte-tail readback before the automatic retry. Need distinguish normal retryable pre-write failure from an ambiguous complete/partial write; original tests must be read before a repair proposal. No reproduction."
+    },
+    {
+      "kind": "ordinary cwd selection semantics, pending original tests/contract",
+      "ranges": [
+        [
+          2033,
+          2112
+        ]
+      ],
+      "text": "cached cwd equality returns true before latest TurnContext lookup. Need determine whether the intended filter is historical root cwd or latest current cwd; do not assert bug yet."
+    }
+  ],
+  "registry_resolution": {
+    "cell_parameter_bundle": {
+      "status": "not_a_missing_implementation_finding",
+      "conclusion": "docs/learning/ARTIFACTS.json explicitly labels CellParameterBundleV1 source_contract_registered_owner_only and runtimeActivation not_granted. Its absence from global generated wire projection cannot alone establish a missing registry defect. Preserve owner-local versus admitted external-wire distinction.",
+      "refs": [
+        {
+          "path": "docs/learning/ARTIFACTS.json",
+          "git_blob": "ac2df6e72356bdc3fe200a3945519dbd3bad7d3d",
+          "lines": [
+            161,
+            194
+          ]
+        },
+        {
+          "path": "docs/modules/learning.artifacts/TECHNICAL.md",
+          "git_blob": "1c4c39f3e01be7e2ae675fcffd5e728b0d781c4a",
+          "lines": [
+            127,
+            143
+          ]
+        }
+      ]
+    },
+    "cell_split": {
+      "status": "no_new_runtime_defect_concluded",
+      "conclusion": "Local planner schema and source exports exist; name occurrence or generated global-wire omission is insufficient to declare implementation absent. Existing B44 full docs distinguish proposal, candidate acceptance and actual mutation. Do not add a new wire automatically."
+    }
+  },
+  "peer": {
+    "agent": "/root/torch_finalize_v3",
+    "status": "NOT_REVIEWED",
+    "basis": "Peer explicitly reported other ROOT priorities and no B44 review; no peer pass claimed."
+  },
+  "backfill": {
+    "source": "codex-rs/rollout/src/metadata.rs",
+    "git_blob": "d9845b0995ed9024d381445ad33c42536b8d7c7e",
+    "observation": "Backfill completion marks completion of a pass and can coexist with per-file failed counters; no assertion of complete training data receipt is justified.",
+    "new_runtime_bug_claim": false
+  },
+  "preparation_errors": {
+    "origin": "Author summary of visible tool errors, not reconstructed raw process receipts",
+    "items": [
+      "one syntax error before evaluation in metadata inspection",
+      "one TypeError from assuming fixed-tree metadata .tree rather than .entries",
+      "one context range bound rejected before display; the prior two completed context acknowledgements remained recorded"
+    ],
+    "source_or_project_executed": false
+  }
+}

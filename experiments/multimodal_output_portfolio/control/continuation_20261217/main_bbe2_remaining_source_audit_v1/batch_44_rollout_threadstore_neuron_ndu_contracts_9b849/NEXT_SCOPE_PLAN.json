@@ -1,0 +1,271 @@
+{
+  "schema": "hepta-fixed-next-source-scope-batch45-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "status": "fixed source menu, semantic whole-file review not yet performed",
+  "previous_paths_after_batch44_candidate": 2193,
+  "previous_paths_formally_root_accepted": 1793,
+  "file_count": 50,
+  "total_bytes": 909186,
+  "priorities": [
+    "Complete the remaining thread-store Rust source chain: typed storage contracts, resume/read projections, fork lineage, writer ownership and normal migrations.",
+    "Separate persisted conversation/model-context records from numeric model weights; identify real consumers rather than treating checkpoint names as model integration.",
+    "Preserve pending/unknown and existing writer/lease/authority boundaries; ordinary functional correctness only."
+  ],
+  "files": [
+    {
+      "path": "codex-rs/thread-store/src/local/delete_thread.rs",
+      "git_blob": "74fafd544747e2a550cbe6dd2007c294eb79367d",
+      "bytes": 31368
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/mod.rs",
+      "git_blob": "15ab5471416e214c496fe265173befd30b448b9d",
+      "bytes": 73851
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/move_thread_to_section.rs",
+      "git_blob": "ef6d641d536b1899fa1c0af7e91702232b60b71f",
+      "bytes": 1759
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/paginated_fork.rs",
+      "git_blob": "0b14091267769ac55b5751e20ddb6798196f2431",
+      "bytes": 7528
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/pending_thread_metadata.rs",
+      "git_blob": "5eb28660d423e416aabbf5163d8f6cf238cd2cdc",
+      "bytes": 2004
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/pending_thread_metadata_tests.rs",
+      "git_blob": "6811a0b3af495d6a3f628c50ad4a1bdda4f969eb",
+      "bytes": 9853
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/projects.rs",
+      "git_blob": "76406d72b7579bc1785ecc7403a6d07610b2dd8e",
+      "bytes": 5366
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/read_thread.rs",
+      "git_blob": "3796c1da69f33d909d2a1cef54a98d4fa53e1a4d",
+      "bytes": 63718
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/revert_thread.rs",
+      "git_blob": "1bb40be4005d8d4e4ec1278059474a64d077c5a1",
+      "bytes": 6724
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/revert_thread_tests.rs",
+      "git_blob": "1bf99b62e0c1d4fb7f7d2123e50d28b228afbcfe",
+      "bytes": 7396
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_lineage.rs",
+      "git_blob": "e5d5a834371ff0e0db855bc50608026607b60e59",
+      "bytes": 9342
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_lineage_tests.rs",
+      "git_blob": "2935ac38899bfa4bf0ea906415a5cef635989d85",
+      "bytes": 9445
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration.rs",
+      "git_blob": "e39734c1c12af83855961d1fabb1a468ddafbf7d",
+      "bytes": 49624
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration/canonicalizer.rs",
+      "git_blob": "0971ef551c5c70ede6ac1575d8b4e0bd753895c4",
+      "bytes": 18294
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration/legacy_event.rs",
+      "git_blob": "6f6babc0521870e57cae707e9090d47d3626d5f0",
+      "bytes": 10493
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration/line_parser.rs",
+      "git_blob": "ee74d02a193acea660bb59f2a00573d24aed2c99",
+      "bytes": 6438
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration/line_parser_tests.rs",
+      "git_blob": "7992fba8f18896f698a1722dd1147f7e3817be22",
+      "bytes": 6366
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration/publish.rs",
+      "git_blob": "29d0390750cf3103980144b66298b4001c692c5c",
+      "bytes": 9167
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration/rollback.rs",
+      "git_blob": "7a0a5c108e2197554a68302e79109d07e430ef96",
+      "bytes": 6026
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration/rollback_plan.rs",
+      "git_blob": "1deeeaf679ccc59dfa50a70bb71290bd8d00a845",
+      "bytes": 15254
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration/rollback_replay.rs",
+      "git_blob": "a5fbc07377b1b39f618a177b547bc68f2d7fa733",
+      "bytes": 7588
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration/startup.rs",
+      "git_blob": "dfb8e992c54fd4d1c1f3eb8075a9be4f98dc6e8f",
+      "bytes": 11600
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration/startup_tests.rs",
+      "git_blob": "041dd1df45f3862c029a223a2fcb05a8803cce2f",
+      "bytes": 10781
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration/subagent.rs",
+      "git_blob": "775b6f447d2cbbad02486307e9a161cdb47c01d9",
+      "bytes": 2431
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration/telemetry.rs",
+      "git_blob": "e27c66b5779183ab9be068bd62247ad329566476",
+      "bytes": 5006
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/rollout_migration_tests.rs",
+      "git_blob": "96ee8cb0c2152854f7c0457cb6366ce3c6ef5875",
+      "bytes": 78664
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/search_threads.rs",
+      "git_blob": "8b8ded8e6775658d34914ef6e2d55a4119cbc498",
+      "bytes": 8340
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/search_threads_tests.rs",
+      "git_blob": "bfcf76827671a8fb40f59c513e58046951999a96",
+      "bytes": 909
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/test_support.rs",
+      "git_blob": "e7b014b43b073c475f4a9bf6f29fa7e8268f895d",
+      "bytes": 3607
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/thread_history.rs",
+      "git_blob": "b9edf517abdc1b59d793ef3e302c957746769484",
+      "bytes": 18167
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/thread_history/read.rs",
+      "git_blob": "b2e3e6713ba93e7f37967a34ec3bd7e1b2a29f63",
+      "bytes": 13914
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/thread_history/read_tests.rs",
+      "git_blob": "3dabbc0895fc7e367c768b0bc00565510673f17b",
+      "bytes": 35798
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/thread_history/search.rs",
+      "git_blob": "28e0b55a3151f9ef82594183bd87c6dad257b89b",
+      "bytes": 17180
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/thread_history/segment_paging.rs",
+      "git_blob": "45b087b675156d7234dcb6ff4a0797917b055045",
+      "bytes": 16476
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/thread_history/turn_lookup.rs",
+      "git_blob": "7fe20d68098024641cb5843d7d07a58739175bf1",
+      "bytes": 2983
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/thread_history_materialization.rs",
+      "git_blob": "066acf00628801ac861a8660674a9b8f2e56916b",
+      "bytes": 10886
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/thread_history_materialization_tests.rs",
+      "git_blob": "7ec8d270fc1ce6a279d68d5976a78761891cd458",
+      "bytes": 80259
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/thread_rollout_resolver.rs",
+      "git_blob": "5fad0edd5074f570fb1d706b24f42f2383a339b2",
+      "bytes": 7664
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/thread_sections.rs",
+      "git_blob": "acd6eae954b29ee7e4060aed68d2e2cec18b231a",
+      "bytes": 3006
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/thread_sections_tests.rs",
+      "git_blob": "4bf4e5f12a609368a7b14d91a233eda3e0bb1c3c",
+      "bytes": 2636
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/unarchive_thread.rs",
+      "git_blob": "65d3a2bde29a19d279a8ef76305932bed8578dc5",
+      "bytes": 11677
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/update_thread_metadata.rs",
+      "git_blob": "7751ebff22ecfc52a6bb5c8b907da42799766a2c",
+      "bytes": 89366
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/writer_lock.rs",
+      "git_blob": "f6b2c8564be288ec065940288bcda101dca4a309",
+      "bytes": 6197
+    },
+    {
+      "path": "codex-rs/thread-store/src/local/writer_lock_tests.rs",
+      "git_blob": "64063142251ab9d55d12add61f61b3936b4bf1a7",
+      "bytes": 2720
+    },
+    {
+      "path": "codex-rs/thread-store/src/projects.rs",
+      "git_blob": "695e8f8ee38b7639bc51659bda89ef4b84926e20",
+      "bytes": 1817
+    },
+    {
+      "path": "codex-rs/thread-store/src/queue_store.rs",
+      "git_blob": "63b90abefb69efa1d5b828bd3e6b7164eab3bda1",
+      "bytes": 19311
+    },
+    {
+      "path": "codex-rs/thread-store/src/store.rs",
+      "git_blob": "112964b503ded380ea45eed2ae21ca8415218b2b",
+      "bytes": 16469
+    },
+    {
+      "path": "codex-rs/thread-store/src/thread_metadata_sync.rs",
+      "git_blob": "6d71ec1a9a826233651b205ab213d75bc24facf2",
+      "bytes": 32500
+    },
+    {
+      "path": "codex-rs/thread-store/src/thread_sections.rs",
+      "git_blob": "0fda4a655ee747fc8f50c27ebe067c44cdd0d533",
+      "bytes": 1778
+    },
+    {
+      "path": "codex-rs/thread-store/src/types.rs",
+      "git_blob": "1fa0b7dbfd9839e24e50c09c5f601813ea3765b4",
+      "bytes": 39440
+    }
+  ],
+  "prior_partial_context_reads": "B44 has a few explicit context reads for some of these paths; they grant zero whole-file coverage. Next batch must complete exact full-source evidence without double-counting.",
+  "source_semantics_unread": true,
+  "execution_forbidden": true,
+  "cryptanalysis_or_exploitation": "excluded"
+}

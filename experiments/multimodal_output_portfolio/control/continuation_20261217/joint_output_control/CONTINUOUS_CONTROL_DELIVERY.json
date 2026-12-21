@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.discrete-ndu-continuous-control-consistency.delivery.v1",
+  "status": "STATIC_MATHEMATICS_COMPLETE_NO_EXECUTION",
+  "author": "/root/torch_finalize_v3",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "package_directory": "discrete_ndu_continuous_control_consistency_peer_v1",
+  "intended_library_scratch_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/discrete_ndu_continuous_control_consistency_peer_v1",
+  "actual_storage": "Normal immutable Git objects only; local materialization not attempted.",
+  "payload_count": 2,
+  "payload_bytes": 33656,
+  "payloads": [
+    {
+      "name": "THEORY_ZH.md",
+      "bytes": 26859,
+      "sha256": "cc753990a9ca102ed6f6e91751d0d4db991944f979c3dd43a635fa91579a3621",
+      "git_blob": "1aa12bfae93200ee7fdb48719951c8238eed9705",
+      "normal_create_fullfetch": true
+    },
+    {
+      "name": "SOURCE_READSET.json",
+      "bytes": 6797,
+      "sha256": "95efd6df03250af9005a34a26c21c4d2813352706ea5bd67c4243d90269c88cd",
+      "git_blob": "ae0e7444d96453bae248bf3ea5e0d5f8187ae43b",
+      "normal_create_fullfetch": true
+    }
+  ],
+  "result": {
+    "local_consistency": "Proved conditionally under the explicit uniform bounded-noise, conditional-moment, C^{1,2}, same-domain and h-dependent profile assumptions.",
+    "operator": "phi_t + L^a phi - alpha * ||(sigma^a)^T grad(phi)||^2 - beta*phi - gamma*phi^3",
+    "sup": "Uniform remainder, not pointwise action consistency, is required.",
+    "stop": "max{G_stop - V, H[V]} = 0 with terminal/legality compatibility.",
+    "accumulated_cost": "Use c*V_C in the augmented-state generator; cash translation through the implicit inverse is not assumed.",
+    "jump": "Finite event-category intensity term contains E[(J-V)^2], including between-branch variation.",
+    "precision": "Once-terminal epsilon_h and repeated one-step eta_h have different required scales; eta_h=o(h) suffices for generic local consistency.",
+    "fixed_profile_obstruction": "Fixed F(u)=9u/8+u^3/64 does not itself define an h->0 consistent operator family.",
+    "not_proved": [
+      "full scheme/PDE convergence",
+      "comparison or uniqueness theorem",
+      "Markov sufficiency of the current encoder",
+      "continuous-law calibration of the actual media process",
+      "shared-theta global optimization",
+      "actual 96-kappa feasibility"
+    ]
+  },
+  "review_scope": {
+    "T": "Complete independent written derivation and the explicitly recorded source ranges.",
+    "N": "Narrow paper check of STOP sign and cost-state semantics only; no whole-document review or execution attributed.",
+    "ROOT": "Recipient for final full review and any later publication."
+  },
+  "execution": {
+    "H": 0,
+    "scientific": 0,
+    "model": 0,
+    "LP": 0,
+    "receiver": 0,
+    "project_test": 0,
+    "compile_AST_import": 0,
+    "ref_update": 0,
+    "allowed_work_performed": "Static reasoning and text/hash metadata; normal immutable Git create and full-fetch byte equality.",
+    "runnable_contract": false
+  },
+  "preservation": {
+    "old_frozen_sources_changed": false,
+    "old_frozen_experiments_changed": false,
+    "old_quality_or_domain_gates_changed": false,
+    "old_unknown_or_failure_histories_changed": false,
+    "note": "No original job was queried or replayed. This proof does not alter the ROOT-reported unresolved scientific state."
+  }
+}
