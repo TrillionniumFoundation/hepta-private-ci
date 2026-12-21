@@ -25,6 +25,7 @@ fn execute() -> Result<()> {
     let mut state = [[0.; 40]; 4];
     for line in tape.lines() {
         let p: Vec<_> = line.split_whitespace().collect();
+        ensure(!p.is_empty(), "empty tape record")?;
         if p[0] == "WORLD" {
             ensure(p.len() == 5, "world shape")?;
             state = model.initial([p[1].parse()?, p[2].parse()?, p[3].parse()?, p[4].parse()?])?;

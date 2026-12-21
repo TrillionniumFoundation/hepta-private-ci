@@ -1,0 +1,485 @@
+{
+  "schema": "hepta-f36-build-search-observations-v1",
+  "note": "Normal default-branch Git code-search observations are discovery, not exhaustive absence proof. Returned URLs were dd25; source identities separately bound to fixed9b849, unchanged for these paths.",
+  "results": [
+    {
+      "id": "initial_0",
+      "raw": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": []
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "id": "initial_1",
+      "raw": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": []
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "id": "initial_2",
+      "raw": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": []
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "id": "extra_0",
+      "raw": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/identified_content_r13_20261101/native/events_main.rs",
+                "path": "tools/hcsn/identified_content_r13_20261101/native/events_main.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/identified_content_r13_20261101/native/events_main.rs",
+                "display_title": "tools/hcsn/identified_content_r13_20261101/native/events_main.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "    let migrations = migrations.join(\",\");\n    let pid = std::process::id();\n    let source = checkpoint::SOURCE;\n    println!(\"{{\\\"schema\\\":\\\"hcsn-r13-exposure-events-v1\\\",\\\"pid\\\":{pid},\\\"source_identity\\\":\\\"{source}\\\",\\\"checkpoint_sha256\\\":\\\"{checksum}\\\",\\\"model_version\\\":{},\\\"model_identity\\\":\\\"{}\\\",\\\"initial_state\\\":{initial_state},\\\"initial_time\\\":{initial_time},\\\"current\\\":{},\\\"time\\\":{},\\\"hazard_anchor\\\":{},\\\"threshold\\\":{},\\\"remaining_exposure\\\":{},\\\"next_time_diagnostic\\\":{},\\\"rng_state\\\":{},\\\"counts\\\":{:?},\\\"migration_count\\\":{},\\\"history_sha256\\\":\\\"{}\\\",\\\"migrations\\\":[{migrations}],\\\"jumps\\\":[{trace}]}}\",\n        state.model.version, state.model.identity, state.current, state.time, state.hazard_anchor,\n        state.threshold, state.remaining_exposure(), finite(state.next_time()?), state.rng,\n        state.counts, state.migrations, state.history);",
+                    "matches": [
+                      {
+                        "text": "hcsn-r13",
+                        "indices": [
+                          143,
+                          151
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/identified_content_r13_20261101/native/events.rs",
+                "path": "tools/hcsn/identified_content_r13_20261101/native/events.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/identified_content_r13_20261101/native/events.rs",
+                "display_title": "tools/hcsn/identified_content_r13_20261101/native/events.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "            rng: seed,\n            counts: [0; 5],\n            migrations: 0,\n            history: sha256::hex(b\"hcsn-r13-exposure-events-v1\"),\n        };\n        let draw = state.uniform();\n        let mut cumulative = 0.0;",
+                    "matches": [
+                      {
+                        "text": "hcsn-r13",
+                        "indices": [
+                          113,
+                          121
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "id": "extra_1",
+      "raw": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/learned_native_r19_20261102/model.rs",
+                "path": "tools/hcsn/learned_native_r19_20261102/model.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/learned_native_r19_20261102/model.rs",
+                "display_title": "tools/hcsn/learned_native_r19_20261102/model.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "        let mut lines = text.lines();\n        let header: Vec<_> = lines.next().ok_or(\"model header\")?.split('\\t').collect();\n        ensure(\n            header.len() == 4 && header[0] == \"LEARNED2\" && header[1].len() == 64,\n            \"learned model identity\",\n        )?;\n        ensure(matches!(header[2], \"light\" | \"value\"), \"controller\")?;",
+                    "matches": [
+                      {
+                        "text": "LEARNED2",
+                        "indices": [
+                          189,
+                          197
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "id": "extra_2",
+      "raw": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/digital_read_before_20261031/native/Cargo.lock",
+                "path": "tools/hcsn/digital_read_before_20261031/native/Cargo.lock",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/digital_read_before_20261031/native/Cargo.lock",
+                "display_title": "tools/hcsn/digital_read_before_20261031/native/Cargo.lock",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "]\n\n[[package]]\nname = \"hepta-digital-read-before-native\"\nversion = \"0.1.0\"\ndependencies = [\n \"codex-hepta-neuron\",",
+                    "matches": [
+                      {
+                        "text": "hepta-digital-read-before-native",
+                        "indices": [
+                          23,
+                          55
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/digital_read_followup_20261101/native/Cargo.lock",
+                "path": "tools/hcsn/digital_read_followup_20261101/native/Cargo.lock",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/digital_read_followup_20261101/native/Cargo.lock",
+                "display_title": "tools/hcsn/digital_read_followup_20261101/native/Cargo.lock",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "]\n\n[[package]]\nname = \"hepta-digital-read-before-native\"\nversion = \"0.1.0\"\ndependencies = [\n \"codex-hepta-neuron\",",
+                    "matches": [
+                      {
+                        "text": "hepta-digital-read-before-native",
+                        "indices": [
+                          23,
+                          55
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "id": "binding_0",
+      "raw": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/identified_content_r13_20261101/native/lib.rs",
+                "path": "tools/hcsn/identified_content_r13_20261101/native/lib.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/identified_content_r13_20261101/native/lib.rs",
+                "display_title": "tools/hcsn/identified_content_r13_20261101/native/lib.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "}\n\n#[no_mangle]\npub unsafe extern \"C\" fn hcsn_model_create(\n    n: usize,\n    q: *const f64,\n    version: u64,",
+                    "matches": [
+                      {
+                        "text": "hcsn_model_create",
+                        "indices": [
+                          41,
+                          58
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/identified_content_r13_20261101/native/ABI.md",
+                "path": "tools/hcsn/identified_content_r13_20261101/native/ABI.md",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/identified_content_r13_20261101/native/ABI.md",
+                "display_title": "tools/hcsn/identified_content_r13_20261101/native/ABI.md",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "All functions return an `int32_t` status; zero means success. `size_t` has the target platform's native width. Matrices and batches are row major. Every supplied pointer must address a valid, correctly aligned buffer of the documented length. Null checks and caught Rust panics do not make an invalid C pointer safe.\n\n```c\nint32_t hcsn_model_create(size_t n, const double *q,\n                          uint64_t version, uint64_t *out_handle);\nint32_t hcsn_model_release(uint64_t handle);\nint32_t hcsn_model_identity(uint64_t handle, uint64_t expected_version,",
+                    "matches": [
+                      {
+                        "text": "hcsn_model_create",
+                        "indices": [
+                          331,
+                          348
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "id": "binding_1",
+      "raw": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/identified_content_r13_20261101/native/ABI.md",
+                "path": "tools/hcsn/identified_content_r13_20261101/native/ABI.md",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/identified_content_r13_20261101/native/ABI.md",
+                "display_title": "tools/hcsn/identified_content_r13_20261101/native/ABI.md",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "```sh\noutput=$(mktemp -d)\nsource_digest=$(cat checkpoint.rs core.rs events.rs events_main.rs lib.rs prepared.rs sha256.rs | sha256sum | cut -d ' ' -f 1)\nrustc --edition=2021 -C opt-level=2 --crate-type cdylib --crate-name hcsn_r13_prepared lib.rs -o \"$output/libhcsn_r13_prepared.so\"\nHCSN_NATIVE_SOURCE_SHA256=\"$source_digest\" rustc --edition=2021 -C opt-level=2 --crate-name hcsn_events_r13 events_main.rs -o \"$output/hcsn-events-r13\"\n```\n",
+                    "matches": [
+                      {
+                        "text": "hcsn_r13_prepared",
+                        "indices": [
+                          222,
+                          239
+                        ]
+                      },
+                      {
+                        "text": "hcsn_r13_prepared",
+                        "indices": [
+                          262,
+                          279
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "id": "binding_2",
+      "raw": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/learned_native_r19_20261102/model.rs",
+                "path": "tools/hcsn/learned_native_r19_20261102/model.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/learned_native_r19_20261102/model.rs",
+                "display_title": "tools/hcsn/learned_native_r19_20261102/model.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "                && action_gap.is_finite(),\n            \"nonfinite learned decision\",\n        )?;\n        ensure(min_head_gap > 2e-5, \"UNCERTIFIED_LEARNED_HEAD_GAP\")?;\n        ensure(\n            self.control != \"value\" || action_gap > 5e-5,\n            \"UNCERTIFIED_LEARNED_ACTION_GAP\",",
+                    "matches": [
+                      {
+                        "text": "UNCERTIFIED_LEARNED_HEAD_GAP",
+                        "indices": [
+                          134,
+                          162
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "id": "binding_3",
+      "raw": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": []
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "id": "binding_4",
+      "raw": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/digital_read_before_20261031/native/main.rs",
+                "path": "tools/hcsn/digital_read_before_20261031/native/main.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/digital_read_before_20261031/native/main.rs",
+                "display_title": "tools/hcsn/digital_read_before_20261031/native/main.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "    let output = Output {\n        schema: \"digital-read-before-native-run-v1\",\n        before,",
+                    "matches": [
+                      {
+                        "text": "read-before-native",
+                        "indices": [
+                          51,
+                          69
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "content",
+                    "fragment": "            \"{}\",\n            serde_json::json!({\"schema\":\"digital-read-before-native-error-v1\", \"error\":error})\n        );",
+                    "matches": [
+                      {
+                        "text": "read-before-native",
+                        "indices": [
+                          67,
+                          85
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/digital_read_before_20261031/native/Cargo.lock",
+                "path": "tools/hcsn/digital_read_before_20261031/native/Cargo.lock",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/digital_read_before_20261031/native/Cargo.lock",
+                "display_title": "tools/hcsn/digital_read_before_20261031/native/Cargo.lock",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "]\n\n[[package]]\nname = \"hepta-digital-read-before-native\"\nversion = \"0.1.0\"\ndependencies = [\n \"codex-hepta-neuron\",",
+                    "matches": [
+                      {
+                        "text": "read-before-native",
+                        "indices": [
+                          37,
+                          55
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/digital_read_followup_20261101/native/Cargo.lock",
+                "path": "tools/hcsn/digital_read_followup_20261101/native/Cargo.lock",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd25ea192c1be82044066706d38d894f74865ee6/tools/hcsn/digital_read_followup_20261101/native/Cargo.lock",
+                "display_title": "tools/hcsn/digital_read_followup_20261101/native/Cargo.lock",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "]\n\n[[package]]\nname = \"hepta-digital-read-before-native\"\nversion = \"0.1.0\"\ndependencies = [\n \"codex-hepta-neuron\",",
+                    "matches": [
+                      {
+                        "text": "read-before-native",
+                        "indices": [
+                          37,
+                          55
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    }
+  ],
+  "fixed_tree_scope": "All entries under three exact target prefixes examined as metadata. No Cargo.toml/build.py/test fixture file under R13/R19; R13 ABI.md has actual build instructions. F37 has Cargo.lock but no Cargo.toml.",
+  "negative_inference_boundary": "This does not prove no untracked, archived, remote or historical driver exists; no remote directory was queried."
+}

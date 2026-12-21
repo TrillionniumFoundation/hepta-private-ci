@@ -1,0 +1,166 @@
+warning: constant `MAX_SEGMENTS` is never used
+ --> core.rs:4:11
+  |
+4 | pub const MAX_SEGMENTS: usize = 16384;
+  |           ^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `POISSON_MEAN_LIMIT` is never used
+ --> core.rs:5:11
+  |
+5 | pub const POISSON_MEAN_LIMIT: f64 = 16.0;
+  |           ^^^^^^^^^^^^^^^^^^
+
+warning: constant `TOTAL_TAIL_BUDGET` is never used
+ --> core.rs:6:11
+  |
+6 | pub const TOTAL_TAIL_BUDGET: f64 = 1e-13;
+  |           ^^^^^^^^^^^^^^^^^
+
+warning: variants `WorkLimit`, `NullPointer`, `Panic`, `Handle`, `Version`, and `CacheLimit` are never constructed
+  --> core.rs:16:5
+   |
+11 | pub enum Failure {
+   |          ------- variants in this enum
+...
+16 |     WorkLimit = 5,
+   |     ^^^^^^^^^
+17 |     Numerical = 6,
+18 |     NullPointer = 7,
+   |     ^^^^^^^^^^^
+19 |     Panic = 8,
+   |     ^^^^^
+20 |     Handle = 9,
+   |     ^^^^^^
+21 |     Version = 10,
+   |     ^^^^^^^
+22 |     CacheLimit = 11,
+   |     ^^^^^^^^^^
+   |
+   = note: `Failure` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `rate` and `rows` are never read
+  --> core.rs:48:9
+   |
+47 | pub struct Uniformized {
+   |            ----------- fields in this struct
+48 |     pub rate: f64,
+   |         ^^^^
+49 |     pub rows: Vec<Vec<(usize, f64)>>,
+   |         ^^^^
+
+warning: function `segment` is never used
+   --> core.rs:101:4
+    |
+101 | fn segment(
+    |    ^^^^^^^
+
+warning: function `propagate_row` is never used
+   --> core.rs:138:8
+    |
+138 | pub fn propagate_row(n: usize, q: &[f64], dt: f64, p: &[f64]) -> Result<Vec<f64>, Failure> {
+    |        ^^^^^^^^^^^^^
+
+warning: function `observe_row` is never used
+   --> core.rs:170:8
+    |
+170 | pub fn observe_row(prior: &[f64], likelihood: &[f64]) -> Result<Vec<f64>, Failure> {
+    |        ^^^^^^^^^^^
+
+warning: constant `MAX_CACHE_ENTRIES` is never used
+  --> prepared.rs:11:7
+   |
+11 | const MAX_CACHE_ENTRIES: usize = 32;
+   |       ^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_CACHE_BYTES` is never used
+  --> prepared.rs:12:7
+   |
+12 | const MAX_CACHE_BYTES: usize = 64 * 1024 * 1024;
+   |       ^^^^^^^^^^^^^^^
+
+warning: variants `Sparse` and `Dense` are never constructed
+  --> prepared.rs:15:5
+   |
+14 | pub enum Transition {
+   |          ---------- variants in this enum
+15 |     Sparse { segments: usize, weights: Vec<f64> },
+   |     ^^^^^^
+16 |     Dense(Vec<f64>),
+   |     ^^^^^
+
+warning: fields `entries`, `bytes`, `hits`, and `preparations` are never read
+  --> prepared.rs:21:5
+   |
+20 | struct Cache {
+   |        ----- fields in this struct
+21 |     entries: HashMap<(u64, u32), Arc<Transition>>,
+   |     ^^^^^^^
+22 |     bytes: usize,
+   |     ^^^^^
+23 |     hits: u64,
+   |     ^^^^
+24 |     preparations: u64,
+   |     ^^^^^^^^^^^^
+
+warning: fields `embedded` and `cache` are never read
+  --> prepared.rs:32:5
+   |
+27 | pub struct Model {
+   |            ----- fields in this struct
+...
+32 |     embedded: Uniformized,
+   |     ^^^^^^^^
+33 |     cache: Mutex<Cache>,
+   |     ^^^^^
+
+warning: struct `Workspace` is never constructed
+  --> prepared.rs:37:12
+   |
+37 | pub struct Workspace {
+   |            ^^^^^^^^^
+
+warning: methods `resize` and `segment` are never used
+  --> prepared.rs:47:8
+   |
+46 | impl Workspace {
+   | -------------- methods in this implementation
+47 |     fn resize(&mut self, n: usize) {
+   |        ^^^^^^
+...
+55 |     fn segment(&mut self, rows: &[Vec<(usize, f64)>], weights: &[f64]) {
+   |        ^^^^^^^
+
+warning: function `weights` is never used
+  --> prepared.rs:80:4
+   |
+80 | fn weights(total_mean: f64) -> Result<(usize, Vec<f64>), Failure> {
+   |    ^^^^^^^
+
+warning: function `multiply` is never used
+   --> prepared.rs:102:4
+    |
+102 | fn multiply(a: &[f64], b: &[f64], n: usize, output: &mut [f64]) {
+    |    ^^^^^^^^
+
+warning: methods `prepare`, `statistics`, `clear_cache`, and `apply` are never used
+   --> prepared.rs:139:12
+    |
+117 | impl Model {
+    | ---------- methods in this implementation
+...
+139 |     pub fn prepare(&self, dt: f64, mode: u32) -> Result<Arc<Transition>, Failure> {
+    |            ^^^^^^^
+...
+190 |     pub fn statistics(&self) -> Result<[u64; 4], Failure> {
+    |            ^^^^^^^^^^
+...
+195 |     pub fn clear_cache(&self) -> Result<(), Failure> {
+    |            ^^^^^^^^^^^
+...
+202 |     pub fn apply(
+    |            ^^^^^
+
+warning: 18 warnings emitted
+

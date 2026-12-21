@@ -1,0 +1,86 @@
+{
+  "builds": 0,
+  "installs": 0,
+  "paths": {
+    "git": "/usr/bin/git",
+    "just": "/home/qian-qi/.cargo/bin/just",
+    "python3": "/usr/bin/python3",
+    "rustc": "/home/qian-qi/.cargo/bin/rustc",
+    "rustfmt": "/home/qian-qi/.cargo/bin/rustfmt",
+    "rustup": "/home/qian-qi/.cargo/bin/rustup"
+  },
+  "queries": [
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "toolchain",
+        "list"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "stable-x86_64-unknown-linux-gnu\nnightly-x86_64-unknown-linux-gnu\nnightly-2025-09-18-x86_64-unknown-linux-gnu\nnightly-2026-10-02-x86_64-unknown-linux-gnu\n1.93.0-x86_64-unknown-linux-gnu\n1.95-x86_64-unknown-linux-gnu\n1.95.0-x86_64-unknown-linux-gnu (active, default)\n1.96.0-x86_64-unknown-linux-gnu\n1.99.0-x86_64-unknown-linux-gnu\n"
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "just 1.51.0\n"
+    },
+    {
+      "args": [
+        "/usr/bin/git",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "git version 2.43.0\n"
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "which",
+        "--toolchain",
+        "1.96.0",
+        "rustc"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc\n"
+    },
+    {
+      "args": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "which",
+        "--toolchain",
+        "1.96.0",
+        "rustfmt"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustfmt\n"
+    },
+    {
+      "args": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)\n"
+    }
+  ],
+  "schema": "f36-native-toolchain-readonly-discovery.v1",
+  "tests": 0
+}

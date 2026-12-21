@@ -38,7 +38,7 @@ pub fn probability_mass(p: &[f64]) -> Result<f64, Failure> {
         return Err(Failure::Domain);
     }
     let mass = compensated_sum(p.iter().copied());
-    if (mass - 1.0).abs() > MASS_TOLERANCE {
+    if !mass.is_finite() || (mass - 1.0).abs() > MASS_TOLERANCE {
         return Err(Failure::Normalization);
     }
     Ok(mass)

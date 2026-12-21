@@ -1,0 +1,670 @@
+{
+  "aggregate_overflow_reproduction": false,
+  "checks": 749,
+  "children_cpu_seconds": 14.40644,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "init",
+        "-q"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched",
+      "env_delta": {},
+      "name": "git_init",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 0.027026392053812742
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "add",
+        "--all"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched",
+      "env_delta": {},
+      "name": "git_add_baseline",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 0.056910520885139704
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "user.name=Hepta Audit",
+        "-c",
+        "user.email=hepta-audit@localhost",
+        "commit",
+        "-q",
+        "-m",
+        "Isolated original F36 source snapshot"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched",
+      "env_delta": {},
+      "name": "git_baseline",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 0.0767670520581305
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "diff",
+        "--name-only",
+        "-z",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched",
+      "env_delta": {},
+      "name": "git_changed_scope",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 105,
+        "git_blob": "1bc4928d3cbd10ce5fb276aa0d1e59611434a0ce",
+        "sha256": "7c8ca90a265ff64d9c4d09129df66dabf115bf8873d07781726e68146cdeedaa"
+      },
+      "wall_seconds": 0.04780060471966863
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1",
+      "env_delta": {},
+      "name": "rustc_identity",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "git_blob": "4b0852244672d9611e81367e960345736b255b8c",
+        "sha256": "f64c55ed9f210d80a9b248206104a47175faf5ec94a093e4ad132549209089fc"
+      },
+      "wall_seconds": 0.11487981397658587
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched/codex-rs",
+      "env_delta": {},
+      "name": "just_fmt",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 0.44450770458206534
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=2",
+        "--crate-type",
+        "cdylib",
+        "--crate-name",
+        "hcsn_r13_prepared",
+        "lib.rs",
+        "-o",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/original_output/libhcsn_r13_prepared.so"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/original/tools/hcsn/identified_content_r13_20261101/native",
+      "env_delta": {},
+      "name": "original_r13_library",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 781,
+        "git_blob": "6f4e17f10e8e4c47ca792dd8ee882c7e50916d36",
+        "sha256": "b2b9fcd4c19e9748db178c5793e36f316bc343f1b0e08c1ec0e5abf39a2fc66c"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 3.2603387371636927
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=2",
+        "--crate-name",
+        "hcsn_events_r13",
+        "events_main.rs",
+        "-o",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/original_output/hcsn-events-r13"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/original/tools/hcsn/identified_content_r13_20261101/native",
+      "env_delta": {
+        "HCSN_NATIVE_SOURCE_SHA256": "28c61eda4094fe95ab1d9d367395fed1e9f16d78595213bd7a58079035f8bd02"
+      },
+      "name": "original_r13_events",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 4460,
+        "git_blob": "304ebaf24d21fdfd615d18b8d206514b9ff0bb3e",
+        "sha256": "74a91c7a22634e6ea506074914eecf08401b99c9fe70187904932a7d2c069915"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 2.387815097812563
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=2",
+        "--crate-name",
+        "hcsn_learned_r19",
+        "tools/hcsn/learned_native_r19_20261102/main.rs",
+        "-o",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/original_output/hcsn-learned-r19"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/original",
+      "env_delta": {},
+      "name": "original_r19_forward",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 2.686592651065439
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=2",
+        "--crate-type",
+        "cdylib",
+        "--crate-name",
+        "hcsn_r13_prepared",
+        "lib.rs",
+        "-o",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched_output/libhcsn_r13_prepared.so"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched/tools/hcsn/identified_content_r13_20261101/native",
+      "env_delta": {},
+      "name": "patched_r13_library",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 781,
+        "git_blob": "6f4e17f10e8e4c47ca792dd8ee882c7e50916d36",
+        "sha256": "b2b9fcd4c19e9748db178c5793e36f316bc343f1b0e08c1ec0e5abf39a2fc66c"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 1.8258648100309074
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=2",
+        "--crate-name",
+        "hcsn_events_r13",
+        "events_main.rs",
+        "-o",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched_output/hcsn-events-r13"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched/tools/hcsn/identified_content_r13_20261101/native",
+      "env_delta": {
+        "HCSN_NATIVE_SOURCE_SHA256": "d1b47ad48e4db55e8ef11268aaa0c8c0caea3d0f6364444ae624529279bf81b9"
+      },
+      "name": "patched_r13_events",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 4460,
+        "git_blob": "304ebaf24d21fdfd615d18b8d206514b9ff0bb3e",
+        "sha256": "74a91c7a22634e6ea506074914eecf08401b99c9fe70187904932a7d2c069915"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 2.722707719076425
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=2",
+        "--crate-name",
+        "hcsn_learned_r19",
+        "tools/hcsn/learned_native_r19_20261102/main.rs",
+        "-o",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched_output/hcsn-learned-r19"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched",
+      "env_delta": {},
+      "name": "patched_r19_forward",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 2.790649204980582
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-u",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/package/verify_normal.py",
+        "--original-r13-library",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/original_output/libhcsn_r13_prepared.so",
+        "--original-r13-events",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/original_output/hcsn-events-r13",
+        "--original-r19-forward",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/original_output/hcsn-learned-r19",
+        "--patched-r13-library",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched_output/libhcsn_r13_prepared.so",
+        "--patched-r13-events",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched_output/hcsn-events-r13",
+        "--patched-r19-forward",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched_output/hcsn-learned-r19",
+        "--fixtures",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/package/fixtures",
+        "--work",
+        "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/regression"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1",
+      "env_delta": {},
+      "name": "normal_regression",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1575,
+        "git_blob": "d03d8ce641264f464f0c4d0e51333a8241a3d6e8",
+        "sha256": "9c97d425ed2778c0685a562ffacd8713f345e5b23e74d4287054b05fa3aa2801"
+      },
+      "wall_seconds": 0.4379571722820401
+    }
+  ],
+  "full_workspace_test": false,
+  "isolated_source_snapshots_not_full_repository_worktrees": true,
+  "max_child_rss_bytes": 183971840,
+  "new_dependencies": 0,
+  "normal": true,
+  "original_blank_reproduction": false,
+  "ref_changed": false,
+  "regression": {
+    "aggregate_overflow_inputs": false,
+    "binaries": {
+      "original_r13_events": {
+        "bytes": 4480480,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/original_output/hcsn-events-r13",
+        "sha256": "db987ee937f36cda8fe0c042c3ffdca1b38269e85e5bd0172767104450950462"
+      },
+      "original_r13_library": {
+        "bytes": 4373744,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/original_output/libhcsn_r13_prepared.so",
+        "sha256": "ac2d8aec63885f8143a0a026173cc2827121f6b321aa150a2c647ac342c06acc"
+      },
+      "original_r19_forward": {
+        "bytes": 4505680,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/original_output/hcsn-learned-r19",
+        "sha256": "936049bb08305376da875f12d92bbeadc9f824e9f562ed1f56a89f506573568e"
+      },
+      "patched_r13_events": {
+        "bytes": 4480528,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched_output/hcsn-events-r13",
+        "sha256": "9cde8b2b8ff8f2242ffd5a5dd133abf013211786abf1e25dc2f59c1870d321ae"
+      },
+      "patched_r13_library": {
+        "bytes": 4373872,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched_output/libhcsn_r13_prepared.so",
+        "sha256": "c889fced0f37d9685b978146f26e12b9036111e25f52cd8d0b4adbee6f557931"
+      },
+      "patched_r19_forward": {
+        "bytes": 4505664,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/f36-native-functional-v1/patched_output/hcsn-learned-r19",
+        "sha256": "d865caf178d9e789ab886b1ab449505a823a424989157bb30ecf64ded5de4691"
+      }
+    },
+    "checks": 110,
+    "original_blank_reproduction": false,
+    "passed": true,
+    "schema": "hepta-f36-normal-native-functional-result-v1",
+    "training_run": false,
+    "whole_repository_gate": false
+  },
+  "schema": "ROOT-F36-actual-native-normal-functional.v1",
+  "self_cpu_seconds": 0.181587,
+  "self_peak_rss_bytes": 19726336,
+  "shared_checkout_changed": false,
+  "source_postimages": [
+    {
+      "bytes": 6298,
+      "git_blob": "2e4516e553284af2e9b372525bb5fdaa7c2c955b",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/ABI.md",
+      "sha256": "fd03f4a54526f452e6cf94512a9bbbf78596ca774ae48f1994591443004ce0b6",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 4158,
+      "git_blob": "714653c8ec601af313ea10a694542e885fb8027c",
+      "path": "tools/hcsn/native_owner_r18_20261101/common.rs",
+      "sha256": "6586bfd61d2d343b24f4778f40714ab8d6de3abc11d24eb5806e53daa193644f",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 14437,
+      "git_blob": "8001d0808a896c681a3f40dc59114f8e5c6fffd5",
+      "path": "tools/hcsn/native_numeric_r19_20261102/numeric.rs",
+      "sha256": "cf5b704d7f5f9bc3ba49193ecf6ae13abbf0e835e2bacd421f903815197dcf49",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 78,
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+      "path": "codex-rs/rust-toolchain.toml",
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 7838,
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "path": "justfile",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 5768,
+      "git_blob": "01b800a5d3a68115c2343d02b7751b932d805a91",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/checkpoint.rs",
+      "sha256": "ac74e0f6fa01ccc19bb2c0f14459970c208fcbfbdd3fef08313029335f72492d",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 6173,
+      "git_blob": "76a39ffd78be92601b9a48af7c375d30133046e4",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/core.rs",
+      "sha256": "d10b8694cfb96c2613c2583bc22351cce78a585aa1f61dd014752acba8e5d71c",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 8766,
+      "git_blob": "0c9ca47f91786a1f3fb0283cc0afbcbe33c8fc11",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/events.rs",
+      "sha256": "79e515daac6a9baebe595b8dbabccbb28573404204944191a2ed62100a7f85d0",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 5285,
+      "git_blob": "6a7444d65016ceee3583e532ab999fe3e780cf00",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/events_main.rs",
+      "sha256": "434e962ab5a0897663fc1ee585961f52931b957b931aaac88bf3f640088957bc",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 7423,
+      "git_blob": "4837df6ec4c9369c15257f01ab82dc7297ed02d4",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/lib.rs",
+      "sha256": "f590b178dbada36b011ec3954ddb221b3d759482187bc7a2053086a688a8b924",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 8341,
+      "git_blob": "678031ffbbcf8598811527caf4ef54de597404dc",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/prepared.rs",
+      "sha256": "c3b9af7832404bafc8777281b9a05e5f4a30f34b423c19631c5e02dd0a8a1979",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 2888,
+      "git_blob": "bbfb33fb099cca106e40a21a35d3c7eb52d076d6",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/sha256.rs",
+      "sha256": "372ed9940f1a6b04c3100a5c906bdfabf2c691cf3eabe2c415811211611b5ff2",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 2497,
+      "git_blob": "0fd880b8e0f5e6f1a891c5131e32a77643a0d129",
+      "path": "tools/hcsn/learned_native_r19_20261102/main.rs",
+      "sha256": "3399259b3b5c0e7db3ad32555bef4fc64286de2d2e5d41e30bfc5eff14f3120a",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 11213,
+      "git_blob": "f1391e85b38449b2214b6d9968966d2b271539a8",
+      "path": "tools/hcsn/learned_native_r19_20261102/model.rs",
+      "sha256": "97bff04dbc75f322b2cbb27dc10b8cbd5f85cb1e6297e6c112c199ff9a8976d1",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 948,
+      "git_blob": "eacaf08afe990557facd0e0d4c208fc90d2ef699",
+      "path": "tools/hcsn/learned_native_r19_20261102/owner_main.rs",
+      "sha256": "67e4079833fdaa220228740eab05de895f0703da5b46084c713e67f2b3a4f492",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 22519,
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "path": "AGENTS.md",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 18117,
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "path": "scripts/format.py",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 2030,
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "path": "scripts/just-shell.py",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "snapshot": "original"
+    },
+    {
+      "bytes": 6298,
+      "git_blob": "2e4516e553284af2e9b372525bb5fdaa7c2c955b",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/ABI.md",
+      "sha256": "fd03f4a54526f452e6cf94512a9bbbf78596ca774ae48f1994591443004ce0b6",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 4158,
+      "git_blob": "714653c8ec601af313ea10a694542e885fb8027c",
+      "path": "tools/hcsn/native_owner_r18_20261101/common.rs",
+      "sha256": "6586bfd61d2d343b24f4778f40714ab8d6de3abc11d24eb5806e53daa193644f",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 14437,
+      "git_blob": "8001d0808a896c681a3f40dc59114f8e5c6fffd5",
+      "path": "tools/hcsn/native_numeric_r19_20261102/numeric.rs",
+      "sha256": "cf5b704d7f5f9bc3ba49193ecf6ae13abbf0e835e2bacd421f903815197dcf49",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 78,
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+      "path": "codex-rs/rust-toolchain.toml",
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 7838,
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "path": "justfile",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 5768,
+      "git_blob": "01b800a5d3a68115c2343d02b7751b932d805a91",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/checkpoint.rs",
+      "sha256": "ac74e0f6fa01ccc19bb2c0f14459970c208fcbfbdd3fef08313029335f72492d",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 6194,
+      "git_blob": "4ac8c43df4ce462f649b429b93201f317b80f71e",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/core.rs",
+      "sha256": "d09ad5db138ffde2cfcf5b8490370a73c1999353216d0b7d3550cf90bd013793",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 8766,
+      "git_blob": "0c9ca47f91786a1f3fb0283cc0afbcbe33c8fc11",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/events.rs",
+      "sha256": "79e515daac6a9baebe595b8dbabccbb28573404204944191a2ed62100a7f85d0",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 5285,
+      "git_blob": "6a7444d65016ceee3583e532ab999fe3e780cf00",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/events_main.rs",
+      "sha256": "434e962ab5a0897663fc1ee585961f52931b957b931aaac88bf3f640088957bc",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 7423,
+      "git_blob": "4837df6ec4c9369c15257f01ab82dc7297ed02d4",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/lib.rs",
+      "sha256": "f590b178dbada36b011ec3954ddb221b3d759482187bc7a2053086a688a8b924",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 8341,
+      "git_blob": "678031ffbbcf8598811527caf4ef54de597404dc",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/prepared.rs",
+      "sha256": "c3b9af7832404bafc8777281b9a05e5f4a30f34b423c19631c5e02dd0a8a1979",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 2888,
+      "git_blob": "bbfb33fb099cca106e40a21a35d3c7eb52d076d6",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/sha256.rs",
+      "sha256": "372ed9940f1a6b04c3100a5c906bdfabf2c691cf3eabe2c415811211611b5ff2",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 2550,
+      "git_blob": "1c8bb3b4185e6f6036f313fcbfb64c0724906670",
+      "path": "tools/hcsn/learned_native_r19_20261102/main.rs",
+      "sha256": "87635ac79dbbd5351cf843ad5827aa4bd48443d2b94e6d90ba54621823d3364b",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 11213,
+      "git_blob": "f1391e85b38449b2214b6d9968966d2b271539a8",
+      "path": "tools/hcsn/learned_native_r19_20261102/model.rs",
+      "sha256": "97bff04dbc75f322b2cbb27dc10b8cbd5f85cb1e6297e6c112c199ff9a8976d1",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 948,
+      "git_blob": "eacaf08afe990557facd0e0d4c208fc90d2ef699",
+      "path": "tools/hcsn/learned_native_r19_20261102/owner_main.rs",
+      "sha256": "67e4079833fdaa220228740eab05de895f0703da5b46084c713e67f2b3a4f492",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 22519,
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "path": "AGENTS.md",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 18117,
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "path": "scripts/format.py",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "snapshot": "patched"
+    },
+    {
+      "bytes": 2030,
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "path": "scripts/just-shell.py",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "snapshot": "patched"
+    }
+  ],
+  "wall_seconds": 18.339322842191905
+}

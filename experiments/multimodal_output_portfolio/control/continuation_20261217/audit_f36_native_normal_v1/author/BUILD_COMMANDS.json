@@ -1,0 +1,170 @@
+{
+  "schema": "hepta-f36-prospective-native-build-commands-v1",
+  "status": "STATIC_BINDING_NOT_A_LAUNCH_REQUEST",
+  "source_version": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "toolchain_contract": {
+    "path": "codex-rs/rust-toolchain.toml",
+    "git_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+    "channel": "1.96.0",
+    "require_observed_compiler_identity": true,
+    "no_install_requested": true
+  },
+  "root_binding_requirements": [
+    "ROOT chooses and records two isolated worktree absolute paths and fresh output directories before any execution.",
+    "Verify all exact original source pins and exactly the two B36 postimages in the patched worktree; no unchanged module substitution.",
+    "Keep original and patched source-bound checkpoints separate. Do not overwrite or relax the source identity check.",
+    "Record compiler --version --verbose, exact argv/env delta, all exit codes/stdout/stderr and artifact hashes; retain original failures."
+  ],
+  "builds": [
+    {
+      "id": "r13_original_library",
+      "kind": "exact existing ABI command",
+      "cwd": "ORIGINAL_REPO/tools/hcsn/identified_content_r13_20261101/native",
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=2",
+        "--crate-type",
+        "cdylib",
+        "--crate-name",
+        "hcsn_r13_prepared",
+        "lib.rs",
+        "-o",
+        "ORIGINAL_OUTPUT/libhcsn_r13_prepared.so"
+      ],
+      "env_delta": {}
+    },
+    {
+      "id": "r13_patched_library",
+      "kind": "same exact existing ABI command over one-line postimage",
+      "cwd": "PATCHED_REPO/tools/hcsn/identified_content_r13_20261101/native",
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=2",
+        "--crate-type",
+        "cdylib",
+        "--crate-name",
+        "hcsn_r13_prepared",
+        "lib.rs",
+        "-o",
+        "PATCHED_OUTPUT/libhcsn_r13_prepared.so"
+      ],
+      "env_delta": {}
+    },
+    {
+      "id": "r13_original_events",
+      "kind": "exact existing ABI command and exact seven-file digest",
+      "cwd": "ORIGINAL_REPO/tools/hcsn/identified_content_r13_20261101/native",
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=2",
+        "--crate-name",
+        "hcsn_events_r13",
+        "events_main.rs",
+        "-o",
+        "ORIGINAL_OUTPUT/hcsn-events-r13"
+      ],
+      "env_delta": {
+        "HCSN_NATIVE_SOURCE_SHA256": "28c61eda4094fe95ab1d9d367395fed1e9f16d78595213bd7a58079035f8bd02"
+      }
+    },
+    {
+      "id": "r13_patched_events",
+      "kind": "same ABI command with independently derived changed-source digest",
+      "cwd": "PATCHED_REPO/tools/hcsn/identified_content_r13_20261101/native",
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=2",
+        "--crate-name",
+        "hcsn_events_r13",
+        "events_main.rs",
+        "-o",
+        "PATCHED_OUTPUT/hcsn-events-r13"
+      ],
+      "env_delta": {
+        "HCSN_NATIVE_SOURCE_SHA256": "d1b47ad48e4db55e8ef11268aaa0c8c0caea3d0f6364444ae624529279bf81b9"
+      }
+    },
+    {
+      "id": "r19_original_forward",
+      "kind": "newly bound standard rustc command inferred directly from original std-only module graph; no historical driver claimed",
+      "cwd": "ORIGINAL_REPO",
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=2",
+        "--crate-name",
+        "hcsn_learned_r19",
+        "tools/hcsn/learned_native_r19_20261102/main.rs",
+        "-o",
+        "ORIGINAL_OUTPUT/hcsn-learned-r19"
+      ],
+      "env_delta": {}
+    },
+    {
+      "id": "r19_patched_forward",
+      "kind": "same derived standard rustc command over one-line postimage",
+      "cwd": "PATCHED_REPO",
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=2",
+        "--crate-name",
+        "hcsn_learned_r19",
+        "tools/hcsn/learned_native_r19_20261102/main.rs",
+        "-o",
+        "PATCHED_OUTPUT/hcsn-learned-r19"
+      ],
+      "env_delta": {}
+    }
+  ],
+  "regression": {
+    "kind": "new fixed normal functionality check; static prepared, not executed and not an original project gate",
+    "argv": [
+      "python3",
+      "PACKAGE/verify_normal.py",
+      "--original-r13-library",
+      "ORIGINAL_OUTPUT/libhcsn_r13_prepared.so",
+      "--patched-r13-library",
+      "PATCHED_OUTPUT/libhcsn_r13_prepared.so",
+      "--original-r13-events",
+      "ORIGINAL_OUTPUT/hcsn-events-r13",
+      "--patched-r13-events",
+      "PATCHED_OUTPUT/hcsn-events-r13",
+      "--original-r19-forward",
+      "ORIGINAL_OUTPUT/hcsn-learned-r19",
+      "--patched-r19-forward",
+      "PATCHED_OUTPUT/hcsn-learned-r19",
+      "--fixtures",
+      "PACKAGE/fixtures",
+      "--work",
+      "NEW_RUN_DIRECTORY"
+    ],
+    "child_process_timeout_seconds": 10,
+    "outer_resource_budget": "ROOT must bind the existing normal execution profile before dispatch; this static package starts no process and sets no new remote profile."
+  },
+  "project_gates": {
+    "format": [
+      "just",
+      "fmt"
+    ],
+    "rust_tests": "Existing Rust test gates remain just test; no direct cargo test or fabricated -p package. The standalone targets have no Cargo.toml in the fixed tree.",
+    "dependency_change": false,
+    "bazel_lock_update_trigger": false
+  },
+  "scope": {
+    "H": false,
+    "project_execution": false,
+    "tests_executed": false,
+    "ref_write": false
+  }
+}

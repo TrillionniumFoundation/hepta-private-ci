@@ -1,0 +1,73 @@
+{
+  "schema": "ROOT-F36-actual-normal-functional-review.v1",
+  "normal": true,
+  "source_parent": "8b97a0aaa168b38f72083423cb54a3a315498bbb",
+  "targeted_source_originals_equal_fixed_review": true,
+  "production_postimages": [
+    {
+      "path": "tools/hcsn/identified_content_r13_20261101/native/core.rs",
+      "bytes": 6194,
+      "sha256": "d09ad5db138ffde2cfcf5b8490370a73c1999353216d0b7d3550cf90bd013793",
+      "git_blob": "4ac8c43df4ce462f649b429b93201f317b80f71e"
+    },
+    {
+      "path": "tools/hcsn/learned_native_r19_20261102/main.rs",
+      "bytes": 2550,
+      "sha256": "87635ac79dbbd5351cf843ad5827aa4bd48443d2b94e6d90ba54621823d3364b",
+      "git_blob": "1c8bb3b4185e6f6036f313fcbfb64c0724906670"
+    }
+  ],
+  "author_static_review": {
+    "schema": "ROOT-static-F36-normal-correctness-review.v1",
+    "normal": true,
+    "core_original": {
+      "bytes": 6173,
+      "sha256": "d10b8694cfb96c2613c2583bc22351cce78a585aa1f61dd014752acba8e5d71c",
+      "git_blob": "76a39ffd78be92601b9a48af7c375d30133046e4"
+    },
+    "core_postimage": {
+      "bytes": 6194,
+      "sha256": "d09ad5db138ffde2cfcf5b8490370a73c1999353216d0b7d3550cf90bd013793",
+      "git_blob": "4ac8c43df4ce462f649b429b93201f317b80f71e"
+    },
+    "cli_original": {
+      "bytes": 2497,
+      "sha256": "3399259b3b5c0e7db3ad32555bef4fc64286de2d2e5d41e30bfc5eff14f3120a",
+      "git_blob": "0fd880b8e0f5e6f1a891c5131e32a77643a0d129"
+    },
+    "cli_postimage": {
+      "bytes": 2550,
+      "sha256": "87635ac79dbbd5351cf843ad5827aa4bd48443d2b94e6d90ba54621823d3364b",
+      "git_blob": "1c8bb3b4185e6f6036f313fcbfb64c0724906670"
+    },
+    "originals_fully_read": true,
+    "postimages_equal_exact_two_small_replacements": true,
+    "root_AGENTS_full_read_323lines": true,
+    "production_applied": false,
+    "tests_run": false,
+    "behavior": "Reject nonfinite aggregate probability mass through Normalization; report empty tape record via existing Result path.",
+    "build_gate_pending": true
+  },
+  "actual_job": "1a296d5285d-d253-23cd",
+  "request_digest": "c9d01a51bf6b6aae94a4c5946f3fb53e353dff2762a4c36c157f1666b33297e0",
+  "normal_terminal": true,
+  "complete_logs": true,
+  "builds": 6,
+  "functional_checks": 110,
+  "serialized_result_checks": 749,
+  "terminal_checks": 753,
+  "checks_difference": "Four publication identity checks occur after RESULT construction and are included in terminal stdout.",
+  "all_thirteen_commands_return_zero": true,
+  "just_fmt": true,
+  "source_scope_exactly_two_paths": true,
+  "source_postimages_read_back": true,
+  "wall_seconds": 18.339322842191905,
+  "children_cpu_seconds": 14.40644,
+  "max_child_rss_bytes": 183971840,
+  "normal_checkpoint_parity": "Initialize and resume under each identical source digest; incompatible source digests remain refused.",
+  "full_workspace_gate": false,
+  "real_training": false,
+  "old_failure_reproduction": false,
+  "native_binaries_retained_at_original_host": true,
+  "refs_updated_by_this_review": false
+}
