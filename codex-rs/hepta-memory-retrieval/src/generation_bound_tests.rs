@@ -1089,3 +1089,6 @@ fn generation_union_order_preserves_full_input_error_priority() {
         Err(RecallErrorV1::CandidateLimitExceeded)
     );
 }
+
+#[path = "generation_bound_channel_order_tests.rs"]
+mod channel_order_tests;

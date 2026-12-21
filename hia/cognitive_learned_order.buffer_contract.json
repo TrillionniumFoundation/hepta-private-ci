@@ -137,8 +137,8 @@
     },
     {
       "path": "hia/tests/test_cognitive_learned_order_abi.py",
-      "bytes": 14736,
-      "sha256": "afd16134896edc170829da9782ce2838b02238a3d89303b3c96dd45359d2bfe1"
+      "bytes": 14896,
+      "sha256": "1b534d3ad262eabb74e574da831918fd324c2ee34cee1839698798838335701e"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
@@ -147,13 +147,13 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
-      "bytes": 47860,
-      "sha256": "a30bccf78b6cbddc5bfc5fcf402e106152f936332e5aeeb4e734a78393346408"
+      "bytes": 48753,
+      "sha256": "38ae784e80e81301f5d4bf922f9a23f7e5b068de54409f8141aa2d6c41474d98"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
-      "bytes": 38649,
-      "sha256": "b820915bb4c7c21ecc19f26104eb65aba301dc1cf3043aac5ff386091a088bae"
+      "bytes": 38727,
+      "sha256": "84ee0030fa67d113f48934be1134c02e119c4052828904254f1abf185b3da3c8"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_order_native.rs",
@@ -187,8 +187,8 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "bytes": 160862,
-      "sha256": "a6446b2a921efbc8522428a2b0b6e5eb19b21ca5e13caa3d6eb78361599763df"
+      "bytes": 161904,
+      "sha256": "ba4186654c4cc9b69afc8f6c3b85c5f8154947f27b6f6191c2ba6cc04d2fe5a7"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
@@ -304,6 +304,16 @@
       "path": "codex-rs/hepta-memory-retrieval/src/engram_path_order_tests.rs",
       "bytes": 12369,
       "sha256": "1ca287c7fdf678d25f7134476b826e559720f093306cff837b0685fe1ae2bf1b"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_channel_order.rs",
+      "bytes": 3699,
+      "sha256": "f6b71a7b625520572a55e5bd883b0eb8797d6131baa98948c8ecfd76b04edee1"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_channel_order_tests.rs",
+      "bytes": 23855,
+      "sha256": "dc24fd6d0a4f26c0de35daa438a1fdc3bb86dcd5e7cd6fc97619069faea3ee62"
     }
   ],
   "validation": {
@@ -318,7 +328,7 @@
     "result_limit_unchanged": 16,
     "score_domain": "Exact weighted_score.raw() in [0, 2^32], after the existing checked multiplication, checked addition and clamp; no score transformation in this adapter.",
     "tie_rank": "Input position from BTreeMap<(StableId, Revision), UnionBuilder>::into_values(); UnionBuilder::finish preserves both identity fields. This is the complete original StableId Ord followed by Revision Ord.",
-    "error_order": "Only the final entries.sort_by is selected by feature. All preceding validation, record_digest calls, policy/channel filtering, omission accounting and checked arithmetic retain their original positions. Complete reply rejection precedes every swap and returns RecallErrorV1::Arithmetic.",
+    "error_order": "The final entries.sort_by is selected by feature after all original validation, record_digest calls, policy/channel filtering, omission accounting and checked arithmetic. Those steps retain their positions; the earlier stable channel-candidate ordering is separately described in channel_candidate_consumer. Complete final-entry reply rejection precedes every swap and returns RecallErrorV1::Arithmetic.",
     "production_route": "Memory execute_owner_observation -> recall_generated_with_engram -> recall_with_engram -> build_candidate_union",
     "compatibility_scope": "Public migration-only retrieve/retrieve_v2 APIs are unchanged and are not counted as migrated.",
     "semantic_reference": {
@@ -507,6 +517,35 @@
     "ordinary_host_tests": "Real final computation, local payload carrier and shared host codec with explicit independent original-comparator replies; complete receipt/packet comparisons and independently assembled signed path objects for 0/1/64 and >64 pre-partition inputs, full 128-byte IDs, edge 32767, three-cycle and late refusal atomicity. Injected replies are protocol fixtures, not HIA/native execution. The retained reference shares unrelated validation/arithmetic and is not claimed wholly independent.",
     "current_owner_qualification": "NOT_RUN",
     "current_native_qualification": "NOT_RUN",
+    "historical_pass_transferred": false
+  },
+  "channel_candidate_consumer": {
+    "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+    "function": "build_candidate_union",
+    "actual_body": "build_candidate_union_with_channel_order",
+    "adapter": "codex-rs/hepta-memory-retrieval/src/generation_bound_channel_order.rs",
+    "candidate_limit": 512,
+    "channel_domain": "The unchanged RetrievalChannelV1 Ord and channel_code both map the eight variants to 0..7.",
+    "rank_domain": "The complete original positive u32 channel_rank, 1..u32::MAX; no narrower rank assumption.",
+    "identity_rank": "The already validated records BTreeMap<(StableId, Revision), Digest32> supplies dense 0..511 ranks in complete ID and Revision order; lookups are logarithmic and no ID is shortened or hashed for ordering.",
+    "exact_key": "((7-channel_code)*2^32 + (u32::MAX-channel_rank))*512 + (511-identity_rank)",
+    "key_bound": "All arithmetic is checked after widening to u64; 0 <= key <= 2^44-1 fits positive i64 exactly. HIA descending keys reproduce channel/rank/full-identity ascending order.",
+    "stable_ties": "Equal complete keys retain the original candidate ordinal. This is the exact stability of the former candidates.sort_by, including different payloads with the same sort key.",
+    "atomicity": "Only key/ordinal carrier rows are passed through the existing typed owner. Return framing, complete permutation, unchanged keys and descending score/stable tie order are accepted before any swap of the original full candidate payloads.",
+    "error_order": "Cue and policy validation, whole-cut candidate count, every candidate.validate and exact record-revision consistency check precede ordering. ChannelNotEnabled, DuplicateChannelCandidate, cutoff and omitted accounting, zero-weight filtering, weighted arithmetic, final union ordering and digest validation follow at their original positions. A native or protocol refusal is Arithmetic at this sort position without fallback.",
+    "default_feature": "The original stable candidates.sort_by body is retained in the default production callback; the existing wide scalar helpers and all other callers are unchanged.",
+    "production_route": "Memory execute_owner_observation -> recall_generated_with_engram -> recall_with_engram -> build_candidate_union. Assignment revalidation separately reaches build_candidate_union_from_generated -> build_candidate_union; ordinary recall also calls the same public function.",
+    "semantic_reference": {
+      "revision": "12d8af9d54bd2b403d58358265df1da306b0b7ef",
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+      "bytes": 47860,
+      "sha256": "a30bccf78b6cbddc5bfc5fcf402e106152f936332e5aeeb4e734a78393346408",
+      "git_blob": "043c0f9f51c11d004bad0da3c0d84e3ef0f40aa3",
+      "comparator": "channel ascending, channel_rank ascending, complete record_id ascending, Revision ascending; stable original input order for full ties"
+    },
+    "ordinary_host_tests": "Four tests preserve the full original union and recall functions with private-name-only changes, exercise the real codec using original-comparator reply fixtures, and check all-channel/full-u32/full-ID/Revision/stability bounds, complete payload atomicity, and errors before and after the actual sort callback. They do not establish native execution.",
+    "current_native_qualification": "NOT_RUN",
+    "current_owner_qualification": "NOT_RUN",
     "historical_pass_transferred": false
   }
 }

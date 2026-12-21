@@ -34,6 +34,10 @@ use codex_hepta_types::StableId;
 use crate::engram::EngramRecallReceiptV1;
 
 #[cfg(any(feature = "hia-native", test))]
+#[path = "generation_bound_channel_order.rs"]
+mod channel_order;
+
+#[cfg(any(feature = "hia-native", test))]
 #[path = "generation_bound_order_native.rs"]
 mod order_native;
 
@@ -801,6 +805,34 @@ pub fn build_candidate_union(
     policy: &RetrievalPolicyV1,
     candidates: Vec<RetrievalChannelCandidateV1>,
 ) -> Result<CandidateUnionV1, RecallErrorV1> {
+    #[cfg(feature = "hia-native")]
+    {
+        build_candidate_union_with_channel_order(cue, policy, candidates, channel_order::order)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        build_candidate_union_with_channel_order(cue, policy, candidates, |candidates, _| {
+            candidates.sort_by(|left, right| {
+                left.channel
+                    .cmp(&right.channel)
+                    .then_with(|| left.channel_rank.cmp(&right.channel_rank))
+                    .then_with(|| left.record.record_id.cmp(&right.record.record_id))
+                    .then_with(|| left.record.revision.cmp(&right.record.revision))
+            });
+            Ok(())
+        })
+    }
+}
+
+fn build_candidate_union_with_channel_order(
+    cue: &MemoryCueV1,
+    policy: &RetrievalPolicyV1,
+    candidates: Vec<RetrievalChannelCandidateV1>,
+    order_channels: impl FnOnce(
+        &mut [RetrievalChannelCandidateV1],
+        &BTreeMap<(StableId, Revision), Digest32>,
+    ) -> Result<(), RecallErrorV1>,
+) -> Result<CandidateUnionV1, RecallErrorV1> {
     cue.validate()?;
     policy.validate()?;
     if candidates.len() > MAX_GENERATION_BOUND_CANDIDATES {
@@ -839,13 +871,7 @@ pub fn build_candidate_union(
     let mut union = BTreeMap::<(StableId, Revision), UnionBuilder>::new();
 
     let mut candidates = candidates;
-    candidates.sort_by(|left, right| {
-        left.channel
-            .cmp(&right.channel)
-            .then_with(|| left.channel_rank.cmp(&right.channel_rank))
-            .then_with(|| left.record.record_id.cmp(&right.record.record_id))
-            .then_with(|| left.record.revision.cmp(&right.record.revision))
-    });
+    order_channels(&mut candidates, &records)?;
 
     for candidate in candidates {
         let Some(policy_row) = policy_rows.get(&candidate.channel) else {
