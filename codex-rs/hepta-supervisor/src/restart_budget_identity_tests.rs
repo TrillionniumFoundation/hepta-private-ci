@@ -31,6 +31,7 @@ fn pending_window_rollover_preserves_original_attempt_and_bytes() {
     for now in [1_100, 1_101, 10_000] {
         let replay = claim(dir.path(), now).expect("same pending claim");
         assert_eq!(replay.attempt, 1);
+        assert_eq!(replay.window_started_unix_ms, 1_000);
         assert_eq!(replay.backoff, Duration::ZERO);
         assert_eq!(std::fs::read(&path).expect("unchanged"), original);
     }
@@ -45,6 +46,7 @@ fn recovery_uses_remaining_eligibility_without_restarting_backoff() {
             .expect("read")
             .expect("pending");
         assert_eq!(recovered.attempt, 1);
+        assert_eq!(recovered.window_started_unix_ms, 1_000);
         assert_eq!(recovered.backoff, Duration::from_millis(remaining));
     }
 }

@@ -102,11 +102,20 @@ impl<D: ProcessDriver> Supervisor<D> {
             // Capture this durable claim before the invocation. An acquired
             // child must stay tied to this attempt even if later ACK I/O fails.
             let record = self.record(agent_id)?;
-            let claim = crate::restart_journal::read_main_restart_budget(record.layout.run_root())?
-                .ok_or_else(|| {
-                    SupervisorError::Invalid("pending restart has no canonical claim".to_owned())
-                })?;
-            if !claim.pending || claim.attempts != slot.restart_attempt {
+            let budget = crate::restart_budget::recover_restart_budget(
+                record.layout.run_root(),
+                self.config.restart_max_attempts,
+            )
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
+            .ok_or_else(|| {
+                SupervisorError::Invalid("pending restart has no canonical claim".to_owned())
+            })?;
+            let claim = budget.pending.ok_or_else(|| {
+                SupervisorError::Invalid(
+                    "pending restart differs from its canonical claim".to_owned(),
+                )
+            })?;
+            if claim.attempt != slot.restart_attempt {
                 return Err(SupervisorError::Invalid(
                     "pending restart differs from its canonical claim".to_owned(),
                 ));
@@ -123,7 +132,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                             release_id: runtime.release_id.clone(),
                             identity: runtime.identity.clone(),
                         },
-                        attempt: claim.attempts,
+                        attempt: claim.attempt,
                         window_started_unix_ms: claim.window_started_unix_ms,
                     });
                     self.finish_owned_restart_completion(agent_id, slot)?;
