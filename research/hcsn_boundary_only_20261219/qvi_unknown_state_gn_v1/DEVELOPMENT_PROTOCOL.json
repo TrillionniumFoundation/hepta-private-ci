@@ -1,5 +1,5 @@
 {
-  "schema": "hcsn.unknown-state.paired-saved-development.v1",
+  "schema": "hcsn.unknown-state.paired-saved-development.v2",
   "seed": 6203,
   "levels": [0, 1],
   "noise_standard_deviations": [0, 0.00001],
@@ -34,6 +34,7 @@
   "selection": "Minimum observed-prefix endpoint loss, before any future scoring; no gauge reduction, clipping, oracle initialization or failed-method fallback.",
   "qa": "Both retain three deterministic central-direction checks. BP checks scalar objective gradients; GN checks the complete normalized residual Jacobian. These are different QA contracts and all work is charged.",
   "comparison": "Whole-workflow development comparison on previously observed data. Optimizers, stopping criteria and QA differ; iteration and evaluation caps are not equal computational budgets. No attribution of speed solely to removing reverse mode, no new qualification claim and no gradient-free claim.",
-  "costs": "Same-process paired execution, rotated arm order by seed plus level. Common loading/admission/persistence charged once per arm for stand-alone accounting, once per process for total. Earlier data generation, energy, API costs and interrupted inner work remain separately unknown.",
+  "costs": "Same-process paired execution, rotated arm order by seed plus level. Common loading/admission/persistence and template setup charged once per arm for stand-alone accounting, once per process for total. Setup QVI calls/solves/root iterations are separately counted by a transparent delegate restored before fitting. inclusive_seconds ends before arm summary serialization; standalone_through_arm_report_seconds includes that write. Stdout, final result write, external admission/collection, earlier data generation, energy, API costs and interrupted inner work are outside those arm times. External process wall time is retained separately.",
+  "revision": "Fix verified-payload parsing, preserve completed stage metadata before persistence, include template setup in common time/counts, and disclose arm serialization cost. Prior ac23 v1 records remain immutable and are not reclassified as v2.",
   "execution": "Publish exact new driver, fitter, tests and protocol before running. Verify source bytes and import an isolated persistent snapshot. No experimental RNG is called. Preserve all candidates, failures, prefix data, predictions and counts."
 }
