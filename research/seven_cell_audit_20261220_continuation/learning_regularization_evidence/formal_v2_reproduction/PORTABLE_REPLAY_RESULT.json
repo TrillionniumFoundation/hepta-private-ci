@@ -1,0 +1,145 @@
+{
+  "archive_sha256": "b7c853f4a8113b3ce75627a86d099dd62701bac786165ced8aa1db8bb4bdb774",
+  "automatic_retry": false,
+  "blas_threads_per_process": 1,
+  "calibration_pin": "8c7194b6feed8e43be8dc87670d1c0253b5c62e1ddd4beb4a3034de880d3e040",
+  "child_system_cpu_seconds": 0.383824,
+  "child_user_cpu_seconds": 18.943214,
+  "cost_scope": "source extraction and all phases; excludes initial archive hash and later packaging",
+  "fit_pin": "4cbf8623fc165aa0ca9a4068ec4c106961ff28c171cab5e9a7b3075d67a52640",
+  "fit_processes": 1,
+  "launcher_sha256": "c6d87ee7608de4e6b5d41a27b0c9ea99add6e36ff87d8a634a6e4d9c09c4f8c2",
+  "new_independent_confirmation": false,
+  "numpy": "2.3.5",
+  "parameter_tuning": false,
+  "phases": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/hepta-seven-cell-4f93-portable-reproduction/fresh_run_v1/source_input/research/seven_cell_audit_20261220_continuation/learning_regularization/run.py",
+        "--phase",
+        "initialize",
+        "--root",
+        "/home/qian-qi/hepta-seven-cell-4f93-portable-reproduction/fresh_run_v1/study",
+        "--repo",
+        "/home/qian-qi/hepta-seven-cell-4f93-portable-reproduction/fresh_run_v1/source_input",
+        "--publication",
+        "11ff7131961e1ced5de05c59c79c6e90e90f82e1"
+      ],
+      "exit_code": 0,
+      "phase": "initialize",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d35f8b66e50172b2d9c60ad345d028a35f0fbfb73d2336b5a41b16830ae52339",
+      "wall_ns": 135497076
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/hepta-seven-cell-4f93-portable-reproduction/fresh_run_v1/study/source/research/seven_cell_audit_20261220_continuation/learning_regularization/run.py",
+        "--phase",
+        "fixture",
+        "--root",
+        "/home/qian-qi/hepta-seven-cell-4f93-portable-reproduction/fresh_run_v1/study",
+        "--source-pin",
+        "5ff6bc1445cecec4b6266d2227d07969570c0996390888c00c748d483a3bc331"
+      ],
+      "exit_code": 0,
+      "phase": "fixture",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d3238da7ae8878c31c4cca814363120c04cad6790d5adaeabda1274128ecfd1b",
+      "wall_ns": 859831235
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/hepta-seven-cell-4f93-portable-reproduction/fresh_run_v1/study/source/research/seven_cell_audit_20261220_continuation/learning_regularization/run.py",
+        "--phase",
+        "fit",
+        "--root",
+        "/home/qian-qi/hepta-seven-cell-4f93-portable-reproduction/fresh_run_v1/study",
+        "--source-pin",
+        "5ff6bc1445cecec4b6266d2227d07969570c0996390888c00c748d483a3bc331",
+        "--indices",
+        "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23"
+      ],
+      "exit_code": 0,
+      "phase": "fit",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "bda7ffdc2b780aa24fee48897bb4ada9e63addf2b9853f509f9add01a506785f",
+      "wall_ns": 20689353570
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/hepta-seven-cell-4f93-portable-reproduction/fresh_run_v1/study/source/research/seven_cell_audit_20261220_continuation/learning_regularization/run.py",
+        "--phase",
+        "seal-fit",
+        "--root",
+        "/home/qian-qi/hepta-seven-cell-4f93-portable-reproduction/fresh_run_v1/study",
+        "--source-pin",
+        "5ff6bc1445cecec4b6266d2227d07969570c0996390888c00c748d483a3bc331"
+      ],
+      "exit_code": 0,
+      "phase": "seal-fit",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "646c43e1345af0d77c63692a9292a4d7ec2fb7ae9b64576d239096e0c01f3f65",
+      "wall_ns": 434475281
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/hepta-seven-cell-4f93-portable-reproduction/fresh_run_v1/study/source/research/seven_cell_audit_20261220_continuation/learning_regularization/run.py",
+        "--phase",
+        "calibrate",
+        "--root",
+        "/home/qian-qi/hepta-seven-cell-4f93-portable-reproduction/fresh_run_v1/study",
+        "--source-pin",
+        "5ff6bc1445cecec4b6266d2227d07969570c0996390888c00c748d483a3bc331",
+        "--fit-pin",
+        "4cbf8623fc165aa0ca9a4068ec4c106961ff28c171cab5e9a7b3075d67a52640"
+      ],
+      "exit_code": 0,
+      "phase": "calibrate",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e4fd5ddc0d6d279970ea4a2bbc07efea1dd84369851240f77ea3a302b631da3a",
+      "wall_ns": 1644736712
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/hepta-seven-cell-4f93-portable-reproduction/fresh_run_v1/study/source/research/seven_cell_audit_20261220_continuation/learning_regularization/run.py",
+        "--phase",
+        "confirm",
+        "--root",
+        "/home/qian-qi/hepta-seven-cell-4f93-portable-reproduction/fresh_run_v1/study",
+        "--source-pin",
+        "5ff6bc1445cecec4b6266d2227d07969570c0996390888c00c748d483a3bc331",
+        "--fit-pin",
+        "4cbf8623fc165aa0ca9a4068ec4c106961ff28c171cab5e9a7b3075d67a52640",
+        "--calibration-pin",
+        "8c7194b6feed8e43be8dc87670d1c0253b5c62e1ddd4beb4a3034de880d3e040"
+      ],
+      "exit_code": 0,
+      "phase": "confirm",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "464e716b589ff32b22a097cbccf7443e4a10b630ce8b311f74ca9d7357380f04",
+      "wall_ns": 2578581435
+    }
+  ],
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "protocol_pin": "fefd58050329868c3e3154d1f875317bb2a03e06e3de56f457b6dc316bcbad34",
+  "purpose": "portable_launcher_functional_verification",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "result_pin": "f8e5c3917514d18af94f1392807444387c179e7503d974310f028dbd5f8c9a33",
+  "schema": "hepta.formal-v2.portable-replay.v1",
+  "source_files": 141,
+  "source_pin": "5ff6bc1445cecec4b6266d2227d07969570c0996390888c00c748d483a3bc331",
+  "status": "completed",
+  "wall_ns": 26368143697
+}
