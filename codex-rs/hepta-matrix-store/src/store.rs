@@ -1421,6 +1421,7 @@ impl MatrixDurableStore {
         {
             let mut payload = existing.payload;
             payload.extend_from_slice(&draft.payload);
+            validate_payload(&payload)?;
             let payload_sha256 = Sha256Digest::for_bytes(&payload);
             sqlx::query(
                 "UPDATE outbox_messages
@@ -1736,6 +1737,20 @@ impl MatrixDurableStore {
                      state = 'in_flight' AND lease_until_ms <= ?
                     )
                    )
+               AND NOT EXISTS (
+                   SELECT 1 FROM outbox_txns AS current_txn
+                   JOIN outbox_txns AS root_txn
+                     ON root_txn.logical_outbox_id = current_txn.logical_outbox_id
+                    AND root_txn.revision = (
+                        SELECT MIN(root_candidate.revision) FROM outbox_txns AS root_candidate
+                        WHERE root_candidate.logical_outbox_id = current_txn.logical_outbox_id
+                    )
+                   JOIN outbox_messages AS root_message
+                     ON root_message.outbox_id = root_txn.outbox_id
+                   WHERE current_txn.txn_id = outbox.stable_txn_id
+                     AND current_txn.revision != root_txn.revision
+                     AND root_message.state IN ('pending', 'in_flight', 'retry_scheduled')
+               )
              ORDER BY next_attempt_at_ms, outbox_id LIMIT ?",
         )
         .bind(to_i64(now_ms)?)
@@ -1745,6 +1760,10 @@ impl MatrixDurableStore {
         .await
         .map_err(unavailable)?;
         let mut claimed = Vec::with_capacity(rows.len());
+        // Exclude proven waiting replacements before the bounded candidate
+        // page, so a leased/retrying root cannot starve unrelated streams.
+        // Keep the dependency check here: missing or corrupt lineage must
+        // still fail closed rather than being hidden by the SQL filter.
         for row in rows {
             let mut record = outbox_from_row(&row)?;
             match logical_stream_dependency_tx(&mut transaction, &record.stable_txn_id).await? {
