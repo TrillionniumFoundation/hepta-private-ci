@@ -1,0 +1,108 @@
+{
+  "status": "STATIC_AST_SCHEMA_PASS",
+  "data_generated": false,
+  "fits": 0,
+  "scientific_modules_executed": false,
+  "checks": [
+    "all9Python sources AST",
+    "no producer imports/RNG/solve in verification",
+    "protocol exact candidate IDs and primary comparison",
+    "disjoint new seeds",
+    "admission before mkdir/RNG",
+    "encoded byte arithmetic",
+    "no NPZ/data files"
+  ],
+  "source_files": {
+    "gate.py": {
+      "lines": 201,
+      "functions": [
+        "checked_observation",
+        "checked_float_parameters",
+        "checked_integer_parameters",
+        "checked_head",
+        "fit_affine",
+        "scores_float_ordered",
+        "scores_q24",
+        "margin_certificate",
+        "predict",
+        "head_report"
+      ]
+    },
+    "materialize_traces.py": {
+      "lines": 42,
+      "functions": [
+        "digest",
+        "main"
+      ]
+    },
+    "memory.py": {
+      "lines": 100,
+      "functions": [
+        "_checked",
+        "new_pair",
+        "update_pair",
+        "trace_pair",
+        "trace_history2"
+      ]
+    },
+    "metrics.py": {
+      "lines": 139,
+      "functions": [
+        "nullable_ratio",
+        "prefix_metrics",
+        "primary_summary"
+      ]
+    },
+    "observations.py": {
+      "lines": 52,
+      "functions": [
+        "_rng",
+        "measured_q24",
+        "training_data",
+        "confirmation_data"
+      ]
+    },
+    "run_study.py": {
+      "lines": 274,
+      "functions": [
+        "sha",
+        "dump",
+        "csv_write",
+        "preserve_encoding_failure",
+        "timed",
+        "rss_bytes",
+        "arrays_snapshot",
+        "admit",
+        "main"
+      ]
+    },
+    "verify_math.py": {
+      "lines": 115,
+      "functions": [
+        "require",
+        "sha",
+        "close",
+        "load_npz",
+        "check_head",
+        "ideal_coefficients",
+        "verify_scores",
+        "from_event_indices",
+        "verify_memory"
+      ]
+    },
+    "verify_metrics.py": {
+      "lines": 112,
+      "functions": [
+        "recompute_row"
+      ]
+    },
+    "verify_saved.py": {
+      "lines": 175,
+      "functions": [
+        "readjson",
+        "main",
+        "finish"
+      ]
+    }
+  }
+}
