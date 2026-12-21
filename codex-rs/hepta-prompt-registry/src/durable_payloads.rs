@@ -6,7 +6,7 @@
 //! This reduces payload write amplification, not metadata or hot-memory growth.
 
 use std::collections::BTreeMap;
-use std::fs::File;
+use super::platform::Directory;
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
@@ -76,7 +76,7 @@ impl PayloadState {
     }
 
     pub fn hydrate(
-        directory: &File,
+        directory: &Directory,
         mut stored: StoredV3,
         maximum_records: usize,
     ) -> Result<(Self, StoredV2), DurableRegistryError> {
@@ -142,7 +142,7 @@ impl PayloadState {
     /// Only called after full V2 semantic/configuration validation succeeded.
     /// The selected manifest already proves the prefix; shortening that prefix
     /// is never recovery. No committed record or revoked payload is collected.
-    pub fn discard_unselected_tail(&self, directory: &File) -> Result<(), DurableRegistryError> {
+    pub fn discard_unselected_tail(&self, directory: &Directory) -> Result<(), DurableRegistryError> {
         let file = open_private(directory, FILE_NAME, Access::Create)?;
         let length = file.metadata().map_err(map_precommit_io)?.len();
         if length < self.committed_end {
@@ -205,7 +205,7 @@ impl PayloadState {
         &self,
         successor: &Self,
         registry: &PromptRegistry,
-        directory: &File,
+        directory: &Directory,
     ) -> Result<(), DurableRegistryError> {
         if self.initialized && successor.committed_end == self.committed_end {
             let mut file = open_private(directory, FILE_NAME, Access::Read)?;
@@ -224,7 +224,7 @@ impl PayloadState {
         } else {
             // Only legacy V1/V2 or first initialization selects this case.
             // Any old extent file is unreferenced by that selected snapshot.
-            file.set_len(0).map_err(map_precommit_io)?;
+            file.set_len(/*size*/ 0).map_err(map_precommit_io)?;
             file.write_all(MAGIC).map_err(map_precommit_io)?;
         }
         file.set_len(self.committed_end).map_err(map_precommit_io)?;
@@ -246,12 +246,12 @@ impl PayloadState {
             file.write_all(payload).map_err(map_precommit_io)?;
         }
         file.sync_all().map_err(map_precommit_io)?;
-        directory.sync_all().map_err(map_precommit_io)?;
+        super::platform::sync_directory(directory)?;
         Ok(())
     }
 }
 
-fn require_header(file: &mut File) -> Result<(), DurableRegistryError> {
+fn require_header(file: &mut (impl Read + Seek)) -> Result<(), DurableRegistryError> {
     file.seek(SeekFrom::Start(0)).map_err(map_precommit_io)?;
     let mut magic = [0; MAGIC.len()];
     file.read_exact(&mut magic)

@@ -57,6 +57,10 @@ mod payloads;
 #[path = "durable_windows.rs"]
 mod windows;
 
+#[path = "durable_store_platform.rs"]
+mod platform;
+use platform::Directory;
+
 const STORE_SCHEMA: u32 = 2;
 const MAX_STATE_BYTES: u64 = 32 * 1024 * 1024;
 const LEGACY_CONTEXT_PROFILE_DOMAIN: &[u8] = b"hepta.prompt-registry.legacy-context-profile.v1";
@@ -1241,8 +1245,8 @@ enum StoredAny {
 }
 
 struct Store {
-    root: File,
-    _lock: File,
+    root: Directory,
+    _lock: Option<File>,
     payloads: payloads::PayloadState,
     #[cfg(test)]
     fail_directory_sync_after_rename_once: Cell<bool>,
@@ -1254,7 +1258,9 @@ impl Drop for Store {
     fn drop(&mut self) {
         // A concurrent fork may retain this file description until exec.
         // The lock belongs to this owner, not to the inherited descriptor.
-        let _ = self._lock.unlock();
+        if let Some(lock) = &self._lock {
+            let _ = lock.unlock();
+        }
     }
 }
 
@@ -1263,14 +1269,17 @@ impl Store {
         directory: &Path,
         maximum_records: usize,
     ) -> Result<(Self, Option<StoredAny>), DurableRegistryError> {
-        let root = prepare_directory(directory)?;
-        let initialized = entry_exists(&root, "registry.lock")?;
-        let lock = open_private(&root, "registry.lock", Access::Create)?;
-        lock.try_lock()
-            .map_err(|_| DurableRegistryError::StateLocked)?;
+        Self::open_locked(platform::lock_directory(directory)?, maximum_records)
+    }
+
+    fn open_locked(
+        opened: platform::LockedDirectory,
+        maximum_records: usize,
+    ) -> Result<(Self, Option<StoredAny>), DurableRegistryError> {
+        let initialized = opened.initialized;
         let mut store = Self {
-            root,
-            _lock: lock,
+            root: opened.root,
+            _lock: opened.lock,
             payloads: payloads::PayloadState::default(),
             #[cfg(test)]
             fail_directory_sync_after_rename_once: Cell::new(false),
@@ -1335,11 +1344,11 @@ impl Store {
         }
         self.payloads.stage(&successor, registry, &self.root)?;
         let mut file = open_private(&self.root, "registry.next", Access::Create)?;
-        file.set_len(0).map_err(map_precommit_io)?;
+        file.set_len(/*size*/ 0).map_err(map_precommit_io)?;
         file.write_all(&bytes)
             .and_then(|()| file.sync_all())
             .map_err(map_precommit_io)?;
-        replace_state(&self.root)?;
+        replace_state(&self.root, &file)?;
         // After rename succeeds the durable outcome is unknown if directory
         // fsync fails. The caller must poison this writer and reopen/reconcile;
         // treating this as an ordinary pre-commit failure could overwrite a
@@ -1348,8 +1357,7 @@ impl Store {
         if self.fail_directory_sync_after_rename_once.replace(false) {
             return Err(DurableRegistryError::IndeterminateDurability);
         }
-        self.root
-            .sync_all()
+        platform::sync_directory(&self.root)
             .map_err(|_| DurableRegistryError::IndeterminateDurability)?;
         self.payloads = successor;
         Ok(())
@@ -1438,12 +1446,12 @@ fn prepare_directory(_root: &Path) -> Result<File, DurableRegistryError> {
 }
 
 #[cfg(windows)]
-fn open_private(
-    directory: &File,
+fn open_private<'owner>(
+    directory: &'owner Directory,
     name: &str,
     access: Access,
-) -> Result<File, DurableRegistryError> {
-    windows::open_private(directory, name, access)
+) -> Result<platform::StoreFile<'owner>, DurableRegistryError> {
+    platform::open_private(directory, name, access)
 }
 
 #[cfg(all(not(unix), not(windows)))]
@@ -1465,8 +1473,8 @@ fn entry_exists(directory: &File, name: &str) -> Result<bool, DurableRegistryErr
 }
 
 #[cfg(windows)]
-fn entry_exists(directory: &File, name: &str) -> Result<bool, DurableRegistryError> {
-    windows::entry_exists(directory, name)
+fn entry_exists(directory: &Directory, name: &str) -> Result<bool, DurableRegistryError> {
+    platform::entry_exists(directory, name)
 }
 
 #[cfg(all(not(unix), not(windows)))]
@@ -1475,18 +1483,21 @@ fn entry_exists(_directory: &File, _name: &str) -> Result<bool, DurableRegistryE
 }
 
 #[cfg(unix)]
-fn replace_state(directory: &File) -> Result<(), DurableRegistryError> {
+fn replace_state(directory: &File, _stage: &File) -> Result<(), DurableRegistryError> {
     rustix::fs::renameat(directory, "registry.next", directory, "registry.json")
         .map_err(|_| DurableRegistryError::Unavailable)
 }
 
 #[cfg(windows)]
-fn replace_state(directory: &File) -> Result<(), DurableRegistryError> {
-    windows::replace_state(directory)
+fn replace_state(
+    directory: &Directory,
+    stage: &platform::StoreFile<'_>,
+) -> Result<(), DurableRegistryError> {
+    platform::replace_state(directory, stage)
 }
 
 #[cfg(all(not(unix), not(windows)))]
-fn replace_state(_directory: &File) -> Result<(), DurableRegistryError> {
+fn replace_state(_directory: &File, _stage: &File) -> Result<(), DurableRegistryError> {
     Err(DurableRegistryError::UnsafeStateDirectory)
 }
 
