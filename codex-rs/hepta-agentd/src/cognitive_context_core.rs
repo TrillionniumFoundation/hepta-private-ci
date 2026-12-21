@@ -749,7 +749,7 @@ fn read_selected_items(
     .map_err(map_read_ids_error)
 }
 
-fn map_read_ids_error(error: ReadIdsError) -> CognitiveContextError {
+pub(super) fn map_read_ids_error(error: ReadIdsError) -> CognitiveContextError {
     let message = error.to_string();
     match error {
         ReadIdsError::Read(error) => {

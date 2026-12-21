@@ -38,8 +38,13 @@ use crate::PinnedCognitiveRanker;
 #[path = "cognitive_context_clock.rs"]
 mod clock;
 
+#[path = "cognitive_context_candidates.rs"]
+mod candidates;
 #[path = "cognitive_context_core.rs"]
 mod core;
+pub(crate) use candidates::CandidateReadBoundary;
+pub(crate) use candidates::CandidateReadError;
+pub(crate) use candidates::read_objective_candidates;
 #[cfg(feature = "hia-native")]
 #[path = "cognitive_context_lease_native.rs"]
 mod lease_native;
