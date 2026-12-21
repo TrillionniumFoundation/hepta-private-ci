@@ -1,0 +1,31 @@
+[
+  {
+    "id": "F46-01",
+    "status": "confirmed static ordinary resource lifecycle gap; not executed",
+    "path": "codex-rs/app-server/src/external_agent_migration/session_importer.rs",
+    "git_blob": "85bb8f2baf4e67a310e3b0b5e20d8cf7246c8735",
+    "lines": [
+      554,
+      610
+    ],
+    "evidence": "Successful direct create installs writer; append Err alone discards. Later metadata/persist/shutdown Err returns do not settle writer ownership. LocalThreadStore retains recorder+WriterLockGuard in Arc map and shutdown may Err before remove.",
+    "relation_to_F44": "Separate direct ThreadStore consumer bypasses LiveThread/Core Session F44 postimages",
+    "boundary": "Only post-successful-create points; no guarantee for cancellation inside create/backend internals/runtime termination. Durable data must be preserved.",
+    "remediation_status": "minimal source-only design in FUNCTIONAL_FOLLOWUPS_ZH.md; no patch applied",
+    "reproduction": false
+  },
+  {
+    "id": "F46-02",
+    "status": "confirmed static normal POSIX path rendering mismatch; no application reproduction",
+    "path": "codex-rs/core/src/turn_diff_tracker.rs",
+    "git_blob": "06a2cd022e9c71daad1e3d3973ac2fb538255a0f",
+    "lines": [
+      323,
+      325
+    ],
+    "evidence": "PathUri native convention distinguishes POSIX literal backslash from Windows separator (relative_path_from 350–389; containment 714–724). Tracker unconditionally replaces all backslashes in displayed paths with slash.",
+    "scope": "Content OID/contents unchanged; defect is rendered path identity. No claim about arbitrary patch execution or exploit.",
+    "remediation_status": "convention-aware Git display plus ordinary quoting/roundtrip design; no production change",
+    "reproduction": false
+  }
+]

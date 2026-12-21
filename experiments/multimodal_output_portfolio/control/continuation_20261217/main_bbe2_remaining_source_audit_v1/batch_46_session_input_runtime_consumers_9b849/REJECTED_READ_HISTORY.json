@@ -1,0 +1,132 @@
+{
+  "schema": "B46_actual_rejection_and_replacements_v1",
+  "whole_file_rejected": [
+    {
+      "planned_id": "b46r059",
+      "path": "codex-rs/core/src/session/rollout_reconstruction_tests.rs",
+      "git_blob": "1d4866129226bd1ca8d23aa7ec0777bf1b893136",
+      "start_line": 221,
+      "end_line": 440,
+      "range_bytes": 7426,
+      "range_sha256": "1c14ab4745743656227911dca274a7685e8dfb8c66f4a1dfc96d0f137474f94f",
+      "id": "b46r059",
+      "evidence_origin": "normal_visible_full_source_display_B46",
+      "complete_display_pending": false,
+      "display_complete": false,
+      "read_credit": 0,
+      "display_rejected": true,
+      "rejection_reason": "Actual functions.exec response: Output exceeded the available model context and was truncated; source text not visible, zero credit.",
+      "replacement_ids": [
+        "b46r188"
+      ]
+    },
+    {
+      "planned_id": "b46r060",
+      "path": "codex-rs/core/src/session/rollout_reconstruction_tests.rs",
+      "git_blob": "1d4866129226bd1ca8d23aa7ec0777bf1b893136",
+      "start_line": 441,
+      "end_line": 660,
+      "range_bytes": 8552,
+      "range_sha256": "580566e6fae9179cfbcd66366352ceb9714a3c27cbea5c342281a860b76279fb",
+      "id": "b46r060",
+      "evidence_origin": "normal_visible_full_source_display_B46",
+      "complete_display_pending": false,
+      "display_complete": false,
+      "read_credit": 0,
+      "display_rejected": true,
+      "rejection_reason": "Actual functions.exec response: Output exceeded the available model context and was truncated; source text not visible, zero credit.",
+      "replacement_ids": [
+        "b46r189"
+      ]
+    }
+  ],
+  "whole_file_zero_credit": 2,
+  "whole_file_exact_replacements": [
+    "b46r188",
+    "b46r189"
+  ],
+  "context_rejected": [
+    {
+      "context_id": "B46_pathuri_7",
+      "path": "codex-rs/utils/path-uri/src/lib.rs",
+      "source_git": "a4731dfcc7a0ca9f0d93cb018df862039460b306",
+      "start_line": 90,
+      "end_line": 131,
+      "bytes": 1629,
+      "sha256": "905b1624cec9cbcf52438a9c790236c8b0aa69997b2b0bd00efc2441e9fd5d45",
+      "git_blob": "8d84492d9e28db26f21f4c861e4da0e2b68512e5",
+      "source_credit": "Partial context only; no whole-file semantic credit",
+      "display_complete_pending": false,
+      "content": "        };\n        self.0.host_str().hash(state);\n        path.len().hash(state);\n        for byte in path.as_ref() {\n            byte.to_ascii_lowercase().hash(state);\n        }\n    }\n}\n\nimpl PathUri {\n    /// Parses and validates a `file:` URI.\n    pub fn parse(uri: &str) -> Result<Self, PathUriParseError> {\n        Url::parse(uri)?.try_into()\n    }\n\n    /// Converts an absolute path on the current host to a `file:` URI.\n    ///\n    /// Paths without a valid URI representation are replaced by\n    /// `file:///%00/bad/path/<base64>`, where `<base64>` is the URL-safe, unpadded\n    /// encoding of the original path (Unix bytes or Windows UTF-16LE). This\n    /// includes paths containing nulls, paths whose URI spelling would imply a\n    /// different convention, and, on Windows, unsupported prefix\n    /// kinds such as device and generic verbatim namespaces, non-Unicode path\n    /// or UNC components, and UNC server names that are not valid URL hosts.\n    /// The encoded null reserves a URI namespace that cannot collide with a\n    /// real path on Unix or Windows.\n    pub fn from_abs_path(path: &AbsolutePathBuf) -> Self {\n        if let Ok(url) = Url::from_file_path(path.as_path())\n            && let Ok(uri) = Self::try_from(url)\n            && uri.0.host_str() != Some(\"\")\n            && uri.infer_path_convention() == Some(PathConvention::native())\n        {\n            return uri;\n        }\n\n        #[cfg(unix)]\n        let path_bytes = {\n            use std::os::unix::ffi::OsStrExt;\n            path.as_path().as_os_str().as_bytes().to_vec()\n        };\n        #[cfg(windows)]\n        let path_bytes = {\n",
+      "display_complete": false,
+      "additional_path_credit": 0,
+      "display_rejected": true,
+      "rejection_reason": "Response explicitly reported truncated output because unrelated DD25 metadata expanded; conservative zero context credit, original bytes retained.",
+      "replacement_ids": [
+        "B46_pathuri_7_replacement_v2"
+      ]
+    },
+    {
+      "context_id": "B46_pathuri_8",
+      "path": "codex-rs/utils/path-uri/src/lib.rs",
+      "source_git": "a4731dfcc7a0ca9f0d93cb018df862039460b306",
+      "start_line": 167,
+      "end_line": 199,
+      "bytes": 1251,
+      "sha256": "64ac99db21c9e3a837a4a4d777c802c0ac6c445fd9c0fcd8d8243adbfed07889",
+      "git_blob": "c52f16d1785dc44f80f3423d1a7b7a40b9e3a725",
+      "source_credit": "Partial context only; no whole-file semantic credit",
+      "display_complete_pending": false,
+      "content": "        uri\n    }\n\n    /// Converts a path on the current host to a `file:` URI.\n    ///\n    /// Relative paths are reported as invalid input. Absolute paths without a\n    /// valid URI representation use the fallback documented on\n    /// [`Self::from_abs_path`].\n    pub fn from_host_native_path(path: impl AsRef<Path>) -> io::Result<Self> {\n        let path = AbsolutePathBuf::from_absolute_path_checked(path)\n            .map_err(|err| io::Error::new(io::ErrorKind::InvalidInput, err))?;\n        Ok(Self::from_abs_path(&path))\n    }\n\n    /// Returns the percent-encoded URI path.\n    ///\n    /// The URL authority is not included. For example,\n    /// `file://server/share/file.rs` has the path `/share/file.rs`.\n    pub fn encoded_path(&self) -> &str {\n        self.0.path()\n    }\n\n    fn windows_identity_path_bytes(&self) -> Option<Cow<'_, [u8]>> {\n        if self.infer_path_convention() != Some(PathConvention::Windows)\n            || self.opaque_fallback_bytes().is_some()\n            || self.0.path_segments()?.any(|segment| {\n                urlencoding::decode_binary(segment.as_bytes())\n                    .iter()\n                    .any(|byte| matches!(byte, b'/' | b'\\\\'))\n            })\n        {\n            return None;\n        }\n",
+      "display_complete": false,
+      "additional_path_credit": 0,
+      "display_rejected": true,
+      "rejection_reason": "Response explicitly reported truncated output because unrelated DD25 metadata expanded; conservative zero context credit, original bytes retained.",
+      "replacement_ids": [
+        "B46_pathuri_8_replacement_v2"
+      ]
+    },
+    {
+      "context_id": "B46_pathuri_9",
+      "path": "codex-rs/utils/path-uri/src/lib.rs",
+      "source_git": "a4731dfcc7a0ca9f0d93cb018df862039460b306",
+      "start_line": 235,
+      "end_line": 281,
+      "bytes": 1880,
+      "sha256": "ab6acb5458c650034fa6d0cc197968e328a9ff5ba9ab9bb25b1044e9c7afd743",
+      "git_blob": "20633b93a4d3a956501c3c8d7f921e06825a1df3",
+      "source_credit": "Partial context only; no whole-file semantic credit",
+      "display_complete_pending": false,
+      "content": "            .path_segments()\n            .and_then(|mut segments| segments.find(|segment| !segment.is_empty()))\n            .is_some_and(is_windows_drive_uri_segment);\n        if has_windows_drive {\n            Some(PathConvention::Windows)\n        } else {\n            Some(PathConvention::Posix)\n        }\n    }\n\n    /// Renders this URI using the native path syntax inferred from its shape.\n    ///\n    /// This is independent of the current host: a Windows URI renders with\n    /// Windows separators on every host. If the convention cannot be inferred\n    /// or the URI cannot be represented using that convention, the canonical\n    /// URI string is returned instead.\n    pub fn inferred_native_path_string(&self) -> String {\n        self.infer_path_convention()\n            .and_then(|convention| LegacyAppPathString::from_path_uri(self, convention).ok())\n            .map(LegacyAppPathString::into_string)\n            .unwrap_or_else(|| self.to_string())\n    }\n\n    /// Returns the decoded final URI path segment, or `None` for the URI root\n    /// or an opaque fallback URI created by [`Self::from_abs_path`].\n    ///\n    /// If the segment contains non-UTF-8 encoded bytes, its percent-encoded\n    /// spelling is returned instead.\n    pub fn basename(&self) -> Option<String> {\n        if decode_bad_path_uri(&self.0).is_some() {\n            return None;\n        }\n\n        self.0\n            .path_segments()?\n            .rfind(|segment| !segment.is_empty())\n            .map(decode_uri_path)\n    }\n\n    /// Renders this URI as a path-flavored string using its inferred convention.\n    pub fn to_path_buf(&self) -> PathBuf {\n        PathBuf::from(self.inferred_native_path_string())\n    }\n\n    /// Returns the lexical parent without crossing the inferred native path root.\n    ///\n    /// POSIX `/`, Windows drive roots, Windows UNC share roots, and opaque fallback\n",
+      "display_complete": false,
+      "additional_path_credit": 0,
+      "display_rejected": true,
+      "rejection_reason": "Response explicitly reported truncated output because unrelated DD25 metadata expanded; conservative zero context credit, original bytes retained.",
+      "replacement_ids": [
+        "B46_pathuri_9_replacement_v2"
+      ]
+    },
+    {
+      "context_id": "B46_pathuri_10",
+      "path": "codex-rs/utils/path-uri/src/lib.rs",
+      "source_git": "a4731dfcc7a0ca9f0d93cb018df862039460b306",
+      "start_line": 349,
+      "end_line": 408,
+      "bytes": 2911,
+      "sha256": "fab0b1806b85453c53761a42bb5a4039654d583544029bc062c63d98b783c354",
+      "git_blob": "12d539ce941d5cf6e133f6e4928299acca58bace",
+      "source_credit": "Partial context only; no whole-file semantic credit",
+      "display_complete_pending": false,
+      "content": "\n    /// Returns the decoded relative path from `base` to this URI.\n    ///\n    /// The result uses the separators of the inferred path convention,\n    /// independently of the current host. Both URIs must use the same inferred\n    /// path convention and authority, and this URI must be equal to or below\n    /// `base` under that convention's case sensitivity. Percent-encoded native\n    /// path separators fail closed.\n    /// Opaque fallback URIs created by [`Self::from_abs_path`] are only relative\n    /// to themselves.\n    pub fn relative_path_from(&self, base: &Self) -> Option<String> {\n        if self == base {\n            return Some(String::new());\n        }\n        if decode_bad_path_uri(&self.0).is_some()\n            || decode_bad_path_uri(&base.0).is_some()\n            || self.0.host_str() != base.0.host_str()\n            || self.infer_path_convention() != base.infer_path_convention()\n        {\n            return None;\n        }\n\n        let convention = self.infer_path_convention()?;\n        let path_segments = containment_path_segments(&self.0, convention)?;\n        let base_segments = containment_path_segments(&base.0, convention)?;\n        if !native_path_segments_start_with(&path_segments, &base_segments, convention) {\n            return None;\n        }\n        let relative_segments = &path_segments[base_segments.len()..];\n        let separator = match convention {\n            PathConvention::Posix => \"/\",\n            PathConvention::Windows => \"\\\\\",\n        };\n        Some(\n            relative_segments\n                .iter()\n                .map(|segment| decode_uri_path(segment))\n                .collect::<Vec<_>>()\n                .join(separator),\n        )\n    }\n\n    /// Lexically resolves native absolute or relative path text against this URI.\n    ///\n    /// Path text is interpreted using the POSIX or Windows convention inferred\n    /// from the base URI. An absolute path replaces the base URI's path, while a\n    /// relative path is appended lexically. Windows root-relative paths retain\n    /// the base drive or UNC share. Same-drive relative paths are appended to\n    /// the base, while other-drive relative paths are rejected because their\n    /// current directory belongs to the executor.\n    /// Empty and `.` segments are ignored, while `..` removes one segment\n    /// without escaping the POSIX root, Windows drive, or UNC share. Literal\n    /// `%`, `?`, and `#` characters are percent-encoded as filename text. Paths\n    /// containing a null character are rejected because they cannot be safely\n    /// converted to native paths.\n    /// Opaque fallback URIs created by [`Self::from_abs_path`] reject non-empty\n    /// joins. Home-directory expansion also requires executor-native context\n    /// and is intentionally not performed.\n    pub fn join(&self, path: &str) -> Result<Self, PathUriParseError> {\n        if path.contains('\\0') {\n",
+      "display_complete": false,
+      "additional_path_credit": 0,
+      "display_rejected": true,
+      "rejection_reason": "Response explicitly reported truncated output because unrelated DD25 metadata expanded; conservative zero context credit, original bytes retained.",
+      "replacement_ids": [
+        "B46_pathuri_10_replacement_v2",
+        "B46_pathuri_10_replacement_tail_v2"
+      ]
+    }
+  ],
+  "context_scope": "Context-only rejection is separate from 187 full-source segments; no extra source coverage. Full original349–408 restored by349–389 plus390–408."
+}
