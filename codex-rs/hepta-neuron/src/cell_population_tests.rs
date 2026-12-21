@@ -1,4 +1,6 @@
 use super::*;
+#[path = "cell_population_staged_tests.rs"]
+mod staged;
 use crate::cell_test_support::*;
 use crate::*;
 use codex_hepta_infer_core::NeuronFeatureObservationV1;
