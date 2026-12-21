@@ -1,3 +1,5 @@
+load(":bazel_native_artifacts.bzl", "hia_native_artifacts")
+
 filegroup(
     name = "build_inputs",
     srcs = glob(["*.hepta"]) + [
@@ -61,6 +63,9 @@ filegroup(
 )
 
 exports_files([
+    "bazel_native_artifacts.bzl",
+    "bazel_native_action.py",
+    "bazel_hepta_repository.bzl",
     "toolchain.json",
     "cargo_native_archive.rs",
     "cargo_native_elf_naming.rs",
@@ -283,4 +288,38 @@ filegroup(
         "tests/fixtures/intuition_distribution/original_output_distribution.rs.txt",
     ],
     visibility = ["//codex-rs/hepta-intuition:__pkg__"],
+)
+
+# Full source plus real Git metadata. This is not a compiled/native artifact.
+filegroup(
+    name = "native_producer_checkout",
+    srcs = ["@hepta_pinned_source//:checkout"],
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
+# No default implementation is registered: a build must explicitly provide
+# fixed Python/Git/GNU tools and all their runtime inputs for this toolchain.
+toolchain_type(
+    name = "native_producer_toolchain_type",
+    visibility = ["//visibility:public"],
+)
+
+hia_native_artifacts(
+    name = "native_artifacts_gnu",
+    driver = ":build.py",
+    hepta_checkout = ":native_producer_checkout",
+    sources = ":build_inputs",
+    toolchain_lock = ":toolchain.json",
+    exec_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
+    target_compatible_with = [
+        "@llvm//constraints/libc:gnu.2.28",
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
 )

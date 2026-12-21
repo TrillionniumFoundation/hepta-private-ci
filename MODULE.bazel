@@ -735,3 +735,12 @@ rbe_platform_repository = use_repo_rule("//:rbe.bzl", "rbe_platform_repository")
 rbe_platform_repository(
     name = "rbe_platform",
 )
+
+# Explicit source input for a future Linux x86-64 GNU HIA producer. The data
+# target is manual and no existing product/release target depends on it.
+# Unlike standard git_repository, this keeps the real checkout's .git files.
+hia_hepta_repository = use_repo_rule("//hia:bazel_hepta_repository.bzl", "hia_hepta_repository")
+hia_hepta_repository(
+    name = "hepta_pinned_source",
+    toolchain_lock = "//hia:toolchain.json",
+)
