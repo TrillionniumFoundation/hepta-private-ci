@@ -1,0 +1,87 @@
+--- /workspace/scratch/601614ff46a5/neuron_q147_joint_robust_lp_preparation_v1/run_once.py
++++ /workspace/scratch/601614ff46a5/neuron_q147_exact_obstruction_source_v1/run_once.py
+@@ -1,7 +1,7 @@
+-"""Bounded one-child supervisor for one fixed Q147 LP and stored exact posterior."""
++"""Bounded one-child supervisor for one exact saved-row obstruction diagnostic."""
+ import hashlib,json,os,resource,signal,stat,subprocess,sys,time,traceback,zipfile
+ from pathlib import Path
+-KEY="wsp601614-six-root-Q147-joint-robust-lp-20261221-v1"
++KEY="wsp601614-q147-joint-exact-opposed-rows-20261221-v1"
+ MIB=1048576
+ def need(ok,why):
+     if not ok:raise ValueError(why)
+@@ -56,8 +56,8 @@
+ def interrupt(signum,frame):raise TimeoutError("parent resource signal "+str(signum))
+ def child_limits():
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+-    resource.setrlimit(resource.RLIMIT_CPU,(45,46))
+-    resource.setrlimit(resource.RLIMIT_AS,(1024*MIB,1024*MIB))
++    resource.setrlimit(resource.RLIMIT_CPU,(15,16))
++    resource.setrlimit(resource.RLIMIT_AS,(512*MIB,512*MIB))
+     resource.setrlimit(resource.RLIMIT_FSIZE,(MIB,MIB))
+     resource.setrlimit(resource.RLIMIT_NOFILE,(64,64))
+     os.sched_setaffinity(0,{0})
+@@ -72,7 +72,7 @@
+              "owned unique output file")
+         need(st.st_size<=MIB,"one-MiB scientific/stream file cap")
+         raw=p.read_bytes();need(len(raw)==st.st_size,"stable output extent")
+-        total+=len(raw);need(total<=66*MIB and len(result)<2050,"raw prefix envelope")
++        total+=len(raw);need(total<=34*MIB and len(result)<2050,"raw prefix envelope")
+         result.append({"relative_path":str(p.relative_to(root)),**pin(raw)})
+     return result,total
+ def qualify_scientific_files(work,result,retained):
+@@ -112,20 +112,20 @@
+     envelope_path=Path(sys.argv[1]);env_raw=envelope_path.read_bytes()
+     need(len(env_raw)<=MIB and pin(env_raw)["sha256"]==sys.argv[2],"frozen envelope")
+     env=json.loads(env_raw)
+-    need(env["scientific_key"]==KEY and env["schema"]=="six-root-Q147-joint-robust-lp-local-envelope-v1",
++    need(env["scientific_key"]==KEY and env["schema"]=="Q147-exact-opposed-local-envelope-v1",
+          "fixed scientific problem and supervisor schema")
+     need(sys.version_info[:3]==(3,12,16) and sys.byteorder=="little","fixed Python")
+-    need(env["limits"]=={'parent_cpu_soft': 8, 'parent_cpu_hard_after_spawn': 10, 'parent_cpu_hard_until_spawn': 49, 'parent_wall_seconds': 90, 'parent_AS_soft_until_spawn': 536870912, 'parent_AS_hard_until_spawn': 1073741824, 'parent_AS_after_spawn': 536870912, 'child_cpu_soft': 45, 'child_cpu_hard': 46, 'child_wall_seconds': 60, 'child_AS_bytes': 1073741824, 'child_FSIZE_bytes': 1048576, 'child_NOFILE': 64, 'worker_alarm_seconds': 58, 'cooperative_cpu_seconds': 42, 'raw_work_bytes': 69206016, 'archive_bytes': 83886080, 'minimum_free_bytes': 201326592, 'affinity': [0], 'nice': 15},"literal independent resource envelope")
++    need(env["limits"]=={'parent_cpu_soft': 8, 'parent_cpu_hard_after_spawn': 10, 'parent_cpu_hard_until_spawn': 19, 'parent_wall_seconds': 40, 'parent_AS_soft_until_spawn': 536870912, 'parent_AS_hard_until_spawn': 536870912, 'parent_AS_after_spawn': 536870912, 'child_cpu_soft': 15, 'child_cpu_hard': 16, 'child_wall_seconds': 25, 'child_AS_bytes': 536870912, 'child_FSIZE_bytes': 1048576, 'child_NOFILE': 64, 'worker_alarm_seconds': 23, 'cooperative_cpu_seconds': 12, 'raw_work_bytes': 35651584, 'archive_bytes': 83886080, 'minimum_free_bytes': 201326592, 'affinity': [0], 'nice': 15},"literal independent resource envelope")
+     need(0 in os.sched_getaffinity(0),"required available CPU0")
+     start_wall,start_cpu=time.monotonic_ns(),time.process_time_ns()
+     start_usage=usage(resource.getrusage(resource.RUSAGE_SELF))
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+-    resource.setrlimit(resource.RLIMIT_CPU,(8,49))
+-    resource.setrlimit(resource.RLIMIT_AS,(512*MIB,1024*MIB))
++    resource.setrlimit(resource.RLIMIT_CPU,(8,19))
++    resource.setrlimit(resource.RLIMIT_AS,(512*MIB,512*MIB))
+     resource.setrlimit(resource.RLIMIT_FSIZE,(80*MIB,80*MIB))
+     resource.setrlimit(resource.RLIMIT_NOFILE,(96,96))
+     signal.signal(signal.SIGALRM,interrupt);signal.signal(signal.SIGXCPU,interrupt)
+-    signal.alarm(90)
++    signal.alarm(40)
+     root=Path(env["execution_root"]);claim=Path(env["claim_path"])
+     need(root.is_absolute() and root.parent.resolve()==root.parent and not root.exists(),
+          "new exact execution root")
+@@ -140,7 +140,7 @@
+     launch_attempts=0;timeout=False;unknown=False;result=None;ending=False;archive=None;manifest_qualified=False
+     claim_payload={"scientific_key":KEY,"envelope_sha256":sys.argv[2],
+         "claim_semantics":"one launch maximum; failed or unknown claim is never reused",
+-        "new_independent_Q147_LP_and_stored_posterior":True,"automatic_retry":False,
++        "new_exact_saved_row_diagnostic_without_LP":True,"automatic_retry":False,
+         "source_only_until_this_claim":True}
+     create(claim,encoded(claim_payload),MIB)
+     directory_fd=os.open(claim.parent,os.O_RDONLY|os.O_DIRECTORY)
+@@ -207,7 +207,7 @@
+             if pid:
+                 returncode=os.waitstatus_to_exitcode(status)
+                 proc.returncode=returncode;waited=usage(rusage);break
+-            if time.monotonic_ns()-started>=60000000000:
++            if time.monotonic_ns()-started>=25000000000:
+                 timeout=True
+                 os.killpg(proc.pid,signal.SIGKILL)
+                 pid,status,rusage=os.wait4(proc.pid,0)
+@@ -250,8 +250,8 @@
+                        "message":str(exc)[:4000]})
+     scientifically_complete=(returncode==0 and not timeout and not unknown
+         and manifest_qualified and ending and not errors)
+-    receipt={"schema":"six-root-Q147-joint-robust-lp-local-process-v1","scientific_key":KEY,
+-        "new_independent_Q147_LP_and_stored_posterior":True,"archive_profile_is_not_cloud_attestation":True,
++    receipt={"schema":"Q147-exact-opposed-local-process-v1","scientific_key":KEY,
++        "new_exact_saved_row_diagnostic_without_LP":True,"archive_profile_is_not_cloud_attestation":True,
+         "physical_venue":"current-session normal local executor",
+         "provider_attestation":False,"child_launch_attempts":launch_attempts,
+         "child_pid":None if proc is None else proc.pid,"child_returncode":returncode,

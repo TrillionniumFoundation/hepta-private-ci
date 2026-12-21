@@ -1,0 +1,9 @@
+--- root_reviewed/opposed_rows.py
++++ final/opposed_rows.py
+@@ -153,5 +153,5 @@
+     return {"first_supports":first,"conflict_counts":conflict_counts,"groups":len(group_order),
+             "rows":N,"same_direction_and_opposite_proportional_coverage_qualified":True,
+             "no_support_does_not_prove_feasible":True,"E_or_D_only_does_not_prove_O_feasible":True,
+-            "selected_support_order":"(smallest original row, largest original row, constant-before-pair)",
++            "selected_support_order":"among constant and strongest-bound group supports: (smallest original row, largest original row, constant-before-pair)",
+             "normalized_bit_scope":"stored inputs/outputs and explicit comparison products; not all Fraction internal temporaries"}
