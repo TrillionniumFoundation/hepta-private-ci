@@ -1,0 +1,57 @@
+cargo test --offline --locked -p codex-hepta-temporal-durable-research training_tests -- --nocapture
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> candidate/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+18 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+16 ~ pretty_assertions.workspace = true
+17 + [lints]
+   |
+warning: `codex-hepta-head-candidate-research` (manifest) generated 1 warning
+   Compiling codex-hepta-temporal-durable-research v0.0.0 (/home/qian-qi/hepta-seven-cell-4f93-a4b-durable/temporal)
+warning: fields `config` and `head_request` are never read
+  --> temporal/../admission/source_fixture.rs:52:9
+   |
+49 | pub struct Fixture {
+   |            ------- fields in this struct
+...
+52 |     pub config: LearningArtifactOwnerServiceConfigV1,
+   |         ^^^^^^
+53 |     pub head_request: LearningArtifactPublishRequestV1,
+   |         ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `reopen` and `request` are never used
+   --> temporal/../admission/source_fixture.rs:255:12
+    |
+ 62 | impl Fixture {
+    | ------------ methods in this implementation
+...
+255 |     pub fn reopen(&mut self) {
+    |            ^^^^^^
+...
+268 |     pub fn request(
+    |            ^^^^^^^
+
+warning: struct `Identity` is never constructed
+   --> temporal/../admission/source_fixture.rs:417:8
+    |
+417 | struct Identity;
+    |        ^^^^^^^^
+
+warning: function `forward` is never used
+   --> temporal/../admission/source_fixture.rs:433:8
+    |
+433 | pub fn forward(head: &CellHeadV1) -> CellHeadOutputV1 {
+    |        ^^^^^^^
+
+warning: `codex-hepta-temporal-durable-research` (lib test) generated 4 warnings
+    Finished `test` profile [unoptimized] target(s) in 0.79s
+     Running unittests lib.rs (target/debug/build/codex-hepta-temporal-durable-research/d7c56499b66f67b0/out/codex_hepta_temporal_durable_research-d7c56499b66f67b0)

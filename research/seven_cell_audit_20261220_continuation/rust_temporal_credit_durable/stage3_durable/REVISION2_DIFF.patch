@@ -1,0 +1,22 @@
+--- a/training_wire.rs
++++ b/training_wire.rs
+@@ -7,7 +7,7 @@
+ use crate::request_wire::{decode, encode, id};
+ 
+ pub(crate) fn owners_bytes(o: &TemporalCreditOwnerBindingV1) -> Result<Vec<u8>, E> {
+-    let b = o.budget;
++    let b = &o.budget;
+     if o.scope_digest.is_zero() || !(1..=1_048_576).contains(&b.maximum_dataset_bytes)
+         || !(1..=64).contains(&b.maximum_steps) || !(1..=10_000_000).contains(&b.maximum_elapsed_micros)
+         || !(1..=1_048_576).contains(&b.maximum_working_bytes)
+--- a/training_fixture.rs
++++ b/training_fixture.rs
+@@ -38,7 +38,7 @@
+             maximum_elapsed_micros:10_000_000,maximum_working_bytes:1_048_576};
+         let mut loaded = fixture.load();
+         let material = FrozenScalarCreditMaterialV1::from_current(fixture.owners(), &mut loaded,
+-            fixture.operation(), id(&format!("controlled.typed.{name}")), budget, NOW).unwrap();
++            fixture.operation(), id(&format!("controlled.typed.{name}")), budget.clone(), NOW).unwrap();
+         let owners = TemporalCreditOwnerBindingV1 {training_owner_id:id("controlled.training.owner"),
+             attempt_id:material.request().proposal_id.clone(),source_owner_id:id("controlled.rows.owner"),
+             source_authorization_id:id("controlled.rows.permission"),

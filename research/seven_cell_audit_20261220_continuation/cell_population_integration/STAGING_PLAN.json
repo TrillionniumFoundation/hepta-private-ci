@@ -1,0 +1,55 @@
+{
+  "base_commit": "af7cf38b8856bb5f28ee0daab0b6cc4aa3efe225",
+  "main_origin": "dd25ea192c1be82044066706d38d894f74865ee6",
+  "base_lib_blob": "f0b6fcbee69546217b5d992f47588fdd366eded2",
+  "isolated_candidate_lib_blob": "6dcd1abc7568f7e8bc105cc894198df40d72bb6a",
+  "lib_insertions_blob": "fbe1d80b861e64e2b029e74868d96c7ecd21e928",
+  "stage1": {
+    "partial_product_tree": "043957111aa2829a71814912d6573c193477186c",
+    "added_lines": 613,
+    "core_blob": "c2cbf00fb7d6ff5fb0e9af64d1962ff7c3b85691",
+    "tests_blob": "9e440194aee9b812809a2c13eb874b24f00deb2d",
+    "lib_insertions": [
+      {
+        "after": "mod cell_owner;\n",
+        "insert": "mod cell_population;\n"
+      },
+      {
+        "after": "pub use cell_owner::CellPartitionOwnerV1;\n",
+        "insert": "pub use cell_population::CellPopulationRunV1;\n"
+      }
+    ],
+    "qualification": "Intermediate stage not separately tested; final candidate qualification is separate."
+  },
+  "stage2": {
+    "partial_product_tree": "da0aaf8882f97cd32ee17a19f7cfa027da0b53f1",
+    "added_lines": 357,
+    "final_files": [
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+        "sha": "a1a10837c47ce5a7dcd9bbeffdcd35d5faeb8de6",
+        "lines": 193
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+        "sha": "3a53ca07c61e3218626b5b0460f9d0cc8def4d85",
+        "lines": 216
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_population_tests.rs",
+        "sha": "3362baee5a0c4e9ac743993146cc38d229654c61",
+        "lines": 427
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_population_staged_tests.rs",
+        "sha": "bfe0f0f8c5c8265c62e58f80213db97eaa32d00d",
+        "lines": 128
+      }
+    ],
+    "lib_replace": {
+      "before": "pub use cell_population::CellPopulationRunV1;\n",
+      "after": "pub use cell_population::CellDeferredPreparationV1;\npub use cell_population::CellDispatchTimingV1;\npub use cell_population::CellPendingDispatchV1;\npub use cell_population::CellPopulationRunV1;\npub use cell_population::CellPreparedDispatchV1;\n"
+    }
+  },
+  "integration": "Root merges lib.rs with concurrent A4 exports; do not apply isolated full lib.rs over a different parent. No refs changed by child."
+}

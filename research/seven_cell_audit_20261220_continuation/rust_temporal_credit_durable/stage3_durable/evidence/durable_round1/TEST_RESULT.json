@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.a4b.scoped-test.v1",
+  "label": "durable_round1",
+  "command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-temporal-durable-research",
+    "training_tests",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/home/qian-qi/hepta-seven-cell-4f93-a4b-durable",
+  "exit_code": 101,
+  "wall_seconds": 10.647527033928782,
+  "child_user_seconds": 12.967338,
+  "child_system_seconds": 1.7652649999999999,
+  "child_max_rss_kib": 451212,
+  "source_manifest_sha256": "dd6205b15e6ebe996e9301e458d0875d0fb817f62a9d02f2f6bcd493d92b3203",
+  "source_changes": [],
+  "legacy_fixture_files": {
+    "admission.json": {
+      "bytes": 8768,
+      "sha256": "dc8fdbb81e50a49c7ff2ae9900da9785286851e43e9972c8b86bfa7deb73325b"
+    },
+    "admitted/training": {
+      "bytes": 8844,
+      "sha256": "b7cad08c56ac73a1d4eeb272d698455595d25d655022bcc35e69fa69d9c2e468"
+    },
+    "admitted/training-witness": {
+      "bytes": 224,
+      "sha256": "69b27aa5b314a35fc0289dc5df7fb67bb3f2103ffef093f81d0123824bfa24a0"
+    },
+    "artifact.json": {
+      "bytes": 538,
+      "sha256": "b750ba64798d6ad3dcbc6627fbadff29c3c6254b7cef7b9c77b17f308f02082d"
+    },
+    "completed/training": {
+      "bytes": 10302,
+      "sha256": "9e544384085e90378a0a8b0e906a8ee2fef9a5c1544f951d9ea4267079d7b0f6"
+    },
+    "completed/training-witness": {
+      "bytes": 336,
+      "sha256": "ebb50105fb9f28a7f90110d798594cb281fde29ecd0ca096ef2e75eb671bcd39"
+    },
+    "completion.json": {
+      "bytes": 1422,
+      "sha256": "67b931477cc94b5bb4f992e889320fe8e0df0f44b409636c4572f6b29eaccb69"
+    },
+    "request.json": {
+      "bytes": 1237,
+      "sha256": "2c851d73fcb4646b084b4426c837ed766132d8f99d91c30dd8c96be89576972b"
+    }
+  },
+  "tests_rerun_after_fmt": false,
+  "retained_files": 0,
+  "retained_manifest_sha256": "c4e2571256537a315ba43810a1a08f83c3b8fe789da4d1bb61a6c8028350b62c"
+}

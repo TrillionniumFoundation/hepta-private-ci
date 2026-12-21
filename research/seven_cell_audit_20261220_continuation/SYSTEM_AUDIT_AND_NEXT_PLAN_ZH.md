@@ -117,7 +117,7 @@ B 的候选应包括简单线性时间模型、GRU、对角或 2×2 状态空间
 
 限制主要出现在具体计算和状态绑定：CellDefinitionV1.native 仍使用 SparseConfig，CellOwnerSnapshotV1.checkpoint 仍为 Option<SparseCheckpoint>。进一步定向核查表明，prepare、encoder 状态视图、decide 的 sparse_tick、校准、proposal、完整 owner snapshot CAS、journal 解码/重算以及 witnessed 导出都含具体 Sparse 类型。六个核心文件在固定 main 与研究分支逐 blob 相同；换一个定义标签不足以支持另一种可恢复私有状态。
 
-main 的 cell_role.rs 已有 CellCapabilityProfileV1 和 CellDefinitionV2 描述／身份合同，真实 CellPopulationRunV1 也已串起 enter→infer→decide→commit 与恢复；这些文件和模块在本次固定研究版本中尚不存在。不能把 main 的消费者写成研究执行器已有能力。V2 描述的 validate 也未负责实际 kernel 分派或持久 owner 构造。下一步应选择性接入已有 runner，再让描述绑定到真实实现；保留 V1 facade、旧日志及旧请求解释，同时新增被 runner 实际调用的版本化入口。
+main 的 cell_role.rs 已有 CellCapabilityProfileV1 和 CellDefinitionV2 描述／身份合同，真实 CellPopulationRunV1 也已串起 enter→infer→decide→commit 与恢复；这些文件和模块在本次固定研究起点中尚不存在。本轮已选择性接入 main 原字节的四个 runner 文件，并在保留 A4 导出的 lib 中注册。[runner 集成证据](cell_population_integration/README_ZH.md)记录原仓 Rust 1.96、原 just/nextest 和三 crate 缩减环境中的9项定向测试，以及包含这9项的456通过、2跳过包回归。原配置不适配缩减成员的失败前缀和显式投影均保留。此阶段没有接入 cell_role.rs/V2 实际 kernel 分派，尚不等于第二私有内核或完整 learner→采用→新run生产链；最终A4组合资格另行记录。
 
 完整来源与依赖见 [KERNEL_STATE_WIRING_AUDIT_ZH.md](KERNEL_STATE_WIRING_AUDIT_ZH.md)。现成 PopulationSparseV2 的同宽范围是验证第二种 owned state 的较小切片；若要求实际连续时间 HIA，则应接已资格的二维 backward-Euler，同时实现 Q24 状态与时钟原子保存、原生调用 readback、Q24/Q12 转换及精确时间网格。两者验收目标不同，前者通过不能替后者销项。需要补充的执行合同如下：
 
@@ -277,6 +277,16 @@ g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
 
 这两轮各4/4不是8个独立科学样本。该阶段从A3冻结材料后直接调用A2，尚未再次CURRENT复核或接入authority/journal；不能把进程内codec往返算成持久attempt恢复。完整33文件证据保留两组317输入、原结果和最终格式化差异。 [独立Stage2b-1复核](audit_20261220/a4b_completion_independent_review/REVIEW_ZH.md)已核对317项每轮输入、33项交付、312项未改旧来源及666份审阅文件；两条实际错误分别是credit FutureFeedback和head ParameterRange。文字勘误单独留档，未重跑或新增测量。
 
+### 受控 temporal attempt 的真实持久链
+
+[A4b Stage3](rust_temporal_credit_durable/stage3_durable/README_ZH.md)已接通真实工件发布/回读与A3材料冻结、受控source/model用途审核、原Store接纳、一次live permit、再次A3核验、原A2 attempt和completion持久化。冷open和recover不发放新许可；前置拒绝尚无attempt时保存Unknown与原错误，完成ACK不确定时保留并恢复原attempt。
+
+live阶段6项覆盖9个实际案例，总计4次原credit；另外独立进程cold probe读取同9组原journal/witness，未创建learner或authority，404个输入文件前后逐字一致。这个零新增credit是限定probe路径结论，并非额外全局插桩。precheck-current实际停在A3的ManifestTimeWindow检查，不能扩称已执行signed CURRENT/cache过期分支。
+
+全部404原文件、18快照、实际材料/完成记录/候选及45文件交付均已保留。[独立Stage3复核](audit_20261220/a4b_durable_independent_review/REVIEW_ZH.md)核对1,117份读取文件、316项未改旧来源和1,405行增量；没有功能阻断。此前隔离环境为Rust1.100和自定义just→cargo test，全部10个改动文件最终经格式化而未在该阶段重测，final manifest明确记录此事实。原仓Rust1.96、原锁及实际组合测试另作独立资格，不回写历史记录。
+
+受控管理员审核其自己创建的rows/payload和原用途，不能视作真实用户Memory/轨迹权限。跨owner原子采用、生产数据接线、独立评价和下一run采用仍为后续完成判据；本阶段取得的是可恢复学习事实，未新增学习收益或RSI证据。
+
 ### 强线性基线已完成的原生数值资格
 
 现有 HIA product 的 memory_cell_q12_dot 可以设 n=26、h=1，表达 ordinary26 的线性 margin，无须经过 memory clip 或重新实现 dot。本轮采用固定输入范围 R=16、由已封存 beta 决定的权重尺度 W 和原校准 alpha，实际执行全部 6,144 行。域外输入明确 HOLD，不能静默裁剪 Gaussian 特征。
@@ -318,7 +328,8 @@ F(\theta-\eta(g+e))
 | 优先级 | 工作 | 完成判据 |
 |---|---|---|
 | 已完成 | 完整固定协议复现及干净目录重建交付 | 全部源码/模型/预测/输入及独立审阅可回读；原历史字节仍未恢复 |
-| P0 | 把 scalar-credit 接到现有真实数据与工件接纳、训练 owner | 父工件与 bundle 真实匹配，attempt 可恢复，独立评价后由下一 run 消费 |
+| 已完成（受控功能） | A3→typed temporal持久接纳→一次原A2→冷恢复 | 9案例、4原credit、独立cold与404原文件；真实用户权限另行接线 |
+| P0 | 真实数据/轨迹权限、独立评价、发布与下一run采用 | 沿已有消费者采用实际候选，并在真实任务中读取新版本、核对收益和成本 |
 | 已完成（数值） | 强普通线性基线的 HIA 数值资格 | 6,144行实际native、逐行精确误差及符号、完整trace/build；产品owner接入另行验收 |
 | 已完成（有限组件） | HIA共享drive的有界累加和Q12学习更新 | 固定32轮、325科学native调用、完整误差递推、18实际下降及14平台 |
 | P1 | PRED 的完整参数学习、优化器及时间状态版本 | 更多参数/真实任务，重启一致，未来任务损失和旧任务保持 |
@@ -347,6 +358,8 @@ F(\theta-\eta(g+e))
 | A4a原raw兼容 | [README_ZH.md](rust_raw_profile_learner_port/README_ZH.md) |
 | A4b共用数据与typed材料 | [README_ZH.md](rust_temporal_credit_durable/stage1_data_facade/README_ZH.md)、[README_ZH.md](rust_temporal_credit_durable/stage2a_material/README_ZH.md) |
 | A4b原completion与独立复核 | [README_ZH.md](rust_temporal_credit_durable/stage2b_completion/README_ZH.md)、[REVIEW_ZH.md](audit_20261220/a4b_completion_independent_review/REVIEW_ZH.md) |
+| 受控temporal持久链与冷读 | [README_ZH.md](rust_temporal_credit_durable/stage3_durable/README_ZH.md)、[REVIEW_ZH.md](audit_20261220/a4b_durable_independent_review/REVIEW_ZH.md) |
+| 真实多cell runner集成 | [README_ZH.md](cell_population_integration/README_ZH.md) |
 | 实际kernel/state接线 | [KERNEL_STATE_WIRING_AUDIT_ZH.md](KERNEL_STATE_WIRING_AUDIT_ZH.md) |
 | 分化与联合更新推导 | [CELL_DIFFERENTIATION_AND_OPTIMIZER_ZH.md](CELL_DIFFERENTIATION_AND_OPTIMIZER_ZH.md)、[CELL_CREDIT_AND_COMPOSITION_ZH.md](CELL_CREDIT_AND_COMPOSITION_ZH.md) |
 

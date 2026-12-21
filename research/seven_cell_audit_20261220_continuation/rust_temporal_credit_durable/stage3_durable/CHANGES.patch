@@ -1,0 +1,1438 @@
+--- a/temporal/training_types.rs
++++ b/temporal/training_types.rs
+@@ -0,0 +1,116 @@
++use crate::{
++    FrozenScalarCreditMaterialV1, ScalarCreditCompletionV1, TemporalCreditTrainingErrorV1,
++};
++use codex_hepta_neuron::{
++    CellHeadTrainingAuthorizationReadbackV1, CellHeadTrainingErrorV1, CellUpdateBudgetV1,
++};
++use codex_hepta_types::{Digest32, StableId};
++
++/// Original host route and independent source/model owners, not permissions.
++/// Model frontier in this profile is the admitted semantic head digest.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct TemporalCreditOwnerBindingV1 {
++    pub training_owner_id: StableId,
++    pub attempt_id: StableId,
++    pub source_owner_id: StableId,
++    pub source_authorization_id: StableId,
++    pub update_owner_id: StableId,
++    pub update_authorization_id: StableId,
++    pub scope_digest: Digest32,
++    pub budget: CellUpdateBudgetV1,
++}
++
++/// Full inputs borrowed from the original journal, not caller-issued authority.
++pub struct TemporalCreditUseV1<'a> {
++    pub(crate) owners: &'a TemporalCreditOwnerBindingV1,
++    pub(crate) material: &'a FrozenScalarCreditMaterialV1,
++    pub(crate) digest: Digest32,
++}
++impl TemporalCreditUseV1<'_> {
++    pub fn owners(&self) -> &TemporalCreditOwnerBindingV1 {
++        self.owners
++    }
++    pub fn material(&self) -> &FrozenScalarCreditMaterialV1 {
++        self.material
++    }
++    pub fn digest(&self) -> Digest32 {
++        self.digest
++    }
++}
++#[derive(Debug, Eq, PartialEq)]
++pub struct TemporalCreditPreviewV1 {
++    pub(crate) owners: TemporalCreditOwnerBindingV1,
++    pub(crate) material: FrozenScalarCreditMaterialV1,
++    pub(crate) digest: Digest32,
++}
++impl TemporalCreditPreviewV1 {
++    pub fn owners(&self) -> &TemporalCreditOwnerBindingV1 {
++        &self.owners
++    }
++    pub fn material(&self) -> &FrozenScalarCreditMaterialV1 {
++        &self.material
++    }
++    pub fn digest(&self) -> Digest32 {
++        self.digest
++    }
++}
++
++/// Trusted host adapters must inspect complete rows, purpose, model and budget
++/// against their authenticated original owners. Stored receipts never authorize.
++/// Source reads and model updates are different permissions. Prior processing
++/// reads already need host permission; these methods cannot authorize the past.
++/// The model owner rechecks its current policy and invokes consume at most once,
++/// inside that owner's actual authority boundary. No readback-only default exists.
++/// Sequential owners and the later journal append are not a distributed transaction.
++pub trait TemporalCreditAuthorizationOwnerV1 {
++    fn read_source_use(
++        &mut self,
++        usage: &TemporalCreditUseV1<'_>,
++    ) -> Result<CellHeadTrainingAuthorizationReadbackV1, CellHeadTrainingErrorV1>;
++    fn read_model_update(
++        &mut self,
++        usage: &TemporalCreditUseV1<'_>,
++    ) -> Result<CellHeadTrainingAuthorizationReadbackV1, CellHeadTrainingErrorV1>;
++    fn with_model_update<T>(
++        &mut self,
++        usage: &TemporalCreditUseV1<'_>,
++        consume: impl FnOnce(
++            CellHeadTrainingAuthorizationReadbackV1,
++        ) -> Result<T, TemporalCreditTrainingErrorV1>,
++    ) -> Result<T, TemporalCreditTrainingErrorV1>;
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct TemporalCreditAdmissionV1 {
++    pub material: FrozenScalarCreditMaterialV1,
++    pub use_digest: Digest32,
++    pub source_use: CellHeadTrainingAuthorizationReadbackV1,
++    pub model_update: CellHeadTrainingAuthorizationReadbackV1,
++}
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum TemporalCreditStatusV1 {
++    Empty,
++    /// Unknown history is never interpreted as zero credit calls.
++    AdmittedUnknown(Box<TemporalCreditAdmissionV1>),
++    Completed {
++        admission: Box<TemporalCreditAdmissionV1>,
++        completion: Box<ScalarCreditCompletionV1>,
++    },
++}
++/// A failed current run may still have produced original measured facts. These
++/// facts are data and must not be used to repeat the consumed live permit.
++#[derive(Debug)]
++pub struct TemporalCreditRunFailureV1 {
++    pub error: TemporalCreditTrainingErrorV1,
++    pub observed_completion: Option<Box<ScalarCreditCompletionV1>>,
++    /// Entry counts observed only during this run, never inferred from cold history.
++    pub model_consumer_entries: u32,
++    pub source_consumer_entries: u32,
++    pub proposal_entries: u32,
++}
++impl std::fmt::Display for TemporalCreditRunFailureV1 {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        write!(f, "{self:?}")
++    }
++}
++impl std::error::Error for TemporalCreditRunFailureV1 {}
+--- a/temporal/training_wire.rs
++++ b/temporal/training_wire.rs
+@@ -0,0 +1,160 @@
++use crate::request_wire::{decode, encode, id};
++use crate::{
++    FrozenScalarCreditMaterialV1, TemporalCreditAdmissionV1, TemporalCreditOwnerBindingV1,
++};
++use codex_hepta_neuron::{
++    CellHeadTrainingAuthorizationReadbackV1 as Auth, CellHeadTrainingErrorV1 as E,
++};
++use codex_hepta_types::Digest32;
++use serde::{Deserialize, Serialize};
++
++pub(crate) fn owners_bytes(o: &TemporalCreditOwnerBindingV1) -> Result<Vec<u8>, E> {
++    let b = &o.budget;
++    if o.scope_digest.is_zero()
++        || !(1..=1_048_576).contains(&b.maximum_dataset_bytes)
++        || !(1..=64).contains(&b.maximum_steps)
++        || !(1..=10_000_000).contains(&b.maximum_elapsed_micros)
++        || !(1..=1_048_576).contains(&b.maximum_working_bytes)
++    {
++        return Err(E::InvalidInput);
++    }
++    encode(&(
++        "hepta.scalar-credit.owners.v1",
++        [
++            &o.training_owner_id,
++            &o.attempt_id,
++            &o.source_owner_id,
++            &o.source_authorization_id,
++            &o.update_owner_id,
++            &o.update_authorization_id,
++        ]
++        .map(|x| x.as_str()),
++        o.scope_digest.into_array(),
++        [
++            b.maximum_dataset_bytes,
++            b.maximum_steps,
++            b.maximum_elapsed_micros,
++            b.maximum_working_bytes,
++        ],
++    ))
++}
++pub(crate) fn use_digest(
++    o: &TemporalCreditOwnerBindingV1,
++    m: &FrozenScalarCreditMaterialV1,
++) -> Result<Digest32, E> {
++    m.validate()?;
++    if o.attempt_id != m.request.proposal_id
++        || o.scope_digest != m.request.scope.digest()
++        || o.budget != m.request.budget
++    {
++        return Err(E::ContextMismatch);
++    }
++    Ok(Digest32::of_parts(&[
++        b"hepta.scalar-credit.complete-use.v1",
++        &owners_bytes(o)?,
++        &m.to_bytes()?,
++    ]))
++}
++pub(crate) fn validate_auth(
++    o: &TemporalCreditOwnerBindingV1,
++    m: &FrozenScalarCreditMaterialV1,
++    use_digest: Digest32,
++    a: &Auth,
++    source: bool,
++) -> Result<(), E> {
++    let (owner, authorization, frontier) = if source {
++        (
++            &o.source_owner_id,
++            &o.source_authorization_id,
++            m.request.source_frontier,
++        )
++    } else {
++        (
++            &o.update_owner_id,
++            &o.update_authorization_id,
++            m.source.source_head_digest,
++        )
++    };
++    if &a.owner_id != owner
++        || &a.authorization_id != authorization
++        || a.current_frontier != frontier
++        || a.revision == 0
++        || a.authorization_digest.is_zero()
++        || a.use_digest != use_digest
++    {
++        return Err(E::ContextMismatch);
++    }
++    Ok(())
++}
++pub(crate) fn validate_admission(
++    o: &TemporalCreditOwnerBindingV1,
++    a: &TemporalCreditAdmissionV1,
++) -> Result<(), E> {
++    if use_digest(o, &a.material)? != a.use_digest {
++        return Err(E::ContextMismatch);
++    }
++    validate_auth(o, &a.material, a.use_digest, &a.source_use, true)?;
++    validate_auth(o, &a.material, a.use_digest, &a.model_update, false)
++}
++#[derive(Serialize, Deserialize)]
++struct AuthWire(String, String, u64, [[u8; 32]; 3]);
++impl AuthWire {
++    fn from_auth(a: &Auth) -> Self {
++        Self(
++            a.owner_id.to_string(),
++            a.authorization_id.to_string(),
++            a.revision,
++            [a.current_frontier, a.authorization_digest, a.use_digest].map(Digest32::into_array),
++        )
++    }
++    fn into_auth(self) -> Result<Auth, E> {
++        let Self(owner, authorization, revision, hashes) = self;
++        let [current_frontier, authorization_digest, use_digest] = hashes.map(Digest32::from_array);
++        Ok(Auth {
++            owner_id: id(owner)?,
++            authorization_id: id(authorization)?,
++            revision,
++            current_frontier,
++            authorization_digest,
++            use_digest,
++        })
++    }
++}
++#[derive(Serialize, Deserialize)]
++struct AdmissionWire {
++    domain: String,
++    material: Vec<u8>,
++    use_digest: [u8; 32],
++    source_use: AuthWire,
++    model_update: AuthWire,
++}
++pub(crate) fn encode_admission(
++    o: &TemporalCreditOwnerBindingV1,
++    a: &TemporalCreditAdmissionV1,
++) -> Result<Vec<u8>, E> {
++    validate_admission(o, a)?;
++    encode(&AdmissionWire {
++        domain: "hepta.scalar-credit.admission.v1".into(),
++        material: a.material.to_bytes()?,
++        use_digest: a.use_digest.into_array(),
++        source_use: AuthWire::from_auth(&a.source_use),
++        model_update: AuthWire::from_auth(&a.model_update),
++    })
++}
++pub(crate) fn decode_admission(
++    o: &TemporalCreditOwnerBindingV1,
++    bytes: &[u8],
++) -> Result<TemporalCreditAdmissionV1, E> {
++    let w: AdmissionWire = decode(bytes)?;
++    if w.domain != "hepta.scalar-credit.admission.v1" {
++        return Err(E::InvalidInput);
++    }
++    let a = TemporalCreditAdmissionV1 {
++        material: FrozenScalarCreditMaterialV1::from_bytes(&w.material)?,
++        use_digest: Digest32::from_array(w.use_digest),
++        source_use: w.source_use.into_auth()?,
++        model_update: w.model_update.into_auth()?,
++    };
++    validate_admission(o, &a)?;
++    Ok(a)
++}
+--- a/temporal/training_profile.rs
++++ b/temporal/training_profile.rs
+@@ -0,0 +1,39 @@
++use crate::training_wire;
++use crate::{ScalarCreditCompletionV1, TemporalCreditOwnerBindingV1, TemporalCreditStatusV1};
++use codex_hepta_neuron::{CellHeadTrainingErrorV1 as E, CellTrainingDataProfileV1};
++
++pub(crate) struct TemporalProfile;
++impl CellTrainingDataProfileV1 for TemporalProfile {
++    type Owners = TemporalCreditOwnerBindingV1;
++    type Status = TemporalCreditStatusV1;
++    const PROFILE_ID: &'static str = "hepta.cell-head-training.extension.scalar-credit";
++    const SCHEMA_VERSION: u32 = 1;
++    const MAXIMUM_PAYLOAD_BYTES: u32 = 1_048_576;
++    fn owners_bytes(owners: &Self::Owners) -> Result<Vec<u8>, E> {
++        training_wire::owners_bytes(owners)
++    }
++    fn empty() -> Self::Status {
++        TemporalCreditStatusV1::Empty
++    }
++    fn transition(
++        status: &Self::Status,
++        payload: &[u8],
++        owners: &Self::Owners,
++    ) -> Result<Self::Status, E> {
++        match status {
++            TemporalCreditStatusV1::Empty => Ok(TemporalCreditStatusV1::AdmittedUnknown(Box::new(
++                training_wire::decode_admission(owners, payload)?,
++            ))),
++            TemporalCreditStatusV1::AdmittedUnknown(admission) => {
++                training_wire::validate_admission(owners, admission)?;
++                let completion =
++                    ScalarCreditCompletionV1::from_bytes(payload, &admission.material)?;
++                Ok(TemporalCreditStatusV1::Completed {
++                    admission: admission.clone(),
++                    completion: Box::new(completion),
++                })
++            }
++            TemporalCreditStatusV1::Completed { .. } => Err(E::AttemptAlreadyAdmitted),
++        }
++    }
++}
+--- a/temporal/training.rs
++++ b/temporal/training.rs
+@@ -0,0 +1,121 @@
++use crate::training_profile::TemporalProfile;
++use crate::training_wire;
++use crate::*;
++use codex_hepta_neuron::{
++    AnchorWitnessStore, CellHeadTrainingErrorV1 as E, CellTrainingDataJournalV1,
++};
++use codex_hepta_types::Digest32;
++use std::fs::File;
++
++pub struct TemporalCreditJournalV1<W: AnchorWitnessStore> {
++    pub(crate) store: CellTrainingDataJournalV1<TemporalProfile, W>,
++    pub(crate) owners: TemporalCreditOwnerBindingV1,
++    admission_available: bool,
++}
++/// Private, single-use and neither Clone nor serializable. No cold API returns it.
++pub struct TemporalCreditPermitV1<'a, W: AnchorWitnessStore, A: TemporalCreditAuthorizationOwnerV1>
++{
++    pub(crate) journal: &'a mut TemporalCreditJournalV1<W>,
++    pub(crate) authorization: &'a mut A,
++}
++impl<W: AnchorWitnessStore> TemporalCreditJournalV1<W> {
++    pub fn binding_digest(owners: &TemporalCreditOwnerBindingV1) -> Result<Digest32, E> {
++        CellTrainingDataJournalV1::<TemporalProfile, W>::binding_digest(owners)
++    }
++    /// Host must supply its unique original newly created empty file and an
++    /// independently scoped empty witness, after directory durability. These
++    /// metadata checks do not prove a global lease or permit file cloning.
++    pub fn create(file: File, witness: W, owners: TemporalCreditOwnerBindingV1) -> Result<Self, E> {
++        let metadata = file.metadata().map_err(|_| E::OwnerUnavailable)?;
++        if !metadata.is_file() || metadata.len() != 0 {
++            return Err(E::AttemptAlreadyAdmitted);
++        }
++        if witness
++            .current()
++            .map_err(|_| E::OwnerUnavailable)?
++            .is_some()
++        {
++            return Err(E::AttemptAlreadyAdmitted);
++        }
++        let mut journal = Self::open(file, witness, owners)?;
++        if journal.store.readback()? != &TemporalCreditStatusV1::Empty {
++            return Err(E::AttemptAlreadyAdmitted);
++        }
++        journal.admission_available = true;
++        Ok(journal)
++    }
++    /// Cold data-only open, including an Empty file. Never enables admission.
++    pub fn open(file: File, witness: W, owners: TemporalCreditOwnerBindingV1) -> Result<Self, E> {
++        Ok(Self {
++            store: CellTrainingDataJournalV1::open(file, witness, owners.clone())?,
++            owners,
++            admission_available: false,
++        })
++    }
++    pub fn readback(&mut self) -> Result<TemporalCreditStatusV1, E> {
++        Ok(self.store.readback()?.clone())
++    }
++    pub fn recover(&mut self) -> Result<(), E> {
++        self.admission_available = false;
++        self.store.recover()
++    }
++    /// Pure complete-use description for the original authority administrator.
++    /// Source/processing permission must already cover the earlier reads.
++    pub fn preview(
++        &mut self,
++        material: FrozenScalarCreditMaterialV1,
++    ) -> Result<TemporalCreditPreviewV1, E> {
++        if !self.admission_available || self.store.readback()? != &TemporalCreditStatusV1::Empty {
++            return Err(E::AttemptAlreadyAdmitted);
++        }
++        let digest = training_wire::use_digest(&self.owners, &material)?;
++        Ok(TemporalCreditPreviewV1 {
++            owners: self.owners.clone(),
++            material,
++            digest,
++        })
++    }
++    pub fn admit<'a, A: TemporalCreditAuthorizationOwnerV1>(
++        &'a mut self,
++        material: FrozenScalarCreditMaterialV1,
++        authorization: &'a mut A,
++    ) -> Result<TemporalCreditPermitV1<'a, W, A>, E> {
++        let preview = self.preview(material)?;
++        let usage = TemporalCreditUseV1 {
++            owners: &self.owners,
++            material: &preview.material,
++            digest: preview.digest,
++        };
++        let source_use = authorization.read_source_use(&usage)?;
++        training_wire::validate_auth(
++            &self.owners,
++            &preview.material,
++            preview.digest,
++            &source_use,
++            true,
++        )?;
++        let model_update = authorization.read_model_update(&usage)?;
++        training_wire::validate_auth(
++            &self.owners,
++            &preview.material,
++            preview.digest,
++            &model_update,
++            false,
++        )?;
++        let admission = TemporalCreditAdmissionV1 {
++            material: preview.material,
++            use_digest: preview.digest,
++            source_use,
++            model_update,
++        };
++        let bytes = training_wire::encode_admission(&self.owners, &admission)?;
++        // Consume the opportunity before persistence: no uncertain ACK can
++        // return a permit or enable a later re-admission on this handle.
++        self.admission_available = false;
++        self.store.append(&bytes)?;
++        Ok(TemporalCreditPermitV1 {
++            journal: self,
++            authorization,
++        })
++    }
++}
+--- a/temporal/training_run.rs
++++ b/temporal/training_run.rs
+@@ -0,0 +1,115 @@
++use crate::training::TemporalCreditPermitV1;
++use crate::*;
++use codex_hepta_head_candidate_research::ScalarCreditInputsV1;
++use codex_hepta_learning_artifacts::RevalidatingCandidate;
++use codex_hepta_neuron::{AnchorWitnessStore, CellHeadTrainingErrorV1 as E, CellUpdatePortV1};
++use codex_hepta_source_admission_research::{
++    ScalarCreditOperationV1, ScalarCreditSourceOwnersV1, with_admitted_scalar_credit_v1,
++};
++
++impl<W: AnchorWitnessStore, A: TemporalCreditAuthorizationOwnerV1>
++    TemporalCreditPermitV1<'_, W, A>
++{
++    /// Consumes the sole live permit on every return. A3 only encloses bounded
++    /// local computation; completion persistence happens after its callback
++    /// returns, still within the actual model owner's fresh consume boundary.
++    pub fn run(
++        self,
++        sources: ScalarCreditSourceOwnersV1<'_>,
++        loaded: &mut RevalidatingCandidate,
++        now: u64,
++    ) -> Result<ScalarCreditCompletionV1, TemporalCreditRunFailureV1> {
++        let mut observed_completion = None;
++        let (mut model_entries, mut source_entries, mut proposal_entries) = (0, 0, 0);
++        let result = (|| -> Result<ScalarCreditCompletionV1, TemporalCreditTrainingErrorV1> {
++            let admission = match self.journal.store.readback()? {
++                TemporalCreditStatusV1::AdmittedUnknown(a) => a.clone(),
++                _ => return Err(E::AttemptAlreadyAdmitted.into()),
++            };
++            let owners = self.journal.owners.clone();
++            let usage = TemporalCreditUseV1 {
++                owners: &owners,
++                material: &admission.material,
++                digest: admission.use_digest,
++            };
++            let source_observation = self.authorization.read_source_use(&usage)?;
++            if source_observation != admission.source_use {
++                return Err(E::AuthorizationChanged.into());
++            }
++            self.authorization.with_model_update(&usage, |update| {
++                model_entries += 1;
++                if update != admission.model_update {
++                    return Err(E::AuthorizationChanged.into());
++                }
++                let m = &admission.material;
++                let operation = ScalarCreditOperationV1 {
++                    scope: &m.request.scope,
++                    source_frontier: m.request.source_frontier,
++                    contract: m.contract,
++                    parameter: m.parameter,
++                    rows: &m.rows,
++                };
++                let completion = with_admitted_scalar_credit_v1(
++                    sources,
++                    loaded,
++                    operation,
++                    now,
++                    |source, port| {
++                        source_entries += 1;
++                        let ScalarCreditInputsV1 {
++                            source_payload,
++                            contract,
++                            parameter,
++                            rows,
++                            ..
++                        } = port.borrowed_inputs();
++                        let actual = FrozenScalarCreditMaterialV1 {
++                            request: m.request.clone(),
++                            source: source.clone(),
++                            payload: source_payload.to_vec(),
++                            contract: *contract,
++                            parameter: *parameter,
++                            rows: rows.to_vec(),
++                        };
++                        if actual != *m {
++                            return Err(E::ContextMismatch);
++                        }
++                        proposal_entries += 1;
++                        let outcome = port.propose(&m.request);
++                        let attempt = match port.attempt() {
++                            Some(a) => a.clone(),
++                            None => {
++                                return Err(match outcome {
++                                    Err(error) => E::Learner(error),
++                                    Ok(_) => E::ContextMismatch,
++                                });
++                            }
++                        };
++                        let completion = ScalarCreditCompletionV1 {
++                            attempt,
++                            candidate_payload: port.candidate().map(|c| c.payload().to_vec()),
++                        };
++                        observed_completion = Some(Box::new(completion.clone()));
++                        if completion.attempt.result != outcome {
++                            return Err(E::ContextMismatch);
++                        }
++                        Ok(completion)
++                    },
++                )
++                .map_err(TemporalCreditTrainingErrorV1::Source)??;
++                let bytes = completion.to_bytes(&admission.material)?;
++                // No source CURRENT callback or hidden training recomputation
++                // encloses the original two-frame persist/witness/ACK operation.
++                self.journal.store.append(&bytes)?;
++                Ok(completion)
++            })
++        })();
++        result.map_err(|error| TemporalCreditRunFailureV1 {
++            error,
++            observed_completion,
++            model_consumer_entries: model_entries,
++            source_consumer_entries: source_entries,
++            proposal_entries,
++        })
++    }
++}
+--- a/temporal/training_authority_fixture.rs
++++ b/temporal/training_authority_fixture.rs
+@@ -0,0 +1,198 @@
++//! Controlled qualification owner only. Never a production or user grant.
++use crate::source_fixture::{Fixture, id};
++use crate::*;
++use codex_hepta_neuron::{
++    CellHeadTrainingAuthorizationReadbackV1 as Auth, CellHeadTrainingErrorV1 as E,
++};
++use codex_hepta_types::Digest32;
++use serde::{Deserialize, Serialize};
++use std::fs;
++use std::path::PathBuf;
++use std::sync::Arc;
++use std::sync::atomic::{AtomicU64, Ordering};
++
++#[derive(Serialize, Deserialize)]
++pub(super) struct Policy {
++    pub use_digest: [u8; 32],
++    pub source_revision: u64,
++    pub model_revision: u64,
++    pub source_enabled: bool,
++    pub model_enabled: bool,
++    pub expires_at: u64,
++}
++pub(super) struct ControlledQualificationAuthority {
++    path: PathBuf,
++    clock: Arc<AtomicU64>,
++    owners: TemporalCreditOwnerBindingV1,
++    original: FrozenScalarCreditMaterialV1,
++    approved_use: Option<Digest32>,
++    pub source_reads: u32,
++    pub model_reads: u32,
++    pub consumer_entries: u32,
++}
++impl ControlledQualificationAuthority {
++    pub fn unissued(
++        path: PathBuf,
++        clock: Arc<AtomicU64>,
++        owners: &TemporalCreditOwnerBindingV1,
++        material: &FrozenScalarCreditMaterialV1,
++        f: &Fixture,
++    ) -> Self {
++        // This administrator owns the controlled creator's actual rows and
++        // product-published artifact, not a digest submitted as permission.
++        let input = material.borrowed_inputs();
++        let operation = f.operation();
++        assert_eq!(input.rows, f.rows);
++        assert_eq!(input.source_payload, f.payload);
++        assert_eq!(input.scope, &f.scope);
++        assert_eq!(input.contract, operation.contract);
++        assert_eq!(input.parameter, operation.parameter);
++        assert_eq!(
++            input.base_bundle_digest,
++            f.bundles.current().unwrap().bundle_digest
++        );
++        assert_eq!(
++            material.source_receipt().bundle_owner_head,
++            f.bundles.head_digest()
++        );
++        assert_eq!(
++            material.source_receipt().source_head_digest,
++            f.head.head_digest()
++        );
++        assert_eq!(
++            material.source_receipt().source_manifest_digest,
++            f.head_manifest.manifest_digest
++        );
++        assert_eq!(owners.source_owner_id, id("controlled.rows.owner"));
++        assert_eq!(owners.update_owner_id, id("controlled.model.owner"));
++        Self {
++            path,
++            clock,
++            owners: owners.clone(),
++            original: material.clone(),
++            approved_use: None,
++            source_reads: 0,
++            model_reads: 0,
++            consumer_entries: 0,
++        }
++    }
++    pub fn issue(&mut self, preview: &TemporalCreditPreviewV1) {
++        assert_eq!(preview.owners(), &self.owners);
++        assert_eq!(preview.material(), &self.original);
++        let policy = Policy {
++            use_digest: preview.digest().into_array(),
++            source_revision: 1,
++            model_revision: 1,
++            source_enabled: true,
++            model_enabled: true,
++            expires_at: 10_000,
++        };
++        write_policy(&self.path, &policy);
++        self.approved_use = Some(preview.digest());
++    }
++    fn observe(&mut self, usage: &TemporalCreditUseV1<'_>, source: bool) -> Result<Auth, E> {
++        if source {
++            self.source_reads += 1;
++        } else {
++            self.model_reads += 1;
++        }
++        if usage.owners() != &self.owners
++            || usage.material() != &self.original
++            || self.approved_use != Some(usage.digest())
++        {
++            return Err(E::AuthorizationUnavailable);
++        }
++        let bytes = fs::read(&self.path).map_err(|_| E::AuthorizationUnavailable)?;
++        let policy: Policy =
++            serde_json::from_slice(&bytes).map_err(|_| E::AuthorizationUnavailable)?;
++        if policy.use_digest != usage.digest().into_array()
++            || self.clock.load(Ordering::SeqCst) >= policy.expires_at
++        {
++            return Err(E::AuthorizationUnavailable);
++        }
++        let (enabled, revision, owner, authorization, frontier) = if source {
++            (
++                policy.source_enabled,
++                policy.source_revision,
++                &self.owners.source_owner_id,
++                &self.owners.source_authorization_id,
++                usage.material().request().source_frontier,
++            )
++        } else {
++            (
++                policy.model_enabled,
++                policy.model_revision,
++                &self.owners.update_owner_id,
++                &self.owners.update_authorization_id,
++                usage.material().source_receipt().source_head_digest,
++            )
++        };
++        if !enabled {
++            return Err(if source {
++                E::SourceUseDenied
++            } else {
++                E::ModelUpdateDenied
++            });
++        }
++        let authorization_digest = Digest32::of_parts(&[
++            b"controlled.role.policy.v1",
++            owner.as_str().as_bytes(),
++            authorization.as_str().as_bytes(),
++            &revision.to_be_bytes(),
++            &policy.expires_at.to_be_bytes(),
++            usage.digest().as_array(),
++        ]);
++        Ok(Auth {
++            owner_id: owner.clone(),
++            authorization_id: authorization.clone(),
++            revision,
++            current_frontier: frontier,
++            authorization_digest,
++            use_digest: usage.digest(),
++        })
++    }
++}
++impl TemporalCreditAuthorizationOwnerV1 for ControlledQualificationAuthority {
++    fn read_source_use(&mut self, usage: &TemporalCreditUseV1<'_>) -> Result<Auth, E> {
++        self.observe(usage, true)
++    }
++    fn read_model_update(&mut self, usage: &TemporalCreditUseV1<'_>) -> Result<Auth, E> {
++        self.observe(usage, false)
++    }
++    fn with_model_update<T>(
++        &mut self,
++        usage: &TemporalCreditUseV1<'_>,
++        consume: impl FnOnce(Auth) -> Result<T, TemporalCreditTrainingErrorV1>,
++    ) -> Result<T, TemporalCreditTrainingErrorV1> {
++        let current = self.observe(usage, false)?;
++        self.consumer_entries += 1;
++        consume(current)
++    }
++}
++pub(super) fn write_policy(path: &PathBuf, policy: &Policy) {
++    use std::io::Write;
++    let mut file = fs::OpenOptions::new()
++        .write(true)
++        .create(true)
++        .truncate(true)
++        .open(path)
++        .unwrap();
++    file.write_all(&serde_json::to_vec(policy).unwrap())
++        .unwrap();
++    file.sync_all().unwrap();
++    fs::File::open(path.parent().unwrap())
++        .unwrap()
++        .sync_all()
++        .unwrap();
++}
++pub(super) fn revoke(path: &PathBuf, source: bool) {
++    let mut policy: Policy = serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
++    if source {
++        policy.source_revision += 1;
++        policy.source_enabled = false;
++    } else {
++        policy.model_revision += 1;
++        policy.model_enabled = false;
++    }
++    write_policy(path, &policy);
++}
+--- a/temporal/training_fixture.rs
++++ b/temporal/training_fixture.rs
+@@ -0,0 +1,254 @@
++use crate::source_fixture::{Fixture, NOW, d, id};
++use crate::training_authority_fixture::ControlledQualificationAuthority;
++use crate::*;
++use codex_hepta_neuron::*;
++use codex_hepta_types::{Digest32, Generation};
++use std::fs::{self, File, OpenOptions};
++use std::io::Write;
++use std::path::{Path, PathBuf};
++use std::sync::Arc;
++use std::sync::atomic::AtomicU64;
++
++pub(super) struct Case {
++    pub directory: PathBuf,
++    pub fixture: Fixture,
++    pub material: FrozenScalarCreditMaterialV1,
++    pub owners: TemporalCreditOwnerBindingV1,
++    pub clock: Arc<AtomicU64>,
++}
++pub(super) struct LostAck {
++    inner: FileAnchorWitnessStore,
++    at: u64,
++    fired: bool,
++}
++impl AnchorWitnessStore for LostAck {
++    fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError> {
++        self.inner.current()
++    }
++    fn compare_and_swap(
++        &mut self,
++        expected: Option<JournalAnchor>,
++        next: JournalAnchor,
++    ) -> Result<(), WitnessStoreError> {
++        self.inner.compare_and_swap(expected, next)?;
++        if next.sequence == self.at && !self.fired {
++            self.fired = true;
++            Err(WitnessStoreError::Indeterminate)
++        } else {
++            Ok(())
++        }
++    }
++}
++impl Case {
++    pub fn new(name: &str, fixture: Fixture) -> Self {
++        let root = std::env::var_os("HEPTA_TEMPORAL_FIXTURE_ROOT")
++            .map(PathBuf::from)
++            .unwrap_or_else(|| {
++                std::env::temp_dir().join(format!("hepta-temporal-retained-{}", std::process::id()))
++            });
++        fs::create_dir_all(&root).unwrap();
++        let directory = root.join(name);
++        fs::create_dir(&directory).unwrap();
++        let budget = CellUpdateBudgetV1 {
++            maximum_dataset_bytes: 1_048_576,
++            maximum_steps: 64,
++            maximum_elapsed_micros: 10_000_000,
++            maximum_working_bytes: 1_048_576,
++        };
++        let mut loaded = fixture.load();
++        let material = FrozenScalarCreditMaterialV1::from_current(
++            fixture.owners(),
++            &mut loaded,
++            fixture.operation(),
++            id(&format!("controlled.typed.{name}")),
++            budget.clone(),
++            NOW,
++        )
++        .unwrap();
++        let owners = TemporalCreditOwnerBindingV1 {
++            training_owner_id: id("controlled.training.owner"),
++            attempt_id: material.request().proposal_id.clone(),
++            source_owner_id: id("controlled.rows.owner"),
++            source_authorization_id: id("controlled.rows.permission"),
++            update_owner_id: id("controlled.model.owner"),
++            update_authorization_id: id("controlled.model.permission"),
++            scope_digest: fixture.scope.digest(),
++            budget,
++        };
++        write_new(
++            &directory.join("frozen-material.json"),
++            &material.to_bytes().unwrap(),
++        );
++        copy_tree(&fixture.directory, &directory.join("source-artifacts"));
++        Self {
++            directory,
++            fixture,
++            material,
++            owners,
++            clock: Arc::new(AtomicU64::new(NOW)),
++        }
++    }
++    pub fn policy_path(&self) -> PathBuf {
++        self.directory.join("controlled-authority-policy.json")
++    }
++    pub fn authority(&self) -> ControlledQualificationAuthority {
++        ControlledQualificationAuthority::unissued(
++            self.policy_path(),
++            self.clock.clone(),
++            &self.owners,
++            &self.material,
++            &self.fixture,
++        )
++    }
++    fn file(&self, name: &str, new: bool) -> File {
++        let mut options = OpenOptions::new();
++        options.read(true).write(true);
++        if new {
++            options.create_new(true);
++        }
++        options.open(self.directory.join(name)).unwrap()
++    }
++    fn witness(&self, new: bool) -> FileAnchorWitnessStore {
++        FileAnchorWitnessStore::open(
++            self.file("training-witness", new),
++            JournalScope {
++                scope_digest: TemporalCreditJournalV1::<FileAnchorWitnessStore>::binding_digest(
++                    &self.owners,
++                )
++                .unwrap(),
++                objective_digest: d("controlled.scalar-credit.durable.qualification"),
++            },
++            Generation::new(1).unwrap(),
++            2,
++        )
++        .unwrap()
++    }
++    pub fn create(&self) -> TemporalCreditJournalV1<FileAnchorWitnessStore> {
++        let file = self.file("training", true);
++        let witness = self.witness(true);
++        File::open(&self.directory).unwrap().sync_all().unwrap();
++        TemporalCreditJournalV1::create(file, witness, self.owners.clone()).unwrap()
++    }
++    pub fn create_lost_ack(&self, at: u64) -> TemporalCreditJournalV1<LostAck> {
++        let file = self.file("training", true);
++        let witness = LostAck {
++            inner: self.witness(true),
++            at,
++            fired: false,
++        };
++        File::open(&self.directory).unwrap().sync_all().unwrap();
++        TemporalCreditJournalV1::create(file, witness, self.owners.clone()).unwrap()
++    }
++    pub fn cold(&self) -> TemporalCreditJournalV1<FileAnchorWitnessStore> {
++        TemporalCreditJournalV1::open(
++            self.file("training", false),
++            self.witness(false),
++            self.owners.clone(),
++        )
++        .unwrap()
++    }
++    pub fn cold_empty(&self) -> TemporalCreditJournalV1<FileAnchorWitnessStore> {
++        let file = self.file("training", true);
++        let witness = self.witness(true);
++        File::open(&self.directory).unwrap().sync_all().unwrap();
++        TemporalCreditJournalV1::open(file, witness, self.owners.clone()).unwrap()
++    }
++    /// Archive original bytes while the single controlled writer is paused.
++    /// Frame extraction is only archival; the product cold opener validates.
++    pub fn snapshot(&self, name: &str) {
++        let destination = self.directory.join(name);
++        fs::create_dir(&destination).unwrap();
++        let journal = fs::read(self.directory.join("training")).unwrap();
++        let witness = fs::read(self.directory.join("training-witness")).unwrap();
++        write_new(&destination.join("training"), &journal);
++        write_new(&destination.join("training-witness"), &witness);
++        let mut offset = 40;
++        let mut frames = Vec::new();
++        while offset < journal.len() {
++            let size = u32::from_be_bytes(journal[offset..offset + 4].try_into().unwrap()) as usize;
++            frames.push(&journal[offset + 4..offset + 4 + size]);
++            offset += 4 + size + 32;
++        }
++        assert_eq!(offset, journal.len());
++        assert!(frames.len() <= 2);
++        let mut original_calls = None;
++        if let Some(bytes) = frames.first() {
++            let admitted = crate::training_wire::decode_admission(&self.owners, bytes).unwrap();
++            write_new(&destination.join("admission.json"), bytes);
++            write_new(
++                &destination.join("material.json"),
++                &admitted.material.to_bytes().unwrap(),
++            );
++            if let Some(bytes) = frames.get(1) {
++                let completed =
++                    ScalarCreditCompletionV1::from_bytes(bytes, &admitted.material).unwrap();
++                write_new(&destination.join("completion.json"), bytes);
++                if let Some(payload) = &completed.candidate_payload {
++                    write_new(&destination.join("candidate.bin"), payload);
++                }
++                original_calls = Some(completed.attempt.credit_calls_attempted);
++            }
++        }
++        if self.policy_path().is_file() {
++            write_new(
++                &destination.join("controlled-authority-policy.json"),
++                &fs::read(self.policy_path()).unwrap(),
++            );
++        }
++        write_new(
++            &destination.join("ARCHIVE.json"),
++            &serde_json::to_vec_pretty(&serde_json::json!({
++                "frames":frames.len(),"historical_credit_calls":original_calls,
++                "journal_product_digest":Digest32::of_bytes(&journal).to_string(),
++                "witness_product_digest":Digest32::of_bytes(&witness).to_string(),
++                "recovery_issues_no_permission":true
++            }))
++            .unwrap(),
++        );
++        println!(
++            "RETAINED {:?} frames={} original_calls={original_calls:?}",
++            destination,
++            frames.len()
++        );
++    }
++    pub fn record_failure(&self, failure: &TemporalCreditRunFailureV1) {
++        write_new(&self.directory.join("CURRENT_RUN_OBSERVATION.json"),&serde_json::to_vec_pretty(&serde_json::json!({
++            "error":format!("{:?}",failure.error),
++            "model_consumer_entries":failure.model_consumer_entries,
++            "source_consumer_entries":failure.source_consumer_entries,
++            "proposal_entries":failure.proposal_entries,
++            "original_credit_calls":failure.observed_completion.as_ref().map(|c|c.attempt.credit_calls_attempted),
++            "preproposal_rejection_this_run":failure.proposal_entries==0,
++            "unknown_history_is_not_zero":true
++        })).unwrap());
++    }
++}
++fn write_new(path: &Path, bytes: &[u8]) {
++    let mut file = OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .open(path)
++        .unwrap();
++    file.write_all(bytes).unwrap();
++    file.sync_all().unwrap();
++    File::open(path.parent().unwrap())
++        .unwrap()
++        .sync_all()
++        .unwrap();
++}
++fn copy_tree(source: &Path, target: &Path) {
++    fs::create_dir(target).unwrap();
++    for entry in fs::read_dir(source).unwrap() {
++        let entry = entry.unwrap();
++        let kind = entry.file_type().unwrap();
++        if kind.is_dir() {
++            copy_tree(&entry.path(), &target.join(entry.file_name()));
++        } else {
++            assert!(kind.is_file());
++            write_new(
++                &target.join(entry.file_name()),
++                &fs::read(entry.path()).unwrap(),
++            );
++        }
++    }
++}
+--- a/temporal/training_tests.rs
++++ b/temporal/training_tests.rs
+@@ -0,0 +1,257 @@
++use crate::source_fixture::{Fixture, NOW};
++use crate::training_authority_fixture::revoke;
++use crate::training_fixture::Case;
++use crate::*;
++use codex_hepta_neuron::{CellHeadTrainingErrorV1 as E, CellUpdateOutcomeV1, TemporalCreditError};
++use pretty_assertions::assert_eq;
++use std::fs;
++use std::sync::atomic::Ordering;
++
++fn complete(case: Case) -> ScalarCreditCompletionV1 {
++    let mut journal = case.create();
++    let mut authority = case.authority();
++    authority.issue(&journal.preview(case.material.clone()).unwrap());
++    let permit = journal
++        .admit(case.material.clone(), &mut authority)
++        .unwrap();
++    case.snapshot("admitted");
++    let mut loaded = case.fixture.load();
++    let completion = permit.run(case.fixture.owners(), &mut loaded, NOW).unwrap();
++    assert_eq!(completion.attempt.credit_calls_attempted, 1);
++    assert_eq!(authority.consumer_entries, 1);
++    case.snapshot("completed");
++    let status = journal.readback().unwrap();
++    assert!(
++        matches!(&status,TemporalCreditStatusV1::Completed {completion:c,..} if **c==completion)
++    );
++    drop(journal);
++    let mut cold = case.cold();
++    assert_eq!(cold.readback().unwrap(), status);
++    assert!(matches!(
++        cold.admit(case.material.clone(), &mut authority),
++        Err(E::AttemptAlreadyAdmitted)
++    ));
++    assert_eq!(authority.consumer_entries, 1);
++    println!(
++        "DURABLE_COMPLETED {:?} original_credit_calls=1 cold_additional_calls=0",
++        case.directory
++    );
++    completion
++}
++#[test]
++fn actual_candidate_is_durable_and_cold_data_cannot_reissue() {
++    let completion = complete(Case::new("candidate", Fixture::new(None)));
++    assert!(matches!(
++        completion.attempt.result,
++        Ok(CellUpdateOutcomeV1::Candidate(_))
++    ));
++    assert!(completion.candidate_payload.is_some());
++}
++#[test]
++fn original_no_update_and_credit_error_are_retained_as_their_original_outcomes() {
++    let mut zero = Fixture::new(None);
++    zero.rows[0].modulator_q24 = 0;
++    let completion = complete(Case::new("no-update", zero));
++    assert_eq!(completion.attempt.result, Ok(CellUpdateOutcomeV1::NoUpdate));
++    let mut invalid = Fixture::new(None);
++    invalid.rows[0].available_sequence = 3;
++    let completion = complete(Case::new("credit-error", invalid));
++    assert_eq!(
++        completion.attempt.credit_error,
++        Some(TemporalCreditError::FutureFeedback)
++    );
++    assert!(completion.attempt.result.is_err());
++}
++#[test]
++fn current_source_and_both_authorities_are_rechecked_before_the_actual_proposal() {
++    for kind in ["source", "model", "current"] {
++        let case = Case::new(&format!("precheck-{kind}"), Fixture::new(None));
++        let mut journal = case.create();
++        let mut authority = case.authority();
++        authority.issue(&journal.preview(case.material.clone()).unwrap());
++        let permit = journal
++            .admit(case.material.clone(), &mut authority)
++            .unwrap();
++        case.snapshot("admitted");
++        let mut loaded = case.fixture.load();
++        let now = if kind == "current" {
++            case.clock.store(5001, Ordering::SeqCst);
++            5001
++        } else {
++            revoke(&case.policy_path(), kind == "source");
++            NOW
++        };
++        let failure = permit
++            .run(case.fixture.owners(), &mut loaded, now)
++            .unwrap_err();
++        if kind == "source" {
++            assert!(matches!(
++                &failure.error,
++                TemporalCreditTrainingErrorV1::Storage(E::SourceUseDenied)
++            ));
++        } else if kind == "model" {
++            assert!(matches!(
++                &failure.error,
++                TemporalCreditTrainingErrorV1::Storage(E::ModelUpdateDenied)
++            ));
++        } else {
++            assert!(matches!(
++                &failure.error,
++                TemporalCreditTrainingErrorV1::Source(_)
++            ));
++        }
++        assert!(failure.observed_completion.is_none());
++        assert_eq!(failure.proposal_entries, 0);
++        assert_eq!(failure.source_consumer_entries, 0);
++        assert_eq!(failure.model_consumer_entries, u32::from(kind == "current"));
++        assert!(matches!(
++            journal.readback().unwrap(),
++            TemporalCreditStatusV1::AdmittedUnknown(_)
++        ));
++        case.record_failure(&failure);
++        case.snapshot("after-rejection");
++        drop(journal);
++        let mut cold = case.cold();
++        assert!(matches!(
++            cold.readback().unwrap(),
++            TemporalCreditStatusV1::AdmittedUnknown(_)
++        ));
++        assert!(matches!(
++            cold.admit(case.material.clone(), &mut authority),
++            Err(E::AttemptAlreadyAdmitted)
++        ));
++        println!(
++            "CURRENT_RUN_REJECTED kind={kind} proposal_entries=0 this_run_credit_calls=0 historical_calls=unknown"
++        );
++    }
++}
++#[test]
++fn admission_ack_uncertainty_never_returns_or_recovers_a_permit() {
++    let case = Case::new("admission-ack", Fixture::new(None));
++    let mut journal = case.create_lost_ack(1);
++    let mut authority = case.authority();
++    authority.issue(&journal.preview(case.material.clone()).unwrap());
++    assert!(matches!(
++        journal.admit(case.material.clone(), &mut authority),
++        Err(E::CommitUncertain)
++    ));
++    assert_eq!(authority.consumer_entries, 0);
++    assert_eq!(journal.readback(), Err(E::CommitUncertain));
++    case.snapshot("admission-uncertain");
++    let bytes = fs::read(case.directory.join("training")).unwrap();
++    let witness = fs::read(case.directory.join("training-witness")).unwrap();
++    journal.recover().unwrap();
++    assert!(matches!(
++        journal.readback().unwrap(),
++        TemporalCreditStatusV1::AdmittedUnknown(_)
++    ));
++    assert_eq!(fs::read(case.directory.join("training")).unwrap(), bytes);
++    assert_eq!(
++        fs::read(case.directory.join("training-witness")).unwrap(),
++        witness
++    );
++    assert!(matches!(
++        journal.admit(case.material.clone(), &mut authority),
++        Err(E::AttemptAlreadyAdmitted)
++    ));
++    case.snapshot("admitted-recovered");
++    drop(journal);
++    let mut cold = case.cold();
++    assert!(matches!(
++        cold.readback().unwrap(),
++        TemporalCreditStatusV1::AdmittedUnknown(_)
++    ));
++    assert!(matches!(
++        cold.admit(case.material.clone(), &mut authority),
++        Err(E::AttemptAlreadyAdmitted)
++    ));
++    assert_eq!(authority.consumer_entries, 0);
++    println!(
++        "ADMISSION_ACK_UNCERTAIN permit_returned=false this_admission_consumer_entries=0 historical_calls=unknown"
++    );
++}
++#[test]
++fn completion_ack_uncertainty_recovers_the_exact_original_attempt_without_credit() {
++    let case = Case::new("completion-ack", Fixture::new(None));
++    let mut journal = case.create_lost_ack(2);
++    let mut authority = case.authority();
++    authority.issue(&journal.preview(case.material.clone()).unwrap());
++    let permit = journal
++        .admit(case.material.clone(), &mut authority)
++        .unwrap();
++    case.snapshot("admitted");
++    let mut loaded = case.fixture.load();
++    let failure = permit
++        .run(case.fixture.owners(), &mut loaded, NOW)
++        .unwrap_err();
++    assert!(matches!(
++        &failure.error,
++        TemporalCreditTrainingErrorV1::Storage(E::CommitUncertain)
++    ));
++    assert_eq!(
++        (
++            failure.model_consumer_entries,
++            failure.source_consumer_entries,
++            failure.proposal_entries
++        ),
++        (1, 1, 1)
++    );
++    let original = failure
++        .observed_completion
++        .as_ref()
++        .unwrap()
++        .as_ref()
++        .clone();
++    assert_eq!(original.attempt.credit_calls_attempted, 1);
++    assert_eq!(journal.readback(), Err(E::CommitUncertain));
++    case.record_failure(&failure);
++    case.snapshot("completion-uncertain");
++    journal.recover().unwrap();
++    assert!(
++        matches!(journal.readback().unwrap(),TemporalCreditStatusV1::Completed {completion,..} if *completion==original)
++    );
++    case.snapshot("completed-recovered");
++    drop(journal);
++    let mut cold = case.cold();
++    assert!(
++        matches!(cold.readback().unwrap(),TemporalCreditStatusV1::Completed {completion,..} if *completion==original)
++    );
++    assert!(matches!(
++        cold.admit(case.material.clone(), &mut authority),
++        Err(E::AttemptAlreadyAdmitted)
++    ));
++    assert_eq!(authority.consumer_entries, 1);
++    println!("COMPLETION_ACK_UNCERTAIN original_credit_calls=1 cold_additional_calls=0");
++}
++#[test]
++fn cold_empty_is_data_only_even_with_a_new_original_empty_file() {
++    let case = Case::new("cold-empty", Fixture::new(None));
++    let mut journal = case.cold_empty();
++    let mut authority = case.authority();
++    assert_eq!(journal.readback().unwrap(), TemporalCreditStatusV1::Empty);
++    assert!(matches!(
++        journal.preview(case.material.clone()),
++        Err(E::AttemptAlreadyAdmitted)
++    ));
++    assert!(matches!(
++        journal.admit(case.material.clone(), &mut authority),
++        Err(E::AttemptAlreadyAdmitted)
++    ));
++    assert_eq!(
++        (
++            authority.source_reads,
++            authority.model_reads,
++            authority.consumer_entries
++        ),
++        (0, 0, 0)
++    );
++    case.snapshot("empty");
++    drop(journal);
++    let mut cold = case.cold();
++    assert_eq!(cold.readback().unwrap(), TemporalCreditStatusV1::Empty);
++    assert!(matches!(
++        cold.admit(case.material.clone(), &mut authority),
++        Err(E::AttemptAlreadyAdmitted)
++    ));
++    println!("COLD_EMPTY permit_returned=false authorization_reads=0");
++}
+--- a/temporal/lib.rs
++++ b/temporal/lib.rs
+@@ -24,3 +24,20 @@
+ pub use completion::ScalarCreditCompletionV1;
+ #[cfg(test)]
+ mod completion_tests;
++
++mod training;
++mod training_profile;
++mod training_run;
++mod training_types;
++mod training_wire;
++pub use training::{TemporalCreditJournalV1, TemporalCreditPermitV1};
++pub use training_types::*;
++#[cfg(test)]
++mod training_authority_fixture;
++#[cfg(test)]
++mod training_fixture;
++#[cfg(test)]
++mod training_tests;
++
++#[cfg(test)]
++mod training_cold_tests;
+--- a/temporal/training_cold_tests.rs
++++ b/temporal/training_cold_tests.rs
+@@ -0,0 +1,128 @@
++//! Separate-process historical readback; no Fixture, learner or authority object.
++use crate::*;
++use codex_hepta_neuron::{FileAnchorWitnessStore, JournalScope};
++use codex_hepta_types::{Digest32, Generation, StableId};
++use pretty_assertions::assert_eq;
++use std::fs::{self, OpenOptions};
++use std::path::{Path, PathBuf};
++
++fn id(s: &str) -> StableId {
++    StableId::new(s).unwrap()
++}
++fn owners(m: &FrozenScalarCreditMaterialV1) -> TemporalCreditOwnerBindingV1 {
++    TemporalCreditOwnerBindingV1 {
++        training_owner_id: id("controlled.training.owner"),
++        attempt_id: m.request().proposal_id.clone(),
++        source_owner_id: id("controlled.rows.owner"),
++        source_authorization_id: id("controlled.rows.permission"),
++        update_owner_id: id("controlled.model.owner"),
++        update_authorization_id: id("controlled.model.permission"),
++        scope_digest: m.request().scope.digest(),
++        budget: m.request().budget.clone(),
++    }
++}
++fn file(path: &Path) -> std::fs::File {
++    OpenOptions::new()
++        .read(true)
++        .write(true)
++        .open(path)
++        .unwrap()
++}
++#[test]
++#[ignore = "requires original retained controlled journals from the live qualification process"]
++fn retained_original_journals_cold_read_without_live_objects() {
++    let root = PathBuf::from(
++        std::env::var_os("HEPTA_TEMPORAL_COLD_ROOT").expect("retained original root"),
++    );
++    for (name, count, snapshot) in [
++        ("candidate", 2, "completed"),
++        ("no-update", 2, "completed"),
++        ("credit-error", 2, "completed"),
++        ("precheck-source", 1, "after-rejection"),
++        ("precheck-model", 1, "after-rejection"),
++        ("precheck-current", 1, "after-rejection"),
++        ("admission-ack", 1, "admission-uncertain"),
++        ("completion-ack", 2, "completion-uncertain"),
++        ("cold-empty", 0, "empty"),
++    ] {
++        let directory = root.join(name);
++        let m = FrozenScalarCreditMaterialV1::from_bytes(
++            &fs::read(directory.join("frozen-material.json")).unwrap(),
++        )
++        .unwrap();
++        let o = owners(&m);
++        let before = fs::read(directory.join("training")).unwrap();
++        let witness_before = fs::read(directory.join("training-witness")).unwrap();
++        assert_eq!(
++            before,
++            fs::read(directory.join(snapshot).join("training")).unwrap()
++        );
++        assert_eq!(
++            witness_before,
++            fs::read(directory.join(snapshot).join("training-witness")).unwrap()
++        );
++        let witness = FileAnchorWitnessStore::open(
++            file(&directory.join("training-witness")),
++            JournalScope {
++                scope_digest: TemporalCreditJournalV1::<FileAnchorWitnessStore>::binding_digest(&o)
++                    .unwrap(),
++                objective_digest: Digest32::of_bytes(
++                    b"controlled.scalar-credit.durable.qualification",
++                ),
++            },
++            Generation::new(1).unwrap(),
++            2,
++        )
++        .unwrap();
++        let mut cold =
++            TemporalCreditJournalV1::open(file(&directory.join("training")), witness, o.clone())
++                .unwrap();
++        let status = cold.readback().unwrap();
++        let original_calls = match &status {
++            TemporalCreditStatusV1::Empty => {
++                assert_eq!(count, 0);
++                None
++            }
++            TemporalCreditStatusV1::AdmittedUnknown(a) => {
++                assert_eq!(count, 1);
++                assert_eq!(&a.material, &m);
++                assert_eq!(
++                    crate::training_wire::encode_admission(&o, a).unwrap(),
++                    fs::read(directory.join(snapshot).join("admission.json")).unwrap()
++                );
++                None
++            }
++            TemporalCreditStatusV1::Completed {
++                admission: a,
++                completion: c,
++            } => {
++                assert_eq!(count, 2);
++                assert_eq!(&a.material, &m);
++                assert_eq!(
++                    crate::training_wire::encode_admission(&o, a).unwrap(),
++                    fs::read(directory.join(snapshot).join("admission.json")).unwrap()
++                );
++                assert_eq!(
++                    c.to_bytes(&m).unwrap(),
++                    fs::read(directory.join(snapshot).join("completion.json")).unwrap()
++                );
++                if let Some(payload) = &c.candidate_payload {
++                    assert_eq!(
++                        payload,
++                        &fs::read(directory.join(snapshot).join("candidate.bin")).unwrap()
++                    );
++                }
++                Some(c.attempt.credit_calls_attempted)
++            }
++        };
++        drop(cold);
++        assert_eq!(before, fs::read(directory.join("training")).unwrap());
++        assert_eq!(
++            witness_before,
++            fs::read(directory.join("training-witness")).unwrap()
++        );
++        println!(
++            "COLD_ORIGINAL_READ case={name} frames={count} original_calls={original_calls:?} new_credit_calls=0"
++        );
++    }
++}

@@ -1,0 +1,15 @@
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs-30-
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs-31-#[test]
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs:32:#[ignore = "explicit baseline export; requires a fresh qualification output directory"]
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs-33-fn export_original_raw_files() -> TestResult {
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs-34-    let root = fixture_root()?;
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs-35-    fs::create_dir(&root)?;
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs-36-    let temp = Temp::new()?;
+--
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs-89-
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs-90-#[test]
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs:91:#[ignore = "explicit new-version cold read of retained baseline bytes"]
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs-92-fn cold_read_original_raw_files() -> TestResult {
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs-93-    verify_original_files(&fixture_root()?)
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs-94-}
+codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs-95-

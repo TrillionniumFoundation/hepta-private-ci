@@ -1,0 +1,86 @@
+{
+  "original_path": "codex-rs/.config/nextest.toml",
+  "original_sha256": "e3dc61b6b14d79c87c09a105b5c3826abb066f35e31d2f8d9fe0ffe85dc92d77",
+  "projected_path": "evidence/nextest-selected-workspace.toml",
+  "projected_sha256": "6035f7c9db0d3418f3eaa34377c6dd7793d24d5b302e6b9902c94c44ab0c9372",
+  "removed_overrides": [
+    {
+      "block_sha256": "8d3d4b033ac13d1bc9631209a79395d0e0fdf3021d8a48d4345e76fea9c5de76",
+      "end_line": 49,
+      "filter": "package(codex-app-server-protocol) & (test(typescript_schema_fixtures_match_generated) | test(json_schema_fixtures_match_generated) | test(generate_ts_with_experimental_api_retains_experimental_entries) | test(generated_ts_optional_nullable_fields_only_in_params) | test(generate_json_filters_experimental_fields_and_methods))",
+      "profile": "default",
+      "required_absent_package": "codex-app-server-protocol",
+      "start_line": 46
+    },
+    {
+      "block_sha256": "4c26cd9d5ca5c695bbed34e9f5fae8e3c051d0b9062c43c5c19a040004c1615d",
+      "end_line": 55,
+      "filter": "package(codex-app-server) & kind(test)",
+      "profile": "default",
+      "required_absent_package": "codex-app-server",
+      "start_line": 50
+    },
+    {
+      "block_sha256": "9da1eca247d4dbf62a901188ea107c4a861904f43bef24e87df00a5dc8246cc1",
+      "end_line": 61,
+      "filter": "package(codex-app-server) & kind(test)",
+      "profile": "local",
+      "required_absent_package": "codex-app-server",
+      "start_line": 56
+    },
+    {
+      "block_sha256": "9e11f17095f89939c69b2ee1cc1b1e4037e10a6d1698f12b13ef51cae30ef698",
+      "end_line": 67,
+      "filter": "package(codex-core) & kind(test) & test(apply_patch_cli)",
+      "profile": "default",
+      "required_absent_package": "codex-core",
+      "start_line": 62
+    },
+    {
+      "block_sha256": "87ffec8a239f029c14b612161b5377e17fa6ee4737f640cee055de6cff1f21c4",
+      "end_line": 73,
+      "filter": "package(codex-windows-sandbox) & test(legacy_)",
+      "profile": "default",
+      "required_absent_package": "codex-windows-sandbox",
+      "start_line": 68
+    },
+    {
+      "block_sha256": "a7537a704968adbb7b16fcf85bb36d160f7f0dc254fcd156adc06b3c164c08fc",
+      "end_line": 102,
+      "filter": "package(codex-hepta-learning-ledger) & test(history_exceeds_v1_record_capacity_without_resetting_chain_or_limits)",
+      "profile": "default",
+      "required_absent_package": "codex-hepta-learning-ledger",
+      "start_line": 98
+    },
+    {
+      "block_sha256": "6177738fc05667a4a9a6e333a0cf802456be0613f8e6b90096d3ab2d3e200953",
+      "end_line": 111,
+      "filter": "package(codex-hepta-learning-ledger) & test(signed_product_history_curve_append_lookup_reopen_and_exact_retry)",
+      "profile": "default",
+      "required_absent_package": "codex-hepta-learning-ledger",
+      "start_line": 103
+    },
+    {
+      "block_sha256": "87ce08d273428f3d555953cf03c24c3e8ab6e160ebe0a342c20477f24f18df36",
+      "end_line": 120,
+      "filter": "package(codex-hepta-operations) & test(growing_history_keeps_early_identity_and_domain_count_after_restart)",
+      "profile": "default",
+      "required_absent_package": "codex-hepta-operations",
+      "start_line": 112
+    },
+    {
+      "block_sha256": "8cdcfb61e89b5b4fed88bcc5f044baf4c1218d9ecfa0c97b0e391ad4d9efaf91",
+      "end_line": 124,
+      "filter": "package(=codex-hepta-agentd) & binary(=cell_head_artifact_publication) & test(=dense_cell_head_publication_one_fit_current_shadow_and_refusals)",
+      "profile": "default",
+      "required_absent_package": "codex-hepta-agentd",
+      "start_line": 121
+    }
+  ],
+  "rule": "Remove only override with a leading required package(...) AND conjunct whose package is absent from actual workspace metadata; preserve original file and applicable defaults, generic overrides and groups.",
+  "workspace_members": [
+    "codex-hepta-infer-core",
+    "codex-hepta-neuron",
+    "codex-hepta-types"
+  ]
+}

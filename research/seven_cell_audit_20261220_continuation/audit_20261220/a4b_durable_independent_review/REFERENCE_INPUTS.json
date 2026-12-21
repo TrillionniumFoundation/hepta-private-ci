@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.a4b.durable.independent.references.v1",
+  "base": "/home/qian-qi/hepta-seven-cell-4f93-a4b-durable",
+  "delivery": "/home/qian-qi/hepta-seven-cell-4f93-a4b-durable/delivery_stage3",
+  "previous_base": "/home/qian-qi/hepta-seven-cell-4f93-a4b-completion-v2",
+  "legacy_fixture_root": "/home/qian-qi/hepta-seven-cell-4f93-a4a-baseline/legacy_bytes_v1",
+  "provenance_sha256": "d91905b15818131b1ce4c76f9837715b53a9d3d57d6d98deaacbc3495c7751a1",
+  "previous_provenance_sha256": "04ac13d7e2d5a219506807e71bf0c32b514d99ec341ff047f49afd949b1f1395",
+  "contract_commit": "0a2dfd1d422bca5501b059b6b3680118d16cd133",
+  "parent_commit": "946da28489353c42f9a648b421bcff27042aa51d",
+  "parent_temporal_tree": "969fdc90ae471bc683dc6da51662e40b03c24e30",
+  "final_temporal_tree": "7a7f2468dd72784baacee4fbf852377dd84094ec",
+  "phase_source_pins": {
+    "durable_round1": "dd6205b15e6ebe996e9301e458d0875d0fb817f62a9d02f2f6bcd493d92b3203",
+    "durable_round2": "8ac456a7eccfbd25d85aa1da673e8bf965a9654f0231e2c06ea47436975d58dc",
+    "cold_round1": "abbac334f81d121bf27e0addd8f359cca02bbb106d62fac1eaa61152772890ea"
+  },
+  "phase_result_pins": {
+    "durable_round1": "36f80fbfd8c09435819783fe8fd06753c8035c1deb2436537b401b18d9e11f6e",
+    "durable_round2": "d456ac790217b3ef3293aa7e4c76dccc76271180a5ba4bb4e56bdfdd8e11452c",
+    "cold_round1": "632f0ae1533f7bc9045b3916d28c87198569604c897ad0ea012b13b3f262e30c"
+  },
+  "retained_manifest_sha256": "b696cbd3a26f9b08c9da39a82f81f0a196f679100782482ba1a6e5d1bd05d140",
+  "retained_archive_sha256": "e1bc3f4dc4eca1732b93c6beed7617ebaff459761528f0529004fdff2a49406a",
+  "preformat_readback_pins": {
+    "training_types.rs": "966549cec02f42c496f2106d6b7fe0551d4091eb25de2ffe695901c76ba82266",
+    "training_wire.rs": "b3969176251f3e1615f8fdbad7a44b88fe27e10d9cd454a9929b9b372558002f",
+    "training_profile.rs": "340c489769a3266053899683c5db95bdf9f47e428ac1cd66b5245ee94dd25acc",
+    "training.rs": "de79af60ddd6017557049b0d62dccec28f12a42e0be5972fb3d41f990ed32816",
+    "training_run.rs": "60f24cba1f87cbab5ce9557fab039bc21e64c58f35d0c257c3870923c294c5b1",
+    "training_authority_fixture.rs": "191f26aa14e19356cebe7925bac7ee312cd654737d82c237a1f85545dfd38cff",
+    "training_fixture.rs": "117bccf08fc8611d2acda9e74056cb45cf970eac857745c66fc4a81de4260d45",
+    "training_tests.rs": "d4cec4709610f77f127d7d8340bb2e4045692fea82f1179bced56ae45d054bc3",
+    "lib.rs": "f9d38a109aa71caacc8588e94f8b6d7364a506598e27ee1deb850fbebb3764cf",
+    "training_cold_tests.rs": "7402d5cd339cd9dd58f8092592803b3843881587943ba28acd049aa0e13fd61f"
+  },
+  "final_readback_pins": {
+    "training_types.rs": "fcb700bc04f187028e19a5d00f29fcc1142c5629063f579db92a5eefc9a7e1e5",
+    "training_wire.rs": "8a1840a1b12d302f8286184948539d920296f21e8702906c0b2a4cf8accc5d91",
+    "training_profile.rs": "46b77bfe7a801fd4d0ca0c8771fbab98f4d4f08a3897a865d51986176a1607a9",
+    "training.rs": "ee6f52cb9ab797aadd5dfdea8dfaec4f95a914449bffec9dc0898968f79b69a4",
+    "training_run.rs": "01fb5864205136f766780a922d59b48875626afe8b18a407b2a7c71d474da297",
+    "training_authority_fixture.rs": "3f30da20b1ee5ecc6d6501f534116262cb03aa0cc6bf2749689119782bfaeafb",
+    "training_fixture.rs": "30a71a021fc7e47c6d2a37a2a343ea9ae41d752c74b336a8f089bc0dd43a467f",
+    "training_tests.rs": "02385b01acca9e8463b11980ab727e10a50340ad717f9b9536c34b3dee32ca83",
+    "lib.rs": "b00a7d5d0738596ad1abe25a66a21555a69407edc915936ee898a5180d50f10e",
+    "training_cold_tests.rs": "4e19a411a0208096abb0694d5db00d89928701b1cfcd0080acc09810ddd0f043"
+  },
+  "github_training_run_blob": "7493842baf769628ada2d179bb6816d66947c801",
+  "github_training_run_text": "use crate::training::TemporalCreditPermitV1;\nuse crate::*;\nuse codex_hepta_head_candidate_research::ScalarCreditInputsV1;\nuse codex_hepta_learning_artifacts::RevalidatingCandidate;\nuse codex_hepta_neuron::{AnchorWitnessStore, CellHeadTrainingErrorV1 as E, CellUpdatePortV1};\nuse codex_hepta_source_admission_research::{\n    ScalarCreditOperationV1, ScalarCreditSourceOwnersV1, with_admitted_scalar_credit_v1,\n};\n\nimpl<W: AnchorWitnessStore, A: TemporalCreditAuthorizationOwnerV1>\n    TemporalCreditPermitV1<'_, W, A>\n{\n    /// Consumes the sole live permit on every return. A3 only encloses bounded\n    /// local computation; completion persistence happens after its callback\n    /// returns, still within the actual model owner's fresh consume boundary.\n    pub fn run(\n        self,\n        sources: ScalarCreditSourceOwnersV1<'_>,\n        loaded: &mut RevalidatingCandidate,\n        now: u64,\n    ) -> Result<ScalarCreditCompletionV1, TemporalCreditRunFailureV1> {\n        let mut observed_completion = None;\n        let (mut model_entries, mut source_entries, mut proposal_entries) = (0, 0, 0);\n        let result = (|| -> Result<ScalarCreditCompletionV1, TemporalCreditTrainingErrorV1> {\n            let admission = match self.journal.store.readback()? {\n                TemporalCreditStatusV1::AdmittedUnknown(a) => a.clone(),\n                _ => return Err(E::AttemptAlreadyAdmitted.into()),\n            };\n            let owners = self.journal.owners.clone();\n            let usage = TemporalCreditUseV1 {\n                owners: &owners,\n                material: &admission.material,\n                digest: admission.use_digest,\n            };\n            let source_observation = self.authorization.read_source_use(&usage)?;\n            if source_observation != admission.source_use {\n                return Err(E::AuthorizationChanged.into());\n            }\n            self.authorization.with_model_update(&usage, |update| {\n                model_entries += 1;\n                if update != admission.model_update {\n                    return Err(E::AuthorizationChanged.into());\n                }\n                let m = &admission.material;\n                let operation = ScalarCreditOperationV1 {\n                    scope: &m.request.scope,\n                    source_frontier: m.request.source_frontier,\n                    contract: m.contract,\n                    parameter: m.parameter,\n                    rows: &m.rows,\n                };\n                let completion = with_admitted_scalar_credit_v1(\n                    sources,\n                    loaded,\n                    operation,\n                    now,\n                    |source, port| {\n                        source_entries += 1;\n                        let ScalarCreditInputsV1 {\n                            source_payload,\n                            contract,\n                            parameter,\n                            rows,\n                            ..\n                        } = port.borrowed_inputs();\n                        let actual = FrozenScalarCreditMaterialV1 {\n                            request: m.request.clone(),\n                            source: source.clone(),\n                            payload: source_payload.to_vec(),\n                            contract: *contract,\n                            parameter: *parameter,\n                            rows: rows.to_vec(),\n                        };\n                        if actual != *m {\n                            return Err(E::ContextMismatch);\n                        }\n                        proposal_entries += 1;\n                        let outcome = port.propose(&m.request);\n                        let attempt = match port.attempt() {\n                            Some(a) => a.clone(),\n                            None => {\n                                return Err(match outcome {\n                                    Err(error) => E::Learner(error),\n                                    Ok(_) => E::ContextMismatch,\n                                });\n                            }\n                        };\n                        let completion = ScalarCreditCompletionV1 {\n                            attempt,\n                            candidate_payload: port.candidate().map(|c| c.payload().to_vec()),\n                        };\n                        observed_completion = Some(Box::new(completion.clone()));\n                        if completion.attempt.result != outcome {\n                            return Err(E::ContextMismatch);\n                        }\n                        Ok(completion)\n                    },\n                )\n                .map_err(TemporalCreditTrainingErrorV1::Source)??;\n                let bytes = completion.to_bytes(&admission.material)?;\n                // No source CURRENT callback or hidden training recomputation\n                // encloses the original two-frame persist/witness/ACK operation.\n                self.journal.store.append(&bytes)?;\n                Ok(completion)\n            })\n        })();\n        result.map_err(|error| TemporalCreditRunFailureV1 {\n            error,\n            observed_completion,\n            model_consumer_entries: model_entries,\n            source_consumer_entries: source_entries,\n            proposal_entries,\n        })\n    }\n}\n"
+}

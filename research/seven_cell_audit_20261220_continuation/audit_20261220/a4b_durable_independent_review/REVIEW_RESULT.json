@@ -1,0 +1,419 @@
+{
+  "schema": "hepta.a4b.durable.independent-review.v1",
+  "status": "PASS_LIMITED_CONTROLLED_DURABLE_QUALIFICATION",
+  "method": "Read-only source, retained canonical bytes, original logs and archive verification; no Rust tests, credit, fitting, native execution, or candidate generation.",
+  "provenance_sha256": "d91905b15818131b1ce4c76f9837715b53a9d3d57d6d98deaacbc3495c7751a1",
+  "contract_commit": "0a2dfd1d422bca5501b059b6b3680118d16cd133",
+  "parent_commit": "946da28489353c42f9a648b421bcff27042aa51d",
+  "final_temporal_tree": "7a7f2468dd72784baacee4fbf852377dd84094ec",
+  "source_counts": {
+    "first_compile": 325,
+    "live": 325,
+    "cold": 326,
+    "final_formatted": 326,
+    "unchanged_previous_inputs": 316,
+    "changed_source_files": 10,
+    "new_source_files": 9,
+    "added_lines": 1405,
+    "removed_lines": 0,
+    "maximum_changed_file_lines": 257
+  },
+  "qualification": {
+    "live_tests_passed": 6,
+    "controlled_cases": 9,
+    "separate_cold_tests_passed": 1,
+    "actual_credit_calls_in_live_stage": 4,
+    "new_credit_calls_in_cold_path": 0,
+    "cold_zero_basis": "Restricted cold test code path has no learner/authority creation or credit entry; this is not a separate process-wide instrumented counter.",
+    "cold_cases": 9,
+    "retained_files": 404,
+    "retained_snapshots": 18,
+    "delivery_files": 45,
+    "archive_member_files": 404,
+    "tests_rerun_after_final_format": false
+  },
+  "execution": {
+    "durable_round1": {
+      "exit_code": 101,
+      "wall_seconds": 10.647527033928782,
+      "child_user_seconds": 12.967338,
+      "child_system_seconds": 1.7652649999999999,
+      "child_max_rss_kib": 451212,
+      "source_manifest_sha256": "dd6205b15e6ebe996e9301e458d0875d0fb817f62a9d02f2f6bcd493d92b3203",
+      "retained_files": 0
+    },
+    "durable_round2": {
+      "exit_code": 0,
+      "wall_seconds": 2.909560665022582,
+      "child_user_seconds": 3.760542,
+      "child_system_seconds": 0.17296399999999998,
+      "child_max_rss_kib": 222620,
+      "source_manifest_sha256": "8ac456a7eccfbd25d85aa1da673e8bf965a9654f0231e2c06ea47436975d58dc",
+      "retained_files": 404
+    },
+    "cold_round1": {
+      "exit_code": 0,
+      "wall_seconds": 0.8192159049212933,
+      "child_user_seconds": 0.648851,
+      "child_system_seconds": 0.142974,
+      "child_max_rss_kib": 224324,
+      "source_manifest_sha256": "abbac334f81d121bf27e0addd8f359cca02bbb106d62fac1eaa61152772890ea",
+      "retained_files": 0
+    }
+  },
+  "toolchain": {
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)\n",
+    "just": "just 1.58.0\n"
+  },
+  "cases": {
+    "candidate": {
+      "frames": 2,
+      "historical_credit_calls": 1,
+      "outcome": "Candidate",
+      "observed_failure": null,
+      "snapshots": [
+        {
+          "name": "admitted",
+          "frames": 1,
+          "journal_sha256": "4ae4d959cbb57f604478f8fea5cf089f1beaf1cd40522f916df4faa7c8348dc5",
+          "witness_sha256": "e953c6b673794adc2a3c2af5a8ab119653f93259441e8b3e4e096c2979945635"
+        },
+        {
+          "name": "completed",
+          "frames": 2,
+          "journal_sha256": "8e9e09782cacde2d54030761a427cf12202aadd820e29e180fe7cc11b7d1d407",
+          "witness_sha256": "93c30dc9268f5779f3e9eeba50cfdeaa3c8959faf79b20928116f8c9bae07052"
+        }
+      ],
+      "journal_bytes": 13604,
+      "witness_bytes": 336
+    },
+    "no-update": {
+      "frames": 2,
+      "historical_credit_calls": 1,
+      "outcome": "NoUpdate",
+      "observed_failure": null,
+      "snapshots": [
+        {
+          "name": "admitted",
+          "frames": 1,
+          "journal_sha256": "c9280e2b7f0af487cf3f9535c7dac5c8062e9a8d59ebc6091b8e24eb4a432b72",
+          "witness_sha256": "c5a167b8a0869875f03279c60937f71014098b4f54ce980a477e3e12ef73c844"
+        },
+        {
+          "name": "completed",
+          "frames": 2,
+          "journal_sha256": "3d808e3ee283d7199ca100436c570e568dbb02099d4171d40795c59299ef7dcb",
+          "witness_sha256": "2cfdfa80825e6b981108433222accb205499a9562e636af82d9cc8953ee7218f"
+        }
+      ],
+      "journal_bytes": 12835,
+      "witness_bytes": 336
+    },
+    "credit-error": {
+      "frames": 2,
+      "historical_credit_calls": 1,
+      "outcome": "InvalidInput",
+      "observed_failure": null,
+      "snapshots": [
+        {
+          "name": "admitted",
+          "frames": 1,
+          "journal_sha256": "b7c52b2a548d2705b7caeaba1c15ee02c098fcaaaacf6c6c3643782e93d9f1c4",
+          "witness_sha256": "31bbdea37d402091f0d179e8ce9d667cfc08fdc866c0908726158553735e7ddf"
+        },
+        {
+          "name": "completed",
+          "frames": 2,
+          "journal_sha256": "008822904b1f3b6feb7a4f4a6d8b8f4a72ee049e9d95e256073af37290d671dc",
+          "witness_sha256": "81cfe5ad95cc99b156a20bc219d24c3d40d7003620c06f78eb5e6d4683185f42"
+        }
+      ],
+      "journal_bytes": 12759,
+      "witness_bytes": 336
+    },
+    "completion-ack": {
+      "frames": 2,
+      "historical_credit_calls": 1,
+      "outcome": "Candidate",
+      "observed_failure": {
+        "error": "Storage(CommitUncertain)",
+        "model_consumer_entries": 1,
+        "original_credit_calls": 1,
+        "preproposal_rejection_this_run": false,
+        "proposal_entries": 1,
+        "source_consumer_entries": 1,
+        "unknown_history_is_not_zero": true
+      },
+      "snapshots": [
+        {
+          "name": "admitted",
+          "frames": 1,
+          "journal_sha256": "e851e15fb13a2c69b58a2d06934b95eafb15f24a90442d3f41969e1a85741daa",
+          "witness_sha256": "c44f594a4215830bf24c800e210b32437cb9d117dfe9d2f3301e3eb080872b6f"
+        },
+        {
+          "name": "completed-recovered",
+          "frames": 2,
+          "journal_sha256": "e9bb845fc91258efda25ea096d694c32230a0d26b932d84c15b0aba9df420139",
+          "witness_sha256": "bbf998852773f63f6777ad38b2390d8aaf76ca159317e921156f03fcb26e9d74"
+        },
+        {
+          "name": "completion-uncertain",
+          "frames": 2,
+          "journal_sha256": "e9bb845fc91258efda25ea096d694c32230a0d26b932d84c15b0aba9df420139",
+          "witness_sha256": "bbf998852773f63f6777ad38b2390d8aaf76ca159317e921156f03fcb26e9d74"
+        }
+      ],
+      "journal_bytes": 13629,
+      "witness_bytes": 336
+    },
+    "precheck-source": {
+      "frames": 1,
+      "historical_credit_calls": null,
+      "outcome": null,
+      "observed_failure": {
+        "error": "Storage(SourceUseDenied)",
+        "model_consumer_entries": 0,
+        "original_credit_calls": null,
+        "preproposal_rejection_this_run": true,
+        "proposal_entries": 0,
+        "source_consumer_entries": 0,
+        "unknown_history_is_not_zero": true
+      },
+      "snapshots": [
+        {
+          "name": "admitted",
+          "frames": 1,
+          "journal_sha256": "e399dabb30488c7d6706384b7e3080399b90dec37bf617ae4cff83d924a9fbcc",
+          "witness_sha256": "774ce35eb48eae7a620c24b8a1b25ffac341d4cbd5247f1a2931e0f31ad416bd"
+        },
+        {
+          "name": "after-rejection",
+          "frames": 1,
+          "journal_sha256": "e399dabb30488c7d6706384b7e3080399b90dec37bf617ae4cff83d924a9fbcc",
+          "witness_sha256": "774ce35eb48eae7a620c24b8a1b25ffac341d4cbd5247f1a2931e0f31ad416bd"
+        }
+      ],
+      "journal_bytes": 11621,
+      "witness_bytes": 224
+    },
+    "precheck-model": {
+      "frames": 1,
+      "historical_credit_calls": null,
+      "outcome": null,
+      "observed_failure": {
+        "error": "Storage(ModelUpdateDenied)",
+        "model_consumer_entries": 0,
+        "original_credit_calls": null,
+        "preproposal_rejection_this_run": true,
+        "proposal_entries": 0,
+        "source_consumer_entries": 0,
+        "unknown_history_is_not_zero": true
+      },
+      "snapshots": [
+        {
+          "name": "admitted",
+          "frames": 1,
+          "journal_sha256": "5dc272527e67763faa943f7c6f97a00b75d72c2dddb814c0b0026d35b77e8b76",
+          "witness_sha256": "481cc3fda5cf42ca511928be56f1e414fd135a0fcc69d349b768fd433e2cb88e"
+        },
+        {
+          "name": "after-rejection",
+          "frames": 1,
+          "journal_sha256": "5dc272527e67763faa943f7c6f97a00b75d72c2dddb814c0b0026d35b77e8b76",
+          "witness_sha256": "481cc3fda5cf42ca511928be56f1e414fd135a0fcc69d349b768fd433e2cb88e"
+        }
+      ],
+      "journal_bytes": 11623,
+      "witness_bytes": 224
+    },
+    "precheck-current": {
+      "frames": 1,
+      "historical_credit_calls": null,
+      "outcome": null,
+      "observed_failure": {
+        "error": "Source(Manifest(ManifestTimeWindow))",
+        "model_consumer_entries": 1,
+        "original_credit_calls": null,
+        "preproposal_rejection_this_run": true,
+        "proposal_entries": 0,
+        "source_consumer_entries": 0,
+        "unknown_history_is_not_zero": true
+      },
+      "snapshots": [
+        {
+          "name": "admitted",
+          "frames": 1,
+          "journal_sha256": "09be542eba0bc56038038f90891f4542e4451d1c06080c321e9a24d05efbd24e",
+          "witness_sha256": "d8843dab612937323381e0cf8e15ba2eb2e890457cdbc35564c307c51107dc65"
+        },
+        {
+          "name": "after-rejection",
+          "frames": 1,
+          "journal_sha256": "09be542eba0bc56038038f90891f4542e4451d1c06080c321e9a24d05efbd24e",
+          "witness_sha256": "d8843dab612937323381e0cf8e15ba2eb2e890457cdbc35564c307c51107dc65"
+        }
+      ],
+      "journal_bytes": 11642,
+      "witness_bytes": 224
+    },
+    "admission-ack": {
+      "frames": 1,
+      "historical_credit_calls": null,
+      "outcome": null,
+      "observed_failure": null,
+      "snapshots": [
+        {
+          "name": "admission-uncertain",
+          "frames": 1,
+          "journal_sha256": "26b653db2b53100ab6bf9e37ef6b8418143a2b098e80bb0b29a923bba40a304d",
+          "witness_sha256": "a9c9f70f0d5c3e75f67d3ca2c95e229ed2ebdc9f662b2b757177a6bd194a8485"
+        },
+        {
+          "name": "admitted-recovered",
+          "frames": 1,
+          "journal_sha256": "26b653db2b53100ab6bf9e37ef6b8418143a2b098e80bb0b29a923bba40a304d",
+          "witness_sha256": "a9c9f70f0d5c3e75f67d3ca2c95e229ed2ebdc9f662b2b757177a6bd194a8485"
+        }
+      ],
+      "journal_bytes": 11620,
+      "witness_bytes": 224
+    },
+    "cold-empty": {
+      "frames": 0,
+      "historical_credit_calls": null,
+      "outcome": null,
+      "observed_failure": null,
+      "snapshots": [
+        {
+          "name": "empty",
+          "frames": 0,
+          "journal_sha256": "21064c052844ca6e6982b314622791ea0ecb0f569b977fe97729919d6df6ceea",
+          "witness_sha256": "005c03cb638e5e5ed5d86634fa730f3eea52c973b94bed392d7a7cd4bf75cc8f"
+        }
+      ],
+      "journal_bytes": 40,
+      "witness_bytes": 112
+    }
+  },
+  "closed_scope": [
+    "Original accepted source and controlled actual rows/policy are frozen as full material and rechecked before A2 proposal.",
+    "Successful original Store admission alone returns a private single-use live permit; cold open/recover never restores one.",
+    "Original A2 attempt, receipt/error, elapsed value and optional candidate bytes are persisted by the existing two-frame Store.",
+    "Both admission and completion lost-ACK cases preserve original byte history and never use recovery to reissue computation.",
+    "Independent process reconstructs historical data from retained originals without learner or authority objects."
+  ],
+  "limitations": [
+    "ControlledQualificationAuthority and the new TemporalCreditAuthorizationOwnerV1 are research adapters, not production Memory or user authority integration.",
+    "The source frontier remains the frozen declared controlled frontier; production CellPartitionOwner trajectory/provenance routing is open.",
+    "Fresh source/model observations and later persistence are sequential, not a cross-owner atomic revocation/adoption transaction.",
+    "The host owns original unique file routing, independent witness scope and directory durability; metadata and borrows do not establish a global lease.",
+    "Pure profile/authority implementations are trusted contracts, not arbitrary third-party-code isolation proofs.",
+    "The precheck-current case actually rejects at ManifestTimeWindow before the CURRENT/cache consumer; it does not independently exercise a CURRENT cache expiry branch.",
+    "AdmittedUnknown does not prove zero historical calls; zero current-run preproposal observations are kept separate.",
+    "Cold data-only means no live permission or credit; original Store open/recover can perform storage operations in general. The nine retained files were observed byte-unchanged.",
+    "All four live attempts in this stage have one credit call. Pre-attempt A2 rejection and a computed zero-credit deadline branch are not additional executed Stage3 cases.",
+    "The first round is a preserved compile failure; only the second live round and separate cold probe execute. Old raw gates are not recounted.",
+    "Final rustfmt bytes were not retested; source and preformat/final pins are distinct.",
+    "This uses the isolated Rust 1.100.0 Cargo lock and custom just-to-cargo-test recipe, not original monorepo Rust 1.96/lock/nextest qualification.",
+    "Owner/codec/storage/RSS costs are host costs outside the A2 numeric budget; no whole-chain hard deadline or memory isolation is established.",
+    "Candidate adoption, EVAL/selection, production replay/model-update permission, measured learning gains and RSI remain open."
+  ],
+  "all_read_inputs_unchanged": true,
+  "distinct_read_files": 1117,
+  "check_counts": {
+    "Unknown_or_Empty_does_not_infer_zero_history": 13,
+    "actual_bundle_and_retained_case_counts": 1,
+    "actual_execution_bound_to_exact_source": 3,
+    "actual_parent_source_bytes": 11,
+    "actual_published_source_head_equals_frozen_payload": 9,
+    "actual_scoped_command": 3,
+    "actual_tested_and_formatted_byte_pins": 10,
+    "actual_time_gate_is_manifest_not_CURRENT_branch": 1,
+    "admission_full_original_material_bytes": 8,
+    "all_read_inputs_unchanged_after_independent_review": 1,
+    "all_ten_preformat_sources_reconstructed": 1,
+    "archive_equals_original_retained_bytes": 404,
+    "archive_exact_404_regular_file_members": 1,
+    "archive_matches_original_frame_count": 18,
+    "archived_manifest_same_as_original": 3,
+    "author_archive_check_consistent_with_independent_read": 1,
+    "authority_use_and_distinct_frontier_binding": 8,
+    "bounded_complete_retained_frame": 34,
+    "bounded_new_source_diff": 1,
+    "budget_codec_borrow_only": 1,
+    "candidate_original_payload_and_credit": 2,
+    "cold_log_matches_original_case_files": 9,
+    "cold_probe_has_no_live_source_or_learner_entry": 6,
+    "cold_probe_only_lib_registration": 1,
+    "cold_uses_original_404_files_without_new_retained_cases": 1,
+    "compile_failure_not_counted_as_execution": 1,
+    "compile_failure_original_source_preserved": 2,
+    "complete_404_retained_file_set": 1,
+    "complete_45_file_delivery": 1,
+    "delivery_manifest_same_original_404_files": 1,
+    "directly_fetched_fixed_Git_run_source": 1,
+    "eleven_exact_parent_sources": 1,
+    "error_facts_do_not_fabricate_attempt": 4,
+    "exact_bounded_two_frame_layout": 27,
+    "exact_final_source_diff_counts": 10,
+    "exact_live_and_cold_404_manifest": 1,
+    "exact_nine_controlled_cases": 1,
+    "exact_original_learner_outcome": 4,
+    "exact_phase_source_manifest": 3,
+    "exact_this_run_entry_counters": 4,
+    "exact_two_compile_corrections": 1,
+    "final_readback_and_Git_object_pin": 10,
+    "final_same_326_source_paths": 1,
+    "final_snapshot_not_mislabelled_as_tested": 1,
+    "finite_reported_scope_costs": 3,
+    "fixed_complete_retained_archive": 1,
+    "fixed_contract_and_parent": 1,
+    "fixed_delivery_provenance": 1,
+    "fixture_budget_clone_only": 1,
+    "format_receipt_and_no_retest_claim": 1,
+    "four_actual_credit_calls_not_duplicate_snapshot_count": 1,
+    "four_historical_calls_and_zero_new_credit_in_cold_path": 1,
+    "frame_length_present": 34,
+    "frozen_material_case_identity": 9,
+    "global_test_snapshot_is_cold_snapshot": 1,
+    "independently_read_execution_result_pin": 3,
+    "live_retained_manifest_matches": 1,
+    "nine_distinct_cold_readback_rows": 1,
+    "no_invented_candidate_payload": 2,
+    "no_update_not_candidate": 1,
+    "old_raw_fixtures_only_not_a_new_compatibility_test": 3,
+    "one_separate_cold_test_with_live_tests_filtered": 1,
+    "original_FutureFeedback_error_not_head_error": 1,
+    "original_attempt_request_and_one_actual_credit": 4,
+    "original_distinct_owner_authorizations": 8,
+    "original_elapsed_within_declared_budget": 4,
+    "original_extension_profile_header": 27,
+    "original_phase_exit_and_no_drift": 3,
+    "previous_completion_delivery_unchanged": 1,
+    "retained_Git_blob": 44,
+    "retained_actual_controlled_policy_for_complete_use": 8,
+    "retained_exact_bytes": 808,
+    "root_original_journal_and_witness_frame_counts": 9,
+    "same_bytes_on_repeated_read": 1914,
+    "same_isolated_lock_workspace_and_just_recipe": 1,
+    "saved_admission_is_original_completion_prefix": 18,
+    "scoped_Rust_1_100_cargo_test_not_original_Rust_1_96_nextest": 1,
+    "six_live_tests_with_seven_other_tests_filtered": 1,
+    "snapshot_canonical_admission_and_material_bytes": 17,
+    "snapshot_exact_original_candidate_bytes": 3,
+    "snapshot_exact_original_completion": 5,
+    "summary_exact_nine_cases": 1,
+    "summary_exact_snapshot_set": 9,
+    "summary_matches_original_archive_observations": 18,
+    "three_actual_artifact_publications_per_case": 1,
+    "unaltered_original_execution_logs": 9,
+    "unchanged_316_previous_product_A2_A3_and_material_inputs": 316,
+    "whole_actual_test_input_snapshot": 976
+  },
+  "independent_review_seconds": 0.14829936693422496,
+  "check_py_sha256": "7020a63a22c08f7c9255d9c4a502a29461f3be6f1c41fc195b32eb69e75b1f3d",
+  "reference_inputs_sha256": "bf334a3a6f4db9639aaf23b99e7a05ee37d353e3c50f746b25bccd5bec019598"
+}

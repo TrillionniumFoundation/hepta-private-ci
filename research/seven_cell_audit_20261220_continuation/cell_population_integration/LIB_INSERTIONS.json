@@ -1,0 +1,15 @@
+{
+  "path": "codex-rs/hepta-neuron/src/lib.rs",
+  "base_commit": "af7cf38b8856bb5f28ee0daab0b6cc4aa3efe225",
+  "base_blob": "f0b6fcbee69546217b5d992f47588fdd366eded2",
+  "insertions": [
+    {
+      "after": "mod cell_owner;\n",
+      "insert": "mod cell_population;\n"
+    },
+    {
+      "after": "pub use cell_owner::CellPartitionOwnerV1;\n",
+      "insert": "pub use cell_population::CellDeferredPreparationV1;\npub use cell_population::CellDispatchTimingV1;\npub use cell_population::CellPendingDispatchV1;\npub use cell_population::CellPopulationRunV1;\npub use cell_population::CellPreparedDispatchV1;\n"
+    }
+  ]
+}

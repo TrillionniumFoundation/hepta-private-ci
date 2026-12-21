@@ -1,0 +1,15 @@
+
+running 1 test
+COLD_ORIGINAL_READ case=candidate frames=2 original_calls=Some(1) new_credit_calls=0
+COLD_ORIGINAL_READ case=no-update frames=2 original_calls=Some(1) new_credit_calls=0
+COLD_ORIGINAL_READ case=credit-error frames=2 original_calls=Some(1) new_credit_calls=0
+COLD_ORIGINAL_READ case=precheck-source frames=1 original_calls=None new_credit_calls=0
+COLD_ORIGINAL_READ case=precheck-model frames=1 original_calls=None new_credit_calls=0
+COLD_ORIGINAL_READ case=precheck-current frames=1 original_calls=None new_credit_calls=0
+COLD_ORIGINAL_READ case=admission-ack frames=1 original_calls=None new_credit_calls=0
+COLD_ORIGINAL_READ case=completion-ack frames=2 original_calls=Some(1) new_credit_calls=0
+COLD_ORIGINAL_READ case=cold-empty frames=0 original_calls=None new_credit_calls=0
+test training_cold_tests::retained_original_journals_cold_read_without_live_objects ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.02s
+

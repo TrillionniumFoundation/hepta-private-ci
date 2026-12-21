@@ -1,0 +1,119 @@
+{
+  "base_commit": "af7cf38b8856bb5f28ee0daab0b6cc4aa3efe225",
+  "base_crate_files": 263,
+  "candidate_crate_files": 267,
+  "candidate_source_manifest_sha256": "c9c4517242c2d62498547a2749e9b6b62b1647271180d1679ff11edf166c1783",
+  "future_scope_not_closed": [
+    "second private-state kernel",
+    "continuous-time owned state",
+    "HIA product dispatch",
+    "learner-to-publication-to-runner end-to-end adoption",
+    "final A4+runner combination"
+  ],
+  "ignore_source_read": {
+    "argv": [
+      "rg",
+      "-n",
+      "--fixed-strings",
+      "-A",
+      "4",
+      "-B",
+      "2",
+      "#[ignore",
+      "codex-rs/hepta-neuron/src",
+      "codex-rs/hepta-neuron/tests"
+    ],
+    "exit_code": 0,
+    "file": "evidence/IGNORED_TESTS_SOURCE.txt",
+    "tests_run": 0
+  },
+  "imports": [
+    {
+      "bytes": 7595,
+      "git_blob": "a1a10837c47ce5a7dcd9bbeffdcd35d5faeb8de6",
+      "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "sha256": "7748c18c925050ec5a658ece7c95a636994fa352709ed000656d101c50a1fbe3"
+    },
+    {
+      "bytes": 7961,
+      "git_blob": "3a53ca07c61e3218626b5b0460f9d0cc8def4d85",
+      "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+      "sha256": "ec59593643804df376b15bf7d44a11d41c0aa84bb86f6590d9108fda06a59796"
+    },
+    {
+      "bytes": 14667,
+      "git_blob": "3362baee5a0c4e9ac743993146cc38d229654c61",
+      "path": "codex-rs/hepta-neuron/src/cell_population_tests.rs",
+      "sha256": "76a3d3129a6958ddc7c98f9387a54d51023e6cbf819dcfebd80f4a4d261c2a8d"
+    },
+    {
+      "bytes": 4858,
+      "git_blob": "bfe0f0f8c5c8265c62e58f80213db97eaa32d00d",
+      "path": "codex-rs/hepta-neuron/src/cell_population_staged_tests.rs",
+      "sha256": "9732c2cfb1ce2ae8d7125310410097ad06f48afe00ffb81a6d3a5b56e3682b81"
+    }
+  ],
+  "initial_original_config": {
+    "exit_code": 96,
+    "tests_run": 0,
+    "wall_ns": 121600403
+  },
+  "junit_readback": {
+    "found": [
+      {
+        "bytes": 94797,
+        "failures": 0,
+        "passed": 456,
+        "saved": "evidence/TEST03_PACKAGE.junit.xml",
+        "sha256": "a46d39877e58757144dfcada9b669ee77821fec8b9b6602b7b6bd8b35439dc20",
+        "skipped": 0,
+        "source": "codex-rs/target/nextest/local/junit.xml",
+        "testcases": 456
+      }
+    ],
+    "learning_namespace_pass_counts": {
+      "cell_head_training::": 44,
+      "cell_head_update::": 34,
+      "cell_readout_learner::": 11,
+      "cell_training_data::": 0
+    },
+    "product_tests_rerun": false,
+    "rg_argv": [
+      "rg",
+      "--files",
+      "--hidden",
+      "--no-ignore",
+      "--glob",
+      "junit.xml",
+      "--glob",
+      "!tools/**",
+      "--glob",
+      "!tool-install-target/**",
+      "."
+    ],
+    "rg_exit_code": 0,
+    "rg_stderr": "",
+    "skipped_test_lines": []
+  },
+  "main_origin": "dd25ea192c1be82044066706d38d894f74865ee6",
+  "package": {
+    "passed": 456,
+    "receipt": "evidence/TEST03_PACKAGE.json",
+    "skipped": 2,
+    "wall_ns": 2266230819
+  },
+  "product_source_modified_after_tests": false,
+  "python_version": "3.14.4",
+  "retry_or_failure_lines_in_successful_runs": [],
+  "root_final_fix_fmt_and_combination": "PENDING_ROOT_GATE",
+  "runner": {
+    "filtered_out": 449,
+    "passed": 9,
+    "receipt": "evidence/TEST02_RUNNER_SELECTED_CONFIG.json",
+    "wall_ns": 12240466107
+  },
+  "scope": "Three-crate fixture with original just/scripts, original dependency identities and explicit selected-workspace nextest config; not complete monorepo or final A4 combination.",
+  "source_snapshot_sha256": "117a8eafa2d3df1cf302caabbda71096048a8b6d573e0304bd6b3043295ed751",
+  "status": "PASS_SCOPED_RUNNER_IMPORT",
+  "tested_input_files": 283
+}
