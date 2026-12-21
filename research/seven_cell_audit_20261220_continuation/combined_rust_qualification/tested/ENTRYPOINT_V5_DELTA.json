@@ -1,0 +1,7 @@
+{
+  "addition": "        junit_files = []\n        for number, relative in enumerate([\"target/nextest/local/junit.xml\", \"codex-rs/target/nextest/local/junit.xml\"]):\n            source = dest / relative\n            if source.is_file():\n                data = source.read_bytes()\n                saved = evidence / f\"{index:02d}.junit.{number}.xml\"\n                saved.write_bytes(data)\n                junit_files.append({\"observed_after_command\": relative, \"saved\": saved.name,\n                                    \"bytes\": len(data), \"sha256\": digest(data)})\n        receipt[\"commands\"][-1][\"junit_observations\"] = junit_files\n",
+  "addition_lines": 10,
+  "only_addition": true,
+  "v4_sha256": "2fd27bd4be5f4086df7418048ed7ad4db8d0638844cda48272d0590f8eab594a",
+  "v5_sha256": "8b9853474e919e73c2aceca2065d4ad1b0094efac82b9b8cf0b106ad17a2d2ca"
+}
