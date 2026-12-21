@@ -1,0 +1,305 @@
+{
+  "schema": "hepta.rational-rn32.fixed-qualification-v1",
+  "arithmetic_not_executed_at_preparation": true,
+  "cases": [
+    {
+      "name": "positive_zero",
+      "terms": [],
+      "zero_sign": 0,
+      "expected_hex": "00000000"
+    },
+    {
+      "name": "negative_zero",
+      "terms": [],
+      "zero_sign": 1,
+      "expected_hex": "80000000"
+    },
+    {
+      "name": "minimum_subnormal",
+      "terms": [
+        [
+          1,
+          -149
+        ]
+      ],
+      "expected_hex": "00000001"
+    },
+    {
+      "name": "negative_minimum_subnormal",
+      "terms": [
+        [
+          -1,
+          -149
+        ]
+      ],
+      "expected_hex": "80000001"
+    },
+    {
+      "name": "half_minimum_subnormal_even_zero",
+      "terms": [
+        [
+          1,
+          -150
+        ]
+      ],
+      "expected_hex": "00000000"
+    },
+    {
+      "name": "negative_half_minimum_subnormal_signed_zero",
+      "terms": [
+        [
+          -1,
+          -150
+        ]
+      ],
+      "expected_hex": "80000000"
+    },
+    {
+      "name": "subnormal_midpoint_odd_lower",
+      "terms": [
+        [
+          3,
+          -150
+        ]
+      ],
+      "expected_hex": "00000002"
+    },
+    {
+      "name": "subnormal_midpoint_even_lower",
+      "terms": [
+        [
+          5,
+          -150
+        ]
+      ],
+      "expected_hex": "00000002"
+    },
+    {
+      "name": "minimum_normal",
+      "terms": [
+        [
+          1,
+          -126
+        ]
+      ],
+      "expected_hex": "00800000"
+    },
+    {
+      "name": "normal_subnormal_midpoint",
+      "terms": [
+        [
+          1,
+          -126
+        ],
+        [
+          -1,
+          -150
+        ]
+      ],
+      "expected_hex": "00800000"
+    },
+    {
+      "name": "one_midpoint_even_lower",
+      "terms": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          -24
+        ]
+      ],
+      "expected_hex": "3f800000"
+    },
+    {
+      "name": "one_midpoint_odd_lower",
+      "terms": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          -24
+        ]
+      ],
+      "expected_hex": "3f800002"
+    },
+    {
+      "name": "non_dyadic_one_third",
+      "rational": [
+        "1",
+        "3"
+      ],
+      "expected_hex": "3eaaaaab"
+    },
+    {
+      "name": "non_dyadic_negative_one_third",
+      "rational": [
+        "-1",
+        "3"
+      ],
+      "expected_hex": "beaaaaab"
+    },
+    {
+      "name": "maximum_finite",
+      "terms": [
+        [
+          1,
+          128
+        ],
+        [
+          -1,
+          104
+        ]
+      ],
+      "expected_hex": "7f7fffff"
+    },
+    {
+      "name": "negative_maximum_finite",
+      "terms": [
+        [
+          -1,
+          128
+        ],
+        [
+          1,
+          104
+        ]
+      ],
+      "expected_hex": "ff7fffff"
+    },
+    {
+      "name": "double_rounding_trap_above_even_midpoint",
+      "terms": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          -24
+        ],
+        [
+          1,
+          -80
+        ]
+      ],
+      "expected_hex": "3f800001"
+    },
+    {
+      "name": "negative_double_rounding_trap",
+      "terms": [
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          -24
+        ],
+        [
+          -1,
+          -80
+        ]
+      ],
+      "expected_hex": "bf800001"
+    },
+    {
+      "name": "double_rounding_trap_below_even_upper_midpoint",
+      "terms": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          -24
+        ],
+        [
+          -1,
+          -80
+        ]
+      ],
+      "expected_hex": "3f800001"
+    },
+    {
+      "name": "finite_overflow_plateau",
+      "terms": [
+        [
+          1,
+          128
+        ],
+        [
+          -1,
+          104
+        ],
+        [
+          1,
+          102
+        ]
+      ],
+      "expected_hex": "7f7fffff"
+    },
+    {
+      "name": "positive_overflow_midpoint",
+      "terms": [
+        [
+          1,
+          128
+        ],
+        [
+          -1,
+          103
+        ]
+      ],
+      "expected_exception": "OverflowError"
+    },
+    {
+      "name": "negative_overflow_midpoint",
+      "terms": [
+        [
+          -1,
+          128
+        ],
+        [
+          1,
+          103
+        ]
+      ],
+      "expected_exception": "OverflowError"
+    },
+    {
+      "name": "verifier_rejects_odd_midpoint",
+      "terms": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          -24
+        ]
+      ],
+      "supplied_hex": "3f800001",
+      "expected_exception": "ArithmeticError"
+    },
+    {
+      "name": "verifier_rejects_wrong_zero_sign",
+      "terms": [],
+      "zero_sign": 1,
+      "supplied_hex": "00000000",
+      "expected_exception": "ArithmeticError"
+    },
+    {
+      "name": "verifier_rejects_non_nearest_third",
+      "rational": [
+        "1",
+        "3"
+      ],
+      "supplied_hex": "3eaaaaaa",
+      "expected_exception": "ArithmeticError"
+    }
+  ]
+}
