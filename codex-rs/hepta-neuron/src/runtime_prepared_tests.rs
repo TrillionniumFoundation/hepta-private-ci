@@ -76,7 +76,7 @@ fn prepare_has_no_durable_effect_and_commit_matches_actual_model_preview() {
     let mut runtime = start(&fixture, witness.clone());
     let before = checked(runtime.journal.snapshot_bytes());
     let mut control = FeatureControl::default();
-    let prepared = checked(runtime.prepare_model(
+    let prepared = checked(runtime.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         input(1, Digest32::ZERO),
     ));
@@ -107,7 +107,7 @@ fn dropped_preparation_does_not_publish() {
     let mut runtime = start(&fixture, witness.clone());
     let before = checked(runtime.journal.snapshot_bytes());
     let mut control = FeatureControl::default();
-    drop(checked(runtime.prepare_model(
+    drop(checked(runtime.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         input(1, Digest32::ZERO),
     )));
@@ -129,7 +129,7 @@ fn foreign_owner_and_competing_preparation_cannot_advance_state() {
     let mut a = start(&first, MemoryWitness::default());
     let mut b = start(&second, MemoryWitness::default());
     let mut control = FeatureControl::default();
-    let foreign = checked(a.prepare_model(
+    let foreign = checked(a.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         input(1, Digest32::ZERO),
     ));
@@ -138,11 +138,11 @@ fn foreign_owner_and_competing_preparation_cannot_advance_state() {
         Err(NeuronRuntimeError::CheckpointMismatch)
     );
     assert_eq!(checked(b.current_anchor()), None);
-    let pending = checked(a.prepare_model(
+    let pending = checked(a.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         input(1, Digest32::ZERO),
     ));
-    let competing = checked(a.prepare_model(
+    let competing = checked(a.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         input(1, Digest32::ZERO),
     ));
@@ -165,12 +165,13 @@ fn invalid_request_or_witness_is_rejected_before_inference() {
     let mut control = FeatureControl::default();
     let bad = input(2, Digest32::ZERO);
     assert!(matches!(
-        runtime.prepare_model(&mut InferenceControlModelPort::new(&mut control), bad),
+        runtime
+            .prepare_with_inference_control(&mut InferenceControlModelPort::new(&mut control), bad),
         Err(NeuronRuntimeError::InvalidInput)
     ));
     witness.fail_current.store(true, Ordering::SeqCst);
     assert!(matches!(
-        runtime.prepare_model(
+        runtime.prepare_with_inference_control(
             &mut InferenceControlModelPort::new(&mut control),
             input(1, Digest32::ZERO)
         ),
@@ -191,14 +192,14 @@ fn bad_model_receipt_or_changed_witness_cannot_publish_preparation() {
         corrupt: true,
     };
     assert!(matches!(
-        runtime.prepare_model(
+        runtime.prepare_with_inference_control(
             &mut InferenceControlModelPort::new(&mut control),
             input(1, Digest32::ZERO)
         ),
         Err(NeuronRuntimeError::Model(NeuronModelError::Rejected))
     ));
     control.corrupt = false;
-    let prepared = checked(runtime.prepare_model(
+    let prepared = checked(runtime.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         input(1, Digest32::ZERO),
     ));
@@ -222,7 +223,7 @@ fn witness_after_commit_retains_existing_exact_input_reconciliation() {
     let mut runtime = start(&fixture, witness.clone());
     let mut control = FeatureControl::default();
     let tick = input(1, Digest32::ZERO);
-    let prepared = checked(runtime.prepare_model(
+    let prepared = checked(runtime.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         tick.clone(),
     ));
@@ -238,7 +239,7 @@ fn witness_after_commit_retains_existing_exact_input_reconciliation() {
     assert_eq!(checked(witness.current()), None);
     let bytes = checked(runtime.journal.snapshot_bytes());
     assert!(matches!(
-        runtime.prepare_model(
+        runtime.prepare_with_inference_control(
             &mut InferenceControlModelPort::new(&mut control),
             input(2, committed.checkpoint_digest)
         ),
@@ -261,7 +262,7 @@ fn explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat() {
     let mut runtime = start(&fixture, witness.clone());
     let mut control = FeatureControl::default();
     let tick = input(1, Digest32::ZERO);
-    let prepared = checked(runtime.prepare_model(
+    let prepared = checked(runtime.prepare_with_inference_control(
         &mut InferenceControlModelPort::new(&mut control),
         tick.clone(),
     ));
