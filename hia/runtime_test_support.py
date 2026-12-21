@@ -59,6 +59,21 @@ def bind_codex_cli(repo, log, target, native, snapshot):
             and len(set(features)) == len(features)
             and ("hia-native" in features) is native,
             "Codex CLI artifact feature mode differs")
+    server_manifest = (repo / "codex-rs/app-server/Cargo.toml").resolve(strict=True)
+    server_artifacts = [row for row in messages if row.get("reason") == "compiler-artifact"
+                        and row.get("manifest_path") == str(server_manifest)
+                        and row.get("target", {}).get("name") == "codex_app_server"
+                        and row.get("target", {}).get("kind") == ["lib"]]
+    require(len(server_artifacts) == 1,
+            "Codex CLI build requires exactly one current AppServer library artifact")
+    server = server_artifacts[0]
+    server_features = server.get("features")
+    require(server.get("profile", {}).get("test") is False
+            and isinstance(server_features, list)
+            and all(isinstance(name, str) for name in server_features)
+            and len(set(server_features)) == len(server_features)
+            and ("hia-native" in server_features) is native,
+            "Codex CLI AppServer artifact feature mode differs")
     path = Path(artifact.get("executable") or "")
     require(target.is_absolute() and path.is_absolute() and path.is_file() and not path.is_symlink()
             and path.resolve().is_relative_to(target.resolve(strict=True))
@@ -72,9 +87,10 @@ def bind_codex_cli(repo, log, target, native, snapshot):
     require(digest(snapshot) == expected == digest(path),
             "Codex CLI executable changed while preserving its artifact")
     bindings = {str(file): digest(file) for file in
-                (manifest, repo / "codex-rs/Cargo.lock", log, snapshot)}
+                (manifest, server_manifest, repo / "codex-rs/Cargo.lock", log, snapshot)}
     return {"schema": "codex.hia.agentd-cli-fixture.v1", "package": CLI_PACKAGE,
             "mode": "native" if native else "default", "features": features,
+            "app_server_features": server_features,
             "cargo_executable": str(path), "executable": str(snapshot),
             "sha256": expected, "cargo_fresh": artifact.get("fresh"),
             "input_hashes": bindings}

@@ -120,6 +120,10 @@ class CodexCliFixtureTests(unittest.TestCase):
         manifest.parent.mkdir(parents=True)
         manifest.write_text('[package]\nname="codex-cli"\n[[bin]]\nname="codex"\n'
                             '[features]\nhia-native=[]\n')
+        server_manifest = self.repo / "codex-rs/app-server/Cargo.toml"
+        server_manifest.parent.mkdir()
+        server_manifest.write_text('[package]\nname="codex-app-server"\n'
+                                   '[features]\ndefault=[]\nhia-native=[]\n')
         (self.repo / "codex-rs/Cargo.lock").write_text("# locked fixture inputs\n")
         self.target = self.root / "target"
         self.target.mkdir()
@@ -132,11 +136,18 @@ class CodexCliFixtureTests(unittest.TestCase):
                          "target": {"name": "codex", "kind": ["bin"]},
                          "profile": {"test": False}, "features": [], "fresh": False,
                          "executable": str(self.binary), "filenames": [str(self.binary)]}
+        self.server_artifact = {"reason": "compiler-artifact", "manifest_path": str(server_manifest),
+                                "target": {"name": "codex_app_server", "kind": ["lib"]},
+                                "profile": {"test": False}, "features": ["default"], "fresh": False}
 
-    def write_log(self, artifact=None, finished=True, duplicate=False):
+    def write_log(self, artifact=None, finished=True, duplicate=False, server_artifacts=None):
         rows = [self.artifact if artifact is None else artifact]
         if duplicate:
             rows += rows
+        if server_artifacts is None:
+            features = ["default"] + (["hia-native"] if "hia-native" in rows[0]["features"] else [])
+            server_artifacts = [{**self.server_artifact, "features": features}]
+        rows += server_artifacts
         rows.append({"reason": "build-finished", "success": finished})
         self.log.write_text("".join(json.dumps(row) + "\n" for row in rows))
 
@@ -171,6 +182,28 @@ class CodexCliFixtureTests(unittest.TestCase):
             self.bind(False)
         receipt = self.bind(True)
         self.assertTrue(admit_codex_cli(receipt, True)["unchanged"])
+
+    def test_cli_native_feature_requires_the_actual_app_server_library_feature(self):
+        self.artifact["features"] = ["hia-native"]
+        native = {**self.server_artifact, "features": ["default", "hia-native"]}
+        variants = [[], [native, native], [self.server_artifact],
+                    [{**native, "features": ["hia-native", "hia-native"]}],
+                    [{**native, "profile": {"test": True}}],
+                    [{**native, "target": {"name": "codex_app_server", "kind": ["bin"]}}],
+                    [{**native, "manifest_path": str(self.root / "foreign/Cargo.toml")}]]
+        for index, rows in enumerate(variants):
+            with self.subTest(artifacts=rows):
+                self.snapshot = self.root / f"snapshot-{index}" / "codex"
+                self.write_log(server_artifacts=rows)
+                with self.assertRaisesRegex(ValueError, "AppServer"):
+                    self.bind(True)
+                self.assertFalse(self.snapshot.exists())
+
+    def test_default_cli_cannot_be_bound_to_a_native_app_server_library(self):
+        native = {**self.server_artifact, "features": ["default", "hia-native"]}
+        self.write_log(server_artifacts=[native])
+        with self.assertRaisesRegex(ValueError, "AppServer"):
+            self.bind(False)
 
     def test_wrong_missing_nonexecutable_or_duplicate_artifact_cannot_be_admitted(self):
         foreign = self.root / "foreign-codex"
@@ -475,6 +508,11 @@ artifact = {"reason": "compiler-artifact", "manifest_path": str(Path.cwd() / "cl
             "features": ["hia-native"] if native else [], "fresh": False,
             "executable": str(binary), "filenames": [str(binary)]}
 print(json.dumps(artifact))
+print(json.dumps({"reason": "compiler-artifact",
+                  "manifest_path": str(Path.cwd() / "app-server/Cargo.toml"),
+                  "target": {"name": "codex_app_server", "kind": ["lib"]},
+                  "profile": {"test": False},
+                  "features": ["default", "hia-native"] if native else ["default"], "fresh": False}))
 print(json.dumps({"reason": "build-finished", "success": True}))
 ''')
         cargo.chmod(0o755)
