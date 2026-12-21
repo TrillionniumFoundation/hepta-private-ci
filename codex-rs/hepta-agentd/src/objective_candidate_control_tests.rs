@@ -3,6 +3,9 @@
 #[path = "objective_submission_control_tests.rs"]
 mod submission;
 
+#[path = "objective_memory_command_tests.rs"]
+mod command;
+
 #[path = "objective_candidate_delivery_tests.rs"]
 mod delivery;
 
