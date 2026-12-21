@@ -1,0 +1,67 @@
+{
+  "schema": "hepta-batch34-functional-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "findings": [
+    {
+      "id": "F34-01",
+      "category": "ordinary defensive resource contract",
+      "title_zh": "provider effect body接受大小上限位于完整读取之后",
+      "status": "confirmed_static_observation_no_runtime_reproduction",
+      "evidence": [
+        {
+          "path": "codex-rs/model-provider/src/provider_effect.rs",
+          "git_blob": "e6edec8572740f88c16fd9f26427c58c0f8d1380",
+          "lines": [
+            322,
+            325
+          ]
+        },
+        {
+          "path": "codex-rs/http-client/src/client.rs",
+          "git_blob": "403aa24300dd0d6d0a872871176217f8fdf3f82c",
+          "lines": [
+            17,
+            18
+          ]
+        }
+      ],
+      "impact_zh": "不能把该接受上限当作读取累计缓冲界；真实部署和实际资源表现本轮未证。",
+      "minimal_design": "MINIMAL_REPAIR_DESIGN_ZH.md",
+      "executed": false,
+      "default_provider_adapter_remains_unsupported": true,
+      "attack_reproduction": false,
+      "scope_new_relative_to_previous_findings": "No prior finding ID is re-used; this observation concerns optional model-provider effect body handling, not F18 roster capacity or lease recovery."
+    },
+    {
+      "id": "F34-02",
+      "category": "contract/documentation precision",
+      "title_zh": "timeout错误文案声称1ms下界而实际只拒绝零",
+      "status": "confirmed_static_contract_mismatch",
+      "evidence": [
+        {
+          "path": "codex-rs/model-provider/src/provider_effect.rs",
+          "git_blob": "e6edec8572740f88c16fd9f26427c58c0f8d1380",
+          "lines": [
+            130,
+            132
+          ]
+        }
+      ],
+      "impact_zh": "需先选兼容文案澄清，不能静默收紧已绑定外部配置。",
+      "executed": false,
+      "patch_applied": false
+    }
+  ],
+  "not_confirmed": [
+    {
+      "id": "history-remove-version",
+      "disposition": "No product defect established; observed caller mutates local history clone and replaces session history later.",
+      "context_ids": [
+        "b34c001",
+        "b34c003"
+      ]
+    }
+  ],
+  "neural_integration_newly_proven": false,
+  "whole_repository_complete": false
+}

@@ -1,0 +1,62 @@
+--- a/receive_metadata.js
++++ b/receive_metadata.js
+@@ -1,4 +1,4 @@
+-/* B34 v2 independent Git-text metadata adapter. SOURCE ONLY until ROOT approves.
++/* B34 v3 independent Git-text metadata adapter. SOURCE ONLY until ROOT approves.
+  * Standard SHA_GIT_HELPER.original.js is a separate fixed dependency.
+  * No audited source or original Python receiver is imported/evaluated.
+  */
+@@ -8,7 +8,7 @@
+  const BATCH=AUDIT+"/batch_34_provider_model_context_consumers_9b849";
+  const OLD="9b849ab60cb26677831b3fcac409317093e9585e",OLD_TREE="87bc796d1993c52fb13ebd1a45edd7b0cc446af2";
+  const CURRENT="dd25ea192c1be82044066706d38d894f74865ee6",CURRENT_TREE="7dbed7e359f00a64af682449c248624fe734c2d7";
+- const LIMIT={single:8388608,total:67108864,output:8388608,wall_ms:30000,checks:4000000};
++ const LIMIT={single:8388608,total:67108864,output:8388608,wall_ms:60000,checks:4000000};
+  const FAILURE_LIMIT={wall_ms:5000,bytes:131072,checks:32};
+  let CHECKS=0,READ_BYTES=0,PHASE="admission",LAST_CHECK=null,LAST_READ_PATH=null,FAILURE_PUBLICATION_CHECKS=0;
+  let ORIGINAL_PINS=0,POSTIMAGE_PINS=0,PIN_CACHE_HITS=0,LINE_REQUESTS=0,LINE_COMPUTATIONS=0;
+@@ -219,7 +219,7 @@
+   need(READ_BYTES===30600096,"two whole passes of15300048 bytes");
+   need(ORIGINAL_PINS===101&&POSTIMAGE_PINS===101,"one original and independent postimage hash for every path");
+   need(LINE_COMPUTATIONS<=56,"50sources plus4context plus2fixture texts");
+-  const result={schema:"hepta.batch34.git-js-independent-metadata-reception.v2",normal:true,checks:CHECKS,
++  const result={schema:"hepta.batch34.git-js-independent-metadata-reception.v3",normal:true,checks:CHECKS,
+    source_files:50,source_bytes:873201,source_lines:24146,payloads:32,payload_bytes:3169462,
+    complete_display_segments:199,rejected_zero_credit_segments:5,complete_replacement_segments:7,
+    context_files:4,context_spans:4,context_new_credit:0,partial_notes:9,partial_notes_new_credit:0,
+@@ -250,14 +250,14 @@
+   outputs.push({name,...pin,text});return {name,...pin};
+  }
+  try {
+-  need(pack&&pack.schema==="hepta.batch34.git-js-transport.v2","new JS transport identity");
++  need(pack&&pack.schema==="hepta.batch34.git-js-transport.v3","new JS transport identity");
+   need(typeof pack.input_text==="string","whole ROOT-fixed new input");const controlPin=pinText(pack.input_text);
+   need(controlPin.sha256===pack.input_sha256,"ROOT-fixed new input");
+   const control=parseJSON(pack.input_text);
+   let controlAdmissionBytes=utf8(pack.input_text).length;
+-  need(control.schema==="hepta.batch34.git-js-independent-input.v2"&&control.execution_authority==="ROOT-only"&&control.source_execution_authorized===false,"metadata-only authority");
+-  need(same(control.limits,LIMIT)&&same(control.failure_publication_limits,FAILURE_LIMIT)&&control.original_python_receiver_executed===false,"unchanged work budget and separate bounded failure publication");
+-  for(const [field,pin] of [["adapter_source_text",control.adapter_source],["hash_helper_text",control.hash_helper],["dependency_plan_text",control.dependency_plan],["prior_failure_text",control.prior_failure]]){
++  need(control.schema==="hepta.batch34.git-js-independent-input.v3"&&control.execution_authority==="ROOT-only"&&control.source_execution_authorized===false,"metadata-only authority");
++  need(same(control.limits,LIMIT)&&same(control.failure_publication_limits,FAILURE_LIMIT)&&control.original_python_receiver_executed===false,"declared60s work budget and unchanged separate bounded failure publication");
++  for(const [field,pin] of [["adapter_source_text",control.adapter_source],["hash_helper_text",control.hash_helper],["dependency_plan_text",control.dependency_plan],["prior_failure_text",control.prior_failure],["prior_v2_receipt_text",control.prior_v2_receipt],["prior_v2_failure_text",control.prior_v2_failure]]){
+    need(typeof pack[field]==="string"&&same(pinText(pack[field]),{bytes:pin.bytes,sha256:pin.sha256,git_blob:pin.git_blob}),"complete new source/plan admission");
+    controlAdmissionBytes+=utf8(pack[field]).length;
+   }
+@@ -301,13 +301,13 @@
+   result.JS_input=controlPin;
+   result.JS_receiver=control.adapter_source;result.hash_helper=control.hash_helper;
+   result.execution_attempt_id=control.execution_attempt_id;
+-  result.git_input_fetches_in_this_attempt=0;result.retained_normal_git_input_fetches=202;result.prior_failed_attempt_receipt=control.prior_failure;result.immutable_Git_postimages_not_filesystem_postimages=true;
++  result.git_input_fetches_in_this_attempt=0;result.retained_normal_git_input_fetches=202;result.prior_failed_attempt_receipt=control.prior_failure;result.prior_v2_failed_attempt_receipt=control.prior_v2_receipt;result.prior_v2_failure_detail=control.prior_v2_failure;result.immutable_Git_postimages_not_filesystem_postimages=true;
+   PHASE="normal-publication";
+   put("VERIFIED_UNIONS.json",unions);put("READ_COVERAGE.json",coverageRows);put("INPUT_POSTIMAGES.json",READS);put("RESULT.json",result);
+-  put("MANIFEST.json",{schema:"hepta.batch34.git-js-peer-metadata-manifest.v2",normal:true,payloads:outputs.map(({text,...pin})=>pin),payload_bytes:outputs.reduce((a,x)=>a+x.bytes,0),ROOT_acceptance_pending:true,Python_receiver_executed:false});
++  put("MANIFEST.json",{schema:"hepta.batch34.git-js-peer-metadata-manifest.v3",normal:true,payloads:outputs.map(({text,...pin})=>pin),payload_bytes:outputs.reduce((a,x)=>a+x.bytes,0),ROOT_acceptance_pending:true,Python_receiver_executed:false});
+   return {normal:true,publication_complete:true,checks:result.checks,publication_checks:CHECKS,phase:PHASE,cache_statistics:statistics(),outputs,receiver_calls:1,project_science_H_ref_calls:0};
+  } catch(error) {
+-  const failureStarted=Date.now(),failure={schema:"hepta.batch34.git-js-peer-metadata-failure.v2",normal:false,checks:CHECKS,phase:PHASE,last_work_check:LAST_CHECK,last_read_path:LAST_READ_PATH,type:error.name,reason:String(error.message),known_outputs:outputs.map(({text,...pin})=>pin),input_identities_observed:READS,total_original_input_bytes_read:READ_BYTES,
++  const failureStarted=Date.now(),failure={schema:"hepta.batch34.git-js-peer-metadata-failure.v3",normal:false,checks:CHECKS,phase:PHASE,last_work_check:LAST_CHECK,last_read_path:LAST_READ_PATH,type:error.name,reason:String(error.message),known_outputs:outputs.map(({text,...pin})=>pin),input_identities_observed:READS,total_original_input_bytes_read:READ_BYTES,
+    cache_statistics:statistics(),work_wall_ms:Date.now()-started,failure_publication_limits:FAILURE_LIMIT,Python_receiver_executed:false,project_science_H_ref_calls:0,no_original_failure_or_unknown_reclassified:true};
+   function failureNeed(ok,why){FAILURE_PUBLICATION_CHECKS++;if(!ok)throw Error(why);if(FAILURE_PUBLICATION_CHECKS>FAILURE_LIMIT.checks)throw Error("failure publication check cap");if(Date.now()-failureStarted>FAILURE_LIMIT.wall_ms)throw Error("failure publication cooperative wall cap");}
+   try{

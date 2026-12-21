@@ -1,0 +1,132 @@
+{
+  "schema": "hepta-batch34-supporting-context-v1",
+  "sources": [
+    {
+      "path": "codex-rs/core/src/compact.rs",
+      "bytes": 29821,
+      "sha256": "233760979e59f2a1d9ba279190c64691679a0e257d5b7d4890d2bd71de39dafe",
+      "git_blob": "017143a0f62562957802b8f3387374e45fb97e88",
+      "normal_full_git_fetch": true,
+      "local_materialization_verified": false,
+      "full_file_coverage_credit": 0,
+      "full_source_semantics_read": false
+    },
+    {
+      "path": "codex-rs/core/src/compact_remote_v2.rs",
+      "bytes": 44644,
+      "sha256": "703b7d6dc77f6e008c536a2c4a9319c47618b68ce3f0214fc295ecf479555013",
+      "git_blob": "476439f7ab55b446ca3755d98691b7ec898ec44f",
+      "normal_full_git_fetch": true,
+      "local_materialization_verified": false,
+      "full_file_coverage_credit": 0,
+      "full_source_semantics_read": false
+    },
+    {
+      "path": "codex-rs/http-client/src/client.rs",
+      "bytes": 11403,
+      "sha256": "bdf0e716d37c7a10f31176305c1900d9c5d9982c75b49ed04ad1e516aef67bf2",
+      "git_blob": "403aa24300dd0d6d0a872871176217f8fdf3f82c",
+      "normal_full_git_fetch": true,
+      "local_materialization_verified": false,
+      "full_file_coverage_credit": 0,
+      "full_source_semantics_read": false
+    },
+    {
+      "path": "codex-rs/http-client/src/request.rs",
+      "bytes": 10906,
+      "sha256": "31ff5c821eca9606e184fcc829a4faa6ec5bf535ec610cae73cd93abc3361412",
+      "git_blob": "7608860c3daa7d43f846a43d525514d8604bfe07",
+      "normal_full_git_fetch": true,
+      "local_materialization_verified": false,
+      "full_file_coverage_credit": 0,
+      "full_source_semantics_read": false
+    }
+  ],
+  "reads": [
+    {
+      "id": "b34c001",
+      "path": "codex-rs/core/src/compact.rs",
+      "git_blob": "017143a0f62562957802b8f3387374e45fb97e88",
+      "start_line": 221,
+      "end_line": 360,
+      "display_transport": "functions.exec exact cached normal full Git blob text",
+      "display_complete": true,
+      "read_credit": 1,
+      "full_file_coverage_credit": 0,
+      "range_bytes": 5348,
+      "range_sha256": "3d93eca2727eb1ce29d456b94df32612b217904c5d413d2eba9b33c1fb96bd90",
+      "complete_display_pending": false,
+      "new_coverage_credit": 0
+    },
+    {
+      "id": "b34c002",
+      "path": "codex-rs/http-client/src/client.rs",
+      "git_blob": "403aa24300dd0d6d0a872871176217f8fdf3f82c",
+      "start_line": 1,
+      "end_line": 100,
+      "display_transport": "functions.exec exact cached normal full Git blob text",
+      "display_complete": true,
+      "read_credit": 1,
+      "full_file_coverage_credit": 0,
+      "range_bytes": 2776,
+      "range_sha256": "20f876332a6dcf17c445942af147d90e81ace3737413e186627ea5a321b434ab",
+      "complete_display_pending": false,
+      "new_coverage_credit": 0
+    },
+    {
+      "id": "b34c003",
+      "path": "codex-rs/core/src/compact.rs",
+      "git_blob": "017143a0f62562957802b8f3387374e45fb97e88",
+      "start_line": 360,
+      "end_line": 450,
+      "display_transport": "functions.exec exact cached normal full Git blob text",
+      "display_complete": true,
+      "read_credit": 1,
+      "full_file_coverage_credit": 0,
+      "range_bytes": 3503,
+      "range_sha256": "549679f3840c677d68ffde7c808e081b43f2695f42e4cf55cacdc69c49dafc11",
+      "complete_display_pending": false,
+      "new_coverage_credit": 0
+    },
+    {
+      "id": "b34c004",
+      "path": "codex-rs/http-client/src/client.rs",
+      "git_blob": "403aa24300dd0d6d0a872871176217f8fdf3f82c",
+      "start_line": 215,
+      "end_line": 266,
+      "display_transport": "functions.exec exact cached normal full Git blob text",
+      "display_complete": true,
+      "read_credit": 1,
+      "full_file_coverage_credit": 0,
+      "range_bytes": 1347,
+      "range_sha256": "7cd5478d8a1c2155ca071e9be5f64c8c9e6f435dff4badf125e99e8970e9d033",
+      "complete_display_pending": false,
+      "new_coverage_credit": 0
+    }
+  ],
+  "new_full_file_credit": 0,
+  "resolutions": [
+    {
+      "id": "history-version-not-confirmed",
+      "path": "codex-rs/core/src/compact.rs",
+      "lines": [
+        247,
+        397
+      ],
+      "conclusion_zh": "已核的remove_first_item发生在sess.clone_history的局部副本；成功后通过replace_compacted_history整体替换。不能单凭ContextManager局部remove不增version列产品故障；未宣称仓内无其他调用者。",
+      "kind": "rejected overclaim; no bug credited"
+    },
+    {
+      "id": "http-response-type",
+      "path": "codex-rs/http-client/src/client.rs",
+      "lines": [
+        17,
+        18,
+        241,
+        243
+      ],
+      "conclusion_zh": "HttpResponse是reqwest::Response别名，RequestBuilder timeout只代理到底层；provider_effect的65,536字节检查在bytes().await之后。需区分accepted length与accumulation limit。",
+      "kind": "defensive resource-contract observation"
+    }
+  ]
+}

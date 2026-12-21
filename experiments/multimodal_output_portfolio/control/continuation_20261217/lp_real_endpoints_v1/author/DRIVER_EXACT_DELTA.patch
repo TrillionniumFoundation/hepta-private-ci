@@ -1,0 +1,551 @@
+--- a/run_signed_kappa_restoration.py@437d509f24305e894c3ca8e2935832ae36a74a27
++++ b/run_lp_endpoints.py@cc3daea598129b95d432422760c15bb182842886
+@@ -1,4 +1,4 @@
+-"""One ROOT-owned text-safe signed-kappa restoration with received native VJPs.
++"""One ROOT-owned LP-coefficient composition and three real training endpoints.
+ 
+ This source was prepared statically. It never replays a previous job, changes a
+ repository ref, installs dependencies, or substitutes heldout information for
+@@ -26,8 +26,8 @@
+ import zipfile
+ 
+ START, CPU_START = time.monotonic(), time.process_time()
+-TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-signed-kappa-norm2d-observed-v1"
+-SCHEMA = "neural-media-full-theta-phase1-signed-kappa-norm2d-observed.v1"
++TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-lp-endpoints-v1"
++SCHEMA = "neural-media-full-theta-phase1-LP-endpoints.v1"
+ WORK_CPU, WORK_WALL, FINAL_CPU, FINAL_WALL = 180, 240, 189, 250
+ FILE_CAP, TOTAL_CAP, RESERVE = 8 << 20, 256 << 20, 8 << 20
+ EXPECTED_BASELINE = "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+@@ -73,13 +73,19 @@
+ class PhaseObservations:
+     """Bounded raw process observations. No elapsed value controls science."""
+     EXPECTED = {
+-        "admission": 1, "data_load": 1, "native_admission": 1, "proposal": 1,
+-        "norm": 56, "basis_row": 48, "native_read": 96, "gram": 1,
+-        "model_build": 1, "finite_solver": 1, "model_check": 1,
+-        "direction_composition": 1, "endpoint_freeze": 1, "endpoint": 3,
+-        "postimage": 1,
++        "admission": 1,
++        "data_load": 1,
++        "native_admission": 1,
++        "proposal": 1,
++        "lp_admission": 1,
++        "model_check": 1,
++        "direction_composition": 1,
++        "native_read": 48,
++        "endpoint_freeze": 1,
++        "endpoint": 3,
++        "postimage": 1
+     }
+-    EVENT_CAP = 512
++    EVENT_CAP = 160
+ 
+     def __init__(self):
+         self.events, self.stack, self.recording_errors = [], [], []
+@@ -139,15 +145,15 @@
+     def require_complete(self):
+         if (self.entered != self.EXPECTED or self.closed != self.EXPECTED
+                 or self.normal != self.EXPECTED or self.stack or self.recording_errors or self.recording_failed
+-                or len(self.events) != 428):
++                or len(self.events) != 120):
+             raise ValueError("complete fixed observation menu required for normal publication")
+ 
+     def report(self):
+         return {
+-            "schema": "signed-kappa-norm2d-raw-phase-observations.v1",
++            "schema": "LP-coefficient-endpoints-raw-phase-observations.v1",
+             "raw_origin": self.origin, "raw_publication_snapshot": self.snapshot(),
+             "expected_phase_entries": dict(self.EXPECTED), "event_capacity": self.EVENT_CAP,
+-            "expected_complete_boundary_events": 428,
++            "expected_complete_boundary_events": 120,
+             "entered": dict(self.entered), "closed": dict(self.closed), "normal": dict(self.normal),
+             "open_phases": list(self.stack), "recording_errors": list(self.recording_errors),
+             "recording_failed": self.recording_failed,
+@@ -464,24 +470,8 @@
+     "restoration_rounds": 1,
+     "gradient_dtype": "native_f32le",
+     "coefficient_columns": 48,
+-    "coefficient_chunk_words": 4096,
+-    "coefficient_blocks": 202,
+-    "last_block_words": 3827,
+-    "local_variables": 97,
+-    "local_rows": 195,
+-    "outer_steps": 16,
+-    "hildreth_sweeps_per_step": 16,
+-    "hildreth_row_visits": 49920,
+-    "endpoint_labels": [
+-        "lambda_1",
+-        "lambda_1_2",
+-        "lambda_1_4"
+-    ],
+-    "endpoint_lambda": [
+-        "1",
+-        "1/2",
+-        "1/4"
+-    ],
++    "endpoint_labels": ["lambda_1", "lambda_1_2", "lambda_1_4"],
++    "endpoint_lambda": ["1", "1/2", "1/4"],
+     "actual_trees": 24,
+     "soft_graphs": 0,
+     "proxy_head_calls": 0,
+@@ -489,16 +479,8 @@
+     "exact_endpoint_cohorts": 3,
+     "quality_rows": 288,
+     "original_quality_rows_per_law": 32,
+-    "law_names": [
+-        "continuous_q",
+-        "fine64_q",
+-        "legacy_hamilton16"
+-    ],
+-    "profile_names": [
+-        "mean",
+-        "recursive_mean_variance",
+-        "implicit_cubic_q8over9"
+-    ],
++    "law_names": ["continuous_q", "fine64_q", "legacy_hamilton16"],
++    "profile_names": ["mean", "recursive_mean_variance", "implicit_cubic_q8over9"],
+     "cold_reconstructions": 0,
+     "objective_arms_started": 0,
+     "foundation_encoder_forwards": 0,
+@@ -506,23 +488,22 @@
+     "automatic_additional_rounds": 0,
+     "reused_quality_VJP_rows": 48,
+     "new_quality_VJP_rows": 0,
+-    "recomputed_unique_contractions": 2304,
+-    "exact_native_norms": 48,
+-    "norm_functional_fixtures": 8,
+-    "norm_fixture_words": 13,
+-    "norm_bins_per_call": 1495,
+-    "dyadic_exponents_per_nonzero_row": 292,
+-    "exact_tau_scaling_checks": 2401,
+-    "native_complete_hash_passes": 4,
++    "new_Gram_contractions": 0,
++    "new_exact_native_norms": 0,
++    "new_norm_functional_fixtures": 0,
++    "new_solver_calls": 0,
++    "reused_original_basis_scales": 48,
++    "native_complete_validation_passes": 1,
++    "native_complete_hash_passes": 2,
+     "reported_baseline_difference_rows_per_law": 32,
+     "protected_parameter_words": 291920,
+     "free_parameter_words": 535203,
+     "text_frozen_blocks": 4,
+     "extra_hard_nonregression_rows": 0,
+-    "exact_row_norm_square_terms": 18915,
+-    "row_preconditioner_scale_comparisons": 975,
+-    "exact_row_preconditioner_word_checks": 19110,
+-    "exact_model_rational_multiply_terms": 9312
++    "exact_saved_model_primal_multiply_terms": 4608,
++    "previous_independent_reference_coordinates": 96,
++    "previous_model_or_codec_replays": 0,
++    "LP_artifact_files": 8
+ }
+ 
+ 
+@@ -868,54 +849,138 @@
+         "new_contract_allows_actual_validated_cross_cell_retention": True,
+         "no_positive_real_common_feasible_point_claimed_before_actual_assessment": True}
+ 
++def admitted_previous_partial(spec, baseline_status, modules):
++    """Read the previously received train result; no old neural/codec replay."""
++    assessment = modules["actual_ndu_assessment"]
++    pins = spec["previous_partial"]
++    need(set(pins) == {"result", "rational", "structure"}, "three complete prior receiver records")
++    prior = {name: parse(read_pin(pin)) for name, pin in pins.items()}
++    result, rational_report, structural = prior["result"], prior["rational"], prior["structure"]
++    need(result["normal"] is True and result["independent_checks"] == 23279212
++         and result["selected_restoration_label"] == "lambda_1" and result["thetaF_label"] is None
++         and result["restoration_status"] == "PARTIAL_RESTORATION",
++         "normal prior partial result, not a feasible starting checkpoint")
++    details = {row["name"]: row for row in result["complete_detail_reports"]}
++    for role, name in (("rational", "RATIONAL_AND_QUALITY.json"),
++                       ("structure", "STRUCTURE_AND_DECISION.json")):
++        need(details[name]["bytes"] == pins[role]["bytes"] and details[name]["sha256"] == pins[role]["sha256"],
++             "prior detail belongs to that independent result")
++    need(rational_report["normal"] is True and structural["normal"] is True
++         and len(rational_report["classifications"]) == 3, "complete prior three-endpoint reception")
++    old = rational_report["classifications"][0]
++    old_decision = structural["training_decision"]
++    record = old_decision["candidates"][0]
++    need(old["index"] == 0 and record["label"] == "lambda_1"
++         and old["checkpoint_sha256"] == record["checkpoint"]["sha256"]
++         == "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2",
++         "same old lambda1 checkpoint identity")
++    need(old_decision["selected_restoration_label"] == "lambda_1"
++         and old_decision["thetaF_label"] is None
++         and old_decision["baseline_residual"] == [
++             baseline_status["max_deficit"], baseline_status["sum_deficit"]],
++         "same original theta0 residual, no moving anchor")
++    for field in ("actual_F32_edit_L2_pass", "actual_domain_and_complete", "all_actual_text_equalities",
++                  "all_five_actions", "protected_four_blocks_byte_identical",
++                  "eligible_actual_restoration_point", "fixed_exact_filter_pass"):
++        need(record[field] is True, "previous point retains its independently received actual gates")
++    need(len(old["rows"]) == len(baseline_status["rows"]) == 96, "all previous original coordinates")
++    deficits, pass_count = [], 0
++    for current, before in zip(old["rows"], baseline_status["rows"]):
++        coordinate = (before["law"], before["context"], before["modality"])
++        need(current["available"] is True and current["law"] == coordinate[0]
++             and current["context"] == coordinate[1] and current["modality"] == coordinate[2],
++             "same previous coordinate without a new media decode")
++        kappa = assessment.fraction(before["kappa"])
++        q = assessment.fraction(current["actual_quality"])
++        need(assessment.fraction(current["original_kappa"]) == kappa
++             and assessment.fraction(current["baseline_quality"]) == assessment.fraction(before["quality"]),
++             "same original kappa and baseline actual quality")
++        delta = max(F(0), kappa-q)
++        need(assessment.pair(delta) == current["deficit"], "prior positive deficit arithmetic")
++        deficits.append(delta); pass_count += int(q >= kappa)
++    value = (max(deficits), sum(deficits, F(0)))
++    need(pass_count == 79 and [assessment.pair(x) for x in value] == record["quality_residual"]
++         and old["quality_max_deficit"] == assessment.pair(value[0])
++         and old["quality_total_deficit"] == assessment.pair(value[1]),
++         "previous 79-of96 reference re-linked to complete original rows")
++    return {"schema": "prior-received-lambda1-train-reference.v1",
++            "source_records": pins, "checkpoint": record["checkpoint"], "layout": record["layout"],
++            "quality_residual": [assessment.pair(x) for x in value], "original_kappa_pass_count": pass_count,
++            "thetaF": None, "actual_reference_gates_received": True,
++            "old_models_or_media_reexecuted": False, "new_baseline_or_new_radius_origin": False}
++
++
++def compare_previous_partial(reference, endpoints, decision, modules):
++    """Report new-vs-old progress without replacing old records or changing the filter."""
++    assessment = modules["actual_ndu_assessment"]
++    previous = tuple(assessment.fraction(v) for v in reference["quality_residual"])
++    eligibility = {row["label"]: row["eligible_actual_restoration_point"] for row in decision["candidates"]}
++    rows = []
++    for label, _lambda in LAMBDAS:
++        q = endpoints[label]["quality"]
++        if not q["all_laws_available"]:
++            rows.append({"label": label, "all_laws_available": False, "comparison": None})
++            continue
++        value = (assessment.fraction(q["max_deficit"]), assessment.fraction(q["sum_deficit"]))
++        rows.append({"label": label, "all_laws_available": True,
++                     "new_minus_old_H": assessment.pair(value[0]-previous[0]),
++                     "new_minus_old_S": assessment.pair(value[1]-previous[1]),
++                     "strict_lexicographic_H_S_improvement": value < previous,
++                     "actual_filter_and_execution_gates_pass": eligibility[label],
++                     "new_original_kappa_pass_count": sum(row["original_kappa_pass"] for row in q["rows"])})
++    chosen = decision["selected_restoration_label"]
++    keep_new = False
++    if chosen is not None:
++        status = endpoints[chosen]["quality"]
++        candidate = (assessment.fraction(status["max_deficit"]), assessment.fraction(status["sum_deficit"]))
++        keep_new = candidate < previous
++    return {"schema": "same-theta0-new-LP-endpoints-vs-prior-lambda1.v1",
++            "reference": reference, "all_three_new_comparisons": rows,
++            "new_round_selected_restoration_label": chosen,
++            "historically_retained_progress_origin": "new_LP_round" if keep_new else "previous_norm2d_round",
++            "historically_retained_label": chosen if keep_new else "lambda_1",
++            "tie_rule_for_historical_progress": "equal exact H,S retains the old point",
++            "within_new_round_original_rank_and_filter_unchanged": True,
++            "old_decision_modified": False, "old_media_replayed": False,
++            "NDU_or_heldout_used_to_rank": False, "automatic_adoption": False}
++
++
+ def admit(spec, input_raw, input_sha):
+     need(spec["schema"] == SCHEMA and spec["task_root"] == TASK
+          and spec["science_output"] == TASK + "/actual_one", "frozen task/source/output identity")
+     need(spec["bank_root"] == "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/bank_01"
+          and spec["bank_manifest"]["sha256"] == BANK_SHA, "full original sixteen-packet bank")
+     need(spec["implementation"] == {
+-        "norm": "five-lane-int64-scatter-dim1",
+-        "norm_primitive_calls_per_norm": 1,
+-        "fixed_total_norm_calls": 56,
+-        "fixed_total_scatter_primitive_calls": 56,
+-        "old_failed_source_unchanged": True,
+-        "additional_stack_bytes_at_most": 33084920,
++        "composition": "same-original-masked-dyadic-basis-ordered-F64-multiply-add",
++        "original_basis_scales_changed": 0,
++        "new_VJP_calls": 0,
++        "new_Gram_contractions": 0,
++        "new_exact_norm_calls": 0,
++        "new_solver_calls": 0,
++        "complete_native_validation_calls": 48,
++        "complete_native_hash_passes": 2,
+         "phase_entries": {
+             "admission": 1,
+             "data_load": 1,
+             "native_admission": 1,
+             "proposal": 1,
+-            "norm": 56,
+-            "basis_row": 48,
+-            "native_read": 96,
+-            "gram": 1,
+-            "model_build": 1,
+-            "finite_solver": 1,
++            "lp_admission": 1,
+             "model_check": 1,
+             "direction_composition": 1,
++            "native_read": 48,
+             "endpoint_freeze": 1,
+             "endpoint": 3,
+             "postimage": 1
+         },
+-        "complete_boundary_events": 428,
+-        "boundary_event_capacity": 512,
++        "complete_boundary_events": 120,
++        "boundary_event_capacity": 160,
+         "observation_JSON_cap_bytes": 1048576,
+         "clock_fields": "raw process_time and monotonic",
+         "rusage_scope": "RUSAGE_SELF",
+-        "rusage_fields": [
+-            "ru_utime",
+-            "ru_stime",
+-            "ru_minflt",
+-            "ru_majflt",
+-            "ru_inblock",
+-            "ru_oublock",
+-            "ru_nvcsw",
+-            "ru_nivcsw",
+-            "ru_maxrss"
+-        ],
++        "rusage_fields": ["ru_utime", "ru_stime", "ru_minflt", "ru_majflt", "ru_inblock", "ru_oublock", "ru_nvcsw", "ru_nivcsw", "ru_maxrss"],
+         "observations_affect_control_or_candidate_selection": False
+     },
+-         "fixed norm primitive and bounded read-only observation contract")
++         "fixed saved-basis composition and bounded read-only observation contract")
+     need(spec["menu"] == MENU and tuple(spec["train_ids"]) == TRAIN_IDS
+          and spec["eval_ids"] == [], "complete new fixed train-only restoration menu")
+     need(spec["selection"] == {
+@@ -957,7 +1022,7 @@
+          "cpu_affinity": [0], "nice": 15, "file_cap_bytes": FILE_CAP, "total_output_cap_bytes": TOTAL_CAP,
+          "source_file_cap_bytes": 131072, "no_rlimit_as_override": True}, "frozen explicit experiment budget")
+     source_root = Path(TASK) / "source"
+-    expected_sources = {"run_signed_kappa_restoration.py", "native_gradient_reuse.py", "signed_kappa_restoration.py",
++    expected_sources = {"run_lp_endpoints.py", "native_gradient_reuse.py", "lp_direction_composition.py",
+                         "shared_ndu_step.py", "actual_ndu_assessment.py",
+                         "neural_media_codecs.py", "neural_media_model.py", "neural_media_tree.py",
+                         "recursive_ndu_adjoint.py", "neural_ndu_bridge.py", "worker_helpers.py",
+@@ -967,10 +1032,59 @@
+         row = spec["sources"][name]
+         need(row["path"] == str(source_root / name) and row["bytes"] <= 131072, "pinned bounded source location")
+         read_pin(row)
+-    need(Path(__file__).resolve() == source_root / "run_signed_kappa_restoration.py", "executing the admitted driver")
++    need(Path(__file__).resolve() == source_root / "run_lp_endpoints.py", "executing the admitted driver")
+     for role in ("bank_manifest", "bank_root_normal", "checkpoint", "original_bundle", "baseline_assessment",
+                  "native_reuse_binding"):
+         read_pin(spec[role])
++    lp_names = {"ADMISSION.json", "LP_SYSTEM.json", "NUMERICAL.json", "CERTIFICATE.json",
++                "COEFFICIENTS.f64le", "RESULT.json", "RUNTIME.json", "ARTIFACT_MANIFEST.json"}
++    need(set(spec["lp_publication"]) == lp_names, "whole single-LP normal publication")
++    for name, pin in spec["lp_publication"].items():
++        need(pin["path"] == TASK + "/inputs/lp/" + name and pin["bytes"] <= 1 << 20,
++             "bounded complete LP artifact in this task")
++        read_pin(pin)
++    observation = spec["lp_external_observation"]
++    need(observation["path"] == TASK + "/inputs/LP_EXECUTION_STATUS.original.json"
++         and 0 < observation["bytes"] <= 65536,
++         "bounded complete original LP execution observation")
++    read_pin(observation)
++    # The raw observation is pinned provenance. Its external terminal semantics
++    # are checked by ROOT before dispatch, not inferred by rerunning an old job.
++    need(spec["lp_followup_requirement"] == {
++        "ROOT_must_receive_one_normal_LP_terminal_before_dispatch": True,
++        "all8_LP_artifacts_must_be_complete_and_hash_bound": True,
++        "eligible_48_coefficient_artifact_required": True,
++        "no_candidate_or_incomplete_LP_does_not_authorize_generation": True,
++        "LP_source_and_input_unchanged": True,
++        "proxy_flags_do_not_veto_actual_endpoints": True
++    }, "explicit nonautomatic LP-to-generation boundary")
++    need(spec["original_signed_proposal"]["sha256"] ==
++         "a6ac42e64434c7e8a0bc466fc774325df7f4b23760f298f6b499e93a0b3b1bd1"
++         and spec["original_signed_proposal"]["bytes"] == 1320887,
++         "same complete saved basis and represented matrix")
++    read_pin(spec["original_signed_proposal"])
++    need(set(spec["previous_partial"]) == {"result", "rational", "structure"},
++         "three complete old independently received train reference files")
++    reference_expected = {
++        "result": (7384, "426374e6437889e5f4362bd078b9b80e142f56e2c93c16037e054ed7693bd62c"),
++        "rational": (947447, "4e72ed007ab055828434ae7d63f2bb047b56e279699527aeabf7e0443c204c9f"),
++        "structure": (299291, "70d2a34a1da1471680bd4d6ddb17b661185283c14f52a1a38b0ca9c2fcf446b1"),
++    }
++    for role, (size, digest) in reference_expected.items():
++        pin = spec["previous_partial"][role]
++        need(pin["bytes"] == size and pin["sha256"] == digest, "unchanged prior partial reference identity")
++        read_pin(pin)
++    need(spec["history_comparison"] == {
++        "prior_checkpoint_sha256": "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2",
++        "prior_original_kappa_pass_count": 79,
++        "old_point_is_not_thetaF": True,
++        "same_original_theta0_and_total_radius": True,
++        "new_round_filter_and_rank_unchanged": True,
++        "retain_new_history_only_if_exact_H_S_strictly_lexicographically_smaller": True,
++        "equal_H_S_keeps_old_reference": True,
++        "old_model_and_codec_replay": False,
++        "heldout_or_NDU_used_for_ranking": False
++    }, "prior partial result is an explicit reference, not a new anchor or gate")
+     bank_receipt = parse(read_pin(spec["bank_root_normal"]))
+     need(bank_receipt["normal"] is True and bank_receipt["metadata_only"] is True
+          and bank_receipt["model_imports"] == bank_receipt["decoder_calls"] == bank_receipt["training_steps"] == 0
+@@ -1035,7 +1149,7 @@
+     modules = {"torch": torch}
+     ordered = ("neural_media_codecs", "neural_media_model", "neural_media_tree", "recursive_ndu_adjoint",
+                "neural_ndu_bridge", "worker_helpers", "empirical_entropic_interval",
+-               "actual_ndu_assessment", "shared_ndu_step", "native_gradient_reuse", "signed_kappa_restoration")
++               "actual_ndu_assessment", "shared_ndu_step", "native_gradient_reuse", "lp_direction_composition")
+     for name in ordered:
+         check()
+         need(name not in sys.modules or Path(sys.modules[name].__file__).resolve() == source_root / (name + ".py"),
+@@ -1059,7 +1173,7 @@
+ 
+ def freeze_endpoints(checkpoint_raw, layout, direction, modules):
+     media, step, torch, finite = (
+-        modules[k] for k in ("neural_media_model", "shared_ndu_step", "torch", "signed_kappa_restoration"))
++        modules[k] for k in ("neural_media_model", "shared_ndu_step", "torch", "lp_direction_composition"))
+     need(direction.dtype == torch.float64 and tuple(direction.shape) == (827123,)
+          and bool(torch.isfinite(direction).all()), "one shared finite complete masked direction")
+     protection = finite.validate_protected_layout(layout)
+@@ -1134,7 +1248,7 @@
+ def run(spec, modules):
+     assessment, media, step, reuse, finite, torch = (
+         modules[name] for name in ("actual_ndu_assessment", "neural_media_model", "shared_ndu_step",
+-                                  "native_gradient_reuse", "signed_kappa_restoration", "torch"))
++                                  "native_gradient_reuse", "lp_direction_composition", "torch"))
+     initial_rng = bytes(torch.get_rng_state().tolist())
+     checkpoint_raw, bundle_raw = read_pin(spec["checkpoint"]), read_pin(spec["original_bundle"])
+     layout, floors, _originals = original_bundle(bundle_raw, assessment)
+@@ -1152,56 +1266,60 @@
+     WRITER.json("BASELINE_PHASEI_STATUS.json", {
+         "source_assessment": spec["baseline_assessment"], "quality": baseline_status,
+         "no_new_baseline_model_or_NDU_run": True, "no_strict_Slater_assumed": True})
++    previous_reference = admitted_previous_partial(spec, baseline_status, modules)
++    previous_reference_pin = WRITER.json("PRIOR_PARTIAL_REFERENCE.json", previous_reference)
+     binding = parse(read_pin(spec["native_reuse_binding"]))
+     with OBSERVATIONS.phase("native_admission", "saved_48_native_rows"):
+         gradient_records, gradient_root, native_read_gradient, gradient_report = reuse.admit_reuse(
+             binding, read_pin, parse, media.SHAPES, checkpoint_raw, check, PROPOSAL_PROGRESS)
+ 
++    # The reused helper's 2304-contraction field described its original basis-building
++    # consumer. This task explicitly consumes the already saved A and basis scales.
++    need(gradient_report["new_complete_contractions_required"] == 2304,
++         "unchanged historical native helper scope")
++    gradient_report["historical_helper_new_complete_contractions_required"] = 2304
++    gradient_report["new_complete_contractions_required"] = 0
++    gradient_report["this_task_reuses_saved_A_and_original_basis_scales"] = True
++    gradient_report["new_task_scope"] = "complete native finite/layout check and ordered composition only"
++
+     def read_gradient(pin):
+         with OBSERVATIONS.phase("native_read", pin["sha256"]):
+             return native_read_gradient(pin)
+ 
+     need(COUNTS["bank_splits_loaded"] == 1, "one training-only anchor; no new VJP graph")
+-    with OBSERVATIONS.phase("proposal", "single_fixed_signed_kappa_round"):
+-        direction, report = finite.propose_direction(
++    lp_raw = {name: read_pin(pin) for name, pin in spec["lp_publication"].items()}
++    original_proposal_raw = read_pin(spec["original_signed_proposal"])
++    with OBSERVATIONS.phase("proposal", "single_fixed_saved_LP_composition"):
++        direction, report = finite.compose_from_lp(
+             checkpoint_raw, layout, gradient_records, baseline, floors_pairs,
+-            gradient_root, read_gradient, check, PROPOSAL_PROGRESS, OBSERVATIONS)
+-    need(report["solver"]["row_visits"] == 49920
+-         and report["model"]["exact_scaling_checks"] == 2401
+-         and report["fixed_norm_functional_contract"]["fixed_functional_cases"] == 8
+-         and report["basis"]["stream_sha256_verified_files"] == 48
+-         and report["model"]["row_preconditioner"]["square_terms"] == 18915
+-         and report["model"]["row_preconditioner"]["scale_comparisons"] == 975
+-         and report["model"]["row_preconditioner"]["exact_word_scale_checks"] == 19110
+-         and report["exact_model_check"]["rational_multiply_terms"] == 9312,
+-         "complete masked L2, signed-tau, row-scale, exact-check and finite menus")
+-    norm_records = [row["norm_record"] for row in report["fixed_norm_functional_contract"]["records"]]
+-    norm_records += [row["exact_norm"] for row in report["basis"]["basis"]]
+-    need(len(norm_records) == 56 and all(row["integer_scatter_calls"] == 1
+-         and row["integer_coefficient_lanes"] == 5 and row["expanded_index_is_read_only"] is True
+-         and row["additional_stack_int64_words"] == 5 * row["nonzero_words"] for row in norm_records),
+-         "all 56 exact norm calls use the fixed five-lane implementation")
+-    del norm_records
++            lp_raw, original_proposal_raw, parse, read_gradient, check, PROPOSAL_PROGRESS, OBSERVATIONS)
++    need(report["new_VJP_calls"] == report["new_Gram_contractions"]
++         == report["new_exact_norm_calls"] == report["new_solver_calls"] == 0
++         and report["original_basis_scales_preserved"] is True
++         and len(report["direction"]["trace"]) == 48
++         and report["exact_model_check"]["rational_multiply_terms"] == 4608,
++         "whole fixed coefficient composition, no solver or basis reoptimization")
+     validation = gradient_report["validation"]
+-    need(validation["complete_gradient_validation_calls"] == 96
+-         and validation["complete_gradient_validation_bytes"] == 317615232
+-         and validation["block_sha256_checks"] == 1536
+-         and validation["row_validation_calls"] == [2] * 48
++    need(validation["complete_gradient_validation_calls"] == 48
++         and validation["complete_gradient_validation_bytes"] == 158807616
++         and validation["block_sha256_checks"] == 768
++         and validation["row_validation_calls"] == [1] * 48
+          and validation["new_VJP_calls"] == 0,
+-         "norm/composition native rows fully checked; matrix stream adds a third hash pass")
++         "one complete native finite/layout composition pass; postimage is a second full SHA pass")
+     gradient_pin = WRITER.json("NATIVE_REUSE.json", gradient_report)
+     direction_raw = step.float64_words(direction)
+     need(len(direction_raw) == 6616984, "whole P-word F64 direction, not a hash-only direction")
+     direction_pin = WRITER.write("DIRECTION.f64le", direction_raw)
+-    report_pin = WRITER.json("FINITE_PROPOSAL.json", report)
++    report_pin = WRITER.json("LP_COMPOSITION.json", report)
+     model_check = report["exact_model_check"]
+     # Proxy checks may be false. They never skip the complete actual three-endpoint menu.
+     with OBSERVATIONS.phase("endpoint_freeze", "all_three_F32_checkpoints"):
+         saved = freeze_endpoints(checkpoint_raw, layout, direction, modules)
+     frozen_pin = WRITER.json("CANDIDATES_FROZEN.json", {
+-        "schema": "three-text-safe-signed-kappa-F32-endpoints-before-actual-selection.v1",
++        "schema": "three-text-safe-LP-coefficient-F32-endpoints-before-actual-selection.v1",
+         "baseline": spec["checkpoint"], "baseline_assessment": spec["baseline_assessment"],
+-        "native_gradient_reuse": gradient_pin, "direction": direction_pin, "finite_proposal": report_pin,
++        "native_gradient_reuse": gradient_pin, "direction": direction_pin, "LP_composition": report_pin,
++        "prior_received_partial_reference": previous_reference_pin,
+         "new_VJP_calls": 0, "reused_native_rows": 48,
+         "candidates": saved, "all_three_checkpoints_frozen_before_first_new_actual_tree": True,
+         "train_context_ids": list(TRAIN_IDS), "eval_loaded": False,
+@@ -1211,8 +1329,8 @@
+         "proxy_model_failure_does_not_skip_actual_endpoints": True,
+         "fixed_menu": MENU, "automatic_additional_rounds": 0})
+     PROGRESS["candidates_frozen"] = frozen_pin
+-    PROPOSAL_PROGRESS["stage"] = "finite_proposal_complete_pending_actual_acceptance"
+-    del direction, direction_raw, report, gradient_report, _originals, bundle_raw
++    PROPOSAL_PROGRESS["stage"] = "coefficient_composition_complete_pending_actual_acceptance"
++    del direction, direction_raw, report, gradient_report, _originals, bundle_raw, lp_raw, original_proposal_raw
+     gc.collect()
+     endpoints = {}
+     for label, _lambda in LAMBDAS:
+@@ -1258,6 +1376,8 @@
+     decision = restoration_decision(baseline_status, endpoints, modules, model_check)
+     decision["all_candidates_frozen"] = frozen_pin
+     decision_pin = WRITER.json("TRAIN_DECISION_FROZEN.json", decision)
++    historical_comparison = compare_previous_partial(previous_reference, endpoints, decision, modules)
++    historical_pin = WRITER.json("PRIOR_PARTIAL_COMPARISON.json", historical_comparison)
+     PROGRESS.update(stage="fixed_menu_complete", decision=decision_pin)
+     need(bytes(torch.get_rng_state().tolist()) == initial_rng, "no Torch random draw")
+     with OBSERVATIONS.phase("postimage", "all_original_inputs_and_created_payloads"):
+@@ -1280,18 +1400,23 @@
+             "bank_train_files": train_inputs, "bank_train_file_count": len(train_inputs),
+             "prior_scientific_output_files": output_postimages, "all_readback_equal": True,
+             "baseline_unchanged": True, "all16_shared_blocks_present_in_every_checkpoint": True})
+-    return {"status": "COMPLETE_FIXED_THREE_ENDPOINT_SIGNED_KAPPA_RESTORATION",
++    return {"status": "COMPLETE_FIXED_THREE_ENDPOINT_LP_COEFFICIENT_RESTORATION",
+             "fixed_menu_completed": True, "restoration_status": decision["restoration_status"],
+             "candidates_frozen": frozen_pin, "training_decision_frozen": decision_pin,
++            "prior_partial_reference": previous_reference_pin, "prior_partial_comparison": historical_pin,
++            "historically_retained_progress_origin": historical_comparison["historically_retained_progress_origin"],
++            "historically_retained_label": historical_comparison["historically_retained_label"],
+             "selected_restoration_label": decision["selected_restoration_label"],
+             "thetaF_label": decision["thetaF_label"], "checkpoint_pins": saved,
+             "all_quality_gate_positions": positions, "exact_available_quality_positions": available_positions,
+             "source_quality_gradient_is_frozen_feedback_proxy": True,
+             "new_VJP_calls": 0, "reused_native_rows": 48,
+-            "text_projection_and_rescaling_are_distinct_from_equivalent_tau_model": True,
++            "same_original_text_projection_and_saved_basis_scales": True,
++            "new_exact_norm_calls": 0, "new_Gram_contractions": 0, "new_solver_calls": 0,
++            "LP_data_solver_not_replayed_and_no_new_gradient_computed": True,
+             "signed_original_kappa_with_no_added_baseline_nonregression_gate": True,
+             "proxy_checks_separate_from_actual_endpoint_selection": True,
+-            "new_solver_iterates_not_claimed_equal_to_old": True,
++            "original_theta0_and_total_actual_F32_radius_remain_unchanged": True,
+             "actual_cpu_rng_state_unchanged_sha256": sha(initial_rng),
+             "objective_arms_started": 0, "heldout_contexts_loaded": 0, "cold_reloads_performed": 0,
+             "encoder_forward_or_training": False, "actual_sampling_calls": 0,
+@@ -1339,7 +1464,7 @@
+             "scope": "single scientific process through work/prefix handling; before final RESULT/manifest serialization"}
+         WRITER.json("RUNTIME.json", RUNTIME, final=True)
+         result.update(schema=SCHEMA, input_sha256=args.input_sha256, counters=dict(COUNTS),
+-                      proposal_completed=PROPOSAL_PROGRESS.get("stage") == "finite_proposal_complete_pending_actual_acceptance",
++                      proposal_completed=PROPOSAL_PROGRESS.get("stage") == "coefficient_composition_complete_pending_actual_acceptance",
+                       publication_complete=True)
+         WRITER.json("RESULT.json", result, final=True)
+         manifest = {"schema": "complete-normal-or-failure-prefix.v1", "files": list(WRITER.entries),

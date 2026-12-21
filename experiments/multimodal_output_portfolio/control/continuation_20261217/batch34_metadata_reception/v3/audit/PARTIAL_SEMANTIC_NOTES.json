@@ -1,0 +1,711 @@
+{
+  "schema": "hepta-batch34-long-file-partial-semantic-notes-v1",
+  "notes": [
+    {
+      "id": "b34p001",
+      "path": "codex-rs/app-server-protocol/src/protocol/thread_history.rs",
+      "git_blob": "9b2028f8dcdb1bd4beddbc43681edcafd27f283e",
+      "read_ids": [
+        "b34r001",
+        "b34r002",
+        "b34r003",
+        "b34r004",
+        "b34r005",
+        "b34r006"
+      ],
+      "ranges": [
+        [
+          1,
+          125
+        ],
+        [
+          126,
+          279
+        ],
+        [
+          280,
+          410
+        ],
+        [
+          411,
+          494
+        ],
+        [
+          495,
+          636
+        ],
+        [
+          637,
+          771
+        ]
+      ],
+      "semantic_summary_zh": "ThreadHistoryBuilder 是 rollout/event→Turn/ThreadItem 投影和增量去重器。回放 UI 状态与冷恢复执行资格明确分开：只有逻辑tail、非最大generation、匹配Ready/InterruptedConfirmed及允许abort reason，再有fingerprint/replay binding才提供候选；源码未执行。初始已读部分没有模型数值forward或权重加载。",
+      "key_ranges": [
+        {
+          "lines": [
+            83,
+            92
+          ],
+          "meaning": "持久rollout转Turn入口"
+        },
+        {
+          "lines": [
+            156,
+            235
+          ],
+          "meaning": "批内按turn/item合并，rollback移除先前变更"
+        },
+        {
+          "lines": [
+            295,
+            354
+          ],
+          "meaning": "恢复资格须显式持久marker及可递增generation，Interrupted展示不足以授权"
+        },
+        {
+          "lines": [
+            474,
+            524
+          ],
+          "meaning": "原事件/恢复绑定投影；replay-applied绑定不再次纳入"
+        },
+        {
+          "lines": [
+            588,
+            749
+          ],
+          "meaning": "用户、reasoning、部分materialized item按类型处理"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "入口注释提到TurnContext.turn_id，而当前匹配分支忽略TurnContext；是否只是旧注释需结合剩余完整实现和测试，不先列生产缺陷。"
+      ],
+      "full_file_credit": 0,
+      "source_execution": false
+    },
+    {
+      "id": "b34p002",
+      "path": "codex-rs/app-server-protocol/src/protocol/thread_history.rs",
+      "git_blob": "9b2028f8dcdb1bd4beddbc43681edcafd27f283e",
+      "read_ids": [
+        "b34r007",
+        "b34r008",
+        "b34r009",
+        "b34r010",
+        "b34r011",
+        "b34r012"
+      ],
+      "ranges": [
+        [
+          772,
+          898
+        ],
+        [
+          899,
+          1031
+        ],
+        [
+          1032,
+          1166
+        ],
+        [
+          1167,
+          1309
+        ],
+        [
+          1310,
+          1426
+        ],
+        [
+          1427,
+          1542
+        ]
+      ],
+      "semantic_summary_zh": "展示 reducer 将 exec/dynamic tool 的迟到完成按显式 turn_id 归位；MCP/image/collab 事件装配为展示项，collab call Completed 只表示工具调用完成，agent_states 仍单独保留。恢复marker按generation、binding、tail/abort reason处理，Unready保守移除旧执行资格；同ID重新启动保留原history但清空旧terminal/provenance。只读普通生命周期，无重跑或资格放松。",
+      "key_ranges": [
+        {
+          "lines": [
+            772,
+            875
+          ],
+          "meaning": "exec/dynamic完成按事件turn_id关联，时序与owner明确"
+        },
+        {
+          "lines": [
+            908,
+            993
+          ],
+          "meaning": "MCP/image结果只投影保存字段，不执行模型"
+        },
+        {
+          "lines": [
+            995,
+            1243
+          ],
+          "meaning": "collab call状态与agent状态分别表示"
+        },
+        {
+          "lines": [
+            1322,
+            1483
+          ],
+          "meaning": "abort及Ready/Unready/InterruptedConfirmed的持久回放边界"
+        },
+        {
+          "lines": [
+            1485,
+            1540
+          ],
+          "meaning": "同ID恢复attempt保留items/原start time，重置资格"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "full_file_credit": 0,
+      "source_execution": false
+    },
+    {
+      "id": "b34p003",
+      "path": "codex-rs/app-server-protocol/src/protocol/thread_history.rs",
+      "git_blob": "9b2028f8dcdb1bd4beddbc43681edcafd27f283e",
+      "read_ids": [
+        "b34r013",
+        "b34r014",
+        "b34r015",
+        "b34r016",
+        "b34r017",
+        "b34r018"
+      ],
+      "ranges": [
+        [
+          1543,
+          1671
+        ],
+        [
+          1672,
+          1817
+        ],
+        [
+          1818,
+          1965
+        ],
+        [
+          1966,
+          2097
+        ],
+        [
+          2098,
+          2244
+        ],
+        [
+          2245,
+          2393
+        ]
+      ],
+      "semantic_summary_zh": "已完成ThreadHistoryBuilder生产段至1945行：terminal清资格、rollback清历史generation相关资格，turn-scoped未知ID的item被丢弃并记warn；legacy implicit turn按rollout位置或UUID建ID。图片/音频只被转成UserInput或tool content字段。1947起为普通投影单元测试，已读legacy附件、review ID、去重和sleep恢复；不运行测试，不把附件URL或保存路径当成encoder或数值checkpoint。",
+      "key_ranges": [
+        {
+          "lines": [
+            1551,
+            1607
+          ],
+          "meaning": "terminal事件更新状态/时间并移除恢复资格"
+        },
+        {
+          "lines": [
+            1619,
+            1648
+          ],
+          "meaning": "rollback清资格与截断展示history"
+        },
+        {
+          "lines": [
+            1709,
+            1738
+          ],
+          "meaning": "turn-scoped item精确绑定已知turn，不把未知ID转给当前turn"
+        },
+        {
+          "lines": [
+            1793,
+            1851
+          ],
+          "meaning": "图片、音频载体字段投影/转换，无数值encoder"
+        },
+        {
+          "lines": [
+            2002,
+            2393
+          ],
+          "meaning": "已读普通UI投影测试和附件字段恢复"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "full_file_credit": 0,
+      "source_execution": false
+    },
+    {
+      "id": "b34p004",
+      "path": "codex-rs/app-server-protocol/src/protocol/thread_history.rs",
+      "git_blob": "9b2028f8dcdb1bd4beddbc43681edcafd27f283e",
+      "read_ids": [
+        "b34r019",
+        "b34r020",
+        "b34r021",
+        "b34r022",
+        "b34r023",
+        "b34r024"
+      ],
+      "ranges": [
+        [
+          2394,
+          2515
+        ],
+        [
+          2516,
+          2642
+        ],
+        [
+          2643,
+          2775
+        ],
+        [
+          2776,
+          2931
+        ],
+        [
+          2932,
+          3079
+        ],
+        [
+          3080,
+          3218
+        ]
+      ],
+      "semantic_summary_zh": "普通单元测试继续覆盖扩展image-generation字段、legacy exec upsert保留plugin/script关联及合成占位串redaction、user client_id、agent phase/delivery、交错reasoning、abort/rollback与显式turn steering。image-generation fixture把status/result/failure等原字段照录，不产生图片或证明质量。测试中的命令和占位token均为源码数据，未执行/访问真实凭据。",
+      "key_ranges": [
+        {
+          "lines": [
+            2388,
+            2447
+          ],
+          "meaning": "extension image generation保存字段恢复"
+        },
+        {
+          "lines": [
+            2449,
+            2593
+          ],
+          "meaning": "legacy command插件来源与合成占位文本的既有redaction回归"
+        },
+        {
+          "lines": [
+            2595,
+            2766
+          ],
+          "meaning": "client_id/phase/delivery/image failure字段保真"
+        },
+        {
+          "lines": [
+            2823,
+            3129
+          ],
+          "meaning": "abort/rollback/显式turn steering普通回放"
+        },
+        {
+          "lines": [
+            3131,
+            3218
+          ],
+          "meaning": "仅completion事件也可重建工具展示项的测试"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "full_file_credit": 0,
+      "source_execution": false
+    },
+    {
+      "id": "b34p005",
+      "path": "codex-rs/app-server-protocol/src/protocol/thread_history.rs",
+      "git_blob": "9b2028f8dcdb1bd4beddbc43681edcafd27f283e",
+      "read_ids": [
+        "b34r025",
+        "b34r026",
+        "b34r027",
+        "b34r028",
+        "b34r029",
+        "b34r030"
+      ],
+      "ranges": [
+        [
+          3219,
+          3347
+        ],
+        [
+          3348,
+          3470
+        ],
+        [
+          3471,
+          3598
+        ],
+        [
+          3599,
+          3729
+        ],
+        [
+          3730,
+          3861
+        ],
+        [
+          3862,
+          4010
+        ]
+      ],
+      "semantic_summary_zh": "普通投影测试覆盖MCP结果meta/app context、dynamic text/image/audio、declined exec/patch及guardian展示、迟到exec按原turn归属、未知turn-scoped完成不错误归给当前turn、patch开始/审批请求的进行中快照。测试命令字符串只是事件数据；不请求/修改审批，不运行命令或工具。",
+      "key_ranges": [
+        {
+          "lines": [
+            3266,
+            3343
+          ],
+          "meaning": "MCP result/meta以及app关联字段保真"
+        },
+        {
+          "lines": [
+            3345,
+            3427
+          ],
+          "meaning": "dynamic多模态返回字段投影"
+        },
+        {
+          "lines": [
+            3429,
+            3685
+          ],
+          "meaning": "原审批/拒绝/进行中事件准确表示，不改变权限"
+        },
+        {
+          "lines": [
+            3687,
+            3889
+          ],
+          "meaning": "迟到或未知turn的完成事件普通归属回归"
+        },
+        {
+          "lines": [
+            3891,
+            4010
+          ],
+          "meaning": "patch进行中/审批请求展示快照"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "full_file_credit": 0,
+      "source_execution": false
+    },
+    {
+      "id": "b34p006",
+      "path": "codex-rs/app-server-protocol/src/protocol/thread_history.rs",
+      "git_blob": "9b2028f8dcdb1bd4beddbc43681edcafd27f283e",
+      "read_ids": [
+        "b34r031",
+        "b34r032",
+        "b34r033",
+        "b34r034",
+        "b34r035",
+        "b34r036"
+      ],
+      "ranges": [
+        [
+          4011,
+          4149
+        ],
+        [
+          4150,
+          4289
+        ],
+        [
+          4290,
+          4427
+        ],
+        [
+          4428,
+          4561
+        ],
+        [
+          4562,
+          4683
+        ],
+        [
+          4684,
+          4828
+        ]
+      ],
+      "semantic_summary_zh": "普通history测试确认迟到terminal/embedded error/abort只作用原turn；compaction-only turn保留；同一logical turn恢复不重复用户项且保留原start time。rollback后重开测试是显示历史identity恢复，不单独证明允许重新执行。collab spawn调用完成可对应agent仍Running，send-input调用成功可对应agent Interrupted；两种状态有明确不同语义。out-of-turn/request错误不把已完成turn改写失败。",
+      "key_ranges": [
+        {
+          "lines": [
+            4029,
+            4275
+          ],
+          "meaning": "迟到terminal/error/abort与当前turn隔离"
+        },
+        {
+          "lines": [
+            4277,
+            4515
+          ],
+          "meaning": "compaction及logical turn恢复的展示identity/不重复用户项"
+        },
+        {
+          "lines": [
+            4517,
+            4702
+          ],
+          "meaning": "collab工具完成与子agent状态分离的原回归"
+        },
+        {
+          "lines": [
+            4704,
+            4828
+          ],
+          "meaning": "非turn级错误与stream failure区别，后续测试尚待读完"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "full_file_credit": 0,
+      "source_execution": false
+    },
+    {
+      "id": "b34p007",
+      "path": "codex-rs/app-server-protocol/src/protocol/thread_history.rs",
+      "git_blob": "9b2028f8dcdb1bd4beddbc43681edcafd27f283e",
+      "read_ids": [
+        "b34r037",
+        "b34r038",
+        "b34r039",
+        "b34r040",
+        "b34r041",
+        "b34r042"
+      ],
+      "ranges": [
+        [
+          4829,
+          4965
+        ],
+        [
+          4966,
+          5101
+        ],
+        [
+          5102,
+          5239
+        ],
+        [
+          5240,
+          5377
+        ],
+        [
+          5378,
+          5510
+        ],
+        [
+          5511,
+          5647
+        ]
+      ],
+      "semantic_summary_zh": "剩余投影测试覆盖stream/embedded错误保持失败、hook prompt双载体、迟到子agent活动、忽略普通user ResponseItem以避免重复、批内变更去重/rollback移除。5403起已有专门恢复资格回归，明确legacy/replay-applied绑定无执行资格、无marker/旧generation/同ID重启不继承旧资格、受控中断需独立持久确认；故不能把之前展示恢复测试当成全部资格测试，也不能称资格完全缺测试。",
+      "key_ranges": [
+        {
+          "lines": [
+            4798,
+            4916
+          ],
+          "meaning": "失败状态不会因无error terminal被误重写"
+        },
+        {
+          "lines": [
+            4918,
+            5094
+          ],
+          "meaning": "hook/subagent/普通ResponseItem的不同投影规则"
+        },
+        {
+          "lines": [
+            5096,
+            5401
+          ],
+          "meaning": "增量change-set完整快照、去重及移除"
+        },
+        {
+          "lines": [
+            5403,
+            5647
+          ],
+          "meaning": "已读原恢复资格专门普通回归，末尾仍待完整读取"
+        }
+      ],
+      "ordinary_gaps_zh": [],
+      "full_file_credit": 0,
+      "source_execution": false
+    },
+    {
+      "id": "b34p008",
+      "path": "codex-rs/core/src/context_manager/history_tests.rs",
+      "git_blob": "8b5e5a9a4b53caddc065202c83ceed3ec0144b23",
+      "read_ids": [
+        "b34r087",
+        "b34r088",
+        "b34r089",
+        "b34r090",
+        "b34r091",
+        "b34r092",
+        "b34r093"
+      ],
+      "ranges": [
+        [
+          1,
+          132
+        ],
+        [
+          133,
+          287
+        ],
+        [
+          288,
+          442
+        ],
+        [
+          443,
+          589
+        ],
+        [
+          590,
+          735
+        ],
+        [
+          736,
+          862
+        ],
+        [
+          863,
+          999
+        ]
+      ],
+      "semantic_summary_zh": "前999行完整静态测试阅读：共享COW快照、contextual user过滤、world-state基线清理与legacy归并；新增local items预算与无模型项时为0的显式合同；metadata保持、恢复前缀正常还原/拒绝时原子性、跨agent instruction边界；按Text/Image/Audio模态替换不支持载荷并保持metadata标注。",
+      "key_ranges": [
+        {
+          "lines": [
+            123,
+            257
+          ],
+          "meaning": "快照/版本、worldstate基线测试"
+        },
+        {
+          "lines": [
+            413,
+            467
+          ],
+          "meaning": "无model-generated项时尾部预算0为显式已存在测试，不单独列bug"
+        },
+        {
+          "lines": [
+            529,
+            671
+          ],
+          "meaning": "恢复边界接口与metadata不变性测试，未涉及密码分析"
+        },
+        {
+          "lines": [
+            724,
+            999
+          ],
+          "meaning": "用户和普通/custom工具输出媒体裁剪及支持时保留"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "432行注释算术和最终断言不一致：断言32是按逐项rounding的既有预期；只属注释问题。"
+      ],
+      "full_file_credit": 0,
+      "source_execution": false
+    },
+    {
+      "id": "b34p009",
+      "path": "codex-rs/core/src/context_manager/history_tests.rs",
+      "git_blob": "8b5e5a9a4b53caddc065202c83ceed3ec0144b23",
+      "read_ids": [
+        "b34r094",
+        "b34r095",
+        "b34r096",
+        "b34r097",
+        "b34r098",
+        "b34r099"
+      ],
+      "ranges": [
+        [
+          1000,
+          1148
+        ],
+        [
+          1149,
+          1282
+        ],
+        [
+          1283,
+          1410
+        ],
+        [
+          1411,
+          1558
+        ],
+        [
+          1559,
+          1708
+        ],
+        [
+          1709,
+          1867
+        ]
+      ],
+      "semantic_summary_zh": "1000–1867行：图像生成结果在无image支持时清空但调用记录保留，base说明token增量；首项删除覆盖function/output/local-shell/custom配对；rollback保留session前缀、移除pre-turn上下文，保留幸存content annotations且mixed bundle清reference；工具文本截断和head/tail标记；release-only正常化缺输出修补及orphan清理。",
+      "key_ranges": [
+        {
+          "lines": [
+            1006,
+            1124
+          ],
+          "meaning": "图像结果裁剪与配对删除"
+        },
+        {
+          "lines": [
+            1156,
+            1459
+          ],
+          "meaning": "回滚prefix/context/annotations/reference完整合同"
+        },
+        {
+          "lines": [
+            1518,
+            1719
+          ],
+          "meaning": "截断标记、预算与head/tail测试"
+        },
+        {
+          "lines": [
+            1721,
+            1867
+          ],
+          "meaning": "缺call/output修补测试被cfg(not(debug_assertions))限制"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "删除首项测试尚未断言history_version变化；需追消费者后才确定是否功能缺口。",
+        "release-only测试不能当默认debug门已覆盖，也未在本批运行任何test。"
+      ],
+      "full_file_credit": 0,
+      "source_execution": false
+    }
+  ],
+  "additional_coverage_credit": 0,
+  "superseded_for_full_file_completion_by": "COMPLETE_READ_INPUT.json"
+}

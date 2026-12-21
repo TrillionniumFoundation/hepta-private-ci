@@ -1,0 +1,22 @@
+{
+  "schema": "hepta-batch34-local-write-interruption-v1",
+  "observation": {
+    "session_id": 49905,
+    "initial_chunk_id": "51e38c",
+    "second_chunk_id": "51f060",
+    "second_output": "{\"saved_reads\": 136, \"saved_notes\": 36}\n",
+    "final": {
+      "chunk_id": "8a98d1",
+      "wall_time_seconds": 5.000759894,
+      "session_id": 49905,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "uncertain_until_verified": true,
+    "last_poll_error": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+    "session_no_longer_available": true,
+    "local_state_requires_read_only_reconciliation": true
+  },
+  "disposition": "Original uncertain metadata session was not resubmitted. All later full reads and notes retained in functions.store; canonical immutable delivery may precede local restoration. Do not claim that working-file final bytes are complete.",
+  "project_execution": false
+}

@@ -1,0 +1,212 @@
+{
+  "schema": "hepta.batch34.git-js-independent-input.v3",
+  "execution_authority": "ROOT-only",
+  "prepared_only": true,
+  "source_execution_authorized": false,
+  "metadata_receiver_execution_by_ROOT": true,
+  "execution_attempt_id": "batch34-git-js-independent-reception-v3",
+  "intended_library_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch34_git_js_reception_v3",
+  "adapter_source": {
+    "name": "receive_metadata.js",
+    "bytes": 42635,
+    "sha256": "57dac3200ba6e8e63608241378789ddd8d78c70d3eea99226991eb9771f89fd4",
+    "git_blob": "d4edaed353436396835808addc649372d46beb36"
+  },
+  "hash_helper": {
+    "name": "SHA_GIT_HELPER.original.js",
+    "bytes": 3103,
+    "sha256": "9c6632db9e00b8bea8d2433eb2a5e988fd1ef370ae83ca9ab9e5ff39792d7dca",
+    "git_blob": "1fbd35d69d8e24fd9fa5d09de2212a68bf77990a"
+  },
+  "dependency_plan": {
+    "name": "DEPENDENCIES_PREFLIGHT.original.json",
+    "bytes": 39552,
+    "sha256": "8ced7c70e592da81cd1490b05a4ee38f2ff7be7568968a3dbc4aa948dd18cb0e",
+    "git_blob": "a39838a0e2255be88792fc5754f344e6b3dd8221"
+  },
+  "original_python_receiver": {
+    "bytes": 40558,
+    "sha256": "9f2c60d84c8ac2e5f88d30b23fce84e0939698eabeb6023630e90e53d518b1b9",
+    "git_blob": "91c1766f08632247c2bd696cdab464c8f0e39516"
+  },
+  "original_python_input": {
+    "bytes": 9168,
+    "sha256": "22a1411232b56d61dc5543a46c00c7f104bef7b227fa8dfe4dcaf732201878fd",
+    "git_blob": "0aba7e9eeed4bf97f00e47eb8864beecb30139b2"
+  },
+  "original_python_receiver_executed": false,
+  "old_Python_CPU_RLIMIT_observed": false,
+  "limits": {
+    "single": 8388608,
+    "total": 67108864,
+    "output": 8388608,
+    "wall_ms": 60000,
+    "checks": 4000000
+  },
+  "carrier": {
+    "name": "functions V8 pure metadata",
+    "CPU_time_measured": false,
+    "CPU_limit_enforced": false,
+    "memory_limit_enforced": false,
+    "wall_limit_kind": "60s cooperative Date.now work/normal-publication; separate <=5s bounded failure serialization/hash. Git fetch/publication latency excluded. Same8MiB combined output cap. New prospective budget after two preserved30s failures; no original Python CPU/RLIMIT execution."
+  },
+  "dependency_files": 101,
+  "one_pass_bytes": 15300048,
+  "two_pass_original_bytes": 30600096,
+  "transport": {
+    "full_fetches_per_path": 2,
+    "original_JSON_not_rewritten": true,
+    "existing_local_files_not_read_or_claimed": true,
+    "old_Python_process_not_replayed": true,
+    "no_H_or_ref_calls": true,
+    "mode": "reuse-completed-v1-two-fetch-strings",
+    "new_dependency_fetches": 0,
+    "reused_original_full_fetch_count": 202,
+    "source_store_key": "b34-git-js-independent-reception-v1:transport_files",
+    "missing_or_partial_cache_action": "stop before receiver; no automatic dependency refetch or old receiver replay",
+    "full_original_and_postimage_pins_revalidated_by_v3": true
+  },
+  "output_files": [
+    "VERIFIED_UNIONS.json",
+    "READ_COVERAGE.json",
+    "INPUT_POSTIMAGES.json",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "scope": "Full original Python data predicates: bytes, duplicate keys, exact slices/replacements, complete sets, DD25 transition, historical receipts. No extra semantic credit.",
+  "candidate_only": {
+    "fixed": 1693,
+    "DD25": 1695,
+    "ROOT_acceptance_pending": true,
+    "whole_repository_complete": false
+  },
+  "failure_policy": "Preserve v1 and v2 immutable failures unchanged. Independent v3 attempt with60s cooperative work; other caps and all data predicates unchanged. No automatic retry. Failure publication remains separately bounded and retains checks/phase/error.",
+  "prior_failure": {
+    "name": "ROOT_RECEIVER_ORIGINAL.v1.json",
+    "bytes": 1029,
+    "sha256": "5d96c12e50bd85ae671e35aa4b2ecfcefd1cb9b6347b08ee9da9b2334bdcf028",
+    "git_blob": "da4a6a979e0e69b6812fb354f4d316dec8f2c3c4"
+  },
+  "failure_publication_limits": {
+    "wall_ms": 5000,
+    "bytes": 131072,
+    "checks": 32
+  },
+  "cache": {
+    "original_pin_scope": "one immutable original string and complete pin per logical path; expected pin checks remain at every read",
+    "postimage_scope": "all101 fresh strings independently rehashed, never served by original pin cache",
+    "line_scope": "exact immutable raw string -> original byte-line split; no slice hash cache"
+  },
+  "static_status": {
+    "author_receiver_calls": 0,
+    "source_not_executed_or_imported": true,
+    "no_runtime_speedup_claim": true,
+    "ROOT_full_review_and_unique_execution_required": true
+  },
+  "prior_v2_receipt": {
+    "name": "ROOT_RECEIVER_ORIGINAL.v2.json",
+    "bytes": 2309,
+    "sha256": "078c609222342b4c1f648e8be760bafabc68f8c82f7e63eb4e8dfa9387bb0995",
+    "git_blob": "3a66ced0a4ac3efeba639a626d6a2ee9e983cf87"
+  },
+  "prior_v2_failure": {
+    "name": "ROOT_FAILURE.v2.json",
+    "bytes": 38895,
+    "sha256": "646e0f1a1b03017b2aae3052850d71357a2927116cc8022c9a6312694d9cdb03",
+    "git_blob": "959e522c73e1560efaa921041fa717721ffad176"
+  },
+  "prior_attempts_preserved": {
+    "v1": {
+      "DEL": {
+        "bytes": 5456,
+        "sha256": "c4749ae322eba2604dd355d87efb287d03927ce7cd04080d7954279b0e660896",
+        "git_blob": "255e6d9c83e908402df4f3ab202150dee23c9b2b"
+      },
+      "source": {
+        "bytes": 38819,
+        "sha256": "55540d3602b97615bf30f379b7abf8b1109d0fe4c26435bc6bc92c2a32e4259f",
+        "git_blob": "b6a731633e89874309f82a57155efca1ed5cf3d9"
+      },
+      "input": {
+        "bytes": 2886,
+        "sha256": "c72fd2bf459e6e6190119e4a5f2ead0b98d75a5620edc140b68dcca44ebff0aa",
+        "git_blob": "b49592e407a4c6112ba1e71520447678864586fd"
+      },
+      "process": {
+        "bytes": 3611,
+        "sha256": "126dfc9c3c4b4397995aab33d01b3b7e54d0d4b97882b07fe641f36ec0814a38",
+        "git_blob": "399918f4b5937eb77df3d21a389618505a82dee3"
+      },
+      "ROOT_original": {
+        "bytes": 1029,
+        "sha256": "5d96c12e50bd85ae671e35aa4b2ecfcefd1cb9b6347b08ee9da9b2334bdcf028",
+        "git_blob": "da4a6a979e0e69b6812fb354f4d316dec8f2c3c4"
+      },
+      "coverage_increase_from_failed_v1": 0,
+      "old_Python_executed": false
+    },
+    "v2": {
+      "DEL": {
+        "bytes": 6533,
+        "sha256": "bddf0f286b8d13282961ecafab4e8bd482078359038355437ade0a53aff647eb",
+        "git_blob": "a68a09261f9710de59b77c262ca16e31738a07ea"
+      },
+      "source": {
+        "bytes": 42401,
+        "sha256": "988401584cb6760d5759bd257bb80a7c0277fbe1c73f67f629b9eb4dd0add315",
+        "git_blob": "75a175e133af6c90eeac94e993ae289a34f15ac2"
+      },
+      "input": {
+        "bytes": 5469,
+        "sha256": "787cfcdae711b8da22561b8a476003bbcca2d244fcb20a88a1b97220b42f2d1a",
+        "git_blob": "92cf372359aab8503a3288629a249cf30c685b58"
+      },
+      "run": {
+        "bytes": 6347,
+        "sha256": "8a36d28009cbfdd2d8340f092487fba9e31575e7e3e350ca40946916fdd10e58",
+        "git_blob": "5b0da209a850a65a2adefa9d3b2cd09366add5df"
+      },
+      "process": {
+        "bytes": 4695,
+        "sha256": "3b2f1836b8cb35dff0f181886a9808ff009f2dbdc717328440b0bfd5e0c82d36",
+        "git_blob": "b544870efff1ac30a3bf6becdd15b76dbd020d7c"
+      },
+      "ROOT_original": {
+        "name": "ROOT_RECEIVER_ORIGINAL.v2.json",
+        "bytes": 2309,
+        "sha256": "078c609222342b4c1f648e8be760bafabc68f8c82f7e63eb4e8dfa9387bb0995",
+        "git_blob": "3a66ced0a4ac3efeba639a626d6a2ee9e983cf87"
+      },
+      "FAILURE": {
+        "name": "ROOT_FAILURE.v2.json",
+        "bytes": 38895,
+        "sha256": "646e0f1a1b03017b2aae3052850d71357a2927116cc8022c9a6312694d9cdb03",
+        "git_blob": "959e522c73e1560efaa921041fa717721ffad176"
+      },
+      "normal": false,
+      "publication_complete": true,
+      "coverage_increase_from_failed_v2": 0,
+      "old_Python_executed": false
+    }
+  },
+  "budget_change": {
+    "work_wall_ms": {
+      "old": 30000,
+      "new": 60000
+    },
+    "only_resource_cap_change": true,
+    "v2_observed_work_wall_ms": 31180,
+    "v2_checks": 1754008,
+    "v2_phase": "postimage-validation",
+    "v2_original_full_pins": 101,
+    "v2_postimage_full_pins": 39,
+    "remaining_postimage_full_pins": 62,
+    "v2_original_input_bytes_read": 25344054,
+    "remaining_original_input_bytes": 5256042,
+    "remaining_normal_publication_outputs": 5,
+    "retained_normal_input_fetches": 202,
+    "all_original_predicates_preserved": true,
+    "prior_partial_success_not_admission": true,
+    "no_runtime_completion_guarantee": true
+  }
+}

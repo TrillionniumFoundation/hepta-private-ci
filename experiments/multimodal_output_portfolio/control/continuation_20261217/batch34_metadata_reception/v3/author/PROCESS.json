@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.batch34.git-js-ROOT-process-contract.v3",
+  "prepared_only": true,
+  "author_receiver_executions": 0,
+  "ROOT_unique_executor": true,
+  "input": {
+    "name": "INPUT.json",
+    "bytes": 8404,
+    "sha256": "48c0b470b47f15ca4958c7a637c374ca469fabb985ac651e9d6a92b48bfdc96c",
+    "git_blob": "f616904b827d6672ef78133127c227f8fdc2fef6"
+  },
+  "source": {
+    "bytes": 42635,
+    "sha256": "57dac3200ba6e8e63608241378789ddd8d78c70d3eea99226991eb9771f89fd4",
+    "git_blob": "d4edaed353436396835808addc649372d46beb36"
+  },
+  "run": {
+    "name": "RUN.js",
+    "bytes": 7328,
+    "sha256": "3d0043da0c766f2fecd4e70cb8c13cefdea8baf9cf164d89f10b7650a51db391",
+    "git_blob": "e6920242a084572b5a256eef1d95593c59f7daec"
+  },
+  "carrier": "functions.exec JavaScript metadata; not exec_command, Python or H",
+  "functions_exec_bootstrap": "const r = await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:\"TrillionniumFoundation/hepta-private-ci\",blob_sha:\"e6920242a084572b5a256eef1d95593c59f7daec\"});\nconst h = await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:\"TrillionniumFoundation/hepta-private-ci\",blob_sha:\"1fbd35d69d8e24fd9fa5d09de2212a68bf77990a\"});\nif (r.isError===true||h.isError===true||typeof r.structuredContent?.content!==\"string\"||typeof h.structuredContent?.content!==\"string\") throw Error(\"Complete reviewed control text required\");\nconst H = new Function(h.structuredContent.content+\"\\nreturn {pinText};\")();\nconst p=H.pinText(r.structuredContent.content);\nif(p.bytes!==7328||p.sha256!==\"3d0043da0c766f2fecd4e70cb8c13cefdea8baf9cf164d89f10b7650a51db391\"||p.git_blob!==\"e6920242a084572b5a256eef1d95593c59f7daec\")throw Error(\"ROOT-reviewed v3 run identity\");\nconst AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;\nawait new AsyncFunction(\"tools\",\"store\",\"load\",\"text\",r.structuredContent.content)(tools,store,load,text);\n",
+  "limits": {
+    "single": 8388608,
+    "total": 67108864,
+    "output": 8388608,
+    "wall_ms": 60000,
+    "checks": 4000000
+  },
+  "failure_publication_limits": {
+    "wall_ms": 5000,
+    "bytes": 131072,
+    "checks": 32
+  },
+  "dispatch": "ROOT full-reads source/helper/INPUT/RUN/diff and this contract, verifies the retained v1 transport array is present, then executes this new bootstrap once. It never evaluates old receiver code.",
+  "transport": {
+    "retained_source_key": "b34-git-js-independent-reception-v1:transport_files",
+    "original_logical_paths": 101,
+    "normal_completed_original_fetches": 202,
+    "new_dependency_fetches": 0,
+    "one_pass_original_bytes": 15300048,
+    "two_pass_original_bytes": 30600096,
+    "missing_cache": "stop, no automatic fresh transport, no historical attempt replay",
+    "original_and_postimage_strings_hashed_again_inside_v3": true
+  },
+  "clock_scope": "New60s cooperative work and normal serialization/hash; separate failure-only5s,32checks,128KiB detail within unchanged8MiB total output. Network latency excluded. No CPU/process-memory/RLIMIT claim. The two prior30s attempts remain failed; no success or coverage inferred.",
+  "work_counts": {
+    "normal_original_full_pin_computations": 101,
+    "normal_independent_postimage_full_pin_computations": 101,
+    "line_decompositions_at_most": 56,
+    "original_line_function_calls_on_complete_fixed_menu": 268,
+    "range_hashes_and_replacement_hashes_preserved": true,
+    "no_runtime_speedup_measurement": true
+  },
+  "publication": {
+    "normal_data_outputs": 5,
+    "possible_failure_detail": "FAILURE.json",
+    "failure_top_level_preserves_checks_phase_reason_even_if_detail_cannot_fit": true,
+    "normal_Git_create_fullfetch_receipt_required": true,
+    "ROOT_final_coverage_acceptance_required": true,
+    "no_local_filesystem_claim": true
+  },
+  "failure": "New attempt does not replace either preserved30s failure. No automatic retry. Retained101x2 cache absence prevents core dispatch. Work/failure-publication checks remain separate; all original predicates gate normal=true. Reconcile this attempt before any later work.",
+  "forbidden": [
+    "H",
+    "exec_command",
+    "old Python receiver or launcher",
+    "old JS receiver execution",
+    "audited source import/evaluation",
+    "project/model/solver/codec run",
+    "ref mutation"
+  ],
+  "state_of_old_Python": {
+    "calls_by_adapter": 0,
+    "old_CPU_RLIMIT_executed": false,
+    "old_actual_one_existence_not_inferred": true
+  },
+  "prior_failed_ROOT_originals": [
+    {
+      "name": "ROOT_RECEIVER_ORIGINAL.v1.json",
+      "bytes": 1029,
+      "sha256": "5d96c12e50bd85ae671e35aa4b2ecfcefd1cb9b6347b08ee9da9b2334bdcf028",
+      "git_blob": "da4a6a979e0e69b6812fb354f4d316dec8f2c3c4"
+    },
+    {
+      "name": "ROOT_RECEIVER_ORIGINAL.v2.json",
+      "bytes": 2309,
+      "sha256": "078c609222342b4c1f648e8be760bafabc68f8c82f7e63eb4e8dfa9387bb0995",
+      "git_blob": "3a66ced0a4ac3efeba639a626d6a2ee9e983cf87"
+    }
+  ],
+  "prior_failed_v2_detail": {
+    "name": "ROOT_FAILURE.v2.json",
+    "bytes": 38895,
+    "sha256": "646e0f1a1b03017b2aae3052850d71357a2927116cc8022c9a6312694d9cdb03",
+    "git_blob": "959e522c73e1560efaa921041fa717721ffad176"
+  },
+  "budget_change": {
+    "work_wall_ms": {
+      "old": 30000,
+      "new": 60000
+    },
+    "only_resource_cap_change": true,
+    "v2_observed_work_wall_ms": 31180,
+    "v2_checks": 1754008,
+    "v2_phase": "postimage-validation",
+    "v2_original_full_pins": 101,
+    "v2_postimage_full_pins": 39,
+    "remaining_postimage_full_pins": 62,
+    "v2_original_input_bytes_read": 25344054,
+    "remaining_original_input_bytes": 5256042,
+    "remaining_normal_publication_outputs": 5,
+    "retained_normal_input_fetches": 202,
+    "all_original_predicates_preserved": true,
+    "prior_partial_success_not_admission": true,
+    "no_runtime_completion_guarantee": true
+  }
+}

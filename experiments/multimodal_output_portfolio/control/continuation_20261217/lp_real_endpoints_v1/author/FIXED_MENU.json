@@ -1,0 +1,146 @@
+{
+  "schema": "LP-coefficient-to-three-original-endpoints-fixed-menu.v1",
+  "menu": {
+    "train_contexts": 8,
+    "eval_contexts": 0,
+    "parameter_words": 827123,
+    "policy_words": 115,
+    "restoration_rounds": 1,
+    "gradient_dtype": "native_f32le",
+    "coefficient_columns": 48,
+    "endpoint_labels": [
+      "lambda_1",
+      "lambda_1_2",
+      "lambda_1_4"
+    ],
+    "endpoint_lambda": [
+      "1",
+      "1/2",
+      "1/4"
+    ],
+    "actual_trees": 24,
+    "soft_graphs": 0,
+    "proxy_head_calls": 0,
+    "actual_head_calls": 1824,
+    "exact_endpoint_cohorts": 3,
+    "quality_rows": 288,
+    "original_quality_rows_per_law": 32,
+    "law_names": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "profile_names": [
+      "mean",
+      "recursive_mean_variance",
+      "implicit_cubic_q8over9"
+    ],
+    "cold_reconstructions": 0,
+    "objective_arms_started": 0,
+    "foundation_encoder_forwards": 0,
+    "RNG_draws": 0,
+    "automatic_additional_rounds": 0,
+    "reused_quality_VJP_rows": 48,
+    "new_quality_VJP_rows": 0,
+    "new_Gram_contractions": 0,
+    "new_exact_native_norms": 0,
+    "new_norm_functional_fixtures": 0,
+    "new_solver_calls": 0,
+    "reused_original_basis_scales": 48,
+    "native_complete_validation_passes": 1,
+    "native_complete_hash_passes": 2,
+    "reported_baseline_difference_rows_per_law": 32,
+    "protected_parameter_words": 291920,
+    "free_parameter_words": 535203,
+    "text_frozen_blocks": 4,
+    "extra_hard_nonregression_rows": 0,
+    "exact_saved_model_primal_multiply_terms": 4608,
+    "previous_independent_reference_coordinates": 96,
+    "previous_model_or_codec_replays": 0,
+    "LP_artifact_files": 8
+  },
+  "implementation": {
+    "composition": "same-original-masked-dyadic-basis-ordered-F64-multiply-add",
+    "original_basis_scales_changed": 0,
+    "new_VJP_calls": 0,
+    "new_Gram_contractions": 0,
+    "new_exact_norm_calls": 0,
+    "new_solver_calls": 0,
+    "complete_native_validation_calls": 48,
+    "complete_native_hash_passes": 2,
+    "phase_entries": {
+      "admission": 1,
+      "data_load": 1,
+      "native_admission": 1,
+      "proposal": 1,
+      "lp_admission": 1,
+      "model_check": 1,
+      "direction_composition": 1,
+      "native_read": 48,
+      "endpoint_freeze": 1,
+      "endpoint": 3,
+      "postimage": 1
+    },
+    "complete_boundary_events": 120,
+    "boundary_event_capacity": 160,
+    "observation_JSON_cap_bytes": 1048576,
+    "clock_fields": "raw process_time and monotonic",
+    "rusage_scope": "RUSAGE_SELF",
+    "rusage_fields": [
+      "ru_utime",
+      "ru_stime",
+      "ru_minflt",
+      "ru_majflt",
+      "ru_inblock",
+      "ru_oublock",
+      "ru_nvcsw",
+      "ru_nivcsw",
+      "ru_maxrss"
+    ],
+    "observations_affect_control_or_candidate_selection": false
+  },
+  "fixed_original_selection": {
+    "rank": [
+      "exact_max_original_kappa_deficit",
+      "exact_sum_original_kappa_deficit",
+      "exact_F32_edit_squared_norm",
+      "fixed_lambda_order"
+    ],
+    "target": "original_kappa",
+    "baseline_nonregression_all96": false,
+    "text_equalities_actual": true,
+    "text_adapter_four_blocks_byte_identical": true,
+    "domain_and_complete_required": true,
+    "actual_edit_L2_at_most": [
+      "1",
+      "8"
+    ],
+    "filter_fraction": [
+      "1",
+      "16"
+    ],
+    "filter": "H<=H0 and (H<=(15/16)*H0 or S<=S0-H0/16)",
+    "proxy_exact_and_upper_rhs_checks_reported_separately": true,
+    "proxy_model_pass_required_for_actual_assessment": false,
+    "proxy_model_pass_required_for_actual_selection": false,
+    "cross_cell_actual_validated_candidate_may_be_retained": true,
+    "CELL_EXIT_and_PARTITION_CHANGED_reported_separately": true,
+    "NDU_used_for_restoration_selection": false,
+    "eval_loaded": false,
+    "objective_arms_started": 0,
+    "automatic_adoption": false
+  },
+  "fixed_history_comparison": {
+    "prior_checkpoint_sha256": "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2",
+    "prior_original_kappa_pass_count": 79,
+    "old_point_is_not_thetaF": true,
+    "same_original_theta0_and_total_radius": true,
+    "new_round_filter_and_rank_unchanged": true,
+    "retain_new_history_only_if_exact_H_S_strictly_lexicographically_smaller": true,
+    "equal_H_S_keeps_old_reference": true,
+    "old_model_and_codec_replay": false,
+    "heldout_or_NDU_used_for_ranking": false
+  },
+  "normal_only_after_all_three_endpoints": true,
+  "finite_candidate_or_case_menu_changes_allowed": false
+}
