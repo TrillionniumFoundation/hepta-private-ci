@@ -11,6 +11,10 @@
 
 mod cwd_junction;
 mod output;
+mod process_observation;
+
+use self::process_observation::ProcessObservation;
+use self::process_observation::observe_process;
 
 use anyhow::Context;
 use anyhow::Result;
@@ -48,6 +52,7 @@ use codex_windows_sandbox::token_mode_for_permission_profile;
 use codex_windows_sandbox::write_frame;
 use std::ffi::OsStr;
 use std::fs::File;
+use std::os::windows::io::BorrowedHandle;
 use std::os::windows::io::FromRawHandle;
 use std::path::Path;
 use std::path::PathBuf;
@@ -68,18 +73,19 @@ use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_WRITE;
 use windows_sys::Win32::Storage::FileSystem::OPEN_EXISTING;
 use windows_sys::Win32::System::Console::COORD;
 use windows_sys::Win32::System::Console::ResizePseudoConsole;
-use windows_sys::Win32::System::Threading::GetExitCodeProcess;
 use windows_sys::Win32::System::Threading::GetProcessId;
 use windows_sys::Win32::System::Threading::INFINITE;
 use windows_sys::Win32::System::Threading::MUTEX_ALL_ACCESS;
 use windows_sys::Win32::System::Threading::OpenMutexW;
 use windows_sys::Win32::System::Threading::PROCESS_INFORMATION;
 use windows_sys::Win32::System::Threading::TerminateProcess;
-use windows_sys::Win32::System::Threading::WaitForSingleObject;
 
 const READ_ACL_MUTEX_NAME: &str = "Local\\CodexSandboxReadAcl";
 const TERMINATION_WAIT_MS: u32 = 5_000;
-const WAIT_TIMEOUT: u32 = 0x0000_0102;
+
+#[cfg(test)]
+#[path = "win_boundary_tests.rs"]
+mod boundary_tests;
 
 struct IpcSpawnedProcess {
     log_dir: PathBuf,
@@ -654,43 +660,40 @@ pub fn main() -> Result<()> {
     );
 
     let timeout = req.timeout_ms.map(|ms| ms as u32).unwrap_or(INFINITE);
-    let wait_res = unsafe { WaitForSingleObject(pi.hProcess, timeout) };
-    let timed_out = wait_res == WAIT_TIMEOUT;
-    let child_stopped = if timed_out {
-        terminate_job_or_process(&job, pi.hProcess, log_dir);
-        let termination_wait = unsafe { WaitForSingleObject(pi.hProcess, TERMINATION_WAIT_MS) };
-        if termination_wait == WAIT_TIMEOUT {
-            log_note(
-                "runner root process did not exit after termination",
-                log_dir,
-            );
-            false
-        } else {
-            true
+    let (timed_out, raw_exit) = {
+        // Borrow only this original PI while its owner still holds the handle.
+        let process = unsafe { BorrowedHandle::borrow_raw(pi.hProcess as _) };
+        match observe_process(process, timeout)? {
+            ProcessObservation::Exited(code) => {
+                if let Err(err) = job.preserve_descendants() {
+                    log_note(
+                        &format!("runner failed to preserve descendants after root exit: {err}"),
+                        log_dir,
+                    );
+                }
+                (false, code)
+            }
+            ProcessObservation::Pending => {
+                terminate_job_or_process(&job, pi.hProcess, log_dir);
+                match observe_process(process, TERMINATION_WAIT_MS)? {
+                    ProcessObservation::Exited(code) => (true, code),
+                    ProcessObservation::Pending => {
+                        log_note(
+                            "runner root process did not exit after termination",
+                            log_dir,
+                        );
+                        anyhow::bail!("runner root process did not exit after termination");
+                    }
+                }
+            }
         }
-    } else {
-        if let Err(err) = job.preserve_descendants() {
-            log_note(
-                &format!("runner failed to preserve descendants after root exit: {err}"),
-                log_dir,
-            );
-        }
-        true
     };
 
-    if child_stopped {
-        root_exited.store(true, Ordering::Release);
-    }
+    root_exited.store(/*val*/ true, Ordering::Release);
 
-    let exit_code: i32;
+    // Keep the timeout UI code distinct from the actual observed root exit.
+    let exit_code = if timed_out { 128 + 64 } else { raw_exit as i32 };
     unsafe {
-        if timed_out {
-            exit_code = 128 + 64;
-        } else {
-            let mut raw_exit: u32 = 1;
-            GetExitCodeProcess(pi.hProcess, &mut raw_exit);
-            exit_code = raw_exit as i32;
-        }
         if pi.hThread != 0 {
             CloseHandle(pi.hThread);
         }
@@ -704,22 +707,20 @@ pub fn main() -> Result<()> {
     }
     drop(conpty_owner.take());
 
-    if child_stopped {
-        let stdout_result = out_thread
+    let stdout_result = out_thread
+        .join()
+        .map_err(|_| anyhow::anyhow!("runner stdout reader thread panicked"))
+        .and_then(|result| result.context("runner stdout reader failed"));
+    let stderr_result = err_thread.map_or(Ok(()), |thread| {
+        thread
             .join()
-            .map_err(|_| anyhow::anyhow!("runner stdout reader thread panicked"))
-            .and_then(|result| result.context("runner stdout reader failed"));
-        let stderr_result = err_thread.map_or(Ok(()), |thread| {
-            thread
-                .join()
-                .map_err(|_| anyhow::anyhow!("runner stderr reader thread panicked"))
-                .and_then(|result| result.context("runner stderr reader failed"))
-        });
-        // Join both readers before reporting any failure; never acknowledge a
-        // successful capture after a read or output-frame write failed.
-        stdout_result?;
-        stderr_result?;
-    }
+            .map_err(|_| anyhow::anyhow!("runner stderr reader thread panicked"))
+            .and_then(|result| result.context("runner stderr reader failed"))
+    });
+    // Join both readers before reporting any failure; never acknowledge a
+    // successful capture after a read or output-frame write failed.
+    stdout_result?;
+    stderr_result?;
 
     if exit_code == STATUS_DLL_INIT_FAILED
         && let Some(pipes) = ipc_spawn.pipe_handles.as_ref()
