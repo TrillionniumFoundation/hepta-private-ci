@@ -281,7 +281,7 @@ F(\theta-\eta(g+e))
 
 因此，HIA 的局部 VJP 误差界是构建有界学习器的有用输入，但还必须控制跨步 adjoint 误差、共享参数累加、外部梯度量化、参数更新以及状态依赖 drive 的额外链式项。现有带裁剪 Adam、投影更新和未来数据泛化不能直接套用上述结论。局部数值通过、训练下降、未来任务收益和 RSI 是不同的验收对象。
 
-关于多cell同时更新的交叉影响、共享参数所有权及有界误差下的协调条件，见 [CELL_CREDIT_AND_COMPOSITION_ZH.md](CELL_CREDIT_AND_COMPOSITION_ZH.md)。文中给出严格凸三参数反例：各cell单独的精确坐标更新都改善目标，而同时采用使目标增加到原来的9/4。这是解析反例，不是新增任务实验；局部正确不能代替全局信用与联合采用条件。
+关于多cell同时更新的交叉影响、共享参数所有权及有界误差下的协调条件，见 [CELL_CREDIT_AND_COMPOSITION_ZH.md](CELL_CREDIT_AND_COMPOSITION_ZH.md)。文中给出严格凸三参数反例：各cell单独的精确坐标更新都改善目标，而同时采用使目标增加到原来的9/4。这是解析反例，不是新增任务实验；局部正确不能代替全局信用与联合采用条件。 [独立数学复核](CELL_CREDIT_AND_COMPOSITION_REVIEW_ZH.md)已核对反例和两条下降条件，并修正总误差界的选择表述、线段上的光滑前提及跨block陈旧梯度常数。
 
 固定时间核下共享drive的推导见 [DRIVE_LEARNING_BOUND_ZH.md](hia_temporal_learning_native/DRIVE_LEARNING_BOUND_ZH.md)。既有forward驱动为Q12、VJP先舍入β再舍入δβ，推导计入两次梯度舍入和参数舍入。相应32轮实际闭环与完整证据已交付于 [README_ZH.md](hia_temporal_drive_learning_native/README_ZH.md)；其任务与参数域保持上述有限范围。
 
