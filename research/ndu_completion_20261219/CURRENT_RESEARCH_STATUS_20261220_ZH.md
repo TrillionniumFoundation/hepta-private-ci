@@ -2,11 +2,13 @@
 
 更新日期：2026-12-21，America/New_York。本文统一说明原目标、当前代码、实际实验与剩余工作。
 
-## 当前增量：合成HIA功能结果与18个真实整数profile
+## 当前增量：合成HIA整体资格通过，18组真实格式复核完成
 
-固定Hepta a2bc7的全新checkout已完成一次预发布合成整数核运行：内层driver exit0，两次build、437次native调用（399正常借用、26预定拒绝、8正常标量、4预定SIGABRT）符合声明。外层收尾读取procfs children失败，实际exit1，因此整体资格仍failed。原件、全部425行借用案例与.o/.so身份发布于5e023fd；独立保存结果审阅122,953项检查一致，但没有把审核通过写成原资格通过。[完整分层结果](low_cost_control_20261220/hia_direct_actor_qualification_results_20261221/RESULTS_ZH.md)及[独立审阅](low_cost_control_20261220/hia_direct_actor_qualification_results_20261221/INDEPENDENT_REVIEW_ZH.md)。旧源/失败记录保持，后续包装器修复独立冻结。
+固定Hepta a2bc7的合成整数核已通过预发布v2 wrapper的唯一新运行：outer/driver均exit0，最后waitid为ECHILD、observed=[]、output_complete=true。两次build、437次native调用（399正常借用、26预定拒绝、8正常标量、4预定SIGABRT）符合声明。科学五源、Core、425行案例和.o/.so与v1相同；旧v1 inner passed0/outer failed1完整保留。新结果发布于d35f447，独立保存结果审核483项一致，继承既有122,953项算术检查而未再运行核。[v2结果](low_cost_control_20261220/hia_direct_actor_qualification_v2_results_20261221/RESULTS_ZH.md)、[独立审核](low_cost_control_20261220/hia_direct_actor_qualification_v2_results_20261221/INDEPENDENT_REVIEW_ZH.md)和[v1历史](low_cost_control_20261220/hia_direct_actor_qualification_results_20261221/RESULTS_ZH.md)。正常完成收尾不扩展为任意超时后代终止保证。
 
-真实raw/pre×三个seed×三种arm共18个96×3 actor的五份量化源码已经静态审阅、冻结并发布于7ac4d010。唯一weight-only prepare exit0、6.953646651秒，解码36个weight/bias数组，33项身份及freeze前后相同，18个profile全部生成；没有样本、目标、模型推理或训练。完整profile/执行结果发布于923bf106，见[格式准备结果](low_cost_control_20261220/quantized_actor_profiles_results_20261221/RESULTS_ZH.md)。精确Fraction判据只保证实数线性argmax，旧F64 softmax舍入单独比较；新责任预留576，实际native/F64收288或576，费用进入下一状态。真实常量HIA build、loader、逐整数输出和单路径资格继续推进，当前没有速度或策略全域等价结论。
+真实raw/pre×三个seed×三种arm共18个96×3 actor的五份量化源码已发布7ac4d010。唯一weight-only prepare exit0、6.953646651秒，36个weight/bias数组，33项身份及freeze前后相同；没有样本、目标、模型推理或训练。18个profile原件发布923bf106，后继独立重算全部2,790候选（2,532可行/258容量拒绝），16,842项检查，尺度/误差/阈值/原F64 hex全部一致；审核及全候选表发布f08a4a3。[格式准备](low_cost_control_20261220/quantized_actor_profiles_results_20261221/RESULTS_ZH.md)及[独立复核](low_cost_control_20261220/quantized_actor_profiles_results_20261221/INDEPENDENT_REVIEW_ZH.md)。精确Fraction判据保证实数线性argmax，旧F64 softmax动作单独比较；预留576，实际native/F64收288或576并进入下一状态。真实常量HIA build、loader、逐整数输出和单路径资格继续接线，当前无其执行或速度结论。
+
+[原始binary64输入推导](low_cost_control_20261220/raw_f64_quantization_20261221/THEORY_ZH.md)与独立静态审阅已发布3662169。声明域内可用现有Core整数位指令精确重现RNE(2^s x)，包含有号零、次正规数、最近偶数中点和原始字段域。修正blind one-hot例外及state/blind末三列零的静态遗漏，修正前未运行。后继转换实现、原生资格和公平耗时对照分别取得证据。
 
 03:04–03:07 America/New_York的有界GitHub核对显示，指定4da4/ebf历史blocking run均已cancelled，各6取消/7跳过，steps为空；实际排队与取消原因unknown。main固定7e6060e2的blocking push仍queued，保护配置所列CI required/Architecture required没有精确main成功记录。源码允许同分支并发取消，不等于掌握本次取消操作者。本地2bc必要包通过保持原范围，未触发、重跑或修改GitHub门禁。[CI观察](ci_queue_review_20261221/REVIEW_ZH.md)发布于2e627b6。
 
