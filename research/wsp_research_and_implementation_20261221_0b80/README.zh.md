@@ -125,7 +125,7 @@ A若使用真实条件多数类且保持停止和费用，完整二元支付条�
 
 Actor允许读取checkpoint物理表、confusion和当前公开历史。independent真实转移来自评价truth NPZ，不进入候选构造。现有校准样本只支持条件于其生成族的发射误差推论，没有给未知转移law建立可信集合。故不能把truth参数直接塞入修复再称无标签泛化成功。来源及原样本：[允许信息域审计](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/74c41eaa8fbbaba847cf1dbfe46e898e1be8feb4/research/wsp_allowed_information_robust_endpoint_20261221_0b80)。
 
-## 七、表示可修复性与下一组六臂
+## 七、表示可修复性、六臂开发与新确认
 
 固定特征和合法动作掩码相同的状态，对同一个确定性网络必然产生同一动作。若这些状态的完整最优动作集合交集为空，仅改这个读出函数无法全部修复。本轮推导的定量下界为
 
@@ -137,9 +137,47 @@ Actor允许读取checkpoint物理表、confusion和当前公开历史。independ
 
 完整推导见[表示与权重可达性界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/15083ba7bb3ada1b1353b2e0c4a5f3633aaeb9b4/research/wsp_action_support_ceiling_20261221_0b80/Representation_Repairability_Bounds_ZH.md)，其中分别处理随机策略、逐状态阈值、掩码排序和Lipschitz近邻。
 
-下一事件固定E6、R3、point-A、robust-A、terminal-B、joint-C六臂。robust-A用选择后校准界进行33状态非负区间前向，仅在整个后验区间严格位于1/2一侧时改提交标签。joint-C从允许的checkpoint模型和公开状态构造完整Q图，精确求有限图最优延续；新增规划时间及表容量单列。先复用241世界Actor输出，再一次生成32 IID+32 OOD确认集。源码、输入和候选规则事先冻结。
+原字别名审计已在ROG作业1a29a0d114d-d253-553c完成：固定241的105,400状态中有11,934组同world、同X85、同合法掩码的重复类，共24,752成员。完整最优动作集合、E6阈值、R3阈值及两基线较大值的可行动作交集均无冲突。395,534个合法Q由不变的V*重建核对，0新Actor/DP。这没有证明48维隐藏表示、有限线性头或真实交易状态足够；也没有证明各类的全部Q数值相等。
 
-完整二元支付PMF将逐根给出CVaR95，均值对应精确2×posterior−1。先前保存的浮点reward字可能有末位差异，两种口径分别核验。此段为执行前协议，最终数值以新事件结果替换。
+### 六臂的固定241结果
+
+六臂为E6、R3、point-A、robust-A、terminal-B、joint-C。robust-A用选择后校准区间做33状态非负前向，仅在整个后验区间严格位于1/2一侧时改提交标签。joint-C从允许checkpoint和公开状态构造完整Q图，联合优化停止与延续；它使用完整有限表，容量和代价高于静态4324参数编辑。
+
+源码冻结c479f00a91ba0ed3a9ffc0c2abea75904145c354b5f725d5e6a7c307ca465fbb。241世界共105,400状态，0新Actor，241次C最大化DP、1,220次新增legacy策略DP、1,672次合法复用、2,892次canonical DP及2,892份完整二元支付PMF。全部241自建图与learned图原字一致；所有395,534合法Q、间隔、完整最优动作集合都经独立witness检查。
+
+| 候选 | learned平均根增益 | independent平均根增益 | independent负根/负状态 | 两law CVaR95恶化根数（learned / independent） |
+|---|---:|---:|---:|---:|
+| point-A | +0.016116 | +0.020218 | 5 / 947 | 0 / 2 |
+| robust-A | +0.015518 | +0.019825 | 3 / 144 | 0 / 2 |
+| terminal-B | +0.017820 | +0.022901 | 21 / 4,938 | 21 / 23 |
+| joint-C | +0.123505 | +0.128018 | 0 / 859 | 70 / 70 |
+
+表中均相对E6。joint-C两law均183正根、58零根；learned全状态相对E6/R3不退化，independent仍有859/846个负状态。相对R3两law均189正根、52零根，但CVaR各有83个恶化根。robust-A显著减少point-A的错误改标，校准区间仍未覆盖所有转移law偏差。四候选均未通过冻结的全部状态、两基线、风险及严格IID/OOD均值联合门。
+
+### 另一次新64确认
+
+在读取结果前，a714c7bbd11135c36fcad90563dea62dd31924fabb58b5aac2b9ebd34a31b203协议冻结全部六臂原字规则，只将旧采样历史4240→4304。一次131,072B随机带SHA256 e179087792bd9d1a4ecb080f418e0fe2ecda1e895d5c92cbae91cbdd2c52ad99产生32 IID+32 OOD，全64首提案通过历史排除，没有重复。历史总数4304→4368；所有世界和两law图先保存，再做Actor与候选，最后评价。
+
+实际28,811状态、57,622完整Actor；64次C最大化、768次legacy DP、768次canonical DP、768份PMF及108,023合法Q witness。单次作业1a29a095d3c-d253-54f1，CPU28.95074秒、wall29.14059秒，四阶段均exit0，未重试/调参。
+
+| 候选 | learned平均根增益 | independent平均根增益 | independent负根/负状态 | CVaR95恶化根数（learned / independent） |
+|---|---:|---:|---:|---:|
+| point-A | +0.010716 | +0.011538 | 1 / 265 | 0 / 0 |
+| robust-A | +0.009112 | +0.010582 | 0 / 0 | 0 / 0 |
+| terminal-B | +0.013517 | +0.013186 | 10 / 1,640 | 6 / 6 |
+| joint-C | +0.126905 | +0.126523 | 2 / 300 | 21 / 21 |
+
+表仍相对E6。robust-A两law各3正根、61零根，32个IID根全部零收益；对R3仍各有10负根、11个CVaR恶化根。joint-C learned为48正根、0负根，independent为46正根、2负根，两个负根均为OOD；independent最差根为−0.03923119549。对R3也有2负根/302负状态；两law各有23个CVaR恶化根。四个候选的整体冻结门再次全部为false。
+
+这组结果支持完整延续规划能显著提高平均任务支付，也证明“开发集零负根”不能外推为新分布零退化。已曝光的新64今后只作为开发资料，不能重复称未见确认。
+
+### 从完整支付分布解释尾部问题
+
+按原协议顺序取第一个“independent均值提高且CVaR恶化”的案例，恰为ordinal0。E6与C的终点失败概率分别0.356966与0.176315；任务费用0.05与0.17，调用次数同为7。均值0.236068→0.477370，但最差5%全落在失败原子，CVaR95因此1.05→1.17。误差更少与尾部损失更大可以同时成立。
+
+已证明CVaR对全回合策略混合的概率分布为凹：ρ((1−t)P0+tP1)≥(1−t)ρ(P0)+tρ(P1)。若某根C的CVaR高于E6，任何非零整回合启用概率仍使该根CVaR退化。原始PMF按最差质量截取后，又用独立阈值最小化公式精确核对两law×5个混合概率，10项全通过，0Actor/DP。
+
+后续可在(state,累计费用)上固定η，以终端效用R−λ(−R−η)+/(1−α)做无梯度DP，或固定η求带hinge风险约束的占用量LP。静态根CVaR不是自动等价于现有递归NDU；转移law、真实价格和策略表示仍须另核验。详见[混合障碍与直接风险规划](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0bdd1e25a4e0d2606841672a8b98d7736b7dde58/research/wsp_risk_control_planning_20261221_0b80/CVaR_Mixture_and_Direct_Planning_ZH.md)及[精确案例](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f53bcaba29b65087c9fcf2f8fc4faba33a0ffd95/research/wsp_risk_control_planning_20261221_0b80)。
 
 ## 八、HeptaRuntime中的实际原生实现
 
@@ -189,6 +227,8 @@ desktop现有63,676,760B hepta-runtime通过独立stdio MCP和隔离workspace完
 | 旧残差177评价 | 90.075 / 90.962秒 | 复用Actor，153,968门调用及两law价值 |
 | 原fresh64确认 | 86.5995 / 86.8283秒 | 56,832实际Actor、85,248门、640精确DP |
 | 同epoch固定241 | 48.193 / 48.237秒 | 210,800实际Actor、316,200门、2,410精确DP |
+| 六臂固定241 | 38.93408 / 39.03888秒 | 0新Actor；全候选、双law、完整PMF与Bellman witness |
+| 六臂新64 | 28.95074 / 29.14059秒 | 57,622完整Actor；64最大化与1,536策略DP，768完整PMF |
 | A/B语义177 | 5.17788 / 5.19228秒 | 0新Actor；价值、占用与费用核验 |
 | LP研究HIA固定177 | 7.10777 / 7.31318秒 | 分块数值核验；链接CPU另0.082917秒 |
 | A研究HIA固定177 | 1.37867 / 1.49288秒 | 203原生调用及原字检查 |
