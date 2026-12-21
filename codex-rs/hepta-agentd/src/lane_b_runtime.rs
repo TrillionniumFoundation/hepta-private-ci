@@ -11,6 +11,10 @@ mod deadline_native;
 #[path = "lane_b_transition_native.rs"]
 mod transition_native;
 
+#[path = "lane_b_memory_input.rs"]
+mod memory_input;
+pub(crate) use memory_input::CurrentRunMemoryInputV1;
+
 const MAX_SUPPORTED_ACTIVE_RUNS: usize = 256;
 const MAX_RETAINED_RUNS: usize = 1_024;
 const MAX_CANCEL_REASON_BYTES: usize = 512;
@@ -141,6 +145,7 @@ pub enum AgentRunError {
 
 #[derive(Clone, Debug)]
 struct RunRecord {
+    approved_memory_input: Option<memory_input::ApprovedMemoryInputV1>,
     snapshot: RunSnapshot,
     revision: u64,
     phase: RunPhase,
@@ -162,6 +167,7 @@ pub struct AgentRunCoordinator {
     runs: BTreeMap<String, RunRecord>,
     accepting_runs: bool,
     max_active_runs: usize,
+    next_memory_input_incarnation: u64,
 }
 
 impl AgentRunCoordinator {
@@ -181,6 +187,7 @@ impl AgentRunCoordinator {
             runs: BTreeMap::new(),
             accepting_runs: true,
             max_active_runs,
+            next_memory_input_incarnation: 1,
         })
     }
 
@@ -215,6 +222,7 @@ impl AgentRunCoordinator {
             return Err(AgentRunError::CapacityExceeded);
         }
         let record = RunRecord {
+            approved_memory_input: None,
             snapshot: snapshot.clone(),
             revision: 1,
             phase: RunPhase::Admitted,
@@ -480,6 +488,7 @@ impl AgentRunCoordinator {
             return Err(AgentRunError::CapacityExceeded);
         }
         let record = RunRecord {
+            approved_memory_input: None,
             snapshot: recovery.snapshot,
             revision: recovery.revision,
             phase: RunPhase::Indeterminate,

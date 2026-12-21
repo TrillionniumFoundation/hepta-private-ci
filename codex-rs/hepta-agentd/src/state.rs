@@ -30,6 +30,9 @@ use crate::RuntimeComposition;
 #[path = "state_control.rs"]
 mod control;
 
+#[path = "state_memory_request.rs"]
+mod memory_request;
+
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
     pub(crate) intelligence_product:
@@ -723,6 +726,7 @@ impl AgentdState {
                 let now_ms = first_now.max(second_now);
                 let snapshot = prepared.run_snapshot();
                 let attachment = prepared.context_attachment();
+                let observed_input = self.observed_prepared_memory_input(record)?;
                 let mut runs = self.runs.lock().map_err(poisoned_state)?;
                 let admitted = runs
                     .start_run(
@@ -759,6 +763,12 @@ impl AgentdState {
                         },
                     )
                     .map_err(run_error)?;
+                // This compiler output is approved input only to a later
+                // request. Raw RunAttachContext cannot set this provenance.
+                if let Some(observed) = &observed_input {
+                    runs.retain_prepared_memory_input(&prepared, observed)
+                        .map_err(run_error)?;
+                }
                 Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
                     prepared,
                     run_receipt,
