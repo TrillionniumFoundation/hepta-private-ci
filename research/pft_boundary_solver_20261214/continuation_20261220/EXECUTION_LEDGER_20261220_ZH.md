@@ -108,15 +108,15 @@ V3部署job1a2969f913e-d253-2053终态succeeded/exit0，46文件preflight、19mo
 
 实际对照的数据协议已在aad17b0…先冻结，唯一tokenization在0.180756秒内完成。32行TinyShakespeare固定面板与旧输入无完全相同上下文，原始NPZ及终态已在aa51380…发布。旧64行在此新实验中明确改为开发KL校准集，四κ全部数值候选先冻结后才读新面板，主比较κ10及NLL增量≤.01预先固定。该面板不声明预训练未见或IID泛化。
 
-物理概率求解的实际输入准备及manifest亦已发布aad17b0…，单次prepare0.835174秒，35项读回复核通过。两个owner的下一阶段按冻结源码和输入运行；准备完成不能替代实际分布式求解或模型质量结果。
+物理概率求解的实际输入准备及manifest已发布aad17b0…，单次prepare0.835174秒、35项读回复核通过。后续三阶段物理执行现已全部完成，见[完整物理结果](physical_path_floor_v1/physical_execution_v1/RESULTS_REVIEW_ZH.md)。
 
 
-## 函数质量运行器、分片理论与连接阻碍
+## 函数质量运行器、分片理论与物理完成状态
 
 - 9141958：精确校准零KL、硬校准可达/κ极限、标签偏差与新特征转移界；含独立审阅和必要/充分措辞修正，0新科学运行。
 - fd732df：分片联合H/R精确归约及原坐标下界；非负乘子、KL方向、非空可行集与零秩约定已补齐，0新owner或模型。
 - d7fb3b6：实际四κ协议/源先冻结，freeze SHA256 1fea64d51244f2b31b201062e8f78bc0e63fabb7b2e8893f97d065b4899c6eb2；27源、5输入、6模型文件绑定。
 - 701fcdd：唯一纯mock运行20/20通过，wall .7256545079999341秒、CPU1.669372558秒；373原件1,878,844B，归档404,008B、SHA256 18e34efa60dbbf3a0b94fa3b16224b8cd8af81f55825836070a03e9323b5fd8b，所有ZIP成员逐个复核。0真实模型、0实际solver、0新面板成员读取。模拟回执与实际质量结果分开。
-- 物理阶段2旧操作job 1a296cf78f1-d253-2375：failed/exit1，错误/usr/bin/python3导致import失败；四个成功owner不重跑。注册和纠正发布afba0ab；纠正job 1a296dc598b-d253-2424已启动，ROG SSH读取超时使终态未知。科学阶段2是否已完成尚待权威读回，phase3=0。原失败和未知状态保留。
-- 真实四κ源/输入传输包已在primary准备，33文件、153515B ZIP，源字节核对通过；尚未部署/模型preflight/实际启动。原始NPZ仅作为二进制整体打包，未打开新面板成员。
+- 物理阶段2旧操作job 1a296cf78f1-d253-2375为错误解释器import失败，0科学求解，原件保留。预注册唯一纠正job 1a296dc598b-d253-2424已取得succeeded/exit0权威终态；phase3随后完成。三阶段6 owner + 3协调科学执行全部成功，owner replay=0、未知终态=0。12原门通过、p=.9500000353944954、3,584拟安装F32字与V3一致；完整118原件878424B、独立30输入绑定/24数组复核及全部成本归档。0新模型前向或安装；协调器大输入尚未Git归档，complete_offline_package=false。
+- 四κ实际33文件/153515B ZIP部署完成，精确venv及27源/5输入/6模型hash检查通过；preflight阶段0模型/NPZ成员读取。e5ac42b后唯一实际job 1a296eeb09c-d253-2503结束：完整RESULTS已由root读回，complete=true、scientific_success=false。四κ目标/保护/恢复均通过，四组新32面板NLL增量均>.01；主κ10为+.6276838530848439。新面板从首次测试后成为已暴露开发数据，不得继续标作未见测试。小原件与全部候选正在归档，尚未宣称完整离线包。
 - 六核心main再读回完成；private-ci与Torch变化的范围和测试证据级别详见RELATED_REPOSITORY_POST_MOCK_RECHECK_ZH.md，未重跑原生或Torch。
