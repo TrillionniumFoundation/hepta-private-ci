@@ -45,7 +45,7 @@ def render(analysis_path, output):
     axes[0].set_ylabel("Inclusive seconds per seed")
     axes[1].set_title("B  Actual gradient evaluations", loc="left", fontweight="bold")
     axes[1].set_ylabel("Both starts plus per-arm gradient QA")
-    axes[0].legend(frameon=False, loc="upper left", fontsize=9)
+    axes[0].legend(frameon=False, loc="lower left", fontsize=9)
     figure.suptitle("HCSN: identical L-BFGS-B, starts, bounds and gradient QA", fontsize=13, fontweight="bold")
     figure.supxlabel("Three fixed seeds; dots = every workflow, bars = passing group means. "
                        "Cross = failed gate. Local CPU; not universal speed evidence.", fontsize=9)
@@ -55,6 +55,8 @@ def render(analysis_path, output):
         if destination.exists():
             raise FileExistsError(destination)
         figure.savefig(destination, dpi=190, metadata={"Creator": "HCSN verified-record plotting"})
+        if suffix == ".svg":
+            destination.write_text("\n".join(line.rstrip() for line in destination.read_text().splitlines()) + "\n")
     plt.close(figure)
 
 

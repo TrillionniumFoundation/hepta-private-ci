@@ -1,0 +1,3446 @@
+{
+  "runs": [
+    {
+      "name": "development_4f90a86",
+      "mode": "development",
+      "source_commit": "4f90a86bf2160431c52d26c2a82a16e9d70ef98e",
+      "process_wall_seconds": 127.65232128999924,
+      "rows": [
+        {
+          "noise_std": 0,
+          "cases": 1,
+          "complete": true,
+          "endpoint_passes": {
+            "forward": 1,
+            "reverse": 1
+          },
+          "inclusive_seconds": {
+            "forward": 19.051424277004116,
+            "reverse": 15.75087248300406
+          },
+          "matched_quality_reverse_over_forward": 0.8267556406276687,
+          "cases_detail": [
+            {
+              "seed": 6202,
+              "noise_std": 0,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14051,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 19979,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 776,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 27936,
+                    "scalar_root_iterations": 1349052,
+                    "finite_cell_steps": 27936,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3400,
+                    "local_tangent_steps": 122400,
+                    "gradient_evaluations": 85,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1999999809189625,
+                    1.0000001439874706,
+                    0.8500000990344183,
+                    0.40000012505859545,
+                    0.699999869357687
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14050,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 2.4512168637304313e-11,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19972,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 2.214868735081571e-11,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 1e-08,
+                  "exclusive_seconds": 17.800870021001174,
+                  "inclusive_seconds": 19.051424277004116,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03111067582682527,
+                    "analytic": [
+                      -0.01862761418022334,
+                      -0.0363029793878256,
+                      -0.0005494550796935843,
+                      0.01719158992437509,
+                      -0.02229334776726032
+                    ],
+                    "finite_difference": [
+                      -0.018627614179964058,
+                      -0.03630297938737176,
+                      -0.0005494550802190301,
+                      0.01719158992420644,
+                      -0.022293347766606793
+                    ],
+                    "maximum_error": 6.535258445516945e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 143960,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6550824509977247
+                  },
+                  "attempt_evaluations": [
+                    42,
+                    42
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 776,
+                    "reverse_trajectories": 680,
+                    "scalar_qvi_solves": 27936,
+                    "scalar_root_iterations": 1348924,
+                    "finite_cell_steps": 27936,
+                    "local_adjoint_steps": 24480,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 85,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1999999809189583,
+                    1.0000001439874153,
+                    0.8500000990344587,
+                    0.4000001250585444,
+                    0.6999998693577354
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14059,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 2.4512161390675715e-11,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19966,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 2.2148683436182975e-11,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 1e-08,
+                  "exclusive_seconds": 14.500318227001117,
+                  "inclusive_seconds": 15.75087248300406,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03111067582682527,
+                    "analytic": [
+                      -0.01862761418022334,
+                      -0.0363029793878256,
+                      -0.0005494550796935843,
+                      0.01719158992437509,
+                      -0.022293347767260323
+                    ],
+                    "finite_difference": [
+                      -0.018627614179964058,
+                      -0.03630297938737176,
+                      -0.0005494550802190301,
+                      0.01719158992420644,
+                      -0.022293347766606793
+                    ],
+                    "maximum_error": 6.535293139986464e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 143960,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.399151780999091
+                  },
+                  "attempt_evaluations": [
+                    42,
+                    42
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.2505542560029426,
+              "arm_order": [
+                "forward",
+                "reverse"
+              ],
+              "qa_gradient_mode_difference": 3.469446951953614e-18
+            }
+          ]
+        },
+        {
+          "noise_std": 1e-07,
+          "cases": 1,
+          "complete": true,
+          "endpoint_passes": {
+            "forward": 1,
+            "reverse": 1
+          },
+          "inclusive_seconds": {
+            "forward": 17.05482534300245,
+            "reverse": 14.190217637002206
+          },
+          "matched_quality_reverse_over_forward": 0.8320353537261181,
+          "cases_detail": [
+            {
+              "seed": 6202,
+              "noise_std": 1e-07,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14051,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 19979,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 768,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 27648,
+                    "scalar_root_iterations": 1335041,
+                    "finite_cell_steps": 27648,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3360,
+                    "local_tangent_steps": 120960,
+                    "gradient_evaluations": 84,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1999930211648493,
+                    1.0001150469695264,
+                    0.8500448337431297,
+                    0.40011953396823696,
+                    0.6999143786257417
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14034,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.518774322796584e-08,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19958,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.485226875867522e-08,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 2e-07,
+                  "exclusive_seconds": 15.855752619001578,
+                  "inclusive_seconds": 17.05482534300245,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.031110761947864773,
+                    "analytic": [
+                      -0.01862760007848553,
+                      -0.03630306466014938,
+                      -0.0005494548126877531,
+                      0.01719162468163618,
+                      -0.022293400844830658
+                    ],
+                    "finite_difference": [
+                      -0.01862760007822345,
+                      -0.03630306465995936,
+                      -0.0005494548130716148,
+                      0.01719162468147295,
+                      -0.022293400844634877
+                    ],
+                    "maximum_error": 3.838616707482756e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 143960,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6145966469994164
+                  },
+                  "attempt_evaluations": [
+                    40,
+                    43
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 768,
+                    "reverse_trajectories": 672,
+                    "scalar_qvi_solves": 27648,
+                    "scalar_root_iterations": 1335142,
+                    "finite_cell_steps": 27648,
+                    "local_adjoint_steps": 24192,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 84,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1999930211648497,
+                    1.0001150469695594,
+                    0.8500448337431252,
+                    0.40011953396826455,
+                    0.6999143786257103
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14046,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.518774322786316e-08,
+                    "mass_error": 5.551115123125783e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19954,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.4852268762661907e-08,
+                    "mass_error": 8.881784197001252e-16
+                  },
+                  "rmse_ceiling": 2e-07,
+                  "exclusive_seconds": 12.991144913001335,
+                  "inclusive_seconds": 14.190217637002206,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.031110761947864773,
+                    "analytic": [
+                      -0.01862760007848553,
+                      -0.03630306466014938,
+                      -0.0005494548126877531,
+                      0.01719162468163618,
+                      -0.022293400844830655
+                    ],
+                    "finite_difference": [
+                      -0.01862760007822345,
+                      -0.03630306465995936,
+                      -0.0005494548130716148,
+                      0.01719162468147295,
+                      -0.022293400844634877
+                    ],
+                    "maximum_error": 3.838616707482756e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 143960,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.4076116920005006
+                  },
+                  "attempt_evaluations": [
+                    40,
+                    43
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.199072724000871,
+              "arm_order": [
+                "reverse",
+                "forward"
+              ],
+              "qa_gradient_mode_difference": 3.469446951953614e-18
+            }
+          ]
+        },
+        {
+          "noise_std": 1e-05,
+          "cases": 1,
+          "complete": true,
+          "endpoint_passes": {
+            "forward": 1,
+            "reverse": 1
+          },
+          "inclusive_seconds": {
+            "forward": 17.910239053002442,
+            "reverse": 16.18687941999815
+          },
+          "matched_quality_reverse_over_forward": 0.9037779658940179,
+          "cases_detail": [
+            {
+              "seed": 6202,
+              "noise_std": 1e-05,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14051,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 19979,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 752,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 27072,
+                    "scalar_root_iterations": 1307521,
+                    "finite_cell_steps": 27072,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3280,
+                    "local_tangent_steps": 118080,
+                    "gradient_evaluations": 82,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1993038689260076,
+                    1.0115015862886605,
+                    0.8544677370701466,
+                    0.41195084714107605,
+                    0.6914415701674226
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14039,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.518785701909442e-06,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19976,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.4859825079884616e-06,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 2e-05,
+                  "exclusive_seconds": 16.708419951002725,
+                  "inclusive_seconds": 17.910239053002442,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.031119404153748777,
+                    "analytic": [
+                      -0.01862620400644254,
+                      -0.03631150662020427,
+                      -0.0005494283791104731,
+                      0.01719506565048415,
+                      -0.022298655524293817
+                    ],
+                    "finite_difference": [
+                      -0.018626204006076674,
+                      -0.03631150661976418,
+                      -0.0005494283798757049,
+                      0.017195065650683905,
+                      -0.022298655523965424
+                    ],
+                    "maximum_error": 7.652318449041795e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 143960,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.441680539999652
+                  },
+                  "attempt_evaluations": [
+                    37,
+                    44
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 752,
+                    "reverse_trajectories": 656,
+                    "scalar_qvi_solves": 27072,
+                    "scalar_root_iterations": 1307312,
+                    "finite_cell_steps": 27072,
+                    "local_adjoint_steps": 23616,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 82,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1993038689260018,
+                    1.0115015862887016,
+                    0.8544677370701904,
+                    0.4119508471411106,
+                    0.6914415701673826
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14050,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.518785701910277e-06,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19948,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.4859825079896341e-06,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 2e-05,
+                  "exclusive_seconds": 14.985060317998432,
+                  "inclusive_seconds": 16.18687941999815,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.031119404153748777,
+                    "analytic": [
+                      -0.01862620400644254,
+                      -0.036311506620204256,
+                      -0.0005494283791104731,
+                      0.01719506565048415,
+                      -0.02229865552429382
+                    ],
+                    "finite_difference": [
+                      -0.018626204006076674,
+                      -0.03631150661976418,
+                      -0.0005494283798757049,
+                      0.017195065650683905,
+                      -0.022298655523965424
+                    ],
+                    "maximum_error": 7.652318449041795e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 143960,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.511411853000027
+                  },
+                  "attempt_evaluations": [
+                    37,
+                    44
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.2018191019997175,
+              "arm_order": [
+                "forward",
+                "reverse"
+              ],
+              "qa_gradient_mode_difference": 1.3877787807814457e-17
+            }
+          ]
+        },
+        {
+          "noise_std": 0.0001,
+          "cases": 1,
+          "complete": true,
+          "endpoint_passes": {
+            "forward": 1,
+            "reverse": 1
+          },
+          "inclusive_seconds": {
+            "forward": 18.448803588999,
+            "reverse": 16.627561714998592
+          },
+          "matched_quality_reverse_over_forward": 0.9012813017811946,
+          "cases_detail": [
+            {
+              "seed": 6202,
+              "noise_std": 0.0001,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14051,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 19979,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 776,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 27936,
+                    "scalar_root_iterations": 1349991,
+                    "finite_cell_steps": 27936,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3400,
+                    "local_tangent_steps": 122400,
+                    "gradient_evaluations": 85,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1932069207182492,
+                    1.1147380808284426,
+                    0.8932014412335326,
+                    0.519284345899282,
+                    0.6147499869472427
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14070,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.518891008751092e-05,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19966,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.4928123430548858e-05,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 0.0002,
+                  "exclusive_seconds": 17.21629802299867,
+                  "inclusive_seconds": 18.448803588999,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.031208524820850625,
+                    "analytic": [
+                      -0.01861351244241537,
+                      -0.036388251711612286,
+                      -0.000549188073862473,
+                      0.01722634718546574,
+                      -0.022346425337595295
+                    ],
+                    "finite_difference": [
+                      -0.01861351244195758,
+                      -0.03638825171146942,
+                      -0.0005491880743571653,
+                      0.01722634718499122,
+                      -0.022346425337070593
+                    ],
+                    "maximum_error": 5.247018097787048e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 143960,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6298694310025894
+                  },
+                  "attempt_evaluations": [
+                    43,
+                    41
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 776,
+                    "reverse_trajectories": 680,
+                    "scalar_qvi_solves": 27936,
+                    "scalar_root_iterations": 1349819,
+                    "finite_cell_steps": 27936,
+                    "local_adjoint_steps": 24480,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 85,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1932069207185365,
+                    1.1147380808287988,
+                    0.8932014412317204,
+                    0.5192843458992932,
+                    0.6147499869466495
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14075,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.518891008751022e-05,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19993,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.4928123430422997e-05,
+                    "mass_error": 8.881784197001252e-16
+                  },
+                  "rmse_ceiling": 0.0002,
+                  "exclusive_seconds": 15.395056148998265,
+                  "inclusive_seconds": 16.627561714998592,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.031208524820850625,
+                    "analytic": [
+                      -0.01861351244241537,
+                      -0.036388251711612286,
+                      -0.000549188073862473,
+                      0.017226347185465736,
+                      -0.022346425337595295
+                    ],
+                    "finite_difference": [
+                      -0.01861351244195758,
+                      -0.03638825171146942,
+                      -0.0005491880743571653,
+                      0.01722634718499122,
+                      -0.022346425337070593
+                    ],
+                    "maximum_error": 5.247018097787048e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 143960,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.369325325002137
+                  },
+                  "attempt_evaluations": [
+                    43,
+                    41
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.2325055660003272,
+              "arm_order": [
+                "reverse",
+                "forward"
+              ],
+              "qa_gradient_mode_difference": 3.469446951953614e-18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "qualification_4f90a86",
+      "mode": "qualification",
+      "source_commit": "4f90a86bf2160431c52d26c2a82a16e9d70ef98e",
+      "process_wall_seconds": 420.4971935950016,
+      "rows": [
+        {
+          "noise_std": 0,
+          "cases": 3,
+          "complete": true,
+          "endpoint_passes": {
+            "forward": 3,
+            "reverse": 3
+          },
+          "inclusive_seconds": {
+            "forward": 60.14449783899545,
+            "reverse": 50.51094940999974
+          },
+          "matched_quality_reverse_over_forward": 0.8398266046748889,
+          "cases_detail": [
+            {
+              "seed": 8101,
+              "noise_std": 0,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14322,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 20078,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 744,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 26784,
+                    "scalar_root_iterations": 1319583,
+                    "finite_cell_steps": 26784,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3240,
+                    "local_tangent_steps": 116640,
+                    "gradient_evaluations": 81,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1999999957494643,
+                    1.000000460462977,
+                    0.8500001116266895,
+                    0.4000004535600578,
+                    0.6999996217519012
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14337,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 8.015970557696631e-11,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20021,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 6.208578721289096e-11,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 1e-08,
+                  "exclusive_seconds": 17.342120901997987,
+                  "inclusive_seconds": 18.432938810998166,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03180115809091682,
+                    "analytic": [
+                      -0.017531592997750766,
+                      -0.03833860486389267,
+                      -0.0005371050734104695,
+                      0.01810202711832865,
+                      -0.023365350638348294
+                    ],
+                    "finite_difference": [
+                      -0.017531592998859535,
+                      -0.038338604863713543,
+                      -0.0005371050732644322,
+                      0.018102027117897213,
+                      -0.02336535063866829
+                    ],
+                    "maximum_error": 1.108769326352288e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 147448,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.5312790759999189
+                  },
+                  "attempt_evaluations": [
+                    40,
+                    40
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 744,
+                    "reverse_trajectories": 648,
+                    "scalar_qvi_solves": 26784,
+                    "scalar_root_iterations": 1319481,
+                    "finite_cell_steps": 26784,
+                    "local_adjoint_steps": 23328,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 81,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1999999957494658,
+                    1.0000004604629358,
+                    0.8500001116266716,
+                    0.40000045356002206,
+                    0.6999996217519402
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14321,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 8.015969808180092e-11,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20038,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 6.208578305734139e-11,
+                    "mass_error": 8.881784197001252e-16
+                  },
+                  "rmse_ceiling": 1e-08,
+                  "exclusive_seconds": 14.297701347000839,
+                  "inclusive_seconds": 15.388519256001018,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03180115809091682,
+                    "analytic": [
+                      -0.017531592997750766,
+                      -0.03833860486389267,
+                      -0.0005371050734104695,
+                      0.01810202711832865,
+                      -0.023365350638348298
+                    ],
+                    "finite_difference": [
+                      -0.017531592998859535,
+                      -0.038338604863713543,
+                      -0.0005371050732644322,
+                      0.018102027117897213,
+                      -0.02336535063866829
+                    ],
+                    "maximum_error": 1.108769326352288e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 147448,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6371618550001585
+                  },
+                  "attempt_evaluations": [
+                    40,
+                    40
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.0908179090001795,
+              "arm_order": [
+                "reverse",
+                "forward"
+              ],
+              "qa_gradient_mode_difference": 3.469446951953614e-18
+            },
+            {
+              "seed": 8102,
+              "noise_std": 0,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14358,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 19623,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 752,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 27072,
+                    "scalar_root_iterations": 1338065,
+                    "finite_cell_steps": 27072,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3280,
+                    "local_tangent_steps": 118080,
+                    "gradient_evaluations": 82,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1999999945530915,
+                    1.0000000518219647,
+                    0.8500000560071416,
+                    0.4000000380513188,
+                    0.69999994185733
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14349,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.4445783928987787e-11,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19630,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.1329672255925178e-11,
+                    "mass_error": 1.1102230246251565e-15
+                  },
+                  "rmse_ceiling": 1e-08,
+                  "exclusive_seconds": 17.221314929000073,
+                  "inclusive_seconds": 18.24488619299882,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.029957110736787175,
+                    "analytic": [
+                      -0.01688966633075066,
+                      -0.03613405093404532,
+                      -0.0004963248865185665,
+                      0.016540826532575117,
+                      -0.02243413207010105
+                    ],
+                    "finite_difference": [
+                      -0.016889666330788256,
+                      -0.036134050933334105,
+                      -0.0004963248851838631,
+                      0.016540826532421282,
+                      -0.0224341320700927
+                    ],
+                    "maximum_error": 1.3347033981508938e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 149046,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6420718699991994
+                  },
+                  "attempt_evaluations": [
+                    41,
+                    40
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 752,
+                    "reverse_trajectories": 656,
+                    "scalar_qvi_solves": 27072,
+                    "scalar_root_iterations": 1338022,
+                    "finite_cell_steps": 27072,
+                    "local_adjoint_steps": 23616,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 82,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1999999945530837,
+                    1.0000000518219663,
+                    0.8500000560071963,
+                    0.4000000380513202,
+                    0.6999999418573289
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14356,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.4445784536896645e-11,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19639,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.1329671767334028e-11,
+                    "mass_error": 1.1102230246251565e-15
+                  },
+                  "rmse_ceiling": 1e-08,
+                  "exclusive_seconds": 16.126465449000534,
+                  "inclusive_seconds": 17.15003671299928,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.029957110736787175,
+                    "analytic": [
+                      -0.01688966633075066,
+                      -0.036134050934045314,
+                      -0.0004963248865185665,
+                      0.016540826532575117,
+                      -0.02243413207010105
+                    ],
+                    "finite_difference": [
+                      -0.016889666330788256,
+                      -0.036134050933334105,
+                      -0.0004963248851838631,
+                      0.016540826532421282,
+                      -0.0224341320700927
+                    ],
+                    "maximum_error": 1.3347033981508938e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 149046,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6173657810031727
+                  },
+                  "attempt_evaluations": [
+                    41,
+                    40
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.0235712639987469,
+              "arm_order": [
+                "forward",
+                "reverse"
+              ],
+              "qa_gradient_mode_difference": 6.938893903907228e-18
+            },
+            {
+              "seed": 8103,
+              "noise_std": 0,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14839,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 19983,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 856,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 30816,
+                    "scalar_root_iterations": 1580562,
+                    "finite_cell_steps": 30816,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3800,
+                    "local_tangent_steps": 136800,
+                    "gradient_evaluations": 95,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.200000002824478,
+                    1.0000003969566282,
+                    0.8500000692993323,
+                    0.4000003625909971,
+                    0.6999996594522866
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14866,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 5.738378775559175e-11,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19981,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 5.773423229585594e-11,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 1e-08,
+                  "exclusive_seconds": 22.453789508999762,
+                  "inclusive_seconds": 23.466672834998462,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.032092918988128036,
+                    "analytic": [
+                      -0.017406779865385153,
+                      -0.03924853507811596,
+                      -0.0005169275360959337,
+                      0.018240223704639656,
+                      -0.02430937253115947
+                    ],
+                    "finite_difference": [
+                      -0.01740677986472594,
+                      -0.03924853507822346,
+                      -0.0005169275361927017,
+                      0.018240223704710234,
+                      -0.024309372531963743
+                    ],
+                    "maximum_error": 8.04273314614079e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 156714,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6945474470012414
+                  },
+                  "attempt_evaluations": [
+                    48,
+                    46
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 856,
+                    "reverse_trajectories": 760,
+                    "scalar_qvi_solves": 30816,
+                    "scalar_root_iterations": 1580450,
+                    "finite_cell_steps": 30816,
+                    "local_adjoint_steps": 27360,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 95,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.2000000028244757,
+                    1.0000003969566258,
+                    0.8500000692993503,
+                    0.4000003625909921,
+                    0.6999996594522855
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14873,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 5.738378697293118e-11,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20000,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 5.7734232449846024e-11,
+                    "mass_error": 8.881784197001252e-16
+                  },
+                  "rmse_ceiling": 1e-08,
+                  "exclusive_seconds": 16.95951011500074,
+                  "inclusive_seconds": 17.97239344099944,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.032092918988128036,
+                    "analytic": [
+                      -0.017406779865385153,
+                      -0.03924853507811596,
+                      -0.0005169275360959337,
+                      0.018240223704639656,
+                      -0.02430937253115947
+                    ],
+                    "finite_difference": [
+                      -0.01740677986472594,
+                      -0.03924853507822346,
+                      -0.0005169275361927017,
+                      0.018240223704710234,
+                      -0.024309372531963743
+                    ],
+                    "maximum_error": 8.04273314614079e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 156714,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6443534179998096
+                  },
+                  "attempt_evaluations": [
+                    48,
+                    46
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.0128833259987005,
+              "arm_order": [
+                "reverse",
+                "forward"
+              ],
+              "qa_gradient_mode_difference": 0.0
+            }
+          ]
+        },
+        {
+          "noise_std": 1e-07,
+          "cases": 3,
+          "complete": true,
+          "endpoint_passes": {
+            "forward": 3,
+            "reverse": 3
+          },
+          "inclusive_seconds": {
+            "forward": 60.25042610099263,
+            "reverse": 55.50907407599152
+          },
+          "matched_quality_reverse_over_forward": 0.9213059171224186,
+          "cases_detail": [
+            {
+              "seed": 8101,
+              "noise_std": 1e-07,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14322,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 20078,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 736,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 26496,
+                    "scalar_root_iterations": 1304744,
+                    "finite_cell_steps": 26496,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3200,
+                    "local_tangent_steps": 115200,
+                    "gradient_evaluations": 80,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1999894114915468,
+                    1.0000471361399834,
+                    0.8500504941743338,
+                    0.4000634590641852,
+                    0.6999766652425282
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14316,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.889763389040913e-08,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20019,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.7660658951506645e-08,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 2e-07,
+                  "exclusive_seconds": 17.384225500998582,
+                  "inclusive_seconds": 18.497250423995865,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03180113808374186,
+                    "analytic": [
+                      -0.01753153951805025,
+                      -0.03833863003740899,
+                      -0.0005371035938873828,
+                      0.018102036677745105,
+                      -0.02336536641013935
+                    ],
+                    "finite_difference": [
+                      -0.017531539519069494,
+                      -0.03833863003697979,
+                      -0.0005371035931983625,
+                      0.0181020366772644,
+                      -0.023365366410427187
+                    ],
+                    "maximum_error": 1.019243717204077e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 147448,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 2.1153799050007365
+                  },
+                  "attempt_evaluations": [
+                    39,
+                    40
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 736,
+                    "reverse_trajectories": 640,
+                    "scalar_qvi_solves": 26496,
+                    "scalar_root_iterations": 1304952,
+                    "finite_cell_steps": 26496,
+                    "local_adjoint_steps": 23040,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 80,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1999894114915421,
+                    1.0000471361399963,
+                    0.8500504941743664,
+                    0.4000634590642019,
+                    0.6999766652425236
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14325,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.889763389016799e-08,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20032,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.7660658954284956e-08,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 2e-07,
+                  "exclusive_seconds": 15.040395953998086,
+                  "inclusive_seconds": 16.15342087699537,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03180113808374186,
+                    "analytic": [
+                      -0.01753153951805025,
+                      -0.03833863003740899,
+                      -0.0005371035938873828,
+                      0.018102036677745105,
+                      -0.02336536641013935
+                    ],
+                    "finite_difference": [
+                      -0.017531539519069494,
+                      -0.03833863003697979,
+                      -0.0005371035931983625,
+                      0.0181020366772644,
+                      -0.023365366410427187
+                    ],
+                    "maximum_error": 1.019243717204077e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 147448,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6154617200008943
+                  },
+                  "attempt_evaluations": [
+                    39,
+                    40
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.1130249229972833,
+              "arm_order": [
+                "forward",
+                "reverse"
+              ],
+              "qa_gradient_mode_difference": 0.0
+            },
+            {
+              "seed": 8102,
+              "noise_std": 1e-07,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14358,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 19623,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 752,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 27072,
+                    "scalar_root_iterations": 1338131,
+                    "finite_cell_steps": 27072,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3280,
+                    "local_tangent_steps": 118080,
+                    "gradient_evaluations": 82,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1999862984868404,
+                    1.0000604311724097,
+                    0.8500924502243105,
+                    0.4000576111990353,
+                    0.6999467648474025
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14345,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.586535244368159e-08,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19606,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.2269274747979e-08,
+                    "mass_error": 1.1102230246251565e-15
+                  },
+                  "rmse_ceiling": 2e-07,
+                  "exclusive_seconds": 17.157660762997693,
+                  "inclusive_seconds": 18.181106158997864,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.029957100432029902,
+                    "analytic": [
+                      -0.016889651539521565,
+                      -0.03613405695344385,
+                      -0.000496324592123563,
+                      0.016540828180118018,
+                      -0.022434130591801216
+                    ],
+                    "finite_difference": [
+                      -0.016889651538974648,
+                      -0.03613405695282457,
+                      -0.0004963245909747616,
+                      0.016540828179714695,
+                      -0.022434130591587883
+                    ],
+                    "maximum_error": 1.1488014315871875e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 149046,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.9122398710023845
+                  },
+                  "attempt_evaluations": [
+                    41,
+                    40
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 752,
+                    "reverse_trajectories": 656,
+                    "scalar_qvi_solves": 27072,
+                    "scalar_root_iterations": 1338043,
+                    "finite_cell_steps": 27072,
+                    "local_adjoint_steps": 23616,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 82,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.199986298486831,
+                    1.000060431172419,
+                    0.8500924502243729,
+                    0.4000576111990455,
+                    0.6999467648473966
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14350,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.586535244384532e-08,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19578,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.2269274749466768e-08,
+                    "mass_error": 1.1102230246251565e-15
+                  },
+                  "rmse_ceiling": 2e-07,
+                  "exclusive_seconds": 14.983216835000349,
+                  "inclusive_seconds": 16.00666223100052,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.029957100432029902,
+                    "analytic": [
+                      -0.016889651539521565,
+                      -0.03613405695344385,
+                      -0.000496324592123563,
+                      0.016540828180118018,
+                      -0.022434130591801216
+                    ],
+                    "finite_difference": [
+                      -0.016889651538974648,
+                      -0.03613405695282457,
+                      -0.0004963245909747616,
+                      0.016540828179714695,
+                      -0.022434130591587883
+                    ],
+                    "maximum_error": 1.1488014315871875e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 149046,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6757371250023425
+                  },
+                  "attempt_evaluations": [
+                    41,
+                    40
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.0234453960001701,
+              "arm_order": [
+                "reverse",
+                "forward"
+              ],
+              "qa_gradient_mode_difference": 0.0
+            },
+            {
+              "seed": 8103,
+              "noise_std": 1e-07,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14839,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 19983,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 848,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 30528,
+                    "scalar_root_iterations": 1565544,
+                    "finite_cell_steps": 30528,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3760,
+                    "local_tangent_steps": 135360,
+                    "gradient_evaluations": 94,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1999824584427525,
+                    1.0000654147933465,
+                    0.8501420915438531,
+                    0.4000670799264493,
+                    0.6999441320812152
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14839,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.0134906425195609e-07,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20036,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.5591999753016464e-08,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 2e-07,
+                  "exclusive_seconds": 22.522283514001174,
+                  "inclusive_seconds": 23.572069517998898,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03209291396163736,
+                    "analytic": [
+                      -0.01740682364043032,
+                      -0.03924849664893382,
+                      -0.0005169293232428042,
+                      0.01824020483814885,
+                      -0.02430934874595211
+                    ],
+                    "finite_difference": [
+                      -0.017406823640125912,
+                      -0.03924849664854735,
+                      -0.0005169293233048267,
+                      0.018240204838204654,
+                      -0.02430934874612933
+                    ],
+                    "maximum_error": 3.86468634872017e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 156714,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6310622010023508
+                  },
+                  "attempt_evaluations": [
+                    48,
+                    45
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 848,
+                    "reverse_trajectories": 752,
+                    "scalar_qvi_solves": 30528,
+                    "scalar_root_iterations": 1565797,
+                    "finite_cell_steps": 30528,
+                    "local_adjoint_steps": 27072,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 94,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.199982458442748,
+                    1.0000654147934154,
+                    0.8501420915438443,
+                    0.40006707992650836,
+                    0.6999441320811474
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14841,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.0134906425173687e-07,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20009,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.5591999758624735e-08,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 2e-07,
+                  "exclusive_seconds": 22.29920496399791,
+                  "inclusive_seconds": 23.348990967995633,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03209291396163736,
+                    "analytic": [
+                      -0.017406823640430318,
+                      -0.0392484966489338,
+                      -0.0005169293232428042,
+                      0.018240204838148852,
+                      -0.02430934874595211
+                    ],
+                    "finite_difference": [
+                      -0.017406823640125912,
+                      -0.03924849664854735,
+                      -0.0005169293233048267,
+                      0.018240204838204654,
+                      -0.02430934874612933
+                    ],
+                    "maximum_error": 3.864547570842092e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 156714,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.7475646080019942
+                  },
+                  "attempt_evaluations": [
+                    48,
+                    45
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.049786003997724,
+              "arm_order": [
+                "forward",
+                "reverse"
+              ],
+              "qa_gradient_mode_difference": 1.3877787807814457e-17
+            }
+          ]
+        },
+        {
+          "noise_std": 1e-05,
+          "cases": 3,
+          "complete": true,
+          "endpoint_passes": {
+            "forward": 3,
+            "reverse": 3
+          },
+          "inclusive_seconds": {
+            "forward": 58.279289420996065,
+            "reverse": 50.31428237
+          },
+          "matched_quality_reverse_over_forward": 0.8633304021011873,
+          "cases_detail": [
+            {
+              "seed": 8101,
+              "noise_std": 1e-05,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14322,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 20078,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 768,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 27648,
+                    "scalar_root_iterations": 1362328,
+                    "finite_cell_steps": 27648,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3360,
+                    "local_tangent_steps": 120960,
+                    "gradient_evaluations": 84,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.198943597860449,
+                    1.0047072932969496,
+                    0.8550269734416163,
+                    0.4063388974036595,
+                    0.6976707025321526
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14311,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.889750291679774e-06,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20045,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.7666562089468131e-06,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 2e-05,
+                  "exclusive_seconds": 18.886089543997514,
+                  "inclusive_seconds": 19.911736760997883,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03179928026773995,
+                    "analytic": [
+                      -0.017526245027698832,
+                      -0.03834112221552463,
+                      -0.0005369571211018011,
+                      0.01810298305997456,
+                      -0.023366927817454003
+                    ],
+                    "finite_difference": [
+                      -0.01752624502887601,
+                      -0.03834112221531849,
+                      -0.000536957121127779,
+                      0.01810298305947311,
+                      -0.023366927817333735
+                    ],
+                    "maximum_error": 1.1771764119039574e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 147448,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.5994027640008426
+                  },
+                  "attempt_evaluations": [
+                    44,
+                    39
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 768,
+                    "reverse_trajectories": 672,
+                    "scalar_qvi_solves": 27648,
+                    "scalar_root_iterations": 1362340,
+                    "finite_cell_steps": 27648,
+                    "local_adjoint_steps": 24192,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 84,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1989435978604766,
+                    1.0047072932969145,
+                    0.8550269734413968,
+                    0.40633889740361334,
+                    0.6976707025321734
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14333,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.88975029168021e-06,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20040,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.7666562089396547e-06,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 2e-05,
+                  "exclusive_seconds": 15.437912737997976,
+                  "inclusive_seconds": 16.463559954998345,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03179928026773995,
+                    "analytic": [
+                      -0.017526245027698832,
+                      -0.038341122215524624,
+                      -0.0005369571211018012,
+                      0.018102983059974556,
+                      -0.023366927817454
+                    ],
+                    "finite_difference": [
+                      -0.01752624502887601,
+                      -0.03834112221531849,
+                      -0.000536957121127779,
+                      0.01810298305947311,
+                      -0.023366927817333735
+                    ],
+                    "maximum_error": 1.1771764119039574e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 147448,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6012221029995999
+                  },
+                  "attempt_evaluations": [
+                    44,
+                    39
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.025647217000369,
+              "arm_order": [
+                "reverse",
+                "forward"
+              ],
+              "qa_gradient_mode_difference": 6.938893903907228e-18
+            },
+            {
+              "seed": 8102,
+              "noise_std": 1e-05,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14358,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 19623,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 744,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 26784,
+                    "scalar_root_iterations": 1323834,
+                    "finite_cell_steps": 26784,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3240,
+                    "local_tangent_steps": 116640,
+                    "gradient_evaluations": 81,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.198625904598234,
+                    1.0060346019869517,
+                    0.8592578525096496,
+                    0.4057548834524802,
+                    0.6946859758431295
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14366,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.586457280700821e-06,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19627,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.2278502837393838e-06,
+                    "mass_error": 1.1102230246251565e-15
+                  },
+                  "rmse_ceiling": 2e-05,
+                  "exclusive_seconds": 16.662209107998933,
+                  "inclusive_seconds": 17.699370459999045,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.029956195951210563,
+                    "analytic": [
+                      -0.016888187207840594,
+                      -0.03613465287389848,
+                      -0.0004962954470182188,
+                      0.016540991286865155,
+                      -0.022433984240117583
+                    ],
+                    "finite_difference": [
+                      -0.01688818720736729,
+                      -0.036134652873186235,
+                      -0.0004962954457121693,
+                      0.016540991286569107,
+                      -0.02243398424008058
+                    ],
+                    "maximum_error": 1.3060494526151434e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 149046,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.5533315419997962
+                  },
+                  "attempt_evaluations": [
+                    40,
+                    40
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 744,
+                    "reverse_trajectories": 648,
+                    "scalar_qvi_solves": 26784,
+                    "scalar_root_iterations": 1323636,
+                    "finite_cell_steps": 26784,
+                    "local_adjoint_steps": 23328,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 81,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.198625904598219,
+                    1.0060346019869373,
+                    0.85925785250976,
+                    0.4057548834524641,
+                    0.6946859758431401
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14354,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.586457280701084e-06,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19607,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.2278502837393724e-06,
+                    "mass_error": 1.1102230246251565e-15
+                  },
+                  "rmse_ceiling": 2e-05,
+                  "exclusive_seconds": 14.730127290000382,
+                  "inclusive_seconds": 15.767288642000494,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.029956195951210563,
+                    "analytic": [
+                      -0.01688818720784059,
+                      -0.03613465287389848,
+                      -0.0004962954470182187,
+                      0.016540991286865155,
+                      -0.022433984240117583
+                    ],
+                    "finite_difference": [
+                      -0.01688818720736729,
+                      -0.036134652873186235,
+                      -0.0004962954457121693,
+                      0.016540991286569107,
+                      -0.02243398424008058
+                    ],
+                    "maximum_error": 1.3060493441949261e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 149046,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.5263877550023608
+                  },
+                  "attempt_evaluations": [
+                    40,
+                    40
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.037161352000112,
+              "arm_order": [
+                "forward",
+                "reverse"
+              ],
+              "qa_gradient_mode_difference": 3.469446951953614e-18
+            },
+            {
+              "seed": 8103,
+              "noise_std": 1e-05,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14839,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 19983,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 832,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 29952,
+                    "scalar_root_iterations": 1535848,
+                    "finite_cell_steps": 29952,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3680,
+                    "local_tangent_steps": 132480,
+                    "gradient_evaluations": 92,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1982512276368031,
+                    1.0065968093048412,
+                    0.8641273709408578,
+                    0.4067583054516662,
+                    0.6943613832262789
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14833,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.0134964685864848e-05,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20030,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.566741896515908e-06,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 2e-05,
+                  "exclusive_seconds": 19.53253902399956,
+                  "inclusive_seconds": 20.668182199999137,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03209254588327292,
+                    "analytic": [
+                      -0.017411157369902154,
+                      -0.03924469215990103,
+                      -0.0005171062507829874,
+                      0.018238337055559124,
+                      -0.024306994010423612
+                    ],
+                    "finite_difference": [
+                      -0.017411157369681685,
+                      -0.0392446921598788,
+                      -0.0005171062512215885,
+                      0.018238337055193066,
+                      -0.024306994010972468
+                    ],
+                    "maximum_error": 5.488560994582059e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 156714,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.71157680000033
+                  },
+                  "attempt_evaluations": [
+                    48,
+                    43
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 832,
+                    "reverse_trajectories": 736,
+                    "scalar_qvi_solves": 29952,
+                    "scalar_root_iterations": 1536093,
+                    "finite_cell_steps": 29952,
+                    "local_adjoint_steps": 26496,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 92,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1982512276349453,
+                    1.0065968092952,
+                    0.86412737094885,
+                    0.4067583054408863,
+                    0.6943613832342457
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14877,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.0134964685865603e-05,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19990,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.5667418935684722e-06,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "rmse_ceiling": 2e-05,
+                  "exclusive_seconds": 16.947790597001585,
+                  "inclusive_seconds": 18.08343377300116,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03209254588327292,
+                    "analytic": [
+                      -0.017411157369902154,
+                      -0.03924469215990102,
+                      -0.0005171062507829874,
+                      0.01823833705555912,
+                      -0.024306994010423612
+                    ],
+                    "finite_difference": [
+                      -0.017411157369681685,
+                      -0.0392446921598788,
+                      -0.0005171062512215885,
+                      0.018238337055193066,
+                      -0.024306994010972468
+                    ],
+                    "maximum_error": 5.488560994582059e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 156714,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.632829985999706
+                  },
+                  "attempt_evaluations": [
+                    48,
+                    43
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.1356431759995758,
+              "arm_order": [
+                "reverse",
+                "forward"
+              ],
+              "qa_gradient_mode_difference": 6.938893903907228e-18
+            }
+          ]
+        },
+        {
+          "noise_std": 0.0001,
+          "cases": 3,
+          "complete": true,
+          "endpoint_passes": {
+            "forward": 3,
+            "reverse": 3
+          },
+          "inclusive_seconds": {
+            "forward": 55.5587030079987,
+            "reverse": 50.676790753001114
+          },
+          "matched_quality_reverse_over_forward": 0.9121305575780856,
+          "cases_detail": [
+            {
+              "seed": 8101,
+              "noise_std": 0.0001,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14322,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 20078,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 776,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 27936,
+                    "scalar_root_iterations": 1377048,
+                    "finite_cell_steps": 27936,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3400,
+                    "local_tangent_steps": 122400,
+                    "gradient_evaluations": 85,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1895990648762498,
+                    1.0471555365031162,
+                    0.8988200905170822,
+                    0.46350706756304166,
+                    0.676712370976381
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14332,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.889638353227927e-05,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20080,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.7734141545542797e-05,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 0.0002,
+                  "exclusive_seconds": 16.999365348001447,
+                  "inclusive_seconds": 18.261083367000538,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03179355206989057,
+                    "analytic": [
+                      -0.0174781132972314,
+                      -0.03836377838021218,
+                      -0.0005356255503237863,
+                      0.01811158653478774,
+                      -0.023381122429405377
+                    ],
+                    "finite_difference": [
+                      -0.017478113298677322,
+                      -0.03836377838010996,
+                      -0.0005356255501631768,
+                      0.01811158653469702,
+                      -0.02338112242913914
+                    ],
+                    "maximum_error": 1.4459232422492363e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 147448,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.5802728249982465
+                  },
+                  "attempt_evaluations": [
+                    42,
+                    42
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 776,
+                    "reverse_trajectories": 680,
+                    "scalar_qvi_solves": 27936,
+                    "scalar_root_iterations": 1377096,
+                    "finite_cell_steps": 27936,
+                    "local_adjoint_steps": 24480,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 85,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1895990648762562,
+                    1.047155536503145,
+                    0.8988200905170375,
+                    0.46350706756307664,
+                    0.6767123709763625
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14316,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.889638353227897e-05,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20037,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.7734141545545233e-05,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "rmse_ceiling": 0.0002,
+                  "exclusive_seconds": 15.189851528000872,
+                  "inclusive_seconds": 16.451569546999963,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.03179355206989057,
+                    "analytic": [
+                      -0.0174781132972314,
+                      -0.03836377838021218,
+                      -0.0005356255503237863,
+                      0.01811158653478774,
+                      -0.023381122429405377
+                    ],
+                    "finite_difference": [
+                      -0.017478113298677322,
+                      -0.03836377838010996,
+                      -0.0005356255501631768,
+                      0.01811158653469702,
+                      -0.02338112242913914
+                    ],
+                    "maximum_error": 1.4459232422492363e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 147448,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.575493953001569
+                  },
+                  "attempt_evaluations": [
+                    42,
+                    42
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.2617180189990904,
+              "arm_order": [
+                "forward",
+                "reverse"
+              ],
+              "qa_gradient_mode_difference": 0.0
+            },
+            {
+              "seed": 8102,
+              "noise_std": 0.0001,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14358,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 19623,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 728,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 26208,
+                    "scalar_root_iterations": 1295559,
+                    "finite_cell_steps": 26208,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3160,
+                    "local_tangent_steps": 113760,
+                    "gradient_evaluations": 79,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1857847977532832,
+                    1.0601136220092036,
+                    0.9445664499403045,
+                    0.4573790881896792,
+                    0.6471144411298272
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14407,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.585650439663625e-05,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19680,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.2451330278076967e-05,
+                    "mass_error": 1.1102230246251565e-15
+                  },
+                  "rmse_ceiling": 0.0002,
+                  "exclusive_seconds": 16.403442214999814,
+                  "inclusive_seconds": 17.589727471000515,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.02995848016744432,
+                    "analytic": [
+                      -0.016874875101649964,
+                      -0.036140070332576935,
+                      -0.000496030491515089,
+                      0.016542474075475495,
+                      -0.022432653770266393
+                    ],
+                    "finite_difference": [
+                      -0.016874875101435816,
+                      -0.036140070332202345,
+                      -0.0004960304904669255,
+                      0.01654247407494036,
+                      -0.02243265377014497
+                    ],
+                    "maximum_error": 1.0481635091125208e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 149046,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6981389249995118
+                  },
+                  "attempt_evaluations": [
+                    40,
+                    38
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 728,
+                    "reverse_trajectories": 632,
+                    "scalar_qvi_solves": 26208,
+                    "scalar_root_iterations": 1295441,
+                    "finite_cell_steps": 26208,
+                    "local_adjoint_steps": 22752,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 79,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1857847977532485,
+                    1.0601136220092,
+                    0.9445664499405607,
+                    0.45737908818967266,
+                    0.6471144411298522
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14379,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 9.585650439663633e-05,
+                    "mass_error": 6.661338147750939e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 19691,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.2451330278049942e-05,
+                    "mass_error": 1.1102230246251565e-15
+                  },
+                  "rmse_ceiling": 0.0002,
+                  "exclusive_seconds": 15.622617183998955,
+                  "inclusive_seconds": 16.808902439999656,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.02995848016744432,
+                    "analytic": [
+                      -0.016874875101649964,
+                      -0.036140070332576935,
+                      -0.000496030491515089,
+                      0.016542474075475495,
+                      -0.022432653770266393
+                    ],
+                    "finite_difference": [
+                      -0.016874875101435816,
+                      -0.036140070332202345,
+                      -0.0004960304904669255,
+                      0.01654247407494036,
+                      -0.02243265377014497
+                    ],
+                    "maximum_error": 1.0481635091125208e-12,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 149046,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.775585819999833
+                  },
+                  "attempt_evaluations": [
+                    40,
+                    38
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.1862852560007013,
+              "arm_order": [
+                "reverse",
+                "forward"
+              ],
+              "qa_gradient_mode_difference": 0.0
+            },
+            {
+              "seed": 8103,
+              "noise_std": 0.0001,
+              "generation_counts": {
+                "train": {
+                  "forward_trajectories": 8,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 288,
+                  "scalar_root_iterations": 14839,
+                  "finite_cell_steps": 288,
+                  "local_adjoint_steps": 0
+                },
+                "heldout": {
+                  "forward_trajectories": 4,
+                  "reverse_trajectories": 0,
+                  "scalar_qvi_solves": 384,
+                  "scalar_root_iterations": 19983,
+                  "finite_cell_steps": 384,
+                  "local_adjoint_steps": 0
+                }
+              },
+              "methods": {
+                "forward": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 808,
+                    "reverse_trajectories": 0,
+                    "scalar_qvi_solves": 29088,
+                    "scalar_root_iterations": 1492330,
+                    "finite_cell_steps": 29088,
+                    "local_adjoint_steps": 0,
+                    "tangent_trajectories": 3560,
+                    "local_tangent_steps": 128160,
+                    "gradient_evaluations": 89,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1832112811891675,
+                    1.0656441754068784,
+                    0.9828758354182423,
+                    0.4672415053943968,
+                    0.6438778679611369
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14841,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 0.00010135685112787179,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20040,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.56224975753548e-05,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "rmse_ceiling": 0.0002,
+                  "exclusive_seconds": 18.638933201997133,
+                  "inclusive_seconds": 19.70789216999765,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.032100964686168215,
+                    "analytic": [
+                      -0.01745055491055519,
+                      -0.039210105895966574,
+                      -0.0005187146829664709,
+                      0.01822135721383434,
+                      -0.024285587323800872
+                    ],
+                    "finite_difference": [
+                      -0.017450554910466987,
+                      -0.03921010589616469,
+                      -0.0005187146830121225,
+                      0.018221357213701883,
+                      -0.024285587324479604
+                    ],
+                    "maximum_error": 6.787313766576375e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 156714,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 0,
+                      "tangent_trajectories": 40,
+                      "local_tangent_steps": 1440,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.6759988470003009
+                  },
+                  "attempt_evaluations": [
+                    50,
+                    38
+                  ]
+                },
+                "reverse": {
+                  "status": "candidate",
+                  "endpoint_pass": true,
+                  "fit_counts": {
+                    "forward_trajectories": 808,
+                    "reverse_trajectories": 712,
+                    "scalar_qvi_solves": 29088,
+                    "scalar_root_iterations": 1492420,
+                    "finite_cell_steps": 29088,
+                    "local_adjoint_steps": 25632,
+                    "tangent_trajectories": 0,
+                    "local_tangent_steps": 0,
+                    "gradient_evaluations": 89,
+                    "loss_evaluations": 12,
+                    "optimizer_calls": 2
+                  },
+                  "parameters": [
+                    1.1832112811891615,
+                    1.0656441754069803,
+                    0.9828758354182833,
+                    0.46724150539449283,
+                    0.6438778679610453
+                  ],
+                  "train": {
+                    "counts": {
+                      "forward_trajectories": 8,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 288,
+                      "scalar_root_iterations": 14846,
+                      "finite_cell_steps": 288,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 0.00010135685112787175,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "heldout": {
+                    "counts": {
+                      "forward_trajectories": 4,
+                      "reverse_trajectories": 0,
+                      "scalar_qvi_solves": 384,
+                      "scalar_root_iterations": 20027,
+                      "finite_cell_steps": 384,
+                      "local_adjoint_steps": 0
+                    },
+                    "rmse": 1.5622497575371734e-05,
+                    "mass_error": 4.440892098500626e-16
+                  },
+                  "rmse_ceiling": 0.0002,
+                  "exclusive_seconds": 16.34735979800098,
+                  "inclusive_seconds": 17.416318766001496,
+                  "qa": {
+                    "status": "passed",
+                    "loss": 0.032100964686168215,
+                    "analytic": [
+                      -0.01745055491055519,
+                      -0.039210105895966574,
+                      -0.0005187146829664709,
+                      0.01822135721383434,
+                      -0.024285587323800872
+                    ],
+                    "finite_difference": [
+                      -0.017450554910466987,
+                      -0.03921010589616469,
+                      -0.0005187146830121225,
+                      0.018221357213701883,
+                      -0.024285587324479604
+                    ],
+                    "maximum_error": 6.787313766576375e-13,
+                    "counts": {
+                      "forward_trajectories": 88,
+                      "reverse_trajectories": 8,
+                      "scalar_qvi_solves": 3168,
+                      "scalar_root_iterations": 156714,
+                      "finite_cell_steps": 3168,
+                      "local_adjoint_steps": 288,
+                      "tangent_trajectories": 0,
+                      "local_tangent_steps": 0,
+                      "gradient_evaluations": 1,
+                      "loss_evaluations": 10,
+                      "optimizer_calls": 0
+                    },
+                    "wall_seconds": 1.7351897739972628
+                  },
+                  "attempt_evaluations": [
+                    50,
+                    38
+                  ]
+                }
+              },
+              "common_seconds_per_arm": 1.0689589680005156,
+              "arm_order": [
+                "forward",
+                "reverse"
+              ],
+              "qa_gradient_mode_difference": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checks": "Source snapshots, pairing, symmetric FD QA, all starts, selection, counters, prediction/mass arrays, costs, gates and archive bytes.",
+  "limitation": "No second PDE solve or hardware reservation. Derivative mode comparisons are finite implementation measurements, not universal complexity or training claims."
+}
