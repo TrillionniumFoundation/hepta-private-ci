@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.ndu.runtime-availability.v1",
+  "observed_at_utc": "2026-12-21T01:17:54.657135+00:00",
+  "observed_at_new_york": "2026-12-20T20:17:54-05:00",
+  "cloud_probe": {
+    "command": "hepta-compute evaluate --accelerator T4 --timeout 600 --json",
+    "elapsed_seconds": 27.367,
+    "ready_candidates": 0,
+    "total_candidates": 6,
+    "all_candidates_blocked": true,
+    "automatic_account_rotation": false,
+    "new_training_started": false,
+    "candidates": [
+      {
+        "provider": "kaggle",
+        "candidate_number": 1,
+        "authenticated": false,
+        "ready": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "eligible": null,
+        "accelerator": "T4",
+        "active_runtime_count": null
+      },
+      {
+        "provider": "kaggle",
+        "candidate_number": 2,
+        "authenticated": false,
+        "ready": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "eligible": null,
+        "accelerator": "T4",
+        "active_runtime_count": null
+      },
+      {
+        "provider": "kaggle",
+        "candidate_number": 3,
+        "authenticated": false,
+        "ready": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "eligible": null,
+        "accelerator": "T4",
+        "active_runtime_count": null
+      },
+      {
+        "provider": "colab",
+        "candidate_number": 4,
+        "authenticated": true,
+        "ready": false,
+        "blockers": [
+          "AUTH_KEYRING_PROBE_TIMEOUT"
+        ],
+        "eligible": true,
+        "accelerator": "T4",
+        "active_runtime_count": 0
+      },
+      {
+        "provider": "colab",
+        "candidate_number": 5,
+        "authenticated": true,
+        "ready": false,
+        "blockers": [
+          "AUTH_KEYRING_PERSISTENCE_UNVERIFIED"
+        ],
+        "eligible": true,
+        "accelerator": "T4",
+        "active_runtime_count": 0
+      },
+      {
+        "provider": "colab",
+        "candidate_number": 6,
+        "authenticated": true,
+        "ready": false,
+        "blockers": [
+          "AUTH_KEYRING_PERSISTENCE_UNVERIFIED"
+        ],
+        "eligible": true,
+        "accelerator": "T4",
+        "active_runtime_count": 0
+      }
+    ]
+  },
+  "interpretation": "Colab T4 eligibility was observed, but keyring checks prevented readiness. Kaggle evaluation returned HTTP_ERROR. No cloud allocation or training was performed.",
+  "redaction": "Account aliases, identities, private addresses, paths, keys, and prior job identifiers are omitted.",
+  "cpu_environment": {
+    "status": "ready",
+    "python_version": [
+      3,
+      12,
+      3
+    ],
+    "torch": "2.5.1+cpu",
+    "numpy": "1.26.4",
+    "scikit_learn": "1.5.2",
+    "scipy": "1.14.1",
+    "pillow": "11.3.0",
+    "threads": 2,
+    "interop_threads": 2,
+    "cuda_available": false,
+    "disk_used_bytes": 1379099922,
+    "disk_budget_bytes": 2000000000,
+    "autograd_passed": true,
+    "autograd_gradient": [
+      2,
+      4,
+      -6
+    ],
+    "numpy_interoperability_passed": true,
+    "official_torch_wheel_sha256": "4856f9d6925121d13c2df07aa7580b767f449dfe71ae5acde9c27535d5da4840",
+    "official_index_verified": true,
+    "first_download_timeout_preserved": true,
+    "installation_terminal_exit_code": 0
+  },
+  "preflight": {
+    "fixed_original_source_commit": "c02642f8d4333d7af066cbd2c30be98c1d0e599b",
+    "tests_run": 8,
+    "passed": true,
+    "scope": "synthetic numeric fixtures only; no training or real data evaluation",
+    "preparation": "desktop_v1",
+    "split_counts": {
+      "test": 360,
+      "train": 1078,
+      "validation": 359
+    },
+    "cross_split_duplicate_groups": 0,
+    "train_archive_sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5",
+    "train_archive_matches_original": true,
+    "formal_training_started": false
+  }
+}
