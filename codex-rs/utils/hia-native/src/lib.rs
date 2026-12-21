@@ -435,6 +435,11 @@ mod engram_path_compare;
 #[cfg(feature = "memory-engram-path-compare")]
 pub use engram_path_compare::memory_engram_path_compare;
 
+#[cfg(feature = "memory-engram-resource-budget")]
+mod engram_resource_budget;
+#[cfg(feature = "memory-engram-resource-budget")]
+pub use engram_resource_budget::memory_engram_resource_budget;
+
 #[cfg(feature = "tabular-grid-lookup")]
 mod tabular_grid_lookup;
 #[cfg(feature = "tabular-grid-lookup")]

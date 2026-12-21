@@ -3172,6 +3172,52 @@
       "authored_from_revision": "80b17805a24e8eee6c2fe39bb5f0124d28ed4d31",
       "integration_parent": "80b17805a24e8eee6c2fe39bb5f0124d28ed4d31",
       "abi_contract": "hia/memory_engram_path_compare.buffer_contract.json"
+    },
+    {
+      "module": "memory_engram_resource_budget",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_engram_resource_budget.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "EngramResourceReceiptV1::validate delegates only its original budget prefix to the private resource_budget::validate adapter when hia-native is selected. The default branch retains all original usize conversions, comparisons and checked multiplication. On the existing Linux x86-64 GNU 64-bit little-endian native target, every u32 counter fits usize and the checked traversal product is at most 131072. HIA preserves the original order: settling steps, candidate count, expanded nodes, active count and active-versus-expanded bound, then traversed synapses. The original real digest comparison follows success unchanged. Native refusal and malformed replies become Arithmetic without fallback. No receipt field, serialization, persistent writer, resource policy or other-platform native support is changed.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_engram_resource_budget_abi.py",
+      "source_revision": null,
+      "source_origin": "New HIA source for the exact frozen budget prefix and six original constants. No historical execution qualification is transferred.",
+      "source_git_blob": "165b8b60934d9dbc896129c9c1dea5cc668ea968",
+      "source_sha256": "e83ab7d4bac758f5b8576234a9ecaafb603e891fd1cd4f7be7ab9f7d618a2ca7",
+      "authored_from_revision": "9139986e187d767b541c1bd58835a32dd6950afe",
+      "integration_parent": "2d228e56bb01826fd9c22e7f02b011319649640b",
+      "abi_contract": "hia/memory_engram_resource_budget.buffer_contract.json"
     }
   ],
   "platform_components": [

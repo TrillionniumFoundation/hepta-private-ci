@@ -922,7 +922,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_cognitive_learned_order_abi.py",
                           "test_tabular_grid_lookup_abi.py",
                           "test_memory_engram_active_confidence_abi.py",
-                          "test_memory_engram_path_compare_abi.py") and "RUSTC" in base:
+                          "test_memory_engram_path_compare_abi.py",
+                          "test_memory_engram_resource_budget_abi.py") and "RUSTC" in base:
                 gate_environment = {**native_env, "HIA_ORACLE_RUSTC": base["RUSTC"]}
             if script == "test_ndu_fixed_abi.py":
                 # The frozen Rust oracle must use its historical Cargo profiles.

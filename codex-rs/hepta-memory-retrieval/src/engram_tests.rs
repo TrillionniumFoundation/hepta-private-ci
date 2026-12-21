@@ -2271,3 +2271,6 @@ mod path_order_tests;
 
 #[path = "engram_path_compare_tests.rs"]
 mod path_compare_tests;
+
+#[path = "engram_resource_budget_tests.rs"]
+mod resource_budget_tests;
