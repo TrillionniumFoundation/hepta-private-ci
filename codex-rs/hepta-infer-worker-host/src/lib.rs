@@ -9,6 +9,8 @@
 
 /// Logical shared encoder and private head residency accounting.
 pub mod composition;
+pub mod controlled_aggregate;
+pub mod controlled_funding;
 
 pub mod generation_driver;
 /// Model-manifest/grant state machine for native driver implementations.
@@ -30,6 +32,14 @@ pub mod final_use_grant_courier;
 pub mod local_model;
 pub mod native_app_server;
 pub mod neuron_microbatch;
+mod ordinary_cpu_owner;
+mod ordinary_cpu_registration;
+mod ordinary_cpu_target;
+pub use ordinary_cpu_registration::OrdinaryCpuBinding;
+pub use ordinary_cpu_registration::OrdinaryCpuRegistration;
+pub use ordinary_cpu_target::OrdinaryCpuTarget;
+pub use ordinary_cpu_registration::DESTINATION as ORDINARY_CPU_DESTINATION_V1;
+pub use ordinary_cpu_registration::TOPIC as ORDINARY_CPU_TOPIC_V1;
 pub mod profiles;
 pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
