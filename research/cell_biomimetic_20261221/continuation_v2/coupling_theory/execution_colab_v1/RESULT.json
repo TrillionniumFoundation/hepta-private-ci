@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.gated-memory-robustness.finite-exact-checks.v1",
+  "status": "PASS",
+  "source_sha256": {
+    "check_gate_robustness.py": "988796b7d43d15ab3f24ee54d8e5d71f598784f9e19969c2140bf486c9d1c8d5",
+    "GATED_MEMORY_ROBUSTNESS_ZH.md": "1f9cb123d430a720b9da7dc1eb939ab7fb7792eca7807c4b78040c595adcb197"
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "hepta_model_calls": 0,
+  "native_calls": 0,
+  "training_fits": 0,
+  "network_calls": 0,
+  "scope": "exact finite constructed mathematics; no observed task probabilities or RSI claim",
+  "checks": {
+    "recall": {
+      "tight_pairs": 300,
+      "exact_thresholds": 36,
+      "cue_windows": 3
+    },
+    "quantization_noise": {
+      "boundary_pairs": 16,
+      "observation_only_steps": 65,
+      "quantized_fixed_steps": 32,
+      "sign_exception_steps": 17,
+      "noise_collision_delay": 4
+    },
+    "pointwise_margin": {
+      "enumerated_perturbations": 3375,
+      "certified": 1134,
+      "uncertified": 2241,
+      "actual_disagreements": 425
+    },
+    "stopped_coupling": {
+      "paths": [
+        {
+          "boundary_at": null,
+          "first_uncertified": null,
+          "certified_steps": 24,
+          "operations": [
+            "write",
+            "hold",
+            "hold",
+            "hold",
+            "hold",
+            "reset",
+            "hold",
+            "hold",
+            "write",
+            "hold",
+            "hold",
+            "hold",
+            "hold",
+            "reset",
+            "hold",
+            "hold",
+            "write",
+            "hold",
+            "hold",
+            "hold",
+            "hold",
+            "reset",
+            "hold",
+            "hold"
+          ]
+        },
+        {
+          "boundary_at": 10,
+          "first_uncertified": 10,
+          "certified_steps": 10,
+          "operations": [
+            "write",
+            "hold",
+            "hold",
+            "hold",
+            "hold",
+            "reset",
+            "hold",
+            "hold",
+            "write",
+            "hold"
+          ]
+        }
+      ],
+      "payload_selection_counterexample": true
+    },
+    "dependent_risk": {
+      "enumerated_probability_spaces": 2,
+      "outcomes_per_space": 4,
+      "cases": [
+        {
+          "mode": "disjoint",
+          "failure": [
+            3,
+            4
+          ],
+          "hazards": [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "tight_loss_bound": [
+            25,
+            32
+          ]
+        },
+        {
+          "mode": "coincident",
+          "failure": [
+            1,
+            4
+          ],
+          "hazards": [
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "tight_loss_bound": [
+            11,
+            32
+          ]
+        }
+      ]
+    }
+  },
+  "trace_rows": 510,
+  "wall_ns": 49534710,
+  "process_cpu_ns": 49120414,
+  "completed_utc": "2026-12-21T16:15:32Z",
+  "trace_sha256": "304062cc757afb455c3b679c19e4d1927fc9895ff43f6e718c312a81c4f9195b"
+}
