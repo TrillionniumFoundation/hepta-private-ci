@@ -1,0 +1,224 @@
+{
+  "runs": [
+    {
+      "arm": "confidence",
+      "final_equivalence": {
+        "greedy_decision_mismatches": 0,
+        "logit_max_abs_error": 1.4210854715202004e-14,
+        "probability_max_abs_error": 3.3306690738754696e-15,
+        "terminal_mass_max_abs_error": 7.771561172376096e-16,
+        "utility_max_abs_error": 2.813146028343634e-16
+      },
+      "seed": 1103,
+      "steps": 600,
+      "unique_weight_digests": 600
+    },
+    {
+      "arm": "state",
+      "final_equivalence": {
+        "greedy_decision_mismatches": 0,
+        "logit_max_abs_error": 8.881784197001252e-15,
+        "probability_max_abs_error": 2.220446049250313e-16,
+        "terminal_mass_max_abs_error": 2.220446049250313e-16,
+        "utility_max_abs_error": 2.617678444496737e-16
+      },
+      "seed": 1103,
+      "steps": 600,
+      "unique_weight_digests": 600
+    },
+    {
+      "arm": "blind",
+      "final_equivalence": {
+        "greedy_decision_mismatches": 0,
+        "logit_max_abs_error": 1.7763568394002505e-15,
+        "probability_max_abs_error": 4.336808689942018e-18,
+        "terminal_mass_max_abs_error": 4.336808689942018e-18,
+        "utility_max_abs_error": 4.023455114902003e-18
+      },
+      "seed": 1103,
+      "steps": 600,
+      "unique_weight_digests": 600
+    },
+    {
+      "arm": "confidence",
+      "final_equivalence": {
+        "greedy_decision_mismatches": 0,
+        "logit_max_abs_error": 1.0658141036401503e-14,
+        "probability_max_abs_error": 2.6645352591003757e-15,
+        "terminal_mass_max_abs_error": 6.938893903907228e-16,
+        "utility_max_abs_error": 1.956662440687837e-16
+      },
+      "seed": 2207,
+      "steps": 600,
+      "unique_weight_digests": 600
+    },
+    {
+      "arm": "state",
+      "final_equivalence": {
+        "greedy_decision_mismatches": 0,
+        "logit_max_abs_error": 1.0658141036401503e-14,
+        "probability_max_abs_error": 2.55351295663786e-15,
+        "terminal_mass_max_abs_error": 1.27675647831893e-15,
+        "utility_max_abs_error": 2.182709297468675e-16
+      },
+      "seed": 2207,
+      "steps": 600,
+      "unique_weight_digests": 600
+    },
+    {
+      "arm": "blind",
+      "final_equivalence": {
+        "greedy_decision_mismatches": 0,
+        "logit_max_abs_error": 3.552713678800501e-15,
+        "probability_max_abs_error": 2.2551405187698492e-17,
+        "terminal_mass_max_abs_error": 2.168404344971009e-19,
+        "utility_max_abs_error": 2.11849586441493e-19
+      },
+      "seed": 2207,
+      "steps": 600,
+      "unique_weight_digests": 600
+    },
+    {
+      "arm": "confidence",
+      "final_equivalence": {
+        "greedy_decision_mismatches": 0,
+        "logit_max_abs_error": 1.0658141036401503e-14,
+        "probability_max_abs_error": 2.1094237467877974e-15,
+        "terminal_mass_max_abs_error": 9.43689570931383e-16,
+        "utility_max_abs_error": 3.4404789877185083e-16
+      },
+      "seed": 3301,
+      "steps": 600,
+      "unique_weight_digests": 600
+    },
+    {
+      "arm": "state",
+      "final_equivalence": {
+        "greedy_decision_mismatches": 0,
+        "logit_max_abs_error": 1.0658141036401503e-14,
+        "probability_max_abs_error": 7.771561172376096e-16,
+        "terminal_mass_max_abs_error": 2.220446049250313e-16,
+        "utility_max_abs_error": 2.357497957402565e-16
+      },
+      "seed": 3301,
+      "steps": 600,
+      "unique_weight_digests": 600
+    },
+    {
+      "arm": "blind",
+      "final_equivalence": {
+        "greedy_decision_mismatches": 0,
+        "logit_max_abs_error": 1.7763568394002505e-15,
+        "probability_max_abs_error": 1.0408340855860843e-17,
+        "terminal_mass_max_abs_error": 2.6020852139652106e-18,
+        "utility_max_abs_error": 2.636678612159373e-18
+      },
+      "seed": 3301,
+      "steps": 600,
+      "unique_weight_digests": 600
+    }
+  ],
+  "selection_sha256": "b96a5d8df91a8e5bd17e4161851c00011a9e8473817365d942e5c755c45b8467",
+  "source_commit": "100312897f173706e4eedea2b06ca6763fd5118b",
+  "stages": {
+    "qualification": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/282018167c22/hepta-private-ci/research/ndu_completion_20261219/low_cost_control_20261220/preconditioned/qualify_preconditioner.py",
+        "--bundle",
+        "/workspace/scratch/282018167c22/prior_digits/hepta-ndu-joint-20261220",
+        "--prior-training",
+        "/workspace/scratch/282018167c22/low_cost_run/training",
+        "--output",
+        "/workspace/scratch/282018167c22/preconditioned_run/qualification.json"
+      ],
+      "elapsed_seconds": 6.102148338000006,
+      "environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "finished_host_utc": "2026-12-21T03:35:40.264907+00:00",
+      "published_source_commit": "100312897f173706e4eedea2b06ca6763fd5118b",
+      "stage": "qualification",
+      "started_host_utc": "2026-12-21T03:35:34.162525+00:00"
+    },
+    "training": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/282018167c22/hepta-private-ci/research/ndu_completion_20261219/low_cost_control_20261220/preconditioned/train_preconditioned.py",
+        "--bundle",
+        "/workspace/scratch/282018167c22/prior_digits/hepta-ndu-joint-20261220",
+        "--prior-training",
+        "/workspace/scratch/282018167c22/low_cost_run/training",
+        "--qualification",
+        "/workspace/scratch/282018167c22/preconditioned_run/qualification.json",
+        "--output",
+        "/workspace/scratch/282018167c22/preconditioned_run/training"
+      ],
+      "elapsed_seconds": 50.947357938000096,
+      "environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "finished_host_utc": "2026-12-21T03:36:31.213283+00:00",
+      "published_source_commit": "100312897f173706e4eedea2b06ca6763fd5118b",
+      "stage": "training",
+      "started_host_utc": "2026-12-21T03:35:40.265726+00:00"
+    },
+    "validation_export": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/282018167c22/hepta-private-ci/research/ndu_completion_20261219/low_cost_control_20261220/run_evaluation.py",
+        "export",
+        "--bundle",
+        "/workspace/scratch/282018167c22/prior_digits/hepta-ndu-joint-20261220",
+        "--training",
+        "/workspace/scratch/282018167c22/preconditioned_run/training",
+        "--split",
+        "validation",
+        "--output",
+        "/workspace/scratch/282018167c22/preconditioned_run/validation"
+      ],
+      "elapsed_seconds": 3.394800721000138,
+      "environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "finished_host_utc": "2026-12-21T03:36:34.610139+00:00",
+      "published_source_commit": "100312897f173706e4eedea2b06ca6763fd5118b",
+      "stage": "validation_export",
+      "started_host_utc": "2026-12-21T03:36:31.215017+00:00"
+    },
+    "validation_score": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/282018167c22/hepta-private-ci/research/ndu_completion_20261219/low_cost_control_20261220/run_evaluation.py",
+        "score",
+        "--bundle",
+        "/workspace/scratch/282018167c22/prior_digits/hepta-ndu-joint-20261220",
+        "--training",
+        "/workspace/scratch/282018167c22/preconditioned_run/training",
+        "--split",
+        "validation",
+        "--output",
+        "/workspace/scratch/282018167c22/preconditioned_run/validation"
+      ],
+      "elapsed_seconds": 1.5382360209996477,
+      "environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "finished_host_utc": "2026-12-21T03:36:36.148781+00:00",
+      "published_source_commit": "100312897f173706e4eedea2b06ca6763fd5118b",
+      "stage": "validation_score",
+      "started_host_utc": "2026-12-21T03:36:34.610428+00:00"
+    }
+  },
+  "test_executed": false,
+  "total_updates": 5400,
+  "training_manifest_sha256": "291d6b647f3415b9d379ef6d60d596633e9f78f699943d42f03ef9c0647409ab"
+}

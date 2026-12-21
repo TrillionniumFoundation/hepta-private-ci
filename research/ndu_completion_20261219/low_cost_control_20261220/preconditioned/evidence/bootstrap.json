@@ -1,0 +1,206 @@
+{
+  "arrays_sha256": "732bafac4e83b26f06b409cc05c1401bf4f471bb4c1e053be679e01b49db1e30",
+  "input_sha256": {
+    "single_path/sampled_scores/1103.npz": "f4dfdebb6efd634e5fc7f41eac524b329282225a18473f59efcdc6ad3488fa6f",
+    "single_path/sampled_scores/2207.npz": "099d95f41129b5c585b7f1614c0f628d57d464c1a1b9c08179799c52277009e5",
+    "single_path/sampled_scores/3301.npz": "4d331d113c49e77f5b8f9b960bdfa60d746499569547f6faacd79c2080d92531",
+    "test/scores/1103.npz": "c85d277ba6a571abec48a3b59fd9e90ba608714bf4718af35be92e4a1871ef20",
+    "test/scores/2207.npz": "5a2ca134218427b0794b6dc82848e1c2f01469f82faa0e2179d2736544a8d5bf",
+    "test/scores/3301.npz": "43c9d64f190bc0f8840801f179e460513c14d4a4c85bb38ebec78248a1c4b159",
+    "validation/selection.json": "b96a5d8df91a8e5bd17e4161851c00011a9e8473817365d942e5c755c45b8467"
+  },
+  "inputs": 360,
+  "numpy_version": "2.3.5",
+  "percentile_method": "linear",
+  "percentiles": [
+    2.5,
+    97.5
+  ],
+  "replicates": 20000,
+  "results": {
+    "exact_law": {
+      "delta_G": {
+        "interval": [
+          0.005499754745488176,
+          0.012837435158773959
+        ],
+        "mean": 0.009168708485595903,
+        "numerical_zero_tolerance": 1e-12,
+        "strict_sign_count": {
+          "negative": 94,
+          "positive": 258,
+          "zero": 8
+        },
+        "strict_sign_fraction": {
+          "negative": 0.2611111111111111,
+          "positive": 0.7166666666666667,
+          "zero": 0.022222222222222223
+        },
+        "tolerance_sign_count": {
+          "negative": 94,
+          "positive": 258,
+          "zero": 8
+        },
+        "tolerance_sign_fraction": {
+          "negative": 0.2611111111111111,
+          "positive": 0.7166666666666667,
+          "zero": 0.022222222222222223
+        }
+      },
+      "delta_J": {
+        "interval": [
+          0.012873860003132091,
+          0.020236976024936702
+        ],
+        "mean": 0.016554619764268856,
+        "numerical_zero_tolerance": 1e-12,
+        "strict_sign_count": {
+          "negative": 78,
+          "positive": 282,
+          "zero": 0
+        },
+        "strict_sign_fraction": {
+          "negative": 0.21666666666666667,
+          "positive": 0.7833333333333333,
+          "zero": 0.0
+        },
+        "tolerance_sign_count": {
+          "negative": 78,
+          "positive": 282,
+          "zero": 0
+        },
+        "tolerance_sign_fraction": {
+          "negative": 0.21666666666666667,
+          "positive": 0.7833333333333333,
+          "zero": 0.0
+        }
+      },
+      "delta_MAC": {
+        "interval": [
+          -1566.3089904885856,
+          -1386.401862362929
+        ],
+        "mean": -1477.1822557345906,
+        "numerical_zero_tolerance": 1e-08,
+        "strict_sign_count": {
+          "negative": 336,
+          "positive": 24,
+          "zero": 0
+        },
+        "strict_sign_fraction": {
+          "negative": 0.9333333333333333,
+          "positive": 0.06666666666666667,
+          "zero": 0.0
+        },
+        "tolerance_sign_count": {
+          "negative": 336,
+          "positive": 24,
+          "zero": 0
+        },
+        "tolerance_sign_fraction": {
+          "negative": 0.9333333333333333,
+          "positive": 0.06666666666666667,
+          "zero": 0.0
+        }
+      }
+    },
+    "single_path": {
+      "delta_G": {
+        "interval": [
+          5.1375386385701546e-05,
+          0.0208049151276577
+        ],
+        "mean": 0.010420934410717533,
+        "numerical_zero_tolerance": 1e-12,
+        "strict_sign_count": {
+          "negative": 11,
+          "positive": 24,
+          "zero": 325
+        },
+        "strict_sign_fraction": {
+          "negative": 0.030555555555555555,
+          "positive": 0.06666666666666667,
+          "zero": 0.9027777777777778
+        },
+        "tolerance_sign_count": {
+          "negative": 11,
+          "positive": 24,
+          "zero": 325
+        },
+        "tolerance_sign_fraction": {
+          "negative": 0.030555555555555555,
+          "positive": 0.06666666666666667,
+          "zero": 0.9027777777777778
+        }
+      },
+      "delta_J": {
+        "interval": [
+          0.007647364192352175,
+          0.028117370376226625
+        ],
+        "mean": 0.0178044899662731,
+        "numerical_zero_tolerance": 1e-12,
+        "strict_sign_count": {
+          "negative": 62,
+          "positive": 298,
+          "zero": 0
+        },
+        "strict_sign_fraction": {
+          "negative": 0.17222222222222222,
+          "positive": 0.8277777777777777,
+          "zero": 0.0
+        },
+        "tolerance_sign_count": {
+          "negative": 62,
+          "positive": 298,
+          "zero": 0
+        },
+        "tolerance_sign_fraction": {
+          "negative": 0.17222222222222222,
+          "positive": 0.8277777777777777,
+          "zero": 0.0
+        }
+      },
+      "delta_MAC": {
+        "interval": [
+          -1600.7703703703705,
+          -1350.755555555555
+        ],
+        "mean": -1476.7111111111112,
+        "numerical_zero_tolerance": 1e-08,
+        "strict_sign_count": {
+          "negative": 309,
+          "positive": 51,
+          "zero": 0
+        },
+        "strict_sign_fraction": {
+          "negative": 0.8583333333333333,
+          "positive": 0.14166666666666666,
+          "zero": 0.0
+        },
+        "tolerance_sign_count": {
+          "negative": 309,
+          "positive": 51,
+          "zero": 0
+        },
+        "tolerance_sign_fraction": {
+          "negative": 0.8583333333333333,
+          "positive": 0.14166666666666666,
+          "zero": 0.0
+        }
+      }
+    }
+  },
+  "rng": "numpy.random.default_rng PCG64; int64 index draws",
+  "rng_seed": 20261220,
+  "schema": "hepta.fixed-output.paired-bootstrap.v1",
+  "scope": "Descriptive reused development cohort; not independent generalization proof",
+  "source_sha256": "d937df01e81d44e76e6492dc6e4f52fde21c328825a2965c877520b07539c619",
+  "training_seeds": [
+    1103,
+    2207,
+    3301
+  ],
+  "uncertainty": "Fixed models and fixed outputs only; no retraining or new generation draws",
+  "unit": "input_id, mean of its three seed differences"
+}
