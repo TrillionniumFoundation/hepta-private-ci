@@ -1,0 +1,35 @@
+{
+  "kind": "analytical byte count for a proposed packed numerical layout, not observed network traffic",
+  "assumptions": {
+    "symmetric_gram_one_triangle": true,
+    "statistic_bytes": 16,
+    "raw_scalar_bytes": 8,
+    "constant_bias_not_transmitted_in_rows": true,
+    "excluded": [
+      "provenance",
+      "membership and duplicate checking",
+      "metadata",
+      "version and revocation handling",
+      "transport framing"
+    ]
+  },
+  "formula": "16*(d*(d+1)/2+d*k)",
+  "cases": [
+    {
+      "non_bias_features": 64,
+      "augmented_d": 65,
+      "action_k": 16,
+      "statistics_bytes": 50960,
+      "raw_row_bytes": 640,
+      "smallest_rows_with_smaller_numeric_statistics": 80
+    },
+    {
+      "non_bias_features": 4096,
+      "augmented_d": 4097,
+      "action_k": 16,
+      "statistics_bytes": 135364880,
+      "raw_row_bytes": 32896,
+      "smallest_rows_with_smaller_numeric_statistics": 4115
+    }
+  ]
+}

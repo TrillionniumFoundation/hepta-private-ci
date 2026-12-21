@@ -170,3 +170,7 @@ ICL 内化、Edit-Ready Training 与 ALTER，区分无梯度安装和含 BP 的�
 官方 target-latent 实现仍含 Adam/backward；本项目 ridge 0.01135 秒、强 L-BFGS 0.00461 秒
 的既有对照保留。程序发现、目标测量、教师、验证、通信、安装与失败候选必须计入总成本；
 新文档给出相同效果门槛下的复用摊销条件。
+
+## Circuit runtime source audit (2026-12-21)
+
+[The source audit](CIRCUIT_RUNTIME_AUDIT_20261221.md) distinguishes actual numerical routing, durable Circuit V2 execution/reconciliation, and the remaining production host connections at the fixed 69be baseline. It preserves the existing recovery behavior, records the exact Rust caller search, and gives explicit analytical communication budgets rather than claiming a network speedup.

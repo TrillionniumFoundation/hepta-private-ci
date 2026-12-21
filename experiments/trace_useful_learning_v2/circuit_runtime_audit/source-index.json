@@ -1,0 +1,78 @@
+{
+  "baseline": "69be5a4083944f4bed5c1cc6077933b006afd23b",
+  "review_kind": "targeted source and callers; not a test run",
+  "files": [
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_circuit_route.rs",
+      "bytes": 10511,
+      "lines": 297,
+      "sha256": "2006fc82c39ab3c3c0359b5eb96217630d3b06698c4a9cb5705056f2e8d2befe",
+      "exact_git_baseline": true
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+      "bytes": 12401,
+      "lines": 376,
+      "sha256": "719b817ff06b58b85bdfd5d975787e08ef52819ccd4c91f046331a7fd018eff0",
+      "exact_git_baseline": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/neural_circuit.rs",
+      "bytes": 22208,
+      "lines": 610,
+      "sha256": "228984f2072e97f19db0d135390f9f67f8fc28b9c0c92088fb9c0017edbdd9e5",
+      "exact_git_baseline": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/circuit_v2.rs",
+      "bytes": 71300,
+      "lines": 1882,
+      "sha256": "9cbf1ec5530371d7f9d561a753ec5f65748c089c8cd921eb62b8f165ed92945e",
+      "exact_git_baseline": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/circuit_v2_recovery.rs",
+      "bytes": 6498,
+      "lines": 152,
+      "sha256": "f948ed69199e67631a5e1d1190e1c108bc8d21d65b2704983330db09bdceca34",
+      "exact_git_baseline": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/circuit_v2/recovery_tests.rs",
+      "bytes": 7200,
+      "lines": 232,
+      "sha256": "914c083fe464823244b5e5557cf2e91a17c6204acd728d64a30f421375ac8648",
+      "exact_git_baseline": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/circuit_v2/recovery_replay_tests.rs",
+      "bytes": 4612,
+      "lines": 133,
+      "sha256": "d33a4b33a57b041e7476c84b8c939d93f410d701838690ae82da520dd17e2dc8",
+      "exact_git_baseline": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs",
+      "bytes": 8114,
+      "lines": 239,
+      "sha256": "950f034939f9a8977b16848b5af08df96bf86a72ae4b68f9e4506a3aa3fbf565",
+      "exact_git_baseline": true
+    }
+  ],
+  "caller_search": {
+    "root": "codex-rs",
+    "glob": "*.rs",
+    "gitignore_aware": true,
+    "patterns": [
+      "CellCircuitRoutePolicyV1",
+      "claim_circuit_reconciliation_v2",
+      "CircuitDecisionReceiptV2",
+      "evaluate_selected("
+    ],
+    "exit_code": 0,
+    "bytes": 4256,
+    "lines": 38,
+    "sha256": "6c91684bf15c98edce5dcb21ef2fc181d5b43524d472fda013c41ded446511d2",
+    "result": "definitions, exports and tests only in the matching tracked Rust sources; no production caller observed by this symbol search"
+  }
+}

@@ -1,0 +1,38 @@
+codex-rs/hepta-automation/src/circuit_v2_recovery.rs:44:    pub async fn claim_circuit_reconciliation_v2(
+codex-rs/hepta-automation/src/circuit_v2.rs:694:pub struct CircuitDecisionReceiptV2 {
+codex-rs/hepta-automation/src/circuit_v2.rs:703:impl CircuitDecisionReceiptV2 {
+codex-rs/hepta-automation/src/circuit_v2.rs:741:    pub decision_receipt: Option<CircuitDecisionReceiptV2>,
+codex-rs/hepta-automation/src/lib.rs:61:pub use circuit_v2::CircuitDecisionReceiptV2;
+codex-rs/hepta-automation/tests/circuit_v2.rs:3:use codex_hepta_automation::CircuitDecisionReceiptV2;
+codex-rs/hepta-automation/tests/circuit_v2.rs:164:    let decision_receipt = (node == CircuitNodeRoleV2::Decide).then(|| CircuitDecisionReceiptV2 {
+codex-rs/hepta-automation/tests/circuit_v2/recovery_replay_tests.rs:47:            .claim_circuit_reconciliation_v2(
+codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs:44:                .claim_circuit_reconciliation_v2(
+codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs:60:            .claim_circuit_reconciliation_v2(
+codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs:73:                .claim_circuit_reconciliation_v2(
+codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs:138:                .claim_circuit_reconciliation_v2(
+codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs:151:                .claim_circuit_reconciliation_v2(
+codex-rs/hepta-automation/tests/circuit_v2/recovery_tests.rs:51:        .claim_circuit_reconciliation_v2(
+codex-rs/hepta-automation/tests/circuit_v2/recovery_tests.rs:81:            .claim_circuit_reconciliation_v2(
+codex-rs/hepta-automation/tests/circuit_v2/recovery_tests.rs:160:            .claim_circuit_reconciliation_v2(
+codex-rs/hepta-automation/tests/circuit_v2/recovery_tests.rs:190:                .claim_circuit_reconciliation_v2("bound", id, expected, candidate, now, duration)
+codex-rs/hepta-automation/tests/circuit_v2/recovery_tests.rs:205:        .claim_circuit_reconciliation_v2(
+codex-rs/hepta-automation/tests/circuit_v2/recovery_tests.rs:219:            .claim_circuit_reconciliation_v2(
+codex-rs/hepta-intelligence/src/cell_circuit_route.rs:28:pub struct CellCircuitRoutePolicyV1 {
+codex-rs/hepta-intelligence/src/cell_circuit_route.rs:70:impl CellCircuitRoutePolicyV1 {
+codex-rs/hepta-intelligence/src/cell_circuit_route.rs:236:    pub fn evaluate_selected(
+codex-rs/hepta-intelligence/src/lib.rs:67:pub use cell_circuit_route::CellCircuitRoutePolicyV1;
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:8:use codex_hepta_intelligence::CellCircuitRoutePolicyV1;
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:100:        route.evaluate_selected(&decision, &changed),
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:105:            .evaluate_selected(&another, &changed)
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:139:fn policy(router: CellHeadV1, child_b: CellHeadV1) -> CellCircuitRoutePolicyV1 {
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:140:    CellCircuitRoutePolicyV1::new(
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:173:            .evaluate_selected(&decision, &features)
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:195:            route.evaluate_selected(&decision, &other),
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:200:            route.evaluate_selected(&decision, &changed),
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:216:        assert_eq!(route.evaluate_selected(&decision, &features), Ok(None));
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:224:        let route = CellCircuitRoutePolicyV1::greedy(
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:243:            .evaluate_selected(&decision, &features)
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:263:            .evaluate_selected(&decision, &features)
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:269:        route_b.evaluate_selected(&decision, &features),
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:274:        route_b.evaluate_selected(&decision_b, &features),
+codex-rs/hepta-intelligence/tests/cell_circuit_route.rs:287:        CellCircuitRoutePolicyV1::new(
