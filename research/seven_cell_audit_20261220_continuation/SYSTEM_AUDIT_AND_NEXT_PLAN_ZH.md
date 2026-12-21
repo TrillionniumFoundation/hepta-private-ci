@@ -1,0 +1,273 @@
+# Hepta 七细胞系统：审计、实证更新与 HIA 路线
+
+日期：2026-12-20，America/New_York。本文承接当前研究分支，区分固定源码、实际执行、方法建议和待完成依赖。
+
+## 1. 核心判断
+
+**Hepta 有可行的 cell 系统工程路线：以 cell 作为状态、计算、局部学习及组合单位，沿现有执行主干构建持续适应的系统。当前证据尚未证明真正的递归自我改进，也未证明全面超过现有 agent。**
+
+下一步应保留 owner、请求固定、journal、工件版本和共享执行基础，重构计算后端、状态与学习接口。七个谱系已有可执行组合，但成熟度差异很大；现有研究分支还包含 main 没有的真实 Rust learner 和持久训练／发布代码。
+
+本轮已经做出原生 HIA backward 和真实 temporal-credit→head 更新适配器，并完成预先冻结的正则化实验。实验取得了明确的局部改善，同时显示普通线性基线仍领先。应依据这些结果调整学习方法和计算模板。
+
+## 2. 审计覆盖与分支事实
+
+| 对象 | 固定版本 | 本轮核对 |
+|---|---|---|
+| main | dd25ea192c1be82044066706d38d894f74865ee6 | 12,636 个跟踪文件，239 份 Cargo manifest 全部解析 |
+| 七细胞研究 | 83250cb3ff8fdf7ed0d9eb7a190a1cd7b2af6b9a | 15,142 个跟踪文件，236 份 Cargo manifest 全部解析 |
+| HIA product | e20ab931d1ebe5c4facf218a1e08df998b90c58c | 原生模块及调用资格清单 |
+| HIA rewrite | ec0748d4165d2accc613dcdc8bb95deb31195d60 | 相对上述 product ahead 111、behind 0，已包含其历史 |
+| HIA compiler | ef784f65c50bcc3c72ffffbb715caadcf0f96b44 | 固定 B3 实际构建执行，编译器未修改 |
+
+完整枚举 5,831 个远端 heads，对应 5,806 个不同 tip；完整读取并索引上述 main 与研究树的全部 blob。main 跟踪内容为 176,528,579 bytes，研究树为 366,117,222 bytes。语义精读集中在愿景、学习、七细胞、owner、状态/版本迁移、HIA 和实际实验调用链。
+
+覆盖是**全树结构审计与关键链路深审**，没有声称逐行完成所有源码、全部分支或整个工作区测试。结构化摘要见 [COVERAGE_SUMMARY.json](audit_20261220/COVERAGE_SUMMARY.json)。完整本地清单在执行环境离线前已生成；其原始归档尚需恢复同步。
+
+main 与研究实际分叉：研究 ahead 502、behind 15,792，merge base 为 da959a4f229bf042310cef10e2827edfb453464a。GitHub compare 返回的 300 项文件是截断列表，不能用于声称完整文件差异。
+
+不能把 5,831 个分支全部直接合到 main：main 有大量当前产品增量，研究也有独有实现。应按接口、调用链与测试依赖吸收有效增量。相同 tip 的额外引用只有 25 个；大量分支的核心问题是分叉与集成成本，而非这些引用本身占用很多磁盘。
+
+## 3. cell 系统怎样成为比固定工作流更强的系统
+
+cell 应有逻辑身份、参数/状态版本、明确输入输出、局部可塑性规则和资源预算。多个 cell 可以共享基础模型与批量执行 worker，同时持有不同适配器、私有状态和职责。其价值来自跨请求持续状态、较小的更新范围、可复用组织结构与可检验的信用分配。
+
+必须逐层取得四类证据：
+
+1. 功能组合：状态、版本和组织结构真实影响输出，并能恢复、重放。
+2. 持续学习：局部更新在未来任务改善结果，同时控制旧任务退化和成本。
+3. 结构适应：分化、拆分、合并、路由相对固定组织产生额外净收益。
+4. 改进器改进：新学习／搜索程序提高后续未见任务的改进效率。
+
+设参数为 θ、改进程序为 M。θ′=M(θ,D) 得到更好的参数，只支持参数学习。递归改进需要把 M′ 与 M 放在同一起点、数据权限及总成本下，比较未参与选择 M′ 的任务族上的后续学习收益。失败搜索、评价、编译、迁移与回滚成本都必须计入。
+
+ICLR 2026 的 Darwin Gödel Machine 已研究冻结基础模型上的代码变体、搜索和基准反馈。因此“能够修改 agent 代码”不足以构成 Hepta 的独特优势。更值得追求的是**持久状态、局部权重更新、时间信用及组织可塑性共同产生的可迁移净收益**。[R1]
+
+## 4. 干细胞选择与细胞数量
+
+建议继续采用：**一个公共 cell 契约、两类计算模板、七个初始功能谱系、按任务增长的实例数量。**
+
+| 模板 | 组成 | 主要适用部分 | 选择依据 |
+|---|---|---|---|
+| A：共享表征 | 可替换 encoder／基础模型 + organ adapter + cell adapter/head | PERC、语义 MEM、部分 PRED/CTRL/VERIFY | 信息保留、真实输入质量、负迁移和局部更新成本 |
+| B：私有时间状态 | 明确时间合同的状态核 + 读出 + 优化器状态 | 时间 MEM、PRED、CTRL、局部信用 | 不规则采样、延迟反馈、遗忘、稳定性及实际资源 |
+
+B 的候选应包括简单线性时间模型、GRU、对角或 2×2 状态空间核。是否采用更复杂树突或脉冲机制，应由同预算实验决定。确定性验证、动作适配和记账可以使用同一 cell 契约，不要求每个功能都由神经网络学习。
+
+现有文档中的 Laya 是初始候选；MLX 共享特征路径是实现证据。它们均不能代替 Hepta 任务上的模型选择。应固定当前能实际运行的 encoder，比较共享/独立小模型、线性 head/低秩 adapter、冻结/局部更新，再根据质量—成本曲线选择。
+
+必须先检验表示瓶颈：若 E(x₁)=E(x₂) 而任务要求不同输出，后面的 head 仅凭该相同表示无法区分二者，增加 cell 数量也不会自动恢复已经丢失的信息。
+
+七谱系与内核种类、实例数量、生物分类应分别登记。小鼠视觉皮层发育研究显示类型继续分化；2026 年鼠脑回路研究把类型与形态、投射组织相联系。这支持动态专化方向，不能推出 AI 必须恰好七种类型。[R2][R3]
+
+当前 population.py 的 7–128 个实例、必须覆盖七谱系、默认 2 个且至多 3 个 plastic cell，是固定实验 profile。后续应新增版本化、按能力描述的 profile，保留旧 profile 的复现性。增加一种谱系需要职责上的独立性；增加一个实例只涉及容量和组织选择。
+
+### 与既有 11 个 CellRoleV1 的拟议映射
+
+| 七谱系 | 既有角色 |
+|---|---|
+| PERC | Representation |
+| MEM | MemoryRead |
+| PRED | Predictor |
+| CTRL | Value、Decision、Planner、Router |
+| VERIFY | Evaluator |
+| ACT | ActionProposal |
+| LEARN | Plasticity |
+| 跨谱系公共能力 | Communication |
+
+这是兼容设计建议，尚不是迁移完成的 wire schema。
+
+## 5. 七谱系的真实进度与下一步
+
+| 谱系 | 当前证据 | 下一项 HIA／框架工作 | 任务验收 |
+|---|---|---|---|
+| PERC | closure 中主要是 identity/shared feature；产品另有共享 encoder 接口 | 固定预处理、时间戳、缺失模态；原生投影/adapter；共享权重一次驻留 | 真实多模态输入；共享/独立 encoder、表示瓶颈、质量、内存和延迟 |
+| MEM | Python affine 学习；研究 Rust 有 ridge/readout、训练和发布结构；HIA Q12 前向资格 | 带来源的 episodic 检索、读出、replay、慢巩固；统一量化和版本关系 | 跨会话修订、冲突知识、旧任务保持、错误回忆及检索/更新成本 |
+| PRED | GRU 真实训练；2×2 HIA 时间 forward；本轮新增 native backward | 引入简单线性时间候选；有界梯度累加与更新；状态/优化器共同恢复 | 线性、隐藏状态、非线性和不规则时间族；预测、校准及资源曲线 |
+| CTRL | closure 仍为 numeric/dot 控制；Rust 有 policy、owner、预算接口 | 固定 NDU 目标下的 value、路由与策略；计入计算和动作代价 | 多步真实回报；规划误差、延迟、成本；简单策略和固定 agent 对照 |
+| VERIFY | RuleVerifier、字段/动作条件及独立 owner 验证 | 数值误差与校准小核；学习式风险和确定性规则分别输出 | 误接受/误拒绝、分布变化、外部可判真结果；评价独立于当前候选 |
+| ACT | closure 的 external_effects=0；产品工具执行主干另已存在 | 一种可回读真实流程；动作 owner、幂等和中断恢复 | 可核对的环境状态变化，成功/失败/未知结果回读及成本 |
+| LEARN | Python 主要学习 MEM/PRED；已有真实 ridge/readout learner；新增 scalar-credit 适配器 | 接纳数据→信用→有界更新→候选→评价→下一 run 消费，复用现有 owner | 新改进器在以后未见任务的额外收益；完整搜索成本；多代比较 |
+
+代码定位：[七谱系与限制](../../scripts/hepta_cells/population.py)、[实际组合](../../scripts/hepta_cells/joint_continual_support.py)、[closure](../../scripts/hepta_cells/population_closure.py)、[真实 head learner](../../codex-rs/hepta-neuron/src/cell_head_update.rs)、[真实 readout learner](../../codex-rs/hepta-neuron/src/cell_readout_learner.rs)。这些链接指向研究分支，不能据此推定 main 有相同内容。
+
+## 6. 架构重构应落在接口与执行语义
+
+现有 CellScopeV1 已包含 agent/cell/run/principal 身份；prepare→推理→决策→提交、owner snapshot、journal、恢复和版本固定已有主干。共享 worker、既有数据 owner、Codex App Server 的会话与工具执行可以继续使用。
+
+限制主要出现在具体计算和状态绑定：CellDefinitionV1.native 仍使用 SparseConfig，CellOwnerSnapshotV1.checkpoint 仍为 Option<SparseCheckpoint>。建议在保留 V1 的同时逐项新增 V2 profile：
+
+| 对象 | 必须明确的内容 | 迁移方式 |
+|---|---|---|
+| Kernel descriptor | ABI、目标、数值精度、输入输出、状态布局、资源界 | 原 SparseConfig 成为 V1 backend；新内核按版本接纳 |
+| State envelope | kernel/schema、shape、clock/boot、量化、状态与优化器版本 | 显式转换及失败行为；旧请求绑定旧版本 |
+| Role profile | 功能、能力、可塑参数、端口 | 与物理内核、实例和权限分别登记 |
+| Learning profile | 目标、数据可用时点、局部信用、参数 mask、优化器和成本 | 复用 learner/training owner，新增规则 profile |
+| Circuit profile | 有类型的端口、有限反馈、路由、终止和实例预算 | 复用已有 TaskFlow/Neural Circuit 消费者 |
+| Topology migration | split/merge 的状态、优化器、在途请求及外部端口 | 在边界生成新组织版本，并验证恢复与旧请求 |
+
+HIA product/rewrite 清单分别约 83/111 个模块，其中 78/106 被标为 current_opt_in_production，另 5 个保留为 oracle。此标签表明可选择的产品调用路径，不能视作默认部署或实际运行证据。
+
+本轮 live HIA 描述接口能返回 manifest，但一个执行路径因配置的 Python 不存在而失败。因此新增原生数值资格使用固定 B3 直接构建，未把 manifest 可读写成整个服务可用。最终 HIA 化还需每个产品消费者的真实调用、状态恢复和同语义比较；源码扩展名本身不足以支持完成度判断。
+
+## 7. 最新研究对七谱系的具体启发
+
+1. **局部向量信用。** Nature 2026 的树突教学信号实验支持研究与细胞任务作用相关的局部教学向量。[R4] Hepta 应让全局 NDU 目标通过已绑定的轨迹和局部 eligibility 作用到参数组；这不等于每个 cell 收到同一标量后独立优化就自然一致。本轮新增适配器只覆盖单个坐标，向量、多步和真实任务仍需实现。
+2. **慢稳定化与快学习。** iTDS 以较慢的内生输出信号调制可塑性，在作者的多种任务上改善稳定性。[R5] 下一研究应比较普通 L2、replay、固定慢过程和对照；不能把本轮 L2 结果直接称为复现 iTDS，也不能在看完确认结果后把新机制加入旧协议。
+3. **快速 episodic 记忆与慢语义巩固。** 2026 年关于海马—新皮层的压缩 RAG 计算模型提出压缩经历、检索和 replay 巩固的组合。[R6] MEM 应分别测具体事件的可追溯恢复、模式概括和错误重构；只有检索接口或向量库不足以证明长期记忆优势。
+4. **可执行的树突与状态结构。** 2026 年树突计算与基础模型研究讨论结构及并行实现的联系。[R7] 对 Hepta 更直接的是比较线性/对角/2×2/低秩核的任务收益、常驻状态和 GPU/CPU 成本；复杂形态应有实测收益后再扩大。
+5. **持续可塑性。** 深度持续学习中的可塑性丧失研究表明，继续运行优化器不能自动保证继续学会新任务。[R8] LEARN 需要记录梯度/特征有效性、饱和、更新效果和长期退化；保留 no-update 与旧版本不能替代学习能力检验。
+
+上述是工程假设和研究设计依据，原论文没有替 Hepta 验证 RSI 或硬件收益。
+
+## 8. 冻结正式实验 V2：改善与剩余差距
+
+本轮原样执行预先发布协议：141 份冻结源码、8 个 seed、3 个相关参数、24 个 case；训练、fit seal、校准 seal、确认依次完成。每个 seed 内平均 3 个相关参数和 2 个输入 family，统计单位为 **8 个 seed**。确认结果没有用于修改步数、超参或重选候选。
+
+| 新任务均值 | 未正则 Jacobi | 未正则 sequential | 正则 Jacobi | 正则 sequential | ordinary26 |
+|---|---:|---:|---:|---:|---:|
+| Raw NLL | 2.523811 | 2.533251 | 0.661130 | 0.661133 | **0.604275** |
+| Calibrated NLL | 0.695029 | 0.695011 | 0.646860 | 0.646864 | **0.599521** |
+| Calibrated accuracy | 52.7344% | 52.9622% | 60.3190% | 60.3190% | **65.7552%** |
+
+预声明主指标是新任务 calibrated NLL 的正则化主效应：**−0.04815807586338146，8/8 seed 为负**。更新顺序主效应只有 −0.00000709487。主要改善不能归因于 sequential。两个正则神经臂的该指标仍在全部 8 个 seed 上落后 ordinary26，均值差约 +0.04734。
+
+主指标包含各臂自己的校准，衡量整条管线。Raw NLL 也改善，说明不只有 alpha 的作用；每个未正则臂有 1/24 个 alpha=0 的 uniform 回退，不能把它计作新增判别能力。旧任务 calibrated NLL 两个正则臂约 0.625134，ordinary26 约 0.570825，旧任务也仍有差距。
+
+### 普通模型为什么是有针对性的强对照
+
+对公开任务 t，真实条件 logit 为：
+
+\[
+g_t(x)=1.2\left(a_t^\top x_0+
+\frac1{\sqrt5}\sum_{j=1}^{5}(-1)^{j-1}b_t^\top x_j\right).
+\]
+
+ordinary26 对 task 0/1 各使用一个 13 维块 [1,x₀,…,x₅]。将每块系数设为 [0,1.2a_t,(1.2/√5)b_t,−(1.2/√5)b_t,…]，即精确表示 teacher 的真实 logit。rho 和 family 改变输入分布，不改变这一表示关系。
+
+这是模型类表示能力的证明，不表示保存的 L2 拟合解已经达到 Bayes 风险，也不表示随机标签可零误差预测。当前任务应保留为线性校准族；下一轮需增加真正需要隐藏状态、非线性与时间处理的固定任务，同时保留线性族。简单模型、GRU 和 HIA 状态核应有相同数据权限及可比较的调参、计算预算。
+
+### 事后组件诊断
+
+完整正式结果冻结后，另外分解已有预测并保留原 full-model alpha，没有重拟合、重新校准或产生新观测：
+
+| 正则 Jacobi，新任务 | Full | MEM only | PRED residual |
+|---|---:|---:|---:|
+| Raw NLL | 0.661130 | **0.649375** | 0.695743 |
+| 原 full alpha 下的 NLL | 0.646860 | **0.639493** | 0.694816 |
+
+MEM only 使用联合训练后的 MEM；它不是独立训练基线。PRED residual 是保存的 full margin 减去重算 MEM，包含浮点减法误差。这些确认面板已经被查看，因此该结果是探索性组件删除诊断，不能作为新预注册确认或部署采用依据。
+
+它提示当前 PRED 的学习或合成方式值得优先修正。增加更多相同 cell 实例未必消除这一问题。诊断的 147,456 次评分来自原有 6,144 个观测反复评分；MEM matmul 成本为 540,672 MAC。panel RMS 的平均与汇总所有 margin 后的 RMS 也应区分。
+
+### 成本、独立核验与原始交付
+
+正式训练共 5,790,411,072 dense MAC、3,293,184 梯度行访问；唯一训练/校准/确认标签为 2,112 / 3,072 / 6,144。神经与普通模型共享输入和梯度行预算，MAC 不相等；校准、确认和 alpha 搜索另计。
+
+在环境离线前，独立审阅已从保存 checkpoint 另写前向，重算全部 1,536 个评分键、168 个 alpha、seed 对比及成本。评分最大偏差 8.88e−16，checkpoint 前向最大偏差 3.55e−15。组件诊断另经静态审阅，但其逐键/hash 独立回读被环境离线中断，不能套用正式实验的 PASS。
+
+执行环境为本地 CPU、NumPy 2.3.5，HIA native 调用为 0。本轮没有把它写成 Colab/Kaggle 或原生 HIA 训练。完成收据摘要及原始 pin 见 [FORMAL_V2_EXECUTION_SUMMARY.json](audit_20261220/FORMAL_V2_EXECUTION_SUMMARY.json)。原完整 ZIP 已在本地创建并校验，为 9,529,874 bytes、1,159 个文件；本地环境离线发生在同步前，原 ZIP 当前尚未上传，摘要不能替代全部原始数组。恢复同步或明确标注的同协议复现是尚未关闭的交付项。
+
+## 9. 本轮实际补上的两段执行链
+
+### HIA 原生时间 VJP
+
+新增 [hia_temporal_learning_native](hia_temporal_learning_native/README.md)。固定 B3 编译真实 HIA Core 源码并链接执行，计算已有二维 backward-Euler 平滑模型在量化保存状态处的局部反向传播：
+
+\[
+A=(1+\Delta\lambda)I-\Delta\omega J,\quad B=A^{-1},\quad
+\beta=B^\top\alpha,
+\]
+\[
+g_\lambda=-\Delta\beta^\top z,\quad
+g_\omega=\Delta\beta^\top Jz,\quad g_v=\Delta\beta.
+\]
+
+最终验收为 402 次 backward 调用（363 成功、39 拒绝），1,431 行六输出与独立有理数 oracle 位精确一致；64 次真实 forward 形成两条各 32 步轨迹。48 组独立 dense-solve 差分、全部局部误差界和轨迹递归界均通过。
+
+独立审阅发现 wrapper 返回类型比契约宽；已由 c_uint64 修为 c_uint32，并重新完成同一固定验收，保留修正前证据。最终以 evidence_v2 为准。该切片是连续平滑模型的导数近似，不是整数舍入映射的精确导数；不包含完整 optimizer、在线 eligibility 或真实任务收益。
+
+### scalar 时间信用到真实产品 head
+
+新增 ScalarCreditUpdatePortV1：一个 action-weight 坐标、1–64 对训练观察，通过原产品 temporal-credit 算术生成 Q24 增量，再经真实 CellHeadV1 构造可重载候选。测试中的信用增量 1/4 将权重 1 改为 1.25，真实 head 输出由 1 改为 1.125；冻结的 value、uncertainty、abstain 和源 payload 保持不变。
+
+两套真实依赖均通过 17/17：
+
+- A1 固定 9b849ab60cb26677831b3fcac409317093e9585e 的 174 个产品输入；它们与当前 main dd25 的同域三 crate 逐 blob 相同。
+- 当前研究 83250 的精确 233 个产品输入；无产品源码改写，Cargo manifests 不变。
+
+外层测试使用公开 CellPartitionOwnerV1，真实执行 admit→propose_cell_update→候选冷解码→head 前向；源 snapshot 不变。真实 frontier 改变后，旧请求在信用计算前返回 StaleSource。保留初次编译失败、后续通过记录和格式化前后 pins。实际测试在 ROG 独立目录运行。
+
+这只支持相应 CPU 三库与适配器的兼容性。父 head/payload 与已接纳 bundle 的真实关联、durable attempt、独立评价、选择、采用及新 run 消费，仍须走既有产品 owner。适配器不替代这些路径，HIA native 调用仍为 0。
+
+### 强线性基线的原生化方案
+
+现有 HIA product 的 memory_cell_q12_dot 可以设 n=26、h=1，表达 ordinary26 的线性 margin，无须经过 memory clip 或重新实现 dot。可用固定输入范围 R=16、由已封存 beta 决定的权重尺度 W、原校准 alpha，比较全部已有 6,144 行。域外输入明确 HOLD，不能静默裁剪 Gaussian 特征。
+
+令 Q=4096，量化后点积的逐行保守误差界为：
+
+\[
+\epsilon\le \frac{R}{2Q}\|\beta\|_1+
+\frac{W}{2Q}\|\phi\|_1+
+\frac{26RW}{4Q^2}.
+\]
+
+保留原 alpha 时，校准 margin 误差不超过 alpha·epsilon；二分类 NLL 对 margin 为 1-Lipschitz，因此逐行 NLL 差也被该量控制。只有原 margin 绝对值大于 epsilon 时才保证分类符号不变。
+
+这是可执行的下一切片设计，尚未完成实际资格；原始数据和 B3 所在容器离线阻挡了该步骤。即使通过，它也只说明强基线能以 HIA cell 表达及数值等价，不会产生新的学习胜出证据。
+
+## 10. 数值正确性怎样连接到学习改进
+
+若固定训练目标 F 的梯度为 L-Lipschitz，实际梯度为 g+e，0<η≤1/L，且没有投影、裁剪或其他优化器变换，则：
+
+\[
+F(\theta-\eta(g+e))
+\le F(\theta)-\frac{\eta}{2}\|g\|^2+
+\frac{\eta}{2}\|e\|^2.
+\]
+
+这是把光滑性上界中的二次项用 η‖g+e‖²/2 控制后展开得到的。若 ‖g‖>‖e‖，可得到该训练目标的严格下降条件。
+
+因此，HIA 的局部 VJP 误差界是构建有界学习器的有用输入，但还必须控制跨步 adjoint 误差、共享参数累加、外部梯度量化、参数更新以及状态依赖 drive 的额外链式项。现有带裁剪 Adam、投影更新和未来数据泛化不能直接套用上述结论。局部数值通过、训练下降、未来任务收益和 RSI 是不同的验收对象。
+
+## 11. 下一阶段按依赖推进
+
+| 优先级 | 工作 | 完成判据 |
+|---|---|---|
+| P0 | 恢复原正式实验完整归档并同步 | 原 source/fit/calibration/result pins、全部模型/预测/输入可回读；任何重运行明确记为复现 |
+| P0 | 把 scalar-credit 接到现有真实数据与工件接纳、训练 owner | 父工件与 bundle 真实匹配，attempt 可恢复，独立评价后由下一 run 消费 |
+| P0 | 接入强普通线性 cell 并完成 HIA 数值资格 | 全量逐行误差/域外/符号/成本记录，既有 kernel 与实际 caller 一致 |
+| P1 | PRED 的有界累加器、优化器及时间状态版本 | 连续梯度到更新制品的真实闭环，重启一致，任务损失和旧任务保持 |
+| P1 | 扩展任务族并识别 PRED 负贡献原因 | 保留线性对照，新增隐藏状态/非线性/不规则时间；容量、损失、正则、replay 分因素比较 |
+| P1 | Kernel/State V2 与 capability registry | 两种以上内核沿同一 owner 执行，旧请求/状态迁移语义清晰，避免复制 executor |
+| P1 | 七类真实能力逐项形成 | 每类有可观察任务结果，而非只有角色名或字段检查 |
+| P2 | 组织分化、split/merge、路由 | 相同预算下优于固定组织，并有状态/优化器及在途请求迁移证据 |
+| P2 | 元改进研究 | 相同起点与完整预算，多代改进器在未参与选择的任务族上提高后续学习效率 |
+
+首个系统级比较应保持相同基础模型与任务信息，逐层比较固定 agent、固定 cell 组织、局部学习、可学习路由、改进器更新。至少包括代码修改与真实测试、跨会话知识修订、可回读工具流程，之后增加多模态。每增加一层单独计算收益和成本，避免把更多模型调用误归因为架构优势。
+
+## 12. 仓库整理与交付状态
+
+主线应保持当前产品行为，按契约和调用依赖吸收研究有效增量；HIA rewrite 已包含上述 product 历史，按具体差异推进即可。分支删除前核对可达性、补丁等价、有效独有源码和最终验收，不能仅因名称老旧或路径重复就删除。重复 fixtures、oracle、失败证据与迁移材料有不同用途。
+
+本轮原生 VJP 两个远端提交已通过 GitHub 已连接接口写入原研究分支：
+
+- ceff07444dc0252083a77f428e9fa9e3938eda4c：原生内核与合约。
+- 4e43ba73b6addfbe2e0da97c594c940c177f3531：独立验证、原始 traces、构建制品与修正前后证据。
+
+本地 Git 缺少推送凭据，改用已授权 GitHub 写入接口；更新 ref 时检查预期父提交，没有强制覆盖 main。Rust 成果及其原始验证材料保存在 ROG，可继续同步。正式实验原完整包和全树详细清单所在执行环境离线，仍有原始交付缺口。
+
+本报告记录实际完成的工作，未声称持续运行已达 20 小时，也未把全体科学或产品 blocker 写成已闭合。已完成的数学与数值切片继续保存，剩余工作以上表的可检验结果为准。
+
+## 参考文献与定位
+
+- [R1] Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents. ICLR 2026. https://openreview.net/pdf?id=pUpzQZTvGY
+- [R2] Continuous cell-type diversification in mouse visual cortex development. Nature, 2025-11-05. https://www.nature.com/articles/s41586-025-09644-1
+- [R3] The neuronal circuit architecture of mouse brains. Nature, 2026-12-16. https://www.nature.com/articles/s41586-026-11381-y
+- [R4] Vectorized instructive signals in cortical dendrites. Nature, 2026-02-25. https://www.nature.com/articles/s41586-026-10190-7
+- [R5] Intrinsic stabilization of synaptic plasticity improves learning and robustness in artificial neural networks. Nature Communications, 2026-03-19. https://www.nature.com/articles/s41467-026-70920-3
+- [R6] Hippocampo-neocortical interaction as compressive retrieval-augmented generation. Nature Communications, 2026-06-25. https://www.nature.com/articles/s41467-026-74357-6
+- [R7] Dendritic computation bridges neuroscience and foundation models. Nature Communications, 2026-10-15. https://www.nature.com/articles/s41467-026-77929-8
+- [R8] Loss of plasticity in deep continual learning. Nature, 2024-08-21. https://www.nature.com/articles/s41586-024-07711-7
+
+工程建议与上述数学推导由本次审计提出；论文中的实验不构成 Hepta 的性能或部署证据。原有开发权威与相关实现见 docs/DEVELOPMENT.md、docs/learning/NEURAL_BIOMIMICRY_SPEC.md、docs/readiness/SELF_ITERATION_EXECUTION.md、codex-rs/hepta-neuron/src/cell_types.rs。
