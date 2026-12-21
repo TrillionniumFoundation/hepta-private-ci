@@ -1,5 +1,8 @@
 //! Real signed Objective/control/SQLite path before any Prepared context.
 
+#[path = "objective_submission_control_tests.rs"]
+mod submission;
+
 use codex_hepta_memory::CognitiveAccess;
 use codex_hepta_memory::CognitiveEngramMutationV1;
 use codex_hepta_memory::CognitiveScope;
