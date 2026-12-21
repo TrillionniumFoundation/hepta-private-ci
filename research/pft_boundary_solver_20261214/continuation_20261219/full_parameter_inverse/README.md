@@ -1,6 +1,12 @@
 # 完整参数场的局部逆动作：固定两维观测实验
 
-这是尚未执行真实模型的注册实现。它连接一般参数场局部逆问题的推导与一次可审计的完整参数实验，复用已冻结 calibration_forward 的原样 CPU loader、模型／配置和两份已曝光 calibration 输入。旧冻结源码保持原字节。
+这是已完成真实模型执行的注册实现。它连接一般参数场局部逆问题的推导与一次可审计的完整参数实验，复用已冻结 calibration_forward 的原样 CPU loader、模型／配置和两份已曝光 calibration 输入。旧冻结源码保持原字节。
+
+## 当前执行状态
+
+[原完整结果审阅](RESULT_REVIEW_ZH.md)记录了 Pythia 的76个参数张量、14,067,712个参数条目及225,083,392字节的完整两行F64 Jacobian。两次 reverse VJP、六个预注册候选和14次 canonical 模型前向均已完成；六臂安装、恢复与输出账户通过145项只读记录一致性检查。该检查复核已有原件，没有再次运行模型。全参数参与和有限目标的局部动作已经有真实执行证据，历史权重恢复及一般训练效率仍未成立。
+
+原结果的父观测与候选使用不同执行模式，不能将全部实测剩余项直接称为纯 Taylor 余项。后续[模式与方向导数诊断](precision_diagnostic/ACTUAL_RESULT_REVIEW_ZH.md)已完成18次普通前向和一次真实JVP；[固定J纠正实验](frozen_j_correction/actual_v1/ACTUAL_RESULT.md)的三组共36点均未达到原绝对残差L2≤1e−6门限。这些后续结果及失败终态分别保留，不能由“流程完成”推论非线性目标已经解出。
 
 ## 固定问题与两种动作
 
@@ -91,10 +97,10 @@ F(\theta_0+\delta_{\rm eff})-F(\theta_0)-r
 
 全部候选均如实报告，不做胜者选择。J 与固定父模型足以按所存系数重建候选；不另存六份完整模型 checkpoint。所有梯度块和观测产物都有写后读回核对。
 
-## 本地验证范围
+## 实现阶段的本地验证范围
 
-本地环境没有 Torch／Transformers。本次测试包含独立 NumPy dense 最小二乘对照、非线性观测残差分解，以及模拟 tensor/autograd 的控制流程，不能冒充真实 Torch API 或 Pythia 前向的执行证据。Mock 明确检查两次 autograd 调用收到全部参数、unused slot、partial-install 异常、buffers 与元数据恢复、六个固定分支、目标拒绝不重选、产物回读和前置源码准入。
+实现阶段的本地环境没有 Torch／Transformers。当时测试包含独立 NumPy dense 最小二乘对照、非线性观测残差分解，以及模拟 tensor/autograd 的控制流程，不能冒充真实 Torch API 或 Pythia 前向的执行证据。Mock 明确检查两次 autograd 调用收到全部参数、unused slot、partial-install 异常、buffers 与元数据恢复、六个固定分支、目标拒绝不重选、产物回读和前置源码准入。
 
-真实 Torch／原模型运行仍是后续执行步骤，不提前宣告成功。API语义参照 [PyTorch autograd.grad 官方文档](https://docs.pytorch.org/docs/stable/generated/torch.autograd.grad) 和 [Module 的 named_parameters／named_buffers 官方文档](https://docs.pytorch.org/docs/stable/generated/torch.nn.Module)；可运行版本由实际入口的严格版本检查固定。
+后续真实 Torch／原模型运行及其证据范围见上方“当前执行状态”和链接的原结果审阅。API语义参照 [PyTorch autograd.grad 官方文档](https://docs.pytorch.org/docs/stable/generated/torch.autograd.grad) 和 [Module 的 named_parameters／named_buffers 官方文档](https://docs.pytorch.org/docs/stable/generated/torch.nn.Module)；可运行版本由实际入口的严格版本检查固定。
 
 本次实验不恢复历史权重，不证明整个非线性模型的全局最优或一般可识别性，不提供新留出收益，也不证明高效去中心化训练。它直接测量：在固定两个真实输出、完整参数 Jacobian 和同一父模型上，输出空间预条件的一步动作相对同 Jacobian 梯度方向产生了什么局部结果。
