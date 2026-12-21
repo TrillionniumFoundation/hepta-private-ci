@@ -6,7 +6,7 @@ use ed25519_dalek::SigningKey;
 use pretty_assertions::assert_eq;
 use pretty_assertions::assert_ne;
 
-fn transcript() -> CellSplitExecutionTranscriptV1 {
+fn transcript() -> Result<CellSplitExecutionTranscriptV1, crate::CellSplitExecutionErrorV1> {
     let plan = crate::CellSplitExecutionPlanV1 {
         split_id: "split.evidence.test".into(),
         scope_digest: "11".repeat(32),
@@ -23,7 +23,7 @@ fn transcript() -> CellSplitExecutionTranscriptV1 {
             "owner.supervisor".into(),
         ],
     };
-    let digest = plan.digest().expect("valid frozen split");
+    let digest = plan.digest()?;
     let steps = [
         crate::CellSplitExecutionStepV1::ArtifactCas,
         crate::CellSplitExecutionStepV1::ChildStateMigration,
@@ -49,20 +49,23 @@ fn transcript() -> CellSplitExecutionTranscriptV1 {
             receipt_digest: "88".repeat(32),
         })
         .collect();
-    CellSplitExecutionTranscriptV1 {
+    Ok(CellSplitExecutionTranscriptV1 {
         plan,
         receipts,
         transcript_digest: "99".repeat(32),
-    }
+    })
 }
 
 fn candidate(
     step: usize,
-) -> (
-    CellSplitExecutionTranscriptV1,
-    CellSplitEvidenceMetricBindingV1,
-) {
-    let source = transcript();
+) -> Result<
+    (
+        CellSplitExecutionTranscriptV1,
+        CellSplitEvidenceMetricBindingV1,
+    ),
+    crate::CellSplitExecutionErrorV1,
+> {
+    let source = transcript()?;
     let receipt = &source.receipts[step];
     let phase = match receipt.intent.step {
         crate::CellSplitExecutionStepV1::ArtifactCas => 3,
@@ -72,7 +75,7 @@ fn candidate(
     };
     let local = CellSplitEvidenceMetricBindingV1 {
         split_id: source.plan.split_id.clone(),
-        plan_digest: source.plan.digest().unwrap(),
+        plan_digest: source.plan.digest()?,
         scope_digest: source.plan.scope_digest.clone(),
         operation_digest: receipt.intent.idempotency_key.clone(),
         phase,
@@ -90,19 +93,19 @@ fn candidate(
         marker_device: 1,
         marker_inode: 12,
     };
-    (source, local)
+    Ok((source, local))
 }
 
 fn signed_retained(
     local: &CellSplitEvidenceMetricBindingV1,
     challenge: &str,
     key: &SigningKey,
-) -> CellSplitEvidenceRetentionReadbackV1 {
+) -> Result<CellSplitEvidenceRetentionReadbackV1, CellSplitObserverJoinErrorV1> {
     let mut proof = CellSplitEvidenceRetentionReadbackV1 {
         schema: CELL_SPLIT_EVIDENCE_RETENTION_SCHEMA_V1.into(),
         domain_id: "evidence-original-owner.scope".into(),
         challenge_nonce: challenge.into(),
-        retained_binding_digest: sha256(&canonical_json(local).unwrap()),
+        retained_binding_digest: sha256(&canonical_json(local)?),
         retained_record_digest: "cc".repeat(32),
         minimum_sequence: local.terminal_group_sequence,
         minimum_head_digest: local.terminal_head_digest.clone(),
@@ -114,20 +117,23 @@ fn signed_retained(
             signature_base64: String::new(),
         },
     };
-    resign(&mut proof, key);
-    proof
+    resign(&mut proof, key)?;
+    Ok(proof)
 }
 
-fn resign(proof: &mut CellSplitEvidenceRetentionReadbackV1, key: &SigningKey) {
-    let payload = cell_split_evidence_retention_signing_payload_v1(proof)
-        .expect("canonical independent retained record");
+fn resign(
+    proof: &mut CellSplitEvidenceRetentionReadbackV1,
+    key: &SigningKey,
+) -> Result<(), CellSplitObserverJoinErrorV1> {
+    let payload = cell_split_evidence_retention_signing_payload_v1(proof)?;
     proof.signature.signature_base64 = BASE64.encode(key.sign(&payload).to_bytes());
+    Ok(())
 }
 
 #[test]
 fn exact_original_effect_metric_phase_requires_one_successful_fsynced_row() {
     for step in 0..4 {
-        let (transcript, local) = candidate(step);
+        let (transcript, local) = candidate(step).expect("valid frozen split");
         assert!(validate_evidence_metric_binding_v1(&transcript, step, &local).is_ok());
         for change in 0..8 {
             let mut altered = local.clone();
@@ -151,10 +157,10 @@ fn exact_original_effect_metric_phase_requires_one_successful_fsynced_row() {
 
 #[test]
 fn retained_original_highwater_must_be_signed_with_fresh_challenge() {
-    let (_, local) = candidate(0);
+    let (_, local) = candidate(0).expect("valid frozen split");
     let key = SigningKey::from_bytes(&[27_u8; 32]);
     let nonce = "ab".repeat(32);
-    let proof = signed_retained(&local, &nonce, &key);
+    let proof = signed_retained(&local, &nonce, &key).expect("canonical retained record");
     assert!(
         verify_evidence_retention_readback_v1(
             &local,
@@ -180,10 +186,10 @@ fn retained_original_highwater_must_be_signed_with_fresh_challenge() {
 
 #[test]
 fn independently_signed_stale_or_cross_bound_minimum_is_denied() {
-    let (_, local) = candidate(0);
+    let (_, local) = candidate(0).expect("valid frozen split");
     let key = SigningKey::from_bytes(&[27_u8; 32]);
     let nonce = "ab".repeat(32);
-    let original = signed_retained(&local, &nonce, &key);
+    let original = signed_retained(&local, &nonce, &key).expect("canonical retained record");
     for change in 0..8 {
         let mut proof = original.clone();
         match change {
@@ -196,7 +202,7 @@ fn independently_signed_stale_or_cross_bound_minimum_is_denied() {
             6 => proof.retained_record_digest = "00".repeat(32),
             _ => proof.retained_revision = 0,
         }
-        resign(&mut proof, &key);
+        resign(&mut proof, &key).expect("canonical independent retained record");
         assert!(
             verify_evidence_retention_readback_v1(
                 &local,
@@ -213,11 +219,11 @@ fn independently_signed_stale_or_cross_bound_minimum_is_denied() {
 
 #[test]
 fn retained_binding_signature_cannot_be_swapped_or_tampered() {
-    let (_, local) = candidate(2);
+    let (_, local) = candidate(2).expect("valid frozen split");
     let key = SigningKey::from_bytes(&[27_u8; 32]);
     let another = SigningKey::from_bytes(&[28_u8; 32]);
     let nonce = "ab".repeat(32);
-    let mut proof = signed_retained(&local, &nonce, &key);
+    let mut proof = signed_retained(&local, &nonce, &key).expect("canonical retained record");
     assert!(
         verify_evidence_retention_readback_v1(
             &local,
@@ -243,10 +249,10 @@ fn retained_binding_signature_cannot_be_swapped_or_tampered() {
 
 #[test]
 fn local_binding_is_non_authorizing_even_when_retained_readback_is_valid() {
-    let (_, local) = candidate(3);
+    let (_, local) = candidate(3).expect("valid frozen split");
     let key = SigningKey::from_bytes(&[27_u8; 32]);
     let nonce = "ab".repeat(32);
-    let proof = signed_retained(&local, &nonce, &key);
+    let proof = signed_retained(&local, &nonce, &key).expect("canonical retained record");
     assert_eq!(proof.minimum_sequence, local.terminal_group_sequence);
     assert_ne!(
         proof.retained_binding_digest, local.operation_digest,
@@ -267,9 +273,9 @@ fn local_binding_is_non_authorizing_even_when_retained_readback_is_valid() {
 
 fn fixture_metrics_ledger(
     transcript: &CellSplitExecutionTranscriptV1,
-) -> crate::CellSplitVerifiedMetricsLedgerV1 {
-    crate::CellSplitVerifiedMetricsLedgerV1 {
-        plan_digest: transcript.plan.digest().expect("frozen plan"),
+) -> Result<crate::CellSplitVerifiedMetricsLedgerV1, crate::CellSplitExecutionErrorV1> {
+    Ok(crate::CellSplitVerifiedMetricsLedgerV1 {
+        plan_digest: transcript.plan.digest()?,
         transcript_digest: transcript.transcript_digest.clone(),
         acknowledged_steps: transcript
             .receipts
@@ -289,13 +295,13 @@ fn fixture_metrics_ledger(
         all_four_original_signed_owner_readbacks: true,
         all_four_original_metrics_ack_frames: true,
         production_activation_authorized: false,
-    }
+    })
 }
 
 #[test]
 fn forensic_metrics_ack_binding_requires_all_four_original_commits() {
-    let source = transcript();
-    let ledger = fixture_metrics_ledger(&source);
+    let source = transcript().expect("valid frozen split");
+    let ledger = fixture_metrics_ledger(&source).expect("frozen plan");
     // Only a synthetic test for tuple consistency. Public production API
     // cannot accept this local struct: it re-reads the REAL locked owner.
     assert!(verify_evidence_original_ledger_binding_v1(&ledger, &source).is_ok());

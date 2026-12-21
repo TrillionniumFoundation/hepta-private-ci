@@ -140,7 +140,7 @@ impl FitBudgetLedger {
         let bound = self.bound()?;
         let update = self
             .operations
-            .fetch_update(Ordering::AcqRel, Ordering::Acquire, |current| {
+            .try_update(Ordering::AcqRel, Ordering::Acquire, |current| {
                 current
                     .checked_add(amount)
                     .filter(|next| *next <= bound.max_operations)
@@ -162,7 +162,7 @@ impl FitBudgetLedger {
         let bound = self.bound()?;
         let update =
             self.reserved_bytes
-                .fetch_update(Ordering::AcqRel, Ordering::Acquire, |current| {
+                .try_update(Ordering::AcqRel, Ordering::Acquire, |current| {
                     current
                         .checked_add(amount)
                         .filter(|next| *next <= bound.max_estimated_bytes)

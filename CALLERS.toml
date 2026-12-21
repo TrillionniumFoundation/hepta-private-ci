@@ -75,7 +75,7 @@ id = "memory_production_writer_open"
 symbol = "ProductionDurableWriter::open_with_live_verifier"
 definition_path = "codex-rs/hepta-memory/src/production_writer.rs"
 definition_markers = ["pub struct ProductionDurableWriter", "pub async fn open_with_live_verifier", "ProductionAuthorityVerifier"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/dev_native_record_host.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/dev_native_record_host.rs", "codex-rs/hepta-memory/src/cognitive_legacy_transition.rs"]
 caller_markers = ["ProductionDurableWriter::open_with_live_verifier", "verifier"]
 
 [[boundary]]
@@ -424,7 +424,7 @@ symbol = "AuthorityLeaseVerifier::verify_use"
 call_pattern = '\bverifier\s*\.\s*verify_use\s*\('
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub struct AuthorityLeaseVerifier", "pub fn verify_use(", "LeaseVerifiedUseToken"]
-product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs"]
+product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-fleet/src/durable_authority_port_v2.rs"]
 caller_markers = ["AuthorityLeaseVerifier", ".verify_use(", "FleetAuthorityPort"]
 
 [[boundary]]
@@ -456,7 +456,7 @@ id = "authority_lease_dispatch_witness"
 symbol = "dispatch_authority_lease_with_witness"
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub fn dispatch_authority_lease_with_witness", "VerifiedUseTokenWitnessV1", "with_dispatch_boundary_witness"]
-product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs"]
+product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-fleet/src/durable_authority_port_v2.rs"]
 caller_markers = ["dispatch_authority_lease_with_witness", "issue_with_witness", "FleetAuthorityPort"]
 
 [[protected_file]]
@@ -873,8 +873,8 @@ id = "final_use_open_state_with_issuer_keys"
 symbol = "FinalUseAuthority::open_state_dir_with_issuer_keys"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn open_state_dir_with_issuer_keys(", "pin_issuer_keys(issuer_keys)?", "Store::open_key_ring_exact", "frontier_store.load(&signer_id)", "AntiRollbackViolation"]
-product_callers = ["codex-rs/hepta-agentd/src/production_authority.rs"]
-caller_markers = ["AgentdFinalUseHostInputs", "self.issuer_keys", "self.revocations", "self.clock", "self.frontier_store"]
+product_callers = ["codex-rs/hepta-agentd/src/production_authority.rs", "codex-rs/hepta-agentd/src/root_production_inputs.rs"]
+caller_markers = ["FinalUseAuthority::open_state_dir_with_issuer_keys("]
 
 
 [[protected_file]]
@@ -897,5 +897,17 @@ forbidden = []
 
 [[protected_file]]
 path = "codex-rs/hepta-memory/src/production_cognitive_entry.rs"
-required = ["BoundCognitiveDispatch", ".require_compatible(", "CognitiveSourceWriteTransaction::begin(&self.store)", "operation_claims::require_entered_transaction(", ".require_dispatch_entry_transaction(", "FinalUseAuthority::claim(authority, signed, binding)", "FinalUseAuthority::with_verified_use_async(", "self.effect_entry_live_check(entered)", ".settle(result.commit)", "pending.take()", ".settle(false)"]
+required = ["BoundCognitiveDispatch", ".require_compatible(", "CognitiveSourceWriteTransaction::begin(&self.store)", "operation_claims::require_entered_transaction(", ".require_dispatch_entry_transaction(", "FinalUseAuthority::claim(authority, signed, binding)", "FinalUseAuthority::with_verified_use_async(", "self.effect_entry_live_check(entered)", ".settle(result.commit)", "pending.take()", ".settle(/*commit*/ false)"]
 forbidden = ["AllowVerifier", "permit_all", "FinalUseAuthority::open_state_dir"]
+
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/production_authority.rs"
+required = ["AgentdFinalUseHostInputs", "self.issuer_keys", "self.revocations", "self.clock", "self.frontier_store", "FinalUseAuthority::open_state_dir_with_issuer_keys("]
+forbidden = ["AllowVerifier", "permit_all"]
+
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/root_production_inputs.rs"
+required = ["crate::authority_host_bootstrap_seal::validate_sealed(&file, length)?", "crate::root_writer_proof::VerifiedRootWriterProof::verify(bundle.writer_proof.clone(), &trust)", "session.revocations().map_err(protocol)? != bundle.revocations", ".verify_sender_process_binding(", "RootFinalUseFrontierClient::from_stream(", "frontier.load(&consumer.owner_id).map_err(protocol)? != consumer.frontier", "FinalUseIssuerTrustKey::from(bundle.issuer_key.clone())", "FinalUseAuthority::open_state_dir_with_issuer_keys("]
+forbidden = ["AllowVerifier", "permit_all", "FinalUseAuthority::open_state_dir("]

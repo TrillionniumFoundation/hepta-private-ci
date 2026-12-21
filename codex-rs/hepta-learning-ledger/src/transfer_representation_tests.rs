@@ -37,7 +37,7 @@ fn checked_review_export_rejects_revocations_and_collapsed_root_binding_mismatch
     different_root_id.root_id = StableId::new("different-root").unwrap();
     assert!(ReviewTrustWireV1::try_from_native(&root, &different_root_id).is_err());
 
-    let mut different_root_scope = root.clone();
+    let mut different_root_scope = root;
     different_root_scope.scope_digest = Digest32::of_bytes(b"different-root-scope");
     assert!(ReviewTrustWireV1::try_from_native(&different_root_scope, &signed).is_err());
 }

@@ -21,6 +21,7 @@ use super::ProcessRef;
 use super::UnixManagedProcess;
 use super::UnixProcessHandle;
 use crate::ManagedProcess;
+use crate::ProcessDriverError;
 use crate::ProcessExit;
 use crate::ProcessState;
 
@@ -48,42 +49,43 @@ struct AdoptedChild {
 }
 
 impl AdoptedChild {
-    fn spawn(exit_code: i32) -> Self {
+    fn spawn(exit_code: i32) -> io::Result<Self> {
         let child = Command::new("/bin/sh")
             .args(["-c", "read marker; exit \"$1\"", "adopted-exit-fixture"])
             .arg(exit_code.to_string())
             .stdin(Stdio::piped())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
-            .spawn()
-            .expect("spawn actual waitable child");
-        let reference = ProcessRef::open(child.id())
-            .expect("stable process reference")
-            .expect("child waits for explicit release");
+            .spawn()?;
+        let reference = ProcessRef::open(child.id())?.ok_or_else(|| {
+            io::Error::new(io::ErrorKind::NotFound, "child waits for explicit release")
+        })?;
         // Keep a separate lifetime-bound descriptor so both the postcondition
         // and cleanup cannot select a later process with the same numeric PID.
         // SAFETY: valid child PID, flags zero, no caller-owned pointers.
         let fd = unsafe { libc::syscall(libc::SYS_pidfd_open, child.id(), 0_u32) };
-        assert!(fd >= 0, "independent pidfd: {}", io::Error::last_os_error());
+        if fd < 0 {
+            return Err(io::Error::last_os_error());
+        }
+        let fd = i32::try_from(fd).map_err(io::Error::other)?;
         // SAFETY: the successful syscall transfers one newly owned descriptor.
-        let observer = unsafe { File::from_raw_fd(i32::try_from(fd).expect("pidfd fits fd")) };
-        Self {
+        let observer = unsafe { File::from_raw_fd(fd) };
+        Ok(Self {
             child,
             observer,
             process: managed(reference),
-        }
+        })
     }
 
-    fn release(&mut self) {
+    fn release(&mut self) -> io::Result<()> {
         self.child
             .stdin
             .take()
-            .expect("release once")
+            .ok_or_else(|| io::Error::other("release once"))?
             .write_all(b"exit\n")
-            .expect("release child from stdin barrier");
     }
 
-    fn waitable_status(&self) -> Result<Option<(i32, i32)>, i32> {
+    fn waitable_status(&self) -> io::Result<Option<(i32, i32)>> {
         // SAFETY: siginfo_t is a C value and zero is a valid empty observation.
         let mut info: libc::siginfo_t = unsafe { std::mem::zeroed() };
         // SAFETY: owned pidfd and writable siginfo; WNOWAIT does not consume
@@ -97,22 +99,19 @@ impl AdoptedChild {
             )
         };
         if result < 0 {
-            return Err(io::Error::last_os_error().raw_os_error().expect("errno"));
+            return Err(io::Error::last_os_error());
         }
         // SAFETY: waitid initialized the SIGCHLD union fields, or left zero.
         Ok(unsafe { (info.si_pid() != 0).then(|| (info.si_code, info.si_status())) })
     }
 
-    fn observe_exit(&mut self) -> ProcessExit {
+    fn observe_exit(&mut self) -> Result<ProcessExit, ProcessDriverError> {
         let deadline = Instant::now() + Duration::from_secs(/*secs*/ 3);
         loop {
-            match self
-                .process
-                .poll(/*max_logs*/ 4)
-                .expect("poll adopted child")
-                .state
-            {
-                ProcessState::Exited(exit) | ProcessState::ExitedPendingLogs(exit) => return exit,
+            match self.process.poll(/*max_logs*/ 4)?.state {
+                ProcessState::Exited(exit) | ProcessState::ExitedPendingLogs(exit) => {
+                    return Ok(exit);
+                }
                 ProcessState::Running { .. } => {}
             }
             assert!(
@@ -123,12 +122,13 @@ impl AdoptedChild {
         }
     }
 
-    fn assert_terminal(&mut self, expected: ProcessExit) {
-        let observed = self.observe_exit();
-        let waitable = self.waitable_status();
+    fn assert_terminal(&mut self, expected: ProcessExit) -> Result<(), ProcessDriverError> {
+        let observed = self.observe_exit()?;
+        let waitable = self.waitable_status().map_err(|error| error.raw_os_error());
         // Check exact result and reaping together, even on the failing baseline.
-        assert_eq!((observed, waitable), (expected, Err(libc::ECHILD)));
-        assert_eq!(self.observe_exit(), expected);
+        assert_eq!((observed, waitable), (expected, Err(Some(libc::ECHILD))));
+        assert_eq!(self.observe_exit()?, expected);
+        Ok(())
     }
 }
 
@@ -169,7 +169,7 @@ impl Drop for AdoptedChild {
 
 #[test]
 fn adopted_child_poll_preserves_success_and_reaps() {
-    let mut fixture = AdoptedChild::spawn(/*exit_code*/ 0);
+    let mut fixture = AdoptedChild::spawn(/*exit_code*/ 0).expect("spawn actual waitable child");
     assert!(matches!(
         fixture
             .process
@@ -178,34 +178,40 @@ fn adopted_child_poll_preserves_success_and_reaps() {
             .state,
         ProcessState::Running { .. }
     ));
-    fixture.release();
-    fixture.assert_terminal(ProcessExit {
-        success: true,
-        code: Some(0),
-    });
+    fixture.release().expect("release child from stdin barrier");
+    fixture
+        .assert_terminal(ProcessExit {
+            success: true,
+            code: Some(0),
+        })
+        .expect("poll adopted child");
 }
 
 #[test]
 fn adopted_child_poll_preserves_failure_code_and_reaps() {
-    let mut fixture = AdoptedChild::spawn(/*exit_code*/ 37);
-    fixture.release();
-    fixture.assert_terminal(ProcessExit {
-        success: false,
-        code: Some(37),
-    });
+    let mut fixture = AdoptedChild::spawn(/*exit_code*/ 37).expect("spawn actual waitable child");
+    fixture.release().expect("release child from stdin barrier");
+    fixture
+        .assert_terminal(ProcessExit {
+            success: false,
+            code: Some(37),
+        })
+        .expect("poll adopted child");
 }
 
 #[test]
 fn adopted_child_poll_preserves_signal_exit_and_reaps() {
-    let mut fixture = AdoptedChild::spawn(/*exit_code*/ 0);
+    let mut fixture = AdoptedChild::spawn(/*exit_code*/ 0).expect("spawn actual waitable child");
     fixture
         .process
         .kill()
         .expect("signal through stable reference");
-    fixture.assert_terminal(ProcessExit {
-        success: false,
-        code: None,
-    });
+    fixture
+        .assert_terminal(ProcessExit {
+            success: false,
+            code: None,
+        })
+        .expect("poll adopted child");
 }
 
 #[test]
@@ -225,8 +231,8 @@ fn adopted_nonchild_poll_remains_live() {
 
 #[test]
 fn adopted_already_reaped_child_reports_unknown_without_reaping_another_child() {
-    let mut fixture = AdoptedChild::spawn(/*exit_code*/ 0);
-    fixture.release();
+    let mut fixture = AdoptedChild::spawn(/*exit_code*/ 0).expect("spawn actual waitable child");
+    fixture.release().expect("release child from stdin barrier");
     assert!(
         fixture
             .child
@@ -234,12 +240,20 @@ fn adopted_already_reaped_child_reports_unknown_without_reaping_another_child() 
             .expect("external owner reaps first")
             .success()
     );
-    let mut unrelated = AdoptedChild::spawn(/*exit_code*/ 19);
-    fixture.assert_terminal(ProcessExit {
-        success: false,
-        code: None,
-    });
-    assert_eq!(unrelated.waitable_status(), Ok(None));
-    unrelated.release();
+    let mut unrelated =
+        AdoptedChild::spawn(/*exit_code*/ 19).expect("spawn unrelated waitable child");
+    fixture
+        .assert_terminal(ProcessExit {
+            success: false,
+            code: None,
+        })
+        .expect("poll adopted child");
+    assert_eq!(
+        unrelated
+            .waitable_status()
+            .expect("observe unrelated child"),
+        None
+    );
+    unrelated.release().expect("release unrelated child");
     // Keep the unrelated child cleanup lifetime-bound even on the old baseline.
 }

@@ -98,6 +98,7 @@ pub(super) fn sign_evidence(
     evidence
 }
 
+#[cfg(test)]
 pub(super) fn install_prompt_registry(
     registry_root: &std::path::Path,
     authority_root: &std::path::Path,
