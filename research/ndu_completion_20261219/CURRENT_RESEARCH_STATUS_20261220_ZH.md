@@ -1,12 +1,37 @@
 # Encoder、联合生成过程与全局 NDU：合并后的研究状态
 
-更新日期：2026-12-21，America/New_York。本文统一说明原目标、当前代码、实际实验与剩余工作。
+本轮审计按会话日期2026-12-20（America/New_York）标识；原始执行记录与文件名保留工具提供的UTC日期。本文统一说明原目标、当前代码、实际实验与剩余工作。
 
-## 当前增量：合成HIA整体资格通过，18组真实格式复核完成
+## 当前增量：真实联合训练完成，部署模式出现反转
+
+三seed、四臂、每臂600步的训练完成 **12 fits、7,200次真实更新**。joint同时更新encoder、生成heads、refiners与actor，初值、批次和预算预先固定。18策略在既有359条开发输入上完成108批完整概率律、6,462条实际路径及48组评分，训练／导出／评分／保存审计均实际exit0。全部结果已推0747d2b0，23份Git文件逐字节回读相同。[训练](joint_low_cost_training_results_20261221/TRAINING_RESULTS_ZH.md)、[全部验证](joint_low_cost_evaluation_results_20261221/RESULTS_ZH.md)、[保存审计](saved_audit_results_20261221/REPORT_ZH.md)。
+
+| joint相对对照，三seed同输入先平均再配对 | stochastic ΔJ | greedy期望 ΔJ | actual样本 ΔJ |
+|---|---:|---:|---:|
+| actor_only | +0.003286944543 | +0.002623324034 | −0.006757244308 |
+| generator_only | +0.000191102176 | −0.000092659739 | +0.001035917147 |
+| static_T | +0.012569184116 | +0.012745330153 | +0.023754053626 |
+| initial_dynamic | +0.003835215367 | +0.003447031065 | −0.009293172305 |
+
+随机期望中joint相对generator_only的质量只增加0.000080401408，seed1103净值差为−0.001226011708。359输入此前已使用，不是新holdout；旧18份HIA资格不覆盖新权重。保存审计通过381,881项检查，由评分器作者另行实现，明确不声称作者身份独立。
+
+已证明完整轨迹差界`TV(Pπ,Pg)=1−Pπ(A_g)=E_g(1−W)`与`Jg≥Jπ−1.04208·TV`，显式STOP计入事件。对已保存律的唯一检查覆盖4,308个输入策略组合、21,540个指标界和16个跨模型比较，exit0。joint−generator_only的pooled界半径约0.0533956，不能由0.0001911的随机增量推出greedy改善。[差界实测](stochastic_greedy_gap_results_20261221/RESULTS_ZH.md)
+
+完整单轨迹梯度为`E[A+F S]`，同时包含连续载荷路径导数、token／actor score及encoder／confidence进入actor的链。独立双轨迹LOO保持无偏；普通value baseline可能增大总方差，自含batch均值会偏置score。唯一Fraction资格通过1,362项断言、53条完整记录，负控全部保留。[理论](trajectory_gradient_20261221/THEORY_ZH.md)、[资格](trajectory_gradient_results_20261221/RESULTS_ZH.md)。selected-only Torch实现与3×3×600候选预算已先发布7dcca0e8，正式Torch资格／训练仍在推进；下界上升不保证greedy上升。[设计](selected_trajectory_training_20261221/DESIGN_ZH.md)
+
+## 已完成：18个真实HIA actor与五尺度F64转换
+
+18个旧96×3 actor完成36次构建、4,104次整数调用及792条实际路径，55个受管阶段和outer均exit0、最终ECHILD。1,318次已访问状态选择与同菜单三个参照一致；仅两个既有训练输入，未访问I／IT或实际F64回退，没有新增质量／速度数据。独立保存审计通过2,920,269项检查。[结果](low_cost_control_20261220/quantized_actor_native_results_20261221/RESULTS_ZH.md)、[审计](low_cost_control_20261220/quantized_actor_native_audit_20261221/INDEPENDENT_AUDIT_ZH.md)
+
+原始binary64→RNE i64五尺度资格完成84,035次调用：43,250成功、40,785声明拒绝，完整u64状态和owned-buffer字节全部核对，全部受管退出0。独立Fraction重审通过1,135,895项检查。[结果](low_cost_control_20261220/raw_f64_scalar_results_20261221/RESULTS_ZH.md)、[审计](low_cost_control_20261220/raw_f64_scalar_audit_20261221/REPORT_ZH.md)。96字段融合核声明24目标、32,236次调用的计划；新ROG Python3.12.3／GNU ld2.46已先冻结，原C1保留，目前尚未编译或调用融合核。[协议](low_cost_control_20261220/raw_f64_actor_native_20261221/BUILD_PROTOCOL.md)
+
+以下保留研究历史；阶段内“当时尚未”不替代上述当前结果，旧失败和未知终态也不因后继成功而改写。
+
+## 前一阶段：合成HIA整体资格与真实格式准备
 
 固定Hepta a2bc7的合成整数核已通过预发布v2 wrapper的唯一新运行：outer/driver均exit0，最后waitid为ECHILD、observed=[]、output_complete=true。两次build、437次native调用（399正常借用、26预定拒绝、8正常标量、4预定SIGABRT）符合声明。科学五源、Core、425行案例和.o/.so与v1相同；旧v1 inner passed0/outer failed1完整保留。新结果发布于d35f447，独立保存结果审核483项一致，继承既有122,953项算术检查而未再运行核。[v2结果](low_cost_control_20261220/hia_direct_actor_qualification_v2_results_20261221/RESULTS_ZH.md)、[独立审核](low_cost_control_20261220/hia_direct_actor_qualification_v2_results_20261221/INDEPENDENT_REVIEW_ZH.md)和[v1历史](low_cost_control_20261220/hia_direct_actor_qualification_results_20261221/RESULTS_ZH.md)。正常完成收尾不扩展为任意超时后代终止保证。
 
-真实raw/pre×三个seed×三种arm共18个96×3 actor的五份量化源码已发布7ac4d010。唯一weight-only prepare exit0、6.953646651秒，36个weight/bias数组，33项身份及freeze前后相同；没有样本、目标、模型推理或训练。18个profile原件发布923bf106，后继独立重算全部2,790候选（2,532可行/258容量拒绝），16,842项检查，尺度/误差/阈值/原F64 hex全部一致；审核及全候选表发布f08a4a3。[格式准备](low_cost_control_20261220/quantized_actor_profiles_results_20261221/RESULTS_ZH.md)及[独立复核](low_cost_control_20261220/quantized_actor_profiles_results_20261221/INDEPENDENT_REVIEW_ZH.md)。精确Fraction判据保证实数线性argmax，旧F64 softmax动作单独比较；预留576，实际native/F64收288或576并进入下一状态。真实常量HIA build、loader、逐整数输出和单路径资格继续接线，当前无其执行或速度结论。
+真实raw/pre×三个seed×三种arm共18个96×3 actor的五份量化源码已发布7ac4d010。唯一weight-only prepare exit0、6.953646651秒，36个weight/bias数组，33项身份及freeze前后相同；没有样本、目标、模型推理或训练。18个profile原件发布923bf106，后继独立重算全部2,790候选（2,532可行/258容量拒绝），16,842项检查，尺度/误差/阈值/原F64 hex全部一致；审核及全候选表发布f08a4a3。[格式准备](low_cost_control_20261220/quantized_actor_profiles_results_20261221/RESULTS_ZH.md)及[独立复核](low_cost_control_20261220/quantized_actor_profiles_results_20261221/INDEPENDENT_REVIEW_ZH.md)。精确Fraction判据保证实数线性argmax，旧F64 softmax动作单独比较；预留576，实际native/F64收288或576并进入下一状态。该准备阶段当时尚未执行真实常量核；后继18个actor完整资格见当前增量，速度仍无正结论。
 
 [原始binary64输入推导](low_cost_control_20261220/raw_f64_quantization_20261221/THEORY_ZH.md)与独立静态审阅已发布3662169。声明域内可用现有Core整数位指令精确重现RNE(2^s x)，包含有号零、次正规数、最近偶数中点和原始字段域。修正blind one-hot例外及state/blind末三列零的静态遗漏，修正前未运行。后继转换实现、原生资格和公平耗时对照分别取得证据。
 
@@ -421,7 +446,7 @@ F_\vartheta(\tau)=\sum_{k<N}\Gamma_kR_k+\Gamma_NG_N,
 
 直接有限和不需要除以概率，但零概率标签仍需有定义完备的后继值。在约束参数边界，当前分布的普通 score 采样可能漏掉尚未出现标签的可行方向导数。学习中的 actor 梯度与精确内层最优包络也有不同条件，详见[最优策略训练文稿 §§3、5–6](main_integration_20261220/AFFINE_OPTIMAL_POLICY_TRAINING_ZH.md)。既有 33 条有限路径及漏项负控已经核对该数学接口，本次没有重复计算。
 
-当前真实 affine arm 实际更新的是固定条件生成器：保留完整条件配分的导数，使用固定偏好、\(\delta=0\) 和固定长度费用。它尚未同时学习独立 actor、真实 encoder、随机时钟或动态停止。下一步联合实现需要记录参数相关的完整执行核；只有生成概率与参数无关的后续执行核确实分解时，token score 才足以替代联合核 score。
+早期真实 affine arm 更新的是固定条件生成器：保留完整条件配分的导数，使用固定偏好、\(\delta=0\) 和固定长度费用。该早期阶段未联合学习actor／encoder／动态停止；后继joint臂已补上微型模型的这些参数，随机时钟及一般递归仍未闭合。下一步联合实现需要记录参数相关的完整执行核；只有生成概率与参数无关的后续执行核确实分解时，token score 才足以替代联合核 score。
 
 已有 entropic 对照试验使用另一目标。固定正风险参数 \(\rho\)、任务分布及输出支持，在可交换微分与积分的离散轨迹模型下，令 \(\vartheta=(\phi,\theta,\psi)\)，可用
 
@@ -619,11 +644,11 @@ HIA 适合边界明确的预算检查、候选可行性、定点效用比较、�
 | --- | --- | --- |
 | 联合状态与 encoder | 已补原仿射控制的折扣推前充分性与值误差界；内容、跨模态状态、cache、预算、偏好仍未形成统一部署状态 | 同一真实任务逐事件对应联合输出、时钟及费用，建立实际编码误差覆盖并保持硬菜单 |
 | 四模态生成与训练 | 已有微型四模态重建、文本实验和本轮文字/8×8图像条件控制正结果；真实音视频与自然内容质量仍缺 | 在固定质量目标及完整成本下扩展真实四模态联合任务 |
-| 原始递归 NDU | 已新增固定偏好、delta=0 的仿射目标真实训练；偏好形成动力学、动态资源与一般递归尚未统一联合训练 | 在真实联合状态中固定形成动态、外部评价和离散算子，实际更新并验证对应参数 |
-| 动态精修收益 | 三seed在原360开发输入及预先冻结的3,823独立写者输入均有平均质量/净值正增益，57,345条外部实际路径已核对；state/blind与局部输入仍负 | 扩展独立自然任务、更多生成器和全成本对照，校准公共Q误差与逐状态改进条件 |
+| 原始递归 NDU | 固定偏好、delta=0的微型θ／φ联合训练7200更新、完整pathwise+score推导及1362项有限检查已完成；偏好形成、随机时钟与一般递归未统一 | selected-path实际Torch资格及训练、部署目标检查，再接真实联合状态中的形成动力学与离散算子 |
+| 动态精修收益 | 旧冻结策略在3823外部输入有平均正增益；新joint在359开发输入上随机期望小幅胜generator_only，但greedy及若干actual／seed比较为负 | 同时报告随机、greedy、实际路径和全成本；扩展独立自然任务，校准Q和逐状态改进条件 |
 | v4 原请求 | 12:44 的单次只读 provider 查询已明确当前原 endpoint 匹配数 0；历史效果、checkpoint、费用和释放仍未决 | 原身份权威终态、原件及历史效果核对 |
 | 普通产品入口 | native 同候选完成的 core/显式 V2 已写入；普通 canonical provider 的真实七 owner 输入、每步绑定与资源结算未装配 | 相同状态、候选、权限、预算和 owner 的完整调用与恢复 |
-| 原生最终源码与主线整合 | 331 五包 1,168 PASS、1 FAIL、2 TIMEOUT；054cc 两包 325 PASS、2 FAIL、2 TIMEOUT，另 signed 单例 1 FAIL。V2 三个 core 与 CLI 主组合已通过；59395 的两类 fixture 修复已有三项精确回归 3 PASS。旧两项 objective 超时已有初始化阶段原件；两项容量诊断仍为 2 TIMEOUT，四个不同超时均尚未取得修后通过。930 evidence 查询批处理已有原 fmt/fix 全部 0、patch 0、549 原件匹配；helper 与测试另记。02c7 objective 原件接线及后继实际 state 负例已发布，原生整包验证另记。main a7c6c378 的异步增量已正常合并 | 四个超时、后继源码的必要运行资格、其余真实 owner 输入和主线 required checks 分别取得实际结果 |
+| 原生最终源码与主线整合 | 固定2bc原四项精确回归4通过；infer-core默认完整包125通过／1原ignored；agentd补齐同版本codex后332通过／6原ignored；Bazel锁检查0且无差异。旧FAIL／TIMEOUT／OOM未知、首次缺前置程序失败均保留 | 其余真实owner输入、默认产品接线与目标main required checks取得实际结果；已闭合固定范围无需重复测试 |
 | 实际费用 | 已完成48个独立worker的183,504条正式路径计时；confidence在固定任务上MAC更少但比static T平均wall慢56.26%，HIA诊断桥另慢21.28%。传输、持久提交、能耗、自然模态与云费用仍缺 | 在真实部署分布中纳入全部成本并重新优化，保留重复测量差异、避免嵌套或代理成本重复相加 |
 | 泛化及性能 | digits新增完整3,823外部输入与不同官方写者群；Qwen cohort仍已复用，无自然四模态泛化及HIA加速证据 | 扩展自然多模态任务、独立任务单位及匹配全成本对照 |
 
