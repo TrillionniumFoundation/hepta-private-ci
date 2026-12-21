@@ -14,7 +14,7 @@
 
 [Hepta_Interval_Endpoint_JointQ_241_20261221_0b80.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-57abd21c4368819193a4ce95458ffebb_8da960a3c0b48191a74898256d846263&account_id=personal)：60,317,117 字节，SHA256 `6187668bfe2542863ececf386aaa4d7326e8300d863e0a71af0cabb593335466`，15,808 个逻辑文件、9,906 个去重对象，全部读回核验。
 
-包内包括原检查点、输入闭包、全部原始输出、所有 protocol、完整开文件审计、预算、stdout/stderr 和未执行 v1。LIBRARY_RECEIPT.json 固定保存身份与版本。另有费用/风险聚合补充包，保存后由独立 receipt 补充；原包已含重新生成聚合所需的所有原始 exact 值。
+包内包括原检查点、输入闭包、全部原始输出、所有 protocol、完整开文件审计、预算、stdout/stderr 和未执行 v1。LIBRARY_RECEIPT.json 固定保存身份与版本。完整费用/风险聚合补充包已保存，由 SUPPLEMENT_RECEIPT.json 固定身份；原包也含重新生成聚合所需的所有原始 exact 值。
 
 ## 验包与恢复
 
