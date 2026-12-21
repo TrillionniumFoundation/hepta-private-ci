@@ -1,0 +1,136 @@
+# PFT 输入输出边界反求、Hepta Neuron 与 HIA：综合结论
+
+2026-12-20（America/New_York）。本文件连接仓库审计、数学推导和实际执行证据。最新运行结果见相邻执行台账；旧模型实验、矩阵复算、模拟检查分别计数。
+
+## 1. 原问题的结论
+
+给定 checkpoint、架构、可编辑空间、完整输出约束、保留条件和选择准则，可以将参数场反求构造成可求解的边界约束优化问题。当前固定 backbone、受保护输出 head 已有具体算法、模型验证入口和真实参数分片实验。只有一对输入输出，一般不能唯一恢复历史全部权重。
+
+例如非零 x 的线性观察 Wx=y 允许
+
+\[
+W=\frac{yx^\top}{\|x\|^2}+A\left(I-\frac{xx^\top}{\|x\|^2}\right)
+\]
+
+中的任意 A。最小范数选择一个代表，不识别原 W。参数场表述不会自行增加观测信息；神经网络内部对称性、未观察方向和离散输出还会增加不唯一性。
+
+prompt 是前向网络输入，不自动等于初始参数场；target 文本是输出事件，不自动等于 FBSDE 的终端伴随向量。网络深度上的激活演化和训练时间上的参数演化需分别定义。
+
+## 2. FBSDE 的真正接合点
+
+给定参数动力学与目标
+
+\[
+d\Theta_t=b(\Theta_t,u_t)dt+\sigma(\Theta_t,u_t)dW_t,\qquad
+J=\mathbb E[\int_0^T c(\Theta_t,u_t)dt+\Phi(F_{\Theta_T}(x),y)],
+\]
+
+在所需正则性和最优性条件下，伴随终值为
+\(p_T=J_\theta F_{\Theta_T}(x)^\top\nabla_1\Phi(F_{\Theta_T}(x),y)\)。
+硬终端约束 C(Θ_T)=0 则含未知乘子：
+\(p_T=\nabla\Phi_0(\Theta_T)+J_C(\Theta_T)^\top\lambda\)。
+状态、控制、伴随和乘子须共同求解，不能将文本 y 直接赋给 p_T。
+
+最新 PFT Paper 09 已有由二次目标导出的标量/矩阵 FBSDE、\(Y_T=Q_fU_T\)、Riccati/Bellman 和相应唯一性条件。需要连接的是实际神经网络任务、真实优化器/噪声、观测与成本，不是重复已有边界推导。一般网络仍需导数信息、前向求值和迭代；FBSDE 表达本身不保证省去 BP 等价成本。
+
+参见 [仓库与论文审计](REPO_PROGRESS_AUDIT_20261220_ZH.md)、[JMLR 2018 控制算法](https://jmlr.org/papers/v18/17-653.html) 和 [ICML 2018 控制算法](https://proceedings.mlr.press/v80/li18b.html)。
+
+## 3. 当前可求解的共享参数问题
+
+固定正确目标前缀特征 H、父完整词表 logits Z、可写集合 S 和保护特征 P。所有位置共用增量 U，定义
+
+\[
+L(U)=\sum_t[\operatorname{LSE}\{Z_t+(HU)_tE_S^\top\}
+-\{Z_t+(HU)_tE_S^\top\}_{y_t}],
+\quad
+\min_U\frac12\operatorname{tr}(U^\top Q U),
+\quad PU=0,\quad L(U)\le-\log\rho.
+\]
+
+完整 softmax 包括冻结词表，目标包括 EOS。L 对固定仿射 head 是凸的；Q≻0且可行时存在唯一最小能量解。这种唯一性来自额外选择准则，不是历史权重的可辨识性。保护后的 H 满行秩且目标均可写时可构造任意0<ρ<1的严格可行点；秩亏需进一步判断。
+
+逐 token 固定等 q=ρ^(1/T) 会额外约束不必要的 logit 方向。联合路径方案可分配位置间的概率代价。继承的 solver 已有白化、全局保护零空间、目标行空间 SVD 和联合凸求解；不能把其现有924变量重新算作本轮新增降维。
+
+greedy 成功不等于高采样概率。本轮实际 margin=1 方案全部目标具备正间隔，但33-token总路径概率约4.69e-20。反过来，同一模型/前缀语义下，总路径概率≥ρ>.5意味着每项条件概率≥ρ，因此目标必为对应前缀的唯一argmax。实际独立greedy仍用于核对运行语义。
+
+### 原始坐标下界与冲突条件
+
+本轮新增诊断不依赖近似数值零空间。Q=CCᵀ，α=−logρ，对任意μ≥0、有限Ξ，记R=QU+μ∇L+PᵀΞ，有
+
+\[
+E(U)+\mu(L(U)-\alpha)+\langle\Xi,PU\rangle
+-\tfrac12\|C^{-1}R\|_F^2\le E^*.
+\]
+
+该结论来自强凸切线下界和弱对偶。不能删去等式乘子项；容差问题\(\|PU\|_\infty\le\varepsilon\)还要减去\(\varepsilon\|\Xi\|_1\)。普通F64诊断不等于严格区间包围。新增5项独立检查已重新执行，完整结果保全。
+
+若一组记录有完全相同的H/Z却要求不同标签，其NLL至少为NH(q)。两个互斥标签各一次，概率乘积最多1/4，无法同时要求.95。仅严格相同条件适用，不能把近似特征强行合组。
+
+详见 [原始坐标证明](path_probability_floor/ORIGINAL_SPACE_DUAL_REVIEW_ZH.md)、[完整新检查](path_probability_floor/independent_reexecution_rog_v2/independent_review_results.json)。
+
+## 4. 去中心化参数场怎样合并为同一个问题
+
+对参数列owner j，Q为块对角，定义
+
+\[
+\Gamma=Q^{-1}-Q^{-1}P^\top(PQ^{-1}P^\top)^\dagger P Q^{-1},
+\quad G=H\Gamma H^\top.
+\]
+
+对各列属于range(G)的目标logit增量W，
+
+\[
+U_{\min}(W)=\Gamma H^\top G^\dagger W,\qquad
+E_{\min}(W)=\tfrac12\operatorname{tr}(W^\top G^\dagger W).
+\]
+
+完整路径约束可在目标空间联合求解，再把同一个解回拉到各owner。保护投影必须全局进行；各P_jU_j可非零而彼此抵消。各节点先独立优化再平均，或各自强制P_jU_j=0，通常改变问题。
+
+本轮双owner实例为Q=I、各64列、三阶段六项真实进程，并已独立复算。它验证固定特征矩阵问题，没有让两端各自运行LLM、采集新轨迹或更新backbone。样本行分片、参数列分片、异构Cell模型须分别定义；简单加和要求共同checkpoint、行顺序、参数坐标和函数分解。
+
+质量保持度量Q=I+κRᵀR/m通常含跨owner项。本轮推导了块基础度量加低秩项的Woodbury扩展，保留
+\(\frac12\|\sum_jS_jU_j\|_F^2\)，不能换成局部平方范数和。该扩展仍需实际协议与运行。
+
+大参数维数、小目标/保护行数、同几何多次使用时，Gram形式可能省中央存储与传输；d=128的小例子常被通信和控制器开销主导。强基线须共享特征、冻结词表压缩和缓存。需要同时报告特征提取、设计、传输、求解、回拉、安装、评估和失败成本。
+
+[完整分块推导与成本](path_probability_floor/BLOCK_METRIC_PATH_PROBABILITY_GRAM_ZH.md)列明了上述条件。正式比较方向包括[Factored Gossip DiLoCo](https://proceedings.mlr.press/v306/hewa-koneputugodage26a.html)的分布式训练及[CrispEdit](https://proceedings.mlr.press/v306/ikram26a.html)的能力保持编辑；模型、任务、质量条件和预算一致后才可比较效率。
+
+## 5. HIA的具体用途
+
+HIA可以承载数值内核、分片、类型/内存约束、运行生命周期、写回与恢复。语言不会自动解决可辨识性、数值误差、质量泛化或训练加速。
+
+此路径需要稳定分解和log-sum-exp、矩阵回拉、强凸内层求解、完整F32字读回、完整状态恢复及跨owner版本一致性。实现后须在相同问题和门槛下测端到端成本。
+
+审计固定main的Neuron限制为width≤256、outputs≤16、rows≤512；case03的28个writable输出超出单问题容量。runtime ridge的p≤64、q≤8、rows≤2048，以及cohort编辑数上限，是不同接口的限制，不能互相借用通过结论。全局联合解形成后可分块回拉；拆成独立softmax优化则改变原目标。
+
+HeptaTorch已有部分F64 tensor/reverse-AD路径，不能说全部能力不存在；完整训练、加速器和分布式验收仍开放。本轮未新增HIA模型实验，因此没有新的HIA速度结论。
+
+## 6. 达到原目标的验收
+
+| 层次 | 完成标准 |
+|---|---|
+| 数学对象 | 明确动力学、目标、观测、可编辑空间与可达性；信息不足用新增条件处理 |
+| 数值求解 | 同一问题的原坐标概率/保护、驻点和下界检查，保留全部拒绝 |
+| 实际模型 | 固定checkpoint、新前向、F32写回、完整目标与保护、完整状态恢复 |
+| 学习质量 | 新登记且未参与拟合/选择的数据、同任务强基线与不确定性 |
+| 分布式 | 真实多节点、完整请求/结果、共同版本及协议、失效成本 |
+| 效率/规模 | 端到端成本、节点/数据/模型规模变化、相同质量条件 |
+| HIA集成 | 完整native路径与同问题对照，不以文件数量代替运行证据 |
+
+已有负结果继续保留：20个margin arms虽全部目标greedy成功，旧64行观察NLL全部变差；旧exact-q严格.95只3/4通过；部分F32保护超限。协方差方案显示质量保持方向的潜力，但已暴露面板和未登记质量门不能证明泛化。
+
+预先给定完整logit相对误差界时，本轮证明
+\[
+\widetilde\ell_t\le\log[1+e^{\eta_t}(e^{\ell_t}-1)].
+\]
+已连接能量/幅值界、F32安装误差与总路径预算；实际backbone/BLAS误差界尚未建立，不能以事后buffer替代提前保证，当前.95协议未变。
+
+实际完成情况以[执行台账](EXECUTION_LEDGER_20261220_ZH.md)为准。进程wall、并行计算、历史累计与研究主动时间分别记载，没有将它们相加写成连续20小时主动研究。
+
+完整证据入口：
+
+- [仓库进度与旧正负实验](REPO_PROGRESS_AUDIT_20261220_ZH.md)。
+- [两台真实owner和独立数值复算](physical_target_gram/actual_two_hosts_v3/independent_readback_v1/README_ZH.md)。
+- [真实模型执行入口](path_probability_actual/README_ZH.md)。
+- [case03原门槛拒绝记录](path_probability_case03_array/rog/RESULT_REVIEW_ZH.md)。
+- [一般块度量、原空间下界和浮点预算](path_probability_floor/BLOCK_METRIC_PATH_PROBABILITY_GRAM_ZH.md)。

@@ -33,16 +33,7 @@
       "prior_sha256_match": true
     }
   ],
-  "unavailable_original_artifacts": [
-    {
-      "path": "independent_review_results.json",
-      "sha256_observed_before_outage": "b936609702d5dcc8dec9555b71fbb9df14b98ebcfae24cf90616f50786417dc6",
-      "size_bytes_observed_before_outage": 7286,
-      "complete_bytes_recovered": false,
-      "reason": "Only a selected summary of the JSON was printed before the outage. The complete original bytes have not been retrieved or recreated.",
-      "may_reconstruct_as_original": false
-    }
-  ],
+  "unavailable_original_artifacts": [],
   "observed_execution_before_outage": {
     "inherited_unittest_tests": 7,
     "inherited_unittest_passed": true,
@@ -55,5 +46,23 @@
   },
   "no_new_experiment_executed_by_this_recovery": true,
   "only_git_blob_objects_created": true,
-  "repository_refs_updated": false
+  "repository_refs_updated": false,
+  "recovered_after_environment_restore": {
+    "path": "path_probability_floor/independent_review_results.json",
+    "blob_sha": "942867865e3b0abac4b4e22b932b1187c2007cb3",
+    "sha256": "b936609702d5dcc8dec9555b71fbb9df14b98ebcfae24cf90616f50786417dc6",
+    "size_bytes": 7286,
+    "prior_sha256_match": true,
+    "original_persistent_workspace_read": true,
+    "not_replaced_by_rog_reexecution": true
+  },
+  "actual_helper_original_path_readback": {
+    "paths": [
+      "path_probability_actual/PROTOCOL.json",
+      "path_probability_actual/registration.py",
+      "path_probability_actual/runner_helpers.py"
+    ],
+    "matches_previously_recovered_text": true,
+    "note": "Original persistent paths became readable after environment recovery; this is additional readback evidence, not a retroactive claim that prior digests had already been observed."
+  }
 }
