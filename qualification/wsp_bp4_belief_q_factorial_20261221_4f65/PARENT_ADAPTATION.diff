@@ -1,0 +1,52 @@
+--- qualified_B49_parent.py
++++ factorial_parent.py
+@@ -3,8 +3,8 @@
+ from pathlib import Path
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ from value_io import need, checked_file, canonical
+-from contract import KEY, validate_protocol
+-from numeric_environment import THREAD_ENV
++from contract import KEY, STATUS, validate_protocol
++THREAD_ENV=('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','VECLIB_MAXIMUM_THREADS','NUMEXPR_NUM_THREADS','PYTHONNOUSERSITE')
+ from parent_control import launch
+ from terminal_contract import validate_terminals
+ from durability import sync_directory
+@@ -24,10 +24,10 @@
+    except (ValueError,UnicodeDecodeError):break
+    if type(e) is not dict:break
+    rows+=1;last=e
+-   if e.get("kind")=="ACTOR_BLOCK_BEGIN":intent=e
+-   if e.get("kind")=="ACTOR_PREFIX_DURABLE":confirmed=e
+- return {"complete_event_lines":rows,"last_complete_event":last,"last_Actor_intent":intent,
+-         "last_durable_Actor_prefix":confirmed,"partial_unconfirmed_calls_claimed_zero":False}
++   if str(e.get("kind", "")).endswith("_BEGIN"):intent=e
++   if str(e.get("kind", "")).endswith("_COMPLETE"):confirmed=e
++ return {"complete_event_lines":rows,"last_complete_event":last,"last_operation_intent":intent,
++         "last_completed_operation":confirmed,"partial_unconfirmed_calls_claimed_zero":False}
+ def main():
+  c0=time.process_time();w0=time.monotonic()
+  path=Path(sys.argv[1]).resolve();pin={"path":str(path),"bytes":int(sys.argv[2]),"sha256":sys.argv[3]}
+@@ -36,7 +36,7 @@
+  checked_file(p["Python_binary"])
+  for item in p["source_pins"].values():checked_file(item)
+  for item in p["all_input_pins"]:checked_file(item)
+- for item in p["numeric_dependency_pins"]:checked_file(item)
++ for item in p["control_dependency_pins"]:checked_file(item)
+  root=Path(p["execution_root"])
+  need(root.is_absolute() and not root.exists() and not root.is_symlink(),"unused unique execution directory")
+  need(Path(p["scientific_output_root"])==root/"worker","fixed worker output")
+@@ -78,12 +78,12 @@
+     raw=q.read_bytes();records.append({"path":str(q.relative_to(root)),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()})
+   except BaseException as e:ok=False;read_errors.append({"phase":"output_inventory","path":str(q),"error":repr(e)})
+  result={"scientific_key":KEY,"protocol":pin,"claim":claim,"scientific_completed":ok,
+-  "status":"COMPLETE_EXISTING_THREE_ARM_FIXED177_COMPARISON" if ok else "FAILED_OR_INCOMPLETE_COMPARISON",
++  "status":STATUS if ok else "FAILED_OR_INCOMPLETE_FACTORIAL",
+   "terminal":terminal,"entry_result_present":entry is not None,"worker_result_present":worker is not None,
+   "worker_counts":worker.get("counts") if worker else None,"durable_prefix":prefix_state(root),"terminal_admission":admission,
+   "input_source_bytes_unchanged":unchanged,"errors":read_errors,"files_before_parent_result":records,
+   "parent_CPU_seconds":time.process_time()-c0,"parent_wall_seconds":time.monotonic()-w0,
+-  "new_deployment_admission":False,"original_B49_protection_rejections_retained":True,
++  "new_deployment_admission":False,"original_B49_protection_rejections_retained":True,"privileged_diagnostic_only":True,
+   "automatic_retry":False,"provider_attestation":False}
+  durable(root/"PARENT_RESULT.json",result)
+  print(json.dumps({k:result[k] for k in ("status","scientific_completed","parent_CPU_seconds","parent_wall_seconds")}))

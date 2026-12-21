@@ -1,0 +1,48 @@
+{
+  "Python_pins": 1,
+  "baseline_artifact_metadata_joins": 708,
+  "baseline_case_metadata_joins": 177,
+  "blocking_findings": [
+    {
+      "file": "source/terminal_contract.py",
+      "id": "ENTRY_COUNTS_BOOL_OR_FLOAT_EQUALITY",
+      "issue": "Worker counts have exact int types, but entry worker_counts is only tested as dict and Python ==. Replacing a zero entry count by False or 0.0 still compares equal to the genuine worker integer zero, allowing a malformed entry terminal through the claimed exact-typed admission.",
+      "requested_change": "Apply exact key set and nonnegative exact int type checks to entry.worker_counts before equality. Preserve old qualification and add only focused malformed-entry cases; no real scientific replay or additional DP required.",
+      "static_counterexample": "entry['worker_counts']=dict(worker['counts'],new_Actor_calls=False); worker remains valid; the current equality predicate is True."
+    }
+  ],
+  "control_dependency_pins": 101,
+  "execution_absent": true,
+  "input_pins": 729,
+  "mathematical_and_input_scope": "PASS",
+  "mathematical_findings": [
+    "Q reference retains exact normalized original laws, per-edge fees and all legal actions; no extra discount.",
+    "B1 replaces only terminal actions 4/5; C1 only continuation actions 1/2/3; STOP equality is checked.",
+    "Own-law full greedy Q(BP4) has nonnegative advantage; reverse finite-DAG induction proves nonnegative value difference. Cross-law non-decrease is not asserted.",
+    "Delta V=A+P Delta V and V11-V10-V01+V00 definitions are correct; all six policies are evaluated under both laws.",
+    "All 177 cases are previously exposed. State-wise oracle intervention is not a shared-parameter candidate or new model."
+  ],
+  "nonblocking_limits": [
+    "Parent wait threshold excludes TERM/KILL/reap and output hashing/receipt work.",
+    "Counters and durable phase intents must be interpreted together on any interrupted worker; no incomplete consumption is zero by default.",
+    "Runtime guard legacy limits() is unused; entry enforces current protocol limits and native fork/network denial is reused unchanged.",
+    "Dependency pins are an imported-control inventory, not an entire OS image.",
+    "No new real worlds, saved score values, Q forms, reference advantages or DP values were computed in this review."
+  ],
+  "original_helper_qualification_CPU_increment_seconds": 0.001603117000000015,
+  "protocol_sha256": "620d8ec34f74c99478d523140ec6a36f581120b9cac0d0eec3ea6fb5be48d042",
+  "reused_source_byte_equalities": 5,
+  "review_status": "CHANGES_REQUESTED_ONE_TERMINAL_TYPE_CHECK",
+  "reviewer_cost": {
+    "CPU_seconds": 0.304818828,
+    "actual_DP_calls": 0,
+    "author_source_imports": 0,
+    "model_Actor_native_solver_training_calls": 0,
+    "qualification_replayed": false,
+    "scientific_key_consumed": false,
+    "wall_seconds": 0.3096523369968054
+  },
+  "scientific_key": "wsp4f65-bp4-belief-continuation-factorial177-20261221-v1",
+  "source_AST_files": 13,
+  "source_pins": 13
+}
