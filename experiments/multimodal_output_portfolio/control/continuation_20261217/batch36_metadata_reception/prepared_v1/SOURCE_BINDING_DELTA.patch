@@ -1,0 +1,12 @@
+--- a/receive_metadata.js
++++ b/receive_metadata.js
+@@ -86,7 +86,8 @@
+   need(priorReview.accepted_fixed_coverage_git_blob===spec.external_inputs.prior_fixed_coverage.git_blob&&d.baseline.candidate_predecessor_coverage_git_blob===spec.external_inputs.prior_fixed_coverage.git_blob,"same complete frozen B35 fixed set");
+   need(priorResult.schema==="hepta.batch35.git-js-independent-metadata-reception.v1"&&priorResult.normal===true&&priorResult.all_input_postimages_equal===true&&priorResult.project_tests_models_solvers_H_ref_calls===0,"actual normal B35 independent receiver result");
+   need(priorResult.verified_candidate_fixed===1743&&priorResult.verified_candidate_dd25===1745&&priorResult.current_ROOT_accepted_predecessor_fixed===1693&&priorResult.current_ROOT_accepted_predecessor_dd25===1695,"B35 actual complete predecessor and candidate counts");
+-  need(priorResult.JS_receiver.git_blob==="d0c041a260884f53661daf8fc60821f23022f30e"&&priorResult.JS_input.git_blob==="9e7d5eaf22591c0424d63a213e0269cd250688cd"&&priorResult.execution_attempt_id==="batch35-git-js-independent-reception-v1","actual B35 fixed independent source and INPUT");
++  need(priorResult.JS_receiver.git_blob==="a31adff14f401e5454782ad7bb2c7adf2e22ffff"&&priorResult.JS_input.git_blob==="077245dc7a28cc8cc2ffec85fee9d33aa6214bcc"&&priorResult.execution_attempt_id==="batch35-git-js-independent-reception-v2","actual B35 v2 fixed independent source and INPUT");
++  need(priorReview.independent_receiver_result_git_blob===spec.external_inputs.prior_receiver_result.git_blob&&priorReview.independent_receiver_source_git_blob===priorResult.JS_receiver.git_blob&&priorReview.independent_receiver_input_git_blob===priorResult.JS_input.git_blob&&priorReview.independent_execution_attempt_id===priorResult.execution_attempt_id,"ROOT formal receipt binds exact actual B35 v2 result and execution");
+   need(Number.isSafeInteger(priorResult.checks)&&priorResult.checks>0&&priorReview.independent_receiver_checks===priorResult.checks,"ROOT receipt refers to actual B35 check count");
+   need(ddReview.normal===true&&ddReview.current_accepted_live_paths===1745&&ddReview.old_fixed_accepted_paths===1743&&ddReview.current_coverage_git_blob===spec.external_inputs.prior_dd25_coverage.git_blob,"actual full accepted B35 DD25 set");
+   need(priorMap.size===1743&&prior.current_reviewed_path_count===1743&&ddMap.size===1745&&ddPrior.current_reviewed_path_count===1745,"complete accepted predecessor populations");

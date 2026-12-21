@@ -1,0 +1,110 @@
+{
+  "schema": "anchored-feedback-functional-process.v2",
+  "state": "PREPARED_NO_DISPATCH_BY_AUTHOR",
+  "scope": "fixed synthetic first-order interface checks; no real model or dataset",
+  "prerequisite": "ROOT diagnostic review and complete frozen source/contract review; not an automatic followup",
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v2",
+  "inputs_directory": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v2/inputs",
+  "output_directory": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v2/work/functional_actual_one",
+  "argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v2/inputs/run_functional.py",
+    "--input",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v2/inputs/FUNCTIONAL_INPUT.json",
+    "--input-sha256",
+    "c92b0bbb487c792a141ec73fd0dd91cf3424db839b3c3910ee59f362e263d1ec"
+  ],
+  "input": {
+    "name": "FUNCTIONAL_INPUT.json",
+    "bytes": 2081,
+    "sha256": "c92b0bbb487c792a141ec73fd0dd91cf3424db839b3c3910ee59f362e263d1ec",
+    "git_blob": "be1bb8ce7e4ad86171e8e2b0cdaedf7f60f2a5f5"
+  },
+  "staged_files": [
+    {
+      "name": "anchored_feedback.py",
+      "bytes": 5060,
+      "sha256": "310cb6d7df7d0d56b3f41e5531b2e113c4a684394d7a1dc704bcbea43c6c4ade",
+      "git_blob": "da83ea30476329cf4bb751005b7e6295ee08c425"
+    },
+    {
+      "name": "test_anchored_feedback.py",
+      "bytes": 10129,
+      "sha256": "573e4d8589c1a999dba0751e314c0aa4c66a8d93516bf58362d861717149673f",
+      "git_blob": "772ff7b10c30a37dfdcab285afa2d0421d446490"
+    },
+    {
+      "name": "run_functional.py",
+      "bytes": 10199,
+      "sha256": "ee005575a133c34ed26f5af472ed0c82d7df6de4b6ad44eb8e5e944cc9e18573",
+      "git_blob": "62f41afc4cc90e43a7bde7173563674a369c0afc"
+    },
+    {
+      "name": "FUNCTIONAL_INPUT.json",
+      "bytes": 2081,
+      "sha256": "c92b0bbb487c792a141ec73fd0dd91cf3424db839b3c3910ee59f362e263d1ec",
+      "git_blob": "be1bb8ce7e4ad86171e8e2b0cdaedf7f60f2a5f5"
+    }
+  ],
+  "resource_contract": {
+    "wall_timeout_seconds": 30,
+    "RLIMIT_CPU_soft_seconds": 12,
+    "RLIMIT_CPU_hard_seconds": 13,
+    "work_CPU_seconds": 10,
+    "work_wall_seconds": 20,
+    "CPU_quota_percent": 100,
+    "affinity": [
+      5
+    ],
+    "nice": 15,
+    "cgroup_MemoryMax": 1073741824,
+    "cgroup_MemorySwapMax": 0,
+    "all_Torch_threads": 1
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "endpoint_graph_module_imported": false,
+  "actual_model_calls": 0,
+  "actual_VJP_calls": 0,
+  "functional_autograd_calls": 8,
+  "fixed_synthetic_requests": 14,
+  "finite_difference_forward_calls": 2,
+  "normal_outputs": [
+    "ADMISSION.json",
+    "RESULT.json",
+    "RUNTIME.json",
+    "MANIFEST.json"
+  ],
+  "failure_preserves_original_exception_prefix_and_nonzero_status": true,
+  "normal_exit_does_not_claim_any_96_quality_gate_or_new_checkpoint": true,
+  "no_installation_or_network_in_runner": true,
+  "no_automatic_replay": true,
+  "no_H_request_issued": true,
+  "launcher_note": "ROOT uses the normal already reviewed single-CPU cgroup carrier and verifies actual enforcement. This JSON specifies argv/resources; it does not invent a provider API.",
+  "cloud_preference": "ROOT checks current compatible compute independently. Only the already validated desktop Torch interpreter is specified; no compatible cloud Torch environment is claimed.",
+  "first_attempt_preserved": {
+    "job": "1a29715d2a6-d253-26b4",
+    "terminal_state": "failed",
+    "H_exit_code": 1,
+    "inner_service_result": "timeout",
+    "inner_wall_seconds": 30.237,
+    "inner_CPU_seconds": 0.716,
+    "outer_H_timed_out": false,
+    "original_runner_ADMISSION_present": true,
+    "original_other_normal_outputs_present": false
+  },
+  "change_basis": {
+    "current_observation_job": "1a29718cfcd-d253-26d6",
+    "sample_seconds": 0.5006189057603478,
+    "CPU0_busy_fraction": 1,
+    "CPU5_busy_fraction": 0,
+    "claim": "Prospective scheduling choice based on a post-failure sample; does not establish prior stall cause.",
+    "scientific_menu_kernel_test_unchanged": true,
+    "all_numerical_and_work_budgets_unchanged": true,
+    "traceback_timer_seconds": 15
+  }
+}

@@ -1,0 +1,23 @@
+diff --git a/tools/hcsn/identified_content_r13_20261101/native/core.rs b/tools/hcsn/identified_content_r13_20261101/native/core.rs
+--- a/tools/hcsn/identified_content_r13_20261101/native/core.rs
++++ b/tools/hcsn/identified_content_r13_20261101/native/core.rs
+@@ -38,7 +38,7 @@
+         return Err(Failure::Domain);
+     }
+     let mass = compensated_sum(p.iter().copied());
+-    if (mass - 1.0).abs() > MASS_TOLERANCE {
++    if !mass.is_finite() || (mass - 1.0).abs() > MASS_TOLERANCE {
+         return Err(Failure::Normalization);
+     }
+     Ok(mass)
+diff --git a/tools/hcsn/learned_native_r19_20261102/main.rs b/tools/hcsn/learned_native_r19_20261102/main.rs
+--- a/tools/hcsn/learned_native_r19_20261102/main.rs
++++ b/tools/hcsn/learned_native_r19_20261102/main.rs
+@@ -25,6 +25,7 @@
+     let mut state = [[0.; 40]; 4];
+     for line in tape.lines() {
+         let p: Vec<_> = line.split_whitespace().collect();
++        ensure(!p.is_empty(), "empty tape record")?;
+         if p[0] == "WORLD" {
+             ensure(p.len() == 5, "world shape")?;
+             state = model.initial([p[1].parse()?, p[2].parse()?, p[3].parse()?, p[4].parse()?])?;

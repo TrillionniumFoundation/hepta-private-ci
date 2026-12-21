@@ -1,0 +1,3097 @@
+{
+  "schema": "hepta-source-semantic-review-batch36-recovery-v2",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "full_read_files": 50,
+  "bytes": 418691,
+  "lines": 11125,
+  "files": [
+    {
+      "path": "experiments/analytic_event_neuron/native.rs",
+      "bytes": 9457,
+      "sha256": "76a5a94d9a4d9301b5ba47d0a75161e86a62ea9de6075d8691add6180e02962d",
+      "git_blob": "6e1bd073cfb0c199471267b845c3a452c1302978",
+      "lines": 270,
+      "characters": 9457,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r001",
+        "b36v2r002"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          270
+        ]
+      ],
+      "semantic_summary_zh": "原 sparse_tick 的真实标量研究适配器，width10/top2/Q24；ScalarFeatures 把公开观测、mask、时间差/方差逐前缀编码，Pair 支持反馈及显式重置，Typed 交解析 head。",
+      "key_ranges": [
+        {
+          "lines": [
+            50,
+            77
+          ],
+          "meaning": "原 kernel 固定配置"
+        },
+        {
+          "lines": [
+            80,
+            142
+          ],
+          "meaning": "实际 sparse_tick 与 calibration/DENY_ALL 核对"
+        },
+        {
+          "lines": [
+            168,
+            236
+          ],
+          "meaning": "有界历史和逐前缀 identity"
+        },
+        {
+          "lines": [
+            238,
+            270
+          ],
+          "meaning": "Typed/JSON-lines 受控输出"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "没有四模态 encoder、权重拟合或完整 NDU；私有 ticks 的 zip 来自已配对调用，未因此认定截断缺陷。"
+      ],
+      "product_chain_zh": "原 kernel 确实消费数值 drive，但 ndu_digest 明确 synthetic-not-full，native_owner_integration=false。",
+      "limitations": [
+        "只读，未运行 JSON 请求或 kernel，原 authority 边界不变。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/experiments/analytic_event_neuron/native.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "experiments/analytic_event_neuron/native_head.rs",
+      "bytes": 15074,
+      "sha256": "32b1e27a5d8a0fb96501125c2a84ecf96522ef56f918cbf10177704bd5a7856b",
+      "git_blob": "26a964628fe816ff10b6f0d2ad51bfe991c4385b",
+      "lines": 377,
+      "characters": 15074,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r003",
+        "b36v2r004",
+        "b36v2r005"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          294
+        ],
+        [
+          295,
+          377
+        ]
+      ],
+      "semantic_summary_zh": "真实 AnalyticHead NeuronModelPort：四数 Q24 参数→Linux libm Gaussian 三事件→largest-remainder Q24，经原 NeuronRuntime 与独立 witness/journal bootstrap/recover。",
+      "key_ranges": [
+        {
+          "lines": [
+            33,
+            84
+          ],
+          "meaning": "解析概率与质量量化"
+        },
+        {
+          "lines": [
+            105,
+            176
+          ],
+          "meaning": "真实 execute/输入身份/RSS 与输出容量测量"
+        },
+        {
+          "lines": [
+            179,
+            241
+          ],
+          "meaning": "明确固定解析常数，无 learned weights；故意过期未资格 calibration"
+        },
+        {
+          "lines": [
+            244,
+            377
+          ],
+          "meaning": "参数域、checkpoint、原 runtime tick、强制 abstain/confidence0/DENY_ALL"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "有可复用 model port 与解析分布，但没有 learned multimodal encoder；case digest 不是 NDU utility。"
+      ],
+      "product_chain_zh": "原 Hepta runtime 的真实数值模型调用与恢复源码；owner_scope 明确非 Agentd dispatch。",
+      "limitations": [
+        "本轮未运行 libm/runtime 或更改 calibration；RSS 是进程值，transient 只声明输出容量。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/experiments/analytic_event_neuron/native_head.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "qa/ndu-grounded-generation/capability_gate.py",
+      "bytes": 20247,
+      "sha256": "89b1bfa908887a539c5f82b06e8f6e600280752500e28d5e3e89077131ebf86f",
+      "git_blob": "b3d847ee25580f538462643ab7cf721093d309ea",
+      "lines": 344,
+      "characters": 20247,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "classification_pending_original_contract",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r006",
+        "b36v2r007",
+        "b36v2r008",
+        "b36v2r009"
+      ],
+      "read_ranges": [
+        [
+          1,
+          138
+        ],
+        [
+          139,
+          237
+        ],
+        [
+          238,
+          309
+        ],
+        [
+          310,
+          344
+        ]
+      ],
+      "semantic_summary_zh": "固定 v1 evidence 的后验 readiness screen，完整 journal 按 task/seed/method/source 重算质量、费用、coverage、severe、CVaR；未来 v2 门不能改写原 v1 结论。",
+      "key_ranges": [
+        {
+          "lines": [
+            63,
+            170
+          ],
+          "meaning": "数据 roster、source 唯一与聚合重算"
+        },
+        {
+          "lines": [
+            173,
+            292
+          ],
+          "meaning": "真实控制步数、成本配对、多 seeds/sources 与明确仍 open 的因果/独立模态/确认/连续 FBSDE 条件"
+        },
+        {
+          "lines": [
+            295,
+            344
+          ],
+          "meaning": "固定3SHA准入、原输入/输出保护及独立 receipt"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "QA gate 不是训练器。CVaR 对任意极小正 alpha 的 tail_count 舍入边界值得后续普通数值回归，但本批未重现或认定固定 v1 运行出错。"
+      ],
+      "product_chain_zh": "守住旧科研证据范围；不能凭 protocol flags 把 source metadata 提升为全模态能力。",
+      "limitations": [
+        "仅普通功能/防御性静态阅读，未执行脚本或对外构造输入；原分类待原全树合同核实。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/qa/ndu-grounded-generation/capability_gate.py",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "qa/ndu-grounded-generation/cohort_firewall.py",
+      "bytes": 27802,
+      "sha256": "6115423dc4732cf7d8451f2c818bd59764d200819618be457be66a2c6dd8a94b",
+      "git_blob": "ab2dfd23bd6193b556317431ceb4cfdc62e8a082",
+      "lines": 584,
+      "characters": 27802,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "classification_pending_original_contract",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r010",
+        "b36v2r011",
+        "b36v2r012",
+        "b36v2r013",
+        "b36v2r014"
+      ],
+      "read_ranges": [
+        [
+          1,
+          146
+        ],
+        [
+          147,
+          279
+        ],
+        [
+          280,
+          398
+        ],
+        [
+          399,
+          522
+        ],
+        [
+          523,
+          584
+        ]
+      ],
+      "semantic_summary_zh": "固定两份原历史 256/384 source 的 v2 隔离接收器；严格 JSON/有界 fd/全局 task ID、原字节 root、实际 JPEG/RGB/dHash 与 pair comparison budget，输出身份隔离的有限结论。",
+      "key_ranges": [
+        {
+          "lines": [
+            50,
+            211
+          ],
+          "meaning": "普通输入合同与完整原始历史身份"
+        },
+        {
+          "lines": [
+            214,
+            352
+          ],
+          "meaning": "逐目录/图像描述符及实际 decode 字节绑定"
+        },
+        {
+          "lines": [
+            364,
+            439
+          ],
+          "meaning": "task join 唯一、observable identities 和预算"
+        },
+        {
+          "lines": [
+            442,
+            584
+          ],
+          "meaning": "输出原输入隔离、atomic receipt 和 CLI 原门"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "只核 observable image identities，明确不能证明实体/预训练隔离；hash 仅内容完整性，不研究密码算法。"
+      ],
+      "product_chain_zh": "保护未来研究样本与原 v1 证据，未训练模型/产生候选；真实图片必要但非充分。",
+      "limitations": [
+        "只读维护审阅，无绕过/故障复现/网络调用；两个非测试 QA 路径分类待原合同。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/qa/ndu-grounded-generation/cohort_firewall.py",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "qa/ndu-grounded-generation/test_capability_gate.py",
+      "bytes": 10442,
+      "sha256": "6e566c373e0087a1385fcc566f9f67ea5b5c39922f97da3ec5968cbeb1737ad6",
+      "git_blob": "783ecfe62ac0ffa88e85742ca5e280c8510a9b73",
+      "lines": 203,
+      "characters": 10442,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r015",
+        "b36v2r016"
+      ],
+      "read_ranges": [
+        [
+          1,
+          119
+        ],
+        [
+          120,
+          203
+        ]
+      ],
+      "semantic_summary_zh": "12 个既有 fixture 回归覆盖 v1 negative 不可升级、完整 journal/aggregate一致、source唯一、非有限/shape/费用边界和单次 hashed snapshot CLI。",
+      "key_ranges": [
+        {
+          "lines": [
+            18,
+            36
+          ],
+          "meaning": "两 source、单 seed23、两动作的合成 fixture，明确非 science"
+        },
+        {
+          "lines": [
+            39,
+            160
+          ],
+          "meaning": "功能/防御性拒绝与原 negative scientific gate"
+        },
+        {
+          "lines": [
+            162,
+            199
+          ],
+          "meaning": "仅测试替代 pins，真实生产 root 不改，输入 postimages 核对"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "不验证真实多模态模型或科学 power；本轮没有执行任何测试。"
+      ],
+      "product_chain_zh": "研究 evidence gate 的窄回归源码，不能把 fixture变科学结果。",
+      "limitations": [
+        "source-only，未运行 subprocess、mock 或输入变体。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/qa/ndu-grounded-generation/test_capability_gate.py",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "qa/ndu-grounded-generation/test_cohort_firewall.py",
+      "bytes": 48369,
+      "sha256": "ba2b019c32b11094f9ca845729fd7000804f615fb19de97a686856826835002a",
+      "git_blob": "a0c5463126b67a2bf803ea25c1dd489288d8cfa9",
+      "lines": 963,
+      "characters": 48369,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r017",
+        "b36v2r018",
+        "b36v2r019",
+        "b36v2r020",
+        "b36v2r021",
+        "b36v2r022",
+        "b36v2r023",
+        "b36v2r024"
+      ],
+      "read_ranges": [
+        [
+          1,
+          126
+        ],
+        [
+          127,
+          235
+        ],
+        [
+          236,
+          351
+        ],
+        [
+          352,
+          466
+        ],
+        [
+          467,
+          589
+        ],
+        [
+          590,
+          723
+        ],
+        [
+          724,
+          860
+        ],
+        [
+          861,
+          963
+        ]
+      ],
+      "semantic_summary_zh": "38 个既有隔离合同测试，覆盖 source/task 身份、历史完整性、输入和输出文件边界、实际小 JPEG identity、失败 receipt 与生产阈值保留；固定 source 全963行已读。",
+      "key_ranges": [
+        {
+          "lines": [
+            16,
+            54
+          ],
+          "meaning": "纯 synthetic fingerprint/manifest helper，无模型/参考dataset"
+        },
+        {
+          "lines": [
+            57,
+            258
+          ],
+          "meaning": "source/task/roster、普通容量和默认阈值的契约测试"
+        },
+        {
+          "lines": [
+            260,
+            713
+          ],
+          "meaning": "现有文件/JSON/历史 root 防御性回归源码，未执行"
+        },
+        {
+          "lines": [
+            716,
+            959
+          ],
+          "meaning": "4个32×24 JPEG fixture、描述符绑定与原输入保护，不是科学样本"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "对现有测试只作维护/功能审阅，不执行或扩展任何故障/绕过场景；测试 source 不证明当前运行通过或实体/预训练独立。"
+      ],
+      "product_chain_zh": "cohort证据接收的回归覆盖，未与模型训练新增接线。",
+      "limitations": [
+        "全读 source-only；只有 isolated tests 替换 roots，原生产 roots 保留。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/qa/ndu-grounded-generation/test_cohort_firewall.py",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/identified_content_r13_20261101/native/checkpoint.rs",
+      "bytes": 5768,
+      "sha256": "ac74e0f6fa01ccc19bb2c0f14459970c208fcbfbdd3fef08313029335f72492d",
+      "git_blob": "01b800a5d3a68115c2343d02b7751b932d805a91",
+      "lines": 162,
+      "characters": 5768,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r025",
+        "b36v2r026"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          162
+        ]
+      ],
+      "semantic_summary_zh": "R13 完整数值 model_file 与 process checkpoint：有界读 n*n Q+n prior，恢复所有 Q bit、current/time/hazard/threshold/RNG/count/history，核 source/version/model identity；create_new 临时文件与 no-overwrite hard_link 发布。",
+      "key_ranges": [
+        {
+          "lines": [
+            18,
+            55
+          ],
+          "meaning": "完整 Q/prior 实际加载"
+        },
+        {
+          "lines": [
+            58,
+            112
+          ],
+          "meaning": "bit-preserving 状态与模型 restore"
+        },
+        {
+          "lines": [
+            115,
+            162
+          ],
+          "meaning": "逐 Q bits 持久化和不覆盖发布"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "这是 CTMC 参数/状态，不是 learned neural weights；恢复/源身份本身不证明训练或 utility 最优。"
+      ],
+      "product_chain_zh": "实际数值 loader→PathState→完整持久恢复。",
+      "limitations": [
+        "未读或研究 sha256 算法，仅接口完整性；未执行 I/O/模型/恢复。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/identified_content_r13_20261101/native/checkpoint.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/identified_content_r13_20261101/native/core.rs",
+      "bytes": 6173,
+      "sha256": "d10b8694cfb96c2613c2583bc22351cce78a585aa1f61dd014752acba8e5d71c",
+      "git_blob": "76a39ffd78be92601b9a48af7c375d30133046e4",
+      "lines": 194,
+      "characters": 6173,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r027",
+        "b36v2r028"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          194
+        ]
+      ],
+      "semantic_summary_zh": "有限 CTMC row-vector uniformization：非负 generator、Poisson mean≤16分段、总tail1e-13、最多16384段和每段512项；观察 Bayes 用scale防止似然上溢。",
+      "key_ranges": [
+        {
+          "lines": [
+            25,
+            44
+          ],
+          "meaning": "compensated_sum 与 probability_mass 普通错误检查缺聚合有限性"
+        },
+        {
+          "lines": [
+            52,
+            98
+          ],
+          "meaning": "生成元形状/有限出流检查"
+        },
+        {
+          "lines": [
+            101,
+            168
+          ],
+          "meaning": "传播tail/work/mass合同，不隐藏重归一化"
+        },
+        {
+          "lines": [
+            170,
+            194
+          ],
+          "meaning": "观察posterior正常归一化"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "F36-01：probability_mass 单元素finite后仅做 NaN不具拒绝能力的 abs比较，需加 !mass.is_finite() 原Normalization分支。只给最小维护设计，未运行边界案例。"
+      ],
+      "product_chain_zh": "可复用有限物理law传播；不是连续空间模型证明或NDU训练。",
+      "limitations": [
+        "纯静态；原数值容差/预算/正常law保持，不做攻击或远端复现。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/identified_content_r13_20261101/native/core.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/identified_content_r13_20261101/native/events.rs",
+      "bytes": 8766,
+      "sha256": "79e515daac6a9baebe595b8dbabccbb28573404204944191a2ed62100a7f85d0",
+      "git_blob": "0c9ca47f91786a1f3fb0283cc0afbcbe33c8fc11",
+      "lines": 258,
+      "characters": 8766,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r029",
+        "b36v2r030"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          258
+        ]
+      ],
+      "semantic_summary_zh": "piecewise-constant CTMC 跳跃状态：pending 保存 unit-exponential exposure，迁移在旧Q同刻事件处理后右连续换模型；preserve/resample 两种曝光策略显式。",
+      "key_ranges": [
+        {
+          "lines": [
+            34,
+            124
+          ],
+          "meaning": "结构layout、时钟/计数、prior准入与初始状态"
+        },
+        {
+          "lines": [
+            127,
+            215
+          ],
+          "meaning": "随机状态推进与事件种类/有限预算"
+        },
+        {
+          "lines": [
+            218,
+            256
+          ],
+          "meaning": "同维更高version迁移与曝光合同"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "不把 jump 当 Brownian；保存 RNG 只说明可恢复状态，不等于随机源资格。本函数错误路径不承诺全内存回滚，需看CLI生命周期。"
+      ],
+      "product_chain_zh": "真实CTMC model→trajectory→migration→checkpoint consumer。",
+      "limitations": [
+        "只读普通数值/状态实现，不执行随机过程或研究密码性质。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/identified_content_r13_20261101/native/events.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/identified_content_r13_20261101/native/events_main.rs",
+      "bytes": 5285,
+      "sha256": "434e962ab5a0897663fc1ee585961f52931b957b931aaac88bf3f640088957bc",
+      "git_blob": "6a7444d65016ceee3583e532ab999fe3e780cf00",
+      "lines": 117,
+      "characters": 5285,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r031"
+      ],
+      "read_ranges": [
+        [
+          1,
+          117
+        ]
+      ],
+      "semantic_summary_zh": "init/resume CLI 重建完整 CTMC state 和 model，接受有界 advance/migrate 脚本，全部成功后才 publish 新 checkpoint 和轨迹。",
+      "key_ranges": [
+        {
+          "lines": [
+            21,
+            39
+          ],
+          "meaning": "实际 model_file/restore 分支"
+        },
+        {
+          "lines": [
+            42,
+            88
+          ],
+          "meaning": "命令/事件预算、同刻迁移"
+        },
+        {
+          "lines": [
+            89,
+            117
+          ],
+          "meaning": "最终一次持久化；错误 exit2 无最终checkpoint"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "错误可能已改进程内 PathState，但 CLI 丢弃并退出，不能脱离调用链声称所有 mutator 原子或持久脏写。"
+      ],
+      "product_chain_zh": "明确实际跨进程入口源码；尚非已执行恢复证据。",
+      "limitations": [
+        "未运行 CLI/迁移/RNG；状态恢复不等于神经训练。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/identified_content_r13_20261101/native/events_main.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/identified_content_r13_20261101/native/lib.rs",
+      "bytes": 7423,
+      "sha256": "f590b178dbada36b011ec3954ddb221b3d759482187bc7a2053086a688a8b924",
+      "git_blob": "4837df6ec4c9369c15257f01ab82dc7297ed02d4",
+      "lines": 238,
+      "characters": 7423,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r032",
+        "b36v2r033"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          238
+        ]
+      ],
+      "semantic_summary_zh": "有限模型 C ABI：checked model/version、never-reused handle、128 model 上限，prepare/cache/transition、batch传播和Bayes观察；结果仅成功后从内部workspace复制。",
+      "key_ranges": [
+        {
+          "lines": [
+            19,
+            95
+          ],
+          "meaning": "handle registry、guarded error边界与创建释放"
+        },
+        {
+          "lines": [
+            97,
+            154
+          ],
+          "meaning": "identity/transition/cache API"
+        },
+        {
+          "lines": [
+            156,
+            238
+          ],
+          "meaning": "真实 batch 数值调用和成功才写 caller输出"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "unsafe ABI 明确由调用者提供有效对齐/长度缓冲，不能把声明前提当新增漏洞结论；这不是 HIA compiler 后端。"
+      ],
+      "product_chain_zh": "可调用本地有限概率内核的 C 接口，服务ML接线仍另证。",
+      "limitations": [
+        "只核接口正确性/消费者，不运行 native 或构造错误指针。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/identified_content_r13_20261101/native/lib.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/identified_content_r13_20261101/native/prepared.rs",
+      "bytes": 8341,
+      "sha256": "c3b9af7832404bafc8777281b9a05e5f4a30f34b423c19631c5e02dd0a8a1979",
+      "git_blob": "678031ffbbcf8598811527caf4ef54de597404dc",
+      "lines": 253,
+      "characters": 8341,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r034",
+        "b36v2r035"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          253
+        ]
+      ],
+      "semantic_summary_zh": "Validated immutable Q，按 dt exact bits/mode 缓存 sparse Poisson weights 或 dense transition；32 entries/64MiB，dim≤1024，workspace 可复用。",
+      "key_ranges": [
+        {
+          "lines": [
+            10,
+            100
+          ],
+          "meaning": "缓存/workspace、Poisson分段与tail"
+        },
+        {
+          "lines": [
+            117,
+            188
+          ],
+          "meaning": "Q身份与有限准备、dense squaring"
+        },
+        {
+          "lines": [
+            190,
+            253
+          ],
+          "meaning": "缓存统计和实际batch apply/mass校验"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "apply长度由已读 C ABI n*batch 来保证，不以私有调用前提制造独立缺陷；原 F36-01 probability_mass 的防御性修复会惠及这里。"
+      ],
+      "product_chain_zh": "实际 finite law 批量数值计算基础，非HIA或神经训练。",
+      "limitations": [
+        "只读未计算矩阵/概率/缓存。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/identified_content_r13_20261101/native/prepared.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/reachable_state_r16_20261101/numerics/q24_checkpoint.rs",
+      "bytes": 4430,
+      "sha256": "b272b342ca4852ba3719ebc118cb056aa9455b89ca284c02eb309b9b45d2aec9",
+      "git_blob": "936958c9fbbac229aefd2e11cc80cb08372055b0",
+      "lines": 125,
+      "characters": 4430,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r036"
+      ],
+      "read_ranges": [
+        [
+          1,
+          125
+        ]
+      ],
+      "semantic_summary_zh": "Q24 Memory binary checkpoint 绑定 model digest，保存每地址 count/support/error 和 completed/clock；decode核长度/维度/support padding及Memory合同。",
+      "key_ranges": [
+        {
+          "lines": [
+            16,
+            42
+          ],
+          "meaning": "完整数值memory encode"
+        },
+        {
+          "lines": [
+            44,
+            98
+          ],
+          "meaning": "精确decode/identity/原结构"
+        },
+        {
+          "lines": [
+            101,
+            125
+          ],
+          "meaning": "临时原子替换与目录fsync"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "无owner authorization；checkpoint模型身份不代表数值模型已经训练或生产资格。"
+      ],
+      "product_chain_zh": "真实整数数值state冷加载，不只保存digest。",
+      "limitations": [
+        "仅普通序列化/互操作审阅，无hash算法分析或执行。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/reachable_state_r16_20261101/numerics/q24_checkpoint.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/reachable_state_r16_20261101/numerics/q24_core.rs",
+      "bytes": 10683,
+      "sha256": "4775a7f335dc2e606c7c357a3682b0dad6200cd468b9d117336c696bfcc4164d",
+      "git_blob": "6afe062040e800afcc0885ab1bf2e031cad98bb1",
+      "lines": 302,
+      "characters": 10683,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r037",
+        "b36v2r038",
+        "b36v2r039"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          300
+        ],
+        [
+          301,
+          302
+        ]
+      ],
+      "semantic_summary_zh": "整数 Q24 largest-remainder law，另存 structural support 和 L1 error；positive 但量化零的 observation 请求 precision，非 impossible。Memory advance/observe/write 在候选值、计数和时钟检查后提交。",
+      "key_ranges": [
+        {
+          "lines": [
+            20,
+            103
+          ],
+          "meaning": "checked apportionment 与 probability合同"
+        },
+        {
+          "lines": [
+            105,
+            153
+          ],
+          "meaning": "validated kernel/emission"
+        },
+        {
+          "lines": [
+            162,
+            302
+          ],
+          "meaning": "真实整数传播/Bayes/typed write 与错误原子边界"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "有限整数概率内核，不是连续NDU或 learned encoder；局部误差合同不自动成为真实多模态质量保证。"
+      ],
+      "product_chain_zh": "完整数值 Memory 运算可被模型文件/恢复消费者调用。",
+      "limitations": [
+        "未进行算法实验或原测试，原precision/不可能事件区别保留。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/reachable_state_r16_20261101/numerics/q24_core.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/reachable_state_r16_20261101/numerics/q24_main.rs",
+      "bytes": 8110,
+      "sha256": "bc63cba2aa11a5dcc1a3523376eef8b3a839d1fc6bde62d49a862126998a8ca5",
+      "git_blob": "00da4c8ab2023cc20807add5ab1c1b49e32325b4",
+      "lines": 238,
+      "characters": 8110,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r040",
+        "b36v2r041"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          238
+        ]
+      ],
+      "semantic_summary_zh": "真实研究 CLI 从完整整数初始、transition、emission 文件解析 Model；可从同字节模型身份的 checkpoint 恢复，在原最大 L1 budget 下逐 T/O/W 后保存。",
+      "key_ranges": [
+        {
+          "lines": [
+            37,
+            118
+          ],
+          "meaning": "模型完整数值、形状和原source identity字段"
+        },
+        {
+          "lines": [
+            143,
+            177
+          ],
+          "meaning": "metadata大小前查后fs::read；并非同fd实际byte上限"
+        },
+        {
+          "lines": [
+            180,
+            238
+          ],
+          "meaning": "实际typed operations、成功checkpoint、错误exit2"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "read_bounded 的实现范围仅metadata预查；不把其名字当严格fd预算。source_identity是声明字段，实际绑定另用模型bytes hash。"
+      ],
+      "product_chain_zh": "数值模型→integer Memory→完整checkpoint消费链。",
+      "limitations": [
+        "只读，未调用CLI；无owner授权或神经训练声明。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/reachable_state_r16_20261101/numerics/q24_main.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/reachable_state_r16_20261101/numerics/q24_tests.rs",
+      "bytes": 6532,
+      "sha256": "0582733b638df3b0bae51ceb7311e4be292c8e9ce37a63b069e2418b32fe4b8a",
+      "git_blob": "0b7fadb96f6fcae95d5d317023961770d4c09e45",
+      "lines": 211,
+      "characters": 6532,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r042",
+        "b36v2r043"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          211
+        ]
+      ],
+      "semantic_summary_zh": "十个已有整数核心回归覆盖 tiny support、rounding、正常整数置换、错误原子性、precision区别、完整memory decode后同进程23步一致，以及既有published digest向量互操作。",
+      "key_ranges": [
+        {
+          "lines": [
+            20,
+            139
+          ],
+          "meaning": "有限数值与原子性普通回归"
+        },
+        {
+          "lines": [
+            141,
+            193
+          ],
+          "meaning": "完整checkpoint/restore同进程继续和数据校验"
+        },
+        {
+          "lines": [
+            195,
+            211
+          ],
+          "meaning": "固定标准向量功能正确性，无密码分析"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "这些是原测试源码，未执行；encode/decode后同进程继续不能当实际新进程研究恢复结果。"
+      ],
+      "product_chain_zh": "为integer memory loader/forward提供应跑的原正常回归。",
+      "limitations": [
+        "只读，未测试哈希算法强度或运行数值测试。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/reachable_state_r16_20261101/numerics/q24_tests.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/learned_native_r19_20261102/learned_owner.rs",
+      "bytes": 15849,
+      "sha256": "2f4bfd6f459551d35dffbf5ff79dab5860ccbaaa132fdcd5329730cc8d6a9eb4",
+      "git_blob": "d2b4840ad2de37bdf4d50af7d836ce2f6125489d",
+      "lines": 457,
+      "characters": 15849,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r044",
+        "b36v2r045",
+        "b36v2r046",
+        "b36v2r047"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          300
+        ],
+        [
+          301,
+          445
+        ],
+        [
+          446,
+          457
+        ]
+      ],
+      "semantic_summary_zh": "真实 learned Model owner：160 belief+43决策浮点状态及模型identity持久化，明确 model/physical 两时钟与相位；opened 只forecast一次，稳定opid的 ACT/RECEIVED/观测应用/提交 ACK 分边界。",
+      "key_ranges": [
+        {
+          "lines": [
+            40,
+            228
+          ],
+          "meaning": "完整恢复身份/phase/clock/belief准入"
+        },
+        {
+          "lines": [
+            259,
+            290
+          ],
+          "meaning": "ACT完成与实际观测时刻/费用合同"
+        },
+        {
+          "lines": [
+            299,
+            457
+          ],
+          "meaning": "lease/check、模型forward、durable inbox、apply read、submit与逐stage原子存储"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "R18 mailbox::rpc只是传输；兼容 ACT 的真实provider producer 尚未在本文件中证明。没有训练optimizer/权重更新或全局NDU。"
+      ],
+      "product_chain_zh": "实际weights loader→forward→控制请求→数值belief checkpoint与冷加载源码。",
+      "limitations": [
+        "未调用RPC、fault marker或执行模型；保留generation和未决边界。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/learned_native_r19_20261102/learned_owner.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/learned_native_r19_20261102/main.rs",
+      "bytes": 2497,
+      "sha256": "3399259b3b5c0e7db3ad32555bef4fc64286de2d2e5d41e30bfc5eff14f3120a",
+      "git_blob": "0fd880b8e0f5e6f1a891c5131e32a77643a0d129",
+      "lines": 74,
+      "characters": 2497,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r048"
+      ],
+      "read_ranges": [
+        [
+          1,
+          74
+        ]
+      ],
+      "semantic_summary_zh": "读取实际model与WORLD/QUERY tape，运行 initial/write/advance/choose/apply_read/answer，输出belief、FP32head与decision诊断的forward parity入口。",
+      "key_ranges": [
+        {
+          "lines": [
+            16,
+            44
+          ],
+          "meaning": "模型装载与真实数值路径"
+        },
+        {
+          "lines": [
+            45,
+            74
+          ],
+          "meaning": "独立create_new输出与受控Result退出"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "F36-02：split_whitespace后先 p[0]，空白记录不走正常Result；最小 ensure非空后再索引。不静默跳过，不改变合法tape，空文件不同于空记录。"
+      ],
+      "product_chain_zh": "真实冻结head forward入口，不做weights fitting。",
+      "limitations": [
+        "source-only未运行；失败时输出可能已创建，不能当无副作用重试。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/learned_native_r19_20261102/main.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/learned_native_r19_20261102/model.rs",
+      "bytes": 11213,
+      "sha256": "97bff04dbc75f322b2cbb27dc10b8cbd5f85cb1e6297e6c112c199ff9a8976d1",
+      "git_blob": "f1391e85b38449b2214b6d9968966d2b271539a8",
+      "lines": 312,
+      "characters": 11213,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r049",
+        "b36v2r050",
+        "b36v2r051"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          300
+        ],
+        [
+          301,
+          312
+        ]
+      ],
+      "semantic_summary_zh": "LEARNED2 完整 Q/phase/encoded/emission/channel 与 H0W1280/H0B32/H2W128/H2B4 原FP32权重加载；真实40→32 tanh→4 logits/softmax，四观测期望正确率减费用的选择。",
+      "key_ranges": [
+        {
+          "lines": [
+            65,
+            179
+          ],
+          "meaning": "full数值参数、folded symbol softmax一致和identity"
+        },
+        {
+          "lines": [
+            180,
+            231
+          ],
+          "meaning": "真实初态/写入/传播/观测posterior"
+        },
+        {
+          "lines": [
+            232,
+            312
+          ],
+          "meaning": "矩阵forward与read-value、原head/action gap"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "确有训练权重消费者，但注释actual fitted不是本轮训练证据；四符号/四地址，不是任意文字声音图视频encoder。期望read-value不同于递归全局NDU。"
+      ],
+      "product_chain_zh": "实际numeric weights→forward→action；header checkpoint声明另以模型bytes绑定，不等同训练provenance独立证书。",
+      "limitations": [
+        "未推理/训练/改threshold；参数范围与backend按原实现。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/learned_native_r19_20261102/model.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/learned_native_r19_20261102/owner_main.rs",
+      "bytes": 948,
+      "sha256": "67e4079833fdaa220228740eab05de895f0703da5b46084c713e67f2b3a4f492",
+      "git_blob": "eacaf08afe990557facd0e0d4c208fc90d2ef699",
+      "lines": 38,
+      "characters": 948,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r052"
+      ],
+      "read_ranges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "semantic_summary_zh": "实际 Rust executable 将 learned_owner/model/numeric 和 R18 mailbox传输编译成同一入口，解析固定8参数交owner。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            14
+          ],
+          "meaning": "明确模块文件链接"
+        },
+        {
+          "lines": [
+            18,
+            38
+          ],
+          "meaning": "固定owner调用及错误exit"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "No Python callback只适用于这个head/owner executable，不能证明整个物理世界producer也无Python；R18 provider模块引用主要为rpc。"
+      ],
+      "product_chain_zh": "真实权重forward owner入口和依赖证据。",
+      "limitations": [
+        "source-only，未native执行或错误复现。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/learned_native_r19_20261102/owner_main.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_numeric_r19_20261102/main.rs",
+      "bytes": 2116,
+      "sha256": "188307802ae1a54d8bdc6c3436a477764736add34bed101aec08954ffd504365",
+      "git_blob": "7fcffad05914a29bd9a5d1096c046424abdfc4b1",
+      "lines": 72,
+      "characters": 2116,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r053"
+      ],
+      "read_ranges": [
+        [
+          1,
+          72
+        ]
+      ],
+      "semantic_summary_zh": "显式 operator/owner 两入口：实际40状态full/killed propagation输出P、hit/count和工程误差诊断；owner独立调用，原参数数目严格。",
+      "key_ranges": [
+        {
+          "lines": [
+            14,
+            51
+          ],
+          "meaning": "full与killed finite算子具体调用"
+        },
+        {
+          "lines": [
+            53,
+            72
+          ],
+          "meaning": "owner为显式opt-in及错误exit"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "不是矩阵计算通过证据；operator输出数值bound依赖numeric源条件，不能提升为精确real interval。"
+      ],
+      "product_chain_zh": "数值物理模型consumer入口与owner链接。",
+      "limitations": [
+        "未运行native或新operator结果。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_numeric_r19_20261102/main.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_numeric_r19_20261102/numeric.rs",
+      "bytes": 14437,
+      "sha256": "cf5b704d7f5f9bc3ba49193ecf6ae13abbf0e835e2bacd421f903815197dcf49",
+      "git_blob": "8001d0808a896c681a3f40dc59114f8e5c6fffd5",
+      "lines": 473,
+      "characters": 14437,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r054",
+        "b36v2r055",
+        "b36v2r056",
+        "b36v2r103"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          300
+        ],
+        [
+          301,
+          450
+        ],
+        [
+          451,
+          473
+        ]
+      ],
+      "semantic_summary_zh": "40 状态 full/killed CTMC 的 FP64 数值内核、8 组 anchored 投影，以及至多 3 个时隙的 answer/wait/read/refresh 递归 Bellman 值。递归目标是正确概率减读取、刷新和时间费用，未采用非线性递归 NDU。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            300
+          ],
+          "meaning": "模型准入、有限 CTMC 传播、条件数值误差与 anchored 投影。"
+        },
+        {
+          "lines": [
+            301,
+            473
+          ],
+          "meaning": "有限时隙行动值递归；观测分支按质量加权下一层最优值再扣费用。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "工程 FP64 界依赖原输入域与支持条件；没有 machine-interval 全域证明、学习权重更新或全模态 encoder。"
+      ],
+      "product_chain_zh": "数值模型→合法观测核→有限动作选择，是普通概率控制链，不足以证明全局多模态 NDU 训练接通。",
+      "limitations": [
+        "只静态全文阅读。原阈值、预算和支持条件保持；未执行科学或复现误差。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_numeric_r19_20261102/numeric.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_numeric_r19_20261102/owner.rs",
+      "bytes": 16287,
+      "sha256": "2425a02ad0ec8d10ab06415a1386c06876f88c46e43baa8fe45f4c8d8bad5044",
+      "git_blob": "5a7a5f512057617a279df3e6cffacc8947650ef3",
+      "lines": 469,
+      "characters": 16287,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r104",
+        "b36v2r059",
+        "b36v2r060",
+        "b36v2r061"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          300
+        ],
+        [
+          301,
+          450
+        ],
+        [
+          451,
+          469
+        ]
+      ],
+      "semantic_summary_zh": "原生 owner 持有四地址 40 状态信念、时钟、anchored/full 表示、持久阶段与动作票据；从实际 Model 读取数值模型，经过有限 Bellman 选动作并等待 ACT/SUBMIT 原协议回执。",
+      "key_ranges": [
+        {
+          "lines": [
+            75,
+            237
+          ],
+          "meaning": "sealed checkpoint 恢复、上下文/有限域检查、anchor materialize 与时间/写入演化。"
+        },
+        {
+          "lines": [
+            242,
+            469
+          ],
+          "meaning": "generation LEASE/CHECK、open→choose→prepared→elapsed→received→submit，稳定 opid、atomic 阶段落盘与 ACK。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "只证明该研究协议的数值过滤和控制消费者，未见多模态 encoder、可训练神经权重或递归 NDU 接口。ACT 数据生产者兼容性须单独核；通用 rpc 不能替代生产者。"
+      ],
+      "product_chain_zh": "Model→belief→numeric::values→ACT→posterior→checkpoint→恢复的具体闭环；uncertified gap 原样拒绝，没有用 fallback 声明伪造已执行参考。",
+      "limitations": [
+        "所有研究 fault 注入钩子仅静态读到，未执行。原 owner/generation/1e-7 间隙条件保持。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_numeric_r19_20261102/owner.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_task_bridge_20261031/config.rs",
+      "bytes": 3003,
+      "sha256": "9862927b4b776757fa5ee2c03d20240aae85e811542a5cc3002ac5ee0e64715b",
+      "git_blob": "31ad04ff608748105001b5a796199914f4b81b5e",
+      "lines": 77,
+      "characters": 3003,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r062"
+      ],
+      "read_ranges": [
+        [
+          1,
+          77
+        ]
+      ],
+      "semantic_summary_zh": "构造实际 SparseConfig 与 NeuronRuntimeConfigV1；输入宽 width+8，状态宽 5，并绑定 checkpoint、归一化、源及部署身份。校准明确未建立且误差上界最坏，资源字段是配置额度。",
+      "key_ranges": [
+        {
+          "lines": [
+            10,
+            47
+          ],
+          "meaning": "部署、模型、Q24 输入/权重与原 runtime 配置。"
+        },
+        {
+          "lines": [
+            50,
+            74
+          ],
+          "meaning": "研究校准最坏值、序列上限与资源 envelope。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "配置中的 p95/p99、allocation/checkpoint 数字不构成测量回执；未单独建立生产准入。"
+      ],
+      "product_chain_zh": "桥接真实 NeuronRuntime 的配置层，不等于全模态训练或生产激活。",
+      "limitations": [
+        "仅静态全文，未建立实际 latency/RSS 结论。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_task_bridge_20261031/config.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_task_bridge_20261031/contract.rs",
+      "bytes": 3004,
+      "sha256": "853cd051ca1fabea173811e135d60bf047d2bcd7b4dfceb64b650f2273a6dc58",
+      "git_blob": "385f149ae44e85f05dda6c0e19f38bfb3765ced5",
+      "lines": 90,
+      "characters": 3004,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r063"
+      ],
+      "read_ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "semantic_summary_zh": "research-only JSONL 请求契约将 features、可行动作 prior 与 mask 打包为有限域 Q24；检查序列/维度/STOP 和非空身份，再生成证据绑定。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            33
+          ],
+          "meaning": "有限 Q24 envelope 与部署标记。"
+        },
+        {
+          "lines": [
+            35,
+            90
+          ],
+          "meaning": "deny_unknown_fields 的 Request、packed 与序列/维度/可行 mask。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "cell_snapshot/public_state 仅是外部物理证据身份，不在此执行物理；请求类型不自动提供 encoder。"
+      ],
+      "product_chain_zh": "有限 numeric features→Q24→模型端口；外部状态与模型摘要保留原合同。",
+      "limitations": [
+        "未运行输入探测或回归。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_task_bridge_20261031/contract.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_task_bridge_20261031/main.rs",
+      "bytes": 2124,
+      "sha256": "7b8de5873a2afc9c5929c8f79187b041e14bb5c2930406a800445db00e68270e",
+      "git_blob": "c298f351bbf539b70a47ccb1ddd77cd9b246a9a2",
+      "lines": 71,
+      "characters": 2124,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r064"
+      ],
+      "read_ranges": [
+        [
+          1,
+          71
+        ]
+      ],
+      "semantic_summary_zh": "CLI 从真实 MODEL 文件打开 Owner，用有界 1 MiB JSONL 请求逐条 tick，输出 ok/receipt 或原错误并刷新；仅注册本目录测试模块。",
+      "key_ranges": [
+        {
+          "lines": [
+            17,
+            30
+          ],
+          "meaning": "实际模型字节与 owner/run/objective/恢复锚参数输入。"
+        },
+        {
+          "lines": [
+            35,
+            62
+          ],
+          "meaning": "行界限、deserialize→owner.tick、逐条响应。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "CLI 整文件 read 在 model::load 的大小检查之前；此处只记录实际入口顺序，不作资源或攻击复现。"
+      ],
+      "product_chain_zh": "真实 checkpoint 字节→Owner→request tick 入口；不是纯类型示例，但本审计没有运行它。",
+      "limitations": [
+        "未运行项目/测试；依赖的实际构建门由 ROOT 后续绑定。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_task_bridge_20261031/main.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_task_bridge_20261031/model.rs",
+      "bytes": 6204,
+      "sha256": "6ae14ad694579d32e4fb40a4199f18ba564db92a4c031c3907986a907287c24f",
+      "git_blob": "274a689584ab4fc23dca40c49ff1b407872a649b",
+      "lines": 161,
+      "characters": 6204,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r065",
+        "b36v2r066"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          161
+        ]
+      ],
+      "semantic_summary_zh": "加载并验证 JSON norm 与 w,b,v,c 数值权重；按 Q24 features 反量化、归一化/clamp、tanh 隐层及非负 residual 修正产生 4 action scores，转为 5 维 Q24 drive，真实实现 NeuronModelPort。",
+      "key_ranges": [
+        {
+          "lines": [
+            27,
+            94
+          ],
+          "meaning": "有限权重、形状/尺度准入及实际推理。"
+        },
+        {
+          "lines": [
+            97,
+            161
+          ],
+          "meaning": "模型端口身份核、runtime receipt、序列化大小限制与真实 checkpoint load。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "STOP score 固定 0、非 STOP prior+非负残差是特定模型合同；无 backward/optimizer 或全局递归 NDU。resident_bytes 是 checkpoint 序列化字节，transient 是数组估计，非 RSS/峰值测量。"
+      ],
+      "product_chain_zh": "此文件证实有真实数值权重消费者与 forward；不足以代表所有模态 encoder 或训练消费者已接通。",
+      "limitations": [
+        "只静态全文；model 输出/score envelope 与所有原限制保持。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_task_bridge_20261031/model.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_task_bridge_20261031/owner.rs",
+      "bytes": 7980,
+      "sha256": "af2833ff4beb1fb23e1c7c1b2950608ce924365533c268d866feabcd1ec22ce1",
+      "git_blob": "da31232e92930e5fda67c381d378904b0d7e7972",
+      "lines": 210,
+      "characters": 7980,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r067",
+        "b36v2r068"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          210
+        ]
+      ],
+      "semantic_summary_zh": "真实 NeuronRuntime<FileAnchorWitnessStore> 消费 FrozenModel，并以独立 witness 和外部确认的 sequence/checkpoint frontier 冷恢复；tick 把有限请求映射为 NeuronTickInputV1 后提交原 runtime。",
+      "key_ranges": [
+        {
+          "lines": [
+            72,
+            144
+          ],
+          "meaning": "真实权重 load、scope、独立 witness、bootstrap/recover 与 committed suffix 对账。"
+        },
+        {
+          "lines": [
+            147,
+            208
+          ],
+          "meaning": "序列/权重身份、模型 forward、durable tick、可行动作核及明确研究 receipt。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "ndu_snapshot_digest 在此来自请求证据序列化，不是 NDU 求解器。receipt 明确 native_physics_executed=false、production_activation=false、DENY_ALL；外部状态哈希不能替代物理执行。"
+      ],
+      "product_chain_zh": "checkpoint 权重→FrozenModel::execute→NeuronRuntime::tick→witness/journal→冷恢复有具体代码；多模态物理、训练更新和全局 NDU 均须另外接线。",
+      "limitations": [
+        "只静态阅读；durable commit 后 action 检查错误不能冒称整个 tick 无副作用；保留原语义和权限。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_task_bridge_20261031/owner.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_task_bridge_20261031/tests.rs",
+      "bytes": 8386,
+      "sha256": "831cf3f8aefd18980c8b2df8e44aa9e40947982e124f63f8d80920da735d8135",
+      "git_blob": "ef6c7040c4fa14a9211b8e060666df31d0ea4b81",
+      "lines": 237,
+      "characters": 8386,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r069",
+        "b36v2r070"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          237
+        ]
+      ],
+      "semantic_summary_zh": "10 项既有单元测试用小型非零 MLP fixture 核独立 forward 公式、mask 选择、anchor 恢复、序列/权重/数值拒绝的 durable 字节保持、witness 与并发 owner、稳定 STOP tie 及 score envelope。",
+      "key_ranges": [
+        {
+          "lines": [
+            73,
+            150
+          ],
+          "meaning": "forward 独立公式及正常重开/前驱一致性。"
+        },
+        {
+          "lines": [
+            152,
+            237
+          ],
+          "meaning": "独立 witness/模型不可变/所有权、shape、mask 和 envelope 回归。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "测试源存在不表示本批执行通过；fixture 的 2 输入/2 隐层模型不等于真实多模态数据或训练，重开在同测试进程。"
+      ],
+      "product_chain_zh": "有对具体 numeric forward→runtime→durable 读回的回归入口，研究范围标记明确。",
+      "limitations": [
+        "仅静态读原测试；未运行回归、故障复现或输入尝试。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_task_bridge_20261031/tests.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/production_bridge_r18_20261101/bridge.rs",
+      "bytes": 6225,
+      "sha256": "5370a89111bf684907c0a0efc0b80586a5275181b9752933393aa72ec75abfe3",
+      "git_blob": "aa712ca095ab095da59b80fefe2a0d6d6411b12d",
+      "lines": 176,
+      "characters": 6225,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r071",
+        "b36v2r072"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          176
+        ]
+      ],
+      "semantic_summary_zh": "实验 host adapter 将有限 EFFECT provider receipt 编入原 SparseJournal，再以独立 FileAnchorWitnessStore 确认 frontier；保留 generation/sequence/前驱绑定和 DENY_ALL、requires_calibration。",
+      "key_ranges": [
+        {
+          "lines": [
+            35,
+            84
+          ],
+          "meaning": "有界 receipt 读取、上下文和声明动作域。"
+        },
+        {
+          "lines": [
+            85,
+            168
+          ],
+          "meaning": "原 journal commit、独立 witness CAS 与 ack；after_append 仅故障测试边界。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "目录 enrollment 与 provider authentication 明确属于 host；receipt 绑定不等于远端认证，ndu_digest=objective 不代表实际 NDU 值。没有 encoder、数值训练或权重 forward。"
+      ],
+      "product_chain_zh": "说明原持久机制可承接研究 receipt，但不是把研究模型整体部署到生产。",
+      "limitations": [
+        "只静态审阅，不运行 fault 阶段，不研究密码保护或攻击。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/production_bridge_r18_20261101/bridge.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/full_parameters_r22_20261102/dual.rs",
+      "bytes": 2650,
+      "sha256": "ad539c48ef21931a5d055be6860c6ae5d9fbab625d8639f6c5e2b9372c7b7a7f",
+      "git_blob": "a80b08942e56d216b4105de47d4fbff3f7b1aca1",
+      "lines": 117,
+      "characters": 2650,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r073"
+      ],
+      "read_ranges": [
+        [
+          1,
+          117
+        ]
+      ],
+      "semantic_summary_zh": "固定 9 维一阶 forward-mode Dual，提供算术、exp/expm1/sqrt/ln 的值与逐坐标导数传播。",
+      "key_ranges": [
+        {
+          "lines": [
+            8,
+            49
+          ],
+          "meaning": "9 坐标导数向量与初等函数。"
+        },
+        {
+          "lines": [
+            51,
+            117
+          ],
+          "meaning": "加减乘除和 scalar 操作符导数。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "这是有明确有限域调用方的普通 FP64 自动微分辅助，未自带奇点/溢出域证明或高阶/反向训练。"
+      ],
+      "product_chain_zh": "可支撑该固定物理参数模型的导数，不能替代全模态网络 backward 或 HIA 后端证明。",
+      "limitations": [
+        "未执行导数数值测试；仅静态全文。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/full_parameters_r22_20261102/dual.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/full_parameters_r22_20261102/financial.rs",
+      "bytes": 7578,
+      "sha256": "1ba3e1b366930852d06f51f7eb024af67f9b67c57f224270f1800c1ff457e8a4",
+      "git_blob": "6944d0cd68001f5ef942e1962ebcd8a471925636",
+      "lines": 221,
+      "characters": 7578,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r074",
+        "b36v2r075"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          221
+        ]
+      ],
+      "semantic_summary_zh": "九个物理参数的有限箱内模型：固定 GL16 积分与有限 normal-tail 积分构造静态 boundary、piecewise reset 插值、40 状态 generator、read/refresh 观测核和 prior，并携带 9 坐标 forward 导数。",
+      "key_ranges": [
+        {
+          "lines": [
+            7,
+            139
+          ],
+          "meaning": "参数箱、固定积分、boundary 条件及 reset 非节点准入。"
+        },
+        {
+          "lines": [
+            141,
+            220
+          ],
+          "meaning": "40×40 CTMC、固定发射核、prior 与全部有限值/梯度检查。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "源首行明确不是连续 neural free-boundary 或完整金融价值模型；导数是声明离散积分/分段 map 的导数。alpha 是此物理模型参数，不能等同本项目 NDU 风险参数。"
+      ],
+      "product_chain_zh": "提供可消费的数值模型和敏感度；未出现 encoder、全局 portfolio 最优控制或训练权重更新。",
+      "limitations": [
+        "仅静态，未把任意金融背景或有限箱结论推广成 Merton 问题已解。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/full_parameters_r22_20261102/financial.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/full_parameters_r22_20261102/main.rs",
+      "bytes": 2448,
+      "sha256": "43e518296f8e20f7e8b74b63345c1b1250a222f5df41f7111d8d9aa9da88cb74",
+      "git_blob": "c4eead5326ca3f1df79c9d68806e0d1bbcc28f0b",
+      "lines": 77,
+      "characters": 2448,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r076"
+      ],
+      "read_ranges": [
+        [
+          1,
+          77
+        ]
+      ],
+      "semantic_summary_zh": "有界批进程入口接受 1..128 行九参数，先完整构建模型后输出 2001 个 model words 及 coordinate-major 的 9×2001 Jacobian；--values 仅省输出导数。",
+      "key_ranges": [
+        {
+          "lines": [
+            8,
+            34
+          ],
+          "meaning": "1 MiB 输入、菜单及全部模型准入。"
+        },
+        {
+          "lines": [
+            35,
+            68
+          ],
+          "meaning": "boundary/Q/read/refresh/prior 的数值和逐坐标 Jacobian 序列化。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "输出导数形状与另一 value-channel 程序不同，消费者不可混淆；有界 batch 不是执行证据。"
+      ],
+      "product_chain_zh": "作为固定物理参数 model exporter，而非神经 checkpoint optimizer。",
+      "limitations": [
+        "只静态全文；没有执行 batch 或数值比较。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/full_parameters_r22_20261102/main.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_value_channels_r22_20261102/channels.rs",
+      "bytes": 7820,
+      "sha256": "cb36d1c4535c88bbf429db8e85c0527ee78e009543257b6a999d2b331faec517",
+      "git_blob": "27a201185d416642d525d3ded6b8c2bc883d482e",
+      "lines": 228,
+      "characters": 7820,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r077",
+        "b36v2r078"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          228
+        ]
+      ],
+      "semantic_summary_zh": "有限 continuation-only 物理参数箱与 log-distance 域内，借固定 GL16、Linux libm erfc 和 10 坐标 Dual 计算 boundary、equity、两 first-hit 通道、debt 五输出。",
+      "key_ranges": [
+        {
+          "lines": [
+            6,
+            150
+          ],
+          "meaning": "明确 CDF 有限域和 scalar FFI、积分表达与连续数值函数。"
+        },
+        {
+          "lines": [
+            151,
+            228
+          ],
+          "meaning": "九物理坐标+距离准入、boundary 合法性、五输出及所有导数有限性。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "不是任意状态域自由边界、神经训练或全局 NDU；CDF 导数用解析密度，值为 libm近似，不能据源码声称严格区间误差证书。"
+      ],
+      "product_chain_zh": "真实 fixed-parameter value/sensitivity exporter，有可审数值实现；尚无多模态 head 或 inference allocator 接线证据。",
+      "limitations": [
+        "只静态全文，无金融建议或实际数值执行。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_value_channels_r22_20261102/channels.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_value_channels_r22_20261102/dual.rs",
+      "bytes": 2535,
+      "sha256": "c7cbeeda8a05f4fe5245ae186554abecbb77fefcc008170d1edb9d4f17058b28",
+      "git_blob": "0d1c648ad176a82a524f88f62974f2b10d799290",
+      "lines": 111,
+      "characters": 2535,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r079"
+      ],
+      "read_ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "semantic_summary_zh": "固定 10 维 forward-mode Dual，包括九个物理参数与 log-distance，按算术、exp/expm1/sqrt 的链式法则传播。",
+      "key_ranges": [
+        {
+          "lines": [
+            8,
+            111
+          ],
+          "meaning": "10 维值/导数、初等函数与 scalar 操作符。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "有限 FP64 kernel，不是任意形状自动微分或训练伴随；输入域由 channels 负责。"
+      ],
+      "product_chain_zh": "仅该五通道数值 exporter 的导数支撑。",
+      "limitations": [
+        "静态全文，未执行比较。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_value_channels_r22_20261102/dual.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_value_channels_r22_20261102/main.rs",
+      "bytes": 2338,
+      "sha256": "8f2d3a9fde30b2d92dd6b9bd71c74fa8f97cb88774b84702ac1c89d2ea17a41b",
+      "git_blob": "7ecf22a00a024047c66f1357c8dd4d00a8c5d917",
+      "lines": 73,
+      "characters": 2338,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r080"
+      ],
+      "read_ranges": [
+        [
+          1,
+          73
+        ]
+      ],
+      "semantic_summary_zh": "1 MiB/128 行有限批入口，解析十坐标后调用 channels::evaluate；输出五值及 output-major 5×10 Jacobian，或 --values。",
+      "key_ranges": [
+        {
+          "lines": [
+            8,
+            34
+          ],
+          "meaning": "模式、输入 arity/容量与非空批。"
+        },
+        {
+          "lines": [
+            35,
+            64
+          ],
+          "meaning": "值与每输出导数向量的 JSONL layout。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "不能将此 layout 与 full_parameters 的 coordinate-major 9×2001 混用；名称 value/risk 不能证明 NDU aggregation。"
+      ],
+      "product_chain_zh": "可供固定消费者读取的明确接口，无 encoder/training consumer 调用证据。",
+      "limitations": [
+        "未执行。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_value_channels_r22_20261102/main.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_owner_r18_20261101/common.rs",
+      "bytes": 4158,
+      "sha256": "6586bfd61d2d343b24f4778f40714ab8d6de3abc11d24eb5806e53daa193644f",
+      "git_blob": "714653c8ec601af313ea10a694542e885fb8027c",
+      "lines": 139,
+      "characters": 4158,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r081"
+      ],
+      "read_ranges": [
+        [
+          1,
+          139
+        ]
+      ],
+      "semantic_summary_zh": "本地有界测试协议的文件 read、同步临时文件替换、锁、数据完整性封装和最大 256 帧 Job loader；Frame 携带预先给定的 event、token、费用及 after_state。",
+      "key_ranges": [
+        {
+          "lines": [
+            27,
+            80
+          ],
+          "meaning": "有限读/写、文件同步替换、local lock 与显式 fault 钩子。"
+        },
+        {
+          "lines": [
+            83,
+            139
+          ],
+          "meaning": "固定任务帧结构、顺序/容量准入与预给状态。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "Job 是预声明帧协议，不能把 replay 的 after_state 当新 encoder/环境物理生成。文件完整性只按原普通合同使用，未开展密码学分析。"
+      ],
+      "product_chain_zh": "为 R18 owner/provider 本地测试提供数据与持久化，不是训练 checkpoint 权重。",
+      "limitations": [
+        "只静态，无 fault 执行/文件扰动/项目测试。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_owner_r18_20261101/common.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_owner_r18_20261101/main.rs",
+      "bytes": 1040,
+      "sha256": "4cc527ff4424729b942d958aba7d36bd19c2a3b78a93af16e6eb28df085f2628",
+      "git_blob": "9b0accd17c7e9852c3481b983e8ee6483c519a09",
+      "lines": 44,
+      "characters": 1040,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r082"
+      ],
+      "read_ranges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "semantic_summary_zh": "opt-in 本地 recovery qualification CLI，读取固定 Job 后选择 owner 或 provider 角色。源明确不是 neural kernel。",
+      "key_ranges": [
+        {
+          "lines": [
+            20,
+            44
+          ],
+          "meaning": "固定六参数入口与两角色分派。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "拥有 native owner 名称不代表它执行神经权重或 CTMC 数值。"
+      ],
+      "product_chain_zh": "此入口只是持久化协议资格实验的分派。",
+      "limitations": [
+        "静态全文；无角色进程启动。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_owner_r18_20261101/main.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_owner_r18_20261101/owner.rs",
+      "bytes": 6760,
+      "sha256": "27c9e87caed22278239ac7ff96be6d243961ac3006e0bf067b4d0051a167a4b2",
+      "git_blob": "f6b5dcc2a07002b0fd2f6fb617dbee9472fbbfc4",
+      "lines": 201,
+      "characters": 6760,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r083",
+        "b36v2r084"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          201
+        ]
+      ],
+      "semantic_summary_zh": "R18 owner 持久化 opaque numerical-state string、generation、cursor、clock、fee 和 receipt inbox；每帧核前状态身份后调用有限 provider，再直接把预给 frame.after_state 写入。",
+      "key_ranges": [
+        {
+          "lines": [
+            18,
+            111
+          ],
+          "meaning": "owner checkpoint 与独立 receipt map 恢复/落盘。"
+        },
+        {
+          "lines": [
+            114,
+            201
+          ],
+          "meaning": "LEASE/CHECK、CALL/EFFECT、checked clock/fee、预给状态 replay 与边界钩子。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "明确是 Python receipt 的 durable replay；frame.after_state 不是此 Rust owner 新算出的 encoder/数值 forward。其成功不能代替 R19 模型执行或多模态生成。"
+      ],
+      "product_chain_zh": "证明资格/恢复协议与模型数值执行是两层；不会把 opaque state checkpoint 当数值权重 loader。",
+      "limitations": [
+        "保留原资格/代际/未决边界；仅读源码，不执行恢复或故障试验。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_owner_r18_20261101/owner.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/native_owner_r18_20261101/provider.rs",
+      "bytes": 10586,
+      "sha256": "d468e7572cca97e92a9736124cf228fc3d162b5f61dafce308909f9ea9770792",
+      "git_blob": "72be7a58c71a96e031fe403b9e6cc352f2016d61",
+      "lines": 298,
+      "characters": 10586,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r085",
+        "b36v2r086"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          298
+        ]
+      ],
+      "semantic_summary_zh": "R18 本地 provider 以 generation、固定 Job 的 opid/action/token/fee、durable effect 和 exact reply map 实现有限 LEASE/CHECK/CALL 协议；候选 clone 出错则恢复原 provider，再统一 durable commit response。",
+      "key_ranges": [
+        {
+          "lines": [
+            31,
+            174
+          ],
+          "meaning": "恢复计费一致性、固定 frame 动作查找与效果去重。"
+        },
+        {
+          "lines": [
+            190,
+            260
+          ],
+          "meaning": "candidate clone、业务 Err 回退、状态和回复同一持久边界。"
+        },
+        {
+          "lines": [
+            265,
+            298
+          ],
+          "meaning": "普通有界 mailbox rpc 传输。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "rpc 被其他研究 owner 复用仅证明传输层复用；此 serve 只实现 LEASE/CHECK/CALL，不能据此认定支持 R19 的 OPEN/ACT/SUBMIT 动态物理协议。Job token 为预给值。"
+      ],
+      "product_chain_zh": "明确区分真实持久化协议与真实数值/物理 producer，避免把 replay provider 算作 encoder 或环境生成。",
+      "limitations": [
+        "静态全文；未运行 provider、故障注入、网络/文件复现。未将 candidate 内部暂态修改错计为已提交原状态。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/native_owner_r18_20261101/provider.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/task_native_loop_20261031/native/main.rs",
+      "bytes": 3968,
+      "sha256": "6dcc06764326955531eec5d9c2f004f5a52bb85a08c0f094a8927d50d4d4d603",
+      "git_blob": "2b0fac4f33100569b956ed32c637b3ec3a6e8854",
+      "lines": 115,
+      "characters": 3968,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r087"
+      ],
+      "read_ranges": [
+        [
+          1,
+          115
+        ]
+      ],
+      "semantic_summary_zh": "Linux finite-kernel CLI 将 round9 cell/content/native 模块与本目录 owner/policy/port/store/task 接起；从 public、content-model、policy 实际文件打开 owner，最多 32 步到 terminal，并输出原研究 receipt。",
+      "key_ranges": [
+        {
+          "lines": [
+            1,
+            12
+          ],
+          "meaning": "具体 #[path] 模块复用，后继范围需要读实际 round9 内容 producer。"
+        },
+        {
+          "lines": [
+            23,
+            99
+          ],
+          "meaning": "family/controller、真实 artifact load、step 循环及显式 recovery/cost scope。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "production_activation=false、DENY_ALL、finite_kernel=true；external_ack_verified 依实际可选 ack，不可以默认说已外部确认。时间字段包含/不包含关系已明确，不能相加重复算。"
+      ],
+      "product_chain_zh": "该目录是真实有限闭环入口，但不等于生产启用或完整全模态 NDU。",
+      "limitations": [
+        "静态全文，无进程/模型启动；后续原 round9 模块已排入 B37 而非假定已审。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/task_native_loop_20261031/native/main.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/task_native_loop_20261031/native/native_tests.rs",
+      "bytes": 9054,
+      "sha256": "d2639dbd1c5fe269a1c25cd4d6f18086e6326163a328686e5c70ac8a026d5a4d",
+      "git_blob": "df6e748659f6518233076189765aab2f26001bbd",
+      "lines": 276,
+      "characters": 9054,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r088",
+        "b36v2r089"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          276
+        ]
+      ],
+      "semantic_summary_zh": "七项既有单元回归覆盖正常 READ→FIRE posterior、付费失败读取不虚构完成、state replay 检查、控制器动作差异、public 契约，以及 genesis/真实 native tick 的同进程 drop→reopen。",
+      "key_ranges": [
+        {
+          "lines": [
+            32,
+            125
+          ],
+          "meaning": "task 状态与动作/输入合同回归。"
+        },
+        {
+          "lines": [
+            127,
+            276
+          ],
+          "meaning": "67→24→4 全零 policy fixture、round9 固定 content fixture、owner reopen 与未知 journal 保留。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "重开测试使用全零 policy，正常 tick 为 STOP；不是新训练权重、跨 OS 进程恢复实测或多模态质量证据。"
+      ],
+      "product_chain_zh": "给具体 owner/task API 提供窄回归入口，无法取代实际 encoder→NDU 联调。",
+      "limitations": [
+        "只静态读原回归，无项目/故障执行。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/task_native_loop_20261031/native/native_tests.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/task_native_loop_20261031/native/owner.rs",
+      "bytes": 16335,
+      "sha256": "5a0ba6c70ffd69790a77d95cfdff64b42e63f81914351a00c469d0c9b377f8a1",
+      "git_blob": "6c05666084d2e6b3111b3386a5296203457df72d",
+      "lines": 416,
+      "characters": 16335,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r090",
+        "b36v2r091",
+        "b36v2r092"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          300
+        ],
+        [
+          301,
+          416
+        ]
+      ],
+      "semantic_summary_zh": "实际加载 public/policy/content artifacts、恢复 cell/task/content/native 四种边界，调用 DecisionPort 经原 NeuronRuntime 提交选定 action；READ 才执行 content.read，再将 posterior/cell/content receipt 与 native checkpoint 持久化为 Pair。",
+      "key_ranges": [
+        {
+          "lines": [
+            87,
+            262
+          ],
+          "meaning": "真实 bytes/参数读取、可选 external ack、task replay 与 cell/content/frontier 检查，拒绝 incomplete/unknown journal。"
+        },
+        {
+          "lines": [
+            265,
+            338
+          ],
+          "meaning": "公共特征、原始 FP64 critic 与 Q24 transport 区分，先 poison 后原 runtime tick。"
+        },
+        {
+          "lines": [
+            339,
+            415
+          ],
+          "meaning": "action→candidate cell→实际 content.read→task.apply→原子 snapshot→确认后解除 poison。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "ndu_snapshot_digest 绑定 before state JSON，不计算递归 NDU。恢复范围明确为已确认同步动作边界，未知/incomplete 不会自动重放；无训练更新。"
+      ],
+      "product_chain_zh": "真实 frozen policy forward、效果、状态 checkpoint/加载消费者存在；多模态数据 encoder 与全局 NDU 仍未由该链证明。",
+      "limitations": [
+        "candidate 的局部修改在失败时不覆盖 self.pair，runtime 已提交后仍保持 poison/拒绝恢复边界；未将它误写为整条无副作用事务。未执行。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/task_native_loop_20261031/native/owner.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/task_native_loop_20261031/native/policy.rs",
+      "bytes": 6224,
+      "sha256": "d5ff342b87db7d1aedb1f3d87f67a3ef900785fd65ea31f468ff28b1ff883874",
+      "git_blob": "26e59b74166f031c03cb7a90ece0c02aeb2be943",
+      "lines": 216,
+      "characters": 6224,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r093",
+        "b36v2r094"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          216
+        ]
+      ],
+      "semantic_summary_zh": "Frozen absolute-Q policy 的严格字段/形状合同：62 公共数值特征+5 cell 特征，实际 67→24 tanh→4 FP64 预测；Value 选合法最大 Q，Fixed/DirectFixed 使用固定 posterior boundary。",
+      "key_ranges": [
+        {
+          "lines": [
+            52,
+            134
+          ],
+          "meaning": "family/controller/task 合同、有限 norm/weights 与实际 forward。"
+        },
+        {
+          "lines": [
+            137,
+            216
+          ],
+          "meaning": "特征顺序、稳定 tie、固定选择及 schedule 填充。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "读取序列化权重属于 inference，不表示此目录执行训练；固定控制器不应计作执行 critic。Q score 不是已证明递归 NDU。"
+      ],
+      "product_chain_zh": "这是可审的真实 head 消费者，但输入为有限 task/cell 数值，不能把 67 维 feature encoder 名称当文字/音频/图像/视频 encoder。",
+      "limitations": [
+        "静态全文，无训练、模型 forward 执行或测试。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/task_native_loop_20261031/native/policy.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/task_native_loop_20261031/native/port.rs",
+      "bytes": 4603,
+      "sha256": "a5fe0d0961b70c258205e1fc43db0981ea34d93b10e4412fc889faa449e5a0ac",
+      "git_blob": "b3eee678c315e1382b46df97fa956accd81a91f3",
+      "lines": 119,
+      "characters": 4603,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r095"
+      ],
+      "read_ranges": [
+        [
+          1,
+          119
+        ]
+      ],
+      "semantic_summary_zh": "DecisionPort 真正实现原 NeuronModelPort：Value 才 query cell→predict policy→select；Fixed/DirectFixed 仅固定规则。选定 action 转为 onehot Q24 drive 供原 runtime，保留分阶段耗时字段。",
+      "key_ranges": [
+        {
+          "lines": [
+            44,
+            85
+          ],
+          "meaning": "请求身份与三 controller 实际分支。"
+        },
+        {
+          "lines": [
+            86,
+            117
+          ],
+          "meaning": "selected-action Q24、runtime receipt、模型数组占用估计。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "onehot 是已选动作信号，不是 Q-value 量化替代；resident_bytes 与 transient_allocation_bytes 是声明/数组估计，不是 measured RSS。"
+      ],
+      "product_chain_zh": "actual forward→action→NeuronRuntime 接线明确；未包含 NDU inverse、梯度回传或多模态 decoder。",
+      "limitations": [
+        "只静态，未读取任何真实执行计时。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/task_native_loop_20261031/native/port.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/task_native_loop_20261031/native/store.rs",
+      "bytes": 3127,
+      "sha256": "9cbbfd03a3c9c3ac0edbeaea9e469d4f277305d4e0e39038165190396e4ede48",
+      "git_blob": "6f0ac820c7f01ea4e7510122990d36e3b8e4fba4",
+      "lines": 107,
+      "characters": 3127,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r096"
+      ],
+      "read_ranges": [
+        [
+          1,
+          107
+        ]
+      ],
+      "semantic_summary_zh": "Identity/Pair 绑定 policy/content/public/source 与 task/cell/content/native checkpoint；read 通过有限 fd 字节读和普通文件检查，save 用独占 .pending、同步、rename、目录同步返回确认摘要。",
+      "key_ranges": [
+        {
+          "lines": [
+            18,
+            58
+          ],
+          "meaning": "明确序列化身份/状态与有界读。"
+        },
+        {
+          "lines": [
+            67,
+            107
+          ],
+          "meaning": "private_file、独占 pending 写入与 sync/rename 顺序。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "源明确拒绝 mid-action crash recovery；存在 snapshot 不代表可重放未知动作。Pair 保存的是执行状态，权重仍从独立 policy/content artifacts 载入。"
+      ],
+      "product_chain_zh": "配合 owner 的同步动作恢复边界，不能替代模型权重产出/训练来源证明。",
+      "limitations": [
+        "只静态审，未运行文件故障试验或修改原件。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/task_native_loop_20261031/native/store.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "tools/hcsn/task_native_loop_20261031/native/task.rs",
+      "bytes": 12484,
+      "sha256": "1a97dae909cbe35a75dd48f6c8382e0fdb7726742e54aff271065a579957ece6",
+      "git_blob": "2ea828dff13a88da2a6d9e0e48c6ff7c5d3be25f",
+      "lines": 367,
+      "characters": 12484,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r097",
+        "b36v2r098",
+        "b36v2r099"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          300
+        ],
+        [
+          301,
+          367
+        ]
+      ],
+      "semantic_summary_zh": "固定两任务、最多十时刻的 factorial task，严格 public schedule/packet 合同、四动作合法性、实际观测的二元 Bayes posterior、付费失败读取记录、完整 history 重放校验。",
+      "key_ranges": [
+        {
+          "lines": [
+            42,
+            110
+          ],
+          "meaning": "有限 domain、精确 packet 名称、微秒可表时钟和费用有限性。"
+        },
+        {
+          "lines": [
+            203,
+            347
+          ],
+          "meaning": "STOP/SKIP/READ/FIRE 的时间、费用、payload 与 posterior 语义。"
+        },
+        {
+          "lines": [
+            350,
+            366
+          ],
+          "meaning": "最大 32 history、无 inflight/待观测、从 initial 完整重放一致性。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "没有读取 evaluator labels、通用语言/声像输出或 NDU 效用。apply 是内部可失败 mutator，owner 使用 candidate+poison 保护其外部提交；不把这里局部写前校验不足外推成 owner 已提交错误。"
+      ],
+      "product_chain_zh": "真实内容观测→posterior/预算→后续 action 的闭环与冷状态检查；仍是有限研究任务。",
+      "limitations": [
+        "只静态全文，未执行普通/故障测试。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/tools/hcsn/task_native_loop_20261031/native/task.rs",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "experiments/hcsn_unknown_generator_r19_20261101/model.py",
+      "bytes": 3078,
+      "sha256": "0cd514d56236a57c95bbf7d5b88f40111f9423e92cbcb8240f150176a9969563",
+      "git_blob": "5b8443bae20d240fce11bb91abc6e80c357b4a71",
+      "lines": 61,
+      "characters": 3078,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r100"
+      ],
+      "read_ranges": [
+        [
+          1,
+          61
+        ]
+      ],
+      "semantic_summary_zh": "普通有限 transition-mixture 统计模型：从每 prefix 六个公开 WRITE 以半计数平滑学习初始/4×4 转移概率和 key 参数，随后在有限 hidden completions 上 reweight 并计算 posterior/surprise。",
+      "key_ranges": [
+        {
+          "lines": [
+            10,
+            25
+          ],
+          "meaning": "实际 count-based fit，不是仅配置接口。"
+        },
+        {
+          "lines": [
+            28,
+            61
+          ],
+          "meaning": "调用既有 uniform completion、完整支持准入、有限混合似然归一。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "源码明确 no analytic neural-core claim；fit 确实学习统计参数，但不是神经 encoder、NDU loss 或训练多模态大模型。"
+      ],
+      "product_chain_zh": "为有限合成世界构造可更新概率参数；它与 frozen native heads 的训练来源不能凭同仓自动连接。",
+      "limitations": [
+        "只静态全文；没有运行 fit/infer/NumPy。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/experiments/hcsn_unknown_generator_r19_20261101/model.py",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "experiments/hcsn_unknown_generator_r19_20261101/world.py",
+      "bytes": 2713,
+      "sha256": "637c8edad714426a33eb4cea1f58f7508077041ed34151dbda407539e6ebccc9",
+      "git_blob": "b700ace603065d4e5f4a04617407008d0ea23cc7",
+      "lines": 56,
+      "characters": 2713,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r101"
+      ],
+      "read_ranges": [
+        [
+          1,
+          56
+        ]
+      ],
+      "semantic_summary_zh": "声明固定 seed/split 的合成四 key/四 symbol 世界，六 WRITE 混入干扰 token，24 维 onehot prefix/query/bridge；train-family 为 iid/repeat/forward，reverse/lag2 为保留高阶族，mask 掉 2..4 项。",
+      "key_ranges": [
+        {
+          "lines": [
+            7,
+            29
+          ],
+          "meaning": "分裂生成器、固定层级种子与 Markov/高阶族。"
+        },
+        {
+          "lines": [
+            30,
+            56
+          ],
+          "meaning": "六写入、干扰/缺失、alias bridge、owner truth 与 target。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "并非独立自然文字/音频/图片/视频语料；owner truth 与 target 只在合成世界生成/验收接口，不据此推断模型已看见或质量已过关。"
+      ],
+      "product_chain_zh": "实际样本 producer 的来源可辨，但与全模态 encoder 初值问题仅是有限类比。",
+      "limitations": [
+        "只静态，无随机采样/实验。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/experiments/hcsn_unknown_generator_r19_20261101/world.py",
+      "local_materialization_pending": true
+    },
+    {
+      "path": "experiments/hcsn_unknown_generator_r19_20261101/audit_reference.py",
+      "bytes": 6017,
+      "sha256": "40a5078b1e1a94e07a7a1a68d63567f41d77ec36b8172c94f6b302c32cefed93",
+      "git_blob": "43c960e45c3ade0ec55fb7d36c9045fc8be8b9e6",
+      "lines": 127,
+      "characters": 6017,
+      "normal_full_git_fetch": true,
+      "recovery_fetch": true,
+      "new_semantic_credit": 0,
+      "local_exact": false,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "semantic_read_complete": true,
+      "read_credit": 1,
+      "read_ids": [
+        "b36v2r102"
+      ],
+      "read_ranges": [
+        [
+          1,
+          127
+        ]
+      ],
+      "semantic_summary_zh": "独立 scalar completion reference 与有限 marginal/action/acquire 对照，另可从 prepare/confirm 既有 archive 做 owner、费用和 payoff 一致性检查。",
+      "key_ranges": [
+        {
+          "lines": [
+            17,
+            44
+          ],
+          "meaning": "不同于向量 infer 的标量枚举与边缘概率。"
+        },
+        {
+          "lines": [
+            47,
+            94
+          ],
+          "meaning": "固定小菜单的 reference/动作/观测检查。"
+        },
+        {
+          "lines": [
+            95,
+            123
+          ],
+          "meaning": "可选 ARCHIVES；缺失目录 continue，result 分开列 raw_owner_prediction_checks。"
+        }
+      ],
+      "ordinary_gaps_zh": [
+        "passed=True 的语义必须连同 reference_worlds/owner_checks/文件存在性解释；合同允许 archives 不存在时 owner_checks=0，不应只凭 passed 推断 raw owner 已核。这里不声称历史真实运行缺档。"
+      ],
+      "product_chain_zh": "已有独立概率参考与可选原始 owner 检查入口；不是全模态训练/全局 NDU 验收。",
+      "limitations": [
+        "只静态源码阅读，未运行枚举/导入或读取实际 archives。"
+      ],
+      "evidence_origin": "recovery_v2_new_visible_full_source",
+      "previous_unfrozen_report_not_extra_credit": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_36_native_neuron_checkpoint_ndu_consumers_9b849/sources/experiments/hcsn_unknown_generator_r19_20261101/audit_reference.py",
+      "local_materialization_pending": true
+    }
+  ],
+  "old_unfrozen_report_counted_again": false,
+  "project_execution": false
+}

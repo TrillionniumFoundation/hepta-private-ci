@@ -1,0 +1,13 @@
+--- a/RUN.js
++++ b/RUN.js
+@@ -1,8 +1,8 @@
+ /* ROOT-only functions.exec body. Static preparation; author has not executed it.
+  * New B36 metadata receiver, not a replay of B35/B34 or the original author JS.
+  */
+-const REPO="TrillionniumFoundation/hepta-private-ci",KEY="b36-git-js-independent-reception-v1";
+-const INPUT_PIN={"bytes":13413,"sha256":"671fe6ddf1dec7cf016b242012e8ae3e1badb69f55b9e7c21d9b8af8e9075ac2","git_blob":"675204bf15ff54c43c8f712834c3cf7dd4316a41"}; // Concrete B35 v2 normal result and ROOT formal acceptance bound.
++const REPO="TrillionniumFoundation/hepta-private-ci",KEY="b36-git-js-independent-reception-v2";
++const INPUT_PIN={"bytes":14861,"sha256":"e84c24d37dbd6f777cdaa5880daf6f0de62237bfcdd90cd3184fb6d53d71c203","git_blob":"2a1f5d71526a4ff3885d4af17b9e25ae32390c70"}; // New v2 scope comparator; original B36 v1 failure retained.
+ if(INPUT_PIN===null)throw Error("B36 template is not dispatchable");
+ if(load(KEY+":state")!==undefined)throw Error("Existing B36 attempt: reconcile retained state; do not replay");
+ store(KEY+":state",{phase:"control-admission",receiver_calls:0});

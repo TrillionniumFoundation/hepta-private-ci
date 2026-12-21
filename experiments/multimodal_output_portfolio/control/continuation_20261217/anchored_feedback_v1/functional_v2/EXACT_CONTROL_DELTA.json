@@ -1,0 +1,68 @@
+{
+  "schema": "ROOT-anchored-functional-v2-exact-control-delta.v1",
+  "original_runner": "8b9e48118c574dfedc4cd0860336d3ccc77b659b",
+  "updated_runner": {
+    "bytes": 10199,
+    "sha256": "ee005575a133c34ed26f5af472ed0c82d7df6de4b6ad44eb8e5e944cc9e18573",
+    "git_blob": "62f41afc4cc90e43a7bde7173563674a369c0afc"
+  },
+  "exact_replacement_pairs": [
+    {
+      "before": "import argparse\n",
+      "after": "import argparse\nimport faulthandler\n"
+    },
+    {
+      "before": "    resource.setrlimit(resource.RLIMIT_CPU, (12, 13))\n",
+      "after": "    resource.setrlimit(resource.RLIMIT_CPU, (12, 13))\n    faulthandler.enable()\n    faulthandler.dump_traceback_later(15, repeat=False)\n"
+    },
+    {
+      "before": "sorted(os.sched_getaffinity(0)) == [0]",
+      "after": "sorted(os.sched_getaffinity(0)) == [5]"
+    },
+    {
+      "before": "\"original single CPU0 and nice15\"",
+      "after": "\"new fixed single CPU5 and nice15\""
+    },
+    {
+      "before": "        PROGRESS[\"stage\"] = \"Torch_and_frozen_kernel_import\"\n        import torch\n",
+      "after": "        PROGRESS[\"stage\"] = \"Torch_and_frozen_kernel_import\"\n        print(json.dumps({\"functional_stage\": \"before_Torch_import\", \"cpu_seconds\": time.process_time()-START_CPU, \"wall_seconds\": time.monotonic()-START_WALL}), file=sys.stderr, flush=True)\n        import torch\n        print(json.dumps({\"functional_stage\": \"after_Torch_import\", \"cpu_seconds\": time.process_time()-START_CPU, \"wall_seconds\": time.monotonic()-START_WALL}), file=sys.stderr, flush=True)\n"
+    },
+    {
+      "before": "        PROGRESS[\"stage\"] = \"fixed_synthetic_requests\"\n",
+      "after": "        PROGRESS[\"stage\"] = \"fixed_synthetic_requests\"\n        print(json.dumps({\"functional_stage\": \"before_fixed_requests\", \"cpu_seconds\": time.process_time()-START_CPU, \"wall_seconds\": time.monotonic()-START_WALL}), file=sys.stderr, flush=True)\n"
+    },
+    {
+      "before": "        signal.setitimer(signal.ITIMER_REAL, 0)\n",
+      "after": "        signal.setitimer(signal.ITIMER_REAL, 0)\n        faulthandler.cancel_dump_traceback_later()\n",
+      "count": 2
+    }
+  ],
+  "full_reverse_equals_original": true,
+  "original_input": "c853e5d0197e195d5bd2cc214ebf410e65c9498a",
+  "updated_input": {
+    "bytes": 2081,
+    "sha256": "c92b0bbb487c792a141ec73fd0dd91cf3424db839b3c3910ee59f362e263d1ec",
+    "git_blob": "be1bb8ce7e4ad86171e8e2b0cdaedf7f60f2a5f5"
+  },
+  "input_changes_only": [
+    "sources.runner full pin",
+    "runtime.cpu_affinity: [0] to [5]"
+  ],
+  "kernel_unchanged": {
+    "name": "anchored_feedback.py",
+    "bytes": 5060,
+    "sha256": "310cb6d7df7d0d56b3f41e5531b2e113c4a684394d7a1dc704bcbea43c6c4ade",
+    "git_blob": "da83ea30476329cf4bb751005b7e6295ee08c425"
+  },
+  "tests_unchanged": {
+    "name": "test_anchored_feedback.py",
+    "bytes": 10129,
+    "sha256": "573e4d8589c1a999dba0751e314c0aa4c66a8d93516bf58362d861717149673f",
+    "git_blob": "772ff7b10c30a37dfdcab285afa2d0421d446490"
+  },
+  "work_budgets_unchanged": true,
+  "all14_requests_unchanged": true,
+  "new_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v2",
+  "actual_v2_functional_calls": 0,
+  "previous_failure_preserved": true
+}

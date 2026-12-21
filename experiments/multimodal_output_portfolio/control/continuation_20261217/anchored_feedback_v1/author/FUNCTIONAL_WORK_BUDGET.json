@@ -1,0 +1,46 @@
+{
+  "schema": "anchored-feedback-functional-budget.v1",
+  "work": {
+    "cpu_seconds": 10,
+    "wall_seconds": 20,
+    "checks": 200000,
+    "source_file_bytes": 65536,
+    "input_bytes": 16384,
+    "input_read_bytes": 262144,
+    "output_file_bytes": 131072,
+    "output_total_bytes": 1048576
+  },
+  "process": {
+    "timeout_seconds": 30,
+    "RLIMIT_CPU_soft": 12,
+    "RLIMIT_CPU_hard": 13,
+    "cgroup_memory_max_bytes": 1073741824,
+    "cgroup_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "allowed_CPU": [
+      0
+    ],
+    "nice": 15,
+    "threads": 1
+  },
+  "output": {
+    "normal_files": 4,
+    "normal_names": [
+      "ADMISSION.json",
+      "RESULT.json",
+      "RUNTIME.json",
+      "MANIFEST.json"
+    ],
+    "failure_names_when_admission_output_exists": [
+      "ADMISSION.json",
+      "FAILURE.json",
+      "RUNTIME.json",
+      "MANIFEST.json"
+    ],
+    "hard_termination_or_preoutput_admission_failure_preserves_external_terminal_and_any_available_prefix": true,
+    "normal_publication_not_guaranteed_after_hard_kill": true
+  },
+  "no_automatic_replay": true,
+  "actual_elapsed_unknown_until_ROOT_once_execution": true,
+  "real_model_and_native_gradient_work_not_included": true
+}

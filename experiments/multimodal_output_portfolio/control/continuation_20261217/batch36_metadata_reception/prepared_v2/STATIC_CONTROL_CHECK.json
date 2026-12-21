@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.batch36.v2.static-control-check.v1",
+  "normal_metadata": true,
+  "checks": 16,
+  "assertions": [
+    {
+      "name": "one source line replaces only whole-row comparator",
+      "pass": true
+    },
+    {
+      "name": "RUN exact two-line reverse relation",
+      "pass": true
+    },
+    {
+      "name": "original98 dependency plan untouched",
+      "pass": true
+    },
+    {
+      "name": "complete original data pins untouched",
+      "pass": true
+    },
+    {
+      "name": "work limits untouched",
+      "pass": true
+    },
+    {
+      "name": "failure publication caps untouched",
+      "pass": true
+    },
+    {
+      "name": "full source control pin",
+      "pass": true
+    },
+    {
+      "name": "process source and input pins",
+      "pass": true
+    },
+    {
+      "name": "new attempt identity",
+      "pass": true
+    },
+    {
+      "name": "first cache is original completed B36 v1 transport",
+      "pass": true
+    },
+    {
+      "name": "all prior accepted caches preserved",
+      "pass": true
+    },
+    {
+      "name": "all old failure history preserved",
+      "pass": true
+    },
+    {
+      "name": "B36 failure identities exact",
+      "pass": true
+    },
+    {
+      "name": "all formal and candidate counts untouched",
+      "pass": true
+    },
+    {
+      "name": "post-failure metadata comparisons all pass",
+      "pass": true
+    },
+    {
+      "name": "entire bootstrap reverses by RUN pin only",
+      "pass": true
+    }
+  ],
+  "scope": "Artifact identity and static text/JSON relations only. Neither receiver/RUN/bootstrap nor audited source has been compiled,evaluated,imported or executed by this preparation.",
+  "source_pin": {
+    "bytes": 57291,
+    "sha256": "1594ff5dc8b6b3eecd740dd2a59f6f5520f80e0385d27f2321711876768e2afd",
+    "git_blob": "9a6c18c11d99482491b57c33ae531fbb68cb90ee"
+  },
+  "input_pin": {
+    "bytes": 14861,
+    "sha256": "e84c24d37dbd6f777cdaa5880daf6f0de62237bfcdd90cd3184fb6d53d71c203",
+    "git_blob": "2a1f5d71526a4ff3885d4af17b9e25ae32390c70"
+  },
+  "run_pin": {
+    "bytes": 10564,
+    "sha256": "8955b00cf32055598b02845f428e43436efb86f9a9823dbddeb864f93e4ea6b0",
+    "git_blob": "c50a7a59a30508bcc64eabbdbe1389a860ce1ca0"
+  },
+  "process_pin": {
+    "bytes": 11821,
+    "sha256": "17087df6daf4716e9aa2b18e3f09a8a97a6c4fb8c4c42bb5b6167c1b5a0547ea",
+    "git_blob": "a8d632d28e35bd0dc5e8f2dbcb1e9dbd302d9e5d"
+  },
+  "full_static_JSON_comparison_result": {
+    "bytes": 377914,
+    "sha256": "a523f3ec4dfb27b695cc0e63a3ac3599dbde7084dda05e8d6af69f834df6b5ef",
+    "git_blob": "50932427a58c6400919ca1fbf35ee83f9839ab9e"
+  },
+  "receiver_calls": 0,
+  "H_or_science_or_project_test_calls": 0,
+  "ref_changes": 0,
+  "formal_B36_acceptance": false
+}

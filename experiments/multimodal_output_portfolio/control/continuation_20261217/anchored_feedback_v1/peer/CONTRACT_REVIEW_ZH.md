@@ -1,0 +1,17 @@
+# Anchored 功能最终合同独立核查
+
+本审阅固定author DEL3d5218442b4dea1ef666619b4ef23768e7f00fe6及FUNCTIONAL_PROCESS c82baaaadd9d89c29d58549a18251342fb6654fa、INPUT c853e5d0197e195d5bd2cc214ebf410e65c9498a。它们全文已读；候选执行次数为0。
+
+task_root=/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v1，只stage kernel、最终test772ff7、最终runner8b9e48和INPUT四件。runner不导入287行真实graph、旧九模块、数据集、模型、codec或solver。原Python绝对路径、Python3.12.3、Torch2.14.1+cpu及INPUT完整SHA均固定；没有安装或网络步骤。
+
+最终test的两处progress改动已独立逆还原旧bc8ac全文：run_fixed新增progress形参，创建counters后把reports/records/counters同一可变对象写入progress。14请求及数学不变；不能把旧test当最终执行字节。最终runner206行已全读，包含sys.dont_write_bytecode=True及向run_fixed传PROGRESS。源/INPUT导入前完整核SHA/Git/长度，正常结束再完整读后像；三source64KiB、INPUT16KiB、总读256KiB。
+
+14请求=9合法+5预期ValueError；8autograd、2固定FD、31360raw样本。预算Limited不继承ValueError，故不会被误计成预期非法参数拒绝。normal固定ADMISSION/RESULT/RUNTIME/MANIFEST四件，单128KiB、总1MiB。失败保存真实prefix及非零终态；硬杀、早期准入或出版失败不保证四件，必须保留外部终态而不补造成功。
+
+工作10CPU/20wall/200000 runner检查；RLIMIT_CPU软12/硬13；外层30wall、CPUQuota100、CPU0、nice15、MemoryMax1GiB、SwapMax0、Torch intra/inter各1。INPUT/WORK/PROCESS各对应字段相符。runner核affinity/nice/实际版本，cgroup执行仍由ROOT外层核。属性JSON本身不是实际资源观测。关闭工作alarm后出版仍受RLIMIT和外层wall约束，不把出版改称无界工作。
+
+PROGRESS.checks仅计runner.need，不能当全部kernel/test谓词总数。14身份及callback计数须另逐项接收。forward_returned记录点后还有预算check，因此失败prefix不单凭某一计数成为normal证明。
+
+完整PROCESS是实际argv/resources声明；它没有伪造H schema。ROOT负责已审正常carrier、唯一新namespace与实际资源检查，作者和peer均未调用。不存在自动重放；旧失败、UNKNOWN和研究负结果不改变。当前静态源码与合同未见阻断此固定合成功能运行的问题。
+
+功能exit0只能认证这些有限合成接口及真实保存原件，不能等同新模型VJP、2304 Gram、原96κ、总theta0半径或thetaF通过。真实graph源审与本次功能运行范围严格分开。新模型driver仍未冻结；只有ROOT能在独立合同下派发。

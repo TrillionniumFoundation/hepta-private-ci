@@ -1,0 +1,71 @@
+{
+  "schema": "anchored-feedback-fixed-functional-input.v1",
+  "expected_requests": 14,
+  "actual_model_or_dataset_allowed": false,
+  "sources": {
+    "kernel": {
+      "name": "anchored_feedback.py",
+      "bytes": 5060,
+      "sha256": "310cb6d7df7d0d56b3f41e5531b2e113c4a684394d7a1dc704bcbea43c6c4ade",
+      "git_blob": "da83ea30476329cf4bb751005b7e6295ee08c425"
+    },
+    "tests": {
+      "name": "test_anchored_feedback.py",
+      "bytes": 10129,
+      "sha256": "573e4d8589c1a999dba0751e314c0aa4c66a8d93516bf58362d861717149673f",
+      "git_blob": "772ff7b10c30a37dfdcab285afa2d0421d446490"
+    },
+    "runner": {
+      "name": "run_functional.py",
+      "bytes": 10199,
+      "sha256": "ee005575a133c34ed26f5af472ed0c82d7df6de4b6ad44eb8e5e944cc9e18573",
+      "git_blob": "62f41afc4cc90e43a7bde7173563674a369c0afc"
+    }
+  },
+  "runtime": {
+    "python_executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "python_version": "3.12.3",
+    "torch_version": "2.14.1+cpu",
+    "cpu_affinity": [
+      5
+    ],
+    "nice": 15,
+    "intra_op_threads": 1,
+    "inter_op_threads": 1
+  },
+  "work": {
+    "cpu_seconds": 10,
+    "wall_seconds": 20,
+    "checks": 200000,
+    "source_file_bytes": 65536,
+    "input_bytes": 16384,
+    "input_read_bytes": 262144,
+    "output_file_bytes": 131072,
+    "output_total_bytes": 1048576
+  },
+  "menu": [
+    "zero_offset_preserves_F32_words",
+    "dyadic_nonzero_offset",
+    "first_order_identity_VJP",
+    "image_codec_feedback_scale",
+    "audio_codec_feedback_scale",
+    "video_codec_feedback_scale",
+    "shared_theta_full_chain",
+    "frozen_feedback_control",
+    "zero_feedback_coupling",
+    "reject_soft_shape",
+    "reject_soft_dtype",
+    "reject_actual_dtype",
+    "reject_trainable_reference",
+    "reject_nonfinite_soft"
+  ],
+  "claims": {
+    "new_scientific_candidate": false,
+    "real_model_calls": 0,
+    "codec_calls": 0,
+    "solver_calls": 0,
+    "foundation_encoder_calls": 0,
+    "first_order_only": true,
+    "hard_codec_or_F32_RNE_exact_derivative": false
+  }
+}

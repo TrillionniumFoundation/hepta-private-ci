@@ -1,0 +1,32 @@
+{
+  "schema": "hepta-batch36-new-evidence-range-replacements-v2",
+  "initial_plan_git_blob": "d1d92a8ff8a197821da28f4731ef61e845696a55",
+  "new_planned_ranges": [
+    {
+      "planned_id": "b36v2r103",
+      "path": "tools/hcsn/native_numeric_r19_20261102/numeric.rs",
+      "git_blob": "8001d0808a896c681a3f40dc59114f8e5c6fffd5",
+      "start_line": 451,
+      "end_line": 473,
+      "range_bytes": 630,
+      "range_sha256": "059b737a34f5870139d33d60bc73d8c8af46ece39170d79b087c5d27749dbf6a",
+      "replaces": "b36v2r057"
+    },
+    {
+      "planned_id": "b36v2r104",
+      "path": "tools/hcsn/native_numeric_r19_20261102/owner.rs",
+      "git_blob": "5a7a5f512057617a279df3e6cffacc8947650ef3",
+      "start_line": 1,
+      "end_line": 150,
+      "range_bytes": 4279,
+      "range_sha256": "51539b81678b523619f4fc5a20c49a5fcb7d79747afdce353d988681b7b12ac1",
+      "replaces": "b36v2r058"
+    }
+  ],
+  "rejected_ids": [
+    "b36v2r057",
+    "b36v2r058"
+  ],
+  "reason": "Actual display output exceeded available model context; both original ranges retain zero credit.",
+  "old_lost_ledger_not_reconstructed": true
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "hepta-batch36-evidence-recovery-status-v3",
+  "first_cache_loss": {
+    "old_complete_source_report": {
+      "files": 50,
+      "bytes": 418691,
+      "lines": 11125,
+      "complete_segments": 102,
+      "rejected_zero_credit_segments": 4,
+      "source": "surviving conversation only; original ledger and notes were not frozen"
+    },
+    "old_ledger_reconstructed": false,
+    "parent_authorized_new_identity_full_reads": true
+  },
+  "new_visible_full_reads": {
+    "identity": "recovery_v2",
+    "full_sources": 50,
+    "source_bytes": 418691,
+    "source_lines": 11125,
+    "accepted_complete_segments": 102,
+    "rejected_zero_credit_segments": 2,
+    "complete_replacements": 2,
+    "canonical_snapshot_git_blob": "1093d86d8715834d7019dd2f220771013e491edd",
+    "canonical_snapshot_bytes": 159976,
+    "canonical_snapshot_sha256": "1aae6730bf78194374f566e36002288313562e2574933bf4059e9de97845693e",
+    "source_paths_counted_once": true
+  },
+  "second_cache_loss": {
+    "all_functions_store_empty_observed": true,
+    "last_durable_snapshot_recovered_by_normal_full_git_fetch": true,
+    "unfrozen_11_metadata_drafts_lost": true,
+    "normal_delivery_report_coverage_postimage_next_pins_existed_before_second_loss": false,
+    "source_semantics_not_reread": true,
+    "transport_only_source_refetches": 50,
+    "new_source_credit_from_refetch": 0
+  },
+  "local_status": {
+    "bounded_metadata_command_failed_before_process_creation": true,
+    "error": "CreateProcess rejected: exec-server rejected request (-32603): No such file or directory (os error 2)",
+    "repeated_local_probe": false,
+    "local_materialization_by_this_recovery": false
+  },
+  "root_formal_at_freeze": {
+    "fixed": 1643,
+    "dd25": 1645
+  },
+  "classification_pending_paths": [
+    "qa/ndu-grounded-generation/capability_gate.py",
+    "qa/ndu-grounded-generation/cohort_firewall.py"
+  ],
+  "project_execution": false,
+  "tests_execution": false,
+  "h_called": false,
+  "ref_updated": false
+}

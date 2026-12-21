@@ -1,0 +1,42 @@
+{
+  "schema": "hepta-batch36-ordinary-functional-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "findings": [
+    {
+      "id": "F36-01",
+      "kind": "ordinary_numerical_contract_correctness",
+      "path": "tools/hcsn/identified_content_r13_20261101/native/core.rs",
+      "lines": [
+        25,
+        44
+      ],
+      "claim": "A finite/nonnegative element check does not establish a finite compensated aggregate; probability_mass needs explicit aggregate finite rejection in its existing Normalization branch.",
+      "postimage_git_blob": "4ac8c43df4ce462f649b429b93201f317b80f71e",
+      "historical_failure_reproduced": false,
+      "project_test_executed": false,
+      "applied": false
+    },
+    {
+      "id": "F36-02",
+      "kind": "ordinary_text_record_error_contract",
+      "path": "tools/hcsn/learned_native_r19_20261102/main.rs",
+      "lines": [
+        26,
+        33
+      ],
+      "claim": "The first tape token is indexed before checking that split_whitespace produced a field; preserve Result behavior by rejecting an empty record before indexing.",
+      "postimage_git_blob": "1c8bb3b4185e6f6036f313fcbfb64c0724906670",
+      "historical_failure_reproduced": false,
+      "project_test_executed": false,
+      "applied": false
+    }
+  ],
+  "scope_observations": [
+    "True numerical weight consumers exist in learned R19 and native task bridge/loop; their finite input/model profile is explicit.",
+    "R18 state replay, R13 CTMC checkpoint, learned weights and task paired frontier are distinct mechanisms.",
+    "NDU-named evidence digests do not themselves evaluate utility or optimize a portfolio.",
+    "R18 rpc transport reuse does not establish OPEN/ACT/SUBMIT producer support.",
+    "QA and existing unit-test source are not newly executed quality or resource evidence."
+  ],
+  "no_security_exploitation_or_cryptanalysis": true
+}

@@ -1,0 +1,11 @@
+--- a/receive_metadata.js
++++ b/receive_metadata.js
+@@ -168,7 +168,7 @@
+   const cov=data(BATCH+"/CURRENT_COVERAGE.json"),currentMap=unique(cov.current_reviewed_files,"path"),cls=data(BATCH+"/CLASSIFICATION_PENDING.json");
+   need(currentMap.size===1793&&cov.current_reviewed_path_count===1793&&setEq(currentMap.keys(),[...priorMap.keys(),...noteMap.keys()]),"complete prior1743 plus50 fixed union");
+   for(const [p,r]of priorMap)need(same(currentMap.get(p),r),"every prior full record preserved");
+-  for(const [p,r]of noteMap)need(same(currentMap.get(p),r),"every new full row preserves its canonical note");
++  for(const [p,r]of noteMap)need(!own(r,"scope")&&same(currentMap.get(p),{...r,scope:"new_full_semantic_source_read_recovery_v2_same_fixed_tree"}),"every new full row preserves its canonical note and exact recovery scope");
+   need(same(cov.new_full_read_files,notes)&&cov.source_commit===OLD&&cov.source_tree===OLD_TREE&&cov.prior_coverage_git_blob===spec.external_inputs.prior_fixed_coverage.git_blob,"whole new-note alias and exact prior identity");
+   need(cov.formal_prior_coverage_git_blob===spec.external_inputs.author_formal_fixed_coverage.git_blob&&cov.prior_root_review_git_blob===spec.external_inputs.author_formal_fixed_review.git_blob,"unchanged original formal coverage pins");
+   need(cov.same_blob_inherited_count===1743&&cov.formal_inherited_count===1643&&cov.root_formally_accepted_at_delivery===1643&&cov.inherited_pending_root_count===100&&same(cov.inherited_pending_batches,["B34","B35"])&&cov.new_50_root_review_pending===true,"original pending history does not masquerade as acceptance");

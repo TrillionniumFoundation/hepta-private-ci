@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.batch36.v2.preparation-observations.v1",
+  "observations": [
+    {
+      "stage": "static-source-text-construction",
+      "normal": false,
+      "reason": "Exact literal preparation guard rejected three-space assumption; frozen source uses two spaces.",
+      "candidate_or_receiver_executed": false,
+      "Git_mutations": 0,
+      "no_artifacts_claimed_from_failed_call": true
+    },
+    {
+      "stage": "static-control-construction",
+      "normal": false,
+      "reason": "functions V8 has no structuredClone global; call stopped before any control write or Git mutation. Subsequent construction uses JSON.parse(JSON.stringify(existing JSON)).",
+      "candidate_or_receiver_executed": false,
+      "Git_mutations": 0
+    }
+  ],
+  "subsequent_source_and_control_normal_Git_freeze": true,
+  "receiver_executions": 0
+}

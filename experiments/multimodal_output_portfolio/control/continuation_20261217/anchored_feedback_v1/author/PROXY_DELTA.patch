@@ -1,0 +1,216 @@
+--- frozen/restoration_proxy.py
++++ new/anchored_restoration_proxy.py
+@@ -1,16 +1,23 @@
++"""Local quality VJPs at the retained checkpoint with anchored soft feedback.
++Prepared statically; ROOT alone executes. Original model/codecs/tree are unchanged.
++This declares a new first-order continuous surrogate, not a hard codec, F32 RNE,
++Hamilton-cell-boundary or serialized-objective derivative. All VJPs share theta.
+-"""Finite train-only quality proxy. Prepared statically; ROOT alone executes.
+-Original model/codecs/tree are unchanged. This is not the derivative of actual
+-serialized codec/Hamilton evaluation. All quality VJPs share one complete theta.
+ """
+ import hashlib
+ import math
+ import struct
++from fractions import Fraction
+ import torch
+ import neural_media_model as media
+ import shared_ndu_step as oldstep
++import anchored_feedback as feedback
+ 
+ MODALITIES = (1, 2, 3)
+ FAMILIES = ("continuous_q", "legacy_cell")
++ORIGINAL_SHA256 = "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
++RETAINED_SHA256 = "0f54dab2f46a6f386d1c4677597f4b9d30647c7b054f55596fb65222cdac08f2"
++PROTECTED = ((0, 12288, "adapter_w"), (12288, 12304, "adapter_b"),
++             (14387, 277555, "head0_w"), (277555, 294003, "head0_b"))
+ 
+ 
+ def need(ok, why):
+@@ -37,7 +44,19 @@
+     return result
+ 
+ 
++def quality_graph(model, packet, anchor, context, actual_quality_pairs, check, progress):
++    """Capture references once at theta_bar; the caller may not recapture them
++    while claiming a finite difference of the same fixed-reference surrogate."""
++    need(type(context) is int and 0 <= context < 8, "fixed training context")
++    need(type(actual_quality_pairs) is list and len(actual_quality_pairs) == 6,
++         "six independently received actual quality pairs")
++    exact_anchor_quality = []
++    for pair in actual_quality_pairs:
++        need(type(pair) is list and len(pair) == 2
++             and all(type(x) is int for x in pair)
++             and pair[1] > 0 and 0 <= pair[0] <= pair[1],
++             "actual anchor quality is a bounded exact rational")
++        exact_anchor_quality.append(Fraction(*pair))
+-def quality_graph(model, packet, anchor, check, progress):
+     groups, observations = oldstep.public_skeleton(anchor)
+     need(anchor["all_text_quality_one"] is True, "actual anchor text equals target")
+     counts = anchor["legacy_leaf_counts"]
+@@ -46,6 +65,8 @@
+     counters = dict(initial=0, advance=0, policy=0, head=0, nontext_proxy=0,
+                     text_head_commitments=0, head_commitments=0, node_commitments=0)
+     progress["current_proxy_counters"] = counters
++    feedback_records = []
++    progress["current_feedback_records"] = feedback_records
+     check()
+     h0 = model.initial(packet["embedding"], packet["mask"])
+     counters["initial"] += 1
+@@ -68,9 +89,9 @@
+         cursor += 1
+         if mode == 0:
+             counters["text_head_commitments"] += 1
++            return torch.ones((), dtype=torch.float64, device="cpu"), raw
+-            return torch.ones((), dtype=torch.float64, device="cpu")
+         counters["nontext_proxy"] += 1
++        return aligned_quality(mode, raw, packet["targets"][mode]), raw
+-        return aligned_quality(mode, raw, packet["targets"][mode])
+ 
+     def policy(state, remaining, node_index):
+         check()
+@@ -89,15 +110,27 @@
+         finite(q, "attached normalized q")
+         return q
+ 
++    initial = [emission(h0, m, 0)[0] for m in range(4)]
+-    initial = [emission(h0, m, 0) for m in range(4)]
+     q0 = policy(h0, 2, 0)
+     rows, masses = [torch.stack(initial)], [q0[4]]
+     for n in range(8):
+         action, sigma = n // 2, (-1 if n % 2 == 0 else 1)
+         current = list(initial)
++        current[action], first_raw = emission(h0, action, sigma)
+-        current[action] = emission(h0, action, sigma)
+         check()
++        actual_observation = h0.new_tensor(observations[n])
++        if action == 0:
++            observation = actual_observation
++        else:
++            soft = feedback.smooth_codec_feedback(action, first_raw)
++            reference = soft.detach().clone()
++            record = feedback.new_record(context, n, action)
++            observation = feedback.anchored_feedback(soft, reference, actual_observation, check, record)
++            need(record["zero_offset_coordinates"] == 16
++                 and media.tensor_words(observation) == media.tensor_words(actual_observation),
++                 "all anchored feedback F32 words equal actual including signed zero")
++            feedback_records.append(record)
++        del first_raw
+-        observation = h0.new_tensor(observations[n])
+         h1 = model.advance(h0, action, observation, 1, packet["mask"])
+         counters["advance"] += 1
+         q1 = policy(h1, 1, 1 + n)
+@@ -107,7 +140,7 @@
+         for second in range(4):
+             for innovation in (-1, 1):
+                 changed = list(current)
++                changed[second] = emission(h1, second, innovation)[0]
+-                changed[second] = emission(h1, second, innovation)
+                 rows.append(torch.stack(changed))
+                 masses.append(reach * q1[second] / 2)
+     need(cursor == 76 and len(rows) == len(masses) == 73, "full physical graph")
+@@ -123,8 +156,20 @@
+     need(bool((qualities[:, 0] == 1).all()), "text equality proxy")
+     cq = (mu[:, None] * qualities).sum(dim=0)
+     lq = (legacy[:, None] * qualities).sum(dim=0)
++    soft_outputs = tuple(value[m] for m in MODALITIES for value in (cq, lq))
++    # The actual rationals remain separate: their represented F64 values only
++    # provide the scalar forward anchor, never an exact quality acceptance gate.
++    value_references = tuple(v.detach().clone() for v in soft_outputs)
++    represented_anchors = tuple(v.new_tensor(float(q)) for v, q in zip(soft_outputs, exact_anchor_quality))
++    outputs = tuple((v - ref) + base for v, ref, base in zip(
++        soft_outputs, value_references, represented_anchors))
++    need(len(outputs) == 6 and all(v.requires_grad for v in outputs)
++         and all(feedback.word_bytes(v) == feedback.word_bytes(base)
++                 for v, base in zip(outputs, represented_anchors)),
++         "six first-order quality scalars at the represented actual anchors")
++    need(len(feedback_records) == 6
++         and [r["branch"] for r in feedback_records] == list(range(2, 8)),
++         "all six nontext first-branch feedback chains")
+-    outputs = tuple(value[m] for m in MODALITIES for value in (cq, lq))
+-    need(len(outputs) == 6 and all(v.requires_grad for v in outputs), "six quality scalars")
+     need(counters == dict(initial=1, advance=8, policy=9, head=76, nontext_proxy=57,
+                           text_head_commitments=19, head_commitments=76, node_commitments=9),
+          "complete proxy schedule")
+@@ -136,28 +181,50 @@
+         "six_quality_f64_hex": struct.pack("<6d", *(float(v.detach()) for v in outputs)).hex(),
+         "attached_F32_to_F64_probability_normalization": True,
+         "text_proxy_is_actual_anchor_equality_one": True,
++        "frozen_actual_feedback": False, "feedback_derivative_included": True,
++        "text_branch_feedback_is_fixed_actual": True,
++        "feedback_records": feedback_records,
++        "soft_quality_reference_f64_hex": feedback.word_bytes(torch.stack(value_references)).hex(),
++        "represented_actual_quality_f64_hex": feedback.word_bytes(torch.stack(represented_anchors)).hex(),
++        "exact_actual_quality_pairs": [[q.numerator, q.denominator] for q in exact_anchor_quality],
++        "quality_value_anchor_is_F64_representation_only": True,
++        "feedback_reference_recapture_away_from_anchor_allowed": False,
+-        "frozen_actual_feedback": True, "feedback_derivative_included": False,
+         "serialized_objective_exact_gradient": False, "new_NDU_inverse_calls": 0,
+     }
+     return outputs, report
+ 
+ 
++def collect_native_gradients(model, packets, anchors, anchor_quality_pairs,
++                             original_checkpoint_raw, write_gradient, check, progress):
+-def collect_native_gradients(model, packets, anchors, write_gradient, check, progress):
+     oldstep.admit_training_packets(packets)
++    need(len(anchors) == len(anchor_quality_pairs) == 8
++         and len({a["root_key"] for a in anchors}) == 8, "eight admitted actual anchor roots")
+-    need(len(anchors) == 8 and len({a["root_key"] for a in anchors}) == 8, "eight actual roots")
+     parameters = tuple(model.weights[name] for name, _ in media.SHAPES)
+     need(len(parameters) == 16 and sum(p.numel() for p in parameters) == media.PARAMETERS == 827123
+          and all(p.requires_grad and p.dtype == torch.float32 and p.device.type == "cpu"
+                  for p in parameters), "whole shared trainable F32 theta")
+     before, layout = model.checkpoint()
++    need(type(original_checkpoint_raw) is bytes and len(original_checkpoint_raw) == 3308492
++         and hashlib.sha256(original_checkpoint_raw).hexdigest() == ORIGINAL_SHA256
++         and oldstep.BASELINE_SHA256 == ORIGINAL_SHA256,
++         "complete original theta0 remains the radius and text reference")
++    need(hashlib.sha256(before).hexdigest() == RETAINED_SHA256,
++         "exact historical retained checkpoint, not a newly chosen candidate")
++    protected_receipts = []
++    for left, right, name in PROTECTED:
++        original = original_checkpoint_raw[4*left:4*right]
++        current = before[4*left:4*right]
++        need(current == original, "protected anchor block copied from original bytes")
++        protected_receipts.append({"name": name, "offset_words": left, "words": right-left,
++                                   "sha256": hashlib.sha256(current).hexdigest(),
++                                   "bitwise_equal_original": True})
+-    need(hashlib.sha256(before).hexdigest() == oldstep.BASELINE_SHA256, "same original baseline")
+     records, contexts = [], []
+     total = dict(initial=0, advance=0, policy=0, head=0, nontext_proxy=0,
+                  VJP_entered=0, VJP_returned=0)
+     progress["gradient_records"], progress["proxy_contexts"], progress["proxy_totals"] = records, contexts, total
++    for context, (packet, anchor, quality_pairs) in enumerate(zip(packets, anchors, anchor_quality_pairs)):
+-    for context, (packet, anchor) in enumerate(zip(packets, anchors)):
+         progress.update(stage="quality_proxy", context=context)
++        outputs, report = quality_graph(model, packet, anchor, context, quality_pairs, check, progress)
+-        outputs, report = quality_graph(model, packet, anchor, check, progress)
+         contexts.append({"context": context, "video_id": packet["video_id"], **report})
+         for key in ("initial", "advance", "policy", "head", "nontext_proxy"):
+             total[key] += report["counters"][key]
+@@ -198,10 +265,23 @@
+             item["file"] = write_gradient(ordinal, raw)
+             records.append(item)
+             del actual, pieces, raw
++        need(all(r["forward_entered"] == r["forward_returned"] == 1
++                 and r["backward_entered"] == r["backward_returned"] == 6
++                 for r in report["feedback_records"]),
++             "each captured feedback reference receives all six shared quality VJPs")
+         del outputs
+     need(total == dict(initial=8, advance=64, policy=72, head=608, nontext_proxy=456,
+                        VJP_entered=48, VJP_returned=48), "complete common quality VJP menu")
++    need(model.checkpoint() == (before, layout), "VJP phase leaves retained anchor unchanged")
++    all_feedback_records = [r for c in contexts for r in c["feedback_records"]]
++    need(len(all_feedback_records) == 48
++         and sum(r["backward_returned"] for r in all_feedback_records) == 288,
++         "complete 48 captured feedback references and 288 first-order callbacks")
+-    need(model.checkpoint() == (before, layout), "VJP phase leaves baseline unchanged")
+     return {"records": records, "contexts": contexts, "totals": total,
++            "feedback_forward_calls": 48, "feedback_backward_calls": 288,
++            "original_checkpoint_sha256": ORIGINAL_SHA256,
++            "retained_checkpoint_sha256": RETAINED_SHA256,
++            "protected_original_receipts": protected_receipts,
+             "full_theta_shared": True, "foundation_encoder_calls": 0,
++            "original_theta0_radius_still_required": True,
+             "actual_science_acceptance_here": False}

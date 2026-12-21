@@ -1,0 +1,283 @@
+{
+  "schema": "hepta.batch36.v2.exact-control-deltas.v1",
+  "old_delivery": "fbef9e12a74d776a423d02fba731e3cd7021f4d0",
+  "input": [
+    {
+      "path": "/execution_attempt_id",
+      "before_present": true,
+      "after_present": true,
+      "before": "batch36-git-js-independent-reception-v1",
+      "after": "batch36-git-js-independent-reception-v2"
+    },
+    {
+      "path": "/intended_library_directory",
+      "before_present": true,
+      "after_present": true,
+      "before": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch36_git_js_reception_bound_v1",
+      "after": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/batch36_git_js_reception_v2"
+    },
+    {
+      "path": "/adapter_source/bytes",
+      "before_present": true,
+      "after_present": true,
+      "before": 57178,
+      "after": 57291
+    },
+    {
+      "path": "/adapter_source/sha256",
+      "before_present": true,
+      "after_present": true,
+      "before": "7bd7bb818fa54c7ea851db28660b56debf188480cb09aa2669e32461619d03b5",
+      "after": "1594ff5dc8b6b3eecd740dd2a59f6f5520f80e0385d27f2321711876768e2afd"
+    },
+    {
+      "path": "/adapter_source/git_blob",
+      "before_present": true,
+      "after_present": true,
+      "before": "eee8634257970ef4abb26f1387964f5cc39d24a5",
+      "after": "9a6c18c11d99482491b57c33ae531fbb68cb90ee"
+    },
+    {
+      "path": "/transport/accepted_cache_store_keys",
+      "before_present": true,
+      "after_present": true,
+      "before": [
+        "b35-git-js-independent-reception-v2:transport_files",
+        "b35-git-js-independent-reception-v1:transport_files",
+        "b34-git-js-independent-reception-v3:transport_files",
+        "b34-git-js-independent-reception-v1:transport_files"
+      ],
+      "after": [
+        "b36-git-js-independent-reception-v1:transport_files",
+        "b35-git-js-independent-reception-v2:transport_files",
+        "b35-git-js-independent-reception-v1:transport_files",
+        "b34-git-js-independent-reception-v3:transport_files",
+        "b34-git-js-independent-reception-v1:transport_files"
+      ]
+    },
+    {
+      "path": "/failure_policy",
+      "before_present": true,
+      "after_present": true,
+      "before": "No automatic retry. Preserve every original unknown/truncated/failed observation, including the predecessor B35 author49905 UNKNOWN and both failed B34 receiver attempts. B36 uses its own frozen recovery_v2 snapshot; no lost unfrozen ledger is reconstructed. Independent bounded failure publication retains checks/phase/last read/reason. Any incomplete transport stops before core. B35 v1 independent metadata receiver failed exact seven-field transfer admission; its complete failure and ROOT receipt remain immutable, zero coverage credit. B35 v2 normal result and separate ROOT acceptance are the actual predecessor; no prior receiver replay.",
+      "after": "No automatic retry. Preserve every original unknown/truncated/failed observation, including the predecessor B35 author49905 UNKNOWN and both failed B34 receiver attempts. B36 uses its own frozen recovery_v2 snapshot; no lost unfrozen ledger is reconstructed. Independent bounded failure publication retains checks/phase/last read/reason. Any incomplete transport stops before core. B35 v1 independent metadata receiver failed exact seven-field transfer admission; its complete failure and ROOT receipt remain immutable, zero coverage credit. B35 v2 normal result and separate ROOT acceptance are the actual predecessor; no prior receiver replay. B36 v1 ended normally with a failed metadata result at the exact whole new-row comparison: the canonical coverage row adds one fixed recovery scope. Its full failure, attempt and ROOT receipt are immutable and grant zero B36 coverage. This v2 is a new ROOT-only attempt; only the completed immutable transport pairs may be reused, and all98 original/postimage hashes are required again."
+    },
+    {
+      "path": "/preserved_prior_failure_pins/B36_v1_ROOT",
+      "before_present": false,
+      "after_present": true,
+      "after": "2702618cfa439dc9dce83ae1e9ca8082c6d5f814"
+    },
+    {
+      "path": "/preserved_prior_failure_pins/B36_v1_FAILURE",
+      "before_present": false,
+      "after_present": true,
+      "after": "b8d5d3726797d552e5272deb7e6ede7c057eb61b"
+    },
+    {
+      "path": "/preserved_prior_failure_pins/B36_v1_ATTEMPT",
+      "before_present": false,
+      "after_present": true,
+      "after": "4f07be1bef5938b2f6ac0cedc99ab993aac3b967"
+    },
+    {
+      "path": "/repair_scope",
+      "before_present": false,
+      "after_present": true,
+      "after": {
+        "predecessor_prepared_delivery_git_blob": "fbef9e12a74d776a423d02fba731e3cd7021f4d0",
+        "previous_source_git_blob": "eee8634257970ef4abb26f1387964f5cc39d24a5",
+        "previous_input_git_blob": "675204bf15ff54c43c8f712834c3cf7dd4316a41",
+        "exact_new_coverage_scope": "new_full_semantic_source_read_recovery_v2_same_fixed_tree",
+        "note_must_not_already_have_scope": true,
+        "current_row_must_equal_full_note_plus_exact_scope": true,
+        "original_new_full_read_files_must_equal_notes": true,
+        "no_fields_deleted_or_ignored": true,
+        "original98_dependency_plan_unchanged": true,
+        "all_work_and_failure_budgets_unchanged": true,
+        "preceding_attempt_receiver_replayed": false,
+        "new_v2_execution_count_at_preparation": 0,
+        "formal_B36_credit_at_preparation": 0
+      }
+    }
+  ],
+  "process": [
+    {
+      "path": "/input/bytes",
+      "before_present": true,
+      "after_present": true,
+      "before": 13413,
+      "after": 14861
+    },
+    {
+      "path": "/input/sha256",
+      "before_present": true,
+      "after_present": true,
+      "before": "671fe6ddf1dec7cf016b242012e8ae3e1badb69f55b9e7c21d9b8af8e9075ac2",
+      "after": "e84c24d37dbd6f777cdaa5880daf6f0de62237bfcdd90cd3184fb6d53d71c203"
+    },
+    {
+      "path": "/input/git_blob",
+      "before_present": true,
+      "after_present": true,
+      "before": "675204bf15ff54c43c8f712834c3cf7dd4316a41",
+      "after": "2a1f5d71526a4ff3885d4af17b9e25ae32390c70"
+    },
+    {
+      "path": "/source/bytes",
+      "before_present": true,
+      "after_present": true,
+      "before": 57178,
+      "after": 57291
+    },
+    {
+      "path": "/source/sha256",
+      "before_present": true,
+      "after_present": true,
+      "before": "7bd7bb818fa54c7ea851db28660b56debf188480cb09aa2669e32461619d03b5",
+      "after": "1594ff5dc8b6b3eecd740dd2a59f6f5520f80e0385d27f2321711876768e2afd"
+    },
+    {
+      "path": "/source/git_blob",
+      "before_present": true,
+      "after_present": true,
+      "before": "eee8634257970ef4abb26f1387964f5cc39d24a5",
+      "after": "9a6c18c11d99482491b57c33ae531fbb68cb90ee"
+    },
+    {
+      "path": "/run/bytes",
+      "before_present": true,
+      "after_present": true,
+      "before": 10569,
+      "after": 10564
+    },
+    {
+      "path": "/run/sha256",
+      "before_present": true,
+      "after_present": true,
+      "before": "934b3f4dd5ce96ad641e4581f575b1ab97df638c4b076f8c32c4c650a368c9a8",
+      "after": "8955b00cf32055598b02845f428e43436efb86f9a9823dbddeb864f93e4ea6b0"
+    },
+    {
+      "path": "/run/git_blob",
+      "before_present": true,
+      "after_present": true,
+      "before": "6dd285d7cc54a4625296cf3693bf8e9fb90ec2a3",
+      "after": "c50a7a59a30508bcc64eabbdbe1389a860ce1ca0"
+    },
+    {
+      "path": "/functions_exec_bootstrap",
+      "before_present": true,
+      "after_present": true,
+      "before": "const r = await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:\"TrillionniumFoundation/hepta-private-ci\",blob_sha:\"6dd285d7cc54a4625296cf3693bf8e9fb90ec2a3\"});\nconst h = await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:\"TrillionniumFoundation/hepta-private-ci\",blob_sha:\"1fbd35d69d8e24fd9fa5d09de2212a68bf77990a\"});\nif(r.isError===true||h.isError===true||typeof r.structuredContent?.content!==\"string\"||typeof h.structuredContent?.content!==\"string\")throw Error(\"Complete reviewed control text required\");\nconst H = new Function(h.structuredContent.content+\"\\nreturn {pinText};\")();\nconst p=H.pinText(r.structuredContent.content);\nif(p.bytes!==10569||p.sha256!==\"934b3f4dd5ce96ad641e4581f575b1ab97df638c4b076f8c32c4c650a368c9a8\"||p.git_blob!==\"6dd285d7cc54a4625296cf3693bf8e9fb90ec2a3\")throw Error(\"ROOT-reviewed concrete B36 RUN identity\");\nconst AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;\nawait new AsyncFunction(\"tools\",\"store\",\"load\",\"text\",r.structuredContent.content)(tools,store,load,text);\n",
+      "after": "const r = await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:\"TrillionniumFoundation/hepta-private-ci\",blob_sha:\"c50a7a59a30508bcc64eabbdbe1389a860ce1ca0\"});\nconst h = await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:\"TrillionniumFoundation/hepta-private-ci\",blob_sha:\"1fbd35d69d8e24fd9fa5d09de2212a68bf77990a\"});\nif(r.isError===true||h.isError===true||typeof r.structuredContent?.content!==\"string\"||typeof h.structuredContent?.content!==\"string\")throw Error(\"Complete reviewed control text required\");\nconst H = new Function(h.structuredContent.content+\"\\nreturn {pinText};\")();\nconst p=H.pinText(r.structuredContent.content);\nif(p.bytes!==10564||p.sha256!==\"8955b00cf32055598b02845f428e43436efb86f9a9823dbddeb864f93e4ea6b0\"||p.git_blob!==\"c50a7a59a30508bcc64eabbdbe1389a860ce1ca0\")throw Error(\"ROOT-reviewed concrete B36 RUN identity\");\nconst AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;\nawait new AsyncFunction(\"tools\",\"store\",\"load\",\"text\",r.structuredContent.content)(tools,store,load,text);\n"
+    },
+    {
+      "path": "/run_store_key",
+      "before_present": true,
+      "after_present": true,
+      "before": "b36-git-js-independent-reception-v1",
+      "after": "b36-git-js-independent-reception-v2"
+    },
+    {
+      "path": "/dispatch",
+      "before_present": true,
+      "after_present": true,
+      "before": "Prepared concrete ROOT-only metadata invocation. Complete actual B35 v2 RESULT and separate ROOT fixed/DD25 acceptance are bound. ROOT full-reads the source delta, INPUT, RUN and this bootstrap, then uniquely executes. Existing B36 attempt state prevents replay; no prior receiver is invoked.",
+      "after": "New B36 v2 ROOT-only attempt after the preserved B36 v1 schema mismatch. ROOT full-reads the exact single-line source patch, final INPUT, RUN and this bootstrap, then uniquely executes. Existing v2 attempt state prevents replay. The original B36 v1 state and receiver are never replayed; only normally completed immutable transport pairs may be reused and must be independently hashed in the new core."
+    },
+    {
+      "path": "/transport/optional_retained_store_keys",
+      "before_present": true,
+      "after_present": true,
+      "before": [
+        "b35-git-js-independent-reception-v2:transport_files",
+        "b35-git-js-independent-reception-v1:transport_files",
+        "b34-git-js-independent-reception-v3:transport_files",
+        "b34-git-js-independent-reception-v1:transport_files"
+      ],
+      "after": [
+        "b36-git-js-independent-reception-v1:transport_files",
+        "b35-git-js-independent-reception-v2:transport_files",
+        "b35-git-js-independent-reception-v1:transport_files",
+        "b34-git-js-independent-reception-v3:transport_files",
+        "b34-git-js-independent-reception-v1:transport_files"
+      ]
+    },
+    {
+      "path": "/preserved_failure_history/B36_v1_ROOT",
+      "before_present": false,
+      "after_present": true,
+      "after": "2702618cfa439dc9dce83ae1e9ca8082c6d5f814"
+    },
+    {
+      "path": "/preserved_failure_history/B36_v1_FAILURE",
+      "before_present": false,
+      "after_present": true,
+      "after": "b8d5d3726797d552e5272deb7e6ede7c057eb61b"
+    },
+    {
+      "path": "/preserved_failure_history/B36_v1_ATTEMPT",
+      "before_present": false,
+      "after_present": true,
+      "after": "4f07be1bef5938b2f6ac0cedc99ab993aac3b967"
+    },
+    {
+      "path": "/repair_scope",
+      "before_present": false,
+      "after_present": true,
+      "after": {
+        "predecessor_prepared_delivery_git_blob": "fbef9e12a74d776a423d02fba731e3cd7021f4d0",
+        "previous_source_git_blob": "eee8634257970ef4abb26f1387964f5cc39d24a5",
+        "previous_input_git_blob": "675204bf15ff54c43c8f712834c3cf7dd4316a41",
+        "exact_new_coverage_scope": "new_full_semantic_source_read_recovery_v2_same_fixed_tree",
+        "note_must_not_already_have_scope": true,
+        "current_row_must_equal_full_note_plus_exact_scope": true,
+        "original_new_full_read_files_must_equal_notes": true,
+        "no_fields_deleted_or_ignored": true,
+        "original98_dependency_plan_unchanged": true,
+        "all_work_and_failure_budgets_unchanged": true,
+        "preceding_attempt_receiver_replayed": false,
+        "new_v2_execution_count_at_preparation": 0,
+        "formal_B36_credit_at_preparation": 0
+      }
+    },
+    {
+      "path": "/repair_steps",
+      "before_present": false,
+      "after_present": true,
+      "after": [
+        "Require the full original new-note row plus exactly scope=new_full_semantic_source_read_recovery_v2_same_fixed_tree; require the original note to lack scope. Do not remove fields or weaken whole-object comparison.",
+        "Keep original CURRENT_COVERAGE.new_full_read_files equal to the complete unaugmented SOURCE_READ_NOTES array. No original JSON or source record is edited.",
+        "Keep the dependency plan,98 originals,98 complete second-read hashes,LF slicing,duplicate keys,union/tree/classification/recovery/alias predicates and60s/4M/64MiB/8MiB/failure caps unchanged.",
+        "Prefer B36 v1 completed transport cache under its original key; remaining accepted caches remain unchanged. Never reuse a failed receiver result as normal.",
+        "Use a distinct v2 attempt/key/input/source; preserve B36 v1 full ROOT receipt,FAILURE andATTEMPT identities. Formal B36 coverage remains pending until new ROOT execution and acceptance."
+      ]
+    }
+  ],
+  "dependency_plan_full_text_unchanged": true,
+  "source_change": {
+    "hunks": 1,
+    "additions": 1,
+    "deletions": 1,
+    "old": {
+      "bytes": 57178,
+      "sha256": "7bd7bb818fa54c7ea851db28660b56debf188480cb09aa2669e32461619d03b5",
+      "git_blob": "eee8634257970ef4abb26f1387964f5cc39d24a5"
+    },
+    "new": {
+      "bytes": 57291,
+      "sha256": "1594ff5dc8b6b3eecd740dd2a59f6f5520f80e0385d27f2321711876768e2afd",
+      "git_blob": "9a6c18c11d99482491b57c33ae531fbb68cb90ee"
+    },
+    "exact_reverse_full_text_equal": true
+  },
+  "RUN_change": {
+    "old_key": "KEY=\"b36-git-js-independent-reception-v1\"",
+    "new_key": "KEY=\"b36-git-js-independent-reception-v2\"",
+    "old_input_line": "const INPUT_PIN={\"bytes\":13413,\"sha256\":\"671fe6ddf1dec7cf016b242012e8ae3e1badb69f55b9e7c21d9b8af8e9075ac2\",\"git_blob\":\"675204bf15ff54c43c8f712834c3cf7dd4316a41\"}; // Concrete B35 v2 normal result and ROOT formal acceptance bound.",
+    "new_input_line": "const INPUT_PIN={\"bytes\":14861,\"sha256\":\"e84c24d37dbd6f777cdaa5880daf6f0de62237bfcdd90cd3184fb6d53d71c203\",\"git_blob\":\"2a1f5d71526a4ff3885d4af17b9e25ae32390c70\"}; // New v2 scope comparator; original B36 v1 failure retained.",
+    "exact_reverse_text_equal": true
+  },
+  "candidate_receiver_executed": false
+}

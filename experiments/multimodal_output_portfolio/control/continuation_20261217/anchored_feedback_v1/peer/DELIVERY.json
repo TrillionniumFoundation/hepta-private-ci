@@ -1,0 +1,135 @@
+{
+  "schema": "anchored-feedback-final-independent-peer.v1",
+  "state": "STATIC_FULL_SOURCE_CONTRACT_REVIEW_COMPLETE_NO_EXECUTION",
+  "intended_library_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_anchor_feedback_proxy_peer_v1",
+  "local_materialization_claimed": false,
+  "author_delivery": {
+    "bytes": 10155,
+    "sha256": "931117d89f70a610475d75d452bba2012b038bc5a16377170573839bb34600e7",
+    "git_blob": "3d5218442b4dea1ef666619b4ef23768e7f00fe6"
+  },
+  "author_payload_count": 18,
+  "author_payload_bytes": 89592,
+  "payloads": [
+    {
+      "name": "SOURCE_REVIEW_ZH.md",
+      "bytes": 7038,
+      "sha256": "f062b379f55413efbad26df7d4087cf376cffdd8b643a47c239b718d9905eaaf",
+      "git_blob": "393784634bf7e740162c36001a8d93452bddbb7b",
+      "normal_create_fullfetch_equal": true
+    },
+    {
+      "name": "MATH_REVIEW_ZH.md",
+      "bytes": 4599,
+      "sha256": "2c462ff785626b34bba2681ac612aa6e78c6fff3e6ddb8d31cfc78176bccf2cd",
+      "git_blob": "b43d26c91e156fc8abc7663cc613dea61fe96fe5",
+      "normal_create_fullfetch_equal": true
+    },
+    {
+      "name": "CONTRACT_REVIEW_ZH.md",
+      "bytes": 2721,
+      "sha256": "041bb9499b578a15edaea037018c774cc04ede3a57a796e64df2f416c5c0beea",
+      "git_blob": "ee1eddb9f77085b44c845408b91641d637835402",
+      "normal_create_fullfetch_equal": true
+    },
+    {
+      "name": "READ_SCOPE.json",
+      "bytes": 9060,
+      "sha256": "51fe7c483cb727dc3845ee284092f2e5bcf28c1d3af656b8be68a948fc991fea",
+      "git_blob": "04508b905d2bb313d00c89c98fe1cdf89488d151",
+      "normal_create_fullfetch_equal": true
+    },
+    {
+      "name": "STATIC_METADATA.json",
+      "bytes": 12841,
+      "sha256": "45680bc7cbe7f7069aa6f56ff45a3fd0b23b057b02717fdba47f593044c32b34",
+      "git_blob": "cf18a662f648143c85c72c40228ed5f27674cbb4",
+      "normal_create_fullfetch_equal": true
+    }
+  ],
+  "payload_count": 5,
+  "payload_bytes": 36259,
+  "verdict": {
+    "blocking_static_issue_for_fixed14_functional_menu": false,
+    "functional_run_or_pass_claimed": false,
+    "full_actual_model_pipeline_ready": false,
+    "ROOT_only_unique_bounded_execution": true,
+    "not_VJP_or_quality_certificate": true
+  },
+  "final_sources": {
+    "kernel": "da83ea30476329cf4bb751005b7e6295ee08c425",
+    "graph": "db4d5a2a4f00264b5a5f7417f05dfa40134e2832",
+    "test": "772ff7b10c30a37dfdcab285afa2d0421d446490",
+    "runner": "8b9e48118c574dfedc4cd0860336d3ccc77b659b"
+  },
+  "final_input": "c853e5d0197e195d5bd2cc214ebf410e65c9498a",
+  "final_process": "c82baaaadd9d89c29d58549a18251342fb6654fa",
+  "full_source_lines": {
+    "kernel": 107,
+    "graph": 287,
+    "final_test": 214,
+    "final_runner": 206
+  },
+  "exact_proxy_delta": {
+    "schema": "anchored-proxy-static-delta-reception.v1",
+    "old_git": "e2fe98c1f1bd987f744150571c7db139699da156",
+    "new_git": "db4d5a2a4f00264b5a5f7417f05dfa40134e2832",
+    "delta_git": "2dc642e97e9ae74e8eb5fd3af2e6143bacb7bd72",
+    "old_lines": 207,
+    "new_lines": 287,
+    "hunks": 9,
+    "additions": 99,
+    "deletions": 19,
+    "full_forward_equal": true,
+    "full_reverse_equal": true,
+    "candidate_execution": false,
+    "source_import_AST_compile": false
+  },
+  "final_test_progress_relation": {
+    "old": {
+      "bytes": 10036,
+      "sha256": "91edef08d1e8e6701314c80a6e507dd2ffcefdb4453622f0842bba900c3a65be",
+      "git_blob": "bc8ac4a490fd5e28b34603e9569631f9abc265ec"
+    },
+    "final": {
+      "bytes": 10129,
+      "sha256": "573e4d8589c1a999dba0751e314c0aa4c66a8d93516bf58362d861717149673f",
+      "git_blob": "772ff7b10c30a37dfdcab285afa2d0421d446490"
+    },
+    "old_lines": 213,
+    "final_lines": 214,
+    "changes": [
+      {
+        "old": "def run_fixed(check):",
+        "new": "def run_fixed(check, progress):"
+      },
+      {
+        "inserted": "    progress.update(requests=reports, callback_records=records, counters=counters)\n"
+      }
+    ],
+    "reverse_full_text_equal": true,
+    "source_math_and14_menu_unchanged": true,
+    "source_executed": false
+  },
+  "metadata_checks": 68,
+  "all_metadata_passed": true,
+  "metadata_is_not_functional_test": true,
+  "followup_conditions": [
+    "Explicit new anchor loader unfreezes all16 blocks; old trainable_checkpoint binds677d.",
+    "Bind retained8 archives,exact quality fractions,all head/actor/public grouping commitments.",
+    "Any actual graph FD must reuse captured references instead of recalling quality_graph.",
+    "Fresh48 masked gradients/bases and2304Gram; originaltheta0 total radius and protected bytes.",
+    "Smaller rho requires adequate finite sigma range; uniform paper upper exponent148 is available,old142 not universal.",
+    "All actual96kappa/three-law/partition/F32/filter gates remain; thetaF still absent."
+  ],
+  "new_ROOT_launcher_outside_author18_package_peer": true,
+  "author_frozen_package_modified": false,
+  "operations": {
+    "functional_tests": 0,
+    "source_import_AST_compile": 0,
+    "model_VJP_codec_solver": 0,
+    "H": 0,
+    "refs": 0,
+    "repository_semantic_coverage_increment": 0
+  }
+}

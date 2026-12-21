@@ -1,0 +1,197 @@
+{
+  "schema": "anchored-functional-v2-independent-static-control-reception.v1",
+  "normal": true,
+  "metadata_only": true,
+  "candidate_execution": false,
+  "full_runner_read_lines": 214,
+  "reverse_exactly_equals_original": true,
+  "replacements": [
+    {
+      "before": "        signal.setitimer(signal.ITIMER_REAL, 0)\n",
+      "after_count": 2
+    },
+    {
+      "before": "        PROGRESS[\"stage\"] = \"fixed_synthetic_requests\"\n",
+      "after_count": 1
+    },
+    {
+      "before": "        PROGRESS[\"stage\"] = \"Torch_and_frozen_kernel_import\"\n        import torch\n",
+      "after_count": 1
+    },
+    {
+      "before": "\"original single CPU0 and nice15\"",
+      "after_count": 1
+    },
+    {
+      "before": "sorted(os.sched_getaffinity(0)) == [0]",
+      "after_count": 1
+    },
+    {
+      "before": "    resource.setrlimit(resource.RLIMIT_CPU, (12, 13))\n",
+      "after_count": 1
+    },
+    {
+      "before": "import argparse\n",
+      "after_count": 1
+    }
+  ],
+  "input_changes": [
+    {
+      "path": "sources.runner.bytes",
+      "before": 9420,
+      "after": 10199
+    },
+    {
+      "path": "sources.runner.sha256",
+      "before": "7379427106b8246331c0e3c08a6fadb03ac60aaa95adf021898c0e73376df74c",
+      "after": "ee005575a133c34ed26f5af472ed0c82d7df6de4b6ad44eb8e5e944cc9e18573"
+    },
+    {
+      "path": "sources.runner.git_blob",
+      "before": "8b9e48118c574dfedc4cd0860336d3ccc77b659b",
+      "after": "62f41afc4cc90e43a7bde7173563674a369c0afc"
+    },
+    {
+      "path": "runtime.cpu_affinity.0",
+      "before": 0,
+      "after": 5
+    }
+  ],
+  "process_changes": [
+    {
+      "path": "schema",
+      "before": "anchored-feedback-functional-process.v1",
+      "after": "anchored-feedback-functional-process.v2"
+    },
+    {
+      "path": "task_root",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v1",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v2"
+    },
+    {
+      "path": "inputs_directory",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v1/inputs",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v2/inputs"
+    },
+    {
+      "path": "output_directory",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v1/work/functional_actual_one",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v2/work/functional_actual_one"
+    },
+    {
+      "path": "argv.1",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v1/inputs/run_functional.py",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v2/inputs/run_functional.py"
+    },
+    {
+      "path": "argv.3",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v1/inputs/FUNCTIONAL_INPUT.json",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-anchored-feedback-functional-v2/inputs/FUNCTIONAL_INPUT.json"
+    },
+    {
+      "path": "argv.5",
+      "before": "11f08da14f88e28cbf2719f196661c6bae70133ba7bd1216b90551a8ab327d5b",
+      "after": "c92b0bbb487c792a141ec73fd0dd91cf3424db839b3c3910ee59f362e263d1ec"
+    },
+    {
+      "path": "input.bytes",
+      "before": 2080,
+      "after": 2081
+    },
+    {
+      "path": "input.sha256",
+      "before": "11f08da14f88e28cbf2719f196661c6bae70133ba7bd1216b90551a8ab327d5b",
+      "after": "c92b0bbb487c792a141ec73fd0dd91cf3424db839b3c3910ee59f362e263d1ec"
+    },
+    {
+      "path": "input.git_blob",
+      "before": "c853e5d0197e195d5bd2cc214ebf410e65c9498a",
+      "after": "be1bb8ce7e4ad86171e8e2b0cdaedf7f60f2a5f5"
+    },
+    {
+      "path": "staged_files.2.bytes",
+      "before": 9420,
+      "after": 10199
+    },
+    {
+      "path": "staged_files.2.sha256",
+      "before": "7379427106b8246331c0e3c08a6fadb03ac60aaa95adf021898c0e73376df74c",
+      "after": "ee005575a133c34ed26f5af472ed0c82d7df6de4b6ad44eb8e5e944cc9e18573"
+    },
+    {
+      "path": "staged_files.2.git_blob",
+      "before": "8b9e48118c574dfedc4cd0860336d3ccc77b659b",
+      "after": "62f41afc4cc90e43a7bde7173563674a369c0afc"
+    },
+    {
+      "path": "staged_files.3.bytes",
+      "before": 2080,
+      "after": 2081
+    },
+    {
+      "path": "staged_files.3.sha256",
+      "before": "11f08da14f88e28cbf2719f196661c6bae70133ba7bd1216b90551a8ab327d5b",
+      "after": "c92b0bbb487c792a141ec73fd0dd91cf3424db839b3c3910ee59f362e263d1ec"
+    },
+    {
+      "path": "staged_files.3.git_blob",
+      "before": "c853e5d0197e195d5bd2cc214ebf410e65c9498a",
+      "after": "be1bb8ce7e4ad86171e8e2b0cdaedf7f60f2a5f5"
+    },
+    {
+      "path": "resource_contract.affinity.0",
+      "before": 0,
+      "after": 5
+    },
+    {
+      "path": "first_attempt_preserved",
+      "after": {
+        "job": "1a29715d2a6-d253-26b4",
+        "terminal_state": "failed",
+        "H_exit_code": 1,
+        "inner_service_result": "timeout",
+        "inner_wall_seconds": 30.237,
+        "inner_CPU_seconds": 0.716,
+        "outer_H_timed_out": false,
+        "original_runner_ADMISSION_present": true,
+        "original_other_normal_outputs_present": false
+      }
+    },
+    {
+      "path": "change_basis",
+      "after": {
+        "current_observation_job": "1a29718cfcd-d253-26d6",
+        "sample_seconds": 0.5006189057603478,
+        "CPU0_busy_fraction": 1,
+        "CPU5_busy_fraction": 0,
+        "claim": "Prospective scheduling choice based on a post-failure sample; does not establish prior stall cause.",
+        "scientific_menu_kernel_test_unchanged": true,
+        "all_numerical_and_work_budgets_unchanged": true,
+        "traceback_timer_seconds": 15
+      }
+    }
+  ],
+  "pins": {
+    "runner": {
+      "bytes": 10199,
+      "sha256": "ee005575a133c34ed26f5af472ed0c82d7df6de4b6ad44eb8e5e944cc9e18573",
+      "git_blob": "62f41afc4cc90e43a7bde7173563674a369c0afc"
+    },
+    "INPUT": {
+      "bytes": 2081,
+      "sha256": "c92b0bbb487c792a141ec73fd0dd91cf3424db839b3c3910ee59f362e263d1ec",
+      "git_blob": "be1bb8ce7e4ad86171e8e2b0cdaedf7f60f2a5f5"
+    },
+    "PROCESS": {
+      "bytes": 4404,
+      "sha256": "e40b316d2b57e492111e86ed0091918d95966bab5c9c1f02c22840d250c2a016",
+      "git_blob": "f75fe2ba33309767fab1e730503833bdf51d73e6"
+    },
+    "CONTROL_DELTA": {
+      "bytes": 3249,
+      "sha256": "e5a139edb4fa52f3d0a7a054ce05750787edf4bb76f80f77aeae4c74c922b560",
+      "git_blob": "a5039634a66d224bc0f71e4a8e150bb6015e17f5"
+    }
+  },
+  "preparation_fetch_note": "One malformed PROCESS SHA string was rejected before correct full normal fetch; no scientific or candidate call."
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "anchored-feedback-fixed-menu.v1",
+  "requests": [
+    "zero_offset_preserves_F32_words",
+    "dyadic_nonzero_offset",
+    "first_order_identity_VJP",
+    "image_codec_feedback_scale",
+    "audio_codec_feedback_scale",
+    "video_codec_feedback_scale",
+    "shared_theta_full_chain",
+    "frozen_feedback_control",
+    "zero_feedback_coupling",
+    "reject_soft_shape",
+    "reject_soft_dtype",
+    "reject_actual_dtype",
+    "reject_trainable_reference",
+    "reject_nonfinite_soft"
+  ],
+  "valid_requests": 9,
+  "expected_ValueErrors": 5,
+  "autograd_calls": 8,
+  "FD_evaluations": 2,
+  "smooth_feedback_calls": 3,
+  "smooth_raw_samples": 31360,
+  "custom_forward_entered": 16,
+  "custom_forward_returned": 11,
+  "custom_backward_entered": 5,
+  "custom_backward_returned": 5,
+  "actual_model_menu_executed_here": false
+}
