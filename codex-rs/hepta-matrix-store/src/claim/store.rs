@@ -50,7 +50,11 @@ impl MatrixDurableStore {
             let current: i64 = sqlx::query_scalar(
                 "SELECT COUNT(*) FROM outbox_messages
                  WHERE stable_txn_id = ? AND state = 'in_flight'
-                   AND attempts = ? AND lease_until_ms = ? AND updated_at_ms = ?",
+                   AND attempts = ? AND lease_until_ms = ? AND updated_at_ms = ?
+                   AND NOT EXISTS (
+                       SELECT 1 FROM outbox_unresolved AS unresolved
+                       WHERE unresolved.stable_txn_id = outbox_messages.stable_txn_id
+                   )",
             )
             .bind(identity.stable_txn_id.as_str())
             .bind(to_i64(identity.attempt)?)

@@ -9,6 +9,8 @@
 mod claim;
 mod dispatch;
 mod model;
+#[path = "outbox_unresolved.rs"]
+mod outbox_unresolved;
 mod rand;
 mod store;
 
@@ -56,6 +58,7 @@ pub use model::RoomBinding;
 pub use model::RoomBindingDraft;
 pub use model::RoomThreadBinding;
 pub use model::RoomThreadBindingDraft;
+pub use outbox_unresolved::OutboxUnresolvedRecord;
 pub use store::MatrixDurableError;
 pub use store::MatrixDurableStore;
 pub use store::MatrixRecoveryDisposition;

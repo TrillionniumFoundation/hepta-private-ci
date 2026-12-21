@@ -1730,6 +1730,10 @@ impl MatrixDurableStore {
                     SELECT 1 FROM matrix_dispatch_legacy_content_holds AS hold
                     WHERE hold.stable_txn_id = outbox.stable_txn_id
                    )
+               AND NOT EXISTS (
+                   SELECT 1 FROM outbox_unresolved AS unresolved
+                   WHERE unresolved.stable_txn_id = outbox.stable_txn_id
+               )
                AND (
                     (
                      state IN ('pending', 'retry_scheduled') AND next_attempt_at_ms <= ?
@@ -1915,6 +1919,9 @@ impl MatrixDurableStore {
         let (existing, _) = outbox_by_logical_txn_tx(&mut transaction, txn_id)
             .await?
             .ok_or(MatrixDurableError::Conflict)?;
+        if existing.stable_txn_id != *txn_id {
+            return Err(MatrixDurableError::Conflict);
+        }
         // Exact terminal/retry replay is a lost-ack recovery read. A later
         // room tombstone must not erase the already-durable outcome.
         if let Some(idempotent) = transition.idempotent_result(&existing) {
@@ -1923,6 +1930,20 @@ impl MatrixDurableStore {
         }
         if existing.state != OutboxState::InFlight || existing.attempts != expected_attempt {
             return Err(MatrixDurableError::Conflict);
+        }
+        let unresolved_attempt: Option<i64> =
+            sqlx::query_scalar("SELECT attempts FROM outbox_unresolved WHERE stable_txn_id = ?")
+                .bind(existing.stable_txn_id.as_str())
+                .fetch_optional(&mut *transaction)
+                .await
+                .map_err(unavailable)?;
+        if let Some(attempt) = unresolved_attempt {
+            if to_u64(attempt)? != expected_attempt {
+                return Err(MatrixDurableError::Corrupt);
+            }
+            if matches!(transition, OutboxTransition::Retry { .. }) {
+                return Err(MatrixDurableError::Conflict);
+            }
         }
         // A room fence prevents new claims, but the holder of the exact
         // already-issued attempt may still record its observed result. This
@@ -1964,6 +1985,14 @@ impl MatrixDurableStore {
         .map_err(unavailable)?;
         if updated.rows_affected() != 1 {
             return Err(MatrixDurableError::Conflict);
+        }
+        if unresolved_attempt.is_some() {
+            sqlx::query("DELETE FROM outbox_unresolved WHERE stable_txn_id = ? AND attempts = ?")
+                .bind(existing.stable_txn_id.as_str())
+                .bind(to_i64(expected_attempt)?)
+                .execute(&mut *transaction)
+                .await
+                .map_err(unavailable)?;
         }
         self.append_change(
             &mut transaction,
@@ -3985,6 +4014,7 @@ async fn verify_store(
     }
     verify_matrix_v2_schema(pool).await?;
     verify_matrix_dispatch_schema(pool).await?;
+    crate::outbox_unresolved::verify_storage(pool).await?;
     let row =
         sqlx::query("SELECT schema_version, owner_agent_id FROM matrix_meta WHERE singleton = 1")
             .fetch_one(pool)
