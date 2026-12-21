@@ -1,0 +1,13 @@
+{
+  "after_decimal": "1",
+  "before_decimal": "0",
+  "changed_field": "observations[0].candidate_native.values[0]",
+  "checker_sha256": "70fffc33caaea54373afd9c5fc54bac470965f935e070510d23c17ee64a01723",
+  "expected_measurement_sha256": "342010ab701f15580e2ab26fbfd09b24467e90d6fcc1c5cb6c57a995febca260",
+  "modified_measurement_sha256": "9effce88c26ab2f58acd6d4f77ef728f6a8ecf00ea8755d3a417adce7b0b8d42",
+  "returncode": 1,
+  "sha_argument_updated_to_modified_bytes": true,
+  "status": "PASS_REJECTED_CHANGED_RETURN_WITH_UPDATED_SHA",
+  "stderr": "Traceback (most recent call last):\n  File \"/tmp/hepta-trace-recovery-d01ae8c518bc/payload/experiments/trace_useful_learning_v2/hia_q48_wide_accumulator_20261221/reference_and_check.py\", line 236, in <module>\n    main()\n  File \"/tmp/hepta-trace-recovery-d01ae8c518bc/payload/experiments/trace_useful_learning_v2/hia_q48_wide_accumulator_20261221/reference_and_check.py\", line 233, in main\n    check(args.root, args.measurements, args.measurement_sha256)\n  File \"/tmp/hepta-trace-recovery-d01ae8c518bc/payload/experiments/trace_useful_learning_v2/hia_q48_wide_accumulator_20261221/reference_and_check.py\", line 165, in check\n    assert got[\"values\"] == expected[\"values\"], (index, field, got, expected)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (0, 'candidate_native', {'elapsed_ns': '11318', 'mismatch': False, 'status': 'returned', 'values': [1]}, {'status': 'returned', 'values': [0]})\n",
+  "stdout": ""
+}

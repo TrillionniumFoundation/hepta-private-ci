@@ -1,0 +1,196 @@
+{
+  "driver_sha256": "d159cd77dc170044e119c1824f1cd5241a97fbe77163647c99bc8373efefd17a",
+  "elapsed_seconds_including_python_checks_and_trace_writes": 2.47363872313872,
+  "execution_kind": "new host-native ctypes calls to previously emitted identical HIA ELF",
+  "finished_utc": "2026-12-21T15:20:33.931691+00:00",
+  "limitations": [
+    "three finite fixed trajectories, not all possible input sequences",
+    "host tuple commit is not a production state transaction",
+    "no row provenance, ownership integration, or general i128 API",
+    "no new all-input signed native lowering-refinement receipt"
+  ],
+  "logical_rows": 196608,
+  "native_hia_evaluate_request_created": false,
+  "native_library_path_at_execution": "/tmp/hepta-trace-recovery-d01ae8c518bc/payload/experiments/trace_useful_learning_v2/hia_q48_full_streams_20261221/native/q48_accumulator.so",
+  "native_library_sha256_before_and_after": "0c9af046f22e18146e9fd144ce82810e3fc3863b913045ccc367a7652ce80b6e",
+  "native_scalar_calls": 589824,
+  "plan_sha256": "f3e4d5c46fd1345f3ea6d7877d8a79fad44618dcce953e1d8542ade96a35299f",
+  "platform": {
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "long_bits": 64,
+    "machine": "x86_64",
+    "pointer_bits": 64,
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "system": "Linux"
+  },
+  "schema": "hepta-q48-three-full-streams-result-v1",
+  "started_utc": "2026-12-21T15:20:31.457904+00:00",
+  "status": "PASS",
+  "streams": [
+    {
+      "block_end_states": [
+        {
+          "block_index": 0,
+          "hi": "64",
+          "lo": "0",
+          "n": 65536,
+          "value": "1180591620717411303424"
+        }
+      ],
+      "checks_performed_for_every_row": [
+        "same_old_tuple_for_all_selectors",
+        "old_state_matches_integer_oracle",
+        "all_three_native_returns_obtained_before_host_commit",
+        "decoded_native_sum_equals_previous_oracle_plus_x_times_y",
+        "returned_count_equals_previous_count_plus_one",
+        "input_and_output_bounds"
+      ],
+      "final_state": {
+        "hi": "64",
+        "lo": "0",
+        "n": 65536,
+        "value": "1180591620717411303424"
+      },
+      "initial_state": {
+        "hi": "0",
+        "lo": "0",
+        "n": 0,
+        "value": "0"
+      },
+      "logical_rows": 65536,
+      "name": "all_positive",
+      "native_scalar_calls": 196608,
+      "negative_low_word_wraps": 0,
+      "observed_max_value": "1180591620717411303424",
+      "observed_min_value": "0",
+      "positive_low_word_wraps": 64,
+      "trace": {
+        "compression": "gzip; mtime=0; empty stored filename",
+        "file_bytes": 497081,
+        "file_sha256": "513743c0efc80f161c7363e257a038185b72232a81a7a88d3862c92827f0aba1",
+        "path": "all_positive.trace.bin.gz",
+        "record_bytes": 52,
+        "record_format": "<IqQiiQQQ",
+        "records": 65536,
+        "uncompressed_bytes": 3407872,
+        "uncompressed_sha256": "b55aa43bf6cfd62b24676cf808fb9a04a89db62c7c0db0afcb40f8acced3034f"
+      }
+    },
+    {
+      "block_end_states": [
+        {
+          "block_index": 0,
+          "hi": "-64",
+          "lo": "0",
+          "n": 65536,
+          "value": "-1180591620717411303424"
+        }
+      ],
+      "checks_performed_for_every_row": [
+        "same_old_tuple_for_all_selectors",
+        "old_state_matches_integer_oracle",
+        "all_three_native_returns_obtained_before_host_commit",
+        "decoded_native_sum_equals_previous_oracle_plus_x_times_y",
+        "returned_count_equals_previous_count_plus_one",
+        "input_and_output_bounds"
+      ],
+      "final_state": {
+        "hi": "-64",
+        "lo": "0",
+        "n": 65536,
+        "value": "-1180591620717411303424"
+      },
+      "initial_state": {
+        "hi": "0",
+        "lo": "0",
+        "n": 0,
+        "value": "0"
+      },
+      "logical_rows": 65536,
+      "name": "all_negative",
+      "native_scalar_calls": 196608,
+      "negative_low_word_wraps": 64,
+      "observed_max_value": "0",
+      "observed_min_value": "-1180591620717411303424",
+      "positive_low_word_wraps": 0,
+      "trace": {
+        "compression": "gzip; mtime=0; empty stored filename",
+        "file_bytes": 542912,
+        "file_sha256": "21fc3a78e54597b81c312a775c6df4788df854735db4e8b6718c03faa9d5b1f2",
+        "path": "all_negative.trace.bin.gz",
+        "record_bytes": 52,
+        "record_format": "<IqQiiQQQ",
+        "records": 65536,
+        "uncompressed_bytes": 3407872,
+        "uncompressed_sha256": "267522c65e1b56e9165017d2dbd1b3f9291eb247ec425e4b961373731e3dffeb"
+      }
+    },
+    {
+      "block_end_states": [
+        {
+          "block_index": 0,
+          "hi": "16",
+          "lo": "0",
+          "n": 16384,
+          "value": "295147905179352825856"
+        },
+        {
+          "block_index": 1,
+          "hi": "-16",
+          "lo": "0",
+          "n": 49152,
+          "value": "-295147905179352825856"
+        },
+        {
+          "block_index": 2,
+          "hi": "0",
+          "lo": "0",
+          "n": 65536,
+          "value": "0"
+        }
+      ],
+      "checks_performed_for_every_row": [
+        "same_old_tuple_for_all_selectors",
+        "old_state_matches_integer_oracle",
+        "all_three_native_returns_obtained_before_host_commit",
+        "decoded_native_sum_equals_previous_oracle_plus_x_times_y",
+        "returned_count_equals_previous_count_plus_one",
+        "input_and_output_bounds"
+      ],
+      "final_state": {
+        "hi": "0",
+        "lo": "0",
+        "n": 65536,
+        "value": "0"
+      },
+      "initial_state": {
+        "hi": "0",
+        "lo": "0",
+        "n": 0,
+        "value": "0"
+      },
+      "logical_rows": 65536,
+      "name": "positive_negative_positive",
+      "native_scalar_calls": 196608,
+      "negative_low_word_wraps": 32,
+      "observed_max_value": "295147905179352825856",
+      "observed_min_value": "-295147905179352825856",
+      "positive_low_word_wraps": 32,
+      "trace": {
+        "compression": "gzip; mtime=0; empty stored filename",
+        "file_bytes": 521500,
+        "file_sha256": "1a977c06f4e611284d80e7a47b94b52624f832d7cb4fa6ae37887df19b4f7998",
+        "path": "positive_negative_positive.trace.bin.gz",
+        "record_bytes": 52,
+        "record_format": "<IqQiiQQQ",
+        "records": 65536,
+        "uncompressed_bytes": 3407872,
+        "uncompressed_sha256": "e43d41c494061a22d15755fd47215f4fcc65c88b3b7191129fcf416d928ed411"
+      }
+    }
+  ],
+  "timing_scope": "execution provenance only; no performance comparison"
+}

@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "python3 -c 'import json,platform,sys,ctypes; print(json.dumps({\"system\":platform.system(),\"machine\":platform.machine(),\"python\":sys.version,\"pointer_bits\":ctypes.sizeof(ctypes.c_void_p)*8,\"long_bits\":ctypes.sizeof(ctypes.c_long)*8,\"libc\":platform.libc_ver()}))'"
+    ],
+    "created_unix_ms": 1797866189353,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/bin/sh",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2992cf229-d253-426e",
+    "idempotency_key": "hia-q48-stream-platform-d01ae8c518bc-20261221",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2992cf229-d253-426e",
+    "request_digest": "a64fd4ef1cc414c4d85bab783a2f24968f0f1cf9ce8bee2f08ad947897e48be5",
+    "request_fingerprint": 11984031256901063876,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2992cf229-d253-426e"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2992cf229-d253-426e"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

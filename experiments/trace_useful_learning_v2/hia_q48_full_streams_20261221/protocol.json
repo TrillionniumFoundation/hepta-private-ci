@@ -1,0 +1,65 @@
+{
+  "schema": "hepta-q48-three-full-streams-v1",
+  "native_artifact_sha256": "0c9af046f22e18146e9fd144ce82810e3fc3863b913045ccc367a7652ce80b6e",
+  "source_sha256": "b93079c3285d278be4d2d08e119c6f91f733f3c66602aa6b9fd80470b2873de2",
+  "export": "q48_accumulate_word",
+  "abi": "uint64_t(int64_t,uint64_t,int32_t,int32_t,uint32_t,uint8_t)",
+  "row_limit": 65536,
+  "input_magnitude": "134217728",
+  "per_row_product_magnitude": "18014398509481984",
+  "terminal_magnitude": "1180591620717411303424",
+  "trace_record_format": "<IqQiiQQQ",
+  "trace_record_fields": [
+    "input_n",
+    "input_hi",
+    "input_lo",
+    "input_x",
+    "input_y",
+    "returned_lo",
+    "returned_hi_bits",
+    "returned_next_n"
+  ],
+  "streams": [
+    {
+      "name": "all_positive",
+      "blocks": [
+        {
+          "rows": 65536,
+          "x": "134217728",
+          "y": "134217728"
+        }
+      ]
+    },
+    {
+      "name": "all_negative",
+      "blocks": [
+        {
+          "rows": 65536,
+          "x": "-134217728",
+          "y": "134217728"
+        }
+      ]
+    },
+    {
+      "name": "positive_negative_positive",
+      "blocks": [
+        {
+          "rows": 16384,
+          "x": "134217728",
+          "y": "134217728"
+        },
+        {
+          "rows": 32768,
+          "x": "-134217728",
+          "y": "134217728"
+        },
+        {
+          "rows": 16384,
+          "x": "134217728",
+          "y": "134217728"
+        }
+      ]
+    }
+  ],
+  "scope": "New direct native finite executions of the previously emitted identical ELF. Host tuples represent state; all three selectors use the same old tuple. No production-owner integration or universal native proof."
+}

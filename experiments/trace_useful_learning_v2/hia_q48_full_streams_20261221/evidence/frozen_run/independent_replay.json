@@ -1,0 +1,59 @@
+{
+  "native_calls_made_by_this_replay": 0,
+  "observed_native_return_words": 589824,
+  "oracle": "exact Python integers; independent closed-form block prefixes",
+  "plan_sha256": "f3e4d5c46fd1345f3ea6d7877d8a79fad44618dcce953e1d8542ade96a35299f",
+  "result_sha256": "f10bf592bbd48094fb9f110dabcc4b314c55a3be7b702f01979168c3d5eb8844",
+  "schema": "hepta-q48-full-stream-trace-replay-v1",
+  "scope": "checks recorded observations and summaries; not a new native execution or universal proof",
+  "status": "PASS",
+  "streams": [
+    {
+      "compressed_trace_sha256": "513743c0efc80f161c7363e257a038185b72232a81a7a88d3862c92827f0aba1",
+      "final_state": {
+        "hi": "64",
+        "lo": "0",
+        "n": 65536,
+        "value": "1180591620717411303424"
+      },
+      "maximum": "1180591620717411303424",
+      "minimum": "0",
+      "name": "all_positive",
+      "observed_native_return_words": 196608,
+      "uncompressed_trace_sha256": "b55aa43bf6cfd62b24676cf808fb9a04a89db62c7c0db0afcb40f8acced3034f",
+      "verified_rows": 65536
+    },
+    {
+      "compressed_trace_sha256": "21fc3a78e54597b81c312a775c6df4788df854735db4e8b6718c03faa9d5b1f2",
+      "final_state": {
+        "hi": "-64",
+        "lo": "0",
+        "n": 65536,
+        "value": "-1180591620717411303424"
+      },
+      "maximum": "0",
+      "minimum": "-1180591620717411303424",
+      "name": "all_negative",
+      "observed_native_return_words": 196608,
+      "uncompressed_trace_sha256": "267522c65e1b56e9165017d2dbd1b3f9291eb247ec425e4b961373731e3dffeb",
+      "verified_rows": 65536
+    },
+    {
+      "compressed_trace_sha256": "1a977c06f4e611284d80e7a47b94b52624f832d7cb4fa6ae37887df19b4f7998",
+      "final_state": {
+        "hi": "0",
+        "lo": "0",
+        "n": 65536,
+        "value": "0"
+      },
+      "maximum": "295147905179352825856",
+      "minimum": "-295147905179352825856",
+      "name": "positive_negative_positive",
+      "observed_native_return_words": 196608,
+      "uncompressed_trace_sha256": "e43d41c494061a22d15755fd47215f4fcc65c88b3b7191129fcf416d928ed411",
+      "verified_rows": 65536
+    }
+  ],
+  "verified_rows": 196608,
+  "verifier_sha256": "2188ec1cdff61318b50e1697ae771bcdd95ce3419de7ddb86f128e4ed76db7ec"
+}

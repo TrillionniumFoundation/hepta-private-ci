@@ -1,0 +1,85 @@
+hia-asm.v1 hepta.hia.program.v6 hepta_q48_wide_accumulator
+exports(q48_accumulate_word)
+fn q48_within_bound(h:i64,l:u64,n:u32) -> (bool) effects(trap) entry(bound_entry)
+block bound_entry(h:i64,l:u64,n:u32)
+  n64:u64 = int.cast(n) {"mode":"checked"}
+  shift10:u64 = const() {"value":10}
+  shift54:u64 = const() {"value":54}
+  mask10:u64 = const() {"value":1023}
+  zero_u:u64 = const() {"value":0}
+  zero_i:i64 = const() {"value":0}
+  one_i:i64 = const() {"value":1}
+  bh_u:u64 = int.shr.checked(n64,shift10)
+  nlow:u64 = bit.and(n64,mask10)
+  bl:u64 = int.shl.checked(nlow,shift54)
+  bh:i64 = int.cast(bh_u) {"mode":"checked"}
+  neg_bh:i64 = int.neg.checked(bh)
+  bl_zero:bool = compare.eq(bl,zero_u)
+  adjustment:i64 = select(bl_zero,zero_i,one_i)
+  lower_h:i64 = int.sub.checked(neg_bh,adjustment)
+  lower_l:u64 = int.sub.wrap(zero_u,bl)
+  upper_h_lt:bool = compare.lt(h,bh)
+  upper_h_eq:bool = compare.eq(h,bh)
+  upper_l_le:bool = compare.le(l,bl)
+  upper_equal:bool = bool.and(upper_h_eq,upper_l_le)
+  upper_ok:bool = bool.or(upper_h_lt,upper_equal)
+  lower_h_gt:bool = compare.gt(h,lower_h)
+  lower_h_eq:bool = compare.eq(h,lower_h)
+  lower_l_ge:bool = compare.ge(l,lower_l)
+  lower_equal:bool = bool.and(lower_h_eq,lower_l_ge)
+  lower_ok:bool = bool.or(lower_h_gt,lower_equal)
+  bounded:bool = bool.and(upper_ok,lower_ok)
+  ret(bounded)
+end
+fn q48_accumulate_word(hi:i64,lo:u64,x:i32,y:i32,n:u32,word:u8) -> (u64) effects(trap) entry(entry)
+block entry(hi:i64,lo:u64,x:i32,y:i32,n:u32,word:u8)
+  min_feature:i32 = const() {"value":-134217728}
+  max_feature:i32 = const() {"value":134217728}
+  row_cap:u32 = const() {"value":65536}
+  max_word:u8 = const() {"value":2}
+  x_low:bool = compare.ge(x,min_feature)
+  x_high:bool = compare.le(x,max_feature)
+  y_low:bool = compare.ge(y,min_feature)
+  y_high:bool = compare.le(y,max_feature)
+  x_ok:bool = bool.and(x_low,x_high)
+  y_ok:bool = bool.and(y_low,y_high)
+  features_ok:bool = bool.and(x_ok,y_ok)
+  rows_ok:bool = compare.lt(n,row_cap)
+  word_ok:bool = compare.le(word,max_word)
+  state_ok:bool = call(hi,lo,n) {"function":"q48_within_bound"}
+  inputs_ok:bool = bool.and(features_ok,rows_ok)
+  selector_state_ok:bool = bool.and(word_ok,state_ok)
+  allowed:bool = bool.and(inputs_ok,selector_state_ok)
+  branch allowed compute(hi,lo,x,y,n,word) reject()
+block compute(ch:i64,cl:u64,cx:i32,cy:i32,cn:u32,cword:u8)
+  x64:i64 = int.cast(cx) {"mode":"checked"}
+  y64:i64 = int.cast(cy) {"mode":"checked"}
+  product:i64 = int.mul.checked(x64,y64)
+  product_low:u64 = int.cast(product) {"mode":"wrap"}
+  next_low:u64 = int.add.wrap(cl,product_low)
+  carry:bool = compare.lt(next_low,cl)
+  calc_zero:i64 = const() {"value":0}
+  calc_one:i64 = const() {"value":1}
+  calc_minus_one:i64 = const() {"value":-1}
+  product_negative:bool = compare.lt(product,calc_zero)
+  sign_extension:i64 = select(product_negative,calc_minus_one,calc_zero)
+  carry_i:i64 = select(carry,calc_one,calc_zero)
+  high_signed:i64 = int.add.checked(ch,sign_extension)
+  next_high:i64 = int.add.checked(high_signed,carry_i)
+  row_one:u32 = const() {"value":1}
+  next_n:u32 = int.add.checked(cn,row_one)
+  result_ok:bool = call(next_high,next_low,next_n) {"function":"q48_within_bound"}
+  branch result_ok publish(next_high,next_low,next_n,cword) reject()
+block publish(rh:i64,rl:u64,rn:u32,rword:u8)
+  high_bits:u64 = int.cast(rh) {"mode":"wrap"}
+  count_bits:u64 = int.cast(rn) {"mode":"checked"}
+  low_selector:u8 = const() {"value":0}
+  high_selector:u8 = const() {"value":1}
+  want_low:bool = compare.eq(rword,low_selector)
+  want_high:bool = compare.eq(rword,high_selector)
+  high_or_count:u64 = select(want_high,high_bits,count_bits)
+  result:u64 = select(want_low,rl,high_or_count)
+  ret(result)
+block reject()
+  trap bounds
+end

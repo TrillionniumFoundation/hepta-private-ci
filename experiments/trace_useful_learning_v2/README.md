@@ -115,7 +115,7 @@ lifetime lineage，不能新建 scope 重置同一学习谱系的预算。
 | 模型采用 | artifact、selection/install 组件 | 同一 parent/candidate 经评价、冷加载并完成下一任务 |
 | Circuit 生长 | 稀疏路由、有限树、条件化保持实验 | 真任务净收益、自动上下文、长期保持 |
 | Foundation model | 尚无该层级实证 | 多教师多任务共同表示、迁移能力、强同预算基线 |
-| HIA | 新直接 x86-64 编译及14次原生调用互操作 | 生产 i128/Q48 全范围、完整学习与使用接线 |
+| HIA | Q48双字矩累积、182次边界调用及3条满容量原生流 | 完整学习/owner接线与全输入native refinement |
 
 [来源接线审查](SOURCE_ROW_INTEGRATION_AUDIT_20261221.md)定位了实际缺口：
 现有 Replay host 训练 tabular artifact，尚无 HeadTrainingRow/Statistics/RidgeLearner
@@ -135,7 +135,16 @@ HIA 当前入口已完成一次新的 source/context/Core 检查、直接 x86-64
 Core接纳、同实现编码重建和有限原生执行的验证范围在记录中分别保留。
 
 生产合约使用i128存储Q48矩，最坏累积达到2^70；当前读取的HIA Core标量目录最大64位。
-完整生产数值域的宽整数互操作仍未验证。此前缺失Python路径而exit127的
+后续[Q48双字累积](hia_q48_wide_accumulator_20261221/README.md)已用现有64位标量实现受界累积，
+保持Q24输入界和65,536行容量，并取得正负2^70的实际原生返回。91条不同ABI输入的两角色
+共144次正常调用、38次预期拒绝均通过独立整数复核；同库对照未比较速度。首轮30秒预算
+耗尽的原始记录也保留。单步阶段使用参考构造状态；随后[完整原生流](hia_q48_full_streams_20261221/README.md)
+对同一ELF执行三条各65,536行的序列，共196,608行、589,824次标量调用，全部逐行返回记录
+通过独立整数前缀回放。正负极限流分别到达±2^70，固定跨正负流回到零。三条有限轨迹
+没有建立任意序列的机器码等价证明；生产owner状态集成、通用i128与signed全输入native
+refinement仍需独立工作。
+
+此前缺失Python路径而exit127的
 [旧观测](native_validation_evidence/hia_availability/live_observation_20261221.json)保留为历史结果，
 不能代表当前入口。类型、shape、资源、版本和编辑事务是HIA可承载的实现契约；语言执行成功
 本身没有完成表示学习、Cell电路或总训练时间优势的验证。
