@@ -640,6 +640,32 @@ impl RemoteAppServerClient {
                                     )));
                                     continue;
                                 }
+                                // Keep abandoned IDs reserved until a response or connection
+                                // shutdown, so late responses cannot match a reused request ID.
+                                // Bound their retention by this connection's command capacity.
+                                if pending_requests
+                                    .values()
+                                    .filter(|response| response.is_closed())
+                                    .count()
+                                    >= channel_capacity
+                                {
+                                    let message =
+                                        "remote app-server abandoned request capacity reached; reconnect"
+                                            .to_string();
+                                    let _ = response_tx.send(Err(IoError::new(
+                                        ErrorKind::ConnectionAborted,
+                                        message.clone(),
+                                    )));
+                                    let _ = deliver_event(
+                                        &event_tx,
+                                        AppServerEvent::Disconnected {
+                                            message: message.clone(),
+                                        },
+                                    );
+                                    worker_exit_error =
+                                        Some((ErrorKind::ConnectionAborted, message));
+                                    break;
+                                }
                                 let request_id = request.id.clone();
                                 if pending_requests.contains_key(&request_id) {
                                     let _ = response_tx.send(Err(IoError::new(
@@ -1638,3 +1664,7 @@ mod tests {
 #[cfg(test)]
 #[path = "remote_process_indeterminate_tests.rs"]
 mod process_indeterminate_tests;
+
+#[cfg(test)]
+#[path = "remote_abandoned_request_tests.rs"]
+mod abandoned_request_tests;
