@@ -188,6 +188,26 @@
       "path": "codex-rs/hepta-automation/src/lifecycle.rs",
       "function": "complete_occurrence",
       "calls": "advance_schedule only at the existing Overlap::Forbid point"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "function": "AgentdState::response / AgentdMethod::AutomationCreateCalendarV2",
+      "calls": "AutomationStore::create_calendar_task_v2 after the original readiness checks"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/schedule_v2.rs",
+      "function": "create_calendar_task_v2 / replace_calendar_schedule_v2",
+      "calls": "AutomationCalendarScheduleV2::first_at_or_after before the original begin_timer_write point"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/schedule_v2.rs",
+      "function": "advance_calendar_schedule_v2",
+      "calls": "next_after, first_at_or_after and latest_at_or_before at their existing calendar policy call sites inside the original owner transaction"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/schedule_v2.rs",
+      "function": "AutomationCalendarScheduleV2::candidate_near",
+      "calls": "interval_math::latest_not_after(anchor_day, stride, reference_day) and interval_math::baseline(day, stride); all arguments use whole local days, not UTC milliseconds"
     }
   ],
   "decision_placement": [
@@ -195,9 +215,13 @@
     "Only the baseline expression is replaced, before the existing baseline>observed_at_ms branch.",
     "Skip and Coalesce retain reset_catch_up await before their respective original private-helper call sites.",
     "CatchUp retains the original state read, active-path decrement/reset and await order; only the inactive initial remaining calculation is replaced immediately before the original set_catch_up_state await.",
-    "The original UPDATE, to_i64 bind conversions, transaction ownership, error rollback, commit and readback all remain outside HIA at their original points."
+    "The original UPDATE, to_i64 bind conversions, transaction ownership, error rollback, commit and readback all remain outside HIA at their original points.",
+    "Calendar V2 candidate_near retains validate, end/start short-circuits, profile-range checks, UTC-to-local conversion and integer day division before the aligned-day call. every_days is already validated nonzero and widened from u16 without narrowing.",
+    "Calendar V2 reuses step 3 only for anchor-aligned local-day projection. The future-anchor branch returns anchor_day; otherwise floor((reference_day-anchor_day)/stride)*stride is bounded by the elapsed days, so the original arithmetic and the checked interval boundary return the same day.",
+    "Calendar V2 reuses step 1 only for the existing forward day.checked_add(stride) position. The following day-to-millisecond checked multiplication and profile-end checks retain their original order and errors. The backward path and MAX_CALENDAR_SCAN budget are unchanged.",
+    "Calendar V2 timezone transition selection, DST gap/overlap handling, candidate sorting, range filtering, observed-time reads, saturating lookahead and all SQL/state ownership remain at their original Rust call sites. Native protocol failures retain the existing Corrupt mapping without a Rust fallback."
   ],
-  "scope": "Four deterministic interval calculations. Calendar/DST, state rows, leases, authority, persistent ownership, SQL, task admission, worker scheduling and recovery remain with the existing Rust owner.",
+  "scope": "Four deterministic uniform-interval calculations, including Calendar V2 local-day alignment and forward day stepping through the existing step 3 and step 1 ABI. Calendar/DST resolution, day-to-millisecond conversion, backward scanning, state rows, leases, authority, persistent ownership, SQL, task admission, worker scheduling and recovery remain with the existing Rust owner.",
   "qualification_inputs": [
     {
       "path": "codex-rs/hepta-automation/src/interval_math_native.rs",
@@ -234,6 +258,12 @@
       "bytes": 64610,
       "sha256": "a18cfe2968c56b7969f80e63f5e8067e516c30690beccf528feabcaa26352aec",
       "git_blob": "ca4f6f8d211407863ef39ea41d4b75927dfb40f8"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/schedule_v2.rs",
+      "bytes": 51809,
+      "sha256": "8e5f34a1599c4125e74c513ad2744e2a91d321d057cd8ab50a97a9a84e0ac218",
+      "git_blob": "6e54689efb3bb9233bd9f42ec72aad70d113d84f"
     },
     {
       "path": "codex-rs/hepta-automation/tests/automation.rs",
