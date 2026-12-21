@@ -4,6 +4,7 @@ import copy
 import json
 from pathlib import Path
 import sys
+import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -20,7 +21,8 @@ import run_forecast as runner
 class LatentFitTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.protocol = json.loads((HERE / "PROTOCOL.json").read_text())
+        cls.full_protocol = json.loads((HERE / "PROTOCOL.json").read_text())
+        cls.protocol = {name: cls.full_protocol[name] for name in fitting.FIT_FIELDS}
         cls.template = training.configuration()
         teacher = training.with_parameters(cls.template, [.9, .8, .75, .5, .6])
         cls.raw, _costs = training.observations(teacher, np.random.default_rng(45125), 2, 6)
@@ -137,8 +139,16 @@ class LatentFitTests(unittest.TestCase):
                 return b"a" * 40
             return (runner.ROOT / arguments[2].split(":", 1)[1]).read_bytes()
         with patch.object(runner.subprocess, "run"), patch.object(runner.subprocess, "check_output", side_effect=git_output), patch.object(
+                runner.np.random, "default_rng", side_effect=AssertionError("RNG before source guard")), self.assertRaisesRegex(ValueError, "Preloaded"):
+            runner.load_sources("a" * 40, "refs/remotes/origin/unit")
+        with patch.dict(sys.modules), patch.object(sys, "path", list(sys.path)), patch.object(runner.subprocess, "run"), patch.object(
+                runner.subprocess, "check_output", side_effect=git_output), patch.object(
                 runner.np.random, "default_rng", side_effect=AssertionError("RNG before source guard")):
+            for name in ("run_training", "latent_fit", "qvi_dynamic", "test_qvi_dynamic"):
+                sys.modules.pop(name, None)
             _training, _fitting, _protocol, manifest, snapshots, _tip = runner.load_sources("a" * 40, "refs/remotes/origin/unit")
+            self.assertFalse(Path(_training.__file__).is_relative_to(runner.ROOT))
+            self.assertEqual(Path(_fitting.__file__).read_bytes(), (HERE / "latent_fit.py").read_bytes())
         self.assertEqual({record["path"] for record in manifest}, set(snapshots))
         self.assertIn(str(HERE.joinpath("latent_fit.py").relative_to(runner.ROOT)), snapshots)
         def changed_output(arguments, **settings):
@@ -146,6 +156,53 @@ class LatentFitTests(unittest.TestCase):
             return value + b"changed" if arguments[1] == "show" and arguments[2].endswith("latent_fit.py") else value
         with patch.object(runner.subprocess, "run"), patch.object(runner.subprocess, "check_output", side_effect=changed_output), self.assertRaises(ValueError):
             runner.load_sources("a" * 40, "refs/remotes/origin/unit")
+
+    def test_full_teacher_protocol_is_rejected(self):
+        with patch.object(training.model, "forward") as forward, self.assertRaisesRegex(ValueError, "teacher"):
+            fitting.fit(training, self.template, self.rows, "latent", self.full_protocol)
+        forward.assert_not_called()
+
+    def test_completed_forecast_counts_survive_model_or_save_failure(self):
+        original = training.model.forward
+        for failure in ("second_trace", "save"):
+            calls = []
+            def checked_forward(*arguments, **keywords):
+                calls.append(1)
+                if failure == "second_trace" and len(calls) == 2:
+                    raise ValueError("synthetic second trace failure")
+                return original(*arguments, **keywords)
+            report = {"counts": fitting.counters(training)}
+            with tempfile.TemporaryDirectory() as directory, patch.object(training.model, "forward", side_effect=checked_forward), patch.object(
+                    runner, "save_arrays", side_effect=OSError("synthetic save failure")), self.assertRaises((ValueError, OSError)):
+                runner.forecast(training, fitting, self.template, self.vector, self.raw, "latent", 3, None,
+                                Path(directory) / "forecast.npz", report)
+            self.assertEqual(report["counts"]["forward_trajectories"], 1 if failure == "second_trace" else 2)
+            self.assertEqual(report["counts"]["scalar_qvi_solves"], (1 if failure == "second_trace" else 2) * 6 * 3)
+
+    def test_other_calibration_trajectory_cannot_select_first_state(self):
+        protocol = copy.deepcopy(self.full_protocol)
+        protocol.update(arms=["latent"], train_trajectories=2, train_prefix_steps=3, train_forecast_steps=3,
+                        new_trajectories=2, calibration_steps=3, new_forecast_steps=3)
+        original = training.observations
+        first_candidates = []
+        for alter_second in (False, True):
+            def observations(*arguments, **keywords):
+                rows, counts = original(*arguments, **keywords)
+                if alter_second and arguments[-1]:
+                    rows[1]["target"] = rows[1]["target"] + .001
+                return rows, counts
+            def optimize(objective, start, **settings):
+                objective(start)
+                return SimpleNamespace(x=start, success=True, message="mock", nit=1, nfev=1, njev=1)
+            with tempfile.TemporaryDirectory() as directory, patch.object(training, "observations", side_effect=observations), patch.object(
+                    fitting, "minimize", side_effect=optimize), patch.object(fitting, "fit", wraps=fitting.fit) as fit:
+                report = runner.run_case(training, fitting, protocol, 45127, 0, Path(directory), 0.)
+                self.assertEqual(report["methods"]["latent"]["status"], "candidate")
+                self.assertEqual([len(call.args[2]) for call in fit.call_args_list], [2, 1, 1])
+                self.assertTrue(all(set(call.args[4]) == set(fitting.FIT_FIELDS) for call in fit.call_args_list))
+                first_candidates.append(json.loads((Path(directory) / "latent_calibration0_before_forecast.json").read_text()))
+        np.testing.assert_array_equal(first_candidates[0]["vector"], first_candidates[1]["vector"])
+        self.assertEqual(first_candidates[0]["selected_attempt"], first_candidates[1]["selected_attempt"])
 
 
 if __name__ == "__main__":

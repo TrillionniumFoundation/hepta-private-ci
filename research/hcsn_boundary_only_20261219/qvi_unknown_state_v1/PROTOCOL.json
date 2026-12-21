@@ -1,5 +1,5 @@
 {
-  "schema": "hcsn.unknown-state.prefix-forecast.v1",
+  "schema": "hcsn.unknown-state.prefix-forecast.v2",
   "development_seeds": [6203],
   "qualification_seeds": [8201, 8202, 8203],
   "noise_standard_deviations": [0, 0.00001, 0.0001],
@@ -26,11 +26,12 @@
   "mass_tolerance": 3e-13,
   "initial_state_model": "All three initial active/refractory distributions are unknown anchored softmax vectors, 18 logits per trajectory. First two boundary messages unknown; third is exactly unobservable because W[:,2]=0 and is fixed to 0.6, not recovered.",
   "learner_interface": "Nominal/latent receive only prefix u,target. Oracle additionally receives true x0,b0 and is explicitly nondeployable. No teacher state or suffix label enters fitting. Fixed physical parameters and topology remain known.",
-  "new_trajectory_task": "Shared weights selected by training prefix loss. Latent arm estimates new-trajectory initial states from their observed calibration prefixes with weights frozen, then forecasts suffixes. This is calibrated forecasting, not zero-shot heldout prediction. Nominal uses uniform initial states; oracle knows true states.",
+  "new_trajectory_task": "Shared weights selected by training prefix loss. Each new trajectory is independently calibrated in a separate fit using only its own observed prefix and two starts, with shared weights frozen. No other new trajectory selects its initial state. This is calibrated forecasting, not zero-shot heldout prediction. Nominal uses uniform initial states; oracle knows true states.",
   "selection": "All two starts and directional gradient checks are retained/charged. Minimum final observed-prefix loss selects candidates before suffix evaluation, regardless of optimizer success; success separately recorded. No clipping, fallback or noise-dependent tuning.",
   "noise": "Same normalized independent Gaussian noise on observed train/calibration prefixes across noise levels. Negative observations retained. Clean future labels are evaluation-only.",
   "quality_gate": "Both same-trajectory and new-trajectory forecast RMSE <= max(1e-5,3*noise_std), mass error <=3e-13. Exploratory fixed forecast gate, not exact parameter recovery or a guarantee.",
   "scope": "Independent unknown-initial-state stress experiment of existing finite local-stationary-QVI model. Not full nonstationary optimal control, unknown physics/topology, gradient-free training or foundation-model evidence.",
-  "source_control": "Publish exact source before development/qualification RNG; verify remote-tracking reachability and executed source bytes. Create-only evidence, preserve failed cases.",
+  "source_control": "Publish exact source before development/qualification RNG. Local loader verifies remote-tracking reachability and source bytes, rejects preloaded research modules and imports fresh source snapshots without old bytecode. Portable cloud loader verifies embedded published-source identities but does not pretend it independently queried GitHub. Create-only evidence, preserve failed cases.",
+  "revision": "v2 fixes independently observed batch-calibration semantics, fit-config teacher-field exposure, cached-module admission and exception-path completed forecast counts. v1 local development remains partial after an executor recovery failure; no v1 qualification seeds executed.",
   "timing": "Per-arm recorded work includes full common startup/generation/persistence plus training, calibration, QA, both starts and forecast saves. Summary/final result serialization process-only. Failed-call internal counts, energy, model/API costs unknown. No lifecycle speedup claim."
 }

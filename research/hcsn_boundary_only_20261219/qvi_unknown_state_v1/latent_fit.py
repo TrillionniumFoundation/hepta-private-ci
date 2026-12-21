@@ -6,6 +6,10 @@ import numpy as np
 from scipy.optimize import minimize
 
 
+FIT_FIELDS = ("bounds", "initial_parameters", "state_initializations", "logit_bounds", "boundary_bounds",
+              "optimizer", "loss_scale", "gradient_difference_step", "gradient_absolute_tolerance", "gradient_qa_directions")
+
+
 def numeric(value, shape, name):
     result = np.asarray(value)
     if result.dtype.kind not in "fiu" or result.shape != shape:
@@ -135,6 +139,8 @@ def predict(training, template, vector, data, mode, counts, fixed_parameters=Non
 
 def fit(training, template, data, mode, protocol, fixed_parameters=None):
     started = time.perf_counter()
+    if not isinstance(protocol, dict) or set(protocol) != set(FIT_FIELDS):
+        raise ValueError("Only fit settings are admitted; teacher and experiment fields are forbidden")
     rows = observations(training, template, data, mode)
     _sizes, width = geometry(training, template)
     base_bounds = numeric(protocol["bounds"], (5, 2), "parameter bounds")

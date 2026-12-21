@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 import platform
 import subprocess
+import tempfile
 
 import numpy as np
 import scipy
@@ -21,6 +22,7 @@ import scipy
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+SOURCE_SNAPSHOT = None
 
 
 def serial(value):
@@ -46,6 +48,7 @@ def save_arrays(path, values):
 
 
 def load_sources(commit, published_ref):
+    global SOURCE_SNAPSHOT
     if len(commit) != 40 or any(character not in "0123456789abcdef" for character in commit):
         raise ValueError("Exact source commit required")
     if not published_ref.startswith("refs/remotes/"):
@@ -67,14 +70,27 @@ def load_sources(commit, published_ref):
             raise ValueError("Source differs from published commit: " + relative)
         manifest.append({"path": relative, "bytes": len(actual), "sha256": hashlib.sha256(actual).hexdigest()})
         snapshots[relative] = actual
-    sys.path[:0] = [str(HERE), str(training_path.parent)]
+    names = ("run_training", "latent_fit", "qvi_dynamic", "test_qvi_dynamic")
+    if any(name in sys.modules for name in names):
+        raise ValueError("Preloaded research modules are not admitted; use a fresh process")
+    SOURCE_SNAPSHOT = tempfile.TemporaryDirectory(prefix="hcsn-verified-source-")
+    snapshot_root = Path(SOURCE_SNAPSHOT.name)
+    for relative, payload in snapshots.items():
+        destination = snapshot_root / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with destination.open("xb") as stream:
+            stream.write(payload)
+    source_directory = snapshot_root / HERE.relative_to(ROOT)
+    training_directory = snapshot_root / training_path.parent.relative_to(ROOT)
+    sys.path[:0] = [str(source_directory), str(training_directory)]
     training, fitting = importlib.import_module("run_training"), importlib.import_module("latent_fit")
     layer, core = training.model.modules()
     reference = layer.reference()
     modules = (training, fitting, training.model, sys.modules["test_qvi_dynamic"], layer, core, reference, reference.positive_reference)
-    if any(Path(module.__file__).resolve() not in paths for module in modules):
+    copied_paths = {snapshot_root / relative for relative in snapshots}
+    if any(Path(module.__file__).resolve() not in copied_paths for module in modules):
         raise ValueError("Unmanifested research module executed")
-    if any((ROOT / relative).read_bytes() != payload for relative, payload in snapshots.items()):
+    if any((snapshot_root / relative).read_bytes() != payload for relative, payload in snapshots.items()):
         raise ValueError("Source changed during import")
     protocol = json.loads(snapshots[(HERE / "PROTOCOL.json").relative_to(ROOT).as_posix()])
     return training, fitting, protocol, manifest, snapshots, tip
@@ -90,17 +106,18 @@ def observed_rows(raw, normalized_noise, noise, prefix, mode):
     return output
 
 
-def forecast(training, fitting, template, vector, raw, mode, prefix, fixed_parameters, destination):
+def forecast(training, fitting, template, vector, raw, mode, prefix, fixed_parameters, destination, report):
     inputs = [{name: row[name] for name in (("u", "x0", "b0") if mode == "oracle" else ("u",))} for row in raw]
-    counts = fitting.counters(training)
+    counts = report["counts"]
     replay = fitting.predict(training, template, vector, inputs, mode, counts, fixed_parameters)
     arrays = {name: np.stack([row[name] for row in replay]) for name in ("prediction", "mass", "x0", "b0")}
     target = np.stack([row["target"] for row in raw])
     save_arrays(destination, arrays)
-    return {"forecast_rmse": float(np.sqrt(np.mean((arrays["prediction"][:, prefix:] - target[:, prefix:]) ** 2))),
+    report.update({"forecast_rmse": float(np.sqrt(np.mean((arrays["prediction"][:, prefix:] - target[:, prefix:]) ** 2))),
             "clean_prefix_rmse": float(np.sqrt(np.mean((arrays["prediction"][:, :prefix] - target[:, :prefix]) ** 2))),
             "mass_error": float(np.max(np.abs(arrays["mass"] - 1.))), "counts": counts,
-            "initial_state_mean_l1_error": float(np.mean(np.sum(np.abs(arrays["x0"] - np.stack([row["x0"] for row in raw])), axis=1)))}
+            "initial_state_mean_l1_error": float(np.mean(np.sum(np.abs(arrays["x0"] - np.stack([row["x0"] for row in raw])), axis=1)))})
+    return report
 
 
 def run_case(training, fitting, protocol, seed, level, directory, startup_seconds):
@@ -127,7 +144,8 @@ def run_case(training, fitting, protocol, seed, level, directory, startup_second
         report = result["methods"][mode] = {"status": "rejected", "endpoint_pass": False}
         try:
             observed = observed_rows(raw["train"], arrays["train_normalized_noise"], noise, protocol["train_prefix_steps"], mode)
-            candidate = fitting.fit(training, template, observed, mode, protocol)
+            specification = {name: protocol[name] for name in fitting.FIT_FIELDS}
+            candidate = fitting.fit(training, template, observed, mode, specification)
             save_json(directory / (mode + "_before_forecast.json"), candidate)
             report.update(status=candidate["status"], fit_counts=candidate["counts"], fit_seconds=candidate["wall_seconds"])
             if candidate["status"] == "candidate":
@@ -136,17 +154,24 @@ def run_case(training, fitting, protocol, seed, level, directory, startup_second
                 new_vector, fixed_parameters = parameters, None
                 if mode == "latent":
                     observed_new = observed_rows(raw["new"], arrays["new_normalized_noise"], noise, protocol["calibration_steps"], mode)
-                    calibration = fitting.fit(training, template, observed_new, mode, protocol, fixed_parameters=parameters.copy())
-                    save_json(directory / "latent_calibration_before_forecast.json", calibration)
-                    report.update(calibration_status=calibration["status"], calibration_counts=calibration["counts"],
-                                  calibration_seconds=calibration["wall_seconds"])
-                    if calibration["status"] != "candidate":
-                        raise ValueError("New-trajectory calibration failed without fallback")
-                    new_vector, fixed_parameters = calibration["vector"], parameters
-                report["train_future"] = forecast(training, fitting, template, candidate["vector"], raw["train"], mode,
-                    protocol["train_prefix_steps"], None, directory / (mode + "_train_forecast.npz"))
-                report["new_future"] = forecast(training, fitting, template, new_vector, raw["new"], mode,
-                    protocol["calibration_steps"], fixed_parameters, directory / (mode + "_new_forecast.npz"))
+                    calibrations, report["calibrations"] = [], []
+                    for index, row in enumerate(observed_new):
+                        calibration = fitting.fit(training, template, [row], mode, specification, fixed_parameters=parameters.copy())
+                        calibrations.append(calibration)
+                        report["calibrations"].append({"trajectory": index, "status": calibration["status"],
+                            "counts": calibration["counts"], "wall_seconds": calibration["wall_seconds"]})
+                        save_json(directory / f"latent_calibration{index}_before_forecast.json", calibration)
+                        if calibration["status"] != "candidate":
+                            raise ValueError("Independent new-trajectory calibration failed without fallback")
+                    new_vector, fixed_parameters = np.concatenate([entry["vector"] for entry in calibrations]), parameters
+                    report["calibration_counts"] = {name: sum(entry["counts"][name] for entry in calibrations) for name in candidate["counts"]}
+                    report["calibration_seconds"] = sum(entry["wall_seconds"] for entry in calibrations)
+                report["train_future"] = {"counts": fitting.counters(training)}
+                forecast(training, fitting, template, candidate["vector"], raw["train"], mode,
+                    protocol["train_prefix_steps"], None, directory / (mode + "_train_forecast.npz"), report["train_future"])
+                report["new_future"] = {"counts": fitting.counters(training)}
+                forecast(training, fitting, template, new_vector, raw["new"], mode,
+                    protocol["calibration_steps"], fixed_parameters, directory / (mode + "_new_forecast.npz"), report["new_future"])
                 ceiling = max(protocol["forecast_rmse_floor"], protocol["forecast_rmse_noise_multiplier"] * noise)
                 report.update(rmse_ceiling=ceiling, parameter_max_error=float(np.max(np.abs(parameters - protocol["teacher_parameters"]))),
                     endpoint_pass=all(report[split]["forecast_rmse"] <= ceiling and report[split]["mass_error"] <= protocol["mass_tolerance"]
