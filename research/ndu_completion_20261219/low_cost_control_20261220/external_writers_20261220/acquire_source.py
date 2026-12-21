@@ -19,10 +19,32 @@ import zipfile
 PAGE = "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
 HOSTS = {"archive.ics.uci.edu", "www.archive.ics.uci.edu"}
 MEMBERS = ("optdigits.tra", "optdigits.tes")
+SOURCE_NAMES = ("PROTOCOL.md", "contract.py", "prepare_cohort.py", "law_codec.py",
+                "export_laws.py", "metrics.py", "score_laws.py", "run_paths.py",
+                "analyze.py", "acquire_source.py")
 
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def source_freeze():
+    """Require the complete published source set before any network request."""
+    directory = Path(__file__).resolve().parent
+    raw = (directory / "SOURCE_FREEZE.json").read_bytes()
+    fixed = json.loads(raw)
+    if (fixed.get("schema") != "hepta.external-writers.freeze.v1"
+            or set(fixed.get("source_sha256", {})) != set(SOURCE_NAMES)):
+        raise ValueError("Missing or incomplete external source freeze")
+    for key in ("parent_sha256", "model_bundle_sha256", "training_sha256"):
+        if not isinstance(fixed.get(key), dict) or not fixed[key]:
+            raise ValueError("Missing frozen parent/model identity group: " + key)
+    if len(fixed.get("selection_sha256", "")) != 64:
+        raise ValueError("Missing frozen validation selection identity")
+    for name in SOURCE_NAMES:
+        if digest((directory / name).read_bytes()) != fixed["source_sha256"][name]:
+            raise ValueError("External source changed before acquisition: " + name)
+    return digest(raw), fixed["source_sha256"]["acquire_source.py"]
 
 
 def checked_url(url):
@@ -85,7 +107,7 @@ def fetch(url, maximum_bytes):
 
 
 def run(destination):
-    source_sha = digest(Path(__file__).read_bytes())
+    freeze_sha, source_sha = source_freeze()
     started = datetime.now(timezone.utc).isoformat()
     html, page = fetch(PAGE, 2 * 1024 * 1024)
     (destination / "official_page.html").write_bytes(html)
@@ -109,8 +131,11 @@ def run(destination):
             raise ValueError("Expected the two exact official optdigits member names")
         layout = [dict(name=item.filename, bytes=item.file_size, crc32=item.CRC)
                   for item in infos]
+    if source_freeze() != (freeze_sha, source_sha):
+        raise ValueError("Source freeze changed during acquisition")
     result = dict(schema="hepta.ndu.external-writers.acquisition.v1", completed=True,
-                  source_sha256=source_sha, started_utc=started,
+                  source_sha256=source_sha, source_freeze_sha256=freeze_sha,
+                  started_utc=started,
                   completed_utc=datetime.now(timezone.utc).isoformat(),
                   dataset_page=PAGE, archive_sha256=download["sha256"],
                   resolved_download_url=download["final_url"],
