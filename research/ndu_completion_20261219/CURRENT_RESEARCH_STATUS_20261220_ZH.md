@@ -23,6 +23,10 @@
 
 HIA有号F32排序适配器实际完成8,921次原生比较，零差异；blind greedy另通过完整有限状态图编译成静态路径，三份已加载执行的artifact每次省576 MAC，一次编译864 MAC，两次复用后开始净节约。见[HIA数值接口](hia_signed_scores_20261220/README.md)和[静态编译证明](low_cost_control_20261220/BLIND_COMPILE_PROOF.md)。这些分别是原生选择器与静态策略特化，神经tensor/GPU后端仍按其实际实现范围报告。
 
+随后把预条件化三类actor的实际单路径决策接入同一HIA原生选择器：冻结F64 logits显式转F32，由原生返回值真正驱动分支。唯一执行3,240条路径、5,822次原生调用，0失败、0 F32参考差异、0观察到的F64局部动作差异；所有token、图像像素、路线、forced-stop和MAC与先前冻结导出一致。真实路线为STOP 658、T 2,566、I 1、TI 15、IT 0，全部满足18,000 MAC硬预算。见[实际HIA路径与完整原件](low_cost_control_20261220/hia_preconditioned_results/RESULTS.md)。这覆盖本次访问的状态与输出；转换、FFI和记录开销另记，神经层仍为NumPy F64，不将它记为神经原生化或速度提升。
+
+pocket4新隔离checkout另实际执行了`just fmt`，终态exit 0，前后无diff；该命令的changed-file范围为空。完整收据见[格式命令范围](format_gate_20261220/README.md)，不据此宣称全仓Rust格式或测试通过。
+
 下文保留此前合并、原生测试和云请求的历史来源。其固定快照结果不由新的科学实验覆盖，末尾完成判断已按本轮结果更新。
 
 ## 1. 判断及本轮实际工作
