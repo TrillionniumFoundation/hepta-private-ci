@@ -248,7 +248,7 @@ impl ProductionMemoryCellStateCapability {
         let mut transaction = self
             .writer
             .store
-            .observer_pool()
+            .observation_pool()
             .begin()
             .await
             .map_err(unavailable)?;

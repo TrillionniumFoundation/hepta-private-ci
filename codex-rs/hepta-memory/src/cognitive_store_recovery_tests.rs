@@ -23,6 +23,8 @@ use crate::MemoryLifecycleState;
 use crate::MemoryRevisionDraft;
 use crate::MemoryRevisionRecord;
 use crate::MemoryVerification;
+#[cfg(any(unix, windows))]
+use crate::cognitive_store::publish_active_database;
 use crate::cognitive_test_support::agent_id;
 use crate::cognitive_test_support::layout;
 use crate::cognitive_test_support::source;

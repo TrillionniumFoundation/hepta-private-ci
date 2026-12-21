@@ -1,5 +1,7 @@
 //! Actual SQLx historical-fork and current-lineage upgrades in isolated owners.
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 type LedgerRow = (i64, String, String, bool, Vec<u8>, i64);

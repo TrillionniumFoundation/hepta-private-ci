@@ -1,5 +1,7 @@
 //! An ordinary callback error is not a proof of non-entry.
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 use crate::Hos2InstallAdmission;
 
