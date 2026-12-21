@@ -1,0 +1,458 @@
+{
+  "derived_public_projection": true,
+  "runs": [
+    {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "--lib",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-infer-core",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-E",
+        "test(=authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay) | test(=authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission) | test(=durable_control::neuron::tests::pending_receipt_budget_is_protected_from_other_appends_and_released_by_result) | test(=neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend)",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "completed_utc": "2026-12-21T06:50:10.711257+00:00",
+      "config_sha256": {
+        ".cargo/config.toml": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+        "codex-rs/.cargo/config.toml": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+        "codex-rs/.config/nextest.toml": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+        "codex-rs/Cargo.toml": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+        "codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+        "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+        "scripts/run-nextest.py": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+      },
+      "cwd": "fixed checkout/codex-rs",
+      "derived_public_projection": true,
+      "driver_elapsed_seconds": 846.187988897087,
+      "fixed_commit": "2bc9037ac0111337f283b1df22600023d3ea4415",
+      "nextest_run_id": "e487be1e-1ac8-4efa-b9c6-e547b70df551",
+      "nextest_summary": "Summary [  10.989s] 4 tests run: 4 passed, 581 skipped",
+      "request_digest": "60233a932f877f1c10fd6777a3ecacaaf0f01655d3fd971d512d3a4bda447eba",
+      "run": "four_lib_v4",
+      "source_file_sha256": {
+        "codex-rs/Cargo.lock": "71937635d074a715049bac1a4bbbfd042423414f91c2652e0d758849739dd756",
+        "codex-rs/hepta-agentd/Cargo.toml": "7000a23a1be37c6c5b95e8ca36b26b24750a6ebf1f9c4028efb41c108093cdb2",
+        "codex-rs/hepta-agentd/src/objective_handoff_tests.rs": "63e390a417caec4b97d886aef6933b18aa912d114e44d434765d9e4e245b57fb",
+        "codex-rs/hepta-agentd/src/state.rs": "a01812518adffd58ebfdcb1d0b84c0e6a884c872f36e1e9b774c86d927b2ddee",
+        "codex-rs/hepta-agentd/src/state_test_support.rs": "03c0cc8717956ed19e27759b77bd80e77f29ceef790ad3a9bed7175ec00ab09c",
+        "codex-rs/hepta-infer-core/Cargo.toml": "fc16c19d0e103078bdf6117d756ca5e20dd925e374ab48d4c7a170137b14807c",
+        "codex-rs/hepta-infer-core/src/durable_control.rs": "c84e5dc3ba3affccea8c82d5b728f0a1cbd3f423285b877d4478bffb8f32a6eb",
+        "codex-rs/hepta-infer-core/src/durable_control_staging.rs": "b3354fc9a0a4327980898c5cc3847b7329cdcf696b9490ecfbed5dd0cc274dc5",
+        "codex-rs/hepta-infer-core/src/durable_control_tests.rs": "7ffa90193644947cf08932b6e519b42f7699c9b7536276f0f431089f10f2359f",
+        "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs": "30259a64e7259664d922411b6527de44721ed5d52cdeabfc386ddb93257b1354",
+        "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs": "4d83895c2b6d98956bcdeba0da94c385814f86a97351f464c2d875a91c1d7ec8"
+      },
+      "source_tree": "431565a50162cae89e31144fd08e948e16725483",
+      "source_unchanged": true,
+      "started_utc": "2026-12-21T06:36:04.523249+00:00",
+      "streams": {
+        "stderr": {
+          "bytes": 96143,
+          "sha256": "bfcac56ea543729b4623025c35e18465b958cb70de1432c9e60431ec1e5f9112"
+        },
+        "stdout": {
+          "bytes": 20577,
+          "sha256": "d0558bafdb266b3db39172551ed24a1a9846e6bf09d50b4ab0183f869b751955"
+        }
+      },
+      "terminal": {
+        "at_unix_ms": 1797835810730,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a297507bb8-d253-296d",
+        "log_bytes": {
+          "stderr": {
+            "seen": 96143,
+            "stored": 96143
+          },
+          "stdout": {
+            "seen": 20577,
+            "stored": 20577
+          }
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      }
+    },
+    {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-core",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "completed_utc": "2026-12-21T06:55:02.863393+00:00",
+      "config_sha256": {
+        ".cargo/config.toml": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+        "codex-rs/.cargo/config.toml": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+        "codex-rs/.config/nextest.toml": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+        "codex-rs/Cargo.toml": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+        "codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+        "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+        "scripts/run-nextest.py": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+      },
+      "cwd": "fixed checkout/codex-rs",
+      "derived_public_projection": true,
+      "driver_elapsed_seconds": 14.95365895004943,
+      "fixed_commit": "2bc9037ac0111337f283b1df22600023d3ea4415",
+      "inventory": {
+        "binary_count": 2,
+        "bytes": 19719,
+        "root_keys": [
+          "rust-build-meta",
+          "rust-suites",
+          "test-count"
+        ],
+        "sha256": "3e56de1841b92466765e7d796c52a26640c215ef47ba7e9383d5fda751ee44fa",
+        "test_count": 126
+      },
+      "nextest_run_id": "e60db3f6-61d3-421a-8de3-c5db7ce1e0c9",
+      "nextest_summary": "Summary [   1.598s] 125 tests run: 125 passed, 1 skipped",
+      "request_digest": "a7c219311d8aa08ee9d9c32b833828a4d3f77f9ecc3fa408dd23ba4fab6983a2",
+      "run": "infer_core_full_v1",
+      "source_file_sha256": {
+        "codex-rs/Cargo.lock": "71937635d074a715049bac1a4bbbfd042423414f91c2652e0d758849739dd756",
+        "codex-rs/hepta-agentd/Cargo.toml": "7000a23a1be37c6c5b95e8ca36b26b24750a6ebf1f9c4028efb41c108093cdb2",
+        "codex-rs/hepta-agentd/src/objective_handoff_tests.rs": "63e390a417caec4b97d886aef6933b18aa912d114e44d434765d9e4e245b57fb",
+        "codex-rs/hepta-agentd/src/state.rs": "a01812518adffd58ebfdcb1d0b84c0e6a884c872f36e1e9b774c86d927b2ddee",
+        "codex-rs/hepta-agentd/src/state_test_support.rs": "03c0cc8717956ed19e27759b77bd80e77f29ceef790ad3a9bed7175ec00ab09c",
+        "codex-rs/hepta-infer-core/Cargo.toml": "fc16c19d0e103078bdf6117d756ca5e20dd925e374ab48d4c7a170137b14807c",
+        "codex-rs/hepta-infer-core/src/durable_control.rs": "c84e5dc3ba3affccea8c82d5b728f0a1cbd3f423285b877d4478bffb8f32a6eb",
+        "codex-rs/hepta-infer-core/src/durable_control_staging.rs": "b3354fc9a0a4327980898c5cc3847b7329cdcf696b9490ecfbed5dd0cc274dc5",
+        "codex-rs/hepta-infer-core/src/durable_control_tests.rs": "7ffa90193644947cf08932b6e519b42f7699c9b7536276f0f431089f10f2359f",
+        "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs": "30259a64e7259664d922411b6527de44721ed5d52cdeabfc386ddb93257b1354",
+        "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs": "4d83895c2b6d98956bcdeba0da94c385814f86a97351f464c2d875a91c1d7ec8"
+      },
+      "source_tree": "431565a50162cae89e31144fd08e948e16725483",
+      "source_unchanged": true,
+      "started_utc": "2026-12-21T06:54:47.909714+00:00",
+      "streams": {
+        "stderr": {
+          "bytes": 22397,
+          "sha256": "f96aba2171110cf5a1464b142aab2c961a5d7435923469f537f514e71637e391"
+        },
+        "stdout": {
+          "bytes": 24996,
+          "sha256": "7982255fb062989ca91db9269bbbde1267529f7c61d57683b6825c5b5ca2f289"
+        }
+      },
+      "terminal": {
+        "at_unix_ms": 1797836102920,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a297619f57-d253-2af4",
+        "log_bytes": {
+          "stderr": {
+            "seen": 22397,
+            "stored": 22397
+          },
+          "stdout": {
+            "seen": 24996,
+            "stored": 24996
+          }
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      }
+    },
+    {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "completed_utc": "2026-12-21T07:07:17.773153+00:00",
+      "config_sha256": {
+        ".cargo/config.toml": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+        "codex-rs/.cargo/config.toml": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+        "codex-rs/.config/nextest.toml": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+        "codex-rs/Cargo.toml": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+        "codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+        "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+        "scripts/run-nextest.py": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+      },
+      "cwd": "fixed checkout/codex-rs",
+      "derived_public_projection": true,
+      "driver_elapsed_seconds": 522.852741735056,
+      "failure_category": "Three existing tests could not find required codex binary",
+      "failure_identity_preserved": true,
+      "fixed_commit": "2bc9037ac0111337f283b1df22600023d3ea4415",
+      "inventory": {
+        "binary_count": 23,
+        "bytes": 64245,
+        "root_keys": [
+          "rust-build-meta",
+          "rust-suites",
+          "test-count"
+        ],
+        "sha256": "31064f1f2e4b1eb9d99c2a24194807a27e07d4ffe4d08a722a1c30f7da57893e",
+        "test_count": 338
+      },
+      "nextest_run_id": "d9791666-d9fd-4706-88f5-77b3d738ed38",
+      "nextest_summary": "Summary [  96.246s] 332 tests run: 329 passed, 3 failed, 6 skipped",
+      "request_digest": "a1b0d8b08bfe1ce41fbc6a580cfbe6f38ea44945c2ee272d3af7b3abe6444cee",
+      "run": "agentd_full_v1",
+      "source_file_sha256": {
+        "codex-rs/Cargo.lock": "71937635d074a715049bac1a4bbbfd042423414f91c2652e0d758849739dd756",
+        "codex-rs/hepta-agentd/Cargo.toml": "7000a23a1be37c6c5b95e8ca36b26b24750a6ebf1f9c4028efb41c108093cdb2",
+        "codex-rs/hepta-agentd/src/objective_handoff_tests.rs": "63e390a417caec4b97d886aef6933b18aa912d114e44d434765d9e4e245b57fb",
+        "codex-rs/hepta-agentd/src/state.rs": "a01812518adffd58ebfdcb1d0b84c0e6a884c872f36e1e9b774c86d927b2ddee",
+        "codex-rs/hepta-agentd/src/state_test_support.rs": "03c0cc8717956ed19e27759b77bd80e77f29ceef790ad3a9bed7175ec00ab09c",
+        "codex-rs/hepta-infer-core/Cargo.toml": "fc16c19d0e103078bdf6117d756ca5e20dd925e374ab48d4c7a170137b14807c",
+        "codex-rs/hepta-infer-core/src/durable_control.rs": "c84e5dc3ba3affccea8c82d5b728f0a1cbd3f423285b877d4478bffb8f32a6eb",
+        "codex-rs/hepta-infer-core/src/durable_control_staging.rs": "b3354fc9a0a4327980898c5cc3847b7329cdcf696b9490ecfbed5dd0cc274dc5",
+        "codex-rs/hepta-infer-core/src/durable_control_tests.rs": "7ffa90193644947cf08932b6e519b42f7699c9b7536276f0f431089f10f2359f",
+        "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs": "30259a64e7259664d922411b6527de44721ed5d52cdeabfc386ddb93257b1354",
+        "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs": "4d83895c2b6d98956bcdeba0da94c385814f86a97351f464c2d875a91c1d7ec8"
+      },
+      "source_tree": "431565a50162cae89e31144fd08e948e16725483",
+      "source_unchanged": true,
+      "started_utc": "2026-12-21T06:58:34.920386+00:00",
+      "streams": {
+        "stderr": {
+          "bytes": 156515,
+          "sha256": "fefcc91219139707604a18ae25ceadbdd875b6988c4b6be82ed5d67f19e1c6c2"
+        },
+        "stdout": {
+          "bytes": 28059,
+          "sha256": "ca829065bd0e2c3c511aced4352ac20fde4ecc1c11fcc10b75ff38e07af1ad8c"
+        }
+      },
+      "terminal": {
+        "at_unix_ms": 1797836837804,
+        "cancelled": false,
+        "exit_code": 100,
+        "job_id": "1a2976516dc-d253-2b1f",
+        "log_bytes": {
+          "stderr": {
+            "seen": 156515,
+            "stored": 156515
+          },
+          "stdout": {
+            "seen": 28059,
+            "stored": 28059
+          }
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      }
+    },
+    {
+      "binary": {
+        "bytes": 1457398856,
+        "sha256": "0b7e55b38e8af4ef170612be8a0a366b29f474da69fbe58c595063d3cb2caf84",
+        "source_commit": "2bc9037ac0111337f283b1df22600023d3ea4415",
+        "source_tree": "431565a50162cae89e31144fd08e948e16725483",
+        "version_exit_code": 0,
+        "version_stderr": "",
+        "version_stdout": "codex-cli 0.0.0\n"
+      },
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      "completed_utc": "2026-12-21T07:27:01.783523+00:00",
+      "config_sha256": {
+        ".cargo/config.toml": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+        "codex-rs/.cargo/config.toml": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+        "codex-rs/.config/nextest.toml": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+        "codex-rs/Cargo.toml": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+        "codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+        "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+        "scripts/run-nextest.py": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+      },
+      "cwd": "fixed checkout/codex-rs",
+      "derived_public_projection": true,
+      "driver_elapsed_seconds": 709.3424630840309,
+      "fixed_commit": "2bc9037ac0111337f283b1df22600023d3ea4415",
+      "purpose": "Existing test executable dependency; no source or test change",
+      "request_digest": "e2841b0785a0ad7ab05c358274aa0ed9432f2d158007a6ca8927504161af361a",
+      "run": "codex_helper_v1",
+      "source_file_sha256": {
+        "codex-rs/Cargo.lock": "71937635d074a715049bac1a4bbbfd042423414f91c2652e0d758849739dd756",
+        "codex-rs/hepta-agentd/Cargo.toml": "7000a23a1be37c6c5b95e8ca36b26b24750a6ebf1f9c4028efb41c108093cdb2",
+        "codex-rs/hepta-agentd/src/objective_handoff_tests.rs": "63e390a417caec4b97d886aef6933b18aa912d114e44d434765d9e4e245b57fb",
+        "codex-rs/hepta-agentd/src/state.rs": "a01812518adffd58ebfdcb1d0b84c0e6a884c872f36e1e9b774c86d927b2ddee",
+        "codex-rs/hepta-agentd/src/state_test_support.rs": "03c0cc8717956ed19e27759b77bd80e77f29ceef790ad3a9bed7175ec00ab09c",
+        "codex-rs/hepta-infer-core/Cargo.toml": "fc16c19d0e103078bdf6117d756ca5e20dd925e374ab48d4c7a170137b14807c",
+        "codex-rs/hepta-infer-core/src/durable_control.rs": "c84e5dc3ba3affccea8c82d5b728f0a1cbd3f423285b877d4478bffb8f32a6eb",
+        "codex-rs/hepta-infer-core/src/durable_control_staging.rs": "b3354fc9a0a4327980898c5cc3847b7329cdcf696b9490ecfbed5dd0cc274dc5",
+        "codex-rs/hepta-infer-core/src/durable_control_tests.rs": "7ffa90193644947cf08932b6e519b42f7699c9b7536276f0f431089f10f2359f",
+        "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs": "30259a64e7259664d922411b6527de44721ed5d52cdeabfc386ddb93257b1354",
+        "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs": "4d83895c2b6d98956bcdeba0da94c385814f86a97351f464c2d875a91c1d7ec8"
+      },
+      "source_tree": "431565a50162cae89e31144fd08e948e16725483",
+      "source_unchanged": true,
+      "started_utc": "2026-12-21T07:15:12.441029+00:00",
+      "streams": {
+        "stderr": {
+          "bytes": 56491,
+          "sha256": "edf095969e9156ea7efcfac48e37af2f17bc6d97756926d394d69912fb273455"
+        },
+        "stdout": {
+          "bytes": 29565,
+          "sha256": "218c1b0bc19ac339369f8a1b4b279c76c93771c07d058fa04b651f2d688115f4"
+        }
+      },
+      "terminal": {
+        "at_unix_ms": 1797838021817,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a297744f25-d253-2bbe",
+        "log_bytes": {
+          "stderr": {
+            "seen": 56491,
+            "stored": 56491
+          },
+          "stdout": {
+            "seen": 29565,
+            "stored": 29565
+          }
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      }
+    },
+    {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "completed_utc": "2026-12-21T07:30:44.261994+00:00",
+      "config_sha256": {
+        ".cargo/config.toml": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+        "codex-rs/.cargo/config.toml": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+        "codex-rs/.config/nextest.toml": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+        "codex-rs/Cargo.toml": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+        "codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+        "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+        "scripts/run-nextest.py": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+      },
+      "cwd": "fixed checkout/codex-rs",
+      "derived_public_projection": true,
+      "driver_elapsed_seconds": 108.2965246650856,
+      "fixed_commit": "2bc9037ac0111337f283b1df22600023d3ea4415",
+      "inventory": {
+        "binary_count": 23,
+        "bytes": 64245,
+        "root_keys": [
+          "rust-build-meta",
+          "rust-suites",
+          "test-count"
+        ],
+        "sha256": "31064f1f2e4b1eb9d99c2a24194807a27e07d4ffe4d08a722a1c30f7da57893e",
+        "test_count": 338
+      },
+      "nextest_run_id": "c9fad644-1ac6-4a7f-8497-4c3c7f498dbf",
+      "nextest_summary": "Summary [ 104.331s] 332 tests run: 332 passed, 6 skipped",
+      "request_digest": "b5ca328e1eebb1faa05790557a2020859414b8016928062ccc6226b65885229b",
+      "required_codex": {
+        "binary": {
+          "bytes": 1457398856,
+          "sha256": "0b7e55b38e8af4ef170612be8a0a366b29f474da69fbe58c595063d3cb2caf84"
+        },
+        "build_job": "1a297744f25-d253-2bbe",
+        "build_receipt_sha256": "8834501119ced8d02322d56bc699090a93c8c2c9d0546b277c37327bc27b657e",
+        "identity_unchanged_before_after_tests": true,
+        "previous_failed_exit_code": 100,
+        "previous_failed_package_job": "1a2976516dc-d253-2b1f",
+        "repair_scope": "existing executable prerequisite; no Rust or test changes",
+        "source_commit": "2bc9037ac0111337f283b1df22600023d3ea4415",
+        "source_tree": "431565a50162cae89e31144fd08e948e16725483"
+      },
+      "run": "agentd_full_v2",
+      "source_file_sha256": {
+        "codex-rs/Cargo.lock": "71937635d074a715049bac1a4bbbfd042423414f91c2652e0d758849739dd756",
+        "codex-rs/hepta-agentd/Cargo.toml": "7000a23a1be37c6c5b95e8ca36b26b24750a6ebf1f9c4028efb41c108093cdb2",
+        "codex-rs/hepta-agentd/src/objective_handoff_tests.rs": "63e390a417caec4b97d886aef6933b18aa912d114e44d434765d9e4e245b57fb",
+        "codex-rs/hepta-agentd/src/state.rs": "a01812518adffd58ebfdcb1d0b84c0e6a884c872f36e1e9b774c86d927b2ddee",
+        "codex-rs/hepta-agentd/src/state_test_support.rs": "03c0cc8717956ed19e27759b77bd80e77f29ceef790ad3a9bed7175ec00ab09c",
+        "codex-rs/hepta-infer-core/Cargo.toml": "fc16c19d0e103078bdf6117d756ca5e20dd925e374ab48d4c7a170137b14807c",
+        "codex-rs/hepta-infer-core/src/durable_control.rs": "c84e5dc3ba3affccea8c82d5b728f0a1cbd3f423285b877d4478bffb8f32a6eb",
+        "codex-rs/hepta-infer-core/src/durable_control_staging.rs": "b3354fc9a0a4327980898c5cc3847b7329cdcf696b9490ecfbed5dd0cc274dc5",
+        "codex-rs/hepta-infer-core/src/durable_control_tests.rs": "7ffa90193644947cf08932b6e519b42f7699c9b7536276f0f431089f10f2359f",
+        "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs": "30259a64e7259664d922411b6527de44721ed5d52cdeabfc386ddb93257b1354",
+        "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs": "4d83895c2b6d98956bcdeba0da94c385814f86a97351f464c2d875a91c1d7ec8"
+      },
+      "source_tree": "431565a50162cae89e31144fd08e948e16725483",
+      "source_unchanged": true,
+      "started_utc": "2026-12-21T07:28:55.965441+00:00",
+      "streams": {
+        "stderr": {
+          "bytes": 145992,
+          "sha256": "aa5b7f07dbaa901b4cd63f7a791b2057440e8d074ee2661d810f6bd00f9b246c"
+        },
+        "stdout": {
+          "bytes": 32756,
+          "sha256": "b6385cab5096e4b2c7b545e1999790f145b177750ba8a491aab6ba5c6702b1ec"
+        }
+      },
+      "terminal": {
+        "at_unix_ms": 1797838244310,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a29780e02c-d253-2c41",
+        "log_bytes": {
+          "stderr": {
+            "seen": 145992,
+            "stored": 145992
+          },
+          "stdout": {
+            "seen": 32756,
+            "stored": 32756
+          }
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      }
+    }
+  ],
+  "schema": "hepta.native-final-gates.public.v1"
+}
